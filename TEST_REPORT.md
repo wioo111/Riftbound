@@ -1,35 +1,119 @@
-# Riftbound v0.1.0-alpha 验收报告
+# Riftbound 0.3.1 双 Boss 里程碑
 
-2026-12-18，Windows 11 x64，Zulu JDK 17.0.21.1，Gradle 8.8，ForgeGradle 6.0.54，Minecraft 1.20.1，Forge 47.3.0，GeckoLib Forge 4.8.6。开发客户端使用 AMD Radeon 780M，OpenGL 4.6。普通难度，生存玩家无甲，关闭自然恢复。
+2026-12-18，Windows 11，Radeon 780M，Java 17，MC 1.20.1，Forge 47.3.0，GeckoLib 4.8.6。只测单机。[构建与包检查](evidence/v0.3.1/build.log)包含 reobfJar、生成一致性和探针排除检查。最终 main 的正式实例记录、提交和附件见 [v0.3.1](https://github.com/wioo111/Riftbound/releases/tag/v0.3.1)。
 
-## 验收结果
+## 战斗实录
 
-| 检查 | 实测结果 | 证据 |
+- [裂隙鳐完整第一人称](evidence/v0.3.1/duel.mp4)及[逐刻记录](evidence/v0.3.1/duel.log)。普通难度铁套 15 护甲，铁剑、弓、64 箭、盾，命令召唤。开发客户端自动瞄准并使用移动键、原版攻击和射箭，战斗中无指定招式、传送或调血。第一阶段三次单波，第二阶段完成两轮双波，第三轮刚起手时在第 846 tick 击杀，按 20 TPS 为 42.3 秒。消耗 8 箭、盾损 0、玩家全程 20 生命，891 tick 确认移除及进度。222 张采样，5 fps。
+- [霜岩守卫第一人称片段](evidence/v0.3.1/guardian.mp4)取自铁甲铁剑交锋，68 张采样，20/3 fps。另有[场景与姿势](evidence/v0.3.1/suite.log)和[重载](evidence/v0.3.1/reload.log)断言。震荡波从 2.50 格起步，在 18 tick 损失 6，击退至 3.34 格后在 24 tick 再损失 1。三段重击、绕背、出圈、旧档和奖励均通过。
+- 录像由真实客户端连续采样合成，无音轨。普通 FOV，最少粒子，输入自动化。未验证真人操作、听辨、帧时间、完整采集和工作台路线。正式实例只做安装、召唤与共存检查。
+
+## 机制验证
+
+[首轮场景](evidence/v0.3.1/waves.log) · [落点与隔墙复测](evidence/v0.3.1/tune.log) · [同场](evidence/v0.3.1/screenshots/both.png) · [单波](evidence/v0.3.1/screenshots/gap.png) · [双波](evidence/v0.3.1/screenshots/second.png)
+
+| 项目 | 观测 |
+| --- | --- |
+| 危险区与通道 | 原地裸装 20 → 15，单波只扣一次。移动键走入 4 格缺口及双波斜向路线均为零伤。击落靠近中心的一侧标记后区间从 [-4.5,-0.5] 扩至 [-4.5,1]，原地零伤 |
+| 反击 | 36 / 44 tick 制动。一阶段剑击 180 → 174.24。两次侧移后原落点距离 4.91 格，改为补偿第一段侧移，复测距离 3.12，铁剑 75 → 69.24 |
+| 障碍 | 首次墙体只挡侧列，站在另一列仍受伤。复测移到正前，截断同列且零伤。人工树阵、一级石坡均无嵌入，可步行避让。树丛遮挡时可能只生成一个标记。水面退回单次无伤滑翔 |
+| 保存 | [旧版](evidence/v0.3.1/legacy.log)保留金色阶段并转入新动作。[波中存读](evidence/v0.3.1/resume.log)保留 UUID，清空旧波与幼鳐，安全 30 tick 再起手。切创造后下一刻清空 |
+| 时间轴 | 两波起手相隔 36 tick，各预警 32、移动 32。橙色三角与粉色交叉形使用不同音高。预警、地形和判定均使用 RiftWave |
+
+分项可调整生命、布景及玩家状态，标记击落使用直接玩家伤害事件。首轮测试指令末尾空格造成召唤失败，改用显式空 NBT 后重跑。WAVE 字段依次为场景、tick、动作、年龄、玩家与 Boss 生命、局部横坐标、左右边界、幼鳐数、扩宽掩码、距离及 Boss XYZ。DUEL 第 5 个数值位置沿用旧段号字段，现为缺口方向。旧报告中的俯冲说明只适用于历史版本。
+
+复核用 README 中脚本。仅在可丢弃平地副本 run/saves/RayLab 中写 ray.probe，执行 `gradlew runClient -PrayTest`。waves 保存后自动写 resume，再启动一次验证。tune、legacy、duel31 分别用隔离副本。守卫使用旧入口 -Pprobe。脚本会改写测试世界与背包。
+
+---
+
+# Riftbound 0.3.0 单机验收
+
+2026-12-18。基于 [PR #1](https://github.com/wioo111/Riftbound/pull/1) 的 e366368，范围见 [Issue #2](https://github.com/wioo111/Riftbound/issues/2)。Windows 11、Zulu 17.0.21.1、Gradle 8.8、ForgeGradle 6.0.54、Minecraft 1.20.1、Forge 47.3.0、GeckoLib 4.8.6、Radeon 780M。只测本地单机。
+
+## 生存战
+
+[第一人称连续录像](evidence/v0.3.0/duel.mp4) · [逐刻数据](evidence/v0.3.0/duel.log) · [控制脚本](src/probe/java/dev/riftbound/client/DuelProbe.java)
+
+**自动操作实机通过，真人体验未验证。** 旧世界副本扩建平台，普通难度，铁套 15 护甲，铁剑、弓、64 支箭、副手盾。战前恢复饱食度，玩家从旧存档的 4 生命自然恢复到 20，再执行 `/summon riftbound:rift_ray ~ ~5 ~10`。战斗中客户端自动瞄准并通过正常移动、使用物品和攻击输入操作，无强制选招、改血、传送或额外补给。视角为正常 FOV、最少粒子，录像按每 4 个服务端 tick 一张、5 fps 合成，179 张连续帧，无音轨。程序瞄准和转身速度高于一般玩家，耗时不代表真人难度。
+
+- 180 生命到击杀共 675 tick，按 20 TPS 为 33.75 秒。第 720 tick 已移除并完成进度。消耗 15 箭，10 次箭伤和 20 次剑伤。首轮用移动键横移躲过，其余轮次举盾，盾损 46。三次单冲、二连冲、三连冲对玩家实际扣血均为 0，幼鳐在第 213、284 tick 分别造成 0.88，生命自然恢复到 20。
+- 五个制动窗口内，眼睛到碰撞箱小于 3 格且有视线的时间依次为 23、32、16、40、16 tick。第三次因半血蜕变提前结束，末次因击杀结束。无生命阈值中断的场景分别保留 32、40 tick 制动。
+- [首次尝试](evidence/v0.3.0/platform-failure.log)中玩家追出旧平台跌入虚空。将脚下平台扩大到 91 × 106 格后从新副本重跑。失败记录不计入通关数据。
+
+## 分项实机
+
+1. [最小原型录像](evidence/v0.3.0/m1.mp4)与[日志](evidence/v0.3.0/m1.log)先于完整美术和阶段。召唤、巡航、锁定、俯冲、制动、剑击、再次起飞、避让、击杀和移除均已运行。分项脚本会移动玩家、调整生命和布置地形，和完整生存战分开统计。
+2. [场景日志](evidence/v0.3.0/trials.log)中平地第 125 tick 起手，139 锁定，149 俯冲，157 命中，裸装 20 → 13，仅一次。回转期剑击 180 → 174.24。召援从 226 开始，244、256 各产生一只，追加召唤封顶 3，蜕变清零。召唤物在低顶、和平、露天、重复使用下余量依次为 1、1、0、1。击杀移除、专属掉落和进度均成功。
+3. 侧移、正面盾、插墙、低顶均无损血。Z=6 墙面前包围盒止于 5.999424。人造树林与阶梯石坡均可调位，无实体箱嵌入方块，受阻时未强行出招。低顶保持悬停。额外调用实际扫掠函数，斜向贯穿命中、外接矩形空角未命中，横向偏移 1.69 命中、1.71 未命中。几何样例单列，未当作玩家实战。
+4. [修复前记录](evidence/v0.3.0/fixed-regressions.log)显示盾挡后仍有背击、立即重生延续旧锁定和载入期蜕变抢跑。改为一次接触即消耗该段判定，盾损从 16 降为 8、生命保持 20。切创造或玩家死亡重生后下一刻回巡航，清除锁定，重生后重新蓄力。
+5. [冲刺后加载](evidence/v0.3.0/before.log)、[蜕变 16 tick 后](evidence/v0.3.0/after.log)、[蜕变 36 tick 后](evidence/v0.3.0/finish.log)均为同一 UUID。旧冲刺取消，幼鳐为 0，30 tick 安全期。无玩家时暂停蜕变，重进分别从 17、37 继续，第 25 tick 换色一次，最终可再连冲。
+6. [调位复测](evidence/v0.3.0/arc.log)中二段、三段逐次重锁，蓄力各 16 tick，调位至少 12 tick。三冲命中刻为 401、438、475，生命 20 → 15 → 10 → 5，480 开始制动。为减少近景遮挡，将越过距离从原型 2.65 调至 3.2 格，离开近身区域时优先向外拉升。三次调位第 8 tick 中心距离从 1.88、2.64、1.83 格变为 4.37、4.45、4.40 格，航点有随机性。直接穿越镜头仍会短暂遮屏。
+7. [同场双血条](evidence/v0.3.0/screenshots/both_1350.png)与日志显示守卫挥击、砸地冷却独立于鳐的巡航和蓄力。[旧档和技能](evidence/v0.3.0/suite.log)与[重载](evidence/v0.3.0/reload.log)通过原有断言。旧档 123 生命，刷怪蛋、印记、挥击、重击 12/26/45 tick、武器与掉落正常。震荡波第 18 tick 距离 2.50 格扣 6，第 24 tick 距离 3.34 格再扣 1，符合跨圈预期。
+
+## 画面与构建
+
+[侧方](evidence/v0.3.0/screenshots/side_0418.png) · [背后](evidence/v0.3.0/screenshots/back_0535.png) · [地面锁定](evidence/v0.3.0/screenshots/arc_0432.png) · [展开](evidence/v0.3.0/screenshots/flat_0086.png) · [后掠](evidence/v0.3.0/screenshots/arc_0417.png) · [死亡](evidence/v0.3.0/screenshots/kill_2012.png)
+
+抽查第一人称连续帧，蓝绿腹纹、紫金翼脉、三段翼、双尾和变色血条可辨，未见缺图或整模瞬间翻转。24 根骨骼、227 个立方体、10 段动画、两套贴图和发光遮罩通过资源检查。4 种合成声音检查文件和绑定，未做真人听辨。未手动逐格合成或测试每种整合包。
+
+[clean build](evidence/v0.3.0/build.log)完成 reobfJar。Gradle test 无独立测试源。Python 校验生成一致性、UV、动画、数据文件及 JAR 内容，确认无 Probe 和内嵌 GeckoLib。[正式实例](evidence/v0.3.0/solo.log)只安装交付 JAR 与 GeckoLib，Forge 正式客户端两次进入并保存同一单人世界。首次导入开发世界报告缺少 GeckoLib 示例注册项，无 Riftbound 缺项，保存后再次进入未重现。录像来自 runClient。正式包 SHA-256 为 `1ca3d5bc80b4ce09099fbc67d6d4650d0c7f60bc0b63f39cf90bd027f29780f6`。
+
+### 复核
+
+按 README 执行三个检查脚本。日志仅提取测试行、构建结果与启动关键行。RAY 字段依次为运行名、tick、动作、年龄、二阶段、段号、坐标 XYZ、锁定 XYZ、实际位移 XYZ、玩家与 Boss 生命、中心距离、原版水平碰撞标记和移除标记。自定义截断发生在原版移动前，隔墙结果另记 wallStop。DUEL 省略运行名，生命后记录能否近战和玩家坐标。HIT 记录伤害事件、目标、直接来源、伤害及当时的主 Boss 动作。
+
+仅在一次性测试世界中使用 `gradlew runClient -PrayTest`。将平坦世界副本放入 run/saves/RayLab，确保原点附近地面 Y=63，在其根目录创建 UTF-8 无 BOM 的 ray.probe。写 trials 后依次启动四次，标记自动推进到 before、after、finish。另用新副本分别写 arc 或 duel 运行调位与完整生存战。脚本会改动测试世界、清空背包及更改规则。m1 录像对应开发早期原型。旧验收记录保留如下。
+
+---
+
+# Riftbound 0.2.0 单人生存验收
+
+2026-12-18，Windows 11 x64，Zulu JDK 17.0.21.1，Minecraft Java 1.20.1，Forge 47.3.0，GeckoLib Forge 4.8.6，ForgeGradle 6.0.54，Gradle 8.8。客户端使用 AMD Radeon 780M，OpenGL 4.6。普通难度，单人世界，未开放局域网，未启动独立服。
+
+## 构建与证据
+
+- [完整构建](evidence/v0.2.0/build.log)执行 clean build 和 reobfJar，8 个任务成功。Gradle test 显示 NO-SOURCE，测试由 Python 断言和开发客户端中的单人验收脚本执行。
+- [安装 JAR](artifacts/riftbound-0.2.0.jar) 的 SHA-256 为 `7f7c9eb20fc7503d1cde7b98d0e3d61541071696f22041b9943faf1b01e25e3d`。已检查归档和资源内容，未包含验收类及 GeckoLib 本体。
+- [单人战斗逐 tick 日志](evidence/v0.2.0/suite.log)、[重启读档日志](evidence/v0.2.0/reload.log)、[实机截图目录](evidence/v0.2.0/screenshots/)。日志保留 QA 行、启动与存档结果。旧版证据仍在 evidence 根目录。
+- 运行的客户端来自 runClient 的开发类路径。打包产物做了归档检查，未另装进第三方启动器。测试使用单人世界内置服务端，记录实际玩家生命、实体位置、动画骨骼和掉落。
+
+## 基线审查与回归
+
+审查基线 main 的 3aeb02c，检查 Java、构建配置、生成器、资源文件、原报告和限制。复核旧版 combat.log、local.log、独立服历史日志及两组共 14 张截图。旧日志中第一次遭遇的实际扣血为 6、10 点。旧版固定交替、单个命中点和按正负号选动画限制了扩展。第一人称近拍也会遮挡落拳和倒地。新测试额外使用第三人称并在动作截图时隐藏镜头前的玩家模型，保留原始游戏画面与 HUD，铁甲段使用第一人称。
+
+复用上一版本保存的世界副本，在当前客户端读到守卫 42a2df92-b1cc-4f4b-9cda-23bd79b88d3f、生命 123。保留原实体和 SlamNext 偏好，进入生存后首招砸地，命中后生命从 20 降到 10。普通 /summon、创造刷怪蛋对应的 useOn、中文 Boss 条、索敌、追击、受击、死亡及移除均有运行记录。
+
+## 技能与闪避
+
+单项用例通过设置距离、起始生命和其他技能的冷却来控制首招，使用真实选招、计时和伤害代码。闪避用例在指定时刻移动测试玩家，测的是空间判定，不代表真人反应速度。下表统计每个用例的首个动作，后续追击单独记录。
+
+| 动作 | 实测 | 证据 |
 | --- | --- | --- |
-| 构建 | Gradle build 成功，执行 reobfJar。安装包包含模型、动画、语言与贴图，未打入测试记录器 | [构建日志](evidence/build.log) |
-| 客户端 | runClient 启动并进入世界，正常退出后 Gradle 成功。中文血条、岩甲、眼睛和胸部晶体可见，未发现缺失贴图 | [单人游戏截图](evidence/singleplayer/idle.png) |
-| 独立服 | 官方安装器创建的 Forge 进程加载正式 JAR 和 GeckoLib，监听本机回环，启动到 Done，已停服 | [独立服日志节选](evidence/server.log) |
-| 指令和索敌 | summon 成功。创造玩家切换生存后，守卫从 (0.5,64,0.5) 追到约 (1,64,8.74)，玩家生命 20→14→4 | [移动及血量记录](evidence/combat.log) |
-| 六段动画 | 读取实际渲染器的右臂、躯干、右腿、根骨骼，确认待机起伏、行走摆腿、挥击抬臂、砸地举臂和俯身、受击后仰与死亡倒地 | [七张实机截图](evidence/combat/) |
-| 死亡和移除 | 第一轮验收通过命令击杀，后续单人验收用 135 点伤害杀死 123 HP 守卫。死亡计时结束后在本地 tick 6676 记录移除 | [本地逐 tick 记录](evidence/local.log) |
-| 保存与重新加载 | 执行 save-all flush，停服后复制该世界到单人存档 RiftboundLab，重新启动客户端读档，UUID 四个整数与存档前相同，生命 123，SlamNext=true。读档后第一招确为砸地 | [保存](evidence/server.log) · [读档](evidence/local.log) |
-| 刷怪蛋 | 单人世界用玩家主手物品调用原版刷怪蛋 useOn，返回 CONSUME，点击处生成 1 只 240 HP 守卫 | [RIFT_EGG 记录](evidence/local.log) |
+| 挥击 | 第 10 tick 损失 6 点。起手后绕到背面未命中 | [预警](evidence/v0.2.0/screenshots/swing-warn.png) · [挥击](evidence/v0.2.0/screenshots/swing10.png) |
+| 砸地 | 第 20 tick 损失 10 点。离开半径 5 格后未命中 | [举臂](evidence/v0.2.0/screenshots/slam-rise.png) · [砸地](evidence/v0.2.0/screenshots/slam20.png) |
+| 冰晶突刺 | 8 格外第 23 tick 损失 8 点。横移出冰道未命中 | [冰道](evidence/v0.2.0/screenshots/spike-warn.png) · [冰晶](evidence/v0.2.0/screenshots/spike23.png) |
+| 冲锋 | 第 18–28 tick 移动检测，8 格目标第 25 tick 损失 9 点，全程只命中一次。侧移未命中 | [路径](evidence/v0.2.0/screenshots/charge-warn.png) · [冲锋](evidence/v0.2.0/screenshots/charge23.png) |
+| 震荡波 | 2.5、4.5、7 格三个起点分别在第 18、24、30 tick 首次损失 6、7、8 点。内圈击退进入中圈另掉 1 点。第 20 tick 从 5 格移回 2.3 格可避开整轮 | [内圈](evidence/v0.2.0/screenshots/wave18.png) · [中圈](evidence/v0.2.0/screenshots/wave24.png) · [外圈](evidence/v0.2.0/screenshots/wave30.png) |
+| 冰甲强化 | 第 19 tick 生效。相同 10 点输入伤害，强化前实际损血 8.80，强化后 4.35 | [冰甲](evidence/v0.2.0/screenshots/armor.png) |
+| 连续重击 | 第 12、26、45 tick 独立结算，生命依次 20→15→10→1。提前退远后全段未命中 | [第一击](evidence/v0.2.0/screenshots/combo12.png) · [第二击](evidence/v0.2.0/screenshots/combo26.png) · [终击](evidence/v0.2.0/screenshots/combo45.png) |
+| 觉醒 | 119 点生命时进入转换，第 24 tick 切换晶体材质和紫色血条。第 1336 tick 起手，第 1389 tick 自动接震荡波 | [转换前](evidence/v0.2.0/screenshots/awaken-warn.png) · [觉醒后](evidence/v0.2.0/screenshots/awaken.png) |
 
-## 伤害时刻
+石墙场景中，守卫未隔墙冲锋。它绕过 z=4 的墙，到 z=6.93 后于第 1478 tick 开始挥击，第 1488 tick 命中。测试按守卫与墙的位置区分遮挡和绕行后的合法攻击。
 
-以下取自单人世界内置服务端每个 tick 结束时的实际状态。RIFT_SERVER 的三列是世界时间、同步帧、玩家生命。正帧为挥击，负帧为砸地，经过时间等于绝对值减一。
+## 生存、死亡与存档
 
-| 招式 | 起手 tick | 扣血 tick | 差值 | 关键帧 | 实际生命 |
-| --- | --- | --- | --- | --- | --- |
-| 砸地 | 6557 | 6577 | 20 | 1.00 秒 | 20→10 |
-| 挥击 | 6625 | 6635 | 10 | 0.50 秒 | 10→4 |
+- **铁甲铁剑**。玩家 15 点护甲，关闭自然恢复，不走位、无盾，3 格内攻击冷却完成时用铁剑还击。选招不设限制。第 1525、1587、1640、1690 tick 依次受到突刺、冲锋、挥击、砸地，生命 20→15.52→10.30→7.18→1.18，守卫由 240 降至 201.60。测试在低血量停止。该结果表明站定换血代价高，不能据此推断真人胜率。
+- **召唤与奖励**。刷怪蛋和印记分别消耗一次并生成一只守卫，附近再次使用印记返回 FAIL，物品保留。两条配方均在 RecipeManager 中找到。首次收尾测试把守卫设为 5 点生命，铁剑实伤 4.8，剩 0.2，未触发错误奖励。第二轮单独将守卫设为 4 点生命，玩家铁剑致死，死亡计时至 20，实体移除，掉落 1 个冰川之心，首次击杀进度完成。使用测试发放的凛冬裂刃命中僵尸，目标余血 13.224，缓慢生效，立即再用返回 FAIL。
+- **重启**。在连续重击第 16 tick 退出客户端，保存时 UUID 为 422b66ed-c34a-4b2e-a842-efa0d7339095，110 点生命，二阶段，写入 20 tick 恢复。再次 runClient 加载同一世界，UUID、生命和阶段一致，动作 NONE，连击冷却剩 85 tick，未重演剩余伤害。玩家首次载入后采样时公共恢复已归零，未逐 tick 测定读档前的 20 tick。
+- **画面**。检查 14 骨骼、135 个立方体、12 段动画与四套图集。对照截图和实际骨骼曲线检查抬臂、躯干下沉、步态、倒地与收招。未看到缺失贴图或持续的肢体错位。逐 tick 断言检查同一动作连续采样的右臂和躯干变化，未见异常突跳。手部和肩甲仍有近景遮挡。见 [待机](evidence/v0.2.0/screenshots/idle.png)、[移动](evidence/v0.2.0/screenshots/walk.png)、[受击](evidence/v0.2.0/screenshots/hurt.png)、[死亡](evidence/v0.2.0/screenshots/death.png)。
 
-RIFT_DATA 依次记录客户端世界时间、游戏模式、距离、玩家生命、守卫生命、同步帧、受击计时、死亡计时、右臂 X 旋转、躯干 X 旋转、躯干 Y 位移、右腿 X 旋转、根骨骼 X 旋转。角度单位为弧度。实际客户端在 6577 和 6635 收到扣血，下一次采样分别读到 -21 和 11。砸地时躯干已从 -6.496 下沉至 -7。服务端命中与资源时间轴精确一致，客户端采样存在约 1 tick 差异。未测试公网或多名真人同时受击。
+## 复核
 
-## 修复记录与复现
+```powershell
+python tools/check.py artifacts/riftbound-0.2.0.jar
+python tools/check_encounter.py
+```
 
-首次编译的仓库过滤阻止了 GeckoLib 映射产物解析。放开本地 flatDir 限制后通过。首次 runClient 的 TextureManagerMixin 注入失败，已为开发环境启用 refmap 重映射。第一次战斗录到正确伤害但动作仍在播放行走或待机，已保留 GeckoLib 过渡帧零点，仅在 RUNNING 状态对齐服务器进度。修复后重新构建并实测，检查脚本增加了攻击姿势断言。首次超平坦生成提示缺少 layers，补齐配置后后续加载正常。有一次本机握手超时，重新启动开发客户端后成功连接，未确定超时原因。
+QA T 各列为场景、测试 tick、动作、经过 tick、玩家生命、守卫生命、距离、守卫 Z、二阶段、冰甲、死亡计时。QA C 各列为场景、动作、经过 tick、右臂 X 旋转、躯干 X 旋转、躯干 Y 位移、右腿和根骨骼 X 旋转、受击和死亡计时。角度为弧度，死亡动作覆盖记录中的技能。
 
-使用 `python tools/check.py build/libs/riftbound-0.1.0-alpha.jar evidence/combat.log` 验证资源、归档及战斗采样。evidence 中的日志为保留原始数据行的节选。判定服务器伤害时刻以 local.log 中 RIFT_SERVER 为准。
-
-日常本地游玩直接运行 `gradlew.bat runClient`。验收专用的 `-Pprobe` 选择单人存档 RiftboundLab，仅带 riftbound.probe 标记的测试副本启用自动战斗。使用一次性平地测试世界，先铺设 y=63 的平台，在 (0.5,64,7.5) 召唤带 {Health:123.0f,SlamNext:1b} 的守卫并保存。该脚本会改变测试玩家的模式、位置和手持物品。独立服辅助脚本 tools/encounter.py 不参与常规运行。
+如需复现实机测试，使用一次性平坦世界副本 run/saves/Riftbound02。准备 y=63 平台和位于 (0.5,64,7.5)、Health=123、SlamNext=1b 的旧版守卫，存档根目录写入内容为 suite02 的 riftbound.probe。运行两次 `gradlew.bat runClient -Pprobe`，第一轮结束会将标记改为 reload02，第二轮完成后移除。该模式重置背包、场地、进度和实体，严禁在个人存档启用。普通 runClient 不编译这段代码。

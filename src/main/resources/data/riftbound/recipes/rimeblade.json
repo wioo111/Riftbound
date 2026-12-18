@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "  H",
+    " D ",
+    "S  "
+  ],
+  "key": {
+    "H": {
+      "item": "riftbound:glacier_heart"
+    },
+    "D": {
+      "item": "minecraft:diamond"
+    },
+    "S": {
+      "item": "minecraft:stick"
+    }
+  },
+  "result": {
+    "item": "riftbound:rimeblade"
+  }
+}

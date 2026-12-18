@@ -1,0 +1,23 @@
+KIT (0.5, 64.0, 18.5) hp=4.0 armor=0 iron_sword bow 64 shield
+HIT 24 RiftRay Arrow 9.68 CRUISE 24
+HIT 46 RiftRay Arrow 9.68 WINDUP 6
+HIT 79 RiftRay ServerPlayer 5.7599998 BRAKE 2
+HIT 90 RiftRay ServerPlayer 4.9746084 BRAKE 13
+HIT 103 RiftRay ServerPlayer 5.7599998 BRAKE 26
+HIT 116 RiftRay ServerPlayer 5.7599998 CRUISE 7
+HIT 144 RiftRay Arrow 7.744 CALL 3
+HIT 166 RiftRay Arrow 7.744 CALL 25
+HIT 206 RiftRay Arrow 4.7 WINDUP 17
+HIT 224 ServerPlayer RayPup 0.88 DIVE 11
+HIT 228 RiftRay ServerPlayer 5.7599998 BRAKE 2
+HIT 241 RiftRay ServerPlayer 5.7599998 BRAKE 15
+HIT 254 RiftRay ServerPlayer 5.7599998 BRAKE 28
+HIT 284 ServerPlayer RayPup 0.88 CRUISE 27
+HIT 290 RiftRay Arrow 9.68 WINDUP 0
+HIT 298 ServerPlayer RayPup 0.88 WINDUP 8
+HIT 308 RiftRay Arrow 3.68 WINDUP 18
+DUEL 310 MOLT 1 false 0 -0.81 69.86 27.10 0.00 0.00 0.00 0.00 0.00 0.00 20.00 87.56 false 2.51 62.68 20.17
+DUEL 315 MOLT 6 false 0 -0.81 69.86 27.10 0.00 0.00 0.00 0.00 0.00 0.00 20.00 87.56 false 2.56 59.22 20.36
+DUEL 370 MOLT 26 true 0 -0.81 69.86 27.10 0.00 0.00 0.00 0.00 0.00 0.00 20.00 87.56 false 2.61 -54.54 20.64
+HIT 372 ServerPlayer world 120.0 MOLT 26
+RESULT 417 hp=0.0 arrows=0 shield=0 removed=true adv=false

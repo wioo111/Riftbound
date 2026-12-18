@@ -1,0 +1,4 @@
+CASE legacy 1 c20239f6-ce64-4ecf-99ee-ef1618021960 CRUISE 0 gold=true pups=0 hp=5.0
+CASE legacy 30 c20239f6-ce64-4ecf-99ee-ef1618021960 CRUISE 29 gold=true pups=0 hp=5.0
+CASE legacy 60 c20239f6-ce64-4ecf-99ee-ef1618021960 WEAVE 29 gold=true pups=2 hp=5.0
+BUILD SUCCESSFUL in 1m 43s

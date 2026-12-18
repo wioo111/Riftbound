@@ -27,9 +27,18 @@ public final class GuardianRenderer extends GeoEntityRenderer<FroststoneGuardian
     private static final class Model extends GeoModel<FroststoneGuardian> {
         private static final ResourceLocation GEO = new ResourceLocation("riftbound", "geo/froststone_guardian.geo.json");
         private static final ResourceLocation SKIN = new ResourceLocation("riftbound", "textures/entity/froststone_guardian.png");
+        private static final ResourceLocation RAGE = variant("awakened");
+        private static final ResourceLocation ICE = variant("armored");
+        private static final ResourceLocation ICE_RAGE = variant("armored_awakened");
+        private static ResourceLocation variant(String suffix) {
+            return new ResourceLocation("riftbound","textures/entity/froststone_guardian_"+suffix+".png");
+        }
         private static final ResourceLocation CLIPS = new ResourceLocation("riftbound", "animations/froststone_guardian.animation.json");
         public ResourceLocation getModelResource(FroststoneGuardian entity) { return GEO; }
-        public ResourceLocation getTextureResource(FroststoneGuardian entity) { return SKIN; }
+        public ResourceLocation getTextureResource(FroststoneGuardian entity) {
+            if (entity.armored()) return entity.second() ? ICE_RAGE : ICE;
+            return entity.second() ? RAGE : SKIN;
+        }
         public ResourceLocation getAnimationResource(FroststoneGuardian entity) { return CLIPS; }
     }
 }

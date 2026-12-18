@@ -1,0 +1,56 @@
+6a7b96faf47ff6f925a0934795a3a61fca098fb82881f5be5b48bb6e18ab4019  geckolib-forge-1.20.1-4.8.6.jar
+1ca3d5bc80b4ce09099fbc67d6d4650d0c7f60bc0b63f39cf90bd027f29780f6  riftbound-0.3.0.jar
+Session 1
+Found valid mod file geckolib-forge-1.20.1-4.8.6.jar with {geckolib} mods - versions {4.8.6}
+Found valid mod file riftbound-0.3.0.jar with {riftbound} mods - versions {0.3.0}
+[08:14:47] [modloading-worker-0/INFO] [ne.mi.co.ForgeMod/FORGEMOD]: Forge mod loading, version 47.3.0, for MC 1.20.1 with MCP 20230612.114412
+[08:14:57] [Render thread/ERROR] [ne.mi.re.GameData/REGISTRIES]: Unidentified mapping from registry minecraft:block
+[08:14:57] [Render thread/ERROR] [ne.mi.re.GameData/REGISTRIES]: Unidentified mapping from registry minecraft:entity_type
+[08:14:57] [Render thread/ERROR] [ne.mi.re.GameData/REGISTRIES]: Unidentified mapping from registry minecraft:item
+[08:14:57] [Render thread/ERROR] [ne.mi.re.GameData/REGISTRIES]: Unidentified mapping from registry minecraft:sound_event
+    geckolib:jack_in_the_box_music
+Missing minecraft:item:
+    geckolib:bat_spawn_egg
+    geckolib:bike_spawn_egg
+    geckolib:cool_kid_spawn_egg
+    geckolib:fake_glass_spawn_egg
+    geckolib:fertilizer
+    geckolib:gecko_armor_boots
+    geckolib:gecko_armor_chestplate
+    geckolib:gecko_armor_helmet
+    geckolib:gecko_armor_leggings
+    geckolib:gecko_habitat
+    geckolib:gremlin_spawn_egg
+    geckolib:jack_in_the_box
+    geckolib:mutant_zombie_spawn_egg
+    geckolib:parasite_spawn_egg
+    geckolib:race_car_spawn_egg
+    geckolib:wolf_armor_boots
+    geckolib:wolf_armor_chestplate
+    geckolib:wolf_armor_helmet
+    geckolib:wolf_armor_leggings
+Missing minecraft:block:
+    geckolib:fertilizer
+    geckolib:gecko_habitat
+Missing minecraft:entity_type:
+    geckolib:bat
+    geckolib:bike
+    geckolib:cool_kid
+    geckolib:fake_glass
+    geckolib:gremlin
+    geckolib:mutant_zombie
+    geckolib:parasite
+    geckolib:race_car
+[08:14:57] [Render thread/ERROR] [ne.mi.re.GameData/REGISTRIES]: There are unidentified mappings in this world - we are going to attempt to process anyway
+[08:15:00] [Server thread/INFO] [minecraft/IntegratedServer]: Starting integrated minecraft server version 1.20.1
+[08:15:04] [Server thread/INFO] [minecraft/PlayerList]: Dev[local:E:30160ab6] logged in with entity id 6 at (-0.046148945150807905, 64.0, 11.3226156471992)
+[08:15:04] [Render thread/INFO] [minecraft/AdvancementList]: Loaded 33 advancements
+[08:15:26] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+Session 2
+Found valid mod file geckolib-forge-1.20.1-4.8.6.jar with {geckolib} mods - versions {4.8.6}
+Found valid mod file riftbound-0.3.0.jar with {riftbound} mods - versions {0.3.0}
+[08:15:59] [modloading-worker-0/INFO] [ne.mi.co.ForgeMod/FORGEMOD]: Forge mod loading, version 47.3.0, for MC 1.20.1 with MCP 20230612.114412
+[08:16:11] [Server thread/INFO] [minecraft/IntegratedServer]: Starting integrated minecraft server version 1.20.1
+[08:16:15] [Server thread/INFO] [minecraft/PlayerList]: Dev[local:E:68c6926e] logged in with entity id 7 at (-3.909186700121538, 64.0, 9.291520210363492)
+[08:16:16] [Render thread/INFO] [minecraft/AdvancementList]: Loaded 33 advancements
+[08:16:23] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
