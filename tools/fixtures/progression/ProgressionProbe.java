@@ -10,6 +10,7 @@ public final class ProgressionProbe {
     private static Class<?> minecraft, playerType;
     private static long poll;
     private static ProgressionRecording recording;
+    private static BenchmarkInput benchmark;
 
     public static void premain(String options, Instrumentation instrumentation) {
         if (!Files.isRegularFile(Path.of("riftbound-progression-test"))) return;
@@ -43,6 +44,7 @@ public final class ProgressionProbe {
     private static void frame(Object event) {
         try {
             if (!event.getClass().getField("phase").get(event).toString().equals("END")) return;
+            if (benchmark != null) benchmark.frame();
             if (recording != null) {
                 Object current = minecraft.getMethod("m_91087_").invoke(null);
                 recording.frame(call(current, "m_91385_"));
@@ -58,6 +60,11 @@ public final class ProgressionProbe {
             for (String line : lines) {
                 if (line.startsWith("cmd ") || line.startsWith("measure ")) {
                     ((java.util.concurrent.Executor) server).execute(() -> serverTask(server, line));
+                } else if (line.startsWith("benchmark_start ") && benchmark == null) {
+                    benchmark = new BenchmarkInput(minecraft, client, line);
+                } else if (line.equals("benchmark_stop") && benchmark != null) {
+                    benchmark.stop();
+                    benchmark = null;
                 } else if (line.equals("use")) {
                     Method use = minecraft.getDeclaredMethod("m_91277_");
                     use.setAccessible(true);
