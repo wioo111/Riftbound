@@ -1,6 +1,7 @@
 package dev.riftbound;
 
 import java.util.*;
+import dev.riftbound.combat.WormPath;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.*;
@@ -148,10 +149,12 @@ public final class Eater extends Monster implements GeoEntity {
         entityData.set(PITCH,(float)Math.atan2(v.y,v.horizontalDistance()));
     }
     private void follow(Eater prev) {
-        Vec3 dir=prev.position().subtract(position()).normalize();
-        if(dir.lengthSqr()<.1) dir=new Vec3(0,1,0);
-        setPos(prev.position().subtract(dir.scale(spacing())));
-        orient(dir);
+        var pose=WormPath.rigidFollower(new WormPath.Point(prev.getX(),prev.getY(),prev.getZ()),
+            new WormPath.Point(getX(),getY(),getZ()),spacing());
+        var p=pose.position();
+        setPos(p.x(),p.y(),p.z());
+        entityData.set(YAW,pose.yaw());
+        entityData.set(PITCH,pose.pitch());
     }
     private void burrow(Player target,int slot) {
         age++;
