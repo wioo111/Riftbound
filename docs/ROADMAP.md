@@ -1,0 +1,22 @@
+# Riftbound 路线图
+
+以仓库审查时的源码与已保存证据为准。远端合并和发布以实际 PR 与版本记录确认。
+
+| 版本 | 内容 | 仓库状态与验收 |
+| --- | --- | --- |
+| 0.1.0-alpha | 霜岩守卫原型 | Git 基线 `3aeb02c`；[早期客户端截图](../evidence/singleplayer/) |
+| 0.2.0 | 霜岩守卫阶段、地面技能、召唤和奖励 | `e366368`；[PR #1](https://github.com/wioo111/Riftbound/pull/1)、[安装 JAR](../artifacts/riftbound-0.2.0.jar)、[历史记录](../evidence/v0.2.0/) |
+| 0.3.0 | 裂隙鳐巡航俯冲、蜕变、同场回归 | `ea5b920`；[Issue #2](https://github.com/wioo111/Riftbound/issues/2)、[安装 JAR](../artifacts/riftbound-0.3.0.jar)、[历史记录](../evidence/v0.3.0/) |
+| 0.3.1 | 裂隙鳐裂隙波与安全通道 | [安装 JAR](../artifacts/riftbound-0.3.1.jar)、[验收证据](../evidence/v0.3.1/) |
+| 0.4.0 预览 | 共享飞行追击、克苏鲁之眼与奖励 | [飞行追击 PR #5](https://github.com/wioo111/Riftbound/pull/5)、[新 Boss PR #6](https://github.com/wioo111/Riftbound/pull/6)、[安装 JAR](../artifacts/riftbound-0.4.0.jar)、[验收证据](../evidence/v0.4.0/) |
+| 后续 Boss | 角色与版本待任务明确 | 依次完成调研、差异化、资源、行为、生存闭环、实机和独立 PR |
+
+## 待接续
+
+- 霜岩守卫补齐从材料采集到击杀、实际合成的完整生存证据，检查地面预警与第一人称遮挡。
+- 裂隙鳐补齐鳐翅用途，延续波带地形边界、旧档和同场回归。
+- 后续正式交付补齐不同装备、真人测试、正式 JAR 连续战斗录像和可复核性能采样。新 Boss 接入统一检查并增补其本轮测试证据。
+
+详细状态见 [Boss 注册表](BOSS_REGISTRY.md)、[历史测试报告](../TEST_REPORT.md) 和 [已知问题](../KNOWN_ISSUES.md)。
+
+0.4.0 独立分支已接入克苏鲁之眼。重点复核困难四连冲、近景遮挡、夜战可读性和真人难度。

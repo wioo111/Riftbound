@@ -1,0 +1,11 @@
+# 霜岩守卫 · 资源
+
+| 资源 | 来源与维护位置 |
+| --- | --- |
+| 模型、骨架与 UV | [可导入 Blockbench 的几何 JSON](../../../src/main/resources/assets/riftbound/geo/froststone_guardian.geo.json)，历史检查为 14 骨骼、135 立方体 |
+| 材质 | [实体贴图目录](../../../src/main/resources/assets/riftbound/textures/entity/)，常态、冰甲、觉醒和冰甲觉醒四套图集 |
+| 动画 | [GeckoLib 动画 JSON](../../../src/main/resources/assets/riftbound/animations/froststone_guardian.animation.json)，12 段，含待机、步态、受击、死亡及八种技能动作 |
+| 生成源 | [守卫生成器](../../../tools/bosses/froststone_guardian.py)、[骨架与图集工具](../../../tools/rig.py)、[生存资源脚本](../../../tools/survival.py) |
+| 声音 | `Encounter` 和 `FrostSigil` 调用原版 SoundEvents |
+
+原创建模、贴图、动作和物品图标由程序生成，项目保留自有资源全部权利。当前资料记录了四套阶段图集，独立发光层和标准正背侧三视图缺少交付证据。[历史实机截图](../../../evidence/v0.2.0/screenshots/)

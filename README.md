@@ -78,10 +78,8 @@ python tools/dependencies.py
 ```powershell
 python -m pip install -r tools/requirements.txt
 python tools/generate.py
-.\gradlew.bat build
-python tools/check.py build/libs/riftbound-0.4.0.jar
-python tools/check_encounter.py evidence/v0.3.1/suite.log evidence/v0.3.1/reload.log
-python tools/check_waves.py
+python tools/verify_bosses.py build
+python tools/verify_bosses.py history
 ```
 
 - `combat/RayEncounter` 管理阶段、动作、锁定和存档。`RayFlight` 选择航点并截断受阻位移。`RiftWave` 为服务端与客户端共享局部坐标、波前推进、地形和通道边界。`RayAnimations`、`client/RayRenderer` 和 `tools/bosses/rift_ray.py` 独立负责动作播放、模型绑定和资源生成。替换外观时保留骨骼及动画名。
@@ -94,3 +92,9 @@ python tools/check_waves.py
 工程从 [Forge 官方 MDK](https://maven.minecraftforge.net/net/minecraftforge/forge/1.20.1-47.3.0/forge-1.20.1-47.3.0-mdk.zip) 初始化，保留其 LICENSE.txt 和 CREDITS.txt。Gradle Wrapper 遵循原许可。GeckoLib 4.8.6 采用 MIT 许可，独立下载并校验 SHA-512。Riftbound 自有代码与美术资源保留全部权利。
 
 [验收报告](TEST_REPORT.md) · [已知问题](KNOWN_ISSUES.md)
+
+## 长期开发
+
+[仓库开发规范](AGENTS.md) · [Boss 注册表](docs/BOSS_REGISTRY.md) · [测试入口](docs/TESTING.md) · [路线图](docs/ROADMAP.md)
+
+本页顶部提供 0.4.0 预览包，历史版本一节提供 0.3.1 安装包。各版本的机制与证据见 Boss 注册表。
