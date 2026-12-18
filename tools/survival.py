@@ -45,6 +45,18 @@ for lang,strings in {
           'item.riftbound.frost_sigil','item.riftbound.glacier_heart','item.riftbound.rimeblade',
           'riftbound.kill.title','riftbound.kill.description','riftbound.blocked']
     texts=dict(zip(keys,strings))
+    texts.update({k:v[lang=='en_us'] for k,v in {
+        'entity.riftbound.king_slime':('史莱姆王', 'King Slime'),
+        'entity.riftbound.crown_slime':('王冠小史莱姆', 'Crown Slime'),
+        'item.riftbound.king_slime_spawn_egg':('史莱姆王刷怪蛋', 'King Slime Spawn Egg'),
+        'item.riftbound.slime_crown':('史莱姆皇冠', 'Slime Crown'),
+        'item.riftbound.gel_hopper':('凝胶弹跳鞍', 'Gel Hopper'),
+        'riftbound.king_slime.blocked':('在非和平难度寻找宽敞的干燥平地，远离其他史莱姆王。', 'Find dry, clear ground on non-Peaceful difficulty, away from other kings.'),
+        'riftbound.king_slime.kill':('王冠着地', 'The Crown Falls'),
+        'riftbound.king_slime.desc':('引开史莱姆王的重压，再击败它。', "Evade King Slime's body slam and defeat it."),
+        'riftbound.king_slime.crown_hint':('在开阔平地使用，召唤史莱姆王。', 'Use on open ground to summon King Slime.'),
+        'riftbound.king_slime.hopper_hint':('在地面使用，朝面向弹跳；短时间内减轻一次落地伤害。', 'Use from the ground to bounce forward and soften one landing shortly after.'),
+    }.items()})
     texts['riftbound.sigil.hint']='在开阔地面使用，召唤霜岩守卫' if lang=='zh_cn' else 'Use on open ground to summon a Froststone Guardian'
     texts['riftbound.blade.hint']='右键释放霜风，减速前方敌人 3 秒，冷却 5 秒' if lang=='zh_cn' else 'Use to chill enemies ahead for 3s. Cooldown 5s.'
     texts.update({k:v[lang=='en_us'] for k,v in {
