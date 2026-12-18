@@ -1,0 +1,4 @@
+CASE resume 1 a797f824-dfd1-4f60-9cfa-d6758af28695 CRUISE 0 gold=false pups=0 hp=20.0
+CASE resume 30 a797f824-dfd1-4f60-9cfa-d6758af28695 CRUISE 29 gold=false pups=0 hp=20.0
+CASE resume 60 a797f824-dfd1-4f60-9cfa-d6758af28695 WEAVE 29 gold=false pups=2 hp=20.0
+BUILD SUCCESSFUL in 1m 32s

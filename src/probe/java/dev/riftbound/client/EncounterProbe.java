@@ -263,6 +263,8 @@ public final class EncounterProbe {
             label,b.action().clip,age,arm.getRotX(),model.getBone("torso").get().getRotX(),
             model.getBone("torso").get().getPosY(),model.getBone("right_leg").get().getRotX(),
             model.getBone("root").get().getRotX(),b.hurtTime,b.deathTime);
+        if (label.equals("iron") && shots.add("guard_"+elapsed/3))
+            Screenshot.grab(mc.gameDirectory,"guard_"+elapsed/3+".png",mc.getMainRenderTarget(),m->{});
         String key=null;
         if (b.deathTime>=14) key="death";
         else if (b.hurtTime>=4 && b.hurtTime<=7 && b.action()==NONE) key="hurt";

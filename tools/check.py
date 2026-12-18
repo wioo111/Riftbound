@@ -1,6 +1,7 @@
 """Validate the shipped resource graph and optional production JAR."""
 import hashlib, json, re, sys, zipfile, subprocess
 from pathlib import Path
+from tomllib import loads as load_toml
 from PIL import Image
 
 root = Path(__file__).resolve().parents[1]
@@ -9,7 +10,7 @@ def normalized(f, data):
     return data.replace(b'\r\n',b'\n') if f.suffix=='.json' else data
 
 def digest():
-    return {f:hashlib.sha256(normalized(f,f.read_bytes())).hexdigest() for f in (root/'src/main/resources').rglob('*') if f.is_file() and f.suffix in ('.json','.png')}
+    return {f:hashlib.sha256(normalized(f,f.read_bytes())).hexdigest() for f in (root/'src/main/resources').rglob('*') if f.is_file() and f.suffix in ('.json','.png','.ogg')}
 
 before = digest()
 subprocess.run([sys.executable,str(root/'tools/generate.py')],check=True)
@@ -50,13 +51,58 @@ for f in before:
 for name in ('armored','awakened','armored_awakened'):
     assert Image.open(assets/f'textures/entity/froststone_guardian_{name}.png').size==image.size
 print('PASS deterministic resources, hierarchy, textures, UV bounds, clips, events and durations')
+ray = json.loads((assets/'geo/rift_ray.geo.json').read_bytes())['minecraft:geometry'][0]
+width,height = (ray['description']['texture_'+k] for k in ['width','height'])
+names=set()
+for bone in ray['bones']:
+    assert bone['name'] not in names and (bone['name']=='root' or bone['parent'] in names)
+    names.add(bone['name'])
+    for cube in bone.get('cubes', []):
+        u,v=cube['uv']
+        w,h,d=cube['size']
+        assert min(w,h,d)>0 and min(u,v)>=0 and u+2*(w+d)<=width and v+h+d<=height
+for side in ('left','right'):
+    assert {'root','bank','body','lantern',*(side+'_'+k for k in ('root','mid','tip','tail0','tail4'))} <= names
+for suffix in ('','_gold'):
+    for mask in ('','_glowmask'):
+        tex=Image.open(assets/f'textures/entity/rift_ray{suffix}{mask}.png')
+        assert tex.size==(width,height) and tex.getbbox()
+clips=json.loads((assets/'animations/rift_ray.animation.json').read_bytes())['animations']
+assert set(clips)==set('hover weave turn call windup windup_fast dive brake molt hurt death'.split())
+for key,ticks in dict(call=36,windup=24,windup_fast=16,dive=14,brake=40,molt=50).items():
+    assert round(clips[key]['animation_length']*20)==ticks
+for name,clip in clips.items():
+    assert clip['bones'].keys() <= names
+    for bone in clip['bones'].values():
+        for frames in bone.values():
+            assert min(map(float,frames))==0 and max(map(float,frames))<=clip['animation_length']
+sounds=json.loads((assets/'sounds.json').read_bytes())
+assert set(sounds)==set('ray_lock ray_call ray_rush ray_molt'.split())
+for lang in ('zh_cn','en_us'):
+    items=json.loads((assets/f'lang/{lang}.json').read_bytes())
+    assert {'entity.riftbound.rift_ray','item.riftbound.sky_lure','item.riftbound.rift_fin'} <= items.keys()
+    for sound in sounds.values():
+        assert items[sound['subtitle']]
+        assert (assets/'sounds'/(sound['sounds'][0].split(':')[1]+'.ogg')).read_bytes().startswith(b'OggS')
+data=assets.parents[1]/'data/riftbound'
+assert json.loads((data/'recipes/sky_lure.json').read_bytes())['result']['item']=='riftbound:sky_lure'
+assert b'riftbound:rift_fin' in (data/'loot_tables/entities/rift_ray.json').read_bytes()
+assert b'riftbound:rift_ray' in (data/'advancements/break_dive.json').read_bytes()
+print('PASS ray skeleton, UV, phase skins, glow masks, actions, sound bindings, recipe, loot, advancement')
+properties = dict(
+    line.split('=', 1)
+    for line in (root/'gradle.properties').read_text(encoding='utf-8').splitlines()
+    if '=' in line and not line.lstrip().startswith('#')
+)
 for arg in sys.argv[1:]:
     path=Path(arg)
     if path.suffix=='.jar':
         with zipfile.ZipFile(path) as jar:
             assert not jar.testzip()
-            assert b'0.2.0' in jar.read('META-INF/mods.toml')
-            assert not any('EncounterProbe' in key or key.startswith('software/bernie') for key in jar.namelist())
+            mods = load_toml(jar.read('META-INF/mods.toml').decode('utf-8'))['mods']
+            assert any(mod['modId']==properties['mod_id'] and mod['version']==properties['mod_version']
+                       for mod in mods)
+            assert not any('Probe' in key or key.startswith('software/bernie') for key in jar.namelist())
             assert b'dev/riftbound' in jar.read('dev/riftbound/Riftbound.class')
             for f in before:
                 assert normalized(f,f.read_bytes())==normalized(f,jar.read(f.relative_to(assets.parents[1]).as_posix()))

@@ -47,6 +47,25 @@ for lang,strings in {
     texts=dict(zip(keys,strings))
     texts['riftbound.sigil.hint']='在开阔地面使用，召唤霜岩守卫' if lang=='zh_cn' else 'Use on open ground to summon a Froststone Guardian'
     texts['riftbound.blade.hint']='右键释放霜风，减速前方敌人 3 秒，冷却 5 秒' if lang=='zh_cn' else 'Use to chill enemies ahead for 3s. Cooldown 5s.'
+    texts.update({k:v[lang=='en_us'] for k,v in {
+        'riftbound.bearing.back':('后方俯冲','Dive behind'),
+        'riftbound.bearing.left':('左侧俯冲','Dive left'),
+        'riftbound.bearing.right':('右侧俯冲','Dive right'),
+        'riftbound.bearing.above':('上方俯冲','Dive above'),
+        'item.riftbound.sky_lure':('引空哨','Sky Lure'),
+        'item.riftbound.rift_fin':('流光鳐翅','Prismatic Fin'),
+        'entity.riftbound.ray_pup':('幼鳐','Ray Pup'),
+        'riftbound.lure.peaceful':('和平难度下无法召唤裂隙鳐','Cannot summon in Peaceful'),
+        'riftbound.lure.sky':('需要露天场地和足够的起飞空间','Find a clear launch area under open sky'),
+        'riftbound.lure.near':('附近已有裂隙鳐','A Rift Ray is already nearby'),
+        'riftbound.ray.title':('折翼长空','Break the Dive'),
+        'riftbound.ray.desc':('首次击败裂隙鳐','Defeat a Rift Ray'),
+        'riftbound.ray_lock':('裂隙鳐锁定俯冲','Ray locks on'),
+        'riftbound.ray_call':('裂隙鳐鸣叫','Ray calls'),
+        'riftbound.ray_rush':('裂隙鳐破空','Ray dives'),
+        'riftbound.ray_molt':('裂隙鳐蜕变','Ray molts')}.items()})
+    texts['entity.riftbound.rift_ray']='裂隙鳐' if lang=='zh_cn' else 'Rift Ray'
+    texts['item.riftbound.rift_ray_spawn_egg']='裂隙鳐刷怪蛋' if lang=='zh_cn' else 'Rift Ray Spawn Egg'
     save('lang/'+lang+'.json',texts)
 
 def recipe(name,pattern,items):
@@ -65,3 +84,25 @@ data('advancements/icebreaker',dict(parent='minecraft:adventure/root',display=di
     rewards=dict(recipes=['riftbound:rimeblade'])))
 data('advancements/sigil_recipe',dict(criteria=dict(find=dict(trigger='minecraft:inventory_changed',
     conditions=dict(items=[dict(items=['minecraft:amethyst_shard'])]))),rewards=dict(recipes=['riftbound:frost_sigil'])))
+
+recipe('sky_lure',['FCF',' A ','FCF'],{'F':'minecraft:feather','C':'minecraft:copper_ingot','A':'minecraft:amethyst_shard'})
+data('advancements/lure_recipe',dict(criteria=dict(find=dict(trigger='minecraft:inventory_changed',
+    conditions=dict(items=[dict(items=['minecraft:feather'])]))),rewards=dict(recipes=['riftbound:sky_lure'])))
+data('loot_tables/entities/rift_ray',dict(type='minecraft:entity',pools=[
+    dict(rolls=1,conditions=[dict(condition='minecraft:killed_by_player')],
+         entries=[dict(type='minecraft:item',name='riftbound:rift_fin')])]))
+data('loot_tables/entities/ray_pup',dict(type='minecraft:entity',pools=[]))
+data('advancements/break_dive',dict(parent='minecraft:adventure/root',display=dict(
+    icon=dict(item='riftbound:rift_fin'),title=dict(translate='riftbound.ray.title'),
+    description=dict(translate='riftbound.ray.desc'),frame='challenge',show_toast=True,announce_to_chat=True,hidden=True),
+    criteria=dict(kill=dict(trigger='minecraft:player_killed_entity',conditions=dict(entity=dict(type='riftbound:rift_ray'))))))
+sprite('sky_lure',[('181831',[(4,4),(17,10),(28,3),(25,13),(17,24),(8,28),(3,23),(12,14)]),
+    ('bc6444',[(6,6),(16,12),(26,6),(22,14),(16,22),(8,26),(5,23),(14,14)]),
+    ('ffc873',[(7,7),(16,12),(26,6),(20,14),(14,16)]),
+    ('422c52',[(12,13),(16,10),(20,14),(15,19)]),
+    ('70fbff',[(14,13),(16,11),(18,14),(15,17)]),
+    ('ffe7b8',[(6,22),(12,19),(14,21),(8,25)])])
+sprite('rift_fin',[('14213d',[(1,27),(8,13),(29,2),(28,12),(22,23),(10,26)]),
+    ('35799d',[(4,25),(10,14),(27,5),(25,13),(19,21)]),
+    ('68f7ea',[(5,23),(11,14),(26,6),(13,17)]),
+    ('ffad53',[(7,24),(20,16),(27,7),(19,21)])])

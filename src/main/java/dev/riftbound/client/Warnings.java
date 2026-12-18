@@ -52,19 +52,111 @@ public final class Warnings {
         }
     }
 
+    @SubscribeEvent
+    public static void lockPoint(RenderLevelStageEvent event) {
+        if (event.getStage()!=RenderLevelStageEvent.Stage.AFTER_PARTICLES) return;
+        var mc=Minecraft.getInstance();
+        if (mc.level==null || mc.player==null) return;
+        for (var r:mc.level.getEntitiesOfClass(RiftRay.class,mc.player.getBoundingBox().inflate(45))) {
+            if (!r.isAlive() || r.action()!=RayAction.WEAVE) continue;
+            for (int i=0;i<(r.second()?2:1);i++) {
+                var wave=RiftWave.of(r,i);
+                int t=wave.local(r.age());
+                if (t<0 || t>RiftWave.WARN+RiftWave.RUN) continue;
+                Vec3 at=wave.origin().subtract(event.getCamera().getPosition());
+                var matrix=new Matrix4f(event.getPoseStack().last().pose()).translate((float)at.x,(float)at.y,(float)at.z)
+                    .rotateY((float)Math.atan2(wave.forward().x,wave.forward().z));
+                new Warnings(matrix).ripple(r,wave,t);
+            }
+        }
+    }
+
+    private void ripple(RiftRay ray,RiftWave w,int t) {
+        double z=w.depth(ray.age());
+        int danger=w.index()==0?0xff7140:0xff46b6;
+        begin();
+        for (double x=-6.875;x<7;x+=.25) {
+            double y=w.ground(ray.level(),x,z)-w.origin().y+.06;
+            if (!Double.isFinite(y)) continue;
+            boolean safe=x>w.edge(-1) && x<w.edge(1);
+            color=safe?0x46ffce:danger;
+            tile(-x,y,z,.123,safe?.06:.17,safe?100:220);
+            if (!safe && Math.round((x+6.875)*4)%2==0) {
+                double h=t<32?.25+.12*Math.sin(t*.4+x):.76;
+                vertex(-x-.22,y,z,225); vertex(-x+.22,y,z,225);
+                vertex(-x,y+h,z,180);
+                if (w.index()==1) {
+                    vertex(-x-.22,y+h,z,220); vertex(-x+.22,y+h,z,220);
+                    vertex(-x,y+.04,z,180);
+                }
+            }
+        }
+        var tips=RayRenderer.tips.get(ray);
+        if (tips!=null && t<32) for (int i=0;i<2;i++) {
+            if (tips[i]==null) continue;
+            var v=tips[i].subtract(w.origin());
+            double x=-v.dot(w.axis()), d=v.dot(w.forward());
+            double u=net.minecraft.util.Mth.clamp((t-7)/24.,0,1);
+            double target=i==0? -7+(7+w.edge(-1))*u : 7-(7-w.edge(1))*u;
+            double h=w.ground(ray.level(),target,z)-w.origin().y+.1;
+            if (!Double.isFinite(h)) continue;
+            color=danger;
+            vertex(x-.025,v.y,d,200); vertex(x+.025,v.y,d,200); vertex(-target,h,z,230);
+            vertex(x,v.y,d,185); vertex(-target-.09,h,z,235); vertex(-target+.09,h,z,235);
+        }
+        color=0x53ffd6;
+        for (int side:new int[]{-1,1}) {
+            double x=w.edge(side);
+            for (double d=z;d>=-4;d-=.5) {
+                double y=w.ground(ray.level(),x,d)-w.origin().y+.065;
+                if (Double.isFinite(y)) tile(-x,y,d,.055,.2,205);
+            }
+        }
+        end();
+    }
+
+    private void tile(double x,double y,double z,double a,double b,int opacity) {
+        vertex(x-a,y,z-b,opacity); vertex(x+a,y,z-b,opacity); vertex(x+a,y,z+b,opacity);
+        vertex(x-a,y,z-b,opacity); vertex(x+a,y,z+b,opacity); vertex(x-a,y,z+b,opacity);
+    }
+
+    @SubscribeEvent
+    public static void bearing(net.minecraftforge.client.event.RenderGuiEvent.Post event) {
+        var mc=Minecraft.getInstance();
+        if (mc.level==null || mc.player==null || mc.options.hideGui) return;
+        for (var ray:mc.level.getEntitiesOfClass(RiftRay.class,mc.player.getBoundingBox().inflate(42))) {
+            if (!ray.isAlive() || ray.action()!=RayAction.WEAVE) continue;
+            int i=ray.second() && ray.age()>=RiftWave.DELAY+24?1:0;
+            var wave=RiftWave.of(ray,i);
+            double x=wave.lateral(mc.player.position());
+            boolean safe=x>wave.edge(-1)+.38 && x<wave.edge(1)-.38;
+            Vec3 toward=wave.axis().scale(wave.gap()-x);
+            double diff=net.minecraft.util.Mth.wrapDegrees(Math.toDegrees(Math.atan2(-toward.x,toward.z))-mc.player.getYRot());
+            String cue=safe?"✓":Math.abs(diff)>135?"↓":Math.abs(diff)<45?"↑":diff>0?"→":"←";
+            var gui=event.getGuiGraphics();
+            gui.drawCenteredString(mc.font,(i==0?"▲  ":"◆  ")+cue,gui.guiWidth()/2,gui.guiHeight()/2+24,
+                safe?0xff53ffd6:i==0?0xffff944a:0xffff62bc);
+            return;
+        }
+    }
+
     private final Matrix4f matrix;
     private final BufferBuilder buf = Tesselator.getInstance().getBuilder();
     private int color;
 
     private Warnings(Matrix4f matrix) { this.matrix = matrix; }
 
-    private void draw(Action action, float age) {
+    private void begin() {
         RenderSystem.enableBlend();
         RenderSystem.defaultBlendFunc();
         RenderSystem.disableCull();
         RenderSystem.depthMask(false);
         RenderSystem.setShader(GameRenderer::getPositionColorShader);
         buf.begin(VertexFormat.Mode.TRIANGLES,DefaultVertexFormat.POSITION_COLOR);
+    }
+
+    private void draw(Action action, float age) {
+        begin();
         for (Strike hit : action.events) {
             double until = hit.tick()-age;
             color = until<=5 ? 0xffb34c : 0x45eaff;
@@ -86,6 +178,10 @@ public final class Warnings {
             }
             break;
         }
+        end();
+    }
+
+    private void end() {
         BufferUploader.drawWithShader(buf.end());
         RenderSystem.depthMask(true);
         RenderSystem.enableCull();

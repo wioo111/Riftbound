@@ -1,6 +1,8 @@
 package dev.riftbound;
 
 import net.minecraft.world.entity.*;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.*;
 import net.minecraftforge.common.ForgeSpawnEggItem;
 import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
@@ -26,9 +28,28 @@ public final class Riftbound {
     public static final RegistryObject<Item> CORE = ITEMS.register("glacier_heart", () -> new Item(new Item.Properties().rarity(Rarity.RARE)));
     public static final RegistryObject<Item> BLADE = ITEMS.register("rimeblade", Rimeblade::new);
 
+    public static final RegistryObject<EntityType<RiftRay>> RAY = TYPES.register("rift_ray",
+        () -> EntityType.Builder.of(RiftRay::new, MobCategory.MONSTER).sized(2.8f,1.5f)
+            .clientTrackingRange(12).updateInterval(1).build("riftbound:rift_ray"));
+    public static final RegistryObject<Item> RAY_EGG = ITEMS.register("rift_ray_spawn_egg",
+        () -> new ForgeSpawnEggItem(RAY,0x132144,0x5affe6,new Item.Properties()));
+
+    public static final RegistryObject<EntityType<RayPup>> PUP = TYPES.register("ray_pup",
+        () -> EntityType.Builder.of(RayPup::new,MobCategory.MONSTER).sized(.84f,.45f)
+            .clientTrackingRange(10).updateInterval(1).build("riftbound:ray_pup"));
+    public static final RegistryObject<Item> LURE = ITEMS.register("sky_lure",SkyLure::new);
+    public static final RegistryObject<Item> FIN = ITEMS.register("rift_fin",()->new Item(new Item.Properties().rarity(Rarity.RARE)));
+    private static final DeferredRegister<SoundEvent> SOUNDS=DeferredRegister.create(ForgeRegistries.SOUND_EVENTS,ID);
+    private static RegistryObject<SoundEvent> tone(String id) {
+        return SOUNDS.register(id,()->SoundEvent.createVariableRangeEvent(new ResourceLocation(ID,id)));
+    }
+    public static final RegistryObject<SoundEvent> LOCK=tone("ray_lock"), CALL=tone("ray_call"),
+        SHED=tone("ray_molt"), RUSH=tone("ray_rush");
+
     public Riftbound() {
         GeckoLib.initialize();
         var bus = FMLJavaModLoadingContext.get().getModEventBus();
+        SOUNDS.register(bus);
         TYPES.register(bus);
         ITEMS.register(bus);
         bus.addListener(this::attributes);
@@ -36,13 +57,15 @@ public final class Riftbound {
     }
 
     private void attributes(EntityAttributeCreationEvent event) {
+        event.put(PUP.get(),RayPup.pupAttributes().build());
+        event.put(RAY.get(),RiftRay.attributes().build());
         event.put(TYPE.get(), FroststoneGuardian.attributes().build());
     }
 
     private void creative(BuildCreativeModeTabContentsEvent event) {
-        if (event.getTabKey() == CreativeModeTabs.SPAWN_EGGS) event.accept(EGG.get());
+        if (event.getTabKey() == CreativeModeTabs.SPAWN_EGGS) { event.accept(EGG.get()); event.accept(RAY_EGG.get()); }
         if (event.getTabKey() == CreativeModeTabs.COMBAT) event.accept(BLADE.get());
-        if (event.getTabKey() == CreativeModeTabs.INGREDIENTS) event.accept(CORE.get());
-        if (event.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) event.accept(SIGIL.get());
+        if (event.getTabKey() == CreativeModeTabs.INGREDIENTS) { event.accept(CORE.get()); event.accept(FIN.get()); }
+        if (event.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) { event.accept(SIGIL.get()); event.accept(LURE.get()); }
     }
 }
