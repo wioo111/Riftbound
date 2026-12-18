@@ -158,7 +158,7 @@ def format_command(java,libs,temp):
     return [str(java),"-Xms512m","-Xmx1792m","-XX:ActiveProcessorCount=3",
             f"-Djava.io.tmpdir={temp}",*args,"nogui"]
 
-def run_seed(qa, java, libs, mods, eula, seed):
+def run_seed(qa, java, libs, mods, eula, seed, previous=None):
     root=qa/f"ancient-normal-{seed}"
     root.mkdir()
     temp=root/"temp";temp.mkdir()
@@ -212,6 +212,11 @@ def run_seed(qa, java, libs, mods, eula, seed):
             before=time.monotonic()
             send(f"forceload add {startx} {startz} {endx} {endz}")
             wait(lambda l:"force load" in l.lower() and "marked" in l.lower(),75)
+            if previous and (x//16,z//16)!=(previous[0]//16,previous[1]//16):
+                # One prior candidate chunk only in this disposable fixture.
+                if not (startx//16<=previous[0]//16<=endx//16 and startz//16<=previous[1]//16<=endz//16):
+                    send(f"forceload add {previous[0]} {previous[1]}")
+                    wait(lambda l:"force load" in l.lower() and "marked" in l.lower(),75)
             time.sleep(8)
             send("save-all flush")
             wait(lambda l:"Saved the game" in l,90)
@@ -224,6 +229,15 @@ def run_seed(qa, java, libs, mods, eula, seed):
             reader.join(timeout=3)
         if p.returncode!=0:raise RuntimeError("Dedicated Forge exit: "+str(p.returncode))
     out=record_structure(root,seed,pos)
+    if previous:
+        cx,cz=(i//16 for i in previous)
+        prior=Regions(root/"world/region").chunk(cx,cz)
+        full=prior is not None and str(prior.get("Status","")).split(":")[-1]=="full"
+        found=(prior.get("structures",{}).get("starts",{}).get(STRUCTURE,{})
+               .get("id")==STRUCTURE) if full else None
+        out["previous_origin_probe"]={"requested_block":list(previous),"chunk":[cx,cz],
+                                     "saved_status":str(prior.get("Status","unknown")) if prior else None,
+                                     "contains_actual_start":found}
     out.update({"start_seconds":round(loaded,2),"diagnostic_load_and_save_seconds_including_8s_wait":round(seconds,2)})
     receipt=root/"receipt.json"
     receipt.write_text(json.dumps(out,indent=2)+"\n",encoding="utf-8")
@@ -247,17 +261,19 @@ def main():
     ap.add_argument("--java",type=Path,required=True);ap.add_argument("--forge-libraries",type=Path,required=True)
     ap.add_argument("--accepted-eula",type=Path,required=True);ap.add_argument("--out",type=Path,required=True)
     ap.add_argument("--seed",type=int,action="append",required=True)
+    ap.add_argument("--previous",type=int,nargs=2,help="Check an earlier candidate block X Z in the same seed")
     opt=ap.parse_args()
     prefix=(Path.cwd()/".local").resolve()
     out=opt.out.resolve()
     if not out.is_relative_to(prefix) or out.drive.lower()!="a:":raise SystemExit("Output must reside in the current A-drive worktree .local")
     out.mkdir(parents=True,exist_ok=True)
     assert len(set(opt.seed))==len(opt.seed)
+    if opt.previous and len(opt.seed)!=1: raise SystemExit("Previous-origin probe applies to one matching seed")
     results=[]
     mods=[opt.jar.resolve(strict=True),opt.gecko.resolve(strict=True)]
     for seed in opt.seed:
         try:
-            record=run_seed(out,opt.java.resolve(strict=True),opt.forge_libraries.resolve(strict=True),mods,opt.accepted_eula.resolve(strict=True),seed)
+            record=run_seed(out,opt.java.resolve(strict=True),opt.forge_libraries.resolve(strict=True),mods,opt.accepted_eula.resolve(strict=True),seed,opt.previous)
         except Exception as e:
             record={"seed":seed,"error":f"{type(e).__name__}: {e}"}
         print(json.dumps(record,ensure_ascii=False),flush=True)

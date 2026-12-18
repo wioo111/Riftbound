@@ -1,0 +1,265 @@
+{
+  "candidate_source_commit": "1b34e39f69ef6cf9a5a7d2f64958c09bea4a7df15208d364c2510686bd6514fb",
+  "jar_sha256": "5cce0361f19acbcca11b65a82fc4e72cb8959d1a060aa0f2117c6bc14ec1b6f2",
+  "minecraft": "1.20.1",
+  "forge": "47.3.0",
+  "geckolib": "4.8.6",
+  "test_mode": "fresh normal terrain; actual Forge server; locate candidate then generate bounded area in disposable instance; save and clean stop; independent Anvil state decode; no player and no /place",
+  "timing_is_not_mspt": true,
+  "prior_same_site_egress_failed": true,
+  "other_seeds_for_current_jar_are_pending": true,
+  "minecraft_saved_receipt": {
+    "seed": 12001,
+    "locate_block": [
+      0,
+      3056
+    ],
+    "start_chunk": [
+      0,
+      191
+    ],
+    "well": [
+      11,
+      117,
+      3062
+    ],
+    "rotation": "NONE",
+    "children": [
+      "riftbound:ancient/waystation",
+      "riftbound:ancient/lower_court",
+      "riftbound:ancient/rail_station"
+    ],
+    "blocks": {
+      "(11, 117, 3062)": {
+        "Name": "minecraft:ladder",
+        "Properties": {
+          "waterlogged": "false",
+          "facing": "south"
+        }
+      },
+      "(11, 118, 3062)": {
+        "Name": "minecraft:ladder",
+        "Properties": {
+          "waterlogged": "false",
+          "facing": "south"
+        }
+      },
+      "(11, 99, 3062)": {
+        "Name": "minecraft:ladder",
+        "Properties": {
+          "waterlogged": "false",
+          "facing": "south"
+        }
+      },
+      "(15, 99, 3062)": {
+        "Name": "minecraft:sculk_sensor",
+        "Properties": {
+          "waterlogged": "false",
+          "sculk_sensor_phase": "inactive",
+          "power": "0"
+        }
+      },
+      "(15, 99, 3063)": {
+        "Name": "minecraft:dispenser",
+        "Properties": {
+          "triggered": "false",
+          "facing": "east"
+        }
+      },
+      "(19, 99, 3063)": {
+        "Name": "minecraft:iron_door",
+        "Properties": {
+          "hinge": "left",
+          "half": "lower",
+          "powered": "false",
+          "facing": "east",
+          "open": "false"
+        }
+      },
+      "(19, 100, 3063)": {
+        "Name": "minecraft:iron_door",
+        "Properties": {
+          "hinge": "left",
+          "half": "upper",
+          "powered": "false",
+          "facing": "east",
+          "open": "false"
+        }
+      },
+      "(19, 99, 3059)": {
+        "Name": "minecraft:air",
+        "Properties": {}
+      },
+      "(19, 100, 3059)": {
+        "Name": "minecraft:air",
+        "Properties": {}
+      },
+      "(19, 99, 3065)": {
+        "Name": "minecraft:air",
+        "Properties": {}
+      },
+      "(19, 100, 3065)": {
+        "Name": "minecraft:air",
+        "Properties": {}
+      },
+      "(17, 99, 3062)": {
+        "Name": "minecraft:barrel",
+        "Properties": {
+          "facing": "up",
+          "open": "false"
+        }
+      },
+      "(22, 99, 3063)": {
+        "Name": "minecraft:barrel",
+        "Properties": {
+          "facing": "up",
+          "open": "false"
+        }
+      },
+      "(21, 100, 3079)": {
+        "Name": "minecraft:spruce_stairs",
+        "Properties": {
+          "waterlogged": "false",
+          "half": "bottom",
+          "shape": "straight",
+          "facing": "south"
+        }
+      }
+    },
+    "previous_origin_probe": {
+      "requested_block": [
+        0,
+        3056
+      ],
+      "chunk": [
+        0,
+        191
+      ],
+      "saved_status": "minecraft:full",
+      "contains_actual_start": true
+    },
+    "start_seconds": 47.99,
+    "diagnostic_load_and_save_seconds_including_8s_wait": 12.63,
+    "saved_route": {
+      "seed": 12001,
+      "world_blocks_not_playtest": true,
+      "southern_archive_steps": 17,
+      "northern_archive_steps": 15,
+      "outside_well_exit": [
+        [
+          11,
+          118,
+          3062
+        ],
+        [
+          12,
+          119,
+          3062
+        ],
+        [
+          13,
+          119,
+          3062
+        ],
+        [
+          14,
+          118,
+          3062
+        ],
+        [
+          14,
+          118,
+          3063
+        ],
+        [
+          14,
+          118,
+          3064
+        ],
+        [
+          14,
+          118,
+          3065
+        ],
+        [
+          13,
+          118,
+          3065
+        ],
+        [
+          12,
+          118,
+          3065
+        ],
+        [
+          12,
+          118,
+          3066
+        ],
+        [
+          12,
+          117,
+          3067
+        ],
+        [
+          12,
+          116,
+          3068
+        ],
+        [
+          12,
+          115,
+          3069
+        ],
+        [
+          12,
+          115,
+          3070
+        ],
+        [
+          12,
+          115,
+          3071
+        ]
+      ],
+      "ladder_to_natural_terrain": {
+        "ladder": [
+          11,
+          118,
+          3062
+        ],
+        "ladder_state": {
+          "Name": "minecraft:ladder",
+          "Properties": {
+            "waterlogged": "false",
+            "facing": "south"
+          }
+        },
+        "ladder_support": {
+          "Name": "minecraft:cobbled_deepslate",
+          "Properties": {}
+        },
+        "landing": [
+          12,
+          115,
+          3071
+        ],
+        "feet": {
+          "Name": "minecraft:snow",
+          "Properties": {
+            "layers": "1"
+          }
+        },
+        "head": {
+          "Name": "minecraft:air",
+          "Properties": {}
+        },
+        "natural_support": {
+          "Name": "minecraft:snow_block",
+          "Properties": {}
+        }
+      }
+    },
+    "route_gate_pass": true
+  }
+}
