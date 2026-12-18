@@ -64,6 +64,17 @@ class Regions:
                 return str(palette[entry]["Name"])
         return "minecraft:air"
 
+    def biome(self,x,y,z):
+        c=self.chunk(x//16,z//16)
+        if not c or str(c.get("Status","")).split(":")[-1]!="full":return None
+        sec=next((q for q in c["sections"] if q["Y"]==y//16),None)
+        if not sec or not (biomes:=sec.get("biomes")):return None
+        pal=biomes["palette"]
+        if len(pal)==1:return pal[0]
+        bits=(len(pal)-1).bit_length();per=64//bits
+        index=(y%16//4)*16+(z%16//4)*4+(x%16//4)
+        return pal[(biomes["data"][index//per]>>((index%per)*bits))&((1<<bits)-1)]
+
 CANDIDATES={12001:(360,-536),948123:(-2328,-408),-50119:(-1096,-1912)}
 
 def record_structure(instance,seed,origin):
@@ -117,14 +128,16 @@ def record_structure(instance,seed,origin):
     cx,cy,cz=TIDE_CORE
     frame=[cell((cx+i,cy,cz+j)) for i in range(-2,3) for j in range(-2,3) if max(abs(i),abs(j))==2]
     envelope=[cell((cx+i,cy+j,cz+k)) for i in (-1,0,1) for j in (-1,0,1) for k in (-1,0,1) if (i,j,k)!=(0,0,0)]
+    surface_biome=regions.biome(*samples["surface_dive"]["xyz"])
     valid_frame=frame.count("minecraft:prismarine")==15 and frame.count("minecraft:water")==1
     all_wet=all(x in wet for x in envelope)
     full=sum(bool(r) and str(r.get("Status","")).split(":")[-1]=="full" for r in
         (regions.chunk(xx,zz) for xx in range(x-2,x+3) for zz in range(z-2,z+3)))
     return dict(seed=seed,locate_block=origin,start_chunk=[x,z],bounding_box=box,volume=size,variant=variant,
-                blocks=samples, full_sampled_chunks=full, tide_frame_15_present=valid_frame,
+                blocks=samples, full_sampled_chunks=full, surface_biome=surface_biome, tide_frame_15_present=valid_frame,
                 tide_envelope_26_wet=all_wet,
-                all_landmarks_pass=all(v["pass"] for v in samples.values()) and valid_frame and all_wet and full==25,
+                all_landmarks_pass=all(v["pass"] for v in samples.values()) and valid_frame and all_wet and full==25 and surface_biome in
+                    {"minecraft:deep_ocean","minecraft:deep_cold_ocean","minecraft:deep_lukewarm_ocean"},
                 generated_by_natural_world=True,player_swim_tested=False)
 
 
