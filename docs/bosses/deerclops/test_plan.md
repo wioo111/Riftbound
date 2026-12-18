@@ -8,6 +8,12 @@
 
 源码 404bef2，构建环境 Minecraft 1.20.1、Forge 47.3.0、Java 17、GeckoLib Forge 4.8.6，生产 JAR SHA-256 `371991a833476fcddc05679fb8d107cd818c90e37f83be0bc9a6128bbb7c9fc1`。使用 `python tools/verify_bosses.py build`、`python tools/verify_bosses.py history`、`python tools/check_deer.py --client`。最后一项读取保存的客户端日志。录像按需提供。静态和历史检查不会启动游戏。
 
+## 更早的主线原型记录
+
+原版雪夜分项探针在 Forge 47.3.0 与 GeckoLib 4.8.6 的独立客户端运行，测试包版本标记为 `0.6.0-dev`，档案记录的 SHA-256 为 `f65791050ab21549d6f7a0430e1558e0de351461c0b5967f3b72d9b19a698391`。数据包预设雪地、天气、位置和装备，并用命令触发低血阶段及玩家来源击杀。清天对照、雪夜入侵、`mobGriefing=false` 保护测试栅栏与箱子、首次击杀进度和实际右键复活均有 [原始日志](../../../evidence/v0.6.0-dev/architecture.log)。退出重进保留复活状态，手持紫水晶碎片从两枚减到一枚。
+
+[原型铁剑盾战的日志节选](../../../evidence/v0.6.0/legacy-duel-excerpt.log)来自另一场独立的 0.6.0 测试。自动操作先离开区块并确认实体卸载，返回后校验同一 UUID，随后记录铁剑盾击杀和存档保存。完整日志及同快照中的 JAR 保留在原始 stash；日志未给出运行时 JAR 校验和。统一历史检查可复核上述两组原型记录。
+
 ## 隔离实例
 
 [测试工具](../../../tools/fixtures/winter/) 只用于可丢弃的本地测试档，修改物品、地形、游戏规则和玩家位置。复制 0.5.0 的超平坦测试存档至专用实例的 saves/Milestone，移除副本中的旧 verifyworm 数据包。空白世界重建时使用 Y=63 平面。游戏目录放空标记 winter.lab。mods 只装上述两份 JAR，使用 1120×700，保持失焦继续运行、渲染及模拟距离 5、最大帧率 50、界面比例 2。各用例使用不同副本，只有 restore 从 forest 的保存结果加载。
