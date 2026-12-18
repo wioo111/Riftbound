@@ -3,6 +3,6 @@
   "textures": {
     "bottom": "minecraft:block/obsidian",
     "side": "minecraft:block/obsidian",
-    "top": "minecraft:block/smooth_basalt_top"
+    "top": "minecraft:block/smooth_basalt"
   }
 }

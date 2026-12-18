@@ -284,7 +284,7 @@ def main():
         "spent=false": {"model":"riftbound:block/corruption_seal"},
         "spent=true": {"model":"riftbound:block/corruption_seal_spent"}}})
     for name,side,top in (("corruption_seal","crying_obsidian","amethyst_block"),
-                           ("corruption_seal_spent","obsidian","smooth_basalt_top")):
+                           ("corruption_seal_spent","obsidian","smooth_basalt")):
         json_file(ASSETS / "models/block" / f"{name}.json",
                    {"parent":M+"block/cube_bottom_top", "textures": {
                     "bottom":M+"block/obsidian","side":M+"block/"+side,"top":M+"block/"+top}})
