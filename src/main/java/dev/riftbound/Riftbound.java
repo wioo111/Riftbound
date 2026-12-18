@@ -93,8 +93,8 @@ public final class Riftbound {
     }
 
     private void attributes(EntityAttributeCreationEvent event) {
-        event.put(DEER.get(),Deerclops.attributes().build());
         for (var type : java.util.List.of(EATER, SEGMENT, SPIT)) event.put(type.get(), Eater.attributes().build());
+        event.put(DEER.get(),Deerclops.attributes().build());
         event.put(SERVANT.get(),CthulhuEye.servantAttributes().build());
         event.put(EYE.get(),CthulhuEye.attributes().build());
         event.put(PUP.get(),RayPup.pupAttributes().build());

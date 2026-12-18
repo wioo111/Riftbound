@@ -63,7 +63,9 @@ def verify_history():
     print("Historical Eater evidence: v0.5.0", flush=True)
     check(ROOT, "check_worm.py")
     print("Deerclops architecture evidence: v0.6.0-dev", flush=True)
-    check(ROOT, "check_deer.py", ROOT / "evidence" / "v0.6.0-dev" / "architecture.log")
+    check(ROOT, "check_deer.py", "--architecture-log", ROOT / "evidence" / "v0.6.0-dev" / "architecture.log")
+    print("Historical Deerclops combat evidence: v0.6.0", flush=True)
+    check(ROOT, "check_deer.py", "--client")
 
 
 def main():

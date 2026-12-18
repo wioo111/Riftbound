@@ -15,6 +15,12 @@
 
 当前主线源码使用 0.7.1-dev。上方 v0.7.0 安装包对应原来的独立里程碑。
 
+## 独眼巨鹿
+
+[玩法与战斗档案](docs/bosses/deerclops/design.md) · [0.6.0 历史安装包](artifacts/riftbound-0.6.0.jar)
+
+在主世界雪夜遇到独眼巨鹿，或使用敌对信号弹主动挑战。重击后观察冰裂走向，贴身时留意扫角。紫水晶碎片可唤醒尸体，开启一次独立的晶体战。
+
 ## 0.4.0 预览版
 
 [下载 Riftbound 0.4.0](artifacts/riftbound-0.4.0.jar) · [双形态六视角](evidence/v0.4.0/forms.mp4) · [铁甲第一人称战斗](evidence/v0.4.0/duel.mp4) · [困难四连冲](evidence/v0.4.0/hard.mp4)

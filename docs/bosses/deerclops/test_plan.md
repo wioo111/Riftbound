@@ -1,17 +1,26 @@
-# 独眼巨鹿 · 测试
+# 验收与复现
 
-仅使用专用、可丢弃世界。运行 `python tools/verify_bosses.py build` 验证正式重混淆 JAR、模型、动作时间轴、配方及已有资源检查，运行 `history` 复核已提交的旧 Boss 日志。
+## 加招复测 8cf7d1a
 
-`tools/fixtures/deer_architecture.py` 在带标记的独立实例中生成客户端分项数据包，用于清天、雪夜、狂暴、建筑规则、首次击杀和真实右键复活。数据包含测试命令和预设条件。真人试打使用独立于分项场景的正常生存路线。
+同下方隔离实例，版本 SHA-256 为 `9d8e3498ebb51707ef3119c7e9300a1ca704b8635108b4109f72c2e14b46227d`。两个独立旧档副本均以普通难度、铁甲、铁剑、盾和原版自然恢复开局。用 `duel mobile` 生成 linear，保留原来的后撤脚本。用 `duel mobile flank` 生成 flank，冰裂第 13–29 tick 左移，回到面前后遇扫角第 10–27 tick 后退。第三次使用 `duel mobile flank early`，在重击第 11–34 tick、扫角第 5–28 tick 后退。对照每次命中与前一 tick 的生命，观察两招是否能打中直退玩家、能否横移或撤离规避。用 `python tools/check_deer.py --client` 分别检验这批记录和以下旧包记录。
 
-## 开发版实机记录
+## 加招前六组记录
 
-Minecraft 1.20.1、Forge 47.3.0、Java 17、GeckoLib 4.8.6。测试实例的 mods 目录只安装 GeckoLib 和本轮 `riftbound-0.6.0-dev.jar`。JAR SHA-256 为 `f65791050ab21549d6f7a0430e1558e0de351461c0b5967f3b72d9b19a698391`。分项数据包预设装备、雪地和位置，用命令置低血量并由玩家伤害来源触发首次击杀，复活通过客户端右键使用。
+源码 404bef2，构建环境 Minecraft 1.20.1、Forge 47.3.0、Java 17、GeckoLib Forge 4.8.6，生产 JAR SHA-256 `371991a833476fcddc05679fb8d107cd818c90e37f83be0bc9a6128bbb7c9fc1`。使用 `python tools/verify_bosses.py build`、`python tools/verify_bosses.py history`、`python tools/check_deer.py --client`。最后一项读取保存的客户端日志。录像按需提供。静态和历史检查不会启动游戏。
 
-- 清天对照期间无入侵，改为降雪后发生自然入侵。低血进入狂暴，`mobGriefing=false` 时测试栅栏和箱子保持完整。
-- 首次击杀触发「熬过长冬」。实际右键后尸体恢复为可战斗实体，退出并重进后复活状态保留，手持紫水晶碎片由两枚变为一枚。
-- 连续片段由 32 张实机帧按 10 fps 合成，无音轨。该采样帧率不作为性能结果。
+## 隔离实例
 
-[客户端日志节选](../../../evidence/v0.6.0-dev/architecture.log) · [复活截图](../../../evidence/v0.6.0-dev/revival.jpg) · [连续复活录像](../../../evidence/v0.6.0-dev/revival.mp4)
+[测试工具](../../../tools/fixtures/winter/) 只用于可丢弃的本地测试档，修改物品、地形、游戏规则和玩家位置。复制 0.5.0 的超平坦测试存档至专用实例的 saves/Milestone，移除副本中的旧 verifyworm 数据包。空白世界重建时使用 Y=63 平面。游戏目录放空标记 winter.lab。mods 只装上述两份 JAR，使用 1120×700，保持失焦继续运行、渲染及模拟距离 5、最大帧率 50、界面比例 2。各用例使用不同副本，只有 restore 从 forest 的保存结果加载。
 
-正式验收进一步覆盖自然与主动召唤，非雪地、无降雪和和平难度，营火、皮革与眼球伞，局部建筑破坏及 Forge 取消事件，区块卸载、维度往返、进出标题、重复复活与奖励、不同装备、多 Boss 同场、截图录像和帧率。
+从仓库根执行 `python tools/fixtures/winter/scenario.py <实例目录> <参数>`。Java 17 编译 Lab.java，在实例目录以含 Premain-Class: Lab 的 manifest 将 Lab.class 打包成 lab.jar。客户端 JVM 增加 `-javaagent:lab.jar`，游戏参数 `--quickPlaySingleplayer Milestone`。把客户端标准输出重定向到实例的 client.log，在该目录同步运行 `python <仓库>/tools/fixtures/winter/drive.py <参数>`。Lab 只注册 Forge 渲染监听并通过原版键位、攻击和配方菜单驱动操作，不改类字节码，不在模组包内。使用 drive.py 的 `--record` 时，探针读取 GL 4.5 纹理，frames/ 为上下翻转的 RGBA 原始帧，times.csv 依次为 Unix 毫秒、帧间隔毫秒、累计已截帧数。按采样时长计算帧率，FFmpeg 以 vflip、libx264、yuv420p 编码，无音轨。输入日志与现场日志同名。跨版本映射变化需改工具。系统日志从本地 GB18030 转成 UTF-8。
+
+|参数|历史观察点与补充录像|
+|---|---|
+|duel|[站桩对照](../../../evidence/v0.6.0/guard.mp4)。召唤后定位至雪块试验场，玩家移出 1024 格，实体卸载，再返回核对 UUID。进攻时仅向前补距离，所有招式都举盾，玩家死亡。|
+|duel mobile|[剑盾移动](../../../evidence/v0.6.0/mobile.mp4)。相同前置，重击时后撤，记录狂暴和击杀。|
+|crystal|[雪夜与复活](../../../evidence/v0.6.0/crystal.mp4)。人为布置雪原、夜间和天气。晴夜对照后开启降雪，观察自然入侵。生成后固定位置，核对拆栏保箱，设为 60 生命后触发狂暴，再以指令结算普通战。原版交互消耗一枚紫水晶碎片，晶体复活 330 生命，记录投晶、再生、狂暴与回响碎片。辅助效果及自动站位见平衡档案。|
+|forest gallery|[森林与同场](../../../evidence/v0.6.0/forest.mp4)。人工树木与森林群系，关闭 breakStructures。弓箭、冻结、眼球伞、五 Boss 同场。第 810 tick 后退出。|
+|restore|[重载与合成](../../../evidence/v0.6.0/restore.mp4)。重载相同 UUID、195.79999 生命，取消攻击。切换和平清场，预置材料打开工作台，通过原版配方书放置并取走两件物品，检查伞在雨中加速。|
+|views|[多视角](../../../evidence/v0.6.0/views.mp4)。困难模式静态检视后打开 AI，关闭 mobGriefing，指令结算玩家击杀，检查进度、眼球和 8 块生牛肉。连续两次使用信号弹仅扣一枚，并再次生成。|
+
+录制的战斗脚本依赖物理时钟，实时输入可能偏移。旧档副本移除了旧测试数据包，Forge 提示缺失 verifyworm 和版本变更，实测六份客户端日志无 ERROR。可见画面与逐 tick 日志各自保留。未做真人盲测、断电注入或从空背包采集全部原料。
