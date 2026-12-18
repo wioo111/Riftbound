@@ -14,6 +14,10 @@ public final class MoonAnatomyTest {
         check(MoonAnatomy.damage(5,Float.POSITIVE_INFINITY)==5 && MoonAnatomy.damage(5,Float.NaN)==5, "nonfinite invalid");
         check(MoonAnatomy.sanitize(0,Float.NaN)==84 && MoonAnatomy.sanitize(1,900)==64
             && MoonAnatomy.sanitize(2,-11)==0, "load clamps");
+        for (int mask=0;mask<=7;mask++) for(int index=-1;index<=4;index++) {
+            boolean expected = index >= 0 && index < 3 && (mask & (1 << index)) != 0;
+            check(MoonAnatomy.brokenEyeSlot(index,mask)==expected,"each true eye must match its own broken slot");
+        }
         int absent = 0;
         for (int i=0;i<500;i++) absent=MoonAnatomy.absenceTicks(absent,false);
         check(absent==0,"loaded eye/unloaded parent must not time out");

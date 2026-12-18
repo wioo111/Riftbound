@@ -283,7 +283,7 @@ public final class MoonLord extends Monster implements GeoEntity {
         return first;
     }
     boolean authorizesEye(MoonTrueEye eye, int organ) {
-        return isAlive() && broken() != 0 && organ >= 0 && organ < 3 && eye.getUUID().equals(trueEyeIds[organ]);
+        return isAlive() && MoonAnatomy.brokenEyeSlot(organ, broken()) && eye.getUUID().equals(trueEyeIds[organ]);
     }
     boolean eyeOpportunity(int organ) {
         // Never start a warning whose strike could overlap the core pulse at tick 36.

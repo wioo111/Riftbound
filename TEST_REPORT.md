@@ -173,4 +173,4 @@ QA T 各列为场景、测试 tick、动作、经过 tick、玩家生命、守�
 
 ## 月亮领主分支验证
 
-映射 Forge 47.3.0 / Java 17 编译通过；`python tools/check_moon.py` 通过 153 条生产纯规则断言及 20 项资源验证；历史 Boss 日志复核通过。历史结果不能证明月亮领主实机表现。[分支专项验收](docs/bosses/moon_lord/test_plan.md)区分程序化、正式 JAR、真实生存和性能。
+映射 Forge 47.3.0 / Java 17 编译通过；`python tools/check_moon.py` 通过 201 条生产纯规则断言及 20 项资源验证；历史 Boss 日志复核通过。历史结果不能证明月亮领主实机表现。[分支专项验收](docs/bosses/moon_lord/test_plan.md)区分程序化、正式 JAR、真实生存和性能。

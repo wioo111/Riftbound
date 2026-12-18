@@ -48,14 +48,18 @@ public final class MoonTrueEye extends Monster implements GeoEntity {
             if (parent == null || found != null) { discard(); return; }
             // A neighbor chunk can remain active after the boss chunk leaves entity ticking.
             // Require continuous loaded entity data at the last confirmed, stationary boss position.
-            boolean loaded = lastParentPosition != null && world.isPositionEntityTicking(lastParentPosition)
-                && world.areEntitiesLoaded(new ChunkPos(lastParentPosition).toLong());
+            boolean loaded = parentActive(world, lastParentPosition);
             absent = MoonAnatomy.absenceTicks(absent, loaded);
             if (absent >= MoonAnatomy.ORPHAN_GRACE) discard();
             return;
         }
         absent = 0;
         lastParentPosition = boss.blockPosition().immutable();
+        if (!parentActive(world, lastParentPosition)) {
+            warning = 0;
+            targetId = null;
+            return;
+        }
         double angle = (tickCount + organ * 70) * .029;
         Vec3 orbit = boss.position().add(Math.cos(angle) * 3.5, 2.5 + .45 * Math.sin(angle), Math.sin(angle) * 3.5);
         Vec3 step = orbit.subtract(position()).scale(.15);
@@ -77,6 +81,10 @@ public final class MoonTrueEye extends Monster implements GeoEntity {
             }
             if (--warning == 0) target.hurt(damageSources().mobAttack(this), 4);
         }
+    }
+    private static boolean parentActive(ServerLevel world, BlockPos position) {
+        return position != null && world.isPositionEntityTicking(position)
+            && world.areEntitiesLoaded(new ChunkPos(position).toLong());
     }
     @Override public void addAdditionalSaveData(CompoundTag tag) {
         super.addAdditionalSaveData(tag);

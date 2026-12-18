@@ -20,6 +20,9 @@ public final class MoonAnatomy {
         if (part == CORE) return broken == ALL && coreGrace == 0;
         return part >= FOREHEAD && part < CORE && (opened & ~broken & bit(part)) != 0;
     }
+    public static boolean brokenEyeSlot(int organ, int broken) {
+        return organ >= FOREHEAD && organ < CORE && (broken & bit(organ)) != 0;
+    }
     public static int absenceTicks(int consecutive, boolean parentAreaActive) {
         return parentAreaActive ? Math.min(ORPHAN_GRACE, consecutive + 1) : 0;
     }
