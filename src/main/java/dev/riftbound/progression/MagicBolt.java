@@ -54,7 +54,10 @@ public final class MagicBolt extends ThrowableItemProjectile {
         if (!(level() instanceof ServerLevel server) || isRemoved()) return;
         if (getOwner() instanceof ServerPlayer caster && caster.isAlive() && caster.level() == server) {
             var source = damageSources().thrown(this, caster);
-            if (hit instanceof EntityHitResult entityHit && entityHit.getEntity() instanceof LivingEntity target && target != caster) {
+            if (hit instanceof EntityHitResult organHit && organHit.getEntity() instanceof dev.riftbound.moon.MoonPart organ) {
+                // A single direct hit; splash and mana leech do not bypass the multipart gate.
+                organ.hurt(source, damage);
+            } else if (hit instanceof EntityHitResult entityHit && entityHit.getEntity() instanceof LivingEntity target && target != caster) {
                 float health = target.getHealth();
                 if (target.hurt(source, damage) && target.getHealth() < health && target instanceof Enemy
                     && target.getType() != dev.riftbound.Riftbound.PUP.get() && target.getType() != dev.riftbound.Riftbound.SERVANT.get()

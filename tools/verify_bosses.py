@@ -46,6 +46,7 @@ def verify_build():
         check(tree, "check.py", jar)
         check(tree, "check_progression.py", jar)
         check(tree, "check_deer.py")
+        check(tree, "check_moon.py", jar)
 
 
 def verify_history():

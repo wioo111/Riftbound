@@ -89,6 +89,7 @@ public final class Riftbound {
         dev.riftbound.brain.BrainContent.register(bus);
         DestroyerContent.register(bus);
         dev.riftbound.wyrm.WyrmContent.register(bus);
+        dev.riftbound.moon.MoonContent.register(bus);
         SOUNDS.register(bus);
         TYPES.register(bus);
         ITEMS.register(bus);
