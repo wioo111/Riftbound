@@ -68,3 +68,7 @@ On a separate copy of trial 5's natural save, the offline QA player logged back 
 The separate bell 3 lip test rejoined the prior low-air save at Air 23 and stopped on Air 15 before any movement. It therefore provides no evidence for or against the bypass. The appropriate next entry is from a naturally refilled bell. [Bell 3 safety stop](abyss-v013-evidence/resume-bell3.json)
 
 Fragment proofs and the fourth-trial wreck round trip establish local behavior only. The continuous route to the sunken city, city loot, final surfacing, and conduit activation remain unverified.
+
+### Rejoining after the second bell with high air: stone lip bypass
+
+An independent copy resumed in place below the second air bell after the successful native exit. The logged first live Air reading was 277/300. Native keys carried the player around the previously blocking rock lip: (359.347,34.098,-535.464), Air 191, health 20. Progress continued to (363.573,30.949,-539.546) with Air 26 and health 20, where the fixture intentionally ended. All dimensions saved. This proves the local detour can be swum, but the controller did not reach the third air pocket. No teleport was used. See the [55-sample trace](abyss-v013-evidence/resume-bell3-high-air.json).
