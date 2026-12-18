@@ -1,0 +1,20 @@
+clean build -PaerialTest
+Java: 17.0.21.1, JVM: 17.0.21.1+2-LTS (Azul Systems, Inc.), Arch: amd64
+> Task :reobfJar
+> Task :reobfJarJar SKIPPED
+BUILD SUCCESSFUL in 16s
+PASS deterministic resources, hierarchy, textures, UV bounds, clips, events and durations
+PASS ray skeleton, UV, phase skins, glow masks, actions, sound bindings, recipe, loot, advancement
+PASS production archive build\libs\riftbound-0.3.1.jar
+PASS no aerial/ or Probe entries
+232EEF3839711DCF4A7D2B27DC45FFD9AD2951715C92226A2B50915B88F08706
+clean build (normal)
+Java: 17.0.21.1, JVM: 17.0.21.1+2-LTS (Azul Systems, Inc.), Arch: amd64
+> Task :reobfJar
+> Task :reobfJarJar SKIPPED
+BUILD SUCCESSFUL in 17s
+PASS deterministic resources, hierarchy, textures, UV bounds, clips, events and durations
+PASS ray skeleton, UV, phase skins, glow masks, actions, sound bindings, recipe, loot, advancement
+PASS production archive build\libs\riftbound-0.3.1.jar
+PASS no aerial/ or Probe entries
+232EEF3839711DCF4A7D2B27DC45FFD9AD2951715C92226A2B50915B88F08706
