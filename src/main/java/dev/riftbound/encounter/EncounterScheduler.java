@@ -93,10 +93,16 @@ public final class EncounterScheduler {
             finish(level, data);
             return;
         }
-        if (now < data.next || phased % NATURAL_POLL != 0 || level.players().isEmpty()) return;
-        // One candidate per poll, cycling through the connected players.
-        int index = (int) Math.floorMod(phased / NATURAL_POLL, (long) level.players().size());
-        request(level, level.players().get(index), false, data);
+        if (now < data.next) return;
+        Player candidate = naturalCandidate(level, phased, NATURAL_POLL);
+        if (candidate != null) request(level, candidate, false, data);
+    }
+
+    /** Returns at most one rotating candidate on the supplied schedule. */
+    public static Player naturalCandidate(ServerLevel level, long phasedTick, int period) {
+        var players = level.players();
+        if (phasedTick % period != 0 || players.isEmpty()) return null;
+        return players.get((int) Math.floorMod(phasedTick / period, (long) players.size()));
     }
 
     public boolean owns(ServerLevel level, UUID id) {
