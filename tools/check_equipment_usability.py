@@ -33,8 +33,14 @@ def java(path):
     return (SRC / path).read_text(encoding="utf-8")
 
 def verify():
-    recipes = {p.stem: p for p in (DATA / "recipes").glob("*.json")}
-    loot = sorted((DATA / "loot_tables").rglob("*.json"))
+    # Keep this audit useful on the later joint-test branch, where newly
+    # added Boss drops/recipes may coexist with the original progression.
+    def pinned_json(directory):
+        files = git("ls-tree", "-r", "--name-only", PIN, "--", directory.relative_to(ROOT).as_posix())
+        return [ROOT / name for name in files.decode("utf-8").splitlines() if name.endswith(".json")]
+
+    recipes = {p.stem: p for p in pinned_json(DATA / "recipes")}
+    loot = pinned_json(DATA / "loot_tables")
     assert len(recipes) == 13 and len(loot) == 10
     for path in [*recipes.values(), *loot]:
         assert path.read_bytes().replace(b"\r\n", b"\n") == base(path).replace(b"\r\n", b"\n"), path
