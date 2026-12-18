@@ -3,6 +3,7 @@ package dev.riftbound.wyrm;
 import dev.riftbound.combat.WormPath;
 import dev.riftbound.wyrm.WyrmFight.Act;
 import java.util.List;
+import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.Set;
 import java.util.UUID;
@@ -62,6 +63,7 @@ public final class EidolonWyrm extends Monster implements GeoEntity {
     private final WormPath path=new WormPath(PARTS*SPACING);
     private boolean initialized;
     private Vec3 previousHead;
+    private List<WormPath.Pose> currentTrail=List.of(), previousTrail=List.of();
     private Vec3 velocity=Vec3.ZERO, locked=Vec3.ZERO, strikeLine=Vec3.ZERO;
     private List<Vec3> marks=List.of();
     private int age, wait=38, cycle, idle, losDelay, direction=1;
@@ -122,6 +124,8 @@ public final class EidolonWyrm extends Monster implements GeoEntity {
         if (level() instanceof ServerLevel sea && child!=null && sea.getEntity(child) instanceof EidolonWyrm minion) {
             minion.discard();
         }
+        bar.setProgress(0);
+        bar.removeAllPlayers();
         super.die(source);
     }
     @Override protected SoundEvent getHurtSound(DamageSource source) { return SoundEvents.GUARDIAN_HURT; }
@@ -155,7 +159,11 @@ public final class EidolonWyrm extends Monster implements GeoEntity {
             recordTrail();
             return;
         }
-        if (juvenile() && !minionActive(sea)) { discard(); return; }
+        if (juvenile()) {
+            int state=minionState(sea);
+            if (state==0) { discard(); return; }
+            if (state==1) { if (action()!=Act.RECOVER) rest(12); return; }
+        }
         if (!juvenile()) bar.setProgress(getHealth()/getMaxHealth());
         if (sea.getDifficulty()==Difficulty.PEACEFUL) { discard(); return; }
 
@@ -208,7 +216,7 @@ public final class EidolonWyrm extends Monster implements GeoEntity {
 
     private Player findPrey(ServerLevel sea) {
         Player original=caller==null?null:sea.getPlayerByUUID(caller);
-        if (original!=null && valid(original) && distanceToSqr(original)<48*48) return original;
+        if (original!=null && valid(original) && original.isUnderWater() && distanceToSqr(original)<48*48) return original;
         // Narrow local search; flooded players are preferred to spectators on shore.
         return sea.getNearestPlayer(getX(),getY(),getZ(),48,e->e instanceof Player p && valid(p) && p.isInWater());
     }
@@ -309,7 +317,7 @@ public final class EidolonWyrm extends Monster implements GeoEntity {
                         Vec3 impulse=mark.subtract(p.position()).normalize().scale(.41);
                         p.setDeltaMovement(p.getDeltaMovement().add(impulse));
                         p.hurtMarked=true;
-                    } else p.setDeltaMovement(p.getDeltaMovement().add(0,.40,0));
+                    } else { p.setDeltaMovement(p.getDeltaMovement().add(0,.40,0)); p.hurtMarked=true; }
                 }
             }
         }
@@ -334,15 +342,15 @@ public final class EidolonWyrm extends Monster implements GeoEntity {
         flecks(sea,at,33,CYAN);
     }
 
-    private boolean minionActive(ServerLevel sea) {
-        if (expires<=sea.getGameTime() || owner==null) return false;
+    private int minionState(ServerLevel sea) {
+        if (expires<=sea.getGameTime() || owner==null) return 0;
         Entity parent=sea.getEntity(owner);
         if(parent instanceof EidolonWyrm adult && adult.isAlive() && !adult.juvenile()
             && adult.distanceToSqr(this)<56*56 && getUUID().equals(adult.child)) {
             losDelay=0;
-            return true;
+            return 2;
         }
-        return ++losDelay<=32;
+        return parent==null && ++losDelay<=32?1:0;
     }
 
     private boolean swim(ServerLevel sea,Vec3 wish,double speed,double turn) {
@@ -389,7 +397,7 @@ public final class EidolonWyrm extends Monster implements GeoEntity {
         return false;
     }
     private boolean clear(Level world,Vec3 from,Vec3 to) {
-        return world.clip(new ClipContext(from,to,ClipContext.Block.COLLIDER,ClipContext.Fluid.NONE,
+        return loaded(world,new AABB(from,to)) && world.clip(new ClipContext(from,to,ClipContext.Block.COLLIDER,ClipContext.Fluid.NONE,
             this)).getType()==HitResult.Type.MISS;
     }
     private static double distanceToSegment(Vec3 test,Vec3 a,Vec3 b) {
@@ -424,15 +432,29 @@ public final class EidolonWyrm extends Monster implements GeoEntity {
     }
     private void recordTrail() {
         Vec3 p=position();
-        if(previousHead.distanceToSqr(p)>64) path.reset(point(p),point(getLookAngle()));
+        boolean discontinuity=previousHead.distanceToSqr(p)>64;
+        if(discontinuity) path.reset(point(p),point(getLookAngle()));
         else path.record(point(p));
         previousHead=p;
+        if(level().isClientSide) {
+            var next=path.sample(spacing(),parts());
+            previousTrail=discontinuity || currentTrail.isEmpty()?next:currentTrail;
+            currentTrail=next;
+        }
     }
-    public List<WormPath.Pose> trail() {
+    public List<WormPath.Pose> lerpedTrail(float partial) {
         ensureTrail();
-        return path.sample(spacing(),parts());
+        if(currentTrail.isEmpty()) return path.sample(spacing(),parts());
+        var result=new ArrayList<WormPath.Pose>(currentTrail.size());
+        for(int i=0;i<currentTrail.size();i++) {
+            var a=previousTrail.get(i);
+            var b=currentTrail.get(i);
+            var forward=a.forward().times(1-partial).plus(b.forward().times(partial)).unit();
+            result.add(new WormPath.Pose(a.position().times(1-partial).plus(b.position().times(partial)),
+                forward.length()<.1?b.forward():forward));
+        }
+        return result;
     }
-
     private void tone(SoundEvent sound,float volume,float pitch) { playSound(sound,volume,pitch); }
     private static void pulseLine(ServerLevel sea,Vec3 from,Vec3 to,DustParticleOptions color) {
         for(int i=1;i<=8;i++) {

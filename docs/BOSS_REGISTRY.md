@@ -15,3 +15,5 @@
 
 
 0.7.0 在霜岩守卫、裂隙鳐和克苏鲁之眼的既有奖励上新增魔力用途。后续 Boss 奖励依 [玩家成长架构](progression/architecture.md) 接入同一魔力池。
+
+0.11.0 开发分支：成年幻海妖龙 `riftbound:eidolon_wyrm` 与幼年幻海妖龙 `riftbound:eidolon_young`。见[档案](bosses/eidolon_wyrm/)；实机证据与集成状态单独核验。
