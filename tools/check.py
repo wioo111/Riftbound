@@ -89,6 +89,28 @@ assert json.loads((data/'recipes/sky_lure.json').read_bytes())['result']['item']
 assert b'riftbound:rift_fin' in (data/'loot_tables/entities/rift_ray.json').read_bytes()
 assert b'riftbound:rift_ray' in (data/'advancements/break_dive.json').read_bytes()
 print('PASS ray skeleton, UV, phase skins, glow masks, actions, sound bindings, recipe, loot, advancement')
+eye = json.loads((assets/'geo/eye_of_cthulhu.geo.json').read_bytes())['minecraft:geometry'][0]
+bones = {b['name'] for b in eye['bones']}
+assert len(bones)==len(eye['bones']) and {'aim','iris','maw','upper','lower'} <= bones
+for bone in eye['bones']:
+    if 'parent' in bone: assert bone['parent'] in bones
+    for cube in bone.get('cubes',[]):
+        u,v=cube['uv']
+        x,y,z=cube['size']
+        assert min(u,v)>=0 and u+2*(x+z)<=1024 and v+y+z<=1024
+clips=json.loads((assets/'animations/eye_of_cthulhu.animation.json').read_bytes())['animations']
+assert set(clips)==set('idle flight windup rush brake recover transform hurt death'.split())
+assert all(set(c['bones'])<=bones and c['animation_length']>0 for c in clips.values())
+for layer in ('','_glowmask'):
+    textures=set()
+    for form in ('','_maw','_frenzy'):
+        with Image.open(assets/f'textures/entity/eye_of_cthulhu{form}{layer}.png') as im:
+            assert im.size==(1024,1024) and im.getbbox()
+            textures.add(hashlib.sha256(im.tobytes()).digest())
+    if not layer: assert len(textures)==3
+assert b'riftbound:night_iris' in (data/'loot_tables/entities/eye_of_cthulhu.json').read_bytes()
+assert b'riftbound:eye_of_cthulhu' in (data/'advancements/end_gaze.json').read_bytes()
+print('PASS Eye skeleton, UV, animation targets, three skins and masks, loot and advancement')
 properties = dict(
     line.split('=', 1)
     for line in (root/'gradle.properties').read_text(encoding='utf-8').splitlines()
@@ -99,6 +121,7 @@ for arg in sys.argv[1:]:
     if path.suffix=='.jar':
         with zipfile.ZipFile(path) as jar:
             assert not jar.testzip()
+            assert 'META-INF/EYE-CREDITS.txt' in jar.namelist() and not any(k.startswith('dev/riftbound/aerial/') for k in jar.namelist())
             mods = load_toml(jar.read('META-INF/mods.toml').decode('utf-8'))['mods']
             assert any(mod['modId']==properties['mod_id'] and mod['version']==properties['mod_version']
                        for mod in mods)

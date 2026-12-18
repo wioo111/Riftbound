@@ -1,4 +1,16 @@
-# Riftbound · 0.3.1
+# Riftbound · 0.4.0 预览版
+
+[下载 Riftbound 0.4.0](artifacts/riftbound-0.4.0.jar) · [双形态六视角](evidence/v0.4.0/forms.mp4) · [铁甲第一人称战斗](evidence/v0.4.0/duel.mp4) · [困难四连冲](evidence/v0.4.0/hard.mp4)
+
+在 Minecraft Java 1.20.1、Forge 47.3.0、Java 17 的单人实例中安装本版与 [GeckoLib Forge 4.8.6](https://modrinth.com/mod/geckolib/version/l8N3pwg6)。先备份存档，移出旧版模组。只保留一份 Riftbound。
+
+工作台中央放紫水晶碎片，上下放金锭，左右放蜘蛛眼。非和平难度的露天夜晚，面向空旷处右键使用可疑晶状体。也可用 `/summon riftbound:eye_of_cthulhu ~ ~6 ~` 或刷怪蛋。第一阶段用弓处理克苏鲁之仆。旋转露齿后，听锁定音横移，等待三连冲结束。困难模式剩余四分之一生命时会变成红色巨口，连冲上限增加至四次。击杀奖励夜视虹膜，右键获得一分钟夜视。
+
+[资产署名与 CC BY 4.0](art/eye_of_cthulhu/ATTRIBUTION.md) · [原作与适配范围](docs/bosses/eye_of_cthulhu/research.md) · [参数](docs/bosses/eye_of_cthulhu/balance.md) · [验证](TEST_REPORT.md) · [已知问题](KNOWN_ISSUES.md)
+
+运行 `python tools/check_eye.py` 复核本版证据。开发者使用 `python tools/generate.py` 从 GLB 与 PNG 重新生成资源，执行 `gradlew clean build` 后运行 `python tools/check.py build/libs/riftbound-0.4.0.jar`。
+
+## 历史版本 · 0.3.1
 
 裂隙鳐加入单人生存。抬头看翼姿，顺着青色通道走过双尾划出的裂隙，再追向低空落点出剑。霜岩守卫的技能、物品和旧存档仍可用。
 
@@ -67,7 +79,7 @@ python tools/dependencies.py
 python -m pip install -r tools/requirements.txt
 python tools/generate.py
 .\gradlew.bat build
-python tools/check.py build/libs/riftbound-0.3.1.jar
+python tools/check.py build/libs/riftbound-0.4.0.jar
 python tools/check_encounter.py evidence/v0.3.1/suite.log evidence/v0.3.1/reload.log
 python tools/check_waves.py
 ```

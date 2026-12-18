@@ -48,6 +48,16 @@ for lang,strings in {
     texts['riftbound.sigil.hint']='在开阔地面使用，召唤霜岩守卫' if lang=='zh_cn' else 'Use on open ground to summon a Froststone Guardian'
     texts['riftbound.blade.hint']='右键释放霜风，减速前方敌人 3 秒，冷却 5 秒' if lang=='zh_cn' else 'Use to chill enemies ahead for 3s. Cooldown 5s.'
     texts.update({k:v[lang=='en_us'] for k,v in {
+        'entity.riftbound.servant_of_cthulhu':('克苏鲁之仆','Servant of Cthulhu'),
+        'entity.riftbound.eye_of_cthulhu':('克苏鲁之眼','Eye of Cthulhu'),
+        'item.riftbound.eye_of_cthulhu_spawn_egg':('克苏鲁之眼刷怪蛋','Eye of Cthulhu Spawn Egg'),
+        'item.riftbound.suspicious_lens':('可疑晶状体','Suspicious Lens'),
+        'item.riftbound.night_iris':('夜视虹膜','Night Iris'),
+        'riftbound.eye.night':('请在非和平难度的露天夜晚使用','Use outside at night on non-Peaceful difficulty'),
+        'riftbound.eye.near':('附近已有克苏鲁之眼','An Eye of Cthulhu is already nearby'),
+        'riftbound.eye.space':('前方需要开阔的空域','Clear the airspace ahead'),
+        'riftbound.eye.kill':('凝视终结','End of the Gaze'),
+        'riftbound.eye.desc':('首次击败克苏鲁之眼','Defeat the Eye of Cthulhu'),
         'riftbound.bearing.back':('后方俯冲','Dive behind'),
         'riftbound.bearing.left':('左侧俯冲','Dive left'),
         'riftbound.bearing.right':('右侧俯冲','Dive right'),
@@ -106,3 +116,24 @@ sprite('rift_fin',[('14213d',[(1,27),(8,13),(29,2),(28,12),(22,23),(10,26)]),
     ('35799d',[(4,25),(10,14),(27,5),(25,13),(19,21)]),
     ('68f7ea',[(5,23),(11,14),(26,6),(13,17)]),
     ('ffad53',[(7,24),(20,16),(27,7),(19,21)])])
+
+recipe('suspicious_lens',[' G ','EAE',' G '],{'G':'minecraft:gold_ingot','E':'minecraft:spider_eye','A':'minecraft:amethyst_shard'})
+data('advancements/eye_recipe',dict(criteria=dict(find=dict(trigger='minecraft:inventory_changed',
+    conditions=dict(items=[dict(items=['minecraft:spider_eye'])]))),rewards=dict(recipes=['riftbound:suspicious_lens'])))
+data('loot_tables/entities/eye_of_cthulhu',dict(type='minecraft:entity',pools=[
+    dict(rolls=1,conditions=[dict(condition='minecraft:killed_by_player')],
+         entries=[dict(type='minecraft:item',name='riftbound:night_iris')])]))
+data('advancements/end_gaze',dict(parent='minecraft:adventure/root',display=dict(
+    icon=dict(item='riftbound:night_iris'),title=dict(translate='riftbound.eye.kill'),
+    description=dict(translate='riftbound.eye.desc'),frame='challenge',show_toast=True,announce_to_chat=True,hidden=True),
+    criteria=dict(kill=dict(trigger='minecraft:player_killed_entity',conditions=dict(entity=dict(type='riftbound:eye_of_cthulhu'))))))
+save('models/item/eye_of_cthulhu_spawn_egg.json',dict(parent='minecraft:item/template_spawn_egg'))
+for item,rim,inner in [('suspicious_lens','ab4f35','f3a060'),('night_iris','452691','6fffe9')]:
+    sprite(item,[('27142e',[(1,15),(8,7),(16,3),(24,7),(30,15),(23,24),(16,28),(8,24)]),
+        (rim,[(3,15),(10,7),(21,7),(28,15),(21,24),(10,24)]),
+        ('f7dfc4',[(5,15),(11,9),(20,9),(26,15),(20,21),(11,21)]),
+        (inner,[(9,15),(13,8),(19,8),(22,15),(18,22),(13,22)]),
+        ('221239',[(13,15),(16,10),(19,15),(16,20)]),
+        ('ffffff',[(11,11),(14,11),(14,14),(11,14)])])
+
+data("loot_tables/entities/servant_of_cthulhu",dict(type="minecraft:entity",pools=[]))

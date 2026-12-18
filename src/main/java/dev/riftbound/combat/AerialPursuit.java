@@ -1,12 +1,12 @@
-package dev.riftbound.aerial;
+package dev.riftbound.combat;
 
-import dev.riftbound.combat.RayFlight;
+
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.Vec3;
 import java.util.function.Consumer;
 
-/** Single-target server simulation. Only a development source set consumes this. */
+/** Single-target server simulation. Movement and contact are integrated on the logical server. */
 public final class AerialPursuit {
     public record Tuning(double approach,double radius,double speed,double overrun,double substep,
                          int windup,int lock,int brake,int reposition,int recovery,int passes,float damage) {
@@ -91,9 +91,13 @@ public final class AerialPursuit {
                     Vec3 actual=RayFlight.move(hull,step);
                     remaining-=actual.length();
                     distance-=length;
+                    float beforeHealth=target.getHealth();
                     if (!contact && RayFlight.strike(hull,target,before,actual,cfg.damage())) {
                         contact=true;
                         emit(Cue.CONTACT);
+                        if (target.getHealth()<beforeHealth)
+                            net.minecraft.world.item.enchantment.EnchantmentHelper.doPostHurtEffects(target,hull);
+                        if (!hull.isAlive() || !target.isAlive()) { cancel(); return; }
                     }
                     if (actual.distanceToSqr(step)>1e-8) {
                         obstructed=true;
