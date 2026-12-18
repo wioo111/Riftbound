@@ -167,7 +167,7 @@ def format_command(java,libs,temp):
     return [str(java),"-Xms512m","-Xmx1792m","-XX:ActiveProcessorCount=3",
             f"-Djava.io.tmpdir={temp}",*args,"nogui"]
 
-def run_seed(qa, java, libs, mods, eula, seed, previous=None):
+def run_seed(qa, java, libs, mods, eula, seed, previous=None, exercise_rail=False):
     root=qa/f"ancient-normal-{seed}"
     root.mkdir()
     temp=root/"temp";temp.mkdir()
@@ -184,6 +184,7 @@ def run_seed(qa, java, libs, mods, eula, seed, previous=None):
         "level-seed":seed,"generate-structures":"true","gamemode":"survival","spawn-protection":0}
     (root/"server.properties").write_text("".join(f"{k}={v}\n" for k,v in cfg.items()),encoding="ascii")
     q=Queue()
+    exercise_result=None
     wait_start=time.monotonic()
     with (root/"forge.log").open("xb") as log:
         env=dict(os.environ,TEMP=str(temp),TMP=str(temp),TMPDIR=str(temp),PYTHONDONTWRITEBYTECODE="1")
@@ -230,6 +231,18 @@ def run_seed(qa, java, libs, mods, eula, seed, previous=None):
             send("save-all flush")
             wait(lambda l:"Saved the game" in l,90)
             seconds=time.monotonic()-before
+            if exercise_rail:
+                from railway_runtime import exercise
+                natural=record_structure(root,seed,pos)
+                if "railway" not in natural:raise RuntimeError("This natural station has no v0.13 railway")
+                # Preserve the original saved broken state before command-driven changes.
+                (root/"pre-exercise-natural.json").write_text(json.dumps(natural,indent=2)+"\n",encoding="utf-8")
+                try:exercise_result=exercise(natural,send,wait)
+                except (RuntimeError,TimeoutError,ValueError) as err:
+                    exercise_result={"pass":False,"error":str(err)}
+                (root/"railway-motion.json").write_text(json.dumps(exercise_result,indent=2)+"\n",encoding="utf-8")
+                send("save-all flush")
+                wait(lambda l:"Saved the game" in l,90)
         finally:
             if p.poll() is None:
                 try:send("stop");p.wait(timeout=45)
@@ -237,7 +250,9 @@ def run_seed(qa, java, libs, mods, eula, seed, previous=None):
                     if p.poll() is None:p.terminate();p.wait(timeout=15)
             reader.join(timeout=3)
         if p.returncode!=0:raise RuntimeError("Dedicated Forge exit: "+str(p.returncode))
-    out=record_structure(root,seed,pos)
+    out=(json.loads((root/"pre-exercise-natural.json").read_text(encoding="utf-8"))
+         if exercise_result is not None else record_structure(root,seed,pos))
+    if exercise_result is not None:out["railway_motion"]=exercise_result
     if previous:
         cx,cz=(i//16 for i in previous)
         prior=Regions(root/"world/region").chunk(cx,cz)
@@ -271,6 +286,7 @@ def main():
     ap.add_argument("--accepted-eula",type=Path,required=True);ap.add_argument("--out",type=Path,required=True)
     ap.add_argument("--seed",type=int,action="append",required=True)
     ap.add_argument("--previous",type=int,nargs=2,help="Check an earlier candidate block X Z in the same seed")
+    ap.add_argument("--exercise-first",action="store_true",help="Operate carts through the first isolated natural world using test commands")
     opt=ap.parse_args()
     prefix=(Path.cwd()/".local").resolve()
     out=opt.out.resolve()
@@ -280,9 +296,9 @@ def main():
     if opt.previous and len(opt.seed)!=1: raise SystemExit("Previous-origin probe applies to one matching seed")
     results=[]
     mods=[opt.jar.resolve(strict=True),opt.gecko.resolve(strict=True)]
-    for seed in opt.seed:
+    for i,seed in enumerate(opt.seed):
         try:
-            record=run_seed(out,opt.java.resolve(strict=True),opt.forge_libraries.resolve(strict=True),mods,opt.accepted_eula.resolve(strict=True),seed,opt.previous)
+            record=run_seed(out,opt.java.resolve(strict=True),opt.forge_libraries.resolve(strict=True),mods,opt.accepted_eula.resolve(strict=True),seed,opt.previous,opt.exercise_first and i==0)
         except Exception as e:
             record={"seed":seed,"error":f"{type(e).__name__}: {e}"}
         print(json.dumps(record,ensure_ascii=False),flush=True)
@@ -290,6 +306,6 @@ def main():
     (out/"summary.json").write_text(json.dumps({"jar_sha256":sha256(mods[0].read_bytes()).hexdigest(),
        "forge":"47.3.0","test_scope":"normal-world natural saved structures, no manual survival or rendering",
        "seeds":results},indent=2)+"\n",encoding="utf-8")
-    if any("error" in r or not r.get("route_gate_pass") for r in results):raise SystemExit(1)
+    if any("error" in r or not r.get("route_gate_pass") or not r.get("railway_motion",{}).get("pass",True) for r in results):raise SystemExit(1)
 
 if __name__=="__main__":main()
