@@ -1,0 +1,37 @@
+gradlew clean build runClient -PeyeTest --offline (isolated copy, probes excluded from archive)
+Java: 17.0.21.1, JVM: 17.0.21.1+2-LTS (Azul Systems, Inc.), Arch: amd64
+> Task :clean
+> Task :compileJava
+> Task :processResources
+> Task :classes
+> Task :jar
+> Task :downloadMcpConfig
+> Task :extractSrg
+> Task :createMcpToSrg
+> Task :reobfJar
+> Task :jarJar SKIPPED
+> Task :reobfJarJar SKIPPED
+> Task :assemble
+> Task :compileTestJava NO-SOURCE
+> Task :processTestResources NO-SOURCE
+> Task :testClasses UP-TO-DATE
+> Task :test NO-SOURCE
+> Task :check UP-TO-DATE
+> Task :build
+> Task :createSrgToMcp
+> Task :downloadMCMeta
+> Task :downloadAssets
+> Task :extractNatives
+> Task :makeSrcDirs
+> Task :prepareRuns
+> Task :prepareRunClient
+> Task :prepareRunClientCompile
+> Task :runClient
+BUILD SUCCESSFUL in 2m 34s
+22 eye bones 2786 cubes
+14 bones 135 cubes
+24 ray bones, 227 cubes
+PASS deterministic resources, hierarchy, textures, UV bounds, clips, events and durations
+PASS ray skeleton, UV, phase skins, glow masks, actions, sound bindings, recipe, loot, advancement
+PASS Eye skeleton, UV, animation targets, three skins and masks, loot and advancement
+PASS production archive artifacts\riftbound-0.4.0.jar

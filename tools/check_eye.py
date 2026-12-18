@@ -47,3 +47,10 @@ hp=list(map(int,re.findall(r'RIFT_HP (\d+)',prod)))
 assert len(hp)>2 and max(hp)>80>min(hp) and hp==sorted(hp,reverse=True)
 assert hashlib.sha256((root/'artifacts/riftbound-0.4.0.jar').read_bytes()).hexdigest() in prod
 print('PASS packaged Forge summon, HP samples, loot and advancement after reload')
+
+waves=log('waves')
+assert 'OVERLAP' not in waves and 'clipped=true' in waves
+assert len({s.split()[1] for s in waves.splitlines() if s.startswith('WAVE ')})==12
+saved=waves.split('saving=')[-1].split()[0]
+assert all(f'CASE resume {t} {saved} CRUISE' in log('resume') for t in (1,30))
+print('PASS 12 ray scenes including guardian coexistence, clipped wave and save recovery')
