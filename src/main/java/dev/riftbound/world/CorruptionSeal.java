@@ -5,7 +5,9 @@ import dev.riftbound.Riftbound;
 import dev.riftbound.encounter.EncounterScheduler;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -14,13 +16,17 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Mirror;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
+import net.minecraft.world.level.levelgen.structure.PoolElementStructurePiece;
+import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraftforge.event.TickEvent;
@@ -34,6 +40,8 @@ import net.minecraftforge.registries.ForgeRegistries;
 /** A placeable-by-worldgen only seal; interruption does not consume it. */
 @Mod.EventBusSubscriber(modid = Riftbound.ID)
 public final class CorruptionSeal extends Block {
+    private static final ResourceLocation RIFT = new ResourceLocation(Riftbound.ID, "corruption_rift");
+    private static final BlockPos TEMPLATE_SEAL = new BlockPos(15, 2, 13);
     private static final BooleanProperty SPENT = BooleanProperty.create("spent");
     private static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(ForgeRegistries.BLOCKS, Riftbound.ID);
     private static final net.minecraftforge.registries.RegistryObject<Block> SEAL =
@@ -92,9 +100,39 @@ public final class CorruptionSeal extends Block {
             && player.isAlive() && !player.isSpectator();
     }
 
+    private static boolean insideLoadedRift(ServerLevel world, BlockPos site) {
+        var structure = world.registryAccess().registryOrThrow(Registries.STRUCTURE).get(RIFT);
+        var chunks = world.getChunkSource();
+        var at = chunks.getChunkNow(site.getX() >> 4, site.getZ() >> 4);
+        if (structure == null || at == null) return false;
+
+        // StructureManager's reference traversal can request a start chunk. Read only cached FULL chunks.
+        var references = at.getReferencesForStructure(structure);
+        if (references.isEmpty() || references.size() > 4) return false;
+        for (var it = references.iterator(); it.hasNext();) {
+            long ref = it.nextLong();
+            var startChunk = chunks.getChunkNow(ChunkPos.getX(ref), ChunkPos.getZ(ref));
+            if (startChunk == null) continue;
+            var start = startChunk.getStartForStructure(structure);
+            if (start == null || !start.isValid() || start.getPieces().size() != 1
+                    || !(start.getPieces().get(0) instanceof PoolElementStructurePiece piece)) continue;
+            var bounds = piece.getBoundingBox();
+            if (bounds.getXSpan() > 31 || bounds.getYSpan() > 28 || bounds.getZSpan() > 31
+                    || !bounds.isInside(site)) continue;
+            BlockPos canonical = StructureTemplate.transform(TEMPLATE_SEAL, Mirror.NONE, piece.getRotation(), BlockPos.ZERO)
+                .offset(piece.getPosition());
+            if (!canonical.equals(site)) continue;
+            for (int x = bounds.minX() >> 4; x <= bounds.maxX() >> 4; x++)
+                for (int z = bounds.minZ() >> 4; z <= bounds.maxZ() >> 4; z++)
+                    if (chunks.getChunkNow(x, z) == null) return false;
+            return true;
+        }
+        return false;
+    }
+
     private static boolean valid(ServerLevel world, Player player, BlockPos site) {
         if (!eligible(world, player) || !site.closerToCenterThan(player.position(), 34)
-                || !world.hasChunksAt(site.offset(-2, 0, -2), site.offset(2, 4, 2))) return false;
+                || !insideLoadedRift(world, site)) return false;
         BlockState seal = world.getBlockState(site);
         AABB clearance = new AABB(site.above()).inflate(.4, 0, .4).expandTowards(0, 1, 0);
         return seal.is(SEAL.get()) && !seal.getValue(SPENT)

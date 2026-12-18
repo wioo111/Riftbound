@@ -241,7 +241,7 @@ def emit_templates(pool, fn):
     json_file(DATA / "worldgen/template_pool/world/corruption" / f"{pool}.json",
               {"name": WORLD+pool, "fallback": M+"empty",
                "elements": [{"weight": 1, "element": {"element_type": M+"single_pool_element",
-                   "location": WORLD+f"{pool}_{i}", "processors": M+"empty", "projection": "rigid"}} for i in variants]})
+                   "location": WORLD+f"{pool}_{i}", "processors": WORLD+"preserve", "projection": "rigid"}} for i in variants]})
     for i in variants:
         p = DATA / "structures/world/corruption" / f"{pool}_{i}.nbt"
         p.parent.mkdir(parents=True, exist_ok=True)
@@ -266,6 +266,14 @@ def main():
     biome_tag("crimson_nest", CRIMSON)
     structure("corruption_rift", 23841041, 34, 12, -24, "rift")
     structure("crimson_nest", 23841043, 35, 13, -22, "nest")
+    json_file(DATA / "worldgen/processor_list/world/corruption/preserve.json",
+              {"processors": [{"processor_type": M+"protected_blocks", "value": "#riftbound:corruption_preserve"}]})
+    protected = ("bedrock", "reinforced_deepslate", "end_portal_frame", "end_portal", "spawner",
+                 "chest", "trapped_chest", "barrel", "rail", "powered_rail", "detector_rail", "activator_rail",
+                 "oak_fence", "dark_oak_fence", "oak_planks", "dark_oak_planks", "stone_bricks",
+                 "cracked_stone_bricks", "mossy_stone_bricks", "chiseled_stone_bricks", "iron_bars", "cobweb")
+    json_file(DATA / "tags/blocks/corruption_preserve.json",
+              {"replace":False, "values":[M + block for block in protected]})
     emit_templates("rift", corruption)
     emit_templates("nest", crimson)
     loot("corruption_cache", (("ladder",6,3,8),("arrow",6,4,10),("bread",4,1,3),("torch",6,3,7)))
