@@ -1,5 +1,6 @@
 package dev.riftbound.world;
 
+import java.lang.ref.WeakReference;
 import java.util.LinkedHashSet;
 import java.util.Set;
 import java.util.concurrent.atomic.AtomicReferenceArray;
@@ -45,6 +46,7 @@ public final class LocalUndergroundBiomes {
         private final Site corruption, crimson;
         private final AtomicReferenceArray<Anchor> first = new AtomicReferenceArray<>(64);
         private final AtomicReferenceArray<Anchor> second = new AtomicReferenceArray<>(64);
+        private final AtomicReferenceArray<ParentMatch> parents = new AtomicReferenceArray<>(256);
         private record CandidateSets(Set<Holder<Biome>> vanilla, Set<Holder<Biome>> extended) {}
         private volatile CandidateSets possible;
 
@@ -78,6 +80,27 @@ public final class LocalUndergroundBiomes {
             slots.set(index,value);
             return value;
         }
+    }
+
+    private record ParentMatch(WeakReference<Climate.Sampler> sampler, long anchor, boolean corruption, boolean matches) {}
+
+    private static boolean parentMatches(Scope scope,Site site,Anchor anchor,Climate.Sampler sampler) {
+        boolean corruption=site==scope.corruption;
+        int h=System.identityHashCode(sampler);
+        h ^= h >>> 16;
+        long identity=anchor.key;
+        int index=(h ^ (int)identity * 0x9E3779B9 ^ (int)(identity>>>32) * 0x85EBCA6B ^
+                (corruption ? 0x7FEB352D : 0))&255;
+        ParentMatch cached=scope.parents.get(index);
+        if (cached!=null && cached.anchor==identity && cached.corruption==corruption && cached.sampler.get()==sampler)
+            return cached.matches;
+        var target=sampler.sample(anchor.x>>2,16,anchor.z>>2);
+        // Zero depth asks for the surface family; absolute y=64 alone would not do so in mountains.
+        var surface=new Climate.TargetPoint(target.temperature(),target.humidity(),target.continentalness(),
+                target.erosion(),0L,target.weirdness());
+        boolean matches=scope.source.getNoiseBiome(surface).is(site.parent);
+        scope.parents.set(index,new ParentMatch(new WeakReference<>(sampler),identity,corruption,matches));
+        return matches;
     }
 
     private record Anchor(long key,int x,int z) {}
@@ -158,12 +181,7 @@ public final class LocalUndergroundBiomes {
             int dy=y+4+bias;
             if (h*site.verticalRadius*site.verticalRadius+(long)dy*dy*r*r
                     >= (long)r*r*site.verticalRadius*site.verticalRadius || h>=best) continue;
-            var target=sampler.sample(anchor.x>>2,16,anchor.z>>2);
-            // Use the X/Z climate with zero depth to ask what the surface family would be at the site.
-            // A coordinate's absolute y=64 does not guarantee surface in mountains.
-            var surface=new Climate.TargetPoint(target.temperature(),target.humidity(),target.continentalness(),
-                    target.erosion(),0L,target.weirdness());
-            if (scope.source.getNoiseBiome(surface).is(site.parent)) best=h;
+            if (parentMatches(scope,site,anchor,sampler)) best=h;
         }
         return best;
     }
