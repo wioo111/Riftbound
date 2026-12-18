@@ -7,6 +7,7 @@
 | 克苏鲁之眼 `riftbound:eye_of_cthulhu` | 0.4.0 预览，有自动操作实机证据 | [固定环境](TECHNICAL_ARCHITECTURE.md)，适配用户提供的 GLB 与 PNG，见 [素材署名](../art/eye_of_cthulhu/ATTRIBUTION.md) | [档案](bosses/eye_of_cthulhu/)、[0.4.0 证据](../evidence/v0.4.0/)、[测试报告](../TEST_REPORT.md) | 近景遮挡、真人难度、完整材料采集和多人测试 |
 | 独眼巨鹿 `riftbound:deerclops` | 0.6.0-dev | [固定环境](TECHNICAL_ARCHITECTURE.md)，现有方块几何及可编辑资源源代码 | [档案](bosses/deerclops/)、[测试记录](bosses/deerclops/test_plan.md) | 完整生存、复杂地形、卸载组合和性能验收 |
 | 史莱姆王 `riftbound:king_slime` | 0.8.0-dev，待实机和评审 | 原作资料用于机制对照，独立生成可编辑几何和动画 | [档案](bosses/king_slime/) | 正式生存、视觉和性能待核 |
+| 月亮领主 `riftbound:moon_lord` | 0.12.0-dev（分支验收中） | [独立原创建模与许可记录](bosses/moon_lord/assets.md)，真眼 `riftbound:moon_true_eye` | [设计](bosses/moon_lord/design.md) · [验收](bosses/moon_lord/test_plan.md) | 末地符文召唤、三眼后开放核心，继承原魔力池 |
 
 
 `riftbound:ray_pup` 为裂隙鳐召唤物，与裂隙鳐共享档案。
