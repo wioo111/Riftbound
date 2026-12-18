@@ -1,0 +1,26 @@
+RIFTBOUND_QA_LAUNCH id=93367916acc44aee98ef831548be65d4
+PROGRESSION_PROBE eye_of_cthulhu_iron_12001_a15_preflight_0 life=0 maxHp=20.0 hp=20.0 manaCrystals=0 mana=20.000 maxMana=20 dimension=ResourceKey[minecraft:dimension / minecraft:overworld] gameTick=14191 cooldowns=0 actor=30f14ab7 ground=true fire=-20 lastAttacker=false effects=0 motion=0.0000,-0.0784,0.0000
+[15:49:23] [Server thread/INFO] [minecraft/MinecraftServer]: Summoned new Eye of Cthulhu
+[15:49:52] [Server thread/INFO] [minecraft/MinecraftServer]: Dev has 1 [bkill]
+[15:49:53] [Server thread/INFO] [minecraft/MinecraftServer]: Dev has 1 [bkill]
+[15:49:55] [Server thread/INFO] [minecraft/MinecraftServer]: Dev has 1 [bkill]
+RIFTBOUND_SURVIVAL_INPUT attacks=31 castInputs=0 foodInputs=0 noTargetSamples=70 moonPartEligibleSamples=0
+PROGRESSION_PROBE eye_of_cthulhu_iron_12001_a15_end life=0 maxHp=20.0 hp=15.286667 manaCrystals=0 mana=20.000 maxMana=20 dimension=ResourceKey[minecraft:dimension / minecraft:overworld] gameTick=14865 cooldowns=0 actor=30f14ab7 ground=true fire=-20 lastAttacker=false effects=0 motion=0.0000,-0.0784,0.0000
+[15:49:56] [Server thread/INFO] [minecraft/MinecraftServer]: Dev has 1 [bkill]
+PROGRESSION_PROBE eye_of_cthulhu_diamond_12001_a16_preflight_0 life=0 maxHp=20.0 hp=20.0 manaCrystals=0 mana=20.000 maxMana=20 dimension=ResourceKey[minecraft:dimension / minecraft:overworld] gameTick=14953 cooldowns=0 actor=9dc5801 ground=true fire=-20 lastAttacker=false effects=0 motion=0.0000,-0.0784,0.0000
+[15:50:01] [Server thread/INFO] [minecraft/MinecraftServer]: Summoned new Eye of Cthulhu
+[15:50:28] [Server thread/INFO] [minecraft/MinecraftServer]: Dev has 1 [bkill]
+[15:50:30] [Server thread/INFO] [minecraft/MinecraftServer]: Dev has 1 [bkill]
+[15:50:31] [Server thread/INFO] [minecraft/MinecraftServer]: Dev has 1 [bkill]
+RIFTBOUND_SURVIVAL_INPUT attacks=27 castInputs=0 foodInputs=0 noTargetSamples=81 moonPartEligibleSamples=0
+PROGRESSION_PROBE eye_of_cthulhu_diamond_12001_a16_end life=0 maxHp=20.0 hp=20.0 manaCrystals=0 mana=20.000 maxMana=20 dimension=ResourceKey[minecraft:dimension / minecraft:overworld] gameTick=15589 cooldowns=0 actor=9dc5801 ground=true fire=-20 lastAttacker=false effects=0 motion=0.0000,-0.0784,0.0000
+[15:50:32] [Server thread/INFO] [minecraft/MinecraftServer]: Dev has 1 [bkill]
+PROGRESSION_PROBE eye_of_cthulhu_enchanted_diamond_12001_a17_preflight_0 life=0 maxHp=20.0 hp=20.0 manaCrystals=0 mana=20.000 maxMana=20 dimension=ResourceKey[minecraft:dimension / minecraft:overworld] gameTick=15678 cooldowns=0 actor=2d177a09 ground=true fire=-20 lastAttacker=false effects=0 motion=0.0000,-0.0784,0.0000
+[15:50:37] [Server thread/INFO] [minecraft/MinecraftServer]: Summoned new Eye of Cthulhu
+[15:50:57] [Server thread/INFO] [minecraft/MinecraftServer]: Dev has 1 [bkill]
+[15:50:58] [Server thread/INFO] [minecraft/MinecraftServer]: Dev has 1 [bkill]
+[15:50:59] [Server thread/INFO] [minecraft/MinecraftServer]: Dev has 1 [bkill]
+RIFTBOUND_SURVIVAL_INPUT attacks=20 castInputs=0 foodInputs=0 noTargetSamples=74 moonPartEligibleSamples=0
+PROGRESSION_PROBE eye_of_cthulhu_enchanted_diamond_12001_a17_end life=0 maxHp=20.0 hp=20.0 manaCrystals=0 mana=20.000 maxMana=20 dimension=ResourceKey[minecraft:dimension / minecraft:overworld] gameTick=16157 cooldowns=0 actor=2d177a09 ground=true fire=-20 lastAttacker=false effects=0 motion=0.0000,-0.0784,0.0000
+[15:51:00] [Server thread/INFO] [minecraft/MinecraftServer]: Dev has 1 [bkill]
+[15:51:02] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
