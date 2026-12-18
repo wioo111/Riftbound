@@ -111,6 +111,20 @@ for lang,strings in {
         ('riftbound.deer.kill','熬过长冬','Outlast the Winter'),
         ('riftbound.deer.desc','击败独眼巨鹿，制作眼球伞抵御严寒','Defeat Deerclops and craft an Eyebrella against the cold')]:
         texts[key]=zh if lang=='zh_cn' else en
+    for key,zh,en in [
+        ('entity.riftbound.brain_of_cthulhu','克苏鲁之脑','Brain of Cthulhu'),
+        ('entity.riftbound.brain_guard','血瞳守卫','Crimson Watcher'),
+        ('item.riftbound.brain_of_cthulhu_spawn_egg','克苏鲁之脑刷怪蛋','Brain of Cthulhu Spawn Egg'),
+        ('item.riftbound.bloody_spine','血腥脊骨','Bloody Spine'),
+        ('item.riftbound.neural_tissue','血红脑组织','Neural Tissue'),
+        ('item.riftbound.misdirection_focus','错位法器','Misdirection Focus'),
+        ('riftbound.brain.depth','去主世界 Y≤35 的非和平地下洞窟','Find an Overworld cave at Y≤35 in non-Peaceful difficulty'),
+        ('riftbound.brain.space','地下空间太小，找一处干燥开阔的洞窟','Find a larger, dry chamber with room for the guards'),
+        ('riftbound.brain.near','附近已有克苏鲁之脑','A Brain of Cthulhu is already nearby'),
+        ('riftbound.brain.blink','路径或落点不安全，未消耗魔力','Unsafe path or destination; no mana spent'),
+        ('riftbound.brain.kill','看破幻象','See Through'),
+        ('riftbound.brain.desc','击败克苏鲁之脑','Defeat the Brain of Cthulhu')]:
+        texts[key]=zh if lang=='zh_cn' else en
     save('lang/'+lang+'.json',texts)
 
 def recipe(name,pattern,items):
