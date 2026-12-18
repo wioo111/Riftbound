@@ -1,0 +1,40 @@
+RIFTBOUND_QA_LAUNCH id=876f9ceeb2c54f29b780e1996e032117
+[14:45:06] [modloading-worker-0/INFO] [ne.mi.co.ForgeMod/FORGEMOD]: Forge mod loading, version 47.3.0, for MC 1.20.1 with MCP 20230612.114412
+[14:45:30] [Server thread/INFO] [minecraft/MinecraftServer]: Seed: [12001]
+PROGRESSION_PROBE king_slime_iron_12001_a1_preflight life=0 maxHp=20.0 hp=20.0 manaCrystals=0 mana=20.000 maxMana=20 dimension=ResourceKey[minecraft:dimension / minecraft:overworld] gameTick=802 cooldowns=0
+[14:45:46] [Server thread/INFO] [minecraft/MinecraftServer]: Summoned new King Slime
+[14:46:10] [Server thread/INFO] [minecraft/MinecraftServer]: Dev has 1 [bkill]
+RIFTBOUND_SURVIVAL_INPUT attacks=33 castInputs=0 foodInputs=0 noTargetSamples=16 moonPartEligibleSamples=0
+[14:46:11] [Server thread/INFO] [minecraft/MinecraftServer]: Dev has 1 [bkill]
+[14:46:12] [Server thread/INFO] [minecraft/MinecraftServer]: Seed: [12001]
+[14:46:15] [Server thread/INFO] [minecraft/MinecraftServer]: Dev was doomed to fall by King Slime
+[14:46:15] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Dev was doomed to fall by King Slime
+[14:46:16] [Server thread/INFO] [minecraft/MinecraftServer]: That position is not loaded
+[14:46:17] [Server thread/INFO] [minecraft/MinecraftServer]: That position is not loaded
+[14:46:17] [Server thread/INFO] [minecraft/MinecraftServer]: That position is not loaded
+[14:46:18] [Server thread/INFO] [minecraft/MinecraftServer]: That position is not loaded
+PROGRESSION_PROBE command=0 execute in minecraft:the_end run execute if block 0 95 0 minecraft:stone
+[14:46:19] [Server thread/INFO] [minecraft/MinecraftServer]: Seed: [12001]
+PROGRESSION_PROBE command=0 execute in minecraft:overworld run execute if biome 352 42 -544 minecraft:deep_ocean
+PROGRESSION_PROBE command=1 execute in minecraft:overworld run execute if biome 352 42 -544 minecraft:deep_cold_ocean
+PROGRESSION_PROBE command=1 execute if data entity Dev ActiveEffects[{Id:13}]
+PROGRESSION_PROBE command=0 clear Dev minecraft:potion 0
+PROGRESSION_PROBE eidolon_wyrm_iron_12001_a3_preflight life=0 maxHp=20.0 hp=20.0 manaCrystals=0 mana=20.000 maxMana=20 dimension=ResourceKey[minecraft:dimension / minecraft:overworld] gameTick=1884 cooldowns=0
+[14:46:40] [Server thread/INFO] [minecraft/MinecraftServer]: Summoned new Adult Eidolon Wyrm
+[14:46:43] [Server thread/INFO] [minecraft/MinecraftServer]: Adult Eidolon Wyrm has the following entity data: 1
+[14:46:43] [Server thread/INFO] [minecraft/MinecraftServer]: Adult Eidolon Wyrm has the following entity data: 280.0f
+[14:46:49] [Server thread/INFO] [minecraft/MinecraftServer]: Adult Eidolon Wyrm has the following entity data: 1
+[14:46:49] [Server thread/INFO] [minecraft/MinecraftServer]: Adult Eidolon Wyrm has the following entity data: 274.72f
+[14:46:56] [Server thread/INFO] [minecraft/MinecraftServer]: Adult Eidolon Wyrm has the following entity data: 1
+[14:46:56] [Server thread/INFO] [minecraft/MinecraftServer]: Adult Eidolon Wyrm has the following entity data: 274.72f
+[14:47:02] [Server thread/INFO] [minecraft/MinecraftServer]: Adult Eidolon Wyrm has the following entity data: 1
+[14:47:02] [Server thread/INFO] [minecraft/MinecraftServer]: Adult Eidolon Wyrm has the following entity data: 274.72f
+[14:47:08] [Server thread/INFO] [minecraft/MinecraftServer]: Adult Eidolon Wyrm has the following entity data: 1
+[14:47:08] [Server thread/INFO] [minecraft/MinecraftServer]: Adult Eidolon Wyrm has the following entity data: 264.16f
+[14:47:14] [Server thread/INFO] [minecraft/MinecraftServer]: Adult Eidolon Wyrm has the following entity data: 1
+[14:47:14] [Server thread/INFO] [minecraft/MinecraftServer]: Adult Eidolon Wyrm has the following entity data: 248.32f
+[14:47:20] [Server thread/INFO] [minecraft/MinecraftServer]: Dev was slain by Adult Eidolon Wyrm
+[14:47:20] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Dev was slain by Adult Eidolon Wyrm
+RIFTBOUND_SURVIVAL_INPUT attacks=15 castInputs=0 foodInputs=0 noTargetSamples=11 moonPartEligibleSamples=0
+PROGRESSION_PROBE eidolon_wyrm_iron_12001_a3_end life=0 maxHp=20.0 hp=20.0 manaCrystals=0 mana=20.000 maxMana=20 dimension=ResourceKey[minecraft:dimension / minecraft:overworld] gameTick=2727 cooldowns=0
+[14:47:30] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved

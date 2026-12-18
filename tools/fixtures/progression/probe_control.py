@@ -63,8 +63,8 @@ class Probe:
         if actual != expected:
             raise AssertionError(f"{command}: expected {expected}, got {actual}")
 
-    def eventually(self, command, expected):
-        deadline = monotonic() + 10
+    def eventually(self, command, expected, seconds=10):
+        deadline = monotonic() + seconds
         while monotonic() < deadline:
             if self.result(command) == expected:
                 return

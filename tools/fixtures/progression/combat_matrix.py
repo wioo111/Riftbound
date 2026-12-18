@@ -25,7 +25,6 @@ SEEDS = (12001, 948123, -50119)
 TIMEOUT_TICKS = 900
 LIMITS = {"moon_lord": 3600, "eidolon_wyrm": 1800}
 WATCHDOG_SECONDS = 90
-STABLE_SECONDS = 7
 OCEAN_SITES = {12001: (352, -544), 948123: (-2336, -416), -50119: (-1104, -1920)}
 BOSSES = {
     "froststone_guardian": ("FroststoneGuardian", "open", "riftbound:rimeblade", "riftbound:amethyst_staff"),
@@ -55,12 +54,18 @@ def build_arena(probe, style, seed):
     x = {"open": 0, "cave": 64, "water": 128, "end": 0}[style]
     y = {"open": 120, "cave": 32, "water": 37, "end": 96}[style]
     z = 0
+    if style == "end":
+        x, z = 512, 512  # away from the End dragon and exit portal
     if style == "water":
         x, z = OCEAN_SITES[seed]
     dim = DIMENSION.get(style, "minecraft:overworld")
     prefix = f"execute in {dim} run "
-    probe.command(prefix + f"tp Dev {x+.5} {y+1} {z+.5} 0 0")
-    sleep(2.0)
+    # The observer-only setup actor holds chunk tickets without falling into the void.
+    # No forceload; actual command checks must acknowledge all four chunks.
+    probe.command("gamerule spectatorsGenerateChunks true", "gamemode spectator Dev",
+                  prefix + f"tp Dev {x+.5} {y+1} {z+.5} 0 0")
+    for cx, cz in ((x-15,z-15),(x-15,z+15),(x+15,z-15),(x+15,z+15)):
+        probe.eventually(prefix + f"execute if loaded {cx} {y} {cz}", 1, seconds=45)
     probe.command(prefix + f"fill {x-15} {y-1} {z-15} {x+15} {y-1} {z+15} minecraft:stone",
                   prefix + f"fill {x-15} {y} {z-15} {x+15} {y+15} {z+15} minecraft:air")
     if style in ("open", "cave", "end"):
@@ -81,7 +86,8 @@ def build_arena(probe, style, seed):
                    for biome in ("deep_ocean", "deep_cold_ocean", "deep_frozen_ocean", "deep_lukewarm_ocean")):
             raise AssertionError("Water arena is not in a supported deep-ocean biome")
         probe.expect(prefix + f"execute if block {x} {y+5} {z} minecraft:water", 1)
-    probe.expect(prefix + f"execute if block {x} {y-1} {z} minecraft:stone", 1)
+    floor = y+27 if style == "water" else y-1
+    probe.expect(prefix + f"execute if block {x} {floor} {z} minecraft:stone", 1)
     return x, y, z, prefix
 
 def equipment(probe, kit, special, casting, water):
@@ -104,30 +110,60 @@ def equipment(probe, kit, special, casting, water):
         probe.expect("clear Dev minecraft:potion 0", 0)
     probe.input("select 0")
 
-def preflight(probe, label, trial):
-    # This delay exceeds the longest weapon cooldown used in the matrix. The
-    # authoritative precheck still rejects slow/failed regen or an unclean actor.
-    sleep(STABLE_SECONDS)
-    probe.input(f"measure {label}_preflight")
+def measure(probe, label):
+    probe.input(f"measure {label}")
     pattern = (r"PROGRESSION_PROBE " + re.escape(label) +
-               r"_preflight life=(\d+) maxHp=([\d.]+) hp=([\d.]+) manaCrystals=(\d+) "
-               r"mana=([\d.]+) maxMana=(\d+) dimension=.* gameTick=(\d+) cooldowns=(\d+)")
-    match = probe.wait_for_pattern(pattern, 8)
-    life, max_hp, hp, crystals, mana, max_mana, _tick, cooldowns = map(float, match.groups())
-    trial.update(start_hp=hp, start_max_hp=max_hp, start_mp=mana,
-                 start_max_mp=max_mana, start_cooldowns=int(cooldowns))
-    if (life, max_hp, hp, crystals, mana, max_mana, cooldowns) != (0, 20, 20, 0, 20, 20, 0):
-        raise AssertionError("Start gate requires fresh 20/20 HP, 20/20 MP and zero active cooldowns")
+               r" life=(\d+) maxHp=([\d.]+) hp=([\d.]+) manaCrystals=(\d+) "
+               r"mana=([\d.]+) maxMana=(\d+) dimension=(.*?) gameTick=(\d+) cooldowns=(\d+)"
+               r" actor=([0-9a-f]+) ground=(true|false) fire=(-?\d+)"
+               r" lastAttacker=(true|false) effects=(\d+) motion=(-?[\d.]+),(-?[\d.]+),(-?[\d.]+)")
+    values = probe.wait_for_pattern(pattern, 8).groups()
+    keys = ("life","max_hp","hp","crystals","mana","max_mana","dim","tick","cooldowns",
+            "actor","ground","fire","attacker","effects","vx","vy","vz")
+    return dict(zip(keys, values))
 
-def combat(probe, name, kit, label, arena, trial):
+def reset_actor(probe, label):
+    prev = measure(probe, label+"_before_fixture_respawn")
+    # Intentional reset occurs outside combat, before death/kill counters are set.
+    probe.command("gamemode survival Dev", "effect clear Dev", "kill Dev")
+    for attempt in range(8):
+        now = measure(probe, f"{label}_after_fixture_respawn_{attempt}")
+        if now["actor"] != prev["actor"] and float(now["hp"]) == 20.0:
+            if now["attacker"] != "false" or int(now["fire"]) > 0 or int(now["effects"]) != 0:
+                raise AssertionError("Clean respawn still has attribution, fire or potion residue")
+            return now["actor"]
+        sleep(.35)
+    raise AssertionError("Fixture reset did not produce a clean new server-player instance")
+
+def preflight(probe, label, trial, actor, expected_effects, dim):
+    for attempt in range(20):
+        m = measure(probe, f"{label}_preflight_{attempt}")
+        trial.update(start_hp=float(m["hp"]), start_max_hp=float(m["max_hp"]),
+                     start_mp=float(m["mana"]), start_max_mp=float(m["max_mana"]),
+                     start_cooldowns=int(m["cooldowns"]))
+        if (m["actor"] == actor and dim in m["dim"] and m["ground"] == "true" and
+                int(m["fire"]) <= 0 and m["attacker"] == "false" and
+                abs(float(m["vx"])) <= .01 and abs(float(m["vz"])) <= .01 and abs(float(m["vy"])) <= .09 and
+                int(m["effects"]) == expected_effects and
+                tuple(float(m[k]) for k in ("life","max_hp","hp","crystals","mana","max_mana","cooldowns"))
+                == (0,20,20,0,20,20,0)):
+            return
+        sleep(.35)
+    raise AssertionError(f"Start gate rejected ground/motion/attribution/20 HP/MP/cooldown/effects: {m}")
+
+def combat(probe, name, kit, label, arena, trial, actor):
     classes, style, sword, spell = BOSSES[name]
     x, y, z, prefix = arena
     target = f"@e[type=riftbound:{name},tag=bench_trial]"
     probe.command(*(prefix + f"kill @e[type=riftbound:{e}]" for e in TRANSIENT))
-    probe.command(prefix + "kill @e[type=minecraft:item]", "time set 18000",
-                  prefix + f"tp Dev {x+.5} {y+(style=='water')*28} {z+.5} 0 0")
+    floor = y+27 if style == "water" else y-1
+    probe.command("gamemode spectator Dev", prefix + "kill @e[type=minecraft:item]", "time set 18000",
+                  prefix + f"tp Dev {x+.5} {floor+1} {z+.5} 0 0")
+    probe.eventually(prefix + f"execute if loaded {x} {floor} {z}", 1, seconds=45)
+    probe.expect(prefix + f"execute if block {x} {floor} {z} minecraft:stone", 1)
+    probe.command("gamemode survival Dev")
     equipment(probe, kit, sword, spell, style=='water')
-    preflight(probe, label, trial)
+    preflight(probe, label, trial, actor, int(style == "water"), DIMENSION.get(style,"minecraft:overworld"))
     probe.command("scoreboard players set Dev bdamage 0", "scoreboard players set Dev bdeath 0",
                   "scoreboard players set Dev bkill 0")
     sample(probe, label, "start")
@@ -262,8 +298,10 @@ def main():
             try:
                 probe.command("scoreboard objectives remove bkill",
                               f"scoreboard objectives add bkill minecraft.killed:riftbound.{boss}")
+                case_label = f"{label}_a{trial['attempt']}"
+                actor = reset_actor(probe, case_label)
                 if style not in known: known[style] = build_arena(probe, style, seed)
-                combat(probe, boss, kit, f"{label}_a{trial['attempt']}", known[style], trial)
+                combat(probe, boss, kit, case_label, known[style], trial, actor)
             except AssertionError as err:
                 trial.update(status="invalid_fixture", note=str(err))
             except (TimeoutError, OSError) as err:

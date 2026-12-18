@@ -162,13 +162,19 @@ public final class ProgressionProbe {
             cooldowns.setAccessible(true);
             int activeCooldowns = ((java.util.Map<?, ?>) cooldowns.get(timers)).size();
             var world = call(player, "m_9236_");
-            System.out.printf(java.util.Locale.ROOT, "PROGRESSION_PROBE %s life=%s maxHp=%s hp=%s manaCrystals=%s mana=%.3f maxMana=%s dimension=%s gameTick=%s cooldowns=%d%n",
+            var velocity = call(player, "m_20184_");
+            System.out.printf(java.util.Locale.ROOT, "PROGRESSION_PROBE %s life=%s maxHp=%s hp=%s manaCrystals=%s mana=%.3f maxMana=%s dimension=%s gameTick=%s cooldowns=%d actor=%x ground=%s fire=%s lastAttacker=%s effects=%d motion=%.4f,%.4f,%.4f%n",
                 input.substring(8), progression.getMethod("getLifeCrystalCount", playerType).invoke(null, player),
                 call(player, "m_21233_"), call(player, "m_21223_"),
                 progression.getMethod("getManaCrystalCount", playerType).invoke(null, player),
                 ((Number) progression.getMethod("getMana", playerType).invoke(null, player)).doubleValue(),
                 progression.getMethod("getMaxMana", playerType).invoke(null, player),
-                call(world, "m_46472_"), call(world, "m_46467_"), activeCooldowns);
+                call(world, "m_46472_"), call(world, "m_46467_"), activeCooldowns,
+                System.identityHashCode(player), call(player, "m_20096_"), call(player, "m_20094_"),
+                call(player, "m_21188_") != null, ((java.util.Collection<?>) call(player, "m_21220_")).size(),
+                velocity.getClass().getField("f_82479_").getDouble(velocity),
+                velocity.getClass().getField("f_82480_").getDouble(velocity),
+                velocity.getClass().getField("f_82481_").getDouble(velocity));
         } catch (Throwable error) {
             error.printStackTrace();
         }
