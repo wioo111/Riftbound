@@ -1,0 +1,66 @@
+6a7b96faf47ff6f925a0934795a3a61fca098fb82881f5be5b48bb6e18ab4019 geckolib-forge-1.20.1-4.8.6.jar
+51ef2566091522e01cf8bcf6201f6fc1b85eeace8b6f0a6eb5f6bdf985f1aa53 riftbound-0.4.0.jar
+eyeSetup
+[09:22:29] [modloading-worker-0/INFO] [ne.mi.co.ForgeMod/FORGEMOD]: Forge mod loading, version 47.3.0, for MC 1.20.1 with MCP 20230612.114412
+[09:22:50] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] [Dev] RIFT_READY
+[09:25:04] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+eyeProd
+[09:25:37] [modloading-worker-0/INFO] [ne.mi.co.ForgeMod/FORGEMOD]: Forge mod loading, version 47.3.0, for MC 1.20.1 with MCP 20230612.114412
+[09:26:08] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] [Dev] RIFT_SURVIVAL_SUMMON
+[09:26:12] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] RIFT_HP 156
+[09:26:17] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] RIFT_HP 153
+[09:26:22] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] RIFT_HP 149
+[09:26:27] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] RIFT_HP 149
+[09:26:32] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] RIFT_HP 143
+[09:26:37] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] RIFT_HP 136
+[09:26:42] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] RIFT_HP 133
+[09:26:47] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] RIFT_HP 130
+[09:26:52] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] RIFT_HP 129
+[09:26:57] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] RIFT_HP 129
+[09:27:02] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] RIFT_HP 129
+[09:27:07] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] RIFT_HP 127
+[09:27:12] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] RIFT_HP 126
+[09:27:17] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] RIFT_HP 124
+[09:27:22] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] RIFT_HP 120
+[09:27:27] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] RIFT_HP 117
+[09:27:32] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] RIFT_HP 115
+[09:27:37] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] RIFT_HP 112
+[09:27:42] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] RIFT_HP 112
+[09:27:47] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] RIFT_HP 110
+[09:27:52] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] RIFT_HP 107
+[09:27:57] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] RIFT_HP 104
+[09:28:02] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] RIFT_HP 100
+[09:28:07] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] RIFT_HP 99
+[09:28:12] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] RIFT_HP 96
+[09:28:17] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] RIFT_HP 92
+[09:28:22] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] RIFT_HP 92
+[09:28:27] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] RIFT_HP 91
+[09:28:32] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] RIFT_HP 87
+[09:28:37] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] RIFT_HP 83
+[09:28:42] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] RIFT_HP 79
+[09:28:47] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] RIFT_HP 75
+[09:28:52] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] RIFT_HP 67
+[09:28:57] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] RIFT_HP 63
+[09:29:02] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] RIFT_HP 62
+[09:29:07] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] RIFT_HP 62
+[09:29:12] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] RIFT_HP 54
+[09:29:17] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] RIFT_HP 52
+[09:29:22] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] RIFT_HP 46
+[09:29:27] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] RIFT_HP 43
+[09:29:32] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] RIFT_HP 41
+[09:29:37] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] RIFT_HP 38
+[09:29:42] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] RIFT_HP 34
+[09:29:47] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] RIFT_HP 31
+[09:29:52] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] RIFT_HP 28
+[09:29:57] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] RIFT_HP 24
+[09:30:02] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] RIFT_HP 24
+[09:30:07] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] RIFT_HP 17
+[09:30:12] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] RIFT_HP 13
+[09:30:17] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] RIFT_HP 6
+[09:30:22] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] RIFT_HP 3
+[09:30:28] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] [Dev] RIFT_PICKUP_ADV
+[09:30:34] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+eyeRestore
+[09:30:53] [modloading-worker-0/INFO] [ne.mi.co.ForgeMod/FORGEMOD]: Forge mod loading, version 47.3.0, for MC 1.20.1 with MCP 20230612.114412
+[09:31:13] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] [Dev] RIFT_RESTORED
+[09:31:37] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved

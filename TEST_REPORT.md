@@ -1,3 +1,23 @@
+# Riftbound 0.4.0 · 克苏鲁之眼
+
+代码基线 `d4ecb3a`。Forge 47.3.0、Minecraft Java 1.20.1、Zulu 17、GeckoLib 4.8.6。安装包 [riftbound-0.4.0.jar](artifacts/riftbound-0.4.0.jar) 的 SHA-256 为 `51ef2566091522e01cf8bcf6201f6fc1b85eeace8b6f0a6eb5f6bdf985f1aa53`。隔离副本执行 clean build runClient -PeyeTest，归档排除探针。后续只调整困难探针录制时长、源码末尾空行、检查脚本与文档。[构建记录](evidence/v0.4.0/build.log) · [全部证据](evidence/v0.4.0/)
+
+## 正式包单人生存
+
+独立游戏目录仅安装上述两份 JAR，用 forgeclient 打开超平坦 Milestone 测试世界。核对 mods 内文件与交付包逐字节相同。[第一人称连续录像](evidence/v0.4.0/production.mp4) 约 4 分 33 秒，12 fps，无音轨。[日志节选](evidence/v0.4.0/production.log)
+
+[测试数据包](tools/fixtures/verifyeye/) 在专用世界设定午夜、普通难度、钻石荆棘 III 套装、夜视、饱和与再生。它提供晶状体、跟踪视角、定时采集血量，并在战后把玩家移到掉落物处。不要在日常存档安装，setup 会清空背包和铺设场地。首次尝试自定义使用键未触发，恢复默认右键重启后开始本次记录。09:26:07 生存右键实际召唤，荆棘反击将生命值从 160 降至死亡。51 个定时样本覆盖两个阶段。09:30:27 触发进度，09:30:28 同时检测到背包中的夜视虹膜和进度，09:30:34 保存全部维度。重新启动游戏，09:31:13 检测到 RIFT_RESTORED，物品和进度均保留，已加载区域无残留克苏鲁之眼。
+
+## 开发客户端
+
+- [双形态六视角](evidence/v0.4.0/forms.mp4)及[原始截图](evidence/v0.4.0/screenshots/)。修复 GLB 纵向 UV 和牙齿发光层空白后复拍。虹膜、口腔、齿列、背面和触须能辨识。指令测试使用 NoAI 定姿。
+- [铁甲生存](evidence/v0.4.0/duel.mp4)使用弓、盾、铁剑和 64 箭。探针在战前配置装备和饱食度，服务端调用物品使用，战中自动控制客户端。第 331 tick 露齿，403、455、509 三次冲刺，559 进入死亡，604 确认移除及进度，余 52 箭、20 HP。录像按实机截图 5 fps 编码。
+- [困难模式](evidence/v0.4.0/hard.mp4)设置 101 HP 触发提前变身，28 HP 验证红色巨口，使用抗性保护测试玩家。第 157、199、241、283 tick 起冲，日志与血量变化见 [hard.log](evidence/v0.4.0/hard.log)。采样会漏帧，动作时刻以服务端为准。
+- 白天拒绝、午夜消耗、重复召唤拒绝。巨口冲刺第 1 tick 保存，重进同一 UUID 保留 78 HP 和巨口，重置为 idle。玩家改为创造后停止攻击，强制致死后移除。见 [gallery](evidence/v0.4.0/gallery.log) 和 [reload](evidence/v0.4.0/reload.log)。
+- 另跑裂隙鳐 12 组场景，含霜岩守卫同场。WEAVE 存档重进同 UUID 从 CRUISE 恢复。未重测守卫的全部独立技能。[场景](evidence/v0.4.0/waves.log) · [重进](evidence/v0.4.0/resume.log)
+
+复核命令为 `python tools/check.py artifacts/riftbound-0.4.0.jar` 和 `python tools/check_eye.py`。前者重建并核对资源及归档，后者检查已记录日志。两者均不启动游戏。
+
 # Riftbound 0.3.1 双 Boss 里程碑
 
 2026-12-18，Windows 11，Radeon 780M，Java 17，MC 1.20.1，Forge 47.3.0，GeckoLib 4.8.6。只测单机。[构建与包检查](evidence/v0.3.1/build.log)包含 reobfJar、生成一致性和探针排除检查。最终 main 的正式实例记录、提交和附件见 [v0.3.1](https://github.com/wioo111/Riftbound/releases/tag/v0.3.1)。

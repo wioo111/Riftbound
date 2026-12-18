@@ -18,7 +18,8 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import java.nio.file.*;
 import java.util.*;
-import static dev.riftbound.aerial.AerialPursuit.*;
+import dev.riftbound.combat.AerialPursuit;
+import static dev.riftbound.combat.AerialPursuit.*;
 
 /** In-process fixture only. No entity registration, model, texture or save migration. */
 @Mod.EventBusSubscriber(modid="riftbound",value=Dist.CLIENT)

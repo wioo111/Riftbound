@@ -124,6 +124,15 @@ public final class Warnings {
     public static void bearing(net.minecraftforge.client.event.RenderGuiEvent.Post event) {
         var mc=Minecraft.getInstance();
         if (mc.level==null || mc.player==null || mc.options.hideGui) return;
+        for (var eye:mc.level.getEntitiesOfClass(CthulhuEye.class,mc.player.getBoundingBox().inflate(42))) {
+            if (!eye.isAlive() || !eye.clip().equals("windup")) continue;
+            Vec3 v=eye.position().subtract(mc.player.position());
+            double angle=net.minecraft.util.Mth.wrapDegrees(Math.toDegrees(Math.atan2(-v.x,v.z))-mc.player.getYRot());
+            String arrow=Math.abs(angle)>135?"↓":Math.abs(angle)<45?"↑":angle>0?"→":"←";
+            var gui=event.getGuiGraphics();
+            gui.drawCenteredString(mc.font,arrow+"  "+(eye.locked()?"◆":"◇")+" "+eye.pass(),
+                gui.guiWidth()/2,gui.guiHeight()/2-36,eye.locked()?0xffff5e50:0xffd5adff);
+        }
         for (var ray:mc.level.getEntitiesOfClass(RiftRay.class,mc.player.getBoundingBox().inflate(42))) {
             if (!ray.isAlive() || ray.action()!=RayAction.WEAVE) continue;
             int i=ray.second() && ray.age()>=RiftWave.DELAY+24?1:0;

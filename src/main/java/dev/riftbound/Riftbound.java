@@ -39,6 +39,17 @@ public final class Riftbound {
             .clientTrackingRange(10).updateInterval(1).build("riftbound:ray_pup"));
     public static final RegistryObject<Item> LURE = ITEMS.register("sky_lure",SkyLure::new);
     public static final RegistryObject<Item> FIN = ITEMS.register("rift_fin",()->new Item(new Item.Properties().rarity(Rarity.RARE)));
+    public static final RegistryObject<EntityType<CthulhuEye>> EYE=TYPES.register("eye_of_cthulhu",
+        ()->EntityType.Builder.of(CthulhuEye::new,MobCategory.MONSTER).sized(2.45f,2.5f)
+            .clientTrackingRange(12).updateInterval(1).build("riftbound:eye_of_cthulhu"));
+    public static final RegistryObject<EntityType<CthulhuEye>> SERVANT=TYPES.register("servant_of_cthulhu",
+        ()->EntityType.Builder.of(CthulhuEye::new,MobCategory.MONSTER).sized(.62f,.62f)
+            .clientTrackingRange(8).updateInterval(1).build("riftbound:servant_of_cthulhu"));
+    public static final RegistryObject<Item> EYE_EGG=ITEMS.register("eye_of_cthulhu_spawn_egg",
+        ()->new ForgeSpawnEggItem(EYE,0xe7d9d1,0x673db5,new Item.Properties()));
+    public static final RegistryObject<Item> LENS=ITEMS.register("suspicious_lens",SuspiciousLens::new);
+    public static final RegistryObject<Item> IRIS=ITEMS.register("night_iris",NightIris::new);
+
     private static final DeferredRegister<SoundEvent> SOUNDS=DeferredRegister.create(ForgeRegistries.SOUND_EVENTS,ID);
     private static RegistryObject<SoundEvent> tone(String id) {
         return SOUNDS.register(id,()->SoundEvent.createVariableRangeEvent(new ResourceLocation(ID,id)));
@@ -57,15 +68,17 @@ public final class Riftbound {
     }
 
     private void attributes(EntityAttributeCreationEvent event) {
+        event.put(SERVANT.get(),CthulhuEye.servantAttributes().build());
+        event.put(EYE.get(),CthulhuEye.attributes().build());
         event.put(PUP.get(),RayPup.pupAttributes().build());
         event.put(RAY.get(),RiftRay.attributes().build());
         event.put(TYPE.get(), FroststoneGuardian.attributes().build());
     }
 
     private void creative(BuildCreativeModeTabContentsEvent event) {
-        if (event.getTabKey() == CreativeModeTabs.SPAWN_EGGS) { event.accept(EGG.get()); event.accept(RAY_EGG.get()); }
+        if (event.getTabKey() == CreativeModeTabs.SPAWN_EGGS) { event.accept(EGG.get()); event.accept(RAY_EGG.get()); event.accept(EYE_EGG.get()); }
         if (event.getTabKey() == CreativeModeTabs.COMBAT) event.accept(BLADE.get());
         if (event.getTabKey() == CreativeModeTabs.INGREDIENTS) { event.accept(CORE.get()); event.accept(FIN.get()); }
-        if (event.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) { event.accept(SIGIL.get()); event.accept(LURE.get()); }
+        if (event.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) { event.accept(SIGIL.get()); event.accept(LURE.get()); event.accept(LENS.get()); event.accept(IRIS.get()); }
     }
 }
