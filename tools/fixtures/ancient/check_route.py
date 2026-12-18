@@ -50,10 +50,36 @@ def terrain_route(folder):
     # forbid re-entering the lower hall and finding a crack unrelated to the exit.
     sky=path((11,20,6),lambda x,y,z:x<0 or x>=25 or z<0 or z>=15,
              lambda x,y,z:-4<=x<=28 and 11<=y<=27 and -4<=z<=18,lambda *p:False)
+    path_to_natural=None
+    if sky:
+        end_x,end_y,end_z=wp(*sky[-1])
+        def within_saved_piece(x,y,z):
+            for child in nd.chunk(*r["start_chunk"])["structures"]["starts"]["riftbound:ancient_waystation"]["Children"]:
+                lo_x,lo_y,lo_z,hi_x,hi_y,hi_z=map(int,child["BB"])
+                if lo_x<=x<=hi_x and lo_y<=y<=hi_y and lo_z<=z<=hi_z:return True
+            return False
+        floor_position=(end_x,end_y-1,end_z)
+        last_ladder=next((wp(*q) for q in reversed(sky) if block(*q)=="ladder"),None)
+        if last_ladder and not within_saved_piece(*floor_position):
+            state=nd.block_state(*last_ladder)
+            pose=state["Properties"].get("facing") if state else None
+            normals={"north":(0,-1),"east":(1,0),"south":(0,1),"west":(-1,0)}
+            if pose not in normals:raise ValueError("Final full saved ladder lacks a horizontal state")
+            dx,dz=normals[pose]
+            lx,ly,lz=last_ladder
+            wall=nd.block_state(lx-dx,ly,lz-dz)
+            feet=nd.block_state(end_x,end_y,end_z)
+            head=nd.block_state(end_x,end_y+1,end_z)
+            floor=nd.block_state(*floor_position)
+            if not all((wall,feet,head,floor)) or wall["Name"].split(":")[-1] in (PASSABLE|HAZARD):
+                raise ValueError("Could not verify final ladder support or natural landing in full saved data")
+            path_to_natural={"ladder":list(last_ladder),"ladder_state":state,"ladder_support":wall,
+                "landing":[end_x,end_y,end_z],"feet":feet,"head":head,"natural_support":floor}
     return {"seed":r["seed"],"world_blocks_not_playtest":True,
       "southern_archive_steps":len(southern)-1 if southern else None,
       "northern_archive_steps":len(northern)-1 if northern else None,
-      "outside_well_exit":list(map(lambda p:wp(*p),sky)) or None}
+      "outside_well_exit":list(map(lambda p:wp(*p),sky)) if path_to_natural else None,
+      "ladder_to_natural_terrain":path_to_natural}
 if __name__=="__main__":
     if len(sys.argv)<2:raise SystemExit("Supply one or more dedicated Forge fixture directories")
     failed=False
