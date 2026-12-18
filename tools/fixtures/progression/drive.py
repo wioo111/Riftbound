@@ -6,7 +6,7 @@ from time import monotonic, sleep
 
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("instance", type=Path)
-parser.add_argument("phase", choices=["growth", "combat", "reload"])
+parser.add_argument("phase", choices=["growth", "combat", "reload", "portal"])
 args = parser.parse_args()
 root = args.instance
 assert (root / "riftbound-progression-test").is_file()
@@ -68,6 +68,21 @@ if args.phase == "reload":
     values = measure("reloaded")
     assert values[:2] == (10, 40) and values[3] == 9 and values[5] == 200
     cmd("execute in minecraft:overworld run tp Dev 5 82 5")
+    raise SystemExit(0)
+
+if args.phase == "portal":
+    initial = measure("portal_initial")
+    cmd("execute in minecraft:the_end run forceload add -16 -16 16 16")
+    sleep(2)
+    cmd("execute in minecraft:the_end run fill -3 89 -3 3 89 3 minecraft:stone",
+        "execute in minecraft:the_end run setblock 0 90 0 minecraft:end_portal",
+        "execute in minecraft:the_end run tp Dev .5 91 .5 0 0")
+    sleep(3.25)
+    send("respawn")
+    sleep(2)
+    check("verified_end_portal_return", {0: initial[0], 1: initial[1], 3: initial[3], 5: initial[5]})
+    assert re.search(r"PROGRESSION_PROBE verified_end_portal_return .*minecraft:overworld", logs())
+    cmd("execute in minecraft:the_end run forceload remove -16 -16 16 16")
     raise SystemExit(0)
 
 if args.phase == "growth":

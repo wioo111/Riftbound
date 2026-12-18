@@ -193,12 +193,14 @@ public final class PlayerProgression implements ICapabilitySerializable<Compound
 
     @SubscribeEvent
     public static void tick(TickEvent.PlayerTickEvent event) {
-        if (event.phase != TickEvent.Phase.END || !(event.player instanceof ServerPlayer player)) return;
-        var data = data(player);
+        if (event.phase != TickEvent.Phase.END || !(event.player instanceof ServerPlayer player)
+            || !player.isAlive() || player.isSpectator()) return;
+        // The End credits can leave the removed player on its connection for this tick.
+        var data = player.getCapability(CAP).orElse(null);
+        if (data == null) return;
         boolean stationary = Mth.square(player.getX() - data.lastX) + Mth.square(player.getZ() - data.lastZ) < .0001;
         data.lastX = player.getX();
         data.lastZ = player.getZ();
-        if (!player.isAlive() || player.isSpectator()) return;
         if (player.onGround()) data.wingReady = true;
         int max = getMaxMana(player);
         data.mana = Math.min(data.mana, max);

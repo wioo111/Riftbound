@@ -9,6 +9,7 @@ public final class ProgressionProbe {
     private static final Path INPUT = Path.of("progression.input");
     private static Class<?> minecraft, playerType;
     private static long poll;
+    private static ProgressionRecording recording;
 
     public static void premain(String options, Instrumentation instrumentation) {
         if (!Files.isRegularFile(Path.of("riftbound-progression-test"))) return;
@@ -42,6 +43,10 @@ public final class ProgressionProbe {
     private static void frame(Object event) {
         try {
             if (!event.getClass().getField("phase").get(event).toString().equals("END")) return;
+            if (recording != null) {
+                Object current = minecraft.getMethod("m_91087_").invoke(null);
+                recording.frame(call(current, "m_91385_"));
+            }
             if (System.nanoTime() < poll) return;
             poll = System.nanoTime() + 50_000_000;
             if (!Files.exists(INPUT)) return;
@@ -84,7 +89,16 @@ public final class ProgressionProbe {
                     player.getClass().getMethod("m_7583_").invoke(player);
                     var screen = minecraft.getField("f_91080_");
                     screen.set(client, null);
+                } else if (line.equals("record_start") && recording == null) {
+                    recording = new ProgressionRecording(call(client, "m_91385_"), minecraft.getClassLoader());
+                } else if (line.equals("record_stop") && recording != null) {
+                    recording.finish();
+                    recording = null;
                 } else if (line.equals("quit")) {
+                    if (recording != null) {
+                        recording.finish();
+                        recording = null;
+                    }
                     minecraft.getMethod("m_91395_").invoke(client);
                 }
             }
