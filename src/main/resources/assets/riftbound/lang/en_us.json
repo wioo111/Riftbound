@@ -36,5 +36,14 @@
   "riftbound.ray_rush": "Ray dives",
   "riftbound.ray_molt": "Ray molts",
   "entity.riftbound.rift_ray": "Rift Ray",
-  "item.riftbound.rift_ray_spawn_egg": "Rift Ray Spawn Egg"
+  "item.riftbound.rift_ray_spawn_egg": "Rift Ray Spawn Egg",
+  "entity.riftbound.eater_of_worlds": "Eater of Worlds",
+  "entity.riftbound.eater_segment": "Eater Segment",
+  "entity.riftbound.vile_spit": "Vile Spit",
+  "item.riftbound.eater_of_worlds_spawn_egg": "Eater of Worlds Spawn Egg",
+  "item.riftbound.worm_food": "Worm Food",
+  "item.riftbound.shadow_scale": "Shadow Scale",
+  "riftbound.worm.blocked": "Stand on solid ground away from other Eaters in non-Peaceful difficulty",
+  "riftbound.eater.kill": "Last Link",
+  "riftbound.eater.desc": "Defeat every fragment of the Eater of Worlds"
 }

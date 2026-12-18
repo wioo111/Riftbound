@@ -1,4 +1,14 @@
-# Riftbound · 0.4.0 预览版
+# Riftbound · 0.5.0 世界吞噬怪开发预览
+
+[安装 JAR](artifacts/riftbound-0.5.0.jar) · [普通模式实机录像](evidence/v0.5.0/normal.mp4) · [困难片段](evidence/v0.5.0/hard.mp4) · [机制与模型来源](docs/bosses/eater_of_worlds/research.md) · [实测范围](TEST_REPORT.md)
+
+Minecraft Java 1.20.1、Forge 47.3.0、Java 17、GeckoLib Forge 4.8.6。先备份世界，只安装一份 Riftbound。蠕虫诱饵的配方是中心黏液球，上下腐肉，左右红蘑菇。非和平难度站稳右键，或使用 `/summon riftbound:eater_of_worlds ~ ~ ~`。看紫线横移，留意血条旁的虫体数量。中段打断会增加攻击方向。困难模式可以击碎魔唾液。九枚暗影鳞片可合成钻石。
+
+![出土后的世界吞噬怪](evidence/v0.5.0/screenshots/body.png)
+
+`python tools/generate.py` 从已提交的 GLB 轮廓参数生成资源。运行 `gradlew clean build` 和 `python tools/check.py build/libs/riftbound-0.5.0.jar` 校验打包，运行 `python tools/check_worm.py` 复核日志。测试数据包仅用于可丢弃存档。
+
+## 历史版本 · 0.4.0
 
 [下载 Riftbound 0.4.0](artifacts/riftbound-0.4.0.jar) · [双形态六视角](evidence/v0.4.0/forms.mp4) · [铁甲第一人称战斗](evidence/v0.4.0/duel.mp4) · [困难四连冲](evidence/v0.4.0/hard.mp4)
 
@@ -8,7 +18,7 @@
 
 [资产署名与 CC BY 4.0](art/eye_of_cthulhu/ATTRIBUTION.md) · [原作与适配范围](docs/bosses/eye_of_cthulhu/research.md) · [参数](docs/bosses/eye_of_cthulhu/balance.md) · [验证](TEST_REPORT.md) · [已知问题](KNOWN_ISSUES.md)
 
-运行 `python tools/check_eye.py` 复核本版证据。开发者使用 `python tools/generate.py` 从 GLB 与 PNG 重新生成资源，执行 `gradlew clean build` 后运行 `python tools/check.py build/libs/riftbound-0.4.0.jar`。
+运行 `python tools/check_eye.py` 复核本版证据。开发者使用 `python tools/generate.py` 从 GLB 与 PNG 重新生成资源，执行 `gradlew clean build` 后运行 `python tools/check.py build/libs/riftbound-0.5.0.jar`。
 
 ## 历史版本 · 0.3.1
 
@@ -79,7 +89,7 @@ python tools/dependencies.py
 python -m pip install -r tools/requirements.txt
 python tools/generate.py
 .\gradlew.bat build
-python tools/check.py build/libs/riftbound-0.4.0.jar
+python tools/check.py build/libs/riftbound-0.5.0.jar
 python tools/check_encounter.py evidence/v0.3.1/suite.log evidence/v0.3.1/reload.log
 python tools/check_waves.py
 ```

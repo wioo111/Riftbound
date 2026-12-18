@@ -36,5 +36,14 @@
   "riftbound.ray_rush": "裂隙鳐破空",
   "riftbound.ray_molt": "裂隙鳐蜕变",
   "entity.riftbound.rift_ray": "裂隙鳐",
-  "item.riftbound.rift_ray_spawn_egg": "裂隙鳐刷怪蛋"
+  "item.riftbound.rift_ray_spawn_egg": "裂隙鳐刷怪蛋",
+  "entity.riftbound.eater_of_worlds": "世界吞噬怪",
+  "entity.riftbound.eater_segment": "吞噬怪体节",
+  "entity.riftbound.vile_spit": "魔唾液",
+  "item.riftbound.eater_of_worlds_spawn_egg": "世界吞噬怪刷怪蛋",
+  "item.riftbound.worm_food": "蠕虫诱饵",
+  "item.riftbound.shadow_scale": "暗影鳞片",
+  "riftbound.worm.blocked": "请在非和平难度站稳，附近不能有其他世界吞噬怪",
+  "riftbound.eater.kill": "斩尽千节",
+  "riftbound.eater.desc": "消灭世界吞噬怪的所有分裂体"
 }

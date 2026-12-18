@@ -76,6 +76,17 @@ for lang,strings in {
         'riftbound.ray_molt':('裂隙鳐蜕变','Ray molts')}.items()})
     texts['entity.riftbound.rift_ray']='裂隙鳐' if lang=='zh_cn' else 'Rift Ray'
     texts['item.riftbound.rift_ray_spawn_egg']='裂隙鳐刷怪蛋' if lang=='zh_cn' else 'Rift Ray Spawn Egg'
+    for key,zh,en in [
+      ('entity.riftbound.eater_of_worlds','世界吞噬怪','Eater of Worlds'),
+      ('entity.riftbound.eater_segment','吞噬怪体节','Eater Segment'),
+      ('entity.riftbound.vile_spit','魔唾液','Vile Spit'),
+      ('item.riftbound.eater_of_worlds_spawn_egg','世界吞噬怪刷怪蛋','Eater of Worlds Spawn Egg'),
+      ('item.riftbound.worm_food','蠕虫诱饵','Worm Food'),
+      ('item.riftbound.shadow_scale','暗影鳞片','Shadow Scale'),
+      ('riftbound.worm.blocked','请在非和平难度站稳，附近不能有其他世界吞噬怪','Stand on solid ground away from other Eaters in non-Peaceful difficulty'),
+      ('riftbound.eater.kill','斩尽千节','Last Link'),
+      ('riftbound.eater.desc','消灭世界吞噬怪的所有分裂体','Defeat every fragment of the Eater of Worlds')]:
+        texts[key]=zh if lang=='zh_cn' else en
     save('lang/'+lang+'.json',texts)
 
 def recipe(name,pattern,items):
@@ -137,3 +148,29 @@ for item,rim,inner in [('suspicious_lens','ab4f35','f3a060'),('night_iris','4526
         ('ffffff',[(11,11),(14,11),(14,14),(11,14)])])
 
 data("loot_tables/entities/servant_of_cthulhu",dict(type="minecraft:entity",pools=[]))
+
+recipe('worm_food',[' F ','RSR',' F '],{'F':'minecraft:rotten_flesh','S':'minecraft:slime_ball','R':'minecraft:red_mushroom'})
+data('advancements/worm_recipe',dict(criteria=dict(find=dict(trigger='minecraft:inventory_changed',
+    conditions=dict(items=[dict(items=['minecraft:slime_ball'])]))),rewards=dict(recipes=['riftbound:worm_food'])))
+data('recipes/scale_diamond',dict(type='minecraft:crafting_shaped',pattern=['SSS','SSS','SSS'],
+    key={'S':dict(item='riftbound:shadow_scale')},result=dict(item='minecraft:diamond')))
+data('advancements/scale_recipe',dict(criteria=dict(find=dict(trigger='minecraft:inventory_changed',
+    conditions=dict(items=[dict(items=['riftbound:shadow_scale'])]))),rewards=dict(recipes=['riftbound:scale_diamond'])))
+for name in ('eater_segment','vile_spit'):data('loot_tables/entities/'+name,dict(type='minecraft:entity',pools=[]))
+data('loot_tables/entities/eater_of_worlds',dict(type='minecraft:entity',pools=[
+    dict(rolls=1,conditions=[dict(condition='minecraft:killed_by_player')],
+         entries=[dict(type='minecraft:item',name='riftbound:shadow_scale',functions=[
+             dict(function='minecraft:set_count',count=9)])])]))
+data('advancements/last_link',dict(parent='minecraft:adventure/root',display=dict(
+    icon=dict(item='riftbound:shadow_scale'),title=dict(translate='riftbound.eater.kill'),
+    description=dict(translate='riftbound.eater.desc'),frame='challenge',show_toast=True,announce_to_chat=True,hidden=True),
+    criteria=dict(kill=dict(trigger='minecraft:player_killed_entity',conditions=dict(entity=dict(type='riftbound:eater_of_worlds'))))))
+save('models/item/eater_of_worlds_spawn_egg.json',dict(parent='minecraft:item/template_spawn_egg'))
+sprite('worm_food',[('241830',[(2,13),(15,4),(30,10),(26,22),(12,28),(3,23)]),
+    ('995783',[(4,14),(15,6),(28,12),(24,21),(12,26),(5,22)]),
+    ('482547',[(7,14),(16,9),(24,13),(21,19),(14,22),(9,20)]),
+    ('c2ed58',[(12,14),(17,12),(20,16),(15,19)])])
+sprite('shadow_scale',[('281939',[(2,6),(16,2),(30,6),(26,19),(16,30),(5,19)]),
+    ('9859bd',[(5,7),(16,4),(27,7),(24,18),(16,27),(7,18)]),
+    ('523474',[(6,10),(16,7),(26,10),(22,17),(16,24),(10,17)]),
+    ('d6f987',[(14,10),(18,10),(16,20)])])

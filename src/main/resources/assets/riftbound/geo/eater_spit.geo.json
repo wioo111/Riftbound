@@ -1,0 +1,119 @@
+{
+  "format_version": "1.12.0",
+  "minecraft:geometry": [
+    {
+      "description": {
+        "identifier": "geometry.eater_spit",
+        "texture_width": 512,
+        "texture_height": 512,
+        "visible_bounds_width": 4,
+        "visible_bounds_height": 4,
+        "visible_bounds_offset": [
+          0,
+          0.5,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "aim",
+          "pivot": [
+            0,
+            9,
+            0
+          ],
+          "cubes": []
+        },
+        {
+          "name": "plate",
+          "pivot": [
+            0,
+            9,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -3.0,
+                6.0,
+                -3.0
+              ],
+              "size": [
+                6,
+                6,
+                6
+              ],
+              "uv": [
+                284,
+                102
+              ]
+            },
+            {
+              "origin": [
+                -4.0,
+                7.0,
+                -2.0
+              ],
+              "size": [
+                8,
+                4,
+                4
+              ],
+              "uv": [
+                310,
+                102
+              ]
+            },
+            {
+              "origin": [
+                -2.0,
+                5.0,
+                -2.0
+              ],
+              "size": [
+                4,
+                8,
+                4
+              ],
+              "uv": [
+                336,
+                102
+              ]
+            }
+          ],
+          "parent": "aim"
+        },
+        {
+          "name": "eyes",
+          "pivot": [
+            0,
+            9,
+            0
+          ],
+          "cubes": [],
+          "parent": "plate"
+        },
+        {
+          "name": "upper",
+          "pivot": [
+            0,
+            14,
+            -6
+          ],
+          "cubes": [],
+          "parent": "plate"
+        },
+        {
+          "name": "lower",
+          "pivot": [
+            0,
+            4,
+            -6
+          ],
+          "cubes": [],
+          "parent": "plate"
+        }
+      ]
+    }
+  ]
+}
