@@ -17,3 +17,5 @@
 
 
 0.7.0 在霜岩守卫、裂隙鳐和克苏鲁之眼的既有奖励上新增魔力用途。后续 Boss 奖励依 [玩家成长架构](progression/architecture.md) 接入同一魔力池。
+
+克苏鲁之脑开发版 `riftbound:brain_of_cthulhu` 与血瞳守卫 `riftbound:brain_guard`：实体名册、两阶段与困难镜像采用独立实现。见[档案](bosses/brain_of_cthulhu/)及[测试](bosses/brain_of_cthulhu/test_plan.md)。
