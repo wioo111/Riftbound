@@ -97,7 +97,7 @@ if args.phase == "iris":
         "item replace entity Dev weapon.mainhand with riftbound:iris_focus")
     use(1)
     check("iris_unaffordable", {4: 20, 5: 20})
-    cmd("execute as Dev unless data entity @s ActiveEffects[{Id:16b}] run say IRIS_UNAFFORDABLE_NO_VISION",
+    cmd("execute as Dev unless data entity @s ActiveEffects[{Id:16}] run say IRIS_UNAFFORDABLE_NO_VISION",
         "execute as Dev unless data entity @s SelectedItem.tag{Damage:1} run say IRIS_UNAFFORDABLE_NO_WEAR")
     send("hold_sneak_on")
     sleep(.4)
@@ -106,7 +106,7 @@ if args.phase == "iris":
     finally:
         send("hold_sneak_off")
     check("iris_sneak_free", {4: 20, 5: 20})
-    cmd("execute as Dev if data entity @s ActiveEffects[{Id:16b}] run say IRIS_FREE_NIGHT_VISION",
+    cmd("execute as Dev if data entity @s ActiveEffects[{Id:16}] run say IRIS_FREE_NIGHT_VISION",
         "execute as Dev if data entity @s SelectedItem.tag{Damage:1} run say IRIS_SUCCESS_ONE_WEAR",
         'item replace entity Dev weapon.mainhand with riftbound:iris_focus{Enchantments:[{id:"riftbound:mana_efficiency",lvl:2s}]}')
     use(1)
