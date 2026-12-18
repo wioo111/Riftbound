@@ -1,0 +1,24 @@
+{
+  "name": "riftbound:world/corruption/rift",
+  "fallback": "minecraft:empty",
+  "elements": [
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "riftbound:world/corruption/rift_0",
+        "processors": "riftbound:world/corruption/preserve",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "riftbound:world/corruption/rift_1",
+        "processors": "riftbound:world/corruption/preserve",
+        "projection": "rigid"
+      }
+    }
+  ]
+}
