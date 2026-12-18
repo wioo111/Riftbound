@@ -34,6 +34,7 @@ final class SpellItem extends Item {
         }
     }
 
+    private static final int NIGHT_VISION_TICKS = 1200, NIGHT_VISION_COOLDOWN = 1800;
     private final Spell spell;
 
     SpellItem(Spell spell) {
@@ -48,9 +49,13 @@ final class SpellItem extends Item {
 
     @Override
     public void appendHoverText(ItemStack stack, Level level, List<Component> tooltip, TooltipFlag flag) {
-        tooltip.add(Component.translatable(getDescriptionId() + ".hint").withStyle(ChatFormatting.GRAY));
-        tooltip.add(Component.translatable("riftbound.progression.spell_cost", PlayerProgression.castCost(stack, spell.cost))
-            .withStyle(ChatFormatting.AQUA));
+        tooltip.add(Component.translatable(getDescriptionId() + ".hint", PlayerProgression.castCost(stack, spell.cost))
+            .withStyle(ChatFormatting.GRAY));
+        if (spell == Spell.IRIS) {
+            tooltip.add(Component.translatable("riftbound.progression.iris_night").withStyle(ChatFormatting.GRAY));
+            if (flag.isAdvanced()) tooltip.add(Component.translatable("riftbound.progression.iris_shared_cooldown")
+                .withStyle(ChatFormatting.DARK_GRAY));
+        }
     }
 
     @Override
@@ -63,23 +68,39 @@ final class SpellItem extends Item {
                 caster.displayClientMessage(Component.translatable("riftbound.progression.wing_ground"), true);
                 return InteractionResultHolder.fail(stack);
             }
-            if (!PlayerProgression.cast(caster, stack, spell.cost, spell.cooldown)) return InteractionResultHolder.fail(stack);
+            boolean nightVision = spell == Spell.IRIS && caster.isCrouching();
             var level = caster.serverLevel();
-            switch (spell) {
-                case AMETHYST, STARLIGHT -> launch(level, caster, stack);
-                case WING -> {
-                    var look = caster.getLookAngle();
-                    var horizontal = new Vec3(look.x, 0, look.z).normalize();
-                    caster.setDeltaMovement(horizontal.scale(1.15).add(0, .22, 0));
-                    caster.hurtMarked = true;
-                    PlayerProgression.useWing(caster);
-                    level.sendParticles(ParticleTypes.CLOUD, caster.getX(), caster.getY() + .35, caster.getZ(), 20, .3, .3, .3, .08);
+            if (nightVision) {
+                // The old Night Iris is free; upgrading preserves its utility even at 20 maximum MP.
+                var existing = caster.getEffect(MobEffects.NIGHT_VISION);
+                if (caster.isSpectator() || existing != null && (existing.isInfiniteDuration() || existing.getDuration() >= NIGHT_VISION_TICKS)) {
+                    if (!caster.isSpectator())
+                        caster.displayClientMessage(Component.translatable("riftbound.progression.iris_already_lit"), true);
+                    return InteractionResultHolder.fail(stack);
                 }
-                case IRIS -> {
-                    for (var target : level.getEntitiesOfClass(LivingEntity.class, caster.getBoundingBox().inflate(22),
-                            living -> living instanceof Enemy && living.isAlive() && living.distanceToSqr(caster) <= 484))
-                        target.addEffect(new MobEffectInstance(MobEffects.GLOWING, 80, 0, false, false));
-                    level.sendParticles(ParticleTypes.PORTAL, caster.getX(), caster.getY() + 1, caster.getZ(), 32, .4, .5, .4, .22);
+                if (!caster.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, NIGHT_VISION_TICKS, 0)))
+                    return InteractionResultHolder.fail(stack);
+                // Both modes lock the same ItemCooldowns entry, including switching copies or hands.
+                caster.getCooldowns().addCooldown(this, NIGHT_VISION_COOLDOWN);
+            } else {
+                if (!PlayerProgression.cast(caster, stack, spell.cost, spell.cooldown))
+                    return InteractionResultHolder.fail(stack);
+                switch (spell) {
+                    case AMETHYST, STARLIGHT -> launch(level, caster, stack);
+                    case WING -> {
+                        var look = caster.getLookAngle();
+                        var horizontal = new Vec3(look.x, 0, look.z).normalize();
+                        caster.setDeltaMovement(horizontal.scale(1.15).add(0, .22, 0));
+                        caster.hurtMarked = true;
+                        PlayerProgression.useWing(caster);
+                        level.sendParticles(ParticleTypes.CLOUD, caster.getX(), caster.getY() + .35, caster.getZ(), 20, .3, .3, .3, .08);
+                    }
+                    case IRIS -> {
+                        for (var target : level.getEntitiesOfClass(LivingEntity.class, caster.getBoundingBox().inflate(22),
+                                living -> living instanceof Enemy && living.isAlive() && living.distanceToSqr(caster) <= 484))
+                            target.addEffect(new MobEffectInstance(MobEffects.GLOWING, 80, 0, false, false));
+                        level.sendParticles(ParticleTypes.PORTAL, caster.getX(), caster.getY() + 1, caster.getZ(), 32, .4, .5, .4, .22);
+                    }
                 }
             }
             level.playSound(null, caster.blockPosition(), spell == Spell.WING ? SoundEvents.PHANTOM_FLAP
