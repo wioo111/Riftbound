@@ -1,0 +1,38 @@
+RIFTBOUND_QA_LAUNCH id=c30f0a6dcc614fde843180ae147be5c3
+PROGRESSION_PROBE rift_ray_iron_12001_a9_preflight_0 life=0 maxHp=20.0 hp=20.0 manaCrystals=0 mana=20.000 maxMana=20 dimension=ResourceKey[minecraft:dimension / minecraft:overworld] gameTick=8269 cooldowns=0 actor=5397a6cd ground=true fire=-20 lastAttacker=false effects=0 motion=0.0000,-0.0784,0.0000
+[15:40:42] [Server thread/INFO] [minecraft/MinecraftServer]: Summoned new Rift Ray
+RIFTBOUND_SURVIVAL_INPUT attacks=58 castInputs=0 foodInputs=0 noTargetSamples=0 moonPartEligibleSamples=0
+PROGRESSION_PROBE rift_ray_iron_12001_a9_end life=0 maxHp=20.0 hp=20.0 manaCrystals=0 mana=20.000 maxMana=20 dimension=ResourceKey[minecraft:dimension / minecraft:overworld] gameTick=9253 cooldowns=0 actor=5397a6cd ground=true fire=-20 lastAttacker=false effects=0 motion=0.0000,-0.0784,0.0000
+PROGRESSION_PROBE rift_ray_diamond_12001_a10_preflight_0 life=0 maxHp=20.0 hp=20.0 manaCrystals=0 mana=20.000 maxMana=20 dimension=ResourceKey[minecraft:dimension / minecraft:overworld] gameTick=9341 cooldowns=0 actor=4d81ed3 ground=true fire=-20 lastAttacker=false effects=0 motion=0.0000,-0.0784,0.0000
+[15:41:35] [Server thread/INFO] [minecraft/MinecraftServer]: Summoned new Rift Ray
+[15:42:14] [Server thread/INFO] [minecraft/MinecraftServer]: Dev has 1 [bkill]
+[15:42:15] [Server thread/INFO] [minecraft/MinecraftServer]: Dev has 1 [bkill]
+[15:42:17] [Server thread/INFO] [minecraft/MinecraftServer]: Dev has 1 [bkill]
+RIFTBOUND_SURVIVAL_INPUT attacks=34 castInputs=0 foodInputs=0 noTargetSamples=95 moonPartEligibleSamples=0
+PROGRESSION_PROBE rift_ray_diamond_12001_a10_end life=0 maxHp=20.0 hp=18.999998 manaCrystals=0 mana=20.000 maxMana=20 dimension=ResourceKey[minecraft:dimension / minecraft:overworld] gameTick=10209 cooldowns=0 actor=4d81ed3 ground=true fire=-20 lastAttacker=false effects=0 motion=0.0000,-0.0784,0.0000
+[15:42:18] [Server thread/INFO] [minecraft/MinecraftServer]: Dev has 1 [bkill]
+PROGRESSION_PROBE rift_ray_enchanted_diamond_12001_a11_preflight_0 life=0 maxHp=20.0 hp=20.0 manaCrystals=0 mana=20.000 maxMana=20 dimension=ResourceKey[minecraft:dimension / minecraft:overworld] gameTick=10297 cooldowns=0 actor=119e55b3 ground=true fire=-20 lastAttacker=false effects=0 motion=0.0000,-0.0784,0.0000
+[15:42:23] [Server thread/INFO] [minecraft/MinecraftServer]: Summoned new Rift Ray
+[15:42:50] [Server thread/INFO] [minecraft/MinecraftServer]: Dev has 1 [bkill]
+[15:42:51] [Server thread/INFO] [minecraft/MinecraftServer]: Dev has 1 [bkill]
+[15:42:53] [Server thread/INFO] [minecraft/MinecraftServer]: Dev has 1 [bkill]
+RIFTBOUND_SURVIVAL_INPUT attacks=25 castInputs=0 foodInputs=0 noTargetSamples=70 moonPartEligibleSamples=0
+PROGRESSION_PROBE rift_ray_enchanted_diamond_12001_a11_end life=0 maxHp=20.0 hp=20.0 manaCrystals=0 mana=20.000 maxMana=20 dimension=ResourceKey[minecraft:dimension / minecraft:overworld] gameTick=10932 cooldowns=0 actor=119e55b3 ground=true fire=-20 lastAttacker=false effects=0 motion=0.0000,-0.0784,0.0000
+[15:42:54] [Server thread/INFO] [minecraft/MinecraftServer]: Dev has 1 [bkill]
+PROGRESSION_PROBE rift_ray_netherite_12001_a12_preflight_0 life=0 maxHp=20.0 hp=20.0 manaCrystals=0 mana=20.000 maxMana=20 dimension=ResourceKey[minecraft:dimension / minecraft:overworld] gameTick=11021 cooldowns=0 actor=6744e874 ground=true fire=-20 lastAttacker=false effects=0 motion=0.0000,-0.0784,0.0000
+[15:42:59] [Server thread/INFO] [minecraft/MinecraftServer]: Summoned new Rift Ray
+RIFTBOUND_SURVIVAL_INPUT attacks=59 castInputs=0 foodInputs=0 noTargetSamples=0 moonPartEligibleSamples=0
+PROGRESSION_PROBE rift_ray_netherite_12001_a12_end life=0 maxHp=20.0 hp=20.0 manaCrystals=0 mana=20.000 maxMana=20 dimension=ResourceKey[minecraft:dimension / minecraft:overworld] gameTick=12005 cooldowns=0 actor=6744e874 ground=true fire=-20 lastAttacker=false effects=0 motion=0.0000,-0.0784,0.0000
+PROGRESSION_PROBE rift_ray_mod_melee_12001_a13_preflight_0 life=0 maxHp=20.0 hp=20.0 manaCrystals=0 mana=20.000 maxMana=20 dimension=ResourceKey[minecraft:dimension / minecraft:overworld] gameTick=12092 cooldowns=0 actor=3db66c50 ground=true fire=-20 lastAttacker=false effects=0 motion=0.0000,-0.0784,0.0000
+[15:43:53] [Server thread/INFO] [minecraft/MinecraftServer]: Summoned new Rift Ray
+[15:44:28] [Server thread/INFO] [minecraft/MinecraftServer]: Dev has 1 [bkill]
+[15:44:29] [Server thread/INFO] [minecraft/MinecraftServer]: Dev has 1 [bkill]
+[15:44:30] [Server thread/INFO] [minecraft/MinecraftServer]: Dev has 1 [bkill]
+RIFTBOUND_SURVIVAL_INPUT attacks=31 castInputs=0 foodInputs=0 noTargetSamples=77 moonPartEligibleSamples=0
+PROGRESSION_PROBE rift_ray_mod_melee_12001_a13_end life=0 maxHp=20.0 hp=20.0 manaCrystals=0 mana=20.000 maxMana=20 dimension=ResourceKey[minecraft:dimension / minecraft:overworld] gameTick=12885 cooldowns=0 actor=3db66c50 ground=true fire=-20 lastAttacker=false effects=0 motion=0.0000,-0.0784,0.0000
+[15:44:31] [Server thread/INFO] [minecraft/MinecraftServer]: Dev has 1 [bkill]
+PROGRESSION_PROBE rift_ray_mod_magic_12001_a14_preflight_0 life=0 maxHp=20.0 hp=20.0 manaCrystals=0 mana=20.000 maxMana=20 dimension=ResourceKey[minecraft:dimension / minecraft:overworld] gameTick=12972 cooldowns=0 actor=1c42ef6c ground=true fire=-20 lastAttacker=false effects=0 motion=0.0000,-0.0784,0.0000
+[15:44:37] [Server thread/INFO] [minecraft/MinecraftServer]: Summoned new Rift Ray
+RIFTBOUND_SURVIVAL_INPUT attacks=0 castInputs=99 foodInputs=0 noTargetSamples=0 moonPartEligibleSamples=0
+PROGRESSION_PROBE rift_ray_mod_magic_12001_a14_end life=0 maxHp=20.0 hp=18.75 manaCrystals=0 mana=6.920 maxMana=20 dimension=ResourceKey[minecraft:dimension / minecraft:overworld] gameTick=13959 cooldowns=0 actor=1c42ef6c ground=true fire=-20 lastAttacker=true effects=0 motion=0.0000,-0.0784,0.0000
+[15:45:27] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
