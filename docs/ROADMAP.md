@@ -32,3 +32,5 @@
 [成长设计](progression/design.md) · [验收矩阵](progression/test_plan.md) · [数值与实测](progression/balance.md)
 
 成长分支接入主线已有的霜岩守卫、裂隙鳐、克苏鲁之眼与独眼巨鹿。世界吞噬怪已通过 [PR #7](https://github.com/wioo111/Riftbound/pull/7) 合入主线，独眼巨鹿战斗扩展沿用同一调度与资源约定。未来的 Boss 奖励调用统一魔力接口，成长数据和原版进度也可作为自然遭遇的资格条件。
+
+克苏鲁之脑（计划 0.9.0）：地下主动召唤、清除守卫解锁真身、瞬移与困难镜像、可合成错位法器；[设计](bosses/brain_of_cthulhu/design.md)。正式发布随本批整合状态确认。
