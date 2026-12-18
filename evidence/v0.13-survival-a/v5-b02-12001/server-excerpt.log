@@ -1,0 +1,67 @@
+RIFTBOUND_QA_LAUNCH id=da2bc1f406ae405dbf6d3b529fcd709e
+PROGRESSION_PROBE moon_lord_mod_magic_12001_a2_preflight_0 life=0 maxHp=20.0 hp=20.0 manaCrystals=0 mana=20.000 maxMana=20 dimension=ResourceKey[minecraft:dimension / minecraft:the_end] gameTick=733 cooldowns=0 actor=2bc8148 ground=true fire=-20 lastAttacker=false effects=0 motion=0.0000,-0.0784,0.0000
+[15:31:24] [Server thread/INFO] [minecraft/MinecraftServer]: Dev has 0 [bkill]
+[15:31:24] [Server thread/INFO] [minecraft/MinecraftServer]: Summoned new Moon Lord
+[15:32:49] [Server thread/INFO] [minecraft/MinecraftServer]: Moon Lord has the following entity data: 70.0f
+[15:32:49] [Server thread/INFO] [minecraft/MinecraftServer]: Moon Lord has the following entity data: 0.0f
+[15:32:49] [Server thread/INFO] [minecraft/MinecraftServer]: Moon Lord has the following entity data: 0.0f
+[15:32:49] [Server thread/INFO] [minecraft/MinecraftServer]: Moon Lord has the following entity data: 0
+[15:32:49] [Server thread/INFO] [minecraft/MinecraftServer]: Moon Lord has the following entity data: 170.0f
+[15:32:54] [Server thread/INFO] [minecraft/MinecraftServer]: Dev was slain by Moon Lord
+[15:32:54] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Dev was slain by Moon Lord
+PROGRESSION_PROBE command=2569 execute in minecraft:the_end run time query gametime
+[15:32:56] [Server thread/INFO] [minecraft/MinecraftServer]: Dev has 0 [bkill]
+RIFTBOUND_SURVIVAL_INPUT attacks=0 castInputs=190 foodInputs=0 noTargetSamples=30 moonPartEligibleSamples=1327
+[15:32:57] [Server thread/INFO] [minecraft/MinecraftServer]: Dev has 0 [bkill]
+PROGRESSION_PROBE froststone_guardian_iron_12001_a3_preflight_0 life=0 maxHp=20.0 hp=20.0 manaCrystals=0 mana=20.000 maxMana=20 dimension=ResourceKey[minecraft:dimension / minecraft:overworld] gameTick=2835 cooldowns=0 actor=3211c90e ground=true fire=-20 lastAttacker=false effects=0 motion=0.0000,-0.0784,0.0000
+[15:33:09] [Server thread/INFO] [minecraft/MinecraftServer]: Dev has 0 [bkill]
+[15:33:09] [Server thread/INFO] [minecraft/MinecraftServer]: Summoned new Froststone Guardian
+[15:33:29] [Server thread/INFO] [minecraft/MinecraftServer]: Dev was slain by Froststone Guardian
+[15:33:29] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Dev was slain by Froststone Guardian
+[15:33:30] [Server thread/INFO] [minecraft/MinecraftServer]: Dev has 0 [bkill]
+RIFTBOUND_SURVIVAL_INPUT attacks=25 castInputs=0 foodInputs=0 noTargetSamples=27 moonPartEligibleSamples=0
+[15:33:32] [Server thread/INFO] [minecraft/MinecraftServer]: Dev has 0 [bkill]
+PROGRESSION_PROBE froststone_guardian_diamond_12001_a4_preflight_0 life=0 maxHp=20.0 hp=20.0 manaCrystals=0 mana=20.000 maxMana=20 dimension=ResourceKey[minecraft:dimension / minecraft:overworld] gameTick=3512 cooldowns=0 actor=7acea03 ground=true fire=-20 lastAttacker=false effects=0 motion=0.0000,-0.0784,0.0000
+[15:33:43] [Server thread/INFO] [minecraft/MinecraftServer]: Dev has 0 [bkill]
+[15:33:43] [Server thread/INFO] [minecraft/MinecraftServer]: Summoned new Froststone Guardian
+PROGRESSION_PROBE command=4213 execute in minecraft:overworld run time query gametime
+[15:34:18] [Server thread/INFO] [minecraft/MinecraftServer]: Dev has 1 [bkill]
+PROGRESSION_PROBE command=4239 execute in minecraft:overworld run time query gametime
+[15:34:19] [Server thread/INFO] [minecraft/MinecraftServer]: Dev has 1 [bkill]
+PROGRESSION_PROBE command=4266 execute in minecraft:overworld run time query gametime
+[15:34:21] [Server thread/INFO] [minecraft/MinecraftServer]: Dev has 1 [bkill]
+RIFTBOUND_SURVIVAL_INPUT attacks=45 castInputs=0 foodInputs=0 noTargetSamples=87 moonPartEligibleSamples=0
+[15:34:22] [Server thread/INFO] [minecraft/MinecraftServer]: Dev has 1 [bkill]
+PROGRESSION_PROBE froststone_guardian_enchanted_diamond_12001_a5_preflight_0 life=0 maxHp=20.0 hp=20.0 manaCrystals=0 mana=20.000 maxMana=20 dimension=ResourceKey[minecraft:dimension / minecraft:overworld] gameTick=4514 cooldowns=0 actor=72fb3aa6 ground=true fire=-20 lastAttacker=false effects=0 motion=0.0000,-0.0784,0.0000
+[15:34:33] [Server thread/INFO] [minecraft/MinecraftServer]: Dev has 0 [bkill]
+[15:34:33] [Server thread/INFO] [minecraft/MinecraftServer]: Summoned new Froststone Guardian
+[15:35:00] [Server thread/INFO] [minecraft/MinecraftServer]: Dev has 1 [bkill]
+[15:35:02] [Server thread/INFO] [minecraft/MinecraftServer]: Dev has 1 [bkill]
+[15:35:03] [Server thread/INFO] [minecraft/MinecraftServer]: Dev has 1 [bkill]
+RIFTBOUND_SURVIVAL_INPUT attacks=33 castInputs=0 foodInputs=0 noTargetSamples=81 moonPartEligibleSamples=0
+[15:35:04] [Server thread/INFO] [minecraft/MinecraftServer]: Dev has 1 [bkill]
+PROGRESSION_PROBE froststone_guardian_netherite_12001_a6_preflight_0 life=0 maxHp=20.0 hp=20.0 manaCrystals=0 mana=20.000 maxMana=20 dimension=ResourceKey[minecraft:dimension / minecraft:overworld] gameTick=5362 cooldowns=0 actor=17a7e8c0 ground=true fire=-20 lastAttacker=false effects=0 motion=0.0000,-0.0784,0.0000
+[15:35:15] [Server thread/INFO] [minecraft/MinecraftServer]: Dev has 0 [bkill]
+[15:35:16] [Server thread/INFO] [minecraft/MinecraftServer]: Summoned new Froststone Guardian
+[15:35:47] [Server thread/INFO] [minecraft/MinecraftServer]: Dev has 1 [bkill]
+[15:35:48] [Server thread/INFO] [minecraft/MinecraftServer]: Dev has 1 [bkill]
+[15:35:49] [Server thread/INFO] [minecraft/MinecraftServer]: Dev has 1 [bkill]
+RIFTBOUND_SURVIVAL_INPUT attacks=40 castInputs=0 foodInputs=0 noTargetSamples=80 moonPartEligibleSamples=0
+[15:35:50] [Server thread/INFO] [minecraft/MinecraftServer]: Dev has 1 [bkill]
+PROGRESSION_PROBE froststone_guardian_mod_melee_12001_a7_preflight_0 life=0 maxHp=20.0 hp=20.0 manaCrystals=0 mana=20.000 maxMana=20 dimension=ResourceKey[minecraft:dimension / minecraft:overworld] gameTick=6288 cooldowns=0 actor=5535a6a7 ground=true fire=-20 lastAttacker=false effects=0 motion=0.0000,-0.0784,0.0000
+[15:36:01] [Server thread/INFO] [minecraft/MinecraftServer]: Dev has 0 [bkill]
+[15:36:02] [Server thread/INFO] [minecraft/MinecraftServer]: Summoned new Froststone Guardian
+[15:36:33] [Server thread/INFO] [minecraft/MinecraftServer]: Dev has 1 [bkill]
+[15:36:34] [Server thread/INFO] [minecraft/MinecraftServer]: Dev has 1 [bkill]
+[15:36:36] [Server thread/INFO] [minecraft/MinecraftServer]: Dev has 1 [bkill]
+RIFTBOUND_SURVIVAL_INPUT attacks=40 castInputs=0 foodInputs=0 noTargetSamples=70 moonPartEligibleSamples=0
+[15:36:37] [Server thread/INFO] [minecraft/MinecraftServer]: Dev has 1 [bkill]
+PROGRESSION_PROBE froststone_guardian_mod_magic_12001_a8_preflight_0 life=0 maxHp=20.0 hp=20.0 manaCrystals=0 mana=20.000 maxMana=20 dimension=ResourceKey[minecraft:dimension / minecraft:overworld] gameTick=7215 cooldowns=0 actor=1a53e3c1 ground=true fire=-20 lastAttacker=false effects=0 motion=0.0000,-0.0784,0.0000
+[15:36:48] [Server thread/INFO] [minecraft/MinecraftServer]: Dev has 0 [bkill]
+[15:36:48] [Server thread/INFO] [minecraft/MinecraftServer]: Summoned new Froststone Guardian
+[15:37:25] [Server thread/INFO] [minecraft/MinecraftServer]: Dev was slain by Froststone Guardian
+[15:37:25] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Dev was slain by Froststone Guardian
+[15:37:27] [Server thread/INFO] [minecraft/MinecraftServer]: Dev has 0 [bkill]
+RIFTBOUND_SURVIVAL_INPUT attacks=0 castInputs=77 foodInputs=0 noTargetSamples=31 moonPartEligibleSamples=0
+[15:37:28] [Server thread/INFO] [minecraft/MinecraftServer]: Dev has 0 [bkill]
+[15:37:31] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
