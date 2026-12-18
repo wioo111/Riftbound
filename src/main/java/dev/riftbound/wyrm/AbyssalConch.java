@@ -37,7 +37,7 @@ public final class AbyssalConch extends Item {
             BlockPos pos=BlockPos.containing(point);
             if (!EidolonWyrm.deep(sea,pos) || !EidolonWyrm.fullyWet(sea,point,1.8)) continue;
             var box=AABB.ofSize(point.add(0,.9,0),2.15,1.8,2.15);
-            if(!sea.getWorldBorder().isWithinBounds(box) || !sea.noCollision(wyrm,box)
+            if(!EidolonWyrm.loaded(sea,box) || !sea.getWorldBorder().isWithinBounds(box) || !sea.noCollision(wyrm,box)
                 || !sea.getEntities(wyrm,box).isEmpty()) continue;
             chosen=point;
             break;
