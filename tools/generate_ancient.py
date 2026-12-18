@@ -201,10 +201,11 @@ def railway(upper):
             for z in (12,13):
                 a.put(x,y-1,z,STONE)
                 a.box((x,y,z),(x,y+2,z),AIR)
-    # Both terminal buttons are mounted above solid bumpers, not in the rail space.
-    for stop in (1,23):
+    # Put each button beside its launch rail: direct vanilla power, plus
+    # a separate solid bumper behind the cart to choose launch direction.
+    for stop,end in ((1,2),(23,22)):
         a.put(stop,2,7,BRICK)
-        a.put(stop,3,7,"stone_button",{"face":"floor","facing":"north","powered":"false"})
+        a.put(end,2,8,"stone_button",{"face":"floor","facing":"north","powered":"false"})
     for x in range(2,23):
         if x==11: continue
         powered=x in (2,6,17,22)
@@ -228,7 +229,7 @@ def railway(upper):
     a.put(16,2,3,"redstone_lamp",{"lit":"false"})
     a.box((13,1,4),(17,1,4),"white_wool")
     a.sign(2,2,5,["Rail / 矿车线","Cart then button","放车后按按钮"],"4")
-    a.sign(10,2,5,["Yellow marks gaps","Powered rail","Redstone torch","补动力轨和火把"],"0")
+    a.sign(10,2,5,["Yellow marks repair","Powered rail","Redstone torch","补动力轨和火把"],"0")
     a.sign(21,2,5,["Unloading / 卸货","Return rail","原路可返"],"12")
     return a
 

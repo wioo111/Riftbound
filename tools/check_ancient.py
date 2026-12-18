@@ -183,9 +183,9 @@ def main():
     assert name(11,1,7)==name(11,1,6)=="yellow_terracotta"
     assert all(name(x,1,7) in {"cut_copper","yellow_terracotta"} for x in range(2,23))
     assert all(prop(x,2,7,"shape")=="east_west" and name(x,3,7)=="air" for x in range(2,23) if x!=11)
-    for endpoint in (1,23):
-        assert name(endpoint,2,7)=="deepslate_bricks" and name(endpoint,3,7)=="stone_button"
-        assert prop(endpoint,3,7,"face")=="floor" and prop(endpoint,3,7,"powered")=="false"
+    for bumper,endpoint in ((1,2),(23,22)):
+        assert name(bumper,2,7)=="deepslate_bricks" and name(endpoint,2,8)=="stone_button"
+        assert prop(endpoint,2,8,"face")=="floor" and prop(endpoint,2,8,"powered")=="false"
     assert all(name(x,2,6)=="redstone_torch" and prop(x,2,7,"powered")=="true" for x in (6,17))
     assert prop(2,2,7,"powered")==prop(22,2,7,"powered")=="false"
     for first,d in ((2,1),(22,-1)):
