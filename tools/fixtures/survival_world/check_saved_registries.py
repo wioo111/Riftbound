@@ -61,6 +61,14 @@ def compare(baseline, candidate):
     return changes, sorted(expected-candidate["keys"]["minecraft:entity_type"])
 
 
+def unchanged(changes, missing_bosses):
+    # This release permits two data-driven biomes, not new entries in these
+    # seven saved registries. Any future exception must be reviewed explicitly.
+    return not missing_bosses and all(
+        not change["removed"] and not change["added"] for change in changes.values()
+    )
+
+
 def main():
     p = ArgumentParser(description=__doc__)
     p.add_argument("baseline_level_dat", type=Path)
@@ -74,7 +82,7 @@ def main():
         changes, missing_bosses = compare(base, cand)
     except (ValueError, KeyError, OSError) as ex:
         p.exit(2, f"Registry snapshot audit failed: {ex}\n")
-    clean = not missing_bosses and all(not change["removed"] for change in changes.values())
+    clean = unchanged(changes, missing_bosses)
     print(json.dumps({
         "mode": "persisted Forge registry name comparison; numeric IDs are not a persistence contract",
         "baseline": {k: v for k, v in base.items() if k != "keys"},
