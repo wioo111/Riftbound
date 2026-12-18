@@ -29,3 +29,13 @@
 | -50119 | -1104, -1920 | 普通 | deep_ocean | 25 / 25 | 2.57 s |
 
 计时从启动受限加载后开始，含单一目标角的游戏指令回执，非 FPS/MSPT，也不等价于全窗完成时间。FULL 通过正常保存后的 NBT 验证。还未做新旧同位置对照，也没有由此推断原版装备完整游泳或潮涌效果。原始汇总 JSON SHA-256 `223a302f00affd2b48b6b3fb506359a7e2f6131c21a917db47182839cdef6e92`。
+
+### Actual survival input: first route trial (Forge)
+
+On the naturally generated seed 12001 copy, the test used Normal Survival with an empty inventory and no equipment. It positioned the test player once at the surface before timing, then used vanilla movement keys without commands to move, replenish oxygen or grant an effect. Coordinates were supplied to the controller, so this does not substitute for unguided play.
+
+- **Surface to air bell 1:** 11.658 seconds, minimum air 127/300, arrival at (350.762, 55.000, -534.431) with air naturally restored to 300/300 and health 20/20.
+- **At air bell 2, before the wreck:** the controller stalled for 14 seconds at (358.529, 42.000, -536.700) with air 300/300 and health 20/20, trying to reach (358.500, 40.350, -536.500). A read-only check of the saved chunk identifies the adjacent open water shaft. The input controller needs to center in the opening before descending. This trial does not establish that the wreck route is inaccessible.
+- The client stopped cleanly and saved all dimensions. The wreck and city visits, loot collection, return to the surface, conduit activation, matched performance, and old-save tests still need verification.
+
+The tested branch JAR SHA-256 was d4fb981661278c3ee7a59bfa1eb0a0192c9fb819609133439ffc6df39f90890d.
