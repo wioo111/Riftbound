@@ -75,6 +75,7 @@ def main():
     biomes=js("tags/worldgen/biome/has_structure/ancient_waystation")
     assert structure["type"]=="minecraft:jigsaw" and structure["size"]==1
     assert structure["project_start_to_heightmap"]=="WORLD_SURFACE_WG"
+    assert structure["terrain_adaptation"]=="none"
     assert structure["max_distance_from_center"]<=40
     assert structure["biomes"]=="#riftbound:has_structure/ancient_waystation"
     assert not biomes["replace"] and all("ocean" not in n and "deep_dark" not in n for n in biomes["values"])

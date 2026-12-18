@@ -3,7 +3,7 @@
   "biomes": "#riftbound:has_structure/ancient_waystation",
   "step": "surface_structures",
   "spawn_overrides": {},
-  "terrain_adaptation": "beard_box",
+  "terrain_adaptation": "none",
   "start_pool": "riftbound:ancient/start",
   "size": 1,
   "start_height": {

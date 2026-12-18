@@ -256,7 +256,7 @@ def main():
                   "minecraft:meadow","minecraft:grove","minecraft:stony_peaks","minecraft:jagged_peaks"]})
     j("worldgen/structure/ancient_waystation.json",{"type":"minecraft:jigsaw",
         "biomes":"#riftbound:has_structure/ancient_waystation","step":"surface_structures",
-        "spawn_overrides":{},"terrain_adaptation":"beard_box","start_pool":"riftbound:ancient/start",
+        "spawn_overrides":{},"terrain_adaptation":"none","start_pool":"riftbound:ancient/start",
         "size":1,"start_height":{"absolute":-19},"project_start_to_heightmap":"WORLD_SURFACE_WG",
         "max_distance_from_center":40,"use_expansion_hack":False})
     j("worldgen/structure_set/ancient_waystations.json",{"structures":[{"structure":"riftbound:ancient_waystation","weight":1}],
