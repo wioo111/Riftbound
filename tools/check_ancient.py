@@ -196,7 +196,10 @@ def main():
                 assert all(name(u,y+h,v)=="air" for h in (0,1,2))
     assert all(name(x,2,z)==name(x,3,z)=="air" for x in range(2,23) for z in (9,10))
     assert name(15,2,3)=="sculk_sensor" and name(16,2,3)=="redstone_lamp"
-    assert name(22,2,5)=="hopper" and name(22,1,5)=="barrel"
+    assert name(22,3,5)=="hopper" and prop(22,3,5,"facing")=="down"
+    assert name(22,2,5)=="barrel" and prop(22,2,5,"facing")=="up"
+    assert all(name(22,y,6)=="air" for y in (2,3,4)), "Walk and sightline unobstructed south of unloader"
+    assert name(22,2,7)=="powered_rail" and name(22,3,7)==name(22,4,7)=="air"
     supply=js("loot_tables/chests/ancient/rail_repair")
     assert [p["entries"][0]["name"] for p in supply["pools"]]==["minecraft:powered_rail","minecraft:redstone_torch","minecraft:minecart"]
     print("PASS Ancient railway: issued repair parts, two terminal buttons, ordinary rails, two stairs and room, independent sculk/lamp, loading hopper")

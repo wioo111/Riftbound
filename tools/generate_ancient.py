@@ -222,8 +222,8 @@ def railway(upper):
     a.chest(3,2,5,"rail_repair")
     a.chest(20,2,5,"rail_workshop")
     a.put(20,2,3,"crafting_table")
-    a.put(22,1,5,"barrel",{"facing":"up","open":"false"},{"id":T("minecraft:barrel")})
-    a.put(22,2,5,"hopper",{"facing":"down","enabled":"true"},{"id":T("minecraft:hopper")})
+    a.put(22,2,5,"barrel",{"facing":"up","open":"false"},{"id":T("minecraft:barrel")})
+    a.put(22,3,5,"hopper",{"facing":"down","enabled":"true"},{"id":T("minecraft:hopper")})
     # A separate, mineable vibration demonstration: no linkage to traffic.
     a.put(15,2,3,"sculk_sensor",{"sculk_sensor_phase":"inactive","power":"0","waterlogged":"false"})
     a.put(16,2,3,"redstone_lamp",{"lit":"false"})

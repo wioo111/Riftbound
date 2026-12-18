@@ -26,8 +26,12 @@ def inspect(regions, transform, rotation):
         button_states[x]=check((x,2,8),"stone_button",{"face":"floor","powered":"false"})
     for x in (6,17):check((x,2,6),"redstone_torch",{"lit":"true"})
     for q,name in { (11,2,6):"air",(11,1,6):"yellow_terracotta",(3,2,5):"barrel",(20,2,5):"barrel",
-                    (20,2,3):"crafting_table",(22,2,5):"hopper",(22,1,5):"barrel",
+                    (20,2,3):"crafting_table",
                     (15,2,3):"sculk_sensor",(16,2,3):"redstone_lamp" }.items():check(q,name)
+    check((22,3,5),"hopper",{"facing":"down","enabled":"true"})
+    check((22,2,5),"barrel",{"facing":"up"})
+    for q in [(22,y,6) for y in (2,3,4)]+[(22,y,7) for y in (3,4)]:
+        check(q,"air")
     def name(q):
         s=b(*q)
         return s["Name"] if s else None
