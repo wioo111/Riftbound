@@ -1,0 +1,94 @@
+package dev.riftbound.progression;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.protocol.Packet;
+import net.minecraft.network.protocol.game.ClientGamePacketListener;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.monster.Enemy;
+import net.minecraft.world.entity.projectile.ThrowableItemProjectile;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.EntityHitResult;
+import net.minecraft.world.phys.HitResult;
+import net.minecraftforge.network.NetworkHooks;
+
+public final class MagicBolt extends ThrowableItemProjectile {
+    private float damage;
+    private int leech, age;
+
+    MagicBolt(EntityType<? extends MagicBolt> type, Level level) { super(type, level); }
+
+    MagicBolt(Level level, ServerPlayer owner, boolean star, float damage, int leech) {
+        super(ProgressionContent.BOLT.get(), owner, level);
+        this.damage = damage;
+        this.leech = leech;
+        if (star) setItem(new ItemStack(ProgressionContent.STARLIGHT_BOLT_ITEM.get()));
+    }
+
+    private boolean star() { return getItem().is(ProgressionContent.STARLIGHT_BOLT_ITEM.get()); }
+    @Override protected Item getDefaultItem() { return ProgressionContent.AMETHYST_BOLT_ITEM.get(); }
+    @Override protected float getGravity() { return star() ? .005f : .018f; }
+    @Override public Packet<ClientGamePacketListener> getAddEntityPacket() { return NetworkHooks.getEntitySpawningPacket(this); }
+
+    @Override
+    public void tick() {
+        if (level() instanceof ServerLevel server && (++age > (star() ? 27 : 22) || getOwner() == null
+            || !server.hasChunkAt(BlockPos.containing(position().add(getDeltaMovement()))))) {
+            discard();
+            return;
+        }
+        super.tick();
+        if (level().isClientSide() && tickCount > 1)
+            level().addParticle(star() ? ParticleTypes.END_ROD : ParticleTypes.WITCH, getX(), getY(), getZ(), 0, 0, 0);
+    }
+
+    @Override
+    protected void onHit(HitResult hit) {
+        if (!(level() instanceof ServerLevel server) || isRemoved()) return;
+        if (getOwner() instanceof ServerPlayer caster && caster.isAlive() && caster.level() == server) {
+            var source = damageSources().thrown(this, caster);
+            if (hit instanceof EntityHitResult entityHit && entityHit.getEntity() instanceof LivingEntity target && target != caster) {
+                float health = target.getHealth();
+                if (target.hurt(source, damage) && target.getHealth() < health && target instanceof Enemy
+                    && target.getType() != dev.riftbound.Riftbound.PUP.get() && target.getType() != dev.riftbound.Riftbound.SERVANT.get()
+                    && !(target instanceof net.minecraft.world.entity.OwnableEntity)
+                    && !target.getTags().contains("riftbound_no_mana_leech"))
+                    PlayerProgression.leech(caster, leech);
+                if (star()) {
+                    server.getEntitiesOfClass(LivingEntity.class, target.getBoundingBox().inflate(1.65),
+                            next -> next instanceof Enemy && next != target && next != caster && next.isAlive()
+                                && next.distanceToSqr(target) <= 2.7225 && target.hasLineOfSight(next))
+                        .stream().limit(3).forEach(next -> next.hurt(source, damage * .45f));
+                }
+            }
+        }
+        var pos = hit.getLocation();
+        server.sendParticles(star() ? ParticleTypes.END_ROD : ParticleTypes.WITCH, pos.x, pos.y, pos.z,
+            star() ? 22 : 10, .22, .22, .22, .05);
+        server.playSound(null, blockPosition(), SoundEvents.AMETHYST_BLOCK_HIT, getSoundSource(), .7f, star() ? 1.55f : .95f);
+        discard();
+    }
+
+    @Override
+    public void addAdditionalSaveData(CompoundTag tag) {
+        super.addAdditionalSaveData(tag);
+        tag.putFloat("Damage", damage);
+        tag.putInt("Leech", leech);
+        tag.putInt("Age", age);
+    }
+
+    @Override
+    public void readAdditionalSaveData(CompoundTag tag) {
+        super.readAdditionalSaveData(tag);
+        damage = tag.getFloat("Damage");
+        leech = tag.getInt("Leech");
+        age = tag.getInt("Age");
+    }
+}

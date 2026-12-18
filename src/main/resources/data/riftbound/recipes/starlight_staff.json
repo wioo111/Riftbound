@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "riftbound:fallen_star"
+    },
+    {
+      "item": "riftbound:fallen_star"
+    },
+    {
+      "item": "minecraft:gold_ingot"
+    },
+    {
+      "item": "minecraft:amethyst_shard"
+    },
+    {
+      "item": "riftbound:amethyst_staff"
+    }
+  ],
+  "result": {
+    "item": "riftbound:starlight_staff"
+  }
+}

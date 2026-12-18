@@ -1,0 +1,298 @@
+"""Authoring source for the progression pixel art, block geometry, and data pack."""
+from pathlib import Path
+import json
+from PIL import Image, ImageDraw
+
+ROOT = Path(__file__).resolve().parents[1] / "src/main/resources"
+ASSETS = ROOT / "assets/riftbound"
+DATA = ROOT / "data/riftbound"
+
+
+def write(root, name, content):
+    path = root / (name + ".json")
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(content, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
+def png(name, image):
+    path = ASSETS / "textures" / (name + ".png")
+    path.parent.mkdir(parents=True, exist_ok=True)
+    image.save(path)
+
+
+def draw_sprite(name, polygons, size=(16, 16)):
+    image = Image.new("RGBA", size)
+    draw = ImageDraw.Draw(image)
+    for color, points in polygons:
+        draw.polygon(points, fill=color)
+    png(name, image)
+
+
+RED = [
+    ("#381725", [(2, 4), (5, 2), (8, 4), (11, 2), (14, 5), (14, 8), (8, 14), (2, 9)]),
+    ("#7d273c", [(3, 5), (5, 3), (8, 5), (11, 3), (13, 5), (13, 8), (8, 12), (3, 8)]),
+    ("#cf435a", [(4, 5), (5, 4), (8, 6), (8, 11), (4, 8)]),
+    ("#9e304e", [(8, 6), (11, 4), (12, 5), (12, 8), (8, 11)]),
+    ("#f48686", [(4, 5), (5, 4), (6, 5), (4, 7)]),
+    ("#ffe1c8", [(5, 5), (5, 6), (4, 6)]),
+]
+BLUE = [
+    ("#252445", [(8, 1), (12, 4), (14, 8), (11, 13), (7, 14), (3, 11), (2, 7), (4, 4)]),
+    ("#4850af", [(8, 2), (11, 4), (12, 8), (10, 12), (7, 13), (4, 10), (3, 7), (5, 4)]),
+    ("#849aef", [(8, 3), (9, 6), (7, 11), (4, 9), (4, 6)]),
+    ("#7774cc", [(9, 6), (11, 5), (12, 8), (10, 11), (7, 12)]),
+    ("#cfedff", [(7, 4), (8, 4), (7, 7), (5, 8), (5, 6)]),
+]
+STAR = [
+    ("#243655", [(7, 0), (9, 5), (14, 6), (11, 9), (12, 13), (8, 11), (4, 14), (4, 10), (1, 7), (5, 5)]),
+    ("#4b8ccd", [(7, 2), (9, 6), (12, 7), (10, 9), (11, 12), (8, 10), (5, 12), (5, 9), (3, 7), (6, 6)]),
+    ("#8ed9fc", [(7, 3), (8, 7), (11, 7), (8, 8), (9, 10), (7, 9), (5, 10), (6, 8), (4, 7), (7, 7)]),
+    ("#e4f6ff", [(7, 6), (8, 7), (7, 8), (6, 7)]),
+]
+AMETHYST = [
+    ("#302437", [(1, 13), (10, 4), (12, 4), (13, 6), (3, 15), (1, 15)]),
+    ("#8b6557", [(2, 13), (10, 5), (11, 5), (11, 6), (3, 14), (2, 14)]),
+    ("#5b4785", [(7, 6), (8, 3), (12, 0), (15, 2), (14, 6), (11, 9), (9, 8)]),
+    ("#a773cb", [(9, 4), (12, 1), (14, 2), (13, 5), (11, 7), (9, 7)]),
+    ("#e4baf2", [(10, 4), (12, 2), (13, 2), (11, 5), (10, 6)]),
+    ("#527db6", [(7, 8), (8, 7), (10, 9), (9, 10)]),
+]
+STARLIGHT = [
+    ("#382f38", [(1, 13), (11, 3), (13, 4), (12, 7), (3, 15), (1, 15)]),
+    ("#ac7943", [(2, 13), (10, 5), (11, 6), (3, 14), (2, 14)]),
+    ("#e6b668", [(7, 1), (9, 2), (8, 5), (10, 7), (13, 6), (14, 4), (15, 5), (14, 8), (11, 10), (8, 9), (6, 6)]),
+    ("#365189", [(11, 0), (12, 3), (15, 3), (13, 5), (13, 7), (11, 6), (9, 7), (9, 5), (7, 3), (10, 3)]),
+    ("#b7eeff", [(11, 1), (12, 4), (14, 4), (12, 5), (12, 6), (11, 5), (10, 6), (10, 4), (9, 4)]),
+]
+WING = [
+    ("#213445", [(1, 12), (2, 8), (6, 3), (10, 1), (14, 2), (15, 4), (12, 6), (10, 9), (8, 9), (5, 13)]),
+    ("#2b7083", [(2, 11), (4, 6), (8, 3), (11, 2), (14, 3), (11, 5), (9, 8), (6, 9), (4, 12)]),
+    ("#4eaab0", [(4, 8), (7, 4), (11, 3), (12, 3), (9, 6), (7, 7), (6, 9)]),
+    ("#aadcef", [(3, 10), (7, 6), (12, 3), (9, 6), (5, 10)]),
+    ("#66567b", [(6, 10), (8, 8), (9, 9), (6, 12), (5, 12)]),
+]
+IRIS = [
+    ("#292038", [(1, 12), (6, 8), (6, 4), (9, 1), (13, 2), (15, 5), (14, 9), (11, 11), (8, 10), (3, 15), (1, 15)]),
+    ("#997296", [(7, 5), (9, 2), (12, 2), (14, 5), (13, 9), (10, 10), (7, 8)]),
+    ("#d8bea5", [(8, 6), (10, 4), (12, 4), (13, 6), (11, 8), (9, 8)]),
+    ("#69409a", [(10, 5), (12, 5), (12, 7), (10, 8)]),
+    ("#d9deff", [(11, 5), (11, 6), (10, 6)]),
+    ("#aa7d59", [(2, 13), (6, 9), (7, 10), (3, 14), (2, 14)]),
+]
+
+
+def art():
+    sprites = {"life_crystal": RED, "mana_crystal": BLUE, "fallen_star": STAR,
+               "amethyst_staff": AMETHYST, "starlight_staff": STARLIGHT,
+               "rift_wing": WING, "iris_focus": IRIS,
+               "amethyst_bolt": BLUE, "starlight_bolt": STAR}
+    for name, silhouette in sprites.items():
+        draw_sprite("item/" + name, silhouette)
+        parent = "handheld" if name.endswith("staff") or name in {"iris_focus", "rift_wing"} else "generated"
+        write(ASSETS, "models/item/" + name,
+              {"parent": "minecraft:item/" + parent, "textures": {"layer0": "riftbound:item/" + name}})
+
+    mask = [(3, 0), (4, 0), (5, 2), (7, 3), (7, 4), (5, 5), (5, 7),
+            (3, 6), (1, 7), (1, 5), (0, 4), (0, 3), (2, 2)]
+    inner = [(3, 1), (4, 1), (4, 3), (6, 3), (5, 4), (4, 4),
+             (4, 6), (3, 5), (2, 6), (2, 4), (1, 4), (2, 3)]
+    draw_sprite("gui/mana_stars", [
+        ("#1b2438", mask), ("#374664", inner),
+        ("#172b55", [(x + 8, y) for x, y in mask]),
+        ("#4688d8", [(x + 8, y) for x, y in inner]),
+        ("#9fddff", [(11, 2), (12, 3), (13, 3), (12, 4), (11, 4), (10, 3)]),
+    ], (24, 8))
+    for name, sprite in {"mana_restoration": BLUE, "mana_regeneration": STAR, "mana_sickness": RED,
+                         "mana_expansion": BLUE}.items():
+        draw_sprite("mob_effect/" + name, [(color, [(x + 1, y + 1) for x, y in points])
+                    for color, points in sprite], (18, 18))
+
+    stone = Image.new("RGBA", (16, 16), "#3f3943")
+    pixels = stone.load()
+    palette = ["#514954", "#61575f", "#68606a", "#49404a", "#585057"]
+    for y in range(16):
+        for x in range(16):
+            pixels[x, y] = tuple(bytes.fromhex(palette[((x // 3) * 3 + (y // 2) * 7 + x * y) % 5][1:])) + (255,)
+    png("block/life_crystal_base", stone)
+    frames = Image.new("RGBA", (16, 64))
+    for i, glint in enumerate(["#ed867f", "#fa9a91", "#ffc0a1", "#fa9a91"]):
+        frame = Image.new("RGBA", (16, 16), "#a22a46")
+        draw = ImageDraw.Draw(frame)
+        draw.polygon([(0, 0), (9, 0), (6, 6), (5, 11), (0, 15)], fill="#ca4860")
+        draw.polygon([(9, 0), (15, 1), (15, 15), (6, 15), (9, 9)], fill="#762039")
+        draw.polygon([(0, 0), (5, 0), (4, 4), (2, 12), (0, 13)], fill=glint)
+        draw.line([(7, 1), (8, 4), (6, 8)], fill="#e06774", width=1)
+        frames.paste(frame, (0, 16 * i))
+    png("block/life_crystal_facet", frames)
+    write(ASSETS, "textures/block/life_crystal_facet.png", {"animation": {"frametime": 9, "interpolate": True}})
+    path = ASSETS / "textures/block/life_crystal_facet.png.json"
+    path.replace(path.with_suffix(".mcmeta"))
+
+    elements = []
+    # Tapered heart cross-sections. Each step occupies a separate height band, so
+    # neighboring crystal faces do not fight for the same depth in the block renderer.
+    for low, high, texture, tilt in [
+        ([1, 0, 3], [15, 2, 13], "rock", 0), ([3, 2, 4], [13, 3, 12], "rock", 0),
+        ([7, 3, 7], [9, 4.5, 9], "gem", 0),
+        ([6, 4.5, 6.4], [10, 6, 9.6], "gem", 0),
+        ([4.7, 6, 5.8], [11.3, 7.5, 10.2], "gem", 0),
+        ([3.4, 7.5, 5.2], [12.6, 9, 10.8], "gem", 0),
+        ([2.5, 9, 4.7], [13.5, 10.5, 11.3], "gem", 0),
+        ([2.5, 10.5, 4.8], [7.5, 12, 11.2], "gem", 0),
+        ([8.5, 10.5, 4.9], [13.5, 12, 11.1], "gem", 0),
+        ([3.3, 11.5, 5.2], [7.0, 13.2, 10.6], "gem", -22.5),
+        ([9, 11.5, 5.1], [12.7, 13.2, 10.7], "gem", 22.5),
+    ]:
+        x0, y0, z0 = low
+        x1, y1, z1 = high
+        uv = {"north": [16 - x1, 16 - y1, 16 - x0, 16 - y0], "south": [x0, 16 - y1, x1, 16 - y0],
+              "up": [x0, z0, x1, z1], "down": [x0, 16 - z1, x1, 16 - z0],
+              "west": [z0, 16 - y1, z1, 16 - y0], "east": [16 - z1, 16 - y1, 16 - z0, 16 - y0]}
+        element = {"from": low, "to": high, "faces": {face: {"texture": "#" + texture, "uv": coords}
+                                                    for face, coords in uv.items()}}
+        if tilt:
+            element["rotation"] = {"origin": [(x0 + x1) / 2, y0, (z0 + z1) / 2], "axis": "z", "angle": tilt, "rescale": False}
+        elements.append(element)
+    block = "riftbound:block/life_crystal_block"
+    write(ASSETS, "models/block/life_crystal_block", {"parent": "minecraft:block/block",
+        "textures": {"particle": "riftbound:block/life_crystal_facet", "rock": "riftbound:block/life_crystal_base",
+                     "gem": "riftbound:block/life_crystal_facet"}, "elements": elements})
+    write(ASSETS, "models/item/life_crystal_block", {"parent": block})
+    write(ASSETS, "blockstates/life_crystal_block", {"variants": {"": {"model": block}}})
+
+
+def resource_id(name):
+    return name if ":" in name else "riftbound:" + name
+
+
+def recipes():
+    recipes = {
+        "mana_crystal": ["fallen_star"] * 3 + ["minecraft:amethyst_shard", "minecraft:lapis_lazuli"],
+        "amethyst_staff": ([" AL", " SA", "S  "], {"A": "minecraft:amethyst_shard",
+                              "L": "minecraft:lapis_lazuli", "S": "minecraft:stick"}),
+        "starlight_staff": ["fallen_star"] * 2 + ["minecraft:gold_ingot", "minecraft:amethyst_shard", "amethyst_staff"],
+        "rift_wing": ["rift_fin", "minecraft:phantom_membrane", "minecraft:amethyst_shard", "minecraft:copper_ingot"],
+        "iris_focus": ["night_iris", "minecraft:amethyst_shard", "minecraft:glow_ink_sac", "minecraft:copper_ingot"],
+    }
+    for item, recipe in recipes.items():
+        result = {"item": resource_id(item)}
+        if isinstance(recipe, tuple):
+            pattern, keys = recipe
+            data = {"type": "minecraft:crafting_shaped", "pattern": pattern,
+                    "key": {k: {"item": v} for k, v in keys.items()}, "result": result}
+            unlock = keys["A"]
+        else:
+            data = {"type": "minecraft:crafting_shapeless",
+                    "ingredients": [{"item": resource_id(part)} for part in recipe], "result": result}
+            unlock = resource_id(recipe[0])
+        write(DATA, "recipes/" + item, data)
+        write(DATA, "advancements/recipes/" + item, {"parent": "minecraft:recipes/root", "criteria": {
+            "material": {"trigger": "minecraft:inventory_changed", "conditions": {"items": [{"items": [unlock]}]}},
+            "known": {"trigger": "minecraft:recipe_unlocked", "conditions": {"recipe": resource_id(item)}}},
+            "requirements": [["material", "known"]], "rewards": {"recipes": [resource_id(item)]}})
+    for item in ("life_crystal", "mana_crystal"):
+        write(DATA, "advancements/" + item + "_used", {
+            "display": {"icon": {"item": resource_id(item)},
+                        "title": {"translate": "advancement.riftbound." + item},
+                        "description": {"translate": "advancement.riftbound." + item + ".desc"},
+                        "background": "minecraft:textures/block/deepslate.png", "frame": "task",
+                        "show_toast": True, "announce_to_chat": True, "hidden": True},
+            "criteria": {"used": {"trigger": "minecraft:impossible"}}})
+
+
+def worldgen():
+    name = "life_crystal_block"
+    for tag in ("mineable/pickaxe", "needs_iron_tool"):
+        write(ROOT / "data/minecraft/tags/blocks", tag, {"replace": False, "values": [resource_id(name)]})
+    silk = {"condition": "minecraft:match_tool", "predicate": {
+        "enchantments": [{"enchantment": "minecraft:silk_touch", "levels": {"min": 1}}]}}
+    write(DATA, "loot_tables/blocks/" + name, {"type": "minecraft:block", "pools": [
+        {"rolls": 1, "conditions": [{"condition": "minecraft:match_tool", "predicate": {}}],
+         "entries": [{"type": "minecraft:alternatives", "children": [
+            {"type": "minecraft:item", "name": resource_id(name), "conditions": [silk]},
+            {"type": "minecraft:item", "name": resource_id("life_crystal"),
+             "conditions": [{"condition": "minecraft:survives_explosion"}]}]}]}]})
+    write(DATA, "worldgen/configured_feature/life_crystal", {"type": "riftbound:life_crystal", "config": {}})
+    for key, count, low, high, biomes in [
+        ("life_crystal", 3, -54, 32, "#minecraft:is_overworld"),
+        ("deep_life_crystal", 3, -54, -16, "#minecraft:is_overworld"),
+        ("lush_life_crystal", 4, -52, 24, "minecraft:lush_caves"),
+    ]:
+        write(DATA, "worldgen/placed_feature/" + key, {
+            "feature": "riftbound:life_crystal", "placement": [{"type": "minecraft:count", "count": count},
+            {"type": "minecraft:in_square"}, {"type": "minecraft:height_range", "height": {
+            "type": "minecraft:uniform", "min_inclusive": {"absolute": low}, "max_inclusive": {"absolute": high}}},
+            {"type": "minecraft:biome"}]})
+        write(DATA, "forge/biome_modifier/" + key, {"type": "forge:add_features", "biomes": biomes,
+              "features": resource_id(key), "step": "underground_decoration"})
+
+    tables = {"abandoned_mineshaft": .16, "stronghold_corridor": .12, "simple_dungeon": .14}
+    write(ROOT / "data/forge/loot_modifiers", "global_loot_modifiers",
+          {"replace": False, "entries": ["riftbound:life_crystal_" + chest for chest in tables]})
+    for chest, chance in tables.items():
+        write(DATA, "loot_modifiers/life_crystal_" + chest, {"type": "riftbound:life_crystal", "conditions": [
+            {"condition": "forge:loot_table_id", "loot_table_id": "minecraft:chests/" + chest},
+            {"condition": "minecraft:random_chance", "chance": chance}]})
+
+
+STRINGS = {
+    "item.riftbound.life_crystal": ("生命水晶", "Life Crystal"),
+    "block.riftbound.life_crystal_block": ("生命水晶簇", "Life Crystal Cluster"),
+    "item.riftbound.mana_crystal": ("魔力水晶", "Mana Crystal"),
+    "item.riftbound.fallen_star": ("坠星", "Fallen Star"),
+    "item.riftbound.amethyst_staff": ("紫晶法杖", "Amethyst Staff"),
+    "item.riftbound.starlight_staff": ("星辉法杖", "Starlight Staff"),
+    "item.riftbound.rift_wing": ("流风鳐翅", "Riftwind Wing"),
+    "item.riftbound.iris_focus": ("寻影虹瞳", "Watcher Iris"),
+    "item.riftbound.amethyst_bolt": ("紫晶魔弹", "Amethyst Bolt"),
+    "item.riftbound.starlight_bolt": ("星辉魔弹", "Starlight Bolt"),
+    "entity.riftbound.magic_bolt": ("魔弹", "Magic Bolt"),
+    "entity.riftbound.falling_star": ("正在坠落的星光", "Falling Starlight"),
+    "item.riftbound.amethyst_staff.hint": ("右键发射一枚紫晶弹", "Use to fire an arcing amethyst bolt"),
+    "item.riftbound.starlight_staff.hint": ("星光远射，命中时波及周围敌人", "Long-range star bolt that scatters on impact"),
+    "item.riftbound.rift_wing.hint": ("跳起后右键向前推进，每次离地可用一次", "Use in the air for one forward burst per jump"),
+    "item.riftbound.iris_focus.hint": ("右键短暂标出附近的敌对生物", "Use to briefly outline nearby hostiles"),
+    "riftbound.progression.frost_hint": ("潜行右键施放强化霜风，消耗 %s 魔力", "Sneak and use for enhanced frostwind (%s MP)"),
+    "riftbound.progression.life_hint": ("永久增加 1 颗心，可使用 10 次", "Permanently grants one heart, up to ten uses"),
+    "riftbound.progression.mana_hint": ("永久增加 20 魔力，可使用 9 次", "Permanently grants 20 MP, up to nine uses"),
+    "riftbound.progression.life_grown": ("生命上限提高至 %s", "Maximum health increased to %s"),
+    "riftbound.progression.mana_grown": ("魔力上限提高至 %s", "Maximum mana increased to %s"),
+    "riftbound.progression.life_limit": ("已达到生命水晶使用上限", "Life Crystal limit reached"),
+    "riftbound.progression.mana_limit": ("已达到魔力水晶使用上限", "Mana Crystal limit reached"),
+    "riftbound.progression.insufficient": ("魔力不足，需要 %s 魔力", "Not enough mana. Requires %s MP."),
+    "riftbound.progression.spell_cost": ("每次施法消耗 %s 魔力", "%s MP per cast"),
+    "riftbound.progression.wing_ground": ("着地后重新起跳，才能再次借风", "Land and jump again to catch another gust"),
+    "advancement.riftbound.life_crystal": ("洞窟心跳", "Heart of the Cave"),
+    "advancement.riftbound.life_crystal.desc": ("使用第一颗生命水晶", "Use your first Life Crystal"),
+    "advancement.riftbound.mana_crystal": ("手中的星光", "Starlight in Hand"),
+    "advancement.riftbound.mana_crystal.desc": ("使用第一颗魔力水晶", "Use your first Mana Crystal"),
+    **{"enchantment.riftbound." + key: value for key, value in {
+        "mana_efficiency": ("节流", "Efficiency of Mana"), "mana_echo": ("回响", "Echo"),
+        "mana_power": ("聚能", "Focus"), "mana_capacity": ("魔力扩容", "Mana Capacity"),
+        "mana_leech": ("汲魔", "Mana Siphon")}.items()},
+    **{"effect.riftbound." + key: value for key, value in {
+        "mana_restoration": ("魔力恢复", "Mana Restoration"), "mana_sickness": ("魔力病", "Mana Sickness"),
+        "mana_regeneration": ("魔力再生", "Mana Regeneration"), "mana_expansion": ("魔力扩容", "Mana Expansion")}.items()},
+}
+
+
+def languages():
+    for lang, index in (("zh_cn", 0), ("en_us", 1)):
+        path = ASSETS / "lang" / (lang + ".json")
+        strings = json.loads(path.read_bytes())
+        strings.update({key: names[index] for key, names in STRINGS.items()})
+        for kind, title in (("mana", ("魔力", "Mana")), ("mana_regeneration", ("魔力再生", "Mana Regeneration")),
+                            ("mana_expansion", ("魔力扩容", "Mana Expansion"))):
+            for bottle, prefix in (("potion", ("", "Potion of ")), ("splash_potion", ("喷溅型", "Splash Potion of ")),
+                                   ("lingering_potion", ("滞留型", "Lingering Potion of ")),
+                                   ("tipped_arrow", ("", "Arrow of "))):
+                suffix = ("之箭" if bottle == "tipped_arrow" else "药水") if lang == "zh_cn" else ""
+                strings["item.minecraft." + bottle + ".effect." + kind] = prefix[index] + title[index] + suffix
+        write(ASSETS, "lang/" + lang, strings)
+
+
+if __name__ == "__main__":
+    art()
+    recipes()
+    worldgen()
+    languages()

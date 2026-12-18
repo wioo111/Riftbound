@@ -137,3 +137,8 @@ python tools/check_encounter.py
 QA T 各列为场景、测试 tick、动作、经过 tick、玩家生命、守卫生命、距离、守卫 Z、二阶段、冰甲、死亡计时。QA C 各列为场景、动作、经过 tick、右臂 X 旋转、躯干 X 旋转、躯干 Y 位移、右腿和根骨骼 X 旋转、受击和死亡计时。角度为弧度，死亡动作覆盖记录中的技能。
 
 如需复现实机测试，使用一次性平坦世界副本 run/saves/Riftbound02。准备 y=63 平台和位于 (0.5,64,7.5)、Health=123、SlamNext=1b 的旧版守卫，存档根目录写入内容为 suite02 的 riftbound.probe。运行两次 `gradlew.bat runClient -Pprobe`，第一轮结束会将标记改为 reload02，第二轮完成后移除。该模式重置背包、场地、进度和实体，严禁在个人存档启用。普通 runClient 不编译这段代码。
+
+
+## 0.7.0 玩家成长
+
+[专项覆盖与证据索引](docs/progression/test_plan.md)记录 JAR、存档、客户端及驱动方式。[数值与世界生成抽样](docs/progression/balance.md)区分理论输出、真实命中与历史 Boss 回放。

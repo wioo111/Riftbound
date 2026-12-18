@@ -43,6 +43,7 @@ def verify_build():
             shutil.copytree(ROOT / "art", tree / "art")
         shutil.copy2(ROOT / "gradle.properties", tree)
         check(tree, "check.py", jar)
+        check(tree, "check_progression.py", jar)
         check(tree, "check_deer.py")
 
 

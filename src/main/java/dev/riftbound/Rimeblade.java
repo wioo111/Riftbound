@@ -1,5 +1,10 @@
 package dev.riftbound;
 
+import dev.riftbound.progression.PlayerProgression;
+import dev.riftbound.progression.ProgressionContent;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.network.chat.Component;
+
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
@@ -18,25 +23,31 @@ public final class Rimeblade extends SwordItem {
             java.util.List<net.minecraft.network.chat.Component> tooltip, TooltipFlag flag) {
         tooltip.add(net.minecraft.network.chat.Component.translatable("riftbound.blade.hint")
             .withStyle(net.minecraft.ChatFormatting.AQUA));
+        tooltip.add(Component.translatable("riftbound.progression.frost_hint", PlayerProgression.castCost(stack, 35)));
     }
 
     @Override public InteractionResultHolder<ItemStack> use(Level world, Player player, InteractionHand hand) {
         var stack = player.getItemInHand(hand);
         if (player.getCooldowns().isOnCooldown(this)) return InteractionResultHolder.fail(stack);
-        if (world instanceof ServerLevel server) {
+        if (world instanceof ServerLevel server && player instanceof ServerPlayer caster) {
+            boolean empowered = player.isCrouching();
+            if (empowered && !PlayerProgression.cast(caster, stack, 35, 120))
+                return InteractionResultHolder.fail(stack);
+            int reach = empowered ? 10 : 7;
+            float damage = empowered ? ProgressionContent.spellDamage(player, stack, 10) : 7;
             var aim = player.getLookAngle();
-            for (var e : world.getEntitiesOfClass(LivingEntity.class,player.getBoundingBox().inflate(7))) {
-                if (!(e instanceof Enemy) || player.distanceToSqr(e)>49 || !player.hasLineOfSight(e)
-                        || e.position().subtract(player.position()).normalize().dot(aim)<.65) continue;
-                if (e.hurt(player.damageSources().playerAttack(player),7))
-                    e.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN,60,2));
+            for (var e : world.getEntitiesOfClass(LivingEntity.class,player.getBoundingBox().inflate(reach))) {
+                if (!(e instanceof Enemy) || player.distanceToSqr(e)>reach * reach || !player.hasLineOfSight(e)
+                        || e.position().subtract(player.position()).normalize().dot(aim)<(empowered ? .42 : .65)) continue;
+                if (e.hurt(player.damageSources().playerAttack(player),damage))
+                    e.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN,empowered ? 95 : 60,2));
             }
-            for (int i=1; i<=7; i++) {
+            for (int i=1; i<=reach; i++) {
                 var pos = player.getEyePosition().add(aim.scale(i));
-                server.sendParticles(ParticleTypes.SNOWFLAKE,pos.x,pos.y,pos.z,3,i*.18,.25,i*.18,.04);
+                server.sendParticles(ParticleTypes.SNOWFLAKE,pos.x,pos.y,pos.z,empowered ? 9 : 3,i*(empowered ? .29 : .18),.25,i*.18,.04);
             }
-            player.getCooldowns().addCooldown(this,100);
-            stack.hurtAndBreak(2,player,p -> p.broadcastBreakEvent(hand));
+            if (!empowered) player.getCooldowns().addCooldown(this,100);
+            stack.hurtAndBreak(empowered ? 3 : 2,player,p -> p.broadcastBreakEvent(hand));
             world.playSound(null,player.blockPosition(),SoundEvents.GLASS_BREAK,player.getSoundSource(),1,.65f);
         }
         return InteractionResultHolder.sidedSuccess(stack,world.isClientSide);

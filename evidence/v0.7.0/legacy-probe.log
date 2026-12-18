@@ -1,0 +1,190 @@
+2026-12-18 10:54:06,009 main WARN Advanced terminal features are not available in this environment
+[10:54:06] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher running: args [--version, 1.20.1, --gameDir, A:/bosswow/.local/progression/client, --assetsDir, A:/bosswow/.local/cache/caches/forge_gradle/assets, --assetIndex, 5, --username, Dev, --accessToken, ????????, --width, 1120, --height, 700, --launchTarget, forgeclient, --fml.forgeVersion, 47.3.0, --fml.mcVersion, 1.20.1, --fml.forgeGroup, net.minecraftforge, --fml.mcpVersion, 20230612.114412, --quickPlaySingleplayer, LegacyProgression]
+[10:54:06] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher 10.0.9+10.0.9+main.dcd20f30 starting: java version 17.0.21.1 by Azul Systems, Inc.; OS Windows 11 arch amd64 version 10.0
+[10:54:06] [main/INFO] [ne.mi.fm.lo.ImmediateWindowHandler/]: Loading ImmediateWindowProvider fmlearlywindow
+[10:54:07] [main/INFO] [EARLYDISPLAY/]: Trying GL version 4.6
+[10:54:08] [main/INFO] [EARLYDISPLAY/]: Requested GL version 4.6 got version 4.6
+[10:54:08] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.5 Source=union:/A:/bosswow/.local/solo/libraries/org/spongepowered/mixin/0.8.5/mixin-0.8.5.jar%2386!/ Service=ModLauncher Env=CLIENT
+[10:54:08] [pool-2-thread-1/INFO] [EARLYDISPLAY/]: GL info: AMD Radeon 780M Graphics GL version 4.6.0 Core Profile Context 23.20.60.07.240426, ATI Technologies Inc.
+[10:54:09] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file A:\bosswow\.local\solo\libraries\net\minecraftforge\fmlcore\1.20.1-47.3.0\fmlcore-1.20.1-47.3.0.jar is missing mods.toml file
+[10:54:09] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file A:\bosswow\.local\solo\libraries\net\minecraftforge\javafmllanguage\1.20.1-47.3.0\javafmllanguage-1.20.1-47.3.0.jar is missing mods.toml file
+[10:54:09] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file A:\bosswow\.local\solo\libraries\net\minecraftforge\lowcodelanguage\1.20.1-47.3.0\lowcodelanguage-1.20.1-47.3.0.jar is missing mods.toml file
+[10:54:09] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file A:\bosswow\.local\solo\libraries\net\minecraftforge\mclanguage\1.20.1-47.3.0\mclanguage-1.20.1-47.3.0.jar is missing mods.toml file
+[10:54:09] [main/INFO] [ne.mi.fm.lo.mo.JarInJarDependencyLocator/]: Found 1 dependencies adding them to mods collection
+[10:54:12] [main/INFO] [mixin/]: Compatibility level set to JAVA_17
+[10:54:12] [main/INFO] [cp.mo.mo.LaunchServiceHandler/MODLAUNCHER]: Launching target 'forgeclient' with arguments [--version, 1.20.1, --gameDir, A:\bosswow\.local\progression\client, --assetsDir, A:\bosswow\.local\cache\caches\forge_gradle\assets, --assetIndex, 5, --username, Dev, --accessToken, ????????, --width, 1120, --height, 700, --quickPlaySingleplayer, LegacyProgression]
+[10:54:22] [Datafixer Bootstrap/INFO] [mojang/DataFixerBuilder]: 188 Datafixer optimizations took 537 milliseconds
+[10:54:25] [Render thread/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/A:/bosswow/.local/solo/libraries/net/minecraft/client/1.20.1-20230612.114412/client-1.20.1-20230612.114412-srg.jar%23146!/assets/.mcassetsroot' uses unexpected schema
+[10:54:25] [Render thread/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/A:/bosswow/.local/solo/libraries/net/minecraft/client/1.20.1-20230612.114412/client-1.20.1-20230612.114412-srg.jar%23146!/data/.mcassetsroot' uses unexpected schema
+[10:54:25] [Render thread/INFO] [mojang/YggdrasilAuthenticationService]: Environment: authHost='https://authserver.mojang.com', accountsHost='https://api.mojang.com', sessionHost='https://sessionserver.mojang.com', servicesHost='https://api.minecraftservices.com', name='PROD'
+[10:54:25] [Render thread/INFO] [minecraft/Minecraft]: Setting user: Dev
+[10:54:25] [Render thread/INFO] [minecraft/Minecraft]: Backend library: LWJGL version 3.3.1 build 7
+[10:54:26] [modloading-worker-0/INFO] [ne.mi.co.ForgeMod/FORGEMOD]: Forge mod loading, version 47.3.0, for MC 1.20.1 with MCP 20230612.114412
+[10:54:26] [modloading-worker-0/INFO] [ne.mi.co.MinecraftForge/FORGE]: MinecraftForge v47.3.0 Initialized
+PROGRESSION_PROBE ready
+[10:54:29] [Render thread/INFO] [minecraft/ReloadableResourceManager]: Reloading ResourceManager: vanilla, mod_resources
+[10:54:30] [Worker-Main-2/INFO] [minecraft/UnihexProvider]: Found unifont_all_no_pua-15.0.06.hex, loading
+[10:54:31] [Forge Version Check/INFO] [ne.mi.fm.VersionChecker/]: [forge] Starting version check at https://files.minecraftforge.net/net/minecraftforge/forge/promotions_slim.json
+[10:54:32] [Forge Version Check/INFO] [ne.mi.fm.VersionChecker/]: [forge] Found status: OUTDATED Current: 47.3.0 Target: 47.4.28
+[10:54:35] [Render thread/WARN] [minecraft/SoundEngine]: Missing sound for event: minecraft:item.goat_horn.play
+[10:54:35] [Render thread/WARN] [minecraft/SoundEngine]: Missing sound for event: minecraft:entity.goat.screaming.horn_break
+[10:54:36] [Render thread/INFO] [mojang/Library]: OpenAL initialized on device OpenAL Soft on ���� (Realtek(R) Audio)
+[10:54:36] [Render thread/INFO] [minecraft/SoundEngine]: Sound engine started
+[10:54:36] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 1024x1024x4 minecraft:textures/atlas/blocks.png-atlas
+[10:54:36] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 256x256x4 minecraft:textures/atlas/signs.png-atlas
+[10:54:36] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 512x512x4 minecraft:textures/atlas/shield_patterns.png-atlas
+[10:54:36] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 512x512x4 minecraft:textures/atlas/banner_patterns.png-atlas
+[10:54:36] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 1024x1024x4 minecraft:textures/atlas/armor_trims.png-atlas
+[10:54:36] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 128x64x4 minecraft:textures/atlas/decorated_pot.png-atlas
+[10:54:36] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 256x256x4 minecraft:textures/atlas/chest.png-atlas
+[10:54:36] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 512x256x4 minecraft:textures/atlas/beds.png-atlas
+[10:54:36] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 512x256x4 minecraft:textures/atlas/shulker_boxes.png-atlas
+[10:54:36] [Render thread/WARN] [minecraft/ShaderInstance]: Shader rendertype_entity_translucent_emissive could not find sampler named Sampler2 in the specified shader program.
+[10:54:36] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 256x256x0 minecraft:textures/atlas/particles.png-atlas
+[10:54:36] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 256x256x0 minecraft:textures/atlas/paintings.png-atlas
+[10:54:36] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 256x128x0 minecraft:textures/atlas/mob_effects.png-atlas
+[10:54:39] [Render thread/INFO] [minecraft/RecipeManager]: Loaded 7 recipes
+[10:54:39] [Render thread/INFO] [minecraft/AdvancementList]: Loaded 1284 advancements
+[10:54:39] [Server thread/INFO] [minecraft/IntegratedServer]: Starting integrated minecraft server version 1.20.1
+[10:54:39] [Server thread/INFO] [minecraft/MinecraftServer]: Generating keypair
+[10:54:40] [Server thread/INFO] [minecraft/MinecraftServer]: Preparing start region for dimension minecraft:overworld
+[10:54:43] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: ׼�����������У�0%
+[10:54:43] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: ׼�����������У�0%
+[10:54:43] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: ׼�����������У�0%
+[10:54:43] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: ׼�����������У�0%
+[10:54:43] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: ׼�����������У�0%
+[10:54:43] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: ׼�����������У�0%
+[10:54:43] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: ׼�����������У�1%
+[10:54:44] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: ׼�����������У�73%
+[10:54:44] [Server thread/INFO] [ne.mi.se.pe.PermissionAPI/]: Successfully initialized permission handler forge:default_handler
+[10:54:44] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Time elapsed: 3694 ms
+[10:54:44] [Server thread/INFO] [minecraft/IntegratedServer]: Changing view distance to 5, from 10
+[10:54:44] [Server thread/INFO] [minecraft/IntegratedServer]: Changing simulation distance to 5, from 0
+[10:54:44] [Render thread/WARN] [io.ne.ut.in.SystemPropertyUtil/]: Unable to parse the boolean system property 'java.net.preferIPv6Addresses':system - using the default value: false
+[10:54:45] [Netty Local Client IO #0/INFO] [ne.mi.ne.NetworkHooks/]: Connected to a modded server.
+[10:54:45] [Server thread/INFO] [minecraft/PlayerList]: Dev[local:E:4b40f4ec] logged in with entity id 10 at (-4.069457645581321, 64.0, 10.265655440689414)
+[10:54:45] [Server thread/INFO] [minecraft/MinecraftServer]: Dev��������Ϸ
+[10:54:46] [Render thread/INFO] [minecraft/AdvancementList]: Loaded 33 advancements
+PROGRESSION_PROBE old_world_initial life=0 maxHp=20.0 hp=10.0 manaCrystals=0 mana=20.000 maxMana=20 dimension=ResourceKey[minecraft:dimension / minecraft:overworld]
+PROGRESSION_PROBE command=0 gamemode survival Dev
+[10:54:48] [Server thread/INFO] [minecraft/MinecraftServer]: �Ѷ�δ�䣬��ԭ������normal
+PROGRESSION_PROBE command=0 difficulty normal
+[10:54:48] [Server thread/INFO] [minecraft/MinecraftServer]: �ѽ���Ϸ����keepInventory��Ϊtrue
+PROGRESSION_PROBE command=1 gamerule keepInventory true
+[10:54:48] [Server thread/INFO] [minecraft/MinecraftServer]: �ѽ���Ϸ����doImmediateRespawn��Ϊtrue
+PROGRESSION_PROBE command=1 gamerule doImmediateRespawn true
+[10:54:48] [Server thread/INFO] [minecraft/MinecraftServer]: �ѳɹ����441������
+PROGRESSION_PROBE command=441 fill -5 79 -5 15 79 15 minecraft:stone
+[10:54:48] [Server thread/INFO] [minecraft/MinecraftServer]: �ѽ�Dev������5.500000, 80.000000, 5.500000
+PROGRESSION_PROBE command=1 tp Dev 5 80 5 0 0
+[10:54:48] [Server thread/INFO] [minecraft/MinecraftServer]: �ѽ�ʱ����Ϊ1000
+PROGRESSION_PROBE command=1000 time set day
+[10:54:48] [Server thread/INFO] [minecraft/MinecraftServer]: ����[����ˮ��]�滻Dev�Ĳ�λ
+PROGRESSION_PROBE command=1 item replace entity Dev weapon.mainhand with riftbound:life_crystal 11
+[10:54:49] [Server thread/INFO] [minecraft/MinecraftServer]: Devȡ���˽���[��������]
+[10:54:49] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Devȡ���˽���[��������]
+[10:54:49] [Render thread/INFO] [minecraft/AdvancementList]: Loaded 34 advancements
+PROGRESSION_PROBE ten_life_crystals life=10 maxHp=40.0 hp=30.0 manaCrystals=0 mana=20.000 maxMana=20 dimension=ResourceKey[minecraft:dimension / minecraft:overworld]
+PROGRESSION_PROBE life_cap_protected life=10 maxHp=40.0 hp=30.0 manaCrystals=0 mana=20.000 maxMana=20 dimension=ResourceKey[minecraft:dimension / minecraft:overworld]
+[10:54:53] [Server thread/INFO] [minecraft/MinecraftServer]: �������Dev�����ҵ�1��ƥ�����Ʒ
+PROGRESSION_PROBE command=1 clear Dev riftbound:life_crystal 0
+[10:54:53] [Server thread/INFO] [minecraft/MinecraftServer]: ����[ħ��ˮ��]�滻Dev�Ĳ�λ
+PROGRESSION_PROBE command=1 item replace entity Dev weapon.mainhand with riftbound:mana_crystal 10
+[10:54:53] [Server thread/INFO] [minecraft/MinecraftServer]: Devȡ���˽���[���е��ǹ�]
+[10:54:53] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Devȡ���˽���[���е��ǹ�]
+[10:54:53] [Render thread/INFO] [minecraft/AdvancementList]: Loaded 35 advancements
+PROGRESSION_PROBE nine_mana_crystals life=10 maxHp=40.0 hp=30.0 manaCrystals=9 mana=200.000 maxMana=200 dimension=ResourceKey[minecraft:dimension / minecraft:overworld]
+PROGRESSION_PROBE mana_cap_protected life=10 maxHp=40.0 hp=30.0 manaCrystals=9 mana=200.000 maxMana=200 dimension=ResourceKey[minecraft:dimension / minecraft:overworld]
+[10:54:57] [Server thread/INFO] [minecraft/MinecraftServer]: �������Dev�����ҵ�1��ƥ�����Ʒ
+PROGRESSION_PROBE command=1 clear Dev riftbound:mana_crystal 0
+[10:54:57] [Server thread/INFO] [minecraft/MinecraftServer]: �ѽ���������Ч��Ӧ����Dev
+PROGRESSION_PROBE command=1 effect give Dev minecraft:health_boost 20 0 true
+[10:54:57] [Server thread/INFO] [minecraft/MinecraftServer]: �ѽ��˺�����Ч��Ӧ����Dev
+PROGRESSION_PROBE command=1 effect give Dev minecraft:absorption 20 0 true
+PROGRESSION_PROBE health_boost_and_absorption life=10 maxHp=44.0 hp=30.0 manaCrystals=9 mana=200.000 maxMana=200 dimension=ResourceKey[minecraft:dimension / minecraft:overworld]
+[10:54:57] [Server thread/INFO] [minecraft/MinecraftServer]: ���Ƴ�Dev������Ч��
+PROGRESSION_PROBE command=1 effect clear Dev
+[10:54:57] [Server thread/INFO] [minecraft/MinecraftServer]: ����[���ؼ�]�滻Dev�Ĳ�λ
+PROGRESSION_PROBE command=1 item replace entity Dev armor.chest with minecraft:golden_chestplate{Enchantments:[{id:"riftbound:mana_capacity",lvl:3s}]}
+[10:54:57] [Render thread/INFO] [minecraft/AdvancementList]: Loaded 37 advancements
+PROGRESSION_PROBE capacity_equipped life=10 maxHp=40.0 hp=30.0 manaCrystals=9 mana=206.237 maxMana=230 dimension=ResourceKey[minecraft:dimension / minecraft:overworld]
+[10:55:53] [Server thread/INFO] [minecraft/MinecraftServer]: Dev����϶��ɱ����
+[10:55:53] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Dev����϶��ɱ����
+[10:55:59] [Server thread/INFO] [minecraft/MinecraftServer]: ����[����]�滻Dev�Ĳ�λ
+PROGRESSION_PROBE command=1 item replace entity Dev armor.chest with minecraft:air
+[10:55:59] [Server thread/INFO] [minecraft/MinecraftServer]: Dev������϶��ս��ʱ��ɱ����
+[10:55:59] [Server thread/INFO] [minecraft/MinecraftServer]: ɱ����Dev
+PROGRESSION_PROBE command=1 kill Dev
+[10:55:59] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Dev������϶��ս��ʱ��ɱ����
+PROGRESSION_PROBE death_respawn life=10 maxHp=40.0 hp=40.0 manaCrystals=9 mana=200.000 maxMana=200 dimension=ResourceKey[minecraft:dimension / minecraft:overworld]
+[10:56:03] [Server thread/INFO] [minecraft/MinecraftServer]: Devȡ���˽���[����ֱ��]
+[10:56:03] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Devȡ���˽���[����ֱ��]
+[10:56:04] [Server thread/INFO] [minecraft/MinecraftServer]: �ѽ�Dev������0.500000, 110.000000, 0.500000
+PROGRESSION_PROBE command=1 execute in minecraft:the_nether run tp Dev 0 110 0
+PROGRESSION_PROBE nether life=10 maxHp=40.0 hp=39.0 manaCrystals=9 mana=200.000 maxMana=200 dimension=ResourceKey[minecraft:dimension / minecraft:the_nether]
+[10:56:04] [Render thread/INFO] [minecraft/AdvancementList]: Loaded 65 advancements
+[10:56:04] [Render thread/INFO] [minecraft/AdvancementList]: Loaded 65 advancements
+[10:56:04] [Server thread/INFO] [minecraft/MinecraftServer]: Devȡ���˽���[�����ˣ�]
+[10:56:04] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Devȡ���˽���[�����ˣ�]
+[10:56:05] [Server thread/INFO] [minecraft/MinecraftServer]: �ѽ�Dev������0.500000, 92.000000, 0.500000
+PROGRESSION_PROBE command=1 execute in minecraft:the_end run tp Dev 0 92 0
+PROGRESSION_PROBE the_end life=10 maxHp=40.0 hp=36.0 manaCrystals=9 mana=200.000 maxMana=200 dimension=ResourceKey[minecraft:dimension / minecraft:the_end]
+[10:56:05] [Render thread/INFO] [minecraft/AdvancementList]: Loaded 71 advancements
+[10:56:07] [Server thread/INFO] [minecraft/EndDragonFight]: Scanning for legacy world dragon fight...
+[10:56:07] [Server thread/INFO] [minecraft/EndDragonFight]: Found that the dragon has not yet been killed in this world.
+[10:56:08] [Server thread/INFO] [minecraft/MinecraftServer]: �ѽ�Dev������5.500000, 80.000000, 5.500000
+PROGRESSION_PROBE command=1 execute in minecraft:overworld run tp Dev 5 80 5 0 0
+[10:56:08] [Server thread/INFO] [minecraft/MinecraftServer]: �ٻ����µĽ�ʬ
+PROGRESSION_PROBE command=1 summon minecraft:zombie 5 80 10 {Tags:["progression_target"],NoAI:1b,Silent:1b,PersistenceRequired:1b,Invulnerable:0b}
+[10:56:08] [Server thread/INFO] [minecraft/MinecraftServer]: �ѽ�ʱ����Ϊ13000
+PROGRESSION_PROBE command=13000 time set 13000
+[10:56:08] [Server thread/INFO] [minecraft/MinecraftServer]: ����[�Ͼ�����]�滻Dev�Ĳ�λ
+PROGRESSION_PROBE command=1 item replace entity Dev weapon.mainhand with riftbound:amethyst_staff
+PROGRESSION_PROBE amethyst_cast life=10 maxHp=40.0 hp=36.0 manaCrystals=9 mana=195.000 maxMana=200 dimension=ResourceKey[minecraft:dimension / minecraft:overworld]
+[10:56:08] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 3422ms or 68 ticks behind
+[10:56:08] [Server thread/INFO] [minecraft/IntegratedServer]: Saving and pausing game...
+[10:56:08] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[10:56:08] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[10:56:08] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[10:56:08] [Server thread/INFO] [minecraft/MinecraftServer]: ��ʬӵ������ʵ�����ݣ�20.0f
+PROGRESSION_PROBE command=20 data get entity @e[tag=progression_target,limit=1] Health
+[10:56:08] [Server thread/INFO] [minecraft/MinecraftServer]: ����[�ǻԷ���]�滻Dev�Ĳ�λ
+PROGRESSION_PROBE command=1 item replace entity Dev weapon.mainhand with riftbound:starlight_staff
+PROGRESSION_PROBE starlight_cast life=10 maxHp=40.0 hp=36.0 manaCrystals=9 mana=183.000 maxMana=200 dimension=ResourceKey[minecraft:dimension / minecraft:overworld]
+PROGRESSION_PROBE recovered_after_casts life=10 maxHp=40.0 hp=36.0 manaCrystals=9 mana=200.000 maxMana=200 dimension=ResourceKey[minecraft:dimension / minecraft:overworld]
+[10:56:15] [Server thread/INFO] [minecraft/MinecraftServer]: ��ʬӵ������ʵ�����ݣ�9.175999f
+PROGRESSION_PROBE command=9 data get entity @e[tag=progression_target,limit=1] Health
+[10:56:15] [Server thread/INFO] [minecraft/MinecraftServer]: ����[ħ��ҩˮ]�滻Dev�Ĳ�λ
+PROGRESSION_PROBE command=1 item replace entity Dev weapon.mainhand with minecraft:potion{Potion:"riftbound:mana"}
+[10:56:15] [Server thread/INFO] [minecraft/MinecraftServer]: δ֪������������������
+[10:56:15] [Server thread/INFO] [minecraft/MinecraftServer]: save-all<--[�˴�]
+PROGRESSION_PROBE command=0 save-all
+[10:57:02] [Server thread/INFO] [minecraft/MinecraftServer]: Dev����϶��ɱ����
+[10:57:02] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Dev����϶��ɱ����
+[10:57:12] [Render thread/INFO] [minecraft/AdvancementList]: Loaded 88 advancements
+[10:57:20] [Render thread/INFO] [minecraft/AdvancementList]: Loaded 90 advancements
+[10:58:49] [Server thread/INFO] [minecraft/MinecraftServer]: Dev����϶��ɱ����
+[10:58:49] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Dev����϶��ɱ����
+[10:59:32] [Server thread/INFO] [minecraft/MinecraftServer]: Dev����϶��ɱ����
+[10:59:32] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Dev����϶��ɱ����
+[11:00:00] [Server thread/INFO] [minecraft/MinecraftServer]: �ѽ�Dev������5.500000, 80.000000, 5.500000
+PROGRESSION_PROBE command=1 tp Dev 5 80 5 0 0
+[11:00:00] [Server thread/INFO] [minecraft/MinecraftServer]: �ѽ�����Ч��Ӧ����Dev
+PROGRESSION_PROBE command=1 effect give Dev minecraft:hunger 6 255 true
+[11:00:04] [Server thread/INFO] [minecraft/MinecraftServer]: ����[�ǻԷ���]�滻Dev�Ĳ�λ
+PROGRESSION_PROBE command=1 item replace entity Dev weapon.mainhand with riftbound:starlight_staff
+PROGRESSION_PROBE immediately_before_save life=10 maxHp=40.0 hp=15.0 manaCrystals=9 mana=200.000 maxMana=200 dimension=ResourceKey[minecraft:dimension / minecraft:overworld]
+[11:00:05] [Render thread/INFO] [minecraft/Minecraft]: Stopping!
+[11:00:05] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: Dev lost connection: �����ж�
+[11:00:05] [Server thread/INFO] [minecraft/MinecraftServer]: Dev�˳�����Ϸ
+[11:00:05] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: Stopping singleplayer server as player logged out
+[11:00:05] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[11:00:05] [Server thread/INFO] [minecraft/MinecraftServer]: Saving players
+[11:00:05] [Server thread/INFO] [minecraft/MinecraftServer]: Saving worlds
+[11:00:06] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[11:00:07] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[11:00:07] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[11:00:07] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (LegacyProgression): All chunks are saved
+[11:00:07] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[11:00:07] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[11:00:07] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
