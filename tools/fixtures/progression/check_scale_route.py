@@ -16,14 +16,18 @@ def main():
     fixture = runpy.run_path(str(Path(__file__).with_name("probe_control.py")))
     probe = fixture["Probe"](args.instance)
     probe.wait_for_login()
-    probe.command("difficulty normal", "gamerule doMobSpawning false",
+    probe.command("difficulty normal", "gamerule doMobSpawning false", "time set 1000",
                   "gamemode survival Dev", "clear Dev",
                   "recipe take Dev riftbound:mechanical_worm",
                   "recipe take Dev riftbound:scale_diamond",
                   "advancement revoke Dev only riftbound:mechanical_worm_recipe",
                   "advancement revoke Dev only riftbound:scale_recipe",
-                  "tp Dev .5 120 .5 0 24", "setblock 0 119 0 minecraft:stone",
-                  "setblock 0 120 2 minecraft:crafting_table")
+                  "tp Dev .5 120 .5 0 24")
+    probe.pause(1.0)
+    probe.command("fill -2 119 -2 2 119 3 minecraft:stone",
+                  "fill -2 120 -2 2 123 3 minecraft:air",
+                  "setblock 0 120 2 minecraft:crafting_table", "tp Dev .5 120 .5 0 24")
+    probe.expect("execute if block 0 120 2 minecraft:crafting_table", 1)
     probe.expect("execute unless entity @a[name=Dev,advancements={riftbound:mechanical_worm_recipe=true}]", 1)
     if args.record:
         probe.input("record_start")
