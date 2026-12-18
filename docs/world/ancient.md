@@ -54,4 +54,4 @@ python tools/fixtures/ancient/verify_natural.py --jar <正式版JAR> --gecko <Ge
 12001 在已保存 `none` 地表上的新模板叠加验证：保留两条 17/15 步地下旁路，新南坡走 14 步从井到结构外天然雪地 (12,115,3071)。这是旧世界实块环境上的几何对照，尚未用新版正式包重跑自然生成或进行真人路线试玩。
 
 
-\`tools/fixtures/ancient/AncientGradeTest.java\` 使用本机固定 Minecraft 1.20.1 映射依赖和 Java 17 单独运行了 12 项真实 NoiseColumn 断言。正例为平地和两次单阶上下；负例覆盖入口与远端两格落差、粉雪、积水、左右顶障和无法跨越的升阶。纯构造列不替代自然选址结果。
+`tools/fixtures/ancient/AncientGradeTest.java` 使用本机固定 Minecraft 1.20.1 映射依赖和 Java 17 单独运行了 12 项真实 NoiseColumn 断言。正例为平地和两次单阶上下；负例覆盖入口与远端两格落差、粉雪、积水、左右顶障和无法跨越的升阶。纯构造列不替代自然选址结果。
