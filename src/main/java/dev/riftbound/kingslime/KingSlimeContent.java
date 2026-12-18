@@ -8,6 +8,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.*;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
+import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
@@ -46,7 +47,8 @@ public final class KingSlimeContent {
 
     private static void attributes(EntityAttributeCreationEvent e) {
         e.put(KING.get(),KingSlime.attributes().build());
-        e.put(MINION.get(),CrownSlime.createMobAttributes().build());
+        // Vanilla Slime.setSize writes its attack attribute as well as health and speed.
+        e.put(MINION.get(),Monster.createMonsterAttributes().build());
     }
 
     private static void creative(BuildCreativeModeTabContentsEvent e) {
