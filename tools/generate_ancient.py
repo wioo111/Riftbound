@@ -14,6 +14,7 @@ TILE = "deepslate_tiles"
 TRIM = "cut_copper"
 STONE = "cobbled_deepslate"
 LIGHT = "ochre_froglight"
+SUBFLOOR = 10
 
 def s(v):
     b = v.encode()
@@ -180,6 +181,58 @@ def outpost():
     a.put(21,2,14,AIR)
     return a
 
+def railway(upper):
+    a=Build((25,25+SUBFLOOR,15))
+    for (x,y,z),cell in upper.blocks.items():
+        a.blocks[x,y+SUBFLOOR,z]=cell
+    # Tight original horizontal footprint, double-thick floor, one sealed room.
+    a.room((0,1,0),(24,9,14))
+    a.box((0,0,0),(24,0,14),STONE)
+    a.box((1,1,1),(23,1,13),TILE)
+    a.box((2,1,7),(22,1,7),TRIM)
+    a.box((2,1,9),(22,1,10),"yellow_wool")
+    # Stepped pedestrian connections from both ends of the former hall.
+    for tx in (2,22):
+        direction=1 if tx==2 else -1
+        a.put(tx,11,11,LIGHT)
+        for step in range(10):
+            x=tx+direction*step
+            y=11-step
+            for z in (12,13):
+                a.put(x,y-1,z,STONE)
+                a.box((x,y,z),(x,y+2,z),AIR)
+    # Put each button beside its launch rail: direct vanilla power, plus
+    # a separate solid bumper behind the cart to choose launch direction.
+    for stop,end in ((1,2),(23,22)):
+        a.put(stop,2,7,BRICK)
+        a.put(end,2,8,"stone_button",{"face":"floor","facing":"north","powered":"false"})
+    for x in range(2,23):
+        if x==11: continue
+        powered=x in (2,6,17,22)
+        props={"shape":"east_west","waterlogged":"false"}
+        if powered:props["powered"]="true" if x in (6,17) else "false"
+        a.put(x,2,7,"powered_rail" if powered else "rail",props)
+    for x in (6,11,17):
+        a.put(x,1,6,TRIM)
+        if x!=11:a.put(x,2,6,"redstone_torch",{"lit":"true"})
+    a.put(11,1,7,"yellow_terracotta")
+    a.put(11,1,6,"yellow_terracotta")
+    for x,z in ((2,9),(6,9),(10,9),(15,9),(19,9),(22,9)):
+        a.put(x,1,z,LIGHT)
+    a.chest(3,2,5,"rail_repair")
+    a.chest(20,2,5,"rail_workshop")
+    a.put(20,2,3,"crafting_table")
+    a.put(22,2,5,"barrel",{"facing":"up","open":"false"},{"id":T("minecraft:barrel")})
+    a.put(22,3,5,"hopper",{"facing":"down","enabled":"true"},{"id":T("minecraft:hopper")})
+    # A separate, mineable vibration demonstration: no linkage to traffic.
+    a.put(15,2,3,"sculk_sensor",{"sculk_sensor_phase":"inactive","power":"0","waterlogged":"false"})
+    a.put(16,2,3,"redstone_lamp",{"lit":"false"})
+    a.box((13,1,4),(17,1,4),"white_wool")
+    a.sign(2,2,5,["Rail / 矿车线","Cart then button","放车后按按钮"],"4")
+    a.sign(10,2,5,["Yellow marks repair","Powered rail","Redstone torch","补动力轨和火把"],"0")
+    a.sign(21,2,5,["Unloading / 卸货","Return rail","原路可返"],"12")
+    return a
+
 def wing(name,role,north):
     w=Build((9,7,11))
     w.room((0,0,0),(8,6,10))
@@ -247,11 +300,13 @@ def loot(name,entries):
     j("loot_tables/chests/ancient/"+name+".json",{"type":"minecraft:chest","pools":pools})
 
 def main():
-    outpost().write("waystation")
+    legacy = outpost()
+    legacy.write("waystation") # Stable ID/bytes: old saved Jigsaw children still resolve here.
+    railway(legacy).write("waystation_railway")
     for n,r,north in (("rail_station","rail",False),("mechanical_forge","forge",False),("cells","jail",False),
         ("library","library",True),("tomb","tomb",True),("lower_court","court",True)):
         wing(n,r,north)
-    pool("start",["waystation"])
+    pool("start",["waystation_railway"])
     pool("works",["rail_station","mechanical_forge","cells"])
     pool("city",["library","tomb","lower_court"])
     j("tags/worldgen/biome/has_structure/ancient_waystation.json",{"replace":False,
@@ -265,6 +320,8 @@ def main():
           "exclusion_zone":{"other_set":"minecraft:ancient_cities","chunk_count":8}}})
     loot("supplies",[(1,[("redstone",3,1)]),(1,[("yellow_wool",3,1)]),(1,[("torch",4,1)])])
     loot("archive",[(1,[("compass",1,1)]),(1,[("map",1,1)]),(3,[("book",2,4),("paper",4,4),("iron_ingot",3,3),("lapis_lazuli",4,2),("redstone",4,3)])])
+    loot("rail_repair",[(1,[("powered_rail",1,1)]),(1,[("redstone_torch",1,1)]),(1,[("minecart",1,1)])])
+    loot("rail_workshop",[(1,[("rail",4,1)]),(1,[("redstone",3,1)]),(1,[("repeater",1,1)])])
     loot("works",[(3,[("iron_ingot",3,4),("redstone",5,4),("copper_ingot",5,3),("piston",1,1),("repeater",1,2)])])
     loot("tomb",[(2,[("amethyst_shard",4,3),("gold_ingot",2,2),("book",2,3),("name_tag",1,1)])])
     j("advancements/ancient_waystation.json",{"criteria":{"arrival":{"trigger":"minecraft:location",
