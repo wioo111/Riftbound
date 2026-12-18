@@ -9,9 +9,14 @@
 | 0.3.0 | 裂隙鳐巡航俯冲、蜕变、同场回归 | `ea5b920`；[Issue #2](https://github.com/wioo111/Riftbound/issues/2)、[安装 JAR](../artifacts/riftbound-0.3.0.jar)、[历史记录](../evidence/v0.3.0/) |
 | 0.3.1 | 裂隙鳐裂隙波与安全通道 | [安装 JAR](../artifacts/riftbound-0.3.1.jar)、[验收证据](../evidence/v0.3.1/) |
 | 0.4.0 预览 | 共享飞行追击、克苏鲁之眼与奖励 | [飞行追击 PR #5](https://github.com/wioo111/Riftbound/pull/5)、[新 Boss PR #6](https://github.com/wioo111/Riftbound/pull/6)、[安装 JAR](../artifacts/riftbound-0.4.0.jar)、[验收证据](../evidence/v0.4.0/) |
+| 0.6.0-dev | 独眼巨鹿、原版优先和低频世界遭遇 | [设计档案](bosses/deerclops/)、[测试进度](bosses/deerclops/test_plan.md) |
 | 后续 Boss | 角色与版本待任务明确 | 依次完成调研、差异化、资源、行为、生存闭环、实机和独立 PR |
 
 ## 待接续
+
+- 架构冻结为原版优先、内容独立与最小公共能力。取消独立四季、温度、精神值、生态、阵营、全局营地扫描、科技树、数据库、通用脚本语言及额外设置菜单。
+- 独眼巨鹿先落实雪地降雪夜间遭遇与敌对信号弹、战斗阶段、原版冻结、可控建筑破坏及尸体复活。纯装饰和节日内容暂缓。开发版测试与后续发布验收见 [独眼巨鹿测试档案](bosses/deerclops/test_plan.md)。
+- 世界吞噬怪 0.5.0 保持独立功能分支；轨迹历史保留在该 Boss 自身，等待真实复用需求。
 
 - 霜岩守卫补齐从材料采集到击杀、实际合成的完整生存证据，检查地面预警与第一人称遮挡。
 - 裂隙鳐补齐鳐翅用途，延续波带地形边界、旧档和同场回归。

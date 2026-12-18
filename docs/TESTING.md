@@ -12,7 +12,7 @@ python tools/verify_bosses.py history
 | 层级 | 当前入口与证据 |
 | --- | --- |
 | 构建及静态检查 | `build` 调用 Gradle Wrapper 和 `tools/check.py`，按当前版本找正式 JAR，在工作区的临时副本验证资源可复现、骨骼、UV、动画、已覆盖的时间轴与数据，以及归档内容。 |
-| 历史回放断言 | `history` 验证 0.2.0 至 0.3.1 守卫、0.3.0 俯冲、0.3.1 裂隙波及 0.4.0 飞行追击与克苏鲁之眼证据。它读取已有日志。 |
+| 历史回放断言 | `history` 验证 0.2.0 至 0.3.1 守卫、0.3.0 俯冲、0.3.1 裂隙波、0.4.0 飞行追击与克苏鲁之眼及 0.6.0-dev 独眼巨鹿的已有日志。 |
 | 本轮行为验证 | `src/probe` 提供 opt-in 开发客户端探针。守卫日志可显式交给 `tools/check_encounter.py`；俯冲和裂隙波分别使用 `tools/check_ray.py` 和 `tools/check_waves.py`。克苏鲁之眼用例见其 [测试档案](bosses/eye_of_cthulhu/test_plan.md)。 |
 | 正式包实机 | 使用独立 Forge 47.3.0 实例，安装本轮 JAR 与 GeckoLib Forge 4.8.6。进入一次全新专用世界并从旧版测试世界副本重载。保留正式实例日志、截图和连续录像。 |
 

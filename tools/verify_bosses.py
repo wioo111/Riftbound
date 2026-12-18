@@ -43,6 +43,7 @@ def verify_build():
             shutil.copytree(ROOT / "art", tree / "art")
         shutil.copy2(ROOT / "gradle.properties", tree)
         check(tree, "check.py", jar)
+        check(tree, "check_deer.py")
 
 
 def verify_history():
@@ -58,6 +59,8 @@ def verify_history():
     check(ROOT, "check_aerial.py")
     print("Historical Eye evidence: v0.4.0", flush=True)
     check(ROOT, "check_eye.py")
+    print("Deerclops architecture evidence: v0.6.0-dev", flush=True)
+    check(ROOT, "check_deer.py", ROOT / "evidence" / "v0.6.0-dev" / "architecture.log")
 
 
 def main():

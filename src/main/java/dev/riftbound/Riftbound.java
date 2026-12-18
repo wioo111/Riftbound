@@ -57,6 +57,16 @@ public final class Riftbound {
     public static final RegistryObject<SoundEvent> LOCK=tone("ray_lock"), CALL=tone("ray_call"),
         SHED=tone("ray_molt"), RUSH=tone("ray_rush");
 
+    public static final RegistryObject<EntityType<Deerclops>> DEER=TYPES.register("deerclops",
+        () -> EntityType.Builder.of(Deerclops::new,MobCategory.MONSTER).sized(2.65f,4.35f)
+            .clientTrackingRange(10).updateInterval(1).build("riftbound:deerclops"));
+    public static final RegistryObject<Item> DEER_EGG=ITEMS.register("deerclops_spawn_egg",
+        () -> new ForgeSpawnEggItem(DEER,0xb3c8cf,0x302d40,new Item.Properties()));
+    public static final RegistryObject<Item> FLARE=ITEMS.register("hostile_flare",DeerEncounter.Flare::new);
+    public static final RegistryObject<Item> EYEBALL=ITEMS.register("deerclops_eyeball",
+        () -> new Item(new Item.Properties().rarity(Rarity.RARE)));
+    public static final RegistryObject<Item> UMBRELLA=ITEMS.register("eyebrella",DeerEncounter.Eyebrella::new);
+
     public Riftbound() {
         GeckoLib.initialize();
         var bus = FMLJavaModLoadingContext.get().getModEventBus();
@@ -68,6 +78,7 @@ public final class Riftbound {
     }
 
     private void attributes(EntityAttributeCreationEvent event) {
+        event.put(DEER.get(),Deerclops.attributes().build());
         event.put(SERVANT.get(),CthulhuEye.servantAttributes().build());
         event.put(EYE.get(),CthulhuEye.attributes().build());
         event.put(PUP.get(),RayPup.pupAttributes().build());
@@ -76,9 +87,9 @@ public final class Riftbound {
     }
 
     private void creative(BuildCreativeModeTabContentsEvent event) {
-        if (event.getTabKey() == CreativeModeTabs.SPAWN_EGGS) { event.accept(EGG.get()); event.accept(RAY_EGG.get()); event.accept(EYE_EGG.get()); }
+        if (event.getTabKey() == CreativeModeTabs.SPAWN_EGGS) { event.accept(DEER_EGG.get()); event.accept(EGG.get()); event.accept(RAY_EGG.get()); event.accept(EYE_EGG.get()); }
         if (event.getTabKey() == CreativeModeTabs.COMBAT) event.accept(BLADE.get());
-        if (event.getTabKey() == CreativeModeTabs.INGREDIENTS) { event.accept(CORE.get()); event.accept(FIN.get()); }
-        if (event.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) { event.accept(SIGIL.get()); event.accept(LURE.get()); event.accept(LENS.get()); event.accept(IRIS.get()); }
+        if (event.getTabKey() == CreativeModeTabs.INGREDIENTS) { event.accept(EYEBALL.get()); event.accept(CORE.get()); event.accept(FIN.get()); }
+        if (event.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) { event.accept(FLARE.get()); event.accept(UMBRELLA.get()); event.accept(SIGIL.get()); event.accept(LURE.get()); event.accept(LENS.get()); event.accept(IRIS.get()); }
     }
 }

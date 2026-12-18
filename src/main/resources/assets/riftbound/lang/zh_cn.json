@@ -36,5 +36,14 @@
   "riftbound.ray_rush": "裂隙鳐破空",
   "riftbound.ray_molt": "裂隙鳐蜕变",
   "entity.riftbound.rift_ray": "裂隙鳐",
-  "item.riftbound.rift_ray_spawn_egg": "裂隙鳐刷怪蛋"
+  "item.riftbound.rift_ray_spawn_egg": "裂隙鳐刷怪蛋",
+  "entity.riftbound.deerclops": "独眼巨鹿",
+  "item.riftbound.deerclops_spawn_egg": "独眼巨鹿刷怪蛋",
+  "item.riftbound.hostile_flare": "敌对信号弹",
+  "item.riftbound.deerclops_eyeball": "独眼巨鹿眼球",
+  "item.riftbound.eyebrella": "眼球伞",
+  "riftbound.deer.warning": "远处传来低吼……快把它引离营地！",
+  "riftbound.deer.fail": "需要非和平主世界、露天地面和空旷的周边，且没有其他巨鹿入侵",
+  "riftbound.deer.kill": "熬过长冬",
+  "riftbound.deer.desc": "击败独眼巨鹿，制作眼球伞抵御严寒"
 }

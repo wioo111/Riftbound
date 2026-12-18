@@ -98,3 +98,5 @@ python tools/verify_bosses.py history
 [仓库开发规范](AGENTS.md) · [Boss 注册表](docs/BOSS_REGISTRY.md) · [测试入口](docs/TESTING.md) · [路线图](docs/ROADMAP.md)
 
 本页顶部提供 0.4.0 预览包，历史版本一节提供 0.3.1 安装包。各版本的机制与证据见 Boss 注册表。
+
+当前源代码另含 0.6.0-dev 独眼巨鹿。主世界雪地降雪夜间可自然遭遇，也可在非和平主世界露天使用敌对信号弹。材料为雪块、两张纸、火药和红石。皮革装备、营火和眼球伞可防护巨鹿冻结，建筑破坏遵守 `mobGriefing` 和可破坏方块标签。首次击杀后可用一枚紫水晶碎片复活尸体一次。开发版进度见 [独眼巨鹿档案](docs/bosses/deerclops/)。
