@@ -6,7 +6,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.*;
 import net.minecraft.world.level.Level;
 
-final class WormFood extends Item {
+final class WormFood extends HintedItem {
     WormFood() { super(new Properties().stacksTo(16).rarity(Rarity.UNCOMMON)); }
     @Override public InteractionResultHolder<ItemStack> use(Level world,Player player,InteractionHand hand) {
         var stack=player.getItemInHand(hand);

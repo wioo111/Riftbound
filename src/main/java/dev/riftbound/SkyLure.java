@@ -5,7 +5,7 @@ import net.minecraft.world.*;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.context.UseOnContext;
 
-public final class SkyLure extends Item {
+public final class SkyLure extends HintedItem {
     SkyLure() { super(new Properties().stacksTo(16).rarity(Rarity.UNCOMMON)); }
 
     @Override public InteractionResult useOn(UseOnContext ctx) {
