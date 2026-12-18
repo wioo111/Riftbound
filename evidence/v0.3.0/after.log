@@ -1,0 +1,25 @@
+NOTE after 1 orphanCount=0
+NOTE after 1 loaded=3ab99e47-f996-42a3-b5f3-c97ddf228e97 MOLT age=17 second=false 30
+RAY after 1 MOLT 17 false 0 8.08 68.51 7.35 0.00 0.00 0.00 0.00 0.00 0.00 18.00 88.00 10.11 false false
+NOTE after 1 hp=18.0 action=MOLT age=17 segment=0
+RAY after 2 MOLT 18 false 0 8.08 68.51 7.35 0.00 0.00 0.00 0.00 0.00 0.00 18.00 88.00 10.11 false false
+RAY after 3 MOLT 19 false 0 8.08 68.51 7.35 0.00 0.00 0.00 0.00 0.00 0.00 18.00 88.00 10.11 false false
+RAY after 4 MOLT 20 false 0 8.08 68.51 7.35 0.00 0.00 0.00 0.00 0.00 0.00 18.00 88.00 10.11 false false
+RAY after 5 MOLT 21 false 0 8.08 68.51 7.35 0.00 0.00 0.00 0.00 0.00 0.00 18.00 88.00 10.11 false false
+RAY after 6 MOLT 22 false 0 8.08 68.51 7.35 0.00 0.00 0.00 0.00 0.00 0.00 18.00 88.00 10.11 false false
+RAY after 7 MOLT 23 false 0 8.08 68.51 7.35 0.00 0.00 0.00 0.00 0.00 0.00 18.00 88.00 10.11 false false
+RAY after 8 MOLT 24 false 0 8.08 68.51 7.35 0.00 0.00 0.00 0.00 0.00 0.00 18.00 88.00 10.11 false false
+RAY after 9 MOLT 25 true 0 8.08 68.51 7.35 0.00 0.00 0.00 0.00 0.00 0.00 18.00 88.00 10.11 false false
+NOTE after 9 changed=true
+RAY after 10 MOLT 26 true 0 8.08 68.51 7.35 0.00 0.00 0.00 0.00 0.00 0.00 18.00 88.00 10.11 false false
+RAY after 11 MOLT 27 true 0 8.08 68.51 7.35 0.00 0.00 0.00 0.00 0.00 0.00 18.00 88.00 10.11 false false
+RAY after 12 MOLT 28 true 0 8.08 68.51 7.35 0.00 0.00 0.00 0.00 0.00 0.00 18.00 88.00 10.11 false false
+RAY after 13 MOLT 29 true 0 8.08 68.51 7.35 0.00 0.00 0.00 0.00 0.00 0.00 18.00 88.00 10.11 false false
+RAY after 14 MOLT 30 true 0 8.08 68.51 7.35 0.00 0.00 0.00 0.00 0.00 0.00 18.00 88.00 10.11 false false
+RAY after 15 MOLT 31 true 0 8.08 68.51 7.35 0.00 0.00 0.00 0.00 0.00 0.00 18.00 88.00 10.11 false false
+RAY after 16 MOLT 32 true 0 8.08 68.51 7.35 0.00 0.00 0.00 0.00 0.00 0.00 18.00 88.00 10.11 false false
+RAY after 17 MOLT 33 true 0 8.08 68.51 7.35 0.00 0.00 0.00 0.00 0.00 0.00 18.00 88.00 10.11 false false
+RAY after 18 MOLT 34 true 0 8.08 68.51 7.35 0.00 0.00 0.00 0.00 0.00 0.00 18.00 88.00 10.11 false false
+RAY after 19 MOLT 35 true 0 8.08 68.51 7.35 0.00 0.00 0.00 0.00 0.00 0.00 18.00 88.00 10.11 false false
+RAY after 20 MOLT 36 true 0 8.08 68.51 7.35 0.00 0.00 0.00 0.00 0.00 0.00 18.00 88.00 10.11 false false
+BUILD SUCCESSFUL in 1m 2s

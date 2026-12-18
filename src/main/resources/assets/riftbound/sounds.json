@@ -1,0 +1,26 @@
+{
+  "ray_lock": {
+    "subtitle": "riftbound.ray_lock",
+    "sounds": [
+      "riftbound:ray_lock"
+    ]
+  },
+  "ray_call": {
+    "subtitle": "riftbound.ray_call",
+    "sounds": [
+      "riftbound:ray_call"
+    ]
+  },
+  "ray_rush": {
+    "subtitle": "riftbound.ray_rush",
+    "sounds": [
+      "riftbound:ray_rush"
+    ]
+  },
+  "ray_molt": {
+    "subtitle": "riftbound.ray_molt",
+    "sounds": [
+      "riftbound:ray_molt"
+    ]
+  }
+}

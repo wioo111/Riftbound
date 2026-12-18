@@ -52,19 +52,61 @@ public final class Warnings {
         }
     }
 
+    @SubscribeEvent
+    public static void lockPoint(RenderLevelStageEvent event) {
+        if (event.getStage()!=RenderLevelStageEvent.Stage.AFTER_PARTICLES) return;
+        var mc=Minecraft.getInstance();
+        if (mc.level==null || mc.player==null) return;
+        for (var r:mc.level.getEntitiesOfClass(RiftRay.class,mc.player.getBoundingBox().inflate(45))) {
+            if (!r.isAlive() || r.action()!=RayAction.WINDUP) continue;
+            Vec3 at=r.lock().subtract(event.getCamera().getPosition());
+            var matrix=new Matrix4f(event.getPoseStack().last().pose()).translate((float)at.x,(float)at.y-.26f,(float)at.z);
+            Warnings w=new Warnings(matrix);
+            w.begin();
+            w.color=r.age()>=(r.second()?8:14)?0xff8228:0x56eeff;
+            w.sector(1.45,1.72,360);
+            w.sector(.04,.24,360);
+            w.end();
+        }
+    }
+
+    @SubscribeEvent
+    public static void bearing(net.minecraftforge.client.event.RenderGuiEvent.Post event) {
+        var mc=Minecraft.getInstance();
+        if (mc.level==null || mc.player==null || mc.options.hideGui) return;
+        for (var ray:mc.level.getEntitiesOfClass(RiftRay.class,mc.player.getBoundingBox().inflate(42))) {
+            if (!ray.isAlive() || ray.action()!=RayAction.WINDUP) continue;
+            var offset=ray.position().subtract(mc.player.position());
+            double yaw=Math.toDegrees(Math.atan2(-offset.x,offset.z));
+            double diff=net.minecraft.util.Mth.wrapDegrees(yaw-mc.player.getYRot());
+            String side=Math.abs(diff)>130?"back":diff>42?"right":diff< -42?"left":"above";
+            boolean locked=ray.age()>=(ray.second()?8:14);
+            String text=net.minecraft.network.chat.Component.translatable("riftbound.bearing."+side).getString()
+                +"  "+(locked?"◆":"◇")+" "+ray.segment();
+            var gui=event.getGuiGraphics();
+            int x=gui.guiWidth()/2,y=gui.guiHeight()/2-34;
+            gui.drawCenteredString(mc.font,text,x,y,locked?0xffffae48:0xff65f6ff);
+            return;
+        }
+    }
+
     private final Matrix4f matrix;
     private final BufferBuilder buf = Tesselator.getInstance().getBuilder();
     private int color;
 
     private Warnings(Matrix4f matrix) { this.matrix = matrix; }
 
-    private void draw(Action action, float age) {
+    private void begin() {
         RenderSystem.enableBlend();
         RenderSystem.defaultBlendFunc();
         RenderSystem.disableCull();
         RenderSystem.depthMask(false);
         RenderSystem.setShader(GameRenderer::getPositionColorShader);
         buf.begin(VertexFormat.Mode.TRIANGLES,DefaultVertexFormat.POSITION_COLOR);
+    }
+
+    private void draw(Action action, float age) {
+        begin();
         for (Strike hit : action.events) {
             double until = hit.tick()-age;
             color = until<=5 ? 0xffb34c : 0x45eaff;
@@ -86,6 +128,10 @@ public final class Warnings {
             }
             break;
         }
+        end();
+    }
+
+    private void end() {
         BufferUploader.drawWithShader(buf.end());
         RenderSystem.depthMask(true);
         RenderSystem.enableCull();

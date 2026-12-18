@@ -1,14 +1,32 @@
-# Riftbound · 0.2.0
+# Riftbound · 0.3.0
 
-霜岩守卫是一只拥有 240 点生命、8 点护甲的冰晶岩甲 Boss。本版为单人生存加入可合成的召唤物、两阶段战斗和专属战利品。玩家可以用冰川之心打造凛冬裂刃。
+裂隙鳐加入单人生存。抬头看翼姿，听到锁定短音后横移，等它掠过地面再回身出剑。霜岩守卫的技能、物品和旧存档仍可用。
 
-![霜岩守卫](evidence/v0.2.0/screenshots/idle.png)
+![裂隙鳐召援](evidence/v0.3.0/screenshots/flat_0288.png)
+
+[第一人称生存战](evidence/v0.3.0/duel.mp4) · [测试报告](TEST_REPORT.md) · [验收证据](evidence/v0.3.0)
 
 ## 安装
 
-Minecraft Java 1.20.1、[Forge 47.3.0](https://files.minecraftforge.net/net/minecraftforge/forge/index_1.20.1.html)、Java 17。在游戏实例的 mods 目录放入 [Riftbound 0.2.0](artifacts/riftbound-0.2.0.jar) 和 [GeckoLib Forge 4.8.6](https://modrinth.com/mod/geckolib/version/l8N3pwg6)。升级时移出旧版 Riftbound JAR，保留世界备份。单人游戏直接进入存档。
+Minecraft Java 1.20.1、[Forge 47.3.0](https://files.minecraftforge.net/net/minecraftforge/forge/index_1.20.1.html)、Java 17。在游戏实例的 mods 目录放入 [Riftbound 0.3.0](artifacts/riftbound-0.3.0.jar) 和 [GeckoLib Forge 4.8.6](https://modrinth.com/mod/geckolib/version/l8N3pwg6)。升级时移出旧版 Riftbound JAR，保留世界备份。单人游戏直接进入存档。
 
-## 生存路线
+## 裂隙鳐
+
+工作台四角放羽毛，上下两格放铜锭，中央放紫水晶碎片，得到「引空哨」。非和平难度下，在露天开阔的平地使用。上方需留出约 7 × 9 × 7 格空间，附近约 40 格内不能已有裂隙鳐。成功才消耗。创造模式可搜索「裂隙鳐刷怪蛋」，开启命令可输入 `/summon riftbound:rift_ray ~ ~5 ~10`。
+
+| 观察信号 | 时机 | 应对 |
+| --- | --- | --- |
+| 蓝色血条、青色腹纹 | 180 生命、4 护甲，开场至少 40 tick 巡航 | 用弓瞄准躯干。薄翼和尾带在 2.8 × 1.5 格碰撞箱外 |
+| 翼尖脉冲 | 36 tick 内第 18、30 tick 召援，冷却 240 tick | 幼鳐 6 生命，突进基础伤害 2，最多同时 3 只，15 秒内消失 |
+| 收翼、方位提示从 ◇ 变为 ◆、锁定短音 | 首阶段蓄力 24 tick，最后 10 tick 停止追踪，俯冲基础伤害 7 | 保持横移或正面举盾。地面圆环标出锁定点，冲过后有 32 tick 低空反击时间 |
+| 半血折翼，金色翼脉展开 | 蜕变 50 tick，第 25 tick 换色，撤回幼鳐 | 拉弓输出，留空间躲下一轮 |
+| 黄血条、后掠翼、段号变化 | 二连冲，36 生命及以下最多三连冲。每段蓄力 16 tick，最后 8 tick 锁定，伤害 5 | 每次都要重新躲避。等最后一段结束再用剑，反击窗口 40 tick |
+
+玩家击杀掉落「流光鳐翅」，首次获得「折翼长空」进度。当前版本保留材料，尚无后续装备配方。
+
+## 霜岩守卫生存路线
+
+![霜岩守卫](evidence/v0.2.0/screenshots/idle.png)
 
 1. 收集两块雪块、两枚铁锭和一枚紫水晶碎片。拾取紫水晶碎片后，配方书解锁霜岩印记。
 2. 在工作台中央放紫水晶碎片，上下放雪块，左右放铁锭。手持印记对准空旷地面的顶面使用。选择非和平难度，建议留出至少 5 格净空和 13 格退路。附近 32 格已有守卫或落点被占用时，召唤会失败并保留印记。
@@ -50,10 +68,13 @@ python tools/dependencies.py
 python -m pip install -r tools/requirements.txt
 python tools/generate.py
 .\gradlew.bat build
-python tools/check.py build/libs/riftbound-0.2.0.jar
-python tools/check_encounter.py
+python tools/check.py build/libs/riftbound-0.3.0.jar
+python tools/check_encounter.py evidence/v0.3.0/suite.log evidence/v0.3.0/reload.log
+python tools/check_ray.py
 ```
 
+- `combat/RayEncounter` 管理阶段、动作、锁定和存档。`RayFlight` 选择航点、截断受阻位移并按实际轨迹扫掠。`RayAnimations`、`client/RayRenderer` 和 `tools/bosses/rift_ray.py` 独立负责动作播放、模型绑定和资源生成。替换外观时保留骨骼及动画名。
+- 四种音效由 `python tools/ray_audio.py` 合成，需要 PATH 中的 FFmpeg 支持 libvorbis。脚本直接生成波形，无外部采样。已有 OGG 随源码提交，日常构建无需 FFmpeg。
 - `combat/Action` 定义稳定标识、动画、阶段、可选距离、独立冷却、收招等待和多个 Strike 事件。`Decision` 过滤地形与视线并按最近两招、距离、阶段和连招加权。`Encounter` 执行技能、保护时间、冷却和存档迁移。
 - `FroststoneGuardian` 同步动作名、经过 tick、锁定朝向与阶段状态。`GuardianAnimations` 对齐 GeckoLib 播放进度。`client/Warnings` 用相同的事件尺寸绘制预警和晶体，客户端不结算伤害。
 - `tools/generate.py` 为每个 tools/bosses 下的 Python 模块启动隔离进程。每个 Boss 独享 rig.py 的骨架、UV 图集和动画集合。增加 Boss 时新增模块、独立文件名和语言条目。生成器会覆盖同名文件，手工修改前请另存。
