@@ -1,7 +1,5 @@
 """Command-driven physical rail probe on an explicitly isolated Forge world."""
 import time
-from pathlib import Path
-import json
 CART="riftbound_ancient_railqa"
 
 def exercise(receipt,send,wait):
@@ -21,7 +19,8 @@ def exercise(receipt,send,wait):
         outcome["events"].append(msg.strip())
         return token+"_OK" in msg
     def button(q,pressed):
-        send(f"setblock {xyz(q)} minecraft:stone_button[face=floor,facing=north,powered={str(pressed).lower()}] replace")
+        face=r["button_states"][0 if q==a else 1]["Properties"]["facing"]
+        send(f"setblock {xyz(q)} minecraft:stone_button[face=floor,facing={face},powered={str(pressed).lower()}] replace")
     def arrived(q,label):
         token="RAIL_POS_"+label
         send(f"execute positioned {at(q)} if entity @e[type=minecraft:minecart,tag={CART},distance=..1.0] run say {token}_OK")
@@ -35,23 +34,26 @@ def exercise(receipt,send,wait):
         send(f"kill @e[type=minecraft:minecart,tag={CART}]")
         send(f"summon minecraft:minecart {at(left)} {{Tags:[\"{CART}\"]}}")
         wait(lambda line:"Summoned new Minecart" in line or "Unable to summon" in line,20)
-    def launch(q):
-        button(q,True);time.sleep(1.2);button(q,False);time.sleep(4)
+    def launch(q,rail,label):
+        button(q,True)
+        active=eq(rail,f"minecraft:powered_rail[shape={heading},powered=true]",label)
+        time.sleep(1.2);button(q,False);time.sleep(4)
+        return active
     try:
         outcome["gap_kept_before_repair"]=eq(gap,"minecraft:air","MISSING_TRACK")
         new_cart()
-        launch(a)
+        outcome["broken_start_powered"]=launch(a,left,"BROKEN_START")
         outcome["broken_did_not_reach_terminal"]=not arrived(right,"BROKEN")
         send(f"setblock {xyz(gap)} minecraft:powered_rail[shape={heading},powered=false] replace")
         send(f"setblock {xyz(torch)} minecraft:redstone_torch replace")
         outcome["repair_powered"]=eq(gap,f"minecraft:powered_rail[shape={heading},powered=true]","REPAIRED_POWER")
         new_cart()
-        launch(a)
+        outcome["outbound_start_powered"]=launch(a,left,"OUTBOUND_START")
         outcome["outbound"]=arrived(right,"OUTBOUND")
         if outcome["outbound"]:
-            launch(b)
+            outcome["return_start_powered"]=launch(b,right,"RETURN_START")
             outcome["return"]=arrived(left,"RETURN")
-        outcome["pass"]=all(outcome[k] for k in ("gap_kept_before_repair","repair_powered","broken_did_not_reach_terminal","outbound","return"))
+        outcome["pass"]=all(outcome.get(k,False) for k in ("gap_kept_before_repair","repair_powered","broken_start_powered","broken_did_not_reach_terminal","outbound_start_powered","outbound","return_start_powered","return"))
     finally:
         button(a,False);button(b,False)
         send(f"kill @e[type=minecraft:minecart,tag={CART}]")

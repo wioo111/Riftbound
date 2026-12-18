@@ -20,9 +20,10 @@ def inspect(regions, transform, rotation):
         rail_states.append({"local_x":x,"xyz":transform((x,2,7)),"state":state})
         check((x,1,7),"yellow_terracotta" if x==11 else "cut_copper")
         check((x,3,7),"air")
+    button_states={}
     for x in (1,23):
         check((x,2,7),"deepslate_bricks")
-        check((x,3,7),"stone_button",{"face":"floor","powered":"false"})
+        button_states[x]=check((x,3,7),"stone_button",{"face":"floor","powered":"false"})
     for x in (6,17):check((x,2,6),"redstone_torch",{"lit":"true"})
     for q,name in { (11,2,6):"air",(11,1,6):"yellow_terracotta",(3,2,5):"barrel",(20,2,5):"barrel",
                     (20,2,3):"crafting_table",(22,2,5):"hopper",(22,1,5):"barrel",
@@ -59,5 +60,5 @@ def inspect(regions, transform, rotation):
             "rail_blocks":rail_states,"foot_return_path":foot,"rail_chunks":chunks,
             "terminals":[transform((x,2,7)) for x in (2,22)],
             "repair":[transform(q) for q in ((11,2,7),(11,2,6))],
-            "buttons":[transform((x,3,7)) for x in (1,23)],
+            "buttons":[transform((x,3,7)) for x in (1,23)],"button_states":[button_states[x] for x in (1,23)],
             "scope":"natural FULL geometry; static rail state only, not cart motion, actual power, or player discovery"}
