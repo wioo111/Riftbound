@@ -5,6 +5,7 @@ import gzip
 import json
 import struct
 from zipfile import ZipFile
+from generate_ancient import SUBFLOOR
 import sys
 
 BASE = Path("src/main/resources/data/riftbound")
@@ -92,7 +93,7 @@ def main():
             assert elem["projection"]=="rigid" and elem["processors"]=="minecraft:empty"
             label=elem["location"].split("/")[-1]
             size,blocks=template(label)
-            assert all(n<=25 for n in size)
+            assert size == [25,35,15] if name=="start" else all(n<=25 for n in size)
             if name!="start":
                 assert sum(b[0]=="jigsaw" and b[2].get("name")=="riftbound:ancient/entry" for b in blocks.values())==1
                 assert any(b[0]=="barrel" for b in blocks.values())
@@ -106,7 +107,8 @@ def main():
         for pool in loot["pools"]:
             assert all(row["name"].startswith("minecraft:") for row in pool["entries"])
     assert js("advancements/ancient_waystation")["criteria"]["arrival"]["conditions"]["player"]["location"]["structure"]=="riftbound:ancient_waystation"
-    root=generated["waystation"]
+    actual=generated["waystation"]
+    root={(x,y-SUBFLOOR,z):v for (x,y,z),v in actual.items() if y>=SUBFLOOR}
     def mouth_reaches_ground(height, snow):
         # Conservative local collision proxy: uncaptured snow behaves as a solid
         # cube. Test two-block clearance and single-block rise/drop only.
@@ -174,6 +176,30 @@ def main():
     assert walk((22,1,6),{(19,1,z) for z in range(1,9)})
     assert walk((22,1,6),{(19,1,z) for z in range(6,14)})
     assert not walk((22,1,6),{(19,1,z) for z in range(1,14)})
+    def name(x,y,z):return actual.get((x,y,z),("unwritten",))[0]
+    def prop(x,y,z,key):return actual[x,y,z][1].get(key)
+    assert sum(v[0]=="powered_rail" for v in actual.values())==4
+    assert name(11,2,7)=="air" and name(11,2,6)=="air"
+    assert name(11,1,7)==name(11,1,6)=="gold_block"
+    assert all(name(x,1,7) in {"cut_copper","gold_block"} for x in range(2,23))
+    assert all(prop(x,2,7,"shape")=="east_west" and name(x,3,7)=="air" for x in range(2,23) if x!=11)
+    for endpoint in (1,23):
+        assert name(endpoint,2,7)=="deepslate_bricks" and name(endpoint,3,7)=="stone_button"
+        assert prop(endpoint,3,7,"face")=="floor" and prop(endpoint,3,7,"powered")=="false"
+    assert all(name(x,2,6)=="redstone_torch" and prop(x,2,7,"powered")=="true" for x in (6,17))
+    assert prop(2,2,7,"powered")==prop(22,2,7,"powered")=="false"
+    for first,d in ((2,1),(22,-1)):
+        for j in range(10):
+            u,y=first+d*j,11-j
+            for v in (12,13):
+                assert name(u,y-1,v)=="cobbled_deepslate"
+                assert all(name(u,y+h,v)=="air" for h in (0,1,2))
+    assert all(name(x,2,z)==name(x,3,z)=="air" for x in range(2,23) for z in (9,10))
+    assert name(15,2,3)=="sculk_sensor" and name(16,2,3)=="redstone_lamp"
+    assert name(22,2,5)=="hopper" and name(22,1,5)=="barrel"
+    supply=js("loot_tables/chests/ancient/rail_repair")
+    assert [p["entries"][0]["name"] for p in supply["pools"]]==["minecraft:powered_rail","minecraft:redstone_torch","minecraft:minecart"]
+    print("PASS Ancient railway: issued repair parts, two terminal buttons, ordinary rails, two stairs and room, independent sculk/lamp, loading hopper")
     print(f"PASS Ancient: {count} checked resources, 7 templates, both door-free routes, 3 well-terrain cases, finite arrow trap, placement guard.")
     if jar:jar.close()
 

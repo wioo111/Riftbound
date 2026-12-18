@@ -112,12 +112,15 @@ def record_structure(instance,seed,origin):
     children=start["Children"]
     names=[str(child.get("pool_element",{}).get("location","")) for child in children]
     assert len(names) in (1,2,3) and names[0]=="riftbound:ancient/waystation",names
+    def advance_upper(piece):
+        box=piece["BB"]
+        return 10 if int(box[4])-int(box[1])+1 == 35 else 0
     def transform(piece,pt):
         sx,sy,sz=(int(piece[f"Pos{u}"]) for u in "XYZ")
         i,j,k=pt
         turn=str(piece["rotation"]).upper()
         i,k={"NONE":(i,k),"CLOCKWISE_90":(-k,i),"CLOCKWISE_180":(-i,-k),"COUNTERCLOCKWISE_90":(k,-i)}[turn]
-        return sx+i,sy+j,sz+k
+        return sx+i,sy+j+(advance_upper(piece) if piece is children[0] else 0),sz+k
     def facing(piece,direction):
         order=("north","east","south","west")
         turn=str(piece["rotation"]).upper()

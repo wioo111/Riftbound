@@ -38,7 +38,8 @@ public final class AncientWaystationStructure extends Structure {
         DeferredRegister.create(Registries.STRUCTURE_TYPE, Riftbound.ID);
     private static final RegistryObject<StructureType<AncientWaystationStructure>> TYPE =
         TYPES.register("ancient_waystation", () -> () -> CODEC);
-    private static final int START_Y_OFFSET = -19;
+    private static final int SUBFLOOR = 10;
+    private static final int START_Y_OFFSET = -19 - SUBFLOOR;
     private static final int MAX_FROM_CENTER = 40;
 
     private final Holder<StructureTemplatePool> startPool;
@@ -61,7 +62,7 @@ public final class AncientWaystationStructure extends Structure {
         if (original.isEmpty()) return Optional.empty();
 
         var stub = original.get();
-        BlockPos center = stub.position();
+        BlockPos center = stub.position().above(SUBFLOOR);
         var biome = context.chunkGenerator().getBiomeSource().getNoiseBiome(
             QuartPos.fromBlock(center.getX()), QuartPos.fromBlock(center.getY()),
             QuartPos.fromBlock(center.getZ()), context.randomState().sampler());
@@ -69,12 +70,42 @@ public final class AncientWaystationStructure extends Structure {
         var builder = stub.getPiecesBuilder();
         var pieces = builder.build().pieces();
         if (pieces.isEmpty() || !(pieces.get(0) instanceof PoolElementStructurePiece root)
-                || !(approach(context, root, 15, 16, 17) || approach(context, root, -1, -2, 22))) {
+                || !(approach(context, root, 15, 16, 17 + SUBFLOOR) || approach(context, root, -1, -2, 22 + SUBFLOOR))
+                || !suitableSubgrade(context, root)) {
             return Optional.empty();
         }
 
         // The original stub could rebuild the piece list and advance RNG again.
-        return Optional.of(new GenerationStub(stub.position(), Either.right(builder)));
+        return Optional.of(new GenerationStub(center, Either.right(builder)));
+    }
+
+    private static boolean suitableSubgrade(GenerationContext c, PoolElementStructurePiece root) {
+        // Sixteen pre-carver checks inside the bounded, sealed rail cellar.
+        // Bad cuts reject the candidate before placement; never cut through
+        // lava or turn a sampled cavern into a hanging tunnel. No force-loads.
+        for (int x : new int[]{2, 8, 14, 20}) {
+            for (int z : new int[]{2, 6, 10, 13}) {
+                BlockPos floor = world(root, x, 0, z);
+                if (!drySupportedRailColumn(naturalColumn(c, floor), floor.getY())) return false;
+            }
+        }
+        return true;
+    }
+
+    static boolean drySupportedRailColumn(NoiseColumn column, int y) {
+        int gap = 0;
+        for (int i = -1; i < SUBFLOOR; i++) {
+            var state = column.getBlock(y+i);
+            if (!state.getFluidState().isEmpty() || state.is(Blocks.BEDROCK)
+                    || state.is(Blocks.REINFORCED_DEEPSLATE)) return false;
+            if (i < 1 && state.isAir()) return false; // Both natural footing layers support the shell.
+            if (state.isAir()) {
+                if (++gap >= 4) return false;
+            } else {
+                gap = 0;
+            }
+        }
+        return true;
     }
 
     private static boolean approach(GenerationContext c, PoolElementStructurePiece root, int nearZ, int farZ, int apronY) {
