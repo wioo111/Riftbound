@@ -182,7 +182,7 @@ def recipe(name,pattern,key,unlock):
     conditions=dict(items=[dict(items=[unlock])]))},rewards=dict(recipes=[f'riftbound:{name}'])))
 recipe('abyssal_conch',['SPS','PEP','SAS'],dict(S='minecraft:prismarine_shard',P='minecraft:prismarine_crystals',
  E='minecraft:ender_pearl',A='minecraft:amethyst_shard'),'minecraft:prismarine_shard')
-recipe('abyssal_focus',[' SA',' SPS','C  '],dict(S='riftbound:eidolon_scale',A='minecraft:amethyst_shard',
+recipe('abyssal_focus',[' SA','SPS','C  '],dict(S='riftbound:eidolon_scale',A='minecraft:amethyst_shard',
  P='minecraft:prismarine_crystals',C='minecraft:copper_ingot'),'riftbound:eidolon_scale')
 write(DATA,'loot_tables/entities/eidolon_wyrm.json',dict(type='minecraft:entity',pools=[
  dict(rolls=1,conditions=[dict(condition='minecraft:killed_by_player')],entries=[dict(type='minecraft:item',
