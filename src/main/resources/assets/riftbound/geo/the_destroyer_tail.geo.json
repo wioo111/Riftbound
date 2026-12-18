@@ -1,0 +1,268 @@
+{
+  "format_version": "1.12.0",
+  "minecraft:geometry": [
+    {
+      "description": {
+        "identifier": "geometry.the_destroyer_tail",
+        "texture_width": 512,
+        "texture_height": 512,
+        "visible_bounds_width": 4,
+        "visible_bounds_height": 4,
+        "visible_bounds_offset": [
+          0,
+          1,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "aim",
+          "pivot": [
+            0,
+            10,
+            0
+          ],
+          "cubes": []
+        },
+        {
+          "name": "carapace",
+          "pivot": [
+            0,
+            10,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -7.0,
+                4.5,
+                -12.0
+              ],
+              "size": [
+                14,
+                13,
+                12
+              ],
+              "uv": [
+                144,
+                78
+              ]
+            },
+            {
+              "origin": [
+                -5.5,
+                5.0,
+                -4.5
+              ],
+              "size": [
+                11,
+                10,
+                11
+              ],
+              "uv": [
+                198,
+                78
+              ]
+            },
+            {
+              "origin": [
+                -3.5,
+                5.5,
+                4.0
+              ],
+              "size": [
+                7,
+                7,
+                8
+              ],
+              "uv": [
+                244,
+                78
+              ]
+            },
+            {
+              "origin": [
+                -2.0,
+                5.5,
+                9.5
+              ],
+              "size": [
+                4,
+                5,
+                9
+              ],
+              "uv": [
+                276,
+                78
+              ],
+              "pivot": [
+                0,
+                8,
+                14
+              ],
+              "rotation": [
+                9,
+                0,
+                0
+              ]
+            }
+          ],
+          "parent": "aim"
+        },
+        {
+          "name": "mandible",
+          "pivot": [
+            0,
+            8,
+            -8
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -5.5,
+                5.0,
+                -7.5
+              ],
+              "size": [
+                3,
+                4,
+                9
+              ],
+              "uv": [
+                354,
+                78
+              ],
+              "pivot": [
+                -4,
+                7,
+                -3
+              ],
+              "rotation": [
+                0,
+                -8,
+                0
+              ]
+            },
+            {
+              "origin": [
+                2.5,
+                5.0,
+                -7.5
+              ],
+              "size": [
+                3,
+                4,
+                9
+              ],
+              "uv": [
+                414,
+                78
+              ],
+              "pivot": [
+                4,
+                7,
+                -3
+              ],
+              "rotation": [
+                0,
+                8,
+                0
+              ]
+            }
+          ],
+          "parent": "carapace"
+        },
+        {
+          "name": "spine",
+          "pivot": [
+            0,
+            17,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -6.0,
+                13.0,
+                -1.0
+              ],
+              "size": [
+                4,
+                4,
+                12
+              ],
+              "uv": [
+                320,
+                78
+              ],
+              "pivot": [
+                -4,
+                15,
+                5
+              ],
+              "rotation": [
+                0,
+                -14,
+                -12
+              ]
+            },
+            {
+              "origin": [
+                2.0,
+                13.0,
+                -1.0
+              ],
+              "size": [
+                4,
+                4,
+                12
+              ],
+              "uv": [
+                380,
+                78
+              ],
+              "pivot": [
+                4,
+                15,
+                5
+              ],
+              "rotation": [
+                0,
+                14,
+                12
+              ]
+            }
+          ],
+          "parent": "carapace"
+        },
+        {
+          "name": "lamp",
+          "pivot": [
+            0,
+            10,
+            -2
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -1.5,
+                10.5,
+                8.0
+              ],
+              "size": [
+                3,
+                3,
+                4
+              ],
+              "uv": [
+                304,
+                78
+              ]
+            }
+          ],
+          "parent": "carapace"
+        }
+      ]
+    }
+  ]
+}

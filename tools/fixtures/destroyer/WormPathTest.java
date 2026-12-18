@@ -94,6 +94,17 @@ public final class WormPathTest {
         at(arc.get(0).position(),3,0,4); at(arc.get(1).position(),1,0,4);
         at(arc.get(2).position(),0,0,3); at(arc.get(4).position(),0,0,-1);
         close(-90,arc.get(0).yaw()); close(0,arc.get(2).yaw());
+        var reloaded=new WormPath(10);
+        reloaded.restore(a.snapshot());
+        for(int i=0;i<6;i++) {
+            var expected=a.sample(2,6).get(i); var actual=reloaded.sample(2,6).get(i);
+            at(actual.position(),expected.position().x(),expected.position().y(),expected.position().z());
+            at(actual.forward(),expected.forward().x(),expected.forward().y(),expected.forward().z());
+        }
+        var bounded=new WormPath(220);
+        bounded.reset(new Point(0,0,0),new Point(1,0,0));
+        for(int i=1;i<700;i++) bounded.record(new Point(i*.15,0,0));
+        close(WormPath.MAX_POINTS,bounded.snapshot().size());
         var b=new WormPath(30);
         b.restore(List.of(new Point(20,8,0),new Point(20,8,0),new Point(20,2,0),new Point(20,0,0)));
         var vertical=b.sample(3,4);

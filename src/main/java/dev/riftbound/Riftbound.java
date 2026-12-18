@@ -87,6 +87,7 @@ public final class Riftbound {
         dev.riftbound.progression.ProgressionContent.register(bus);
         dev.riftbound.kingslime.KingSlimeContent.register(bus);
         dev.riftbound.brain.BrainContent.register(bus);
+        DestroyerContent.register(bus);
         SOUNDS.register(bus);
         TYPES.register(bus);
         ITEMS.register(bus);
