@@ -113,6 +113,7 @@ def outpost():
     for y in range(1,20):
         a.put(11,y,5,STONE)
         a.put(11,y,6,"ladder",{"facing":"south","waterlogged":"false"})
+    a.box((11,20,6),(13,22,8),AIR) # Keep the centered well mouth clear on a shallow slope.
     a.put(10,19,5,LIGHT)
     a.put(14,19,9,LIGHT)
     a.put(11,19,10,BRICK)
@@ -255,7 +256,7 @@ def main():
         "placement":{"type":"minecraft:random_spread","spacing":38,"separation":14,"salt":23841021,
           "exclusion_zone":{"other_set":"minecraft:ancient_cities","chunk_count":8}}})
     loot("supplies",[(1,[("redstone",3,1)]),(1,[("yellow_wool",3,1)]),(1,[("torch",4,1)])])
-    loot("archive",[(1,[("compass",1,1)]),(3,[("book",2,4),("paper",4,4),("iron_ingot",3,3),("lapis_lazuli",4,2),("redstone",4,3)])])
+    loot("archive",[(1,[("compass",1,1)]),(1,[("map",1,1)]),(3,[("book",2,4),("paper",4,4),("iron_ingot",3,3),("lapis_lazuli",4,2),("redstone",4,3)])])
     loot("works",[(3,[("iron_ingot",3,4),("redstone",5,4),("copper_ingot",5,3),("piston",1,1),("repeater",1,2)])])
     loot("tomb",[(2,[("amethyst_shard",4,3),("gold_ingot",2,2),("book",2,3),("name_tag",1,1)])])
     j("advancements/ancient_waystation.json",{"criteria":{"arrival":{"trigger":"minecraft:location",

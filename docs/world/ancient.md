@@ -19,3 +19,15 @@
 2. 在独立新档以 20 HP/20 MP、不看文档、不使用 locate、空手或普通早期装备做生存流程。在出现陡坡峭壁、雪、水或裂隙时验证梯子进出；灵敏开火、潜行、羊毛、投掷与拆线，连续操作；当前没有这组实机结果。
 3. 重载前后重复核对门、发射器和桶；破坏红石后正门按预期失效，改走旁路。两种入口旋转方位和四个方向跨区块，及旧档副本在新旧区块接缝冒险。
 4. 按同种子无此数据、测试版对照生存装备、掉落占格、地貌穿插、存档尺寸、区块生成时间、帧时间，保存正式 JAR SHA 和日志。新旧地貌碰撞和压力尚未量化。
+
+### 自然生成测试命令
+
+使用本项目独占的 Forge 服务器时段，现成 Forge 47.3.0 依赖只读。Windows 指定本机路径；按项目安装 Python nbtlib 后，从仓库根目录执行：
+
+```powershell
+python tools/fixtures/ancient/verify_natural.py --jar <正式版JAR> --gecko <GeckoLib 4.8.6 JAR> --java <JDK17 java.exe> --forge-libraries <现成Forge 47.3.0依赖目录> --accepted-eula <现有专用服务器已接受文件> --out .local/ancient-natural --seed 12001 --seed 948123 --seed -50119
+```
+
+脚本只创建专用 A 盘目录，私用回环端口。从原版 locate 找到位置后，仅在测试世界请求 5×5 区块生成并存档，再从 Anvil 区块读实际 structure start、组件和旋转后路径方块；同时按 1.20.1 放置算法检查其周边古城候选排斥。Forge 启动和有界取样耗时独立记录，含固定的等盘时间，不能当帧率或区块生成净耗时。无真人、不读取旧档、不注入探针。真正不用 locate 的生存路线另测。
+
+振动和羊毛用于普通原版幽匿，参考 [Mojang Java 1.20 快照原说明](https://feedback.minecraft.net/hc/en-us/articles/14213887055885-Minecraft-Java-Edition-Snapshot-23w12a)。红石和旋转的真实交互以 Forge 47.3.0 实机为准。
