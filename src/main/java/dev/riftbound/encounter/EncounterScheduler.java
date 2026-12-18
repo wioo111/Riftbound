@@ -15,6 +15,8 @@ public final class EncounterScheduler {
         void warn(ServerLevel level, Player player, BlockPos site);
         Mob spawn(ServerLevel level, Player player, BlockPos site);
         void refund(Player player);
+        default boolean needsOfflineRefund() { return true; }
+        default void started(ServerLevel level, Player player, BlockPos site) {}
     }
 
     private static final int POLL = 20, NATURAL_POLL = 200;
@@ -32,13 +34,20 @@ public final class EncounterScheduler {
 
     public boolean request(ServerLevel level, Player player, boolean manual) {
         var data = EncounterSavedData.get(level, key);
-        return request(level, player, manual, data);
+        return request(level, player, manual, data, null);
     }
 
-    private boolean request(ServerLevel level, Player player, boolean manual, EncounterSavedData data) {
+    /** A deliberate interaction at an already identified and validated world feature. */
+    public boolean requestAt(ServerLevel level, Player player, BlockPos site) {
+        if (site == null) return false;
+        var data = EncounterSavedData.get(level, key);
+        return level.getGameTime() >= data.next && request(level, player, true, data, site.immutable());
+    }
+
+    private boolean request(ServerLevel level, Player player, boolean manual, EncounterSavedData data, BlockPos site) {
         if (data.owner != null || data.active != null || manual && data.refund != null
                 || !rules.canStart(level, player, manual)) return false;
-        BlockPos site = rules.findSite(level, player);
+        if (site == null) site = rules.findSite(level, player);
         if (site == null) return false;
         data.owner = player.getUUID();
         data.site = site;
@@ -74,12 +83,13 @@ public final class EncounterScheduler {
         if (data.owner != null) {
             if (now < data.due) return;
             var player = level.getPlayerByUUID(data.owner);
-            if (player == null && data.manual && now < data.due + 600) return;
+            if (player == null && data.manual && rules.needsOfflineRefund() && now < data.due + 600) return;
             if (player != null && player.isAlive() && rules.canStart(level, player, data.manual)) {
                 Mob mob = rules.spawn(level, player, data.site);
                 if (mob != null && level.addFreshEntity(mob)) {
                     data.active = mob.getUUID();
                     data.expires = now + 12000;
+                    rules.started(level, player, data.site);
                     data.owner = null;
                     data.site = null;
                     data.setDirty();
@@ -88,14 +98,14 @@ public final class EncounterScheduler {
             }
             if (data.manual) {
                 if (player != null && player.isAlive()) rules.refund(player);
-                else data.refund = data.owner;
+                else if (rules.needsOfflineRefund()) data.refund = data.owner;
             }
             finish(level, data);
             return;
         }
         if (now < data.next) return;
         Player candidate = naturalCandidate(level, phased, NATURAL_POLL);
-        if (candidate != null) request(level, candidate, false, data);
+        if (candidate != null) request(level, candidate, false, data, null);
     }
 
     /** Returns at most one rotating candidate on the supplied schedule. */
