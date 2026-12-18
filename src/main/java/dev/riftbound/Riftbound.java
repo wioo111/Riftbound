@@ -22,6 +22,10 @@ public final class Riftbound {
     public static final RegistryObject<Item> EGG = ITEMS.register(GUARDIAN + "_spawn_egg",
         () -> new ForgeSpawnEggItem(TYPE, 0x243549, 0x66efff, new Item.Properties()));
 
+    public static final RegistryObject<Item> SIGIL = ITEMS.register("frost_sigil", FrostSigil::new);
+    public static final RegistryObject<Item> CORE = ITEMS.register("glacier_heart", () -> new Item(new Item.Properties().rarity(Rarity.RARE)));
+    public static final RegistryObject<Item> BLADE = ITEMS.register("rimeblade", Rimeblade::new);
+
     public Riftbound() {
         GeckoLib.initialize();
         var bus = FMLJavaModLoadingContext.get().getModEventBus();
@@ -37,5 +41,8 @@ public final class Riftbound {
 
     private void creative(BuildCreativeModeTabContentsEvent event) {
         if (event.getTabKey() == CreativeModeTabs.SPAWN_EGGS) event.accept(EGG.get());
+        if (event.getTabKey() == CreativeModeTabs.COMBAT) event.accept(BLADE.get());
+        if (event.getTabKey() == CreativeModeTabs.INGREDIENTS) event.accept(CORE.get());
+        if (event.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) event.accept(SIGIL.get());
     }
 }

@@ -4,25 +4,38 @@ import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.Vec3;
 
-// Distances are measured on the horizontal plane, from the attacker's center.
-public record Strike(int impact, int duration, int recovery, double radius, float damage, double arcDegrees) {
+/** One instant of damage. The renderer consumes the same dimensions as the server. */
+public record Strike(int tick, Shape shape, double reach, double width, float damage) {
+    public enum Shape { ARC, DISK, LINE, RING, CONTACT }
+
     public Strike {
-        if (impact < 1 || duration <= impact || recovery < 0 || radius <= 0 || damage <= 0
-                || arcDegrees <= 0 || arcDegrees > 360) throw new IllegalArgumentException("Invalid strike");
+        if (tick < 1 || reach <= 0 || width < 0 || damage <= 0) throw new IllegalArgumentException("Invalid strike");
     }
 
-    public void resolve(Mob mob, float yaw) {
+    public boolean contains(Vec3 delta, Vec3 forward) {
+        double d2 = delta.horizontalDistanceSqr();
+        double along = delta.dot(forward);
+        if (Math.abs(delta.y) > 2) return false;
+        return switch (shape) {
+            case LINE -> along >= 0 && along <= reach && d2 - along*along <= width*width;
+            case RING -> d2 >= width*width && d2 <= reach*reach && delta.y < .75;
+            case ARC -> d2 <= reach*reach && along >= Math.sqrt(d2)*Math.cos(Math.toRadians(width/2));
+            case CONTACT, DISK -> d2 <= reach*reach;
+        };
+    }
+
+    public void resolve(Mob mob, Vec3 forward, java.util.Set<java.util.UUID> contacted) {
         if (mob.level().isClientSide) return;
-        Vec3 forward = Vec3.directionFromRotation(0, yaw);
-        for (Player player : mob.level().getEntitiesOfClass(Player.class, mob.getBoundingBox().inflate(radius, 2, radius))) {
+        var area = mob.getBoundingBox().inflate(reach+widthMargin(), 2, reach+widthMargin());
+        for (Player player : mob.level().getEntitiesOfClass(Player.class, area)) {
             Vec3 delta = player.position().subtract(mob.position());
             if (!mob.canAttack(player) || player.isCreative() || player.isSpectator()
-                    || Math.abs(delta.y) > 2 || delta.horizontalDistanceSqr() > radius * radius
-                    || !mob.hasLineOfSight(player)) continue;
-            if (arcDegrees < 360 && delta.horizontalDistanceSqr() > 0.01
-                    && forward.dot(delta.multiply(1, 0, 1).normalize()) < Math.cos(Math.toRadians(arcDegrees / 2))) continue;
+                    || !contains(delta, forward) || !mob.hasLineOfSight(player)) continue;
+            if (shape == Shape.CONTACT && !contacted.add(player.getUUID())) continue;
             if (player.hurt(mob.damageSources().mobAttack(mob), damage))
-                player.knockback(arcDegrees == 360 ? .8 : .35, -delta.x, -delta.z);
+                player.knockback(shape == Shape.DISK ? .8 : .28, -delta.x, -delta.z);
         }
     }
+
+    private double widthMargin() { return shape == Shape.LINE ? width : 0; }
 }

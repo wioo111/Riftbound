@@ -87,9 +87,7 @@ tasks.withType(JavaCompile).configureEach {
 if (project.hasProperty('probe')) {
     sourceSets.main.java.srcDir 'src/probe/java'
     minecraft.runs.client {
-        args '--quickPlaySingleplayer', 'RiftboundLab', '--width', '1120', '--height', '700'
+        args '--quickPlaySingleplayer', 'Riftbound02', '--width', '1120', '--height', '700'
     }
 }
 tasks.named('jar') { exclude '**/EncounterProbe*.class' }
-
-

@@ -1,4 +1,12 @@
 {
   "entity.riftbound.froststone_guardian": "Froststone Guardian",
-  "item.riftbound.froststone_guardian_spawn_egg": "Froststone Guardian Spawn Egg"
+  "item.riftbound.froststone_guardian_spawn_egg": "Froststone Guardian Spawn Egg",
+  "item.riftbound.frost_sigil": "Frost Sigil",
+  "item.riftbound.glacier_heart": "Glacier Heart",
+  "item.riftbound.rimeblade": "Rimeblade",
+  "riftbound.kill.title": "Icebreaker",
+  "riftbound.kill.description": "Defeat a Froststone Guardian",
+  "riftbound.blocked": "Clear the area and move away from other guardians",
+  "riftbound.sigil.hint": "Use on open ground to summon a Froststone Guardian",
+  "riftbound.blade.hint": "Use to chill enemies ahead for 3s. Cooldown 5s."
 }
