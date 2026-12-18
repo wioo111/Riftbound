@@ -172,7 +172,9 @@ public final class LocalUndergroundBiomes {
         long best=Long.MAX_VALUE;
         for(int gx=fromX;gx<=toX;gx++) for(int gz=fromZ;gz<=toZ;gz++) {
             var anchor=scope.anchor(site,gx,gz,width);
-            int dx=x-anchor.x, dz=z-anchor.z;
+            // Crimson Jigsaw starts at chunk minimum. Keep the old chunk center for the parent climate.
+            int originOffset=site==scope.crimson ? 8 : 0;
+            int dx=x-anchor.x+originOffset, dz=z-anchor.z+originOffset;
             // Distinguish a narrow N–S cleft from broad chambers. Preserve a F3-readable contiguous core.
             long h=site.biome==scope.corruption.biome ? 2L*dx*dx+dz*(long)dz : dx*(long)dx+dz*(long)dz;
             // Small deterministic top/bottom edge changes per 16 × 16 patch, with a full-thickness core.
