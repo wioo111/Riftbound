@@ -4,11 +4,13 @@ from pathlib import Path
 from time import sleep, monotonic
 
 class Probe:
-    def __init__(self, path):
+    def __init__(self, path, log_name="probe-console.log"):
         self.path = Path(path)
         if not (self.path / "riftbound-progression-test").is_file():
             raise ValueError(f"Not an opt-in QA instance: {path}")
-        self.log = self.path / "probe-console.log"
+        self.log = self.path / log_name
+        if self.log.resolve().parent != self.path.resolve():
+            raise ValueError("Probe log must be inside the isolated instance")
 
     @staticmethod
     def pause(seconds):
@@ -48,7 +50,7 @@ class Probe:
         sleep(.35)
 
     def result(self, command):
-        pattern = re.compile(r"PROGRESSION_PROBE command=(\d+) " + re.escape(command) + r"\s*$", re.M)
+        pattern = re.compile(r"PROGRESSION_PROBE command=(-?\d+) " + re.escape(command) + r"\s*$", re.M)
         old = len(pattern.findall(self._text()))
         self.command(command)
         def value():

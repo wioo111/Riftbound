@@ -3,14 +3,23 @@
 One invocation handles 1/3 seeds. Use a different disposable save and log per seed.
 The harness uses commands for arena construction and spawning, then only client input
 during the fight. Stop/invalid starts are recorded separately; nothing is imputed.
+
+Keep one QA instance per seed; do not start multiple clients. After each restart,
+use a fresh client log (the same filename in the launcher and --session-log) and
+the same --receipt path. Run in batches of N with --max-cases N; use
+--status-only between or during batches. Let the client quit normally before
+switching seeds; never attach to a personal game. A capped, background-capable
+test client is not evidence of a particular machine-wide performance percentage.
 """
 import argparse
-import csv
+import json
 import re
 from pathlib import Path
 from time import monotonic, sleep
 
 from probe_control import Probe
+from combat_journal import INSTANCE_LOCK, Journal, exclusive
+from combat_identity import drivers, launch_receipt, load_identity, sha, validate_fresh_seed
 
 SEEDS = (12001, 948123, -50119)
 TIMEOUT_TICKS = 900
@@ -32,17 +41,13 @@ BOSSES = {
 KITS = ("iron", "diamond", "enchanted_diamond", "netherite", "mod_melee", "mod_magic")
 FIELDS = ("boss", "kit", "seed", "status", "arena", "elapsed_wall_s", "sample_id",
           "start_tick", "end_tick", "elapsed_server_ticks", "start_hp", "start_max_hp",
-    "start_mp", "start_max_mp", "start_cooldowns", "note", "log_start_bytes", "log_end_bytes")
+    "start_mp", "start_max_mp", "start_cooldowns", "attempt", "note", "log_file",
+    "log_start_bytes", "log_end_bytes")
 DIMENSION = {"end": "minecraft:the_end"}
 TRANSIENT = ("froststone_guardian", "rift_ray", "ray_pup", "eye_of_cthulhu", "servant_of_cthulhu",
              "deerclops", "king_slime", "crown_slime", "eater_of_worlds", "eater_segment", "vile_spit",
              "brain_of_cthulhu", "brain_guard", "the_destroyer", "destroyer_probe", "destroyer_segment",
              "eidolon_wyrm", "eidolon_young", "moon_lord", "moon_true_eye")
-
-def record(writer, stream, trial):
-    writer.writerow(trial)
-    stream.flush()
-    print(trial, flush=True)
 
 def build_arena(probe, style, seed):
     # 31 x 31, unique per style, exact same fixture across seeds.
@@ -134,6 +139,8 @@ def combat(probe, name, kit, label, arena, trial):
             if probe.result(prefix + f"execute unless entity {target}") == 1:
                 credited = probe.result("scoreboard players get Dev bkill") > 0
                 trial["status"] = "victory" if credited else "root_absent"
+                if not credited:
+                    trial["note"] = "Root no longer selectable without a credited kill; not scored."
                 break
             if tick - tick_at_start >= TIMEOUT_TICKS:
                 trial["status"] = "policy_timeout"
@@ -162,47 +169,98 @@ def main():
     p.add_argument("--seed", type=int, required=True, choices=SEEDS)
     p.add_argument("--boss", action="append", choices=BOSSES, help="Bounded pilot filter")
     p.add_argument("--kit", action="append", choices=KITS, help="Bounded pilot filter")
-    p.add_argument("--receipt", default="combat-matrix.csv")
+    p.add_argument("--receipt")
+    p.add_argument("--pilot", action="store_true", help="Keep startup pilot explicitly outside the official matrix")
+    p.add_argument("--session-log", default="probe-console.log")
+    p.add_argument("--max-cases", type=int, default=60)
+    p.add_argument("--status-only", action="store_true", help="Read existing journal without starting game inputs")
+    p.add_argument("--previous-interruption", choices=("worker_lost", "host_offline_confirmed"),
+                   help="Use only if the external cause was verified; default stays unknown")
     args = p.parse_args()
-    probe = Probe(args.instance)
+    if not 1 <= args.max_cases <= 60:
+        p.error("--max-cases must be between 1 and 60")
+    probe = Probe(args.instance, args.session_log)
     if not (args.instance / "riftbound-combat-test").is_file():
         raise SystemExit("Missing second marker riftbound-combat-test; refuse arena commands.")
-    probe.wait_for_login()
-    probe.command("seed")
-    if not re.search(r"Seed: \[" + str(args.seed) + r"\]", probe._text()):
-        raise SystemExit("Requested seed does not match log from game.")
-    probe.command("difficulty normal", "gamemode survival Dev", "gamerule doMobSpawning false",
-                  "gamerule doDaylightCycle false", "gamerule keepInventory true",
-                  "gamerule doWeatherCycle false", "gamerule doImmediateRespawn true",
-                  "scoreboard objectives add bdamage minecraft.custom:minecraft.damage_taken",
-                  "scoreboard objectives add bdeath deathCount")
-    result = args.instance / args.receipt
-    if result.resolve().parent != args.instance.resolve():
-        raise SystemExit("Receipt must remain inside the isolated client directory.")
-    known = {}
-    with result.open("x", newline="", encoding="utf-8") as out:
-        w = csv.DictWriter(out, FIELDS)
-        w.writeheader()
-        for boss in args.boss or BOSSES:
+    receipt_name = args.receipt or ("combat-pilot.csv" if args.pilot else "combat-matrix.csv")
+    if args.pilot and receipt_name == "combat-matrix.csv":
+        p.error("Pilot cannot write to the official combat-matrix.csv")
+    result = args.instance / receipt_name
+    if (result.resolve().parent != args.instance.resolve() or result.suffix != ".csv"
+            or result == probe.log):
+        raise SystemExit("Use a separate .csv inside the isolated instance.")
+    planned_bosses = (args.boss or ["king_slime"]) if args.pilot else BOSSES
+    planned_kits = (args.kit or ["iron"]) if args.pilot else KITS
+    wanted = list(dict.fromkeys((args.seed, boss, kit) for boss in planned_bosses for kit in planned_kits))
+    if args.status_only and not result.with_suffix(".attempts").exists():
+        print(dict(planned=len(wanted), valid=0, remaining=len(wanted), attempts_by_status={}, identity=None))
+        return
+    journal = Journal(result, FIELDS)
+    if args.status_only:
+        pinned = journal.root / "identity.json"
+        print(dict(**journal.progress(wanted), identity=json.loads(pinned.read_text('utf-8')) if pinned.is_file() else None), flush=True)
+        return
+    # Every receipt talks to the same progression.input file. The lease is
+    # therefore tied to the physical isolated game directory, not the receipt.
+    with exclusive(probe.path.resolve() / INSTANCE_LOCK):
+        mods = sorted((args.instance/"mods").glob("*.jar"))
+        if not mods:
+            raise SystemExit("Missing explicitly installed QA JAR.")
+        packages = {path.name: sha(path) for path in mods}
+        probe.wait_for_login()
+        identity = load_identity(launch_receipt(probe.log), probe._text(), probe.log.name, args.seed,
+                                 packages, drivers(Path(__file__).resolve().parent))
+        identity["cohort"] = "pilot" if args.pilot else "official"
+        probe.input("benchmark_stop")
+        seed_before = len(probe._text())
+        actual_seed = probe.result("seed")
+        validate_fresh_seed(args.seed, actual_seed, probe._text()[seed_before:])
+        journal.bind(identity)
+        journal.recover(args.previous_interruption or "interrupted_unknown")
+        valid = journal.valid()
+        print(journal.progress(wanted), flush=True)
+        pending = [(seed,boss,kit) for seed,boss,kit in wanted
+                   if (seed,boss,kit) not in valid and (not args.boss or boss in args.boss)
+                   and (not args.kit or kit in args.kit)]
+        if not pending:
+            return
+        probe.command("difficulty normal", "gamemode survival Dev", "gamerule doMobSpawning false",
+                      "gamerule doDaylightCycle false", "gamerule keepInventory true",
+                      "gamerule doWeatherCycle false", "gamerule doImmediateRespawn true",
+                      "scoreboard objectives add bdamage minecraft.custom:minecraft.damage_taken",
+                      "scoreboard objectives add bdeath deathCount")
+        known = {}
+        for seed, boss, kit in pending[:args.max_cases]:
             style = BOSSES[boss][1]
-            probe.command("scoreboard objectives remove bkill",
-                          f"scoreboard objectives add bkill minecraft.killed:riftbound.{boss}")
-            for kit in args.kit or KITS:
-                label=f"{boss}_{kit}_{str(args.seed).replace('-', 'n')}"
-                trial = dict(boss=boss, kit=kit, seed=args.seed, arena=style, sample_id=label,
-                             log_start_bytes=probe.log.stat().st_size)
+            label = f"{boss}_{kit}_{str(seed).replace('-', 'n')}"
+            trial = dict(boss=boss, kit=kit, seed=seed, arena=style, sample_id=label,
+                         log_file=probe.log.name, log_start_bytes=probe.log.stat().st_size)
+            path = journal.start(trial)
+            stop_batch = False
+            try:
+                probe.command("scoreboard objectives remove bkill",
+                              f"scoreboard objectives add bkill minecraft.killed:riftbound.{boss}")
+                if style not in known: known[style] = build_arena(probe, style, seed)
+                combat(probe, boss, kit, f"{label}_a{trial['attempt']}", known[style], trial)
+            except AssertionError as err:
+                trial.update(status="invalid_fixture", note=str(err))
+            except (TimeoutError, OSError) as err:
+                trial.update(status="transport_unresponsive", note=str(err))
+                stop_batch = True
+            except KeyboardInterrupt:
+                trial.update(status="driver_interrupted", note="Host driver interrupted")
+                stop_batch = True
+            if stop_batch or trial["status"].startswith("invalid"):
                 try:
-                    probe.command("scoreboard players set Dev bdamage 0",
-                                  "scoreboard players set Dev bdeath 0",
-                                  "scoreboard players set Dev bkill 0")
-                    if style not in known: known[style] = build_arena(probe, style, args.seed)
-                    combat(probe, boss, kit, label, known[style], trial)
-                except (TimeoutError, AssertionError) as err:
-                    trial["status"], trial["note"] = "invalid_fixture", str(err)
                     probe.input("benchmark_stop")
-                trial["log_end_bytes"] = probe.log.stat().st_size
-                record(w, out, trial)
-    probe.command("save-all")
+                except (TimeoutError, OSError, KeyboardInterrupt):
+                    stop_batch = True
+            trial["log_end_bytes"] = probe.log.stat().st_size if probe.log.exists() else trial["log_start_bytes"]
+            journal.finish(path, trial)
+            print(trial, flush=True)
+            print(journal.progress(wanted), flush=True)
+            if stop_batch:
+                break
 
 if __name__ == "__main__":
     main()
