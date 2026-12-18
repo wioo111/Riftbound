@@ -76,9 +76,9 @@ public final class Destroyer extends Monster implements GeoEntity {
     private Vec3 velocity=Vec3.ZERO, aim;
     private Destroyer emitter, nextEmitter;
     private List<PointSave> savedPath=List.of();
-    private final List<ProbeSave> savedProbes;
+    private final List<DroneSave> savedProbes;
     private record PointSave(double x,double y,double z) {}
-    private record ProbeSave(UUID id,int slot,int timer,float health,double x,double y,double z) {}
+    private record DroneSave(UUID id,int slot,int timer,float health,double x,double y,double z) {}
     public float heading, oldHeading, lean, oldLean;
 
     public Destroyer(EntityType<? extends Destroyer> type,Level world) {
@@ -494,7 +494,7 @@ public final class Destroyer extends Monster implements GeoEntity {
         super.remove(reason);
     }
 
-    private ProbeSave snapshot() { return new ProbeSave(getUUID(),slot,probeTimer,getHealth(),getX(),getY(),getZ()); }
+    private DroneSave snapshot() { return new DroneSave(getUUID(),slot,probeTimer,getHealth(),getX(),getY(),getZ()); }
     @Override public void addAdditionalSaveData(CompoundTag tag) {
         super.addAdditionalSaveData(tag);
         if(!root()) return;
@@ -542,7 +542,7 @@ public final class Destroyer extends Monster implements GeoEntity {
             float hp=t.contains("HP",Tag.TAG_ANY_NUMERIC)?t.getFloat("HP"):16;
             if(t.hasUUID("Id") && hp>0 && Float.isFinite(hp) && index>=0 && index<PARTS-1 && launched(index) && distanceToSqr(p)<75*75 &&
                 ids.add(t.getUUID("Id")) && slots.add(index))
-                savedProbes.add(new ProbeSave(t.getUUID("Id"),index,t.getInt("Timer"),Math.min(16,hp),p.x,p.y,p.z));
+                savedProbes.add(new DroneSave(t.getUUID("Id"),index,t.getInt("Timer"),Math.min(16,hp),p.x,p.y,p.z));
             if(savedProbes.size()==MAX_PROBES) break;
         }
         // No queued beam survives a load; only past probe releases and safe cooldowns do.
