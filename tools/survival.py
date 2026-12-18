@@ -93,6 +93,8 @@ for lang,strings in {
         ('item.riftbound.hostile_flare','敌对信号弹','Hostile Flare'),
         ('item.riftbound.deerclops_eyeball','独眼巨鹿眼球','Deerclops Eyeball'),
         ('item.riftbound.eyebrella','眼球伞','Eyebrella'),
+        ('riftbound.deer.fissure','冰裂直冲，横移躲开！','Ice fissure! Sidestep!'),
+        ('riftbound.deer.rake','巨鹿低头扫角，退到圈外！','Antler sweep! Get outside the ring!'),
         ('riftbound.deer.move','脚下冰层隆起，快离开圆圈！','Ice rising! Move out of the circle!'),
         ('riftbound.deer.revive','用紫水晶碎片唤醒晶体独眼巨鹿','Use an amethyst shard to awaken Crystal Deerclops'),
         ('riftbound.deer.warning','远处传来低吼……快把它引离营地！','Distant moaning… lead it away from camp!'),

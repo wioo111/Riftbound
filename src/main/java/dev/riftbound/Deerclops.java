@@ -36,7 +36,8 @@ public final class Deerclops extends Monster implements GeoEntity {
         IDLE("idle",0,0,0,0,0), ROAR("roar",0,0,38,0,0),
         SWIPE("swipe",10,20,44,4.8,8), POUND("pound",16,32,60,6.5,12),
         BREAK("break",18,36,64,5.5,10),
-        THROW("throw",12,38,58,15,11), RISE("rise",0,0,44,0,0);
+        THROW("throw",12,38,58,15,11), RISE("rise",0,0,44,0,0),
+        FISSURE("fissure",12,28,49,12,10), RAKE("rake",10,26,50,5.25,11);
         final String clip;
         final int lock,impact,end,damage;
         final double reach;
@@ -53,6 +54,8 @@ public final class Deerclops extends Monster implements GeoEntity {
     private static final EntityDataAccessor<Boolean> CRYSTAL=SynchedEntityData.defineId(Deerclops.class,EntityDataSerializers.BOOLEAN);
     private static final EntityDataAccessor<Integer> SHARDS=SynchedEntityData.defineId(Deerclops.class,EntityDataSerializers.INT);
     private boolean counter;
+    private Move followUp=Move.IDLE;
+    private Vec3 origin;
     private int standing, regrow, broken;
     private Vec3 anchor;
     public boolean crystal(){return entityData.get(CRYSTAL);}
@@ -178,6 +181,13 @@ public final class Deerclops extends Monster implements GeoEntity {
         cooldown=switch(level().getDifficulty()){case HARD->70;case EASY->92;default->80;};
         if(enraged) cooldown-=18;
         if(revived) cooldown-=8;
+        if(m==Move.FISSURE||m==Move.RAKE) {
+            cooldown=Math.max(m.end+4,cooldown-16);
+            standing=0;
+            playSound(m==Move.FISSURE?SoundEvents.GLASS_PLACE:SoundEvents.RAVAGER_ROAR,2,.7f);
+            if(getTarget() instanceof Player target)
+                target.displayClientMessage(net.minecraft.network.chat.Component.translatable("riftbound.deer."+m.clip),true);
+        }
         if(m==Move.POUND||m==Move.THROW) {
             playSound(SoundEvents.POWDER_SNOW_BREAK,2,.5f);
             counter=false;
@@ -279,22 +289,58 @@ public final class Deerclops extends Monster implements GeoEntity {
         playSound(SoundEvents.RAVAGER_ATTACK,2,.55f);
         l.playSound(null,BlockPos.containing(aim),SoundEvents.GLASS_BREAK,SoundSource.HOSTILE,2,.65f);
         l.sendParticles(ParticleTypes.CLOUD,aim.x,aim.y+.12,aim.z,64,.92,.25,.92,.08);
+        if(m==Move.POUND) followUp=Move.FISSURE;
         if(!clear(aim.add(0,.7,0))) return;
         for(LivingEntity v:l.getEntitiesOfClass(LivingEntity.class,new AABB(aim,aim).inflate(radius,2,radius))) {
             if(v instanceof Deerclops||!v.isAlive()||v.isSpectator()||v instanceof Player p && p.isCreative()
                 || Math.abs(v.getY()-aim.y)>1.65 || v.position().subtract(aim).horizontalDistance()>radius
                 || !clear(v.getBoundingBox().getCenter())) continue;
-            // Ground upheaval lifts the shield. Normal swipes remain fully blockable.
-            if(v instanceof Player p && p.isBlocking()) {
-                p.getCooldowns().addCooldown(p.getUseItem().getItem(),70);
-                p.stopUsingItem();
-                l.broadcastEntityEvent(p,(byte)30);
+            breakGuard(l,v,m);
+        }
+    }
+    private void breakGuard(ServerLevel l,LivingEntity v,Move m) {
+        if(v instanceof Player p && p.isBlocking()) {
+            p.getCooldowns().addCooldown(p.getUseItem().getItem(),70);
+            p.stopUsingItem();
+            l.broadcastEntityEvent(p,(byte)30);
+        }
+        if(v.hurt(damageSources().mobAttack(this),m.damage+(enraged?2:0))) {
+            chill(l,v,m!=Move.RAKE);
+            v.push(0,.36,0);
+            v.hurtMarked=true;
+        }
+    }
+    private static final double HALF_WIDTH=1.55;
+    private void punish(ServerLevel l,Move m,int t) {
+        if(t>m.impact) return;
+        if(t<=m.lock) origin=position();
+        if(t==m.lock) playSound(SoundEvents.GLASS_HIT,2,1.35f);
+        Vec3 forward=Vec3.directionFromRotation(0,facing);
+        Vec3 side=new Vec3(-forward.z,0,forward.x);
+        if(t%2==0) {
+            if(m==Move.RAKE) ring(l,origin,m.reach,t>=m.lock);
+            else for(int i=0;i<=24;i++) for(int sign:new int[]{-1,1}) {
+                Vec3 point=origin.add(forward.scale(i*.5)).add(side.scale(sign*HALF_WIDTH));
+                l.sendParticles(t<m.lock?ParticleTypes.SNOWFLAKE:ParticleTypes.FLAME,
+                    point.x,point.y+.18,point.z,1,0,0,0,0);
             }
-            if(v.hurt(damageSources().mobAttack(this),m.damage+(enraged?2:0))) {
-                chill(l,v,true);
-                v.push(0,.36,0);
-                v.hurtMarked=true;
-            }
+        }
+        if(t!=m.impact) return;
+        followUp=m==Move.FISSURE?Move.RAKE:Move.IDLE;
+        playSound(m==Move.RAKE?SoundEvents.PLAYER_ATTACK_SWEEP:SoundEvents.GLASS_BREAK,2,.5f);
+        for(int i=0;i<36;i++) {
+            double angle=i*Math.PI/18;
+            Vec3 point=origin.add(m==Move.RAKE?new Vec3(Math.cos(angle),0,Math.sin(angle)).scale(m.reach)
+                :forward.scale(m.reach*i/35));
+            l.sendParticles(ParticleTypes.CLOUD,point.x,point.y+.4,point.z,4,.2,.4,.2,.04);
+        }
+        for(LivingEntity v:l.getEntitiesOfClass(LivingEntity.class,new AABB(origin,origin).inflate(m.reach+1,3,m.reach+1))) {
+            if(v instanceof Deerclops||!v.isAlive()||v.isSpectator()||v instanceof Player p && p.isCreative()) continue;
+            Vec3 offset=v.position().subtract(origin);
+            if(Math.abs(offset.y)>1.65) continue;
+            if(m==Move.RAKE ? offset.horizontalDistance()>m.reach :
+                offset.dot(forward)<0 || offset.dot(forward)>m.reach || Math.abs(offset.dot(side))>HALF_WIDTH) continue;
+            if(clear(v.getBoundingBox().getCenter())) breakGuard(l,v,m);
         }
     }
     private void ring(ServerLevel l,Vec3 center,double r,boolean locked) {
@@ -305,6 +351,7 @@ public final class Deerclops extends Monster implements GeoEntity {
         }
     }
     private void signal(ServerLevel l,Move m,int t) {
+        if(m==Move.FISSURE||m==Move.RAKE) {punish(l,m,t);return;}
         if(m==Move.POUND||m==Move.THROW) {ground(l,m,t);return;}
         if(t==m.lock) playSound(SoundEvents.GLASS_HIT,2,.7f);
         if(t==m.impact) impact(l,m);
@@ -399,6 +446,8 @@ public final class Deerclops extends Monster implements GeoEntity {
         face(aim);
         double r=aim.subtract(position()).horizontalDistance();
         Move choice=raid?Move.BREAK:revived&&shards()>0&&r>=6?Move.THROW:
+            followUp==Move.FISSURE?Move.FISSURE:
+            followUp==Move.RAKE&&r<=5?Move.RAKE:
             counter||standing>=56||r>4.4?Move.POUND:Move.SWIPE;
         if(r<=choice.reach-.25 && Math.abs(aim.y-getY())<3 &&
             (raid||clear(p.getBoundingBox().getCenter()))) {
@@ -406,6 +455,7 @@ public final class Deerclops extends Monster implements GeoEntity {
             orient();
             if(cooldown==0) {
                 if(choice==Move.POUND) anchor=p.position();
+                if(choice==Move.FISSURE||choice==Move.RAKE) followUp=Move.IDLE;
                 start(choice);
             }
         } else if(tickCount%12==0) {
@@ -423,6 +473,7 @@ public final class Deerclops extends Monster implements GeoEntity {
         n.putBoolean("Roared",opened);
         n.putInt("Recovery",cooldown);
         n.putBoolean("Counter",counter);
+        n.putString("FollowUp",followUp.clip);
         n.putInt("Broken",broken);
         n.putInt("Shards",shards());
         n.putInt("Regrow",regrow);
@@ -439,6 +490,11 @@ public final class Deerclops extends Monster implements GeoEntity {
         event=n.getBoolean("WinterEvent");
         opened=n.getBoolean("Roared");
         counter=n.getBoolean("Counter");
+        followUp=switch(n.getString("FollowUp")) {
+            case "fissure" -> Move.FISSURE;
+            case "rake" -> Move.RAKE;
+            default -> Move.IDLE;
+        };
         broken=n.getInt("Broken");
         entityData.set(SHARDS,n.contains("Shards")?Mth.clamp(n.getInt("Shards"),0,2):2);
         regrow=n.getInt("Regrow");

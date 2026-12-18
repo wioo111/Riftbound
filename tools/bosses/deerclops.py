@@ -186,6 +186,21 @@ clip('throw',58,{'spine':{0:zero,9:[-15,-32,0],16:[24,33,0],38:[12,8,0],58:zero}
     'armR':frames(pitch,(0,0),(9,175),(16,84),(38,43),(58,0)),
     'foreR':frames(pitch,(0,0),(9,72),(16,5),(38,0),(58,0)),
     'neck':frames(pitch,(0,0),(9,20),(16,-13),(38,-8),(58,0))})
+for name,lock,hit,end in [('fissure',12,28,49),('rake',10,26,50)]:
+    sweep=name=='rake'
+    tracks={'hips.position':frames(rise,(0,0),(lock,-3 if sweep else 3),(hit,-8),(end,0)),
+        'spine':{0:zero,lock:[12,-54,8] if sweep else [-18,8,0],
+                 hit-5:[18,-60,8] if sweep else [-21,0,0],
+                 hit:[25,52,-9] if sweep else [32,0,0],hit+6:[20,62,-6] if sweep else [28,0,0],end:zero},
+        'neck':{0:zero,lock:[21,-22,0] if sweep else [-17,0,0],hit:[19,31,0] if sweep else [8,0,0],end:zero},
+        'jaw':frames(pitch,(0,0),(lock,25),(hit,40),(hit+9,0),(end,0))}
+    for sign,n in [(1,'L'),(-1,'R')]:
+        tracks['antler'+n]=frames(pitch,(0,0),(lock+3,8),(hit,-9),(hit+4,12),(end,0))
+        tracks['arm'+n]={0:zero,lock:[12,-20,-sign*40] if sweep else [125,0,-sign*14],
+            hit-5:[10,-28,-sign*51] if sweep else [148,0,-sign*12],
+            hit:[20,30,-sign*53] if sweep else [25,0,sign*8],end:zero}
+        tracks['fore'+n]=frames(pitch,(0,0),(lock,26),(hit,9),(end,0))
+    clip(name,end,tracks)
 # Animation rotations use the opposite pitch from our anatomical sketch.
 for action in clips.values():
     for tracks in action['bones'].values():

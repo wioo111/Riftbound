@@ -71,8 +71,12 @@ public class Lab {
                             swing=cmd.equals("sword");
                             use.getClass().getMethod("m_7249_",boolean.class).invoke(use,!swing);
                         }
-                        case "advance","stand","back" -> {
+                        case "advance","stand","back","left","right" -> {
                             Object opts=mc.getField("f_91066_").get(client);
+                            Object left=opts.getClass().getField("f_92086_").get(opts);
+                            Object right=opts.getClass().getField("f_92088_").get(opts);
+                            left.getClass().getMethod("m_7249_",boolean.class).invoke(left,cmd.equals("left"));
+                            right.getClass().getMethod("m_7249_",boolean.class).invoke(right,cmd.equals("right"));
                             Object up=opts.getClass().getField("f_92085_").get(opts);
                             up.getClass().getMethod("m_7249_",boolean.class).invoke(up,cmd.equals("advance"));
                             Object down=opts.getClass().getField("f_92087_").get(opts);
