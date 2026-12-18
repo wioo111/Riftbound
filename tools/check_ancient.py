@@ -105,6 +105,41 @@ def main():
             assert all(row["name"].startswith("minecraft:") for row in pool["entries"])
     assert js("advancements/ancient_waystation")["criteria"]["arrival"]["conditions"]["player"]["location"]["structure"]=="riftbound:ancient_waystation"
     root=generated["waystation"]
+    def mouth_reaches_ground(height, snow):
+        # Conservative local collision proxy: uncaptured snow behaves as a solid
+        # cube. Test two-block clearance and single-block rise/drop only.
+        # Structure data takes precedence where explicitly set, including air.
+        solid=BLOCKING|{"spruce_fence","ground","snow","white_wool","yellow_wool"}
+        def at(x,y,z):
+            if (x,y,z) in root:return root[x,y,z][0]
+            ground=height(x,z)
+            return "ground" if y<ground else "snow" if y==ground and snow else "air"
+        def stand(x,y,z):
+            return (at(x,y,z) not in solid and at(x,y+1,z) not in solid
+                    and (at(x,y-1,z) in solid or at(x,y,z)=="ladder" or at(x,y-1,z)=="ladder"))
+        start=(11,20,6)
+        assert stand(*start)
+        seen={start}; q=deque(seen)
+        while q:
+            x,y,z=q.popleft()
+            if z<=1 or x>=17:
+                return True
+            points=[(x+a,y+h,z+b) for a,b in ((1,0),(-1,0),(0,1),(0,-1)) for h in (-1,0,1)]
+            if at(x,y,z)=="ladder" or at(x,y-1,z)=="ladder":
+                points.extend(((x,y+1,z),(x,y-1,z)))
+            for n in points:
+                u,v,w=n
+                if n not in seen and 8<=u<=18 and 16<=v<=24 and 1<=w<=10 and stand(*n):
+                    seen.add(n)
+                    q.append(n)
+        return False
+    terrains={
+      "flat":(lambda x,z:20,False),
+      "opposed inclines":(lambda x,z:20+max(-3,min(3,(6-z)//2-(x-11)//2)),False),
+      "snowed incline":(lambda x,z:20+max(-3,min(3,(6-z)//2-(x-11)//2)),True)}
+    for name,(height,snow) in terrains.items():
+        assert mouth_reaches_ground(height,snow),f"Blocked well exit on {name}"
+    assert root[11,20,6][0]=="ladder"
     assert root[11,19,6][0]=="ladder" and all(root[11,y,6][0]=="ladder" for y in range(1,20))
     assert root[15,1,6][0]=="sculk_sensor"
     assert root[15,1,7][2]["Items"]==[{"Slot":0,"id":"minecraft:arrow","Count":3}]
@@ -124,7 +159,7 @@ def main():
                 if p not in root or p in seen or p in solid or root[p][0] in BLOCKING:continue
                 a,b,c=p
                 if root.get((a,b+1,c),("air",))[0] in BLOCKING:continue
-                if b>1 and any((a,b,c)!=(11,n,6) for n in (b,)):continue
+                if b>1 and (a,c)!=(11,6):continue
                 q.append(p)
                 seen.add(p)
         return False
@@ -133,7 +168,7 @@ def main():
     assert walk((22,1,6),{(19,1,z) for z in range(1,9)})
     assert walk((22,1,6),{(19,1,z) for z in range(6,14)})
     assert not walk((22,1,6),{(19,1,z) for z in range(1,14)})
-    print(f"PASS Ancient: {count} checked resources, 7 templates, both door-free routes, finite arrow trap, placement guard.")
+    print(f"PASS Ancient: {count} checked resources, 7 templates, both door-free routes, 3 well-terrain cases, finite arrow trap, placement guard.")
     if jar:jar.close()
 
 if __name__=="__main__":

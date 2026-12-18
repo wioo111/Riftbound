@@ -91,7 +91,7 @@ class Build:
         write("structures/ancient/"+name+".nbt",buf.getvalue())
 
 def outpost():
-    a=Build((25,23,15))
+    a=Build((25,25,15))
     # Enclosed near-surface hall: only its deliberate shaft cells clear surface.
     a.room((0,0,0),(24,5,14))
     a.box((1,0,1),(23,0,13),TILE)
@@ -110,10 +110,17 @@ def outpost():
             for z in range(5,10):
                 if x in (10,14) or z in (5,9): a.put(x,y,z, STONE if y<19 else "chiseled_deepslate")
                 else: a.put(x,y,z,AIR)
-    for y in range(1,20):
+    for y in range(1,21):
         a.put(11,y,5,STONE)
         a.put(11,y,6,"ladder",{"facing":"south","waterlogged":"false"})
     a.box((11,20,6),(13,22,8),AIR) # Keep the centered well mouth clear on a shallow slope.
+    a.put(11,20,6,"ladder",{"facing":"south","waterlogged":"false"})
+    # Two short aprons: an upslope landing and a step-down side exit.
+    # Each listed height is the walking surface, not the ground block.
+    for x,z,walk in ((11,5,21),(11,4,21),(11,3,22),(11,2,22),
+                     (12,6,21),(13,6,21),(14,6,20),(15,6,19),(16,6,18)):
+        a.put(x,walk-1,z,"yellow_wool" if (x+z)%2 else STONE)
+        a.box((x,walk,z),(x,walk+2,z),AIR)
     a.put(10,19,5,LIGHT)
     a.put(14,19,9,LIGHT)
     a.put(11,19,10,BRICK)
