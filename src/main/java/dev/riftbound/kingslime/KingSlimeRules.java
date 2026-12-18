@@ -17,11 +17,25 @@ public final class KingSlimeRules {
         if (inWater) return .49;
         return switch(kind(leap)) { case 0 -> .49; case 1 -> .70; case 2 -> .94; default -> 1.03; };
     }
-    public static double expectedRangeFactor(int leap,boolean inWater) {
-        int airTicks=inWater?9:switch(kind(leap)) { case 0 -> 11; case 1 -> 16; case 2 -> 21; default -> 23; };
-        return (1-Math.pow(AIR_FRICTION,airTicks))/(1-AIR_FRICTION);
+    public static int flatFlightTicks(double impulse) {
+        double y=0;
+        for(int ticks=1;ticks<=52;ticks++) {
+            y+=impulse;
+            if (y<=0) return ticks;
+            impulse=(impulse-.08)*.98;
+        }
+        return 52;
     }
-    public static double expectedRange(int leap,boolean inWater,double wanted) {
-        return Math.min(Math.max(0,wanted),expectedRangeFactor(leap,inWater)*(heavy(leap)?.85:.73));
+
+    public static double expectedRangeFactor(int leap,boolean inWater,double initialGroundFriction) {
+        if (inWater) return (1-Math.pow(.80,9))/(1-.80);
+        int airTicks=flatFlightTicks(yImpulse(leap,false));
+        // The first grounded movement consumes a regular displacement, then applies ground drag.
+        return 1+initialGroundFriction*AIR_FRICTION*(1-Math.pow(AIR_FRICTION,airTicks-1))/(1-AIR_FRICTION);
+    }
+
+    public static double expectedRange(int leap,boolean inWater,double initialGroundFriction,double wanted) {
+        return Math.min(Math.max(0,wanted),
+            expectedRangeFactor(leap,inWater,initialGroundFriction)*(heavy(leap)?.85:.73));
     }
 }

@@ -42,7 +42,7 @@ public final class KingSlime extends Monster implements GeoEntity {
     private final ServerBossEvent healthBar = new ServerBossEvent(getDisplayName(), BossEvent.BossBarColor.BLUE, BossEvent.BossBarOverlay.PROGRESS);
     private final AnimatableInstanceCache animations = GeckoLibUtil.createInstanceCache(this);
     private final Set<UUID> leapHits = new HashSet<>();
-    private Vec3 projected, relocate;
+    private Vec3 projected, relocate, jumpVelocity;
     private int timer, leapNumber, unreachable, ageInAir, nextBrood = 1;
     private boolean launched;
 
@@ -150,18 +150,14 @@ public final class KingSlime extends Monster implements GeoEntity {
         } else if (action==READY) {
             int duration=KingSlimeRules.preparation(leapNumber,getHealth()<42);
             if (timer<duration-6) aim(world,p);
-            if (timer%4==0) mark(world,projected,heavy());
+            if (timer%4==0 && projected!=null) mark(world,projected,heavy());
             if (timer>=duration) {
-                Vec3 toward=projected.subtract(position()).multiply(1,0,1);
-                boolean water=isInWater();
-                double height=KingSlimeRules.yImpulse(leapNumber,water);
-                double speed=toward.length()/KingSlimeRules.expectedRangeFactor(leapNumber,water);
                 leapNumber=(leapNumber+1)&3;
-                Vec3 launch=toward.normalize().scale(speed);
+                Vec3 launch=jumpVelocity;
                 leapHits.clear();
                 ageInAir=0;
                 launched=false;
-                setDeltaMovement(launch.x,height,launch.z);
+                setDeltaMovement(launch);
                 hasImpulse=true;
                 state(AIR);
                 playSound(SoundEvents.SLIME_JUMP,1.35f,heavy()?.54f:.72f);
@@ -171,10 +167,21 @@ public final class KingSlime extends Monster implements GeoEntity {
 
     private void aim(ServerLevel world,Player player) {
         Vec3 wish=player.position().subtract(position()).multiply(1,0,1);
-        Vec3 horizontal=position().add(wish.normalize().scale(KingSlimeRules.expectedRange(leapNumber,isInWater(),wish.length())));
-        var ray=world.clip(new ClipContext(horizontal.add(0,2,0),horizontal.add(0,-4,0),
-            ClipContext.Block.COLLIDER,ClipContext.Fluid.NONE,this));
-        projected=ray.getType()==HitResult.Type.BLOCK?ray.getLocation():horizontal;
+        boolean water=isInWater();
+        BlockPos footing=getBlockPosBelowThatAffectsMyMovement();
+        double friction=world.hasChunkAt(footing)?world.getBlockState(footing).getFriction(world,footing,this):.6;
+        double range=KingSlimeRules.expectedRange(leapNumber,water,friction,wish.length());
+        Vec3 heading=wish.normalize();
+        Vec3 horizontal=position().add(heading.scale(range));
+        jumpVelocity=heading.scale(range/KingSlimeRules.expectedRangeFactor(leapNumber,water,friction))
+            .add(0,KingSlimeRules.yImpulse(leapNumber,water),0);
+        projected=null;
+        // Query only the candidate vertical column, and only if the backing chunk is already loaded.
+        if (world.hasChunkAt(BlockPos.containing(horizontal))) {
+            var ray=world.clip(new ClipContext(horizontal.add(0,2,0),horizontal.add(0,-4,0),
+                ClipContext.Block.COLLIDER,ClipContext.Fluid.NONE,this));
+            projected=ray.getType()==HitResult.Type.BLOCK?ray.getLocation():horizontal;
+        }
         if (wish.lengthSqr()>.01) {
             float yaw=(float)Math.toDegrees(Math.atan2(-wish.x,wish.z));
             setYRot(yaw);
