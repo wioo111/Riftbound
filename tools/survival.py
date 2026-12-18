@@ -153,6 +153,21 @@ for lang,strings in {
         ('riftbound.destroyer.desc', '击败毁灭者，制作棱镜激光枪', 'Defeat the Destroyer and craft a Prism Lance'),
     ]:
         texts[key]=zh if lang=='zh_cn' else en
+    for key,zh,en in [
+        ("entity.riftbound.eidolon_wyrm","成年幻海妖龙","Adult Eidolon Wyrm"),
+        ("entity.riftbound.eidolon_young","幼年幻海妖龙","Young Eidolon Wyrm"),
+        ("item.riftbound.eidolon_wyrm_spawn_egg","成年幻海妖龙刷怪蛋","Adult Eidolon Wyrm Spawn Egg"),
+        ("item.riftbound.abyssal_conch","深渊螺号","Abyssal Conch"),
+        ("item.riftbound.eidolon_scale","幻海鳞","Eidolon Scale"),
+        ("item.riftbound.abyssal_focus","幻海法器","Abyssal Focus"),
+        ("riftbound.wyrm.call.peaceful","和平难度下无法召唤幻海妖龙","Eidolon Wyrms cannot be summoned in Peaceful"),
+        ("riftbound.wyrm.call.depth","潜入主世界深海，并在距海平面至少十格的水下吹奏","Dive at least ten blocks below sea level in a deep Overworld ocean to sound the conch"),
+        ("riftbound.wyrm.call.near","附近已经有一只成年幻海妖龙","An Adult Eidolon Wyrm is already nearby"),
+        ("riftbound.wyrm.call.water","周围没有可供妖龙出现的开阔深水","No open deep water nearby for the wyrm"),
+        ("riftbound.wyrm.focus.water","需离开载具，面朝畅通的水下通道","Dismount and face a clear underwater passage"),
+        ("riftbound.wyrm.kill","沉寂深渊","Silence of the Abyss"),
+        ("riftbound.wyrm.desc","在深海击败成年幻海妖龙","Defeat an Adult Eidolon Wyrm in the deep ocean")]:
+        texts[key]=zh if lang=='zh_cn' else en
     save('lang/'+lang+'.json',texts)
 
 def recipe(name,pattern,items):

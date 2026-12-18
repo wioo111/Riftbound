@@ -80,7 +80,7 @@ public final class ProgressionContent {
         () -> new MagicBrewing.Effect(MagicBrewing.Kind.EXPANSION, 0x8e83eb));
 
     private static final EnchantmentCategory CASTING = EnchantmentCategory.create("riftbound_casting",
-        item -> item instanceof SpellItem || item instanceof dev.riftbound.Rimeblade);
+        item -> item instanceof SpellItem || item instanceof dev.riftbound.Rimeblade || item instanceof dev.riftbound.wyrm.AbyssalFocus);
     private static final EnchantmentCategory MAGIC_DAMAGE = EnchantmentCategory.create("riftbound_magic_damage",
         item -> item instanceof dev.riftbound.Rimeblade || item instanceof SpellItem spell && spell.damages());
     private static final EnchantmentCategory MAGIC_BOLT = EnchantmentCategory.create("riftbound_magic_bolt",
@@ -157,7 +157,7 @@ public final class ProgressionContent {
     }
 
     public static boolean isMagicItem(ItemStack stack) {
-        return stack.getItem() instanceof SpellItem || stack.is(Riftbound.BLADE.get());
+        return stack.getItem() instanceof SpellItem || stack.getItem() instanceof dev.riftbound.wyrm.AbyssalFocus || stack.is(Riftbound.BLADE.get());
     }
 
     public static float spellDamage(net.minecraft.world.entity.player.Player player, ItemStack item, float damage) {
