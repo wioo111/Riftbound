@@ -25,7 +25,7 @@ public final class Riftbound {
         () -> new ForgeSpawnEggItem(TYPE, 0x243549, 0x66efff, new Item.Properties()));
 
     public static final RegistryObject<Item> SIGIL = ITEMS.register("frost_sigil", FrostSigil::new);
-    public static final RegistryObject<Item> CORE = ITEMS.register("glacier_heart", () -> new Item(new Item.Properties().rarity(Rarity.RARE)));
+    public static final RegistryObject<Item> CORE = ITEMS.register("glacier_heart", () -> new HintedItem(new Item.Properties().rarity(Rarity.RARE)));
     public static final RegistryObject<Item> BLADE = ITEMS.register("rimeblade", Rimeblade::new);
 
     public static final RegistryObject<EntityType<RiftRay>> RAY = TYPES.register("rift_ray",
@@ -38,7 +38,7 @@ public final class Riftbound {
         () -> EntityType.Builder.of(RayPup::new,MobCategory.MONSTER).sized(.84f,.45f)
             .clientTrackingRange(10).updateInterval(1).build("riftbound:ray_pup"));
     public static final RegistryObject<Item> LURE = ITEMS.register("sky_lure",SkyLure::new);
-    public static final RegistryObject<Item> FIN = ITEMS.register("rift_fin",()->new Item(new Item.Properties().rarity(Rarity.RARE)));
+    public static final RegistryObject<Item> FIN = ITEMS.register("rift_fin",()->new HintedItem(new Item.Properties().rarity(Rarity.RARE)));
     public static final RegistryObject<EntityType<CthulhuEye>> EYE=TYPES.register("eye_of_cthulhu",
         ()->EntityType.Builder.of(CthulhuEye::new,MobCategory.MONSTER).sized(2.45f,2.5f)
             .clientTrackingRange(12).updateInterval(1).build("riftbound:eye_of_cthulhu"));
@@ -60,7 +60,7 @@ public final class Riftbound {
         ()->EntityType.Builder.of(Eater::new,MobCategory.MISC).sized(.46f,.46f)
             .noSave().clientTrackingRange(8).updateInterval(1).build("riftbound:vile_spit"));
     public static final RegistryObject<Item> FOOD=ITEMS.register("worm_food",WormFood::new);
-    public static final RegistryObject<Item> SCALE=ITEMS.register("shadow_scale",()->new Item(new Item.Properties()));
+    public static final RegistryObject<Item> SCALE=ITEMS.register("shadow_scale",()->new HintedItem(new Item.Properties()));
     public static final RegistryObject<Item> WORM_EGG=ITEMS.register("eater_of_worlds_spawn_egg",
         ()->new ForgeSpawnEggItem(EATER,0x553778,0xc2fa55,new Item.Properties()));
 
@@ -78,7 +78,7 @@ public final class Riftbound {
         () -> new ForgeSpawnEggItem(DEER,0xb3c8cf,0x302d40,new Item.Properties()));
     public static final RegistryObject<Item> FLARE=ITEMS.register("hostile_flare",DeerEncounter.Flare::new);
     public static final RegistryObject<Item> EYEBALL=ITEMS.register("deerclops_eyeball",
-        () -> new Item(new Item.Properties().rarity(Rarity.RARE)));
+        () -> new HintedItem(new Item.Properties().rarity(Rarity.RARE)));
     public static final RegistryObject<Item> UMBRELLA=ITEMS.register("eyebrella",DeerEncounter.Eyebrella::new);
 
     public Riftbound() {
@@ -90,6 +90,9 @@ public final class Riftbound {
         DestroyerContent.register(bus);
         dev.riftbound.wyrm.WyrmContent.register(bus);
         dev.riftbound.moon.MoonContent.register(bus);
+        dev.riftbound.world.ancient.AncientWaystationStructure.register(bus);
+        dev.riftbound.world.CorruptionSeal.register(bus);
+        dev.riftbound.world.abyss.AbyssTrench.register(bus);
         SOUNDS.register(bus);
         TYPES.register(bus);
         ITEMS.register(bus);

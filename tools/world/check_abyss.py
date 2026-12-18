@@ -1,0 +1,150 @@
+"""Abyss static checks; optionally inspect a naturally saved production Forge structure start."""
+import argparse
+from collections import deque
+import gzip
+import hashlib
+import io
+import json
+from pathlib import Path
+import struct
+import sys
+import tempfile
+import zlib
+
+import abyss
+
+SWIM = {"air","water","bubble_column","kelp","kelp_plant","spruce_sign"}
+DIR = [(1,0,0),(-1,0,0),(0,1,0),(0,-1,0),(0,0,1),(0,0,-1)]
+POS = [(4,47,14)]+[(x,y+2,z) for x,y,z in abyss.BELLS]
+
+def check_geometry(thermal):
+    model=abyss.generate(thermal)
+    def cell(x,y,z):
+        if not (0<=x<31 and 0<=z<29 and 0<=y<51):return "barrier"
+        record=model.blocks.get((x,y,z))
+        if record:return record[0][0].split(":")[1]
+        # Conservative constructed high seabed, not sampled terrain or a runtime water simulation.
+        return "water" if 31<=y<=47 else "stone"
+    def route(a,b):
+        q=deque([(a,0)]);seen={a}
+        while q:
+            p,n=q.popleft()
+            if p==b:return n
+            for v in DIR:
+                t=tuple(i+j for i,j in zip(p,v))
+                if t not in seen and cell(*t) in SWIM:
+                    seen.add(t);q.append((t,n+1))
+        raise AssertionError(f"No route {a}->{b}")
+    for i,(x,y,z) in enumerate(abyss.BELLS):
+        w=3 if i<3 else 4
+        assert all(cell(x,yy,z) in ({"water"} if yy<=y+1 else {"air"}) for yy in range(y,y+5))
+        assert cell(x,y+5,z)=="prismarine_bricks"
+        for yy in (y+2,y+3,y+4):
+            for delta in range(-w,w+1):
+                assert cell(x-w,yy,z+delta) not in SWIM
+                assert cell(x+w,yy,z+delta) not in SWIM
+                assert cell(x+delta,yy,z-w) not in SWIM
+                assert cell(x+delta,yy,z+w) not in SWIM
+    paths=[route(a,b) for a,b in zip(POS,POS[1:])]
+    assert all(0<n<=31 for n in paths), paths
+    assert [route(b,a) for a,b in zip(POS,POS[1:])]==paths
+    assert route(POS[2],(13,26,7)) <=18 # through the open wreck break, from bell 02
+    assert route(POS[4],(26,6,14))<=12 # street and service room are open from below
+    assert cell(25,13,17)=="air" and cell(26,13,17)=="redstone_lamp"
+    assert cell(24,13,17)=="redstone_wire" and cell(23,13,16)=="lever"
+    assert cell(24,13,16)=="chest"
+    if thermal:
+        assert route((26,6,14),(26,6,23))<=14
+        assert cell(23,7,24)=="bubble_column"
+    return paths
+
+def nbt_lite(raw):
+    f=io.BytesIO(raw)
+    def readnum(fmt):
+        return struct.unpack(fmt,f.read(struct.calcsize(fmt)))[0]
+    def string():
+        return f.read(readnum(">H")).decode("utf-8")
+    def payload(t):
+        if t in (1,2,3,4,5,6):return readnum({1:">b",2:">h",3:">i",4:">q",5:">f",6:">d"}[t])
+        if t==8:return string()
+        if t==9:
+            el=readnum(">B");n=readnum(">i")
+            if n<0:raise ValueError("Negative NBT array")
+            return [payload(el) for _ in range(n)]
+        if t==10:
+            out={};k=readnum(">B")
+            while k:
+                name=string()
+                out[name]=payload(k);k=readnum(">B")
+            return out
+        if t in (7,11,12):
+            n=readnum(">i"); b=f.read(n*{7:1,11:4,12:8}[t])
+            if t==7:return b
+            return list(struct.unpack(f">{n}"+{11:"i",12:"q"}[t],b))
+        raise ValueError(f"NBT type {t}")
+    actual=readnum(">B");string()
+    return payload(actual)
+
+def static():
+    def data(rel):
+        return json.loads((abyss.ROOT/rel).read_text(encoding="utf-8"))
+    st=data("worldgen/structure_set/abyss_trench.json")["placement"]
+    assert (st["spacing"],st["separation"],st["salt"])==(40,15,23841063)
+    assert st["exclusion_zone"]=={"other_set":"minecraft:ocean_monuments","chunk_count":7}
+    tag=data("tags/worldgen/biome/has_structure/abyss_trench.json")
+    assert set(tag["values"])=={"minecraft:deep_ocean","minecraft:deep_cold_ocean","minecraft:deep_lukewarm_ocean"}
+    for name,thermal in (("trench",False),("thermal",True)):
+        path=abyss.ROOT/f"structures/abyss/{name}.nbt"
+        doc=nbt_lite(gzip.decompress(path.read_bytes()))
+        model=abyss.generate(thermal)
+        assert doc["size"]==list(abyss.SIZE) and doc["DataVersion"]==3465
+        assert not doc["entities"]
+        expected={xyz:(kind,be is not None) for xyz,(kind,be) in model.blocks.items()}
+        palette=[(b["Name"],tuple(sorted(b.get("Properties",{}).items()))) for b in doc["palette"]]
+        observed={tuple(b["pos"]):(palette[b["state"]],"nbt" in b) for b in doc["blocks"]}
+        assert observed==expected and len(doc["blocks"])==len(expected)
+        assert not any("structure_block" in kind[0] for kind,be in expected.values())
+        print(name, len(observed), "blocks; conservative synthetic swim moves",check_geometry(thermal),
+              "each way; SHA256",hashlib.sha256(path.read_bytes()).hexdigest())
+    city=data("loot_tables/chests/abyss/city.json")
+    assert city["pools"][0]["entries"][0]["name"]=="minecraft:redstone"
+    assert all(name not in json.dumps(city) for name in ("heart_of_the_sea","riftbound:","command_block"))
+    print("Abyss world registration, exact committed NBT, dry headroom, route/return and vanilla repair-loot checks passed.")
+    print("Constructed occupancy only; fluid ticks, breath timing, runtime generation and player experience are not claimed.")
+
+def world(dir,anchor_x,anchor_z):
+    region=Path(dir)/"region"
+    matches=[]
+    cx,cz=anchor_x//16,anchor_z//16
+    for x in range(cx-2,cx+3):
+        for z in range(cz-2,cz+3):
+            f=region/f"r.{x//32}.{z//32}.mca"
+            if not f.is_file():continue
+            i=(x%32+32*(z%32))*4
+            with f.open("rb") as data:
+                data.seek(i);entry=data.read(4)
+                sector=int.from_bytes(entry[:3],"big")
+                if not sector:continue
+                data.seek(sector*4096);length,kind=struct.unpack(">IB",data.read(5)); raw=data.read(length-1)
+            if kind==1: raw=gzip.decompress(raw)
+            elif kind==2: raw=zlib.decompress(raw)
+            elif kind!=3:continue
+            chunk=nbt_lite(raw)
+            st=chunk.get("structures",{}).get("starts",{}).get("riftbound:abyss_trench")
+            if st and st.get("id")!="INVALID":
+                boxes=[child["BB"] for child in st.get("Children",[])]
+                assert len(boxes)==1 and all(len(b)==6 for b in boxes),boxes
+                assert [boxes[0][i+3]-boxes[0][i]+1 for i in range(3)]==list(abyss.SIZE),boxes
+                matches.append((x,z,boxes[0]))
+    if not matches:raise SystemExit("No natural Abyss structure start saved near the reported coordinates")
+    for x,z,box in matches:print("Natural saved structure start at",x,z,"chunk; bounding box",box)
+    return matches
+
+if __name__=="__main__":
+    a=argparse.ArgumentParser()
+    a.add_argument("--world");a.add_argument("--x",type=int);a.add_argument("--z",type=int)
+    p=a.parse_args()
+    if p.world:
+        if p.x is None or p.z is None:a.error("--world requires --x and --z")
+        world(p.world,p.x,p.z)
+    else:static()

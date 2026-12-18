@@ -1,4 +1,14 @@
-# Riftbound
+# Riftbound 0.12.0 · 合体版
+
+[下载唯一安装包](artifacts/riftbound-0.12.0-complete.jar) · [SHA-256](artifacts/riftbound-0.12.0-complete.jar.sha256) · [安装、重建和验收](docs/releases/0.12.0-unified.md) · [世界结构坐标](docs/world/acceptance-2026-12-18.md)
+
+使用 Minecraft Java 1.20.1、Forge 47.3.0、Java 17。把 `riftbound-0.12.0-complete.jar` 放入游戏的 `mods` 目录，移出旧 Riftbound JAR。合体包已内置 GeckoLib 4.8.6，无需为 Riftbound 另装动画库。更新前保留存档备份。
+
+本版包含已有 Boss、史莱姆王、克苏鲁之脑、毁灭者、成年幻海妖龙和月亮领主，以及远古驿站、腐化裂谷、猩红巢域、深海海沟和成长装备减负。世界内容在原版主世界生成，不强制改动已生成区块。
+
+## 历史版本说明
+
+以下旧版下载和安装说明对应原各自版本。
 
 ## 0.7.0 玩家成长与魔力
 

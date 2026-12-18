@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "spent=false": {
+      "model": "riftbound:block/corruption_seal"
+    },
+    "spent=true": {
+      "model": "riftbound:block/corruption_seal_spent"
+    }
+  }
+}
