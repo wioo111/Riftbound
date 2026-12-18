@@ -18,6 +18,20 @@ while time()-start<200:
     sleep(.08)
     if not Path('client.log').exists():continue
     log=Path('client.log').read_bytes().replace(b'\0',b'').decode('gb18030',errors='ignore')
+    if 'views' in sys.argv:
+        if a==0 and 'VIEW_READY' in log:
+            sleep(1)
+            send('film')
+            a=1
+        if a==1 and '[Server] REPEAT' in log:
+            send('use')
+            sleep(.45)
+            send('use')
+            a=2
+        if '[Server] VIEW_DONE' in log:
+            send('exit')
+            break
+        continue
     if 'crystal' in sys.argv:
         if a==0 and 'SNOW_READY' in log:
             sleep(16)

@@ -1,4 +1,14 @@
-# Riftbound · 0.5.0 世界吞噬怪开发预览
+# Riftbound · 0.6.0 独眼巨鹿
+
+[安装 JAR](artifacts/riftbound-0.6.0.jar) · [校验值](artifacts/riftbound-0.6.0.jar.sha256) · [剑盾通关](evidence/v0.6.0/mobile.mp4) · [晶体复活](evidence/v0.6.0/crystal.mp4) · [测试报告](TEST_REPORT.md)
+
+在 Minecraft Java 1.20.1、Forge 47.3.0 和 Java 17 下，将本版 JAR 与 GeckoLib Forge 4.8.6 放入 mods，只保留一份 Riftbound。先备份存档。雪夜会有巨鹿入侵，也可合成敌对信号弹，在露天地面右键召唤。听到低吼后远离营地。盾能挡爪，脚下出现冰圈要及时撤离。剩余 30% 生命时它会狂暴。
+
+![雪夜独眼巨鹿](evidence/v0.6.0/screenshots/winter.png)
+
+普通击杀掉眼球，配合幻翼膜和木棍制作眼球伞。想再战可对尸体使用一枚紫水晶碎片。观察背部晶体数量，躲开投晶，用眼球伞抵御近身寒域。[配方与破坏配置](docs/bosses/deerclops/design.md) · [招式与时机](docs/bosses/deerclops/combat.md) · [模型和授权范围](docs/bosses/deerclops/assets.md)
+
+## 0.5.0 世界吞噬怪开发预览
 
 [安装 JAR](artifacts/riftbound-0.5.0.jar) · [普通模式实机录像](evidence/v0.5.0/normal.mp4) · [困难片段](evidence/v0.5.0/hard.mp4) · [机制与模型来源](docs/bosses/eater_of_worlds/research.md) · [实测范围](TEST_REPORT.md)
 
@@ -107,4 +117,4 @@ python tools/verify_bosses.py history
 
 [仓库开发规范](AGENTS.md) · [Boss 注册表](docs/BOSS_REGISTRY.md) · [测试入口](docs/TESTING.md) · [路线图](docs/ROADMAP.md)
 
-上方安装链接指向 0.3.1 交付包。当前工作区的版本和对应证据见 Boss 注册表。
+当前工作区的版本和对应证据见 Boss 注册表。

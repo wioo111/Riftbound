@@ -12,3 +12,5 @@
 0.4.0 草稿 · 克苏鲁之眼 `riftbound:eye_of_cthulhu` 与克苏鲁之仆 `riftbound:servant_of_cthulhu`。[档案](bosses/eye_of_cthulhu/) · [CC BY 4.0 来源](../art/eye_of_cthulhu/ATTRIBUTION.md) · [单人实测](../evidence/v0.4.0/)。
 
 0.5.0 草稿 · [世界吞噬怪](bosses/eater_of_worlds/) 及体节、魔唾液。[实测](../evidence/v0.5.0/)与[来源](bosses/eater_of_worlds/research.md)。
+
+0.6.0 草稿 · 独眼巨鹿 `riftbound:deerclops`。共用实体保存普通、尸体和复活状态。[调研](bosses/deerclops/research.md) · [生态](bosses/deerclops/design.md) · [战斗](bosses/deerclops/combat.md) · [美术](bosses/deerclops/assets.md) · [平衡](bosses/deerclops/balance.md) · [实机](bosses/deerclops/test_plan.md)。正式 JAR 通过自动操作，真人体验待测。

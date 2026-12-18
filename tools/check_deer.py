@@ -25,10 +25,10 @@ assert 600<=total<1400 and {'head','eye','pupil','lid','jaw','hips','coat','neck
 for side in 'LR':
     for part in ['leg','shin','foot','arm','fore','paw','antler']:assert part+side in names
 assert {'shardL','shardR'}<=names and 'base' not in names
-for suffix in ['', '_glowmask']:
+for suffix in ['', '_glowmask', '_crystal', '_crystal_glowmask']:
     img=Image.open(assets/f'textures/entity/deerclops{suffix}.png')
     assert img.size==(1024,1024) and img.getbbox()
-    if suffix:assert img.getchannel('A').getextrema()==(0,255)
+    if suffix.endswith('_glowmask'):assert img.getchannel('A').getextrema()==(0,255)
 clips=read(assets/'animations/deerclops.animation.json')['animations']
 assert set(clips)==set('idle breathe blink watch walk turn roar swipe pound break hurt death corpse rise throw'.split())
 for key,c in clips.items():
@@ -55,3 +55,41 @@ assert b'riftbound:deerclops' in (data/'advancements/long_winter.json').read_byt
 print('PASS winter rig',len(names),total,'UV, glow, 15 clips, strike ticks, recipes, loot, advancement')
 
 
+
+assert 'THROW("throw",12,38,58,15,11)' in java
+assert '1.9' in clips['throw']['bones']['spine']['rotation']
+assert clips['rise']['animation_length']==44/20
+assert clips['throw']['animation_length']==58/20
+assert b'#minecraft:wooden_fences' in (data/'tags/blocks/deerclops_breakable.json').read_bytes()
+if '--client' in sys.argv:
+    from hashlib import sha256
+    jar=root/'artifacts/riftbound-0.6.0.jar'
+    assert sha256(jar.read_bytes()).hexdigest()==jar.with_suffix('.jar.sha256').read_text().split()[0]
+    e=root/'evidence/v0.6.0'
+    def log(name,*markers):
+        raw=(e/(name+'.log')).read_text(encoding='utf8')
+        assert 'All dimensions are saved' in raw
+        for m in markers:assert '[Server] '+m in raw,(name,m)
+        return raw
+    guard=log('guard','UNLOADED','DOWN_PLAYER')
+    mobile=log('mobile','UNLOADED','RAGE','IRON_WIN')
+    for f in (guard,mobile):
+        uid=re.search(r'BEFORE (\[I;[^\]]+\])',f).group(1)
+        assert 'AFTER '+uid in f
+    assert re.search(r'DUEL pound 32 .*? 12.32f 198 ',guard)
+    assert 'IRON_WIN' not in guard
+    assert len(re.findall(r'DUEL pound 32 .*? 20.0f ',mobile))>=3
+    ice=log('crystal','CLEAR_NO_INVASION','SNOW_BIOME','SNOW_INVASION','BREAK_SAFE','RAGE',
+        'CRYSTAL_READY','COST_OK','REVIVED','CRYSTAL_RAGE','CRYSTAL_DOWN','CRYSTAL_REWARD')
+    assert re.search(r'ICE \d+ rise \d+ 330.0f 2',ice)
+    assert re.findall(r'ICE \d+ throw 12 [\d.]+f (\d)',ice)[:3]==['1','0','0']
+    assert re.search(r'ICE 111 throw 38 [^\n]*? 0b *$',ice,re.M)
+    assert re.search(r'ICE 390 pound 17 .*? 1 0b *$',ice,re.M)
+    log('views','GRIEF_OFF','LOOT_OK','NO_DUPLICATE_COST','REPEAT_OK')
+    woods=log('forest','FENCES_DISABLED','FIVE_BOSSES')
+    assert re.search(r'FOREST 410 .*? 104  ',woods)
+    assert re.search(r'FOREST 440 .*? 20.0f   ',woods)
+    last=re.search(r'FOREST 810 \w+ \d+ ([\d.]+f).*?(\[I;[^\]]+\])',woods)
+    restored=log('restore','CLEARED','CRAFTED','GRIEF_OFF','RAIN_SPEED')
+    assert any('RESTORED idle 0 '+last[1] in row and last[2] in row for row in restored.splitlines())
+    print('PASS exact client recordings: guard death, mobile victory, unloaded UUID, rage, frost, crystal cycle, drop, weather, camp protection, reload and crafting')

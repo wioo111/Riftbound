@@ -12,6 +12,6 @@
 
 打印件没有关节。依据肩宽、脚尖方向、躯干前上方颈接头和头部后倾鹿角独立装配，缩短后倾幅度、拉长前臂便于读招。Bedrock 前方 −Z，Y 向上，16 单位/格。髋 (0,16,0)，肩 (±21,51,0)，肘 (±26,37,−4)，腕 (±30,24,−10)，膝 (±10,10,1)，踝 (±10,4,0)，头 (0,63,−18)，角根 (±7,74,−19)。体积毛束逐层收尖，单独的眼睑、瞳孔、下颌、前爪和蹄部。模型含角高约 6.7 格，主体碰撞 2.65 × 4.35，角尖不参与碰撞。
 
-`python tools/generate.py` 重建资源，无须商业素材。生成器 [deerclops.py](../../../tools/bosses/deerclops.py) 与 [survival.py](../../../tools/survival.py)。Blockbench 打开 [几何](../../../src/main/resources/assets/riftbound/geo/deerclops.geo.json)，导入 [动作](../../../src/main/resources/assets/riftbound/animations/deerclops.animation.json) 和 [像素图集](../../../src/main/resources/assets/riftbound/textures/entity/deerclops.png)。24 骨、912 个方块，独立 1024² UV 图集，虹膜与眼部高光有 glowmask。12 条动作含躯干待机、呼吸、眨眼、观察、走、转、吼、挥、砸、拆、受击、死亡。原版监守者、劫掠兽与玻璃音效。无独立尸体实体。
+`python tools/generate.py` 重建资源，无须商业素材。生成器 [deerclops.py](../../../tools/bosses/deerclops.py) 与 [survival.py](../../../tools/survival.py)。Blockbench 打开 [几何](../../../src/main/resources/assets/riftbound/geo/deerclops.geo.json)，导入 [动作](../../../src/main/resources/assets/riftbound/animations/deerclops.animation.json) 和 [像素图集](../../../src/main/resources/assets/riftbound/textures/entity/deerclops.png)。26 骨、938 个方块，独立 1024² UV 图集，虹膜与眼部高光有 glowmask。15 条动作含躯干待机、呼吸、眨眼、观察、走、转、吼、挥、砸、拆、受击、死亡、尸体、晶体复活与投晶。原版监守者、劫掠兽与玻璃音效。尸体复用实体类型，关闭 AI，独立保持倒地姿势。晶体形态使用 deerclops_crystal.png 与独立发光层，左右背晶随存量显示。
 
 首轮尖角断缝与抬臂反向已改为沿折线连续体素与统一俯仰转换。见[多视角](../../../evidence/v0.6.0/screenshots/)和[森林录像](../../../evidence/v0.6.0/forest.mp4)。三维近战仍有视野遮挡。

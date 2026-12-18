@@ -1,0 +1,20 @@
+# 验收与复现
+
+源码 404bef2，构建环境 Minecraft 1.20.1、Forge 47.3.0、Java 17、GeckoLib Forge 4.8.6，生产 JAR SHA-256 `371991a833476fcddc05679fb8d107cd818c90e37f83be0bc9a6128bbb7c9fc1`。使用 `python tools/verify_bosses.py build`、`python tools/verify_bosses.py history`、`python tools/check_deer.py --client`。最后一项读取本次录制的客户端日志。静态和历史检查不会启动游戏。
+
+## 隔离实例
+
+[测试工具](../../../tools/fixtures/winter/) 只用于可丢弃的本地测试档，修改物品、地形、游戏规则和玩家位置。复制 0.5.0 的超平坦测试存档至专用实例的 saves/Milestone，移除副本中的旧 verifyworm 数据包。空白世界重建时使用 Y=63 平面。游戏目录放空标记 winter.lab。mods 只装上述两份 JAR，使用 1120×700，保持失焦继续运行、渲染及模拟距离 5、最大帧率 50、界面比例 2。各用例使用不同副本，只有 restore 从 forest 的保存结果加载。
+
+从仓库根执行 `python tools/fixtures/winter/scenario.py <实例目录> <参数>`。Java 17 编译 Lab.java，在实例目录以含 Premain-Class: Lab 的 manifest 将 Lab.class 打包成 lab.jar。客户端 JVM 增加 `-javaagent:lab.jar`，游戏参数 `--quickPlaySingleplayer Milestone`。把客户端标准输出重定向到实例的 client.log，在该目录同步运行 `python <仓库>/tools/fixtures/winter/drive.py <参数>`。Lab 只注册 Forge 渲染监听并通过原版键位、攻击和配方菜单驱动操作，不改类字节码，不在模组包内。读取 GL 4.5 纹理，frames/ 为上下翻转的 RGBA 原始帧，times.csv 依次为 Unix 毫秒、帧间隔毫秒、累计已截帧数。按采样时长计算帧率，FFmpeg 以 vflip、libx264、yuv420p 编码，无音轨。输入日志与现场日志同名。跨版本映射变化需改工具。系统日志从本地 GB18030 转成 UTF-8。
+
+|参数|观察点与实测录像|
+|---|---|
+|duel|[站桩对照](../../../evidence/v0.6.0/guard.mp4)。召唤后定位至雪块试验场，玩家移出 1024 格，实体卸载，再返回核对 UUID。进攻时仅向前补距离，所有招式都举盾，玩家死亡。|
+|duel mobile|[剑盾移动](../../../evidence/v0.6.0/mobile.mp4)。相同前置，重击时后撤，记录狂暴和击杀。|
+|crystal|[雪夜与复活](../../../evidence/v0.6.0/crystal.mp4)。人为布置雪原、夜间和天气。晴夜对照后开启降雪，观察自然入侵。生成后固定位置，核对拆栏保箱，设为 60 生命后触发狂暴，再以指令结算普通战。原版交互消耗一枚紫水晶碎片，晶体复活 330 生命，记录投晶、再生、狂暴与回响碎片。辅助效果及自动站位见平衡档案。|
+|forest gallery|[森林与同场](../../../evidence/v0.6.0/forest.mp4)。人工树木与森林群系，关闭 breakStructures。弓箭、冻结、眼球伞、五 Boss 同场。第 810 tick 后退出。|
+|restore|[重载与合成](../../../evidence/v0.6.0/restore.mp4)。重载相同 UUID、195.79999 生命，取消攻击。切换和平清场，预置材料打开工作台，通过原版配方书放置并取走两件物品，检查伞在雨中加速。|
+|views|[多视角](../../../evidence/v0.6.0/views.mp4)。困难模式静态检视后打开 AI，关闭 mobGriefing，指令结算玩家击杀，检查进度、眼球和 8 块生牛肉。连续两次使用信号弹仅扣一枚，并再次生成。|
+
+录制的战斗脚本依赖物理时钟，实时输入可能偏移。旧档副本移除了旧测试数据包，Forge 提示缺失 verifyworm 和版本变更，实测六份客户端日志无 ERROR。可见画面与逐 tick 日志各自保留。未做真人盲测、断电注入或从空背包采集全部原料。

@@ -1,3 +1,11 @@
+## 0.6.0 · 2026-12-18
+
+生产代码 404bef2，基线 d6caa68，SHA-256 `371991a833476fcddc05679fb8d107cd818c90e37f83be0bc9a6128bbb7c9fc1`。Java 17、Minecraft 1.20.1、Forge 47.3.0、GeckoLib Forge 4.8.6。build、history、check_deer.py --client 通过。六组 [正式实例测试](docs/bosses/deerclops/test_plan.md) 均由外部自动操作运行，使用专用旧档副本。无真人胜率结论。
+
+铁甲玩家持续架盾，第一记脚下重击由 20 降至 12.32，第四次时死亡。移动组躲过八次重击，击杀前生命 20，盾损耗 63。雪夜触发、复活、投晶、再生、死亡与回响碎片均留有[实测](evidence/v0.6.0/)。正式录像六组共约五分半，1120×700，约 10 fps，无音轨。
+
+AMD Radeon 780M，最大 50 FPS，渲染与模拟距离 5，默认画质和粒子。取 forest.csv 第三列 [80,340) 和 [380,460) 对应单巨鹿与五 Boss 同场，分别 1292 和 264 帧。平均 FPS 为 49.23 / 31.63，平均帧间隔 20.31 / 31.62 ms，P95 为 23.58 / 46.41 ms，P99 为 25.72 / 53.12 ms。监听器、截图、测试数据包和后台负载均计入。短时采样仅供复现。
+
 # 0.5.0 · 世界吞噬怪开发验证
 
 基于 main 7ef2755。Forge 47.3.0、Java 17、Minecraft 1.20.1、GeckoLib 4.8.6。已执行 clean build 与 reobfJar、确定性资源及 JAR 检查，python tools/check_worm.py 已通过。正式启动使用 forgeclient 和两个独立目录，mods 仅含上述依赖及 [0.5.0 JAR](artifacts/riftbound-0.5.0.jar)。两份实测 JAR 与交付文件一致，SHA-256 为 `25bbf2a0c3117e8d2b095e0c3cadc2ebede45c0a320392da450ef1a4338a21f4`。[构建记录](evidence/v0.5.0/build.log)含历史 Eye 日志复核，未重跑旧 Boss 实战。

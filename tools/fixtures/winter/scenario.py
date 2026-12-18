@@ -158,6 +158,8 @@ execute if entity @p run function winterlab:scene''')
     at(12,'difficulty peaceful')
     at(25,'clear @p riftbound:hostile_flare')
     at(25,'clear @p riftbound:eyebrella')
+    at(25,'clear @p bow')
+    at(25,'clear @p arrow')
     at(26,'give @p riftbound:deerclops_eyeball')
     at(26,'give @p minecraft:snow_block')
     at(26,'give @p paper 2')
@@ -349,3 +351,44 @@ say CRYSTAL_READY""")
     fields=[nbt(crystal,k) for k in ['DeerMove','DeerTick','Health','Shards','Enraged']]+[nbt('@p','TicksFrozen')]
     scene.append('tellraw @p ["ICE ",{"score":{"name":"#ice","objective":"frost"}}," ", '+', " ",'.join(fields)+']')
     fn('scene','\n'.join(scene).replace('#t winter','#ice frost'))
+
+if 'views' in sys.argv:
+    fn('load','scoreboard objectives add views dummy')
+    fn('tick',"""execute as @a[tag=!winterviews] at @s run function winterlab:setup
+execute if entity @p run scoreboard players add #camera views 1
+execute if entity @p run function winterlab:scene""")
+    fn('setup',"""tag @s add winterviews
+scoreboard players set #camera views 0
+clear @s
+effect clear @s
+gamerule doMobSpawning false
+gamerule doDaylightCycle false
+gamerule mobGriefing false
+time set noon
+weather clear
+difficulty hard
+gamemode survival @s
+effect give @s resistance infinite 4 true
+fill -40 63 -40 40 63 40 snow_block
+fill -20 64 -20 20 70 20 air
+tp @s 0.5 64 12.5 180 -8
+say VIEW_READY""")
+    scene=[]
+    at(40,'summon riftbound:deerclops 0.5 64 0.5 {NoAI:1b,Rotation:[0f,0f]}')
+    at(108,'tp @p 12.5 64 0.5 90 -8')
+    at(168,'tp @p 0.5 64 -11.5 0 -8')
+    at('228..287','tp @p -7.5 73 8.5 -135 32')
+    at(288,'tp @p 0.5 64 11.5 180 -8')
+    at(299,'fill -3 64 5 3 64 5 oak_fence')
+    at(300,'data merge entity '+d+' {NoAI:0b,Camp:20544L}')
+    at(390,'tp @p 0.5 64 3.5 180 -17')
+    at(450,'execute if block 0 64 5 oak_fence run say GRIEF_OFF')
+    at(455,'damage '+d+' 500 minecraft:player_attack by @p')
+    at(460,'execute as @e[type=item] run tp @s @p')
+    at(490,'execute if entity @p[advancements={riftbound:long_winter=true},nbt={Inventory:[{id:"riftbound:deerclops_eyeball",Count:1b},{id:"minecraft:beef",Count:8b}]}] run say LOOT_OK')
+    at(500,'item replace entity @p weapon.mainhand with riftbound:hostile_flare 3')
+    at(503,'say REPEAT')
+    at(530,'execute if entity @p[nbt={SelectedItem:{id:"riftbound:hostile_flare",Count:2b}}] run say NO_DUPLICATE_COST')
+    at(640,'execute if entity @e[type=riftbound:deerclops,nbt={WinterEvent:1b}] run say REPEAT_OK')
+    at(650,'say VIEW_DONE')
+    fn('scene','\n'.join(scene).replace('#t winter','#camera views'))
