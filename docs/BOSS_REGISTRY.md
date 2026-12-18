@@ -12,3 +12,6 @@
 每次开发在对应档案记录版本、分支或提交、技术依赖、来源与许可、结果及证据链接、遗留问题。状态至少能区分设计中、实现中、开发客户端已验证、正式包已验证和已交付。工作区或草稿 PR 的改动单列。
 
 0.4.0 草稿 · 克苏鲁之眼 `riftbound:eye_of_cthulhu` 与克苏鲁之仆 `riftbound:servant_of_cthulhu`。[档案](bosses/eye_of_cthulhu/) · [CC BY 4.0 来源](../art/eye_of_cthulhu/ATTRIBUTION.md) · [单人实测](../evidence/v0.4.0/)。
+
+
+0.7.0 在霜岩守卫、裂隙鳐和克苏鲁之眼的既有奖励上新增魔力用途。后续 Boss 奖励依 [玩家成长架构](progression/architecture.md) 接入同一魔力池。

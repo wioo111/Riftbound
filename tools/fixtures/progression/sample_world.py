@@ -4,6 +4,7 @@ from collections import Counter
 import gzip
 from io import BytesIO
 import json
+import math
 from pathlib import Path
 import struct
 import zlib
@@ -73,6 +74,23 @@ def collect(world):
         offset = (y % 16 // 4) * 16 + (z % 16 // 4) * 4 + (x % 16 // 4)
         return str(biomes["palette"][palette_index(biomes, offset, 1)])
 
+    approaches = []
+    for x, y, z in positions:
+        if biome(x, y, z) not in {"minecraft:lush_caves", "minecraft:dripstone_caves"}:
+            continue
+        for dx, dz in ((0, 2), (0, -2), (2, 0), (-2, 0)):
+            px, pz = x + dx, z + dz
+            if not all(state(px, head, pz) in AIR for head in (y, y + 1)):
+                continue
+            if state(px, y - 1, pz) in AIR | {"minecraft:water", "minecraft:lava", None}:
+                continue
+            if not all(state(x + dx // 2, head, z + dz // 2) in AIR for head in (y, y + 1)):
+                continue
+            yaw = math.degrees(math.atan2(dx, -dz))
+            pitch = math.degrees(math.atan2(1.09, 2))
+            approaches.append({"crystal": [x, y, z], "player": [px + .5, y, pz + .5, round(yaw, 2), round(pitch, 2)]})
+            break
+
     faces = [sum(state(x + dx, y + dy, z + dz) in AIR for dx, dy, dz in NEIGHBORS)
              for x, y, z in positions]
     return {"full_chunks": generated, "crystals": len(positions),
@@ -81,7 +99,7 @@ def collect(world):
             "at_least_three_open_faces": sum(faces[i] >= 3 for i in range(len(faces))),
             "y": [min(y for x, y, z in positions), max(y for x, y, z in positions)] if positions else [],
             "biomes": Counter(biome(*position) for position in positions),
-            "positions": sorted(positions)}
+            "approaches": approaches, "positions": sorted(positions)}
 
 
 if __name__ == "__main__":

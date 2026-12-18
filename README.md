@@ -1,5 +1,12 @@
 # Riftbound · 0.4.0 预览版
 
+## 0.7.0 玩家成长与魔力
+
+[安装 JAR](artifacts/riftbound-0.7.0.jar) · [SHA-256](artifacts/riftbound-0.7.0.jar.sha256) · [玩法](docs/progression/design.md) · [验收](docs/progression/test_plan.md)
+
+将 JAR 与 GeckoLib Forge 4.8.6 放到 Minecraft 1.20.1 / Forge 47.3.0 实例的 `mods` 目录，使用 Java 17。既有世界可继续使用，生命水晶在新生成地下区块出现。普通生存从 20 HP 和 20 MP 开始。地下生命水晶提升原版红心；夜间坠星与紫晶、青金石制成魔力水晶。第一次拿起施法装备或提高魔力上限后，饥饿条上方显示蓝色魔力星。
+
+
 [下载 Riftbound 0.4.0](artifacts/riftbound-0.4.0.jar) · [双形态六视角](evidence/v0.4.0/forms.mp4) · [铁甲第一人称战斗](evidence/v0.4.0/duel.mp4) · [困难四连冲](evidence/v0.4.0/hard.mp4)
 
 在 Minecraft Java 1.20.1、Forge 47.3.0、Java 17 的单人实例中安装本版与 [GeckoLib Forge 4.8.6](https://modrinth.com/mod/geckolib/version/l8N3pwg6)。先备份存档，移出旧版模组。只保留一份 Riftbound。

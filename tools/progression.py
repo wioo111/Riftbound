@@ -129,16 +129,29 @@ def art():
     path.replace(path.with_suffix(".mcmeta"))
 
     elements = []
+    # Tapered heart cross-sections. Each step occupies a separate height band, so
+    # neighboring crystal faces do not fight for the same depth in the block renderer.
     for low, high, texture, tilt in [
         ([1, 0, 3], [15, 2, 13], "rock", 0), ([3, 2, 4], [13, 3, 12], "rock", 0),
-        ([6, 2, 5], [10, 8, 11], "gem", 0), ([4, 5, 5], [12, 9, 11], "gem", 0),
-        ([2.5, 7, 5], [7.5, 13, 11], "gem", -22.5), ([8, 7, 5], [13, 13, 11], "gem", 22.5),
-        ([2.5, 8, 6], [6, 11, 10], "gem", 0), ([10, 8, 6], [13.5, 11, 10], "gem", 0),
+        ([7, 3, 7], [9, 4.5, 9], "gem", 0),
+        ([6, 4.5, 6.4], [10, 6, 9.6], "gem", 0),
+        ([4.7, 6, 5.8], [11.3, 7.5, 10.2], "gem", 0),
+        ([3.4, 7.5, 5.2], [12.6, 9, 10.8], "gem", 0),
+        ([2.5, 9, 4.7], [13.5, 10.5, 11.3], "gem", 0),
+        ([2.5, 10.5, 4.8], [7.5, 12, 11.2], "gem", 0),
+        ([8.5, 10.5, 4.9], [13.5, 12, 11.1], "gem", 0),
+        ([3.3, 11.5, 5.2], [7.0, 13.2, 10.6], "gem", -22.5),
+        ([9, 11.5, 5.1], [12.7, 13.2, 10.7], "gem", 22.5),
     ]:
-        element = {"from": low, "to": high, "faces": {face: {"texture": "#" + texture, "uv": [0, 0, 16, 16]}
-            for face in ("up", "down", "north", "south", "east", "west")}}
+        x0, y0, z0 = low
+        x1, y1, z1 = high
+        uv = {"north": [16 - x1, 16 - y1, 16 - x0, 16 - y0], "south": [x0, 16 - y1, x1, 16 - y0],
+              "up": [x0, z0, x1, z1], "down": [x0, 16 - z1, x1, 16 - z0],
+              "west": [z0, 16 - y1, z1, 16 - y0], "east": [16 - z1, 16 - y1, 16 - z0, 16 - y0]}
+        element = {"from": low, "to": high, "faces": {face: {"texture": "#" + texture, "uv": coords}
+                                                    for face, coords in uv.items()}}
         if tilt:
-            element["rotation"] = {"origin": [8, 8, 8], "axis": "z", "angle": tilt, "rescale": False}
+            element["rotation"] = {"origin": [(x0 + x1) / 2, y0, (z0 + z1) / 2], "axis": "z", "angle": tilt, "rescale": False}
         elements.append(element)
     block = "riftbound:block/life_crystal_block"
     write(ASSETS, "models/block/life_crystal_block", {"parent": "minecraft:block/block",

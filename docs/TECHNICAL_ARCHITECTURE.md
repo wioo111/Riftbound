@@ -64,3 +64,8 @@
 - 守卫读取早期 `SlamNext`，保留生命、阶段、冰甲、动作历史和技能冷却。中途保存以恢复时间代替未完成动作，避免加载重播攻击。
 - 裂隙鳐保存 `RaySecond`、`Molted`、可选 `MoltAge` 和 `Refocus`。0.3.0 的未完成冲刺在重载后取消，保留蜕变进度，清理旧幼鳐。后续状态变动须用真实旧档副本验证。
 - 测试覆盖 UUID、生命、阶段、物品和进度，检查攻击中途、转换前后、召唤物存在时保存退出。检测重复伤害、重复发奖和孤立召唤物。
+
+
+## 玩家成长
+
+`progression/PlayerProgression` 持有玩家 Capability 和唯一的服务端魔力入口。Boss 奖励通过 `getMana`、`getMaxMana`、`getManaRatio`、`canConsumeMana`、`tryConsumeMana`、`restoreMana` 与成长计数取得状态。物品用 `cast` 统一应用附魔折扣、最低消耗和冷却。注册与协议见 [玩家成长架构](progression/architecture.md)。`EncounterScheduler.naturalCandidate` 为独眼巨鹿和坠星提供相同的低频候选轮转。

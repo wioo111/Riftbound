@@ -57,6 +57,28 @@ public final class ProgressionProbe {
                     Method use = minecraft.getDeclaredMethod("m_91277_");
                     use.setAccessible(true);
                     use.invoke(client);
+                } else if (line.startsWith("select ")) {
+                    Object player = minecraft.getField("f_91074_").get(client);
+                    Object inventory = call(player, "m_150109_");
+                    inventory.getClass().getField("f_35977_").setInt(inventory, Integer.parseInt(line.substring(7)));
+                } else if (line.startsWith("hold_")) {
+                    boolean attack = line.startsWith("hold_attack");
+                    boolean sneak = line.startsWith("hold_sneak");
+                    Object opts = minecraft.getField("f_91066_").get(client);
+                    Object key = opts.getClass().getField(attack ? "f_92096_" : sneak ? "f_92090_" : "f_92095_").get(opts);
+                    if (attack && line.endsWith("_on")) {
+                        Method begin = minecraft.getDeclaredMethod("m_202354_");
+                        begin.setAccessible(true);
+                        begin.invoke(client);
+                    }
+                    if (!attack && !sneak && line.endsWith("_on")) {
+                        Method begin = minecraft.getDeclaredMethod("m_91277_");
+                        begin.setAccessible(true);
+                        begin.invoke(client);
+                    }
+                    key.getClass().getMethod("m_7249_", boolean.class).invoke(key, line.endsWith("_on"));
+                } else if (line.startsWith("craft ") || line.equals("take") || line.equals("close")) {
+                    craft(client, line);
                 } else if (line.equals("respawn")) {
                     Object player = minecraft.getField("f_91074_").get(client);
                     player.getClass().getMethod("m_7583_").invoke(player);
@@ -68,6 +90,31 @@ public final class ProgressionProbe {
             }
         } catch (Throwable error) {
             error.printStackTrace();
+        }
+    }
+
+    private static void craft(Object client, String operation) throws Exception {
+        Object player = minecraft.getField("f_91074_").get(client);
+        if (operation.equals("close")) {
+            call(player, "m_6915_");
+            return;
+        }
+        Object menu = player.getClass().getField("f_36096_").get(player);
+        int id = menu.getClass().getField("f_38840_").getInt(menu);
+        if (id <= 0) throw new IllegalStateException("Open a crafting table before placing a recipe");
+        Object game = minecraft.getField("f_91072_").get(client);
+        ClassLoader loader = minecraft.getClassLoader();
+        if (operation.equals("take")) {
+            Class<?> click = loader.loadClass("net.minecraft.world.inventory.ClickType");
+            game.getClass().getMethod("m_171799_", int.class, int.class, int.class, click, playerType)
+                .invoke(game, id, 0, 0, click.getField("QUICK_MOVE").get(null), player);
+        } else {
+            Object manager = call(minecraft.getField("f_91073_").get(client), "m_7465_");
+            Class<?> key = loader.loadClass("net.minecraft.resources.ResourceLocation");
+            Object recipe = ((java.util.Optional<?>) manager.getClass().getMethod("m_44043_", key)
+                .invoke(manager, key.getConstructor(String.class).newInstance("riftbound:" + operation.substring(6)))).orElseThrow();
+            game.getClass().getMethod("m_105217_", int.class, loader.loadClass("net.minecraft.world.item.crafting.Recipe"), boolean.class)
+                .invoke(game, id, recipe, false);
         }
     }
 

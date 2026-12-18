@@ -25,3 +25,10 @@
 详细状态见 [Boss 注册表](BOSS_REGISTRY.md)、[历史测试报告](../TEST_REPORT.md) 和 [已知问题](../KNOWN_ISSUES.md)。
 
 0.4.0 独立分支已接入克苏鲁之眼。重点复核困难四连冲、近景遮挡、夜战可读性和真人难度。
+
+
+## 0.7.0 玩家成长
+
+[成长设计](progression/design.md) · [验收矩阵](progression/test_plan.md) · [数值与实测](progression/balance.md)
+
+成长分支接入主线已有的霜岩守卫、裂隙鳐、克苏鲁之眼与独眼巨鹿。世界吞噬怪继续由 [草稿 PR #7](https://github.com/wioo111/Riftbound/pull/7) 单独评审。未来的 Boss 奖励调用统一魔力接口，成长数据和原版进度也可作为自然遭遇的资格条件。
