@@ -186,10 +186,15 @@ def recipes():
                     "ingredients": [{"item": resource_id(part)} for part in recipe], "result": result}
             unlock = resource_id(recipe[0])
         write(DATA, "recipes/" + item, data)
-        write(DATA, "advancements/recipes/" + item, {"parent": "minecraft:recipes/root", "criteria": {
-            "material": {"trigger": "minecraft:inventory_changed", "conditions": {"items": [{"items": [unlock]}]}},
-            "known": {"trigger": "minecraft:recipe_unlocked", "conditions": {"recipe": resource_id(item)}}},
-            "requirements": [["material", "known"]], "rewards": {"recipes": [resource_id(item)]}})
+        def obtained(material):
+            return {"trigger": "minecraft:inventory_changed", "conditions": {"items": [{"items": [material]}]}}
+        criteria = {"material": obtained(unlock),
+            "known": {"trigger": "minecraft:recipe_unlocked", "conditions": {"recipe": resource_id(item)}}}
+        if item == "starlight_staff":
+            # Taking a starter staff from crafting or a chest should teach its later upgrade.
+            criteria["starter_staff"] = obtained(resource_id("amethyst_staff"))
+        write(DATA, "advancements/recipes/" + item, {"parent": "minecraft:recipes/root", "criteria": criteria,
+            "requirements": [list(criteria)], "rewards": {"recipes": [resource_id(item)]}})
     for item in ("life_crystal", "mana_crystal"):
         write(DATA, "advancements/" + item + "_used", {
             "display": {"icon": {"item": resource_id(item)},
@@ -248,13 +253,30 @@ STRINGS = {
     "item.riftbound.starlight_bolt": ("星辉魔弹", "Starlight Bolt"),
     "entity.riftbound.magic_bolt": ("魔弹", "Magic Bolt"),
     "entity.riftbound.falling_star": ("正在坠落的星光", "Falling Starlight"),
-    "item.riftbound.amethyst_staff.hint": ("右键发射一枚紫晶弹", "Use to fire an arcing amethyst bolt"),
-    "item.riftbound.starlight_staff.hint": ("星光远射，命中时波及周围敌人", "Long-range star bolt that scatters on impact"),
-    "item.riftbound.rift_wing.hint": ("跳起后右键向前推进，每次离地可用一次", "Use in the air for one forward burst per jump"),
-    "item.riftbound.iris_focus.hint": ("右键短暂标出附近的敌对生物", "Use to briefly outline nearby hostiles"),
-    "riftbound.progression.frost_hint": ("潜行右键施放强化霜风，消耗 %s 魔力", "Sneak and use for enhanced frostwind (%s MP)"),
-    "riftbound.progression.life_hint": ("永久增加 1 颗心，可使用 10 次", "Permanently grants one heart, up to ten uses"),
-    "riftbound.progression.mana_hint": ("永久增加 20 魔力，可使用 9 次", "Permanently grants 20 MP, up to nine uses"),
+    "item.riftbound.amethyst_staff.hint": ("右键发射紫晶弹 · %s 魔力", "Use: fire an arcing amethyst bolt · %s MP"),
+    "item.riftbound.starlight_staff.hint": ("右键远射星光，命中后溅射 · %s 魔力", "Use: fire a long-range splash bolt · %s MP"),
+    "item.riftbound.rift_wing.hint": ("离地右键向前推进 · %s 魔力；每次离地一次", "Use while airborne: forward burst · %s MP; once per jump"),
+    "item.riftbound.iris_focus.hint": ("右键标出 22 格内的敌人 · %s 魔力", "Use: outline hostiles within 22 blocks · %s MP"),
+    "riftbound.progression.iris_night": ("潜行右键获得 60 秒夜视 · 0 魔力", "Sneak + use: night vision for 60s · 0 MP"),
+    "riftbound.progression.iris_shared_cooldown": ("两种用法共用冷却：感知 8 秒，夜视 90 秒", "Modes share a cooldown: sense 8s, night vision 90s"),
+    "riftbound.progression.iris_already_lit": ("现有夜视更久，无需重新施放", "Your existing night vision lasts longer; nothing spent."),
+    "item.riftbound.night_iris.hint": ("右键获得 60 秒夜视 · 0 魔力", "Use: night vision for 60s · 0 MP"),
+    "riftbound.progression.night_iris_upgrade": ("配方书：寻影虹瞳保留夜视；感知需 25 魔力（节流可减免）", "Recipe Book: Seeking Iris keeps night vision; sense costs 25 MP before Efficiency"),
+    "item.riftbound.glacier_heart.hint": ("配方书：制作能释放霜风的凛冬裂刃", "Recipe Book: craft a frostwind Rimeblade"),
+    "item.riftbound.rift_fin.hint": ("配方书：制作空中推进用的流风鳐翅", "Recipe Book: craft Rift Wings for air dashes"),
+    "item.riftbound.shadow_scale.hint": ("配方书：9 片暗影鳞片可合成 1 颗钻石", "Recipe Book: craft one diamond from nine Shadow Scales"),
+    "item.riftbound.deerclops_eyeball.hint": ("配方书：制作减轻冻伤的眼球伞", "Recipe Book: craft an Eyebrella for frost protection"),
+    "item.riftbound.sky_lure.hint": ("非和平难度，向露天方块右键召唤裂隙鳐", "Use on an open-sky block in non-Peaceful to summon the Rift Ray"),
+    "item.riftbound.suspicious_lens.hint": ("非和平难度，露天夜晚右键召唤克苏鲁之眼", "Use outside at night in non-Peaceful to summon the Eye of Cthulhu"),
+    "item.riftbound.worm_food.hint": ("非和平难度，站在地面右键召唤世界吞噬怪", "Use from solid ground in non-Peaceful to summon Eater of Worlds"),
+    "item.riftbound.hostile_flare.hint": ("非和平难度，在主世界露天站稳，右键引来独眼巨鹿", "Use on open Overworld ground in non-Peaceful to call Deerclops"),
+    "item.riftbound.eyebrella.hint": ("拿在手里防冻；下雨露天时短暂加速", "Hold to prevent freezing; move faster in rain"),
+    "item.riftbound.fallen_star.hint": ("配方书：制作魔力水晶或星辉法杖；也能酿造魔力药水", "Recipe Book: craft Mana Crystals or a Starlight Staff; also used in brewing"),
+    "riftbound.progression.frost_hint": ("潜行右键释放更远、更宽的霜风 · %s 魔力", "Sneak + use: longer, wider frostwind · %s MP"),
+    "riftbound.progression.life_hint": ("右键永久增加 1 颗心，最多 10 次", "Use to permanently gain one heart, up to ten times"),
+    "riftbound.progression.mana_hint": ("右键永久增加 20 魔力，最多 9 次", "Use to permanently gain 20 MP, up to nine times"),
+    "riftbound.progression.life_full_hint": ("生命成长满阶后右键不会消耗水晶", "At the growth limit, use does not consume the crystal"),
+    "riftbound.progression.mana_full_hint": ("满阶后不会消耗；可用于酿造魔力扩容药水", "At the growth limit, use does not consume it; brew Mana Expansion instead"),
     "riftbound.progression.life_grown": ("生命上限提高至 %s", "Maximum health increased to %s"),
     "riftbound.progression.mana_grown": ("魔力上限提高至 %s", "Maximum mana increased to %s"),
     "riftbound.progression.life_limit": ("已达到生命水晶使用上限", "Life Crystal limit reached"),

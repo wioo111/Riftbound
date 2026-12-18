@@ -45,8 +45,20 @@ for lang,strings in {
           'item.riftbound.frost_sigil','item.riftbound.glacier_heart','item.riftbound.rimeblade',
           'riftbound.kill.title','riftbound.kill.description','riftbound.blocked']
     texts=dict(zip(keys,strings))
+    texts.update({k:v[lang=='en_us'] for k,v in {
+        'entity.riftbound.king_slime':('史莱姆王', 'King Slime'),
+        'entity.riftbound.crown_slime':('王冠小史莱姆', 'Crown Slime'),
+        'item.riftbound.king_slime_spawn_egg':('史莱姆王刷怪蛋', 'King Slime Spawn Egg'),
+        'item.riftbound.slime_crown':('史莱姆皇冠', 'Slime Crown'),
+        'item.riftbound.gel_hopper':('凝胶弹跳鞍', 'Gel Hopper'),
+        'riftbound.king_slime.blocked':('在非和平难度寻找宽敞的干燥平地，远离其他史莱姆王。', 'Find dry, clear ground on non-Peaceful difficulty, away from other kings.'),
+        'riftbound.king_slime.kill':('王冠着地', 'The Crown Falls'),
+        'riftbound.king_slime.desc':('引开史莱姆王的重压，再击败它。', "Evade King Slime's body slam and defeat it."),
+        'riftbound.king_slime.crown_hint':('在开阔平地使用，召唤史莱姆王。', 'Use on open ground to summon King Slime.'),
+        'riftbound.king_slime.hopper_hint':('在地面使用，朝面向弹跳；短时间内减轻一次落地伤害。', 'Use from the ground to bounce forward and soften one landing shortly after.'),
+    }.items()})
     texts['riftbound.sigil.hint']='在开阔地面使用，召唤霜岩守卫' if lang=='zh_cn' else 'Use on open ground to summon a Froststone Guardian'
-    texts['riftbound.blade.hint']='右键释放霜风，减速前方敌人 3 秒，冷却 5 秒' if lang=='zh_cn' else 'Use to chill enemies ahead for 3s. Cooldown 5s.'
+    texts['riftbound.blade.hint']='右键释放近距霜风，减速 3 秒 · 0 魔力' if lang=='zh_cn' else 'Use: short frostwind slows enemies for 3s · 0 MP'
     texts.update({k:v[lang=='en_us'] for k,v in {
         'entity.riftbound.servant_of_cthulhu':('克苏鲁之仆','Servant of Cthulhu'),
         'entity.riftbound.eye_of_cthulhu':('克苏鲁之眼','Eye of Cthulhu'),
@@ -96,6 +108,13 @@ for lang,strings in {
       ('riftbound.eater.kill','斩尽千节','Last Link'),
       ('riftbound.eater.desc','消灭世界吞噬怪的所有分裂体','Defeat every fragment of the Eater of Worlds')]:
         texts[key]=zh if lang=='zh_cn' else en
+    texts.update({
+        'block.riftbound.corruption_seal': '裂谷封印' if lang == 'zh_cn' else 'Rift Seal',
+        'riftbound.corruption.warning': '裂谷响起低鸣。五秒后封印破开，请后退到宽阔处。' if lang == 'zh_cn' else 'A low rumble fills the rift. The seal opens in five seconds; step out into open ground.',
+        'riftbound.corruption.busy': '封印暂不能开启：找宽敞干燥处、避开已有吞噬怪，并确认非和平难度。' if lang == 'zh_cn' else 'The seal will not open: use non-Peaceful difficulty, keep the space above it dry and clear, and wait for any nearby Eater to leave.',
+        'riftbound.corruption.spent': '这处封印已经碎裂。蠕虫诱饵仍可再次挑战。' if lang == 'zh_cn' else 'This seal has already broken. Worm Food can still summon another fight.',
+        'riftbound.corruption.interrupted': '裂谷重归沉寂。封印仍在，可再试。' if lang == 'zh_cn' else 'The rift falls quiet. The unbroken seal can be tried again.',
+    })
     for key,zh,en in [
         ('entity.riftbound.deerclops','独眼巨鹿','Deerclops'),
         ('item.riftbound.deerclops_spawn_egg','独眼巨鹿刷怪蛋','Deerclops Spawn Egg'),
@@ -110,6 +129,65 @@ for lang,strings in {
         ('riftbound.deer.fail','需要非和平主世界、露天地面和空旷的周边，且没有其他巨鹿入侵','Find open ground in a non-peaceful Overworld without an active invasion'),
         ('riftbound.deer.kill','熬过长冬','Outlast the Winter'),
         ('riftbound.deer.desc','击败独眼巨鹿，制作眼球伞抵御严寒','Defeat Deerclops and craft an Eyebrella against the cold')]:
+        texts[key]=zh if lang=='zh_cn' else en
+    for key,zh,en in [
+        ('entity.riftbound.brain_of_cthulhu','克苏鲁之脑','Brain of Cthulhu'),
+        ('entity.riftbound.brain_guard','血瞳守卫','Crimson Watcher'),
+        ('item.riftbound.brain_of_cthulhu_spawn_egg','克苏鲁之脑刷怪蛋','Brain of Cthulhu Spawn Egg'),
+        ('item.riftbound.bloody_spine','血腥脊骨','Bloody Spine'),
+        ('item.riftbound.neural_tissue','血红脑组织','Neural Tissue'),
+        ('entity.riftbound.moon_lord','月亮领主','Moon Lord'),
+        ('entity.riftbound.moon_true_eye','克苏鲁真眼','True Eye of Cthulhu'),
+        ('item.riftbound.moon_lord_spawn_egg','月亮领主刷怪蛋','Moon Lord Spawn Egg'),
+        ('item.riftbound.celestial_sigil','天界符文','Celestial Sigil'),
+        ('item.riftbound.luminite_shard','夜明碎片','Luminite Shard'),
+        ('item.riftbound.lunar_ward','月华护符','Lunar Ward'),
+        ('riftbound.moon.end_only','在非和平难度下前往末地','Use in the End on non-Peaceful difficulty'),
+        ('riftbound.moon.near','附近已有月亮领主','A Moon Lord is already nearby'),
+        ('riftbound.moon.space','前方空间不足。找一片干燥空地，留出两侧和头顶的位置','Find a dry clearing with room above and to both sides'),
+        ('riftbound.moon.protected','抗性仍在生效，未消耗魔力','Resistance is already active; no mana spent'),
+        ('riftbound.moon.sigil_hint','末地使用：攻击睁开的三只眼，再攻击露出的核心','Use in the End: strike the three open eyes, then the exposed core'),
+        ('riftbound.moon.ward_hint','使用消耗 12 魔力，获得 4 秒抗性；冷却 9 秒','Use: 12 mana for 4 seconds of Resistance; 9 seconds cooldown'),
+        ('riftbound.moon.kill','月光熄灭','Break the Moon'),
+        ('riftbound.moon.desc','击破三眼与核心，击败月亮领主','Defeat the Moon Lord by breaking its three eyes and exposed core'),
+        ('item.riftbound.misdirection_focus','错位法器','Misdirection Focus'),
+        ('riftbound.brain.depth','去主世界 Y≤35 的非和平地下洞窟','Find an Overworld cave at Y≤35 in non-Peaceful difficulty'),
+        ('riftbound.brain.space','地下空间太小，找一处干燥开阔的洞窟','Find a larger, dry chamber with room for the guards'),
+        ('riftbound.brain.near','附近已有克苏鲁之脑','A Brain of Cthulhu is already nearby'),
+        ('riftbound.brain.blink','路径或落点不安全，未消耗魔力','Unsafe path or destination; no mana spent'),
+        ('riftbound.brain.kill','看破幻象','See Through'),
+        ('riftbound.brain.desc','击败克苏鲁之脑','Defeat the Brain of Cthulhu')]:
+        texts[key]=zh if lang=='zh_cn' else en
+    for key,zh,en in [
+        ('entity.riftbound.the_destroyer', '毁灭者', 'The Destroyer'),
+        ('entity.riftbound.destroyer_segment', '毁灭者体节', 'Destroyer Segment'),
+        ('entity.riftbound.destroyer_probe', '毁灭者探测怪', 'Destroyer Probe'),
+        ('item.riftbound.the_destroyer_spawn_egg', '毁灭者刷怪蛋', 'Destroyer Spawn Egg'),
+        ('item.riftbound.mechanical_worm', '机械蠕虫', 'Mechanical Worm'),
+        ('item.riftbound.destroyer_prism', '机械棱镜', 'Mechanical Prism'),
+        ('item.riftbound.prism_lance', '棱镜激光枪', 'Prism Lance'),
+        ('item.riftbound.prism_lance.hint', '发射红色光束，方块可阻挡', 'Fire a red beam that stops at blocks'),
+        ('riftbound.destroyer.arrived', '地下响起了机械轰鸣', 'Mechanical rumbling rises from underground'),
+        ('riftbound.destroyer.night', '只能在主世界夜间启动机械蠕虫', 'Activate the Mechanical Worm at night in the Overworld'),
+        ('riftbound.destroyer.blocked', '请在非和平难度站稳，远离已有毁灭者', 'Stand on solid ground in non-Peaceful away from any Destroyer'),
+        ('riftbound.destroyer.title', '熄灭红光', 'Lights Out'),
+        ('riftbound.destroyer.desc', '击败毁灭者，制作棱镜激光枪', 'Defeat the Destroyer and craft a Prism Lance'),
+    ]:
+        texts[key]=zh if lang=='zh_cn' else en
+    for key,zh,en in [
+        ("entity.riftbound.eidolon_wyrm","成年幻海妖龙","Adult Eidolon Wyrm"),
+        ("entity.riftbound.eidolon_young","幼年幻海妖龙","Young Eidolon Wyrm"),
+        ("item.riftbound.eidolon_wyrm_spawn_egg","成年幻海妖龙刷怪蛋","Adult Eidolon Wyrm Spawn Egg"),
+        ("item.riftbound.abyssal_conch","深渊螺号","Abyssal Conch"),
+        ("item.riftbound.eidolon_scale","幻海鳞","Eidolon Scale"),
+        ("item.riftbound.abyssal_focus","幻海法器","Abyssal Focus"),
+        ("riftbound.wyrm.call.peaceful","和平难度下无法召唤幻海妖龙","Eidolon Wyrms cannot be summoned in Peaceful"),
+        ("riftbound.wyrm.call.depth","潜入主世界深海，并在距海平面至少十格的水下吹奏","Dive at least ten blocks below sea level in a deep Overworld ocean to sound the conch"),
+        ("riftbound.wyrm.call.near","附近已经有一只成年幻海妖龙","An Adult Eidolon Wyrm is already nearby"),
+        ("riftbound.wyrm.call.water","周围没有可供妖龙出现的开阔深水","No open deep water nearby for the wyrm"),
+        ("riftbound.wyrm.focus.water","需离开载具，面朝畅通的水下通道","Dismount and face a clear underwater passage"),
+        ("riftbound.wyrm.kill","沉寂深渊","Silence of the Abyss"),
+        ("riftbound.wyrm.desc","在深海击败成年幻海妖龙","Defeat an Adult Eidolon Wyrm in the deep ocean")]:
         texts[key]=zh if lang=='zh_cn' else en
     save('lang/'+lang+'.json',texts)
 

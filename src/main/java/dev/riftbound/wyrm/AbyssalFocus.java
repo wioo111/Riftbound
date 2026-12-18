@@ -1,0 +1,50 @@
+package dev.riftbound.wyrm;
+
+import dev.riftbound.progression.PlayerProgression;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResultHolder;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Rarity;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.Vec3;
+
+public final class AbyssalFocus extends Item {
+    AbyssalFocus() { super(new Properties().durability(192).rarity(Rarity.EPIC)); }
+
+    @Override public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
+        var stack=player.getItemInHand(hand);
+        if (level.isClientSide) return InteractionResultHolder.success(stack);
+        if (!(player instanceof ServerPlayer user) || user.isPassenger() || !user.isUnderWater())
+            return fail(player,stack);
+        Vec3 dir=user.getLookAngle().normalize();
+        // Check already-loaded water, clear blocks and world border before paying any mana.
+        for (int i=1;i<=6;i++) {
+            Vec3 shift=dir.scale(.45*i);
+            var box=user.getBoundingBox().move(shift);
+            if (!EidolonWyrm.loaded(level,box) || !level.getWorldBorder().isWithinBounds(box)
+                || !level.noCollision(user,box) || !EidolonWyrm.fullyWet(level,user.position().add(shift),.7))
+                return fail(player,stack);
+        }
+        if (!PlayerProgression.cast(user,stack,20,72)) return InteractionResultHolder.fail(stack);
+        user.setDeltaMovement(dir.scale(1.55).add(0,.04,0));
+        user.hurtMarked=true;
+        stack.hurtAndBreak(1,user,p->p.broadcastBreakEvent(hand));
+        user.serverLevel().sendParticles(ParticleTypes.BUBBLE,user.getX(),user.getY()+.35,user.getZ(),24,.25,.3,.25,.12);
+        level.playSound(null,user.blockPosition(),SoundEvents.CONDUIT_AMBIENT,SoundSource.PLAYERS,1.3f,1.35f);
+        return InteractionResultHolder.consume(stack);
+    }
+
+    public int getEnchantmentValue() { return 16; }
+
+    private static InteractionResultHolder<ItemStack> fail(Player player,ItemStack stack) {
+        player.displayClientMessage(Component.translatable("riftbound.wyrm.focus.water"),true);
+        return InteractionResultHolder.fail(stack);
+    }
+}

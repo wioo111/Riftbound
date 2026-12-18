@@ -7,7 +7,7 @@ import net.minecraft.world.item.*;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 
-final class SuspiciousLens extends Item {
+final class SuspiciousLens extends HintedItem {
     SuspiciousLens() { super(new Properties().stacksTo(16).rarity(Rarity.UNCOMMON)); }
     @Override public InteractionResultHolder<ItemStack> use(Level level,Player p,InteractionHand hand) {
         var stack=p.getItemInHand(hand);

@@ -33,6 +33,7 @@ def verify_build():
         if "=" in line and not line.lstrip().startswith("#")
     )
     jar = ROOT / "build" / "libs" / f"{properties['mod_id']}-{properties['mod_version']}.jar"
+    check(ROOT, "check_production_inputs.py", ROOT / "build" / "classes" / "java" / "main", jar)
     LOCAL.mkdir(exist_ok=True)
     # check.py regenerates resources. Keep the developer's working copy untouched.
     with TemporaryDirectory(prefix="boss-check-", dir=LOCAL) as temporary:
@@ -45,6 +46,7 @@ def verify_build():
         check(tree, "check.py", jar)
         check(tree, "check_progression.py", jar)
         check(tree, "check_deer.py")
+        check(tree, "check_moon.py", jar)
 
 
 def verify_history():

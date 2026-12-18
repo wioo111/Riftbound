@@ -1,4 +1,14 @@
-# Riftbound
+# Riftbound 0.12.0 · 合体版
+
+[下载唯一安装包](artifacts/riftbound-0.12.0-complete.jar) · [SHA-256](artifacts/riftbound-0.12.0-complete.jar.sha256) · [安装、重建和验收](docs/releases/0.12.0-unified.md) · [世界结构坐标](docs/world/acceptance-2026-12-18.md)
+
+使用 Minecraft Java 1.20.1、Forge 47.3.0、Java 17。把 `riftbound-0.12.0-complete.jar` 放入游戏的 `mods` 目录，移出旧 Riftbound JAR。合体包已内置 GeckoLib 4.8.6，无需为 Riftbound 另装动画库。更新前保留存档备份。
+
+本版包含已有 Boss、史莱姆王、克苏鲁之脑、毁灭者、成年幻海妖龙和月亮领主，以及远古驿站、腐化裂谷、猩红巢域、深海海沟和成长装备减负。世界内容在原版主世界生成，不强制改动已生成区块。
+
+## 历史版本说明
+
+以下旧版下载和安装说明对应原各自版本。
 
 ## 0.7.0 玩家成长与魔力
 
@@ -119,3 +129,9 @@ python tools/verify_bosses.py history
 本页顶部提供 0.4.0 预览包，历史版本一节提供 0.3.1 安装包。各版本的机制与证据见 Boss 注册表。
 
 当前源代码另含 0.6.0-dev 独眼巨鹿。主世界雪地降雪夜间可自然遭遇，也可在非和平主世界露天使用敌对信号弹。材料为雪块、两张纸、火药和红石。皮革装备、营火和眼球伞可防护巨鹿冻结，建筑破坏遵守 `mobGriefing` 和可破坏方块标签。首次击杀后可用一枚紫水晶碎片复活尸体一次。开发版进度见 [独眼巨鹿档案](docs/bosses/deerclops/)。
+
+克苏鲁之脑开发：血腥脊骨在干燥宽敞的主世界地下洞窟主动召唤，克服守卫保护可获得错位法器所需材料。见[详细设计](docs/bosses/brain_of_cthulhu/design.md)。
+
+## 月亮领主开发分支
+
+非和平末地，使用天界符文召唤；攻击三只睁开的眼，再攻击露出的胸腔核心。夜明碎片可合成月华护符，支付原有魔力获得短暂抗性。[生存流程](docs/bosses/moon_lord/design.md) · [实机验收](docs/bosses/moon_lord/test_plan.md)。此项不改变上方历史发行文件。

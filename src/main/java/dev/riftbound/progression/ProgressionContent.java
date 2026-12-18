@@ -2,6 +2,7 @@ package dev.riftbound.progression;
 
 import com.mojang.serialization.Codec;
 import dev.riftbound.Riftbound;
+import dev.riftbound.HintedItem;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -49,7 +50,7 @@ public final class ProgressionContent {
         () -> new BlockItem(LIFE_BLOCK.get(), new Item.Properties().rarity(Rarity.UNCOMMON)));
     public static final RegistryObject<Item> LIFE_CRYSTAL = ITEMS.register("life_crystal", () -> new CrystalItem(true));
     public static final RegistryObject<Item> MANA_CRYSTAL = ITEMS.register("mana_crystal", () -> new CrystalItem(false));
-    public static final RegistryObject<Item> FALLEN_STAR = ITEMS.register("fallen_star", () -> new Item(new Item.Properties().rarity(Rarity.UNCOMMON)));
+    public static final RegistryObject<Item> FALLEN_STAR = ITEMS.register("fallen_star", () -> new HintedItem(new Item.Properties().rarity(Rarity.UNCOMMON)));
     public static final RegistryObject<Item> AMETHYST_STAFF = staff("amethyst_staff", SpellItem.Spell.AMETHYST);
     public static final RegistryObject<Item> STARLIGHT_STAFF = staff("starlight_staff", SpellItem.Spell.STARLIGHT);
     public static final RegistryObject<Item> RAY_WING = staff("rift_wing", SpellItem.Spell.WING);
@@ -80,7 +81,7 @@ public final class ProgressionContent {
         () -> new MagicBrewing.Effect(MagicBrewing.Kind.EXPANSION, 0x8e83eb));
 
     private static final EnchantmentCategory CASTING = EnchantmentCategory.create("riftbound_casting",
-        item -> item instanceof SpellItem || item instanceof dev.riftbound.Rimeblade);
+        item -> item instanceof SpellItem || item instanceof dev.riftbound.Rimeblade || item instanceof dev.riftbound.wyrm.AbyssalFocus);
     private static final EnchantmentCategory MAGIC_DAMAGE = EnchantmentCategory.create("riftbound_magic_damage",
         item -> item instanceof dev.riftbound.Rimeblade || item instanceof SpellItem spell && spell.damages());
     private static final EnchantmentCategory MAGIC_BOLT = EnchantmentCategory.create("riftbound_magic_bolt",
@@ -157,7 +158,7 @@ public final class ProgressionContent {
     }
 
     public static boolean isMagicItem(ItemStack stack) {
-        return stack.getItem() instanceof SpellItem || stack.is(Riftbound.BLADE.get());
+        return stack.getItem() instanceof SpellItem || stack.getItem() instanceof dev.riftbound.wyrm.AbyssalFocus || stack.is(Riftbound.BLADE.get());
     }
 
     public static float spellDamage(net.minecraft.world.entity.player.Player player, ItemStack item, float damage) {

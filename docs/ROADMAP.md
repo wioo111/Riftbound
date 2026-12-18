@@ -32,3 +32,9 @@
 [成长设计](progression/design.md) · [验收矩阵](progression/test_plan.md) · [数值与实测](progression/balance.md)
 
 成长分支接入主线已有的霜岩守卫、裂隙鳐、克苏鲁之眼与独眼巨鹿。世界吞噬怪已通过 [PR #7](https://github.com/wioo111/Riftbound/pull/7) 合入主线，独眼巨鹿战斗扩展沿用同一调度与资源约定。未来的 Boss 奖励调用统一魔力接口，成长数据和原版进度也可作为自然遭遇的资格条件。
+
+克苏鲁之脑（计划 0.9.0）：地下主动召唤、清除守卫解锁真身、瞬移与困难镜像、可合成错位法器；[设计](bosses/brain_of_cthulhu/design.md)。正式发布随本批整合状态确认。
+
+- 0.11.0 成年幻海妖龙接入原版深海手动召唤、三维轨迹和魔力推进，路径同毁灭者共用，血池、技能、奖励独立。见[验收状态](bosses/eidolon_wyrm/test_plan.md)。
+
+月亮领主：开发分支 0.12.0-dev 已实现末地召唤、额/掌弱点、真眼、核心与魔力奖励。[验收矩阵](bosses/moon_lord/test_plan.md)记录自动验证与实机差距。

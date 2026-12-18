@@ -1,0 +1,238 @@
+{
+  "format_version": "1.12.0",
+  "minecraft:geometry": [
+    {
+      "description": {
+        "identifier": "geometry.the_destroyer_probe",
+        "texture_width": 512,
+        "texture_height": 512,
+        "visible_bounds_width": 4,
+        "visible_bounds_height": 4,
+        "visible_bounds_offset": [
+          0,
+          1,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "aim",
+          "pivot": [
+            0,
+            10,
+            0
+          ],
+          "cubes": []
+        },
+        {
+          "name": "carapace",
+          "pivot": [
+            0,
+            10,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -4.5,
+                4.5,
+                -5.0
+              ],
+              "size": [
+                9,
+                7,
+                10
+              ],
+              "uv": [
+                440,
+                78
+              ]
+            },
+            {
+              "origin": [
+                -3.5,
+                10.0,
+                -3.5
+              ],
+              "size": [
+                7,
+                2,
+                7
+              ],
+              "uv": [
+                480,
+                78
+              ]
+            },
+            {
+              "origin": [
+                -3.5,
+                5.5,
+                -6.0
+              ],
+              "size": [
+                7,
+                5,
+                2
+              ],
+              "uv": [
+                0,
+                105
+              ]
+            }
+          ],
+          "parent": "aim"
+        },
+        {
+          "name": "mandible",
+          "pivot": [
+            0,
+            8,
+            -8
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -5.0,
+                4.5,
+                -1.0
+              ],
+              "size": [
+                2,
+                3,
+                6
+              ],
+              "uv": [
+                68,
+                105
+              ]
+            },
+            {
+              "origin": [
+                3.0,
+                4.5,
+                -1.0
+              ],
+              "size": [
+                2,
+                3,
+                6
+              ],
+              "uv": [
+                112,
+                105
+              ]
+            }
+          ],
+          "parent": "carapace"
+        },
+        {
+          "name": "spine",
+          "pivot": [
+            0,
+            17,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -7.5,
+                8.0,
+                -2.5
+              ],
+              "size": [
+                5,
+                2,
+                7
+              ],
+              "uv": [
+                42,
+                105
+              ],
+              "pivot": [
+                -5,
+                9,
+                1
+              ],
+              "rotation": [
+                0,
+                -24,
+                0
+              ]
+            },
+            {
+              "origin": [
+                2.5,
+                8.0,
+                -2.5
+              ],
+              "size": [
+                5,
+                2,
+                7
+              ],
+              "uv": [
+                86,
+                105
+              ],
+              "pivot": [
+                5,
+                9,
+                1
+              ],
+              "rotation": [
+                0,
+                24,
+                0
+              ]
+            }
+          ],
+          "parent": "carapace"
+        },
+        {
+          "name": "lamp",
+          "pivot": [
+            0,
+            10,
+            -2
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -2.0,
+                6.5,
+                -7.0
+              ],
+              "size": [
+                4,
+                3,
+                2
+              ],
+              "uv": [
+                20,
+                105
+              ]
+            },
+            {
+              "origin": [
+                -1.0,
+                7.5,
+                -7.5
+              ],
+              "size": [
+                2,
+                1,
+                1
+              ],
+              "uv": [
+                34,
+                105
+              ]
+            }
+          ],
+          "parent": "carapace"
+        }
+      ]
+    }
+  ]
+}
