@@ -14,4 +14,4 @@
 
 `python tools/generate.py` 重建资源，无须商业素材。生成器 [deerclops.py](../../../tools/bosses/deerclops.py) 与 [survival.py](../../../tools/survival.py)。Blockbench 打开 [几何](../../../src/main/resources/assets/riftbound/geo/deerclops.geo.json)，导入 [动作](../../../src/main/resources/assets/riftbound/animations/deerclops.animation.json) 和 [像素图集](../../../src/main/resources/assets/riftbound/textures/entity/deerclops.png)。26 骨、938 个方块，独立 1024² UV 图集，虹膜与眼部高光有 glowmask。17 条动作含躯干待机、呼吸、眨眼、观察、走、转、吼、挥、砸、拆、受击、死亡、尸体、晶体复活、投晶、双臂砸出冰裂与低头回旋扫角。原版监守者、劫掠兽与玻璃音效。尸体复用实体类型，关闭 AI，独立保持倒地姿势。晶体形态使用 deerclops_crystal.png 与独立发光层，左右背晶随存量显示。
 
-首轮尖角断缝与抬臂反向已改为沿折线连续体素与统一俯仰转换。见[多视角](../../../evidence/v0.6.0/screenshots/)和[森林录像](../../../evidence/v0.6.0/forest.mp4)。三维近战仍有视野遮挡。
+首轮尖角断缝与抬臂反向已改为沿折线连续体素与统一俯仰转换。见[视角检查日志](../../../evidence/v0.6.0/views.log)和[森林场景日志](../../../evidence/v0.6.0/forest.log)。三维近战仍有视野遮挡。

@@ -23,7 +23,7 @@
 
 ## 0.4.0 预览版
 
-[下载 Riftbound 0.4.0](artifacts/riftbound-0.4.0.jar) · [双形态六视角](evidence/v0.4.0/forms.mp4) · [铁甲第一人称战斗](evidence/v0.4.0/duel.mp4) · [困难四连冲](evidence/v0.4.0/hard.mp4)
+[下载 Riftbound 0.4.0](artifacts/riftbound-0.4.0.jar) · [铁甲战斗日志](evidence/v0.4.0/duel.log) · [困难模式日志](evidence/v0.4.0/hard.log)
 
 在 Minecraft Java 1.20.1、Forge 47.3.0、Java 17 的单人实例中安装本版与 [GeckoLib Forge 4.8.6](https://modrinth.com/mod/geckolib/version/l8N3pwg6)。先备份存档，移出旧版模组。只保留一份 Riftbound。
 
@@ -37,9 +37,7 @@
 
 裂隙鳐加入单人生存。抬头看翼姿，顺着青色通道走过双尾划出的裂隙，再追向低空落点出剑。霜岩守卫的技能、物品和旧存档仍可用。
 
-![裂隙鳐召援](evidence/v0.3.1/screenshots/weave.png)
-
-[第一人称生存战](evidence/v0.3.1/duel.mp4) · [测试报告](TEST_REPORT.md) · [验收证据](evidence/v0.3.1)
+[生存战日志](evidence/v0.3.1/duel.log) · [测试报告](TEST_REPORT.md) · [验收证据](evidence/v0.3.1)
 
 ## 安装
 
@@ -59,8 +57,6 @@ Minecraft Java 1.20.1、[Forge 47.3.0](https://files.minecraftforge.net/net/mine
 玩家击杀掉落「流光鳐翅」，首次获得「折翼长空」进度。鳐翅暂无后续装备配方。
 
 ## 霜岩守卫生存路线
-
-![霜岩守卫](evidence/v0.2.0/screenshots/idle.png)
 
 1. 收集两块雪块、两枚铁锭和一枚紫水晶碎片。拾取紫水晶碎片后，配方书解锁霜岩印记。
 2. 在工作台中央放紫水晶碎片，上下放雪块，左右放铁锭。手持印记对准空旷地面的顶面使用。选择非和平难度，建议留出至少 5 格净空和 13 格退路。附近 32 格已有守卫或落点被占用时，召唤会失败并保留印记。
