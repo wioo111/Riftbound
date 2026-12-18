@@ -55,6 +55,12 @@ def sample(sections):
 def panel(boxes,angles,magnify,coord,scale):
     im=Image.new('RGB',(630,335),'#142531')
     d=ImageDraw.Draw(im)
+    if coord is None:
+        points=[rot(p,angles) for cube,_ in boxes for p in cube]
+        low_x=min(p[0] for p in points);high_x=max(p[0] for p in points)
+        low_y=min(p[1] for p in points);high_y=max(p[1] for p in points)
+        scale=min(532/max(1,high_x-low_x),244/max(1,high_y-low_y))
+        coord=(315-(high_x+low_x)*scale/2,153+(high_y+low_y)*scale/2)
     faces=[]
     for cube,col in boxes:
         oriented=[rot(p,angles) for p in cube]
@@ -76,9 +82,9 @@ def main():
     src=sample(16)
     panels=[
      panel(src,(6,0,0),'FRONT - forward jaws and gills',(315,157),4.6),
-     panel(src,(8,92,0),'SIDE - curved torso and taper',(152,141),1.38),
+     panel(src,(8,92,0),'SIDE - curved torso and taper',None,0),
      panel(src,(12,180,0),'BACK - tail fan and dorsal plates',(363,167),3.7),
-     panel(src,(35,73,11),'OBLIQUE - fins and held turning arc',(168,214),1.45),
+     panel(src,(35,73,11),'OBLIQUE - fins and held turning arc',None,0),
      panel(sample(3),(4,-13,0),'CLOSE - off-center swimmer preview',(395,115),8.8)]
     out=Image.new('RGB',(1260,1005),'#0d1d27')
     for i,im in enumerate(panels):out.paste(im,((i%2)*630,(i//2)*335))
