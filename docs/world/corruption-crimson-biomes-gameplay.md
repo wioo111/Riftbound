@@ -26,7 +26,7 @@ world's next launch the live root had the same UUID. Another native use
 left it unchanged and the real seal still tested spent=true. This did not
 test killing, loot, or false seal production rejection again.
 
-## Crimson Brain: summon and duplicate consumption passed; live restart incomplete
+## Crimson Brain: summon and duplicate consumption passed; initial live restart incomplete
 
 In the real dry hall at (-527,-30,33), the fixture gave the player two
 ordinary bloody spines. Two real use inputs produced exactly one root
@@ -36,8 +36,7 @@ the spine in this run.
 
 The initial live query after joining the same save found no Brain. A later
 query was launched after the player had already moved to the Eater seal, so
-it cannot establish an absent nearby loaded boss. Do not mark live
-persistence or another live post-reload use as passed.
+it cannot establish an absent nearby loaded boss. This first attempt did not establish live persistence or post-reload use.
 Read-only inspection of the final Anvil entity regions after the second
 fully saved exit did find the original root UUID, in Overworld chunk (-33,2)
 at approximately (-525.353,-29.867,36.085), with 148 health and 16 persisted
@@ -53,5 +52,23 @@ PNG SHA-256 bcc41e9b58862817914aec1441a3fac124ab8f6c4a0aaa6a9e0905d1575372cb.
 The screenshot was visually checked. The separate Crimson screenshot did
 not complete because the capture driver read an asynchronous PNG too early
 and exited this stage after Corruption. The earlier client debug and
-saved biome proof stand; no pixel-visible Crimson F3 sign-off yet.
+saved biome proof stand. The focused follow-up below captured the missing PNG.
 This is not a performance benchmark.
+
+## Focused follow-up: live Crimson reload and real framebuffer passed
+
+The same test world and same production JAR were reopened again. The fixture
+remained in the real hall in survival and waited for the actual nearby loaded
+entity instead of leaving after the first query. The first-spawn UUID
+[1804618762,-1363063483,-1665621114,-1872624679] resolved unchanged.
+After another real use input there was still only one Brain with that UUID;
+the same single remaining bloody spine was still in hand. The previous
+early/too-distant unsuccessful queries remain recorded above.
+
+After this interaction, a spectator-mode shot of the actual Forge F3
+renderer showed a readable Biome: riftbound:crimson at (-527,-30,33), the
+Brain of Cthulhu bar, and the actual target entity. The 1120×700 PNG was
+visually inspected. SHA-256 2f5453b2b01fdef45b2b9307cdeb6f6efe260e580ae076a8e102212ba1d0acf6.
+The client/integrated server saved all dimensions and exited 0. This supports
+a real reload/no-duplicate interaction at this site; no full fight, crafting,
+or human unguided route was tested.
