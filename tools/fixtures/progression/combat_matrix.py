@@ -13,7 +13,9 @@ from time import monotonic, sleep
 from probe_control import Probe
 
 SEEDS = (12001, 948123, -50119)
-TIMEOUT = 45
+TIMEOUT_TICKS = 900
+WATCHDOG_SECONDS = 90
+STABLE_SECONDS = 7
 OCEAN_SITES = {12001: (352, -544), 948123: (-2336, -416), -50119: (-1104, -1920)}
 BOSSES = {
     "froststone_guardian": ("FroststoneGuardian", "open", "riftbound:rimeblade", "riftbound:amethyst_staff"),
@@ -29,7 +31,8 @@ BOSSES = {
 }
 KITS = ("iron", "diamond", "enchanted_diamond", "netherite", "mod_melee", "mod_magic")
 FIELDS = ("boss", "kit", "seed", "status", "arena", "elapsed_wall_s", "sample_id",
-          "note", "log_start_bytes", "log_end_bytes")
+          "start_tick", "end_tick", "elapsed_server_ticks", "start_hp", "start_max_hp",
+    "start_mp", "start_max_mp", "start_cooldowns", "note", "log_start_bytes", "log_end_bytes")
 DIMENSION = {"end": "minecraft:the_end"}
 TRANSIENT = ("froststone_guardian", "rift_ray", "ray_pup", "eye_of_cthulhu", "servant_of_cthulhu",
              "deerclops", "king_slime", "crown_slime", "eater_of_worlds", "eater_segment", "vile_spit",
@@ -87,37 +90,64 @@ def equipment(probe, kit, special, casting):
                     for slot, piece in (("head", "helmet"), ("chest", "chestplate"), ("legs", "leggings"), ("feet", "boots"))])
     probe.input("select 0")
 
-def combat(probe, name, kit, label, arena):
+def preflight(probe, label, trial):
+    # This delay exceeds the longest weapon cooldown used in the matrix. The
+    # authoritative precheck still rejects slow/failed regen or an unclean actor.
+    sleep(STABLE_SECONDS)
+    probe.input(f"measure {label}_preflight")
+    pattern = (r"PROGRESSION_PROBE " + re.escape(label) +
+               r"_preflight life=(\d+) maxHp=([\d.]+) hp=([\d.]+) manaCrystals=(\d+) "
+               r"mana=([\d.]+) maxMana=(\d+) dimension=.* gameTick=(\d+) cooldowns=(\d+)")
+    match = probe.wait_for_pattern(pattern, 8)
+    life, max_hp, hp, crystals, mana, max_mana, _tick, cooldowns = map(float, match.groups())
+    trial.update(start_hp=hp, start_max_hp=max_hp, start_mp=mana,
+                 start_max_mp=max_mana, start_cooldowns=int(cooldowns))
+    if (life, max_hp, hp, crystals, mana, max_mana, cooldowns) != (0, 20, 20, 0, 20, 20, 0):
+        raise AssertionError("Start gate requires fresh 20/20 HP, 20/20 MP and zero active cooldowns")
+
+def combat(probe, name, kit, label, arena, trial):
     classes, style, sword, spell = BOSSES[name]
     x, y, z, prefix = arena
     target = f"@e[type=riftbound:{name},tag=bench_trial]"
-    # Health, mana and inventory before/after are logged; command-granted supplies
-    # are counted as fixed fixture inputs; no instant heal, damage commands, or TP in combat.
     probe.command(*(prefix + f"kill @e[type=riftbound:{e}]" for e in TRANSIENT))
     probe.command(prefix + "kill @e[type=minecraft:item]", "time set 18000",
-                  prefix + f"tp Dev {x+.5} {y+(style=='water')*6} {z+.5} 0 0")
+                  prefix + f"tp Dev {x+.5} {y+(style=='water')*23} {z+.5} 0 0")
     equipment(probe, kit, sword, spell)
+    preflight(probe, label, trial)
     probe.command("scoreboard players set Dev bdamage 0", "scoreboard players set Dev bdeath 0",
                   "scoreboard players set Dev bkill 0")
     sample(probe, label, "start")
+    if style == "water":
+        probe.command(prefix + f"tp Dev {x+.5} {y+6} {z+.5} 0 0")
     probe.command(prefix + f'summon riftbound:{name} {x+.5} {y+(style=="water")*5} {z+9.5} {{Tags:["bench_trial"]}}')
     probe.expect(prefix + f"execute if entity {target}", 1)
-    # Mark matrix units that are still present but outside positive conditions.
+    tick_at_start = probe.result(prefix + "time query gametime")
+    trial["start_tick"] = tick_at_start
     start = monotonic()
     probe.input(f"benchmark_start {'magic' if kit=='mod_magic' else 'melee'} {style} {classes}")
     try:
-        while monotonic() - start < TIMEOUT:
+        while True:
+            tick = probe.result(prefix + "time query gametime")
             if probe.result("scoreboard players get Dev bdeath") > 0:
-                return "player_death", round(monotonic() - start, 3)
+                trial["status"] = "player_death"
+                break
             if probe.result(prefix + f"execute unless entity {target}") == 1:
-                # Disappearance alone cannot prove a victory. Record as removal
-                # unless the actual scoreboard credited a player kill.
-                credited = probe.result(f"scoreboard players get Dev bkill")
-                return ("victory" if credited > 0 else "root_absent"), round(monotonic() - start, 3)
+                credited = probe.result("scoreboard players get Dev bkill") > 0
+                trial["status"] = "victory" if credited else "root_absent"
+                break
+            if tick - tick_at_start >= TIMEOUT_TICKS:
+                trial["status"] = "policy_timeout"
+                break
+            if monotonic() - start > WATCHDOG_SECONDS:
+                trial["status"] = "invalid_watchdog"
+                trial["note"] = "Server did not reach 900 game ticks before the wall-clock watchdog."
+                break
             sleep(.6)
-        return "timeout", round(monotonic() - start, 3)
     finally:
         probe.input("benchmark_stop")
+        trial["elapsed_wall_s"] = round(monotonic() - start, 3)
+        trial["end_tick"] = probe.result(prefix + "time query gametime")
+        trial["elapsed_server_ticks"] = trial["end_tick"] - tick_at_start
         sample(probe, label, "end")
 
 def sample(probe, label, stage):
@@ -166,7 +196,7 @@ def main():
                                   "scoreboard players set Dev bdeath 0",
                                   "scoreboard players set Dev bkill 0")
                     if style not in known: known[style] = build_arena(probe, style, args.seed)
-                    trial["status"], trial["elapsed_wall_s"] = combat(probe, boss, kit, label, known[style])
+                    combat(probe, boss, kit, label, known[style], trial)
                 except (TimeoutError, AssertionError) as err:
                     trial["status"], trial["note"] = "invalid_fixture", str(err)
                     probe.input("benchmark_stop")

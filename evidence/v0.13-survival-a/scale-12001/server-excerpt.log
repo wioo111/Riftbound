@@ -1,0 +1,13 @@
+PROGRESSION_PROBE command=1 execute unless entity @a[name=Dev,advancements={riftbound:mechanical_worm_recipe=true}]
+PROGRESSION_PROBE command=1 summon minecraft:item .5 120.1 .5 {Item:{id:"riftbound:shadow_scale",Count:1b}}
+PROGRESSION_PROBE command=1 clear Dev riftbound:shadow_scale 0
+PROGRESSION_PROBE command=1 execute if entity @a[name=Dev,advancements={riftbound:mechanical_worm_recipe=true}]
+PROGRESSION_PROBE command=1 execute if entity @a[name=Dev,advancements={riftbound:scale_recipe=true}]
+PROGRESSION_PROBE command=1 clear Dev riftbound:mechanical_worm 0
+PROGRESSION_PROBE command=0 clear Dev riftbound:shadow_scale 0
+PROGRESSION_PROBE command=0 clear Dev minecraft:iron_ingot 0
+PROGRESSION_PROBE command=0 clear Dev minecraft:redstone 0
+PROGRESSION_PROBE recording ended frames=67
+PROGRESSION_PROBE encoder exit=0
+PROGRESSION_PROBE command=0 save-all flush
+[14:15:32] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved

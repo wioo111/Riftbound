@@ -157,13 +157,18 @@ public final class ProgressionProbe {
             if (players.isEmpty()) throw new IllegalStateException("No test player");
             var player = players.get(0);
             var progression = playerType.getClassLoader().loadClass("dev.riftbound.progression.PlayerProgression");
-            System.out.printf(java.util.Locale.ROOT, "PROGRESSION_PROBE %s life=%s maxHp=%s hp=%s manaCrystals=%s mana=%.3f maxMana=%s dimension=%s%n",
+            var timers = call(player, "m_36335_");
+            var cooldowns = playerType.getClassLoader().loadClass("net.minecraft.world.item.ItemCooldowns").getDeclaredField("f_41515_");
+            cooldowns.setAccessible(true);
+            int activeCooldowns = ((java.util.Map<?, ?>) cooldowns.get(timers)).size();
+            var world = call(player, "m_9236_");
+            System.out.printf(java.util.Locale.ROOT, "PROGRESSION_PROBE %s life=%s maxHp=%s hp=%s manaCrystals=%s mana=%.3f maxMana=%s dimension=%s gameTick=%s cooldowns=%d%n",
                 input.substring(8), progression.getMethod("getLifeCrystalCount", playerType).invoke(null, player),
                 call(player, "m_21233_"), call(player, "m_21223_"),
                 progression.getMethod("getManaCrystalCount", playerType).invoke(null, player),
                 ((Number) progression.getMethod("getMana", playerType).invoke(null, player)).doubleValue(),
                 progression.getMethod("getMaxMana", playerType).invoke(null, player),
-                call(call(player, "m_9236_"), "m_46472_"));
+                call(world, "m_46472_"), call(world, "m_46467_"), activeCooldowns);
         } catch (Throwable error) {
             error.printStackTrace();
         }

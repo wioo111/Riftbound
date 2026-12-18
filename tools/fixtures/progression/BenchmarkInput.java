@@ -14,7 +14,7 @@ final class BenchmarkInput {
     private Object target;
     private double lastX, lastY, lastZ;
     private int unchanged;
-    private int attacks, casts, foodUses;
+    private int attacks, casts, foodUses, noLegalTargetSamples, moonPartEligibleSamples;
 
     BenchmarkInput(Class<?> mc, Object client, String command) throws Exception {
         this.mc = mc;
@@ -56,8 +56,8 @@ final class BenchmarkInput {
         key("f_92090_", false);
         key("f_92095_", false);
         key("f_92089_", false);
-        System.out.printf("RIFTBOUND_SURVIVAL_INPUT attacks=%d castInputs=%d foodInputs=%d%n",
-                attacks, casts, foodUses);
+        System.out.printf("RIFTBOUND_SURVIVAL_INPUT attacks=%d castInputs=%d foodInputs=%d noTargetSamples=%d moonPartEligibleSamples=%d%n",
+                attacks, casts, foodUses, noLegalTargetSamples, moonPartEligibleSamples);
     }
 
     void frame() throws Exception {
@@ -79,7 +79,8 @@ final class BenchmarkInput {
         Object nearest = null;
         double best = 36 * 36;
         for (Object candidate : pool) {
-            if (!Boolean.TRUE.equals(call(candidate, "m_6084_"))) continue;
+            if (!Boolean.TRUE.equals(call(candidate, "m_6084_")) ||
+                    !Boolean.TRUE.equals(call(candidate, "m_6087_"))) continue;
             double dx = number(candidate, "m_20185_") - x;
             double dy = number(candidate, "m_20186_") - y;
             double dz = number(candidate, "m_20189_") - z;
@@ -88,11 +89,13 @@ final class BenchmarkInput {
             if (d < best) { nearest = candidate; best = d; }
         }
         if (nearest == null) {
+            noLegalTargetSamples++;
             key("f_92085_", false);
             key("f_92089_", false);
             return;
         }
         target = nearest;
+        if (target.getClass().getSimpleName().equals("MoonPart")) moonPartEligibleSamples++;
         double dx = number(target, "m_20185_") - x;
         double dy = number(target, "m_20186_") + .5 * number(target, "m_20206_") - eye;
         double dz = number(target, "m_20189_") - z;

@@ -29,8 +29,11 @@ class Probe:
             sleep(.08)
         raise TimeoutError(self.log)
 
+    def wait_for_pattern(self, pattern, seconds):
+        return self._wait(lambda: re.search(pattern, self._text()), seconds)
+
     def wait_for_login(self):
-        self._wait(lambda: "Dev logged in with entity id" in self._text(), 190)
+        self.wait_for_pattern(r"Dev(?:\[[^\r\n]+?\])? logged in with entity id", 190)
 
     def input(self, *lines):
         pending = self.path / "progression.input"
