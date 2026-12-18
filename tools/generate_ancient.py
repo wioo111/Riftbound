@@ -179,7 +179,7 @@ def outpost():
     a.put(3,2,0,AIR)
     a.jigsaw(21,1,14,"south_up",pool="riftbound:ancient/city",final="minecraft:air")
     a.put(21,2,14,AIR)
-    return railway(a)
+    return a
 
 def railway(upper):
     a=Build((25,25+SUBFLOOR,15))
@@ -300,11 +300,13 @@ def loot(name,entries):
     j("loot_tables/chests/ancient/"+name+".json",{"type":"minecraft:chest","pools":pools})
 
 def main():
-    outpost().write("waystation")
+    legacy = outpost()
+    legacy.write("waystation") # Stable ID/bytes: old saved Jigsaw children still resolve here.
+    railway(legacy).write("waystation_railway")
     for n,r,north in (("rail_station","rail",False),("mechanical_forge","forge",False),("cells","jail",False),
         ("library","library",True),("tomb","tomb",True),("lower_court","court",True)):
         wing(n,r,north)
-    pool("start",["waystation"])
+    pool("start",["waystation_railway"])
     pool("works",["rail_station","mechanical_forge","cells"])
     pool("city",["library","tomb","lower_court"])
     j("tags/worldgen/biome/has_structure/ancient_waystation.json",{"replace":False,

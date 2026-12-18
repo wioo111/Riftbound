@@ -12,7 +12,7 @@ def terrain_route(folder):
     p=nd.chunk(*r["start_chunk"])["structures"]["starts"]["riftbound:ancient_waystation"]["Children"][0]
     sx,sy,sz=(int(p[f"Pos{k}"]) for k in "XYZ")
     turn=str(p["rotation"]).upper()
-    if int(p["BB"][4])-int(p["BB"][1])+1 == 35: sy+=10
+    if str(p["pool_element"].get("location",""))=="riftbound:ancient/waystation_railway": sy+=10
     def wp(x,y,z):
         a,b={"NONE":(x,z),"CLOCKWISE_90":(-z,x),"CLOCKWISE_180":(-x,-z),"COUNTERCLOCKWISE_90":(z,-x)}[turn]
         return sx+a,sy+y,sz+b

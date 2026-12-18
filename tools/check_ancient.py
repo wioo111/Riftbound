@@ -1,5 +1,6 @@
 """Strict static acceptance for Ancient NBT, Jigsaw wiring and baseline routes."""
 from collections import deque
+from hashlib import sha256
 from pathlib import Path
 import gzip
 import json
@@ -83,11 +84,23 @@ def main():
     assert not biomes["replace"] and all("ocean" not in n and "deep_dark" not in n for n in biomes["values"])
     assert (placement["spacing"],placement["separation"],placement["salt"])==(38,14,23841021)
     assert placement["exclusion_zone"]=={"other_set":"minecraft:ancient_cities","chunk_count":8}
+    # Save data stores Jigsaw template resource IDs. Reusing the released ID
+    # for a bigger template changes old deserialized bounding boxes even
+    # without retrogen. Lock the old bytes and reference it nowhere in pools.
+    legacy=read("structures/ancient/waystation.nbt")
+    assert sha256(legacy).hexdigest()=="dcc44129e32c6f4ab9c6efa62ac58e9135fe23d5651a09c66e31443e29914f8d"
+    assert unpack(legacy)["size"]==[25,25,15]
     all_tables=set()
     generated={}
     for name in ("start","works","city"):
         pool=js("worldgen/template_pool/ancient/"+name)
         assert pool["fallback"]=="minecraft:empty"
+        actual_locations=[v["element"]["location"] for v in pool["elements"]]
+        assert "riftbound:ancient/waystation" not in actual_locations
+        if name=="start":
+            assert actual_locations==["riftbound:ancient/waystation_railway"]
+        else:
+            assert "riftbound:ancient/waystation_railway" not in actual_locations
         for item in pool["elements"]:
             elem=item["element"]
             assert elem["projection"]=="rigid" and elem["processors"]=="minecraft:empty"
@@ -107,7 +120,7 @@ def main():
         for pool in loot["pools"]:
             assert all(row["name"].startswith("minecraft:") for row in pool["entries"])
     assert js("advancements/ancient_waystation")["criteria"]["arrival"]["conditions"]["player"]["location"]["structure"]=="riftbound:ancient_waystation"
-    actual=generated["waystation"]
+    actual=generated["waystation_railway"]
     root={(x,y-SUBFLOOR,z):v for (x,y,z),v in actual.items() if y>=SUBFLOOR}
     def mouth_reaches_ground(height, snow):
         # Conservative local collision proxy: uncaptured snow behaves as a solid
@@ -203,7 +216,7 @@ def main():
     supply=js("loot_tables/chests/ancient/rail_repair")
     assert [p["entries"][0]["name"] for p in supply["pools"]]==["minecraft:powered_rail","minecraft:redstone_torch","minecraft:minecart"]
     print("PASS Ancient railway: issued repair parts, two terminal buttons, ordinary rails, two stairs and room, independent sculk/lamp, loading hopper")
-    print(f"PASS Ancient: {count} checked resources, 7 templates, both door-free routes, 3 well-terrain cases, finite arrow trap, placement guard.")
+    print(f"PASS Ancient: {count} checked resources, 8 templates including released bytes, both door-free routes, 3 well-terrain cases, finite arrow trap, placement guard.")
     if jar:jar.close()
 
 if __name__=="__main__":

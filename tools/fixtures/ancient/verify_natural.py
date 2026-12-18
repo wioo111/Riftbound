@@ -111,10 +111,19 @@ def record_structure(instance,seed,origin):
     assert ancient_conflict(seed,x,z) is None, "Origin lies too close to vanilla ancient city placement candidate"
     children=start["Children"]
     names=[str(child.get("pool_element",{}).get("location","")) for child in children]
-    assert len(names) in (1,2,3) and names[0]=="riftbound:ancient/waystation",names
+    assert len(names) in (1,2,3),names
+    root_name=names[0]
+    preserved,railway="riftbound:ancient/waystation","riftbound:ancient/waystation_railway"
+    if root_name not in (preserved,railway):
+        raise RuntimeError(f"Unexpected saved Ancient starter template: {root_name}")
+    bb=children[0]["BB"]
+    height=int(bb[4])-int(bb[1])+1
+    # Older test-only candidates used the old ID for the larger template.
+    # Never certify such starts as published-baseline legacy or current new saves.
+    if height!=(35 if root_name==railway else 25):
+        raise RuntimeError(f"Saved {root_name} has unexpected height {height}")
     def advance_upper(piece):
-        box=piece["BB"]
-        return 10 if int(box[4])-int(box[1])+1 == 35 else 0
+        return 10 if str(piece["pool_element"].get("location",""))==railway else 0
     def transform(piece,pt):
         sx,sy,sz=(int(piece[f"Pos{u}"]) for u in "XYZ")
         i,j,k=pt
