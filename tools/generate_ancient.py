@@ -1,0 +1,278 @@
+"""Original vanilla-block waystation, generated deterministically for Java 1.20.1."""
+from pathlib import Path
+from itertools import product
+from collections import OrderedDict
+import gzip
+import io
+import json
+import struct
+
+ROOT = Path(__file__).resolve().parents[1] / "src/main/resources/data/riftbound"
+AIR = "air"
+BRICK = "deepslate_bricks"
+TILE = "deepslate_tiles"
+TRIM = "cut_copper"
+STONE = "cobbled_deepslate"
+LIGHT = "ochre_froglight"
+
+def s(v):
+    b = v.encode()
+    return struct.pack(">H", len(b)) + b
+
+def value(t, v):
+    if t==1: return struct.pack(">b",v)
+    if t==3: return struct.pack(">i",v)
+    if t==8: return s(v)
+    if t==9:
+        elem, items = v
+        return struct.pack(">bi",elem,len(items)) + b"".join(value(elem,x) for x in items)
+    if t==10:
+        return b"".join(bytes((kind,))+s(k)+value(kind,x) for k,(kind,x) in v.items())+b"\x00"
+    raise ValueError(t)
+
+def T(x): return (8,x)
+def I(x): return (3,x)
+def B(x): return (1,x)
+def L(typ,x): return (9,(typ,x))
+def C(x): return (10,x)
+
+def write(path, data):
+    p=ROOT/path
+    p.parent.mkdir(parents=True,exist_ok=True)
+    p.write_bytes(data)
+
+def j(path, payload):
+    write(path, (json.dumps(payload, ensure_ascii=False, indent=2)+"\n").encode())
+
+class Build:
+    def __init__(self,size):
+        self.size=size
+        self.blocks={}
+    def put(self,x,y,z,name,props=None,nbt=None):
+        assert all(0<=v<cap for v,cap in zip((x,y,z),self.size))
+        assert ":" not in name
+        self.blocks[x,y,z]=(name,tuple(sorted((props or {}).items())),nbt)
+    def box(self,a,b,name):
+        for x,y,z in product(*(range(i,k+1) for i,k in zip(a,b))):
+            self.put(x,y,z,name)
+    def room(self,a,b):
+        self.box(a,b,BRICK)
+        self.box(tuple(x+1 for x in a),tuple(x-1 for x in b),AIR)
+    def chest(self,x,y,z,table="archive"):
+        self.put(x,y,z,"barrel",{"facing":"up","open":"false"},
+                 {"id":T("minecraft:barrel"),"LootTable":T("riftbound:chests/ancient/"+table)})
+    def sign(self,x,y,z,text,angle="0"):
+        lines=[json.dumps({"text":v},ensure_ascii=False,separators=(",",":")) for v in (text+["","","",""])[:4]]
+        self.put(x,y,z,"spruce_sign",{"rotation":angle,"waterlogged":"false"},
+            {"id":T("minecraft:sign"),"is_waxed":B(1),"front_text":C({"messages":L(8,lines),"color":T("yellow"),"has_glowing_text":B(1)})})
+    def jigsaw(self,x,y,z,face,name="exit",target="entry",pool="minecraft:empty",final="minecraft:air"):
+        self.put(x,y,z,"jigsaw",{"orientation":face},
+             {"id":T("minecraft:jigsaw"),"joint":T("aligned"),"name":T("riftbound:ancient/"+name),
+              "target":T("riftbound:ancient/"+target),"pool":T(pool),"final_state":T(final)})
+    def to_data(self):
+        # Match vanilla template placement order: sturdy support before other
+        # blocks, then block entities. Connections retain the exact state indices.
+        sturdy={BRICK, TILE, TRIM, STONE, LIGHT,"chiseled_deepslate","spruce_planks","yellow_wool","white_wool","moss_block"}
+        def order(rec):
+            (x,y,z),(n,p,nbt)=rec
+            return (2 if nbt is not None else 0 if n in sturdy else 1,y,x,z)
+        palette=OrderedDict()
+        records=[]
+        for pos,(n,p,nbt) in sorted(self.blocks.items(), key=order):
+            state=palette.setdefault((n,p),len(palette))
+            records.append({"pos":L(3,pos),"state":I(state),**({"nbt":C(nbt)} if nbt else {})})
+        return {"DataVersion":I(3465),"size":L(3,self.size),
+          "palette":L(10,[{"Name":T("minecraft:"+n),**({"Properties":C({k:T(v) for k,v in prop})} if prop else {})} for n,prop in palette]),
+          "blocks":L(10,records),"entities":L(10,[])}
+    def write(self,name):
+        buf=io.BytesIO()
+        with gzip.GzipFile(fileobj=buf,mode="wb",mtime=0) as gz:
+            gz.write(b"\x0a\x00\x00"+value(10,self.to_data()))
+        write("structures/ancient/"+name+".nbt",buf.getvalue())
+
+def outpost():
+    a=Build((25,25,15))
+    # Enclosed near-surface hall: only its deliberate shaft cells clear surface.
+    a.room((0,0,0),(24,5,14))
+    a.box((1,0,1),(23,0,13),TILE)
+    a.box((1,1,6),(23,1,8),AIR)
+    # Three transverse bands, broken copper motifs, wall lights.
+    for x in (2,7,11,16,21):
+        for z in (1,13):
+            a.put(x,1,z,"chiseled_deepslate")
+            a.put(x,2,z,LIGHT)
+        for z in (4,7,10):
+            a.put(x,0,z,TRIM)
+    # Well rises from chamber and the yellow-wool egress directly above it.
+    # y18 = expected grade (heightmap first free - 19, ground delta 1).
+    for y in range(5,20):
+        for x in range(10,15):
+            for z in range(5,10):
+                if x in (10,14) or z in (5,9): a.put(x,y,z, STONE if y<19 else "chiseled_deepslate")
+                else: a.put(x,y,z,AIR)
+    for y in range(1,21):
+        a.put(11,y,5,STONE)
+        a.put(11,y,6,"ladder",{"facing":"south","waterlogged":"false"})
+    a.box((11,20,6),(13,22,8),AIR) # Keep the centered well mouth clear on a shallow slope.
+    a.put(11,20,6,"ladder",{"facing":"south","waterlogged":"false"})
+    # Two short aprons: an upslope landing and a step-down side exit.
+    # Each listed height is the walking surface, not the ground block.
+    steps=[(12,6,21),(13,6,21),(14,6,20),(14,7,20),(14,8,20),(14,9,20),(13,9,20)]
+    for x in (11,12):
+        steps += [(x,z,y) for z,y in ((5,21),(4,21),(3,22),(2,22),(1,22),(0,22),
+                                    (9,20),(10,20),(11,19),(12,18),(13,17),(14,17))]
+    for x,z,walk in steps:
+        a.put(x,walk-1,z,"yellow_wool" if (x+z)%2 else STONE)
+        a.box((x,walk,z),(x,walk+2,z),AIR)
+    a.put(10,19,5,LIGHT)
+    a.put(14,19,9,LIGHT)
+    a.put(10,19,10,BRICK)
+    a.sign(10,20,10,["Archive / 档案","Follow the wool","↓ 羊毛井道"])
+    for x,z in ((10,10),(12,10),(13,10),(9,7),(9,8)):
+        a.put(x,18,z,"yellow_wool")
+    for x,z in ((10,5),(14,5),(10,9)):
+        a.put(x,20,z,"spruce_fence",{"east":"false","west":"false","north":"false","south":"false","waterlogged":"false"})
+    # Choose marked wool apron, crouch through exposed lane, or throw to
+    # waste one of the finite warning shots from safety. Pits/softlocks omitted.
+    for x in range(8,19):
+        for z in (9,10,11,12):
+            a.put(x,0,z,"yellow_wool" if z%2 else "white_wool")
+    a.put(12,1,5,BRICK)
+    a.sign(12,2,5,["Quiet / 潜行","Wool path / 羊毛","Watch the sensor"],"0")
+    # Adjacent sculk powers this horizontal dispenser. Its three arrows
+    # are finite and never replenished. Player can mine either block.
+    a.put(15,1,6,"sculk_sensor",{"sculk_sensor_phase":"inactive","power":"0","waterlogged":"false"})
+    a.put(15,1,7,"dispenser",{"facing":"east","triggered":"false"},
+          {"id":T("minecraft:dispenser"),"Items":L(10,[{"Slot":B(0),"id":T("minecraft:arrow"),"Count":B(3)}])})
+    # Archive partition: front iron door; left passage open. A clearly
+    # visible floor lever drives two dust blocks after replacing one gap
+    # (spare dust in an unrestricted barrel). No required reward behind door.
+    for y in range(1,5):
+        for z in range(1,14):
+            if z not in (9,10): a.put(19,y,z,BRICK)
+    for h,n in ((1,"lower"),(2,"upper")):
+        a.put(19,h,7,"iron_door",{"facing":"east","half":n,"hinge":"left","open":"false","powered":"false"})
+    a.put(16,1,7,"lever",{"face":"floor","facing":"east","powered":"false"})
+    a.put(17,0,7,TRIM) # visible missing link (dust belongs at foot height)
+    a.put(18,1,7,TRIM) # full block transmits the repaired dust line to the door
+    a.put(20,1,7,TRIM)
+    a.put(21,1,7,"lever",{"face":"wall","facing":"east","powered":"false"})
+    a.chest(17,1,6,"supplies")
+    a.chest(22,1,7)
+    a.put(21,1,12,"bookshelf")
+    a.put(22,1,12,"bookshelf")
+    a.put(23,1,12,"chiseled_bookshelf",{"facing":"north","slot_0_occupied":"false","slot_1_occupied":"false","slot_2_occupied":"false","slot_3_occupied":"false","slot_4_occupied":"false","slot_5_occupied":"false"},
+          {"id":T("minecraft:chiseled_bookshelf")})
+    a.sign(21,1,8,["Archive / 档案","Copper marks","Lead to the well","循铜饰返井"])
+    for x in range(3,21):
+        a.put(x,0,3,TRIM)
+    # Covered alternate return along the north wall and through original
+    # partition via an opening visible from the Archive's north side.
+    for z in range(2,5):
+        for y in (1,2,3): a.put(19,y,z,AIR)
+    a.put(20,0,4,LIGHT)
+    a.put(18,0,4,LIGHT)
+    a.put(12,0,4,LIGHT)
+    # Optional wings do not carry mandatory clues or interrupt the loop.
+    a.jigsaw(3,1,0,"north_up",pool="riftbound:ancient/works",final="minecraft:air")
+    a.put(3,2,0,AIR)
+    a.jigsaw(21,1,14,"south_up",pool="riftbound:ancient/city",final="minecraft:air")
+    a.put(21,2,14,AIR)
+    return a
+
+def wing(name,role,north):
+    w=Build((9,7,11))
+    w.room((0,0,0),(8,6,10))
+    # Single centered accepting socket: aligned up, rotates with the wing.
+    face,z=("north_up",0) if north else ("south_up",10)
+    w.jigsaw(4,1,z,face,name="entry")
+    w.put(4,2,z,AIR)
+    for x,y,z in ((1,1,2),(7,1,2),(1,1,8),(7,1,8)):
+        w.put(x,y,z,LIGHT)
+        w.put(x,0,z,TRIM)
+    for z in range(1,10):
+        w.put(4,0,z,TRIM)
+    if role=="rail":
+        for z in range(2,9): w.put(2,1,z,"rail",{"shape":"north_south","waterlogged":"false"})
+        w.put(2,1,1,"furnace",{"facing":"south","lit":"false"},{"id":T("minecraft:furnace")})
+        w.chest(6,1,5,"works")
+    if role=="forge":
+        for z in range(3,8,2):
+            w.put(2,1,z,"redstone_lamp",{"lit":"false"})
+            w.put(3,1,z,"lever",{"face":"floor","facing":"north","powered":"false"})
+            w.put(6,1,z,"smithing_table")
+        w.chest(6,1,2,"works")
+    if role=="jail":
+        for z in (2,8):
+            for y in (1,2,3):
+                for x in (1,2,3):
+                    w.put(x,y,z,"iron_bars",{"north":"false","south":"false","east":"true","west":"true","waterlogged":"false"})
+        w.chest(2,1,5,"works")
+    if role=="library":
+        for x in (1,7):
+            for z in range(2,9):
+                for y in (1,2,3): w.put(x,y,z,"bookshelf")
+        w.put(5,1,5,"lectern",{"facing":"west","has_book":"false","powered":"false"},{"id":T("minecraft:lectern")})
+        w.chest(3,1,5)
+    if role=="tomb":
+        w.box((1,1,3),(3,1,7),"polished_deepslate")
+        for z in (3,5,7):
+            w.put(2,2,z,"chiseled_deepslate")
+            w.put(1,2,z,"candle",{"candles":"1","lit":"true","waterlogged":"false"})
+        w.chest(6,1,5,"tomb")
+    if role=="court":
+        for z in (2,5,8):
+            for x in (1,7):
+                w.box((x,1,z),(x,4,z),"polished_deepslate")
+                w.put(x,5,z,LIGHT)
+        w.put(4,1,8,"chiseled_deepslate")
+        w.put(4,2,8,"spruce_stairs",{"facing":"south","half":"bottom","shape":"straight","waterlogged":"false"})
+        w.chest(2,1,7,"tomb")
+    w.write(name)
+
+def pool(name,names):
+    j("worldgen/template_pool/ancient/"+name+".json",
+       {"name":"riftbound:ancient/"+name,"fallback":"minecraft:empty",
+        "elements":[{"weight":1,"element":{"element_type":"minecraft:single_pool_element",
+          "location":"riftbound:ancient/"+v,"processors":"minecraft:empty","projection":"rigid"}} for v in names]})
+
+def loot(name,entries):
+    pools=[]
+    for rolls, items in entries:
+        rows=[]
+        for item,n,weight in items:
+            rows.append({"type":"minecraft:item","name":"minecraft:"+item,"weight":weight,"functions":[
+                {"function":"minecraft:set_count","count":n}]})
+        pools.append({"rolls":rolls,"entries":rows})
+    j("loot_tables/chests/ancient/"+name+".json",{"type":"minecraft:chest","pools":pools})
+
+def main():
+    outpost().write("waystation")
+    for n,r,north in (("rail_station","rail",False),("mechanical_forge","forge",False),("cells","jail",False),
+        ("library","library",True),("tomb","tomb",True),("lower_court","court",True)):
+        wing(n,r,north)
+    pool("start",["waystation"])
+    pool("works",["rail_station","mechanical_forge","cells"])
+    pool("city",["library","tomb","lower_court"])
+    j("tags/worldgen/biome/has_structure/ancient_waystation.json",{"replace":False,
+        "values":["minecraft:windswept_hills","minecraft:windswept_gravelly_hills",
+                  "minecraft:meadow","minecraft:grove","minecraft:stony_peaks","minecraft:jagged_peaks"]})
+    j("worldgen/structure/ancient_waystation.json",{"type":"riftbound:ancient_waystation",
+        "biomes":"#riftbound:has_structure/ancient_waystation","step":"surface_structures",
+        "spawn_overrides":{},"terrain_adaptation":"none","start_pool":"riftbound:ancient/start"})
+    j("worldgen/structure_set/ancient_waystations.json",{"structures":[{"structure":"riftbound:ancient_waystation","weight":1}],
+        "placement":{"type":"minecraft:random_spread","spacing":38,"separation":14,"salt":23841021,
+          "exclusion_zone":{"other_set":"minecraft:ancient_cities","chunk_count":8}}})
+    loot("supplies",[(1,[("redstone",3,1)]),(1,[("yellow_wool",3,1)]),(1,[("torch",4,1)])])
+    loot("archive",[(1,[("compass",1,1)]),(1,[("map",1,1)]),(3,[("book",2,4),("paper",4,4),("iron_ingot",3,3),("lapis_lazuli",4,2),("redstone",4,3)])])
+    loot("works",[(3,[("iron_ingot",3,4),("redstone",5,4),("copper_ingot",5,3),("piston",1,1),("repeater",1,2)])])
+    loot("tomb",[(2,[("amethyst_shard",4,3),("gold_ingot",2,2),("book",2,3),("name_tag",1,1)])])
+    j("advancements/ancient_waystation.json",{"criteria":{"arrival":{"trigger":"minecraft:location",
+        "conditions":{"player":{"location":{"structure":"riftbound:ancient_waystation"}}}}},
+        "display":{"icon":{"item":"minecraft:compass"},"title":"山下的档案 / The Archive Below",
+            "description":"顺着羊毛线索找到地下驿站 / Follow the wool down to a forgotten waystation",
+            "frame":"task","show_toast":True,"announce_to_chat":False,"hidden":False},
+        "parent":"minecraft:adventure/root"})
+
+if __name__=="__main__":
+    main()
