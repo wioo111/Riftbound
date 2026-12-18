@@ -1,0 +1,181 @@
+"""Strict static acceptance for Ancient NBT, Jigsaw wiring and baseline routes."""
+from collections import deque
+from pathlib import Path
+import gzip
+import json
+import struct
+from zipfile import ZipFile
+import sys
+
+BASE = Path("src/main/resources/data/riftbound")
+BLOCKING = {"deepslate_bricks","deepslate_tiles","cobbled_deepslate","cut_copper","dispenser",
+            "barrel","bookshelf","chiseled_bookshelf","iron_door","chiseled_deepslate","ochre_froglight"}
+PLAYER_HEADROOM = 2
+
+def unpack(raw):
+    data = memoryview(gzip.decompress(raw))
+    idx=0
+    def read(fmt):
+        nonlocal idx
+        result=struct.unpack_from(">"+fmt,data,idx)[0]
+        idx+=struct.calcsize(fmt)
+        return result
+    def string():
+        nonlocal idx
+        n=read("H")
+        r=bytes(data[idx:idx+n]).decode("utf-8")
+        idx+=n
+        return r
+    def v(t):
+        if t==1: return read("b")
+        if t==3: return read("i")
+        if t==8: return string()
+        if t==9:
+            subtype=read("B")
+            return [v(subtype) for _ in range(read("i"))]
+        if t==10:
+            out={}
+            while (tag:=read("B")):
+                k=string()
+                assert k not in out
+                out[k]=v(tag)
+            return out
+        raise ValueError(t)
+    assert read("B")==10 and string()==""
+    result=v(10)
+    assert idx==len(data), "trailing bytes"
+    return result
+
+def main():
+    jar=ZipFile(sys.argv[1]) if len(sys.argv)>1 else None
+    count=0
+    def read(x):
+        nonlocal count
+        payload=(BASE/x).read_bytes()
+        if jar:
+            assert payload==jar.read("data/riftbound/"+x),x
+        count+=1
+        return payload
+    def js(x):
+        return json.loads(read(x+".json"))
+    def template(name):
+        d=unpack(read("structures/ancient/"+name+".nbt"))
+        assert d["DataVersion"]==3465 and not d["entities"]
+        states=d["palette"]
+        assert all(p["Name"].startswith("minecraft:") for p in states)
+        blocks={}
+        for raw in d["blocks"]:
+            x=tuple(raw["pos"])
+            assert x not in blocks and all(0<=n<m for n,m in zip(x,d["size"]))
+            state=states[raw["state"]]
+            blocks[x]=(state["Name"].split(":",1)[1],state.get("Properties",{}),raw.get("nbt",{}))
+        return d["size"],blocks
+    structure=js("worldgen/structure/ancient_waystation")
+    placement=js("worldgen/structure_set/ancient_waystations")["placement"]
+    biomes=js("tags/worldgen/biome/has_structure/ancient_waystation")
+    assert structure["type"]=="riftbound:ancient_waystation"
+    assert structure["start_pool"]=="riftbound:ancient/start"
+    assert structure["terrain_adaptation"]=="none"
+    if jar:
+        assert "dev/riftbound/world/ancient/AncientWaystationStructure.class" in jar.namelist()
+    assert structure["biomes"]=="#riftbound:has_structure/ancient_waystation"
+    assert not biomes["replace"] and all("ocean" not in n and "deep_dark" not in n for n in biomes["values"])
+    assert (placement["spacing"],placement["separation"],placement["salt"])==(38,14,23841021)
+    assert placement["exclusion_zone"]=={"other_set":"minecraft:ancient_cities","chunk_count":8}
+    all_tables=set()
+    generated={}
+    for name in ("start","works","city"):
+        pool=js("worldgen/template_pool/ancient/"+name)
+        assert pool["fallback"]=="minecraft:empty"
+        for item in pool["elements"]:
+            elem=item["element"]
+            assert elem["projection"]=="rigid" and elem["processors"]=="minecraft:empty"
+            label=elem["location"].split("/")[-1]
+            size,blocks=template(label)
+            assert all(n<=25 for n in size)
+            if name!="start":
+                assert sum(b[0]=="jigsaw" and b[2].get("name")=="riftbound:ancient/entry" for b in blocks.values())==1
+                assert any(b[0]=="barrel" for b in blocks.values())
+            for b in blocks.values():
+                if "LootTable" in b[2]:all_tables.add(b[2]["LootTable"])
+            generated[label]=blocks
+    assert len(generated)==7
+    for t in all_tables:
+        assert t.startswith("riftbound:chests/ancient/")
+        loot=js("loot_tables/"+t.split(":")[1])
+        for pool in loot["pools"]:
+            assert all(row["name"].startswith("minecraft:") for row in pool["entries"])
+    assert js("advancements/ancient_waystation")["criteria"]["arrival"]["conditions"]["player"]["location"]["structure"]=="riftbound:ancient_waystation"
+    root=generated["waystation"]
+    def mouth_reaches_ground(height, snow):
+        # Conservative local collision proxy: uncaptured snow behaves as a solid
+        # cube. Test two-block clearance and single-block rise/drop only.
+        # Structure data takes precedence where explicitly set, including air.
+        solid=BLOCKING|{"spruce_fence","ground","snow","white_wool","yellow_wool"}
+        def at(x,y,z):
+            if (x,y,z) in root:return root[x,y,z][0]
+            ground=height(x,z)
+            return "ground" if y<ground else "snow" if y==ground and snow else "air"
+        def stand(x,y,z):
+            return (at(x,y,z) not in solid and at(x,y+1,z) not in solid
+                    and (at(x,y-1,z) in solid or at(x,y,z)=="ladder" or at(x,y-1,z)=="ladder"))
+        start=(11,20,6)
+        assert stand(*start)
+        seen={start}; q=deque(seen)
+        while q:
+            x,y,z=q.popleft()
+            if z<=1 or x>=17:
+                return True
+            points=[(x+a,y+h,z+b) for a,b in ((1,0),(-1,0),(0,1),(0,-1)) for h in (-1,0,1)]
+            if at(x,y,z)=="ladder" or at(x,y-1,z)=="ladder":
+                points.extend(((x,y+1,z),(x,y-1,z)))
+            for n in points:
+                u,v,w=n
+                if n not in seen and 8<=u<=18 and 16<=v<=24 and 1<=w<=10 and stand(*n):
+                    seen.add(n)
+                    q.append(n)
+        return False
+    terrains={
+      "flat":(lambda x,z:20,False),
+      "opposed inclines":(lambda x,z:20+max(-3,min(3,(6-z)//2-(x-11)//2)),False),
+      "snowed incline":(lambda x,z:20+max(-3,min(3,(6-z)//2-(x-11)//2)),True)}
+    for name,(height,snow) in terrains.items():
+        assert mouth_reaches_ground(height,snow),f"Blocked well exit on {name}"
+    assert root[11,20,6][0]=="ladder"
+    for x in (11,12):
+        for z,y in ((0,22),(1,22),(13,17),(14,17)):
+            assert root[x,y,z][0]=="air" and root[x,y+1,z][0]=="air"
+            assert root[x,y-1,z][0] in {"yellow_wool", "cobbled_deepslate"}
+    assert root[11,19,6][0]=="ladder" and all(root[11,y,6][0]=="ladder" for y in range(1,20))
+    assert root[15,1,6][0]=="sculk_sensor"
+    assert root[15,1,7][2]["Items"]==[{"Slot":0,"id":"minecraft:arrow","Count":3}]
+    assert root[17,1,7][0]=="air" and root[17,0,7][0]=="cut_copper"
+    assert root[18,1,7][0]=="cut_copper" and root[19,1,7][0]=="iron_door"
+    assert root[17,1,6][2]["LootTable"]=="riftbound:chests/ancient/supplies"
+    assert root[22,1,7][2]["LootTable"]=="riftbound:chests/ancient/archive"
+    def walk(goal, solid):
+        q=deque([(11,19,6)]); seen=set(q)
+        while q:
+            x,y,z=q.popleft()
+            if (x,y,z)==goal:return True
+            steps=[(x-1,y,z),(x+1,y,z),(x,y,z-1),(x,y,z+1)]
+            if root.get((x,y,z),("",))[0]=="ladder":
+                steps += [(x,y-1,z),(x,y+1,z)]
+            for p in steps:
+                if p not in root or p in seen or p in solid or root[p][0] in BLOCKING:continue
+                a,b,c=p
+                if root.get((a,b+1,c),("air",))[0] in BLOCKING:continue
+                if b>1 and (a,c)!=(11,6):continue
+                q.append(p)
+                seen.add(p)
+        return False
+    # Test both walkable legs when the core iron door is locked; turn off
+    # each corridor in turn, absent wings and any optional redstone.
+    assert walk((22,1,6),{(19,1,z) for z in range(1,9)})
+    assert walk((22,1,6),{(19,1,z) for z in range(6,14)})
+    assert not walk((22,1,6),{(19,1,z) for z in range(1,14)})
+    print(f"PASS Ancient: {count} checked resources, 7 templates, both door-free routes, 3 well-terrain cases, finite arrow trap, placement guard.")
+    if jar:jar.close()
+
+if __name__=="__main__":
+    main()

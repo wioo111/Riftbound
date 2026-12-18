@@ -1,0 +1,18 @@
+{
+  "structures": [
+    {
+      "structure": "riftbound:crimson_nest",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 23841043,
+    "spacing": 35,
+    "separation": 13,
+    "exclusion_zone": {
+      "other_set": "minecraft:strongholds",
+      "chunk_count": 3
+    }
+  }
+}

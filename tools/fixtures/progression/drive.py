@@ -6,7 +6,7 @@ from time import monotonic, sleep
 
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("instance", type=Path)
-parser.add_argument("phase", choices=["growth", "combat", "reload", "portal"])
+parser.add_argument("phase", choices=["growth", "combat", "reload", "portal", "iris"])
 args = parser.parse_args()
 root = args.instance
 assert (root / "riftbound-progression-test").is_file()
@@ -83,6 +83,40 @@ if args.phase == "portal":
     check("verified_end_portal_return", {0: initial[0], 1: initial[1], 3: initial[3], 5: initial[5]})
     assert re.search(r"PROGRESSION_PROBE verified_end_portal_return .*minecraft:overworld", logs())
     cmd("execute in minecraft:the_end run forceload remove -16 -16 16 16")
+    raise SystemExit(0)
+
+if args.phase == "iris":
+    # Fresh QA profile only. The test changes held items, effects, position and time.
+    # This second marker is deliberately required as an opt-in for the new route.
+    assert (root / "riftbound-iris-disposable").is_file()
+    check("iris_initial", {0: 0, 1: 20, 3: 0, 4: 20, 5: 20})
+    cmd("gamemode survival Dev", "difficulty normal", "effect clear Dev",
+        "fill -3 80 -3 3 80 3 minecraft:stone", "tp Dev 0.5 81 0.5 0 0",
+        "item replace entity Dev armor.chest with minecraft:air",
+        "item replace entity Dev weapon.offhand with minecraft:air",
+        "item replace entity Dev weapon.mainhand with riftbound:iris_focus")
+    use(1)
+    check("iris_unaffordable", {4: 20, 5: 20})
+    cmd("execute as Dev unless data entity @s ActiveEffects[{Id:16}] run say IRIS_UNAFFORDABLE_NO_VISION",
+        "execute as Dev unless data entity @s SelectedItem.tag{Damage:1} run say IRIS_UNAFFORDABLE_NO_WEAR")
+    send("hold_sneak_on")
+    sleep(.4)
+    try:
+        use(1)
+    finally:
+        send("hold_sneak_off")
+    check("iris_sneak_free", {4: 20, 5: 20})
+    cmd("execute as Dev if data entity @s ActiveEffects[{Id:16}] run say IRIS_FREE_NIGHT_VISION",
+        "execute as Dev if data entity @s SelectedItem.tag{Damage:1} run say IRIS_SUCCESS_ONE_WEAR",
+        'item replace entity Dev weapon.mainhand with riftbound:iris_focus{Enchantments:[{id:"riftbound:mana_efficiency",lvl:2s}]}')
+    use(1)
+    check("iris_shared_cooldown_affordable_cast_blocked", {4: 20, 5: 20})
+    cmd("execute as Dev unless data entity @s SelectedItem.tag{Damage:1} run say IRIS_COPY_NO_WEAR")
+    for marker in ("IRIS_UNAFFORDABLE_NO_VISION", "IRIS_UNAFFORDABLE_NO_WEAR", "IRIS_FREE_NIGHT_VISION",
+                   "IRIS_SUCCESS_ONE_WEAR", "IRIS_COPY_NO_WEAR"):
+        # The probe also prints attempted commands; only the actual chat output is evidence.
+        assert any(marker in line and "[Dev]" in line and "PROGRESSION_PROBE" not in line for line in logs().splitlines()), marker
+    print("PASS: failed 25 MP cast, free and single-use sneak night vision, shared cooldown across a 20-MP enchanted copy.")
     raise SystemExit(0)
 
 if args.phase == "growth":

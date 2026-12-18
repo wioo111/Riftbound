@@ -18,12 +18,25 @@
       "conditions": {
         "recipe": "riftbound:starlight_staff"
       }
+    },
+    "starter_staff": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "riftbound:amethyst_staff"
+            ]
+          }
+        ]
+      }
     }
   },
   "requirements": [
     [
       "material",
-      "known"
+      "known",
+      "starter_staff"
     ]
   ],
   "rewards": {
