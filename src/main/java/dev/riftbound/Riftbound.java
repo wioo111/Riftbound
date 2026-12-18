@@ -85,6 +85,7 @@ public final class Riftbound {
         GeckoLib.initialize();
         var bus = FMLJavaModLoadingContext.get().getModEventBus();
         dev.riftbound.progression.ProgressionContent.register(bus);
+        DestroyerContent.register(bus);
         SOUNDS.register(bus);
         TYPES.register(bus);
         ITEMS.register(bus);
