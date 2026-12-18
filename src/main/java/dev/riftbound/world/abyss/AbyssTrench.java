@@ -7,8 +7,9 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.LiquidBlock;
 import net.minecraft.world.level.block.Rotation;
-import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.level.NoiseColumn;
 import net.minecraft.world.level.levelgen.structure.PoolElementStructurePiece;
 import net.minecraft.world.level.levelgen.structure.Structure;
 import net.minecraft.world.level.levelgen.structure.StructureType;
@@ -34,6 +35,19 @@ public final class AbyssTrench extends Structure {
 
     @Override public StructureType<?> type() { return TYPE.get(); }
 
+    // Noise columns read no live chunk. Use block states directly and require an uninterrupted
+    // sea-to-floor column below exposed water, rather than accepting a heightmap-only guess.
+    static int continuousWaterDepth(NoiseColumn column, int sea) {
+        if (!column.getBlock(sea).isAir()) return -1;
+        for (int depth = 0; depth <= 39; depth++) {
+            var state = column.getBlock(sea - 1 - depth);
+            if (!state.is(Blocks.WATER)) {
+                return !state.isAir() && !(state.getBlock() instanceof LiquidBlock) && state.getFluidState().isEmpty() ? depth : -1;
+            }
+        }
+        return -1;
+    }
+
     @Override protected Optional<GenerationStub> findGenerationPoint(GenerationContext c) {
         var g = c.chunkGenerator();
         int sea = g.getSeaLevel();
@@ -44,14 +58,11 @@ public final class AbyssTrench extends Structure {
         for (int dx : new int[]{-HALF_X, 0, HALF_X}) {
             for (int dz : new int[]{-HALF_Z, 0, HALF_Z}) {
                 int x = cx + dx, z = cz + dz;
-                int floor = g.getBaseHeight(x, z, Heightmap.Types.OCEAN_FLOOR_WG, c.heightAccessor(), c.randomState());
-                int waterSurface = g.getBaseHeight(x, z, Heightmap.Types.WORLD_SURFACE_WG, c.heightAccessor(), c.randomState());
-                if (sea - floor < 18 || sea - floor > 39 || waterSurface != sea) return Optional.empty();
+                int depth = continuousWaterDepth(g.getBaseColumn(x, z, c.heightAccessor(), c.randomState()), sea);
+                if (depth < 18 || depth > 39) return Optional.empty();
             }
         }
-        // Noise column queries read no live chunk; reject non-water generators even if height matches.
-        if (!g.getBaseColumn(cx, cz, c.heightAccessor(), c.randomState()).getBlock(sea - 1).is(Blocks.WATER))
-            return Optional.empty();
+
         var pool = c.registryAccess().registryOrThrow(Registries.TEMPLATE_POOL).getHolder(POOL);
         if (pool.isEmpty() || pool.get().value().size() == 0) return Optional.empty();
         var element = pool.get().value().getRandomTemplate(c.random());
