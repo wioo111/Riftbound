@@ -87,6 +87,19 @@ for lang,strings in {
       ('riftbound.eater.kill','斩尽千节','Last Link'),
       ('riftbound.eater.desc','消灭世界吞噬怪的所有分裂体','Defeat every fragment of the Eater of Worlds')]:
         texts[key]=zh if lang=='zh_cn' else en
+    for key,zh,en in [
+        ('entity.riftbound.deerclops','独眼巨鹿','Deerclops'),
+        ('item.riftbound.deerclops_spawn_egg','独眼巨鹿刷怪蛋','Deerclops Spawn Egg'),
+        ('item.riftbound.hostile_flare','敌对信号弹','Hostile Flare'),
+        ('item.riftbound.deerclops_eyeball','独眼巨鹿眼球','Deerclops Eyeball'),
+        ('item.riftbound.eyebrella','眼球伞','Eyebrella'),
+        ('riftbound.deer.move','脚下冰层隆起，快离开圆圈！','Ice rising! Move out of the circle!'),
+        ('riftbound.deer.revive','用紫水晶碎片唤醒晶体独眼巨鹿','Use an amethyst shard to awaken Crystal Deerclops'),
+        ('riftbound.deer.warning','远处传来低吼……快把它引离营地！','Distant moaning… lead it away from camp!'),
+        ('riftbound.deer.fail','需要非和平主世界、露天地面和空旷的周边，且没有其他巨鹿入侵','Find open ground in a non-peaceful Overworld without an active invasion'),
+        ('riftbound.deer.kill','熬过长冬','Outlast the Winter'),
+        ('riftbound.deer.desc','击败独眼巨鹿，制作眼球伞抵御严寒','Defeat Deerclops and craft an Eyebrella against the cold')]:
+        texts[key]=zh if lang=='zh_cn' else en
     save('lang/'+lang+'.json',texts)
 
 def recipe(name,pattern,items):
@@ -174,3 +187,30 @@ sprite('shadow_scale',[('281939',[(2,6),(16,2),(30,6),(26,19),(16,30),(5,19)]),
     ('9859bd',[(5,7),(16,4),(27,7),(24,18),(16,27),(7,18)]),
     ('523474',[(6,10),(16,7),(26,10),(22,17),(16,24),(10,17)]),
     ('d6f987',[(14,10),(18,10),(16,20)])])
+
+save('models/item/deerclops_spawn_egg.json',dict(parent='minecraft:item/template_spawn_egg'))
+for item,pattern,key,unlock in [
+    ('hostile_flare',[' S ','PGP',' R '],dict(S='snow_block',P='paper',G='gunpowder',R='redstone'),'minecraft:snow_block'),
+    ('eyebrella',['MEM',' S ',' S '],dict(M='phantom_membrane',E='riftbound:deerclops_eyeball',S='stick'),'riftbound:deerclops_eyeball')]:
+    data('recipes/'+item,dict(type='minecraft:crafting_shaped',pattern=pattern,
+        key={k:dict(item=v if ':' in v else 'minecraft:'+v) for k,v in key.items()},result=dict(item='riftbound:'+item)))
+    data('advancements/'+item+'_recipe',dict(criteria=dict(find=dict(trigger='minecraft:inventory_changed',
+        conditions=dict(items=[dict(items=[unlock])]))),rewards=dict(recipes=['riftbound:'+item])))
+data('loot_tables/entities/deerclops',dict(type='minecraft:entity',pools=[
+    dict(rolls=1,entries=[dict(type='minecraft:item',name=n,functions=[dict(function='minecraft:set_count',count=c)])])
+    for n,c in [('riftbound:deerclops_eyeball',1),('minecraft:beef',8)]]))
+data('advancements/long_winter',dict(parent='minecraft:adventure/root',display=dict(
+    icon=dict(item='riftbound:deerclops_eyeball'),title=dict(translate='riftbound.deer.kill'),
+    description=dict(translate='riftbound.deer.desc'),frame='challenge',show_toast=True,announce_to_chat=True,hidden=True),
+    criteria=dict(kill=dict(trigger='minecraft:player_killed_entity',conditions=dict(entity=dict(type='riftbound:deerclops'))))))
+sprite('hostile_flare',[('332339',[(1,26),(20,7),(26,13),(7,31)]),('cc4042',[(5,24),(19,10),(23,14),(9,28)]),
+    ('ffad47',[(17,8),(25,6),(30,0),(29,13),(23,15)]),('fff4ad',[(21,9),(27,6),(24,12)])])
+eye=[('432938',[(2,14),(7,5),(18,2),(27,7),(30,18),(22,28),(9,27),(3,22)]),
+     ('f6e9cd',[(4,14),(8,7),(18,4),(25,9),(28,18),(21,25),(10,24),(5,21)]),
+     ('dd9548',[(11,10),(19,7),(24,14),(21,22),(13,22),(9,16)]),
+     ('231d2d',[(14,11),(20,11),(20,19),(14,19)]),('ffffff',[(13,10),(16,10),(16,13),(13,13)])]
+sprite('deerclops_eyeball',eye)
+sprite('eyebrella',[('422e43',[(14,12),(18,12),(18,29),(11,31),(8,26),(13,27),(14,26)]),
+    ('693644',[(0,18),(5,8),(15,2),(25,7),(31,18),(22,15),(16,18),(9,15)]),
+    ('c26060',[(2,16),(7,9),(15,4),(24,9),(28,15),(17,12)])]+
+    [(c,[(x//2+8,y//2+1) for x,y in pts]) for c,pts in eye])

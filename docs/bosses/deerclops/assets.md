@@ -1,0 +1,17 @@
+# 可编辑资源与打印模型适配
+
+本地来源见 [调研](research.md)。安装 NumPy、SciPy、Pillow 后执行 `python tools/measure_deer.py <zip路径>`。脚本跳过 Base，按共享顶点构图拆分两臂两腿，在被 Git 忽略的 .local/deer.png 输出正交检查图。毫米计，原打印坐标 Z 向上，口鼻向 −Y，肢体分别平放。正面画面从左到右对应原件 X 递增，按画面顺序标 L/R。
+
+|文件|三角面数|实测外包尺寸 mm|
+|---|---:|---|
+|Body|3884008|119.50 × 100.58 × 115.72（抽样）|
+|Head|689802|143.18 × 75.84 × 122.08（抽样）|
+|Harms|331244|28.92 × 36.24 × 50.47 与 28.48 × 37.72 × 52.09|
+|Legs|206590|22.46 × 28.74 × 31.59 与 20.36 × 29.75 × 31.76|
+|Base|1013382|排除展示台|
+
+打印件没有关节。依据肩宽、脚尖方向、躯干前上方颈接头和头部后倾鹿角独立装配，缩短后倾幅度、拉长前臂便于读招。Bedrock 前方 −Z，Y 向上，16 单位/格。髋 (0,16,0)，肩 (±21,51,0)，肘 (±26,37,−4)，腕 (±30,24,−10)，膝 (±10,10,1)，踝 (±10,4,0)，头 (0,63,−18)，角根 (±7,74,−19)。体积毛束逐层收尖，单独的眼睑、瞳孔、下颌、前爪和蹄部。模型含角高约 6.7 格，主体碰撞 2.65 × 4.35，角尖不参与碰撞。
+
+`python tools/generate.py` 重建资源，无须商业素材。生成器 [deerclops.py](../../../tools/bosses/deerclops.py) 与 [survival.py](../../../tools/survival.py)。Blockbench 打开 [几何](../../../src/main/resources/assets/riftbound/geo/deerclops.geo.json)，导入 [动作](../../../src/main/resources/assets/riftbound/animations/deerclops.animation.json) 和 [像素图集](../../../src/main/resources/assets/riftbound/textures/entity/deerclops.png)。24 骨、912 个方块，独立 1024² UV 图集，虹膜与眼部高光有 glowmask。12 条动作含躯干待机、呼吸、眨眼、观察、走、转、吼、挥、砸、拆、受击、死亡。原版监守者、劫掠兽与玻璃音效。无独立尸体实体。
+
+首轮尖角断缝与抬臂反向已改为沿折线连续体素与统一俯仰转换。见[多视角](../../../evidence/v0.6.0/screenshots/)和[森林录像](../../../evidence/v0.6.0/forest.mp4)。三维近战仍有视野遮挡。

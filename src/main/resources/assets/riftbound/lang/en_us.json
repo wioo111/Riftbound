@@ -45,5 +45,16 @@
   "item.riftbound.shadow_scale": "Shadow Scale",
   "riftbound.worm.blocked": "Stand on solid ground away from other Eaters in non-Peaceful difficulty",
   "riftbound.eater.kill": "Last Link",
-  "riftbound.eater.desc": "Defeat every fragment of the Eater of Worlds"
+  "riftbound.eater.desc": "Defeat every fragment of the Eater of Worlds",
+  "entity.riftbound.deerclops": "Deerclops",
+  "item.riftbound.deerclops_spawn_egg": "Deerclops Spawn Egg",
+  "item.riftbound.hostile_flare": "Hostile Flare",
+  "item.riftbound.deerclops_eyeball": "Deerclops Eyeball",
+  "item.riftbound.eyebrella": "Eyebrella",
+  "riftbound.deer.move": "Ice rising! Move out of the circle!",
+  "riftbound.deer.revive": "Use an amethyst shard to awaken Crystal Deerclops",
+  "riftbound.deer.warning": "Distant moaning… lead it away from camp!",
+  "riftbound.deer.fail": "Find open ground in a non-peaceful Overworld without an active invasion",
+  "riftbound.deer.kill": "Outlast the Winter",
+  "riftbound.deer.desc": "Defeat Deerclops and craft an Eyebrella against the cold"
 }

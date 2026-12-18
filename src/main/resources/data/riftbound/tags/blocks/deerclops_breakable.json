@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "#minecraft:logs",
+    "#minecraft:leaves",
+    "#minecraft:planks",
+    "#minecraft:wooden_fences",
+    "minecraft:glass",
+    "minecraft:glass_pane"
+  ]
+}
