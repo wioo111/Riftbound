@@ -502,8 +502,7 @@ public final class Destroyer extends Monster implements GeoEntity {
         tag.putInt("BarrageCooldown",Math.max(RECOVER,barrageDelay));
         ListTag body=new ListTag();
         List<PointSave> points=savedPath;
-        if(initialized) points=path.sample(SPACING,PARTS).stream().map(p->new PointSave(
-            p.position().x(),p.position().y(),p.position().z())).toList();
+        if(initialized) points=path.snapshot().stream().map(p->new PointSave(p.x(),p.y(),p.z())).toList();
         for(var p:points) {
             CompoundTag t=new CompoundTag();
             t.putDouble("X",p.x); t.putDouble("Y",p.y); t.putDouble("Z",p.z); body.add(t);
@@ -532,7 +531,7 @@ public final class Destroyer extends Monster implements GeoEntity {
             var t=(CompoundTag)raw;
             var p=new PointSave(t.getDouble("X"),t.getDouble("Y"),t.getDouble("Z"));
             if(Math.abs(p.x-getX())<=102 && Math.abs(p.y-getY())<=102 && Math.abs(p.z-getZ())<=102) points.add(p);
-            if(points.size()==PARTS) break;
+            if(points.size()==WormPath.MAX_POINTS) break;
         }
         savedPath=points;
         var ids=new HashSet<UUID>();
