@@ -110,6 +110,14 @@ if '--client' in sys.argv:
     assert any('RESTORED idle 0 '+last[1] in row and last[2] in row for row in restored.splitlines())
     print('PASS historical client logs: guard death, mobile victory, unloaded UUID, rage, frost, crystal cycle, drop, weather, camp protection, reload and crafting')
 
+    legacy=log('legacy-duel-excerpt','UNLOADED','IRON_WIN')
+    uid=re.search(r'BEFORE (\[I;[^\]]+\])',legacy).group(1)
+    positions=[legacy.index(mark) for mark in (
+        'BEFORE '+uid,'[Server] UNLOADED','AFTER '+uid,'20.0f 22 81',
+        '[Server] IRON_WIN','All dimensions are saved')]
+    assert positions == sorted(set(positions))
+    print('PASS earlier Deerclops run: chunk unload, same entity, iron kit victory and world save')
+
 if "--architecture-log" in sys.argv:
     log = Path(sys.argv[sys.argv.index('--architecture-log') + 1]).read_text(encoding='utf-8')
     markers = (
