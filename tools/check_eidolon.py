@@ -1,4 +1,5 @@
 """Wyrm asset/data checks and optional production timeline/trajectory Java fixture."""
+from collections import Counter
 import hashlib
 import json
 import pathlib
@@ -73,7 +74,12 @@ for item in ('abyssal_conch','abyssal_focus'):
     path=DATA/f'recipes/{item}.json'
     recipe=json_file(path); files.append(path)
     assert recipe['result']['item']=='riftbound:'+item
-    assert set(''.join(recipe['pattern']))-{' '}==set(recipe['key'])
+    rows=recipe['pattern']
+    assert 1<=len(rows)<=3 and 1<=len(rows[0])<=3 and all(len(row)==len(rows[0]) for row in rows),(item,rows)
+    counts=Counter(symbol for row in rows for symbol in row if symbol!=' ')
+    assert set(counts)==set(recipe['key']) and all(len(key)==1 for key in recipe['key'])
+    if item=='abyssal_focus':
+        assert counts==Counter({'S':3,'A':1,'P':1,'C':1}) and len(rows)==3 and len(rows[0])==3
     assert json_file(DATA/f'advancements/{item}_recipe.json')['rewards']['recipes']==['riftbound:'+item]
 drop=json_file(DATA/'loot_tables/entities/eidolon_wyrm.json')['pools']
 assert drop[0]['conditions'][0]['condition']=='minecraft:killed_by_player'
