@@ -2,7 +2,7 @@
 
 | Boss 与实体 ID | 版本与状态 | 依赖及来源 | 设计与证据 | 遗留问题 |
 | --- | --- | --- | --- | --- |
-| 霜岩守卫 `riftbound:froststone_guardian` | 0.1.0-alpha 加入，0.2.0 扩展生存机制，0.3.0 有回归 | [固定环境](TECHNICAL_ARCHITECTURE.md)，原创程序化模型、动画和纹理，使用原版音效 | [档案](bosses/froststone_guardian/)、[0.2.0 证据](../evidence/v0.2.0/)、[0.3.0 同场](../evidence/v0.3.0/screenshots/both_1350.png) | 完整生存采集、实做合成、真人体验与性能缺少证据；台阶可能遮住预警 |
+| 霜岩守卫 `riftbound:froststone_guardian` | 0.1.0-alpha 加入，0.2.0 扩展生存机制，0.3.0 有回归 | [固定环境](TECHNICAL_ARCHITECTURE.md)，原创程序化模型、动画和纹理，使用原版音效 | [档案](bosses/froststone_guardian/)、[0.2.0 证据](../evidence/v0.2.0/)、[0.3.0 同场日志](../evidence/v0.3.0/trials.log) | 完整生存采集、实做合成、真人体验与性能缺少证据；台阶可能遮住预警 |
 | 裂隙鳐 `riftbound:rift_ray` | 0.3.0 俯冲，0.3.1 转为裂隙波，0.4.0 有回归 | [固定环境](TECHNICAL_ARCHITECTURE.md)，原创程序化模型、动画、纹理及四种合成音效 | [档案](bosses/rift_ray/)、[0.3.0](../evidence/v0.3.0/)、[0.3.1](../evidence/v0.3.1/) | 鳐翅用途、低顶行为、近景遮挡和性能 |
 | 克苏鲁之眼 `riftbound:eye_of_cthulhu` | 0.4.0 预览，有自动操作实机证据 | [固定环境](TECHNICAL_ARCHITECTURE.md)，适配用户提供的 GLB 与 PNG，见 [素材署名](../art/eye_of_cthulhu/ATTRIBUTION.md) | [档案](bosses/eye_of_cthulhu/)、[0.4.0 证据](../evidence/v0.4.0/)、[测试报告](../TEST_REPORT.md) | 近景遮挡、真人难度、完整材料采集和多人测试 |
 | 独眼巨鹿 `riftbound:deerclops` | 0.6.0-dev | [固定环境](TECHNICAL_ARCHITECTURE.md)，现有方块几何及可编辑资源源代码 | [档案](bosses/deerclops/)、[测试记录](bosses/deerclops/test_plan.md) | 完整生存、复杂地形、卸载组合和性能验收 |

@@ -10,4 +10,4 @@
 
 建模、贴图和动画为原创程序生成，音频为合成波形，仓库记录无外部采样。项目保留自有资源全部权利。
 
-[侧视实机](../../../evidence/v0.3.0/screenshots/side_0418.png) · [后视实机](../../../evidence/v0.3.0/screenshots/back_0535.png) · [第一人称录像](../../../evidence/v0.3.0/duel.mp4)
+[第一人称战斗日志](../../../evidence/v0.3.0/duel.log)

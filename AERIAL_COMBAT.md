@@ -6,7 +6,7 @@
 
 2026-12-18，Windows 11，Java 17，Forge 47.3.0，Minecraft 1.20.1，GeckoLib 4.8.6。仅本地单机。测试脚本布置场地、重置生命、选择测试路径及操纵镜头与按键，测量游戏实际移动与伤害。真人体验未验证。
 
-[第一人称线框录像](evidence/v0.4.0-dev/evade.mp4) · [锁定画面](evidence/v0.4.0-dev/screenshots/air_straight_103.png) · [逐段记录](evidence/v0.4.0-dev/air.log) · [保存重进](evidence/v0.4.0-dev/airload.log) · [构建](evidence/v0.4.0-dev/build.log)
+[逐段记录](evidence/v0.4.0-dev/air.log) · [保存重进](evidence/v0.4.0-dev/airload.log) · [构建](evidence/v0.4.0-dev/build.log)
 
 | 单机用例 | 观测 |
 | --- | --- |
