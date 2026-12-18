@@ -39,3 +39,7 @@ On the naturally generated seed 12001 copy, the test used Normal Survival with a
 - The client stopped cleanly and saved all dimensions. The wreck and city visits, loot collection, return to the surface, conduit activation, matched performance, and old-save tests still need verification.
 
 The tested branch JAR SHA-256 was d4fb981661278c3ee7a59bfa1eb0a0192c9fb819609133439ffc6df39f90890d.
+
+A second trial with a fresh copy of the same world and candidate JAR tightened horizontal tolerance globally. It stalled earlier, at (353.299, 59.000, -535.500) en route to the first bell, and stopped automatically at 24/300 air with 20/20 health. No first bell, wreck, city or return was completed in that trial. All dimensions saved normally. The first trial's successful air recovery remains a distinct result.
+
+Read-only collision check for the second bell: sweeping a conservative 0.60 x 1.80 block player volume from feet Y=43.0 to Y=40.3 identified the prismarine brick at (358, 41, -538) along the first trial's offset line. The centered line at X=358.50, Z=-536.50 produced zero solid intersections and kept the expected dry-to-water transition. This supports restoring the original tolerance outside this shaft and aligning horizontally before descending. Geometry is not a replacement for a successful in-game crossing.
