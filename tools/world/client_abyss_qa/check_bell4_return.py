@@ -16,6 +16,10 @@ RETURN = [(371.5,28.0,-535.5),(370.5,28.0,-535.5),(370.5,23.50,-535.5),
           (370.5,23.50,-530.5),(370.5,32.15,-530.5),(370.5,32.15,-531.5),
           (365.5,32.15,-531.5),(365.5,30.35,-531.5),(365.5,30.35,-535.5),
           (365.5,35.0,-535.5),(365.5,35.0,-534.5)]
+BELL2_LOW_RETURN = [(358.5,43.0,-534.5),(358.5,43.0,-535.5),(358.5,38.55,-535.5),
+                    (354.5,38.55,-535.5),(354.5,39.05,-535.5),(353.5,39.05,-535.5),
+                    (353.5,42.10,-535.5),(350.5,42.10,-535.5),(350.5,55.0,-535.5),
+                    (350.5,55.0,-534.5)]
 
 def sweep(regions, points, margin=.17):
     output=[]
@@ -44,9 +48,10 @@ def main():
     regions=Regions(a.world.resolve(strict=True)/"region")
     old=sweep(regions,OLD,0)
     new=sweep(regions,RETURN)
-    print(json.dumps({"old_direct":old,"revised_return":new},indent=2))
+    second=sweep(regions,BELL2_LOW_RETURN)
+    print(json.dumps({"old_direct":old,"revised_return":new,"bell2_low_return":second},indent=2))
     assert any(s["solid_or_unloaded"] for s in old), "The expected old roof interference is missing"
-    assert not any(s["solid_or_unloaded"] for s in new), "A new leg touches solid/unloaded data"
+    assert not any(s["solid_or_unloaded"] for s in new+second), "A new leg touches solid/unloaded data"
 
 if __name__ == "__main__":
     main()
