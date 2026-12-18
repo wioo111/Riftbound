@@ -104,15 +104,34 @@ for s,suffix in [(-1,'L'),(1,'R')]:
     B('foot',[10,4,0],part('shin'))
     C('foot',10,3,-2,9,6,11,'claw')
     for x in (7,12):C('foot',x,2,-9,4,4,6,'black',9)
+for side,s in [('L',-1),('R',1)]:
+    bone('shard'+side,[14*s,55,12],'spine')
+    box('shard'+side,[21*s,55,8],[13,8,15],'deep',[-10,0,20*s])
+    for k in range(3):
+        for i,w in enumerate([7,6,4,2]):
+            box('shard'+side,[(17+k*4+i*3)*s,57+i*7-k*4,12+i*2-k*5],[w+2,10,w+1],
+                ['deep','ice','light','glint'][i],[-18,0,23*s])
 save('geo/deerclops.geo.json',{'format_version':'1.12.0','minecraft:geometry':[dict(
     description=dict(identifier='geometry.deerclops',texture_width=rig.N,texture_height=rig.N,
         visible_bounds_width=9,visible_bounds_height=9,visible_bounds_offset=[0,3,0]),bones=list(bones.values()))]})
 glow=Image.new('RGBA',rig.atlas.size)
 for mat,rect in rig.regions:
-    if mat in ('iris','glint'):glow.paste(rig.atlas.crop(rect),rect)
+    if mat in ('iris','glint','light'):glow.paste(rig.atlas.crop(rect),rect)
 path=ASSETS/'textures/entity'
 rig.atlas.save(path/'deerclops.png')
+frozen=rig.atlas.copy()
+for mat,rect in rig.regions:
+    if mat in ('mane','silver','fur','tip','shadow','horn','edgehorn','iris'):
+        region=frozen.crop(rect)
+        red,green,blue=region.split()
+        tile=Image.merge('RGB',(red.point(lambda v:v*.60),green.point(lambda v:v*.97+12),blue.point(lambda v:v*1.07+32)))
+        frozen.paste(tile,rect)
+frozen.save(path/'deerclops_crystal.png')
 glow.save(path/'deerclops_glowmask.png')
+iceglow=Image.new('RGBA',frozen.size)
+for mat,rect in rig.regions:
+    if mat in ('iris','glint','light','ice'):iceglow.paste(frozen.crop(rect),rect)
+iceglow.save(path/'deerclops_crystal_glowmask.png')
 print('Winter',len(bones),sum(len(b['cubes']) for b in bones.values()))
 
 def pitch(a):return [a,0,0]
@@ -156,6 +175,32 @@ clip('death',20,{'hips.position':frames(rise,(0,0),(8,-12),(20,-14)),
     'spine':{0:zero,8:[20,0,7],17:[74,0,20],20:[68,0,18]},
     'neck':frames(pitch,(0,0),(7,-16),(20,9)),
     'jaw':frames(pitch,(0,0),(12,32),(20,18))})
+clip('corpse',40,{'hips.position':{0:[0,-14,0],40:[0,-14,0]},
+    'spine':{0:[68,0,18],40:[68,0,18]},'neck':{0:[9,0,0],40:[9,0,0]},
+    'jaw':{0:[18,0,0],40:[18,0,0]}},True)
+clip('rise',44,{'hips.position':frames(rise,(0,-14),(17,-13),(28,2),(44,0)),
+    'spine':{0:[68,0,18],16:[54,0,12],30:[-12,0,0],44:zero},
+    'jaw':frames(pitch,(0,18),(15,0),(30,45),(44,0)),
+    'neck':frames(pitch,(0,9),(16,18),(28,-20),(44,0))})
+clip('throw',58,{'spine':{0:zero,9:[-15,-32,0],16:[24,33,0],38:[12,8,0],58:zero},
+    'armR':frames(pitch,(0,0),(9,175),(16,84),(38,43),(58,0)),
+    'foreR':frames(pitch,(0,0),(9,72),(16,5),(38,0),(58,0)),
+    'neck':frames(pitch,(0,0),(9,20),(16,-13),(38,-8),(58,0))})
+for name,lock,hit,end in [('fissure',12,28,49),('rake',10,26,50)]:
+    sweep=name=='rake'
+    tracks={'hips.position':frames(rise,(0,0),(lock,-3 if sweep else 3),(hit,-8),(end,0)),
+        'spine':{0:zero,lock:[12,-54,8] if sweep else [-18,8,0],
+                 hit-5:[18,-60,8] if sweep else [-21,0,0],
+                 hit:[25,52,-9] if sweep else [32,0,0],hit+6:[20,62,-6] if sweep else [28,0,0],end:zero},
+        'neck':{0:zero,lock:[21,-22,0] if sweep else [-17,0,0],hit:[19,31,0] if sweep else [8,0,0],end:zero},
+        'jaw':frames(pitch,(0,0),(lock,25),(hit,40),(hit+9,0),(end,0))}
+    for sign,n in [(1,'L'),(-1,'R')]:
+        tracks['antler'+n]=frames(pitch,(0,0),(lock+3,8),(hit,-9),(hit+4,12),(end,0))
+        tracks['arm'+n]={0:zero,lock:[12,-20,-sign*40] if sweep else [125,0,-sign*14],
+            hit-5:[10,-28,-sign*51] if sweep else [148,0,-sign*12],
+            hit:[20,30,-sign*53] if sweep else [25,0,sign*8],end:zero}
+        tracks['fore'+n]=frames(pitch,(0,0),(lock,26),(hit,9),(end,0))
+    clip(name,end,tracks)
 # Animation rotations use the opposite pitch from our anatomical sketch.
 for action in clips.values():
     for tracks in action['bones'].values():

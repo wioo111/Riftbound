@@ -1,8 +1,14 @@
-# 独眼巨鹿 · 研究与适配
+# 普通冬季独眼巨鹿 · 2026-12-18
 
-该 Boss 保留现有项目的独立方块模型和战斗原型。其玩法以雪夜预警、引离驻地、冷热防护和材料选择为核心。策划参考公开战术资料中离营、取暖、备甲、借助其他生物的策略，参数、建筑保护和雪地条件以 Minecraft 原版环境为准。[DST 战术资料](https://dontstarve.wiki.gg/wiki/Guides/How_to_Kill_the_Giants_in_DST)
+核对 DST 公开资料，未运行 Klei 客户端。仅借鉴规则和外观，未提取游戏文件或网络图像。
 
-- 夜间、主世界降雪和生物群系提供自然遭遇资格；玩家也可用已有主动召唤物再战。
-- 冻结沿用 `ticksFrozen`，皮革沿用实体原版抗冻，营火和眼球伞提供巨鹿攻击专用防护。以原版黑暗效果、低吼和视觉预警表现压迫。[原版细雪与皮革](https://minecraft.wiki/w/Powder_Snow)
-- 暂时卸载的遭遇记录继续有效。鉴于数据与维度具有实际归属，使用原版分维度 SavedData，需要维护活跃 UUID、警告时间和必要冷却。[Forge SavedData](https://docs.minecraftforge.net/en/1.20.1/datastorage/saveddata/)
-- 模型与许可见 [资源档案](assets.md)。
+- [DST 专页](https://dontstarve.wiki.gg/wiki/Deerclops/DST) 记录默认冬季首遇约第 30.8 天，地表玩家附近 20 地皮有至少五处建筑时优先。接近时连续低吼，约 40 地皮外生成。冬季地表 Hostile Flare 有 60% 机会引来。巨鹿先找建筑，玩家靠近或攻击可拉走。砍树、拆墙、误伤其他生物都是战场选择的一部分。
+- 同页普通值为 4000 生命、步速 3、攻击周期 4 秒、范围 8、对人 75、对其他生物 150。挥爪或砸地造成范围伤害，每击寒冷度 +2、体温 -5，受环境温度下限约束。战斗理智光环约 -400/分钟。冰杖与催眠吹箭各需四次。掉八块肉、一只独眼巨鹿眼球与雕像草图。
+- [战术资料](https://gamerofpassion.com/dont-starve-together-deerclops/) 与[巨人指南](https://dontstarve.wiki.gg/wiki/Guides/How_to_Kill_the_Giants_in_DST) 支持提前离营、取暖、备甲、利用其他生物。站在基地硬扛会同时损失建筑和生命。眼球伞延续天气防护。Minecraft 无理智、原作体温或地皮系统，改用冻结条、营火与皮甲。召唤确定成功才扣料，主世界全年可用，雕像、节日皮肤和激光均排除。沿用本项目 Forge 47.3.0 的实体、GeckoLib 和数据包方案，无新增运行时依赖。
+- [Phantom3D，Cults 3881537](https://cults3d.com/en/3d-model/art/deerclops-phantom3d) 发布于 2026-01-04，五文件名和尺寸吻合。付费打印素材，包内未附再分发授权。仅本机观察轮廓和比例，仓库独立编写方块几何与贴图，不提供 STL、投影图、采样点或网格转换件。角色归 Klei，未获官方背书。
+
+## 玩法形态补充 · 2026-12-18
+
+[Crystal Deerclops](https://dontstarve.wiki.gg/wiki/Crystal_Deerclops) 由月亮裂隙开启后的入侵虚影附身尸体，附身前可烧毁尸体。生命 6000，为普通形态的 1.5 倍。近身寒域降温并减速，近战可冻结，远处投掷背上的两枚晶体，以圆圈警告落点。该形态不拆建筑。原作有位面伤害与任务掉落。这里沿用并行实现，由玩家手持紫水晶碎片右键尸体，改为可选择的第二战，采用 330 生命、寒域、晶体再生和回响碎片。未实现位面装备与月亮裂隙任务。
+
+[节日变体](https://dontstarve.wiki.gg/wiki/Deerclops/DST) 有发光红眼、间隔激光和节日装饰掉落。本次明确不做节日换皮与激光。30% 狂暴和针对持续架盾的重击为 Riftbound 战斗调整，不能当作 DST 普通形态原始数值。

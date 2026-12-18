@@ -46,6 +46,7 @@ public final class DeerEncounter implements EncounterScheduler.Rules {
     @Override public boolean canStart(ServerLevel level, Player player, boolean manual) {
         if (!level.dimension().equals(Level.OVERWORLD) || level.getDifficulty() == Difficulty.PEACEFUL
                 || player.isSpectator() || !player.isAlive() || !level.canSeeSky(player.blockPosition())) return false;
+        if (!player.onGround()) return false;
         if (!manual && (player.isCreative() || !level.isNight() || !level.isRaining()
                 || level.getBiome(player.blockPosition()).value().getPrecipitationAt(player.blockPosition()) != Biome.Precipitation.SNOW
                 || !level.getGameRules().getBoolean(GameRules.RULE_DOMOBSPAWNING))) return false;
@@ -89,7 +90,8 @@ public final class DeerEncounter implements EncounterScheduler.Rules {
     }
 
     @Override public Deerclops spawn(ServerLevel level, Player player, BlockPos site) {
-        if (!validSite(level, player, site)) return null;
+        if (!validSite(level, player, site)) site = findSite(level, player);
+        if (site == null) return null;
         Deerclops deer = Riftbound.DEER.get().create(level);
         if (deer == null) return null;
         deer.moveTo(site.getX() + .5, site.getY(), site.getZ() + .5, 0, 0);
@@ -97,7 +99,7 @@ public final class DeerEncounter implements EncounterScheduler.Rules {
         return deer;
     }
 
-    private static BlockPos findStructure(ServerLevel level, BlockPos center) {
+    static BlockPos findStructure(ServerLevel level, BlockPos center) {
         if (!level.getGameRules().getBoolean(GameRules.RULE_MOBGRIEFING)) return null;
         BlockPos best = null;
         double distance = Double.MAX_VALUE;
