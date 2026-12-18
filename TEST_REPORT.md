@@ -170,3 +170,7 @@ QA T 各列为场景、测试 tick、动作、经过 tick、玩家生命、守�
 ## 0.7.0 玩家成长
 
 [专项覆盖与证据索引](docs/progression/test_plan.md)记录 JAR、存档、客户端及驱动方式。[数值与世界生成抽样](docs/progression/balance.md)区分理论输出、真实命中与历史 Boss 回放。
+
+## 月亮领主分支验证
+
+映射 Forge 47.3.0 / Java 17 编译通过；`python tools/check_moon.py` 通过 153 条生产纯规则断言及 20 项资源验证；历史 Boss 日志复核通过。历史结果不能证明月亮领主实机表现。[分支专项验收](docs/bosses/moon_lord/test_plan.md)区分程序化、正式 JAR、真实生存和性能。

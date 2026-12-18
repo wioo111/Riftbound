@@ -1,6 +1,7 @@
 package dev.riftbound.moon;
 
 import java.util.UUID;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
@@ -20,6 +21,7 @@ public final class MoonTrueEye extends Monster implements GeoEntity {
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
     private UUID parent, targetId;
     private int organ, absent, warning;
+    private BlockPos lastParentPosition;
 
     public MoonTrueEye(EntityType<? extends Monster> type, Level world) {
         super(type, world);
@@ -30,7 +32,7 @@ public final class MoonTrueEye extends Monster implements GeoEntity {
         return Monster.createMonsterAttributes().add(Attributes.MAX_HEALTH, 2).add(Attributes.MOVEMENT_SPEED, 0)
             .add(Attributes.KNOCKBACK_RESISTANCE, 1);
     }
-    void configure(UUID boss, int eye) { parent = boss; organ = eye; }
+    void configure(UUID boss, int eye, BlockPos position) { parent = boss; organ = eye; lastParentPosition = position.immutable(); }
     @Override public boolean isPickable() { return false; }
     @Override public boolean isPushable() { return false; }
     @Override public boolean hurt(DamageSource source, float amount) { return false; }
@@ -39,11 +41,21 @@ public final class MoonTrueEye extends Monster implements GeoEntity {
         super.tick();
         setDeltaMovement(Vec3.ZERO);
         if (!(level() instanceof ServerLevel world)) return;
-        if (!(parent != null && world.getEntity(parent) instanceof MoonLord boss && boss.authorizesEye(this, organ))) {
-            if (++absent > 100) discard();
+        Entity found = parent == null ? null : world.getEntity(parent);
+        if (!(found instanceof MoonLord boss && boss.authorizesEye(this, organ))) {
+            warning = 0;
+            targetId = null;
+            if (parent == null || found != null) { discard(); return; }
+            // A neighbor chunk can remain active after the boss chunk leaves entity ticking.
+            // Require continuous loaded entity data at the last confirmed, stationary boss position.
+            boolean loaded = lastParentPosition != null && world.isPositionEntityTicking(lastParentPosition)
+                && world.areEntitiesLoaded(new ChunkPos(lastParentPosition).toLong());
+            absent = MoonAnatomy.absenceTicks(absent, loaded);
+            if (absent >= MoonAnatomy.ORPHAN_GRACE) discard();
             return;
         }
         absent = 0;
+        lastParentPosition = boss.blockPosition().immutable();
         double angle = (tickCount + organ * 70) * .029;
         Vec3 orbit = boss.position().add(Math.cos(angle) * 3.5, 2.5 + .45 * Math.sin(angle), Math.sin(angle) * 3.5);
         Vec3 step = orbit.subtract(position()).scale(.15);
@@ -70,11 +82,13 @@ public final class MoonTrueEye extends Monster implements GeoEntity {
         super.addAdditionalSaveData(tag);
         if (parent != null) tag.putUUID("MoonParent", parent);
         tag.putInt("MoonOrgan", organ);
+        if (lastParentPosition != null) tag.putLong("LastMoonPosition", lastParentPosition.asLong());
     }
     @Override public void readAdditionalSaveData(CompoundTag tag) {
         super.readAdditionalSaveData(tag);
         parent = tag.hasUUID("MoonParent") ? tag.getUUID("MoonParent") : null;
         organ = tag.getInt("MoonOrgan");
+        lastParentPosition = tag.contains("LastMoonPosition", 4) ? BlockPos.of(tag.getLong("LastMoonPosition")) : null;
     }
     @Override public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
         controllers.add(new AnimationController<>(this, "orbit", 2,

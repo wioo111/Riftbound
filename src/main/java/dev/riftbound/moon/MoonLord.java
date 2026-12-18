@@ -115,7 +115,7 @@ public final class MoonLord extends Monster implements GeoEntity {
         if (trueEyeIds[organ] != null) return;
         MoonTrueEye eye = MoonContent.TRUE_EYE.get().create(world);
         if (eye == null) return;
-        eye.configure(getUUID(), organ);
+        eye.configure(getUUID(), organ, blockPosition());
         Vec3 position = parts[organ].position();
         eye.moveTo(position.x, position.y + .25, position.z, getYRot(), 0);
         if (world.addFreshEntity(eye)) trueEyeIds[organ] = eye.getUUID();
@@ -134,6 +134,7 @@ public final class MoonLord extends Monster implements GeoEntity {
     private Vec3 organCenter(int part) { return parts[part].getBoundingBox().getCenter(); }
 
     @Override public void tick() {
+        setDeltaMovement(Vec3.ZERO);
         super.tick();
         setDeltaMovement(Vec3.ZERO);
         setYBodyRot(getYRot());
@@ -284,7 +285,11 @@ public final class MoonLord extends Monster implements GeoEntity {
     boolean authorizesEye(MoonTrueEye eye, int organ) {
         return isAlive() && broken() != 0 && organ >= 0 && organ < 3 && eye.getUUID().equals(trueEyeIds[organ]);
     }
-    boolean eyeOpportunity(int organ) { return (action() == RECOVERY || action() == CORE) && (tickCount + organ * 47) % 143 == 0; }
+    boolean eyeOpportunity(int organ) {
+        // Never start a warning whose strike could overlap the core pulse at tick 36.
+        boolean safeWindow = action() == RECOVERY || (action() == CORE && (age < 16 || age > 42));
+        return safeWindow && (tickCount + organ * 47) % 143 == 0;
+    }
 
     @Override public void startSeenByPlayer(ServerPlayer player) { super.startSeenByPlayer(player); bar.addPlayer(player); }
     @Override public void stopSeenByPlayer(ServerPlayer player) { super.stopSeenByPlayer(player); bar.removePlayer(player); }
