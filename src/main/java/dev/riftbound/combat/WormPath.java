@@ -21,7 +21,7 @@ public final class WormPath {
         public float pitch() { return (float)Math.atan2(forward.y,Math.sqrt(forward.x*forward.x+forward.z*forward.z)); }
     }
 
-    private static final int MAX_POINTS=512;
+    public static final int MAX_POINTS=512;
     private final ArrayDeque<Point> path=new ArrayDeque<>();
     private final double tailDistance;
     private double length;
@@ -64,6 +64,9 @@ public final class WormPath {
         }
         trim();
     }
+
+    /** Exact bounded path, newest first, for the owner's save data (not network sync). */
+    public List<Point> snapshot() { return List.copyOf(path); }
 
     public void record(Point head) {
         Point old=path.peekFirst();

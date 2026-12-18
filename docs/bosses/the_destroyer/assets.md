@@ -1,0 +1,5 @@
+# 毁灭者：可编辑模型、纹理、动作与许可
+
+用户参考 GLB SHA-256 84e151b47d539fd787fa892eeedc0ab721208ed5f0a81a800f1519d0af1a9208；GLB 2.0、1,986 节点、741 网格、8,892 三角面、1 材质、1 图像、0 骨骼、0 动画。仅检查指定 GLB 和 ZIP 白名单的 `source/model.gltf`、`textures/gltf_embedded_0.png`。局部组 `HEAD_13` 平移 (0,1,28.8125)，`TAIL_24` (0,0,88.25)，总节组 `SEGMANTS_1_80_1239` (0,0,29.5625)。两组分别组织 41–80 与 1–40。仅用于识别头、节、尾与灯位意义。原始文件版权未写入元数据；找到 [GGend 的同名 Sketchfab 候选](https://sketchfab.com/3d-models/the-destroyer-2576e274f05f4668bf2b8519d6789348)，但来源页当前没有核实到与供样同源，不能采用聚合目录展示的 CC-BY 作为这组文件的许可。仓库不含其网格、顶点、UV、原始像素、压缩包或游戏素材。
+
+`tools/bosses/the_destroyer.py` 生成头、中段、尾和探测怪各一份 Bedrock 可编辑方块几何。使用自建板甲轮廓、关节、灯罩与三套状态纹理。以 GeckoLib 的 aim 骨骼应用每段三维俯仰，轮廓、下颚、背鳍和灯罩分骨；动画含行进、蓄力、受击、破坏动作。无地面步态，原因是钻地及浮空的机械运动。颜色：常亮红、蓄力橘、已释放深蓝灰；探测怪粉色透镜。声音来自 Minecraft 原版事件，未打包外部声音。Blockbench 导入四份 `geo/the_destroyer_*.geo.json`、贴图 `textures/entity/the_destroyer.png`、动作 `animations/the_destroyer.animation.json` 即可编辑；改生成器后用 `python tools/generate.py` 重建。实际视角、遮挡和帧时间仍需实机检查，未将静态 PNG 视为完成实机验收。
