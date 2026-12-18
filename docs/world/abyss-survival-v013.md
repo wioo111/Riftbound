@@ -60,3 +60,11 @@ Each successful air-bell stop then naturally refilled to at least 295/300 before
 The third trial failed earlier at (353.29982,59.000,-535.34135) with Air 24/300 and health 20/20; the fourth trial avoided the outer overhang with a wider water route. The game JAR and terrain remained unchanged across both trials.
 
 [QA-only source and replay instructions](../../tools/world/client_abyss_qa/README.md) ship outside the game source/resources and do not belong in the mods directory.
+
+### Rejoining inside the natural route: chest and second-bell exit
+
+On a separate copy of trial 5's natural save, the offline QA player logged back in in place at (358.618,42.439,-536.653) with 300/300 air. No teleport, items, or effect grants were used. It returned to the dry side of bell 2, opened the native wreck reward chest and transferred **2 cooked cod, 3 iron ingots and 3 prismarine shards**. Actual inventory confirmed all three item IDs and counts. It then passed the bell's water mouth with native movement keys alone, reaching (358.544,38.738,-536.248) with Air 283/300 and health 20/20. The client saved all dimensions. [Bell 2 fragment](abyss-v013-evidence/resume-bell2.json)
+
+The separate bell 3 lip test rejoined the prior low-air save at Air 23 and stopped on Air 15 before any movement. It therefore provides no evidence for or against the bypass. The appropriate next entry is from a naturally refilled bell. [Bell 3 safety stop](abyss-v013-evidence/resume-bell3.json)
+
+Fragment proofs and the fourth-trial wreck round trip establish local behavior only. The continuous route to the sunken city, city loot, final surfacing, and conduit activation remain unverified.
