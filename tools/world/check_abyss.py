@@ -45,6 +45,30 @@ def check_geometry(thermal):
                 assert cell(x+w,yy,z+delta) not in SWIM
                 assert cell(x+delta,yy,z-w) not in SWIM
                 assert cell(x+delta,yy,z+w) not in SWIM
+    for idx,(x,y,z) in enumerate(abyss.BELLS):
+        sx=x+(idx<3)
+        assert cell(sx,y+2,z+1)==cell(sx,y+3,z+1)=="air"
+        assert cell(sx,y+1,z+1)=="smooth_stone"
+        assert cell(x-2,y,z)==cell(x-2,y,z-1)==abyss.RETURN_LAMP
+        assert cell(x+2,y,z)==cell(x+2,y,z-1)==abyss.LANTERN
+        assert route((x,y,z),(sx,y+2,z+1))<=4
+    x,y,z=abyss.LIFT
+    assert cell(x,y,z)=="soul_sand"
+    assert all(cell(x,yy,z)=="bubble_column" and cell(x,yy,z+1)=="water" for yy in range(y+1,48))
+    assert cell(x,48,z)=="water"
+    assert route((x,47,z),POS[1])<=24
+    x,y,z=abyss.TIDE_CORE
+    assert model.blocks[(x,y,z)][0]==abyss.state("conduit",waterlogged="true")
+    assert all(cell(x+dx,y+dy,z+dz)=="water" for dx in (-1,0,1) for dy in (-1,0,1)
+               for dz in (-1,0,1) if (dx,dy,dz)!=(0,0,0))
+    valid={"prismarine","prismarine_bricks","sea_lantern","dark_prismarine"}
+    # Every outer-frame position in the three perpendicular vanilla squares.
+    frame_set={(x+dx,y+dy,z+dz) for dx in range(-2,3) for dy in range(-2,3) for dz in range(-2,3)
+               if max(abs(dx),abs(dy),abs(dz))==2 and (dx==0 or dy==0 or dz==0)}
+    supports={p for p in frame_set if cell(*p) in valid}
+    expected={(x+dx,y,z+dz) for dx in range(-2,3) for dz in range(-2,3)
+              if max(abs(dx),abs(dz))==2} - {abyss.TIDE_GAP}
+    assert supports==expected and cell(*abyss.TIDE_GAP)=="water",(supports-expected,expected-supports)
     paths=[route(a,b) for a,b in zip(POS,POS[1:])]
     assert all(0<n<=31 for n in paths), paths
     assert [route(b,a) for a,b in zip(POS,POS[1:])]==paths
@@ -56,6 +80,9 @@ def check_geometry(thermal):
     if thermal:
         assert route((26,6,14),(26,6,23))<=14
         assert cell(23,7,24)=="bubble_column"
+        assert cell(*abyss.THERMAL_CACHE)=="chest"
+    else:
+        assert cell(*abyss.THERMAL_CACHE)!="chest"
     return paths
 
 def nbt_lite(raw):
@@ -109,7 +136,10 @@ def static():
     city=data("loot_tables/chests/abyss/city.json")
     assert city["pools"][0]["entries"][0]["name"]=="minecraft:redstone"
     assert all(name not in json.dumps(city) for name in ("heart_of_the_sea","riftbound:","command_block"))
-    print("Abyss world registration, exact committed NBT, dry headroom, route/return and vanilla repair-loot checks passed.")
+    assert [p["entries"][0]["name"] for p in city["pools"][:2]]==["minecraft:redstone","minecraft:prismarine"]
+    hot=data("loot_tables/chests/abyss/thermal.json")
+    assert all(n not in json.dumps(hot) for n in ("heart_of_the_sea","riftbound:","command_block"))
+    print("Abyss registration, NBT, dry ledges, routes, warm return/blue descent markers, conduit geometry and original vanilla reward constraints passed.")
     print("Constructed occupancy only; fluid ticks, breath timing, runtime generation and player experience are not claimed.")
 
 def world(dir,anchor_x,anchor_z):
