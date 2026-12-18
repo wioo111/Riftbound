@@ -73,10 +73,11 @@ def main():
     structure=js("worldgen/structure/ancient_waystation")
     placement=js("worldgen/structure_set/ancient_waystations")["placement"]
     biomes=js("tags/worldgen/biome/has_structure/ancient_waystation")
-    assert structure["type"]=="minecraft:jigsaw" and structure["size"]==1
-    assert structure["project_start_to_heightmap"]=="WORLD_SURFACE_WG"
+    assert structure["type"]=="riftbound:ancient_waystation"
+    assert structure["start_pool"]=="riftbound:ancient/start"
     assert structure["terrain_adaptation"]=="none"
-    assert structure["max_distance_from_center"]<=40
+    if jar:
+        assert "dev/riftbound/world/ancient/AncientWaystationStructure.class" in jar.namelist()
     assert structure["biomes"]=="#riftbound:has_structure/ancient_waystation"
     assert not biomes["replace"] and all("ocean" not in n and "deep_dark" not in n for n in biomes["values"])
     assert (placement["spacing"],placement["separation"],placement["salt"])==(38,14,23841021)
@@ -141,6 +142,10 @@ def main():
     for name,(height,snow) in terrains.items():
         assert mouth_reaches_ground(height,snow),f"Blocked well exit on {name}"
     assert root[11,20,6][0]=="ladder"
+    for x in (11,12):
+        for z,y in ((0,22),(1,22),(13,17),(14,17)):
+            assert root[x,y,z][0]=="air" and root[x,y+1,z][0]=="air"
+            assert root[x,y-1,z][0] in {"yellow_wool", "cobbled_deepslate"}
     assert root[11,19,6][0]=="ladder" and all(root[11,y,6][0]=="ladder" for y in range(1,20))
     assert root[15,1,6][0]=="sculk_sensor"
     assert root[15,1,7][2]["Items"]==[{"Slot":0,"id":"minecraft:arrow","Count":3}]

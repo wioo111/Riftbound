@@ -117,17 +117,20 @@ def outpost():
     a.put(11,20,6,"ladder",{"facing":"south","waterlogged":"false"})
     # Two short aprons: an upslope landing and a step-down side exit.
     # Each listed height is the walking surface, not the ground block.
-    for x,z,walk in ((11,5,21),(11,4,21),(11,3,22),(11,2,22),
-                     (12,6,21),(13,6,21),(14,6,20),(15,6,19),(16,6,18)):
+    steps=[(12,6,21),(13,6,21),(14,6,20),(14,7,20),(14,8,20),(14,9,20),(13,9,20)]
+    for x in (11,12):
+        steps += [(x,z,y) for z,y in ((5,21),(4,21),(3,22),(2,22),(1,22),(0,22),
+                                    (9,20),(10,20),(11,19),(12,18),(13,17),(14,17))]
+    for x,z,walk in steps:
         a.put(x,walk-1,z,"yellow_wool" if (x+z)%2 else STONE)
         a.box((x,walk,z),(x,walk+2,z),AIR)
     a.put(10,19,5,LIGHT)
     a.put(14,19,9,LIGHT)
-    a.put(11,19,10,BRICK)
-    a.sign(11,20,10,["Archive / 档案","Follow the wool","↓ 羊毛井道"])
+    a.put(10,19,10,BRICK)
+    a.sign(10,20,10,["Archive / 档案","Follow the wool","↓ 羊毛井道"])
     for x,z in ((10,10),(12,10),(13,10),(9,7),(9,8)):
         a.put(x,18,z,"yellow_wool")
-    for x,z in ((10,5),(14,5),(10,9),(14,9)):
+    for x,z in ((10,5),(14,5),(10,9)):
         a.put(x,20,z,"spruce_fence",{"east":"false","west":"false","north":"false","south":"false","waterlogged":"false"})
     # Choose marked wool apron, crouch through exposed lane, or throw to
     # waste one of the finite warning shots from safety. Pits/softlocks omitted.
@@ -254,11 +257,9 @@ def main():
     j("tags/worldgen/biome/has_structure/ancient_waystation.json",{"replace":False,
         "values":["minecraft:windswept_hills","minecraft:windswept_gravelly_hills",
                   "minecraft:meadow","minecraft:grove","minecraft:stony_peaks","minecraft:jagged_peaks"]})
-    j("worldgen/structure/ancient_waystation.json",{"type":"minecraft:jigsaw",
+    j("worldgen/structure/ancient_waystation.json",{"type":"riftbound:ancient_waystation",
         "biomes":"#riftbound:has_structure/ancient_waystation","step":"surface_structures",
-        "spawn_overrides":{},"terrain_adaptation":"none","start_pool":"riftbound:ancient/start",
-        "size":1,"start_height":{"absolute":-19},"project_start_to_heightmap":"WORLD_SURFACE_WG",
-        "max_distance_from_center":40,"use_expansion_hack":False})
+        "spawn_overrides":{},"terrain_adaptation":"none","start_pool":"riftbound:ancient/start"})
     j("worldgen/structure_set/ancient_waystations.json",{"structures":[{"structure":"riftbound:ancient_waystation","weight":1}],
         "placement":{"type":"minecraft:random_spread","spacing":38,"separation":14,"salt":23841021,
           "exclusion_zone":{"other_set":"minecraft:ancient_cities","chunk_count":8}}})
