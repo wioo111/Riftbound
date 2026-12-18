@@ -14,6 +14,7 @@ from probe_control import Probe
 
 SEEDS = (12001, 948123, -50119)
 TIMEOUT = 45
+OCEAN_SITES = {12001: (352, -544), 948123: (-2336, -416), -50119: (-1104, -1920)}
 BOSSES = {
     "froststone_guardian": ("FroststoneGuardian", "open", "riftbound:rimeblade", "riftbound:amethyst_staff"),
     "rift_ray": ("RiftRay", "open", "riftbound:rimeblade", "riftbound:amethyst_staff"),
@@ -40,30 +41,38 @@ def record(writer, stream, trial):
     stream.flush()
     print(trial, flush=True)
 
-def build_arena(probe, style):
+def build_arena(probe, style, seed):
     # 31 x 31, unique per style, exact same fixture across seeds.
     x = {"open": 0, "cave": 64, "water": 128, "end": 0}[style]
-    y = {"open": 120, "cave": 32, "water": 120, "end": 96}[style]
+    y = {"open": 120, "cave": 32, "water": 37, "end": 96}[style]
+    z = 0
+    if style == "water":
+        x, z = OCEAN_SITES[seed]
     dim = DIMENSION.get(style, "minecraft:overworld")
     prefix = f"execute in {dim} run "
-    probe.command(prefix + f"tp Dev {x+.5} {y} .5 0 0")
+    probe.command(prefix + f"tp Dev {x+.5} {y+1} {z+.5} 0 0")
     sleep(2.0)
-    probe.command(prefix + f"fill {x-15} {y-1} -15 {x+15} {y-1} 15 minecraft:stone",
-                  prefix + f"fill {x-15} {y} -15 {x+15} {y+15} 15 minecraft:air")
+    probe.command(prefix + f"fill {x-15} {y-1} {z-15} {x+15} {y-1} {z+15} minecraft:stone",
+                  prefix + f"fill {x-15} {y} {z-15} {x+15} {y+15} {z+15} minecraft:air")
     if style in ("open", "cave", "end"):
         for xa, xb, za, zb in ((x-15, x-15, -15, 15), (x+15, x+15, -15, 15),
                                (x-14, x+14, -15, -15), (x-14, x+14, 15, 15)):
             # Clear floor and prevent leaving the arena without changing combat reach.
-            probe.command(prefix + f"fill {xa} {y-1} {za} {xb} {y+2} {zb} minecraft:stone")
+            probe.command(prefix + f"fill {xa} {y-1} {z+za} {xb} {y+2} {z+zb} minecraft:stone")
     if style == "cave":
-        probe.command(prefix + f"fill {x-15} {y+9} -15 {x+15} {y+9} 15 minecraft:stone")
+        probe.command(prefix + f"fill {x-15} {y+9} {z-15} {x+15} {y+9} {z+15} minecraft:stone")
     if style == "water":
         for xa, xb, za, zb in ((x-15, x-15, -15, 15), (x+15, x+15, -15, 15),
                                (x-14, x+14, -15, -15), (x-14, x+14, 15, 15)):
-            probe.command(prefix + f"fill {xa} {y-1} {za} {xb} {y+8} {zb} minecraft:glass")
-        probe.command(prefix + f"fill {x-14} {y} -14 {x+14} {y+8} 14 minecraft:water")
-    probe.expect(prefix + f"execute if block {x} {y-1} 0 minecraft:stone", 1)
-    return x, y, prefix
+            probe.command(prefix + f"fill {xa} {y-1} {z+za} {xb} {y+22} {z+zb} minecraft:glass")
+        probe.command(prefix + f"fill {x-14} {y} {z-14} {x+14} {y+22} {z+14} minecraft:water")
+    if style == "water":
+        if not any(probe.result(prefix + f"execute if biome {x} {y+5} {z} minecraft:{biome}") == 1
+                   for biome in ("deep_ocean", "deep_cold_ocean", "deep_frozen_ocean", "deep_lukewarm_ocean")):
+            raise AssertionError("Water arena is not in a supported deep-ocean biome")
+        probe.expect(prefix + f"execute if block {x} {y+5} {z} minecraft:water", 1)
+    probe.expect(prefix + f"execute if block {x} {y-1} {z} minecraft:stone", 1)
+    return x, y, z, prefix
 
 def equipment(probe, kit, special, casting):
     armor = kit if kit in ("iron", "diamond", "netherite") else "diamond"
@@ -80,16 +89,18 @@ def equipment(probe, kit, special, casting):
 
 def combat(probe, name, kit, label, arena):
     classes, style, sword, spell = BOSSES[name]
-    x, y, prefix = arena
+    x, y, z, prefix = arena
     target = f"@e[type=riftbound:{name},tag=bench_trial]"
     # Health, mana and inventory before/after are logged; command-granted supplies
     # are counted as fixed fixture inputs; no instant heal, damage commands, or TP in combat.
     probe.command(*(prefix + f"kill @e[type=riftbound:{e}]" for e in TRANSIENT))
     probe.command(prefix + "kill @e[type=minecraft:item]", "time set 18000",
-                  prefix + f"tp Dev {x+.5} {y+(style=='water')*6} .5 0 0")
+                  prefix + f"tp Dev {x+.5} {y+(style=='water')*6} {z+.5} 0 0")
     equipment(probe, kit, sword, spell)
+    probe.command("scoreboard players set Dev bdamage 0", "scoreboard players set Dev bdeath 0",
+                  "scoreboard players set Dev bkill 0")
     sample(probe, label, "start")
-    probe.command(prefix + f'summon riftbound:{name} {x+.5} {y+(style=="water")*5} 9.5 {{Tags:["bench_trial"]}}')
+    probe.command(prefix + f'summon riftbound:{name} {x+.5} {y+(style=="water")*5} {z+9.5} {{Tags:["bench_trial"]}}')
     probe.expect(prefix + f"execute if entity {target}", 1)
     # Mark matrix units that are still present but outside positive conditions.
     start = monotonic()
@@ -154,7 +165,7 @@ def main():
                     probe.command("scoreboard players set Dev bdamage 0",
                                   "scoreboard players set Dev bdeath 0",
                                   "scoreboard players set Dev bkill 0")
-                    if style not in known: known[style] = build_arena(probe, style)
+                    if style not in known: known[style] = build_arena(probe, style, args.seed)
                     trial["status"], trial["elapsed_wall_s"] = combat(probe, boss, kit, label, known[style])
                 except (TimeoutError, AssertionError) as err:
                     trial["status"], trial["note"] = "invalid_fixture", str(err)
