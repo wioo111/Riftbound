@@ -42,7 +42,7 @@ public final class BrainGuard extends Monster implements GeoEntity {
     @Override protected void defineSynchedData() { super.defineSynchedData(); entityData.define(CHARGING,false); }
     @Override protected boolean shouldDropLoot() { return false; }
     @Override public boolean shouldDropExperience() { return false; }
-    void bind(UUID id,int slot) { owner=id;this.slot=slot; }
+    void bind(UUID id,int slot,BlockPos parentOrigin) { owner=id;this.slot=slot;ownerLast=parentOrigin; }
     int slot() { return slot; }
     private CthulhuBrain parent(ServerLevel w) {
         return owner!=null && w.getEntity(owner) instanceof CthulhuBrain b?b:null;

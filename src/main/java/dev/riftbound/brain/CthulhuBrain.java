@@ -74,7 +74,7 @@ public final class CthulhuBrain extends Monster implements GeoEntity {
         if (roster==null) roster=new GuardRoster(world.getDifficulty()==Difficulty.HARD?20:world.getDifficulty()==Difficulty.EASY?12:16);
         bar.setProgress(opened ? getHealth()/getMaxHealth(): (float)roster.remaining()/roster.size());
         if (world.getDifficulty()==Difficulty.PEACEFUL) { clearGuards(world); discard(); return; }
-        if (tickCount%10==1||getTarget()==null&&idle==0) setTarget(world.getNearestPlayer(this,30));
+        if (tickCount%10==1||getTarget()==null&&idle==0) setTarget(world.getNearestPlayer(getX(),getY(),getZ(),30,true));
         if (!(getTarget() instanceof Player p)||!p.isAlive()||p.isCreative()||p.isSpectator()||distanceToSqr(p)>900) {
             if (++idle>=200) { clearGuards(world); discard(); }
             if (opened && action()!=OPENING && action()!=EXPOSED) state(EXPOSED);
@@ -121,7 +121,7 @@ public final class CthulhuBrain extends Monster implements GeoEntity {
             case LUNGE -> {
                 if (locked!=null) {
                     var box=getBoundingBox();
-                    var change=RayFlight.move(this,RayFlight.limit(locked.subtract(box.getCenter()),.27));
+                    var change=RayFlight.move(this,RayFlight.limit(locked.subtract(box.getCenter()),.38));
                     if (!struck && RayFlight.strike(this,p,box,change,6))struck=true;
                 }
                 if (age>=12) state(RECOVER);
@@ -181,7 +181,7 @@ public final class CthulhuBrain extends Monster implements GeoEntity {
             var box=guard.getBoundingBox();
             if (!loaded(w,box)||!w.getWorldBorder().isWithinBounds(box)||!w.noCollision(guard,box)
                 ||w.containsAnyLiquid(box)||box.intersects(p.getBoundingBox()))continue;
-            guard.bind(getUUID(),slot);
+            guard.bind(getUUID(),slot,blockPosition());
             if (w.addFreshEntity(guard)){
                 roster.reserve(slot,guard.getUUID());
                 lastSeen[slot]=guard.blockPosition();

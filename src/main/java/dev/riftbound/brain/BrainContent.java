@@ -60,7 +60,7 @@ public final class BrainContent {
         @Override public InteractionResultHolder<ItemStack> use(Level level,Player p,InteractionHand hand) {
             ItemStack stack=p.getItemInHand(hand);
             if(!(level instanceof ServerLevel w))return InteractionResultHolder.success(stack);
-            if(p.getY()>35 || w.canSeeSky(p.blockPosition())|| w.getDifficulty()==Difficulty.PEACEFUL)
+            if(w.dimension()!=Level.OVERWORLD || p.getY()>35 || w.canSeeSky(p.blockPosition())|| w.getDifficulty()==Difficulty.PEACEFUL)
                 return fail(p,stack,"depth");
             if(!w.getEntitiesOfClass(CthulhuBrain.class,p.getBoundingBox().inflate(48),Entity::isAlive).isEmpty())
                 return fail(p,stack,"near");
@@ -110,7 +110,6 @@ public final class BrainContent {
             w.sendParticles(ParticleTypes.REVERSE_PORTAL,accepted.x,accepted.y+1,accepted.z,12,.2,.3,.2,.02);
             p.playSound(SoundEvents.ENDERMAN_TELEPORT,.7f,1.35f);
             stack.hurtAndBreak(1,p,x->x.broadcastBreakEvent(hand));
-            }))return InteractionResultHolder.fail(stack);
             return InteractionResultHolder.consume(stack);
         }
     }
