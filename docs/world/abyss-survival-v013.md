@@ -43,3 +43,20 @@ The tested branch JAR SHA-256 was d4fb981661278c3ee7a59bfa1eb0a0192c9fb819609133
 A second trial with a fresh copy of the same world and candidate JAR tightened horizontal tolerance globally. It stalled earlier, at (353.299, 59.000, -535.500) en route to the first bell, and stopped automatically at 24/300 air with 20/20 health. No first bell, wreck, city or return was completed in that trial. All dimensions saved normally. The first trial's successful air recovery remains a distinct result.
 
 Read-only collision check for the second bell: sweeping a conservative 0.60 x 1.80 block player volume from feet Y=43.0 to Y=40.3 identified the prismarine brick at (358, 41, -538) along the first trial's offset line. The centered line at X=358.50, Z=-536.50 produced zero solid intersections and kept the expected dry-to-water transition. This supports restoring the original tolerance outside this shaft and aligning horizontally before descending. Geometry is not a replacement for a successful in-game crossing.
+
+### Fourth route trial: actual client reaches wreck and returns to bell 2
+
+The same candidate on a fresh seed-12001 copy, on Normal Survival with no equipment or effects, completed the following with native input only after one setup position at the surface:
+
+| Segment | Elapsed seconds | Minimum Air (out of 300) |
+| --- | ---: | ---: |
+| Surface to first air bell | 14.180 | 98 |
+| First to second air bell | 10.855 | 149 |
+| Second air bell to wreck wayfinding point | 9.853 | 171 |
+| Wreck wayfinding point to second air bell | 9.311 | 52 |
+
+Each successful air-bell stop then naturally refilled to at least 295/300 before departure. No actual wreck container was opened. On the next descent toward bell 3, the controller stopped at (358.2995,35.000,-535.5894) instead of (358.500,34.350,-535.500). Air 27/300 triggered the safety stop; health was 20/20. The complete route still failed. The client saved all dimensions before returning exit code 0. [Numeric trace](abyss-v013-evidence/client-run-4.json) and [first-bell game framebuffer](abyss-v013-evidence/bell1-real.jpg) are retained. Timing includes polling and a short capture at the first bell and should not be treated as a normal player's swimming speed.
+
+The third trial failed earlier at (353.29982,59.000,-535.34135) with Air 24/300 and health 20/20; the fourth trial avoided the outer overhang with a wider water route. The game JAR and terrain remained unchanged across both trials.
+
+[QA-only source and replay instructions](../../tools/world/client_abyss_qa/README.md) ship outside the game source/resources and do not belong in the mods directory.
