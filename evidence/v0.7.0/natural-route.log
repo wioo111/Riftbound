@@ -1,0 +1,11 @@
+PROGRESSION_PROBE natural_world_initial life=0 maxHp=20.0 hp=20.0 manaCrystals=0 mana=20.000 maxMana=20 dimension=ResourceKey[minecraft:dimension / minecraft:overworld]
+Cave crystal visible
+PROGRESSION_PROBE naturally_mined_crystal_used life=1 maxHp=22.0 hp=22.0 manaCrystals=0 mana=20.000 maxMana=20 dimension=ResourceKey[minecraft:dimension / minecraft:overworld]
+Waiting for three naturally generated stars
+Fallen stars collected: 1
+Fallen stars collected: 1
+Fallen stars collected: 2
+Fallen stars collected: 2
+Fallen stars collected: 3
+PROGRESSION_PROBE crafted_mana_crystal_used life=1 maxHp=22.0 hp=22.0 manaCrystals=1 mana=35.000 maxMana=40 dimension=ResourceKey[minecraft:dimension / minecraft:overworld]
+Natural cave crystal, three natural stars, recipes, spell impact, and dawn cleanup passed.
