@@ -86,6 +86,7 @@ public final class Riftbound {
         var bus = FMLJavaModLoadingContext.get().getModEventBus();
         dev.riftbound.progression.ProgressionContent.register(bus);
         dev.riftbound.world.ancient.AncientWaystationStructure.register(bus);
+        dev.riftbound.world.CorruptionSeal.register(bus);
         SOUNDS.register(bus);
         TYPES.register(bus);
         ITEMS.register(bus);

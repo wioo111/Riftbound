@@ -96,6 +96,13 @@ for lang,strings in {
       ('riftbound.eater.kill','斩尽千节','Last Link'),
       ('riftbound.eater.desc','消灭世界吞噬怪的所有分裂体','Defeat every fragment of the Eater of Worlds')]:
         texts[key]=zh if lang=='zh_cn' else en
+    texts.update({
+        'block.riftbound.corruption_seal': '裂谷封印' if lang == 'zh_cn' else 'Rift Seal',
+        'riftbound.corruption.warning': '裂谷响起低鸣。五秒后封印破开，请后退到宽阔处。' if lang == 'zh_cn' else 'A low rumble fills the rift. The seal opens in five seconds; step out into open ground.',
+        'riftbound.corruption.busy': '封印暂不能开启：找宽敞干燥处、避开已有吞噬怪，并确认非和平难度。' if lang == 'zh_cn' else 'The seal will not open: use non-Peaceful difficulty, keep the space above it dry and clear, and wait for any nearby Eater to leave.',
+        'riftbound.corruption.spent': '这处封印已经碎裂。蠕虫诱饵仍可再次挑战。' if lang == 'zh_cn' else 'This seal has already broken. Worm Food can still summon another fight.',
+        'riftbound.corruption.interrupted': '裂谷重归沉寂。封印仍在，可再试。' if lang == 'zh_cn' else 'The rift falls quiet. The unbroken seal can be tried again.',
+    })
     for key,zh,en in [
         ('entity.riftbound.deerclops','独眼巨鹿','Deerclops'),
         ('item.riftbound.deerclops_spawn_egg','独眼巨鹿刷怪蛋','Deerclops Spawn Egg'),
