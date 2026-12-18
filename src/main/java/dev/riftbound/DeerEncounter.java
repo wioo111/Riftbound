@@ -134,7 +134,7 @@ public final class DeerEncounter implements EncounterScheduler.Rules {
         return false;
     }
 
-    static final class Flare extends Item {
+    static final class Flare extends HintedItem {
         Flare() { super(new Properties().stacksTo(16)); }
 
         @Override public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
@@ -150,7 +150,7 @@ public final class DeerEncounter implements EncounterScheduler.Rules {
         }
     }
 
-    static final class Eyebrella extends Item {
+    static final class Eyebrella extends HintedItem {
         Eyebrella() { super(new Properties().stacksTo(1).rarity(Rarity.RARE)); }
 
         @Override public void inventoryTick(ItemStack stack, Level level, Entity entity, int slot, boolean selected) {
