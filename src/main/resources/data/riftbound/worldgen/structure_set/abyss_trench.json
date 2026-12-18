@@ -1,0 +1,18 @@
+{
+  "structures": [
+    {
+      "structure": "riftbound:abyss_trench",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 23841063,
+    "spacing": 40,
+    "separation": 15,
+    "exclusion_zone": {
+      "other_set": "minecraft:ocean_monuments",
+      "chunk_count": 7
+    }
+  }
+}
