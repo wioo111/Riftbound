@@ -131,9 +131,19 @@ def static():
         observed={tuple(b["pos"]):(palette[b["state"]],"nbt" in b) for b in doc["blocks"]}
         assert observed==expected and len(doc["blocks"])==len(expected)
         assert not any("structure_block" in kind[0] for kind,be in expected.values())
+        boxes={tuple(b["pos"]):b["nbt"]["LootTable"] for b in doc["blocks"]
+               if "LootTable" in b.get("nbt",{})}
+        assert boxes.get((24,13,16))=="riftbound:chests/abyss/city_v013"
+        assert "riftbound:chests/abyss/city" not in boxes.values()
+        assert list(boxes.values()).count("riftbound:chests/abyss/city_v013")==1
         print(name, len(observed), "blocks; conservative synthetic swim moves",check_geometry(thermal),
               "each way; SHA256",hashlib.sha256(path.read_bytes()).hexdigest())
-    city=data("loot_tables/chests/abyss/city.json")
+    legacy_city=data("loot_tables/chests/abyss/city.json")
+    canonical=json.dumps(legacy_city,sort_keys=True,separators=(",",":")).encode("utf-8")
+    assert hashlib.sha256(canonical).hexdigest()=="6be13a397ddfa063dbf629f3266b64d19a5cae60958eace32cdd564da5e0e121"
+    city=data("loot_tables/chests/abyss/city_v013.json")
+    assert [city["pools"][0],*city["pools"][2:]]==legacy_city["pools"]
+    assert city.get("type")==legacy_city.get("type")
     assert city["pools"][0]["entries"][0]["name"]=="minecraft:redstone"
     assert all(name not in json.dumps(city) for name in ("heart_of_the_sea","riftbound:","command_block"))
     assert [p["entries"][0]["name"] for p in city["pools"][:2]]==["minecraft:redstone","minecraft:prismarine"]

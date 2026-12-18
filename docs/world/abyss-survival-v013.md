@@ -72,3 +72,9 @@ Fragment proofs and the fourth-trial wreck round trip establish local behavior o
 ### Rejoining after the second bell with high air: stone lip bypass
 
 An independent copy resumed in place below the second air bell after the successful native exit. The logged first live Air reading was 277/300. Native keys carried the player around the previously blocking rock lip: (359.347,34.098,-535.464), Air 191, health 20. Progress continued to (363.573,30.949,-539.546) with Air 26 and health 20, where the fixture intentionally ended. All dimensions saved. This proves the local detour can be swum, but the controller did not reach the third air pocket. No teleport was used. See the [55-sample trace](abyss-v013-evidence/resume-bell3-high-air.json).
+
+### Loot table compatibility (post-trial candidate)
+
+The Abyss city loot-table key already exists in saved unopened chests. The v0.12 BASE asset at riftbound:chests/abyss/city is restored byte-for-byte to the pinned BASE Git blob d4a3123eb6299c68350c23d698a92eba62e62e6337b55dae6586db736a361bcb. A read-only check of the disposable v0.12 seed-12001 region found its unopened chest at (369,28,-534) still references that original key. New trench and thermal templates instead use riftbound:chests/abyss/city_v013, which preserves both legacy pools and adds exactly one guaranteed vanilla prismarine block for the conduit.
+
+For each regenerated template, the decompressed NBT matched the pre-isolation version exactly after undoing just the LootTable string at relative (24,13,16). That comparison covers block positions, properties, water, ledges, entities and dimensions, including both placement variants. World-generation settings were not changed. The prior d4fb9816… runtime receipts apply to the pre-isolation candidate; the new isolated asset set needs candidate build and runtime verification.

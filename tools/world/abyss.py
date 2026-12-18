@@ -84,7 +84,7 @@ def bell(b,cx,y,cz,idx):
         b.chest(cx+1,y+2,cz+2,"wreck" if idx==1 else "supply")
     else:
         b.fill(cx-3,cx+3,y+1,y+1,cz+1,cz+3,"smooth_stone")
-        b.chest(cx-2,y+2,cz+2,"city")
+        b.chest(cx-2,y+2,cz+2,"city_v013")
         b.sign(cx-1,y+2,cz+2,["04 TIDE STATION","Outside: fix ring","Dust lights lamp","Warm lights: up"],"8")
         b.put(cx-3,y+2,cz+2,"lever",face="floor",facing="east",powered="false")
         b.put(cx-2,y+2,cz+3,"redstone_wire",east="side",west="side",north="none",south="none",power="0")
@@ -259,7 +259,8 @@ def data():
         "elements":[{"weight":w,"element":{"element_type":"minecraft:single_pool_element","location":f"riftbound:abyss/{variant}","processors":"minecraft:empty","projection":"rigid"}} for variant,w in (("trench",2),("thermal",1))]})
     json_file("loot_tables/chests/abyss/supply.json",loot([{"rolls":2,"entries":[item("cooked_cod",1,3,4),item("dried_kelp",2,5,5),item("copper_ingot",1,3,2)]}]))
     json_file("loot_tables/chests/abyss/wreck.json",loot([{"rolls":3,"entries":[item("iron_ingot",1,3,3),item("prismarine_shard",2,5,4),item("cooked_cod",2,4,4),item("nautilus_shell",1,1,1)]}]))
-    json_file("loot_tables/chests/abyss/city.json",loot([{"rolls":1,"entries":[item("redstone",3,5)]},{"rolls":1,"entries":[item("prismarine")]},{"rolls":3,"entries":[item("prismarine_crystals",2,6,7),item("copper_ingot",2,4,6),item("nautilus_shell",1,1,2),item("gold_ingot",1,3,3)]}]))
+    # Legacy city.json is intentionally static; old saved chests retain that key.
+    json_file("loot_tables/chests/abyss/city_v013.json",loot([{"rolls":1,"entries":[item("redstone",3,5)]},{"rolls":1,"entries":[item("prismarine")]},{"rolls":3,"entries":[item("prismarine_crystals",2,6,7),item("copper_ingot",2,4,6),item("nautilus_shell",1,1,2),item("gold_ingot",1,3,3)]}]))
 
     json_file("loot_tables/chests/abyss/thermal.json",loot([{"rolls":2,"entries":[item("prismarine_shard",2,5,4),item("prismarine_crystals",2,4,4),item("nautilus_shell",1,1,1),item("cooked_cod",1,2,2)]}]))
 
