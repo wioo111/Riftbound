@@ -85,10 +85,15 @@ tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8' // Use the UTF-8 charset for Java compilation
 }
 
-if (project.hasProperty('probe') || project.hasProperty('rayTest')) {
+def aerialTest = project.hasProperty('aerialTest')
+if (aerialTest) {
+    sourceSets.main.java.srcDir 'src/aerial/java'
+    tasks.named('jar') { exclude '**/aerial/**' }
+}
+if (project.hasProperty('probe') || project.hasProperty('rayTest') || aerialTest) {
     sourceSets.main.java.srcDir 'src/probe/java'
     minecraft.runs.client {
-        args '--quickPlaySingleplayer', (project.hasProperty('rayTest') ? 'RayLab' : 'Riftbound02'), '--width', '1120', '--height', '700'
+        args '--quickPlaySingleplayer', (aerialTest ? 'AirLab' : project.hasProperty('rayTest') ? 'RayLab' : 'Riftbound02'), '--width', '1120', '--height', '700'
     }
 }
 tasks.named('jar') { exclude '**/*Probe*.class' }
