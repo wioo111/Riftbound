@@ -94,13 +94,26 @@ public final class LocalUndergroundBiomes {
         ParentMatch cached=scope.parents.get(index);
         if (cached!=null && cached.anchor==identity && cached.corruption==corruption && cached.sampler.get()==sampler)
             return cached.matches;
-        var target=sampler.sample(anchor.x>>2,16,anchor.z>>2);
+        boolean matches=vanillaParent(scope,site,sampler,anchor.x,anchor.z);
+        if (!matches && corruption) {
+            // A forest riverbank can cross the 31×25 template even when the chunk
+            // center is plains. Sample only the four rotations of its interior.
+            int minX=anchor.x-8, minZ=anchor.z-8;
+            matches=vanillaParent(scope,site,sampler,minX+15,minZ+12)
+                 || vanillaParent(scope,site,sampler,minX-12,minZ+15)
+                 || vanillaParent(scope,site,sampler,minX-15,minZ-12)
+                 || vanillaParent(scope,site,sampler,minX+12,minZ-15);
+        }
+        scope.parents.set(index,new ParentMatch(new WeakReference<>(sampler),identity,corruption,matches));
+        return matches;
+    }
+
+    private static boolean vanillaParent(Scope scope,Site site,Climate.Sampler sampler,int x,int z) {
+        var target=sampler.sample(x>>2,16,z>>2);
         // Zero depth asks for the surface family; absolute y=64 alone would not do so in mountains.
         var surface=new Climate.TargetPoint(target.temperature(),target.humidity(),target.continentalness(),
                 target.erosion(),0L,target.weirdness());
-        boolean matches=scope.source.getNoiseBiome(surface).is(site.parent);
-        scope.parents.set(index,new ParentMatch(new WeakReference<>(sampler),identity,corruption,matches));
-        return matches;
+        return scope.source.getNoiseBiome(surface).is(site.parent);
     }
 
     private record Anchor(long key,int x,int z) {}
@@ -180,7 +193,7 @@ public final class LocalUndergroundBiomes {
             // Small deterministic top/bottom edge changes per 16 × 16 patch, with a full-thickness core.
             int bias=(int)((scope.seed ^ (long)(x>>4)*341873128712L ^ (long)(z>>4)*132897987541L
                             ^ site.jitterSalt) & 7)-3;
-            int dy=y+4+bias;
+            int dy=y+(site==scope.crimson ? 16 : 4)+bias;
             if (h*site.verticalRadius*site.verticalRadius+(long)dy*dy*r*r
                     >= (long)r*r*site.verticalRadius*site.verticalRadius || h>=best) continue;
             if (parentMatches(scope,site,anchor,sampler)) best=h;
