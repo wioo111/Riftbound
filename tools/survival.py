@@ -137,6 +137,22 @@ for lang,strings in {
         ('riftbound.brain.kill','看破幻象','See Through'),
         ('riftbound.brain.desc','击败克苏鲁之脑','Defeat the Brain of Cthulhu')]:
         texts[key]=zh if lang=='zh_cn' else en
+    for key,zh,en in [
+        ('entity.riftbound.the_destroyer', '毁灭者', 'The Destroyer'),
+        ('entity.riftbound.destroyer_segment', '毁灭者体节', 'Destroyer Segment'),
+        ('entity.riftbound.destroyer_probe', '毁灭者探测怪', 'Destroyer Probe'),
+        ('item.riftbound.the_destroyer_spawn_egg', '毁灭者刷怪蛋', 'Destroyer Spawn Egg'),
+        ('item.riftbound.mechanical_worm', '机械蠕虫', 'Mechanical Worm'),
+        ('item.riftbound.destroyer_prism', '机械棱镜', 'Mechanical Prism'),
+        ('item.riftbound.prism_lance', '棱镜激光枪', 'Prism Lance'),
+        ('item.riftbound.prism_lance.hint', '发射红色光束，方块可阻挡', 'Fire a red beam that stops at blocks'),
+        ('riftbound.destroyer.arrived', '地下响起了机械轰鸣', 'Mechanical rumbling rises from underground'),
+        ('riftbound.destroyer.night', '只能在主世界夜间启动机械蠕虫', 'Activate the Mechanical Worm at night in the Overworld'),
+        ('riftbound.destroyer.blocked', '请在非和平难度站稳，远离已有毁灭者', 'Stand on solid ground in non-Peaceful away from any Destroyer'),
+        ('riftbound.destroyer.title', '熄灭红光', 'Lights Out'),
+        ('riftbound.destroyer.desc', '击败毁灭者，制作棱镜激光枪', 'Defeat the Destroyer and craft a Prism Lance'),
+    ]:
+        texts[key]=zh if lang=='zh_cn' else en
     save('lang/'+lang+'.json',texts)
 
 def recipe(name,pattern,items):
