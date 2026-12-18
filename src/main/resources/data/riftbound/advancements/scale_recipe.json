@@ -1,0 +1,21 @@
+{
+  "criteria": {
+    "find": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "riftbound:shadow_scale"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "recipes": [
+      "riftbound:scale_diamond"
+    ]
+  }
+}

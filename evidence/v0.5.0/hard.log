@@ -1,0 +1,35 @@
+[09:55:56] [modloading-worker-0/INFO] [ne.mi.co.ForgeMod/FORGEMOD]: Forge mod loading, version 47.3.0, for MC 1.20.1 with MCP 20230612.114412
+[09:56:13] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] [Dev] WORM_READY
+[09:57:02] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] [Server] WORM_SUMMON
+[09:57:04] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] WORM t=40 parts=72 spit=0 hp10=200
+[09:57:06] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] [Dev] WORM_EVADE
+[09:57:06] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] [Dev] WORM_DEFLECT
+[09:57:06] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] WORM t=80 parts=72 spit=0 hp10=200
+[09:57:08] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] WORM t=120 parts=72 spit=1 hp10=200
+[09:57:10] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] WORM t=160 parts=72 spit=1 hp10=200
+[09:57:12] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] WORM t=200 parts=72 spit=1 hp10=200
+[09:57:14] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] WORM t=240 parts=72 spit=1 hp10=196
+[09:57:16] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] WORM t=280 parts=72 spit=0 hp10=200
+[09:57:18] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] WORM t=320 parts=72 spit=1 hp10=200
+[09:57:20] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] CHAIN heads=2 bodies=67 tails=2
+[09:57:20] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] WORM t=360 parts=71 spit=2 hp10=200
+[09:57:22] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] WORM t=400 parts=71 spit=1 hp10=196
+[09:57:24] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] WORM t=440 parts=71 spit=2 hp10=200
+[09:57:26] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] WORM t=480 parts=71 spit=0 hp10=200
+[09:57:28] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] WORM t=520 parts=71 spit=1 hp10=200
+[09:57:30] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] WORM t=560 parts=71 spit=1 hp10=200
+[09:57:31] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] CHAIN heads=3 bodies=64 tails=3
+[09:57:32] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] WORM t=600 parts=70 spit=2 hp10=200
+[09:57:34] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] WORM t=640 parts=70 spit=1 hp10=200
+[09:57:36] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] WORM t=680 parts=70 spit=2 hp10=194
+[09:57:38] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] WORM t=720 parts=70 spit=2 hp10=196
+[09:57:40] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] CHAIN heads=3 bodies=64 tails=3
+[09:57:40] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] WORM t=760 parts=70 spit=2 hp10=200
+[09:57:42] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] WORM t=800 parts=70 spit=1 hp10=194
+[09:57:44] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] WORM t=840 parts=70 spit=1 hp10=194
+[09:57:46] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] WORM t=880 parts=70 spit=2 hp10=200
+[09:57:48] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] CHAIN heads=3 bodies=62 tails=3
+[09:57:48] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] WORM t=920 parts=68 spit=1 hp10=194
+[09:57:50] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] WORM t=960 parts=68 spit=1 hp10=194
+[09:57:51] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] [Dev] WORM_PICKUP
+[09:57:59] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved

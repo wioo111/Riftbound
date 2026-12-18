@@ -111,6 +111,30 @@ for layer in ('','_glowmask'):
 assert b'riftbound:night_iris' in (data/'loot_tables/entities/eye_of_cthulhu.json').read_bytes()
 assert b'riftbound:eye_of_cthulhu' in (data/'advancements/end_gaze.json').read_bytes()
 print('PASS Eye skeleton, UV, animation targets, three skins and masks, loot and advancement')
+worm = json.loads((assets/'animations/eater.animation.json').read_bytes())['animations']
+assert set(worm)=={'swim','bite','flinch'}
+for part in ('head','body','tail','spit'):
+    geo=json.loads((assets/f'geo/eater_{part}.geo.json').read_bytes())['minecraft:geometry'][0]
+    ids={b['name'] for b in geo['bones']}
+    assert all(set(a['bones'])<=ids for a in worm.values())
+    for b in geo['bones']:
+        if 'parent' in b: assert b['parent'] in ids
+        for cube in b.get('cubes',[]):
+            x,y,z=cube['size']
+            u,v=cube['uv']
+            assert min(x,y,z)>0 and min(u,v)>=0 and u+2*(x+z)<=512 and v+y+z<=512
+for suffix in ('','_glowmask'):
+    with Image.open(assets/f'textures/entity/eater{suffix}.png') as texture:
+        assert texture.size==(512,512) and texture.getbbox()
+for lang in ('zh_cn','en_us'):
+    table=json.loads((assets/f'lang/{lang}.json').read_bytes())
+    for key in ('entity.riftbound.eater_of_worlds','entity.riftbound.eater_segment','entity.riftbound.vile_spit',
+                'item.riftbound.worm_food','item.riftbound.shadow_scale'):
+        assert table[key]
+assert b'riftbound:shadow_scale' in (data/'loot_tables/entities/eater_of_worlds.json').read_bytes()
+assert b'riftbound:eater_of_worlds' in (data/'advancements/last_link.json').read_bytes()
+assert b'riftbound:worm_food' in (data/'recipes/worm_food.json').read_bytes()
+print('PASS Eater models, plates, joints, animations, UV, glow, localization and survival data')
 properties = dict(
     line.split('=', 1)
     for line in (root/'gradle.properties').read_text(encoding='utf-8').splitlines()
