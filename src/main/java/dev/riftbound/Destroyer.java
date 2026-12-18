@@ -78,7 +78,7 @@ public final class Destroyer extends Monster implements GeoEntity {
     private List<PointSave> savedPath=List.of();
     private final List<ProbeSave> savedProbes;
     private record PointSave(double x,double y,double z) {}
-    private record ProbeSave(UUID id,int slot,int timer,double x,double y,double z) {}
+    private record ProbeSave(UUID id,int slot,int timer,float health,double x,double y,double z) {}
     public float heading, oldHeading, lean, oldLean;
 
     public Destroyer(EntityType<? extends Destroyer> type,Level world) {
@@ -186,17 +186,52 @@ public final class Destroyer extends Monster implements GeoEntity {
         }
     }
 
+    private boolean liveOrUnloadedProbe(Destroyer probe) {
+        return probe.getHealth()>0 && (!probe.isRemoved() || probe.getRemovalReason()==Entity.RemovalReason.UNLOADED_TO_CHUNK);
+    }
+
+    private void queueProbe(Destroyer probe) {
+        if(liveOrUnloadedProbe(probe) && savedProbes.size()<MAX_PROBES &&
+            savedProbes.stream().noneMatch(state->state.id.equals(probe.getUUID()) || state.slot==probe.slot))
+            savedProbes.add(probe.snapshot());
+    }
+
+    private void pruneProbes(ServerLevel world) {
+        var iterator=probes.iterator();
+        while(iterator.hasNext()) {
+            var probe=iterator.next();
+            // Forge can bypass remove() when unloading; noSave children may just stop ticking.
+            if(probe.isRemoved() || !probe.isAlive() || !world.isPositionEntityTicking(probe.blockPosition())) {
+                queueProbe(probe);
+                if(!probe.isRemoved() && probe.isAlive()) probe.discard();
+                iterator.remove();
+            }
+        }
+    }
+
     private void restoreProbes(ServerLevel world) {
-        probes.removeIf(Entity::isRemoved);
         var iterator=savedProbes.iterator();
         while(iterator.hasNext() && probes.size()<MAX_PROBES) {
             var state=iterator.next();
             if(!launched(state.slot)) { iterator.remove(); continue; }
             Vec3 pos=new Vec3(state.x,state.y,state.z);
-            if(distanceToSqr(pos)>75*75 || world.getEntity(state.id)!=null) { iterator.remove(); continue; }
+            if(distanceToSqr(pos)>75*75) { iterator.remove(); continue; }
+            if(!world.isPositionEntityTicking(BlockPos.containing(pos))) continue;
+            Entity existing=world.getEntity(state.id);
+            if(existing!=null) {
+                if(existing instanceof Destroyer run && run.owner==this && run.isAlive()) {
+                    if(!probes.contains(run)) probes.add(run);
+                } else if(existing instanceof Destroyer run && getUUID().equals(run.ownerId)) {
+                    // A no-save orphan from the previous root may still be finishing unload.
+                    continue;
+                }
+                iterator.remove();
+                continue;
+            }
             var probe=spawn(DestroyerContent.PROBE.get(),pos,PROBE,state.slot);
             if(probe==null) continue;
             probe.setUUID(state.id);
+            probe.setHealth(Mth.clamp(state.health,.01f,probe.getMaxHealth()));
             probe.probeTimer=Mth.clamp(state.timer,18,70);
             if(world.addFreshEntity(probe)) { probes.add(probe); iterator.remove(); }
         }
@@ -205,6 +240,7 @@ public final class Destroyer extends Monster implements GeoEntity {
     private void releaseProbe(int from,Vec3 pos) {
         if(from<0 || from>=PARTS-1 || launched(from) || probes.size()+savedProbes.size()>=MAX_PROBES) return;
         Vec3 upper=pos.add(0,1,0);
+        if(!(level() instanceof ServerLevel server) || !server.isPositionEntityTicking(BlockPos.containing(upper))) return;
         if(!clear(pos,upper,this) || !level().getBlockState(BlockPos.containing(upper)).getCollisionShape(
             level(),BlockPos.containing(upper)).isEmpty()) return;
         Destroyer probe=spawn(DestroyerContent.PROBE.get(),upper,PROBE,from);
@@ -251,8 +287,13 @@ public final class Destroyer extends Monster implements GeoEntity {
     }
 
     private static boolean targetable(Player p) { return p.isAlive() && !p.isSpectator() && !p.isCreative(); }
+    static boolean loadedRay(Level level,Vec3 a,Vec3 b) {
+        // A conservative rectangular footprint covers every voxel traversed by clip.
+        return level.hasChunksAt(BlockPos.containing(Math.min(a.x,b.x),Math.min(a.y,b.y),Math.min(a.z,b.z)),
+            BlockPos.containing(Math.max(a.x,b.x),Math.max(a.y,b.y),Math.max(a.z,b.z)));
+    }
     private boolean clear(Vec3 a,Vec3 b,Entity from) {
-        return level().clip(new ClipContext(a,b,ClipContext.Block.COLLIDER,ClipContext.Fluid.NONE,from))
+        return loadedRay(level(),a,b) && level().clip(new ClipContext(a,b,ClipContext.Block.COLLIDER,ClipContext.Fluid.NONE,from))
             .getType()==HitResult.Type.MISS;
     }
     private Vec3 lens() { return getBoundingBox().getCenter(); }
@@ -350,6 +391,7 @@ public final class Destroyer extends Monster implements GeoEntity {
         Vec3 delta=locked.subtract(start);
         if(delta.lengthSqr()<.04) return;
         Vec3 end=start.add(delta.normalize().scale(Math.min(26,delta.length()+1.75)));
+        if(!loadedRay(world,start,end)) return;
         var hit=world.clip(new ClipContext(start,end,ClipContext.Block.COLLIDER,ClipContext.Fluid.NONE,source));
         Vec3 stop=hit.getLocation();
         double length=start.distanceTo(stop);
@@ -362,7 +404,7 @@ public final class Destroyer extends Monster implements GeoEntity {
         Player first=null;
         double near=Double.MAX_VALUE;
         for(Player p:world.players()) if(targetable(p)) {
-            var box=p.getBoundingBox().inflate(.11);
+            var box=p.getBoundingBox();
             double d=box.contains(start)?0:box.clip(start,stop).map(start::distanceToSqr).orElse(Double.MAX_VALUE);
             if(d<near) { first=p; near=d; }
         }
@@ -414,6 +456,7 @@ public final class Destroyer extends Monster implements GeoEntity {
         }
         if(!initialized) initialize();
         if(!night(world) || world.getDifficulty()==Difficulty.PEACEFUL) { discard(); return; }
+        pruneProbes(world);
         Player p=world.getNearestPlayer(getX(),getY(),getZ(),52,x->x instanceof Player t && targetable(t));
         if(p==null) {
             cancelBarrage();
@@ -443,19 +486,15 @@ public final class Destroyer extends Monster implements GeoEntity {
         super.die(source);
     }
     @Override public void remove(Entity.RemovalReason reason) {
-        // The root writes probe snapshots on unload; only unload timers/pose data are restored.
-        if(reason==Entity.RemovalReason.UNLOADED_TO_CHUNK) {
-            if(root()) {
-                for(var p:probes) if(p.isAlive() && !p.isRemoved()) savedProbes.add(p.snapshot());
-            } else if(role()==PROBE && owner!=null && owner.isAlive() && !owner.isRemoved()) {
-                if(owner.probes.remove(this) && isAlive() && owner.savedProbes.size()<MAX_PROBES) owner.savedProbes.add(snapshot());
-            }
+        if(root()) {
+            if(reason==Entity.RemovalReason.UNLOADED_TO_CHUNK)
+                for(var probe:probes) queueProbe(probe);
+            clearOwned();
         }
-        if(root()) clearOwned();
         super.remove(reason);
     }
 
-    private ProbeSave snapshot() { return new ProbeSave(getUUID(),slot,probeTimer,getX(),getY(),getZ()); }
+    private ProbeSave snapshot() { return new ProbeSave(getUUID(),slot,probeTimer,getHealth(),getX(),getY(),getZ()); }
     @Override public void addAdditionalSaveData(CompoundTag tag) {
         super.addAdditionalSaveData(tag);
         if(!root()) return;
@@ -472,10 +511,12 @@ public final class Destroyer extends Monster implements GeoEntity {
         tag.put("BodyPath",body);
         ListTag active=new ListTag();
         var snapshot=new ArrayList<>(savedProbes);
-        for(var p:probes) if(p.isAlive() && !p.isRemoved()) snapshot.add(p.snapshot());
+        for(var p:probes) if(liveOrUnloadedProbe(p)) snapshot.add(p.snapshot());
+        var written=new HashSet<Integer>();
         for(var p:snapshot) {
+            if(!written.add(p.slot)) continue;
             CompoundTag t=new CompoundTag();
-            t.putUUID("Id",p.id); t.putInt("Slot",p.slot); t.putInt("Timer",p.timer);
+            t.putUUID("Id",p.id); t.putInt("Slot",p.slot); t.putInt("Timer",p.timer); t.putFloat("HP",p.health);
             t.putDouble("X",p.x); t.putDouble("Y",p.y); t.putDouble("Z",p.z); active.add(t);
         }
         tag.put("SavedProbes",active);
@@ -499,9 +540,10 @@ public final class Destroyer extends Monster implements GeoEntity {
         for(Tag raw:tag.getList("SavedProbes",Tag.TAG_COMPOUND)) {
             var t=(CompoundTag)raw; int index=t.getInt("Slot");
             var p=new Vec3(t.getDouble("X"),t.getDouble("Y"),t.getDouble("Z"));
-            if(t.hasUUID("Id") && index>=0 && index<PARTS-1 && launched(index) && distanceToSqr(p)<75*75 &&
+            float hp=t.contains("HP",Tag.TAG_ANY_NUMERIC)?t.getFloat("HP"):16;
+            if(t.hasUUID("Id") && hp>0 && Float.isFinite(hp) && index>=0 && index<PARTS-1 && launched(index) && distanceToSqr(p)<75*75 &&
                 ids.add(t.getUUID("Id")) && slots.add(index))
-                savedProbes.add(new ProbeSave(t.getUUID("Id"),index,t.getInt("Timer"),p.x,p.y,p.z));
+                savedProbes.add(new ProbeSave(t.getUUID("Id"),index,t.getInt("Timer"),Math.min(16,hp),p.x,p.y,p.z));
             if(savedProbes.size()==MAX_PROBES) break;
         }
         // No queued beam survives a load; only past probe releases and safe cooldowns do.

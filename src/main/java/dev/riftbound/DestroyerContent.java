@@ -110,9 +110,10 @@ public final class DestroyerContent {
             ItemStack stack=player.getItemInHand(hand);
             if(player.getCooldowns().isOnCooldown(this)) return InteractionResultHolder.fail(stack);
             if(player instanceof ServerPlayer caster) {
-                if(!PlayerProgression.cast(caster,stack,COST,COOLDOWN)) return InteractionResultHolder.fail(stack);
                 var server=caster.serverLevel();
                 Vec3 start=caster.getEyePosition(), end=start.add(caster.getLookAngle().scale(24));
+                if(!Destroyer.loadedRay(server,start,end) || !PlayerProgression.cast(caster,stack,COST,COOLDOWN))
+                    return InteractionResultHolder.fail(stack);
                 end=server.clip(new ClipContext(start,end,ClipContext.Block.COLLIDER,ClipContext.Fluid.NONE,caster)).getLocation();
                 var target=ProjectileUtil.getEntityHitResult(server,caster,start,end,new AABB(start,end).inflate(.55),
                     e->e instanceof LivingEntity living && living.isAlive() && e instanceof Enemy && e.isPickable());
