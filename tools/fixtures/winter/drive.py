@@ -71,10 +71,12 @@ while time()-start<200:
                 dodge=action=='pound' and 15<=int(t)<=33
                 step='back' if dodge else 'advance' if gap>3.9 else 'stand'
                 if 'flank' in sys.argv:
+                    if 'early' in sys.argv and action=='pound' and 11<=int(t)<=34:
+                        step='back'
                     dx=float(player.split(',')[0][:-1])-float(boss.split(',')[0][:-1])
                     if action=='fissure' and 13<=int(t)<=29:
                         step='left'
-                    elif action=='rake' and 10<=int(t)<=27:
+                    elif action=='rake' and (5 if 'early' in sys.argv else 10)<=int(t)<=(28 if 'early' in sys.argv else 27):
                         step='back'
                     elif abs(dx)>.68:
                         step='right' if dx<0 else 'left'

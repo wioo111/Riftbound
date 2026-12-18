@@ -39,4 +39,4 @@ python tools/verify_bosses.py history
 
 测试报告写清构建与 JAR SHA-256、存档来源、客户端类型、版本、执行方式、预期、结果和证据路径。编译、静态检查、日志复核、开发客户端探针、正式 JAR 实机、自动操作战斗及真人体验分别记录。未执行和失败用例保持可见。
 
-0.6.0 追加 `python tools/check_deer.py --client`。输入为版本化客户端录制日志。[复现与六组证据](bosses/deerclops/test_plan.md)。
+0.6.0 追加 `python tools/check_deer.py --client`。输入为版本化客户端录制日志。[追击复测与原六组证据](bosses/deerclops/test_plan.md)。

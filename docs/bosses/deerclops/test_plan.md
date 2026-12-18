@@ -1,5 +1,11 @@
 # 验收与复现
 
+## 加招复测 8cf7d1a
+
+同下方隔离实例，版本 SHA-256 为 `9d8e3498ebb51707ef3119c7e9300a1ca704b8635108b4109f72c2e14b46227d`。两个独立旧档副本均以普通难度、铁甲、铁剑、盾和原版自然恢复开局。用 `duel mobile` 生成 linear，保留原来的后撤脚本。用 `duel mobile flank` 生成 flank，冰裂第 13–29 tick 左移，回到面前后遇扫角第 10–27 tick 后退。第三次使用 `duel mobile flank early`，在重击第 11–34 tick、扫角第 5–28 tick 后退。对照每次命中与前一 tick 的生命，观察两招是否能打中直退玩家、能否横移或撤离规避。用 `python tools/check_deer.py --client` 分别检验这批记录和以下旧包记录。
+
+## 加招前六组记录
+
 源码 404bef2，构建环境 Minecraft 1.20.1、Forge 47.3.0、Java 17、GeckoLib Forge 4.8.6，生产 JAR SHA-256 `371991a833476fcddc05679fb8d107cd818c90e37f83be0bc9a6128bbb7c9fc1`。使用 `python tools/verify_bosses.py build`、`python tools/verify_bosses.py history`、`python tools/check_deer.py --client`。最后一项读取本次录制的客户端日志。静态和历史检查不会启动游戏。
 
 ## 隔离实例

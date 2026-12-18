@@ -1,8 +1,8 @@
 # Riftbound · 0.6.0 独眼巨鹿
 
-[安装 JAR](artifacts/riftbound-0.6.0.jar) · [校验值](artifacts/riftbound-0.6.0.jar.sha256) · [剑盾通关](evidence/v0.6.0/mobile.mp4) · [晶体复活](evidence/v0.6.0/crystal.mp4) · [测试报告](TEST_REPORT.md)
+[安装 JAR](artifacts/riftbound-0.6.0.jar) · [校验值](artifacts/riftbound-0.6.0.jar.sha256) · [新版前后移动](evidence/v0.6.0/linear.mp4) · [新版横移](evidence/v0.6.0/flank.mp4) · [新版提前撤离](evidence/v0.6.0/early.mp4) · [旧版剑盾对照](evidence/v0.6.0/mobile.mp4) · [旧版晶体复活](evidence/v0.6.0/crystal.mp4) · [测试报告](TEST_REPORT.md)
 
-在 Minecraft Java 1.20.1、Forge 47.3.0 和 Java 17 下，将本版 JAR 与 GeckoLib Forge 4.8.6 放入 mods，只保留一份 Riftbound。先备份存档。雪夜会有巨鹿入侵，也可合成敌对信号弹，在露天地面右键召唤。听到低吼后远离营地。盾能挡爪，脚下出现冰圈要及时撤离。剩余 30% 生命时它会狂暴。
+在 Minecraft Java 1.20.1、Forge 47.3.0 和 Java 17 下，将本版 JAR 与 GeckoLib Forge 4.8.6 放入 mods，只保留一份 Riftbound。先备份存档。雪夜会有巨鹿入侵，也可合成敌对信号弹，在露天地面右键召唤。听到低吼后远离营地。盾能挡爪，脚下小圈后撤，双排冰裂横移，巨鹿低头扫角时退出大圈。剩余 30% 生命时它会狂暴。
 
 ![雪夜独眼巨鹿](evidence/v0.6.0/screenshots/winter.png)
 

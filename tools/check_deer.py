@@ -30,7 +30,7 @@ for suffix in ['', '_glowmask', '_crystal', '_crystal_glowmask']:
     assert img.size==(1024,1024) and img.getbbox()
     if suffix.endswith('_glowmask'):assert img.getchannel('A').getextrema()==(0,255)
 clips=read(assets/'animations/deerclops.animation.json')['animations']
-assert set(clips)==set('idle breathe blink watch walk turn roar swipe pound break hurt death corpse rise throw'.split())
+assert set(clips)==set('idle breathe blink watch walk turn roar swipe pound break hurt death corpse rise throw fissure rake'.split())
 for key,c in clips.items():
     assert c['bones'].keys()<=names
     for channels in c['bones'].values():
@@ -39,7 +39,7 @@ for key,c in clips.items():
             if c['loop']:assert list(track.values())[0]==list(track.values())[-1]
 src=root/'src/main/java/dev/riftbound'
 java=(src/'Deerclops.java').read_text()
-for key,lock,hit,end in [('swipe',10,20,44),('pound',16,32,60),('break',18,36,64)]:
+for key,lock,hit,end in [('swipe',10,20,44),('pound',16,32,60),('break',18,36,64),('fissure',12,28,49),('rake',10,26,50)]:
     assert f'"{key}",{lock},{hit},{end},' in java
     assert clips[key]['animation_length']==end/20
     for n in ['armL','armR','spine']:
@@ -52,7 +52,7 @@ for l in ['en_us','zh_cn']:
     for k in ('entity.riftbound.deerclops','item.riftbound.deerclops_eyeball','item.riftbound.eyebrella','item.riftbound.hostile_flare'):assert lang[k]
 assert b'riftbound:deerclops_eyeball' in (data/'loot_tables/entities/deerclops.json').read_bytes()
 assert b'riftbound:deerclops' in (data/'advancements/long_winter.json').read_bytes()
-print('PASS winter rig',len(names),total,'UV, glow, 15 clips, strike ticks, recipes, loot, advancement')
+print('PASS winter rig',len(names),total,'UV, glow, 17 clips, strike ticks, recipes, loot, advancement')
 
 
 
@@ -71,6 +71,24 @@ if '--client' in sys.argv:
         assert 'All dimensions are saved' in raw
         for m in markers:assert '[Server] '+m in raw,(name,m)
         return raw
+    assert sha256(jar.read_bytes()).hexdigest()=='9d8e3498ebb51707ef3119c7e9300a1ca704b8635108b4109f72c2e14b46227d'
+    linear=log('linear','UNLOADED','DOWN_PLAYER')
+    flank=log('flank','UNLOADED','RAGE','DOWN_PLAYER')
+    def health(raw,action,tick):
+        rows=re.findall(r'DUEL '+action+' '+str(tick)+r' [^\n]*?\] ([\d.]+)f ',raw)
+        assert rows,(action,tick)
+        return float(rows[0])
+    for action,tick in [('fissure',28),('rake',26)]:
+        assert health(linear,action,tick)<health(linear,action,tick-1)
+        assert health(flank,action,tick)==health(flank,action,tick-1)
+    early=log('early','UNLOADED','RAGE','IRON_WIN')
+    assert early.count('DUEL fissure 28 ')==5 and early.count('DUEL rake 26 ')==4
+    assert 'DOWN_PLAYER' not in early
+    for name in ['linear','flank','early']:
+        assert (e/(name+'.mp4')).stat().st_size>100000
+    assert 'left' in (e/'flank-input.log').read_text() and 'left' not in (e/'linear-input.log').read_text()
+    print('PASS follow-ups: linear defeat, lateral dodge and sweep exit')
+    # Prior production build 404bef2. Keep the original six recordings as regression data.
     guard=log('guard','UNLOADED','DOWN_PLAYER')
     mobile=log('mobile','UNLOADED','RAGE','IRON_WIN')
     for f in (guard,mobile):
@@ -92,4 +110,4 @@ if '--client' in sys.argv:
     last=re.search(r'FOREST 810 \w+ \d+ ([\d.]+f).*?(\[I;[^\]]+\])',woods)
     restored=log('restore','CLEARED','CRAFTED','GRIEF_OFF','RAIN_SPEED')
     assert any('RESTORED idle 0 '+last[1] in row and last[2] in row for row in restored.splitlines())
-    print('PASS exact client recordings: guard death, mobile victory, unloaded UUID, rage, frost, crystal cycle, drop, weather, camp protection, reload and crafting')
+    print('PASS historical client recordings: guard death, mobile victory, unloaded UUID, rage, frost, crystal cycle, drop, weather, camp protection, reload and crafting')

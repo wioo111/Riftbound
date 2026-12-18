@@ -1,4 +1,12 @@
-## 0.6.0 · 2026-12-18
+## 0.6.0 · 追击复测 · 2026-12-18
+
+生产提交 8cf7d1a。交付包 SHA-256 为 `9d8e3498ebb51707ef3119c7e9300a1ca704b8635108b4109f72c2e14b46227d`。Forge 47.3.0、Minecraft 1.20.1、Java 17、GeckoLib 4.8.6。每场均重新复制 0.5.0 测试存档，重载区块后再接战。普通难度，铁甲、铁剑和盾，保留自然回血。自动输入按日志读招，不代表真人胜率。[复现](docs/bosses/deerclops/test_plan.md) · [数据](docs/bosses/deerclops/balance.md)
+
+原来能满血击杀的[前后移动脚本](evidence/v0.6.0/linear.mp4)在巨鹿余 118.03 生命时死亡。[横移组](evidence/v0.6.0/flank.mp4)躲过前两轮，第三轮扫角命中后进入狂暴阶段，巨鹿余 30.14 时玩家死亡。[提前撤离组](evidence/v0.6.0/early.mp4)按动作时钟提前后撤，横移避开五次冰裂并躲过四次扫角，满血击杀。两段动作可从横移组约 00:30 和 00:33 观察。
+
+本轮针对剑盾近战复测。build、history 和 check_deer.py --client 分别检查构建、历史数据与实机证据。下方原六组录像来自加招前的包，晶体和环境场景未在新包重跑。
+
+## 0.6.0 · 加招前 404bef2 · 2026-12-18
 
 生产代码 404bef2，基线 d6caa68，SHA-256 `371991a833476fcddc05679fb8d107cd818c90e37f83be0bc9a6128bbb7c9fc1`。Java 17、Minecraft 1.20.1、Forge 47.3.0、GeckoLib Forge 4.8.6。build、history、check_deer.py --client 通过。六组 [正式实例测试](docs/bosses/deerclops/test_plan.md) 均由外部自动操作运行，使用专用旧档副本。无真人胜率结论。
 
