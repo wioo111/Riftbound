@@ -1,8 +1,10 @@
 """Checks generation inputs and traversal, not a substitute for inspecting real world samples."""
 from collections import deque
+import argparse
+import zipfile
 import gzip
 import json
-from generate_corruption import DATA, CULT, CRIMSON, corruption, crimson
+from generate_corruption import ASSETS, DATA, CULT, CRIMSON, corruption, crimson
 
 AIR = {"minecraft:air", "minecraft:ladder", "minecraft:redstone_torch",
        "minecraft:soul_lantern", "minecraft:stone_pressure_plate", "minecraft:cobweb"}
@@ -50,6 +52,28 @@ def near(reached, p):
     return any(abs(x-a) + abs(z-c) <= 2 and abs(y-b) <= 1 for a,b,c in reached)
 
 
+def check_seal_models(vanilla_jar=None):
+    states = read(ASSETS / "blockstates/corruption_seal.json")["variants"]
+    assert set(states) == {"spent=false", "spent=true"}
+    targets = {}
+    for state, value in states.items():
+        model_id = value["model"]
+        assert model_id.startswith("riftbound:block/"), model_id
+        model = read(ASSETS / "models" / (model_id.split(":", 1)[1] + ".json"))
+        assert model["parent"] == "minecraft:block/cube_bottom_top"
+        textures = model["textures"]
+        assert set(textures) == {"side", "top", "bottom"}
+        assert all(v.startswith("minecraft:block/") for v in textures.values())
+        targets[state] = textures
+    if vanilla_jar:
+        with zipfile.ZipFile(vanilla_jar) as jar:
+            names = set(jar.namelist())
+        missing = sorted(v for textures in targets.values() for v in textures.values()
+                         if "assets/minecraft/textures/" + v.split(":", 1)[1] + ".png" not in names)
+        assert not missing, f"Missing Vanilla client textures: {missing}"
+    assert targets["spent=true"]["top"] == "minecraft:block/smooth_basalt"
+
+
 def checks():
     assert not set(CULT) & set(CRIMSON)
     spec = [("corruption_rift", "rift", corruption, (23841041,34,12),
@@ -94,4 +118,8 @@ def checks():
 
 
 if __name__=="__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--vanilla-jar", help="Check every seal texture path against an installed Minecraft 1.20.1 client JAR")
+    args = parser.parse_args()
+    check_seal_models(args.vanilla_jar)
     checks()
