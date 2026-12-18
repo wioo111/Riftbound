@@ -9,7 +9,7 @@ final class BenchmarkInput {
     private final Class<?> mc, entity;
     private final Method attack, use;
     private final Set<String> classNames;
-    private final boolean magic, water;
+    private final boolean magic, water, moon;
     private long next, strike;
     private Object target;
     private double lastX, lastY, lastZ;
@@ -28,6 +28,7 @@ final class BenchmarkInput {
         String[] args = command.split(" ");
         magic = args[1].equals("magic");
         water = args[2].equals("water");
+        moon = args[2].equals("end");
         classNames = new HashSet<>(Set.of(args[3].split(",")));
         select(0);
     }
@@ -92,6 +93,7 @@ final class BenchmarkInput {
             noLegalTargetSamples++;
             key("f_92085_", false);
             key("f_92089_", false);
+            key("f_92090_", false);
             return;
         }
         target = nearest;
@@ -102,7 +104,10 @@ final class BenchmarkInput {
         double horizontal = Math.hypot(dx, dz);
         entity.getMethod("m_146922_", float.class).invoke(player, (float) Math.toDegrees(Math.atan2(-dx, dz)));
         entity.getMethod("m_146926_", float.class).invoke(player, (float) -Math.toDegrees(Math.atan2(dy, horizontal)));
-        boolean closing = horizontal > (magic ? 9.0 : 2.5);
+        double meleeDistance = (moon || water) ? 1.4 : 2.5;
+        boolean closing = horizontal > (magic ? 9.0 : meleeDistance);
+        double meleeReach = Math.hypot(horizontal, dy);
+        key("f_92090_", water && dy < -1.1);
         key("f_92085_", closing);
         if (Math.abs(lastX-x) + Math.abs(lastY-y) + Math.abs(lastZ-z) < .02) unchanged++;
         else unchanged = 0;
@@ -114,7 +119,7 @@ final class BenchmarkInput {
             select(0);
             use.invoke(client);
             casts++;
-        } else if (!magic && horizontal < 4.5) {
+        } else if (!magic && (moon || water ? meleeReach < 3.0 : horizontal < 4.5)) {
             select(0);
             attack.invoke(client);
             attacks++;

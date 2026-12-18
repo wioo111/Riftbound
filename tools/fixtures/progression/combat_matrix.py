@@ -23,6 +23,7 @@ from combat_identity import drivers, launch_receipt, load_identity, sha, validat
 
 SEEDS = (12001, 948123, -50119)
 TIMEOUT_TICKS = 900
+LIMITS = {"moon_lord": 3600, "eidolon_wyrm": 1800}
 WATCHDOG_SECONDS = 90
 STABLE_SECONDS = 7
 OCEAN_SITES = {12001: (352, -544), 948123: (-2336, -416), -50119: (-1104, -1920)}
@@ -36,11 +37,11 @@ BOSSES = {
     "brain_of_cthulhu": ("CthulhuBrain,BrainGuard", "cave", "riftbound:rimeblade", "riftbound:starlight_staff"),
     "the_destroyer": ("Destroyer", "open", "riftbound:rimeblade", "riftbound:starlight_staff"),
     "eidolon_wyrm": ("EidolonWyrm", "water", "riftbound:rimeblade", "riftbound:prism_lance"),
-    "moon_lord": ("MoonLord,MoonPart", "end", "riftbound:rimeblade", "riftbound:prism_lance"),
+    "moon_lord": ("MoonLord,MoonPart", "end", "riftbound:rimeblade", "riftbound:starlight_staff"),
 }
 KITS = ("iron", "diamond", "enchanted_diamond", "netherite", "mod_melee", "mod_magic")
 FIELDS = ("boss", "kit", "seed", "status", "arena", "elapsed_wall_s", "sample_id",
-          "start_tick", "end_tick", "elapsed_server_ticks", "start_hp", "start_max_hp",
+          "start_tick", "end_tick", "elapsed_server_ticks", "limit_ticks", "start_hp", "start_max_hp",
     "start_mp", "start_max_mp", "start_cooldowns", "attempt", "note", "log_file",
     "log_start_bytes", "log_end_bytes")
 DIMENSION = {"end": "minecraft:the_end"}
@@ -73,7 +74,8 @@ def build_arena(probe, style, seed):
         for xa, xb, za, zb in ((x-15, x-15, -15, 15), (x+15, x+15, -15, 15),
                                (x-14, x+14, -15, -15), (x-14, x+14, 15, 15)):
             probe.command(prefix + f"fill {xa} {y-1} {z+za} {xb} {y+22} {z+zb} minecraft:glass")
-        probe.command(prefix + f"fill {x-14} {y} {z-14} {x+14} {y+22} {z+14} minecraft:water")
+        probe.command(prefix + f"fill {x-14} {y} {z-14} {x+14} {y+22} {z+14} minecraft:water",
+                      prefix + f"setblock {x} {y+27} {z} minecraft:stone")
     if style == "water":
         if not any(probe.result(prefix + f"execute if biome {x} {y+5} {z} minecraft:{biome}") == 1
                    for biome in ("deep_ocean", "deep_cold_ocean", "deep_frozen_ocean", "deep_lukewarm_ocean")):
@@ -82,7 +84,7 @@ def build_arena(probe, style, seed):
     probe.expect(prefix + f"execute if block {x} {y-1} {z} minecraft:stone", 1)
     return x, y, z, prefix
 
-def equipment(probe, kit, special, casting):
+def equipment(probe, kit, special, casting, water):
     armor = kit if kit in ("iron", "diamond", "netherite") else "diamond"
     sword = special if kit == "mod_melee" else casting if kit == "mod_magic" else f"minecraft:{armor}_sword"
     armour_nbt = '{Enchantments:[{id:"minecraft:protection",lvl:4s}]}' if kit == "enchanted_diamond" else ''
@@ -93,6 +95,13 @@ def equipment(probe, kit, special, casting):
                   "item replace entity Dev hotbar.1 with minecraft:bread 8",
                   *[f"item replace entity Dev armor.{slot} with minecraft:{armor}_{piece}{armour_nbt}"
                     for slot, piece in (("head", "helmet"), ("chest", "chestplate"), ("legs", "leggings"), ("feet", "boots"))])
+    if water:
+        probe.command('item replace entity Dev hotbar.2 with minecraft:potion{Potion:"minecraft:water_breathing"}')
+        probe.input("select 2", "hold_use_on")
+        sleep(2.0)
+        probe.input("hold_use_off")
+        probe.eventually("execute if data entity Dev ActiveEffects[{Id:13}]", 1)
+        probe.expect("clear Dev minecraft:potion 0", 0)
     probe.input("select 0")
 
 def preflight(probe, label, trial):
@@ -116,18 +125,22 @@ def combat(probe, name, kit, label, arena, trial):
     target = f"@e[type=riftbound:{name},tag=bench_trial]"
     probe.command(*(prefix + f"kill @e[type=riftbound:{e}]" for e in TRANSIENT))
     probe.command(prefix + "kill @e[type=minecraft:item]", "time set 18000",
-                  prefix + f"tp Dev {x+.5} {y+(style=='water')*23} {z+.5} 0 0")
-    equipment(probe, kit, sword, spell)
+                  prefix + f"tp Dev {x+.5} {y+(style=='water')*28} {z+.5} 0 0")
+    equipment(probe, kit, sword, spell, style=='water')
     preflight(probe, label, trial)
     probe.command("scoreboard players set Dev bdamage 0", "scoreboard players set Dev bdeath 0",
                   "scoreboard players set Dev bkill 0")
     sample(probe, label, "start")
     if style == "water":
         probe.command(prefix + f"tp Dev {x+.5} {y+6} {z+.5} 0 0")
-    probe.command(prefix + f'summon riftbound:{name} {x+.5} {y+(style=="water")*5} {z+9.5} {{Tags:["bench_trial"]}}')
+    facing = ",Rotation:[180.0f,0.0f]" if name == "moon_lord" else ""
+    probe.command(prefix + f'summon riftbound:{name} {x+.5} {y+(style=="water")*5} {z+9.5} {{Tags:["bench_trial"]{facing}}}')
     probe.expect(prefix + f"execute if entity {target}", 1)
     tick_at_start = probe.result(prefix + "time query gametime")
     trial["start_tick"] = tick_at_start
+    timeout_ticks = trial["limit_ticks"] = LIMITS.get(name, TIMEOUT_TICKS)
+    watchdog_seconds = max(WATCHDOG_SECONDS, timeout_ticks / 10)
+    phase_next = tick_at_start
     start = monotonic()
     probe.input(f"benchmark_start {'magic' if kit=='mod_magic' else 'melee'} {style} {classes}")
     try:
@@ -142,12 +155,21 @@ def combat(probe, name, kit, label, arena, trial):
                 if not credited:
                     trial["note"] = "Root no longer selectable without a credited kill; not scored."
                 break
-            if tick - tick_at_start >= TIMEOUT_TICKS:
+            if tick >= phase_next:
+                phase_next = tick + 100
+                if name == "moon_lord":
+                    probe.command(*(prefix + f"data get entity {target.replace(']', ',limit=1]')} {key}"
+                                    for key in ("OrganHp0", "OrganHp1", "OrganHp2", "CoreGrace", "Health")))
+                elif name == "eidolon_wyrm":
+                    probe.command(*(prefix + f"data get entity {target.replace(']', ',limit=1]')} {key}"
+                                    for key in ("EidolonPhase", "Health")),
+                                  "data get entity Dev Pos", "data get entity Dev Air")
+            if tick - tick_at_start >= timeout_ticks:
                 trial["status"] = "policy_timeout"
                 break
-            if monotonic() - start > WATCHDOG_SECONDS:
+            if monotonic() - start > watchdog_seconds:
                 trial["status"] = "invalid_watchdog"
-                trial["note"] = "Server did not reach 900 game ticks before the wall-clock watchdog."
+                trial["note"] = f"Server did not reach {timeout_ticks} game ticks before {watchdog_seconds:g}s watchdog."
                 break
             sleep(.6)
     finally:
