@@ -26,6 +26,8 @@ final class CrystalItem extends Item {
     @Override
     public void appendHoverText(ItemStack stack, Level level, List<Component> tooltip, TooltipFlag flag) {
         tooltip.add(Component.translatable(life ? "riftbound.progression.life_hint" : "riftbound.progression.mana_hint"));
+        if (flag.isAdvanced()) tooltip.add(Component.translatable(life ? "riftbound.progression.life_full_hint"
+            : "riftbound.progression.mana_full_hint"));
     }
 
     @Override

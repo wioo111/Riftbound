@@ -46,7 +46,7 @@ for lang,strings in {
           'riftbound.kill.title','riftbound.kill.description','riftbound.blocked']
     texts=dict(zip(keys,strings))
     texts['riftbound.sigil.hint']='在开阔地面使用，召唤霜岩守卫' if lang=='zh_cn' else 'Use on open ground to summon a Froststone Guardian'
-    texts['riftbound.blade.hint']='右键释放霜风，减速前方敌人 3 秒，冷却 5 秒' if lang=='zh_cn' else 'Use to chill enemies ahead for 3s. Cooldown 5s.'
+    texts['riftbound.blade.hint']='右键释放近距霜风，减速 3 秒 · 0 魔力' if lang=='zh_cn' else 'Use: short frostwind slows enemies for 3s · 0 MP'
     texts.update({k:v[lang=='en_us'] for k,v in {
         'entity.riftbound.servant_of_cthulhu':('克苏鲁之仆','Servant of Cthulhu'),
         'entity.riftbound.eye_of_cthulhu':('克苏鲁之眼','Eye of Cthulhu'),
