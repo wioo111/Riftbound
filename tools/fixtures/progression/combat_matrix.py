@@ -18,6 +18,7 @@ from pathlib import Path
 from time import monotonic, sleep
 
 from probe_control import Probe
+from combat_terminal import disappearance_result
 from combat_journal import INSTANCE_LOCK, Journal, exclusive
 from combat_identity import drivers, launch_receipt, load_identity, sha, validate_fresh_seed
 
@@ -44,6 +45,13 @@ FIELDS = ("boss", "kit", "seed", "status", "arena", "elapsed_wall_s", "sample_id
     "start_mp", "start_max_mp", "start_cooldowns", "attempt", "note", "log_file",
     "log_start_bytes", "log_end_bytes")
 DIMENSION = {"end": "minecraft:the_end"}
+SERVER_BOSS_DISPLAY = {
+    "froststone_guardian": "Froststone Guardian", "rift_ray": "Rift Ray",
+    "eye_of_cthulhu": "Eye of Cthulhu", "deerclops": "Deerclops",
+    "king_slime": "King Slime", "eater_of_worlds": "Eater of Worlds",
+    "brain_of_cthulhu": "Brain of Cthulhu", "the_destroyer": "The Destroyer",
+    "eidolon_wyrm": "Adult Eidolon Wyrm", "moon_lord": "Moon Lord",
+}
 TRANSIENT = ("froststone_guardian", "rift_ray", "ray_pup", "eye_of_cthulhu", "servant_of_cthulhu",
              "deerclops", "king_slime", "crown_slime", "eater_of_worlds", "eater_segment", "vile_spit",
              "brain_of_cthulhu", "brain_guard", "the_destroyer", "destroyer_probe", "destroyer_segment",
@@ -177,6 +185,7 @@ def combat(probe, name, kit, label, arena, trial, actor):
     timeout_ticks = trial["limit_ticks"] = LIMITS.get(name, TIMEOUT_TICKS)
     watchdog_seconds = max(WATCHDOG_SECONDS, timeout_ticks / 10)
     phase_next = tick_at_start
+    fresh_log_offset = len(probe._text())
     start = monotonic()
     probe.input(f"benchmark_start {'magic' if kit=='mod_magic' else 'melee'} {style} {classes}")
     try:
@@ -186,10 +195,8 @@ def combat(probe, name, kit, label, arena, trial, actor):
                 trial["status"] = "player_death"
                 break
             if probe.result(prefix + f"execute unless entity {target}") == 1:
-                credited = probe.result("scoreboard players get Dev bkill") > 0
-                trial["status"] = "victory" if credited else "root_absent"
-                if not credited:
-                    trial["note"] = "Root no longer selectable without a credited kill; not scored."
+                trial["status"], trial["note"] = disappearance_result(
+                    probe, prefix, tick_at_start, fresh_log_offset, SERVER_BOSS_DISPLAY[name])
                 break
             if tick >= phase_next:
                 phase_next = tick + 100

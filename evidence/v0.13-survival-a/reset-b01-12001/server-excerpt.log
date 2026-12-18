@@ -1,0 +1,45 @@
+RIFTBOUND_QA_LAUNCH id=ed5b0cd180714874989888c4e1346696
+[15:03:30] [modloading-worker-0/INFO] [ne.mi.co.ForgeMod/FORGEMOD]: Forge mod loading, version 47.3.0, for MC 1.20.1 with MCP 20230612.114412
+[15:03:54] [Server thread/INFO] [minecraft/MinecraftServer]: Seed: [12001]
+PROGRESSION_PROBE king_slime_iron_12001_a1_after_fixture_respawn_0 life=0 maxHp=20.0 hp=20.0 manaCrystals=0 mana=20.000 maxMana=20 dimension=ResourceKey[minecraft:dimension / minecraft:overworld] gameTick=553 cooldowns=0 actor=673b26de ground=true fire=-20 lastAttacker=false effects=0 motion=0.0000,-0.0784,0.0000
+PROGRESSION_PROBE king_slime_iron_12001_a1_preflight_0 life=0 maxHp=20.0 hp=20.0 manaCrystals=0 mana=20.000 maxMana=20 dimension=ResourceKey[minecraft:dimension / minecraft:overworld] gameTick=722 cooldowns=0 actor=673b26de ground=true fire=-20 lastAttacker=false effects=0 motion=0.0000,-0.0784,0.0000
+[15:04:06] [Server thread/INFO] [minecraft/MinecraftServer]: Summoned new King Slime
+RIFTBOUND_SURVIVAL_INPUT attacks=29 castInputs=0 foodInputs=0 noTargetSamples=22 moonPartEligibleSamples=0
+[15:04:30] [Server thread/INFO] [minecraft/MinecraftServer]: Seed: [12001]
+PROGRESSION_PROBE eidolon_wyrm_iron_12001_a2_after_fixture_respawn_0 life=0 maxHp=20.0 hp=20.0 manaCrystals=0 mana=20.000 maxMana=20 dimension=ResourceKey[minecraft:dimension / minecraft:overworld] gameTick=1264 cooldowns=0 actor=6f6e5d1e ground=true fire=-20 lastAttacker=false effects=0 motion=0.0000,-0.0784,0.0000
+PROGRESSION_PROBE command=1 execute if data entity Dev ActiveEffects[{Id:13}]
+PROGRESSION_PROBE eidolon_wyrm_iron_12001_a2_preflight_0 life=0 maxHp=20.0 hp=20.0 manaCrystals=0 mana=20.000 maxMana=20 dimension=ResourceKey[minecraft:dimension / minecraft:overworld] gameTick=1555 cooldowns=0 actor=6f6e5d1e ground=true fire=-20 lastAttacker=false effects=1 motion=0.0000,-0.0784,0.0000
+[15:04:48] [Server thread/INFO] [minecraft/MinecraftServer]: Summoned new Adult Eidolon Wyrm
+[15:04:51] [Server thread/INFO] [minecraft/MinecraftServer]: Adult Eidolon Wyrm has the following entity data: 280.0f
+[15:04:57] [Server thread/INFO] [minecraft/MinecraftServer]: Adult Eidolon Wyrm has the following entity data: 274.72f
+[15:05:03] [Server thread/INFO] [minecraft/MinecraftServer]: Adult Eidolon Wyrm has the following entity data: 274.72f
+[15:05:10] [Server thread/INFO] [minecraft/MinecraftServer]: Adult Eidolon Wyrm has the following entity data: 274.72f
+[15:05:16] [Server thread/INFO] [minecraft/MinecraftServer]: Adult Eidolon Wyrm has the following entity data: 258.88f
+[15:05:22] [Server thread/INFO] [minecraft/MinecraftServer]: Adult Eidolon Wyrm has the following entity data: 258.88f
+[15:05:25] [Server thread/INFO] [minecraft/MinecraftServer]: Dev was slain by Adult Eidolon Wyrm
+[15:05:25] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Dev was slain by Adult Eidolon Wyrm
+RIFTBOUND_SURVIVAL_INPUT attacks=13 castInputs=0 foodInputs=0 noTargetSamples=20 moonPartEligibleSamples=0
+[15:05:28] [Server thread/INFO] [minecraft/MinecraftServer]: Seed: [12001]
+PROGRESSION_PROBE moon_lord_mod_magic_12001_a3_after_fixture_respawn_0 life=0 maxHp=20.0 hp=20.0 manaCrystals=0 mana=20.000 maxMana=20 dimension=ResourceKey[minecraft:dimension / minecraft:overworld] gameTick=2415 cooldowns=0 actor=4f1c6de8 ground=true fire=-20 lastAttacker=false effects=0 motion=0.0000,-0.0784,0.0000
+PROGRESSION_PROBE command=1 execute in minecraft:the_end run execute if loaded 497 96 497
+PROGRESSION_PROBE command=1 execute in minecraft:the_end run execute if loaded 497 96 527
+PROGRESSION_PROBE command=1 execute in minecraft:the_end run execute if loaded 527 96 497
+PROGRESSION_PROBE command=1 execute in minecraft:the_end run execute if loaded 527 96 527
+PROGRESSION_PROBE command=1 execute in minecraft:the_end run execute if loaded 512 95 512
+PROGRESSION_PROBE moon_lord_mod_magic_12001_a3_preflight_0 life=0 maxHp=20.0 hp=20.0 manaCrystals=0 mana=20.000 maxMana=20 dimension=ResourceKey[minecraft:dimension / minecraft:the_end] gameTick=2570 cooldowns=0 actor=4f1c6de8 ground=true fire=-20 lastAttacker=false effects=0 motion=0.0000,-0.0784,0.0000
+[15:05:38] [Server thread/INFO] [minecraft/MinecraftServer]: Summoned new Moon Lord
+[15:07:03] [Server thread/INFO] [minecraft/MinecraftServer]: Moon Lord has the following entity data: 70.0f
+[15:07:03] [Server thread/INFO] [minecraft/MinecraftServer]: Moon Lord has the following entity data: 0.0f
+[15:07:03] [Server thread/INFO] [minecraft/MinecraftServer]: Moon Lord has the following entity data: 0.0f
+[15:07:03] [Server thread/INFO] [minecraft/MinecraftServer]: Moon Lord has the following entity data: 0
+[15:07:03] [Server thread/INFO] [minecraft/MinecraftServer]: Moon Lord has the following entity data: 170.0f
+[15:07:08] [Server thread/INFO] [minecraft/MinecraftServer]: The time is 4377
+[15:07:08] [Server thread/INFO] [minecraft/MinecraftServer]: Dev has 0 [bdeath]
+[15:07:08] [Server thread/INFO] [minecraft/MinecraftServer]: Dev was slain by Moon Lord
+[15:07:08] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Dev was slain by Moon Lord
+[15:07:08] [Server thread/INFO] [minecraft/IntegratedServer]: Saving and pausing game...
+[15:07:09] [Server thread/INFO] [minecraft/MinecraftServer]: Test passed
+[15:07:09] [Server thread/INFO] [minecraft/MinecraftServer]: Dev has 0 [bkill]
+RIFTBOUND_SURVIVAL_INPUT attacks=0 castInputs=190 foodInputs=0 noTargetSamples=15 moonPartEligibleSamples=1327
+PROGRESSION_PROBE moon_lord_mod_magic_12001_a3_end life=0 maxHp=20.0 hp=20.0 manaCrystals=0 mana=20.000 maxMana=20 dimension=ResourceKey[minecraft:dimension / minecraft:overworld] gameTick=4423 cooldowns=0 actor=26dda1df ground=true fire=-20 lastAttacker=false effects=0 motion=0.0000,-0.0784,0.0000
+[15:07:21] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved

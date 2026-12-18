@@ -1,0 +1,4 @@
+boss,kit,seed,status,arena,elapsed_wall_s,sample_id,start_tick,end_tick,elapsed_server_ticks,limit_ticks,start_hp,start_max_hp,start_mp,start_max_mp,start_cooldowns,attempt,note,log_file,log_start_bytes,log_end_bytes
+king_slime,iron,12001,victory,open,21.456,king_slime_iron_12001,760,1199,439,900,20.0,20.0,20.0,20.0,0,1,,official-reset-12001-b01.log,22283,44829
+eidolon_wyrm,iron,12001,player_death,water,36.919,eidolon_wyrm_iron_12001,1602,2350,748,1800,20.0,20.0,20.0,20.0,0,2,,official-reset-12001-b01.log,46376,79406
+moon_lord,mod_magic,12001,root_absent,end,89.925,moon_lord_mod_magic_12001,2608,4414,1806,3600,20.0,20.0,20.0,20.0,0,3,Root no longer selectable without a credited kill; not scored.,official-reset-12001-b01.log,80953,137945

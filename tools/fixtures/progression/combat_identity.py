@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 import re
 
-DRIVER_FILES = ("combat_matrix.py", "combat_journal.py", "probe_control.py", "combat_identity.py")
+DRIVER_FILES = ("combat_matrix.py", "combat_journal.py", "probe_control.py", "combat_identity.py", "combat_terminal.py")
 SHA = re.compile(r"[0-9a-f]{64}\Z")
 LAUNCH_MARK = "RIFTBOUND_QA_LAUNCH id="
 FORGE_MARK = "Forge mod loading, version 47.3.0, for MC 1.20.1"
@@ -43,7 +43,7 @@ def load_identity(receipt, log_start, log_name, seed, mods, scripts):
         raise ValueError("Launch identity contains invalid artifact hashes")
     if data.get("mods") != mods or data.get("drivers") != scripts:
         raise ValueError("Installed mod or driver bytes differ from what the launcher verified")
-    return dict(seed=seed, packages=mods, drivers=scripts, runtime=runtime, protocol="survival-matrix-v4")
+    return dict(seed=seed, packages=mods, drivers=scripts, runtime=runtime, protocol="survival-matrix-v5")
 
 
 def validate_fresh_seed(expected, actual, fresh_log):
