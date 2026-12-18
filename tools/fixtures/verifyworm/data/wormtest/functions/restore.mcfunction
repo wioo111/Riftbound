@@ -1,0 +1,1 @@
+execute as @a[tag=gotworm,advancements={riftbound:last_link=true},nbt={Inventory:[{id:"riftbound:shadow_scale",Count:9b}]}] unless entity @e[type=riftbound:eater_of_worlds] unless entity @e[type=riftbound:eater_segment] run say WORM_RESTORED

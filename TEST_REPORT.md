@@ -1,3 +1,15 @@
+# 0.5.0 · 世界吞噬怪开发验证
+
+基于 main 7ef2755。Forge 47.3.0、Java 17、Minecraft 1.20.1、GeckoLib 4.8.6。已执行 clean build 与 reobfJar、确定性资源及 JAR 检查，python tools/check_worm.py 已通过。正式启动使用 forgeclient 和两个独立目录，mods 仅含上述依赖及 [0.5.0 JAR](artifacts/riftbound-0.5.0.jar)。两份实测 JAR 与交付文件一致，SHA-256 为 `25bbf2a0c3117e8d2b095e0c3cadc2ebede45c0a320392da450ef1a4338a21f4`。[构建记录](evidence/v0.5.0/build.log)含历史 Eye 日志复核，未重跑旧 Boss 实战。
+
+|测试|实测结果|
+|---|---|
+|[普通录像](evidence/v0.5.0/normal.mp4)及[日志](evidence/v0.5.0/normal.log)|67 → 66 → 65 → 63，分裂为三条，无唾液样本。|
+|[困难后半段](evidence/v0.5.0/hard.mp4)及[日志](evidence/v0.5.0/hard.log)|72 → 71 → 70 → 68。两次分裂得到 2 头 67 身 2 尾和 3 头 64 身 3 尾。1 点玩家来源攻击清除魔唾液。|
+|击杀与重进|两次均检测到 9 鳞片与斩尽千节。困难重进已验证进度、物品和已加载区域无残留体节，后遇 [GLFW 原生异常](evidence/v0.5.0/native-crash.log)。单独重启同一世界[再次验证并正常保存退出](evidence/v0.5.0/reload.log)。|
+
+两次均以生存模式右键召唤。录像为窗口采集，最高 12 fps，无音轨。困难场次录制窗口起初最小化，仅保留后半段。测试数据包提供场地、装备、抗性、再生、传送和跟镜，以 /damage 施加玩家来源伤害，包含定点断节与最后一轮清场。WORM_EVADE 表示完成脚本位移，无法单独证明玩家正常走位规避。测试方式见[实验说明](docs/bosses/eater_of_worlds/test_plan.md)。
+
 # Riftbound 0.4.0 · 克苏鲁之眼
 
 代码基线 `d4ecb3a`。Forge 47.3.0、Minecraft Java 1.20.1、Zulu 17、GeckoLib 4.8.6。安装包 [riftbound-0.4.0.jar](artifacts/riftbound-0.4.0.jar) 的 SHA-256 为 `51ef2566091522e01cf8bcf6201f6fc1b85eeace8b6f0a6eb5f6bdf985f1aa53`。隔离副本执行 clean build runClient -PeyeTest，归档排除探针。后续只调整困难探针录制时长、源码末尾空行、检查脚本与文档。[构建记录](evidence/v0.4.0/build.log) · [全部证据](evidence/v0.4.0/)

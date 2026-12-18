@@ -50,6 +50,20 @@ public final class Riftbound {
     public static final RegistryObject<Item> LENS=ITEMS.register("suspicious_lens",SuspiciousLens::new);
     public static final RegistryObject<Item> IRIS=ITEMS.register("night_iris",NightIris::new);
 
+    public static final RegistryObject<EntityType<Eater>> EATER=TYPES.register("eater_of_worlds",
+        ()->EntityType.Builder.of(Eater::new,MobCategory.MONSTER).sized(.2f,.2f)
+            .clientTrackingRange(10).build("riftbound:eater_of_worlds"));
+    public static final RegistryObject<EntityType<Eater>> SEGMENT=TYPES.register("eater_segment",
+        ()->EntityType.Builder.of(Eater::new,MobCategory.MONSTER).sized(1.12f,1.12f)
+            .noSave().clientTrackingRange(10).updateInterval(1).build("riftbound:eater_segment"));
+    public static final RegistryObject<EntityType<Eater>> SPIT=TYPES.register("vile_spit",
+        ()->EntityType.Builder.of(Eater::new,MobCategory.MISC).sized(.46f,.46f)
+            .noSave().clientTrackingRange(8).updateInterval(1).build("riftbound:vile_spit"));
+    public static final RegistryObject<Item> FOOD=ITEMS.register("worm_food",WormFood::new);
+    public static final RegistryObject<Item> SCALE=ITEMS.register("shadow_scale",()->new Item(new Item.Properties()));
+    public static final RegistryObject<Item> WORM_EGG=ITEMS.register("eater_of_worlds_spawn_egg",
+        ()->new ForgeSpawnEggItem(EATER,0x553778,0xc2fa55,new Item.Properties()));
+
     private static final DeferredRegister<SoundEvent> SOUNDS=DeferredRegister.create(ForgeRegistries.SOUND_EVENTS,ID);
     private static RegistryObject<SoundEvent> tone(String id) {
         return SOUNDS.register(id,()->SoundEvent.createVariableRangeEvent(new ResourceLocation(ID,id)));
@@ -80,6 +94,7 @@ public final class Riftbound {
 
     private void attributes(EntityAttributeCreationEvent event) {
         event.put(DEER.get(),Deerclops.attributes().build());
+        for (var type : java.util.List.of(EATER, SEGMENT, SPIT)) event.put(type.get(), Eater.attributes().build());
         event.put(SERVANT.get(),CthulhuEye.servantAttributes().build());
         event.put(EYE.get(),CthulhuEye.attributes().build());
         event.put(PUP.get(),RayPup.pupAttributes().build());
@@ -88,9 +103,9 @@ public final class Riftbound {
     }
 
     private void creative(BuildCreativeModeTabContentsEvent event) {
-        if (event.getTabKey() == CreativeModeTabs.SPAWN_EGGS) { event.accept(DEER_EGG.get()); event.accept(EGG.get()); event.accept(RAY_EGG.get()); event.accept(EYE_EGG.get()); }
+        if (event.getTabKey() == CreativeModeTabs.SPAWN_EGGS) { event.accept(DEER_EGG.get()); event.accept(EGG.get()); event.accept(RAY_EGG.get()); event.accept(EYE_EGG.get()); event.accept(WORM_EGG.get()); }
         if (event.getTabKey() == CreativeModeTabs.COMBAT) event.accept(BLADE.get());
-        if (event.getTabKey() == CreativeModeTabs.INGREDIENTS) { event.accept(EYEBALL.get()); event.accept(CORE.get()); event.accept(FIN.get()); }
-        if (event.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) { event.accept(FLARE.get()); event.accept(UMBRELLA.get()); event.accept(SIGIL.get()); event.accept(LURE.get()); event.accept(LENS.get()); event.accept(IRIS.get()); }
+        if (event.getTabKey() == CreativeModeTabs.INGREDIENTS) { event.accept(EYEBALL.get()); event.accept(CORE.get()); event.accept(FIN.get()); event.accept(SCALE.get()); }
+        if (event.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) { event.accept(FLARE.get()); event.accept(UMBRELLA.get()); event.accept(SIGIL.get()); event.accept(LURE.get()); event.accept(LENS.get()); event.accept(IRIS.get()); event.accept(FOOD.get()); }
     }
 }

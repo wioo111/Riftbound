@@ -60,6 +60,8 @@ def verify_history():
     check(ROOT, "check_aerial.py")
     print("Historical Eye evidence: v0.4.0", flush=True)
     check(ROOT, "check_eye.py")
+    print("Historical Eater evidence: v0.5.0", flush=True)
+    check(ROOT, "check_worm.py")
     print("Deerclops architecture evidence: v0.6.0-dev", flush=True)
     check(ROOT, "check_deer.py", ROOT / "evidence" / "v0.6.0-dev" / "architecture.log")
 
