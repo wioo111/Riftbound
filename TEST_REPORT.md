@@ -1,3 +1,31 @@
+# Riftbound 0.3.1 双 Boss 里程碑
+
+2026-12-18，Windows 11，Radeon 780M，Java 17，MC 1.20.1，Forge 47.3.0，GeckoLib 4.8.6。只测单机。[构建与包检查](evidence/v0.3.1/build.log)包含 reobfJar、生成一致性和探针排除检查。最终 main 的正式实例记录、提交和附件见 [v0.3.1](https://github.com/wioo111/Riftbound/releases/tag/v0.3.1)。
+
+## 战斗实录
+
+- [裂隙鳐完整第一人称](evidence/v0.3.1/duel.mp4)及[逐刻记录](evidence/v0.3.1/duel.log)。普通难度铁套 15 护甲，铁剑、弓、64 箭、盾，命令召唤。开发客户端自动瞄准并使用移动键、原版攻击和射箭，战斗中无指定招式、传送或调血。第一阶段三次单波，第二阶段完成两轮双波，第三轮刚起手时在第 846 tick 击杀，按 20 TPS 为 42.3 秒。消耗 8 箭、盾损 0、玩家全程 20 生命，891 tick 确认移除及进度。222 张采样，5 fps。
+- [霜岩守卫第一人称片段](evidence/v0.3.1/guardian.mp4)取自铁甲铁剑交锋，68 张采样，20/3 fps。另有[场景与姿势](evidence/v0.3.1/suite.log)和[重载](evidence/v0.3.1/reload.log)断言。震荡波从 2.50 格起步，在 18 tick 损失 6，击退至 3.34 格后在 24 tick 再损失 1。三段重击、绕背、出圈、旧档和奖励均通过。
+- 录像由真实客户端连续采样合成，无音轨。普通 FOV，最少粒子，输入自动化。未验证真人操作、听辨、帧时间、完整采集和工作台路线。正式实例只做安装、召唤与共存检查。
+
+## 机制验证
+
+[首轮场景](evidence/v0.3.1/waves.log) · [落点与隔墙复测](evidence/v0.3.1/tune.log) · [同场](evidence/v0.3.1/screenshots/both.png) · [单波](evidence/v0.3.1/screenshots/gap.png) · [双波](evidence/v0.3.1/screenshots/second.png)
+
+| 项目 | 观测 |
+| --- | --- |
+| 危险区与通道 | 原地裸装 20 → 15，单波只扣一次。移动键走入 4 格缺口及双波斜向路线均为零伤。击落靠近中心的一侧标记后区间从 [-4.5,-0.5] 扩至 [-4.5,1]，原地零伤 |
+| 反击 | 36 / 44 tick 制动。一阶段剑击 180 → 174.24。两次侧移后原落点距离 4.91 格，改为补偿第一段侧移，复测距离 3.12，铁剑 75 → 69.24 |
+| 障碍 | 首次墙体只挡侧列，站在另一列仍受伤。复测移到正前，截断同列且零伤。人工树阵、一级石坡均无嵌入，可步行避让。树丛遮挡时可能只生成一个标记。水面退回单次无伤滑翔 |
+| 保存 | [旧版](evidence/v0.3.1/legacy.log)保留金色阶段并转入新动作。[波中存读](evidence/v0.3.1/resume.log)保留 UUID，清空旧波与幼鳐，安全 30 tick 再起手。切创造后下一刻清空 |
+| 时间轴 | 两波起手相隔 36 tick，各预警 32、移动 32。橙色三角与粉色交叉形使用不同音高。预警、地形和判定均使用 RiftWave |
+
+分项可调整生命、布景及玩家状态，标记击落使用直接玩家伤害事件。首轮测试指令末尾空格造成召唤失败，改用显式空 NBT 后重跑。WAVE 字段依次为场景、tick、动作、年龄、玩家与 Boss 生命、局部横坐标、左右边界、幼鳐数、扩宽掩码、距离及 Boss XYZ。DUEL 第 5 个数值位置沿用旧段号字段，现为缺口方向。旧报告中的俯冲说明只适用于历史版本。
+
+复核用 README 中脚本。仅在可丢弃平地副本 run/saves/RayLab 中写 ray.probe，执行 `gradlew runClient -PrayTest`。waves 保存后自动写 resume，再启动一次验证。tune、legacy、duel31 分别用隔离副本。守卫使用旧入口 -Pprobe。脚本会改写测试世界与背包。
+
+---
+
 # Riftbound 0.3.0 单机验收
 
 2026-12-18。基于 [PR #1](https://github.com/wioo111/Riftbound/pull/1) 的 e366368，范围见 [Issue #2](https://github.com/wioo111/Riftbound/issues/2)。Windows 11、Zulu 17.0.21.1、Gradle 8.8、ForgeGradle 6.0.54、Minecraft 1.20.1、Forge 47.3.0、GeckoLib 4.8.6、Radeon 780M。只测本地单机。

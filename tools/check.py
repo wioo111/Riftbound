@@ -1,6 +1,7 @@
 """Validate the shipped resource graph and optional production JAR."""
 import hashlib, json, re, sys, zipfile, subprocess
 from pathlib import Path
+from tomllib import loads as load_toml
 from PIL import Image
 
 root = Path(__file__).resolve().parents[1]
@@ -67,7 +68,7 @@ for suffix in ('','_gold'):
         tex=Image.open(assets/f'textures/entity/rift_ray{suffix}{mask}.png')
         assert tex.size==(width,height) and tex.getbbox()
 clips=json.loads((assets/'animations/rift_ray.animation.json').read_bytes())['animations']
-assert set(clips)==set('hover turn call windup windup_fast dive brake molt hurt death'.split())
+assert set(clips)==set('hover weave turn call windup windup_fast dive brake molt hurt death'.split())
 for key,ticks in dict(call=36,windup=24,windup_fast=16,dive=14,brake=40,molt=50).items():
     assert round(clips[key]['animation_length']*20)==ticks
 for name,clip in clips.items():
@@ -88,12 +89,19 @@ assert json.loads((data/'recipes/sky_lure.json').read_bytes())['result']['item']
 assert b'riftbound:rift_fin' in (data/'loot_tables/entities/rift_ray.json').read_bytes()
 assert b'riftbound:rift_ray' in (data/'advancements/break_dive.json').read_bytes()
 print('PASS ray skeleton, UV, phase skins, glow masks, actions, sound bindings, recipe, loot, advancement')
+properties = dict(
+    line.split('=', 1)
+    for line in (root/'gradle.properties').read_text(encoding='utf-8').splitlines()
+    if '=' in line and not line.lstrip().startswith('#')
+)
 for arg in sys.argv[1:]:
     path=Path(arg)
     if path.suffix=='.jar':
         with zipfile.ZipFile(path) as jar:
             assert not jar.testzip()
-            assert b'0.3.0' in jar.read('META-INF/mods.toml')
+            mods = load_toml(jar.read('META-INF/mods.toml').decode('utf-8'))['mods']
+            assert any(mod['modId']==properties['mod_id'] and mod['version']==properties['mod_version']
+                       for mod in mods)
             assert not any('Probe' in key or key.startswith('software/bernie') for key in jar.namelist())
             assert b'dev/riftbound' in jar.read('dev/riftbound/Riftbound.class')
             for f in before:

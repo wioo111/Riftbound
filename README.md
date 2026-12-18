@@ -1,28 +1,27 @@
-# Riftbound · 0.3.0
+# Riftbound · 0.3.1
 
-裂隙鳐加入单人生存。抬头看翼姿，听到锁定短音后横移，等它掠过地面再回身出剑。霜岩守卫的技能、物品和旧存档仍可用。
+裂隙鳐加入单人生存。抬头看翼姿，顺着青色通道走过双尾划出的裂隙，再追向低空落点出剑。霜岩守卫的技能、物品和旧存档仍可用。
 
-![裂隙鳐召援](evidence/v0.3.0/screenshots/flat_0288.png)
+![裂隙鳐召援](evidence/v0.3.1/screenshots/weave.png)
 
-[第一人称生存战](evidence/v0.3.0/duel.mp4) · [测试报告](TEST_REPORT.md) · [验收证据](evidence/v0.3.0)
+[第一人称生存战](evidence/v0.3.1/duel.mp4) · [测试报告](TEST_REPORT.md) · [验收证据](evidence/v0.3.1)
 
 ## 安装
 
-Minecraft Java 1.20.1、[Forge 47.3.0](https://files.minecraftforge.net/net/minecraftforge/forge/index_1.20.1.html)、Java 17。在游戏实例的 mods 目录放入 [Riftbound 0.3.0](artifacts/riftbound-0.3.0.jar) 和 [GeckoLib Forge 4.8.6](https://modrinth.com/mod/geckolib/version/l8N3pwg6)。升级时移出旧版 Riftbound JAR，保留世界备份。单人游戏直接进入存档。
+Minecraft Java 1.20.1、[Forge 47.3.0](https://files.minecraftforge.net/net/minecraftforge/forge/index_1.20.1.html)、Java 17。在游戏实例的 mods 目录放入 [Riftbound 0.3.1](artifacts/riftbound-0.3.1.jar) 和 [GeckoLib Forge 4.8.6](https://modrinth.com/mod/geckolib/version/l8N3pwg6)。升级时移出旧版 Riftbound JAR，保留世界备份。单人游戏直接进入存档。
 
 ## 裂隙鳐
 
 工作台四角放羽毛，上下两格放铜锭，中央放紫水晶碎片，得到「引空哨」。非和平难度下，在露天开阔的平地使用。上方需留出约 7 × 9 × 7 格空间，附近约 40 格内不能已有裂隙鳐。成功才消耗。创造模式可搜索「裂隙鳐刷怪蛋」，开启命令可输入 `/summon riftbound:rift_ray ~ ~5 ~10`。
 
-| 观察信号 | 时机 | 应对 |
-| --- | --- | --- |
-| 蓝色血条、青色腹纹 | 180 生命、4 护甲，开场至少 40 tick 巡航 | 用弓瞄准躯干。薄翼和尾带在 2.8 × 1.5 格碰撞箱外 |
-| 翼尖脉冲 | 36 tick 内第 18、30 tick 召援，冷却 240 tick | 幼鳐 6 生命，突进基础伤害 2，最多同时 3 只，15 秒内消失 |
-| 收翼、方位提示从 ◇ 变为 ◆、锁定短音 | 首阶段蓄力 24 tick，最后 10 tick 停止追踪，俯冲基础伤害 7 | 保持横移或正面举盾。地面圆环标出锁定点，冲过后有 32 tick 低空反击时间 |
-| 半血折翼，金色翼脉展开 | 蜕变 50 tick，第 25 tick 换色，撤回幼鳐 | 拉弓输出，留空间躲下一轮 |
-| 黄血条、后掠翼、段号变化 | 二连冲，36 生命及以下最多三连冲。每段蓄力 16 tick，最后 8 tick 锁定，伤害 5 | 每次都要重新躲避。等最后一段结束再用剑，反击窗口 40 tick |
+### 看双尾、穿缺口、追落点
 
-玩家击杀掉落「流光鳐翅」，首次获得「折翼长空」进度。当前版本保留材料，尚无后续装备配方。
+- 第一阶段提前 32 tick 显示两条青色边界。沿提示移动，看到 ✓ 时保持通道内的位置。橙色三角波从前方 4 格开始推进，32 tick 走完 8 格。每道基础伤害 5，同一道最多一次。掠过身边的鳐本体无接触伤害。
+- 幼鳐在两侧标记边界，生命 6，不再攻击。击落一只可将该侧缺口扩宽 1.5 格。基础通道宽 4 格，即使没有幼鳐或把粒子调到最少也会显示。
+- 半血折翼蜕变，金色翼脉展开。第二道粉色交叉纹比第一道晚 36 tick，方向相差 60°，音高更高。通过第一道后沿第二组青线调整站位。残血改变起手方向，取消连续锁人冲刺。
+- 有效攻击结束后分别低飞 36 / 44 tick，追近用剑。狭窄地形、水面或断崖没有可用通道时，鳐会尝试一次无伤掠飞或重新寻找航点。躯干碰撞箱为 2.8 × 1.5 格，翼尖与双尾只做视觉提示。
+
+玩家击杀掉落「流光鳐翅」，首次获得「折翼长空」进度。鳐翅暂无后续装备配方。
 
 ## 霜岩守卫生存路线
 
@@ -68,12 +67,12 @@ python tools/dependencies.py
 python -m pip install -r tools/requirements.txt
 python tools/generate.py
 .\gradlew.bat build
-python tools/check.py build/libs/riftbound-0.3.0.jar
-python tools/check_encounter.py evidence/v0.3.0/suite.log evidence/v0.3.0/reload.log
-python tools/check_ray.py
+python tools/check.py build/libs/riftbound-0.3.1.jar
+python tools/check_encounter.py evidence/v0.3.1/suite.log evidence/v0.3.1/reload.log
+python tools/check_waves.py
 ```
 
-- `combat/RayEncounter` 管理阶段、动作、锁定和存档。`RayFlight` 选择航点、截断受阻位移并按实际轨迹扫掠。`RayAnimations`、`client/RayRenderer` 和 `tools/bosses/rift_ray.py` 独立负责动作播放、模型绑定和资源生成。替换外观时保留骨骼及动画名。
+- `combat/RayEncounter` 管理阶段、动作、锁定和存档。`RayFlight` 选择航点并截断受阻位移。`RiftWave` 为服务端与客户端共享局部坐标、波前推进、地形和通道边界。`RayAnimations`、`client/RayRenderer` 和 `tools/bosses/rift_ray.py` 独立负责动作播放、模型绑定和资源生成。替换外观时保留骨骼及动画名。
 - 四种音效由 `python tools/ray_audio.py` 合成，需要 PATH 中的 FFmpeg 支持 libvorbis。脚本直接生成波形，无外部采样。已有 OGG 随源码提交，日常构建无需 FFmpeg。
 - `combat/Action` 定义稳定标识、动画、阶段、可选距离、独立冷却、收招等待和多个 Strike 事件。`Decision` 过滤地形与视线并按最近两招、距离、阶段和连招加权。`Encounter` 执行技能、保护时间、冷却和存档迁移。
 - `FroststoneGuardian` 同步动作名、经过 tick、锁定朝向与阶段状态。`GuardianAnimations` 对齐 GeckoLib 播放进度。`client/Warnings` 用相同的事件尺寸绘制预警和晶体，客户端不结算伤害。

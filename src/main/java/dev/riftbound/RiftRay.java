@@ -28,6 +28,12 @@ public class RiftRay extends Monster implements GeoEntity {
     private static <T> EntityDataAccessor<T> field(EntityDataSerializer<T> type) {
         return SynchedEntityData.defineId(RiftRay.class,type);
     }
+    private static final EntityDataAccessor<Float> COURSE=field(EntityDataSerializers.FLOAT);
+    private static final EntityDataAccessor<Integer> OPENED=field(EntityDataSerializers.INT);
+    public float course() { return entityData.get(COURSE); }
+    public void course(float v) { entityData.set(COURSE,v); }
+    public int opened() { return entityData.get(OPENED); }
+    public void opened(int mask) { entityData.set(OPENED,mask); }
     private final ServerBossEvent bar=new ServerBossEvent(getDisplayName(),BossEvent.BossBarColor.BLUE,BossEvent.BossBarOverlay.PROGRESS);
     private final Set<UUID> pups=new HashSet<>();
     private final RayEncounter fight=new RayEncounter();
@@ -49,6 +55,8 @@ public class RiftRay extends Monster implements GeoEntity {
         super.defineSynchedData();
         entityData.define(ACTION,RayAction.CRUISE.clip);
         entityData.define(AGE,0);
+        entityData.define(COURSE,0f);
+        entityData.define(OPENED,0);
         entityData.define(SEGMENT,0);
         entityData.define(SECOND,false);
         entityData.define(LOCK,new Vector3f());
@@ -107,13 +115,13 @@ public class RiftRay extends Monster implements GeoEntity {
     void release(UUID id) { pups.remove(id); }
 
     public void summon(int side) {
-        if (pupCount()>=3 || second()) return;
+        if (pupCount()>=2 || action()!=RayAction.WEAVE) return;
         RayPup pup=Riftbound.PUP.get().create(level());
         if (pup==null) return;
-        var pos=position().add(Vec3.directionFromRotation(0,getYRot()+90).scale(side*2.1)).add(0,.55,0);
+        var pos=RayPup.marker(this,side);
         pup.moveTo(pos.x,pos.y,pos.z,getYRot(),0);
         if (!RayFlight.clear(pup,Vec3.ZERO) || !level().noCollision(pup,pup.getBoundingBox())) return;
-        pup.bind(this);
+        pup.bind(this,side);
         if (level().addFreshEntity(pup)) pups.add(pup.getUUID());
     }
 

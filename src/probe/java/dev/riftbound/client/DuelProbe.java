@@ -35,7 +35,7 @@ public final class DuelProbe {
         if (event.phase!=TickEvent.Phase.END || !s.isSingleplayer() || s.getPlayerCount()==0) return;
         if (tick==0) {
             var file=s.getWorldPath(LevelResource.ROOT).resolve("ray.probe");
-            if (!Files.isRegularFile(file) || !Files.readString(file).trim().equals("duel")) return;
+            if (!Files.isRegularFile(file) || !Files.readString(file).trim().equals("duel31")) return;
         }
         var p=s.getPlayerList().getPlayers().get(0);
         if (++tick==1) {
@@ -99,34 +99,34 @@ public final class DuelProbe {
         int t=tick-start;
         if (t/4!=shot) {
             shot=t/4;
-            Screenshot.grab(mc.gameDirectory,"duel_"+String.format("%04d",shot)+".png",mc.getMainRenderTarget(),m->{});
+            Screenshot.grab(mc.gameDirectory,"corridor_"+String.format("%04d",shot)+".png",mc.getMainRenderTarget(),m->{});
         }
         if (!(mc.level.getEntity(boss.getId()) instanceof RiftRay b) || !b.isAlive() || !p.isAlive()) return;
         var box=b.getBoundingBox();
         var v=box.getCenter().subtract(p.getEyePosition());
-        boolean guard=b.action()==RayAction.DIVE || b.action()==RayAction.WINDUP && b.age()>=(b.second()?5:12);
-        // First pass: sidestep using normal walking input, then use the shield on later passes.
-        if (t<90 && guard) {
-            mc.options.keyLeft.setDown(true);
+        mc.options.keyRight.setDown(false);
+        if (b.action()==RayAction.WEAVE) {
             if (p.isUsingItem()) mc.gameMode.releaseUsingItem(p);
+            p.getInventory().selected=0;
+            RayProbe.lane(mc,b,true);
             return;
         }
-        boolean slash=b.action()==RayAction.BRAKE || !guard && box.distanceToSqr(p.getEyePosition())<8;
-        if (!guard && !slash) {
+        boolean slash=b.action()==RayAction.BRAKE || box.distanceToSqr(p.getEyePosition())<8;
+        if (!slash) {
             var motion=b.position().subtract(b.xo,b.yo,b.zo);
             v=v.add(motion.scale(v.length()/3)).add(0,.003*v.lengthSqr(),0);
         }
         p.setYRot((float)Math.toDegrees(Math.atan2(-v.x,v.z)));
         p.setXRot((float)-Math.toDegrees(Math.atan2(v.y,v.horizontalDistance())));
-        int slot=guard || slash ? 0 : 1;
+        int slot=slash ? 0 : 1;
         if (p.isUsingItem() && (slot!=p.getInventory().selected || slash || slot==1 && p.getTicksUsingItem()>=21)) {
             mc.gameMode.releaseUsingItem(p);
             return;
         }
         p.getInventory().selected=slot;
-        if (guard || !slash) {
+        if (!slash) {
             mc.options.keyUse.setDown(true);
-            if (!p.isUsingItem()) mc.gameMode.useItem(p,guard?InteractionHand.OFF_HAND:InteractionHand.MAIN_HAND);
+            if (!p.isUsingItem()) mc.gameMode.useItem(p,InteractionHand.MAIN_HAND);
         } else if (box.distanceToSqr(p.getEyePosition())>=8.9) {
             mc.options.keyUp.setDown(true);
         } else if (p.getAttackStrengthScale(0)>=.99f && p.hasLineOfSight(b)) {

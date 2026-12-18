@@ -120,7 +120,7 @@ def motion(name,length,keys,loop=False):
             for i in range(5):
                 wave=tau*t/length-i*.85
                 key(side+'_tail'+str(i),t,[bend*(1-i*.13)+sin(wave)*5,
-                    k*((10 if i==0 else 0)+3*cos(wave))+sin(wave)*3,0])
+                    k*((10 if i==0 else 0)+3*cos(wave))+sin(wave)*(13 if name=='weave' else 3),0])
     clip(name,length,tracks,loop)
 
 for name,length,amp in [('hover',40,1),('turn',18,1.4)]:
@@ -134,6 +134,8 @@ neutral=(0,0,0,0,0,0,0)
 fold=(-9,2,44,32,18,32,-8)
 tuck=(16,0,13,9,3,51,-3)
 flare=(-9,1,-18,-12,18,0,6)
+motion('weave',36,{0:neutral,6:(-10,1,34,16,8,16,4),12:(8,0,-14,-9,8,22,11),
+    18:(5,-1,-3,11,16,28,6),24:(-8,1,28,8,0,18,-2),30:flare,36:neutral},True)
 motion('call',36,{0:neutral,8:(-10,1,29,18,15,0,-4),14:neutral,18:flare,
     24:(-11,1,34,18,19,0,-4),30:flare,36:neutral})
 for name,end,lock in [('windup',24,14),('windup_fast',16,8)]:

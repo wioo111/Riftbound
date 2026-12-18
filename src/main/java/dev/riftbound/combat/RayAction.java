@@ -1,8 +1,7 @@
 package dev.riftbound.combat;
 
 public enum RayAction {
-    CRUISE("hover"), WINDUP("windup"), DIVE("dive"), BRAKE("brake"),
-    CALL("call"), MOLT("molt"), REPOSITION("turn");
+    CRUISE("hover"), WEAVE("weave"), GLIDE("dive"), BRAKE("brake"), MOLT("molt");
     public final String clip;
     RayAction(String clip) { this.clip=clip; }
     public static RayAction from(String id) {
