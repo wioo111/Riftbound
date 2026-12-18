@@ -209,7 +209,20 @@ def run_seed(qa, java, libs, mods, eula, seed):
         if p.returncode!=0:raise RuntimeError("Dedicated Forge exit: "+str(p.returncode))
     out=record_structure(root,seed,pos)
     out.update({"start_seconds":round(loaded,2),"diagnostic_load_and_save_seconds_including_8s_wait":round(seconds,2)})
-    (root/"receipt.json").write_text(json.dumps(out,indent=2)+"\n",encoding="utf-8")
+    receipt=root/"receipt.json"
+    receipt.write_text(json.dumps(out,indent=2)+"\n",encoding="utf-8")
+    # Check the actual saved blocks in this run. Preserve the independent
+    # natural registration receipt even if the required egress fails.
+    from check_route import terrain_route
+    try:
+        access=terrain_route(root)
+        out["saved_route"]=access
+        out["route_gate_pass"]=all(access[k] for k in
+            ("southern_archive_steps","northern_archive_steps","outside_well_exit"))
+    except (ValueError, RuntimeError, KeyError) as e:
+        out["route_gate_pass"]=False
+        out["route_error"]=f"{type(e).__name__}: {e}"
+    receipt.write_text(json.dumps(out,indent=2)+"\n",encoding="utf-8")
     return out
 
 def main():
@@ -236,6 +249,6 @@ def main():
     (out/"summary.json").write_text(json.dumps({"jar_sha256":sha256(mods[0].read_bytes()).hexdigest(),
        "forge":"47.3.0","test_scope":"normal-world natural saved structures, no manual survival or rendering",
        "seeds":results},indent=2)+"\n",encoding="utf-8")
-    if any("error" in r for r in results):raise SystemExit(1)
+    if any("error" in r or not r.get("route_gate_pass") for r in results):raise SystemExit(1)
 
 if __name__=="__main__":main()
