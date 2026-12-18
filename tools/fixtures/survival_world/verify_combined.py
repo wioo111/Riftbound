@@ -23,6 +23,12 @@ from verify_natural import Regions, format_command
 STRUCTURES = tuple(f"riftbound:{n}" for n in (
     "ancient_waystation", "corruption_rift", "crimson_nest", "abyss_trench"))
 BIOMES = ("riftbound:corruption", "riftbound:crimson")
+ROTATE = {
+    "NONE": lambda x, z: (x, z),
+    "CLOCKWISE_90": lambda x, z: (-z, x),
+    "CLOCKWISE_180": lambda x, z: (-x, -z),
+    "COUNTERCLOCKWISE_90": lambda x, z: (z, -x),
+}
 COORDINATES = re.compile(r"\[(-?\d+),\s*(-?\d+|~),\s*(-?\d+)\]")
 FULL = {"full", "minecraft:full"}
 
@@ -66,6 +72,23 @@ def biome_at(regions, x, y, z):
     return None
 
 
+def crimson_hall(regions, start):
+    # Read the saved template origin and rotation; never assume a fixed spawn.
+    piece, = start["Children"]
+    template = str(piece["pool_element"]["location"])
+    ensure(template in ("riftbound:world/corruption/nest_deep_0", "riftbound:world/corruption/nest_deep_1"),
+           f"Unexpected Crimson hall template: {template}")
+    dx, dz = ROTATE[str(piece["rotation"]).upper()](15, 15)
+    x, y, z = int(piece["PosX"]) + dx, int(piece["PosY"]) + 5, int(piece["PosZ"]) + dz
+    ensure(regions.block(x, y, z) == "minecraft:chiseled_red_sandstone",
+           f"Crimson hall did not save its core floor at {(x, y, z)}")
+    stand = (x, y + 1, z)
+    ensure(stand[1] <= 35, f"Crimson hall exceeded the existing summon Y limit: {stand}")
+    biome = biome_at(regions, *stand)
+    ensure(biome == BIOMES[1], f"Crimson hall {stand} saved biome {biome}")
+    return {"stand": stand, "saved_standing_quart": biome, "template": template}
+
+
 def observe(region_path, structures, biomes):
     regions = Regions(region_path)
     starts = defaultdict(dict)
@@ -81,7 +104,7 @@ def observe(region_path, structures, biomes):
             if name not in STRUCTURES or str(entry.get("id")) != name:
                 continue
             piece_bounds = [tuple(map(int, child["BB"])) for child in entry["Children"]]
-            starts[name][(x, z)] = piece_bounds
+            starts[name][(x, z)] = (entry, piece_bounds)
     ensure(examined == len(chunks), f"Only {examined}/{len(chunks)} sampled chunks reached FULL")
     result = {}
     all_bounds = []
@@ -89,9 +112,11 @@ def observe(region_path, structures, biomes):
         x, z = block_xz(structures[name])
         near = [(k, v) for k, v in starts[name].items()
                 if max(abs(k[0] - x // 16), abs(k[1] - z // 16)) <= 2]
-        ensure(len(near) == 1 and near[0][1], f"Unexpected natural start count for {name}: {len(near)}")
-        start, boxes = near[0]
+        ensure(len(near) == 1 and near[0][1][1], f"Unexpected natural start count for {name}: {len(near)}")
+        start, (entry, boxes) = near[0]
         result[name] = {"locate": structures[name], "chunk": start, "child_bounds": boxes}
+        if name == STRUCTURES[2]:
+            result[name]["survival_hall"] = crimson_hall(regions, entry)
         all_bounds.extend((name, bb) for bb in boxes)
     contacts = []
     for i, (left, a) in enumerate(all_bounds):
@@ -99,10 +124,14 @@ def observe(region_path, structures, biomes):
             if left != right and all(a[j] <= b[j+3] and b[j] <= a[j+3] for j in range(3)):
                 contacts.append((left, right, a, b))
     saved = {}
-    for name, spot in biomes.items():
+    for name, structure in zip(BIOMES, STRUCTURES[1:3]):
+        spot = biomes[name]
         seen = biome_at(regions, *spot)
         ensure(seen == name, f"Locate reported {name} but saved palette contained {seen} at {spot}")
-        saved[name] = {"locate": spot, "saved_palette": seen}
+        x, z = block_xz(structures[structure])
+        paired = biome_at(regions, x, 0, z)
+        ensure(paired == name, f"{structure} underground column={(x, 0, z)} saved biome {paired}")
+        saved[name] = {"locate": spot, "saved_palette": seen, "paired_structure_column": (x, 0, z)}
     return {"structures": result, "biomes": saved,
             "sampled_full_chunks": examined, "cross_target_box_intersections": contacts,
             "pass": not contacts}
