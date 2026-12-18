@@ -73,20 +73,26 @@ class Regions:
         result=nbtlib.File.parse(io.BytesIO(raw))
         self.cache[x,z]=result
         return result
-    def block(self,x,y,z):
+    def block_state(self,x,y,z):
         c=self.chunk(x//16,z//16)
-        if c is None:return None
+        if c is None or str(c.get("Status","")).split(":")[-1]!="full":return None
         for sec in c["sections"]:
             if int(sec["Y"])==y//16:
                 states=sec["block_states"]
                 palette=states["palette"]
-                if len(palette)==1:return str(palette[0]["Name"])
-                bits=max(4,(len(palette)-1).bit_length())
-                per=64//bits
-                i=(y%16)*256+(z%16)*16+x%16
-                entry=(int(states["data"][i//per])>>((i%per)*bits))&((1<<bits)-1)
-                return str(palette[entry]["Name"])
-        return "minecraft:air"
+                if len(palette)==1: state=palette[0]
+                else:
+                    bits=max(4,(len(palette)-1).bit_length())
+                    per=64//bits
+                    i=(y%16)*256+(z%16)*16+x%16
+                    entry=(int(states["data"][i//per])>>((i%per)*bits))&((1<<bits)-1)
+                    state=palette[entry]
+                return {"Name":str(state["Name"]),
+                        "Properties":{str(k):str(v) for k,v in state.get("Properties",{}).items()}}
+        return {"Name":"minecraft:air","Properties":{}}
+    def block(self,x,y,z):
+        s=self.block_state(x,y,z)
+        return s["Name"] if s else None
 
 def record_structure(instance,seed,origin):
     regions=Regions(instance/"world/region")
@@ -106,30 +112,40 @@ def record_structure(instance,seed,origin):
     children=start["Children"]
     names=[str(child.get("pool_element",{}).get("location","")) for child in children]
     assert len(names) in (1,2,3) and names[0]=="riftbound:ancient/waystation",names
-    p=children[0]
-    sx,sy,sz=(int(p[f"Pos{u}"]) for u in "XYZ")
-    turn=str(p["rotation"]).upper()
-    def to_world(x,y,z):
-        x,z={"NONE":(x,z),"CLOCKWISE_90":(-z,x),"CLOCKWISE_180":(-x,-z),"COUNTERCLOCKWISE_90":(z,-x)}[turn]
-        return (sx+x,sy+y,sz+z)
+    def transform(piece,pt):
+        sx,sy,sz=(int(piece[f"Pos{u}"]) for u in "XYZ")
+        i,j,k=pt
+        turn=str(piece["rotation"]).upper()
+        i,k={"NONE":(i,k),"CLOCKWISE_90":(-k,i),"CLOCKWISE_180":(-i,-k),"COUNTERCLOCKWISE_90":(k,-i)}[turn]
+        return sx+i,sy+j,sz+k
+    def facing(piece,direction):
+        order=("north","east","south","west")
+        turn=str(piece["rotation"]).upper()
+        return order[(order.index(direction)+("NONE","CLOCKWISE_90","CLOCKWISE_180","COUNTERCLOCKWISE_90").index(turn))%4]
     marker=(11,19,6)
     samples={}
-    for pt,wanted in (
-        (marker,"minecraft:ladder"),
-        ((11,1,6),"minecraft:ladder"),
-        ((15,1,6),"minecraft:sculk_sensor"),
-        ((15,1,7),"minecraft:dispenser"),
-        ((19,1,7),"minecraft:iron_door"),
-        ((19,1,3),"minecraft:air"),
-        ((19,1,9),"minecraft:air"),
-        ((17,1,6),"minecraft:barrel"),
-        ((22,1,7),"minecraft:barrel")):
-        world=to_world(*pt)
-        actual=regions.block(*world)
-        if actual!=wanted:raise RuntimeError(f"Natural missing/mismatched block at {world} in seed {seed}: {actual}, expected {wanted}")
+    root=children[0]
+    def check(piece,pt,wanted,props):
+        world=transform(piece,pt)
+        actual=regions.block_state(*world)
+        if actual is None or actual["Name"]!=wanted or any(actual["Properties"].get(k)!=v for k,v in props.items()):
+            raise RuntimeError(f"Natural missing/mismatched block at {world} in seed {seed}: {actual}, expected {wanted} {props}")
         samples[str(world)]=actual
-    return dict(seed=seed,locate_block=list(origin),start_chunk=[x,z],well=to_world(*marker),
-                rotation=turn,children=names,blocks=samples)
+    face=facing(root,"east")
+    ladder={"facing":facing(root,"south"),"waterlogged":"false"}
+    for local in (marker,(11,20,6),(11,1,6)):check(root,local,"minecraft:ladder",ladder)
+    check(root,(15,1,6),"minecraft:sculk_sensor",{"waterlogged":"false"})
+    check(root,(15,1,7),"minecraft:dispenser",{"facing":face})
+    for y,half in ((1,"lower"),(2,"upper")):
+        check(root,(19,y,7),"minecraft:iron_door",{"facing":face,"half":half,"hinge":"left","open":"false","powered":"false"})
+    for pos in ((19,1,3),(19,2,3),(19,1,9),(19,2,9)):check(root,pos,"minecraft:air",{})
+    for pos in ((17,1,6),(22,1,7)):check(root,pos,"minecraft:barrel",{"facing":"up"})
+    for piece,name in zip(children,names):
+        if name == "riftbound:ancient/lower_court":
+            check(piece,(4,2,8),"minecraft:spruce_stairs",
+                  {"facing":facing(piece,"south"),"half":"bottom","shape":"straight","waterlogged":"false"})
+    return dict(seed=seed,locate_block=list(origin),start_chunk=[x,z],well=transform(root,marker),
+                rotation=str(root["rotation"]).upper(),children=names,blocks=samples)
 
 def format_command(java,libs,temp):
     raw=(libs/"net/minecraftforge/forge/1.20.1-47.3.0/win_args.txt").read_text()
@@ -209,7 +225,20 @@ def run_seed(qa, java, libs, mods, eula, seed):
         if p.returncode!=0:raise RuntimeError("Dedicated Forge exit: "+str(p.returncode))
     out=record_structure(root,seed,pos)
     out.update({"start_seconds":round(loaded,2),"diagnostic_load_and_save_seconds_including_8s_wait":round(seconds,2)})
-    (root/"receipt.json").write_text(json.dumps(out,indent=2)+"\n",encoding="utf-8")
+    receipt=root/"receipt.json"
+    receipt.write_text(json.dumps(out,indent=2)+"\n",encoding="utf-8")
+    # Check the actual saved blocks in this run. Preserve the independent
+    # natural registration receipt even if the required egress fails.
+    from check_route import terrain_route
+    try:
+        access=terrain_route(root)
+        out["saved_route"]=access
+        out["route_gate_pass"]=all(access[k] for k in
+            ("southern_archive_steps","northern_archive_steps","outside_well_exit"))
+    except (ValueError, RuntimeError, KeyError) as e:
+        out["route_gate_pass"]=False
+        out["route_error"]=f"{type(e).__name__}: {e}"
+    receipt.write_text(json.dumps(out,indent=2)+"\n",encoding="utf-8")
     return out
 
 def main():
@@ -236,6 +265,6 @@ def main():
     (out/"summary.json").write_text(json.dumps({"jar_sha256":sha256(mods[0].read_bytes()).hexdigest(),
        "forge":"47.3.0","test_scope":"normal-world natural saved structures, no manual survival or rendering",
        "seeds":results},indent=2)+"\n",encoding="utf-8")
-    if any("error" in r for r in results):raise SystemExit(1)
+    if any("error" in r or not r.get("route_gate_pass") for r in results):raise SystemExit(1)
 
 if __name__=="__main__":main()
