@@ -147,8 +147,14 @@ def record_structure(instance,seed,origin):
         if name == "riftbound:ancient/lower_court":
             check(piece,(4,2,8),"minecraft:spruce_stairs",
                   {"facing":facing(piece,"south"),"half":"bottom","shape":"straight","waterlogged":"false"})
-    return dict(seed=seed,locate_block=list(origin),start_chunk=[x,z],well=transform(root,marker),
+    candidate=dict(seed=seed,locate_block=list(origin),start_chunk=[x,z],well=transform(root,marker),
                 rotation=str(root["rotation"]).upper(),children=names,blocks=samples)
+    if advance_upper(root):
+        from railway_saved import inspect
+        candidate["railway"]=inspect(regions, lambda t:transform(root,(t[0],t[1]-10,t[2])),
+                                      candidate["rotation"])
+    return candidate
+
 
 def format_command(java,libs,temp):
     raw=(libs/"net/minecraftforge/forge/1.20.1-47.3.0/win_args.txt").read_text()
@@ -251,7 +257,7 @@ def run_seed(qa, java, libs, mods, eula, seed, previous=None):
         access=terrain_route(root)
         out["saved_route"]=access
         out["route_gate_pass"]=all(access[k] for k in
-            ("southern_archive_steps","northern_archive_steps","outside_well_exit"))
+            ("southern_archive_steps","northern_archive_steps","outside_well_exit")) and out.get("railway",{}).get("pass",True)
     except (ValueError, RuntimeError, KeyError) as e:
         out["route_gate_pass"]=False
         out["route_error"]=f"{type(e).__name__}: {e}"

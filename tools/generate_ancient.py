@@ -214,8 +214,8 @@ def railway(upper):
     for x in (6,11,17):
         a.put(x,1,6,TRIM)
         if x!=11:a.put(x,2,6,"redstone_torch",{"lit":"true"})
-    a.put(11,1,7,"gold_block")
-    a.put(11,1,6,"gold_block")
+    a.put(11,1,7,"yellow_terracotta")
+    a.put(11,1,6,"yellow_terracotta")
     for x,z in ((2,9),(6,9),(10,9),(15,9),(19,9),(22,9)):
         a.put(x,1,z,LIGHT)
     a.chest(3,2,5,"rail_repair")
@@ -228,7 +228,7 @@ def railway(upper):
     a.put(16,2,3,"redstone_lamp",{"lit":"false"})
     a.box((13,1,4),(17,1,4),"white_wool")
     a.sign(2,2,5,["Rail / 矿车线","Cart then button","放车后按按钮"],"4")
-    a.sign(10,2,5,["Gold marks gaps","Powered rail","Redstone torch","补动力轨和火把"],"0")
+    a.sign(10,2,5,["Yellow marks gaps","Powered rail","Redstone torch","补动力轨和火把"],"0")
     a.sign(21,2,5,["Unloading / 卸货","Return rail","原路可返"],"12")
     return a
 

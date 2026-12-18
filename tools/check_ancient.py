@@ -180,8 +180,8 @@ def main():
     def prop(x,y,z,key):return actual[x,y,z][1].get(key)
     assert sum(v[0]=="powered_rail" for v in actual.values())==4
     assert name(11,2,7)=="air" and name(11,2,6)=="air"
-    assert name(11,1,7)==name(11,1,6)=="gold_block"
-    assert all(name(x,1,7) in {"cut_copper","gold_block"} for x in range(2,23))
+    assert name(11,1,7)==name(11,1,6)=="yellow_terracotta"
+    assert all(name(x,1,7) in {"cut_copper","yellow_terracotta"} for x in range(2,23))
     assert all(prop(x,2,7,"shape")=="east_west" and name(x,3,7)=="air" for x in range(2,23) if x!=11)
     for endpoint in (1,23):
         assert name(endpoint,2,7)=="deepslate_bricks" and name(endpoint,3,7)=="stone_button"
