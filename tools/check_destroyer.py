@@ -73,8 +73,21 @@ print(f'PASS Destroyer geometry UVs, clip times, glow states, original sprites, 
 if len(sys.argv)>1:
     with zipfile.ZipFile(sys.argv[1]) as jar:
         assert jar.testzip() is None
-        required.update({'dev/riftbound/Destroyer.class','dev/riftbound/DestroyerContent.class',
-            'dev/riftbound/combat/WormPath.class','dev/riftbound/client/DestroyerRenderer.class'})
+        # Include all generated runtime types. A Forge jar can compile successfully
+        # yet omit a nested record via the build's development-probe exclusion.
+        required.update({
+            'dev/riftbound/Destroyer.class',
+            'dev/riftbound/Destroyer$PointSave.class',
+            'dev/riftbound/Destroyer$DroneSave.class',
+            'dev/riftbound/DestroyerContent.class',
+            'dev/riftbound/DestroyerContent$MechanicalWorm.class',
+            'dev/riftbound/DestroyerContent$PrismLance.class',
+            'dev/riftbound/combat/WormPath.class',
+            'dev/riftbound/combat/WormPath$Point.class',
+            'dev/riftbound/combat/WormPath$Pose.class',
+            'dev/riftbound/client/DestroyerRenderer.class',
+            'dev/riftbound/client/DestroyerRenderer$Model.class',
+        })
         missing=required-set(jar.namelist())
         assert not missing,sorted(missing)
         assert not any(name.endswith(('.stl','.glb','.blend','.gltf','.zip')) for name in jar.namelist())
