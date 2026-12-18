@@ -109,6 +109,8 @@ for lang,strings in {
       ('riftbound.eater.desc','消灭世界吞噬怪的所有分裂体','Defeat every fragment of the Eater of Worlds')]:
         texts[key]=zh if lang=='zh_cn' else en
     texts.update({
+        'biome.riftbound.corruption': '腐化之地' if lang == 'zh_cn' else 'Corruption',
+        'biome.riftbound.crimson': '猩红之地' if lang == 'zh_cn' else 'Crimson',
         'block.riftbound.corruption_seal': '裂谷封印' if lang == 'zh_cn' else 'Rift Seal',
         'riftbound.corruption.warning': '裂谷响起低鸣。五秒后封印破开，请后退到宽阔处。' if lang == 'zh_cn' else 'A low rumble fills the rift. The seal opens in five seconds; step out into open ground.',
         'riftbound.corruption.busy': '封印暂不能开启：找宽敞干燥处、避开已有吞噬怪，并确认非和平难度。' if lang == 'zh_cn' else 'The seal will not open: use non-Peaceful difficulty, keep the space above it dry and clear, and wait for any nearby Eater to leave.',
