@@ -3,6 +3,9 @@ package dev.riftbound.world.echoes;
 import dev.riftbound.Riftbound;
 import dev.riftbound.brain.BrainContent;
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.UUID;
+import java.util.WeakHashMap;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
@@ -11,11 +14,14 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Pose;
 import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.saveddata.SavedData;
 import net.minecraftforge.common.util.FakePlayer;
+import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.living.LivingDeathEvent;
 import net.minecraftforge.event.entity.living.MobSpawnEvent;
 import net.minecraftforge.eventbus.api.Event;
@@ -26,25 +32,60 @@ import net.minecraftforge.fml.common.Mod;
 /** Local, temporary relief after a real underground victory; no permanent difficulty changes. */
 @Mod.EventBusSubscriber(modid = Riftbound.ID)
 public final class LocalRespite {
-    private static final int MAX_ECHO_Y = 48;
+    private static final int MAX_ECHO_Y = 48, MAX_PENDING = 8;
+    private static final WeakHashMap<ServerLevel, LinkedHashMap<UUID, Death>> PENDING = new WeakHashMap<>();
+    private record Death(UUID killer, BlockPos position, long at) {}
     private LocalRespite() {}
 
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void defeated(LivingDeathEvent event) {
         var victim = event.getEntity();
-        if (victim.getType() != Riftbound.EATER.get() && victim.getType() != BrainContent.BRAIN.get()) return;
-        if (!(victim.level() instanceof ServerLevel level) || !Level.OVERWORLD.equals(level.dimension())
+        if (!rootThreat(victim) || !(victim.level() instanceof ServerLevel level)
+                || !Level.OVERWORLD.equals(level.dimension())
                 || !(event.getSource().getEntity() instanceof ServerPlayer player)
-                || player instanceof FakePlayer || player.level() != level || player.isCreative() || player.isSpectator()
-                ) return;
+                || !realKiller(level, player)) return;
         var pos = victim.blockPosition();
-        if (pos.getY() > MAX_ECHO_Y || level.getChunkSource().getChunkNow(pos.getX() >> 4, pos.getZ() >> 4) == null
-                || level.canSeeSky(pos)) return;
-        var data = Data.get(level);
-        if (data.windows.offer(victim.getUUID(), pos.getX(), pos.getY(), pos.getZ(), level.getGameTime())) {
-            data.setDirty();
-            player.displayClientMessage(Component.translatable("riftbound.world_echo.underground_respite"), true);
+        if (!underground(level, pos)) return;
+        var pending = PENDING.computeIfAbsent(level, k -> new LinkedHashMap<>());
+        if (pending.size() < MAX_PENDING)
+            pending.putIfAbsent(victim.getUUID(), new Death(player.getUUID(), pos.immutable(), level.getGameTime()+1));
+    }
+
+    @SubscribeEvent public static void committed(TickEvent.LevelTickEvent event) {
+        if (event.phase != TickEvent.Phase.END || !(event.level instanceof ServerLevel level)) return;
+        var pending = PENDING.get(level);
+        if (pending == null) return;
+        long now = level.getGameTime();
+        for (var it = pending.entrySet().iterator(); it.hasNext();) {
+            var item = it.next();
+            var death = item.getValue();
+            if (now < death.at()) continue;
+            it.remove();
+            if (now != death.at() || !(level.getEntity(item.getKey()) instanceof LivingEntity victim)
+                    || !rootThreat(victim) || victim.getPose() != Pose.DYING
+                    || !(level.getPlayerByUUID(death.killer()) instanceof ServerPlayer player)
+                    || !realKiller(level, player) || !underground(level, death.position())) continue;
+            var pos = death.position();
+            var data = Data.get(level);
+            if (data.windows.offer(victim.getUUID(), pos.getX(), pos.getY(), pos.getZ(), now)) {
+                data.setDirty();
+                player.displayClientMessage(Component.translatable("riftbound.world_echo.underground_respite"), true);
+            }
         }
+        if (pending.isEmpty()) PENDING.remove(level);
+    }
+
+    private static boolean rootThreat(LivingEntity entity) {
+        return entity.getType() == Riftbound.EATER.get() || entity.getType() == BrainContent.BRAIN.get();
+    }
+
+    private static boolean realKiller(ServerLevel level, ServerPlayer player) {
+        return player.level() == level && !(player instanceof FakePlayer) && !player.isCreative() && !player.isSpectator();
+    }
+
+    private static boolean underground(ServerLevel level, BlockPos pos) {
+        return pos.getY() <= MAX_ECHO_Y
+            && level.getChunkSource().getChunkNow(pos.getX() >> 4, pos.getZ() >> 4) != null && !level.canSeeSky(pos);
     }
 
     @SubscribeEvent(priority = EventPriority.LOWEST)
