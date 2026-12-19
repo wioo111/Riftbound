@@ -36,6 +36,17 @@ public class WallRulesTest {
         ok(!pulseCanDamage(a[0],a[1],a[2],b[0],b[1],b[2],.79,()->false));
         ok(pulseCanDamage(a[0],a[1],a[2],b[0],b[1],b[2],.79,()->true));
         ok(!pulseCanDamage(a[0],a[1],a[2],6.6,0,3,.79,()->{throw new AssertionError("far target must not raycast");}));
+        double origin=5.002, range=10, eye=1.62-origin, torso=1.13-origin;
+        ok(!pulseHits(range,eye,0,range,torso,0,.79)); // old locked-eye ray could not hit a fixed torso
+        double distance=Math.hypot(range,torso), cast=traceLength(distance,true)/distance;
+        ok(pulseCanDamage(range*cast,torso*cast,0,range,torso,0,.79,()->true));
+        ok(!pulseCanDamage(range*cast,torso*cast,0,range,torso,0,.79,()->false));
+        ok(!pulseCanDamage(range*cast,torso*cast,0,range,torso,1.05,.79,()->true));
+        double crouch=.98-1.525, lowerDistance=Math.hypot(range,crouch);
+        double lower=traceLength(lowerDistance,true)/lowerDistance;
+        ok(pulseCanDamage(range*lower,crouch*lower,0,range,crouch,0,.79,()->true));
+        ok(traceLength(21.9,true)==22 && traceLength(22.5,true)==22);
+        ok(traceLength(10,false)==10);
         System.out.println("Wall of Flesh: "+checks+" combat rule checks");
     }
 }

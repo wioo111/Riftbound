@@ -130,7 +130,7 @@ public final class WallOfFlesh extends Monster implements GeoEntity {
             entityData.set(ACTION,next.next().mode().ordinal());
             entityData.set(RAGE_CUE,next.next().committedRage());
             if (next.next().mode()==WallRules.Move.WINDUP && inFront) {
-                telegraph=quarry.getEyePosition();
+                telegraph=bodySample(quarry);
                 server.playSound(null,blockPosition(),WallContent.WARNING.get(),SoundSource.HOSTILE,1.0f,next.next().committedRage() ? 1.30f : 1.0f);
                 signal(server,position().add(0,getBbHeight()*.82,0),telegraph,false);
             }
@@ -147,7 +147,7 @@ public final class WallOfFlesh extends Monster implements GeoEntity {
     private Vec3 signal(ServerLevel level,Vec3 from,Vec3 target,boolean cast) {
         Vec3 step=target.subtract(from);
         if (step.lengthSqr()<.04) return from;
-        Vec3 to=from.add(step.normalize().scale(Math.min(22,step.length())));
+        Vec3 to=from.add(step.normalize().scale(WallRules.traceLength(step.length(),cast)));
         if (!chunksPresent(level,new AABB(from,to).inflate(.2))) return from;
         var obstruction=level.clip(new ClipContext(from,to,ClipContext.Block.COLLIDER,ClipContext.Fluid.NONE,this));
         Vec3 end=obstruction.getType()==HitResult.Type.MISS ? to : obstruction.getLocation();
@@ -159,13 +159,17 @@ public final class WallOfFlesh extends Monster implements GeoEntity {
         }
         return end;
     }
+    private static Vec3 bodySample(Player player) {
+        return player.getBoundingBox().getCenter().add(0,.23,0);
+    }
+
     private void shoot(ServerLevel level,boolean lower) {
         if (telegraph==null || !targetable(quarry)) return;
         Vec3 from=position().add(0,getBbHeight()*(lower?.25:.82),0);
         Vec3 end=signal(level,from,telegraph,true), ray=end.subtract(from);
         if (ray.lengthSqr() > 1.0e-8)
             level.playSound(null,blockPosition(),WallContent.STRIKE.get(),SoundSource.HOSTILE,.8f,lower?.76f:1.04f);
-        Vec3 body=quarry.getBoundingBox().getCenter().add(0,.23,0);
+        Vec3 body=bodySample(quarry);
         Vec3 offset=body.subtract(from);
         if (WallRules.pulseCanDamage(ray.x,ray.y,ray.z,offset.x,offset.y,offset.z,.79,
                 () -> chunksPresent(level,new AABB(from,body).inflate(.2))

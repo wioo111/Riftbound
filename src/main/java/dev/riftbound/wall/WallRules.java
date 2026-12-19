@@ -42,6 +42,11 @@ public final class WallRules {
             case RETREAT -> 0;
         };
     }
+    /** Draw the warning to the aim point; the released ray may reach 0.30 past it, within the 22-block cap. */
+    public static double traceLength(double distance,boolean release) {
+        return Math.min(22, distance + (release ? .30 : 0));
+    }
+
     /** Broad-phase ray tolerance never grants damage through opaque cover beside the ray. */
     public static boolean pulseCanDamage(double ax,double ay,double az,double bx,double by,double bz,
             double radius,BooleanSupplier bodyVisible) {
