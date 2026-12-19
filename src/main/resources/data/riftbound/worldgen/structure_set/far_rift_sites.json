@@ -1,0 +1,30 @@
+{
+  "structures": [
+    {
+      "structure": "riftbound:far_rift/sites/suspended_village",
+      "weight": 1
+    },
+    {
+      "structure": "riftbound:far_rift/sites/starlit_observatory",
+      "weight": 1
+    },
+    {
+      "structure": "riftbound:far_rift/sites/collapsed_palace",
+      "weight": 1
+    },
+    {
+      "structure": "riftbound:far_rift/sites/whale_skeleton",
+      "weight": 1
+    },
+    {
+      "structure": "riftbound:far_rift/sites/lost_shipyard",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 116630107,
+    "spacing": 22,
+    "separation": 9
+  }
+}
