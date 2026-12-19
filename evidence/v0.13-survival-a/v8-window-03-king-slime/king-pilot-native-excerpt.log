@@ -1,0 +1,19 @@
+[18:35:00] [Server thread/INFO] [minecraft/MinecraftServer]: Seed: [12001]
+PROGRESSION_PROBE command=0 scoreboard players get Dev bkill
+PROGRESSION_PROBE command=1 execute in minecraft:overworld run execute if entity @e[type=riftbound:king_slime,tag=bench_trial,tag=bench_attempt_1,nbt={UUID:[I;1907608292,1096829887,-1438110781,-979750648]}]
+PROGRESSION_PROBE command=0 execute in minecraft:overworld run execute unless entity @e[type=riftbound:king_slime,tag=bench_trial,tag=bench_attempt_1,nbt={UUID:[I;1907608292,1096829887,-1438110781,-979750648]}]
+PROGRESSION_PROBE command=0 execute in minecraft:overworld run execute unless entity @e[type=riftbound:king_slime,tag=bench_trial,tag=bench_attempt_1,nbt={UUID:[I;1907608292,1096829887,-1438110781,-979750648]}]
+PROGRESSION_PROBE command=0 execute in minecraft:overworld run execute unless entity @e[type=riftbound:king_slime,tag=bench_trial,tag=bench_attempt_1,nbt={UUID:[I;1907608292,1096829887,-1438110781,-979750648]}]
+PROGRESSION_PROBE command=0 execute in minecraft:overworld run execute unless entity @e[type=riftbound:king_slime,tag=bench_trial,tag=bench_attempt_1,nbt={UUID:[I;1907608292,1096829887,-1438110781,-979750648]}]
+PROGRESSION_PROBE command=0 execute in minecraft:overworld run execute unless entity @e[type=riftbound:king_slime,tag=bench_trial,tag=bench_attempt_1,nbt={UUID:[I;1907608292,1096829887,-1438110781,-979750648]}]
+PROGRESSION_PROBE command=0 execute in minecraft:overworld run execute unless entity @e[type=riftbound:king_slime,tag=bench_trial,tag=bench_attempt_1,nbt={UUID:[I;1907608292,1096829887,-1438110781,-979750648]}]
+PROGRESSION_PROBE command=0 execute in minecraft:overworld run execute unless entity @e[type=riftbound:king_slime,tag=bench_trial,tag=bench_attempt_1,nbt={UUID:[I;1907608292,1096829887,-1438110781,-979750648]}]
+PROGRESSION_PROBE command=0 execute in minecraft:overworld run execute unless entity @e[type=riftbound:king_slime,tag=bench_trial,tag=bench_attempt_1,nbt={UUID:[I;1907608292,1096829887,-1438110781,-979750648]}]
+PROGRESSION_PROBE command=1 execute in minecraft:overworld run execute unless entity @e[type=riftbound:king_slime,tag=bench_trial,tag=bench_attempt_1,nbt={UUID:[I;1907608292,1096829887,-1438110781,-979750648]}]
+PROGRESSION_PROBE command=1 scoreboard players get Dev bkill
+PROGRESSION_PROBE command=1 scoreboard players get Dev bkill
+PROGRESSION_PROBE command=1 scoreboard players get Dev bkill
+PROGRESSION_PROBE command=0 execute in minecraft:overworld run execute if entity @e[type=riftbound:king_slime,tag=bench_trial,tag=bench_attempt_1,nbt={UUID:[I;1907608292,1096829887,-1438110781,-979750648]}]
+PROGRESSION_PROBE command=1 scoreboard players get Dev bkill
+PROGRESSION_PROBE command=18000 time query daytime
+[18:36:11] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
