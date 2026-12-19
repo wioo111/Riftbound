@@ -1,0 +1,3 @@
+## Window 10: Adult Eidolon Wyrm on seed -50119
+
+This fixed portion of the survival matrix used independent natural template clones, after the genuine deep-sea pilot. Candidate A only. Window certified 6 new fixed keys with 4 player_death, 1 policy_timeout, 1 victory. Strategy timeouts remain separate from actual directly attributed deaths. Other held cohorts and the pilot are excluded. Source canonical prefix: 150 lines, SHA256 66b219bf1d7d93df747a4a14dc874c7caebfcfa51f20cc65d8c904f32463e749. The archive carries raw log excerpts, immutable launch and owner words, actual world ticks and terminal receipts.
