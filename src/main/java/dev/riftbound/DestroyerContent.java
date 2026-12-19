@@ -4,6 +4,7 @@ import dev.riftbound.progression.PlayerProgression;
 import dev.riftbound.progression.ProgressionContent;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.DustParticleOptions;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
@@ -126,9 +127,12 @@ public final class DestroyerContent {
                 var target=ProjectileUtil.getEntityHitResult(server,caster,start,end,new AABB(start,end).inflate(.55),
                     e->e instanceof LivingEntity living && living.isAlive() && e instanceof Enemy && e.isPickable());
                 if(target!=null && target.getEntity() instanceof LivingEntity living) {
-                    living.hurt(caster.damageSources().indirectMagic(caster,caster),
+                    float health = living.getHealth(), absorption = living.getAbsorptionAmount();
+                    boolean accepted = living.hurt(caster.damageSources().indirectMagic(caster,caster),
                         ProgressionContent.spellDamage(caster,stack,11.5f));
                     end=target.getLocation();
+                    if (accepted && (living.getHealth() < health || living.getAbsorptionAmount() < absorption))
+                        server.sendParticles(ParticleTypes.CRIT, end.x, end.y, end.z, 5, .15, .15, .15, .05);
                 }
                 for(int i=1;i<=18;i++) {
                     var at=start.lerp(end,i/18d);
