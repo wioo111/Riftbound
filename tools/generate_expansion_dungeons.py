@@ -69,13 +69,53 @@ def validate(a, variant):
     assert targets<=seen and (9,10) not in seen
     assert cell(3,1,18)=='barrel'
 
+def build_mine(variant):
+    a=nb.Build((W,12,L))
+    a.room((0,0,0),(W-1,11,L-1))
+    # Independent upper cart platform and lower drift; loose carts are player-placed.
+    for y,x,za,zb in ((1,8,2,20),(6,11,4,18)):
+        a.box((x-2,y-1,za),(x+2,y-1,zb),'polished_deepslate')
+        for z in range(za+1,zb):
+            a.put(x,y,z,'rail',dict(shape='north_south',waterlogged='false'))
+    for y in range(1,7):
+        for x,z,facing in ((13,5,'west'),(13,17,'west')):
+            a.put(x+1,y,z,'deepslate_bricks')
+            a.put(x,y,z,'ladder',dict(facing=facing,waterlogged='false'))
+            a.put(x-1,y,z,'air')
+    for z in (5,17):
+        a.put(12,5,z,'polished_deepslate')
+        a.put(12,6,z,'air')
+        a.put(12,7,z,'air')
+    a.box((1,1,13),(6,4,13),'deepslate_bricks')
+    a.box((4,1,13),(4,2,13),'air')
+    a.put(3,1,17,'barrel',dict(facing='up',open='false'),
+          {'id':nb.T('minecraft:barrel'),'LootTable':nb.T('minecraft:chests/abandoned_mineshaft')})
+    ent=8 if variant==0 else 12
+    a.box((ent-1,1,0),(ent+1,3,0),'air')
+    a.box((7,1,22),(9,3,22),'air')
+    if variant:
+        a.box((8,1,2),(10,3,2),'cobbled_deepslate')
+    for z in (5,10,14,19):
+        a.put(7,3,z,'lantern',dict(hanging='false',waterlogged='false'))
+        a.put(7,2,z,'deepslate_bricks')
+    return a
+
+def check_mine(a):
+    for y,x,start,end in ((1,8,3,20),(6,11,5,18)):
+        assert all(a.blocks[(x,y,z)][0]=='rail' for z in range(start,end))
+    for z in (5,17):
+        assert all(a.blocks[(13,y,z)][0]=='ladder' and a.blocks[(14,y,z)][0]=='deepslate_bricks' for y in range(1,7))
+    assert a.blocks[(3,1,17)][0]=='barrel'
+
 def main():
     nb.j('tags/worldgen/biome/has_structure/expansion_dungeons.json',{'replace':False,'values':BIOMES})
     structures=[]
-    for kind in ('prison','library'):
+    for kind in ('prison','library','mine'):
         key='expansion_'+kind
         for v in range(2):
-            a=build(kind,v); validate(a,v); a.write(key+'_'+str(v))
+            a=build_mine(v) if kind=='mine' else build(kind,v)
+            (check_mine(a) if kind=='mine' else validate(a,v))
+            a.write(key+'_'+str(v))
         nb.pool(key,[key+'_0',key+'_1'])
         nb.j('worldgen/structure/'+key+'.json',dict(type='minecraft:jigsaw',
             biomes='#riftbound:has_structure/expansion_dungeons',step='underground_structures',
@@ -86,7 +126,7 @@ def main():
     nb.j('worldgen/structure_set/expansion_dungeons.json',{'structures':structures,
        'placement':{'type':'minecraft:random_spread','spacing':42,'separation':22,'salt':80361509,
          'exclusion_zone':{'other_set':'riftbound:ancient_waystations','chunk_count':8}}})
-    print('PASS: both paths of prison and library, closed-door bypass, hidden loot access, exit; static geometry')
+    print('PASS: prison/library paths and closed-door bypasses; mine rails, ladders and loot; static geometry')
 
 if __name__=='__main__':
     main()

@@ -7,6 +7,10 @@
     {
       "structure": "riftbound:expansion_library",
       "weight": 1
+    },
+    {
+      "structure": "riftbound:expansion_mine",
+      "weight": 1
     }
   ],
   "placement": {
