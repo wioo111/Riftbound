@@ -1,0 +1,2 @@
+# Seed -50119: independently qualified Eye of Cthulhu, not scored
+The native seed -50119 open-arena trial reached a certified qualifying victory at 725 actual world ticks, with the unique Eye root bound from battle start to terminal. The candidate, actual night, completed save and exit 0 are preserved. The pilot is excluded from the 120-entry official count. No official Eye was started in this window at the safe close boundary. Any following official run must use a clean exact seed clone and the same fixed roster and scoring rules.
