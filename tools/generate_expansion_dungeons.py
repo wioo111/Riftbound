@@ -155,6 +155,32 @@ def build_special(kind,v):
           {'id':nb.T('minecraft:barrel'),'LootTable':nb.T(loot)})
     return a
 
+def library_mezzanine():
+    # Preserve baseline rooms. This third library swaps the dead-end stacks
+    # for a reading balcony: climb either ladder, cross, or stay downstairs.
+    a=build('library',1)
+    a.box((10,4,14),(16,4,20),'polished_deepslate')
+    for x,z in ((11,15),(15,19)):
+        a.put(x,4,z,'air')
+        for y in range(1,6):
+            a.put(x+1,y,z,'deepslate_bricks')
+            a.put(x,y,z,'ladder',{'facing':'west','waterlogged':'false'})
+    for x in range(10,17):
+        a.put(x,5,14,'spruce_fence',
+              {'east':'true' if x<16 else 'false','west':'true' if x>10 else 'false',
+               'north':'false','south':'false','waterlogged':'false'})
+    a.put(14,5,16,'bookshelf')
+    a.put(15,5,16,'bookshelf')
+    a.put(14,5,17,'lectern',{'facing':'south','has_book':'false','powered':'false'})
+    a.put(16,5,18,'barrel',{'facing':'up','open':'false'},
+          {'id':nb.T('minecraft:barrel'),'LootTable':nb.T('minecraft:chests/stronghold_library')})
+    validate(a,1)
+    for x,z in ((11,15),(15,19)):
+        assert all(a.blocks[(x,y,z)][0]=='ladder' and a.blocks[(x+1,y,z)][0]=='deepslate_bricks' for y in range(1,6))
+        assert a.blocks[(x,6,z)][0]=='air'
+    assert a.blocks[(16,5,18)][0]=='barrel'
+    return a
+
 def check_special(a,kind,v):
     x=5 if v==0 else 13
     assert a.blocks[(x,2,0)][0]=='air' and a.blocks[(9,2,22)][0]=='air'
@@ -180,7 +206,11 @@ def main():
             a=build_mine(v) if kind=='mine' else build(kind,v) if group=='caves' else build_special(kind,v)
             (check_mine(a) if kind=='mine' else validate(a,v) if group=='caves' else check_special(a,kind,v))
             a.write(key+'_'+str(v))
-        nb.pool(key,[key+'_0',key+'_1'])
+        options=[key+'_0',key+'_1']
+        if kind=='library':
+            library_mezzanine().write(key+'_mezzanine')
+            options.append(key+'_mezzanine')
+        nb.pool(key,options)
         nb.j('worldgen/structure/'+key+'.json',dict(type='minecraft:jigsaw',
             biomes='#riftbound:has_structure/expansion_dungeons'+('' if group=='caves' else '_'+group),step='underground_structures',
             terrain_adaptation='none',start_pool='riftbound:ancient/'+key,size=0,
