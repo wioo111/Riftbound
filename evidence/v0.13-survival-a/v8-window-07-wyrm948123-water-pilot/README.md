@@ -1,0 +1,2 @@
+# Seed 948123: adult Wyrm independent water-fixture qualification — not scored
+The native clone verified seed 948123 and actual deep_cold_ocean and water at (-2336,42,-416). The live owned adult Wyrm directly caused the native player-death event at 563 game ticks. All dimensions saved and launcher exited 0. The independent pilot is unscored. Only the six preregistered 948123 water keys can be scheduled; the 102-row prefix and fixed decision rules do not change. The 275-second new-start cutoff applies solely to safe supervision.
