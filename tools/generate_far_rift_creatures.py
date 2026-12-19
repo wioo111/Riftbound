@@ -107,6 +107,13 @@ def deer():
     r.box('tail',[-1.5,13,8],[3,3,5],'pale',[25,0,0])
     r.clip('idle',52,{'neck':loop(52,[0,0,0],[3,4,-3]),'left_ear':loop(52,[0,0,0],[0,18,8]),
                       'tail':loop(52,[0,0,0],[0,-17,4],[0,17,-4])})
+    # Lower the antlered head, chew on two differently timed motions, then lift.
+    # The original Rig helper supports finite non-looping layers; runtime abort blends to flee.
+    r.clip('graze',30,{'neck':{0:[0,0,0],8:[40,0,0],12:[46,0,0],22:[41,0,0],30:[0,0,0]},
+                      'head':{0:[0,0,0],8:[-11,0,3],13:[-3,2,3],17:[-12,-3,3],22:[-4,0,-3],30:[0,0,0]},
+                      'left_ear':{0:[0,0,0],8:[0,12,8],15:[0,-4,3],24:[0,8,4],30:[0,0,0]},
+                      'right_ear':{0:[0,0,0],11:[0,-15,-9],21:[0,-5,-4],30:[0,0,0]}},False)
+
     for name,ticks,amp in [('walk',24,23),('flee',12,39)]:
         tracks = {'torso.position':loop(ticks,[0,0,0],[0,.8,0]),
                   'neck':loop(ticks,[1,0,0],[7 if name=='flee' else 3,0,0])}
