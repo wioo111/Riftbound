@@ -16,7 +16,7 @@ public final class AbyssEcology {
     private static final DeferredRegister<EntityType<?>> TYPES =
         DeferredRegister.create(ForgeRegistries.ENTITY_TYPES, Riftbound.ID);
     public static final RegistryObject<EntityType<LanternJelly>> LANTERN_JELLY =
-        TYPES.register("lantern_jelly", () -> EntityType.Builder.of(LanternJelly::new, MobCategory.WATER_AMBIENT)
+        TYPES.register("lantern_jelly", () -> EntityType.Builder.<LanternJelly>of(LanternJelly::new, MobCategory.WATER_AMBIENT)
             .sized(0.82F, 0.91F).clientTrackingRange(6).updateInterval(3).build("riftbound:lantern_jelly"));
 
     private AbyssEcology() {}
