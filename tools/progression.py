@@ -264,7 +264,7 @@ STRINGS = {
     "riftbound.progression.night_iris_upgrade": ("配方书：寻影虹瞳保留夜视；感知需 25 魔力（节流可减免）", "Recipe Book: Seeking Iris keeps night vision; sense costs 25 MP before Efficiency"),
     "item.riftbound.glacier_heart.hint": ("配方书：制作能释放霜风的凛冬裂刃", "Recipe Book: craft a frostwind Rimeblade"),
     "item.riftbound.rift_fin.hint": ("配方书：制作空中推进用的流风鳐翅", "Recipe Book: craft Rift Wings for air dashes"),
-    "item.riftbound.shadow_scale.hint": ("配方书：9 片暗影鳞片可合成 1 颗钻石", "Recipe Book: craft one diamond from nine Shadow Scales"),
+    "item.riftbound.shadow_scale.hint": ("配方书：1 片配铁锭和红石可做机械蠕虫；9 片也可合成 1 颗钻石", "Recipe Book: use one scale with iron and redstone for a Mechanical Worm, or nine scales for one diamond"),
     "item.riftbound.deerclops_eyeball.hint": ("配方书：制作减轻冻伤的眼球伞", "Recipe Book: craft an Eyebrella for frost protection"),
     "item.riftbound.sky_lure.hint": ("主世界黄昏（11000–13999），在 Y≥100 的露天地面使用。", "Use on open Overworld ground at Y 100+ at dusk (11000–13999)."),
     "item.riftbound.suspicious_lens.hint": ("主世界夜间，露天仰望至少 30° 后使用。", "At night in the Overworld, look up at least 30° under open sky."),
