@@ -9,6 +9,7 @@ import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.FluidTags;
+import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.Difficulty;
 import net.minecraft.world.entity.EntityType;
@@ -29,6 +30,8 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.ServerLevelAccessor;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import software.bernie.geckolib.animatable.GeoEntity;
 import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
@@ -41,6 +44,8 @@ import software.bernie.geckolib.util.GeckoLibUtil;
 public final class AbyssStalker extends WaterAnimal implements Enemy, GeoEntity {
     private static final int SWIM = 0, CIRCLE = 1, WARNING = 2, RUSH = 3, RECOVER = 4;
     private static final int WARNING_TICKS = 18, RUSH_TICKS = 10, REST_TICKS = 75;
+    private static final double BOX_EPSILON = 1.0e-7;
+    private static final int MAX_SWEEP_AXIS_CELLS = 4;
     private static final int[] REFUGE_XZ = {-3, 0, 3}, REFUGE_Y = {-1, 0, 5};
     private static final EntityDataAccessor<Integer> PHASE =
         SynchedEntityData.defineId(AbyssStalker.class, EntityDataSerializers.INT);
@@ -107,34 +112,49 @@ public final class AbyssStalker extends WaterAnimal implements Enemy, GeoEntity 
         for (int x : REFUGE_XZ) for (int z : REFUGE_XZ) {
             for (int y : REFUGE_Y) {
                 BlockPos probe = center.offset(x, y, z);
-                if (!wetAt(level, probe) || level.getBlockState(probe).is(net.minecraft.world.level.block.Blocks.BUBBLE_COLUMN))
+                if (!wetAt(level, probe) || level.getBlockState(probe).is(Blocks.BUBBLE_COLUMN))
                     return false;
             }
         }
         return true;
     }
 
+    /** Conservative one-step envelope: covers both endpoints and any diagonal intermediate body position. */
+    private boolean canRushThrough(AABB swept) {
+        int minX = Mth.floor(swept.minX + BOX_EPSILON), maxX = Mth.floor(swept.maxX - BOX_EPSILON);
+        int minY = Mth.floor(swept.minY + BOX_EPSILON), maxY = Mth.floor(swept.maxY - BOX_EPSILON);
+        int minZ = Mth.floor(swept.minZ + BOX_EPSILON), maxZ = Mth.floor(swept.maxZ - BOX_EPSILON);
+        if (minX > maxX || minY > maxY || minZ > maxZ
+                || maxX - minX >= MAX_SWEEP_AXIS_CELLS || maxY - minY >= MAX_SWEEP_AXIS_CELLS
+                || maxZ - minZ >= MAX_SWEEP_AXIS_CELLS) return false;
+        Level level = level();
+        BlockPos.MutableBlockPos cell = new BlockPos.MutableBlockPos();
+        for (int x = minX; x <= maxX; x++) for (int z = minZ; z <= maxZ; z++) {
+            for (int y = minY; y <= maxY; y++) {
+                cell.set(x, y, z);
+                if (!level.hasChunkAt(cell)) return false;
+                var fluid = level.getFluidState(cell);
+                // Like openWater, intentionally reject bubble columns even though their fluid is water.
+                if (!fluid.is(FluidTags.WATER) || level.getBlockState(cell).is(Blocks.BUBBLE_COLUMN)
+                        || y + fluid.getHeight(level, cell) + BOX_EPSILON < Math.min(y + 1.0, swept.maxY)) return false;
+            }
+        }
+        return level.getWorldBorder().isWithinBounds(swept) && level.noCollision(this, swept);
+    }
+
     @Override public void travel(Vec3 input) {
-        if (isEffectiveAi() && isInWater()) {
-            if (entityData.get(PHASE) == RUSH) {
-                var next = getBoundingBox().move(rushVelocity);
-                BlockPos min = BlockPos.containing(next.minX, next.minY, next.minZ);
-                BlockPos max = BlockPos.containing(next.maxX, next.maxY, next.maxZ);
-                if (!wetAt(level(), BlockPos.containing(position().add(rushVelocity))) || !level().hasChunkAt(min)
-                    || !level().hasChunkAt(max)
-                    || !level().hasChunkAt(new BlockPos(min.getX(), min.getY(), max.getZ()))
-                    || !level().hasChunkAt(new BlockPos(max.getX(), max.getY(), min.getZ()))
-                    || !level().getWorldBorder().isWithinBounds(next)
-                    || !level().noCollision(this, next)) {
-                    rushVelocity = Vec3.ZERO;
-                    setDeltaMovement(Vec3.ZERO);
-                    return;
-                }
-                setDeltaMovement(rushVelocity);
-                move(MoverType.SELF, rushVelocity);
-                if (horizontalCollision || verticalCollision) rushVelocity = Vec3.ZERO;
+        if (isEffectiveAi() && entityData.get(PHASE) == RUSH) {
+            if (!isInWater() || !canRushThrough(getBoundingBox().expandTowards(rushVelocity))) {
+                rushVelocity = Vec3.ZERO;
+                setDeltaMovement(Vec3.ZERO);
                 return;
             }
+            setDeltaMovement(rushVelocity);
+            move(MoverType.SELF, rushVelocity);
+            if (horizontalCollision || verticalCollision) rushVelocity = Vec3.ZERO;
+            return;
+        }
+        if (isEffectiveAi() && isInWater()) {
             moveRelative(getSpeed(), input);
             move(MoverType.SELF, getDeltaMovement());
             setDeltaMovement(getDeltaMovement().scale(.86));

@@ -1,5 +1,7 @@
 """Check the Abyss Stalker asset, timing and generated bell entrance exclusion contracts."""
+from itertools import product
 import json
+from math import floor
 import os
 from pathlib import Path
 import re
@@ -21,6 +23,40 @@ PATHS = ("geo/abyss_stalker.geo.json", "animations/abyss_stalker.animation.json"
 
 def read(path):
     return json.loads(path.read_bytes())
+
+
+def check_rush_geometry(code):
+    eps = float(re.search(r"BOX_EPSILON = ([^;]+)", code).group(1))
+    cap = int(re.search(r"MAX_SWEEP_AXIS_CELLS = (\d+)", code).group(1))
+
+    def covered(lo, hi, step, exceptions=None):
+        exceptions = {} if exceptions is None else exceptions
+        lower = [min(p, p + d) for p, d in zip(lo, step)]
+        upper = [max(p, p + d) for p, d in zip(hi, step)]
+        axes = [range(floor(a + eps), floor(b - eps) + 1) for a, b in zip(lower, upper)]
+        if any(not 0 < len(axis) <= cap for axis in axes):
+            return False
+        for x, y, z in product(*axes):
+            fluid = exceptions.get((x, y, z), 1.)
+            if fluid in (None, "bubble", "air") or y + fluid + eps < min(y + 1., upper[1]):
+                return False
+        return True
+
+    lo, hi, step = (14.24, 7., -1.), (15.76, 7.95, .52), (.40, 0., .21)
+    assert covered(lo, hi, step)
+    assert not covered(lo, hi, step, {(16, 7, -1): "air"})  # Final center at x=15.4 remains water.
+    assert not covered(lo, hi, step, {(14, 7, 0): "air"})  # Starting edge of a bell; endpoint is clear.
+    assert not covered(lo, hi, step, {(16, 7, 0): None})  # Neighboring chunk missing.
+    assert not covered(lo, hi, step, {(16, 7, 0): "bubble"})
+    assert not covered(lo, hi, step, {(16, 7, 0): 8/9})  # A source's exposed surface is not full-height.
+    assert covered((.48, 7., .48), (2., 7.95, 2.), (0., 0., 0.), {(2, 7, 1): "air"})
+    assert not covered(lo, hi, (10., 0., 0.))  # Reject out-of-contract envelopes instead of scanning.
+
+    rush_guard = code.split("private boolean canRushThrough", 1)[1].split("@Override public void travel", 1)[0]
+    assert rush_guard.index("!level.hasChunkAt(cell)") < rush_guard.index("level.getFluidState(cell)")
+    for required in ("fluid.getHeight(level, cell)", "Blocks.BUBBLE_COLUMN", "level.noCollision(this, swept)"):
+        assert required in rush_guard
+    assert "canRushThrough(getBoundingBox().expandTowards(rushVelocity))" in code
 
 
 def check():
@@ -48,7 +84,7 @@ def check():
         ticks = int(re.search(rf"{key.upper()}_TICKS = (\d+)", code).group(1))
         assert round(clips[key]["animation_length"] * 20) == ticks
     assert "doHurtTarget(prey);\n                    retreat();" in code
-    assert "level().hasChunkAt(min)" in code and "level().hasChunkAt(max)" in code
+    check_rush_geometry(code)
     assert "prey.isUnderWater(" not in code and "p.isUnderWater()" in code  # single gate
     assert "readyAt = tickCount + REST_TICKS" in code
     assert read(DATA / "forge/biome_modifier/abyss_stalker.json")["spawners"] == {
@@ -74,7 +110,7 @@ def check():
         subprocess.run([sys.executable, str(ROOT / "tools/world/abyss_stalker.py"), "--output", target],
                        check=True, env=dict(os.environ, PYTHONDONTWRITEBYTECODE="1"))
         assert all((ASSETS / rel).read_bytes() == (Path(target) / rel).read_bytes() for rel in PATHS)
-    print(f"PASS abyss_stalker: 9 bones, 7 clips, two timings mapped and {mouths}/48 generated mouth cells excluded statically.")
+    print(f"PASS abyss_stalker: 9 bones, 7 clips, two timings mapped, 8 swept-box cases and {mouths}/48 generated mouth cells excluded statically.")
 
 
 if __name__ == "__main__":
