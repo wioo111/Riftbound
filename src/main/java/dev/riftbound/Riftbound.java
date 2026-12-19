@@ -123,6 +123,7 @@ public final class Riftbound {
         dev.riftbound.moon.MoonContent.register(bus);
         dev.riftbound.world.ancient.AncientWaystationStructure.register(bus);
         dev.riftbound.world.CorruptionSeal.register(bus);
+        dev.riftbound.world.underground.UndergroundEcology.register(bus);
         dev.riftbound.world.abyss.AbyssTrench.register(bus);
         SOUNDS.register(bus);
         TYPES.register(bus);
