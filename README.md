@@ -1,6 +1,6 @@
 # Riftbound 0.13.0 RC1 · 合体版
 
-**[新手教程：安装、十个 Boss、四处探索和全部配方](docs/PLAYER_GUIDE.zh-CN.md)** · [下载唯一 JAR](https://github.com/wioo111/Riftbound/releases/download/v0.13.0-rc.1/riftbound-0.13.0-complete.jar) · [GitHub 预发布](https://github.com/wioo111/Riftbound/releases/tag/v0.13.0-rc.1)
+**[新手教程：安装、十个 Boss、四处探索和全部配方](docs/PLAYER_GUIDE.zh-CN.md)** · [下载唯一 JAR](https://github.com/wioo111/Riftbound/releases/download/v0.13.0-rc.1/riftbound-0.13.0-complete.jar) · [GitHub 预发布](https://github.com/wioo111/Riftbound/releases/tag/v0.13.0-rc.1) · [RC1 实测范围](docs/releases/0.13.0-rc.1-validation.md)
 
 需要 **Minecraft Java 1.20.1、Forge 47.3.0、Java 17**。备份存档，把旧 Riftbound JAR 移出 `mods`，只放一个 `riftbound-0.13.0-complete.jar`，不用解压。合体包已内置 GeckoLib 4.8.6，不用为 Riftbound 另外下载。
 
