@@ -15,6 +15,7 @@ import net.minecraft.world.entity.projectile.ThrowableItemProjectile;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
@@ -81,8 +82,12 @@ public final class MagicBolt extends ThrowableItemProjectile {
             }
         }
         var pos = hit.getLocation();
-        server.sendParticles(star() ? ParticleTypes.END_ROD : ParticleTypes.WITCH, pos.x, pos.y, pos.z,
-            star() ? 22 : 10, .22, .22, .22, .05);
+        if (hit instanceof BlockHitResult blockHit) {
+            SpellPresentation.surfaceContact(server,pos,blockHit.getDirection(),star());
+        } else {
+            server.sendParticles(star() ? ParticleTypes.END_ROD : ParticleTypes.WITCH, pos.x, pos.y, pos.z,
+                star() ? 22 : 10, .22, .22, .22, .05);
+        }
         server.playSound(null, blockPosition(), SoundEvents.AMETHYST_BLOCK_HIT, getSoundSource(), .7f, star() ? 1.55f : .95f);
         discard();
     }

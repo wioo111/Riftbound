@@ -56,8 +56,9 @@ print('original model and texture reproducibility PASS')
 
 # This branch is based on the pre-#55 commit; after integration do not use this
 # equality check without updating the baseline to the accepted #55 merge.
-assert region(original('MagicBolt.java'),'    protected void onHit','    @Override\n    public void addAdditionalSaveData') == region(
-       current('MagicBolt.java'),'    protected void onHit','    @Override\n    public void addAdditionalSaveData')
+assert region(original('MagicBolt.java'),'    protected void onHit','        var pos = hit.getLocation();') == region(
+       current('MagicBolt.java'),'    protected void onHit','        var pos = hit.getLocation();')
+assert 'SpellPresentation.surfaceContact(server,pos,blockHit.getDirection(),star())' in current('MagicBolt.java')
 for filename in ('PlayerProgression.java','ProgressionContent.java'):
     assert current(filename)==original(filename)
 s=current('SpellItem.java')
@@ -65,4 +66,4 @@ assert s.count('PlayerProgression.cast(caster, stack, spell.cost, spell.cooldown
 assert s.count('SpellPresentation.release(')==1
 assert region(s,'    private void launch','        level.addFreshEntity(bolt);') == region(
        original('SpellItem.java'),'    private void launch','        level.addFreshEntity(bolt);')
-print('one cast; existing projectile launch/hit, progression and registrations unchanged PASS')
+print('one cast; existing projectile launch and hit damage, progression and registrations unchanged PASS')

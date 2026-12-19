@@ -2,6 +2,7 @@ package dev.riftbound.progression;
 
 import java.util.Map;
 import java.util.WeakHashMap;
+import net.minecraft.core.Direction;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
@@ -17,6 +18,7 @@ import org.joml.Vector3f;
 final class SpellPresentation {
     private static final DustParticleOptions AMETHYST = new DustParticleOptions(new Vector3f(.65F,.31F,.97F),.69F);
     private static final DustParticleOptions STARLIGHT = new DustParticleOptions(new Vector3f(.48F,.73F,1F),.76F);
+    private static final DustParticleOptions CONTACT_DUST = new DustParticleOptions(new Vector3f(.67F,.65F,.72F),.55F);
     private static final Map<ServerPlayer,Long> FAILURE_CUE = new WeakHashMap<>();
 
     private SpellPresentation() {}
@@ -52,6 +54,16 @@ final class SpellPresentation {
             Vec3 leading=previous.lerp(current,.77);
             bolt.level().addParticle(ParticleTypes.END_ROD,leading.x,leading.y,leading.z,0,0,0);
         }
+    }
+
+    static void surfaceContact(ServerLevel world,Vec3 hit,Direction face,boolean star) {
+        var axis=face.getAxis();
+        Vec3 outward=Vec3.atLowerCornerOf(face.getNormal());
+        // Thin-layer chips sit outside the collision plane; neutral color never means target damage.
+        Vec3 p=hit.add(outward.scale(.07));
+        world.sendParticles(CONTACT_DUST,p.x,p.y,p.z,star?7:5,
+                axis==Direction.Axis.X?.012:.15,axis==Direction.Axis.Y?.012:.15,
+                axis==Direction.Axis.Z?.012:.15,.007);
     }
 
     static void quietEnd(ServerLevel world,Vec3 pos,boolean star) {
