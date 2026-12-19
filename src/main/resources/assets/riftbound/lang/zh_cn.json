@@ -232,5 +232,12 @@
   "entity.riftbound.rift_hound": "裂隙猎犬",
   "entity.riftbound.void_eel": "虚空鳗",
   "entity.riftbound.lost_sentinel": "失落哨兵",
-  "entity.riftbound.court_guard": "王庭守卫"
+  "entity.riftbound.court_guard": "王庭守卫",
+  "riftbound.far_rift.repair": "石环还缺两块哭泣的黑曜石。",
+  "riftbound.far_rift.unavailable": "裂隙现在无法通行。",
+  "riftbound.far_rift.crossing": "裂隙正在确认落脚点。",
+  "riftbound.far_rift.fallback": "原入口不安全，改走主世界出生点。",
+  "riftbound.far_rift.waiting": "两处落脚点均已不安全。暂无法通行，稍后会再检查落脚点。",
+  "riftbound.far_rift.entered": "已到裂隙彼岸。正常返回时，在当前入口处用紫水晶碎片；紧急时可潜行并在彼岸地面使用碎片。",
+  "riftbound.far_rift.returned": "已回到主世界。"
 }

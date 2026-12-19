@@ -1,0 +1,9 @@
+# QA-only combined Far Rift fauna preview (#63 and #68)
+
+Inputs: #74 16dfb2df (all eight creatures and the owner evidence collector); AUX c07911d0 (one reviewed registry hook and eight bilingual labels); accepted W04/#77 source 418263f2 (Far Rift dimension, four biome keys, generator and gated entry with clock correction); deer-only polish 93707df8; butterfly-only polish b0a9185e. This dedicated preview neither combines further W04 changes nor alters another agent's runtime, stage, or release history.
+
+Two polish diffs share only the art generator; ordinary Git combined their different species functions without conflicts. The combined generator outputs independently validated Star Deer and Crystal Butterfly clips while their original asset IDs stay stable. W04 and AUX touch the same two language files, but add disjoint keys; exact original values were kept, then AUX names and W04 portal labels were appended. Common mod source is exactly AUX, with a single RiftLife registration on the mod event bus. No additional AI tuning, natural spawn rules or biome placement change.
+
+QA order is unchanged: first verify Forge 47.3.0 compiles and registers this exact isolated preview, then use one admitted candidate JAR to observe the natural and commanded cohorts separately (tools/fixtures/far_rift_life/README.md). Before trying the ambient endpoints, prove the corresponding creature exists without resorting to a summoned subject for a natural claim. Both independent expected-position/timing diagnostics are retained. No Minecraft runtime is launched or claimed by this preview creation.
+
+Offline checks: use Java 17 for MossGrazeProbe, CrystalPerchProbe and the existing FarRiftLandingClockTest. Regenerate and check all eight creatures, run test_collect_saved_population.py, and optionally repeat the historical native data-only negative control; it has no creature registry and cannot prove a candidate's natural population or ambient action.
