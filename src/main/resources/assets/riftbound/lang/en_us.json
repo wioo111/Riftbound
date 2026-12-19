@@ -228,5 +228,9 @@
   "entity.riftbound.star_deer": "Star Deer",
   "entity.riftbound.crystal_butterfly": "Crystal Butterfly",
   "entity.riftbound.floating_whale": "Floating Whale",
-  "entity.riftbound.rock_shell": "Rock Shell"
+  "entity.riftbound.rock_shell": "Rock Shell",
+  "entity.riftbound.rift_hound": "Rift Hound",
+  "entity.riftbound.void_eel": "Void Eel",
+  "entity.riftbound.lost_sentinel": "Lost Sentinel",
+  "entity.riftbound.court_guard": "Court Guard"
 }

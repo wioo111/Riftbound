@@ -25,3 +25,23 @@ Floating Whale is 2.4 blocks wide, passive and registered separately from any bo
 Rock Shell tucks after the first applied blow from a living attacker. While tucked (up to 35 ticks), subsequent attacker hits are scaled by 0.55; recovery lasts 75 ticks and ordinary environmental damage stays unscaled. Tucking stops ground movement, water cancels the brace, and no regeneration or new flag is stored in saves. Validate first blow versus delayed controlled blows, a fall, a swimming case, and loop animation. The art uses a layered carapace and articulated tuckable legs, beak and tail.
 
 Run the repeatable structural check with PYTHONDONTWRITEBYTECODE=1 python tools/check_far_rift_creatures.py PATH_TO_W04_CHECKOUT. It checks atlas dimensions, nonoverlapping box UVs, glow pixels, parent order, animation channels and end values, and existence of optional W04 biome paths.
+
+| Further language key | zh_cn | en_us |
+|---|---|---|
+| entity.riftbound.rift_hound | 裂隙猎犬 | Rift Hound |
+| entity.riftbound.void_eel | 虚空鳗 | Void Eel |
+
+Rift Hound uses normal melee navigation. A hit dealt by a visible player within ten blocks can alert up to two idle visible hounds within a six-block horizontal / three-block vertical search volume; each gets a five-second alarm cooldown and alerting does not relay. Breaking sight or exceeding thirteen blocks clears the acquired target. Test one isolated hound, three hounds, and three hounds behind a wall. Bounding, head tracking and the bite recovery are separate clips; the bite animation is a reaction to the actual melee result, not an attack telegraph.
+
+Void Eel is an airborne gap ambusher: naturally placed beside a block face or an immediate edge, it acquires visible survival players within 4.5 blocks, draws back for 15 ticks, commits a fixed vector for up to 10 ticks, then returns home. Blocking the strike path or breaking sight cancels it; one attack per lunge then a 70-tick cooldown. The tensed coil/visible jaws distinguish its warn and strike states. Test sidestep, opaque cover, one hit, and no repeat before cooldown. Both use vanilla peaceful removal. No game claims from structural checks.
+
+| Further language key | zh_cn | en_us |
+|---|---|---|
+| entity.riftbound.lost_sentinel | 失落哨兵 | Lost Sentinel |
+| entity.riftbound.court_guard | 王庭守卫 | Court Guard |
+
+Lost Sentinel checks one of four five-block patrol destinations around its saved post every 28 ticks while idle. Only loaded, supported destinations are requested from vanilla navigation, and the sentinel disengages when the target leaves sight or the 14-block patrol radius. Its narrow lens silhouette distinguishes it from the broad hammer guard. Test four reachable patrol stations, one blocked station, a pursued then disengaged player, and save/reload of the post.
+
+Court Guard starts a 22-tick hammer lift within 2.5 blocks. Direction and victim lock at the beginning, so a step behind the guard or behind hard cover avoids the hit. At release, one hit can apply within 2.7 blocks and the locked forward cone, followed by 32 ticks of recovery even when the swing misses. Compare outline while crossing its path, stepping back, blocking with a vanilla shield and ducking behind blocks. Hostile sentinel and guard are removed by vanilla on Peaceful.
+
+The completed branch includes eight scoped creatures. It adds no resources to the item economy; the passive creatures have no new drops and all creatures retain existing vanilla experience behavior. The world/structure half of #63 lives outside this branch. Compile and in-game render/movement/spawn/saves remain separate from the structural test.

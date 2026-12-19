@@ -228,5 +228,9 @@
   "entity.riftbound.star_deer": "星辉鹿",
   "entity.riftbound.crystal_butterfly": "晶翼蝶",
   "entity.riftbound.floating_whale": "浮空鲸",
-  "entity.riftbound.rock_shell": "岩壳兽"
+  "entity.riftbound.rock_shell": "岩壳兽",
+  "entity.riftbound.rift_hound": "裂隙猎犬",
+  "entity.riftbound.void_eel": "虚空鳗",
+  "entity.riftbound.lost_sentinel": "失落哨兵",
+  "entity.riftbound.court_guard": "王庭守卫"
 }
