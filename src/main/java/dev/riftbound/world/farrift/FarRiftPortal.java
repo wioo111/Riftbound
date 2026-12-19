@@ -52,7 +52,8 @@ public final class FarRiftPortal {
         BlockPos pos = event.getPos();
         var state = existing(level, pos);
         if (state == null) return;
-        var travel = state(player);
+        // An ordinary failed use does not even allocate a persisted marker.
+        var travel = player.getPersistentData().getCompound(ROOT).copy();
         if (travel.getBoolean("pending")) {
             acknowledge(event);
             return;
@@ -70,16 +71,30 @@ public final class FarRiftPortal {
                 tell(player, "unavailable");
                 return;
             }
+            if (!preflight(player, travel)) {
+                tell(player, "unavailable");
+                return;
+            }
             // Persist only an actual right-click on a completed ring.
             travel.putLong("gate", pos.asLong());
             travel.putLong("stand", player.blockPosition().asLong());
             travel.putBoolean("pair", true);
             begin(player, travel, dest, ISLAND_CENTER, "enter");
         } else if (level.dimension().equals(DIMENSION) && isRiftGround(state)) {
+            boolean aperture = travel.contains("rift_departure", 4)
+                && BlockPos.of(travel.getLong("rift_departure")).distSqr(pos) <= 16
+                && BlockPos.of(travel.getLong("rift_departure")).distSqr(player.blockPosition()) <= 25;
+            // A normal interaction elsewhere stays vanilla. Crouch-use is the distinct emergency action.
+            if (!aperture && !player.isShiftKeyDown()) return;
             acknowledge(event);
+            if (!preflight(player, travel)) {
+                tell(player, "unavailable");
+                return;
+            }
             ServerLevel dest = level.getServer().overworld();
-            var target = travel.getBoolean("pair") ? BlockPos.of(travel.getLong("gate")) : dest.getSharedSpawnPos();
-            begin(player, travel, dest, target, travel.getBoolean("pair") ? "return" : "spawn");
+            boolean paired = aperture && travel.getBoolean("pair");
+            var target = paired ? BlockPos.of(travel.getLong("gate")) : BlockPos.of(travel.getLong("safe_overworld"));
+            begin(player, travel, dest, target, paired ? "return" : "spawn");
         }
     }
 
@@ -103,6 +118,21 @@ public final class FarRiftPortal {
         p.displayClientMessage(Component.translatable("riftbound.far_rift." + key), true);
     }
 
+    private static boolean preflight(ServerPlayer p, CompoundTag data) {
+        var source = p.serverLevel();
+        var local = p.blockPosition();
+        // Never remove a person from an already unsafe position or without a
+        // verified normal-world escape. Both are read-only and loaded-only.
+        if (!isSafe(source, local)) return false;
+        var overworld = source.getServer().overworld();
+        var emergency = findLanding(overworld, overworld.getSharedSpawnPos(), 10);
+        if (emergency.isEmpty()) return false;
+        data.putLong("source_safe", local.asLong());
+        data.putString("source_dimension", source.dimension().location().toString());
+        data.putLong("safe_overworld", emergency.get().asLong());
+        return true;
+    }
+
     private static void begin(ServerPlayer player, CompoundTag data, ServerLevel dest, BlockPos target, String phase) {
         if (!dest.getWorldBorder().isWithinBounds(target)) {
             tell(player, "unavailable");
@@ -111,14 +141,20 @@ public final class FarRiftPortal {
         // Out of build height; block geometry cannot intersect the envelope.
         // Ordinary player registration drives local chunk loads, never a forced ticket.
         int high = dest.getMaxBuildHeight() + 20;
+        var carrier = player.getPersistentData();
+        var previous = carrier.contains(ROOT, 10) ? carrier.getCompound(ROOT).copy() : null;
         data.putBoolean("pending", true);
         data.putString("phase", phase);
         data.putLong("target", target.asLong());
         data.putInt("wait_ticks", 0);
-        tell(player, "crossing");
-        player.stopRiding();
+        carrier.put(ROOT, data);
         player.teleportTo(dest, target.getX() + .5, high, target.getZ() + .5, player.getYRot(), player.getXRot());
-        if (!player.serverLevel().dimension().equals(dest.dimension())) data.remove("pending");
+        if (!player.serverLevel().dimension().equals(dest.dimension())) {
+            if (previous == null) carrier.remove(ROOT); else carrier.put(ROOT, previous);
+            tell(player, "unavailable");
+            return;
+        }
+        tell(player, "crossing");
         player.setDeltaMovement(Vec3.ZERO);
         player.fallDistance = 0;
     }
@@ -164,6 +200,7 @@ public final class FarRiftPortal {
             var at = landing.get();
             data.remove("pending");
             if (!phase.equals("enter")) data.putBoolean("pair", false);
+            if (phase.equals("enter")) data.putLong("rift_departure", at.asLong());
             p.connection.teleport(at.getX()+.5, at.getY(), at.getZ()+.5, p.getYRot(), p.getXRot());
             p.fallDistance = 0;
             p.getCooldowns().addCooldown(Items.AMETHYST_SHARD, 20);
@@ -171,14 +208,43 @@ public final class FarRiftPortal {
                 14, .33, .48, .33, .07);
             level.playSound(null, at, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, .7f, 1.1f);
             tell(p, phase.equals("enter") ? "entered" : "returned");
-        } else if (age >= LANDING_LIMIT && !phase.equals("spawn")) {
-            var over = level.getServer().overworld();
-            // A failed return never tries to load the broken, saved ring again.
+        } else if (age == LANDING_LIMIT || (age > LANDING_LIMIT && age % 60 == 0)) {
+            recover(p, level, data, age);
+        }
+    }
+
+    private static void recover(ServerPlayer p, ServerLevel current, CompoundTag data, int age) {
+        var server = current.getServer();
+        var overworld = server.overworld();
+        var emergency = BlockPos.of(data.getLong("safe_overworld"));
+        Optional<BlockPos> home = isSafe(overworld, emergency) ? Optional.of(emergency)
+            : findLanding(overworld, overworld.getSharedSpawnPos(), 10);
+        ServerLevel target = overworld;
+        if (home.isEmpty()) {
+            var sourceId = ResourceLocation.tryParse(data.getString("source_dimension"));
+            if (sourceId != null) {
+                var source = server.getLevel(ResourceKey.create(Registries.DIMENSION, sourceId));
+                var before = BlockPos.of(data.getLong("source_safe"));
+                if (source != null && isSafe(source, before)) {
+                    target = source;
+                    home = Optional.of(before);
+                }
+            }
+        }
+        if (home.isEmpty()) {
+            // Concurrent administrative terrain/border changes erased both
+            // previously safe places. Keep a protected holding state; do not
+            // repeatedly cross dimensions or write emergency terrain.
+            if (age % 60 == 0) tell(p, "waiting");
+            return;
+        }
+        BlockPos at = home.get();
+        p.teleportTo(target, at.getX()+.5, at.getY(), at.getZ()+.5, p.getYRot(), p.getXRot());
+        if (p.serverLevel().dimension().equals(target.dimension())) {
+            data.remove("pending");
+            if (target.dimension().equals(Level.OVERWORLD)) data.putBoolean("pair", false);
+            p.fallDistance = 0;
             tell(p, "fallback");
-            begin(p, data, over, over.getSharedSpawnPos(), "spawn");
-        } else if (phase.equals("spawn") && age % 60 == 0) {
-            // Loaded-only retries. Do not place a floor over player builds.
-            tell(p, "waiting");
         }
     }
 
