@@ -21,6 +21,11 @@ import software.bernie.geckolib.util.GeckoLibUtil;
 
 public class RiftRay extends Monster implements GeoEntity, dev.riftbound.Arrival.Summoned {
     private int entrance;
+    @Override public void handleEntityEvent(byte event) {
+        if (event == dev.riftbound.Arrival.FLASH) dev.riftbound.Riftbound.ENTER_RAY.show(this);
+        else super.handleEntityEvent(event);
+    }
+
     @Override public void beginArrival() { entrance=1; }
 
     private static final EntityDataAccessor<String> ACTION=field(EntityDataSerializers.STRING);

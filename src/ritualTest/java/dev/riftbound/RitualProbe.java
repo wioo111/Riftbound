@@ -57,6 +57,39 @@ public final class RitualProbe {
         }
         if(result.consumesAction()!=pass || stack.getCount()!=(pass?1:2)) throw new AssertionError(item);
     }
+    static void responses(ServerLevel w) {
+        var p=new net.minecraftforge.common.util.FakePlayer(w,FakePlayerFactory.getMinecraft(w).getGameProfile());
+        var target=net.minecraft.world.entity.EntityType.ZOMBIE.create(w);
+        p.moveTo(8.5,120,8.5,0,0);
+        target.moveTo(8.5,120,15.5,0,0);
+        for(var response:Arrival.Response.values()) {
+            if(response.matches(p,target)!=(response==Arrival.Response.FACE))
+                throw new AssertionError("Unexpected initial response "+response);
+        }
+        p.setYRot(180);
+        if(!Arrival.Response.AWAY.matches(p,target) || Arrival.Response.FACE.matches(p,target))
+            throw new AssertionError("Turn");
+        p.setYRot(0);
+        BlockPos wall=new BlockPos(8,121,11);
+        w.setBlockAndUpdate(wall,Blocks.STONE.defaultBlockState());
+        if(Arrival.Response.FACE.matches(p,target)) throw new AssertionError("Through wall");
+        w.setBlockAndUpdate(wall,Blocks.AIR.defaultBlockState());
+        p.setXRot(-45);
+        if(!Arrival.Response.UP.matches(p,target)) throw new AssertionError("Pitch");
+        p.setShiftKeyDown(true);
+        if(!Arrival.Response.BRACE.matches(p,target)) throw new AssertionError("Sneak");
+        p.setShiftKeyDown(false);
+        p.setSprinting(true);
+        if(!Arrival.Response.RUN.matches(p,target)) throw new AssertionError("Sprint");
+        var water=p.blockPosition().above();
+        w.setBlockAndUpdate(water,Blocks.WATER.defaultBlockState());
+        p.baseTick();
+        p.baseTick();
+        if(!Arrival.Response.DIVE.matches(p,target)) throw new AssertionError("Dive");
+        w.setBlockAndUpdate(water,Blocks.AIR.defaultBlockState());
+        System.out.println("RESPONSES PASS six initial states, turn, occlusion, pitch, sneak, sprint, dive");
+    }
+
     static void wild(ServerLevel w) {
         var p=FakePlayerFactory.getMinecraft(w);
         p.moveTo(8.5,120,8.5,0,0);
@@ -102,6 +135,7 @@ public final class RitualProbe {
         try {
             var w=server.overworld();
             w.getChunk(0,0);
+            responses(w);
             w.setDayTime(15000);
             w.setBlockAndUpdate(FLOOR,Blocks.STONE.defaultBlockState());
             var rock=FLOOR.east(3);

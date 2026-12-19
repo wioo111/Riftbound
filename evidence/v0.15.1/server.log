@@ -1,0 +1,29 @@
+RESPONSES PASS six initial states, turn, occlusion, pitch, sneak, sprint, dive
+RITUAL frost_sigil expected=false result=FAIL remaining=2
+RITUAL worm_food expected=false result=FAIL remaining=2
+RITUAL mechanical_worm expected=false result=FAIL remaining=2
+RITUAL frost_sigil expected=false result=FAIL remaining=2
+RITUAL frost_sigil expected=true result=CONSUME remaining=1
+RITUAL frost_sigil expected=false result=FAIL remaining=2
+RITUAL worm_food expected=true result=CONSUME remaining=1
+RITUAL worm_food expected=false result=FAIL remaining=2
+RITUAL mechanical_worm expected=false result=FAIL remaining=2
+RITUAL mechanical_worm expected=true result=CONSUME remaining=1
+RITUAL mechanical_worm expected=false result=FAIL remaining=2
+WILD PASS dusk, full moon, growth threshold, doMobSpawning, 3 sites and escape
+RITUAL hostile_flare expected=false result=FAIL remaining=2
+RITUAL hostile_flare expected=true result=CONSUME remaining=1
+RITUAL sky_lure expected=false result=FAIL remaining=2
+RITUAL sky_lure expected=true result=CONSUME remaining=1
+RITUAL suspicious_lens expected=false result=FAIL remaining=2
+RITUAL suspicious_lens expected=true result=CONSUME remaining=1
+RITUAL slime_crown expected=false result=FAIL remaining=2
+RITUAL slime_crown expected=true result=CONSUME remaining=1
+RITUAL bloody_spine expected=false result=FAIL remaining=2
+RITUAL bloody_spine expected=true result=CONSUME remaining=1
+RITUAL abyssal_conch expected=false result=FAIL remaining=2
+RITUAL abyssal_conch expected=true result=CONSUME remaining=1
+RITUAL celestial_sigil expected=false result=FAIL remaining=2
+RITUAL celestial_sigil expected=true result=CONSUME remaining=1
+RITUAL PASS
+BUILD SUCCESSFUL in 40s

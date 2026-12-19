@@ -25,6 +25,11 @@ import java.util.UUID;
 
 public final class CthulhuBrain extends Monster implements GeoEntity, dev.riftbound.Arrival.Summoned {
     private int entrance;
+    @Override public void handleEntityEvent(byte event) {
+        if (event == dev.riftbound.Arrival.FLASH) dev.riftbound.Riftbound.ENTER_BRAIN.show(this);
+        else super.handleEntityEvent(event);
+    }
+
     @Override public void beginArrival() { entrance=1; }
 
     public static final int SHIELDED=0, OPENING=1, EXPOSED=2, WINDUP=3, LUNGE=4, RECOVER=5;

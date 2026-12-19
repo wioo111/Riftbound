@@ -118,4 +118,9 @@ if __name__=='__main__':
                             ('abyssal_conch','深渊海沟的海晶灯','a sea lantern in an Abyss Trench')]:
             text['item.riftbound.'+item+'.attune']=('潜行使用'+zh+' · 开战获得 %1$s %2$s 秒'
                 if lang=='zh_cn' else 'Sneak-use on '+en+' · %1$s for %2$s seconds at battle start')
+        for key,zh,en in [('brace','保持潜行','Hold sneak'), ('up','仰头望天','Look up'),
+                          ('face','直视巨眼','Face the eye'), ('run','保持疾跑','Sprint'),
+                          ('away','背对巨脑','Turn away from the brain'), ('dive','潜入水下','Submerge'),
+                          ('success','共鸣成功','Resonance')]:
+            text['arrival.riftbound.'+key]=(zh+' · %1$s %2$s 秒' if lang=='zh_cn' else en+' · %1$s %2$ss')
         save(file,text)

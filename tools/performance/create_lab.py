@@ -23,7 +23,7 @@ ROUTES=[
 FULL=[0,1,2,3,9,4,5,6,7,8]
 REPEAT=[9,1,7]
 
-def prepare(header,repeat):
+def prepare(header,repeat,effects=False):
     # Start with a world header only. No player data, entities, chunks or datapacks from another world.
     if header.name!='level.dat' or not header.resolve().is_relative_to((ROOT/'.local/ritual-test').resolve()):
         raise ValueError('Expected a dedicated ritual-lab world header')
@@ -55,9 +55,11 @@ def prepare(header,repeat):
         tick.extend([f'execute as @a[tag=!ready{i},scores={{qa=40..}}{prev}] at @s run function qa:stage{i}',
                      f'execute as @a[tag=ready{i},tag=!seen{i}] at @s if entity @e[type=riftbound:{boss},distance=..80] run function qa:seen{i}'])
         seen=[f'tag @s add seen{i}',f'say RITUAL_ENTITY {boss}',
-              'scoreboard players set @s qa '+('-560' if i in REPEAT else '-70')]
-        if i in (2,5):
+              'scoreboard players set @s qa '+(('-55' if effects else '-560') if i in REPEAT else '-70')]
+        if i in (2,5) or effects and i in (0,3,4,6,8,9):
             seen.append(f'tp @s ~ ~ ~ facing entity @e[type=riftbound:{boss},limit=1,sort=nearest] eyes')
+        if effects and i in (0,2,4,5,6,8,9):
+            seen.append(f'tp @s 8.5 ~ 3.5 facing entity @e[type=riftbound:{boss},limit=1,sort=nearest] feet')
         write(f'seen{i}',seen)
         cmds=[f'tag @s add ready{i}','kill @e[type=!minecraft:player]','time set '+('12000' if i==2 else '15000')]
         y=30 if i in (6,7) else 120
@@ -74,12 +76,18 @@ def prepare(header,repeat):
         cmds.extend([end+f'tp @s 8.5 {y} 8.5 {angle}',f'say RITUAL_STAGE {item}'])
         cmds.extend(f'item replace entity @s hotbar.{slot} with riftbound:{item} 2' for slot in range(9))
         write(f'stage{i}',cmds)
+    if effects:
+        tick.extend(['execute as @a[tag=seen6,tag=!ready7,scores={qa=-46}] at @s run tp @s ~ ~ ~ ~180 0',
+                     'execute as @a[tag=seen2,tag=!ready3,scores={qa=-48}] at @s run tp @s ~ ~ ~ ~ -55',
+                     'execute as @a[tag=seen8,scores={qa=-36}] at @s run tp @s ~ ~ ~ ~ -55'])
     write('tick',tick)
     return instance
 
 if __name__=='__main__':
     cli=argparse.ArgumentParser(description=__doc__)
     cli.add_argument('header',type=Path)
-    cli.add_argument('--repeat',action='store_true')
+    mode=cli.add_mutually_exclusive_group()
+    mode.add_argument('--repeat',action='store_true')
+    mode.add_argument('--effects',action='store_true')
     args=cli.parse_args()
-    print(prepare(args.header,args.repeat))
+    print(prepare(args.header,args.repeat,args.effects))

@@ -217,5 +217,12 @@
   "item.riftbound.worm_food.attune": "Sneak-use on crying obsidian in a Corruption Rift · %1$s for %2$s seconds at battle start",
   "item.riftbound.bloody_spine.attune": "Sneak-use on a redstone block in a Crimson Nest · %1$s for %2$s seconds at battle start",
   "item.riftbound.mechanical_worm.attune": "Sneak-use on a redstone lamp in an Ancient Waystation · %1$s for %2$s seconds at battle start",
-  "item.riftbound.abyssal_conch.attune": "Sneak-use on a sea lantern in an Abyss Trench · %1$s for %2$s seconds at battle start"
+  "item.riftbound.abyssal_conch.attune": "Sneak-use on a sea lantern in an Abyss Trench · %1$s for %2$s seconds at battle start",
+  "arrival.riftbound.brace": "Hold sneak · %1$s %2$ss",
+  "arrival.riftbound.up": "Look up · %1$s %2$ss",
+  "arrival.riftbound.face": "Face the eye · %1$s %2$ss",
+  "arrival.riftbound.run": "Sprint · %1$s %2$ss",
+  "arrival.riftbound.away": "Turn away from the brain · %1$s %2$ss",
+  "arrival.riftbound.dive": "Submerge · %1$s %2$ss",
+  "arrival.riftbound.success": "Resonance · %1$s %2$ss"
 }

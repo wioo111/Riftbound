@@ -32,6 +32,11 @@ import software.bernie.geckolib.util.GeckoLibUtil;
 
 public final class KingSlime extends Monster implements GeoEntity, dev.riftbound.Arrival.Summoned {
     private int entrance;
+    @Override public void handleEntityEvent(byte event) {
+        if (event == dev.riftbound.Arrival.FLASH) dev.riftbound.Riftbound.ENTER_SLIME.show(this);
+        else super.handleEntityEvent(event);
+    }
+
     @Override public void beginArrival() { entrance=1; }
 
     private static final EntityDataAccessor<Integer> STATE = SynchedEntityData.defineId(KingSlime.class, EntityDataSerializers.INT);

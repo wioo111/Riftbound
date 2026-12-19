@@ -217,5 +217,12 @@
   "item.riftbound.worm_food.attune": "潜行使用腐化裂谷的哭泣黑曜石 · 开战获得 %1$s %2$s 秒",
   "item.riftbound.bloody_spine.attune": "潜行使用猩红巢域的红石块 · 开战获得 %1$s %2$s 秒",
   "item.riftbound.mechanical_worm.attune": "潜行使用远古驿站的红石灯 · 开战获得 %1$s %2$s 秒",
-  "item.riftbound.abyssal_conch.attune": "潜行使用深渊海沟的海晶灯 · 开战获得 %1$s %2$s 秒"
+  "item.riftbound.abyssal_conch.attune": "潜行使用深渊海沟的海晶灯 · 开战获得 %1$s %2$s 秒",
+  "arrival.riftbound.brace": "保持潜行 · %1$s %2$s 秒",
+  "arrival.riftbound.up": "仰头望天 · %1$s %2$s 秒",
+  "arrival.riftbound.face": "直视巨眼 · %1$s %2$s 秒",
+  "arrival.riftbound.run": "保持疾跑 · %1$s %2$s 秒",
+  "arrival.riftbound.away": "背对巨脑 · %1$s %2$s 秒",
+  "arrival.riftbound.dive": "潜入水下 · %1$s %2$s 秒",
+  "arrival.riftbound.success": "共鸣成功 · %1$s %2$s 秒"
 }
