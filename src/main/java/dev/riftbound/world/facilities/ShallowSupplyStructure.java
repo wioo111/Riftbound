@@ -25,7 +25,7 @@ import net.minecraftforge.registries.RegistryObject;
 /** A shallow safety utility, separate from the deep trench and palace treasure routes. */
 public final class ShallowSupplyStructure extends Structure {
     private static final Codec<ShallowSupplyStructure> CODEC=RecordCodecBuilder.create(i->i.group(
-        settingsCodec(i),StructureTemplatePool.CODEC.fieldOf("start_pool").forGetter(s->s.startPool)
+        settingsCodec(i),StructureTemplatePool.CODEC.fieldOf("start_pool").forGetter(s->s.pool)
     ).apply(i,ShallowSupplyStructure::new));
     private static final DeferredRegister<StructureType<?>> TYPES=DeferredRegister.create(Registries.STRUCTURE_TYPE,"riftbound");
     private static final RegistryObject<StructureType<ShallowSupplyStructure>> TYPE=
