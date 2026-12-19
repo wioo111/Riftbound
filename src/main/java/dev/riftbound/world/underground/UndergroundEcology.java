@@ -26,6 +26,10 @@ public final class UndergroundEcology {
         "blood_sac_crawler", () -> EntityType.Builder.<BloodSacCrawler>of(BloodSacCrawler::new, MobCategory.MONSTER)
             .sized(.84f, .53f).clientTrackingRange(6).updateInterval(2).build(Riftbound.ID + ":blood_sac_crawler"));
 
+    public static final RegistryObject<EntityType<CrimsonHunter>> CRIMSON_HUNTER = ENTITIES.register(
+        "crimson_hunter", () -> EntityType.Builder.<CrimsonHunter>of(CrimsonHunter::new, MobCategory.MONSTER)
+            .sized(.90f, .91f).clientTrackingRange(6).updateInterval(2).build(Riftbound.ID + ":crimson_hunter"));
+
     private UndergroundEcology() {}
 
     public static void register(IEventBus bus) {
@@ -38,6 +42,7 @@ public final class UndergroundEcology {
         event.put(CRAG_BURROWER.get(), CragBurrower.attributes().build());
         event.put(CORROSION_WING.get(), CorrosionWing.attributes().build());
         event.put(BLOOD_SAC_CRAWLER.get(), BloodSacCrawler.attributes().build());
+        event.put(CRIMSON_HUNTER.get(), CrimsonHunter.attributes().build());
     }
 
     private static void placements(SpawnPlacementRegisterEvent event) {
@@ -47,5 +52,7 @@ public final class UndergroundEcology {
             Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, CorrosionWing::canSpawn, SpawnPlacementRegisterEvent.Operation.REPLACE);
         event.register(BLOOD_SAC_CRAWLER.get(), SpawnPlacements.Type.ON_GROUND,
             Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, BloodSacCrawler::canSpawn, SpawnPlacementRegisterEvent.Operation.REPLACE);
+        event.register(CRIMSON_HUNTER.get(), SpawnPlacements.Type.ON_GROUND,
+            Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, CrimsonHunter::canSpawn, SpawnPlacementRegisterEvent.Operation.REPLACE);
     }
 }
