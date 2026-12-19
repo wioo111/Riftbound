@@ -113,9 +113,9 @@ public final class Riftbound {
     public static final RegistryObject<Item> UMBRELLA=ITEMS.register("eyebrella",DeerEncounter.Eyebrella::new);
 
     public Riftbound() {
-        dev.riftbound.matriarch.MatriarchContent.register(bus);
         GeckoLib.initialize();
         var bus = FMLJavaModLoadingContext.get().getModEventBus();
+        dev.riftbound.matriarch.MatriarchContent.register(bus);
         dev.riftbound.progression.ProgressionContent.register(bus);
         dev.riftbound.kingslime.KingSlimeContent.register(bus);
         dev.riftbound.brain.BrainContent.register(bus);
