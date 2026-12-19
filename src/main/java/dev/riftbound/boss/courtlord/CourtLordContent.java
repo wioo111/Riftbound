@@ -11,6 +11,7 @@ import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.Difficulty;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MobCategory;
@@ -25,6 +26,7 @@ import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.EntityAttributeCreationEvent;
+import net.minecraftforge.event.entity.EntityLeaveLevelEvent;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.registries.DeferredRegister;
@@ -51,11 +53,20 @@ public final class CourtLordContent {
         bus.addListener(CourtLordContent::attributes);
         MinecraftForge.EVENT_BUS.addListener(CourtLordContent::offer);
         MinecraftForge.EVENT_BUS.addListener(CourtLordContent::tick);
+        MinecraftForge.EVENT_BUS.addListener(CourtLordContent::leave);
     }
     private static void attributes(EntityAttributeCreationEvent e) { e.put(LORD.get(),CourtLord.attributes().build()); }
     private static boolean inRealm(ServerLevel level) { return REALM.equals(level.dimension().location()); }
     private static void tick(TickEvent.LevelTickEvent e) {
         if(e.phase==TickEvent.Phase.END && e.level instanceof ServerLevel level && inRealm(level)) ENCOUNTER.tick(level);
+    }
+    private static void leave(EntityLeaveLevelEvent e) {
+        if (e.getLevel() instanceof ServerLevel level && inRealm(level) && e.getEntity() instanceof CourtLord lord) {
+            Entity.RemovalReason reason=lord.getRemovalReason();
+            // Unloaded blocks/worlds keep the serialized owner UUID. Only actual removal expires that UUID.
+            if (reason==Entity.RemovalReason.KILLED || reason==Entity.RemovalReason.DISCARDED)
+                ENCOUNTER.finish(level,lord.getUUID());
+        }
     }
     private static void offer(PlayerInteractEvent.RightClickBlock e) {
         if (!(e.getLevel() instanceof ServerLevel level) || !inRealm(level) || !e.getEntity().isShiftKeyDown()

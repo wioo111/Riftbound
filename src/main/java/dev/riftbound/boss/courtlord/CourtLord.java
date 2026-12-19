@@ -32,7 +32,7 @@ import software.bernie.geckolib.core.animation.RawAnimation;
 import software.bernie.geckolib.util.GeckoLibUtil;
 
 public final class CourtLord extends Monster implements GeoEntity {
-    static final double ARENA_HALF=2.30;
+    static final double ARENA_HALF=2.30, LORD_CENTER_HALF=1.75;
     static final int GUARD=0, FEINT=1, THRUST=2, RECOVER=3, SHATTER=4, FINALE=5, WITHDRAW=6;
     static final int GUARD_TICKS=34, FEINT_TICKS=27, THRUST_TICKS=14, RECOVER_TICKS=48, SHATTER_TICKS=34, FINALE_TICKS=59;
     private static final EntityDataAccessor<Integer> PHASE=SynchedEntityData.defineId(CourtLord.class,EntityDataSerializers.INT);
@@ -77,6 +77,9 @@ public final class CourtLord extends Monster implements GeoEntity {
     static boolean inside(double dx,double dz,double dy) {
         return Math.abs(dx)<=ARENA_HALF && Math.abs(dz)<=ARENA_HALF && Math.abs(dy)<=1.5;
     }
+    static boolean bossStepInside(double dx,double dz,double dy) {
+        return Math.abs(dx)<=LORD_CENTER_HALF && Math.abs(dz)<=LORD_CENTER_HALF && Math.abs(dy)<=1.5;
+    }
     static boolean impact(int state,int time) {
         return state==THRUST && time==7 || state==FINALE && (time==19 || time==41);
     }
@@ -92,7 +95,7 @@ public final class CourtLord extends Monster implements GeoEntity {
     }
     private void step(ServerLevel level,Vec3 center,double speed) {
         Vec3 delta=locked.scale(speed), next=position().add(delta), off=next.subtract(center);
-        if(inside(off.x,off.z,off.y) && CourtLordContent.footing(level,next) && RayFlight.clear(this,delta))
+        if(bossStepInside(off.x,off.z,off.y) && CourtLordContent.footing(level,next) && RayFlight.clear(this,delta))
             move(MoverType.SELF,delta);
     }
     @Override protected void customServerAiStep() {
