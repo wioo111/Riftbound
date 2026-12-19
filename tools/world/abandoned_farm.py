@@ -90,7 +90,8 @@ def write(root=ROOT):
         "name":KEY,"fallback":"minecraft:empty","elements":[{"weight":1,"element":{
             "element_type":"minecraft:single_pool_element","location":KEY,"processors":"minecraft:empty","projection":"rigid"}}]})
     out("worldgen/structure_set/abandoned_farm.json",{"structures":[{"structure":KEY,"weight":1}],
-        "placement":{"type":"minecraft:random_spread","salt":116660166,"spacing":26,"separation":12}})
+        "placement":{"type":"minecraft:random_spread","salt":116660166,"spacing":26,"separation":12,
+                     "exclusion_zone":{"other_set":"minecraft:villages","chunk_count":5}}})
     out("tags/worldgen/biome/has_structure/facility/abandoned_farm.json",{"replace":False,
         "values":["minecraft:plains","minecraft:sunflower_plains","minecraft:meadow","minecraft:savanna"]})
     out("loot_tables/chests/facility/abandoned_farm.json",{"type":"minecraft:chest","pools":[

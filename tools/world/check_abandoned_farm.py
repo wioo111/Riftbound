@@ -45,6 +45,15 @@ for entry in ((8,0),(8,18)):
     for x,_,z in (*targets,(12,1,3)):
         assert any(p in seen for p in ((x-1,z),(x+1,z),(x,z-1),(x,z+1)))
     assert (8,18 if entry[1]==0 else 0) in seen
+# The well by itself can wet a corner of the east field, but separate repair
+# actions materially extend both areas using the same vanilla 4-block water rule.
+eligible=[(x,z) for c in (4,12) for x in range(c-2,c+3) for z in range(5,14)
+          if ground((x,1,z)) in {"minecraft:dirt","minecraft:farmland"}]
+def watered(points):
+    return {p for p in eligible if any(max(abs(p[0]-x),abs(p[1]-z))<=4 for x,z in points)}
+before=watered([(12,3)])
+after=watered([(12,3),(4,9),(12,9)])
+assert (len(before),len(after))==(15,84) and before < after
 with TemporaryDirectory() as temp:
     temp=Path(temp)
     write(temp)
@@ -54,6 +63,7 @@ with TemporaryDirectory() as temp:
     configured=json.loads((temp/"worldgen/structure/facility/abandoned_farm.json").read_text())
     sets=json.loads((temp/"worldgen/structure_set/abandoned_farm.json").read_text())
     assert configured["start_pool"]==KEY==sets["structures"][0]["structure"]
+    assert sets["placement"]["exclusion_zone"]=={"other_set":"minecraft:villages","chunk_count":5}
 java=ROOT.parents[2]/"java/dev/riftbound/world/facilities/AbandonedFarmStructure.java"
 src=java.read_text()
 assert "Optional.empty(), 1, start" in src and "pieces.size() != 1" in src
