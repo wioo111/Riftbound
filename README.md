@@ -1,3 +1,5 @@
+> **0.14.0 开发候选**　[十个 Boss 召唤条件、装置搭法与自然遭遇](docs/SUMMONING_0.14.md) 已更新。下方 0.13.0 及更早版本链接和玩法按历史保留。
+
 # Riftbound 0.13.0 RC1 · 合体版
 
 **[新手教程：安装、十个 Boss、四处探索和全部配方](docs/PLAYER_GUIDE.zh-CN.md)** · [下载唯一 JAR](https://github.com/wioo111/Riftbound/releases/download/v0.13.0-rc.1/riftbound-0.13.0-complete.jar) · [GitHub 预发布](https://github.com/wioo111/Riftbound/releases/tag/v0.13.0-rc.1) · [RC1 实测范围](docs/releases/0.13.0-rc.1-validation.md)

@@ -1,3 +1,7 @@
+## 0.14.0 开发候选
+
+[服务端道具检查与单人客户端实机记录](evidence/v0.14.0/README.md) 覆盖十个 Boss 的主动召唤。未将自动操作计为真人通关。
+
 ## 0.6.0 · 追击复测 · 2026-12-18
 
 生产提交 8cf7d1a。交付包 SHA-256 为 `9d8e3498ebb51707ef3119c7e9300a1ca704b8635108b4109f72c2e14b46227d`。Forge 47.3.0、Minecraft 1.20.1、Java 17、GeckoLib 4.8.6。每场均重新复制 0.5.0 测试存档，重载区块后再接战。普通难度，铁甲、铁剑和盾，保留自然回血。自动输入按日志读招，不代表真人胜率。[复现](docs/bosses/deerclops/test_plan.md) · [数据](docs/bosses/deerclops/balance.md)
