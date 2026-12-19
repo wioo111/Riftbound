@@ -113,7 +113,7 @@ def main():
             for b in blocks.values():
                 if "LootTable" in b[2]:all_tables.add(b[2]["LootTable"])
             generated[label]=blocks
-    assert len(generated)==7
+    assert len(generated)==8
     for t in all_tables:
         assert t.startswith("riftbound:chests/ancient/")
         loot=js("loot_tables/"+t.split(":")[1])
@@ -216,7 +216,7 @@ def main():
     supply=js("loot_tables/chests/ancient/rail_repair")
     assert [p["entries"][0]["name"] for p in supply["pools"]]==["minecraft:powered_rail","minecraft:redstone_torch","minecraft:minecart"]
     print("PASS Ancient railway: issued repair parts, two terminal buttons, ordinary rails, two stairs and room, independent sculk/lamp, loading hopper")
-    print(f"PASS Ancient: {count} checked resources, 8 templates including released bytes, both door-free routes, 3 well-terrain cases, finite arrow trap, placement guard.")
+    print(f"PASS Ancient: {count} checked resources, {len(generated)+1} templates including released bytes, both door-free routes, 3 well-terrain cases, finite arrow trap, placement guard.")
     if jar:jar.close()
 
 if __name__=="__main__":

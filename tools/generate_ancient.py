@@ -1,11 +1,14 @@
 """Original vanilla-block waystation, generated deterministically for Java 1.20.1."""
 from pathlib import Path
+import argparse
 from itertools import product
 from collections import OrderedDict
 import gzip
 import io
 import json
 import struct
+
+from ancient_reading_nook import RID as READING_NOOK_ID, WEIGHTS as CITY_WEIGHTS, append_reading_nook
 
 ROOT = Path(__file__).resolve().parents[1] / "src/main/resources/data/riftbound"
 AIR = "air"
@@ -233,7 +236,7 @@ def railway(upper):
     a.sign(21,2,5,["Unloading / 卸货","Return rail","原路可返"],"12")
     return a
 
-def wing(name,role,north):
+def wing(name,role,north,reading_nook=False):
     w=Build((9,7,11))
     w.room((0,0,0),(8,6,10))
     # Single centered accepting socket: aligned up, rotates with the wing.
@@ -281,7 +284,17 @@ def wing(name,role,north):
         w.put(4,1,8,"chiseled_deepslate")
         w.put(4,2,8,"spruce_stairs",{"facing":"south","half":"bottom","shape":"straight","waterlogged":"false"})
         w.chest(2,1,7,"tomb")
+    if reading_nook:
+        if role!="library" or not north: raise ValueError("Reading nook requires the stock northern library connector")
+        append_reading_nook(w,T,I,B,L,C)
     w.write(name)
+
+def city_with_reading_nook():
+    wing(READING_NOOK_ID,"library",True,reading_nook=True)
+    j("worldgen/template_pool/ancient/city.json",
+       {"name":"riftbound:ancient/city","fallback":"minecraft:empty",
+        "elements":[{"weight":w,"element":{"element_type":"minecraft:single_pool_element",
+          "location":"riftbound:ancient/"+name,"processors":"minecraft:empty","projection":"rigid"}} for name,w in CITY_WEIGHTS]})
 
 def pool(name,names):
     j("worldgen/template_pool/ancient/"+name+".json",
@@ -308,7 +321,7 @@ def main():
         wing(n,r,north)
     pool("start",["waystation_railway"])
     pool("works",["rail_station","mechanical_forge","cells"])
-    pool("city",["library","tomb","lower_court"])
+    city_with_reading_nook()
     j("tags/worldgen/biome/has_structure/ancient_waystation.json",{"replace":False,
         "values":["minecraft:windswept_hills","minecraft:windswept_gravelly_hills",
                   "minecraft:meadow","minecraft:grove","minecraft:stony_peaks","minecraft:jagged_peaks"]})
@@ -332,4 +345,10 @@ def main():
         "parent":"minecraft:adventure/root"})
 
 if __name__=="__main__":
-    main()
+    parser=argparse.ArgumentParser()
+    parser.add_argument("--reading-nook-only",action="store_true",
+                        help="Rebuild the optional archive library and city pool only")
+    if parser.parse_args().reading_nook_only:
+        city_with_reading_nook()
+    else:
+        main()
