@@ -53,6 +53,22 @@ for lang,strings in {
         'item.riftbound.mechanical_worm.hint': ('主世界夜间，站在露天且通电的红石灯上使用。', 'Stand on a powered redstone lamp under the open Overworld night sky.'),
         'riftbound.ritual.cold': ('印记毫无反应，去主世界能降雪的寒冷地带。', 'The sigil needs a snowy climate in the Overworld.'),
     }
+    rituals.update({
+        'riftbound.ritual.overworld': ('回到主世界再使用。', 'Return to the Overworld before using this.'),
+        'riftbound.ritual.non_peaceful': ('把难度调为非和平后再试。', 'Switch to a non-Peaceful difficulty and try again.'),
+        'riftbound.ritual.stand': ('先站稳再使用。', 'Stand on solid ground before using this.'),
+        'riftbound.destroyer.wait_night': ('等到晚上再使用。', 'Wait until night before using this.'),
+        'riftbound.destroyer.near': ('先离开附近的毁灭者再召唤。', 'Move away from the nearby Destroyer before summoning another.'),
+        'riftbound.destroyer.open_sky': ('把红石灯放到露天处。', 'Move the redstone lamp under open sky.'),
+        'riftbound.destroyer.stand_lamp': ('站到红石灯上。', 'Stand on a redstone lamp.'),
+        'riftbound.destroyer.power_lamp': ('给脚下的红石灯通电。', 'Power the redstone lamp beneath you.'),
+        'riftbound.destroyer.spawn_space': ('换到远离边界和世界底部的位置再搭灯。', 'Move your lamp away from the world border and bottom.'),
+        'riftbound.destroyer.retry': ('这次没有召出毁灭者，道具还在。可以再试。', 'The Destroyer did not appear. Your item was kept; try again.'),
+        'riftbound.moon.go_end': ('前往末地再使用天界符文。', 'Take the Celestial Sigil to the End.'),
+        'riftbound.moon.non_peaceful': ('把难度调为非和平后再试。', 'Switch to a non-Peaceful difficulty and try again.'),
+        'riftbound.moon.stand_obsidian': ('站稳在祭坛中央的黑曜石上。', 'Stand on the central obsidian block.'),
+        'riftbound.moon.add_purpur': ('在中央黑曜石的同层四边各紧贴一个紫珀块。', 'Place a purpur block against each horizontal side of the central obsidian.'),
+    })
     texts={k: pair[0 if lang=="zh_cn" else 1] for k,pair in rituals.items()}
     texts.update(zip(keys,strings))
     texts.update({k:v[lang=='en_us'] for k,v in {

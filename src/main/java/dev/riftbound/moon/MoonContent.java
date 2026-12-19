@@ -62,14 +62,15 @@ public final class MoonContent {
         @Override public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
             ItemStack stack = player.getItemInHand(hand);
             if (!(level instanceof ServerLevel world)) return InteractionResultHolder.success(stack);
-            if (world.dimension() != Level.END || world.getDifficulty() == Difficulty.PEACEFUL) return fail(player,stack,"end_only");
+            if (world.dimension() != Level.END) return fail(player,stack,"go_end");
+            if (world.getDifficulty() == Difficulty.PEACEFUL) return fail(player,stack,"non_peaceful");
             var altar=player.blockPosition().below();
             if (!player.onGround() || !world.getBlockState(altar).is(Blocks.OBSIDIAN))
-                return fail(player,stack,"sigil_hint");
+                return fail(player,stack,"stand_obsidian");
             for (var side:net.minecraft.core.Direction.Plane.HORIZONTAL) {
                 var arm=altar.relative(side);
-                if (!world.hasChunkAt(arm) || !world.getBlockState(arm).is(Blocks.PURPUR_BLOCK))
-                    return fail(player,stack,"sigil_hint");
+                if (!world.hasChunkAt(arm)) return fail(player,stack,"space");
+                if (!world.getBlockState(arm).is(Blocks.PURPUR_BLOCK)) return fail(player,stack,"add_purpur");
             }
             if (!world.getEntitiesOfClass(MoonLord.class, player.getBoundingBox().inflate(72), Entity::isAlive).isEmpty()) return fail(player,stack,"near");
             MoonLord boss = MOON.get().create(world);
