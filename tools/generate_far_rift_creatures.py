@@ -1,0 +1,159 @@
+"""Editable box-UV geometry, painted pixel atlases and GeckoLib clips for Far Rift."""
+from pathlib import Path
+import json
+from PIL import Image
+from rig import ASSETS, save
+
+PALETTE = dict(hide='324864', pale='809eae', joint='28374d', antler='80dcf4', eye='ffe6a0',
+               chitin='252c53', crystal='7b77c1', blue='527bc0', tip='bdf3ff', vein='667fe9')
+
+
+class Rig:
+    def __init__(self, name, width, height):
+        self.name, self.width, self.height = name, width, height
+        self.bones, self.animations = {}, {}
+        self.texture = Image.new('RGBA', (128, 128))
+        self.glow = Image.new('RGBA', (128, 128))
+        self.x = self.y = self.row = 0
+
+    def bone(self, name, pivot, parent=None):
+        self.bones[name] = dict(name=name, pivot=pivot, cubes=[])
+        if parent:
+            self.bones[name]['parent'] = parent
+
+    def box(self, bone, origin, size, color, rotation=None, pivot=None):
+        w,h,d = size
+        width, height = 2*(w+d), h+d
+        if self.x + width > 128:
+            self.x, self.y, self.row = 0, self.y + self.row + 1, 0
+        assert self.y + height <= 128
+        cube = dict(origin=origin, size=size, uv=[self.x,self.y])
+        if rotation:
+            cube.update(rotation=rotation,pivot=pivot or self.bones[bone]['pivot'])
+        self.bones[bone]['cubes'].append(cube)
+        base = bytes.fromhex(PALETTE[color])
+        for x,y,a,b,lit in [(d,0,w,d,19),(d+w,0,w,d,-15),(0,d,d,h,-12),(d,d,w,h,0),(d+w,d,d,h,-6),(2*d+w,d,w,h,4)]:
+            for j in range(b):
+                for i in range(a):
+                    bias = lit + ((i*13+j*7+i*j*5)%19)-9
+                    border = i in (0,a-1) or j in (0,b-1)
+                    if color in ('antler','crystal','blue','tip','vein'):
+                        bias += 17 if (i+j*2)%5 == 0 else (-11 if border else 0)
+                    if color == 'hide' and (i*7+j*3)%37 == 0:
+                        bias += 43
+                    xy = self.x+x+i,self.y+y+j
+                    px = tuple(max(0,min(255,c+bias)) for c in base)+(255,)
+                    self.texture.putpixel(xy,px)
+                    if color in ('eye','tip') or color in ('vein','antler') and (i+j)%3 == 0:
+                        self.glow.putpixel(xy,px)
+        self.x += width + 1
+        self.row = max(height,self.row)
+
+    def clip(self, name, ticks, tracks):
+        result = {}
+        for key, frames in tracks.items():
+            bone, _, channel = key.partition('.')
+            assert bone in self.bones and max(frames) == ticks and frames[0] == frames[ticks]
+            result.setdefault(bone,{})[channel or 'rotation'] = {str(k/20):v for k,v in frames.items()}
+        self.animations[name] = dict(loop=True, animation_length=ticks/20,bones=result)
+
+    def output(self):
+        save(f'geo/{self.name}.geo.json', {'format_version':'1.12.0','minecraft:geometry':[{
+            'description':{'identifier':f'geometry.{self.name}','texture_width':128,'texture_height':128,
+                           'visible_bounds_width':self.width,'visible_bounds_height':self.height,
+                           'visible_bounds_offset':[0,self.height/3,0]},
+            'bones':list(self.bones.values())}]})
+        save(f'animations/{self.name}.animation.json', {'format_version':'1.8.0','animations':self.animations})
+        assert self.texture.getbbox() and self.glow.getbbox()
+        self.texture.save(ASSETS / f'textures/entity/{self.name}.png')
+        self.glow.save(ASSETS / f'textures/entity/{self.name}_glowmask.png')
+
+
+def loop(ticks, a, b, c=None):
+    if c is None:
+        return {0:a,ticks//2:b,ticks:a}
+    return {0:a,ticks//4:b,ticks//2:a,ticks*3//4:c,ticks:a}
+
+
+def deer():
+    r = Rig('star_deer',2.6,2.6)
+    r.bone('root',[0,0,0])
+    r.bone('torso',[0,12,0],'root')
+    r.box('torso',[-4,10,-8],[8,8,17],'hide')
+    r.box('torso',[-4,10,-7],[8,3,13],'pale')
+    r.bone('neck',[0,15,-6],'torso')
+    r.box('neck',[-2.5,15,-10],[5,8,5],'hide',[-17,0,0])
+    r.bone('head',[0,22,-9],'neck')
+    r.box('head',[-3,21,-13],[6,5,6],'pale')
+    r.box('head',[-2,21,-15],[4,3,3],'joint')
+    for s, label in [(-1,'left'),(1,'right')]:
+        r.box('head',[s*2.5-.5,24,-12],[1,1,1],'eye')
+        r.bone(label+'_ear',[s*2,25,-8],'head')
+        r.box(label+'_ear',[s*2-1,25,-9],[2,4,2],'hide',[0,0,-s*39])
+        r.bone(label+'_antler',[s*2,25,-9],'head')
+        r.box(label+'_antler',[s*2-.5,25,-10],[1,8,2],'antler',[9,0,-s*19])
+        r.box(label+'_antler',[s*3-.5,28,-11],[1,6,1],'antler',[20,0,-s*38],[s*3,28,-10])
+        r.box(label+'_antler',[s*3-.5,30,-9],[1,4,2],'antler',[-29,0,-s*52],[s*3,30,-9])
+        for z,which in [(-5,'front'),(6,'back')]:
+            n = label+'_'+which
+            x = s*2.6
+            r.bone(n,[x,13,z],'torso')
+            r.box(n,[x-1.5,6,z-1.5],[3,8,3],'hide')
+            r.bone(n+'_shin',[x,7,z],n)
+            r.box(n+'_shin',[x-1,1,z-1],[2,7,2],'joint')
+            r.box(n+'_shin',[x-1,0,z-2],[2,2,3],'pale')
+    r.bone('tail',[0,15,8],'torso')
+    r.box('tail',[-1.5,13,8],[3,3,5],'pale',[25,0,0])
+    r.clip('idle',52,{'neck':loop(52,[0,0,0],[3,4,-3]),'left_ear':loop(52,[0,0,0],[0,18,8]),
+                      'tail':loop(52,[0,0,0],[0,-17,4],[0,17,-4])})
+    for name,ticks,amp in [('walk',24,23),('flee',12,39)]:
+        tracks = {'torso.position':loop(ticks,[0,0,0],[0,.8,0]),
+                  'neck':loop(ticks,[1,0,0],[7 if name=='flee' else 3,0,0])}
+        for i,n in enumerate(('left_front','right_front','left_back','right_back')):
+            a = amp if i in (0,3) else -amp
+            tracks[n] = loop(ticks,[0,0,0],[a,0,0],[-a,0,0])
+            tracks[n+'_shin'] = loop(ticks,[0,0,0],[max(3,-a),0,0],[max(3,a),0,0])
+        r.clip(name,ticks,tracks)
+    r.output()
+
+
+def butterfly():
+    r = Rig('crystal_butterfly',2,1.6)
+    r.bone('root',[0,3,0])
+    r.box('root',[-1,2,-3],[2,2,6],'chitin')
+    r.bone('head',[0,3,-3],'root')
+    r.box('head',[-1,2,-5],[2,2,2],'tip')
+    r.bone('abdomen',[0,3,2],'root')
+    r.box('abdomen',[-1,2,2],[2,2,5],'blue')
+    tracks = {'root.position':loop(10,[0,0,0],[0,1,0]), 'abdomen':loop(10,[0,0,0],[9,0,0])}
+    for s,n in [(-1,'left'),(1,'right')]:
+        r.box('head',[s*.7-.35,3,-6],[1,1,2],'vein',[14,0,-s*27],[s*.7,3,-4])
+        r.bone(n,[s,3,0],'root')
+        r.box(n,[min(s,s*8),3,-4],[7,1,6],'crystal',[0,s*20,0])
+        r.box(n,[min(s*4,s*9),3,-1],[5,1,5],'blue',[0,-s*10,0])
+        r.box(n,[min(s*2,s*7),3,2],[5,1,4],'vein',[0,-s*23,0])
+        r.bone(n+'_tip',[s*6,3,-1],n)
+        r.box(n+'_tip',[min(s*6,s*10),3,-4],[4,1,4],'tip',[0,s*22,0])
+        r.box(n+'_tip',[min(s*7,s*10),3,0],[3,1,2],'crystal',[0,-s*18,0])
+        tracks[n] = loop(10,[0,0,s*12],[0,0,s*67],[0,0,-s*49])
+        tracks[n+'_tip'] = loop(10,[0,0,0],[0,0,s*16],[0,0,-s*13])
+    r.clip('fly',10,tracks)
+    r.output()
+
+
+def spawns():
+    dest = ASSETS.parents[1] / 'data/riftbound/forge/biome_modifier'
+    dest.mkdir(parents=True,exist_ok=True)
+    for name, biomes, weight, minimum, maximum in [
+        ('star_deer',['far_rift_starlit_woods','far_rift_sky_isles'],9,1,2),
+        ('crystal_butterfly',['far_rift_starlit_woods','far_rift_shattered_court'],7,1,2),
+    ]:
+        payload = dict(type='forge:add_spawns',biomes=[f'riftbound:{x}' for x in biomes],
+                       spawners=dict(type=f'riftbound:{name}',weight=weight,minCount=minimum,maxCount=maximum))
+        (dest / f'{name}_spawns.json').write_text(json.dumps(payload,indent=2)+'\n')
+
+
+if __name__ == '__main__':
+    deer()
+    butterfly()
+    spawns()

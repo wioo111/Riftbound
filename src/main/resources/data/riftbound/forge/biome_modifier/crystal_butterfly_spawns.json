@@ -1,0 +1,13 @@
+{
+  "type": "forge:add_spawns",
+  "biomes": [
+    "riftbound:far_rift_starlit_woods",
+    "riftbound:far_rift_shattered_court"
+  ],
+  "spawners": {
+    "type": "riftbound:crystal_butterfly",
+    "weight": 7,
+    "minCount": 1,
+    "maxCount": 2
+  }
+}
