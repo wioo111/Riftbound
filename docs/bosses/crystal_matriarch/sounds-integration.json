@@ -1,0 +1,5 @@
+{
+  "matriarch_warning":{"subtitle":"riftbound.matriarch.sound.warning","sounds":["riftbound:matriarch/warning"]},
+  "matriarch_release":{"subtitle":"riftbound.matriarch.sound.release","sounds":["riftbound:matriarch/release"]},
+  "matriarch_shatter":{"subtitle":"riftbound.matriarch.sound.shatter","sounds":["riftbound:matriarch/shatter"]}
+}

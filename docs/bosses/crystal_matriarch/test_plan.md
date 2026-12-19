@@ -1,0 +1,21 @@
+# Test plan: Crystal Matriarch
+
+Run PYTHONDONTWRITEBYTECODE=1 python tools/check_crystal_matriarch.py. This is an offline asset and JVM pure-math check, not Forge compilation or gameplay.
+
+Integration requires dev.riftbound.matriarch.MatriarchContent.register(modEventBus), insertion of sounds-integration.json into the common sound map, and these localized keys:
+
+| Key | zh_cn | en_us |
+|---|---|---|
+| entity.riftbound.crystal_matriarch | 晶簇母体 | Crystal Matriarch |
+| riftbound.matriarch.warning | 晶簇开始共振。退开，给中央留出空间。 | The crystals resonate. Leave room at the center. |
+| riftbound.matriarch.busy | 晶簇暂时没有回应。 | The crystal cluster is quiet for now. |
+| riftbound.matriarch.interrupted | 共振停止了。清出中央空间，再试一次。 | The resonance subsides. Clear room in the center and try again. |
+| riftbound.matriarch.kill | 打碎晶簇母体 | Shatter the Crystal Matriarch |
+| riftbound.matriarch.desc | 在水晶巨窟击败晶簇母体。 | Defeat the Crystal Matriarch in a crystal cavern. |
+| riftbound.matriarch.sound.warning | 晶簇警响 | Crystal warning chimes |
+| riftbound.matriarch.sound.release | 晶光迸发 | Crystalline burst |
+| riftbound.matriarch.sound.shatter | 晶壳破裂 | Crystal shell shatters |
+
+In a clean Forge 47.3.0 server with integrated #61 and registration/sound/text, validate the feature across natural cavern seeds and all four rotations. Right-click a cluster in a normal geode as a negative control. Apply two participants invoking the same slot; count unique active UUIDs. Place a full block in the central arena during the warning: the trial must safely cancel, not consume the shard or change blocks. Validate one attack at a time with input logs and screenshots: no hit during warning, pulse sidestep, no double hit in two zones, 18-tick sweep blocking/side, direct or reflected single hit, new block truncating first or second beam. Try both ground level and a two-level edge. Test phase threshold, save during locked ray then reload and see no stale damage, save when exposed and count remaining ticks, retreat, reload an unloaded fight, Peaceful, player-attributed drop exactly once, non-player death with no special loot, chest inventory unchanged, and resume in a new cave. Run a real survival encounter in iron equipment and log elapsed time, HP loss, equipment, seed, coordinates and candidate SHA. Take multi-angle screenshots in each phase and provide a new/old save proof.
+
+Runtime, display, audio, generation, registry, dedicated server warning/damage timings, and play route remain pending actual QA.
