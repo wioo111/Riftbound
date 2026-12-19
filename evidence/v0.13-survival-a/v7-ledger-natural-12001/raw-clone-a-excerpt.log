@@ -1,0 +1,11 @@
+[16:57:25] [Server thread/INFO] [minecraft/MinecraftServer]: Seed: [12001]
+PROGRESSION_PROBE command=0 execute in minecraft:overworld run execute if entity @e[tag=bench_trial,x=-24,y=104,z=-24,dx=48,dy=47,dz=48]
+PROGRESSION_PROBE froststone_guardian_iron_12001_a1_metrics_start life=0 maxHp=20.0 hp=20.0 manaCrystals=0 mana=20.000 maxMana=20 dimension=ResourceKey[minecraft:dimension / minecraft:overworld] gameTick=905 cooldowns=0 actor=36618c0a ground=true fire=-20 lastAttacker=false effects=0 motion=0.0000,-0.0784,0.0000
+PROGRESSION_PROBE froststone_guardian_iron_12001_a1_metrics_990 life=0 maxHp=20.0 hp=14.78 manaCrystals=0 mana=20.000 maxMana=20 dimension=ResourceKey[minecraft:dimension / minecraft:overworld] gameTick=1016 cooldowns=0 actor=36618c0a ground=false fire=-20 lastAttacker=true effects=0 motion=-0.0194,0.2289,-0.2076
+PROGRESSION_PROBE froststone_guardian_iron_12001_a1_metrics_1126 life=0 maxHp=20.0 hp=10.659998 manaCrystals=0 mana=20.000 maxMana=20 dimension=ResourceKey[minecraft:dimension / minecraft:overworld] gameTick=1153 cooldowns=0 actor=36618c0a ground=true fire=-20 lastAttacker=true effects=0 motion=0.0000,-0.0784,0.0000
+PROGRESSION_PROBE froststone_guardian_iron_12001_a1_metrics_1263 life=0 maxHp=20.0 hp=3.539998 manaCrystals=0 mana=20.000 maxMana=20 dimension=ResourceKey[minecraft:dimension / minecraft:overworld] gameTick=1290 cooldowns=0 actor=36618c0a ground=false fire=-20 lastAttacker=true effects=0 motion=0.0000,-0.2447,0.2822
+[16:58:29] [Server thread/INFO] [minecraft/MinecraftServer]: Dev was slain by Froststone Guardian
+[16:58:29] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Dev was slain by Froststone Guardian
+PROGRESSION_PROBE froststone_guardian_iron_12001_a1_metrics_end life=0 maxHp=20.0 hp=20.0 manaCrystals=0 mana=20.000 maxMana=20 dimension=ResourceKey[minecraft:dimension / minecraft:overworld] gameTick=1447 cooldowns=0 actor=6e525f53 ground=true fire=-20 lastAttacker=false effects=0 motion=0.0000,-0.0784,0.0000
+PROGRESSION_PROBE command=0 execute in minecraft:overworld run execute if entity @e[tag=bench_trial,x=-24,y=104,z=-24,dx=48,dy=47,dz=48]
+[16:58:44] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
