@@ -39,7 +39,7 @@ def check():
         if role == "power":
             assert len(room.entities) == 1
             entity = room.entities[0]
-            assert entity["nbt"] == source.C({"id": source.T("riftbound:copper_sentinel")})
+            assert entity["nbt"] == source.C({"id": source.T("riftbound:copper_sentinel"), "PersistenceRequired": source.B(1)})
             assert entity["pos"] == source.L(6, (1.5, 1.0, 4.5))
             assert all(block(room, (1, y, 4)) == "air" for y in (1, 2))
         else:

@@ -75,7 +75,7 @@ class Build:
     def entity(self, entity_id, position, block_position):
         assert all(0 <= coordinate < cap for coordinate, cap in zip(position, self.size))
         self.entities.append({"pos": L(6, position), "blockPos": L(3, block_position),
-                              "nbt": C({"id": T(entity_id)})})
+                              "nbt": C({"id": T(entity_id), "PersistenceRequired": B(1)})})
     def to_data(self):
         # Match vanilla template placement order: sturdy support before other
         # blocks, then block entities. Connections retain the exact state indices.

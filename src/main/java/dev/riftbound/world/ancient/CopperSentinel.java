@@ -70,12 +70,17 @@ public final class CopperSentinel extends Monster implements GeoEntity {
         entityData.define(POSE, ASLEEP);
     }
 
+    @Override protected boolean shouldDespawnInPeaceful() { return false; }
+
     @Override public void tick() {
         super.tick();
         if (!(level() instanceof ServerLevel world) || !isAlive()) return;
         if (home == null) home = blockPosition();
         if (world.getDifficulty() == Difficulty.PEACEFUL) {
-            discard();
+            if (pose() != ASLEEP) {
+                stopPursuit();
+                changePose(ASLEEP);
+            }
             return;
         }
 
