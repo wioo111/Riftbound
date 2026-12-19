@@ -1,0 +1,2 @@
+# Seed 948123: six certified Destroyer open-fixture cases
+The six independently cloned fixed kits all reached the scripted-strategy time limit, with no certified victory or direct player defeat. The raw native roots stayed bound to their exact fights. The 96 previous official entries remained unchanged; the same benchmark has 102/180 official observations. The independently qualifying pilot is excluded. This shows a limit of this fixed strategy/horizon, not six defeat records, human balance, or lack of reproducible gameplay.
