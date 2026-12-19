@@ -12,6 +12,7 @@ import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.EntityType;
@@ -28,6 +29,8 @@ import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import software.bernie.geckolib.animatable.GeoEntity;
 import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
@@ -70,8 +73,10 @@ public final class CragBurrower extends Monster implements GeoEntity {
             boolean rockFace = false;
             for (Direction facing : Direction.Plane.HORIZONTAL) {
                 BlockPos side = pos.relative(facing);
-                if (level.hasChunk(side.getX() >> 4, side.getZ() >> 4)
-                    && level.getBlockState(side).isFaceSturdy(level, side, facing.getOpposite())) {
+                if (!level.hasChunk(side.getX() >> 4, side.getZ() >> 4)) continue;
+                var sideState = level.getBlockState(side);
+                if ((sideState.is(BlockTags.BASE_STONE_OVERWORLD) || sideState.is(Blocks.BLACKSTONE))
+                    && sideState.isFaceSturdy(level, side, facing.getOpposite())) {
                     rockFace = true;
                     break;
                 }
@@ -98,6 +103,18 @@ public final class CragBurrower extends Monster implements GeoEntity {
         return target instanceof Player player && player.isAlive() && !player.isCreative()
             && !player.isSpectator() && distanceToSqr(player) <= maxSqr
             && Math.abs(getY() - player.getY()) < 1.3 && getSensing().hasLineOfSight(player);
+    }
+
+    private boolean hasDrySupport(ServerLevel world, AABB next) {
+        double x = (next.minX + next.maxX) * .5, z = (next.minZ + next.maxZ) * .5;
+        BlockPos feet = BlockPos.containing(x, next.minY + .02, z);
+        BlockPos floor = BlockPos.containing(x, next.minY - .08, z);
+        if (!world.getFluidState(feet).isEmpty() || !world.getFluidState(floor).isEmpty()) return false;
+        // Probe immediately below the projected center. A block elsewhere in
+        // the column (or a ledge lower than the feet) is not support.
+        AABB underFeet = new AABB(x - .12, next.minY - .08, z - .12,
+                                  x + .12, next.minY - .002, z + .12);
+        return world.getBlockCollisions(this, underFeet).iterator().hasNext();
     }
 
     private final class AmbushGoal extends Goal {
@@ -154,9 +171,8 @@ public final class CragBurrower extends Monster implements GeoEntity {
                 var next = getBoundingBox().move(step);
                 BlockPos min = BlockPos.containing(next.minX, next.minY - .25, next.minZ);
                 BlockPos max = BlockPos.containing(next.maxX, next.maxY, next.maxZ);
-                BlockPos foothold = BlockPos.containing(getX()+step.x, getY() - .25, getZ()+step.z);
                 if (!world.hasChunksAt(min, max) || !world.noCollision(CragBurrower.this, next)
-                    || world.getBlockState(foothold).getCollisionShape(world, foothold).isEmpty()) {
+                    || !hasDrySupport(world, next)) {
                     recover();
                     age = WARNING_TICKS + DASH_TICKS;
                 } else {
