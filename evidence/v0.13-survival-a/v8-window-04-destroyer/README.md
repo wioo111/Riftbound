@@ -1,0 +1,2 @@
+# Seed 12001: certified Destroyer open pool
+Six separate clean-clone official trials on the exact A candidate passed the starting and termination checks. All six reached the fixed scripted-strategy timeout without a proven win or player death. This is an unresolved fight outcome by the limit, not six losses or evidence of human difficulty. A separate qualifying pilot did not enter the official ledger. All prior 48 certified cases stayed unchanged; total 54/180. Root identity, thin native excerpts and source SHA values are retained.
