@@ -1,0 +1,10 @@
+{
+  "type": "forge:add_features",
+  "biomes": [
+    "minecraft:frozen_peaks",
+    "minecraft:snowy_slopes",
+    "minecraft:deep_dark"
+  ],
+  "features": "riftbound:glacier_cave",
+  "step": "underground_decoration"
+}
