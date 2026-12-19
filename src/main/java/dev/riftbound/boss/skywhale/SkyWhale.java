@@ -18,6 +18,7 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.Pose;
 import net.minecraft.world.entity.MoverType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
@@ -209,8 +210,11 @@ public final class SkyWhale extends Monster implements GeoEntity {
     }
 
     @Override public void die(DamageSource source) {
-        if (managed && level() instanceof ServerLevel server) SkyWhaleContent.ENCOUNTER.finish(server,getUUID());
+        boolean alreadyDying = getPose()==Pose.DYING;
         super.die(source);
+        // Forge can cancel the death before vanilla changes pose; do not clear its scheduler slot then.
+        if (!alreadyDying && getPose()==Pose.DYING && managed && level() instanceof ServerLevel server)
+            SkyWhaleContent.ENCOUNTER.finish(server,getUUID());
     }
     private void leave(ServerLevel level) {
         if (managed) SkyWhaleContent.ENCOUNTER.finish(level,getUUID());
