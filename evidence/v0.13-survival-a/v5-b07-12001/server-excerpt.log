@@ -1,0 +1,33 @@
+[16:14:50] [Server thread/INFO] [minecraft/MinecraftServer]: Dev joined the game
+[16:14:52] [Server thread/INFO] [minecraft/MinecraftServer]: Dev was killed
+[16:14:52] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Dev was killed
+[16:15:29] [Server thread/INFO] [minecraft/MinecraftServer]: Dev was killed
+[16:15:29] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Dev was killed
+[16:15:58] [Server thread/INFO] [minecraft/MinecraftServer]: Dev was killed
+[16:15:58] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Dev was killed
+[16:16:24] [Server thread/INFO] [minecraft/MinecraftServer]: Dev was killed
+[16:16:24] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Dev was killed
+[16:16:55] [Server thread/INFO] [minecraft/MinecraftServer]: Dev was killed
+[16:16:55] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Dev was killed
+[16:17:24] [Server thread/INFO] [minecraft/MinecraftServer]: Dev was killed
+[16:17:24] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Dev was killed
+[16:18:19] [Server thread/INFO] [minecraft/MinecraftServer]: Dev was killed
+[16:18:19] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Dev was killed
+[16:19:04] [Server thread/INFO] [minecraft/MinecraftServer]: Dev was slain by Eater Segment
+[16:19:04] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Dev was slain by Eater Segment
+[16:19:07] [Server thread/INFO] [minecraft/MinecraftServer]: Dev was killed
+[16:19:07] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Dev was killed
+[16:20:08] [Server thread/INFO] [minecraft/MinecraftServer]: Dev was killed
+[16:20:08] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Dev was killed
+[16:20:22] [Server thread/INFO] [minecraft/MinecraftServer]: Dev was killed whilst fighting Eater Segment
+[16:20:22] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Dev was killed whilst fighting Eater Segment
+[16:21:24] [Server thread/INFO] [minecraft/MinecraftServer]: Dev was killed whilst fighting Eater Segment
+[16:21:24] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Dev was killed whilst fighting Eater Segment
+[16:22:20] [Server thread/INFO] [minecraft/MinecraftServer]: Dev was killed whilst fighting Eater Segment
+[16:22:20] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Dev was killed whilst fighting Eater Segment
+[16:23:11] [Server thread/INFO] [minecraft/MinecraftServer]: Dev was slain by Eater Segment
+[16:23:11] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Dev was slain by Eater Segment
+[16:23:17] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[16:23:18] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[16:23:18] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[16:23:18] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
