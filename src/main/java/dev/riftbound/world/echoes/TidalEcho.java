@@ -38,6 +38,7 @@ import net.minecraftforge.fml.common.Mod;
 public final class TidalEcho {
     private static final ResourceLocation TRENCH = new ResourceLocation(Riftbound.ID, "abyss_trench");
     private static final String TRENCH_TEMPLATE = "riftbound:abyss/trench", THERMAL_TEMPLATE = "riftbound:abyss/thermal";
+    private static final String TRENCH_LIVING = "riftbound:abyss/trench_living", THERMAL_LIVING = "riftbound:abyss/thermal_living";
     private static final BlockPos TEMPLATE_CORE = new BlockPos(25, 13, 6);
     private static final BlockPos TEMPLATE_GAP = new BlockPos(25, 13, 8);
     private static final BlockPos FRAME_FINGERPRINT = new BlockPos(25, 13, 4);
@@ -138,7 +139,8 @@ public final class TidalEcho {
             var box = piece.getBoundingBox();
             if (!box.isInside(placed) || !placed.equals(LoadedTemplateAnchor.world(piece, TEMPLATE_GAP))) continue;
             String template = LoadedTemplateAnchor.templateId(level, piece);
-            if (!TRENCH_TEMPLATE.equals(template) && !THERMAL_TEMPLATE.equals(template)) continue;
+            if (!TRENCH_TEMPLATE.equals(template) && !THERMAL_TEMPLATE.equals(template)
+                    && !TRENCH_LIVING.equals(template) && !THERMAL_LIVING.equals(template)) continue;
             BlockPos core = LoadedTemplateAnchor.world(piece, TEMPLATE_CORE);
             if (!box.isInside(core)) continue;
             // The pre-conduit 0.12 templates reused these IDs; the native support/frame distinguish them.
