@@ -1,4 +1,8 @@
 {
+  "riftbound.deer.open_sky": "Move under open sky before firing the flare.",
+  "riftbound.deer.cold": "Take the flare to a cold area where snow can fall.",
+  "riftbound.deer.wait_night": "Wait until night before firing the flare.",
+  "riftbound.deer.unavailable": "The Deerclops could not be summoned here right now. Your flare was kept; wait or try another open spot.",
   "riftbound.ritual.wait_for_chunks": "Wait for the area ahead to load, or face a loaded area and try again.",
   "riftbound.moon.altar_unloaded": "Wait for the chunks beside the altar to load before trying again.",
   "riftbound.ritual.overworld": "Return to the Overworld before using this.",

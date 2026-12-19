@@ -1,4 +1,8 @@
 {
+  "riftbound.deer.open_sky": "走到露天处再发射信号弹。",
+  "riftbound.deer.cold": "到寒冷、能下雪的区域再发射信号弹。",
+  "riftbound.deer.wait_night": "等到夜晚再发射信号弹。",
+  "riftbound.deer.unavailable": "暂时无法召唤独眼巨鹿。信号弹还在；等一等，或换一块开阔地再试。",
   "riftbound.ritual.wait_for_chunks": "前方区块尚未加载。等一等，或朝已加载处再试。",
   "riftbound.moon.altar_unloaded": "祭坛旁的区块尚未加载。等区块加载后再试。",
   "riftbound.ritual.overworld": "回到主世界再使用。",

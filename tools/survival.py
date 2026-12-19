@@ -54,6 +54,10 @@ for lang,strings in {
         'riftbound.ritual.cold': ('印记毫无反应，去主世界能降雪的寒冷地带。', 'The sigil needs a snowy climate in the Overworld.'),
     }
     rituals.update({
+        'riftbound.deer.open_sky': ('走到露天处再发射信号弹。', 'Move under open sky before firing the flare.'),
+        'riftbound.deer.cold': ('到寒冷、能下雪的区域再发射信号弹。', 'Take the flare to a cold area where snow can fall.'),
+        'riftbound.deer.wait_night': ('等到夜晚再发射信号弹。', 'Wait until night before firing the flare.'),
+        'riftbound.deer.unavailable': ('暂时无法召唤独眼巨鹿。信号弹还在；等一等，或换一块开阔地再试。', 'The Deerclops could not be summoned here right now. Your flare was kept; wait or try another open spot.'),
         'riftbound.ritual.wait_for_chunks': ('前方区块尚未加载。等一等，或朝已加载处再试。', 'Wait for the area ahead to load, or face a loaded area and try again.'),
         'riftbound.moon.altar_unloaded': ('祭坛旁的区块尚未加载。等区块加载后再试。', 'Wait for the chunks beside the altar to load before trying again.'),
         'riftbound.ritual.overworld': ('回到主世界再使用。', 'Return to the Overworld before using this.'),
