@@ -54,6 +54,8 @@ for lang,strings in {
         'riftbound.ritual.cold': ('印记毫无反应，去主世界能降雪的寒冷地带。', 'The sigil needs a snowy climate in the Overworld.'),
     }
     rituals.update({
+        'riftbound.ritual.wait_for_chunks': ('前方区块尚未加载。等一等，或朝已加载处再试。', 'Wait for the area ahead to load, or face a loaded area and try again.'),
+        'riftbound.moon.altar_unloaded': ('祭坛旁的区块尚未加载。等区块加载后再试。', 'Wait for the chunks beside the altar to load before trying again.'),
         'riftbound.ritual.overworld': ('回到主世界再使用。', 'Return to the Overworld before using this.'),
         'riftbound.ritual.non_peaceful': ('把难度调为非和平后再试。', 'Switch to a non-Peaceful difficulty and try again.'),
         'riftbound.ritual.stand': ('先站稳再使用。', 'Stand on solid ground before using this.'),
