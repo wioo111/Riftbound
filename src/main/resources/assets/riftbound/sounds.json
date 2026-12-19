@@ -82,5 +82,11 @@
     "sounds": [
       "riftbound:arrival_moon"
     ]
+  },
+  "sky_whale.call": {
+    "subtitle": "subtitles.riftbound.sky_whale.call",
+    "sounds": [
+      "riftbound:entity/sky_whale_call"
+    ]
   }
 }
