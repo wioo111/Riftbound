@@ -224,5 +224,14 @@
   "arrival.riftbound.run": "Sprint · %1$s %2$ss",
   "arrival.riftbound.away": "Turn away from the brain · %1$s %2$ss",
   "arrival.riftbound.dive": "Submerge · %1$s %2$ss",
-  "arrival.riftbound.success": "Resonance · %1$s %2$ss"
+  "arrival.riftbound.success": "Resonance · %1$s %2$ss",
+  "entity.riftbound.crystal_matriarch": "Crystal Matriarch",
+  "riftbound.matriarch.warning": "The crystals resonate. Leave room at the center.",
+  "riftbound.matriarch.busy": "The crystal cluster is quiet for now.",
+  "riftbound.matriarch.interrupted": "The resonance subsides. Clear room in the center and try again.",
+  "riftbound.matriarch.kill": "Shatter the Crystal Matriarch",
+  "riftbound.matriarch.desc": "Defeat the Crystal Matriarch in a crystal cavern.",
+  "riftbound.matriarch.sound.warning": "Crystal warning chimes",
+  "riftbound.matriarch.sound.release": "Crystalline burst",
+  "riftbound.matriarch.sound.shatter": "Crystal shell shatters"
 }

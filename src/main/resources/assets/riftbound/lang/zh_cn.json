@@ -224,5 +224,14 @@
   "arrival.riftbound.run": "保持疾跑 · %1$s %2$s 秒",
   "arrival.riftbound.away": "背对巨脑 · %1$s %2$s 秒",
   "arrival.riftbound.dive": "潜入水下 · %1$s %2$s 秒",
-  "arrival.riftbound.success": "共鸣成功 · %1$s %2$s 秒"
+  "arrival.riftbound.success": "共鸣成功 · %1$s %2$s 秒",
+  "entity.riftbound.crystal_matriarch": "晶簇母体",
+  "riftbound.matriarch.warning": "晶簇开始共振。退开，给中央留出空间。",
+  "riftbound.matriarch.busy": "晶簇暂时没有回应。",
+  "riftbound.matriarch.interrupted": "共振停止了。清出中央空间，再试一次。",
+  "riftbound.matriarch.kill": "打碎晶簇母体",
+  "riftbound.matriarch.desc": "在水晶巨窟击败晶簇母体。",
+  "riftbound.matriarch.sound.warning": "晶簇警响",
+  "riftbound.matriarch.sound.release": "晶光迸发",
+  "riftbound.matriarch.sound.shatter": "晶壳破裂"
 }
