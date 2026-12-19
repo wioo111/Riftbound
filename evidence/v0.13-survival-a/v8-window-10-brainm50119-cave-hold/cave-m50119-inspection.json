@@ -1,0 +1,3279 @@
+{
+  "after_failed_brain": {
+    "center": {
+      "31": "minecraft:stone",
+      "32": "minecraft:water[level=8]",
+      "33": "minecraft:water[level=8]",
+      "34": "minecraft:water[level=8]",
+      "35": "minecraft:water[level=8]",
+      "36": "minecraft:water[level=8]",
+      "37": "minecraft:water[level=7]",
+      "38": "minecraft:air",
+      "39": "minecraft:air",
+      "40": "minecraft:air",
+      "41": "minecraft:stone",
+      "42": "minecraft:water[level=8]",
+      "43": "minecraft:water[level=8]",
+      "44": "minecraft:water[level=8]"
+    },
+    "corner_samples": {
+      "48,34,0": "minecraft:stone",
+      "49,34,0": "minecraft:stone",
+      "49,35,0": "minecraft:sand",
+      "49,36,0": "minecraft:water[level=8]",
+      "64,34,-15": "minecraft:stone",
+      "64,35,-15": "minecraft:sand",
+      "64,35,15": "minecraft:air",
+      "79,34,0": "minecraft:stone",
+      "79,35,0": "minecraft:air",
+      "80,34,0": "minecraft:stone"
+    },
+    "interior": {
+      "32": {
+        "closest": [
+          [
+            64,
+            32,
+            0,
+            "minecraft:water[level=8]"
+          ],
+          [
+            63,
+            32,
+            0,
+            "minecraft:water[level=8]"
+          ],
+          [
+            64,
+            32,
+            -1,
+            "minecraft:water[level=8]"
+          ],
+          [
+            64,
+            32,
+            1,
+            "minecraft:water[level=8]"
+          ],
+          [
+            65,
+            32,
+            0,
+            "minecraft:water[level=8]"
+          ],
+          [
+            62,
+            32,
+            0,
+            "minecraft:water[level=8]"
+          ],
+          [
+            63,
+            32,
+            -1,
+            "minecraft:water[level=8]"
+          ],
+          [
+            63,
+            32,
+            1,
+            "minecraft:water[level=8]"
+          ]
+        ],
+        "edge": 65,
+        "source_water": 0,
+        "unknown": 0,
+        "wet": 486
+      },
+      "33": {
+        "closest": [
+          [
+            64,
+            33,
+            0,
+            "minecraft:water[level=8]"
+          ],
+          [
+            63,
+            33,
+            0,
+            "minecraft:water[level=8]"
+          ],
+          [
+            64,
+            33,
+            -1,
+            "minecraft:water[level=8]"
+          ],
+          [
+            64,
+            33,
+            1,
+            "minecraft:water[level=8]"
+          ],
+          [
+            65,
+            33,
+            0,
+            "minecraft:water[level=8]"
+          ],
+          [
+            62,
+            33,
+            0,
+            "minecraft:water[level=8]"
+          ],
+          [
+            63,
+            33,
+            -1,
+            "minecraft:water[level=8]"
+          ],
+          [
+            63,
+            33,
+            1,
+            "minecraft:water[level=8]"
+          ]
+        ],
+        "edge": 47,
+        "source_water": 0,
+        "unknown": 0,
+        "wet": 460
+      },
+      "34": {
+        "closest": [
+          [
+            64,
+            34,
+            0,
+            "minecraft:water[level=8]"
+          ],
+          [
+            63,
+            34,
+            0,
+            "minecraft:water[level=8]"
+          ],
+          [
+            64,
+            34,
+            -1,
+            "minecraft:water[level=8]"
+          ],
+          [
+            64,
+            34,
+            1,
+            "minecraft:water[level=8]"
+          ],
+          [
+            65,
+            34,
+            0,
+            "minecraft:water[level=8]"
+          ],
+          [
+            62,
+            34,
+            0,
+            "minecraft:water[level=8]"
+          ],
+          [
+            63,
+            34,
+            -1,
+            "minecraft:water[level=8]"
+          ],
+          [
+            63,
+            34,
+            1,
+            "minecraft:water[level=8]"
+          ]
+        ],
+        "edge": 45,
+        "source_water": 0,
+        "unknown": 0,
+        "wet": 452
+      },
+      "35": {
+        "closest": [
+          [
+            64,
+            35,
+            0,
+            "minecraft:water[level=8]"
+          ],
+          [
+            63,
+            35,
+            0,
+            "minecraft:water[level=8]"
+          ],
+          [
+            64,
+            35,
+            -1,
+            "minecraft:water[level=8]"
+          ],
+          [
+            64,
+            35,
+            1,
+            "minecraft:water[level=8]"
+          ],
+          [
+            65,
+            35,
+            0,
+            "minecraft:water[level=8]"
+          ],
+          [
+            62,
+            35,
+            0,
+            "minecraft:water[level=8]"
+          ],
+          [
+            63,
+            35,
+            -1,
+            "minecraft:water[level=8]"
+          ],
+          [
+            63,
+            35,
+            1,
+            "minecraft:water[level=8]"
+          ]
+        ],
+        "edge": 45,
+        "source_water": 0,
+        "unknown": 0,
+        "wet": 452
+      },
+      "36": {
+        "closest": [
+          [
+            64,
+            36,
+            0,
+            "minecraft:water[level=8]"
+          ],
+          [
+            63,
+            36,
+            0,
+            "minecraft:water[level=8]"
+          ],
+          [
+            64,
+            36,
+            -1,
+            "minecraft:water[level=1]"
+          ],
+          [
+            64,
+            36,
+            1,
+            "minecraft:water[level=8]"
+          ],
+          [
+            65,
+            36,
+            0,
+            "minecraft:water[level=1]"
+          ],
+          [
+            62,
+            36,
+            0,
+            "minecraft:water[level=8]"
+          ],
+          [
+            63,
+            36,
+            -1,
+            "minecraft:water[level=8]"
+          ],
+          [
+            63,
+            36,
+            1,
+            "minecraft:water[level=8]"
+          ]
+        ],
+        "edge": 27,
+        "source_water": 0,
+        "unknown": 0,
+        "wet": 374
+      },
+      "37": {
+        "closest": [
+          [
+            64,
+            37,
+            0,
+            "minecraft:water[level=7]"
+          ],
+          [
+            63,
+            37,
+            0,
+            "minecraft:water[level=6]"
+          ],
+          [
+            64,
+            37,
+            1,
+            "minecraft:water[level=6]"
+          ],
+          [
+            62,
+            37,
+            0,
+            "minecraft:water[level=5]"
+          ],
+          [
+            63,
+            37,
+            -1,
+            "minecraft:water[level=7]"
+          ],
+          [
+            63,
+            37,
+            1,
+            "minecraft:water[level=5]"
+          ],
+          [
+            64,
+            37,
+            2,
+            "minecraft:water[level=5]"
+          ],
+          [
+            65,
+            37,
+            1,
+            "minecraft:water[level=7]"
+          ]
+        ],
+        "edge": 17,
+        "source_water": 0,
+        "unknown": 0,
+        "wet": 270
+      },
+      "38": {
+        "closest": [
+          [
+            57,
+            38,
+            0,
+            "minecraft:water[level=7]"
+          ],
+          [
+            58,
+            38,
+            1,
+            "minecraft:water[level=7]"
+          ],
+          [
+            59,
+            38,
+            2,
+            "minecraft:water[level=7]"
+          ],
+          [
+            60,
+            38,
+            3,
+            "minecraft:water[level=7]"
+          ],
+          [
+            61,
+            38,
+            4,
+            "minecraft:water[level=7]"
+          ],
+          [
+            62,
+            38,
+            5,
+            "minecraft:water[level=7]"
+          ],
+          [
+            63,
+            38,
+            6,
+            "minecraft:water[level=7]"
+          ],
+          [
+            64,
+            38,
+            7,
+            "minecraft:water[level=7]"
+          ]
+        ],
+        "edge": 17,
+        "source_water": 0,
+        "unknown": 0,
+        "wet": 170
+      },
+      "39": {
+        "closest": [
+          [
+            55,
+            39,
+            5,
+            "minecraft:water[level=7]"
+          ],
+          [
+            56,
+            39,
+            6,
+            "minecraft:water[level=7]"
+          ],
+          [
+            57,
+            39,
+            7,
+            "minecraft:water[level=7]"
+          ],
+          [
+            58,
+            39,
+            8,
+            "minecraft:water[level=7]"
+          ],
+          [
+            59,
+            39,
+            9,
+            "minecraft:water[level=7]"
+          ],
+          [
+            60,
+            39,
+            10,
+            "minecraft:water[level=7]"
+          ],
+          [
+            61,
+            39,
+            11,
+            "minecraft:water[level=7]"
+          ],
+          [
+            62,
+            39,
+            12,
+            "minecraft:water[level=7]"
+          ]
+        ],
+        "edge": 17,
+        "source_water": 0,
+        "unknown": 0,
+        "wet": 91
+      },
+      "40": {
+        "closest": [
+          [
+            52,
+            40,
+            9,
+            "minecraft:water[level=7]"
+          ],
+          [
+            53,
+            40,
+            10,
+            "minecraft:water[level=7]"
+          ],
+          [
+            54,
+            40,
+            11,
+            "minecraft:water[level=7]"
+          ],
+          [
+            55,
+            40,
+            12,
+            "minecraft:water[level=7]"
+          ],
+          [
+            56,
+            40,
+            13,
+            "minecraft:water[level=7]"
+          ],
+          [
+            57,
+            40,
+            14,
+            "minecraft:water[level=7]"
+          ],
+          [
+            50,
+            40,
+            8,
+            "minecraft:water[level=7]"
+          ],
+          [
+            51,
+            40,
+            9,
+            "minecraft:water[level=7]"
+          ]
+        ],
+        "edge": 14,
+        "source_water": 0,
+        "unknown": 0,
+        "wet": 34
+      }
+    },
+    "perimeter": {
+      "32": {
+        "closest": [
+          [
+            64,
+            32,
+            0,
+            "minecraft:water[level=8]"
+          ],
+          [
+            63,
+            32,
+            0,
+            "minecraft:water[level=8]"
+          ],
+          [
+            64,
+            32,
+            -1,
+            "minecraft:water[level=8]"
+          ],
+          [
+            64,
+            32,
+            1,
+            "minecraft:water[level=8]"
+          ],
+          [
+            65,
+            32,
+            0,
+            "minecraft:water[level=8]"
+          ],
+          [
+            62,
+            32,
+            0,
+            "minecraft:water[level=8]"
+          ],
+          [
+            63,
+            32,
+            -1,
+            "minecraft:water[level=8]"
+          ],
+          [
+            63,
+            32,
+            1,
+            "minecraft:water[level=8]"
+          ]
+        ],
+        "edge": 10,
+        "source_water": 10,
+        "unknown": 0,
+        "wet": 496
+      },
+      "33": {
+        "closest": [
+          [
+            64,
+            33,
+            0,
+            "minecraft:water[level=8]"
+          ],
+          [
+            63,
+            33,
+            0,
+            "minecraft:water[level=8]"
+          ],
+          [
+            64,
+            33,
+            -1,
+            "minecraft:water[level=8]"
+          ],
+          [
+            64,
+            33,
+            1,
+            "minecraft:water[level=8]"
+          ],
+          [
+            65,
+            33,
+            0,
+            "minecraft:water[level=8]"
+          ],
+          [
+            62,
+            33,
+            0,
+            "minecraft:water[level=8]"
+          ],
+          [
+            63,
+            33,
+            -1,
+            "minecraft:water[level=8]"
+          ],
+          [
+            63,
+            33,
+            1,
+            "minecraft:water[level=8]"
+          ]
+        ],
+        "edge": 0,
+        "source_water": 0,
+        "unknown": 0,
+        "wet": 460
+      },
+      "34": {
+        "closest": [
+          [
+            64,
+            34,
+            0,
+            "minecraft:water[level=8]"
+          ],
+          [
+            63,
+            34,
+            0,
+            "minecraft:water[level=8]"
+          ],
+          [
+            64,
+            34,
+            -1,
+            "minecraft:water[level=8]"
+          ],
+          [
+            64,
+            34,
+            1,
+            "minecraft:water[level=8]"
+          ],
+          [
+            65,
+            34,
+            0,
+            "minecraft:water[level=8]"
+          ],
+          [
+            62,
+            34,
+            0,
+            "minecraft:water[level=8]"
+          ],
+          [
+            63,
+            34,
+            -1,
+            "minecraft:water[level=8]"
+          ],
+          [
+            63,
+            34,
+            1,
+            "minecraft:water[level=8]"
+          ]
+        ],
+        "edge": 0,
+        "source_water": 0,
+        "unknown": 0,
+        "wet": 452
+      },
+      "35": {
+        "closest": [
+          [
+            64,
+            35,
+            0,
+            "minecraft:water[level=8]"
+          ],
+          [
+            63,
+            35,
+            0,
+            "minecraft:water[level=8]"
+          ],
+          [
+            64,
+            35,
+            -1,
+            "minecraft:water[level=8]"
+          ],
+          [
+            64,
+            35,
+            1,
+            "minecraft:water[level=8]"
+          ],
+          [
+            65,
+            35,
+            0,
+            "minecraft:water[level=8]"
+          ],
+          [
+            62,
+            35,
+            0,
+            "minecraft:water[level=8]"
+          ],
+          [
+            63,
+            35,
+            -1,
+            "minecraft:water[level=8]"
+          ],
+          [
+            63,
+            35,
+            1,
+            "minecraft:water[level=8]"
+          ]
+        ],
+        "edge": 7,
+        "source_water": 7,
+        "unknown": 0,
+        "wet": 495
+      },
+      "36": {
+        "closest": [
+          [
+            64,
+            36,
+            0,
+            "minecraft:water[level=8]"
+          ],
+          [
+            63,
+            36,
+            0,
+            "minecraft:water[level=8]"
+          ],
+          [
+            64,
+            36,
+            -1,
+            "minecraft:water[level=1]"
+          ],
+          [
+            64,
+            36,
+            1,
+            "minecraft:water[level=8]"
+          ],
+          [
+            65,
+            36,
+            0,
+            "minecraft:water[level=1]"
+          ],
+          [
+            62,
+            36,
+            0,
+            "minecraft:water[level=8]"
+          ],
+          [
+            63,
+            36,
+            -1,
+            "minecraft:water[level=8]"
+          ],
+          [
+            63,
+            36,
+            1,
+            "minecraft:water[level=8]"
+          ]
+        ],
+        "edge": 11,
+        "source_water": 11,
+        "unknown": 0,
+        "wet": 432
+      },
+      "37": {
+        "closest": [
+          [
+            64,
+            37,
+            0,
+            "minecraft:water[level=7]"
+          ],
+          [
+            63,
+            37,
+            0,
+            "minecraft:water[level=6]"
+          ],
+          [
+            64,
+            37,
+            1,
+            "minecraft:water[level=6]"
+          ],
+          [
+            62,
+            37,
+            0,
+            "minecraft:water[level=5]"
+          ],
+          [
+            63,
+            37,
+            -1,
+            "minecraft:water[level=7]"
+          ],
+          [
+            63,
+            37,
+            1,
+            "minecraft:water[level=5]"
+          ],
+          [
+            64,
+            37,
+            2,
+            "minecraft:water[level=5]"
+          ],
+          [
+            65,
+            37,
+            1,
+            "minecraft:water[level=7]"
+          ]
+        ],
+        "edge": 25,
+        "source_water": 25,
+        "unknown": 0,
+        "wet": 342
+      },
+      "38": {
+        "closest": [
+          [
+            57,
+            38,
+            0,
+            "minecraft:water[level=7]"
+          ],
+          [
+            58,
+            38,
+            1,
+            "minecraft:water[level=7]"
+          ],
+          [
+            59,
+            38,
+            2,
+            "minecraft:water[level=7]"
+          ],
+          [
+            60,
+            38,
+            3,
+            "minecraft:water[level=7]"
+          ],
+          [
+            61,
+            38,
+            4,
+            "minecraft:water[level=7]"
+          ],
+          [
+            62,
+            38,
+            5,
+            "minecraft:water[level=7]"
+          ],
+          [
+            63,
+            38,
+            6,
+            "minecraft:water[level=7]"
+          ],
+          [
+            64,
+            38,
+            7,
+            "minecraft:water[level=7]"
+          ]
+        ],
+        "edge": 32,
+        "source_water": 32,
+        "unknown": 0,
+        "wet": 249
+      },
+      "39": {
+        "closest": [
+          [
+            55,
+            39,
+            5,
+            "minecraft:water[level=7]"
+          ],
+          [
+            56,
+            39,
+            6,
+            "minecraft:water[level=7]"
+          ],
+          [
+            57,
+            39,
+            7,
+            "minecraft:water[level=7]"
+          ],
+          [
+            58,
+            39,
+            8,
+            "minecraft:water[level=7]"
+          ],
+          [
+            59,
+            39,
+            9,
+            "minecraft:water[level=7]"
+          ],
+          [
+            60,
+            39,
+            10,
+            "minecraft:water[level=7]"
+          ],
+          [
+            61,
+            39,
+            11,
+            "minecraft:water[level=7]"
+          ],
+          [
+            62,
+            39,
+            12,
+            "minecraft:water[level=7]"
+          ]
+        ],
+        "edge": 33,
+        "source_water": 33,
+        "unknown": 0,
+        "wet": 170
+      },
+      "40": {
+        "closest": [
+          [
+            49,
+            40,
+            0,
+            "minecraft:water[level=5]"
+          ],
+          [
+            49,
+            40,
+            -1,
+            "minecraft:water[level=4]"
+          ],
+          [
+            49,
+            40,
+            1,
+            "minecraft:water[level=6]"
+          ],
+          [
+            49,
+            40,
+            -2,
+            "minecraft:water[level=3]"
+          ],
+          [
+            66,
+            40,
+            -15,
+            "minecraft:water[level=1]"
+          ],
+          [
+            49,
+            40,
+            -3,
+            "minecraft:water[level=2]"
+          ],
+          [
+            66,
+            40,
+            -16,
+            "minecraft:water[level=0]"
+          ],
+          [
+            67,
+            40,
+            -15,
+            "minecraft:water[level=1]"
+          ]
+        ],
+        "edge": 31,
+        "source_water": 31,
+        "unknown": 0,
+        "wet": 109
+      }
+    },
+    "saved_region_hashes": {
+      "r.0.-1.mca": "4e4a1d492115ca81c7bf80de76335252812034faf23e401343c7c97cb5c2188b",
+      "r.0.0.mca": "aa939cbc73317e8967ca4aa2d6ad33828ef570e965e77253ea8423f542991476"
+    },
+    "saved_wet_path": [
+      [
+        48,
+        40,
+        -4
+      ],
+      [
+        49,
+        40,
+        -4
+      ],
+      [
+        49,
+        40,
+        -3
+      ],
+      [
+        49,
+        40,
+        -2
+      ],
+      [
+        49,
+        40,
+        -1
+      ],
+      [
+        49,
+        40,
+        0
+      ],
+      [
+        49,
+        39,
+        0
+      ],
+      [
+        49,
+        38,
+        0
+      ],
+      [
+        49,
+        37,
+        0
+      ],
+      [
+        49,
+        36,
+        0
+      ],
+      [
+        50,
+        36,
+        0
+      ],
+      [
+        50,
+        35,
+        0
+      ],
+      [
+        50,
+        34,
+        0
+      ],
+      [
+        50,
+        33,
+        0
+      ],
+      [
+        51,
+        33,
+        0
+      ],
+      [
+        52,
+        33,
+        0
+      ],
+      [
+        53,
+        33,
+        0
+      ],
+      [
+        54,
+        33,
+        0
+      ],
+      [
+        55,
+        33,
+        0
+      ],
+      [
+        56,
+        33,
+        0
+      ],
+      [
+        57,
+        33,
+        0
+      ],
+      [
+        58,
+        33,
+        0
+      ],
+      [
+        59,
+        33,
+        0
+      ],
+      [
+        60,
+        33,
+        0
+      ],
+      [
+        61,
+        33,
+        0
+      ],
+      [
+        62,
+        33,
+        0
+      ],
+      [
+        63,
+        33,
+        0
+      ],
+      [
+        64,
+        33,
+        0
+      ]
+    ]
+  },
+  "independent_geometry_saved": {
+    "center": {
+      "31": "minecraft:stone",
+      "32": "minecraft:water[level=8]",
+      "33": "minecraft:water[level=8]",
+      "34": "minecraft:water[level=8]",
+      "35": "minecraft:water[level=8]",
+      "36": "minecraft:water[level=8]",
+      "37": "minecraft:water[level=8]",
+      "38": "minecraft:water[level=4]",
+      "39": "minecraft:air",
+      "40": "minecraft:air",
+      "41": "minecraft:stone",
+      "42": "minecraft:water[level=8]",
+      "43": "minecraft:water[level=8]",
+      "44": "minecraft:water[level=8]"
+    },
+    "corner_samples": {
+      "48,34,0": "minecraft:stone",
+      "49,34,0": "minecraft:stone",
+      "49,35,0": "minecraft:sand",
+      "49,36,0": "minecraft:water[level=8]",
+      "64,34,-15": "minecraft:stone",
+      "64,35,-15": "minecraft:water[level=8]",
+      "64,35,15": "minecraft:air",
+      "79,34,0": "minecraft:stone",
+      "79,35,0": "minecraft:air",
+      "80,34,0": "minecraft:stone"
+    },
+    "interior": {
+      "32": {
+        "closest": [
+          [
+            64,
+            32,
+            0,
+            "minecraft:water[level=8]"
+          ],
+          [
+            63,
+            32,
+            0,
+            "minecraft:water[level=8]"
+          ],
+          [
+            64,
+            32,
+            -1,
+            "minecraft:water[level=8]"
+          ],
+          [
+            64,
+            32,
+            1,
+            "minecraft:water[level=8]"
+          ],
+          [
+            65,
+            32,
+            0,
+            "minecraft:water[level=8]"
+          ],
+          [
+            62,
+            32,
+            0,
+            "minecraft:water[level=8]"
+          ],
+          [
+            63,
+            32,
+            -1,
+            "minecraft:water[level=8]"
+          ],
+          [
+            63,
+            32,
+            1,
+            "minecraft:water[level=8]"
+          ]
+        ],
+        "edge": 79,
+        "source_water": 0,
+        "unknown": 0,
+        "wet": 533
+      },
+      "33": {
+        "closest": [
+          [
+            64,
+            33,
+            0,
+            "minecraft:water[level=8]"
+          ],
+          [
+            63,
+            33,
+            0,
+            "minecraft:water[level=8]"
+          ],
+          [
+            64,
+            33,
+            -1,
+            "minecraft:water[level=8]"
+          ],
+          [
+            64,
+            33,
+            1,
+            "minecraft:water[level=8]"
+          ],
+          [
+            65,
+            33,
+            0,
+            "minecraft:water[level=8]"
+          ],
+          [
+            62,
+            33,
+            0,
+            "minecraft:water[level=8]"
+          ],
+          [
+            63,
+            33,
+            -1,
+            "minecraft:water[level=8]"
+          ],
+          [
+            63,
+            33,
+            1,
+            "minecraft:water[level=8]"
+          ]
+        ],
+        "edge": 79,
+        "source_water": 0,
+        "unknown": 0,
+        "wet": 767
+      },
+      "34": {
+        "closest": [
+          [
+            64,
+            34,
+            0,
+            "minecraft:water[level=8]"
+          ],
+          [
+            63,
+            34,
+            0,
+            "minecraft:water[level=8]"
+          ],
+          [
+            64,
+            34,
+            -1,
+            "minecraft:water[level=8]"
+          ],
+          [
+            64,
+            34,
+            1,
+            "minecraft:water[level=8]"
+          ],
+          [
+            65,
+            34,
+            0,
+            "minecraft:water[level=8]"
+          ],
+          [
+            62,
+            34,
+            0,
+            "minecraft:water[level=8]"
+          ],
+          [
+            63,
+            34,
+            -1,
+            "minecraft:water[level=8]"
+          ],
+          [
+            63,
+            34,
+            1,
+            "minecraft:water[level=8]"
+          ]
+        ],
+        "edge": 64,
+        "source_water": 0,
+        "unknown": 0,
+        "wet": 721
+      },
+      "35": {
+        "closest": [
+          [
+            64,
+            35,
+            0,
+            "minecraft:water[level=8]"
+          ],
+          [
+            63,
+            35,
+            0,
+            "minecraft:water[level=8]"
+          ],
+          [
+            64,
+            35,
+            -1,
+            "minecraft:water[level=8]"
+          ],
+          [
+            64,
+            35,
+            1,
+            "minecraft:water[level=8]"
+          ],
+          [
+            65,
+            35,
+            0,
+            "minecraft:water[level=8]"
+          ],
+          [
+            62,
+            35,
+            0,
+            "minecraft:water[level=8]"
+          ],
+          [
+            63,
+            35,
+            -1,
+            "minecraft:water[level=8]"
+          ],
+          [
+            63,
+            35,
+            1,
+            "minecraft:water[level=8]"
+          ]
+        ],
+        "edge": 64,
+        "source_water": 0,
+        "unknown": 0,
+        "wet": 721
+      },
+      "36": {
+        "closest": [
+          [
+            64,
+            36,
+            0,
+            "minecraft:water[level=8]"
+          ],
+          [
+            63,
+            36,
+            0,
+            "minecraft:water[level=8]"
+          ],
+          [
+            64,
+            36,
+            -1,
+            "minecraft:water[level=8]"
+          ],
+          [
+            64,
+            36,
+            1,
+            "minecraft:water[level=8]"
+          ],
+          [
+            65,
+            36,
+            0,
+            "minecraft:water[level=8]"
+          ],
+          [
+            62,
+            36,
+            0,
+            "minecraft:water[level=8]"
+          ],
+          [
+            63,
+            36,
+            -1,
+            "minecraft:water[level=8]"
+          ],
+          [
+            63,
+            36,
+            1,
+            "minecraft:water[level=8]"
+          ]
+        ],
+        "edge": 47,
+        "source_water": 0,
+        "unknown": 0,
+        "wet": 704
+      },
+      "37": {
+        "closest": [
+          [
+            64,
+            37,
+            0,
+            "minecraft:water[level=8]"
+          ],
+          [
+            63,
+            37,
+            0,
+            "minecraft:water[level=8]"
+          ],
+          [
+            64,
+            37,
+            -1,
+            "minecraft:water[level=8]"
+          ],
+          [
+            64,
+            37,
+            1,
+            "minecraft:water[level=8]"
+          ],
+          [
+            65,
+            37,
+            0,
+            "minecraft:water[level=8]"
+          ],
+          [
+            62,
+            37,
+            0,
+            "minecraft:water[level=8]"
+          ],
+          [
+            63,
+            37,
+            -1,
+            "minecraft:water[level=8]"
+          ],
+          [
+            63,
+            37,
+            1,
+            "minecraft:water[level=8]"
+          ]
+        ],
+        "edge": 47,
+        "source_water": 0,
+        "unknown": 0,
+        "wet": 697
+      },
+      "38": {
+        "closest": [
+          [
+            64,
+            38,
+            0,
+            "minecraft:water[level=4]"
+          ],
+          [
+            63,
+            38,
+            0,
+            "minecraft:water[level=5]"
+          ],
+          [
+            64,
+            38,
+            -1,
+            "minecraft:water[level=3]"
+          ],
+          [
+            64,
+            38,
+            1,
+            "minecraft:water[level=5]"
+          ],
+          [
+            65,
+            38,
+            0,
+            "minecraft:water[level=3]"
+          ],
+          [
+            62,
+            38,
+            0,
+            "minecraft:water[level=4]"
+          ],
+          [
+            63,
+            38,
+            -1,
+            "minecraft:water[level=4]"
+          ],
+          [
+            63,
+            38,
+            1,
+            "minecraft:water[level=6]"
+          ]
+        ],
+        "edge": 47,
+        "source_water": 0,
+        "unknown": 0,
+        "wet": 611
+      },
+      "39": {
+        "closest": [
+          [
+            64,
+            39,
+            -4,
+            "minecraft:water[level=7]"
+          ],
+          [
+            65,
+            39,
+            -3,
+            "minecraft:water[level=7]"
+          ],
+          [
+            66,
+            39,
+            -2,
+            "minecraft:water[level=7]"
+          ],
+          [
+            64,
+            39,
+            -5,
+            "minecraft:water[level=6]"
+          ],
+          [
+            65,
+            39,
+            -4,
+            "minecraft:water[level=6]"
+          ],
+          [
+            66,
+            39,
+            -3,
+            "minecraft:water[level=6]"
+          ],
+          [
+            67,
+            39,
+            -2,
+            "minecraft:water[level=7]"
+          ],
+          [
+            58,
+            39,
+            0,
+            "minecraft:water[level=7]"
+          ]
+        ],
+        "edge": 47,
+        "source_water": 0,
+        "unknown": 0,
+        "wet": 411
+      },
+      "40": {
+        "closest": [
+          [
+            64,
+            40,
+            -11,
+            "minecraft:water[level=7]"
+          ],
+          [
+            65,
+            40,
+            -10,
+            "minecraft:water[level=7]"
+          ],
+          [
+            66,
+            40,
+            -9,
+            "minecraft:water[level=7]"
+          ],
+          [
+            64,
+            40,
+            -12,
+            "minecraft:water[level=6]"
+          ],
+          [
+            65,
+            40,
+            -11,
+            "minecraft:water[level=6]"
+          ],
+          [
+            66,
+            40,
+            -10,
+            "minecraft:water[level=6]"
+          ],
+          [
+            67,
+            40,
+            -9,
+            "minecraft:water[level=7]"
+          ],
+          [
+            51,
+            40,
+            0,
+            "minecraft:water[level=7]"
+          ]
+        ],
+        "edge": 30,
+        "source_water": 0,
+        "unknown": 0,
+        "wet": 115
+      }
+    },
+    "perimeter": {
+      "32": {
+        "closest": [
+          [
+            64,
+            32,
+            0,
+            "minecraft:water[level=8]"
+          ],
+          [
+            63,
+            32,
+            0,
+            "minecraft:water[level=8]"
+          ],
+          [
+            64,
+            32,
+            -1,
+            "minecraft:water[level=8]"
+          ],
+          [
+            64,
+            32,
+            1,
+            "minecraft:water[level=8]"
+          ],
+          [
+            65,
+            32,
+            0,
+            "minecraft:water[level=8]"
+          ],
+          [
+            62,
+            32,
+            0,
+            "minecraft:water[level=8]"
+          ],
+          [
+            63,
+            32,
+            -1,
+            "minecraft:water[level=8]"
+          ],
+          [
+            63,
+            32,
+            1,
+            "minecraft:water[level=8]"
+          ]
+        ],
+        "edge": 10,
+        "source_water": 10,
+        "unknown": 0,
+        "wet": 543
+      },
+      "33": {
+        "closest": [
+          [
+            64,
+            33,
+            0,
+            "minecraft:water[level=8]"
+          ],
+          [
+            63,
+            33,
+            0,
+            "minecraft:water[level=8]"
+          ],
+          [
+            64,
+            33,
+            -1,
+            "minecraft:water[level=8]"
+          ],
+          [
+            64,
+            33,
+            1,
+            "minecraft:water[level=8]"
+          ],
+          [
+            65,
+            33,
+            0,
+            "minecraft:water[level=8]"
+          ],
+          [
+            62,
+            33,
+            0,
+            "minecraft:water[level=8]"
+          ],
+          [
+            63,
+            33,
+            -1,
+            "minecraft:water[level=8]"
+          ],
+          [
+            63,
+            33,
+            1,
+            "minecraft:water[level=8]"
+          ]
+        ],
+        "edge": 4,
+        "source_water": 0,
+        "unknown": 0,
+        "wet": 771
+      },
+      "34": {
+        "closest": [
+          [
+            64,
+            34,
+            0,
+            "minecraft:water[level=8]"
+          ],
+          [
+            63,
+            34,
+            0,
+            "minecraft:water[level=8]"
+          ],
+          [
+            64,
+            34,
+            -1,
+            "minecraft:water[level=8]"
+          ],
+          [
+            64,
+            34,
+            1,
+            "minecraft:water[level=8]"
+          ],
+          [
+            65,
+            34,
+            0,
+            "minecraft:water[level=8]"
+          ],
+          [
+            62,
+            34,
+            0,
+            "minecraft:water[level=8]"
+          ],
+          [
+            63,
+            34,
+            -1,
+            "minecraft:water[level=8]"
+          ],
+          [
+            63,
+            34,
+            1,
+            "minecraft:water[level=8]"
+          ]
+        ],
+        "edge": 3,
+        "source_water": 0,
+        "unknown": 0,
+        "wet": 724
+      },
+      "35": {
+        "closest": [
+          [
+            64,
+            35,
+            0,
+            "minecraft:water[level=8]"
+          ],
+          [
+            63,
+            35,
+            0,
+            "minecraft:water[level=8]"
+          ],
+          [
+            64,
+            35,
+            -1,
+            "minecraft:water[level=8]"
+          ],
+          [
+            64,
+            35,
+            1,
+            "minecraft:water[level=8]"
+          ],
+          [
+            65,
+            35,
+            0,
+            "minecraft:water[level=8]"
+          ],
+          [
+            62,
+            35,
+            0,
+            "minecraft:water[level=8]"
+          ],
+          [
+            63,
+            35,
+            -1,
+            "minecraft:water[level=8]"
+          ],
+          [
+            63,
+            35,
+            1,
+            "minecraft:water[level=8]"
+          ]
+        ],
+        "edge": 9,
+        "source_water": 7,
+        "unknown": 0,
+        "wet": 781
+      },
+      "36": {
+        "closest": [
+          [
+            64,
+            36,
+            0,
+            "minecraft:water[level=8]"
+          ],
+          [
+            63,
+            36,
+            0,
+            "minecraft:water[level=8]"
+          ],
+          [
+            64,
+            36,
+            -1,
+            "minecraft:water[level=8]"
+          ],
+          [
+            64,
+            36,
+            1,
+            "minecraft:water[level=8]"
+          ],
+          [
+            65,
+            36,
+            0,
+            "minecraft:water[level=8]"
+          ],
+          [
+            62,
+            36,
+            0,
+            "minecraft:water[level=8]"
+          ],
+          [
+            63,
+            36,
+            -1,
+            "minecraft:water[level=8]"
+          ],
+          [
+            63,
+            36,
+            1,
+            "minecraft:water[level=8]"
+          ]
+        ],
+        "edge": 11,
+        "source_water": 11,
+        "unknown": 0,
+        "wet": 778
+      },
+      "37": {
+        "closest": [
+          [
+            64,
+            37,
+            0,
+            "minecraft:water[level=8]"
+          ],
+          [
+            63,
+            37,
+            0,
+            "minecraft:water[level=8]"
+          ],
+          [
+            64,
+            37,
+            -1,
+            "minecraft:water[level=8]"
+          ],
+          [
+            64,
+            37,
+            1,
+            "minecraft:water[level=8]"
+          ],
+          [
+            65,
+            37,
+            0,
+            "minecraft:water[level=8]"
+          ],
+          [
+            62,
+            37,
+            0,
+            "minecraft:water[level=8]"
+          ],
+          [
+            63,
+            37,
+            -1,
+            "minecraft:water[level=8]"
+          ],
+          [
+            63,
+            37,
+            1,
+            "minecraft:water[level=8]"
+          ]
+        ],
+        "edge": 25,
+        "source_water": 25,
+        "unknown": 0,
+        "wet": 785
+      },
+      "38": {
+        "closest": [
+          [
+            64,
+            38,
+            0,
+            "minecraft:water[level=4]"
+          ],
+          [
+            63,
+            38,
+            0,
+            "minecraft:water[level=5]"
+          ],
+          [
+            64,
+            38,
+            -1,
+            "minecraft:water[level=3]"
+          ],
+          [
+            64,
+            38,
+            1,
+            "minecraft:water[level=5]"
+          ],
+          [
+            65,
+            38,
+            0,
+            "minecraft:water[level=3]"
+          ],
+          [
+            62,
+            38,
+            0,
+            "minecraft:water[level=4]"
+          ],
+          [
+            63,
+            38,
+            -1,
+            "minecraft:water[level=4]"
+          ],
+          [
+            63,
+            38,
+            1,
+            "minecraft:water[level=6]"
+          ]
+        ],
+        "edge": 32,
+        "source_water": 32,
+        "unknown": 0,
+        "wet": 706
+      },
+      "39": {
+        "closest": [
+          [
+            64,
+            39,
+            -4,
+            "minecraft:water[level=7]"
+          ],
+          [
+            65,
+            39,
+            -3,
+            "minecraft:water[level=7]"
+          ],
+          [
+            66,
+            39,
+            -2,
+            "minecraft:water[level=7]"
+          ],
+          [
+            64,
+            39,
+            -5,
+            "minecraft:water[level=6]"
+          ],
+          [
+            65,
+            39,
+            -4,
+            "minecraft:water[level=6]"
+          ],
+          [
+            66,
+            39,
+            -3,
+            "minecraft:water[level=6]"
+          ],
+          [
+            67,
+            39,
+            -2,
+            "minecraft:water[level=7]"
+          ],
+          [
+            58,
+            39,
+            0,
+            "minecraft:water[level=7]"
+          ]
+        ],
+        "edge": 33,
+        "source_water": 33,
+        "unknown": 0,
+        "wet": 506
+      },
+      "40": {
+        "closest": [
+          [
+            64,
+            40,
+            -11,
+            "minecraft:water[level=7]"
+          ],
+          [
+            65,
+            40,
+            -10,
+            "minecraft:water[level=7]"
+          ],
+          [
+            66,
+            40,
+            -9,
+            "minecraft:water[level=7]"
+          ],
+          [
+            64,
+            40,
+            -12,
+            "minecraft:water[level=6]"
+          ],
+          [
+            65,
+            40,
+            -11,
+            "minecraft:water[level=6]"
+          ],
+          [
+            66,
+            40,
+            -10,
+            "minecraft:water[level=6]"
+          ],
+          [
+            67,
+            40,
+            -9,
+            "minecraft:water[level=7]"
+          ],
+          [
+            51,
+            40,
+            0,
+            "minecraft:water[level=7]"
+          ]
+        ],
+        "edge": 31,
+        "source_water": 31,
+        "unknown": 0,
+        "wet": 197
+      }
+    },
+    "saved_region_hashes": {
+      "r.0.-1.mca": "7137c10c89fac6a89dd65e63e6023dbe9a4f9f106218f55565d0e47d3fc0a517",
+      "r.0.0.mca": "bceeb199896ead4f5e7d3328fe5bd70358b9fb23e95e13070d90706199b29750"
+    },
+    "saved_wet_path": [
+      [
+        68,
+        35,
+        -16
+      ],
+      [
+        68,
+        35,
+        -15
+      ],
+      [
+        68,
+        35,
+        -14
+      ],
+      [
+        68,
+        35,
+        -13
+      ],
+      [
+        68,
+        35,
+        -12
+      ],
+      [
+        68,
+        35,
+        -11
+      ],
+      [
+        68,
+        35,
+        -10
+      ],
+      [
+        68,
+        35,
+        -9
+      ],
+      [
+        68,
+        35,
+        -8
+      ],
+      [
+        68,
+        35,
+        -7
+      ],
+      [
+        68,
+        35,
+        -6
+      ],
+      [
+        68,
+        35,
+        -5
+      ],
+      [
+        68,
+        35,
+        -4
+      ],
+      [
+        68,
+        35,
+        -3
+      ],
+      [
+        68,
+        35,
+        -2
+      ],
+      [
+        68,
+        35,
+        -1
+      ],
+      [
+        68,
+        35,
+        0
+      ],
+      [
+        68,
+        34,
+        0
+      ],
+      [
+        68,
+        33,
+        0
+      ],
+      [
+        67,
+        33,
+        0
+      ],
+      [
+        66,
+        33,
+        0
+      ],
+      [
+        65,
+        33,
+        0
+      ],
+      [
+        64,
+        33,
+        0
+      ]
+    ]
+  },
+  "native_source": {
+    "center": {
+      "31": "minecraft:andesite",
+      "32": "minecraft:andesite",
+      "33": "minecraft:andesite",
+      "34": "minecraft:andesite",
+      "35": "minecraft:andesite",
+      "36": "minecraft:andesite",
+      "37": "minecraft:stone",
+      "38": "minecraft:stone",
+      "39": "minecraft:stone",
+      "40": "minecraft:stone",
+      "41": "minecraft:stone",
+      "42": "minecraft:stone",
+      "43": "minecraft:andesite",
+      "44": "minecraft:andesite"
+    },
+    "corner_samples": {
+      "48,34,0": "minecraft:stone",
+      "49,34,0": "minecraft:stone",
+      "49,35,0": "minecraft:stone",
+      "49,36,0": "minecraft:stone",
+      "64,34,-15": "minecraft:stone",
+      "64,35,-15": "minecraft:stone",
+      "64,35,15": "minecraft:stone",
+      "79,34,0": "minecraft:stone",
+      "79,35,0": "minecraft:stone",
+      "80,34,0": "minecraft:stone"
+    },
+    "interior": {
+      "32": {
+        "closest": [
+          [
+            54,
+            32,
+            -4,
+            "minecraft:water[level=0]"
+          ],
+          [
+            53,
+            32,
+            -4,
+            "minecraft:water[level=0]"
+          ],
+          [
+            54,
+            32,
+            -5,
+            "minecraft:water[level=0]"
+          ],
+          [
+            52,
+            32,
+            -4,
+            "minecraft:water[level=0]"
+          ],
+          [
+            53,
+            32,
+            -5,
+            "minecraft:water[level=0]"
+          ],
+          [
+            54,
+            32,
+            -6,
+            "minecraft:water[level=0]"
+          ],
+          [
+            51,
+            32,
+            -4,
+            "minecraft:water[level=0]"
+          ],
+          [
+            52,
+            32,
+            -5,
+            "minecraft:water[level=0]"
+          ]
+        ],
+        "edge": 17,
+        "source_water": 62,
+        "unknown": 0,
+        "wet": 62
+      },
+      "33": {
+        "closest": [
+          [
+            55,
+            33,
+            -8,
+            "minecraft:water[level=0]"
+          ],
+          [
+            54,
+            33,
+            -8,
+            "minecraft:water[level=0]"
+          ],
+          [
+            55,
+            33,
+            -9,
+            "minecraft:water[level=0]"
+          ],
+          [
+            56,
+            33,
+            -10,
+            "minecraft:water[level=0]"
+          ],
+          [
+            53,
+            33,
+            -8,
+            "minecraft:water[level=0]"
+          ],
+          [
+            54,
+            33,
+            -9,
+            "minecraft:water[level=0]"
+          ],
+          [
+            55,
+            33,
+            -10,
+            "minecraft:water[level=0]"
+          ],
+          [
+            56,
+            33,
+            -11,
+            "minecraft:water[level=0]"
+          ]
+        ],
+        "edge": 0,
+        "source_water": 19,
+        "unknown": 0,
+        "wet": 19
+      },
+      "34": {
+        "closest": [],
+        "edge": 0,
+        "source_water": 0,
+        "unknown": 0,
+        "wet": 0
+      },
+      "35": {
+        "closest": [
+          [
+            73,
+            35,
+            -14,
+            "minecraft:water[level=0]"
+          ]
+        ],
+        "edge": 1,
+        "source_water": 1,
+        "unknown": 0,
+        "wet": 1
+      },
+      "36": {
+        "closest": [
+          [
+            70,
+            36,
+            -14,
+            "minecraft:water[level=0]"
+          ],
+          [
+            71,
+            36,
+            -14,
+            "minecraft:water[level=0]"
+          ],
+          [
+            72,
+            36,
+            -14,
+            "minecraft:water[level=0]"
+          ],
+          [
+            73,
+            36,
+            -14,
+            "minecraft:water[level=0]"
+          ],
+          [
+            74,
+            36,
+            -14,
+            "minecraft:water[level=0]"
+          ],
+          [
+            75,
+            36,
+            -14,
+            "minecraft:water[level=0]"
+          ],
+          [
+            50,
+            36,
+            13,
+            "minecraft:water[level=0]"
+          ],
+          [
+            50,
+            36,
+            14,
+            "minecraft:water[level=0]"
+          ]
+        ],
+        "edge": 8,
+        "source_water": 8,
+        "unknown": 0,
+        "wet": 8
+      },
+      "37": {
+        "closest": [
+          [
+            69,
+            37,
+            -14,
+            "minecraft:water[level=0]"
+          ],
+          [
+            70,
+            37,
+            -14,
+            "minecraft:water[level=0]"
+          ],
+          [
+            71,
+            37,
+            -14,
+            "minecraft:water[level=0]"
+          ],
+          [
+            50,
+            37,
+            -8,
+            "minecraft:water[level=0]"
+          ],
+          [
+            72,
+            37,
+            -14,
+            "minecraft:water[level=0]"
+          ],
+          [
+            50,
+            37,
+            -9,
+            "minecraft:water[level=0]"
+          ],
+          [
+            73,
+            37,
+            -14,
+            "minecraft:water[level=0]"
+          ],
+          [
+            50,
+            37,
+            -10,
+            "minecraft:water[level=0]"
+          ]
+        ],
+        "edge": 16,
+        "source_water": 16,
+        "unknown": 0,
+        "wet": 16
+      },
+      "38": {
+        "closest": [
+          [
+            69,
+            38,
+            -14,
+            "minecraft:water[level=0]"
+          ],
+          [
+            50,
+            38,
+            -6,
+            "minecraft:water[level=0]"
+          ],
+          [
+            70,
+            38,
+            -14,
+            "minecraft:water[level=0]"
+          ],
+          [
+            50,
+            38,
+            -7,
+            "minecraft:water[level=0]"
+          ],
+          [
+            51,
+            38,
+            -8,
+            "minecraft:water[level=0]"
+          ],
+          [
+            71,
+            38,
+            -14,
+            "minecraft:water[level=0]"
+          ],
+          [
+            50,
+            38,
+            -8,
+            "minecraft:water[level=0]"
+          ],
+          [
+            51,
+            38,
+            -9,
+            "minecraft:water[level=0]"
+          ]
+        ],
+        "edge": 18,
+        "source_water": 21,
+        "unknown": 0,
+        "wet": 21
+      },
+      "39": {
+        "closest": [
+          [
+            68,
+            39,
+            -14,
+            "minecraft:water[level=0]"
+          ],
+          [
+            50,
+            39,
+            -5,
+            "minecraft:water[level=0]"
+          ],
+          [
+            69,
+            39,
+            -14,
+            "minecraft:water[level=0]"
+          ],
+          [
+            50,
+            39,
+            -6,
+            "minecraft:water[level=0]"
+          ],
+          [
+            51,
+            39,
+            -7,
+            "minecraft:water[level=0]"
+          ],
+          [
+            70,
+            39,
+            -14,
+            "minecraft:water[level=0]"
+          ],
+          [
+            50,
+            39,
+            -7,
+            "minecraft:water[level=0]"
+          ],
+          [
+            51,
+            39,
+            -8,
+            "minecraft:water[level=0]"
+          ]
+        ],
+        "edge": 20,
+        "source_water": 24,
+        "unknown": 0,
+        "wet": 24
+      },
+      "40": {
+        "closest": [
+          [
+            68,
+            40,
+            -14,
+            "minecraft:water[level=0]"
+          ],
+          [
+            50,
+            40,
+            -5,
+            "minecraft:water[level=0]"
+          ],
+          [
+            69,
+            40,
+            -14,
+            "minecraft:water[level=0]"
+          ],
+          [
+            50,
+            40,
+            -6,
+            "minecraft:water[level=0]"
+          ],
+          [
+            51,
+            40,
+            -7,
+            "minecraft:water[level=0]"
+          ],
+          [
+            70,
+            40,
+            -14,
+            "minecraft:water[level=0]"
+          ],
+          [
+            50,
+            40,
+            -7,
+            "minecraft:water[level=0]"
+          ],
+          [
+            51,
+            40,
+            -8,
+            "minecraft:water[level=0]"
+          ]
+        ],
+        "edge": 19,
+        "source_water": 21,
+        "unknown": 0,
+        "wet": 21
+      }
+    },
+    "perimeter": {
+      "32": {
+        "closest": [
+          [
+            54,
+            32,
+            -4,
+            "minecraft:water[level=0]"
+          ],
+          [
+            53,
+            32,
+            -4,
+            "minecraft:water[level=0]"
+          ],
+          [
+            54,
+            32,
+            -5,
+            "minecraft:water[level=0]"
+          ],
+          [
+            52,
+            32,
+            -4,
+            "minecraft:water[level=0]"
+          ],
+          [
+            53,
+            32,
+            -5,
+            "minecraft:water[level=0]"
+          ],
+          [
+            54,
+            32,
+            -6,
+            "minecraft:water[level=0]"
+          ],
+          [
+            51,
+            32,
+            -4,
+            "minecraft:water[level=0]"
+          ],
+          [
+            52,
+            32,
+            -5,
+            "minecraft:water[level=0]"
+          ]
+        ],
+        "edge": 10,
+        "source_water": 82,
+        "unknown": 0,
+        "wet": 82
+      },
+      "33": {
+        "closest": [
+          [
+            55,
+            33,
+            -8,
+            "minecraft:water[level=0]"
+          ],
+          [
+            54,
+            33,
+            -8,
+            "minecraft:water[level=0]"
+          ],
+          [
+            55,
+            33,
+            -9,
+            "minecraft:water[level=0]"
+          ],
+          [
+            56,
+            33,
+            -10,
+            "minecraft:water[level=0]"
+          ],
+          [
+            53,
+            33,
+            -8,
+            "minecraft:water[level=0]"
+          ],
+          [
+            54,
+            33,
+            -9,
+            "minecraft:water[level=0]"
+          ],
+          [
+            55,
+            33,
+            -10,
+            "minecraft:water[level=0]"
+          ],
+          [
+            56,
+            33,
+            -11,
+            "minecraft:water[level=0]"
+          ]
+        ],
+        "edge": 0,
+        "source_water": 19,
+        "unknown": 0,
+        "wet": 19
+      },
+      "34": {
+        "closest": [
+          [
+            75,
+            34,
+            -15,
+            "minecraft:water[level=0]"
+          ],
+          [
+            77,
+            34,
+            -16,
+            "minecraft:water[level=0]"
+          ],
+          [
+            78,
+            34,
+            -16,
+            "minecraft:water[level=0]"
+          ]
+        ],
+        "edge": 2,
+        "source_water": 3,
+        "unknown": 0,
+        "wet": 3
+      },
+      "35": {
+        "closest": [
+          [
+            73,
+            35,
+            -14,
+            "minecraft:water[level=0]"
+          ],
+          [
+            73,
+            35,
+            -15,
+            "minecraft:water[level=0]"
+          ],
+          [
+            73,
+            35,
+            -16,
+            "minecraft:water[level=0]"
+          ],
+          [
+            74,
+            35,
+            -15,
+            "minecraft:water[level=0]"
+          ],
+          [
+            48,
+            35,
+            10,
+            "minecraft:water[level=0]"
+          ],
+          [
+            74,
+            35,
+            -16,
+            "minecraft:water[level=0]"
+          ],
+          [
+            75,
+            35,
+            -15,
+            "minecraft:water[level=0]"
+          ],
+          [
+            48,
+            35,
+            11,
+            "minecraft:water[level=0]"
+          ]
+        ],
+        "edge": 11,
+        "source_water": 18,
+        "unknown": 0,
+        "wet": 18
+      },
+      "36": {
+        "closest": [
+          [
+            70,
+            36,
+            -14,
+            "minecraft:water[level=0]"
+          ],
+          [
+            70,
+            36,
+            -15,
+            "minecraft:water[level=0]"
+          ],
+          [
+            71,
+            36,
+            -14,
+            "minecraft:water[level=0]"
+          ],
+          [
+            71,
+            36,
+            -15,
+            "minecraft:water[level=0]"
+          ],
+          [
+            72,
+            36,
+            -14,
+            "minecraft:water[level=0]"
+          ],
+          [
+            71,
+            36,
+            -16,
+            "minecraft:water[level=0]"
+          ],
+          [
+            72,
+            36,
+            -15,
+            "minecraft:water[level=0]"
+          ],
+          [
+            73,
+            36,
+            -14,
+            "minecraft:water[level=0]"
+          ]
+        ],
+        "edge": 15,
+        "source_water": 38,
+        "unknown": 0,
+        "wet": 38
+      },
+      "37": {
+        "closest": [
+          [
+            68,
+            37,
+            -15,
+            "minecraft:water[level=0]"
+          ],
+          [
+            69,
+            37,
+            -14,
+            "minecraft:water[level=0]"
+          ],
+          [
+            68,
+            37,
+            -16,
+            "minecraft:water[level=0]"
+          ],
+          [
+            69,
+            37,
+            -15,
+            "minecraft:water[level=0]"
+          ],
+          [
+            70,
+            37,
+            -14,
+            "minecraft:water[level=0]"
+          ],
+          [
+            69,
+            37,
+            -16,
+            "minecraft:water[level=0]"
+          ],
+          [
+            70,
+            37,
+            -15,
+            "minecraft:water[level=0]"
+          ],
+          [
+            71,
+            37,
+            -14,
+            "minecraft:water[level=0]"
+          ]
+        ],
+        "edge": 27,
+        "source_water": 68,
+        "unknown": 0,
+        "wet": 68
+      },
+      "38": {
+        "closest": [
+          [
+            66,
+            38,
+            -16,
+            "minecraft:water[level=0]"
+          ],
+          [
+            67,
+            38,
+            -15,
+            "minecraft:water[level=0]"
+          ],
+          [
+            67,
+            38,
+            -16,
+            "minecraft:water[level=0]"
+          ],
+          [
+            68,
+            38,
+            -15,
+            "minecraft:water[level=0]"
+          ],
+          [
+            69,
+            38,
+            -14,
+            "minecraft:water[level=0]"
+          ],
+          [
+            50,
+            38,
+            -6,
+            "minecraft:water[level=0]"
+          ],
+          [
+            68,
+            38,
+            -16,
+            "minecraft:water[level=0]"
+          ],
+          [
+            69,
+            38,
+            -15,
+            "minecraft:water[level=0]"
+          ]
+        ],
+        "edge": 33,
+        "source_water": 81,
+        "unknown": 0,
+        "wet": 81
+      },
+      "39": {
+        "closest": [
+          [
+            66,
+            39,
+            -16,
+            "minecraft:water[level=0]"
+          ],
+          [
+            67,
+            39,
+            -15,
+            "minecraft:water[level=0]"
+          ],
+          [
+            68,
+            39,
+            -14,
+            "minecraft:water[level=0]"
+          ],
+          [
+            50,
+            39,
+            -5,
+            "minecraft:water[level=0]"
+          ],
+          [
+            67,
+            39,
+            -16,
+            "minecraft:water[level=0]"
+          ],
+          [
+            68,
+            39,
+            -15,
+            "minecraft:water[level=0]"
+          ],
+          [
+            69,
+            39,
+            -14,
+            "minecraft:water[level=0]"
+          ],
+          [
+            49,
+            39,
+            -5,
+            "minecraft:water[level=0]"
+          ]
+        ],
+        "edge": 33,
+        "source_water": 85,
+        "unknown": 0,
+        "wet": 85
+      },
+      "40": {
+        "closest": [
+          [
+            66,
+            40,
+            -16,
+            "minecraft:water[level=0]"
+          ],
+          [
+            67,
+            40,
+            -15,
+            "minecraft:water[level=0]"
+          ],
+          [
+            68,
+            40,
+            -14,
+            "minecraft:water[level=0]"
+          ],
+          [
+            49,
+            40,
+            -4,
+            "minecraft:water[level=0]"
+          ],
+          [
+            50,
+            40,
+            -5,
+            "minecraft:water[level=0]"
+          ],
+          [
+            67,
+            40,
+            -16,
+            "minecraft:water[level=0]"
+          ],
+          [
+            68,
+            40,
+            -15,
+            "minecraft:water[level=0]"
+          ],
+          [
+            69,
+            40,
+            -14,
+            "minecraft:water[level=0]"
+          ]
+        ],
+        "edge": 30,
+        "source_water": 77,
+        "unknown": 0,
+        "wet": 77
+      }
+    },
+    "saved_region_hashes": {
+      "r.0.-1.mca": "51fd8b7aa6ecdf7b2feb154f167584b5d8284c35bb29ae808a7821dafd615a88",
+      "r.0.0.mca": "c1bf1ae0aca4db863e475a7bfbf6e96afb16f5c9a50bab2e7d0c6b05f658ba62"
+    },
+    "saved_wet_path": []
+  }
+}
