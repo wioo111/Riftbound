@@ -35,6 +35,7 @@ public final class CourtLordContent {
     private static final ResourceLocation REALM = new ResourceLocation("riftbound", "far_rift");
     private static final ResourceLocation PALACE = new ResourceLocation("riftbound", "far_rift/sites/collapsed_palace");
     private static final BlockPos FOCUS = new BlockPos(8,0,9);
+    private static final BlockPos COURT_LAMP = new BlockPos(6,1,8);
     private static final DeferredRegister<EntityType<?>> TYPES = DeferredRegister.create(ForgeRegistries.ENTITY_TYPES,"riftbound");
     private static final DeferredRegister<SoundEvent> SOUNDS = DeferredRegister.create(ForgeRegistries.SOUND_EVENTS,"riftbound");
     public static final RegistryObject<EntityType<CourtLord>> LORD = TYPES.register("court_lord",() ->
@@ -60,20 +61,20 @@ public final class CourtLordContent {
         if (!(e.getLevel() instanceof ServerLevel level) || !inRealm(level) || !e.getEntity().isShiftKeyDown()
                 || !e.getItemStack().is(Items.AMETHYST_SHARD)) return;
         BlockPos floor=e.getPos();
-        if (!e.getEntity().blockPosition().closerThan(floor,4) || !canonical(level,floor)
-                || !arena(level,floor.above())) return;
+        BlockPos lamp=canonicalLamp(level,floor);
+        if (!e.getEntity().blockPosition().closerThan(floor,4) || lamp==null || !arena(level,floor.above(),lamp)) return;
         if (ENCOUNTER.requestAt(level,e.getEntity(),floor.above())) {
             e.setCancellationResult(InteractionResult.CONSUME);
             e.setCanceled(true);
         }
     }
-    private static boolean canonical(ServerLevel level,BlockPos pos) {
+    private static BlockPos canonicalLamp(ServerLevel level,BlockPos pos) {
         var structure=level.registryAccess().registryOrThrow(Registries.STRUCTURE).get(PALACE);
         var chunks=level.getChunkSource();
         var local=chunks.getChunkNow(pos.getX()>>4,pos.getZ()>>4);
-        if (structure==null || local==null || !local.getBlockState(pos).is(Blocks.SMOOTH_BASALT)) return false;
+        if (structure==null || local==null || !local.getBlockState(pos).is(Blocks.SMOOTH_BASALT)) return null;
         var refs=local.getReferencesForStructure(structure);
-        if (refs.isEmpty() || refs.size()>4) return false;
+        if (refs.isEmpty() || refs.size()>4) return null;
         for(var i=refs.iterator();i.hasNext();) {
             long ref=i.nextLong();
             var source=chunks.getChunkNow(ChunkPos.getX(ref),ChunkPos.getZ(ref));
@@ -82,16 +83,23 @@ public final class CourtLordContent {
             if(start==null || !start.isValid() || start.getPieces().size()!=1
                     || !(start.getPieces().get(0) instanceof PoolElementStructurePiece piece)) continue;
             if(piece.getBoundingBox().isInside(pos) && piece.getPosition().offset(
-                    StructureTemplate.transform(FOCUS,Mirror.NONE,piece.getRotation(),BlockPos.ZERO)).equals(pos)) return true;
+                    StructureTemplate.transform(FOCUS,Mirror.NONE,piece.getRotation(),BlockPos.ZERO)).equals(pos)) {
+                return piece.getPosition().offset(
+                    StructureTemplate.transform(COURT_LAMP,Mirror.NONE,piece.getRotation(),BlockPos.ZERO));
+            }
         }
-        return false;
+        return null;
     }
-    private static boolean arena(ServerLevel level,BlockPos site) {
+    private static boolean arena(ServerLevel level,BlockPos site,BlockPos lamp) {
         // Only the central 5x5 is a combat pad. Two outside lanes always remain walk-through.
         for(int x=-2;x<=2;x++) for(int z=-2;z<=2;z++) {
             var at=site.offset(x,0,z);
             if(!level.hasChunkAt(at) || !level.getBlockState(at.below()).is(Blocks.SMOOTH_BASALT)) return false;
-            for(int y=0;y<4;y++) if(!level.getBlockState(at.above(y)).isAir()) return false;
+            for(int y=0;y<4;y++) {
+                var spot=at.above(y);
+                var state=level.getBlockState(spot);
+                if(!state.isAir() && !(spot.equals(lamp) && state.is(Blocks.SEA_LANTERN))) return false;
+            }
         }
         return true;
     }
@@ -113,8 +121,9 @@ public final class CourtLordContent {
             level.sendParticles(ParticleTypes.ENCHANT,p0.x,p0.y+1.4,p0.z,20,.8,.5,.8,.08);
         }
         @Override public Mob spawn(ServerLevel level,Player p,BlockPos anchor) {
+            BlockPos lamp=canonicalLamp(level,anchor.below());
             if(p.distanceToSqr(Vec3.atBottomCenterOf(anchor))>12*12
-                    || !canonical(level,anchor.below()) || !arena(level,anchor)) return null;
+                    || lamp==null || !arena(level,anchor,lamp)) return null;
             Vec3 point=Vec3.atBottomCenterOf(anchor);
             var lord=LORD.get().create(level);
             if(lord==null) return null;
