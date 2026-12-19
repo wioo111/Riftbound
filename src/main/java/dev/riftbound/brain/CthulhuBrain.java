@@ -23,7 +23,10 @@ import software.bernie.geckolib.util.GeckoLibUtil;
 
 import java.util.UUID;
 
-public final class CthulhuBrain extends Monster implements GeoEntity {
+public final class CthulhuBrain extends Monster implements GeoEntity, dev.riftbound.Arrival.Summoned {
+    private int entrance;
+    @Override public void beginArrival() { entrance=1; }
+
     public static final int SHIELDED=0, OPENING=1, EXPOSED=2, WINDUP=3, LUNGE=4, RECOVER=5;
     private static final EntityDataAccessor<Integer> ACTION=SynchedEntityData.defineId(CthulhuBrain.class,EntityDataSerializers.INT);
     private static final EntityDataAccessor<Float> ECHO_X=SynchedEntityData.defineId(CthulhuBrain.class,EntityDataSerializers.FLOAT);
@@ -70,6 +73,10 @@ public final class CthulhuBrain extends Monster implements GeoEntity {
         super.tick();
         if (!(level() instanceof ServerLevel world) || !isAlive())return;
         setDeltaMovement(Vec3.ZERO);
+        if (entrance!=0) {
+            entrance=dev.riftbound.Riftbound.ENTER_BRAIN.advance(this,entrance);
+            return;
+        }
         ++age;
         if (roster==null) roster=new GuardRoster(world.getDifficulty()==Difficulty.HARD?20:world.getDifficulty()==Difficulty.EASY?12:16);
         bar.setProgress(opened ? getHealth()/getMaxHealth(): (float)roster.remaining()/roster.size());
@@ -245,5 +252,6 @@ public final class CthulhuBrain extends Monster implements GeoEntity {
             case EXPOSED,RECOVER -> RawAnimation.begin().thenLoop("brain.exposed");
             default -> RawAnimation.begin().thenLoop("brain.idle");
         })));
+        controllers.add(dev.riftbound.Riftbound.ENTER_BRAIN.controller(this));
     }
 }

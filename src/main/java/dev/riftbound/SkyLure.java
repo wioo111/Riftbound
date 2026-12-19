@@ -35,6 +35,7 @@ public final class SkyLure extends HintedItem {
             return InteractionResult.FAIL;
         }
         if (!p.getAbilities().instabuild) ctx.getItemInHand().shrink(1);
+        ray.beginArrival();
         ray.playSound(Riftbound.CALL.get(),1,1);
         return InteractionResult.CONSUME;
     }

@@ -71,8 +71,10 @@ public final class DestroyerContent {
         if(e.getTabKey()==CreativeModeTabs.COMBAT) e.accept(LANCE.get());
     }
 
-    private static final class MechanicalWorm extends HintedItem {
-        MechanicalWorm() { super(new Properties().rarity(Rarity.UNCOMMON).stacksTo(16)); }
+    private static final class MechanicalWorm extends dev.riftbound.world.ResonantItem {
+        MechanicalWorm() { super(new Properties().rarity(Rarity.UNCOMMON).stacksTo(16),
+            "ancient_waystation",net.minecraft.world.level.block.Blocks.REDSTONE_LAMP,
+            net.minecraft.world.effect.MobEffects.MOVEMENT_SPEED,40); }
         @Override public InteractionResultHolder<ItemStack> use(Level level,Player player,InteractionHand hand) {
             var stack=player.getItemInHand(hand);
             if(level.isClientSide) return InteractionResultHolder.success(stack);
@@ -93,7 +95,8 @@ public final class DestroyerContent {
             if(boss==null) return fail(player,stack,"riftbound.destroyer.blocked");
             boss.moveTo(at.x,at.y,at.z,player.getYRot(),0);
             if(!level.addFreshEntity(boss)) return fail(player,stack,"riftbound.destroyer.blocked");
-            if(!player.getAbilities().instabuild) stack.shrink(1);
+            commit(player,stack);
+            boss.beginArrival();
             boss.playSound(SoundEvents.WARDEN_ROAR,1.1f,1.4f);
             player.displayClientMessage(Component.translatable("riftbound.destroyer.arrived"),true);
             return InteractionResultHolder.consume(stack);

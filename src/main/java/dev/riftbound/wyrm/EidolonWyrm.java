@@ -48,7 +48,10 @@ import software.bernie.geckolib.core.animation.AnimationController;
 import software.bernie.geckolib.core.animation.RawAnimation;
 import software.bernie.geckolib.util.GeckoLibUtil;
 
-public final class EidolonWyrm extends Monster implements GeoEntity {
+public final class EidolonWyrm extends Monster implements GeoEntity, dev.riftbound.Arrival.Summoned {
+    private int entrance;
+    @Override public void beginArrival() { entrance=1; }
+
     public static final int PARTS=16;
     public static final double SPACING=1.52;
     private static final EntityDataAccessor<Integer> MOVE=SynchedEntityData.defineId(EidolonWyrm.class,EntityDataSerializers.INT);
@@ -148,6 +151,7 @@ public final class EidolonWyrm extends Monster implements GeoEntity {
                 case RECOVER -> COIL;
                 default -> SWIM;
             })));
+        if (!juvenile()) controllers.add(dev.riftbound.Riftbound.ENTER_ABYSS.controller(this));
     }
     @Override public AnimatableInstanceCache getAnimatableInstanceCache() { return animations; }
 
@@ -157,6 +161,10 @@ public final class EidolonWyrm extends Monster implements GeoEntity {
         ensureTrail();
         if (!(level() instanceof ServerLevel sea)) {
             recordTrail();
+            return;
+        }
+        if (entrance!=0) {
+            entrance=dev.riftbound.Riftbound.ENTER_ABYSS.advance(this,entrance);
             return;
         }
         if (juvenile()) {

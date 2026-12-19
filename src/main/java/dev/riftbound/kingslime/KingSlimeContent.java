@@ -89,6 +89,7 @@ public final class KingSlimeContent {
                 || !world.getEntitiesOfClass(KingSlime.class,boss.getBoundingBox().inflate(32),KingSlime::isAlive).isEmpty()
                 || !world.addFreshEntity(boss)) return refuse(context);
             if (!player.getAbilities().instabuild) context.getItemInHand().shrink(1);
+            boss.beginArrival();
             boss.playSound(SoundEvents.SLIME_JUMP,1.4f,.5f);
             return InteractionResult.CONSUME;
         }

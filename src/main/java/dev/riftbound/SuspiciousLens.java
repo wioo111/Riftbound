@@ -34,6 +34,7 @@ final class SuspiciousLens extends HintedItem {
             return InteractionResultHolder.fail(stack);
         }
         if (!p.getAbilities().instabuild) stack.shrink(1);
+        eye.beginArrival();
         eye.playSound(net.minecraft.sounds.SoundEvents.PHANTOM_SWOOP,1,.72f);
         return InteractionResultHolder.consume(stack);
     }

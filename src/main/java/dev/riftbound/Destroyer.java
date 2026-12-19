@@ -43,7 +43,10 @@ import software.bernie.geckolib.core.animation.RawAnimation;
 import software.bernie.geckolib.util.GeckoLibUtil;
 
 /** One health pool and one owned chain. Disposable body entities only provide local hitboxes/rendering. */
-public final class Destroyer extends Monster implements GeoEntity {
+public final class Destroyer extends Monster implements GeoEntity, dev.riftbound.Arrival.Summoned {
+    private int entrance;
+    @Override public void beginArrival() { entrance=1; }
+
     public static final int HEAD=0, BODY=1, TAIL=2, PROBE=3;
     static final int PARTS=36, MAX_PROBES=4;
     static final int WINDUP=18, BETWEEN_SHOTS=6, RECOVER=31;
@@ -456,6 +459,15 @@ public final class Destroyer extends Monster implements GeoEntity {
         }
         if(!initialized) initialize();
         if(!night(world) || world.getDifficulty()==Difficulty.PEACEFUL) { discard(); return; }
+        if (entrance!=0) {
+            double dy=entrance<=14?.27:entrance<=28?-.10:0;
+            setPos(getX(),getY()+dy,getZ());
+            orient(new Vec3(0,dy,0.12));
+            path.record(point(position()));
+            updateParts();
+            entrance=dev.riftbound.Riftbound.ENTER_MACHINE.advance(this,entrance);
+            return;
+        }
         pruneProbes(world);
         Player p=world.getNearestPlayer(getX(),getY(),getZ(),52,x->x instanceof Player t && targetable(t));
         if(p==null) {
@@ -551,5 +563,6 @@ public final class Destroyer extends Monster implements GeoEntity {
     @Override public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
         controllers.add(new AnimationController<Destroyer>(this,"drive",3,state->state.setAndContinue(
             isDeadOrDying()?BREAK:hurtTime>0?DAMAGE:charging()?AIM:DRIVE)));
+        if (root()) controllers.add(dev.riftbound.Riftbound.ENTER_MACHINE.controller(this));
     }
 }

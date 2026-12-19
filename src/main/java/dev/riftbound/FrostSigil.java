@@ -53,6 +53,7 @@ public final class FrostSigil extends Item {
         }
         if (!world.addFreshEntity(boss)) return InteractionResult.FAIL;
         if (!player.getAbilities().instabuild) ctx.getItemInHand().shrink(1);
+        boss.beginArrival();
         boss.playSound(SoundEvents.BEACON_ACTIVATE,1,.7f);
         return InteractionResult.CONSUME;
     }

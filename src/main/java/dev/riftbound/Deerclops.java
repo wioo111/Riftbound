@@ -31,7 +31,10 @@ import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache
 import software.bernie.geckolib.core.animation.*;
 import software.bernie.geckolib.util.GeckoLibUtil;
 
-public final class Deerclops extends Monster implements GeoEntity {
+public final class Deerclops extends Monster implements GeoEntity, dev.riftbound.Arrival.Summoned {
+    private int entrance;
+    @Override public void beginArrival() { entrance=1; }
+
     enum Move {
         IDLE("idle",0,0,0,0,0), ROAR("roar",0,0,38,0,0),
         SWIPE("swipe",10,20,44,4.8,8), POUND("pound",16,32,60,6.5,12),
@@ -369,6 +372,10 @@ public final class Deerclops extends Monster implements GeoEntity {
     }
     @Override protected void customServerAiStep() {
         super.customServerAiStep();
+        if (entrance!=0) {
+            entrance=dev.riftbound.Riftbound.ENTER_DEER.advance(this,entrance);
+            return;
+        }
         ServerLevel l=(ServerLevel)level();
         bar.setProgress(getHealth()/getMaxHealth());
         if(event&&!DeerEncounter.SCHEDULER.owns(l,getUUID())) {discard();return;}
@@ -529,6 +536,7 @@ public final class Deerclops extends Monster implements GeoEntity {
             c.add(new AnimationController<Deerclops>(this,name,1,s->isCorpse()||isDeadOrDying()
                 ?software.bernie.geckolib.core.object.PlayState.STOP:s.setAndContinue(clip)));
         }
+        c.add(dev.riftbound.Riftbound.ENTER_DEER.controller(this));
     }
     @Override public AnimatableInstanceCache getAnimatableInstanceCache(){return cache;}
 }

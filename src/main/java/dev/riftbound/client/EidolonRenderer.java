@@ -42,7 +42,7 @@ public final class EidolonRenderer extends GeoEntityRenderer<EidolonWyrm> {
         return super.shouldRender(entity,frustum,x,y,z) ||
             entity.shouldRender(x,y,z) && frustum.isVisible(entity.getBoundingBox().inflate(27,21,27));
     }
-    private static final class Model extends GeoModel<EidolonWyrm> {
+    private static final class Model extends ArrivalModel<EidolonWyrm> {
         private static final ResourceLocation MODEL=id("geo/eidolon_wyrm.geo.json");
         private static final ResourceLocation NORMAL=id("textures/entity/eidolon_wyrm.png");
         private static final ResourceLocation ENRAGED=id("textures/entity/eidolon_wyrm_rage.png");

@@ -87,6 +87,7 @@ public final class EncounterScheduler {
             if (player != null && player.isAlive() && rules.canStart(level, player, data.manual)) {
                 Mob mob = rules.spawn(level, player, data.site);
                 if (mob != null && level.addFreshEntity(mob)) {
+                    if (mob instanceof dev.riftbound.Arrival.Summoned summoned) summoned.beginArrival();
                     data.active = mob.getUUID();
                     data.expires = now + 12000;
                     rules.started(level, player, data.site);

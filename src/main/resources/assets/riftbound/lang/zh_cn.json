@@ -202,5 +202,20 @@
   "item.minecraft.potion.effect.mana_expansion": "魔力扩容药水",
   "item.minecraft.splash_potion.effect.mana_expansion": "喷溅型魔力扩容药水",
   "item.minecraft.lingering_potion.effect.mana_expansion": "滞留型魔力扩容药水",
-  "item.minecraft.tipped_arrow.effect.mana_expansion": "魔力扩容之箭"
+  "item.minecraft.tipped_arrow.effect.mana_expansion": "魔力扩容之箭",
+  "riftbound.arrival_frost": "冰甲崩裂，巨拳落地",
+  "riftbound.arrival_ray": "裂隙鳐振翅长鸣",
+  "riftbound.arrival_eye": "瞳孔收缩，血管震颤",
+  "riftbound.arrival_deer": "雪地脚步与巨鹿咆哮",
+  "riftbound.arrival_slime": "凝胶聚合，皇冠弹起",
+  "riftbound.arrival_eater": "地层撕裂，颚齿咬合",
+  "riftbound.arrival_brain": "双脑搏动，神经展开",
+  "riftbound.arrival_machine": "齿轮逐级啮合，电弧放电",
+  "riftbound.arrival_abyss": "海妖龙低吟，鳃鳍舒展",
+  "riftbound.arrival_moon": "天界和弦，双掌开启",
+  "riftbound.attuned": "已共鸣 · 开战获得 %1$s %2$s 秒",
+  "item.riftbound.worm_food.attune": "潜行使用腐化裂谷的哭泣黑曜石 · 开战获得 %1$s %2$s 秒",
+  "item.riftbound.bloody_spine.attune": "潜行使用猩红巢域的红石块 · 开战获得 %1$s %2$s 秒",
+  "item.riftbound.mechanical_worm.attune": "潜行使用远古驿站的红石灯 · 开战获得 %1$s %2$s 秒",
+  "item.riftbound.abyssal_conch.attune": "潜行使用深渊海沟的海晶灯 · 开战获得 %1$s %2$s 秒"
 }

@@ -38,7 +38,7 @@ public final class EaterRenderer extends GeoEntityRenderer<Eater> {
         super.render(eye,yaw,partial,poses,buffers,light);
         poses.popPose();
     }
-    private static final class Model extends GeoModel<Eater> {
+    private static final class Model extends ArrivalModel<Eater> {
         private static ResourceLocation id(String s) { return new ResourceLocation(Riftbound.ID,s); }
         private static final ResourceLocation[] GEO={null,id("geo/eater_head.geo.json"),id("geo/eater_body.geo.json"),
             id("geo/eater_tail.geo.json"),id("geo/eater_spit.geo.json")};

@@ -77,7 +77,23 @@ for name,clip in clips.items():
         for frames in bone.values():
             assert min(map(float,frames))==0 and max(map(float,frames))<=clip['animation_length']
 sounds=json.loads((assets/'sounds.json').read_bytes())
-assert set(sounds)==set('ray_lock ray_call ray_rush ray_molt'.split())
+entrances=dict(frost='froststone_guardian',ray='rift_ray',eye='eye_of_cthulhu',deer='deerclops',
+               slime='king_slime',eater='eater_head',brain='brain_of_cthulhu',machine='the_destroyer_head',
+               abyss='eidolon_wyrm',moon='moon_lord')
+assert set(sounds)==set('ray_lock ray_call ray_rush ray_molt'.split())|{'arrival_'+k for k in entrances}
+atlas=json.loads((assets/'animations/arrivals.animation.json').read_bytes())['animations']
+assert len(atlas)==10
+cues=(root/'src/main/java/dev/riftbound/Riftbound.java').read_text(encoding='utf8')
+for key,model in entrances.items():
+    move=atlas['arrival.'+key]
+    skeleton=json.loads((assets/('geo/'+model+'.geo.json')).read_bytes())['minecraft:geometry'][0]
+    assert set(move['bones']) <= {b['name'] for b in skeleton['bones']} and not move['loop']
+    assert re.search('tone\\("arrival_'+key+'"\\),\\s*net.minecraft.core.particles.ParticleTypes.[A-Z_]+,'+
+                     str(round(move['animation_length']*20))+'\\)',cues)
+    for bone in move['bones'].values():
+        for track in bone.values():
+            assert min(map(float,track))==0 and max(map(float,track))==move['animation_length']
+print('PASS ten entrance skeletons, server durations and sound IDs')
 for lang in ('zh_cn','en_us'):
     items=json.loads((assets/f'lang/{lang}.json').read_bytes())
     assert {'entity.riftbound.rift_ray','item.riftbound.sky_lure','item.riftbound.rift_fin'} <= items.keys()

@@ -41,7 +41,7 @@ public final class RayRenderer extends GeoEntityRenderer<RiftRay> {
         super.applyRotations(ray,stack,age,net.minecraft.util.Mth.lerp(partial,ray.oldHeading,ray.heading),partial);
     }
 
-    private static class Model extends GeoModel<RiftRay> {
+    private static class Model extends ArrivalModel<RiftRay> {
         static final ResourceLocation GEO=new ResourceLocation("riftbound","geo/rift_ray.geo.json");
         static final ResourceLocation SKIN=new ResourceLocation("riftbound","textures/entity/rift_ray.png");
         static final ResourceLocation CLIPS=new ResourceLocation("riftbound","animations/rift_ray.animation.json");

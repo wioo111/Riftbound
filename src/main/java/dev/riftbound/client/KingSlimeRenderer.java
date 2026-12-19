@@ -43,7 +43,7 @@ public final class KingSlimeRenderer extends GeoEntityRenderer<KingSlime> {
 
     @Override protected float getDeathMaxRotation(KingSlime e) { return 0; }
 
-    private static final class Model extends GeoModel<KingSlime> {
+    private static final class Model extends ArrivalModel<KingSlime> {
         private static final ResourceLocation GEO=new ResourceLocation(Riftbound.ID,"geo/king_slime.geo.json");
         private static final ResourceLocation TEX=new ResourceLocation(Riftbound.ID,"textures/entity/king_slime.png");
         private static final ResourceLocation ANIM=new ResourceLocation(Riftbound.ID,"animations/king_slime.animation.json");
