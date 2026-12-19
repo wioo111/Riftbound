@@ -14,7 +14,6 @@ import net.minecraft.world.level.GameRules;
 
 /** Uses existing local night mobs and normal line of sight; never spawns more mobs. */
 final class BloodNight {
-    static final int WARNING = 200, ACTIVE = 1400;
     private BloodNight() {}
 
     static boolean allowed(ServerLevel level) {
@@ -24,8 +23,7 @@ final class BloodNight {
     }
 
     static boolean mayWarn(ServerLevel level) {
-        long phase = Math.floorMod(level.getDayTime(), 24000L);
-        return allowed(level) && phase >= 13500 && phase <= 19500;
+        return allowed(level) && WorldEventPolicy.bloodWindow(level.getDayTime());
     }
 
     static void pulse(ServerLevel level, Player player, boolean first) {
