@@ -8,7 +8,7 @@ Candidate SHA-256 ed3a969f2db8fcc9b34824bc66d01ca14667668b8844e6feceaec1bf0008a6
 | --- | ---: | --- | --- | --- |
 | First load from byte-verified old copy | 2291 | 40/40 | 200/200 | 10/9 |
 | Normal restart and re-login | 2332 | 40/40 | 200/200 | 10/9 |
-| Native death and respawn (new player instance) | 2371 | 40/40 | 200/200 | 10/9 |
+| Fixture /kill Dev, normal death and respawn (new player instance) | 2371 | 40/40 | 200/200 | 10/9 |
 | Final shutdown and re-login | 2401 | 40/40 | 200/200 | 10/9 |
 | Attempt additional life crystal | 2459 | 40/40 | 200/200 | 10/9; one retained |
 | Attempt additional mana crystal | 2489 | 40/40 | 200/200 | 10/9; one retained |
