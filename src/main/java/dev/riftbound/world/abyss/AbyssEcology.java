@@ -23,6 +23,10 @@ public final class AbyssEcology {
         TYPES.register("abyss_stalker", () -> EntityType.Builder.<AbyssStalker>of(AbyssStalker::new, MobCategory.WATER_CREATURE)
             .sized(1.52F, 0.95F).clientTrackingRange(7).updateInterval(2).build("riftbound:abyss_stalker"));
 
+    public static final RegistryObject<EntityType<WreckHermit>> WRECK_HERMIT =
+        TYPES.register("wreck_hermit", () -> EntityType.Builder.<WreckHermit>of(WreckHermit::new, MobCategory.WATER_CREATURE)
+            .sized(.82F, .64F).clientTrackingRange(6).updateInterval(3).build("riftbound:wreck_hermit"));
+
     private AbyssEcology() {}
 
     /** Invoke once from the mod's shared registration. */
@@ -35,6 +39,7 @@ public final class AbyssEcology {
     private static void attributes(EntityAttributeCreationEvent event) {
         event.put(LANTERN_JELLY.get(), LanternJelly.attributes().build());
         event.put(ABYSS_STALKER.get(), AbyssStalker.attributes().build());
+        event.put(WRECK_HERMIT.get(), WreckHermit.attributes().build());
     }
 
     private static void spawnPlacements(SpawnPlacementRegisterEvent event) {

@@ -6,7 +6,7 @@
       "weight": 2,
       "element": {
         "element_type": "minecraft:single_pool_element",
-        "location": "riftbound:abyss/trench",
+        "location": "riftbound:abyss/trench_living",
         "processors": "minecraft:empty",
         "projection": "rigid"
       }
@@ -15,7 +15,7 @@
       "weight": 1,
       "element": {
         "element_type": "minecraft:single_pool_element",
-        "location": "riftbound:abyss/thermal",
+        "location": "riftbound:abyss/thermal_living",
         "processors": "minecraft:empty",
         "projection": "rigid"
       }
