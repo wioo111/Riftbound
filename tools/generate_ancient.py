@@ -292,6 +292,7 @@ def living_rail_room(role):
         a.put(5, 2, 1, "bookshelf")
         a.box((2, 0, 4), (4, 0, 6), "moss_block")
         a.sign(5, 1, 7, ["Living quarters", "失落居住区"])
+        a.entity("riftbound:ruin_scavenger", (3.5, 1.0, 5.5), (3, 1, 5))
     else:
         raise ValueError(role)
     return a

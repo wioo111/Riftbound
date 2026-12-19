@@ -42,6 +42,11 @@ def check():
             assert entity["nbt"] == source.C({"id": source.T("riftbound:copper_sentinel"), "PersistenceRequired": source.B(1)})
             assert entity["pos"] == source.L(6, (1.5, 1.0, 4.5))
             assert all(block(room, (1, y, 4)) == "air" for y in (1, 2))
+        elif role == "quarters":
+            assert len(room.entities) == 1
+            assert room.entities[0]["nbt"] == source.C({"id": source.T("riftbound:ruin_scavenger"), "PersistenceRequired": source.B(1)})
+            assert room.entities[0]["pos"] == source.L(6, (3.5, 1.0, 5.5))
+            assert block(room, (3, 0, 5)) == "moss_block" and block(room, (3, 1, 5)) == "air"
         else:
             assert not room.entities
     power = source.living_rail_room("power")

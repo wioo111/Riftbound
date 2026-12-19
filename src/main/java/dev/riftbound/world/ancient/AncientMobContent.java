@@ -17,6 +17,10 @@ public final class AncientMobContent {
         ENTITIES.register("copper_sentinel", () -> EntityType.Builder.of(CopperSentinel::new, MobCategory.MONSTER)
             .sized(.78f, 1.45f).clientTrackingRange(8).updateInterval(3).build("riftbound:copper_sentinel"));
 
+    public static final RegistryObject<EntityType<RuinScavenger>> RUIN_SCAVENGER =
+        ENTITIES.register("ruin_scavenger", () -> EntityType.Builder.of(RuinScavenger::new, MobCategory.CREATURE)
+            .sized(.62f, .58f).clientTrackingRange(8).updateInterval(3).build("riftbound:ruin_scavenger"));
+
     private AncientMobContent() {}
 
     public static void register(IEventBus bus) {
@@ -26,5 +30,6 @@ public final class AncientMobContent {
 
     private static void attributes(EntityAttributeCreationEvent event) {
         event.put(COPPER_SENTINEL.get(), CopperSentinel.attributes().build());
+        event.put(RUIN_SCAVENGER.get(), RuinScavenger.attributes().build());
     }
 }
