@@ -50,13 +50,13 @@ class Rig:
         self.x += width + 1
         self.row = max(height,self.row)
 
-    def clip(self, name, ticks, tracks):
+    def clip(self, name, ticks, tracks, repeat=True):
         result = {}
         for key, frames in tracks.items():
             bone, _, channel = key.partition('.')
-            assert bone in self.bones and max(frames) == ticks and frames[0] == frames[ticks]
+            assert bone in self.bones and max(frames) == ticks and (not repeat or frames[0] == frames[ticks])
             result.setdefault(bone,{})[channel or 'rotation'] = {str(k/20):v for k,v in frames.items()}
-        self.animations[name] = dict(loop=True, animation_length=ticks/20,bones=result)
+        self.animations[name] = dict(loop=repeat, animation_length=ticks/20,bones=result)
 
     def output(self):
         save(f'geo/{self.name}.geo.json', {'format_version':'1.12.0','minecraft:geometry':[{
@@ -207,6 +207,77 @@ def rock_shell():
     r.output()
 
 
+def hound():
+    r=Rig('rift_hound',2.7,1.8)
+    r.bone('root',[0,0,0])
+    r.bone('shoulder',[0,9,-4],'root')
+    r.box('shoulder',[-5,5,-8],[10,8,10],'joint')
+    r.box('shoulder',[-4,10,-5],[8,4,10],'slate')
+    r.bone('haunch',[0,8,2],'shoulder')
+    r.box('haunch',[-4,5,0],[8,7,9],'chitin')
+    r.bone('head',[0,10,-6],'shoulder')
+    r.box('head',[-4,8,-13],[8,6,7],'hide')
+    r.box('head',[-3,8,-16],[6,3,5],'joint')
+    r.bone('jaw',[0,9,-11],'head')
+    r.box('jaw',[-3,6,-16],[6,2,6],'slate')
+    r.bone('tail',[0,8,8],'haunch')
+    r.box('tail',[-1,7,8],[2,3,8],'blue',[17,0,0])
+    tracks={'shoulder.position':loop(16,[0,0,0],[0,1.5,0]),'head':loop(16,[0,0,0],[-5,0,0],[6,0,0])}
+    for side,n in [(-1,'left'),(1,'right')]:
+        r.box('head',[side*3-1,10,-13],[2,1,2],'eye')
+        r.box('head',[side*3-1,12,-10],[2,6,3],'slate',[24,0,-side*20])
+        r.box('jaw',[side*2-1,8,-15],[1,2,2],'pale')
+        for z,end,parent in [(-5,'fore','shoulder'),(6,'hind','haunch')]:
+            b=n+'_'+end
+            r.bone(b,[side*3,7,z],parent)
+            r.box(b,[side*3-1,1,z-1],[2,6,3],'slate',[15 if z>0 else -10,0,0])
+            r.bone(b+'_paw',[side*3,2,z],b)
+            r.box(b+'_paw',[side*3-1.5,0,z-2],[3,2,4],'joint')
+            angle=side*32 if z<0 else -side*26
+            tracks[b]=loop(16,[0,0,0],[angle,0,0],[-angle,0,0])
+            tracks[b+'_paw']=loop(16,[0,0,0],[max(angle,0),0,0],[max(-angle,0),0,0])
+    r.clip('idle',46,{'head':loop(46,[0,0,0],[4,-8,0]),'tail':loop(46,[0,0,0],[0,13,0],[0,-13,0])})
+    r.clip('bound',16,tracks)
+    r.clip('bite',12,{'jaw':{0:[31,0,0],3:[4,0,0],12:[0,0,0]},
+                      'head.position':{0:[0,0,-1.1],3:[0,0,-1.5],12:[0,0,0]}},False)
+    r.output()
+
+
+def eel():
+    r=Rig('void_eel',3.8,1.9)
+    r.bone('root',[0,6,0])
+    r.bone('head',[0,5,-5],'root')
+    r.box('head',[-4,3,-13],[8,5,10],'chitin')
+    r.box('head',[-3,7,-11],[6,3,7],'crystal')
+    r.bone('jaw',[0,4,-6],'head')
+    r.box('jaw',[-3,1,-13],[6,3,7],'slate')
+    for side in [-1,1]:
+        r.box('head',[side*3-.5,6,-12],[1,1,2],'eye')
+        r.box('jaw',[side*2-.5,3,-11],[1,2,4],'tip')
+    idle={'jaw':loop(30,[0,0,0],[7,0,0])}
+    draw={'jaw':loop(15,[34,0,0],[34,0,0]),'head':loop(15,[8,0,0],[8,0,0])}
+    snap={'jaw':loop(10,[20,0,0],[0,0,0])}
+    parent='root'
+    for i in range(5):
+        key=f'coil_{i}'
+        z=-3+i*5
+        width=6-i
+        r.bone(key,[0,5,z],parent)
+        r.box(key,[-width/2,5-width/2,z],[width,width,6],'blue' if i%2 else 'crystal')
+        r.box(key,[-1,5+width/2,z+1],[2,2,3],'vein')
+        idle[key]=loop(30,[0,5*(-1)**i,0],[0,15*(-1)**i,0],[0,-15*(-1)**i,0])
+        draw[key]=loop(15,[0,27-i*3,0],[0,27-i*3,0])
+        snap[key]=loop(10,[0,7*(-1)**i,0],[0,-7*(-1)**i,0])
+        parent=key
+    r.bone('tail_fin',[0,5,22],parent)
+    r.box('tail_fin',[-1,2,22],[2,6,5],'tip')
+    idle['tail_fin']=loop(30,[0,0,0],[0,-22,0],[0,22,0])
+    r.clip('lurk',30,idle)
+    r.clip('draw',15,draw)
+    r.clip('snap',10,snap)
+    r.output()
+
+
 def spawns():
     dest = ASSETS.parents[1] / 'data/riftbound/forge/biome_modifier'
     dest.mkdir(parents=True,exist_ok=True)
@@ -215,6 +286,8 @@ def spawns():
         ('crystal_butterfly',['far_rift_starlit_woods','far_rift_shattered_court'],7,1,2),
         ('floating_whale',['far_rift_sky_isles'],2,1,1),
         ('rock_shell',['far_rift_void_wastes','far_rift_shattered_court'],8,1,2),
+        ('rift_hound',['far_rift_void_wastes','far_rift_starlit_woods'],7,1,2),
+        ('void_eel',['far_rift_void_wastes'],5,1,1),
     ]:
         payload = dict(type='forge:add_spawns',biomes=[f'riftbound:{x}' for x in biomes],
                        spawners=dict(type=f'riftbound:{name}',weight=weight,minCount=minimum,maxCount=maximum))
@@ -226,4 +299,6 @@ if __name__ == '__main__':
     butterfly()
     whale()
     rock_shell()
+    hound()
+    eel()
     spawns()

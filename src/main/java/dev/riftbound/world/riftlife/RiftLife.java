@@ -29,11 +29,21 @@ public final class RiftLife {
     public static final RegistryObject<EntityType<RockShell>> ROCK_SHELL = TYPES.register("rock_shell",
             () -> EntityType.Builder.of(RockShell::new, MobCategory.CREATURE).sized(.94F, .75F).clientTrackingRange(7).build("riftbound:rock_shell"));
 
+    public static final RegistryObject<EntityType<RiftHound>> RIFT_HOUND = TYPES.register("rift_hound",
+            () -> EntityType.Builder.of(RiftHound::new, MobCategory.MONSTER).sized(1.02F, .92F).clientTrackingRange(8)
+                    .build("riftbound:rift_hound"));
+
+    public static final RegistryObject<EntityType<VoidEel>> VOID_EEL = TYPES.register("void_eel",
+            () -> EntityType.Builder.of(VoidEel::new, MobCategory.MONSTER).sized(1.12F, .55F).clientTrackingRange(8)
+                    .build("riftbound:void_eel"));
+
     public static void register(IEventBus bus) { TYPES.register(bus); }
 
     @SubscribeEvent public static void attributes(EntityAttributeCreationEvent event) {
         event.put(FLOATING_WHALE.get(), FloatingWhale.attributes().build());
         event.put(ROCK_SHELL.get(), RockShell.attributes().build());
+        event.put(RIFT_HOUND.get(), RiftHound.attributes().build());
+        event.put(VOID_EEL.get(), VoidEel.attributes().build());
         event.put(STAR_DEER.get(), StarDeer.attributes().build());
         event.put(CRYSTAL_BUTTERFLY.get(), CrystalButterfly.attributes().build());
     }
@@ -43,6 +53,10 @@ public final class RiftLife {
                 FloatingWhale::canSpawn, SpawnPlacementRegisterEvent.Operation.REPLACE);
         event.register(ROCK_SHELL.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                 RockShell::canSpawn, SpawnPlacementRegisterEvent.Operation.REPLACE);
+        event.register(RIFT_HOUND.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                RiftHound::canSpawn, SpawnPlacementRegisterEvent.Operation.REPLACE);
+        event.register(VOID_EEL.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                VoidEel::canSpawn, SpawnPlacementRegisterEvent.Operation.REPLACE);
         event.register(STAR_DEER.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                 StarDeer::canSpawn, SpawnPlacementRegisterEvent.Operation.REPLACE);
         event.register(CRYSTAL_BUTTERFLY.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,

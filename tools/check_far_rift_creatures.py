@@ -7,7 +7,7 @@ from PIL import Image
 RES = Path(__file__).resolve().parents[1] / 'src/main/resources'
 A = RES / 'assets/riftbound'
 RULES = RES / 'data/riftbound/forge/biome_modifier'
-KEYS = {'star_deer','crystal_butterfly','floating_whale','rock_shell'}
+KEYS = {'star_deer','crystal_butterfly','floating_whale','rock_shell','rift_hound','void_eel'}
 
 
 def read(path):
