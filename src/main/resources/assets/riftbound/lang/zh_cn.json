@@ -224,5 +224,7 @@
   "arrival.riftbound.run": "保持疾跑 · %1$s %2$s 秒",
   "arrival.riftbound.away": "背对巨脑 · %1$s %2$s 秒",
   "arrival.riftbound.dive": "潜入水下 · %1$s %2$s 秒",
-  "arrival.riftbound.success": "共鸣成功 · %1$s %2$s 秒"
+  "arrival.riftbound.success": "共鸣成功 · %1$s %2$s 秒",
+  "entity.riftbound.court_lord": "失落王庭之主",
+  "subtitles.riftbound.court_lord.chime": "王庭武器鸣响"
 }

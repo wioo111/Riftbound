@@ -82,5 +82,11 @@
     "sounds": [
       "riftbound:arrival_moon"
     ]
+  },
+  "court_lord.chime": {
+    "subtitle": "subtitles.riftbound.court_lord.chime",
+    "sounds": [
+      "riftbound:entity/court_lord_chime"
+    ]
   }
 }
