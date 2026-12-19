@@ -1,0 +1,17 @@
+[20:57:57] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher running: args [--username, Dev, --uuid, 0e99911c96e2352183e0a87f2e822e8b, --accessToken, ????????, --userType, legacy, --quickPlaySingleplayer, CombatLab, --version, 1.20.1-forge-47.3.0, --versionType, release, --gameDir, A:\Riftbound-v013\survival\.local\v8-geometry-next-948123-fixture-gates\geometry\combat-948123, --assetsDir, A:\bosswow\.local\cache\caches\forge_gradle\assets, --assetIndex, 5, --width, 1120, --height, 700, --launchTarget, forgeclient, --fml.forgeVersion, 47.3.0, --fml.mcVersion, 1.20.1, --fml.forgeGroup, net.minecraftforge, --fml.mcpVersion, 20230612.114412]
+[20:57:57] [main/WARN] [ne.mi.fm.lo.FMLConfig/CORE]: Configuration file A:\Riftbound-v013\survival\.local\v8-geometry-next-948123-fixture-gates\geometry\combat-948123\config\fml.toml is not correct. Correcting
+[20:58:00] [main/INFO] [cp.mo.mo.LaunchServiceHandler/MODLAUNCHER]: Launching target 'forgeclient' with arguments [--version, 1.20.1-forge-47.3.0, --gameDir, A:\Riftbound-v013\survival\.local\v8-geometry-next-948123-fixture-gates\geometry\combat-948123, --assetsDir, A:\bosswow\.local\cache\caches\forge_gradle\assets, --uuid, 0e99911c96e2352183e0a87f2e822e8b, --username, Dev, --accessToken, ????????, --userType, legacy, --quickPlaySingleplayer, CombatLab, --versionType, release, --assetIndex, 5, --width, 1120, --height, 700]
+[20:58:11] [modloading-worker-0/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Configuration file A:\Riftbound-v013\survival\.local\v8-geometry-next-948123-fixture-gates\geometry\combat-948123\config\forge-client.toml is not correct. Correcting
+[20:58:22] [Server thread/INFO] [minecraft/MinecraftServer]: Seed: [948123]
+PROGRESSION_PROBE command=948123 seed
+PROGRESSION_PROBE command=1 execute in minecraft:overworld run execute if biome -2336 42 -416 minecraft:deep_cold_ocean
+PROGRESSION_PROBE command=1 execute in minecraft:overworld run execute if biome -2336 42 -416 minecraft:deep_cold_ocean
+[20:59:40] [Server thread/INFO] [minecraft/MinecraftServer]: Dev has the following entity data: 300s
+[20:59:40] [Server thread/INFO] [minecraft/MinecraftServer]: Dev has the following entity data: 300s
+[20:59:42] [Server thread/INFO] [minecraft/MinecraftServer]: Dev has the following entity data: 290s
+[20:59:42] [Server thread/INFO] [minecraft/MinecraftServer]: Dev has the following entity data: 281s
+[20:59:43] [Server thread/INFO] [minecraft/MinecraftServer]: Dev has the following entity data: 300s
+[20:59:43] [Server thread/INFO] [minecraft/MinecraftServer]: Dev has the following entity data: 300s
+PROGRESSION_PROBE command=1 execute in minecraft:the_end run execute if block 512 95 512 minecraft:stone
+PROGRESSION_PROBE command=1 execute in minecraft:the_end run execute if block 512 95 512 minecraft:stone
+[21:00:22] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
