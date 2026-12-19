@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "riftbound:far_rift_relay",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 37,
+    "separation": 14,
+    "salt": 127384133
+  }
+}

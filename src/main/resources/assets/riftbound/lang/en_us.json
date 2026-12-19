@@ -251,5 +251,7 @@
   "riftbound.far_rift.fallback": "The original gate is unsafe. Returning to world spawn.",
   "riftbound.far_rift.waiting": "Both landing sites became unsafe. Crossing is paused; the landing sites will be rechecked.",
   "riftbound.far_rift.entered": "You reached the Far Rift. Use an amethyst shard at this arrival point to return. In an emergency, sneak and use the shard on rift ground.",
+  "riftbound.far_rift.relay_repair": "Fit a lever on top of the relay lamp and switch it on.",
+  "riftbound.far_rift.relay_unpaired": "This relay can return you only to your currently paired entrance.",
   "riftbound.far_rift.returned": "You returned to the Overworld."
 }

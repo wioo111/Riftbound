@@ -251,5 +251,7 @@
   "riftbound.far_rift.fallback": "原入口不安全，改走主世界出生点。",
   "riftbound.far_rift.waiting": "两处落脚点均已不安全。暂无法通行，稍后会再检查落脚点。",
   "riftbound.far_rift.entered": "已到裂隙彼岸。正常返回时，在当前入口处用紫水晶碎片；紧急时可潜行并在彼岸地面使用碎片。",
+  "riftbound.far_rift.relay_repair": "在中继站的红石灯顶装一根拉杆，再把灯点亮。",
+  "riftbound.far_rift.relay_unpaired": "请先从主世界已修好的入口进入彼岸；中继站只返回与你配对的入口。",
   "riftbound.far_rift.returned": "已回到主世界。"
 }

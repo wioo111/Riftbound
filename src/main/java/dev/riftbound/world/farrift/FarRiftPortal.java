@@ -77,8 +77,28 @@ public final class FarRiftPortal {
             // Persist only an actual right-click on a completed ring.
             travel.putLong("gate", pos.asLong());
             travel.putLong("stand", player.blockPosition().asLong());
+            // A new pairing only becomes relay-eligible after its own safe arrival.
+            travel.remove("rift_departure");
             travel.putBoolean("pair", true);
             begin(player, travel, dest, ISLAND_CENTER, "enter");
+        } else if (level.dimension().equals(DIMENSION) && state.is(Blocks.LODESTONE)
+                && !player.isShiftKeyDown() && player.getEyePosition().distanceToSqr(Vec3.atCenterOf(pos)) <= 25
+                && FarRiftRelay.isNaturalSocket(level,pos)) {
+            acknowledge(event);
+            if (!FarRiftRelay.restored(level,pos)) {
+                tell(player,"relay_repair");
+                return;
+            }
+            if (!travel.getBoolean("pair") || !travel.contains("gate",4) || !travel.contains("stand",4)
+                    || !travel.contains("rift_departure",4)) {
+                tell(player,"relay_unpaired");
+                return;
+            }
+            if (!preflight(player, travel)) {
+                tell(player,"unavailable");
+                return;
+            }
+            begin(player, travel, level.getServer().overworld(), BlockPos.of(travel.getLong("gate")), "return");
         } else if (level.dimension().equals(DIMENSION) && isRiftGround(state)) {
             boolean aperture = travel.contains("rift_departure", 4)
                 && BlockPos.of(travel.getLong("rift_departure")).distSqr(pos) <= 16
@@ -272,7 +292,7 @@ public final class FarRiftPortal {
     }
 
     /** Never fall through to Level.getBlockState on an unloaded column. */
-    private static BlockState existing(ServerLevel level, BlockPos p) {
+    static BlockState existing(ServerLevel level, BlockPos p) {
         if (level.isOutsideBuildHeight(p) || !level.getWorldBorder().isWithinBounds(p)) return null;
         var chunk = level.getChunkSource().getChunkNow(p.getX() >> 4, p.getZ() >> 4);
         return chunk == null ? null : chunk.getBlockState(p);

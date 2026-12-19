@@ -125,6 +125,7 @@ public final class Riftbound {
         dev.riftbound.world.CorruptionSeal.register(bus);
         dev.riftbound.world.abyss.AbyssTrench.register(bus);
         dev.riftbound.world.landforms.LandformFeatures.register(bus);
+        dev.riftbound.world.farrift.FarRiftRelay.register(bus);
         SOUNDS.register(bus);
         TYPES.register(bus);
         ITEMS.register(bus);
