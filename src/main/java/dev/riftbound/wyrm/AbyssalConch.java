@@ -16,7 +16,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
-public final class AbyssalConch extends Item {
+public final class AbyssalConch extends dev.riftbound.HintedItem {
     AbyssalConch() { super(new Properties().stacksTo(16).rarity(Rarity.UNCOMMON)); }
 
     @Override public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
@@ -25,6 +25,11 @@ public final class AbyssalConch extends Item {
         if (player.isSpectator() || sea.getDifficulty()==Difficulty.PEACEFUL) return fail(player,held,"peaceful");
         if (!EidolonWyrm.deep(sea, player.blockPosition()) || !player.isUnderWater())
             return fail(player,held,"depth");
+        // Require a real water column, including the gap between the old sample points.
+        for (int i=1;i<16;i++) {
+            if (!sea.getFluidState(player.blockPosition().above(i)).is(net.minecraft.tags.FluidTags.WATER))
+                return fail(player,held,"depth");
+        }
         if (!sea.getEntitiesOfClass(EidolonWyrm.class, player.getBoundingBox().inflate(72), w->!w.juvenile()).isEmpty())
             return fail(player,held,"near");
         var wyrm=WyrmContent.ADULT.get().create(sea);

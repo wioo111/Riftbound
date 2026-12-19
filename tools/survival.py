@@ -44,7 +44,17 @@ for lang,strings in {
     keys=['entity.riftbound.froststone_guardian','item.riftbound.froststone_guardian_spawn_egg',
           'item.riftbound.frost_sigil','item.riftbound.glacier_heart','item.riftbound.rimeblade',
           'riftbound.kill.title','riftbound.kill.description','riftbound.blocked']
-    texts=dict(zip(keys,strings))
+    rituals={
+        'riftbound.wild.slime': ('月光下，沼泽的凝胶开始聚拢……20 秒内离开沼泽或躲到屋檐下。', 'Slimes gather in the moonlight. Leave the swamp or take cover within 20 seconds.'),
+        'riftbound.wild.ray': ('山风里传来一声长鸣……20 秒内离开高地或找掩体。', 'A cry crosses the peaks. Descend or take cover within 20 seconds.'),
+        'riftbound.wild.eye': ('夜空中有什么在注视你……20 秒内躲到屋檐下可以避开它。', 'Something watches from above. Take cover within 20 seconds to escape.'),
+        'item.riftbound.abyssal_conch.hint': ('潜入主世界深海，脚下所在格到上方连续 16 格均需有水。', 'Dive into a deep Overworld ocean with 16 continuous water blocks from your feet upward.'),
+        'item.riftbound.bloody_spine.hint': ('主世界猩红之地，Y≤35 的干燥宽敞地下厅。', 'Find a dry, spacious underground Crimson chamber in the Overworld at Y 35 or below.'),
+        'item.riftbound.mechanical_worm.hint': ('主世界夜间，站在露天且通电的红石灯上使用。', 'Stand on a powered redstone lamp under the open Overworld night sky.'),
+        'riftbound.ritual.cold': ('印记毫无反应，去主世界能降雪的寒冷地带。', 'The sigil needs a snowy climate in the Overworld.'),
+    }
+    texts={k: pair[0 if lang=="zh_cn" else 1] for k,pair in rituals.items()}
+    texts.update(zip(keys,strings))
     texts.update({k:v[lang=='en_us'] for k,v in {
         'entity.riftbound.king_slime':('史莱姆王', 'King Slime'),
         'entity.riftbound.crown_slime':('王冠小史莱姆', 'Crown Slime'),
@@ -54,10 +64,10 @@ for lang,strings in {
         'riftbound.king_slime.blocked':('在非和平难度寻找宽敞的干燥平地，远离其他史莱姆王。', 'Find dry, clear ground on non-Peaceful difficulty, away from other kings.'),
         'riftbound.king_slime.kill':('王冠着地', 'The Crown Falls'),
         'riftbound.king_slime.desc':('引开史莱姆王的重压，再击败它。', "Evade King Slime's body slam and defeat it."),
-        'riftbound.king_slime.crown_hint':('在开阔平地使用，召唤史莱姆王。', 'Use on open ground to summon King Slime.'),
+        'riftbound.king_slime.crown_hint':('主世界夜间，对沼泽或红树林沼泽的干燥平地使用。', 'Use on dry level ground in an Overworld swamp or mangrove swamp at night.'),
         'riftbound.king_slime.hopper_hint':('在地面使用，朝面向弹跳；短时间内减轻一次落地伤害。', 'Use from the ground to bounce forward and soften one landing shortly after.'),
     }.items()})
-    texts['riftbound.sigil.hint']='在开阔地面使用，召唤霜岩守卫' if lang=='zh_cn' else 'Use on open ground to summon a Froststone Guardian'
+    texts['riftbound.sigil.hint']='在主世界寒冷地带，点击紧邻冰或雪的天然岩石顶面。' if lang=='zh_cn' else 'Use atop natural rock touching snow or ice in a cold Overworld climate.'
     texts['riftbound.blade.hint']='右键释放近距霜风，减速 3 秒 · 0 魔力' if lang=='zh_cn' else 'Use: short frostwind slows enemies for 3s · 0 MP'
     texts.update({k:v[lang=='en_us'] for k,v in {
         'entity.riftbound.servant_of_cthulhu':('克苏鲁之仆','Servant of Cthulhu'),
@@ -95,7 +105,7 @@ for lang,strings in {
         ('item.riftbound.deerclops_eyeball','独眼巨鹿眼球','Deerclops Eyeball'),
         ('item.riftbound.eyebrella','眼球伞','Eyebrella'),
         ('riftbound.deer.warning','远处传来低吼……快把它引离营地！','Distant moaning… lead it away from camp!'),
-        ('riftbound.deer.fail','需要非和平主世界、露天地面和空旷的周边，且没有其他巨鹿入侵','Find open ground in a non-peaceful Overworld without an active invasion'),
+        ('riftbound.deer.fail','需要主世界寒冷夜晚、露天平地、空旷周边，且无其他入侵。','Requires a cold Overworld night, open ground, space nearby and no other invasion.'),
         ('riftbound.deer.kill','熬过长冬','Outlast the Winter'),
         ('riftbound.deer.desc','击败独眼巨鹿，制作眼球伞抵御严寒','Defeat Deerclops and craft an Eyebrella against the cold'),
       ('entity.riftbound.eater_of_worlds','世界吞噬怪','Eater of Worlds'),
@@ -128,7 +138,7 @@ for lang,strings in {
         ('riftbound.deer.move','脚下冰层隆起，快离开圆圈！','Ice rising! Move out of the circle!'),
         ('riftbound.deer.revive','用紫水晶碎片唤醒晶体独眼巨鹿','Use an amethyst shard to awaken Crystal Deerclops'),
         ('riftbound.deer.warning','远处传来低吼……快把它引离营地！','Distant moaning… lead it away from camp!'),
-        ('riftbound.deer.fail','需要非和平主世界、露天地面和空旷的周边，且没有其他巨鹿入侵','Find open ground in a non-peaceful Overworld without an active invasion'),
+        ('riftbound.deer.fail','需要主世界寒冷夜晚、露天平地、空旷周边，且无其他入侵。','Requires a cold Overworld night, open ground, space nearby and no other invasion.'),
         ('riftbound.deer.kill','熬过长冬','Outlast the Winter'),
         ('riftbound.deer.desc','击败独眼巨鹿，制作眼球伞抵御严寒','Defeat Deerclops and craft an Eyebrella against the cold')]:
         texts[key]=zh if lang=='zh_cn' else en
@@ -148,12 +158,12 @@ for lang,strings in {
         ('riftbound.moon.near','附近已有月亮领主','A Moon Lord is already nearby'),
         ('riftbound.moon.space','前方空间不足。找一片干燥空地，留出两侧和头顶的位置','Find a dry clearing with room above and to both sides'),
         ('riftbound.moon.protected','抗性仍在生效，未消耗魔力','Resistance is already active; no mana spent'),
-        ('riftbound.moon.sigil_hint','末地使用：攻击睁开的三只眼，再攻击露出的核心','Use in the End: strike the three open eyes, then the exposed core'),
+        ('riftbound.moon.sigil_hint','末地祭坛中央站稳使用。中心黑曜石，四面紧贴同层紫珀块。','Stand on obsidian in the End with a purpur block touching each horizontal side.'),
         ('riftbound.moon.ward_hint','使用消耗 12 魔力，获得 4 秒抗性；冷却 9 秒','Use: 12 mana for 4 seconds of Resistance; 9 seconds cooldown'),
         ('riftbound.moon.kill','月光熄灭','Break the Moon'),
         ('riftbound.moon.desc','击破三眼与核心，击败月亮领主','Defeat the Moon Lord by breaking its three eyes and exposed core'),
         ('item.riftbound.misdirection_focus','错位法器','Misdirection Focus'),
-        ('riftbound.brain.depth','去主世界 Y≤35 的非和平地下洞窟','Find an Overworld cave at Y≤35 in non-Peaceful difficulty'),
+        ('riftbound.brain.depth','主世界猩红之地，Y≤35 的干燥宽敞地下厅。','Find a dry, spacious underground Crimson chamber in the Overworld at Y 35 or below.'),
         ('riftbound.brain.space','地下空间太小，找一处干燥开阔的洞窟','Find a larger, dry chamber with room for the guards'),
         ('riftbound.brain.near','附近已有克苏鲁之脑','A Brain of Cthulhu is already nearby'),
         ('riftbound.brain.blink','路径或落点不安全，未消耗魔力','Unsafe path or destination; no mana spent'),
@@ -184,7 +194,7 @@ for lang,strings in {
         ("item.riftbound.eidolon_scale","幻海鳞","Eidolon Scale"),
         ("item.riftbound.abyssal_focus","幻海法器","Abyssal Focus"),
         ("riftbound.wyrm.call.peaceful","和平难度下无法召唤幻海妖龙","Eidolon Wyrms cannot be summoned in Peaceful"),
-        ("riftbound.wyrm.call.depth","潜入主世界深海，并在距海平面至少十格的水下吹奏","Dive at least ten blocks below sea level in a deep Overworld ocean to sound the conch"),
+        ("riftbound.wyrm.call.depth","潜入主世界深海，脚下所在格到上方连续 16 格均需有水。","Dive into a deep Overworld ocean with 16 continuous water blocks from your feet upward."),
         ("riftbound.wyrm.call.near","附近已经有一只成年幻海妖龙","An Adult Eidolon Wyrm is already nearby"),
         ("riftbound.wyrm.call.water","周围没有可供妖龙出现的开阔深水","No open deep water nearby for the wyrm"),
         ("riftbound.wyrm.focus.water","需离开载具，面朝畅通的水下通道","Dismount and face a clear underwater passage"),

@@ -249,7 +249,7 @@ public final class KingSlime extends Monster implements GeoEntity {
         relocate=null;
     }
 
-    static boolean placement(ServerLevel world, KingSlime boss, Vec3 p) {
+    public static boolean placement(ServerLevel world, KingSlime boss, Vec3 p) {
         AABB box=boss.getDimensions(Pose.STANDING).makeBoundingBox(p);
         if (!world.hasChunksAt(BlockPos.containing(box.minX,box.minY-1,box.minZ),
                 BlockPos.containing(box.maxX,box.maxY,box.maxZ)) || !world.getWorldBorder().isWithinBounds(box)
