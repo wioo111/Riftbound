@@ -4,10 +4,13 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 
 /** Bounded nearby shelter hints; no weather, blocks, visibility or player movement changes. */
@@ -39,9 +42,31 @@ final class ColdFrontHint {
     }
 
     static void pulse(ServerLevel level, Player player, BlockPos shelter) {
-        var facing = Vec3.atCenterOf(shelter).subtract(player.getEyePosition()).normalize();
-        var near = player.getEyePosition().add(facing.scale(1.5));
-        level.sendParticles(ParticleTypes.SNOWFLAKE, near.x, near.y, near.z, 7, .25, .23, .25, .025);
-        level.playSound(null, player.blockPosition(), SoundEvents.SNOW_STEP, SoundSource.AMBIENT, .8f, .6f);
+        if (!(player instanceof ServerPlayer observer)) return;
+        Vec3 eye = player.getEyePosition();
+        Vec3 direction = Vec3.atCenterOf(shelter).subtract(eye).multiply(1, .45, 1).normalize();
+        if (direction.lengthSqr() < .5) return;
+        BlockPos sound = null;
+        for (var glimpse : ColdGustDetail.GLIMPSES) {
+            Vec3 point = eye.add(direction.scale(glimpse.distance()));
+            if (!localRayLoaded(level, eye, point)
+                    || level.clip(new ClipContext(eye, point, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, player))
+                        .getType() != HitResult.Type.MISS) break;
+            level.sendParticles(observer, ParticleTypes.SNOWFLAKE, false, point.x, point.y, point.z,
+                glimpse.flakes(), glimpse.taper(), .12, glimpse.taper(), .025);
+            sound = BlockPos.containing(point);
+        }
+        // Position is a local bearing, not certification that the entire walk to shelter is safe.
+        if (sound != null) level.playSound(null, sound, SoundEvents.SNOW_STEP, SoundSource.AMBIENT, .8f, .6f);
+    }
+
+    private static boolean localRayLoaded(ServerLevel level, Vec3 from, Vec3 to) {
+        var chunks = level.getChunkSource();
+        for (int x = ColdGustDetail.firstChunk(from.x, to.x); x <= ColdGustDetail.lastChunk(from.x, to.x); x++) {
+            for (int z = ColdGustDetail.firstChunk(from.z, to.z); z <= ColdGustDetail.lastChunk(from.z, to.z); z++) {
+                if (chunks.getChunkNow(x, z) == null) return false;
+            }
+        }
+        return true;
     }
 }
