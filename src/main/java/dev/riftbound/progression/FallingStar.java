@@ -119,7 +119,7 @@ public final class FallingStar extends Entity implements ItemSupplier {
         if (player == null) return;
         var random = level.getRandom();
         if (player.isCreative() || player.isSpectator() || !player.isAlive() || player.isSleeping()
-            || !level.canSeeSky(player.blockPosition()) || random.nextFloat() >= (level.getMoonPhase() == 0 ? .55f : .37f))
+            || !level.canSeeSky(player.blockPosition()) || random.nextFloat() >= dev.riftbound.encounter.WorldEvents.starChance(level, player, level.getMoonPhase() == 0 ? .55f : .37f))
             return;
         if (level.getEntitiesOfClass(FallingStar.class, player.getBoundingBox().inflate(48, 80, 48)).size() >= 4)
             return;

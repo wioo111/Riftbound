@@ -224,5 +224,8 @@
   "arrival.riftbound.run": "Sprint · %1$s %2$ss",
   "arrival.riftbound.away": "Turn away from the brain · %1$s %2$ss",
   "arrival.riftbound.dive": "Submerge · %1$s %2$ss",
-  "arrival.riftbound.success": "Resonance · %1$s %2$ss"
+  "arrival.riftbound.success": "Resonance · %1$s %2$ss",
+  "riftbound.world_event.starfall.warn": "A Starfall Night approaches. Watch the sky for nearby falling stars.",
+  "riftbound.world_event.starfall.start": "Starfall Night has begun. Follow the streaks to find falling stars.",
+  "riftbound.world_event.starfall.end": "Starfall Night has ended."
 }

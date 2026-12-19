@@ -224,5 +224,8 @@
   "arrival.riftbound.run": "保持疾跑 · %1$s %2$s 秒",
   "arrival.riftbound.away": "背对巨脑 · %1$s %2$s 秒",
   "arrival.riftbound.dive": "潜入水下 · %1$s %2$s 秒",
-  "arrival.riftbound.success": "共鸣成功 · %1$s %2$s 秒"
+  "arrival.riftbound.success": "共鸣成功 · %1$s %2$s 秒",
+  "riftbound.world_event.starfall.warn": "星陨之夜将至。留意天空与附近的坠星。",
+  "riftbound.world_event.starfall.start": "星陨之夜开始了。沿流星轨迹寻找坠星。",
+  "riftbound.world_event.starfall.end": "星陨之夜结束了。"
 }
