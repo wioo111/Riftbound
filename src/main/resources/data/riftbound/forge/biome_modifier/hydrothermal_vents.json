@@ -1,0 +1,10 @@
+{
+  "type": "forge:add_features",
+  "biomes": [
+    "minecraft:deep_ocean",
+    "minecraft:deep_cold_ocean",
+    "minecraft:deep_lukewarm_ocean"
+  ],
+  "features": "riftbound:hydrothermal_vents",
+  "step": "underground_decoration"
+}

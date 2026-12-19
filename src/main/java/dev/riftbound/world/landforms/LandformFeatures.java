@@ -10,6 +10,7 @@ public final class LandformFeatures {
         DeferredRegister.create(ForgeRegistries.FEATURES, "riftbound");
     static {
         FEATURES.register("crystal_cavern", () -> new CaveLandform(false));
+        FEATURES.register("hydrothermal_vents", HydrothermalVents::new);
     }
     private LandformFeatures() {}
     public static void register(IEventBus bus) { FEATURES.register(bus); }
