@@ -17,6 +17,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
+import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.network.NetworkHooks;
 
 public final class MagicBolt extends ThrowableItemProjectile {
@@ -59,16 +60,27 @@ public final class MagicBolt extends ThrowableItemProjectile {
                 organ.hurt(source, damage);
             } else if (hit instanceof EntityHitResult entityHit && entityHit.getEntity() instanceof LivingEntity target && target != caster) {
                 float health = target.getHealth();
-                if (target.hurt(source, damage) && target.getHealth() < health && target instanceof Enemy
+                float absorption = target.getAbsorptionAmount();
+                boolean accepted = target.hurt(source, damage);
+                if (accepted && target.getHealth() < health && target instanceof Enemy
                     && target.getType() != dev.riftbound.Riftbound.PUP.get() && target.getType() != dev.riftbound.Riftbound.SERVANT.get()
                     && !(target instanceof net.minecraft.world.entity.OwnableEntity)
                     && !target.getTags().contains("riftbound_no_mana_leech"))
                     PlayerProgression.leech(caster, leech);
                 if (star()) {
+                    // A collision flash below is neutral; only a real loss gives the star its bright hit cue.
+                    if (accepted && (target.getHealth() < health || target.getAbsorptionAmount() < absorption))
+                        starDamageCue(server, hit.getLocation());
                     server.getEntitiesOfClass(LivingEntity.class, target.getBoundingBox().inflate(1.65),
                             next -> next instanceof Enemy && next != target && next != caster && next.isAlive()
                                 && next.distanceToSqr(target) <= 2.7225 && target.hasLineOfSight(next))
-                        .stream().limit(3).forEach(next -> next.hurt(source, damage * .45f));
+                        .stream().limit(3).forEach(next -> {
+                            float nextHealth = next.getHealth();
+                            float nextAbsorption = next.getAbsorptionAmount();
+                            if (next.hurt(source, damage * .45f) && (next.getHealth() < nextHealth
+                                || next.getAbsorptionAmount() < nextAbsorption))
+                                starDamageCue(server, next.position().add(0, next.getBbHeight() * .5, 0));
+                        });
                 }
             }
         }
@@ -77,6 +89,10 @@ public final class MagicBolt extends ThrowableItemProjectile {
             star() ? 22 : 10, .22, .22, .22, .05);
         server.playSound(null, blockPosition(), SoundEvents.AMETHYST_BLOCK_HIT, getSoundSource(), .7f, star() ? 1.55f : .95f);
         discard();
+    }
+
+    private static void starDamageCue(ServerLevel server, Vec3 pos) {
+        server.sendParticles(ParticleTypes.CRIT, pos.x, pos.y, pos.z, 5, .15, .15, .15, .05);
     }
 
     @Override

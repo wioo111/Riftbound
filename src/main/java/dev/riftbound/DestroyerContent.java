@@ -4,6 +4,7 @@ import dev.riftbound.progression.PlayerProgression;
 import dev.riftbound.progression.ProgressionContent;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.DustParticleOptions;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
@@ -78,23 +79,27 @@ public final class DestroyerContent {
         @Override public InteractionResultHolder<ItemStack> use(Level level,Player player,InteractionHand hand) {
             var stack=player.getItemInHand(hand);
             if(level.isClientSide) return InteractionResultHolder.success(stack);
-            if(!Destroyer.night(level)) return fail(player,stack,"riftbound.destroyer.night");
-            if(level.getDifficulty()==Difficulty.PEACEFUL || !player.onGround() ||
-                !level.getEntities(TYPE.get(),player.getBoundingBox().inflate(72),Destroyer::isAlive).isEmpty())
-                return fail(player,stack,"riftbound.destroyer.blocked");
+            if (level.dimension()!=Level.OVERWORLD) return fail(player,stack,"riftbound.ritual.overworld");
+            if (!Destroyer.night(level)) return fail(player,stack,"riftbound.destroyer.wait_night");
+            if (level.getDifficulty()==Difficulty.PEACEFUL) return fail(player,stack,"riftbound.ritual.non_peaceful");
+            if (!player.onGround()) return fail(player,stack,"riftbound.ritual.stand");
+            if (!level.getEntities(TYPE.get(),player.getBoundingBox().inflate(72),Destroyer::isAlive).isEmpty())
+                return fail(player,stack,"riftbound.destroyer.near");
             var lamp=player.blockPosition().below();
-            if (!level.canSeeSky(lamp.above()) ||
-                    !level.getBlockState(lamp).is(net.minecraft.world.level.block.Blocks.REDSTONE_LAMP)
-                    || !level.hasNeighborSignal(lamp))
-                return fail(player,stack,"item.riftbound.mechanical_worm.hint");
+            if (!level.canSeeSky(lamp.above())) return fail(player,stack,"riftbound.destroyer.open_sky");
+            if (!level.getBlockState(lamp).is(net.minecraft.world.level.block.Blocks.REDSTONE_LAMP))
+                return fail(player,stack,"riftbound.destroyer.stand_lamp");
+            if (!level.hasNeighborSignal(lamp)) return fail(player,stack,"riftbound.destroyer.power_lamp");
             var look=player.getLookAngle().multiply(1,0,1).normalize();
             var at=player.position().add(look.scale(7)).add(0,-2.1,0);
-            if(!level.hasChunkAt(BlockPos.containing(at)) || !level.getWorldBorder().isWithinBounds(BlockPos.containing(at)) ||
-                at.y<level.getMinBuildHeight()+2) return fail(player,stack,"riftbound.destroyer.blocked");
+            var origin = BlockPos.containing(at);
+            if (!level.hasChunkAt(origin)) return fail(player,stack,"riftbound.ritual.wait_for_chunks");
+            if (!level.getWorldBorder().isWithinBounds(origin) || at.y<level.getMinBuildHeight()+2)
+                return fail(player,stack,"riftbound.destroyer.spawn_space");
             var boss=TYPE.get().create(level);
-            if(boss==null) return fail(player,stack,"riftbound.destroyer.blocked");
+            if(boss==null) return fail(player,stack,"riftbound.destroyer.retry");
             boss.moveTo(at.x,at.y,at.z,player.getYRot(),0);
-            if(!level.addFreshEntity(boss)) return fail(player,stack,"riftbound.destroyer.blocked");
+            if(!level.addFreshEntity(boss)) return fail(player,stack,"riftbound.destroyer.retry");
             commit(player,stack);
             boss.beginArrival();
             boss.playSound(SoundEvents.WARDEN_ROAR,1.1f,1.4f);
@@ -126,9 +131,12 @@ public final class DestroyerContent {
                 var target=ProjectileUtil.getEntityHitResult(server,caster,start,end,new AABB(start,end).inflate(.55),
                     e->e instanceof LivingEntity living && living.isAlive() && e instanceof Enemy && e.isPickable());
                 if(target!=null && target.getEntity() instanceof LivingEntity living) {
-                    living.hurt(caster.damageSources().indirectMagic(caster,caster),
+                    float health = living.getHealth(), absorption = living.getAbsorptionAmount();
+                    boolean accepted = living.hurt(caster.damageSources().indirectMagic(caster,caster),
                         ProgressionContent.spellDamage(caster,stack,11.5f));
                     end=target.getLocation();
+                    if (accepted && (living.getHealth() < health || living.getAbsorptionAmount() < absorption))
+                        server.sendParticles(ParticleTypes.CRIT, end.x, end.y, end.z, 5, .15, .15, .15, .05);
                 }
                 for(int i=1;i<=18;i++) {
                     var at=start.lerp(end,i/18d);
