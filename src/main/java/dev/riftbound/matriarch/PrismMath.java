@@ -22,9 +22,13 @@ final class PrismMath {
         return reflected(incoming,incoming.sub(desired)).unit();
     }
 
-    static double segmentDistanceSq(Point p,Point from,Point to) {
+    static Point nearestOnSegment(Point p,Point from,Point to) {
         Point d=to.sub(from);
         double t=d.lengthSq()<1e-9 ? 0 : Math.min(1,Math.max(0,p.sub(from).dot(d)/d.lengthSq()));
-        return p.sub(from.add(d.scale(t))).lengthSq();
+        return from.add(d.scale(t));
+    }
+
+    static double segmentDistanceSq(Point p,Point from,Point to) {
+        return p.sub(nearestOnSegment(p,from,to)).lengthSq();
     }
 }

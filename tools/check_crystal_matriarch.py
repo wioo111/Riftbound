@@ -109,7 +109,10 @@ public final class PrismProbe {
         assert segmentDistanceSq(new Point(.5,.8,0),zero,east)>.66*.66;
         assert segmentDistanceSq(new Point(2,0,0),zero,east)==1;
         assert segmentDistanceSq(east,zero,zero)==1;
-        System.out.println("PrismMath actual JVM standalone: 91 aim rays, reflection angle and 5 segment-distance cases PASS");
+        assert nearestOnSegment(new Point(2,0,0),zero,east).equals(east);
+        assert nearestOnSegment(new Point(-2,0,0),zero,east).equals(zero);
+        assert nearestOnSegment(new Point(.5,1,0),zero,east).equals(new Point(.5,0,0));
+        System.out.println("PrismMath actual JVM standalone: 91 aim rays, reflection angle and 5 segment-distance and 3 nearest-point cases PASS");
     }
 }
 '''

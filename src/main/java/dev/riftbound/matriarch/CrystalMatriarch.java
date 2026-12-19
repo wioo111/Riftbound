@@ -255,7 +255,7 @@ public final class CrystalMatriarch extends Monster implements GeoEntity {
         trace(world,b.origin,b.knot,true);
         if (b.end!=null) trace(world,b.knot,b.end,true);
         for (ServerPlayer player:world.players()) {
-            if (valid(player) && (insideBeam(player,b.origin,b.knot) || b.end!=null && insideBeam(player,b.knot,b.end))) {
+            if (valid(player) && (insideBeam(world,player,b.origin,b.knot) || b.end!=null && insideBeam(world,player,b.knot,b.end))) {
                 player.hurt(damageSources().mobAttack(this),broken()?13:11);
             }
         }
@@ -270,10 +270,17 @@ public final class CrystalMatriarch extends Monster implements GeoEntity {
                 ? new Beam(beamOrigin,first,null) : new Beam(beamOrigin,facet,clip(world,facet,beamEnd));
     }
 
-    private static boolean insideBeam(Player p,Vec3 a,Vec3 b) {
+    private boolean insideBeam(ServerLevel world,Player p,Vec3 a,Vec3 b) {
         if (a.distanceToSqr(b)<.03) return false;
         Vec3 mid=p.position().add(0,p.getBbHeight()*.52,0);
-        return PrismMath.segmentDistanceSq(point(mid),point(a),point(b))<.66*.66;
+        var nearest=PrismMath.nearestOnSegment(point(mid),point(a),point(b));
+        Vec3 toBody=new Vec3(nearest.x(),nearest.y(),nearest.z());
+        if (toBody.distanceToSqr(mid)>=.66*.66) return false;
+        // A terminal radius must not wrap around a wall/pane or reach behind the clipped tip.
+        // Start infinitesimally toward the incident side so a hit-block boundary obeys vanilla clipping.
+        if (toBody.distanceToSqr(mid)<1e-8) return true;
+        Vec3 incident=toBody.add(a.subtract(b).normalize().scale(.015));
+        return clip(world,incident,mid).distanceToSqr(mid)<1e-7;
     }
     private static PrismMath.Point point(Vec3 p) { return new PrismMath.Point(p.x,p.y,p.z); }
 
