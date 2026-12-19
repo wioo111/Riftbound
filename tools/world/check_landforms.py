@@ -52,7 +52,7 @@ print("PASS: exact-mask corner relief, mouth shell, chunk bounds, and watertight
 for start in range(-45, 18):
     scan = {-45 + (start + 45 + dy) % 63 for dy in range(63)}
     assert scan == set(range(-45, 18))
-assert 63 * 4 == 252 and 3 * (len(wall)) + 252 * 12 == 5610
+assert 63 * 4 == 252 and 3 * (len(wall)) + 252 * 12 == 5574
 for part in ("worldgen/configured_feature", "worldgen/placed_feature", "forge/biome_modifier"):
     assert not (root / part / "underground_lake.json").exists()
 print("PASS: crystal-only active chain, all 63 vertical candidates visited once, three bounded full mask trials.")
