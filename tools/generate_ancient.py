@@ -23,6 +23,7 @@ def s(v):
 def value(t, v):
     if t==1: return struct.pack(">b",v)
     if t==3: return struct.pack(">i",v)
+    if t==6: return struct.pack(">d",v)
     if t==8: return s(v)
     if t==9:
         elem, items = v
@@ -49,6 +50,7 @@ class Build:
     def __init__(self,size):
         self.size=size
         self.blocks={}
+        self.entities=[]
     def put(self,x,y,z,name,props=None,nbt=None):
         assert all(0<=v<cap for v,cap in zip((x,y,z),self.size))
         assert ":" not in name
@@ -70,6 +72,10 @@ class Build:
         self.put(x,y,z,"jigsaw",{"orientation":face},
              {"id":T("minecraft:jigsaw"),"joint":T("aligned"),"name":T("riftbound:ancient/"+name),
               "target":T("riftbound:ancient/"+target),"pool":T(pool),"final_state":T(final)})
+    def entity(self, entity_id, position, block_position):
+        assert all(0 <= coordinate < cap for coordinate, cap in zip(position, self.size))
+        self.entities.append({"pos": L(6, position), "blockPos": L(3, block_position),
+                              "nbt": C({"id": T(entity_id)})})
     def to_data(self):
         # Match vanilla template placement order: sturdy support before other
         # blocks, then block entities. Connections retain the exact state indices.
@@ -84,7 +90,7 @@ class Build:
             records.append({"pos":L(3,pos),"state":I(state),**({"nbt":C(nbt)} if nbt else {})})
         return {"DataVersion":I(3465),"size":L(3,self.size),
           "palette":L(10,[{"Name":T("minecraft:"+n),**({"Properties":C({k:T(v) for k,v in prop})} if prop else {})} for n,prop in palette]),
-          "blocks":L(10,records),"entities":L(10,[])}
+          "blocks":L(10,records),"entities":L(10,self.entities)}
     def write(self,name):
         buf=io.BytesIO()
         with gzip.GzipFile(fileobj=buf,mode="wb",mtime=0) as gz:
@@ -261,6 +267,7 @@ def living_rail_room(role):
         a.put(4, 1, 1, "lightning_rod", {"facing": "up", "powered": "false", "waterlogged": "false"})
         a.box((1, 0, 3), (5, 0, 3), "yellow_terracotta")
         a.sign(5, 1, 3, ["Power station", "Switch the lamp", "动力站：扳动拉杆"])
+        a.entity("riftbound:copper_sentinel", (1.5, 1.0, 4.5), (1, 1, 4))
     elif role == "storage":
         # No idle cart or ticking hopper is generated. The marked dock lets
         # players install and operate their own vanilla loading system.

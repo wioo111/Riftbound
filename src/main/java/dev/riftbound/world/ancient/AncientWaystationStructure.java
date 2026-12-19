@@ -4,6 +4,7 @@ import com.mojang.datafixers.util.Either;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import dev.riftbound.Riftbound;
+import java.util.List;
 import java.util.Optional;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
@@ -15,6 +16,7 @@ import net.minecraft.world.level.block.Mirror;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.structure.PoolElementStructurePiece;
 import net.minecraft.world.level.levelgen.structure.Structure;
+import net.minecraft.world.level.levelgen.structure.StructurePiece;
 import net.minecraft.world.level.levelgen.structure.StructureType;
 import net.minecraft.world.level.levelgen.structure.pools.JigsawPlacement;
 import net.minecraft.world.level.levelgen.structure.pools.StructureTemplatePool;
@@ -71,7 +73,8 @@ public final class AncientWaystationStructure extends Structure {
         var pieces = builder.build().pieces();
         if (pieces.isEmpty() || !(pieces.get(0) instanceof PoolElementStructurePiece root)
                 || !(approach(context, root, 15, 16, 17 + SUBFLOOR) || approach(context, root, -1, -2, 22 + SUBFLOOR))
-                || !suitableSubgrade(context, root) || !suitableLivingRooms(context, root)) {
+                || !suitableSubgrade(context, root) || !hasConnectedLivingRooms(root, pieces)
+                || !suitableLivingRooms(context, root)) {
             return Optional.empty();
         }
 
@@ -88,6 +91,20 @@ public final class AncientWaystationStructure extends Structure {
                 BlockPos floor = world(root, x, 0, z);
                 if (!drySupportedRailColumn(naturalColumn(c, floor), floor.getY())) return false;
             }
+        }
+        return true;
+    }
+
+    static boolean hasConnectedLivingRooms(PoolElementStructurePiece root, List<? extends StructurePiece> pieces) {
+        // An unmatched socket would leave a two-block opening in the root.
+        // Reject such candidates before any template is placed. Both probes
+        // are inside the child volume at opposite ends of the entry line.
+        for (int x : new int[]{5, 12, 19}) {
+            BlockPos threshold = world(root, x, 2, -1);
+            BlockPos interior = world(root, x, 2, -7);
+            boolean joined = pieces.stream().anyMatch(piece -> piece != root && piece instanceof PoolElementStructurePiece
+                && piece.getBoundingBox().isInside(threshold) && piece.getBoundingBox().isInside(interior));
+            if (!joined) return false;
         }
         return true;
     }

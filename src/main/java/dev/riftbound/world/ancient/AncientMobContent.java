@@ -1,0 +1,30 @@
+package dev.riftbound.world.ancient;
+
+import dev.riftbound.Riftbound;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.MobCategory;
+import net.minecraftforge.event.entity.EntityAttributeCreationEvent;
+import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.registries.DeferredRegister;
+import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraftforge.registries.RegistryObject;
+
+/** Ancient-region entity registrations; called from the common mod entry point. */
+public final class AncientMobContent {
+    private static final DeferredRegister<EntityType<?>> ENTITIES =
+        DeferredRegister.create(ForgeRegistries.ENTITY_TYPES, Riftbound.ID);
+    public static final RegistryObject<EntityType<CopperSentinel>> COPPER_SENTINEL =
+        ENTITIES.register("copper_sentinel", () -> EntityType.Builder.of(CopperSentinel::new, MobCategory.MONSTER)
+            .sized(.78f, 1.45f).clientTrackingRange(8).updateInterval(3).build("riftbound:copper_sentinel"));
+
+    private AncientMobContent() {}
+
+    public static void register(IEventBus bus) {
+        ENTITIES.register(bus);
+        bus.addListener(AncientMobContent::attributes);
+    }
+
+    private static void attributes(EntityAttributeCreationEvent event) {
+        event.put(COPPER_SENTINEL.get(), CopperSentinel.attributes().build());
+    }
+}
