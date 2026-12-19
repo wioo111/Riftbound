@@ -1,0 +1,6 @@
+v7 ledger verified cave removed [] across ticks [473, 670]
+GEOMETRY cave {'style': 'cave', 'status': 'fixture_observed', 'x': 64, 'y': 32, 'z': 0, 'dimension_command': 'execute in minecraft:overworld run ', 'biome': [], 'air_probe': None, 'live_seed': 12001, 'world': '2c35e9e69221430fa58037143318a074'}
+v7 ledger verified water removed [] across ticks [1249, 1446]
+GEOMETRY water {'style': 'water', 'status': 'fixture_observed', 'x': 352, 'y': 37, 'z': -544, 'dimension_command': 'execute in minecraft:overworld run ', 'biome': ['deep_cold_ocean'], 'air_probe': {'dry': 300, 'wet1': 291, 'wet2': 283, 'recovered': 300, 'water_y': 44, 'dry_y': 65}, 'live_seed': 12001, 'world': '2c35e9e69221430fa58037143318a074'}
+v7 ledger verified end removed [] across ticks [2113, 2309]
+GEOMETRY end {'style': 'end', 'status': 'fixture_observed', 'x': 512, 'y': 96, 'z': 512, 'dimension_command': 'execute in minecraft:the_end run ', 'biome': [], 'air_probe': None, 'live_seed': 12001, 'world': '2c35e9e69221430fa58037143318a074'}

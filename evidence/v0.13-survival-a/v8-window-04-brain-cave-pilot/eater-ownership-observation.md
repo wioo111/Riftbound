@@ -1,0 +1,5 @@
+# Eater attribution follow-up (offline design only)
+
+Production segments hold a live private Java owner reference. It is not in saved NBT. A segment UUID or proximity to the Boss cannot prove ownership. A reload can regenerate segment UUIDs. The old cave pilot recorded the final segment display name only and cannot be converted to an attributed death.
+
+A separate isolated QA-only observer could subscribe to Forge LivingDeathEvent, record the native tick, test-world/attempt and victim UUID, source entity UUID and direct-entity UUID, source class, and current Eater.owner UUID if present. Compare that UUID with the single ledger-bound same-world/arena/attempt root; missing, stale or ambiguous owner stays unknown. Require negative controls with a different owned root, a missing source, and a nested projectile. No mutation, no production dependency and no observation adapter was implemented or run. Recognizing any owned child as a victory by the encounter extends the frozen direct-name policy and needs a separate endpoint. The old pilot and official records remain unchanged.

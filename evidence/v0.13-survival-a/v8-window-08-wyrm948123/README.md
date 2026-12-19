@@ -1,0 +1,2 @@
+# Seed 948123: remaining three certified adult Wyrm water cases
+All three preregistered remaining kits (netherite, mod melee and mod magic) were direct native deaths from the Adult Eidolon Wyrm after 1242, 1419 and 1205 actual world ticks. This completes the six fixed kits for this seed with one victory and five directly attributable deaths. The separate qualification clone remains unscored. Candidate, driver and prior 105 entries were preserved. This is a single fixed-input sweep; it does not establish human difficulty or weapon accuracy.

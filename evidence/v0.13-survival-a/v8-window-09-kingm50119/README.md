@@ -1,0 +1,2 @@
+# Seed -50119: six certified King Slime cases
+The fixed script recorded five wins; the mod-magic case reached the prescribed strategy timeout. Every case used an independent exact-candidate clone of the genuine negative seed. The isolated qualification remained unscored. The same candidate, driver, prior 132 official results and score rules remain fixed. This yields 138 official cases: 83 victories, 25 native direct defeats, 30 strategy timeouts.

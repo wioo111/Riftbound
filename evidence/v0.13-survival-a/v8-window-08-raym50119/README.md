@@ -1,0 +1,2 @@
+# Seed -50119: six certified Rift Ray open-fixture cases
+Four certified victories (diamond, enchanted diamond, netherite, mod melee) and two strategy timeouts (iron, mod magic). The six independent candidates used the same frozen QA package/driver and actual negative seed. The separate pilot never entered the count; all 114 previous certified rows remain unchanged. The benchmark now has 120/180 official rows. This evidence describes the fixed scripted protocol only.

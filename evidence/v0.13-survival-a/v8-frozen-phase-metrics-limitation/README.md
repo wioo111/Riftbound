@@ -1,0 +1,7 @@
+# Native battle outcomes and unavailable phase details
+
+The frozen combat driver issued malformed optional readback commands for Moon Lord OrganHp0/1/2, CoreGrace and Health, and for Adult Eidolon Wyrm EidolonPhase and Health. Its string replacement appends ,limit=1 inside the already closed UUID integer array as well as to the entity selector. Forge rejects the malformed command. The native excerpts retain that rejection (command=0) alongside unmodified root detection and available observation examples. The affected boss-phase/health columns are unavailable in this matrix. Wyrm player position / Air may only be cited when an original per-trial receipt shows successful direct readback; the failure of a separate entity NBT query does not supply a reading.
+
+The optional query results do not feed the action policy, root UUID linkage, native death/kill checks, or game-tick timeout verdict. Verified terminal rows still report observed results under the frozen policy; they cannot establish independently verified behavior of phase changes. We cannot rule out all latency or I/O effects. Transport watchdog, unconfirmed terminal or other actual receipt failures hold only the affected trial. No diagnostic is backfilled from assumed progression. Native phase validation should be a separate check on the final integrated package and should not change or enter the frozen A-candidate matrix.
+
+Frozen combat_matrix.py SHA256: 8a4432cc01ec6873ca476ed9707d8cc34d8717ddfa6d980e57108a2c62fa1f93

@@ -1,0 +1,23 @@
+[17:05:10] [Server thread/INFO] [minecraft/MinecraftServer]: Seed: [-50119]
+[17:05:10] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] QA_CHUNK_m50119_-24_-24
+[17:05:10] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] QA_CHUNK_m50119_-24_-8
+[17:05:10] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] QA_CHUNK_m50119_-24_8
+[17:05:10] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] QA_CHUNK_m50119_-24_24
+[17:05:10] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] QA_CHUNK_m50119_-8_-24
+[17:05:10] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] QA_CHUNK_m50119_-8_-8
+[17:05:10] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] QA_CHUNK_m50119_-8_8
+[17:05:10] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] QA_CHUNK_m50119_-8_24
+[17:05:10] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] QA_CHUNK_m50119_8_-24
+[17:05:10] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] QA_CHUNK_m50119_8_-8
+[17:05:10] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] QA_CHUNK_m50119_8_8
+[17:05:10] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] QA_CHUNK_m50119_8_24
+[17:05:10] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] QA_CHUNK_m50119_24_-24
+[17:05:10] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] QA_CHUNK_m50119_24_-8
+[17:05:10] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] QA_CHUNK_m50119_24_8
+[17:05:10] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] QA_CHUNK_m50119_24_24
+[17:05:11] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] QA_ZERO_overworld
+[17:05:11] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] QA_ZERO_the_nether
+[17:05:11] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] QA_ZERO_the_end
+[17:05:11] [Server thread/INFO] [minecraft/MinecraftServer]: Unmarked all force loaded chunks in minecraft:overworld
+[17:05:12] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+[17:05:15] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved

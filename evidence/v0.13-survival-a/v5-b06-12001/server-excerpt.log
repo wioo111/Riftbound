@@ -1,0 +1,40 @@
+RIFTBOUND_QA_LAUNCH id=14d786df32964870937621bdd794f75c
+PROGRESSION_PROBE deerclops_iron_12001_a21_preflight_0 life=0 maxHp=20.0 hp=20.0 manaCrystals=0 mana=20.000 maxMana=20 dimension=ResourceKey[minecraft:dimension / minecraft:overworld] gameTick=18988 cooldowns=0 actor=7d0fba1a ground=true fire=-20 lastAttacker=false effects=0 motion=0.0000,-0.0784,0.0000
+[16:06:43] [Server thread/INFO] [minecraft/MinecraftServer]: Summoned new Deerclops
+[16:07:02] [Server thread/INFO] [minecraft/MinecraftServer]: Dev was slain by Deerclops
+[16:07:02] [Server thread/INFO] [minecraft/MinecraftServer]: Dev has 1 [bdeath]
+[16:07:02] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Dev was slain by Deerclops
+RIFTBOUND_SURVIVAL_INPUT attacks=25 castInputs=0 foodInputs=0 noTargetSamples=6 moonPartEligibleSamples=0
+PROGRESSION_PROBE deerclops_iron_12001_a21_end life=0 maxHp=20.0 hp=20.0 manaCrystals=0 mana=20.000 maxMana=20 dimension=ResourceKey[minecraft:dimension / minecraft:overworld] gameTick=19417 cooldowns=0 actor=7c15f806 ground=true fire=-20 lastAttacker=false effects=0 motion=0.0000,-0.0784,0.0000
+PROGRESSION_PROBE deerclops_diamond_12001_a22_preflight_0 life=0 maxHp=20.0 hp=20.0 manaCrystals=0 mana=20.000 maxMana=20 dimension=ResourceKey[minecraft:dimension / minecraft:overworld] gameTick=19506 cooldowns=0 actor=fbe3d0a ground=true fire=-20 lastAttacker=false effects=0 motion=0.0000,-0.0784,0.0000
+[16:07:09] [Server thread/INFO] [minecraft/MinecraftServer]: Summoned new Deerclops
+[16:07:40] [Server thread/INFO] [minecraft/MinecraftServer]: Dev has 1 [bkill]
+[16:07:41] [Server thread/INFO] [minecraft/MinecraftServer]: Dev has 1 [bkill]
+[16:07:43] [Server thread/INFO] [minecraft/MinecraftServer]: Dev has 1 [bkill]
+RIFTBOUND_SURVIVAL_INPUT attacks=47 castInputs=0 foodInputs=0 noTargetSamples=0 moonPartEligibleSamples=0
+PROGRESSION_PROBE deerclops_diamond_12001_a22_end life=0 maxHp=20.0 hp=6.416666 manaCrystals=0 mana=20.000 maxMana=20 dimension=ResourceKey[minecraft:dimension / minecraft:overworld] gameTick=20221 cooldowns=0 actor=fbe3d0a ground=true fire=-20 lastAttacker=false effects=0 motion=0.0000,-0.0784,0.0000
+[16:07:44] [Server thread/INFO] [minecraft/MinecraftServer]: Dev has 1 [bkill]
+PROGRESSION_PROBE deerclops_enchanted_diamond_12001_a23_preflight_0 life=0 maxHp=20.0 hp=20.0 manaCrystals=0 mana=20.000 maxMana=20 dimension=ResourceKey[minecraft:dimension / minecraft:overworld] gameTick=20310 cooldowns=0 actor=731d6156 ground=true fire=-20 lastAttacker=false effects=0 motion=0.0000,-0.0784,0.0000
+[16:07:49] [Server thread/INFO] [minecraft/MinecraftServer]: Summoned new Deerclops
+RIFTBOUND_SURVIVAL_INPUT attacks=68 castInputs=0 foodInputs=0 noTargetSamples=0 moonPartEligibleSamples=0
+PROGRESSION_PROBE deerclops_enchanted_diamond_12001_a23_end life=0 maxHp=20.0 hp=15.142662 manaCrystals=0 mana=20.000 maxMana=20 dimension=ResourceKey[minecraft:dimension / minecraft:overworld] gameTick=21296 cooldowns=0 actor=731d6156 ground=true fire=-20 lastAttacker=true effects=1 motion=0.0000,-0.0784,0.0000
+PROGRESSION_PROBE deerclops_netherite_12001_a24_preflight_0 life=0 maxHp=20.0 hp=20.0 manaCrystals=0 mana=20.000 maxMana=20 dimension=ResourceKey[minecraft:dimension / minecraft:overworld] gameTick=21509 cooldowns=0 actor=69785d2c ground=true fire=-20 lastAttacker=false effects=0 motion=0.0000,-0.0784,0.0000
+[16:08:49] [Server thread/INFO] [minecraft/MinecraftServer]: Summoned new Deerclops
+[16:09:24] [Server thread/INFO] [minecraft/MinecraftServer]: Dev has 1 [bdeath]
+RIFTBOUND_SURVIVAL_INPUT attacks=49 castInputs=0 foodInputs=0 noTargetSamples=10 moonPartEligibleSamples=0
+PROGRESSION_PROBE deerclops_netherite_12001_a24_end life=0 maxHp=20.0 hp=20.0 manaCrystals=0 mana=20.000 maxMana=20 dimension=ResourceKey[minecraft:dimension / minecraft:overworld] gameTick=22251 cooldowns=0 actor=55824763 ground=true fire=-20 lastAttacker=false effects=0 motion=0.0000,-0.0784,0.0000
+PROGRESSION_PROBE deerclops_mod_melee_12001_a25_preflight_0 life=0 maxHp=20.0 hp=20.0 manaCrystals=0 mana=20.000 maxMana=20 dimension=ResourceKey[minecraft:dimension / minecraft:overworld] gameTick=22339 cooldowns=0 actor=1985f952 ground=true fire=-20 lastAttacker=false effects=0 motion=0.0000,-0.0784,0.0000
+[16:09:31] [Server thread/INFO] [minecraft/MinecraftServer]: Summoned new Deerclops
+[16:10:11] [Server thread/INFO] [minecraft/MinecraftServer]: Dev was slain by Deerclops
+[16:10:11] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Dev was slain by Deerclops
+[16:10:12] [Server thread/INFO] [minecraft/MinecraftServer]: Dev has 1 [bdeath]
+RIFTBOUND_SURVIVAL_INPUT attacks=57 castInputs=0 foodInputs=0 noTargetSamples=18 moonPartEligibleSamples=0
+PROGRESSION_PROBE deerclops_mod_melee_12001_a25_end life=0 maxHp=20.0 hp=20.0 manaCrystals=0 mana=20.000 maxMana=20 dimension=ResourceKey[minecraft:dimension / minecraft:overworld] gameTick=23200 cooldowns=0 actor=78b173fb ground=true fire=-20 lastAttacker=false effects=0 motion=0.0000,-0.0784,0.0000
+PROGRESSION_PROBE deerclops_mod_magic_12001_a26_preflight_0 life=0 maxHp=20.0 hp=20.0 manaCrystals=0 mana=20.000 maxMana=20 dimension=ResourceKey[minecraft:dimension / minecraft:overworld] gameTick=23413 cooldowns=0 actor=3b2576ea ground=true fire=-20 lastAttacker=false effects=0 motion=0.0000,-0.0784,0.0000
+[16:10:24] [Server thread/INFO] [minecraft/MinecraftServer]: Summoned new Deerclops
+[16:10:58] [Server thread/INFO] [minecraft/MinecraftServer]: Dev was slain by Deerclops
+[16:10:58] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Dev was slain by Deerclops
+[16:10:59] [Server thread/INFO] [minecraft/MinecraftServer]: Dev has 1 [bdeath]
+RIFTBOUND_SURVIVAL_INPUT attacks=0 castInputs=69 foodInputs=0 noTargetSamples=27 moonPartEligibleSamples=0
+PROGRESSION_PROBE deerclops_mod_magic_12001_a26_end life=0 maxHp=20.0 hp=20.0 manaCrystals=0 mana=20.000 maxMana=20 dimension=ResourceKey[minecraft:dimension / minecraft:overworld] gameTick=24153 cooldowns=0 actor=7c92f09a ground=true fire=-20 lastAttacker=false effects=0 motion=0.0000,-0.0784,0.0000
+[16:11:02] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved

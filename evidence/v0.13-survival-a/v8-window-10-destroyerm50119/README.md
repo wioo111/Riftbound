@@ -1,0 +1,3 @@
+## Window 10: Destroyer pool on seed -50119
+
+Six fixed survival loadouts were verified from separately cloned natural test worlds. Candidate A only, not final v0.13. All six use the frozen v8 driver, exact same identity, and are contiguous in the immutable canonical prefix after 138. Result: 6 policy_timeout. A verified policy timeout records an actual time-threshold exit with the trial root still live; it is neither a win nor an attributed death. Independent qualification runs and the drowned Brain dry-cave hold remain excluded. Raw receipt excerpts, exact per-case log hashes, launch/owner and results are preserved separately in the archive. 144-row canonical SHA256: 8676389be6c9848209bfc341eeca66e7055dd6f771dc40d4a5bb3a06fa5436c5.

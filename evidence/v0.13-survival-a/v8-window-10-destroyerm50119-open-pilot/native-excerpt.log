@@ -1,0 +1,12 @@
+[23:13:11] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher running: args [--username, Dev, --uuid, 0e99911c96e2352183e0a87f2e822e8b, --accessToken, ????????, --userType, legacy, --quickPlaySingleplayer, CombatLab, --version, 1.20.1-forge-47.3.0, --versionType, release, --gameDir, A:\Riftbound-v013\survival\.local\v8-window10-destroyerm50119-fixture-gates\open\combat--50119, --assetsDir, A:\bosswow\.local\cache\caches\forge_gradle\assets, --assetIndex, 5, --width, 1120, --height, 700, --launchTarget, forgeclient, --fml.forgeVersion, 47.3.0, --fml.mcVersion, 1.20.1, --fml.forgeGroup, net.minecraftforge, --fml.mcpVersion, 20230612.114412]
+[23:13:11] [main/WARN] [ne.mi.fm.lo.FMLConfig/CORE]: Configuration file A:\Riftbound-v013\survival\.local\v8-window10-destroyerm50119-fixture-gates\open\combat--50119\config\fml.toml is not correct. Correcting
+[23:13:14] [main/INFO] [cp.mo.mo.LaunchServiceHandler/MODLAUNCHER]: Launching target 'forgeclient' with arguments [--version, 1.20.1-forge-47.3.0, --gameDir, A:\Riftbound-v013\survival\.local\v8-window10-destroyerm50119-fixture-gates\open\combat--50119, --assetsDir, A:\bosswow\.local\cache\caches\forge_gradle\assets, --uuid, 0e99911c96e2352183e0a87f2e822e8b, --username, Dev, --accessToken, ????????, --userType, legacy, --quickPlaySingleplayer, CombatLab, --versionType, release, --assetIndex, 5, --width, 1120, --height, 700]
+[23:13:24] [modloading-worker-0/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Configuration file A:\Riftbound-v013\survival\.local\v8-window10-destroyerm50119-fixture-gates\open\combat--50119\config\forge-client.toml is not correct. Correcting
+[23:13:37] [Server thread/INFO] [minecraft/MinecraftServer]: Seed: [-50119]
+PROGRESSION_PROBE command=-50119 seed
+[23:14:13] [Server thread/INFO] [minecraft/MinecraftServer]: Set the time to 18000
+PROGRESSION_PROBE command=18000 time set 18000
+[23:14:19] [Server thread/INFO] [minecraft/MinecraftServer]: The Destroyer has the following entity data: [I; 1800922961, -517389172, -1230477549, 1445343688]
+[23:15:10] [Server thread/INFO] [minecraft/MinecraftServer]: The time is 18000
+PROGRESSION_PROBE command=18000 time query daytime
+[23:15:12] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved

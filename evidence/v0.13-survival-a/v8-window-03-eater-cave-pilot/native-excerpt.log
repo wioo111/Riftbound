@@ -1,0 +1,15 @@
+PROGRESSION_PROBE command=12001 seed
+[18:48:43] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 64.500000, 32.000000, 0.500000
+PROGRESSION_PROBE command=1 execute in minecraft:overworld run tp Dev 64.5 32 0.5 0 0
+[18:49:13] [Server thread/INFO] [minecraft/MinecraftServer]: Set the time to 18000
+PROGRESSION_PROBE command=18000 time set 18000
+[18:49:13] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 64.500000, 32.000000, 0.500000
+PROGRESSION_PROBE command=1 execute in minecraft:overworld run tp Dev 64.5 32 0.5 0 0
+[18:49:24] [Server thread/INFO] [minecraft/MinecraftServer]: Summoned new Eater of Worlds
+PROGRESSION_PROBE command=1 execute in minecraft:overworld run summon riftbound:eater_of_worlds 64.5 32 9.5 {Tags:["bench_trial","bench_attempt_1"]}
+[18:49:25] [Server thread/INFO] [minecraft/MinecraftServer]: Eater of Worlds has the following entity data: [I; 889269069, 1319128490, -1402920942, -1398385398]
+[18:50:00] [Server thread/INFO] [minecraft/MinecraftServer]: Dev was slain by Eater Segment
+[18:50:00] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Dev was slain by Eater Segment
+[18:50:04] [Server thread/INFO] [minecraft/MinecraftServer]: The time is 18000
+PROGRESSION_PROBE command=18000 time query daytime
+[18:50:06] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved

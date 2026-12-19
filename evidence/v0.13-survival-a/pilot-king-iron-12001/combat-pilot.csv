@@ -1,0 +1,2 @@
+boss,kit,seed,status,arena,elapsed_wall_s,sample_id,start_tick,end_tick,elapsed_server_ticks,start_hp,start_max_hp,start_mp,start_max_mp,start_cooldowns,attempt,note,log_file,log_start_bytes,log_end_bytes
+king_slime,iron,12001,victory,open,21.422,king_slime_iron_12001,841,1278,437,20.0,20.0,20.0,20.0,0,1,,pilot-26390bc-12001.log,22338,41620

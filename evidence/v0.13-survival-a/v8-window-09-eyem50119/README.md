@@ -1,0 +1,2 @@
+# Seed -50119: six certified Eye of Cthulhu cases
+Five fixed kits produced certified native victories. Mod magic reached the frozen strategy timeout and is not a defeat. Every result came from a clean independent clone; the genuine previous seed-specific pilot remained excluded. The 120 previous entries are intact; official count 126/180. Evidence preserves same-fight native roots, raw log source hashes and end receipts.

@@ -1,0 +1,38 @@
+PROGRESSION_PROBE candidate_recipes_clean_20_20 life=0 maxHp=20.0 hp=20.0 manaCrystals=0 mana=20.000 maxMana=20 dimension=ResourceKey[minecraft:dimension / minecraft:overworld] gameTick=1871 cooldowns=0 actor=4fa93401 ground=true fire=-20 lastAttacker=false effects=0 motion=0.0000,-0.0784,0.0000
+PROGRESSION_PROBE command=0 recipe take Dev riftbound:rimeblade
+PROGRESSION_PROBE command=1 execute unless entity @a[name=Dev,advancements={riftbound:recipes/rimeblade=true}]
+PROGRESSION_PROBE command=0 recipe take Dev riftbound:prism_lance
+PROGRESSION_PROBE command=1 execute unless entity @a[name=Dev,advancements={riftbound:recipes/prism_lance=true}]
+PROGRESSION_PROBE command=1 execute unless entity @a[name=Dev,advancements={riftbound:recipes/rimeblade=true}]
+PROGRESSION_PROBE command=1 execute unless entity @a[name=Dev,advancements={riftbound:icebreaker=true}]
+PROGRESSION_PROBE command=1 execute unless entity @a[name=Dev,advancements={riftbound:stop_the_machine=true}]
+PROGRESSION_PROBE command=0 clear Dev riftbound:glacier_heart 0
+PROGRESSION_PROBE command=1 summon minecraft:item 128.5 201.01 0.15 {Item:{id:"riftbound:glacier_heart",Count:1b}}
+PROGRESSION_PROBE command=1 clear Dev riftbound:glacier_heart 0
+PROGRESSION_PROBE command=1 execute if entity @a[name=Dev,advancements={riftbound:recipes/rimeblade=true}]
+PROGRESSION_PROBE command=1 execute unless entity @a[name=Dev,advancements={riftbound:icebreaker=true}]
+PROGRESSION_PROBE command=1 execute unless entity @a[name=Dev,advancements={riftbound:stop_the_machine=true}]
+PROGRESSION_PROBE command=1 execute unless entity @a[name=Dev,advancements={riftbound:recipes/prism_lance=true}]
+PROGRESSION_PROBE command=1 clear Dev riftbound:rimeblade 0
+PROGRESSION_PROBE command=0 clear Dev riftbound:glacier_heart 0
+[16:47:32] [Server thread/INFO] [minecraft/MinecraftServer]: Dev has the following entity data: [{Slot: 8b, id: "riftbound:rimeblade", Count: 1b, tag: {Damage: 0}}]
+PROGRESSION_PROBE candidate_rimeblade_before_sneak life=0 maxHp=20.0 hp=20.0 manaCrystals=0 mana=20.000 maxMana=20 dimension=ResourceKey[minecraft:dimension / minecraft:overworld] gameTick=2145 cooldowns=0 actor=4fa93401 ground=true fire=-20 lastAttacker=false effects=0 motion=0.0000,-0.0784,0.0000
+PROGRESSION_PROBE command=1 execute as Dev if predicate riftbound_qa:sneaking
+PROGRESSION_PROBE command=1 execute as Dev if predicate riftbound_qa:sneaking
+PROGRESSION_PROBE candidate_rimeblade_after_insufficient_sneak life=0 maxHp=20.0 hp=20.0 manaCrystals=0 mana=20.000 maxMana=20 dimension=ResourceKey[minecraft:dimension / minecraft:overworld] gameTick=2180 cooldowns=0 actor=4fa93401 ground=true fire=-20 lastAttacker=false effects=0 motion=0.0000,-0.0784,0.0000
+PROGRESSION_PROBE command=1 clear Dev riftbound:rimeblade 0
+[16:47:36] [Server thread/INFO] [minecraft/MinecraftServer]: Dev has the following entity data: {id: "riftbound:rimeblade", Count: 1b, tag: {Damage: 0}}
+PROGRESSION_PROBE command=3 data get entity Dev SelectedItem
+PROGRESSION_PROBE command=1 execute unless entity @a[name=Dev,advancements={riftbound:recipes/prism_lance=true}]
+PROGRESSION_PROBE command=1 execute unless entity @a[name=Dev,advancements={riftbound:icebreaker=true}]
+PROGRESSION_PROBE command=1 execute unless entity @a[name=Dev,advancements={riftbound:stop_the_machine=true}]
+PROGRESSION_PROBE command=0 clear Dev riftbound:destroyer_prism 0
+PROGRESSION_PROBE command=1 summon minecraft:item 128.5 201.01 0.15 {Item:{id:"riftbound:destroyer_prism",Count:1b}}
+PROGRESSION_PROBE command=1 clear Dev riftbound:destroyer_prism 0
+PROGRESSION_PROBE command=1 execute if entity @a[name=Dev,advancements={riftbound:recipes/prism_lance=true}]
+PROGRESSION_PROBE command=1 execute unless entity @a[name=Dev,advancements={riftbound:icebreaker=true}]
+PROGRESSION_PROBE command=1 execute unless entity @a[name=Dev,advancements={riftbound:stop_the_machine=true}]
+PROGRESSION_PROBE command=1 execute if entity @a[name=Dev,advancements={riftbound:recipes/rimeblade=true}]
+PROGRESSION_PROBE command=1 clear Dev riftbound:prism_lance 0
+PROGRESSION_PROBE command=0 clear Dev riftbound:destroyer_prism 0
+[16:47:51] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved

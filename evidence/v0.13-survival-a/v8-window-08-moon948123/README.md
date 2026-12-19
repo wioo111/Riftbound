@@ -1,0 +1,2 @@
+# Seed 948123: six certified Moon Lord cases in the actual End
+The six fixed kits produced five authentic victories and one directly attributable defeat (mod magic). Every trial ran on an independent exact-candidate clone in the actual End; the separate qualification was not scored. Evidence binds the same trial's native root and outcomes and preserves the 108 prior records. Official total 114/180. The result does not prove every phase's timing or performance in unrestricted human play.

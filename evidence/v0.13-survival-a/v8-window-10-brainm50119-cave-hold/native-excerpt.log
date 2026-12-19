@@ -1,0 +1,21 @@
+[23:11:03] [Server thread/INFO] [minecraft/MinecraftServer]: Generating keypair
+[23:11:10] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 64.500000, 33.000000, 0.500000
+PROGRESSION_PROBE command=1 execute in minecraft:overworld run tp Dev 64.5 33 0.5 0 0
+PROGRESSION_PROBE command=15234 execute in minecraft:overworld run fill 49 32 -15 79 47 15 minecraft:air
+[23:11:16] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 64.500000, 32.000000, 0.500000
+PROGRESSION_PROBE command=1 execute in minecraft:overworld run tp Dev 64.5 32 0.5 0 0
+[23:11:45] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 64.500000, 32.000000, 0.500000
+PROGRESSION_PROBE command=1 execute in minecraft:overworld run tp Dev 64.5 32 0.5 0 0
+PROGRESSION_PROBE brain_of_cthulhu_iron_n50119_a1_start life=0 maxHp=20.0 hp=20.0 manaCrystals=0 mana=20.000 maxMana=20 dimension=ResourceKey[minecraft:dimension / minecraft:overworld] gameTick=864 cooldowns=0 actor=49b52cd7 ground=true fire=-20 lastAttacker=false effects=0 motion=0.0000,-0.0050,0.0000
+PROGRESSION_PROBE command=270 data get entity Dev Air
+PROGRESSION_PROBE brain_of_cthulhu_iron_n50119_a1_metrics_start life=0 maxHp=20.0 hp=20.0 manaCrystals=0 mana=20.000 maxMana=20 dimension=ResourceKey[minecraft:dimension / minecraft:overworld] gameTick=875 cooldowns=0 actor=49b52cd7 ground=true fire=-20 lastAttacker=false effects=0 motion=0.0000,-0.0050,0.0000
+PROGRESSION_PROBE command=1 execute in minecraft:overworld run summon riftbound:brain_of_cthulhu 64.5 32 9.5 {Tags:["bench_trial","bench_attempt_1"]}
+PROGRESSION_PROBE brain_of_cthulhu_iron_n50119_a1_metrics_1368 life=0 maxHp=20.0 hp=5.000001 manaCrystals=0 mana=20.000 maxMana=20 dimension=ResourceKey[minecraft:dimension / minecraft:overworld] gameTick=1395 cooldowns=0 actor=49b52cd7 ground=true fire=-20 lastAttacker=false effects=0 motion=0.0000,-0.0050,0.0000
+PROGRESSION_PROBE command=1427 execute in minecraft:overworld run time query gametime
+[23:12:18] [Server thread/INFO] [minecraft/MinecraftServer]: Dev drowned
+[23:12:18] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Dev drowned
+PROGRESSION_PROBE command=1466 execute in minecraft:overworld run time query gametime
+PROGRESSION_PROBE command=1 scoreboard players get Dev bdeath
+PROGRESSION_PROBE command=1486 execute in minecraft:overworld run time query gametime
+PROGRESSION_PROBE command=300 data get entity Dev Air
+[23:12:24] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved

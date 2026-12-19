@@ -1,0 +1,2 @@
+# Seed 948123: six certified King Slime open-fixture cases
+Five cases were certified victories and one, mod magic, reached the predeclared strategy timeout without proof of death. All six used independent clean clones from the 948123 template. The native qualifier remained unscored, and every one of the 84 preceding rows is unchanged. Official cohort total is now 90/180: 57 victories, 17 direct attributable deaths, 16 strategy timeouts. These outcomes describe a fixed scripted trial, not population rates for players.

@@ -1,0 +1,2 @@
+# Seed 948123: King Slime independent open-arena qualification — not scored
+The exact candidate verified native seed 948123 and the fixed open fixture at native time 18000. A unique owned King Slime yielded a native victory after 452 actual game ticks. The independent pilot saved all dimensions and exited 0; it never enters the official ledger. The scoped addendum only selects the six preregistered seed-948123 King Slime keys; it preserves all 84 prior certified results and the frozen outcome policy.

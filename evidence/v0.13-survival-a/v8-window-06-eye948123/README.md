@@ -1,0 +1,2 @@
+# Seed 948123: six certified Eye of Cthulhu open-fixture trials
+Five of six distinct frozen cases produced an authentic victory; the mod-magic case reached the scripted strategy time limit, not defeat. Every case used an independent clean seed-948123 clone, the same pinned A package and the unchanged scoring protocol. The separate previous qualifying runtime was not scored. All 72 preexisting entries stayed intact; the cohort now contains 78/180. These observations do not imply human progression balance or prove spell hit rate.

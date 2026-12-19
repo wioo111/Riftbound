@@ -1,0 +1,10 @@
+PROGRESSION_PROBE command=300 data get entity Dev Air
+PROGRESSION_PROBE command=0 execute in minecraft:overworld run data get entity @e[type=riftbound:eidolon_wyrm,tag=bench_trial,tag=bench_attempt_1,nbt={UUID:[I;-1377656316,1023102475,-1605648074,2114788489,limit=1]},limit=1] EidolonPhase
+PROGRESSION_PROBE command=0 execute in minecraft:overworld run data get entity @e[type=riftbound:eidolon_wyrm,tag=bench_trial,tag=bench_attempt_1,nbt={UUID:[I;-1377656316,1023102475,-1605648074,2114788489,limit=1]},limit=1] Health
+PROGRESSION_PROBE command=3 data get entity Dev Pos
+PROGRESSION_PROBE command=300 data get entity Dev Air
+PROGRESSION_PROBE command=0 execute in minecraft:overworld run data get entity @e[type=riftbound:eidolon_wyrm,tag=bench_trial,tag=bench_attempt_1,nbt={UUID:[I;-1377656316,1023102475,-1605648074,2114788489,limit=1]},limit=1] EidolonPhase
+PROGRESSION_PROBE command=0 execute in minecraft:overworld run data get entity @e[type=riftbound:eidolon_wyrm,tag=bench_trial,tag=bench_attempt_1,nbt={UUID:[I;-1377656316,1023102475,-1605648074,2114788489,limit=1]},limit=1] Health
+PROGRESSION_PROBE command=3 data get entity Dev Pos
+PROGRESSION_PROBE command=300 data get entity Dev Air
+PROGRESSION_PROBE command=0 execute in minecraft:overworld run data get entity @e[type=riftbound:eidolon_wyrm,tag=bench_trial,tag=bench_attempt_1,nbt={UUID:[I;-1377656316,1023102475,-1605648074,2114788489,limit=1]},limit=1] EidolonPhase

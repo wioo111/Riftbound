@@ -1,0 +1,29 @@
+{
+  "native_saved_interiors": {
+    "minecraft:air": 7569
+  },
+  "outside_observed_unmodified": {
+    "minecraft:air": 7,
+    "minecraft:andesite": 52,
+    "minecraft:coal_ore": 14,
+    "minecraft:copper_ore": 5,
+    "minecraft:diorite": 79,
+    "minecraft:dirt": 10,
+    "minecraft:granite": 18,
+    "minecraft:grass_block{'snowy': 'false'}": 1,
+    "minecraft:gravel": 18,
+    "minecraft:sand": 2,
+    "minecraft:stone": 756,
+    "minecraft:water{'level': '0'}": 190
+  },
+  "reference_upper": {
+    "minecraft:air": 7569
+  },
+  "regions": {
+    "r.0.-1.mca": "fec853ac84d707d9666494ec5f5c3a0ab89fc2347a9baf8cd93ec87897a482d9",
+    "r.0.0.mca": "fc5b2bfd924a836fe9f0bb290078099d511ffd88989a9ad3bf2852bd82e5d921"
+  },
+  "wall_floor_roof_seams": {
+    "minecraft:stone": 1320
+  }
+}

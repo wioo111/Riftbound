@@ -1,0 +1,2 @@
+Recipe book confirmed for the two filtered target recipes: ['riftbound:prism_lance', 'riftbound:rimeblade']
+Actual final inventory: [('riftbound:prism_lance', 1, 0), ('riftbound:rimeblade', 1, 0)]

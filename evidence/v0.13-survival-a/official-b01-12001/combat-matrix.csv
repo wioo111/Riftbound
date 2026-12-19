@@ -1,0 +1,4 @@
+boss,kit,seed,status,arena,elapsed_wall_s,sample_id,start_tick,end_tick,elapsed_server_ticks,limit_ticks,start_hp,start_max_hp,start_mp,start_max_mp,start_cooldowns,attempt,note,log_file,log_start_bytes,log_end_bytes
+king_slime,iron,12001,victory,open,23.313,king_slime_iron_12001,841,1317,476,900,20.0,20.0,20.0,20.0,0,1,,official-12001-b01.log,22254,41993
+moon_lord,mod_magic,12001,invalid_fixture,end,,moon_lord_mod_magic_12001,,,,,,,,,,2,"execute in minecraft:the_end run execute if block 0 95 0 minecraft:stone: expected 1, got 0",official-12001-b01.log,43540,46641
+eidolon_wyrm,iron,12001,player_death,water,38.881,eidolon_wyrm_iron_12001,1931,2719,788,1800,20.0,20.0,20.0,20.0,0,3,,official-12001-b01.log,48188,78118

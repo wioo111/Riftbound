@@ -1,0 +1,56 @@
+[23:47:31] [Server thread/INFO] [minecraft/MinecraftServer]: Seed: [-50119]
+PROGRESSION_PROBE command=-50119 seed
+PROGRESSION_PROBE command=1 execute in minecraft:the_end run execute if block 512 95 512 minecraft:stone
+PROGRESSION_PROBE command=1 execute in minecraft:the_end run execute if block 512 95 512 minecraft:stone
+[23:48:07] [Server thread/INFO] [minecraft/MinecraftServer]: Set the time to 18000
+PROGRESSION_PROBE command=1 execute in minecraft:the_end run execute if block 512 95 512 minecraft:stone
+PROGRESSION_PROBE command=1 execute in minecraft:the_end run execute if entity @e[type=riftbound:moon_lord,tag=bench_trial]
+PROGRESSION_PROBE command=1 execute in minecraft:the_end run execute if entity @e[type=riftbound:moon_lord,tag=bench_trial]
+PROGRESSION_PROBE command=1 execute in minecraft:the_end run execute if entity @e[type=riftbound:moon_lord,tag=bench_trial,tag=bench_attempt_1,nbt={UUID:[I;-825559190,-1176942148,-1280902728,-1494444855]}]
+[23:48:17] [Server thread/INFO] [minecraft/MinecraftServer]: Can't insert TAG_String into TAG_Int_Array
+[23:48:17] [Server thread/INFO] [minecraft/MinecraftServer]: Can't insert TAG_String into TAG_Int_Array
+[23:48:17] [Server thread/INFO] [minecraft/MinecraftServer]: Can't insert TAG_String into TAG_Int_Array
+[23:48:17] [Server thread/INFO] [minecraft/MinecraftServer]: Can't insert TAG_String into TAG_Int_Array
+[23:48:17] [Server thread/INFO] [minecraft/MinecraftServer]: Can't insert TAG_String into TAG_Int_Array
+[23:48:22] [Server thread/INFO] [minecraft/MinecraftServer]: Can't insert TAG_String into TAG_Int_Array
+[23:48:22] [Server thread/INFO] [minecraft/MinecraftServer]: Can't insert TAG_String into TAG_Int_Array
+[23:48:22] [Server thread/INFO] [minecraft/MinecraftServer]: Can't insert TAG_String into TAG_Int_Array
+[23:48:22] [Server thread/INFO] [minecraft/MinecraftServer]: Can't insert TAG_String into TAG_Int_Array
+[23:48:22] [Server thread/INFO] [minecraft/MinecraftServer]: Can't insert TAG_String into TAG_Int_Array
+[23:48:27] [Server thread/INFO] [minecraft/MinecraftServer]: Can't insert TAG_String into TAG_Int_Array
+[23:48:27] [Server thread/INFO] [minecraft/MinecraftServer]: Can't insert TAG_String into TAG_Int_Array
+[23:48:27] [Server thread/INFO] [minecraft/MinecraftServer]: Can't insert TAG_String into TAG_Int_Array
+[23:48:27] [Server thread/INFO] [minecraft/MinecraftServer]: Can't insert TAG_String into TAG_Int_Array
+[23:48:27] [Server thread/INFO] [minecraft/MinecraftServer]: Can't insert TAG_String into TAG_Int_Array
+[23:48:33] [Server thread/INFO] [minecraft/MinecraftServer]: Can't insert TAG_String into TAG_Int_Array
+[23:48:33] [Server thread/INFO] [minecraft/MinecraftServer]: Can't insert TAG_String into TAG_Int_Array
+[23:48:33] [Server thread/INFO] [minecraft/MinecraftServer]: Can't insert TAG_String into TAG_Int_Array
+[23:48:33] [Server thread/INFO] [minecraft/MinecraftServer]: Can't insert TAG_String into TAG_Int_Array
+[23:48:33] [Server thread/INFO] [minecraft/MinecraftServer]: Can't insert TAG_String into TAG_Int_Array
+[23:48:38] [Server thread/INFO] [minecraft/MinecraftServer]: Can't insert TAG_String into TAG_Int_Array
+[23:48:38] [Server thread/INFO] [minecraft/MinecraftServer]: Can't insert TAG_String into TAG_Int_Array
+[23:48:38] [Server thread/INFO] [minecraft/MinecraftServer]: Can't insert TAG_String into TAG_Int_Array
+[23:48:38] [Server thread/INFO] [minecraft/MinecraftServer]: Can't insert TAG_String into TAG_Int_Array
+[23:48:38] [Server thread/INFO] [minecraft/MinecraftServer]: Can't insert TAG_String into TAG_Int_Array
+[23:48:43] [Server thread/INFO] [minecraft/MinecraftServer]: Can't insert TAG_String into TAG_Int_Array
+[23:48:43] [Server thread/INFO] [minecraft/MinecraftServer]: Can't insert TAG_String into TAG_Int_Array
+[23:48:43] [Server thread/INFO] [minecraft/MinecraftServer]: Can't insert TAG_String into TAG_Int_Array
+[23:48:43] [Server thread/INFO] [minecraft/MinecraftServer]: Can't insert TAG_String into TAG_Int_Array
+[23:48:43] [Server thread/INFO] [minecraft/MinecraftServer]: Can't insert TAG_String into TAG_Int_Array
+[23:48:49] [Server thread/INFO] [minecraft/MinecraftServer]: Can't insert TAG_String into TAG_Int_Array
+[23:48:49] [Server thread/INFO] [minecraft/MinecraftServer]: Can't insert TAG_String into TAG_Int_Array
+[23:48:49] [Server thread/INFO] [minecraft/MinecraftServer]: Can't insert TAG_String into TAG_Int_Array
+[23:48:49] [Server thread/INFO] [minecraft/MinecraftServer]: Can't insert TAG_String into TAG_Int_Array
+[23:48:49] [Server thread/INFO] [minecraft/MinecraftServer]: Can't insert TAG_String into TAG_Int_Array
+[23:48:54] [Server thread/INFO] [minecraft/MinecraftServer]: Can't insert TAG_String into TAG_Int_Array
+[23:48:54] [Server thread/INFO] [minecraft/MinecraftServer]: Can't insert TAG_String into TAG_Int_Array
+[23:48:54] [Server thread/INFO] [minecraft/MinecraftServer]: Can't insert TAG_String into TAG_Int_Array
+[23:48:54] [Server thread/INFO] [minecraft/MinecraftServer]: Can't insert TAG_String into TAG_Int_Array
+[23:48:54] [Server thread/INFO] [minecraft/MinecraftServer]: Can't insert TAG_String into TAG_Int_Array
+[23:48:58] [Server thread/INFO] [minecraft/MinecraftServer]: Dev was slain by Moon Lord
+[23:48:59] [Server thread/INFO] [minecraft/MinecraftServer]: Can't insert TAG_String into TAG_Int_Array
+[23:48:59] [Server thread/INFO] [minecraft/MinecraftServer]: Can't insert TAG_String into TAG_Int_Array
+[23:48:59] [Server thread/INFO] [minecraft/MinecraftServer]: Can't insert TAG_String into TAG_Int_Array
+[23:48:59] [Server thread/INFO] [minecraft/MinecraftServer]: Can't insert TAG_String into TAG_Int_Array
+[23:48:59] [Server thread/INFO] [minecraft/MinecraftServer]: Can't insert TAG_String into TAG_Int_Array
+[23:49:06] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved

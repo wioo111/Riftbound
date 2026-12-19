@@ -1,0 +1,76 @@
+{
+  "-50119": {
+    "interior": {
+      "minecraft:air": 1981,
+      "minecraft:sand": 308,
+      "minecraft:water{'level': '1'}": 203,
+      "minecraft:water{'level': '2'}": 117,
+      "minecraft:water{'level': '3'}": 103,
+      "minecraft:water{'level': '4'}": 103,
+      "minecraft:water{'level': '5'}": 103,
+      "minecraft:water{'level': '6'}": 105,
+      "minecraft:water{'level': '7'}": 107,
+      "minecraft:water{'level': '8'}": 4439
+    },
+    "perimTop": {
+      "minecraft:air": 355,
+      "minecraft:sand": 12,
+      "minecraft:water{'level': '1'}": 34,
+      "minecraft:water{'level': '2'}": 7,
+      "minecraft:water{'level': '3'}": 5,
+      "minecraft:water{'level': '4'}": 5,
+      "minecraft:water{'level': '5'}": 4,
+      "minecraft:water{'level': '6'}": 4,
+      "minecraft:water{'level': '7'}": 4,
+      "minecraft:water{'level': '8'}": 290
+    },
+    "regionSha256": {
+      "r.0.-1.mca": "7137c10c89fac6a89dd65e63e6023dbe9a4f9f106218f55565d0e47d3fc0a517",
+      "r.0.0.mca": "bceeb199896ead4f5e7d3328fe5bd70358b9fb23e95e13070d90706199b29750"
+    }
+  },
+  "12001": {
+    "interior": {
+      "minecraft:air": 4751,
+      "minecraft:gravel": 126,
+      "minecraft:sand": 16,
+      "minecraft:water{'level': '1'}": 105,
+      "minecraft:water{'level': '2'}": 87,
+      "minecraft:water{'level': '3'}": 82,
+      "minecraft:water{'level': '4'}": 76,
+      "minecraft:water{'level': '5'}": 77,
+      "minecraft:water{'level': '6'}": 72,
+      "minecraft:water{'level': '7'}": 69,
+      "minecraft:water{'level': '8'}": 2108
+    },
+    "perimTop": {
+      "minecraft:air": 372,
+      "minecraft:gravel": 12,
+      "minecraft:water{'level': '1'}": 13,
+      "minecraft:water{'level': '2'}": 10,
+      "minecraft:water{'level': '3'}": 10,
+      "minecraft:water{'level': '4'}": 9,
+      "minecraft:water{'level': '5'}": 8,
+      "minecraft:water{'level': '6'}": 8,
+      "minecraft:water{'level': '7'}": 7,
+      "minecraft:water{'level': '8'}": 271
+    },
+    "regionSha256": {
+      "r.0.-1.mca": "e5b9925a8e46db08d20251e673f296552ab50f05e2cf866da0fc03d991671c5e",
+      "r.0.0.mca": "fdce5dd4591c8336cbdcbf122d4bfd130989ddfe937194f7a93765bd1f6167a6"
+    }
+  },
+  "948123": {
+    "interior": {
+      "minecraft:air": 7567,
+      "minecraft:gravel": 2
+    },
+    "perimTop": {
+      "minecraft:air": 720
+    },
+    "regionSha256": {
+      "r.0.-1.mca": "262f6939b0eb9dc3579125b111090de5d494d88a89b1351e6ffb5d2207bb7ca9",
+      "r.0.0.mca": "f5dd14c5a2a03e1ee6abbb3c950b06a545620fae57f41a73aa15259c1a5193e9"
+    }
+  }
+}

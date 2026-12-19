@@ -1,0 +1,5 @@
+# Dedicated disabled Eater QA artifact: W14 build-only receipt
+
+Separate Java17/Forge47.3 official reobfuscation of only the reviewed ServerStarted wrapper and disarmed origin helper. The new namespace contains six new classes and the existing six audited observer classes unchanged. These older classes are looked up solely to compare resource bytes. The disarmed wiring has no route to observer registration, commands, keys, attack, or any armed behavior. Mod package contains exactly 12 class files plus inspected Forge metadata. Bytecode inspection points at the actual Forge ModList, the dedicated disarmed origin helper and atomic file linking.
+
+This receipt proves compilation, remapping, exact packaging and release of the build JVM. It does not prove actual Forge loader startup, physical loaded-source resolution or two atomic runtime receipts. This archive contains no installable JAR and no production changes. Future standalone local boot evidence may be separate, after an independently reviewed no-input/save-stop launcher, with no gameplay pilot, observer extension, official table entry or stable behavior claim. Candidate A and canonical 155 remain unchanged.

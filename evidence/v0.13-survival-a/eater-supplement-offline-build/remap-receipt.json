@@ -1,0 +1,91 @@
+{
+  "candidateClassSha256": "056a1e7f92ef0a028d1413157ae51743e9b2e2c6f7a7604d75238dc346598ea4",
+  "candidateEaterEntry": "dev/riftbound/Eater.class",
+  "candidateSha256": "ed3a969f2db8fcc9b34824bc66d01ca14667668b8844e6feceaec1bf0008a63b",
+  "compileInputsSha256": "2f882cf67eb854f35958c42e1eae2d0fb4e2c221cbc2af461e1789c6cfc6fe13",
+  "mappedJarSha256": "fa4cd60645d9e0583836c759bd538f1575d2b028a3ccb1537327f96959e9ce9a",
+  "observerClassSha256": "5e16a50d7af78336620006618b1a4f6bd71bc4c185d4cbf1449ed138499a0aa8",
+  "observerRemappedAuditJarSha256": "0141ebf0182e40085dd14e14582739dca04c93e8a27edb7d19179f673c6b6245",
+  "preForgeDamageReferences": [
+    [
+      "net/minecraft/world/damagesource/DamageSource",
+      "getDirectEntity",
+      "()Lnet/minecraft/world/entity/Entity;"
+    ],
+    [
+      "net/minecraft/world/damagesource/DamageSource",
+      "getEntity",
+      "()Lnet/minecraft/world/entity/Entity;"
+    ],
+    [
+      "net/minecraft/world/damagesource/DamageSource",
+      "getMsgId",
+      "()Ljava/lang/String;"
+    ],
+    [
+      "net/minecraft/world/damagesource/DamageSource",
+      "is",
+      "(Lnet/minecraft/resources/ResourceKey;)Z"
+    ],
+    [
+      "net/minecraftforge/event/entity/living/LivingDeathEvent",
+      "getEntity",
+      "()Lnet/minecraft/world/entity/LivingEntity;"
+    ],
+    [
+      "net/minecraftforge/event/entity/living/LivingDeathEvent",
+      "getSource",
+      "()Lnet/minecraft/world/damagesource/DamageSource;"
+    ]
+  ],
+  "privateOwnerField": [
+    [
+      2,
+      "owner",
+      "Ldev/riftbound/Eater;"
+    ]
+  ],
+  "remapInputsSha256": "9dfa48266e1f3f62537b6197be22f5126ec7c406b56f9d23a73d5c4fd5cc6020",
+  "remappedClassEntries": {
+    "dev/riftbound/qa/observation/EaterContactObserverV2$Binding.class": "d4fa49e1352e5ed433c8029bddc9364dc481d3f9fb106ef320bdc20b43923e71",
+    "dev/riftbound/qa/observation/EaterContactObserverV2$CloseReceipt.class": "67c5cfb60620f596a9124102e3ecaddb142e8c6c1f58212a051e8c2713d53f48",
+    "dev/riftbound/qa/observation/EaterContactObserverV2$EventReceipt.class": "3fee64e0cbe7f2c0cea8d75a9c6184ada43c484f9cb1e3693305f6062104624f",
+    "dev/riftbound/qa/observation/EaterContactObserverV2$LoadIdentity.class": "fe1a9a1d12c204476261a7ae05b6953edb093dbe4af3c9abccefbaf0fa5e97ec",
+    "dev/riftbound/qa/observation/EaterContactObserverV2$Witness.class": "b3f500e68b47b671f1c652c033916b6113752ebe55ba1e5e347dbb6ac2d4d77e",
+    "dev/riftbound/qa/observation/EaterContactObserverV2.class": "5e16a50d7af78336620006618b1a4f6bd71bc4c185d4cbf1449ed138499a0aa8"
+  },
+  "remappedForgeDamageReferences": [
+    [
+      "net/minecraft/world/damagesource/DamageSource",
+      "m_19385_",
+      "()Ljava/lang/String;"
+    ],
+    [
+      "net/minecraft/world/damagesource/DamageSource",
+      "m_276093_",
+      "(Lnet/minecraft/resources/ResourceKey;)Z"
+    ],
+    [
+      "net/minecraft/world/damagesource/DamageSource",
+      "m_7639_",
+      "()Lnet/minecraft/world/entity/Entity;"
+    ],
+    [
+      "net/minecraft/world/damagesource/DamageSource",
+      "m_7640_",
+      "()Lnet/minecraft/world/entity/Entity;"
+    ],
+    [
+      "net/minecraftforge/event/entity/living/LivingDeathEvent",
+      "getEntity",
+      "()Lnet/minecraft/world/entity/LivingEntity;"
+    ],
+    [
+      "net/minecraftforge/event/entity/living/LivingDeathEvent",
+      "getSource",
+      "()Lnet/minecraft/world/damagesource/DamageSource;"
+    ]
+  ],
+  "sourceSha256": "6205faad99117d83dffa433aa485980565b64b724952a62f98d6824a05a34393",
+  "status": "javac + reobf class-only audit; not installable/tested"
+}

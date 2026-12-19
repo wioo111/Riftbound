@@ -1,0 +1,47 @@
+{
+  "approvedW13Remote": "2d867e90a3033abd04a17a83256512b5fd32c6463ce80c493669783ae757e6d9",
+  "hard": "2026-12-19T09:18:26.694107+00:00",
+  "priorRelease": {
+    "W13TerminalSha": "9bf0332d739a819cfed926f7fa716f5c70b09d75e2c8714ca28126f73512b572",
+    "canonicalSha": "9855cba38087f8235d43046ccc112ad73d76da6173f7f3dd4f03bfc060b3e719",
+    "pidsProvenGone": [
+      49172,
+      48952,
+      42044,
+      35196,
+      45456,
+      39152,
+      48540,
+      39676,
+      46112,
+      22260,
+      50160,
+      49308,
+      43040,
+      47368,
+      37452,
+      33064,
+      50168,
+      33132,
+      10996,
+      25504,
+      44760,
+      45744,
+      50048,
+      14640,
+      40320
+    ],
+    "primary": 155
+  },
+  "scopedOnly": "disarmed build-only; native boot separately guarded",
+  "sourceHashes": {
+    "DisarmedOriginSupplement.java": "2d586a85bbc5cd6cc4b52f2016bd90273acb30420a2e12f666feacee0128095e",
+    "EaterObserverQaMod.java": "461f604d9a2793c24c0605dbd462d0b45c631e815c1d5878209a6c6e9862b9d1",
+    "compile-inputs.json": "2f882cf67eb854f35958c42e1eae2d0fb4e2c221cbc2af461e1789c6cfc6fe13",
+    "disarmed_boot.py": "1861584419a4d3eca04f3a5b6390649d8a3a751d2b4bc8e162322244c630b52d",
+    "mods.toml": "2903a158255f7bfc03f159802ef0209206c8f0b8d3017568488fd1dfd39c279b",
+    "observer-reobf-audit.jar": "0141ebf0182e40085dd14e14582739dca04c93e8a27edb7d19179f673c6b6245",
+    "remap-inputs.json": "9dfa48266e1f3f62537b6197be22f5126ec7c406b56f9d23a73d5c4fd5cc6020"
+  },
+  "start": "2026-12-19T08:43:26.694107+00:00"
+}

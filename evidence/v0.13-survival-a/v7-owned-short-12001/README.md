@@ -1,0 +1,7 @@
+# Independent battle pilot after separate corpse positive control
+
+A separate clean no-sentinel save made one real seed 12001, Forge 47.3.0 open-arena battle with iron kit against Froststone Guardian. Exact native root UUID 08c8b62f-e9ea-4781-a56a-7ed6e0ac5dee. The native death line attributed the outcome to Froststone Guardian. Raw damage-taken scoreboard started 0 and ended 370; the last confirmed same-player living sample was HP 3.54 at game tick 2999. Post-respawn HP/terminal equipment use and successful mana debits were not proven and are unavailable.
+
+During the immediate post-death respawn, the same root was not observable from the current loaded area. After returning to the verified open arena, the same UUID was read again. The driver treated the temporary invisibility as lost ownership, then refused to modify the remaining root and safely excluded the diamond attempt before combat. This preserves the precise distinction: the root was unavailable to the selector at the endpoint and reappeared at the same QA arena. The clip is not a completed consecutive two-case or multi-arena pass.
+
+At 16:53:05 all dimensions were saved, launcher exit 0, Forge 26484, launcher 37176 and supervisor 34928 gone; QA lock independently acquired/released. No other arenas or long run were started. Pilot CSV SHA-256 07d2902af700839d1d418a80f25aefd459ce60702297ef051e4713f21bc52b9b. Full raw log 3541d35eae02105911e9ee43b256dd2f15e2e24e62980893ad18fa328048a425. This result does not enter a formal cohort.

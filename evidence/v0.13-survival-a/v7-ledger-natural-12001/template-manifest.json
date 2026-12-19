@@ -1,0 +1,142 @@
+{
+  "actual_world_settings": {
+    "DayTime": 18000,
+    "Difficulty": 2,
+    "GameRules": {
+      "announceAdvancements": "true",
+      "blockExplosionDropDecay": "true",
+      "commandBlockOutput": "true",
+      "commandModificationBlockLimit": "32768",
+      "disableElytraMovementCheck": "false",
+      "disableRaids": "false",
+      "doDaylightCycle": "false",
+      "doEntityDrops": "true",
+      "doFireTick": "true",
+      "doImmediateRespawn": "false",
+      "doInsomnia": "true",
+      "doLimitedCrafting": "false",
+      "doMobLoot": "true",
+      "doMobSpawning": "false",
+      "doPatrolSpawning": "true",
+      "doTileDrops": "true",
+      "doTraderSpawning": "true",
+      "doVinesSpread": "true",
+      "doWardenSpawning": "true",
+      "doWeatherCycle": "false",
+      "drowningDamage": "true",
+      "fallDamage": "true",
+      "fireDamage": "true",
+      "forgiveDeadPlayers": "true",
+      "freezeDamage": "true",
+      "globalSoundEvents": "true",
+      "keepInventory": "false",
+      "lavaSourceConversion": "false",
+      "logAdminCommands": "true",
+      "maxCommandChainLength": "65536",
+      "maxEntityCramming": "24",
+      "mobExplosionDropDecay": "true",
+      "mobGriefing": "true",
+      "naturalRegeneration": "true",
+      "playersSleepingPercentage": "100",
+      "randomTickSpeed": "3",
+      "reducedDebugInfo": "false",
+      "sendCommandFeedback": "true",
+      "showDeathMessages": "true",
+      "snowAccumulationHeight": "1",
+      "spawnRadius": "10",
+      "spectatorsGenerateChunks": "true",
+      "tntExplosionDropDecay": "false",
+      "universalAnger": "false",
+      "waterSourceConversion": "true"
+    },
+    "WorldGenSettings": {
+      "bonus_chest": 0,
+      "dimensions": {
+        "minecraft:overworld": {
+          "generator": {
+            "biome_source": {
+              "preset": "minecraft:overworld",
+              "type": "minecraft:multi_noise"
+            },
+            "settings": "minecraft:overworld",
+            "type": "minecraft:noise"
+          },
+          "type": "minecraft:overworld"
+        },
+        "minecraft:the_end": {
+          "generator": {
+            "biome_source": {
+              "type": "minecraft:the_end"
+            },
+            "settings": "minecraft:end",
+            "type": "minecraft:noise"
+          },
+          "type": "minecraft:the_end"
+        },
+        "minecraft:the_nether": {
+          "generator": {
+            "biome_source": {
+              "preset": "minecraft:nether",
+              "type": "minecraft:multi_noise"
+            },
+            "settings": "minecraft:nether",
+            "type": "minecraft:noise"
+          },
+          "type": "minecraft:the_nether"
+        }
+      },
+      "generate_features": 1,
+      "seed": 12001
+    },
+    "rainTime": 0,
+    "raining": 0,
+    "thundering": 0
+  },
+  "clone_world_ids": {
+    "a": "33c068559b0e4dd0b9d1c584e17258ee",
+    "b": "5d38cf6463de41b3bb4e0c207268c9a8"
+  },
+  "files": {
+    "DIM-1/data/capabilities.dat": "9dad459b3f201df11aafab8f80ff8b27efcbd7332062fdccb74a9dc734c16b92",
+    "DIM-1/data/raids.dat": "c8d457f5250a55e346d2aab597b873ce5f95e6a30fb5c9dfd1aee1ffb9269d28",
+    "DIM1/data/capabilities.dat": "9dad459b3f201df11aafab8f80ff8b27efcbd7332062fdccb74a9dc734c16b92",
+    "DIM1/data/raids_end.dat": "c8d457f5250a55e346d2aab597b873ce5f95e6a30fb5c9dfd1aee1ffb9269d28",
+    "data/capabilities.dat": "9dad459b3f201df11aafab8f80ff8b27efcbd7332062fdccb74a9dc734c16b92",
+    "data/chunks.dat": "4f9e967c9c3efa779b3e027e60db35020ef3a380e32be321623495da2f43d2dd",
+    "data/raids.dat": "c8d457f5250a55e346d2aab597b873ce5f95e6a30fb5c9dfd1aee1ffb9269d28",
+    "data/random_sequences.dat": "b3aec1aba601ca54451a7a3ef6a1354cc718dc0fc8b27acda235446b00974ec0",
+    "entities/r.-1.-1.mca": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "entities/r.-1.0.mca": "d733e20e32533cf22c5f6357607cf4502001ff339ae266a2831a08721a559860",
+    "entities/r.0.-1.mca": "768e72c4407c7b381c12a7ad69ede2eb3ef1d1eb871678df1d37e7cccd90ca23",
+    "entities/r.0.0.mca": "2bda88bb99fc231267836026137c130e00f0ae706972e2c922ef89ea710fa1ca",
+    "level.dat": "c41829ada9f44f5af0c4329f3c4980aa052ef5a777daa90267b0c8f140b421cf",
+    "level.dat_old": "eb0fe10a60df68822ef3f79acf2bbd11549d44f60418e615a827a6cb86caf761",
+    "poi/r.-1.0.mca": "82c0286e300462f4effaf72e43fcb403176a9c1b43cc5990c003924119cbe562",
+    "poi/r.0.0.mca": "a8395b0d4e60009421cb03ddf78a093347faa58dda99241f5099c4b065de4227",
+    "region/r.-1.-1.mca": "baa642cab675126b73a58147766a902040aeba624772a8b6fe98869210ba9a7d",
+    "region/r.-1.0.mca": "996d0051fdec3c97d5f5f8bf68a1db245d867a3451d119b19aa70c7a6cd5eac6",
+    "region/r.-1.1.mca": "4c90898b9772097f86b4c8f0008631f1942b87381afb248939babed3fe589e04",
+    "region/r.0.-1.mca": "6526b1b0808b156a9eaafa8b8df66376c8d36c347a2ddcef49baac6c3ad5333f",
+    "region/r.0.0.mca": "a990bb4b3a3456cfff2083cd39e6dae8c17839036f47a62162f89ae042c34130",
+    "region/r.0.1.mca": "ed918459841dbe85468e9aba0aec0e82785ed30d7a08eaf176c0a5f7b1b17c21",
+    "serverconfig/forge-server.toml": "5e6e52616da1b55ebeebc3e6e7faaf5936584b23b26a0517d8ce398a98a95764"
+  },
+  "owner_audit": {
+    "entities": 96,
+    "entity_chunks": 40,
+    "trial_owners": 0
+  },
+  "scope": "natural seed plus open arena coverage only; not a four-style official template",
+  "seed": 12001,
+  "server_receipt": {
+    "exit": 0,
+    "jar_sha": "ed3a969f2db8fcc9b34824bc66d01ca14667668b8844e6feceaec1bf0008a63b",
+    "log_sha": "0854cbd77c2c4332da582499be86d75a970cd8da0dad93fb45c69e36a5249b57",
+    "pid": 4540,
+    "saved": true,
+    "state": "validated_seed_and_open_chunks",
+    "supervisor_pid": 47904
+  },
+  "sha_level_dat": "c41829ada9f44f5af0c4329f3c4980aa052ef5a777daa90267b0c8f140b421cf",
+  "template_id": "b95f8805e7d14c60908ae42600dd71f0"
+}

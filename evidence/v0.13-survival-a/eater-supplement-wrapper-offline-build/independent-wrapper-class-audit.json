@@ -1,0 +1,200 @@
+{
+  "buildWrapperJarSha256": "93adf7a793c483f51d9113c8320422ba079bdcd914dc8cf0a202cff04f94b5a0",
+  "changedClassEntries": [
+    "dev/riftbound/qa/observation/EaterObserverQaMod$ActualRegistration.class",
+    "dev/riftbound/qa/observation/EaterObserverQaMod$Arm.class",
+    "dev/riftbound/qa/observation/EaterObserverQaMod$CloseRequest.class",
+    "dev/riftbound/qa/observation/EaterObserverQaMod$FrozenInputs.class",
+    "dev/riftbound/qa/observation/EaterObserverQaMod$ReadyIdentity.class",
+    "dev/riftbound/qa/observation/EaterObserverQaMod$Session.class",
+    "dev/riftbound/qa/observation/EaterObserverQaMod.class"
+  ],
+  "finalRemappedClassHashes": {
+    "dev/riftbound/qa/observation/EaterObserverQaMod$ActualRegistration.class": "596f658d1552ffebbba1aaef7e935df5dceb69013f3965c8bcdd847e54e1e7cb",
+    "dev/riftbound/qa/observation/EaterObserverQaMod$Arm.class": "17d1e048f77bf9d5c8ef07e1ab039b227713e56886fb7511362d035fd74f5c44",
+    "dev/riftbound/qa/observation/EaterObserverQaMod$CloseRequest.class": "2380c56aaf319732d17fe6001a113ef059cfae5fae587aba5391ae7f6899d497",
+    "dev/riftbound/qa/observation/EaterObserverQaMod$FrozenInputs.class": "134395ef0fd5695b2c2e235717158fc96875e98fc3d0e0ddd7a66419bc6c3193",
+    "dev/riftbound/qa/observation/EaterObserverQaMod$ReadyIdentity.class": "0bf9bdcecd83b2a29a0f7ac4ff135a08e30c19cfc3549d8f8e79c75321a775a3",
+    "dev/riftbound/qa/observation/EaterObserverQaMod$Session.class": "76af666613a2a0e3f7ff62fc4d6ea492f1f2bd1520d35ff898d59a2a1e2814cf",
+    "dev/riftbound/qa/observation/EaterObserverQaMod.class": "4f3e992dc8f082b59d095796cf2af386a22595f1ce1cb5b0f85a8f1e3021a734"
+  },
+  "java17PreReobfClassHashes": {
+    "dev/riftbound/qa/observation/EaterObserverQaMod$ActualRegistration.class": "3fd67c9f2a4cf9e410b5ec8d9b2200e90dfae9e030efd2724675b2190d590b09",
+    "dev/riftbound/qa/observation/EaterObserverQaMod$Arm.class": "55686fda3987deac37e8052a391e7bb1b42705571575c85137698e753bc773ea",
+    "dev/riftbound/qa/observation/EaterObserverQaMod$CloseRequest.class": "16ce566e73de782bd46685d8f147075816de697aa14f3817d6aa2a32d7b076be",
+    "dev/riftbound/qa/observation/EaterObserverQaMod$FrozenInputs.class": "1a6a470b61db0d04245f9420f823aec0f00182de9c5689041ec743299f8b9dbc",
+    "dev/riftbound/qa/observation/EaterObserverQaMod$ReadyIdentity.class": "a3fd700b142993e90cd3f864d4c5c7db48082d3218c044fb7a9c8bfa72f7fd19",
+    "dev/riftbound/qa/observation/EaterObserverQaMod$Session.class": "87833c5f6bd5722bd161181083d79d051a69ae9b5b4ebd0c8d4e01f7b554976f",
+    "dev/riftbound/qa/observation/EaterObserverQaMod.class": "401dfcf5e6070bbbb59230e79a5b2b25d5be674e3350f3189f1be32e115e2895"
+  },
+  "preMojangMinecraftRefs": [
+    [
+      "net/minecraft/resources/ResourceLocation",
+      "toString",
+      "()Ljava/lang/String;"
+    ],
+    [
+      "net/minecraft/server/MinecraftServer",
+      "execute",
+      "(Ljava/lang/Runnable;)V"
+    ],
+    [
+      "net/minecraft/server/MinecraftServer",
+      "getWorldPath",
+      "(Lnet/minecraft/world/level/storage/LevelResource;)Ljava/nio/file/Path;"
+    ],
+    [
+      "net/minecraft/server/MinecraftServer",
+      "isSameThread",
+      "()Z"
+    ],
+    [
+      "net/minecraft/server/MinecraftServer",
+      "overworld",
+      "()Lnet/minecraft/server/level/ServerLevel;"
+    ],
+    [
+      "net/minecraft/server/level/ServerLevel",
+      "getEntity",
+      "(Ljava/util/UUID;)Lnet/minecraft/world/entity/Entity;"
+    ],
+    [
+      "net/minecraft/server/level/ServerLevel",
+      "getGameTime",
+      "()J"
+    ],
+    [
+      "net/minecraft/server/level/ServerLevel",
+      "getPlayerByUUID",
+      "(Ljava/util/UUID;)Lnet/minecraft/world/entity/player/Player;"
+    ],
+    [
+      "net/minecraft/server/level/ServerLevel",
+      "getSeed",
+      "()J"
+    ],
+    [
+      "net/minecraft/server/level/ServerPlayer",
+      "getUUID",
+      "()Ljava/util/UUID;"
+    ],
+    [
+      "net/minecraft/server/level/ServerPlayer",
+      "isAlive",
+      "()Z"
+    ],
+    [
+      "net/minecraft/server/level/ServerPlayer",
+      "level",
+      "()Lnet/minecraft/world/level/Level;"
+    ],
+    [
+      "net/minecraft/world/entity/Entity",
+      "getTags",
+      "()Ljava/util/Set;"
+    ],
+    [
+      "net/minecraft/world/entity/Entity",
+      "getType",
+      "()Lnet/minecraft/world/entity/EntityType;"
+    ],
+    [
+      "net/minecraft/world/entity/Entity",
+      "getUUID",
+      "()Ljava/util/UUID;"
+    ],
+    [
+      "net/minecraft/world/entity/Entity",
+      "isAlive",
+      "()Z"
+    ],
+    [
+      "net/minecraft/world/entity/Entity",
+      "level",
+      "()Lnet/minecraft/world/level/Level;"
+    ],
+    [
+      "net/minecraft/world/level/storage/LevelResource",
+      "ROOT",
+      "Lnet/minecraft/world/level/storage/LevelResource;"
+    ]
+  ],
+  "remappedSrgMinecraftRefs": [
+    [
+      "net/minecraft/server/MinecraftServer",
+      "m_129783_",
+      "()Lnet/minecraft/server/level/ServerLevel;"
+    ],
+    [
+      "net/minecraft/server/MinecraftServer",
+      "m_129843_",
+      "(Lnet/minecraft/world/level/storage/LevelResource;)Ljava/nio/file/Path;"
+    ],
+    [
+      "net/minecraft/server/MinecraftServer",
+      "m_18695_",
+      "()Z"
+    ],
+    [
+      "net/minecraft/server/level/ServerLevel",
+      "m_46003_",
+      "(Ljava/util/UUID;)Lnet/minecraft/world/entity/player/Player;"
+    ],
+    [
+      "net/minecraft/server/level/ServerLevel",
+      "m_46467_",
+      "()J"
+    ],
+    [
+      "net/minecraft/server/level/ServerLevel",
+      "m_7328_",
+      "()J"
+    ],
+    [
+      "net/minecraft/server/level/ServerLevel",
+      "m_8791_",
+      "(Ljava/util/UUID;)Lnet/minecraft/world/entity/Entity;"
+    ],
+    [
+      "net/minecraft/server/level/ServerPlayer",
+      "m_20148_",
+      "()Ljava/util/UUID;"
+    ],
+    [
+      "net/minecraft/server/level/ServerPlayer",
+      "m_6084_",
+      "()Z"
+    ],
+    [
+      "net/minecraft/server/level/ServerPlayer",
+      "m_9236_",
+      "()Lnet/minecraft/world/level/Level;"
+    ],
+    [
+      "net/minecraft/world/entity/Entity",
+      "m_19880_",
+      "()Ljava/util/Set;"
+    ],
+    [
+      "net/minecraft/world/entity/Entity",
+      "m_20148_",
+      "()Ljava/util/UUID;"
+    ],
+    [
+      "net/minecraft/world/entity/Entity",
+      "m_6084_",
+      "()Z"
+    ],
+    [
+      "net/minecraft/world/entity/Entity",
+      "m_6095_",
+      "()Lnet/minecraft/world/entity/EntityType;"
+    ],
+    [
+      "net/minecraft/world/entity/Entity",
+      "m_9236_",
+      "()Lnet/minecraft/world/level/Level;"
+    ]
+  ],
+  "scope": "actual binary archive inspection only"
+}

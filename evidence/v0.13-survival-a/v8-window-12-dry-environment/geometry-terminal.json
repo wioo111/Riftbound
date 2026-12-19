@@ -1,0 +1,24 @@
+{
+  "allJavaGone": true,
+  "finished": "2026-12-19T08:21:12.514108+00:00",
+  "hard": "2026-12-19T08:54:27.347011+00:00",
+  "reason": "post-save +Z exterior chunk census indexing only",
+  "scope": "zero fights and no canonical writes",
+  "seedStatuses": [
+    {
+      "firstQualified": true,
+      "reloadQualified": true,
+      "seed": -50119
+    },
+    {
+      "firstQualified": true,
+      "reloadQualified": true,
+      "seed": 948123
+    },
+    {
+      "firstQualified": true,
+      "reloadQualified": true,
+      "seed": 12001
+    }
+  ]
+}

@@ -10,6 +10,7 @@ public final class ProgressionProbe {
     private static Class<?> minecraft, playerType;
     private static long poll;
     private static ProgressionRecording recording;
+    private static BenchmarkInput benchmark;
 
     public static void premain(String options, Instrumentation instrumentation) {
         if (!Files.isRegularFile(Path.of("riftbound-progression-test"))) return;
@@ -43,6 +44,7 @@ public final class ProgressionProbe {
     private static void frame(Object event) {
         try {
             if (!event.getClass().getField("phase").get(event).toString().equals("END")) return;
+            if (benchmark != null) benchmark.frame();
             if (recording != null) {
                 Object current = minecraft.getMethod("m_91087_").invoke(null);
                 recording.frame(call(current, "m_91385_"));
@@ -58,6 +60,11 @@ public final class ProgressionProbe {
             for (String line : lines) {
                 if (line.startsWith("cmd ") || line.startsWith("measure ")) {
                     ((java.util.concurrent.Executor) server).execute(() -> serverTask(server, line));
+                } else if (line.startsWith("benchmark_start ") && benchmark == null) {
+                    benchmark = new BenchmarkInput(minecraft, client, line);
+                } else if (line.equals("benchmark_stop") && benchmark != null) {
+                    benchmark.stop();
+                    benchmark = null;
                 } else if (line.equals("use")) {
                     Method use = minecraft.getDeclaredMethod("m_91277_");
                     use.setAccessible(true);
@@ -150,13 +157,24 @@ public final class ProgressionProbe {
             if (players.isEmpty()) throw new IllegalStateException("No test player");
             var player = players.get(0);
             var progression = playerType.getClassLoader().loadClass("dev.riftbound.progression.PlayerProgression");
-            System.out.printf(java.util.Locale.ROOT, "PROGRESSION_PROBE %s life=%s maxHp=%s hp=%s manaCrystals=%s mana=%.3f maxMana=%s dimension=%s%n",
+            var timers = call(player, "m_36335_");
+            var cooldowns = playerType.getClassLoader().loadClass("net.minecraft.world.item.ItemCooldowns").getDeclaredField("f_41515_");
+            cooldowns.setAccessible(true);
+            int activeCooldowns = ((java.util.Map<?, ?>) cooldowns.get(timers)).size();
+            var world = call(player, "m_9236_");
+            var velocity = call(player, "m_20184_");
+            System.out.printf(java.util.Locale.ROOT, "PROGRESSION_PROBE %s life=%s maxHp=%s hp=%s manaCrystals=%s mana=%.3f maxMana=%s dimension=%s gameTick=%s cooldowns=%d actor=%x ground=%s fire=%s lastAttacker=%s effects=%d motion=%.4f,%.4f,%.4f%n",
                 input.substring(8), progression.getMethod("getLifeCrystalCount", playerType).invoke(null, player),
                 call(player, "m_21233_"), call(player, "m_21223_"),
                 progression.getMethod("getManaCrystalCount", playerType).invoke(null, player),
                 ((Number) progression.getMethod("getMana", playerType).invoke(null, player)).doubleValue(),
                 progression.getMethod("getMaxMana", playerType).invoke(null, player),
-                call(call(player, "m_9236_"), "m_46472_"));
+                call(world, "m_46472_"), call(world, "m_46467_"), activeCooldowns,
+                System.identityHashCode(player), call(player, "m_20096_"), call(player, "m_20094_"),
+                call(player, "m_21188_") != null, ((java.util.Collection<?>) call(player, "m_21220_")).size(),
+                velocity.getClass().getField("f_82479_").getDouble(velocity),
+                velocity.getClass().getField("f_82480_").getDouble(velocity),
+                velocity.getClass().getField("f_82481_").getDouble(velocity));
         } catch (Throwable error) {
             error.printStackTrace();
         }

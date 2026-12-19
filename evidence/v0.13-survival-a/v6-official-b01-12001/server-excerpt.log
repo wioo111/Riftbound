@@ -1,0 +1,14 @@
+PROGRESSION_PROBE command=0 execute in minecraft:overworld run kill @e[type=riftbound:froststone_guardian]
+PROGRESSION_PROBE froststone_guardian_iron_12001_a1_start life=0 maxHp=20.0 hp=20.0 manaCrystals=0 mana=20.000 maxMana=20 dimension=ResourceKey[minecraft:dimension / minecraft:overworld] gameTick=41472 cooldowns=0 actor=5fdd0271 ground=true fire=-20 lastAttacker=false effects=0 motion=0.0000,-0.0784,0.0000
+[16:34:07] [Server thread/INFO] [minecraft/MinecraftServer]: Summoned new Froststone Guardian
+[16:34:07] [Server thread/INFO] [minecraft/MinecraftServer]: Test passed, count: 1
+[16:34:26] [Server thread/INFO] [minecraft/MinecraftServer]: Dev was slain by Froststone Guardian
+[16:34:26] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Dev was slain by Froststone Guardian
+PROGRESSION_PROBE command=0 execute in minecraft:overworld run kill @e[type=riftbound:froststone_guardian]
+PROGRESSION_PROBE froststone_guardian_diamond_12001_a2_start life=0 maxHp=20.0 hp=20.0 manaCrystals=0 mana=20.000 maxMana=20 dimension=ResourceKey[minecraft:dimension / minecraft:overworld] gameTick=41991 cooldowns=0 actor=4ce47b3c ground=true fire=-20 lastAttacker=false effects=0 motion=0.0000,-0.0784,0.0000
+[16:34:33] [Server thread/INFO] [minecraft/MinecraftServer]: Summoned new Froststone Guardian
+[16:34:33] [Server thread/INFO] [minecraft/MinecraftServer]: Test passed, count: 2
+[16:34:34] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[16:34:35] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[16:34:35] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[16:34:35] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved

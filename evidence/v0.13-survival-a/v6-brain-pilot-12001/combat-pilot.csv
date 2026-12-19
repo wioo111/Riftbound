@@ -1,0 +1,3 @@
+boss,kit,seed,status,arena,elapsed_wall_s,sample_id,start_tick,end_tick,elapsed_server_ticks,limit_ticks,start_hp,start_max_hp,start_mp,start_max_mp,start_cooldowns,attempt,note,log_file,log_start_bytes,log_end_bytes
+brain_of_cthulhu,iron,12001,policy_timeout,cave,46.235,brain_of_cthulhu_iron_12001,38946,39881,935,900,20.0,20.0,20.0,20.0,0,1,,v6-12001-brain-pilot.log,12893,45234
+brain_of_cthulhu,diamond,12001,policy_timeout,cave,46.187,brain_of_cthulhu_diamond_12001,40278,41211,933,900,20.0,20.0,20.0,20.0,0,2,,v6-12001-brain-pilot.log,45234,75004

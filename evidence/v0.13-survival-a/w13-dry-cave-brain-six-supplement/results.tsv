@@ -1,0 +1,7 @@
+mode	seed	boss	kit	assigned_outcome_or_hold	native_ticks	native_air_at_summon	starting_food_level	starting_food_saturation	root_uuid	saved_environment	raw_sha256
+dry-cave supplement	-50119	brain_of_cthulhu	iron	policy_timeout	956	300	20	5.0	860e3609-724d-4f50-9c69-8c6ddf06ce7f	7569 exact minecraft:air cells	0d0a4d5b1b7cd6ececb4f8806a31b508deb6211a8a0cad3000b63f45bad461f7
+dry-cave supplement	-50119	brain_of_cthulhu	diamond	policy_timeout	957	300	20	5.0	b23ee1e2-d459-4899-ae56-99c4ca2be587	7569 exact minecraft:air cells	149dbcb24d5e2c1a0171ad5cff3a6195356894aff6e817dc59507f5583479814
+dry-cave supplement	-50119	brain_of_cthulhu	enchanted_diamond	policy_timeout	958	300	20	5.0	ba200e50-8455-4fc5-a696-d20b2585eef1	7569 exact minecraft:air cells	87d19fe772aac4bb399b138432b7c0b49421b97ea672e2aeb270c16428a92726
+dry-cave supplement	-50119	brain_of_cthulhu	netherite	victory	861	300	20	5.0	0262b522-3bbe-453e-92e7-5f85797f8f40	7569 exact minecraft:air cells	805b3318e5ebd0a196a0142c6dc88bc7cf248d0a50b2e4a5562efbeb8443d48b
+dry-cave supplement	-50119	brain_of_cthulhu	mod_melee	victory	902	300	20	5.0	78c204e9-0ca5-4528-a781-fa98e6d91685	7569 exact minecraft:air cells	ef2ae24d8a8bc2aa209f11e6d6b1827f1f642455817cd168d2c597212e3219e4
+dry-cave supplement	-50119	brain_of_cthulhu	mod_magic	policy_timeout	956	300	20	5.0	b364bff9-54b7-4ebf-8c93-50488413d1ba	7569 exact minecraft:air cells	cbc7690c7fb3cbfeca3979b26fb9c3308d9f0e94f3a3a706a4531504285d0a2c

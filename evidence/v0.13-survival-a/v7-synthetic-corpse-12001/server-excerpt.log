@@ -1,0 +1,13 @@
+PROGRESSION_PROBE command=1910 execute in minecraft:overworld run time query gametime
+PROGRESSION_PROBE command=1 execute in minecraft:overworld run summon riftbound:deerclops 0.5 120.0 8.5 {UUID:[I;11790592,1286884336,-1789684435,982315521],Corpse:1b,CorpseUntil:3110L,NoAI:1b,Tags:["riftbound_qa_deliberate_corpse"]}
+PROGRESSION_PROBE command=1 execute in minecraft:overworld run execute if entity @e[type=riftbound:deerclops,tag=riftbound_qa_deliberate_corpse,nbt={UUID:[I;11790592,1286884336,-1789684435,982315521],Corpse:1b,NoAI:1b,Pos:[0.5d,120.0d,8.5d],CorpseUntil:3110L}]
+PROGRESSION_PROBE command=1 execute in minecraft:overworld run summon riftbound:deerclops 3.5 120.0 8.5 {UUID:[I;11790592,1286884336,-1789684435,982315522],Corpse:1b,CorpseUntil:3110L,NoAI:1b}
+PROGRESSION_PROBE command=1 execute in minecraft:overworld run execute if entity @e[type=riftbound:deerclops,tag=!riftbound_qa_deliberate_corpse,nbt={UUID:[I;11790592,1286884336,-1789684435,982315522],Corpse:1b,NoAI:1b,Pos:[3.5d,120.0d,8.5d],CorpseUntil:3110L}]
+PROGRESSION_PROBE command=1 execute in minecraft:overworld run execute as @e[type=riftbound:deerclops,tag=riftbound_qa_deliberate_corpse,nbt={UUID:[I;11790592,1286884336,-1789684435,982315521],Corpse:1b,NoAI:1b,Pos:[0.5d,120.0d,8.5d],CorpseUntil:3110L}] run data merge entity @s {CorpseUntil:1909L}
+PROGRESSION_PROBE command=1965 execute in minecraft:overworld run time query gametime
+PROGRESSION_PROBE command=1 execute in minecraft:overworld run execute unless entity @e[nbt={UUID:[I;11790592,1286884336,-1789684435,982315521]}]
+PROGRESSION_PROBE command=1 execute in minecraft:overworld run execute if entity @e[type=riftbound:deerclops,tag=!riftbound_qa_deliberate_corpse,nbt={UUID:[I;11790592,1286884336,-1789684435,982315522],Corpse:1b,NoAI:1b,Pos:[3.5d,120.0d,8.5d],CorpseUntil:3110L}]
+PROGRESSION_PROBE command=1991 execute in minecraft:overworld run time query gametime
+PROGRESSION_PROBE command=1 execute in minecraft:overworld run execute unless entity @e[nbt={UUID:[I;11790592,1286884336,-1789684435,982315521]}]
+PROGRESSION_PROBE command=1 execute in minecraft:overworld run execute if entity @e[type=riftbound:deerclops,tag=!riftbound_qa_deliberate_corpse,nbt={UUID:[I;11790592,1286884336,-1789684435,982315522],Corpse:1b,NoAI:1b,Pos:[3.5d,120.0d,8.5d],CorpseUntil:3110L}]
+[16:51:04] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved

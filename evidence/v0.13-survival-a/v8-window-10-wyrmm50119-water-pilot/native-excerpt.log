@@ -1,0 +1,9 @@
+[23:30:25] [Server thread/INFO] [minecraft/MinecraftServer]: Seed: [-50119]
+PROGRESSION_PROBE command=-50119 seed
+PROGRESSION_PROBE command=1 execute in minecraft:overworld run execute if biome -1104 42 -1920 minecraft:deep_ocean
+PROGRESSION_PROBE command=1 execute in minecraft:overworld run execute if block -1104 42 -1920 minecraft:water
+[23:31:06] [Server thread/INFO] [minecraft/MinecraftServer]: Set the time to 18000
+PROGRESSION_PROBE command=1 execute in minecraft:overworld run execute if loaded -1104 64 -1920
+[23:31:44] [Server thread/INFO] [minecraft/MinecraftServer]: Dev was slain by Adult Eidolon Wyrm
+[23:31:44] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Dev was slain by Adult Eidolon Wyrm
+[23:31:50] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved

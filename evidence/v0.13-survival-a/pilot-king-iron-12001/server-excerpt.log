@@ -1,0 +1,15 @@
+RIFTBOUND_QA_LAUNCH id=3780e4ac4913413eaf258089dff18e5e
+[14:35:49] [modloading-worker-0/INFO] [ne.mi.co.ForgeMod/FORGEMOD]: Forge mod loading, version 47.3.0, for MC 1.20.1 with MCP 20230612.114412
+[14:36:14] [Server thread/INFO] [minecraft/MinecraftServer]: Seed: [12001]
+PROGRESSION_PROBE king_slime_iron_12001_a1_preflight life=0 maxHp=20.0 hp=20.0 manaCrystals=0 mana=20.000 maxMana=20 dimension=ResourceKey[minecraft:dimension / minecraft:overworld] gameTick=802 cooldowns=0
+PROGRESSION_PROBE king_slime_iron_12001_a1_start life=0 maxHp=20.0 hp=20.0 manaCrystals=0 mana=20.000 maxMana=20 dimension=ResourceKey[minecraft:dimension / minecraft:overworld] gameTick=812 cooldowns=0
+[14:36:30] [Server thread/INFO] [minecraft/MinecraftServer]: Summoned new King Slime
+PROGRESSION_PROBE command=841 execute in minecraft:overworld run time query gametime
+[14:36:52] [Server thread/INFO] [minecraft/MinecraftServer]: Dev has 1 [bkill]
+RIFTBOUND_SURVIVAL_INPUT attacks=29 castInputs=0 foodInputs=0 noTargetSamples=25 moonPartEligibleSamples=0
+PROGRESSION_PROBE command=1278 execute in minecraft:overworld run time query gametime
+PROGRESSION_PROBE king_slime_iron_12001_a1_end life=0 maxHp=20.0 hp=18.659998 manaCrystals=0 mana=20.000 maxMana=20 dimension=ResourceKey[minecraft:dimension / minecraft:overworld] gameTick=1288 cooldowns=0
+[14:36:54] [Server thread/INFO] [minecraft/MinecraftServer]: Dev has the following entity data: [{Slot: 0b, id: "minecraft:iron_sword", Count: 1b, tag: {Damage: 26}}, {Slot: 1b, id: "minecraft:bread", Count: 8b}, {Slot: 2b, id: "riftbound:gel_hopper", Count: 1b, tag: {Damage: 0}}, {Slot: 100b, id: "minecraft:iron_boots", Count: 1b, tag: {Damage: 6}}, {Slot: 101b, id: "minecraft:iron_leggings", Count: 1b, tag: {Damage: 6}}, {Slot: 102b, id: "minecraft:iron_chestplate", Count: 1b, tag: {Damage: 6}}, {Slot: 103b, id: "minecraft:iron_helmet", Count: 1b, tag: {Damage: 6}}]
+[14:36:54] [Server thread/INFO] [minecraft/MinecraftServer]: Dev has 114 [bdamage]
+[14:36:54] [Server thread/INFO] [minecraft/MinecraftServer]: Dev has 1 [bkill]
+[14:37:02] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved

@@ -1,0 +1,2 @@
+# Seed 948123: six certified Deerclops open-fixture trials
+Four victories (diamond, enchanted diamond, netherite, mod melee) and two native directly attributable deaths (iron and mod magic). Every trial started from its own clean clone. Previous corpses were neither reused nor migrated and the separate pilot remains unscored. The earlier 78 certified cases stayed unmodified; total 84/180. Results describe one fixed strategy and equipment sweep, not spacing or outcome rates for human players.

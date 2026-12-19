@@ -1,0 +1,77 @@
+{
+  "W12PilotCanonicalContribution": 0,
+  "approvedEvidenceRemote": "c44122fdb409c01480b24f25264f6de5ecff8f4830181b5c0209cd1f352334bd",
+  "cleanFiles": {
+    "DIM-1/data/capabilities.dat": "9dad459b3f201df11aafab8f80ff8b27efcbd7332062fdccb74a9dc734c16b92",
+    "DIM-1/data/raids.dat": "73af74d9e5f6264478de780a15126f76d0c401f33ac7bce15e411e2e6266af00",
+    "DIM1/data/capabilities.dat": "9dad459b3f201df11aafab8f80ff8b27efcbd7332062fdccb74a9dc734c16b92",
+    "DIM1/data/raids_end.dat": "73af74d9e5f6264478de780a15126f76d0c401f33ac7bce15e411e2e6266af00",
+    "advancements/0e99911c-96e2-3521-83e0-a87f2e822e8b.json": "2c643acdd2568385854b32f5b10933ea3018f8c15920d42ff7183c0f91628ea3",
+    "data/capabilities.dat": "9dad459b3f201df11aafab8f80ff8b27efcbd7332062fdccb74a9dc734c16b92",
+    "data/chunks.dat": "4f9e967c9c3efa779b3e027e60db35020ef3a380e32be321623495da2f43d2dd",
+    "data/raids.dat": "73af74d9e5f6264478de780a15126f76d0c401f33ac7bce15e411e2e6266af00",
+    "data/random_sequences.dat": "02cdce4fdc2d562d3dbd57ea87e7ace1e4a0776a49f87779062caa908802a434",
+    "entities/r.-1.-1.mca": "79bc91708cd9dfa328886dc1f8fb1fc181be7e61fcb8e0e4f562eefeb0b04902",
+    "entities/r.-1.0.mca": "e22d8a5490a63104c2c92137082c5f6acedca0704b3d7454adfe698b9358eeb4",
+    "entities/r.0.-1.mca": "637690b73a97c3bafb0d63d1e223306cc74c7cfef9661905b1fbcbaa00aeaf2f",
+    "entities/r.0.0.mca": "34a7ef71b9c6746aa6d8852b572c86cf51e9a4a03acffcfd7b6270815fbd55c9",
+    "icon.png": "9ebb6320a6acf58e592b9f4dcf2496c1e83d906fa4390ac86b2c57e7c0b46f40",
+    "level.dat": "4d4f4073f4bbe91d4088565d056d739ee1a6a03a2714816cc7923f79e4cc823c",
+    "level.dat_old": "1c3e8f6621ff6d142d3709cf3924a36df415204b5962722fb4a14af359eb68cd",
+    "playerdata/0e99911c-96e2-3521-83e0-a87f2e822e8b.dat": "32c4a4c5e9b40e9f77997f8402044c24e4a0e886d59c3af621268f90a8ad0d44",
+    "playerdata/0e99911c-96e2-3521-83e0-a87f2e822e8b.dat_old": "48906d45750e0fb98f3623b803394b752a83b307e23b852baf35691d52aa1831",
+    "poi/r.-1.-1.mca": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "poi/r.-1.0.mca": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "poi/r.0.-1.mca": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "poi/r.0.0.mca": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "region/r.-1.-1.mca": "91996251420e1f52dd4f8284e79806322d22a84315baf1a1cb272f1402513f34",
+    "region/r.-1.0.mca": "1e3d82e15aec5f4b672757c9b475d558f31c89316c90e49e2c732f8f6c54114d",
+    "region/r.0.-1.mca": "ca94b15ddb0b01b2f918eaf2cb2d126840ec6f4b113e70b5af463679f9600300",
+    "region/r.0.0.mca": "24a36a05c12d41ba55d66e5acf875bdd17f9f6eca5d00dfb1a84ebb9c3d9d069",
+    "serverconfig/forge-server.toml": "5e6e52616da1b55ebeebc3e6e7faaf5936584b23b26a0517d8ce398a98a95764",
+    "stats/0e99911c-96e2-3521-83e0-a87f2e822e8b.json": "1b510a7cba6b46a8bd2490dd1b5d7f4370ff920eff19bf9261168a04782c56ac"
+  },
+  "drySourceCensusSha": "2bdc0b3b29add59f63f88d8e049748152b66e58494512c65a7bcd59ac3b0fb10",
+  "equipmentKeys": [
+    [
+      -50119,
+      "brain_of_cthulhu",
+      "iron"
+    ],
+    [
+      -50119,
+      "brain_of_cthulhu",
+      "diamond"
+    ],
+    [
+      -50119,
+      "brain_of_cthulhu",
+      "enchanted_diamond"
+    ],
+    [
+      -50119,
+      "brain_of_cthulhu",
+      "netherite"
+    ],
+    [
+      -50119,
+      "brain_of_cthulhu",
+      "mod_melee"
+    ],
+    [
+      -50119,
+      "brain_of_cthulhu",
+      "mod_magic"
+    ]
+  ],
+  "geometryTerminalSha": "8f4437698ff4f0a7f90a5fdcfda2e3978a7f7e281127e328a912dc0f1eb7a133",
+  "hard": "2026-12-19T09:13:07.100298+00:00",
+  "mode": "dry-cave supplement",
+  "noCommentators": true,
+  "protocolSha": "de76ad1346b29b0d7880324b98e9e4479575ebda94d1f779a18d5d1366a5622e",
+  "sourceManifestHash": "48c11e00085dbd3ecd4e64791924387b74d4d5bd85c1f00bdafdaae41ed4b37c",
+  "start": "2026-12-19T08:28:07.100298+00:00",
+  "supervisorPid": 49172,
+  "supplementalDriverSha": "5f2d34c1071799503f490cc4114e68c19c3cc0204b9d12cc9de5aa3cfb28bbbe",
+  "unchangedPrimary155": "9855cba38087f8235d43046ccc112ad73d76da6173f7f3dd4f03bfc060b3e719"
+}

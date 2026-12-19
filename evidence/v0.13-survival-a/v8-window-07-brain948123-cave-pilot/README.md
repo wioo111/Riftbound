@@ -1,0 +1,2 @@
+# Seed 948123: Brain of Cthulhu independent cave qualification — not scored
+The frozen exact-A world produced the prescribed cave fixture for native seed 948123. One same-encounter root remained alive through the scripted strategy timeout (955 actual world ticks). Source, log hashes, native night and complete exit 0 after all-dimension save are retained. This pilot is not an official win or loss and never enters the official 90-entry prefix. The scope selects only the six fixed 948123 Brain cases and preserves the original adjudication and artifacts.

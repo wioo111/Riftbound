@@ -1,0 +1,6 @@
+seed	boss	kit	canonical_or_hold	canonical_count	native_death_if_held	rawLogSha256
+-50119	moon_lord	diamond	victory	151		573f94a3a37831358f5a35b977be1edd97b2aa521defc07ba5f155a3350739e8
+-50119	moon_lord	enchanted_diamond	victory	152		93526e3f7a7404bb28f9403dcfc7a6a65ec7a8394fc559ddf4908e76267c1375
+-50119	moon_lord	netherite	victory	153		3bde502e04cf5711ff3ef9b2d837d461e0d6b66e9921dbd6d37e4eefe7239623
+-50119	moon_lord	mod_melee	victory	154		932ae228ae5941c5538e7f16dc2f1dd3175d6d2866f122ddd39dfb7f030b5b21
+-50119	moon_lord	mod_magic	player_death	155		f160f3d08691b4c96542950940bc232ef327b64bc6719a4fc3aa77feb8f98163

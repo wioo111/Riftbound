@@ -1,0 +1,58 @@
+{
+  "candidateClassSha256": "056a1e7f92ef0a028d1413157ae51743e9b2e2c6f7a7604d75238dc346598ea4",
+  "candidateSha256": "ed3a969f2db8fcc9b34824bc66d01ca14667668b8844e6feceaec1bf0008a63b",
+  "finalQaJarSha256": "96e660eda90266c853bc6333c21653c79ae7f3d51f19c88a0557e95e9303dbea",
+  "hard": "2026-12-19T09:18:26.694107+00:00",
+  "java17OriginalClasses": {
+    "dev/riftbound/qa/observation/DisarmedOriginSupplement$Echo.class": "64659400cbf57457d67622e1ff3c95b425586d4b45bf73c393fb415f533f9a29",
+    "dev/riftbound/qa/observation/DisarmedOriginSupplement$Origin.class": "e0516a251b445990124301dbae3e04a271015c862e9168de498fc01837d78174",
+    "dev/riftbound/qa/observation/DisarmedOriginSupplement$Receipt.class": "06d771fba845d7aa56560c5304a96d5e949ccdadf61619542ed85cf43fc63498",
+    "dev/riftbound/qa/observation/DisarmedOriginSupplement.class": "e476312832a4c3f8ba10b4dcf81576efe8261ded1372bf7a8273664a29628e57",
+    "dev/riftbound/qa/observation/EaterObserverQaMod$Session.class": "995f97e224f4a66c3157852c1848daea8082359f154d70baa71abb2198e8cdb2",
+    "dev/riftbound/qa/observation/EaterObserverQaMod.class": "741d19d09f3f85ec0650f05f2f3b03b36f5ffc01cd5e325efbd659ed67f7c746"
+  },
+  "modMetadata": "2903a158255f7bfc03f159802ef0209206c8f0b8d3017568488fd1dfd39c279b",
+  "nativeWiring": [
+    [
+      "net/minecraftforge/event/server/ServerStartedEvent",
+      "getServer",
+      "()Lnet/minecraft/server/MinecraftServer;"
+    ],
+    [
+      "dev/riftbound/qa/observation/DisarmedOriginSupplement",
+      "writeOnlyIfDisarmed",
+      "(Ljava/nio/file/Path;Ljava/nio/file/Path;[BLjava/lang/String;Ljava/lang/String;Ljava/lang/Class;Ljava/lang/Class;Ljava/lang/Class;Ldev/riftbound/qa/observation/DisarmedOriginSupplement$Echo;)Z"
+    ],
+    [
+      "net/minecraftforge/fml/ModList",
+      "getModFileById",
+      "(Ljava/lang/String;)Lnet/minecraftforge/forgespi/language/IModFileInfo;"
+    ],
+    [
+      "java/nio/file/Files",
+      "createLink",
+      "(Ljava/nio/file/Path;Ljava/nio/file/Path;)Ljava/nio/file/Path;"
+    ]
+  ],
+  "noJavaAfterBuild": true,
+  "noLegacyArmOrClientEntry": true,
+  "notes": "Defensive-only origin attestation; do not use existing active wrapper. No score or inferred native loader result.",
+  "observerClassSha256": "5e16a50d7af78336620006618b1a4f6bd71bc4c185d4cbf1449ed138499a0aa8",
+  "originHelperSha256": "cbdf390a29e0c4ef7498d5230f49bd14ec5f427760db583342e4181374cdf3a3",
+  "packClasses": {
+    "dev/riftbound/qa/observation/DisarmedOriginSupplement$Echo.class": "97d870b45a4b7876dd15a795b30b1f15d1ce90313b23eee9630bd9a9a1f4771b",
+    "dev/riftbound/qa/observation/DisarmedOriginSupplement$Origin.class": "5e1bd213b8454025152eb6e68fed3b0ff4c238e7b90e772ba1c280dc7ac623e3",
+    "dev/riftbound/qa/observation/DisarmedOriginSupplement$Receipt.class": "59dfca65c1e25bea6ad5a71c809bde868314c02b6010fcbd3911f0c38115424f",
+    "dev/riftbound/qa/observation/DisarmedOriginSupplement.class": "cbdf390a29e0c4ef7498d5230f49bd14ec5f427760db583342e4181374cdf3a3",
+    "dev/riftbound/qa/observation/EaterContactObserverV2$Binding.class": "d4fa49e1352e5ed433c8029bddc9364dc481d3f9fb106ef320bdc20b43923e71",
+    "dev/riftbound/qa/observation/EaterContactObserverV2$CloseReceipt.class": "67c5cfb60620f596a9124102e3ecaddb142e8c6c1f58212a051e8c2713d53f48",
+    "dev/riftbound/qa/observation/EaterContactObserverV2$EventReceipt.class": "3fee64e0cbe7f2c0cea8d75a9c6184ada43c484f9cb1e3693305f6062104624f",
+    "dev/riftbound/qa/observation/EaterContactObserverV2$LoadIdentity.class": "fe1a9a1d12c204476261a7ae05b6953edb093dbe4af3c9abccefbaf0fa5e97ec",
+    "dev/riftbound/qa/observation/EaterContactObserverV2$Witness.class": "b3f500e68b47b671f1c652c033916b6113752ebe55ba1e5e347dbb6ac2d4d77e",
+    "dev/riftbound/qa/observation/EaterContactObserverV2.class": "5e16a50d7af78336620006618b1a4f6bd71bc4c185d4cbf1449ed138499a0aa8",
+    "dev/riftbound/qa/observation/EaterObserverQaMod$Session.class": "ab613182fd981b64fdc1b06c6d90cf1ea0dbacf78634c9847a08f58080612e89",
+    "dev/riftbound/qa/observation/EaterObserverQaMod.class": "38ddc4483c8d5728b13470d9f9fbd811be32d3b65fe449a42f9ff7e74093214e"
+  },
+  "state": "actual javac/reobf boot-only, not loaded/installed",
+  "wrapperClassSha256": "38ddc4483c8d5728b13470d9f9fbd811be32d3b65fe449a42f9ff7e74093214e"
+}

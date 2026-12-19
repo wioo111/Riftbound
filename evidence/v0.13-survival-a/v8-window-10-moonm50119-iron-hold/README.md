@@ -1,0 +1,3 @@
+# W10: Moon Lord iron run held for exact native attribution
+
+Real seed -50119 and the genuine End fixture. The direct Moon Lord root passed native UUID binding. At the recorded 949 ticks the player actually died to the display name True Eye of Cthulhu. The frozen v8 direct-root gate did not certify the game outcome. The driver exited 0 and the launcher normally saved all dimensions and exited 0; the scope stopped afterward at its attribution assertion. Preserve 150 canonical trials unchanged. Do not count this result as a verified loss, claim identity by display name alone, silently change criteria, or restart this held iron key. Other unstarted fixed keys remain independent.

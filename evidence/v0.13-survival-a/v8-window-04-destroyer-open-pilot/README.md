@@ -1,0 +1,2 @@
+# 12001 Destroyer open pilot — not scored
+An independent clean exact-A candidate verified the original open fixture, matching a single owned native root. It reached the existing policy time limit (958 actual world ticks) without a matched kill or player death, then saved all dimensions and exited 0. Scope changes select only preregistered keys and preserve the frozen 48-entry official prefix and original terminal rules. No pilot row is admitted to official results.
