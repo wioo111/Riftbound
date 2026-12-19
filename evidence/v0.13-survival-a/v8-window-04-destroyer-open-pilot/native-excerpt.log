@@ -1,0 +1,7 @@
+PROGRESSION_PROBE command=12001 seed
+[19:10:41] [Server thread/INFO] [minecraft/MinecraftServer]: Set the time to 18000
+PROGRESSION_PROBE command=18000 time set 18000
+[19:10:47] [Server thread/INFO] [minecraft/MinecraftServer]: The Destroyer has the following entity data: [I; -957568569, -299089794, -1267770659, 1197120536]
+[19:11:38] [Server thread/INFO] [minecraft/MinecraftServer]: The time is 18000
+PROGRESSION_PROBE command=18000 time query daytime
+[19:11:40] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
