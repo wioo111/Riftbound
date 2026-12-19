@@ -91,8 +91,10 @@ public final class DestroyerContent {
             if (!level.hasNeighborSignal(lamp)) return fail(player,stack,"riftbound.destroyer.power_lamp");
             var look=player.getLookAngle().multiply(1,0,1).normalize();
             var at=player.position().add(look.scale(7)).add(0,-2.1,0);
-            if(!level.hasChunkAt(BlockPos.containing(at)) || !level.getWorldBorder().isWithinBounds(BlockPos.containing(at)) ||
-                at.y<level.getMinBuildHeight()+2) return fail(player,stack,"riftbound.destroyer.spawn_space");
+            var origin = BlockPos.containing(at);
+            if (!level.hasChunkAt(origin)) return fail(player,stack,"riftbound.ritual.wait_for_chunks");
+            if (!level.getWorldBorder().isWithinBounds(origin) || at.y<level.getMinBuildHeight()+2)
+                return fail(player,stack,"riftbound.destroyer.spawn_space");
             var boss=TYPE.get().create(level);
             if(boss==null) return fail(player,stack,"riftbound.destroyer.retry");
             boss.moveTo(at.x,at.y,at.z,player.getYRot(),0);
