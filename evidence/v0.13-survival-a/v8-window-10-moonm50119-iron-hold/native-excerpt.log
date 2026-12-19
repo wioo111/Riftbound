@@ -1,0 +1,29 @@
+[23:49:42] [Server thread/INFO] [minecraft/MinecraftServer]: Seed: [-50119]
+PROGRESSION_PROBE command=1 execute in minecraft:the_end run execute if block 512 95 512 minecraft:stone
+PROGRESSION_PROBE command=1 execute in minecraft:the_end run execute if block 512 95 512 minecraft:stone
+PROGRESSION_PROBE command=1 execute in minecraft:the_end run execute if block 512 95 512 minecraft:stone
+PROGRESSION_PROBE moon_lord_iron_n50119_a1_metrics_start life=0 maxHp=20.0 hp=20.0 manaCrystals=0 mana=20.000 maxMana=20 dimension=ResourceKey[minecraft:dimension / minecraft:the_end] gameTick=871 cooldowns=0 actor=440cedb1 ground=true fire=-20 lastAttacker=false effects=0 motion=0.0000,-0.0784,0.0000
+PROGRESSION_PROBE command=1 execute in minecraft:the_end run execute if entity @e[type=riftbound:moon_lord,tag=bench_trial]
+PROGRESSION_PROBE command=1 execute in minecraft:the_end run execute if entity @e[type=riftbound:moon_lord,tag=bench_trial]
+PROGRESSION_PROBE command=1 execute in minecraft:the_end run execute if entity @e[type=riftbound:moon_lord,tag=bench_trial,tag=bench_attempt_1,nbt={UUID:[I;-907486014,-1982445145,-1729126582,755121818]}]
+PROGRESSION_PROBE command=0 scoreboard players get Dev bdeath
+PROGRESSION_PROBE command=0 scoreboard players get Dev bdeath
+PROGRESSION_PROBE command=0 scoreboard players get Dev bdeath
+PROGRESSION_PROBE command=0 scoreboard players get Dev bdeath
+PROGRESSION_PROBE command=0 scoreboard players get Dev bdeath
+PROGRESSION_PROBE command=0 scoreboard players get Dev bdeath
+PROGRESSION_PROBE command=0 scoreboard players get Dev bdeath
+PROGRESSION_PROBE command=0 scoreboard players get Dev bdeath
+PROGRESSION_PROBE command=0 scoreboard players get Dev bdeath
+PROGRESSION_PROBE command=0 scoreboard players get Dev bdeath
+PROGRESSION_PROBE command=0 scoreboard players get Dev bdeath
+PROGRESSION_PROBE command=0 scoreboard players get Dev bdeath
+PROGRESSION_PROBE command=0 scoreboard players get Dev bdeath
+PROGRESSION_PROBE command=0 scoreboard players get Dev bdeath
+PROGRESSION_PROBE command=0 scoreboard players get Dev bdeath
+PROGRESSION_PROBE command=0 scoreboard players get Dev bdeath
+PROGRESSION_PROBE command=0 scoreboard players get Dev bdeath
+[23:51:12] [Server thread/INFO] [minecraft/MinecraftServer]: Dev was slain by True Eye of Cthulhu
+PROGRESSION_PROBE command=1 scoreboard players get Dev bdeath
+PROGRESSION_PROBE moon_lord_iron_n50119_a1_metrics_end life=0 maxHp=20.0 hp=20.0 manaCrystals=0 mana=20.000 maxMana=20 dimension=ResourceKey[minecraft:dimension / minecraft:overworld] gameTick=1922 cooldowns=0 actor=6be3dd3 ground=true fire=-20 lastAttacker=false effects=0 motion=0.0000,-0.0784,0.0000
+[23:51:17] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved

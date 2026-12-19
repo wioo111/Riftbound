@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "A:\Riftbound-v013\survival\.local\formal-v8-canonical-013\moonm50119_window10_scope.py", line 133, in <module>
+    sc["run_key"](m,k,R/"receipts")
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "A:\Riftbound-v013\survival\.local\formal-v8-canonical-013\coordinator.py", line 117, in run_key
+    assert reducer(m,k,box,inst,probe,target,proof) is not None
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "A:\Riftbound-v013\survival\.local\formal-v8-canonical-013\coordinator.py", line 151, in reducer
+    assert "[minecraft/MinecraftServer]: Dev was slain by Froststone Guardian" in native and "command=1 scoreboard players get Dev bdeath" in native
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
