@@ -39,7 +39,6 @@ public final class FarRiftPortal {
         new ResourceLocation(Riftbound.ID, "far_rift"));
     private static final String ROOT = "riftbound_far_rift";
     private static final BlockPos ISLAND_CENTER = BlockPos.ZERO;
-    private static final int LANDING_LIMIT = 200;
 
     private FarRiftPortal() {}
 
@@ -175,7 +174,7 @@ public final class FarRiftPortal {
         BlockPos target = BlockPos.of(data.getLong("target"));
         p.fallDistance = 0;
         p.setDeltaMovement(Vec3.ZERO);
-        int age = Math.min(32_000, data.getInt("wait_ticks") + 1);
+        int age = FarRiftLandingClock.next(data.getInt("wait_ticks"));
         data.putInt("wait_ticks", age);
 
         double x = target.getX() + .5, z = target.getZ() + .5;
@@ -184,7 +183,7 @@ public final class FarRiftPortal {
                 || Math.abs(p.getX()-x) > 1 || Math.abs(p.getZ()-z) > 1)
             p.connection.teleport(x, envelope, z, p.getYRot(), p.getXRot());
 
-        if (age % 5 != 0) return;
+        if (!FarRiftLandingClock.sample(age)) return;
         Optional<BlockPos> landing = Optional.empty();
         if (phase.equals("return")) {
             var axis = frameAxis(level, target);
@@ -208,7 +207,7 @@ public final class FarRiftPortal {
                 14, .33, .48, .33, .07);
             level.playSound(null, at, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, .7f, 1.1f);
             tell(p, phase.equals("enter") ? "entered" : "returned");
-        } else if (age == LANDING_LIMIT || (age > LANDING_LIMIT && age % 60 == 0)) {
+        } else if (FarRiftLandingClock.recover(age)) {
             recover(p, level, data, age);
         }
     }
@@ -233,7 +232,7 @@ public final class FarRiftPortal {
         }
         if (home.isEmpty()) {
             // Concurrent administrative terrain/border changes erased both
-            // previously safe places. Keep a protected holding state; do not
+            // previously safe places. Retain the bounded holding envelope; do not
             // repeatedly cross dimensions or write emergency terrain.
             if (age % 60 == 0) tell(p, "waiting");
             return;
