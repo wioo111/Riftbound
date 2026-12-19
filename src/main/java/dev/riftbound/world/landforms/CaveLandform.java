@@ -53,6 +53,12 @@ final class CaveLandform extends Feature<NoneFeatureConfiguration> {
         };
     }
 
+    private static int crystalCrown(boolean gallery, int x, int z) {
+        if (gallery) return x >= 5 && x <= 10 ? 5 : (Math.abs(z - 6) <= 2 ? 4 : 3);
+        int radius = Math.abs(2*x - 15) + Math.abs(2*z - 12);
+        return radius < 10 ? 5 : (radius < 16 ? 4 : 3);
+    }
+
     private boolean build(WorldGenLevel level, BlockPos base, int facing, boolean write) {
         // Y=0 is the shore/walk floor; open four blocks into the old cave, never create the old cave.
         if (!write) {
@@ -68,22 +74,40 @@ final class CaveLandform extends Feature<NoneFeatureConfiguration> {
             return true;
         }
 
+        // Alternate a long vaulted gallery and a split crystalline fan. The walk corridor and
+        // existing cave entry always stay open. No geometry extends past the original stone preflight.
+        boolean gallery = ((((base.getX() >> 4) * 17) ^ (base.getZ() >> 4) ^ base.getY()) & 1) == 0;
         for (int x = 2; x <= 13; x++) for (int z = 2; z <= 10; z++) {
-            int crown = x == 2 || x == 13 || z == 2 || z == 10 ? 3 : 5;
+            int crown = lake
+                ? (x == 2 || x == 13 || z == 2 || z == 10 ? 3 : 5)
+                : crystalCrown(gallery, x, z);
             for (int y = 1; y <= crown; y++)
                 level.setBlock(at(base, facing, x, y, z), Blocks.CAVE_AIR.defaultBlockState(), 2);
         }
         for (int x = 7; x <= 8; x++) for (int y = 1; y <= 3; y++)
             level.setBlock(at(base, facing, x, y, 11), Blocks.CAVE_AIR.defaultBlockState(), 2);
 
-        for (int z = 3; z <= 9; z += 3) for (int x : new int[]{3, 12}) {
+        for (int z = 3; z <= 9; z += 3) for (int side : new int[]{-1, 1}) {
+            int x = side < 0 ? 3 : 12;
+            int baseHeight = !lake && !gallery && ((z == 6) == (side < 0)) ? 2 : 1;
             level.setBlock(at(base, facing, x, 0, z), Blocks.CALCITE.defaultBlockState(), 2);
-            level.setBlock(at(base, facing, x, 1, z), Blocks.AMETHYST_BLOCK.defaultBlockState(), 2);
-            level.setBlock(at(base, facing, x, 2, z), Blocks.AMETHYST_CLUSTER.defaultBlockState()
+            for (int y = 1; y <= baseHeight; y++)
+                level.setBlock(at(base, facing, x, y, z), Blocks.AMETHYST_BLOCK.defaultBlockState(), 2);
+            level.setBlock(at(base, facing, x, baseHeight + 1, z), Blocks.AMETHYST_CLUSTER.defaultBlockState()
                 .setValue(AmethystClusterBlock.FACING, Direction.UP), 2);
         }
-        for (int z : new int[]{4, 9})
-            level.setBlock(at(base, facing, 8, 4, z), Blocks.SHROOMLIGHT.defaultBlockState(), 2);
+        for (int z : new int[]{4, 9}) {
+            if (lake) level.setBlock(at(base, facing, 8, 4, z), Blocks.SHROOMLIGHT.defaultBlockState(), 2);
+            else {
+                // Hide the solid vanilla light source in an exposed rib of the side wall, not
+                // suspended above the trail. It lights in low graphics without rendering effects.
+                int x = gallery ? 2 : (z == 4 ? 2 : 13);
+                level.setBlock(at(base, facing, x, 3, z), Blocks.TUFF.defaultBlockState(), 2);
+                level.setBlock(at(base, facing, x, 2, z), Blocks.SHROOMLIGHT.defaultBlockState(), 2);
+                level.setBlock(at(base, facing, x, 1, z), Blocks.CALCITE.defaultBlockState(), 2);
+                level.setBlock(at(base, facing, x, 0, z), Blocks.CALCITE.defaultBlockState(), 2);
+            }
+        }
 
         if (lake) {
             // Fill after carving. All horizontal neighbors at either water level are solid rock
