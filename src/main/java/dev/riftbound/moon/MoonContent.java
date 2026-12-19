@@ -69,7 +69,7 @@ public final class MoonContent {
                 return fail(player,stack,"stand_obsidian");
             for (var side:net.minecraft.core.Direction.Plane.HORIZONTAL) {
                 var arm=altar.relative(side);
-                if (!world.hasChunkAt(arm)) return fail(player,stack,"altar_unloaded");
+                if (!world.hasChunkAt(arm)) return fail(player,stack,"space");
                 if (!world.getBlockState(arm).is(Blocks.PURPUR_BLOCK)) return fail(player,stack,"add_purpur");
             }
             if (!world.getEntitiesOfClass(MoonLord.class, player.getBoundingBox().inflate(72), Entity::isAlive).isEmpty()) return fail(player,stack,"near");

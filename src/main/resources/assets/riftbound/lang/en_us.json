@@ -1,6 +1,4 @@
 {
-  "riftbound.ritual.wait_for_chunks": "Wait for the area ahead to load, or face a loaded area and try again.",
-  "riftbound.moon.altar_unloaded": "Wait for the chunks beside the altar to load before trying again.",
   "riftbound.ritual.overworld": "Return to the Overworld before using this.",
   "riftbound.ritual.non_peaceful": "Switch to a non-Peaceful difficulty and try again.",
   "riftbound.ritual.stand": "Stand on solid ground before using this.",
