@@ -1,0 +1,123 @@
+{
+  "atomicWindowsJavaHardLink": "implemented; actual native behavior untested",
+  "classOnlyAuditSha256": "0141ebf0182e40085dd14e14582739dca04c93e8a27edb7d19179f673c6b6245",
+  "expectedNativeControls": [
+    "genuine_direct_segment_contact",
+    "real_environment_negative",
+    "genuine_other_owner_negative"
+  ],
+  "finalArchive": {
+    "candidateClassSha256": "056a1e7f92ef0a028d1413157ae51743e9b2e2c6f7a7604d75238dc346598ea4",
+    "candidateSha256": "ed3a969f2db8fcc9b34824bc66d01ca14667668b8844e6feceaec1bf0008a63b",
+    "finalQaJarSha256": "93adf7a793c483f51d9113c8320422ba079bdcd914dc8cf0a202cff04f94b5a0",
+    "observerClassSha256": "5e16a50d7af78336620006618b1a4f6bd71bc4c185d4cbf1449ed138499a0aa8",
+    "wrapperClassSha256": "4f3e992dc8f082b59d095796cf2af386a22595f1ce1cb5b0f85a8f1e3021a734"
+  },
+  "hostStaticSha256": "3ca803a2f404577afd72ef5622be020f25ec3c24b110583babbd2f33ff8c8e72",
+  "javaMajor": 61,
+  "mappedEntryRefs": [
+    [
+      "net/minecraftforge/event/server/ServerStartedEvent",
+      "getServer",
+      "()Lnet/minecraft/server/MinecraftServer;"
+    ],
+    [
+      "net/minecraftforge/event/server/ServerStoppingEvent",
+      "getServer",
+      "()Lnet/minecraft/server/MinecraftServer;"
+    ],
+    [
+      "dev/riftbound/qa/observation/EaterContactObserverV2",
+      "install",
+      "(Ljava/util/function/Supplier;Ljava/nio/file/Path;Ljava/nio/file/Path;Ljava/nio/file/Path;)Ldev/riftbound/qa/observation/EaterContactObserverV2;"
+    ],
+    [
+      "dev/riftbound/qa/observation/EaterContactObserverV2",
+      "pauseAfterServerBarrier",
+      "(Lnet/minecraft/server/level/ServerLevel;)Ljava/util/concurrent/CompletableFuture;"
+    ],
+    [
+      "dev/riftbound/qa/observation/EaterContactObserverV2",
+      "closeOutsideServerThread",
+      "(Lnet/minecraft/server/level/ServerLevel;)Ldev/riftbound/qa/observation/EaterContactObserverV2$CloseReceipt;"
+    ],
+    [
+      "java/nio/file/Files",
+      "createLink",
+      "(Ljava/nio/file/Path;Ljava/nio/file/Path;)Ljava/nio/file/Path;"
+    ],
+    [
+      "net/minecraftforge/fml/ModList",
+      "getModFileById",
+      "(Ljava/lang/String;)Lnet/minecraftforge/forgespi/language/IModFileInfo;"
+    ]
+  ],
+  "mappedWrapperJarSha256": "e76a9ba46f36dd68329b09b7bbfc854a4417057e11cd2e2c2930cb9d9ee59457",
+  "metaSha256": "2903a158255f7bfc03f159802ef0209206c8f0b8d3017568488fd1dfd39c279b",
+  "modsFilesExpectedTwoOnly": true,
+  "nestedClassHashes": {
+    "dev/riftbound/qa/observation/EaterContactObserverV2$Binding.class": "d4fa49e1352e5ed433c8029bddc9364dc481d3f9fb106ef320bdc20b43923e71",
+    "dev/riftbound/qa/observation/EaterContactObserverV2$CloseReceipt.class": "67c5cfb60620f596a9124102e3ecaddb142e8c6c1f58212a051e8c2713d53f48",
+    "dev/riftbound/qa/observation/EaterContactObserverV2$EventReceipt.class": "3fee64e0cbe7f2c0cea8d75a9c6184ada43c484f9cb1e3693305f6062104624f",
+    "dev/riftbound/qa/observation/EaterContactObserverV2$LoadIdentity.class": "fe1a9a1d12c204476261a7ae05b6953edb093dbe4af3c9abccefbaf0fa5e97ec",
+    "dev/riftbound/qa/observation/EaterContactObserverV2$Witness.class": "b3f500e68b47b671f1c652c033916b6113752ebe55ba1e5e347dbb6ac2d4d77e",
+    "dev/riftbound/qa/observation/EaterContactObserverV2.class": "5e16a50d7af78336620006618b1a4f6bd71bc4c185d4cbf1449ed138499a0aa8",
+    "dev/riftbound/qa/observation/EaterObserverQaMod$ActualRegistration.class": "596f658d1552ffebbba1aaef7e935df5dceb69013f3965c8bcdd847e54e1e7cb",
+    "dev/riftbound/qa/observation/EaterObserverQaMod$Arm.class": "17d1e048f77bf9d5c8ef07e1ab039b227713e56886fb7511362d035fd74f5c44",
+    "dev/riftbound/qa/observation/EaterObserverQaMod$CloseRequest.class": "2380c56aaf319732d17fe6001a113ef059cfae5fae587aba5391ae7f6899d497",
+    "dev/riftbound/qa/observation/EaterObserverQaMod$FrozenInputs.class": "134395ef0fd5695b2c2e235717158fc96875e98fc3d0e0ddd7a66419bc6c3193",
+    "dev/riftbound/qa/observation/EaterObserverQaMod$ReadyIdentity.class": "0bf9bdcecd83b2a29a0f7ac4ff135a08e30c19cfc3549d8f8e79c75321a775a3",
+    "dev/riftbound/qa/observation/EaterObserverQaMod$Session.class": "76af666613a2a0e3f7ff62fc4d6ea492f1f2bd1520d35ff898d59a2a1e2814cf",
+    "dev/riftbound/qa/observation/EaterObserverQaMod.class": "4f3e992dc8f082b59d095796cf2af386a22595f1ce1cb5b0f85a8f1e3021a734"
+  },
+  "preEntryRefs": [
+    [
+      "net/minecraftforge/event/server/ServerStartedEvent",
+      "getServer",
+      "()Lnet/minecraft/server/MinecraftServer;"
+    ],
+    [
+      "net/minecraftforge/event/server/ServerStoppingEvent",
+      "getServer",
+      "()Lnet/minecraft/server/MinecraftServer;"
+    ],
+    [
+      "dev/riftbound/qa/observation/EaterContactObserverV2",
+      "install",
+      "(Ljava/util/function/Supplier;Ljava/nio/file/Path;Ljava/nio/file/Path;Ljava/nio/file/Path;)Ldev/riftbound/qa/observation/EaterContactObserverV2;"
+    ],
+    [
+      "dev/riftbound/qa/observation/EaterContactObserverV2",
+      "pauseAfterServerBarrier",
+      "(Lnet/minecraft/server/level/ServerLevel;)Ljava/util/concurrent/CompletableFuture;"
+    ],
+    [
+      "dev/riftbound/qa/observation/EaterContactObserverV2",
+      "closeOutsideServerThread",
+      "(Lnet/minecraft/server/level/ServerLevel;)Ldev/riftbound/qa/observation/EaterContactObserverV2$CloseReceipt;"
+    ],
+    [
+      "java/nio/file/Files",
+      "createLink",
+      "(Ljava/nio/file/Path;Ljava/nio/file/Path;)Ljava/nio/file/Path;"
+    ],
+    [
+      "net/minecraftforge/fml/ModList",
+      "getModFileById",
+      "(Ljava/lang/String;)Lnet/minecraftforge/forgespi/language/IModFileInfo;"
+    ]
+  ],
+  "schema": "eater-wrapper-static-build-v1",
+  "sourceSha256": "7937358c497a4c1cd8f221088d35c5a848ede75e9d583403693c9f5ba3bef705",
+  "state": "actual offline compiled/reobfuscated, no install or native execution",
+  "wrapperCompiledClasses": {
+    "dev/riftbound/qa/observation/EaterObserverQaMod$ActualRegistration.class": "596f658d1552ffebbba1aaef7e935df5dceb69013f3965c8bcdd847e54e1e7cb",
+    "dev/riftbound/qa/observation/EaterObserverQaMod$Arm.class": "17d1e048f77bf9d5c8ef07e1ab039b227713e56886fb7511362d035fd74f5c44",
+    "dev/riftbound/qa/observation/EaterObserverQaMod$CloseRequest.class": "2380c56aaf319732d17fe6001a113ef059cfae5fae587aba5391ae7f6899d497",
+    "dev/riftbound/qa/observation/EaterObserverQaMod$FrozenInputs.class": "134395ef0fd5695b2c2e235717158fc96875e98fc3d0e0ddd7a66419bc6c3193",
+    "dev/riftbound/qa/observation/EaterObserverQaMod$ReadyIdentity.class": "0bf9bdcecd83b2a29a0f7ac4ff135a08e30c19cfc3549d8f8e79c75321a775a3",
+    "dev/riftbound/qa/observation/EaterObserverQaMod$Session.class": "76af666613a2a0e3f7ff62fc4d6ea492f1f2bd1520d35ff898d59a2a1e2814cf",
+    "dev/riftbound/qa/observation/EaterObserverQaMod.class": "4f3e992dc8f082b59d095796cf2af386a22595f1ce1cb5b0f85a8f1e3021a734"
+  },
+  "wrapperReobfuscatedJarSha256": "845ed7b6000ec5430e07440df113113d68f672d4fe35f2c0379d1ec754d8c2ba"
+}
