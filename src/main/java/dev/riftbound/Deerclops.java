@@ -182,6 +182,7 @@ public final class Deerclops extends Monster implements GeoEntity, dev.riftbound
     private static final Move[] MOVES=Move.values();
     private Move move(){return MOVES[entityData.get(ACTION)];}
     private int age(){return entityData.get(AGE);}
+    boolean isSwipeImpactFrame() { return move()==Move.SWIPE && age()==Move.SWIPE.impact; }
     private void start(Move m) {
         entityData.set(ACTION,m.ordinal());
         entityData.set(AGE,0);
@@ -363,8 +364,17 @@ public final class Deerclops extends Monster implements GeoEntity, dev.riftbound
     private void signal(ServerLevel l,Move m,int t) {
         if(m==Move.FISSURE||m==Move.RAKE) {punish(l,m,t);return;}
         if(m==Move.POUND||m==Move.THROW) {ground(l,m,t);return;}
-        if(t==m.lock) playSound(SoundEvents.GLASS_HIT,2,.7f);
-        if(t==m.impact) impact(l,m);
+        if(t==m.lock) {
+            if(m==Move.SWIPE) playSound(SoundEvents.IRON_TRAPDOOR_CLOSE,1.1f,1.28f);
+            else playSound(SoundEvents.GLASS_HIT,2,.7f);
+        }
+        if(t==m.impact) {
+            impact(l,m);
+            if(m==Move.SWIPE) {
+                Vec3 arc=position().add(Vec3.directionFromRotation(0,facing).scale(2.9)).add(0,1.12,0);
+                l.sendParticles(ParticleTypes.SWEEP_ATTACK,arc.x,arc.y,arc.z,1,0,0,0,0);
+            }
+        }
         if(t>m.impact||t%2!=0) return;
         double half=Math.toDegrees(Math.acos(m==Move.SWIPE?.32:.78));
         for(int i=-12;i<=12;i++) {
