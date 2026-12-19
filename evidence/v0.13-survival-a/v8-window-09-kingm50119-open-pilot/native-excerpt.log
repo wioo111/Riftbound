@@ -1,0 +1,16 @@
+[22:53:43] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher running: args [--username, Dev, --uuid, 0e99911c96e2352183e0a87f2e822e8b, --accessToken, ????????, --userType, legacy, --quickPlaySingleplayer, CombatLab, --version, 1.20.1-forge-47.3.0, --versionType, release, --gameDir, A:\Riftbound-v013\survival\.local\v8-window9-kingm50119-fixture-gates\open\combat--50119, --assetsDir, A:\bosswow\.local\cache\caches\forge_gradle\assets, --assetIndex, 5, --width, 1120, --height, 700, --launchTarget, forgeclient, --fml.forgeVersion, 47.3.0, --fml.mcVersion, 1.20.1, --fml.forgeGroup, net.minecraftforge, --fml.mcpVersion, 20230612.114412]
+[22:53:43] [main/WARN] [ne.mi.fm.lo.FMLConfig/CORE]: Configuration file A:\Riftbound-v013\survival\.local\v8-window9-kingm50119-fixture-gates\open\combat--50119\config\fml.toml is not correct. Correcting
+[22:53:46] [main/INFO] [cp.mo.mo.LaunchServiceHandler/MODLAUNCHER]: Launching target 'forgeclient' with arguments [--version, 1.20.1-forge-47.3.0, --gameDir, A:\Riftbound-v013\survival\.local\v8-window9-kingm50119-fixture-gates\open\combat--50119, --assetsDir, A:\bosswow\.local\cache\caches\forge_gradle\assets, --uuid, 0e99911c96e2352183e0a87f2e822e8b, --username, Dev, --accessToken, ????????, --userType, legacy, --quickPlaySingleplayer, CombatLab, --versionType, release, --assetIndex, 5, --width, 1120, --height, 700]
+[22:53:57] [modloading-worker-0/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Configuration file A:\Riftbound-v013\survival\.local\v8-window9-kingm50119-fixture-gates\open\combat--50119\config\forge-client.toml is not correct. Correcting
+[22:54:09] [Server thread/INFO] [minecraft/MinecraftServer]: Seed: [-50119]
+PROGRESSION_PROBE command=-50119 seed
+[22:54:45] [Server thread/INFO] [minecraft/MinecraftServer]: Set the time to 18000
+PROGRESSION_PROBE command=18000 time set 18000
+[22:54:51] [Server thread/INFO] [minecraft/MinecraftServer]: King Slime has the following entity data: [I; -1972805250, -2088942587, -1121351696, 1665054581]
+PROGRESSION_PROBE command=1 scoreboard players get Dev bkill
+PROGRESSION_PROBE command=1 scoreboard players get Dev bkill
+PROGRESSION_PROBE command=1 scoreboard players get Dev bkill
+PROGRESSION_PROBE command=1 scoreboard players get Dev bkill
+[22:55:17] [Server thread/INFO] [minecraft/MinecraftServer]: The time is 18000
+PROGRESSION_PROBE command=18000 time query daytime
+[22:55:19] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved

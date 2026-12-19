@@ -1,0 +1,2 @@
+# Seed -50119: King Slime independent open-fixture qualification — unscored
+The exact candidate verified the live -50119 seed, fixed open arena and native night. In this isolated pilot the same owned native root captured victory after 453 actual world ticks. All dimensions saved and launcher exit 0 are recorded. The pilot does not score. The scope selects only the preregistered six seed/Boss/kit keys, rejects pilot imports, and preserves original outcome criteria and evidence.
