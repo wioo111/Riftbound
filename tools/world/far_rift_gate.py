@@ -67,7 +67,7 @@ def make():
         "elements":[{"weight":1,"element":{"element_type":"minecraft:single_pool_element","location":"riftbound:far_rift/ruined_ring","processors":"minecraft:empty","projection":"rigid"}}]})
     mwrite("tags/worldgen/biome/has_structure/far_rift_gate",{"replace":False,"values":["minecraft:plains","minecraft:sunflower_plains","minecraft:savanna","minecraft:meadow"]})
     mwrite("worldgen/structure/far_rift_gate",{"type":"minecraft:jigsaw","biomes":"#riftbound:has_structure/far_rift_gate","step":"surface_structures",
-        "spawn_overrides":{},"terrain_adaptation":"beard_thin","start_pool":"riftbound:far_rift/ruined_ring","size":0,
+        "spawn_overrides":{},"terrain_adaptation":"beard_thin","start_pool":"riftbound:far_rift/ruined_ring","size":1,
         "start_height":{"absolute":0},"project_start_to_heightmap":"WORLD_SURFACE_WG",
         "max_distance_from_center":16,"use_expansion_hack":False})
     mwrite("worldgen/structure_set/far_rift_gate",{"structures":[{"structure":KEY,"weight":1}],
