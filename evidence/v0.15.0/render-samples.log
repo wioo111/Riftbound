@@ -1,0 +1,32 @@
+fifteen-before worm_food.jfr weighted bytes 4103139464
+software.bernie.geckolib.renderer.GeoRenderer.defaultRender 2718316656
+other 366504672
+software.bernie.geckolib.renderer.GeoRenderer.renderCubesOfBone 356688152
+software.bernie.geckolib.renderer.GeoRenderer.renderCube 341565840
+software.bernie.geckolib.renderer.GeoEntityRenderer.renderRecursively 50732208
+dev.riftbound.Eater.m_8119_ 44608168
+software.bernie.geckolib.core.keyframe.BoneAnimationQueue.<init> 43131200
+fifteen-final worm_food.jfr weighted bytes 3325926760
+software.bernie.geckolib.renderer.GeoRenderer.renderCubesOfBone 2499855864
+other 420798360
+software.bernie.geckolib.renderer.GeoRenderer.renderCube 129581464
+software.bernie.geckolib.renderer.GeoRenderer.defaultRender 116729856
+dev.riftbound.Eater.m_8119_ 36880048
+software.bernie.geckolib.core.keyframe.BoneAnimationQueue.<init> 23905576
+software.bernie.geckolib.renderer.GeoEntityRenderer.renderRecursively 19910696
+fifteen-repeat-old worm_food.jfr weighted bytes 1409872056
+other 821615952
+software.bernie.geckolib.renderer.GeoRenderer.renderCubesOfBone 167162240
+software.bernie.geckolib.renderer.GeoRenderer.defaultRender 131208544
+software.bernie.geckolib.renderer.GeoRenderer.renderCube 129247168
+dev.riftbound.Eater.m_8119_ 48556744
+software.bernie.geckolib.renderer.GeoEntityRenderer.renderRecursively 19114472
+software.bernie.geckolib.core.keyframe.BoneAnimationQueue.<init> 17229064
+fifteen-repeat-final worm_food.jfr weighted bytes 2733968080
+other 871611440
+software.bernie.geckolib.renderer.GeoRenderer.renderCubesOfBone 498358680
+software.bernie.geckolib.renderer.GeoRenderer.defaultRender 444007216
+software.bernie.geckolib.renderer.GeoRenderer.renderCube 441427584
+software.bernie.geckolib.core.keyframe.BoneAnimationQueue.<init> 71956000
+software.bernie.geckolib.renderer.GeoEntityRenderer.renderRecursively 64929176
+dev.riftbound.Eater.m_8119_ 43941120

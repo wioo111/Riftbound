@@ -1,0 +1,39 @@
+RITUAL frost_sigil expected=false result=FAIL remaining=2
+RITUAL worm_food expected=false result=FAIL remaining=2
+ATTUNED worm_food duration=0
+RITUAL mechanical_worm expected=false result=FAIL remaining=2
+ATTUNED mechanical_worm duration=0
+RITUAL frost_sigil expected=false result=FAIL remaining=2
+RITUAL frost_sigil expected=true result=CONSUME remaining=1
+RITUAL frost_sigil expected=false result=FAIL remaining=2
+RITUAL worm_food expected=true result=CONSUME remaining=1
+ATTUNED worm_food duration=400
+RITUAL worm_food expected=false result=FAIL remaining=2
+ATTUNED worm_food duration=0
+RITUAL mechanical_worm expected=false result=FAIL remaining=2
+ATTUNED mechanical_worm duration=0
+RITUAL mechanical_worm expected=true result=CONSUME remaining=1
+ATTUNED mechanical_worm duration=800
+RITUAL mechanical_worm expected=false result=FAIL remaining=2
+ATTUNED mechanical_worm duration=0
+WILD PASS dusk, full moon, growth threshold, doMobSpawning, 3 sites and escape
+RITUAL hostile_flare expected=false result=FAIL remaining=2
+RITUAL hostile_flare expected=true result=CONSUME remaining=1
+RITUAL sky_lure expected=false result=FAIL remaining=2
+RITUAL sky_lure expected=true result=CONSUME remaining=1
+RITUAL suspicious_lens expected=false result=FAIL remaining=2
+RITUAL suspicious_lens expected=true result=CONSUME remaining=1
+RITUAL slime_crown expected=false result=FAIL remaining=2
+RITUAL slime_crown expected=true result=CONSUME remaining=1
+RITUAL bloody_spine expected=false result=FAIL remaining=2
+ATTUNED bloody_spine duration=0
+RITUAL bloody_spine expected=true result=CONSUME remaining=1
+ATTUNED bloody_spine duration=400
+RITUAL abyssal_conch expected=false result=FAIL remaining=2
+ATTUNED abyssal_conch duration=0
+RITUAL abyssal_conch expected=true result=CONSUME remaining=1
+ATTUNED abyssal_conch duration=1800
+RITUAL celestial_sigil expected=false result=FAIL remaining=2
+RITUAL celestial_sigil expected=true result=CONSUME remaining=1
+RITUAL PASS
+BUILD SUCCESSFUL in 43s

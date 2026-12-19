@@ -36,12 +36,25 @@ public final class RitualProbe {
         p.getAbilities().instabuild=false;
         var hand=InteractionHand.MAIN_HAND;
         var stack=new ItemStack(item,2);
+        boolean attuned=item instanceof dev.riftbound.world.ResonantItem;
+        if (attuned) stack.getOrCreateTag().putBoolean("RiftboundAttuned",true);
         p.setItemInHand(hand,stack);
         var pos=FLOOR.east(3);
         System.out.println("Context "+w.getBiome(p.blockPosition()).unwrapKey()+" sky="+w.canSeeSky(p.blockPosition())+" wet="+p.isUnderWater());
         var result=block ? item.useOn(new UseOnContext(p,hand,
             new BlockHitResult(Vec3.atCenterOf(pos),Direction.UP,pos,false))) : item.use(w,p,hand).getResult();
         System.out.println("RITUAL "+item+" expected="+pass+" result="+result+" remaining="+stack.getCount());
+        if (attuned) {
+            var effect=item==Riftbound.FOOD.get()?net.minecraft.world.effect.MobEffects.DAMAGE_RESISTANCE:
+                item==DestroyerContent.WORM.get()?net.minecraft.world.effect.MobEffects.MOVEMENT_SPEED:
+                item==item("bloody_spine")?net.minecraft.world.effect.MobEffects.REGENERATION:
+                net.minecraft.world.effect.MobEffects.WATER_BREATHING;
+            int seconds=item==DestroyerContent.WORM.get()?40:item==item("abyssal_conch")?90:20;
+            int duration=p.hasEffect(effect)?p.getEffect(effect).getDuration():0;
+            if(duration!=(pass?seconds*20:0) || !stack.getOrCreateTag().getBoolean("RiftboundAttuned"))
+                throw new AssertionError(item+" effect duration "+duration);
+            System.out.println("ATTUNED "+item+" duration="+duration);
+        }
         if(result.consumesAction()!=pass || stack.getCount()!=(pass?1:2)) throw new AssertionError(item);
     }
     static void wild(ServerLevel w) {

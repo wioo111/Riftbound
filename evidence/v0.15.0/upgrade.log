@@ -1,0 +1,4 @@
+[11:12:02.062] [modloading-worker-0/INFO] [net.minecraftforge.common.ForgeMod/FORGEMOD]: Forge mod loading, version 47.3.0, for MC 1.20.1 with MCP 20230612.114412
+[11:12:15.425] [Server thread/INFO] [net.minecraft.server.players.PlayerList/]: Dev[local:E:ef76a511] logged in with entity id 3 at (8.5, 120.0, 4.545998639475498)
+[11:12:23.039] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving worlds
+[11:12:24.245] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage: All dimensions are saved
