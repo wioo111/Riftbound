@@ -1,0 +1,2 @@
+# Seed 948123: six certified Rift Ray open-fixture trials
+Each kit was started once in a separate clean 948123 world on the fixed A candidate. Four official victories (iron, enchanted diamond, netherite, mod melee); two strategy timeouts (diamond and mod magic), no attributable deaths in this pool. A separate seed-specific qualifying pilot is excluded. Starting facts, native outcome, same-fight root and source artifacts are preserved; timeouts are not defeats. The previous 66 entries stayed unchanged, total 72/180 (43 victory, 15 player death, 14 policy timeout).
