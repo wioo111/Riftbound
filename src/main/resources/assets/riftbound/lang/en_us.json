@@ -224,5 +224,6 @@
   "arrival.riftbound.run": "Sprint · %1$s %2$ss",
   "arrival.riftbound.away": "Turn away from the brain · %1$s %2$ss",
   "arrival.riftbound.dive": "Submerge · %1$s %2$ss",
-  "arrival.riftbound.success": "Resonance · %1$s %2$ss"
+  "arrival.riftbound.success": "Resonance · %1$s %2$ss",
+  "riftbound.prism.wait_for_terrain": "Wait for nearby terrain to load before firing the prism."
 }

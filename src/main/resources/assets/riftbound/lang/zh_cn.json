@@ -224,5 +224,6 @@
   "arrival.riftbound.run": "保持疾跑 · %1$s %2$s 秒",
   "arrival.riftbound.away": "背对巨脑 · %1$s %2$s 秒",
   "arrival.riftbound.dive": "潜入水下 · %1$s %2$s 秒",
-  "arrival.riftbound.success": "共鸣成功 · %1$s %2$s 秒"
+  "arrival.riftbound.success": "共鸣成功 · %1$s %2$s 秒",
+  "riftbound.prism.wait_for_terrain": "附近地形正在加载，稍后再用棱镜开火。"
 }
