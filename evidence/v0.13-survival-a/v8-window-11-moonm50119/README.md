@@ -1,0 +1,3 @@
+# W11: remaining Moon Lord keys on seed -50119
+
+Candidate A only. Five predetermined remaining keys; 5 actually tested. No iron rerun. Outcomes: {'victory': 4, 'player_death': 1}. The exact 155-row canonical matrix has SHA256 9855cba38087f8235d43046ccc112ad73d76da6173f7f3dd4f03bfc060b3e719. The non-scoring W10 pilot and held iron attempt stay out. A native death to an unverified entity stays out. Independent raw per-case receipts accompany accepted and held attempts, and all performed clones passed normal full-dimension save, available locks and process exit checks. The optional phase readback failure remains separately documented.
