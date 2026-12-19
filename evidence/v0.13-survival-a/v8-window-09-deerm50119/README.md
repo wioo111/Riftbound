@@ -1,0 +1,2 @@
+# Seed -50119: six certified Deerclops cases
+Four native victories (diamond, enchanted diamond, netherite and mod melee) and two native directly attributable deaths (iron 363 and mod magic 772 actual ticks). One clean clone per kit; no corpse inherited or touched. The independent qualifying run remains unscored. Previous 126 entries are intact; official count 132/180. The results apply to the fixed scripted procedure, not free-form human difficulty.
