@@ -236,5 +236,8 @@
   "riftbound.world_event.cold_front.end": "寒风减弱了。",
   "riftbound.world_event.tide.warn": "深水传来潮声。留意气泡。",
   "riftbound.world_event.tide.start": "气泡指向附近的水下沉船。",
-  "riftbound.world_event.tide.end": "潮汐平息了。"
+  "riftbound.world_event.tide.end": "潮汐平息了。",
+  "riftbound.world_event.blood.warn": "月色渐红，夜行生物开始躁动。",
+  "riftbound.world_event.blood.start": "血色之夜开始了。可以照常睡觉避开。",
+  "riftbound.world_event.blood.end": "血色之夜结束了。"
 }
