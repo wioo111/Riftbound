@@ -1,0 +1,39 @@
+package dev.riftbound.world.abyss;
+
+import dev.riftbound.Riftbound;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.MobCategory;
+import net.minecraft.world.entity.SpawnPlacements;
+import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraftforge.event.entity.EntityAttributeCreationEvent;
+import net.minecraftforge.event.entity.SpawnPlacementRegisterEvent;
+import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.registries.DeferredRegister;
+import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraftforge.registries.RegistryObject;
+
+public final class AbyssEcology {
+    private static final DeferredRegister<EntityType<?>> TYPES =
+        DeferredRegister.create(ForgeRegistries.ENTITY_TYPES, Riftbound.ID);
+    public static final RegistryObject<EntityType<LanternJelly>> LANTERN_JELLY =
+        TYPES.register("lantern_jelly", () -> EntityType.Builder.of(LanternJelly::new, MobCategory.WATER_AMBIENT)
+            .sized(0.82F, 0.91F).clientTrackingRange(6).updateInterval(3).build("riftbound:lantern_jelly"));
+
+    private AbyssEcology() {}
+
+    /** Invoke once from the mod's shared registration. */
+    public static void register(IEventBus bus) {
+        TYPES.register(bus);
+        bus.addListener(AbyssEcology::attributes);
+        bus.addListener(AbyssEcology::spawnPlacements);
+    }
+
+    private static void attributes(EntityAttributeCreationEvent event) {
+        event.put(LANTERN_JELLY.get(), LanternJelly.attributes().build());
+    }
+
+    private static void spawnPlacements(SpawnPlacementRegisterEvent event) {
+        event.register(LANTERN_JELLY.get(), SpawnPlacements.Type.IN_WATER, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+            LanternJelly::canSpawn, SpawnPlacementRegisterEvent.Operation.REPLACE);
+    }
+}
