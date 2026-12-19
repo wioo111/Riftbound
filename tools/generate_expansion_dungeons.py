@@ -183,7 +183,7 @@ def main():
         nb.pool(key,[key+'_0',key+'_1'])
         nb.j('worldgen/structure/'+key+'.json',dict(type='minecraft:jigsaw',
             biomes='#riftbound:has_structure/expansion_dungeons'+('' if group=='caves' else '_'+group),step='underground_structures',
-            terrain_adaptation='none',start_pool='riftbound:ancient/'+key,size=0,
+            terrain_adaptation='none',start_pool='riftbound:ancient/'+key,size=1,
             start_height={'type':'minecraft:uniform','min_inclusive':{'absolute':31 if group=='ocean' else -29},'max_inclusive':{'absolute':41 if group=='ocean' else -12}},
             max_distance_from_center=28,spawn_overrides={},use_expansion_hack=False))
         sets[group].append({'structure':'riftbound:'+key,'weight':1})

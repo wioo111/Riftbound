@@ -4,7 +4,7 @@
   "step": "underground_structures",
   "terrain_adaptation": "none",
   "start_pool": "riftbound:ancient/expansion_mine",
-  "size": 0,
+  "size": 1,
   "start_height": {
     "type": "minecraft:uniform",
     "min_inclusive": {
