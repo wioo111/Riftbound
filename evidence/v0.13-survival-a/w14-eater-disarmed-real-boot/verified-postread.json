@@ -1,0 +1,45 @@
+{
+  "actualOriginSha": "0d42be45605ac19e13a6a0419d0384c0f11f88d51df0c3c981181a2f511e4d95",
+  "actualTwoClassOriginReadbackSHA": "9eff1221e93eb32880b7ad0dfe74fbc287f321eadb1e996a3071dca13042ab20",
+  "alreadyReleasedExactPids": [
+    29860,
+    44624
+  ],
+  "armedFilesAbsent": true,
+  "canonicalChanged": false,
+  "canonicalVerified": 155,
+  "declaredSeed": 12001,
+  "exactScopedSessionLockAvailable": true,
+  "jarInJarCandidateMetadata": [
+    {
+      "embeddedJarSha": "6a7b96faf47ff6f925a0934795a3a61fca098fb82881f5be5b48bb6e18ab4019",
+      "metadata": {
+        "identifier": {
+          "artifact": "geckolib-forge-1.20.1",
+          "group": "software.bernie.geckolib"
+        },
+        "isObfuscated": true,
+        "path": "META-INF/jarjar/geckolib-forge-1.20.1-4.8.6.jar",
+        "version": {
+          "artifactVersion": "4.8.6",
+          "range": "[4.8.6,5)"
+        }
+      }
+    }
+  ],
+  "javaSha": "2be49ef29a019945efd670be3abb23353edd683e8cd187cd899782c97ba3c96c",
+  "persistedLevelDatSha": "10decd4139186e2cfca602d5d63199d9e41f20c678a481a2d78089291f7b8837",
+  "persistedNativeSeed": 12001,
+  "physicalMods": {
+    "Riftbound-0.12.0-survival-A-QA.jar": "ed3a969f2db8fcc9b34824bc66d01ca14667668b8844e6feceaec1bf0008a63b",
+    "riftbound-eater-contact-qa-0.0.1.jar": "96e660eda90266c853bc6333c21653c79ae7f3d51f19c88a0557e95e9303dbea"
+  },
+  "rawNativeLogSha": "1e91716705987c7fc170897d2f2f836eda1f49ec8ee626e0b1bf1994f6249281",
+  "scope": "one real no-input disarmed Forge boot and clean exit; no scoring",
+  "signedArgvSha": "b33216ee237a4f537121403c97d0d3ef10549c26b62bcc644b13231a51d1fceb",
+  "signedParentBirth": "2026-12-19T08:48:29.1109730Z",
+  "signedParentPid": 29860,
+  "sourceLevelDatSha": "c41829ada9f44f5af0c4329f3c4980aa052ef5a777daa90267b0c8f140b421cf",
+  "sourceNativeSeed": 12001,
+  "trustedControllerSha": "631b8d4d4f6631bb65682431260c9b9eb8a6bd9ddc392ba478c52d339f4131ff"
+}
