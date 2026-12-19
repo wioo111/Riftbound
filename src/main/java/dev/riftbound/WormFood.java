@@ -16,6 +16,11 @@ final class WormFood extends HintedItem {
             player.displayClientMessage(Component.translatable("riftbound.worm.blocked"),true);
             return InteractionResultHolder.fail(stack);
         }
+        if (world.dimension()!=Level.OVERWORLD || !world.getBiome(player.blockPosition()).is(
+                new net.minecraft.resources.ResourceLocation("riftbound","corruption"))) {
+            player.displayClientMessage(Component.translatable("item.riftbound.worm_food.hint"),true);
+            return InteractionResultHolder.fail(stack);
+        }
         var boss=Riftbound.EATER.get().create(world);
         if (boss==null) return InteractionResultHolder.fail(stack);
         boss.moveTo(player.getX(),player.getY(),player.getZ(),player.getYRot(),0);

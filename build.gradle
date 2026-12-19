@@ -31,7 +31,7 @@ minecraft {
             property 'forge.enabledGameTestNamespaces', mod_id
         }
         server {
-            workingDirectory project.file('run-server')
+            workingDirectory project.file(project.hasProperty('ritualTest') ? '.local/ritual-test' : 'run-server')
             property 'forge.enabledGameTestNamespaces', mod_id
             args '--nogui'
         }
@@ -85,6 +85,7 @@ tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8' // Use the UTF-8 charset for Java compilation
 }
 
+if (project.hasProperty('ritualTest')) sourceSets.main.java.srcDir 'src/ritualTest/java'
 def eyeTest = project.hasProperty('eyeTest')
 def aerialTest = project.hasProperty('aerialTest')
 if (aerialTest) {

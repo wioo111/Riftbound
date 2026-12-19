@@ -71,7 +71,7 @@ public final class DestroyerContent {
         if(e.getTabKey()==CreativeModeTabs.COMBAT) e.accept(LANCE.get());
     }
 
-    private static final class MechanicalWorm extends Item {
+    private static final class MechanicalWorm extends HintedItem {
         MechanicalWorm() { super(new Properties().rarity(Rarity.UNCOMMON).stacksTo(16)); }
         @Override public InteractionResultHolder<ItemStack> use(Level level,Player player,InteractionHand hand) {
             var stack=player.getItemInHand(hand);
@@ -80,6 +80,11 @@ public final class DestroyerContent {
             if(level.getDifficulty()==Difficulty.PEACEFUL || !player.onGround() ||
                 !level.getEntities(TYPE.get(),player.getBoundingBox().inflate(72),Destroyer::isAlive).isEmpty())
                 return fail(player,stack,"riftbound.destroyer.blocked");
+            var lamp=player.blockPosition().below();
+            if (!level.canSeeSky(lamp.above()) ||
+                    !level.getBlockState(lamp).is(net.minecraft.world.level.block.Blocks.REDSTONE_LAMP)
+                    || !level.hasNeighborSignal(lamp))
+                return fail(player,stack,"item.riftbound.mechanical_worm.hint");
             var look=player.getLookAngle().multiply(1,0,1).normalize();
             var at=player.position().add(look.scale(7)).add(0,-2.1,0);
             if(!level.hasChunkAt(BlockPos.containing(at)) || !level.getWorldBorder().isWithinBounds(BlockPos.containing(at)) ||
