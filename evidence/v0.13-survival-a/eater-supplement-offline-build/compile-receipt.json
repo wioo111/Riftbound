@@ -1,0 +1,33 @@
+{
+  "schema": "eater-qa-v21-official-mojang-compile-v1",
+  "compiledUtc": "2026-12-19T08:05:53.6465576Z",
+  "sourceSha256": "6205faad99117d83dffa433aa485980565b64b724952a62f98d6824a05a34393",
+  "compileInputsSha256": "2f882cf67eb854f35958c42e1eae2d0fb4e2c221cbc2af461e1789c6cfc6fe13",
+  "compiledClasses": [
+    {
+      "rel": "dev\\riftbound\\qa\\observation\\EaterContactObserverV2.class",
+      "sha256": "8a54e83148d0b203d363353174360a1051372e31b1a0a1c4b08c8fe6d9c0483b"
+    },
+    {
+      "rel": "dev\\riftbound\\qa\\observation\\EaterContactObserverV2$Binding.class",
+      "sha256": "994adc2b38ab7755459df3af7105464796ed1965bf8ea99f9011933863c023c1"
+    },
+    {
+      "rel": "dev\\riftbound\\qa\\observation\\EaterContactObserverV2$CloseReceipt.class",
+      "sha256": "07f4631e0159abd1a71a0e1aca5ba96d57ef7df612a4f59d1746b4d357c3e320"
+    },
+    {
+      "rel": "dev\\riftbound\\qa\\observation\\EaterContactObserverV2$EventReceipt.class",
+      "sha256": "746443b28f77254b7c553e324e94774514ac978c2cd2782c968fb957e2e3b22f"
+    },
+    {
+      "rel": "dev\\riftbound\\qa\\observation\\EaterContactObserverV2$LoadIdentity.class",
+      "sha256": "9cca58ee733444cea519c3739a6d820a9a51e5f9c28122b88768bfdf66e3804b"
+    },
+    {
+      "rel": "dev\\riftbound\\qa\\observation\\EaterContactObserverV2$Witness.class",
+      "sha256": "78a52cb14cdc2ea14609cc2ab8dd6cbd881ccced261b3b67c36f30f4cb4578b8"
+    }
+  ],
+  "status": "compiled official mapped only; not remapped, installed or native exercised"
+}
