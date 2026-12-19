@@ -1,6 +1,6 @@
 # Test plan: Crystal Matriarch
 
-Run PYTHONDONTWRITEBYTECODE=1 python tools/check_crystal_matriarch.py. This is an offline asset and JVM pure-math check, not Forge compilation or gameplay.
+Run PYTHONDONTWRITEBYTECODE=1 python tools/check_crystal_matriarch.py. This runs offline asset validation plus the production Java geometry in isolation: aim math, nearest incident sampling, 24 synthetic rotation/click pairs transcribed from W03, partial decorations, a normal geode, an original-lake-style center with no support, blocked volume, negative-coordinate loaded-chunk corners and world height. The fixture supplies expected cell values. It does not test Forge worldgen, collision or spawn and cannot establish a single naturally generated Matriarch site.
 
 Integration requires dev.riftbound.matriarch.MatriarchContent.register(modEventBus), insertion of sounds-integration.json into the common sound map, and these localized keys:
 

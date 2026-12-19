@@ -89,57 +89,47 @@ public final class MatriarchContent {
     }
 
     private static BlockPos match(ServerLevel w,BlockPos clicked) {
-        // W03 crystal cavern: symmetric calcite/amethyst/cluster stacks at x=3,12 and z=3,6,9,
-        // overhead shroomlights at x=8 and z=4,9; four cardinal orientations.
-        for (int facing=0;facing<4;facing++) for (int x:new int[]{3,12}) for (int z:new int[]{3,6,9}) {
-            BlockPos base=clicked.subtract(rot(facing,x,2,z));
-            if (signature(w,base,facing)) return base.offset(rot(facing,8,1,6));
-        }
-        return null;
-    }
-
-    private static boolean signature(ServerLevel w,BlockPos base,int facing) {
-        BlockPos near=base.offset(rot(facing,8,4,4)), far=base.offset(rot(facing,8,4,9));
-        if (!w.hasChunkAt(near) || !w.hasChunkAt(far)
-                || !w.getBlockState(near).is(Blocks.SHROOMLIGHT) || !w.getBlockState(far).is(Blocks.SHROOMLIGHT)) return false;
-        int pairs=0;
-        for (int row:new int[]{3,6,9}) {
-            if (stack(w,base.offset(rot(facing,3,0,row))) && stack(w,base.offset(rot(facing,12,0,row)))) ++pairs;
-        }
-        return pairs>=2;
+        CavernRitualSite.Pos center=CavernRitualSite.match(coords(clicked),p -> marker(w,p));
+        return center==null?null:block(center);
     }
 
     private static boolean matchingNest(ServerLevel w,BlockPos site) {
-        for (int facing=0;facing<4;facing++)
-            if (signature(w,site.subtract(rot(facing,8,1,6)),facing)) return true;
-        return false;
+        return CavernRitualSite.matchesCenter(coords(site),p -> marker(w,p));
     }
 
-    private static boolean stack(ServerLevel w,BlockPos bottom) {
-        if (!w.hasChunkAt(bottom) || bottom.getY()<w.getMinBuildHeight()
-                || bottom.getY()+2>=w.getMaxBuildHeight()) return false;
-        var cap=w.getBlockState(bottom.above(2));
-        return cap.is(Blocks.AMETHYST_CLUSTER) && cap.getValue(AmethystClusterBlock.FACING)==Direction.UP
-                && w.getBlockState(bottom.above()).is(Blocks.AMETHYST_BLOCK) && w.getBlockState(bottom).is(Blocks.CALCITE);
+    private static CavernRitualSite.Marker marker(ServerLevel w,CavernRitualSite.Pos p) {
+        BlockPos block=block(p);
+        if (p.y()<w.getMinBuildHeight() || p.y()>=w.getMaxBuildHeight() || !w.hasChunkAt(block))
+            return CavernRitualSite.Marker.OTHER;
+        var state=w.getBlockState(block);
+        if (state.is(Blocks.SHROOMLIGHT)) return CavernRitualSite.Marker.LIGHT;
+        if (state.is(Blocks.CALCITE)) return CavernRitualSite.Marker.CALCITE;
+        if (state.is(Blocks.AMETHYST_BLOCK)) return CavernRitualSite.Marker.AMETHYST;
+        if (state.is(Blocks.AMETHYST_CLUSTER) && state.getValue(AmethystClusterBlock.FACING)==Direction.UP)
+            return CavernRitualSite.Marker.CLUSTER_UP;
+        return CavernRitualSite.Marker.OTHER;
     }
 
-    private static BlockPos rot(int facing,int x,int y,int z) {
-        return switch(facing) {
-            case 1 -> new BlockPos(15-z,y,x);
-            case 2 -> new BlockPos(15-x,y,15-z);
-            case 3 -> new BlockPos(z,y,15-x);
-            default -> new BlockPos(x,y,z);
-        };
+    private static CavernRitualSite.Pos coords(BlockPos p) {
+        return new CavernRitualSite.Pos(p.getX(),p.getY(),p.getZ());
     }
+
+    private static BlockPos block(CavernRitualSite.Pos p) { return new BlockPos(p.x(),p.y(),p.z()); }
 
     private static boolean fits(ServerLevel w,BlockPos site) {
-        if (site.getY()<=w.getMinBuildHeight() || site.getY()+3>=w.getMaxBuildHeight()) return false;
-        double x=site.getX()+.5,y=site.getY(),z=site.getZ()+.5;
-        AABB space=new AABB(x-1.38,y,z-1.38,x+1.38,y+2.86,z+1.38);
-        for (double sx:new double[]{space.minX,space.maxX}) for (double sz:new double[]{space.minZ,space.maxZ})
-            if (!w.hasChunkAt(BlockPos.containing(sx,y,sz))) return false;
-        return w.getWorldBorder().isWithinBounds(space) && w.noCollision(space) && !w.containsAnyLiquid(space)
-                && w.getBlockState(site.below()).isFaceSturdy(w,site.below(),Direction.UP);
+        return CavernRitualSite.fits(coords(site),w.getMinBuildHeight(),w.getMaxBuildHeight(),new CavernRitualSite.Clearance() {
+            @Override public boolean loaded(CavernRitualSite.Pos p) { return w.hasChunkAt(block(p)); }
+
+            @Override public boolean validVolume(CavernRitualSite.Space s) {
+                AABB b=new AABB(s.x0(),s.y0(),s.z0(),s.x1(),s.y1(),s.z1());
+                return w.getWorldBorder().isWithinBounds(b) && w.noCollision(b) && !w.containsAnyLiquid(b);
+            }
+
+            @Override public boolean supported(CavernRitualSite.Pos p) {
+                BlockPos b=block(p);
+                return w.getBlockState(b).isFaceSturdy(w,b,Direction.UP);
+            }
+        });
     }
 
     private static void message(Player p,String suffix) {
