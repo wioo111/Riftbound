@@ -25,9 +25,39 @@ assert glow.getbbox() is not None
 for clip in ("wind","fin","recover","cloud","dive"):
     ticks=int(re.search(clip.upper()+r"_TICKS=(\d+)",java).group(1))
     assert round(20*animation[clip]["animation_length"])==ticks
-assert "age==6 && !attempted" in java and "age>=DIVE_TICKS" in java
+assert "age==FIN_HIT_TICK && !attempted" in java and "age>=DIVE_TICKS" in java
 assert "RayFlight.clear(this,step)" in java and "ENCOUNTER.finish(server,getUUID())" in java
 assert (assets/"sounds/entity/sky_whale_call.ogg").read_bytes().startswith(b"OggS")
 for doc in ("research","design","combat","assets","balance","test_plan"):
     assert len((root/f"docs/bosses/sky_whale/{doc}.md").read_text())>100
 print("PASS Sky Whale: 12 articulated bones, 8 clips, 5 aligned combat timings, isolated original audio, six docs.")
+
+# Execute the three actual pure production predicates with Java 17's source-file launcher.
+# Skip by default so resource validation still works on platforms without a JDK.
+import os
+import subprocess
+import sys
+from tempfile import TemporaryDirectory
+
+if "--java" in sys.argv:
+    constants = re.search(r"private static final int GUST_TICK=[^;]+;", java).group(0)
+    gates = [re.search(r"static boolean "+name+r"\([^\n]+\{.*?\n    \}",java,re.S).group(0)
+             for name in ("gustWindow","finWindow","rearWindow")]
+    main = """
+        public static void main(String[] args) {
+            accept(gustWindow(16,25,false,true));
+            accept(!gustWindow(15,25,false,true)); accept(!gustWindow(16,25,true,true));
+            accept(!gustWindow(16,25,false,false)); accept(!gustWindow(16,25.01,false,true));
+            accept(finWindow(6,4.2*4.2,24.9,true));
+            accept(!finWindow(7,1,1,true)); accept(!finWindow(6,1,25,true));
+            accept(!finWindow(6,18,1,true)); accept(!finWindow(6,1,1,false));
+            accept(rearWindow(-1,.8));
+            accept(!rearWindow(-.36,.8)); accept(!rearWindow(-1,.79)); accept(!rearWindow(1,1.6));
+            System.out.println("PASS 14 actual-Java timing, crouch/cover, proximity and rear-hit gate assertions.");
+        }
+        static void accept(boolean b) { if(!b) throw new AssertionError(); }
+    """
+    with TemporaryDirectory() as tmp:
+        p = Path(tmp)/"WhaleGate.java"
+        p.write_text("class WhaleGate {\n"+ "\n".join([constants,*gates,main]) + "}\n")
+        subprocess.run([os.environ.get("JAVA","java"),str(p)],check=True)

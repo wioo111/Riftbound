@@ -36,6 +36,16 @@ import software.bernie.geckolib.util.GeckoLibUtil;
 public final class SkyWhale extends Monster implements GeoEntity {
     private static final int CRUISE=0, WIND=1, FIN=2, RECOVER=3, CLOUD=4, DIVE=5, RETREAT=6;
     private static final int WIND_TICKS=26, FIN_TICKS=12, RECOVER_TICKS=94, CLOUD_TICKS=32, DIVE_TICKS=16;
+    private static final int GUST_TICK=16, FIN_HIT_TICK=6;
+    static boolean gustWindow(int age, double distSqr, boolean crouching, boolean seen) {
+        return age==GUST_TICK && distSqr<=25.0 && !crouching && seen;
+    }
+    static boolean finWindow(int age, double distSqr, double bodyOffsetSqr, boolean seen) {
+        return age==FIN_HIT_TICK && distSqr<=4.2*4.2 && bodyOffsetSqr<25.0 && seen;
+    }
+    static boolean rearWindow(double horizontalDot, double relativeY) {
+        return horizontalDot<-.36 && relativeY>=.8;
+    }
     private static final EntityDataAccessor<Integer> PHASE=SynchedEntityData.defineId(SkyWhale.class,EntityDataSerializers.INT);
     private static final EntityDataAccessor<Boolean> LOW=SynchedEntityData.defineId(SkyWhale.class,EntityDataSerializers.BOOLEAN);
     private static final RawAnimation[] ACTIONS={
@@ -141,11 +151,15 @@ public final class SkyWhale extends Monster implements GeoEntity {
             var course=center.subtract(position());
             turn(course);
             toward(center.add(0,2,0),.34);
-            if (age==1 || age==14) circle(level,center,4.2);
+            if (age==1 || age==10) circle(level,center,4.2);
+            // Shelter or crouching counters the wake. Never add horizontal velocity near a void edge.
+            if (age==GUST_TICK && gustWindow(age,p.distanceToSqr(center),p.isCrouching(),hasLineOfSight(p)))
+                p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN,26,0));
             if (age>=WIND_TICKS) { lockedYaw=getYRot(); action(FIN); }
         } else if (phase==FIN) {
             setYRot(lockedYaw);
-            if (age==6 && !attempted && p.distanceToSqr(center)<=4.2*4.2 && distanceToSqr(center)<5*5 && hasLineOfSight(p)) {
+            if (age==FIN_HIT_TICK && !attempted
+                    && finWindow(age,p.distanceToSqr(center),distanceToSqr(center),hasLineOfSight(p))) {
                 attempted=true;
                 if (p.hurt(damageSources().mobAttack(this),low?9:7))
                     p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN,24,0));
@@ -187,8 +201,8 @@ public final class SkyWhale extends Monster implements GeoEntity {
             if (weakPointOpen()) {
                 Vec3 from=(attacker instanceof LivingEntity living ? living.getEyePosition() : attacker.position())
                     .subtract(position());
-                if (from.multiply(1,0,1).normalize().dot(getLookAngle().multiply(1,0,1).normalize())<-.36
-                        && from.y>=.8) amount*=1.65F;
+                if (rearWindow(from.multiply(1,0,1).normalize().dot(getLookAngle().multiply(1,0,1).normalize()),
+                        from.y)) amount*=1.65F;
             } else if (entityData.get(PHASE)==CLOUD) amount*=.6F;
         }
         return super.hurt(source,amount);
