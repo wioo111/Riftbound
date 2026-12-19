@@ -1,0 +1,15 @@
+{
+  "caseLocks": 6,
+  "cohortLock": true,
+  "matrixDepth": 155,
+  "noJava": true,
+  "sourceLocks": 3,
+  "terminalHashes": [
+    "ccea3e4ea037a38fa31321602e7e9c30bcd5d9fedcc3a2f4a2271f31820cb403",
+    "bdeb915dcfa2c8e0927db2682e15bd12a2baa7f88ff94f557ef1e1b15c89f34c",
+    "4d65603b3381eab3b98432757259c744185213764cff55540995353f734616ab",
+    "74d167798412717736edb966b8907dacda40b7b0b1627774ee93377cf6b77875",
+    "3fe935b699933c1b925a6aafc59b7b9370fed046901841c798db5cc001228e03",
+    "4e2c1daf1109359521d719362f2e64d83f09cd5e87a91ff663b95f3247432cce"
+  ]
+}
