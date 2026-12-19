@@ -37,6 +37,14 @@ public final class RiftLife {
             () -> EntityType.Builder.of(VoidEel::new, MobCategory.MONSTER).sized(1.12F, .55F).clientTrackingRange(8)
                     .build("riftbound:void_eel"));
 
+    public static final RegistryObject<EntityType<LostSentinel>> LOST_SENTINEL = TYPES.register("lost_sentinel",
+            () -> EntityType.Builder.of(LostSentinel::new, MobCategory.MONSTER).sized(.86F, 2.04F).clientTrackingRange(8)
+                    .build("riftbound:lost_sentinel"));
+
+    public static final RegistryObject<EntityType<CourtGuard>> COURT_GUARD = TYPES.register("court_guard",
+            () -> EntityType.Builder.of(CourtGuard::new, MobCategory.MONSTER).sized(1.13F, 2.38F).clientTrackingRange(8)
+                    .build("riftbound:court_guard"));
+
     public static void register(IEventBus bus) { TYPES.register(bus); }
 
     @SubscribeEvent public static void attributes(EntityAttributeCreationEvent event) {
@@ -44,6 +52,8 @@ public final class RiftLife {
         event.put(ROCK_SHELL.get(), RockShell.attributes().build());
         event.put(RIFT_HOUND.get(), RiftHound.attributes().build());
         event.put(VOID_EEL.get(), VoidEel.attributes().build());
+        event.put(LOST_SENTINEL.get(), LostSentinel.attributes().build());
+        event.put(COURT_GUARD.get(), CourtGuard.attributes().build());
         event.put(STAR_DEER.get(), StarDeer.attributes().build());
         event.put(CRYSTAL_BUTTERFLY.get(), CrystalButterfly.attributes().build());
     }
@@ -57,6 +67,10 @@ public final class RiftLife {
                 RiftHound::canSpawn, SpawnPlacementRegisterEvent.Operation.REPLACE);
         event.register(VOID_EEL.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                 VoidEel::canSpawn, SpawnPlacementRegisterEvent.Operation.REPLACE);
+        event.register(LOST_SENTINEL.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                LostSentinel::canSpawn, SpawnPlacementRegisterEvent.Operation.REPLACE);
+        event.register(COURT_GUARD.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                CourtGuard::canSpawn, SpawnPlacementRegisterEvent.Operation.REPLACE);
         event.register(STAR_DEER.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                 StarDeer::canSpawn, SpawnPlacementRegisterEvent.Operation.REPLACE);
         event.register(CRYSTAL_BUTTERFLY.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,

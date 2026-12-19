@@ -22,6 +22,8 @@ public final class RiftLifeRenderer {
         event.registerEntityRenderer(RiftLife.ROCK_SHELL.get(), ctx -> new Renderer<>(ctx, "rock_shell", .46F));
         event.registerEntityRenderer(RiftLife.RIFT_HOUND.get(), ctx -> new Renderer<>(ctx, "rift_hound", .48F));
         event.registerEntityRenderer(RiftLife.VOID_EEL.get(), ctx -> new Renderer<>(ctx, "void_eel", .27F));
+        event.registerEntityRenderer(RiftLife.LOST_SENTINEL.get(), ctx -> new Renderer<>(ctx, "lost_sentinel", .45F));
+        event.registerEntityRenderer(RiftLife.COURT_GUARD.get(), ctx -> new Renderer<>(ctx, "court_guard", .54F));
         event.registerEntityRenderer(RiftLife.STAR_DEER.get(), ctx -> new Renderer<>(ctx, "star_deer", .43F));
         event.registerEntityRenderer(RiftLife.CRYSTAL_BUTTERFLY.get(), ctx -> new Renderer<>(ctx, "crystal_butterfly", .17F));
     }

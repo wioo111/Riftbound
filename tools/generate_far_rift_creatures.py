@@ -278,6 +278,74 @@ def eel():
     r.output()
 
 
+def sentinel():
+    r=Rig('lost_sentinel',2.3,2.8)
+    r.bone('root',[0,0,0])
+    r.bone('frame',[0,13,0],'root')
+    r.box('frame',[-4,12,-2],[8,8,5],'slate')
+    r.box('frame',[-2,14,-3],[4,5,1],'vein')
+    r.box('frame',[-5,19,-1],[10,2,4],'shard')
+    r.bone('lens',[0,21,0],'frame')
+    r.box('lens',[-3,21,-3],[6,6,6],'chitin')
+    r.box('lens',[-1,23,-4],[2,2,1],'eye')
+    r.box('lens',[-1,26,1],[1,5,1],'vein',[0,0,-12])
+    r.box('lens',[1,26,1],[1,3,1],'antler',[0,0,17])
+    steps={'frame.position':loop(26,[0,0,0],[0,.65,0]),'lens':loop(26,[0,-12,0],[0,12,0])}
+    for side,n in [(-1,'left'),(1,'right')]:
+        r.bone(n+'_leg',[side*2.75,13,0],'root')
+        r.box(n+'_leg',[side*2.75-1.5,5,-1],[3,8,3],'slate')
+        r.bone(n+'_shin',[side*2.75,6,0],n+'_leg')
+        r.box(n+'_shin',[side*2.75-1,1,-1],[2,6,2],'joint')
+        r.box(n+'_shin',[side*2.75-1.5,0,-3],[3,2,5],'shard')
+        r.bone(n+'_arm',[side*5,18,0],'frame')
+        r.box(n+'_arm',[side*5-1,9,-1],[2,10,3],'blue')
+        r.box(n+'_arm',[side*5-1.5,8,-2],[3,4,4],'slate')
+        steps[n+'_leg']=loop(26,[0,0,0],[side*25,0,0],[-side*25,0,0])
+        steps[n+'_shin']=loop(26,[0,0,0],[max(0,side*19),0,0],[max(0,-side*19),0,0])
+        steps[n+'_arm']=loop(26,[0,0,0],[-side*12,0,0],[side*12,0,0])
+    r.clip('idle',64,{'lens':loop(64,[0,-18,0],[5,35,0])})
+    r.clip('patrol',26,steps)
+    r.clip('hit',12,{'right_arm':{0:[-56,0,0],4:[-21,0,0],12:[0,0,0]}},False)
+    r.output()
+
+
+def guard():
+    r=Rig('court_guard',3.3,3.7,256)
+    r.bone('root',[0,0,0])
+    r.bone('core',[0,14,0],'root')
+    r.box('core',[-6,13,-4],[12,12,8],'blue')
+    r.box('core',[-5,15,-5],[10,9,2],'shard')
+    r.box('core',[-2,18,-6],[4,4,2],'vein')
+    r.bone('helm',[0,25,0],'core')
+    r.box('helm',[-4,25,-4],[8,7,8],'slate')
+    r.box('helm',[-3,27,-5],[6,1,1],'eye')
+    r.box('helm',[-5,31,-4],[10,2,8],'blue')
+    for i,size in [(-4,5),(0,4),(4,5)]:
+        r.box('helm',[i-1,32,-3],[2,size,3],'antler')
+    for side,n in [(-1,'left'),(1,'right')]:
+        r.bone(n+'_leg',[side*3.5,14,0],'root')
+        r.box(n+'_leg',[side*3.5-2,2,-2],[4,12,5],'slate')
+        r.box(n+'_leg',[side*3.5-2.5,0,-4],[5,3,7],'shard')
+        r.bone(n+'_arm',[side*7,23,0],'core')
+        r.box(n+'_arm',[side*7-2,19,-3],[5,6,6],'shard')
+        r.box(n+'_arm',[side*8-2,11,-2],[4,9,5],'blue')
+        r.box(n+'_arm',[side*8-2,10,-3],[4,4,7],'vein')
+    r.bone('maul',[8,12,-2],'right_arm')
+    r.box('maul',[7,11,-12],[2,2,15],'joint')
+    r.box('maul',[4,8,-16],[8,8,6],'slate')
+    r.box('maul',[4,8,-17],[8,8,1],'vein')
+    r.clip('idle',50,{'helm':loop(50,[0,-8,0],[1,9,0])})
+    r.clip('march',28,{'left_leg':loop(28,[0,0,0],[19,0,0],[-19,0,0]),'right_leg':loop(28,[0,0,0],[-19,0,0],[19,0,0]),
+                       'core.position':loop(28,[0,0,0],[0,.8,0])})
+    r.clip('lift',22,{'right_arm':{0:[0,0,0],7:[-53,0,-7],22:[-131,0,-14]},
+                      'maul':{0:[0,0,0],7:[-14,0,0],22:[-29,0,0]},
+                      'core':{0:[0,0,0],10:[-7,10,0],22:[-10,12,0]}},False)
+    r.clip('slam',32,{'right_arm':{0:[43,0,2],4:[50,0,4],16:[23,0,0],32:[0,0,0]},
+                      'core':{0:[14,-11,0],8:[17,-7,0],32:[0,0,0]},
+                      'maul':{0:[28,0,0],9:[15,0,0],32:[0,0,0]}},False)
+    r.output()
+
+
 def spawns():
     dest = ASSETS.parents[1] / 'data/riftbound/forge/biome_modifier'
     dest.mkdir(parents=True,exist_ok=True)
@@ -288,6 +356,8 @@ def spawns():
         ('rock_shell',['far_rift_void_wastes','far_rift_shattered_court'],8,1,2),
         ('rift_hound',['far_rift_void_wastes','far_rift_starlit_woods'],7,1,2),
         ('void_eel',['far_rift_void_wastes'],5,1,1),
+        ('lost_sentinel',['far_rift_shattered_court','far_rift_void_wastes'],6,1,1),
+        ('court_guard',['far_rift_shattered_court'],3,1,1),
     ]:
         payload = dict(type='forge:add_spawns',biomes=[f'riftbound:{x}' for x in biomes],
                        spawners=dict(type=f'riftbound:{name}',weight=weight,minCount=minimum,maxCount=maximum))
@@ -301,4 +371,6 @@ if __name__ == '__main__':
     rock_shell()
     hound()
     eel()
+    sentinel()
+    guard()
     spawns()
