@@ -100,7 +100,8 @@ public final class WorldEvents {
             case COLD_FRONT -> timed(data, now, dayTime, COLD_ACTIVE + COLD_WARNING,
                 level.isRaining() && ColdFrontHint.snowy(level, player.blockPosition())
                     && level.canSeeSky(player.blockPosition()), daylight);
-            case TIDE -> timed(data, now, dayTime, TIDE_ACTIVE + TIDE_WARNING, TideHint.diving(player), daylight);
+            case TIDE -> timed(data, now, dayTime, TIDE_ACTIVE + TIDE_WARNING, TideHint.diving(player)
+                && (TideHint.wet(level, data.site) || TideHint.wet(level, data.site.above())), daylight);
             default -> StarfallClock.Step.FINISH;
         };
     }
