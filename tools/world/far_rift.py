@@ -48,7 +48,7 @@ def make():
     write("dimension/far_rift", {"type":"riftbound:far_rift", "generator":{"type":"minecraft:noise",
         "biome_source":{"type": "minecraft:multi_noise", "biomes": biomes}, "settings":"riftbound:far_rift"}})
     write("dimension_type/far_rift", {"ambient_light":0.13, "bed_works":False, "coordinate_scale":1.0,
-        "effects":"minecraft:overworld", "fixed_time":13000, "has_ceiling":False, "has_raids":False, "has_skylight":True,
+        "effects":"riftbound:far_rift", "fixed_time":13000, "has_ceiling":False, "has_raids":False, "has_skylight":True,
         "height":128, "logical_height":128, "min_y":0, "infiniburn":"#minecraft:infiniburn_overworld",
         "monster_spawn_block_light_limit":0, "monster_spawn_light_level":{"type":"minecraft:uniform",
         "value":{"min_inclusive":0,"max_inclusive":7}}, "natural":False, "piglin_safe":False,
