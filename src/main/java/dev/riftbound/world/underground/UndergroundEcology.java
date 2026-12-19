@@ -22,6 +22,10 @@ public final class UndergroundEcology {
         "corrosion_wing", () -> EntityType.Builder.<CorrosionWing>of(CorrosionWing::new, MobCategory.MONSTER)
             .sized(.78f, .60f).clientTrackingRange(6).updateInterval(2).build(Riftbound.ID + ":corrosion_wing"));
 
+    public static final RegistryObject<EntityType<BloodSacCrawler>> BLOOD_SAC_CRAWLER = ENTITIES.register(
+        "blood_sac_crawler", () -> EntityType.Builder.<BloodSacCrawler>of(BloodSacCrawler::new, MobCategory.MONSTER)
+            .sized(.84f, .53f).clientTrackingRange(6).updateInterval(2).build(Riftbound.ID + ":blood_sac_crawler"));
+
     private UndergroundEcology() {}
 
     public static void register(IEventBus bus) {
@@ -33,6 +37,7 @@ public final class UndergroundEcology {
     private static void attributes(EntityAttributeCreationEvent event) {
         event.put(CRAG_BURROWER.get(), CragBurrower.attributes().build());
         event.put(CORROSION_WING.get(), CorrosionWing.attributes().build());
+        event.put(BLOOD_SAC_CRAWLER.get(), BloodSacCrawler.attributes().build());
     }
 
     private static void placements(SpawnPlacementRegisterEvent event) {
@@ -40,5 +45,7 @@ public final class UndergroundEcology {
             Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, CragBurrower::canSpawn, SpawnPlacementRegisterEvent.Operation.REPLACE);
         event.register(CORROSION_WING.get(), SpawnPlacements.Type.ON_GROUND,
             Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, CorrosionWing::canSpawn, SpawnPlacementRegisterEvent.Operation.REPLACE);
+        event.register(BLOOD_SAC_CRAWLER.get(), SpawnPlacements.Type.ON_GROUND,
+            Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, BloodSacCrawler::canSpawn, SpawnPlacementRegisterEvent.Operation.REPLACE);
     }
 }
