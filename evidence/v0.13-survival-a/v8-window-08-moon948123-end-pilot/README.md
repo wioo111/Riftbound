@@ -1,0 +1,2 @@
+# Seed 948123 Moon Lord true-End qualification — not scored
+An independent exact-A clone verified native seed 948123, the fixed test platform in the actual End and same owned native root. This pilot reached player_death after 950 actual game ticks; its corresponding original terminal evidence and all-dimension save/exit are recorded. It is excluded from scoring. The scope selects the same preregistered six kits and exact native source, preserves 108 official records and changes neither verdict criteria nor the judge's 3600-tick limit.

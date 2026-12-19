@@ -1,0 +1,12 @@
+PROGRESSION_PROBE command=948123 seed
+PROGRESSION_PROBE command=1 execute in minecraft:the_end run execute if block 512 95 512 minecraft:stone
+PROGRESSION_PROBE command=1 execute in minecraft:the_end run execute if block 512 95 512 minecraft:stone
+[21:54:29] [Server thread/INFO] [minecraft/MinecraftServer]: Set the time to 18000
+PROGRESSION_PROBE command=18000 time set 18000
+PROGRESSION_PROBE command=1 execute in minecraft:the_end run execute if block 512 95 512 minecraft:stone
+[21:54:36] [Server thread/INFO] [minecraft/MinecraftServer]: Moon Lord has the following entity data: [I; 1767212332, 1732461876, -1434931549, 535466481]
+[21:55:21] [Server thread/INFO] [minecraft/MinecraftServer]: Dev was slain by Moon Lord
+[21:55:21] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Dev was slain by Moon Lord
+[21:55:26] [Server thread/INFO] [minecraft/MinecraftServer]: The time is 18000
+PROGRESSION_PROBE command=18000 time query daytime
+[21:55:28] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
