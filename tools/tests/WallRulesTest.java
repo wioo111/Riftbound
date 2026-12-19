@@ -29,6 +29,13 @@ public class WallRulesTest {
         var crossing=go(normal,RAGE_WARNING-1,true,true,true,true);
         ok(!step(crossing,true,true,true,true).eyePulse());
         ok(step(go(crossing,WARNING-RAGE_WARNING,true,true,true,true),true,true,true,true).eyePulse());
+        double[] a={8,0,-1.04}, b={6.6,0,-.15}; // emitter Z=.50; wall spans X[5,6], Z[0,1]
+        double lineAtWall=.50+a[2]*5/a[0], bodyAtWall=.50+b[2]*5/b[0];
+        ok(lineAtWall<0 && bodyAtWall>0 && bodyAtWall<1); // centerline outside, whole body behind cover
+        ok(pulseHits(a[0],a[1],a[2],b[0],b[1],b[2],.79));
+        ok(!pulseCanDamage(a[0],a[1],a[2],b[0],b[1],b[2],.79,()->false));
+        ok(pulseCanDamage(a[0],a[1],a[2],b[0],b[1],b[2],.79,()->true));
+        ok(!pulseCanDamage(a[0],a[1],a[2],6.6,0,3,.79,()->{throw new AssertionError("far target must not raycast");}));
         System.out.println("Wall of Flesh: "+checks+" combat rule checks");
     }
 }

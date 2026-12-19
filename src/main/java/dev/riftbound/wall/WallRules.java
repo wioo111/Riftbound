@@ -1,5 +1,7 @@
 package dev.riftbound.wall;
 
+import java.util.function.BooleanSupplier;
+
 /** Tick-domain rules shared by the real encounter and the standalone tests. */
 public final class WallRules {
     public static final int WARNING = 20, RAGE_WARNING = 14, RECOVERY = 31;
@@ -40,6 +42,12 @@ public final class WallRules {
             case RETREAT -> 0;
         };
     }
+    /** Broad-phase ray tolerance never grants damage through opaque cover beside the ray. */
+    public static boolean pulseCanDamage(double ax,double ay,double az,double bx,double by,double bz,
+            double radius,BooleanSupplier bodyVisible) {
+        return pulseHits(ax,ay,az,bx,by,bz,radius) && bodyVisible.getAsBoolean();
+    }
+
     public static boolean pulseHits(double ax,double ay,double az,double bx,double by,double bz,double radius) {
         // b is test point, a is a vector from origin to a ray end, in a common frame.
         double vv=ax*ax+ay*ay+az*az;

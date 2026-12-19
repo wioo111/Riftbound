@@ -165,8 +165,12 @@ public final class WallOfFlesh extends Monster implements GeoEntity {
         Vec3 end=signal(level,from,telegraph,true), ray=end.subtract(from);
         if (ray.lengthSqr() > 1.0e-8)
             level.playSound(null,blockPosition(),WallContent.STRIKE.get(),SoundSource.HOSTILE,.8f,lower?.76f:1.04f);
-        Vec3 sample=quarry.getBoundingBox().getCenter().add(0,.23,0).subtract(from);
-        if (WallRules.pulseHits(ray.x,ray.y,ray.z,sample.x,sample.y,sample.z,.79))
+        Vec3 body=quarry.getBoundingBox().getCenter().add(0,.23,0);
+        Vec3 offset=body.subtract(from);
+        if (WallRules.pulseCanDamage(ray.x,ray.y,ray.z,offset.x,offset.y,offset.z,.79,
+                () -> chunksPresent(level,new AABB(from,body).inflate(.2))
+                    && level.clip(new ClipContext(from,body,ClipContext.Block.COLLIDER,ClipContext.Fluid.NONE,this))
+                        .getType()==HitResult.Type.MISS))
             quarry.hurt(damageSources().mobAttack(this),lower ? 5f : 7f);
     }
     @Override public boolean hurt(DamageSource source,float damage) {
