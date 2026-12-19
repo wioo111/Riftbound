@@ -1,6 +1,7 @@
 """Editable Java 1.20.1 vanilla dungeon structures; python tools/generate_expansion_dungeons.py."""
 import generate_ancient as nb
 from collections import deque
+from generate_sunken_palace import build_palace, check_palace
 
 W,H,L=19,8,23
 MAIN=(9,1,2)
@@ -108,7 +109,8 @@ def check_mine(a):
     assert a.blocks[(3,1,17)][0]=='barrel'
 
 def build_special(kind,v):
-    palette={'ice_temple':'packed_ice','sunken_palace':'prismarine_bricks','corrupt_altar':'deepslate_tiles'}
+    if kind=='sunken_palace': return build_palace(v)
+    palette={'ice_temple':'packed_ice','corrupt_altar':'deepslate_tiles'}
     a=nb.Build((W,12,L))
     a.box((0,0,0),(W-1,11,L-1),palette[kind])
     a.box((1,1,1),(17,10,21),'air')
@@ -125,21 +127,6 @@ def build_special(kind,v):
             a.put(5,2,z,'blue_ice')
         a.box((2,1,14),(4,3,14),'ice')
         loot='minecraft:chests/igloo_chest'
-    elif kind=='sunken_palace':
-        # Submerged center, with protected breathable side alcoves accessed from beneath.
-        a.box((1,1,1),(17,4,21),'water')
-        for z in (6,15):
-            a.box((2,2,z-1),(5,6,z+2),'prismarine')
-            a.box((3,3,z),(4,5,z+1),'air')
-            a.box((3,2,z),(4,2,z+1),'water')
-            a.put(3,5,z,'sea_lantern')
-        a.box((7,5,17),(11,7,20),'dark_prismarine')
-        a.box((8,5,18),(10,6,19),'air')
-        a.put(9,4,18,'water')
-        a.put(9,5,18,'air')
-        a.put(9,5,19,'barrel',{'facing':'up','open':'false'},
-              {'id':nb.T('minecraft:barrel'),'LootTable':nb.T('minecraft:chests/shipwreck_treasure')})
-        loot='minecraft:chests/underwater_ruin_big'
     else:
         a.box((2,5,4),(16,5,17),'polished_deepslate')
         for x,z in ((5,6),(13,15)):
@@ -156,15 +143,15 @@ def build_special(kind,v):
     return a
 
 def check_special(a,kind,v):
+    if kind=='sunken_palace':
+        check_palace(a,v)
+        return
     x=5 if v==0 else 13
     assert a.blocks[(x,2,0)][0]=='air' and a.blocks[(9,2,22)][0]=='air'
     assert a.blocks[(3,1,18)][0]=='barrel'
     if kind=='ice_temple':
         assert a.blocks[(8,1,10)][0]=='water'
         assert all(a.blocks[(6,3,z)][0]=='lever' and a.blocks[(5,3,z)][0]=='redstone_lamp' for z in (4,9,14,19))
-    elif kind=='sunken_palace':
-        assert all(a.blocks[(3,3,z)][0]=='air' and a.blocks[(3,2,z)][0]=='water' for z in (6,15))
-        assert a.blocks[(9,5,19)][0]=='barrel'
     else:
         assert all(a.blocks[(x,y,z)][0]=='ladder' for x,z in ((5,6),(13,15)) for y in range(1,7))
 
@@ -181,11 +168,15 @@ def main():
             (check_mine(a) if kind=='mine' else validate(a,v) if group=='caves' else check_special(a,kind,v))
             a.write(key+'_'+str(v))
         nb.pool(key,[key+'_0',key+'_1'])
-        nb.j('worldgen/structure/'+key+'.json',dict(type='minecraft:jigsaw',
+        settings=dict(type='riftbound:sunken_palace' if group=='ocean' else 'minecraft:jigsaw',
             biomes='#riftbound:has_structure/expansion_dungeons'+('' if group=='caves' else '_'+group),step='underground_structures',
-            terrain_adaptation='none',start_pool='riftbound:ancient/'+key,size=1,
-            start_height={'type':'minecraft:uniform','min_inclusive':{'absolute':31 if group=='ocean' else -29},'max_inclusive':{'absolute':41 if group=='ocean' else -12}},
-            max_distance_from_center=28,spawn_overrides={},use_expansion_hack=False))
+            terrain_adaptation='none',start_pool='riftbound:ancient/'+key)
+        if group!='ocean':
+            settings.update(size=1,start_height={'type':'minecraft:uniform','min_inclusive':{'absolute':-29},
+                'max_inclusive':{'absolute':-12}},max_distance_from_center=28,spawn_overrides={},use_expansion_hack=False)
+        else:
+            settings['spawn_overrides']={}
+        nb.j('worldgen/structure/'+key+'.json',settings)
         sets[group].append({'structure':'riftbound:'+key,'weight':1})
     for n,(key,structures) in enumerate(sets.items()):
         path='expansion_dungeons'+('' if key=='caves' else '_'+key)
