@@ -31,17 +31,30 @@ final class CaveLandform extends Feature<NoneFeatureConfiguration> {
         return state.isAir() && state.getFluidState().isEmpty();
     }
 
+    private static final int CRYSTAL_MIN_Y = -45, CRYSTAL_MAX_Y = 17;
+    private static final int MAX_FULL_MASK_TRIALS = 3;
+
     @Override
     public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> ctx) {
         WorldGenLevel level = ctx.level();
-        int y = ctx.origin().getY();
-        if (y - 3 < level.getMinBuildHeight() || y + 6 >= level.getMaxBuildHeight()) return false;
+        int originalY = ctx.origin().getY();
+        int lo = Math.max(CRYSTAL_MIN_Y, level.getMinBuildHeight() + 3);
+        int hi = Math.min(CRYSTAL_MAX_Y, level.getMaxBuildHeight() - 7);
+        if (hi < lo || originalY < lo || originalY > hi || lake) return false;
         int cx = (ctx.origin().getX() & ~15), cz = (ctx.origin().getZ() & ~15);
-        int first = ctx.random().nextInt(4);
-        for (int i = 0; i < 4; i++) {
-            int facing = (first + i) & 3;
-            if (build(level, new BlockPos(cx, y, cz), facing, false))
-                return build(level, new BlockPos(cx, y, cz), facing, true);
+        int first = ctx.random().nextInt(4), height = hi - lo + 1, tried = 0;
+        // The normal placement stream provides a random starting Y, and only a
+        // bounded, local mouth probe searches the rest of its existing height band.
+        for (int dy = 0; dy < height; dy++) {
+            var base = new BlockPos(cx, lo + (originalY - lo + dy) % height, cz);
+            for (int i = 0; i < 4; i++) {
+                int facing = (first + i) & 3;
+                if (!hasMouth(level, base, facing)
+                        || !validHost(level, at(base, facing, 8, 2, 6))
+                        || !validHost(level, at(base, facing, 8, 1, 12))) continue;
+                if (++tried > MAX_FULL_MASK_TRIALS) return false;
+                if (maskFits(level, base, facing)) return build(level, base, facing);
+            }
         }
         return false;
     }
@@ -111,19 +124,17 @@ final class CaveLandform extends Feature<NoneFeatureConfiguration> {
         return true;
     }
 
-    private boolean build(WorldGenLevel level, BlockPos base, int facing, boolean write) {
-        // Y=0 is the shore/walk floor; open four blocks into the old cave, never create the old cave.
-        if (!write) {
-            // Reject biome-boundary bleed even when the placed feature's original anchor is valid.
-            if (!validHost(level, at(base, facing, 8, 2, 6))
-                    || !validHost(level, at(base, facing, 8, 1, 12))) return false;
-            for (int x = 7; x <= 8; x++) for (int z = 12; z <= 13; z++) {
-                if (!rock(level, at(base, facing, x, 0, z))) return false;
-                for (int y = 1; y <= 2; y++)
-                    if (!dryAir(level, at(base, facing, x, y, z))) return false;
-            }
-            return maskFits(level, base, facing);
+    private static boolean hasMouth(WorldGenLevel level, BlockPos base, int facing) {
+        // A natural two-wide, two-high dry mouth, with the old gallery's walkable floor untouched.
+        for (int x = 7; x <= 8; x++) for (int z = 12; z <= 13; z++) {
+            if (!dryAir(level, at(base, facing, x, 1, z))
+                    || !dryAir(level, at(base, facing, x, 2, z))
+                    || !rock(level, at(base, facing, x, 0, z))) return false;
         }
+        return true;
+    }
+
+    private boolean build(WorldGenLevel level, BlockPos base, int facing) {
 
         for (int x = 2; x <= 13; x++) for (int z = 2; z <= 10; z++) {
             int crown = crown(x, z);

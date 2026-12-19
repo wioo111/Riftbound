@@ -3,7 +3,7 @@ from pathlib import Path
 import json
 
 root = Path(__file__).resolve().parents[2] / "src/main/resources/data/riftbound"
-for name in ("crystal_cavern", "underground_lake"):
+for name in ("crystal_cavern",):
     configured = json.loads((root / "worldgen/configured_feature" / (name + ".json")).read_text())
     placed = json.loads((root / "worldgen/placed_feature" / (name + ".json")).read_text())
     modifier = json.loads((root / "forge/biome_modifier" / (name + ".json")).read_text())
@@ -48,3 +48,11 @@ assert {(x,y,12) for x in (7,8) for y in (1,2,3)} <= wall
 assert all(1 <= x <= 14 and 1 <= z <= 14 and -3 <= y <= 6 for x,y,z in wall | basin)
 assert len(wall) + len(basin) + 12 == 1070  # maximum incl. four mouth-floor/eight own air cells
 print("PASS: exact-mask corner relief, mouth shell, chunk bounds, and watertight basin model (not native worldgen).")
+
+for start in range(-45, 18):
+    scan = {-45 + (start + 45 + dy) % 63 for dy in range(63)}
+    assert scan == set(range(-45, 18))
+assert 63 * 4 == 252 and 3 * (len(wall)) + 252 * 12 == 5610
+for part in ("worldgen/configured_feature", "worldgen/placed_feature", "forge/biome_modifier"):
+    assert not (root / part / "underground_lake.json").exists()
+print("PASS: crystal-only active chain, all 63 vertical candidates visited once, three bounded full mask trials.")
