@@ -27,10 +27,11 @@ public final class CthulhuBrain extends Monster implements GeoEntity, dev.riftbo
     private int entrance;
     @Override public void handleEntityEvent(byte event) {
         if (event == dev.riftbound.Arrival.FLASH) dev.riftbound.Riftbound.ENTER_BRAIN.show(this);
+        else if (event == dev.riftbound.Arrival.PREPARE) dev.riftbound.Arrival.conceal(this);
         else super.handleEntityEvent(event);
     }
 
-    @Override public void beginArrival() { entrance=1; }
+    @Override public void beginArrival() { entrance=dev.riftbound.Arrival.prepare(this); }
 
     public static final int SHIELDED=0, OPENING=1, EXPOSED=2, WINDUP=3, LUNGE=4, RECOVER=5;
     private static final EntityDataAccessor<Integer> ACTION=SynchedEntityData.defineId(CthulhuBrain.class,EntityDataSerializers.INT);

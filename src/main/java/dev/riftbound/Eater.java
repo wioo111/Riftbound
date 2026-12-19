@@ -28,10 +28,11 @@ public final class Eater extends Monster implements GeoEntity, dev.riftbound.Arr
     private int entrance;
     @Override public void handleEntityEvent(byte event) {
         if (event == dev.riftbound.Arrival.FLASH) dev.riftbound.Riftbound.ENTER_EATER.show(this);
+        else if (event == dev.riftbound.Arrival.PREPARE) dev.riftbound.Arrival.conceal(this);
         else super.handleEntityEvent(event);
     }
 
-    @Override public void beginArrival() { entrance=1; }
+    @Override public void beginArrival() { entrance=dev.riftbound.Arrival.prepare(this); }
 
     public static final int ROOT=0, HEAD=1, BODY=2, TAIL=3, SPIT=4;
     private static final EntityDataAccessor<Integer> FORM=SynchedEntityData.defineId(Eater.class,EntityDataSerializers.INT);

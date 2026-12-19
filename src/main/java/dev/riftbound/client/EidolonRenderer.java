@@ -20,11 +20,10 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import software.bernie.geckolib.core.animation.AnimationState;
 import software.bernie.geckolib.model.GeoModel;
-import software.bernie.geckolib.renderer.GeoEntityRenderer;
 import software.bernie.geckolib.renderer.layer.AutoGlowingGeoLayer;
 
 @Mod.EventBusSubscriber(modid=Riftbound.ID,bus=Mod.EventBusSubscriber.Bus.MOD,value=Dist.CLIENT)
-public final class EidolonRenderer extends GeoEntityRenderer<EidolonWyrm> {
+public final class EidolonRenderer extends ArrivalRenderer<EidolonWyrm> {
     @SubscribeEvent public static void register(EntityRenderersEvent.RegisterRenderers event) {
         event.registerEntityRenderer(WyrmContent.ADULT.get(),EidolonRenderer::new);
         event.registerEntityRenderer(WyrmContent.YOUNG.get(),EidolonRenderer::new);
@@ -71,6 +70,7 @@ public final class EidolonRenderer extends GeoEntityRenderer<EidolonWyrm> {
                 bone.setHidden(hide); bone.setChildrenHidden(hide);
             });
             WormPath.Samples trail=entity.renderTrail(partial);
+            var arrival=Manifestation.find(entity);
             float stableYaw=yaw;
             for (int i=0;i<PART_NAMES.length;i++) {
                 final int slot=entity.juvenile() && i==PART_NAMES.length-1?trail.size()-1:i;
@@ -88,7 +88,9 @@ public final class EidolonRenderer extends GeoEntityRenderer<EidolonWyrm> {
                 boolean hide=!wet || camera.distanceToSqr(x,y,z)<(entity.juvenile()?.85:2.2);
                 bone.setHidden(hide); bone.setChildrenHidden(hide);
                 bone.setPosX((float)((origin.x-x)*16));
-                bone.setPosY((float)((y-origin.y)*16));
+                // Let the crest travel down the spine without slicing the entire body at one height.
+                double lift=arrival==null?0:arrival.rise(slot+1,partial)-arrival.rise(0,partial);
+                bone.setPosY((float)((y-origin.y+lift)*16));
                 bone.setPosZ((float)((z-origin.z)*16));
                 bone.setRotY(stableYaw); bone.setRotX((float)-Math.atan2(trail.dy(slot),horizontal));
                 bone.setScaleX(scale); bone.setScaleY(scale); bone.setScaleZ(scale);

@@ -13,11 +13,10 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import software.bernie.geckolib.core.animation.AnimationState;
 import software.bernie.geckolib.model.GeoModel;
-import software.bernie.geckolib.renderer.GeoEntityRenderer;
 import software.bernie.geckolib.renderer.layer.AutoGlowingGeoLayer;
 
 @Mod.EventBusSubscriber(modid=Riftbound.ID,bus=Mod.EventBusSubscriber.Bus.MOD,value=Dist.CLIENT)
-public final class DestroyerRenderer extends GeoEntityRenderer<Destroyer> {
+public final class DestroyerRenderer extends ArrivalRenderer<Destroyer> {
     @SubscribeEvent public static void register(EntityRenderersEvent.RegisterRenderers e) {
         e.registerEntityRenderer(DestroyerContent.TYPE.get(),DestroyerRenderer::new);
         e.registerEntityRenderer(DestroyerContent.PART.get(),DestroyerRenderer::new);

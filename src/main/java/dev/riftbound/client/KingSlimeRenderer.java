@@ -14,10 +14,9 @@ import net.minecraftforge.client.event.EntityRenderersEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import software.bernie.geckolib.model.GeoModel;
-import software.bernie.geckolib.renderer.GeoEntityRenderer;
 
 @Mod.EventBusSubscriber(modid=Riftbound.ID,bus=Mod.EventBusSubscriber.Bus.MOD,value=Dist.CLIENT)
-public final class KingSlimeRenderer extends GeoEntityRenderer<KingSlime> {
+public final class KingSlimeRenderer extends ArrivalRenderer<KingSlime> {
     @SubscribeEvent public static void register(EntityRenderersEvent.RegisterRenderers e) {
         e.registerEntityRenderer(KingSlimeContent.KING.get(),KingSlimeRenderer::new);
         e.registerEntityRenderer(KingSlimeContent.MINION.get(),SlimeRenderer::new);

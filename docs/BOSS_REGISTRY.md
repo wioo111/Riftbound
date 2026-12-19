@@ -1,3 +1,5 @@
+> **0.15.2** · [十位 Boss 的空间出场与裂隙鳐波浪](SUMMON_EFFECTS.md) · [实机分帧](../evidence/v0.15.2/README.md)
+
 > **0.15.1** · [十种召唤光效和六种回应动作](SUMMON_EFFECTS.md)。出场结束时按动作给予短暂增益。
 
 > **0.15.0 开发候选**　[四处结构共鸣、十套出场与安装说明](ARRIVALS_0.15.md) · [测试与性能记录](../evidence/v0.15.0/README.md)

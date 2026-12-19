@@ -8,10 +8,9 @@ import net.minecraftforge.client.event.EntityRenderersEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import software.bernie.geckolib.model.GeoModel;
-import software.bernie.geckolib.renderer.GeoEntityRenderer;
 
 @Mod.EventBusSubscriber(modid = Riftbound.ID, bus = Mod.EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
-public final class GuardianRenderer extends GeoEntityRenderer<FroststoneGuardian> {
+public final class GuardianRenderer extends ArrivalRenderer<FroststoneGuardian> {
     @SubscribeEvent
     public static void register(EntityRenderersEvent.RegisterRenderers event) {
         event.registerEntityRenderer(Riftbound.TYPE.get(), GuardianRenderer::new);

@@ -1,5 +1,7 @@
 package dev.riftbound.client;
 
+import software.bernie.geckolib.renderer.GeoEntityRenderer;
+
 import dev.riftbound.Riftbound;
 import dev.riftbound.moon.*;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
@@ -12,10 +14,9 @@ import net.minecraftforge.fml.common.Mod;
 import software.bernie.geckolib.animatable.GeoEntity;
 import software.bernie.geckolib.core.animation.AnimationState;
 import software.bernie.geckolib.model.GeoModel;
-import software.bernie.geckolib.renderer.GeoEntityRenderer;
 
 @Mod.EventBusSubscriber(modid=Riftbound.ID, bus=Mod.EventBusSubscriber.Bus.MOD, value=Dist.CLIENT)
-public final class MoonRenderer extends GeoEntityRenderer<MoonLord> {
+public final class MoonRenderer extends ArrivalRenderer<MoonLord> {
     private MoonRenderer(EntityRendererProvider.Context context) {
         super(context,new Model<>("moon_lord"));
         shadowRadius = 1.1f;

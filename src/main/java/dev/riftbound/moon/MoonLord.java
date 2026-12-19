@@ -28,10 +28,11 @@ public final class MoonLord extends Monster implements GeoEntity, dev.riftbound.
     private int entrance;
     @Override public void handleEntityEvent(byte event) {
         if (event == dev.riftbound.Arrival.FLASH) dev.riftbound.Riftbound.ENTER_MOON.show(this);
+        else if (event == dev.riftbound.Arrival.PREPARE) dev.riftbound.Arrival.conceal(this);
         else super.handleEntityEvent(event);
     }
 
-    @Override public void beginArrival() { entrance=1; }
+    @Override public void beginArrival() { entrance=dev.riftbound.Arrival.prepare(this); }
 
     private static final EntityDataAccessor<Integer> OPEN = SynchedEntityData.defineId(MoonLord.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> BROKEN = SynchedEntityData.defineId(MoonLord.class, EntityDataSerializers.INT);

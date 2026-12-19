@@ -1,0 +1,37 @@
+[2026-12-19 11:59:20.434] [Server thread/DEBUG] [dev.riftbound.Arrival/]: Entrance frost sound riftbound:arrival_frost at tick 92
+[2026-12-19 11:59:20.460] [Render thread/DEBUG] [dev.riftbound.client.Manifestation/]: Manifestation ICE started
+[2026-12-19 11:59:20.500] [Render thread/DEBUG] [dev.riftbound.client.ArrivalModel/]: Starting entrance clip arrival.frost
+[2026-12-19 11:59:27.136] [Server thread/DEBUG] [dev.riftbound.Arrival/]: Entrance eater sound riftbound:arrival_eater at tick 226
+[2026-12-19 11:59:27.150] [Render thread/DEBUG] [dev.riftbound.client.Manifestation/]: Manifestation FANGS started
+[2026-12-19 11:59:27.156] [Render thread/DEBUG] [dev.riftbound.client.ArrivalModel/]: Starting entrance clip arrival.eater
+[2026-12-19 11:59:33.105] [Server thread/DEBUG] [dev.riftbound.Arrival/]: Entrance ray sound riftbound:arrival_ray at tick 345
+[2026-12-19 11:59:33.109] [Render thread/DEBUG] [dev.riftbound.client.Manifestation/]: Manifestation TEAR started
+[2026-12-19 11:59:33.113] [Render thread/DEBUG] [dev.riftbound.client.ArrivalModel/]: Starting entrance clip arrival.ray
+[2026-12-19 11:59:34.534] [Server thread/DEBUG] [dev.riftbound.Arrival/]: Arrival response ray applied=true
+[2026-12-19 11:59:48.086] [Server thread/DEBUG] [dev.riftbound.Arrival/]: Entrance eye sound riftbound:arrival_eye at tick 645
+[2026-12-19 11:59:48.092] [Render thread/DEBUG] [dev.riftbound.client.Manifestation/]: Manifestation IRIS started
+[2026-12-19 11:59:48.094] [Render thread/DEBUG] [dev.riftbound.client.ArrivalModel/]: Starting entrance clip arrival.eye
+[2026-12-19 11:59:49.436] [Server thread/DEBUG] [dev.riftbound.Arrival/]: Arrival response eye applied=true
+[2026-12-19 11:59:54.837] [Server thread/DEBUG] [dev.riftbound.Arrival/]: Entrance machine sound riftbound:arrival_machine at tick 780
+[2026-12-19 11:59:54.846] [Render thread/DEBUG] [dev.riftbound.client.Manifestation/]: Manifestation COIL started
+[2026-12-19 11:59:54.848] [Render thread/DEBUG] [dev.riftbound.client.ArrivalModel/]: Starting entrance clip arrival.machine
+[2026-12-19 12:00:00.784] [Server thread/DEBUG] [dev.riftbound.Arrival/]: Entrance slime sound riftbound:arrival_slime at tick 899
+[2026-12-19 12:00:00.793] [Render thread/DEBUG] [dev.riftbound.client.Manifestation/]: Manifestation BOUNCE started
+[2026-12-19 12:00:00.795] [Render thread/DEBUG] [dev.riftbound.client.ArrivalModel/]: Starting entrance clip arrival.slime
+[2026-12-19 12:00:13.085] [Server thread/DEBUG] [dev.riftbound.Arrival/]: Entrance deer sound riftbound:arrival_deer at tick 1145
+[2026-12-19 12:00:13.102] [Render thread/DEBUG] [dev.riftbound.client.Manifestation/]: Manifestation ANTLERS started
+[2026-12-19 12:00:13.105] [Render thread/DEBUG] [dev.riftbound.client.ArrivalModel/]: Starting entrance clip arrival.deer
+[2026-12-19 12:00:19.785] [Server thread/DEBUG] [dev.riftbound.Arrival/]: Entrance brain sound riftbound:arrival_brain at tick 1279
+[2026-12-19 12:00:19.791] [Render thread/DEBUG] [dev.riftbound.client.Manifestation/]: Manifestation SYNAPSE started
+[2026-12-19 12:00:19.795] [Render thread/DEBUG] [dev.riftbound.client.ArrivalModel/]: Starting entrance clip arrival.brain
+[2026-12-19 12:00:21.434] [Server thread/DEBUG] [dev.riftbound.Arrival/]: Arrival response brain applied=true
+[2026-12-19 12:00:26.986] [Server thread/DEBUG] [dev.riftbound.Arrival/]: Entrance abyss sound riftbound:arrival_abyss at tick 1423
+[2026-12-19 12:00:26.990] [Render thread/DEBUG] [dev.riftbound.client.Manifestation/]: Manifestation TIDE started
+[2026-12-19 12:00:26.994] [Render thread/DEBUG] [dev.riftbound.client.ArrivalModel/]: Starting entrance clip arrival.abyss
+[2026-12-19 12:00:28.842] [Server thread/DEBUG] [dev.riftbound.Arrival/]: Arrival response abyss applied=true
+[2026-12-19 12:00:34.241] [Server thread/DEBUG] [dev.riftbound.Arrival/]: Entrance moon sound riftbound:arrival_moon at tick 1526
+[2026-12-19 12:00:34.250] [Render thread/DEBUG] [dev.riftbound.client.Manifestation/]: Manifestation ECLIPSE started
+[2026-12-19 12:00:34.252] [Render thread/DEBUG] [dev.riftbound.client.ArrivalModel/]: Starting entrance clip arrival.moon
+[2026-12-19 12:00:36.692] [Server thread/DEBUG] [dev.riftbound.Arrival/]: Arrival response moon applied=true
+[2026-12-19 12:00:44.369] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage: All dimensions are saved
+[12:00:34] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 2053ms or 41 ticks behind

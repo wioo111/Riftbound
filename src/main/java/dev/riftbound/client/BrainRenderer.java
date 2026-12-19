@@ -1,5 +1,7 @@
 package dev.riftbound.client;
 
+import software.bernie.geckolib.renderer.GeoEntityRenderer;
+
 import com.mojang.blaze3d.vertex.PoseStack;
 import dev.riftbound.Riftbound;
 import dev.riftbound.brain.*;
@@ -16,10 +18,9 @@ import net.minecraftforge.fml.common.Mod;
 import software.bernie.geckolib.animatable.GeoEntity;
 import software.bernie.geckolib.core.object.Color;
 import software.bernie.geckolib.model.GeoModel;
-import software.bernie.geckolib.renderer.GeoEntityRenderer;
 
 @Mod.EventBusSubscriber(modid=Riftbound.ID,bus=Mod.EventBusSubscriber.Bus.MOD,value=Dist.CLIENT)
-public final class BrainRenderer extends GeoEntityRenderer<CthulhuBrain> {
+public final class BrainRenderer extends ArrivalRenderer<CthulhuBrain> {
     private float echoAlpha=1;
     private BrainRenderer(EntityRendererProvider.Context context) {
         super(context,new Model<>("brain_of_cthulhu"));

@@ -35,10 +35,11 @@ public final class Deerclops extends Monster implements GeoEntity, dev.riftbound
     private int entrance;
     @Override public void handleEntityEvent(byte event) {
         if (event == dev.riftbound.Arrival.FLASH) dev.riftbound.Riftbound.ENTER_DEER.show(this);
+        else if (event == dev.riftbound.Arrival.PREPARE) dev.riftbound.Arrival.conceal(this);
         else super.handleEntityEvent(event);
     }
 
-    @Override public void beginArrival() { entrance=1; }
+    @Override public void beginArrival() { entrance=dev.riftbound.Arrival.prepare(this); }
 
     enum Move {
         IDLE("idle",0,0,0,0,0), ROAR("roar",0,0,38,0,0),

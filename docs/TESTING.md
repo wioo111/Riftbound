@@ -46,3 +46,9 @@ python tools/verify_bosses.py history
 单人实机可用 `python tools/performance/create_lab.py <超平坦测试世界的level.dat>` 新建隔离实例目录。加 `--repeat` 可生成三场负载测试路线。工具只读取 .local/ritual-test 内的世界头，始终创建新目录。禁止把测试数据包复制到正常世界，测试会改动场地、背包、生命效果、已加载实体和游戏规则。用 Forge 47.3.0 加载生成的 Routes 世界，仅安装合体包。每见 RITUAL_STAGE 待场地就绪后右键，检查 RITUAL_ENTITY 和 debug.log 对应的声音、动画。不要在正常存档执行测试命令。
 
 使用 `./tools/performance/path_parity.ps1` 编译 8bc833c 的旧实现与当前实现，校验采样、插值及存档快照。JFR 以 JDK 17 的 profile.jfc 为基础，设置 jdk.ThreadAllocationStatistics、jdk.ThreadCPULoad 的 period 为 1 s。战斗稳定后执行 20 秒 JFR.start。运行 `java -cp .local/bench15 SummarizeCombat <各个JFR文件>` 导出汇总。限制与实测结果详见[验证记录](../evidence/v0.15.0/README.md)。
+
+## 0.15.2 空间出场测试
+
+用 JDK 17 运行 tools/test_rituals.ps1。DIVE PASS 分别验证无障碍下降、拉起、上限步长和有障碍的扫掠碰撞。运行 python tools/verify_bosses.py build，按 0.15.0 的打包方法生成对应版本整合包。
+
+用 python tools/performance/create_lab.py 专用测试世界的level.dat --spatial 生成十场测试，再用 --side 生成独立侧视场地。只在生成的临时实例中使用数据包，每次看到 RITUAL_STAGE 后约 1 秒使用一次当前物品。用 F2 记录空裂口、穿出、拉起和波浪推进。侧视场地只测试守卫和鳐鱼，检查冰壳有前后遮挡、破口位置固定、俯冲穿过开口。两次都保持粒子最少。日志中的 Manifestation 只代表事件到达，必须检查截图确认实际绘制。

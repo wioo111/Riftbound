@@ -8,10 +8,9 @@ import net.minecraftforge.client.event.EntityRenderersEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import software.bernie.geckolib.model.GeoModel;
-import software.bernie.geckolib.renderer.GeoEntityRenderer;
 
 @Mod.EventBusSubscriber(modid=Riftbound.ID,bus=Mod.EventBusSubscriber.Bus.MOD,value=Dist.CLIENT)
-public final class RayRenderer extends GeoEntityRenderer<RiftRay> {
+public final class RayRenderer extends ArrivalRenderer<RiftRay> {
     @SubscribeEvent public static void register(EntityRenderersEvent.RegisterRenderers event) {
         event.registerEntityRenderer(Riftbound.RAY.get(),RayRenderer::new);
         event.registerEntityRenderer(Riftbound.PUP.get(),ctx->new RayRenderer(ctx).withScale(.30f));

@@ -20,7 +20,17 @@ import software.bernie.geckolib.core.object.PlayState;
 public record Arrival(String name, RegistryObject<SoundEvent> sound, SimpleParticleType mote, int ticks,
                       Shape shape, Response response, Supplier<MobEffect> reward, int seconds) {
     // Private to these ten entity types. Vanilla tracking delivers it only to current observers.
-    public static final byte FLASH = 100;
+    public static final byte FLASH = 100, PREPARE = 101;
+
+    public static int prepare(Mob mob) {
+        mob.level().broadcastEntityEvent(mob, PREPARE);
+        return 1;
+    }
+
+    public static void conceal(Mob mob) {
+        net.minecraftforge.fml.DistExecutor.unsafeRunWhenOn(net.minecraftforge.api.distmarker.Dist.CLIENT,
+            () -> () -> dev.riftbound.client.Manifestation.conceal(mob));
+    }
     public enum Shape { ICE, TEAR, IRIS, ANTLERS, BOUNCE, FANGS, SYNAPSE, COIL, TIDE, ECLIPSE }
     public enum Response {
         BRACE, UP, FACE, RUN, AWAY, DIVE;
@@ -93,15 +103,10 @@ public record Arrival(String name, RegistryObject<SoundEvent> sound, SimpleParti
             world.playSound(null,mob.getX(),mob.getY(),mob.getZ(),sound.get(),SoundSource.HOSTILE,2,1);
         }
         if (t==ticks-3) respond(world,mob,true);
-        if (t>=0 && t%4==0) {
-            double fraction=(double)t/ticks;
-            double radius=mob.getBbWidth()*.6+1.8*(1-fraction);
-            for(int i=0;i<8;i++) {
-                double angle=i*Math.PI/4+fraction*Math.PI;
-                world.sendParticles(mote,mob.getX()+radius*Math.cos(angle),
-                    mob.getY()+.12+mob.getBbHeight()*fraction,mob.getZ()+radius*Math.sin(angle),
-                    1,.04,.04,.04,.02);
-            }
+        // One local burst on release. The travelling geometry is entirely client-side.
+        if (t==ticks*2/3) {
+            world.sendParticles(mote,mob.getX(),mob.getY()+.3,mob.getZ(),12,
+                mob.getBbWidth()*.32,.26,mob.getBbWidth()*.32,.06);
         }
         return frame+1;
     }

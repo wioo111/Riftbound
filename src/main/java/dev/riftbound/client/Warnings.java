@@ -66,43 +66,71 @@ public final class Warnings {
                 Vec3 at=wave.origin().subtract(event.getCamera().getPosition());
                 var matrix=new Matrix4f(event.getPoseStack().last().pose()).translate((float)at.x,(float)at.y,(float)at.z)
                     .rotateY((float)Math.atan2(wave.forward().x,wave.forward().z));
-                new Warnings(matrix).ripple(r,wave,t);
+                new Warnings(matrix).ripple(r,wave,t,event.getPartialTick());
             }
         }
     }
 
-    private void ripple(RiftRay ray,RiftWave w,int t) {
+    // Build the moving front in the same frozen lateral/depth frame as RiftWave.touches.
+    private void ripple(RiftRay ray,RiftWave w,int t,float partial) {
         double z=w.depth(ray.age());
+        double time=t+partial;
         int danger=w.index()==0?0xff7140:0xff46b6;
+        int rim=w.index()==0?0xffe5ac:0xffcafa;
+        boolean running=t>=RiftWave.WARN;
         begin();
-        for (double x=-6.875;x<7;x+=.25) {
+        for (double x=-6.875;x<7;x+=RiftWave.STEP) {
             double y=w.ground(ray.level(),x,z)-w.origin().y+.06;
             if (!Double.isFinite(y)) continue;
-            boolean safe=x>w.edge(-1) && x<w.edge(1);
-            color=safe?0x46ffce:danger;
-            tile(-x,y,z,.123,safe?.06:.17,safe?100:220);
-            if (!safe && Math.round((x+6.875)*4)%2==0) {
-                double h=t<32?.25+.12*Math.sin(t*.4+x):.76;
-                vertex(-x-.22,y,z,225); vertex(-x+.22,y,z,225);
-                vertex(-x,y+h,z,180);
-                if (w.index()==1) {
-                    vertex(-x-.22,y+h,z,220); vertex(-x+.22,y+h,z,220);
-                    vertex(-x,y+.04,z,180);
-                }
+            if(x>w.edge(-1) && x<w.edge(1)) continue;
+            double left=-x-.125,right=-x+.125;
+            double a=crest(left,time,running),b=crest(right,time,running);
+            double curl=running?.21:.08;
+            // Near lip, luminous breaking edge and the tapered wake behind it.
+            color=w.index()==0?0x9a2646:0x672b99;
+            strip(left,right,y,z-.14,y,z-.14,y+a*.53,z-.04,y+b*.53,z-.04,206,180);
+            color=danger;
+            strip(left,right,y+a*.53,z-.04,y+b*.53,z-.04,y+a,z,y+b,z,184,245);
+            color=rim;
+            strip(left,right,y+a,z,y+b,z,y+a*.87,z-curl,y+b*.87,z-curl,250,190);
+            color=danger;
+            strip(left,right,y+a,z,y+b,z,y,z+(running?.64:.16),y,z+(running?.64:.16),175,12);
+            if(running) {
+                double f=(time*.074+x*5+40)%1;
+                double h=y+a+.46*f*(1-f)*4;
+                color=rim;
+                vertex(left,h,z+.45*f,205);
+                vertex(left+.037,h+.06,z+.45*f,220);
+                vertex(left+.02,h-.09,z+.36*f,40);
             }
         }
         var tips=RayRenderer.tips.get(ray);
-        if (tips!=null && t<32) for (int i=0;i<2;i++) {
+        if (tips!=null && t<RiftWave.WARN) for (int i=0;i<2;i++) {
             if (tips[i]==null) continue;
             var v=tips[i].subtract(w.origin());
             double x=-v.dot(w.axis()), d=v.dot(w.forward());
-            double u=net.minecraft.util.Mth.clamp((t-7)/24.,0,1);
+            double u=net.minecraft.util.Mth.clamp((time-7)/(RiftWave.WARN-8.),0,1);
             double target=i==0? -7+(7+w.edge(-1))*u : 7-(7-w.edge(1))*u;
             double h=w.ground(ray.level(),target,z)-w.origin().y+.1;
             if (!Double.isFinite(h)) continue;
-            color=danger;
-            vertex(x-.025,v.y,d,200); vertex(x+.025,v.y,d,200); vertex(-target,h,z,230);
-            vertex(x,v.y,d,185); vertex(-target-.09,h,z,235); vertex(-target+.09,h,z,235);
+            // Two twisting strands follow the tracked tail tips into the wave.
+            for(int strand=0;strand<2;strand++) {
+                double px=x,py=v.y,pz=d;
+                for(int k=1;k<=18;k++) {
+                    double f=k/18., twist=12*f-time*.44+strand*Math.PI;
+                    double r=.135*Math.sin(Math.PI*f);
+                    double nx=x-(target+x)*f+r*Math.cos(twist);
+                    double ny=v.y+(h-v.y)*f*f;
+                    double nz=d+(z-d)*f+r*Math.sin(twist);
+                    color=strand==0?danger:rim;
+                    double width=strand==0?.056:.022;
+                    vertex(px-width,py,pz,214); vertex(px+width,py,pz,214); vertex(nx+width,ny,nz,214);
+                    vertex(px-width,py,pz,214); vertex(nx-width,ny,nz,214); vertex(nx+width,ny,nz,214);
+                    vertex(px,py,pz-width,190); vertex(px,py,pz+width,190); vertex(nx,ny,nz+width,190);
+                    vertex(px,py,pz-width,190); vertex(nx,ny,nz-width,190); vertex(nx,ny,nz+width,190);
+                    px=nx; py=ny; pz=nz;
+                }
+            }
         }
         color=0x53ffd6;
         for (int side:new int[]{-1,1}) {
@@ -113,6 +141,17 @@ public final class Warnings {
             }
         }
         end();
+    }
+
+    private static double crest(double x,double time,boolean running) {
+        double ripple=.5+.32*Math.sin(2.8*x-time*.44)+.18*Math.cos(5*x+time*.26);
+        return running?.41+.55*ripple:.08+.23*ripple+.17*time/RiftWave.WARN;
+    }
+
+    private void strip(double x,double u,double y,double z,double v,double w,
+                       double a,double b,double c,double d,int base,int top) {
+        vertex(x,y,z,base); vertex(u,v,w,base); vertex(u,c,d,top);
+        vertex(x,y,z,base); vertex(u,c,d,top); vertex(x,a,b,top);
     }
 
     private void tile(double x,double y,double z,double a,double b,int opacity) {
