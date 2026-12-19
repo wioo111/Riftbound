@@ -85,7 +85,7 @@ public class ParseOnly {
       for(var unit:task.parse()) if(unit==null) throw new IllegalStateException("missing unit");
       for(var d:diagnostics.getDiagnostics()) if(d.getKind()==Diagnostic.Kind.ERROR) throw new IllegalStateException(d.toString());
     }
-    System.out.println("Java syntax only: 4 source files PASS");
+    System.out.println("Java syntax only: "+a.length+" source files PASS");
   }
 }
 '''
@@ -129,8 +129,10 @@ public final class PrismProbe {
     with tempfile.TemporaryDirectory(prefix='matriarch-check-') as tmp:
         t=Path(tmp); (t/'ParseOnly.java').write_text(parser); (t/'PrismProbe.java').write_text(checks)
         subprocess.run([java,str(t/'ParseOnly.java'),*map(str,sorted(PKG.glob('*.java')))],check=True)
-        subprocess.run([javac,'-d',tmp,str(PKG/'PrismMath.java'),str(t/'PrismProbe.java')],check=True)
+        subprocess.run([javac,'-d',tmp,str(PKG/'PrismMath.java'),str(t/'PrismProbe.java'),
+                        str(PKG/'CavernRitualSite.java'),str(ROOT/'tools/fixtures/matriarch/CavernProbe.java')],check=True)
         subprocess.run([java,'-ea','-cp',tmp,'dev.riftbound.matriarch.PrismProbe'],check=True)
+        subprocess.run([java,'-ea','-cp',tmp,'dev.riftbound.matriarch.CavernProbe'],check=True)
 
 
 if __name__=='__main__':
