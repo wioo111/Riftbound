@@ -1,0 +1,5 @@
+Separately run after owner grants the slot in a clean A: disposable save. Record exact package, agent and launch hashes; use opt-in healthy Dev Survival.
+For each recipe, start with empty inputs/output and no recipe discovery. Supply base materials first and assert discovery stays absent.
+Rimeblade: give one diamond and one stick, then create one real dropped Glacier Heart that Dev picks up. Gate inventory 0->1, exact advancement riftbound:recipes/rimeblade absent->granted.
+Prism Lance: give two iron, one redstone and one stick, then create a real dropped Destroyer Prism. Gate the same transitions for riftbound:recipes/prism_lance.
+Actual vanilla crafting table/recipe packet then take; output exactly 1 and each ingredient 0. Record only game framebuffer if enabled. This is a pickup/recipe QA test; spawning the ground item gives no evidence for a natural Boss kill or drop. Normal quit and full-save required.
