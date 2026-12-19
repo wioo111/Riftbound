@@ -58,7 +58,7 @@ public final class CrystalButterfly extends PathfinderMob implements GeoEntity {
             if (offset.lengthSqr() > .18) velocity = velocity.add(offset.normalize().scale(.044));
         }
         AABB travel = getBoundingBox().expandTowards(velocity);
-        if (loaded(travel) && level().noCollision(this, travel)) {
+        if (RiftLifeSpawn.loaded(level(), travel) && level().noCollision(this, travel)) {
             setDeltaMovement(velocity);
             if (velocity.horizontalDistanceSqr() > .00012) {
                 float heading = (float) (Mth.atan2(velocity.z, velocity.x) * 180 / Math.PI) - 90F;
@@ -76,11 +76,6 @@ public final class CrystalButterfly extends PathfinderMob implements GeoEntity {
         return level().hasChunkAt(pos) && !level().isOutsideBuildHeight(pos)
                 && pos.getY() > level().getMinBuildHeight() + 4
                 && level().getBlockState(pos).isAir() && level().getFluidState(pos).isEmpty();
-    }
-
-    private boolean loaded(AABB box) {
-        return level().hasChunkAt(BlockPos.containing(box.minX, box.minY, box.minZ))
-                && level().hasChunkAt(BlockPos.containing(box.maxX, box.minY, box.maxZ));
     }
 
     @Override public boolean causeFallDamage(float distance, float multiplier, net.minecraft.world.damagesource.DamageSource source) {

@@ -5,15 +5,16 @@ from PIL import Image
 from rig import ASSETS, save
 
 PALETTE = dict(hide='324864', pale='809eae', joint='28374d', antler='80dcf4', eye='ffe6a0',
-               chitin='252c53', crystal='7b77c1', blue='527bc0', tip='bdf3ff', vein='667fe9')
+               chitin='252c53', crystal='7b77c1', blue='527bc0', tip='bdf3ff', vein='667fe9', slate='5b5b6c', shard='918ca6', orange='ffc18a')
 
 
 class Rig:
-    def __init__(self, name, width, height):
+    def __init__(self, name, width, height, atlas_size=128):
         self.name, self.width, self.height = name, width, height
         self.bones, self.animations = {}, {}
-        self.texture = Image.new('RGBA', (128, 128))
-        self.glow = Image.new('RGBA', (128, 128))
+        self.atlas_size = atlas_size
+        self.texture = Image.new('RGBA', (atlas_size, atlas_size))
+        self.glow = Image.new('RGBA', (atlas_size, atlas_size))
         self.x = self.y = self.row = 0
 
     def bone(self, name, pivot, parent=None):
@@ -24,9 +25,9 @@ class Rig:
     def box(self, bone, origin, size, color, rotation=None, pivot=None):
         w,h,d = size
         width, height = 2*(w+d), h+d
-        if self.x + width > 128:
+        if self.x + width > self.atlas_size:
             self.x, self.y, self.row = 0, self.y + self.row + 1, 0
-        assert self.y + height <= 128
+        assert self.y + height <= self.atlas_size
         cube = dict(origin=origin, size=size, uv=[self.x,self.y])
         if rotation:
             cube.update(rotation=rotation,pivot=pivot or self.bones[bone]['pivot'])
@@ -59,7 +60,7 @@ class Rig:
 
     def output(self):
         save(f'geo/{self.name}.geo.json', {'format_version':'1.12.0','minecraft:geometry':[{
-            'description':{'identifier':f'geometry.{self.name}','texture_width':128,'texture_height':128,
+            'description':{'identifier':f'geometry.{self.name}','texture_width':self.atlas_size,'texture_height':self.atlas_size,
                            'visible_bounds_width':self.width,'visible_bounds_height':self.height,
                            'visible_bounds_offset':[0,self.height/3,0]},
             'bones':list(self.bones.values())}]})
@@ -141,12 +142,79 @@ def butterfly():
     r.output()
 
 
+def whale():
+    r = Rig('floating_whale',5.4,3.2,256)
+    r.bone('root',[0,12,0])
+    r.bone('mantle',[0,12,0],'root')
+    r.box('mantle',[-14,5,-16],[28,15,29],'blue')
+    r.box('mantle',[-10,3,-20],[20,7,33],'pale')
+    r.box('mantle',[-10,18,-11],[20,4,21],'hide')
+    r.box('mantle',[-7,9,-23],[14,7,9],'crystal')
+    r.box('mantle',[-7,13,-24],[14,1,2],'vein')
+    r.bone('peduncle',[0,12,10],'mantle')
+    r.box('peduncle',[-6,7,10],[12,10,11],'blue')
+    r.bone('tail',[0,12,20],'peduncle')
+    r.box('tail',[-3,9,20],[6,6,11],'blue')
+    r.bone('fluke',[0,12,28],'tail')
+    tracks={'root.position':loop(72,[0,0,0],[0,1.7,0]),'mantle':loop(72,[0,0,0],[-5,0,0],[5,0,0]),
+            'peduncle':loop(72,[0,0,0],[13,0,0],[-13,0,0]),
+            'tail':loop(72,[-7,0,0],[15,0,0],[-18,0,0]),'fluke':loop(72,[-13,0,0],[9,0,0],[-18,0,0])}
+    for side,n in [(-1,'left'),(1,'right')]:
+        r.box('mantle',[side*13-1,12,-11],[2,2,2],'eye')
+        r.box('mantle',[side*13-1,7,-7],[2,2,9],'vein')
+        r.bone(n+'_flipper',[side*12,9,-5],'mantle')
+        r.box(n+'_flipper',[min(side*12,side*23),7,-5],[11,3,8],'blue',[0,side*27,0])
+        r.box(n+'_flipper',[min(side*20,side*27),7,-2],[7,2,5],'vein',[0,side*30,0])
+        r.box('fluke',[min(0,side*12),11,28],[12,2,9],'blue',[0,side*-19,0])
+        r.box('fluke',[min(side*5,side*14),11,33],[9,2,4],'vein',[0,side*-11,0])
+        tracks[n+'_flipper']=loop(72,[0,0,side*5],[0,0,-side*15],[0,0,side*16])
+    r.clip('cruise',72,tracks)
+    r.output()
+
+
+def rock_shell():
+    r = Rig('rock_shell',2.2,1.7)
+    r.bone('root',[0,0,0])
+    r.bone('carapace',[0,5,0],'root')
+    r.box('carapace',[-6,3,-8],[12,6,16],'slate')
+    r.box('carapace',[-5,7,-7],[10,4,14],'shard')
+    r.box('carapace',[-3,10,-5],[6,3,10],'slate')
+    for side in [-1,1]:
+        r.box('carapace',[side*4-1,8,-6],[2,1,12],'vein',[0,side*10,0])
+    r.bone('beak',[0,5,-6],'root')
+    r.box('beak',[-3,3,-12],[6,4,6],'joint')
+    r.box('beak',[-2,4,-13],[4,2,3],'shard')
+    r.box('beak',[-3,6,-11],[6,1,1],'eye')
+    r.bone('tail',[0,5,7],'root')
+    r.box('tail',[-2,3,7],[4,3,4],'shard')
+    r.box('tail',[-1,3,10],[2,2,3],'slate')
+    walk={'carapace.position':loop(24,[0,0,0],[0,.55,0]), 'tail':loop(24,[0,0,0],[0,10,0],[0,-10,0])}
+    guard={'carapace.position':loop(12,[0,-2,0],[0,-2,0]),
+           'beak.position':loop(12,[0,0,4],[0,0,4]),
+           'tail.position':loop(12,[0,0,-3],[0,0,-3])}
+    for side,n in [(-1,'left'),(1,'right')]:
+        for z,ln in [(-5,'front'),(5,'back')]:
+            name=n+'_'+ln
+            r.bone(name,[side*5,4,z],'root')
+            r.box(name,[side*6-1.5,1,z-2],[3,5,4],'slate')
+            r.box(name,[side*6-1.5,0,z-3],[3,2,4],'joint')
+            amp = 21*side if z>0 else -21*side
+            walk[name]=loop(24,[0,0,0],[amp,0,0],[-amp,0,0])
+            guard[name+'.position']=loop(12,[-side*2,1,0],[-side*2,1,0])
+    r.clip('idle',50,{'beak':loop(50,[0,0,0],[7,10,0]),'tail':loop(50,[0,0,0],[0,-10,0])})
+    r.clip('walk',24,walk)
+    r.clip('guard',12,guard)
+    r.output()
+
+
 def spawns():
     dest = ASSETS.parents[1] / 'data/riftbound/forge/biome_modifier'
     dest.mkdir(parents=True,exist_ok=True)
     for name, biomes, weight, minimum, maximum in [
         ('star_deer',['far_rift_starlit_woods','far_rift_sky_isles'],9,1,2),
         ('crystal_butterfly',['far_rift_starlit_woods','far_rift_shattered_court'],7,1,2),
+        ('floating_whale',['far_rift_sky_isles'],2,1,1),
+        ('rock_shell',['far_rift_void_wastes','far_rift_shattered_court'],8,1,2),
     ]:
         payload = dict(type='forge:add_spawns',biomes=[f'riftbound:{x}' for x in biomes],
                        spawners=dict(type=f'riftbound:{name}',weight=weight,minCount=minimum,maxCount=maximum))
@@ -156,4 +224,6 @@ def spawns():
 if __name__ == '__main__':
     deer()
     butterfly()
+    whale()
+    rock_shell()
     spawns()

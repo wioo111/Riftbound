@@ -23,14 +23,26 @@ public final class RiftLife {
             () -> EntityType.Builder.of(CrystalButterfly::new, MobCategory.AMBIENT).sized(.43F, .42F)
                     .clientTrackingRange(6).build("riftbound:crystal_butterfly"));
 
+    public static final RegistryObject<EntityType<FloatingWhale>> FLOATING_WHALE = TYPES.register("floating_whale",
+            () -> EntityType.Builder.of(FloatingWhale::new, MobCategory.CREATURE).sized(2.40F, 1.25F).clientTrackingRange(10).build("riftbound:floating_whale"));
+
+    public static final RegistryObject<EntityType<RockShell>> ROCK_SHELL = TYPES.register("rock_shell",
+            () -> EntityType.Builder.of(RockShell::new, MobCategory.CREATURE).sized(.94F, .75F).clientTrackingRange(7).build("riftbound:rock_shell"));
+
     public static void register(IEventBus bus) { TYPES.register(bus); }
 
     @SubscribeEvent public static void attributes(EntityAttributeCreationEvent event) {
+        event.put(FLOATING_WHALE.get(), FloatingWhale.attributes().build());
+        event.put(ROCK_SHELL.get(), RockShell.attributes().build());
         event.put(STAR_DEER.get(), StarDeer.attributes().build());
         event.put(CRYSTAL_BUTTERFLY.get(), CrystalButterfly.attributes().build());
     }
 
     @SubscribeEvent public static void placement(SpawnPlacementRegisterEvent event) {
+        event.register(FLOATING_WHALE.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                FloatingWhale::canSpawn, SpawnPlacementRegisterEvent.Operation.REPLACE);
+        event.register(ROCK_SHELL.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                RockShell::canSpawn, SpawnPlacementRegisterEvent.Operation.REPLACE);
         event.register(STAR_DEER.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                 StarDeer::canSpawn, SpawnPlacementRegisterEvent.Operation.REPLACE);
         event.register(CRYSTAL_BUTTERFLY.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,

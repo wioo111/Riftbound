@@ -18,6 +18,8 @@ public final class RiftLifeRenderer {
     private RiftLifeRenderer() {}
 
     @SubscribeEvent public static void renderers(EntityRenderersEvent.RegisterRenderers event) {
+        event.registerEntityRenderer(RiftLife.FLOATING_WHALE.get(), ctx -> new Renderer<>(ctx, "floating_whale", 1.10F));
+        event.registerEntityRenderer(RiftLife.ROCK_SHELL.get(), ctx -> new Renderer<>(ctx, "rock_shell", .46F));
         event.registerEntityRenderer(RiftLife.STAR_DEER.get(), ctx -> new Renderer<>(ctx, "star_deer", .43F));
         event.registerEntityRenderer(RiftLife.CRYSTAL_BUTTERFLY.get(), ctx -> new Renderer<>(ctx, "crystal_butterfly", .17F));
     }
