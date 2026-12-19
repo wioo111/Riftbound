@@ -65,6 +65,8 @@
   "riftbound.worm.blocked": "Stand on solid ground away from other Eaters in non-Peaceful difficulty",
   "riftbound.eater.kill": "Last Link",
   "riftbound.eater.desc": "Defeat every fragment of the Eater of Worlds",
+  "biome.riftbound.corruption": "Corruption",
+  "biome.riftbound.crimson": "Crimson",
   "block.riftbound.corruption_seal": "Rift Seal",
   "riftbound.corruption.warning": "A low rumble fills the rift. The seal opens in five seconds; step out into open ground.",
   "riftbound.corruption.busy": "The seal will not open: use non-Peaceful difficulty, keep the space above it dry and clear, and wait for any nearby Eater to leave.",

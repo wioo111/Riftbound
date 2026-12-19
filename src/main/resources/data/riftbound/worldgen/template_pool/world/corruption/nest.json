@@ -6,7 +6,7 @@
       "weight": 1,
       "element": {
         "element_type": "minecraft:single_pool_element",
-        "location": "riftbound:world/corruption/nest_0",
+        "location": "riftbound:world/corruption/nest_deep_0",
         "processors": "riftbound:world/corruption/preserve",
         "projection": "rigid"
       }
@@ -15,7 +15,7 @@
       "weight": 1,
       "element": {
         "element_type": "minecraft:single_pool_element",
-        "location": "riftbound:world/corruption/nest_1",
+        "location": "riftbound:world/corruption/nest_deep_1",
         "processors": "riftbound:world/corruption/preserve",
         "projection": "rigid"
       }

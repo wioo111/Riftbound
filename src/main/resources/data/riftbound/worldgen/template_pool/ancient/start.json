@@ -6,7 +6,7 @@
       "weight": 1,
       "element": {
         "element_type": "minecraft:single_pool_element",
-        "location": "riftbound:ancient/waystation",
+        "location": "riftbound:ancient/waystation_railway",
         "processors": "minecraft:empty",
         "projection": "rigid"
       }

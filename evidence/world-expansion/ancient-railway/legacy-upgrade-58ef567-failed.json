@@ -1,0 +1,246 @@
+{
+  "pass": false,
+  "player_blocks_preserved": true,
+  "old_start_exactly_preserved": false,
+  "source_proof": {
+    "origin_kind": "official published 0.12 bundled QA, separate seed 12001; copied with only session.lock excluded",
+    "source_world_sha256": {
+      "level.dat": "3c5724e85fb562c84da7298108858ee6604f9d2a12cd377ec1ff4d620bb11c74",
+      "region/r.0.5.mca": "e2de55ca8272a25470e50d09248b8108e60b13b7679b48117c0c41c4872e77d0",
+      "data/chunks.dat": "b6e525f30db33430d9887286164da45112d19b3f5396f820325601e061b47303"
+    },
+    "old_jar_sha256": "10935785719739f890c215ed6c6ff909d0532041239a3f2b5e34f74cb91ddd06",
+    "natural_seed": 12001,
+    "forced_chunks_in_original_copy": 100,
+    "source_contains_prior_control_entities": 5,
+    "original_native_start_checked": [
+      0,
+      191
+    ],
+    "original_world_writes": false
+  },
+  "current_production_jar_sha256": "58ef567885004693faec0ad7086fd81e9f1ec564c4e1bf681d9fedd74811e464",
+  "official_old_runtime_exit": {
+    "driver_exit": 0,
+    "forge_exit": 0
+  },
+  "candidate_runtime_exit": {
+    "driver_exit": 0,
+    "forge_exit": 0
+  },
+  "legacy_root_height": [
+    25,
+    35
+  ],
+  "points": [
+    [
+      17,
+      99,
+      3061
+    ],
+    [
+      11,
+      90,
+      3063
+    ],
+    [
+      22,
+      91,
+      3064
+    ]
+  ],
+  "before": {
+    "pieces": [
+      {
+        "id": "minecraft:jigsaw",
+        "bb": [
+          0,
+          98,
+          3056,
+          24,
+          122,
+          3070
+        ],
+        "rotation": "NONE",
+        "template": "riftbound:ancient/waystation"
+      },
+      {
+        "id": "minecraft:jigsaw",
+        "bb": [
+          17,
+          98,
+          3071,
+          25,
+          104,
+          3081
+        ],
+        "rotation": "NONE",
+        "template": "riftbound:ancient/lower_court"
+      },
+      {
+        "id": "minecraft:jigsaw",
+        "bb": [
+          -1,
+          98,
+          3045,
+          7,
+          104,
+          3055
+        ],
+        "rotation": "NONE",
+        "template": "riftbound:ancient/rail_station"
+      }
+    ],
+    "cells": [
+      {
+        "Name": "minecraft:yellow_wool",
+        "Properties": {}
+      },
+      {
+        "Name": "minecraft:stone",
+        "Properties": {}
+      },
+      {
+        "Name": "minecraft:stone",
+        "Properties": {}
+      }
+    ]
+  },
+  "after": {
+    "pieces": [
+      {
+        "id": "minecraft:jigsaw",
+        "bb": [
+          0,
+          98,
+          3056,
+          24,
+          132,
+          3070
+        ],
+        "rotation": "NONE",
+        "template": "riftbound:ancient/waystation"
+      },
+      {
+        "id": "minecraft:jigsaw",
+        "bb": [
+          17,
+          98,
+          3071,
+          25,
+          104,
+          3081
+        ],
+        "rotation": "NONE",
+        "template": "riftbound:ancient/lower_court"
+      },
+      {
+        "id": "minecraft:jigsaw",
+        "bb": [
+          -1,
+          98,
+          3045,
+          7,
+          104,
+          3055
+        ],
+        "rotation": "NONE",
+        "template": "riftbound:ancient/rail_station"
+      }
+    ],
+    "cells": [
+      {
+        "Name": "minecraft:yellow_wool",
+        "Properties": {}
+      },
+      {
+        "Name": "minecraft:stone",
+        "Properties": {}
+      },
+      {
+        "Name": "minecraft:stone",
+        "Properties": {}
+      }
+    ]
+  },
+  "old_native_input": {
+    "mode": "old_edit",
+    "old_start_chunk": [
+      0,
+      191
+    ],
+    "edited_block": [
+      17,
+      99,
+      3061
+    ],
+    "underfloor_probe": [
+      11,
+      90,
+      3063
+    ],
+    "effect": "no setblock; actual occupancy and input receipts",
+    "barrel_cursor": [
+      {
+        "result": "MATCH",
+        "trace": "BLOCK 17 99 3062 wanted=BLOCK 17 99 3062"
+      }
+    ],
+    "native_placement_cursor": [
+      {
+        "result": "MATCH",
+        "trace": "BLOCK 17 98 3061 wanted=BLOCK 17 98 3061"
+      }
+    ],
+    "screenshot": {
+      "file": "ancient-old-edit.png",
+      "pixels": [
+        1120,
+        700
+      ],
+      "sha256": "d5aaf74c8f84c8f5cdb2a96926f14ce721b6ff252b49386b8e5b7caff607d054",
+      "origin": "Real Minecraft framebuffer"
+    },
+    "pass": true
+  },
+  "candidate_live_upgrade": {
+    "mode": "verify_upgrade",
+    "old_start_chunk": [
+      0,
+      191
+    ],
+    "edited_block": [
+      17,
+      99,
+      3061
+    ],
+    "underfloor_probe": [
+      11,
+      90,
+      3063
+    ],
+    "effect": "no setblock; actual occupancy and input receipts",
+    "loaded_position": [
+      16.5,
+      99.0,
+      3061.642830473687
+    ],
+    "screenshot": {
+      "file": "ancient-after-upgrade.png",
+      "pixels": [
+        1120,
+        700
+      ],
+      "sha256": "342295de5a03eb437802d65c1e1103adc7126b80c40f52500f63664bf7b4dba1",
+      "origin": "Real Minecraft framebuffer"
+    },
+    "pass": true
+  },
+  "original_snapshot_unchanged": true,
+  "offline_check_initial_error": "Orchestrator post-run process-local sys.path did not contain nbtlib; verified in isolated read-only Python process.",
+  "runtime_log_sha256": [
+    "fdaa36e719a04fa46aadbabf0ed21961f8a3c2469bb1df8a406bf5519833b3eb",
+    "ca0decd53ef057dd555df77c58214ba85c1c0e501d65df173bec481974195cbb"
+  ],
+  "scope": "Preserved native edited block and lacks retrogen at sampled underfloor points, but the old saved piece AABB changes through same-template-id resolution; not a successful compatibility gate."
+}

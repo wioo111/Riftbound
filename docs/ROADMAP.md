@@ -10,6 +10,8 @@
 | 0.3.1 | 裂隙鳐裂隙波与安全通道 | [安装 JAR](../artifacts/riftbound-0.3.1.jar)、[验收证据](../evidence/v0.3.1/) |
 | 0.4.0 预览 | 共享飞行追击、克苏鲁之眼与奖励 | [飞行追击 PR #5](https://github.com/wioo111/Riftbound/pull/5)、[新 Boss PR #6](https://github.com/wioo111/Riftbound/pull/6)、[安装 JAR](../artifacts/riftbound-0.4.0.jar)、[验收证据](../evidence/v0.4.0/) |
 | 0.6.0-dev | 独眼巨鹿、原版优先和低频世界遭遇 | [设计档案](bosses/deerclops/)、[测试进度](bosses/deerclops/test_plan.md) |
+| 0.12.0 | 十个 Boss、三类世界扩展、玩家成长与装备整合 | [统一发布 PR #32](https://github.com/wioo111/Riftbound/pull/32)、[合体 JAR](../artifacts/riftbound-0.12.0-complete.jar)、[发布验收](releases/0.12.0-unified.md) |
+| 0.13.0 候选 | 十 Boss 生存引导、双地下群系、远古矿车路线和深海往返 | [#34](https://github.com/wioo111/Riftbound/issues/34)、[#35](https://github.com/wioo111/Riftbound/issues/35)、[#36](https://github.com/wioo111/Riftbound/issues/36)、[#33](https://github.com/wioo111/Riftbound/issues/33)。在集成分支验收，尚未发布。 |
 | 后续 Boss | 角色与版本待任务明确 | 依次完成调研、差异化、资源、行为、生存闭环、实机和独立 PR |
 
 ## 待接续

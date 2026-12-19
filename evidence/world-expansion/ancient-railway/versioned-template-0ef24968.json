@@ -1,0 +1,920 @@
+{
+  "production_source": "0dd7500",
+  "production_jar_sha256": "0ef24968ef86ef50155f95a583c09de47af7fd339489610f32e5eff1f09c5375",
+  "official_old_clone_upgrade": {
+    "pass": true,
+    "original": {
+      "origin_kind": "official published 0.12 bundled QA, separate seed 12001; copied with only session.lock excluded",
+      "source_world_sha256": {
+        "level.dat": "3c5724e85fb562c84da7298108858ee6604f9d2a12cd377ec1ff4d620bb11c74",
+        "region/r.0.5.mca": "e2de55ca8272a25470e50d09248b8108e60b13b7679b48117c0c41c4872e77d0",
+        "data/chunks.dat": "b6e525f30db33430d9887286164da45112d19b3f5396f820325601e061b47303"
+      },
+      "old_jar_sha256": "10935785719739f890c215ed6c6ff909d0532041239a3f2b5e34f74cb91ddd06",
+      "natural_seed": 12001,
+      "forced_chunks_in_original_copy": 100,
+      "source_contains_prior_control_entities": 5,
+      "original_native_start_checked": [
+        0,
+        191
+      ],
+      "original_world_writes": false
+    },
+    "new_candidate_sha256": "0ef24968ef86ef50155f95a583c09de47af7fd339489610f32e5eff1f09c5375",
+    "checked_edit_and_underfloor": {
+      "pieces": [
+        {
+          "id": "minecraft:jigsaw",
+          "bb": [
+            0,
+            98,
+            3056,
+            24,
+            122,
+            3070
+          ],
+          "rotation": "NONE",
+          "template": "riftbound:ancient/waystation"
+        },
+        {
+          "id": "minecraft:jigsaw",
+          "bb": [
+            17,
+            98,
+            3071,
+            25,
+            104,
+            3081
+          ],
+          "rotation": "NONE",
+          "template": "riftbound:ancient/lower_court"
+        },
+        {
+          "id": "minecraft:jigsaw",
+          "bb": [
+            -1,
+            98,
+            3045,
+            7,
+            104,
+            3055
+          ],
+          "rotation": "NONE",
+          "template": "riftbound:ancient/rail_station"
+        }
+      ],
+      "cells": [
+        {
+          "Name": "minecraft:yellow_wool",
+          "Properties": {}
+        },
+        {
+          "Name": "minecraft:stone",
+          "Properties": {}
+        },
+        {
+          "Name": "minecraft:stone",
+          "Properties": {}
+        }
+      ]
+    },
+    "scope": "Two real program loads of a private test clone. No old generated chunk replacement; no general migration or performance claims."
+  },
+  "official_source_retained": true,
+  "official_old_native_edit": {
+    "mode": "old_edit",
+    "old_start_chunk": [
+      0,
+      191
+    ],
+    "edited_block": [
+      17,
+      99,
+      3061
+    ],
+    "underfloor_probe": [
+      11,
+      90,
+      3063
+    ],
+    "effect": "no setblock; actual occupancy and input receipts",
+    "barrel_cursor": [
+      {
+        "result": "MATCH",
+        "trace": "BLOCK 17 99 3062 wanted=BLOCK 17 99 3062"
+      }
+    ],
+    "native_placement_cursor": [
+      {
+        "result": "MATCH",
+        "trace": "BLOCK 17 98 3061 wanted=BLOCK 17 98 3061"
+      }
+    ],
+    "screenshot": {
+      "file": "ancient-old-edit.png",
+      "pixels": [
+        1120,
+        700
+      ],
+      "sha256": "d5aaf74c8f84c8f5cdb2a96926f14ce721b6ff252b49386b8e5b7caff607d054",
+      "origin": "Real Minecraft framebuffer"
+    },
+    "pass": true
+  },
+  "candidate_native_upgrade": {
+    "mode": "verify_upgrade",
+    "old_start_chunk": [
+      0,
+      191
+    ],
+    "edited_block": [
+      17,
+      99,
+      3061
+    ],
+    "underfloor_probe": [
+      11,
+      90,
+      3063
+    ],
+    "effect": "no setblock; actual occupancy and input receipts",
+    "loaded_position": [
+      16.5,
+      99.0,
+      3061.642830473687
+    ],
+    "screenshot": {
+      "file": "ancient-after-upgrade.png",
+      "pixels": [
+        1120,
+        700
+      ],
+      "sha256": "a22397b0ea798511389faad56b2e4c244e05186c6b2480c4a0d202d5f58d2199",
+      "origin": "Real Minecraft framebuffer"
+    },
+    "pass": true
+  },
+  "candidate_upgrade_exits": {
+    "driver_exit": 0,
+    "forge_exit": 0
+  },
+  "fresh_12001": {
+    "seed": 12001,
+    "locate_block": [
+      0,
+      3056
+    ],
+    "start_chunk": [
+      0,
+      191
+    ],
+    "well": [
+      11,
+      117,
+      3062
+    ],
+    "rotation": "NONE",
+    "children": [
+      "riftbound:ancient/waystation_railway",
+      "riftbound:ancient/lower_court",
+      "riftbound:ancient/rail_station"
+    ],
+    "blocks": {
+      "(11, 117, 3062)": {
+        "Name": "minecraft:ladder",
+        "Properties": {
+          "waterlogged": "false",
+          "facing": "south"
+        }
+      },
+      "(11, 118, 3062)": {
+        "Name": "minecraft:ladder",
+        "Properties": {
+          "waterlogged": "false",
+          "facing": "south"
+        }
+      },
+      "(11, 99, 3062)": {
+        "Name": "minecraft:ladder",
+        "Properties": {
+          "waterlogged": "false",
+          "facing": "south"
+        }
+      },
+      "(15, 99, 3062)": {
+        "Name": "minecraft:sculk_sensor",
+        "Properties": {
+          "waterlogged": "false",
+          "sculk_sensor_phase": "inactive",
+          "power": "0"
+        }
+      },
+      "(15, 99, 3063)": {
+        "Name": "minecraft:dispenser",
+        "Properties": {
+          "triggered": "false",
+          "facing": "east"
+        }
+      },
+      "(19, 99, 3063)": {
+        "Name": "minecraft:iron_door",
+        "Properties": {
+          "hinge": "left",
+          "half": "lower",
+          "powered": "false",
+          "facing": "east",
+          "open": "false"
+        }
+      },
+      "(19, 100, 3063)": {
+        "Name": "minecraft:iron_door",
+        "Properties": {
+          "hinge": "left",
+          "half": "upper",
+          "powered": "false",
+          "facing": "east",
+          "open": "false"
+        }
+      },
+      "(19, 99, 3059)": {
+        "Name": "minecraft:air",
+        "Properties": {}
+      },
+      "(19, 100, 3059)": {
+        "Name": "minecraft:air",
+        "Properties": {}
+      },
+      "(19, 99, 3065)": {
+        "Name": "minecraft:air",
+        "Properties": {}
+      },
+      "(19, 100, 3065)": {
+        "Name": "minecraft:air",
+        "Properties": {}
+      },
+      "(17, 99, 3062)": {
+        "Name": "minecraft:barrel",
+        "Properties": {
+          "facing": "up",
+          "open": "false"
+        }
+      },
+      "(22, 99, 3063)": {
+        "Name": "minecraft:barrel",
+        "Properties": {
+          "facing": "up",
+          "open": "false"
+        }
+      },
+      "(21, 100, 3079)": {
+        "Name": "minecraft:spruce_stairs",
+        "Properties": {
+          "waterlogged": "false",
+          "half": "bottom",
+          "shape": "straight",
+          "facing": "south"
+        }
+      }
+    },
+    "railway": {
+      "pass": true,
+      "missing_or_mismatched": [],
+      "rail_blocks": [
+        {
+          "local_x": 2,
+          "xyz": [
+            2,
+            90,
+            3063
+          ],
+          "state": {
+            "Name": "minecraft:powered_rail",
+            "Properties": {
+              "waterlogged": "false",
+              "shape": "east_west",
+              "powered": "false"
+            }
+          }
+        },
+        {
+          "local_x": 3,
+          "xyz": [
+            3,
+            90,
+            3063
+          ],
+          "state": {
+            "Name": "minecraft:rail",
+            "Properties": {
+              "waterlogged": "false",
+              "shape": "east_west"
+            }
+          }
+        },
+        {
+          "local_x": 4,
+          "xyz": [
+            4,
+            90,
+            3063
+          ],
+          "state": {
+            "Name": "minecraft:rail",
+            "Properties": {
+              "waterlogged": "false",
+              "shape": "east_west"
+            }
+          }
+        },
+        {
+          "local_x": 5,
+          "xyz": [
+            5,
+            90,
+            3063
+          ],
+          "state": {
+            "Name": "minecraft:rail",
+            "Properties": {
+              "waterlogged": "false",
+              "shape": "east_west"
+            }
+          }
+        },
+        {
+          "local_x": 6,
+          "xyz": [
+            6,
+            90,
+            3063
+          ],
+          "state": {
+            "Name": "minecraft:powered_rail",
+            "Properties": {
+              "waterlogged": "false",
+              "shape": "east_west",
+              "powered": "true"
+            }
+          }
+        },
+        {
+          "local_x": 7,
+          "xyz": [
+            7,
+            90,
+            3063
+          ],
+          "state": {
+            "Name": "minecraft:rail",
+            "Properties": {
+              "waterlogged": "false",
+              "shape": "east_west"
+            }
+          }
+        },
+        {
+          "local_x": 8,
+          "xyz": [
+            8,
+            90,
+            3063
+          ],
+          "state": {
+            "Name": "minecraft:rail",
+            "Properties": {
+              "waterlogged": "false",
+              "shape": "east_west"
+            }
+          }
+        },
+        {
+          "local_x": 9,
+          "xyz": [
+            9,
+            90,
+            3063
+          ],
+          "state": {
+            "Name": "minecraft:rail",
+            "Properties": {
+              "waterlogged": "false",
+              "shape": "east_west"
+            }
+          }
+        },
+        {
+          "local_x": 10,
+          "xyz": [
+            10,
+            90,
+            3063
+          ],
+          "state": {
+            "Name": "minecraft:rail",
+            "Properties": {
+              "waterlogged": "false",
+              "shape": "east_west"
+            }
+          }
+        },
+        {
+          "local_x": 11,
+          "xyz": [
+            11,
+            90,
+            3063
+          ],
+          "state": {
+            "Name": "minecraft:air",
+            "Properties": {}
+          }
+        },
+        {
+          "local_x": 12,
+          "xyz": [
+            12,
+            90,
+            3063
+          ],
+          "state": {
+            "Name": "minecraft:rail",
+            "Properties": {
+              "waterlogged": "false",
+              "shape": "east_west"
+            }
+          }
+        },
+        {
+          "local_x": 13,
+          "xyz": [
+            13,
+            90,
+            3063
+          ],
+          "state": {
+            "Name": "minecraft:rail",
+            "Properties": {
+              "waterlogged": "false",
+              "shape": "east_west"
+            }
+          }
+        },
+        {
+          "local_x": 14,
+          "xyz": [
+            14,
+            90,
+            3063
+          ],
+          "state": {
+            "Name": "minecraft:rail",
+            "Properties": {
+              "waterlogged": "false",
+              "shape": "east_west"
+            }
+          }
+        },
+        {
+          "local_x": 15,
+          "xyz": [
+            15,
+            90,
+            3063
+          ],
+          "state": {
+            "Name": "minecraft:rail",
+            "Properties": {
+              "waterlogged": "false",
+              "shape": "east_west"
+            }
+          }
+        },
+        {
+          "local_x": 16,
+          "xyz": [
+            16,
+            90,
+            3063
+          ],
+          "state": {
+            "Name": "minecraft:rail",
+            "Properties": {
+              "waterlogged": "false",
+              "shape": "east_west"
+            }
+          }
+        },
+        {
+          "local_x": 17,
+          "xyz": [
+            17,
+            90,
+            3063
+          ],
+          "state": {
+            "Name": "minecraft:powered_rail",
+            "Properties": {
+              "waterlogged": "false",
+              "shape": "east_west",
+              "powered": "true"
+            }
+          }
+        },
+        {
+          "local_x": 18,
+          "xyz": [
+            18,
+            90,
+            3063
+          ],
+          "state": {
+            "Name": "minecraft:rail",
+            "Properties": {
+              "waterlogged": "false",
+              "shape": "east_west"
+            }
+          }
+        },
+        {
+          "local_x": 19,
+          "xyz": [
+            19,
+            90,
+            3063
+          ],
+          "state": {
+            "Name": "minecraft:rail",
+            "Properties": {
+              "waterlogged": "false",
+              "shape": "east_west"
+            }
+          }
+        },
+        {
+          "local_x": 20,
+          "xyz": [
+            20,
+            90,
+            3063
+          ],
+          "state": {
+            "Name": "minecraft:rail",
+            "Properties": {
+              "waterlogged": "false",
+              "shape": "east_west"
+            }
+          }
+        },
+        {
+          "local_x": 21,
+          "xyz": [
+            21,
+            90,
+            3063
+          ],
+          "state": {
+            "Name": "minecraft:rail",
+            "Properties": {
+              "waterlogged": "false",
+              "shape": "east_west"
+            }
+          }
+        },
+        {
+          "local_x": 22,
+          "xyz": [
+            22,
+            90,
+            3063
+          ],
+          "state": {
+            "Name": "minecraft:powered_rail",
+            "Properties": {
+              "waterlogged": "false",
+              "shape": "east_west",
+              "powered": "false"
+            }
+          }
+        }
+      ],
+      "foot_return_path": [
+        [
+          2,
+          99,
+          3069
+        ],
+        [
+          3,
+          98,
+          3069
+        ],
+        [
+          4,
+          97,
+          3069
+        ],
+        [
+          5,
+          96,
+          3069
+        ],
+        [
+          6,
+          95,
+          3069
+        ],
+        [
+          7,
+          94,
+          3069
+        ],
+        [
+          8,
+          93,
+          3069
+        ],
+        [
+          9,
+          92,
+          3069
+        ],
+        [
+          10,
+          91,
+          3069
+        ],
+        [
+          11,
+          90,
+          3069
+        ],
+        [
+          12,
+          90,
+          3069
+        ],
+        [
+          13,
+          90,
+          3069
+        ],
+        [
+          14,
+          91,
+          3069
+        ],
+        [
+          15,
+          92,
+          3069
+        ],
+        [
+          16,
+          93,
+          3069
+        ],
+        [
+          17,
+          94,
+          3069
+        ],
+        [
+          18,
+          95,
+          3069
+        ],
+        [
+          19,
+          96,
+          3069
+        ],
+        [
+          20,
+          97,
+          3069
+        ],
+        [
+          21,
+          98,
+          3069
+        ],
+        [
+          22,
+          99,
+          3069
+        ]
+      ],
+      "rail_chunks": [
+        [
+          0,
+          191
+        ],
+        [
+          1,
+          191
+        ]
+      ],
+      "terminals": [
+        [
+          2,
+          90,
+          3063
+        ],
+        [
+          22,
+          90,
+          3063
+        ]
+      ],
+      "repair": [
+        [
+          11,
+          90,
+          3063
+        ],
+        [
+          11,
+          90,
+          3062
+        ]
+      ],
+      "buttons": [
+        [
+          2,
+          90,
+          3064
+        ],
+        [
+          22,
+          90,
+          3064
+        ]
+      ],
+      "button_states": [
+        {
+          "Name": "minecraft:stone_button",
+          "Properties": {
+            "face": "floor",
+            "powered": "false",
+            "facing": "north"
+          }
+        },
+        {
+          "Name": "minecraft:stone_button",
+          "Properties": {
+            "face": "floor",
+            "powered": "false",
+            "facing": "north"
+          }
+        }
+      ],
+      "scope": "natural FULL geometry; static rail state only, not cart motion, actual power, or player discovery"
+    },
+    "start_seconds": 39.8,
+    "diagnostic_load_and_save_seconds_including_8s_wait": 12.0,
+    "saved_route": {
+      "seed": 12001,
+      "world_blocks_not_playtest": true,
+      "southern_archive_steps": 17,
+      "northern_archive_steps": 15,
+      "outside_well_exit": [
+        [
+          11,
+          118,
+          3062
+        ],
+        [
+          12,
+          119,
+          3062
+        ],
+        [
+          13,
+          119,
+          3062
+        ],
+        [
+          14,
+          118,
+          3062
+        ],
+        [
+          14,
+          118,
+          3063
+        ],
+        [
+          14,
+          118,
+          3064
+        ],
+        [
+          14,
+          118,
+          3065
+        ],
+        [
+          13,
+          118,
+          3065
+        ],
+        [
+          12,
+          118,
+          3065
+        ],
+        [
+          12,
+          118,
+          3066
+        ],
+        [
+          12,
+          117,
+          3067
+        ],
+        [
+          12,
+          116,
+          3068
+        ],
+        [
+          12,
+          115,
+          3069
+        ],
+        [
+          12,
+          115,
+          3070
+        ],
+        [
+          12,
+          115,
+          3071
+        ]
+      ],
+      "ladder_to_natural_terrain": {
+        "ladder": [
+          11,
+          118,
+          3062
+        ],
+        "ladder_state": {
+          "Name": "minecraft:ladder",
+          "Properties": {
+            "waterlogged": "false",
+            "facing": "south"
+          }
+        },
+        "ladder_support": {
+          "Name": "minecraft:cobbled_deepslate",
+          "Properties": {}
+        },
+        "landing": [
+          12,
+          115,
+          3071
+        ],
+        "feet": {
+          "Name": "minecraft:snow",
+          "Properties": {
+            "layers": "1"
+          }
+        },
+        "head": {
+          "Name": "minecraft:air",
+          "Properties": {}
+        },
+        "natural_support": {
+          "Name": "minecraft:snow_block",
+          "Properties": {}
+        }
+      }
+    },
+    "route_gate_pass": true
+  },
+  "new_natural_headless_exit": 0,
+  "archive_diff": {
+    "added": [
+      "data/riftbound/structures/ancient/waystation_railway.nbt"
+    ],
+    "removed": [],
+    "changed": [
+      "data/riftbound/structures/ancient/waystation.nbt",
+      "data/riftbound/worldgen/template_pool/ancient/start.json"
+    ],
+    "previous_58ef_rail_template_byte_exact_in_0ef_new_path": true,
+    "official_archive_legacy_template_byte_exact": true
+  },
+  "logs_sha256": {
+    "upgrade": "92a4380beb1c1bbd7236dbf5e71af44cfc0f324e8c39d83a5bedce43cfef7ef8",
+    "fresh": "c1d6daf55abb01dd2e235d07597b5bf1f98570a2792b5c9a95c22386096187de"
+  },
+  "limits": [
+    "exact official 0.12 fixture and observed blocks, no general old-world claim",
+    "actual ride/sculk/unload is from 58ef with identical moved NBT, not rerun on this exact candidate yet",
+    "fresh other seeds not rerun under this SHA",
+    "no unguided survival discovery or performance"
+  ]
+}

@@ -1,0 +1,265 @@
+{
+  "candidate_sha256": "6644eee191e829f60be890936d443115e37c7b58dd005c611bcbf2526fd38354",
+  "normal_survival": true,
+  "seed": 12001,
+  "fresh_no_regions": true,
+  "consecutive": true,
+  "route_budget_seconds": 165,
+  "did_not_surface": true,
+  "stop_reason": "time ceiling while still moving continuously towards bell 1",
+  "active_potion": {
+    "remaining_ticks_before_swim": 9587,
+    "effect": "[{\"forge:id\": \"minecraft:water_breathing\", Ambient: 0b, CurativeItems: [{id: \"minecraft:milk_bucket\", Count: 1b}], ShowIcon: 1b, ShowParticles: 1b, Duration: 9587, Id: 13, Amplifier: 0b}]",
+    "inventory": "[{Slot: 0b, id: \"minecraft:glass_bottle\", Count: 1b}]"
+  },
+  "actual_wreck_inventory": "[{Slot: 0b, id: \"minecraft:glass_bottle\", Count: 1b}, {Slot: 6b, id: \"minecraft:cooked_cod\", Count: 2b}, {Slot: 7b, id: \"minecraft:iron_ingot\", Count: 3b}, {Slot: 8b, id: \"minecraft:prismarine_shard\", Count: 3b}]",
+  "city_aim": "BLOCK 369,28,-534 menu=0 screen=- face=north",
+  "city_menu": "BLOCK 369,28,-534 menu=2 screen=ContainerScreen face=north",
+  "actual_city_inventory": "[{Slot: 0b, id: \"minecraft:glass_bottle\", Count: 1b}, {Slot: 3b, id: \"minecraft:prismarine\", Count: 1b}, {Slot: 4b, id: \"minecraft:redstone\", Count: 4b}, {Slot: 5b, id: \"minecraft:copper_ingot\", Count: 10b}, {Slot: 6b, id: \"minecraft:cooked_cod\", Count: 2b}, {Slot: 7b, id: \"minecraft:iron_ingot\", Count: 3b}, {Slot: 8b, id: \"minecraft:prismarine_shard\", Count: 3b}]",
+  "native_prismarine_verified": true,
+  "conduit_active_effect": "[{\"forge:id\": \"minecraft:conduit_power\", Ambient: 1b, CurativeItems: [{id: \"minecraft:milk_bucket\", Count: 1b}], ShowIcon: 1b, ShowParticles: 1b, Duration: 259, Id: 29, Amplifier: 0b}, {\"forge:id\": \"minecraft:water_breathing\", Ambient: 0b, CurativeItems: [{id: \"minecraft:milk_bucket\", Count: 1b}], ShowIcon: 1b, ShowParticles: 1b, Duration: 7573, Id: 13, Amplifier: 0b}]",
+  "surface_setup_tp_count": 1,
+  "all_dimensions_saved": true,
+  "under_beam_state": {
+    "pos": [
+      370.30000001192093,
+      23.138479563222365,
+      -535.5540928945618
+    ],
+    "air": 300,
+    "hp": 20.0
+  },
+  "descent_legs": [
+    {
+      "name": "bell_1",
+      "seconds": 11.924,
+      "min_air": 300,
+      "end": {
+        "pos": [
+          350.3012839322627,
+          55.0,
+          -534.5761198916407
+        ],
+        "air": 300,
+        "hp": 20.0
+      }
+    },
+    {
+      "name": "bell_2",
+      "seconds": 9.51,
+      "min_air": 300,
+      "end": {
+        "pos": [
+          358.65042589820325,
+          43.0,
+          -534.5154550951504
+        ],
+        "air": 300,
+        "hp": 20.0
+      }
+    },
+    {
+      "name": "wreck",
+      "seconds": 8.119,
+      "min_air": 300,
+      "end": {
+        "pos": [
+          358.48480705236767,
+          41.80341675561174,
+          -542.6025759792693
+        ],
+        "air": 300,
+        "hp": 20.0
+      }
+    },
+    {
+      "name": "bell_2_recovery",
+      "seconds": 9.024,
+      "min_air": 300,
+      "end": {
+        "pos": [
+          358.5917411319549,
+          43.0,
+          -534.2375000119209
+        ],
+        "air": 300,
+        "hp": 20.0
+      }
+    },
+    {
+      "name": "bell_3",
+      "seconds": 16.853,
+      "min_air": 300,
+      "end": {
+        "pos": [
+          365.5025927971157,
+          35.0,
+          -534.5628812986442
+        ],
+        "air": 300,
+        "hp": 20.0
+      }
+    },
+    {
+      "name": "bell_4",
+      "seconds": 16.336,
+      "min_air": 300,
+      "end": {
+        "pos": [
+          371.3104258733458,
+          28.0,
+          -533.6905943637803
+        ],
+        "air": 300,
+        "hp": 20.0
+      }
+    },
+    {
+      "name": "city",
+      "seconds": 3.182,
+      "min_air": 300,
+      "end": {
+        "pos": [
+          371.54945602431616,
+          21.344247771947664,
+          -535.3000000119209
+        ],
+        "air": 300,
+        "hp": 20.0
+      }
+    },
+    {
+      "name": "bell_4_reward",
+      "seconds": 3.08,
+      "min_air": 300,
+      "end": {
+        "pos": [
+          371.44322642361425,
+          28.0,
+          -533.5856564060275
+        ],
+        "air": 300,
+        "hp": 20.0
+      }
+    }
+  ],
+  "return_legs": [
+    {
+      "name": "bell_3_return",
+      "end": {
+        "pos": [
+          365.52213033159865,
+          35.0,
+          -534.6442318680298
+        ],
+        "air": 300,
+        "hp": 20.0
+      }
+    },
+    {
+      "name": "bell_2_return",
+      "end": {
+        "pos": [
+          358.52330149089664,
+          43.0,
+          -534.4503612911791
+        ],
+        "air": 300,
+        "hp": 20.0
+      }
+    }
+  ],
+  "last_return_samples": [
+    {
+      "pos": [
+        358.510622557447,
+        43.0,
+        -535.3408268670277
+      ],
+      "air": 300,
+      "hp": 20.0
+    },
+    {
+      "pos": [
+        358.510622557447,
+        42.92159999847412,
+        -535.4018499027471
+      ],
+      "air": 300,
+      "hp": 20.0
+    },
+    {
+      "pos": [
+        358.510622557447,
+        41.85005119125877,
+        -535.5246728598468
+      ],
+      "air": 300,
+      "hp": 20.0
+    },
+    {
+      "pos": [
+        358.510622557447,
+        40.94336780736066,
+        -535.5613338543296
+      ],
+      "air": 300,
+      "hp": 20.0
+    },
+    {
+      "pos": [
+        358.502932629631,
+        40.02485042277652,
+        -535.5138762868852
+      ],
+      "air": 300,
+      "hp": 20.0
+    },
+    {
+      "pos": [
+        358.49958918278986,
+        39.91762654346495,
+        -535.4667532352229
+      ],
+      "air": 300,
+      "hp": 20.0
+    },
+    {
+      "pos": [
+        358.3935439820445,
+        39.62344662120347,
+        -535.3000000119209
+      ],
+      "air": 300,
+      "hp": 20.0
+    },
+    {
+      "pos": [
+        358.12012900140184,
+        39.65351051381709,
+        -535.3025305266798
+      ],
+      "air": 300,
+      "hp": 20.0
+    },
+    {
+      "pos": [
+        357.68570935949964,
+        40.216029944299535,
+        -535.3066746426177
+      ],
+      "air": 300,
+      "hp": 20.0
+    },
+    {
+      "pos": [
+        357.30994690894795,
+        40.61651265361229,
+        -535.3102212188152
+      ],
+      "air": 300,
+      "hp": 20.0
+    }
+  ],
+  "controller_exception": "RuntimeError(('Waypoint not reached', (353.5, 40.35, -535.5), {'pos': (356.82787520104546, 40.72495450953918, -535.3150242152668), 'air': 300, 'hp': 20.0}))"
+}

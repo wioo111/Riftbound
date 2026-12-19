@@ -4,7 +4,7 @@ import argparse
 import zipfile
 import gzip
 import json
-from generate_corruption import ASSETS, DATA, CULT, CRIMSON, corruption, crimson
+from generate_corruption import ASSETS, DATA, CULT, CRIMSON, NEST_DEPTH, corruption, crimson, crimson_deep
 
 AIR = {"minecraft:air", "minecraft:ladder", "minecraft:redstone_torch",
        "minecraft:soul_lantern", "minecraft:stone_pressure_plate", "minecraft:cobweb"}
@@ -96,7 +96,7 @@ def checks():
         assert all(e["element"]["processors"]=="riftbound:world/corruption/preserve" for e in
                    read(DATA/"worldgen/template_pool/world/corruption"/(pool+".json"))["elements"])
         assert {x["element"]["location"] for x in read(DATA/"worldgen/template_pool/world/corruption"/(pool+".json"))["elements"]} == {
-           "riftbound:world/corruption/"+pool+"_"+str(i) for i in range(2)}
+           "riftbound:world/corruption/"+pool+("_deep" if pool=="nest" else "")+"_"+str(i) for i in range(2)}
         for variant in range(2):
             g = factory(variant)
             b=DATA/"structures/world/corruption"/f"{pool}_{variant}.nbt"
@@ -114,8 +114,39 @@ def checks():
                 assert all(near(reach, p) for p in (*destinations,*starts)), (
                     pool, variant, start, len(reach), [p for p in (*destinations,*starts) if not near(reach,p)])
             print(pool, variant, len(g.blocks), "template blocks, both exits reach the main route")
+    check_deep_nests()
     print("PASS local templates, bounds, natural placement input and ladder/room connectivity; no live generation run")
 
+
+def check_deep_nests():
+    layer = read(DATA/"worldgen/structure/crimson_nest.json")["start_height"]["absolute"]
+    assert layer == -22-NEST_DEPTH
+    assert layer+6+139 <= 35
+    for variant in range(2):
+        g=crimson_deep(variant)
+        actual=DATA/"structures/world/corruption"/f"nest_deep_{variant}.nbt"
+        assert actual.read_bytes()==g.encode(), actual
+        assert len(g.blocks)<9500,len(g.blocks)
+        for start in ((14,21+NEST_DEPTH,4),(20,21+NEST_DEPTH,25)):
+            reachable=flood(g,start)
+            for pt in ((15,6,15),(6,6,13),(8,21,10),(22,21,20)):
+                assert near(reachable,pt), (start,variant,pt)
+        # At least four of the stock summoner's eight rays leave space for its guard ring.
+        from math import cos,sin,pi,floor
+        clear = 0
+        for i in range(8):
+            x,z=15.5+4.5*cos(i*pi/4),15.5+4.5*sin(i*pi/4)
+            if all(block(g,(u,y,v)) == "minecraft:air"
+                for u in range(floor(x-2.55),floor(x+2.55)+1)
+                for v in range(floor(z-2.55),floor(z+2.55)+1)
+                for y in range(6,10)):
+                clear+=1
+        assert clear>=4,(variant,clear)
+        assert block(g,(15,15,15)) not in AIR | {"unset"}
+    supplies=read(DATA/"loot_tables/chests/crimson_spine_supplies.json")
+    items={p["entries"][0]["name"]:p["entries"][0]["functions"][0]["count"] for p in supplies["pools"]}
+    assert items=={"minecraft:bone":2,"minecraft:redstone":2,"minecraft:rotten_flesh":1}
+    print("PASS deep Crimson route, both connected approaches, covered 4.5-block summon core, and vanilla ingredients")
 
 if __name__=="__main__":
     parser = argparse.ArgumentParser()

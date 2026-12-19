@@ -1,0 +1,128 @@
+{
+  "candidate_sha256": "6644eee191e829f60be890936d443115e37c7b58dd005c611bcbf2526fd38354",
+  "normal_survival": true,
+  "seed": 12001,
+  "fresh_no_regions": true,
+  "consecutive": true,
+  "route_budget_seconds": 240,
+  "played_prior_potion_session": false,
+  "did_not_surface": true,
+  "stop_reason": "14-second local waypoint with real feet still on first bell ledge; global budget not reached",
+  "active_potion": {
+    "remaining_ticks_before_swim": 9594,
+    "effect": "[{\"forge:id\": \"minecraft:water_breathing\", Ambient: 0b, CurativeItems: [{id: \"minecraft:milk_bucket\", Count: 1b}], ShowIcon: 1b, ShowParticles: 1b, Duration: 9594, Id: 13, Amplifier: 0b}]",
+    "inventory": "[{Slot: 0b, id: \"minecraft:glass_bottle\", Count: 1b}]"
+  },
+  "last_return_samples": [
+    {
+      "pos": [
+        350.50117604285975,
+        55.0,
+        -535.1918836578914
+      ],
+      "air": 300,
+      "hp": 20.0
+    },
+    {
+      "pos": [
+        350.50117604285975,
+        55.0,
+        -535.1918836578914
+      ],
+      "air": 300,
+      "hp": 20.0
+    },
+    {
+      "pos": [
+        350.50117604285975,
+        55.0,
+        -535.1918836578914
+      ],
+      "air": 300,
+      "hp": 20.0
+    },
+    {
+      "pos": [
+        350.50117604285975,
+        55.0,
+        -535.1918836578914
+      ],
+      "air": 300,
+      "hp": 20.0
+    },
+    {
+      "pos": [
+        350.50117604285975,
+        55.0,
+        -535.1918836578914
+      ],
+      "air": 300,
+      "hp": 20.0
+    },
+    {
+      "pos": [
+        350.50117604285975,
+        55.0,
+        -535.1918836578914
+      ],
+      "air": 300,
+      "hp": 20.0
+    },
+    {
+      "pos": [
+        350.50117604285975,
+        55.0,
+        -535.1918836578914
+      ],
+      "air": 300,
+      "hp": 20.0
+    },
+    {
+      "pos": [
+        350.50117604285975,
+        55.0,
+        -535.1918836578914
+      ],
+      "air": 300,
+      "hp": 20.0
+    },
+    {
+      "pos": [
+        350.50117604285975,
+        55.0,
+        -535.1918836578914
+      ],
+      "air": 300,
+      "hp": 20.0
+    },
+    {
+      "pos": [
+        350.50117604285975,
+        55.0,
+        -535.1918836578914
+      ],
+      "air": 300,
+      "hp": 20.0
+    }
+  ],
+  "reached_legs": [
+    {
+      "name": "bell_1",
+      "seconds": 13.253,
+      "min_air": 300,
+      "end": {
+        "pos": [
+          350.50947790072956,
+          55.0,
+          -534.3697058075957
+        ],
+        "air": 300,
+        "hp": 20.0
+      }
+    }
+  ],
+  "controller_exception": "RuntimeError(('Waypoint not reached', (350.5, 42.35, -535.5), {'pos': (350.50117604285975, 55.0, -535.1918836578914), 'air': 300, 'hp': 20.0}))",
+  "failed_leg": "bell_2",
+  "surface_setup_tp_count": 1,
+  "all_dimensions_saved": true
+}

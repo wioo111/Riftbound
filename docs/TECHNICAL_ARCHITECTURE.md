@@ -7,7 +7,7 @@
 | 游戏与加载器 | Minecraft Java Edition 1.20.1、Forge 47.3.0 |
 | Java 与映射 | Java 17、official 1.20.1 mappings |
 | 构建 | Gradle Wrapper 8.8、ForgeGradle 6.0.54 |
-| 动画运行库 | GeckoLib Forge 4.8.6，独立安装 |
+| 动画运行库 | GeckoLib Forge 4.8.6（正式合体包内置；开发中间包另装） |
 | 资源制作 | Blockbench 兼容 Bedrock/GeckoLib JSON、Python 3.11+、Pillow 和 NumPy |
 | 主要场景 | 单人生存，本地集成服务端 |
 

@@ -1,0 +1,220 @@
+{
+  "stage_sha": "2df6c98996d6c86a9f417cba44f4fb4485a13fcc0af5496de8cfa89e769c9e60",
+  "stage_tree": "1be2d1f4cadd02d0435592c059d517ac4da577c03fe549e06709ae307755225c",
+  "actual_forge_report": {
+    "structures": {
+      "riftbound:ancient_waystation": {
+        "locate": [
+          -3408,
+          1904
+        ],
+        "chunk": [
+          -213,
+          119
+        ],
+        "child_bounds": [
+          [
+            -3432,
+            115,
+            1890,
+            -3408,
+            149,
+            1904
+          ],
+          [
+            -3433,
+            125,
+            1879,
+            -3425,
+            131,
+            1889
+          ],
+          [
+            -3415,
+            125,
+            1905,
+            -3407,
+            131,
+            1915
+          ]
+        ]
+      },
+      "riftbound:corruption_rift": {
+        "locate": [
+          -416,
+          -448
+        ],
+        "chunk": [
+          -26,
+          -28
+        ],
+        "child_bounds": [
+          [
+            -416,
+            105,
+            -478,
+            -392,
+            132,
+            -448
+          ]
+        ]
+      },
+      "riftbound:crimson_nest": {
+        "locate": [
+          -224,
+          -496
+        ],
+        "chunk": [
+          -14,
+          -31
+        ],
+        "child_bounds": [
+          [
+            -224,
+            -38,
+            -496,
+            -194,
+            74,
+            -466
+          ]
+        ],
+        "survival_hall": {
+          "stand": [
+            -209,
+            -32,
+            -481
+          ],
+          "saved_standing_quart": "riftbound:crimson",
+          "template": "riftbound:world/corruption/nest_deep_1"
+        }
+      },
+      "riftbound:abyss_trench": {
+        "locate": [
+          -1104,
+          -1920
+        ],
+        "chunk": [
+          -69,
+          -120
+        ],
+        "child_bounds": [
+          [
+            -1111,
+            15,
+            -1926,
+            -1081,
+            67,
+            -1898
+          ]
+        ]
+      }
+    },
+    "biomes": {
+      "riftbound:corruption": {
+        "locate": [
+          -416,
+          0,
+          -448
+        ],
+        "saved_palette": "riftbound:corruption",
+        "paired_structure_column": [
+          -416,
+          0,
+          -448
+        ]
+      },
+      "riftbound:crimson": {
+        "locate": [
+          -224,
+          0,
+          -496
+        ],
+        "saved_palette": "riftbound:crimson",
+        "paired_structure_column": [
+          -224,
+          0,
+          -496
+        ]
+      }
+    },
+    "sampled_full_chunks": 100,
+    "cross_target_box_intersections": [],
+    "pass": true,
+    "mode": "natural production world, scripted locate + Anvil readback, no survival claims",
+    "seed": -50119,
+    "jar_sha256": "5f5330321bda72c191153bb94204b1f3d0475848908694a3ec753b695cb578d4",
+    "mods": [
+      "riftbound-0.13.0-stage-bcd-only.jar"
+    ],
+    "clean_exit_code": 0
+  },
+  "persisted_registries": {
+    "minecraft:item": {
+      "old": 46,
+      "new": 46,
+      "added": [],
+      "removed": []
+    },
+    "minecraft:block": {
+      "old": 2,
+      "new": 2,
+      "added": [],
+      "removed": []
+    },
+    "minecraft:entity_type": {
+      "old": 22,
+      "new": 22,
+      "added": [],
+      "removed": []
+    },
+    "minecraft:enchantment": {
+      "old": 5,
+      "new": 5,
+      "added": [],
+      "removed": []
+    },
+    "minecraft:mob_effect": {
+      "old": 4,
+      "new": 4,
+      "added": [],
+      "removed": []
+    },
+    "minecraft:potion": {
+      "old": 8,
+      "new": 8,
+      "added": [],
+      "removed": []
+    },
+    "minecraft:sound_event": {
+      "old": 4,
+      "new": 4,
+      "added": [],
+      "removed": []
+    }
+  },
+  "missing_boss_entity_ids": [],
+  "old_template_extent_changes": {},
+  "new_template_ids": [
+    "riftbound:ancient/waystation_railway",
+    "riftbound:world/corruption/nest_deep_0",
+    "riftbound:world/corruption/nest_deep_1"
+  ],
+  "integrated_template_witnesses": {
+    "seed": -50119,
+    "ancient_root_template": "riftbound:ancient/waystation_railway",
+    "abyss_city_unopened_chest": [
+      -1087,
+      28,
+      -1910
+    ],
+    "abyss_chest_loot_table": "riftbound:chests/abyss/city_v013",
+    "abyss_piece_bounds": [
+      -1111,
+      15,
+      -1926,
+      -1081,
+      67,
+      -1898
+    ]
+  }
+}

@@ -211,6 +211,55 @@ def crimson(variant):
     return b
 
 
+# Preserve nest_0/1 bytes and IDs for StructureStarts in worlds made before 0.13.
+NEST_DEPTH = 88
+
+def crimson_deep(variant):
+    old = crimson(variant)
+    b = Layout((31, 25 + NEST_DEPTH, 31))
+    for (x, y, z), val in old.blocks.items():
+        b.blocks[(x, y + NEST_DEPTH, z)] = val
+    shell = "red_terracotta" if variant == 0 else "mud_bricks"
+    floor = "red_sandstone" if variant == 0 else "packed_mud"
+    # A deliberately open, covered inner hall lets the existing spine test its
+    # clear 4.5-block spawn rays and inflated guard-ring bounds. Entrances turn
+    # around the side to avoid sightlines and keep the arena roof intact.
+    b.chamber(5, 25, 5, 5, 25, 10, floor, shell)
+    for x0,x1,z0,z1 in ((3,7,9,12),(23,27,18,21)):
+        b.chamber(x0,x1,5,z0,z1,5,floor,shell)
+    b.rect(6,7,6,8,10,11,"air")
+    b.rect(23,24,6,8,19,20,"air")
+    for sx, sz in ((8,10),(22,20)):
+        # Simple sheltered wells with regular resting ledges and two exits.
+        # Shift the portable climb inward above the chamber so both shafts
+        # remain within the same 31×31 structure footprint.
+        for y in range(7, NEST_DEPTH+7):
+            b.rect(sx-1, sx+1, y, y, sz-1, sz+1, shell)
+            b.rect(sx, sx, y, y, sz, sz+1, "air")
+        for y in (21,37,53,69,85):
+            b.set(sx+1,y-1,sz+1,floor)
+            b.set(sx+1,y,sz+1,"air")
+            b.set(sx+1,y+1,sz+1,"air")
+        b.ladder(sx,6,NEST_DEPTH+7,sz,"south",(0,-1),shell)
+        b.rect(sx,sx,6,13,sz+1,sz+1,"air")
+        b.rect(sx,sx,NEST_DEPTH+6,NEST_DEPTH+8,sz+1,sz+1,"air")
+        b.set(sx,NEST_DEPTH+5,sz+1,floor)
+        toward = sx+1 if sx<15 else sx-1
+        for y in (6,7,8):
+            b.set(toward,y,sz+1,"air")
+            b.set(toward,NEST_DEPTH+y,sz+1,"air")
+        b.set(toward,5,sz+1,floor)
+        b.set(toward,NEST_DEPTH+5,sz+1,floor)
+    for x,z in ((8,8),(21,8),(8,21),(22,22)):
+        b.set(x,13,z,"shroomlight" if variant else "redstone_block")
+        if not variant: b.set(x,12,z,"redstone_lamp",{"lit":"true"})
+    for x,z in ((7,7),(23,7),(7,23),(23,23)):
+        b.rect(x,x,6,8,z,z,shell)
+        b.set(x,9,z,"red_mushroom_block")
+    b.chest(6,6,13,"east","crimson_spine_supplies")
+    b.rect(14,16,5,5,14,16,"chiseled_red_sandstone")
+    return b
+
 def json_file(path, obj):
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_bytes((json.dumps(obj, ensure_ascii=False, indent=2) + "\n").encode())
@@ -218,7 +267,8 @@ def json_file(path, obj):
 
 def biome_tag(name, biomes):
     json_file(DATA / "tags/worldgen/biome/has_structure" / f"{name}.json",
-              {"replace": False, "values": [M + b for b in biomes]})
+              {"replace": False, "values": [M + b for b in biomes] +
+               ["riftbound:" + {"corruption_rift":"corruption", "crimson_nest":"crimson"}[name]]})
 
 
 def structure(name, salt, spacing, separation, height, pool):
@@ -248,6 +298,21 @@ def emit_templates(pool, fn):
         p.write_bytes(fn(i).encode())
 
 
+def emit_crimson_deep():
+    pool = DATA / "worldgen/template_pool/world/corruption/nest.json"
+    obj = json.loads(pool.read_bytes())
+    for entry in obj["elements"]:
+        value = entry["element"]
+        value["location"] = value["location"].replace("nest_", "nest_deep_")
+    json_file(pool, obj)
+    for i in range(2):
+        p = DATA / "structures/world/corruption" / f"nest_deep_{i}.nbt"
+        p.write_bytes(crimson_deep(i).encode())
+    json_file(DATA / "loot_tables/chests/crimson_spine_supplies.json", {
+        "type": M+"chest", "pools":[
+            {"rolls":1,"entries":[{"type":M+"item","name":M+item,
+               "functions":[{"function":M+"set_count","count":count}]}]}
+            for item,count in (("bone",2),("redstone",2),("rotten_flesh",1))]})
 def loot(name, items):
     def entry(x):
         id, weight, minimum, maximum = x
@@ -265,7 +330,7 @@ def main():
     biome_tag("corruption_rift", CULT)
     biome_tag("crimson_nest", CRIMSON)
     structure("corruption_rift", 23841041, 34, 12, -24, "rift")
-    structure("crimson_nest", 23841043, 35, 13, -22, "nest")
+    structure("crimson_nest", 23841043, 35, 13, -22 - NEST_DEPTH, "nest")
     json_file(DATA / "worldgen/processor_list/world/corruption/preserve.json",
               {"processors": [{"processor_type": M+"protected_blocks", "value": "#riftbound:corruption_preserve"}]})
     protected = ("bedrock", "reinforced_deepslate", "end_portal_frame", "end_portal", "spawner",
@@ -276,6 +341,7 @@ def main():
               {"replace":False, "values":[M + block for block in protected]})
     emit_templates("rift", corruption)
     emit_templates("nest", crimson)
+    emit_crimson_deep()
     loot("corruption_cache", (("ladder",6,3,8),("arrow",6,4,10),("bread",4,1,3),("torch",6,3,7)))
     loot("corruption_core", (("iron_ingot",5,2,5),("amethyst_shard",6,2,5),("string",4,3,6),("obsidian",3,1,3)))
     loot("crimson_cache", (("torch",8,3,8),("string",5,2,5),("baked_potato",4,2,4),("milk_bucket",2,1,1)))

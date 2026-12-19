@@ -65,6 +65,8 @@
   "riftbound.worm.blocked": "请在非和平难度站稳，附近不能有其他世界吞噬怪",
   "riftbound.eater.kill": "斩尽千节",
   "riftbound.eater.desc": "消灭世界吞噬怪的所有分裂体",
+  "biome.riftbound.corruption": "腐化之地",
+  "biome.riftbound.crimson": "猩红之地",
   "block.riftbound.corruption_seal": "裂谷封印",
   "riftbound.corruption.warning": "裂谷响起低鸣。五秒后封印破开，请后退到宽阔处。",
   "riftbound.corruption.busy": "封印暂不能开启：找宽敞干燥处、避开已有吞噬怪，并确认非和平难度。",

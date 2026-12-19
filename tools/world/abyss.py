@@ -11,6 +11,11 @@ BELLS = [(4, 38, 14), (12, 26, 14), (19, 18, 14), (26, 11, 14)]
 WATER = "water"
 LANTERN = "sea_lantern"
 BRICK = "prismarine_bricks"
+RETURN_LAMP = "shroomlight"
+LIFT = (4, 36, 8)  # soul sand; bubble column ends one block below the buoy deck
+TIDE_CORE = (25, 13, 6)
+TIDE_GAP = (25, 13, 8)
+THERMAL_CACHE = (27, 5, 25)
 
 def state(name, **props):
     return ("minecraft:" + name, tuple(sorted(props.items())))
@@ -79,8 +84,8 @@ def bell(b,cx,y,cz,idx):
         b.chest(cx+1,y+2,cz+2,"wreck" if idx==1 else "supply")
     else:
         b.fill(cx-3,cx+3,y+1,y+1,cz+1,cz+3,"smooth_stone")
-        b.chest(cx-2,y+2,cz+2,"city")
-        b.sign(cx-1,y+2,cz+2,["04 TIDE STATION","Dust bridges gap","Back to lamps"],"8")
+        b.chest(cx-2,y+2,cz+2,"city_v013")
+        b.sign(cx-1,y+2,cz+2,["04 TIDE STATION","Outside: fix ring","Dust lights lamp","Warm lights: up"],"8")
         b.put(cx-3,y+2,cz+2,"lever",face="floor",facing="east",powered="false")
         b.put(cx-2,y+2,cz+3,"redstone_wire",east="side",west="side",north="none",south="none",power="0")
         b.put(cx-3,y+2,cz+3,"redstone_wire",east="side",west="none",north="side",south="none",power="0")
@@ -125,7 +130,7 @@ def buoy(b):
     for y in (49,50,51): b.put(2,y,14,"dark_oak_fence",north="false",east="false",south="false",west="false",waterlogged="false")
     b.put(2,52,14,LANTERN)
     b.put(6,49,14,"red_wool"); b.put(6,50,14,"white_wool")
-    b.sign(4,49,13,["REEF STATION","Follow lamps","Air from below"],"0")
+    b.sign(4,49,13,["REEF STATION","Blue lamps: down","Warm lamps: up","Bubbles: surface"],"0")
 
 def wreck(b):
     # A snapped, visibly open hull and the first dry salvage stop east of the break.
@@ -182,9 +187,45 @@ def thermal_extension(b):
             b.put(30,y,z,"polished_blackstone_bricks")
     for z in range(19,23):
         for y in range(5,8): b.put(26,y,z,WATER)
-    b.put(27,5,25,LANTERN)
+    b.chest(*THERMAL_CACHE,"thermal")
+    b.put(27,6,25,WATER)
+    b.put(28,5,25,LANTERN)
     b.put(23,5,24,"soul_sand")
     for y in (6,7,8): b.put(23,y,24,"bubble_column",drag="false")
+
+def navigation(b):
+    # Open-water bubbles point from the last few cells of the approach back toward daylight.
+    x,y,z=LIFT
+    b.put(x,y,z,"soul_sand")
+    for yy in range(y+1,48):
+        b.put(x,yy,z,"bubble_column",drag="false")
+        # Preserve the upward column and leave a full water exit to its bell-facing side.
+        b.put(x,yy,z+1,WATER)
+    b.put(x,48,z,WATER)
+    b.put(x,47,z-1,LANTERN)
+    for yy in (38,42,46):
+        b.put(x-1,yy,z,RETURN_LAMP)
+    # Paired warm lights mark the underside of each station facing the shallower route.
+    # Keep all six mouth cells and the side dry ledge untouched.
+    for cx,by,cz in BELLS:
+        b.put(cx-2,by,cz-1,RETURN_LAMP)
+        b.put(cx-2,by,cz,RETURN_LAMP)
+        b.put(cx+2,by,cz-1,LANTERN)
+        b.put(cx+2,by,cz,LANTERN)
+
+def tide_frame(b):
+    # A 5x5 horizontal vanilla conduit ring needs all sixteen blocks to activate.
+    # The central 3x3x3 water envelope includes the waterlogged conduit.
+    cx,cy,cz=TIDE_CORE
+    b.fill(cx-2,cx+2,cy-1,cy+1,cz-2,cz+2,WATER)
+    for dx in range(-2,3):
+        for dz in range(-2,3):
+            if max(abs(dx),abs(dz))==2 and (cx+dx,cy,cz+dz)!=TIDE_GAP:
+                b.put(cx+dx,cy,cz+dz,"prismarine")
+    b.put(cx,cy,cz,"conduit",waterlogged="true")
+    # Off-plane guide; avoid giving the conduit a sixteenth qualifying frame block.
+    b.put(cx,cy-1,cz+2,RETURN_LAMP)
+    b.put(cx,cy-1,cz+3,BRICK)
 
 def generate(thermal=False):
     b=Build()
@@ -194,6 +235,8 @@ def generate(thermal=False):
     if thermal: thermal_extension(b)
     for i,p in enumerate(BELLS): bell(b,*p,i)
     buoy(b)
+    navigation(b)
+    tide_frame(b)
     return b
 
 def loot(pool):
@@ -216,7 +259,10 @@ def data():
         "elements":[{"weight":w,"element":{"element_type":"minecraft:single_pool_element","location":f"riftbound:abyss/{variant}","processors":"minecraft:empty","projection":"rigid"}} for variant,w in (("trench",2),("thermal",1))]})
     json_file("loot_tables/chests/abyss/supply.json",loot([{"rolls":2,"entries":[item("cooked_cod",1,3,4),item("dried_kelp",2,5,5),item("copper_ingot",1,3,2)]}]))
     json_file("loot_tables/chests/abyss/wreck.json",loot([{"rolls":3,"entries":[item("iron_ingot",1,3,3),item("prismarine_shard",2,5,4),item("cooked_cod",2,4,4),item("nautilus_shell",1,1,1)]}]))
-    json_file("loot_tables/chests/abyss/city.json",loot([{"rolls":1,"entries":[item("redstone",3,5)]},{"rolls":3,"entries":[item("prismarine_crystals",2,6,7),item("copper_ingot",2,4,6),item("nautilus_shell",1,1,2),item("gold_ingot",1,3,3)]}]))
+    # Legacy city.json is intentionally static; old saved chests retain that key.
+    json_file("loot_tables/chests/abyss/city_v013.json",loot([{"rolls":1,"entries":[item("redstone",3,5)]},{"rolls":1,"entries":[item("prismarine")]},{"rolls":3,"entries":[item("prismarine_crystals",2,6,7),item("copper_ingot",2,4,6),item("nautilus_shell",1,1,2),item("gold_ingot",1,3,3)]}]))
+
+    json_file("loot_tables/chests/abyss/thermal.json",loot([{"rolls":2,"entries":[item("prismarine_shard",2,5,4),item("prismarine_crystals",2,4,4),item("nautilus_shell",1,1,1),item("cooked_cod",1,2,2)]}]))
 
 def integer(x): return 3,x
 def byte(x): return 1,x
