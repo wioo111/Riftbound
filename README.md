@@ -1,3 +1,5 @@
+> **0.16.0 生机与冒险 · 验收中** · [新内容、安装条件与当前实测](docs/releases/0.16.0-qa.md) · [新版生存指南](docs/world/living-survival-guide-v016.md)。下方保留历史版本的下载链接；这些链接不会下载 0.16.0。
+
 > **0.15.2** · [十位 Boss 的空间出场与裂隙鳐波浪](docs/SUMMON_EFFECTS.md) · [实机分帧](evidence/v0.15.2/README.md)
 
 > **0.15.1** · [十种召唤光效和六种回应动作](docs/SUMMON_EFFECTS.md)。出场结束时按动作给予短暂增益。

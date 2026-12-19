@@ -1,3 +1,5 @@
+> **玩 0.16.0 测试包？** 先看[新版本安装条件](releases/0.16.0-qa.md#安装测试包)和[新版生存指南](world/living-survival-guide-v016.md)。下面的下载链接及旧版路线按历史原样保留。
+
 > **0.15.2** · [十位 Boss 的空间出场与裂隙鳐波浪](SUMMON_EFFECTS.md) · [实机分帧](../evidence/v0.15.2/README.md)
 
 > **0.15.1** · [十种召唤光效和六种回应动作](SUMMON_EFFECTS.md)。出场结束时按动作给予短暂增益。
