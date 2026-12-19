@@ -1,0 +1,2 @@
+# Seed 948123: Destroyer independent open-fixture qualification — not scored
+The one fresh exact-A clone verified live seed 948123, the fixed open fixture and unique owned Destroyer root at native daytime 18000. It recorded a 955-tick scripted strategy timeout and a normal all-dimension save/exit 0. No win or defeat is claimed. The qualification row remains unscored: only the six preregistered 948123 Destroyer cases can be issued by the scope and the first 96 official entries stay unchanged.
