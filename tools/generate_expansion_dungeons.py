@@ -170,10 +170,8 @@ def check_special(a,kind,v):
 
 def main():
     nb.j('tags/worldgen/biome/has_structure/expansion_dungeons.json',{'replace':False,'values':BIOMES})
-    sets={'caves':[],'ice':[],'ocean':[],'corruption':[]}
-    kinds={'prison':'caves','library':'caves','mine':'caves','ice_temple':'ice','sunken_palace':'ocean','corrupt_altar':'corruption'}
-    for k,values in {'ice':['minecraft:frozen_peaks','minecraft:snowy_slopes'],'ocean':['minecraft:deep_ocean','minecraft:deep_cold_ocean'],'corruption':['riftbound:corruption']}.items():
-        nb.j('tags/worldgen/biome/has_structure/expansion_dungeons_'+k+'.json',{'replace':False,'values':values})
+    sets={'caves':[]}
+    kinds={'prison':'caves'}
     for kind,group in kinds.items():
         key='expansion_'+kind
         for v in range(2):
@@ -181,11 +179,9 @@ def main():
             (check_mine(a) if kind=='mine' else validate(a,v) if group=='caves' else check_special(a,kind,v))
             a.write(key+'_'+str(v))
         nb.pool(key,[key+'_0',key+'_1'])
-        nb.j('worldgen/structure/'+key+'.json',dict(type='minecraft:jigsaw',
-            biomes='#riftbound:has_structure/expansion_dungeons'+('' if group=='caves' else '_'+group),step='underground_structures',
-            terrain_adaptation='none',start_pool='riftbound:ancient/'+key,size=1,
-            start_height={'type':'minecraft:uniform','min_inclusive':{'absolute':31 if group=='ocean' else -29},'max_inclusive':{'absolute':41 if group=='ocean' else -12}},
-            max_distance_from_center=28,spawn_overrides={},use_expansion_hack=False))
+        nb.j('worldgen/structure/'+key+'.json',dict(type='riftbound:prison_mouth',
+            biomes='#riftbound:has_structure/expansion_dungeons',step='underground_structures',
+            terrain_adaptation='none',start_pool='riftbound:ancient/'+key,spawn_overrides={}))
         sets[group].append({'structure':'riftbound:'+key,'weight':1})
     for n,(key,structures) in enumerate(sets.items()):
         path='expansion_dungeons'+('' if key=='caves' else '_'+key)
