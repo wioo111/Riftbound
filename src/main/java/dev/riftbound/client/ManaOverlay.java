@@ -6,8 +6,12 @@ import dev.riftbound.progression.ProgressionNetwork.View;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.renderer.entity.ThrownItemRenderer;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.TagKey;
 import net.minecraft.util.Mth;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.ClientPlayerNetworkEvent;
 import net.minecraftforge.client.event.EntityRenderersEvent;
@@ -20,6 +24,7 @@ import net.minecraftforge.fml.common.Mod;
 @Mod.EventBusSubscriber(modid = Riftbound.ID, value = Dist.CLIENT, bus = Mod.EventBusSubscriber.Bus.MOD)
 public final class ManaOverlay {
     private static final ResourceLocation STARS = new ResourceLocation(Riftbound.ID, "textures/gui/mana_stars.png");
+    private static final TagKey<Item> HUD_CASTERS = TagKey.create(Registries.ITEM, new ResourceLocation(Riftbound.ID, "mana_hud_casters"));
     private static View current;
     private static long changed;
     private static boolean spent;
@@ -27,7 +32,10 @@ public final class ManaOverlay {
     private ManaOverlay() {}
 
     public static void accept(View view) {
-        if (current != null && current.playerId() == view.playerId() && current.mana() != view.mana()) {
+        if (current == null || current.playerId() != view.playerId()) {
+            changed = 0;
+            spent = false;
+        } else if (current.mana() != view.mana()) {
             changed = System.nanoTime();
             spent = view.mana() < current.mana();
         }
@@ -43,6 +51,11 @@ public final class ManaOverlay {
         event.registerAbove(VanillaGuiOverlay.MOUNT_HEALTH.id(), "mana", ManaOverlay::render);
     }
 
+    private static boolean showsWhileHeld(ItemStack stack) {
+        // This presentation-only tag does not widen enchanting or alter server-side mana regeneration.
+        return ProgressionContent.isMagicItem(stack) || stack.is(HUD_CASTERS);
+    }
+
     private static void render(ForgeGui gui, GuiGraphics graphics, float partial, int width, int height) {
         var minecraft = Minecraft.getInstance();
         var player = minecraft.player;
@@ -50,12 +63,12 @@ public final class ManaOverlay {
         if (minecraft.options.hideGui || player == null || player.isSpectator() || player.isCreative()
             || minecraft.getCameraEntity() != player || view == null || view.playerId() != player.getId()) return;
         if (view.manaCrystals() == 0 && view.maximum() == 20 && view.mana() == 20
-            && !ProgressionContent.isMagicItem(player.getMainHandItem()) && !ProgressionContent.isMagicItem(player.getOffhandItem())) return;
+            && !showsWhileHeld(player.getMainHandItem()) && !showsWhileHeld(player.getOffhandItem())) return;
 
         gui.setupOverlayRenderState(true, false);
         int stars = Mth.positiveCeilDiv(view.maximum(), 20);
         int right = width / 2 + 91;
-        int elapsed = (int) Math.min(250, (System.nanoTime() - changed) / 1_000_000);
+        int elapsed = changed == 0 ? 250 : (int) Math.min(250, (System.nanoTime() - changed) / 1_000_000);
         for (int index = 0; index < stars; index++) {
             int x = right - 8 - (index % 10) * 8;
             int y = height - gui.rightHeight - (index / 10) * 10;
@@ -76,6 +89,7 @@ public final class ManaOverlay {
         @SubscribeEvent public static void logout(ClientPlayerNetworkEvent.LoggingOut event) {
             current = null;
             changed = 0;
+            spent = false;
         }
     }
 }

@@ -43,13 +43,28 @@ public final class DeerEncounter implements EncounterScheduler.Rules {
                 && level.dimension().equals(Level.OVERWORLD)) SCHEDULER.tick(level);
     }
 
+    // Only cheap, actionable checks here. The scheduler owns reservation, entity and site checks.
+    private static String exposureFailure(ServerLevel level, Player player) {
+        if (!level.dimension().equals(Level.OVERWORLD)) return "riftbound.ritual.overworld";
+        if (level.getDifficulty() == Difficulty.PEACEFUL) return "riftbound.ritual.non_peaceful";
+        if (player.isSpectator() || !player.isAlive()) return "riftbound.deer.fail";
+        if (!level.canSeeSky(player.blockPosition())) return "riftbound.deer.open_sky";
+        if (!player.onGround()) return "riftbound.ritual.stand";
+        return null;
+    }
+
+    private static String manualFailure(ServerLevel level, Player player) {
+        String failure = exposureFailure(level, player);
+        if (failure != null) return failure;
+        BlockPos pos = player.blockPosition();
+        if (!level.getBiome(pos).value().coldEnoughToSnow(pos)) return "riftbound.deer.cold";
+        long time = Math.floorMod(level.getDayTime(), 24000L);
+        if (time < 13000 || time >= 23000) return "riftbound.deer.wait_night";
+        return null;
+    }
+
     @Override public boolean canStart(ServerLevel level, Player player, boolean manual) {
-        if (!level.dimension().equals(Level.OVERWORLD) || level.getDifficulty() == Difficulty.PEACEFUL
-                || player.isSpectator() || !player.isAlive() || !level.canSeeSky(player.blockPosition())) return false;
-        if (!player.onGround()) return false;
-        long time=Math.floorMod(level.getDayTime(),24000L);
-        if (manual && (time<13000 || time>=23000 ||
-                !level.getBiome(player.blockPosition()).value().coldEnoughToSnow(player.blockPosition()))) return false;
+        if ((manual ? manualFailure(level, player) : exposureFailure(level, player)) != null) return false;
         if (!manual && (player.isCreative() || !level.isNight() || !level.isRaining()
                 || level.getBiome(player.blockPosition()).value().getPrecipitationAt(player.blockPosition()) != Biome.Precipitation.SNOW
                 || !level.getGameRules().getBoolean(GameRules.RULE_DOMOBSPAWNING))) return false;
@@ -143,8 +158,13 @@ public final class DeerEncounter implements EncounterScheduler.Rules {
         @Override public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
             ItemStack stack = player.getItemInHand(hand);
             if (level instanceof ServerLevel server) {
+                String failure = manualFailure(server, player);
+                if (failure != null) {
+                    player.displayClientMessage(Component.translatable(failure), true);
+                    return InteractionResultHolder.fail(stack);
+                }
                 if (!SCHEDULER.request(server, player, true)) {
-                    player.displayClientMessage(Component.translatable("riftbound.deer.fail"), true);
+                    player.displayClientMessage(Component.translatable("riftbound.deer.unavailable"), true);
                     return InteractionResultHolder.fail(stack);
                 }
                 if (!player.getAbilities().instabuild) stack.shrink(1);

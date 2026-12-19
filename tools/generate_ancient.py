@@ -23,6 +23,7 @@ def s(v):
 def value(t, v):
     if t==1: return struct.pack(">b",v)
     if t==3: return struct.pack(">i",v)
+    if t==6: return struct.pack(">d",v)
     if t==8: return s(v)
     if t==9:
         elem, items = v
@@ -49,6 +50,7 @@ class Build:
     def __init__(self,size):
         self.size=size
         self.blocks={}
+        self.entities=[]
     def put(self,x,y,z,name,props=None,nbt=None):
         assert all(0<=v<cap for v,cap in zip((x,y,z),self.size))
         assert ":" not in name
@@ -70,6 +72,10 @@ class Build:
         self.put(x,y,z,"jigsaw",{"orientation":face},
              {"id":T("minecraft:jigsaw"),"joint":T("aligned"),"name":T("riftbound:ancient/"+name),
               "target":T("riftbound:ancient/"+target),"pool":T(pool),"final_state":T(final)})
+    def entity(self, entity_id, position, block_position):
+        assert all(0 <= coordinate < cap for coordinate, cap in zip(position, self.size))
+        self.entities.append({"pos": L(6, position), "blockPos": L(3, block_position),
+                              "nbt": C({"id": T(entity_id), "PersistenceRequired": B(1)})})
     def to_data(self):
         # Match vanilla template placement order: sturdy support before other
         # blocks, then block entities. Connections retain the exact state indices.
@@ -84,7 +90,7 @@ class Build:
             records.append({"pos":L(3,pos),"state":I(state),**({"nbt":C(nbt)} if nbt else {})})
         return {"DataVersion":I(3465),"size":L(3,self.size),
           "palette":L(10,[{"Name":T("minecraft:"+n),**({"Properties":C({k:T(v) for k,v in prop})} if prop else {})} for n,prop in palette]),
-          "blocks":L(10,records),"entities":L(10,[])}
+          "blocks":L(10,records),"entities":L(10,self.entities)}
     def write(self,name):
         buf=io.BytesIO()
         with gzip.GzipFile(fileobj=buf,mode="wb",mtime=0) as gz:
@@ -233,6 +239,65 @@ def railway(upper):
     a.sign(21,2,5,["Unloading / 卸货","Return rail","原路可返"],"12")
     return a
 
+def living_railway(upper):
+    a = railway(upper)
+    # Leave the original template frozen for saved pieces. The three optional
+    # north branches are connected at the same level as the existing track.
+    for x, role in ((5, "power"), (12, "storage"), (19, "quarters")):
+        a.jigsaw(x, 2, 0, "north_up", target=f"living_{role}_entry",
+                 pool=f"riftbound:ancient/living_{role}")
+        a.put(x, 3, 0, AIR)
+        a.put(x, 1, 1, "yellow_wool" if role == "power" else "white_wool")
+    return a
+
+
+def living_rail_room(role):
+    a = Build((7, 5, 9))
+    a.room((0, 0, 0), (6, 4, 8))
+    a.jigsaw(3, 1, 8, "south_up", name=f"living_{role}_entry")
+    a.put(3, 2, 8, AIR)
+    a.box((1, 0, 1), (5, 0, 7), TILE)
+    for x in (1, 5):
+        a.put(x, 3, 7, LIGHT)
+    if role == "power":
+        # Wall lever is mounted directly on the lamp: no hidden timer.
+        a.put(3, 2, 1, "redstone_lamp", {"lit": "false"})
+        a.put(3, 2, 2, "lever", {"face": "wall", "facing": "south", "powered": "false"})
+        a.put(2, 1, 1, "lightning_rod", {"facing": "up", "powered": "false", "waterlogged": "false"})
+        a.put(4, 1, 1, "lightning_rod", {"facing": "up", "powered": "false", "waterlogged": "false"})
+        a.box((1, 0, 3), (5, 0, 3), "yellow_terracotta")
+        a.sign(5, 1, 3, ["Power station", "Switch the lamp", "动力站：扳动拉杆"])
+        a.entity("riftbound:copper_sentinel", (1.5, 1.0, 4.5), (1, 1, 4))
+    elif role == "storage":
+        # No idle cart or ticking hopper is generated. The marked dock lets
+        # players install and operate their own vanilla loading system.
+        for z in range(2, 7):
+            a.put(2, 1, z, "rail", {"shape": "north_south", "waterlogged": "false"})
+        a.put(2, 1, 1, BRICK)
+        a.put(2, 1, 7, BRICK)
+        a.put(2, 0, 4, TRIM)
+        a.put(3, 0, 4, "yellow_terracotta")
+        a.put(4, 1, 4, "barrel", {"facing": "up", "open": "false"})
+        a.put(5, 1, 2, "barrel", {"facing": "up", "open": "false"})
+        a.put(5, 1, 6, "barrel", {"facing": "up", "open": "false"})
+        a.sign(5, 1, 4, ["Loading dock", "Cart beside barrel", "仓储区：车桶相邻"])
+    elif role == "quarters":
+        for x in (1, 5):
+            for z in (2, 5):
+                a.put(x, 1, z, "spruce_stairs", {"facing": "east" if x == 1 else "west",
+                      "half": "bottom", "shape": "straight", "waterlogged": "false"})
+                a.put(x, 1, z + 1, "brown_wool")
+        a.put(3, 1, 2, "bookshelf")
+        a.put(1, 2, 1, "bookshelf")
+        a.put(5, 2, 1, "bookshelf")
+        a.box((2, 0, 4), (4, 0, 6), "moss_block")
+        a.sign(5, 1, 7, ["Living quarters", "失落居住区"])
+        a.entity("riftbound:ruin_scavenger", (3.5, 1.0, 5.5), (3, 1, 5))
+    else:
+        raise ValueError(role)
+    return a
+
+
 def wing(name,role,north):
     w=Build((9,7,11))
     w.room((0,0,0),(8,6,10))
@@ -306,7 +371,12 @@ def main():
     for n,r,north in (("rail_station","rail",False),("mechanical_forge","forge",False),("cells","jail",False),
         ("library","library",True),("tomb","tomb",True),("lower_court","court",True)):
         wing(n,r,north)
-    pool("start",["waystation_railway"])
+    living_railway(legacy).write("waystation_living_railway")
+    for role in ("power", "storage", "quarters"):
+        name = f"living_{role}"
+        living_rail_room(role).write(name)
+        pool(name, [name])
+    pool("start", ["waystation_living_railway"])
     pool("works",["rail_station","mechanical_forge","cells"])
     pool("city",["library","tomb","lower_court"])
     j("tags/worldgen/biome/has_structure/ancient_waystation.json",{"replace":False,
