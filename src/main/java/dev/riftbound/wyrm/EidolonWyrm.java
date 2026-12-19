@@ -49,6 +49,11 @@ import software.bernie.geckolib.util.GeckoLibUtil;
 
 public final class EidolonWyrm extends Monster implements GeoEntity, dev.riftbound.Arrival.Summoned {
     private int entrance;
+    @Override public void handleEntityEvent(byte event) {
+        if (event == dev.riftbound.Arrival.FLASH) dev.riftbound.Riftbound.ENTER_ABYSS.show(this);
+        else super.handleEntityEvent(event);
+    }
+
     @Override public void beginArrival() { entrance=1; }
 
     public static final int PARTS=16;

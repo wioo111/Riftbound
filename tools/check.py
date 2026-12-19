@@ -84,18 +84,25 @@ assert set(sounds)==set('ray_lock ray_call ray_rush ray_molt'.split())|{'arrival
 atlas=json.loads((assets/'animations/arrivals.animation.json').read_bytes())['animations']
 assert len(atlas)==10
 cues=(root/'src/main/java/dev/riftbound/Riftbound.java').read_text(encoding='utf8')
+shapes=re.findall(r'Arrival.Shape\.([A-Z]+), Arrival.Response\.([A-Z]+)',cues)
+assert len(shapes)==len({shape for shape,_ in shapes})==len(entrances)
+effects=(root/'src/main/java/dev/riftbound/client/Manifestation.java').read_text(encoding='utf8')
+assert all('case '+shape+' ->' in effects for shape,_ in shapes)
 for key,model in entrances.items():
     move=atlas['arrival.'+key]
     skeleton=json.loads((assets/('geo/'+model+'.geo.json')).read_bytes())['minecraft:geometry'][0]
     assert set(move['bones']) <= {b['name'] for b in skeleton['bones']} and not move['loop']
     assert re.search('tone\\("arrival_'+key+'"\\),\\s*net.minecraft.core.particles.ParticleTypes.[A-Z_]+,'+
-                     str(round(move['animation_length']*20))+'\\)',cues)
+                     str(round(move['animation_length']*20))+r',\s*Arrival\.Shape\.[A-Z]+, Arrival\.Response\.[A-Z]+, '
+                     r'\(\) -> net\.minecraft\.world\.effect\.MobEffects\.[A-Z_]+, [1-9]\d*\);',cues)
     for bone in move['bones'].values():
         for track in bone.values():
             assert min(map(float,track))==0 and max(map(float,track))==move['animation_length']
 print('PASS ten entrance skeletons, server durations and sound IDs')
 for lang in ('zh_cn','en_us'):
     items=json.loads((assets/f'lang/{lang}.json').read_bytes())
+    assert all('arrival.riftbound.'+response.lower() in items for _,response in shapes)
+    assert 'arrival.riftbound.success' in items
     assert {'entity.riftbound.rift_ray','item.riftbound.sky_lure','item.riftbound.rift_fin'} <= items.keys()
     for sound in sounds.values():
         assert items[sound['subtitle']]

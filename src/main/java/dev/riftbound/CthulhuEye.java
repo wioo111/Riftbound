@@ -22,6 +22,11 @@ import static dev.riftbound.combat.AerialPursuit.*;
 
 public final class CthulhuEye extends Monster implements GeoEntity, dev.riftbound.Arrival.Summoned {
     private int entrance;
+    @Override public void handleEntityEvent(byte event) {
+        if (event == dev.riftbound.Arrival.FLASH) dev.riftbound.Riftbound.ENTER_EYE.show(this);
+        else super.handleEntityEvent(event);
+    }
+
     @Override public void beginArrival() { entrance=1; }
 
     private static final EntityDataAccessor<String> CLIP=SynchedEntityData.defineId(CthulhuEye.class,EntityDataSerializers.STRING);

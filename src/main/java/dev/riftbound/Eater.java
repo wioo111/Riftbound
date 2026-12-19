@@ -26,6 +26,11 @@ import software.bernie.geckolib.util.GeckoLibUtil;
  * Each visible part is a real attackable entity, reconstructed from its owner's save. */
 public final class Eater extends Monster implements GeoEntity, dev.riftbound.Arrival.Summoned {
     private int entrance;
+    @Override public void handleEntityEvent(byte event) {
+        if (event == dev.riftbound.Arrival.FLASH) dev.riftbound.Riftbound.ENTER_EATER.show(this);
+        else super.handleEntityEvent(event);
+    }
+
     @Override public void beginArrival() { entrance=1; }
 
     public static final int ROOT=0, HEAD=1, BODY=2, TAIL=3, SPIT=4;

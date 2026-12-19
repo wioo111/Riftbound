@@ -69,25 +69,35 @@ public final class Riftbound {
         return SOUNDS.register(id,()->SoundEvent.createVariableRangeEvent(new ResourceLocation(ID,id)));
     }
     public static final Arrival ENTER_FROST = new Arrival("frost",tone("arrival_frost"),
-        net.minecraft.core.particles.ParticleTypes.SNOWFLAKE,36);
+        net.minecraft.core.particles.ParticleTypes.SNOWFLAKE,36,
+        Arrival.Shape.ICE, Arrival.Response.BRACE, () -> net.minecraft.world.effect.MobEffects.DAMAGE_RESISTANCE, 5);
     public static final Arrival ENTER_RAY = new Arrival("ray",tone("arrival_ray"),
-        net.minecraft.core.particles.ParticleTypes.END_ROD,32);
+        net.minecraft.core.particles.ParticleTypes.END_ROD,32,
+        Arrival.Shape.TEAR, Arrival.Response.UP, () -> net.minecraft.world.effect.MobEffects.SLOW_FALLING, 9);
     public static final Arrival ENTER_EYE = new Arrival("eye",tone("arrival_eye"),
-        net.minecraft.core.particles.ParticleTypes.CRIT,30);
+        net.minecraft.core.particles.ParticleTypes.CRIT,30,
+        Arrival.Shape.IRIS, Arrival.Response.FACE, () -> net.minecraft.world.effect.MobEffects.MOVEMENT_SPEED, 7);
     public static final Arrival ENTER_DEER = new Arrival("deer",tone("arrival_deer"),
-        net.minecraft.core.particles.ParticleTypes.CLOUD,42);
+        net.minecraft.core.particles.ParticleTypes.CLOUD,42,
+        Arrival.Shape.ANTLERS, Arrival.Response.BRACE, () -> net.minecraft.world.effect.MobEffects.MOVEMENT_SPEED, 8);
     public static final Arrival ENTER_SLIME = new Arrival("slime",tone("arrival_slime"),
-        net.minecraft.core.particles.ParticleTypes.ITEM_SLIME,30);
+        net.minecraft.core.particles.ParticleTypes.ITEM_SLIME,30,
+        Arrival.Shape.BOUNCE, Arrival.Response.RUN, () -> net.minecraft.world.effect.MobEffects.JUMP, 8);
     public static final Arrival ENTER_EATER = new Arrival("eater",tone("arrival_eater"),
-        net.minecraft.core.particles.ParticleTypes.PORTAL,38);
+        net.minecraft.core.particles.ParticleTypes.PORTAL,38,
+        Arrival.Shape.FANGS, Arrival.Response.RUN, () -> net.minecraft.world.effect.MobEffects.MOVEMENT_SPEED, 8);
     public static final Arrival ENTER_BRAIN = new Arrival("brain",tone("arrival_brain"),
-        net.minecraft.core.particles.ParticleTypes.CRIMSON_SPORE,36);
+        net.minecraft.core.particles.ParticleTypes.CRIMSON_SPORE,36,
+        Arrival.Shape.SYNAPSE, Arrival.Response.AWAY, () -> net.minecraft.world.effect.MobEffects.ABSORPTION, 10);
     public static final Arrival ENTER_MACHINE = new Arrival("machine",tone("arrival_machine"),
-        net.minecraft.core.particles.ParticleTypes.ELECTRIC_SPARK,40);
+        net.minecraft.core.particles.ParticleTypes.ELECTRIC_SPARK,40,
+        Arrival.Shape.COIL, Arrival.Response.BRACE, () -> net.minecraft.world.effect.MobEffects.DIG_SPEED, 12);
     public static final Arrival ENTER_ABYSS = new Arrival("abyss",tone("arrival_abyss"),
-        net.minecraft.core.particles.ParticleTypes.BUBBLE,40);
+        net.minecraft.core.particles.ParticleTypes.BUBBLE,40,
+        Arrival.Shape.TIDE, Arrival.Response.DIVE, () -> net.minecraft.world.effect.MobEffects.DOLPHINS_GRACE, 10);
     public static final Arrival ENTER_MOON = new Arrival("moon",tone("arrival_moon"),
-        net.minecraft.core.particles.ParticleTypes.REVERSE_PORTAL,52);
+        net.minecraft.core.particles.ParticleTypes.REVERSE_PORTAL,52,
+        Arrival.Shape.ECLIPSE, Arrival.Response.UP, () -> net.minecraft.world.effect.MobEffects.DAMAGE_RESISTANCE, 7);
 
     public static final RegistryObject<SoundEvent> LOCK=tone("ray_lock"), CALL=tone("ray_call"),
         SHED=tone("ray_molt"), RUSH=tone("ray_rush");

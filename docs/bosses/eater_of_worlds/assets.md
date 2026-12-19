@@ -7,3 +7,7 @@ tools/bosses/eater_of_worlds.py 将轮廓映射到负 Z 朝向的立体甲片，
 ## 0.15.0 出场
 
 可见头节带动躯干钻出地面，上下颚张开后咬合。独立片段 `arrival.eater`，38 tick，配套声音 `riftbound:arrival_eater`（岩层撕裂和颚齿撞击）。沿用本档案的既有模型与骨架。新增关键帧和单声道合成音由 [arrivals.py](../../../tools/arrivals.py) 定义，未引入外部录音或新模型。[玩家指南](../../ARRIVALS_0.15.md)。
+
+## 0.15.1 召唤光效
+
+紫色尖牙绕头节旋转收拢。保持疾跑可获得速度 I，持续 8 秒。见[回应召唤](../../SUMMON_EFFECTS.md)。
