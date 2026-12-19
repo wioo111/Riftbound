@@ -144,8 +144,9 @@ public final class CrystalMatriarch extends Monster implements GeoEntity {
     }
 
     private boolean valid(Player p) {
+        BlockPos anchor=nest!=null?nest:blockPosition();
         return p!=null && p.isAlive() && !p.isCreative() && !p.isSpectator() && canAttack(p)
-                && distanceToSqr(p)<400 && nest.closerToCenterThan(p.position(),20);
+                && distanceToSqr(p)<400 && anchor.closerToCenterThan(p.position(),20);
     }
 
     private void face(Vec3 direction) {
@@ -255,7 +256,7 @@ public final class CrystalMatriarch extends Monster implements GeoEntity {
         trace(world,b.origin,b.knot,true);
         if (b.end!=null) trace(world,b.knot,b.end,true);
         for (ServerPlayer player:world.players()) {
-            if (valid(player) && (insideBeam(player,b.origin,b.knot) || b.end!=null && insideBeam(player,b.knot,b.end))) {
+            if (valid(player) && (insideBeam(world,player,b.origin,b.knot) || b.end!=null && insideBeam(world,player,b.knot,b.end))) {
                 player.hurt(damageSources().mobAttack(this),broken()?13:11);
             }
         }
@@ -270,10 +271,14 @@ public final class CrystalMatriarch extends Monster implements GeoEntity {
                 ? new Beam(beamOrigin,first,null) : new Beam(beamOrigin,facet,clip(world,facet,beamEnd));
     }
 
-    private static boolean insideBeam(Player p,Vec3 a,Vec3 b) {
+    private boolean insideBeam(ServerLevel world,Player p,Vec3 a,Vec3 b) {
         if (a.distanceToSqr(b)<.03) return false;
         Vec3 mid=p.position().add(0,p.getBbHeight()*.52,0);
-        return PrismMath.segmentDistanceSq(point(mid),point(a),point(b))<.66*.66;
+        var sample=PrismMath.incidentSample(point(mid),point(a),point(b),.66);
+        if (sample==null) return false;
+        // Unlike a distance-only test, voxel geometry blocks tolerance across thin panes or corners.
+        Vec3 incident=new Vec3(sample.x(),sample.y(),sample.z());
+        return clip(world,incident,mid).distanceToSqr(mid)<1e-7;
     }
     private static PrismMath.Point point(Vec3 p) { return new PrismMath.Point(p.x,p.y,p.z); }
 

@@ -22,9 +22,20 @@ final class PrismMath {
         return reflected(incoming,incoming.sub(desired)).unit();
     }
 
-    static double segmentDistanceSq(Point p,Point from,Point to) {
+    static Point nearestOnSegment(Point p,Point from,Point to) {
         Point d=to.sub(from);
         double t=d.lengthSq()<1e-9 ? 0 : Math.min(1,Math.max(0,p.sub(from).dot(d)/d.lengthSq()));
-        return p.sub(from.add(d.scale(t))).lengthSq();
+        return from.add(d.scale(t));
+    }
+
+    static Point incidentSample(Point body,Point from,Point clippedEnd,double radius) {
+        Point nearest=nearestOnSegment(body,from,clippedEnd);
+        if (body.sub(nearest).lengthSq()>=radius*radius) return null;
+        // Step inside the incident side of a terminal block-face coordinate.
+        return nearest.add(from.sub(clippedEnd).unit().scale(.015));
+    }
+
+    static double segmentDistanceSq(Point p,Point from,Point to) {
+        return p.sub(nearestOnSegment(p,from,to)).lengthSq();
     }
 }
