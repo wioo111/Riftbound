@@ -3,7 +3,7 @@ from pathlib import Path
 import gzip
 import json
 
-from abyss import named, tagmap, strtag, seq, integer
+from abyss import named, tagmap, strtag, seq, integer, byte
 
 ROOT = Path(__file__).resolve().parents[2] / "src/main/resources/data/riftbound"
 SIZE = (17, 14, 19)
@@ -39,6 +39,19 @@ class Site:
     def cache(self,x,y,z,loot):
         self.put(x,y,z,"barrel",tagmap({"id":strtag("minecraft:barrel"),
             "LootTable":strtag("minecraft:chests/"+loot)}),facing="up",open="false")
+
+    def sighting_supplies(self,x,y,z):
+        # Explicit starter stock avoids the shipwreck treasure-map structure query in this realm.
+        inventory=[{"Slot":byte(i),"id":strtag("minecraft:"+item),"Count":byte(1)}
+                   for i,item in enumerate(("compass","spyglass"))]
+        self.put(x,y,z,"barrel",tagmap({"id":strtag("minecraft:barrel"),"Items":seq(10,*inventory)}),
+                 facing="up",open="false")
+
+    def sign(self,x,y,z,lines,rotation):
+        texts=[json.dumps({"text":t},ensure_ascii=False,separators=(",",":")) for t in lines]
+        face=tagmap({"messages":seq(8,*texts),"color":strtag("black"),"has_glowing_text":byte(0)})
+        self.put(x,y,z,"spruce_sign",tagmap({"id":strtag("minecraft:sign"),"front_text":face,
+            "back_text":face,"is_waxed":byte(1)}),rotation=rotation,waterlogged="false")
 
     def stairs(self,x,y,z,count):
         for n in range(count):
@@ -94,7 +107,15 @@ def observatory():
     s.rect(8,10,6,8,10,10,"copper_block")
     s.put(8,10,5,"tinted_glass")
     s.put(8,10,10,"amethyst_block")
-    s.cache(4,8,12,"shipwreck_map")
+    s.sighting_supplies(4,8,12)
+    s.put(8,8,12,"lodestone")
+    s.sign(7,8,12,["锚定 / ANCHOR","罗盘右键磁石","Compass on stone","Same realm only"],"8")
+    s.sign(5,8,5,["白石口↔铜口","WHITE / COPPER","先看回程落脚","Scope the landing"],"0")
+    s.rect(7,0,1,8,0,1,"calcite")
+    s.rect(7,0,17,8,0,17,"oxidized_cut_copper")
+    # Two upper sightline tabs use the same local colours, independent of placement rotation.
+    s.put(7,7,5,"calcite")
+    s.put(7,7,12,"oxidized_cut_copper")
     return s
 
 
