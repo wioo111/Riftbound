@@ -36,6 +36,13 @@ final class SpawnTraceLedgerTest {
         fresh.joining(uuid(4),SHELL,true,new Object(),0);
         equal(fresh.drain(1,0).get(0).attribution(),"DISK_RELOAD");
 
+        for (String origin:new String[]{"NATURAL","COMMAND"}) {
+            fresh.finalized(uuid(4),SHELL,origin,actor,1);
+            fresh.joining(uuid(4),SHELL,true,actor,2);
+            Join disk=fresh.drain(1,2).get(0);
+            equal(disk.attribution(),"DISK_RELOAD");
+            if (disk.type()!=null) throw new AssertionError("disk replay carried an ordinary type");
+        }
         fresh.finalized(uuid(4),SHELL,"NATURAL",actor,2);
         fresh.joining(uuid(4),SHELL,false,new Object(),3);
         equal(fresh.drain(1,3).get(0).attribution(),"UNATTRIBUTED"); // same UUID alone is insufficient
@@ -61,6 +68,16 @@ final class SpawnTraceLedgerTest {
         equal(batch.get(0).id(),uuid(108));
         if (!batch.stream().allMatch(j->j.attribution().equals("CHUNK_GENERATION"))) throw new AssertionError("bounded window correlations");
         if (!many.clear().contains("evicted=216")) throw new AssertionError("evictions");
-        System.out.println("SpawnTraceLedger: NATURAL/CHUNK_GENERATION/COMMAND/OTHER, tagless unknown, identity, expiration, fresh disk reload, failed insertion retry budget and 192-slot overflow PASS.");
+        var tally=new RunTally(3);
+        equal(tally.add(uuid(91),false),RunTally.Result.ACCEPT);
+        equal(tally.add(uuid(91),false),RunTally.Result.DUPLICATE);
+        equal(tally.add(uuid(91),true),RunTally.Result.ACCEPT);
+        equal(tally.add(uuid(91),true),RunTally.Result.DUPLICATE);
+        equal(tally.add(uuid(92),false),RunTally.Result.ACCEPT);
+        equal(tally.add(uuid(93),true),RunTally.Result.FULL);
+        if (!tally.clear().equals("first_insertions=2 first_disk_replays=1 duplicate_suppressed=2"))
+            throw new AssertionError("run dedup accounting");
+        equal(tally.add(uuid(91),true),RunTally.Result.ACCEPT);
+        System.out.println("Spawn trace: exact object/UUID, explicit non-disk NATURAL/COMMAND, CHUNK_GENERATION cross-object, expiration, fresh DISK_RELOAD, retry/overflow, per-run birth and separate disk dedup PASS.");
     }
 }

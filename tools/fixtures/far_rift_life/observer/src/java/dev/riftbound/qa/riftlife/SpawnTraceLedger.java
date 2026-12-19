@@ -40,7 +40,7 @@ final class SpawnTraceLedger {
         // Normal spawn must keep the identical object; only a same-process CHUNK_GENERATION
         // proposal is allowed to reappear as a deserialized object with the same UUID/type.
         String type=at!=null && at.species.equals(species)
-                && (at.identity==identity || disk && at.type.equals("CHUNK_GENERATION"))?at.type:null;
+                && (disk ? at.type.equals("CHUNK_GENERATION") : at.identity==identity)?at.type:null;
         if (joins.containsKey(id)) return;
         if (joins.size()==LIMIT) {
             joins.remove(joins.keySet().iterator().next());

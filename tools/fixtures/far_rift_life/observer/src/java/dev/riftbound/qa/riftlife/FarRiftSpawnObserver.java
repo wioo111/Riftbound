@@ -4,7 +4,6 @@ import java.util.IdentityHashMap;
 import java.util.Map;
 import java.util.Set;
 import java.util.WeakHashMap;
-import java.util.concurrent.atomic.AtomicInteger;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
@@ -32,7 +31,7 @@ public final class FarRiftSpawnObserver {
     private static final Map<ServerLevel,SpawnTraceLedger> WORLD=new IdentityHashMap<>();
     private static final Set<ServerLevel> CLOSED=java.util.Collections.newSetFromMap(new WeakHashMap<>());
     private static final int MAX_DETAIL_LINES=160, VERIFY_PER_END=24;
-    private static final AtomicInteger LOGGED=new AtomicInteger();
+    private static final RunTally TALLY=new RunTally(MAX_DETAIL_LINES);
 
     public FarRiftSpawnObserver() {
         LOG.info("FRLIFE_QA read-only observer installed allowlisted={} detail_limit={}",WATCHED.size(),MAX_DETAIL_LINES);
@@ -52,7 +51,7 @@ public final class FarRiftSpawnObserver {
 
     @SubscribeEvent(priority=EventPriority.LOWEST)
     public static void finalizeSpawn(MobSpawnEvent.FinalizeSpawn event) {
-        if (LOGGED.get()>=MAX_DETAIL_LINES || event.isSpawnCancelled()) return;
+        if (TALLY.full() || event.isSpawnCancelled()) return;
         ServerLevel level=event.getLevel().getLevel();
         if (!far(level)) return;
         String id=watched(event.getEntity());
@@ -63,7 +62,7 @@ public final class FarRiftSpawnObserver {
 
     @SubscribeEvent(priority=EventPriority.LOWEST)
     public static void joining(EntityJoinLevelEvent event) {
-        if (LOGGED.get()>=MAX_DETAIL_LINES || !(event.getLevel() instanceof ServerLevel level) || !far(level)) return;
+        if (TALLY.full() || !(event.getLevel() instanceof ServerLevel level) || !far(level)) return;
         String id=watched(event.getEntity());
         if (id==null) return;
         var tracker=ledger(level,true);
@@ -81,11 +80,11 @@ public final class FarRiftSpawnObserver {
                 tracker.retry(j);
                 continue;
             }
-            int n=LOGGED.getAndUpdate(x->Math.min(MAX_DETAIL_LINES,x+1));
-            if (n>=MAX_DETAIL_LINES) continue;
+            String attribution=j.attribution();
+            if (TALLY.add(j.id(),attribution.equals("DISK_RELOAD"))!=RunTally.Result.ACCEPT) continue;
             LOG.info("FRLIFE_QA confirmed entity={} uuid={} attribution={} finalize_type={} joined_from_disk={} tick={}",
-                    j.species(),j.id(),j.attribution(),j.type()==null?"NONE":j.type(),j.fromDisk(),level.getGameTime());
-            if (n+1==MAX_DETAIL_LINES) LOG.info("FRLIFE_QA detail limit reached; absence after this point is unobservable");
+                    j.species(),j.id(),attribution,j.type()==null?"NONE":j.type(),j.fromDisk(),level.getGameTime());
+            if (TALLY.full()) LOG.info("FRLIFE_QA detail limit reached; absence after this point is unobservable");
         }
     }
 
@@ -107,6 +106,6 @@ public final class FarRiftSpawnObserver {
             WORLD.clear();
             CLOSED.clear();
         }
-        LOGGED.set(0);
+        LOG.info("FRLIFE_QA run_tally {}",TALLY.clear());
     }
 }
