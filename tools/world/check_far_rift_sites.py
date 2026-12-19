@@ -9,6 +9,7 @@ def block(site,x,y,z):
 
 for name,builder in SITES.items():
     s=builder()
+    assert all(state[0] != "minecraft:jigsaw" for state, nbt in s.blocks.values())
     for z in range(19):
         for x in (7,8):
             assert block(s,x,0,z) is not None

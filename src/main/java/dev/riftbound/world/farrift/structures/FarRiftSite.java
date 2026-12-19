@@ -41,14 +41,16 @@ public final class FarRiftSite extends Structure {
     @Override protected Optional<GenerationStub> findGenerationPoint(GenerationContext c) {
         // Origin is the center-chunk project seed, not the corner of the region grid.
         var start = new BlockPos(c.chunkPos().getMiddleBlockX(), -1, c.chunkPos().getMiddleBlockZ());
-        var result = JigsawPlacement.addPieces(c, startPool, Optional.empty(), 0, start, false,
+        // Forge 1.20.1 only inserts the root into the output builder for positive depth.
+        // These authored roots contain no jigsaw connector blocks, so depth one still places one piece.
+        var result = JigsawPlacement.addPieces(c, startPool, Optional.empty(), 1, start, false,
             Optional.of(Heightmap.Types.WORLD_SURFACE_WG), 32);
         if (result.isEmpty()) return Optional.empty();
 
         var stub = result.get();
         var builder = stub.getPiecesBuilder();
         var pieces = builder.build().pieces();
-        if (pieces.isEmpty() || !(pieces.get(0) instanceof PoolElementStructurePiece root)) return Optional.empty();
+        if (pieces.size() != 1 || !(pieces.get(0) instanceof PoolElementStructurePiece root)) return Optional.empty();
         int y = root.getPosition().getY();
         if (y < c.heightAccessor().getMinBuildHeight() + 8 || y + 15 >= c.heightAccessor().getMaxBuildHeight())
             return Optional.empty();
