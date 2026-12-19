@@ -1,0 +1,47 @@
+{
+  "actual_difficulty": 2,
+  "files": {
+    "DIM-1/data/capabilities.dat": "9dad459b3f201df11aafab8f80ff8b27efcbd7332062fdccb74a9dc734c16b92",
+    "DIM-1/data/raids.dat": "7e9500fbbd2e45353c027523eaf61fefc73c4e7f458e204d00e7f0cd34cc62a0",
+    "DIM1/data/capabilities.dat": "9dad459b3f201df11aafab8f80ff8b27efcbd7332062fdccb74a9dc734c16b92",
+    "DIM1/data/raids_end.dat": "7e9500fbbd2e45353c027523eaf61fefc73c4e7f458e204d00e7f0cd34cc62a0",
+    "data/capabilities.dat": "9dad459b3f201df11aafab8f80ff8b27efcbd7332062fdccb74a9dc734c16b92",
+    "data/chunks.dat": "4f9e967c9c3efa779b3e027e60db35020ef3a380e32be321623495da2f43d2dd",
+    "data/raids.dat": "7e9500fbbd2e45353c027523eaf61fefc73c4e7f458e204d00e7f0cd34cc62a0",
+    "data/random_sequences.dat": "c281dabe07d0767f052c329b456e421231c90b9a4e2ba7b09f2854234b0f966a",
+    "entities/r.-1.-1.mca": "08510ba7563b877d121d070ca23bbd5d64f8fcc4d72c0a74aa8e24c956ef63f7",
+    "entities/r.-1.0.mca": "6eecf9004d83684be93ed8a8ccb93dc66f0fcbf89c5a203c5071fe4679406f67",
+    "entities/r.0.-1.mca": "aa11892538950ad639714b55154d004fe9a342c7e1fc6cb6e7e457f6cf8c7f81",
+    "entities/r.0.0.mca": "227b3868f3d8f88fdc6ed9e287fab7aaa411b2a0abd959179125ca2c8877b309",
+    "level.dat": "f2fd5e1b73f72048d8b1950e843403b08a08e833543258d9883185b1af529ae5",
+    "level.dat_old": "37d5923fd67b55242e646f0a3d8a86babbc0906f3cbc2c3539d2c75c3f79932b",
+    "poi/r.-1.0.mca": "7587b5bfead681587c6686543da28338e9f4eb79c4281097cc79e50e3a7232d8",
+    "poi/r.0.-1.mca": "8b45782744a3a49d062628259a6c49629ad27c209367fd24c44e630021284fbf",
+    "poi/r.0.0.mca": "302fc27f68f8b68a9127267bc737b7dbba6538dc08be021e30a7b6607ea563fb",
+    "region/r.-1.-1.mca": "030c022f61fa9ddd4151129acdcae0332464947de834523b995c3fa6dbfd87a5",
+    "region/r.-1.0.mca": "abbae14d2265cb36ad02b7144b61c5f120b1bdc0bb2dca24b39c6f9c474bd72f",
+    "region/r.0.-1.mca": "cc1eb94bf9215a2bfb67eab3fa60ef4c0a2828c6075a915a7b6c143a86709d3b",
+    "region/r.0.0.mca": "36d37858449e1cda344056c934f5a16696abedcf7b37966a4a024a4206f01fba",
+    "serverconfig/forge-server.toml": "5e6e52616da1b55ebeebc3e6e7faaf5936584b23b26a0517d8ce398a98a95764"
+  },
+  "level_dat_sha256": "f2fd5e1b73f72048d8b1950e843403b08a08e833543258d9883185b1af529ae5",
+  "owner_audit": {
+    "entities": 207,
+    "entity_chunks": 65,
+    "trial_owners": 0
+  },
+  "qa_world_template": "50531b680a444bf4b28513a0e8f3539d",
+  "raining": 0,
+  "receipt": {
+    "exit": 0,
+    "jar_sha": "ed3a969f2db8fcc9b34824bc66d01ca14667668b8844e6feceaec1bf0008a63b",
+    "log_sha": "ac669b23d67ae4b4d36b1d55d61e7127e29f4708cbeb0f7489acdca88fc9aee5",
+    "pid": 41424,
+    "saved": true,
+    "state": "validated_seed_and_open_chunks",
+    "supervisor_pid": 40316
+  },
+  "scope": "natural full seed world; open target chunks only, cave/water/end not qualified",
+  "seed": 948123,
+  "time": 18000
+}

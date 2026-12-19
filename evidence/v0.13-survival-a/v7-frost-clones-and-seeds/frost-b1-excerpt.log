@@ -1,0 +1,15 @@
+[17:02:03] [Server thread/INFO] [minecraft/MinecraftServer]: Seed: [12001]
+PROGRESSION_PROBE froststone_guardian_diamond_12001_a1_metrics_start life=0 maxHp=20.0 hp=20.0 manaCrystals=0 mana=20.000 maxMana=20 dimension=ResourceKey[minecraft:dimension / minecraft:overworld] gameTick=908 cooldowns=0 actor=1c4e3b0a ground=true fire=-20 lastAttacker=false effects=0 motion=0.0000,-0.0784,0.0000
+PROGRESSION_PROBE command=1 execute in minecraft:overworld run execute if entity @e[type=riftbound:froststone_guardian,tag=bench_trial,tag=bench_attempt_1,nbt={UUID:[I;326522782,1260929377,-1901413277,-1486243721]}]
+PROGRESSION_PROBE froststone_guardian_diamond_12001_a1_metrics_992 life=0 maxHp=20.0 hp=17.39 manaCrystals=0 mana=20.000 maxMana=20 dimension=ResourceKey[minecraft:dimension / minecraft:overworld] gameTick=1019 cooldowns=0 actor=1c4e3b0a ground=false fire=-20 lastAttacker=true effects=0 motion=-0.0199,0.2289,-0.2071
+PROGRESSION_PROBE froststone_guardian_diamond_12001_a1_metrics_1128 life=0 maxHp=20.0 hp=18.0 manaCrystals=0 mana=20.000 maxMana=20 dimension=ResourceKey[minecraft:dimension / minecraft:overworld] gameTick=1155 cooldowns=0 actor=1c4e3b0a ground=true fire=-20 lastAttacker=true effects=0 motion=0.0000,-0.0784,0.0000
+PROGRESSION_PROBE froststone_guardian_diamond_12001_a1_metrics_1265 life=0 maxHp=20.0 hp=15.439999 manaCrystals=0 mana=20.000 maxMana=20 dimension=ResourceKey[minecraft:dimension / minecraft:overworld] gameTick=1292 cooldowns=0 actor=1c4e3b0a ground=false fire=-20 lastAttacker=true effects=0 motion=0.0000,-0.1697,0.3101
+PROGRESSION_PROBE froststone_guardian_diamond_12001_a1_metrics_1402 life=0 maxHp=20.0 hp=13.32 manaCrystals=0 mana=20.000 maxMana=20 dimension=ResourceKey[minecraft:dimension / minecraft:overworld] gameTick=1429 cooldowns=0 actor=1c4e3b0a ground=false fire=-20 lastAttacker=true effects=0 motion=0.0000,0.2289,0.2385
+PROGRESSION_PROBE froststone_guardian_diamond_12001_a1_metrics_1538 life=0 maxHp=20.0 hp=6.649999 manaCrystals=0 mana=20.000 maxMana=20 dimension=ResourceKey[minecraft:dimension / minecraft:overworld] gameTick=1565 cooldowns=0 actor=1c4e3b0a ground=true fire=-20 lastAttacker=true effects=0 motion=0.0000,-0.0784,0.0000
+PROGRESSION_PROBE command=1 execute in minecraft:overworld run execute unless entity @e[type=riftbound:froststone_guardian,tag=bench_trial,tag=bench_attempt_1,nbt={UUID:[I;326522782,1260929377,-1901413277,-1486243721]}]
+PROGRESSION_PROBE command=1 scoreboard players get Dev bkill
+PROGRESSION_PROBE command=1 scoreboard players get Dev bkill
+PROGRESSION_PROBE command=1 scoreboard players get Dev bkill
+PROGRESSION_PROBE command=1 scoreboard players get Dev bkill
+PROGRESSION_PROBE froststone_guardian_diamond_12001_a1_metrics_end life=0 maxHp=20.0 hp=6.649999 manaCrystals=0 mana=20.000 maxMana=20 dimension=ResourceKey[minecraft:dimension / minecraft:overworld] gameTick=1774 cooldowns=0 actor=1c4e3b0a ground=true fire=-20 lastAttacker=false effects=0 motion=0.0000,-0.0784,0.0000
+[17:03:28] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
