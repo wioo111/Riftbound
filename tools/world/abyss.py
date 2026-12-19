@@ -1,9 +1,12 @@
 """Build the Abyss structure and its small vanilla loot tables. Standard-library only."""
 from pathlib import Path
+import argparse
 import gzip
 import io
 import json
 import struct
+
+from abyss_wreck_pocket import RID, append_wreck_pocket
 
 ROOT = Path(__file__).resolve().parents[2] / "src/main/resources/data/riftbound"
 SIZE = (31, 53, 29)
@@ -227,7 +230,9 @@ def tide_frame(b):
     b.put(cx,cy-1,cz+2,RETURN_LAMP)
     b.put(cx,cy-1,cz+3,BRICK)
 
-def generate(thermal=False):
+def generate(thermal=False, wreck_pocket=False):
+    if thermal and wreck_pocket:
+        raise ValueError("The flooded wreck pocket belongs only to the original trench family")
     b=Build()
     geology(b)
     city(b)
@@ -237,6 +242,7 @@ def generate(thermal=False):
     buoy(b)
     navigation(b)
     tide_frame(b)
+    if wreck_pocket: append_wreck_pocket(b,tagmap,strtag)
     return b
 
 def loot(pool):
@@ -248,6 +254,11 @@ def item(name,lo=1,hi=1,weight=1):
 def json_file(path,contents):
     f=ROOT/path;f.parent.mkdir(parents=True,exist_ok=True)
     f.write_text(json.dumps(contents,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+def trench_pool():
+    json_file("worldgen/template_pool/abyss/trench.json",{"name":"riftbound:abyss/trench","fallback":"minecraft:empty",
+        "elements":[{"weight":w,"element":{"element_type":"minecraft:single_pool_element","location":f"riftbound:abyss/{variant}","processors":"minecraft:empty","projection":"rigid"}} for variant,w in (("trench",2),("thermal",1))]})
+
+
 def data():
     json_file("worldgen/structure/abyss_trench.json",{"type":"riftbound:abyss_trench","biomes":"#riftbound:has_structure/abyss_trench",
           "step":"surface_structures","spawn_overrides":{},"terrain_adaptation":"none"})
@@ -255,8 +266,7 @@ def data():
           "placement":{"type":"minecraft:random_spread","salt":23841063,"spacing":40,"separation":15,
                        "exclusion_zone":{"other_set":"minecraft:ocean_monuments","chunk_count":7}}})
     json_file("tags/worldgen/biome/has_structure/abyss_trench.json",{"replace":False,"values":["minecraft:deep_ocean","minecraft:deep_cold_ocean","minecraft:deep_lukewarm_ocean"]})
-    json_file("worldgen/template_pool/abyss/trench.json",{"name":"riftbound:abyss/trench","fallback":"minecraft:empty",
-        "elements":[{"weight":w,"element":{"element_type":"minecraft:single_pool_element","location":f"riftbound:abyss/{variant}","processors":"minecraft:empty","projection":"rigid"}} for variant,w in (("trench",2),("thermal",1))]})
+    trench_pool()
     json_file("loot_tables/chests/abyss/supply.json",loot([{"rolls":2,"entries":[item("cooked_cod",1,3,4),item("dried_kelp",2,5,5),item("copper_ingot",1,3,2)]}]))
     json_file("loot_tables/chests/abyss/wreck.json",loot([{"rolls":3,"entries":[item("iron_ingot",1,3,3),item("prismarine_shard",2,5,4),item("cooked_cod",2,4,4),item("nautilus_shell",1,1,1)]}]))
     # Legacy city.json is intentionally static; old saved chests retain that key.
@@ -288,6 +298,13 @@ def payload(t,v):
     raise ValueError(f"Unsupported NBT tag {t}")
 
 if __name__=="__main__":
-    generate().write()
-    generate(thermal=True).write('thermal')
-    data()
+    parser=argparse.ArgumentParser()
+    parser.add_argument("--wreck-pocket-only",action="store_true",
+                        help="Rebuild only the optional flooded room, without writing legacy assets")
+    if parser.parse_args().wreck_pocket_only:
+        generate(wreck_pocket=True).write(RID)
+    else:
+        generate().write()
+        generate(thermal=True).write('thermal')
+        generate(wreck_pocket=True).write(RID)
+        data()
