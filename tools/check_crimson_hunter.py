@@ -52,3 +52,29 @@ assert 'RayFlight.clear(this,step)' in src and 'exit=locked.reverse().scale(.39)
 assert 'nextPounce=tickCount+55' in src
 assert clips['crimson_hunter.warning']['bones']['body'] != clips['crimson_hunter.pounce']['bones']['body']
 print(f'PASS: {len(names)} bones, {len(rects)} nonoverlapping boxes, eight clips, visible target only, bounded pounce and retreat, sparse crimson spawn')
+
+# Deterministic geometry-only diagnostics, not Minecraft / Forge execution.
+# Synthetic surfaces are (x0,z0,x1,z1,top,fluid). Mirror the pre-move
+# points and vertical tolerance; separately vary the swept/loaded gate.
+def diagnostic_footing(surfaces, feet=1, loaded=True, swept_clear=True):
+    if not loaded or not swept_clear:
+        return False
+    for x in (0,.29,.58):
+        for z in (-.41,0,.41):
+            if not any(x0<=x<x1 and z0<=z<z1 and top<=feet+1e-6 and feet-top<=.055 and not fluid
+                       for x0,z0,x1,z1,top,fluid in surfaces):
+                return False
+    return True
+
+assert diagnostic_footing([(-1,-1,1,1,1,False)])               # complete solid footing
+assert diagnostic_footing([(-1,-1,1,1,.5,False)], feet=.5)       # walking level atop half slab
+assert not diagnostic_footing([(-1,-1,1,1,.5,False)])           # half slab below feet
+assert not diagnostic_footing([(-1,-.25,1,.25,1,False)])        # narrow platform
+assert not diagnostic_footing([(-1,-1,.5,1,1,False)])           # endpoint across cliff
+assert not diagnostic_footing([(-1,-1,.2,1,1,False),(.4,-1,1,1,1,False)])  # mid-step gap
+assert not diagnostic_footing([(-1,-1,1,1,1,True)])             # liquid contact
+assert not diagnostic_footing([(-1,-1,1,1,1,False)], loaded=False)
+assert not diagnostic_footing([(-1,-1,1,1,1,False)], swept_clear=False)
+assert src.index('if (!supportedFoot(') < src.index('move(MoverType.SELF,step)')
+assert 'level().getFluidState(feetCell)' in src and 'level().getFluidState(floor)' in src
+print('PASS (geometry only, not Minecraft): nine footing cases incl. cliff, gap, slab, narrow platform, fluid, unloaded, and blocked sweep')

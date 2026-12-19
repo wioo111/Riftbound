@@ -77,14 +77,43 @@ public final class CrimsonHunter extends Monster implements GeoEntity {
         setYHeadRot(yaw);
     }
 
+    private static final double FOOT_TOLERANCE = .055;
+
     private boolean safeStep(Vec3 step) {
-        if (step.lengthSqr()<1e-7 || !RayFlight.clear(this,step)) return false;
-        BlockPos floor=BlockPos.containing(getX()+step.x,getY()-.29,getZ()+step.z);
-        if (!level().hasChunkAt(floor)
-            || level().getBlockState(floor).getCollisionShape(level(),floor).isEmpty()) return false;
+        // Existing RayFlight check covers the complete swept hull, loaded chunks,
+        // border, and block collision. Only horizontal pounces/retreat use this.
+        if (step.horizontalDistanceSqr() < 1e-7 || !RayFlight.clear(this,step)) return false;
+        double width = getBoundingBox().getXsize() * .5 - .04;
+        double length = Math.sqrt(step.horizontalDistanceSqr());
+        double sideX = -step.z / length * width, sideZ = step.x / length * width;
+        double feet = getBoundingBox().minY;
+        // Three positions (current, midpoint, endpoint), three contact points
+        // across each footing. This also rejects starting from a narrow ledge.
+        for (int sample=0; sample<=2; sample++) {
+            double at = sample * .5;
+            double x = getX() + step.x * at, z = getZ() + step.z * at;
+            for (int side=-1; side<=1; side++) {
+                if (!supportedFoot(x + sideX * side,feet,z + sideZ * side)) return false;
+            }
+        }
         Vec3 before=position();
         move(MoverType.SELF,step);
         return position().distanceToSqr(before.add(step)) < .0025;
+    }
+
+    private boolean supportedFoot(double x,double feet,double z) {
+        BlockPos feetCell=BlockPos.containing(x,feet + .01,z);
+        BlockPos floor=BlockPos.containing(x,feet - FOOT_TOLERANCE,z);
+        if (!level().hasChunkAt(feetCell) || !level().hasChunkAt(floor)
+            || !level().getFluidState(feetCell).isEmpty() || !level().getFluidState(floor).isEmpty()) return false;
+        double localX=x-floor.getX(), localZ=z-floor.getZ();
+        for (var shape : level().getBlockState(floor).getCollisionShape(level(),floor).toAabbs()) {
+            double top=floor.getY()+shape.maxY;
+            if (top <= feet + 1e-6 && feet - top <= FOOT_TOLERANCE
+                && localX >= shape.minX && localX < shape.maxX
+                && localZ >= shape.minZ && localZ < shape.maxZ) return true;
+        }
+        return false;
     }
 
     private final class Hunt extends Goal {
