@@ -230,5 +230,11 @@
   "riftbound.world_event.starfall.end": "Starfall Night has ended.",
   "riftbound.world_event.tremor.warn": "A low echo shudders underground. Watch the dust and listen for its source.",
   "riftbound.world_event.tremor.start": "The dust points toward a nearby ruin.",
-  "riftbound.world_event.tremor.end": "The underground tremor has subsided."
+  "riftbound.world_event.tremor.end": "The underground tremor has subsided.",
+  "riftbound.world_event.cold_front.warn": "The cold wind is rising. Watch for nearby shelter.",
+  "riftbound.world_event.cold_front.start": "Snow flurries point toward nearby cover.",
+  "riftbound.world_event.cold_front.end": "The cold wind has eased.",
+  "riftbound.world_event.tide.warn": "A tide stirs below. Watch for bubbles.",
+  "riftbound.world_event.tide.start": "Bubbles point toward a nearby submerged shipwreck.",
+  "riftbound.world_event.tide.end": "The tide has subsided."
 }
