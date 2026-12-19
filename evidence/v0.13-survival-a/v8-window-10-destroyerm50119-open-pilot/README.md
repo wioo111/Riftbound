@@ -1,0 +1,2 @@
+# Seed -50119: independent Destroyer open-fixture qualification — unscored
+The exact candidate verified native seed -50119, fixed open fixture, native night, and one matching root. It reached the 957-world-tick strategy timeout and saved all dimensions before a normal exit. The isolated pilot is unscored. This scope admits only the preregistered seed -50119 Destroyer keys and leaves all 138 official prior results unchanged.
