@@ -174,12 +174,46 @@ def library_mezzanine():
     a.put(14,5,17,'lectern',{'facing':'south','has_book':'false','powered':'false'})
     a.put(16,5,18,'barrel',{'facing':'up','open':'false'},
           {'id':nb.T('minecraft:barrel'),'LootTable':nb.T('minecraft:chests/stronghold_library')})
+    # Two optional acoustic corners. Direct vanilla plate-to-note power; no clock,
+    # particles, item requirement, shared registration or risk to either ladder.
+    acoustic=((10,18,11,18,'spruce_planks','bass','5'),
+              (16,16,16,17,'packed_ice','chime','12'))
+    for x,z,px,pz,support,instrument,note in acoustic:
+        a.put(x,4,z,support)
+        a.put(x,5,z,'note_block',{'instrument':instrument,'note':note,'powered':'false'})
+        a.put(px,5,pz,'stone_pressure_plate',{'powered':'false'})
     validate(a,1)
+    validate_mezzanine_acoustics(a,acoustic)
     for x,z in ((11,15),(15,19)):
         assert all(a.blocks[(x,y,z)][0]=='ladder' and a.blocks[(x+1,y,z)][0]=='deepslate_bricks' for y in range(1,6))
         assert a.blocks[(x,6,z)][0]=='air'
     assert a.blocks[(16,5,18)][0]=='barrel'
     return a
+
+def validate_mezzanine_acoustics(a,acoustic):
+    def cell(x,y,z):
+        return a.blocks.get((x,y,z),('air',))[0]
+    pads={(p,q) for _,_,p,q,*_ in acoustic}
+    for x,z,px,pz,support,_,_ in acoustic:
+        assert abs(x-px)+abs(z-pz)==1
+        assert cell(x,4,z)==support and cell(x,5,z)=='note_block' and cell(x,6,z)=='air'
+        assert cell(px,4,pz)=='polished_deepslate' and cell(px,5,pz)=='stone_pressure_plate'
+    # The reading lane and treasure remain reachable without actuating the plates.
+    # Ladder cells work as endpoints even though their floor is open.
+    ladders={(11,15),(15,19)}
+    def walk(x,z):
+        return 10<=x<=16 and 14<=z<=20 and (x,z) not in pads and (
+            (x,z) in ladders or cell(x,4,z)!='air' and cell(x,5,z)=='air' and cell(x,6,z)=='air')
+    start=(11,15)
+    seen={start}
+    queue=deque([start])
+    while queue:
+        x,z=queue.popleft()
+        for q in ((x+1,z),(x-1,z),(x,z+1),(x,z-1)):
+            if q not in seen and walk(*q):
+                seen.add(q)
+                queue.append(q)
+    assert (15,19) in seen and ((15,18) in seen or (16,19) in seen)
 
 def check_special(a,kind,v):
     x=5 if v==0 else 13
