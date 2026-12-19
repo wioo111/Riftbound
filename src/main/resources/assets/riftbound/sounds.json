@@ -82,5 +82,23 @@
     "sounds": [
       "riftbound:arrival_moon"
     ]
+  },
+  "wall.warning": {
+    "subtitle": "subtitles.riftbound.wall.warning",
+    "sounds": [
+      "riftbound:entity/wall_warning"
+    ]
+  },
+  "wall.strike": {
+    "subtitle": "subtitles.riftbound.wall.strike",
+    "sounds": [
+      "riftbound:entity/wall_strike"
+    ]
+  },
+  "wall.finish": {
+    "subtitle": "subtitles.riftbound.wall.finish",
+    "sounds": [
+      "riftbound:entity/wall_finish"
+    ]
   }
 }

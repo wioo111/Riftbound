@@ -229,5 +229,8 @@
   "riftbound.wall.warning": "熔岩边开始震动，沿开阔通道后撤。",
   "riftbound.wall.unavailable": "这里暂时无法开战。确认熔岩旁有开阔退路，恶魂之泪未消耗。",
   "riftbound.wall.victory": "熔岩安静了",
-  "riftbound.wall.victory.description": "击败血肉墙。"
+  "riftbound.wall.victory.description": "击败血肉墙。",
+  "subtitles.riftbound.wall.warning": "血肉墙开始震鸣",
+  "subtitles.riftbound.wall.strike": "血肉墙射线迸响",
+  "subtitles.riftbound.wall.finish": "血肉墙声息渐落"
 }

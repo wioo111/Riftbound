@@ -7,7 +7,8 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvents;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.world.Difficulty;
@@ -40,10 +41,18 @@ public final class WallContent {
     public static final RegistryObject<EntityType<WallOfFlesh>> WALL=TYPES.register("wall_of_flesh",()->
         EntityType.Builder.<WallOfFlesh>of(WallOfFlesh::new,MobCategory.MONSTER).sized(3.25f,6.1f).fireImmune()
             .clientTrackingRange(12).updateInterval(2).build("riftbound:wall_of_flesh"));
+    private static final DeferredRegister<SoundEvent> CUES=DeferredRegister.create(ForgeRegistries.SOUND_EVENTS,Riftbound.ID);
+    static final RegistryObject<SoundEvent> WARNING=cue("wall.warning");
+    static final RegistryObject<SoundEvent> STRIKE=cue("wall.strike");
+    static final RegistryObject<SoundEvent> FINISH=cue("wall.finish");
+    private static RegistryObject<SoundEvent> cue(String id) {
+        return CUES.register(id,()->SoundEvent.createVariableRangeEvent(new ResourceLocation(Riftbound.ID,id)));
+    }
     private static final EncounterScheduler SCHEDULER=new EncounterScheduler("wall_of_flesh",new Rules(),2400);
     private WallContent(){}
     public static void register(IEventBus modBus){
         TYPES.register(modBus);
+        CUES.register(modBus);
         modBus.addListener(WallContent::attributes);
     }
     private static void attributes(EntityAttributeCreationEvent event){event.put(WALL.get(),WallOfFlesh.attributes().build());}
@@ -52,6 +61,8 @@ public final class WallContent {
             var reason=wall.getRemovalReason();
             if(reason==Entity.RemovalReason.KILLED || reason==Entity.RemovalReason.DISCARDED)
                 SCHEDULER.finish(server,wall.getUUID());
+            if(reason==Entity.RemovalReason.KILLED)
+                server.playSound(null,wall.blockPosition(),FINISH.get(),SoundSource.HOSTILE,1.0f,.94f);
         }
     }
 
@@ -113,7 +124,7 @@ public final class WallContent {
         @Override public BlockPos findSite(ServerLevel level,Player p) { return null; } // requires an actual clicked lip
         @Override public void warn(ServerLevel level,Player p,BlockPos site) {
             p.displayClientMessage(Component.translatable("riftbound.wall.warning"),true);
-            level.playSound(null,site,SoundEvents.GHAST_WARN,SoundSource.HOSTILE,.85f,.62f);
+            level.playSound(null,site,WARNING.get(),SoundSource.HOSTILE,.85f,.62f);
         }
         @Override public Mob spawn(ServerLevel level,Player p,BlockPos lip) {
             if(!mainTear(p) || !p.onGround() || p.blockPosition().distSqr(lip)>16)return null;

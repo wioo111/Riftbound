@@ -229,5 +229,8 @@
   "riftbound.wall.warning": "The lava bank trembles. Fall back along the open lane.",
   "riftbound.wall.unavailable": "This lane is not ready. Leave a clear route beside the lava; your ghast tear was not consumed.",
   "riftbound.wall.victory": "The Lava Falls Silent",
-  "riftbound.wall.victory.description": "Defeat the Wall of Flesh."
+  "riftbound.wall.victory.description": "Defeat the Wall of Flesh.",
+  "subtitles.riftbound.wall.warning": "Wall of Flesh rumbles",
+  "subtitles.riftbound.wall.strike": "Wall of Flesh beam snaps",
+  "subtitles.riftbound.wall.finish": "Wall of Flesh falls silent"
 }

@@ -10,7 +10,6 @@ import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerBossEvent;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.BossEvent;
 import net.minecraft.world.Difficulty;
@@ -132,7 +131,7 @@ public final class WallOfFlesh extends Monster implements GeoEntity {
             entityData.set(RAGE_CUE,next.next().committedRage());
             if (next.next().mode()==WallRules.Move.WINDUP && inFront) {
                 telegraph=quarry.getEyePosition();
-                server.playSound(null,blockPosition(),SoundEvents.GHAST_WARN,SoundSource.HOSTILE,1.0f,.73f);
+                server.playSound(null,blockPosition(),WallContent.WARNING.get(),SoundSource.HOSTILE,1.0f,.73f);
                 signal(server,position().add(0,getBbHeight()*.82,0),telegraph,false);
             }
         }
@@ -164,7 +163,7 @@ public final class WallOfFlesh extends Monster implements GeoEntity {
         if (telegraph==null || !targetable(quarry)) return;
         Vec3 from=position().add(0,getBbHeight()*(lower?.25:.82),0);
         Vec3 end=signal(level,from,telegraph,true), ray=end.subtract(from);
-        level.playSound(null,blockPosition(),SoundEvents.BLAZE_SHOOT,SoundSource.HOSTILE,.8f,lower?.76f:1.04f);
+        level.playSound(null,blockPosition(),WallContent.STRIKE.get(),SoundSource.HOSTILE,.8f,lower?.76f:1.04f);
         Vec3 sample=quarry.getBoundingBox().getCenter().add(0,.23,0).subtract(from);
         if (WallRules.pulseHits(ray.x,ray.y,ray.z,sample.x,sample.y,sample.z,.79))
             quarry.hurt(damageSources().mobAttack(this),lower ? 5f : 7f);
