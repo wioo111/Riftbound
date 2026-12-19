@@ -4,6 +4,7 @@ import com.mojang.datafixers.util.Either;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import dev.riftbound.Riftbound;
+import java.util.List;
 import java.util.Optional;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
@@ -15,6 +16,7 @@ import net.minecraft.world.level.block.Mirror;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.structure.PoolElementStructurePiece;
 import net.minecraft.world.level.levelgen.structure.Structure;
+import net.minecraft.world.level.levelgen.structure.StructurePiece;
 import net.minecraft.world.level.levelgen.structure.StructureType;
 import net.minecraft.world.level.levelgen.structure.pools.JigsawPlacement;
 import net.minecraft.world.level.levelgen.structure.pools.StructureTemplatePool;
@@ -71,7 +73,8 @@ public final class AncientWaystationStructure extends Structure {
         var pieces = builder.build().pieces();
         if (pieces.isEmpty() || !(pieces.get(0) instanceof PoolElementStructurePiece root)
                 || !(approach(context, root, 15, 16, 17 + SUBFLOOR) || approach(context, root, -1, -2, 22 + SUBFLOOR))
-                || !suitableSubgrade(context, root)) {
+                || !suitableSubgrade(context, root) || !hasConnectedLivingRooms(root, pieces)
+                || !suitableLivingRooms(context, root)) {
             return Optional.empty();
         }
 
@@ -92,9 +95,39 @@ public final class AncientWaystationStructure extends Structure {
         return true;
     }
 
+    static boolean hasConnectedLivingRooms(PoolElementStructurePiece root, List<? extends StructurePiece> pieces) {
+        // An unmatched socket would leave a two-block opening in the root.
+        // Reject such candidates before any template is placed. Both probes
+        // are inside the child volume at opposite ends of the entry line.
+        for (int x : new int[]{5, 12, 19}) {
+            BlockPos threshold = world(root, x, 2, -1);
+            BlockPos interior = world(root, x, 2, -7);
+            boolean joined = pieces.stream().anyMatch(piece -> piece != root && piece instanceof PoolElementStructurePiece
+                && piece.getBoundingBox().isInside(threshold) && piece.getBoundingBox().isInside(interior));
+            if (!joined) return false;
+        }
+        return true;
+    }
+
+    private static boolean suitableLivingRooms(GenerationContext context, PoolElementStructurePiece root) {
+        // Nine additional columns, confined to the optional room strip.
+        // The coordinates rotate with the root; height is the room height.
+        for (int x : new int[]{5, 12, 19}) {
+            for (int z : new int[]{-2, -5, -8}) {
+                BlockPos floor = world(root, x, 1, z);
+                if (!drySupportedColumn(naturalColumn(context, floor), floor.getY(), 5)) return false;
+            }
+        }
+        return true;
+    }
+
     static boolean drySupportedRailColumn(NoiseColumn column, int y) {
+        return drySupportedColumn(column, y, SUBFLOOR);
+    }
+
+    private static boolean drySupportedColumn(NoiseColumn column, int y, int height) {
         int gap = 0;
-        for (int i = -1; i < SUBFLOOR; i++) {
+        for (int i = -1; i < height; i++) {
             var state = column.getBlock(y+i);
             if (!state.getFluidState().isEmpty() || state.is(Blocks.BEDROCK)
                     || state.is(Blocks.REINFORCED_DEEPSLATE)) return false;
