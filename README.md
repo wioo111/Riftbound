@@ -1,14 +1,18 @@
-# Riftbound 0.12.0 · 合体版
+# Riftbound 0.13.0 RC1 · 合体版
 
-[下载唯一安装包](artifacts/riftbound-0.12.0-complete.jar) · [SHA-256](artifacts/riftbound-0.12.0-complete.jar.sha256) · [安装、重建和验收](docs/releases/0.12.0-unified.md) · [世界结构坐标](docs/world/acceptance-2026-12-18.md)
+**[新手教程：安装、十个 Boss、四处探索和全部配方](docs/PLAYER_GUIDE.zh-CN.md)** · [下载唯一 JAR](https://github.com/wioo111/Riftbound/releases/download/v0.13.0-rc.1/riftbound-0.13.0-complete.jar) · [GitHub 预发布](https://github.com/wioo111/Riftbound/releases/tag/v0.13.0-rc.1)
 
-使用 Minecraft Java 1.20.1、Forge 47.3.0、Java 17。把 `riftbound-0.12.0-complete.jar` 放入游戏的 `mods` 目录，移出旧 Riftbound JAR。合体包已内置 GeckoLib 4.8.6，无需为 Riftbound 另装动画库。更新前保留存档备份。
+需要 **Minecraft Java 1.20.1、Forge 47.3.0、Java 17**。备份存档，把旧 Riftbound JAR 移出 `mods`，只放一个 `riftbound-0.13.0-complete.jar`，不用解压。合体包已内置 GeckoLib 4.8.6，不用为 Riftbound 另外下载。
 
-本版包含已有 Boss、史莱姆王、克苏鲁之脑、毁灭者、成年幻海妖龙和月亮领主，以及远古驿站、腐化裂谷、猩红巢域、深海海沟和成长装备减负。世界内容在原版主世界生成，不强制改动已生成区块。
+本版包含十个 Boss、生命与魔力成长、腐化裂谷和猩红巢域、远古驿站铁路，以及深海海沟。探索新内容请前往未生成过的区块。路线、召唤物配方、装备和药水请看[新手教程](docs/PLAYER_GUIDE.zh-CN.md)。
+
+> RC1 是可下载的预发布。已完成三种子自然生成、旧档冷重登和深海分段往返的实测；不能据此推断完整战斗和性能都已验收。
 
 ## 历史版本说明
 
-以下旧版下载和安装说明对应原各自版本。
+以下旧版下载、数值和操作说明仅对应各自历史版本。当前包请以上方新手教程为准。
+
+[0.12.0 历史合体包](artifacts/riftbound-0.12.0-complete.jar) · [SHA-256](artifacts/riftbound-0.12.0-complete.jar.sha256) · [0.12.0 发布说明](docs/releases/0.12.0-unified.md)
 
 ## 0.7.0 玩家成长与魔力
 
@@ -23,7 +27,7 @@
 
 在非和平难度的地面使用蠕虫诱饵。攻击不同体节会产生不同数量的分裂头部，击败全部分裂体后拾取暗影鳞片。
 
-当前主线源码使用 0.7.1-dev。上方 v0.7.0 安装包对应原来的独立里程碑。
+上方 v0.7.0 安装包对应当时的独立里程碑。
 
 ## 独眼巨鹿
 
@@ -126,7 +130,7 @@ python tools/verify_bosses.py history
 
 [仓库开发规范](AGENTS.md) · [Boss 注册表](docs/BOSS_REGISTRY.md) · [测试入口](docs/TESTING.md) · [路线图](docs/ROADMAP.md)
 
-本页顶部提供 0.4.0 预览包，历史版本一节提供 0.3.1 安装包。各版本的机制与证据见 Boss 注册表。
+0.4.0 预览包和 0.3.1 安装包保留在历史版本一节。各版本的机制与证据见 Boss 注册表。
 
 当前源代码另含 0.6.0-dev 独眼巨鹿。主世界雪地降雪夜间可自然遭遇，也可在非和平主世界露天使用敌对信号弹。材料为雪块、两张纸、火药和红石。皮革装备、营火和眼球伞可防护巨鹿冻结，建筑破坏遵守 `mobGriefing` 和可破坏方块标签。首次击杀后可用一枚紫水晶碎片复活尸体一次。开发版进度见 [独眼巨鹿档案](docs/bosses/deerclops/)。
 
