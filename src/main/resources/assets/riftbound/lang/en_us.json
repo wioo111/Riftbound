@@ -244,5 +244,12 @@
   "arrival.riftbound.run": "Sprint · %1$s %2$ss",
   "arrival.riftbound.away": "Turn away from the brain · %1$s %2$ss",
   "arrival.riftbound.dive": "Submerge · %1$s %2$ss",
-  "arrival.riftbound.success": "Resonance · %1$s %2$ss"
+  "arrival.riftbound.success": "Resonance · %1$s %2$ss",
+  "riftbound.far_rift.repair": "The ring still needs two crying obsidian blocks.",
+  "riftbound.far_rift.unavailable": "The rift cannot be crossed right now.",
+  "riftbound.far_rift.crossing": "The rift is finding a safe landing.",
+  "riftbound.far_rift.fallback": "The original gate is unsafe. Returning to world spawn.",
+  "riftbound.far_rift.waiting": "Both landing sites became unsafe. Crossing is paused; the landing sites will be rechecked.",
+  "riftbound.far_rift.entered": "You reached the Far Rift. Use an amethyst shard at this arrival point to return. In an emergency, sneak and use the shard on rift ground.",
+  "riftbound.far_rift.returned": "You returned to the Overworld."
 }
