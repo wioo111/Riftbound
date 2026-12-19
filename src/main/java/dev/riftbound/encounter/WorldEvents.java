@@ -4,6 +4,7 @@ import dev.riftbound.Riftbound;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.player.Player;
@@ -142,6 +143,17 @@ public final class WorldEvents {
         if (Level.OVERWORLD.equals(event.getFrom())) ownerDeparted(event.getEntity());
     }
 
+    // An immediate respawn can replace the actor between two polls while preserving its UUID.
+    // Use Forge's definitive death-clone event, never a pre-commit LivingDeathEvent or inventory state.
+    @SubscribeEvent public static void deathClone(PlayerEvent.Clone event) {
+        if (!event.isWasDeath() || !(event.getOriginal() instanceof ServerPlayer original)
+                || !(event.getEntity() instanceof ServerPlayer replacement) || original == replacement
+                || !original.getUUID().equals(replacement.getUUID())
+                || original.getServer() == null || original.getServer() != replacement.getServer()
+                || !Level.OVERWORLD.equals(original.level().dimension())) return;
+        ownerDeparted(original);
+    }
+
     private static void ownerDeparted(Player player) {
         var server = player.getServer();
         if (server == null) return;
@@ -151,7 +163,7 @@ public final class WorldEvents {
     }
 
     private static void finish(ServerLevel level, EncounterSavedData data, Player player) {
-        if (data.worldEventKind == BLOOD && player instanceof net.minecraft.server.level.ServerPlayer serverPlayer)
+        if (data.worldEventKind == BLOOD && player instanceof ServerPlayer serverPlayer)
             BloodNightNetwork.send(serverPlayer, false);
         if (player != null) announce(player, messageKey(data) + ".end");
         data.owner = null;

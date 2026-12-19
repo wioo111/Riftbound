@@ -46,6 +46,11 @@ public final class BloodNightSky {
         if (event.getLevel() == world) clear();
     }
 
+    @SubscribeEvent public static void clonePlayer(ClientPlayerNetworkEvent.Clone event) {
+        // A respawn can retain the client level as well as the numerical player id.
+        clear();
+    }
+
     @SubscribeEvent public static void logout(ClientPlayerNetworkEvent.LoggingOut event) {
         clear();
     }
