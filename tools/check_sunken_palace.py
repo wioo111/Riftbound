@@ -44,4 +44,4 @@ if "--java" in sys.argv:
         p=Path(t)/"PalaceChecks.java"
         p.write_text("import java.util.function.IntPredicate; class PalaceChecks {\n"+pressure+body+"}")
         subprocess.run([os.environ.get("JAVA","java"),str(p)],check=True)
-print("PASS actual template geometry: both entries to two dry pockets, sealed vault, alternate exit; every authored dungeon asset byte reproducible.")
+print("PASS actual template geometry: both entries to two dry pockets, sealed vault, alternate exit; isolated palace and its related assets byte reproducible.")

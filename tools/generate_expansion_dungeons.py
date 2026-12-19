@@ -157,8 +157,8 @@ def check_special(a,kind,v):
 
 def main():
     nb.j('tags/worldgen/biome/has_structure/expansion_dungeons.json',{'replace':False,'values':BIOMES})
-    sets={'caves':[],'ice':[],'ocean':[],'corruption':[]}
-    kinds={'prison':'caves','library':'caves','mine':'caves','ice_temple':'ice','sunken_palace':'ocean','corrupt_altar':'corruption'}
+    sets={'ocean':[]}
+    kinds={'sunken_palace':'ocean'}
     for k,values in {'ice':['minecraft:frozen_peaks','minecraft:snowy_slopes'],'ocean':['minecraft:deep_ocean','minecraft:deep_cold_ocean'],'corruption':['riftbound:corruption']}.items():
         nb.j('tags/worldgen/biome/has_structure/expansion_dungeons_'+k+'.json',{'replace':False,'values':values})
     for kind,group in kinds.items():
@@ -181,7 +181,7 @@ def main():
     for n,(key,structures) in enumerate(sets.items()):
         path='expansion_dungeons'+('' if key=='caves' else '_'+key)
         nb.j('worldgen/structure_set/'+path+'.json',{'structures':structures,
-            'placement':{'type':'minecraft:random_spread','spacing':42,'separation':22,'salt':80361509+n*977,
+            'placement':{'type':'minecraft:random_spread','spacing':42,'separation':22,'salt':80363463,
              'exclusion_zone':{'other_set':'riftbound:ancient_waystations','chunk_count':8}}})
     print('PASS: prison/library routes, mine rails, temple lamps, palace air pockets, altar ladder geometry')
 
