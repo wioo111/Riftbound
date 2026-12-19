@@ -29,6 +29,10 @@ def gradient(a, b, low, high):
 def block(name):
     return typed("block", result_state={"Name": name})
 
+def choose(field, low, high, in_range, other):
+    return typed("range_choice", input=field, min_inclusive=low, max_exclusive=high,
+                 when_in_range=in_range, when_out_of_range=other)
+
 def make():
     biomes = []
     # Independently varying seeded horizontal climate fields, no per-player or per-chunk Java scan.
@@ -60,6 +64,12 @@ def make():
     center_island = typed("cache_2d", argument=op("add", -0.21,
         op("mul", 0.64, typed("end_islands"))))
     shelf = op("max", shelf, center_island)
+    # Climate and terrain are independent; a resolved Wastes biome can otherwise
+    # be several full chunks of air with no habitat. Add a lower shelf deep
+    # inside that biome's climate bands, retaining openings and the existing mass.
+    quiet_gaps = choose(noise("erosion", 3.45, 0.0), -.34, 10.0, .32, -2.0)
+    wastes = choose(temperature, .04, 10.0, choose(humidity, -10.0, -.09, quiet_gaps, -2.0), -2.0)
+    shelf = op("max", shelf, typed("cache_2d", argument=wastes))
     joints = op("mul", 0.26, noise("ridge", 1.4, 1.10))
     low = gradient(38, 62, -1.65, 0.0)
     high = gradient(70, 101, 0.0, -1.65)
