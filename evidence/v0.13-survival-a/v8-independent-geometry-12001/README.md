@@ -1,0 +1,9 @@
+# Non-scoring native fixture checks, seed 12001
+
+One exact A resource-overlay client in a separate copy of the natural seed source, unchanged v8 driver; tiny observer adapter SHA 1c72ab0d2f9cd5bb2b3230cecc997ccd7d78d83091815ea241fe79b50942fdfb. No boss or battle was started; v8 official stays 24/180. This tests the actual physical fixture geometry and ownership preflight at the predeclared locations, not natural cave or ocean structure generation or combat endurance.
+
+- Cave (64,32,0), overworld: loaded within bounds (whole case), observed the built roof at y41 and supporting stone at y31; independent zero stale-root/child checks passed at real ticks 473 and 670.
+- Water (352,37,-544), overworld: native seed 12001 natural biome was uniquely minecraft:deep_cold_ocean (not a substituted biome). Independent upper dry point y65 and eye-adjacent water at y44 were observed. Actual controlled survival eye-air reading 300 dry, then 291→283 while submerged, then restored 300 on return; no effects and no combat. The fixture geometry is deliberately constructed. Two genuine preflight ticks 1249 and 1446 confirmed no old tagged roots/children.
+- End (512,96,512), minecraft:the_end: real dimension and fixed platform; independent tests found zero case roots/children at real ticks 2113 and 2309. No Moon Lord or dragon encounter is certified.
+
+Original complete raw log SHA256 ffafd603054b8f9fa57180ce418c04483e5cd3fbb33f1eb20021499bfa3cd606. Native all-dimension save 18:03:56 Windows-local, exit 0; Forge 42320, launcher 44232 and supervisor 41232 gone, both locks independently acquired/released, all three frozen source-world manifests/disk hashes rechecked with no changes. No extrapolation to -50119 or 948123, no verified boss spawn in any of these three environments, and no fixture-only rows were scored.

@@ -1,0 +1,28 @@
+[18:01:55] [Server thread/INFO] [minecraft/MinecraftServer]: Seed: [12001]
+PROGRESSION_PROBE command=1 execute in minecraft:overworld run execute if block 64 31 0 minecraft:stone
+PROGRESSION_PROBE command=1 execute in minecraft:overworld run execute if block 64 31 0 minecraft:stone
+PROGRESSION_PROBE command=1 execute in minecraft:overworld run execute if block 64 41 0 minecraft:stone
+PROGRESSION_PROBE command=0 execute in minecraft:overworld run execute if biome 352 42 -544 minecraft:deep_ocean
+PROGRESSION_PROBE command=1 execute in minecraft:overworld run execute if biome 352 42 -544 minecraft:deep_cold_ocean
+PROGRESSION_PROBE command=1 execute in minecraft:overworld run execute if block 352 42 -544 minecraft:water
+PROGRESSION_PROBE command=1 execute in minecraft:overworld run execute if block 352 64 -544 minecraft:stone
+PROGRESSION_PROBE command=1 execute in minecraft:overworld run execute if block 352 64 -544 minecraft:stone
+PROGRESSION_PROBE command=0 execute in minecraft:overworld run execute if biome 352 42 -544 minecraft:deep_ocean
+PROGRESSION_PROBE command=1 execute in minecraft:overworld run execute if biome 352 42 -544 minecraft:deep_cold_ocean
+PROGRESSION_PROBE command=0 execute in minecraft:overworld run execute if biome 352 42 -544 minecraft:deep_frozen_ocean
+PROGRESSION_PROBE command=0 execute in minecraft:overworld run execute if biome 352 42 -544 minecraft:deep_lukewarm_ocean
+PROGRESSION_PROBE command=1 execute in minecraft:overworld run execute if block 352 42 -544 minecraft:water
+PROGRESSION_PROBE command=1 execute in minecraft:overworld run execute if block 352 65 -544 minecraft:air
+PROGRESSION_PROBE command=1 execute in minecraft:overworld run execute if block 352 66 -544 minecraft:air
+PROGRESSION_PROBE command=300 data get entity Dev Air
+PROGRESSION_PROBE command=300 data get entity Dev Air
+PROGRESSION_PROBE command=1 execute in minecraft:overworld run execute if block 352 44 -544 minecraft:water
+PROGRESSION_PROBE command=291 data get entity Dev Air
+PROGRESSION_PROBE command=283 data get entity Dev Air
+PROGRESSION_PROBE command=300 data get entity Dev Air
+PROGRESSION_PROBE command=300 data get entity Dev Air
+PROGRESSION_PROBE command=1 execute in minecraft:the_end run tp Dev 512.5 97 512.5 0 0
+PROGRESSION_PROBE command=1 execute in minecraft:the_end run execute if block 512 95 512 minecraft:stone
+PROGRESSION_PROBE command=1 execute in minecraft:the_end run tp Dev 512.5 96 512.5 0 0
+PROGRESSION_PROBE command=1 execute in minecraft:the_end run execute if block 512 95 512 minecraft:stone
+[18:03:56] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
