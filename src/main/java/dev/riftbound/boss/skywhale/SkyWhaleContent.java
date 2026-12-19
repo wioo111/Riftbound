@@ -8,6 +8,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.Difficulty;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MobCategory;
@@ -18,6 +19,7 @@ import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.EntityAttributeCreationEvent;
+import net.minecraftforge.event.entity.EntityLeaveLevelEvent;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.registries.DeferredRegister;
@@ -33,7 +35,8 @@ public final class SkyWhaleContent {
     private static final DeferredRegister<SoundEvent> SOUNDS = DeferredRegister.create(ForgeRegistries.SOUND_EVENTS,"riftbound");
     static final RegistryObject<SoundEvent> CALL = SOUNDS.register("sky_whale.call", () ->
         SoundEvent.createVariableRangeEvent(new ResourceLocation("riftbound","sky_whale.call")));
-    static final EncounterScheduler ENCOUNTER = new EncounterScheduler("sky_whale", new Rules(), 1200);
+    private static final Rules RULES = new Rules();
+    static final EncounterScheduler ENCOUNTER = new EncounterScheduler("sky_whale", RULES, 1200);
 
     private SkyWhaleContent() {}
     public static void register(IEventBus bus) {
@@ -42,14 +45,26 @@ public final class SkyWhaleContent {
         bus.addListener(SkyWhaleContent::attributes);
         MinecraftForge.EVENT_BUS.addListener(SkyWhaleContent::interact);
         MinecraftForge.EVENT_BUS.addListener(SkyWhaleContent::tick);
+        MinecraftForge.EVENT_BUS.addListener(SkyWhaleContent::leaveLevel);
     }
     private static void attributes(EntityAttributeCreationEvent e) { e.put(WHALE.get(), SkyWhale.attributes().build()); }
     private static boolean inRealm(ServerLevel level) { return REALM.equals(level.dimension().location()); }
 
     private static void interact(PlayerInteractEvent.RightClickItem e) {
-        if (e.getLevel() instanceof ServerLevel level && inRealm(level)
-                && e.getItemStack().is(Items.SPYGLASS) && e.getEntity().getXRot() < -30)
-            ENCOUNTER.request(level,e.getEntity(),true);
+        if (!(e.getLevel() instanceof ServerLevel level) || !e.getItemStack().is(Items.SPYGLASS)) return;
+        Player player=e.getEntity();
+        if (!RULES.canStart(level,player,true) || player.getXRot()>=-30) return;
+        // Explicitly book the current valid site through the cooldown-aware path.
+        BlockPos site=RULES.findSite(level,player);
+        if (site!=null) ENCOUNTER.requestAt(level,player,site);
+    }
+
+    private static void leaveLevel(EntityLeaveLevelEvent event) {
+        if (!(event.getLevel() instanceof ServerLevel level) || !inRealm(level)
+                || !(event.getEntity() instanceof SkyWhale whale)) return;
+        var reason=whale.getRemovalReason();
+        if (reason==Entity.RemovalReason.KILLED || reason==Entity.RemovalReason.DISCARDED)
+            ENCOUNTER.finish(level,whale.getUUID()); // An unload must keep the reservation.
     }
 
     private static void tick(TickEvent.LevelTickEvent e) {
@@ -73,7 +88,8 @@ public final class SkyWhaleContent {
             level.sendParticles(ParticleTypes.CLOUD,at.x,at.y+5,at.z,20,2,.3,2,.06);
         }
         @Override public Mob spawn(ServerLevel level, Player p, BlockPos site) {
-            if (p.distanceToSqr(Vec3.atBottomCenterOf(site))>18*18 || !usableGround(level,site)) return null;
+            if (p.distanceToSqr(Vec3.atBottomCenterOf(site))>18*18
+                    || !usableGround(level,site) || !level.canSeeSky(site)) return null;
             var whale=WHALE.get().create(level);
             if(whale==null) return null;
             Vec3 start=Vec3.atBottomCenterOf(site).add(0,6,0);
