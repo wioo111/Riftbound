@@ -14,6 +14,7 @@ final class EncounterSavedData extends SavedData {
     long due;
     long next;
     long expires;
+    long worldEventDayTime;
     boolean manual;
     BlockPos site;
 
@@ -29,6 +30,7 @@ final class EncounterSavedData extends SavedData {
         data.due = tag.getLong("Due");
         data.next = tag.getLong("Next");
         data.expires = tag.getLong("Expires");
+        data.worldEventDayTime = tag.getLong("WorldEventDayTime");
         data.manual = tag.getBoolean("Manual");
         if (tag.contains("Site")) data.site = BlockPos.of(tag.getLong("Site"));
         return data;
@@ -42,6 +44,7 @@ final class EncounterSavedData extends SavedData {
         tag.putLong("Due", due);
         tag.putLong("Next", next);
         tag.putLong("Expires", expires);
+        if (owner != null && worldEventDayTime != 0) tag.putLong("WorldEventDayTime", worldEventDayTime);
         tag.putBoolean("Manual", manual);
         return tag;
     }
