@@ -139,6 +139,11 @@ def butterfly():
         tracks[n] = loop(10,[0,0,s*12],[0,0,s*67],[0,0,-s*49])
         tracks[n+'_tip'] = loop(10,[0,0,0],[0,0,s*16],[0,0,-s*13])
     r.clip('fly',10,tracks)
+    rest={'abdomen':loop(34,[4,0,0],[7,0,0]),'head':loop(34,[0,0,0],[7,0,0])}
+    for side,name in [(-1,'left'),(1,'right')]:
+        rest[name]=loop(34,[0,0,side*65],[0,0,side*59])
+        rest[name+'_tip']=loop(34,[0,0,side*11],[0,0,side*6])
+    r.clip('perch',34,rest)
     r.output()
 
 
