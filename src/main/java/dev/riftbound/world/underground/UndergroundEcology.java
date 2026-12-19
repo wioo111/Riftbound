@@ -18,6 +18,10 @@ public final class UndergroundEcology {
         "crag_burrower", () -> EntityType.Builder.<CragBurrower>of(CragBurrower::new, MobCategory.MONSTER)
             .sized(.90f, .58f).clientTrackingRange(6).updateInterval(2).build(Riftbound.ID + ":crag_burrower"));
 
+    public static final RegistryObject<EntityType<CorrosionWing>> CORROSION_WING = ENTITIES.register(
+        "corrosion_wing", () -> EntityType.Builder.<CorrosionWing>of(CorrosionWing::new, MobCategory.MONSTER)
+            .sized(.78f, .60f).clientTrackingRange(6).updateInterval(2).build(Riftbound.ID + ":corrosion_wing"));
+
     private UndergroundEcology() {}
 
     public static void register(IEventBus bus) {
@@ -28,10 +32,13 @@ public final class UndergroundEcology {
 
     private static void attributes(EntityAttributeCreationEvent event) {
         event.put(CRAG_BURROWER.get(), CragBurrower.attributes().build());
+        event.put(CORROSION_WING.get(), CorrosionWing.attributes().build());
     }
 
     private static void placements(SpawnPlacementRegisterEvent event) {
         event.register(CRAG_BURROWER.get(), SpawnPlacements.Type.ON_GROUND,
             Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, CragBurrower::canSpawn, SpawnPlacementRegisterEvent.Operation.REPLACE);
+        event.register(CORROSION_WING.get(), SpawnPlacements.Type.ON_GROUND,
+            Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, CorrosionWing::canSpawn, SpawnPlacementRegisterEvent.Operation.REPLACE);
     }
 }
