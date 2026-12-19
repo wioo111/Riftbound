@@ -224,5 +224,7 @@
   "arrival.riftbound.run": "Sprint · %1$s %2$ss",
   "arrival.riftbound.away": "Turn away from the brain · %1$s %2$ss",
   "arrival.riftbound.dive": "Submerge · %1$s %2$ss",
-  "arrival.riftbound.success": "Resonance · %1$s %2$ss"
+  "arrival.riftbound.success": "Resonance · %1$s %2$ss",
+  "entity.riftbound.sky_whale": "Sky Whale",
+  "subtitles.riftbound.sky_whale.call": "Sky Whale calls"
 }
