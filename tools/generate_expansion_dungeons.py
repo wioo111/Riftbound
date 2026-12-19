@@ -107,26 +107,92 @@ def check_mine(a):
         assert all(a.blocks[(13,y,z)][0]=='ladder' and a.blocks[(14,y,z)][0]=='deepslate_bricks' for y in range(1,7))
     assert a.blocks[(3,1,17)][0]=='barrel'
 
+def build_special(kind,v):
+    palette={'ice_temple':'packed_ice','sunken_palace':'prismarine_bricks','corrupt_altar':'deepslate_tiles'}
+    a=nb.Build((W,12,L))
+    a.box((0,0,0),(W-1,11,L-1),palette[kind])
+    a.box((1,1,1),(17,10,21),'air')
+    ent=5 if v==0 else 13
+    a.box((ent-1,1,0),(ent+1,3,0),'air')
+    a.box((8,1,22),(10,3,22),'air')
+    if kind=='ice_temple':
+        for z in range(1,22):
+            a.put(9,0,z,'blue_ice')
+        a.box((8,1,5),(8,1,16),'water')
+        for z in (4,9,14,19):
+            a.put(5,3,z,'redstone_lamp',{'lit':'false'})
+            a.put(6,3,z,'lever',{'face':'wall','facing':'east','powered':'false'})
+            a.put(5,2,z,'blue_ice')
+        a.box((2,1,14),(4,3,14),'ice')
+        loot='minecraft:chests/igloo_chest'
+    elif kind=='sunken_palace':
+        # Submerged center, with protected breathable side alcoves accessed from beneath.
+        a.box((1,1,1),(17,4,21),'water')
+        for z in (6,15):
+            a.box((2,2,z-1),(5,6,z+2),'prismarine')
+            a.box((3,3,z),(4,5,z+1),'air')
+            a.box((3,2,z),(4,2,z+1),'water')
+            a.put(3,5,z,'sea_lantern')
+        a.box((7,5,17),(11,7,20),'dark_prismarine')
+        a.box((8,5,18),(10,6,19),'air')
+        a.put(9,4,18,'water')
+        a.put(9,5,18,'air')
+        a.put(9,5,19,'barrel',{'facing':'up','open':'false'},
+              {'id':nb.T('minecraft:barrel'),'LootTable':nb.T('minecraft:chests/shipwreck_treasure')})
+        loot='minecraft:chests/underwater_ruin_big'
+    else:
+        a.box((2,5,4),(16,5,17),'polished_deepslate')
+        for x,z in ((5,6),(13,15)):
+            a.box((x,5,z),(x,5,z),'air')
+            for y in range(1,7):
+                a.put(x+1,y,z,'cobbled_deepslate')
+                a.put(x,y,z,'ladder',{'facing':'west','waterlogged':'false'})
+        a.put(9,6,10,'crying_obsidian')
+        for x in (6,12):
+            a.put(x,6,10,'redstone_torch',{'lit':'true'})
+        loot='minecraft:chests/ruined_portal'
+    a.put(3,1,18,'barrel',{'facing':'up','open':'false'},
+          {'id':nb.T('minecraft:barrel'),'LootTable':nb.T(loot)})
+    return a
+
+def check_special(a,kind,v):
+    x=5 if v==0 else 13
+    assert a.blocks[(x,2,0)][0]=='air' and a.blocks[(9,2,22)][0]=='air'
+    assert a.blocks[(3,1,18)][0]=='barrel'
+    if kind=='ice_temple':
+        assert a.blocks[(8,1,10)][0]=='water'
+        assert all(a.blocks[(6,3,z)][0]=='lever' and a.blocks[(5,3,z)][0]=='redstone_lamp' for z in (4,9,14,19))
+    elif kind=='sunken_palace':
+        assert all(a.blocks[(3,3,z)][0]=='air' and a.blocks[(3,2,z)][0]=='water' for z in (6,15))
+        assert a.blocks[(9,5,19)][0]=='barrel'
+    else:
+        assert all(a.blocks[(x,y,z)][0]=='ladder' for x,z in ((5,6),(13,15)) for y in range(1,7))
+
 def main():
     nb.j('tags/worldgen/biome/has_structure/expansion_dungeons.json',{'replace':False,'values':BIOMES})
-    structures=[]
-    for kind in ('prison','library','mine'):
+    sets={'caves':[],'ice':[],'ocean':[],'corruption':[]}
+    kinds={'prison':'caves','library':'caves','mine':'caves','ice_temple':'ice','sunken_palace':'ocean','corrupt_altar':'corruption'}
+    for k,values in {'ice':['minecraft:frozen_peaks','minecraft:snowy_slopes'],'ocean':['minecraft:deep_ocean','minecraft:deep_cold_ocean'],'corruption':['riftbound:corruption']}.items():
+        nb.j('tags/worldgen/biome/has_structure/expansion_dungeons_'+k+'.json',{'replace':False,'values':values})
+    for kind,group in kinds.items():
         key='expansion_'+kind
         for v in range(2):
-            a=build_mine(v) if kind=='mine' else build(kind,v)
-            (check_mine(a) if kind=='mine' else validate(a,v))
+            a=build_mine(v) if kind=='mine' else build(kind,v) if group=='caves' else build_special(kind,v)
+            (check_mine(a) if kind=='mine' else validate(a,v) if group=='caves' else check_special(a,kind,v))
             a.write(key+'_'+str(v))
         nb.pool(key,[key+'_0',key+'_1'])
         nb.j('worldgen/structure/'+key+'.json',dict(type='minecraft:jigsaw',
-            biomes='#riftbound:has_structure/expansion_dungeons',step='underground_structures',
+            biomes='#riftbound:has_structure/expansion_dungeons'+('' if group=='caves' else '_'+group),step='underground_structures',
             terrain_adaptation='none',start_pool='riftbound:ancient/'+key,size=0,
-            start_height={'type':'minecraft:uniform','min_inclusive':{'absolute':-29},'max_inclusive':{'absolute':-12}},
+            start_height={'type':'minecraft:uniform','min_inclusive':{'absolute':31 if group=='ocean' else -29},'max_inclusive':{'absolute':41 if group=='ocean' else -12}},
             max_distance_from_center=28,spawn_overrides={},use_expansion_hack=False))
-        structures.append({'structure':'riftbound:'+key,'weight':1})
-    nb.j('worldgen/structure_set/expansion_dungeons.json',{'structures':structures,
-       'placement':{'type':'minecraft:random_spread','spacing':42,'separation':22,'salt':80361509,
-         'exclusion_zone':{'other_set':'riftbound:ancient_waystations','chunk_count':8}}})
-    print('PASS: prison/library paths and closed-door bypasses; mine rails, ladders and loot; static geometry')
+        sets[group].append({'structure':'riftbound:'+key,'weight':1})
+    for n,(key,structures) in enumerate(sets.items()):
+        path='expansion_dungeons'+('' if key=='caves' else '_'+key)
+        nb.j('worldgen/structure_set/'+path+'.json',{'structures':structures,
+            'placement':{'type':'minecraft:random_spread','spacing':42,'separation':22,'salt':80361509+n*977,
+             'exclusion_zone':{'other_set':'riftbound:ancient_waystations','chunk_count':8}}})
+    print('PASS: prison/library routes, mine rails, temple lamps, palace air pockets, altar ladder geometry')
 
 if __name__=='__main__':
     main()
