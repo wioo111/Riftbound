@@ -83,17 +83,28 @@ public final class FarRiftPortal {
             boolean aperture = travel.contains("rift_departure", 4)
                 && BlockPos.of(travel.getLong("rift_departure")).distSqr(pos) <= 16
                 && BlockPos.of(travel.getLong("rift_departure")).distSqr(player.blockPosition()) <= 25;
-            // A normal interaction elsewhere stays vanilla. Crouch-use is the distinct emergency action.
-            if (!aperture && !player.isShiftKeyDown()) return;
+            var route = ReturnRoute.choose(aperture, travel.getBoolean("pair"), player.isShiftKeyDown());
+            if (route == ReturnRoute.PASS) return;
             acknowledge(event);
             if (!preflight(player, travel)) {
                 tell(player, "unavailable");
                 return;
             }
             ServerLevel dest = level.getServer().overworld();
-            boolean paired = aperture && travel.getBoolean("pair");
+            boolean paired = route == ReturnRoute.PAIR;
             var target = paired ? BlockPos.of(travel.getLong("gate")) : BlockPos.of(travel.getLong("safe_overworld"));
             begin(player, travel, dest, target, paired ? "return" : "spawn");
+        }
+    }
+
+    enum ReturnRoute {
+        PASS, PAIR, SPAWN;
+
+        /** Sneak-use explicitly requests the protected spawn route, even at a paired aperture. */
+        static ReturnRoute choose(boolean aperture, boolean hasPair, boolean crouching) {
+            if (crouching) return SPAWN;
+            if (!aperture) return PASS;
+            return hasPair ? PAIR : SPAWN;
         }
     }
 
