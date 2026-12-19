@@ -26,6 +26,9 @@ public class WallRulesTest {
         ok(!pulseHits(20,0,0,-1,0,0,.67));ok(!pulseHits(20,0,0,22,0,0,.67));
         ok(!pulseHits(0,0,0,0,0,0,.67));
         ok(!step(n,false,true,false,true).eyePulse());
+        var crossing=go(normal,RAGE_WARNING-1,true,true,true,true);
+        ok(!step(crossing,true,true,true,true).eyePulse());
+        ok(step(go(crossing,WARNING-RAGE_WARNING,true,true,true,true),true,true,true,true).eyePulse());
         System.out.println("Wall of Flesh: "+checks+" combat rule checks");
     }
 }

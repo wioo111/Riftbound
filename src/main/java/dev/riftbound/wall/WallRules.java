@@ -7,7 +7,9 @@ public final class WallRules {
     public static final int INTERMISSION = 17, SECOND_WARNING = 11;
     public static final double MAX_RANGE = 31.0, OPEN_CORE_MULTIPLIER = 1.25;
     public enum Move { WALK, WINDUP, RECOVER, SECOND_WINDUP, RETREAT }
-    public record State(Move mode, int age, int blocked, int absent) {}
+    public record State(Move mode, int age, int blocked, int absent, boolean committedRage) {
+        public State(Move mode,int age,int blocked,int absent){this(mode,age,blocked,absent,false);}
+    }
     public record Step(State next, boolean eyePulse, boolean secondPulse) {}
     private WallRules(){}
     public static State initial(){return new State(Move.WALK,0,0,0);}
@@ -20,14 +22,14 @@ public final class WallRules {
         if (blocked>=BLOCKED_LIMIT || absent>=ABSENT_LIMIT)
             return new Step(new State(Move.RETREAT,0,blocked,absent),false,false);
         if (mode==Move.WALK && age>=INTERMISSION && targetNear && front)
-            return new Step(new State(Move.WINDUP,0,blocked,absent),false,false);
-        if (mode==Move.WINDUP && age>=(rage?RAGE_WARNING:WARNING))
-            return new Step(new State(rage ? Move.SECOND_WINDUP : Move.RECOVER,0,blocked,absent),targetNear,false);
+            return new Step(new State(Move.WINDUP,0,blocked,absent,rage),false,false);
+        if (mode==Move.WINDUP && age>=(state.committedRage?RAGE_WARNING:WARNING))
+            return new Step(new State(state.committedRage ? Move.SECOND_WINDUP : Move.RECOVER,0,blocked,absent,state.committedRage),targetNear,false);
         if (mode==Move.SECOND_WINDUP && age>=SECOND_WARNING)
-            return new Step(new State(Move.RECOVER,0,blocked,absent),false,targetNear);
-        if (mode==Move.RECOVER && age>=(rage?RAGE_RECOVERY:RECOVERY))
+            return new Step(new State(Move.RECOVER,0,blocked,absent,state.committedRage),false,targetNear);
+        if (mode==Move.RECOVER && age>=(state.committedRage?RAGE_RECOVERY:RECOVERY))
             return new Step(new State(Move.WALK,0,blocked,absent),false,false);
-        return new Step(new State(mode,age,blocked,absent),false,false);
+        return new Step(new State(mode,age,blocked,absent,state.committedRage),false,false);
     }
     public static boolean coreExposed(State state) {return state.mode==Move.RECOVER;}
     public static double advance(State state,boolean rage) {

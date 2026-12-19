@@ -38,8 +38,12 @@ public final class WallOfFlesh extends Monster implements GeoEntity {
     private static final EntityDataAccessor<Integer> ACTION =
         SynchedEntityData.defineId(WallOfFlesh.class, EntityDataSerializers.INT);
     private static final RawAnimation IDLE = RawAnimation.begin().thenLoop("idle");
+    private static final EntityDataAccessor<Boolean> RAGE_CUE =
+        SynchedEntityData.defineId(WallOfFlesh.class, EntityDataSerializers.BOOLEAN);
+    private static final RawAnimation HURT=RawAnimation.begin().thenPlay("hurt");
     private static final RawAnimation MOVE = RawAnimation.begin().thenLoop("advance");
     private static final RawAnimation WARN = RawAnimation.begin().thenPlayAndHold("warn");
+    private static final RawAnimation RAGE_WARN=RawAnimation.begin().thenPlayAndHold("warn_rage");
     private static final RawAnimation DOUBLE = RawAnimation.begin().thenPlayAndHold("double");
     private static final RawAnimation REST = RawAnimation.begin().thenPlayAndHold("recover");
     private static final RawAnimation FLEE = RawAnimation.begin().thenPlayAndHold("retreat");
@@ -76,6 +80,7 @@ public final class WallOfFlesh extends Monster implements GeoEntity {
     @Override protected void defineSynchedData() {
         super.defineSynchedData();
         entityData.define(ACTION, WallRules.Move.WALK.ordinal());
+        entityData.define(RAGE_CUE,false);
     }
     @Override public void startSeenByPlayer(ServerPlayer player) {
         super.startSeenByPlayer(player);bar.addPlayer(player);
@@ -102,7 +107,7 @@ public final class WallOfFlesh extends Monster implements GeoEntity {
             && level.getWorldBorder().isWithinBounds(box) && chunksPresent(level,box) && level.noCollision(moving,box);
     }
     private boolean targetable(Player p) {
-        return p!=null && p.isAlive() && !p.isCreative() && !p.isSpectator()
+        return p!=null && p.level()==level() && p.isAlive() && !p.isCreative() && !p.isSpectator()
             && distanceToSqr(p)<WallRules.MAX_RANGE*WallRules.MAX_RANGE;
     }
     @Override protected void customServerAiStep() {
@@ -124,10 +129,11 @@ public final class WallOfFlesh extends Monster implements GeoEntity {
         var next=WallRules.step(rhythm,rage,canMove,near,inFront);
         if (next.next().mode()!=rhythm.mode()) {
             entityData.set(ACTION,next.next().mode().ordinal());
+            entityData.set(RAGE_CUE,next.next().committedRage());
             if (next.next().mode()==WallRules.Move.WINDUP && inFront) {
                 telegraph=quarry.getEyePosition();
                 server.playSound(null,blockPosition(),SoundEvents.GHAST_WARN,SoundSource.HOSTILE,1.0f,.73f);
-                signal(server,position().add(0,getBbHeight()*.72,0),telegraph,false);
+                signal(server,position().add(0,getBbHeight()*.82,0),telegraph,false);
             }
         }
         rhythm=next.next();
@@ -156,7 +162,7 @@ public final class WallOfFlesh extends Monster implements GeoEntity {
     }
     private void shoot(ServerLevel level,boolean lower) {
         if (telegraph==null || !targetable(quarry)) return;
-        Vec3 from=position().add(0,getBbHeight()*(lower?.32:.72),0);
+        Vec3 from=position().add(0,getBbHeight()*(lower?.25:.82),0);
         Vec3 end=signal(level,from,telegraph,true), ray=end.subtract(from);
         level.playSound(null,blockPosition(),SoundEvents.BLAZE_SHOOT,SoundSource.HOSTILE,.8f,lower?.76f:1.04f);
         Vec3 sample=quarry.getBoundingBox().getCenter().add(0,.23,0).subtract(from);
@@ -164,16 +170,13 @@ public final class WallOfFlesh extends Monster implements GeoEntity {
             quarry.hurt(damageSources().mobAttack(this),lower ? 5f : 7f);
     }
     @Override public boolean hurt(DamageSource source,float damage) {
-        return super.hurt(source,WallRules.coreExposed(rhythm) && source.getEntity() instanceof Player
+        boolean hit=super.hurt(source,WallRules.coreExposed(rhythm) && source.getEntity() instanceof Player
             ? (float)(damage*WallRules.OPEN_CORE_MULTIPLIER) : damage);
+        if(hit && !level().isClientSide && isAlive() && rhythm.mode()==WallRules.Move.WALK)
+            triggerAnim("wall","hurt");
+        return hit;
     }
-    @Override public void die(DamageSource source) {
-        super.die(source);
-        if (level() instanceof ServerLevel server) WallContent.finished(server,getUUID());
-    }
-    private void leave(ServerLevel server) {
-        WallContent.finished(server,getUUID());discard();
-    }
+    private void leave(ServerLevel server) { discard(); }
     @Override public void addAdditionalSaveData(CompoundTag tag) {
         super.addAdditionalSaveData(tag);tag.putInt("WallHeading",heading.get2DDataValue());
         if(owner!=null)tag.putUUID("WallOwner",owner);
@@ -188,12 +191,12 @@ public final class WallOfFlesh extends Monster implements GeoEntity {
             if (isDeadOrDying()) return state.setAndContinue(DEAD);
             return state.setAndContinue(switch (WallRules.Move.values()[entityData.get(ACTION)]) {
                 case WALK -> state.isMoving()?MOVE:IDLE;
-                case WINDUP -> WARN;
+                case WINDUP -> entityData.get(RAGE_CUE)?RAGE_WARN:WARN;
                 case SECOND_WINDUP -> DOUBLE;
                 case RECOVER -> REST;
                 case RETREAT -> FLEE;
             });
-        }));
+        }).triggerableAnim("hurt",HURT));
     }
     @Override public AnimatableInstanceCache getAnimatableInstanceCache(){return cache;}
 }

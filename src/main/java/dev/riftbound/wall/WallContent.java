@@ -23,6 +23,8 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.event.entity.EntityLeaveLevelEvent;
+import net.minecraft.world.entity.Entity;
 import net.minecraftforge.event.entity.EntityAttributeCreationEvent;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
@@ -36,7 +38,7 @@ import net.minecraftforge.registries.RegistryObject;
 public final class WallContent {
     private static final DeferredRegister<EntityType<?>> TYPES=DeferredRegister.create(ForgeRegistries.ENTITY_TYPES,Riftbound.ID);
     public static final RegistryObject<EntityType<WallOfFlesh>> WALL=TYPES.register("wall_of_flesh",()->
-        EntityType.Builder.<WallOfFlesh>of(WallOfFlesh::new,MobCategory.MONSTER).sized(3.25f,6.6f).fireImmune()
+        EntityType.Builder.<WallOfFlesh>of(WallOfFlesh::new,MobCategory.MONSTER).sized(3.25f,6.1f).fireImmune()
             .clientTrackingRange(12).updateInterval(2).build("riftbound:wall_of_flesh"));
     private static final EncounterScheduler SCHEDULER=new EncounterScheduler("wall_of_flesh",new Rules(),2400);
     private WallContent(){}
@@ -45,7 +47,13 @@ public final class WallContent {
         modBus.addListener(WallContent::attributes);
     }
     private static void attributes(EntityAttributeCreationEvent event){event.put(WALL.get(),WallOfFlesh.attributes().build());}
-    static void finished(ServerLevel level,UUID uuid){SCHEDULER.finish(level,uuid);}
+    @SubscribeEvent public static void end(EntityLeaveLevelEvent e){
+        if(e.getLevel() instanceof ServerLevel server && e.getEntity() instanceof WallOfFlesh wall) {
+            var reason=wall.getRemovalReason();
+            if(reason==Entity.RemovalReason.KILLED || reason==Entity.RemovalReason.DISCARDED)
+                SCHEDULER.finish(server,wall.getUUID());
+        }
+    }
 
     @SubscribeEvent public static void tick(TickEvent.LevelTickEvent e){
         if(e.phase==TickEvent.Phase.END && e.level instanceof ServerLevel s && s.dimension().equals(Level.NETHER)) SCHEDULER.tick(s);
@@ -57,9 +65,10 @@ public final class WallContent {
         BlockPos lip=e.getPos();
         BlockState rock=loadedBlock(level,lip);
         if(rock==null || !(rock.is(Blocks.NETHERRACK) || rock.is(Blocks.BASALT) || rock.is(Blocks.BLACKSTONE)))return;
-        if(!lavaAdjacent(level,lip))return; // ordinary Nether interactions untouched
+        if(lavaSide(level,lip)==null)return; // ordinary Nether interactions untouched
         Player player=e.getEntity();
-        if(!player.onGround() || !player.isAlive() || player.isSpectator() || !SCHEDULER.request(level,player,true))
+        if(!player.onGround() || !player.isAlive() || player.isSpectator() || lip.distSqr(player.blockPosition())>16
+                || plan(level,lip)==null || !SCHEDULER.requestAt(level,player,lip))
             player.displayClientMessage(Component.translatable("riftbound.wall.unavailable"),true);
         e.setCanceled(true);e.setCancellationResult(InteractionResult.SUCCESS);
     }
@@ -68,62 +77,58 @@ public final class WallContent {
         var chunk=level.getChunkSource().getChunkNow(p.getX()>>4,p.getZ()>>4);
         return chunk==null ? null : chunk.getBlockState(p);
     }
-    private static boolean lavaAdjacent(ServerLevel level,BlockPos p) {
+    private static Direction lavaSide(ServerLevel level,BlockPos p) {
         for(Direction d:Direction.Plane.HORIZONTAL){
             BlockState s=loadedBlock(level,p.relative(d));
-            if(s!=null && s.getFluidState().is(FluidTags.LAVA))return true;
+            if(s!=null && s.getFluidState().is(FluidTags.LAVA))return d;
         }
-        return false;
+        return null;
     }
     private static AABB envelope(BlockPos p) {
-        return new AABB(p.getX()-.125,p.getY(),p.getZ()-.125,p.getX()+1.125,p.getY()+6.60,p.getZ()+1.125).inflate(1,0,1);
+        double h=1.625;
+        return new AABB(p.getX()+.5-h,p.getY(),p.getZ()+.5-h,p.getX()+.5+h,p.getY()+6.1,p.getZ()+.5+h);
     }
-    private static int tearSlot(Player p) {
-        var items=p.getInventory().items;
-        for(int i=0;i<items.size();i++)if(items.get(i).is(Items.GHAST_TEAR))return i;
-        return -1;
+    private static boolean mainTear(Player p) { return p.getMainHandItem().is(Items.GHAST_TEAR); }
+    private record Plan(BlockPos spawn,Direction heading){}
+    private static Plan plan(ServerLevel level,BlockPos lip) {
+        BlockState stone=loadedBlock(level,lip);
+        if(stone==null || !(stone.is(Blocks.NETHERRACK) || stone.is(Blocks.BASALT) || stone.is(Blocks.BLACKSTONE)))return null;
+        Direction lava=lavaSide(level,lip);
+        if(lava==null)return null;
+        Direction heading=lava.getOpposite();
+        BlockPos edge=lip.relative(lava,12).above();
+        for(int dy:new int[]{0,1,-1,2}){
+            BlockPos start=edge.above(dy);
+            boolean clear=true;
+            for(int step=0;step<=8;step+=2)if(!WallOfFlesh.passage(level,envelope(start.relative(heading,step)))){clear=false;break;}
+            if(clear)return new Plan(start,heading);
+        }
+        return null;
     }
-
     private static final class Rules implements EncounterScheduler.Rules {
         @Override public boolean canStart(ServerLevel level,Player p,boolean manual) {
             return manual && level.dimension().equals(Level.NETHER) && level.getDifficulty()!=Difficulty.PEACEFUL
-                && p.isAlive() && !p.isSpectator() && !p.isCreative() && tearSlot(p)>=0;
+                && p.isAlive() && !p.isSpectator() && !p.isCreative() && mainTear(p);
         }
-        @Override public BlockPos findSite(ServerLevel level,Player p) {
-            var front=p.getDirection();
-            BlockPos feet=p.blockPosition(), anchor=feet.relative(front.getOpposite(),12);
-            for(int dy:new int[]{0,1,-1,2}) {
-                BlockPos site=anchor.above(dy);
-                boolean clear=true;
-                for(int step=0;step<=8;step+=2) {
-                    if(!WallOfFlesh.passage(level,envelope(site.relative(front,step)))){
-                        clear=false;break;
-                    }
-                }
-                if(clear)return site;
-            }
-            return null;
-        }
+        @Override public BlockPos findSite(ServerLevel level,Player p) { return null; } // requires an actual clicked lip
         @Override public void warn(ServerLevel level,Player p,BlockPos site) {
             p.displayClientMessage(Component.translatable("riftbound.wall.warning"),true);
             level.playSound(null,site,SoundEvents.GHAST_WARN,SoundSource.HOSTILE,.85f,.62f);
         }
-        @Override public Mob spawn(ServerLevel level,Player p,BlockPos site) {
-            if(tearSlot(p)<0)return null;
-            VecLane lane=VecLane.from(site,p.blockPosition());
-            if(lane==null || p.blockPosition().distSqr(site)>24*24 || !WallOfFlesh.passage(level,envelope(site)))return null;
-            for(int step=2;step<=8;step+=2)
-                if(!WallOfFlesh.passage(level,envelope(site.relative(lane.heading(),step))))return null;
+        @Override public Mob spawn(ServerLevel level,Player p,BlockPos lip) {
+            if(!mainTear(p) || !p.onGround() || p.blockPosition().distSqr(lip)>16)return null;
+            Plan plan=plan(level,lip); // same clicked natural lip, not a different old shoreline
+            if(plan==null)return null;
+            var site=plan.spawn();
             WallOfFlesh mob=WALL.get().create(level);
             if(mob==null)return null;
-            mob.moveTo(site.getX()+.5,site.getY(),site.getZ()+.5,lane.heading().toYRot(),0);
-            mob.commitLane(lane.heading(),p.getUUID());
+            mob.moveTo(site.getX()+.5,site.getY(),site.getZ()+.5,plan.heading().toYRot(),0);
+            mob.commitLane(plan.heading(),p.getUUID());
             return mob;
         }
-        @Override public void started(ServerLevel level,Player p,BlockPos site) {
-            int slot=tearSlot(p);
-            if(slot>=0){
-                p.getInventory().getItem(slot).shrink(1);
+        @Override public void started(ServerLevel level,Player p,BlockPos lip) {
+            if(mainTear(p)){
+                p.getMainHandItem().shrink(1);
                 p.getInventory().setChanged();
             }
         }
@@ -131,13 +136,5 @@ public final class WallContent {
             p.displayClientMessage(Component.translatable("riftbound.wall.unavailable"),true);
         }
         @Override public boolean needsOfflineRefund(){return false;} // the the key is only consumed after a successful spawn
-    }
-    private record VecLane(Direction heading) {
-        static VecLane from(BlockPos origin,BlockPos p){
-            int x=p.getX()-origin.getX(), z=p.getZ()-origin.getZ();
-            if(Math.max(Math.abs(x),Math.abs(z))<4)return null;
-            return new VecLane(Math.abs(x)>Math.abs(z)?(x>0?Direction.EAST:Direction.WEST)
-                :(z>0?Direction.SOUTH:Direction.NORTH));
-        }
     }
 }
