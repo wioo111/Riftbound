@@ -1,0 +1,20 @@
+modLoader="javafml"
+loaderVersion="[47,48)"
+license="Same as the enclosing Riftbound QA source"
+[[mods]]
+modId="farriftspawnqa"
+version="0.1"
+displayName="Far Rift Spawn Trace (private QA only)"
+description='''Separate read-only dedicated observer. Never include in a release.'''
+[[dependencies.farriftspawnqa]]
+modId="forge"
+mandatory=true
+versionRange="[47.3.0,47.3.1)"
+ordering="NONE"
+side="SERVER"
+[[dependencies.farriftspawnqa]]
+modId="riftbound"
+mandatory=true
+versionRange="[0.16.0]"
+ordering="AFTER"
+side="SERVER"
