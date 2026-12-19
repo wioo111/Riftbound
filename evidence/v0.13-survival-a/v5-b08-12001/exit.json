@@ -1,0 +1,1 @@
+{"cases_invoked": 5, "driver": "RuntimeError: Combat driver interrupted; retained 5 attempts, exit 0", "launcher_exit": 0, "launcher_pid": 46932, "raw_save_seen": true, "session": "v5-12001-b08.log", "supervisor_pid": 21520}

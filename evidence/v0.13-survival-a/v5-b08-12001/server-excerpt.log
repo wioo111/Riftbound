@@ -1,0 +1,49 @@
+[16:27:13] [Server thread/INFO] [minecraft/MinecraftServer]: Summoned new Brain of Cthulhu
+[16:27:14] [Server thread/INFO] [minecraft/MinecraftServer]: Test passed, count: 2
+PROGRESSION_PROBE command=2 execute in minecraft:overworld run execute if entity @e[type=riftbound:brain_of_cthulhu,tag=bench_trial]
+[16:27:15] [Server thread/INFO] [minecraft/MinecraftServer]: No entity was found
+[16:27:15] [Server thread/INFO] [minecraft/MinecraftServer]: No entity was found
+[16:27:15] [Server thread/INFO] [minecraft/MinecraftServer]: No entity was found
+[16:27:15] [Server thread/INFO] [minecraft/MinecraftServer]: No entity was found
+[16:27:15] [Server thread/INFO] [minecraft/MinecraftServer]: No entity was found
+[16:27:15] [Server thread/INFO] [minecraft/MinecraftServer]: No entity was found
+[16:27:15] [Server thread/INFO] [minecraft/MinecraftServer]: No entity was found
+[16:27:15] [Server thread/INFO] [minecraft/MinecraftServer]: No entity was found
+[16:27:15] [Server thread/INFO] [minecraft/MinecraftServer]: No entity was found
+[16:27:15] [Server thread/INFO] [minecraft/MinecraftServer]: No entity was found
+[16:27:15] [Server thread/INFO] [minecraft/MinecraftServer]: No entity was found
+[16:27:15] [Server thread/INFO] [minecraft/MinecraftServer]: No entity was found
+PROGRESSION_PROBE command=0 execute in minecraft:overworld run kill @e[type=riftbound:brain_of_cthulhu]
+[16:27:15] [Server thread/INFO] [minecraft/MinecraftServer]: No entity was found
+[16:27:15] [Server thread/INFO] [minecraft/MinecraftServer]: No entity was found
+[16:27:15] [Server thread/INFO] [minecraft/MinecraftServer]: No entity was found
+[16:27:15] [Server thread/INFO] [minecraft/MinecraftServer]: No entity was found
+[16:27:15] [Server thread/INFO] [minecraft/MinecraftServer]: No entity was found
+[16:27:15] [Server thread/INFO] [minecraft/MinecraftServer]: No entity was found
+[16:27:15] [Server thread/INFO] [minecraft/MinecraftServer]: No entity was found
+[16:27:15] [Server thread/INFO] [minecraft/MinecraftServer]: No entity was found
+[16:27:16] [Server thread/INFO] [minecraft/MinecraftServer]: No entity was found
+PROGRESSION_PROBE brain_of_cthulhu_enchanted_diamond_12001_a43_preflight_0 life=0 maxHp=20.0 hp=19.7975 manaCrystals=0 mana=20.000 maxMana=20 dimension=ResourceKey[minecraft:dimension / minecraft:overworld] gameTick=38234 cooldowns=0 actor=22d9f163 ground=false fire=-20 lastAttacker=true effects=0 motion=0.1304,0.1913,-0.2423
+PROGRESSION_PROBE brain_of_cthulhu_enchanted_diamond_12001_a43_preflight_1 life=0 maxHp=20.0 hp=20.0 manaCrystals=0 mana=20.000 maxMana=20 dimension=ResourceKey[minecraft:dimension / minecraft:overworld] gameTick=38243 cooldowns=0 actor=22d9f163 ground=false fire=-20 lastAttacker=true effects=0 motion=0.1128,-0.1144,-0.0797
+PROGRESSION_PROBE brain_of_cthulhu_enchanted_diamond_12001_a43_preflight_2 life=0 maxHp=20.0 hp=20.0 manaCrystals=0 mana=20.000 maxMana=20 dimension=ResourceKey[minecraft:dimension / minecraft:overworld] gameTick=38251 cooldowns=0 actor=22d9f163 ground=true fire=-20 lastAttacker=true effects=0 motion=0.0398,-0.0050,0.0283
+PROGRESSION_PROBE brain_of_cthulhu_enchanted_diamond_12001_a43_preflight_3 life=0 maxHp=20.0 hp=19.4384 manaCrystals=0 mana=20.000 maxMana=20 dimension=ResourceKey[minecraft:dimension / minecraft:overworld] gameTick=38261 cooldowns=0 actor=22d9f163 ground=false fire=-20 lastAttacker=true effects=0 motion=-0.1667,0.1481,-0.1767
+PROGRESSION_PROBE brain_of_cthulhu_enchanted_diamond_12001_a43_preflight_4 life=0 maxHp=20.0 hp=20.0 manaCrystals=0 mana=20.000 maxMana=20 dimension=ResourceKey[minecraft:dimension / minecraft:overworld] gameTick=38270 cooldowns=0 actor=22d9f163 ground=false fire=-20 lastAttacker=true effects=0 motion=-0.0287,-0.0306,-0.0123
+PROGRESSION_PROBE brain_of_cthulhu_enchanted_diamond_12001_a43_preflight_5 life=0 maxHp=20.0 hp=20.0 manaCrystals=0 mana=20.000 maxMana=20 dimension=ResourceKey[minecraft:dimension / minecraft:overworld] gameTick=38279 cooldowns=0 actor=22d9f163 ground=false fire=-20 lastAttacker=true effects=0 motion=0.0000,-0.0257,0.0175
+PROGRESSION_PROBE brain_of_cthulhu_enchanted_diamond_12001_a43_preflight_6 life=0 maxHp=20.0 hp=20.0 manaCrystals=0 mana=20.000 maxMana=20 dimension=ResourceKey[minecraft:dimension / minecraft:overworld] gameTick=38287 cooldowns=0 actor=22d9f163 ground=false fire=-20 lastAttacker=true effects=0 motion=0.0105,-0.0251,0.0210
+PROGRESSION_PROBE brain_of_cthulhu_enchanted_diamond_12001_a43_preflight_7 life=0 maxHp=20.0 hp=20.0 manaCrystals=0 mana=20.000 maxMana=20 dimension=ResourceKey[minecraft:dimension / minecraft:overworld] gameTick=38297 cooldowns=0 actor=22d9f163 ground=false fire=-20 lastAttacker=true effects=0 motion=-0.1256,-0.0250,-0.1367
+PROGRESSION_PROBE brain_of_cthulhu_enchanted_diamond_12001_a43_preflight_8 life=0 maxHp=20.0 hp=20.0 manaCrystals=0 mana=20.000 maxMana=20 dimension=ResourceKey[minecraft:dimension / minecraft:overworld] gameTick=38306 cooldowns=0 actor=22d9f163 ground=true fire=-20 lastAttacker=true effects=0 motion=-0.0247,-0.0050,-0.0088
+PROGRESSION_PROBE brain_of_cthulhu_enchanted_diamond_12001_a43_preflight_9 life=0 maxHp=20.0 hp=20.0 manaCrystals=0 mana=20.000 maxMana=20 dimension=ResourceKey[minecraft:dimension / minecraft:overworld] gameTick=38316 cooldowns=0 actor=22d9f163 ground=true fire=-20 lastAttacker=true effects=0 motion=0.0211,-0.0050,0.0426
+PROGRESSION_PROBE brain_of_cthulhu_enchanted_diamond_12001_a43_preflight_10 life=0 maxHp=20.0 hp=20.0 manaCrystals=0 mana=20.000 maxMana=20 dimension=ResourceKey[minecraft:dimension / minecraft:overworld] gameTick=38325 cooldowns=0 actor=22d9f163 ground=true fire=-20 lastAttacker=true effects=0 motion=0.0245,-0.0050,0.0491
+PROGRESSION_PROBE brain_of_cthulhu_enchanted_diamond_12001_a43_preflight_11 life=0 maxHp=20.0 hp=20.0 manaCrystals=0 mana=20.000 maxMana=20 dimension=ResourceKey[minecraft:dimension / minecraft:overworld] gameTick=38333 cooldowns=0 actor=22d9f163 ground=true fire=-20 lastAttacker=true effects=0 motion=-0.0326,-0.0050,0.0221
+PROGRESSION_PROBE brain_of_cthulhu_enchanted_diamond_12001_a43_preflight_12 life=0 maxHp=20.0 hp=19.7975 manaCrystals=0 mana=20.000 maxMana=20 dimension=ResourceKey[minecraft:dimension / minecraft:overworld] gameTick=38342 cooldowns=0 actor=22d9f163 ground=false fire=0 lastAttacker=true effects=0 motion=-0.1640,-0.0825,0.0936
+PROGRESSION_PROBE brain_of_cthulhu_enchanted_diamond_12001_a43_preflight_13 life=0 maxHp=20.0 hp=20.0 manaCrystals=0 mana=20.000 maxMana=20 dimension=ResourceKey[minecraft:dimension / minecraft:overworld] gameTick=38351 cooldowns=0 actor=22d9f163 ground=false fire=-20 lastAttacker=true effects=0 motion=-0.0032,-0.0327,0.0225
+PROGRESSION_PROBE brain_of_cthulhu_enchanted_diamond_12001_a43_preflight_14 life=0 maxHp=20.0 hp=20.0 manaCrystals=0 mana=20.000 maxMana=20 dimension=ResourceKey[minecraft:dimension / minecraft:overworld] gameTick=38361 cooldowns=0 actor=22d9f163 ground=false fire=-20 lastAttacker=true effects=0 motion=0.0444,-0.0258,0.0248
+PROGRESSION_PROBE brain_of_cthulhu_enchanted_diamond_12001_a43_preflight_15 life=0 maxHp=20.0 hp=20.0 manaCrystals=0 mana=20.000 maxMana=20 dimension=ResourceKey[minecraft:dimension / minecraft:overworld] gameTick=38369 cooldowns=0 actor=22d9f163 ground=true fire=-20 lastAttacker=true effects=0 motion=-0.0410,-0.0050,0.1133
+PROGRESSION_PROBE brain_of_cthulhu_enchanted_diamond_12001_a43_preflight_16 life=0 maxHp=20.0 hp=20.0 manaCrystals=0 mana=20.000 maxMana=20 dimension=ResourceKey[minecraft:dimension / minecraft:overworld] gameTick=38378 cooldowns=0 actor=22d9f163 ground=true fire=-20 lastAttacker=true effects=0 motion=0.0363,-0.0050,0.0383
+PROGRESSION_PROBE brain_of_cthulhu_enchanted_diamond_12001_a43_preflight_17 life=0 maxHp=20.0 hp=20.0 manaCrystals=0 mana=20.000 maxMana=20 dimension=ResourceKey[minecraft:dimension / minecraft:overworld] gameTick=38387 cooldowns=0 actor=22d9f163 ground=true fire=-20 lastAttacker=true effects=0 motion=0.0160,-0.0050,-0.1596
+PROGRESSION_PROBE brain_of_cthulhu_enchanted_diamond_12001_a43_preflight_18 life=0 maxHp=20.0 hp=20.0 manaCrystals=0 mana=20.000 maxMana=20 dimension=ResourceKey[minecraft:dimension / minecraft:overworld] gameTick=38395 cooldowns=0 actor=22d9f163 ground=true fire=-20 lastAttacker=true effects=0 motion=0.0295,-0.0050,-0.0421
+PROGRESSION_PROBE brain_of_cthulhu_enchanted_diamond_12001_a43_preflight_19 life=0 maxHp=20.0 hp=20.0 manaCrystals=0 mana=20.000 maxMana=20 dimension=ResourceKey[minecraft:dimension / minecraft:overworld] gameTick=38405 cooldowns=0 actor=22d9f163 ground=true fire=-20 lastAttacker=true effects=0 motion=0.2292,-0.0050,-0.1630
+[16:27:28] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[16:27:28] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[16:27:28] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[16:27:28] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
