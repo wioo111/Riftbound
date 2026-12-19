@@ -64,8 +64,10 @@ public final class MatriarchContent {
         // Synthetic lookalikes can qualify if they reproduce the full cavern layout; an ordinary geode does not.
         BlockPos nest=match(world,e.getPos());
         if (nest==null) return;
-        boolean activated=SCHEDULER.requestAt(world,e.getEntity(),nest);
-        if (!activated) message(e.getEntity(),"busy");
+        // Both cavern variants share the same decoration; the lake's original center has no dry support.
+        boolean dry=fits(world,nest);
+        boolean activated=dry && SCHEDULER.requestAt(world,e.getEntity(),nest);
+        if (!activated) message(e.getEntity(),dry?"busy":"interrupted");
         e.setCancellationResult(InteractionResult.SUCCESS);
         e.setCanceled(true);
     }

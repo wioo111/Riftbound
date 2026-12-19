@@ -144,8 +144,9 @@ public final class CrystalMatriarch extends Monster implements GeoEntity {
     }
 
     private boolean valid(Player p) {
+        BlockPos anchor=nest!=null?nest:blockPosition();
         return p!=null && p.isAlive() && !p.isCreative() && !p.isSpectator() && canAttack(p)
-                && distanceToSqr(p)<400 && nest.closerToCenterThan(p.position(),20);
+                && distanceToSqr(p)<400 && anchor.closerToCenterThan(p.position(),20);
     }
 
     private void face(Vec3 direction) {
@@ -273,13 +274,10 @@ public final class CrystalMatriarch extends Monster implements GeoEntity {
     private boolean insideBeam(ServerLevel world,Player p,Vec3 a,Vec3 b) {
         if (a.distanceToSqr(b)<.03) return false;
         Vec3 mid=p.position().add(0,p.getBbHeight()*.52,0);
-        var nearest=PrismMath.nearestOnSegment(point(mid),point(a),point(b));
-        Vec3 toBody=new Vec3(nearest.x(),nearest.y(),nearest.z());
-        if (toBody.distanceToSqr(mid)>=.66*.66) return false;
-        // A terminal radius must not wrap around a wall/pane or reach behind the clipped tip.
-        // Start infinitesimally toward the incident side so a hit-block boundary obeys vanilla clipping.
-        if (toBody.distanceToSqr(mid)<1e-8) return true;
-        Vec3 incident=toBody.add(a.subtract(b).normalize().scale(.015));
+        var sample=PrismMath.incidentSample(point(mid),point(a),point(b),.66);
+        if (sample==null) return false;
+        // Unlike a distance-only test, voxel geometry blocks tolerance across thin panes or corners.
+        Vec3 incident=new Vec3(sample.x(),sample.y(),sample.z());
         return clip(world,incident,mid).distanceToSqr(mid)<1e-7;
     }
     private static PrismMath.Point point(Vec3 p) { return new PrismMath.Point(p.x,p.y,p.z); }

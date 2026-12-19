@@ -112,7 +112,17 @@ public final class PrismProbe {
         assert nearestOnSegment(new Point(2,0,0),zero,east).equals(east);
         assert nearestOnSegment(new Point(-2,0,0),zero,east).equals(zero);
         assert nearestOnSegment(new Point(.5,1,0),zero,east).equals(new Point(.5,0,0));
-        System.out.println("PrismMath actual JVM standalone: 91 aim rays, reflection angle and 5 segment-distance and 3 nearest-point cases PASS");
+        // A pane occupies x=1 to 1.0625. Mock only 1D intersection here; Minecraft's voxel clip is tested separately.
+        var clipped=new Point(1,0,0);
+        var behind=new Point(1.22,.2,0);
+        var front=new Point(.80,.2,0);
+        var behindSample=incidentSample(behind,zero,clipped,.66);
+        var frontSample=incidentSample(front,zero,clipped,.66);
+        assert behindSample!=null && behindSample.x()<1 && behind.x()>1.0625;
+        assert frontSample!=null && frontSample.x()<1 && front.x()<1;
+        assert incidentSample(new Point(1,.68,0),zero,clipped,.66)==null;
+        assert incidentSample(new Point(1,.65,0),zero,clipped,.66).x()<1;
+        System.out.println("PrismMath JVM: 91 aims, reflection angle, 5 distances, 3 nearest points, 4 thin-pane/radius cases PASS (model, not Forge)");
     }
 }
 '''

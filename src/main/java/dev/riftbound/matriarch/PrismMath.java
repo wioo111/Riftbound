@@ -28,6 +28,13 @@ final class PrismMath {
         return from.add(d.scale(t));
     }
 
+    static Point incidentSample(Point body,Point from,Point clippedEnd,double radius) {
+        Point nearest=nearestOnSegment(body,from,clippedEnd);
+        if (body.sub(nearest).lengthSq()>=radius*radius) return null;
+        // Step inside the incident side of a terminal block-face coordinate.
+        return nearest.add(from.sub(clippedEnd).unit().scale(.015));
+    }
+
     static double segmentDistanceSq(Point p,Point from,Point to) {
         return p.sub(nearestOnSegment(p,from,to)).lengthSq();
     }
