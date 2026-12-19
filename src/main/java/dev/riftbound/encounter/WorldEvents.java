@@ -19,9 +19,11 @@ import net.minecraftforge.fml.common.Mod;
 public final class WorldEvents {
     private static final String KEY = "riftbound_world_events";
     private static final int POLL = 20, CANDIDATE_PERIOD = 200;
-    private static final int STARFALL = 0, TREMOR = 1;
+    private static final int STARFALL = 0, TREMOR = 1, COLD_FRONT = 2, TIDE = 3;
     private static final int TREMOR_WARNING = 100, TREMOR_ACTIVE = 500;
     private static final String STARFALL_KEY = "riftbound.world_event.starfall";
+    private static final int COLD_WARNING = 100, COLD_ACTIVE = 700;
+    private static final int TIDE_WARNING = 60, TIDE_ACTIVE = 400;
     private static final String TREMOR_KEY = "riftbound.world_event.tremor";
 
     private WorldEvents() {}
@@ -42,23 +44,39 @@ public final class WorldEvents {
                 data.due = 0;
                 data.setDirty();
                 announce(player, messageKey(data) + ".start");
-                if (data.worldEventKind == TREMOR) TremorHint.pulse(level, player, data.site);
+                if (data.worldEventKind != STARFALL) pulse(level, data, player);
                 else level.playSound(null, player.blockPosition(), SoundEvents.AMETHYST_BLOCK_CHIME,
                     SoundSource.AMBIENT, 1f, .68f);
-            } else if (step == StarfallClock.Step.KEEP && data.worldEventKind == TREMOR && (data.expires - now) % 100 == 0) {
-                TremorHint.pulse(level, player, data.site);
+            } else if (step == StarfallClock.Step.KEEP && data.worldEventKind != STARFALL && (data.expires - now) % 100 == 0) {
+                pulse(level, data, player);
             }
             return;
         }
         if (now < data.next || !level.getGameRules().getBoolean(GameRules.RULE_DAYLIGHT)) return;
         var candidate = EncounterScheduler.naturalCandidate(level, now, CANDIDATE_PERIOD);
         if (!eligible(candidate)) return;
-        boolean sky = level.canSeeSky(candidate.blockPosition());
-        if (sky && StarfallClock.mayWarn(dayTime) && !level.isThundering() && level.getRandom().nextInt(18) == 0) {
-            reserve(data, candidate, now, dayTime, STARFALL, null, StarfallClock.WARNING, StarfallClock.ACTIVE);
-        } else if (!sky && candidate.getY() <= 48 && level.getRandom().nextInt(18) == 0) {
+        if (level.getRandom().nextInt(18) != 0) return;
+        BlockPos pos = candidate.blockPosition();
+        boolean sky = level.canSeeSky(pos);
+        if (TideHint.diving(candidate)) {
+            BlockPos wreck = TideHint.find(level, candidate);
+            if (wreck != null) reserve(data, candidate, now, dayTime, TIDE, wreck, TIDE_WARNING, TIDE_ACTIVE);
+        } else if (!sky && candidate.getY() <= 48) {
             BlockPos target = TremorHint.find(level, candidate);
             if (target != null) reserve(data, candidate, now, dayTime, TREMOR, target, TREMOR_WARNING, TREMOR_ACTIVE);
+        } else if (sky && level.isRaining() && ColdFrontHint.snowy(level, pos)) {
+            BlockPos shelter = ColdFrontHint.find(level, pos);
+            if (shelter != null) reserve(data, candidate, now, dayTime, COLD_FRONT, shelter, COLD_WARNING, COLD_ACTIVE);
+        } else if (sky && StarfallClock.mayWarn(dayTime) && !level.isThundering()) {
+            reserve(data, candidate, now, dayTime, STARFALL, null, StarfallClock.WARNING, StarfallClock.ACTIVE);
+        }
+    }
+
+    private static void pulse(ServerLevel level, EncounterSavedData data, Player player) {
+        switch (data.worldEventKind) {
+            case TREMOR -> TremorHint.pulse(level, player, data.site);
+            case COLD_FRONT -> ColdFrontHint.pulse(level, player, data.site);
+            case TIDE -> TideHint.pulse(level, player, data.site);
         }
     }
 
@@ -67,13 +85,24 @@ public final class WorldEvents {
         boolean daylight = level.getGameRules().getBoolean(GameRules.RULE_DAYLIGHT);
         if (data.worldEventKind == STARFALL) return StarfallClock.step(now, dayTime, data.worldEventDayTime,
             data.due, data.expires, eligible(player), daylight);
-        if (data.worldEventKind == TREMOR) return StarfallClock.stepTimed(now, dayTime, data.worldEventDayTime,
-            data.due, data.expires, data.expires - TREMOR_ACTIVE - TREMOR_WARNING,
-            eligible(player) && data.site != null && player.getY() <= 48
-                && !level.canSeeSky(player.blockPosition())
-                && data.site.distSqr(player.blockPosition()) <= 24 * 24
-                && level.getChunkSource().getChunkNow(data.site.getX() >> 4, data.site.getZ() >> 4) != null, daylight);
-        return StarfallClock.Step.FINISH;
+        if (!eligible(player) || data.site == null || data.site.distSqr(player.blockPosition()) > 24 * 24
+                || level.getChunkSource().getChunkNow(data.site.getX() >> 4, data.site.getZ() >> 4) == null)
+            return StarfallClock.Step.FINISH;
+        return switch (data.worldEventKind) {
+            case TREMOR -> timed(data, now, dayTime, TREMOR_ACTIVE + TREMOR_WARNING,
+                player.getY() <= 48 && !level.canSeeSky(player.blockPosition()), daylight);
+            case COLD_FRONT -> timed(data, now, dayTime, COLD_ACTIVE + COLD_WARNING,
+                level.isRaining() && ColdFrontHint.snowy(level, player.blockPosition())
+                    && level.canSeeSky(player.blockPosition()), daylight);
+            case TIDE -> timed(data, now, dayTime, TIDE_ACTIVE + TIDE_WARNING, TideHint.diving(player), daylight);
+            default -> StarfallClock.Step.FINISH;
+        };
+    }
+
+    private static StarfallClock.Step timed(EncounterSavedData data, long now, long dayTime,
+                                           int duration, boolean eligible, boolean daylight) {
+        return StarfallClock.stepTimed(now, dayTime, data.worldEventDayTime,
+            data.due, data.expires, data.expires - duration, eligible, daylight);
     }
 
     private static void reserve(EncounterSavedData data, Player player, long now, long dayTime,
@@ -89,7 +118,12 @@ public final class WorldEvents {
     }
 
     private static String messageKey(EncounterSavedData data) {
-        return data.worldEventKind == TREMOR ? TREMOR_KEY : STARFALL_KEY;
+        return switch (data.worldEventKind) {
+            case TREMOR -> TREMOR_KEY;
+            case COLD_FRONT -> "riftbound.world_event.cold_front";
+            case TIDE -> "riftbound.world_event.tide";
+            default -> STARFALL_KEY;
+        };
     }
 
     @SubscribeEvent public static void logout(PlayerEvent.PlayerLoggedOutEvent event) {
