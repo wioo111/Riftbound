@@ -10,10 +10,9 @@ import net.minecraftforge.client.event.EntityRenderersEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import software.bernie.geckolib.model.GeoModel;
-import software.bernie.geckolib.renderer.GeoEntityRenderer;
 
 @Mod.EventBusSubscriber(modid=Riftbound.ID,bus=Mod.EventBusSubscriber.Bus.MOD,value=Dist.CLIENT)
-public final class EyeRenderer extends GeoEntityRenderer<CthulhuEye> {
+public final class EyeRenderer extends ArrivalRenderer<CthulhuEye> {
     @SubscribeEvent public static void register(EntityRenderersEvent.RegisterRenderers e) {
         e.registerEntityRenderer(Riftbound.EYE.get(),EyeRenderer::new);
         e.registerEntityRenderer(Riftbound.SERVANT.get(),ctx->new EyeRenderer(ctx).withScale(.25f));

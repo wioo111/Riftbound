@@ -21,12 +21,15 @@ import software.bernie.geckolib.util.GeckoLibUtil;
 
 public class RiftRay extends Monster implements GeoEntity, dev.riftbound.Arrival.Summoned {
     private int entrance;
+    private Vec3 breach;
+
     @Override public void handleEntityEvent(byte event) {
         if (event == dev.riftbound.Arrival.FLASH) dev.riftbound.Riftbound.ENTER_RAY.show(this);
+        else if (event == dev.riftbound.Arrival.PREPARE) dev.riftbound.Arrival.conceal(this);
         else super.handleEntityEvent(event);
     }
 
-    @Override public void beginArrival() { entrance=1; }
+    @Override public void beginArrival() { entrance=dev.riftbound.Arrival.prepare(this); }
 
     private static final EntityDataAccessor<String> ACTION=field(EntityDataSerializers.STRING);
     private static final EntityDataAccessor<Integer> AGE=field(EntityDataSerializers.INT);
@@ -92,7 +95,19 @@ public class RiftRay extends Monster implements GeoEntity, dev.riftbound.Arrival
     @Override protected void customServerAiStep() {
         super.customServerAiStep();
         if (entrance!=0) {
+            if (entrance==4) breach=position();
+            int t=entrance-4;
+            if (breach!=null && t>=7) {
+                // Dive through the horizontal breach, then flare out before combat.
+                double u=Math.min(1,(t-7)/15.), v=Math.min(1,Math.max(0,(t-22)/10.));
+                double drop=3.15*u*u*(3-2*u)-.88*v*v*(3-2*v);
+                Vec3 next=breach.add(Vec3.directionFromRotation(0,getYRot()).scale(1.4*u*u))
+                    .add(0,-drop,0);
+                Vec3 step=next.subtract(position());
+                if (step.lengthSqr()<.36 && RayFlight.clear(this,step)) setPos(next);
+            }
             entrance=dev.riftbound.Riftbound.ENTER_RAY.advance(this,entrance);
+            if (entrance==0) breach=null;
             return;
         }
         if (this instanceof RayPup pup) { pup.followOwner(); return; }

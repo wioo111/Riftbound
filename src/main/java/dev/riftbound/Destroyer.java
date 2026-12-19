@@ -47,10 +47,11 @@ public final class Destroyer extends Monster implements GeoEntity, dev.riftbound
     private int entrance;
     @Override public void handleEntityEvent(byte event) {
         if (event == dev.riftbound.Arrival.FLASH) dev.riftbound.Riftbound.ENTER_MACHINE.show(this);
+        else if (event == dev.riftbound.Arrival.PREPARE) dev.riftbound.Arrival.conceal(this);
         else super.handleEntityEvent(event);
     }
 
-    @Override public void beginArrival() { entrance=1; }
+    @Override public void beginArrival() { entrance=dev.riftbound.Arrival.prepare(this); }
 
     public static final int HEAD=0, BODY=1, TAIL=2, PROBE=3;
     static final int PARTS=36, MAX_PROBES=4;

@@ -51,10 +51,11 @@ public final class EidolonWyrm extends Monster implements GeoEntity, dev.riftbou
     private int entrance;
     @Override public void handleEntityEvent(byte event) {
         if (event == dev.riftbound.Arrival.FLASH) dev.riftbound.Riftbound.ENTER_ABYSS.show(this);
+        else if (event == dev.riftbound.Arrival.PREPARE) dev.riftbound.Arrival.conceal(this);
         else super.handleEntityEvent(event);
     }
 
-    @Override public void beginArrival() { entrance=1; }
+    @Override public void beginArrival() { entrance=dev.riftbound.Arrival.prepare(this); }
 
     public static final int PARTS=16;
     public static final double SPACING=1.52;

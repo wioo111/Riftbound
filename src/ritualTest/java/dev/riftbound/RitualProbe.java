@@ -57,6 +57,29 @@ public final class RitualProbe {
         }
         if(result.consumesAction()!=pass || stack.getCount()!=(pass?1:2)) throw new AssertionError(item);
     }
+    static void dive(ServerLevel world,boolean blocked) {
+        var ray=Riftbound.RAY.get().create(world);
+        ray.moveTo(8.5,132,8.5,0,0);
+        if(!world.addFreshEntity(ray)) throw new AssertionError("Ray placement");
+        var barrier=new BlockPos(8,130,9);
+        if(blocked) world.setBlockAndUpdate(barrier,Blocks.STONE.defaultBlockState());
+        ray.beginArrival();
+        double bottom=132;
+        for(int i=0;i<36;i++) {
+            var old=ray.position();
+            ray.customServerAiStep();
+            if(!world.noCollision(ray,ray.getBoundingBox().deflate(.001)) ||
+                old.distanceToSqr(ray.position())>.36 || i<11 && ray.getY()!=132)
+                throw new AssertionError("Breach collision or timing at "+i);
+            bottom=Math.min(bottom,ray.getY());
+        }
+        if(blocked ? bottom<131 : Math.abs(bottom-128.85)>.01 || Math.abs(ray.getY()-129.73)>.01)
+            throw new AssertionError("Breach bottom "+bottom+" final "+ray.position());
+        System.out.println("DIVE PASS blocked="+blocked+" bottom="+bottom+" final="+ray.position());
+        ray.discard();
+        if(blocked) world.setBlockAndUpdate(barrier,Blocks.AIR.defaultBlockState());
+    }
+
     static void responses(ServerLevel w) {
         var p=new net.minecraftforge.common.util.FakePlayer(w,FakePlayerFactory.getMinecraft(w).getGameProfile());
         var target=net.minecraft.world.entity.EntityType.ZOMBIE.create(w);
@@ -136,6 +159,8 @@ public final class RitualProbe {
             var w=server.overworld();
             w.getChunk(0,0);
             responses(w);
+            dive(w,false);
+            dive(w,true);
             w.setDayTime(15000);
             w.setBlockAndUpdate(FLOOR,Blocks.STONE.defaultBlockState());
             var rock=FLOOR.east(3);

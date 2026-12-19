@@ -23,7 +23,8 @@ ROUTES=[
 FULL=[0,1,2,3,9,4,5,6,7,8]
 REPEAT=[9,1,7]
 
-def prepare(header,repeat,effects=False):
+def prepare(header,repeat,effects=False,spatial=False,side=False):
+    effects=effects or spatial or side
     # Start with a world header only. No player data, entities, chunks or datapacks from another world.
     if header.name!='level.dat' or not header.resolve().is_relative_to((ROOT/'.local/ritual-test').resolve()):
         raise ValueError('Expected a dedicated ritual-lab world header')
@@ -48,7 +49,7 @@ def prepare(header,repeat,effects=False):
         *[f'item replace entity @s hotbar.{i} with riftbound:{item} 2' for i,(item,*_) in enumerate(ROUTES[:9])],
         'scoreboard objectives add qa dummy','scoreboard players set @s qa 0'])
     tick=['execute as @a[tag=!ritual_setup] at @s run function qa:setup','scoreboard players add @a qa 1']
-    order=REPEAT if repeat else FULL
+    order=[0,2] if side else REPEAT if repeat else FULL
     for index,i in enumerate(order):
         item,boss,biome,angle=ROUTES[i]
         prev=f',tag=seen{order[index-1]}' if index else ''
@@ -60,6 +61,11 @@ def prepare(header,repeat,effects=False):
             seen.append(f'tp @s ~ ~ ~ facing entity @e[type=riftbound:{boss},limit=1,sort=nearest] eyes')
         if effects and i in (0,2,4,5,6,8,9):
             seen.append(f'tp @s 8.5 ~ 3.5 facing entity @e[type=riftbound:{boss},limit=1,sort=nearest] feet')
+        if spatial or side:
+            if i==2: seen[2]='scoreboard players set @s qa -235'
+            if i in (7,8): seen.append(f'tp @s ~ ~ ~ facing entity @e[type=riftbound:{boss},limit=1,sort=nearest] eyes')
+            if i==8: seen.append('tp @s 8.5 120 2.5 0 -10')
+            if side: seen.append(f'tp @s 16.5 120 11.5 facing entity @e[type=riftbound:{boss},limit=1,sort=nearest] feet')
         write(f'seen{i}',seen)
         cmds=[f'tag @s add ready{i}','kill @e[type=!minecraft:player]','time set '+('12000' if i==2 else '15000')]
         y=30 if i in (6,7) else 120
@@ -76,10 +82,13 @@ def prepare(header,repeat,effects=False):
         cmds.extend([end+f'tp @s 8.5 {y} 8.5 {angle}',f'say RITUAL_STAGE {item}'])
         cmds.extend(f'item replace entity @s hotbar.{slot} with riftbound:{item} 2' for slot in range(9))
         write(f'stage{i}',cmds)
-    if effects:
+    if effects and not side:
         tick.extend(['execute as @a[tag=seen6,tag=!ready7,scores={qa=-46}] at @s run tp @s ~ ~ ~ ~180 0',
                      'execute as @a[tag=seen2,tag=!ready3,scores={qa=-48}] at @s run tp @s ~ ~ ~ ~ -55',
                      'execute as @a[tag=seen8,scores={qa=-36}] at @s run tp @s ~ ~ ~ ~ -55'])
+    if spatial:
+        tick=[line.replace('qa=-48','qa=-205').replace('qa=-36','qa=-25') for line in tick]
+        tick.append('execute as @a[tag=seen2,tag=!ready3,scores={qa=-194..-120}] at @s run tp @s ~ ~ ~ 0 16')
     write('tick',tick)
     return instance
 
@@ -89,5 +98,7 @@ if __name__=='__main__':
     mode=cli.add_mutually_exclusive_group()
     mode.add_argument('--repeat',action='store_true')
     mode.add_argument('--effects',action='store_true')
+    mode.add_argument('--spatial',action='store_true')
+    mode.add_argument('--side',action='store_true')
     args=cli.parse_args()
-    print(prepare(args.header,args.repeat,args.effects))
+    print(prepare(args.header,args.repeat,args.effects,args.spatial,args.side))

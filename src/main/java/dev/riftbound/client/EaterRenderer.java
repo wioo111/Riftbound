@@ -10,10 +10,9 @@ import net.minecraftforge.client.event.EntityRenderersEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import software.bernie.geckolib.model.GeoModel;
-import software.bernie.geckolib.renderer.GeoEntityRenderer;
 
 @Mod.EventBusSubscriber(modid=Riftbound.ID,bus=Mod.EventBusSubscriber.Bus.MOD,value=Dist.CLIENT)
-public final class EaterRenderer extends GeoEntityRenderer<Eater> {
+public final class EaterRenderer extends ArrivalRenderer<Eater> {
     @SubscribeEvent public static void register(EntityRenderersEvent.RegisterRenderers e) {
         e.registerEntityRenderer(Riftbound.SPIT.get(),EaterRenderer::new);
         e.registerEntityRenderer(Riftbound.EATER.get(),EaterRenderer::new);
