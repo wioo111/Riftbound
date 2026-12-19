@@ -1,0 +1,11 @@
+PROGRESSION_PROBE command=12001 seed
+PROGRESSION_PROBE command=1 execute in minecraft:overworld run execute if biome 352 42 -544 minecraft:deep_cold_ocean
+PROGRESSION_PROBE command=1 execute in minecraft:overworld run execute if block 352 42 -544 minecraft:water
+[19:26:39] [Server thread/INFO] [minecraft/MinecraftServer]: Set the time to 18000
+PROGRESSION_PROBE command=18000 time set 18000
+[19:26:50] [Server thread/INFO] [minecraft/MinecraftServer]: Adult Eidolon Wyrm has the following entity data: [I; -12983406, 310725476, -1969682608, -99409896]
+[19:27:25] [Server thread/INFO] [minecraft/MinecraftServer]: Dev was slain by Adult Eidolon Wyrm
+[19:27:25] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Dev was slain by Adult Eidolon Wyrm
+[19:27:31] [Server thread/INFO] [minecraft/MinecraftServer]: The time is 18000
+PROGRESSION_PROBE command=18000 time query daytime
+[19:27:32] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
