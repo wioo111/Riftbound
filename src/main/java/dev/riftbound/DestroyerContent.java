@@ -120,8 +120,12 @@ public final class DestroyerContent {
             if(player instanceof ServerPlayer caster) {
                 var server=caster.serverLevel();
                 Vec3 start=caster.getEyePosition(), end=start.add(caster.getLookAngle().scale(24));
-                if(!Destroyer.loadedRay(server,start,end) || !PlayerProgression.cast(caster,stack,COST,COOLDOWN))
-                    return InteractionResultHolder.fail(stack);
+                var cast=PrismCastGate.attempt(Destroyer.loadedRay(server,start,end),
+                    () -> PlayerProgression.cast(caster,stack,COST,COOLDOWN));
+                if (cast==PrismCastGate.Outcome.WAIT_FOR_TERRAIN)
+                    caster.displayClientMessage(Component.translatableWithFallback("riftbound.prism.wait_for_terrain",
+                        "Wait for nearby terrain to load before firing the prism."),true);
+                if (cast!=PrismCastGate.Outcome.FIRED) return InteractionResultHolder.fail(stack);
                 end=server.clip(new ClipContext(start,end,ClipContext.Block.COLLIDER,ClipContext.Fluid.NONE,caster)).getLocation();
                 var target=ProjectileUtil.getEntityHitResult(server,caster,start,end,new AABB(start,end).inflate(.55),
                     e->e instanceof LivingEntity living && living.isAlive() && e instanceof Enemy && e.isPickable());

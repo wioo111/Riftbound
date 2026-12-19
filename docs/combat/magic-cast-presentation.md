@@ -16,3 +16,9 @@ Confirmed previously merged [PR #55](https://github.com/wioo111/Riftbound/pull/5
 4. Twenty simultaneous bolts for 20 seconds with source SHA and the same camera, hardware, settings and saved scene across old/new. 10 Hz client trail, +5 Hz only for the luminous star; server one or two release particle packets, one expiry packet, no flight packets added. Record frame time rather than assuming the budget is enough.
 
 Current acceptance: asset determinism and JSON bounds; Java syntax and production hit-path source preservation checked separately. No Forge build, real client/HUD, combat outcome or performance measured.
+
+## Prism readiness: terrain waiting
+
+An instant prism cast used to fail silently if the existing 24-block loaded-chunk precheck rejected it. The shooter now sees the standard Minecraft action-bar prompt “Wait for nearby terrain to load before firing the prism.” The text uses a vanilla fallback and does not need a sound/GUI packet type. No cue plays for cooldown; ordinary insufficient-mana text is unchanged. The terrain check remains before the single authoritative cast, ray trace, damage, existing real-hit feedback and durability. The check is the original rectangle of loaded chunks, even if a nearby wall would truncate the eventual ray.
+
+Integration may append riftbound.prism.wait_for_terrain to both lang JSONs: en_us uses the fallback above, zh_cn uses “附近地形正在加载，稍后再用棱镜开火。” No shared language files changed on this branch. In Forge QA, compare an unloaded-border shot with a loaded shot with insufficient mana, then relaunch into fully loaded terrain with enough mana. Record the action-bar text, HP, mana, durability, cooldown, particles and lit/waiting states. The JVM fixture independently tests the real admission branch without invoking Forge.
