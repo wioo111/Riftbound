@@ -124,6 +124,7 @@ public final class Riftbound {
         dev.riftbound.world.ancient.AncientWaystationStructure.register(bus);
         dev.riftbound.world.CorruptionSeal.register(bus);
         dev.riftbound.world.abyss.AbyssTrench.register(bus);
+        dev.riftbound.world.riftlife.RiftLife.register(bus);
         SOUNDS.register(bus);
         TYPES.register(bus);
         ITEMS.register(bus);
