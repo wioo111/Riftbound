@@ -123,7 +123,8 @@ def inspect(path, version, expected_sha, ship, exclude):
             if not should_ship:
                 stray = owned_resources(entity,names)
                 cue = ADDITION_CUE[entity]+"."
-                stray += [f"sounds.json:{key}" for key in sound_keys if key.startswith(cue)]
+                sound_prefixes = (cue, "matriarch_") if entity == "crystal_matriarch" else (cue,)
+                stray += [f"sounds.json:{key}" for key in sound_keys if key.startswith(sound_prefixes)]
                 prefixes=("riftbound."+cue,"subtitles.riftbound."+cue)
                 stray += [f"{locale}:{key}" for locale,lang in zip(("en_us","zh_cn"),languages)
                           for key in lang if key.startswith(prefixes)]

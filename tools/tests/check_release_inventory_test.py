@@ -75,6 +75,8 @@ with TemporaryDirectory() as d:
     for entry,key,data in [
         ("lang/en_us.json","subtitles.riftbound.wall.strike","stray caption"),
         ("sounds.json","wall.strike",{"sounds":[]}),
+        ("sounds.json","matriarch_warning",{"sounds":[]}),
+        ("lang/en_us.json","subtitles.riftbound.court_lord.chime","stray caption"),
     ]:
         p=root/(key+".jar")
         member="assets/riftbound/"+entry
@@ -83,4 +85,4 @@ with TemporaryDirectory() as d:
         mapping[key]=data
         fixture(p,replace={member:json.dumps(mapping).encode()})
         fail(p,"excluded but owned content")
-print("Riftbound archive inventory: actual historical baseline and 17 negative controls pass.")
+print("Riftbound archive inventory: actual historical baseline and 19 negative controls pass.")
