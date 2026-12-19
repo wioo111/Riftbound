@@ -1,6 +1,6 @@
 # #59 native acceptance: five events and safe crater generation
 
-Candidate source: PR #71 at 4f8589c5b1e5f35bdde50987619c0b116ca679a819c65a9458ce4ee8c8ec7b8b (tree 2fe62b676068d42e1160f872432e460b8f93012824968c8a4cf41b280dfc4482). If the integrated package pins a different tree, verify this commit is included without changes to event, locale and crater paths, and record the actual integrated head and installed complete JAR SHA-256. Java 17 / MC 1.20.1 / Forge 47.3.0, only that complete JAR. This recipe is unexecuted. Dedicated native server can verify persistence and active lifecycle; a real matching client is required to attest moon texture, action-bar readability, cues and item pickup.
+Candidate source: PR #71 at f41b4e51b361f2853c4e8fc85ab3603e74aae5d39bce8bbee6b781a7a524f05f (tree 51e78283e60bd871a0e7e3d7bda390ae2c633dc5b1457e473491c72df84e17e3). If the integrated package pins a different tree, verify this commit is included without changes to event, locale and crater paths, and record the actual integrated head and installed complete JAR SHA-256. Java 17 / MC 1.20.1 / Forge 47.3.0, only that complete JAR. This recipe is unexecuted. Dedicated native server can verify persistence and active lifecycle; a real matching client is required to attest moon texture, action-bar readability, cues and item pickup.
 
 ## Start and receipts
 
