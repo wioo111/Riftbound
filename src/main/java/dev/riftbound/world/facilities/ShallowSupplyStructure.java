@@ -44,7 +44,8 @@ public final class ShallowSupplyStructure extends Structure {
         return true;
     }
     @Override protected Optional<GenerationStub> findGenerationPoint(GenerationContext c){
-        var pos=new BlockPos(c.chunkPos().getMiddleBlockX(),-1,c.chunkPos().getMiddleBlockZ());
+        // The solid deck replaces the top seabed layer; the first swim block sits above it.
+        var pos=new BlockPos(c.chunkPos().getMiddleBlockX(),0,c.chunkPos().getMiddleBlockZ());
         var result=JigsawPlacement.addPieces(c,pool,Optional.empty(),1,pos,false,
             Optional.of(Heightmap.Types.OCEAN_FLOOR_WG),17);
         if(result.isEmpty())return Optional.empty();
