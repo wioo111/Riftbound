@@ -224,5 +224,10 @@
   "arrival.riftbound.run": "保持疾跑 · %1$s %2$s 秒",
   "arrival.riftbound.away": "背对巨脑 · %1$s %2$s 秒",
   "arrival.riftbound.dive": "潜入水下 · %1$s %2$s 秒",
-  "arrival.riftbound.success": "共鸣成功 · %1$s %2$s 秒"
+  "arrival.riftbound.success": "共鸣成功 · %1$s %2$s 秒",
+  "entity.riftbound.wall_of_flesh": "血肉墙",
+  "riftbound.wall.warning": "熔岩边开始震动，沿开阔通道后撤。",
+  "riftbound.wall.unavailable": "这里暂时无法开战。确认熔岩旁有开阔退路，恶魂之泪未消耗。",
+  "riftbound.wall.victory": "熔岩安静了",
+  "riftbound.wall.victory.description": "击败血肉墙。"
 }

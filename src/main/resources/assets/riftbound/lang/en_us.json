@@ -224,5 +224,10 @@
   "arrival.riftbound.run": "Sprint · %1$s %2$ss",
   "arrival.riftbound.away": "Turn away from the brain · %1$s %2$ss",
   "arrival.riftbound.dive": "Submerge · %1$s %2$ss",
-  "arrival.riftbound.success": "Resonance · %1$s %2$ss"
+  "arrival.riftbound.success": "Resonance · %1$s %2$ss",
+  "entity.riftbound.wall_of_flesh": "Wall of Flesh",
+  "riftbound.wall.warning": "The lava bank trembles. Fall back along the open lane.",
+  "riftbound.wall.unavailable": "This lane is not ready. Leave a clear route beside the lava; your ghast tear was not consumed.",
+  "riftbound.wall.victory": "The Lava Falls Silent",
+  "riftbound.wall.victory.description": "Defeat the Wall of Flesh."
 }
