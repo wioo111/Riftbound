@@ -131,7 +131,7 @@ public final class WallOfFlesh extends Monster implements GeoEntity {
             entityData.set(RAGE_CUE,next.next().committedRage());
             if (next.next().mode()==WallRules.Move.WINDUP && inFront) {
                 telegraph=quarry.getEyePosition();
-                server.playSound(null,blockPosition(),WallContent.WARNING.get(),SoundSource.HOSTILE,1.0f,.73f);
+                server.playSound(null,blockPosition(),WallContent.WARNING.get(),SoundSource.HOSTILE,1.0f,next.next().committedRage() ? 1.30f : 1.0f);
                 signal(server,position().add(0,getBbHeight()*.82,0),telegraph,false);
             }
         }
@@ -163,7 +163,8 @@ public final class WallOfFlesh extends Monster implements GeoEntity {
         if (telegraph==null || !targetable(quarry)) return;
         Vec3 from=position().add(0,getBbHeight()*(lower?.25:.82),0);
         Vec3 end=signal(level,from,telegraph,true), ray=end.subtract(from);
-        level.playSound(null,blockPosition(),WallContent.STRIKE.get(),SoundSource.HOSTILE,.8f,lower?.76f:1.04f);
+        if (ray.lengthSqr() > 1.0e-8)
+            level.playSound(null,blockPosition(),WallContent.STRIKE.get(),SoundSource.HOSTILE,.8f,lower?.76f:1.04f);
         Vec3 sample=quarry.getBoundingBox().getCenter().add(0,.23,0).subtract(from);
         if (WallRules.pulseHits(ray.x,ray.y,ray.z,sample.x,sample.y,sample.z,.79))
             quarry.hurt(damageSources().mobAttack(this),lower ? 5f : 7f);
