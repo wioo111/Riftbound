@@ -18,5 +18,9 @@ final class ConduitFrameLayout {
         OFFSETS = List.copyOf(offsets);
     }
 
+    static boolean canonicalHorizontalGap(int dx, int dy, int dz) {
+        return dy == 0 && ((Math.abs((long)dx) == 2 && dz == 0) || (dx == 0 && Math.abs((long)dz) == 2));
+    }
+
     private ConduitFrameLayout() {}
 }

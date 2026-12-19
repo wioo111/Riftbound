@@ -23,6 +23,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.ConduitBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.saveddata.SavedData;
+import net.minecraft.world.level.levelgen.structure.PoolElementStructurePiece;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.common.util.FakePlayer;
@@ -36,6 +37,10 @@ import net.minecraftforge.fml.common.Mod;
 @Mod.EventBusSubscriber(modid = Riftbound.ID)
 public final class TidalEcho {
     private static final ResourceLocation TRENCH = new ResourceLocation(Riftbound.ID, "abyss_trench");
+    private static final String TRENCH_TEMPLATE = "riftbound:abyss/trench", THERMAL_TEMPLATE = "riftbound:abyss/thermal";
+    private static final BlockPos TEMPLATE_CORE = new BlockPos(25, 13, 6);
+    private static final BlockPos TEMPLATE_GAP = new BlockPos(25, 13, 8);
+    private static final BlockPos FRAME_FINGERPRINT = new BlockPos(25, 13, 4);
     private static final int MAX = 8, POLL = 20, PULSE = 100;
 
     private TidalEcho() {}
@@ -47,18 +52,14 @@ public final class TidalEcho {
                 || person.isCreative() || person.isSpectator() || !frame(event.getPlacedBlock())
                 || event.getPos().getY() > level.getSeaLevel() - 5) return;
         BlockPos placed = event.getPos();
-        if (!insideLoadedTrench(level, placed)) return;
-        for (var offset : ConduitFrameLayout.OFFSETS) {
-            BlockPos core = placed.offset(-offset.x(), -offset.y(), -offset.z());
-            var chunk = level.getChunkSource().getChunkNow(core.getX() >> 4, core.getZ() >> 4);
-            if (chunk == null || !chunk.getBlockState(core).is(Blocks.CONDUIT)
-                    || !(chunk.getBlockEntity(core) instanceof ConduitBlockEntity conduit)
-                    || conduit.isActive() || !insideLoadedTrench(level, core)) continue;
-            Data data = Data.get(level);
-            if (data.entries.size() < MAX && data.entries.putIfAbsent(core.immutable(),
-                    new Period(level.getGameTime() + TidalEchoClock.WAIT, false)) == null) data.setDirty();
-            return; // At most one natural core is watched per original placement.
-        }
+        BlockPos core = naturalCoreForGap(level, placed);
+        if (core == null) return;
+        var chunk = level.getChunkSource().getChunkNow(core.getX() >> 4, core.getZ() >> 4);
+        if (chunk == null || !chunk.getBlockState(core).is(Blocks.CONDUIT)
+                || !(chunk.getBlockEntity(core) instanceof ConduitBlockEntity conduit) || conduit.isActive()) return;
+        Data data = Data.get(level);
+        if (data.entries.size() < MAX && data.entries.putIfAbsent(core,
+                new Period(level.getGameTime() + TidalEchoClock.WAIT, false, placed.immutable())) == null) data.setDirty();
     }
 
     private static boolean frame(BlockState state) {
@@ -79,8 +80,11 @@ public final class TidalEcho {
             var step = TidalEchoClock.check(now, period.expiry(), period.active(), TidalEchoClock.Core.UNLOADED);
             if (step != TidalEchoClock.Step.STOP) {
                 var chunk = level.getChunkSource().getChunkNow(pos.getX() >> 4, pos.getZ() >> 4);
-                if (chunk == null) continue;
-                var core = !chunk.getBlockState(pos).is(Blocks.CONDUIT) ? TidalEchoClock.Core.ABSENT
+                var gap = period.gap();
+                var gapChunk = level.getChunkSource().getChunkNow(gap.getX() >> 4, gap.getZ() >> 4);
+                if (chunk == null || gapChunk == null) continue;
+                var core = !chunk.getBlockState(pos).is(Blocks.CONDUIT) || !frame(gapChunk.getBlockState(gap))
+                    ? TidalEchoClock.Core.ABSENT
                     : chunk.getBlockEntity(pos) instanceof ConduitBlockEntity conduit && conduit.isActive()
                         ? TidalEchoClock.Core.ACTIVE : TidalEchoClock.Core.INACTIVE;
                 step = TidalEchoClock.check(now, period.expiry(), period.active(), core);
@@ -91,7 +95,7 @@ public final class TidalEcho {
                 it.remove();
                 changed = true;
             } else if (step == TidalEchoClock.Step.START) {
-                entry.setValue(new Period(now + TidalEchoClock.ACTIVE, true));
+                entry.setValue(new Period(now + TidalEchoClock.ACTIVE, true, period.gap()));
                 changed = true;
                 pulse(level, pos);
             }
@@ -117,25 +121,36 @@ public final class TidalEcho {
         }
     }
 
-    private static boolean insideLoadedTrench(ServerLevel level, BlockPos pos) {
+    private static BlockPos naturalCoreForGap(ServerLevel level, BlockPos placed) {
         var type = level.registryAccess().registryOrThrow(Registries.STRUCTURE).get(TRENCH);
         var chunks = level.getChunkSource();
-        var chunk = chunks.getChunkNow(pos.getX() >> 4, pos.getZ() >> 4);
-        if (type == null || chunk == null) return false;
+        var chunk = chunks.getChunkNow(placed.getX() >> 4, placed.getZ() >> 4);
+        if (type == null || chunk == null) return null;
         var refs = chunk.getReferencesForStructure(type);
-        if (refs.size() > 8) return false;
+        if (refs.size() > 8) return null;
         for (var it = refs.iterator(); it.hasNext();) {
             long ref = it.nextLong();
             var root = chunks.getChunkNow(ChunkPos.getX(ref), ChunkPos.getZ(ref));
             if (root == null) continue;
             var start = root.getStartForStructure(type);
-            if (start == null || !start.isValid() || start.getPieces().size() > 64) continue;
-            for (var piece : start.getPieces()) if (piece.getBoundingBox().isInside(pos)) return true;
+            if (start == null || !start.isValid() || start.getPieces().size() != 1
+                    || !(start.getPieces().get(0) instanceof PoolElementStructurePiece piece)) continue;
+            var box = piece.getBoundingBox();
+            if (!box.isInside(placed) || !placed.equals(LoadedTemplateAnchor.world(piece, TEMPLATE_GAP))) continue;
+            String template = LoadedTemplateAnchor.templateId(level, piece);
+            if (!TRENCH_TEMPLATE.equals(template) && !THERMAL_TEMPLATE.equals(template)) continue;
+            BlockPos core = LoadedTemplateAnchor.world(piece, TEMPLATE_CORE);
+            if (!box.isInside(core)) continue;
+            // The pre-conduit 0.12 templates reused these IDs; the native support/frame distinguish them.
+            var footprint = LoadedTemplateAnchor.world(piece, FRAME_FINGERPRINT);
+            var frameChunk = chunks.getChunkNow(footprint.getX() >> 4, footprint.getZ() >> 4);
+            if (chunk.getBlockState(placed.below()).is(Blocks.SHROOMLIGHT) && frameChunk != null
+                    && frameChunk.getBlockState(footprint).is(Blocks.PRISMARINE)) return core;
         }
-        return false;
+        return null;
     }
 
-    private record Period(long expiry, boolean active) {}
+    private record Period(long expiry, boolean active, BlockPos gap) {}
 
     private static final class Data extends SavedData {
         final LinkedHashMap<BlockPos, Period> entries = new LinkedHashMap<>();
@@ -149,9 +164,13 @@ public final class TidalEcho {
             var saved = tag.getList("Cores", Tag.TAG_COMPOUND);
             for (int i = 0; i < saved.size() && i < MAX; i++) {
                 var nbt = saved.getCompound(i);
-                if (nbt.contains("Pos", Tag.TAG_LONG) && nbt.contains("Expiry", Tag.TAG_LONG) && nbt.getLong("Expiry") > 0)
-                    data.entries.putIfAbsent(BlockPos.of(nbt.getLong("Pos")),
-                        new Period(nbt.getLong("Expiry"), nbt.getBoolean("Active")));
+                if (!nbt.contains("Pos", Tag.TAG_LONG) || !nbt.contains("Gap", Tag.TAG_LONG)
+                        || !nbt.contains("Expiry", Tag.TAG_LONG) || nbt.getLong("Expiry") <= 0) continue;
+                var core = BlockPos.of(nbt.getLong("Pos"));
+                var gap = BlockPos.of(nbt.getLong("Gap"));
+                if (ConduitFrameLayout.canonicalHorizontalGap(gap.getX() - core.getX(), gap.getY() - core.getY(),
+                        gap.getZ() - core.getZ())) data.entries.putIfAbsent(core,
+                    new Period(nbt.getLong("Expiry"), nbt.getBoolean("Active"), gap));
             }
             return data;
         }
@@ -161,6 +180,7 @@ public final class TidalEcho {
             entries.forEach((pos, period) -> {
                 var nbt = new CompoundTag();
                 nbt.putLong("Pos", pos.asLong());
+                nbt.putLong("Gap", period.gap().asLong());
                 nbt.putLong("Expiry", period.expiry());
                 nbt.putBoolean("Active", period.active());
                 saved.add(nbt);

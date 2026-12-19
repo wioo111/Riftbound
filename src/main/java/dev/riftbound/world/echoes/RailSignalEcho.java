@@ -16,14 +16,12 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.Mirror;
 import net.minecraft.world.level.block.PoweredRailBlock;
 import net.minecraft.world.level.block.RailBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.RailShape;
 import net.minecraft.world.level.levelgen.structure.PoolElementStructurePiece;
-import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.eventbus.api.Event;
@@ -109,7 +107,7 @@ public final class RailSignalEcho {
             var start = origin.getStartForStructure(structure);
             if (start == null || !start.isValid() || start.getPieces().isEmpty()
                     || !(start.getPieces().get(0) instanceof PoolElementStructurePiece root)
-                    || root.getBoundingBox().getYSpan() != 35) continue;
+                    || !"riftbound:ancient/waystation_railway".equals(LoadedTemplateAnchor.templateId(level, root))) continue;
             if (button.equals(world(root, WEST_BUTTON))) return new Query(root, true, level.getGameTime() + 1);
             if (button.equals(world(root, EAST_BUTTON))) return new Query(root, false, level.getGameTime() + 1);
         }
@@ -117,7 +115,7 @@ public final class RailSignalEcho {
     }
 
     private static BlockPos world(PoolElementStructurePiece piece, BlockPos local) {
-        return piece.getPosition().offset(StructureTemplate.transform(local, Mirror.NONE, piece.getRotation(), BlockPos.ZERO));
+        return LoadedTemplateAnchor.world(piece, local);
     }
 
     private static BlockState loadedState(ServerLevel level, BlockPos pos) {
