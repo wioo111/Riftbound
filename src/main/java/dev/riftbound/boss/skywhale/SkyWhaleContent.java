@@ -88,8 +88,9 @@ public final class SkyWhaleContent {
     static boolean usableGround(ServerLevel level, BlockPos site) {
         for(int x=-3;x<=3;x++) for(int z=-3;z<=3;z++) {
             BlockPos floor=site.offset(x,-1,z);
-            if (!level.hasChunkAt(floor) || !level.getBlockState(floor).is(Blocks.END_STONE)
-                || !level.getBlockState(floor.above()).isAir() || !level.getBlockState(floor.above(2)).isAir())
+            if (!level.hasChunkAt(floor)) return false;
+            var footing = level.getBlockState(floor);
+            if (!(footing.is(Blocks.END_STONE) || footing.is(Blocks.SMOOTH_BASALT)) || !level.getBlockState(floor.above()).isAir() || !level.getBlockState(floor.above(2)).isAir())
                 return false;
         }
         return true;
