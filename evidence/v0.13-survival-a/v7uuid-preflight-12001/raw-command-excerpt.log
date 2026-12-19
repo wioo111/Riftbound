@@ -1,0 +1,25 @@
+[16:39:54] [Server thread/INFO] [minecraft/MinecraftServer]: Froststone Guardian has the following entity data: [I; 900963221, 736054329, -1822535144, -924811283]
+[16:39:54] [Server thread/INFO] [minecraft/MinecraftServer]: Froststone Guardian has the following entity data: [I; 1396082207, -570471812, -1776221116, 2011287043]
+PROGRESSION_PROBE command=2 execute in minecraft:overworld run execute as @e[tag=bench_trial,x=-24,y=104,z=-24,dx=48,dy=47,dz=48] run data get entity @s UUID
+[16:39:54] [Server thread/INFO] [minecraft/MinecraftServer]: Killed 2 entities
+[16:39:54] [Server thread/INFO] [minecraft/MinecraftServer]: Killed 3 entities
+PROGRESSION_PROBE command=3 execute in minecraft:overworld run kill @e[type=riftbound:deerclops,x=-24,y=104,z=-24,dx=48,dy=47,dz=48]
+PROGRESSION_PROBE command=0 execute in minecraft:overworld run execute unless entity @e[type=riftbound:deerclops,x=-24,y=104,z=-24,dx=48,dy=47,dz=48]
+PROGRESSION_PROBE command=0 execute in minecraft:overworld run execute unless entity @e[type=riftbound:deerclops,x=-24,y=104,z=-24,dx=48,dy=47,dz=48]
+PROGRESSION_PROBE command=0 execute in minecraft:overworld run execute unless entity @e[type=riftbound:deerclops,x=-24,y=104,z=-24,dx=48,dy=47,dz=48]
+PROGRESSION_PROBE command=0 execute in minecraft:overworld run execute unless entity @e[type=riftbound:deerclops,x=-24,y=104,z=-24,dx=48,dy=47,dz=48]
+PROGRESSION_PROBE command=0 execute in minecraft:overworld run execute unless entity @e[type=riftbound:deerclops,x=-24,y=104,z=-24,dx=48,dy=47,dz=48]
+PROGRESSION_PROBE command=0 execute in minecraft:overworld run execute unless entity @e[type=riftbound:deerclops,x=-24,y=104,z=-24,dx=48,dy=47,dz=48]
+PROGRESSION_PROBE command=0 execute in minecraft:overworld run execute unless entity @e[type=riftbound:deerclops,x=-24,y=104,z=-24,dx=48,dy=47,dz=48]
+PROGRESSION_PROBE command=0 execute in minecraft:overworld run execute unless entity @e[type=riftbound:deerclops,x=-24,y=104,z=-24,dx=48,dy=47,dz=48]
+PROGRESSION_PROBE command=0 execute in minecraft:overworld run execute unless entity @e[type=riftbound:deerclops,x=-24,y=104,z=-24,dx=48,dy=47,dz=48]
+PROGRESSION_PROBE command=0 execute in minecraft:overworld run execute unless entity @e[type=riftbound:deerclops,x=-24,y=104,z=-24,dx=48,dy=47,dz=48]
+PROGRESSION_PROBE command=0 execute in minecraft:overworld run execute unless entity @e[type=riftbound:deerclops,x=-24,y=104,z=-24,dx=48,dy=47,dz=48]
+PROGRESSION_PROBE command=0 execute in minecraft:overworld run execute unless entity @e[type=riftbound:deerclops,x=-24,y=104,z=-24,dx=48,dy=47,dz=48]
+PROGRESSION_PROBE command=0 execute in minecraft:overworld run execute unless entity @e[type=riftbound:deerclops,x=-24,y=104,z=-24,dx=48,dy=47,dz=48]
+PROGRESSION_PROBE command=0 execute in minecraft:overworld run execute unless entity @e[type=riftbound:deerclops,x=-24,y=104,z=-24,dx=48,dy=47,dz=48]
+PROGRESSION_PROBE command=0 execute in minecraft:overworld run execute unless entity @e[type=riftbound:deerclops,x=-24,y=104,z=-24,dx=48,dy=47,dz=48]
+PROGRESSION_PROBE command=0 execute in minecraft:overworld run execute unless entity @e[type=riftbound:deerclops,x=-24,y=104,z=-24,dx=48,dy=47,dz=48]
+PROGRESSION_PROBE command=0 execute in minecraft:overworld run execute unless entity @e[type=riftbound:deerclops,x=-24,y=104,z=-24,dx=48,dy=47,dz=48]
+PROGRESSION_PROBE command=0 execute in minecraft:overworld run execute unless entity @e[type=riftbound:deerclops,x=-24,y=104,z=-24,dx=48,dy=47,dz=48]
+[16:40:12] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
