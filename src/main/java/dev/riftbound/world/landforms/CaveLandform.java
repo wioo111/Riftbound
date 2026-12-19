@@ -2,6 +2,7 @@ package dev.riftbound.world.landforms;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.server.level.WorldGenRegion;
 import net.minecraft.tags.BiomeTags;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.level.WorldGenLevel;
@@ -36,7 +37,8 @@ final class CaveLandform extends Feature<NoneFeatureConfiguration> {
 
     @Override
     public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> ctx) {
-        WorldGenLevel level = ctx.level();
+        // Only the chunk decoration stage may cut terrain. Reject /place and any live-world feature call.
+        if (!(ctx.level() instanceof WorldGenRegion level)) return false;
         int originalY = ctx.origin().getY();
         int lo = Math.max(CRYSTAL_MIN_Y, level.getMinBuildHeight() + 3);
         int hi = Math.min(CRYSTAL_MAX_Y, level.getMaxBuildHeight() - 7);
