@@ -61,6 +61,56 @@ final class CaveLandform extends Feature<NoneFeatureConfiguration> {
             : biome.is(BiomeTags.IS_OVERWORLD);
     }
 
+
+    private static int crown(int x, int z) {
+        return x == 2 || x == 13 || z == 2 || z == 10 ? 3 : 5;
+    }
+
+    private static boolean cavity(int x, int y, int z) {
+        if (y < 1 || x < 2 || x > 13 || z < 2) return false;
+        if (z == 11) return x >= 7 && x <= 8 && y <= 3;
+        return z <= 10 && y <= crown(x, z);
+    }
+
+    private static boolean basin(int x, int z) {
+        return x >= 5 && x <= 10 && z >= 4 && z <= 8;
+    }
+
+    private static boolean dryStoneOrAir(WorldGenLevel level, BlockPos p) {
+        var s = level.getBlockState(p);
+        return s.getFluidState().isEmpty() && (s.isAir() || s.is(BlockTags.BASE_STONE_OVERWORLD));
+    }
+
+    private boolean maskFits(WorldGenLevel level, BlockPos base, int facing) {
+        // Protect the terrain actually changed and the direct fluid-facing boundary.
+        // Remote corners of the old rectangular envelope are no longer sampled.
+        for (int x = 1; x <= 14; x++) for (int z = 1; z <= 12; z++) {
+            boolean chamberFloor = x >= 2 && x <= 13 && z >= 2 && z <= 10;
+            boolean throatFloor = x >= 7 && x <= 8 && z == 11;
+            if ((chamberFloor || throatFloor) && !rock(level, at(base, facing, x, 0, z))) return false;
+            for (int y = 1; y <= 6; y++) {
+                boolean cut = cavity(x, y, z);
+                if (!cut && !cavity(x - 1, y, z) && !cavity(x + 1, y, z)
+                        && !cavity(x, y + 1, z) && !cavity(x, y - 1, z)
+                        && !cavity(x, y, z - 1) && !cavity(x, y, z + 1)) continue;
+                BlockPos p = at(base, facing, x, y, z);
+                // Keep supported crystal and light anchor positions safe to replace, not freestanding additions in a fissure.
+                boolean crystal = (x == 3 || x == 12) && (z == 3 || z == 6 || z == 9) && y <= 2;
+                boolean light = x == 8 && y == 4 && (z == 4 || z == 9);
+                if (crystal || light ? !rock(level, p) : !dryStoneOrAir(level, p)) return false;
+            }
+        }
+        if (!lake) return true;
+        for (int x = 4; x <= 11; x++) for (int z = 3; z <= 9; z++) {
+            if (!basin(x, z) && !basin(x - 1, z) && !basin(x + 1, z)
+                    && !basin(x, z - 1) && !basin(x, z + 1)) continue;
+            // Lowered sources need an intact bottom and all horizontal retaining sides,
+            // including the cut beneath the walkable calcite exit step.
+            for (int y = -3; y <= 0; y++) if (!rock(level, at(base, facing, x, y, z))) return false;
+        }
+        return true;
+    }
+
     private boolean build(WorldGenLevel level, BlockPos base, int facing, boolean write) {
         // Y=0 is the shore/walk floor; open four blocks into the old cave, never create the old cave.
         if (!write) {
@@ -72,15 +122,11 @@ final class CaveLandform extends Feature<NoneFeatureConfiguration> {
                 for (int y = 1; y <= 2; y++)
                     if (!dryAir(level, at(base, facing, x, y, z))) return false;
             }
-            for (int x = 1; x <= 14; x++) for (int z = 1; z <= 11; z++) {
-                for (int y = lake ? -3 : 0; y <= 6; y++)
-                    if (!rock(level, at(base, facing, x, y, z))) return false;
-            }
-            return true;
+            return maskFits(level, base, facing);
         }
 
         for (int x = 2; x <= 13; x++) for (int z = 2; z <= 10; z++) {
-            int crown = x == 2 || x == 13 || z == 2 || z == 10 ? 3 : 5;
+            int crown = crown(x, z);
             for (int y = 1; y <= crown; y++)
                 level.setBlock(at(base, facing, x, y, z), Blocks.CAVE_AIR.defaultBlockState(), 2);
         }
