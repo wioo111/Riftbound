@@ -68,6 +68,27 @@ public final class Riftbound {
     private static RegistryObject<SoundEvent> tone(String id) {
         return SOUNDS.register(id,()->SoundEvent.createVariableRangeEvent(new ResourceLocation(ID,id)));
     }
+    public static final Arrival ENTER_FROST = new Arrival("frost",tone("arrival_frost"),
+        net.minecraft.core.particles.ParticleTypes.SNOWFLAKE,36);
+    public static final Arrival ENTER_RAY = new Arrival("ray",tone("arrival_ray"),
+        net.minecraft.core.particles.ParticleTypes.END_ROD,32);
+    public static final Arrival ENTER_EYE = new Arrival("eye",tone("arrival_eye"),
+        net.minecraft.core.particles.ParticleTypes.CRIT,30);
+    public static final Arrival ENTER_DEER = new Arrival("deer",tone("arrival_deer"),
+        net.minecraft.core.particles.ParticleTypes.CLOUD,42);
+    public static final Arrival ENTER_SLIME = new Arrival("slime",tone("arrival_slime"),
+        net.minecraft.core.particles.ParticleTypes.ITEM_SLIME,30);
+    public static final Arrival ENTER_EATER = new Arrival("eater",tone("arrival_eater"),
+        net.minecraft.core.particles.ParticleTypes.PORTAL,38);
+    public static final Arrival ENTER_BRAIN = new Arrival("brain",tone("arrival_brain"),
+        net.minecraft.core.particles.ParticleTypes.CRIMSON_SPORE,36);
+    public static final Arrival ENTER_MACHINE = new Arrival("machine",tone("arrival_machine"),
+        net.minecraft.core.particles.ParticleTypes.ELECTRIC_SPARK,40);
+    public static final Arrival ENTER_ABYSS = new Arrival("abyss",tone("arrival_abyss"),
+        net.minecraft.core.particles.ParticleTypes.BUBBLE,40);
+    public static final Arrival ENTER_MOON = new Arrival("moon",tone("arrival_moon"),
+        net.minecraft.core.particles.ParticleTypes.REVERSE_PORTAL,52);
+
     public static final RegistryObject<SoundEvent> LOCK=tone("ray_lock"), CALL=tone("ray_call"),
         SHED=tone("ray_molt"), RUSH=tone("ray_rush");
 

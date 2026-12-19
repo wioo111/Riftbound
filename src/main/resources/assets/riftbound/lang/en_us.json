@@ -202,5 +202,20 @@
   "item.minecraft.potion.effect.mana_expansion": "Potion of Mana Expansion",
   "item.minecraft.splash_potion.effect.mana_expansion": "Splash Potion of Mana Expansion",
   "item.minecraft.lingering_potion.effect.mana_expansion": "Lingering Potion of Mana Expansion",
-  "item.minecraft.tipped_arrow.effect.mana_expansion": "Arrow of Mana Expansion"
+  "item.minecraft.tipped_arrow.effect.mana_expansion": "Arrow of Mana Expansion",
+  "riftbound.arrival_frost": "Ice fractures and fists land",
+  "riftbound.arrival_ray": "Rift Ray unfurls its wings",
+  "riftbound.arrival_eye": "Iris contracts with a wet tremor",
+  "riftbound.arrival_deer": "Heavy steps and an antlered roar",
+  "riftbound.arrival_slime": "Gel coalesces and a crown bounces",
+  "riftbound.arrival_eater": "Rock tears and jaws snap",
+  "riftbound.arrival_brain": "Twin lobes pulse and unfold",
+  "riftbound.arrival_machine": "Gears lock and an arc discharges",
+  "riftbound.arrival_abyss": "A deep call and flaring gills",
+  "riftbound.arrival_moon": "Celestial chord and opening palms",
+  "riftbound.attuned": "Attuned · Gain %1$s for %2$s seconds on summon",
+  "item.riftbound.worm_food.attune": "Sneak-use on crying obsidian in a Corruption Rift · %1$s for %2$s seconds at battle start",
+  "item.riftbound.bloody_spine.attune": "Sneak-use on a redstone block in a Crimson Nest · %1$s for %2$s seconds at battle start",
+  "item.riftbound.mechanical_worm.attune": "Sneak-use on a redstone lamp in an Ancient Waystation · %1$s for %2$s seconds at battle start",
+  "item.riftbound.abyssal_conch.attune": "Sneak-use on a sea lantern in an Abyss Trench · %1$s for %2$s seconds at battle start"
 }

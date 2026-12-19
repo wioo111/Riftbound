@@ -24,7 +24,10 @@ import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache
 import software.bernie.geckolib.core.animation.*;
 import software.bernie.geckolib.util.GeckoLibUtil;
 
-public final class MoonLord extends Monster implements GeoEntity {
+public final class MoonLord extends Monster implements GeoEntity, dev.riftbound.Arrival.Summoned {
+    private int entrance;
+    @Override public void beginArrival() { entrance=1; }
+
     private static final EntityDataAccessor<Integer> OPEN = SynchedEntityData.defineId(MoonLord.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> BROKEN = SynchedEntityData.defineId(MoonLord.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> GRACE = SynchedEntityData.defineId(MoonLord.class, EntityDataSerializers.INT);
@@ -140,6 +143,10 @@ public final class MoonLord extends Monster implements GeoEntity {
         setYBodyRot(getYRot());
         placeParts();
         if (!(level() instanceof ServerLevel world) || !isAlive()) return;
+        if (entrance!=0) {
+            entrance=dev.riftbound.Riftbound.ENTER_MOON.advance(this,entrance);
+            return;
+        }
         float current = getHealth();
         for (float hp : organHp) current += hp;
         bar.setProgress(current / (getMaxHealth() + MoonAnatomy.maximum(0) + MoonAnatomy.maximum(1) + MoonAnatomy.maximum(2)));
@@ -329,6 +336,7 @@ public final class MoonLord extends Monster implements GeoEntity {
             String clip = "animation.moon_lord." + CLIPS[action()];
             return state.setAndContinue(action() == DEATH ? RawAnimation.begin().thenPlayAndHold(clip) : RawAnimation.begin().thenLoop(clip));
         }));
+        controllers.add(dev.riftbound.Riftbound.ENTER_MOON.controller(this));
     }
     @Override public AnimatableInstanceCache getAnimatableInstanceCache() { return cache; }
 }

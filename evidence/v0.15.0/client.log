@@ -1,0 +1,47 @@
+[11:08:51.470] [modloading-worker-0/INFO] [net.minecraftforge.common.ForgeMod/FORGEMOD]: Forge mod loading, version 47.3.0, for MC 1.20.1 with MCP 20230612.114412
+[11:08:57.394] [Render thread/ERROR] [net.minecraftforge.registries.GameData/REGISTRIES]: Unidentified mapping from registry minecraft:block
+[11:08:57.395] [Render thread/ERROR] [net.minecraftforge.registries.GameData/REGISTRIES]: Unidentified mapping from registry minecraft:entity_type
+[11:08:57.395] [Render thread/ERROR] [net.minecraftforge.registries.GameData/REGISTRIES]: Unidentified mapping from registry minecraft:item
+[11:08:57.396] [Render thread/ERROR] [net.minecraftforge.registries.GameData/REGISTRIES]: Unidentified mapping from registry minecraft:sound_event
+[11:09:06.225] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Not Secure] [Dev] RITUAL_STAGE frost_sigil
+[11:09:07.510] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Not Secure] [Dev] RITUAL_ENTITY froststone_guardian
+[11:09:07.659] [Server thread/DEBUG] [dev.riftbound.Arrival/]: Entrance frost sound riftbound:arrival_frost at tick 96
+[11:09:07.668] [Render thread/DEBUG] [dev.riftbound.client.ArrivalModel/]: Starting entrance clip arrival.frost
+[11:09:13.019] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Not Secure] [Dev] RITUAL_STAGE worm_food
+[11:09:14.259] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Not Secure] [Dev] RITUAL_ENTITY eater_of_worlds
+[11:09:14.412] [Server thread/DEBUG] [dev.riftbound.Arrival/]: Entrance eater sound riftbound:arrival_eater at tick 231
+[11:09:14.418] [Render thread/DEBUG] [dev.riftbound.client.ArrivalModel/]: Starting entrance clip arrival.eater
+[11:09:44.285] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Not Secure] [Dev] RITUAL_STAGE sky_lure
+[11:09:45.561] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Not Secure] [Dev] RITUAL_ENTITY rift_ray
+[11:09:45.712] [Server thread/DEBUG] [dev.riftbound.Arrival/]: Entrance ray sound riftbound:arrival_ray at tick 857
+[11:09:45.732] [Render thread/DEBUG] [dev.riftbound.client.ArrivalModel/]: Starting entrance clip arrival.ray
+[11:09:51.063] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Not Secure] [Dev] RITUAL_STAGE suspicious_lens
+[11:09:52.410] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Not Secure] [Dev] RITUAL_ENTITY eye_of_cthulhu
+[11:09:52.562] [Server thread/DEBUG] [dev.riftbound.Arrival/]: Entrance eye sound riftbound:arrival_eye at tick 994
+[11:09:52.565] [Render thread/DEBUG] [dev.riftbound.client.ArrivalModel/]: Starting entrance clip arrival.eye
+[11:09:57.910] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Not Secure] [Dev] RITUAL_STAGE mechanical_worm
+[11:09:59.212] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Not Secure] [Dev] RITUAL_ENTITY the_destroyer
+[11:09:59.360] [Server thread/DEBUG] [dev.riftbound.Arrival/]: Entrance machine sound riftbound:arrival_machine at tick 1130
+[11:09:59.377] [Render thread/DEBUG] [dev.riftbound.client.ArrivalModel/]: Starting entrance clip arrival.machine
+[11:10:29.217] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Not Secure] [Dev] RITUAL_STAGE slime_crown
+[11:10:30.609] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Not Secure] [Dev] RITUAL_ENTITY king_slime
+[11:10:30.760] [Server thread/DEBUG] [dev.riftbound.Arrival/]: Entrance slime sound riftbound:arrival_slime at tick 1758
+[11:10:30.777] [Render thread/DEBUG] [dev.riftbound.client.ArrivalModel/]: Starting entrance clip arrival.slime
+[11:10:36.117] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Not Secure] [Dev] RITUAL_STAGE hostile_flare
+[11:10:42.959] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Not Secure] [Dev] RITUAL_ENTITY deerclops
+[11:10:43.111] [Server thread/DEBUG] [dev.riftbound.Arrival/]: Entrance deer sound riftbound:arrival_deer at tick 2005
+[11:10:43.114] [Render thread/DEBUG] [dev.riftbound.client.ArrivalModel/]: Starting entrance clip arrival.deer
+[11:10:48.494] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Not Secure] [Dev] RITUAL_STAGE bloody_spine
+[11:10:49.759] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Not Secure] [Dev] RITUAL_ENTITY brain_of_cthulhu
+[11:10:49.912] [Server thread/DEBUG] [dev.riftbound.Arrival/]: Entrance brain sound riftbound:arrival_brain at tick 2141
+[11:10:49.926] [Render thread/DEBUG] [dev.riftbound.client.ArrivalModel/]: Starting entrance clip arrival.brain
+[11:10:55.581] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Not Secure] [Dev] RITUAL_STAGE abyssal_conch
+[11:10:56.809] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Not Secure] [Dev] RITUAL_ENTITY eidolon_wyrm
+[11:10:56.971] [Server thread/DEBUG] [dev.riftbound.Arrival/]: Entrance abyss sound riftbound:arrival_abyss at tick 2282
+[11:10:56.988] [Render thread/DEBUG] [dev.riftbound.client.ArrivalModel/]: Starting entrance clip arrival.abyss
+[11:11:26.829] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Not Secure] [Dev] RITUAL_STAGE celestial_sigil
+[11:11:29.771] [Server thread/WARN] [net.minecraft.server.MinecraftServer/]: Can't keep up! Is the server overloaded? Running 2713ms or 54 ticks behind
+[11:11:29.778] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Not Secure] [Dev] RITUAL_ENTITY moon_lord
+[11:11:29.914] [Server thread/DEBUG] [dev.riftbound.Arrival/]: Entrance moon sound riftbound:arrival_moon at tick 2886
+[11:11:29.924] [Render thread/DEBUG] [dev.riftbound.client.ArrivalModel/]: Starting entrance clip arrival.moon
+[11:11:38.161] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage: All dimensions are saved

@@ -58,7 +58,7 @@ public final class BrainRenderer extends GeoEntityRenderer<CthulhuBrain> {
             }
         }
     }
-    private static final class Model<T extends net.minecraft.world.entity.Entity & GeoEntity> extends GeoModel<T> {
+    private static final class Model<T extends net.minecraft.world.entity.Entity & GeoEntity> extends ArrivalModel<T> {
         private final ResourceLocation geo,skin,clip;
         Model(String name) {
             geo=new ResourceLocation(Riftbound.ID,"geo/"+name+".geo.json");

@@ -26,7 +26,7 @@ public final class MoonRenderer extends GeoEntityRenderer<MoonLord> {
     }
     @Override protected float getDeathMaxRotation(MoonLord boss) { return 0; }
 
-    private static final class Model<T extends Entity & GeoEntity> extends GeoModel<T> {
+    private static final class Model<T extends Entity & GeoEntity> extends ArrivalModel<T> {
         private static final String[] ORGANS = {"forehead", "left_palm", "right_palm"};
         private final ResourceLocation geometry, texture, clips;
         Model(String id) {

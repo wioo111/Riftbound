@@ -1,0 +1,14 @@
+riftbound-0.14.0-complete.jar 3557258 e26ace069da29788e00f2ed78b422ded10b3f219d14478955f41445b8b5c0d70
+riftbound-0.15.0-complete.jar 3452232 ac3d8c0b706da18155b07ce563f9e50a414c8053498c31cdb0e3a46f40d26c0f
+PASS all 316 old assets and data entries preserved, including 77 decoded textures
+arrival.frost mono 44100Hz decoded=1.800s animation=1.800s peak=25707 rms=5996
+arrival.ray mono 44100Hz decoded=1.600s animation=1.600s peak=21370 rms=6303
+arrival.eye mono 44100Hz decoded=1.500s animation=1.500s peak=22949 rms=6537
+arrival.deer mono 44100Hz decoded=2.100s animation=2.100s peak=26372 rms=7478
+arrival.slime mono 44100Hz decoded=1.500s animation=1.500s peak=25567 rms=6398
+arrival.eater mono 44100Hz decoded=1.900s animation=1.900s peak=27590 rms=7375
+arrival.brain mono 44100Hz decoded=1.800s animation=1.800s peak=24241 rms=7789
+arrival.machine mono 44100Hz decoded=2.000s animation=2.000s peak=24295 rms=6683
+arrival.abyss mono 44100Hz decoded=2.000s animation=2.000s peak=24739 rms=9634
+arrival.moon mono 44100Hz decoded=2.600s animation=2.600s peak=26587 rms=9958
+PASS ten distinct mono cues and clip durations

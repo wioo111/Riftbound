@@ -30,7 +30,7 @@ public final class DestroyerRenderer extends GeoEntityRenderer<Destroyer> {
     @Override protected void applyRotations(Destroyer entity,PoseStack stack,float age,float yaw,float partial) {
         super.applyRotations(entity,stack,age,Mth.rotLerp(partial,entity.oldHeading,entity.heading),partial);
     }
-    private static final class Model extends GeoModel<Destroyer> {
+    private static final class Model extends ArrivalModel<Destroyer> {
         private static ResourceLocation id(String path) { return new ResourceLocation(Riftbound.ID,path); }
         private static final ResourceLocation[] MODEL={
             id("geo/the_destroyer_head.geo.json"),id("geo/the_destroyer_body.geo.json"),

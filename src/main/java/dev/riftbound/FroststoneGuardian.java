@@ -18,7 +18,10 @@ import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache
 import software.bernie.geckolib.core.animation.*;
 import software.bernie.geckolib.util.GeckoLibUtil;
 
-public final class FroststoneGuardian extends Monster implements GeoEntity {
+public final class FroststoneGuardian extends Monster implements GeoEntity, dev.riftbound.Arrival.Summoned {
+    private int entrance;
+    @Override public void beginArrival() { entrance=1; }
+
     private static final EntityDataAccessor<String> ACTION = field(EntityDataSerializers.STRING);
     private static final EntityDataAccessor<Integer> AGE = field(EntityDataSerializers.INT);
     private static final EntityDataAccessor<Float> AIM = field(EntityDataSerializers.FLOAT);
@@ -102,6 +105,10 @@ public final class FroststoneGuardian extends Monster implements GeoEntity {
 
     @Override protected void customServerAiStep() {
         super.customServerAiStep();
+        if (entrance!=0) {
+            entrance=dev.riftbound.Riftbound.ENTER_FROST.advance(this,entrance);
+            return;
+        }
         encounter.tick(this);
     }
 
@@ -117,6 +124,7 @@ public final class FroststoneGuardian extends Monster implements GeoEntity {
 
     @Override public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
         controllers.add(new GuardianAnimations(this));
+        controllers.add(dev.riftbound.Riftbound.ENTER_FROST.controller(this));
     }
 
     @Override public AnimatableInstanceCache getAnimatableInstanceCache() { return cache; }

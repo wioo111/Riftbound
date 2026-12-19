@@ -85,6 +85,7 @@ public final class MoonContent {
                 boss.setOwner(player.getUUID());
                 if (!world.addFreshEntity(boss)) continue;
                 if (!player.getAbilities().instabuild) stack.shrink(1);
+                boss.beginArrival();
                 boss.playSound(SoundEvents.BEACON_ACTIVATE,1,.6f);
                 return InteractionResultHolder.consume(stack);
             }

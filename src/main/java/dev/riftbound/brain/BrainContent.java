@@ -55,8 +55,10 @@ public final class BrainContent {
         p.displayClientMessage(Component.translatable("riftbound.brain."+error),true);
         return InteractionResultHolder.fail(stack);
     }
-    private static final class Spine extends dev.riftbound.HintedItem {
-        Spine() { super(new Properties().stacksTo(16).rarity(Rarity.UNCOMMON)); }
+    private static final class Spine extends dev.riftbound.world.ResonantItem {
+        Spine() { super(new Properties().stacksTo(16).rarity(Rarity.UNCOMMON),
+            "crimson_nest",net.minecraft.world.level.block.Blocks.REDSTONE_BLOCK,
+            net.minecraft.world.effect.MobEffects.REGENERATION,20); }
         @Override public InteractionResultHolder<ItemStack> use(Level level,Player p,InteractionHand hand) {
             ItemStack stack=p.getItemInHand(hand);
             if(!(level instanceof ServerLevel w))return InteractionResultHolder.success(stack);
@@ -78,7 +80,8 @@ public final class BrainContent {
                 // Reserve room around the brain for the opening guard ring.
                 if(!CthulhuBrain.loaded(w,box.inflate(1.3,.35,1.3))||!w.noCollision(brain,box.inflate(1.25,.3,1.25)))continue;
                 if(w.addFreshEntity(brain)){
-                    if(!p.getAbilities().instabuild) stack.shrink(1);
+                    commit(p,stack);
+                    brain.beginArrival();
                     brain.playSound(SoundEvents.WARDEN_HEARTBEAT,1,.8f);
                     return InteractionResultHolder.consume(stack);
                 }

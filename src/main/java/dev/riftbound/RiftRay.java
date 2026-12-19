@@ -19,7 +19,10 @@ import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache
 import software.bernie.geckolib.core.animation.*;
 import software.bernie.geckolib.util.GeckoLibUtil;
 
-public class RiftRay extends Monster implements GeoEntity {
+public class RiftRay extends Monster implements GeoEntity, dev.riftbound.Arrival.Summoned {
+    private int entrance;
+    @Override public void beginArrival() { entrance=1; }
+
     private static final EntityDataAccessor<String> ACTION=field(EntityDataSerializers.STRING);
     private static final EntityDataAccessor<Integer> AGE=field(EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> SEGMENT=field(EntityDataSerializers.INT);
@@ -83,6 +86,10 @@ public class RiftRay extends Monster implements GeoEntity {
     @Override public void travel(Vec3 input) { setDeltaMovement(Vec3.ZERO); }
     @Override protected void customServerAiStep() {
         super.customServerAiStep();
+        if (entrance!=0) {
+            entrance=dev.riftbound.Riftbound.ENTER_RAY.advance(this,entrance);
+            return;
+        }
         if (this instanceof RayPup pup) { pup.followOwner(); return; }
         Player p=level().getNearestPlayer(getX(),getY(),getZ(),40,e -> e instanceof Player target
             && target.isAlive() && !target.isSpectator() && !target.isCreative() && canAttack(target));
@@ -158,6 +165,7 @@ public class RiftRay extends Monster implements GeoEntity {
 
     @Override public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
         controllers.add(new RayAnimations(this));
+        if (!(this instanceof RayPup)) controllers.add(dev.riftbound.Riftbound.ENTER_RAY.controller(this));
     }
     @Override public AnimatableInstanceCache getAnimatableInstanceCache() { return cache; }
 }

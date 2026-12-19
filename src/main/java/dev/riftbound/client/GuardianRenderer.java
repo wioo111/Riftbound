@@ -24,7 +24,7 @@ public final class GuardianRenderer extends GeoEntityRenderer<FroststoneGuardian
 
     @Override protected float getDeathMaxRotation(FroststoneGuardian entity) { return 0; }
 
-    private static final class Model extends GeoModel<FroststoneGuardian> {
+    private static final class Model extends ArrivalModel<FroststoneGuardian> {
         private static final ResourceLocation GEO = new ResourceLocation("riftbound", "geo/froststone_guardian.geo.json");
         private static final ResourceLocation SKIN = new ResourceLocation("riftbound", "textures/entity/froststone_guardian.png");
         private static final ResourceLocation RAGE = variant("awakened");

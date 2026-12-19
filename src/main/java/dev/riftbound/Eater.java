@@ -24,7 +24,10 @@ import software.bernie.geckolib.util.GeckoLibUtil;
 
 /** One persistent encounter. Gaps in the ordered array separate independent worms.
  * Each visible part is a real attackable entity, reconstructed from its owner's save. */
-public final class Eater extends Monster implements GeoEntity {
+public final class Eater extends Monster implements GeoEntity, dev.riftbound.Arrival.Summoned {
+    private int entrance;
+    @Override public void beginArrival() { entrance=1; }
+
     public static final int ROOT=0, HEAD=1, BODY=2, TAIL=3, SPIT=4;
     private static final EntityDataAccessor<Integer> FORM=SynchedEntityData.defineId(Eater.class,EntityDataSerializers.INT);
     private static final EntityDataAccessor<Float> YAW=SynchedEntityData.defineId(Eater.class,EntityDataSerializers.FLOAT);
@@ -33,6 +36,8 @@ public final class Eater extends Monster implements GeoEntity {
     private static final EntityDataAccessor<Boolean> OPEN=SynchedEntityData.defineId(Eater.class,EntityDataSerializers.BOOLEAN);
     private final AnimatableInstanceCache cache=GeckoLibUtil.createInstanceCache(this);
     private ServerBossEvent bar;
+    private int displayedHeads=-1;
+    private net.minecraft.network.chat.Component displayedName;
     private Eater owner;
     private Eater[] parts;
     private ListTag pending;
@@ -265,8 +270,23 @@ public final class Eater extends Monster implements GeoEntity {
             parts[i].change(front?HEAD:back?TAIL:BODY);
             remaining+=parts[i].getHealth();
         }
+        if (entrance!=0 && live(0)) {
+            Eater head=parts[0];
+            double dy=entrance<=17?.34:entrance<=36?-.23:0;
+            var step=new Vec3(-.12,dy,.09);
+            head.setPos(head.position().add(step));
+            head.orient(step);
+            for(int i=1;i<parts.length;i++) if(live(i) && live(i-1)) parts[i].follow(parts[i-1]);
+            entrance=dev.riftbound.Riftbound.ENTER_EATER.advance(head,entrance,"motion");
+            return;
+        }
+        entrance=0;
         bar.setProgress(Math.min(1,remaining/(6*parts.length)));
-        bar.setName(getDisplayName().copy().append("  ×"+heads));
+        if (heads!=displayedHeads || !java.util.Objects.equals(displayedName,getCustomName())) {
+            displayedHeads=heads;
+            displayedName=getCustomName();
+            bar.setName(getDisplayName().copy().append("  ×"+heads));
+        }
         if(remaining==0) {
             if(lastBlow!=null) super.hurt(lastBlow,1000); else discard();
             return;
@@ -316,10 +336,13 @@ public final class Eater extends Monster implements GeoEntity {
         if(tag.contains("Chain")) pending=tag.getList("Chain",Tag.TAG_COMPOUND);
     }
     @Override public AnimatableInstanceCache getAnimatableInstanceCache(){ return cache; }
+    private static final RawAnimation EMERGE=RawAnimation.begin().thenPlay("arrival.eater");
     private static final RawAnimation SWIM=RawAnimation.begin().thenLoop("swim"),
         BITE=RawAnimation.begin().thenLoop("bite"), FLINCH=RawAnimation.begin().thenPlay("flinch");
     @Override public void registerControllers(AnimatableManager.ControllerRegistrar c) {
         c.add(new AnimationController<Eater>(this,"motion",2,s->
-            s.setAndContinue(hurtTime>0?FLINCH:entityData.get(OPEN)?BITE:SWIM)));
+            s.setAndContinue(hurtTime>0?FLINCH:entityData.get(OPEN)?BITE:SWIM))
+            .triggerableAnim("enter",EMERGE));
+
     }
 }

@@ -30,7 +30,10 @@ import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache
 import software.bernie.geckolib.core.animation.*;
 import software.bernie.geckolib.util.GeckoLibUtil;
 
-public final class KingSlime extends Monster implements GeoEntity {
+public final class KingSlime extends Monster implements GeoEntity, dev.riftbound.Arrival.Summoned {
+    private int entrance;
+    @Override public void beginArrival() { entrance=1; }
+
     private static final EntityDataAccessor<Integer> STATE = SynchedEntityData.defineId(KingSlime.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Float> WIDTH = SynchedEntityData.defineId(KingSlime.class, EntityDataSerializers.FLOAT);
     private static final EntityDataAccessor<Boolean> HEAVY = SynchedEntityData.defineId(KingSlime.class, EntityDataSerializers.BOOLEAN);
@@ -100,6 +103,10 @@ public final class KingSlime extends Monster implements GeoEntity {
 
     @Override protected void customServerAiStep() {
         super.customServerAiStep();
+        if (entrance!=0) {
+            entrance=dev.riftbound.Riftbound.ENTER_SLIME.advance(this,entrance);
+            return;
+        }
         if (!(level() instanceof ServerLevel world)) return;
         healthBar.setProgress(getHealth()/getMaxHealth());
         float desired = KingSlimeRules.width(getHealth()/getMaxHealth());
@@ -311,6 +318,7 @@ public final class KingSlime extends Monster implements GeoEntity {
 
     @Override public void registerControllers(AnimatableManager.ControllerRegistrar list) {
         list.add(new AnimationController<>(this,"slime",2,state -> state.setAndContinue(ANIMATIONS[entityData.get(STATE)])));
+        list.add(dev.riftbound.Riftbound.ENTER_SLIME.controller(this));
     }
 
     @Override public AnimatableInstanceCache getAnimatableInstanceCache() { return animations; }

@@ -16,8 +16,10 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
-public final class AbyssalConch extends dev.riftbound.HintedItem {
-    AbyssalConch() { super(new Properties().stacksTo(16).rarity(Rarity.UNCOMMON)); }
+public final class AbyssalConch extends dev.riftbound.world.ResonantItem {
+    AbyssalConch() { super(new Properties().stacksTo(16).rarity(Rarity.UNCOMMON),
+            "abyss_trench",net.minecraft.world.level.block.Blocks.SEA_LANTERN,
+            net.minecraft.world.effect.MobEffects.WATER_BREATHING,90); }
 
     @Override public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         ItemStack held=player.getItemInHand(hand);
@@ -51,7 +53,8 @@ public final class AbyssalConch extends dev.riftbound.HintedItem {
         wyrm.moveTo(chosen.x,chosen.y,chosen.z,player.getYRot()+180,0);
         wyrm.calledBy(player);
         if (!sea.addFreshEntity(wyrm)) return fail(player,held,"water");
-        if (!player.getAbilities().instabuild) held.shrink(1);
+        commit(player,held);
+        wyrm.beginArrival();
         player.getCooldowns().addCooldown(this,24);
         sea.playSound(null,chosen.x,chosen.y,chosen.z,SoundEvents.CONDUIT_ACTIVATE,SoundSource.HOSTILE,1.9f,.63f);
         return InteractionResultHolder.consume(held);

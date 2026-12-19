@@ -38,3 +38,11 @@ python tools/verify_bosses.py history
 7. 保留关键截图与日志，注明视角、输入来源和预置条件。按观察结果修正模型、动作、预警或数值，并重跑相关用例。录像可按需提供。历史验收媒体已从当前主线清理，保留历史日志及自动检查需要的双形态截帧。
 
 测试报告写清构建与 JAR SHA-256、存档来源、客户端类型、版本、执行方式、预期、结果和证据路径。编译、静态检查、日志复核、开发客户端探针、正式 JAR 实机、自动操作战斗及真人体验分别记录。未执行和失败用例保持可见。
+
+## 0.15.0 出场、结构与性能
+
+专用测试环境使用 Java 17，运行 `./tools/test_rituals.ps1` 验证道具与自然遭遇，再用 `./tools/test_rituals.ps1 -Structures` 验证四个自然生成的结构。脚本只用 .local 下新建的测试世界。需在本机先接受 Minecraft EULA 并备好 Forge 离线缓存。两次测试共用运行目录，请顺序执行。
+
+单人实机可用 `python tools/performance/create_lab.py <超平坦测试世界的level.dat>` 新建隔离实例目录。加 `--repeat` 可生成三场负载测试路线。工具只读取 .local/ritual-test 内的世界头，始终创建新目录。禁止把测试数据包复制到正常世界，测试会改动场地、背包、生命效果、已加载实体和游戏规则。用 Forge 47.3.0 加载生成的 Routes 世界，仅安装合体包。每见 RITUAL_STAGE 待场地就绪后右键，检查 RITUAL_ENTITY 和 debug.log 对应的声音、动画。不要在正常存档执行测试命令。
+
+使用 `./tools/performance/path_parity.ps1` 编译 8bc833c 的旧实现与当前实现，校验采样、插值及存档快照。JFR 以 JDK 17 的 profile.jfc 为基础，设置 jdk.ThreadAllocationStatistics、jdk.ThreadCPULoad 的 period 为 1 s。战斗稳定后执行 20 秒 JFR.start。运行 `java -cp .local/bench15 SummarizeCombat <各个JFR文件>` 导出汇总。限制与实测结果详见[验证记录](../evidence/v0.15.0/README.md)。

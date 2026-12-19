@@ -23,7 +23,7 @@ public final class DeerRenderer extends GeoEntityRenderer<Deerclops> {
         addRenderLayer(new software.bernie.geckolib.renderer.layer.AutoGlowingGeoLayer<>(this));
     }
     @Override protected float getDeathMaxRotation(Deerclops e) { return 0; }
-    private static final class Model extends GeoModel<Deerclops> {
+    private static final class Model extends ArrivalModel<Deerclops> {
         @Override public void setCustomAnimations(Deerclops e,long id,software.bernie.geckolib.core.animation.AnimationState<Deerclops> state) {
             super.setCustomAnimations(e,id,state);
             getBone("shardR").ifPresent(b->b.setHidden(!e.crystal()||e.shards()<2));

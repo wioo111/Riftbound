@@ -3,7 +3,6 @@ package dev.riftbound.wyrm;
 import dev.riftbound.combat.WormPath;
 import dev.riftbound.wyrm.WyrmFight.Act;
 import java.util.List;
-import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.Set;
 import java.util.UUID;
@@ -48,7 +47,10 @@ import software.bernie.geckolib.core.animation.AnimationController;
 import software.bernie.geckolib.core.animation.RawAnimation;
 import software.bernie.geckolib.util.GeckoLibUtil;
 
-public final class EidolonWyrm extends Monster implements GeoEntity {
+public final class EidolonWyrm extends Monster implements GeoEntity, dev.riftbound.Arrival.Summoned {
+    private int entrance;
+    @Override public void beginArrival() { entrance=1; }
+
     public static final int PARTS=16;
     public static final double SPACING=1.52;
     private static final EntityDataAccessor<Integer> MOVE=SynchedEntityData.defineId(EidolonWyrm.class,EntityDataSerializers.INT);
@@ -63,7 +65,7 @@ public final class EidolonWyrm extends Monster implements GeoEntity {
     private final WormPath path=new WormPath(PARTS*SPACING);
     private boolean initialized;
     private Vec3 previousHead;
-    private List<WormPath.Pose> currentTrail=List.of(), previousTrail=List.of();
+    private WormPath.Samples currentTrail,previousTrail,renderTrail;
     private Vec3 velocity=Vec3.ZERO, locked=Vec3.ZERO, strikeLine=Vec3.ZERO;
     private List<Vec3> marks=List.of();
     private int age, wait=38, cycle, idle, losDelay, direction=1;
@@ -87,7 +89,8 @@ public final class EidolonWyrm extends Monster implements GeoEntity {
     public boolean juvenile() { return getType()==WyrmContent.YOUNG.get(); }
     public double spacing() { return juvenile()?SPACING*.52:SPACING; }
     public int parts() { return juvenile()?9:PARTS; }
-    public Act action() { return Act.values()[entityData.get(MOVE)]; }
+    private static final Act[] ACTIONS=Act.values();
+    public Act action() { return ACTIONS[entityData.get(MOVE)]; }
     public int phase() { return entityData.get(PHASE); }
 
     @Override protected void defineSynchedData() {
@@ -148,6 +151,7 @@ public final class EidolonWyrm extends Monster implements GeoEntity {
                 case RECOVER -> COIL;
                 default -> SWIM;
             })));
+        if (!juvenile()) controllers.add(dev.riftbound.Riftbound.ENTER_ABYSS.controller(this));
     }
     @Override public AnimatableInstanceCache getAnimatableInstanceCache() { return animations; }
 
@@ -157,6 +161,10 @@ public final class EidolonWyrm extends Monster implements GeoEntity {
         ensureTrail();
         if (!(level() instanceof ServerLevel sea)) {
             recordTrail();
+            return;
+        }
+        if (entrance!=0) {
+            entrance=dev.riftbound.Riftbound.ENTER_ABYSS.advance(this,entrance);
             return;
         }
         if (juvenile()) {
@@ -437,24 +445,29 @@ public final class EidolonWyrm extends Monster implements GeoEntity {
         else path.record(point(p));
         previousHead=p;
         if(level().isClientSide) {
-            var next=path.sample(spacing(),parts());
-            previousTrail=discontinuity || currentTrail.isEmpty()?next:currentTrail;
-            currentTrail=next;
+            if(currentTrail==null) initClientTrail();
+            var swap=previousTrail;
+            previousTrail=currentTrail;
+            currentTrail=swap;
+            path.sampleInto(spacing(),currentTrail);
+            if(discontinuity) path.sampleInto(spacing(),previousTrail);
         }
     }
-    public List<WormPath.Pose> lerpedTrail(float partial) {
+    private void initClientTrail() {
+        currentTrail=new WormPath.Samples(parts());
+        previousTrail=new WormPath.Samples(parts());
+        renderTrail=new WormPath.Samples(parts());
+        path.sampleInto(spacing(),currentTrail);
+        path.sampleInto(spacing(),previousTrail);
+    }
+    /** Consumed synchronously during this draw only. */
+    public WormPath.Samples renderTrail(float partial) {
         ensureTrail();
-        if(currentTrail.isEmpty()) return path.sample(spacing(),parts());
-        var result=new ArrayList<WormPath.Pose>(currentTrail.size());
-        for(int i=0;i<currentTrail.size();i++) {
-            var a=previousTrail.get(i);
-            var b=currentTrail.get(i);
-            var forward=a.forward().times(1-partial).plus(b.forward().times(partial)).unit();
-            result.add(new WormPath.Pose(a.position().times(1-partial).plus(b.position().times(partial)),
-                forward.length()<.1?b.forward():forward));
-        }
-        return result;
+        if(currentTrail==null) initClientTrail();
+        renderTrail.interpolate(previousTrail,currentTrail,partial);
+        return renderTrail;
     }
+    public List<WormPath.Pose> lerpedTrail(float partial) { return renderTrail(partial).snapshot(); }
     private void tone(SoundEvent sound,float volume,float pitch) { playSound(sound,volume,pitch); }
     private static void pulseLine(ServerLevel sea,Vec3 from,Vec3 to,DustParticleOptions color) {
         for(int i=1;i<=8;i++) {

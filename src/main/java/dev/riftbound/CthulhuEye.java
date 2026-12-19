@@ -20,7 +20,10 @@ import software.bernie.geckolib.core.animation.*;
 import software.bernie.geckolib.util.GeckoLibUtil;
 import static dev.riftbound.combat.AerialPursuit.*;
 
-public final class CthulhuEye extends Monster implements GeoEntity {
+public final class CthulhuEye extends Monster implements GeoEntity, dev.riftbound.Arrival.Summoned {
+    private int entrance;
+    @Override public void beginArrival() { entrance=1; }
+
     private static final EntityDataAccessor<String> CLIP=SynchedEntityData.defineId(CthulhuEye.class,EntityDataSerializers.STRING);
     private static final EntityDataAccessor<Integer> AGE=SynchedEntityData.defineId(CthulhuEye.class,EntityDataSerializers.INT);
     private static final EntityDataAccessor<Boolean> TEETH=SynchedEntityData.defineId(CthulhuEye.class,EntityDataSerializers.BOOLEAN);
@@ -147,6 +150,10 @@ public final class CthulhuEye extends Monster implements GeoEntity {
 
     @Override protected void customServerAiStep() {
         super.customServerAiStep();
+        if (entrance!=0) {
+            entrance=dev.riftbound.Riftbound.ENTER_EYE.advance(this,entrance);
+            return;
+        }
         if (servant()) { follow(); return; }
         boolean hard=level().getDifficulty()==net.minecraft.world.Difficulty.HARD;
         Player p=level().getNearestPlayer(getX(),getY(),getZ(),40,e->e instanceof Player t &&
@@ -232,6 +239,8 @@ public final class CthulhuEye extends Monster implements GeoEntity {
         entityData.set(TEETH,transformed || transformation>=27);
         if (teeth()) getAttribute(Attributes.ARMOR).setBaseValue(0);
     }
-    @Override public void registerControllers(AnimatableManager.ControllerRegistrar c) { c.add(new EyeAnimations(this)); }
+    @Override public void registerControllers(AnimatableManager.ControllerRegistrar c) { c.add(new EyeAnimations(this));
+        if (!servant()) c.add(dev.riftbound.Riftbound.ENTER_EYE.controller(this));
+    }
     @Override public AnimatableInstanceCache getAnimatableInstanceCache() { return cache; }
 }

@@ -35,7 +35,7 @@ public final class EyeRenderer extends GeoEntityRenderer<CthulhuEye> {
         super.render(eye,yaw,partial,poses,buffers,light);
     }
 
-    private static class Model extends GeoModel<CthulhuEye> {
+    private static class Model extends ArrivalModel<CthulhuEye> {
         private static ResourceLocation id(String s) { return new ResourceLocation(Riftbound.ID,s); }
         private static final ResourceLocation GEO=id("geo/eye_of_cthulhu.geo.json"),
             CLIPS=id("animations/eye_of_cthulhu.animation.json"), SKIN=id("textures/entity/eye_of_cthulhu.png"),
