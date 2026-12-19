@@ -1,0 +1,2 @@
+# Seed 948123: six certified Brain of Cthulhu cave cases
+Diamond and enchanted diamond were native victories; iron, netherite, mod melee and mod magic reached the strategy time limit. No direct player defeat was counted. Exact candidate, same frozen scoring rules, one clean clone per kit, and the prior 90 rows are unchanged. The seed-specific cave pilot remains excluded. Official total is 96/180, with source hashes and corresponding native excerpts retained.
