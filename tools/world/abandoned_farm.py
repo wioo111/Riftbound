@@ -35,10 +35,13 @@ class Farm:
                 self.put(x+dx,2,9+dz,"air")
             for z in (4,14):
                 self.rect(x-2,1,z,x+2,1,z,"mossy_cobblestone")
-        # Local bucket-water well. One source, physical containment at its own level.
-        self.put(12,1,3,"water",level="0")
-        for dx,dz in ((1,0),(-1,0),(0,1),(0,-1)): self.put(12+dx,1,3+dz,"stone_bricks")
-        self.put(12,0,3,"stone_bricks")
+        # Three contained same-level sources. Taking the middle bucket leaves two neighbours
+        # plus a solid bottom, the vanilla conditions for source regeneration.
+        for x in (11,12,13):
+            self.put(x,1,3,"water",level="0")
+            self.put(x,0,3,"stone_bricks")
+            for z in (2,4): self.put(x,1,z,"stone_bricks")
+        for x in (10,14): self.put(x,1,3,"stone_bricks")
         self.rect(10,2,3,10,4,3,"oak_log",axis="y")
         self.rect(14,2,3,14,4,3,"oak_log",axis="y")
         self.rect(10,5,2,14,5,4,"oak_planks")
@@ -51,7 +54,7 @@ class Farm:
             "id":strtag("minecraft:barrel"),"LootTable":strtag("riftbound:chests/facility/abandoned_farm")
         }),facing="up",open="false")
         self.put(4,2,15,"composter",level="0")
-        self.sign(10,2,2,["供水井 / WELL","桶取水 → 空渠","Fill dry basin","Hoe soil, then sow"],"0")
+        self.sign(10,2,2,["供水井 / WELL","只取中格，等回水","Bucket: middle only","Wait for refill"],"0")
         self.sign(6,2,15,["田区 / PLOTS","保留夹槽两侧","Water stays in","Harvest & replant"],"0")
 
     def sign(self,x,y,z,lines,rotation):
