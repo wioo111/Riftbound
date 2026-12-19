@@ -227,5 +227,8 @@
   "arrival.riftbound.success": "共鸣成功 · %1$s %2$s 秒",
   "riftbound.world_event.starfall.warn": "星陨之夜将至。留意天空与附近的坠星。",
   "riftbound.world_event.starfall.start": "星陨之夜开始了。沿流星轨迹寻找坠星。",
-  "riftbound.world_event.starfall.end": "星陨之夜结束了。"
+  "riftbound.world_event.starfall.end": "星陨之夜结束了。",
+  "riftbound.world_event.tremor.warn": "地下传来低沉回声。留意碎屑与声源。",
+  "riftbound.world_event.tremor.start": "岩屑指向附近的一处遗迹。",
+  "riftbound.world_event.tremor.end": "地下震动平息了。"
 }
