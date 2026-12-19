@@ -42,7 +42,9 @@ def make():
         write("worldgen/biome/" + biome, {"temperature": heat, "downfall": 0.0, "has_precipitation": False,
             "effects": {"fog_color": fog, "sky_color": sky, "water_color": 0x39778E, "water_fog_color": 0x25475C,
                 "mood_sound": {"sound": "minecraft:ambient.cave", "tick_delay": 6000, "block_search_extent": 8, "offset": 2.0}},
-            "carvers": {}, "features": [[] for _ in range(11)], "spawners": {}, "spawn_costs": {}})
+            "carvers": {}, "features": [
+                ["riftbound:far_rift_airstone"] if i==9 and biome in ("far_rift_sky_isles","far_rift_shattered_court") else []
+                for i in range(11)], "spawners": {}, "spawn_costs": {}})
         write("tags/worldgen/biome/has_structure/" + biome, {"replace": False, "values": [key]})
     write("tags/worldgen/biome/far_rift", {"replace": False, "values": [b["biome"] for b in biomes]})
     write("dimension/far_rift", {"type":"riftbound:far_rift", "generator":{"type":"minecraft:noise",
@@ -72,6 +74,16 @@ def make():
         for name,v in SPECS.items()]
     floor=typed("condition", if_true={"type":"minecraft:stone_depth", "offset":0,"add_surface_depth":False,
         "secondary_depth_range":0,"surface_type":"floor"}, then_run=typed("sequence",sequence=floor_rules))
+    write("worldgen/configured_feature/far_rift_airstone", {"type":"minecraft:simple_block","config":{
+        "to_place":{"type":"minecraft:simple_state_provider","state":{"Name":"minecraft:amethyst_block"}}}})
+    write("worldgen/placed_feature/far_rift_airstone", {"feature":"riftbound:far_rift_airstone","placement":[
+        {"type":"minecraft:rarity_filter","chance":16},{"type":"minecraft:in_square"},
+        {"type":"minecraft:heightmap","heightmap":"MOTION_BLOCKING_NO_LEAVES"},
+        {"type":"minecraft:block_predicate_filter","predicate":{"type":"minecraft:all_of","predicates":[
+            {"type":"minecraft:matching_blocks","offset":[0,-1,0],"blocks":["minecraft:end_stone","minecraft:smooth_basalt"]},
+            *[{"type":"minecraft:matching_blocks","offset":[0,y,0],"blocks":["minecraft:air","minecraft:cave_air"]}
+              for y in (0,1,2)]]}},
+        {"type":"minecraft:biome"}]})
     write("worldgen/noise_settings/far_rift", {"aquifers_enabled":False,"default_block":{"Name":"minecraft:end_stone"},
         "default_fluid":{"Name":"minecraft:air"},"disable_mob_generation":False,"legacy_random_source":False,
         "noise":{"min_y":0,"height":128,"size_horizontal":2,"size_vertical":1},"noise_router":fields,

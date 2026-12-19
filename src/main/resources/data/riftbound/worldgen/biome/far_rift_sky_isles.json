@@ -25,7 +25,9 @@
     [],
     [],
     [],
-    [],
+    [
+      "riftbound:far_rift_airstone"
+    ],
     []
   ],
   "spawners": {},
