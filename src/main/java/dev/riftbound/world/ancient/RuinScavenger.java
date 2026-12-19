@@ -137,7 +137,7 @@ public final class RuinScavenger extends PathfinderMob implements GeoEntity {
         }
         if (forageRemaining > 0 || interest != null || tickCount % FORAGE_INTERVAL != 0) return;
         if (!withinHome(position()) && world.hasChunkAt(home)) {
-            getNavigation().moveTo(home.getX() + .5, home.getY(), home.getZ() + .5, .7);
+            followLocalPath(world, home, .7);
             return;
         }
         BlockPos here = blockPosition();
@@ -148,7 +148,7 @@ public final class RuinScavenger extends PathfinderMob implements GeoEntity {
             BlockPos food = feet.below();
             if (!foodHint(world, food) || !withinHome(Vec3.atBottomCenterOf(feet))) continue;
             if (food.closerToCenterThan(position(), 1.65)
-                || getNavigation().moveTo(feet.getX() + .5, feet.getY(), feet.getZ() + .5, .72)) {
+                || followLocalPath(world, feet, .72)) {
                 interest = food;
                 break;
             }
@@ -182,8 +182,28 @@ public final class RuinScavenger extends PathfinderMob implements GeoEntity {
         Vec3 safe = DefaultRandomPos.getPosAway(this, 6, 2, threat);
         if (safe != null && withinHome(safe) && world.hasChunkAt(BlockPos.containing(safe))
                 && safe.distanceToSqr(threat) > position().distanceToSqr(threat)) {
-            getNavigation().moveTo(safe.x, safe.y, safe.z, 1.34);
+            followLocalPath(world, BlockPos.containing(safe), 1.34);
         }
+    }
+
+    private boolean followLocalPath(ServerLevel world, BlockPos destination, double speed) {
+        if (!world.hasChunkAt(destination) || !withinHome(Vec3.atBottomCenterOf(destination))) return false;
+        var path = getNavigation().createPath(destination, 0);
+        if (path == null || !path.canReach() || path.getNodeCount() > 36) return false;
+        // A reachable endpoint alone does not rule out a path that detours
+        // through a different room or into a not-yet-loaded chunk.
+        boolean returning = !withinHome(position());
+        double previousDistance = home.distToCenterSqr(getX(), getY(), getZ());
+        for (int i = 0; i < path.getNodeCount(); i++) {
+            BlockPos node = path.getNode(i).asBlockPos();
+            if (!world.hasChunkAt(node)) return false;
+            Vec3 here = Vec3.atBottomCenterOf(node);
+            double distance = home.distToCenterSqr(here.x, here.y, here.z);
+            if (!withinHome(here) && (!returning || distance > previousDistance + .25)) return false;
+            if (withinHome(here)) returning = false;
+            previousDistance = distance;
+        }
+        return getNavigation().moveTo(path, speed);
     }
 
     private boolean withinHome(Vec3 position) {
