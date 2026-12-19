@@ -1,0 +1,76 @@
+{
+  "mode": "Stopped seed12001 data-only control. Chunks loaded by isolated diagnostics, no creatures, no player movement evidence.",
+  "jvm": [
+    "-Xms384m",
+    "-Xmx1360m",
+    "-XX:ActiveProcessorCount=2"
+  ],
+  "port": 42546,
+  "windows": {
+    "woods": [
+      96,
+      -160,
+      223,
+      -33
+    ],
+    "wastes": [
+      128,
+      112,
+      255,
+      239
+    ]
+  },
+  "commands": [
+    "execute in riftbound:far_rift run forceload add 96 -160 223 -33",
+    "execute in riftbound:far_rift if loaded 104 72 -152 run say RIFT_TERRAIN_WOODS_0",
+    "execute in riftbound:far_rift if loaded 215 72 -152 run say RIFT_TERRAIN_WOODS_1",
+    "execute in riftbound:far_rift if loaded 215 72 -152 run say RIFT_TERRAIN_WOODS_1",
+    "execute in riftbound:far_rift if loaded 104 72 -41 run say RIFT_TERRAIN_WOODS_2",
+    "execute in riftbound:far_rift if loaded 215 72 -41 run say RIFT_TERRAIN_WOODS_3",
+    "execute in riftbound:far_rift if loaded 159 72 -97 run say RIFT_TERRAIN_WOODS_4",
+    "save-all flush",
+    "execute in riftbound:far_rift run forceload remove 96 -160 223 -33",
+    "execute in riftbound:far_rift run forceload add 128 112 255 239",
+    "execute in riftbound:far_rift if loaded 136 72 120 run say RIFT_TERRAIN_WASTES_0",
+    "execute in riftbound:far_rift if loaded 247 72 120 run say RIFT_TERRAIN_WASTES_1",
+    "execute in riftbound:far_rift if loaded 247 72 120 run say RIFT_TERRAIN_WASTES_1",
+    "execute in riftbound:far_rift if loaded 136 72 231 run say RIFT_TERRAIN_WASTES_2",
+    "execute in riftbound:far_rift if loaded 247 72 231 run say RIFT_TERRAIN_WASTES_3",
+    "execute in riftbound:far_rift if loaded 191 72 175 run say RIFT_TERRAIN_WASTES_4",
+    "save-all flush",
+    "execute in riftbound:far_rift run forceload remove 128 112 255 239",
+    "stop"
+  ],
+  "startup": "[14:44:16] [Server thread/INFO] [minecraft/DedicatedServer]: Done (70.169s)! For help, type \"help\"",
+  "woods": {
+    "load": "[14:44:18] [Server thread/INFO] [minecraft/MinecraftServer]: Marked [6, -10] chunks in riftbound:far_rift from [6, -10] to [13, -3] to be force loaded",
+    "populated": [
+      "[14:44:19] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] RIFT_TERRAIN_WOODS_0",
+      "[14:44:22] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] RIFT_TERRAIN_WOODS_1",
+      "[14:44:22] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] RIFT_TERRAIN_WOODS_2",
+      "[14:44:22] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] RIFT_TERRAIN_WOODS_3",
+      "[14:44:22] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] RIFT_TERRAIN_WOODS_4"
+    ],
+    "save": "[14:44:25] [Server thread/INFO] [minecraft/MinecraftServer]: Saved the game",
+    "release": "[14:44:25] [Server thread/INFO] [minecraft/MinecraftServer]: Unmarked [6, -10] chunks in riftbound:far_rift from [6, -10] to [13, -3] for force loading",
+    "exact_chunk_window_status_after_stop": {
+      "minecraft:full": 64
+    }
+  },
+  "wastes": {
+    "load": "[14:44:26] [Server thread/INFO] [minecraft/MinecraftServer]: Marked [8, 7] chunks in riftbound:far_rift from [8, 7] to [15, 14] to be force loaded",
+    "populated": [
+      "[14:44:26] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] RIFT_TERRAIN_WASTES_0",
+      "[14:44:29] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] RIFT_TERRAIN_WASTES_1",
+      "[14:44:29] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] RIFT_TERRAIN_WASTES_2",
+      "[14:44:29] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] RIFT_TERRAIN_WASTES_3",
+      "[14:44:29] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] RIFT_TERRAIN_WASTES_4"
+    ],
+    "save": "[14:44:30] [Server thread/INFO] [minecraft/MinecraftServer]: Saved the game",
+    "release": "[14:44:30] [Server thread/INFO] [minecraft/MinecraftServer]: Unmarked [8, 7] chunks in riftbound:far_rift from [8, 7] to [15, 14] for force loading",
+    "exact_chunk_window_status_after_stop": {
+      "minecraft:full": 64
+    }
+  },
+  "exit": 0
+}

@@ -1,0 +1,105 @@
+{
+  "counts": {
+    "full": 157,
+    "not_full_or_unsaved": 278
+  },
+  "heightmap_surface_by_saved_quart": {
+    "shattered_court": 14283
+  },
+  "limit": "Static, saved full-chunk durable stand model (flat 3x3, matching surface rule, two air blocks). Not a live player, biome jitter, spawn simulation, safe arrival by walking, light test or candidate-generated creature.",
+  "provided_data_only_control_jar_sha256": "590eeca527a623e3c5c8fec48b14c8ba3e268fbebe4e276fa205fec9cb2b106f",
+  "radius_chunks": 5,
+  "saved_tick": 155,
+  "sections_containing_biome_palette_key": {
+    "riftbound:far_rift_shattered_court": 1048,
+    "riftbound:far_rift_starlit_woods": 280
+  },
+  "sections_containing_key_substrate": {
+    "minecraft:end_stone": 166,
+    "minecraft:smooth_basalt": 89
+  },
+  "seed": 12001,
+  "sites": {
+    "shattered_court": {
+      "at_least_3x3_level_candidates": 3230,
+      "centered_feet": [
+        0.5,
+        72,
+        0.5
+      ],
+      "connected_1step_dry_columns": 8192,
+      "connected_25_to_85_blocks": 5711,
+      "connected_count_capped": true,
+      "distance_to_biome_locate_squared": 0,
+      "examples_in_ring": [
+        [
+          -25,
+          71,
+          0
+        ],
+        [
+          -24,
+          72,
+          -7
+        ],
+        [
+          -24,
+          71,
+          7
+        ]
+      ],
+      "feet_block": [
+        0,
+        72,
+        0
+      ],
+      "flat_same_5x5": 25,
+      "locate_block": [
+        0,
+        72,
+        0
+      ],
+      "locate_saved_biome": "riftbound:far_rift_shattered_court",
+      "locate_status": "minecraft:full",
+      "locate_top_height": 72,
+      "matched_surface_columns_all_bounded_windows": 14280,
+      "substrate": "minecraft:smooth_basalt"
+    },
+    "sky_isles": {
+      "at_least_3x3_level_candidates": 0,
+      "locate_block": [
+        -192,
+        72,
+        -192
+      ],
+      "locate_saved_biome": null,
+      "locate_status": "minecraft:structure_starts",
+      "locate_top_height": null,
+      "matched_surface_columns_all_bounded_windows": 0
+    },
+    "starlit_woods": {
+      "at_least_3x3_level_candidates": 0,
+      "locate_block": [
+        64,
+        72,
+        -64
+      ],
+      "locate_saved_biome": "riftbound:far_rift_starlit_woods",
+      "locate_status": "minecraft:full",
+      "locate_top_height": 0,
+      "matched_surface_columns_all_bounded_windows": 0
+    },
+    "void_wastes": {
+      "at_least_3x3_level_candidates": 0,
+      "locate_block": [
+        192,
+        72,
+        160
+      ],
+      "locate_saved_biome": null,
+      "locate_status": "minecraft:structure_starts",
+      "locate_top_height": null,
+      "matched_surface_columns_all_bounded_windows": 0
+    }
+  }
+}
