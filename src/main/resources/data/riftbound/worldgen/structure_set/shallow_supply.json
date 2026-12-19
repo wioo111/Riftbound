@@ -1,0 +1,18 @@
+{
+  "structures": [
+    {
+      "structure": "riftbound:facility/shallow_supply",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 40,
+    "separation": 18,
+    "salt": 116660173,
+    "exclusion_zone": {
+      "other_set": "minecraft:ocean_monuments",
+      "chunk_count": 7
+    }
+  }
+}

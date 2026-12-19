@@ -1,0 +1,8 @@
+{
+  "type": "riftbound:shallow_supply",
+  "start_pool": "riftbound:facility/shallow_supply",
+  "biomes": "#riftbound:has_structure/facility/shallow_supply",
+  "step": "surface_structures",
+  "terrain_adaptation": "none",
+  "spawn_overrides": {}
+}
