@@ -16,6 +16,7 @@ import net.minecraft.world.Difficulty;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.Pose;
 import net.minecraft.world.entity.MoverType;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -167,8 +168,15 @@ public final class CourtLord extends Monster implements GeoEntity {
         return super.hurt(source,amount);
     }
     @Override public void die(DamageSource source) {
-        if(managed&&level() instanceof ServerLevel level) CourtLordContent.ENCOUNTER.finish(level,getUUID());
+        boolean alreadyDying = getPose()==Pose.DYING;
         super.die(source);
+        // Forge can cancel the death before vanilla changes pose; do not clear its scheduler slot then.
+        if (!alreadyDying && getPose()==Pose.DYING && managed && level() instanceof ServerLevel server)
+            CourtLordContent.ENCOUNTER.finish(server,getUUID());
+    }
+    /** The loaded canonical arena, only after the vanilla death path commits. */
+    public java.util.Optional<BlockPos> defeatedCourtAnchor() {
+        return managed && getPose()==Pose.DYING ? java.util.Optional.ofNullable(home) : java.util.Optional.empty();
     }
     private void leave(ServerLevel level) {
         if(managed) CourtLordContent.ENCOUNTER.finish(level,getUUID());
