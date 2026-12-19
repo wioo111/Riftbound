@@ -1,0 +1,1 @@
+{"cases_invoked": 2, "driver": "RuntimeError: Official boundary stopped for abnormal outcome; retained 2 attempts, exit 0", "launcher_exit": 0, "launcher_pid": 21932, "raw_save_seen": true, "session": "v6-12001-01.log", "supervisor_pid": 36576}
