@@ -1,6 +1,7 @@
 package dev.riftbound.encounter;
 
 import dev.riftbound.Riftbound;
+import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
@@ -18,6 +19,10 @@ import net.minecraftforge.fml.common.Mod;
 public final class WorldEvents {
     private static final String KEY = "riftbound_world_events";
     private static final int POLL = 20, CANDIDATE_PERIOD = 200;
+    private static final int STARFALL = 0, TREMOR = 1;
+    private static final int TREMOR_WARNING = 100, TREMOR_ACTIVE = 500;
+    private static final String STARFALL_KEY = "riftbound.world_event.starfall";
+    private static final String TREMOR_KEY = "riftbound.world_event.tremor";
 
     private WorldEvents() {}
 
@@ -30,30 +35,61 @@ public final class WorldEvents {
         var data = EncounterSavedData.get(level, KEY);
         if (data.owner != null) {
             var player = level.getPlayerByUUID(data.owner);
-            var step = StarfallClock.step(now, dayTime, data.worldEventDayTime, data.due, data.expires,
-                eligible(player), level.getGameRules().getBoolean(GameRules.RULE_DAYLIGHT));
+            var step = step(level, data, player);
             if (step == StarfallClock.Step.FINISH) {
                 finish(level, data, player);
             } else if (step == StarfallClock.Step.BEGIN) {
                 data.due = 0;
                 data.setDirty();
-                announce(player, "riftbound.world_event.starfall.start");
-                level.playSound(null, player.blockPosition(), SoundEvents.AMETHYST_BLOCK_CHIME,
+                announce(player, messageKey(data) + ".start");
+                if (data.worldEventKind == TREMOR) TremorHint.pulse(level, player, data.site);
+                else level.playSound(null, player.blockPosition(), SoundEvents.AMETHYST_BLOCK_CHIME,
                     SoundSource.AMBIENT, 1f, .68f);
+            } else if (step == StarfallClock.Step.KEEP && data.worldEventKind == TREMOR && (data.expires - now) % 100 == 0) {
+                TremorHint.pulse(level, player, data.site);
             }
             return;
         }
-        if (now < data.next || !StarfallClock.mayWarn(dayTime) ||
-                !level.getGameRules().getBoolean(GameRules.RULE_DAYLIGHT)) return;
+        if (now < data.next || !level.getGameRules().getBoolean(GameRules.RULE_DAYLIGHT)) return;
         var candidate = EncounterScheduler.naturalCandidate(level, now, CANDIDATE_PERIOD);
-        if (!eligible(candidate) || level.isThundering() || !level.canSeeSky(candidate.blockPosition())
-                || level.getRandom().nextInt(18) != 0) return;
-        data.owner = candidate.getUUID();
+        if (!eligible(candidate)) return;
+        boolean sky = level.canSeeSky(candidate.blockPosition());
+        if (sky && StarfallClock.mayWarn(dayTime) && !level.isThundering() && level.getRandom().nextInt(18) == 0) {
+            reserve(data, candidate, now, dayTime, STARFALL, null, StarfallClock.WARNING, StarfallClock.ACTIVE);
+        } else if (!sky && candidate.getY() <= 48 && level.getRandom().nextInt(18) == 0) {
+            BlockPos target = TremorHint.find(level, candidate);
+            if (target != null) reserve(data, candidate, now, dayTime, TREMOR, target, TREMOR_WARNING, TREMOR_ACTIVE);
+        }
+    }
+
+    private static StarfallClock.Step step(ServerLevel level, EncounterSavedData data, Player player) {
+        long now = level.getGameTime(), dayTime = level.getDayTime();
+        boolean daylight = level.getGameRules().getBoolean(GameRules.RULE_DAYLIGHT);
+        if (data.worldEventKind == STARFALL) return StarfallClock.step(now, dayTime, data.worldEventDayTime,
+            data.due, data.expires, eligible(player), daylight);
+        if (data.worldEventKind == TREMOR) return StarfallClock.stepTimed(now, dayTime, data.worldEventDayTime,
+            data.due, data.expires, data.expires - TREMOR_ACTIVE - TREMOR_WARNING,
+            eligible(player) && data.site != null && player.getY() <= 48
+                && !level.canSeeSky(player.blockPosition())
+                && data.site.distSqr(player.blockPosition()) <= 24 * 24
+                && level.getChunkSource().getChunkNow(data.site.getX() >> 4, data.site.getZ() >> 4) != null, daylight);
+        return StarfallClock.Step.FINISH;
+    }
+
+    private static void reserve(EncounterSavedData data, Player player, long now, long dayTime,
+                                int kind, BlockPos site, int warning, int active) {
+        data.owner = player.getUUID();
         data.worldEventDayTime = dayTime;
-        data.due = now + StarfallClock.WARNING;
-        data.expires = data.due + StarfallClock.ACTIVE;
+        data.worldEventKind = kind;
+        data.site = site;
+        data.due = now + warning;
+        data.expires = data.due + active;
         data.setDirty();
-        announce(candidate, "riftbound.world_event.starfall.warn");
+        announce(player, messageKey(data) + ".warn");
+    }
+
+    private static String messageKey(EncounterSavedData data) {
+        return data.worldEventKind == TREMOR ? TREMOR_KEY : STARFALL_KEY;
     }
 
     @SubscribeEvent public static void logout(PlayerEvent.PlayerLoggedOutEvent event) {
@@ -73,10 +109,13 @@ public final class WorldEvents {
     }
 
     private static void finish(ServerLevel level, EncounterSavedData data, Player player) {
-        if (player != null) announce(player, "riftbound.world_event.starfall.end");
+        if (player != null) announce(player, messageKey(data) + ".end");
         data.owner = null;
         data.due = 0;
         data.expires = 0;
+        data.worldEventDayTime = 0;
+        data.worldEventKind = STARFALL;
+        data.site = null;
         data.next = level.getGameTime() + StarfallClock.COOLDOWN;
         data.setDirty();
     }
@@ -93,7 +132,7 @@ public final class WorldEvents {
     public static float starChance(ServerLevel level, Player player, float normal) {
         if (!Level.OVERWORLD.equals(level.dimension())) return normal;
         var data = EncounterSavedData.get(level, KEY);
-        if (!player.getUUID().equals(data.owner) || data.due != 0) return normal;
+        if (!player.getUUID().equals(data.owner) || data.due != 0 || data.worldEventKind != STARFALL) return normal;
         return StarfallClock.step(level.getGameTime(), level.getDayTime(), data.worldEventDayTime,
                 data.due, data.expires, eligible(player),
                 level.getGameRules().getBoolean(GameRules.RULE_DAYLIGHT)) == StarfallClock.Step.KEEP

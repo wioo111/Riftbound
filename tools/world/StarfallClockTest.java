@@ -26,6 +26,14 @@ public final class StarfallClockTest {
         if (StarfallClock.mayWarn(12999) || !StarfallClock.mayWarn(13000)
                 || !StarfallClock.mayWarn(19300) || StarfallClock.mayWarn(19301))
             throw new AssertionError("Warning window");
-        System.out.println("PASS: 12 Starfall transition checks + 4 window edges");
+        // A daytime tremor uses the same save, deadline and re-entry rules without the starfall night window.
+        if (StarfallClock.stepTimed(899, 599, 500, 900, 1400, 800, true, true) != wait
+                || StarfallClock.stepTimed(900, 600, 500, 900, 1400, 800, true, true) != begin
+                || StarfallClock.stepTimed(900, 600, 500, 0, 1400, 800, true, true) != keep
+                || StarfallClock.stepTimed(900, 600, 500, 0, 1400, 800, false, true) != finish
+                || StarfallClock.stepTimed(1400, 1100, 500, 0, 1400, 800, true, true) != finish
+                || StarfallClock.stepTimed(901, 606, 500, 0, 1400, 800, true, true) != finish)
+            throw new AssertionError("Timed daytime event transition");
+        System.out.println("PASS: 12 Starfall transitions, 4 window edges and 6 daytime-event transitions");
     }
 }

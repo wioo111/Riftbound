@@ -24,9 +24,14 @@ final class StarfallClock {
                      boolean ownerPresent, boolean daylight) {
         long phase = Math.floorMod(dayTime, 24000L);
         long warningGameTime = expires - ACTIVE - WARNING;
-        if (!ownerPresent || !daylight || night(dayTime) != night(dayAtWarning) ||
-                dayTime - dayAtWarning != now - warningGameTime ||
-                phase < FIRST_NIGHT_TICK || phase > LAST_KEEP_TICK || now >= expires)
+        if (night(dayTime) != night(dayAtWarning) || phase < FIRST_NIGHT_TICK || phase > LAST_KEEP_TICK)
+            return Step.FINISH;
+        return stepTimed(now, dayTime, dayAtWarning, due, expires, warningGameTime, ownerPresent, daylight);
+    }
+
+    static Step stepTimed(long now, long dayTime, long startDayTime, long due, long expires, long warningGameTime,
+                          boolean ownerPresent, boolean daylight) {
+        if (!ownerPresent || !daylight || now >= expires || dayTime - startDayTime != now - warningGameTime)
             return Step.FINISH;
         if (due == 0) return Step.KEEP;
         return now < due ? Step.WAIT : Step.BEGIN;
