@@ -6,6 +6,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.LeavesBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
@@ -32,9 +33,9 @@ final class LocalLandform extends Feature<NoneFeatureConfiguration> {
                     paint(plan, origin.offset(n,0,0), Blocks.MOSS_BLOCK.defaultBlockState());
                     paint(plan, origin.offset(n,1,0), Blocks.OAK_LOG.defaultBlockState());
                     paint(plan, origin.offset(n,2,0), Blocks.SHROOMLIGHT.defaultBlockState());
-                    paint(plan, origin.offset(n,3,0), Blocks.AZALEA_LEAVES.defaultBlockState());
-                    paint(plan, origin.offset(n,2,1), Blocks.AZALEA_LEAVES.defaultBlockState());
-                    paint(plan, origin.offset(n,2,-1), Blocks.AZALEA_LEAVES.defaultBlockState());
+                    paint(plan, origin.offset(n,3,0), Blocks.AZALEA_LEAVES.defaultBlockState().setValue(LeavesBlock.PERSISTENT, true));
+                    paint(plan, origin.offset(n,2,1), Blocks.AZALEA_LEAVES.defaultBlockState().setValue(LeavesBlock.PERSISTENT, true));
+                    paint(plan, origin.offset(n,2,-1), Blocks.AZALEA_LEAVES.defaultBlockState().setValue(LeavesBlock.PERSISTENT, true));
                 }
             }
             case GROVE -> {

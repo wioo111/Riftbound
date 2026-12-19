@@ -2,8 +2,10 @@ package dev.riftbound.world.landforms;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.tags.BiomeTags;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.level.WorldGenLevel;
+import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.block.AmethystClusterBlock;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.levelgen.feature.Feature;
@@ -53,9 +55,18 @@ final class CaveLandform extends Feature<NoneFeatureConfiguration> {
         };
     }
 
+    private boolean validHost(WorldGenLevel level, BlockPos sample) {
+        var biome = level.getBiome(sample);
+        return lake ? biome.is(Biomes.LUSH_CAVES) || biome.is(Biomes.DRIPSTONE_CAVES)
+            : biome.is(BiomeTags.IS_OVERWORLD);
+    }
+
     private boolean build(WorldGenLevel level, BlockPos base, int facing, boolean write) {
         // Y=0 is the shore/walk floor; open four blocks into the old cave, never create the old cave.
         if (!write) {
+            // Reject biome-boundary bleed even when the placed feature's original anchor is valid.
+            if (!validHost(level, at(base, facing, 8, 2, 6))
+                    || !validHost(level, at(base, facing, 8, 1, 12))) return false;
             for (int x = 7; x <= 8; x++) for (int z = 12; z <= 13; z++) {
                 if (!rock(level, at(base, facing, x, 0, z))) return false;
                 for (int y = 1; y <= 2; y++)
