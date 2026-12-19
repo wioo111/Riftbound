@@ -1,0 +1,3 @@
+# Seed -50119: independent adult Wyrm genuine deep-water qualification
+
+Candidate A only. Real seed -50119 and true deep-ocean water at the pre-registered fixture center (-1104, 42, -1920). In the isolated iron pilot, Adult Eidolon Wyrm bound to root ade2a204-3cfb-4e0b-a04b-c1367e0d1c89 with player_death after 562 actual server ticks. Receipt 24aeb6707f47597cc20525537e5a78d0ed7f08bf5cf0314214c72588fb53267b; all dimensions saved and launcher exited 0. This independent pilot adds zero to the official tally. Scoped official Wyrm keys use the immutable 144-case prefix, and the same frozen driver and adjudication.
