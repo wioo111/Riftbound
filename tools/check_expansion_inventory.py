@@ -38,8 +38,10 @@ ADDITION_OWNER = {
     "sky_whale":("dev/riftbound/boss/skywhale/","dev/riftbound/client/SkyWhaleRenderer"),
     "crystal_matriarch":("dev/riftbound/matriarch/","assets/riftbound/sounds/matriarch/"),
     "court_lord":("dev/riftbound/boss/courtlord/","dev/riftbound/client/CourtLordRenderer"),
-    "wall_of_flesh":("dev/riftbound/wall/","assets/riftbound/sounds/entity/wall_"),
+    "wall_of_flesh":("dev/riftbound/wall/","dev/riftbound/client/WallOfFleshRenderer",
+                     "assets/riftbound/sounds/entity/wall_","data/riftbound/advancements/wall_stilled.json"),
 }
+ADDITION_CUE = {"sky_whale":"sky_whale","crystal_matriarch":"matriarch","court_lord":"court_lord","wall_of_flesh":"wall"}
 QA_DIRS = {"probe","qa","test","tests","testing","fixtures","testkit"}
 SOURCE_ASSETS = {".stl",".bbmodel",".kra",".blend"}
 
@@ -102,6 +104,7 @@ def inspect(path, version, expected_sha, ship, exclude):
             require(jar.read("META-INF/licenses/GeckoLib-MIT.txt") == inner.read("LICENSE"),
                     "GeckoLib license is missing or changed")
         languages = [json.loads(jar.read(f"assets/riftbound/lang/{lang}.json")) for lang in ("en_us","zh_cn")]
+        sound_keys=json.loads(jar.read("assets/riftbound/sounds.json")).keys()
         rows = []
         for entity, owner_class in mods.items():
             identity = f"entity.riftbound.{entity}"
@@ -119,6 +122,11 @@ def inspect(path, version, expected_sha, ship, exclude):
                     f"{entity}: {'missing or incomplete' if should_ship else 'excluded but present'}: {signals}")
             if not should_ship:
                 stray = owned_resources(entity,names)
+                cue = ADDITION_CUE[entity]+"."
+                stray += [f"sounds.json:{key}" for key in sound_keys if key.startswith(cue)]
+                prefixes=("riftbound."+cue,"subtitles.riftbound."+cue)
+                stray += [f"{locale}:{key}" for locale,lang in zip(("en_us","zh_cn"),languages)
+                          for key in lang if key.startswith(prefixes)]
                 require(not stray, f"{entity}: excluded but owned content is present: {stray}")
             if should_ship:
                 require(jar.read(files[0]).startswith(bytes.fromhex("cafebabe")) and

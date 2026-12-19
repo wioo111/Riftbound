@@ -1,5 +1,6 @@
 """Run release inventory controls against a supplied verified v0.16.0 baseline; never edit it."""
 from pathlib import Path
+import json
 import sys
 from tempfile import TemporaryDirectory
 from warnings import catch_warnings, simplefilter
@@ -65,8 +66,21 @@ with TemporaryDirectory() as d:
         ("orphan-model","assets/riftbound/geo/wall_of_flesh.geo.json","excluded but present"),
         ("orphan-module","dev/riftbound/wall/WallContent.class","excluded but owned content"),
         ("qa-class","dev/riftbound/qa/PrivateSmoke.class","Known raw model/editor"),
+        ("wall-renderer","dev/riftbound/client/WallOfFleshRenderer$Model.class","excluded but owned content"),
+        ("wall-advancement","data/riftbound/advancements/wall_stilled.json","excluded but owned content"),
     ]:
         p=root/f"{name}.jar"
         fixture(p,add={member:b"static audit fixture"})
         fail(p,message)
-print("Riftbound archive inventory: actual historical baseline and 13 negative controls pass.")
+    for entry,key,data in [
+        ("lang/en_us.json","subtitles.riftbound.wall.strike","stray caption"),
+        ("sounds.json","wall.strike",{"sounds":[]}),
+    ]:
+        p=root/(key+".jar")
+        member="assets/riftbound/"+entry
+        with ZipFile(baseline) as b:
+            mapping=json.loads(b.read(member))
+        mapping[key]=data
+        fixture(p,replace={member:json.dumps(mapping).encode()})
+        fail(p,"excluded but owned content")
+print("Riftbound archive inventory: actual historical baseline and 17 negative controls pass.")
