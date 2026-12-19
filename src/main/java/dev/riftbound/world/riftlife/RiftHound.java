@@ -14,6 +14,7 @@ import net.minecraft.world.level.*;
 import software.bernie.geckolib.animatable.GeoEntity;
 import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
 import software.bernie.geckolib.core.animation.*;
+import software.bernie.geckolib.core.object.PlayState;
 import software.bernie.geckolib.util.GeckoLibUtil;
 
 public final class RiftHound extends Monster implements GeoEntity {
@@ -21,6 +22,7 @@ public final class RiftHound extends Monster implements GeoEntity {
     private static final RawAnimation IDLE = RawAnimation.begin().thenLoop("idle");
     private static final RawAnimation BOUND = RawAnimation.begin().thenLoop("bound");
     private static final RawAnimation BITE = RawAnimation.begin().thenPlay("bite");
+    private static final RawAnimation SIGNAL = RawAnimation.begin().thenPlay("answer_alarm");
     private int alarmDelay;
 
     public RiftHound(EntityType<? extends RiftHound> type, Level level) { super(type, level); }
@@ -62,6 +64,8 @@ public final class RiftHound extends Monster implements GeoEntity {
                         && ally.distanceToSqr(player) <= 100) {
                     ally.setTarget(player);
                     ally.alarmDelay = 100;
+                    // Acknowledge only this existing accepted relay, never ordinary aggro or a blocked attempt.
+                    ally.triggerAnim("signal", "answer_alarm");
                     if (++alerted == 2) break;
                 }
             }
@@ -82,6 +86,8 @@ public final class RiftHound extends Monster implements GeoEntity {
     @Override public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
         controllers.add(new AnimationController<>(this, "body", 2, state -> state.setAndContinue(state.isMoving() ? BOUND : IDLE))
                 .triggerableAnim("bite", BITE));
+        controllers.add(new AnimationController<>(this,"signal",0,state -> PlayState.STOP)
+                .triggerableAnim("answer_alarm", SIGNAL));
     }
     @Override public AnimatableInstanceCache getAnimatableInstanceCache() { return animations; }
 }

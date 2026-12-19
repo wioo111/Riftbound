@@ -213,6 +213,10 @@ def hound():
     r.bone('shoulder',[0,9,-4],'root')
     r.box('shoulder',[-5,5,-8],[10,8,10],'joint')
     r.box('shoulder',[-4,10,-5],[8,4,10],'slate')
+    # Slightly folded plates lie flush along the back until this particular hound receives an alert.
+    r.bone('hackles',[0,13,-3],'shoulder')
+    for x in (-2,0,2):
+        r.box('hackles',[x-.5,13,-3],[1,2,6],'vein',[7,0,0],[x,13,-3])
     r.bone('haunch',[0,8,2],'shoulder')
     r.box('haunch',[-4,5,0],[8,7,9],'chitin')
     r.bone('head',[0,10,-6],'shoulder')
@@ -225,7 +229,10 @@ def hound():
     tracks={'shoulder.position':loop(16,[0,0,0],[0,1.5,0]),'head':loop(16,[0,0,0],[-5,0,0],[6,0,0])}
     for side,n in [(-1,'left'),(1,'right')]:
         r.box('head',[side*3-1,10,-13],[2,1,2],'eye')
-        r.box('head',[side*3-1,12,-10],[2,6,3],'slate',[24,0,-side*20])
+        ear=n+'_alert_ear'
+        r.bone(ear,[side*3,12,-9],'head')
+        # Match old resting cube material, orientation and pivot exactly.
+        r.box(ear,[side*3-1,12,-10],[2,6,3],'slate',[24,0,-side*20],[0,10,-6])
         r.box('jaw',[side*2-1,8,-15],[1,2,2],'pale')
         for z,end,parent in [(-5,'fore','shoulder'),(6,'hind','haunch')]:
             b=n+'_'+end
@@ -240,6 +247,11 @@ def hound():
     r.clip('bound',16,tracks)
     r.clip('bite',12,{'jaw':{0:[31,0,0],3:[4,0,0],12:[0,0,0]},
                       'head.position':{0:[0,0,-1.1],3:[0,0,-1.5],12:[0,0,0]}},False)
+    r.clip('answer_alarm',22,{
+        'left_alert_ear':{0:[0,0,0],3:[-24,-25,-14],9:[-23,-11,-10],16:[-13,0,-5],22:[0,0,0]},
+        'right_alert_ear':{0:[0,0,0],3:[-22,24,14],9:[-21,14,10],16:[-10,0,5],22:[0,0,0]},
+        'hackles':{0:[0,0,0],4:[-53,0,0],11:[-48,0,0],18:[-24,0,0],22:[0,0,0]},
+    },False)
     r.output()
 
 
