@@ -1,0 +1,13 @@
+{
+  "cohort": "pilot",
+  "driverExit": 0,
+  "driverPid": 34120,
+  "forgePid": 31792,
+  "launcherExit": 0,
+  "launcherPid": 43032,
+  "nativeAllSaved": true,
+  "rawLogSha256": "954fdda553eca2da020ea8ff013a1928b64e2b8817c7ba54f7066df9bbd3f737",
+  "scope": "independent controlled dry Brain pilot; zero scores in v8",
+  "seed": -50119,
+  "session": "w12-dry-brain-minus50119-iron-809e4b2ba594.log"
+}

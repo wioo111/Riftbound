@@ -1,0 +1,32 @@
+[00:21:53] [Server thread/INFO] [minecraft/MinecraftServer]: Seed: [-50119]
+PROGRESSION_PROBE command=1 execute in minecraft:overworld run execute if blocks 50 32 -14 78 40 14 50 304 -14 all run time query gametime
+[00:22:33] [Server thread/INFO] [minecraft/MinecraftServer]: Dev was killed
+[00:22:33] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Dev was killed
+PROGRESSION_PROBE command=0 scoreboard players set Dev bdeath 0
+PROGRESSION_PROBE command=300 data get entity Dev Air
+PROGRESSION_PROBE command=300 data get entity Dev Air
+PROGRESSION_PROBE command=1 execute in minecraft:overworld run execute if blocks 50 32 -14 78 40 14 50 304 -14 all run time query gametime
+PROGRESSION_PROBE command=1 execute in minecraft:overworld run summon riftbound:brain_of_cthulhu 64.5 32 9.5 {Tags:["bench_trial","bench_attempt_1"]}
+PROGRESSION_PROBE command=0 scoreboard players get Dev bdeath
+PROGRESSION_PROBE command=0 scoreboard players get Dev bdeath
+PROGRESSION_PROBE command=0 scoreboard players get Dev bdeath
+PROGRESSION_PROBE command=0 scoreboard players get Dev bdeath
+PROGRESSION_PROBE command=0 scoreboard players get Dev bdeath
+PROGRESSION_PROBE command=0 scoreboard players get Dev bdeath
+PROGRESSION_PROBE command=0 scoreboard players get Dev bdeath
+PROGRESSION_PROBE command=0 scoreboard players get Dev bdeath
+PROGRESSION_PROBE command=0 scoreboard players get Dev bdeath
+PROGRESSION_PROBE command=0 scoreboard players get Dev bdeath
+PROGRESSION_PROBE command=0 scoreboard players get Dev bdeath
+PROGRESSION_PROBE command=0 scoreboard players get Dev bdeath
+PROGRESSION_PROBE command=0 scoreboard players get Dev bdeath
+PROGRESSION_PROBE command=0 scoreboard players get Dev bdeath
+PROGRESSION_PROBE command=0 scoreboard players get Dev bdeath
+PROGRESSION_PROBE command=0 scoreboard players get Dev bdeath
+PROGRESSION_PROBE command=0 scoreboard players get Dev bdeath
+PROGRESSION_PROBE command=0 scoreboard players get Dev bdeath
+PROGRESSION_PROBE command=0 scoreboard players get Dev bdeath
+PROGRESSION_PROBE command=0 scoreboard players get Dev bdeath
+PROGRESSION_PROBE command=0 scoreboard players get Dev bdeath
+PROGRESSION_PROBE command=300 data get entity Dev Air
+[00:23:34] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
