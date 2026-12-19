@@ -30,7 +30,9 @@ final class TideHint {
     static void pulse(ServerLevel level, Player player, BlockPos wreck) {
         var facing = Vec3.atCenterOf(wreck).subtract(player.getEyePosition()).normalize();
         var near = player.getEyePosition().add(facing.scale(1.2));
-        if (!level.getFluidState(BlockPos.containing(near)).is(FluidTags.WATER)) return;
+        var nearBlock = BlockPos.containing(near);
+        var nearChunk = level.getChunkSource().getChunkNow(nearBlock.getX() >> 4, nearBlock.getZ() >> 4);
+        if (nearChunk == null || !nearChunk.getFluidState(nearBlock).is(FluidTags.WATER)) return;
         level.sendParticles(ParticleTypes.BUBBLE, near.x, near.y, near.z, 7, .18, .19, .18, .025);
         level.playSound(null, wreck, SoundEvents.BUBBLE_COLUMN_UPWARDS_AMBIENT, SoundSource.AMBIENT, .85f, .7f);
     }

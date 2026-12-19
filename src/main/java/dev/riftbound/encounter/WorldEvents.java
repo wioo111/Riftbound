@@ -19,7 +19,7 @@ import net.minecraftforge.fml.common.Mod;
 public final class WorldEvents {
     private static final String KEY = "riftbound_world_events";
     private static final int POLL = 20, CANDIDATE_PERIOD = 200;
-    private static final int STARFALL = 0, TREMOR = 1, COLD_FRONT = 2, TIDE = 3;
+    private static final int STARFALL = 0, TREMOR = 1, COLD_FRONT = 2, TIDE = 3, BLOOD = 4;
     private static final int TREMOR_WARNING = 100, TREMOR_ACTIVE = 500;
     private static final String STARFALL_KEY = "riftbound.world_event.starfall";
     private static final int COLD_WARNING = 100, COLD_ACTIVE = 700;
@@ -44,11 +44,11 @@ public final class WorldEvents {
                 data.due = 0;
                 data.setDirty();
                 announce(player, messageKey(data) + ".start");
-                if (data.worldEventKind != STARFALL) pulse(level, data, player);
+                if (data.worldEventKind != STARFALL) pulse(level, data, player, step == StarfallClock.Step.BEGIN);
                 else level.playSound(null, player.blockPosition(), SoundEvents.AMETHYST_BLOCK_CHIME,
                     SoundSource.AMBIENT, 1f, .68f);
             } else if (step == StarfallClock.Step.KEEP && data.worldEventKind != STARFALL && (data.expires - now) % 100 == 0) {
-                pulse(level, data, player);
+                pulse(level, data, player, step == StarfallClock.Step.BEGIN);
             }
             return;
         }
@@ -67,16 +67,19 @@ public final class WorldEvents {
         } else if (sky && level.isRaining() && ColdFrontHint.snowy(level, pos)) {
             BlockPos shelter = ColdFrontHint.find(level, pos);
             if (shelter != null) reserve(data, candidate, now, dayTime, COLD_FRONT, shelter, COLD_WARNING, COLD_ACTIVE);
+        } else if (sky && BloodNight.mayWarn(level) && level.getRandom().nextInt(4) == 0) {
+            reserve(data, candidate, now, dayTime, BLOOD, null, BloodNight.WARNING, BloodNight.ACTIVE);
         } else if (sky && StarfallClock.mayWarn(dayTime) && !level.isThundering()) {
             reserve(data, candidate, now, dayTime, STARFALL, null, StarfallClock.WARNING, StarfallClock.ACTIVE);
         }
     }
 
-    private static void pulse(ServerLevel level, EncounterSavedData data, Player player) {
+    private static void pulse(ServerLevel level, EncounterSavedData data, Player player, boolean first) {
         switch (data.worldEventKind) {
             case TREMOR -> TremorHint.pulse(level, player, data.site);
             case COLD_FRONT -> ColdFrontHint.pulse(level, player, data.site);
             case TIDE -> TideHint.pulse(level, player, data.site);
+            case BLOOD -> BloodNight.pulse(level, player, first);
         }
     }
 
@@ -85,6 +88,9 @@ public final class WorldEvents {
         boolean daylight = level.getGameRules().getBoolean(GameRules.RULE_DAYLIGHT);
         if (data.worldEventKind == STARFALL) return StarfallClock.step(now, dayTime, data.worldEventDayTime,
             data.due, data.expires, eligible(player), daylight);
+        if (data.worldEventKind == BLOOD) return timed(data, now, dayTime, BloodNight.WARNING + BloodNight.ACTIVE,
+            eligible(player) && BloodNight.allowed(level) && StarfallClock.night(dayTime) == StarfallClock.night(data.worldEventDayTime),
+            daylight);
         if (!eligible(player) || data.site == null || data.site.distSqr(player.blockPosition()) > 24 * 24
                 || level.getChunkSource().getChunkNow(data.site.getX() >> 4, data.site.getZ() >> 4) == null)
             return StarfallClock.Step.FINISH;
@@ -122,6 +128,7 @@ public final class WorldEvents {
             case TREMOR -> TREMOR_KEY;
             case COLD_FRONT -> "riftbound.world_event.cold_front";
             case TIDE -> "riftbound.world_event.tide";
+            case BLOOD -> "riftbound.world_event.blood";
             default -> STARFALL_KEY;
         };
     }
@@ -143,6 +150,8 @@ public final class WorldEvents {
     }
 
     private static void finish(ServerLevel level, EncounterSavedData data, Player player) {
+        if (data.worldEventKind == BLOOD && player instanceof net.minecraft.server.level.ServerPlayer serverPlayer)
+            BloodNightNetwork.send(serverPlayer, false);
         if (player != null) announce(player, messageKey(data) + ".end");
         data.owner = null;
         data.due = 0;
