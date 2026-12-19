@@ -19,6 +19,10 @@ public final class AbyssEcology {
         TYPES.register("lantern_jelly", () -> EntityType.Builder.<LanternJelly>of(LanternJelly::new, MobCategory.WATER_AMBIENT)
             .sized(0.82F, 0.91F).clientTrackingRange(6).updateInterval(3).build("riftbound:lantern_jelly"));
 
+    public static final RegistryObject<EntityType<AbyssStalker>> ABYSS_STALKER =
+        TYPES.register("abyss_stalker", () -> EntityType.Builder.<AbyssStalker>of(AbyssStalker::new, MobCategory.WATER_CREATURE)
+            .sized(1.52F, 0.95F).clientTrackingRange(7).updateInterval(2).build("riftbound:abyss_stalker"));
+
     private AbyssEcology() {}
 
     /** Invoke once from the mod's shared registration. */
@@ -30,10 +34,13 @@ public final class AbyssEcology {
 
     private static void attributes(EntityAttributeCreationEvent event) {
         event.put(LANTERN_JELLY.get(), LanternJelly.attributes().build());
+        event.put(ABYSS_STALKER.get(), AbyssStalker.attributes().build());
     }
 
     private static void spawnPlacements(SpawnPlacementRegisterEvent event) {
         event.register(LANTERN_JELLY.get(), SpawnPlacements.Type.IN_WATER, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
             LanternJelly::canSpawn, SpawnPlacementRegisterEvent.Operation.REPLACE);
+        event.register(ABYSS_STALKER.get(), SpawnPlacements.Type.IN_WATER, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+            AbyssStalker::canSpawn, SpawnPlacementRegisterEvent.Operation.REPLACE);
     }
 }
