@@ -1,0 +1,2 @@
+# Seed -50119: Rift Ray independent open-fixture qualification — not scored
+The exact candidate verified the live -50119 seed and fixed open fixture. A unique native Rift Ray root in the clone reached victory after 998 actual world ticks. Native night, whole-region save and launcher exit 0 are recorded. The pilot does not score; the read-only scope check keeps all 114 old records intact and selects only the six preregistered negative-seed keys.
