@@ -18,7 +18,7 @@ def load(path):
 
 def check_resources():
     expected = dict(brain_of_cthulhu={'brain.idle':38,'brain.open':26,'brain.exposed':32,
-                                    'brain.windup':24,'brain.lunge':12,'brain.death':20},
+                                    'brain.windup':24,'brain.lunge':12,'brain.recover':24,'brain.death':20},
                     brain_guard={'guard.orbit':18,'guard.charge':12})
     files = []
     for eid, lengths in expected.items():
@@ -49,6 +49,14 @@ def check_resources():
             for name,channels in clip['bones'].items():
                 assert name in seen
                 assert all(0<=float(t)<=ticks/20 for ch in channels.values() for t in ch)
+    brain = load(ASSETS/'animations/brain_of_cthulhu.animation.json')['animations']
+    recover = brain['brain.recover']
+    assert recover['loop'] is False
+    assert recover['bones']['root']['position']['1.2']==brain['brain.exposed']['bones']['root']['position']['0.0']
+    assert recover['bones']['core']['scale']['1.2']==brain['brain.exposed']['bones']['core']['scale']['0.0']
+    for side in ('left','right'):
+        assert recover['bones'][side]['rotation']['0.0']==recover['bones'][side]['rotation']['1.2']
+        assert recover['bones'][side]['rotation']['1.2']==brain['brain.exposed']['bones'][side]['rotation']['0.0']
     for n in ('bloody_spine','neural_tissue','misdirection_focus'):
         model=ASSETS/f'models/item/{n}.json'
         tex=ASSETS/f'textures/item/{n}.png'

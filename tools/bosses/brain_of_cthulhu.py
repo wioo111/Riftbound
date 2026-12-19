@@ -63,6 +63,11 @@ clip('brain.windup',24,{'root':{0:Z,12:[-21,0,3],24:[-27,0,0]},
     'core.scale':{0:[1,1,1],8:[1.26,1.26,1.26],16:[.8,.8,.8],24:[1.36,1.36,1.36]},**shell(24),**antenna(24)})
 clip('brain.lunge',12,{'root':{0:[-27,0,0],4:[24,0,0],8:[14,0,0],12:Z},
     'core.scale':{0:[1.36,1.36,1.36],5:[1.12,1.12,1.22],12:[1,1,1]},**shell(12),**antenna(12)})
+# Existing server recovery is exactly 24 ticks. Cue stays visual, with shell open.
+clip('brain.recover',24,{'root.position':{0:Z,4:[0,-1.4,.2],13:[0,-.75,0],24:Z},
+    'root':{0:Z,4:[-8,0,0],13:[-4,0,0],24:Z},
+    'core.scale':{0:[1,1,1],6:[.9,.88,.92],14:[.96,.94,.97],24:[1,1,1]},
+    **shell(24),**antenna(24)})
 clip('brain.death',20,{'root':{0:Z,20:[72,30,17]},'root.scale':{0:[1,1,1],20:[.66,.18,.66]},
     'root.position':{0:Z,20:[0,-9,0]},**shell(20),**antenna(20)})
 output('brain_of_cthulhu',3.8,3.4)
