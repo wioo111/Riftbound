@@ -71,7 +71,7 @@ public final class AncientWaystationStructure extends Structure {
         var pieces = builder.build().pieces();
         if (pieces.isEmpty() || !(pieces.get(0) instanceof PoolElementStructurePiece root)
                 || !(approach(context, root, 15, 16, 17 + SUBFLOOR) || approach(context, root, -1, -2, 22 + SUBFLOOR))
-                || !suitableSubgrade(context, root)) {
+                || !suitableSubgrade(context, root) || !suitableLivingRooms(context, root)) {
             return Optional.empty();
         }
 
@@ -92,9 +92,25 @@ public final class AncientWaystationStructure extends Structure {
         return true;
     }
 
+    private static boolean suitableLivingRooms(GenerationContext context, PoolElementStructurePiece root) {
+        // Nine additional columns, confined to the optional room strip.
+        // The coordinates rotate with the root; height is the room height.
+        for (int x : new int[]{5, 12, 19}) {
+            for (int z : new int[]{-2, -5, -8}) {
+                BlockPos floor = world(root, x, 1, z);
+                if (!drySupportedColumn(naturalColumn(context, floor), floor.getY(), 5)) return false;
+            }
+        }
+        return true;
+    }
+
     static boolean drySupportedRailColumn(NoiseColumn column, int y) {
+        return drySupportedColumn(column, y, SUBFLOOR);
+    }
+
+    private static boolean drySupportedColumn(NoiseColumn column, int y, int height) {
         int gap = 0;
-        for (int i = -1; i < SUBFLOOR; i++) {
+        for (int i = -1; i < height; i++) {
             var state = column.getBlock(y+i);
             if (!state.getFluidState().isEmpty() || state.is(Blocks.BEDROCK)
                     || state.is(Blocks.REINFORCED_DEEPSLATE)) return false;
