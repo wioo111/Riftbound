@@ -47,6 +47,9 @@ public final class DeerEncounter implements EncounterScheduler.Rules {
         if (!level.dimension().equals(Level.OVERWORLD) || level.getDifficulty() == Difficulty.PEACEFUL
                 || player.isSpectator() || !player.isAlive() || !level.canSeeSky(player.blockPosition())) return false;
         if (!player.onGround()) return false;
+        long time=Math.floorMod(level.getDayTime(),24000L);
+        if (manual && (time<13000 || time>=23000 ||
+                !level.getBiome(player.blockPosition()).value().coldEnoughToSnow(player.blockPosition()))) return false;
         if (!manual && (player.isCreative() || !level.isNight() || !level.isRaining()
                 || level.getBiome(player.blockPosition()).value().getPrecipitationAt(player.blockPosition()) != Biome.Precipitation.SNOW
                 || !level.getGameRules().getBoolean(GameRules.RULE_DOMOBSPAWNING))) return false;

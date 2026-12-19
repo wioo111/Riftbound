@@ -75,6 +75,12 @@ public final class KingSlimeContent {
             if (level.isClientSide()) return InteractionResult.SUCCESS;
             var world=(ServerLevel)level;
             if (world.getDifficulty()==Difficulty.PEACEFUL || context.getClickedFace()!=Direction.UP) return refuse(context);
+            long time=Math.floorMod(world.getDayTime(),24000L);
+            if (world.dimension()!=net.minecraft.world.level.Level.OVERWORLD || time<13000 || time>=23000
+                    || !dev.riftbound.WildEncounters.swamp(world,context.getClickedPos().above())) {
+                player.displayClientMessage(Component.translatable("riftbound.king_slime.crown_hint"),true);
+                return InteractionResult.FAIL;
+            }
             KingSlime boss=KING.get().create(world);
             if (boss==null) return refuse(context);
             Vec3 pos=Vec3.atBottomCenterOf(context.getClickedPos().above());

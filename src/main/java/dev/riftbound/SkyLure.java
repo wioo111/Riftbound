@@ -14,6 +14,12 @@ public final class SkyLure extends HintedItem {
         if (p==null) return InteractionResult.FAIL;
         if (w.isClientSide) return InteractionResult.SUCCESS;
         var base=ctx.getClickedPos().above();
+        long time=Math.floorMod(w.getDayTime(),24000L);
+        if (w.dimension()!=net.minecraft.world.level.Level.OVERWORLD || base.getY()<100
+                || time<11000 || time>=14000) {
+            p.displayClientMessage(Component.translatable("item.riftbound.sky_lure.hint"),true);
+            return InteractionResult.FAIL;
+        }
         var ray=Riftbound.RAY.get().create(w);
         if (ray==null) return InteractionResult.FAIL;
         ray.moveTo(base.getX()+.5,base.getY()+6,base.getZ()+.5,p.getYRot()+180,0);

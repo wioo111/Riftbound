@@ -55,12 +55,14 @@ public final class BrainContent {
         p.displayClientMessage(Component.translatable("riftbound.brain."+error),true);
         return InteractionResultHolder.fail(stack);
     }
-    private static final class Spine extends Item {
+    private static final class Spine extends dev.riftbound.HintedItem {
         Spine() { super(new Properties().stacksTo(16).rarity(Rarity.UNCOMMON)); }
         @Override public InteractionResultHolder<ItemStack> use(Level level,Player p,InteractionHand hand) {
             ItemStack stack=p.getItemInHand(hand);
             if(!(level instanceof ServerLevel w))return InteractionResultHolder.success(stack);
-            if(w.dimension()!=Level.OVERWORLD || p.getY()>35 || w.canSeeSky(p.blockPosition())|| w.getDifficulty()==Difficulty.PEACEFUL)
+            if(w.dimension()!=Level.OVERWORLD || p.getY()>35 ||
+                    !w.getBiome(p.blockPosition()).is(new net.minecraft.resources.ResourceLocation("riftbound","crimson")) ||
+                    !w.getFluidState(p.blockPosition()).isEmpty() || w.canSeeSky(p.blockPosition())|| w.getDifficulty()==Difficulty.PEACEFUL)
                 return fail(p,stack,"depth");
             if(!w.getEntitiesOfClass(CthulhuBrain.class,p.getBoundingBox().inflate(48),Entity::isAlive).isEmpty())
                 return fail(p,stack,"near");
