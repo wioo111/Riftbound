@@ -36,6 +36,8 @@ public final class Eater extends Monster implements GeoEntity, dev.riftbound.Arr
     private static final EntityDataAccessor<Boolean> OPEN=SynchedEntityData.defineId(Eater.class,EntityDataSerializers.BOOLEAN);
     private final AnimatableInstanceCache cache=GeckoLibUtil.createInstanceCache(this);
     private ServerBossEvent bar;
+    private int displayedHeads=-1;
+    private net.minecraft.network.chat.Component displayedName;
     private Eater owner;
     private Eater[] parts;
     private ListTag pending;
@@ -275,12 +277,16 @@ public final class Eater extends Monster implements GeoEntity, dev.riftbound.Arr
             head.setPos(head.position().add(step));
             head.orient(step);
             for(int i=1;i<parts.length;i++) if(live(i) && live(i-1)) parts[i].follow(parts[i-1]);
-            entrance=dev.riftbound.Riftbound.ENTER_EATER.advance(head,entrance);
+            entrance=dev.riftbound.Riftbound.ENTER_EATER.advance(head,entrance,"motion");
             return;
         }
         entrance=0;
         bar.setProgress(Math.min(1,remaining/(6*parts.length)));
-        bar.setName(getDisplayName().copy().append("  ×"+heads));
+        if (heads!=displayedHeads || !java.util.Objects.equals(displayedName,getCustomName())) {
+            displayedHeads=heads;
+            displayedName=getCustomName();
+            bar.setName(getDisplayName().copy().append("  ×"+heads));
+        }
         if(remaining==0) {
             if(lastBlow!=null) super.hurt(lastBlow,1000); else discard();
             return;
@@ -330,11 +336,13 @@ public final class Eater extends Monster implements GeoEntity, dev.riftbound.Arr
         if(tag.contains("Chain")) pending=tag.getList("Chain",Tag.TAG_COMPOUND);
     }
     @Override public AnimatableInstanceCache getAnimatableInstanceCache(){ return cache; }
+    private static final RawAnimation EMERGE=RawAnimation.begin().thenPlay("arrival.eater");
     private static final RawAnimation SWIM=RawAnimation.begin().thenLoop("swim"),
         BITE=RawAnimation.begin().thenLoop("bite"), FLINCH=RawAnimation.begin().thenPlay("flinch");
     @Override public void registerControllers(AnimatableManager.ControllerRegistrar c) {
         c.add(new AnimationController<Eater>(this,"motion",2,s->
-            s.setAndContinue(hurtTime>0?FLINCH:entityData.get(OPEN)?BITE:SWIM)));
-        if (!root() && form()==HEAD) c.add(dev.riftbound.Riftbound.ENTER_EATER.controller(this));
+            s.setAndContinue(hurtTime>0?FLINCH:entityData.get(OPEN)?BITE:SWIM))
+            .triggerableAnim("enter",EMERGE));
+
     }
 }

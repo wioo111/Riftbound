@@ -173,7 +173,8 @@ public final class Deerclops extends Monster implements GeoEntity, dev.riftbound
         }
         return hit;
     }
-    private Move move(){return Move.values()[entityData.get(ACTION)];}
+    private static final Move[] MOVES=Move.values();
+    private Move move(){return MOVES[entityData.get(ACTION)];}
     private int age(){return entityData.get(AGE);}
     private void start(Move m) {
         entityData.set(ACTION,m.ordinal());

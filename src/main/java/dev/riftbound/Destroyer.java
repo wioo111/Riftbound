@@ -67,6 +67,7 @@ public final class Destroyer extends Monster implements GeoEntity, dev.riftbound
     private final Destroyer[] parts;
     private final List<Destroyer> probes;
     private final WormPath path;
+    private final WormPath.Samples placement;
     private final Set<UUID> directHits;
     private final Set<DamageSource> environmentalHits;
     private ServerBossEvent bossBar;
@@ -93,6 +94,7 @@ public final class Destroyer extends Monster implements GeoEntity, dev.riftbound
         boolean main=root();
         parts=main?new Destroyer[PARTS]:null;
         probes=main?new ArrayList<>(MAX_PROBES):null;
+        placement=main && !world.isClientSide ? new WormPath.Samples(PARTS) : null;
         path=main?new WormPath(PARTS*SPACING):null;
         directHits=main?new HashSet<>():null;
         environmentalHits=main?new HashSet<>():null;
@@ -128,12 +130,12 @@ public final class Destroyer extends Monster implements GeoEntity, dev.riftbound
     @Override public void stopSeenByPlayer(ServerPlayer p) { super.stopSeenByPlayer(p); if(bossBar!=null) bossBar.removePlayer(p); }
 
     private static WormPath.Point point(Vec3 v) { return new WormPath.Point(v.x,v.y,v.z); }
-    private static Vec3 vector(WormPath.Point p) { return new Vec3(p.x(),p.y(),p.z()); }
-    private void orient(Vec3 direction) {
-        if(direction.lengthSqr()<1e-6) return;
-        if(direction.horizontalDistanceSqr()>.0001)
-            entityData.set(YAW,(float)Math.toDegrees(Math.atan2(-direction.x,direction.z)));
-        entityData.set(PITCH,(float)Math.atan2(direction.y,direction.horizontalDistance()));
+    private void orient(Vec3 direction) { orient(direction.x,direction.y,direction.z); }
+    private void orient(double x,double y,double z) {
+        if(x*x+y*y+z*z<1e-6) return;
+        double horizontal=x*x+z*z;
+        if(horizontal>.0001) entityData.set(YAW,(float)Math.toDegrees(Math.atan2(-x,z)));
+        entityData.set(PITCH,(float)Math.atan2(y,Math.sqrt(horizontal)));
     }
 
     private Destroyer spawn(EntityType<Destroyer> type,Vec3 pos,int role,int index) {
@@ -167,25 +169,25 @@ public final class Destroyer extends Monster implements GeoEntity, dev.riftbound
     }
 
     private void updateParts() {
-        var placement=path.sample(SPACING,PARTS);
+        path.sampleInto(SPACING,placement);
         for(int i=0;i<PARTS;i++) {
-            var pose=placement.get(i);
-            Vec3 here=vector(pose.position());
+            double x=placement.x(i),y=placement.y(i),z=placement.z(i);
             Destroyer part=parts[i];
-            if(!level().hasChunkAt(BlockPos.containing(here))) {
+            if(!level().hasChunkAt(BlockPos.containing(x,y,z))) {
                 if(part!=null) part.discard();
                 parts[i]=null;
                 continue;
             }
             if(part==null || part.isRemoved()) {
-                part=spawn(DestroyerContent.PART.get(),here,i==PARTS-1?TAIL:BODY,i);
+                part=spawn(DestroyerContent.PART.get(),new Vec3(x,y,z),i==PARTS-1?TAIL:BODY,i);
                 if(part==null) continue;
-                part.orient(vector(pose.forward()));
+                part.orient(placement.dx(i),placement.dy(i),placement.dz(i));
                 if(!level().addFreshEntity(part)) { part.discard(); continue; }
                 parts[i]=part;
+            } else {
+                part.setPos(x,y,z);
+                part.orient(placement.dx(i),placement.dy(i),placement.dz(i));
             }
-            part.setPos(here);
-            part.orient(vector(pose.forward()));
         }
     }
 

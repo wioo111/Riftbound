@@ -5,7 +5,6 @@ import dev.riftbound.Riftbound;
 import dev.riftbound.combat.WormPath;
 import dev.riftbound.wyrm.EidolonWyrm;
 import dev.riftbound.wyrm.WyrmContent;
-import java.util.List;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.culling.Frustum;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
@@ -58,7 +57,8 @@ public final class EidolonRenderer extends GeoEntityRenderer<EidolonWyrm> {
         @Override public void setCustomAnimations(EidolonWyrm entity,long id,AnimationState<EidolonWyrm> state) {
             super.setCustomAnimations(entity,id,state);
             float partial=state.getPartialTick();
-            Vec3 headAt=entity.getPosition(partial).add(0,entity.getBbHeight()*.5,0);
+            Vec3 origin=entity.getPosition(partial);
+            Vec3 headAt=origin.add(0,entity.getBbHeight()*.5,0);
             Vec3 camera=Minecraft.getInstance().gameRenderer.getMainCamera().getPosition();
             float scale=entity.juvenile()?.52f:1;
             float yaw=(float)Math.toRadians(-Mth.rotLerp(partial,entity.yRotO,entity.getYRot()));
@@ -70,7 +70,7 @@ public final class EidolonRenderer extends GeoEntityRenderer<EidolonWyrm> {
                 boolean hide=headAt.distanceToSqr(camera)<(entity.juvenile()?1.1:3.8);
                 bone.setHidden(hide); bone.setChildrenHidden(hide);
             });
-            List<WormPath.Pose> trail=entity.lerpedTrail(partial);
+            WormPath.Samples trail=entity.renderTrail(partial);
             float stableYaw=yaw;
             for (int i=0;i<PART_NAMES.length;i++) {
                 final int slot=entity.juvenile() && i==PART_NAMES.length-1?trail.size()-1:i;
@@ -78,24 +78,20 @@ public final class EidolonRenderer extends GeoEntityRenderer<EidolonWyrm> {
                     getBone(PART_NAMES[i]).ifPresent(b->{b.setHidden(true);b.setChildrenHidden(true);});
                     continue;
                 }
-                WormPath.Pose along=trail.get(slot);
-                var p=along.position(); var f=along.forward();
-                Vec3 mark=new Vec3(p.x(),p.y()+entity.getBbHeight()*.5,p.z());
-                Vec3 delta=mark.subtract(entity.getPosition(partial));
-                double horizontal=Math.hypot(f.x(),f.z());
-                if (horizontal>.12) stableYaw=(float)Math.atan2(f.x(),f.z());
-                final float renderYaw=stableYaw;
-                boolean local=entity.level().hasChunkAt(BlockPos.containing(mark));
-                boolean wet=local && entity.level().getFluidState(BlockPos.containing(mark)).is(FluidTags.WATER);
-                getBone(PART_NAMES[i]).ifPresent(b->{
-                    boolean hide=!wet || mark.distanceToSqr(camera)<(entity.juvenile()?.85:2.2);
-                    b.setHidden(hide);b.setChildrenHidden(hide);
-                    b.setPosX((float)(-delta.x*16));
-                    b.setPosY((float)(delta.y*16));
-                    b.setPosZ((float)(delta.z*16));
-                    b.setRotY(renderYaw); b.setRotX((float)-Math.atan2(f.y(),horizontal));
-                    b.setScaleX(scale); b.setScaleY(scale); b.setScaleZ(scale);
-                });
+                var bone=getBone(PART_NAMES[i]).orElse(null);
+                if (bone==null) continue;
+                double x=trail.x(slot),y=trail.y(slot)+entity.getBbHeight()*.5,z=trail.z(slot);
+                double horizontal=Math.hypot(trail.dx(slot),trail.dz(slot));
+                if (horizontal>.12) stableYaw=(float)Math.atan2(trail.dx(slot),trail.dz(slot));
+                var cell=BlockPos.containing(x,y,z);
+                boolean wet=entity.level().hasChunkAt(cell) && entity.level().getFluidState(cell).is(FluidTags.WATER);
+                boolean hide=!wet || camera.distanceToSqr(x,y,z)<(entity.juvenile()?.85:2.2);
+                bone.setHidden(hide); bone.setChildrenHidden(hide);
+                bone.setPosX((float)((origin.x-x)*16));
+                bone.setPosY((float)((y-origin.y)*16));
+                bone.setPosZ((float)((z-origin.z)*16));
+                bone.setRotY(stableYaw); bone.setRotX((float)-Math.atan2(trail.dy(slot),horizontal));
+                bone.setScaleX(scale); bone.setScaleY(scale); bone.setScaleZ(scale);
             }
         }
     }

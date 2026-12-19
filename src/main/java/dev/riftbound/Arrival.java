@@ -24,11 +24,20 @@ public record Arrival(String name, RegistryObject<SoundEvent> sound, SimpleParti
 
     // Wait for vanilla entity tracking (including the segmented head) before sending the trigger.
     public <T extends Mob & GeoEntity> int advance(T mob,int frame) {
+        return advance(mob,frame,"arrival");
+    }
+
+    public <T extends Mob & GeoEntity> int advance(T mob,int frame,String controller) {
         if (mob==null || !mob.isAlive() || !(mob.level() instanceof ServerLevel world)) return 0;
         int t=frame-4;
+        if (t>=ticks) {
+            // A culled model must not start a queued entrance halfway through combat.
+            mob.stopTriggeredAnimation(controller,"enter");
+            return 0;
+        }
         if (t==0) {
             com.mojang.logging.LogUtils.getLogger().debug("Entrance {} sound {} at tick {}",name,sound.getId(),world.getGameTime());
-            mob.triggerAnim("arrival","enter");
+            mob.triggerAnim(controller,"enter");
             world.playSound(null,mob.getX(),mob.getY(),mob.getZ(),sound.get(),SoundSource.HOSTILE,2,1);
         }
         if (t>=0 && t%4==0) {
@@ -41,6 +50,6 @@ public record Arrival(String name, RegistryObject<SoundEvent> sound, SimpleParti
                     1,.04,.04,.04,.02);
             }
         }
-        return t+1>=ticks ? 0 : frame+1;
+        return frame+1;
     }
 }

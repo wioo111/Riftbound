@@ -1,6 +1,5 @@
 package dev.riftbound.combat;
 
-import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -22,7 +21,25 @@ public final class WormPath {
     }
 
     public static final int MAX_POINTS=512;
-    private final ArrayDeque<Point> path=new ArrayDeque<>();
+    // A recorded edge never changes. Cache its exact length beside the newer endpoint.
+    // Start small; the bounded history grows only for slow or tightly coiled motion.
+    private Point[] points=new Point[32];
+    private double[] edges=new double[32];
+    private int headIndex,count;
+    private int index(int offset) { return (headIndex+offset)&(points.length-1); }
+
+    private void reserve() {
+        if(count<points.length) return;
+        var next=new Point[count*2];
+        var lengths=new double[count*2];
+        for(int i=0;i<count;i++) {
+            next[i]=points[index(i)];
+            lengths[i]=edges[index(i)];
+        }
+        points=next;
+        edges=lengths;
+        headIndex=0;
+    }
     private final double tailDistance;
     private double length;
 
@@ -48,61 +65,122 @@ public final class WormPath {
     /** Supply newest-to-oldest points. Use per-owner save points, never another creature's path. */
     public void restore(List<Point> newestFirst) {
         if(newestFirst.size()<2) throw new IllegalArgumentException("path requires head and fallback tail");
-        path.clear();
+        java.util.Arrays.fill(points,null);
+        headIndex=count=0;
         length=0;
         for(Point next:newestFirst) {
-            if(path.size()>=MAX_POINTS) break;
-            Point last=path.peekLast();
-            double edge=last==null ? 0 : last.minus(next).length();
-            if(last!=null && edge<1e-4) continue;
-            path.addLast(next);
+            if(count>=MAX_POINTS) break;
+            double edge=count==0 ? 0 : points[count-1].minus(next).length();
+            if(count>0 && edge<1e-4) continue;
+            reserve();
+            if(count>0) edges[count-1]=edge;
+            points[count++]=next;
             length+=edge;
         }
-        if(path.size()==1) {
-            path.addLast(path.peekFirst().minus(new Point(0,0,tailDistance)));
+        if(count==1) {
+            points[count++]=points[0].minus(new Point(0,0,tailDistance));
+            edges[0]=points[0].minus(points[1]).length();
             length=tailDistance;
         }
         trim();
     }
 
     /** Exact bounded path, newest first, for the owner's save data (not network sync). */
-    public List<Point> snapshot() { return List.copyOf(path); }
+    public List<Point> snapshot() {
+        var result=new ArrayList<Point>(count);
+        for(int i=0;i<count;i++) result.add(points[index(i)]);
+        return List.copyOf(result);
+    }
 
     public void record(Point head) {
-        Point old=path.peekFirst();
-        if(old==null) { reset(head,new Point(0,0,1)); return; }
-        double edge=head.minus(old).length();
+        if(count==0) { reset(head,new Point(0,0,1)); return; }
+        double edge=head.minus(points[headIndex]).length();
         if(edge<1e-4) return;
-        path.addFirst(head);
+        reserve();
+        headIndex=index(-1);
+        points[headIndex]=head;
+        edges[headIndex]=edge;
+        count++;
         length+=edge;
         trim();
     }
 
     private void trim() {
-        while(path.size()>2) {
-            Point tail=path.removeLast();
-            double edge=path.peekLast().minus(tail).length();
-            if(path.size()>=MAX_POINTS || length-edge>=tailDistance) length-=edge;
-            else { path.addLast(tail); return; }
+        while(count>2) {
+            double edge=edges[index(count-2)];
+            if(count<=MAX_POINTS && length-edge<tailDistance) return;
+            length-=edge;
+            points[index(--count)]=null;
         }
     }
 
-    /** I=0 denotes the first body part behind the head. Missing history extends the last tangent. */
-    public List<Pose> sample(double spacing, int count) {
-        if(!Double.isFinite(spacing) || spacing<=0 || count<0) throw new IllegalArgumentException("spacing/count");
-        if(path.size()<2) throw new IllegalStateException("reset or restore the path before sampling");
-        var cursor=path.iterator();
-        Point front=cursor.next(), back=cursor.next();
-        double start=0, edge=front.minus(back).length();
-        var result=new ArrayList<Pose>(count);
-        for(int i=0;i<count;i++) {
-            double at=(i+1)*spacing;
-            while(at>start+edge && cursor.hasNext()) {
-                start+=edge; front=back; back=cursor.next(); edge=front.minus(back).length();
+    /** Per-owner storage. The render thread reads its own client entity, never server arrays. */
+    public static final class Samples {
+        private final double[] data;
+        public Samples(int count) { data=new double[Math.multiplyExact(count,6)]; }
+        public int size() { return data.length/6; }
+        public double x(int i) { return data[i*6]; }
+        public double y(int i) { return data[i*6+1]; }
+        public double z(int i) { return data[i*6+2]; }
+        public double dx(int i) { return data[i*6+3]; }
+        public double dy(int i) { return data[i*6+4]; }
+        public double dz(int i) { return data[i*6+5]; }
+
+        public void interpolate(Samples a,Samples b,float partial) {
+            if(a.size()!=size() || b.size()!=size()) throw new IllegalArgumentException("trail size");
+            double previous=1-partial;
+            for(int j=0;j<data.length;j+=6) {
+                for(int k=j;k<j+6;k++) data[k]=a.data[k]*previous+b.data[k]*partial;
+                double length=norm(data[j+3],data[j+4],data[j+5]);
+                if(length<1e-4) System.arraycopy(b.data,j+3,data,j+3,3);
+                else for(int k=j+3;k<j+6;k++) data[k]/=length;
             }
-            Point forward=front.minus(back).unit();
-            result.add(new Pose(front.minus(forward.times(at-start)),forward));
         }
-        return result;
+        public List<Pose> snapshot() {
+            var result=new ArrayList<Pose>(size());
+            for(int i=0;i<size();i++) result.add(new Pose(new Point(x(i),y(i),z(i)),new Point(dx(i),dy(i),dz(i))));
+            return result;
+        }
+    }
+
+    private static double norm(double x,double y,double z) { return Math.sqrt(x*x+y*y+z*z); }
+
+    /** I=0 denotes the first body part behind the head. Missing history extends the last tangent. */
+    public void sampleInto(double spacing,Samples out) {
+        if(!Double.isFinite(spacing) || spacing<=0) throw new IllegalArgumentException("spacing");
+        if(count<2) throw new IllegalStateException("reset or restore the path before sampling");
+        int segment=0,previous=-1;
+        double start=0,edge=edges[headIndex],x=0,y=0,z=0;
+        Point front=points[headIndex];
+        for(int i=0;i<out.size();i++) {
+            double at=(i+1)*spacing;
+            while(at>start+edge && segment<count-2) {
+                start+=edge;
+                edge=edges[index(++segment)];
+            }
+            if(previous!=segment) {
+                front=points[index(segment)];
+                Point back=points[index(segment+1)];
+                if(edge<1e-4) x=y=z=0;
+                else {
+                    x=(front.x-back.x)/edge;
+                    y=(front.y-back.y)/edge;
+                    z=(front.z-back.z)/edge;
+                }
+                previous=segment;
+            }
+            double distance=at-start;
+            int j=i*6;
+            out.data[j]=front.x-x*distance;
+            out.data[j+1]=front.y-y*distance;
+            out.data[j+2]=front.z-z*distance;
+            out.data[j+3]=x; out.data[j+4]=y; out.data[j+5]=z;
+        }
+    }
+    public List<Pose> sample(double spacing,int count) {
+        if(count<0) throw new IllegalArgumentException("count");
+        var result=new Samples(count);
+        sampleInto(spacing,result);
+        return result.snapshot();
     }
 }
