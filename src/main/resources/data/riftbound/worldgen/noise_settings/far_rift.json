@@ -60,18 +60,35 @@
       "argument2": {
         "type": "minecraft:max",
         "argument1": {
-          "type": "minecraft:cache_2d",
-          "argument": {
-            "type": "minecraft:add",
-            "argument1": -0.2,
-            "argument2": {
-              "type": "minecraft:mul",
-              "argument1": 1.3,
+          "type": "minecraft:max",
+          "argument1": {
+            "type": "minecraft:cache_2d",
+            "argument": {
+              "type": "minecraft:add",
+              "argument1": -0.2,
               "argument2": {
-                "type": "minecraft:noise",
-                "noise": "minecraft:continentalness",
-                "xz_scale": 2.8,
-                "y_scale": 0.0
+                "type": "minecraft:mul",
+                "argument1": 1.3,
+                "argument2": {
+                  "type": "minecraft:noise",
+                  "noise": "minecraft:continentalness",
+                  "xz_scale": 2.8,
+                  "y_scale": 0.0
+                }
+              }
+            }
+          },
+          "argument2": {
+            "type": "minecraft:cache_2d",
+            "argument": {
+              "type": "minecraft:add",
+              "argument1": -0.21,
+              "argument2": {
+                "type": "minecraft:mul",
+                "argument1": 0.64,
+                "argument2": {
+                  "type": "minecraft:end_islands"
+                }
               }
             }
           }
@@ -79,15 +96,41 @@
         "argument2": {
           "type": "minecraft:cache_2d",
           "argument": {
-            "type": "minecraft:add",
-            "argument1": -0.21,
-            "argument2": {
-              "type": "minecraft:mul",
-              "argument1": 0.64,
-              "argument2": {
-                "type": "minecraft:end_islands"
-              }
-            }
+            "type": "minecraft:range_choice",
+            "input": {
+              "type": "minecraft:noise",
+              "noise": "minecraft:temperature",
+              "xz_scale": 0.74,
+              "y_scale": 0.0
+            },
+            "min_inclusive": 0.04,
+            "max_exclusive": 10.0,
+            "when_in_range": {
+              "type": "minecraft:range_choice",
+              "input": {
+                "type": "minecraft:noise",
+                "noise": "minecraft:vegetation",
+                "xz_scale": 0.63,
+                "y_scale": 0.0
+              },
+              "min_inclusive": -10.0,
+              "max_exclusive": -0.09,
+              "when_in_range": {
+                "type": "minecraft:range_choice",
+                "input": {
+                  "type": "minecraft:noise",
+                  "noise": "minecraft:erosion",
+                  "xz_scale": 3.45,
+                  "y_scale": 0.0
+                },
+                "min_inclusive": -0.34,
+                "max_exclusive": 10.0,
+                "when_in_range": 0.32,
+                "when_out_of_range": -2.0
+              },
+              "when_out_of_range": -2.0
+            },
+            "when_out_of_range": -2.0
           }
         }
       }
@@ -118,18 +161,35 @@
           "argument2": {
             "type": "minecraft:max",
             "argument1": {
-              "type": "minecraft:cache_2d",
-              "argument": {
-                "type": "minecraft:add",
-                "argument1": -0.2,
-                "argument2": {
-                  "type": "minecraft:mul",
-                  "argument1": 1.3,
+              "type": "minecraft:max",
+              "argument1": {
+                "type": "minecraft:cache_2d",
+                "argument": {
+                  "type": "minecraft:add",
+                  "argument1": -0.2,
                   "argument2": {
-                    "type": "minecraft:noise",
-                    "noise": "minecraft:continentalness",
-                    "xz_scale": 2.8,
-                    "y_scale": 0.0
+                    "type": "minecraft:mul",
+                    "argument1": 1.3,
+                    "argument2": {
+                      "type": "minecraft:noise",
+                      "noise": "minecraft:continentalness",
+                      "xz_scale": 2.8,
+                      "y_scale": 0.0
+                    }
+                  }
+                }
+              },
+              "argument2": {
+                "type": "minecraft:cache_2d",
+                "argument": {
+                  "type": "minecraft:add",
+                  "argument1": -0.21,
+                  "argument2": {
+                    "type": "minecraft:mul",
+                    "argument1": 0.64,
+                    "argument2": {
+                      "type": "minecraft:end_islands"
+                    }
                   }
                 }
               }
@@ -137,15 +197,41 @@
             "argument2": {
               "type": "minecraft:cache_2d",
               "argument": {
-                "type": "minecraft:add",
-                "argument1": -0.21,
-                "argument2": {
-                  "type": "minecraft:mul",
-                  "argument1": 0.64,
-                  "argument2": {
-                    "type": "minecraft:end_islands"
-                  }
-                }
+                "type": "minecraft:range_choice",
+                "input": {
+                  "type": "minecraft:noise",
+                  "noise": "minecraft:temperature",
+                  "xz_scale": 0.74,
+                  "y_scale": 0.0
+                },
+                "min_inclusive": 0.04,
+                "max_exclusive": 10.0,
+                "when_in_range": {
+                  "type": "minecraft:range_choice",
+                  "input": {
+                    "type": "minecraft:noise",
+                    "noise": "minecraft:vegetation",
+                    "xz_scale": 0.63,
+                    "y_scale": 0.0
+                  },
+                  "min_inclusive": -10.0,
+                  "max_exclusive": -0.09,
+                  "when_in_range": {
+                    "type": "minecraft:range_choice",
+                    "input": {
+                      "type": "minecraft:noise",
+                      "noise": "minecraft:erosion",
+                      "xz_scale": 3.45,
+                      "y_scale": 0.0
+                    },
+                    "min_inclusive": -0.34,
+                    "max_exclusive": 10.0,
+                    "when_in_range": 0.32,
+                    "when_out_of_range": -2.0
+                  },
+                  "when_out_of_range": -2.0
+                },
+                "when_out_of_range": -2.0
               }
             }
           }
