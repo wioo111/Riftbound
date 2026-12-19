@@ -225,5 +225,6 @@
   "arrival.riftbound.away": "背对巨脑 · %1$s %2$s 秒",
   "arrival.riftbound.dive": "潜入水下 · %1$s %2$s 秒",
   "arrival.riftbound.success": "共鸣成功 · %1$s %2$s 秒",
-  "riftbound.world_echo.underground_respite": "地下渐渐平息。短时间内这里会少一些游荡的敌怪。"
+  "riftbound.world_echo.underground_respite": "地下渐渐平息。短时间内这里会少一些游荡的敌怪。",
+  "riftbound.world_echo.court_bypass": "王庭已平静。跟随光点走侧道；空手触碰原来的海晶灯可再次查看。"
 }
