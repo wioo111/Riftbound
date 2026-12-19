@@ -15,6 +15,8 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.Level;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.RenderLevelStageEvent;
+import net.minecraftforge.client.event.ClientPlayerNetworkEvent;
+import net.minecraftforge.event.level.LevelEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
@@ -31,9 +33,27 @@ public final class BloodNightSky {
     public static void accept(BloodNightNetwork.View view) {
         var client = Minecraft.getInstance();
         if (client.level == null || client.player == null || view.playerId() != client.player.getId()) return;
-        world = view.active() ? client.level : null;
+        if (!view.active()) {
+            clear();
+            return;
+        }
+        world = client.level;
         owner = view.playerId();
         expires = client.level.getGameTime() + 140; // Safety expiry even if a termination packet never arrives.
+    }
+
+    @SubscribeEvent public static void unload(LevelEvent.Unload event) {
+        if (event.getLevel() == world) clear();
+    }
+
+    @SubscribeEvent public static void logout(ClientPlayerNetworkEvent.LoggingOut event) {
+        clear();
+    }
+
+    private static void clear() {
+        world = null;
+        owner = 0;
+        expires = 0;
     }
 
     @SubscribeEvent public static void draw(RenderLevelStageEvent event) {
@@ -41,7 +61,7 @@ public final class BloodNightSky {
         var client = Minecraft.getInstance();
         if (client.level != world || client.player == null || client.player.getId() != owner
                 || !Level.OVERWORLD.equals(world.dimension()) || world.getGameTime() >= expires) {
-            world = null;
+            clear();
             return;
         }
         if (event.getCamera().getFluidInCamera() != net.minecraft.world.level.material.FogType.NONE

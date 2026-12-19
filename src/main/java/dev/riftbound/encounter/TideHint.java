@@ -29,7 +29,7 @@ final class TideHint {
     private TideHint() {}
 
     static boolean diving(Player player) {
-        if (!player.isUnderWater() || player.getY() > player.level().getSeaLevel() - 10) return false;
+        if (!DiveHintSafety.enoughAir(player.getAirSupply()) || !player.isUnderWater() || player.getY() > player.level().getSeaLevel() - 10) return false;
         var biome = player.level().getBiome(player.blockPosition());
         return biome.is(Biomes.DEEP_OCEAN) || biome.is(Biomes.DEEP_COLD_OCEAN)
             || biome.is(Biomes.DEEP_FROZEN_OCEAN) || biome.is(Biomes.DEEP_LUKEWARM_OCEAN);
