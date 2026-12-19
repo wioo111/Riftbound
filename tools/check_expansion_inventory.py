@@ -32,6 +32,28 @@ ADDITIONS = {
     "wall_of_flesh":"wall/WallOfFlesh",
 }
 
+# Scope is the actual source namespaces and resource filenames, not an assertion
+# about arbitrary undocumented names hiding code inside a JAR.
+ADDITION_OWNER = {
+    "sky_whale":("dev/riftbound/boss/skywhale/","dev/riftbound/client/SkyWhaleRenderer"),
+    "crystal_matriarch":("dev/riftbound/matriarch/","assets/riftbound/sounds/matriarch/"),
+    "court_lord":("dev/riftbound/boss/courtlord/","dev/riftbound/client/CourtLordRenderer"),
+    "wall_of_flesh":("dev/riftbound/wall/","assets/riftbound/sounds/entity/wall_"),
+}
+QA_DIRS = {"probe","qa","test","tests","testing","fixtures","testkit"}
+SOURCE_ASSETS = {".stl",".bbmodel",".kra",".blend"}
+
+def is_denied(name):
+    parts=name.lower().split("/")
+    return PurePosixPath(name.lower()).suffix in SOURCE_ASSETS or (
+        not name.endswith("/") and (parts[0] in {"tools","evidence"} or any(p in QA_DIRS for p in parts[:-1]))
+    )
+
+def owned_resources(entity,names):
+    return sorted(n for n in names if not n.endswith("/") and
+        (n.startswith(ADDITION_OWNER[entity]) or n.startswith(("assets/riftbound/","data/riftbound/"))
+         and re.search(rf"^(?:defeat_)?{entity}(?:[._]|$)",n.rsplit("/",1)[-1])))
+
 
 def fingerprint(payload):
     return sha256(payload).hexdigest()
@@ -60,9 +82,7 @@ def inspect(path, version, expected_sha, ship, exclude):
         require(not any(PurePosixPath(n).is_absolute() or {"..","."}.intersection(n.split("/")) or "\\" in n
                         for n in names), "Unsafe archive member path")
         require(jar.testzip() is None, "Archive CRC failed")
-        require(not any(n.lower().endswith((".stl",".bbmodel",".kra",".blend")) or
-                        n.startswith(("dev/riftbound/probe/","evidence/")) for n in names),
-                "Raw model/editor or QA assets must stay outside the player JAR")
+        require(not any(is_denied(n) for n in names), "Known raw model/editor or QA path in player JAR")
         text = tomllib.loads(jar.read("META-INF/mods.toml").decode("utf-8-sig"))
         metadata = text.get("mods",[])
         require(text["modLoader"] == "javafml" and
@@ -89,12 +109,17 @@ def inspect(path, version, expected_sha, ship, exclude):
                 f"dev/riftbound/{owner_class}.class",
                 f"data/riftbound/loot_tables/entities/{entity}.json",
             ]
-            signals = {f: f in names for f in files}
+            addon_assets = [f"assets/riftbound/{dir}/{entity}{ext}" for dir,ext in
+                            (("geo",".geo.json"),("animations",".animation.json"),("textures/entity",".png"))]
+            signals = {f: f in names for f in (files + addon_assets if entity in ADDITIONS else files)}
             signals.update({lang: bool(content.get(identity)) for lang,content in zip(("en_us","zh_cn"),languages)})
             should_ship = entity in BASELINE or entity in ship
             actual = sum(signals.values())
             require(actual == (len(signals) if should_ship else 0),
                     f"{entity}: {'missing or incomplete' if should_ship else 'excluded but present'}: {signals}")
+            if not should_ship:
+                stray = owned_resources(entity,names)
+                require(not stray, f"{entity}: excluded but owned content is present: {stray}")
             if should_ship:
                 require(jar.read(files[0]).startswith(bytes.fromhex("cafebabe")) and
                         isinstance(json.loads(jar.read(files[1])).get("pools"),list),
@@ -103,7 +128,7 @@ def inspect(path, version, expected_sha, ship, exclude):
                          "exclusion_reason":exclude.get(entity)})
     return {"version":version,"sha256":archive_sha,"bytes":len(payload),
             "expected_bosses":len(BASELINE)+len(ship),"rows":rows,
-            "limits":"Static archive markers; does not verify Forge registration, a source checkout, loot drops or gameplay."}
+            "limits":"Known package paths and static Boss markers only; no proof of Forge registration, source checkout, live loot, gameplay or arbitrarily named content."}
 
 
 def main():

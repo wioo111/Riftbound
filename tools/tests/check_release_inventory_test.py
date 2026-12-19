@@ -44,7 +44,7 @@ with TemporaryDirectory() as d:
     fail(p,"king_slime: missing or incomplete")
     p=root/"stowaway.jar"
     fixture(p,add={"test-asset.stl":b"static QA marker"})
-    fail(p,"Raw model/editor")
+    fail(p,"Known raw model/editor")
     p=root/"extra-mod.jar"
     fixture(p,add={"META-INF/jarjar/unapproved.jar":b"static QA marker"})
     fail(p,"only the pinned GeckoLib")
@@ -61,4 +61,12 @@ with TemporaryDirectory() as d:
         simplefilter("ignore",UserWarning)
         fixture(p,add={"META-INF/mods.toml":b"duplicate synthetic control"})
     fail(p,"Duplicate archive member")
-print("Riftbound archive inventory: actual historical baseline and 10 negative controls pass.")
+    for name,member,message in [
+        ("orphan-model","assets/riftbound/geo/wall_of_flesh.geo.json","excluded but present"),
+        ("orphan-module","dev/riftbound/wall/WallContent.class","excluded but owned content"),
+        ("qa-class","dev/riftbound/qa/PrivateSmoke.class","Known raw model/editor"),
+    ]:
+        p=root/f"{name}.jar"
+        fixture(p,add={member:b"static audit fixture"})
+        fail(p,message)
+print("Riftbound archive inventory: actual historical baseline and 13 negative controls pass.")
