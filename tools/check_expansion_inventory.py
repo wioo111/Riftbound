@@ -1,0 +1,131 @@
+"""Read-only single-JAR inventory. File evidence only; no entity-registry or runtime proof."""
+from argparse import ArgumentParser
+from hashlib import sha256
+from io import BytesIO
+import json
+from pathlib import Path, PurePosixPath
+import re
+import tomllib
+from zipfile import BadZipFile, ZipFile
+
+# Re-use the same dependency pins as the only authorized packager.
+from package_riftbound_single import (
+    GECKOLIB_PATH, GECKOLIB_SHA, MCLIB_NOTICE_SHA, MCLIB_SHA, METADATA_PATH,
+)
+
+BASELINE = {
+    "froststone_guardian":"FroststoneGuardian",
+    "rift_ray":"RiftRay",
+    "eye_of_cthulhu":"CthulhuEye",
+    "deerclops":"Deerclops",
+    "king_slime":"kingslime/KingSlime",
+    "eater_of_worlds":"Eater",
+    "brain_of_cthulhu":"brain/CthulhuBrain",
+    "the_destroyer":"Destroyer",
+    "eidolon_wyrm":"wyrm/EidolonWyrm",
+    "moon_lord":"moon/MoonLord",
+}
+ADDITIONS = {
+    "sky_whale":"boss/skywhale/SkyWhale",
+    "crystal_matriarch":"matriarch/CrystalMatriarch",
+    "court_lord":"boss/courtlord/CourtLord",
+    "wall_of_flesh":"wall/WallOfFlesh",
+}
+
+
+def fingerprint(payload):
+    return sha256(payload).hexdigest()
+
+
+def require(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
+def inspect(path, version, expected_sha, ship, exclude):
+    mods = {**BASELINE, **ADDITIONS}
+    require(len(ship) == len(set(ship)), "Repeated addition in shipping scope")
+    require(set(ship).isdisjoint(exclude) and set(ship) | set(exclude) == ADDITIONS.keys(),
+            "Every new Boss needs one explicit ship/exclude decision")
+    require(all(exclude.values()), "Exclusion reasons cannot be empty")
+    # No extraction, imports from the JAR, or execution of downloaded content.
+    require(path.stat().st_size <= 64 * 1024*1024, "Input archive exceeds read-only audit size bound")
+    payload = path.read_bytes()
+    archive_sha = fingerprint(payload)
+    require(archive_sha == expected_sha.lower(), "Outer JAR SHA-256 mismatch")
+    with ZipFile(BytesIO(payload)) as jar:
+        names = jar.namelist()
+        require(len(names) == len(set(names)), "Duplicate archive member")
+        require(sum(i.file_size for i in jar.infolist()) <= 96*1024*1024, "Expanded archive exceeds audit bound")
+        require(not any(PurePosixPath(n).is_absolute() or {"..","."}.intersection(n.split("/")) or "\\" in n
+                        for n in names), "Unsafe archive member path")
+        require(jar.testzip() is None, "Archive CRC failed")
+        require(not any(n.lower().endswith((".stl",".bbmodel",".kra",".blend")) or
+                        n.startswith(("dev/riftbound/probe/","evidence/")) for n in names),
+                "Raw model/editor or QA assets must stay outside the player JAR")
+        text = tomllib.loads(jar.read("META-INF/mods.toml").decode("utf-8-sig"))
+        metadata = text.get("mods",[])
+        require(text["modLoader"] == "javafml" and
+                [(x.get("modId"),x.get("version")) for x in metadata] == [("riftbound",version)],
+                "Root must identify exactly one Riftbound mod with the expected version")
+        require([n for n in names if n.lower().endswith(".jar")] == [GECKOLIB_PATH],
+                "Root must contain only the pinned GeckoLib nested JAR")
+        nested = json.loads(jar.read(METADATA_PATH))["jars"]
+        require(len(nested) == 1 and nested[0]["path"] == GECKOLIB_PATH
+                and nested[0]["version"]["artifactVersion"] == "4.8.6", "Unexpected embedded mod locator")
+        gecko = jar.read(GECKOLIB_PATH)
+        require(fingerprint(gecko) == GECKOLIB_SHA, "GeckoLib pin mismatch")
+        require(fingerprint(jar.read("META-INF/licenses/McLib-MIT.txt")) == MCLIB_NOTICE_SHA,
+                "McLib license pin mismatch")
+        with ZipFile(BytesIO(gecko)) as inner:
+            require(fingerprint(inner.read("META-INF/jarjar/mclib-20.jar")) == MCLIB_SHA, "McLib pin mismatch")
+            require(jar.read("META-INF/licenses/GeckoLib-MIT.txt") == inner.read("LICENSE"),
+                    "GeckoLib license is missing or changed")
+        languages = [json.loads(jar.read(f"assets/riftbound/lang/{lang}.json")) for lang in ("en_us","zh_cn")]
+        rows = []
+        for entity, owner_class in mods.items():
+            identity = f"entity.riftbound.{entity}"
+            files = [
+                f"dev/riftbound/{owner_class}.class",
+                f"data/riftbound/loot_tables/entities/{entity}.json",
+            ]
+            signals = {f: f in names for f in files}
+            signals.update({lang: bool(content.get(identity)) for lang,content in zip(("en_us","zh_cn"),languages)})
+            should_ship = entity in BASELINE or entity in ship
+            actual = sum(signals.values())
+            require(actual == (len(signals) if should_ship else 0),
+                    f"{entity}: {'missing or incomplete' if should_ship else 'excluded but present'}: {signals}")
+            if should_ship:
+                require(jar.read(files[0]).startswith(bytes.fromhex("cafebabe")) and
+                        isinstance(json.loads(jar.read(files[1])).get("pools"),list),
+                        f"{entity}: class or loot marker malformed")
+            rows.append({"id":f"riftbound:{entity}","expected_ship":should_ship,"markers":signals,
+                         "exclusion_reason":exclude.get(entity)})
+    return {"version":version,"sha256":archive_sha,"bytes":len(payload),
+            "expected_bosses":len(BASELINE)+len(ship),"rows":rows,
+            "limits":"Static archive markers; does not verify Forge registration, a source checkout, loot drops or gameplay."}
+
+
+def main():
+    p=ArgumentParser(description=__doc__)
+    p.add_argument("jar",type=Path)
+    p.add_argument("--version",required=True)
+    p.add_argument("--expected-sha256",required=True,help="From an independent exact build receipt")
+    p.add_argument("--ship",action="append",default=[],choices=sorted(ADDITIONS))
+    p.add_argument("--exclude",action="append",default=[],metavar="ID=REASON")
+    args=p.parse_args()
+    try:
+        require(re.fullmatch(r"[0-9a-fA-F]{64}",args.expected_sha256), "Expected full SHA-256")
+        exclude={}
+        for entry in args.exclude:
+            name,_,reason=entry.partition("=")
+            require(name not in exclude and name in ADDITIONS and bool(reason.strip()), "Bad exclusion decision")
+            exclude[name]=reason.strip()
+        print(json.dumps(inspect(args.jar,args.version,args.expected_sha256,args.ship,exclude),indent=2,
+                         ensure_ascii=False,sort_keys=True))
+    except (KeyError,TypeError,ValueError,OSError,BadZipFile) as err:
+        p.exit(2,f"Package inventory rejected: {err}\n")
+
+
+if __name__ == "__main__":
+    main()
