@@ -12,6 +12,12 @@
       "tick_delay": 6000,
       "block_search_extent": 8,
       "offset": 2.0
+    },
+    "additions_sound": {
+      "sound": {
+        "sound_id": "riftbound:ambient.far_rift.sky_isles"
+      },
+      "tick_chance": 0.0008
     }
   },
   "carvers": {},

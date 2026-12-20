@@ -9,6 +9,14 @@ SPECS = {
     "far_rift_void_wastes": (0.46, 0x493253, 0x34204C, "minecraft:cobbled_deepslate", [-0.04, 1.0], [-1.0, -0.05]),
     "far_rift_shattered_court": (0.55, 0x593F69, 0x46295E, "minecraft:smooth_basalt", [-0.04, 1.0], [-0.05, 1.0]),
 }
+# Sparse local-only additions, using the vanilla inline SoundEvent codec.
+# Preserve cave mood; no loop, custom registration or server tick task.
+ADDITIONS = {
+    "far_rift_sky_isles": ("ambient.far_rift.sky_isles", 0.0008),
+    "far_rift_void_wastes": ("ambient.far_rift.void_wastes", 0.0005),
+}
+
+
 def write(path, obj):
     path = ROOT / (path + ".json")
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -43,9 +51,13 @@ def make():
         biomes.append({"biome": key, "parameters": {"temperature": t, "humidity": h, "continentalness": 0,
             "erosion": 0, "weirdness": 0, "depth": 0, "offset": 0}})
         # No vanilla End spike/dragon features and no unrelated default spawn tables.
+        effects = {"fog_color": fog, "sky_color": sky, "water_color": 0x39778E, "water_fog_color": 0x25475C,
+            "mood_sound": {"sound": "minecraft:ambient.cave", "tick_delay": 6000, "block_search_extent": 8, "offset": 2.0}}
+        if biome in ADDITIONS:
+            sound, chance = ADDITIONS[biome]
+            effects["additions_sound"] = {"sound": {"sound_id": "riftbound:" + sound}, "tick_chance": chance}
         write("worldgen/biome/" + biome, {"temperature": heat, "downfall": 0.0, "has_precipitation": False,
-            "effects": {"fog_color": fog, "sky_color": sky, "water_color": 0x39778E, "water_fog_color": 0x25475C,
-                "mood_sound": {"sound": "minecraft:ambient.cave", "tick_delay": 6000, "block_search_extent": 8, "offset": 2.0}},
+            "effects": effects,
             "carvers": {}, "features": [[] for _ in range(11)], "spawners": {}, "spawn_costs": {}})
         write("tags/worldgen/biome/has_structure/" + biome, {"replace": False, "values": [key]})
     write("tags/worldgen/biome/far_rift", {"replace": False, "values": [b["biome"] for b in biomes]})

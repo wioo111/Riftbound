@@ -2,6 +2,7 @@ package dev.riftbound.world.farrift;
 
 import dev.riftbound.Riftbound;
 import java.util.Optional;
+import java.util.function.Function;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.Registries;
@@ -266,13 +267,28 @@ public final class FarRiftPortal {
     }
 
     static Optional<Direction.Axis> frameAxis(ServerLevel level, BlockPos center) {
-        if (!matches(level, center, Blocks.LODESTONE) || !matches(level, center.above(3), Blocks.AMETHYST_BLOCK))
+        return frameAxis(center, pos -> existing(level, pos));
+    }
+
+    static Optional<Direction.Axis> frameAxis(BlockPos center, Function<BlockPos, BlockState> read) {
+        var lodestone = read.apply(center);
+        var cap = read.apply(center.above(3));
+        if (lodestone == null || !lodestone.is(Blocks.LODESTONE) || cap == null || !cap.is(Blocks.AMETHYST_BLOCK))
             return Optional.empty();
         for (Direction.Axis axis : new Direction.Axis[]{Direction.Axis.X, Direction.Axis.Z}) {
-            if (matches(level, side(center, axis, -2, 1), Blocks.CUT_COPPER)
-                && matches(level, side(center, axis, 2, 1), Blocks.CUT_COPPER)) return Optional.of(axis);
+            if (cutCopperSupport(read.apply(side(center, axis, -2, 1)))
+                && cutCopperSupport(read.apply(side(center, axis, 2, 1)))) return Optional.of(axis);
         }
         return Optional.empty();
+    }
+
+    // The naturally placed cut-copper brackets weather unless a player waxes them.
+    // Stairs/slabs and other copper shapes still do not match the original frame.
+    private static boolean cutCopperSupport(BlockState s) {
+        return s != null && (s.is(Blocks.CUT_COPPER) || s.is(Blocks.EXPOSED_CUT_COPPER)
+            || s.is(Blocks.WEATHERED_CUT_COPPER) || s.is(Blocks.OXIDIZED_CUT_COPPER)
+            || s.is(Blocks.WAXED_CUT_COPPER) || s.is(Blocks.WAXED_EXPOSED_CUT_COPPER)
+            || s.is(Blocks.WAXED_WEATHERED_CUT_COPPER) || s.is(Blocks.WAXED_OXIDIZED_CUT_COPPER));
     }
 
     private static BlockPos side(BlockPos center, Direction.Axis axis, int side, int height) {
