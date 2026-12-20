@@ -80,8 +80,26 @@ public final class FarRiftPortal {
             // Persist only an actual right-click on a completed ring.
             travel.putLong("gate", pos.asLong());
             travel.putLong("stand", player.blockPosition().asLong());
+            travel.remove("rift_departure"); // the new pairing must earn its own safe arrival
             travel.putBoolean("pair", true);
             begin(player, travel, dest, ISLAND_CENTER, "enter");
+        } else if (level.dimension().equals(DIMENSION) && state.is(Blocks.LODESTONE)
+                && !player.isShiftKeyDown() && player.getEyePosition().distanceToSqr(Vec3.atCenterOf(pos)) <= 25
+                && FarRiftRelay.isNaturalSocket(level, pos)) {
+            acknowledge(event);
+            if (!FarRiftRelay.restored(level, pos)) {
+                tell(player, "relay_repair");
+                return;
+            }
+            if (!ReturnRoute.relayPaired(travel)) {
+                tell(player, "relay_unpaired");
+                return;
+            }
+            if (!preflight(player, travel)) {
+                tell(player, "unavailable");
+                return;
+            }
+            beginReturn(player, travel, ReturnRoute.PAIR);
         } else if (level.dimension().equals(DIMENSION) && isRiftGround(state)) {
             boolean aperture = travel.contains("rift_departure", 4)
                 && BlockPos.of(travel.getLong("rift_departure")).distSqr(pos) <= 16
@@ -93,17 +111,21 @@ public final class FarRiftPortal {
                 tell(player, "unavailable");
                 return;
             }
-            ServerLevel dest = level.getServer().overworld();
-            BlockPos originalGate = null;
-            if (route == ReturnRoute.PAIR) {
-                if (travel.contains("gate", 4)) originalGate = BlockPos.of(travel.getLong("gate"));
-                route = route.withOriginalGateAvailable(originalGate != null
-                    && dest.getWorldBorder().isWithinBounds(originalGate));
-            }
-            boolean paired = route == ReturnRoute.PAIR;
-            var target = paired ? originalGate : BlockPos.of(travel.getLong("safe_overworld"));
-            begin(player, travel, dest, target, paired ? "return" : "spawn");
+            beginReturn(player, travel, route);
         }
+    }
+
+    // Both authentic apertures share #199's border/missing-coordinate fallback.
+    private static void beginReturn(ServerPlayer player, CompoundTag travel, ReturnRoute route) {
+        ServerLevel dest = player.serverLevel().getServer().overworld();
+        BlockPos originalGate = null;
+        if (route == ReturnRoute.PAIR) {
+            if (travel.contains("gate", 4)) originalGate = BlockPos.of(travel.getLong("gate"));
+            route = route.withOriginalGateAvailable(ReturnRoute.availableReturnGate(originalGate, dest, dest.getWorldBorder()));
+        }
+        boolean paired = route == ReturnRoute.PAIR;
+        var target = paired ? originalGate : BlockPos.of(travel.getLong("safe_overworld"));
+        begin(player, travel, dest, target, paired ? "return" : "spawn");
     }
 
     /** Keep the existing explicit crouch-to-spawn escape available during cooldown. */
@@ -117,6 +139,16 @@ public final class FarRiftPortal {
         /** A moved border or absent legacy coordinate must not block the verified spawn escape. */
         ReturnRoute withOriginalGateAvailable(boolean available) {
             return this == PAIR && !available ? SPAWN : this;
+        }
+
+        static boolean availableReturnGate(BlockPos gate, net.minecraft.world.level.LevelHeightAccessor height,
+                net.minecraft.world.level.border.WorldBorder border) {
+            return gate != null && !height.isOutsideBuildHeight(gate) && border.isWithinBounds(gate);
+        }
+
+        static boolean relayPaired(CompoundTag travel) {
+            return travel.getBoolean("pair") && travel.contains("gate", 4) && travel.contains("stand", 4)
+                && travel.contains("rift_departure", 4);
         }
 
         /** Sneak-use explicitly requests the protected spawn route, even at a paired aperture. */
@@ -347,7 +379,7 @@ public final class FarRiftPortal {
     }
 
     /** Never fall through to Level.getBlockState on an unloaded column. */
-    private static BlockState existing(ServerLevel level, BlockPos p) {
+    static BlockState existing(ServerLevel level, BlockPos p) {
         if (level.isOutsideBuildHeight(p) || !level.getWorldBorder().isWithinBounds(p)) return null;
         var chunk = level.getChunkSource().getChunkNow(p.getX() >> 4, p.getZ() >> 4);
         return chunk == null ? null : chunk.getBlockState(p);

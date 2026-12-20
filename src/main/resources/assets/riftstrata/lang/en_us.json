@@ -428,5 +428,7 @@
   "riftstrata.lure.space": "The Rift Ray has no room to spread its wings. Try open, dry ground.",
   "riftstrata.lure.ceiling": "This is too high. Find an open ridge farther down.",
   "riftstrata.lure.border": "Move farther from the world border before blowing the lure.",
-  "riftstrata.lure.failed": "The Rift Ray did not appear. You still have the lure. Try again later."
+  "riftstrata.lure.failed": "The Rift Ray did not appear. You still have the lure. Try again later.",
+  "riftstrata.far_rift.relay_repair": "Fit a lever on the lamp, switch it on, then use the lodestone.",
+  "riftstrata.far_rift.relay_unpaired": "The relay can only return you to the gate used for this trip."
 }
