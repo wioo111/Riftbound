@@ -1,0 +1,15 @@
+{
+  "name": "riftbound:far_rift/sites/collapsed_palace",
+  "fallback": "minecraft:empty",
+  "elements": [
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "riftbound:far_rift/sites/collapsed_palace",
+        "processors": "minecraft:empty",
+        "projection": "rigid"
+      }
+    }
+  ]
+}
