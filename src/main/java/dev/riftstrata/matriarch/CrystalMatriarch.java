@@ -324,10 +324,14 @@ public final class CrystalMatriarch extends Monster implements GeoEntity {
     }
 
     @Override public void die(DamageSource source) {
-        clearAttack();
-        enter(DEAD);
-        bar.setProgress(0);
+        boolean alreadyDying=getPose()==Pose.DYING;
         super.die(source);
+        // Forge may cancel the death. Do not switch the live boss to terminal state until death commits.
+        if (!alreadyDying && getPose()==Pose.DYING) {
+            clearAttack();
+            enter(DEAD);
+            bar.setProgress(0);
+        }
     }
 
     @Override public void addAdditionalSaveData(CompoundTag tag) {
