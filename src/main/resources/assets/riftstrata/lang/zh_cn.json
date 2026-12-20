@@ -63,9 +63,9 @@
   "item.riftstrata.sky_lure": "引空哨",
   "item.riftstrata.rift_fin": "流光鳐翅",
   "entity.riftstrata.ray_pup": "幼鳐",
-  "riftstrata.lure.peaceful": "和平难度下无法召唤裂隙鳐",
-  "riftstrata.lure.sky": "需要露天场地和足够的起飞空间",
-  "riftstrata.lure.near": "附近已有裂隙鳐",
+  "riftstrata.lure.peaceful": "和平难度下，裂隙鳐不会现身。",
+  "riftstrata.lure.sky": "哨声被挡住了，去露天的地方试试。",
+  "riftstrata.lure.near": "附近已有裂隙鳐在回应哨声。",
   "riftstrata.ray.title": "折翼长空",
   "riftstrata.ray.desc": "首次击败裂隙鳐",
   "riftstrata.ray_lock": "裂隙鳐锁定俯冲",
@@ -421,5 +421,12 @@
   "item.riftstrata.hostile_flare.hint_detail": "主世界夜间 13000–22999，非和平难度。活着、非旁观者，站在露天且会下雪的地方；周围要有平坦、干燥、可用的出场地。信号发出后仍会复查。",
   "riftstrata.king_slime.crown_hint_detail": "主世界普通或红树林沼泽，夜间 13000–22999，非和平难度。点击地块顶面，须有干燥可落脚的空间，附近无史莱姆王。",
   "item.riftstrata.mechanical_worm.hint_detail": "主世界夜间 13000–22999，非和平难度。站在露天、收到相邻红石信号的红石灯上使用。前方约 7 格的出场点须已加载，在世界边界内且距世界底部至少 2 格；附近无毁灭者。",
-  "riftstrata.moon.sigil_hint_detail": "末地，非和平难度。站在黑曜石上，东西南北同一高度各贴一块紫珀块；周围留出干燥开阔的场地，无其他月亮领主。"
+  "riftstrata.moon.sigil_hint_detail": "末地，非和平难度。站在黑曜石上，东西南北同一高度各贴一块紫珀块；周围留出干燥开阔的场地，无其他月亮领主。",
+  "riftstrata.lure.overworld": "这里听不到风的回应。回到主世界再吹响哨子。",
+  "riftstrata.lure.altitude": "这里的风太弱了，试试更高的山峰。",
+  "riftstrata.lure.dusk": "等到黄昏再吹哨，那时高空的风最活跃。",
+  "riftstrata.lure.space": "裂隙鳐展不开双翼，换一片开阔的干地试试。",
+  "riftstrata.lure.ceiling": "这里太高了，往下找一处开阔的山脊。",
+  "riftstrata.lure.border": "离世界边界远一些再吹哨。",
+  "riftstrata.lure.failed": "这次没能唤来裂隙鳐，引空哨还在。稍后再试。"
 }

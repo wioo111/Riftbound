@@ -1,0 +1,298 @@
+{
+  "version": 1,
+  "audited_git": "63280a33f574ebbeb57f757f5b40e4d40e06c892c8450d0ef08b51f41e140aca",
+  "expected_locales": [
+    "en_us",
+    "zh_cn"
+  ],
+  "required_unique_keys": 148,
+  "scope": "Curated source-mapped #240 modified summon/actionbar branches and both normal/Shift tooltip variants; includes some unchanged reachable keys, not a blanket audit of the whole mod, and not runtime fixtures.",
+  "groups": [
+    {
+      "audience": "actionbar",
+      "source": [
+        "src/main/java/dev/riftstrata/SkyLure.java"
+      ],
+      "keys": [
+        "riftstrata.lure.overworld",
+        "riftstrata.lure.altitude",
+        "riftstrata.lure.dusk",
+        "riftstrata.lure.peaceful",
+        "riftstrata.lure.near",
+        "riftstrata.lure.sky",
+        "riftstrata.lure.ceiling",
+        "riftstrata.lure.space",
+        "riftstrata.lure.border",
+        "riftstrata.lure.failed"
+      ]
+    },
+    {
+      "audience": "actionbar",
+      "source": [
+        "src/main/java/dev/riftstrata/DeerEncounter.java"
+      ],
+      "keys": [
+        "riftstrata.deer.player_unavailable",
+        "riftstrata.deer.arrival_refunded",
+        "riftstrata.deer.arrival_cancelled",
+        "riftstrata.deer.warning",
+        "riftstrata.deer.fail",
+        "riftstrata.deer.unavailable",
+        "riftstrata.deer.open_sky"
+      ]
+    },
+    {
+      "audience": "actionbar",
+      "source": [
+        "src/main/java/dev/riftstrata/DestroyerContent.java"
+      ],
+      "keys": [
+        "riftstrata.destroyer.face_inward",
+        "riftstrata.destroyer.above_bottom",
+        "riftstrata.destroyer.wait_night",
+        "riftstrata.destroyer.near",
+        "riftstrata.destroyer.open_sky",
+        "riftstrata.destroyer.stand_lamp",
+        "riftstrata.destroyer.power_lamp",
+        "riftstrata.destroyer.retry",
+        "riftstrata.destroyer.spawn_space",
+        "riftstrata.destroyer.arrived"
+      ]
+    },
+    {
+      "audience": "actionbar",
+      "source": [
+        "src/main/java/dev/riftstrata/DestroyerContent.java",
+        "src/main/java/dev/riftstrata/WormFood.java",
+        "src/main/java/dev/riftstrata/DeerEncounter.java"
+      ],
+      "keys": [
+        "riftstrata.ritual.overworld",
+        "riftstrata.ritual.non_peaceful",
+        "riftstrata.ritual.stand",
+        "riftstrata.ritual.wait_for_chunks"
+      ]
+    },
+    {
+      "audience": "actionbar",
+      "source": [
+        "src/main/java/dev/riftstrata/FrostSigil.java"
+      ],
+      "keys": [
+        "riftstrata.sigil.fail.face",
+        "riftstrata.sigil.fail.peaceful",
+        "riftstrata.sigil.fail.support",
+        "riftstrata.sigil.fail.dimension",
+        "riftstrata.sigil.fail.cold",
+        "riftstrata.sigil.fail.ice",
+        "riftstrata.sigil.fail.stone",
+        "riftstrata.sigil.fail.retry",
+        "riftstrata.sigil.fail.space",
+        "riftstrata.sigil.fail.dry",
+        "riftstrata.sigil.fail.occupied",
+        "riftstrata.sigil.fail.near"
+      ]
+    },
+    {
+      "audience": "actionbar",
+      "source": [
+        "src/main/java/dev/riftstrata/SuspiciousLens.java"
+      ],
+      "keys": [
+        "riftstrata.eye.overworld",
+        "riftstrata.eye.wait_night",
+        "riftstrata.eye.look_up",
+        "riftstrata.eye.unavailable",
+        "riftstrata.eye.non_peaceful",
+        "riftstrata.eye.open_sky",
+        "riftstrata.eye.nearby",
+        "riftstrata.eye.clear_air"
+      ]
+    },
+    {
+      "audience": "actionbar",
+      "source": [
+        "src/main/java/dev/riftstrata/WormFood.java"
+      ],
+      "keys": [
+        "riftstrata.worm.near",
+        "riftstrata.worm.corruption",
+        "riftstrata.worm.retry"
+      ]
+    },
+    {
+      "audience": "actionbar",
+      "source": [
+        "src/main/java/dev/riftstrata/boss/courtlord/CourtLordContent.java"
+      ],
+      "keys": [
+        "riftstrata.court_lord.summon.range",
+        "riftstrata.court_lord.summon.clearance",
+        "riftstrata.court_lord.summon.peaceful",
+        "riftstrata.court_lord.summon.player",
+        "riftstrata.court_lord.summon.busy",
+        "riftstrata.court_lord.summon.interrupted"
+      ]
+    },
+    {
+      "audience": "actionbar",
+      "source": [
+        "src/main/java/dev/riftstrata/boss/skywhale/SkyWhaleContent.java"
+      ],
+      "keys": [
+        "riftstrata.sky_whale.summon.peaceful",
+        "riftstrata.sky_whale.summon.player",
+        "riftstrata.sky_whale.summon.look_up",
+        "riftstrata.sky_whale.summon.busy",
+        "riftstrata.sky_whale.summon.land",
+        "riftstrata.sky_whale.summon.sky",
+        "riftstrata.sky_whale.summon.unloaded",
+        "riftstrata.sky_whale.summon.floor",
+        "riftstrata.sky_whale.summon.headroom",
+        "riftstrata.sky_whale.summon.interrupted"
+      ]
+    },
+    {
+      "audience": "actionbar",
+      "source": [
+        "src/main/java/dev/riftstrata/brain/BrainContent.java"
+      ],
+      "keys": [
+        "riftstrata.brain.dimension",
+        "riftstrata.brain.depth",
+        "riftstrata.brain.crimson",
+        "riftstrata.brain.dry",
+        "riftstrata.brain.shelter",
+        "riftstrata.brain.peaceful",
+        "riftstrata.brain.near",
+        "riftstrata.brain.retry",
+        "riftstrata.brain.space"
+      ]
+    },
+    {
+      "audience": "actionbar",
+      "source": [
+        "src/main/java/dev/riftstrata/kingslime/KingSlimeContent.java"
+      ],
+      "keys": [
+        "riftstrata.king_slime.non_peaceful",
+        "riftstrata.king_slime.top_face",
+        "riftstrata.king_slime.overworld",
+        "riftstrata.king_slime.wait_night",
+        "riftstrata.king_slime.swamp",
+        "riftstrata.king_slime.unavailable",
+        "riftstrata.king_slime.ground",
+        "riftstrata.king_slime.nearby"
+      ]
+    },
+    {
+      "audience": "actionbar",
+      "source": [
+        "src/main/java/dev/riftstrata/matriarch/MatriarchContent.java"
+      ],
+      "keys": [
+        "riftstrata.matriarch.peaceful",
+        "riftstrata.matriarch.player",
+        "riftstrata.matriarch.busy",
+        "riftstrata.matriarch.nest_clearance",
+        "riftstrata.matriarch.interrupted"
+      ]
+    },
+    {
+      "audience": "actionbar",
+      "source": [
+        "src/main/java/dev/riftstrata/moon/MoonContent.java"
+      ],
+      "keys": [
+        "riftstrata.moon.go_end",
+        "riftstrata.moon.non_peaceful",
+        "riftstrata.moon.land_on_altar",
+        "riftstrata.moon.stand_obsidian",
+        "riftstrata.moon.altar_unloaded",
+        "riftstrata.moon.add_purpur",
+        "riftstrata.moon.near",
+        "riftstrata.moon.retry",
+        "riftstrata.moon.arena_clear"
+      ]
+    },
+    {
+      "audience": "actionbar",
+      "source": [
+        "src/main/java/dev/riftstrata/wall/WallContent.java"
+      ],
+      "keys": [
+        "riftstrata.wall.shore_unloaded",
+        "riftstrata.wall.shore_block",
+        "riftstrata.wall.shore_lava",
+        "riftstrata.wall.shore_stance",
+        "riftstrata.wall.shore_clearance",
+        "riftstrata.wall.shore_peaceful",
+        "riftstrata.wall.shore_mode",
+        "riftstrata.wall.shore_busy",
+        "riftstrata.wall.warning",
+        "riftstrata.wall.unavailable"
+      ]
+    },
+    {
+      "audience": "actionbar",
+      "source": [
+        "src/main/java/dev/riftstrata/world/CorruptionSeal.java"
+      ],
+      "keys": [
+        "riftstrata.corruption.overworld",
+        "riftstrata.corruption.non_peaceful",
+        "riftstrata.corruption.request_wait",
+        "riftstrata.corruption.approach",
+        "riftstrata.corruption.native_seal",
+        "riftstrata.corruption.spent",
+        "riftstrata.corruption.border",
+        "riftstrata.corruption.clear",
+        "riftstrata.corruption.eater_near"
+      ]
+    },
+    {
+      "audience": "actionbar",
+      "source": [
+        "src/main/java/dev/riftstrata/wyrm/AbyssalConch.java"
+      ],
+      "keys": [
+        "riftstrata.wyrm.call.spectator",
+        "riftstrata.wyrm.call.peaceful",
+        "riftstrata.wyrm.call.depth",
+        "riftstrata.wyrm.call.submerge",
+        "riftstrata.wyrm.call.column",
+        "riftstrata.wyrm.call.near",
+        "riftstrata.wyrm.call.failed",
+        "riftstrata.wyrm.call.water"
+      ]
+    },
+    {
+      "audience": "tooltip",
+      "source": [
+        "src/main/java/dev/riftstrata/client/SkyLureTooltip.java"
+      ],
+      "keys": [
+        "item.riftstrata.suspicious_lens.hint",
+        "item.riftstrata.suspicious_lens.hint_detail",
+        "item.riftstrata.worm_food.hint",
+        "item.riftstrata.worm_food.hint_detail",
+        "item.riftstrata.hostile_flare.hint",
+        "item.riftstrata.hostile_flare.hint_detail",
+        "item.riftstrata.mechanical_worm.hint",
+        "item.riftstrata.mechanical_worm.hint_detail",
+        "item.riftstrata.bloody_spine.hint",
+        "item.riftstrata.bloody_spine.hint_detail",
+        "item.riftstrata.abyssal_conch.hint",
+        "item.riftstrata.abyssal_conch.hint_detail",
+        "riftstrata.king_slime.crown_hint",
+        "riftstrata.king_slime.crown_hint_detail",
+        "riftstrata.moon.sigil_hint",
+        "riftstrata.moon.sigil_hint_detail",
+        "riftstrata.sigil.hint",
+        "riftstrata.sigil.hint_detail",
+        "item.riftstrata.sky_lure.hint",
+        "item.riftstrata.sky_lure.conditions"
+      ]
+    }
+  ]
+}

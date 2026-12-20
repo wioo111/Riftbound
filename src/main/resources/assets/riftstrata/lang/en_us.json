@@ -63,9 +63,9 @@
   "item.riftstrata.sky_lure": "Sky Lure",
   "item.riftstrata.rift_fin": "Prismatic Fin",
   "entity.riftstrata.ray_pup": "Ray Pup",
-  "riftstrata.lure.peaceful": "Cannot summon in Peaceful",
-  "riftstrata.lure.sky": "Find a clear launch area under open sky",
-  "riftstrata.lure.near": "A Rift Ray is already nearby",
+  "riftstrata.lure.peaceful": "Rift Rays do not appear on Peaceful difficulty.",
+  "riftstrata.lure.sky": "The call is blocked overhead. Try somewhere under open sky.",
+  "riftstrata.lure.near": "A Rift Ray nearby is already answering the call.",
   "riftstrata.ray.title": "Break the Dive",
   "riftstrata.ray.desc": "Defeat a Rift Ray",
   "riftstrata.ray_lock": "Ray locks on",
@@ -421,5 +421,12 @@
   "item.riftstrata.hostile_flare.hint_detail": "Overworld, 13000–22999, non-Peaceful. Stand alive and out of Spectator mode under open sky where it can snow. Leave a dry, level arrival site nearby. Conditions are checked again after the signal.",
   "riftstrata.king_slime.crown_hint_detail": "Overworld swamp or mangrove swamp, 13000–22999, non-Peaceful. Click the top of a block with dry, safe room for the King and no King already nearby.",
   "item.riftstrata.mechanical_worm.hint_detail": "Overworld, 13000–22999, non-Peaceful. Stand on an open-sky redstone lamp receiving a neighbor signal. The arrival point 7 blocks ahead must be loaded, within the border, at least 2 blocks above world minimum, with no Destroyer nearby.",
-  "riftstrata.moon.sigil_hint_detail": "The End, non-Peaceful. Stand on obsidian touching one purpur block on each of its four horizontal faces. Leave a dry, open arena with no Moon Lord nearby."
+  "riftstrata.moon.sigil_hint_detail": "The End, non-Peaceful. Stand on obsidian touching one purpur block on each of its four horizontal faces. Leave a dry, open arena with no Moon Lord nearby.",
+  "riftstrata.lure.overworld": "The wind cannot answer here. Return to the Overworld and try again.",
+  "riftstrata.lure.altitude": "The wind is too weak here. Try a higher peak.",
+  "riftstrata.lure.dusk": "Blow the lure at dusk, when the winds high above are strongest.",
+  "riftstrata.lure.space": "The Rift Ray has no room to spread its wings. Try open, dry ground.",
+  "riftstrata.lure.ceiling": "This is too high. Find an open ridge farther down.",
+  "riftstrata.lure.border": "Move farther from the world border before blowing the lure.",
+  "riftstrata.lure.failed": "The Rift Ray did not appear. You still have the lure. Try again later."
 }
