@@ -92,7 +92,7 @@ public final class WorldEvents {
         long now = level.getGameTime(), dayTime = level.getDayTime();
         boolean daylight = level.getGameRules().getBoolean(GameRules.RULE_DAYLIGHT);
         if (data.worldEventKind == STARFALL) return StarfallClock.step(now, dayTime, data.worldEventDayTime,
-            data.due, data.expires, eligible(player), daylight);
+            data.due, data.expires, eligible(player) && !level.isThundering(), daylight);
         if (data.worldEventKind == BLOOD) return timed(data, now, dayTime, WorldEventPolicy.BLOOD_WARNING + WorldEventPolicy.BLOOD_ACTIVE,
             eligible(player) && BloodNight.allowed(level) && StarfallClock.night(dayTime) == StarfallClock.night(data.worldEventDayTime),
             daylight);
