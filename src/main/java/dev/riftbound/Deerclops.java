@@ -372,7 +372,7 @@ public final class Deerclops extends Monster implements GeoEntity, dev.riftbound
             impact(l,m);
             if(m==Move.SWIPE) {
                 Vec3 arc=position().add(Vec3.directionFromRotation(0,facing).scale(2.9)).add(0,1.12,0);
-                l.sendParticles(ParticleTypes.SWEEP_ATTACK,arc.x,arc.y,arc.z,1,0,0,0,0);
+                if(LoadedSwipeSight.visible(l,this,position().add(0,1.45,0),arc)) l.sendParticles(ParticleTypes.SWEEP_ATTACK,arc.x,arc.y,arc.z,1,0,0,0,0);
             }
         }
         if(t>m.impact||t%2!=0) return;
