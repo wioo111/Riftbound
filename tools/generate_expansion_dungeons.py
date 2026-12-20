@@ -116,14 +116,21 @@ def build_special(kind,v):
     a.box((ent-1,1,0),(ent+1,3,0),'air')
     a.box((8,1,22),(10,3,22),'air')
     if kind=='ice_temple':
+        # Preserve a dry ice lane and a separate, contained water course.
+        # Packed ice keeps the water off the optional lamp circuit and routes.
         for z in range(1,22):
-            a.put(9,0,z,'blue_ice')
+            a.put(11,0,z,'blue_ice')
         a.box((8,1,5),(8,1,16),'water')
+        for x in (7,9):
+            a.box((x,1,5),(x,1,16),'packed_ice')
+        for z in (4,17):
+            a.put(8,1,z,'packed_ice')
         for z in (4,9,14,19):
             a.put(5,3,z,'redstone_lamp',{'lit':'false'})
             a.put(6,3,z,'lever',{'face':'wall','facing':'east','powered':'false'})
             a.put(5,2,z,'blue_ice')
-        a.box((2,1,14),(4,3,14),'ice')
+        # This baffle is next to the fourth-row lamp circuit; no meltwater.
+        a.box((2,1,14),(4,3,14),'packed_ice')
         loot='minecraft:chests/igloo_chest'
     elif kind=='sunken_palace':
         # Submerged center, with protected breathable side alcoves accessed from beneath.
@@ -160,8 +167,12 @@ def check_special(a,kind,v):
     assert a.blocks[(x,2,0)][0]=='air' and a.blocks[(9,2,22)][0]=='air'
     assert a.blocks[(3,1,18)][0]=='barrel'
     if kind=='ice_temple':
-        assert a.blocks[(8,1,10)][0]=='water'
+        assert all(a.blocks[(8,1,z)][0]=='water' and a.blocks[(8,0,z)][0]=='packed_ice' for z in range(5,17))
+        assert all(a.blocks[(x,1,z)][0]=='packed_ice' for x in (7,9) for z in range(5,17))
+        assert all(a.blocks[(8,1,z)][0]=='packed_ice' for z in (4,17))
+        assert all(a.blocks[(11,0,z)][0]=='blue_ice' and all(a.blocks[(11,y,z)][0]=='air' for y in (1,2)) for z in range(1,22))
         assert all(a.blocks[(6,3,z)][0]=='lever' and a.blocks[(5,3,z)][0]=='redstone_lamp' for z in (4,9,14,19))
+        assert all(a.blocks[(x,y,14)][0]=='packed_ice' for x in range(2,5) for y in range(1,4))
     elif kind=='sunken_palace':
         assert all(a.blocks[(3,3,z)][0]=='air' and a.blocks[(3,2,z)][0]=='water' for z in (6,15))
         assert a.blocks[(9,5,19)][0]=='barrel'
