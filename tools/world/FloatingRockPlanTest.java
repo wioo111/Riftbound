@@ -8,7 +8,7 @@ final class FloatingRockPlanTest {
         Set<FloatingRockPlan.Cell> guarded = new HashSet<>(), written = new HashSet<>();
         Set<FloatingRockPlan.Cell> hosts = new HashSet<>();
         if (!FloatingRockPlan.ready(c -> guarded.add(c), c -> hosts.add(c), c -> written.add(c))
-                || guarded.size() != 90 || hosts.size() != 2 || written.size() != 14
+                || guarded.size() != 98 || hosts.size() != 2 || written.size() != 14
                 || !guarded.containsAll(written)) throw new AssertionError("preflight footprint");
         for(var blocked:guarded)
             if (FloatingRockPlan.ready(c -> !c.equals(blocked), c -> true, c -> true))
@@ -28,6 +28,25 @@ final class FloatingRockPlanTest {
                     throw new AssertionError("crossed chunk");
         }
         if (origins!=36) throw new AssertionError("center bound");
-        System.out.println("PASS 14 writes/90 dry sky cells/2 host samples; 36 legal centers incl. negative chunks");
+        for (int r=0; r<4; r++) {
+            final int turns=r;
+            if (!FloatingRockPlan.ready(c->true,c->true,c->true))
+                throw new AssertionError("open reference "+r);
+            for (var face : FloatingRockPlan.OUTER_AIR) {
+                var slope=turn(face,r);
+                if (FloatingRockPlan.ready(c->!slope.equals(turn(c,turns)),c->true,c->true))
+                    throw new AssertionError("ridge contact "+slope);
+            }
+        }
+        System.out.println("PASS 14 writes/98 dry sky cells/2 host samples; 36 legal centers incl. negative chunks and 32 face blockers");
+    }
+
+    private static FloatingRockPlan.Cell turn(FloatingRockPlan.Cell c, int r) {
+        return switch (r) {
+            case 1 -> new FloatingRockPlan.Cell(-c.z(),c.y(),c.x());
+            case 2 -> new FloatingRockPlan.Cell(-c.x(),c.y(),-c.z());
+            case 3 -> new FloatingRockPlan.Cell(c.z(),c.y(),-c.x());
+            default -> c;
+        };
     }
 }
