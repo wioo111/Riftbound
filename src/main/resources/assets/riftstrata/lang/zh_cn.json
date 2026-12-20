@@ -322,5 +322,6 @@
   "advancement.riftstrata.guide.grow_stronger": "找水晶和坠星",
   "advancement.riftstrata.guide.grow_stronger.desc": "用铁镐或更好的镐挖地下的生命水晶簇，右键使用水晶加一颗心。想学魔法，夜里到露天地方找坠星。",
   "advancement.riftstrata.guide.first_exploration": "选一条探索路线",
-  "advancement.riftstrata.guide.first_exploration.desc": "带上盾和食物。想打第一个首领，可先找史莱姆皇冠的配方；也可以循地表线索探遗迹。路线随你选。"
+  "advancement.riftstrata.guide.first_exploration.desc": "带上盾和食物。想打第一个首领，可先找史莱姆皇冠的配方；也可以循地表线索探遗迹。路线随你选。",
+  "riftstrata.prism.wait_for_terrain": "附近地形正在加载，稍后再用棱镜开火。"
 }
