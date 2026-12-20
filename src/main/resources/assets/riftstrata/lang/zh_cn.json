@@ -253,6 +253,8 @@
   "riftstrata.far_rift.entered": "已到裂隙彼岸。正常返回时，在当前入口处用紫水晶碎片；紧急时可潜行并在彼岸地面使用碎片。",
   "riftstrata.far_rift.returned": "已回到主世界。",
   "entity.riftstrata.sky_whale": "天穹巨鲸",
+  "subtitles.riftstrata.ambient.far_rift.sky_isles": "风掠过浮空群岛",
+  "subtitles.riftstrata.ambient.far_rift.void_wastes": "虚空荒原响起低风声",
   "subtitles.riftstrata.sky_whale.call": "天穹巨鲸鸣叫",
   "entity.riftstrata.court_lord": "失落王庭之主",
   "subtitles.riftstrata.court_lord.chime": "王庭武器鸣响",
