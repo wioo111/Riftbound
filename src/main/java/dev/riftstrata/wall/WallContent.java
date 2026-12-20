@@ -75,13 +75,24 @@ public final class WallContent {
             || !e.getItemStack().is(Items.GHAST_TEAR) || e.getFace()!=Direction.UP) return;
         BlockPos lip=e.getPos();
         BlockState rock=loadedBlock(level,lip);
-        if(rock==null || !(rock.is(Blocks.NETHERRACK) || rock.is(Blocks.BASALT) || rock.is(Blocks.BLACKSTONE)))return;
-        if(lavaSide(level,lip)==null)return; // ordinary Nether interactions untouched
         Player player=e.getEntity();
-        if(!player.onGround() || !player.isAlive() || player.isSpectator() || lip.distSqr(player.blockPosition())>16
-                || plan(level,lip)==null || !SCHEDULER.requestAt(level,player,lip))
-            player.displayClientMessage(Component.translatable("riftstrata.wall.unavailable"),true);
+        if(rock==null) { hint(player,"shore_unloaded"); return; }
+        if(!(rock.is(Blocks.NETHERRACK) || rock.is(Blocks.BASALT) || rock.is(Blocks.BLACKSTONE))) {
+            // Magma bordering lava resembles a ritual shore; unrelated blocks stay quiet.
+            if(rock.is(Blocks.MAGMA_BLOCK) && lavaSide(level,lip)!=null) hint(player,"shore_block");
+            return;
+        }
+        if(lavaSide(level,lip)==null) { hint(player,"shore_lava"); return; }
+        if(!player.onGround() || !player.isAlive() || player.isSpectator() || lip.distSqr(player.blockPosition())>16)
+            hint(player,"shore_stance");
+        else if(plan(level,lip)==null)
+            hint(player,"shore_clearance");
+        else if(!SCHEDULER.requestAt(level,player,lip))
+            hint(player,level.getDifficulty()==Difficulty.PEACEFUL?"shore_peaceful":player.isCreative()?"shore_mode":"shore_busy");
         e.setCanceled(true);e.setCancellationResult(InteractionResult.SUCCESS);
+    }
+    private static void hint(Player player,String reason) {
+        player.displayClientMessage(Component.translatable("riftstrata.wall."+reason),true);
     }
     private static BlockState loadedBlock(ServerLevel level,BlockPos p) {
         if(level.isOutsideBuildHeight(p))return null;

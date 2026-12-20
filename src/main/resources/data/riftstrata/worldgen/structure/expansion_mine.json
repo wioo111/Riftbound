@@ -1,0 +1,17 @@
+{
+  "type": "riftstrata:cave_mine",
+  "biomes": "#riftstrata:has_structure/expansion_dungeons",
+  "step": "top_layer_modification",
+  "terrain_adaptation": "none",
+  "start_pool": "riftstrata:ancient/expansion_mine",
+  "start_height": {
+    "type": "minecraft:uniform",
+    "min_inclusive": {
+      "absolute": -29
+    },
+    "max_inclusive": {
+      "absolute": -12
+    }
+  },
+  "spawn_overrides": {}
+}

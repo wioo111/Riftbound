@@ -1,0 +1,9 @@
+{
+  "type": "forge:add_features",
+  "biomes": [
+    "minecraft:old_growth_spruce_taiga",
+    "minecraft:dark_forest"
+  ],
+  "features": "riftstrata:ancient_grove",
+  "step": "vegetal_decoration"
+}

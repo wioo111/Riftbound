@@ -62,14 +62,18 @@ public final class BrainContent {
         @Override public InteractionResultHolder<ItemStack> use(Level level,Player p,InteractionHand hand) {
             ItemStack stack=p.getItemInHand(hand);
             if(!(level instanceof ServerLevel w))return InteractionResultHolder.success(stack);
-            if(w.dimension()!=Level.OVERWORLD || p.getY()>35 ||
-                    !w.getBiome(p.blockPosition()).is(new net.minecraft.resources.ResourceLocation("riftstrata","crimson")) ||
-                    !w.getFluidState(p.blockPosition()).isEmpty() || w.canSeeSky(p.blockPosition())|| w.getDifficulty()==Difficulty.PEACEFUL)
-                return fail(p,stack,"depth");
+            if(w.dimension()!=Level.OVERWORLD) return fail(p,stack,"dimension");
+            if(p.getY()>35) return fail(p,stack,"depth");
+            if(!w.getBiome(p.blockPosition()).is(new net.minecraft.resources.ResourceLocation("riftstrata","crimson")))
+                return fail(p,stack,"crimson");
+            if(!w.getFluidState(p.blockPosition()).isEmpty()) return fail(p,stack,"dry");
+            if(w.canSeeSky(p.blockPosition())) return fail(p,stack,"shelter");
+            if(w.getDifficulty()==Difficulty.PEACEFUL) return fail(p,stack,"peaceful");
             if(!w.getEntitiesOfClass(CthulhuBrain.class,p.getBoundingBox().inflate(48),Entity::isAlive).isEmpty())
                 return fail(p,stack,"near");
             var brain=BRAIN.get().create(w);
-            if(brain==null)return fail(p,stack,"space");
+            if(brain==null)return fail(p,stack,"retry");
+            boolean insertionRejected=false;
             for(int a=0;a<8;a++) {
                 Vec3 dir=Vec3.directionFromRotation(0,p.getYRot()+45*a);
                 Vec3 dest=p.position().add(dir.scale(4.5)).add(0,.4,0);
@@ -85,8 +89,9 @@ public final class BrainContent {
                     brain.playSound(SoundEvents.WARDEN_HEARTBEAT,1,.8f);
                     return InteractionResultHolder.consume(stack);
                 }
+                insertionRejected=true;
             }
-            return fail(p,stack,"space");
+            return fail(p,stack,insertionRejected?"retry":"space");
         }
     }
     private static final class Focus extends Item {

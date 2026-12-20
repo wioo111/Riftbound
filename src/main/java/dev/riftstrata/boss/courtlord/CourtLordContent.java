@@ -5,6 +5,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
@@ -29,6 +30,7 @@ import net.minecraftforge.event.entity.EntityAttributeCreationEvent;
 import net.minecraftforge.event.entity.EntityLeaveLevelEvent;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
@@ -51,7 +53,7 @@ public final class CourtLordContent {
         TYPES.register(bus);
         SOUNDS.register(bus);
         bus.addListener(CourtLordContent::attributes);
-        MinecraftForge.EVENT_BUS.addListener(CourtLordContent::offer);
+        MinecraftForge.EVENT_BUS.addListener(EventPriority.HIGH,CourtLordContent::offer);
         MinecraftForge.EVENT_BUS.addListener(CourtLordContent::tick);
         MinecraftForge.EVENT_BUS.addListener(CourtLordContent::leave);
     }
@@ -72,12 +74,27 @@ public final class CourtLordContent {
         if (!(e.getLevel() instanceof ServerLevel level) || !inRealm(level) || !e.getEntity().isShiftKeyDown()
                 || !e.getItemStack().is(Items.AMETHYST_SHARD)) return;
         BlockPos floor=e.getPos();
+        // Limit feedback to the material that can be the intact royal dais.
+        var chunk=level.getChunkSource().getChunkNow(floor.getX()>>4,floor.getZ()>>4);
+        if (chunk==null || !chunk.getBlockState(floor).is(Blocks.SMOOTH_BASALT)) return;
+        Player p=e.getEntity();
         BlockPos lamp=canonicalLamp(level,floor);
-        if (!e.getEntity().blockPosition().closerThan(floor,4) || lamp==null || !arena(level,floor.above(),lamp)) return;
-        if (ENCOUNTER.requestAt(level,e.getEntity(),floor.above())) {
+        if (lamp==null) return; // Ordinary amethyst use on non-ritual basalt stays quiet.
+        // Canonical interactions belong to the ritual, even if its restrictions reject them.
+        // Ordinary rift ground never reaches this branch and retains emergency return.
+        e.setCanceled(true);
+        e.setCancellationResult(InteractionResult.FAIL);
+        if (!p.blockPosition().closerThan(floor,4)) { hint(p,"range"); return; }
+        if (!arena(level,floor.above(),lamp)) { hint(p,"clearance"); return; }
+        if (ENCOUNTER.requestAt(level,p,floor.above())) {
             e.setCancellationResult(InteractionResult.CONSUME);
-            e.setCanceled(true);
+        } else {
+            hint(p,level.getDifficulty()==Difficulty.PEACEFUL?"peaceful":
+                !p.isAlive()||p.isCreative()||p.isSpectator()?"player":"busy");
         }
+    }
+    private static void hint(Player p,String reason) {
+        p.displayClientMessage(Component.translatable("riftstrata.court_lord.summon."+reason),true);
     }
     private static BlockPos canonicalLamp(ServerLevel level,BlockPos pos) {
         var structure=level.registryAccess().registryOrThrow(Registries.STRUCTURE).get(PALACE);
@@ -143,7 +160,7 @@ public final class CourtLordContent {
             lord.bind(anchor);
             return lord;
         }
-        @Override public void refund(Player p) {} // Existing shard invokes a ritual, never consumed.
+        @Override public void refund(Player p) { hint(p,"interrupted"); } // Existing shard is never consumed.
         @Override public boolean needsOfflineRefund() { return false; }
     }
 }

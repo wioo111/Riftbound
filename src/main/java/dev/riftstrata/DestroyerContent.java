@@ -94,8 +94,10 @@ public final class DestroyerContent {
             var at=player.position().add(look.scale(7)).add(0,-2.1,0);
             var origin = BlockPos.containing(at);
             if (!level.hasChunkAt(origin)) return fail(player,stack,"riftstrata.ritual.wait_for_chunks");
-            if (!level.getWorldBorder().isWithinBounds(origin) || at.y<level.getMinBuildHeight()+2)
-                return fail(player,stack,"riftstrata.destroyer.spawn_space");
+            if (!level.getWorldBorder().isWithinBounds(origin))
+                return fail(player,stack,"riftstrata.destroyer.face_inward");
+            if (at.y<level.getMinBuildHeight()+2)
+                return fail(player,stack,"riftstrata.destroyer.above_bottom");
             var boss=TYPE.get().create(level);
             if(boss==null) return fail(player,stack,"riftstrata.destroyer.retry");
             boss.moveTo(at.x,at.y,at.z,player.getYRot(),0);

@@ -3,6 +3,7 @@ package dev.riftstrata.boss.skywhale;
 import dev.riftstrata.encounter.EncounterScheduler;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
@@ -53,10 +54,30 @@ public final class SkyWhaleContent {
     private static void interact(PlayerInteractEvent.RightClickItem e) {
         if (!(e.getLevel() instanceof ServerLevel level) || !e.getItemStack().is(Items.SPYGLASS)) return;
         Player player=e.getEntity();
-        if (!RULES.canStart(level,player,true) || player.getXRot()>=-30) return;
-        // Explicitly book the current valid site through the cooldown-aware path.
-        BlockPos site=RULES.findSite(level,player);
-        if (site!=null) ENCOUNTER.requestAt(level,player,site);
+        if (!inRealm(level)) return; // ordinary spyglass use in other dimensions stays quiet
+        if (!RULES.canStart(level,player,true)) {
+            if (player.getXRot() < -30) hint(player,level.getDifficulty()==Difficulty.PEACEFUL?"peaceful":"player");
+            return;
+        }
+        BlockPos site=player.blockPosition();
+        if (player.getXRot()>=-30) {
+            if (e.getHand()==net.minecraft.world.InteractionHand.MAIN_HAND && siteProblem(level,player,site)==null)
+                hint(player,"look_up");
+            return;
+        }
+        String reason=siteProblem(level,player,site);
+        if (reason!=null) { hint(player,reason); return; }
+        if (!ENCOUNTER.requestAt(level,player,site)) hint(player,"busy");
+    }
+
+    private static void hint(Player p,String reason) {
+        p.displayClientMessage(Component.translatable("riftstrata.sky_whale.summon."+reason),true);
+    }
+
+    private static String siteProblem(ServerLevel level,Player p,BlockPos site) {
+        if (!p.onGround()) return "land";
+        if (!level.canSeeSky(site)) return "sky";
+        return groundProblem(level,site);
     }
 
     private static void leaveLevel(EntityLeaveLevelEvent event) {
@@ -79,8 +100,7 @@ public final class SkyWhaleContent {
         }
         @Override public BlockPos findSite(ServerLevel level, Player p) {
             BlockPos site=p.blockPosition();
-            if (!p.onGround() || !level.canSeeSky(site)) return null;
-            return usableGround(level,site) ? site : null;
+            return siteProblem(level,p,site)==null ? site : null;
         }
         @Override public void warn(ServerLevel level, Player p, BlockPos site) {
             Vec3 at=Vec3.atBottomCenterOf(site);
@@ -98,17 +118,18 @@ public final class SkyWhaleContent {
             whale.bind(site);
             return whale;
         }
-        @Override public void refund(Player p) {} // Existing spyglass is never consumed.
+        @Override public void refund(Player p) { hint(p,"interrupted"); } // Existing spyglass is never consumed.
         @Override public boolean needsOfflineRefund() { return false; }
     }
-    static boolean usableGround(ServerLevel level, BlockPos site) {
+    static boolean usableGround(ServerLevel level, BlockPos site) { return groundProblem(level,site)==null; }
+    private static String groundProblem(ServerLevel level,BlockPos site) {
         for(int x=-3;x<=3;x++) for(int z=-3;z<=3;z++) {
             BlockPos floor=site.offset(x,-1,z);
-            if (!level.hasChunkAt(floor)) return false;
-            var footing = level.getBlockState(floor);
-            if (!(footing.is(Blocks.END_STONE) || footing.is(Blocks.SMOOTH_BASALT)) || !level.getBlockState(floor.above()).isAir() || !level.getBlockState(floor.above(2)).isAir())
-                return false;
+            if (!level.hasChunkAt(floor)) return "unloaded";
+            var footing=level.getBlockState(floor);
+            if (!(footing.is(Blocks.END_STONE) || footing.is(Blocks.SMOOTH_BASALT))) return "floor";
+            if (!level.getBlockState(floor.above()).isAir() || !level.getBlockState(floor.above(2)).isAir()) return "headroom";
         }
-        return true;
+        return null;
     }
 }

@@ -12,6 +12,8 @@ public final class LandformFeatures {
         FEATURES.register("crystal_cavern", () -> new CaveLandform(false));
         FEATURES.register("obsidian_rift", ObsidianRift::new);
         FEATURES.register("fluorescent_forest", FluorescentGlade::new);
+        FEATURES.register("ancient_grove", GiantGrove::new);
+        FEATURES.register("floating_rocks", FloatingRocks::new);
         FEATURES.register("hydrothermal_vents", HydrothermalSeep::new);
     }
     private LandformFeatures() {}

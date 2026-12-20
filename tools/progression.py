@@ -1,7 +1,7 @@
 """Authoring source for the progression pixel art, block geometry, and data pack."""
 from pathlib import Path
 import json
-from locale_source import read_locales
+from locale_source import read_locales, apply_contextual_copy
 from PIL import Image, ImageDraw
 
 ROOT = Path(__file__).resolve().parents[1] / "src/main/resources"
@@ -320,6 +320,7 @@ def languages():
                                    ("tipped_arrow", ("", "Arrow of "))):
                 suffix = ("之箭" if bottle == "tipped_arrow" else "药水") if lang == "zh_cn" else ""
                 strings["item.minecraft." + bottle + ".effect." + kind] = prefix[index] + title[index] + suffix
+        apply_contextual_copy(strings, lang)
         write(ASSETS, "lang/" + lang, strings)
 
 

@@ -74,27 +74,27 @@ public final class KingSlimeContent {
             if (player==null) return InteractionResult.PASS;
             if (level.isClientSide()) return InteractionResult.SUCCESS;
             var world=(ServerLevel)level;
-            if (world.getDifficulty()==Difficulty.PEACEFUL || context.getClickedFace()!=Direction.UP) return refuse(context);
+            if (world.getDifficulty()==Difficulty.PEACEFUL) return refuse(context,"non_peaceful");
+            if (context.getClickedFace()!=Direction.UP) return refuse(context,"top_face");
             long time=Math.floorMod(world.getDayTime(),24000L);
-            if (world.dimension()!=net.minecraft.world.level.Level.OVERWORLD || time<13000 || time>=23000
-                    || !dev.riftstrata.WildEncounters.swamp(world,context.getClickedPos().above())) {
-                player.displayClientMessage(Component.translatable("riftstrata.king_slime.crown_hint"),true);
-                return InteractionResult.FAIL;
-            }
+            if (world.dimension()!=net.minecraft.world.level.Level.OVERWORLD) return refuse(context,"overworld");
+            if (time<13000 || time>=23000) return refuse(context,"wait_night");
+            if (!dev.riftstrata.WildEncounters.swamp(world,context.getClickedPos().above())) return refuse(context,"swamp");
             KingSlime boss=KING.get().create(world);
-            if (boss==null) return refuse(context);
+            if (boss==null) return refuse(context,"unavailable");
             Vec3 pos=Vec3.atBottomCenterOf(context.getClickedPos().above());
             boss.moveTo(pos.x,pos.y,pos.z,player.getYRot()+180,0);
-            if (!KingSlime.placement(world,boss,pos)
-                || !world.getEntitiesOfClass(KingSlime.class,boss.getBoundingBox().inflate(32),KingSlime::isAlive).isEmpty()
-                || !world.addFreshEntity(boss)) return refuse(context);
+            if (!KingSlime.placement(world,boss,pos)) return refuse(context,"ground");
+            if (!world.getEntitiesOfClass(KingSlime.class,boss.getBoundingBox().inflate(32),KingSlime::isAlive).isEmpty())
+                return refuse(context,"nearby");
+            if (!world.addFreshEntity(boss)) return refuse(context,"unavailable");
             if (!player.getAbilities().instabuild) context.getItemInHand().shrink(1);
             boss.beginArrival();
             boss.playSound(SoundEvents.SLIME_JUMP,1.4f,.5f);
             return InteractionResult.CONSUME;
         }
-        private InteractionResult refuse(UseOnContext context) {
-            context.getPlayer().displayClientMessage(Component.translatable("riftstrata.king_slime.blocked"),true);
+        private InteractionResult refuse(UseOnContext context,String reason) {
+            context.getPlayer().displayClientMessage(Component.translatable("riftstrata.king_slime."+reason),true);
             return InteractionResult.FAIL;
         }
     }
