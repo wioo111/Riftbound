@@ -23,12 +23,13 @@ public final class FirstJoinGuide {
         var tracker = player.getAdvancements();
         var manager = player.server.getAdvancements();
         var start = manager.getAdvancement(new ResourceLocation(Riftbound.ID, ROOT));
-        if (start == null || !tracker.award(start, "open")) return;
+        if (start == null) return;
+        boolean firstJoin = tracker.award(start, "open");
         for (String page : PAGES) {
             var advancement = manager.getAdvancement(new ResourceLocation(Riftbound.ID, "guide/" + page));
             if (advancement != null) tracker.award(advancement, "open");
         }
-        player.sendSystemMessage(Component.translatable("riftbound.guide.welcome",
+        if (firstJoin) player.sendSystemMessage(Component.translatable("riftbound.guide.welcome",
             Component.keybind("key.advancements")));
     }
 }
