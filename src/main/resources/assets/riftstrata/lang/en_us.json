@@ -251,6 +251,8 @@
   "riftstrata.far_rift.fallback": "The original gate is unsafe. Returning to world spawn.",
   "riftstrata.far_rift.waiting": "Both landing sites became unsafe. Crossing is paused; the landing sites will be rechecked.",
   "riftstrata.far_rift.entered": "You reached the Far Rift. Use an amethyst shard at this arrival point to return. In an emergency, sneak and use the shard on rift ground.",
+  "riftstrata.far_rift.relay_repair": "Fit a lever on the lamp, switch it on, then use the lodestone.",
+  "riftstrata.far_rift.relay_unpaired": "The relay can only return you to the gate used for this trip.",
   "riftstrata.far_rift.returned": "You returned to the Overworld.",
   "entity.riftstrata.sky_whale": "Sky Whale",
   "subtitles.riftstrata.ambient.far_rift.sky_isles": "Wind sweeps across the islands",

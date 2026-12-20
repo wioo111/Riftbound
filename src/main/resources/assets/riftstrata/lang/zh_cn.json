@@ -251,6 +251,8 @@
   "riftstrata.far_rift.fallback": "原入口不安全，改走主世界出生点。",
   "riftstrata.far_rift.waiting": "两处落脚点均已不安全。暂无法通行，稍后会再检查落脚点。",
   "riftstrata.far_rift.entered": "已到裂隙彼岸。正常返回时，在当前入口处用紫水晶碎片；紧急时可潜行并在彼岸地面使用碎片。",
+  "riftstrata.far_rift.relay_repair": "在灯顶装一根拉杆，打开后再点击磁石。",
+  "riftstrata.far_rift.relay_unpaired": "中继站只能返回本次旅程的原入口。",
   "riftstrata.far_rift.returned": "已回到主世界。",
   "entity.riftstrata.sky_whale": "天穹巨鲸",
   "subtitles.riftstrata.ambient.far_rift.sky_isles": "风掠过浮空群岛",
