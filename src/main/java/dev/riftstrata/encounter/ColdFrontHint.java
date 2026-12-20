@@ -14,6 +14,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.common.util.FakePlayer;
 
 /** Bounded nearby shelter hints; no weather, blocks, visibility or player movement changes. */
 final class ColdFrontHint {
@@ -53,7 +54,7 @@ final class ColdFrontHint {
     }
 
     static void pulse(ServerLevel level, Player player, BlockPos shelter) {
-        if (!(player instanceof ServerPlayer observer) || !level.isRaining()) return;
+        if (!(player instanceof ServerPlayer observer) || observer instanceof FakePlayer || !level.isRaining()) return;
         Vec3 eye = player.getEyePosition();
         Vec3 bearing = Vec3.atCenterOf(shelter).subtract(eye).multiply(1, .45, 1);
         if (bearing.horizontalDistanceSqr() < .0625 || !localRayLoaded(level, eye, eye)
