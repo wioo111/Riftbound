@@ -1,6 +1,6 @@
 package dev.riftbound.world.landforms;
 
-/** Three sparse light-bearing shrubs; keep the dry two-lane corridor open at foot/head height. */
+/** Three sparse light-bearing shrubs; retain a two-way dry corridor at foot/head height. */
 final class FluorescentGladePlan {
     enum Part { LOG, LIGHT, LEAVES }
     @FunctionalInterface interface Cell { boolean test(int x, int y, int z); }
@@ -27,8 +27,17 @@ final class FluorescentGladePlan {
         return null;
     }
     static boolean ready(Cell footing,Cell dryAir) {
-        for(int x=-4; x<=4; x++) for(int z=0; z<=1; z++) {
-            if(!footing.test(x,-1,z) || !dryAir.test(x,0,z) || !dryAir.test(x,1,z)) return false;
+        // Walkable orthogonal connectivity in the original fixed 9x2 strip.
+        // Each row may switch sides only where both adjacent cells are safe.
+        int reached=3;
+        for(int x=-4;x<=4;x++) {
+            int safe=0;
+            for(int z=0;z<=1;z++)
+                if(footing.test(x,-1,z)&&dryAir.test(x,0,z)&&dryAir.test(x,1,z))
+                    safe|=1<<z;
+            reached&=safe;
+            if(reached==0)return false;
+            if(safe==3)reached=3;
         }
         for(int[] p:SHRUBS) if(!footing.test(p[0],-1,p[1])) return false;
         return visits((x,y,z,k) -> dryAir.test(x,y,z));

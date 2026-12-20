@@ -34,9 +34,15 @@ final class FluorescentGladeCheck {
         for(int x=-4; x<=4; x++)for(int z=0;z<=1;z++)for(int y=0;y<=1;y++)
             require(dry.contains(new Pt(x,y,z))&&!writes.containsKey(new Pt(x,y,z)));
         for(var p:feet)
-            require(!FluorescentGladePlan.ready((x,y,z)->!p.equals(new Pt(x,y,z)),(x,y,z)->true));
+            require(FluorescentGladePlan.ready((x,y,z)->!p.equals(new Pt(x,y,z)),(x,y,z)->true)==(p.z>=0&&p.z<=1));
         for(var p:dry)
-            require(!FluorescentGladePlan.ready((x,y,z)->true,(x,y,z)->!p.equals(new Pt(x,y,z))));
+            require(FluorescentGladePlan.ready((x,y,z)->true,(x,y,z)->!p.equals(new Pt(x,y,z)))==!writes.containsKey(p));
+        require(FluorescentGladePlan.ready((x,y,z)->z!=1,(x,y,z)->true));
+        require(FluorescentGladePlan.ready((x,y,z)->true,(x,y,z)->z!=0 || y!=1));
+        require(FluorescentGladePlan.ready((x,y,z)->true,(x,y,z)->!(z==1&&x<0||z==0&&x>0)));
+        require(!FluorescentGladePlan.ready((x,y,z)->true,(x,y,z)->!(z==1&&x<0||z==0&&x>=0)));
+        require(!FluorescentGladePlan.ready((x,y,z)->!(x==0&&z>=0&&z<=1),(x,y,z)->true));
+        require(!FluorescentGladePlan.ready((x,y,z)->true,(x,y,z)->!(x==0&&z>=0&&z<=1&&y==1)));
         for(var p:writes.keySet())
             require(!FluorescentGladePlan.visits((x,y,z,k)->!p.equals(new Pt(x,y,z))));
         for(var e:writes.entrySet()) if(e.getValue()==FluorescentGladePlan.Part.LIGHT){
@@ -44,6 +50,6 @@ final class FluorescentGladeCheck {
             require(writes.get(new Pt(p.x,p.y,p.z<0?p.z-1:p.z+1))==FluorescentGladePlan.Part.LOG);
             require(p.z<0||p.z>1);
         }
-        System.out.println("PASS 16 exact centers, native biome halo separately bounded, 30 edits, 21 supports, 66 dry cells, 8 retrogen/structure gates, continuous two-wide dry lane");
+        System.out.println("PASS 16 exact centers, native biome halo separately bounded, 30 edits, 21 supports, 66 dry cells, 8 retrogen/structure gates, continuous reversible one-wide dry route in the original two-wide strip; all 30 write guards unchanged");
     }
 }
