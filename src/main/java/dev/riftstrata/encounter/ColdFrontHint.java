@@ -4,12 +4,15 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.chunk.LevelChunk;
+import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 
 /** Bounded nearby shelter hints; no weather, blocks, visibility or player movement changes. */
@@ -50,9 +53,46 @@ final class ColdFrontHint {
     }
 
     static void pulse(ServerLevel level, Player player, BlockPos shelter) {
-        var facing = Vec3.atCenterOf(shelter).subtract(player.getEyePosition()).normalize();
-        var near = player.getEyePosition().add(facing.scale(1.5));
-        level.sendParticles(ParticleTypes.SNOWFLAKE, near.x, near.y, near.z, 7, .25, .23, .25, .025);
-        level.playSound(null, player.blockPosition(), SoundEvents.SNOW_STEP, SoundSource.AMBIENT, .8f, .6f);
+        if (!(player instanceof ServerPlayer observer) || !level.isRaining()) return;
+        Vec3 eye = player.getEyePosition();
+        Vec3 bearing = Vec3.atCenterOf(shelter).subtract(eye).multiply(1, .45, 1);
+        if (bearing.horizontalDistanceSqr() < .0625 || !localRayLoaded(level, eye, eye)
+                || !snowy(level, player.blockPosition()) || !level.canSeeSky(player.blockPosition())) return;
+        Vec3 direction = bearing.normalize();
+        Vec3 near = eye.add(direction.scale(.85));
+        if (!visible(level, player, eye, near)) return;
+        level.sendParticles(observer, ParticleTypes.SNOWFLAKE, false, near.x, near.y, near.z, 3, .14, .12, .14, .025);
+        Vec3 far = eye.add(direction.scale(2.35));
+        BlockPos audible = BlockPos.containing(near);
+        if (visible(level, player, eye, far)) {
+            level.sendParticles(observer, ParticleTypes.SNOWFLAKE, false, far.x, far.y, far.z, 4, .09, .12, .09, .025);
+            audible = BlockPos.containing(far);
+        }
+        // Local bearing only. The hint does not certify the whole route to the shelter.
+        level.playSound(null, audible, SoundEvents.SNOW_STEP, SoundSource.AMBIENT, .8f, .6f);
     }
+
+    private static boolean visible(ServerLevel level, Player player, Vec3 from, Vec3 to) {
+        return localRayLoaded(level, from, to)
+            && level.clip(new ClipContext(from, to, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, player))
+                .getType() == HitResult.Type.MISS;
+    }
+
+    private static boolean localRayLoaded(ServerLevel level, Vec3 from, Vec3 to) {
+        if (!level.getWorldBorder().isWithinBounds(BlockPos.containing(from))
+                || !level.getWorldBorder().isWithinBounds(BlockPos.containing(to))
+                || from.y < level.getMinBuildHeight() || from.y >= level.getMaxBuildHeight()
+                || to.y < level.getMinBuildHeight() || to.y >= level.getMaxBuildHeight()) return false;
+        var chunks = level.getChunkSource();
+        for (int x = firstChunk(from.x, to.x); x <= lastChunk(from.x, to.x); x++) {
+            for (int z = firstChunk(from.z, to.z); z <= lastChunk(from.z, to.z); z++) {
+                if (chunks.getChunkNow(x, z) == null) return false;
+            }
+        }
+        return true;
+    }
+
+    // Match the small endpoint expansion Minecraft's ray traversal can make at an exact seam.
+    static int firstChunk(double a, double b) { return (int) Math.floor((Math.min(a, b) - .00001) / 16); }
+    static int lastChunk(double a, double b) { return (int) Math.floor((Math.max(a, b) + .00001) / 16); }
 }
