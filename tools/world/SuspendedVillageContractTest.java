@@ -20,6 +20,16 @@ public final class SuspendedVillageContractTest {
         var n=NbtIo.readCompressed(new File(args[0]));
         var layout=SuspendedVillageStructure.authoredBlocks(n).orElseThrow();
         if(layout.size()!=669)throw new AssertionError("template count");
+        // The production guard receives this engine-roundtripped representation,
+        // not the compressed authored NBT directly.
+        var nativeTemplate=new net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate();
+        nativeTemplate.load(net.minecraft.core.registries.BuiltInRegistries.BLOCK.asLookup(),n);
+        var roundTrip=nativeTemplate.save(new net.minecraft.nbt.CompoundTag());
+        if(!SuspendedVillageStructure.authoredBlocks(roundTrip).orElseThrow().equals(layout))
+            throw new AssertionError("vanilla round-trip altered canonical placement");
+        rejectEngineProperty(roundTrip,"minecraft:dark_oak_fence","waterlogged","true");
+        rejectEngineProperty(roundTrip,"minecraft:dark_oak_fence","north","true");
+        rejectEngineProperty(roundTrip,"minecraft:stripped_spruce_log","axis","x");
         var bad=n.copy();
         var first=bad.getList("blocks",10).getCompound(0);
         first.putInt("state",-1);
@@ -60,5 +70,22 @@ public final class SuspendedVillageContractTest {
             }
         }
         System.out.println("PASS "+count+" mapped terrain cases; 669 exact authored NBT cells; corrupt index and changed loot rejected");
+    }
+
+    private static void rejectEngineProperty(net.minecraft.nbt.CompoundTag engine,String block,String key,String bad) {
+        var changed=engine.copy();
+        var palette=changed.getList("palette",10);
+        boolean found=false;
+        for(int i=0;i<palette.size();i++) {
+            var entry=palette.getCompound(i);
+            if(!entry.getString("Name").equals(block))continue;
+            var properties=entry.getCompound("Properties");
+            if(!properties.contains(key,8)||properties.getString(key).equals(bad))
+                throw new AssertionError("unproven native property baseline: "+key);
+            properties.putString(key,bad);
+            found=true;
+        }
+        if(!found||SuspendedVillageStructure.authoredBlocks(changed).isPresent())
+            throw new AssertionError("changed authored default must reject: "+block+" "+key);
     }
 }

@@ -12,7 +12,7 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashSet;
 import java.util.HexFormat;
-import java.util.Map;
+import java.util.TreeMap;
 import java.util.Optional;
 import java.util.Set;
 import net.minecraft.core.BlockPos;
@@ -48,7 +48,7 @@ public final class SuspendedVillageStructure extends Structure {
     static final ResourceLocation VILLAGE = id("far_rift/sites/suspended_village");
     static final int SOURCE_OFFSET_Y = 1;
     private static final String AUTHORED =
-        "4df98d1f03211613c8d1c7eb411237e20e9cd67cbd63d5cc3f2bfbd24bfe90ab";
+        "a242abc876caaa307f7d46294720692e417ee5f2fab6ec2cfea2aefe1bec8910";
     private static final ResourceKey<NoiseGeneratorSettings> FAR_RIFT =
         ResourceKey.create(Registries.NOISE_SETTINGS,id("far_rift"));
     private static final ResourceKey<StructureTemplatePool> POOL =
@@ -157,10 +157,17 @@ public final class SuspendedVillageStructure extends Structure {
             var props=s.getCompound("Properties");
             var line=new StringBuilder().append(p.getX()).append(',').append(p.getY()).append(',')
                 .append(p.getZ()).append('|').append(name).append('|');
-            for(var key:props.getAllKeys().stream().sorted().toList()) {
+            // Template load fills omitted stock defaults; compare both exact authored and
+            // engine-serialized representations without tolerating any changed state.
+            var canonical=new TreeMap<String,String>();
+            if(name.equals("minecraft:dark_oak_fence"))
+                for(var key:new String[]{"east","north","south","waterlogged","west"}) canonical.put(key,"false");
+            if(name.equals("minecraft:stripped_spruce_log")) canonical.put("axis","y");
+            for(var key:props.getAllKeys()) {
                 if(!props.contains(key,Tag.TAG_STRING))return Optional.empty();
-                line.append(key).append('=').append(props.getString(key)).append(',');
+                canonical.put(key,props.getString(key));
             }
+            canonical.forEach((key,value)->line.append(key).append('=').append(value).append(','));
             var n=b.getCompound("nbt");
             if(b.contains("nbt") && (!name.equals("minecraft:barrel")||n.size()!=2
                 ||!n.getString("id").equals("minecraft:barrel")
