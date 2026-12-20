@@ -130,6 +130,10 @@ public final class TidalEcho {
                 candidate -> candidate.isAlive() && candidate.isInWater() && !candidate.isPersistenceRequired() && !candidate.fromBucket() && !candidate.hasCustomName())) {
             var delta = Vec3.atCenterOf(pos).subtract(fish.position()).multiply(1, .2, 1);
             if (delta.lengthSqr() <= 2 || delta.lengthSqr() > 25) continue;
+            // isInWater is cached from the entity tick; a fish can already be across a dry edge.
+            BlockPos current = BlockPos.containing(fish.position());
+            var currentChunk = level.getChunkSource().getChunkNow(current.getX() >> 4, current.getZ() >> 4);
+            if (currentChunk == null || !currentChunk.getFluidState(current).is(FluidTags.WATER)) continue;
             var nudge = delta.normalize().scale(.09);
             BlockPos near = BlockPos.containing(fish.position().add(nudge.scale(4)));
             var chunk = level.getChunkSource().getChunkNow(near.getX() >> 4, near.getZ() >> 4);
