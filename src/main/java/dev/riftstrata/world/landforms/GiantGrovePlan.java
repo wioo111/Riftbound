@@ -51,6 +51,27 @@ final class GiantGrovePlan {
         return lane(-1, turn, dry, floor, host) || lane(1, turn, dry, floor, host);
     }
 
+    private static final List<Cell> CENTER_OFFSETS=List.of(
+        new Cell(0,0,0), new Cell(0,0,-1), new Cell(1,0,0), new Cell(0,0,1), new Cell(-1,0,0));
+
+    static <T> T firstCenter(int localX,int localZ,java.util.function.Function<Cell,T> probe) {
+        if(!fits(localX,localZ)) return null;
+        for(var offset:CENTER_OFFSETS) {
+            if(!fits(localX+offset.x(),localZ+offset.z())) continue;
+            var selected=probe.apply(offset);
+            if(selected!=null) return selected;
+        }
+        return null;
+    }
+
+    static int firstReady(int preferred, java.util.function.IntPredicate admit) {
+        for(int offset=0; offset<4; offset++) {
+            int turn=(preferred+offset)&3;
+            if(admit.test(turn)) return turn;
+        }
+        return -1;
+    }
+
     private static boolean lane(int side, int turn, Check dry, Check floor, Check host) {
         // Verify one more natural column beyond each end of the original lane.
         // This prevents accepting a path that is capped immediately outside the checks.

@@ -7,6 +7,7 @@ import net.minecraft.tags.BlockTags;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
 import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
@@ -26,12 +27,23 @@ final class GiantGrove extends Feature<NoneFeatureConfiguration> {
         var chunk = level.getChunk(center.x, center.z);
         if (chunk.isUpgrading() || chunk.isOldNoiseGeneration() || !chunk.getAllStarts().isEmpty()
                 || !chunk.getAllReferences().isEmpty() || !host(level, p)) return false;
-        int turn = ctx.random().nextInt(4);
-        if (!GiantGrovePlan.ready(turn, c -> {
-            var s = level.getBlockState(at(p, c));
-            return s.isAir() && s.getFluidState().isEmpty();
-        }, c -> floor(level, at(p, c)), c -> host(level, at(p, c)),
-            c -> level.ensureCanWrite(at(p, c)))) return false;
+        int preferred = ctx.random().nextInt(4);
+        Site site = GiantGrovePlan.firstCenter(x & 15, z & 15, offset -> {
+            int sx=x+offset.x(),sz=z+offset.z();
+            if((sx>>4)!=center.x || (sz>>4)!=center.z) return null;
+            var candidate=offset.x()==0 && offset.z()==0 ? p : new BlockPos(sx,
+                level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,sx,sz),sz);
+            int sy=candidate.getY();
+            if(sy-1<level.getMinBuildHeight() || sy+GiantGrovePlan.TOP>=level.getMaxBuildHeight()
+                    || !host(level,candidate)) return null;
+            int turn=GiantGrovePlan.firstReady(preferred, trial -> GiantGrovePlan.ready(trial, c -> {
+                var state=level.getBlockState(at(candidate,c));
+                return state.isAir() && state.getFluidState().isEmpty();
+            }, c -> floor(level,at(candidate,c)), c -> host(level,at(candidate,c)),
+               c -> level.ensureCanWrite(at(candidate,c))));
+            return turn<0 ? null : new Site(candidate,turn);
+        });
+        if(site==null) return false;
 
         for (var v : GiantGrovePlan.TRUNK) {
             var block = switch (v.material()) {
@@ -39,10 +51,12 @@ final class GiantGrove extends Feature<NoneFeatureConfiguration> {
                 case ROOT -> Blocks.ROOTED_DIRT;
                 case MOSS -> Blocks.MOSS_BLOCK;
             };
-            if (!level.setBlock(at(p, GiantGrovePlan.rotate(v.cell(), turn)), block.defaultBlockState(), 2)) return false;
+            if (!level.setBlock(at(site.origin(), GiantGrovePlan.rotate(v.cell(), site.turn())), block.defaultBlockState(), 2)) return false;
         }
         return true;
     }
+
+    private record Site(BlockPos origin,int turn) {}
 
     private static BlockPos at(BlockPos p, GiantGrovePlan.Cell c) { return p.offset(c.x(), c.y(), c.z()); }
 
