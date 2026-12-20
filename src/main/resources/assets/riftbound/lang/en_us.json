@@ -313,5 +313,14 @@
   "riftbound.observatory.not_fitting": "Sky conditions do not fit",
   "riftbound.court_bypass.revealed": "A side path lights up toward the southern edge of the court.",
   "riftbound.court_bypass.victory_title": "The Court Falls",
-  "riftbound.court_bypass.victory_hint": "Crouch and inspect the court lantern with an empty hand. If the side path is walkable, lights will reveal it."
+  "riftbound.court_bypass.victory_hint": "Crouch and inspect the court lantern with an empty hand. If the side path is walkable, lights will reveal it.",
+  "riftbound.guide.welcome": "Riftbound: Start with the crafting table's recipe book. Open Advancements (%s) and select Riftbound: Start Here for three quick tips.",
+  "advancement.riftbound.guide.start": "Riftbound: Start Here",
+  "advancement.riftbound.guide.start.desc": "Start with a crafting table, then choose where to explore. The three tips are optional.",
+  "advancement.riftbound.guide.first_tools": "Open the recipe book",
+  "advancement.riftbound.guide.first_tools.desc": "Gather wood and build a crafting table. Pick up ingredients to reveal recipes in its green recipe book.",
+  "advancement.riftbound.guide.grow_stronger": "Find hearts and stars",
+  "advancement.riftbound.guide.grow_stronger.desc": "Mine life crystal clusters underground with an iron pickaxe or better. Use a crystal for one extra heart. For magic, look for fallen stars on clear ground at night.",
+  "advancement.riftbound.guide.first_exploration": "Choose your first adventure",
+  "advancement.riftbound.guide.first_exploration.desc": "Build a shield and bring food. Try a Slime Crown for your first boss, or follow surface clues to find ruins. Explore in any order."
 }

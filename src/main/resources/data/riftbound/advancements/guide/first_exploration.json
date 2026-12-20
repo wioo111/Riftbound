@@ -1,0 +1,23 @@
+{
+  "parent": "riftbound:guide/start",
+  "display": {
+    "icon": {
+      "item": "minecraft:shield"
+    },
+    "title": {
+      "translate": "advancement.riftbound.guide.first_exploration"
+    },
+    "description": {
+      "translate": "advancement.riftbound.guide.first_exploration.desc"
+    },
+    "frame": "task",
+    "show_toast": false,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "open": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

@@ -313,5 +313,14 @@
   "riftbound.observatory.not_fitting": "天空条件不吻合",
   "riftbound.court_bypass.revealed": "王庭外侧的绕行路线亮起。沿光点可以走到王庭南缘。",
   "riftbound.court_bypass.victory_title": "王庭落幕",
-  "riftbound.court_bypass.victory_hint": "空手蹲下查看王庭海晶灯。若侧道可通行，光点会指路。"
+  "riftbound.court_bypass.victory_hint": "空手蹲下查看王庭海晶灯。若侧道可通行，光点会指路。",
+  "riftbound.guide.welcome": "Riftbound：先用工作台的配方书。按 %s 打开原版进度，选「Riftbound 新手指南」，里面有三条入门提示。",
+  "advancement.riftbound.guide.start": "Riftbound 新手指南",
+  "advancement.riftbound.guide.start.desc": "先做工作台，再挑一条喜欢的路线。下面三条随时可看，没有必做任务。",
+  "advancement.riftbound.guide.first_tools": "打开配方书",
+  "advancement.riftbound.guide.first_tools.desc": "先砍木头做工作台。捡到原料后，打开工作台的绿色配方书查做法。",
+  "advancement.riftbound.guide.grow_stronger": "找水晶和坠星",
+  "advancement.riftbound.guide.grow_stronger.desc": "用铁镐或更好的镐挖地下的生命水晶簇，右键使用水晶加一颗心。想学魔法，夜里到露天地方找坠星。",
+  "advancement.riftbound.guide.first_exploration": "选一条探索路线",
+  "advancement.riftbound.guide.first_exploration.desc": "带上盾和食物。想打第一个首领，可先找史莱姆皇冠的配方；也可以循地表线索探遗迹。路线随你选。"
 }
