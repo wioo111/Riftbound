@@ -11,6 +11,8 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.world.level.NoiseColumn;
 import net.minecraft.world.level.block.Mirror;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.structure.PoolElementStructurePiece;
 import net.minecraft.world.level.levelgen.structure.Structure;
@@ -46,6 +48,20 @@ public final class SunkenPalaceStructure extends Structure {
         return true;
     }
 
+    static boolean lowerInterior(BlockState state) {
+        return state.is(Blocks.STONE) || state.is(Blocks.WATER);
+    }
+
+    static boolean adjacentWetLanes(IntPredicate wetLane) {
+        boolean previous=false;
+        for(int index=0;index<3;index++) {
+            boolean clear=wetLane.test(index);
+            if(previous && clear) return true;
+            previous=clear;
+        }
+        return false;
+    }
+
     @Override protected Optional<GenerationStub> findGenerationPoint(GenerationContext c) {
         var start=new BlockPos(c.chunkPos().getMiddleBlockX(),-1,c.chunkPos().getMiddleBlockZ());
         // Depth one includes its connector-free root on Forge 1.20.1.
@@ -66,26 +82,24 @@ public final class SunkenPalaceStructure extends Structure {
             var mud=column.getBlock(floor-1);
             var at=column.getBlock(floor);
             if(mud.isAir() || !mud.getFluidState().isEmpty() || at.isAir()
-                    || !pressure(floor+2,floor+12,y->wet(column,y))) return Optional.empty();
+                    // Only the two lower cells inside the authored interior may contain vanilla seabed stone.
+                    || !pressure(floor+2,floor+3,y->lowerInterior(column.getBlock(y)))
+                    || !pressure(floor+4,floor+12,y->wet(column,y))) return Optional.empty();
         }
-        // Both variant entrances and the common exit must have two adjacent swimmable lanes.
-        // Strict superset means no unstable identifier inspection or generation re-roll.
+        // The active raised front also provides the way out; both variant fronts keep
+        // two adjacent wet lanes. The rear remains sealed, but its reservation is unchanged.
         if(!mouth(c,root,PalaceOceanReservations.FRONT_A,PalaceOceanReservations.FRONT_NEAR,PalaceOceanReservations.FRONT_FAR,floor)
-                || !mouth(c,root,PalaceOceanReservations.FRONT_B,PalaceOceanReservations.FRONT_NEAR,PalaceOceanReservations.FRONT_FAR,floor)
-                || !mouth(c,root,PalaceOceanReservations.REAR,PalaceOceanReservations.REAR_NEAR,PalaceOceanReservations.REAR_FAR,floor)) return Optional.empty();
+                || !mouth(c,root,PalaceOceanReservations.FRONT_B,PalaceOceanReservations.FRONT_NEAR,PalaceOceanReservations.FRONT_FAR,floor)) return Optional.empty();
         return Optional.of(new GenerationStub(stub.position(),Either.right(builder)));
     }
 
     private static boolean mouth(GenerationContext c,PoolElementStructurePiece root,int x,int a,int b,int y) {
-        boolean previous=false;
-        for(int lane=x-1;lane<=x+1;lane++) {
+        return adjacentWetLanes(index->{
+            int lane=x-1+index;
             var near=column(c,root,lane,a);
             var far=column(c,root,lane,b);
-            boolean clear=pressure(y+1,y+3,h->wet(near,h) && wet(far,h));
-            if(previous && clear) return true;
-            previous=clear;
-        }
-        return false;
+            return pressure(y+3,y+5,h->wet(near,h) && wet(far,h));
+        });
     }
 
     private static boolean wet(NoiseColumn column,int y) {

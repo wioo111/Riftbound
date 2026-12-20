@@ -12,10 +12,14 @@ def build_palace(v):
     a.box((0,0,0),(18,11,22),'prismarine_bricks')
     a.box((1,1,1),(17,10,21),'water')
     ent=5 if v==0 else 13
-    for z,x in ((0,ent),(22,9)):
-        a.box((x-1,1,z),(x+1,3,z),'water')
-        for dx in (-2,2): a.put(x+dx,2,z,'sea_lantern')
-        for xx in range(x-1,x+2): a.put(xx,4,z,'dark_prismarine')
+    # Raised front is the only opening and is also the return. Never bore into the rear ridge.
+    a.box((ent-1,3,0),(ent+1,5,0),'water')
+    for dx in (-2,2):
+        a.put(ent+dx,4,0,'ochre_froglight',{'axis':'y'})
+        a.put(9+dx,2,22,'sea_lantern')
+    for x in range(ent-1,ent+2): a.put(x,6,0,'dark_prismarine')
+    for x in range(8,11): a.put(x,4,22,'dark_prismarine')
+    a.put(ent,0,2,'ochre_froglight',{'axis':'y'})
     # Entrances route around different central ribs without closing the broad swim corridor.
     span=(3,8) if v==0 else (10,15)
     a.box((span[0],1,4),(span[1],4,4),'dark_prismarine')
@@ -41,7 +45,7 @@ def check_palace(a,v):
     states={p:t[0] for p,t in a.blocks.items()}
     ent=5 if v==0 else 13
     assert {p for p,s in states.items() if p[2] in (0,22) and s=='water'}=={
-        (x,y,z) for z,mid in ((0,ent),(22,9)) for x in range(mid-1,mid+2) for y in (1,2,3)}
+        (x,y,0) for x in range(ent-1,ent+2) for y in (3,4,5)}
     assert not any(s=='jigsaw' for s in states.values())
     water={p for p,s in states.items() if s=='water'}
     air={p for p,s in states.items() if s=='air'}
@@ -58,10 +62,17 @@ def check_palace(a,v):
     def free(p):
         x,y,z=p
         return states.get(p) in ('air','water') and states.get((x,y+1,z)) in ('air','water')
-    start=(ent,1,0); seen={start}; queue=deque([start])
+    start=(ent,3,0); seen={start}; queue=deque([start])
     while queue:
         x,y,z=queue.popleft()
         for p in ((x+1,y,z),(x-1,y,z),(x,y,z+1),(x,y,z-1),(x,y+1,z),(x,y-1,z)):
             if p not in seen and free(p): seen.add(p);queue.append(p)
-    assert {(9,1,22),(3,4,6),(14,4,13),(9,6,18),(3,1,17)}<=seen
+    assert {(ent,4,0),(3,4,6),(14,4,13),(9,6,18),(3,1,17)}<=seen
     assert states[10,6,19]=='barrel' and states[3,1,18]=='barrel'
+
+if __name__=='__main__':
+    # Target just these two templates; do not recompress other #69 dungeons.
+    for variant in (0,1):
+        palace=build_palace(variant)
+        check_palace(palace,variant)
+        palace.write(f'expansion_sunken_palace_{variant}')
