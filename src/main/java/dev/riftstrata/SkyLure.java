@@ -15,9 +15,11 @@ public final class SkyLure extends HintedItem {
         if (w.isClientSide) return InteractionResult.SUCCESS;
         var base=ctx.getClickedPos().above();
         long time=Math.floorMod(w.getDayTime(),24000L);
-        if (w.dimension()!=net.minecraft.world.level.Level.OVERWORLD || base.getY()<100
-                || time<11000 || time>=14000) {
-            p.displayClientMessage(Component.translatable("item.riftstrata.sky_lure.hint"),true);
+        String requirement = w.dimension()!=net.minecraft.world.level.Level.OVERWORLD ? "riftstrata.ritual.overworld"
+            : base.getY()<100 ? "riftstrata.lure.altitude"
+            : time<11000 || time>=14000 ? "riftstrata.lure.dusk" : null;
+        if (requirement!=null) {
+            p.displayClientMessage(Component.translatable(requirement),true);
             return InteractionResult.FAIL;
         }
         var ray=Riftstrata.RAY.get().create(w);
