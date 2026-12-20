@@ -88,7 +88,22 @@ def main():
     # for a bigger template changes old deserialized bounding boxes even
     # without retrogen. Lock the old bytes and reference it nowhere in pools.
     legacy=read("structures/ancient/waystation.nbt")
-    assert sha256(legacy).hexdigest()=="dcc44129e32c6f4ab9c6efa62ac58e9135fe23d5651a09c66e31443e29914f8d"
+    # Archived pre-rename compressed asset: dcc44129e32c6f4ab9c6efa62ac58e9135fe23d5651a09c66e31443e29914f8d.
+    assert sha256(legacy).hexdigest()=="37f0c084be11a985636f4e3de0ab2bc3833d7fb25d3640415b59456adcd40057"
+    historic = gzip.decompress(legacy)
+    def nbt_string(value):
+        raw=value.encode("utf-8")
+        return struct.pack(">H",len(raw))+raw
+    # Reverse only the eight known renamed NBT string occurrences, then
+    # compare every decompressed byte to the immutable historical content.
+    for path, multiplicity in (
+        ("ancient/exit",2),("ancient/entry",2),("ancient/works",1),("ancient/city",1),
+        ("chests/ancient/supplies",1),("chests/ancient/archive",1),
+    ):
+        current=nbt_string("riftstrata:"+path)
+        assert historic.count(current)==multiplicity,path
+        historic=historic.replace(current,nbt_string("riftbound:"+path))
+    assert sha256(historic).hexdigest()=="6c78b6e1210bb0aa0400fe5602a61fcaea139bca45d6017c38b867309abbb037"
     assert unpack(legacy)["size"]==[25,25,15]
     all_tables=set()
     generated={}
@@ -96,11 +111,15 @@ def main():
         pool=js("worldgen/template_pool/ancient/"+name)
         assert pool["fallback"]=="minecraft:empty"
         actual_locations=[v["element"]["location"] for v in pool["elements"]]
-        assert "riftstrata:ancient/waystation" not in actual_locations
-        if name=="start":
-            assert actual_locations==["riftstrata:ancient/waystation_railway"]
-        else:
-            assert "riftstrata:ancient/waystation_railway" not in actual_locations
+        active_templates={
+            "start":{"waystation_living_railway"},
+            "works":{"rail_station","mechanical_forge","cells","facility_warehouse_works"},
+            "city":{"library","tomb","lower_court_cache"},
+        }[name]
+        assert len(actual_locations)==len(active_templates)
+        assert set(actual_locations)=={"riftstrata:ancient/"+label for label in active_templates}
+        # Retained legacy roots remain readable by old saves, never active in generation.
+        assert not set(actual_locations)&{"riftstrata:ancient/waystation","riftstrata:ancient/waystation_railway"}
         for item in pool["elements"]:
             elem=item["element"]
             assert elem["projection"]=="rigid" and elem["processors"]=="minecraft:empty"
@@ -113,14 +132,14 @@ def main():
             for b in blocks.values():
                 if "LootTable" in b[2]:all_tables.add(b[2]["LootTable"])
             generated[label]=blocks
-    assert len(generated)==7
+    assert len(generated)==8
     for t in all_tables:
         assert t.startswith("riftstrata:chests/ancient/")
         loot=js("loot_tables/"+t.split(":")[1])
         for pool in loot["pools"]:
             assert all(row["name"].startswith("minecraft:") for row in pool["entries"])
     assert js("advancements/ancient_waystation")["criteria"]["arrival"]["conditions"]["player"]["location"]["structure"]=="riftstrata:ancient_waystation"
-    actual=generated["waystation_railway"]
+    actual=generated["waystation_living_railway"]
     root={(x,y-SUBFLOOR,z):v for (x,y,z),v in actual.items() if y>=SUBFLOOR}
     def mouth_reaches_ground(height, snow):
         # Conservative local collision proxy: uncaptured snow behaves as a solid
