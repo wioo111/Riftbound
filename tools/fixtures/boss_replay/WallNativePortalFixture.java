@@ -3,28 +3,21 @@ package dev.riftstrata.wall;
 import java.util.UUID;
 import java.util.Comparator;
 import java.util.ArrayList;
-import java.util.function.Function;
-import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.TicketType;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.animal.Pig;
 import net.minecraft.world.phys.shapes.BooleanOp;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.portal.PortalInfo;
-import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.common.util.ITeleporter;
 import net.minecraftforge.gametest.GameTestHolder;
 import net.minecraftforge.gametest.PrefixGameTestTemplate;
 
@@ -47,28 +40,6 @@ public final class WallNativePortalFixture {
                 && site.level().isPositionEntityTicking(site.pos());
         }
     }
-    private static void inTrackedChunks(GameTestHelper h,Runnable caseBody,Site... sites) {
-        var owned=new ArrayList<Hold>();
-        try {
-            for (Site site:sites) {
-                var hold=new Hold(site); hold.open(); owned.add(hold);
-            }
-            awaitTracked(h,owned,caseBody,160);
-        } catch (RuntimeException err) {
-            owned.forEach(Hold::close); throw err;
-        }
-    }
-    private static void awaitTracked(GameTestHelper h,ArrayList<Hold> owned,Runnable caseBody,int ticks) {
-        if (owned.stream().allMatch(Hold::ready)) {
-            try { caseBody.run(); } finally { owned.forEach(Hold::close); }
-        } else if (ticks<=0) {
-            owned.forEach(Hold::close);
-            h.fail("fixture dimension did not reach FULL and EntityTicking with the owned ticket");
-        } else {
-            h.runAfterDelay(1,()->awaitTracked(h,owned,caseBody,ticks-1));
-        }
-    }
-
     private static ServerLevel world(GameTestHelper h, ResourceKey<Level> key) {
         var level=h.getLevel().getServer().getLevel(key);
         h.assertTrue(level!=null,"required native ServerLevel missing: "+key.location());
@@ -81,7 +52,7 @@ public final class WallNativePortalFixture {
         h.assertTrue(level.isPositionEntityTicking(pos),"fixture source chunk not EntityTicking");
         var w=WallContent.WALL.get().create(level);
         h.assertTrue(w!=null,"could not create registered WallOfFlesh");
-        w.moveTo(pos.getX()+.5,pos.getY()+.2,pos.getZ()+.5,0,0);
+        w.moveTo(pos.getX()+.5,pos.getY()+3.2,pos.getZ()+.5,0,0);
         w.setNoAi(true); w.setNoGravity(true);
         w.noPhysics=true;
         if(managed) w.commitLane(net.minecraft.core.Direction.EAST,UUID.randomUUID());
@@ -126,75 +97,155 @@ public final class WallNativePortalFixture {
         portal.entityInside(src,CONTACT,entity);
     }
 
-    private static void waitAcross(GameTestHelper h,ServerLevel src,ServerLevel dst,Entity e,int ticks,Runnable after) {
-        if(dst.getEntity(e.getUUID())!=null && src.getEntity(e.getUUID())==null && e.isRemoved()){
-            after.run();
-        }else if(ticks<=0){
-            h.fail("ordinary positive control never arrived at the real Overworld portal: "+e.getType());
-        }else{
-            h.runAfterDelay(1,()->waitAcross(h,src,dst,e,ticks-1,after));
-        }
+    private static void place(Entity entity) {
+        entity.moveTo(CONTACT.getX()+.5,CONTACT.getY()+.2,CONTACT.getZ()+.5,0,0);
     }
-    private static void clean(ServerLevel src,ServerLevel dst,UUID id){discard(src,id);discard(dst,id);}
 
     @GameTest(template=TEMPLATE,timeoutTicks=380)
     public static void ordinaryNetherPortalKeepsOnlyEncounterWall(GameTestHelper h) {
-        var src=world(h,SOURCE);var dst=world(h,Level.OVERWORLD);
-        // Bounded owned tickets are scoped to setup. Source crossing still uses normal
-        // game tick/portal tickets; extend the setup tickets through the observation loop below.
-        var holds=new Site[]{new Site(src,CONTACT),new Site(dst,EXIT)};
-        var owned=new java.util.ArrayList<Hold>();
-        for(Site site:holds){var item=new Hold(site);item.open();owned.add(item);}
-        waitForPortalChunks(h,src,dst,owned,160);
+        var probe=new Observation(h, world(h,SOURCE), world(h,Level.OVERWORLD));
+        probe.start();
     }
-    private static void waitForPortalChunks(GameTestHelper h,ServerLevel src,ServerLevel dst,
-        java.util.ArrayList<Hold> owned,int ticks){
-        if(owned.stream().allMatch(Hold::ready)){startGateCheck(h,src,dst,owned);return;}
-        if(ticks<=0){owned.forEach(Hold::close);h.fail("fixture portal chunks did not reach FULL/EntityTicking");return;}
-        h.runAfterDelay(1,()->waitForPortalChunks(h,src,dst,owned,ticks-1));
-    }
-    private static void startGateCheck(GameTestHelper h,ServerLevel src,ServerLevel dst,
-        java.util.ArrayList<Hold> owned) {
-        portalFrame(h,src,CONTACT);portalFrame(h,dst,EXIT);
-        var pig=EntityType.PIG.create(src);
-        h.assertTrue(pig!=null,"vanilla positive pig not created");
-        pig.moveTo(CONTACT.getX()+.5,CONTACT.getY()+.2,CONTACT.getZ()+.5,0,0);
-        pig.setNoAi(true);pig.setNoGravity(true);pig.noPhysics=true;
-        h.assertTrue(src.addFreshEntity(pig)&&src.getEntity(pig.getUUID())==pig,
-            "native positive pig not tracked");
-        touch(h,src,pig);
-        waitAcross(h,src,dst,pig,40,()->{
-            h.assertTrue(dst.getEntity(pig.getUUID()) instanceof Pig,"positive pig was not copied with the same UUID");
-            clean(src,dst,pig.getUUID());
-            var unowned=spawn(h,src,CONTACT,false);
-            touch(h,src,unowned);
-            waitAcross(h,src,dst,unowned,40,()->{
-                h.assertTrue(dst.getEntity(unowned.getUUID()) instanceof WallOfFlesh,
-                    "unowned wall was not copied with the same UUID");
-                clean(src,dst,unowned.getUUID());
-                var ownedWall=spawn(h,src,CONTACT,true);
-                var nbt=ownedWall.saveWithoutId(new CompoundTag());
-                var id=ownedWall.getUUID();var owner=nbt.getUUID("WallOwner");
-                ownedWall.discard();
-                var restored=WallContent.WALL.get().create(src);
-                h.assertTrue(restored!=null,"could not restore registered encounter wall");
-                restored.load(nbt);restored.setNoAi(true);restored.setNoGravity(true);restored.noPhysics=true;
-                h.assertTrue(restored.getUUID().equals(id)&&restored.saveWithoutId(new CompoundTag()).getUUID("WallOwner").equals(owner),
-                    "round trip lost encounter owner or entity UUID");
-                h.assertTrue(src.addFreshEntity(restored)&&src.getEntity(id)==restored,"restored owned entity untracked");
-                touch(h,src,restored);
-                h.runAfterDelay(30,()->{
-                    try{
-                        if(dst.getEntity(id) instanceof WallOfFlesh)
-                            h.fail("old wall escaped via native Nether portal: actual Overworld copy exists");
-                        h.assertTrue(src.getEntity(id)==restored&&dst.getEntity(id)==null&&!restored.isRemoved(),
-                            "owned wall was not retained in the Nether");
-                    }finally{
-                        clean(src,dst,id);owned.forEach(Hold::close);
-                    }
-                    h.succeed();
-                });
+
+    private static final class Observation {
+        final GameTestHelper h;
+        final ServerLevel src,dst;
+        final ArrayList<Hold> tickets=new ArrayList<>();
+        final ArrayList<UUID> ids=new ArrayList<>();
+        boolean closed;
+
+        Observation(GameTestHelper h,ServerLevel src,ServerLevel dst) { this.h=h;this.src=src;this.dst=dst; }
+
+        void start() {
+            guarded(()->{
+                for (Site site : new Site[]{new Site(src,CONTACT),new Site(dst,EXIT)}) {
+                    var hold=new Hold(site);
+                    tickets.add(hold);
+                    hold.open();
+                }
+                ready(160);
             });
-        });
+        }
+
+        void guarded(Runnable work) {
+            if (closed) return;
+            try {
+                // In a test-only empty world, keep vanilla's dimension tick loop awake.
+                // This does not call entity.tick() or change the production portal.
+                src.resetEmptyTime();
+                dst.resetEmptyTime();
+                work.run();
+            } catch (RuntimeException | AssertionError err) {
+                close();
+                throw err;
+            }
+        }
+
+        void later(Runnable work) { h.runAfterDelay(1,()->guarded(work)); }
+
+        void close() {
+            if (closed) return;
+            closed=true;
+            try {
+                for(UUID id:ids) { discard(src,id);discard(dst,id); }
+            } finally {
+                for(Hold hold:tickets) hold.close();
+            }
+        }
+
+        void ready(int ticks) {
+            if(!tickets.stream().allMatch(Hold::ready)) {
+                h.assertTrue(ticks>0,"fixture portal chunks did not reach FULL/EntityTicking");
+                later(()->ready(ticks-1));
+                return;
+            }
+            portalFrame(h,src,CONTACT);portalFrame(h,dst,EXIT);
+            var pig=EntityType.PIG.create(src);
+            h.assertTrue(pig!=null,"vanilla positive pig not created");
+            ids.add(pig.getUUID());
+            pig.moveTo(CONTACT.getX()+.5,CONTACT.getY()+3.2,CONTACT.getZ()+.5,0,0);pig.setNoAi(true);pig.setNoGravity(true);pig.noPhysics=true;
+            h.assertTrue(src.addFreshEntity(pig)&&src.getEntity(pig.getUUID())==pig,"native positive pig not tracked");
+            arm(pig, "vanilla-pig", 0);
+        }
+
+        void arm(Entity e,String label,int stage) {
+            warmup(e,label,stage,e.tickCount,12);
+        }
+
+        void warmup(Entity e,String label,int stage,int initial,int ticks) {
+            UUID id=e.getUUID();
+            h.assertTrue(src.getEntity(id)==e && dst.getEntity(id)==null && !e.isRemoved(),
+                "source UUID moved or disappeared before the manual contact: "+label);
+            if (e.tickCount-initial<2) {
+                h.assertTrue(ticks>0,"native source tick precondition failed: "+label+", initial="+initial+", current="+e.tickCount);
+                later(()->warmup(e,label,stage,initial,ticks-1));
+                return;
+            }
+            place(e);
+            int before=e.tickCount;
+            long touched=src.getGameTime();
+            int cooldown=cooldown(e);
+            h.assertTrue(cooldown==0 && !e.isOnPortalCooldown(),"native cooldown positive before contact: "+label);
+            touch(h,src,e);
+            System.out.println("WALL_PORTAL_CONTACT case="+label+" id="+id+" sourceTime="+touched+
+                " entityTicks="+before+" cooldownBefore="+cooldown+" cooldownImmediate="+cooldown(e));
+            later(()->observe(e,label,stage,before,touched,40));
+        }
+
+        void observe(Entity e,String label,int stage,int before,long touched,int ticks) {
+            UUID id=e.getUUID();
+            Entity copy=dst.getEntity(id);
+            if(copy!=null) {
+                h.assertTrue(src.getEntity(id)==null && e.isRemoved() && copy!=e && copy.getType()==e.getType(),
+                    "expected exactly one destination copy and no live source UUID: "+label);
+                System.out.println("WALL_PORTAL_ARRIVAL case="+label+" id="+id+
+                    " elapsedTicks="+(src.getGameTime()-touched)+" sourceEntityTicks="+(e.tickCount-before)+
+                    " destinationCooldown="+cooldown(copy));
+                if(stage==2) {
+                    h.fail("old wall escaped via native Nether portal: actual Overworld copy exists, origin absent");
+                    return;
+                }
+                discard(dst,id);
+                if(stage==0) {
+                    var free=spawn(h,src,CONTACT,false);
+                    ids.add(free.getUUID());
+                    arm(free,"unowned-wall",1);
+                } else {
+                    stageManaged();
+                }
+                return;
+            }
+            if(stage==2 && src.getGameTime()-touched>=30) {
+                int advanced=e.tickCount-before;
+                h.assertTrue(src.getEntity(id)==e && !e.isRemoved() && advanced>=2 && cooldown(e)==0 && !e.isOnPortalCooldown(),
+                    "owned entity was absent, not natively ticking, or adopted portal cooldown: delta="+advanced);
+                System.out.println("WALL_PORTAL_RETAINED case="+label+" id="+id+
+                    " elapsedTicks="+(src.getGameTime()-touched)+" entityTickDelta="+advanced+" cooldown="+cooldown(e));
+                close();
+                h.succeed();
+                return;
+            }
+            h.assertTrue(ticks>0,"native portal outcome not observed in the tick window: "+label);
+            later(()->observe(e,label,stage,before,touched,ticks-1));
+        }
+
+        void stageManaged() {
+            var original=spawn(h,src,CONTACT,true);
+            var nbt=original.saveWithoutId(new CompoundTag());
+            var id=original.getUUID();var owner=nbt.getUUID("WallOwner");
+            ids.add(id);
+            original.discard();
+            var restored=WallContent.WALL.get().create(src);
+            h.assertTrue(restored!=null,"could not restore registered encounter wall");
+            restored.load(nbt);restored.setNoAi(true);restored.setNoGravity(true);restored.noPhysics=true;
+            // Warm-up happens clear of the source portal, especially in the old arm.
+            restored.moveTo(CONTACT.getX()+.5,CONTACT.getY()+3.2,CONTACT.getZ()+.5,0,0);
+            h.assertTrue(restored.getUUID().equals(id)&&restored.saveWithoutId(new CompoundTag()).getUUID("WallOwner").equals(owner),
+                "round trip lost encounter owner or entity UUID");
+            h.assertTrue(src.addFreshEntity(restored)&&src.getEntity(id)==restored,"restored owned entity untracked");
+            arm(restored,"restored-owned-wall",2);
+        }
+
+        static int cooldown(Entity e) { return e.saveWithoutId(new CompoundTag()).getInt("PortalCooldown"); }
     }
 }
