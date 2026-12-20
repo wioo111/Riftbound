@@ -14,6 +14,7 @@ import com.mojang.serialization.JsonOps;
 import java.util.function.BiFunction;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
+import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.QuartPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
@@ -94,15 +95,24 @@ public final class StarlitObservatoryStructure extends Structure {
         if(!stockNeighbors(c)||reserved(c.seed(),c.chunkPos(),COURT)||reserved(c.seed(),c.chunkPos(),GATE)
             ||terrain(p,root.getRotation(),(x,z)->generator.getBaseColumn(x,z,c.heightAccessor(),c.randomState()))!=Terrain.CLEAR)
             return Optional.empty();
-        var elem=(SinglePoolElement)root.getElement();
-        var encoded=SinglePoolElement.CODEC.encodeStart(RegistryOps.create(NbtOps.INSTANCE,c.registryAccess()),elem).result();
-        if(encoded.isEmpty()||!(encoded.get() instanceof CompoundTag row)||!row.getString("location").equals(COMPACT.toString())
-            ||!row.getString("processors").equals("minecraft:empty")||!row.getString("projection").equals("rigid"))return Optional.empty();
+        if(!compactPiece(root,c.registryAccess()))return Optional.empty();
         var template=c.structureTemplateManager().get(COMPACT);
         if(template.isEmpty()||!authoredFootprint(template.get().save(new CompoundTag())))return Optional.empty();
         return Optional.of(new GenerationStub(stub.position(),Either.right(builder)));
     }
 
+
+    /** Bind a read-only interaction to the same exact persisted template as generation. */
+    public boolean isCanonicalPool() { return pool.is(POOL); }
+
+    public static boolean compactPiece(PoolElementStructurePiece piece, RegistryAccess registries) {
+        if(piece.getElement().getClass()!=SinglePoolElement.class)return false;
+        var encoded=SinglePoolElement.CODEC.encodeStart(RegistryOps.create(NbtOps.INSTANCE,registries),
+            (SinglePoolElement)piece.getElement()).result();
+        return encoded.isPresent()&&encoded.get() instanceof CompoundTag row
+            &&row.getString("location").equals(COMPACT.toString())
+            &&row.getString("processors").equals("minecraft:empty")&&row.getString("projection").equals("rigid");
+    }
 
     private static boolean stockNeighbors(GenerationContext c){
         var sets=c.registryAccess().registryOrThrow(Registries.STRUCTURE_SET);

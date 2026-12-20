@@ -304,5 +304,11 @@
   "entity.riftbound.abyss_stalker": "Abyss Stalker",
   "entity.riftbound.wreck_hermit": "Wreck Hermit",
   "entity.riftbound.copper_sentinel": "Copper Sentinel",
-  "entity.riftbound.ruin_scavenger": "Ruin Scavenger"
+  "entity.riftbound.ruin_scavenger": "Ruin Scavenger",
+  "riftbound.observatory.sky": "Overworld: %s, moon phase %s/8. Starfall: %s; Blood Moon: %s. Sky conditions only, not a forecast.",
+  "riftbound.observatory.thunder": "Thunderstorm",
+  "riftbound.observatory.rain": "Rain",
+  "riftbound.observatory.clear": "Clear",
+  "riftbound.observatory.fitting": "Sky conditions fit",
+  "riftbound.observatory.not_fitting": "Sky conditions do not fit"
 }
