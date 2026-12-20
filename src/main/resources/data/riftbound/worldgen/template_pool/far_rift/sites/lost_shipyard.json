@@ -1,0 +1,15 @@
+{
+  "name": "riftbound:far_rift/sites/lost_shipyard",
+  "fallback": "minecraft:empty",
+  "elements": [
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "riftbound:far_rift/sites/lost_shipyard_compact",
+        "processors": "minecraft:empty",
+        "projection": "rigid"
+      }
+    }
+  ]
+}
