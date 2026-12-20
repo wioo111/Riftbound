@@ -1,0 +1,9 @@
+{
+  "type": "riftstrata:shallow_prison",
+  "biomes": "#riftstrata:has_structure/expansion_prison",
+  "step": "surface_structures",
+  "terrain_adaptation": "none",
+  "spawn_overrides": {},
+  "west_pool": "riftstrata:ancient/expansion_prison_0",
+  "east_pool": "riftstrata:ancient/expansion_prison_1"
+}

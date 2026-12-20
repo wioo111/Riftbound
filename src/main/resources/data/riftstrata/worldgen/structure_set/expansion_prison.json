@@ -1,0 +1,18 @@
+{
+  "structures": [
+    {
+      "structure": "riftstrata:expansion_prison",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 48,
+    "separation": 24,
+    "salt": 1104661428,
+    "exclusion_zone": {
+      "other_set": "riftstrata:expansion_mine",
+      "chunk_count": 5
+    }
+  }
+}
