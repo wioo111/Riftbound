@@ -13,6 +13,7 @@ public final class LandformFeatures {
         FEATURES.register("obsidian_rift", ObsidianRift::new);
         FEATURES.register("fluorescent_forest", FluorescentGlade::new);
         FEATURES.register("hydrothermal_vents", HydrothermalSeep::new);
+        FEATURES.register("cave_cascade", CaveCascade::new);
     }
     private LandformFeatures() {}
     public static void register(IEventBus bus) { FEATURES.register(bus); }
