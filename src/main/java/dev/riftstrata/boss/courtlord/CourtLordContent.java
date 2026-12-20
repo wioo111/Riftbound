@@ -30,6 +30,7 @@ import net.minecraftforge.event.entity.EntityAttributeCreationEvent;
 import net.minecraftforge.event.entity.EntityLeaveLevelEvent;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
@@ -52,7 +53,7 @@ public final class CourtLordContent {
         TYPES.register(bus);
         SOUNDS.register(bus);
         bus.addListener(CourtLordContent::attributes);
-        MinecraftForge.EVENT_BUS.addListener(CourtLordContent::offer);
+        MinecraftForge.EVENT_BUS.addListener(EventPriority.HIGH,CourtLordContent::offer);
         MinecraftForge.EVENT_BUS.addListener(CourtLordContent::tick);
         MinecraftForge.EVENT_BUS.addListener(CourtLordContent::leave);
     }
@@ -79,11 +80,14 @@ public final class CourtLordContent {
         Player p=e.getEntity();
         BlockPos lamp=canonicalLamp(level,floor);
         if (lamp==null) return; // Ordinary amethyst use on non-ritual basalt stays quiet.
+        // Canonical interactions belong to the ritual, even if its restrictions reject them.
+        // Ordinary rift ground never reaches this branch and retains emergency return.
+        e.setCanceled(true);
+        e.setCancellationResult(InteractionResult.FAIL);
         if (!p.blockPosition().closerThan(floor,4)) { hint(p,"range"); return; }
         if (!arena(level,floor.above(),lamp)) { hint(p,"clearance"); return; }
         if (ENCOUNTER.requestAt(level,p,floor.above())) {
             e.setCancellationResult(InteractionResult.CONSUME);
-            e.setCanceled(true);
         } else {
             hint(p,level.getDifficulty()==Difficulty.PEACEFUL?"peaceful":
                 !p.isAlive()||p.isCreative()||p.isSpectator()?"player":"busy");
