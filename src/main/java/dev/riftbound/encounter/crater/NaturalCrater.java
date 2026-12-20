@@ -33,6 +33,7 @@ public final class NaturalCrater extends Feature<NoneFeatureConfiguration> {
         if (home.x != x >> 4 || home.z != z >> 4 || !CraterFootprint.fitsChunk(x & 15, z & 15)
                 || y <= level.getSeaLevel() + 1 || y + 2 >= level.getMaxBuildHeight()) return false;
         var chunk = level.getChunk(home.x, home.z);
+        if (chunk.isUpgrading()) return false;
         if (!chunk.getAllStarts().isEmpty() || !chunk.getAllReferences().isEmpty()) return false;
 
         // Entire seven-by-seven preflight before first write; no neighbor chunk is touched.
