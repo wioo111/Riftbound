@@ -1,9 +1,28 @@
 """Source/geometry QA for #66; no Minecraft launch or altered saved world."""
 from collections import deque
+import gzip
 import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from abandoned_farm import Farm, ROOT, KEY, write
+
+if not __debug__:
+    raise SystemExit("Farm verification must run without Python optimization")
+
+
+def unique_members(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError(f"duplicate JSON member: {key}")
+        result[key] = value
+    return result
+
+
+def canonical_json(raw):
+    return json.dumps(json.loads(raw, object_pairs_hook=unique_members),
+                      sort_keys=True, separators=(",", ":"), allow_nan=False)
+
 
 build=Farm(); b={p:s[0] for p,(s,e) in build.blocks.items()}
 ground=b.get
@@ -64,10 +83,26 @@ after=watered([(x,3) for x in (11,12,13)]+[(4,9),(12,9)])
 assert (len(before),len(after))==(15,84) and before < after
 with TemporaryDirectory() as temp:
     temp=Path(temp)
+    paths = {
+        "loot_tables/chests/facility/abandoned_farm.json",
+        "structures/facility/abandoned_farm.nbt",
+        "tags/worldgen/biome/has_structure/facility/abandoned_farm.json",
+        "worldgen/structure/facility/abandoned_farm.json",
+        "worldgen/structure_set/abandoned_farm.json",
+        "worldgen/template_pool/facility/abandoned_farm.json",
+    }
+    authored = {p: (ROOT / p).read_bytes() for p in paths}
     write(temp)
-    for p in temp.rglob("*"):
-        if p.is_file():
-            assert p.read_bytes()==(ROOT/p.relative_to(temp)).read_bytes(),p
+    assert {p.relative_to(temp).as_posix() for p in temp.rglob("*") if p.is_file()} == paths
+    generated = {p: (temp / p).read_bytes() for p in paths}
+    write(temp)
+    for p in paths:
+        assert generated[p] == (temp / p).read_bytes(), p
+        if p.endswith(".nbt"):
+            assert gzip.decompress(generated[p]) == gzip.decompress(authored[p]), p
+        else:
+            assert canonical_json(generated[p]) == canonical_json(authored[p]), p
+        assert (ROOT / p).read_bytes() == authored[p], p
     configured=json.loads((temp/"worldgen/structure/facility/abandoned_farm.json").read_text())
     sets=json.loads((temp/"worldgen/structure_set/abandoned_farm.json").read_text())
     assert configured["start_pool"]==KEY==sets["structures"][0]["structure"]
