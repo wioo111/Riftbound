@@ -32,6 +32,8 @@ public final class FarRiftSite extends Structure {
     private static final RegistryObject<StructureType<FarRiftSite>> TYPE = TYPES.register("far_rift_site", () -> () -> CODEC);
     private static final ResourceKey<StructureTemplatePool> COLLAPSED_PALACE_POOL = ResourceKey.create(
         Registries.TEMPLATE_POOL, new ResourceLocation("riftbound", "far_rift/sites/collapsed_palace"));
+    private static final ResourceKey<StructureTemplatePool> SUSPENDED_VILLAGE_POOL = ResourceKey.create(
+        Registries.TEMPLATE_POOL, new ResourceLocation("riftbound", "far_rift/sites/suspended_village"));
     private final Holder<StructureTemplatePool> startPool;
 
     private FarRiftSite(StructureSettings settings, Holder<StructureTemplatePool> startPool) {
@@ -43,9 +45,9 @@ public final class FarRiftSite extends Structure {
     @Override public StructureType<?> type() { return TYPE.get(); }
 
     @Override protected Optional<GenerationStub> findGenerationPoint(GenerationContext c) {
-        // Palace's odd 17x19 midpoint is a required clearance column. Project its floor onto the
+        // Both audited 17x19 roots use the midpoint as a required clearance column. Project the floor onto the
         // top solid block, not one below it: Jigsaw subtracts the stock element's ground delta 1.
-        int startY = startPool.is(COLLAPSED_PALACE_POOL) ? 0 : -1;
+        int startY = startPool.is(COLLAPSED_PALACE_POOL) || startPool.is(SUSPENDED_VILLAGE_POOL) ? 0 : -1;
         var start = new BlockPos(c.chunkPos().getMiddleBlockX(), startY, c.chunkPos().getMiddleBlockZ());
         // Forge 1.20.1 only inserts the root into the output builder for positive depth.
         // These authored roots contain no jigsaw connector blocks, so depth one still places one piece.
