@@ -6,6 +6,8 @@ import com.mojang.datafixers.util.Either;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import java.util.Optional;
+import java.util.HashMap;
+import java.util.Map;
 import java.util.stream.Stream;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -15,6 +17,7 @@ import net.minecraft.resources.RegistryOps;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.NoiseColumn;
 import net.minecraft.world.level.block.Mirror;
 import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.state.BlockState;
@@ -93,11 +96,14 @@ public final class CaveMineStructure extends Structure {
         };
         if(front<0 || !exactDimensions(root) || !root.getJunctions().isEmpty()
                 || !"minecraft:empty".equals(stringValue(object.get("processors")))
-                || !"rigid".equals(stringValue(object.get("projection")))
-                || !avoidsVanillaMineCandidates(c,ops)) return Optional.empty();
+                || !"rigid".equals(stringValue(object.get("projection")))) return Optional.empty();
         // Keep the original orientation when it is viable. Otherwise try just the
         // three other orientations of that same template at the same anchor and Y.
         Rotation original=root.getRotation();
+        // A locate request checks many candidates. Do not build terrain columns for
+        // a center that fails the original cave-biome rule.
+        boolean stockMineChecked=false;
+        Map<Long,NoiseColumn> sampledColumns=new HashMap<>();
         for(Rotation offset:new Rotation[]{Rotation.NONE,Rotation.CLOCKWISE_90,
                 Rotation.CLOCKWISE_180,Rotation.COUNTERCLOCKWISE_90}) {
             Rotation facing=original.getRotated(offset);
@@ -105,12 +111,18 @@ public final class CaveMineStructure extends Structure {
                 element,root.getPosition(),root.getGroundLevelDelta(),facing,
                 element.getBoundingBox(c.structureTemplateManager(),root.getPosition(),facing));
             var box=alt.getBoundingBox();
-            if(!exactDimensions(alt) || !dryThreshold(c,alt,front,-1) || !dryThreshold(c,alt,7,23)) continue;
-            var apron=usableApron(c,alt,front,0,-1).or(()->usableApron(c,alt,7,22,1));
-            if(apron.isEmpty()) continue;
+            if(!exactDimensions(alt)) continue;
             var center=new BlockPos((box.minX()+box.maxX())/2,stub.position().getY(),(box.minZ()+box.maxZ())/2);
             if(!c.validBiome().test(c.biomeSource().getNoiseBiome(center.getX()>>2,
                 center.getY()>>2,center.getZ()>>2,c.randomState().sampler()))) continue;
+            if(!stockMineChecked) {
+                stockMineChecked=true;
+                if(!avoidsVanillaMineCandidates(c,ops)) return Optional.empty();
+            }
+            var apron=usableApron(c,alt,front,0,-1,sampledColumns)
+                .or(()->usableApron(c,alt,7,22,1,sampledColumns));
+            if(apron.isEmpty() || !dryThreshold(c,alt,front,-1,sampledColumns)
+                    || !dryThreshold(c,alt,7,23,sampledColumns)) continue;
             if(facing==original) {
                 builder.addPiece(new MineCaveApronPiece(apron.get()));
                 return Optional.of(new GenerationStub(stub.position(),Either.right(builder)));
@@ -132,28 +144,30 @@ public final class CaveMineStructure extends Structure {
         return b.getYSpan()==12 && ((b.getXSpan()==19 && b.getZSpan()==23) || (b.getXSpan()==23 && b.getZSpan()==19));
     }
 
-    private static boolean dryThreshold(GenerationContext c,PoolElementStructurePiece root,int x0,int z) {
+    private static boolean dryThreshold(GenerationContext c,PoolElementStructurePiece root,int x0,int z,Map<Long,NoiseColumn> cache) {
         int floor=root.getPosition().getY();
         for(int x=x0;x<x0+3;x++) {
-            var column=column(c,root,x,z);
+            var column=column(c,root,x,z,cache);
             if(!column.getBlock(floor+1).getFluidState().isEmpty() || !column.getBlock(floor+2).getFluidState().isEmpty())
                 return false;
         }
         return true;
     }
 
-    private static net.minecraft.world.level.NoiseColumn column(GenerationContext c,PoolElementStructurePiece root,int x,int z) {
+    private static NoiseColumn column(GenerationContext c,PoolElementStructurePiece root,int x,int z,Map<Long,NoiseColumn> cache) {
         var p=root.getPosition().offset(StructureTemplate.transform(new BlockPos(x,0,z),Mirror.NONE,root.getRotation(),BlockPos.ZERO));
-        return c.chunkGenerator().getBaseColumn(p.getX(),p.getZ(),c.heightAccessor(),c.randomState());
+        long key=((long)p.getX()<<32) | Integer.toUnsignedLong(p.getZ());
+        return cache.computeIfAbsent(key,ignored->c.chunkGenerator().getBaseColumn(
+            p.getX(),p.getZ(),c.heightAccessor(),c.randomState()));
     }
 
-    private static Optional<MineCaveApronPiece.Apron> usableApron(GenerationContext c,PoolElementStructurePiece root,int x0,int edge,int direction) {
+    private static Optional<MineCaveApronPiece.Apron> usableApron(GenerationContext c,PoolElementStructurePiece root,int x0,int edge,int direction,Map<Long,NoiseColumn> cache) {
         int floor=root.getPosition().getY();
         boolean previous=false;
         for(int u=x0;u<x0+3;u++) {
             boolean clear=true;
             for(int n=1;n<=3 && clear;n++) {
-                var column=column(c,root,u,edge+n*direction);
+                var column=column(c,root,u,edge+n*direction,cache);
                 clear=naturalSupport(column.getBlock(floor)) && dryAir(column.getBlock(floor+1))
                     && dryAir(column.getBlock(floor+2));
             }
