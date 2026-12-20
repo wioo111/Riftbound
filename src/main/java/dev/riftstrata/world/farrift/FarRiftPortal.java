@@ -94,8 +94,14 @@ public final class FarRiftPortal {
                 return;
             }
             ServerLevel dest = level.getServer().overworld();
+            BlockPos originalGate = null;
+            if (route == ReturnRoute.PAIR) {
+                if (travel.contains("gate", 4)) originalGate = BlockPos.of(travel.getLong("gate"));
+                route = route.withOriginalGateAvailable(originalGate != null
+                    && dest.getWorldBorder().isWithinBounds(originalGate));
+            }
             boolean paired = route == ReturnRoute.PAIR;
-            var target = paired ? BlockPos.of(travel.getLong("gate")) : BlockPos.of(travel.getLong("safe_overworld"));
+            var target = paired ? originalGate : BlockPos.of(travel.getLong("safe_overworld"));
             begin(player, travel, dest, target, paired ? "return" : "spawn");
         }
     }
@@ -107,6 +113,11 @@ public final class FarRiftPortal {
 
     enum ReturnRoute {
         PASS, PAIR, SPAWN;
+
+        /** A moved border or absent legacy coordinate must not block the verified spawn escape. */
+        ReturnRoute withOriginalGateAvailable(boolean available) {
+            return this == PAIR && !available ? SPAWN : this;
+        }
 
         /** Sneak-use explicitly requests the protected spawn route, even at a paired aperture. */
         static ReturnRoute choose(boolean aperture, boolean hasPair, boolean crouching) {
