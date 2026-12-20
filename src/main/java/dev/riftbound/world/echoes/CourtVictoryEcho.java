@@ -1,6 +1,7 @@
 package dev.riftbound.world.echoes;
 
 import dev.riftbound.Riftbound;
+import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.UUID;
@@ -70,7 +71,7 @@ public final class CourtVictoryEcho {
             var piece = CourtBypassRoom.resolve(level, home, CourtBypassLine.FOREFRONT);
             if (piece == null || player.distanceToSqr(home.getX()+.5, home.getY()+.5, home.getZ()+.5) > 32*32) continue;
             var data = Data.get(level);
-            if (data.courts.size() >= MAX_COURTS || data.courts.putIfAbsent(home, actor.getUUID()) != null) continue;
+            if (!data.claim(home, actor.getUUID())) continue;
             data.setDirty();
             if (CourtBypassRoom.open(level, piece)) signal(level, player, piece, data, home);
         }
@@ -115,14 +116,32 @@ public final class CourtVictoryEcho {
             return level.getDataStorage().computeIfAbsent(Data::load, Data::new, "riftbound_court_bypass_echo");
         }
 
+        boolean claim(BlockPos home, UUID victory) {
+            return courts.size() < MAX_COURTS && !courts.containsValue(victory)
+                && courts.putIfAbsent(home, victory) == null;
+        }
+
         static Data load(CompoundTag tag) {
             var data = new Data();
             var entries = tag.getList("Courts", Tag.TAG_COMPOUND);
-            for (int i = 0; i < Math.min(MAX_COURTS, entries.size()); i++) {
+            if (entries.size() > MAX_COURTS) return data;
+            var possible = new LinkedHashMap<BlockPos, UUID>();
+            var seenWins = new HashSet<UUID>();
+            var ambiguousHomes = new HashSet<BlockPos>();
+            var ambiguousWins = new HashSet<UUID>();
+            for (int i = 0; i < entries.size(); i++) {
                 var entry = entries.getCompound(i);
-                if (entry.contains("Home", Tag.TAG_LONG) && entry.hasUUID("Victory"))
-                    data.courts.putIfAbsent(BlockPos.of(entry.getLong("Home")), entry.getUUID("Victory"));
+                if (!entry.contains("Home", Tag.TAG_LONG) || !entry.hasUUID("Victory")) continue;
+                var home = BlockPos.of(entry.getLong("Home"));
+                var victory = entry.getUUID("Victory");
+                if (possible.putIfAbsent(home, victory) != null) ambiguousHomes.add(home);
+                if (!seenWins.add(victory)) ambiguousWins.add(victory);
             }
+            // A conflicting row cannot authorize either location. Keep unambiguous sites.
+            possible.forEach((home, victory) -> {
+                if (!ambiguousHomes.contains(home) && !ambiguousWins.contains(victory))
+                    data.courts.put(home, victory);
+            });
             return data;
         }
 
