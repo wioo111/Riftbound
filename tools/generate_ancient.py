@@ -344,7 +344,18 @@ def wing(name,role,north):
         for x in (1,7):
             for z in range(2,9):
                 for y in (1,2,3): w.put(x,y,z,"bookshelf")
-        w.put(5,1,5,"lectern",{"facing":"west","has_book":"false","powered":"false"},{"id":T("minecraft:lectern")})
+        # Fill the existing desk; only its state and block entity change.
+        pages = [
+            "返程 1｜轻走\n从来时的门出去，沿羊毛路走；靠近幽匿感测体时潜行。\n\nReturn 1: Leave through the same door. Follow the wool and sneak near sculk sensors.",
+            "返程 2｜找井\n循铜饰和灯找羊毛井道，沿梯子回地面。不必先修机器。\n\nReturn 2: Use the copper trim and lights to find the wool-marked ladder. Repairs are optional.",
+        ]
+        note = {"id":T("minecraft:written_book"), "Count":B(1), "tag":C({
+            "title":T("返程笔记 / Return Notes"), "author":T("Waystation Archive"),
+            "generation":I(0), "resolved":B(1),
+            "pages":L(8,[json.dumps({"text":p},ensure_ascii=False,separators=(",",":")) for p in pages]),
+        })}
+        w.put(5,1,5,"lectern",{"facing":"west","has_book":"true","powered":"false"},
+            {"id":T("minecraft:lectern"),"Book":C(note),"Page":I(0)})
         w.chest(3,1,5)
     if role=="tomb":
         w.box((1,1,3),(3,1,7),"polished_deepslate")
