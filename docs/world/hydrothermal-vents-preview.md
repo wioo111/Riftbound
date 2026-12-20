@@ -1,6 +1,7 @@
 # #61 Hydrothermal vent: bed-flush safe exploration preview
 
-Exact accepted QA parent ed1ea5c, one local author tree. Existing Crystal feature,
+This follow-up is stacked on #112 at ccdf1c60, whose exact integrated QA parent
+is da77e1e5. Existing Crystal feature,
 Glacier, Obsidian, and Cascade variants remain unchanged. Preserve #70's
 3 magma +3 blackstone +3 tuff and same three hydrothermal resources; no new
 currency, custom water, dimension, behavior loop, loot or armor. The old
