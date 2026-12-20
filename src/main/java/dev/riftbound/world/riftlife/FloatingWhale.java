@@ -2,6 +2,9 @@ package dev.riftbound.world.riftlife;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.*;
@@ -18,7 +21,19 @@ import software.bernie.geckolib.util.GeckoLibUtil;
 public final class FloatingWhale extends PathfinderMob implements GeoEntity {
     private final AnimatableInstanceCache animations = GeckoLibUtil.createInstanceCache(this);
     private static final RawAnimation CRUISE = RawAnimation.begin().thenLoop("cruise");
+    private static final RawAnimation BREATHE = RawAnimation.begin().thenLoop("breathe");
+    private static final EntityDataAccessor<Boolean> BREATHING =
+            SynchedEntityData.defineId(FloatingWhale.class, EntityDataSerializers.BOOLEAN);
+    private static final int BREATH_TICKS = 32;
+    private static final int BREATH_INTERVAL = 280;
     private BlockPos anchor;
+    // Transient presentation/behavior; the old CruiseAnchor save contract is unchanged.
+    private int breathTicks;
+
+    @Override protected void defineSynchedData() {
+        super.defineSynchedData();
+        entityData.define(BREATHING, false);
+    }
 
     public FloatingWhale(EntityType<? extends FloatingWhale> type, Level level) {
         super(type, level);
@@ -43,7 +58,22 @@ public final class FloatingWhale extends PathfinderMob implements GeoEntity {
         double lift = Math.min(level().getMaxBuildHeight() - 4, center.y + 4.5);
         Vec3 target = new Vec3(center.x + 9 * Math.cos(phase), lift + Math.sin(2 * phase), center.z + 9 * Math.sin(phase));
         Vec3 offset = target.subtract(position());
-        Vec3 speed = getDeltaMovement().scale(.78).add(offset.normalize().scale(.021));
+        Vec3 motion = getDeltaMovement();
+        int remaining = orbitBreath(tickCount, getUUID().getLeastSignificantBits(), breathTicks,
+                offset.lengthSqr(), motion.lengthSqr());
+        if (remaining > 0) {
+            // Preserve residual motion, and never enter/continue at an unsafe chunk seam.
+            Vec3 drift = motion.scale(.5);
+            if (safeBreath(drift)) {
+                breathTicks = remaining - 1;
+                entityData.set(BREATHING, true);
+                setDeltaMovement(drift);
+                return;
+            }
+        }
+        breathTicks = 0;
+        if (entityData.get(BREATHING)) entityData.set(BREATHING, false);
+        Vec3 speed = motion.scale(.78).add(offset.normalize().scale(.021));
         if (safe(speed)) {
             setDeltaMovement(speed);
             if (speed.horizontalDistanceSqr() > .0004) {
@@ -57,6 +87,24 @@ public final class FloatingWhale extends PathfinderMob implements GeoEntity {
             Vec3 liftOff = new Vec3(0, lift + 1 - getY() > 0 ? .055 : 0, 0);
             setDeltaMovement(safe(liftOff) ? liftOff : Vec3.ZERO);
         }
+    }
+
+    static int orbitBreath(int age, long id, int remaining, double distanceSquared, double speedSquared) {
+        if (remaining > 0) return speedSquared <= .01 ? remaining : 0;
+        // One attempt per cycle, staggered by ID. No waiting or catch-up when travel interrupts it.
+        return age > 0 && Math.floorMod(age + (id & 255), BREATH_INTERVAL) == 0
+                && distanceSquared <= 2.25 && speedSquared <= .01 ? BREATH_TICKS : 0;
+    }
+
+    static boolean safeSweep(AABB sweep, int ceiling, java.util.function.BooleanSupplier loaded,
+                             java.util.function.BooleanSupplier clear, java.util.function.BooleanSupplier dry) {
+        return sweep.maxY < ceiling && loaded.getAsBoolean() && clear.getAsBoolean() && dry.getAsBoolean();
+    }
+
+    private boolean safeBreath(Vec3 speed) {
+        AABB sweep = getBoundingBox().expandTowards(speed);
+        return safeSweep(sweep, level().getMaxBuildHeight(), () -> RiftLifeSpawn.loaded(level(), sweep),
+                () -> level().noCollision(this, sweep), () -> !level().containsAnyLiquid(sweep));
     }
 
     private boolean safe(Vec3 speed) {
@@ -79,7 +127,8 @@ public final class FloatingWhale extends PathfinderMob implements GeoEntity {
     }
 
     @Override public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
-        controllers.add(new AnimationController<>(this, "cruise", 0, state -> state.setAndContinue(CRUISE)));
+        controllers.add(new AnimationController<>(this, "cruise", 5, state ->
+                state.setAndContinue(entityData.get(BREATHING) ? BREATHE : CRUISE)));
     }
     @Override public AnimatableInstanceCache getAnimatableInstanceCache() { return animations; }
 }

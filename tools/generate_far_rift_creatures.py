@@ -176,6 +176,15 @@ def whale():
         r.box('fluke',[min(side*5,side*14),11,33],[9,2,4],'vein',[0,side*-11,0])
         tracks[n+'_flipper']=loop(72,[0,0,side*5],[0,0,-side*15],[0,0,side*16])
     r.clip('cruise',72,tracks)
+    # 32 ticks, matching the passive whale's brief orbit pause; no root translation.
+    r.clip('breathe',32,{
+        'mantle':{0:[0,0,0],12:[-6,0,0],24:[-2,0,0],32:[0,0,0]},
+        'peduncle':{0:[0,0,0],12:[4,0,0],24:[2,0,0],32:[0,0,0]},
+        'tail':{0:[-7,0,0],12:[-4,0,0],24:[-6,0,0],32:[-7,0,0]},
+        'fluke':{0:[-13,0,0],12:[-7,0,0],24:[-11,0,0],32:[-13,0,0]},
+        'left_flipper':{0:[0,0,-5],12:[0,0,-20],24:[0,0,-10],32:[0,0,-5]},
+        'right_flipper':{0:[0,0,5],12:[0,0,20],24:[0,0,10],32:[0,0,5]},
+    })
     r.output()
 
 
