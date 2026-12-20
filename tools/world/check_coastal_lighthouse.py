@@ -1,5 +1,6 @@
 """Standalone template checks: both arrivals, supported ladder, socket and vanilla root."""
 from collections import deque
+import gzip
 import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -45,7 +46,13 @@ with TemporaryDirectory() as temp:
     temp=Path(temp);write(temp)
     for path in temp.rglob("*"):
         if path.is_file():
-            assert path.read_bytes()==(ROOT/path.relative_to(temp)).read_bytes()
+            generated=path.read_bytes()
+            committed=(ROOT/path.relative_to(temp)).read_bytes()
+            # gzip headers and compressed bytes can differ across zlib implementations.
+            if path.suffix=='.nbt':
+                assert gzip.decompress(generated)==gzip.decompress(committed), path
+            else:
+                assert generated==committed, path
     sets=json.loads((temp/"worldgen/structure_set/coastal_lighthouse.json").read_text())
     assert sets["placement"]["exclusion_zone"]=={"other_set":"minecraft:ocean_monuments","chunk_count":7}
     host=json.loads((temp/"tags/worldgen/biome/has_structure/facility/coastal_lighthouse.json").read_text())
