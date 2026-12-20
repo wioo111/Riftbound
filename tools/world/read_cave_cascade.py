@@ -6,7 +6,6 @@ import itertools,json,sys
 from hashlib import sha256
 ROOT=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT/'tools/fixtures/ancient'))
-from verify_natural import Regions
 
 COLD={'minecraft:lush_caves','minecraft:dripstone_caves'}
 AIR={'minecraft:air','minecraft:cave_air','minecraft:void_air'}
@@ -25,8 +24,8 @@ def _sturdy(p,g):return _has(p,g,BASE)
 def _dry(p,g):return _has(p,g,AIR)
 def side_lane(get,bi,c,s):
  x,y,z=c
- if not all(bi(x+i,y,z+s*2) in COLD for i in (-2,3)):return None
- lane={(x+i,y+h,z+s*j) for i in range(-2,4) for j in (2,3) for h in (-1,0,1)}
+ if not all(bi(x+i,y,z+s*2) in COLD for i in (-3,-2,3,4)):return None
+ lane={(x+i,y+h,z+s*j) for i in range(-3,5) for j in (2,3) for h in (-1,0,1)}
  if not all((_sturdy if q[1]==y-1 else _dry)(q,get) for q in lane):return None
  return lane
 def ready(get,bi,c):
@@ -70,6 +69,7 @@ def structure_free(c):
  n=c.get('structures',{})
  return not n.get('starts',{}) and not n.get('References',n.get('references',{}))
 def inspect(before,centers,after=None):
+ from verify_natural import Regions
  a=Regions(before);b=Regions(after) if after else None
  stats=Counter(); cave_examples=[]; positives=[]
  windows=sorted({(x+dx,z+dz) for x,z in centers for dx,dz in itertools.product(range(-1,2),repeat=2)})
@@ -110,6 +110,10 @@ def selftest():
  assert not compare(accessor(base|{(0,-1,0):'air'}),accessor(n),bi,c)
  assert not compare(accessor(base),accessor(n|{(-2,1,-2):'stone'}),bi,c)
  assert not ready(accessor(base),lambda *p:'minecraft:plains',c)
+ # Both routes have an exit wall outside the original six-column reader range.
+ assert not ready(accessor(base|{(-3,0,-2):'stone',(-3,0,2):'stone'}),bi,c)
+ assert ready(accessor(base|{(4,-1,-3):'air'}),bi,c)
+ assert not ready(accessor(base|{(4,-1,-3):'air',(4,-1,3):'air'}),bi,c)
  print('PASS synthetic closed two-state column, escaped water, missing cap, occupied water, unsupported base, blocked dry exit and wrong biome')
 if __name__=='__main__':
  p=ArgumentParser();p.add_argument('--selftest',action='store_true');p.add_argument('--before',type=Path)
@@ -118,4 +122,3 @@ if __name__=='__main__':
  if a.selftest:selftest()
  elif a.before is not None and a.center:print(json.dumps(inspect(a.before,a.center,a.after),indent=2))
  else:p.error('Need exact registered centers and closed control input or --selftest')
-
