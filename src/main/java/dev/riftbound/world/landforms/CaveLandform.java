@@ -43,6 +43,14 @@ final class CaveLandform extends Feature<NoneFeatureConfiguration> {
         int lo = Math.max(CRYSTAL_MIN_Y, level.getMinBuildHeight() + 3);
         int hi = Math.min(CRYSTAL_MAX_Y, level.getMaxBuildHeight() - 7);
         if (hi < lo || originalY < lo || originalY > hi || lake) return false;
+        var decorationCenter = level.getCenter();
+        if (decorationCenter.x != (ctx.origin().getX() >> 4)
+                || decorationCenter.z != (ctx.origin().getZ() >> 4)) return false;
+        var centerChunk = level.getChunk(decorationCenter.x, decorationCenter.z);
+        // BelowZeroRetrogen can reject part of the mask's writes even when its reads fit.
+        // Leave marked upgrades and any known center structure starts/references untouched.
+        if (centerChunk.isUpgrading() || !centerChunk.getAllStarts().isEmpty()
+                || !centerChunk.getAllReferences().isEmpty()) return false;
         int cx = (ctx.origin().getX() & ~15), cz = (ctx.origin().getZ() & ~15);
         int first = ctx.random().nextInt(4), height = hi - lo + 1, tried = 0;
         // The normal placement stream provides a random starting Y, and only a
