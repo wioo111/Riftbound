@@ -11,6 +11,7 @@ public final class LandformFeatures {
     static {
         FEATURES.register("crystal_cavern", () -> new CaveLandform(false));
         FEATURES.register("obsidian_rift", ObsidianRift::new);
+        FEATURES.register("hydrothermal_vents", HydrothermalSeep::new);
     }
     private LandformFeatures() {}
     public static void register(IEventBus bus) { FEATURES.register(bus); }
