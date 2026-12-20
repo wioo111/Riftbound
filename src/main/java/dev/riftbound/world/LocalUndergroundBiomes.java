@@ -1,6 +1,7 @@
 package dev.riftbound.world;
 
 import java.lang.ref.WeakReference;
+import java.util.Collections;
 import java.util.LinkedHashSet;
 import java.util.Set;
 import java.util.concurrent.atomic.AtomicReferenceArray;
@@ -64,7 +65,8 @@ public final class LocalUndergroundBiomes {
             var copy = new LinkedHashSet<>(vanilla);
             copy.add(corruption.biome);
             copy.add(crimson.biome);
-            current = new CandidateSets(vanilla, Set.copyOf(copy));
+            // FeatureSorter consumes this iteration order when indexing decoration features.
+            current = new CandidateSets(vanilla, Collections.unmodifiableSet(copy));
             possible = current;
             return current.extended;
         }
