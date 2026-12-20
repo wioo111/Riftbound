@@ -337,12 +337,18 @@ def guard():
     r.clip('idle',50,{'helm':loop(50,[0,-8,0],[1,9,0])})
     r.clip('march',28,{'left_leg':loop(28,[0,0,0],[19,0,0],[-19,0,0]),'right_leg':loop(28,[0,0,0],[-19,0,0],[19,0,0]),
                        'core.position':loop(28,[0,0,0],[0,.8,0])})
-    r.clip('lift',22,{'right_arm':{0:[0,0,0],7:[-53,0,-7],22:[-131,0,-14]},
-                      'maul':{0:[0,0,0],7:[-14,0,0],22:[-29,0,0]},
-                      'core':{0:[0,0,0],10:[-7,10,0],22:[-10,12,0]}},False)
-    r.clip('slam',32,{'right_arm':{0:[43,0,2],4:[50,0,4],16:[23,0,0],32:[0,0,0]},
-                      'core':{0:[14,-11,0],8:[17,-7,0],32:[0,0,0]},
-                      'maul':{0:[28,0,0],9:[15,0,0],32:[0,0,0]}},False)
+    # Preserve the original telegraph through tick 20. The final two
+    # frames swing into the already-authored tick-zero impact pose.
+    contact = {'right_arm':[43,0,2], 'maul':[28,0,0], 'core':[14,-11,0]}
+    def windup(start, end, previous_tick):
+        t = (20 - previous_tick) / (22 - previous_tick)
+        return [a + (b-a)*t for a,b in zip(start,end)]
+    r.clip('lift',22,{'right_arm':{0:[0,0,0],7:[-53,0,-7],20:windup([-53,0,-7],[-131,0,-14],7),22:contact['right_arm']},
+                      'maul':{0:[0,0,0],7:[-14,0,0],20:windup([-14,0,0],[-29,0,0],7),22:contact['maul']},
+                      'core':{0:[0,0,0],10:[-7,10,0],20:windup([-7,10,0],[-10,12,0],10),22:contact['core']}},False)
+    r.clip('slam',32,{'right_arm':{0:contact['right_arm'],4:[50,0,4],16:[23,0,0],32:[0,0,0]},
+                      'core':{0:contact['core'],8:[17,-7,0],32:[0,0,0]},
+                      'maul':{0:contact['maul'],9:[15,0,0],32:[0,0,0]}},False)
     r.output()
 
 
