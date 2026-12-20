@@ -12,6 +12,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.PoweredRailBlock;
@@ -41,7 +42,8 @@ public final class RailwayRepairEcho {
     public static void onPlacement(BlockEvent.EntityPlaceEvent event) {
         if (!(event.getLevel() instanceof ServerLevel level) || !Level.OVERWORLD.equals(level.dimension())
                 || !(event.getEntity() instanceof ServerPlayer player) || player instanceof FakePlayer
-                || player.isCreative() || player.isSpectator() || !event.getBlockSnapshot().getReplacedBlock().isAir()) return;
+                || player.gameMode.getGameModeForPlayer() != GameType.SURVIVAL
+                || !event.getBlockSnapshot().getReplacedBlock().isAir()) return;
         var placed = event.getPlacedBlock();
         boolean rail = placed.is(Blocks.POWERED_RAIL);
         if (!rail && !placed.is(Blocks.REDSTONE_TORCH)) return;
