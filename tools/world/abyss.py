@@ -239,6 +239,17 @@ def tide_frame(b):
     b.put(cx,cy-1,cz+2,RETURN_LAMP)
     b.put(cx,cy-1,cz+3,BRICK)
 
+def wreck_salvage_screen(b):
+    # Hide the view *from outside* the living wreck bell. Keep the existing
+    # dry-side loot, opening, platform and water seal exactly where they are.
+    # The two cells were already full glass blocks behind the existing chest.
+    x, floor, z = BELLS[1]
+    for y in (floor+2, floor+3):
+        assert b.blocks[x+1,y,z+3] == (state("glass"), None)
+        b.put(x+1,y,z+3,"dark_oak_planks")
+    b.sign(x,floor+2,z+1,["02 WRECK STOP","City lights  >","Salvage inside","从钟内取补给"],"8")
+
+
 def generate(thermal=False, living=False):
     b=Build()
     geology(b)
@@ -250,6 +261,7 @@ def generate(thermal=False, living=False):
     navigation(b)
     tide_frame(b)
     if living:
+        if not thermal: wreck_salvage_screen(b)
         for x,y,z in HERMITS: b.crab(x,y,z)
     return b
 
