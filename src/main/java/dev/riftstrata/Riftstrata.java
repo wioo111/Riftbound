@@ -117,6 +117,7 @@ public final class Riftstrata {
         var bus = FMLJavaModLoadingContext.get().getModEventBus();
         dev.riftstrata.world.facilities.ShallowSupplyStructure.register(bus);
         dev.riftstrata.world.facilities.AbandonedFarmStructure.register(bus);
+        dev.riftstrata.world.facilities.WaterLiftStationStructure.register(bus);
         dev.riftstrata.world.dungeon.SunkenPalaceStructure.register(bus);
         dev.riftstrata.world.dungeon.CaveMineStructure.register(bus);
         dev.riftstrata.world.dungeon.ShallowPrisonStructure.register(bus);

@@ -1,0 +1,8 @@
+{
+  "type": "riftstrata:water_lift_station",
+  "start_pool": "riftstrata:facility/water_lift_station",
+  "biomes": "#riftstrata:has_structure/facility/water_lift_station",
+  "step": "surface_structures",
+  "terrain_adaptation": "none",
+  "spawn_overrides": {}
+}

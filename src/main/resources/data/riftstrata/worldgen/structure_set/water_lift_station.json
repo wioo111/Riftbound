@@ -1,0 +1,18 @@
+{
+  "structures": [
+    {
+      "structure": "riftstrata:facility/water_lift_station",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 116660177,
+    "spacing": 39,
+    "separation": 19,
+    "exclusion_zone": {
+      "other_set": "riftstrata:ancient_waystations",
+      "chunk_count": 8
+    }
+  }
+}
