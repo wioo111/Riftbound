@@ -38,8 +38,9 @@ final class CaveCascadeShape {
     }
 
     private static boolean side(int s,Check dry,Check supported,Check cave) {
-        if (!cave.test(-2,0,2*s) || !cave.test(3,0,2*s)) return false;
-        for(int x=-2;x<=3;x++) for(int dz=2;dz<=3;dz++) {
+        for (int x : new int[]{-3, -2, 3, 4})
+            if (!cave.test(x,0,2*s)) return false;
+        for(int x=-3;x<=4;x++) for(int dz=2;dz<=3;dz++) {
             int z=s*dz;
             if (!supported.test(x,-1,z) || !dry.test(x,0,z) || !dry.test(x,1,z)) return false;
         }
