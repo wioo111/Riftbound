@@ -187,6 +187,11 @@ def thermal_extension(b):
             b.put(30,y,z,"polished_blackstone_bricks")
     for z in range(19,23):
         for y in range(5,8): b.put(26,y,z,WATER)
+    # Asymmetric three-light gate on existing full-solid jambs. From the
+    # city-facing swim lane, two low lights bracket x26; the high warm lamp
+    # distinguishes the west return jamb without lighting the entire trench.
+    for x,y,block in ((25,6,LANTERN),(27,6,LANTERN),(25,7,RETURN_LAMP)):
+        b.put(x,y,21,block)
     b.chest(*THERMAL_CACHE,"thermal")
     b.put(27,6,25,WATER)
     b.put(28,5,25,LANTERN)
@@ -288,6 +293,12 @@ def payload(t,v):
     raise ValueError(f"Unsupported NBT tag {t}")
 
 if __name__=="__main__":
-    generate().write()
+    import argparse
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--thermal-only", action="store_true")
+    opt = parser.parse_args()
+    if not opt.thermal_only:
+        generate().write()
     generate(thermal=True).write('thermal')
-    data()
+    if not opt.thermal_only:
+        data()
