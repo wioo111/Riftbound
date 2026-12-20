@@ -63,6 +63,8 @@
   "item.riftstrata.sky_lure": "Sky Lure",
   "item.riftstrata.rift_fin": "Prismatic Fin",
   "entity.riftstrata.ray_pup": "Ray Pup",
+  "riftstrata.lure.altitude": "Use the Sky Lure on ground at Y 100 or higher. Press F3 to check your height.",
+  "riftstrata.lure.dusk": "Wait for dusk, then use the Sky Lure on open high ground.",
   "riftstrata.lure.peaceful": "Cannot summon in Peaceful",
   "riftstrata.lure.sky": "Find a clear launch area under open sky",
   "riftstrata.lure.near": "A Rift Ray is already nearby",
