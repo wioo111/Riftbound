@@ -1,6 +1,7 @@
 package dev.riftbound.world.echoes;
 
 import dev.riftbound.Riftbound;
+import java.lang.ref.WeakReference;
 import java.util.Iterator;
 import java.util.LinkedHashMap;
 import java.util.Map;
@@ -78,17 +79,27 @@ public final class TidalEcho {
             var entry = it.next();
             var pos = entry.getKey();
             var period = entry.getValue();
-            var step = TidalEchoClock.check(now, period.expiry(), period.active(), TidalEchoClock.Core.UNLOADED);
+            var step = TidalEchoClock.check(now, period.expiry(), period.active(), TidalEchoClock.Core.UNLOADED, period.inactiveSince());
             if (step != TidalEchoClock.Step.STOP) {
                 var chunk = level.getChunkSource().getChunkNow(pos.getX() >> 4, pos.getZ() >> 4);
                 var gap = period.gap();
                 var gapChunk = level.getChunkSource().getChunkNow(gap.getX() >> 4, gap.getZ() >> 4);
-                if (chunk == null || gapChunk == null) continue;
-                var core = !chunk.getBlockState(pos).is(Blocks.CONDUIT) || !frame(gapChunk.getBlockState(gap))
+                if (chunk == null || gapChunk == null) {
+                    if (period.inactiveSince() != TidalEchoClock.UNOBSERVED)
+                        entry.setValue(period.withInactiveSince(TidalEchoClock.UNOBSERVED, null));
+                    continue;
+                }
+                boolean validFrame = chunk.getBlockState(pos).is(Blocks.CONDUIT) && frame(gapChunk.getBlockState(gap));
+                var conduit = validFrame && chunk.getBlockEntity(pos) instanceof ConduitBlockEntity be ? be : null;
+                var core = !validFrame || (conduit == null && period.active())
                     ? TidalEchoClock.Core.ABSENT
-                    : chunk.getBlockEntity(pos) instanceof ConduitBlockEntity conduit && conduit.isActive()
-                        ? TidalEchoClock.Core.ACTIVE : TidalEchoClock.Core.INACTIVE;
-                step = TidalEchoClock.check(now, period.expiry(), period.active(), core);
+                    : conduit != null && conduit.isActive() ? TidalEchoClock.Core.ACTIVE : TidalEchoClock.Core.INACTIVE;
+                long prior = period.inactiveCore() != null && period.inactiveCore().get() == conduit
+                    ? period.inactiveSince() : TidalEchoClock.UNOBSERVED;
+                long inactiveSince = TidalEchoClock.observeInactive(now, period.active(), core, prior);
+                if (inactiveSince != period.inactiveSince() || inactiveSince != TidalEchoClock.UNOBSERVED && prior == TidalEchoClock.UNOBSERVED)
+                    entry.setValue(period.withInactiveSince(inactiveSince, conduit));
+                step = TidalEchoClock.check(now, period.expiry(), period.active(), core, inactiveSince);
                 boolean ongoingPulse = step == TidalEchoClock.Step.KEEP && period.active() && core == TidalEchoClock.Core.ACTIVE
                         && (period.expiry() - now) % PULSE == 0;
                 if (step == TidalEchoClock.Step.START || ongoingPulse) {
@@ -173,7 +184,16 @@ public final class TidalEcho {
                 ? NaturalSite.UNAVAILABLE : NaturalSite.MISMATCH;
     }
 
-    private record Period(long expiry, boolean active, BlockPos gap) {}
+    private record Period(long expiry, boolean active, BlockPos gap, long inactiveSince,
+                          WeakReference<ConduitBlockEntity> inactiveCore) {
+        Period(long expiry, boolean active, BlockPos gap) {
+            this(expiry, active, gap, TidalEchoClock.UNOBSERVED, null);
+        }
+
+        Period withInactiveSince(long since, ConduitBlockEntity core) {
+            return new Period(expiry, active, gap, since, since == TidalEchoClock.UNOBSERVED ? null : new WeakReference<>(core));
+        }
+    }
 
     private static final class Data extends SavedData {
         final LinkedHashMap<BlockPos, Period> entries = new LinkedHashMap<>();
