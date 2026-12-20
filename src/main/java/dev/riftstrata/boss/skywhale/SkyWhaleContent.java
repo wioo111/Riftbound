@@ -48,7 +48,7 @@ public final class SkyWhaleContent {
         MinecraftForge.EVENT_BUS.addListener(SkyWhaleContent::leaveLevel);
     }
     private static void attributes(EntityAttributeCreationEvent e) { e.put(WHALE.get(), SkyWhale.attributes().build()); }
-    private static boolean inRealm(ServerLevel level) { return REALM.equals(level.dimension().location()); }
+    static boolean inRealm(net.minecraft.world.level.Level level) { return REALM.equals(level.dimension().location()); }
 
     private static void interact(PlayerInteractEvent.RightClickItem e) {
         if (!(e.getLevel() instanceof ServerLevel level) || !e.getItemStack().is(Items.SPYGLASS)) return;
