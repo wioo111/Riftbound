@@ -154,6 +154,11 @@ final class CaveLandform extends Feature<NoneFeatureConfiguration> {
         for (int x = 7; x <= 8; x++) for (int y = 1; y <= 3; y++)
             level.setBlock(at(base, facing, x, y, 11), Blocks.CAVE_AIR.defaultBlockState(), 2);
 
+        // A paired pale mineral sill identifies the two-wide return throat from inside.
+        // These are the existing verified stone supports, not the untouched natural gallery.
+        for (int x = 7; x <= 8; x++)
+            level.setBlock(at(base, facing, x, 0, 11), Blocks.CALCITE.defaultBlockState(), 2);
+
         for (int z = 3; z <= 9; z += 3) for (int x : new int[]{3, 12}) {
             level.setBlock(at(base, facing, x, 0, z), Blocks.CALCITE.defaultBlockState(), 2);
             level.setBlock(at(base, facing, x, 1, z), Blocks.AMETHYST_BLOCK.defaultBlockState(), 2);
