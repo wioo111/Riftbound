@@ -12,6 +12,7 @@ final class FloatingRockPlan {
     static final int TOP = 10;
     static final int[] CENTERS = {-3, 2};
     static final List<Voxel> VOXELS = shape();
+    static final List<Cell> OUTER_AIR = outerFaces();
     private FloatingRockPlan() {}
 
     private static List<Voxel> shape() {
@@ -26,6 +27,19 @@ final class FloatingRockPlan {
         return List.copyOf(cells);
     }
 
+    private static List<Cell> outerFaces() {
+        var cells = new ArrayList<Cell>(8);
+        for (int cx : CENTERS) {
+            // Each diagonal shoulder is already inside the original 3x3 checks.
+            // These four further faces of the cardinal arms were not checked.
+            cells.add(new Cell(cx-2, 8, 0));
+            cells.add(new Cell(cx+2, 8, 0));
+            cells.add(new Cell(cx, 8, -2));
+            cells.add(new Cell(cx, 8, 2));
+        }
+        return List.copyOf(cells);
+    }
+
     static boolean fits(int x, int z) { return x >= 5 && x <= 10 && z >= 5 && z <= 10; }
 
     static boolean ready(Check dry, Check host, Check canWrite) {
@@ -36,6 +50,8 @@ final class FloatingRockPlan {
                 for (int y = 6; y <= TOP; y++) if (!dry.at(new Cell(x, y, z))) return false;
             }
         }
+        for (var cell : OUTER_AIR)
+            if (!dry.at(cell)) return false;
         for (var voxel : VOXELS)
             if (!canWrite.at(voxel.cell)) return false;
         return true;
