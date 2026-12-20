@@ -189,9 +189,11 @@ def rock_shell():
     r.box('tail',[-2,3,7],[4,3,4],'shard')
     r.box('tail',[-1,3,10],[2,2,3],'slate')
     walk={'carapace.position':loop(24,[0,0,0],[0,.55,0]), 'tail':loop(24,[0,0,0],[0,10,0],[0,-10,0])}
+    # Bedrock-space hull is z=-8..8; stow the beak and tail behind
+    # both rim faces with a half-model-unit margin. The walk/idle rig is unchanged.
     guard={'carapace.position':loop(12,[0,-2,0],[0,-2,0]),
-           'beak.position':loop(12,[0,0,4],[0,0,4]),
-           'tail.position':loop(12,[0,0,-3],[0,0,-3])}
+           'beak.position':loop(12,[0,0,5.5],[0,0,5.5]),
+           'tail.position':loop(12,[0,0,-5.5],[0,0,-5.5])}
     for side,n in [(-1,'left'),(1,'right')]:
         for z,ln in [(-5,'front'),(5,'back')]:
             name=n+'_'+ln
