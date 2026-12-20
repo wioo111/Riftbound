@@ -180,9 +180,11 @@ public final class FarRiftPortal {
     @SubscribeEvent
     public static void onPlayerTick(TickEvent.PlayerTickEvent event) {
         if (event.phase != TickEvent.Phase.END || !(event.player instanceof ServerPlayer p)) return;
-        if (!p.getPersistentData().contains(ROOT, 10)) return;
+        if (!p.getPersistentData().contains(ROOT, 10) || !state(p).getBoolean("pending")) {
+            updraft(p);
+            return;
+        }
         var data = state(p);
-        if (!data.getBoolean("pending")) return;
         var level = p.serverLevel();
         String phase = data.getString("phase");
         if (!p.isAlive() || (!phase.equals("enter") && !level.dimension().equals(Level.OVERWORLD))
@@ -263,6 +265,34 @@ public final class FarRiftPortal {
             if (target.dimension().equals(Level.OVERWORLD)) data.putBoolean("pair", false);
             p.fallDistance = 0;
             tell(p, "fallback");
+        }
+    }
+
+    /** No areas or entities scanned: at most six blocks of the current column, only over a visible airstone. */
+    private static void updraft(ServerPlayer p) {
+        var level = p.serverLevel();
+        if (!level.dimension().equals(DIMENSION) || !FarRiftUpdraft.pulse(p.tickCount) || !p.isAlive()
+            || p.isSleeping() || p.onGround() || p.isSpectator()
+            || p.isFallFlying() || p.isPassenger() || p.isInWaterOrBubble() || p.isInLava() || p.getAbilities().flying) return;
+        BlockPos feet = p.blockPosition();
+        for (int depth=1; depth<=FarRiftUpdraft.PROBE_DEPTH; depth++) {
+            var below = existing(level, feet.below(depth));
+            if (below == null) return;
+            if (below.isAir()) continue;
+            if (below.is(Blocks.AMETHYST_BLOCK)) {
+                var support = existing(level, feet.below(depth+1));
+                if (support == null || !(support.is(Blocks.END_STONE) || support.is(Blocks.SMOOTH_BASALT))) return;
+                Vec3 prior = p.getDeltaMovement();
+                double up = FarRiftUpdraft.raise(prior.y);
+                if (up > prior.y) {
+                    p.setDeltaMovement(prior.x, up, prior.z);
+                    p.hurtMarked = true;
+                    p.fallDistance = 0;
+                }
+                level.sendParticles(ParticleTypes.GLOW, feet.getX()+.5, feet.getY(), feet.getZ()+.5,
+                    2, .16, .12, .16, 0);
+            }
+            return; // first non-air, not a volume scan
         }
     }
 
