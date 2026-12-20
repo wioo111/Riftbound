@@ -6,6 +6,10 @@ final class ObsidianRiftShape {
     @FunctionalInterface interface Cell { boolean test(int x, int y, int z); }
     private ObsidianRiftShape() {}
 
+    static boolean eligibleCenter(boolean upgrading, boolean starts, boolean references) {
+        return !upgrading && !starts && !references;
+    }
+
     static boolean fits(int x, int z) { return x >= 5 && x <= 10 && z >= 5 && z <= 10; }
 
     static Material material(int x, int y, int z) {

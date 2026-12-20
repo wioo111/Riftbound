@@ -23,7 +23,10 @@ final class ObsidianRift extends Feature<NoneFeatureConfiguration> {
                 || !ObsidianRiftShape.fits(x & 15, z & 15)
                 || y-2 < level.getMinBuildHeight() || y+3 >= level.getMaxBuildHeight()) return false;
         var chunk=level.getChunk(center.x, center.z);
-        if (!chunk.getAllStarts().isEmpty() || !chunk.getAllReferences().isEmpty()) return false;
+        // While the retrogen mark is present, this center is governed by
+        // a different generation height range. Skip it before any decoration.
+        if (!ObsidianRiftShape.eligibleCenter(chunk.isUpgrading(),
+                !chunk.getAllStarts().isEmpty(), !chunk.getAllReferences().isEmpty())) return false;
         if (!badlands(level, origin) || !badlands(level, origin.offset(-4,0,0))
                 || !badlands(level, origin.offset(4,0,0))
                 || !badlands(level, origin.offset(0,0,-3)) || !badlands(level, origin.offset(0,0,3))) return false;

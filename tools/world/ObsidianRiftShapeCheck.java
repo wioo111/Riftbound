@@ -5,6 +5,14 @@ import java.util.*;
 final class ObsidianRiftShapeCheck {
     record Cell(int x,int y,int z){}
     public static void main(String[] args) {
+        for (int flags=0;flags<8;flags++) {
+            boolean upgrading=(flags&1)!=0, starts=(flags&2)!=0, references=(flags&4)!=0;
+            boolean legacy=!starts&&!references;
+            boolean current=ObsidianRiftShape.eligibleCenter(upgrading,starts,references);
+            if (current!=(flags==0) || (current!=legacy)!=(flags==1))
+                throw new AssertionError("upgrade/structure gate flags "+flags);
+        }
+
         var expected = new HashMap<Cell,ObsidianRiftShape.Material>();
         for (int x=-3; x<=3; x++) for (int sign : new int[]{-1,1}) {
             expected.put(new Cell(x,0,sign*2),ObsidianRiftShape.Material.BLACKSTONE);
