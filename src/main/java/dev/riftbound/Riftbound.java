@@ -118,6 +118,7 @@ public final class Riftbound {
         dev.riftbound.world.dungeon.SunkenPalaceStructure.register(bus);
         dev.riftbound.world.farrift.CollapsedPalaceStructure.register(bus);
         dev.riftbound.world.farrift.StarlitObservatoryStructure.register(bus);
+        dev.riftbound.world.farrift.WhaleSkeletonStructure.register(bus);
         dev.riftbound.matriarch.MatriarchContent.register(bus);
         dev.riftbound.boss.courtlord.CourtLordContent.register(bus);
         dev.riftbound.wall.WallContent.register(bus);
