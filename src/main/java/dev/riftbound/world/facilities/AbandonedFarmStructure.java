@@ -42,7 +42,9 @@ public final class AbandonedFarmStructure extends Structure {
 
     @Override protected Optional<GenerationStub> findGenerationPoint(GenerationContext c) {
         // Origin is the center-chunk project seed, not the corner of the region grid.
-        var start = new BlockPos(c.chunkPos().getMiddleBlockX(), -2, c.chunkPos().getMiddleBlockZ());
+        // Stock single-pool pieces subtract one GroundLevelDelta after surface projection.
+        // With deck feet at local y=2, startY=-1 places them at stock first-free height.
+        var start = new BlockPos(c.chunkPos().getMiddleBlockX(), -1, c.chunkPos().getMiddleBlockZ());
         // Forge 1.20.1 only inserts the root into the output builder for positive depth.
         // These authored roots contain no jigsaw connector blocks, so depth one still places one piece.
         var result = JigsawPlacement.addPieces(c, startPool, Optional.empty(), 1, start, false,
