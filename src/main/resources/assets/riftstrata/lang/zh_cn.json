@@ -333,5 +333,5 @@
   "riftstrata.lure.ceiling": "这里太高了，往下找一处开阔的山脊。",
   "riftstrata.lure.border": "离世界边界远一些再吹哨。",
   "riftstrata.lure.failed": "这次没能唤来裂隙鳐，引空哨还在。稍后再试。",
-  "item.riftstrata.sky_lure.conditions": "主世界黄昏（11000–13999）。点击方块上方的落点须达到 Y=100，且露天、干燥、有足够的起飞空间。"
+  "item.riftstrata.sky_lure.conditions": "主世界黄昏（11000–13999）。点击方块上方一格，落点须为 Y≥100，且露天、干燥、有足够的起飞空间。"
 }
