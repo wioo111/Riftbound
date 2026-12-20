@@ -1,8 +1,10 @@
-"""Editable Java 1.20.1 vanilla dungeon structures; python tools/generate_expansion_dungeons.py."""
+"""Generate or verify the two authored shallow prison templates."""
 
 from collections import deque
 from pathlib import Path
 from argparse import ArgumentParser
+import gzip
+import json
 import generate_ancient as nb
 
 
@@ -116,7 +118,30 @@ def generate():
         'placement':{'type':'minecraft:random_spread','spacing':48,'separation':24,'salt':1104661428,
            'exclusion_zone':{'other_set':'riftstrata:expansion_mine','chunk_count':5}}})
 
+def unique_members(pairs):
+    result={}
+    for k,v in pairs:
+        if k in result: raise ValueError(f"duplicate JSON member: {k}")
+        result[k]=v
+    return result
+
+
+def canonical_json(raw):
+    return json.dumps(json.loads(raw,object_pairs_hook=unique_members),
+                      sort_keys=True,separators=(',',':'),allow_nan=False)
+
+
+def matches(path, actual, expected):
+    # Compare the whole native NBT document, not the local DEFLATE encoding.
+    if path.suffix=='.nbt':
+        return gzip.decompress(actual)==gzip.decompress(expected)
+    if path.suffix=='.json':
+        return canonical_json(actual)==canonical_json(expected)
+    raise ValueError(f'unsupported Prison asset: {path}')
+
+
 if __name__=='__main__':
+    if not __debug__:raise SystemExit('Prison verification must run without Python optimization')
     opts=ArgumentParser()
     opts.add_argument('--write', action='store_true')
     update=opts.parse_args().write
@@ -124,8 +149,20 @@ if __name__=='__main__':
     nb._pending=batch
     try:generate()
     finally:nb._pending=None
+    required={
+        'structures/ancient/expansion_prison_0.nbt','structures/ancient/expansion_prison_1.nbt',
+        'worldgen/template_pool/ancient/expansion_prison_0.json','worldgen/template_pool/ancient/expansion_prison_1.json',
+        'tags/worldgen/biome/has_structure/expansion_prison.json',
+        'worldgen/structure/expansion_prison.json','worldgen/structure_set/expansion_prison.json',
+    }
+    assert {Path(path).as_posix() for path in batch}==required
     for path,expected in batch.items():
         dest=nb.ROOT/Path(path)
-        if update:nb.write(path,expected)
-        elif not dest.is_file() or dest.read_bytes()!=expected:raise SystemExit(f'asset mismatch: {path}')
+        try:
+            equal=dest.is_file() and matches(dest,dest.read_bytes(),expected)
+        except (ValueError,OSError,EOFError) as error:
+            if not update:raise SystemExit(f'asset mismatch: {path}: {error}') from error
+            equal=False
+        if not equal and update:nb.write(path,expected)
+        elif not equal:raise SystemExit(f'asset mismatch: {path}')
     print(f'PASS authored shallow prison assets: {len(batch)}')
