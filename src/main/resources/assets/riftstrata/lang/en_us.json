@@ -324,5 +324,6 @@
   "advancement.riftstrata.guide.grow_stronger": "Find hearts and stars",
   "advancement.riftstrata.guide.grow_stronger.desc": "Mine life crystal clusters underground with an iron pickaxe or better. Use a crystal for one extra heart. For magic, look for fallen stars on clear ground at night.",
   "advancement.riftstrata.guide.first_exploration": "Choose your first adventure",
-  "advancement.riftstrata.guide.first_exploration.desc": "Build a shield and bring food. Try a Slime Crown for your first boss, or follow surface clues to find ruins. Explore in any order."
+  "advancement.riftstrata.guide.first_exploration.desc": "Build a shield and bring food. Try a Slime Crown for your first boss, or follow surface clues to find ruins. Explore in any order.",
+  "riftstrata.world_echo.underground_respite": "The depths quiet down. Fewer wandering monsters will appear here for a while."
 }
