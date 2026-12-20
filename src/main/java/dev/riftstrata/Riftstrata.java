@@ -116,6 +116,7 @@ public final class Riftstrata {
         GeckoLib.initialize();
         var bus = FMLJavaModLoadingContext.get().getModEventBus();
         dev.riftstrata.world.facilities.ShallowSupplyStructure.register(bus);
+        dev.riftstrata.world.facilities.CoastalLighthouseStructure.register(bus);
         dev.riftstrata.world.dungeon.SunkenPalaceStructure.register(bus);
         dev.riftstrata.world.farrift.CollapsedPalaceStructure.register(bus);
         dev.riftstrata.world.farrift.StarlitObservatoryStructure.register(bus);
