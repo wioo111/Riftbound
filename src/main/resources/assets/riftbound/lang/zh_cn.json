@@ -304,5 +304,14 @@
   "entity.riftbound.abyss_stalker": "深渊潜鲨",
   "entity.riftbound.wreck_hermit": "沉船寄居蟹",
   "entity.riftbound.copper_sentinel": "铜制巡守者",
-  "entity.riftbound.ruin_scavenger": "遗迹拾荒兽"
+  "entity.riftbound.ruin_scavenger": "遗迹拾荒兽",
+  "riftbound.observatory.sky": "主世界：%s，月相 %s/8。流星：%s；血月：%s。只读天象，不预报发生。",
+  "riftbound.observatory.thunder": "雷雨",
+  "riftbound.observatory.rain": "有雨",
+  "riftbound.observatory.clear": "晴",
+  "riftbound.observatory.fitting": "天空条件吻合",
+  "riftbound.observatory.not_fitting": "天空条件不吻合",
+  "riftbound.court_bypass.revealed": "王庭外侧的绕行路线亮起。沿光点可以走到王庭南缘。",
+  "riftbound.court_bypass.victory_title": "王庭落幕",
+  "riftbound.court_bypass.victory_hint": "空手蹲下查看王庭海晶灯。若侧道可通行，光点会指路。"
 }

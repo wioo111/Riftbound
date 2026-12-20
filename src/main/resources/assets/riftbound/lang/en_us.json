@@ -304,5 +304,14 @@
   "entity.riftbound.abyss_stalker": "Abyss Stalker",
   "entity.riftbound.wreck_hermit": "Wreck Hermit",
   "entity.riftbound.copper_sentinel": "Copper Sentinel",
-  "entity.riftbound.ruin_scavenger": "Ruin Scavenger"
+  "entity.riftbound.ruin_scavenger": "Ruin Scavenger",
+  "riftbound.observatory.sky": "Overworld: %s, moon phase %s/8. Starfall: %s; Blood Moon: %s. Sky conditions only, not a forecast.",
+  "riftbound.observatory.thunder": "Thunderstorm",
+  "riftbound.observatory.rain": "Rain",
+  "riftbound.observatory.clear": "Clear",
+  "riftbound.observatory.fitting": "Sky conditions fit",
+  "riftbound.observatory.not_fitting": "Sky conditions do not fit",
+  "riftbound.court_bypass.revealed": "A side path lights up toward the southern edge of the court.",
+  "riftbound.court_bypass.victory_title": "The Court Falls",
+  "riftbound.court_bypass.victory_hint": "Crouch and inspect the court lantern with an empty hand. If the side path is walkable, lights will reveal it."
 }

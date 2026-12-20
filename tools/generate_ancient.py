@@ -253,6 +253,8 @@ def railway(upper):
 
 def living_railway(upper):
     a = railway(upper)
+    # Stock redstone directly above the empty repair torch socket; keep the legacy railway unchanged.
+    a.put(11, 3, 6, "redstone_lamp", {"lit": "false"})
     # Leave the original template frozen for saved pieces. The three optional
     # north branches are connected at the same level as the existing track.
     for x, role in ((5, "power"), (12, "storage"), (19, "quarters")):

@@ -1,0 +1,4 @@
+{
+  "structures": [{"structure": "riftbound:far_rift/sites/lost_shipyard", "weight": 1}],
+  "placement": {"type": "minecraft:random_spread", "spacing": 38, "separation": 16, "salt": 116630201}
+}
