@@ -19,6 +19,9 @@ final class FarRiftReturnRouteTest {
         check(false, true, false, PASS);
         check(false, false, true, SPAWN);
         check(false, false, false, PASS);
-        System.out.println("Far Rift production return dispatcher: all 8 input combinations PASS.");
+        if (PAIR.withOriginalGateAvailable(false) != SPAWN || PAIR.withOriginalGateAvailable(true) != PAIR
+                || SPAWN.withOriginalGateAvailable(false) != SPAWN || PASS.withOriginalGateAvailable(false) != PASS)
+            throw new AssertionError("unavailable original coordinate must fall back without changing explicit spawn or PASS");
+        System.out.println("Far Rift production return dispatcher: 8 existing input combinations + 4 fallback checks PASS.");
     }
 }
