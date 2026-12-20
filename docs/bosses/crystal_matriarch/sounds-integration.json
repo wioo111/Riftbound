@@ -1,0 +1,5 @@
+{
+  "matriarch_warning":{"subtitle":"riftstrata.matriarch.sound.warning","sounds":["riftstrata:matriarch/warning"]},
+  "matriarch_release":{"subtitle":"riftstrata.matriarch.sound.release","sounds":["riftstrata:matriarch/release"]},
+  "matriarch_shatter":{"subtitle":"riftstrata.matriarch.sound.shatter","sounds":["riftstrata:matriarch/shatter"]}
+}
