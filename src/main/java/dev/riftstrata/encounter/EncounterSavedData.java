@@ -3,6 +3,7 @@ package dev.riftstrata.encounter;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.Tag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.saveddata.SavedData;
 
@@ -18,6 +19,7 @@ final class EncounterSavedData extends SavedData {
     int worldEventKind;
     boolean manual;
     BlockPos site;
+    BlockPos tideChest;
 
     static EncounterSavedData get(ServerLevel level, String key) {
         return level.getDataStorage().computeIfAbsent(EncounterSavedData::load, EncounterSavedData::new, key);
@@ -35,6 +37,7 @@ final class EncounterSavedData extends SavedData {
         data.worldEventKind = tag.getInt("WorldEventKind");
         data.manual = tag.getBoolean("Manual");
         if (tag.contains("Site")) data.site = BlockPos.of(tag.getLong("Site"));
+        if (tag.contains("TideChest", Tag.TAG_LONG)) data.tideChest = BlockPos.of(tag.getLong("TideChest"));
         return data;
     }
 
@@ -43,6 +46,7 @@ final class EncounterSavedData extends SavedData {
         if (active != null) tag.putUUID("Active", active);
         if (refund != null) tag.putUUID("Refund", refund);
         if (site != null) tag.putLong("Site", site.asLong());
+        if (tideChest != null) tag.putLong("TideChest", tideChest.asLong());
         tag.putLong("Due", due);
         tag.putLong("Next", next);
         tag.putLong("Expires", expires);

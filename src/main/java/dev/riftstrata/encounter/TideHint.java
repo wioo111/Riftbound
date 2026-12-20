@@ -35,15 +35,18 @@ final class TideHint {
             || biome.is(Biomes.DEEP_FROZEN_OCEAN) || biome.is(Biomes.DEEP_LUKEWARM_OCEAN);
     }
 
-    static BlockPos find(ServerLevel level, Player player) {
+    record Target(BlockPos entrance, BlockPos chest) {}
+
+    static Target find(ServerLevel level, Player player) {
         if (!diving(player)) return null;
-        BlockPos trench = trenchWreck(level, player.blockPosition());
+        Target trench = trenchWreck(level, player.blockPosition());
         if (trench != null) return trench;
-        return TremorHint.nearest(level, player.blockPosition(), WRECK,
+        BlockPos wreck = TremorHint.nearest(level, player.blockPosition(), WRECK,
             target -> wet(level, target) || wet(level, target.above()));
+        return wreck == null ? null : new Target(wreck, null);
     }
 
-    private static BlockPos trenchWreck(ServerLevel level, BlockPos pos) {
+    private static Target trenchWreck(ServerLevel level, BlockPos pos) {
         var chunks = level.getChunkSource();
         var local = chunks.getChunkNow(pos.getX() >> 4, pos.getZ() >> 4);
         var type = level.registryAccess().registryOrThrow(Registries.STRUCTURE).get(TRENCH);
@@ -51,7 +54,7 @@ final class TideHint {
         var refs = local.getReferencesForStructure(type);
         if (refs.size() > 8) return null;
         double bestD = 24 * 24;
-        BlockPos best = null;
+        Target best = null;
         for (var it = refs.iterator(); it.hasNext();) {
             long ref = it.nextLong();
             var startChunk = chunks.getChunkNow(ChunkPos.getX(ref), ChunkPos.getZ(ref));
@@ -70,9 +73,20 @@ final class TideHint {
                     || !chestChunk.getBlockState(chest).is(Blocks.CHEST)
                     || !entranceChunk.getBlockState(entrance).is(Blocks.WATER)) continue;
             bestD = distance;
-            best = entrance;
+            best = new Target(entrance, chest);
         }
         return best;
+    }
+
+    static boolean validChest(ServerLevel level, BlockPos entrance, BlockPos chest) {
+        if (chest == null || level.isOutsideBuildHeight(chest)
+                || !level.getWorldBorder().isWithinBounds(chest)) return false;
+        // Cardinal template rotation preserves all three one-block offsets.
+        if (Math.abs(entrance.getX() - (long) chest.getX()) != 1
+                || chest.getY() - (long) entrance.getY() != 1
+                || Math.abs(entrance.getZ() - (long) chest.getZ()) != 1) return false;
+        var chunk = level.getChunkSource().getChunkNow(chest.getX() >> 4, chest.getZ() >> 4);
+        return chunk != null && chunk.getBlockState(chest).is(Blocks.CHEST);
     }
 
     private static BlockPos templatePos(PoolElementStructurePiece piece, BlockPos local) {
