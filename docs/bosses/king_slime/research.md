@@ -2,7 +2,7 @@
 
 查阅日期：2026-12-18。参考 Terraria 当前电脑版规则，参考资料用于核实游戏行为，不引入原版媒体。
 
-| 来源 | 做了什么 | Riftbound 取舍 |
+| 来源 | 做了什么 | Riftstrata 取舍 |
 | --- | --- | --- |
 | [Re-Logic 1.4.5 公告](https://forums.terraria.org/index.php?threads%2Fterraria-1-4-5-bigger-boulder-available-now.145773%2F=) | 版本背景、弹跳坐骑和新 Boss 音乐 | 复用 Minecraft 自有史莱姆音效，不分发 Terraria 音频。 |
 | [Re-Logic Journey’s End 总结](https://forums.terraria.org/index.php?threads%2Fthere-back-again-a-summary-of-journeys-end.87997%2F) | 曾修复复活点连传、地下小史莱姆无限产出 | 没有有效目标就停止追击，限量召唤且小怪无掉落及经验。 |

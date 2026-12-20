@@ -5,8 +5,8 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-JAVA = ROOT / "src/main/java/dev/riftbound"
-LANG = ROOT / "src/main/resources/assets/riftbound/lang"
+JAVA = ROOT / "src/main/java/dev/riftstrata"
+LANG = ROOT / "src/main/resources/assets/riftstrata/lang"
 
 def section(name, start, end):
     return (JAVA / name).read_text(encoding="utf8").split(start, 1)[1].split(end, 1)[0]
@@ -21,10 +21,10 @@ class GuideContract(unittest.TestCase):
             "destroyer.near", "destroyer.open_sky", "destroyer.stand_lamp", "destroyer.power_lamp",
             "ritual.wait_for_chunks", "destroyer.spawn_space", "destroyer.retry",
         }
-        self.assertEqual({f"riftbound.{key}" for key in expected}, set(names))
+        self.assertEqual({f"riftstrata.{key}" for key in expected}, set(names))
         moon = re.findall(r'fail\(player,\s*stack,\s*"([^"]+)"\)', sigil)
         self.assertEqual({"go_end", "non_peaceful", "stand_obsidian", "altar_unloaded", "add_purpur", "near", "space"}, set(moon))
-        keys = names + ["riftbound.moon." + key for key in moon]
+        keys = names + ["riftstrata.moon." + key for key in moon]
         for lang in ("en_us", "zh_cn"):
             table = json.loads((LANG / f"{lang}.json").read_text(encoding="utf8"))
             for key in keys:
@@ -38,7 +38,7 @@ class GuideContract(unittest.TestCase):
         self.assertRegex(commit, r"if\s*\(\s*!player.getAbilities\(\).instabuild\s*\)\s*stack.shrink\(1\);")
         self.assertEqual(1, mechanical.count("commit(player,stack)"))
         self.assertNotRegex(mechanical, r"stack\.(shrink|setCount|hurtAndBreak)\(")
-        self.assertRegex(mechanical, r'if\s*\(\s*!level.addFreshEntity\(boss\)\)\s*return fail\(player,stack,"riftbound.destroyer.retry"\);\s*commit\(player,stack\);')
+        self.assertRegex(mechanical, r'if\s*\(\s*!level.addFreshEntity\(boss\)\)\s*return fail\(player,stack,"riftstrata.destroyer.retry"\);\s*commit\(player,stack\);')
         sigil = section("moon/MoonContent.java", "class Sigil", "class Ward")
         self.assertEqual(1, len(re.findall(r"stack\.(shrink|setCount|hurtAndBreak)\(", sigil)))
         self.assertRegex(sigil, r"if\s*\(\s*!world.addFreshEntity\(boss\)\) continue;\s*if\s*\(!player.getAbilities\(\).instabuild\) stack.shrink\(1\);")
@@ -51,7 +51,7 @@ class GuideContract(unittest.TestCase):
         guide = (ROOT / "docs/world/living-survival-guide-v016.md").read_text(encoding="utf8")
         guide = guide.split("### 不用召唤物也可能遇见", 1)[0]
         self.assertEqual(10, len(re.findall(r"^\| .*→.* 秒 \|$", guide, re.M)))
-        source = (JAVA / "Riftbound.java").read_text(encoding="utf8")
+        source = (JAVA / "Riftstrata.java").read_text(encoding="utf8")
         seconds = re.findall(r"Arrival\.Response\.\w+, \(\) -> [\w.]+, (\d+)\);", source)
         self.assertEqual(seconds, re.findall(r"^\| .*→.* (\d+) 秒 \|$", guide, re.M))
 

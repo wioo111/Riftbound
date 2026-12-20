@@ -1,0 +1,13 @@
+{
+  "type": "forge:add_spawns",
+  "biomes": [
+    "riftstrata:far_rift_starlit_woods",
+    "riftstrata:far_rift_sky_isles"
+  ],
+  "spawners": {
+    "type": "riftstrata:star_deer",
+    "weight": 9,
+    "minCount": 1,
+    "maxCount": 2
+  }
+}

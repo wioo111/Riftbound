@@ -12,8 +12,8 @@ integrated server exited normally after saving all three dimensions.
 |---|---|---|
 | (-224,0,272) | Yes | minecraft:forest |
 | (-512,0,48) | Yes | minecraft:lush_caves |
-| (64,0,720) | None of the 25 old test-window chunks | riftbound:corruption |
-| (-1088,0,192) | None of the 25 old test-window chunks | riftbound:crimson |
+| (64,0,720) | None of the 25 old test-window chunks | riftstrata:corruption |
+| (-1088,0,192) | None of the 25 old test-window chunks | riftstrata:crimson |
 
 The native locate command found the last two sites. The loaded-world biome
 command, client debug method and saved Anvil palettes agreed at both.

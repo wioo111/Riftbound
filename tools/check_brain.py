@@ -10,8 +10,8 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
 RES = ROOT / 'src/main/resources'
-ASSETS = RES / 'assets/riftbound'
-DATA = RES / 'data/riftbound'
+ASSETS = RES / 'assets/riftstrata'
+DATA = RES / 'data/riftstrata'
 
 def load(path):
     return json.loads(path.read_text(encoding='utf8'))
@@ -52,7 +52,7 @@ def check_resources():
     for n in ('bloody_spine','neural_tissue','misdirection_focus'):
         model=ASSETS/f'models/item/{n}.json'
         tex=ASSETS/f'textures/item/{n}.png'
-        assert load(model)['textures']['layer0']==f'riftbound:item/{n}'
+        assert load(model)['textures']['layer0']==f'riftstrata:item/{n}'
         with Image.open(tex) as im:
             assert im.mode=='RGBA' and im.size==(32,32)
             im.verify()
@@ -60,22 +60,22 @@ def check_resources():
     files += [ASSETS/'models/item/brain_of_cthulhu_spawn_egg.json']
     for n in ('bloody_spine','misdirection_focus'):
         p=DATA/f'recipes/{n}.json'; unlock=DATA/f'advancements/{n}_recipe.json'
-        assert load(p)['result']['item']==f'riftbound:{n}'
-        assert load(unlock)['rewards']['recipes']==[f'riftbound:{n}']
+        assert load(p)['result']['item']==f'riftstrata:{n}'
+        assert load(unlock)['rewards']['recipes']==[f'riftstrata:{n}']
         files += [p,unlock]
     p=DATA/'advancements/see_through.json'
-    assert load(p)['criteria']['kill']['conditions']['entity']['type']=='riftbound:brain_of_cthulhu'
+    assert load(p)['criteria']['kill']['conditions']['entity']['type']=='riftstrata:brain_of_cthulhu'
     files.append(p)
     guard=DATA/'loot_tables/entities/brain_guard.json'; brain=DATA/'loot_tables/entities/brain_of_cthulhu.json'
     assert load(guard)['pools']==[]
     pool=load(brain)['pools'][0]
     assert pool['conditions'][0]['condition']=='minecraft:killed_by_player'
-    assert pool['entries'][0]['name']=='riftbound:neural_tissue'
+    assert pool['entries'][0]['name']=='riftstrata:neural_tissue'
     files += [guard,brain]
     for lang in ('en_us','zh_cn'):
         p=ASSETS/f'lang/{lang}.json'
-        assert all(k in load(p) for k in ('riftbound.brain.depth','riftbound.brain.blink',
-                                         'item.riftbound.misdirection_focus','entity.riftbound.brain_of_cthulhu'))
+        assert all(k in load(p) for k in ('riftstrata.brain.depth','riftstrata.brain.blink',
+                                         'item.riftstrata.misdirection_focus','entity.riftstrata.brain_of_cthulhu'))
     before={p:hashlib.sha256(p.read_bytes()).hexdigest() for p in files}
     env=dict(os.environ,PYTHONDONTWRITEBYTECODE='1',PYTHONPATH=str(ROOT/'tools'))
     subprocess.run([sys.executable,str(ROOT/'tools/bosses/brain_of_cthulhu.py')],check=True,env=env)
@@ -83,7 +83,7 @@ def check_resources():
     print(f'Brain resources: {len(files)} files, references/UV/timelines and exact regeneration passed')
 
 TEST=r"""
-package dev.riftbound.brain;
+package dev.riftstrata.brain;
 import java.util.UUID;
 public final class BrainRosterChecks {
     private static int checked;
@@ -125,9 +125,9 @@ def check_roster(temp_parent):
         tmp=Path(d)
         harness=tmp/'BrainRosterChecks.java'
         harness.write_text(TEST,encoding='utf8')
-        source=ROOT/'src/main/java/dev/riftbound/brain/GuardRoster.java'
+        source=ROOT/'src/main/java/dev/riftstrata/brain/GuardRoster.java'
         subprocess.run([javac,'-d',d,str(source),str(harness)],check=True)
-        subprocess.run([java,'-cp',d,'dev.riftbound.brain.BrainRosterChecks'],check=True)
+        subprocess.run([java,'-cp',d,'dev.riftstrata.brain.BrainRosterChecks'],check=True)
 
 if __name__=='__main__':
     check_resources()

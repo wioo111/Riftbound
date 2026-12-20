@@ -6,7 +6,7 @@ from PIL import Image
 from check_asset_regeneration import asset_files, assert_regeneration
 
 root = Path(__file__).resolve().parents[1]
-assets = root/'src/main/resources/assets/riftbound'
+assets = root/'src/main/resources/assets/riftstrata'
 def normalized(f, data):
     return data.replace(b'\r\n',b'\n') if f.suffix=='.json' else data
 
@@ -31,7 +31,7 @@ for name,clip in clips.items():
     for bone in clip['bones'].values():
         for frames in bone.values():
             assert min(map(float,frames))==0 and max(map(float,frames))<=clip['animation_length']
-java=(root/'src/main/java/dev/riftbound/combat/Action.java').read_text()
+java=(root/'src/main/java/dev/riftstrata/combat/Action.java').read_text()
 timeline=re.findall(r'    [A-Z]+\("([a-z]+)", (\d+),(.+?)(?=\n    [A-Z]+\(|;)',java,re.S)
 assert len(timeline)==9
 for name,end,definition in timeline:
@@ -80,10 +80,10 @@ entrances=dict(frost='froststone_guardian',ray='rift_ray',eye='eye_of_cthulhu',d
 assert (set('ray_lock ray_call ray_rush ray_molt'.split())|{'arrival_'+k for k in entrances}) <= sounds.keys()
 atlas=json.loads((assets/'animations/arrivals.animation.json').read_bytes())['animations']
 assert len(atlas)==10
-cues=(root/'src/main/java/dev/riftbound/Riftbound.java').read_text(encoding='utf8')
+cues=(root/'src/main/java/dev/riftstrata/Riftstrata.java').read_text(encoding='utf8')
 shapes=re.findall(r'Arrival.Shape\.([A-Z]+), Arrival.Response\.([A-Z]+)',cues)
 assert len(shapes)==len({shape for shape,_ in shapes})==len(entrances)
-effects=(root/'src/main/java/dev/riftbound/client/Manifestation.java').read_text(encoding='utf8')
+effects=(root/'src/main/java/dev/riftstrata/client/Manifestation.java').read_text(encoding='utf8')
 assert all('case '+shape+' ->' in effects for shape,_ in shapes)
 for key,model in entrances.items():
     move=atlas['arrival.'+key]
@@ -98,20 +98,20 @@ for key,model in entrances.items():
 print('PASS ten entrance skeletons, server durations and sound IDs')
 for lang in ('zh_cn','en_us'):
     items=json.loads((assets/f'lang/{lang}.json').read_bytes())
-    assert all('arrival.riftbound.'+response.lower() in items for _,response in shapes)
-    assert 'arrival.riftbound.success' in items
-    assert {'entity.riftbound.rift_ray','item.riftbound.sky_lure','item.riftbound.rift_fin'} <= items.keys()
+    assert all('arrival.riftstrata.'+response.lower() in items for _,response in shapes)
+    assert 'arrival.riftstrata.success' in items
+    assert {'entity.riftstrata.rift_ray','item.riftstrata.sky_lure','item.riftstrata.rift_fin'} <= items.keys()
     for event, sound in sounds.items():
         assert isinstance(items[sound['subtitle']], str) and items[sound['subtitle']].strip(), event
         assert sound['sounds'], event
         for name in sound['sounds']:
-            match = re.fullmatch(r'riftbound:([a-z0-9_/-]+)', name)
+            match = re.fullmatch(r'riftstrata:([a-z0-9_/-]+)', name)
             assert match and all(match[1].split('/')), (event, name)
             assert (assets/'sounds'/(match[1]+'.ogg')).read_bytes().startswith(b'OggS'), event
-data=assets.parents[1]/'data/riftbound'
-assert json.loads((data/'recipes/sky_lure.json').read_bytes())['result']['item']=='riftbound:sky_lure'
-assert b'riftbound:rift_fin' in (data/'loot_tables/entities/rift_ray.json').read_bytes()
-assert b'riftbound:rift_ray' in (data/'advancements/break_dive.json').read_bytes()
+data=assets.parents[1]/'data/riftstrata'
+assert json.loads((data/'recipes/sky_lure.json').read_bytes())['result']['item']=='riftstrata:sky_lure'
+assert b'riftstrata:rift_fin' in (data/'loot_tables/entities/rift_ray.json').read_bytes()
+assert b'riftstrata:rift_ray' in (data/'advancements/break_dive.json').read_bytes()
 print('PASS ray skeleton, UV, phase skins, glow masks, actions, sound bindings, recipe, loot, advancement')
 eye = json.loads((assets/'geo/eye_of_cthulhu.geo.json').read_bytes())['minecraft:geometry'][0]
 bones = {b['name'] for b in eye['bones']}
@@ -132,8 +132,8 @@ for layer in ('','_glowmask'):
             assert im.size==(1024,1024) and im.getbbox()
             textures.add(hashlib.sha256(im.tobytes()).digest())
     if not layer: assert len(textures)==3
-assert b'riftbound:night_iris' in (data/'loot_tables/entities/eye_of_cthulhu.json').read_bytes()
-assert b'riftbound:eye_of_cthulhu' in (data/'advancements/end_gaze.json').read_bytes()
+assert b'riftstrata:night_iris' in (data/'loot_tables/entities/eye_of_cthulhu.json').read_bytes()
+assert b'riftstrata:eye_of_cthulhu' in (data/'advancements/end_gaze.json').read_bytes()
 print('PASS Eye skeleton, UV, animation targets, three skins and masks, loot and advancement')
 worm = json.loads((assets/'animations/eater.animation.json').read_bytes())['animations']
 assert set(worm)=={'swim','bite','flinch'}
@@ -152,12 +152,12 @@ for suffix in ('','_glowmask'):
         assert texture.size==(512,512) and texture.getbbox()
 for lang in ('zh_cn','en_us'):
     table=json.loads((assets/f'lang/{lang}.json').read_bytes())
-    for key in ('entity.riftbound.eater_of_worlds','entity.riftbound.eater_segment','entity.riftbound.vile_spit',
-                'item.riftbound.worm_food','item.riftbound.shadow_scale'):
+    for key in ('entity.riftstrata.eater_of_worlds','entity.riftstrata.eater_segment','entity.riftstrata.vile_spit',
+                'item.riftstrata.worm_food','item.riftstrata.shadow_scale'):
         assert table[key]
-assert b'riftbound:shadow_scale' in (data/'loot_tables/entities/eater_of_worlds.json').read_bytes()
-assert b'riftbound:eater_of_worlds' in (data/'advancements/last_link.json').read_bytes()
-assert b'riftbound:worm_food' in (data/'recipes/worm_food.json').read_bytes()
+assert b'riftstrata:shadow_scale' in (data/'loot_tables/entities/eater_of_worlds.json').read_bytes()
+assert b'riftstrata:eater_of_worlds' in (data/'advancements/last_link.json').read_bytes()
+assert b'riftstrata:worm_food' in (data/'recipes/worm_food.json').read_bytes()
 print('PASS Eater models, plates, joints, animations, UV, glow, localization and survival data')
 properties = dict(
     line.split('=', 1)
@@ -169,12 +169,12 @@ for arg in sys.argv[1:]:
     if path.suffix=='.jar':
         with zipfile.ZipFile(path) as jar:
             assert not jar.testzip()
-            assert 'META-INF/EYE-CREDITS.txt' in jar.namelist() and not any(k.startswith('dev/riftbound/aerial/') for k in jar.namelist())
+            assert 'META-INF/EYE-CREDITS.txt' in jar.namelist() and not any(k.startswith('dev/riftstrata/aerial/') for k in jar.namelist())
             mods = load_toml(jar.read('META-INF/mods.toml').decode('utf-8'))['mods']
             assert any(mod['modId']==properties['mod_id'] and mod['version']==properties['mod_version']
                        for mod in mods)
             assert not any('Probe' in key or key.startswith('software/bernie') for key in jar.namelist())
-            assert b'dev/riftbound' in jar.read('dev/riftbound/Riftbound.class')
+            assert b'dev/riftstrata' in jar.read('dev/riftstrata/Riftstrata.class')
             for f in before:
                 assert normalized(f,f.read_bytes())==normalized(f,jar.read(f.relative_to(assets.parents[1]).as_posix()))
         print('PASS production archive',path)

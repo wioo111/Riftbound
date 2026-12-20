@@ -1,7 +1,0 @@
-# Source: Git stash d840dcd74ce51e1d4b99ff3453af58ad633e87f334067d96d19d251eb576e194^3:evidence/v0.6.0/duel.log
-[1812月2026 10:32:06.890] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] BEFORE [I;137942875,764756895,-1534417566,-566351117]
-[1812月2026 10:32:18.422] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Not Secure] [Server] UNLOADED
-[1812月2026 10:32:21.432] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] AFTER [I;137942875,764756895,-1534417566,-566351117]
-[1812月2026 10:32:57.075] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] DUEL idle 0 1.1200647f 0 [1025.0274386914575d,64.0d,-9.439981428693283d] 20.0f 22 81 [1024.5d,64.0d,-6.301990140750962d]
-[1812月2026 10:32:57.122] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Not Secure] [Server] IRON_WIN
-[1812月2026 10:33:01.954] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage: All dimensions are saved

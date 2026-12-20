@@ -4,8 +4,8 @@ Integration calls RiftLife.register(modEventBus) once before mod registry events
 
 | Key | zh_cn | en_us |
 |---|---|---|
-| entity.riftbound.star_deer | 星辉鹿 | Star Deer |
-| entity.riftbound.crystal_butterfly | 晶翼蝶 | Crystal Butterfly |
+| entity.riftstrata.star_deer | 星辉鹿 | Star Deer |
+| entity.riftstrata.crystal_butterfly | 晶翼蝶 | Crystal Butterfly |
 
 Star Deer uses vanilla ground navigation: look at players within 9 blocks, flee if a standing survival player approaches within 7 blocks, and panic when damaged. A crouching or spectator player does not start the flee goal. Its antlers and eyes use an independent glow mask. Four articulated legs provide walk and flee cycles.
 
@@ -17,8 +17,8 @@ QA after integration: verify the named biome modifiers decode and summon each cr
 
 | Further language key | zh_cn | en_us |
 |---|---|---|
-| entity.riftbound.floating_whale | 浮空鲸 | Floating Whale |
-| entity.riftbound.rock_shell | 岩壳兽 | Rock Shell |
+| entity.riftstrata.floating_whale | 浮空鲸 | Floating Whale |
+| entity.riftstrata.rock_shell | 岩壳兽 | Rock Shell |
 
 Floating Whale is 2.4 blocks wide, passive and registered separately from any boss. Its long ventral stripe, articulated tail and paddle fins mark a small drifting fauna shape. It cruises around a saved anchor on a 9-block horizontal track, with four corner checks for loaded chunks and blocked-rise behavior near ledges. Check that no chunks become forced, that it survives Peaceful, that a low roof blocks its movement, and that a reload preserves the anchor.
 
@@ -28,8 +28,8 @@ Run the repeatable structural check with PYTHONDONTWRITEBYTECODE=1 python tools/
 
 | Further language key | zh_cn | en_us |
 |---|---|---|
-| entity.riftbound.rift_hound | 裂隙猎犬 | Rift Hound |
-| entity.riftbound.void_eel | 虚空鳗 | Void Eel |
+| entity.riftstrata.rift_hound | 裂隙猎犬 | Rift Hound |
+| entity.riftstrata.void_eel | 虚空鳗 | Void Eel |
 
 Rift Hound uses normal melee navigation. A hit dealt by a visible player within ten blocks can alert up to two idle visible hounds within a six-block horizontal / three-block vertical search volume; each gets a five-second alarm cooldown and alerting does not relay. Breaking sight or exceeding thirteen blocks clears the acquired target. Test one isolated hound, three hounds, and three hounds behind a wall. Bounding, head tracking and the bite recovery are separate clips; the bite animation is a reaction to the actual melee result, not an attack telegraph.
 
@@ -37,8 +37,8 @@ Void Eel is an airborne gap ambusher: naturally placed beside a block face or an
 
 | Further language key | zh_cn | en_us |
 |---|---|---|
-| entity.riftbound.lost_sentinel | 失落哨兵 | Lost Sentinel |
-| entity.riftbound.court_guard | 王庭守卫 | Court Guard |
+| entity.riftstrata.lost_sentinel | 失落哨兵 | Lost Sentinel |
+| entity.riftstrata.court_guard | 王庭守卫 | Court Guard |
 
 Lost Sentinel checks one of four five-block patrol destinations around its saved post every 28 ticks while idle. Only loaded, supported destinations are requested from vanilla navigation, and the sentinel disengages when the target leaves sight or the 14-block patrol radius. Its narrow lens silhouette distinguishes it from the broad hammer guard. Test four reachable patrol stations, one blocked station, a pursued then disengaged player, and save/reload of the post.
 

@@ -8,8 +8,8 @@ from PIL import Image, ImageDraw
 from PIL import ImageFont
 
 ROOT=Path(__file__).resolve().parents[3]
-MODEL=ROOT/'src/main/resources/assets/riftbound/geo/eidolon_wyrm.geo.json'
-SKIN=ROOT/'src/main/resources/assets/riftbound/textures/entity/eidolon_wyrm.png'
+MODEL=ROOT/'src/main/resources/assets/riftstrata/geo/eidolon_wyrm.geo.json'
+SKIN=ROOT/'src/main/resources/assets/riftstrata/textures/entity/eidolon_wyrm.png'
 
 def rot(p,deg):
     x,y,z=p

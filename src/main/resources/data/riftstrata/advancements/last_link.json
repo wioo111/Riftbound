@@ -1,0 +1,28 @@
+{
+  "parent": "minecraft:adventure/root",
+  "display": {
+    "icon": {
+      "item": "riftstrata:shadow_scale"
+    },
+    "title": {
+      "translate": "riftstrata.eater.kill"
+    },
+    "description": {
+      "translate": "riftstrata.eater.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": true
+  },
+  "criteria": {
+    "kill": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "riftstrata:eater_of_worlds"
+        }
+      }
+    }
+  }
+}

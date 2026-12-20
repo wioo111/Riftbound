@@ -161,7 +161,7 @@ def active(opt,plan):
     instance=opt.client.resolve(strict=True)
     boundary=(Path.cwd()/".local").resolve()
     if not instance.is_relative_to(boundary):raise RuntimeError("Disposable .local test only")
-    if not (instance/"riftbound-progression-test").is_file():raise RuntimeError("Missing disposable test marker")
+    if not (instance/"riftstrata-progression-test").is_file():raise RuntimeError("Missing disposable test marker")
     w=plan["origin"];c=Client(instance)
     c.wait(lambda:"PROGRESSION_PROBE ready" in c.read() and "logged in with entity id" in c.read(),120)
     result=dict(seed=12001,fixture="naturally generated structure; exactly one pre-route spawn position; commanded key inputs thereafter",

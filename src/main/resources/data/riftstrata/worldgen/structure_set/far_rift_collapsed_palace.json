@@ -1,0 +1,9 @@
+{
+  "structures": [{ "structure": "riftstrata:far_rift/sites/collapsed_palace", "weight": 1 }],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 116630107,
+    "spacing": 22,
+    "separation": 9
+  }
+}

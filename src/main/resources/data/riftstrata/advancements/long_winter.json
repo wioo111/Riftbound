@@ -1,0 +1,28 @@
+{
+  "parent": "minecraft:adventure/root",
+  "display": {
+    "icon": {
+      "item": "riftstrata:deerclops_eyeball"
+    },
+    "title": {
+      "translate": "riftstrata.deer.kill"
+    },
+    "description": {
+      "translate": "riftstrata.deer.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": true
+  },
+  "criteria": {
+    "kill": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "riftstrata:deerclops"
+        }
+      }
+    }
+  }
+}

@@ -4,8 +4,8 @@ from PIL import Image, ImageDraw
 import json, random
 
 ROOT=Path(__file__).resolve().parents[2]
-ASSETS=ROOT/'src/main/resources/assets/riftbound'
-DATA=ROOT/'src/main/resources/data/riftbound'
+ASSETS=ROOT/'src/main/resources/assets/riftstrata'
+DATA=ROOT/'src/main/resources/data/riftstrata'
 N=512
 rng=random.Random(9481)
 tiles={}
@@ -162,7 +162,7 @@ def item(name,paints):
  stroke=ImageDraw.Draw(im)
  for color,points in paints: stroke.polygon(points,fill='#'+color)
  p=ASSETS/'textures/item'/f'{name}.png';p.parent.mkdir(exist_ok=True,parents=True);im.save(p)
- write(ASSETS,f'models/item/{name}.json',dict(parent='minecraft:item/generated',textures={'layer0':f'riftbound:item/{name}'}))
+ write(ASSETS,f'models/item/{name}.json',dict(parent='minecraft:item/generated',textures={'layer0':f'riftstrata:item/{name}'}))
 item('abyssal_conch',[('132331',[(2,25),(5,12),(17,2),(25,3),(31,9),(27,23),(13,28),(7,31)]),
  ('356777',[(4,25),(7,14),(18,4),(23,6),(27,10),(26,19),(15,23),(9,30)]),
  ('b66536',[(9,23),(12,12),(19,7),(24,9),(25,14),(19,20),(13,22)]),
@@ -177,19 +177,19 @@ item('abyssal_focus',[('172824',[(2,28),(17,12),(19,8),(28,1),(31,5),(26,14),(21
 write(ASSETS,'models/item/eidolon_wyrm_spawn_egg.json',dict(parent='minecraft:item/template_spawn_egg'))
 def recipe(name,pattern,key,unlock):
  write(DATA,f'recipes/{name}.json',dict(type='minecraft:crafting_shaped',pattern=pattern,
-   key={k:dict(item=v) for k,v in key.items()},result=dict(item=f'riftbound:{name}')))
+   key={k:dict(item=v) for k,v in key.items()},result=dict(item=f'riftstrata:{name}')))
  write(DATA,f'advancements/{name}_recipe.json',dict(criteria={'find':dict(trigger='minecraft:inventory_changed',
-    conditions=dict(items=[dict(items=[unlock])]))},rewards=dict(recipes=[f'riftbound:{name}'])))
+    conditions=dict(items=[dict(items=[unlock])]))},rewards=dict(recipes=[f'riftstrata:{name}'])))
 recipe('abyssal_conch',['SPS','PEP','SAS'],dict(S='minecraft:prismarine_shard',P='minecraft:prismarine_crystals',
  E='minecraft:ender_pearl',A='minecraft:amethyst_shard'),'minecraft:prismarine_shard')
-recipe('abyssal_focus',[' SA','SPS','C  '],dict(S='riftbound:eidolon_scale',A='minecraft:amethyst_shard',
- P='minecraft:prismarine_crystals',C='minecraft:copper_ingot'),'riftbound:eidolon_scale')
+recipe('abyssal_focus',[' SA','SPS','C  '],dict(S='riftstrata:eidolon_scale',A='minecraft:amethyst_shard',
+ P='minecraft:prismarine_crystals',C='minecraft:copper_ingot'),'riftstrata:eidolon_scale')
 write(DATA,'loot_tables/entities/eidolon_wyrm.json',dict(type='minecraft:entity',pools=[
  dict(rolls=1,conditions=[dict(condition='minecraft:killed_by_player')],entries=[dict(type='minecraft:item',
- name='riftbound:eidolon_scale',functions=[dict(function='minecraft:set_count',count=dict(type='minecraft:uniform',min=3,max=5))])])]))
+ name='riftstrata:eidolon_scale',functions=[dict(function='minecraft:set_count',count=dict(type='minecraft:uniform',min=3,max=5))])])]))
 write(DATA,'loot_tables/entities/eidolon_young.json',dict(type='minecraft:entity',pools=[]))
 write(DATA,'advancements/abyssal_silence.json',dict(parent='minecraft:adventure/root',display=dict(
- icon=dict(item='riftbound:eidolon_scale'),title=dict(translate='riftbound.wyrm.kill'),
- description=dict(translate='riftbound.wyrm.desc'),frame='challenge',show_toast=True,announce_to_chat=True,hidden=True),
- criteria=dict(kill=dict(trigger='minecraft:player_killed_entity',conditions=dict(entity=dict(type='riftbound:eidolon_wyrm'))))))
+ icon=dict(item='riftstrata:eidolon_scale'),title=dict(translate='riftstrata.wyrm.kill'),
+ description=dict(translate='riftstrata.wyrm.desc'),frame='challenge',show_toast=True,announce_to_chat=True,hidden=True),
+ criteria=dict(kill=dict(trigger='minecraft:player_killed_entity',conditions=dict(entity=dict(type='riftstrata:eidolon_wyrm'))))))
 print('eidolon:',len(bones),'bones,',sum(len(b['cubes']) for b in bones.values()),'cubes;',len(tiles),'UV tiles;',len(clips),'clips')

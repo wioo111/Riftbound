@@ -19,7 +19,7 @@ mandatory=true
 versionRange="${minecraft_version_range}"
 ordering="NONE"
 side="BOTH"
-[[dependencies.riftbound]]
+[[dependencies.riftstrata]]
 modId="geckolib"
 mandatory=true
 versionRange="[4.8.6,5)"

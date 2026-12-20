@@ -6,11 +6,11 @@
 
 > **0.14.0 开发候选**　[十个 Boss 召唤条件、装置搭法与自然遭遇](docs/SUMMONING_0.14.md) 已更新。下方 0.13.0 及更早版本链接和玩法按历史保留。
 
-# Riftbound 0.13.0 RC1 · 合体版
+# Riftstrata 0.13.0 RC1 · 合体版
 
-**[新手教程：安装、十个 Boss、四处探索和全部配方](docs/PLAYER_GUIDE.zh-CN.md)** · [下载唯一 JAR](https://github.com/wioo111/Riftbound/releases/download/v0.13.0-rc.1/riftbound-0.13.0-complete.jar) · [GitHub 预发布](https://github.com/wioo111/Riftbound/releases/tag/v0.13.0-rc.1) · [RC1 实测范围](docs/releases/0.13.0-rc.1-validation.md)
+**[新手教程：安装、十个 Boss、四处探索和全部配方](docs/PLAYER_GUIDE.zh-CN.md)** · [下载唯一 JAR](https://github.com/wioo111/Riftstrata/releases/download/v0.13.0-rc.1/riftstrata-0.13.0-complete.jar) · [GitHub 预发布](https://github.com/wioo111/Riftstrata/releases/tag/v0.13.0-rc.1) · [RC1 实测范围](docs/releases/0.13.0-rc.1-validation.md)
 
-需要 **Minecraft Java 1.20.1、Forge 47.3.0、Java 17**。备份存档，把旧 Riftbound JAR 移出 `mods`，只放一个 `riftbound-0.13.0-complete.jar`，不用解压。合体包已内置 GeckoLib 4.8.6，不用为 Riftbound 另外下载。
+需要 **Minecraft Java 1.20.1、Forge 47.3.0、Java 17**。备份存档，把旧 Riftstrata JAR 移出 `mods`，只放一个 `riftstrata-0.13.0-complete.jar`，不用解压。合体包已内置 GeckoLib 4.8.6，不用为 Riftstrata 另外下载。
 
 本版包含十个 Boss、生命与魔力成长、腐化裂谷和猩红巢域、远古驿站铁路，以及深海海沟。探索新内容请前往未生成过的区块。路线、召唤物配方、装备和药水请看[新手教程](docs/PLAYER_GUIDE.zh-CN.md)。
 
@@ -20,18 +20,18 @@
 
 以下旧版下载、数值和操作说明仅对应各自历史版本。当前包请以上方新手教程为准。
 
-[0.12.0 历史合体包](artifacts/riftbound-0.12.0-complete.jar) · [SHA-256](artifacts/riftbound-0.12.0-complete.jar.sha256) · [0.12.0 发布说明](docs/releases/0.12.0-unified.md)
+[0.12.0 历史合体包](artifacts/riftstrata-0.12.0-complete.jar) · [SHA-256](artifacts/riftstrata-0.12.0-complete.jar.sha256) · [0.12.0 发布说明](docs/releases/0.12.0-unified.md)
 
 ## 0.7.0 玩家成长与魔力
 
-[安装 JAR](artifacts/riftbound-0.7.0.jar) · [SHA-256](artifacts/riftbound-0.7.0.jar.sha256) · [玩法](docs/progression/design.md) · [验收](docs/progression/test_plan.md)
+[安装 JAR](artifacts/riftstrata-0.7.0.jar) · [SHA-256](artifacts/riftstrata-0.7.0.jar.sha256) · [玩法](docs/progression/design.md) · [验收](docs/progression/test_plan.md)
 
 将 JAR 与 GeckoLib Forge 4.8.6 放到 Minecraft 1.20.1 / Forge 47.3.0 实例的 `mods` 目录，使用 Java 17。既有世界可继续使用，生命水晶在新生成地下区块出现。普通生存从 20 HP 和 20 MP 开始。地下生命水晶提升原版红心；夜间坠星与紫晶、青金石制成魔力水晶。第一次拿起施法装备或提高魔力上限后，饥饿条上方显示蓝色魔力星。
 
 
 ## 世界吞噬怪
 
-[设计档案](docs/bosses/eater_of_worlds/design.md) · [0.5.0 历史安装包](artifacts/riftbound-0.5.0.jar)
+[设计档案](docs/bosses/eater_of_worlds/design.md) · [0.5.0 历史安装包](artifacts/riftstrata-0.5.0.jar)
 
 在非和平难度的地面使用蠕虫诱饵。攻击不同体节会产生不同数量的分裂头部，击败全部分裂体后拾取暗影鳞片。
 
@@ -39,21 +39,21 @@
 
 ## 独眼巨鹿
 
-[玩法与战斗档案](docs/bosses/deerclops/design.md) · [0.6.0 历史安装包](artifacts/riftbound-0.6.0.jar)
+[玩法与战斗档案](docs/bosses/deerclops/design.md) · [0.6.0 历史安装包](artifacts/riftstrata-0.6.0.jar)
 
 在主世界雪夜遇到独眼巨鹿，或使用敌对信号弹主动挑战。重击后观察冰裂走向，贴身时留意扫角。紫水晶碎片可唤醒尸体，开启一次独立的晶体战。
 
 ## 0.4.0 预览版
 
-[下载 Riftbound 0.4.0](artifacts/riftbound-0.4.0.jar) · [铁甲战斗日志](evidence/v0.4.0/duel.log) · [困难模式日志](evidence/v0.4.0/hard.log)
+[下载 Riftstrata 0.4.0](artifacts/riftstrata-0.4.0.jar) · [铁甲战斗日志](evidence/v0.4.0/duel.log) · [困难模式日志](evidence/v0.4.0/hard.log)
 
-在 Minecraft Java 1.20.1、Forge 47.3.0、Java 17 的单人实例中安装本版与 [GeckoLib Forge 4.8.6](https://modrinth.com/mod/geckolib/version/l8N3pwg6)。先备份存档，移出旧版模组。只保留一份 Riftbound。
+在 Minecraft Java 1.20.1、Forge 47.3.0、Java 17 的单人实例中安装本版与 [GeckoLib Forge 4.8.6](https://modrinth.com/mod/geckolib/version/l8N3pwg6)。先备份存档，移出旧版模组。只保留一份 Riftstrata。
 
-工作台中央放紫水晶碎片，上下放金锭，左右放蜘蛛眼。非和平难度的露天夜晚，面向空旷处右键使用可疑晶状体。也可用 `/summon riftbound:eye_of_cthulhu ~ ~6 ~` 或刷怪蛋。第一阶段用弓处理克苏鲁之仆。旋转露齿后，听锁定音横移，等待三连冲结束。困难模式剩余四分之一生命时会变成红色巨口，连冲上限增加至四次。击杀奖励夜视虹膜，右键获得一分钟夜视。
+工作台中央放紫水晶碎片，上下放金锭，左右放蜘蛛眼。非和平难度的露天夜晚，面向空旷处右键使用可疑晶状体。也可用 `/summon riftstrata:eye_of_cthulhu ~ ~6 ~` 或刷怪蛋。第一阶段用弓处理克苏鲁之仆。旋转露齿后，听锁定音横移，等待三连冲结束。困难模式剩余四分之一生命时会变成红色巨口，连冲上限增加至四次。击杀奖励夜视虹膜，右键获得一分钟夜视。
 
 [资产署名与 CC BY 4.0](art/eye_of_cthulhu/ATTRIBUTION.md) · [原作与适配范围](docs/bosses/eye_of_cthulhu/research.md) · [参数](docs/bosses/eye_of_cthulhu/balance.md) · [验证](TEST_REPORT.md) · [已知问题](KNOWN_ISSUES.md)
 
-运行 `python tools/check_eye.py` 复核本版证据。开发者使用 `python tools/generate.py` 从 GLB 与 PNG 重新生成资源，执行 `gradlew clean build` 后运行 `python tools/check.py build/libs/riftbound-0.4.0.jar`。
+运行 `python tools/check_eye.py` 复核本版证据。开发者使用 `python tools/generate.py` 从 GLB 与 PNG 重新生成资源，执行 `gradlew clean build` 后运行 `python tools/check.py build/libs/riftstrata-0.4.0.jar`。
 
 ## 历史版本 · 0.3.1
 
@@ -63,11 +63,11 @@
 
 ## 安装
 
-Minecraft Java 1.20.1、[Forge 47.3.0](https://files.minecraftforge.net/net/minecraftforge/forge/index_1.20.1.html)、Java 17。在游戏实例的 mods 目录放入 [Riftbound 0.3.1](artifacts/riftbound-0.3.1.jar) 和 [GeckoLib Forge 4.8.6](https://modrinth.com/mod/geckolib/version/l8N3pwg6)。升级时移出旧版 Riftbound JAR，保留世界备份。单人游戏直接进入存档。
+Minecraft Java 1.20.1、[Forge 47.3.0](https://files.minecraftforge.net/net/minecraftforge/forge/index_1.20.1.html)、Java 17。在游戏实例的 mods 目录放入 [Riftstrata 0.3.1](artifacts/riftstrata-0.3.1.jar) 和 [GeckoLib Forge 4.8.6](https://modrinth.com/mod/geckolib/version/l8N3pwg6)。升级时移出旧版 Riftstrata JAR，保留世界备份。单人游戏直接进入存档。
 
 ## 裂隙鳐
 
-工作台四角放羽毛，上下两格放铜锭，中央放紫水晶碎片，得到「引空哨」。非和平难度下，在露天开阔的平地使用。上方需留出约 7 × 9 × 7 格空间，附近约 40 格内不能已有裂隙鳐。成功才消耗。创造模式可搜索「裂隙鳐刷怪蛋」，开启命令可输入 `/summon riftbound:rift_ray ~ ~5 ~10`。
+工作台四角放羽毛，上下两格放铜锭，中央放紫水晶碎片，得到「引空哨」。非和平难度下，在露天开阔的平地使用。上方需留出约 7 × 9 × 7 格空间，附近约 40 格内不能已有裂隙鳐。成功才消耗。创造模式可搜索「裂隙鳐刷怪蛋」，开启命令可输入 `/summon riftstrata:rift_ray ~ ~5 ~10`。
 
 ### 看双尾、穿缺口、追落点
 
@@ -86,7 +86,7 @@ Minecraft Java 1.20.1、[Forge 47.3.0](https://files.minecraftforge.net/net/mine
 4. 玩家击杀守卫获得一枚冰川之心，首次击杀解锁「破冰者」和凛冬裂刃配方。沿工作台左下到右上的对角线依次放木棍、钻石、冰川之心。
 5. 凛冬裂刃右键向前方 7 格内可见的敌对生物释放霜风，造成 7 点基础伤害并施加 3 秒缓慢 III。每次消耗 2 点耐久，冷却 5 秒。
 
-创造模式可搜索「霜岩守卫刷怪蛋」。允许命令时可直接使用 `/summon riftbound:froststone_guardian ~ ~ ~8`。
+创造模式可搜索「霜岩守卫刷怪蛋」。允许命令时可直接使用 `/summon riftstrata:froststone_guardian ~ ~ ~8`。
 
 ## 战斗时间轴
 
@@ -130,7 +130,7 @@ python tools/verify_bosses.py history
 - `tools/generate.py` 为每个 tools/bosses 下的 Python 模块启动隔离进程。每个 Boss 独享 rig.py 的骨架、UV 图集和动画集合。增加 Boss 时新增模块、独立文件名和语言条目。生成器会覆盖同名文件，手工修改前请另存。
 - Blockbench 中打开 geo 下的 .geo.json，导入 textures/entity 中的 PNG 和 animations 下的 .animation.json。模型、像素材质、物品图标及骨骼动作均由原创程序生成，未引入外部美术资源。
 
-工程从 [Forge 官方 MDK](https://maven.minecraftforge.net/net/minecraftforge/forge/1.20.1-47.3.0/forge-1.20.1-47.3.0-mdk.zip) 初始化，保留其 LICENSE.txt 和 CREDITS.txt。Gradle Wrapper 遵循原许可。GeckoLib 4.8.6 采用 MIT 许可，独立下载并校验 SHA-512。Riftbound 自有代码与美术资源保留全部权利。
+工程从 [Forge 官方 MDK](https://maven.minecraftforge.net/net/minecraftforge/forge/1.20.1-47.3.0/forge-1.20.1-47.3.0-mdk.zip) 初始化，保留其 LICENSE.txt 和 CREDITS.txt。Gradle Wrapper 遵循原许可。GeckoLib 4.8.6 采用 MIT 许可，独立下载并校验 SHA-512。Riftstrata 自有代码与美术资源保留全部权利。
 
 [验收报告](TEST_REPORT.md) · [已知问题](KNOWN_ISSUES.md)
 

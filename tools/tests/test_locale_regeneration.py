@@ -9,7 +9,7 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[2]
-LANG = Path("src/main/resources/assets/riftbound/lang")
+LANG = Path("src/main/resources/assets/riftstrata/lang")
 FILES = ("en_us.json", "zh_cn.json")
 
 
@@ -43,11 +43,11 @@ class LocaleRegenerationTest(unittest.TestCase):
         originals = [json.loads(raw) for raw in self.snapshot()]
         # One owned key for each of survival, progression and arrivals.
         owned = (
-            "entity.riftbound.froststone_guardian",
-            "entity.riftbound.lantern_jelly",
-            "riftbound.attuned",
+            "entity.riftstrata.froststone_guardian",
+            "entity.riftstrata.lantern_jelly",
+            "riftstrata.attuned",
         )
-        unknown = "qa.riftbound.unowned_fixture"
+        unknown = "qa.riftstrata.unowned_fixture"
         for path, original in zip(self.paths, originals):
             table = dict(original)
             self.assertNotIn(unknown, table)

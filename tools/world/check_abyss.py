@@ -133,9 +133,9 @@ def static():
         assert not any("structure_block" in kind[0] for kind,be in expected.values())
         boxes={tuple(b["pos"]):b["nbt"]["LootTable"] for b in doc["blocks"]
                if "LootTable" in b.get("nbt",{})}
-        assert boxes.get((24,13,16))=="riftbound:chests/abyss/city_v013"
-        assert "riftbound:chests/abyss/city" not in boxes.values()
-        assert list(boxes.values()).count("riftbound:chests/abyss/city_v013")==1
+        assert boxes.get((24,13,16))=="riftstrata:chests/abyss/city_v013"
+        assert "riftstrata:chests/abyss/city" not in boxes.values()
+        assert list(boxes.values()).count("riftstrata:chests/abyss/city_v013")==1
         print(name, len(observed), "blocks; conservative synthetic swim moves",check_geometry(thermal),
               "each way; SHA256",hashlib.sha256(path.read_bytes()).hexdigest())
     legacy_city=data("loot_tables/chests/abyss/city.json")
@@ -145,10 +145,10 @@ def static():
     assert [city["pools"][0],*city["pools"][2:]]==legacy_city["pools"]
     assert city.get("type")==legacy_city.get("type")
     assert city["pools"][0]["entries"][0]["name"]=="minecraft:redstone"
-    assert all(name not in json.dumps(city) for name in ("heart_of_the_sea","riftbound:","command_block"))
+    assert all(name not in json.dumps(city) for name in ("heart_of_the_sea","riftstrata:","command_block"))
     assert [p["entries"][0]["name"] for p in city["pools"][:2]]==["minecraft:redstone","minecraft:prismarine"]
     hot=data("loot_tables/chests/abyss/thermal.json")
-    assert all(n not in json.dumps(hot) for n in ("heart_of_the_sea","riftbound:","command_block"))
+    assert all(n not in json.dumps(hot) for n in ("heart_of_the_sea","riftstrata:","command_block"))
     print("Abyss registration, NBT, dry ledges, routes, warm return/blue descent markers, conduit geometry and original vanilla reward constraints passed.")
     print("Constructed occupancy only; fluid ticks, breath timing, runtime generation and player experience are not claimed.")
 
@@ -170,7 +170,7 @@ def world(dir,anchor_x,anchor_z):
             elif kind==2: raw=zlib.decompress(raw)
             elif kind!=3:continue
             chunk=nbt_lite(raw)
-            st=chunk.get("structures",{}).get("starts",{}).get("riftbound:abyss_trench")
+            st=chunk.get("structures",{}).get("starts",{}).get("riftstrata:abyss_trench")
             if st and st.get("id")!="INVALID":
                 boxes=[child["BB"] for child in st.get("Children",[])]
                 assert len(boxes)==1 and all(len(b)==6 for b in boxes),boxes

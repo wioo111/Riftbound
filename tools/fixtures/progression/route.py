@@ -13,7 +13,7 @@ parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("game", type=Path)
 args = parser.parse_args()
 game = args.game
-assert (game / "riftbound-progression-test").is_file()
+assert (game / "riftstrata-progression-test").is_file()
 commands = game / "progression.input"
 console = game / "probe-console.log"
 
@@ -67,15 +67,15 @@ cmd("gamemode survival Dev", "gamerule doMobSpawning false", "gamerule keepInven
     "gamerule doImmediateRespawn true", "effect give Dev minecraft:night_vision 140 0 true",
     "item replace entity Dev hotbar.0 with minecraft:iron_pickaxe", "tp Dev -17.5 -19 -213.5 0 28.59")
 send("select 0")
-assert result("execute if block -18 -19 -212 riftbound:life_crystal_block") == 1
+assert result("execute if block -18 -19 -212 riftstrata:life_crystal_block") == 1
 print("Cave crystal visible", flush=True)
 sleep(5)
 send("hold_attack_on")
 sleep(1.6)
 send("hold_attack_off")
-assert result("execute unless block -18 -19 -212 riftbound:life_crystal_block") == 1
+assert result("execute unless block -18 -19 -212 riftstrata:life_crystal_block") == 1
 cmd("tp Dev -17.5 -19 -211.5 0 0")
-assert result("clear Dev riftbound:life_crystal 0") == 1
+assert result("clear Dev riftstrata:life_crystal 0") == 1
 send("select 1")
 sleep(.35)
 send("use")
@@ -84,13 +84,13 @@ measure("naturally_mined_crystal_used", 1, 0)
 cmd("effect clear Dev minecraft:night_vision", "time set 14200", "gamerule doDaylightCycle false",
     "fill -31 119 -31 31 119 31 minecraft:stone", "tp Dev 0.5 120 0.5 0 -16")
 print("Waiting for three naturally generated stars", flush=True)
-stars = "execute as Dev at @s at @e[type=riftbound:falling_star,nbt={Landed:1b},sort=nearest,limit=1,distance=..64] run tp Dev ~ ~ ~"
+stars = "execute as Dev at @s at @e[type=riftstrata:falling_star,nbt={Landed:1b},sort=nearest,limit=1,distance=..64] run tp Dev ~ ~ ~"
 collected = 0
 deadline = monotonic() + 190
 while collected < 3 and monotonic() < deadline:
     sleep(4)
     result(stars)
-    found = result("clear Dev riftbound:fallen_star 0")
+    found = result("clear Dev riftstrata:fallen_star 0")
     if found > collected:
         cmd("tp Dev .5 120 .5 0 -16")
     collected = max(collected, found)
@@ -106,12 +106,12 @@ for recipe in ("mana_crystal", "amethyst_staff"):
     send("take")
     sleep(.6)
 send("close")
-assert result("clear Dev riftbound:mana_crystal 0") >= 1
-assert result("clear Dev riftbound:amethyst_staff 0") >= 1
+assert result("clear Dev riftstrata:mana_crystal 0") >= 1
+assert result("clear Dev riftstrata:amethyst_staff 0") >= 1
 cmd("setblock 0 120 2 minecraft:air", "tp Dev 0.5 120 .5 0 0")
 for item in ("mana_crystal", "amethyst_staff"):
     slot = next((slot for slot in range(8, -1, -1) if result(
-        f'execute if data entity Dev Inventory[{{Slot:{slot}b,id:"riftbound:{item}"}}]') == 1), None)
+        f'execute if data entity Dev Inventory[{{Slot:{slot}b,id:"riftstrata:{item}"}}]') == 1), None)
     assert slot is not None, item
     send("select " + str(slot))
     sleep(.35)
@@ -126,5 +126,5 @@ assert 0 < health < 20, health
 send("measure naturally_crafted_staff_cast")
 cmd("time set day")
 sleep(2)
-assert result("execute unless entity @e[type=riftbound:falling_star]") == 1
+assert result("execute unless entity @e[type=riftstrata:falling_star]") == 1
 print("Natural cave crystal, three natural stars, recipes, spell impact, and dawn cleanup passed.", flush=True)

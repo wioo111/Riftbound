@@ -11,8 +11,8 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 RES = ROOT / "src/main/resources"
-ASSETS = RES / "assets/riftbound"
-DATA = RES / "data/riftbound"
+ASSETS = RES / "assets/riftstrata"
+DATA = RES / "data/riftstrata"
 DEV = ROOT / ".local"
 DEV.mkdir(exist_ok=True)
 
@@ -56,7 +56,7 @@ def resources():
         model = ASSETS / f"models/item/{item}.json"
         sprite = ASSETS / f"textures/item/{item}.png"
         files.extend((model,sprite))
-        assert load(model)["textures"]["layer0"]==f"riftbound:item/{item}"
+        assert load(model)["textures"]["layer0"]==f"riftstrata:item/{item}"
         with Image.open(sprite) as image:
             assert image.mode=="RGBA" and image.size==(32,32)
             image.verify()
@@ -64,8 +64,8 @@ def resources():
         recipe = DATA / f"recipes/{item}.json"
         unlock = DATA / f"advancements/{item}_recipe.json"
         files.extend((recipe,unlock))
-        assert load(recipe)["result"]["item"]==f"riftbound:{item}"
-        assert load(unlock)["rewards"]["recipes"]==[f"riftbound:{item}"]
+        assert load(recipe)["result"]["item"]==f"riftstrata:{item}"
+        assert load(unlock)["rewards"]["recipes"]==[f"riftstrata:{item}"]
         assert "eidolon" not in recipe.read_text(encoding="utf-8")
     egg = ASSETS / "models/item/moon_lord_spawn_egg.json"
     reward = DATA / "loot_tables/entities/moon_lord.json"
@@ -76,18 +76,18 @@ def resources():
     assert load(eye)["pools"]==[]
     data = load(reward)["pools"][0]
     assert data["conditions"]==[{"condition":"minecraft:killed_by_player"}]
-    assert data["entries"][0]["name"]=="riftbound:luminite_shard"
-    assert load(unlock)["criteria"]["kill"]["conditions"]["entity"]["type"]=="riftbound:moon_lord"
+    assert data["entries"][0]["name"]=="riftstrata:luminite_shard"
+    assert load(unlock)["criteria"]["kill"]["conditions"]["entity"]["type"]=="riftstrata:moon_lord"
     for lang in ("en_us","zh_cn"):
         p = ASSETS / f"lang/{lang}.json"
-        assert all(key in load(p) for key in ("entity.riftbound.moon_true_eye","entity.riftbound.moon_lord",
-            "item.riftbound.celestial_sigil","item.riftbound.lunar_ward","item.riftbound.luminite_shard",
-            "riftbound.moon.end_only","riftbound.moon.space","riftbound.moon.ward_hint","riftbound.moon.kill"))
+        assert all(key in load(p) for key in ("entity.riftstrata.moon_true_eye","entity.riftstrata.moon_lord",
+            "item.riftstrata.celestial_sigil","item.riftstrata.lunar_ward","item.riftstrata.luminite_shard",
+            "riftstrata.moon.end_only","riftstrata.moon.space","riftstrata.moon.ward_hint","riftstrata.moon.kill"))
     assert_regeneration(ROOT, 'bosses/moon_lord.py', selected=files)
     return files
 
 def geometry_logic():
-    moon=ROOT/"src/main/java/dev/riftbound/moon"
+    moon=ROOT/"src/main/java/dev/riftstrata/moon"
     fixture=ROOT/"tools/fixtures/moon/MoonAnatomyTest.java"
     jdk=os.environ.get("JAVA_HOME")
     javac=str(Path(jdk)/"bin"/("javac.exe" if os.name=="nt" else "javac")) if jdk else "javac"
@@ -98,9 +98,9 @@ def geometry_logic():
 
 def jar_check(jar, files):
     with zipfile.ZipFile(jar) as z:
-        expected={"dev/riftbound/moon/"+name+".class" for name in ("MoonPart","MoonAnatomy","MoonLord","MoonTrueEye","MoonContent")}
-        expected.update("dev/riftbound/moon/MoonContent$"+name+".class" for name in ("Sigil","Ward"))
-        expected.add("dev/riftbound/client/MoonRenderer$Model.class")
+        expected={"dev/riftstrata/moon/"+name+".class" for name in ("MoonPart","MoonAnatomy","MoonLord","MoonTrueEye","MoonContent")}
+        expected.update("dev/riftstrata/moon/MoonContent$"+name+".class" for name in ("Sigil","Ward"))
+        expected.add("dev/riftstrata/client/MoonRenderer$Model.class")
         assert expected<=set(z.namelist())
         assert not any("Moon" in n and "Probe" in n for n in z.namelist())
         assert all(z.read(f.relative_to(RES).as_posix())==f.read_bytes() for f in files)

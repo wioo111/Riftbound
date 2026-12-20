@@ -1,4 +1,4 @@
-# Riftbound 世界扩展｜单 JAR 交付清点
+# Riftstrata 世界扩展｜单 JAR 交付清点
 
 提交给玩家的安装文件始终只有一个。沿用原来的单 JAR 工具生成，再用 `tools/check_expansion_inventory.py` 对最终文件和独立构建记录做只读清点。检查实际根模组、版本、唯一内嵌 GeckoLib、内嵌 McLib 和许可、重复文件及已知的原素材和验收路径。保留历史安装档，不覆盖旧附件。
 
@@ -7,7 +7,7 @@
 候选范围示例（四者都已通过后才用；文件名、版本和哈希应与真实候选一致）：
 
 ```text
-python tools/check_expansion_inventory.py riftbound-0.25.0-complete.jar \
+python tools/check_expansion_inventory.py riftstrata-0.25.0-complete.jar \
   --version 0.25.0 --expected-sha256 <独立构建所得完整哈希> \
   --ship sky_whale --ship crystal_matriarch --ship court_lord --ship wall_of_flesh
 ```

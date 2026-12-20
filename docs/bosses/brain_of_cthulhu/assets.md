@@ -6,7 +6,7 @@
 
 ## 0.15.0 出场
 
-左右半脑分开搏动，六束神经张开回收。独立片段 `arrival.brain`，36 tick，配套声音 `riftbound:arrival_brain`（左右错拍的脉动）。沿用本档案的既有模型与骨架。新增关键帧和单声道合成音由 [arrivals.py](../../../tools/arrivals.py) 定义，未引入外部录音或新模型。[玩家指南](../../ARRIVALS_0.15.md)。
+左右半脑分开搏动，六束神经张开回收。独立片段 `arrival.brain`，36 tick，配套声音 `riftstrata:arrival_brain`（左右错拍的脉动）。沿用本档案的既有模型与骨架。新增关键帧和单声道合成音由 [arrivals.py](../../../tools/arrivals.py) 定义，未引入外部录音或新模型。[玩家指南](../../ARRIVALS_0.15.md)。
 
 ## 0.15.1 召唤光效
 

@@ -5,8 +5,8 @@ import sys
 from PIL import Image
 
 RES = Path(__file__).resolve().parents[1] / 'src/main/resources'
-A = RES / 'assets/riftbound'
-RULES = RES / 'data/riftbound/forge/biome_modifier'
+A = RES / 'assets/riftstrata'
+RULES = RES / 'data/riftstrata/forge/biome_modifier'
 KEYS = {'star_deer','crystal_butterfly','floating_whale','rock_shell','rift_hound','void_eel','lost_sentinel','court_guard'}
 
 
@@ -45,9 +45,9 @@ for key in sorted(KEYS):
                     assert ordered[0][1] == ordered[-1][1]
     spawn = read(RULES / f'{key}_spawns.json')
     spawner = spawn['spawners']
-    assert spawn['type'] == 'forge:add_spawns' and spawner['type'] == f'riftbound:{key}'
+    assert spawn['type'] == 'forge:add_spawns' and spawner['type'] == f'riftstrata:{key}'
     assert 0 < spawner['minCount'] <= spawner['maxCount'] <= 2 and spawner['weight'] > 0
     if len(sys.argv) > 1:
         for biome in spawn['biomes']:
-            assert (Path(sys.argv[1]) / f'src/main/resources/data/riftbound/worldgen/biome/{biome.split(":")[1]}.json').is_file()
+            assert (Path(sys.argv[1]) / f'src/main/resources/data/riftstrata/worldgen/biome/{biome.split(":")[1]}.json').is_file()
     print(key, len(seen), 'bones /', len(anim), 'clips: dimensions, UV, texture, mask, curves, spawns PASS')

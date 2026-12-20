@@ -1,8 +1,8 @@
-package dev.riftbound.encounter;
+package dev.riftstrata.encounter;
 
 import java.util.ArrayList;
 import java.util.List;
-import static dev.riftbound.encounter.WorldEventPolicy.Route.*;
+import static dev.riftstrata.encounter.WorldEventPolicy.Route.*;
 
 public final class WorldEventPolicyTest {
     private static final int PERIOD = 200;

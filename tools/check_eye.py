@@ -45,7 +45,7 @@ for mark in ('RIFT_SURVIVAL_SUMMON','RIFT_PICKUP_ADV','RIFT_RESTORED'):
     assert mark in prod
 hp=list(map(int,re.findall(r'RIFT_HP (\d+)',prod)))
 assert len(hp)>2 and max(hp)>80>min(hp) and hp==sorted(hp,reverse=True)
-assert hashlib.sha256((root/'artifacts/riftbound-0.4.0.jar').read_bytes()).hexdigest() in prod
+assert hashlib.sha256((root/'artifacts/riftstrata-0.4.0.jar').read_bytes()).hexdigest() in prod
 print('PASS packaged Forge summon, HP samples, loot and advancement after reload')
 
 waves=log('waves')

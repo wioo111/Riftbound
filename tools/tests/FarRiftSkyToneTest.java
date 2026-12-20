@@ -1,4 +1,4 @@
-package dev.riftbound.client;
+package dev.riftstrata.client;
 
 public final class FarRiftSkyToneTest {
     private static void check(boolean value) { if(!value) throw new AssertionError(); }

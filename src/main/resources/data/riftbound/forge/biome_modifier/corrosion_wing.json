@@ -1,5 +1,0 @@
-{
-  "type": "forge:add_spawns",
-  "biomes": "riftbound:corruption",
-  "spawners": { "type": "riftbound:corrosion_wing", "weight": 7, "minCount": 1, "maxCount": 1 }
-}

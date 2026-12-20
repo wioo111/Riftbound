@@ -2,7 +2,7 @@
 from pathlib import Path
 import json,subprocess
 root=Path(__file__).resolve().parents[1]
-assets='src/main/resources/assets/riftbound/'
+assets='src/main/resources/assets/riftstrata/'
 baseline='db7fe7bea28f3ccd403c1b5a2ddb69a3ae6d91f52d4a8adbe1d535ef5a99c5fa'
 def old(p): return subprocess.check_output(['git','show',f'{baseline}:{assets+p}'],cwd=root)
 def now(p):return (root/(assets+p)).read_bytes()

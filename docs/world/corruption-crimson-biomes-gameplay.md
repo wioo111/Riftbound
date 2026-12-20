@@ -47,7 +47,7 @@ remaining item, and another actual use.
 ## F3 screenshot scope
 
 The second run captured a real Forge desktop framebuffer at 1120×700
-showing a readable Biome: riftbound:corruption at block (-224,0,272);
+showing a readable Biome: riftstrata:corruption at block (-224,0,272);
 PNG SHA-256 bcc41e9b58862817914aec1441a3fac124ab8f6c4a0aaa6a9e0905d1575372cb.
 The screenshot was visually checked. The separate Crimson screenshot did
 not complete because the capture driver read an asynchronous PNG too early
@@ -66,7 +66,7 @@ the same single remaining bloody spine was still in hand. The previous
 early/too-distant unsuccessful queries remain recorded above.
 
 After this interaction, a spectator-mode shot of the actual Forge F3
-renderer showed a readable Biome: riftbound:crimson at (-527,-30,33), the
+renderer showed a readable Biome: riftstrata:crimson at (-527,-30,33), the
 Brain of Cthulhu bar, and the actual target entity. The 1120×700 PNG was
 visually inspected. SHA-256 2f5453b2b01fdef45b2b9307cdeb6f6efe260e580ae076a8e102212ba1d0acf6.
 The client/integrated server saved all dimensions and exited 0. This supports

@@ -36,12 +36,12 @@ def fixture(path,omit=None,add=None,replace=None):
 
 
 fail(baseline,"Outer JAR SHA",digest="0"*64)
-fail(baseline,"exactly one Riftbound mod",mod_version="0.25.0")
+fail(baseline,"exactly one Riftstrata mod",mod_version="0.25.0")
 fail(baseline,"Every new Boss",exclude={})
 with TemporaryDirectory() as d:
     root=Path(d)
     p=root/"missing.jar"
-    fixture(p,omit="data/riftbound/loot_tables/entities/king_slime.json")
+    fixture(p,omit="data/riftstrata/loot_tables/entities/king_slime.json")
     fail(p,"king_slime: missing or incomplete")
     p=root/"stowaway.jar"
     fixture(p,add={"test-asset.stl":b"static QA marker"})
@@ -53,7 +53,7 @@ with TemporaryDirectory() as d:
     fixture(p,replace={GECKOLIB_PATH:b"not a dependency"})
     fail(p,"GeckoLib pin mismatch")
     p=root/"partial-boss.jar"
-    fixture(p,add={"data/riftbound/loot_tables/entities/wall_of_flesh.json":b'{"pools":[]}'})
+    fixture(p,add={"data/riftstrata/loot_tables/entities/wall_of_flesh.json":b'{"pools":[]}'})
     fail(p,"wall_of_flesh: excluded but present")
     only_wall={k:v for k,v in exclusions.items() if k!="wall_of_flesh"}
     fail(p,"wall_of_flesh: missing or incomplete",ship=["wall_of_flesh"],exclude=only_wall)
@@ -63,26 +63,26 @@ with TemporaryDirectory() as d:
         fixture(p,add={"META-INF/mods.toml":b"duplicate synthetic control"})
     fail(p,"Duplicate archive member")
     for name,member,message in [
-        ("orphan-model","assets/riftbound/geo/wall_of_flesh.geo.json","excluded but present"),
-        ("orphan-module","dev/riftbound/wall/WallContent.class","excluded but owned content"),
-        ("qa-class","dev/riftbound/qa/PrivateSmoke.class","Known raw model/editor"),
-        ("wall-renderer","dev/riftbound/client/WallOfFleshRenderer$Model.class","excluded but owned content"),
-        ("wall-advancement","data/riftbound/advancements/wall_stilled.json","excluded but owned content"),
+        ("orphan-model","assets/riftstrata/geo/wall_of_flesh.geo.json","excluded but present"),
+        ("orphan-module","dev/riftstrata/wall/WallContent.class","excluded but owned content"),
+        ("qa-class","dev/riftstrata/qa/PrivateSmoke.class","Known raw model/editor"),
+        ("wall-renderer","dev/riftstrata/client/WallOfFleshRenderer$Model.class","excluded but owned content"),
+        ("wall-advancement","data/riftstrata/advancements/wall_stilled.json","excluded but owned content"),
     ]:
         p=root/f"{name}.jar"
         fixture(p,add={member:b"static audit fixture"})
         fail(p,message)
     for entry,key,data in [
-        ("lang/en_us.json","subtitles.riftbound.wall.strike","stray caption"),
+        ("lang/en_us.json","subtitles.riftstrata.wall.strike","stray caption"),
         ("sounds.json","wall.strike",{"sounds":[]}),
         ("sounds.json","matriarch_warning",{"sounds":[]}),
-        ("lang/en_us.json","subtitles.riftbound.court_lord.chime","stray caption"),
+        ("lang/en_us.json","subtitles.riftstrata.court_lord.chime","stray caption"),
     ]:
         p=root/(key+".jar")
-        member="assets/riftbound/"+entry
+        member="assets/riftstrata/"+entry
         with ZipFile(baseline) as b:
             mapping=json.loads(b.read(member))
         mapping[key]=data
         fixture(p,replace={member:json.dumps(mapping).encode()})
         fail(p,"excluded but owned content")
-print("Riftbound archive inventory: actual historical baseline and 19 negative controls pass.")
+print("Riftstrata archive inventory: actual historical baseline and 19 negative controls pass.")

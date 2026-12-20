@@ -1,6 +1,6 @@
 # 月亮领主：正式包验收记录
 
-**范围：通过脚本化正式客户端的部位、核心、结算与存档验收。** 服务端运行 Minecraft 1.20.1 / Forge 47.3.0，Java 17，客户端只安装 Riftbound 正式包与 GeckoLib Forge 4.8.6。验收源提交：`5fd74fe121e02de2fab84ba403813bb4c75e864553cf335eacf5862db485ca16`；正式包 SHA-256：`3b4a9f4c5584d7372bd39c71f6bcbdae838ae7e5cd1bacf926b23f810c88e042`。本记录没有修改生产代码与资源。
+**范围：通过脚本化正式客户端的部位、核心、结算与存档验收。** 服务端运行 Minecraft 1.20.1 / Forge 47.3.0，Java 17，客户端只安装 Riftstrata 正式包与 GeckoLib Forge 4.8.6。验收源提交：`5fd74fe121e02de2fab84ba403813bb4c75e864553cf335eacf5862db485ca16`；正式包 SHA-256：`3b4a9f4c5584d7372bd39c71f6bcbdae838ae7e5cd1bacf926b23f810c88e042`。本记录没有修改生产代码与资源。
 
 ## 六种破眼顺序：72/72
 

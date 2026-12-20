@@ -138,7 +138,7 @@ for i in range(5):
         for off,width,height,color in [(0,w,w,[143,16,33]),(.5,w-1,w,[215,35,46])]:
             cube(key,[x+off,20+y+off,(z0+z1)/2],[width,height,z1-z0],[color,color])
         parent=key
-desc=dict(identifier='geometry.riftbound.eye_of_cthulhu',texture_width=1024,texture_height=1024,
+desc=dict(identifier='geometry.riftstrata.eye_of_cthulhu',texture_width=1024,texture_height=1024,
           visible_bounds_width=10,visible_bounds_height=10,visible_bounds_offset=[0,1,0])
 save('geo/eye_of_cthulhu.geo.json',{'format_version':'1.12.0','minecraft:geometry':[dict(description=desc,bones=list(bones.values()))]})
 for i,suffix in enumerate(['','_maw']):

@@ -9,7 +9,7 @@ import subprocess
 import wave
 
 RATE=24000
-ROOT=Path(__file__).resolve().parents[1]/'src/main/resources/assets/riftbound/sounds/ambient/far_rift'
+ROOT=Path(__file__).resolve().parents[1]/'src/main/resources/assets/riftstrata/sounds/ambient/far_rift'
 SPECS={
  'sky_isles': (68_208,3.6,[(420,1190,.75),(930,2010,.20)],.027),
  'void_wastes': (68_309,4.2,[(105,310,.74),(210,485,.22)],.023),

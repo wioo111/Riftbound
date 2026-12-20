@@ -18,4 +18,4 @@
 
 裂隙波以 [0.3.1 实机记录](../../../evidence/v0.3.1/) 验证，俯冲以 0.3.0 证据保留。
 
-[状态机](../../../src/main/java/dev/riftbound/combat/RayEncounter.java) · [裂隙几何](../../../src/main/java/dev/riftbound/combat/RiftWave.java)
+[状态机](../../../src/main/java/dev/riftstrata/combat/RayEncounter.java) · [裂隙几何](../../../src/main/java/dev/riftstrata/combat/RiftWave.java)

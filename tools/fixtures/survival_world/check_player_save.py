@@ -14,7 +14,7 @@ import json
 import nbtlib
 
 
-KEY = "riftbound:player_progression"
+KEY = "riftstrata:player_progression"
 
 
 def verify(ok, message):

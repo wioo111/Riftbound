@@ -1,6 +1,0 @@
-{
-  "type": "forge:add_features",
-  "biomes": "minecraft:lush_caves",
-  "features": "riftbound:lush_life_crystal",
-  "step": "underground_decoration"
-}

@@ -26,8 +26,8 @@ SPECIES = {
     "lost_sentinel": ("shattered_court", "void_wastes"),
     "court_guard": ("shattered_court",),
 }
-BIOMES = {f"riftbound:far_rift_{b}" for value in SPECIES.values() for b in value}
-DIMENSION = Path("dimensions/riftbound/far_rift")
+BIOMES = {f"riftstrata:far_rift_{b}" for value in SPECIES.values() for b in value}
+DIMENSION = Path("dimensions/riftstrata/far_rift")
 AIR = {"minecraft:air", "minecraft:cave_air", "minecraft:void_air"}
 LIQUID = {"minecraft:water", "minecraft:lava", "minecraft:bubble_column"}
 MAX_RAW = 16 * 1024 * 1024
@@ -189,7 +189,7 @@ def collect(world, centers, radius, min_y, height):
         counts["saved_entity_chunks"] += 1
         for e in record.get("Entities",[]):
             key = e.get("id","")
-            if not key.startswith("riftbound:") or key.split(":",1)[1] not in SPECIES:
+            if not key.startswith("riftstrata:") or key.split(":",1)[1] not in SPECIES:
                 continue
             name = key.split(":",1)[1]
             uid = normal_uuid(e)
@@ -199,7 +199,7 @@ def collect(world, centers, radius, min_y, height):
             bx,by,bz = (floor(v) for v in p)
             local = terrain.get((bx//16,bz//16))
             b = local.biome(bx,by,bz) if local is not None else None
-            match = None if b is None else b in {f"riftbound:far_rift_{bb}" for bb in SPECIES[name]}
+            match = None if b is None else b in {f"riftstrata:far_rift_{bb}" for bb in SPECIES[name]}
             sample = {"species":name,"uuid":uid,"position":p,"entity_chunk":[x,z],"exact_saved_biome":b,
                       "current_position_in_spawn_biome":match,"health":e.get("Health")}
             for marker in ("CruiseAnchor","PatrolPost","PatrolPhase","LeftHanded"):
@@ -217,16 +217,16 @@ def jar_meta(path):
         return None
     with ZipFile(path) as archive:
         names=set(archive.namelist())
-        dim="data/riftbound/dimension_type/far_rift.json"
+        dim="data/riftstrata/dimension_type/far_rift.json"
         span = json.loads(archive.read(dim)) if dim in names else {"min_y":0,"height":128}
         present = {}
         for key in SPECIES:
-            p=f"data/riftbound/forge/biome_modifier/{key}_spawns.json"
+            p=f"data/riftstrata/forge/biome_modifier/{key}_spawns.json"
             if p in names:
                 present[key] = json.loads(archive.read(p))
         return {"file":path.name,"sha256":digest(path),"dimension_type_present":dim in names,
                 "min_y":span["min_y"],"height":span["height"],"packaged_add_spawns":present,
-                "contains_species_registration_class":"dev/riftbound/world/riftlife/RiftLife.class" in names}
+                "contains_species_registration_class":"dev/riftstrata/world/riftlife/RiftLife.class" in names}
 
 
 def command_receipt(path):

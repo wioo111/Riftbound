@@ -1,5 +1,5 @@
 """Recompress a verified production JAR without changing the source tree.
-Build-only requirements: pyoxipng 9.1.1, Pillow. Run before package_riftbound_single.py.
+Build-only requirements: pyoxipng 9.1.1, Pillow. Run before package_riftstrata_single.py.
 """
 import io, json, sys, re, zipfile, copy, zlib, hashlib
 from pathlib import Path

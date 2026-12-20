@@ -21,10 +21,10 @@ def function(name, content):
     write(f"data/deerlab/functions/{name}.mcfunction", content)
 
 
-live = "@e[type=riftbound:deerclops,nbt={Corpse:0b},limit=1]"
-body = "@e[type=riftbound:deerclops,nbt={Corpse:1b},limit=1]"
-revived = "@e[type=riftbound:deerclops,nbt={Revived:1b},limit=1]"
-natural = "@e[type=riftbound:deerclops,nbt={Corpse:0b,WinterEvent:1b}]"
+live = "@e[type=riftstrata:deerclops,nbt={Corpse:0b},limit=1]"
+body = "@e[type=riftstrata:deerclops,nbt={Corpse:1b},limit=1]"
+revived = "@e[type=riftstrata:deerclops,nbt={Revived:1b},limit=1]"
+natural = "@e[type=riftstrata:deerclops,nbt={Corpse:0b,WinterEvent:1b}]"
 write("pack.mcmeta", '{"pack":{"pack_format":15,"description":"Disposable deer architecture scenario"}}')
 for event in ("load", "tick"):
     write(f"data/minecraft/tags/functions/{event}.json", f'{{"values":["deerlab:{event}"]}}')
@@ -68,7 +68,7 @@ execute if entity {natural} run scoreboard players add #combat deerlab 1
 execute if score #combat deerlab matches 1 run say SNOW_INVASION
 execute if score #combat deerlab matches 1 run tp {live} 0.5 64 5.5 180 0
 execute if score #combat deerlab matches 50 run data merge entity {live} {{Health:60.0f}}
-execute if score #combat deerlab matches 115 if entity @e[type=riftbound:deerclops,nbt={{Enraged:1b}}] run say RAGE
+execute if score #combat deerlab matches 115 if entity @e[type=riftstrata:deerclops,nbt={{Enraged:1b}}] run say RAGE
 execute if score #combat deerlab matches 118 if block 2 64 2 chest if block 3 64 2 oak_fence run say RULE_PROTECTED
 execute if score #combat deerlab matches 120 as @p at @s run damage {live} 300 minecraft:player_attack by @s
 execute if score #combat deerlab matches 120 run scoreboard players set #combat deerlab 121
@@ -80,7 +80,7 @@ scoreboard players set #combat deerlab 122
 tp {body} 0.5 64 3.0 180 0
 tp @p 0.5 64 0.5 0 12
 data get entity {body} UUID
-execute if entity @p[advancements={{riftbound:long_winter=true}}] run say FIRST_KILL_ADVANCEMENT
+execute if entity @p[advancements={{riftstrata:long_winter=true}}] run say FIRST_KILL_ADVANCEMENT
 say CRYSTAL_READY
 """)
 function("revived", f"""

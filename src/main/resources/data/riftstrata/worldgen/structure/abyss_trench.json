@@ -1,0 +1,7 @@
+{
+  "type": "riftstrata:abyss_trench",
+  "biomes": "#riftstrata:has_structure/abyss_trench",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none"
+}

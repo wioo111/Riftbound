@@ -22,7 +22,7 @@ import zlib
 from check_abyss import nbt_lite
 from abyss import BELLS, LIFT, TIDE_CORE, TIDE_GAP, THERMAL_CACHE
 
-STRUCTURE = "riftbound:abyss_trench"
+STRUCTURE = "riftstrata:abyss_trench"
 class Regions:
     def __init__(self, folder):
         self.folder=folder
@@ -94,7 +94,7 @@ def record_structure(instance,seed,origin):
     if size!=[31,53,29] or str(child["rotation"]).upper()!="NONE":
         raise RuntimeError(f"Unexpected piece: {box}")
     variant=str(child["pool_element"]["location"])
-    if variant not in ("riftbound:abyss/trench","riftbound:abyss/thermal"):
+    if variant not in ("riftstrata:abyss/trench","riftstrata:abyss/thermal"):
         raise RuntimeError(f"Unexpected template: {variant}")
     positions={
         "surface_mast":((2,52,14),"sea_lantern"),

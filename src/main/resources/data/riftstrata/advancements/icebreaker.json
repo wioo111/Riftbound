@@ -1,0 +1,33 @@
+{
+  "parent": "minecraft:adventure/root",
+  "display": {
+    "icon": {
+      "item": "riftstrata:glacier_heart"
+    },
+    "title": {
+      "translate": "riftstrata.kill.title"
+    },
+    "description": {
+      "translate": "riftstrata.kill.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": true
+  },
+  "criteria": {
+    "kill": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "riftstrata:froststone_guardian"
+        }
+      }
+    }
+  },
+  "rewards": {
+    "recipes": [
+      "riftstrata:rimeblade"
+    ]
+  }
+}

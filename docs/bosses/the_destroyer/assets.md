@@ -6,7 +6,7 @@
 
 ## 0.15.0 出场
 
-机关头钻出，装甲错位锁定，脊刺与信号灯启动。独立片段 `arrival.machine`，40 tick，配套声音 `riftbound:arrival_machine`（逐级齿轮和放电）。沿用本档案的既有模型与骨架。新增关键帧和单声道合成音由 [arrivals.py](../../../tools/arrivals.py) 定义，未引入外部录音或新模型。[玩家指南](../../ARRIVALS_0.15.md)。
+机关头钻出，装甲错位锁定，脊刺与信号灯启动。独立片段 `arrival.machine`，40 tick，配套声音 `riftstrata:arrival_machine`（逐级齿轮和放电）。沿用本档案的既有模型与骨架。新增关键帧和单声道合成音由 [arrivals.py](../../../tools/arrivals.py) 定义，未引入外部录音或新模型。[玩家指南](../../ARRIVALS_0.15.md)。
 
 ## 0.15.1 召唤光效
 

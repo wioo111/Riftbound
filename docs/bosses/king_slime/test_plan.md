@@ -6,7 +6,7 @@
 
 ## 本轮实际记录（2026-12-18）
 
-正式功能代码提交 `5fd5e3ecc24d6f90a8a08973348b12218a7e99f1800314623a9b357285d11220`，重映射归档 `riftbound-0.7.1-dev.jar`，SHA-256 `1b808cf277096828b90a365f5dc7feb6af439ef48c065c6bd38e855d0c7dae09`。当前分支沿用基线版本号，合并版统一编号。Java 17 下 `python tools/verify_bosses.py build`、`python tools/verify_bosses.py history` 均退出 0；单项检查通过 284 条规则断言及正式包内资源逐字节核对。
+正式功能代码提交 `5fd5e3ecc24d6f90a8a08973348b12218a7e99f1800314623a9b357285d11220`，重映射归档 `riftstrata-0.7.1-dev.jar`，SHA-256 `1b808cf277096828b90a365f5dc7feb6af439ef48c065c6bd38e855d0c7dae09`。当前分支沿用基线版本号，合并版统一编号。Java 17 下 `python tools/verify_bosses.py build`、`python tools/verify_bosses.py history` 均退出 0；单项检查通过 284 条规则断言及正式包内资源逐字节核对。
 
 ### 发现并修复：伤害触发的原版小史莱姆属性
 
@@ -18,8 +18,8 @@
 
 隔离平地世界，仅安装上述生产 JAR 和 GeckoLib Forge 4.8.6，没有玩家接入。如下指令用途是构建平地/加载测试区、发出一笔服务器伤害，不属于游戏常驻逻辑：
 
-1. 在干燥石地 `/summon riftbound:king_slime` 创建测试实体，读取 140 HP。
-2. 对唯一测试实体运行 `/damage … 50 minecraft:generic`。成功执行，剩 90 HP；跨过两道阈值，观测到 4 只 `riftbound:crown_slime`，`CrownBroodWave=3`。
+1. 在干燥石地 `/summon riftstrata:king_slime` 创建测试实体，读取 140 HP。
+2. 对唯一测试实体运行 `/damage … 50 minecraft:generic`。成功执行，剩 90 HP；跨过两道阈值，观测到 4 只 `riftstrata:crown_slime`，`CrownBroodWave=3`。
 3. 刷新保存并停服，重新启动同一世界；测试实体数仍为 1，直接读取并逐项比对 UUID 四个整数完全相同，`CrownBroodWave=3`。
 4. 命令击杀测试 Boss，等待实体退出时间；同时查询小史莱姆和 Boss 均为空；再次保存停服。两次服务器进程均退出 0。
 

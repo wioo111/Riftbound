@@ -5,8 +5,8 @@ from locale_source import read_locales
 from PIL import Image, ImageDraw
 
 ROOT = Path(__file__).resolve().parents[1] / "src/main/resources"
-ASSETS = ROOT / "assets/riftbound"
-DATA = ROOT / "data/riftbound"
+ASSETS = ROOT / "assets/riftstrata"
+DATA = ROOT / "data/riftstrata"
 
 
 def write(root, name, content):
@@ -91,7 +91,7 @@ def art():
         draw_sprite("item/" + name, silhouette)
         parent = "handheld" if name.endswith("staff") or name in {"iris_focus", "rift_wing"} else "generated"
         write(ASSETS, "models/item/" + name,
-              {"parent": "minecraft:item/" + parent, "textures": {"layer0": "riftbound:item/" + name}})
+              {"parent": "minecraft:item/" + parent, "textures": {"layer0": "riftstrata:item/" + name}})
 
     mask = [(3, 0), (4, 0), (5, 2), (7, 3), (7, 4), (5, 5), (5, 7),
             (3, 6), (1, 7), (1, 5), (0, 4), (0, 3), (2, 2)]
@@ -154,16 +154,16 @@ def art():
         if tilt:
             element["rotation"] = {"origin": [(x0 + x1) / 2, y0, (z0 + z1) / 2], "axis": "z", "angle": tilt, "rescale": False}
         elements.append(element)
-    block = "riftbound:block/life_crystal_block"
+    block = "riftstrata:block/life_crystal_block"
     write(ASSETS, "models/block/life_crystal_block", {"parent": "minecraft:block/block",
-        "textures": {"particle": "riftbound:block/life_crystal_facet", "rock": "riftbound:block/life_crystal_base",
-                     "gem": "riftbound:block/life_crystal_facet"}, "elements": elements})
+        "textures": {"particle": "riftstrata:block/life_crystal_facet", "rock": "riftstrata:block/life_crystal_base",
+                     "gem": "riftstrata:block/life_crystal_facet"}, "elements": elements})
     write(ASSETS, "models/item/life_crystal_block", {"parent": block})
     write(ASSETS, "blockstates/life_crystal_block", {"variants": {"": {"model": block}}})
 
 
 def resource_id(name):
-    return name if ":" in name else "riftbound:" + name
+    return name if ":" in name else "riftstrata:" + name
 
 
 def recipes():
@@ -199,8 +199,8 @@ def recipes():
     for item in ("life_crystal", "mana_crystal"):
         write(DATA, "advancements/" + item + "_used", {
             "display": {"icon": {"item": resource_id(item)},
-                        "title": {"translate": "advancement.riftbound." + item},
-                        "description": {"translate": "advancement.riftbound." + item + ".desc"},
+                        "title": {"translate": "advancement.riftstrata." + item},
+                        "description": {"translate": "advancement.riftstrata." + item + ".desc"},
                         "background": "minecraft:textures/block/deepslate.png", "frame": "task",
                         "show_toast": True, "announce_to_chat": True, "hidden": True},
             "criteria": {"used": {"trigger": "minecraft:impossible"}}})
@@ -218,14 +218,14 @@ def worldgen():
             {"type": "minecraft:item", "name": resource_id(name), "conditions": [silk]},
             {"type": "minecraft:item", "name": resource_id("life_crystal"),
              "conditions": [{"condition": "minecraft:survives_explosion"}]}]}]}]})
-    write(DATA, "worldgen/configured_feature/life_crystal", {"type": "riftbound:life_crystal", "config": {}})
+    write(DATA, "worldgen/configured_feature/life_crystal", {"type": "riftstrata:life_crystal", "config": {}})
     for key, count, low, high, biomes in [
         ("life_crystal", 3, -54, 32, "#minecraft:is_overworld"),
         ("deep_life_crystal", 3, -54, -16, "#minecraft:is_overworld"),
         ("lush_life_crystal", 4, -52, 24, "minecraft:lush_caves"),
     ]:
         write(DATA, "worldgen/placed_feature/" + key, {
-            "feature": "riftbound:life_crystal", "placement": [{"type": "minecraft:count", "count": count},
+            "feature": "riftstrata:life_crystal", "placement": [{"type": "minecraft:count", "count": count},
             {"type": "minecraft:in_square"}, {"type": "minecraft:height_range", "height": {
             "type": "minecraft:uniform", "min_inclusive": {"absolute": low}, "max_inclusive": {"absolute": high}}},
             {"type": "minecraft:biome"}]})
@@ -234,77 +234,77 @@ def worldgen():
 
     tables = {"abandoned_mineshaft": .16, "stronghold_corridor": .12, "simple_dungeon": .14}
     write(ROOT / "data/forge/loot_modifiers", "global_loot_modifiers",
-          {"replace": False, "entries": ["riftbound:life_crystal_" + chest for chest in tables]})
+          {"replace": False, "entries": ["riftstrata:life_crystal_" + chest for chest in tables]})
     for chest, chance in tables.items():
-        write(DATA, "loot_modifiers/life_crystal_" + chest, {"type": "riftbound:life_crystal", "conditions": [
+        write(DATA, "loot_modifiers/life_crystal_" + chest, {"type": "riftstrata:life_crystal", "conditions": [
             {"condition": "forge:loot_table_id", "loot_table_id": "minecraft:chests/" + chest},
             {"condition": "minecraft:random_chance", "chance": chance}]})
 
 
 STRINGS = {
-    "item.riftbound.life_crystal": ("生命水晶", "Life Crystal"),
-    "block.riftbound.life_crystal_block": ("生命水晶簇", "Life Crystal Cluster"),
-    "item.riftbound.mana_crystal": ("魔力水晶", "Mana Crystal"),
-    "item.riftbound.fallen_star": ("坠星", "Fallen Star"),
-    "item.riftbound.amethyst_staff": ("紫晶法杖", "Amethyst Staff"),
-    "item.riftbound.starlight_staff": ("星辉法杖", "Starlight Staff"),
-    "item.riftbound.rift_wing": ("流风鳐翅", "Riftwind Wing"),
-    "item.riftbound.iris_focus": ("寻影虹瞳", "Watcher Iris"),
-    "item.riftbound.amethyst_bolt": ("紫晶魔弹", "Amethyst Bolt"),
-    "item.riftbound.starlight_bolt": ("星辉魔弹", "Starlight Bolt"),
-    "entity.riftbound.magic_bolt": ("魔弹", "Magic Bolt"),
-    "entity.riftbound.falling_star": ("正在坠落的星光", "Falling Starlight"),
-    "item.riftbound.amethyst_staff.hint": ("右键发射紫晶弹 · %s 魔力", "Use: fire an arcing amethyst bolt · %s MP"),
-    "item.riftbound.starlight_staff.hint": ("右键远射星光，命中后溅射 · %s 魔力", "Use: fire a long-range splash bolt · %s MP"),
-    "item.riftbound.rift_wing.hint": ("离地右键向前推进 · %s 魔力；每次离地一次", "Use while airborne: forward burst · %s MP; once per jump"),
-    "item.riftbound.iris_focus.hint": ("右键标出 22 格内的敌人 · %s 魔力", "Use: outline hostiles within 22 blocks · %s MP"),
-    "riftbound.progression.iris_night": ("潜行右键获得 60 秒夜视 · 0 魔力", "Sneak + use: night vision for 60s · 0 MP"),
-    "riftbound.progression.iris_shared_cooldown": ("两种用法共用冷却：感知 8 秒，夜视 90 秒", "Modes share a cooldown: sense 8s, night vision 90s"),
-    "riftbound.progression.iris_already_lit": ("现有夜视更久，无需重新施放", "Your existing night vision lasts longer; nothing spent."),
-    "item.riftbound.night_iris.hint": ("右键获得 60 秒夜视 · 0 魔力", "Use: night vision for 60s · 0 MP"),
-    "riftbound.progression.night_iris_upgrade": ("配方书：寻影虹瞳保留夜视；感知需 25 魔力（节流可减免）", "Recipe Book: Seeking Iris keeps night vision; sense costs 25 MP before Efficiency"),
-    "item.riftbound.glacier_heart.hint": ("配方书：制作能释放霜风的凛冬裂刃", "Recipe Book: craft a frostwind Rimeblade"),
-    "item.riftbound.rift_fin.hint": ("配方书：制作空中推进用的流风鳐翅", "Recipe Book: craft Rift Wings for air dashes"),
-    "item.riftbound.shadow_scale.hint": ("配方书：1 片配铁锭和红石可做机械蠕虫；9 片也可合成 1 颗钻石", "Recipe Book: use one scale with iron and redstone for a Mechanical Worm, or nine scales for one diamond"),
-    "item.riftbound.deerclops_eyeball.hint": ("配方书：制作减轻冻伤的眼球伞", "Recipe Book: craft an Eyebrella for frost protection"),
-    "item.riftbound.sky_lure.hint": ("主世界黄昏（11000–13999），在 Y≥100 的露天地面使用。", "Use on open Overworld ground at Y 100+ at dusk (11000–13999)."),
-    "item.riftbound.suspicious_lens.hint": ("主世界夜间，露天仰望至少 30° 后使用。", "At night in the Overworld, look up at least 30° under open sky."),
-    "item.riftbound.worm_food.hint": ("前往主世界腐化之地，在裂谷附近站稳后使用。", "Stand on solid ground in the Overworld Corruption biome near a rift."),
-    "item.riftbound.hostile_flare.hint": ("主世界寒冷地带，夜间在露天地面站稳使用。", "Stand outside in a cold Overworld climate at night."),
-    "item.riftbound.eyebrella.hint": ("拿在手里防冻；下雨露天时短暂加速", "Hold to prevent freezing; move faster in rain"),
-    "item.riftbound.fallen_star.hint": ("配方书：制作魔力水晶或星辉法杖；也能酿造魔力药水", "Recipe Book: craft Mana Crystals or a Starlight Staff; also used in brewing"),
-    "riftbound.progression.frost_hint": ("潜行右键释放更远、更宽的霜风 · %s 魔力", "Sneak + use: longer, wider frostwind · %s MP"),
-    "riftbound.progression.life_hint": ("右键永久增加 1 颗心，最多 10 次", "Use to permanently gain one heart, up to ten times"),
-    "riftbound.progression.mana_hint": ("右键永久增加 20 魔力，最多 9 次", "Use to permanently gain 20 MP, up to nine times"),
-    "riftbound.progression.life_full_hint": ("生命成长满阶后右键不会消耗水晶", "At the growth limit, use does not consume the crystal"),
-    "riftbound.progression.mana_full_hint": ("满阶后不会消耗；可用于酿造魔力扩容药水", "At the growth limit, use does not consume it; brew Mana Expansion instead"),
-    "riftbound.progression.life_grown": ("生命上限提高至 %s", "Maximum health increased to %s"),
-    "riftbound.progression.mana_grown": ("魔力上限提高至 %s", "Maximum mana increased to %s"),
-    "riftbound.progression.life_limit": ("已达到生命水晶使用上限", "Life Crystal limit reached"),
-    "riftbound.progression.mana_limit": ("已达到魔力水晶使用上限", "Mana Crystal limit reached"),
-    "riftbound.progression.insufficient": ("魔力不足，需要 %s 魔力", "Not enough mana. Requires %s MP."),
-    "riftbound.progression.spell_cost": ("每次施法消耗 %s 魔力", "%s MP per cast"),
-    "riftbound.progression.wing_ground": ("着地后重新起跳，才能再次借风", "Land and jump again to catch another gust"),
-    "advancement.riftbound.life_crystal": ("洞窟心跳", "Heart of the Cave"),
-    "advancement.riftbound.life_crystal.desc": ("使用第一颗生命水晶", "Use your first Life Crystal"),
-    "advancement.riftbound.mana_crystal": ("手中的星光", "Starlight in Hand"),
-    "advancement.riftbound.mana_crystal.desc": ("使用第一颗魔力水晶", "Use your first Mana Crystal"),
-    **{"enchantment.riftbound." + key: value for key, value in {
+    "item.riftstrata.life_crystal": ("生命水晶", "Life Crystal"),
+    "block.riftstrata.life_crystal_block": ("生命水晶簇", "Life Crystal Cluster"),
+    "item.riftstrata.mana_crystal": ("魔力水晶", "Mana Crystal"),
+    "item.riftstrata.fallen_star": ("坠星", "Fallen Star"),
+    "item.riftstrata.amethyst_staff": ("紫晶法杖", "Amethyst Staff"),
+    "item.riftstrata.starlight_staff": ("星辉法杖", "Starlight Staff"),
+    "item.riftstrata.rift_wing": ("流风鳐翅", "Riftwind Wing"),
+    "item.riftstrata.iris_focus": ("寻影虹瞳", "Watcher Iris"),
+    "item.riftstrata.amethyst_bolt": ("紫晶魔弹", "Amethyst Bolt"),
+    "item.riftstrata.starlight_bolt": ("星辉魔弹", "Starlight Bolt"),
+    "entity.riftstrata.magic_bolt": ("魔弹", "Magic Bolt"),
+    "entity.riftstrata.falling_star": ("正在坠落的星光", "Falling Starlight"),
+    "item.riftstrata.amethyst_staff.hint": ("右键发射紫晶弹 · %s 魔力", "Use: fire an arcing amethyst bolt · %s MP"),
+    "item.riftstrata.starlight_staff.hint": ("右键远射星光，命中后溅射 · %s 魔力", "Use: fire a long-range splash bolt · %s MP"),
+    "item.riftstrata.rift_wing.hint": ("离地右键向前推进 · %s 魔力；每次离地一次", "Use while airborne: forward burst · %s MP; once per jump"),
+    "item.riftstrata.iris_focus.hint": ("右键标出 22 格内的敌人 · %s 魔力", "Use: outline hostiles within 22 blocks · %s MP"),
+    "riftstrata.progression.iris_night": ("潜行右键获得 60 秒夜视 · 0 魔力", "Sneak + use: night vision for 60s · 0 MP"),
+    "riftstrata.progression.iris_shared_cooldown": ("两种用法共用冷却：感知 8 秒，夜视 90 秒", "Modes share a cooldown: sense 8s, night vision 90s"),
+    "riftstrata.progression.iris_already_lit": ("现有夜视更久，无需重新施放", "Your existing night vision lasts longer; nothing spent."),
+    "item.riftstrata.night_iris.hint": ("右键获得 60 秒夜视 · 0 魔力", "Use: night vision for 60s · 0 MP"),
+    "riftstrata.progression.night_iris_upgrade": ("配方书：寻影虹瞳保留夜视；感知需 25 魔力（节流可减免）", "Recipe Book: Seeking Iris keeps night vision; sense costs 25 MP before Efficiency"),
+    "item.riftstrata.glacier_heart.hint": ("配方书：制作能释放霜风的凛冬裂刃", "Recipe Book: craft a frostwind Rimeblade"),
+    "item.riftstrata.rift_fin.hint": ("配方书：制作空中推进用的流风鳐翅", "Recipe Book: craft Rift Wings for air dashes"),
+    "item.riftstrata.shadow_scale.hint": ("配方书：1 片配铁锭和红石可做机械蠕虫；9 片也可合成 1 颗钻石", "Recipe Book: use one scale with iron and redstone for a Mechanical Worm, or nine scales for one diamond"),
+    "item.riftstrata.deerclops_eyeball.hint": ("配方书：制作减轻冻伤的眼球伞", "Recipe Book: craft an Eyebrella for frost protection"),
+    "item.riftstrata.sky_lure.hint": ("主世界黄昏（11000–13999），在 Y≥100 的露天地面使用。", "Use on open Overworld ground at Y 100+ at dusk (11000–13999)."),
+    "item.riftstrata.suspicious_lens.hint": ("主世界夜间，露天仰望至少 30° 后使用。", "At night in the Overworld, look up at least 30° under open sky."),
+    "item.riftstrata.worm_food.hint": ("前往主世界腐化之地，在裂谷附近站稳后使用。", "Stand on solid ground in the Overworld Corruption biome near a rift."),
+    "item.riftstrata.hostile_flare.hint": ("主世界寒冷地带，夜间在露天地面站稳使用。", "Stand outside in a cold Overworld climate at night."),
+    "item.riftstrata.eyebrella.hint": ("拿在手里防冻；下雨露天时短暂加速", "Hold to prevent freezing; move faster in rain"),
+    "item.riftstrata.fallen_star.hint": ("配方书：制作魔力水晶或星辉法杖；也能酿造魔力药水", "Recipe Book: craft Mana Crystals or a Starlight Staff; also used in brewing"),
+    "riftstrata.progression.frost_hint": ("潜行右键释放更远、更宽的霜风 · %s 魔力", "Sneak + use: longer, wider frostwind · %s MP"),
+    "riftstrata.progression.life_hint": ("右键永久增加 1 颗心，最多 10 次", "Use to permanently gain one heart, up to ten times"),
+    "riftstrata.progression.mana_hint": ("右键永久增加 20 魔力，最多 9 次", "Use to permanently gain 20 MP, up to nine times"),
+    "riftstrata.progression.life_full_hint": ("生命成长满阶后右键不会消耗水晶", "At the growth limit, use does not consume the crystal"),
+    "riftstrata.progression.mana_full_hint": ("满阶后不会消耗；可用于酿造魔力扩容药水", "At the growth limit, use does not consume it; brew Mana Expansion instead"),
+    "riftstrata.progression.life_grown": ("生命上限提高至 %s", "Maximum health increased to %s"),
+    "riftstrata.progression.mana_grown": ("魔力上限提高至 %s", "Maximum mana increased to %s"),
+    "riftstrata.progression.life_limit": ("已达到生命水晶使用上限", "Life Crystal limit reached"),
+    "riftstrata.progression.mana_limit": ("已达到魔力水晶使用上限", "Mana Crystal limit reached"),
+    "riftstrata.progression.insufficient": ("魔力不足，需要 %s 魔力", "Not enough mana. Requires %s MP."),
+    "riftstrata.progression.spell_cost": ("每次施法消耗 %s 魔力", "%s MP per cast"),
+    "riftstrata.progression.wing_ground": ("着地后重新起跳，才能再次借风", "Land and jump again to catch another gust"),
+    "advancement.riftstrata.life_crystal": ("洞窟心跳", "Heart of the Cave"),
+    "advancement.riftstrata.life_crystal.desc": ("使用第一颗生命水晶", "Use your first Life Crystal"),
+    "advancement.riftstrata.mana_crystal": ("手中的星光", "Starlight in Hand"),
+    "advancement.riftstrata.mana_crystal.desc": ("使用第一颗魔力水晶", "Use your first Mana Crystal"),
+    **{"enchantment.riftstrata." + key: value for key, value in {
         "mana_efficiency": ("节流", "Efficiency of Mana"), "mana_echo": ("回响", "Echo"),
         "mana_power": ("聚能", "Focus"), "mana_capacity": ("魔力扩容", "Mana Capacity"),
         "mana_leech": ("汲魔", "Mana Siphon")}.items()},
-    **{"effect.riftbound." + key: value for key, value in {
+    **{"effect.riftstrata." + key: value for key, value in {
         "mana_restoration": ("魔力恢复", "Mana Restoration"), "mana_sickness": ("魔力病", "Mana Sickness"),
         "mana_regeneration": ("魔力再生", "Mana Regeneration"), "mana_expansion": ("魔力扩容", "Mana Expansion")}.items()},
-    "entity.riftbound.crag_burrower": ("裂岩潜虫", "Crag Burrower"),
-    "entity.riftbound.corrosion_wing": ("腐蚀翼兽", "Corrosion Wing"),
-    "entity.riftbound.blood_sac_crawler": ("血囊爬虫", "Blood Sac Crawler"),
-    "entity.riftbound.crimson_hunter": ("猩红猎手", "Crimson Hunter"),
-    "entity.riftbound.lantern_jelly": ("灯笼水母", "Lantern Jelly"),
-    "entity.riftbound.abyss_stalker": ("深渊潜鲨", "Abyss Stalker"),
-    "entity.riftbound.wreck_hermit": ("沉船寄居蟹", "Wreck Hermit"),
-    "entity.riftbound.copper_sentinel": ("铜制巡守者", "Copper Sentinel"),
-    "entity.riftbound.ruin_scavenger": ("遗迹拾荒兽", "Ruin Scavenger"),
+    "entity.riftstrata.crag_burrower": ("裂岩潜虫", "Crag Burrower"),
+    "entity.riftstrata.corrosion_wing": ("腐蚀翼兽", "Corrosion Wing"),
+    "entity.riftstrata.blood_sac_crawler": ("血囊爬虫", "Blood Sac Crawler"),
+    "entity.riftstrata.crimson_hunter": ("猩红猎手", "Crimson Hunter"),
+    "entity.riftstrata.lantern_jelly": ("灯笼水母", "Lantern Jelly"),
+    "entity.riftstrata.abyss_stalker": ("深渊潜鲨", "Abyss Stalker"),
+    "entity.riftstrata.wreck_hermit": ("沉船寄居蟹", "Wreck Hermit"),
+    "entity.riftstrata.copper_sentinel": ("铜制巡守者", "Copper Sentinel"),
+    "entity.riftstrata.ruin_scavenger": ("遗迹拾荒兽", "Ruin Scavenger"),
 }
 
 

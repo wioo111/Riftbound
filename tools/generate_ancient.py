@@ -10,7 +10,7 @@ import json
 import struct
 import zlib
 
-ROOT = Path(__file__).resolve().parents[1] / "src/main/resources/data/riftbound"
+ROOT = Path(__file__).resolve().parents[1] / "src/main/resources/data/riftstrata"
 AIR = "air"
 BRICK = "deepslate_bricks"
 TILE = "deepslate_tiles"
@@ -75,15 +75,15 @@ class Build:
         self.box(tuple(x+1 for x in a),tuple(x-1 for x in b),AIR)
     def chest(self,x,y,z,table="archive"):
         self.put(x,y,z,"barrel",{"facing":"up","open":"false"},
-                 {"id":T("minecraft:barrel"),"LootTable":T("riftbound:chests/ancient/"+table)})
+                 {"id":T("minecraft:barrel"),"LootTable":T("riftstrata:chests/ancient/"+table)})
     def sign(self,x,y,z,text,angle="0"):
         lines=[json.dumps({"text":v},ensure_ascii=False,separators=(",",":")) for v in (text+["","","",""])[:4]]
         self.put(x,y,z,"spruce_sign",{"rotation":angle,"waterlogged":"false"},
             {"id":T("minecraft:sign"),"is_waxed":B(1),"front_text":C({"messages":L(8,lines),"color":T("yellow"),"has_glowing_text":B(1)})})
     def jigsaw(self,x,y,z,face,name="exit",target="entry",pool="minecraft:empty",final="minecraft:air"):
         self.put(x,y,z,"jigsaw",{"orientation":face},
-             {"id":T("minecraft:jigsaw"),"joint":T("aligned"),"name":T("riftbound:ancient/"+name),
-              "target":T("riftbound:ancient/"+target),"pool":T(pool),"final_state":T(final)})
+             {"id":T("minecraft:jigsaw"),"joint":T("aligned"),"name":T("riftstrata:ancient/"+name),
+              "target":T("riftstrata:ancient/"+target),"pool":T(pool),"final_state":T(final)})
     def entity(self, entity_id, position, block_position):
         assert all(0 <= coordinate < cap for coordinate, cap in zip(position, self.size))
         self.entities.append({"pos": L(6, position), "blockPos": L(3, block_position),
@@ -193,9 +193,9 @@ def outpost():
     a.put(18,0,4,LIGHT)
     a.put(12,0,4,LIGHT)
     # Optional wings do not carry mandatory clues or interrupt the loop.
-    a.jigsaw(3,1,0,"north_up",pool="riftbound:ancient/works",final="minecraft:air")
+    a.jigsaw(3,1,0,"north_up",pool="riftstrata:ancient/works",final="minecraft:air")
     a.put(3,2,0,AIR)
-    a.jigsaw(21,1,14,"south_up",pool="riftbound:ancient/city",final="minecraft:air")
+    a.jigsaw(21,1,14,"south_up",pool="riftstrata:ancient/city",final="minecraft:air")
     a.put(21,2,14,AIR)
     return a
 
@@ -259,7 +259,7 @@ def living_railway(upper):
     # north branches are connected at the same level as the existing track.
     for x, role in ((5, "power"), (12, "storage"), (19, "quarters")):
         a.jigsaw(x, 2, 0, "north_up", target=f"living_{role}_entry",
-                 pool=f"riftbound:ancient/living_{role}")
+                 pool=f"riftstrata:ancient/living_{role}")
         a.put(x, 3, 0, AIR)
         a.put(x, 1, 1, "yellow_wool" if role == "power" else "white_wool")
     return a
@@ -281,7 +281,7 @@ def living_rail_room(role):
         a.put(4, 1, 1, "lightning_rod", {"facing": "up", "powered": "false", "waterlogged": "false"})
         a.box((1, 0, 3), (5, 0, 3), "yellow_terracotta")
         a.sign(5, 1, 3, ["Power station", "Switch the lamp", "动力站：扳动拉杆"])
-        a.entity("riftbound:copper_sentinel", (1.5, 1.0, 4.5), (1, 1, 4))
+        a.entity("riftstrata:copper_sentinel", (1.5, 1.0, 4.5), (1, 1, 4))
     elif role == "storage":
         # No idle cart or ticking hopper is generated. The marked dock lets
         # players install and operate their own vanilla loading system.
@@ -306,7 +306,7 @@ def living_rail_room(role):
         a.put(5, 2, 1, "bookshelf")
         a.box((2, 0, 4), (4, 0, 6), "moss_block")
         a.sign(5, 1, 7, ["Living quarters", "失落居住区"])
-        a.entity("riftbound:ruin_scavenger", (3.5, 1.0, 5.5), (3, 1, 5))
+        a.entity("riftstrata:ruin_scavenger", (3.5, 1.0, 5.5), (3, 1, 5))
     else:
         raise ValueError(role)
     return a
@@ -364,9 +364,9 @@ def wing(name,role,north):
 
 def pool(name,names):
     j("worldgen/template_pool/ancient/"+name+".json",
-       {"name":"riftbound:ancient/"+name,"fallback":"minecraft:empty",
+       {"name":"riftstrata:ancient/"+name,"fallback":"minecraft:empty",
         "elements":[{"weight":1,"element":{"element_type":"minecraft:single_pool_element",
-          "location":"riftbound:ancient/"+v,"processors":"minecraft:empty","projection":"rigid"}} for v in names]})
+          "location":"riftstrata:ancient/"+v,"processors":"minecraft:empty","projection":"rigid"}} for v in names]})
 
 def loot(name,entries):
     pools=[]
@@ -396,10 +396,10 @@ def generate():
     j("tags/worldgen/biome/has_structure/ancient_waystation.json",{"replace":False,
         "values":["minecraft:windswept_hills","minecraft:windswept_gravelly_hills",
                   "minecraft:meadow","minecraft:grove","minecraft:stony_peaks","minecraft:jagged_peaks"]})
-    j("worldgen/structure/ancient_waystation.json",{"type":"riftbound:ancient_waystation",
-        "biomes":"#riftbound:has_structure/ancient_waystation","step":"surface_structures",
-        "spawn_overrides":{},"terrain_adaptation":"none","start_pool":"riftbound:ancient/start"})
-    j("worldgen/structure_set/ancient_waystations.json",{"structures":[{"structure":"riftbound:ancient_waystation","weight":1}],
+    j("worldgen/structure/ancient_waystation.json",{"type":"riftstrata:ancient_waystation",
+        "biomes":"#riftstrata:has_structure/ancient_waystation","step":"surface_structures",
+        "spawn_overrides":{},"terrain_adaptation":"none","start_pool":"riftstrata:ancient/start"})
+    j("worldgen/structure_set/ancient_waystations.json",{"structures":[{"structure":"riftstrata:ancient_waystation","weight":1}],
         "placement":{"type":"minecraft:random_spread","spacing":38,"separation":14,"salt":23841021,
           "exclusion_zone":{"other_set":"minecraft:ancient_cities","chunk_count":8}}})
     loot("supplies",[(1,[("redstone",3,1)]),(1,[("yellow_wool",3,1)]),(1,[("torch",4,1)])])
@@ -409,7 +409,7 @@ def generate():
     loot("works",[(3,[("iron_ingot",3,4),("redstone",5,4),("copper_ingot",5,3),("piston",1,1),("repeater",1,2)])])
     loot("tomb",[(2,[("amethyst_shard",4,3),("gold_ingot",2,2),("book",2,3),("name_tag",1,1)])])
     j("advancements/ancient_waystation.json",{"criteria":{"arrival":{"trigger":"minecraft:location",
-        "conditions":{"player":{"location":{"structure":"riftbound:ancient_waystation"}}}}},
+        "conditions":{"player":{"location":{"structure":"riftstrata:ancient_waystation"}}}}},
         "display":{"icon":{"item":"minecraft:compass"},"title":"山下的档案 / The Archive Below",
             "description":"顺着羊毛线索找到地下驿站 / Follow the wool down to a forgotten waystation",
             "frame":"task","show_toast":True,"announce_to_chat":False,"hidden":False},

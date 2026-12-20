@@ -9,7 +9,7 @@ parser.add_argument("instance", type=Path)
 parser.add_argument("--wait-for", type=Path, help="Optional completion marker written by the preceding route")
 args = parser.parse_args()
 root = args.instance
-assert (root / "riftbound-progression-test").is_file()
+assert (root / "riftstrata-progression-test").is_file()
 log = root / "probe-console.log"
 
 def content():
@@ -48,14 +48,14 @@ if args.wait_for:
     assert args.wait_for.read_text().strip() == "0"
 cmd("difficulty normal", "time set 18000", "kill @e[tag=route_target]",
     "tp Dev .5 120 .5 0 30",
-    "spawnpoint Dev 0 120 0", "item replace entity Dev hotbar.0 with riftbound:frost_sigil")
+    "spawnpoint Dev 0 120 0", "item replace entity Dev hotbar.0 with riftstrata:frost_sigil")
 for slot, piece in (("feet", "boots"), ("legs", "leggings"), ("chest", "chestplate"), ("head", "helmet")):
     cmd(f'item replace entity Dev armor.{slot} with minecraft:diamond_{piece}{{Enchantments:[{{id:"minecraft:protection",lvl:4s}}]}}')
 send("select 0")
 sleep(.25)
 send("use")
 sleep(2)
-assert result("execute if entity @e[type=riftbound:froststone_guardian]") == 1
+assert result("execute if entity @e[type=riftstrata:froststone_guardian]") == 1
 print("Guardian summoned by Frost Sigil", flush=True)
 cmd("tp Dev .5 120 -3.5 0 0")
 send("select 7")
@@ -63,16 +63,16 @@ for i in range(4):
     send("use")
     sleep(.9)
 print("Combat with crafted staff", flush=True)
-cmd("data get entity @e[type=riftbound:froststone_guardian,limit=1] Health")
+cmd("data get entity @e[type=riftstrata:froststone_guardian,limit=1] Health")
 # Scripted finishing blow keeps the recorded segment bounded.
 for i in range(4):
-    cmd("damage @e[type=riftbound:froststone_guardian,limit=1,sort=nearest] 1000 minecraft:player_attack by Dev")
+    cmd("damage @e[type=riftstrata:froststone_guardian,limit=1,sort=nearest] 1000 minecraft:player_attack by Dev")
     sleep(.8)
-    if result("execute unless entity @e[type=riftbound:froststone_guardian]") == 1:
+    if result("execute unless entity @e[type=riftstrata:froststone_guardian]") == 1:
         break
 sleep(2)
-cmd('execute at @e[type=minecraft:item,nbt={Item:{id:"riftbound:glacier_heart"}},limit=1] run tp Dev ~ ~ ~')
-assert result("clear Dev riftbound:glacier_heart 0") == 1
+cmd('execute at @e[type=minecraft:item,nbt={Item:{id:"riftstrata:glacier_heart"}},limit=1] run tp Dev ~ ~ ~')
+assert result("clear Dev riftstrata:glacier_heart 0") == 1
 cmd("tp Dev .5 120 .5 0 20", "setblock 0 120 2 minecraft:crafting_table", "give Dev minecraft:diamond")
 send("select 0", "use")
 sleep(.6)
@@ -81,10 +81,10 @@ sleep(.6)
 send("take")
 sleep(.6)
 send("close")
-assert result("clear Dev riftbound:rimeblade 0") == 1
+assert result("clear Dev riftstrata:rimeblade 0") == 1
 cmd("setblock 0 120 2 minecraft:air", "tp Dev .5 120 .5 0 0", 'summon minecraft:husk .5 120 6.5 {NoAI:1b,Tags:["rime_target"]}')
 slot = next(i for i in range(8, -1, -1) if result(
-    f'execute if data entity Dev Inventory[{{Slot:{i}b,id:"riftbound:rimeblade"}}]') == 1)
+    f'execute if data entity Dev Inventory[{{Slot:{i}b,id:"riftstrata:rimeblade"}}]') == 1)
 send("select " + str(slot))
 sleep(2)
 send("measure before_enhanced_frostwind", "hold_sneak_on")

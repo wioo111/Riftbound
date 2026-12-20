@@ -2,12 +2,12 @@
 from pathlib import Path
 import json
 
-root = Path(__file__).resolve().parents[2] / "src/main/resources/data/riftbound"
+root = Path(__file__).resolve().parents[2] / "src/main/resources/data/riftstrata"
 for name in ("crystal_cavern",):
     configured = json.loads((root / "worldgen/configured_feature" / (name + ".json")).read_text())
     placed = json.loads((root / "worldgen/placed_feature" / (name + ".json")).read_text())
     modifier = json.loads((root / "forge/biome_modifier" / (name + ".json")).read_text())
-    assert configured == {"type": "riftbound:" + name, "config": {}}
+    assert configured == {"type": "riftstrata:" + name, "config": {}}
     assert placed["feature"] == modifier["features"] == configured["type"]
     assert modifier["step"] == "underground_decoration"
     assert placed["placement"][-1]["type"] == "minecraft:biome"

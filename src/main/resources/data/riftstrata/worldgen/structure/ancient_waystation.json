@@ -1,0 +1,8 @@
+{
+  "type": "riftstrata:ancient_waystation",
+  "biomes": "#riftstrata:has_structure/ancient_waystation",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none",
+  "start_pool": "riftstrata:ancient/start"
+}

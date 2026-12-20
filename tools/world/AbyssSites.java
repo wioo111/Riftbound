@@ -1,4 +1,4 @@
-package dev.riftbound.world.abyss;
+package dev.riftstrata.world.abyss;
 
 import java.util.ArrayList;
 import java.util.Arrays;

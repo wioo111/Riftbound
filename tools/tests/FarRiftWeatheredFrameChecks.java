@@ -1,4 +1,4 @@
-package dev.riftbound.world.farrift;
+package dev.riftstrata.world.farrift;
 import java.util.*;
 import net.minecraft.SharedConstants;
 import net.minecraft.core.BlockPos;

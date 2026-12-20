@@ -7,9 +7,9 @@ import struct
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1] / "src/main/resources"
-DATA = ROOT / "data/riftbound"
-ASSETS = ROOT / "assets/riftbound"
-WORLD = "riftbound:world/corruption/"
+DATA = ROOT / "data/riftstrata"
+ASSETS = ROOT / "assets/riftstrata"
+WORLD = "riftstrata:world/corruption/"
 M = "minecraft:"
 CULT = ("forest", "birch_forest", "old_growth_birch_forest", "dark_forest", "taiga",
         "old_growth_pine_taiga", "old_growth_spruce_taiga", "snowy_taiga")
@@ -69,7 +69,7 @@ class Layout:
 
     def chest(self, x, y, z, facing, loot):
         self.set(x, y, z, "chest", {"facing": facing, "type": "single", "waterlogged": "false"},
-                 {"id": M + "chest", "LootTable": "riftbound:chests/" + loot})
+                 {"id": M + "chest", "LootTable": "riftstrata:chests/" + loot})
 
     def ladder(self, x, y0, y1, z, facing, support, material):
         dx, dz = support
@@ -145,7 +145,7 @@ def corruption(variant):
         b.rect(x0, x1, 23, 24, z, z, "deepslate_bricks")
         b.set(x0, 25, z, "soul_lantern", {"hanging":"false","waterlogged":"false"})
     b.rect(12, 18, 1, 1, 10, 16, "polished_deepslate")
-    b.set(15, 2, 13, "riftbound:corruption_seal", {"spent": "false"})
+    b.set(15, 2, 13, "riftstrata:corruption_seal", {"spent": "false"})
     for x, z in ((13, 11), (17, 11), (13, 15), (17, 15)):
         b.set(x, 2, z, "crying_obsidian")
     b.chest(6, 9, 7, "east", "corruption_cache")
@@ -268,19 +268,19 @@ def json_file(path, obj):
 def biome_tag(name, biomes):
     json_file(DATA / "tags/worldgen/biome/has_structure" / f"{name}.json",
               {"replace": False, "values": [M + b for b in biomes] +
-               ["riftbound:" + {"corruption_rift":"corruption", "crimson_nest":"crimson"}[name]]})
+               ["riftstrata:" + {"corruption_rift":"corruption", "crimson_nest":"crimson"}[name]]})
 
 
 def structure(name, salt, spacing, separation, height, pool):
     json_file(DATA / "worldgen/structure" / f"{name}.json", {
-        "type": M+"jigsaw", "biomes": "#riftbound:has_structure/"+name,
+        "type": M+"jigsaw", "biomes": "#riftstrata:has_structure/"+name,
         "step": "surface_structures", "terrain_adaptation": "none", "spawn_overrides": {},
         "start_pool": WORLD+pool, "size": 1, "start_height": {"absolute": height},
         "project_start_to_heightmap": "WORLD_SURFACE_WG", "max_distance_from_center": 48,
         "use_expansion_hack": False,
     })
     json_file(DATA / "worldgen/structure_set" / f"{name}.json", {
-        "structures": [{"structure": "riftbound:"+name, "weight": 1}],
+        "structures": [{"structure": "riftstrata:"+name, "weight": 1}],
         "placement": {"type": M+"random_spread", "salt": salt, "spacing": spacing, "separation": separation,
                       "exclusion_zone": {"other_set": M+"strongholds", "chunk_count": 3}}
     })
@@ -332,7 +332,7 @@ def main():
     structure("corruption_rift", 23841041, 34, 12, -24, "rift")
     structure("crimson_nest", 23841043, 35, 13, -22 - NEST_DEPTH, "nest")
     json_file(DATA / "worldgen/processor_list/world/corruption/preserve.json",
-              {"processors": [{"processor_type": M+"protected_blocks", "value": "#riftbound:corruption_preserve"}]})
+              {"processors": [{"processor_type": M+"protected_blocks", "value": "#riftstrata:corruption_preserve"}]})
     protected = ("bedrock", "reinforced_deepslate", "end_portal_frame", "end_portal", "spawner",
                  "chest", "trapped_chest", "barrel", "rail", "powered_rail", "detector_rail", "activator_rail",
                  "oak_fence", "dark_oak_fence", "oak_planks", "dark_oak_planks", "stone_bricks",
@@ -347,8 +347,8 @@ def main():
     loot("crimson_cache", (("torch",8,3,8),("string",5,2,5),("baked_potato",4,2,4),("milk_bucket",2,1,1)))
     loot("crimson_core", (("redstone",8,3,8),("copper_ingot",5,3,6),("gold_ingot",3,1,3),("glow_berries",4,2,6)))
     json_file(ASSETS / "blockstates/corruption_seal.json", {"variants":{
-        "spent=false": {"model":"riftbound:block/corruption_seal"},
-        "spent=true": {"model":"riftbound:block/corruption_seal_spent"}}})
+        "spent=false": {"model":"riftstrata:block/corruption_seal"},
+        "spent=true": {"model":"riftstrata:block/corruption_seal_spent"}}})
     for name,side,top in (("corruption_seal","crying_obsidian","amethyst_block"),
                            ("corruption_seal_spent","obsidian","smooth_basalt")):
         json_file(ASSETS / "models/block" / f"{name}.json",

@@ -10,7 +10,7 @@ import tempfile
 import unittest
 
 REPO = Path(__file__).resolve().parents[2]
-DATA = Path("src/main/resources/data/riftbound")
+DATA = Path("src/main/resources/data/riftstrata")
 POOL = Path("worldgen/template_pool/ancient")
 STRUCTURES = Path("structures/ancient")
 
@@ -39,7 +39,7 @@ class AncientGeneratorTest(unittest.TestCase):
 
     def locations(self, name):
         rows = json.loads((self.data / POOL / f"{name}.json").read_text())["elements"]
-        return [row["element"]["location"].removeprefix("riftbound:ancient/") for row in rows]
+        return [row["element"]["location"].removeprefix("riftstrata:ancient/") for row in rows]
 
     def test_clean_and_idempotent(self):
         original = self.snapshot()

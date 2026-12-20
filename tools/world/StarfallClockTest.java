@@ -1,4 +1,4 @@
-package dev.riftbound.encounter;
+package dev.riftstrata.encounter;
 
 public final class StarfallClockTest {
     private static void eq(StarfallClock.Step expected, long tick, long day, long due, boolean online, boolean daylight) {

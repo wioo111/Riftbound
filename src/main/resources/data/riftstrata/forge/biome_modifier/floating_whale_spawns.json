@@ -1,0 +1,12 @@
+{
+  "type": "forge:add_spawns",
+  "biomes": [
+    "riftstrata:far_rift_sky_isles"
+  ],
+  "spawners": {
+    "type": "riftstrata:floating_whale",
+    "weight": 2,
+    "minCount": 1,
+    "maxCount": 1
+  }
+}

@@ -1,4 +1,4 @@
-"""Audit stable Riftbound data paths between two production archives.
+"""Audit stable Riftstrata data paths between two production archives.
 
 This is static evidence only: counts of resource keys are not counts of
 registered items, validated worldgen, or successful save upgrades.
@@ -11,15 +11,15 @@ import json
 
 
 FAMILIES = (
-    ("recipes", "data/riftbound/recipes/", ".json"),
-    ("advancements", "data/riftbound/advancements/", ".json"),
-    ("loot_tables", "data/riftbound/loot_tables/", ".json"),
-    ("structures", "data/riftbound/structures/", ".nbt"),
-    ("worldgen_structures", "data/riftbound/worldgen/structure/", ".json"),
-    ("worldgen_structure_sets", "data/riftbound/worldgen/structure_set/", ".json"),
-    ("template_pools", "data/riftbound/worldgen/template_pool/", ".json"),
-    ("registered_biome_data", "data/riftbound/worldgen/biome/", ".json"),
-    ("item_model_resources_not_item_registry", "assets/riftbound/models/item/", ".json"),
+    ("recipes", "data/riftstrata/recipes/", ".json"),
+    ("advancements", "data/riftstrata/advancements/", ".json"),
+    ("loot_tables", "data/riftstrata/loot_tables/", ".json"),
+    ("structures", "data/riftstrata/structures/", ".nbt"),
+    ("worldgen_structures", "data/riftstrata/worldgen/structure/", ".json"),
+    ("worldgen_structure_sets", "data/riftstrata/worldgen/structure_set/", ".json"),
+    ("template_pools", "data/riftstrata/worldgen/template_pool/", ".json"),
+    ("registered_biome_data", "data/riftstrata/worldgen/biome/", ".json"),
+    ("item_model_resources_not_item_registry", "assets/riftstrata/models/item/", ".json"),
 )
 PERSISTENT = {family[0] for family in FAMILIES if not family[0].startswith("item_model")}
 LOCALE_KEYS = ("en_us", "zh_cn")
@@ -29,20 +29,20 @@ def inventory(archive):
     names = archive.namelist()
     if len(names) != len(set(names)):
         raise ValueError("Archive has duplicate entry names")
-    if "dev/riftbound/Riftbound.class" not in names:
-        raise ValueError("Not a Riftbound production archive")
-    if any(n.startswith("dev/riftbound/probe/") for n in names):
+    if "dev/riftstrata/Riftstrata.class" not in names:
+        raise ValueError("Not a Riftstrata production archive")
+    if any(n.startswith("dev/riftstrata/probe/") for n in names):
         raise ValueError("Production archive contains a test probe")
     if archive.testzip():
         raise ValueError("Archive CRC verification failed")
     check = {}
     for family, prefix, suffix in FAMILIES:
         check[family] = {
-            "riftbound:" + name[len(prefix):-len(suffix)]: archive.read(name)
+            "riftstrata:" + name[len(prefix):-len(suffix)]: archive.read(name)
             for name in names if name.startswith(prefix) and name.endswith(suffix)
         }
     for language in LOCALE_KEYS:
-        path = f"assets/riftbound/lang/{language}.json"
+        path = f"assets/riftstrata/lang/{language}.json"
         strings = json.loads(archive.read(path).decode("utf-8-sig"))
         if not isinstance(strings, dict) or not strings:
             raise ValueError(f"Missing or invalid locale: {language}")

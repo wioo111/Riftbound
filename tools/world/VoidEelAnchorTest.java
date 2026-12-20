@@ -1,4 +1,4 @@
-package dev.riftbound.world.riftlife;
+package dev.riftstrata.world.riftlife;
 final class VoidEelAnchorTest {
     public static void main(String[] args) {
         // A normal 10-tick run can finish three blocks over the gap from

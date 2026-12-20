@@ -33,15 +33,15 @@ def read_snapshot(path, version):
     mod_ids = [str(m["ModId"]) for m in archive["LoadingModList"]]
     require(len(mod_ids) == len(set(mod_ids)), "Duplicate mod IDs in Forge snapshot")
     versions = {str(m["ModId"]): str(m["ModVersion"]) for m in archive["LoadingModList"]}
-    for mod, expected in (RUNTIMES | {"riftbound": version}).items():
+    for mod, expected in (RUNTIMES | {"riftstrata": version}).items():
         require(versions.get(mod) == expected, f"{mod} expected {expected}, saved: {versions.get(mod)}")
     selected = {}
     all_registries = archive["Registries"]
     for reg in REQUIRED:
         names = [str(x["K"]) for x in all_registries[reg]["ids"]]
-        ours = {name for name in names if name.startswith("riftbound:")}
+        ours = {name for name in names if name.startswith("riftstrata:")}
         require(len(names) == len(set(names)), f"Duplicate names in {reg}")
-        require(ours, f"Missing Riftbound keys in {reg}")
+        require(ours, f"Missing Riftstrata keys in {reg}")
         selected[reg] = ours
     biome_registry = all_registries.get("minecraft:worldgen/biome", {})
     return {
@@ -57,7 +57,7 @@ def compare(baseline, candidate):
     for reg, old in baseline["keys"].items():
         new = candidate["keys"][reg]
         changes[reg] = {"old": len(old), "new": len(new), "added": sorted(new-old), "removed": sorted(old-new)}
-    expected = {"riftbound:" + item for item in BOSSES}
+    expected = {"riftstrata:" + item for item in BOSSES}
     return changes, sorted(expected-candidate["keys"]["minecraft:entity_type"])
 
 

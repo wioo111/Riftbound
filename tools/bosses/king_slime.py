@@ -112,7 +112,7 @@ texture=ASSETS/'textures/entity/king_slime.png'
 texture.parent.mkdir(exist_ok=True,parents=True)
 rig.atlas.save(texture)
 
-DATA=ASSETS.parents[1]/'data/riftbound'
+DATA=ASSETS.parents[1]/'data/riftstrata'
 def data(path,obj):
     out=DATA/(path+'.json')
     out.parent.mkdir(exist_ok=True,parents=True)
@@ -124,7 +124,7 @@ def sprite(name,draw):
     out=ASSETS/f'textures/item/{name}.png'
     out.parent.mkdir(exist_ok=True,parents=True)
     img.save(out)
-    save(f'models/item/{name}.json',dict(parent='minecraft:item/generated',textures=dict(layer0=f'riftbound:item/{name}')))
+    save(f'models/item/{name}.json',dict(parent='minecraft:item/generated',textures=dict(layer0=f'riftstrata:item/{name}')))
 
 def crown(d):
     d.polygon([(3,10),(8,15),(12,9),(16,13),(20,6),(23,14),(29,10),(26,23),(23,26),(7,26)],fill='#693c2e')
@@ -146,16 +146,16 @@ sprite('gel_hopper',hopper)
 save('models/item/king_slime_spawn_egg.json',dict(parent='minecraft:item/template_spawn_egg'))
 data('recipes/slime_crown',dict(type='minecraft:crafting_shaped',category='misc',pattern=['G G','SRS','SSS'],
     key={k:dict(item='minecraft:'+v) for k,v in dict(G='gold_ingot',S='slime_ball',R='redstone').items()},
-    result=dict(item='riftbound:slime_crown')))
+    result=dict(item='riftstrata:slime_crown')))
 data('advancements/recipes/slime_crown',dict(parent='minecraft:recipes/root',criteria=dict(
     find=dict(trigger='minecraft:inventory_changed',conditions=dict(items=[dict(items=['minecraft:slime_ball'])]))),
-    rewards=dict(recipes=['riftbound:slime_crown'])))
+    rewards=dict(recipes=['riftstrata:slime_crown'])))
 data('loot_tables/entities/king_slime',dict(type='minecraft:entity',pools=[
     dict(rolls=1,conditions=[dict(condition='minecraft:killed_by_player')],
-         entries=[dict(type='minecraft:item',name='riftbound:gel_hopper')])]))
+         entries=[dict(type='minecraft:item',name='riftstrata:gel_hopper')])]))
 data('loot_tables/entities/crown_slime',dict(type='minecraft:entity',pools=[]))
 data('advancements/crown_falls',dict(parent='minecraft:adventure/root',
-    display=dict(icon=dict(item='riftbound:gel_hopper'),title=dict(translate='riftbound.king_slime.kill'),
-    description=dict(translate='riftbound.king_slime.desc'),frame='challenge',
+    display=dict(icon=dict(item='riftstrata:gel_hopper'),title=dict(translate='riftstrata.king_slime.kill'),
+    description=dict(translate='riftstrata.king_slime.desc'),frame='challenge',
     show_toast=True,announce_to_chat=True,hidden=True),
-    criteria=dict(kill=dict(trigger='minecraft:player_killed_entity',conditions=dict(entity=dict(type='riftbound:king_slime'))))))
+    criteria=dict(kill=dict(trigger='minecraft:player_killed_entity',conditions=dict(entity=dict(type='riftstrata:king_slime'))))))

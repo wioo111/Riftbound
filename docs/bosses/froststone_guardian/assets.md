@@ -2,9 +2,9 @@
 
 | 资源 | 来源与维护位置 |
 | --- | --- |
-| 模型、骨架与 UV | [可导入 Blockbench 的几何 JSON](../../../src/main/resources/assets/riftbound/geo/froststone_guardian.geo.json)，历史检查为 14 骨骼、135 立方体 |
-| 材质 | [实体贴图目录](../../../src/main/resources/assets/riftbound/textures/entity/)，常态、冰甲、觉醒和冰甲觉醒四套图集 |
-| 动画 | [GeckoLib 动画 JSON](../../../src/main/resources/assets/riftbound/animations/froststone_guardian.animation.json)，12 段，含待机、步态、受击、死亡及八种技能动作 |
+| 模型、骨架与 UV | [可导入 Blockbench 的几何 JSON](../../../src/main/resources/assets/riftstrata/geo/froststone_guardian.geo.json)，历史检查为 14 骨骼、135 立方体 |
+| 材质 | [实体贴图目录](../../../src/main/resources/assets/riftstrata/textures/entity/)，常态、冰甲、觉醒和冰甲觉醒四套图集 |
+| 动画 | [GeckoLib 动画 JSON](../../../src/main/resources/assets/riftstrata/animations/froststone_guardian.animation.json)，12 段，含待机、步态、受击、死亡及八种技能动作 |
 | 生成源 | [守卫生成器](../../../tools/bosses/froststone_guardian.py)、[骨架与图集工具](../../../tools/rig.py)、[生存资源脚本](../../../tools/survival.py) |
 | 声音 | `Encounter` 和 `FrostSigil` 调用原版 SoundEvents |
 
@@ -12,7 +12,7 @@
 
 ## 0.15.0 出场
 
-屈膝破冰，抬头点亮核心，双拳落地。独立片段 `arrival.frost`，36 tick，配套声音 `riftbound:arrival_frost`（冰层碎裂和低沉冲击）。沿用本档案的既有模型与骨架。新增关键帧和单声道合成音由 [arrivals.py](../../../tools/arrivals.py) 定义，未引入外部录音或新模型。[玩家指南](../../ARRIVALS_0.15.md)。
+屈膝破冰，抬头点亮核心，双拳落地。独立片段 `arrival.frost`，36 tick，配套声音 `riftstrata:arrival_frost`（冰层碎裂和低沉冲击）。沿用本档案的既有模型与骨架。新增关键帧和单声道合成音由 [arrivals.py](../../../tools/arrivals.py) 定义，未引入外部录音或新模型。[玩家指南](../../ARRIVALS_0.15.md)。
 
 ## 0.15.1 召唤光效
 

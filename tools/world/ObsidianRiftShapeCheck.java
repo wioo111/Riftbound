@@ -1,4 +1,4 @@
-package dev.riftbound.world.landforms;
+package dev.riftstrata.world.landforms;
 
 import java.util.*;
 

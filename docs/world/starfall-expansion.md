@@ -6,7 +6,7 @@
 
 ## 验收
 
-用 Java 17 编译 StarfallClock.java 和 tools/world/StarfallClockTest.java，运行 dev.riftbound.encounter.StarfallClockTest。Forge 47.3.0 仍待实测：在隔离主世界记录预警、一次生效、冷却和基线自然坠星；分别测试到期、睡觉、切维、登出冷重登、同一夜向前/向后跳时、两玩家独占。核对真实实体轨迹、声音、动作栏、落点安全和存档边界。当前只运行纯 Java 时间逻辑检查，未启动 Forge 或游戏。
+用 Java 17 编译 StarfallClock.java 和 tools/world/StarfallClockTest.java，运行 dev.riftstrata.encounter.StarfallClockTest。Forge 47.3.0 仍待实测：在隔离主世界记录预警、一次生效、冷却和基线自然坠星；分别测试到期、睡觉、切维、登出冷重登、同一夜向前/向后跳时、两玩家独占。核对真实实体轨迹、声音、动作栏、落点安全和存档边界。当前只运行纯 Java 时间逻辑检查，未启动 Forge 或游戏。
 
 ## 地下震动
 

@@ -1,4 +1,4 @@
-package dev.riftbound.world.farrift;
+package dev.riftstrata.world.farrift;
 
 public final class FarRiftLandingClockTest {
     private static void eq(int a,int b) { if(a!=b) throw new AssertionError(a+" != "+b); }

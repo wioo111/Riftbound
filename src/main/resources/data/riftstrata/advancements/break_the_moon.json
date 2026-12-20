@@ -1,0 +1,28 @@
+{
+  "parent": "minecraft:end/root",
+  "display": {
+    "icon": {
+      "item": "riftstrata:luminite_shard"
+    },
+    "title": {
+      "translate": "riftstrata.moon.kill"
+    },
+    "description": {
+      "translate": "riftstrata.moon.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": true
+  },
+  "criteria": {
+    "kill": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "riftstrata:moon_lord"
+        }
+      }
+    }
+  }
+}

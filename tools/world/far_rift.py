@@ -2,7 +2,7 @@
 from pathlib import Path
 import json
 
-ROOT = Path(__file__).resolve().parents[2] / "src/main/resources/data/riftbound"
+ROOT = Path(__file__).resolve().parents[2] / "src/main/resources/data/riftstrata"
 SPECS = {
     "far_rift_sky_isles": (0.64, 0x46345D, 0x382457, "minecraft:end_stone", [-1.0, -0.04], [-1.0, -0.05]),
     "far_rift_starlit_woods": (0.70, 0x384E68, 0x2F2858, "minecraft:moss_block", [-1.0, -0.04], [-0.05, 1.0]),
@@ -47,7 +47,7 @@ def make():
     temperature = noise("temperature", 0.74, 0.0)
     humidity = noise("vegetation", 0.63, 0.0)
     for biome, (heat, fog, sky, surface, t, h) in SPECS.items():
-        key = "riftbound:" + biome
+        key = "riftstrata:" + biome
         biomes.append({"biome": key, "parameters": {"temperature": t, "humidity": h, "continentalness": 0,
             "erosion": 0, "weirdness": 0, "depth": 0, "offset": 0}})
         # No vanilla End spike/dragon features and no unrelated default spawn tables.
@@ -55,16 +55,16 @@ def make():
             "mood_sound": {"sound": "minecraft:ambient.cave", "tick_delay": 6000, "block_search_extent": 8, "offset": 2.0}}
         if biome in ADDITIONS:
             sound, chance = ADDITIONS[biome]
-            effects["additions_sound"] = {"sound": {"sound_id": "riftbound:" + sound}, "tick_chance": chance}
+            effects["additions_sound"] = {"sound": {"sound_id": "riftstrata:" + sound}, "tick_chance": chance}
         write("worldgen/biome/" + biome, {"temperature": heat, "downfall": 0.0, "has_precipitation": False,
             "effects": effects,
             "carvers": {}, "features": [[] for _ in range(11)], "spawners": {}, "spawn_costs": {}})
         write("tags/worldgen/biome/has_structure/" + biome, {"replace": False, "values": [key]})
     write("tags/worldgen/biome/far_rift", {"replace": False, "values": [b["biome"] for b in biomes]})
-    write("dimension/far_rift", {"type":"riftbound:far_rift", "generator":{"type":"minecraft:noise",
-        "biome_source":{"type": "minecraft:multi_noise", "biomes": biomes}, "settings":"riftbound:far_rift"}})
+    write("dimension/far_rift", {"type":"riftstrata:far_rift", "generator":{"type":"minecraft:noise",
+        "biome_source":{"type": "minecraft:multi_noise", "biomes": biomes}, "settings":"riftstrata:far_rift"}})
     write("dimension_type/far_rift", {"ambient_light":0.13, "bed_works":False, "coordinate_scale":1.0,
-        "effects":"riftbound:far_rift", "fixed_time":13000, "has_ceiling":False, "has_raids":False, "has_skylight":True,
+        "effects":"riftstrata:far_rift", "fixed_time":13000, "has_ceiling":False, "has_raids":False, "has_skylight":True,
         "height":128, "logical_height":128, "min_y":0, "infiniburn":"#minecraft:infiniburn_overworld",
         "monster_spawn_block_light_limit":0, "monster_spawn_light_level":{"type":"minecraft:uniform",
         "value":{"min_inclusive":0,"max_inclusive":7}}, "natural":False, "piglin_safe":False,
@@ -90,7 +90,7 @@ def make():
     fields = {k:0.0 for k in ("barrier","fluid_level_floodedness","fluid_level_spread","lava",
         "continents","erosion","depth","ridges","vein_toggle","vein_ridged","vein_gap")}
     fields.update(temperature=temperature, vegetation=humidity, initial_density_without_jaggedness=body, final_density=final)
-    floor_rules=[typed("condition", if_true={"type":"minecraft:biome", "biome_is":["riftbound:"+name]}, then_run=block(v[3]))
+    floor_rules=[typed("condition", if_true={"type":"minecraft:biome", "biome_is":["riftstrata:"+name]}, then_run=block(v[3]))
         for name,v in SPECS.items()]
     floor=typed("condition", if_true={"type":"minecraft:stone_depth", "offset":0,"add_surface_depth":False,
         "secondary_depth_range":0,"surface_type":"floor"}, then_run=typed("sequence",sequence=floor_rules))

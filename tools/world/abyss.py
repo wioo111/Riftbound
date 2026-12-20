@@ -7,7 +7,7 @@ import struct
 
 import argparse
 
-ROOT = Path(__file__).resolve().parents[2] / "src/main/resources/data/riftbound"
+ROOT = Path(__file__).resolve().parents[2] / "src/main/resources/data/riftstrata"
 SIZE = (31, 53, 29)
 BELLS = [(4, 38, 14), (12, 26, 14), (19, 18, 14), (26, 11, 14)]
 WATER = "water"
@@ -47,11 +47,11 @@ class Build:
         txt={"messages":seq(8,*[msg(s) for s in (lines+[""]*4)[:4]]),"color":strtag("white"),"has_glowing_text":byte(1)}
         self.put(x,y,z,"spruce_sign",tagmap({"id":strtag("minecraft:sign"),"front_text":tagmap(txt),"back_text":tagmap(txt),"is_waxed":byte(1)}),rotation=rotation,waterlogged="false")
     def chest(self,x,y,z,table):
-        self.put(x,y,z,"chest",tagmap({"id":strtag("minecraft:chest"),"LootTable":strtag("riftbound:chests/abyss/"+table)}),facing="north",type="single",waterlogged="false")
+        self.put(x,y,z,"chest",tagmap({"id":strtag("minecraft:chest"),"LootTable":strtag("riftstrata:chests/abyss/"+table)}),facing="north",type="single",waterlogged="false")
     def crab(self, x,y,z):
         self.entities.append({
             "pos":seq(6, x+.5, float(y), z+.5), "blockPos":seq(3, x,y,z),
-            "nbt":tagmap({"id":strtag("riftbound:wreck_hermit"),"PersistenceRequired":byte(1)})
+            "nbt":tagmap({"id":strtag("riftstrata:wreck_hermit"),"PersistenceRequired":byte(1)})
         })
     def write(self, variation="trench"):
         palette=sorted({v[0] for v in self.blocks.values()})
@@ -263,14 +263,14 @@ def json_file(path,contents):
     f=ROOT/path;f.parent.mkdir(parents=True,exist_ok=True)
     f.write_text(json.dumps(contents,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
 def data(living=True):
-    json_file("worldgen/structure/abyss_trench.json",{"type":"riftbound:abyss_trench","biomes":"#riftbound:has_structure/abyss_trench",
+    json_file("worldgen/structure/abyss_trench.json",{"type":"riftstrata:abyss_trench","biomes":"#riftstrata:has_structure/abyss_trench",
           "step":"surface_structures","spawn_overrides":{},"terrain_adaptation":"none"})
-    json_file("worldgen/structure_set/abyss_trench.json",{"structures":[{"structure":"riftbound:abyss_trench","weight":1}],
+    json_file("worldgen/structure_set/abyss_trench.json",{"structures":[{"structure":"riftstrata:abyss_trench","weight":1}],
           "placement":{"type":"minecraft:random_spread","salt":23841063,"spacing":40,"separation":15,
                        "exclusion_zone":{"other_set":"minecraft:ocean_monuments","chunk_count":7}}})
     json_file("tags/worldgen/biome/has_structure/abyss_trench.json",{"replace":False,"values":["minecraft:deep_ocean","minecraft:deep_cold_ocean","minecraft:deep_lukewarm_ocean"]})
-    json_file("worldgen/template_pool/abyss/trench.json",{"name":"riftbound:abyss/trench","fallback":"minecraft:empty",
-        "elements":[{"weight":w,"element":{"element_type":"minecraft:single_pool_element","location":f"riftbound:abyss/{variant}","processors":"minecraft:empty","projection":"rigid"}} for variant,w in (("trench_living" if living else "trench",2),("thermal_living" if living else "thermal",1))]})
+    json_file("worldgen/template_pool/abyss/trench.json",{"name":"riftstrata:abyss/trench","fallback":"minecraft:empty",
+        "elements":[{"weight":w,"element":{"element_type":"minecraft:single_pool_element","location":f"riftstrata:abyss/{variant}","processors":"minecraft:empty","projection":"rigid"}} for variant,w in (("trench_living" if living else "trench",2),("thermal_living" if living else "thermal",1))]})
     json_file("loot_tables/chests/abyss/supply.json",loot([{"rolls":2,"entries":[item("cooked_cod",1,3,4),item("dried_kelp",2,5,5),item("copper_ingot",1,3,2)]}]))
     json_file("loot_tables/chests/abyss/wreck.json",loot([{"rolls":3,"entries":[item("iron_ingot",1,3,3),item("prismarine_shard",2,5,4),item("cooked_cod",2,4,4),item("nautilus_shell",1,1,1)]}]))
     # Legacy city.json is intentionally static; old saved chests retain that key.

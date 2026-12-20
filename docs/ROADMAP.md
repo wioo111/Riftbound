@@ -6,20 +6,20 @@
 
 > **0.14.0 开发候选**　[十个 Boss 召唤条件、装置搭法与自然遭遇](SUMMONING_0.14.md) 已更新。下方 0.13.0 及更早版本链接和玩法按历史保留。
 
-# Riftbound 路线图
+# Riftstrata 路线图
 
 以仓库审查时的源码与已保存证据为准。远端合并和发布以实际 PR 与版本记录确认。
 
 | 版本 | 内容 | 仓库状态与验收 |
 | --- | --- | --- |
 | 0.1.0-alpha | 霜岩守卫原型 | Git 基线 `3aeb02c`；[早期客户端截图](../evidence/singleplayer/) |
-| 0.2.0 | 霜岩守卫阶段、地面技能、召唤和奖励 | `e366368`；[PR #1](https://github.com/wioo111/Riftbound/pull/1)、[安装 JAR](../artifacts/riftbound-0.2.0.jar)、[历史记录](../evidence/v0.2.0/) |
-| 0.3.0 | 裂隙鳐巡航俯冲、蜕变、同场回归 | `ea5b920`；[Issue #2](https://github.com/wioo111/Riftbound/issues/2)、[安装 JAR](../artifacts/riftbound-0.3.0.jar)、[历史记录](../evidence/v0.3.0/) |
-| 0.3.1 | 裂隙鳐裂隙波与安全通道 | [安装 JAR](../artifacts/riftbound-0.3.1.jar)、[验收证据](../evidence/v0.3.1/) |
-| 0.4.0 预览 | 共享飞行追击、克苏鲁之眼与奖励 | [飞行追击 PR #5](https://github.com/wioo111/Riftbound/pull/5)、[新 Boss PR #6](https://github.com/wioo111/Riftbound/pull/6)、[安装 JAR](../artifacts/riftbound-0.4.0.jar)、[验收证据](../evidence/v0.4.0/) |
+| 0.2.0 | 霜岩守卫阶段、地面技能、召唤和奖励 | `e366368`；[PR #1](https://github.com/wioo111/Riftstrata/pull/1)、[安装 JAR](../artifacts/riftstrata-0.2.0.jar)、[历史记录](../evidence/v0.2.0/) |
+| 0.3.0 | 裂隙鳐巡航俯冲、蜕变、同场回归 | `ea5b920`；[Issue #2](https://github.com/wioo111/Riftstrata/issues/2)、[安装 JAR](../artifacts/riftstrata-0.3.0.jar)、[历史记录](../evidence/v0.3.0/) |
+| 0.3.1 | 裂隙鳐裂隙波与安全通道 | [安装 JAR](../artifacts/riftstrata-0.3.1.jar)、[验收证据](../evidence/v0.3.1/) |
+| 0.4.0 预览 | 共享飞行追击、克苏鲁之眼与奖励 | [飞行追击 PR #5](https://github.com/wioo111/Riftstrata/pull/5)、[新 Boss PR #6](https://github.com/wioo111/Riftstrata/pull/6)、[安装 JAR](../artifacts/riftstrata-0.4.0.jar)、[验收证据](../evidence/v0.4.0/) |
 | 0.6.0-dev | 独眼巨鹿、原版优先和低频世界遭遇 | [设计档案](bosses/deerclops/)、[测试进度](bosses/deerclops/test_plan.md) |
-| 0.12.0 | 十个 Boss、三类世界扩展、玩家成长与装备整合 | [统一发布 PR #32](https://github.com/wioo111/Riftbound/pull/32)、[合体 JAR](../artifacts/riftbound-0.12.0-complete.jar)、[发布验收](releases/0.12.0-unified.md) |
-| 0.13.0 候选 | 十 Boss 生存引导、双地下群系、远古矿车路线和深海往返 | [#34](https://github.com/wioo111/Riftbound/issues/34)、[#35](https://github.com/wioo111/Riftbound/issues/35)、[#36](https://github.com/wioo111/Riftbound/issues/36)、[#33](https://github.com/wioo111/Riftbound/issues/33)。四项正式改动已合入 [PR #41](https://github.com/wioo111/Riftbound/pull/41)，已发布 [v0.13.0-rc.1 单 JAR](https://github.com/wioo111/Riftbound/releases/tag/v0.13.0-rc.1)；[新手教程](PLAYER_GUIDE.zh-CN.md)。其余战斗与性能验收继续。 |
+| 0.12.0 | 十个 Boss、三类世界扩展、玩家成长与装备整合 | [统一发布 PR #32](https://github.com/wioo111/Riftstrata/pull/32)、[合体 JAR](../artifacts/riftstrata-0.12.0-complete.jar)、[发布验收](releases/0.12.0-unified.md) |
+| 0.13.0 候选 | 十 Boss 生存引导、双地下群系、远古矿车路线和深海往返 | [#34](https://github.com/wioo111/Riftstrata/issues/34)、[#35](https://github.com/wioo111/Riftstrata/issues/35)、[#36](https://github.com/wioo111/Riftstrata/issues/36)、[#33](https://github.com/wioo111/Riftstrata/issues/33)。四项正式改动已合入 [PR #41](https://github.com/wioo111/Riftstrata/pull/41)，已发布 [v0.13.0-rc.1 单 JAR](https://github.com/wioo111/Riftstrata/releases/tag/v0.13.0-rc.1)；[新手教程](PLAYER_GUIDE.zh-CN.md)。其余战斗与性能验收继续。 |
 | 后续 Boss | 角色与版本待任务明确 | 依次完成调研、差异化、资源、行为、生存闭环、实机和独立 PR |
 
 ## 待接续
@@ -41,7 +41,7 @@
 
 [成长设计](progression/design.md) · [验收矩阵](progression/test_plan.md) · [数值与实测](progression/balance.md)
 
-成长分支接入主线已有的霜岩守卫、裂隙鳐、克苏鲁之眼与独眼巨鹿。世界吞噬怪已通过 [PR #7](https://github.com/wioo111/Riftbound/pull/7) 合入主线，独眼巨鹿战斗扩展沿用同一调度与资源约定。未来的 Boss 奖励调用统一魔力接口，成长数据和原版进度也可作为自然遭遇的资格条件。
+成长分支接入主线已有的霜岩守卫、裂隙鳐、克苏鲁之眼与独眼巨鹿。世界吞噬怪已通过 [PR #7](https://github.com/wioo111/Riftstrata/pull/7) 合入主线，独眼巨鹿战斗扩展沿用同一调度与资源约定。未来的 Boss 奖励调用统一魔力接口，成长数据和原版进度也可作为自然遭遇的资格条件。
 
 克苏鲁之脑（计划 0.9.0）：地下主动召唤、清除守卫解锁真身、瞬移与困难镜像、可合成错位法器；[设计](bosses/brain_of_cthulhu/design.md)。正式发布随本批整合状态确认。
 

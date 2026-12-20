@@ -1,4 +1,4 @@
-package dev.riftbound.encounter;
+package dev.riftstrata.encounter;
 
 public final class DiveHintSafetyTest {
     public static void main(String[] args) {

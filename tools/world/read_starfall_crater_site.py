@@ -18,7 +18,7 @@ MASK64=(1<<64)-1
 GUARD=[(dx,dz) for dx in range(-3,4) for dz in range(-3,4)]
 SCAR={(dx,dz) for dx,dz in GUARD if dx*dx+dz*dz<=4}
 HOLLOW={(0,0),(-1,0),(1,0),(0,-1),(0,1)}
-BIOMES_PATH=Path(__file__).resolve().parents[2]/"src/main/resources/data/riftbound/tags/worldgen/biome/has_starfall_crater.json"
+BIOMES_PATH=Path(__file__).resolve().parents[2]/"src/main/resources/data/riftstrata/tags/worldgen/biome/has_starfall_crater.json"
 BIOMES=set(json.loads(BIOMES_PATH.read_text(encoding="utf8"))["values"])
 
 

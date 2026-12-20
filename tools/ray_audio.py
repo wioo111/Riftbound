@@ -28,5 +28,5 @@ for key,length,base,glide in [('lock',.32,820,720),('call',1.25,295,-102),('rush
         pcm.append(round(29000*max(-1,min(1,env*amp))))
     subprocess.run(['ffmpeg','-loglevel','error','-y','-f','s16le','-ar',str(rate),'-ac','1','-i','-',
         '-c:a','libvorbis','-q:a','5','-fflags','+bitexact',str(folder/(name+'.ogg'))],input=pcm.tobytes(),check=True)
-    index[name]=dict(subtitle='riftbound.'+name,sounds=['riftbound:'+name])
+    index[name]=dict(subtitle='riftstrata.'+name,sounds=['riftstrata:'+name])
 save('sounds.json',index)

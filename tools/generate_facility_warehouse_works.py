@@ -16,12 +16,12 @@ from pathlib import Path
 # A verification-only call must not populate source caches even without -B.
 sys.dont_write_bytecode = True
 TOOLS = Path(__file__).resolve().parent
-ROOT = TOOLS.parent / "src/main/resources/data/riftbound"
+ROOT = TOOLS.parent / "src/main/resources/data/riftstrata"
 ROOT_ASSET = TOOLS / "authoring/warehouse95_original.nbt"
 ROOT_ASSET_HASH = "458257e0ea385cbe078bcb4ff28e0d5fcb4bf932adc7b89310cb54fa8e24f347"
 ASSET = ROOT / "structures/ancient/facility_warehouse_works.nbt"
 POOL = ROOT / "worldgen/template_pool/ancient/works.json"
-ENTRY = "riftbound:ancient/facility_warehouse_works"
+ENTRY = "riftstrata:ancient/facility_warehouse_works"
 STOCK = "28e2f08efffd8615150bbbeff251d8e95bbd6c2e687c8c4ab4628a2cea7756d6"
 WITH_OPTION = "2b83dfc42baa78869b863e46398c7c210fb04f848c7e5be547fa650c9d143af2"
 ASSET_HASH = "35d2aad6021f912c7b08417bfdf2c1d16fe80f076313a915ad2a0e6a202754fc"

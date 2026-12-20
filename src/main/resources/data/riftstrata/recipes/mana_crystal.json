@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "riftstrata:fallen_star"
+    },
+    {
+      "item": "riftstrata:fallen_star"
+    },
+    {
+      "item": "riftstrata:fallen_star"
+    },
+    {
+      "item": "minecraft:amethyst_shard"
+    },
+    {
+      "item": "minecraft:lapis_lazuli"
+    }
+  ],
+  "result": {
+    "item": "riftstrata:mana_crystal"
+  }
+}

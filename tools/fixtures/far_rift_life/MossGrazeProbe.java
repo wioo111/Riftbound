@@ -1,4 +1,4 @@
-package dev.riftbound.world.riftlife;
+package dev.riftstrata.world.riftlife;
 
 /** Runs the exact production timing policy on ordinary JDK 17. Not a Minecraft AI test. */
 public final class MossGrazeProbe {

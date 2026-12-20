@@ -2,7 +2,7 @@
 import argparse,hashlib,json,subprocess
 from pathlib import Path
 r=Path(__file__).resolve().parents[1]
-a='src/main/resources/assets/riftbound/'
+a='src/main/resources/assets/riftstrata/'
 f=a+'animations/court_guard.animation.json'
 args=argparse.ArgumentParser(description=__doc__)
 args.add_argument('--baseline-directory',type=Path,help='Optional archived exact #74 baseline files')
@@ -30,7 +30,7 @@ for bone in ('right_arm','maul','core'):
   t=k/400
   assert all(abs(x-y)<1e-9 for x,y in zip(at(o,t),at(n,t)))
  print(bone, 'prior gap', [y-x for x,y in zip(o['1.1'],impact)], 'new gap', [0,0,0])
-for p in (a+'geo/court_guard.geo.json',a+'textures/entity/court_guard.png',a+'textures/entity/court_guard_glowmask.png','src/main/java/dev/riftbound/world/riftlife/CourtGuard.java'):
+for p in (a+'geo/court_guard.geo.json',a+'textures/entity/court_guard.png',a+'textures/entity/court_guard_glowmask.png','src/main/java/dev/riftstrata/world/riftlife/CourtGuard.java'):
  assert (r/p).read_bytes()==before(p)
 print('PASS exact local neutral→telegraph pose through 20t, contact equality between lift 22t and recovery 0t; assets and server code untouched outside lift')
 print(hashlib.sha256((r/f).read_bytes()).hexdigest())

@@ -1,0 +1,5 @@
+{
+  "type": "forge:add_spawns",
+  "biomes": "riftstrata:corruption",
+  "spawners": { "type": "riftstrata:crag_burrower", "weight": 10, "minCount": 1, "maxCount": 1 }
+}

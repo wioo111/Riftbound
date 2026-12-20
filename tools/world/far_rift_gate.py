@@ -4,8 +4,8 @@ import json
 import struct
 from pathlib import Path
 
-DATA = Path(__file__).resolve().parents[2] / "src/main/resources/data/riftbound"
-KEY = "riftbound:far_rift_gate"
+DATA = Path(__file__).resolve().parents[2] / "src/main/resources/data/riftstrata"
+KEY = "riftstrata:far_rift_gate"
 
 def mwrite(key, payload):
     p = DATA / (key+".json")
@@ -63,11 +63,11 @@ def make():
     doc=compound(field(3,"DataVersion",struct.pack(">i",3465)),field(9,"size",listints((9,6,7))),
         field(9,"palette",listfield(10,palette)),field(9,"blocks",listfield(10,entries)),field(9,"entities",listfield(10,[])))
     p.write_bytes(gzip.compress(b"\x0a\x00\x00"+doc,compresslevel=9,mtime=0))
-    mwrite("worldgen/template_pool/far_rift/ruined_ring",{"name":"riftbound:far_rift/ruined_ring","fallback":"minecraft:empty",
-        "elements":[{"weight":1,"element":{"element_type":"minecraft:single_pool_element","location":"riftbound:far_rift/ruined_ring","processors":"minecraft:empty","projection":"rigid"}}]})
+    mwrite("worldgen/template_pool/far_rift/ruined_ring",{"name":"riftstrata:far_rift/ruined_ring","fallback":"minecraft:empty",
+        "elements":[{"weight":1,"element":{"element_type":"minecraft:single_pool_element","location":"riftstrata:far_rift/ruined_ring","processors":"minecraft:empty","projection":"rigid"}}]})
     mwrite("tags/worldgen/biome/has_structure/far_rift_gate",{"replace":False,"values":["minecraft:plains","minecraft:sunflower_plains","minecraft:savanna","minecraft:meadow"]})
-    mwrite("worldgen/structure/far_rift_gate",{"type":"minecraft:jigsaw","biomes":"#riftbound:has_structure/far_rift_gate","step":"surface_structures",
-        "spawn_overrides":{},"terrain_adaptation":"beard_thin","start_pool":"riftbound:far_rift/ruined_ring","size":1,
+    mwrite("worldgen/structure/far_rift_gate",{"type":"minecraft:jigsaw","biomes":"#riftstrata:has_structure/far_rift_gate","step":"surface_structures",
+        "spawn_overrides":{},"terrain_adaptation":"beard_thin","start_pool":"riftstrata:far_rift/ruined_ring","size":1,
         "start_height":{"absolute":0},"project_start_to_heightmap":"WORLD_SURFACE_WG",
         "max_distance_from_center":16,"use_expansion_hack":False})
     mwrite("worldgen/structure_set/far_rift_gate",{"structures":[{"structure":KEY,"weight":1}],

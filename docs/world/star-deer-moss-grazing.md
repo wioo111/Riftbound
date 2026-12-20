@@ -6,7 +6,7 @@ Float, panic, and existing flee goals outrank the optional graze. A visible upri
 
 ## Evidence and real acceptance
 
-Scope stack: #74 first, then this isolated polish. The 17-bone deer gains one clip; the 7 other species stay byte-for-byte unchanged after regeneration. PYTHONDONTWRITEBYTECODE=1 python tools/generate_far_rift_creatures.py then python tools/check_far_rift_creatures.py verifies art references and exact 30-tick endpoint. Compile MossGrazeWindow.java plus tools/fixtures/far_rift_life/MossGrazeProbe.java with Java 17 into a temporary folder; run dev.riftbound.world.riftlife.MossGrazeProbe with -ea. This executes production timing rules in a stand-alone test.
+Scope stack: #74 first, then this isolated polish. The 17-bone deer gains one clip; the 7 other species stay byte-for-byte unchanged after regeneration. PYTHONDONTWRITEBYTECODE=1 python tools/generate_far_rift_creatures.py then python tools/check_far_rift_creatures.py verifies art references and exact 30-tick endpoint. Compile MossGrazeWindow.java plus tools/fixtures/far_rift_life/MossGrazeProbe.java with Java 17 into a temporary folder; run dev.riftstrata.world.riftlife.MossGrazeProbe with -ea. This executes production timing rules in a stand-alone test.
 
 For the native ten-second comparisons use the same reference deer and same height, light, moisture and dry patch dimensions in a disposable authenticated QA world:
 1. Starlit Woods moss patch with observer crouched outside the near edge: capture downward head and ears as the animal stays over one patch, with one complete 30-tick graze and long interval between repeats.

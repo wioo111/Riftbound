@@ -91,7 +91,7 @@ def item(name,shapes):
     path=ASSETS/f'textures/item/{name}.png'
     path.parent.mkdir(parents=True,exist_ok=True)
     img.save(path)
-    save(f'models/item/{name}.json',{'parent':'minecraft:item/generated','textures':{'layer0':f'riftbound:item/{name}'}})
+    save(f'models/item/{name}.json',{'parent':'minecraft:item/generated','textures':{'layer0':f'riftstrata:item/{name}'}})
 
 item('bloody_spine',[('481e31',[(1,29),(5,19),(11,17),(9,11),(16,12),(14,4),(22,6),(27,2),(31,9),(26,15),(21,17),(21,22),(14,24),(10,31)]),
   ('a34750',[(5,26),(9,21),(15,20),(13,15),(21,16),(18,9),(25,10),(28,5),(28,10),(23,17),(20,20),(15,22),(10,27)]),
@@ -106,26 +106,26 @@ item('misdirection_focus',[('362337',[(4,28),(7,22),(19,10),(17,6),(21,1),(29,3)
 def data(kind,name,obj):
     from rig import ROOT
     import json
-    p=ROOT/f'src/main/resources/data/riftbound/{kind}/{name}.json'
+    p=ROOT/f'src/main/resources/data/riftstrata/{kind}/{name}.json'
     p.parent.mkdir(parents=True,exist_ok=True)
     p.write_text(json.dumps(obj,indent=2)+'\n',encoding='utf8')
 
 save('models/item/brain_of_cthulhu_spawn_egg.json',{'parent':'minecraft:item/template_spawn_egg'})
 def recipe(name,pattern,key,unlock):
     data('recipes',name,dict(type='minecraft:crafting_shaped',pattern=pattern,
-        key={k:dict(item=v) for k,v in key.items()}, result=dict(item='riftbound:'+name)))
+        key={k:dict(item=v) for k,v in key.items()}, result=dict(item='riftstrata:'+name)))
     data('advancements',name+'_recipe',dict(criteria=dict(find=dict(trigger='minecraft:inventory_changed',
-        conditions=dict(items=[dict(items=[unlock])]))),rewards=dict(recipes=['riftbound:'+name])))
+        conditions=dict(items=[dict(items=[unlock])]))),rewards=dict(recipes=['riftstrata:'+name])))
 recipe('bloody_spine',[' R ','BFB',' R '],dict(R='minecraft:redstone',B='minecraft:bone',F='minecraft:rotten_flesh'),'minecraft:redstone')
-recipe('misdirection_focus',['NA ',' ES',' S '],dict(N='riftbound:neural_tissue',A='minecraft:amethyst_shard',
-    E='minecraft:ender_pearl',S='minecraft:stick'),'riftbound:neural_tissue')
+recipe('misdirection_focus',['NA ',' ES',' S '],dict(N='riftstrata:neural_tissue',A='minecraft:amethyst_shard',
+    E='minecraft:ender_pearl',S='minecraft:stick'),'riftstrata:neural_tissue')
 data('loot_tables/entities','brain_guard',dict(type='minecraft:entity',pools=[]))
 data('loot_tables/entities','brain_of_cthulhu',dict(type='minecraft:entity',pools=[
     dict(rolls=1,conditions=[dict(condition='minecraft:killed_by_player')],entries=[
-        dict(type='minecraft:item',name='riftbound:neural_tissue',
+        dict(type='minecraft:item',name='riftstrata:neural_tissue',
              functions=[dict(function='minecraft:set_count',count=3)])])]))
 data('advancements','see_through',dict(parent='minecraft:adventure/root',display=dict(
-    icon=dict(item='riftbound:neural_tissue'),title=dict(translate='riftbound.brain.kill'),
-    description=dict(translate='riftbound.brain.desc'),frame='challenge',show_toast=True,announce_to_chat=True,hidden=True),
+    icon=dict(item='riftstrata:neural_tissue'),title=dict(translate='riftstrata.brain.kill'),
+    description=dict(translate='riftstrata.brain.desc'),frame='challenge',show_toast=True,announce_to_chat=True,hidden=True),
     criteria=dict(kill=dict(trigger='minecraft:player_killed_entity',
-        conditions=dict(entity=dict(type='riftbound:brain_of_cthulhu'))))))
+        conditions=dict(entity=dict(type='riftstrata:brain_of_cthulhu'))))))

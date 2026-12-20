@@ -1,4 +1,4 @@
-# Riftbound v0.16：新手生存路线（源码核对稿）
+# Riftstrata v0.16：新手生存路线（源码核对稿）
 
 适用于 Minecraft Java 1.20.1、Forge 47.3.0、Java 17。先备份旧档；只放一份版本匹配的正式 JAR。旧区块不会重生成结构或群系，探索新地块补齐四条探索路线。本文核对当前代码及资源；本版实机体验尚未验收。
 
@@ -49,4 +49,4 @@
 - **机械蠕虫：** 按提示分别检查主世界、夜间、非和平、脚踏实地、附近没有毁灭者、灯在露天、脚下确实是红石灯、灯通电；前方区块没加载时先等，靠近世界边界或底部就把灯移远。此检查在召唤成功前不会消耗物品。
 - **天界符文：** 按提示检查末地、非和平、站在黑曜石中央、祭坛旁区块已载入、同层四侧紫珀齐全；附近有同类 Boss 或八个朝向都没有合适生成空间时，清空周围再试。失败会保留符文。
 
-源码索引：`ProgressionContent.java`、`client/ManaOverlay.java`、`encounter/EncounterScheduler.java`、`world/ResonantItem.java`、`Riftbound.java`、`Arrival.java`、`DestroyerContent.java`、`moon/MoonContent.java`。本次仅静态验证：正式 JAR 还需在中英客户端确认各失败提示、失败不扣／成功只扣一件、蓝星首次显示、自然预警的出现与撤离、四处共鸣和十个回应的实际触发。
+源码索引：`ProgressionContent.java`、`client/ManaOverlay.java`、`encounter/EncounterScheduler.java`、`world/ResonantItem.java`、`Riftstrata.java`、`Arrival.java`、`DestroyerContent.java`、`moon/MoonContent.java`。本次仅静态验证：正式 JAR 还需在中英客户端确认各失败提示、失败不扣／成功只扣一件、蓝星首次显示、自然预警的出现与撤离、四处共鸣和十个回应的实际触发。

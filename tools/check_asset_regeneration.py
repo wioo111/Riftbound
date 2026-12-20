@@ -36,7 +36,7 @@ def assert_regeneration(root, module, selected=None):
     original_root = root / RELATIVE_RESOURCES
     original = asset_files(original_root) if selected is None else {
         p.relative_to(original_root):p for p in selected}
-    with TemporaryDirectory(prefix='riftbound-resource-verify-') as temporary:
+    with TemporaryDirectory(prefix='riftstrata-resource-verify-') as temporary:
         scratch = Path(temporary)
         for rel in ('tools', 'src/main/resources', 'src/main/java', 'art'):
             if (root / rel).is_dir():

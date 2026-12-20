@@ -22,7 +22,7 @@
       "void_eel": 0
     },
     "saved_candidate_habitat": {
-      "riftbound:far_rift_shattered_court": {
+      "riftstrata:far_rift_shattered_court": {
         "example_solid_substrate_positions": [
           {
             "feet": [
@@ -60,7 +60,7 @@
   "jar": {
     "contains_species_registration_class": false,
     "dimension_type_present": true,
-    "file": "riftbound-0.16.0-complete.jar",
+    "file": "riftstrata-0.16.0-complete.jar",
     "height": 128,
     "min_y": 0,
     "packaged_add_spawns": {},

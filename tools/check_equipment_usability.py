@@ -11,9 +11,9 @@ import subprocess
 
 ROOT = Path(__file__).resolve().parents[1]
 PIN = "3b7809ec8661e71d15725a96439dbb5930af5e0b55937a0fb8d1eeda8dff5932"
-DATA = ROOT / "src/main/resources/data/riftbound"
-SRC = ROOT / "src/main/java/dev/riftbound"
-ASSETS = ROOT / "src/main/resources/assets/riftbound"
+DATA = ROOT / "src/main/resources/data/riftstrata"
+SRC = ROOT / "src/main/java/dev/riftstrata"
+ASSETS = ROOT / "src/main/resources/assets/riftstrata"
 PY = ROOT / "tools"
 
 def git(*args):
@@ -48,26 +48,26 @@ def verify():
     for p in (DATA / "advancements").rglob("*.json"):
         spec = load(p)
         for reward in spec.get("rewards", {}).get("recipes", []):
-            if reward.startswith("riftbound:") and reward.split(":")[1] in unlocks:
+            if reward.startswith("riftstrata:") and reward.split(":")[1] in unlocks:
                 unlocks[reward.split(":")[1]].append(spec)
     assert all(unlocks.values()), unlocks
     starlight, = unlocks["starlight_staff"]
     criteria = starlight["criteria"]
-    assert criteria["starter_staff"]["conditions"]["items"] == [{"items": ["riftbound:amethyst_staff"]}]
+    assert criteria["starter_staff"]["conditions"]["items"] == [{"items": ["riftstrata:amethyst_staff"]}]
     assert set(starlight["requirements"][0]) == {"material", "known", "starter_staff"}
     assert len(starlight["requirements"]) == 1, "Must be OR, not three required triggers"
 
     wanted = {
-        "item.riftbound." + k + ".hint" for k in (
+        "item.riftstrata." + k + ".hint" for k in (
             "amethyst_staff", "starlight_staff", "rift_wing", "iris_focus",
             "night_iris", "glacier_heart", "rift_fin", "shadow_scale", "deerclops_eyeball",
             "fallen_star", "sky_lure", "suspicious_lens", "worm_food", "hostile_flare", "eyebrella",
         )
     } | {
-        "riftbound.blade.hint", "riftbound.progression.frost_hint",
-        "riftbound.progression.iris_night", "riftbound.progression.iris_already_lit",
-        "riftbound.progression.iris_shared_cooldown", "riftbound.progression.night_iris_upgrade",
-        "riftbound.progression.life_full_hint", "riftbound.progression.mana_full_hint",
+        "riftstrata.blade.hint", "riftstrata.progression.frost_hint",
+        "riftstrata.progression.iris_night", "riftstrata.progression.iris_already_lit",
+        "riftstrata.progression.iris_shared_cooldown", "riftstrata.progression.night_iris_upgrade",
+        "riftstrata.progression.life_full_hint", "riftstrata.progression.mana_full_hint",
     }
     for lang in ("zh_cn", "en_us"):
         p = ASSETS / "lang" / (lang + ".json")
@@ -75,11 +75,11 @@ def verify():
         assert set(json.loads(base(p))) <= values.keys(), lang
         assert wanted <= values.keys(), (lang, wanted - values.keys())
         for k in ("amethyst_staff", "starlight_staff", "rift_wing", "iris_focus"):
-            line = values[f"item.riftbound.{k}.hint"]
+            line = values[f"item.riftstrata.{k}.hint"]
             assert line.count("%s") == 1, (lang, k, line)
-        assert "25" in values["riftbound.progression.night_iris_upgrade"]
-        assert "0" in values["riftbound.progression.iris_night"]
-        assert "0" in values["riftbound.blade.hint"]
+        assert "25" in values["riftstrata.progression.night_iris_upgrade"]
+        assert "0" in values["riftstrata.progression.iris_night"]
+        assert "0" in values["riftstrata.blade.hint"]
 
     # These are source/compatibility gates. The Forge client asserts real cooldown,
     # effects, mana, hand switching and profile persistence separately.

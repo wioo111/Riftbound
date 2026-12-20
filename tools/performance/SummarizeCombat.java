@@ -13,7 +13,7 @@ public class SummarizeCombat {
     }
     public static void main(String[] args) throws Exception {
         Locale.setDefault(Locale.ROOT);
-        boolean raw=Boolean.getBoolean("riftbound.samples");
+        boolean raw=Boolean.getBoolean("riftstrata.samples");
         System.out.println(raw ? "run,scene,utc,metric,value" :
             "run,scene,samples,mean_ms,median_ms,p95_ms,render_MiB_s,server_MiB_s");
         for (String file:args) {

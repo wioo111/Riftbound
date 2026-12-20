@@ -371,7 +371,7 @@ def guard():
 
 
 def spawns():
-    dest = ASSETS.parents[1] / 'data/riftbound/forge/biome_modifier'
+    dest = ASSETS.parents[1] / 'data/riftstrata/forge/biome_modifier'
     dest.mkdir(parents=True,exist_ok=True)
     for name, biomes, weight, minimum, maximum in [
         ('star_deer',['far_rift_starlit_woods','far_rift_sky_isles'],9,1,2),
@@ -383,8 +383,8 @@ def spawns():
         ('lost_sentinel',['far_rift_shattered_court','far_rift_void_wastes'],6,1,1),
         ('court_guard',['far_rift_shattered_court'],3,1,1),
     ]:
-        payload = dict(type='forge:add_spawns',biomes=[f'riftbound:{x}' for x in biomes],
-                       spawners=dict(type=f'riftbound:{name}',weight=weight,minCount=minimum,maxCount=maximum))
+        payload = dict(type='forge:add_spawns',biomes=[f'riftstrata:{x}' for x in biomes],
+                       spawners=dict(type=f'riftstrata:{name}',weight=weight,minCount=minimum,maxCount=maximum))
         (dest / f'{name}_spawns.json').write_text(json.dumps(payload,indent=2)+'\n')
 
 

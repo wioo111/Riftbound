@@ -28,7 +28,7 @@ AMD Radeon 780M，最大 50 FPS，渲染与模拟距离 5，默认画质和粒�
 
 # 0.5.0 · 世界吞噬怪开发验证
 
-基于 main 7ef2755。Forge 47.3.0、Java 17、Minecraft 1.20.1、GeckoLib 4.8.6。已执行 clean build 与 reobfJar、确定性资源及 JAR 检查，python tools/check_worm.py 已通过。正式启动使用 forgeclient 和两个独立目录，mods 仅含上述依赖及 [0.5.0 JAR](artifacts/riftbound-0.5.0.jar)。两份实测 JAR 与交付文件一致，SHA-256 为 `25bbf2a0c3117e8d2b095e0c3cadc2ebede45c0a320392da450ef1a4338a21f4`。[构建记录](evidence/v0.5.0/build.log)含历史 Eye 日志复核，未重跑旧 Boss 实战。
+基于 main 7ef2755。Forge 47.3.0、Java 17、Minecraft 1.20.1、GeckoLib 4.8.6。已执行 clean build 与 reobfJar、确定性资源及 JAR 检查，python tools/check_worm.py 已通过。正式启动使用 forgeclient 和两个独立目录，mods 仅含上述依赖及 [0.5.0 JAR](artifacts/riftstrata-0.5.0.jar)。两份实测 JAR 与交付文件一致，SHA-256 为 `25bbf2a0c3117e8d2b095e0c3cadc2ebede45c0a320392da450ef1a4338a21f4`。[构建记录](evidence/v0.5.0/build.log)含历史 Eye 日志复核，未重跑旧 Boss 实战。
 
 |测试|实测结果|
 |---|---|
@@ -38,9 +38,9 @@ AMD Radeon 780M，最大 50 FPS，渲染与模拟距离 5，默认画质和粒�
 
 两次均以生存模式右键召唤。录像为窗口采集，最高 12 fps，无音轨。困难场次录制窗口起初最小化，仅保留后半段。测试数据包提供场地、装备、抗性、再生、传送和跟镜，以 /damage 施加玩家来源伤害，包含定点断节与最后一轮清场。WORM_EVADE 表示完成脚本位移，无法单独证明玩家正常走位规避。测试方式见[实验说明](docs/bosses/eater_of_worlds/test_plan.md)。
 
-# Riftbound 0.4.0 · 克苏鲁之眼
+# Riftstrata 0.4.0 · 克苏鲁之眼
 
-代码基线 `d4ecb3a`。Forge 47.3.0、Minecraft Java 1.20.1、Zulu 17、GeckoLib 4.8.6。安装包 [riftbound-0.4.0.jar](artifacts/riftbound-0.4.0.jar) 的 SHA-256 为 `51ef2566091522e01cf8bcf6201f6fc1b85eeace8b6f0a6eb5f6bdf985f1aa53`。隔离副本执行 clean build runClient -PeyeTest，归档排除探针。后续只调整困难探针录制时长、源码末尾空行、检查脚本与文档。[构建记录](evidence/v0.4.0/build.log) · [全部证据](evidence/v0.4.0/)
+代码基线 `d4ecb3a`。Forge 47.3.0、Minecraft Java 1.20.1、Zulu 17、GeckoLib 4.8.6。安装包 [riftstrata-0.4.0.jar](artifacts/riftstrata-0.4.0.jar) 的 SHA-256 为 `51ef2566091522e01cf8bcf6201f6fc1b85eeace8b6f0a6eb5f6bdf985f1aa53`。隔离副本执行 clean build runClient -PeyeTest，归档排除探针。后续只调整困难探针录制时长、源码末尾空行、检查脚本与文档。[构建记录](evidence/v0.4.0/build.log) · [全部证据](evidence/v0.4.0/)
 
 ## 正式包单人生存
 
@@ -56,11 +56,11 @@ AMD Radeon 780M，最大 50 FPS，渲染与模拟距离 5，默认画质和粒�
 - 白天拒绝、午夜消耗、重复召唤拒绝。巨口冲刺第 1 tick 保存，重进同一 UUID 保留 78 HP 和巨口，重置为 idle。玩家改为创造后停止攻击，强制致死后移除。见 [gallery](evidence/v0.4.0/gallery.log) 和 [reload](evidence/v0.4.0/reload.log)。
 - 另跑裂隙鳐 12 组场景，含霜岩守卫同场。WEAVE 存档重进同 UUID 从 CRUISE 恢复。未重测守卫的全部独立技能。[场景](evidence/v0.4.0/waves.log) · [重进](evidence/v0.4.0/resume.log)
 
-复核命令为 `python tools/check.py artifacts/riftbound-0.4.0.jar` 和 `python tools/check_eye.py`。前者重建并核对资源及归档，后者检查已记录日志。两者均不启动游戏。
+复核命令为 `python tools/check.py artifacts/riftstrata-0.4.0.jar` 和 `python tools/check_eye.py`。前者重建并核对资源及归档，后者检查已记录日志。两者均不启动游戏。
 
-# Riftbound 0.3.1 双 Boss 里程碑
+# Riftstrata 0.3.1 双 Boss 里程碑
 
-2026-12-18，Windows 11，Radeon 780M，Java 17，MC 1.20.1，Forge 47.3.0，GeckoLib 4.8.6。只测单机。[构建与包检查](evidence/v0.3.1/build.log)包含 reobfJar、生成一致性和探针排除检查。最终 main 的正式实例记录、提交和附件见 [v0.3.1](https://github.com/wioo111/Riftbound/releases/tag/v0.3.1)。
+2026-12-18，Windows 11，Radeon 780M，Java 17，MC 1.20.1，Forge 47.3.0，GeckoLib 4.8.6。只测单机。[构建与包检查](evidence/v0.3.1/build.log)包含 reobfJar、生成一致性和探针排除检查。最终 main 的正式实例记录、提交和附件见 [v0.3.1](https://github.com/wioo111/Riftstrata/releases/tag/v0.3.1)。
 
 ## 战斗实录
 
@@ -86,15 +86,15 @@ AMD Radeon 780M，最大 50 FPS，渲染与模拟距离 5，默认画质和粒�
 
 ---
 
-# Riftbound 0.3.0 单机验收
+# Riftstrata 0.3.0 单机验收
 
-2026-12-18。基于 [PR #1](https://github.com/wioo111/Riftbound/pull/1) 的 e366368，范围见 [Issue #2](https://github.com/wioo111/Riftbound/issues/2)。Windows 11、Zulu 17.0.21.1、Gradle 8.8、ForgeGradle 6.0.54、Minecraft 1.20.1、Forge 47.3.0、GeckoLib 4.8.6、Radeon 780M。只测本地单机。
+2026-12-18。基于 [PR #1](https://github.com/wioo111/Riftstrata/pull/1) 的 e366368，范围见 [Issue #2](https://github.com/wioo111/Riftstrata/issues/2)。Windows 11、Zulu 17.0.21.1、Gradle 8.8、ForgeGradle 6.0.54、Minecraft 1.20.1、Forge 47.3.0、GeckoLib 4.8.6、Radeon 780M。只测本地单机。
 
 ## 生存战
 
-[逐刻数据](evidence/v0.3.0/duel.log) · [控制脚本](src/probe/java/dev/riftbound/client/DuelProbe.java)
+[逐刻数据](evidence/v0.3.0/duel.log) · [控制脚本](src/probe/java/dev/riftstrata/client/DuelProbe.java)
 
-**自动操作实机通过，真人体验未验证。** 旧世界副本扩建平台，普通难度，铁套 15 护甲，铁剑、弓、64 支箭、副手盾。战前恢复饱食度，玩家从旧存档的 4 生命自然恢复到 20，再执行 `/summon riftbound:rift_ray ~ ~5 ~10`。战斗中客户端自动瞄准并通过正常移动、使用物品和攻击输入操作，无强制选招、改血、传送或额外补给。视角为正常 FOV、最少粒子，录像按每 4 个服务端 tick 一张、5 fps 合成，179 张连续帧，无音轨。程序瞄准和转身速度高于一般玩家，耗时不代表真人难度。
+**自动操作实机通过，真人体验未验证。** 旧世界副本扩建平台，普通难度，铁套 15 护甲，铁剑、弓、64 支箭、副手盾。战前恢复饱食度，玩家从旧存档的 4 生命自然恢复到 20，再执行 `/summon riftstrata:rift_ray ~ ~5 ~10`。战斗中客户端自动瞄准并通过正常移动、使用物品和攻击输入操作，无强制选招、改血、传送或额外补给。视角为正常 FOV、最少粒子，录像按每 4 个服务端 tick 一张、5 fps 合成，179 张连续帧，无音轨。程序瞄准和转身速度高于一般玩家，耗时不代表真人难度。
 
 - 180 生命到击杀共 675 tick，按 20 TPS 为 33.75 秒。第 720 tick 已移除并完成进度。消耗 15 箭，10 次箭伤和 20 次剑伤。首轮用移动键横移躲过，其余轮次举盾，盾损 46。三次单冲、二连冲、三连冲对玩家实际扣血均为 0，幼鳐在第 213、284 tick 分别造成 0.88，生命自然恢复到 20。
 - 五个制动窗口内，眼睛到碰撞箱小于 3 格且有视线的时间依次为 23、32、16、40、16 tick。第三次因半血蜕变提前结束，末次因击杀结束。无生命阈值中断的场景分别保留 32、40 tick 制动。
@@ -116,7 +116,7 @@ AMD Radeon 780M，最大 50 FPS，渲染与模拟距离 5，默认画质和粒�
 
 抽查第一人称连续帧，蓝绿腹纹、紫金翼脉、三段翼、双尾和变色血条可辨，未见缺图或整模瞬间翻转。24 根骨骼、227 个立方体、10 段动画、两套贴图和发光遮罩通过资源检查。4 种合成声音检查文件和绑定，未做真人听辨。未手动逐格合成或测试每种整合包。
 
-[clean build](evidence/v0.3.0/build.log)完成 reobfJar。Gradle test 无独立测试源。Python 校验生成一致性、UV、动画、数据文件及 JAR 内容，确认无 Probe 和内嵌 GeckoLib。[正式实例](evidence/v0.3.0/solo.log)只安装交付 JAR 与 GeckoLib，Forge 正式客户端两次进入并保存同一单人世界。首次导入开发世界报告缺少 GeckoLib 示例注册项，无 Riftbound 缺项，保存后再次进入未重现。录像来自 runClient。正式包 SHA-256 为 `1ca3d5bc80b4ce09099fbc67d6d4650d0c7f60bc0b63f39cf90bd027f29780f6`。
+[clean build](evidence/v0.3.0/build.log)完成 reobfJar。Gradle test 无独立测试源。Python 校验生成一致性、UV、动画、数据文件及 JAR 内容，确认无 Probe 和内嵌 GeckoLib。[正式实例](evidence/v0.3.0/solo.log)只安装交付 JAR 与 GeckoLib，Forge 正式客户端两次进入并保存同一单人世界。首次导入开发世界报告缺少 GeckoLib 示例注册项，无 Riftstrata 缺项，保存后再次进入未重现。录像来自 runClient。正式包 SHA-256 为 `1ca3d5bc80b4ce09099fbc67d6d4650d0c7f60bc0b63f39cf90bd027f29780f6`。
 
 ### 复核
 
@@ -126,14 +126,14 @@ AMD Radeon 780M，最大 50 FPS，渲染与模拟距离 5，默认画质和粒�
 
 ---
 
-# Riftbound 0.2.0 单人生存验收
+# Riftstrata 0.2.0 单人生存验收
 
 2026-12-18，Windows 11 x64，Zulu JDK 17.0.21.1，Minecraft Java 1.20.1，Forge 47.3.0，GeckoLib Forge 4.8.6，ForgeGradle 6.0.54，Gradle 8.8。客户端使用 AMD Radeon 780M，OpenGL 4.6。普通难度，单人世界，未开放局域网，未启动独立服。
 
 ## 构建与证据
 
 - [完整构建](evidence/v0.2.0/build.log)执行 clean build 和 reobfJar，8 个任务成功。Gradle test 显示 NO-SOURCE，测试由 Python 断言和开发客户端中的单人验收脚本执行。
-- [安装 JAR](artifacts/riftbound-0.2.0.jar) 的 SHA-256 为 `7f7c9eb20fc7503d1cde7b98d0e3d61541071696f22041b9943faf1b01e25e3d`。已检查归档和资源内容，未包含验收类及 GeckoLib 本体。
+- [安装 JAR](artifacts/riftstrata-0.2.0.jar) 的 SHA-256 为 `7f7c9eb20fc7503d1cde7b98d0e3d61541071696f22041b9943faf1b01e25e3d`。已检查归档和资源内容，未包含验收类及 GeckoLib 本体。
 - [单人战斗逐 tick 日志](evidence/v0.2.0/suite.log)、[重启读档日志](evidence/v0.2.0/reload.log)。日志保留 QA 行、启动与存档结果。旧版证据仍在 evidence 根目录。
 - 运行的客户端来自 runClient 的开发类路径。打包产物做了归档检查，未另装进第三方启动器。测试使用单人世界内置服务端，记录实际玩家生命、实体位置、动画骨骼和掉落。
 
@@ -170,13 +170,13 @@ AMD Radeon 780M，最大 50 FPS，渲染与模拟距离 5，默认画质和粒�
 ## 复核
 
 ```powershell
-python tools/check.py artifacts/riftbound-0.2.0.jar
+python tools/check.py artifacts/riftstrata-0.2.0.jar
 python tools/check_encounter.py
 ```
 
 QA T 各列为场景、测试 tick、动作、经过 tick、玩家生命、守卫生命、距离、守卫 Z、二阶段、冰甲、死亡计时。QA C 各列为场景、动作、经过 tick、右臂 X 旋转、躯干 X 旋转、躯干 Y 位移、右腿和根骨骼 X 旋转、受击和死亡计时。角度为弧度，死亡动作覆盖记录中的技能。
 
-如需复现实机测试，使用一次性平坦世界副本 run/saves/Riftbound02。准备 y=63 平台和位于 (0.5,64,7.5)、Health=123、SlamNext=1b 的旧版守卫，存档根目录写入内容为 suite02 的 riftbound.probe。运行两次 `gradlew.bat runClient -Pprobe`，第一轮结束会将标记改为 reload02，第二轮完成后移除。该模式重置背包、场地、进度和实体，严禁在个人存档启用。普通 runClient 不编译这段代码。
+如需复现实机测试，使用一次性平坦世界副本 run/saves/Riftstrata02。准备 y=63 平台和位于 (0.5,64,7.5)、Health=123、SlamNext=1b 的旧版守卫，存档根目录写入内容为 suite02 的 riftstrata.probe。运行两次 `gradlew.bat runClient -Pprobe`，第一轮结束会将标记改为 reload02，第二轮完成后移除。该模式重置背包、场地、进度和实体，严禁在个人存档启用。普通 runClient 不编译这段代码。
 
 
 ## 0.7.0 玩家成长

@@ -1,4 +1,4 @@
-package dev.riftbound.world.riftlife;
+package dev.riftstrata.world.riftlife;
 final class LostSentinelPatrolFootingTest {
     public static void main(String[] args) {
         int changed=0;

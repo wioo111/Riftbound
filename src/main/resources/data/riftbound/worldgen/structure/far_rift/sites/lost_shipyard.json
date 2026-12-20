@@ -1,8 +1,0 @@
-{
-  "type": "riftbound:lost_shipyard",
-  "biomes": "#riftbound:has_structure/far_rift/sites/lost_shipyard",
-  "step": "surface_structures",
-  "terrain_adaptation": "none",
-  "spawn_overrides": {},
-  "start_pool": "riftbound:far_rift/sites/lost_shipyard"
-}

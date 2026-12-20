@@ -1,4 +1,4 @@
-package dev.riftbound.encounter.crater;
+package dev.riftstrata.encounter.crater;
 
 public final class CraterFootprintTest {
     public static void main(String[] args) {

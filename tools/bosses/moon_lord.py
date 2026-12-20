@@ -132,7 +132,7 @@ def item(name,wedge,secondary,high):
     path=ASSETS/f'textures/item/{name}.png'
     path.parent.mkdir(parents=True,exist_ok=True)
     image.save(path)
-    save(f'models/item/{name}.json',{'parent':'minecraft:item/generated','textures':{'layer0':f'riftbound:item/{name}'}})
+    save(f'models/item/{name}.json',{'parent':'minecraft:item/generated','textures':{'layer0':f'riftstrata:item/{name}'}})
 
 item('celestial_sigil',('37254c',[(16,1),(27,7),(29,19),(23,28),(9,29),(3,20),(4,8)]),
      ('796492',[(16,3),(24,8),(26,18),(21,25),(10,26),(6,18),(8,10)]),
@@ -145,26 +145,26 @@ item('lunar_ward',('25223f',[(15,1),(25,5),(29,12),(27,21),(20,28),(15,31),(7,24
      ('cefae2',[(15,8),(21,11),(22,17),(17,23),(12,19),(11,14),(15,15),(17,13)]))
 
 def data(kind,name,obj):
-    p=ROOT/f'src/main/resources/data/riftbound/{kind}/{name}.json'
+    p=ROOT/f'src/main/resources/data/riftstrata/{kind}/{name}.json'
     p.parent.mkdir(parents=True,exist_ok=True)
     p.write_text(json.dumps(obj,indent=2)+'\n',encoding='utf8')
 
 def recipe(name,pattern,key,unlock):
     data('recipes',name,dict(type='minecraft:crafting_shaped',pattern=pattern,
-         key={k:dict(item=v) for k,v in key.items()},result=dict(item='riftbound:'+name)))
+         key={k:dict(item=v) for k,v in key.items()},result=dict(item='riftstrata:'+name)))
     data('advancements',name+'_recipe',dict(criteria=dict(find=dict(trigger='minecraft:inventory_changed',
-         conditions=dict(items=[dict(items=[unlock])]))),rewards=dict(recipes=['riftbound:'+name])))
+         conditions=dict(items=[dict(items=[unlock])]))),rewards=dict(recipes=['riftstrata:'+name])))
 
 save('models/item/moon_lord_spawn_egg.json',{'parent':'minecraft:item/template_spawn_egg'})
 recipe('celestial_sigil',[' Q ','PEP',' B '],dict(Q='minecraft:quartz',P='minecraft:ender_pearl',
        E='minecraft:end_crystal',B='minecraft:blaze_powder'),'minecraft:end_crystal')
-recipe('lunar_ward',['ALA','LEL',' O '],dict(A='minecraft:amethyst_shard',L='riftbound:luminite_shard',
-       E='minecraft:ender_eye',O='minecraft:obsidian'),'riftbound:luminite_shard')
+recipe('lunar_ward',['ALA','LEL',' O '],dict(A='minecraft:amethyst_shard',L='riftstrata:luminite_shard',
+       E='minecraft:ender_eye',O='minecraft:obsidian'),'riftstrata:luminite_shard')
 data('loot_tables/entities','moon_true_eye',dict(type='minecraft:entity',pools=[]))
 data('loot_tables/entities','moon_lord',dict(type='minecraft:entity',pools=[dict(rolls=1,
      conditions=[dict(condition='minecraft:killed_by_player')],entries=[dict(type='minecraft:item',
-     name='riftbound:luminite_shard',functions=[dict(function='minecraft:set_count',count=4)])])]))
+     name='riftstrata:luminite_shard',functions=[dict(function='minecraft:set_count',count=4)])])]))
 data('advancements','break_the_moon',dict(parent='minecraft:end/root',display=dict(
-     icon=dict(item='riftbound:luminite_shard'),title=dict(translate='riftbound.moon.kill'),
-     description=dict(translate='riftbound.moon.desc'),frame='challenge',show_toast=True,announce_to_chat=True,hidden=True),
-     criteria=dict(kill=dict(trigger='minecraft:player_killed_entity',conditions=dict(entity=dict(type='riftbound:moon_lord'))))))
+     icon=dict(item='riftstrata:luminite_shard'),title=dict(translate='riftstrata.moon.kill'),
+     description=dict(translate='riftstrata.moon.desc'),frame='challenge',show_toast=True,announce_to_chat=True,hidden=True),
+     criteria=dict(kill=dict(trigger='minecraft:player_killed_entity',conditions=dict(entity=dict(type='riftstrata:moon_lord'))))))

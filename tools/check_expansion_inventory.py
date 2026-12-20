@@ -9,7 +9,7 @@ import tomllib
 from zipfile import BadZipFile, ZipFile
 
 # Re-use the same dependency pins as the only authorized packager.
-from package_riftbound_single import (
+from package_riftstrata_single import (
     GECKOLIB_PATH, GECKOLIB_SHA, MCLIB_NOTICE_SHA, MCLIB_SHA, METADATA_PATH,
 )
 
@@ -35,11 +35,11 @@ ADDITIONS = {
 # Scope is the actual source namespaces and resource filenames, not an assertion
 # about arbitrary undocumented names hiding code inside a JAR.
 ADDITION_OWNER = {
-    "sky_whale":("dev/riftbound/boss/skywhale/","dev/riftbound/client/SkyWhaleRenderer"),
-    "crystal_matriarch":("dev/riftbound/matriarch/","assets/riftbound/sounds/matriarch/"),
-    "court_lord":("dev/riftbound/boss/courtlord/","dev/riftbound/client/CourtLordRenderer"),
-    "wall_of_flesh":("dev/riftbound/wall/","dev/riftbound/client/WallOfFleshRenderer",
-                     "assets/riftbound/sounds/entity/wall_","data/riftbound/advancements/wall_stilled.json"),
+    "sky_whale":("dev/riftstrata/boss/skywhale/","dev/riftstrata/client/SkyWhaleRenderer"),
+    "crystal_matriarch":("dev/riftstrata/matriarch/","assets/riftstrata/sounds/matriarch/"),
+    "court_lord":("dev/riftstrata/boss/courtlord/","dev/riftstrata/client/CourtLordRenderer"),
+    "wall_of_flesh":("dev/riftstrata/wall/","dev/riftstrata/client/WallOfFleshRenderer",
+                     "assets/riftstrata/sounds/entity/wall_","data/riftstrata/advancements/wall_stilled.json"),
 }
 ADDITION_CUE = {"sky_whale":"sky_whale","crystal_matriarch":"matriarch","court_lord":"court_lord","wall_of_flesh":"wall"}
 QA_DIRS = {"probe","qa","test","tests","testing","fixtures","testkit"}
@@ -53,7 +53,7 @@ def is_denied(name):
 
 def owned_resources(entity,names):
     return sorted(n for n in names if not n.endswith("/") and
-        (n.startswith(ADDITION_OWNER[entity]) or n.startswith(("assets/riftbound/","data/riftbound/"))
+        (n.startswith(ADDITION_OWNER[entity]) or n.startswith(("assets/riftstrata/","data/riftstrata/"))
          and re.search(rf"^(?:defeat_)?{entity}(?:[._]|$)",n.rsplit("/",1)[-1])))
 
 
@@ -88,8 +88,8 @@ def inspect(path, version, expected_sha, ship, exclude):
         text = tomllib.loads(jar.read("META-INF/mods.toml").decode("utf-8-sig"))
         metadata = text.get("mods",[])
         require(text["modLoader"] == "javafml" and
-                [(x.get("modId"),x.get("version")) for x in metadata] == [("riftbound",version)],
-                "Root must identify exactly one Riftbound mod with the expected version")
+                [(x.get("modId"),x.get("version")) for x in metadata] == [("riftstrata",version)],
+                "Root must identify exactly one Riftstrata mod with the expected version")
         require([n for n in names if n.lower().endswith(".jar")] == [GECKOLIB_PATH],
                 "Root must contain only the pinned GeckoLib nested JAR")
         nested = json.loads(jar.read(METADATA_PATH))["jars"]
@@ -103,16 +103,16 @@ def inspect(path, version, expected_sha, ship, exclude):
             require(fingerprint(inner.read("META-INF/jarjar/mclib-20.jar")) == MCLIB_SHA, "McLib pin mismatch")
             require(jar.read("META-INF/licenses/GeckoLib-MIT.txt") == inner.read("LICENSE"),
                     "GeckoLib license is missing or changed")
-        languages = [json.loads(jar.read(f"assets/riftbound/lang/{lang}.json")) for lang in ("en_us","zh_cn")]
-        sound_keys=json.loads(jar.read("assets/riftbound/sounds.json")).keys()
+        languages = [json.loads(jar.read(f"assets/riftstrata/lang/{lang}.json")) for lang in ("en_us","zh_cn")]
+        sound_keys=json.loads(jar.read("assets/riftstrata/sounds.json")).keys()
         rows = []
         for entity, owner_class in mods.items():
-            identity = f"entity.riftbound.{entity}"
+            identity = f"entity.riftstrata.{entity}"
             files = [
-                f"dev/riftbound/{owner_class}.class",
-                f"data/riftbound/loot_tables/entities/{entity}.json",
+                f"dev/riftstrata/{owner_class}.class",
+                f"data/riftstrata/loot_tables/entities/{entity}.json",
             ]
-            addon_assets = [f"assets/riftbound/{dir}/{entity}{ext}" for dir,ext in
+            addon_assets = [f"assets/riftstrata/{dir}/{entity}{ext}" for dir,ext in
                             (("geo",".geo.json"),("animations",".animation.json"),("textures/entity",".png"))]
             signals = {f: f in names for f in (files + addon_assets if entity in ADDITIONS else files)}
             signals.update({lang: bool(content.get(identity)) for lang,content in zip(("en_us","zh_cn"),languages)})
@@ -125,7 +125,7 @@ def inspect(path, version, expected_sha, ship, exclude):
                 cue = ADDITION_CUE[entity]+"."
                 sound_prefixes = (cue, "matriarch_") if entity == "crystal_matriarch" else (cue,)
                 stray += [f"sounds.json:{key}" for key in sound_keys if key.startswith(sound_prefixes)]
-                prefixes=("riftbound."+cue,"subtitles.riftbound."+cue)
+                prefixes=("riftstrata."+cue,"subtitles.riftstrata."+cue)
                 stray += [f"{locale}:{key}" for locale,lang in zip(("en_us","zh_cn"),languages)
                           for key in lang if key.startswith(prefixes)]
                 require(not stray, f"{entity}: excluded but owned content is present: {stray}")
@@ -133,7 +133,7 @@ def inspect(path, version, expected_sha, ship, exclude):
                 require(jar.read(files[0]).startswith(bytes.fromhex("cafebabe")) and
                         isinstance(json.loads(jar.read(files[1])).get("pools"),list),
                         f"{entity}: class or loot marker malformed")
-            rows.append({"id":f"riftbound:{entity}","expected_ship":should_ship,"markers":signals,
+            rows.append({"id":f"riftstrata:{entity}","expected_ship":should_ship,"markers":signals,
                          "exclusion_reason":exclude.get(entity)})
     return {"version":version,"sha256":archive_sha,"bytes":len(payload),
             "expected_bosses":len(BASELINE)+len(ship),"rows":rows,

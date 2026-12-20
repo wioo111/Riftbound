@@ -1,12 +1,12 @@
-# Riftbound 世界扩展：第一次探索
+# Riftstrata 世界扩展：第一次探索
 
 这份指南对应世界扩展开发候选，暂无本轮正式下载。Minecraft Java 1.20.1、Forge 47.3.0、Java 17。等正式候选发布，只把一个 complete.jar 放进 mods，不用解压，不必另装这个包内已有的 GeckoLib。更新旧世界前先备份，第一次用副本。
 
-原有生命水晶、魔力、武器和十位 Boss 见[旧版中文新手指南](https://github.com/wioo111/Riftbound/blob/614e66d5066bf1f945b1b7cbee435bb7983151639b832998e901468d10273b7b/docs/PLAYER_GUIDE.zh-CN.md)。不用先打某只 Boss 才能去其他地区。去洞里带盾、食物、火把、铁镐和梯子；下海先带一瓶原版水肺；想进裂隙彼岸，再带两块哭泣的黑曜石和一枚紫水晶碎片。
+原有生命水晶、魔力、武器和十位 Boss 见[旧版中文新手指南](https://github.com/wioo111/Riftstrata/blob/614e66d5066bf1f945b1b7cbee435bb7983151639b832998e901468d10273b7b/docs/PLAYER_GUIDE.zh-CN.md)。不用先打某只 Boss 才能去其他地区。去洞里带盾、食物、火把、铁镐和梯子；下海先带一瓶原版水肺；想进裂隙彼岸，再带两块哭泣的黑曜石和一枚紫水晶碎片。
 
 ## 第一次进生存世界
 
-首次以生存模式进入这份存档时，聊天栏会出现一条提示。按默认的 **L**，或按 Esc 点 **进度**，打开「Riftbound 新手指南」。指南里有三条随时可看的建议：如何用工作台配方书、去哪里找生命水晶和坠星、怎样准备第一条探索路线。没有必须完成的任务，也不用领额外物品。保存重进后提示不会再发，指南仍在。旧档还没记录这项进度时，升级后首次以生存进入也会提示一次。
+首次以生存模式进入这份存档时，聊天栏会出现一条提示。按默认的 **L**，或按 Esc 点 **进度**，打开「Riftstrata 新手指南」。指南里有三条随时可看的建议：如何用工作台配方书、去哪里找生命水晶和坠星、怎样准备第一条探索路线。没有必须完成的任务，也不用领额外物品。保存重进后提示不会再发，指南仍在。旧档还没记录这项进度时，升级后首次以生存进入也会提示一次。
 
 ## 深海：找到气，再找宝箱
 
@@ -74,10 +74,10 @@
 创造测试：先在独立测试世界开作弊，每次只召一只，并远离建筑或浮岛边缘。
 
 ~~~text
-/summon riftbound:wall_of_flesh ~ ~ ~
-/summon riftbound:sky_whale ~ ~ ~
-/summon riftbound:crystal_matriarch ~ ~ ~
-/summon riftbound:court_lord ~ ~ ~
+/summon riftstrata:wall_of_flesh ~ ~ ~
+/summon riftstrata:sky_whale ~ ~ ~
+/summon riftstrata:crystal_matriarch ~ ~ ~
+/summon riftstrata:court_lord ~ ~ ~
 ~~~
 
 两端独立构建、三个固定种子的专服和一份旧测试档副本已核。跨维往返与血肉墙入口有开发客户端实机记录；完整潜水返程、全部 Boss 实战与掉落、新环境声音、帧率、最终单 JAR 的干净图形客户端安装仍待验收。请不要在正式存档中尝试未发布候选。

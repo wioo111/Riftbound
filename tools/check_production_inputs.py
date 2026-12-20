@@ -24,7 +24,7 @@ def check(classes: Path, jar: Path) -> None:
             if "Probe" in name.rsplit("/", 1)[-1]:
                 failures.append(f"Development probe in installed archive: {name}")
         for name in names:
-            if not name.startswith("data/riftbound/recipes/") or not name.endswith(".json"):
+            if not name.startswith("data/riftstrata/recipes/") or not name.endswith(".json"):
                 continue
             data = json.loads(archive.read(name))
             kind = data.get("type", "").removeprefix("minecraft:")

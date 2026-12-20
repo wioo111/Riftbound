@@ -1,0 +1,6 @@
+{
+  "type": "forge:add_features",
+  "biomes": "#riftstrata:has_starfall_crater",
+  "features": "riftstrata:starfall_crater",
+  "step": "top_layer_modification"
+}

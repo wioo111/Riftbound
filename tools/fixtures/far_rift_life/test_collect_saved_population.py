@@ -45,11 +45,11 @@ class CollectorTest(unittest.TestCase):
             data=C.DIMENSION
             (root/"level.dat").write_bytes(gzip.compress(tag("",COMPOUND,{"Data":(COMPOUND,{
                 "Time":(LONG,200),"Difficulty":(BYTE,2),"WorldGenSettings":(COMPOUND,{"seed":(LONG,-50119)})})})))
-            section={"Y":(BYTE,4),"biomes":(COMPOUND,{"palette":(LIST,(STR,["riftbound:far_rift_starlit_woods",
-                    "riftbound:far_rift_shattered_court"])),"data":(LONGS,[-1])})}
+            section={"Y":(BYTE,4),"biomes":(COMPOUND,{"palette":(LIST,(STR,["riftstrata:far_rift_starlit_woods",
+                    "riftstrata:far_rift_shattered_court"])),"data":(LONGS,[-1])})}
             write_region(root/data/"region",-1,0,{"xPos":(INT,-1),"zPos":(INT,0),"Status":(STR,"minecraft:full"),
                                                     "sections":(LIST,(COMPOUND,[section]))})
-            who={"id":(STR,"riftbound:lost_sentinel"),"UUID":(INTS,[3,4,5,6]),
+            who={"id":(STR,"riftstrata:lost_sentinel"),"UUID":(INTS,[3,4,5,6]),
                  "Pos":(LIST,(DOUBLE,[-.1,64,1.5])),"PatrolPost":(LONG,17),"PatrolPhase":(INT,1)}
             write_region(root/data/"entities",-1,0,{"Position":(INTS,[-1,0]),"Entities":(LIST,(COMPOUND,[who]))})
             obs=C.collect(root,[(-1,0)],0,0,128)
@@ -57,7 +57,7 @@ class CollectorTest(unittest.TestCase):
             self.assertEqual(obs["counts"],{"full":1,"saved_entity_chunks":1})
             self.assertEqual(obs["observed_counts_by_species"]["lost_sentinel"],1)
             sample,=obs["entities"]
-            self.assertEqual(sample["exact_saved_biome"],"riftbound:far_rift_shattered_court")
+            self.assertEqual(sample["exact_saved_biome"],"riftstrata:far_rift_shattered_court")
             self.assertTrue(sample["current_position_in_spawn_biome"])
             self.assertEqual(sample["PatrolPost"],17)
             self.assertEqual(sample["uuid"],"00000003-0000-0004-0000-000500000006")
@@ -69,7 +69,7 @@ class CollectorTest(unittest.TestCase):
     def test_log_marks_population_commands(self):
         with TemporaryDirectory() as tmp:
             f=Path(tmp)/"commands.txt"
-            f.write_text("save-all flush\nexecute in riftbound:far_rift run summon riftbound:star_deer ~ ~ ~\nforceload add 0 0\n")
+            f.write_text("save-all flush\nexecute in riftstrata:far_rift run summon riftstrata:star_deer ~ ~ ~\nforceload add 0 0\n")
             self.assertEqual(C.command_receipt(f)["setup_or_population_mutation_lines"],[2,3])
 
 if __name__=="__main__":

@@ -1,6 +1,6 @@
-package dev.riftbound.world.farrift;
+package dev.riftstrata.world.farrift;
 
-import static dev.riftbound.world.farrift.FarRiftPortal.ReturnRoute.*;
+import static dev.riftstrata.world.farrift.FarRiftPortal.ReturnRoute.*;
 
 final class FarRiftReturnRouteTest {
     private static void check(boolean aperture, boolean pair, boolean crouch, FarRiftPortal.ReturnRoute expected) {

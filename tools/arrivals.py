@@ -103,24 +103,24 @@ if __name__=='__main__':
     for key,(zh,en,ticks,bones,voices) in clips.items():
         name='arrival_'+key
         atlas['arrival.'+key]=dict(loop=False,animation_length=ticks/20,bones=bones)
-        sounds[name]=dict(subtitle='riftbound.'+name,sounds=['riftbound:'+name])
+        sounds[name]=dict(subtitle='riftstrata.'+name,sounds=['riftstrata:'+name])
         if '--audio' in sys.argv: audio(ASSETS/'sounds'/(name+'.ogg'),ticks,voices)
     save('animations/arrivals.animation.json',dict(format_version='1.8.0',animations=atlas))
     save('sounds.json',sounds)
     for lang, text in read_locales(ASSETS).items():
         file='lang/'+lang+'.json'
-        for key,entry in clips.items(): text['riftbound.arrival_'+key]=entry[lang=='en_us']
-        text['riftbound.attuned']=('已共鸣 · 开战获得 %1$s %2$s 秒' if lang=='zh_cn'
+        for key,entry in clips.items(): text['riftstrata.arrival_'+key]=entry[lang=='en_us']
+        text['riftstrata.attuned']=('已共鸣 · 开战获得 %1$s %2$s 秒' if lang=='zh_cn'
             else 'Attuned · Gain %1$s for %2$s seconds on summon')
         for item,zh,en in [('worm_food','腐化裂谷的哭泣黑曜石','crying obsidian in a Corruption Rift'),
                             ('bloody_spine','猩红巢域的红石块','a redstone block in a Crimson Nest'),
                             ('mechanical_worm','远古驿站的红石灯','a redstone lamp in an Ancient Waystation'),
                             ('abyssal_conch','深渊海沟的海晶灯','a sea lantern in an Abyss Trench')]:
-            text['item.riftbound.'+item+'.attune']=('潜行使用'+zh+' · 开战获得 %1$s %2$s 秒'
+            text['item.riftstrata.'+item+'.attune']=('潜行使用'+zh+' · 开战获得 %1$s %2$s 秒'
                 if lang=='zh_cn' else 'Sneak-use on '+en+' · %1$s for %2$s seconds at battle start')
         for key,zh,en in [('brace','保持潜行','Hold sneak'), ('up','仰头望天','Look up'),
                           ('face','直视巨眼','Face the eye'), ('run','保持疾跑','Sprint'),
                           ('away','背对巨脑','Turn away from the brain'), ('dive','潜入水下','Submerge'),
                           ('success','共鸣成功','Resonance')]:
-            text['arrival.riftbound.'+key]=(zh+' · %1$s %2$s 秒' if lang=='zh_cn' else en+' · %1$s %2$ss')
+            text['arrival.riftstrata.'+key]=(zh+' · %1$s %2$s 秒' if lang=='zh_cn' else en+' · %1$s %2$ss')
         save(file,text)
