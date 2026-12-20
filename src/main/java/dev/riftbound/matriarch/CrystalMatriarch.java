@@ -344,6 +344,13 @@ public final class CrystalMatriarch extends Monster implements GeoEntity {
         entityData.set(SHELL_BROKEN,tag.getBoolean("MatriarchShellBroken"));
         summoned=tag.getBoolean("MatriarchSummoned");
         clearAttack();
+        // Vanilla has already restored Health and DeathTime. Keep the death
+        // pose without invoking die() again or re-running any reward logic.
+        if (isDeadOrDying()) {
+            enter(DEAD);
+            bar.setProgress(0);
+            return;
+        }
         int remaining=Mth.clamp(tag.getInt("MatriarchOpen"),0,OPEN_TICKS);
         enter(remaining>0?OPEN:IDLE);
         age=remaining>0?OPEN_TICKS-remaining:0;
