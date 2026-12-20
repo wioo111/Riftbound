@@ -21,8 +21,14 @@ def build(kind, variant):
     a.box((4,1,10),(4,2,10),'air')
     a.put(4,0,10,'cracked_deepslate_bricks')
     for z in (5,8,13,16,19):
-        a.put(1,3,z,'torch')
-        a.put(17,3,z,'torch')
+        if kind=='library':
+            # The wooden shelves can occupy some lower cells. Fixed wall mounts
+            # use the continuous outside masonry in both variants.
+            a.put(1,3,z,'wall_torch',{'facing':'east'})
+            a.put(17,3,z,'wall_torch',{'facing':'west'})
+        else:
+            a.put(1,3,z,'torch')
+            a.put(17,3,z,'torch')
     for x in (3,15):
         for z in (5,7,13,15):
             if kind=='prison':
