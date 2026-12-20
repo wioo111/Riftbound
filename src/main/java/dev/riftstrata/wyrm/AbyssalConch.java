@@ -24,18 +24,19 @@ public final class AbyssalConch extends dev.riftstrata.world.ResonantItem {
     @Override public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         ItemStack held=player.getItemInHand(hand);
         if (!(level instanceof ServerLevel sea)) return InteractionResultHolder.success(held);
-        if (player.isSpectator() || sea.getDifficulty()==Difficulty.PEACEFUL) return fail(player,held,"peaceful");
-        if (!EidolonWyrm.deep(sea, player.blockPosition()) || !player.isUnderWater())
-            return fail(player,held,"depth");
+        if (player.isSpectator()) return fail(player,held,"spectator");
+        if (sea.getDifficulty()==Difficulty.PEACEFUL) return fail(player,held,"peaceful");
+        if (!EidolonWyrm.deep(sea, player.blockPosition())) return fail(player,held,"depth");
+        if (!player.isUnderWater()) return fail(player,held,"submerge");
         // Require a real water column, including the gap between the old sample points.
         for (int i=1;i<16;i++) {
             if (!sea.getFluidState(player.blockPosition().above(i)).is(net.minecraft.tags.FluidTags.WATER))
-                return fail(player,held,"depth");
+                return fail(player,held,"column");
         }
         if (!sea.getEntitiesOfClass(EidolonWyrm.class, player.getBoundingBox().inflate(72), w->!w.juvenile()).isEmpty())
             return fail(player,held,"near");
         var wyrm=WyrmContent.ADULT.get().create(sea);
-        if (wyrm==null) return fail(player,held,"water");
+        if (wyrm==null) return fail(player,held,"failed");
         Vec3 chosen=null;
         for(int n=0;n<16;n++) {
             double angle=player.getYRot()*Math.PI/180+n*Math.PI/4;
@@ -52,7 +53,7 @@ public final class AbyssalConch extends dev.riftstrata.world.ResonantItem {
         if(chosen==null) return fail(player,held,"water");
         wyrm.moveTo(chosen.x,chosen.y,chosen.z,player.getYRot()+180,0);
         wyrm.calledBy(player);
-        if (!sea.addFreshEntity(wyrm)) return fail(player,held,"water");
+        if (!sea.addFreshEntity(wyrm)) return fail(player,held,"failed");
         commit(player,held);
         wyrm.beginArrival();
         player.getCooldowns().addCooldown(this,24);

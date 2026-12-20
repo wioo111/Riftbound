@@ -13,23 +13,25 @@ final class WormFood extends dev.riftstrata.world.ResonantItem {
     @Override public InteractionResultHolder<ItemStack> use(Level world,Player player,InteractionHand hand) {
         var stack=player.getItemInHand(hand);
         if (world.isClientSide) return InteractionResultHolder.success(stack);
-        if (world.getDifficulty()==Difficulty.PEACEFUL || !player.onGround() ||
-                !world.getEntitiesOfClass(Eater.class,player.getBoundingBox().inflate(72)).isEmpty()) {
-            player.displayClientMessage(Component.translatable("riftstrata.worm.blocked"),true);
-            return InteractionResultHolder.fail(stack);
-        }
-        if (world.dimension()!=Level.OVERWORLD || !world.getBiome(player.blockPosition()).is(
-                new net.minecraft.resources.ResourceLocation("riftstrata","corruption"))) {
-            player.displayClientMessage(Component.translatable("item.riftstrata.worm_food.hint"),true);
-            return InteractionResultHolder.fail(stack);
-        }
+        if (world.getDifficulty()==Difficulty.PEACEFUL) return fail(player,stack,"riftstrata.ritual.non_peaceful");
+        if (!player.onGround()) return fail(player,stack,"riftstrata.ritual.stand");
+        if (!world.getEntitiesOfClass(Eater.class,player.getBoundingBox().inflate(72)).isEmpty())
+            return fail(player,stack,"riftstrata.worm.near");
+        if (world.dimension()!=Level.OVERWORLD) return fail(player,stack,"riftstrata.ritual.overworld");
+        if (!world.getBiome(player.blockPosition()).is(
+                new net.minecraft.resources.ResourceLocation("riftstrata","corruption")))
+            return fail(player,stack,"riftstrata.worm.corruption");
         var boss=Riftstrata.EATER.get().create(world);
-        if (boss==null) return InteractionResultHolder.fail(stack);
+        if (boss==null) return fail(player,stack,"riftstrata.worm.retry");
         boss.moveTo(player.getX(),player.getY(),player.getZ(),player.getYRot(),0);
-        if (!world.addFreshEntity(boss)) return InteractionResultHolder.fail(stack);
+        if (!world.addFreshEntity(boss)) return fail(player,stack,"riftstrata.worm.retry");
         commit(player,stack);
         boss.beginArrival();
         boss.playSound(net.minecraft.sounds.SoundEvents.WARDEN_ROAR,1,.7f);
         return InteractionResultHolder.consume(stack);
+    }
+    private static InteractionResultHolder<ItemStack> fail(Player player,ItemStack stack,String message) {
+        player.displayClientMessage(Component.translatable(message),true);
+        return InteractionResultHolder.fail(stack);
     }
 }

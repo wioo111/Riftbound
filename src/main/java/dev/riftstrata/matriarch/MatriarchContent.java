@@ -59,15 +59,20 @@ public final class MatriarchContent {
 
     @SubscribeEvent public static void trigger(PlayerInteractEvent.RightClickBlock e) {
         if (!(e.getLevel() instanceof ServerLevel world) || e.getHand()!=InteractionHand.MAIN_HAND
-                || !e.getItemStack().is(Items.AMETHYST_SHARD) || !eligible(world,e.getEntity())
+                || !e.getItemStack().is(Items.AMETHYST_SHARD) || !world.dimension().equals(Level.OVERWORLD)
                 || !world.getBlockState(e.getPos()).is(Blocks.AMETHYST_CLUSTER)) return;
+        if (!eligible(world,e.getEntity())) {
+            if (match(world,e.getPos())!=null)
+                message(e.getEntity(),world.getDifficulty()==Difficulty.PEACEFUL?"peaceful":"player");
+            return;
+        }
         // Synthetic lookalikes can qualify if they reproduce the full cavern layout; an ordinary geode does not.
         BlockPos nest=match(world,e.getPos());
-        if (nest==null) return;
+        if (nest==null) return; // Ordinary interactions with non-ritual clusters stay quiet.
         // Both cavern variants share the same decoration; the lake's original center has no dry support.
         boolean dry=fits(world,nest);
         boolean activated=dry && SCHEDULER.requestAt(world,e.getEntity(),nest);
-        if (!activated) message(e.getEntity(),dry?"busy":"interrupted");
+        if (!activated) message(e.getEntity(),dry?"busy":"nest_clearance");
         e.setCancellationResult(InteractionResult.SUCCESS);
         e.setCanceled(true);
     }

@@ -47,7 +47,7 @@ public final class DeerEncounter implements EncounterScheduler.Rules {
     private static String exposureFailure(ServerLevel level, Player player) {
         if (!level.dimension().equals(Level.OVERWORLD)) return "riftstrata.ritual.overworld";
         if (level.getDifficulty() == Difficulty.PEACEFUL) return "riftstrata.ritual.non_peaceful";
-        if (player.isSpectator() || !player.isAlive()) return "riftstrata.deer.fail";
+        if (player.isSpectator() || !player.isAlive()) return "riftstrata.deer.player_unavailable";
         if (!level.canSeeSky(player.blockPosition())) return "riftstrata.deer.open_sky";
         if (!player.onGround()) return "riftstrata.ritual.stand";
         return null;
@@ -135,11 +135,13 @@ public final class DeerEncounter implements EncounterScheduler.Rules {
     }
 
     @Override public void refund(Player player) {
-        if (!player.getAbilities().instabuild) {
+        boolean returned = !player.getAbilities().instabuild;
+        if (returned) {
             ItemStack stack = new ItemStack(Riftstrata.FLARE.get());
             if (!player.addItem(stack)) player.drop(stack, false);
         }
-        player.displayClientMessage(Component.translatable("riftstrata.deer.fail"), true);
+        player.displayClientMessage(Component.translatable(returned ? "riftstrata.deer.arrival_refunded"
+            : "riftstrata.deer.arrival_cancelled"), true);
     }
 
     static boolean warm(LivingEntity entity) {

@@ -70,8 +70,9 @@ public final class CorruptionSeal extends Block {
                 show(player, "corruption.spent");
                 return InteractionResult.CONSUME;
             }
-            if (!valid(server, player, pos) || !SCHEDULER.requestAt(server, player, pos)) {
-                show(player, "corruption.busy");
+            String blocked = blockingReason(server, player, pos);
+            if (blocked != null || !SCHEDULER.requestAt(server, player, pos)) {
+                show(player, blocked == null ? "corruption.request_wait" : blocked);
                 return InteractionResult.CONSUME;
             }
         }
@@ -131,15 +132,24 @@ public final class CorruptionSeal extends Block {
     }
 
     private static boolean valid(ServerLevel world, Player player, BlockPos site) {
-        if (!eligible(world, player) || !site.closerToCenterThan(player.position(), 34)
-                || !insideLoadedRift(world, site)) return false;
+        return blockingReason(world, player, site) == null;
+    }
+
+    private static String blockingReason(ServerLevel world, Player player, BlockPos site) {
+        if (!world.dimension().equals(Level.OVERWORLD)) return "corruption.overworld";
+        if (world.getDifficulty() == Difficulty.PEACEFUL) return "corruption.non_peaceful";
+        if (!player.isAlive() || player.isSpectator()) return "corruption.request_wait";
+        if (!site.closerToCenterThan(player.position(), 34)) return "corruption.approach";
+        if (!insideLoadedRift(world, site)) return "corruption.native_seal";
         BlockState seal = world.getBlockState(site);
         AABB clearance = new AABB(site.above()).inflate(.4, 0, .4).expandTowards(0, 1, 0);
-        return seal.is(SEAL.get()) && !seal.getValue(SPENT)
-            && world.getWorldBorder().isWithinBounds(clearance) && world.noCollision(clearance)
-            && !world.containsAnyLiquid(clearance)
-            && world.getEntitiesOfClass(Eater.class, player.getBoundingBox().inflate(72), eater ->
-                eater.getType() == Riftstrata.EATER.get() && eater.isAlive()).isEmpty();
+        if (!seal.is(SEAL.get())) return "corruption.native_seal";
+        if (seal.getValue(SPENT)) return "corruption.spent";
+        if (!world.getWorldBorder().isWithinBounds(clearance)) return "corruption.border";
+        if (!world.noCollision(clearance) || world.containsAnyLiquid(clearance)) return "corruption.clear";
+        if (!world.getEntitiesOfClass(Eater.class, player.getBoundingBox().inflate(72), eater ->
+                eater.getType() == Riftstrata.EATER.get() && eater.isAlive()).isEmpty()) return "corruption.eater_near";
+        return null;
     }
 
     private static final class EncounterRules implements EncounterScheduler.Rules {

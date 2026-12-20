@@ -5,7 +5,7 @@ from math import sin, pi, exp, tanh
 from pathlib import Path
 import array, json, random, subprocess, sys
 from rig import ASSETS, save
-from locale_source import read_locales
+from locale_source import read_locales, apply_contextual_copy
 
 # Each tuple is (start tick, Hz, end Hz, decay seconds, amplitude, noise mix).
 # Poses are in Blockbench degrees, sixteenths of a block and local scale factors.
@@ -123,4 +123,5 @@ if __name__=='__main__':
                           ('away','背对巨脑','Turn away from the brain'), ('dive','潜入水下','Submerge'),
                           ('success','共鸣成功','Resonance')]:
             text['arrival.riftstrata.'+key]=(zh+' · %1$s %2$s 秒' if lang=='zh_cn' else en+' · %1$s %2$ss')
+        apply_contextual_copy(text, lang)
         save(file,text)

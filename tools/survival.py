@@ -2,7 +2,7 @@
 from PIL import Image, ImageDraw
 from rig import ASSETS,save
 import json
-from locale_source import read_locales
+from locale_source import read_locales, apply_contextual_copy
 
 locales = read_locales(ASSETS)
 
@@ -229,6 +229,7 @@ for lang,strings in {
     # Keep manually authored/unowned keys in tracked order; owned values win.
     locale = locales[lang]
     locale.update(texts)
+    apply_contextual_copy(locale, lang)
     save('lang/'+lang+'.json',locale)
 
 def recipe(name,pattern,items):
