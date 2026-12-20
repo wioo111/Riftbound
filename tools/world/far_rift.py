@@ -11,6 +11,8 @@ SPECS = {
 }
 # Sparse local-only additions, using the vanilla inline SoundEvent codec.
 # Preserve cave mood; no loop, custom registration or server tick task.
+AIRSTONE = "riftstrata:far_rift_airstone"
+AIRSTONE_BIOMES = {"far_rift_sky_isles", "far_rift_shattered_court"}
 ADDITIONS = {
     "far_rift_sky_isles": ("ambient.far_rift.sky_isles", 0.0008),
     "far_rift_void_wastes": ("ambient.far_rift.void_wastes", 0.0005),
@@ -20,7 +22,8 @@ ADDITIONS = {
 def write(path, obj):
     path = ROOT / (path + ".json")
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(obj, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    # Keep generated, tracked UTF-8/LF bytes stable on Windows and Linux.
+    path.write_bytes((json.dumps(obj, ensure_ascii=False, indent=2) + "\n").encode("utf-8"))
 
 def typed(kind, **data):
     return {"type": "minecraft:" + kind, **data}
@@ -41,6 +44,20 @@ def choose(field, low, high, in_range, other):
     return typed("range_choice", input=field, min_inclusive=low, max_exclusive=high,
                  when_in_range=in_range, when_out_of_range=other)
 
+def write_airstone():
+    write("worldgen/configured_feature/far_rift_airstone", typed("simple_block",
+        config={"to_place": typed("simple_state_provider", state={"Name": "minecraft:amethyst_block"})}))
+    air = ["minecraft:air", "minecraft:cave_air"]
+    blocks = ["minecraft:end_stone", "minecraft:smooth_basalt"]
+    predicates = [typed("matching_blocks", offset=[0, -1, 0], blocks=blocks)]
+    predicates.extend(typed("matching_blocks", offset=[0, y, 0], blocks=air) for y in (0, 1, 2))
+    write("worldgen/placed_feature/far_rift_airstone", {"feature": AIRSTONE, "placement": [
+        typed("rarity_filter", chance=16), typed("in_square"),
+        typed("heightmap", heightmap="MOTION_BLOCKING_NO_LEAVES"),
+        typed("block_predicate_filter", predicate=typed("all_of", predicates=predicates)),
+        typed("biome")]})
+
+
 def make():
     biomes = []
     # Independently varying seeded horizontal climate fields, no per-player or per-chunk Java scan.
@@ -56,10 +73,16 @@ def make():
         if biome in ADDITIONS:
             sound, chance = ADDITIONS[biome]
             effects["additions_sound"] = {"sound": {"sound_id": "riftstrata:" + sound}, "tick_chance": chance}
-        write("worldgen/biome/" + biome, {"temperature": heat, "downfall": 0.0, "has_precipitation": False,
+        additions = [[] for _ in range(11)]
+        airstone = biome in AIRSTONE_BIOMES
+        if airstone:
+            additions[9].append(AIRSTONE)  # VEGETAL_DECORATION
+            effects["mood_sound"]["offset"] = 2  # Retain merged resource formatting.
+        write("worldgen/biome/" + biome, {"temperature": heat, "downfall": 0 if airstone else 0.0, "has_precipitation": False,
             "effects": effects,
-            "carvers": {}, "features": [[] for _ in range(11)], "spawners": {}, "spawn_costs": {}})
+            "carvers": {}, "features": additions, "spawners": {}, "spawn_costs": {}})
         write("tags/worldgen/biome/has_structure/" + biome, {"replace": False, "values": [key]})
+    write_airstone()
     write("tags/worldgen/biome/far_rift", {"replace": False, "values": [b["biome"] for b in biomes]})
     write("dimension/far_rift", {"type":"riftstrata:far_rift", "generator":{"type":"minecraft:noise",
         "biome_source":{"type": "minecraft:multi_noise", "biomes": biomes}, "settings":"riftstrata:far_rift"}})
