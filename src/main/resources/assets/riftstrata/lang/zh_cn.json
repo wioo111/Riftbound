@@ -63,6 +63,8 @@
   "item.riftstrata.sky_lure": "引空哨",
   "item.riftstrata.rift_fin": "流光鳐翅",
   "entity.riftstrata.ray_pup": "幼鳐",
+  "riftstrata.lure.altitude": "引空哨要在 Y=100 或以上的地面使用。按 F3 可看高度。",
+  "riftstrata.lure.dusk": "还没到黄昏。等太阳快落山，再在露天高地使用。",
   "riftstrata.lure.peaceful": "和平难度下无法召唤裂隙鳐",
   "riftstrata.lure.sky": "需要露天场地和足够的起飞空间",
   "riftstrata.lure.near": "附近已有裂隙鳐",
