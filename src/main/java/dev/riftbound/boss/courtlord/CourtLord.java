@@ -86,11 +86,30 @@ public final class CourtLord extends Monster implements GeoEntity {
     static boolean guarded(int state,boolean broken,double dot) {
         return state==GUARD && !broken && dot>=.35;
     }
-    private void cue(ServerLevel level,Vec3 origin,Vec3 dir) {
-        playSound(CourtLordContent.CHIME.get(),1.3F,broken()?1.25F:.75F);
+    enum AimCue {
+        NONE(0F), FEINT(.75F), OPENING(1.25F), REPRISE(1.65F);
+        final float pitch;
+        AimCue(float pitch) { this.pitch=pitch; }
+    }
+    static AimCue aimCue(int state,int age) {
+        if(state==FEINT && age==9) return AimCue.FEINT;
+        if(state==FINALE && age==7) return AimCue.OPENING;
+        if(state==FINALE && age==29) return AimCue.REPRISE;
+        return AimCue.NONE;
+    }
+    private void cue(ServerLevel level,Vec3 origin,Vec3 dir,AimCue kind) {
+        playSound(CourtLordContent.CHIME.get(),1.3F,kind.pitch);
         for(int i=1;i<=7;i++) {
             Vec3 p=origin.add(dir.scale(i*.42));
             level.sendParticles(ParticleTypes.CRIT,p.x,p.y+.25,p.z,1,0,0,0,0);
+        }
+        // The second lock keeps the same centerline, but adds one paired marker
+        // near the front of the weapon. It is a warning, not the damage boundary.
+        if(kind==AimCue.REPRISE) {
+            Vec3 base=origin.add(dir.scale(1.26)).add(0,.35,0);
+            Vec3 side=new Vec3(-dir.z,0,dir.x).scale(.36);
+            for (Vec3 p : new Vec3[]{base.add(side),base.subtract(side)})
+                level.sendParticles(ParticleTypes.ELECTRIC_SPARK,p.x,p.y,p.z,1,0,0,0,0);
         }
     }
     private void step(ServerLevel level,Vec3 center,double speed) {
@@ -132,14 +151,16 @@ public final class CourtLord extends Monster implements GeoEntity {
             if(age>=GUARD_TICKS) phase(broken()?FINALE:FEINT);
         } else if(phase==FEINT) {
             if(age<=8) face(p.position().subtract(position()));
-            if(age==9) { locked=facing();cue(level,position(),locked); }
+            var aim=aimCue(phase,age);
+            if(aim!=AimCue.NONE) { locked=facing();cue(level,position(),locked,aim); }
             if(age>=FEINT_TICKS) phase(THRUST);
         } else if(phase==THRUST) {
             if(age>=4 && age<=7) step(level,center,.32);
             if(impact(phase,age)) attack(p,8);
             if(age>=THRUST_TICKS) phase(RECOVER);
         } else if(phase==FINALE) {
-            if(age==7 || age==29) { face(p.position().subtract(position()));locked=facing();cue(level,position(),locked); }
+            var aim=aimCue(phase,age);
+            if(aim!=AimCue.NONE) { face(p.position().subtract(position()));locked=facing();cue(level,position(),locked,aim); }
             if((age>=16&&age<=19)||(age>=38&&age<=41)) step(level,center,.38);
             if(impact(phase,age)) attack(p,age==19?9:10);
             if(age>=FINALE_TICKS) phase(RECOVER);
