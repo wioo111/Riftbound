@@ -1,0 +1,9 @@
+{
+  "type": "riftstrata:surface_corrupt_altar",
+  "biomes": "#riftstrata:has_structure/expansion_corrupt_altar",
+  "step": "surface_structures",
+  "terrain_adaptation": "none",
+  "spawn_overrides": {},
+  "west_pool": "riftstrata:ancient/expansion_corrupt_altar_0",
+  "east_pool": "riftstrata:ancient/expansion_corrupt_altar_1"
+}

@@ -120,6 +120,7 @@ public final class Riftstrata {
         dev.riftstrata.world.dungeon.SunkenPalaceStructure.register(bus);
         dev.riftstrata.world.dungeon.CaveMineStructure.register(bus);
         dev.riftstrata.world.dungeon.ShallowPrisonStructure.register(bus);
+        dev.riftstrata.world.dungeon.SurfaceCorruptAltarStructure.register(bus);
         dev.riftstrata.world.farrift.CollapsedPalaceStructure.register(bus);
         dev.riftstrata.world.farrift.StarlitObservatoryStructure.register(bus);
         dev.riftstrata.world.farrift.FarRiftRelay.register(bus);
