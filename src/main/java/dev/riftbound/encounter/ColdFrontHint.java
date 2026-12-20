@@ -8,6 +8,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.phys.Vec3;
 
 /** Bounded nearby shelter hints; no weather, blocks, visibility or player movement changes. */
@@ -22,20 +23,29 @@ final class ColdFrontHint {
         for (int distance : new int[] {5, 9, 13, 17}) {
             for (Direction direction : Direction.Plane.HORIZONTAL) {
                 BlockPos column = center.relative(direction, distance);
-                if (level.getChunkSource().getChunkNow(column.getX() >> 4, column.getZ() >> 4) == null) continue;
+                var chunk = level.getChunkSource().getChunkNow(column.getX() >> 4, column.getZ() >> 4);
+                if (chunk == null) continue;
                 for (int y : new int[]{0, -1, 1}) {
                     BlockPos feet = column.above(y);
-                    var floor = level.getBlockState(feet.below());
-                    if (level.canSeeSky(feet) || !level.isEmptyBlock(feet) || !level.isEmptyBlock(feet.above())
-                            || !floor.isFaceSturdy(level, feet.below(), Direction.UP)
-                            || !floor.getFluidState().isEmpty() || floor.is(Blocks.POWDER_SNOW)
-                            || floor.is(Blocks.MAGMA_BLOCK) || floor.is(Blocks.CAMPFIRE) || floor.is(Blocks.SOUL_CAMPFIRE)
-                            || !level.getWorldBorder().isWithinBounds(feet)) continue;
-                    return feet;
+                    if (shelter(level, chunk, feet)) return feet;
                 }
             }
         }
         return null;
+    }
+
+    /** Reuse the selection checks while a player is being directed to this exact site. */
+    static boolean shelter(ServerLevel level, LevelChunk chunk, BlockPos feet) {
+        if (chunk.getPos().x != (feet.getX() >> 4) || chunk.getPos().z != (feet.getZ() >> 4)
+                || feet.getY() <= level.getMinBuildHeight() || feet.getY() >= level.getMaxBuildHeight() - 1
+                || !level.getWorldBorder().isWithinBounds(feet) || level.canSeeSky(feet)
+                || !chunk.getBlockState(feet).isAir() || !chunk.getBlockState(feet.above()).isAir()) return false;
+        BlockPos under = feet.below();
+        var floor = chunk.getBlockState(under);
+        return floor.getFluidState().isEmpty()
+            && !floor.is(Blocks.POWDER_SNOW) && !floor.is(Blocks.MAGMA_BLOCK)
+            && !floor.is(Blocks.CAMPFIRE) && !floor.is(Blocks.SOUL_CAMPFIRE)
+            && floor.isFaceSturdy(level, under, Direction.UP);
     }
 
     static void pulse(ServerLevel level, Player player, BlockPos shelter) {

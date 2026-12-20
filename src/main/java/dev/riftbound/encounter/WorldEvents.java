@@ -96,15 +96,17 @@ public final class WorldEvents {
         if (data.worldEventKind == BLOOD) return timed(data, now, dayTime, WorldEventPolicy.BLOOD_WARNING + WorldEventPolicy.BLOOD_ACTIVE,
             eligible(player) && BloodNight.allowed(level) && StarfallClock.night(dayTime) == StarfallClock.night(data.worldEventDayTime),
             daylight);
-        if (!eligible(player) || data.site == null || data.site.distSqr(player.blockPosition()) > 24 * 24
-                || level.getChunkSource().getChunkNow(data.site.getX() >> 4, data.site.getZ() >> 4) == null)
+        if (!eligible(player) || data.site == null || data.site.distSqr(player.blockPosition()) > 24 * 24)
             return StarfallClock.Step.FINISH;
+        var siteChunk = level.getChunkSource().getChunkNow(data.site.getX() >> 4, data.site.getZ() >> 4);
+        if (siteChunk == null) return StarfallClock.Step.FINISH;
         return switch (data.worldEventKind) {
             case TREMOR -> timed(data, now, dayTime, WorldEventPolicy.TREMOR_ACTIVE + WorldEventPolicy.TREMOR_WARNING,
                 player.getY() <= 48 && !level.canSeeSky(player.blockPosition()), daylight);
             case COLD_FRONT -> timed(data, now, dayTime, WorldEventPolicy.COLD_ACTIVE + WorldEventPolicy.COLD_WARNING,
                 level.isRaining() && ColdFrontHint.snowy(level, player.blockPosition())
-                    && level.canSeeSky(player.blockPosition()), daylight);
+                    && level.canSeeSky(player.blockPosition()) && ColdFrontHint.shelter(level, siteChunk, data.site),
+                daylight);
             case TIDE -> timed(data, now, dayTime, WorldEventPolicy.TIDE_ACTIVE + WorldEventPolicy.TIDE_WARNING, TideHint.diving(player)
                 && (TideHint.wet(level, data.site) || TideHint.wet(level, data.site.above())), daylight);
             default -> StarfallClock.Step.FINISH;

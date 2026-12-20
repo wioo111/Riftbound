@@ -49,3 +49,10 @@ Wait until real native state names one client as active owner. That is the subje
 Use Java 17 to compile WorldEventPolicy.java, StarfallClock.java and tools/world/WorldEventPolicyTest.java; run dev.riftbound.encounter.WorldEventPolicyTest. This runs the production routing order, 1-in-18 acquisition draw bounds, conditional 1-in-4 Blood Night branch, exact day thresholds, warning/active/eligibility deadlines and the existing 200-tick slot cadence. Water/low cave/weather choose one context; if a chosen context has no real loaded site it produces no fallback, by design. Profiles are ordinary eligible survival players, no spectator/admin setup cheating. They are availability controls, not estimates of spawn rate or drop probability.
 
 Stable rosters of 9+ exposed an impossible owner turn: both acquisition and regular falling stars use the same 200-tick rotation, which can return to the owner only after the active event. Both Forge subscriber orders are replayed. At one fixed post-BEGIN slot, and only if the eligible owner has **no** remaining regular slot before expiry, give that original single attempt to them. Preserve existing cadence, RNG, trajectory and blockers; an absent, sleeping, sheltered, or otherwise ineligible owner never takes someone else's opportunity. On 1, 2 and 8-player controls the normal roster is preserved; at 9 and 16 the owner gains one opportunity without adding a global attempt. No guaranteed spawned object or pickup follows. Confirm the original exposed-owner result separately in native multi-client tests; headcount and loaded/valid sites change in a real session.
+
+
+### 寒冷风暴指向点被改动
+
+警告和活动阶段都复核先前选中的避风点。若天空光已更新并显示点位暴露、两格净空丢失、地面无支撑或不安全，或区块卸载，结束本次指引并沿用原冷却，不更换目标、不继续播放引导，也不破坏玩家改动。检查只对已加载的点位执行，不新增区块加载请求。
+
+独立验证分别在警告阶段和引导开始后，对照保留原避风点、拆顶并确认天空光更新、堵脚或头顶、撤去支撑、用岩浆块或营火代替地面，以及卸载区块。核对最后一条引导提示、音效和实际事件保存字段；新坐标和真实玩家路线均须保留原生证据。编译或源代码判定不代替上述实机验证。
