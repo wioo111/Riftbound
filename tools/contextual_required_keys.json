@@ -5,7 +5,7 @@
     "en_us",
     "zh_cn"
   ],
-  "required_unique_keys": 151,
+  "required_unique_keys": 157,
   "scope": "Curated source-mapped #240 modified summon/actionbar branches and both normal/Shift tooltip variants; includes some unchanged reachable keys, not a blanket audit of the whole mod, and not runtime fixtures.",
   "groups": [
     {
@@ -281,6 +281,9 @@
         "item.riftstrata.worm_food.hint_detail",
         "item.riftstrata.hostile_flare.hint",
         "item.riftstrata.hostile_flare.hint_detail",
+        "item.riftstrata.hostile_flare.hint_detail_stance",
+        "item.riftstrata.hostile_flare.hint_detail_site",
+        "item.riftstrata.hostile_flare.hint_detail_busy",
         "item.riftstrata.mechanical_worm.hint",
         "item.riftstrata.mechanical_worm.hint_detail",
         "item.riftstrata.bloody_spine.hint",
@@ -294,7 +297,10 @@
         "riftstrata.sigil.hint",
         "riftstrata.sigil.hint_detail",
         "item.riftstrata.sky_lure.hint",
-        "item.riftstrata.sky_lure.conditions"
+        "item.riftstrata.sky_lure.conditions",
+        "item.riftstrata.sky_lure.conditions_position",
+        "item.riftstrata.sky_lure.conditions_space",
+        "item.riftstrata.sky_lure.conditions_nearby"
       ]
     }
   ]

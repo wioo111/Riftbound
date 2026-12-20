@@ -424,8 +424,20 @@
     "Overworld Crimson at Y ≤ 35, non-Peaceful. Stand under cover, out of liquid, with room for the Brain and its guards. No living Brain may be within the nearby 48-block search area."
   ],
   "item.riftstrata.sky_lure.conditions": [
-    "主世界黄昏（11000–13999）。点击方块上方一格，落点须为 Y≥100，且露天、干燥、有足够的起飞空间。",
-    "Overworld, at dusk (11000–13999). The space immediately above the clicked block must be at Y 100 or higher, with open sky and clear, dry takeoff space."
+    "主世界黄昏（11000–13999），非和平难度。",
+    "Overworld, dusk (11000–13999), non-Peaceful."
+  ],
+  "item.riftstrata.sky_lure.conditions_position": [
+    "被点击方块的正上方一格须达到 Y≥100，且上方露天。",
+    "The block above your click must be at Y ≥ 100 and under open sky."
+  ],
+  "item.riftstrata.sky_lure.conditions_space": [
+    "留出干燥的起飞空间；整个空间须低于世界高度上限，且位于边界内。",
+    "Leave dry takeoff space below the build limit and inside the world border."
+  ],
+  "item.riftstrata.sky_lure.conditions_nearby": [
+    "附近若已有裂隙鳐（幼鳐除外），这次无法召唤。",
+    "A nearby Rift Ray other than a pup blocks another call."
   ],
   "item.riftstrata.suspicious_lens.hint": [
     "把镜片对准露天的夜空。",
@@ -448,8 +460,20 @@
     "Use the flare at night in an open, snowy place."
   ],
   "item.riftstrata.hostile_flare.hint_detail": [
-    "主世界夜间 13000–22999，非和平难度。活着、非旁观者，站在露天且会下雪的地方；周围要有平坦、干燥、可用的出场地。信号发出后仍会复查。",
-    "Overworld, 13000–22999, non-Peaceful. Stand alive and out of Spectator mode under open sky where it can snow. Leave a dry, level arrival site nearby. Conditions are checked again after the signal."
+    "主世界夜间（13000–22999），非和平难度。",
+    "Overworld, night (13000–22999), non-Peaceful."
+  ],
+  "item.riftstrata.hostile_flare.hint_detail_stance": [
+    "存活且非旁观状态，双脚落地，站在冷到能降雪的露天地点。",
+    "Use while alive and grounded, under open sky where it can snow. No Spectators."
+  ],
+  "item.riftstrata.hostile_flare.hint_detail_site": [
+    "附近留一片高度相近、干燥空旷的平地；发出信号后会再检查。",
+    "Leave a dry, level clearing near your height. It is checked again after firing."
+  ],
+  "item.riftstrata.hostile_flare.hint_detail_busy": [
+    "附近有独眼巨鹿，或已有待处理的遭遇或退款时，暂不能再召唤。",
+    "A nearby Deerclops, active or queued encounter, or pending refund blocks the call."
   ],
   "riftstrata.king_slime.crown_hint": [
     "夜里把王冠放在沼泽里一块干燥平坦的地面上。",

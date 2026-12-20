@@ -233,10 +233,16 @@
 | `item.riftstrata.bloody_spine.hint` | 在猩红地穴深处，找一处干燥宽敞的洞室唤醒它。 | Wake it in a spacious, dry chamber deep in the Crimson. |
 | `item.riftstrata.bloody_spine.hint_detail` | 主世界猩红群系，Y≤35，非和平难度。站在干燥且看不见天空的洞室内，周围需能容下克苏鲁之脑及其护卫；48 格范围内不得已有活着的克苏鲁之脑。 | Overworld Crimson at Y ≤ 35, non-Peaceful. Stand under cover, out of liquid, with room for the Brain and its guards. No living Brain may be within the nearby 48-block search area. |
 | `item.riftstrata.hostile_flare.hint` | 入夜后，在会下雪的开阔地使用信号弹。 | Use the flare at night in an open, snowy place. |
-| `item.riftstrata.hostile_flare.hint_detail` | 主世界夜间 13000–22999，非和平难度。活着、非旁观者，站在露天且会下雪的地方；周围要有平坦、干燥、可用的出场地。信号发出后仍会复查。 | Overworld, 13000–22999, non-Peaceful. Stand alive and out of Spectator mode under open sky where it can snow. Leave a dry, level arrival site nearby. Conditions are checked again after the signal. |
+| `item.riftstrata.hostile_flare.hint_detail` | 主世界夜间（13000–22999），非和平难度。 | Overworld, night (13000–22999), non-Peaceful. |
+| `item.riftstrata.hostile_flare.hint_detail_stance` | 存活且非旁观状态，双脚落地，站在冷到能降雪的露天地点。 | Use while alive and grounded, under open sky where it can snow. No Spectators. |
+| `item.riftstrata.hostile_flare.hint_detail_site` | 附近留一片高度相近、干燥空旷的平地；发出信号后会再检查。 | Leave a dry, level clearing near your height. It is checked again after firing. |
+| `item.riftstrata.hostile_flare.hint_detail_busy` | 附近有独眼巨鹿，或已有待处理的遭遇或退款时，暂不能再召唤。 | A nearby Deerclops, active or queued encounter, or pending refund blocks the call. |
 | `item.riftstrata.mechanical_worm.hint` | 入夜后，站上露天通电的红石灯，再用机械蠕虫。 | After nightfall, stand on a powered redstone lamp under open sky and use the Mechanical Worm. |
 | `item.riftstrata.mechanical_worm.hint_detail` | 主世界夜间 13000–22999，非和平难度。站在露天、收到相邻红石信号的红石灯上使用。前方约 7 格的出场点须已加载，在世界边界内且距世界底部至少 2 格；附近无毁灭者。 | Overworld, 13000–22999, non-Peaceful. Stand on an open-sky redstone lamp receiving a neighbor signal. The arrival point 7 blocks ahead must be loaded, within the border, at least 2 blocks above world minimum, with no Destroyer nearby. |
-| `item.riftstrata.sky_lure.conditions` | 主世界黄昏（11000–13999）。点击方块上方一格，落点须为 Y≥100，且露天、干燥、有足够的起飞空间。 | Overworld, at dusk (11000–13999). The space immediately above the clicked block must be at Y 100 or higher, with open sky and clear, dry takeoff space. |
+| `item.riftstrata.sky_lure.conditions` | 主世界黄昏（11000–13999），非和平难度。 | Overworld, dusk (11000–13999), non-Peaceful. |
+| `item.riftstrata.sky_lure.conditions_position` | 被点击方块的正上方一格须达到 Y≥100，且上方露天。 | The block above your click must be at Y ≥ 100 and under open sky. |
+| `item.riftstrata.sky_lure.conditions_space` | 留出干燥的起飞空间；整个空间须低于世界高度上限，且位于边界内。 | Leave dry takeoff space below the build limit and inside the world border. |
+| `item.riftstrata.sky_lure.conditions_nearby` | 附近若已有裂隙鳐（幼鳐除外），这次无法召唤。 | A nearby Rift Ray other than a pup blocks another call. |
 | `item.riftstrata.sky_lure.hint` | 黄昏时，山巅的风会把哨声带向远方。按住 Shift 查看条件。 | At dusk, the wind from the peaks carries the call far away. Hold Shift for requirements. |
 | `item.riftstrata.suspicious_lens.hint` | 把镜片对准露天的夜空。 | Point the lens up at the open night sky. |
 | `item.riftstrata.suspicious_lens.hint_detail` | 主世界夜间 13000–22999，非和平难度。露天抬头至少 30° 使用；方向前上方需留出干燥的飞行空间，附近无克苏鲁之眼。 | Overworld, 13000–22999, non-Peaceful. Look up at least 30° under open sky. Keep the air ahead and above clear and dry, with no Eye nearby. |
@@ -255,6 +261,6 @@
 
 ## 构建核验
 
-运行 `python tools/check_contextual_summon.py <单 JAR>`，核对这次改动涉及的 151 个已核对的召唤提示键、普通/Shift 说明，以及 JAR 内双语资源与源码的一致性。旧包缺少七个引空哨失败键，必须被拒绝。
+运行 `python tools/check_contextual_summon.py <单 JAR>`，核对这次改动涉及的 157 个已核对的召唤提示键、普通/Shift 说明，以及 JAR 内双语资源与源码的一致性。旧包缺少七个引空哨失败键，必须被拒绝。
 
 测试夹具和私有测试世界不进入玩家 JAR。
