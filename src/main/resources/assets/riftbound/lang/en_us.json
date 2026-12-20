@@ -253,6 +253,8 @@
   "riftbound.far_rift.entered": "You reached the Far Rift. Use an amethyst shard at this arrival point to return. In an emergency, sneak and use the shard on rift ground.",
   "riftbound.far_rift.returned": "You returned to the Overworld.",
   "entity.riftbound.sky_whale": "Sky Whale",
+  "subtitles.riftbound.ambient.far_rift.sky_isles": "Wind sweeps across the islands",
+  "subtitles.riftbound.ambient.far_rift.void_wastes": "Low wind stirs in the wastes",
   "subtitles.riftbound.sky_whale.call": "Sky Whale calls",
   "entity.riftbound.court_lord": "Court Lord",
   "subtitles.riftbound.court_lord.chime": "Court Lord's polearm rings",
