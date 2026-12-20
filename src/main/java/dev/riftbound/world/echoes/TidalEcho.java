@@ -116,7 +116,7 @@ public final class TidalEcho {
         level.playSound(null, pos, SoundEvents.BUBBLE_COLUMN_UPWARDS_AMBIENT, SoundSource.AMBIENT, .75f, .7f);
         int changed = 0;
         for (var fish : level.getEntitiesOfClass(AbstractSchoolingFish.class, new AABB(pos).inflate(5),
-                candidate -> candidate.isAlive() && !candidate.isPersistenceRequired() && !candidate.fromBucket() && !candidate.hasCustomName())) {
+                candidate -> candidate.isAlive() && candidate.isInWater() && !candidate.isPersistenceRequired() && !candidate.fromBucket() && !candidate.hasCustomName())) {
             var delta = Vec3.atCenterOf(pos).subtract(fish.position()).multiply(1, .2, 1);
             if (delta.lengthSqr() <= 2 || delta.lengthSqr() > 25) continue;
             var nudge = delta.normalize().scale(.09);
