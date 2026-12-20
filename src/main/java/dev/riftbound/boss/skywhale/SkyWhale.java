@@ -87,6 +87,14 @@ public final class SkyWhale extends Monster implements GeoEntity {
     @Override public boolean isPushable() { return false; }
     @Override public boolean causeFallDamage(float distance,float scale,DamageSource source) { return false; }
     @Override public void travel(Vec3 input) { setDeltaMovement(Vec3.ZERO); }
+    @Override public boolean canChangeDimensions() {
+        return allowsNativePortal(super.canChangeDimensions(), managed, SkyWhaleContent.inRealm(level()));
+    }
+
+    static boolean allowsNativePortal(boolean parentAllows, boolean managed, boolean inFarRift) {
+        return parentAllows && !(managed && inFarRift);
+    }
+
     @Override protected boolean shouldDespawnInPeaceful() { return false; } // finish reservation before removal
 
     private void turn(Vec3 delta) {
