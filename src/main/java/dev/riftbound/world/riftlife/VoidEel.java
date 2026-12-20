@@ -85,7 +85,8 @@ public final class VoidEel extends Monster implements GeoEntity {
             return;
         }
         if (cooldown == 0 && tickCount % 10 == 0 && distanceToSqr(Vec3.atBottomCenterOf(anchor)) < 4) {
-            prey = level().getNearestPlayer(this, 4.5);
+            // Use vanilla's non-creative/non-spectator filter before choosing the closest prey.
+            prey = level().getNearestPlayer(getX(), getY(), getZ(), 4.5, true);
             if (track()) {
                 windup = 15;
                 entityData.set(STATE, 1);
