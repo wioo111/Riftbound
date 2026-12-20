@@ -1,0 +1,8 @@
+{
+  "type": "riftstrata:shallow_supply",
+  "start_pool": "riftstrata:facility/shallow_supply",
+  "biomes": "#riftstrata:has_structure/facility/shallow_supply",
+  "step": "surface_structures",
+  "terrain_adaptation": "none",
+  "spawn_overrides": {}
+}
