@@ -65,6 +65,8 @@ final class TideHint {
             var entranceChunk = chunks.getChunkNow(entrance.getX() >> 4, entrance.getZ() >> 4);
             double distance = entrance.distSqr(pos);
             if (distance < 16 || distance >= bestD || chestChunk == null || entranceChunk == null
+                    || !level.getWorldBorder().isWithinBounds(entrance)
+                    || !level.getWorldBorder().isWithinBounds(chest)
                     || !chestChunk.getBlockState(chest).is(Blocks.CHEST)
                     || !entranceChunk.getBlockState(entrance).is(Blocks.WATER)) continue;
             bestD = distance;

@@ -56,6 +56,7 @@ final class TremorHint {
                         Mth.clamp(pos.getZ(), box.minZ(), box.maxZ()));
                     double distance = target.distSqr(pos);
                     if (distance < 16 || distance >= bestDistance
+                            || !level.getWorldBorder().isWithinBounds(target)
                             || chunks.getChunkNow(target.getX() >> 4, target.getZ() >> 4) == null
                             || !allowed.test(target)) continue;
                     best = target;
