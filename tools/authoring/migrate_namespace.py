@@ -144,6 +144,13 @@ def relative(name: str) -> PurePosixPath:
     return p
 
 
+def archive_only(p: PurePosixPath) -> bool:
+    # This deliberately excludes active docs/world gameplay instructions.
+    return (p.parts[0] in {"artifacts", "evidence"} or
+            p.parts[:2] == ("docs", "releases") or
+            (p.suffix == ".log" and p.parts[0] == "docs"))
+
+
 def migrate(source: Path, manifest_path: Path, dest: Path, audit_path: Path) -> dict:
     source = source.resolve(strict=True)
     dest = dest.resolve()
@@ -160,7 +167,7 @@ def migrate(source: Path, manifest_path: Path, dest: Path, audit_path: Path) -> 
     need(document.get("truncated") is False, "frozen Git tree is truncated")
     records = [r for r in document.get("tree", []) if r["type"] == "blob"]
     need(records, "manifest has no blobs")
-    paths, folded, holds, files = {}, {}, [], []
+    paths, folded, holds, files, archive = {}, {}, [], [], []
     for record in records:
         p = relative(record["path"])
         need(p not in paths and record["mode"] in {"100644", "100755"},
@@ -178,6 +185,16 @@ def migrate(source: Path, manifest_path: Path, dest: Path, audit_path: Path) -> 
         raw = absolute.read_bytes()
         need(git_blob_hash(raw) == record["sha"], f"source blob mismatch: {p}")
         suffix = p.suffix.lower()
+        if archive_only(p):
+            archive.append({"path": str(p), "sha256": hashlib.sha256(raw).hexdigest(),
+                            "git_blob": record["sha"], "bytes": len(raw)})
+            if p.name.lower() == "mclib-mit.txt":
+                license_path = PurePosixPath("licenses/McLib-MIT.txt")
+                need(license_path not in paths.values() and
+                     not any(target == license_path for _, target, _, _ in files),
+                     "duplicate license destination")
+                files.append((p, license_path, raw, False))
+            continue
         if suffix in TEXT_SUFFIXES or p.name in {"gradlew", ".gitignore", ".gitattributes"}:
             raw.decode("utf-8", errors="strict")
             updated = swap(raw)
@@ -194,7 +211,7 @@ def migrate(source: Path, manifest_path: Path, dest: Path, audit_path: Path) -> 
                     holds.append({"path": str(q), "reason": "visible image text not checked"})
             else:
                 holds.append({"path": str(q), "reason": "unknown format"})
-        if token.search(os.fsencode(str(q))) or (
+        if token.search(str(q).encode("utf-8")) or (
             (suffix in TEXT_SUFFIXES or p.name == "gradlew") and token.search(updated)
         ):
             raise ValueError(f"remaining source token: {q}")
@@ -207,7 +224,9 @@ def migrate(source: Path, manifest_path: Path, dest: Path, audit_path: Path) -> 
             file.write(data)
     result = {"state": "hold" if holds else "converted",
               "manifest_tree": document["sha"], "files": len(files),
-              "renamed_paths": sum(p != q for p, q in paths.items()),
+              "renamed_paths": sum(p != q for p, q, _, _ in files),
+              "retained_in_active_tree": len(files),
+              "archive_preserved_at_frozen_tree": archive,
               "rewritten_contents": sum(c for _, _, _, c in files),
               "binary_review": holds}
     with audit_path.open("x", encoding="utf-8") as report:
@@ -224,7 +243,7 @@ def main() -> int:
     cli.add_argument("--external-audit", type=Path, required=True)
     args = cli.parse_args()
     result = migrate(args.source, args.tree, args.destination, args.external_audit)
-    print(json.dumps({k: v for k, v in result.items() if k != "binary_review"}))
+    print(json.dumps({k: v for k, v in result.items() if k not in {"binary_review", "archive_preserved_at_frozen_tree"}}))
     return 2 if result["state"] == "hold" else 0
 
 
