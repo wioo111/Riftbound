@@ -78,7 +78,9 @@ public final class WallContent {
         Player player=e.getEntity();
         if(rock==null) { hint(player,"shore_unloaded"); return; }
         if(!(rock.is(Blocks.NETHERRACK) || rock.is(Blocks.BASALT) || rock.is(Blocks.BLACKSTONE))) {
-            hint(player,"shore_block"); return;
+            // Magma bordering lava resembles a ritual shore; unrelated blocks stay quiet.
+            if(rock.is(Blocks.MAGMA_BLOCK) && lavaSide(level,lip)!=null) hint(player,"shore_block");
+            return;
         }
         if(lavaSide(level,lip)==null) { hint(player,"shore_lava"); return; }
         if(!player.onGround() || !player.isAlive() || player.isSpectator() || lip.distSqr(player.blockPosition())>16)
