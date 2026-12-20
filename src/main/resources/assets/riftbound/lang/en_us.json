@@ -304,5 +304,8 @@
   "entity.riftbound.abyss_stalker": "Abyss Stalker",
   "entity.riftbound.wreck_hermit": "Wreck Hermit",
   "entity.riftbound.copper_sentinel": "Copper Sentinel",
-  "entity.riftbound.ruin_scavenger": "Ruin Scavenger"
+  "entity.riftbound.ruin_scavenger": "Ruin Scavenger",
+  "riftbound.court_bypass.revealed": "A side path lights up toward the southern edge of the court.",
+  "riftbound.court_bypass.victory_title": "The Court Falls",
+  "riftbound.court_bypass.victory_hint": "Crouch and inspect the court lantern with an empty hand. If the side path is walkable, lights will reveal it."
 }

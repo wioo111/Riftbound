@@ -304,5 +304,8 @@
   "entity.riftbound.abyss_stalker": "深渊潜鲨",
   "entity.riftbound.wreck_hermit": "沉船寄居蟹",
   "entity.riftbound.copper_sentinel": "铜制巡守者",
-  "entity.riftbound.ruin_scavenger": "遗迹拾荒兽"
+  "entity.riftbound.ruin_scavenger": "遗迹拾荒兽",
+  "riftbound.court_bypass.revealed": "王庭外侧的绕行路线亮起。沿光点可以走到王庭南缘。",
+  "riftbound.court_bypass.victory_title": "王庭落幕",
+  "riftbound.court_bypass.victory_hint": "空手蹲下查看王庭海晶灯。若侧道可通行，光点会指路。"
 }
