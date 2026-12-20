@@ -20,7 +20,8 @@ import net.minecraftforge.fml.common.Mod;
 public final class WorldEvents {
     private static final String KEY = "riftstrata_world_events";
     private static final int POLL = 20, CANDIDATE_PERIOD = 200;
-    private static final int STARFALL = 0, TREMOR = 1, COLD_FRONT = 2, TIDE = 3, BLOOD = 4;
+    private static final int STARFALL = 0, TREMOR = 1, COLD_FRONT = 2, LEGACY_TIDE = 3, BLOOD = 4,
+        TRENCH_TIDE = 5, VANILLA_TIDE = 6;
     private static final String STARFALL_KEY = "riftstrata.world_event.starfall";
     private static final String TREMOR_KEY = "riftstrata.world_event.tremor";
 
@@ -62,8 +63,12 @@ public final class WorldEvents {
             () -> StarfallClock.mayWarn(dayTime) && !level.isThundering(), random::nextInt);
         switch (route) {
             case TIDE -> {
-                BlockPos wreck = TideHint.find(level, candidate);
-                if (wreck != null) reserve(data, candidate, now, dayTime, TIDE, wreck, WorldEventPolicy.TIDE_WARNING, WorldEventPolicy.TIDE_ACTIVE);
+                TideHint.Target wreck = TideHint.find(level, candidate);
+                if (wreck != null) {
+                    int kind = wreck.chest() == null ? VANILLA_TIDE : TRENCH_TIDE;
+                    reserve(data, candidate, now, dayTime, kind, wreck.entrance(),
+                        WorldEventPolicy.TIDE_WARNING, WorldEventPolicy.TIDE_ACTIVE, wreck.chest());
+                }
             }
             case TREMOR -> {
                 BlockPos target = TremorHint.find(level, candidate);
@@ -83,7 +88,7 @@ public final class WorldEvents {
         switch (data.worldEventKind) {
             case TREMOR -> TremorHint.pulse(level, player, data.site);
             case COLD_FRONT -> ColdFrontHint.pulse(level, player, data.site);
-            case TIDE -> TideHint.pulse(level, player, data.site);
+            case TRENCH_TIDE, VANILLA_TIDE -> TideHint.pulse(level, player, data.site);
             case BLOOD -> BloodNight.pulse(level, player, first);
         }
     }
@@ -96,7 +101,8 @@ public final class WorldEvents {
         if (data.worldEventKind == BLOOD) return timed(data, now, dayTime, WorldEventPolicy.BLOOD_WARNING + WorldEventPolicy.BLOOD_ACTIVE,
             eligible(player) && BloodNight.allowed(level) && StarfallClock.night(dayTime) == StarfallClock.night(data.worldEventDayTime),
             daylight);
-        if (!eligible(player) || data.site == null || data.site.distSqr(player.blockPosition()) > 24 * 24)
+        if (!eligible(player) || data.site == null || !level.getWorldBorder().isWithinBounds(data.site)
+                || data.site.distSqr(player.blockPosition()) > 24 * 24)
             return StarfallClock.Step.FINISH;
         var siteChunk = level.getChunkSource().getChunkNow(data.site.getX() >> 4, data.site.getZ() >> 4);
         if (siteChunk == null) return StarfallClock.Step.FINISH;
@@ -107,8 +113,11 @@ public final class WorldEvents {
                 level.isRaining() && ColdFrontHint.snowy(level, player.blockPosition())
                     && level.canSeeSky(player.blockPosition()) && ColdFrontHint.shelter(level, siteChunk, data.site),
                 daylight);
-            case TIDE -> timed(data, now, dayTime, WorldEventPolicy.TIDE_ACTIVE + WorldEventPolicy.TIDE_WARNING, TideHint.diving(player)
-                && (TideHint.wet(level, data.site) || TideHint.wet(level, data.site.above())), daylight);
+            // Active legacy slots did not preserve the provenance of a water hint.
+            case LEGACY_TIDE -> StarfallClock.Step.FINISH;
+            case TRENCH_TIDE, VANILLA_TIDE -> timed(data, now, dayTime, WorldEventPolicy.TIDE_ACTIVE + WorldEventPolicy.TIDE_WARNING,
+                (data.worldEventKind != TRENCH_TIDE || TideHint.validChest(level, data.site, data.tideChest))
+                    && TideHint.diving(player) && (TideHint.wet(level, data.site) || TideHint.wet(level, data.site.above())), daylight);
             default -> StarfallClock.Step.FINISH;
         };
     }
@@ -121,6 +130,12 @@ public final class WorldEvents {
 
     private static void reserve(EncounterSavedData data, Player player, long now, long dayTime,
                                 int kind, BlockPos site, int warning, int active) {
+        reserve(data, player, now, dayTime, kind, site, warning, active, null);
+    }
+
+    private static void reserve(EncounterSavedData data, Player player, long now, long dayTime,
+                                int kind, BlockPos site, int warning, int active, BlockPos tideChest) {
+        data.tideChest = tideChest;
         data.owner = player.getUUID();
         data.worldEventDayTime = dayTime;
         data.worldEventKind = kind;
@@ -135,7 +150,7 @@ public final class WorldEvents {
         return switch (data.worldEventKind) {
             case TREMOR -> TREMOR_KEY;
             case COLD_FRONT -> "riftstrata.world_event.cold_front";
-            case TIDE -> "riftstrata.world_event.tide";
+            case LEGACY_TIDE, TRENCH_TIDE, VANILLA_TIDE -> "riftstrata.world_event.tide";
             case BLOOD -> "riftstrata.world_event.blood";
             default -> STARFALL_KEY;
         };
@@ -178,6 +193,7 @@ public final class WorldEvents {
         data.worldEventDayTime = 0;
         data.worldEventKind = STARFALL;
         data.site = null;
+        data.tideChest = null;
         data.next = level.getGameTime() + StarfallClock.COOLDOWN;
         data.setDirty();
     }
