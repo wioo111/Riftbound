@@ -119,6 +119,7 @@ public final class Riftstrata {
         dev.riftstrata.world.facilities.AbandonedFarmStructure.register(bus);
         dev.riftstrata.world.dungeon.SunkenPalaceStructure.register(bus);
         dev.riftstrata.world.dungeon.CaveMineStructure.register(bus);
+        dev.riftstrata.world.dungeon.ShallowLibraryStructure.register(bus);
         dev.riftstrata.world.farrift.CollapsedPalaceStructure.register(bus);
         dev.riftstrata.world.farrift.StarlitObservatoryStructure.register(bus);
         dev.riftstrata.world.farrift.FarRiftRelay.register(bus);
@@ -166,3 +167,4 @@ public final class Riftstrata {
         if (event.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) { event.accept(FLARE.get()); event.accept(UMBRELLA.get()); event.accept(SIGIL.get()); event.accept(LURE.get()); event.accept(LENS.get()); event.accept(IRIS.get()); event.accept(FOOD.get()); }
     }
 }
+
