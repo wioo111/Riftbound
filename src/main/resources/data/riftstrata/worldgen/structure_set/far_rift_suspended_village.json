@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "riftstrata:far_rift/sites/suspended_village",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 42,
+    "separation": 18,
+    "salt": 116630233
+  }
+}

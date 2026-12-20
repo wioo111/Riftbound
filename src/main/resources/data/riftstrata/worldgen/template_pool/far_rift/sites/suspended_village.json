@@ -1,0 +1,15 @@
+{
+  "name": "riftstrata:far_rift/sites/suspended_village",
+  "fallback": "minecraft:empty",
+  "elements": [
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "riftstrata:far_rift/sites/village_split/deck",
+        "processors": "minecraft:empty",
+        "projection": "rigid"
+      }
+    }
+  ]
+}

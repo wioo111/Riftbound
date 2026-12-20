@@ -125,6 +125,7 @@ public final class Riftstrata {
         dev.riftstrata.world.farrift.CollapsedPalaceStructure.register(bus);
         dev.riftstrata.world.farrift.StarlitObservatoryStructure.register(bus);
         dev.riftstrata.world.farrift.FarRiftRelay.register(bus);
+        dev.riftstrata.world.farrift.SuspendedVillageStructure.register(bus);
         dev.riftstrata.world.farrift.WhaleSkeletonStructure.register(bus);
         dev.riftstrata.world.farrift.LostShipyardStructure.register(bus);
         dev.riftstrata.matriarch.MatriarchContent.register(bus);
