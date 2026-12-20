@@ -5,8 +5,10 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import java.util.Optional;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.world.level.EmptyBlockGetter;
 import net.minecraft.world.level.NoiseColumn;
 import net.minecraft.world.level.block.Mirror;
 import net.minecraft.world.level.levelgen.Heightmap;
@@ -67,31 +69,63 @@ public final class AbandonedFarmStructure extends Structure {
             }
             if (!under || !column.getBlock(y+2).isAir() || !column.getBlock(y+3).isAir()) return Optional.empty();
         }
-        if (!approachable(c, root, -1, -2, y+1) && !approachable(c, root, 19, 20, y+1))
+        // This sparse template places a cobble deck at local y=1 but does not carve
+        // its headroom. Trace one uninterrupted lane across it before choosing a seam.
+        int deckFeet = y + 2;
+        if (!walkwayClear(z -> column(c, world(root, 8, 0, z)), deckFeet))
+            return Optional.empty();
+        if (!approachable(c, root, 0, -1, -2, deckFeet)
+            && !approachable(c, root, 18, 19, 20, deckFeet))
             return Optional.empty();
         return Optional.of(new GenerationStub(stub.position(), Either.right(builder)));
     }
 
-    private static boolean approachable(GenerationContext c, PoolElementStructurePiece root, int nearZ, int farZ, int floorY) {
-        // At most eight extra columns, both route lanes; changes of one block preserve ordinary walk/jump access.
-        for (int x : new int[]{7, 8}) {
-            var near = column(c, world(root,x,0,nearZ));
-            var far = column(c, world(root,x,0,farZ));
-            boolean clear = false;
-            for (int y = floorY; y <= floorY+2; y++) for (int z = y-1; z <= y+1; z++) {
-                boolean transitionClear = y == z || (y > z ? far : near).getBlock(Math.max(y,z)+1).isAir();
-                clear |= footing(near,y) && footing(far,z) && transitionClear
-                    && (y >= floorY+1 || near.getBlock(floorY+2).isAir());
-            }
-            if (!clear) return false;
+    static boolean walkwayClear(java.util.function.IntFunction<NoiseColumn> columns, int deckFeet) {
+        for (int z=0; z<19; z++) {
+            // The nine-column footprint probe already checks these three center cells
+            // at exactly deckFeet/above. Do not resample them.
+            if ((z != 2 && z != 9 && z != 16) && !headroom(columns.apply(z),deckFeet))
+                return false;
         }
         return true;
     }
 
+    private static boolean approachable(GenerationContext c, PoolElementStructurePiece root,
+                                         int edgeZ, int nearZ, int farZ, int deckFeet) {
+        for (int x : new int[]{7, 8}) {
+            var edge = column(c, world(root,x,0,edgeZ));
+            var near = column(c, world(root,x,0,nearZ));
+            var far = column(c, world(root,x,0,farZ));
+            if (!seamWalkable(edge, near, far, deckFeet)) return false;
+        }
+        return true;
+    }
+
+    static boolean seamWalkable(NoiseColumn edge, NoiseColumn near, NoiseColumn far, int deckFeet) {
+        // The authored tile supplies the edge support; outside support stays natural.
+        if (!headroom(edge, deckFeet)) return false;
+        for (int n = deckFeet - 1; n <= deckFeet + 1; n++) {
+            if (!footing(near,n) || !stepHeadroom(edge,deckFeet,near,n)) continue;
+            for (int f = n - 1; f <= n + 1; f++) {
+                if (footing(far,f) && stepHeadroom(near,n,far,f)) return true;
+            }
+        }
+        return false;
+    }
+
+    private static boolean stepHeadroom(NoiseColumn a, int ay, NoiseColumn b, int by) {
+        return ay == by || (ay < by ? a : b).getBlock(Math.max(ay,by)+1).isAir();
+    }
+
+    private static boolean headroom(NoiseColumn column, int feetY) {
+        return column.getBlock(feetY).isAir() && column.getBlock(feetY+1).isAir();
+    }
+
     private static boolean footing(NoiseColumn column, int feetY) {
         var state = column.getBlock(feetY-1);
-        return !state.isAir() && state.getFluidState().isEmpty()
-            && column.getBlock(feetY).isAir() && column.getBlock(feetY+1).isAir();
+        return state.getFluidState().isEmpty()
+            && state.isFaceSturdy(EmptyBlockGetter.INSTANCE, BlockPos.ZERO, Direction.UP)
+            && headroom(column, feetY);
     }
 
     private static NoiseColumn column(GenerationContext c, BlockPos p) {

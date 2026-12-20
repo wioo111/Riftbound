@@ -35,8 +35,8 @@ for _ in range(2):
     assert water=={(11,1,3),(13,1,3)}
     assert ground((12,0,3))=="minecraft:stone_bricks"
     water.add(middle)
-    if (x,y,z) in targets:
-        assert all(max(abs(px-x),abs(pz-z))<=4 for px in range(x-2,x+3) for pz in range(5,14))
+for x,y,z in targets:
+    assert all(max(abs(px-x),abs(pz-z))<=4 for px in range(x-2,x+3) for pz in range(5,14))
 assert sum(ground((x,1,z)) in {"minecraft:dirt","minecraft:farmland"}
            for cx in (4,12) for x in range(cx-2,cx+3) for z in range(5,14))>=80
 
