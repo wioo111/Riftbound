@@ -8,6 +8,7 @@ final class HydrothermalVentShape {
     record Bed(int x,int y,int z,Material material) {}
     @FunctionalInterface interface Check { boolean test(int x,int y,int z); }
     static final int MIN_CAP=2, MAX_CAP=6;
+    static final int PASSAGE_END=5;
     private static final List<Bed> BED=makeBed();
     private HydrothermalVentShape() {}
     private static List<Bed> makeBed() {
@@ -37,9 +38,11 @@ final class HydrothermalVentShape {
     }
 
     private static boolean side(int sign,Check floor,Check clear,Check host) {
-        if (!host.test(-3,0,2*sign) || !host.test(3,0,2*sign)) return false;
-        // Full, continuous two-wide lateral escape, wholly away from magma/bubbles.
-        for(int x=-3;x<=3;x++) for(int d=1;d<=2;d++) {
+        if (!host.test(-3,0,2*sign) || !host.test(3,0,2*sign)
+                || !host.test(-PASSAGE_END,0,2*sign) || !host.test(PASSAGE_END,0,2*sign)) return false;
+        // Verify both 2x2 approach/return pads as well as the central lane.
+        // Their outer edges stay in the origin chunk even at the 5/10 center extrema.
+        for(int x=-PASSAGE_END;x<=PASSAGE_END;x++) for(int d=1;d<=2;d++) {
             int z=sign*d;
             if (!floor.test(x,-1,z) || !clear.test(x,0,z) || !clear.test(x,1,z)) return false;
         }

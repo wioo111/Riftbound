@@ -7,7 +7,6 @@ from hashlib import sha256
 import json,sys
 ROOT=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT/'tools/fixtures/ancient'))
-from verify_natural import Regions
 
 DEEP={'minecraft:'+n for n in ('deep_ocean','deep_cold_ocean','deep_lukewarm_ocean')}
 BASE={'minecraft:'+n for n in ('stone','granite','diorite','andesite','tuff','deepslate','calcite','sandstone','red_sandstone')}
@@ -37,9 +36,9 @@ def preflight(get,bi,c):
   heights.append(h)
  for typ in ('wet','dry'):
   for s in (-1,1):
-   if not all(bi(x+u,y,z+s*2) in DEEP for u in (-3,3)):continue
-   floor={(x+u,y-1,z+s*d) for u in range(-3,4) for d in (1,2)}
-   route={(x+u,y+h,z+s*d) for u in range(-3,4) for d in (1,2) for h in (0,1)}
+   if not all(bi(x+u,y,z+s*2) in DEEP for u in (-3,3,-5,5)):continue
+   floor={(x+u,y-1,z+s*d) for u in range(-5,6) for d in (1,2)}
+   route={(x+u,y+h,z+s*d) for u in range(-5,6) for d in (1,2) for h in (0,1)}
    f=water if typ=='wet' else air
    if all(bed(get,*p) for p in floor) and all(f(get,*p) for p in route):
     return ('accepted',{'caps':heights,'side':s,'route_type':typ,'route':route})
@@ -88,6 +87,7 @@ def oceanfloor(c,x,z):
 def digest(p):
  with p.open('rb') as f:return sha256(f.read()).hexdigest()
 def inspect(directory,cx,cz,paired=None):
+ from verify_natural import Regions
  r=Regions(directory); q=Regions(paired) if paired else None
  C=Counter();at=[];matches=[];records=[]
  for dx,dz in product(range(-1,2),repeat=2):
@@ -118,7 +118,7 @@ def test():
  for x in (-2,0,2):
   for y in (0,1,2):material[x,y,0]='minecraft:water'
   material[x,3,0]='minecraft:stone'
- for x,z in product(range(-3,4),(1,2)):
+ for x,z in product(range(-5,6),(1,2)):
   material[x,-1,z]='minecraft:stone'
   for y in (0,1): material[x,y,z]='minecraft:water'
  def f(vals):
@@ -129,6 +129,10 @@ def test():
  b=lambda *p:'minecraft:deep_ocean'
  g=f(material)
  assert preflight(g,b,(0,0,0))[0]=='accepted'
+ for side,step,d,h in product((-1,1),(4,5),(1,2),(-1,0,1)):
+  assert preflight(f(material|{(side*step,h,d):'minecraft:tuff' if h>=0 else 'minecraft:air'}),b,(0,0,0))[0]=='dry_or_wet_exit'
+ for excluded_x in (-5,-3,3,5):
+  assert preflight(g,lambda x,y,z:'minecraft:meadow' if x==excluded_x else b(),(0,0,0))[0]=='dry_or_wet_exit'
  after=dict(material);after.update(TARGETS)
  assert read_case(g,f(after),b,(0,0,0))=='paired_palette_and_exit'
  assert read_case(g,f(after|{(0,1,1):'minecraft:tuff'}),b,(0,0,0))=='changed_original_escape_volume'

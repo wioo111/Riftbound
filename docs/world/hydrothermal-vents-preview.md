@@ -16,8 +16,12 @@ waterlogged or thin blocks. Region-mode exact center and negative any known
 structure starts/references; actual deep-ocean biome family and at least ten
 blocks below sea level. Fixed 36 safe centers per selected chunk and bounded
 offsets. Preserve an existing continuous 2-wide, 2-high lateral route, dry or
-source-water throughout, away from the magma row; verify footholds and actual
-host at both ends. Nine writes total, no forced neighbors. Depth and geometry
+source-water throughout, away from the magma row. Also verify the original
+2-by-2 approach and return pads just beyond the central lane (columns
+±4/±5), continuous headroom and support, and the host at the old inner and new outer ends.
+A wall immediately beyond the old lane now rejects the feature. The check
+does not certify a route beyond the pads or into open ocean. Nine writes
+total, no forced neighbors. Depth and geometry
 gates do not alter original rarity 1/12 or placement/resource ordering.
 
 Vanilla magma may schedule its own normal bubble update. The mapped 1.20.1
@@ -36,8 +40,8 @@ Original exact throat counterexample rerun in the pure Java suite: a valid old
 nine-water-cell mask disconnects an original two-block central neck. New
 bed-only cells leave that route unchanged and the candidate rejects that
 fixture for lack of a separate safe side lane. Also check supported wet/dry
-escape positives, unsupported, uncapped/overlong, blocked head and cross-seam
-negatives. Separate Python read-only reviewer reports bed/source states,
+escape positives, every individual missing or blocked pad cell on either
+end, unsupported, uncapped/overlong, blocked head and cross-seam negatives. Separate Python read-only reviewer reports bed/source states,
 short shaft/roof and paired original escape volume; synthetic negatives only.
 
 Actual retained #18 ocean saves around seed12001 (22,-34) and seed948123
