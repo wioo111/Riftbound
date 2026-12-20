@@ -18,6 +18,8 @@ import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.chunk.ChunkStatus;
+import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraftforge.gametest.GameTestHolder;
 import net.minecraftforge.gametest.PrefixGameTestTemplate;
 
@@ -123,6 +125,22 @@ public final class WallNativePortalFixture {
                     tickets.add(hold);
                     hold.open();
                 }
+                // Two controlled coordinates only. In the cold R2 world both 5x5
+                // neighborhoods stopped at proto-chunk SPAWN without promotion.
+                for (Hold hold : tickets) {
+                    var site=hold.site();
+                    ChunkPos at=hold.chunk();
+                    var initial=site.level().getChunkSource().getChunk(at.x,at.z,ChunkStatus.SPAWN,false);
+                    var full=site.level().getChunkSource().getChunk(at.x,at.z,ChunkStatus.FULL,true);
+                    String dim=site.level().dimension().location().toString();
+                    System.out.println("WALL_PORTAL_CHUNK dimension="+dim+" x="+at.x+" z="+at.z+
+                        " before="+(initial==null?"null":initial.getStatus())+
+                        " after="+(full==null?"null":full.getStatus())+
+                        " LevelChunk="+(full instanceof LevelChunk)+
+                        " entityTicking="+site.level().isPositionEntityTicking(site.pos()));
+                    h.assertTrue(full instanceof LevelChunk && full.getStatus()==ChunkStatus.FULL,
+                        "controlled synchronous FULL failed at "+dim+"/"+at);
+                }
                 ready(160);
             });
         }
@@ -155,7 +173,17 @@ public final class WallNativePortalFixture {
 
         void ready(int ticks) {
             if(!tickets.stream().allMatch(Hold::ready)) {
-                h.assertTrue(ticks>0,"fixture portal chunks did not reach FULL/EntityTicking");
+                if(ticks<=0) {
+                    for(Hold hold : tickets) {
+                        var site=hold.site();var pos=hold.chunk();
+                        System.out.println("WALL_PORTAL_CHUNK_TIMEOUT dimension="+site.level().dimension().location()+
+                            " x="+pos.x+" z="+pos.z+" levelChunkPresent="+
+                            (site.level().getChunkSource().getChunkNow(pos.x,pos.z)!=null)+
+                            " entityTicking="+site.level().isPositionEntityTicking(site.pos()));
+                    }
+                    h.fail("fixture portal chunks did not reach FULL/EntityTicking");
+                    return;
+                }
                 later(()->ready(ticks-1));
                 return;
             }
