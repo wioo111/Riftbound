@@ -22,10 +22,10 @@ with TemporaryDirectory(prefix="rift-history-guard-") as temp:
         "assert sys.argv[1:] == ['history']\n"
         "assert Path.cwd() == Path(__file__).resolve().parents[1]\n"
         "assert Path('tools/例 子.py').read_text(encoding='utf-8') == 'witness = 1\\n'\n",
-        encoding="utf-8",
+        encoding="utf-8", newline="\n",
     )
     witness = tools / "例 子.py"
-    witness.write_text("witness = 1\n", encoding="utf-8")
+    witness.write_text("witness = 1\n", encoding="utf-8", newline="\n")
 
     def git(*args):
         return subprocess.check_output(
@@ -52,13 +52,13 @@ with TemporaryDirectory(prefix="rift-history-guard-") as temp:
     print("PASS clean checkout executes its own runner from its own root")
     for flag in ("assume-unchanged", "skip-worktree"):
         git("update-index", "--" + flag, "--", "tools/例 子.py")
-        witness.write_text("witness = 2\n", encoding="utf-8")
+        witness.write_text("witness = 2\n", encoding="utf-8", newline="\n")
         assert not git("status", "--porcelain=v1", "--untracked-files=all", "--ignored=matching")
         rejects("historic index hides tracked files")
         git("update-index", "--no-" + flag, "--", "tools/例 子.py")
-        witness.write_text("witness = 1\n", encoding="utf-8")
+        witness.write_text("witness = 1\n", encoding="utf-8", newline="\n")
 
-    (root / "extra").write_text("x", encoding="utf-8")
+    (root / "extra").write_text("x", encoding="utf-8", newline="\n")
     rejects("historic checkout is not clean")
     (root / "extra").unlink()
     rejects("historic checkout root", tools)
@@ -73,7 +73,7 @@ with TemporaryDirectory(prefix="rift-history-guard-") as temp:
     mod.HISTORY_RUNNER_BLOB = real_blob
 
     outside = root.parent / "external.py"
-    outside.write_text("witness = 1\n", encoding="utf-8")
+    outside.write_text("witness = 1\n", encoding="utf-8", newline="\n")
     witness.unlink()
     try:
         witness.symlink_to(outside)
@@ -82,7 +82,7 @@ with TemporaryDirectory(prefix="rift-history-guard-") as temp:
     else:
         rejects("historic tracked path uses a symlink or junction")
         witness.unlink()
-    witness.write_text("witness = 1\n", encoding="utf-8")
+    witness.write_text("witness = 1\n", encoding="utf-8", newline="\n")
 
     external_tools = root.parent / "external-tools"
     tools.rename(external_tools)
