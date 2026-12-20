@@ -33,6 +33,7 @@ import net.minecraft.world.level.levelgen.structure.pools.JigsawPlacement;
 import net.minecraft.world.level.levelgen.structure.pools.SinglePoolElement;
 import net.minecraft.world.level.levelgen.structure.pools.StructureTemplatePool;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
+import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.RegistryObject;
@@ -123,16 +124,36 @@ public final class CaveMineStructure extends Structure {
                 .or(()->usableApron(c,alt,7,22,1,sampledColumns));
             if(apron.isEmpty() || !dryThreshold(c,alt,front,-1,sampledColumns)
                     || !dryThreshold(c,alt,7,23,sampledColumns)) continue;
+            // Proof candidate only: attach a side door to a start already admitted by the unchanged original gate.
+            // No fallback admission, extra candidate rotation, or terrain write is introduced here.
+            var side = sideDoor(c, alt, id.getAsString());
             if(facing==original) {
                 builder.addPiece(new MineCaveApronPiece(apron.get()));
+                side.ifPresent(builder::addPiece);
                 return Optional.of(new GenerationStub(stub.position(),Either.right(builder)));
             }
             return Optional.of(new GenerationStub(center,piecesBuilder -> {
                 piecesBuilder.addPiece(alt);
                 piecesBuilder.addPiece(new MineCaveApronPiece(apron.get()));
+                side.ifPresent(piecesBuilder::addPiece);
             }));
         }
         return Optional.empty();
+    }
+
+    private static Optional<MineCaveApronPiece> sideDoor(GenerationContext c, PoolElementStructurePiece root, String id) {
+        if(!MineCaveApronPiece.SIDE_TEMPLATE.toString().equals(id)) return Optional.empty();
+        var candidate = new MineCaveApronPiece.Side(root.getPosition(), root.getRotation());
+        if(!candidate.bounded()) return Optional.empty();
+        var template = c.structureTemplateManager().get(MineCaveApronPiece.SIDE_TEMPLATE);
+        if(template.isEmpty()) return Optional.empty();
+        var bricks = template.get().filterBlocks(BlockPos.ZERO, new StructurePlaceSettings(), Blocks.DEEPSLATE_BRICKS);
+        // Independently bind the four remove positions plus the two sill and lintel cells to template records.
+        for(int z=14; z<=15; z++) for(int y=0; y<=3; y++) {
+            var local = new BlockPos(18,y,z);
+            if(bricks.stream().noneMatch(b -> b.pos().equals(local) && b.nbt()==null)) return Optional.empty();
+        }
+        return Optional.of(new MineCaveApronPiece(candidate));
     }
 
     private static String stringValue(com.google.gson.JsonElement e) {
