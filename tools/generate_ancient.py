@@ -233,7 +233,7 @@ def railway(upper):
     a.sign(21,2,5,["Unloading / 卸货","Return rail","原路可返"],"12")
     return a
 
-def wing(name,role,north):
+def wing(name,role,north,*,court_cache=False):
     w=Build((9,7,11))
     w.room((0,0,0),(8,6,10))
     # Single centered accepting socket: aligned up, rotates with the wing.
@@ -281,6 +281,14 @@ def wing(name,role,north):
         w.put(4,1,8,"chiseled_deepslate")
         w.put(4,2,8,"spruce_stairs",{"facing":"south","half":"bottom","shape":"straight","waterlogged":"false"})
         w.chest(2,1,7,"tomb")
+        if court_cache:
+            # A short blind return hides the existing barrel without moving
+            # the socket, center aisle or throne. The copper line turns west.
+            w.put(2,1,7,AIR)
+            w.box((3,1,4),(3,2,6),BRICK)
+            for x,z in ((3,7),(2,7),(2,6)):
+                w.put(x,0,z,TRIM)
+            w.chest(2,1,5,"tomb")
     w.write(name)
 
 def pool(name,names):
@@ -299,6 +307,12 @@ def loot(name,entries):
         pools.append({"rolls":rolls,"entries":rows})
     j("loot_tables/chests/ancient/"+name+".json",{"type":"minecraft:chest","pools":pools})
 
+def generate_lower_court_cache():
+    # Keep old lower_court bytes and key for already-saved jigsaw pieces.
+    # Reuse the exact existing city slot, without adding a fourth draw.
+    wing("lower_court_cache","court",True,court_cache=True)
+    pool("city",["library","tomb","lower_court_cache"])
+
 def main():
     legacy = outpost()
     legacy.write("waystation") # Stable ID/bytes: old saved Jigsaw children still resolve here.
@@ -308,7 +322,7 @@ def main():
         wing(n,r,north)
     pool("start",["waystation_railway"])
     pool("works",["rail_station","mechanical_forge","cells"])
-    pool("city",["library","tomb","lower_court"])
+    generate_lower_court_cache()
     j("tags/worldgen/biome/has_structure/ancient_waystation.json",{"replace":False,
         "values":["minecraft:windswept_hills","minecraft:windswept_gravelly_hills",
                   "minecraft:meadow","minecraft:grove","minecraft:stony_peaks","minecraft:jagged_peaks"]})
@@ -332,4 +346,11 @@ def main():
         "parent":"minecraft:adventure/root"})
 
 if __name__=="__main__":
-    main()
+    import sys
+
+    if sys.argv[1:] == ["--lower-court-cache-only"]:
+        generate_lower_court_cache()
+    elif len(sys.argv) == 1:
+        main()
+    else:
+        sys.exit("usage: generate_ancient.py [--lower-court-cache-only]")
