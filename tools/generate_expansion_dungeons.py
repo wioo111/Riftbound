@@ -21,8 +21,13 @@ def build(kind, variant):
     a.box((4,1,10),(4,2,10),'air')
     a.put(4,0,10,'cracked_deepslate_bricks')
     for z in (5,8,13,16,19):
-        a.put(1,3,z,'torch')
-        a.put(17,3,z,'torch')
+        if kind == 'prison':
+            # Wall-torch facing points away from the supporting full brick face.
+            a.put(1,3,z,'wall_torch',{'facing':'east'})
+            a.put(17,3,z,'wall_torch',{'facing':'west'})
+        else:
+            a.put(1,3,z,'torch')
+            a.put(17,3,z,'torch')
     for x in (3,15):
         for z in (5,7,13,15):
             if kind=='prison':
