@@ -35,22 +35,22 @@ public final class CrystalButterfly extends PathfinderMob implements GeoEntity {
         super.customServerAiStep();
         if (anchor == null) anchor = blockPosition();
         if (tickCount % 16 == 0) {
-            BlockPos best = null;
-            int score = -1;
-            // Six bounded candidate checks per interval. Prefer actual nearby light emitters.
-            for (int i = 0; i < 6; i++) {
+            boolean rechecked = waypoint != null && waypoint.distSqr(anchor) <= 144 && valid(waypoint);
+            int retained = rechecked ? nearbyEmission(waypoint) : 0;
+            BlockPos best = retained > 0 ? waypoint : null;
+            int score = retained > 0 ? retained : -1;
+            // Recheck an existing lamp within the original six-candidate budget. A weaker light
+            // or an empty sample cannot interrupt a genuine lure, and extinguishing it releases it.
+            for (int i = 0; i < lightProbeCount(rechecked); i++) {
                 BlockPos pos = blockPosition().offset(random.nextInt(9) - 4, random.nextInt(5) - 2, random.nextInt(9) - 4);
                 if (pos.distSqr(anchor) > 144 || !valid(pos)) continue;
-                int emission = level().getBlockState(pos.below()).getLightEmission(level(), pos.below());
-                for (var dir : net.minecraft.core.Direction.Plane.HORIZONTAL) {
-                    BlockPos adjacent = pos.relative(dir);
-                    if (level().hasChunkAt(adjacent)) emission = Math.max(emission,
-                            level().getBlockState(adjacent).getLightEmission(level(), adjacent));
+                int emission = nearbyEmission(pos);
+                if (preferLight(score, emission)) {
+                    score = emission;
+                    best = pos;
                 }
-                if (emission > score) { score = emission; best = pos; }
             }
-            if (best != null) waypoint = best;
-            else if (waypoint == null && valid(anchor)) waypoint = anchor;
+            waypoint = best != null ? best : valid(anchor) ? anchor : null;
         }
         Vec3 velocity = getDeltaMovement().scale(.62);
         if (waypoint != null) {
@@ -70,6 +70,21 @@ public final class CrystalButterfly extends PathfinderMob implements GeoEntity {
             setDeltaMovement(Vec3.ZERO);
             waypoint = null;
         }
+    }
+
+    static int lightProbeCount(boolean rechecked) { return rechecked ? 5 : 6; }
+
+    static boolean preferLight(int chosen, int candidate) { return candidate > chosen; }
+
+    private int nearbyEmission(BlockPos pos) {
+        BlockPos below = pos.below();
+        int emission = level().getBlockState(below).getLightEmission(level(), below);
+        for (var dir : net.minecraft.core.Direction.Plane.HORIZONTAL) {
+            BlockPos adjacent = pos.relative(dir);
+            if (level().hasChunkAt(adjacent)) emission = Math.max(emission,
+                    level().getBlockState(adjacent).getLightEmission(level(), adjacent));
+        }
+        return emission;
     }
 
     private boolean valid(BlockPos pos) {

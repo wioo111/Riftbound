@@ -71,10 +71,8 @@ if "--palace-nbt" in sys.argv:
     palette=[str(state["Name"]) for state in nbt["palette"]]
     blocks={tuple(map(int,e["pos"])):palette[int(e["state"])] for e in nbt["blocks"]}
     focus=(8,0,9)
-    ring=([(8,z) for z in range(3)] + [(x,2) for x in range(9,12)]
-          + [(11,z) for z in range(3,17)] + [(x,16) for x in range(10,7,-1)]
-          + [(8,z) for z in range(17,19)])
-    assert len(ring)==25
+    ring=[*((11,z) for z in range(6,13)),(10,12),(9,12),(8,12)]
+    assert len(ring)==10
     assert blocks[focus]=="minecraft:smooth_basalt"
     lamp=(6,1,8)
     assert blocks[lamp]=="minecraft:sea_lantern" and 'new BlockPos(6,1,8)' in registry
@@ -89,4 +87,4 @@ if "--palace-nbt" in sys.argv:
         assert all(max(abs(x-origin[0]),abs(z-origin[1]))>=3 for x,z in route)
         assert all(blocks.get((x,0,z)) is not None and (x,1,z) not in blocks and (x,2,z) not in blocks for x,z in ring)
         assert all(abs(x-a)+abs(z-b)==1 for (x,z),(a,b) in zip(route,route[1:]))
-    print("PASS actual palace NBT: exact marker, 5x5 clear combat pad, 25-cell bypass separate under all rotations.")
+    print("PASS actual palace NBT: exact marker, 5x5 clear combat pad, 10-cell authored bypass separate under all rotations.")

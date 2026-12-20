@@ -132,11 +132,13 @@
     ]
   },
   "ambient.far_rift.sky_isles": {
+    "subtitle": "subtitles.riftstrata.ambient.far_rift.sky_isles",
     "sounds": [
       "riftstrata:ambient/far_rift/sky_isles"
     ]
   },
   "ambient.far_rift.void_wastes": {
+    "subtitle": "subtitles.riftstrata.ambient.far_rift.void_wastes",
     "sounds": [
       "riftstrata:ambient/far_rift/void_wastes"
     ]
