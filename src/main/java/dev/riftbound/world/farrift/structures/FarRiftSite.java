@@ -7,6 +7,8 @@ import java.util.Optional;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.NoiseColumn;
 import net.minecraft.world.level.block.Mirror;
 import net.minecraft.world.level.levelgen.Heightmap;
@@ -28,6 +30,8 @@ public final class FarRiftSite extends Structure {
     private static final DeferredRegister<StructureType<?>> TYPES =
         DeferredRegister.create(Registries.STRUCTURE_TYPE, "riftbound");
     private static final RegistryObject<StructureType<FarRiftSite>> TYPE = TYPES.register("far_rift_site", () -> () -> CODEC);
+    private static final ResourceKey<StructureTemplatePool> COLLAPSED_PALACE_POOL = ResourceKey.create(
+        Registries.TEMPLATE_POOL, new ResourceLocation("riftbound", "far_rift/sites/collapsed_palace"));
     private final Holder<StructureTemplatePool> startPool;
 
     private FarRiftSite(StructureSettings settings, Holder<StructureTemplatePool> startPool) {
@@ -39,8 +43,10 @@ public final class FarRiftSite extends Structure {
     @Override public StructureType<?> type() { return TYPE.get(); }
 
     @Override protected Optional<GenerationStub> findGenerationPoint(GenerationContext c) {
-        // Origin is the center-chunk project seed, not the corner of the region grid.
-        var start = new BlockPos(c.chunkPos().getMiddleBlockX(), -1, c.chunkPos().getMiddleBlockZ());
+        // Palace's odd 17x19 midpoint is a required clearance column. Project its floor onto the
+        // top solid block, not one below it: Jigsaw subtracts the stock element's ground delta 1.
+        int startY = startPool.is(COLLAPSED_PALACE_POOL) ? 0 : -1;
+        var start = new BlockPos(c.chunkPos().getMiddleBlockX(), startY, c.chunkPos().getMiddleBlockZ());
         // Forge 1.20.1 only inserts the root into the output builder for positive depth.
         // These authored roots contain no jigsaw connector blocks, so depth one still places one piece.
         var result = JigsawPlacement.addPieces(c, startPool, Optional.empty(), 1, start, false,
