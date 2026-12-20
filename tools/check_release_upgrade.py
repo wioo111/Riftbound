@@ -8,6 +8,7 @@ from hashlib import sha256
 from pathlib import Path
 from zipfile import BadZipFile, ZipFile
 import json
+from release_payload_paths import is_denied
 
 
 FAMILIES = (
@@ -31,7 +32,7 @@ def inventory(archive):
         raise ValueError("Archive has duplicate entry names")
     if "dev/riftstrata/Riftstrata.class" not in names:
         raise ValueError("Not a Riftstrata production archive")
-    if any(n.startswith("dev/riftstrata/probe/") for n in names):
+    if any(is_denied(n) for n in names):
         raise ValueError("Production archive contains a test probe")
     if archive.testzip():
         raise ValueError("Archive CRC verification failed")

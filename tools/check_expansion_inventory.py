@@ -4,6 +4,7 @@ from hashlib import sha256
 from io import BytesIO
 import json
 from pathlib import Path, PurePosixPath
+from release_payload_paths import is_denied
 import re
 import tomllib
 from zipfile import BadZipFile, ZipFile
@@ -42,15 +43,6 @@ ADDITION_OWNER = {
                      "assets/riftstrata/sounds/entity/wall_","data/riftstrata/advancements/wall_stilled.json"),
 }
 ADDITION_CUE = {"sky_whale":"sky_whale","crystal_matriarch":"matriarch","court_lord":"court_lord","wall_of_flesh":"wall"}
-QA_DIRS = {"probe","qa","test","tests","testing","fixtures","testkit"}
-SOURCE_ASSETS = {".stl",".bbmodel",".kra",".blend"}
-
-def is_denied(name):
-    parts=name.lower().split("/")
-    return PurePosixPath(name.lower()).suffix in SOURCE_ASSETS or (
-        not name.endswith("/") and (parts[0] in {"tools","evidence"} or any(p in QA_DIRS for p in parts[:-1]))
-    )
-
 def owned_resources(entity,names):
     return sorted(n for n in names if not n.endswith("/") and
         (n.startswith(ADDITION_OWNER[entity]) or n.startswith(("assets/riftstrata/","data/riftstrata/"))

@@ -7,6 +7,7 @@ from zipfile import BadZipFile, ZipFile, ZipInfo, ZIP_DEFLATED, ZIP_STORED
 import json
 import re
 import tomllib
+from release_payload_paths import is_denied
 
 HISTORICAL_VERSION = "0.12.0"
 HISTORICAL_SOURCE_SHA = "550f3859f6db4a38d826381342d8c3fe06a012dbcdf1e730588dd984aeb3de8f"
@@ -39,7 +40,7 @@ def verify_source(original, version):
             f"Unexpected archive member: {name}",
         )
     require("dev/riftstrata/Riftstrata.class" in names, "Riftstrata classes are missing")
-    require(not any(n.startswith(("dev/riftstrata/probe/", "evidence/")) for n in names),
+    require(not any(is_denied(n) for n in names),
             "Testing assets cannot ship inside the production archive")
     source = tomllib.loads(original.read("META-INF/mods.toml").decode("utf-8-sig"))
     mods = source.get("mods", [])
