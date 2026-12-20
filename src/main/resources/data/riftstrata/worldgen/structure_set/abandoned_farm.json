@@ -1,0 +1,18 @@
+{
+  "structures": [
+    {
+      "structure": "riftstrata:facility/abandoned_farm",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 116660166,
+    "spacing": 26,
+    "separation": 12,
+    "exclusion_zone": {
+      "other_set": "minecraft:villages",
+      "chunk_count": 5
+    }
+  }
+}
