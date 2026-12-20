@@ -1,4 +1,16 @@
 {
+  "riftstrata.deer.busy": [
+    "召唤还在准备、战斗尚未结束，或还有信号弹待退回。稍后再试；信号弹还在。",
+    "A Deerclops call, fight, or flare refund is still in progress. Wait and try again; your flare was kept."
+  ],
+  "riftstrata.deer.nearby": [
+    "附近已有独眼巨鹿。等它离开或走远再试；信号弹还在。",
+    "A Deerclops is already nearby. Wait for it to leave or move away; your flare was kept."
+  ],
+  "riftstrata.deer.clear_site": [
+    "附近没有安全的出场地。换一片宽敞、干燥的露天平地；信号弹还在。",
+    "There is no safe arrival site nearby. Try a wide, dry clearing under open sky; your flare was kept."
+  ],
   "riftstrata.eye.overworld": [
     "回到主世界再使用可疑晶状体。晶状体仍在。",
     "Return to the Overworld before using the lens. Your lens was kept."

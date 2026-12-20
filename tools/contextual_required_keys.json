@@ -5,7 +5,7 @@
     "en_us",
     "zh_cn"
   ],
-  "required_unique_keys": 148,
+  "required_unique_keys": 151,
   "scope": "Curated source-mapped #240 modified summon/actionbar branches and both normal/Shift tooltip variants; includes some unchanged reachable keys, not a blanket audit of the whole mod, and not runtime fixtures.",
   "groups": [
     {
@@ -37,6 +37,9 @@
         "riftstrata.deer.arrival_cancelled",
         "riftstrata.deer.warning",
         "riftstrata.deer.fail",
+        "riftstrata.deer.busy",
+        "riftstrata.deer.nearby",
+        "riftstrata.deer.clear_site",
         "riftstrata.deer.unavailable",
         "riftstrata.deer.open_sky"
       ]

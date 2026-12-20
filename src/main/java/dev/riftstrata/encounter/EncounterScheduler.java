@@ -32,7 +32,13 @@ public final class EncounterScheduler {
         this.phase = Math.floorMod(key.hashCode(), NATURAL_POLL);
     }
 
+    public enum RequestResult { ACCEPTED, BUSY, CONDITIONS, NO_SITE }
+
     public boolean request(ServerLevel level, Player player, boolean manual) {
+        return requestWithResult(level, player, manual) == RequestResult.ACCEPTED;
+    }
+
+    public RequestResult requestWithResult(ServerLevel level, Player player, boolean manual) {
         var data = EncounterSavedData.get(level, key);
         return request(level, player, manual, data, null);
     }
@@ -41,21 +47,23 @@ public final class EncounterScheduler {
     public boolean requestAt(ServerLevel level, Player player, BlockPos site) {
         if (site == null) return false;
         var data = EncounterSavedData.get(level, key);
-        return level.getGameTime() >= data.next && request(level, player, true, data, site.immutable());
+        return level.getGameTime() >= data.next
+            && request(level, player, true, data, site.immutable()) == RequestResult.ACCEPTED;
     }
 
-    private boolean request(ServerLevel level, Player player, boolean manual, EncounterSavedData data, BlockPos site) {
-        if (data.owner != null || data.active != null || manual && data.refund != null
-                || !rules.canStart(level, player, manual)) return false;
+    private RequestResult request(ServerLevel level, Player player, boolean manual, EncounterSavedData data, BlockPos site) {
+        if (data.owner != null || data.active != null || manual && data.refund != null)
+            return RequestResult.BUSY;
+        if (!rules.canStart(level, player, manual)) return RequestResult.CONDITIONS;
         if (site == null) site = rules.findSite(level, player);
-        if (site == null) return false;
+        if (site == null) return RequestResult.NO_SITE;
         data.owner = player.getUUID();
         data.site = site;
         data.manual = manual;
         data.due = level.getGameTime() + (manual ? 100 : 400);
         data.setDirty();
         rules.warn(level, player, site);
-        return true;
+        return RequestResult.ACCEPTED;
     }
 
     public void tick(ServerLevel level) {

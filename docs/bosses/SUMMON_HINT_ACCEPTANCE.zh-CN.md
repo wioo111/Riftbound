@@ -100,6 +100,9 @@
 | `riftstrata.deer.fail` | 需要主世界寒冷夜晚、露天平地、空旷周边，且无其他入侵。 | Requires a cold Overworld night, open ground, space nearby and no other invasion. |
 | `riftstrata.deer.unavailable` | 暂时无法召唤独眼巨鹿。信号弹还在；等一等，或换一块开阔地再试。 | The Deerclops could not be summoned here right now. Your flare was kept; wait or try another open spot. |
 | `riftstrata.deer.open_sky` | 走到露天处再发射信号弹。 | Move under open sky before firing the flare. |
+| `riftstrata.deer.busy` | 召唤还在准备、战斗尚未结束，或还有信号弹待退回。稍后再试；信号弹还在。 | A Deerclops call, fight, or flare refund is still in progress. Wait and try again; your flare was kept. |
+| `riftstrata.deer.nearby` | 附近已有独眼巨鹿。等它离开或走远再试；信号弹还在。 | A Deerclops is already nearby. Wait for it to leave or move away; your flare was kept. |
+| `riftstrata.deer.clear_site` | 附近没有安全的出场地。换一片宽敞、干燥的露天平地；信号弹还在。 | There is no safe arrival site nearby. Try a wide, dry clearing under open sky; your flare was kept. |
 
 ### 史莱姆王
 
@@ -252,6 +255,6 @@
 
 ## 构建核验
 
-运行 `python tools/check_contextual_summon.py <单 JAR>`，核对这次改动涉及的 148 个实际使用键、普通/Shift 说明，以及 JAR 内双语资源与源码的一致性。旧包缺少七个引空哨失败键，必须被拒绝。
+运行 `python tools/check_contextual_summon.py <单 JAR>`，核对这次改动涉及的 151 个已核对的召唤提示键、普通/Shift 说明，以及 JAR 内双语资源与源码的一致性。旧包缺少七个引空哨失败键，必须被拒绝。
 
 测试夹具和私有测试世界不进入玩家 JAR。

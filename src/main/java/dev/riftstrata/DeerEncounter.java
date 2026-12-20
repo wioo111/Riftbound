@@ -165,8 +165,17 @@ public final class DeerEncounter implements EncounterScheduler.Rules {
                     player.displayClientMessage(Component.translatable(failure), true);
                     return InteractionResultHolder.fail(stack);
                 }
-                if (!SCHEDULER.request(server, player, true)) {
-                    player.displayClientMessage(Component.translatable("riftstrata.deer.unavailable"), true);
+                var result = SCHEDULER.requestWithResult(server, player, true);
+                String refusal = switch (result) {
+                    case BUSY -> "riftstrata.deer.busy";
+                    // Manual environmental checks passed earlier in this same tick. The remaining rule
+                    // condition is a living Deerclops already in the search area.
+                    case CONDITIONS -> "riftstrata.deer.nearby";
+                    case NO_SITE -> "riftstrata.deer.clear_site";
+                    case ACCEPTED -> null;
+                };
+                if (refusal != null) {
+                    player.displayClientMessage(Component.translatable(refusal), true);
                     return InteractionResultHolder.fail(stack);
                 }
                 if (!player.getAbilities().instabuild) stack.shrink(1);
