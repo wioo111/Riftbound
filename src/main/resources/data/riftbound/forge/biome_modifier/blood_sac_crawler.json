@@ -1,0 +1,5 @@
+{
+  "type": "forge:add_spawns",
+  "biomes": "riftbound:crimson",
+  "spawners": { "type": "riftbound:blood_sac_crawler", "weight": 10, "minCount": 1, "maxCount": 1 }
+}

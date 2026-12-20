@@ -48,6 +48,8 @@ public final class FarRiftPortal {
                 || !(event.getEntity() instanceof ServerPlayer player)) return;
         var level = player.serverLevel();
         if (player.isSpectator() || player.isPassenger() || player.isSleeping() || !player.isAlive()) return;
+        if (player.getCooldowns().isOnCooldown(Items.AMETHYST_SHARD)
+                && !isEmergencyReturn(level.dimension().equals(DIMENSION), player.isShiftKeyDown())) return;
         BlockPos pos = event.getPos();
         var state = existing(level, pos);
         if (state == null) return;
@@ -95,6 +97,11 @@ public final class FarRiftPortal {
             var target = paired ? BlockPos.of(travel.getLong("gate")) : BlockPos.of(travel.getLong("safe_overworld"));
             begin(player, travel, dest, target, paired ? "return" : "spawn");
         }
+    }
+
+    /** Keep the existing explicit crouch-to-spawn escape available during cooldown. */
+    static boolean isEmergencyReturn(boolean inFarRift, boolean crouching) {
+        return inFarRift && crouching;
     }
 
     enum ReturnRoute {

@@ -1,0 +1,12 @@
+{
+  "type": "forge:add_spawns",
+  "biomes": [
+    "riftbound:far_rift_shattered_court"
+  ],
+  "spawners": {
+    "type": "riftbound:court_guard",
+    "weight": 3,
+    "minCount": 1,
+    "maxCount": 1
+  }
+}

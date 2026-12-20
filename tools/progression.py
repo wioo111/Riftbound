@@ -295,6 +295,15 @@ STRINGS = {
     **{"effect.riftbound." + key: value for key, value in {
         "mana_restoration": ("魔力恢复", "Mana Restoration"), "mana_sickness": ("魔力病", "Mana Sickness"),
         "mana_regeneration": ("魔力再生", "Mana Regeneration"), "mana_expansion": ("魔力扩容", "Mana Expansion")}.items()},
+    "entity.riftbound.crag_burrower": ("裂岩潜虫", "Crag Burrower"),
+    "entity.riftbound.corrosion_wing": ("腐蚀翼兽", "Corrosion Wing"),
+    "entity.riftbound.blood_sac_crawler": ("血囊爬虫", "Blood Sac Crawler"),
+    "entity.riftbound.crimson_hunter": ("猩红猎手", "Crimson Hunter"),
+    "entity.riftbound.lantern_jelly": ("灯笼水母", "Lantern Jelly"),
+    "entity.riftbound.abyss_stalker": ("深渊潜鲨", "Abyss Stalker"),
+    "entity.riftbound.wreck_hermit": ("沉船寄居蟹", "Wreck Hermit"),
+    "entity.riftbound.copper_sentinel": ("铜制巡守者", "Copper Sentinel"),
+    "entity.riftbound.ruin_scavenger": ("遗迹拾荒兽", "Ruin Scavenger"),
 }
 
 

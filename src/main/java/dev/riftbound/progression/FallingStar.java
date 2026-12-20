@@ -24,7 +24,7 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.network.NetworkHooks;
 import dev.riftbound.Riftbound;
-import dev.riftbound.encounter.EncounterScheduler;
+import dev.riftbound.encounter.WorldEvents;
 
 @Mod.EventBusSubscriber(modid = Riftbound.ID)
 public final class FallingStar extends Entity implements ItemSupplier {
@@ -115,11 +115,11 @@ public final class FallingStar extends Entity implements ItemSupplier {
         if (event.phase != TickEvent.Phase.END || !(event.level instanceof ServerLevel level)
             || !Level.OVERWORLD.equals(level.dimension())
             || !nightTime(level.getDayTime()) || level.isThundering()) return;
-        var player = EncounterScheduler.naturalCandidate(level, level.getGameTime(), 200);
+        var player = WorldEvents.starCandidate(level);
         if (player == null) return;
         var random = level.getRandom();
         if (player.isCreative() || player.isSpectator() || !player.isAlive() || player.isSleeping()
-            || !level.canSeeSky(player.blockPosition()) || random.nextFloat() >= (level.getMoonPhase() == 0 ? .55f : .37f))
+            || !level.canSeeSky(player.blockPosition()) || random.nextFloat() >= WorldEvents.starChance(level, player, level.getMoonPhase() == 0 ? .55f : .37f))
             return;
         if (level.getEntitiesOfClass(FallingStar.class, player.getBoundingBox().inflate(48, 80, 48)).size() >= 4)
             return;

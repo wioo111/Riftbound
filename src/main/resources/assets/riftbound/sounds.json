@@ -88,5 +88,47 @@
     "sounds": [
       "riftbound:entity/sky_whale_call"
     ]
+  },
+  "court_lord.chime": {
+    "subtitle": "subtitles.riftbound.court_lord.chime",
+    "sounds": [
+      "riftbound:entity/court_lord_chime"
+    ]
+  },
+  "wall.warning": {
+    "subtitle": "subtitles.riftbound.wall.warning",
+    "sounds": [
+      "riftbound:entity/wall_warning"
+    ]
+  },
+  "wall.strike": {
+    "subtitle": "subtitles.riftbound.wall.strike",
+    "sounds": [
+      "riftbound:entity/wall_strike"
+    ]
+  },
+  "wall.finish": {
+    "subtitle": "subtitles.riftbound.wall.finish",
+    "sounds": [
+      "riftbound:entity/wall_finish"
+    ]
+  },
+  "matriarch_warning": {
+    "subtitle": "riftbound.matriarch.sound.warning",
+    "sounds": [
+      "riftbound:matriarch/warning"
+    ]
+  },
+  "matriarch_release": {
+    "subtitle": "riftbound.matriarch.sound.release",
+    "sounds": [
+      "riftbound:matriarch/release"
+    ]
+  },
+  "matriarch_shatter": {
+    "subtitle": "riftbound.matriarch.sound.shatter",
+    "sounds": [
+      "riftbound:matriarch/shatter"
+    ]
   }
 }

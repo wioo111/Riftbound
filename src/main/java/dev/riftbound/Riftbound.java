@@ -115,7 +115,12 @@ public final class Riftbound {
     public Riftbound() {
         GeckoLib.initialize();
         var bus = FMLJavaModLoadingContext.get().getModEventBus();
+        dev.riftbound.world.dungeon.SunkenPalaceStructure.register(bus);
+        dev.riftbound.matriarch.MatriarchContent.register(bus);
+        dev.riftbound.boss.courtlord.CourtLordContent.register(bus);
+        dev.riftbound.wall.WallContent.register(bus);
         dev.riftbound.boss.skywhale.SkyWhaleContent.register(bus);
+        dev.riftbound.world.riftlife.RiftLife.register(bus);
         dev.riftbound.progression.ProgressionContent.register(bus);
         dev.riftbound.kingslime.KingSlimeContent.register(bus);
         dev.riftbound.brain.BrainContent.register(bus);
@@ -123,8 +128,11 @@ public final class Riftbound {
         dev.riftbound.wyrm.WyrmContent.register(bus);
         dev.riftbound.moon.MoonContent.register(bus);
         dev.riftbound.world.ancient.AncientWaystationStructure.register(bus);
+        dev.riftbound.world.ancient.AncientMobContent.register(bus);
         dev.riftbound.world.CorruptionSeal.register(bus);
+        dev.riftbound.world.underground.UndergroundEcology.register(bus);
         dev.riftbound.world.abyss.AbyssTrench.register(bus);
+        dev.riftbound.world.abyss.AbyssEcology.register(bus);
         dev.riftbound.world.landforms.LandformFeatures.register(bus);
         SOUNDS.register(bus);
         TYPES.register(bus);
