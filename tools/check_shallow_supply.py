@@ -50,7 +50,8 @@ with TemporaryDirectory() as t:
     for asset in n.ROOT.rglob("*"):
         if asset.is_file():
             rel=asset.relative_to(n.ROOT)
-            assert (root/rel).read_bytes()==asset.read_bytes()
+            # Raw NBT is canonical; DEFLATE bytes can vary (e.g. CPython 3.14 Windows zlib-ng).
+            assert n.equivalent(rel.as_posix(), (root/rel).read_bytes(), asset.read_bytes()), rel
     pool=json.loads((n.ROOT/"worldgen/template_pool/facility/shallow_supply.json").read_text())
     loc=pool["elements"][0]["element"]["location"].split(":",1)[1]
     assert (n.ROOT/"structures"/(loc+".nbt")).is_file()
