@@ -1,7 +1,7 @@
 """Offline admission contract for the exact original suspended-village NBT.
 
 Usage: python tools/check_suspended_village_admission.py village.nbt [terrain.json]
-Terrain JSON: {"columns":[[world_x,y,world_z,"minecraft:block"], ...]}.
+Terrain JSON: {"columns":[[relative_x,relative_y,relative_z,"minecraft:block"], ...]}.
 Columns are an explicit finite snapshot relative to the candidate template origin.
 Missing cells fail closed. A pass is a geometry check, not natural generation.
 """
@@ -11,6 +11,7 @@ import gzip
 import hashlib
 import io
 import json
+import re
 from pathlib import Path
 import struct
 
@@ -126,14 +127,33 @@ def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("template", type=Path)
     cli.add_argument("terrain", type=Path, nargs="?")
+    cli.add_argument("--rotation", type=int, choices=range(4), help="0=none, 1=CW90, 2=180, 3=CCW90; origin-relative snapshot")
     args = cli.parse_args()
+    if args.rotation is not None and args.terrain is None:
+        cli.error("--rotation requires a terrain snapshot")
     blocks = read_template(args.template)
     supplied = None
     if args.terrain:
-        cells = json.loads(args.terrain.read_text(encoding="utf-8"))["columns"]
-        supplied = {(x,y,z): name for x,y,z,name in cells}
-        if len(supplied) != len(cells):
-            raise ValueError("duplicate terrain cell")
+        try:
+            obj = json.loads(args.terrain.read_text(encoding="utf-8"))
+            if not isinstance(obj, dict) or set(obj) != {"columns"}:
+                raise ValueError("expected exactly the columns field")
+            cells = obj["columns"]
+            if not isinstance(cells, list) or len(cells) > 50_000:
+                raise ValueError("expected a bounded column list")
+            supplied = {}
+            for row in cells:
+                if (not isinstance(row, list) or len(row) != 4
+                        or any(type(value) is not int or abs(value) > 128 for value in row[:3])
+                        or not isinstance(row[3], str)
+                        or re.fullmatch(r"[a-z0-9_.-]+:[a-z0-9_./-]+", row[3]) is None):
+                    raise ValueError("each row must be [relative integer x, y, z, block ID]")
+                p = tuple(row[:3])
+                if p in supplied:
+                    raise ValueError("duplicate terrain cell")
+                supplied[p] = row[3]
+        except (ValueError, OSError) as exc:
+            cli.error(f"invalid terrain snapshot: {exc}")
     rows = []
     for rotation in range(4):
         foundation, dry = requirements(blocks, rotation)
@@ -161,6 +181,10 @@ def main():
                      "supplied_terrain_pass":None if supplied is None
                      else admission(blocks,rotation,supplied)})
     print(json.dumps(rows))
+    if supplied is not None:
+        tested = rows if args.rotation is None else [rows[args.rotation]]
+        if not any(row["supplied_terrain_pass"] for row in tested):
+            raise SystemExit(1)
 
 
 if __name__ == "__main__":
