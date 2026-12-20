@@ -88,6 +88,13 @@ public final class WallOfFlesh extends Monster implements GeoEntity {
     @Override public void stopSeenByPlayer(ServerPlayer player) {
         super.stopSeenByPlayer(player);bar.removePlayer(player);
     }
+    @Override public boolean canChangeDimensions() {
+        return allowsNativePortal(super.canChangeDimensions(), owner!=null, Level.NETHER.equals(level().dimension()));
+    }
+    static boolean allowsNativePortal(boolean vanillaAllows, boolean encounterOwned, boolean inNether) {
+        return vanillaAllows && !(encounterOwned && inNether);
+    }
+
     @Override public boolean isPushable() { return false; }
     @Override protected void doPush(net.minecraft.world.entity.Entity entity) {}
 
