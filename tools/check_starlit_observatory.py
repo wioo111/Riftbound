@@ -26,6 +26,8 @@ def read_blueprint(blob):
         return f.read(number("H")).decode()
 
     def tag(kind):
+        if kind == 1:
+            return number("b")
         if kind == 3:
             return number("i")
         if kind == 8:
@@ -69,7 +71,7 @@ def check_route(blocks, rotation):
           if y==0 and name=="minecraft:polished_deepslate"
           and all((x,h,z) not in blocks for h in (1,2))}
     entrance=[rot(7,12),rot(8,12)]
-    goals={rot(5,12),rot(8,7)}  # adjacent barrel; one block south of the lens column
+    goals={rot(5,12),rot(8,7),rot(9,7)}  # adjacent barrel; one block south of the lens column
     for start in entrance:
         require(start in walk, "south entrance missing clearance")
         seen, todo={start},deque([start])
@@ -78,7 +80,7 @@ def check_route(blocks, rotation):
             for p in ((x-1,z),(x+1,z),(x,z-1),(x,z+1)):
                 if p in walk and p not in seen:
                     seen.add(p);todo.append(p)
-        require(goals.issubset(seen), "barrel or lens standing cell unreachable from threshold")
+        require(goals.issubset(seen), "barrel, lens or lodestone standing cell unreachable from threshold")
     return len(walk)
 
 
@@ -86,7 +88,8 @@ def main():
     b=TEMPLATE.read_bytes()
     require(b==emit()==emit(), "tracked template differs from repeated generation")
     blocks=read_blueprint(b)
-    require(blocks[(4,1,12)]==("minecraft:barrel",{"id":"minecraft:barrel","LootTable":"minecraft:chests/shipwreck_map"}),"barrel contract changed; review")
+    require(blocks[(4,1,12)]==("minecraft:barrel",{"id":"minecraft:barrel","Items":[{"Slot":0,"id":"minecraft:compass","Count":1},{"Slot":1,"id":"minecraft:spyglass","Count":1}]}),"barrel contract changed; review")
+    require(blocks[(9,1,6)][0]=="minecraft:lodestone","lodestone fixture missing")
     require(blocks[(8,4,6)][0]=="minecraft:tinted_glass","lens contract changed")
     for r in range(4):
         count=check_route(blocks,r)
@@ -97,7 +100,7 @@ def main():
             require(str(exc)=="south entrance missing clearance","unexpected negative reason")
         else:
             raise ValueError("blocked threshold accepted")
-        print(f"rotation {r}: {count} walkable pad coordinates, both starts, two goals and return")
+        print(f"rotation {r}: {count} walkable pad coordinates, both starts, barrel, lens, lodestone and return")
     print("PASS: authored pad only; no external footing, compass, weather click or gameplay claim")
 
 
