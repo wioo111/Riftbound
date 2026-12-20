@@ -1,8 +1,8 @@
-> **0.15.2** · [十位 Boss 的空间出场与裂隙鳐波浪](SUMMON_EFFECTS.md) · [实机分帧](../evidence/v0.15.2/README.md)
+> **0.15.2** · [十位 Boss 的空间出场与裂隙鳐波浪](SUMMON_EFFECTS.md) · [实机分帧](https://github.com/wioo111/Riftstrata/blob/9c46ddda4fd68f3d28eccf7d44c10ac23c1053d6fce0995cc22f71ca63dd5088/evidence/v0.15.2/README.md)
 
 > **0.15.1** · [十种召唤光效和六种回应动作](SUMMON_EFFECTS.md)。出场结束时按动作给予短暂增益。
 
-> **0.15.0 开发候选**　[四处结构共鸣、十套出场与安装说明](ARRIVALS_0.15.md) · [测试与性能记录](../evidence/v0.15.0/README.md)
+> **0.15.0 开发候选**　[四处结构共鸣、十套出场与安装说明](ARRIVALS_0.15.md) · [测试与性能记录](https://github.com/wioo111/Riftstrata/blob/9c46ddda4fd68f3d28eccf7d44c10ac23c1053d6fce0995cc22f71ca63dd5088/evidence/v0.15.0/README.md)
 
 > **0.14.0 开发候选**　[十个 Boss 召唤条件、装置搭法与自然遭遇](SUMMONING_0.14.md) 已更新。下方 0.13.0 及更早版本链接和玩法按历史保留。
 

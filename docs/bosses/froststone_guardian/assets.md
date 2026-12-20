@@ -8,7 +8,7 @@
 | 生成源 | [守卫生成器](../../../tools/bosses/froststone_guardian.py)、[骨架与图集工具](../../../tools/rig.py)、[生存资源脚本](../../../tools/survival.py) |
 | 声音 | `Encounter` 和 `FrostSigil` 调用原版 SoundEvents |
 
-原创建模、贴图、动作和物品图标由程序生成，项目保留自有资源全部权利。当前资料记录了四套阶段图集，独立发光层和标准正背侧三视图缺少交付证据。[历史实机日志](../../../evidence/v0.2.0/suite.log)
+原创建模、贴图、动作和物品图标由程序生成，项目保留自有资源全部权利。当前资料记录了四套阶段图集，独立发光层和标准正背侧三视图缺少交付证据。[历史实机日志](https://github.com/wioo111/Riftstrata/blob/9c46ddda4fd68f3d28eccf7d44c10ac23c1053d6fce0995cc22f71ca63dd5088/evidence/v0.2.0/suite.log)
 
 ## 0.15.0 出场
 

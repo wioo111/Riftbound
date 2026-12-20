@@ -22,7 +22,7 @@
 
 `python tools/arrivals.py --audio` 用 FFmpeg/libvorbis 合成十个独立单声道 Ogg。输入为仓库中的振荡器、滑音、包络与固定种子的噪声序列。正常资源重建沿用已入库的声音母版，避免编码器版本导致的字节差异。单独运行旧的 ray_audio.py 后请重新运行 generate.py 合并全部声音索引。
 
-正式制作包先验证原始 JAR，再使用构建工具 `tools/compact_jar.py` 优化 PNG 编码与 JSON 空白。调色、删透明像素颜色和缩放均不允许。工具会比较解码 RGBA 并核对全部条目。详见[性能和打包记录](../evidence/v0.15.0/README.md)。
+正式制作包先验证原始 JAR，再使用构建工具 `tools/compact_jar.py` 优化 PNG 编码与 JSON 空白。调色、删透明像素颜色和缩放均不允许。工具会比较解码 RGBA 并核对全部条目。详见[性能和打包记录](https://github.com/wioo111/Riftstrata/blob/9c46ddda4fd68f3d28eccf7d44c10ac23c1053d6fce0995cc22f71ca63dd5088/evidence/v0.15.0/README.md)。
 
 ## 0.15.2 空间出场
 

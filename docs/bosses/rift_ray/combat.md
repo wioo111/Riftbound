@@ -16,6 +16,6 @@
 
 `WEAVE` 以起手位置固定局部坐标。每道裂隙前摇 32 tick，随后移动 32 tick；第二阶段相隔 36 tick 发两道，方向各偏转 30°。波带每道最多尝试结算一次 5 点基础伤害。两只幼鳐标记通道边缘，击杀对应幼鳐可拓宽该侧。连通地面、高差、液体和方块遮挡限制波带。路线无效时可使用无伤害低飞或重回巡航。两阶段制动长度为 36、44 tick，制动结束后设置 34 tick 巡航等待。蜕变仍为 50 tick，第 25 tick 变色。
 
-裂隙波以 [0.3.1 实机记录](../../../evidence/v0.3.1/) 验证，俯冲以 0.3.0 证据保留。
+裂隙波以 [0.3.1 实机记录](https://github.com/wioo111/Riftstrata/tree/9c46ddda4fd68f3d28eccf7d44c10ac23c1053d6fce0995cc22f71ca63dd5088/evidence/v0.3.1) 验证，俯冲以 0.3.0 证据保留。
 
 [状态机](../../../src/main/java/dev/riftstrata/combat/RayEncounter.java) · [裂隙几何](../../../src/main/java/dev/riftstrata/combat/RiftWave.java)

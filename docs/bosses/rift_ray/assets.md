@@ -10,7 +10,7 @@
 
 建模、贴图和动画为原创程序生成，音频为合成波形，仓库记录无外部采样。项目保留自有资源全部权利。
 
-[第一人称战斗日志](../../../evidence/v0.3.0/duel.log)
+[第一人称战斗日志](https://github.com/wioo111/Riftstrata/blob/9c46ddda4fd68f3d28eccf7d44c10ac23c1053d6fce0995cc22f71ca63dd5088/evidence/v0.3.0/duel.log)
 
 ## 0.15.0 出场
 

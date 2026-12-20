@@ -1,14 +1,14 @@
-> **0.15.2** · [十位 Boss 的空间出场与裂隙鳐波浪](docs/SUMMON_EFFECTS.md) · [实机分帧](evidence/v0.15.2/README.md)
+> **0.15.2** · [十位 Boss 的空间出场与裂隙鳐波浪](docs/SUMMON_EFFECTS.md) · [实机分帧](https://github.com/wioo111/Riftstrata/blob/9c46ddda4fd68f3d28eccf7d44c10ac23c1053d6fce0995cc22f71ca63dd5088/evidence/v0.15.2/README.md)
 
 > **0.15.1** · [十种召唤光效和六种回应动作](docs/SUMMON_EFFECTS.md)。出场结束时按动作给予短暂增益。
 
-> **0.15.0 开发候选**　[四处结构共鸣、十套出场与安装说明](docs/ARRIVALS_0.15.md) · [测试与性能记录](evidence/v0.15.0/README.md)
+> **0.15.0 开发候选**　[四处结构共鸣、十套出场与安装说明](docs/ARRIVALS_0.15.md) · [测试与性能记录](https://github.com/wioo111/Riftstrata/blob/9c46ddda4fd68f3d28eccf7d44c10ac23c1053d6fce0995cc22f71ca63dd5088/evidence/v0.15.0/README.md)
 
 > **0.14.0 开发候选**　[十个 Boss 召唤条件、装置搭法与自然遭遇](docs/SUMMONING_0.14.md) 已更新。下方 0.13.0 及更早版本链接和玩法按历史保留。
 
 # Riftstrata 0.13.0 RC1 · 合体版
 
-**[新手教程：安装、十个 Boss、四处探索和全部配方](docs/PLAYER_GUIDE.zh-CN.md)** · [下载唯一 JAR](https://github.com/wioo111/Riftstrata/releases/download/v0.13.0-rc.1/riftstrata-0.13.0-complete.jar) · [GitHub 预发布](https://github.com/wioo111/Riftstrata/releases/tag/v0.13.0-rc.1) · [RC1 实测范围](docs/releases/0.13.0-rc.1-validation.md)
+**[新手教程：安装、十个 Boss、四处探索和全部配方](docs/PLAYER_GUIDE.zh-CN.md)** · [下载唯一 JAR](https://github.com/wioo111/Riftstrata/releases/download/v0.13.0-rc.1/riftstrata-0.13.0-complete.jar) · [GitHub 预发布](https://github.com/wioo111/Riftstrata/releases/tag/v0.13.0-rc.1) · [RC1 实测范围](https://github.com/wioo111/Riftstrata/blob/9c46ddda4fd68f3d28eccf7d44c10ac23c1053d6fce0995cc22f71ca63dd5088/docs/releases/0.13.0-rc.1-validation.md)
 
 需要 **Minecraft Java 1.20.1、Forge 47.3.0、Java 17**。备份存档，把旧 Riftstrata JAR 移出 `mods`，只放一个 `riftstrata-0.13.0-complete.jar`，不用解压。合体包已内置 GeckoLib 4.8.6，不用为 Riftstrata 另外下载。
 
@@ -20,18 +20,18 @@
 
 以下旧版下载、数值和操作说明仅对应各自历史版本。当前包请以上方新手教程为准。
 
-[0.12.0 历史合体包](artifacts/riftstrata-0.12.0-complete.jar) · [SHA-256](artifacts/riftstrata-0.12.0-complete.jar.sha256) · [0.12.0 发布说明](docs/releases/0.12.0-unified.md)
+[0.12.0 历史合体包](https://github.com/wioo111/Riftstrata/tree/9c46ddda4fd68f3d28eccf7d44c10ac23c1053d6fce0995cc22f71ca63dd5088/artifacts) · [SHA-256](https://github.com/wioo111/Riftstrata/tree/9c46ddda4fd68f3d28eccf7d44c10ac23c1053d6fce0995cc22f71ca63dd5088/artifacts) · [0.12.0 发布说明](https://github.com/wioo111/Riftstrata/blob/9c46ddda4fd68f3d28eccf7d44c10ac23c1053d6fce0995cc22f71ca63dd5088/docs/releases/0.12.0-unified.md)
 
 ## 0.7.0 玩家成长与魔力
 
-[安装 JAR](artifacts/riftstrata-0.7.0.jar) · [SHA-256](artifacts/riftstrata-0.7.0.jar.sha256) · [玩法](docs/progression/design.md) · [验收](docs/progression/test_plan.md)
+[安装 JAR](https://github.com/wioo111/Riftstrata/tree/9c46ddda4fd68f3d28eccf7d44c10ac23c1053d6fce0995cc22f71ca63dd5088/artifacts) · [SHA-256](https://github.com/wioo111/Riftstrata/tree/9c46ddda4fd68f3d28eccf7d44c10ac23c1053d6fce0995cc22f71ca63dd5088/artifacts) · [玩法](docs/progression/design.md) · [验收](docs/progression/test_plan.md)
 
 将 JAR 与 GeckoLib Forge 4.8.6 放到 Minecraft 1.20.1 / Forge 47.3.0 实例的 `mods` 目录，使用 Java 17。既有世界可继续使用，生命水晶在新生成地下区块出现。普通生存从 20 HP 和 20 MP 开始。地下生命水晶提升原版红心；夜间坠星与紫晶、青金石制成魔力水晶。第一次拿起施法装备或提高魔力上限后，饥饿条上方显示蓝色魔力星。
 
 
 ## 世界吞噬怪
 
-[设计档案](docs/bosses/eater_of_worlds/design.md) · [0.5.0 历史安装包](artifacts/riftstrata-0.5.0.jar)
+[设计档案](docs/bosses/eater_of_worlds/design.md) · [0.5.0 历史安装包](https://github.com/wioo111/Riftstrata/tree/9c46ddda4fd68f3d28eccf7d44c10ac23c1053d6fce0995cc22f71ca63dd5088/artifacts)
 
 在非和平难度的地面使用蠕虫诱饵。攻击不同体节会产生不同数量的分裂头部，击败全部分裂体后拾取暗影鳞片。
 
@@ -39,13 +39,13 @@
 
 ## 独眼巨鹿
 
-[玩法与战斗档案](docs/bosses/deerclops/design.md) · [0.6.0 历史安装包](artifacts/riftstrata-0.6.0.jar)
+[玩法与战斗档案](docs/bosses/deerclops/design.md) · [0.6.0 历史安装包](https://github.com/wioo111/Riftstrata/tree/9c46ddda4fd68f3d28eccf7d44c10ac23c1053d6fce0995cc22f71ca63dd5088/artifacts)
 
 在主世界雪夜遇到独眼巨鹿，或使用敌对信号弹主动挑战。重击后观察冰裂走向，贴身时留意扫角。紫水晶碎片可唤醒尸体，开启一次独立的晶体战。
 
 ## 0.4.0 预览版
 
-[下载 Riftstrata 0.4.0](artifacts/riftstrata-0.4.0.jar) · [铁甲战斗日志](evidence/v0.4.0/duel.log) · [困难模式日志](evidence/v0.4.0/hard.log)
+[下载 Riftstrata 0.4.0](https://github.com/wioo111/Riftstrata/tree/9c46ddda4fd68f3d28eccf7d44c10ac23c1053d6fce0995cc22f71ca63dd5088/artifacts) · [铁甲战斗日志](https://github.com/wioo111/Riftstrata/blob/9c46ddda4fd68f3d28eccf7d44c10ac23c1053d6fce0995cc22f71ca63dd5088/evidence/v0.4.0/duel.log) · [困难模式日志](https://github.com/wioo111/Riftstrata/blob/9c46ddda4fd68f3d28eccf7d44c10ac23c1053d6fce0995cc22f71ca63dd5088/evidence/v0.4.0/hard.log)
 
 在 Minecraft Java 1.20.1、Forge 47.3.0、Java 17 的单人实例中安装本版与 [GeckoLib Forge 4.8.6](https://modrinth.com/mod/geckolib/version/l8N3pwg6)。先备份存档，移出旧版模组。只保留一份 Riftstrata。
 
@@ -59,11 +59,11 @@
 
 裂隙鳐加入单人生存。抬头看翼姿，顺着青色通道走过双尾划出的裂隙，再追向低空落点出剑。霜岩守卫的技能、物品和旧存档仍可用。
 
-[生存战日志](evidence/v0.3.1/duel.log) · [测试报告](TEST_REPORT.md) · [验收证据](evidence/v0.3.1)
+[生存战日志](https://github.com/wioo111/Riftstrata/blob/9c46ddda4fd68f3d28eccf7d44c10ac23c1053d6fce0995cc22f71ca63dd5088/evidence/v0.3.1/duel.log) · [测试报告](TEST_REPORT.md) · [验收证据](https://github.com/wioo111/Riftstrata/tree/9c46ddda4fd68f3d28eccf7d44c10ac23c1053d6fce0995cc22f71ca63dd5088/evidence/v0.3.1)
 
 ## 安装
 
-Minecraft Java 1.20.1、[Forge 47.3.0](https://files.minecraftforge.net/net/minecraftforge/forge/index_1.20.1.html)、Java 17。在游戏实例的 mods 目录放入 [Riftstrata 0.3.1](artifacts/riftstrata-0.3.1.jar) 和 [GeckoLib Forge 4.8.6](https://modrinth.com/mod/geckolib/version/l8N3pwg6)。升级时移出旧版 Riftstrata JAR，保留世界备份。单人游戏直接进入存档。
+Minecraft Java 1.20.1、[Forge 47.3.0](https://files.minecraftforge.net/net/minecraftforge/forge/index_1.20.1.html)、Java 17。在游戏实例的 mods 目录放入 [Riftstrata 0.3.1](https://github.com/wioo111/Riftstrata/tree/9c46ddda4fd68f3d28eccf7d44c10ac23c1053d6fce0995cc22f71ca63dd5088/artifacts) 和 [GeckoLib Forge 4.8.6](https://modrinth.com/mod/geckolib/version/l8N3pwg6)。升级时移出旧版 Riftstrata JAR，保留世界备份。单人游戏直接进入存档。
 
 ## 裂隙鳐
 

@@ -45,7 +45,7 @@ python tools/verify_bosses.py history
 
 单人实机可用 `python tools/performance/create_lab.py <超平坦测试世界的level.dat>` 新建隔离实例目录。加 `--repeat` 可生成三场负载测试路线。工具只读取 .local/ritual-test 内的世界头，始终创建新目录。禁止把测试数据包复制到正常世界，测试会改动场地、背包、生命效果、已加载实体和游戏规则。用 Forge 47.3.0 加载生成的 Routes 世界，仅安装合体包。每见 RITUAL_STAGE 待场地就绪后右键，检查 RITUAL_ENTITY 和 debug.log 对应的声音、动画。不要在正常存档执行测试命令。
 
-使用 `./tools/performance/path_parity.ps1` 编译 8bc833c 的旧实现与当前实现，校验采样、插值及存档快照。JFR 以 JDK 17 的 profile.jfc 为基础，设置 jdk.ThreadAllocationStatistics、jdk.ThreadCPULoad 的 period 为 1 s。战斗稳定后执行 20 秒 JFR.start。运行 `java -cp .local/bench15 SummarizeCombat <各个JFR文件>` 导出汇总。限制与实测结果详见[验证记录](../evidence/v0.15.0/README.md)。
+使用 `./tools/performance/path_parity.ps1` 编译 8bc833c 的旧实现与当前实现，校验采样、插值及存档快照。JFR 以 JDK 17 的 profile.jfc 为基础，设置 jdk.ThreadAllocationStatistics、jdk.ThreadCPULoad 的 period 为 1 s。战斗稳定后执行 20 秒 JFR.start。运行 `java -cp .local/bench15 SummarizeCombat <各个JFR文件>` 导出汇总。限制与实测结果详见[验证记录](https://github.com/wioo111/Riftstrata/blob/9c46ddda4fd68f3d28eccf7d44c10ac23c1053d6fce0995cc22f71ca63dd5088/evidence/v0.15.0/README.md)。
 
 ## 0.15.2 空间出场测试
 

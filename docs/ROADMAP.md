@@ -1,8 +1,8 @@
-> **0.15.2** · [十位 Boss 的空间出场与裂隙鳐波浪](SUMMON_EFFECTS.md) · [实机分帧](../evidence/v0.15.2/README.md)
+> **0.15.2** · [十位 Boss 的空间出场与裂隙鳐波浪](SUMMON_EFFECTS.md) · [实机分帧](https://github.com/wioo111/Riftstrata/blob/9c46ddda4fd68f3d28eccf7d44c10ac23c1053d6fce0995cc22f71ca63dd5088/evidence/v0.15.2/README.md)
 
 > **0.15.1** · [十种召唤光效和六种回应动作](SUMMON_EFFECTS.md)。出场结束时按动作给予短暂增益。
 
-> **0.15.0 开发候选**　[四处结构共鸣、十套出场与安装说明](ARRIVALS_0.15.md) · [测试与性能记录](../evidence/v0.15.0/README.md)
+> **0.15.0 开发候选**　[四处结构共鸣、十套出场与安装说明](ARRIVALS_0.15.md) · [测试与性能记录](https://github.com/wioo111/Riftstrata/blob/9c46ddda4fd68f3d28eccf7d44c10ac23c1053d6fce0995cc22f71ca63dd5088/evidence/v0.15.0/README.md)
 
 > **0.14.0 开发候选**　[十个 Boss 召唤条件、装置搭法与自然遭遇](SUMMONING_0.14.md) 已更新。下方 0.13.0 及更早版本链接和玩法按历史保留。
 
@@ -13,12 +13,12 @@
 | 版本 | 内容 | 仓库状态与验收 |
 | --- | --- | --- |
 | 0.1.0-alpha | 霜岩守卫原型 | Git 基线 `3aeb02c`；[早期客户端截图](../evidence/singleplayer/) |
-| 0.2.0 | 霜岩守卫阶段、地面技能、召唤和奖励 | `e366368`；[PR #1](https://github.com/wioo111/Riftstrata/pull/1)、[安装 JAR](../artifacts/riftstrata-0.2.0.jar)、[历史记录](../evidence/v0.2.0/) |
-| 0.3.0 | 裂隙鳐巡航俯冲、蜕变、同场回归 | `ea5b920`；[Issue #2](https://github.com/wioo111/Riftstrata/issues/2)、[安装 JAR](../artifacts/riftstrata-0.3.0.jar)、[历史记录](../evidence/v0.3.0/) |
-| 0.3.1 | 裂隙鳐裂隙波与安全通道 | [安装 JAR](../artifacts/riftstrata-0.3.1.jar)、[验收证据](../evidence/v0.3.1/) |
-| 0.4.0 预览 | 共享飞行追击、克苏鲁之眼与奖励 | [飞行追击 PR #5](https://github.com/wioo111/Riftstrata/pull/5)、[新 Boss PR #6](https://github.com/wioo111/Riftstrata/pull/6)、[安装 JAR](../artifacts/riftstrata-0.4.0.jar)、[验收证据](../evidence/v0.4.0/) |
+| 0.2.0 | 霜岩守卫阶段、地面技能、召唤和奖励 | `e366368`；[PR #1](https://github.com/wioo111/Riftstrata/pull/1)、[安装 JAR](https://github.com/wioo111/Riftstrata/tree/9c46ddda4fd68f3d28eccf7d44c10ac23c1053d6fce0995cc22f71ca63dd5088/artifacts)、[历史记录](https://github.com/wioo111/Riftstrata/tree/9c46ddda4fd68f3d28eccf7d44c10ac23c1053d6fce0995cc22f71ca63dd5088/evidence/v0.2.0) |
+| 0.3.0 | 裂隙鳐巡航俯冲、蜕变、同场回归 | `ea5b920`；[Issue #2](https://github.com/wioo111/Riftstrata/issues/2)、[安装 JAR](https://github.com/wioo111/Riftstrata/tree/9c46ddda4fd68f3d28eccf7d44c10ac23c1053d6fce0995cc22f71ca63dd5088/artifacts)、[历史记录](https://github.com/wioo111/Riftstrata/tree/9c46ddda4fd68f3d28eccf7d44c10ac23c1053d6fce0995cc22f71ca63dd5088/evidence/v0.3.0) |
+| 0.3.1 | 裂隙鳐裂隙波与安全通道 | [安装 JAR](https://github.com/wioo111/Riftstrata/tree/9c46ddda4fd68f3d28eccf7d44c10ac23c1053d6fce0995cc22f71ca63dd5088/artifacts)、[验收证据](https://github.com/wioo111/Riftstrata/tree/9c46ddda4fd68f3d28eccf7d44c10ac23c1053d6fce0995cc22f71ca63dd5088/evidence/v0.3.1) |
+| 0.4.0 预览 | 共享飞行追击、克苏鲁之眼与奖励 | [飞行追击 PR #5](https://github.com/wioo111/Riftstrata/pull/5)、[新 Boss PR #6](https://github.com/wioo111/Riftstrata/pull/6)、[安装 JAR](https://github.com/wioo111/Riftstrata/tree/9c46ddda4fd68f3d28eccf7d44c10ac23c1053d6fce0995cc22f71ca63dd5088/artifacts)、[验收证据](https://github.com/wioo111/Riftstrata/tree/9c46ddda4fd68f3d28eccf7d44c10ac23c1053d6fce0995cc22f71ca63dd5088/evidence/v0.4.0) |
 | 0.6.0-dev | 独眼巨鹿、原版优先和低频世界遭遇 | [设计档案](bosses/deerclops/)、[测试进度](bosses/deerclops/test_plan.md) |
-| 0.12.0 | 十个 Boss、三类世界扩展、玩家成长与装备整合 | [统一发布 PR #32](https://github.com/wioo111/Riftstrata/pull/32)、[合体 JAR](../artifacts/riftstrata-0.12.0-complete.jar)、[发布验收](releases/0.12.0-unified.md) |
+| 0.12.0 | 十个 Boss、三类世界扩展、玩家成长与装备整合 | [统一发布 PR #32](https://github.com/wioo111/Riftstrata/pull/32)、[合体 JAR](https://github.com/wioo111/Riftstrata/tree/9c46ddda4fd68f3d28eccf7d44c10ac23c1053d6fce0995cc22f71ca63dd5088/artifacts)、[发布验收](https://github.com/wioo111/Riftstrata/blob/9c46ddda4fd68f3d28eccf7d44c10ac23c1053d6fce0995cc22f71ca63dd5088/docs/releases/0.12.0-unified.md) |
 | 0.13.0 候选 | 十 Boss 生存引导、双地下群系、远古矿车路线和深海往返 | [#34](https://github.com/wioo111/Riftstrata/issues/34)、[#35](https://github.com/wioo111/Riftstrata/issues/35)、[#36](https://github.com/wioo111/Riftstrata/issues/36)、[#33](https://github.com/wioo111/Riftstrata/issues/33)。四项正式改动已合入 [PR #41](https://github.com/wioo111/Riftstrata/pull/41)，已发布 [v0.13.0-rc.1 单 JAR](https://github.com/wioo111/Riftstrata/releases/tag/v0.13.0-rc.1)；[新手教程](PLAYER_GUIDE.zh-CN.md)。其余战斗与性能验收继续。 |
 | 后续 Boss | 角色与版本待任务明确 | 依次完成调研、差异化、资源、行为、生存闭环、实机和独立 PR |
 
