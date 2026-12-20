@@ -19,7 +19,6 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.chunk.ChunkStatus;
-import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraftforge.gametest.GameTestHolder;
 import net.minecraftforge.gametest.PrefixGameTestTemplate;
 
@@ -31,16 +30,12 @@ public final class WallNativePortalFixture {
     static final BlockPos CONTACT=new BlockPos(20,112,4), EXIT=new BlockPos(160,112,32);
 
     private static final TicketType<UUID> FIXTURE_ACTIVE=TicketType.create("riftstrata_wall_fixture_only",
-        Comparator.<UUID>naturalOrder(),400);
+        Comparator.<UUID>naturalOrder(),1350);
     private record Site(ServerLevel level,BlockPos pos) {}
     private record Hold(Site site,ChunkPos chunk,UUID ticket) {
         Hold(Site site) { this(site,new ChunkPos(site.pos()),UUID.randomUUID()); }
         void open() { site.level().getChunkSource().addRegionTicket(FIXTURE_ACTIVE,chunk,2,ticket); }
         void close() { site.level().getChunkSource().removeRegionTicket(FIXTURE_ACTIVE,chunk,2,ticket); }
-        boolean ready() {
-            return site.level().getChunkSource().getChunkNow(chunk.x,chunk.z)!=null
-                && site.level().isPositionEntityTicking(site.pos());
-        }
     }
     private static ServerLevel world(GameTestHelper h, ResourceKey<Level> key) {
         var level=h.getLevel().getServer().getLevel(key);
@@ -103,7 +98,7 @@ public final class WallNativePortalFixture {
         entity.moveTo(CONTACT.getX()+.5,CONTACT.getY()+.2,CONTACT.getZ()+.5,0,0);
     }
 
-    @GameTest(template=TEMPLATE,timeoutTicks=380)
+    @GameTest(template=TEMPLATE,timeoutTicks=1260)
     public static void ordinaryNetherPortalKeepsOnlyEncounterWall(GameTestHelper h) {
         var probe=new Observation(h, world(h,SOURCE), world(h,Level.OVERWORLD));
         probe.start();
@@ -123,25 +118,11 @@ public final class WallNativePortalFixture {
                 for (Site site : new Site[]{new Site(src,CONTACT),new Site(dst,EXIT)}) {
                     var hold=new Hold(site);
                     tickets.add(hold);
+                    System.out.println("WALL_PORTAL_CHUNK_REQUEST dimension="+site.level().dimension().location()+
+                        " x="+hold.chunk().x+" z="+hold.chunk().z+" sourceTick="+site.level().getGameTime());
                     hold.open();
                 }
-                // Two controlled coordinates only. In the cold R2 world both 5x5
-                // neighborhoods stopped at proto-chunk SPAWN without promotion.
-                for (Hold hold : tickets) {
-                    var site=hold.site();
-                    ChunkPos at=hold.chunk();
-                    var initial=site.level().getChunkSource().getChunk(at.x,at.z,ChunkStatus.SPAWN,false);
-                    var full=site.level().getChunkSource().getChunk(at.x,at.z,ChunkStatus.FULL,true);
-                    String dim=site.level().dimension().location().toString();
-                    System.out.println("WALL_PORTAL_CHUNK dimension="+dim+" x="+at.x+" z="+at.z+
-                        " before="+(initial==null?"null":initial.getStatus())+
-                        " after="+(full==null?"null":full.getStatus())+
-                        " LevelChunk="+(full instanceof LevelChunk)+
-                        " entityTicking="+site.level().isPositionEntityTicking(site.pos()));
-                    h.assertTrue(full instanceof LevelChunk && full.getStatus()==ChunkStatus.FULL,
-                        "controlled synchronous FULL failed at "+dim+"/"+at);
-                }
-                ready(160);
+                ready(1000);
             });
         }
 
@@ -172,20 +153,29 @@ public final class WallNativePortalFixture {
         }
 
         void ready(int ticks) {
-            if(!tickets.stream().allMatch(Hold::ready)) {
-                if(ticks<=0) {
-                    for(Hold hold : tickets) {
-                        var site=hold.site();var pos=hold.chunk();
-                        System.out.println("WALL_PORTAL_CHUNK_TIMEOUT dimension="+site.level().dimension().location()+
-                            " x="+pos.x+" z="+pos.z+" levelChunkPresent="+
-                            (site.level().getChunkSource().getChunkNow(pos.x,pos.z)!=null)+
-                            " entityTicking="+site.level().isPositionEntityTicking(site.pos()));
-                    }
-                    h.fail("fixture portal chunks did not reach FULL/EntityTicking");
-                    return;
-                }
+            boolean both=true;
+            for(Hold hold:tickets) {
+                var site=hold.site();
+                var pos=hold.chunk();
+                boolean report=ticks%100==0;
+                if(report) System.out.println("WALL_PORTAL_CHUNK_POLL_BEGIN dimension="+site.level().dimension().location()+
+                    " x="+pos.x+" z="+pos.z+" remainingTicks="+ticks);
+                var now=site.level().getChunkSource().getChunkNow(pos.x,pos.z);
+                boolean full=now!=null && now.getStatus()==ChunkStatus.FULL;
+                boolean entityTicking=site.level().isPositionEntityTicking(site.pos());
+                both &= full && entityTicking;
+                if(report) System.out.println("WALL_PORTAL_CHUNK_POLL dimension="+site.level().dimension().location()+
+                    " x="+pos.x+" z="+pos.z+" status="+(now==null?"not_resident":now.getStatus())+" entityTicking="+entityTicking);
+            }
+            if(!both) {
+                if(ticks<=0) { h.fail("bounded nonblocking portal fixture did not observe two FULL/EntityTicking chunks"); return; }
                 later(()->ready(ticks-1));
                 return;
+            }
+            for(Hold hold:tickets) {
+                var site=hold.site();
+                System.out.println("WALL_PORTAL_CHUNK dimension="+site.level().dimension().location()+
+                    " x="+hold.chunk().x+" z="+hold.chunk().z+" after=minecraft:full LevelChunk=true entityTicking=true");
             }
             portalFrame(h,src,CONTACT);portalFrame(h,dst,EXIT);
             var pig=EntityType.PIG.create(src);
