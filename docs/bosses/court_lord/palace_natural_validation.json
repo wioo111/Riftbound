@@ -1,0 +1,303 @@
+{
+  "classification": "Dedicated Forge 47.3.0 native generator, one matching seed, administrative locate and chunk enqueue, from fully saved and closed worlds. No /place, GUI traversal, or player victory.",
+  "seed": 2029,
+  "queries": [
+    [
+      0,
+      80,
+      0
+    ],
+    [
+      1024,
+      80,
+      1024
+    ],
+    [
+      -1024,
+      80,
+      1024
+    ]
+  ],
+  "matching_palace_block_xz": [
+    368,
+    448
+  ],
+  "palette_location": [
+    376,
+    84,
+    456
+  ],
+  "rotation": "CLOCKWISE_90",
+  "native_chunk": [
+    23,
+    28
+  ],
+  "baseline": {
+    "exact_package": "309f346e4bf97ea5ce2f52bc7109228334d103f195718ae4ef75051523b9c31a",
+    "blocked_authored_points": [
+      [
+        11,
+        6
+      ],
+      [
+        11,
+        12
+      ]
+    ],
+    "client": false
+  },
+  "rejected_first_expansion": {
+    "exact_package": "1282a3cf102e76b6f7e3c12d4e7a9ea4c401422d248d5a9d7d0178fbd57130ca",
+    "coordinates_from_each_query": [
+      [
+        3664,
+        544
+      ],
+      [
+        3664,
+        544
+      ],
+      [
+        -4032,
+        -320
+      ]
+    ],
+    "closest_from_first": 3704,
+    "native_fully_read_sites": 2
+  },
+  "rejected_13_cell_route": {
+    "exact_package": "98c3a56f55a3e8232a0a1a09d1d08b8cd5000d7f5c96de13fd78f359d25b4f49",
+    "restored_location": true,
+    "crossed_boss_pad": true,
+    "native_path_with_one_block_steps": true
+  },
+  "final_10_cell_route": {
+    "exact_package": "886583f2534ea84e556c9c51470881e3b273b45a3c4b89821d1b58df942a1d31",
+    "near_distance": 579,
+    "native_authored_clear_floors": [
+      {
+        "local": [
+          11,
+          6
+        ],
+        "floor": "minecraft:smooth_basalt",
+        "support": "minecraft:smooth_basalt",
+        "lower": "minecraft:air",
+        "upper": "minecraft:air"
+      },
+      {
+        "local": [
+          11,
+          7
+        ],
+        "floor": "minecraft:smooth_basalt",
+        "support": "minecraft:end_stone",
+        "lower": "minecraft:air",
+        "upper": "minecraft:air"
+      },
+      {
+        "local": [
+          11,
+          8
+        ],
+        "floor": "minecraft:smooth_basalt",
+        "support": "minecraft:end_stone",
+        "lower": "minecraft:air",
+        "upper": "minecraft:air"
+      },
+      {
+        "local": [
+          11,
+          9
+        ],
+        "floor": "minecraft:smooth_basalt",
+        "support": "minecraft:end_stone",
+        "lower": "minecraft:air",
+        "upper": "minecraft:air"
+      },
+      {
+        "local": [
+          11,
+          10
+        ],
+        "floor": "minecraft:smooth_basalt",
+        "support": "minecraft:end_stone",
+        "lower": "minecraft:air",
+        "upper": "minecraft:air"
+      },
+      {
+        "local": [
+          11,
+          11
+        ],
+        "floor": "minecraft:smooth_basalt",
+        "support": "minecraft:end_stone",
+        "lower": "minecraft:air",
+        "upper": "minecraft:air"
+      },
+      {
+        "local": [
+          11,
+          12
+        ],
+        "floor": "minecraft:smooth_basalt",
+        "support": "minecraft:end_stone",
+        "lower": "minecraft:air",
+        "upper": "minecraft:air"
+      },
+      {
+        "local": [
+          10,
+          12
+        ],
+        "floor": "minecraft:smooth_basalt",
+        "support": "minecraft:end_stone",
+        "lower": "minecraft:air",
+        "upper": "minecraft:air"
+      },
+      {
+        "local": [
+          9,
+          12
+        ],
+        "floor": "minecraft:smooth_basalt",
+        "support": "minecraft:end_stone",
+        "lower": "minecraft:air",
+        "upper": "minecraft:air"
+      },
+      {
+        "local": [
+          8,
+          12
+        ],
+        "floor": "minecraft:smooth_basalt",
+        "support": "minecraft:end_stone",
+        "lower": "minecraft:air",
+        "upper": "minecraft:air"
+      }
+    ],
+    "north_to_south_native_step_trace": [
+      [
+        8,
+        3
+      ],
+      [
+        8,
+        4
+      ],
+      [
+        8,
+        5
+      ],
+      [
+        9,
+        5
+      ],
+      [
+        10,
+        5
+      ],
+      [
+        11,
+        5
+      ],
+      [
+        11,
+        6
+      ],
+      [
+        11,
+        7
+      ],
+      [
+        11,
+        8
+      ],
+      [
+        11,
+        9
+      ],
+      [
+        11,
+        10
+      ],
+      [
+        11,
+        11
+      ],
+      [
+        11,
+        12
+      ],
+      [
+        10,
+        12
+      ],
+      [
+        9,
+        12
+      ],
+      [
+        8,
+        12
+      ],
+      [
+        8,
+        13
+      ],
+      [
+        8,
+        14
+      ],
+      [
+        8,
+        15
+      ],
+      [
+        7,
+        15
+      ],
+      [
+        7,
+        16
+      ],
+      [
+        7,
+        17
+      ],
+      [
+        7,
+        18
+      ]
+    ],
+    "no_combat_pad_crossing": true,
+    "lamp": "minecraft:sea_lantern",
+    "barrel_x_y_z_local": [
+      5,
+      1,
+      12
+    ],
+    "barrel_access_neighbor_clear": true,
+    "original_loot_validated_typed": "minecraft:chests/stronghold_corridor"
+  },
+  "old_generated_clone": {
+    "version_under_test": "886583f2534ea84e556c9c51470881e3b273b45a3c4b89821d1b58df942a1d31",
+    "original_sealed_mca_unchanged": true,
+    "original_and_reopened_structure_NBT_equal": true,
+    "original_and_reopened_local_block_grid_equal": 154,
+    "vertical_layers": 7,
+    "released_original_barrel_still_present": true
+  },
+  "limits": [
+    "Only seed2029; one observed structure in the matched baseline/selected design.",
+    "No traversal by connected player; surfaces and clearance are verified from saved blocks, not read as human playability proof.",
+    "Reopen result applies to the already-generated controlled copy, not legacy namespaces or arbitrary entire worlds."
+  ],
+  "logs_sha256": {
+    "324": "728fa2fdf546bc7aac055cbf9b79ff4b4a192b79d505fb5b99daac657005bf37",
+    "216": "dfa322eb17b03a2d9609631a7ca8be00f3eacb91750d662cbeef0b922528dc1f",
+    "r2": "88577e27ee4dab371cc76ed0d4e3bb3f72ed153e8a38ddd707be3fbb61c9f8fa",
+    "r3": "2bc1d70b6a4fbe2d274e7dbeedb240dd7ed8782fb3f3419ebe7d611140c2a49f",
+    "r3old": "d8f27f1384acd676c19ffc36a5bcc325383b99139e092f34f6ac714cb232e216"
+  }
+}
