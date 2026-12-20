@@ -10,6 +10,7 @@ final class GiantGrovePlan {
     record Voxel(Cell cell, Material material) {}
     interface Check { boolean at(Cell cell); }
     static final int TOP = 8;
+    private static final int BYPASS_END = 5;
     static final List<Voxel> TRUNK = shape();
     private GiantGrovePlan() {}
 
@@ -51,7 +52,9 @@ final class GiantGrovePlan {
     }
 
     private static boolean lane(int side, int turn, Check dry, Check floor, Check host) {
-        for (int x = -4; x <= 4; x++) {
+        // Verify one more natural column beyond each end of the original lane.
+        // This prevents accepting a path that is capped immediately outside the checks.
+        for (int x = -BYPASS_END; x <= BYPASS_END; x++) {
             if (!floor.at(rotate(new Cell(x, -1, 4*side), turn))) return false;
             for (int y = 0; y <= 1; y++) if (!dry.at(rotate(new Cell(x, y, 4*side), turn))) return false;
         }
