@@ -6,7 +6,7 @@
       "weight": 1,
       "element": {
         "element_type": "minecraft:single_pool_element",
-        "location": "riftstrata:facility/coastal_lighthouse",
+        "location": "riftstrata:facility/coastal_lighthouse_narrow",
         "processors": "minecraft:empty",
         "projection": "rigid"
       }

@@ -4,7 +4,8 @@ import gzip
 import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from coastal_lighthouse import LAMPS, ROOT, SOCKET, Tower, write
+from coastal_lighthouse import LAMPS, ROOT, SOCKET, Tower
+from coastal_lighthouse_narrow import write
 
 tower=Tower()
 blocks={p:s for p,(s,e) in tower.blocks.items()}

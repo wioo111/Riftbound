@@ -65,27 +65,28 @@ class Tower:
         face=tagmap({"messages":seq(8,*text),"color":strtag("black"),"has_glowing_text":byte(0)})
         self.put(x,y,z,"oak_sign",tagmap({"id":strtag("minecraft:sign"),"front_text":face,
                  "back_text":face,"is_waxed":byte(1)}),rotation=rotation,waterlogged="false")
-    def encode(self):
+    def encode(self, size=SIZE):
         palette=sorted({s for s,e in self.blocks.values()})
         return gzip.compress(named("",tagmap({
-            "DataVersion":integer(3465),"size":seq(3,*SIZE),"entities":seq(10),
+            "DataVersion":integer(3465),"size":seq(3,*size),"entities":seq(10),
             "palette":seq(10,*[{"Name":strtag(n),**({"Properties":tagmap({k:strtag(v) for k,v in props})} if props else {})}
                                for n,props in palette]),
             "blocks":seq(10,*[{"pos":seq(3,*p),"state":integer(palette.index(state)),**({"nbt":nbt} if nbt else {})}
                               for p,(state,nbt) in sorted(self.blocks.items())])
         })),mtime=0)
 
-def write(root=ROOT):
+def write(root=ROOT, *, element_location=KEY, write_wide=True):
     def out(path,contents):
         target=root/path
         target.parent.mkdir(parents=True,exist_ok=True)
         target.write_bytes(contents if isinstance(contents,bytes) else (json.dumps(contents,ensure_ascii=False,indent=2)+"\n").encode())
-    out("structures/facility/coastal_lighthouse.nbt",Tower().encode())
+    if write_wide:
+        out("structures/facility/coastal_lighthouse.nbt",Tower().encode())
     out("worldgen/structure/facility/coastal_lighthouse.json",{"type":"riftstrata:coastal_lighthouse",
         "biomes":"#riftstrata:has_structure/facility/coastal_lighthouse","step":"surface_structures",
         "terrain_adaptation":"none","start_pool":KEY,"spawn_overrides":{}})
     out("worldgen/template_pool/facility/coastal_lighthouse.json",{"name":KEY,"fallback":"minecraft:empty",
-        "elements":[{"weight":1,"element":{"element_type":"minecraft:single_pool_element","location":KEY,
+        "elements":[{"weight":1,"element":{"element_type":"minecraft:single_pool_element","location":element_location,
             "processors":"minecraft:empty","projection":"rigid"}}]})
     out("worldgen/structure_set/coastal_lighthouse.json",{"structures":[{"structure":KEY,"weight":1}],
         "placement":{"type":"minecraft:random_spread","spacing":31,"separation":13,"salt":116660167,

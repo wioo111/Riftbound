@@ -25,6 +25,7 @@ import net.minecraftforge.registries.RegistryObject;
 
 /** Verifies bounded dry access and actual ocean water beside a shore lighthouse. */
 public final class CoastalLighthouseStructure extends Structure {
+    static final int WIDTH=11, DEPTH=15, OCEAN_INSET=5;
     private static final Codec<CoastalLighthouseStructure> CODEC = RecordCodecBuilder.create(i -> i.group(
         settingsCodec(i), StructureTemplatePool.CODEC.fieldOf("start_pool").forGetter(s -> s.startPool)
     ).apply(i, CoastalLighthouseStructure::new));
@@ -56,23 +57,14 @@ public final class CoastalLighthouseStructure extends Structure {
         if (pieces.size() != 1 || !(pieces.get(0) instanceof PoolElementStructurePiece root)) return Optional.empty();
         int y = root.getPosition().getY();
         int sea = c.chunkGenerator().getSeaLevel();
-        if (y < sea-3 || y > sea+5 || y + 21 >= c.heightAccessor().getMaxBuildHeight())
-            return Optional.empty();
+        if (!shoreHeight(y, sea, c.heightAccessor().getMaxBuildHeight())) return Optional.empty();
 
-        // Nine pre-carver columns: reject liquid near the deck, steep ridges and unsupported shore decks.
-        for (int x : new int[]{2, 8, 14}) for (int z : new int[]{2, 9, 16}) {
-            var p = world(root,x,0,z);
-            var column = column(c,p);
-            boolean under = false;
-            for (int i = -2; i <= 1; i++) {
-                var s = column.getBlock(y+i);
-                if (!s.getFluidState().isEmpty()) return Optional.empty();
-                if (!s.isAir()) under = true;
-            }
-            if (!under || !column.getBlock(y+2).isAir() || !column.getBlock(y+3).isAir()) return Optional.empty();
+        // Keep all nine pre-carver obligations; shift the probes with the narrower physical deck.
+        for (int x : new int[]{1, WIDTH/2, WIDTH-2}) for (int z : new int[]{1, DEPTH/2, DEPTH-2}) {
+            if (!foundationColumn(column(c,world(root,x,0,z)),y)) return Optional.empty();
         }
-        boolean north = oceanSide(c, root, -5, sea) && approachable(c, root, 19, 20, y+1);
-        boolean south = oceanSide(c, root, 23, sea) && approachable(c, root, -1, -2, y+1);
+        boolean north = oceanSide(c, root, -OCEAN_INSET, sea) && approachable(c, root, DEPTH, DEPTH+1, y+1);
+        boolean south = oceanSide(c, root, DEPTH-1+OCEAN_INSET, sea) && approachable(c, root, -1, -2, y+1);
         if (!north && !south) return Optional.empty();
         return Optional.of(new GenerationStub(stub.position(), Either.right(builder)));
     }
@@ -80,32 +72,54 @@ public final class CoastalLighthouseStructure extends Structure {
     private static boolean oceanSide(GenerationContext c, PoolElementStructurePiece root, int z, int sea) {
         // Outside the roofed pad: at least two probes are actual two-deep ocean water.
         int wet = 0;
-        for (int x : new int[]{5, 8, 11}) {
+        for (int x : new int[]{WIDTH/2-3, WIDTH/2, WIDTH/2+3}) {
             BlockPos p = world(root,x,0,z);
             var biome = c.chunkGenerator().getBiomeSource().getNoiseBiome(
                 QuartPos.fromBlock(p.getX()), QuartPos.fromBlock(sea), QuartPos.fromBlock(p.getZ()), c.randomState().sampler());
             if (!biome.is(BiomeTags.IS_OCEAN)) continue;
             var column = column(c,p);
-            if (column.getBlock(sea-1).getFluidState().is(FluidTags.WATER)
-                && column.getBlock(sea-2).getFluidState().is(FluidTags.WATER)) wet++;
+            if (twoDeepWater(column,sea)) wet++;
         }
         return wet>=2;
     }
 
     private static boolean approachable(GenerationContext c, PoolElementStructurePiece root, int nearZ, int farZ, int floorY) {
         // At most eight extra columns, both route lanes; changes of one block preserve ordinary walk/jump access.
-        for (int x : new int[]{7, 8}) {
+        for (int x : new int[]{WIDTH/2-1, WIDTH/2}) {
             var near = column(c, world(root,x,0,nearZ));
             var far = column(c, world(root,x,0,farZ));
-            boolean clear = false;
-            for (int y = floorY; y <= floorY+2; y++) for (int z = y-1; z <= y+1; z++) {
-                boolean transitionClear = y == z || (y > z ? far : near).getBlock(Math.max(y,z)+1).isAir();
-                clear |= footing(near,y) && footing(far,z) && transitionClear
-                    && (y >= floorY+1 || near.getBlock(floorY+2).isAir());
-            }
-            if (!clear) return false;
+            if (!walkLane(near,far,floorY)) return false;
         }
         return true;
+    }
+
+    static boolean shoreHeight(int y, int sea, int maxHeight) {
+        return y >= sea-3 && y <= sea+5 && y+21 < maxHeight;
+    }
+
+    static boolean foundationColumn(NoiseColumn column,int y) {
+        boolean under = false;
+        for (int i = -2; i <= 1; i++) {
+            var s = column.getBlock(y+i);
+            if (!s.getFluidState().isEmpty()) return false;
+            if (!s.isAir()) under = true;
+        }
+        return under && column.getBlock(y+2).isAir() && column.getBlock(y+3).isAir();
+    }
+
+    static boolean twoDeepWater(NoiseColumn column,int sea) {
+        return column.getBlock(sea-1).getFluidState().is(FluidTags.WATER)
+            && column.getBlock(sea-2).getFluidState().is(FluidTags.WATER);
+    }
+
+    static boolean walkLane(NoiseColumn near, NoiseColumn far, int floorY) {
+        boolean clear = false;
+        for (int y = floorY; y <= floorY+2; y++) for (int z = y-1; z <= y+1; z++) {
+            boolean transitionClear = y == z || (y > z ? far : near).getBlock(Math.max(y,z)+1).isAir();
+            clear |= footing(near,y) && footing(far,z) && transitionClear
+                && (y >= floorY+1 || near.getBlock(floorY+2).isAir());
+        }
+        return clear;
     }
 
     private static boolean footing(NoiseColumn column, int feetY) {
