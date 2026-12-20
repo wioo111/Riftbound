@@ -58,7 +58,7 @@ def check_seal_models(vanilla_jar=None):
     targets = {}
     for state, value in states.items():
         model_id = value["model"]
-        assert model_id.startswith("riftbound:block/"), model_id
+        assert model_id.startswith("riftstrata:block/"), model_id
         model = read(ASSETS / "models" / (model_id.split(":", 1)[1] + ".json"))
         assert model["parent"] == "minecraft:block/cube_bottom_top"
         textures = model["textures"]
@@ -83,20 +83,20 @@ def checks():
     for name,pool,factory,placement,starts,destinations in spec:
         s = read(DATA / "worldgen/structure" / (name+".json"))
         ss = read(DATA / "worldgen/structure_set" / (name+".json"))
-        assert s["biomes"] == "#riftbound:has_structure/"+name and s["type"] == "minecraft:jigsaw"
-        assert ss["structures"] == [{"structure":"riftbound:"+name,"weight":1}]
+        assert s["biomes"] == "#riftstrata:has_structure/"+name and s["type"] == "minecraft:jigsaw"
+        assert ss["structures"] == [{"structure":"riftstrata:"+name,"weight":1}]
         p=ss["placement"]
         assert tuple(p[k] for k in ("salt","spacing","separation")) == placement
         assert p["type"] == "minecraft:random_spread" and s["project_start_to_heightmap"] == "WORLD_SURFACE_WG"
         assert read(DATA / "tags/worldgen/biome/has_structure" / (name+".json"))["values"]
         rules=read(DATA / "worldgen/processor_list/world/corruption/preserve.json")["processors"]
-        assert rules==[{"processor_type":"minecraft:protected_blocks","value":"#riftbound:corruption_preserve"}]
+        assert rules==[{"processor_type":"minecraft:protected_blocks","value":"#riftstrata:corruption_preserve"}]
         assert {"minecraft:bedrock","minecraft:rail","minecraft:end_portal_frame"} <= set(
             read(DATA/"tags/blocks/corruption_preserve.json")["values"])
-        assert all(e["element"]["processors"]=="riftbound:world/corruption/preserve" for e in
+        assert all(e["element"]["processors"]=="riftstrata:world/corruption/preserve" for e in
                    read(DATA/"worldgen/template_pool/world/corruption"/(pool+".json"))["elements"])
         assert {x["element"]["location"] for x in read(DATA/"worldgen/template_pool/world/corruption"/(pool+".json"))["elements"]} == {
-           "riftbound:world/corruption/"+pool+("_deep" if pool=="nest" else "")+"_"+str(i) for i in range(2)}
+           "riftstrata:world/corruption/"+pool+("_deep" if pool=="nest" else "")+"_"+str(i) for i in range(2)}
         for variant in range(2):
             g = factory(variant)
             b=DATA/"structures/world/corruption"/f"{pool}_{variant}.nbt"
@@ -104,9 +104,9 @@ def checks():
             assert gzip.decompress(b.read_bytes())[:3] == b"\x0a\0\0"
             assert all(0<=n<lim for pos in g.blocks for n,lim in zip(pos,g.size))
             ids=[b[0] for b in g.blocks.values()]
-            assert ids.count("riftbound:corruption_seal") == (1 if pool=="rift" else 0)
+            assert ids.count("riftstrata:corruption_seal") == (1 if pool=="rift" else 0)
             if pool=="rift":
-                assert block(g,(15,2,13)) == "riftbound:corruption_seal"
+                assert block(g,(15,2,13)) == "riftstrata:corruption_seal"
             assert ids.count("minecraft:spawner") == (3 if pool=="nest" else 0)
             assert ids.count("minecraft:chest") == 3
             for start in starts:

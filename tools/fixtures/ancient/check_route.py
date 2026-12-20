@@ -9,10 +9,10 @@ HAZARD={"lava","water","magma_block","powder_snow","fire","sweet_berry_bush","ca
 def terrain_route(folder):
     r=json.loads((folder/"receipt.json").read_text())
     nd=Regions(folder/"world/region")
-    p=nd.chunk(*r["start_chunk"])["structures"]["starts"]["riftbound:ancient_waystation"]["Children"][0]
+    p=nd.chunk(*r["start_chunk"])["structures"]["starts"]["riftstrata:ancient_waystation"]["Children"][0]
     sx,sy,sz=(int(p[f"Pos{k}"]) for k in "XYZ")
     turn=str(p["rotation"]).upper()
-    if str(p["pool_element"].get("location",""))=="riftbound:ancient/waystation_railway": sy+=10
+    if str(p["pool_element"].get("location",""))=="riftstrata:ancient/waystation_railway": sy+=10
     def wp(x,y,z):
         a,b={"NONE":(x,z),"CLOCKWISE_90":(-z,x),"CLOCKWISE_180":(-x,-z),"COUNTERCLOCKWISE_90":(z,-x)}[turn]
         return sx+a,sy+y,sz+b
@@ -55,7 +55,7 @@ def terrain_route(folder):
     if sky:
         end_x,end_y,end_z=wp(*sky[-1])
         def within_saved_piece(x,y,z):
-            for child in nd.chunk(*r["start_chunk"])["structures"]["starts"]["riftbound:ancient_waystation"]["Children"]:
+            for child in nd.chunk(*r["start_chunk"])["structures"]["starts"]["riftstrata:ancient_waystation"]["Children"]:
                 lo_x,lo_y,lo_z,hi_x,hi_y,hi_z=map(int,child["BB"])
                 if lo_x<=x<=hi_x and lo_y<=y<=hi_y and lo_z<=z<=hi_z:return True
             return False

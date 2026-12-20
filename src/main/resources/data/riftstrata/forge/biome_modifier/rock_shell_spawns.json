@@ -1,0 +1,13 @@
+{
+  "type": "forge:add_spawns",
+  "biomes": [
+    "riftstrata:far_rift_void_wastes",
+    "riftstrata:far_rift_shattered_court"
+  ],
+  "spawners": {
+    "type": "riftstrata:rock_shell",
+    "weight": 8,
+    "minCount": 1,
+    "maxCount": 2
+  }
+}

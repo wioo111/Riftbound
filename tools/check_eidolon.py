@@ -12,8 +12,8 @@ from PIL import Image
 
 ROOT=pathlib.Path(__file__).resolve().parents[1]
 RES=ROOT/'src/main/resources'
-ASSETS=RES/'assets/riftbound'
-DATA=RES/'data/riftbound'
+ASSETS=RES/'assets/riftstrata'
+DATA=RES/'data/riftstrata'
 JAVA=ROOT/'src/main/java'
 
 
@@ -66,41 +66,41 @@ for move in moves.values():
             assert all(len(v)==3 for v in frames.values())
 for lang in ('zh_cn','en_us'):
     table=json_file(ASSETS/f'lang/{lang}.json')
-    for key in ('entity.riftbound.eidolon_wyrm','entity.riftbound.eidolon_young','item.riftbound.eidolon_scale',
-                'item.riftbound.abyssal_focus','item.riftbound.abyssal_conch','riftbound.wyrm.call.water',
-                'riftbound.wyrm.focus.water','riftbound.wyrm.kill','riftbound.wyrm.desc'):
+    for key in ('entity.riftstrata.eidolon_wyrm','entity.riftstrata.eidolon_young','item.riftstrata.eidolon_scale',
+                'item.riftstrata.abyssal_focus','item.riftstrata.abyssal_conch','riftstrata.wyrm.call.water',
+                'riftstrata.wyrm.focus.water','riftstrata.wyrm.kill','riftstrata.wyrm.desc'):
         assert table[key]
 for item in ('abyssal_conch','abyssal_focus'):
     path=DATA/f'recipes/{item}.json'
     recipe=json_file(path); files.append(path)
-    assert recipe['result']['item']=='riftbound:'+item
+    assert recipe['result']['item']=='riftstrata:'+item
     rows=recipe['pattern']
     assert 1<=len(rows)<=3 and 1<=len(rows[0])<=3 and all(len(row)==len(rows[0]) for row in rows),(item,rows)
     counts=Counter(symbol for row in rows for symbol in row if symbol!=' ')
     assert set(counts)==set(recipe['key']) and all(len(key)==1 for key in recipe['key'])
     if item=='abyssal_focus':
         assert counts==Counter({'S':3,'A':1,'P':1,'C':1}) and len(rows)==3 and len(rows[0])==3
-    assert json_file(DATA/f'advancements/{item}_recipe.json')['rewards']['recipes']==['riftbound:'+item]
+    assert json_file(DATA/f'advancements/{item}_recipe.json')['rewards']['recipes']==['riftstrata:'+item]
 drop=json_file(DATA/'loot_tables/entities/eidolon_wyrm.json')['pools']
 assert drop[0]['conditions'][0]['condition']=='minecraft:killed_by_player'
-assert drop[0]['entries'][0]['name']=='riftbound:eidolon_scale'
+assert drop[0]['entries'][0]['name']=='riftstrata:eidolon_scale'
 assert not json_file(DATA/'loot_tables/entities/eidolon_young.json')['pools']
-assert json_file(DATA/'advancements/abyssal_silence.json')['criteria']['kill']['conditions']['entity']['type']=='riftbound:eidolon_wyrm'
+assert json_file(DATA/'advancements/abyssal_silence.json')['criteria']['kill']['conditions']['entity']['type']=='riftstrata:eidolon_wyrm'
 print('PASS Wyrm skeleton, texture/UV/glow, animations, translation, loot, summon and focus recipes')
 
 for arg in sys.argv[1:]:
     if arg=='--java':
         with tempfile.TemporaryDirectory(dir=ROOT/'build') as temp:
             subprocess.run(['javac','-encoding','UTF-8','-d',temp,
-                JAVA/'dev/riftbound/combat/WormPath.java',JAVA/'dev/riftbound/wyrm/WyrmFight.java',
+                JAVA/'dev/riftstrata/combat/WormPath.java',JAVA/'dev/riftstrata/wyrm/WyrmFight.java',
                 ROOT/'tools/fixtures/wyrm/EidolonWyrmTest.java'],check=True)
             subprocess.run(['java','-cp',temp,'EidolonWyrmTest'],check=True)
     elif arg.endswith('.jar'):
         with zipfile.ZipFile(arg) as jar:
             for path in files:
                 assert jar.read(path.relative_to(RES).as_posix())==path.read_bytes()
-            assert 'dev/riftbound/wyrm/EidolonWyrm.class' in jar.namelist()
-            assert 'dev/riftbound/client/EidolonRenderer.class' in jar.namelist()
+            assert 'dev/riftstrata/wyrm/EidolonWyrm.class' in jar.namelist()
+            assert 'dev/riftstrata/client/EidolonRenderer.class' in jar.namelist()
             assert not any('Probe.class' in name for name in jar.namelist())
         print('PASS Wyrm production JAR resource identity')
     else:

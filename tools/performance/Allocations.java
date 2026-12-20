@@ -15,7 +15,7 @@ public class Allocations {
                     String owner="other";
                     for(var frame:e.getStackTrace().getFrames()){
                         String cl=frame.getMethod().getType().getName();
-                        if(cl.startsWith("software.bernie.")||cl.startsWith("dev.riftbound.")){
+                        if(cl.startsWith("software.bernie.")||cl.startsWith("dev.riftstrata.")){
                             owner=cl+"."+frame.getMethod().getName();
                             break;
                         }

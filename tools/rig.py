@@ -1,10 +1,10 @@
-"""Deterministic Bedrock geometry, box UV atlas and GeckoLib clips for Riftbound."""
+"""Deterministic Bedrock geometry, box UV atlas and GeckoLib clips for Riftstrata."""
 from pathlib import Path
 from PIL import Image
 import json, random
 
 ROOT = Path(__file__).resolve().parents[1]
-ASSETS = ROOT / 'src/main/resources/assets/riftbound'
+ASSETS = ROOT / 'src/main/resources/assets/riftstrata'
 
 rng = random.Random(41)
 N = 512

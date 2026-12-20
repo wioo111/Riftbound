@@ -95,7 +95,7 @@ if (aerialTest) {
 if (project.hasProperty('probe') || project.hasProperty('rayTest') || aerialTest || eyeTest) {
     sourceSets.main.java.srcDir 'src/probe/java'
     minecraft.runs.client {
-        args '--quickPlaySingleplayer', (eyeTest ? 'EyeLab' : aerialTest ? 'AirLab' : project.hasProperty('rayTest') ? 'RayLab' : 'Riftbound02'), '--width', '1120', '--height', '700'
+        args '--quickPlaySingleplayer', (eyeTest ? 'EyeLab' : aerialTest ? 'AirLab' : project.hasProperty('rayTest') ? 'RayLab' : 'Riftstrata02'), '--width', '1120', '--height', '700'
     }
 }
 tasks.named('jar') { exclude '**/*Probe*.class' }

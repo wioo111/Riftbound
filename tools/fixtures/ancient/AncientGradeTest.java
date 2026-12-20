@@ -1,4 +1,4 @@
-package dev.riftbound.world.ancient;
+package dev.riftstrata.world.ancient;
 
 import net.minecraft.SharedConstants;
 import net.minecraft.server.Bootstrap;

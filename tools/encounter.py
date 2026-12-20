@@ -18,7 +18,7 @@ def send(*commands):
         server.stdin.write(c+'\n')
     server.stdin.flush()
 
-mob = '@e[type=riftbound:froststone_guardian,limit=1]'
+mob = '@e[type=riftstrata:froststone_guardian,limit=1]'
 try:
     if not ready.wait(180): raise RuntimeError('startup failed')
     send('forceload add 0 0','gamerule doMobSpawning false','gamerule doDaylightCycle false',
@@ -29,11 +29,11 @@ try:
         time.sleep(3)
     else:
         send('fill -12 63 -12 12 63 18 minecraft:smooth_stone','setworldspawn 0 64 8',
-             'kill @e[type=riftbound:froststone_guardian]')
+             'kill @e[type=riftstrata:froststone_guardian]')
         if not joined.wait(1200): raise RuntimeError('no client')
         time.sleep(5)
         send('gamemode creative @a','tp @a 0.5 64 9.5 180 -3','effect give @a instant_health 1 5',
-             'summon riftbound:froststone_guardian 0.5 64 0.5 {Rotation:[0f,0f]}')
+             'summon riftstrata:froststone_guardian 0.5 64 0.5 {Rotation:[0f,0f]}')
         time.sleep(8)
         send('data get entity '+mob+' Pos','gamemode survival @a')
         time.sleep(4)
@@ -46,7 +46,7 @@ try:
         send('data get entity '+mob+' Health','kill '+mob)
         time.sleep(3)
         send('execute unless entity '+mob+' run say RIFT_DEATH_REMOVED',
-             'summon riftbound:froststone_guardian 0.5 64 7.5 {Health:123.0f,SlamNext:1b}',
+             'summon riftstrata:froststone_guardian 0.5 64 7.5 {Health:123.0f,SlamNext:1b}',
              'data get entity '+mob+' UUID','save-all flush')
         time.sleep(5)
 finally:

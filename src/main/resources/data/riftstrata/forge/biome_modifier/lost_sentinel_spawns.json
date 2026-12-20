@@ -1,0 +1,13 @@
+{
+  "type": "forge:add_spawns",
+  "biomes": [
+    "riftstrata:far_rift_shattered_court",
+    "riftstrata:far_rift_void_wastes"
+  ],
+  "spawners": {
+    "type": "riftstrata:lost_sentinel",
+    "weight": 6,
+    "minCount": 1,
+    "maxCount": 1
+  }
+}

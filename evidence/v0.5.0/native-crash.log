@@ -1,4 +1,0 @@
-[09:58:28] [modloading-worker-0/INFO] [ne.mi.co.ForgeMod/FORGEMOD]: Forge mod loading, version 47.3.0, for MC 1.20.1 with MCP 20230612.114412
-[09:58:50] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] [Dev] WORM_RESTORED
-#  EXCEPTION_ACCESS_VIOLATION (0xc0000005) at pc=0x00007ffe9f99f8ab, pid=27228, tid=32244
-# C  [glfw.dll+0xf8ab]

@@ -1,6 +1,6 @@
 # v0.13 · 深海海沟生存往返
 
-承接 [#33](https://github.com/wioo111/Riftbound/issues/33) 与 [v0.12 自然生成记录](acceptance-2026-12-18.md)。保留 `riftbound:abyss_trench`、两种模板、旧档规则和深渊海螺。没有新增物品、独立群系、装备体系、HUD、门槛或世界监听器。
+承接 [#33](https://github.com/wioo111/Riftstrata/issues/33) 与 [v0.12 自然生成记录](acceptance-2026-12-18.md)。保留 `riftstrata:abyss_trench`、两种模板、旧档规则和深渊海螺。没有新增物品、独立群系、装备体系、HUD、门槛或世界监听器。
 
 ## 玩家看到什么
 
@@ -75,7 +75,7 @@ An independent copy resumed in place below the second air bell after the success
 
 ### Loot table compatibility (post-trial candidate)
 
-The Abyss city loot-table key already exists in saved unopened chests. The v0.12 BASE asset at riftbound:chests/abyss/city is restored byte-for-byte to the pinned BASE Git blob d4a3123eb6299c68350c23d698a92eba62e62e6337b55dae6586db736a361bcb. A read-only check of the disposable v0.12 seed-12001 region found its unopened chest at (369,28,-534) still references that original key. New trench and thermal templates instead use riftbound:chests/abyss/city_v013, which preserves both legacy pools and adds exactly one guaranteed vanilla prismarine block for the conduit.
+The Abyss city loot-table key already exists in saved unopened chests. The v0.12 BASE asset at riftstrata:chests/abyss/city is restored byte-for-byte to the pinned BASE Git blob d4a3123eb6299c68350c23d698a92eba62e62e6337b55dae6586db736a361bcb. A read-only check of the disposable v0.12 seed-12001 region found its unopened chest at (369,28,-534) still references that original key. New trench and thermal templates instead use riftstrata:chests/abyss/city_v013, which preserves both legacy pools and adds exactly one guaranteed vanilla prismarine block for the conduit.
 
 For each regenerated template, the decompressed NBT matched the pre-isolation version exactly after undoing just the LootTable string at relative (24,13,16). That comparison covers block positions, properties, water, ledges, entities and dimensions, including both placement variants. World-generation settings were not changed. The prior d4fb9816… runtime receipts apply to the pre-isolation candidate; the new isolated asset set needs candidate build and runtime verification.
 

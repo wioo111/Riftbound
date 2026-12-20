@@ -8,9 +8,9 @@
 
 |打法|结果|
 |---|---|
-|[原前后移动](../../../evidence/v0.6.0/linear.log)|首轮重击躲过，冰裂命中后余 14，扫角命中后余 12.18。死亡时巨鹿余 118.03。|
-|[加入横移](../../../evidence/v0.6.0/flank.log)|前两轮冰裂、扫角均躲过。第三轮扫角命中，狂暴后倒下，巨鹿余 30.14。|
-|[提前撤离](../../../evidence/v0.6.0/early.log)|脚本读取服务端动作时钟，提前撤离并横移，在 1260 个采样 tick 中生命始终为 20。记录五次重击、五次冰裂和四次扫角。|
+|[原前后移动](https://github.com/wioo111/Riftstrata/blob/9c46ddda4fd68f3d28eccf7d44c10ac23c1053d6fce0995cc22f71ca63dd5088/evidence/v0.6.0/linear.log)|首轮重击躲过，冰裂命中后余 14，扫角命中后余 12.18。死亡时巨鹿余 118.03。|
+|[加入横移](https://github.com/wioo111/Riftstrata/blob/9c46ddda4fd68f3d28eccf7d44c10ac23c1053d6fce0995cc22f71ca63dd5088/evidence/v0.6.0/flank.log)|前两轮冰裂、扫角均躲过。第三轮扫角命中，狂暴后倒下，巨鹿余 30.14。|
+|[提前撤离](https://github.com/wioo111/Riftstrata/blob/9c46ddda4fd68f3d28eccf7d44c10ac23c1053d6fce0995cc22f71ca63dd5088/evidence/v0.6.0/early.log)|脚本读取服务端动作时钟，提前撤离并横移，在 1260 个采样 tick 中生命始终为 20。记录五次重击、五次冰裂和四次扫角。|
 
 ## 改动前 404bef2 普通难度同装备对照
 

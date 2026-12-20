@@ -1,4 +1,4 @@
-"""Run Riftbound's production build checks or recheck versioned combat logs."""
+"""Run Riftstrata's production build checks or recheck versioned combat logs."""
 
 import argparse
 import os

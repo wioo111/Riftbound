@@ -99,31 +99,31 @@ spent.save(tex/'the_destroyer_spent.png')
 dark.save(tex/'the_destroyer_spent_glowmask.png')
 
 def data(path,obj):
-    target=ASSETS.parents[1]/'data/riftbound'/(path+'.json')
+    target=ASSETS.parents[1]/'data/riftstrata'/(path+'.json')
     target.parent.mkdir(exist_ok=True,parents=True)
     target.write_text(json.dumps(obj,indent=2,ensure_ascii=False)+'\n',encoding='utf-8')
 
 def recipe(name,shape,items):
     data('recipes/'+name,dict(type='minecraft:crafting_shaped',pattern=shape,
-        key={k:dict(item=v) for k,v in items.items()},result=dict(item='riftbound:'+name)))
+        key={k:dict(item=v) for k,v in items.items()},result=dict(item='riftstrata:'+name)))
 
-recipe('mechanical_worm',[' R ','ISI',' R '],{'I':'minecraft:iron_ingot','R':'minecraft:redstone','S':'riftbound:shadow_scale'})
-recipe('prism_lance',[' IP',' RI','S  '],{'I':'minecraft:iron_ingot','P':'riftbound:destroyer_prism',
+recipe('mechanical_worm',[' R ','ISI',' R '],{'I':'minecraft:iron_ingot','R':'minecraft:redstone','S':'riftstrata:shadow_scale'})
+recipe('prism_lance',[' IP',' RI','S  '],{'I':'minecraft:iron_ingot','P':'riftstrata:destroyer_prism',
     'R':'minecraft:redstone','S':'minecraft:stick'})
 data('loot_tables/entities/the_destroyer',dict(type='minecraft:entity',pools=[dict(rolls=1,
     conditions=[dict(condition='minecraft:killed_by_player')],entries=[
-        dict(type='minecraft:item',name='riftbound:destroyer_prism',functions=[
+        dict(type='minecraft:item',name='riftstrata:destroyer_prism',functions=[
             dict(function='minecraft:set_count',count=3)])])]))
 for name in ('destroyer_segment','destroyer_probe'):
     data('loot_tables/entities/'+name,dict(type='minecraft:entity',pools=[]))
 data('advancements/stop_the_machine',dict(parent='minecraft:adventure/root',display=dict(
-    icon=dict(item='riftbound:destroyer_prism'),title=dict(translate='riftbound.destroyer.title'),
-    description=dict(translate='riftbound.destroyer.desc'),frame='challenge',show_toast=True,announce_to_chat=True,hidden=True),
-    criteria=dict(kill=dict(trigger='minecraft:player_killed_entity',conditions=dict(entity=dict(type='riftbound:the_destroyer')))),
-    rewards=dict(recipes=['riftbound:prism_lance'])))
+    icon=dict(item='riftstrata:destroyer_prism'),title=dict(translate='riftstrata.destroyer.title'),
+    description=dict(translate='riftstrata.destroyer.desc'),frame='challenge',show_toast=True,announce_to_chat=True,hidden=True),
+    criteria=dict(kill=dict(trigger='minecraft:player_killed_entity',conditions=dict(entity=dict(type='riftstrata:the_destroyer')))),
+    rewards=dict(recipes=['riftstrata:prism_lance'])))
 data('advancements/mechanical_worm_recipe',dict(parent='minecraft:recipes/root',
-    criteria=dict(material=dict(trigger='minecraft:inventory_changed',conditions=dict(items=[dict(items=['riftbound:shadow_scale'])]))),
-    rewards=dict(recipes=['riftbound:mechanical_worm'])))
+    criteria=dict(material=dict(trigger='minecraft:inventory_changed',conditions=dict(items=[dict(items=['riftstrata:shadow_scale'])]))),
+    rewards=dict(recipes=['riftstrata:mechanical_worm'])))
 save('models/item/the_destroyer_spawn_egg.json',dict(parent='minecraft:item/template_spawn_egg'))
 
 def icon(name, layers, handheld=False):
@@ -133,7 +133,7 @@ def icon(name, layers, handheld=False):
         draw.polygon(pts, fill=c)
     img.save(ASSETS/f'textures/item/{name}.png')
     save(f'models/item/{name}.json',dict(parent='minecraft:item/'+('handheld' if handheld else 'generated'),
-                                      textures=dict(layer0='riftbound:item/'+name)))
+                                      textures=dict(layer0='riftstrata:item/'+name)))
 
 icon('mechanical_worm',[
     ('#292533',[(2,19),(12,7),(23,7),(31,16),(27,26),(16,29),(12,22),(23,20),(23,15),(14,14),(6,23)]),

@@ -1,7 +1,7 @@
-import dev.riftbound.wyrm.WyrmFight;
-import dev.riftbound.wyrm.WyrmFight.Act;
-import dev.riftbound.combat.WormPath;
-import dev.riftbound.combat.WormPath.Point;
+import dev.riftstrata.wyrm.WyrmFight;
+import dev.riftstrata.wyrm.WyrmFight.Act;
+import dev.riftstrata.combat.WormPath;
+import dev.riftstrata.combat.WormPath.Point;
 import java.util.EnumSet;
 import java.util.List;
 

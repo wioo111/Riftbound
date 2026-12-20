@@ -16,7 +16,7 @@ import json
 import nbtlib
 
 
-PREFIX = "data/riftbound/structures/"
+PREFIX = "data/riftstrata/structures/"
 
 
 def require(condition, reason):
@@ -27,18 +27,18 @@ def require(condition, reason):
 def read_templates(path):
     result = {}
     with ZipFile(path) as jar:
-        require("dev/riftbound/Riftbound.class" in jar.namelist(), "Expected a Riftbound mod JAR")
+        require("dev/riftstrata/Riftstrata.class" in jar.namelist(), "Expected a Riftstrata mod JAR")
         for entry in jar.namelist():
             if not entry.startswith(PREFIX) or not entry.endswith(".nbt"):
                 continue
-            name = "riftbound:" + entry[len(PREFIX):-4]
+            name = "riftstrata:" + entry[len(PREFIX):-4]
             require(name not in result, f"Duplicate template ID {name}")
             raw = jar.read(entry)
             flat = decompress(raw) if raw[:2] == bytes((31, 139)) else raw
             size = tuple(int(n) for n in nbtlib.File.parse(BytesIO(flat))["size"])
             require(len(size) == 3 and min(size) > 0, f"Invalid dimensions {name}: {size}")
             result[name] = {"size": size, "bytes_sha256": sha256(raw).hexdigest()}
-    require(bool(result), "No Riftbound structures in archive")
+    require(bool(result), "No Riftstrata structures in archive")
     return result
 
 

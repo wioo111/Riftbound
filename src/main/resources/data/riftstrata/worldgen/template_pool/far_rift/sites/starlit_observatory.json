@@ -1,0 +1,15 @@
+{
+  "name": "riftstrata:far_rift/sites/starlit_observatory",
+  "fallback": "minecraft:empty",
+  "elements": [
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "riftstrata:far_rift/sites/starlit_observatory_compact",
+        "processors": "minecraft:empty",
+        "projection": "rigid"
+      }
+    }
+  ]
+}

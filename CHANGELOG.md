@@ -1,4 +1,4 @@
-> **0.15.2** · [十位 Boss 的空间出场与裂隙鳐波浪](docs/SUMMON_EFFECTS.md) · [实机分帧](evidence/v0.15.2/README.md)
+> **0.15.2** · [十位 Boss 的空间出场与裂隙鳐波浪](docs/SUMMON_EFFECTS.md) · [实机分帧](https://github.com/wioo111/Riftstrata/blob/9c46ddda4fd68f3d28eccf7d44c10ac23c1053d6fce0995cc22f71ca63dd5088/evidence/v0.15.2/README.md)
 
 > **0.15.1** · [十种召唤光效和六种回应动作](docs/SUMMON_EFFECTS.md)。出场结束时按动作给予短暂增益。
 

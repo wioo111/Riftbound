@@ -79,7 +79,7 @@ for sign, side in [(1,'left'),(-1,'right')]:
     for j in range(3):
         box('torso',[sign*(6+j),29+j*2,-8],[1,3,1],'ice',[0,0,sign*-24])
     box(side+'_fist',[sign*17,21,-7.5],[2,2,1],'light',[0,0,45])
-desc = dict(identifier='geometry.riftbound.'+NAME, texture_width=N,texture_height=N,
+desc = dict(identifier='geometry.riftstrata.'+NAME, texture_width=N,texture_height=N,
             visible_bounds_width=6,visible_bounds_height=7,visible_bounds_offset=[0,2,0])
 save(f'geo/{NAME}.geo.json',{'format_version':'1.12.0','minecraft:geometry':[dict(description=desc,bones=list(bones.values()))]})
 skin = ASSETS/f'textures/entity/{NAME}.png'

@@ -5,4 +5,4 @@
 - 裸装首轮实测挥击失 6、砸地失 10、突刺失 8、冲锋失 9。相同 10 点输入来伤，冰甲前后守卫实际扣血 8.80 和 4.35。
 - 冰川之心提供凛冬裂刃合成用途。后续记录盾牌损耗、食物、实战用时、近远程输出差异、能观察到的反击窗口及不同装备组结果。
 
-[0.2.0 日志](../../../evidence/v0.2.0/suite.log) · [历史报告](../../../TEST_REPORT.md)
+[0.2.0 日志](https://github.com/wioo111/Riftstrata/blob/9c46ddda4fd68f3d28eccf7d44c10ac23c1053d6fce0995cc22f71ca63dd5088/evidence/v0.2.0/suite.log) · [历史报告](../../../TEST_REPORT.md)

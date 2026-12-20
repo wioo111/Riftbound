@@ -1,8 +1,0 @@
-[2026-12-19 12:00:30.739] [Server thread/DEBUG] [dev.riftbound.Arrival/]: Entrance frost sound riftbound:arrival_frost at tick 97
-[2026-12-19 12:00:30.745] [Render thread/DEBUG] [dev.riftbound.client.Manifestation/]: Manifestation ICE started
-[2026-12-19 12:00:30.756] [Render thread/DEBUG] [dev.riftbound.client.ArrivalModel/]: Starting entrance clip arrival.frost
-[2026-12-19 12:00:37.489] [Server thread/DEBUG] [dev.riftbound.Arrival/]: Entrance ray sound riftbound:arrival_ray at tick 232
-[2026-12-19 12:00:37.500] [Render thread/DEBUG] [dev.riftbound.client.Manifestation/]: Manifestation TEAR started
-[2026-12-19 12:00:37.504] [Render thread/DEBUG] [dev.riftbound.client.ArrivalModel/]: Starting entrance clip arrival.ray
-[2026-12-19 12:00:38.939] [Server thread/DEBUG] [dev.riftbound.Arrival/]: Arrival response ray applied=true
-[2026-12-19 12:00:46.883] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage: All dimensions are saved

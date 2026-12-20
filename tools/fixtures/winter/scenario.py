@@ -36,22 +36,22 @@ item replace entity @s armor.chest with iron_chestplate
 item replace entity @s armor.head with iron_helmet
 item replace entity @s armor.legs with iron_leggings
 item replace entity @s armor.feet with iron_boots
-item replace entity @s weapon.mainhand with riftbound:hostile_flare 3
+item replace entity @s weapon.mainhand with riftstrata:hostile_flare 3
 fill -3 64 -6 3 64 -6 oak_fence
 setblock 4 64 -6 chest
 setblock 5 64 -6 crafting_table
 scoreboard players set #t winter 0
 say WINTER_READY''')
-d='@e[type=riftbound:deerclops,limit=1]'
+d='@e[type=riftstrata:deerclops,limit=1]'
 lines=['execute as @a[tag=!winterlab] at @s run function winterlab:setup',
     'execute if entity '+d+' run scoreboard players add #t winter 1',
     'execute if entity '+d+' unless score #t winter matches 1800.. run function winterlab:scene']
 lines.extend(['execute if score #t winter matches 450.. unless entity '+d+' run scoreboard players add #after winter 1',
 'execute if score #after winter matches 2 run say DOWN',
 'execute if score #after winter matches 5 as @e[type=item,distance=0..] run tp @s @p',
-'execute if score #after winter matches 28 if entity @p[advancements={riftbound:long_winter=true}] run say ADVANCED',
-'execute if score #after winter matches 30 if entity @p[nbt={Inventory:[{id:"riftbound:deerclops_eyeball"},{id:"minecraft:beef",Count:8b}]}] run say LOOT_OK',
-'execute if score #after winter matches 60 run item replace entity @p weapon.mainhand with riftbound:hostile_flare 2'])
+'execute if score #after winter matches 28 if entity @p[advancements={riftstrata:long_winter=true}] run say ADVANCED',
+'execute if score #after winter matches 30 if entity @p[nbt={Inventory:[{id:"riftstrata:deerclops_eyeball"},{id:"minecraft:beef",Count:8b}]}] run say LOOT_OK',
+'execute if score #after winter matches 60 run item replace entity @p weapon.mainhand with riftstrata:hostile_flare 2'])
 fn('tick','\n'.join(lines))
 scene=[]
 def at(t,cmd):scene.append(f'execute if score #t winter matches {t} run {cmd}')
@@ -121,7 +121,7 @@ execute if entity '''+d+''' run function winterlab:scene''')
     scene=[]
     at(1,'tp '+d+' 0.5 64 -12.5 0 0')
     at(1,'say RESUMED')
-    at(5,'execute if entity @p[advancements={riftbound:long_winter=true},nbt={Inventory:[{id:"riftbound:deerclops_eyeball"}]}] run say RETAINED')
+    at(5,'execute if entity @p[advancements={riftstrata:long_winter=true},nbt={Inventory:[{id:"riftstrata:deerclops_eyeball"}]}] run say RETAINED')
     at(45,'tp @p -11 64 -12 -90 -8')
     at(70,'tp @p 0 64 -17 0 -13')
     at(87,'tp @p 9 71 -4 131 20')
@@ -134,13 +134,13 @@ execute if entity '''+d+''' run function winterlab:scene''')
     at(205,'tp '+d+' 0.5 64 -10.5 0 0')
     at(250,'item replace entity @p weapon.mainhand with iron_sword')
     at('250..570','execute at '+d+' run tp @p ~ ~ ~4 180 -19')
-    at(430,'item replace entity @p weapon.offhand with riftbound:eyebrella')
+    at(430,'item replace entity @p weapon.offhand with riftstrata:eyebrella')
     at(500,'setblock 1 64 0 campfire')
     at(570,'tp @p 0.5 64 3.5 180 -8')
     at(571,'tp '+d+' 0.5 64 -10.5 0 0')
     for i,(name,x) in enumerate([('froststone_guardian',-5),('rift_ray',4),('eye_of_cthulhu',-3),('eater_of_worlds',6)]):
-        at(580+i,'summon riftbound:'+name+' '+str(x)+' '+str(69 if i in (1,2) else 64)+' -11')
-    at(625,'execute if entity @e[type=riftbound:froststone_guardian] if entity @e[type=riftbound:rift_ray] if entity @e[type=riftbound:eye_of_cthulhu] if entity @e[type=riftbound:eater_segment] run say FIVE_BOSSES')
+        at(580+i,'summon riftstrata:'+name+' '+str(x)+' '+str(69 if i in (1,2) else 64)+' -11')
+    at(625,'execute if entity @e[type=riftstrata:froststone_guardian] if entity @e[type=riftstrata:rift_ray] if entity @e[type=riftstrata:eye_of_cthulhu] if entity @e[type=riftstrata:eater_segment] run say FIVE_BOSSES')
     at(815,'say SAVE_ACTIVE')
     scene.append('execute store result score #r winter run scoreboard players get #t forest')
     scene.append('scoreboard players set #step winter 10')
@@ -156,11 +156,11 @@ execute if entity @p run function winterlab:scene''')
     at(1,'say ACTIVE_RELOAD')
     at(4,'tellraw @p ["RESTORED ", '+', " ",'.join(fields+[nbt(d,"UUID")])+']')
     at(12,'difficulty peaceful')
-    at(25,'clear @p riftbound:hostile_flare')
-    at(25,'clear @p riftbound:eyebrella')
+    at(25,'clear @p riftstrata:hostile_flare')
+    at(25,'clear @p riftstrata:eyebrella')
     at(25,'clear @p bow')
     at(25,'clear @p arrow')
-    at(26,'give @p riftbound:deerclops_eyeball')
+    at(26,'give @p riftstrata:deerclops_eyeball')
     at(26,'give @p minecraft:snow_block')
     at(26,'give @p paper 2')
     at(26,'give @p gunpowder')
@@ -171,7 +171,7 @@ execute if entity @p run function winterlab:scene''')
     at(28,'setblock 0 64 -2 crafting_table')
     at(28,'tp @p 0.5 64 0.5 180 30')
     at(35,'say TABLE')
-    at(190,'execute if entity @p[nbt={Inventory:[{id:"riftbound:hostile_flare"},{id:"riftbound:eyebrella"}]}] run say CRAFTED')
+    at(190,'execute if entity @p[nbt={Inventory:[{id:"riftstrata:hostile_flare"},{id:"riftstrata:eyebrella"}]}] run say CRAFTED')
     at(200,'setblock 0 64 -2 air')
     at(50,'execute unless entity '+d+' run say CLEARED')
     at(62,'difficulty normal')
@@ -179,7 +179,7 @@ execute if entity @p run function winterlab:scene''')
     at(62,'time set 714000')
     at(68,'gamerule mobGriefing false')
     at(69,'fill -3 64 -6 3 64 -6 oak_fence')
-    at(70,'summon riftbound:deerclops 0.5 64 -11.5')
+    at(70,'summon riftstrata:deerclops 0.5 64 -11.5')
     at(201,'execute if block 0 64 -6 oak_fence if block 4 64 -6 chest run say GRIEF_OFF')
     at(220,'difficulty peaceful')
     at(245,'difficulty normal')
@@ -188,7 +188,7 @@ execute if entity @p run function winterlab:scene''')
     at(62,'fill -3 64 -6 3 64 -6 oak_fence')
     at(62,'weather rain')
     at(62,'effect give @p night_vision 120 0 true')
-    at(205,'item replace entity @p weapon.offhand with riftbound:eyebrella')
+    at(205,'item replace entity @p weapon.offhand with riftstrata:eyebrella')
     at(245,'execute if entity @p[nbt={ActiveEffects:[{Id:1}]}] run say RAIN_SPEED')
     at('64..1100','kill @e[type=minecraft:creeper]')
     at(220,'execute unless entity '+d+' run say COOLDOWN')
@@ -203,7 +203,7 @@ tp '''+d+''' 0.5 64 -10.5 0 0''')
     fn('scene','\n'.join(scene).replace('#t winter','#t again'))
 
 if 'gallery' in sys.argv:
-    (root/'saves/Milestone/serverconfig/riftbound-server.toml').write_text('breakStructures = false\nnaturalCooldownTicks = 200\n')
+    (root/'saves/Milestone/serverconfig/riftstrata-server.toml').write_text('breakStructures = false\nnaturalCooldownTicks = 200\n')
     assert 'forest' in sys.argv
     setup=pack/'data/winterlab/functions/setup.mcfunction'
     setup.write_text('''time set noon
@@ -216,7 +216,7 @@ item replace entity @s armor.head with diamond_helmet
 item replace entity @s armor.legs with diamond_leggings
 item replace entity @s armor.chest with diamond_chestplate
 '''+setup.read_text()+'''
-item replace entity @s weapon.mainhand with riftbound:hostile_flare
+item replace entity @s weapon.mainhand with riftstrata:hostile_flare
 say GALLERY_READY
 ''')
     scene_file=pack/'data/winterlab/functions/scene.mcfunction'
@@ -248,7 +248,7 @@ item replace entity @s armor.chest with iron_chestplate
 item replace entity @s armor.legs with iron_leggings
 item replace entity @s armor.feet with iron_boots
 item replace entity @s weapon.offhand with shield
-item replace entity @s weapon.mainhand with riftbound:hostile_flare 2
+item replace entity @s weapon.mainhand with riftstrata:hostile_flare 2
 tp @s 1024.5 64 0.5 180 -12''')
     scene=[]
     at('20..40','fill 965 63 -55 1080 63 55 snow_block')
@@ -262,19 +262,19 @@ tp @s 1024.5 64 0.5 180 -12''')
     at(470,'tp @p 1024.5 64 0.5 180 -10')
     at(505,'tellraw @p ["AFTER ", '+nbt(d,'UUID')+']')
     at('470..2500','execute if entity @p[nbt={Health:0.0f}] run say DOWN_PLAYER')
-    at('470..2500','execute if entity @e[type=riftbound:deerclops,nbt={Enraged:1b}] unless entity @p[tag=raged] run function winterlab:rage')
+    at('470..2500','execute if entity @e[type=riftstrata:deerclops,nbt={Enraged:1b}] unless entity @p[tag=raged] run function winterlab:rage')
     fn('rage','tag @p add raged\nsay RAGE')
     at('470..2500','execute if entity '+d+' run tellraw @p ["DUEL ", '+', " ",'.join(fields)+']')
-    at('550..2500','execute if entity @p[advancements={riftbound:long_winter=true},tag=!won] run function winterlab:won')
+    at('550..2500','execute if entity @p[advancements={riftstrata:long_winter=true},tag=!won] run function winterlab:won')
     fn('won','''tag @p add won
 say IRON_WIN''')
     fn('scene','\n'.join(scene).replace('#t winter','#age duel'))
 
 if 'crystal' in sys.argv:
     fn('load','scoreboard objectives add frost dummy')
-    live='@e[type=riftbound:deerclops,nbt={Corpse:0b},limit=1]'
-    body='@e[type=riftbound:deerclops,nbt={Corpse:1b},limit=1]'
-    crystal='@e[type=riftbound:deerclops,nbt={Revived:1b},limit=1]'
+    live='@e[type=riftstrata:deerclops,nbt={Corpse:0b},limit=1]'
+    body='@e[type=riftstrata:deerclops,nbt={Corpse:1b},limit=1]'
+    crystal='@e[type=riftstrata:deerclops,nbt={Revived:1b},limit=1]'
     fn('setup',"""tag @s add frosttest
 scoreboard players set #clock frost 0
 gamerule doDaylightCycle false
@@ -316,9 +316,9 @@ execute if score #base frost matches 1 run gamerule doMobSpawning false
 execute if score #base frost matches 1 run weather clear
 execute if score #base frost matches 1 run tp {live} 0.5 64 -11.5 0 0
 execute if score #base frost matches 118 run tellraw @p ["CAMP ",{{"nbt":"Camp","entity":"{live}"}},{{"nbt":"Broken","entity":"{live}"}},{{"nbt":"DeerMove","entity":"{live}"}}]
-execute if score #base frost matches 130 if entity @e[type=riftbound:deerclops,nbt={{Broken:1}}] if block 4 64 -6 chest run say BREAK_SAFE
+execute if score #base frost matches 130 if entity @e[type=riftstrata:deerclops,nbt={{Broken:1}}] if block 4 64 -6 chest run say BREAK_SAFE
 execute if score #base frost matches 132 run data merge entity {live} {{Health:60.0f}}
-execute if score #base frost matches 184 if entity @e[type=riftbound:deerclops,nbt={{Enraged:1b}}] run say RAGE
+execute if score #base frost matches 184 if entity @e[type=riftstrata:deerclops,nbt={{Enraged:1b}}] run say RAGE
 execute if score #base frost matches 198 run damage {live} 300 minecraft:player_attack by @p
 execute if score #base frost matches 198 run scoreboard players set #base frost 199
 execute if entity {body} unless entity @p[tag=shown] run function winterlab:body
@@ -343,10 +343,10 @@ say CRYSTAL_READY""")
     at(3,'item replace entity @p weapon.mainhand with bow')
     at(3,'give @p arrow 32')
     at(170,'tp @p 0.5 64 0.5 180 -14')
-    at(250,'item replace entity @p weapon.offhand with riftbound:eyebrella')
+    at(250,'item replace entity @p weapon.offhand with riftstrata:eyebrella')
     at(300,'item replace entity @p weapon.mainhand with diamond_sword')
     at('300..1750','execute at '+crystal+' run tp @p ~ ~ ~3.5 180 -16')
-    at('340..1750','execute if entity @e[type=riftbound:deerclops,nbt={Enraged:1b,Revived:1b}] unless entity @p[tag=ice_rage] run function winterlab:ice_rage')
+    at('340..1750','execute if entity @e[type=riftstrata:deerclops,nbt={Enraged:1b,Revived:1b}] unless entity @p[tag=ice_rage] run function winterlab:ice_rage')
     fn('ice_rage','tag @p add ice_rage\nsay CRYSTAL_RAGE')
     fields=[nbt(crystal,k) for k in ['DeerMove','DeerTick','Health','Shards','Enraged']]+[nbt('@p','TicksFrozen')]
     scene.append('tellraw @p ["ICE ",{"score":{"name":"#ice","objective":"frost"}}," ", '+', " ",'.join(fields)+']')
@@ -374,7 +374,7 @@ fill -20 64 -20 20 70 20 air
 tp @s 0.5 64 12.5 180 -8
 say VIEW_READY""")
     scene=[]
-    at(40,'summon riftbound:deerclops 0.5 64 0.5 {NoAI:1b,Rotation:[0f,0f]}')
+    at(40,'summon riftstrata:deerclops 0.5 64 0.5 {NoAI:1b,Rotation:[0f,0f]}')
     at(108,'tp @p 12.5 64 0.5 90 -8')
     at(168,'tp @p 0.5 64 -11.5 0 -8')
     at('228..287','tp @p -7.5 73 8.5 -135 32')
@@ -385,10 +385,10 @@ say VIEW_READY""")
     at(450,'execute if block 0 64 5 oak_fence run say GRIEF_OFF')
     at(455,'damage '+d+' 500 minecraft:player_attack by @p')
     at(460,'execute as @e[type=item] run tp @s @p')
-    at(490,'execute if entity @p[advancements={riftbound:long_winter=true},nbt={Inventory:[{id:"riftbound:deerclops_eyeball",Count:1b},{id:"minecraft:beef",Count:8b}]}] run say LOOT_OK')
-    at(500,'item replace entity @p weapon.mainhand with riftbound:hostile_flare 3')
+    at(490,'execute if entity @p[advancements={riftstrata:long_winter=true},nbt={Inventory:[{id:"riftstrata:deerclops_eyeball",Count:1b},{id:"minecraft:beef",Count:8b}]}] run say LOOT_OK')
+    at(500,'item replace entity @p weapon.mainhand with riftstrata:hostile_flare 3')
     at(503,'say REPEAT')
-    at(530,'execute if entity @p[nbt={SelectedItem:{id:"riftbound:hostile_flare",Count:2b}}] run say NO_DUPLICATE_COST')
-    at(640,'execute if entity @e[type=riftbound:deerclops,nbt={WinterEvent:1b}] run say REPEAT_OK')
+    at(530,'execute if entity @p[nbt={SelectedItem:{id:"riftstrata:hostile_flare",Count:2b}}] run say NO_DUPLICATE_COST')
+    at(640,'execute if entity @e[type=riftstrata:deerclops,nbt={WinterEvent:1b}] run say REPEAT_OK')
     at(650,'say VIEW_DONE')
     fn('scene','\n'.join(scene).replace('#t winter','#camera views'))

@@ -1,5 +1,5 @@
-import dev.riftbound.combat.WormPath;
-import dev.riftbound.combat.WormPath.Point;
+import dev.riftstrata.combat.WormPath;
+import dev.riftstrata.combat.WormPath.Point;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;

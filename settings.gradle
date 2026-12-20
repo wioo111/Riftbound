@@ -5,4 +5,4 @@ pluginManagement {
         gradlePluginPortal()
     }
 }
-rootProject.name = 'riftbound'
+rootProject.name = 'riftstrata'

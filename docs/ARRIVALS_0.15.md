@@ -1,6 +1,6 @@
-# Riftbound 0.15.0 · 结构共鸣与 Boss 出场
+# Riftstrata 0.15.0 · 结构共鸣与 Boss 出场
 
-适用 Minecraft Java 1.20.1、Forge 47.3.0、Java 17。备份存档后移出旧版，在 mods 目录放一份 `riftbound-0.15.0-complete.jar`，已包含 GeckoLib 4.8.6。
+适用 Minecraft Java 1.20.1、Forge 47.3.0、Java 17。备份存档后移出旧版，在 mods 目录放一份 `riftstrata-0.15.0-complete.jar`，已包含 GeckoLib 4.8.6。
 
 ## 先探索，再决定在哪里开战
 

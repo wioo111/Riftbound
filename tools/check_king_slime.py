@@ -10,8 +10,8 @@ import sys
 import zipfile
 
 ROOT=Path(__file__).resolve().parents[1]
-ASSETS=ROOT/'src/main/resources/assets/riftbound'
-DATA=ROOT/'src/main/resources/data/riftbound'
+ASSETS=ROOT/'src/main/resources/assets/riftstrata'
+DATA=ROOT/'src/main/resources/data/riftstrata'
 ID='king_slime'
 FILES=[
     ASSETS/f'geo/{ID}.geo.json',ASSETS/f'animations/{ID}.animation.json',
@@ -54,21 +54,21 @@ def check(jar=None):
             for channel,frames in tracks.items():
                 assert channel in ('position','rotation','scale')
                 assert all(0 <= float(t) <= anim['animation_length'] for t in frames)
-    assert load(FILES[8])['result']['item']=='riftbound:slime_crown'
+    assert load(FILES[8])['result']['item']=='riftstrata:slime_crown'
     assert load(FILES[10])['pools'][0]['conditions']==[{'condition':'minecraft:killed_by_player'}]
     assert load(FILES[11])['pools']==[]
     for lang in ('en_us','zh_cn'):
         keys=load(ASSETS/f'lang/{lang}.json')
-        for key in ('entity.riftbound.king_slime','entity.riftbound.crown_slime','riftbound.king_slime.blocked',
-            'item.riftbound.king_slime_spawn_egg','riftbound.king_slime.crown_hint','riftbound.king_slime.hopper_hint'):
+        for key in ('entity.riftstrata.king_slime','entity.riftstrata.crown_slime','riftstrata.king_slime.blocked',
+            'item.riftstrata.king_slime_spawn_egg','riftstrata.king_slime.crown_hint','riftstrata.king_slime.hopper_hint'):
             assert keys.get(key),key
     if jar:
         with zipfile.ZipFile(jar) as z:
             resource=ROOT/'src/main/resources'
             for path in FILES:
                 assert z.read(path.relative_to(resource).as_posix())==path.read_bytes(),path
-            assert 'dev/riftbound/kingslime/KingSlime.class' in z.namelist()
-            assert 'dev/riftbound/kingslime/CrownSlime.class' in z.namelist()
+            assert 'dev/riftstrata/kingslime/KingSlime.class' in z.namelist()
+            assert 'dev/riftstrata/kingslime/CrownSlime.class' in z.namelist()
             assert not any('probe' in name.lower() and name.endswith('.class') for name in z.namelist())
     # Heavy Forge Gradle is separate. Compile the deterministic rule check with the existing JDK 17.
     java=Path(os.environ['JAVA_HOME'])/'bin'
@@ -77,7 +77,7 @@ def check(jar=None):
     temp_root.mkdir(exist_ok=True)
     with TemporaryDirectory(prefix='king-slime-rules-',dir=temp_root) as tmp:
         subprocess.run([str(java/f'javac{ext}'),'-d',tmp,
-            str(ROOT/'src/main/java/dev/riftbound/kingslime/KingSlimeRules.java'),
+            str(ROOT/'src/main/java/dev/riftstrata/kingslime/KingSlimeRules.java'),
             str(ROOT/'tools/fixtures/king_slime/KingSlimeRulesCheck.java')],check=True)
         subprocess.run([str(java/f'java{ext}'),'-cp',tmp,'KingSlimeRulesCheck'],check=True)
     print('King Slime rule, asset and data checks passed.')

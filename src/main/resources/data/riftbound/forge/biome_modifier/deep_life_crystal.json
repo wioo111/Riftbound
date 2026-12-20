@@ -1,6 +1,0 @@
-{
-  "type": "forge:add_features",
-  "biomes": "#minecraft:is_overworld",
-  "features": "riftbound:deep_life_crystal",
-  "step": "underground_decoration"
-}

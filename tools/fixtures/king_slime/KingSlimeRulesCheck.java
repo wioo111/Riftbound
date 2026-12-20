@@ -1,4 +1,4 @@
-import dev.riftbound.kingslime.KingSlimeRules;
+import dev.riftstrata.kingslime.KingSlimeRules;
 
 public class KingSlimeRulesCheck {
     private static int checks;

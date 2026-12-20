@@ -20,9 +20,9 @@ sys.path.insert(0, str(ROOT / "tools/fixtures/ancient"))
 from verify_natural import Regions, format_command
 
 
-STRUCTURES = tuple(f"riftbound:{n}" for n in (
+STRUCTURES = tuple(f"riftstrata:{n}" for n in (
     "ancient_waystation", "corruption_rift", "crimson_nest", "abyss_trench"))
-BIOMES = ("riftbound:corruption", "riftbound:crimson")
+BIOMES = ("riftstrata:corruption", "riftstrata:crimson")
 ROTATE = {
     "NONE": lambda x, z: (x, z),
     "CLOCKWISE_90": lambda x, z: (-z, x),
@@ -76,7 +76,7 @@ def crimson_hall(regions, start):
     # Read the saved template origin and rotation; never assume a fixed spawn.
     piece, = start["Children"]
     template = str(piece["pool_element"]["location"])
-    ensure(template in ("riftbound:world/corruption/nest_deep_0", "riftbound:world/corruption/nest_deep_1"),
+    ensure(template in ("riftstrata:world/corruption/nest_deep_0", "riftstrata:world/corruption/nest_deep_1"),
            f"Unexpected Crimson hall template: {template}")
     dx, dz = ROTATE[str(piece["rotation"]).upper()](15, 15)
     x, y, z = int(piece["PosX"]) + dx, int(piece["PosY"]) + 5, int(piece["PosZ"]) + dz

@@ -5,4 +5,4 @@
 - 分项裸装单冲试验为 20 → 13。三连冲场景为 20 → 15 → 10 → 5。场景探针使用预设布置与条件。
 - 待实测不同装备、真人调位、地形和视角造成的难度变化。0.3.1 裂隙波路线应另测不打幼鳐、远程拓宽通道、窄地形降级行为和近战反击时间。流光鳐翅用途待设计。
 
-[逐 tick 生存记录](../../../evidence/v0.3.0/duel.log) · [历史验收报告](../../../TEST_REPORT.md)
+[逐 tick 生存记录](https://github.com/wioo111/Riftstrata/blob/9c46ddda4fd68f3d28eccf7d44c10ac23c1053d6fce0995cc22f71ca63dd5088/evidence/v0.3.0/duel.log) · [历史验收报告](../../../TEST_REPORT.md)

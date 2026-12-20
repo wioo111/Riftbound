@@ -1,0 +1,56 @@
+package dev.riftstrata.encounter;
+
+import java.util.UUID;
+import net.minecraft.core.BlockPos;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.saveddata.SavedData;
+
+/** A single encounter slot in the owning dimension. */
+final class EncounterSavedData extends SavedData {
+    UUID owner;
+    UUID active;
+    UUID refund;
+    long due;
+    long next;
+    long expires;
+    long worldEventDayTime;
+    int worldEventKind;
+    boolean manual;
+    BlockPos site;
+
+    static EncounterSavedData get(ServerLevel level, String key) {
+        return level.getDataStorage().computeIfAbsent(EncounterSavedData::load, EncounterSavedData::new, key);
+    }
+
+    private static EncounterSavedData load(CompoundTag tag) {
+        var data = new EncounterSavedData();
+        if (tag.hasUUID("Owner")) data.owner = tag.getUUID("Owner");
+        if (tag.hasUUID("Active")) data.active = tag.getUUID("Active");
+        if (tag.hasUUID("Refund")) data.refund = tag.getUUID("Refund");
+        data.due = tag.getLong("Due");
+        data.next = tag.getLong("Next");
+        data.expires = tag.getLong("Expires");
+        data.worldEventDayTime = tag.getLong("WorldEventDayTime");
+        data.worldEventKind = tag.getInt("WorldEventKind");
+        data.manual = tag.getBoolean("Manual");
+        if (tag.contains("Site")) data.site = BlockPos.of(tag.getLong("Site"));
+        return data;
+    }
+
+    @Override public CompoundTag save(CompoundTag tag) {
+        if (owner != null) tag.putUUID("Owner", owner);
+        if (active != null) tag.putUUID("Active", active);
+        if (refund != null) tag.putUUID("Refund", refund);
+        if (site != null) tag.putLong("Site", site.asLong());
+        tag.putLong("Due", due);
+        tag.putLong("Next", next);
+        tag.putLong("Expires", expires);
+        if (owner != null && (worldEventKind != 0 || worldEventDayTime != 0)) {
+            tag.putLong("WorldEventDayTime", worldEventDayTime);
+            if (worldEventKind != 0) tag.putInt("WorldEventKind", worldEventKind);
+        }
+        tag.putBoolean("Manual", manual);
+        return tag;
+    }
+}

@@ -1,0 +1,144 @@
+{
+  "ray_lock": {
+    "subtitle": "riftstrata.ray_lock",
+    "sounds": [
+      "riftstrata:ray_lock"
+    ]
+  },
+  "ray_call": {
+    "subtitle": "riftstrata.ray_call",
+    "sounds": [
+      "riftstrata:ray_call"
+    ]
+  },
+  "ray_rush": {
+    "subtitle": "riftstrata.ray_rush",
+    "sounds": [
+      "riftstrata:ray_rush"
+    ]
+  },
+  "ray_molt": {
+    "subtitle": "riftstrata.ray_molt",
+    "sounds": [
+      "riftstrata:ray_molt"
+    ]
+  },
+  "arrival_frost": {
+    "subtitle": "riftstrata.arrival_frost",
+    "sounds": [
+      "riftstrata:arrival_frost"
+    ]
+  },
+  "arrival_ray": {
+    "subtitle": "riftstrata.arrival_ray",
+    "sounds": [
+      "riftstrata:arrival_ray"
+    ]
+  },
+  "arrival_eye": {
+    "subtitle": "riftstrata.arrival_eye",
+    "sounds": [
+      "riftstrata:arrival_eye"
+    ]
+  },
+  "arrival_deer": {
+    "subtitle": "riftstrata.arrival_deer",
+    "sounds": [
+      "riftstrata:arrival_deer"
+    ]
+  },
+  "arrival_slime": {
+    "subtitle": "riftstrata.arrival_slime",
+    "sounds": [
+      "riftstrata:arrival_slime"
+    ]
+  },
+  "arrival_eater": {
+    "subtitle": "riftstrata.arrival_eater",
+    "sounds": [
+      "riftstrata:arrival_eater"
+    ]
+  },
+  "arrival_brain": {
+    "subtitle": "riftstrata.arrival_brain",
+    "sounds": [
+      "riftstrata:arrival_brain"
+    ]
+  },
+  "arrival_machine": {
+    "subtitle": "riftstrata.arrival_machine",
+    "sounds": [
+      "riftstrata:arrival_machine"
+    ]
+  },
+  "arrival_abyss": {
+    "subtitle": "riftstrata.arrival_abyss",
+    "sounds": [
+      "riftstrata:arrival_abyss"
+    ]
+  },
+  "arrival_moon": {
+    "subtitle": "riftstrata.arrival_moon",
+    "sounds": [
+      "riftstrata:arrival_moon"
+    ]
+  },
+  "sky_whale.call": {
+    "subtitle": "subtitles.riftstrata.sky_whale.call",
+    "sounds": [
+      "riftstrata:entity/sky_whale_call"
+    ]
+  },
+  "court_lord.chime": {
+    "subtitle": "subtitles.riftstrata.court_lord.chime",
+    "sounds": [
+      "riftstrata:entity/court_lord_chime"
+    ]
+  },
+  "wall.warning": {
+    "subtitle": "subtitles.riftstrata.wall.warning",
+    "sounds": [
+      "riftstrata:entity/wall_warning"
+    ]
+  },
+  "wall.strike": {
+    "subtitle": "subtitles.riftstrata.wall.strike",
+    "sounds": [
+      "riftstrata:entity/wall_strike"
+    ]
+  },
+  "wall.finish": {
+    "subtitle": "subtitles.riftstrata.wall.finish",
+    "sounds": [
+      "riftstrata:entity/wall_finish"
+    ]
+  },
+  "matriarch_warning": {
+    "subtitle": "riftstrata.matriarch.sound.warning",
+    "sounds": [
+      "riftstrata:matriarch/warning"
+    ]
+  },
+  "matriarch_release": {
+    "subtitle": "riftstrata.matriarch.sound.release",
+    "sounds": [
+      "riftstrata:matriarch/release"
+    ]
+  },
+  "matriarch_shatter": {
+    "subtitle": "riftstrata.matriarch.sound.shatter",
+    "sounds": [
+      "riftstrata:matriarch/shatter"
+    ]
+  },
+  "ambient.far_rift.sky_isles": {
+    "sounds": [
+      "riftstrata:ambient/far_rift/sky_isles"
+    ]
+  },
+  "ambient.far_rift.void_wastes": {
+    "sounds": [
+      "riftstrata:ambient/far_rift/void_wastes"
+    ]
+  }
+}

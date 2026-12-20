@@ -3,7 +3,7 @@ from pathlib import Path
 import hashlib,re
 root=Path(__file__).resolve().parents[1]
 folder=root/'evidence/v0.5.0'
-assert hashlib.sha256((root/'artifacts/riftbound-0.5.0.jar').read_bytes()).hexdigest()=='25bbf2a0c3117e8d2b095e0c3cadc2ebede45c0a320392da450ef1a4338a21f4'
+assert hashlib.sha256((root/'artifacts/riftstrata-0.5.0.jar').read_bytes()).hexdigest()=='25bbf2a0c3117e8d2b095e0c3cadc2ebede45c0a320392da450ef1a4338a21f4'
 for mode,total in [('normal',67),('hard',72)]:
     log=(folder/(mode+'.log')).read_text()
     assert all(s in log for s in ('WORM_SUMMON','WORM_EVADE','WORM_PICKUP','All dimensions are saved'))

@@ -3,8 +3,8 @@ import json,sys,re
 from pathlib import Path
 from PIL import Image
 root=Path(__file__).resolve().parents[1]
-assets=root/'src/main/resources/assets/riftbound'
-data=assets.parents[1]/'data/riftbound'
+assets=root/'src/main/resources/assets/riftstrata'
+data=assets.parents[1]/'data/riftstrata'
 def read(p):return json.loads(p.read_bytes())
 geo=read(assets/'geo/deerclops.geo.json')['minecraft:geometry'][0]
 names=set()
@@ -37,7 +37,7 @@ for key,c in clips.items():
         for track in channels.values():
             assert min(map(float,track))==0 and max(map(float,track))<=c['animation_length']
             if c['loop']:assert list(track.values())[0]==list(track.values())[-1]
-src=root/'src/main/java/dev/riftbound'
+src=root/'src/main/java/dev/riftstrata'
 java=(src/'Deerclops.java').read_text()
 for key,lock,hit,end in [('swipe',10,20,44),('pound',16,32,60),('break',18,36,64),('fissure',12,28,49),('rake',10,26,50)]:
     assert f'"{key}",{lock},{hit},{end},' in java
@@ -45,13 +45,13 @@ for key,lock,hit,end in [('swipe',10,20,44),('pound',16,32,60),('break',18,36,64
     for n in ['armL','armR','spine']:
         assert str(hit/20) in clips[key]['bones'][n]['rotation']
 for n in ['hostile_flare','eyebrella']:
-    assert read(data/f'recipes/{n}.json')['result']['item']=='riftbound:'+n
-    assert read(data/f'advancements/{n}_recipe.json')['rewards']['recipes']==['riftbound:'+n]
+    assert read(data/f'recipes/{n}.json')['result']['item']=='riftstrata:'+n
+    assert read(data/f'advancements/{n}_recipe.json')['rewards']['recipes']==['riftstrata:'+n]
 for l in ['en_us','zh_cn']:
     lang=read(assets/f'lang/{l}.json')
-    for k in ('entity.riftbound.deerclops','item.riftbound.deerclops_eyeball','item.riftbound.eyebrella','item.riftbound.hostile_flare'):assert lang[k]
-assert b'riftbound:deerclops_eyeball' in (data/'loot_tables/entities/deerclops.json').read_bytes()
-assert b'riftbound:deerclops' in (data/'advancements/long_winter.json').read_bytes()
+    for k in ('entity.riftstrata.deerclops','item.riftstrata.deerclops_eyeball','item.riftstrata.eyebrella','item.riftstrata.hostile_flare'):assert lang[k]
+assert b'riftstrata:deerclops_eyeball' in (data/'loot_tables/entities/deerclops.json').read_bytes()
+assert b'riftstrata:deerclops' in (data/'advancements/long_winter.json').read_bytes()
 print('PASS winter rig',len(names),total,'UV, glow, 17 clips, strike ticks, recipes, loot, advancement')
 
 
@@ -63,7 +63,7 @@ assert clips['throw']['animation_length']==58/20
 assert b'#minecraft:wooden_fences' in (data/'tags/blocks/deerclops_breakable.json').read_bytes()
 if '--client' in sys.argv:
     from hashlib import sha256
-    jar=root/'artifacts/riftbound-0.6.0.jar'
+    jar=root/'artifacts/riftstrata-0.6.0.jar'
     assert sha256(jar.read_bytes()).hexdigest()==jar.with_suffix('.jar.sha256').read_text().split()[0]
     e=root/'evidence/v0.6.0'
     def log(name,*markers):

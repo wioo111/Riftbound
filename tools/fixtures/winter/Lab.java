@@ -60,7 +60,7 @@ public class Lab {
                                 Object manager=level.getClass().getMethod("m_7465_").invoke(level);
                                 Class<?> key=cl.loadClass("net.minecraft.resources.ResourceLocation");
                                 Object recipe=((java.util.Optional<?>)manager.getClass().getMethod("m_44043_",key)
-                                    .invoke(manager,key.getConstructor(String.class).newInstance("riftbound:"+cmd))).get();
+                                    .invoke(manager,key.getConstructor(String.class).newInstance("riftstrata:"+cmd))).get();
                                 game.getClass().getMethod("m_105217_",int.class,cl.loadClass("net.minecraft.world.item.crafting.Recipe"),boolean.class)
                                     .invoke(game,id,recipe,false);
                             }

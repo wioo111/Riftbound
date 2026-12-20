@@ -1,0 +1,15 @@
+{
+  "name": "riftstrata:far_rift/sites/whale_skeleton",
+  "fallback": "minecraft:empty",
+  "elements": [
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "riftstrata:far_rift/sites/whale_skeleton_compact",
+        "processors": "minecraft:empty",
+        "projection": "rigid"
+      }
+    }
+  ]
+}

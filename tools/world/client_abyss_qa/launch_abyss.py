@@ -35,7 +35,7 @@ def main():
         raise SystemExit("Client and instrumentation must reside in this worktree")
     if args.launch and not (ASSETS/"indexes/5.json").is_file(): raise SystemExit("Missing asset index")
     instance.mkdir(exist_ok=True)
-    (instance/"riftbound-progression-test").touch()
+    (instance/"riftstrata-progression-test").touch()
     dest=instance/"saves"/"AbyssSurvival"
     if not dest.exists():
         dest.parent.mkdir(exist_ok=True)
@@ -71,7 +71,7 @@ def main():
             if not p.is_relative_to(PRIOR):
                 raise SystemExit("Library outside the approved existing test fixture")
     test_name="Dev"
-    fake_id=uuid.uuid3(uuid.NAMESPACE_DNS,"riftbound-offline-qa.invalid").hex
+    fake_id=uuid.uuid3(uuid.NAMESPACE_DNS,"riftstrata-offline-qa.invalid").hex
     game=["--username",test_name,"--uuid",fake_id,"--accessToken","0","--userType","legacy",
           "--quickPlaySingleplayer","AbyssSurvival","--version","1.20.1-forge-47.3.0","--versionType","release","--gameDir",str(instance),
           "--assetsDir",str(ASSETS),"--assetIndex","5","--width","1120","--height","700",

@@ -1,0 +1,28 @@
+{
+  "parent": "minecraft:adventure/root",
+  "display": {
+    "icon": {
+      "item": "riftstrata:rift_fin"
+    },
+    "title": {
+      "translate": "riftstrata.ray.title"
+    },
+    "description": {
+      "translate": "riftstrata.ray.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": true
+  },
+  "criteria": {
+    "kill": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "riftstrata:rift_ray"
+        }
+      }
+    }
+  }
+}

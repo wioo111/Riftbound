@@ -1,7 +1,7 @@
 # Issue #35: bounded underground biomes (technical candidate)
 
-IDs: `riftbound:corruption` and `riftbound:crimson`. Display name keys are
-`biome.riftbound.corruption` and `biome.riftbound.crimson` (shared translation
+IDs: `riftstrata:corruption` and `riftstrata:crimson`. Display name keys are
+`biome.riftstrata.corruption` and `biome.riftstrata.crimson` (shared translation
 work belongs to the integrator). No Forge/TerraBlender/Mixin dependency is added.
 The existing Forge 47.3.0 coremod loader applies two post-return hooks:
 
@@ -51,11 +51,11 @@ Python geometry test exercises eight candidate spawn angles in each variant.
    `python tools/check_corruption.py --vanilla-jar <official Minecraft jar>`.
    Inspect JAR for Forge coremod script, JSON biomes and both original/new structures.
 2. Isolated Forge normal worlds with structures enabled: seeds 12001, 948123, -50119.
-   For each, run `locate structure riftbound:corruption_rift` and its crimson
-   equivalent. At the two coordinates query `locate biome riftbound:<id>`
+   For each, run `locate structure riftstrata:corruption_rift` and its crimson
+   equivalent. At the two coordinates query `locate biome riftstrata:<id>`
    with an explicit local origin around Y=0 and record the result plus distance.
    Do not use /place. Load only 7×7 for the test, wait for chunk readiness, save and
-   stop. Create `.riftbound-biome-qa` in that disposable world and run
+   stop. Create `.riftstrata-biome-qa` in that disposable world and run
    `python tools/fixtures/biomes/inspect_world.py <world> <corruption|crimson> <x> <z>`.
    It inspects independent Anvil quart palettes and actual natural starts and markers,
    reports target footprint, boundary and sampled fractions by Y. Check saved

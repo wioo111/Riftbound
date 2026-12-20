@@ -9,7 +9,7 @@ parser.add_argument("instance", type=Path)
 parser.add_argument("phase", choices=["growth", "combat", "reload", "portal", "iris"])
 args = parser.parse_args()
 root = args.instance
-assert (root / "riftbound-progression-test").is_file()
+assert (root / "riftstrata-progression-test").is_file()
 input_file = root / "progression.input"
 console = root / "probe-console.log"
 
@@ -88,13 +88,13 @@ if args.phase == "portal":
 if args.phase == "iris":
     # Fresh QA profile only. The test changes held items, effects, position and time.
     # This second marker is deliberately required as an opt-in for the new route.
-    assert (root / "riftbound-iris-disposable").is_file()
+    assert (root / "riftstrata-iris-disposable").is_file()
     check("iris_initial", {0: 0, 1: 20, 3: 0, 4: 20, 5: 20})
     cmd("gamemode survival Dev", "difficulty normal", "effect clear Dev",
         "fill -3 80 -3 3 80 3 minecraft:stone", "tp Dev 0.5 81 0.5 0 0",
         "item replace entity Dev armor.chest with minecraft:air",
         "item replace entity Dev weapon.offhand with minecraft:air",
-        "item replace entity Dev weapon.mainhand with riftbound:iris_focus")
+        "item replace entity Dev weapon.mainhand with riftstrata:iris_focus")
     use(1)
     check("iris_unaffordable", {4: 20, 5: 20})
     cmd("execute as Dev unless data entity @s ActiveEffects[{Id:16}] run say IRIS_UNAFFORDABLE_NO_VISION",
@@ -108,7 +108,7 @@ if args.phase == "iris":
     check("iris_sneak_free", {4: 20, 5: 20})
     cmd("execute as Dev if data entity @s ActiveEffects[{Id:16}] run say IRIS_FREE_NIGHT_VISION",
         "execute as Dev if data entity @s SelectedItem.tag{Damage:1} run say IRIS_SUCCESS_ONE_WEAR",
-        'item replace entity Dev weapon.mainhand with riftbound:iris_focus{Enchantments:[{id:"riftbound:mana_efficiency",lvl:2s}]}')
+        'item replace entity Dev weapon.mainhand with riftstrata:iris_focus{Enchantments:[{id:"riftstrata:mana_efficiency",lvl:2s}]}')
     use(1)
     check("iris_shared_cooldown_affordable_cast_blocked", {4: 20, 5: 20})
     cmd("execute as Dev unless data entity @s SelectedItem.tag{Damage:1} run say IRIS_COPY_NO_WEAR")
@@ -123,20 +123,20 @@ if args.phase == "growth":
     check("old_world_initial", {0: 0, 1: 20, 3: 0, 4: 20, 5: 20})
     cmd("gamemode survival Dev", "difficulty normal", "gamerule keepInventory true",
         "gamerule doImmediateRespawn true", "fill -5 79 -5 15 79 15 minecraft:stone", "tp Dev 5 80 5 0 0",
-        "time set day", "item replace entity Dev weapon.mainhand with riftbound:life_crystal 11")
+        "time set day", "item replace entity Dev weapon.mainhand with riftstrata:life_crystal 11")
     use(10)
     check("ten_life_crystals", {0: 10, 1: 40})
     use(1)
     check("life_cap_protected", {0: 10, 1: 40})
-    cmd("clear Dev riftbound:life_crystal 0", "item replace entity Dev weapon.mainhand with riftbound:mana_crystal 10")
+    cmd("clear Dev riftstrata:life_crystal 0", "item replace entity Dev weapon.mainhand with riftstrata:mana_crystal 10")
     use(9)
     check("nine_mana_crystals", {3: 9, 4: 200, 5: 200})
     use(1)
     check("mana_cap_protected", {3: 9, 4: 200, 5: 200})
-    cmd("clear Dev riftbound:mana_crystal 0", "effect give Dev minecraft:health_boost 20 0 true",
+    cmd("clear Dev riftstrata:mana_crystal 0", "effect give Dev minecraft:health_boost 20 0 true",
         "effect give Dev minecraft:absorption 20 0 true")
     check("health_boost_and_absorption", {0: 10, 1: 44})
-    cmd("effect clear Dev", "item replace entity Dev armor.chest with minecraft:golden_chestplate{Enchantments:[{id:\"riftbound:mana_capacity\",lvl:3s}]}")
+    cmd("effect clear Dev", "item replace entity Dev armor.chest with minecraft:golden_chestplate{Enchantments:[{id:\"riftstrata:mana_capacity\",lvl:3s}]}")
     capacity = check("capacity_equipped", {3: 9, 5: 230})
     assert 200 <= capacity[4] < 215, capacity
 cmd("item replace entity Dev armor.chest with minecraft:air", "kill Dev")
@@ -150,16 +150,16 @@ check("the_end", {0: 10, 3: 9, 4: 200})
 cmd("execute in minecraft:overworld run tp Dev 5 80 5 0 0",
     "summon minecraft:zombie 5 80 10 {Tags:[\"progression_target\"],NoAI:1b,Silent:1b,PersistenceRequired:1b,Invulnerable:0b}",
     "time set 13000",
-    "item replace entity Dev weapon.mainhand with riftbound:amethyst_staff")
+    "item replace entity Dev weapon.mainhand with riftstrata:amethyst_staff")
 use(1)
 v = measure("amethyst_cast")
 assert 195 <= v[4] < 200, v
 cmd("data get entity @e[tag=progression_target,limit=1] Health",
-    "item replace entity Dev weapon.mainhand with riftbound:starlight_staff")
+    "item replace entity Dev weapon.mainhand with riftstrata:starlight_staff")
 use(1)
 v = measure("starlight_cast")
 assert v[4] < 195, v
 sleep(6)
 check("recovered_after_casts", {4: 200})
 cmd("data get entity @e[tag=progression_target,limit=1] Health",
-    "item replace entity Dev weapon.mainhand with minecraft:potion{Potion:\"riftbound:mana\"}")
+    "item replace entity Dev weapon.mainhand with minecraft:potion{Potion:\"riftstrata:mana\"}")

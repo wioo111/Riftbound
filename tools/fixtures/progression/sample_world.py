@@ -11,7 +11,7 @@ import zlib
 
 import nbtlib
 
-CRYSTAL = "riftbound:life_crystal_block"
+CRYSTAL = "riftstrata:life_crystal_block"
 AIR = {"minecraft:air", "minecraft:cave_air", "minecraft:void_air"}
 NEIGHBORS = [(1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, 0, 1), (0, 0, -1)]
 

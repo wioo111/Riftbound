@@ -1,0 +1,28 @@
+{
+  "parent": "minecraft:adventure/root",
+  "display": {
+    "icon": {
+      "item": "riftstrata:gel_hopper"
+    },
+    "title": {
+      "translate": "riftstrata.king_slime.kill"
+    },
+    "description": {
+      "translate": "riftstrata.king_slime.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": true
+  },
+  "criteria": {
+    "kill": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "riftstrata:king_slime"
+        }
+      }
+    }
+  }
+}

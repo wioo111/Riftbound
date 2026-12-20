@@ -1,0 +1,12 @@
+{
+  "type": "forge:add_spawns",
+  "biomes": [
+    "riftstrata:far_rift_void_wastes"
+  ],
+  "spawners": {
+    "type": "riftstrata:void_eel",
+    "weight": 5,
+    "minCount": 1,
+    "maxCount": 1
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "temperature": 0.64,
+  "downfall": 0.0,
+  "has_precipitation": false,
+  "effects": {
+    "fog_color": 4600925,
+    "sky_color": 3679319,
+    "water_color": 3766158,
+    "water_fog_color": 2443100,
+    "mood_sound": {
+      "sound": "minecraft:ambient.cave",
+      "tick_delay": 6000,
+      "block_search_extent": 8,
+      "offset": 2.0
+    },
+    "additions_sound": {
+      "sound": {
+        "sound_id": "riftstrata:ambient.far_rift.sky_isles"
+      },
+      "tick_chance": 0.0008
+    }
+  },
+  "carvers": {},
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+  ],
+  "spawners": {},
+  "spawn_costs": {}
+}

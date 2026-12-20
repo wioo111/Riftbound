@@ -10,9 +10,9 @@
 
 ## 更早的主线原型记录
 
-原版雪夜分项探针在 Forge 47.3.0 与 GeckoLib 4.8.6 的独立客户端运行，测试包版本标记为 `0.6.0-dev`，档案记录的 SHA-256 为 `f65791050ab21549d6f7a0430e1558e0de351461c0b5967f3b72d9b19a698391`。数据包预设雪地、天气、位置和装备，并用命令触发低血阶段及玩家来源击杀。清天对照、雪夜入侵、`mobGriefing=false` 保护测试栅栏与箱子、首次击杀进度和实际右键复活均有 [原始日志](../../../evidence/v0.6.0-dev/architecture.log)。退出重进保留复活状态，手持紫水晶碎片从两枚减到一枚。
+原版雪夜分项探针在 Forge 47.3.0 与 GeckoLib 4.8.6 的独立客户端运行，测试包版本标记为 `0.6.0-dev`，档案记录的 SHA-256 为 `f65791050ab21549d6f7a0430e1558e0de351461c0b5967f3b72d9b19a698391`。数据包预设雪地、天气、位置和装备，并用命令触发低血阶段及玩家来源击杀。清天对照、雪夜入侵、`mobGriefing=false` 保护测试栅栏与箱子、首次击杀进度和实际右键复活均有 [原始日志](https://github.com/wioo111/Riftstrata/blob/9c46ddda4fd68f3d28eccf7d44c10ac23c1053d6fce0995cc22f71ca63dd5088/evidence/v0.6.0-dev/architecture.log)。退出重进保留复活状态，手持紫水晶碎片从两枚减到一枚。
 
-[原型铁剑盾战的日志节选](../../../evidence/v0.6.0/legacy-duel-excerpt.log)来自另一场独立的 0.6.0 测试。自动操作先离开区块并确认实体卸载，返回后校验同一 UUID，随后记录铁剑盾击杀和存档保存。完整日志及同快照中的 JAR 保留在原始 stash；日志未给出运行时 JAR 校验和。统一历史检查可复核上述两组原型记录。
+[原型铁剑盾战的日志节选](https://github.com/wioo111/Riftstrata/blob/9c46ddda4fd68f3d28eccf7d44c10ac23c1053d6fce0995cc22f71ca63dd5088/evidence/v0.6.0/legacy-duel-excerpt.log)来自另一场独立的 0.6.0 测试。自动操作先离开区块并确认实体卸载，返回后校验同一 UUID，随后记录铁剑盾击杀和存档保存。完整日志及同快照中的 JAR 保留在原始 stash；日志未给出运行时 JAR 校验和。统一历史检查可复核上述两组原型记录。
 
 ## 隔离实例
 
@@ -22,11 +22,11 @@
 
 |参数|历史观察点与日志|
 |---|---|
-|duel|[站桩对照](../../../evidence/v0.6.0/guard.log)。召唤后定位至雪块试验场，玩家移出 1024 格，实体卸载，再返回核对 UUID。进攻时仅向前补距离，所有招式都举盾，玩家死亡。|
-|duel mobile|[剑盾移动](../../../evidence/v0.6.0/mobile.log)。相同前置，重击时后撤，记录狂暴和击杀。|
-|crystal|[雪夜与复活](../../../evidence/v0.6.0/crystal.log)。人为布置雪原、夜间和天气。晴夜对照后开启降雪，观察自然入侵。生成后固定位置，核对拆栏保箱，设为 60 生命后触发狂暴，再以指令结算普通战。原版交互消耗一枚紫水晶碎片，晶体复活 330 生命，记录投晶、再生、狂暴与回响碎片。辅助效果及自动站位见平衡档案。|
-|forest gallery|[森林与同场](../../../evidence/v0.6.0/forest.log)。人工树木与森林群系，关闭 breakStructures。弓箭、冻结、眼球伞、五 Boss 同场。第 810 tick 后退出。|
-|restore|[重载与合成](../../../evidence/v0.6.0/restore.log)。重载相同 UUID、195.79999 生命，取消攻击。切换和平清场，预置材料打开工作台，通过原版配方书放置并取走两件物品，检查伞在雨中加速。|
-|views|[多视角](../../../evidence/v0.6.0/views.log)。困难模式静态检视后打开 AI，关闭 mobGriefing，指令结算玩家击杀，检查进度、眼球和 8 块生牛肉。连续两次使用信号弹仅扣一枚，并再次生成。|
+|duel|[站桩对照](https://github.com/wioo111/Riftstrata/blob/9c46ddda4fd68f3d28eccf7d44c10ac23c1053d6fce0995cc22f71ca63dd5088/evidence/v0.6.0/guard.log)。召唤后定位至雪块试验场，玩家移出 1024 格，实体卸载，再返回核对 UUID。进攻时仅向前补距离，所有招式都举盾，玩家死亡。|
+|duel mobile|[剑盾移动](https://github.com/wioo111/Riftstrata/blob/9c46ddda4fd68f3d28eccf7d44c10ac23c1053d6fce0995cc22f71ca63dd5088/evidence/v0.6.0/mobile.log)。相同前置，重击时后撤，记录狂暴和击杀。|
+|crystal|[雪夜与复活](https://github.com/wioo111/Riftstrata/blob/9c46ddda4fd68f3d28eccf7d44c10ac23c1053d6fce0995cc22f71ca63dd5088/evidence/v0.6.0/crystal.log)。人为布置雪原、夜间和天气。晴夜对照后开启降雪，观察自然入侵。生成后固定位置，核对拆栏保箱，设为 60 生命后触发狂暴，再以指令结算普通战。原版交互消耗一枚紫水晶碎片，晶体复活 330 生命，记录投晶、再生、狂暴与回响碎片。辅助效果及自动站位见平衡档案。|
+|forest gallery|[森林与同场](https://github.com/wioo111/Riftstrata/blob/9c46ddda4fd68f3d28eccf7d44c10ac23c1053d6fce0995cc22f71ca63dd5088/evidence/v0.6.0/forest.log)。人工树木与森林群系，关闭 breakStructures。弓箭、冻结、眼球伞、五 Boss 同场。第 810 tick 后退出。|
+|restore|[重载与合成](https://github.com/wioo111/Riftstrata/blob/9c46ddda4fd68f3d28eccf7d44c10ac23c1053d6fce0995cc22f71ca63dd5088/evidence/v0.6.0/restore.log)。重载相同 UUID、195.79999 生命，取消攻击。切换和平清场，预置材料打开工作台，通过原版配方书放置并取走两件物品，检查伞在雨中加速。|
+|views|[多视角](https://github.com/wioo111/Riftstrata/blob/9c46ddda4fd68f3d28eccf7d44c10ac23c1053d6fce0995cc22f71ca63dd5088/evidence/v0.6.0/views.log)。困难模式静态检视后打开 AI，关闭 mobGriefing，指令结算玩家击杀，检查进度、眼球和 8 块生牛肉。连续两次使用信号弹仅扣一枚，并再次生成。|
 
 录制的战斗脚本依赖物理时钟，实时输入可能偏移。旧档副本移除了旧测试数据包，Forge 提示缺失 verifyworm 和版本变更，实测六份客户端日志无 ERROR。当前证据保留逐 tick 日志。未做真人盲测、断电注入或从空背包采集全部原料。

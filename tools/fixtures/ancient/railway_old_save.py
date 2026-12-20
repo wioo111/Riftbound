@@ -5,7 +5,7 @@ from pathlib import Path
 from verify_natural import Regions, STRUCTURE
 
 def inspect(instance,start,points):
-    if not (instance/".riftbound-qa").is_file():raise ValueError("Not marked as a disposable dedicated QA fixture")
+    if not (instance/".riftstrata-qa").is_file():raise ValueError("Not marked as a disposable dedicated QA fixture")
     r=Regions(instance/"world/region")
     data=r.chunk(*start)
     if data is None or str(data.get("Status","")).split(":")[-1]!="full":

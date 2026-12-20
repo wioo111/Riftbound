@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "spent=false": {
+      "model": "riftstrata:block/corruption_seal"
+    },
+    "spent=true": {
+      "model": "riftstrata:block/corruption_seal_spent"
+    }
+  }
+}

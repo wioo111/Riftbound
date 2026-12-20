@@ -5,7 +5,9 @@ import io
 import json
 import struct
 
-ROOT = Path(__file__).resolve().parents[2] / "src/main/resources/data/riftbound"
+import argparse
+
+ROOT = Path(__file__).resolve().parents[2] / "src/main/resources/data/riftstrata"
 SIZE = (31, 53, 29)
 BELLS = [(4, 38, 14), (12, 26, 14), (19, 18, 14), (26, 11, 14)]
 WATER = "water"
@@ -16,6 +18,7 @@ LIFT = (4, 36, 8)  # soul sand; bubble column ends one block below the buoy deck
 TIDE_CORE = (25, 13, 6)
 TIDE_GAP = (25, 13, 8)
 THERMAL_CACHE = (27, 5, 25)
+HERMITS = ((14, 24, 7),)
 
 def state(name, **props):
     return ("minecraft:" + name, tuple(sorted(props.items())))
@@ -31,7 +34,7 @@ def msg(line):
     return json.dumps({"text":line},ensure_ascii=False,separators=(",",":"))
 
 class Build:
-    def __init__(self): self.blocks={}
+    def __init__(self): self.blocks={}; self.entities=[]
     def put(self,x,y,z,name,nbt=None,**props):
         if not all(0 <= n < m for n,m in zip((x,y,z),SIZE)):
             raise ValueError((x,y,z))
@@ -44,7 +47,12 @@ class Build:
         txt={"messages":seq(8,*[msg(s) for s in (lines+[""]*4)[:4]]),"color":strtag("white"),"has_glowing_text":byte(1)}
         self.put(x,y,z,"spruce_sign",tagmap({"id":strtag("minecraft:sign"),"front_text":tagmap(txt),"back_text":tagmap(txt),"is_waxed":byte(1)}),rotation=rotation,waterlogged="false")
     def chest(self,x,y,z,table):
-        self.put(x,y,z,"chest",tagmap({"id":strtag("minecraft:chest"),"LootTable":strtag("riftbound:chests/abyss/"+table)}),facing="north",type="single",waterlogged="false")
+        self.put(x,y,z,"chest",tagmap({"id":strtag("minecraft:chest"),"LootTable":strtag("riftstrata:chests/abyss/"+table)}),facing="north",type="single",waterlogged="false")
+    def crab(self, x,y,z):
+        self.entities.append({
+            "pos":seq(6, x+.5, float(y), z+.5), "blockPos":seq(3, x,y,z),
+            "nbt":tagmap({"id":strtag("riftstrata:wreck_hermit"),"PersistenceRequired":byte(1)})
+        })
     def write(self, variation="trench"):
         palette=sorted({v[0] for v in self.blocks.values()})
         entries=[]
@@ -54,7 +62,7 @@ class Build:
             entries.append(payload)
         pal=[{"Name":strtag(n),**({"Properties":tagmap({k:strtag(v) for k,v in settings})} if settings else {})}
             for n,settings in palette]
-        doc=tagmap({"DataVersion":integer(3465),"size":seq(3,*SIZE),"palette":seq(10,*pal),"blocks":seq(10,*entries),"entities":seq(10)})
+        doc=tagmap({"DataVersion":integer(3465),"size":seq(3,*SIZE),"palette":seq(10,*pal),"blocks":seq(10,*entries),"entities":seq(10,*self.entities)})
         f=ROOT/f"structures/abyss/{variation}.nbt"; f.parent.mkdir(parents=True,exist_ok=True)
         f.write_bytes(gzip.compress(named("",doc),compresslevel=9,mtime=0))
         print(f"Abyss template: {len(entries)} blocks, {len(palette)} block states, {f.stat().st_size} compressed bytes")
@@ -187,6 +195,10 @@ def thermal_extension(b):
             b.put(30,y,z,"polished_blackstone_bricks")
     for z in range(19,23):
         for y in range(5,8): b.put(26,y,z,WATER)
+    # #121 static gate markers: these are full-block jamb substitutions,
+    # not fluid/clearance/loot changes. Carry the same seats to the living root.
+    for x,y,block in ((25,6,LANTERN),(27,6,LANTERN),(25,7,RETURN_LAMP)):
+        b.put(x,y,21,block)
     b.chest(*THERMAL_CACHE,"thermal")
     b.put(27,6,25,WATER)
     b.put(28,5,25,LANTERN)
@@ -227,7 +239,7 @@ def tide_frame(b):
     b.put(cx,cy-1,cz+2,RETURN_LAMP)
     b.put(cx,cy-1,cz+3,BRICK)
 
-def generate(thermal=False):
+def generate(thermal=False, living=False):
     b=Build()
     geology(b)
     city(b)
@@ -237,6 +249,8 @@ def generate(thermal=False):
     buoy(b)
     navigation(b)
     tide_frame(b)
+    if living:
+        for x,y,z in HERMITS: b.crab(x,y,z)
     return b
 
 def loot(pool):
@@ -248,15 +262,15 @@ def item(name,lo=1,hi=1,weight=1):
 def json_file(path,contents):
     f=ROOT/path;f.parent.mkdir(parents=True,exist_ok=True)
     f.write_text(json.dumps(contents,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
-def data():
-    json_file("worldgen/structure/abyss_trench.json",{"type":"riftbound:abyss_trench","biomes":"#riftbound:has_structure/abyss_trench",
+def data(living=True):
+    json_file("worldgen/structure/abyss_trench.json",{"type":"riftstrata:abyss_trench","biomes":"#riftstrata:has_structure/abyss_trench",
           "step":"surface_structures","spawn_overrides":{},"terrain_adaptation":"none"})
-    json_file("worldgen/structure_set/abyss_trench.json",{"structures":[{"structure":"riftbound:abyss_trench","weight":1}],
+    json_file("worldgen/structure_set/abyss_trench.json",{"structures":[{"structure":"riftstrata:abyss_trench","weight":1}],
           "placement":{"type":"minecraft:random_spread","salt":23841063,"spacing":40,"separation":15,
                        "exclusion_zone":{"other_set":"minecraft:ocean_monuments","chunk_count":7}}})
     json_file("tags/worldgen/biome/has_structure/abyss_trench.json",{"replace":False,"values":["minecraft:deep_ocean","minecraft:deep_cold_ocean","minecraft:deep_lukewarm_ocean"]})
-    json_file("worldgen/template_pool/abyss/trench.json",{"name":"riftbound:abyss/trench","fallback":"minecraft:empty",
-        "elements":[{"weight":w,"element":{"element_type":"minecraft:single_pool_element","location":f"riftbound:abyss/{variant}","processors":"minecraft:empty","projection":"rigid"}} for variant,w in (("trench",2),("thermal",1))]})
+    json_file("worldgen/template_pool/abyss/trench.json",{"name":"riftstrata:abyss/trench","fallback":"minecraft:empty",
+        "elements":[{"weight":w,"element":{"element_type":"minecraft:single_pool_element","location":f"riftstrata:abyss/{variant}","processors":"minecraft:empty","projection":"rigid"}} for variant,w in (("trench_living" if living else "trench",2),("thermal_living" if living else "thermal",1))]})
     json_file("loot_tables/chests/abyss/supply.json",loot([{"rolls":2,"entries":[item("cooked_cod",1,3,4),item("dried_kelp",2,5,5),item("copper_ingot",1,3,2)]}]))
     json_file("loot_tables/chests/abyss/wreck.json",loot([{"rolls":3,"entries":[item("iron_ingot",1,3,3),item("prismarine_shard",2,5,4),item("cooked_cod",2,4,4),item("nautilus_shell",1,1,1)]}]))
     # Legacy city.json is intentionally static; old saved chests retain that key.
@@ -277,6 +291,7 @@ def named(n,v): return bytes([v[0]])+utf(n)+payload(*v)
 def payload(t,v):
     if t==1:return struct.pack(">b",v)
     if t==3:return struct.pack(">i",v)
+    if t==6:return struct.pack(">d",v)
     if t==8:return utf(v)
     if t==9:
         item_type,items=v
@@ -288,6 +303,18 @@ def payload(t,v):
     raise ValueError(f"Unsupported NBT tag {t}")
 
 if __name__=="__main__":
-    generate().write()
-    generate(thermal=True).write('thermal')
-    data()
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--legacy",action="store_true",help="rebuild historical entity-free template binaries only")
+    parser.add_argument("--thermal-only",action="store_true",help="rebuild only active living thermal marker root")
+    args=parser.parse_args()
+    if args.legacy and args.thermal_only:
+        parser.error("choose one rebuild scope")
+    if args.thermal_only:
+        generate(thermal=True,living=True).write("thermal_living")
+    elif args.legacy:
+        generate().write()
+        generate(thermal=True).write("thermal")
+    else:
+        generate(living=True).write("trench_living")
+        generate(thermal=True,living=True).write("thermal_living")
+        data()

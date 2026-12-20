@@ -1,10 +1,10 @@
-# Riftbound 长期开发规范
+# Riftstrata 长期开发规范
 
-Riftbound 是面向 Minecraft Java Edition 单人生存的大型 Boss 模组。固定基线为 Minecraft 1.20.1、Forge 47.3.0、Java 17、GeckoLib Forge 4.8.6、ForgeGradle、Blockbench 兼容模型和 Python 资源生成工具。保留霜岩守卫、裂隙鳐、已确认机制与旧世界兼容性。变更加载器、游戏版本或已确认机制须有用户明确授权。
+Riftstrata 是面向 Minecraft Java Edition 单人生存的大型 Boss 模组。固定基线为 Minecraft 1.20.1、Forge 47.3.0、Java 17、GeckoLib Forge 4.8.6、ForgeGradle、Blockbench 兼容模型和 Python 资源生成工具。保留霜岩守卫、裂隙鳐、已确认机制与旧世界兼容性。变更加载器、游戏版本或已确认机制须有用户明确授权。
 
 ## 长期架构
 
-Riftbound 将数十个大型 Boss 融入原版生存世界。每位 Boss 独立承担行为决策、技能、阶段、生态、形态、美术、声音与奖励。安装即启用完整体验，玩家通过正常游戏行为改变世界，原版游戏规则及必要兼容接口继续生效。
+Riftstrata 将数十个大型 Boss 融入原版生存世界。每位 Boss 独立承担行为决策、技能、阶段、生态、形态、美术、声音与奖励。安装即启用完整体验，玩家通过正常游戏行为改变世界，原版游戏规则及必要兼容接口继续生效。
 
 - 原版优先。新增机制先查 Entity、Attributes、GoalSelector、MobEffect、冻结、火焰、伤害、天气、生物群系、时间、月相、Advancement、Recipe、LootTable、NBT、SavedData、标签、游戏规则和 Forge 事件。有完整现成实现时禁止重复建设。
 - 公共能力只提供实际复用的战斗、空间与运动操作。发现第二个真实使用者时评估提取，禁止万能 `AbstractBoss`、按 Boss ID 分派的公共模块和预先建设的空类、空接口或框架。

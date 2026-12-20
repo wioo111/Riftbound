@@ -15,7 +15,7 @@ public final class ProgressionProbe {
     private static int perfCount;
 
     public static void premain(String options, Instrumentation instrumentation) {
-        if (!Files.isRegularFile(Path.of("riftbound-progression-test"))) return;
+        if (!Files.isRegularFile(Path.of("riftstrata-progression-test"))) return;
         Thread watcher = new Thread(() -> {
             try {
                 Class<?> integrated = null;
@@ -178,7 +178,7 @@ public final class ProgressionProbe {
             Object manager = call(minecraft.getField("f_91073_").get(client), "m_7465_");
             Class<?> key = loader.loadClass("net.minecraft.resources.ResourceLocation");
             Object recipe = ((java.util.Optional<?>) manager.getClass().getMethod("m_44043_", key)
-                .invoke(manager, key.getConstructor(String.class).newInstance("riftbound:" + operation.substring(6)))).orElseThrow();
+                .invoke(manager, key.getConstructor(String.class).newInstance("riftstrata:" + operation.substring(6)))).orElseThrow();
             game.getClass().getMethod("m_105217_", int.class, loader.loadClass("net.minecraft.world.item.crafting.Recipe"), boolean.class)
                 .invoke(game, id, recipe, false);
         }
@@ -201,7 +201,7 @@ public final class ProgressionProbe {
             var players = (List<?>) call(call(server, "m_6846_"), "m_11314_");
             if (players.isEmpty()) throw new IllegalStateException("No test player");
             var player = players.get(0);
-            var progression = playerType.getClassLoader().loadClass("dev.riftbound.progression.PlayerProgression");
+            var progression = playerType.getClassLoader().loadClass("dev.riftstrata.progression.PlayerProgression");
             System.out.printf(java.util.Locale.ROOT, "PROGRESSION_PROBE %s life=%s maxHp=%s hp=%s manaCrystals=%s mana=%.3f maxMana=%s dimension=%s%n",
                 input.substring(8), progression.getMethod("getLifeCrystalCount", playerType).invoke(null, player),
                 call(player, "m_21233_"), call(player, "m_21223_"),

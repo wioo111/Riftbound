@@ -1,0 +1,72 @@
+{
+  "checks": {
+    "bounded_region_chunk_count": 25,
+    "chunk_centers": [
+      [
+        0,
+        0
+      ]
+    ],
+    "counts": {
+      "full": 25
+    },
+    "entities": [],
+    "observed_counts_by_species": {
+      "court_guard": 0,
+      "crystal_butterfly": 0,
+      "floating_whale": 0,
+      "lost_sentinel": 0,
+      "rift_hound": 0,
+      "rock_shell": 0,
+      "star_deer": 0,
+      "void_eel": 0
+    },
+    "saved_candidate_habitat": {
+      "riftstrata:far_rift_shattered_court": {
+        "example_solid_substrate_positions": [
+          {
+            "feet": [
+              -18,
+              69,
+              30
+            ],
+            "floor_palette": "minecraft:smooth_basalt"
+          },
+          {
+            "feet": [
+              -22,
+              69,
+              34
+            ],
+            "floor_palette": "minecraft:smooth_basalt"
+          },
+          {
+            "feet": [
+              -18,
+              71,
+              34
+            ],
+            "floor_palette": "minecraft:smooth_basalt"
+          }
+        ],
+        "sample_count": 10
+      }
+    },
+    "saved_game_tick": 103,
+    "seed": 12001,
+    "stored_difficulty": 1
+  },
+  "commands": null,
+  "jar": {
+    "contains_species_registration_class": false,
+    "dimension_type_present": true,
+    "file": "riftstrata-0.16.0-complete.jar",
+    "height": 128,
+    "min_y": 0,
+    "packaged_add_spawns": {},
+    "sha256": "91dafbfe36c59fdf2694972522a5a3ee751519a3fb4a9513e46939242b5e536b"
+  },
+  "limit": "Presence is saved entity evidence; a moved entity's current biome is not its spawn biome. Missing entities may be unsaved/despawned/outside windows. Habitat samples are not natural-spawn proof.",
+  "mode": "baseline",
+  "qualification": "SAVED_OBSERVATIONS_ONLY"
+}

@@ -1,13 +1,16 @@
-"""Original vanilla-block waystation, generated deterministically for Java 1.20.1."""
+"""Verify the integrated Ancient waystation; use --write to regenerate owned assets."""
+from argparse import ArgumentParser
 from pathlib import Path
 from itertools import product
 from collections import OrderedDict
 import gzip
+from hashlib import sha256
 import io
 import json
 import struct
+import zlib
 
-ROOT = Path(__file__).resolve().parents[1] / "src/main/resources/data/riftbound"
+ROOT = Path(__file__).resolve().parents[1] / "src/main/resources/data/riftstrata"
 AIR = "air"
 BRICK = "deepslate_bricks"
 TILE = "deepslate_tiles"
@@ -23,6 +26,7 @@ def s(v):
 def value(t, v):
     if t==1: return struct.pack(">b",v)
     if t==3: return struct.pack(">i",v)
+    if t==6: return struct.pack(">d",v)
     if t==8: return s(v)
     if t==9:
         elem, items = v
@@ -37,7 +41,16 @@ def B(x): return (1,x)
 def L(typ,x): return (9,(typ,x))
 def C(x): return (10,x)
 
+# Only the CLI's full generation stages outputs. Imported helpers still write to
+# their own configured ROOT (e.g. the separate Sunken Palace authoring tool).
+_pending = None
+
 def write(path, data):
+    if _pending is not None:
+        if path in _pending:
+            raise ValueError(f"duplicate generated asset: {path}")
+        _pending[path] = data
+        return
     p=ROOT/path
     p.parent.mkdir(parents=True,exist_ok=True)
     p.write_bytes(data)
@@ -49,6 +62,7 @@ class Build:
     def __init__(self,size):
         self.size=size
         self.blocks={}
+        self.entities=[]
     def put(self,x,y,z,name,props=None,nbt=None):
         assert all(0<=v<cap for v,cap in zip((x,y,z),self.size))
         assert ":" not in name
@@ -61,15 +75,19 @@ class Build:
         self.box(tuple(x+1 for x in a),tuple(x-1 for x in b),AIR)
     def chest(self,x,y,z,table="archive"):
         self.put(x,y,z,"barrel",{"facing":"up","open":"false"},
-                 {"id":T("minecraft:barrel"),"LootTable":T("riftbound:chests/ancient/"+table)})
+                 {"id":T("minecraft:barrel"),"LootTable":T("riftstrata:chests/ancient/"+table)})
     def sign(self,x,y,z,text,angle="0"):
         lines=[json.dumps({"text":v},ensure_ascii=False,separators=(",",":")) for v in (text+["","","",""])[:4]]
         self.put(x,y,z,"spruce_sign",{"rotation":angle,"waterlogged":"false"},
             {"id":T("minecraft:sign"),"is_waxed":B(1),"front_text":C({"messages":L(8,lines),"color":T("yellow"),"has_glowing_text":B(1)})})
     def jigsaw(self,x,y,z,face,name="exit",target="entry",pool="minecraft:empty",final="minecraft:air"):
         self.put(x,y,z,"jigsaw",{"orientation":face},
-             {"id":T("minecraft:jigsaw"),"joint":T("aligned"),"name":T("riftbound:ancient/"+name),
-              "target":T("riftbound:ancient/"+target),"pool":T(pool),"final_state":T(final)})
+             {"id":T("minecraft:jigsaw"),"joint":T("aligned"),"name":T("riftstrata:ancient/"+name),
+              "target":T("riftstrata:ancient/"+target),"pool":T(pool),"final_state":T(final)})
+    def entity(self, entity_id, position, block_position):
+        assert all(0 <= coordinate < cap for coordinate, cap in zip(position, self.size))
+        self.entities.append({"pos": L(6, position), "blockPos": L(3, block_position),
+                              "nbt": C({"id": T(entity_id), "PersistenceRequired": B(1)})})
     def to_data(self):
         # Match vanilla template placement order: sturdy support before other
         # blocks, then block entities. Connections retain the exact state indices.
@@ -84,7 +102,7 @@ class Build:
             records.append({"pos":L(3,pos),"state":I(state),**({"nbt":C(nbt)} if nbt else {})})
         return {"DataVersion":I(3465),"size":L(3,self.size),
           "palette":L(10,[{"Name":T("minecraft:"+n),**({"Properties":C({k:T(v) for k,v in prop})} if prop else {})} for n,prop in palette]),
-          "blocks":L(10,records),"entities":L(10,[])}
+          "blocks":L(10,records),"entities":L(10,self.entities)}
     def write(self,name):
         buf=io.BytesIO()
         with gzip.GzipFile(fileobj=buf,mode="wb",mtime=0) as gz:
@@ -175,9 +193,9 @@ def outpost():
     a.put(18,0,4,LIGHT)
     a.put(12,0,4,LIGHT)
     # Optional wings do not carry mandatory clues or interrupt the loop.
-    a.jigsaw(3,1,0,"north_up",pool="riftbound:ancient/works",final="minecraft:air")
+    a.jigsaw(3,1,0,"north_up",pool="riftstrata:ancient/works",final="minecraft:air")
     a.put(3,2,0,AIR)
-    a.jigsaw(21,1,14,"south_up",pool="riftbound:ancient/city",final="minecraft:air")
+    a.jigsaw(21,1,14,"south_up",pool="riftstrata:ancient/city",final="minecraft:air")
     a.put(21,2,14,AIR)
     return a
 
@@ -233,6 +251,67 @@ def railway(upper):
     a.sign(21,2,5,["Unloading / 卸货","Return rail","原路可返"],"12")
     return a
 
+def living_railway(upper):
+    a = railway(upper)
+    # Stock redstone directly above the empty repair torch socket; keep the legacy railway unchanged.
+    a.put(11, 3, 6, "redstone_lamp", {"lit": "false"})
+    # Leave the original template frozen for saved pieces. The three optional
+    # north branches are connected at the same level as the existing track.
+    for x, role in ((5, "power"), (12, "storage"), (19, "quarters")):
+        a.jigsaw(x, 2, 0, "north_up", target=f"living_{role}_entry",
+                 pool=f"riftstrata:ancient/living_{role}")
+        a.put(x, 3, 0, AIR)
+        a.put(x, 1, 1, "yellow_wool" if role == "power" else "white_wool")
+    return a
+
+
+def living_rail_room(role):
+    a = Build((7, 5, 9))
+    a.room((0, 0, 0), (6, 4, 8))
+    a.jigsaw(3, 1, 8, "south_up", name=f"living_{role}_entry")
+    a.put(3, 2, 8, AIR)
+    a.box((1, 0, 1), (5, 0, 7), TILE)
+    for x in (1, 5):
+        a.put(x, 3, 7, LIGHT)
+    if role == "power":
+        # Wall lever is mounted directly on the lamp: no hidden timer.
+        a.put(3, 2, 1, "redstone_lamp", {"lit": "false"})
+        a.put(3, 2, 2, "lever", {"face": "wall", "facing": "south", "powered": "false"})
+        a.put(2, 1, 1, "lightning_rod", {"facing": "up", "powered": "false", "waterlogged": "false"})
+        a.put(4, 1, 1, "lightning_rod", {"facing": "up", "powered": "false", "waterlogged": "false"})
+        a.box((1, 0, 3), (5, 0, 3), "yellow_terracotta")
+        a.sign(5, 1, 3, ["Power station", "Switch the lamp", "动力站：扳动拉杆"])
+        a.entity("riftstrata:copper_sentinel", (1.5, 1.0, 4.5), (1, 1, 4))
+    elif role == "storage":
+        # No idle cart or ticking hopper is generated. The marked dock lets
+        # players install and operate their own vanilla loading system.
+        for z in range(2, 7):
+            a.put(2, 1, z, "rail", {"shape": "north_south", "waterlogged": "false"})
+        a.put(2, 1, 1, BRICK)
+        a.put(2, 1, 7, BRICK)
+        a.put(2, 0, 4, TRIM)
+        a.put(3, 0, 4, "yellow_terracotta")
+        a.put(4, 1, 4, "barrel", {"facing": "up", "open": "false"})
+        a.put(5, 1, 2, "barrel", {"facing": "up", "open": "false"})
+        a.put(5, 1, 6, "barrel", {"facing": "up", "open": "false"})
+        a.sign(5, 1, 4, ["Loading dock", "Cart beside barrel", "仓储区：车桶相邻"])
+    elif role == "quarters":
+        for x in (1, 5):
+            for z in (2, 5):
+                a.put(x, 1, z, "spruce_stairs", {"facing": "east" if x == 1 else "west",
+                      "half": "bottom", "shape": "straight", "waterlogged": "false"})
+                a.put(x, 1, z + 1, "brown_wool")
+        a.put(3, 1, 2, "bookshelf")
+        a.put(1, 2, 1, "bookshelf")
+        a.put(5, 2, 1, "bookshelf")
+        a.box((2, 0, 4), (4, 0, 6), "moss_block")
+        a.sign(5, 1, 7, ["Living quarters", "失落居住区"])
+        a.entity("riftstrata:ruin_scavenger", (3.5, 1.0, 5.5), (3, 1, 5))
+    else:
+        raise ValueError(role)
+    return a
+
+
 def wing(name,role,north):
     w=Build((9,7,11))
     w.room((0,0,0),(8,6,10))
@@ -285,9 +364,9 @@ def wing(name,role,north):
 
 def pool(name,names):
     j("worldgen/template_pool/ancient/"+name+".json",
-       {"name":"riftbound:ancient/"+name,"fallback":"minecraft:empty",
+       {"name":"riftstrata:ancient/"+name,"fallback":"minecraft:empty",
         "elements":[{"weight":1,"element":{"element_type":"minecraft:single_pool_element",
-          "location":"riftbound:ancient/"+v,"processors":"minecraft:empty","projection":"rigid"}} for v in names]})
+          "location":"riftstrata:ancient/"+v,"processors":"minecraft:empty","projection":"rigid"}} for v in names]})
 
 def loot(name,entries):
     pools=[]
@@ -299,23 +378,28 @@ def loot(name,entries):
         pools.append({"rolls":rolls,"entries":rows})
     j("loot_tables/chests/ancient/"+name+".json",{"type":"minecraft:chest","pools":pools})
 
-def main():
+def generate():
     legacy = outpost()
     legacy.write("waystation") # Stable ID/bytes: old saved Jigsaw children still resolve here.
     railway(legacy).write("waystation_railway")
     for n,r,north in (("rail_station","rail",False),("mechanical_forge","forge",False),("cells","jail",False),
         ("library","library",True),("tomb","tomb",True),("lower_court","court",True)):
         wing(n,r,north)
-    pool("start",["waystation_railway"])
-    pool("works",["rail_station","mechanical_forge","cells"])
-    pool("city",["library","tomb","lower_court"])
+    living_railway(legacy).write("waystation_living_railway")
+    for role in ("power", "storage", "quarters"):
+        name = f"living_{role}"
+        living_rail_room(role).write(name)
+        pool(name, [name])
+    pool("start", ["waystation_living_railway"])
+    pool("works",["rail_station","mechanical_forge","cells","facility_warehouse_works"])
+    pool("city",["library","tomb","lower_court_cache"])
     j("tags/worldgen/biome/has_structure/ancient_waystation.json",{"replace":False,
         "values":["minecraft:windswept_hills","minecraft:windswept_gravelly_hills",
                   "minecraft:meadow","minecraft:grove","minecraft:stony_peaks","minecraft:jagged_peaks"]})
-    j("worldgen/structure/ancient_waystation.json",{"type":"riftbound:ancient_waystation",
-        "biomes":"#riftbound:has_structure/ancient_waystation","step":"surface_structures",
-        "spawn_overrides":{},"terrain_adaptation":"none","start_pool":"riftbound:ancient/start"})
-    j("worldgen/structure_set/ancient_waystations.json",{"structures":[{"structure":"riftbound:ancient_waystation","weight":1}],
+    j("worldgen/structure/ancient_waystation.json",{"type":"riftstrata:ancient_waystation",
+        "biomes":"#riftstrata:has_structure/ancient_waystation","step":"surface_structures",
+        "spawn_overrides":{},"terrain_adaptation":"none","start_pool":"riftstrata:ancient/start"})
+    j("worldgen/structure_set/ancient_waystations.json",{"structures":[{"structure":"riftstrata:ancient_waystation","weight":1}],
         "placement":{"type":"minecraft:random_spread","spacing":38,"separation":14,"salt":23841021,
           "exclusion_zone":{"other_set":"minecraft:ancient_cities","chunk_count":8}}})
     loot("supplies",[(1,[("redstone",3,1)]),(1,[("yellow_wool",3,1)]),(1,[("torch",4,1)])])
@@ -325,11 +409,65 @@ def main():
     loot("works",[(3,[("iron_ingot",3,4),("redstone",5,4),("copper_ingot",5,3),("piston",1,1),("repeater",1,2)])])
     loot("tomb",[(2,[("amethyst_shard",4,3),("gold_ingot",2,2),("book",2,3),("name_tag",1,1)])])
     j("advancements/ancient_waystation.json",{"criteria":{"arrival":{"trigger":"minecraft:location",
-        "conditions":{"player":{"location":{"structure":"riftbound:ancient_waystation"}}}}},
+        "conditions":{"player":{"location":{"structure":"riftstrata:ancient_waystation"}}}}},
         "display":{"icon":{"item":"minecraft:compass"},"title":"山下的档案 / The Archive Below",
             "description":"顺着羊毛线索找到地下驿站 / Follow the wool down to a forgotten waystation",
             "frame":"task","show_toast":True,"announce_to_chat":False,"hidden":False},
         "parent":"minecraft:adventure/root"})
+
+# These are committed author-owned inputs, outside this generator's write set.
+EXTERNAL_TEMPLATES = {
+    "facility_warehouse_works": "ea0aa5d2b29068db437b16d5931338b9f8c7253a01a150838134f179826e7aa6",
+    "lower_court_cache": "2bf733955ba1be26c265bf8f14220c8dee282e2baaf3ecffee58316a25b56b21",
+}
+
+
+def equivalent(path, old, new):
+    if old == new:
+        return True
+    if old is not None and path.endswith(".nbt"):
+        try:
+            # Equal raw NBT may have different DEFLATE bytes across zlib builds.
+            # Keep the existing compressed representation for saved-template parity.
+            return gzip.decompress(old) == gzip.decompress(new)
+        except (EOFError, OSError, zlib.error):
+            return False
+    return False
+
+
+def main():
+    parser = ArgumentParser(description=__doc__)
+    parser.add_argument("--write", action="store_true", help="write changed generator-owned assets")
+    args = parser.parse_args()
+    for name, expected in EXTERNAL_TEMPLATES.items():
+        path = ROOT / f"structures/ancient/{name}.nbt"
+        try:
+            actual = sha256(gzip.decompress(path.read_bytes())).hexdigest()
+            if actual != expected:
+                raise ValueError("uncompressed NBT does not match the reviewed template")
+        except (EOFError, OSError, ValueError, zlib.error) as exc:
+            parser.error(f"restore the committed Ancient input {path.name} first: {exc}")
+
+    global _pending
+    outputs = {}
+    _pending = outputs
+    try:
+        generate()
+    finally:
+        _pending = None
+
+    changes = []
+    for path, new in outputs.items():
+        dst = ROOT / path
+        old = dst.read_bytes() if dst.exists() else None
+        if not equivalent(path, old, new):
+            changes.append(path)
+    if changes and not args.write:
+        parser.error("generated asset differs (use --write for intentional edits): " + ", ".join(changes))
+    for path in changes:
+        write(path, outputs[path])
+    print(f"Ancient: {len(outputs)} generator-owned assets; {len(changes)} updated")
+
 
 if __name__=="__main__":
     main()

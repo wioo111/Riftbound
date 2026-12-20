@@ -10,12 +10,12 @@ import tempfile
 ROOT=Path(__file__).resolve().parents[2]
 ROUTES=[
     ('frost_sigil','froststone_guardian','minecraft:snowy_plains','0 27'),
-    ('worm_food','eater_of_worlds','riftbound:corruption','-90 -2'),
+    ('worm_food','eater_of_worlds','riftstrata:corruption','-90 -2'),
     ('sky_lure','rift_ray','minecraft:plains','0 27'),
     ('suspicious_lens','eye_of_cthulhu','minecraft:plains','0 -48'),
     ('slime_crown','king_slime','minecraft:swamp','0 27'),
     ('hostile_flare','deerclops','minecraft:snowy_plains','0 27'),
-    ('bloody_spine','brain_of_cthulhu','riftbound:crimson','0 27'),
+    ('bloody_spine','brain_of_cthulhu','riftstrata:crimson','0 27'),
     ('abyssal_conch','eidolon_wyrm','minecraft:deep_ocean','-90 8'),
     ('celestial_sigil','moon_lord',None,'0 0'),
     ('mechanical_worm','the_destroyer',None,'0 4')
@@ -46,7 +46,7 @@ def prepare(header,repeat,effects=False,spatial=False,side=False):
         'effect give @s night_vision infinite 0 true','effect give @s water_breathing infinite 0 true',
         'tp @s 8.5 120 8.5 0 27','forceload add -32 -32 47 47',
         'execute in minecraft:the_end run forceload add -16 -16 31 31',
-        *[f'item replace entity @s hotbar.{i} with riftbound:{item} 2' for i,(item,*_) in enumerate(ROUTES[:9])],
+        *[f'item replace entity @s hotbar.{i} with riftstrata:{item} 2' for i,(item,*_) in enumerate(ROUTES[:9])],
         'scoreboard objectives add qa dummy','scoreboard players set @s qa 0'])
     tick=['execute as @a[tag=!ritual_setup] at @s run function qa:setup','scoreboard players add @a qa 1']
     order=[0,2] if side else REPEAT if repeat else FULL
@@ -54,18 +54,18 @@ def prepare(header,repeat,effects=False,spatial=False,side=False):
         item,boss,biome,angle=ROUTES[i]
         prev=f',tag=seen{order[index-1]}' if index else ''
         tick.extend([f'execute as @a[tag=!ready{i},scores={{qa=40..}}{prev}] at @s run function qa:stage{i}',
-                     f'execute as @a[tag=ready{i},tag=!seen{i}] at @s if entity @e[type=riftbound:{boss},distance=..80] run function qa:seen{i}'])
+                     f'execute as @a[tag=ready{i},tag=!seen{i}] at @s if entity @e[type=riftstrata:{boss},distance=..80] run function qa:seen{i}'])
         seen=[f'tag @s add seen{i}',f'say RITUAL_ENTITY {boss}',
               'scoreboard players set @s qa '+(('-55' if effects else '-560') if i in REPEAT else '-70')]
         if i in (2,5) or effects and i in (0,3,4,6,8,9):
-            seen.append(f'tp @s ~ ~ ~ facing entity @e[type=riftbound:{boss},limit=1,sort=nearest] eyes')
+            seen.append(f'tp @s ~ ~ ~ facing entity @e[type=riftstrata:{boss},limit=1,sort=nearest] eyes')
         if effects and i in (0,2,4,5,6,8,9):
-            seen.append(f'tp @s 8.5 ~ 3.5 facing entity @e[type=riftbound:{boss},limit=1,sort=nearest] feet')
+            seen.append(f'tp @s 8.5 ~ 3.5 facing entity @e[type=riftstrata:{boss},limit=1,sort=nearest] feet')
         if spatial or side:
             if i==2: seen[2]='scoreboard players set @s qa -235'
-            if i in (7,8): seen.append(f'tp @s ~ ~ ~ facing entity @e[type=riftbound:{boss},limit=1,sort=nearest] eyes')
+            if i in (7,8): seen.append(f'tp @s ~ ~ ~ facing entity @e[type=riftstrata:{boss},limit=1,sort=nearest] eyes')
             if i==8: seen.append('tp @s 8.5 120 2.5 0 -10')
-            if side: seen.append(f'tp @s 16.5 120 11.5 facing entity @e[type=riftbound:{boss},limit=1,sort=nearest] feet')
+            if side: seen.append(f'tp @s 16.5 120 11.5 facing entity @e[type=riftstrata:{boss},limit=1,sort=nearest] feet')
         write(f'seen{i}',seen)
         cmds=[f'tag @s add ready{i}','kill @e[type=!minecraft:player]','time set '+('12000' if i==2 else '15000')]
         y=30 if i in (6,7) else 120
@@ -80,7 +80,7 @@ def prepare(header,repeat,effects=False,spatial=False,side=False):
             cmds.extend([end+'fill -5 119 -5 21 119 21 minecraft:end_stone',end+'setblock 8 119 8 minecraft:obsidian'])
             for x,z in [(7,8),(9,8),(8,7),(8,9)]: cmds.append(end+f'setblock {x} 119 {z} minecraft:purpur_block')
         cmds.extend([end+f'tp @s 8.5 {y} 8.5 {angle}',f'say RITUAL_STAGE {item}'])
-        cmds.extend(f'item replace entity @s hotbar.{slot} with riftbound:{item} 2' for slot in range(9))
+        cmds.extend(f'item replace entity @s hotbar.{slot} with riftstrata:{item} 2' for slot in range(9))
         write(f'stage{i}',cmds)
     if effects and not side:
         tick.extend(['execute as @a[tag=seen6,tag=!ready7,scores={qa=-46}] at @s run tp @s ~ ~ ~ ~180 0',

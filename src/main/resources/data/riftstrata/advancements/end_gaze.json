@@ -1,0 +1,28 @@
+{
+  "parent": "minecraft:adventure/root",
+  "display": {
+    "icon": {
+      "item": "riftstrata:night_iris"
+    },
+    "title": {
+      "translate": "riftstrata.eye.kill"
+    },
+    "description": {
+      "translate": "riftstrata.eye.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": true
+  },
+  "criteria": {
+    "kill": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "riftstrata:eye_of_cthulhu"
+        }
+      }
+    }
+  }
+}

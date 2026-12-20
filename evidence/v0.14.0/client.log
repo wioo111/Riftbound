@@ -1,5 +1,0 @@
-[10:32:07] [main/INFO] [ne.mi.fm.lo.mo.JarInJarDependencyLocator/]: Found 2 dependencies adding them to mods collection
-[10:32:19] [modloading-worker-0/INFO] [ne.mi.co.ForgeMod/FORGEMOD]: Forge mod loading, version 47.3.0, for MC 1.20.1 with MCP 20230612.114412
-[10:32:32] [Server thread/INFO] [minecraft/PlayerList]: Dev[local:E:1af59aa6] logged in with entity id 2 at (0.5, 64.0, 14.5)
-[10:32:32] [Render thread/INFO] [minecraft/AdvancementList]: Loaded 31 advancements
-[10:32:59] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved

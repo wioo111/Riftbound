@@ -1,0 +1,8 @@
+{
+  "type": "riftstrata:sunken_palace",
+  "biomes": "#riftstrata:has_structure/expansion_dungeons_ocean",
+  "step": "underground_structures",
+  "terrain_adaptation": "none",
+  "start_pool": "riftstrata:ancient/expansion_sunken_palace",
+  "spawn_overrides": {}
+}

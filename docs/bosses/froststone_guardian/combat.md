@@ -13,4 +13,4 @@
 | 震荡波 | 18、24、30；1–3、3–6、6–10 格；6、7、8 | 44 / 24 / 112 | 越过已结算环带，留意击退 |
 | 连续重击 | 12、26、45；两次扇形 5、5，末击圆形 9 | 60 / 26 / 124 | 退到 5 格外 |
 
-冰甲在生命不高于 78% 时可选。觉醒在生命不高于 120 且当前动作收完后起手。各打击事件的音效分派及命中以 [Encounter](../../../src/main/java/dev/riftbound/combat/Encounter.java)、[Action](../../../src/main/java/dev/riftbound/combat/Action.java) 和 [Strike](../../../src/main/java/dev/riftbound/combat/Strike.java) 为准。
+冰甲在生命不高于 78% 时可选。觉醒在生命不高于 120 且当前动作收完后起手。各打击事件的音效分派及命中以 [Encounter](../../../src/main/java/dev/riftstrata/combat/Encounter.java)、[Action](../../../src/main/java/dev/riftstrata/combat/Action.java) 和 [Strike](../../../src/main/java/dev/riftstrata/combat/Strike.java) 为准。

@@ -1,6 +1,6 @@
 """Command-driven physical rail probe on an explicitly isolated Forge world."""
 import time
-CART="riftbound_ancient_railqa"
+CART="riftstrata_ancient_railqa"
 
 def exercise(receipt,send,wait):
     r=receipt["railway"]

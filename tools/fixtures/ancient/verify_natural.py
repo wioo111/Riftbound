@@ -21,7 +21,7 @@ import zlib
 
 import nbtlib
 
-STRUCTURE = "riftbound:ancient_waystation"
+STRUCTURE = "riftstrata:ancient_waystation"
 JAVA_MASK = (1<<48)-1
 
 def seeded_draw(state, bound):
@@ -113,7 +113,7 @@ def record_structure(instance,seed,origin):
     names=[str(child.get("pool_element",{}).get("location","")) for child in children]
     assert len(names) in (1,2,3),names
     root_name=names[0]
-    preserved,railway="riftbound:ancient/waystation","riftbound:ancient/waystation_railway"
+    preserved,railway="riftstrata:ancient/waystation","riftstrata:ancient/waystation_railway"
     if root_name not in (preserved,railway):
         raise RuntimeError(f"Unexpected saved Ancient starter template: {root_name}")
     bb=children[0]["BB"]
@@ -153,7 +153,7 @@ def record_structure(instance,seed,origin):
     for pos in ((19,1,3),(19,2,3),(19,1,9),(19,2,9)):check(root,pos,"minecraft:air",{})
     for pos in ((17,1,6),(22,1,7)):check(root,pos,"minecraft:barrel",{"facing":"up"})
     for piece,name in zip(children,names):
-        if name == "riftbound:ancient/lower_court":
+        if name == "riftstrata:ancient/lower_court":
             check(piece,(4,2,8),"minecraft:spruce_stairs",
                   {"facing":facing(piece,"south"),"half":"bottom","shape":"straight","waterlogged":"false"})
     candidate=dict(seed=seed,locate_block=list(origin),start_chunk=[x,z],well=transform(root,marker),

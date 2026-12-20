@@ -10,8 +10,8 @@ from pathlib import Path
 import nbtlib
 
 EXPECTED = {
-    "riftbound:corruption_rift": {"riftbound:corruption_seal", "minecraft:crying_obsidian", "minecraft:ladder"},
-    "riftbound:crimson_nest": {"minecraft:spawner", "minecraft:red_mushroom_block", "minecraft:ladder"},
+    "riftstrata:corruption_rift": {"riftstrata:corruption_seal", "minecraft:crying_obsidian", "minecraft:ladder"},
+    "riftstrata:crimson_nest": {"minecraft:spawner", "minecraft:red_mushroom_block", "minecraft:ladder"},
 }
 
 
@@ -47,8 +47,8 @@ def main():
     a = p.parse_args()
     # Never infer a missing world or accept someone's normal playthrough by accident.
     world = a.world.resolve(strict=True)
-    if not (world / ".riftbound-qa").is_file():
-        raise SystemExit("Only an isolated world explicitly marked with .riftbound-qa is accepted")
+    if not (world / ".riftstrata-qa").is_file():
+        raise SystemExit("Only an isolated world explicitly marked with .riftstrata-qa is accepted")
     centerx, centerz = a.locate_x // 16, a.locate_z // 16
     starts, full, palettes = [], [], set()
     for cx in range(centerx - 2, centerx + 3):

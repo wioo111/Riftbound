@@ -28,11 +28,11 @@ def compare(old,new):
             else: raise AssertionError(n)
         print('PASS all',len(names),'old assets and data entries preserved, including',
               sum(n.endswith('.png') for n in names),'decoded textures')
-        atlas=json.loads(b.read('assets/riftbound/animations/arrivals.animation.json'))['animations']
+        atlas=json.loads(b.read('assets/riftstrata/animations/arrivals.animation.json'))['animations']
         assert len(atlas)==10
         hashes=set()
         for key,clip in atlas.items():
-            audio=b.read('assets/riftbound/sounds/'+key.replace('.','_')+'.ogg')
+            audio=b.read('assets/riftstrata/sounds/'+key.replace('.','_')+'.ogg')
             assert audio.startswith(b'OggS') and audio[39]==1 and int.from_bytes(audio[40:44],'little')==44100
             pcm=array.array('h',subprocess.check_output(['ffmpeg','-v','error','-i','pipe:0','-f','s16le','-'],input=audio))
             hashes.add(hashlib.sha256(pcm.tobytes()).digest())

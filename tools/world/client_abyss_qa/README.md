@@ -10,7 +10,7 @@ From the repository root (PowerShell):
     javac --release 17 -d .local/abyss-qa/classes tools/world/client_abyss_qa/ProgressionProbe.java tools/world/client_abyss_qa/ProgressionRecording.java
     jar cfm .local/abyss-qa/input-probe.jar tools/world/client_abyss_qa/manifest.mf -C .local/abyss-qa/classes .
 
-Use actual locally installed Forge fixture, Java, assets, and GeckoLib paths in the following launcher command. These are shell variables which must be set by the operator. The last positional argument is the verified candidate Riftbound JAR. Run the launcher in one terminal and the driver in another.
+Use actual locally installed Forge fixture, Java, assets, and GeckoLib paths in the following launcher command. These are shell variables which must be set by the operator. The last positional argument is the verified candidate Riftstrata JAR. Run the launcher in one terminal and the driver in another.
 
     python -B tools/world/client_abyss_qa/launch_abyss.py --forge-fixture $ForgeFixture --assets $Assets --java $Java --geckolib $Gecko --instance .local/abyss-qa/client --world-source $DisposableWorld --agent .local/abyss-qa/input-probe.jar $Candidate --launch
     python -u -B tools/world/client_abyss_qa/drive_abyss_survival.py --world $DisposableWorld --anchor $NaturalReceipt --client .local/abyss-qa/client --capture

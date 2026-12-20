@@ -1,4 +1,4 @@
-import dev.riftbound.moon.MoonAnatomy;
+import dev.riftstrata.moon.MoonAnatomy;
 
 public final class MoonAnatomyTest {
     private static int assertions;

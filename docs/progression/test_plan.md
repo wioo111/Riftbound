@@ -23,12 +23,12 @@
 ```powershell
 python tools/verify_bosses.py build
 python tools/verify_bosses.py history
-python tools/check_progression.py build/libs/riftbound-0.7.0.jar
+python tools/check_progression.py build/libs/riftstrata-0.7.0.jar
 python tools/fixtures/progression/sample_world.py <world1> <world2> <world3>
 ```
 
-生成抽样脚本使用 `nbtlib` 解析存档。客户端探针需要专用实例根目录下的空文件 `riftbound-progression-test`，将 `ProgressionProbe.java` 和 `ProgressionRecording.java` 用 Java 17 编译并打成 `Premain-Class: ProgressionProbe` 的外置 agent JAR，启动时使用 `-javaagent:probe.jar` 并输出 `probe-console.log`。启动旧档副本后可运行 `drive.py <实例> growth` 与 `drive.py <实例> reload`。测试会修改这个实例中的玩家、游戏规则及地形。
+生成抽样脚本使用 `nbtlib` 解析存档。客户端探针需要专用实例根目录下的空文件 `riftstrata-progression-test`，将 `ProgressionProbe.java` 和 `ProgressionRecording.java` 用 Java 17 编译并打成 `Premain-Class: ProgressionProbe` 的外置 agent JAR，启动时使用 `-javaagent:probe.jar` 并输出 `probe-console.log`。启动旧档副本后可运行 `drive.py <实例> growth` 与 `drive.py <实例> reload`。测试会修改这个实例中的玩家、游戏规则及地形。
 
 可运行 `drive.py <实例> portal` 利用独立测试区的真实末地出口复测。录像使用 `record_start` 和 `record_stop` 指令启动外置探针帧采集，FFmpeg 写入无声 MP4。
 
-[安装包及运行文件索引](../../evidence/v0.7.0/README.md)。
+[安装包及运行文件索引](https://github.com/wioo111/Riftstrata/blob/9c46ddda4fd68f3d28eccf7d44c10ac23c1053d6fce0995cc22f71ca63dd5088/evidence/v0.7.0/README.md)。

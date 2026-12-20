@@ -1,0 +1,28 @@
+{
+  "parent": "minecraft:adventure/root",
+  "display": {
+    "icon": {
+      "item": "riftstrata:neural_tissue"
+    },
+    "title": {
+      "translate": "riftstrata.brain.kill"
+    },
+    "description": {
+      "translate": "riftstrata.brain.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": true
+  },
+  "criteria": {
+    "kill": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "riftstrata:brain_of_cthulhu"
+        }
+      }
+    }
+  }
+}

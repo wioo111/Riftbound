@@ -81,7 +81,7 @@ for side,k in [('left',1),('right',-1)]:
             part(j,6,12,66,3,2,6,'star')
             part(j,8,12,61,2,1,7,'stripe',0,-25,0)
 
-desc=dict(identifier='geometry.riftbound.rift_ray',texture_width=N,texture_height=N,
+desc=dict(identifier='geometry.riftstrata.rift_ray',texture_width=N,texture_height=N,
           visible_bounds_width=14,visible_bounds_height=10,visible_bounds_offset=[0,1,0])
 save('geo/rift_ray.geo.json',{'format_version':'1.12.0','minecraft:geometry':[dict(description=desc,bones=list(bones.values()))]})
 for gold in [False,True]:

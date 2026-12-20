@@ -1,0 +1,33 @@
+{
+  "parent": "minecraft:adventure/root",
+  "display": {
+    "icon": {
+      "item": "riftstrata:destroyer_prism"
+    },
+    "title": {
+      "translate": "riftstrata.destroyer.title"
+    },
+    "description": {
+      "translate": "riftstrata.destroyer.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": true
+  },
+  "criteria": {
+    "kill": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "riftstrata:the_destroyer"
+        }
+      }
+    }
+  },
+  "rewards": {
+    "recipes": [
+      "riftstrata:prism_lance"
+    ]
+  }
+}

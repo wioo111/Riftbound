@@ -9,7 +9,7 @@ from zipfile import ZipFile
 from generate_ancient import SUBFLOOR
 import sys
 
-BASE = Path("src/main/resources/data/riftbound")
+BASE = Path("src/main/resources/data/riftstrata")
 BLOCKING = {"deepslate_bricks","deepslate_tiles","cobbled_deepslate","cut_copper","dispenser",
             "barrel","bookshelf","chiseled_bookshelf","iron_door","chiseled_deepslate","ochre_froglight"}
 PLAYER_HEADROOM = 2
@@ -55,7 +55,7 @@ def main():
         nonlocal count
         payload=(BASE/x).read_bytes()
         if jar:
-            assert payload==jar.read("data/riftbound/"+x),x
+            assert payload==jar.read("data/riftstrata/"+x),x
         count+=1
         return payload
     def js(x):
@@ -75,12 +75,12 @@ def main():
     structure=js("worldgen/structure/ancient_waystation")
     placement=js("worldgen/structure_set/ancient_waystations")["placement"]
     biomes=js("tags/worldgen/biome/has_structure/ancient_waystation")
-    assert structure["type"]=="riftbound:ancient_waystation"
-    assert structure["start_pool"]=="riftbound:ancient/start"
+    assert structure["type"]=="riftstrata:ancient_waystation"
+    assert structure["start_pool"]=="riftstrata:ancient/start"
     assert structure["terrain_adaptation"]=="none"
     if jar:
-        assert "dev/riftbound/world/ancient/AncientWaystationStructure.class" in jar.namelist()
-    assert structure["biomes"]=="#riftbound:has_structure/ancient_waystation"
+        assert "dev/riftstrata/world/ancient/AncientWaystationStructure.class" in jar.namelist()
+    assert structure["biomes"]=="#riftstrata:has_structure/ancient_waystation"
     assert not biomes["replace"] and all("ocean" not in n and "deep_dark" not in n for n in biomes["values"])
     assert (placement["spacing"],placement["separation"],placement["salt"])==(38,14,23841021)
     assert placement["exclusion_zone"]=={"other_set":"minecraft:ancient_cities","chunk_count":8}
@@ -96,11 +96,11 @@ def main():
         pool=js("worldgen/template_pool/ancient/"+name)
         assert pool["fallback"]=="minecraft:empty"
         actual_locations=[v["element"]["location"] for v in pool["elements"]]
-        assert "riftbound:ancient/waystation" not in actual_locations
+        assert "riftstrata:ancient/waystation" not in actual_locations
         if name=="start":
-            assert actual_locations==["riftbound:ancient/waystation_railway"]
+            assert actual_locations==["riftstrata:ancient/waystation_railway"]
         else:
-            assert "riftbound:ancient/waystation_railway" not in actual_locations
+            assert "riftstrata:ancient/waystation_railway" not in actual_locations
         for item in pool["elements"]:
             elem=item["element"]
             assert elem["projection"]=="rigid" and elem["processors"]=="minecraft:empty"
@@ -108,18 +108,18 @@ def main():
             size,blocks=template(label)
             assert size == [25,35,15] if name=="start" else all(n<=25 for n in size)
             if name!="start":
-                assert sum(b[0]=="jigsaw" and b[2].get("name")=="riftbound:ancient/entry" for b in blocks.values())==1
+                assert sum(b[0]=="jigsaw" and b[2].get("name")=="riftstrata:ancient/entry" for b in blocks.values())==1
                 assert any(b[0]=="barrel" for b in blocks.values())
             for b in blocks.values():
                 if "LootTable" in b[2]:all_tables.add(b[2]["LootTable"])
             generated[label]=blocks
     assert len(generated)==7
     for t in all_tables:
-        assert t.startswith("riftbound:chests/ancient/")
+        assert t.startswith("riftstrata:chests/ancient/")
         loot=js("loot_tables/"+t.split(":")[1])
         for pool in loot["pools"]:
             assert all(row["name"].startswith("minecraft:") for row in pool["entries"])
-    assert js("advancements/ancient_waystation")["criteria"]["arrival"]["conditions"]["player"]["location"]["structure"]=="riftbound:ancient_waystation"
+    assert js("advancements/ancient_waystation")["criteria"]["arrival"]["conditions"]["player"]["location"]["structure"]=="riftstrata:ancient_waystation"
     actual=generated["waystation_railway"]
     root={(x,y-SUBFLOOR,z):v for (x,y,z),v in actual.items() if y>=SUBFLOOR}
     def mouth_reaches_ground(height, snow):
@@ -166,8 +166,8 @@ def main():
     assert root[15,1,7][2]["Items"]==[{"Slot":0,"id":"minecraft:arrow","Count":3}]
     assert root[17,1,7][0]=="air" and root[17,0,7][0]=="cut_copper"
     assert root[18,1,7][0]=="cut_copper" and root[19,1,7][0]=="iron_door"
-    assert root[17,1,6][2]["LootTable"]=="riftbound:chests/ancient/supplies"
-    assert root[22,1,7][2]["LootTable"]=="riftbound:chests/ancient/archive"
+    assert root[17,1,6][2]["LootTable"]=="riftstrata:chests/ancient/supplies"
+    assert root[22,1,7][2]["LootTable"]=="riftstrata:chests/ancient/archive"
     def walk(goal, solid):
         q=deque([(11,19,6)]); seen=set(q)
         while q:

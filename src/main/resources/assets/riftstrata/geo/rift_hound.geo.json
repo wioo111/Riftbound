@@ -1,0 +1,579 @@
+{
+  "format_version": "1.12.0",
+  "minecraft:geometry": [
+    {
+      "description": {
+        "identifier": "geometry.rift_hound",
+        "texture_width": 128,
+        "texture_height": 128,
+        "visible_bounds_width": 2.7,
+        "visible_bounds_height": 1.8,
+        "visible_bounds_offset": [
+          0,
+          0.6,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "root",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": []
+        },
+        {
+          "name": "shoulder",
+          "pivot": [
+            0,
+            9,
+            -4
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -5,
+                5,
+                -8
+              ],
+              "size": [
+                10,
+                8,
+                10
+              ],
+              "uv": [
+                0,
+                0
+              ]
+            },
+            {
+              "origin": [
+                -4,
+                10,
+                -5
+              ],
+              "size": [
+                8,
+                4,
+                10
+              ],
+              "uv": [
+                41,
+                0
+              ]
+            }
+          ],
+          "parent": "root"
+        },
+        {
+          "name": "haunch",
+          "pivot": [
+            0,
+            8,
+            2
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -4,
+                5,
+                0
+              ],
+              "size": [
+                8,
+                7,
+                9
+              ],
+              "uv": [
+                78,
+                0
+              ]
+            }
+          ],
+          "parent": "shoulder"
+        },
+        {
+          "name": "head",
+          "pivot": [
+            0,
+            10,
+            -6
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -4,
+                8,
+                -13
+              ],
+              "size": [
+                8,
+                6,
+                7
+              ],
+              "uv": [
+                0,
+                19
+              ]
+            },
+            {
+              "origin": [
+                -3,
+                8,
+                -16
+              ],
+              "size": [
+                6,
+                3,
+                5
+              ],
+              "uv": [
+                31,
+                19
+              ]
+            },
+            {
+              "origin": [
+                -4,
+                10,
+                -13
+              ],
+              "size": [
+                2,
+                1,
+                2
+              ],
+              "uv": [
+                100,
+                19
+              ]
+            },
+            {
+              "origin": [
+                -4,
+                12,
+                -10
+              ],
+              "size": [
+                2,
+                6,
+                3
+              ],
+              "uv": [
+                109,
+                19
+              ],
+              "rotation": [
+                24,
+                0,
+                20
+              ],
+              "pivot": [
+                0,
+                10,
+                -6
+              ]
+            },
+            {
+              "origin": [
+                2,
+                10,
+                -13
+              ],
+              "size": [
+                2,
+                1,
+                2
+              ],
+              "uv": [
+                52,
+                33
+              ]
+            },
+            {
+              "origin": [
+                2,
+                12,
+                -10
+              ],
+              "size": [
+                2,
+                6,
+                3
+              ],
+              "uv": [
+                61,
+                33
+              ],
+              "rotation": [
+                24,
+                0,
+                -20
+              ],
+              "pivot": [
+                0,
+                10,
+                -6
+              ]
+            }
+          ],
+          "parent": "shoulder"
+        },
+        {
+          "name": "jaw",
+          "pivot": [
+            0,
+            9,
+            -11
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -3,
+                6,
+                -16
+              ],
+              "size": [
+                6,
+                2,
+                6
+              ],
+              "uv": [
+                54,
+                19
+              ]
+            },
+            {
+              "origin": [
+                -3,
+                8,
+                -15
+              ],
+              "size": [
+                1,
+                2,
+                2
+              ],
+              "uv": [
+                120,
+                19
+              ]
+            },
+            {
+              "origin": [
+                1,
+                8,
+                -15
+              ],
+              "size": [
+                1,
+                2,
+                2
+              ],
+              "uv": [
+                72,
+                33
+              ]
+            }
+          ],
+          "parent": "head"
+        },
+        {
+          "name": "tail",
+          "pivot": [
+            0,
+            8,
+            8
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -1,
+                7,
+                8
+              ],
+              "size": [
+                2,
+                3,
+                8
+              ],
+              "uv": [
+                79,
+                19
+              ],
+              "rotation": [
+                17,
+                0,
+                0
+              ],
+              "pivot": [
+                0,
+                8,
+                8
+              ]
+            }
+          ],
+          "parent": "haunch"
+        },
+        {
+          "name": "left_fore",
+          "pivot": [
+            -3,
+            7,
+            -5
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -4,
+                1,
+                -6
+              ],
+              "size": [
+                2,
+                6,
+                3
+              ],
+              "uv": [
+                0,
+                33
+              ],
+              "rotation": [
+                -10,
+                0,
+                0
+              ],
+              "pivot": [
+                -3,
+                7,
+                -5
+              ]
+            }
+          ],
+          "parent": "shoulder"
+        },
+        {
+          "name": "left_fore_paw",
+          "pivot": [
+            -3,
+            2,
+            -5
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -4.5,
+                0,
+                -7
+              ],
+              "size": [
+                3,
+                2,
+                4
+              ],
+              "uv": [
+                11,
+                33
+              ]
+            }
+          ],
+          "parent": "left_fore"
+        },
+        {
+          "name": "left_hind",
+          "pivot": [
+            -3,
+            7,
+            6
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -4,
+                1,
+                5
+              ],
+              "size": [
+                2,
+                6,
+                3
+              ],
+              "uv": [
+                26,
+                33
+              ],
+              "rotation": [
+                15,
+                0,
+                0
+              ],
+              "pivot": [
+                -3,
+                7,
+                6
+              ]
+            }
+          ],
+          "parent": "haunch"
+        },
+        {
+          "name": "left_hind_paw",
+          "pivot": [
+            -3,
+            2,
+            6
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -4.5,
+                0,
+                4
+              ],
+              "size": [
+                3,
+                2,
+                4
+              ],
+              "uv": [
+                37,
+                33
+              ]
+            }
+          ],
+          "parent": "left_hind"
+        },
+        {
+          "name": "right_fore",
+          "pivot": [
+            3,
+            7,
+            -5
+          ],
+          "cubes": [
+            {
+              "origin": [
+                2,
+                1,
+                -6
+              ],
+              "size": [
+                2,
+                6,
+                3
+              ],
+              "uv": [
+                79,
+                33
+              ],
+              "rotation": [
+                -10,
+                0,
+                0
+              ],
+              "pivot": [
+                3,
+                7,
+                -5
+              ]
+            }
+          ],
+          "parent": "shoulder"
+        },
+        {
+          "name": "right_fore_paw",
+          "pivot": [
+            3,
+            2,
+            -5
+          ],
+          "cubes": [
+            {
+              "origin": [
+                1.5,
+                0,
+                -7
+              ],
+              "size": [
+                3,
+                2,
+                4
+              ],
+              "uv": [
+                90,
+                33
+              ]
+            }
+          ],
+          "parent": "right_fore"
+        },
+        {
+          "name": "right_hind",
+          "pivot": [
+            3,
+            7,
+            6
+          ],
+          "cubes": [
+            {
+              "origin": [
+                2,
+                1,
+                5
+              ],
+              "size": [
+                2,
+                6,
+                3
+              ],
+              "uv": [
+                105,
+                33
+              ],
+              "rotation": [
+                15,
+                0,
+                0
+              ],
+              "pivot": [
+                3,
+                7,
+                6
+              ]
+            }
+          ],
+          "parent": "haunch"
+        },
+        {
+          "name": "right_hind_paw",
+          "pivot": [
+            3,
+            2,
+            6
+          ],
+          "cubes": [
+            {
+              "origin": [
+                1.5,
+                0,
+                4
+              ],
+              "size": [
+                3,
+                2,
+                4
+              ],
+              "uv": [
+                0,
+                43
+              ]
+            }
+          ],
+          "parent": "right_hind"
+        }
+      ]
+    }
+  ]
+}

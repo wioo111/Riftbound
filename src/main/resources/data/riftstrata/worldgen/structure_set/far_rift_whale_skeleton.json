@@ -1,0 +1,4 @@
+{
+  "structures": [{"structure": "riftstrata:far_rift/sites/whale_skeleton", "weight": 1}],
+  "placement": {"type": "minecraft:random_spread", "spacing": 34, "separation": 14, "salt": 116630173}
+}

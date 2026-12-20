@@ -16,7 +16,7 @@ effect give @s minecraft:resistance infinite 3 true
 effect give @s minecraft:instant_health 1 3 true
 effect give @s minecraft:saturation infinite 0 true
 clear @s
-item replace entity @s weapon.mainhand with riftbound:worm_food 2
+item replace entity @s weapon.mainhand with riftstrata:worm_food 2
 item replace entity @s armor.chest with minecraft:iron_chestplate
 item replace entity @s armor.legs with minecraft:iron_leggings
 say WORM_READY

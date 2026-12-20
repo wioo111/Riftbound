@@ -9,10 +9,10 @@ import sys
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"ancient"))
 from verify_natural import Regions
 
-TARGETS=("riftbound:corruption","riftbound:crimson")
-SITES=("riftbound:corruption_rift","riftbound:crimson_nest")
+TARGETS=("riftstrata:corruption","riftstrata:crimson")
+SITES=("riftstrata:corruption_rift","riftstrata:crimson_nest")
 MARKERS={
-    SITES[0]: ((15,2,13,"riftbound:corruption_seal"),(10,23,7,"minecraft:ladder")),
+    SITES[0]: ((15,2,13,"riftstrata:corruption_seal"),(10,23,7,"minecraft:ladder")),
     SITES[1]: ((15,5,15,"minecraft:chiseled_red_sandstone"),(8,21,10,"minecraft:ladder"),
                 (22,21,20,"minecraft:ladder"),(6,6,13,"minecraft:chest")),
 }
@@ -71,7 +71,7 @@ def anchor_structure(reg,cx,cz,name):
 
 
 def inspect(world,kind,x,z):
-    assert (world/".riftbound-biome-qa").is_file(),"Not a dedicated biome QA world"
+    assert (world/".riftstrata-biome-qa").is_file(),"Not a dedicated biome QA world"
     reg=Regions(world/"region")
     cx,cz=x//16,z//16
     allcells={}

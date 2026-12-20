@@ -1,4 +1,4 @@
-import dev.riftbound.combat.WormPath;
+import dev.riftstrata.combat.WormPath;
 import java.lang.management.ManagementFactory;
 import java.util.*;
 
