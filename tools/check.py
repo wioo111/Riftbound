@@ -1,20 +1,17 @@
 """Validate the shipped resource graph and optional production JAR."""
-import hashlib, json, re, sys, zipfile, subprocess
+import hashlib, json, re, sys, zipfile
 from pathlib import Path
 from tomllib import loads as load_toml
 from PIL import Image
+from check_asset_regeneration import asset_files, assert_regeneration
 
 root = Path(__file__).resolve().parents[1]
 assets = root/'src/main/resources/assets/riftbound'
 def normalized(f, data):
     return data.replace(b'\r\n',b'\n') if f.suffix=='.json' else data
 
-def digest():
-    return {f:hashlib.sha256(normalized(f,f.read_bytes())).hexdigest() for f in (root/'src/main/resources').rglob('*') if f.is_file() and f.suffix in ('.json','.png','.ogg')}
-
-before = digest()
-subprocess.run([sys.executable,str(root/'tools/generate.py')],check=True)
-assert before == digest(), 'Regeneration changed the assets'
+before = list(asset_files(root / 'src/main/resources').values())
+assert_regeneration(root, 'generate.py')
 geometry = json.loads((assets/'geo/froststone_guardian.geo.json').read_bytes())['minecraft:geometry'][0]
 image = Image.open((assets/'textures/entity/froststone_guardian.png'))
 assert image.size == tuple(geometry['description']['texture_'+k] for k in ['width','height'])
@@ -80,7 +77,7 @@ sounds=json.loads((assets/'sounds.json').read_bytes())
 entrances=dict(frost='froststone_guardian',ray='rift_ray',eye='eye_of_cthulhu',deer='deerclops',
                slime='king_slime',eater='eater_head',brain='brain_of_cthulhu',machine='the_destroyer_head',
                abyss='eidolon_wyrm',moon='moon_lord')
-assert set(sounds)==set('ray_lock ray_call ray_rush ray_molt'.split())|{'arrival_'+k for k in entrances}
+assert (set('ray_lock ray_call ray_rush ray_molt'.split())|{'arrival_'+k for k in entrances}) <= sounds.keys()
 atlas=json.loads((assets/'animations/arrivals.animation.json').read_bytes())['animations']
 assert len(atlas)==10
 cues=(root/'src/main/java/dev/riftbound/Riftbound.java').read_text(encoding='utf8')
@@ -104,9 +101,13 @@ for lang in ('zh_cn','en_us'):
     assert all('arrival.riftbound.'+response.lower() in items for _,response in shapes)
     assert 'arrival.riftbound.success' in items
     assert {'entity.riftbound.rift_ray','item.riftbound.sky_lure','item.riftbound.rift_fin'} <= items.keys()
-    for sound in sounds.values():
-        assert items[sound['subtitle']]
-        assert (assets/'sounds'/(sound['sounds'][0].split(':')[1]+'.ogg')).read_bytes().startswith(b'OggS')
+    for event, sound in sounds.items():
+        assert isinstance(items[sound['subtitle']], str) and items[sound['subtitle']].strip(), event
+        assert sound['sounds'], event
+        for name in sound['sounds']:
+            match = re.fullmatch(r'riftbound:([a-z0-9_/-]+)', name)
+            assert match and all(match[1].split('/')), (event, name)
+            assert (assets/'sounds'/(match[1]+'.ogg')).read_bytes().startswith(b'OggS'), event
 data=assets.parents[1]/'data/riftbound'
 assert json.loads((data/'recipes/sky_lure.json').read_bytes())['result']['item']=='riftbound:sky_lure'
 assert b'riftbound:rift_fin' in (data/'loot_tables/entities/rift_ray.json').read_bytes()

@@ -1,6 +1,7 @@
 """Authoring source for the progression pixel art, block geometry, and data pack."""
 from pathlib import Path
 import json
+from locale_source import read_locales
 from PIL import Image, ImageDraw
 
 ROOT = Path(__file__).resolve().parents[1] / "src/main/resources"
@@ -308,9 +309,9 @@ STRINGS = {
 
 
 def languages():
+    locales = read_locales(ASSETS)
     for lang, index in (("zh_cn", 0), ("en_us", 1)):
-        path = ASSETS / "lang" / (lang + ".json")
-        strings = json.loads(path.read_bytes())
+        strings = locales[lang]
         strings.update({key: names[index] for key, names in STRINGS.items()})
         for kind, title in (("mana", ("魔力", "Mana")), ("mana_regeneration", ("魔力再生", "Mana Regeneration")),
                             ("mana_expansion", ("魔力扩容", "Mana Expansion"))):

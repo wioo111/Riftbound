@@ -1,8 +1,8 @@
 """Moon Lord anatomy and packaged asset checks; runtime Forge/client evidence is separate."""
 from pathlib import Path
 from PIL import Image
+from check_asset_regeneration import assert_regeneration
 from tempfile import TemporaryDirectory
-import hashlib
 import json
 import os
 import subprocess
@@ -17,7 +17,6 @@ DEV = ROOT / ".local"
 DEV.mkdir(exist_ok=True)
 
 def load(path): return json.loads(path.read_text(encoding="utf-8"))
-def digest(path): return hashlib.sha256(path.read_bytes()).hexdigest()
 
 def resources():
     files = []
@@ -84,10 +83,7 @@ def resources():
         assert all(key in load(p) for key in ("entity.riftbound.moon_true_eye","entity.riftbound.moon_lord",
             "item.riftbound.celestial_sigil","item.riftbound.lunar_ward","item.riftbound.luminite_shard",
             "riftbound.moon.end_only","riftbound.moon.space","riftbound.moon.ward_hint","riftbound.moon.kill"))
-    recorded={f:digest(f) for f in files}
-    env=dict(os.environ,PYTHONPATH=str(ROOT/"tools"),PYTHONDONTWRITEBYTECODE="1")
-    subprocess.run([sys.executable,str(ROOT/"tools/bosses/moon_lord.py")],env=env,check=True)
-    assert recorded=={f:digest(f) for f in files}, "Moon asset generation must be deterministic"
+    assert_regeneration(ROOT, 'bosses/moon_lord.py', selected=files)
     return files
 
 def geometry_logic():

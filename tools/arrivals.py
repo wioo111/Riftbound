@@ -5,6 +5,7 @@ from math import sin, pi, exp, tanh
 from pathlib import Path
 import array, json, random, subprocess, sys
 from rig import ASSETS, save
+from locale_source import read_locales
 
 # Each tuple is (start tick, Hz, end Hz, decay seconds, amplitude, noise mix).
 # Poses are in Blockbench degrees, sixteenths of a block and local scale factors.
@@ -106,9 +107,8 @@ if __name__=='__main__':
         if '--audio' in sys.argv: audio(ASSETS/'sounds'/(name+'.ogg'),ticks,voices)
     save('animations/arrivals.animation.json',dict(format_version='1.8.0',animations=atlas))
     save('sounds.json',sounds)
-    for lang in ('zh_cn','en_us'):
+    for lang, text in read_locales(ASSETS).items():
         file='lang/'+lang+'.json'
-        text=json.loads((ASSETS/file).read_bytes())
         for key,entry in clips.items(): text['riftbound.arrival_'+key]=entry[lang=='en_us']
         text['riftbound.attuned']=('已共鸣 · 开战获得 %1$s %2$s 秒' if lang=='zh_cn'
             else 'Attuned · Gain %1$s for %2$s seconds on summon')

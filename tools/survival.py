@@ -2,6 +2,9 @@
 from PIL import Image, ImageDraw
 from rig import ASSETS,save
 import json
+from locale_source import read_locales
+
+locales = read_locales(ASSETS)
 
 def data(path, obj):
     p=ASSETS.parents[1]/'data/riftbound'/(path+'.json')
@@ -223,7 +226,10 @@ for lang,strings in {
         ("riftbound.wyrm.kill","沉寂深渊","Silence of the Abyss"),
         ("riftbound.wyrm.desc","在深海击败成年幻海妖龙","Defeat an Adult Eidolon Wyrm in the deep ocean")]:
         texts[key]=zh if lang=='zh_cn' else en
-    save('lang/'+lang+'.json',texts)
+    # Keep manually authored/unowned keys in tracked order; owned values win.
+    locale = locales[lang]
+    locale.update(texts)
+    save('lang/'+lang+'.json',locale)
 
 def recipe(name,pattern,items):
     data('recipes/'+name,dict(type='minecraft:crafting_shaped',pattern=pattern,

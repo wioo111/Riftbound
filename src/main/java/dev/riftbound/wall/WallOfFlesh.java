@@ -135,12 +135,17 @@ public final class WallOfFlesh extends Monster implements GeoEntity {
                 signal(server,position().add(0,getBbHeight()*.82,0),telegraph,false);
             }
         }
+        boolean enteringSecondWindup=next.next().mode()==WallRules.Move.SECOND_WINDUP
+            && rhythm.mode()!=WallRules.Move.SECOND_WINDUP;
         rhythm=next.next();
         if (rhythm.mode()==WallRules.Move.RETREAT) {
             if (++retreatAge>=22) leave(server);
             return;
         }
         if (next.eyePulse()) shoot(server,false);
+        // The lower ray shares the original locked aim. Show its own clipped lane after the upper pulse.
+        if (enteringSecondWindup && telegraph!=null)
+            signal(server,position().add(0,getBbHeight()*.25,0),telegraph,false);
         if (next.secondPulse()) shoot(server,true);
         if (canMove && speed>0) move(MoverType.SELF,direction.scale(speed));
     }
