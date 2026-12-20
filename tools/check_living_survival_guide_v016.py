@@ -19,11 +19,11 @@ class GuideContract(unittest.TestCase):
         expected = {
             "ritual.overworld", "destroyer.wait_night", "ritual.non_peaceful", "ritual.stand",
             "destroyer.near", "destroyer.open_sky", "destroyer.stand_lamp", "destroyer.power_lamp",
-            "ritual.wait_for_chunks", "destroyer.spawn_space", "destroyer.retry",
+            "ritual.wait_for_chunks", "destroyer.face_inward", "destroyer.above_bottom", "destroyer.retry",
         }
         self.assertEqual({f"riftstrata.{key}" for key in expected}, set(names))
         moon = re.findall(r'fail\(player,\s*stack,\s*"([^"]+)"\)', sigil)
-        self.assertEqual({"go_end", "non_peaceful", "stand_obsidian", "altar_unloaded", "add_purpur", "near", "space"}, set(moon))
+        self.assertEqual({"go_end", "non_peaceful", "stand_obsidian", "altar_unloaded", "add_purpur", "near", "land_on_altar", "retry"}, set(moon))
         keys = names + ["riftstrata.moon." + key for key in moon]
         for lang in ("en_us", "zh_cn"):
             table = json.loads((LANG / f"{lang}.json").read_text(encoding="utf8"))
