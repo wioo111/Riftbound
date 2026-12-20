@@ -57,8 +57,12 @@ def verify_history(archive_root):
     """Use the historical scripts and inputs as a unit, without copying them to main."""
     try:
         root = archive_root.resolve(strict=True)
+        git_env = {k: v for k, v in os.environ.items() if not k.upper().startswith("GIT_")}
+
         def git(*args):
-            return subprocess.check_output(["git", "-C", str(root), *args], text=True, stderr=subprocess.DEVNULL).strip()
+            return subprocess.check_output(
+                ["git", "-C", str(root), *args], env=git_env, text=True, stderr=subprocess.DEVNULL,
+            ).strip()
         if Path(git("rev-parse", "--show-toplevel")).resolve() != root:
             raise ValueError("path must be the historic checkout root")
         if git("rev-parse", "HEAD") != HISTORY_REVISION:
@@ -71,8 +75,11 @@ def verify_history(archive_root):
     except (OSError, subprocess.CalledProcessError, ValueError) as error:
         raise ValueError(f"cannot use archive: {error}") from error
     print(f"Rechecking logs from {HISTORY_REVISION}. This does not run the current game build.", flush=True)
-    env = {**os.environ, "PYTHONDONTWRITEBYTECODE": "1", "PYTHONNOUSERSITE": "1"}
-    subprocess.run([sys.executable, "-I", "-B", str(runner), "history"], cwd=root, env=env, check=True)
+    env = {**os.environ, "PYTHONDONTWRITEBYTECODE": "1"}
+    # Use dependencies installed for the chosen Python (the original checks need Pillow).
+    # Do not pick up an unrelated PYTHONPATH from the current development workspace.
+    env.pop("PYTHONPATH", None)
+    subprocess.run([sys.executable, "-B", str(runner), "history"], cwd=root, env=env, check=True)
 
 
 def main():
