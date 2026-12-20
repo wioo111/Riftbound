@@ -2,7 +2,12 @@ package dev.riftbound.world.riftlife;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.network.syncher.*;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.Tag;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.Difficulty;
@@ -120,6 +125,31 @@ public final class VoidEel extends Monster implements GeoEntity {
         strike = windup = 0;
         cooldown = 70;
         entityData.set(STATE,0);
+    }
+
+    private static final String SAVED_ANCHOR = "VoidEelAnchor";
+    private static final ResourceKey<Level> ANCHOR_DIMENSION =
+        ResourceKey.create(Registries.DIMENSION, new ResourceLocation("riftbound", "far_rift"));
+
+    private boolean anchorStorageAllowed() {
+        return VoidEelAnchor.storageAllowed(!level().isClientSide, level().dimension().equals(ANCHOR_DIMENSION));
+    }
+
+    @Override public void addAdditionalSaveData(CompoundTag tag) {
+        super.addAdditionalSaveData(tag);
+        if (anchorStorageAllowed() && anchor != null) tag.putLong(SAVED_ANCHOR, anchor.asLong());
+        else tag.remove(SAVED_ANCHOR);
+    }
+
+    @Override public void readAdditionalSaveData(CompoundTag tag) {
+        super.readAdditionalSaveData(tag);
+        anchor = null;
+        if (!anchorStorageAllowed() || !tag.contains(SAVED_ANCHOR, Tag.TAG_LONG)) return;
+        BlockPos saved = BlockPos.of(tag.getLong(SAVED_ANCHOR));
+        if (VoidEelAnchor.local(saved.distSqr(blockPosition()),
+                !level().isOutsideBuildHeight(saved), level().getWorldBorder().isWithinBounds(saved)))
+            anchor = saved;
+        // No saved target, timers, movement state or world/chunk request.
     }
 
     @Override public boolean causeFallDamage(float distance, float multiplier, DamageSource source) { return false; }
