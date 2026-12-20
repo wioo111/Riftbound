@@ -1,24 +1,15 @@
-> **0.15.2** · [十位 Boss 的空间出场与裂隙鳐波浪](SUMMON_EFFECTS.md) · [实机分帧](https://github.com/wioo111/Riftstrata/blob/9c46ddda4fd68f3d28eccf7d44c10ac23c1053d6fce0995cc22f71ca63dd5088/evidence/v0.15.2/README.md)
+# 诸界断层 · 生存入门
 
-> **0.15.1** · [十种召唤光效和六种回应动作](SUMMON_EFFECTS.md)。出场结束时按动作给予短暂增益。
+这份指南承接已经验证的基础成长、首领和早期探索路线；当前扩展之处另见[世界扩展探索指南](world/EXPANSION_CANDIDATE_GUIDE.zh-CN.md)。历史版本的安装说明、截图和原始证据在[冻结档案](https://github.com/wioo111/Riftstrata/tree/9c46ddda4fd68f3d28eccf7d44c10ac23c1053d6fce0995cc22f71ca63dd5088)，不要混用不同版本的模组。
 
-> **0.15.0 开发候选**　[四处结构共鸣、十套出场与安装说明](ARRIVALS_0.15.md) · [测试与性能记录](https://github.com/wioo111/Riftstrata/blob/9c46ddda4fd68f3d28eccf7d44c10ac23c1053d6fce0995cc22f71ca63dd5088/evidence/v0.15.0/README.md)
-
-> **0.14.0 开发候选**　[十个 Boss 召唤条件、装置搭法与自然遭遇](SUMMONING_0.14.md) 已更新。下方 0.13.0 及更早版本链接和玩法按历史保留。
-
-# Riftstrata 新手指南（0.13.0 RC1）
-
-从安装、第一件武器，到十个 Boss 和四处探索路线。这份指南对应 [v0.13.0-rc.1](https://github.com/wioo111/Riftstrata/releases/tag/v0.13.0-rc.1)，使用原版生存玩法，不需要开启作弊。
-
-**直接上手：** [下载唯一 JAR](https://github.com/wioo111/Riftstrata/releases/download/v0.13.0-rc.1/riftstrata-0.13.0-complete.jar) · [安装](#安装只下一个-jar) · [第一天做什么](#第一天做什么) · [十个-boss](#十个-boss) · [四处探索路线](#四处探索路线) · [装备与魔力](#装备与魔力) · [22-条合成配方](#22-条合成配方)
+**直接上手：** [安装](#安装只下一个-jar) · [第一天做什么](#第一天做什么) · [十个 Boss](#十个-boss) · [装备与魔力](#装备与魔力)
 
 ## 安装：只下一个 JAR
 
-1. 启动器选择 **Minecraft Java 1.20.1、Forge 47.3.0、Java 17**。有独立实例的启动器，直接打开该实例的文件夹；原版 Windows 默认游戏目录可在运行框输入 `%APPDATA%\.minecraft`。
-2. 更新前把旧世界备份，关掉游戏，再把旧 Riftstrata JAR 移出该实例的 `mods`。只放一份 `riftstrata-0.13.0-complete.jar`。**不用解压**，包内已有 Riftstrata 所需的 GeckoLib。
-3. 先开一个**默认主世界、开启生成结构、普通难度**的生存档。老档可继续玩；新增结构版本、地下群系和生命水晶簇要去还没生成过的区块找。走过的地形不会被回填，拿空的旧箱不会刷新。
-
-如需核对文件，RC1 附件的 SHA-256 是 `b184b3c744c36c510c560c17d3fcbc39ec7e70025bb865985a39b32d451cdf43`。GitHub 上标的是预发布；未完成的性能与战斗验收不代表游戏中缺少这些 Boss，也不建议直接用唯一原档试更新。
+1. 在独立实例选择 **Minecraft Java 1.20.1、Forge 47.3.0、Java 17**。
+2. 当前更名候选尚未公开发布。拿到经验证的单一完整安装 JAR 时，只放一个 `riftstrata-<版本>-complete.jar` 至实例的 `mods`；无需解压或另装包内 GeckoLib。
+3. 先开一个默认主世界、开启生成结构、普通难度的新档。首次以生存进入，聊天栏会提醒你按默认的 **L** 打开原版进度里的「诸界断层新手指南」；三条提示可随时重看。
+4. **不要直接用新包加载迁移前的存档**。把完整旧档备份，在离线工具与适用范围正式核验后，只测试成功转换的副本；不确定版本就用旧档原来的包。已有地形不会重新生成，已开过的宝箱不会刷新。
 
 ## 第一天做什么
 
