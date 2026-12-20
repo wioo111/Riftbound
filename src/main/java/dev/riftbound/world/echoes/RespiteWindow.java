@@ -16,6 +16,13 @@ final class RespiteWindow {
                 && dx * dx + dz * dz <= RADIUS * RADIUS;
         }
     }
+    static boolean suppressCandidate(UUID candidate) {
+        // Vanilla assigns a random UUID when constructing each candidate.
+        // Ignore its two fixed variant bits; do not draw from Level.random.
+        long randomBits = candidate.getLeastSignificantBits() & 0x3fff_ffff_ffff_ffffL;
+        return randomBits % 3 == 0;
+    }
+
     private final ArrayList<Zone> zones = new ArrayList<>();
 
     boolean offer(UUID source, int x, int y, int z, long now) {

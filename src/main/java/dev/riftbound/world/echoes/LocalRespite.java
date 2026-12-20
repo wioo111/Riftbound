@@ -99,7 +99,7 @@ public final class LocalRespite {
                 || !Data.get(level).windows.covers(pos.getX(), pos.getY(), pos.getZ(), level.getGameTime())
                 || level.getChunkSource().getChunkNow(pos.getX() >> 4, pos.getZ() >> 4) == null
                 || level.canSeeSky(pos)) return;
-        if (level.getRandom().nextInt(3) == 0) event.setResult(Event.Result.DENY);
+        if (RespiteWindow.suppressCandidate(mob.getUUID())) event.setResult(Event.Result.DENY);
     }
 
     private static final class Data extends SavedData {
