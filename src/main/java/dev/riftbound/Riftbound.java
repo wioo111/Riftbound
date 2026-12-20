@@ -117,6 +117,7 @@ public final class Riftbound {
         var bus = FMLJavaModLoadingContext.get().getModEventBus();
         dev.riftbound.world.dungeon.SunkenPalaceStructure.register(bus);
         dev.riftbound.world.farrift.CollapsedPalaceStructure.register(bus);
+        dev.riftbound.world.farrift.StarlitObservatoryStructure.register(bus);
         dev.riftbound.matriarch.MatriarchContent.register(bus);
         dev.riftbound.boss.courtlord.CourtLordContent.register(bus);
         dev.riftbound.wall.WallContent.register(bus);
