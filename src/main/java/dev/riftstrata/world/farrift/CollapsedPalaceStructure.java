@@ -89,6 +89,12 @@ public final class CollapsedPalaceStructure extends Structure {
         return Optional.of(new GenerationStub(stub.position(),Either.right(builder)));
     }
 
+    private static boolean padFloor(int x,int z) { return x>=5&&x<=11&&z>=6&&z<=12; }
+    private static boolean bypassFloor(int x,int z) {
+        return x==8&&(z>=0&&z<=2||z>=16&&z<=18)
+            || z==2&&x>=9&&x<=11 || x==11&&z>=3&&z<=16 || z==16&&x>=9&&x<=10;
+    }
+
     // Also reject an overridden template that writes unsupported wings, blocks the
     // central arena, or injects entities. The resource ID alone is not a footprint.
     static boolean authoredFootprint(CompoundTag root) {
@@ -96,33 +102,39 @@ public final class CollapsedPalaceStructure extends Structure {
         var palette=root.getList("palette",Tag.TAG_COMPOUND);
         var blocks=root.getList("blocks",Tag.TAG_COMPOUND);
         if(palette.isEmpty()||blocks.size()<50||blocks.size()>80)return false;
-        int floors=0;boolean lamp=false;
+        int floors=0;boolean lamp=false,barrel=false;
         var seen=new HashSet<BlockPos>();
         for(int i=0;i<blocks.size();i++){
             var block=blocks.getCompound(i);var pos=block.getList("pos",Tag.TAG_INT);
             int state=block.getInt("state");
             if(pos.size()!=3||state<0||state>=palette.size())return false;
             int x=pos.getInt(0), y=pos.getInt(1), z=pos.getInt(2);
-            if(x<5||x>11||y<0||y>3||z<6||z>12||!seen.add(new BlockPos(x,y,z)))return false;
+            if(y<0||y>3||!(padFloor(x,z)||bypassFloor(x,z))||!seen.add(new BlockPos(x,y,z)))return false;
             String key=palette.getCompound(state).getString("Name");
             if(y==0){
                 if(!key.equals("minecraft:smooth_basalt"))return false;
                 floors++;
+            } else if(bypassFloor(x,z)){
+                return false; // The entire authored bypass stays clear.
             } else if(x==6&&y==1&&z==8){
                 if(!key.equals("minecraft:sea_lantern"))return false;
                 lamp=true;
-            } else if(!((z==6&&NORTH_RUBBLE.contains(key)) || (x==11&&y==1&&z==12&&key.equals("minecraft:barrel")))){
+            } else if(x==10&&y==1&&z==12&&key.equals("minecraft:barrel")){
+                if(!block.getCompound("nbt").getString("LootTable").equals("minecraft:chests/stronghold_corridor"))return false;
+                barrel=true;
+            } else if(z!=6||!NORTH_RUBBLE.contains(key)){
                 return false;
             }
         }
-        return floors==49&&lamp;
+        return floors==67&&lamp&&barrel;
     }
 
     enum Terrain { CLEAR, PAD_UNSUPPORTED, PAD_BLOCKED, TERRACE_BLOCKED }
     static Terrain terrain(BlockPos p,Rotation r,BiFunction<Integer,Integer,NoiseColumn> reader) {
-        // All 49 actual floor columns (not proxies on omitted decorative wings).
+        // Original 49 pad columns plus the 18 exact outer-bypass columns.
         int floor=p.getY();
-        for(int x=5;x<=11;x++)for(int z=6;z<=12;z++){
+        for(int x=5;x<=11;x++)for(int z=0;z<=18;z++){
+            if(!padFloor(x,z)&&!bypassFloor(x,z))continue;
             var spot=world(p,r,x,0,z);
             var col=reader.apply(spot.getX(),spot.getZ());
             if(!solid(col,floor)&&!(col.getBlock(floor).isAir()&&solid(col,floor-1)))return Terrain.PAD_UNSUPPORTED;
