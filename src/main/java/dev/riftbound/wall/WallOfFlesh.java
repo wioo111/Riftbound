@@ -1,6 +1,7 @@
 package dev.riftbound.wall;
 
 import java.util.UUID;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
@@ -144,8 +145,13 @@ public final class WallOfFlesh extends Monster implements GeoEntity {
         }
         if (next.eyePulse()) shoot(server,false);
         // The lower ray shares the original locked aim. Show its own clipped lane after the upper pulse.
-        if (enteringSecondWindup && telegraph!=null)
-            signal(server,position().add(0,getBbHeight()*.25,0),telegraph,false);
+        if (enteringSecondWindup && telegraph!=null) {
+            Vec3 lowMouth=position().add(0,getBbHeight()*.25,0);
+            Vec3 marked=signal(server,lowMouth,telegraph,false);
+            // Reuse the original warning for players with reduced particles.
+            if (targetable(quarry) && marked.distanceToSqr(lowMouth)>1.0e-8)
+                server.playSound(null,BlockPos.containing(lowMouth),WallContent.WARNING.get(),SoundSource.HOSTILE,.80f,.78f);
+        }
         if (next.secondPulse()) shoot(server,true);
         if (canMove && speed>0) move(MoverType.SELF,direction.scale(speed));
     }
