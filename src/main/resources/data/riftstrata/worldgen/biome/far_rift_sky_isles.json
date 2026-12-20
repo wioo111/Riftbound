@@ -1,6 +1,6 @@
 {
   "temperature": 0.64,
-  "downfall": 0.0,
+  "downfall": 0,
   "has_precipitation": false,
   "effects": {
     "fog_color": 4600925,
@@ -11,7 +11,7 @@
       "sound": "minecraft:ambient.cave",
       "tick_delay": 6000,
       "block_search_extent": 8,
-      "offset": 2.0
+      "offset": 2
     },
     "additions_sound": {
       "sound": {
@@ -31,7 +31,9 @@
     [],
     [],
     [],
-    [],
+    [
+      "riftstrata:far_rift_airstone"
+    ],
     []
   ],
   "spawners": {},
