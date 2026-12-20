@@ -56,6 +56,8 @@ public final class SunkenPalaceStructure extends Structure {
         var builder=stub.getPiecesBuilder();
         var pieces=builder.build().pieces();
         if(pieces.size()!=1 || !(pieces.get(0) instanceof PoolElementStructurePiece root)) return Optional.empty();
+        // This only reserves possible competing XZ envelopes; never asks for their chunks.
+        if (PalaceOceanReservations.blocksPalace(c,root.getBoundingBox(),root.getPosition(),root.getRotation())) return Optional.empty();
         int floor=root.getPosition().getY(), sea=c.chunkGenerator().getSeaLevel();
         if(floor < c.heightAccessor().getMinBuildHeight()+4 || floor+14>=sea) return Optional.empty();
         // Sample every fixed support/roof column; reject cave air, ridges/floors too high or any dry breach.
@@ -68,8 +70,9 @@ public final class SunkenPalaceStructure extends Structure {
         }
         // Both variant entrances and the common exit must have two adjacent swimmable lanes.
         // Strict superset means no unstable identifier inspection or generation re-roll.
-        if(!mouth(c,root,5,-1,-2,floor) || !mouth(c,root,13,-1,-2,floor)
-                || !mouth(c,root,9,23,24,floor)) return Optional.empty();
+        if(!mouth(c,root,PalaceOceanReservations.FRONT_A,PalaceOceanReservations.FRONT_NEAR,PalaceOceanReservations.FRONT_FAR,floor)
+                || !mouth(c,root,PalaceOceanReservations.FRONT_B,PalaceOceanReservations.FRONT_NEAR,PalaceOceanReservations.FRONT_FAR,floor)
+                || !mouth(c,root,PalaceOceanReservations.REAR,PalaceOceanReservations.REAR_NEAR,PalaceOceanReservations.REAR_FAR,floor)) return Optional.empty();
         return Optional.of(new GenerationStub(stub.position(),Either.right(builder)));
     }
 
