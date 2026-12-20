@@ -14,12 +14,16 @@ def build_palace(v):
     ent=5 if v==0 else 13
     for z,x in ((0,ent),(22,9)):
         a.box((x-1,1,z),(x+1,3,z),'water')
-        for dx in (-2,2): a.put(x+dx,2,z,'sea_lantern')
+        # Both doors were blue. Reserve the warm pair for the common retreat.
+        for dx in (-2,2):
+            if z==22: a.put(x+dx,2,z,'ochre_froglight',{'axis':'y'})
+            else: a.put(x+dx,2,z,'sea_lantern')
         for xx in range(x-1,x+2): a.put(xx,4,z,'dark_prismarine')
     # Entrances route around different central ribs without closing the broad swim corridor.
     span=(3,8) if v==0 else (10,15)
     a.box((span[0],1,4),(span[1],4,4),'dark_prismarine')
     for z in (5,10,15,20): a.put(9,0,z,'sea_lantern')
+    a.put(9,0,20,'ochre_froglight',{'axis':'y'})
     for dx,z in ((3,6),(14,13)):
         a.box((dx-1,3,z-1),(dx+2,7,z+2),'prismarine')
         a.box((dx,4,z),(dx+1,6,z+1),'air')
@@ -65,3 +69,10 @@ def check_palace(a,v):
             if p not in seen and free(p): seen.add(p);queue.append(p)
     assert {(9,1,22),(3,4,6),(14,4,13),(9,6,18),(3,1,17)}<=seen
     assert states[10,6,19]=='barrel' and states[3,1,18]=='barrel'
+
+if __name__=='__main__':
+    # Target just these two templates; do not recompress other #69 dungeons.
+    for variant in (0,1):
+        palace=build_palace(variant)
+        check_palace(palace,variant)
+        palace.write(f'expansion_sunken_palace_{variant}')
