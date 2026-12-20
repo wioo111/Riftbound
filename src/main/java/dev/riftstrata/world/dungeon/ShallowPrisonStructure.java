@@ -2,6 +2,7 @@ package dev.riftstrata.world.dungeon;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import java.util.*;
+import java.util.function.Supplier;
 import net.minecraft.core.*;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.*;
@@ -12,6 +13,7 @@ import net.minecraft.world.level.chunk.ChunkGeneratorStructureState;
 import net.minecraft.world.level.levelgen.*;
 import net.minecraft.world.level.levelgen.structure.*;
 import net.minecraft.world.level.levelgen.structure.placement.RandomSpreadStructurePlacement;
+import net.minecraft.world.level.levelgen.structure.placement.ConcentricRingsStructurePlacement;
 import net.minecraft.world.level.levelgen.structure.pools.*;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.registries.*;
@@ -27,7 +29,11 @@ public final class ShallowPrisonStructure extends Structure {
     private static final DeferredRegister<StructureType<?>> TYPES = DeferredRegister.create(Registries.STRUCTURE_TYPE, MOD);
     private static final RegistryObject<StructureType<ShallowPrisonStructure>> TYPE = TYPES.register("shallow_prison", () -> () -> CODEC);
     private static final Map<String, Integer> STOCK = Map.of("mineshafts",10,"ancient_cities",8,"villages",7,
-        "pillager_outposts",7,"woodland_mansions",8,"trail_ruins",6,"ruined_portals",4,"ocean_monuments",6,"strongholds",10);
+        "pillager_outposts",7,"woodland_mansions",8,"trail_ruins",6,"ruined_portals",4,"ocean_monuments",6);
+    private static final String STRONGHOLDS="strongholds";
+    private static final int STRONGHOLD_RADIUS=10;
+    private record Rings(long seed,List<ChunkPos> positions) {}
+    private static final Map<RandomState,Rings> RINGS=new WeakHashMap<>();
     private static final Map<String, Integer> NEARBY = Map.of("abandoned_farm",4,"ancient_waystations",5,
         "expansion_mine",5,"corruption_rift",8,"crimson_nest",8,"far_rift_gate",5,
         "abyss_trench",6,"shallow_supply",5,"expansion_dungeons_ocean",5);
@@ -56,6 +62,7 @@ public final class ShallowPrisonStructure extends Structure {
         for (int a=0;a<4;a++) {
             int direction=(first+a)%4;
             if (!fits(c,generator,x,grade,z,front,direction)) continue;
+            if (!avoidsStrongholds(c)) return Optional.empty();
             Rotation r=Rotation.values()[direction];
             BlockPos origin=new BlockPos(x+dx(-front,1,direction),grade-7,z+dz(-front,1,direction));
             var bounds=element.getBoundingBox(c.structureTemplateManager(),origin,r);
@@ -86,12 +93,37 @@ public final class ShallowPrisonStructure extends Structure {
         var loaded=new ArrayList<Holder<StructureSet>>();
         for (String key:STOCK.keySet()) {
             var h=reg.getHolder(ResourceKey.create(Registries.STRUCTURE_SET,new ResourceLocation("minecraft",key)));
-            if (h.isEmpty()) return false;
+            if (h.isEmpty() || !(h.get().value().placement() instanceof RandomSpreadStructurePlacement)) return false;
             loaded.add(h.get());
         }
         var s=ChunkGeneratorStructureState.createForFlat(c.randomState(),c.seed(),c.biomeSource(),loaded.stream());
         for (var h:loaded) if (s.hasStructureChunkInRange(h,x,z,STOCK.get(h.unwrapKey().orElseThrow().location().getPath()))) return false;
         return true;
+    }
+    private static boolean avoidsStrongholds(GenerationContext c) {
+        var reg=c.registryAccess().registryOrThrow(Registries.STRUCTURE_SET);
+        var h=reg.getHolder(ResourceKey.create(Registries.STRUCTURE_SET,new ResourceLocation("minecraft",STRONGHOLDS)));
+        if (h.isEmpty() || !(h.get().value().placement() instanceof ConcentricRingsStructurePlacement rings)
+                || rings.count()>128) return false;
+        var positions=cachedStrongholdRings(c.randomState(),c.seed(),()->{
+            // Normal uses the actual world seed for the vanilla concentric rings, unlike Flat.
+            // Include only the active stronghold holder; do not compute unrelated rings.
+            var normal=ChunkGeneratorStructureState.createForNormal(c.randomState(),c.seed(),c.biomeSource(),
+                reg.asLookup().filterElements(set->set==h.get().value()));
+            return normal.getRingPositionsFor(rings);
+        });
+        int x=c.chunkPos().x,z=c.chunkPos().z;
+        return !positions.isEmpty() && positions.stream().noneMatch(p->
+            Math.abs(p.x-x)<=STRONGHOLD_RADIUS && Math.abs(p.z-z)<=STRONGHOLD_RADIUS);
+    }
+    private static synchronized List<ChunkPos> cachedStrongholdRings(RandomState key,long seed,Supplier<List<ChunkPos>> build) {
+        var ready=RINGS.get(key);
+        if (ready!=null && ready.seed()==seed) return ready.positions();
+        var generated=build.get();
+        var positions=generated==null?List.<ChunkPos>of():List.copyOf(generated);
+        // A value contains no reference to the RandomState weak key.
+        RINGS.put(key,new Rings(seed,positions));
+        return positions;
     }
     private static int dx(int u,int v,int r) { return switch(r){case 0->u;case 1->-v;case 2->-u;default->v;}; }
     private static int dz(int u,int v,int r) { return switch(r){case 0->v;case 1->u;case 2->-v;default->-u;}; }
