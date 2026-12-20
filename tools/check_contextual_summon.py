@@ -18,7 +18,7 @@ texts=read_locales(ROOT/'src/main/resources/assets/riftstrata')
 manifest=json.loads(Path(__file__).with_name('contextual_required_keys.json').read_text(encoding='utf8'))
 assert set(manifest['expected_locales'])==set(LANGUAGES)
 required={key for family in manifest['groups'] for key in family['keys']}
-assert len(required)==manifest['required_unique_keys']==148
+assert len(required)==manifest['required_unique_keys']==151
 for family in manifest['groups']:
     assert all((ROOT/path).is_file() for path in family['source']), family['source']
 for lang in LANGUAGES:
