@@ -102,12 +102,16 @@ public final class SkyWhaleContent {
         @Override public boolean needsOfflineRefund() { return false; }
     }
     static boolean usableGround(ServerLevel level, BlockPos site) {
+        if (site.getY() <= level.getMinBuildHeight() || site.getY() >= level.getMaxBuildHeight()-1) return false;
         for(int x=-3;x<=3;x++) for(int z=-3;z<=3;z++) {
             BlockPos floor=site.offset(x,-1,z);
-            if (!level.hasChunkAt(floor)) return false;
+            if (!level.getWorldBorder().isWithinBounds(floor) || !level.hasChunkAt(floor)) return false;
             var footing = level.getBlockState(floor);
-            if (!(footing.is(Blocks.END_STONE) || footing.is(Blocks.SMOOTH_BASALT)) || !level.getBlockState(floor.above()).isAir() || !level.getBlockState(floor.above(2)).isAir())
-                return false;
+            // Far Rift's four surface rules use these four solid blocks. Keep the full flat arena.
+            if (!(footing.is(Blocks.END_STONE) || footing.is(Blocks.MOSS_BLOCK)
+                    || footing.is(Blocks.COBBLED_DEEPSLATE) || footing.is(Blocks.SMOOTH_BASALT))
+                    || !level.getBlockState(floor.above()).isAir()
+                    || !level.getBlockState(floor.above(2)).isAir()) return false;
         }
         return true;
     }

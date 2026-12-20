@@ -10,6 +10,7 @@ import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerBossEvent;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.Mth;
 import net.minecraft.world.BossEvent;
 import net.minecraft.world.Difficulty;
@@ -198,15 +199,25 @@ public final class SkyWhale extends Monster implements GeoEntity {
 
     @Override public boolean hurt(DamageSource source,float amount) {
         Entity attacker=source.getDirectEntity();
+        boolean rearHit=false;
         if (attacker!=null) {
             if (weakPointOpen()) {
                 Vec3 from=(attacker instanceof LivingEntity living ? living.getEyePosition() : attacker.position())
                     .subtract(position());
-                if (rearWindow(from.multiply(1,0,1).normalize().dot(getLookAngle().multiply(1,0,1).normalize()),
-                        from.y)) amount*=1.65F;
+                rearHit=rearWindow(from.multiply(1,0,1).normalize().dot(getLookAngle().multiply(1,0,1).normalize()),
+                        from.y);
+                if (rearHit) amount*=1.65F;
             } else if (entityData.get(PHASE)==CLOUD) amount*=.6F;
         }
-        return super.hurt(source,amount);
+        float before=getHealth();
+        boolean applied=super.hurt(source,amount);
+        if (rearHit && applied && getHealth()<before && level() instanceof ServerLevel server) {
+            Vec3 flash=position().subtract(getLookAngle().multiply(1,0,1).normalize().scale(1.2))
+                .add(0,getBbHeight()*.72,0);
+            server.sendParticles(ParticleTypes.END_ROD,flash.x,flash.y,flash.z,6,.23,.18,.23,.022);
+            playSound(SoundEvents.AMETHYST_BLOCK_CHIME,.85F,.7F);
+        }
+        return applied;
     }
 
     @Override public void die(DamageSource source) {
