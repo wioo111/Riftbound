@@ -15,6 +15,7 @@ public final class LandformFeatures {
         FEATURES.register("ancient_grove", GiantGrove::new);
         FEATURES.register("floating_rocks", FloatingRocks::new);
         FEATURES.register("hydrothermal_vents", HydrothermalSeep::new);
+        FEATURES.register("cave_cascade", CaveCascade::new);
     }
     private LandformFeatures() {}
     public static void register(IEventBus bus) { FEATURES.register(bus); }
