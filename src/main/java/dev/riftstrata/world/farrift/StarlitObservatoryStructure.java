@@ -56,7 +56,7 @@ public final class StarlitObservatoryStructure extends Structure {
         Map.entry(new BlockPos(10,1,6),"amethyst_block"), Map.entry(new BlockPos(8,1,6),"polished_basalt"),
         Map.entry(new BlockPos(8,2,6),"copper_block"), Map.entry(new BlockPos(8,3,6),"copper_block"),
         Map.entry(new BlockPos(8,4,6),"tinted_glass"), Map.entry(new BlockPos(4,1,12),"barrel"),
-        Map.entry(new BlockPos(9,1,6),"polished_blackstone"));
+        Map.entry(new BlockPos(9,1,6),"lodestone"));
     static final RandomSpreadStructurePlacement COURT=new RandomSpreadStructurePlacement(22,9,RandomSpreadType.LINEAR,116630107);
     static final RandomSpreadStructurePlacement GATE=new RandomSpreadStructurePlacement(46,18,RandomSpreadType.LINEAR,18076291);
     static final int RESERVATION=4;
@@ -181,9 +181,18 @@ public final class StarlitObservatoryStructure extends Structure {
             if(expected.equals("barrel")){
                 var n=block.getCompound("nbt");
                 if(n.size()!=2||!n.getString("id").equals("minecraft:barrel")
-                    ||!n.getString("LootTable").equals("minecraft:chests/shipwreck_map"))return false;
+                    ||!n.contains("Items",Tag.TAG_LIST))return false;
+                var items=n.getList("Items",Tag.TAG_COMPOUND);
+                if(items.size()!=2||!oneVanillaItem(items.getCompound(0),0,"minecraft:compass")
+                    ||!oneVanillaItem(items.getCompound(1),1,"minecraft:spyglass"))return false;
             }else if(block.contains("nbt"))return false;
         }
         return true;
+    }
+
+    private static boolean oneVanillaItem(CompoundTag n, int slot, String id) {
+        return n.size()==3 && n.contains("Slot",Tag.TAG_BYTE) && n.getByte("Slot")==slot
+            && n.contains("Count",Tag.TAG_BYTE) && n.getByte("Count")==1
+            && n.getString("id").equals(id);
     }
 }

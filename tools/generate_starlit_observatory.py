@@ -5,6 +5,7 @@ p=lambda fmt,*v:struct.pack('>'+fmt,*v)
 def s(v):
  b=v.encode();return p('H',len(b))+b
 def payload(kind,v):
+ if kind==1:return p('b',v)
  if kind==3:return p('i',v)
  if kind==8:return s(v)
  if kind==9:
@@ -13,14 +14,15 @@ def payload(kind,v):
  raise ValueError(kind)
 EXTRA={(6,1,8):'sea_lantern',(6,1,6):'amethyst_block',(10,1,6):'amethyst_block',
  (8,1,6):'polished_basalt',(8,2,6):'copper_block',(8,3,6):'copper_block',(8,4,6):'tinted_glass',
- (4,1,12):'barrel',(9,1,6):'polished_blackstone'}
+ (4,1,12):'barrel',(9,1,6):'lodestone'}
 def emit():
  rows={(x,0,z):'polished_deepslate' for x in range(4,11) for z in range(6,13)}|EXTRA
  states=sorted(set(rows.values()))
  blocks=[]
  for pos,key in sorted(rows.items()):
   node={'pos':(9,(3,pos)),'state':(3,states.index(key))}
-  if key=='barrel':node['nbt']=(10,{'id':(8,'minecraft:barrel'),'LootTable':(8,'minecraft:chests/shipwreck_map')})
+  if key=='barrel':node['nbt']=(10,{'id':(8,'minecraft:barrel'),'Items':(9,(10,[{'Slot':(1,0),'id':(8,'minecraft:compass'),'Count':(1,1)},
+       {'Slot':(1,1),'id':(8,'minecraft:spyglass'),'Count':(1,1)}]))})
   blocks.append(node)
  palette=[]
  for key in states:
