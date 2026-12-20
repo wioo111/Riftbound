@@ -278,7 +278,7 @@ STRINGS = {
     "riftstrata.lure.border": ("离世界边界远一些再吹哨。", "Move farther from the world border before using the lure."),
     "riftstrata.lure.failed": ("这次没能唤来裂隙鳐，引空哨还在。稍后再试。", "The Rift Ray couldn't answer this time. You still have the lure. Try again later."),
     "item.riftstrata.sky_lure.hint": ("黄昏时，山巅的风会把哨声带向远方。按住 Shift 查看条件。", "At dusk, the wind from the peaks carries the call far away. Hold Shift for requirements."),
-    "item.riftstrata.sky_lure.conditions": ("主世界黄昏（11000–13999）。点击方块上方的落点须达到 Y=100，且露天、干燥、有足够的起飞空间。", "Overworld, at dusk (11000–13999). Use on a block with Y 100 or higher in the space above it, with open sky and clear, dry takeoff space."),
+    "item.riftstrata.sky_lure.conditions": ("主世界黄昏（11000–13999）。点击方块上方一格，落点须为 Y≥100，且露天、干燥、有足够的起飞空间。", "Overworld, at dusk (11000–13999). The space immediately above the clicked block must be at Y 100 or higher, with open sky and clear, dry takeoff space."),
     "item.riftstrata.suspicious_lens.hint": ("主世界夜间，露天仰望至少 30° 后使用。", "At night in the Overworld, look up at least 30° under open sky."),
     "item.riftstrata.worm_food.hint": ("前往主世界腐化之地，在裂谷附近站稳后使用。", "Stand on solid ground in the Overworld Corruption biome near a rift."),
     "item.riftstrata.hostile_flare.hint": ("主世界寒冷地带，夜间在露天地面站稳使用。", "Stand outside in a cold Overworld climate at night."),
