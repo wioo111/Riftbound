@@ -18,6 +18,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Pose;
 import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.monster.Monster;
+import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.saveddata.SavedData;
 import net.minecraftforge.common.util.FakePlayer;
@@ -80,7 +81,8 @@ public final class LocalRespite {
     }
 
     private static boolean realKiller(ServerLevel level, ServerPlayer player) {
-        return player.level() == level && !(player instanceof FakePlayer) && !player.isCreative() && !player.isSpectator();
+        return player.level() == level && !(player instanceof FakePlayer)
+            && player.gameMode.getGameModeForPlayer() == GameType.SURVIVAL;
     }
 
     private static boolean underground(ServerLevel level, BlockPos pos) {
