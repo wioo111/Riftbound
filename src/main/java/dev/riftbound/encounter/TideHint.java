@@ -91,6 +91,7 @@ final class TideHint {
         for (var fish : level.getEntitiesOfClass(AbstractSchoolingFish.class, new AABB(wreck).inflate(4),
                 f -> f.isAlive() && !f.fromBucket() && !f.isPersistenceRequired() && !f.hasCustomName())) {
             if (++inspected > 16) break;
+            if (!fish.isInWater()) continue; // Skip fish vanilla currently reports as dry.
             Vec3 delta = Vec3.atCenterOf(wreck).subtract(fish.position()).multiply(1, .2, 1);
             if (delta.lengthSqr() < 2 || delta.lengthSqr() > 16) continue;
             Vec3 drift = delta.normalize().scale(.07);
