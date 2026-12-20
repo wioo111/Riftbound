@@ -333,5 +333,5 @@
   "riftstrata.lure.ceiling": "This spot is too close to the height limit. Try a lower, open ridge.",
   "riftstrata.lure.border": "Move farther from the world border before using the lure.",
   "riftstrata.lure.failed": "The Rift Ray couldn't answer this time. You still have the lure. Try again later.",
-  "item.riftstrata.sky_lure.conditions": "Overworld, at dusk (11000–13999). Use on a block with Y 100 or higher in the space above it, with open sky and clear, dry takeoff space."
+  "item.riftstrata.sky_lure.conditions": "Overworld, at dusk (11000–13999). The space immediately above the clicked block must be at Y 100 or higher, with open sky and clear, dry takeoff space."
 }
