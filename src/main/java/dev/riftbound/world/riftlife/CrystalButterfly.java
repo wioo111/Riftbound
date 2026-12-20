@@ -82,6 +82,27 @@ public final class CrystalButterfly extends PathfinderMob implements GeoEntity {
         return false;
     }
 
+    @Override public void addAdditionalSaveData(net.minecraft.nbt.CompoundTag tag) {
+        super.addAdditionalSaveData(tag);
+        if (anchor != null) tag.putLong("RiftButterflyAnchor", anchor.asLong());
+    }
+
+    @Override public void readAdditionalSaveData(net.minecraft.nbt.CompoundTag tag) {
+        super.readAdditionalSaveData(tag);
+        anchor = readRiftAnchor(tag, blockPosition(), level()::isOutsideBuildHeight,
+                level().getWorldBorder()::isWithinBounds);
+        waypoint = null;
+    }
+
+    static BlockPos readRiftAnchor(net.minecraft.nbt.CompoundTag tag, BlockPos current,
+            java.util.function.Predicate<BlockPos> outsideBuild, java.util.function.Predicate<BlockPos> insideBorder) {
+        if (!tag.contains("RiftButterflyAnchor", net.minecraft.nbt.Tag.TAG_LONG)) return null;
+        BlockPos candidate = BlockPos.of(tag.getLong("RiftButterflyAnchor"));
+        // Keep normal 12-block home range and small movement overshoot, but reject relocated saves.
+        if (candidate.distSqr(current) > 256 || outsideBuild.test(candidate) || !insideBorder.test(candidate)) return null;
+        return candidate; // Chunk availability is deliberately irrelevant to restoring home.
+    }
+
     @Override public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
         controllers.add(new AnimationController<>(this, "wings", 0, state -> state.setAndContinue(FLIGHT)));
     }
