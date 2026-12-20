@@ -4,6 +4,7 @@ import argparse
 import os
 from pathlib import Path
 import shutil
+import stat
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
@@ -49,38 +50,84 @@ def verify_build():
         check(tree, "check_moon.py", jar)
 
 
-def verify_history():
-    for version in ("v0.2.0", "v0.3.0", "v0.3.1"):
-        evidence = ROOT / "evidence" / version
-        print(f"Historical Guardian evidence: {version}", flush=True)
-        check(ROOT, "check_encounter.py", evidence / "suite.log", evidence / "reload.log")
-    print("Historical Rift Ray evidence: v0.3.0", flush=True)
-    check(ROOT, "check_ray.py", ROOT / "evidence" / "v0.3.0")
-    print("Historical Rift Wave evidence: v0.3.1", flush=True)
-    check(ROOT, "check_waves.py")
-    print("Historical aerial pursuit evidence: v0.4.0-dev", flush=True)
-    check(ROOT, "check_aerial.py")
-    print("Historical Eye evidence: v0.4.0", flush=True)
-    check(ROOT, "check_eye.py")
-    print("Historical Eater evidence: v0.5.0", flush=True)
-    check(ROOT, "check_worm.py")
-    print("Deerclops architecture evidence: v0.6.0-dev", flush=True)
-    check(ROOT, "check_deer.py", "--architecture-log", ROOT / "evidence" / "v0.6.0-dev" / "architecture.log")
-    print("Historical Deerclops combat evidence: v0.6.0", flush=True)
-    check(ROOT, "check_deer.py", "--client")
+HISTORY_REVISION = "9c46ddda4fd68f3d28eccf7d44c10ac23c1053d6fce0995cc22f71ca63dd5088"
+HISTORY_RUNNER_BLOB = "cefb86a1f97cb8a56617e78498137353bf253e977cff8437d39fddfae29b1f7e"
+
+
+def verify_history(archive_root):
+    """Use the historical scripts and inputs as a unit, without copying them to main."""
+    try:
+        root = archive_root.resolve(strict=True)
+        git_env = {k: v for k, v in os.environ.items() if not k.upper().startswith("GIT_")}
+
+        def git(*args):
+            return subprocess.check_output(
+                ["git", "-C", str(root), *args], env=git_env, text=True, stderr=subprocess.DEVNULL,
+            ).strip()
+        if Path(git("rev-parse", "--show-toplevel")).resolve() != root:
+            raise ValueError("path must be the historic checkout root")
+        if git("rev-parse", "HEAD") != HISTORY_REVISION:
+            raise ValueError("checkout does not match the frozen history revision")
+        tracked = subprocess.check_output(
+            ["git", "-C", str(root), "ls-files", "-v", "-z", "--cached"],
+            env=git_env, stderr=subprocess.DEVNULL,
+        )
+        checked = set()
+        for entry in tracked.split(b"\0"):
+            if not entry:
+                continue
+            flag, separator, raw_path = entry.partition(b" ")
+            if not separator or len(flag) != 1 or not raw_path:
+                raise ValueError("could not verify historic index entries")
+            if flag == b"S" or flag.islower():
+                raise ValueError("historic index hides tracked files")
+            path = root
+            for part in os.fsdecode(raw_path).split("/"):
+                if part in ("", ".", ".."):
+                    raise ValueError("invalid path in historic index")
+                path = path / part
+                if path in checked:
+                    continue
+                details = path.lstat()
+                if stat.S_ISLNK(details.st_mode) or (
+                    getattr(details, "st_file_attributes", 0)
+                    & stat.FILE_ATTRIBUTE_REPARSE_POINT
+                ):
+                    raise ValueError("historic tracked path uses a symlink or junction")
+                checked.add(path)
+        if git("status", "--porcelain=v1", "--untracked-files=all", "--ignored=matching"):
+            raise ValueError("historic checkout is not clean")
+        if git("hash-object", "--path=tools/verify_bosses.py", "tools/verify_bosses.py") != HISTORY_RUNNER_BLOB:
+            raise ValueError("historic runner does not match the archived blob")
+        runner = root / "tools" / "verify_bosses.py"
+    except (OSError, subprocess.CalledProcessError, ValueError) as error:
+        raise ValueError(f"cannot use archive: {error}") from error
+    print(f"Rechecking logs from {HISTORY_REVISION}. This does not run the current game build.", flush=True)
+    env = {**os.environ, "PYTHONDONTWRITEBYTECODE": "1"}
+    # Use dependencies installed for the chosen Python (the original checks need Pillow).
+    # Do not pick up an unrelated PYTHONPATH from the current development workspace.
+    env.pop("PYTHONPATH", None)
+    subprocess.run([sys.executable, "-B", str(runner), "history"], cwd=root, env=env, check=True)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("mode", choices=("build", "history"))
+    parser.add_argument("--archive-root", type=Path, help="clean checkout of the frozen combat evidence")
     args = parser.parse_args()
+    if args.mode == "history" and args.archive_root is None:
+        parser.error(f"history needs --archive-root pointing to a clean checkout of {HISTORY_REVISION}")
+    if args.mode == "build" and args.archive_root is not None:
+        parser.error("--archive-root applies only to history")
     try:
         if args.mode == "build":
             verify_build()
         else:
-            verify_history()
+            verify_history(args.archive_root)
     except subprocess.CalledProcessError as error:
         return error.returncode
+    except ValueError as error:
+        parser.exit(2, f"{error}\n")
     return 0
 
 

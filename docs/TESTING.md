@@ -6,13 +6,19 @@
 
 ```powershell
 python tools/verify_bosses.py build
-python tools/verify_bosses.py history
+```
+
+历史日志和当时的解析器保留在[冻结版本](https://github.com/wioo111/Riftstrata/tree/9c46ddda4fd68f3d28eccf7d44c10ac23c1053d6fce0995cc22f71ca63dd5088)。在当前源码目录运行下面两行，用独立目录回查已归档的记录。不要把旧日志拷回主线。
+
+```powershell
+git worktree add --detach ../riftstrata-history 9c46ddda4fd68f3d28eccf7d44c10ac23c1053d6fce0995cc22f71ca63dd5088
+python tools/verify_bosses.py history --archive-root ../riftstrata-history
 ```
 
 | 层级 | 当前入口与证据 |
 | --- | --- |
 | 构建及静态检查 | `build` 调用 Gradle Wrapper 和 `tools/check.py`，按当前版本找正式 JAR，在工作区的临时副本验证资源可复现、骨骼、UV、动画、已覆盖的时间轴与数据，以及归档内容。 |
-| 历史回放断言 | `history` 验证 0.2.0 至 0.3.1 守卫、0.3.0 俯冲、0.3.1 裂隙波、0.4.0 飞行追击与克苏鲁之眼及 0.6.0-dev 独眼巨鹿的已有日志。 |
+| 历史回放断言 | `history --archive-root` 使用冻结版解析器，复核 0.2.0 至 0.3.1 守卫、0.3.0 俯冲、0.3.1 裂隙波、0.4.0 飞行追击与克苏鲁之眼及 0.6.0-dev 独眼巨鹿的已有日志。 |
 | 本轮行为验证 | `src/probe` 提供 opt-in 开发客户端探针。守卫日志可显式交给 `tools/check_encounter.py`；俯冲和裂隙波分别使用 `tools/check_ray.py` 和 `tools/check_waves.py`。克苏鲁之眼用例见其 [测试档案](bosses/eye_of_cthulhu/test_plan.md)。 |
 | 正式包实机 | 使用独立 Forge 47.3.0 实例，正式合体候选只安装一个 JAR（Forge Jar-in-Jar 内置 GeckoLib Forge 4.8.6）；开发中间包仍另装对应依赖。进入一次全新专用世界并从旧版测试世界副本重载。保留正式实例日志、测试结果和关键截图。 |
 
@@ -35,7 +41,7 @@ python tools/verify_bosses.py history
 4. 测墙、低顶、台阶、高差、障碍和地形边缘，检查卡地形、无效追击、目标丢失和召唤物清理。
 5. 查死亡、掉落、奖励用途、进度、退到标题并重载、多 Boss 同场。
 6. 完成一次完整生存路线与战斗。记录硬件、分辨率、画质、粒子和测试时段，采样平均 FPS 及帧时间波动，比较单 Boss 和同场负载。
-7. 保留关键截图与日志，注明视角、输入来源和预置条件。按观察结果修正模型、动作、预警或数值，并重跑相关用例。录像可按需提供。历史验收媒体已从当前主线清理，保留历史日志及自动检查需要的双形态截帧。
+7. 保留关键截图与日志，注明视角、输入来源和预置条件。按观察结果修正模型、动作、预警或数值，并重跑相关用例。录像可按需提供。旧日志与相关截图保存在冻结版本中。重新读取历史日志不能替代当前 JAR 的实机验证。
 
 测试报告写清构建与 JAR SHA-256、存档来源、客户端类型、版本、执行方式、预期、结果和证据路径。编译、静态检查、日志复核、开发客户端探针、正式 JAR 实机、自动操作战斗及真人体验分别记录。未执行和失败用例保持可见。
 
