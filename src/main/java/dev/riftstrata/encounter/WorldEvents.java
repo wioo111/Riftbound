@@ -96,7 +96,8 @@ public final class WorldEvents {
         if (data.worldEventKind == BLOOD) return timed(data, now, dayTime, WorldEventPolicy.BLOOD_WARNING + WorldEventPolicy.BLOOD_ACTIVE,
             eligible(player) && BloodNight.allowed(level) && StarfallClock.night(dayTime) == StarfallClock.night(data.worldEventDayTime),
             daylight);
-        if (!eligible(player) || data.site == null || data.site.distSqr(player.blockPosition()) > 24 * 24)
+        if (!eligible(player) || data.site == null || !level.getWorldBorder().isWithinBounds(data.site)
+                || data.site.distSqr(player.blockPosition()) > 24 * 24)
             return StarfallClock.Step.FINISH;
         var siteChunk = level.getChunkSource().getChunkNow(data.site.getX() >> 4, data.site.getZ() >> 4);
         if (siteChunk == null) return StarfallClock.Step.FINISH;
