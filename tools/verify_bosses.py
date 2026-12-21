@@ -46,6 +46,7 @@ def verify_build():
         shutil.copy2(ROOT / "gradle.properties", tree)
         check(tree, "check.py", jar)
         check(tree, "check_progression.py", jar)
+        check(tree, "check_wayfarer_journal.py", jar)
         check(tree, "check_deer.py")
         check(tree, "check_moon.py", jar)
 

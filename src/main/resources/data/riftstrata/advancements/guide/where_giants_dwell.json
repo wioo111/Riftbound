@@ -1,0 +1,23 @@
+{
+  "parent": "riftstrata:guide/lost_court",
+  "display": {
+    "icon": {
+      "item": "minecraft:spyglass"
+    },
+    "title": {
+      "translate": "advancement.riftstrata.guide.where_giants_dwell"
+    },
+    "description": {
+      "translate": "advancement.riftstrata.guide.where_giants_dwell.desc"
+    },
+    "frame": "task",
+    "show_toast": false,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "open": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

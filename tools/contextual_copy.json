@@ -584,40 +584,40 @@
     "Both landings are unsafe. Stay here while the rift checks them again."
   ],
   "advancement.riftstrata.guide.start": [
-    "诸界断层·旅人指南",
-    "Riftstrata Field Guide"
+    "诸界断层·行者手记",
+    "Riftstrata — A Wayfarer's Journal"
   ],
   "advancement.riftstrata.guide.start.desc": [
-    "先做一张工作台。下面三页随时可翻，挑用得上的。",
-    "Make a crafting table first. Keep these three notes handy and use what you need."
+    "地底有旧日的城郭，海下有未熄的灯火。至于那些散落在荒野中的石环，我曾从其中一座走到世界的另一边。",
+    "Beneath the earth lie the ruins of cities. Far below the waves, lamps still burn. As for the stone rings scattered across the wilds, I once stepped through one and found myself in another world."
   ],
   "advancement.riftstrata.guide.first_tools": [
-    "木头与绿书",
-    "Wood and the Green Book"
+    "百工之始",
+    "The First Craft"
   ],
   "advancement.riftstrata.guide.first_tools.desc": [
-    "砍木做工作台。捡到原料后，翻开台上的绿色配方书。",
-    "Gather wood and make a crafting table. Collect ingredients, then check its green recipe book."
+    "一截原木，足以做成一张工作台。往后若拾得什么陌生的材料，不妨翻翻配方书，看看它能派上什么用场。",
+    "A single log is enough to make a crafting table. Whenever you come across an unfamiliar material, consult the recipe book to see what can be made of it."
   ],
   "advancement.riftstrata.guide.grow_stronger": [
-    "石心与坠星",
-    "Stone Hearts & Stars"
+    "地脉与星辰",
+    "Stone and Starlight"
   ],
   "advancement.riftstrata.guide.first_exploration": [
-    "火把留在身后",
-    "Torch Marks"
+    "遗迹之下",
+    "Beneath the Ruins"
   ],
   "riftstrata.guide.welcome": [
-    "在进度（%s）里打开「诸界断层·旅人指南」。",
-    "Open Advancements (%s) for the Riftstrata Field Guide."
+    "按下 [%s]，查阅《诸界断层·行者手记》。",
+    "Press [%s] to read §oRiftstrata — A Wayfarer's Journal§r."
   ],
   "advancement.riftstrata.guide.grow_stronger.desc": [
-    "带铁镐下洞，挖生命水晶簇。右键使用水晶可多一颗心；入夜到露天处捡坠星。",
-    "Mine life crystal clusters with an iron pick. Use a crystal to gain a heart. Find fallen stars under the open night sky."
+    "洞壁上生有生命水晶簇，用铁镐采下，右键使用便可添一颗心。入夜后，若见蓝光划过天际，记下它落下的地方。三颗坠星，便可用来合成魔力水晶。",
+    "Life Crystal Clusters grow on cavern walls. Mine one with an iron pickaxe and use the crystal to gain a heart. By night, watch where the blue streaks fall. Three Fallen Stars go into the making of a Mana Crystal."
   ],
   "advancement.riftstrata.guide.first_exploration.desc": [
-    "白天带盾、食物和火把去找遗迹。路口留火把；看不清井底，就别跳。",
-    "Seek ruins by day with a shield, food and torches. Leave a torch at each turn. Never jump down a shaft blind."
+    "荒野中偶尔能见到半截石阶，或是一圈泛绿的铜。顺着梯子下去，兴许还能找到旧时的铁轨。带上盾牌和干粮，岔路口记得留一支火把。",
+    "A few worn steps or a ring of weathered copper may mark a way underground. Follow the ladders down and you may find old rails. Bring a shield and provisions. Leave a torch at each fork."
   ],
   "riftstrata.lure.overworld": [
     "这里听不到风的回应。回到主世界再吹响哨子。",
@@ -666,5 +666,77 @@
   "item.riftstrata.mechanical_worm.attune": [
     "潜行使用远古驿站的红石灯 · 开战获得 %1$s %2$s 秒",
     "Ancient Waystation: sneak-use a redstone lamp. Battle start: %1$s (%2$s s)."
+  ],
+  "advancement.riftstrata.guide.corruption_and_crimson": [
+    "腐土与血壤",
+    "The Corruption and the Crimson"
+  ],
+  "advancement.riftstrata.guide.corruption_and_crimson.desc": [
+    "紫色的裂谷深处有一道封印，触碰之前，先给自己留足退路。若走进猩红的巢穴，记住那些红灯的位置。血腥脊骨要在不见天日的宽阔洞室里使用。",
+    "A seal lies deep within the violet ravine. Leave yourself room to retreat before touching it. In the Crimson, remember the red lamps. A Bloody Spine must be used in a spacious underground chamber beyond the reach of daylight."
+  ],
+  "advancement.riftstrata.guide.visitors_in_snow": [
+    "雪境来客",
+    "Visitors in the Snow"
+  ],
+  "advancement.riftstrata.guide.visitors_in_snow.desc": [
+    "在冰雪与岩石相接的地方，霜岩印记能唤醒沉睡的守卫。至于独眼巨鹿，等入夜后再到雪地的开阔处放一枚信号弹。",
+    "Where stone meets ice or snow, a Frost Sigil can rouse the guardian. For Deerclops, wait until nightfall and fire a Hostile Flare in an open stretch of snow country."
+  ],
+  "advancement.riftstrata.guide.shadow_over_peaks": [
+    "长空之影",
+    "A Shadow Over the Peaks"
+  ],
+  "advancement.riftstrata.guide.shadow_over_peaks.desc": [
+    "黄昏时分，登上足够高的山峰，在露天的岩地上吹响引空哨。若头顶传来一声长鸣，抬头看。裂隙鳐正从云端俯冲而下。",
+    "At dusk, climb to a high peak and sound the Sky Lure on open ground. If a long cry rings out overhead, look up. A Rift Ray is diving from the sky."
+  ],
+  "advancement.riftstrata.guide.echoes_of_deep": [
+    "深海余响",
+    "Echoes of the Deep"
+  ],
+  "advancement.riftstrata.guide.echoes_of_deep.desc": [
+    "海面上的红白浮标，标着通往海沟的路。沿蓝灯下潜，潜水钟的侧舱里还有空气。第二座钟旁有一艘沉船，再往下，便是沉没的城。",
+    "A red-and-white buoy marks the way into the trench. Follow the blue lights down. Air still collects in the side chambers of the diving bells. A wreck lies beside the second bell. Farther below lies the sunken city."
+  ],
+  "advancement.riftstrata.guide.signs_in_night": [
+    "群星异象",
+    "Signs in the Night"
+  ],
+  "advancement.riftstrata.guide.signs_in_night.desc": [
+    "有些夜晚，月色泛红，僵尸与骷髅也比往常活跃。另一些夜晚，群星接连坠落。若要拾取坠星，趁天亮以前赶到落点。",
+    "On some nights the moon turns red, and the undead grow restless. On others, stars fall one after another. If you mean to gather them, reach the place where they landed before dawn."
+  ],
+  "advancement.riftstrata.guide.edge_of_lava_sea": [
+    "熔岩尽头",
+    "At the Edge of the Lava Sea"
+  ],
+  "advancement.riftstrata.guide.edge_of_lava_sea.desc": [
+    "在下界，先沿熔岩岸边清出一条足够长的退路。手持恶魂之泪，蹲下触碰紧邻熔岩的岩石。等到岸边开始震动，血肉墙便要来了。",
+    "In the Nether, clear a long path along the lava shore. With a Ghast Tear in hand, sneak and touch the top of a rock bordering the lava. When the shore begins to tremble, the Wall of Flesh is coming."
+  ],
+  "advancement.riftstrata.guide.far_rift": [
+    "断层彼岸",
+    "The Far Rift"
+  ],
+  "advancement.riftstrata.guide.far_rift.desc": [
+    "石环中央有一块磁石。取两块哭泣的黑曜石，分别补在两侧的铜座上，再用紫水晶碎片轻触磁石。到了彼岸，记住落脚的地方，返程还用得上那枚碎片。",
+    "A lodestone stands at the centre of the ring. Set a block of crying obsidian atop each copper base, then touch the lodestone with an Amethyst Shard. Remember where you arrive, and keep the shard for the journey home."
+  ],
+  "advancement.riftstrata.guide.lost_court": [
+    "失落王庭",
+    "The Lost Court"
+  ],
+  "advancement.riftstrata.guide.lost_court.desc": [
+    "破碎王庭的宫殿里，有一座平滑玄武岩砌成的祭台。手持紫水晶碎片，在祭台中央俯身触碰。倘若听见长兵器的铮鸣，王庭之主便已应召。",
+    "Within the ruins of the court stands a dais of smooth basalt. Crouch at its centre and touch it with an Amethyst Shard. The ringing of a polearm heralds the arrival of the Court Lord."
+  ],
+  "advancement.riftstrata.guide.where_giants_dwell": [
+    "诸王的踪迹",
+    "Where Giants Dwell"
+  ],
+  "advancement.riftstrata.guide.where_giants_dwell.desc": [
+    "水晶巨窟里，寻那朝上生长的晶簇。在彼岸的浮岛上，找一片平坦开阔的地方，举起望远镜，望向高空。有些庞然大物，远看时很容易被当成一座岛。",
+    "In the great crystal caverns, seek the clusters that grow upright. On the floating islands of the Far Rift, find a broad stretch of level ground and raise your spyglass to the sky. From a distance, a whale can pass for an island."
   ]
 }

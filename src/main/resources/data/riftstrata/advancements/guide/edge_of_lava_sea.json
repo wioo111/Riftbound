@@ -1,0 +1,23 @@
+{
+  "parent": "riftstrata:guide/shadow_over_peaks",
+  "display": {
+    "icon": {
+      "item": "minecraft:ghast_tear"
+    },
+    "title": {
+      "translate": "advancement.riftstrata.guide.edge_of_lava_sea"
+    },
+    "description": {
+      "translate": "advancement.riftstrata.guide.edge_of_lava_sea.desc"
+    },
+    "frame": "task",
+    "show_toast": false,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "open": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

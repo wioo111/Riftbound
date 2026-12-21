@@ -7,5 +7,5 @@ tools = Path(__file__).resolve().parent
 # Fail before running any child if a tracked translation map is unreadable.
 read_locales(tools.parent / "src/main/resources/assets/riftstrata")
 env = dict(os.environ, PYTHONPATH=str(tools), PYTHONDONTWRITEBYTECODE="1", PYTHONUTF8="1")
-for module in sorted((tools/'bosses').glob('*.py')) + [tools/'survival.py', tools/'progression.py', tools/'arrivals.py']:
+for module in sorted((tools/'bosses').glob('*.py')) + [tools/'survival.py', tools/'progression.py', tools/'arrivals.py', tools/'wayfarer_journal.py']:
     subprocess.run([sys.executable,str(module)],env=env,check=True)
