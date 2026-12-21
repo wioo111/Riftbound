@@ -34,6 +34,16 @@ def old(arm):
           {"id":nb.T("minecraft:barrel"),"LootTable":nb.T("minecraft:chests/ruined_portal")})
     return a
 
+def add_side_shrine(a):
+    # Optional alcove on the lower deck, beyond the ritual and crypt bypass.
+    cells = {(x,y,19): ("chiseled_deepslate", {}) for x in (13,15) for y in (1,2)}
+    cells.update({(x,3,19): ("deepslate_bricks", {}) for x in (13,14,15)})
+    cells[(14,1,19)] = ("redstone_lamp", {"lit":"false"})
+    cells[(14,1,20)] = ("lever", {"face":"wall","facing":"south","powered":"false"})
+    for pos,(name,props) in cells.items():
+        assert a.blocks[pos] == ("air", (), None), pos
+        a.put(*pos,name,props)
+
 def upgrade(arm):
     a=old(arm); x=FRONTS[arm]; a.size=(W,17,L)
     a.box((x-1,1,0),(x+1,3,0),"deepslate_tiles")
@@ -62,6 +72,7 @@ def upgrade(arm):
     for xx,zz in (((8,12),(10,12)) if arm==0 else ((7,9),(11,9))):
         a.put(xx,6,zz,"soul_wall_torch",{"facing":"north"})
         a.put(xx,6,zz+1,"deepslate_bricks")
+    add_side_shrine(a)
     return a
 
 def verify(a,arm):
@@ -94,6 +105,8 @@ def verify(a,arm):
         return seen
     hi=reachable((x,9),6); lo=reachable(LADDERS[0],1)
     assert set(LADDERS)<=hi and {(4,15),(7,19),(3,17),LADDERS[1]}<=lo and (4,16) not in lo
+    assert {(13,20),(15,20),(14,21),(7,19)} <= lo
+    assert cell(14,1,19) == "redstone_lamp" and cell(14,1,20) == "lever"
     assert a.blocks[BARREL][2]["LootTable"]==nb.T("minecraft:chests/ruined_portal")
     assert all(0<=xx<W and 0<=y<17 and 0<=z<L for xx,y,z in a.blocks)
     print(f"arm={arm} upper={len(hi)} lower={len(lo)} closed-gate independent routes, original barrel")
