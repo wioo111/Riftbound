@@ -7,7 +7,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from check_expansion_inventory import is_denied as expansion_denied
 from check_release_upgrade import inventory
-from package_riftstrata_single import verify_source
+from package_riftstrata_single import HISTORICAL_VERSION, verify_source
 from release_payload_paths import is_denied
 
 MOD_META = b"""modLoader="javafml"
@@ -44,13 +44,20 @@ BAD = [
     "dev/riftstrata/encounter/ProbeQaObserver.class",
     "assets/riftstrata/geo/draft.bbmodel",
     "evidence/native-console.txt",
+    "com/other/PrivateHook.class",
+    "privateqa/DetachedFixture.class",
+    "dev/riftbound/LegacyEntry.class",
+    "dev/riftstrata_evidence/Injected$Nested.class",
+    "DEV/RIFTSTRATA/Alias.class",
+    "dev/riftstrata/../other/Traversal.class",
+    "assets/riftstrata/models/obj/raw_whale.OBJ",
 ]
 
-def fixture(extra=""):
+def fixture(extra="", version="0.25.0"):
     data=BytesIO()
     with ZipFile(data,"w") as z:
         for path,payload in GOOD.items():
-            z.writestr(path,payload)
+            z.writestr(path,payload.replace(b"0.25.0",version.encode("ascii")) if path=="META-INF/mods.toml" else payload)
         if extra:
             z.writestr(extra,b"synthetic static fixture")
     data.seek(0)
@@ -61,10 +68,18 @@ with fixture() as z:
     inventory(z)
     assert all(not is_denied(n) and not expansion_denied(n) for n in GOOD)
 
+# The current packer still recognizes its historical version under the
+# Riftstrata source namespace, and its exact input SHA pin is unchanged.
+with fixture(version=HISTORICAL_VERSION) as z:
+    verify_source(z,HISTORICAL_VERSION)
+# The nested dependency's internal members are not outer archive paths.
+assert not is_denied("META-INF/jarjar/geckolib-forge-1.20.1-4.8.6.jar")
+
 for path in BAD:
     assert is_denied(path) and expansion_denied(path),path
     with fixture(path) as z:
-        for fn,want in ((lambda:verify_source(z,"0.25.0"), "Testing assets cannot ship"),
+        source_message = "Unexpected archive member" if ".." in path.split("/") else "Testing assets cannot ship"
+        for fn,want in ((lambda:verify_source(z,"0.25.0"), source_message),
                         (lambda:inventory(z), "contains a test probe")):
             try:
                 fn()
@@ -72,4 +87,4 @@ for path in BAD:
                 assert want in str(exc),str(exc)
             else:
                 raise AssertionError("Stowaway accepted: "+path)
-print("PASS: benign payload and 10 development/QA stowaways across 3 release checks")
+print(f"PASS: benign payload and {len(BAD)} blocked stowaways across 3 release checks")
