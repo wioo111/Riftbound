@@ -204,7 +204,8 @@ public final class ShallowLibraryStructure extends Structure {
                 if(!holder.value().placement().isStructureChunk(state,p.x,p.z))continue;
                 // Siblings never query each other's generation hooks recursively.
                 if(sibling){
-                    if(x>=(loX>>4)-6 && x<=(hiX>>4)+6 && z>=(loZ>>4)-6 && z<=(hiZ>>4)+6)return false;
+                    if(x>=(loX>>4)-6 && x<=(hiX>>4)+6 && z>=(loZ>>4)-6 && z<=(hiZ>>4)+6
+                        &&!MicroIceTempleStructure.provablyOutsideColdHost(c,holder,p))return false;
                     continue;
                 }
                 for(var entry:holder.value().structures()){

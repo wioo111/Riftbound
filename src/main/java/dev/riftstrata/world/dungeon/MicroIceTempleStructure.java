@@ -68,15 +68,12 @@ public final class MicroIceTempleStructure extends Structure {
     @Override protected Optional<GenerationStub> findGenerationPoint(GenerationContext c){
         if(!pool.unwrapKey().map(k->k.location().equals(POOL)).orElse(false))return Optional.empty();
         int ox=c.chunkPos().getMinBlockX()-1,oz=c.chunkPos().getMinBlockZ()+2;
-        var preview=new net.minecraft.world.level.levelgen.WorldgenRandom(new net.minecraft.world.level.levelgen.LegacyRandomSource(0));
-        preview.setLargeFeatureSeed(c.seed(),c.chunkPos().x,c.chunkPos().z);
+        var preview=placementRandom(c);
         var turn=Rotation.getRandom(preview);
-        if(preview.nextInt(2)!=1)return Optional.empty(); // QA tests only the authored compact arm.
-        int deck=surface(c,point(ox,0,oz,13,-1,turn)), y=deck-9;
+        if(preview.nextInt(2)!=1)return Optional.empty(); // preserve the original pool roll
+        int deck=approachDeck(c,ox,oz,turn,13), y=deck-9;
         if(deck<64||y-1<c.heightAccessor().getMinBuildHeight()||deck+32>=c.heightAccessor().getMaxBuildHeight())return Optional.empty();
-        // Validate the real Jigsaw center, not the doorway's surface biome.
-        var center=point(ox,y+1,oz,11,2,turn);
-        if(!c.validBiome().test(c.biomeSource().getNoiseBiome(center.getX()>>2,center.getY()>>2,center.getZ()>>2,c.randomState().sampler())))return Optional.empty();
+        if(!centerAllows(c,ox,y,oz,turn))return Optional.empty();
 
         // Short approach bends naturally across the contour. No ownership of blocks there.
         int[][] route={{13,-4},{13,-3},{13,-2},{13,-1},{13,0},{13,1},{13,2},{14,2},{15,2},{15,3}};
@@ -125,6 +122,70 @@ public final class MicroIceTempleStructure extends Structure {
         var json=codec.get().getAsJsonObject();
         if(!str(json.get("location")).equals(START+"1")||!str(json.get("processors")).equals("minecraft:empty")||!str(json.get("projection")).equals("rigid"))return Optional.empty();
         return Optional.of(new GenerationStub(stub.position(),Either.right(builder)));
+    }
+    private static WorldgenRandom placementRandom(GenerationContext c){
+        var r=new WorldgenRandom(new LegacyRandomSource(0));
+        r.setLargeFeatureSeed(c.seed(),c.chunkPos().x,c.chunkPos().z);
+        return r;
+    }
+    private static int approachDeck(GenerationContext c,int ox,int oz,Rotation turn,int entranceX){
+        return surface(c,point(ox,0,oz,entranceX,-1,turn));
+    }
+    private static boolean centerAllows(GenerationContext c,int ox,int y,int oz,Rotation turn){
+        var center=point(ox,y+1,oz,11,2,turn);
+        return c.validBiome().test(c.biomeSource().getNoiseBiome(center.getX()>>2,center.getY()>>2,center.getZ()>>2,c.randomState().sampler()));
+    }
+
+    /** True only for a known stock cold-host gate which rejects every known entry layout. */
+    static boolean provablyOutsideColdHost(GenerationContext from,Holder<StructureSet> holder,ChunkPos target){
+        try{
+            if(!holder.unwrapKey().map(k->k.location().equals(new ResourceLocation("riftstrata","shallow_ice_temple"))).orElse(false)
+                ||from.chunkGenerator().getClass()!=NoiseBasedChunkGenerator.class
+                ||!((NoiseBasedChunkGenerator)from.chunkGenerator()).generatorSettings().is(NoiseGeneratorSettings.OVERWORLD)
+                ||from.biomeSource().getClass()!=net.minecraft.world.level.biome.MultiNoiseBiomeSource.class
+                ||from.heightAccessor().getMinBuildHeight()!=-64||from.heightAccessor().getMaxBuildHeight()!=320)return false;
+            var entries=holder.value().structures();
+            if(entries.size()!=1||entries.get(0).weight()!=1)return false;
+            var entry=entries.get(0).structure();
+            if(!entry.unwrapKey().map(k->k.location().equals(new ResourceLocation("riftstrata","shallow_ice_temple"))).orElse(false)
+                ||!(entry.value() instanceof MicroIceTempleStructure ice)
+                ||!ice.pool.unwrapKey().map(k->k.location().equals(POOL)).orElse(false))return false;
+            var poolJson=StructureTemplatePool.DIRECT_CODEC.encodeStart(RegistryOps.create(JsonOps.INSTANCE,from.registryAccess()),ice.pool.value()).result();
+            if(poolJson.isEmpty()||!poolJson.get().isJsonObject())return false;
+            var poolData=poolJson.get().getAsJsonObject();
+            if(!poolData.has("elements")||!poolData.get("elements").isJsonArray()
+                ||!str(poolData.get("fallback")).equals("minecraft:empty"))return false;
+            var slots=poolData.getAsJsonArray("elements");
+            if(slots.size()!=2)return false;
+            for(int i=0;i<2;i++){
+                var slot=slots.get(i).getAsJsonObject();
+                if(slot.get("weight").getAsInt()!=1)return false;
+                var element=slot.getAsJsonObject("element");
+                if(i==0){
+                    if(!str(element.get("element_type")).equals("minecraft:empty_pool_element"))return false;
+                }else if(!str(element.get("element_type")).equals("minecraft:single_pool_element")||
+                    !str(element.get("location")).equals(START+"1")||!str(element.get("processors")).equals("minecraft:empty")||
+                    !str(element.get("projection")).equals("rigid"))return false;
+            }
+            var host=ice.biomes();
+            var expected=net.minecraft.tags.TagKey.create(Registries.BIOME,new ResourceLocation("riftstrata","has_structure/micro_ice_temple"));
+            if(!host.unwrapKey().map(expected::equals).orElse(false)||host.size()!=2
+                ||host.stream().noneMatch(h->h.is(net.minecraft.world.level.biome.Biomes.FROZEN_PEAKS))
+                ||host.stream().noneMatch(h->h.is(net.minecraft.world.level.biome.Biomes.SNOWY_SLOPES)))return false;
+            var template=from.structureTemplateManager().get(new ResourceLocation(START+"1"));
+            if(template.isEmpty()||!exactSparseMask(template.get()))return false;
+            var c=new GenerationContext(from.registryAccess(),from.chunkGenerator(),from.biomeSource(),from.randomState(),
+                from.structureTemplateManager(),from.seed(),target,from.heightAccessor(),host::contains);
+            int ox=target.getMinBlockX()-1,oz=target.getMinBlockZ()+2;
+            // Keep potential ice in reserve even if a future layout may use another turn.
+            // Neither an EMPTY pool roll nor a warm preferred turn is evidence for release.
+            for(var turn:Rotation.values())
+                if(centerAllows(c,ox,approachDeck(c,ox,oz,turn,13)-9,oz,turn)
+                    ||centerAllows(c,ox,approachDeck(c,ox,oz,turn,10)-9,oz,turn))return false;
+            return true;
+        }catch(RuntimeException unknown){
+            return false; // keep the reservation for any unrecognized configuration
+        }
     }
     private static boolean safeRock(net.minecraft.world.level.block.state.BlockState b,BlockPos p){
         var id=net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(b.getBlock());
