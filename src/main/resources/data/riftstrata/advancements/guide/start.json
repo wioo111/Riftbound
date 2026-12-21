@@ -1,10 +1,11 @@
 {
   "display": {
     "icon": {
-      "item": "minecraft:compass"
+      "item": "minecraft:writable_book"
     },
     "title": {
-      "translate": "advancement.riftstrata.guide.start"
+      "translate": "advancement.riftstrata.guide.start",
+      "font": "riftstrata:wayfarer_title"
     },
     "description": {
       "translate": "advancement.riftstrata.guide.start.desc"

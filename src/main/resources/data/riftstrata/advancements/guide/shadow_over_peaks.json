@@ -1,0 +1,23 @@
+{
+  "parent": "riftstrata:guide/visitors_in_snow",
+  "display": {
+    "icon": {
+      "item": "riftstrata:sky_lure"
+    },
+    "title": {
+      "translate": "advancement.riftstrata.guide.shadow_over_peaks"
+    },
+    "description": {
+      "translate": "advancement.riftstrata.guide.shadow_over_peaks.desc"
+    },
+    "frame": "task",
+    "show_toast": false,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "open": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

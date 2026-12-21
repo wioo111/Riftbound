@@ -1,0 +1,23 @@
+{
+  "parent": "riftstrata:guide/start",
+  "display": {
+    "icon": {
+      "item": "minecraft:crying_obsidian"
+    },
+    "title": {
+      "translate": "advancement.riftstrata.guide.far_rift"
+    },
+    "description": {
+      "translate": "advancement.riftstrata.guide.far_rift.desc"
+    },
+    "frame": "task",
+    "show_toast": false,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "open": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

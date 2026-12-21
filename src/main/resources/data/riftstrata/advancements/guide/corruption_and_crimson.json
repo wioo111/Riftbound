@@ -1,0 +1,23 @@
+{
+  "parent": "riftstrata:guide/first_exploration",
+  "display": {
+    "icon": {
+      "item": "riftstrata:bloody_spine"
+    },
+    "title": {
+      "translate": "advancement.riftstrata.guide.corruption_and_crimson"
+    },
+    "description": {
+      "translate": "advancement.riftstrata.guide.corruption_and_crimson.desc"
+    },
+    "frame": "task",
+    "show_toast": false,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "open": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

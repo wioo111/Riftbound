@@ -2,7 +2,7 @@
   "parent": "riftstrata:guide/start",
   "display": {
     "icon": {
-      "item": "minecraft:shield"
+      "item": "minecraft:lantern"
     },
     "title": {
       "translate": "advancement.riftstrata.guide.first_exploration"

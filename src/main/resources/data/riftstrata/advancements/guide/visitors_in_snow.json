@@ -1,0 +1,23 @@
+{
+  "parent": "riftstrata:guide/start",
+  "display": {
+    "icon": {
+      "item": "riftstrata:frost_sigil"
+    },
+    "title": {
+      "translate": "advancement.riftstrata.guide.visitors_in_snow"
+    },
+    "description": {
+      "translate": "advancement.riftstrata.guide.visitors_in_snow.desc"
+    },
+    "frame": "task",
+    "show_toast": false,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "open": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

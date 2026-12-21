@@ -1,0 +1,23 @@
+{
+  "parent": "riftstrata:guide/grow_stronger",
+  "display": {
+    "icon": {
+      "item": "riftstrata:fallen_star"
+    },
+    "title": {
+      "translate": "advancement.riftstrata.guide.signs_in_night"
+    },
+    "description": {
+      "translate": "advancement.riftstrata.guide.signs_in_night.desc"
+    },
+    "frame": "task",
+    "show_toast": false,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "open": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

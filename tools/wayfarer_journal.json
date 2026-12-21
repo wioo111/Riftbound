@@ -1,0 +1,39 @@
+{
+  "rows": [
+    [
+      "first_tools",
+      "grow_stronger",
+      "signs_in_night"
+    ],
+    [
+      "first_exploration",
+      "corruption_and_crimson",
+      "echoes_of_deep"
+    ],
+    [
+      "visitors_in_snow",
+      "shadow_over_peaks",
+      "edge_of_lava_sea"
+    ],
+    [
+      "far_rift",
+      "lost_court",
+      "where_giants_dwell"
+    ]
+  ],
+  "icons": {
+    "start": "minecraft:writable_book",
+    "first_tools": "minecraft:crafting_table",
+    "grow_stronger": "riftstrata:life_crystal",
+    "first_exploration": "minecraft:lantern",
+    "corruption_and_crimson": "riftstrata:bloody_spine",
+    "visitors_in_snow": "riftstrata:frost_sigil",
+    "shadow_over_peaks": "riftstrata:sky_lure",
+    "echoes_of_deep": "minecraft:sea_lantern",
+    "signs_in_night": "riftstrata:fallen_star",
+    "edge_of_lava_sea": "minecraft:ghast_tear",
+    "far_rift": "minecraft:crying_obsidian",
+    "lost_court": "minecraft:smooth_basalt",
+    "where_giants_dwell": "minecraft:spyglass"
+  }
+}

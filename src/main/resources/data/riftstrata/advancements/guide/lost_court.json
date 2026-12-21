@@ -1,0 +1,23 @@
+{
+  "parent": "riftstrata:guide/far_rift",
+  "display": {
+    "icon": {
+      "item": "minecraft:smooth_basalt"
+    },
+    "title": {
+      "translate": "advancement.riftstrata.guide.lost_court"
+    },
+    "description": {
+      "translate": "advancement.riftstrata.guide.lost_court.desc"
+    },
+    "frame": "task",
+    "show_toast": false,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "open": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
