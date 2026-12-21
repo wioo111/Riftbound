@@ -92,6 +92,13 @@ public final class ShallowLibraryStructure extends Structure {
         } catch (RuntimeException unreadableProtection) {
             return Optional.empty();
         }
+        // A single open roof cell is required above the seven-step stair run.
+        // Keep that opening and its immediate surface surroundings away from natural fluid.
+        for(int u=x-1;u<=x+1;u++) for(int z=3;z<=5;z++){
+            var p=point(ox,y,oz,u,z,turn);
+            var col=column(c,p);
+            for(int yy=deck;yy<=deck+2;yy++) if(!col.getBlock(yy).getFluidState().isEmpty()) return Optional.empty();
+        }
         Set<BlockPos> closedRoof=null;
         int slightDips=0, perimeterDips=0;
         for(int u=0;u<19;u++)for(int z=0;z<23;z++){
