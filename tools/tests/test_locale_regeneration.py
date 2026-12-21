@@ -46,6 +46,10 @@ class LocaleRegenerationTest(unittest.TestCase):
             "entity.riftstrata.froststone_guardian",
             "entity.riftstrata.lantern_jelly",
             "riftstrata.attuned",
+            "item.riftstrata.abyssal_conch.hint_detail",
+            "item.riftstrata.mechanical_worm.hint_detail",
+            "item.riftstrata.abyssal_conch.attune",
+            "item.riftstrata.mechanical_worm.attune",
         )
         unknown = "qa.riftstrata.unowned_fixture"
         for path, original in zip(self.paths, originals):
