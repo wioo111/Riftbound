@@ -583,17 +583,41 @@
     "两处落脚点都不安全，先留在原地。裂隙会再找安全的落点。",
     "Both landings are unsafe. Stay here while the rift checks them again."
   ],
+  "advancement.riftstrata.guide.start": [
+    "诸界断层·旅人指南",
+    "Riftstrata Field Guide"
+  ],
+  "advancement.riftstrata.guide.start.desc": [
+    "先做一张工作台。下面三页随时可翻，挑用得上的。",
+    "Make a crafting table first. Keep these three notes handy and use what you need."
+  ],
+  "advancement.riftstrata.guide.first_tools": [
+    "木头与绿书",
+    "Wood and the Green Book"
+  ],
+  "advancement.riftstrata.guide.first_tools.desc": [
+    "砍木做工作台。捡到原料后，翻开台上的绿色配方书。",
+    "Gather wood and make a crafting table. Collect ingredients, then check its green recipe book."
+  ],
+  "advancement.riftstrata.guide.grow_stronger": [
+    "石心与坠星",
+    "Stone Hearts & Stars"
+  ],
+  "advancement.riftstrata.guide.first_exploration": [
+    "火把留在身后",
+    "Torch Marks"
+  ],
   "riftstrata.guide.welcome": [
-    "想知道先做什么？打开进度（%s），选择「诸界断层新手指南」。配方请看工作台的绿书。",
-    "Need a first step? Open Advancements (%s) and choose Riftstrata: Start Here. Find recipes in the crafting table’s green book."
+    "在进度（%s）里打开「诸界断层·旅人指南」。",
+    "Open Advancements (%s) for the Riftstrata Field Guide."
   ],
   "advancement.riftstrata.guide.grow_stronger.desc": [
-    "带铁镐下洞，挖生命水晶簇。右键水晶加一颗心。想用魔法，就在夜里去露天处找坠星。",
-    "Take an iron pick or better underground to mine life crystal clusters. Use a crystal to gain one heart. Find fallen stars out in the open at night for magic."
+    "带铁镐下洞，挖生命水晶簇。右键使用水晶可多一颗心；入夜到露天处捡坠星。",
+    "Mine life crystal clusters with an iron pick. Use a crystal to gain a heart. Find fallen stars under the open night sky."
   ],
   "advancement.riftstrata.guide.first_exploration.desc": [
-    "带上盾和食物。想挑战 Boss，就在沼泽用史莱姆王冠；想探险，就顺着地表线索找遗迹。先去哪都行。",
-    "Bring a shield and food. Use a Slime Crown in a swamp for a boss fight, or follow surface clues to ruins. Choose either route first."
+    "白天带盾、食物和火把去找遗迹。路口留火把；看不清井底，就别跳。",
+    "Seek ruins by day with a shield, food and torches. Leave a torch at each turn. Never jump down a shaft blind."
   ],
   "riftstrata.lure.overworld": [
     "这里听不到风的回应。回到主世界再吹响哨子。",
