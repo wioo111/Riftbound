@@ -77,6 +77,20 @@ def build_shallow(variant):
    if yy<10:a.put(x,yy,z,'air')
  # Ground landing needs the same full floor as the existing prison.
  return a
+def add_optional_recess(a):
+    """A fixed-bar inspection nook with two open mouths; no new trigger or loot."""
+    def place(x,y,z,block):
+        assert a.blocks[(x,y,z)][0]=='air', ('protected authored cell', x,y,z)
+        props=dict.fromkeys(('east','north','south','west','waterlogged'),'false') if block=='iron_bars' else {}
+        a.put(x,y,z,block,props)
+    for y in (1,2):
+        for z in (17,19,21): place(12,y,z,'iron_bars')
+        for x in range(13,17):
+            for z in (17,21): place(x,y,z,'deepslate_bricks' if x%2==0 else 'iron_bars')
+        for z in (18,19,20): place(16,y,z,'iron_bars')
+    place(15,1,19,'cauldron')
+
+
 def geom(a,v):
  x=(9,14)[v]
  cell=lambda x,y,z:a.blocks.get((x,y,z),('outside',))[0]
@@ -104,6 +118,7 @@ def geom(a,v):
 def generate():
     for variant in (0,1):
         candidate=build_shallow(variant)
+        add_optional_recess(candidate)
         geom(candidate,variant)
         name=f'expansion_prison_{variant}'
         candidate.write(name)
