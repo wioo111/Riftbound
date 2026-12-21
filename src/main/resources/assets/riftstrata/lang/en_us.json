@@ -253,7 +253,7 @@
   "riftstrata.far_rift.crossing": "The rift is finding a safe landing.",
   "riftstrata.far_rift.fallback": "The original gate is unsafe. Returning to world spawn.",
   "riftstrata.far_rift.waiting": "Both landings are unsafe. Stay here while the rift checks them again.",
-  "riftstrata.far_rift.entered": "You reached the Far Rift. Use an amethyst shard at this arrival point to return. In an emergency, sneak and use the shard on rift ground.",
+  "riftstrata.far_rift.entered": "You reached the Far Rift. Use a shard to return. If you lost it, come back here, sneak and use the ground with an empty main hand.",
   "riftstrata.far_rift.returned": "You returned to the Overworld.",
   "entity.riftstrata.sky_whale": "Sky Whale",
   "subtitles.riftstrata.ambient.far_rift.sky_isles": "Wind sweeps across the islands",

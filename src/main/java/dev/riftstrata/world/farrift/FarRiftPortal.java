@@ -45,10 +45,14 @@ public final class FarRiftPortal {
 
     @SubscribeEvent
     public static void onUse(PlayerInteractEvent.RightClickBlock event) {
-        if (event.getHand() != InteractionHand.MAIN_HAND || !event.getItemStack().is(Items.AMETHYST_SHARD)
-                || !(event.getEntity() instanceof ServerPlayer player)) return;
+        if (event.getHand() != InteractionHand.MAIN_HAND || !(event.getEntity() instanceof ServerPlayer player)) return;
         var level = player.serverLevel();
         if (player.isSpectator() || player.isPassenger() || player.isSleeping() || !player.isAlive()) return;
+        if (event.getItemStack().isEmpty()) {
+            keylessReturn(event, player, level);
+            return;
+        }
+        if (!event.getItemStack().is(Items.AMETHYST_SHARD)) return;
         if (player.getCooldowns().isOnCooldown(Items.AMETHYST_SHARD)
                 && !isEmergencyReturn(level.dimension().equals(DIMENSION), player.isShiftKeyDown())) return;
         BlockPos pos = event.getPos();
@@ -115,6 +119,25 @@ public final class FarRiftPortal {
         }
     }
 
+    // A lost key must not force a death, but this fallback belongs to the proven arrival only.
+    private static void keylessReturn(PlayerInteractEvent.RightClickBlock event, ServerPlayer player, ServerLevel level) {
+        if (!level.dimension().equals(DIMENSION) || !player.isShiftKeyDown()) return;
+        BlockPos clicked = event.getPos();
+        var ground = existing(level, clicked);
+        if (ground == null || !isRiftGround(ground)) return;
+        var travel = player.getPersistentData().getCompound(ROOT).copy();
+        if (!ReturnRoute.keylessAtSavedDeparture(travel, clicked, player.blockPosition())) return;
+        acknowledge(event);
+        if (travel.getBoolean("pending")) return;
+        if (!preflight(player, travel)) {
+            tell(player, "unavailable");
+            return;
+        }
+        begin(player, travel, level.getServer().overworld(), BlockPos.of(travel.getLong("safe_overworld")), KEYLESS_SPAWN);
+    }
+
+    private static final String KEYLESS_SPAWN = "keyless_spawn";
+
     // Both authentic apertures share #199's border/missing-coordinate fallback.
     private static void beginReturn(ServerPlayer player, CompoundTag travel, ReturnRoute route) {
         ServerLevel dest = player.serverLevel().getServer().overworld();
@@ -149,6 +172,20 @@ public final class FarRiftPortal {
         static boolean relayPaired(CompoundTag travel) {
             return travel.getBoolean("pair") && travel.contains("gate", 4) && travel.contains("stand", 4)
                 && travel.contains("rift_departure", 4);
+        }
+
+        static boolean keylessAtSavedDeparture(CompoundTag travel, BlockPos clicked, BlockPos player) {
+            if (!relayPaired(travel)) return false;
+            BlockPos departure = BlockPos.of(travel.getLong("rift_departure"));
+            return departure.distSqr(clicked) <= 16 && departure.distSqr(player) <= 25;
+        }
+
+        static boolean spawnPhase(String phase) {
+            return phase.equals("spawn") || phase.equals(KEYLESS_SPAWN);
+        }
+
+        static boolean keepsPair(String phase) {
+            return phase.equals("enter") || phase.equals(KEYLESS_SPAWN);
         }
 
         /** Sneak-use explicitly requests the protected spawn route, even at a paired aperture. */
@@ -257,12 +294,12 @@ public final class FarRiftPortal {
                 if (landing.isEmpty()) landing = findLanding(level, target, 4);
             }
         } else {
-            landing = findLanding(level, target, phase.equals("spawn") ? 10 : 5);
+            landing = findLanding(level, target, ReturnRoute.spawnPhase(phase) ? 10 : 5);
         }
         if (landing.isPresent()) {
             var at = landing.get();
             data.remove("pending");
-            if (!phase.equals("enter")) data.putBoolean("pair", false);
+            if (!ReturnRoute.keepsPair(phase)) data.putBoolean("pair", false);
             if (phase.equals("enter")) data.putLong("rift_departure", at.asLong());
             p.connection.teleport(at.getX()+.5, at.getY(), at.getZ()+.5, p.getYRot(), p.getXRot());
             p.fallDistance = 0;
@@ -305,7 +342,8 @@ public final class FarRiftPortal {
         p.teleportTo(target, at.getX()+.5, at.getY(), at.getZ()+.5, p.getYRot(), p.getXRot());
         if (p.serverLevel().dimension().equals(target.dimension())) {
             data.remove("pending");
-            if (target.dimension().equals(Level.OVERWORLD)) data.putBoolean("pair", false);
+            if (target.dimension().equals(Level.OVERWORLD) && !data.getString("phase").equals(KEYLESS_SPAWN))
+                data.putBoolean("pair", false);
             p.fallDistance = 0;
             tell(p, "fallback");
         }

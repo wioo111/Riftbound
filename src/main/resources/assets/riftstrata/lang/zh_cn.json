@@ -253,7 +253,7 @@
   "riftstrata.far_rift.crossing": "裂隙正在确认落脚点。",
   "riftstrata.far_rift.fallback": "原入口不安全，改走主世界出生点。",
   "riftstrata.far_rift.waiting": "两处落脚点都不安全，先留在原地。裂隙会再找安全的落点。",
-  "riftstrata.far_rift.entered": "已到裂隙彼岸。正常返回时，在当前入口处用紫水晶碎片；紧急时可潜行并在彼岸地面使用碎片。",
+  "riftstrata.far_rift.entered": "已到裂隙彼岸。用碎片返回；若丢了，回到这里，空主手潜行右键地面。",
   "riftstrata.far_rift.returned": "已回到主世界。",
   "entity.riftstrata.sky_whale": "天穹巨鲸",
   "subtitles.riftstrata.ambient.far_rift.sky_isles": "风掠过浮空群岛",
