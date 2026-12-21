@@ -311,6 +311,16 @@ public final class Eater extends Monster implements GeoEntity, dev.riftstrata.Ar
         setPos(p.position().add(0,.5,0));
         combat(p);
     }
+    /** The vanilla close sequence may unload a living tail before serializing its root. */
+    static boolean savesChainSlot(boolean owned, boolean originalSlot, boolean alive, Entity.RemovalReason reason,
+                                  float hp, Vec3 position) {
+        if (!owned || !originalSlot || !Float.isFinite(hp) || hp <= 0
+                || !Double.isFinite(position.x) || !Double.isFinite(position.y) || !Double.isFinite(position.z)) {
+            return false;
+        }
+        return reason == null ? alive : reason == Entity.RemovalReason.UNLOADED_TO_CHUNK;
+    }
+
     @Override public void addAdditionalSaveData(CompoundTag tag) {
         super.addAdditionalSaveData(tag);
         tag.putBoolean("Large",large());
@@ -323,8 +333,10 @@ public final class Eater extends Monster implements GeoEntity, dev.riftstrata.Ar
         tag.putBoolean("Retreat",retreat);
         if(parts==null) { if(pending!=null) tag.put("Chain",pending); return; }
         ListTag list=new ListTag();
-        for(int i=0;i<parts.length;i++) if(live(i)) {
+        for(int i=0;i<parts.length;i++) {
             var part=parts[i];
+            if (part == null || !savesChainSlot(part.owner == this, part.slot == i, part.isAlive(),
+                    part.getRemovalReason(), part.getHealth(), part.position())) continue;
             CompoundTag node=new CompoundTag();
             node.putInt("Slot",i);
             node.putFloat("HP",part.getHealth());
