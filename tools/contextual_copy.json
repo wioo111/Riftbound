@@ -253,7 +253,7 @@
   ],
   "item.riftstrata.abyssal_conch.hint_detail": [
     "主世界深海群系内，潜到海平面下至少 10 格并完全入水。你所在的方块及其正上方 15 格都须有水。难度须高于和平；附近已有成年妖龙，或周围没有开阔深水时，无法召唤。",
-    "Dive into an Overworld deep-ocean biome, at least 10 blocks below sea level and fully submerged. The block you occupy and all 15 blocks directly above it must contain water. Use a difficulty other than Peaceful. An adult already nearby or a lack of open deep water can prevent the summon."
+    "Not Peaceful. Overworld deep ocean, 10+ blocks below sea level. Fully submerge: your block and all 15 above need water. Find open deep water; no adult Wyrm nearby."
   ],
   "riftstrata.worm.near": [
     "附近还有世界吞噬怪。离远一点再试。",
@@ -489,7 +489,7 @@
   ],
   "item.riftstrata.mechanical_worm.hint_detail": [
     "主世界夜间 13000–22999，非和平难度。站在露天、收到相邻红石信号的红石灯上使用。前方约 7 格的出场点须已加载，在世界边界内且距世界底部至少 2 格；附近无毁灭者。",
-    "Overworld, 13000–22999, non-Peaceful. Stand on an open-sky redstone lamp receiving a neighbor signal. The arrival point 7 blocks ahead must be loaded, within the border, at least 2 blocks above world minimum, with no Destroyer nearby."
+    "Overworld 13000–22999; not Peaceful. Stand on a redstone lamp: open sky, neighbor power. 7 blocks ahead: loaded, within border, 2+ blocks above world minimum. No Destroyer nearby."
   ],
   "riftstrata.moon.sigil_hint": [
     "在末地，站上被紫珀块围成十字的黑曜石，再举起徽记。",
@@ -634,5 +634,13 @@
   "riftstrata.lure.failed": [
     "这次没能唤来裂隙鳐，引空哨还在。稍后再试。",
     "The Rift Ray did not appear. You still have the lure. Try again later."
+  ],
+  "item.riftstrata.abyssal_conch.attune": [
+    "潜行使用深渊海沟的海晶灯 · 开战获得 %1$s %2$s 秒",
+    "Abyss Trench: sneak-use a sea lantern. Battle start: %1$s (%2$s s)."
+  ],
+  "item.riftstrata.mechanical_worm.attune": [
+    "潜行使用远古驿站的红石灯 · 开战获得 %1$s %2$s 秒",
+    "Ancient Waystation: sneak-use a redstone lamp. Battle start: %1$s (%2$s s)."
   ]
 }
