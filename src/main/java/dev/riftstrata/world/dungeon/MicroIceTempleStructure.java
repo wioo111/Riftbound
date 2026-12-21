@@ -70,17 +70,29 @@ public final class MicroIceTempleStructure extends Structure {
         int ox=c.chunkPos().getMinBlockX()-1,oz=c.chunkPos().getMinBlockZ()+2;
         var preview=placementRandom(c);
         var turn=Rotation.getRandom(preview);
-        if(preview.nextInt(2)!=1)return Optional.empty(); // preserve the original pool roll
-        int deck=approachDeck(c,ox,oz,turn,13), y=deck-9;
+        int arm=preview.nextInt(2); // originally EMPTY is 0; existing v1 retains 1 and the same turn
+        int shaftX=arm==0?8:15;
+        int deck=approachDeck(c,ox,oz,turn,arm==0?10:13), y=deck-9;
         if(deck<64||y-1<c.heightAccessor().getMinBuildHeight()||deck+32>=c.heightAccessor().getMaxBuildHeight())return Optional.empty();
         if(!centerAllows(c,ox,y,oz,turn))return Optional.empty();
+        // Only the new arm seats the unchanged template below its own native shaft lip.
+        // Require the original cold center above, and the shifted one: the existing
+        // eight-pose sibling reservation veto still conservatively covers both arms.
+        if(arm==0){
+            int nativeLip=surface(c,point(ox,0,oz,shaftX,3,turn));
+            int lift=nativeLip-(y+6);
+            if(lift<0||lift>4)return Optional.empty();
+            y+=lift;
+            if(!centerAllows(c,ox,y,oz,turn))return Optional.empty();
+        }
 
         // Short approach bends naturally across the contour. No ownership of blocks there.
-        int[][] route={{13,-4},{13,-3},{13,-2},{13,-1},{13,0},{13,1},{13,2},{14,2},{15,2},{15,3}};
+        int[][] route=arm==0?new int[][]{{10,-4},{10,-3},{10,-2},{10,-1},{10,0},{10,1},{10,2},{9,2},{8,2},{8,3}}:new int[][]{{13,-4},{13,-3},{13,-2},{13,-1},{13,0},{13,1},{13,2},{14,2},{15,2},{15,3}};
         NoiseColumn earlier=null;int earlierY=0;
         for(var u:route){
             var p=point(ox,0,oz,u[0],u[1],turn);
             int landing=surface(c,p);var col=column(c,p);
+            if(arm==0&&!frozenPeaksSurface(c,p.atY(landing)))return Optional.empty();
             if(Math.abs(landing-deck)>4||!foot(col,landing-1,p)||!dryAir(col,landing)||!dryAir(col,landing+1))return Optional.empty();
             if(earlier!=null){
                 if(Math.abs(earlierY-landing)>1)return Optional.empty();
@@ -95,7 +107,7 @@ public final class MicroIceTempleStructure extends Structure {
         for(int x=6;x<=16;x++)for(int z=0;z<=5;z++){
             var p=point(ox,0,oz,x,z,turn);var col=column(c,p);
             if(!foot(col,y-1,p))return Optional.empty();
-            boolean shaft=x==15&&z==3;
+            boolean shaft=x==shaftX&&z==3;
             for(int q=y;q<y+(shaft?6:4);q++)if(!safeRock(col.getBlock(q),p.atY(q)))return Optional.empty();
             int cap=surface(c,p),roof=y+(shaft?5:3);
             if(cap<=roof||cap-roof-1>32)return Optional.empty();
@@ -103,11 +115,11 @@ public final class MicroIceTempleStructure extends Structure {
         }
         // Check every retained side of the 5-block shaft before touching its core.
         for(var off:new int[][]{{-1,0},{1,0},{0,-1},{0,1}}){
-            var p=point(ox,0,oz,15+off[0],3+off[1],turn);var col=column(c,p);
+            var p=point(ox,0,oz,shaftX+off[0],3+off[1],turn);var col=column(c,p);
             for(int q=y+1;q<=y+5;q++)if(!safeRock(col.getBlock(q),p.atY(q)))return Optional.empty();
         }
-        var template=c.structureTemplateManager().get(new ResourceLocation(START+"1"));
-        if(template.isEmpty()||!exactSparseMask(template.get()))return Optional.empty();
+        var template=c.structureTemplateManager().get(new ResourceLocation(START+arm));
+        if(template.isEmpty()||!exactSparseMask(template.get(),shaftX-6))return Optional.empty();
         var origin=point(ox,y,oz,6,0,turn);
         var result=JigsawPlacement.addPieces(c,pool,Optional.empty(),1,origin.above(),false,Optional.empty(),24);
         if(result.isEmpty())return Optional.empty();
@@ -120,8 +132,28 @@ public final class MicroIceTempleStructure extends Structure {
         var codec=SinglePoolElement.CODEC.encodeStart(RegistryOps.create(JsonOps.INSTANCE,c.registryAccess()),element).result();
         if(codec.isEmpty()||!codec.get().isJsonObject())return Optional.empty();
         var json=codec.get().getAsJsonObject();
-        if(!str(json.get("location")).equals(START+"1")||!str(json.get("processors")).equals("minecraft:empty")||!str(json.get("projection")).equals("rigid"))return Optional.empty();
+        if(!str(json.get("location")).equals(START+arm)||!str(json.get("processors")).equals("minecraft:empty")||!str(json.get("projection")).equals("rigid"))return Optional.empty();
         return Optional.of(new GenerationStub(stub.position(),Either.right(builder)));
+    }
+    // Stock overworld terrain has no powder-snow surface branch for Frozen Peaks.
+    // Test the real BiomeManager zoom plus all quart corners it could consider.
+    // This is intentionally v0-only; keep the prior cold-center rule as well.
+    private static boolean frozenPeaksSurface(GenerationContext c,BlockPos p){
+        if(c.chunkGenerator().getClass()!=NoiseBasedChunkGenerator.class||
+            !((NoiseBasedChunkGenerator)c.chunkGenerator()).stable(NoiseGeneratorSettings.OVERWORLD)||
+            c.biomeSource().getClass()!=net.minecraft.world.level.biome.MultiNoiseBiomeSource.class)return false;
+        var bm=new net.minecraft.world.level.biome.BiomeManager(
+            (x,y,z)->c.biomeSource().getNoiseBiome(x,y,z,c.randomState().sampler()),
+            net.minecraft.world.level.biome.BiomeManager.obfuscateSeed(c.seed()));
+        for(int dy=-1;dy<=2;dy++){
+            var cell=p.offset(0,dy,0);
+            if(!bm.getBiome(cell).is(net.minecraft.world.level.biome.Biomes.FROZEN_PEAKS))return false;
+            int x=(cell.getX()-2)>>2,y=(cell.getY()-2)>>2,z=(cell.getZ()-2)>>2;
+            for(int a=0;a<2;a++)for(int b=0;b<2;b++)for(int e=0;e<2;e++)
+                if(!c.biomeSource().getNoiseBiome(x+a,y+b,z+e,c.randomState().sampler())
+                    .is(net.minecraft.world.level.biome.Biomes.FROZEN_PEAKS))return false;
+        }
+        return true;
     }
     private static WorldgenRandom placementRandom(GenerationContext c){
         var r=new WorldgenRandom(new LegacyRandomSource(0));
@@ -161,10 +193,8 @@ public final class MicroIceTempleStructure extends Structure {
                 var slot=slots.get(i).getAsJsonObject();
                 if(slot.get("weight").getAsInt()!=1)return false;
                 var element=slot.getAsJsonObject("element");
-                if(i==0){
-                    if(!str(element.get("element_type")).equals("minecraft:empty_pool_element"))return false;
-                }else if(!str(element.get("element_type")).equals("minecraft:single_pool_element")||
-                    !str(element.get("location")).equals(START+"1")||!str(element.get("processors")).equals("minecraft:empty")||
+                if(!str(element.get("element_type")).equals("minecraft:single_pool_element")||
+                    !str(element.get("location")).equals(START+i)||!str(element.get("processors")).equals("minecraft:empty")||
                     !str(element.get("projection")).equals("rigid"))return false;
             }
             var host=ice.biomes();
@@ -172,13 +202,15 @@ public final class MicroIceTempleStructure extends Structure {
             if(!host.unwrapKey().map(expected::equals).orElse(false)||host.size()!=2
                 ||host.stream().noneMatch(h->h.is(net.minecraft.world.level.biome.Biomes.FROZEN_PEAKS))
                 ||host.stream().noneMatch(h->h.is(net.minecraft.world.level.biome.Biomes.SNOWY_SLOPES)))return false;
-            var template=from.structureTemplateManager().get(new ResourceLocation(START+"1"));
-            if(template.isEmpty()||!exactSparseMask(template.get()))return false;
+            for(int arm=0;arm<2;arm++){
+                var template=from.structureTemplateManager().get(new ResourceLocation(START+arm));
+                if(template.isEmpty()||!exactSparseMask(template.get(),arm==0?2:9))return false;
+            }
             var c=new GenerationContext(from.registryAccess(),from.chunkGenerator(),from.biomeSource(),from.randomState(),
                 from.structureTemplateManager(),from.seed(),target,from.heightAccessor(),host::contains);
             int ox=target.getMinBlockX()-1,oz=target.getMinBlockZ()+2;
             // Keep potential ice in reserve even if a future layout may use another turn.
-            // Neither an EMPTY pool roll nor a warm preferred turn is evidence for release.
+            // Neither a pool roll nor a warm preferred turn is evidence for release.
             for(var turn:Rotation.values())
                 if(centerAllows(c,ox,approachDeck(c,ox,oz,turn,13)-9,oz,turn)
                     ||centerAllows(c,ox,approachDeck(c,ox,oz,turn,10)-9,oz,turn))return false;
@@ -192,7 +224,7 @@ public final class MicroIceTempleStructure extends Structure {
         return !(b.getBlock() instanceof FallingBlock)&&b.getFluidState().isEmpty()
             &&id.getNamespace().equals("minecraft")&&ENVELOPE.contains(id.getPath())&&b.isCollisionShapeFullBlock(net.minecraft.world.level.EmptyBlockGetter.INSTANCE,p);
     }
-    private static boolean exactSparseMask(StructureTemplate t){
+    private static boolean exactSparseMask(StructureTemplate t,int shaftLocalX){
         var n=t.save(new net.minecraft.nbt.CompoundTag());
         var records=n.getList("blocks",10);if(records.size()!=266)return false;
         var positions=new java.util.HashSet<BlockPos>();
@@ -200,7 +232,7 @@ public final class MicroIceTempleStructure extends Structure {
             var p=((net.minecraft.nbt.CompoundTag)rec).getList("pos",3);
             if(p.size()!=3)return false;
             int x=p.getInt(0),y=p.getInt(1),z=p.getInt(2);
-            if(x<0||x>=11||z<0||z>=6||y<0||y>=6||y>=4&&(x!=9||z!=3)||!positions.add(new BlockPos(x,y,z)))return false;
+            if(x<0||x>=11||z<0||z>=6||y<0||y>=6||y>=4&&(x!=shaftLocalX||z!=3)||!positions.add(new BlockPos(x,y,z)))return false;
         }
         return true;
     }
