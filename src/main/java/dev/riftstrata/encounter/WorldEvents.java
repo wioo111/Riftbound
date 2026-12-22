@@ -191,8 +191,8 @@ public final class WorldEvents {
 
     private static void finish(ServerLevel level, EncounterSavedData data, Player player) {
         if (data.worldEventKind == BLOOD && player instanceof ServerPlayer serverPlayer)
-            BloodNightNetwork.send(serverPlayer, BloodNight.Phase.NONE);
-        if (player != null) announce(player, messageKey(data) + ".end");
+            BloodNight.sync(level,serverPlayer);
+        if (player != null && data.worldEventKind != BLOOD) announce(player, messageKey(data) + ".end");
         data.owner = null;
         data.due = 0;
         data.expires = 0;
