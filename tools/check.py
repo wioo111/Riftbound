@@ -104,7 +104,13 @@ for lang in ('zh_cn','en_us'):
     for event, sound in sounds.items():
         assert isinstance(items[sound['subtitle']], str) and items[sound['subtitle']].strip(), event
         assert sound['sounds'], event
-        for name in sound['sounds']:
+        for value in sound['sounds']:
+            if isinstance(value,dict):
+                assert set(value)=={'name','stream'} and value['stream'] is True, (event,value)
+                name=value['name']
+            else:
+                assert isinstance(value,str), (event,value)
+                name=value
             match = re.fullmatch(r'riftstrata:([a-z0-9_/-]+)', name)
             assert match and all(match[1].split('/')), (event, name)
             assert (assets/'sounds'/(match[1]+'.ogg')).read_bytes().startswith(b'OggS'), event
