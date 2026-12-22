@@ -11,7 +11,7 @@ VARIANTS = {
     "lost_village": ("spruce", "mossy_cobblestone", "forest", "old_growth_pine_taiga", "taiga", "windswept_forest"),
     "cursed_village": ("dark_oak", "stone_bricks", "swamp", "dark_forest"),
 }
-VIEW = {"road":(0,1,1), "sign":(2,3,4), "lectern":(22,6,14), "frame":(18,7,15), "grave_door":(7,1,17)}
+VIEW = {"road":(0,1,1), "sign":(2,6,4), "lectern":(22,6,14), "frame":(18,7,15), "grave_door":(7,1,17), "west_pier":(1,6,3), "east_pier":(32,6,3)}
 CAPS = {"cartographer":(19,6,12), "blacksmith":(10,6,12), "henhouse":(27,6,13), "crypt":(6,1,7)}
 NS = "riftstrata:"
 PREFIX = "long_night/"
@@ -63,6 +63,17 @@ def author(kind):
                 if z<3: stairs(b,(x,h,z),"stone_brick_stairs","east" if x<6 else "west")
             elif h==PLATFORM: block(b,(x,h,z),"coarse_dirt")
             b.box((x,h+1,z),(x,7,z),"air")
+    # A narrow raised dock leaves both original dry ramps intact. If an inlet fills
+    # the lower approaches, players can swim or walk onto each stile and climb.
+    for edge,inner,stop,face in ((0,1,6,"west"),(33,32,27,"east")):
+        for x in range(min(inner,stop),max(inner,stop)+1):
+            b.box((x,0,3),(x,4,3),wall)
+            block(b,(x,5,3),wood+"_planks")
+            b.box((x,6,3),(x,8,3),"air")
+        # Solid opposite-facing dock support, with an open ladder head.
+        for y in range(1,6):
+            block(b,(edge,y,3),"ladder",{"facing":face,"waterlogged":"false"})
+        b.box((edge,6,3),(edge,8,3),"air")
     for x in range(4,30):
         b.box((x,4,5),(x,5,9),wall)
         b.box((x,6,4),(x,8,9),"air")
@@ -81,6 +92,17 @@ def author(kind):
     light(b,(5,6,12))
     # Church crypt: reversible straight descent from landing, retaining a clear return path.
     # A local four-block floor opening and stairs double as the way out.
+    # Existing neighboring fluid can refill template air; an authored casing
+    # closes the crypt without touching any outside terrain or its stair approach.
+    b.box((4,0,14),(10,0,21),wall)
+    b.box((4,1,15),(4,4,20),wall)
+    b.box((10,1,15),(10,4,20),wall)
+    b.box((4,1,21),(10,4,21),wall)
+    b.box((4,4,15),(10,4,20),wall)
+    b.box((4,1,14),(5,4,14),wall)
+    b.box((7,1,14),(10,4,14),wall)
+    b.box((5,1,10),(5,5,14),wall)
+    b.box((7,1,10),(7,5,14),wall)
     for z in range(10,15):
         y=5-(z-10)
         b.box((6,y+1,z),(6,8,z),"air")
@@ -89,7 +111,7 @@ def author(kind):
     b.box((5,0,15),(7,0,20),wall)
     b.box((5,1,15),(7,3,20),"air")
     # Own headspace above the last step, even at a rising terrain seam.
-    b.box((6,1,15),(6,4,16),"air")
+    b.box((6,1,15),(6,3,16),"air")
     cache(b,(7,1,19),"crypt")
     light(b,(5,1,18))
     # This iron door leads only to a side vault; the main route and crypt barrel stay open.
@@ -132,9 +154,9 @@ def author(kind):
         block(b,(7,6,6),"redstone_torch",{"lit":"true"})
         block(b,(20,6,6),"soul_lantern",{"hanging":"false","waterlogged":"false"})
     # Entrance sign on a dry verge, not across the road. N1 can mark the lane at (0,1,1).
-    b.box((2,0,4),(2,2,4),wall)
-    sign(b,(2,3,4),wood)
-    light(b,(2,3,3))
+    b.box((2,0,4),(3,5,4),wall)
+    sign(b,(2,6,4),wood)
+    light(b,(3,6,4))
     entities=[{"pos":n.L(6,[18.02,7.5,15.5]),"blockPos":n.L(3,[18,7,15]),"nbt":n.C(frame)}]
     if kind!="lost_village":
         style="swamp" if kind=="cursed_village" else "plains"
