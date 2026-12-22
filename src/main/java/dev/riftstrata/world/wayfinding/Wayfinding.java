@@ -1,0 +1,239 @@
+package dev.riftstrata.world.wayfinding;
+
+import dev.riftstrata.Riftstrata;
+import java.util.ArrayDeque;
+import java.util.HashMap;
+import java.util.LinkedHashMap;
+import java.util.Map;
+import java.util.WeakHashMap;
+import javax.annotation.Nullable;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.SectionPos;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.Level;
+import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.event.level.BlockEvent;
+import net.minecraftforge.event.level.LevelEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
+
+/** On-demand discovery. Only request() enqueues; passive views only read existing evidence. */
+@Mod.EventBusSubscriber(modid = Riftstrata.ID)
+public final class Wayfinding {
+    public enum Status { ENTRANCE, AREA, UNAVAILABLE }
+    /** AREA positions are horizontal leads only, never walking/teleport destinations. */
+    public record Result(Status status, ResourceKey<Level> dimension, @Nullable BlockPos position, String evidence) {
+        public Result {
+            if ((status == Status.UNAVAILABLE) != (position == null)) throw new IllegalArgumentException("position/status");
+            if (position != null) position = position.immutable();
+        }
+    }
+
+    private static final int REGION_SHIFT = 7, LOCAL_RADIUS = 5;
+    private static final int MAX_JOBS = 6, MAX_CACHE = 64, WORK_PER_TICK = 4;
+    private static final int MAX_RANGE = 3072;
+    private static final long MAX_WORK_NANOS = 750_000L;
+    private static final int POSITIVE_TICKS = 600, AREA_TICKS = 1600, MISS_TICKS = 120;
+    private static final Map<ServerLevel, State> LEVELS = new WeakHashMap<>();
+
+    private Wayfinding() {}
+
+    static record Key(ResourceLocation target, int regionX, int regionZ) {
+        static Key forOrigin(ResourceLocation id, BlockPos origin) {
+            return new Key(id, origin.getX() >> REGION_SHIFT, origin.getZ() >> REGION_SHIFT);
+        }
+    }
+    private record Cached(Result result, long until) {}
+    private record Anchor(ResourceLocation target, BlockPos position) {}
+    private static final class State {
+        final Map<Key, Cached> answers = new LinkedHashMap<>();
+        final Map<Key, Job> active = new HashMap<>();
+        final ArrayDeque<Job> queue = new ArrayDeque<>();
+        final Map<Anchor, Long> invalidated = new LinkedHashMap<>();
+        final ArrayDeque<Anchor> recheck = new ArrayDeque<>();
+    }
+    private static final class Job {
+        final Key key;
+        final BlockPos origin;
+        final WayfindingTargets.Target target;
+        int step;
+        Result best;
+        Job(Key key, BlockPos origin, WayfindingTargets.Target target) {
+            this.key = key;
+            this.origin = origin.immutable();
+            this.target = target;
+        }
+    }
+
+    /** Lookups never queue, read chunks or move entries in the cache. Call only on the server thread. */
+    public static Result resolve(ServerLevel level, BlockPos origin, ResourceLocation target) {
+        if (!level.getServer().isSameThread()) return unavailable(level, "server_thread_only");
+        var spec = WayfindingTargets.get(target);
+        if (spec == null) return unavailable(level, "unknown_target");
+        if (!spec.dimension().equals(level.dimension())) return unavailable(level, "wrong_dimension");
+        var state = LEVELS.get(level);
+        if (state == null) return unavailable(level, "not_requested");
+        var key = Key.forOrigin(target, origin);
+        var answer = state.answers.get(key);
+        if (answer != null && level.getGameTime() < answer.until()
+                && (answer.result().position() == null || level.getWorldBorder().isWithinBounds(answer.result().position())))
+            return answer.result();
+        return unavailable(level, state.active.containsKey(key) ? "pending" : "not_requested");
+    }
+
+    /** True only for an anchor whose already-loaded evidence was seen failing after an edit. */
+    public static boolean isInvalidated(ServerLevel level, ResourceLocation target, BlockPos position) {
+        if (!level.getServer().isSameThread()) return false;
+        var state = LEVELS.get(level);
+        if (state == null) return false;
+        var until = state.invalidated.get(new Anchor(target, position));
+        return until != null && level.getGameTime() < until;
+    }
+
+    /** Queue one player-initiated request. Repeated requests in the same region coalesce. */
+    public static Result request(ServerLevel level, BlockPos origin, ResourceLocation target) {
+        var present = resolve(level, origin, target);
+        if (!present.evidence().equals("not_requested")) return present;
+        var spec = WayfindingTargets.get(target);
+        if (!level.getWorldBorder().isWithinBounds(origin)) return unavailable(level, "outside_border");
+        var state = LEVELS.computeIfAbsent(level, ignored -> new State());
+        if (state.active.size() >= MAX_JOBS) {
+            var busy = unavailable(level, "queue_full");
+            remember(state, Key.forOrigin(target, origin), busy, level.getGameTime() + 40);
+            return busy;
+        }
+        var key = Key.forOrigin(target, origin);
+        var job = new Job(key, origin, spec);
+        state.active.put(key, job);
+        state.queue.addLast(job);
+        return unavailable(level, "pending");
+    }
+
+    private static void remember(State state, Key key, Result result, long until) {
+        state.answers.remove(key);
+        if (state.answers.size() >= MAX_CACHE)
+            state.answers.remove(state.answers.keySet().iterator().next());
+        state.answers.put(key, new Cached(result, until));
+    }
+
+    @SubscribeEvent public static void tick(TickEvent.LevelTickEvent event) {
+        if (event.phase != TickEvent.Phase.END || !(event.level instanceof ServerLevel level)) return;
+        var state = LEVELS.get(level);
+        if (state == null || state.queue.isEmpty() && state.recheck.isEmpty()) return;
+        var edited = state.recheck.pollFirst();
+        if (edited != null) {
+            var t = WayfindingTargets.get(edited.target());
+            var at = edited.position();
+            if (t != null && WayfindingTargets.remainsCheckable(level, at)) {
+                var result = WayfindingTargets.loaded(level,t,at.getX() >> 4,at.getZ() >> 4,at);
+                if (result != null) {
+                    if (result.status() != Status.ENTRANCE || !at.equals(result.position())) {
+                        state.invalidated.remove(edited);
+                        if (state.invalidated.size() >= MAX_CACHE)
+                            state.invalidated.remove(state.invalidated.keySet().iterator().next());
+                        state.invalidated.put(edited,level.getGameTime() + 12_000);
+                    } else state.invalidated.remove(edited);
+                }
+            }
+        }
+        long begin = System.nanoTime();
+        for (int count = 0; count < WORK_PER_TICK && !state.queue.isEmpty(); count++) {
+            var job = state.queue.removeFirst();
+            if (step(level, job)) {
+                state.active.remove(job.key);
+                var answer = job.best == null ? unavailable(level, job.target.feature() ? "feature_no_fixed_entrance" : "no_evidence_in_range") : job.best;
+                int life = switch (answer.status()) {
+                    case ENTRANCE -> POSITIVE_TICKS;
+                    case AREA -> AREA_TICKS;
+                    case UNAVAILABLE -> MISS_TICKS;
+                };
+                if (answer.status() == Status.ENTRANCE)
+                    state.invalidated.remove(new Anchor(job.key.target(), answer.position()));
+                remember(state, job.key, answer, level.getGameTime() + life);
+            } else state.queue.addLast(job);
+            if (System.nanoTime() - begin >= MAX_WORK_NANOS) break;
+        }
+    }
+
+    @SubscribeEvent public static void unload(LevelEvent.Unload event) {
+        if (event.getLevel() instanceof ServerLevel level) LEVELS.remove(level);
+    }
+
+    @SubscribeEvent public static void broken(BlockEvent.BreakEvent event) {
+        if (!event.isCanceled() && event.getLevel() instanceof ServerLevel level) invalidate(level, event.getPos());
+    }
+    @SubscribeEvent public static void placed(BlockEvent.EntityPlaceEvent event) {
+        if (!event.isCanceled() && event.getLevel() instanceof ServerLevel level) invalidate(level, event.getPos());
+    }
+
+    private static void invalidate(ServerLevel level, BlockPos pos) {
+        var state = LEVELS.get(level);
+        if (state == null) return;
+        state.answers.entrySet().removeIf(x -> {
+            BlockPos at = x.getValue().result().position();
+            if (x.getValue().result().status() != Status.ENTRANCE || at == null || at.distSqr(pos) > 100)
+                return false;
+            var anchor = new Anchor(x.getKey().target(), at);
+            if (state.recheck.size() < MAX_JOBS && !state.recheck.contains(anchor)) state.recheck.addLast(anchor);
+            return true;
+        });
+    }
+
+    private static boolean step(ServerLevel level, Job job) {
+        // Look at nearby loaded chunks only. Never touch absent chunks, including referenced roots.
+        int localSide = LOCAL_RADIUS * 2 + 1, localCount = localSide * localSide;
+        if (job.target.structure() == null) localCount = 0;
+        int i = job.step++;
+        if (i < localCount) {
+            int[] offset = ringOffset(i);
+            var probe = WayfindingTargets.loaded(level, job.target, SectionPos.blockToSectionCoord(job.origin.getX()) + offset[0],
+                    SectionPos.blockToSectionCoord(job.origin.getZ()) + offset[1], job.origin);
+            offer(job, probe);
+            // Stop expanding at the first near, positively validated entrance.
+            if (job.best != null && job.best.status() == Status.ENTRANCE) return true;
+            return false;
+        }
+        int distant = i - localCount;
+        if (job.target.feature()) {
+            offer(job, WayfindingTargets.featureLead(level, job.target, job.origin));
+            return true;
+        }
+        if (job.best != null) return true;
+        if (distant >= 25) return true;
+        int[] offset = ringOffset(distant);
+        var lead = WayfindingTargets.potential(level, job.target, job.origin, offset[0], offset[1]);
+        if (lead != null && horizontalDistance(job.origin, lead.position()) <= (long)MAX_RANGE * MAX_RANGE) {
+            offer(job, lead);
+            return true;
+        }
+        return false;
+    }
+
+    static int[] ringOffset(int index) {
+        if (index == 0) return new int[]{0, 0};
+        int ring = 1;
+        while (index >= (2 * ring + 1) * (2 * ring + 1)) ring++;
+        int k = index - (2 * ring - 1) * (2 * ring - 1), side = 2 * ring;
+        if (k < side) return new int[]{-ring + k, -ring};
+        if (k < 2 * side) return new int[]{ring, -ring + k - side};
+        if (k < 3 * side) return new int[]{ring - k + 2 * side, ring};
+        return new int[]{-ring, ring - k + 3 * side};
+    }
+
+    static long horizontalDistance(BlockPos a, BlockPos b) {
+        long x = (long)a.getX() - b.getX(), z = (long)a.getZ() - b.getZ();
+        return x * x + z * z;
+    }
+
+    private static void offer(Job job, @Nullable Result result) {
+        if (result == null) return;
+        var old = job.best;
+        if (old == null || result.status().ordinal() < old.status().ordinal()
+                || result.status() == old.status() && horizontalDistance(job.origin, result.position())
+                < horizontalDistance(job.origin, old.position())) job.best = result;
+    }
+
+    static Result unavailable(ServerLevel level, String why) { return new Result(Status.UNAVAILABLE, level.dimension(), null, why); }
+}
