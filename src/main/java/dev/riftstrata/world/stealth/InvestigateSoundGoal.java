@@ -1,0 +1,114 @@
+package dev.riftstrata.world.stealth;
+
+import java.util.EnumSet;
+import java.util.function.Consumer;
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.ai.goal.Goal;
+import net.minecraft.world.level.pathfinder.Path;
+import net.minecraft.world.phys.Vec3;
+
+/** Turns toward an audible position, walks once if reachable, searches briefly and returns. */
+public final class InvestigateSoundGoal extends Goal {
+    public enum Phase { IDLE, LISTEN, APPROACH, SEARCH, RETURN }
+    private final Mob mob;
+    private final SoundMemory memory;
+    private final Consumer<Phase> phase;
+    private final double speed;
+    private SoundMemory.Cue lead;
+    private BlockPos home;
+    private SoundMemory.Category handledCategory;
+    private Vec3 handledOrigin;
+    private long handledTime = -100;
+    private long nextStart;
+    private long deadline;
+    private Phase current = Phase.IDLE;
+
+    public InvestigateSoundGoal(Mob mob, SoundMemory memory, double speed, Consumer<Phase> phase) {
+        this.mob = mob;
+        this.memory = memory;
+        this.phase = phase;
+        this.speed = speed;
+        setFlags(EnumSet.of(Flag.MOVE, Flag.LOOK));
+    }
+
+    @Override public boolean canUse() {
+        long now = mob.level().getGameTime();
+        if (mob.getTarget() != null || now < nextStart) return false;
+        SoundMemory.Cue candidate = memory.current(now);
+        if (candidate == null || (candidate.time() == handledTime && candidate.category() == handledCategory)) return false;
+        if (candidate.category() == SoundMemory.Category.STEP && handledOrigin != null
+                && candidate.origin().distanceToSqr(handledOrigin) < 5 && now - handledTime < 70) return false;
+        lead = candidate;
+        return true;
+    }
+
+    @Override public boolean canContinueToUse() { return mob.getTarget() == null && current != Phase.IDLE; }
+    @Override public boolean requiresUpdateEveryTick() { return true; }
+
+    @Override public void start() {
+        home = mob.blockPosition();
+        handledTime = lead.time();
+        handledOrigin = lead.origin();
+        handledCategory = lead.category();
+        mob.getNavigation().stop();
+        setPhase(Phase.LISTEN, 10);
+        look(lead.origin());
+    }
+
+    @Override public void tick() {
+        long now = mob.level().getGameTime();
+        switch (current) {
+            case LISTEN -> {
+                look(lead.origin());
+                if (now >= deadline) {
+                    BlockPos destination = BlockPos.containing(lead.origin());
+                    if (moveNear(destination, speed, 2)) setPhase(Phase.APPROACH, 55);
+                    else setPhase(Phase.SEARCH, 18);
+                }
+            }
+            case APPROACH -> {
+                if (now >= deadline || mob.getNavigation().isDone()) {
+                    mob.getNavigation().stop();
+                    setPhase(Phase.SEARCH, 22);
+                }
+            }
+            case SEARCH -> {
+                Vec3 from = mob.getEyePosition();
+                Vec3 direction = lead.origin().subtract(from).horizontalDistanceSqr() < 0.25 ?
+                        mob.getViewVector(1) : lead.origin().subtract(from).normalize();
+                look(from.add(direction.yRot((float) Math.sin((deadline - now) * 0.18)).scale(4)));
+                if (now >= deadline) {
+                    if (home.distSqr(mob.blockPosition()) > 3 && moveNear(home, speed * .75, 1))
+                        setPhase(Phase.RETURN, 55);
+                    else setPhase(Phase.IDLE, 0);
+                }
+            }
+            case RETURN -> {
+                if (now >= deadline || mob.getNavigation().isDone()) setPhase(Phase.IDLE, 0);
+            }
+            default -> { }
+        }
+    }
+
+    private boolean moveNear(BlockPos destination, double speed, int tolerance) {
+        if (!mob.level().hasChunkAt(destination)) return false;
+        Path path = mob.getNavigation().createPath(destination, tolerance);
+        return path != null && path.canReach() && mob.getNavigation().moveTo(path, speed);
+    }
+
+    private void look(Vec3 pos) { mob.getLookControl().setLookAt(pos.x, pos.y, pos.z, 35, 35); }
+
+    private void setPhase(Phase next, int duration) {
+        if (current != next) phase.accept(next);
+        current = next;
+        deadline = mob.level().getGameTime() + duration;
+    }
+
+    @Override public void stop() {
+        mob.getNavigation().stop();
+        setPhase(Phase.IDLE, 0);
+        lead = null;
+        nextStart = mob.level().getGameTime() + 15;
+    }
+}
