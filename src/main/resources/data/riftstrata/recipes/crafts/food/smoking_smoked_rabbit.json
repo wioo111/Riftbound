@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:smoking",
+  "category": "food",
+  "ingredient": {
+    "item": "minecraft:cooked_rabbit"
+  },
+  "result": "riftstrata:smoked_rabbit",
+  "experience": 0,
+  "cookingtime": 100
+}

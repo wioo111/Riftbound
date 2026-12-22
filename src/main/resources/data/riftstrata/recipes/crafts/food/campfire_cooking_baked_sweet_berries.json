@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:campfire_cooking",
+  "category": "food",
+  "ingredient": {
+    "item": "minecraft:sweet_berries"
+  },
+  "result": "riftstrata:baked_sweet_berries",
+  "experience": 0,
+  "cookingtime": 600
+}
