@@ -2,6 +2,7 @@ package dev.riftstrata.world.wildlife;
 
 import java.util.EnumSet;
 import dev.riftstrata.world.stealth.SoundMemory;
+import dev.riftstrata.encounter.BloodNight;
 import net.minecraft.core.BlockPos;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
@@ -15,6 +16,7 @@ import net.minecraft.world.entity.MobType;
 import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.npc.Villager;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 
@@ -46,6 +48,10 @@ abstract class LongNightBeast extends WildMonster {
     @Override protected void registerGoals() {
         commonGoals(true);
         visibleTargets();
+        if (this instanceof Coffin || this instanceof Mimic || this instanceof Hag) {
+            targetSelector.addGoal(3,new net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal<>(
+                this,Villager.class,12,true,false,this::canPressVillager));
+        }
         goalSelector.addGoal(6,new net.minecraft.world.entity.ai.goal.MoveTowardsRestrictionGoal(this,1.0));
         goalSelector.addGoal(2,new Hunt());
     }
@@ -54,7 +60,12 @@ abstract class LongNightBeast extends WildMonster {
         return target != null && target.isAlive() && (!(target instanceof Player p) || validPlayer(p))
             && canPursue(target) && distanceToSqr(target) <= range * range && hasLineOfSight(target);
     }
+    private boolean canPressVillager(LivingEntity target) {
+        return target.getHealth()>profile().damage+1 && BloodNight.isEventSpawn(this);
+    }
+    @Override protected boolean canPlayHurtAnimation() { return !preparing(); }
     private boolean canPursue(LivingEntity living) {
+        if(living instanceof Villager && !canPressVillager(living)) return false;
         return !hasRestriction() || isWithinRestriction() && isWithinRestriction(living.blockPosition());
     }
     protected void announce(LivingEntity target) { triggerAnim("body","listen"); cue("alert",.8f); }
@@ -95,7 +106,7 @@ abstract class LongNightBeast extends WildMonster {
     protected void whileRecovering() {}
     @Override protected void customServerAiStep() {
         super.customServerAiStep();
-        if(tickCount%20==0) dev.riftstrata.encounter.BloodNight.maintainSpawn(this);
+        if(tickCount%20==0) BloodNight.maintainSpawn(this);
         var target=getTarget();
         if(target!=null && !canPursue(target)){
             setTarget(null);
@@ -196,6 +207,7 @@ abstract class LongNightBeast extends WildMonster {
             if(fleeTicks>0){
                 if(--fleeTicks%9==0){
                     Vec3 offset=position().subtract(fleeFrom).multiply(1,0,1).normalize().scale(5);
+                    if(offset.lengthSqr()<.01)offset=Vec3.directionFromRotation(0,getYRot()).scale(-5);
                     var at=BlockPos.containing(position().add(offset));
                     if(level().hasChunkAt(at))getNavigation().moveTo(at.getX()+.5,at.getY(),at.getZ()+.5,1.15);
                 }
@@ -287,7 +299,8 @@ abstract class LongNightBeast extends WildMonster {
         }
         private boolean ordinary(Monster mob){
             var key=net.minecraftforge.registries.ForgeRegistries.ENTITY_TYPES.getKey(mob.getType());
-            return mob instanceof WildMonster || key!=null && "minecraft".equals(key.getNamespace());
+            return mob instanceof WildMonster || key!=null && "minecraft".equals(key.getNamespace())
+                    && mob.getType()!=EntityType.WITHER && mob.getType()!=EntityType.ELDER_GUARDIAN;
         }
     }
 }
