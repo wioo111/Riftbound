@@ -71,6 +71,14 @@ public final class Crafts288Observer {
         check(take(menu,p,interrupted,new ItemStack(Items.COMPASS),false).isEmpty()
                 && menu.getSlot(0).hasItem() && menu.getSlot(1).hasItem(),"I19 saved obstruction (not demolition) refuses replacement/cost");
         var issued=route(l,old);
+        for (int i=0;i<p.getInventory().items.size();i++) p.getInventory().items.set(i,new ItemStack(Items.COBBLESTONE,64));
+        menu.getSlot(0).set(issued.copy());
+        menu.getSlot(1).set(new ItemStack(Items.COMPASS));
+        check(menu.getSlot(2).hasItem() && menu.quickMoveStack(p,2).isEmpty()
+                && menu.getSlot(0).hasItem() && menu.getSlot(1).hasItem()
+                && dev.riftstrata.world.wayfinding.Wayfinding.rechartedMap(l,MapItem.getMapId(issued)).isEmpty(),
+                "I19 full inventory no cost, no allocated replacement");
+        p.getInventory().clearContent();
         var first=take(menu,p,issued.copy(),new ItemStack(Items.COMPASS),false);
         check(first.is(Items.FILLED_MAP) && !MapItem.getMapId(first).equals(MapItem.getMapId(issued))
                 && first.getTagElement(VillageWayfinding.MAP_TAG).getLong("anchor")==knownNew.asLong()
