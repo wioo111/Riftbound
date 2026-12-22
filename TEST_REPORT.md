@@ -1,3 +1,7 @@
+## 0.18.0 · 诸界寻踪 × 长夜无归
+
+[本轮九项逐项验收、实际新/旧测试存档、自然路线和独立证据](docs/world/WAYFINDING_LONG_NIGHT_QA.zh-CN.md)；[选取的实际日志与结构读盘回执](docs/world/evidence/0.18.0/README.md)。服务端实测、资源/代码静态验证、受控输入、真人与图形客户端证据分别标记。
+
 > [0.15.2 出场分帧、破空轨迹与障碍测试](https://github.com/wioo111/Riftstrata/blob/9c46ddda4fd68f3d28eccf7d44c10ac23c1053d6fce0995cc22f71ca63dd5088/evidence/v0.15.2/README.md)
 
 > [0.15.1 实机截图及召唤回应测试](https://github.com/wioo111/Riftstrata/blob/9c46ddda4fd68f3d28eccf7d44c10ac23c1053d6fce0995cc22f71ca63dd5088/evidence/v0.15.1/README.md)
