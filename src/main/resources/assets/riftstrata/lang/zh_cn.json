@@ -793,5 +793,8 @@
   "riftstrata.wayfinding.dir.sw": "西南",
   "riftstrata.wayfinding.dir.w": "西",
   "riftstrata.wayfinding.dir.nw": "西北",
-  "riftstrata.wayfinding.dir.near": "附近"
+  "riftstrata.wayfinding.dir.near": "附近",
+  "riftstrata.summon_sensing.pending": "回声尚远。稍等片刻再试。",
+  "riftstrata.summon_sensing.wall": "找临熔岩的下界岩岸，站稳再潜行点岸面。",
+  "riftstrata.summon_sensing.ring_close": "石环就在附近：先补齐两侧缺口，再持碎片点磁石"
 }

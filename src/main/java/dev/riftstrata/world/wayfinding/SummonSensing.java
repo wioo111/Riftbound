@@ -1,6 +1,8 @@
 package dev.riftstrata.world.wayfinding;
 
 import dev.riftstrata.Riftstrata;
+import dev.riftstrata.world.farrift.FarRiftPortal;
+import dev.riftstrata.world.farrift.FarRiftWayfinding;
 import java.util.Map;
 import java.util.WeakHashMap;
 import net.minecraft.ChatFormatting;
@@ -11,7 +13,6 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
-import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Items;
@@ -39,6 +40,7 @@ public final class SummonSensing {
     );
     // Tick-thread only and not persisted: it caps repeat traffic without disabling the original use.
     private static final Map<ServerPlayer, Integer> LAST = new WeakHashMap<>();
+    private static final Map<ServerPlayer, Integer> LAST_RING_CHECK = new WeakHashMap<>();
 
     private SummonSensing() {}
 
@@ -46,26 +48,43 @@ public final class SummonSensing {
     public static void sense(PlayerInteractEvent.RightClickItem event) {
         // Server-only cancellation: the normal client use packet must still be sent.
         if (!(event.getEntity() instanceof ServerPlayer player) || player instanceof FakePlayer
-            || event.getHand() != InteractionHand.MAIN_HAND || !player.isShiftKeyDown()
+            || !player.isShiftKeyDown()
             || !player.isAlive() || player.isSpectator() || player.isSleeping()) return;
         var level = player.serverLevel();
         var item = ForgeRegistries.ITEMS.getKey(event.getItemStack().getItem());
         String target = key(item);
         boolean shard = event.getItemStack().is(Items.AMETHYST_SHARD);
-        if ((target == null && !shard) || !aimsAtAir(player, level)) return;
+        boolean tear = event.getItemStack().is(Items.GHAST_TEAR) && level.dimension().equals(Level.NETHER);
+        if ((target == null && !shard && !tear) || !aimsAtAir(player, level)) return;
         Integer previous = LAST.get(player);
         boolean cooled = previous == null || player.tickCount < previous || player.tickCount - previous >= 24;
-        if (target == null && shard) {
-            // Never repurpose ordinary amethyst anywhere else, or override a block ritual.
-            if (!cooled || !level.dimension().equals(Level.OVERWORLD) || !Wayfinding.resolve(level, player.blockPosition(),
-                    id("far_rift_ring")).status().equals(Wayfinding.Status.ENTRANCE)) return;
+        BlockPos localGate = null;
+        if (shard) {
+            if (level.dimension().equals(FarRiftPortal.DIMENSION)) {
+                if (FarRiftWayfinding.senseReturn(player)) accept(event);
+                return;
+            }
+            // Confirm eligibility without requiring a purchased map. Outside the ring context, leave the vanilla item alone.
+            if (!cooled || !level.dimension().equals(Level.OVERWORLD)) return;
+            Integer ring = LAST_RING_CHECK.get(player);
+            if (ring != null && player.tickCount >= ring && player.tickCount - ring < 24) return;
+            LAST_RING_CHECK.put(player, player.tickCount);
+            localGate = FarRiftPortal.nearbyFrame(level, player.blockPosition()).orElse(null);
+            if (localGate == null) return;
             target = "far_rift_ring";
         }
-        if (target == null) return;
-        event.setCancellationResult(InteractionResult.CONSUME);
-        event.setCanceled(true);
+        if (target == null && !tear) return;
+        accept(event);
         if (!cooled) return;
         LAST.put(player, player.tickCount);
+        if (tear) {
+            tell(player, "wall");
+            return;
+        }
+        if (localGate != null) {
+            DirectionCue.point(player, localGate, Component.translatable(TEXT + "ring_close"), ParticleTypes.REVERSE_PORTAL);
+            return;
+        }
         if (target.equals("sky") || target.equals("end")) {
             tell(player, target);
             return;
@@ -77,7 +96,7 @@ public final class SummonSensing {
         var result = Wayfinding.request(level, player.blockPosition(), id(target));
         if (result.position() == null || !level.dimension().equals(result.dimension())
             || result.status() == Wayfinding.Status.UNAVAILABLE) {
-            tell(player, "fallback." + target);
+            tell(player, result.evidence().equals("pending") ? "pending" : "fallback." + target);
             return;
         }
         if (result.status() == Wayfinding.Status.ENTRANCE
@@ -87,7 +106,9 @@ public final class SummonSensing {
         var cue = Component.translatable(TEXT + format, Component.translatable(TEXT + "target." + target));
         if (target.equals("ancient_waystation"))
             cue = Component.translatable(TEXT + "optional", cue);
-        DirectionCue.point(player, result.position(), cue, ParticleTypes.END_ROD);
+        if (result.status() == Wayfinding.Status.AREA)
+            DirectionCue.pointArea(player, result.position(), cue, ParticleTypes.END_ROD);
+        else DirectionCue.point(player, result.position(), cue, ParticleTypes.END_ROD);
     }
 
     /** Route cues name existing physical traces from the selected templates. No old-world block is edited. */
@@ -110,6 +131,11 @@ public final class SummonSensing {
         };
         DirectionCue.point(player, at, Component.translatable(TEXT + "near." + target), particle, sound);
         return true;
+    }
+
+    private static void accept(PlayerInteractEvent.RightClickItem event) {
+        event.setCancellationResult(InteractionResult.CONSUME);
+        event.setCanceled(true);
     }
 
     private static boolean aimsAtAir(Player player, ServerLevel level) {
