@@ -1,0 +1,73 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "riftstrata:froststone_guardian",
+      "required": false
+    },
+    {
+      "id": "riftstrata:rift_ray",
+      "required": false
+    },
+    {
+      "id": "riftstrata:eye_of_cthulhu",
+      "required": false
+    },
+    {
+      "id": "riftstrata:deerclops",
+      "required": false
+    },
+    {
+      "id": "riftstrata:king_slime",
+      "required": false
+    },
+    {
+      "id": "riftstrata:eater_of_worlds",
+      "required": false
+    },
+    {
+      "id": "riftstrata:eater_segment",
+      "required": false
+    },
+    {
+      "id": "riftstrata:brain_of_cthulhu",
+      "required": false
+    },
+    {
+      "id": "riftstrata:the_destroyer",
+      "required": false
+    },
+    {
+      "id": "riftstrata:destroyer_segment",
+      "required": false
+    },
+    {
+      "id": "riftstrata:eidolon_wyrm",
+      "required": false
+    },
+    {
+      "id": "riftstrata:moon_lord",
+      "required": false
+    },
+    {
+      "id": "riftstrata:moon_true_eye",
+      "required": false
+    },
+    {
+      "id": "riftstrata:sky_whale",
+      "required": false
+    },
+    {
+      "id": "riftstrata:crystal_matriarch",
+      "required": false
+    },
+    {
+      "id": "riftstrata:court_lord",
+      "required": false
+    },
+    {
+      "id": "riftstrata:wall_of_flesh",
+      "required": false
+    }
+  ]
+}
