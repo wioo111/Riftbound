@@ -1,5 +1,6 @@
 package dev.riftstrata.world.crafts;
 
+import dev.riftstrata.Deerclops;
 import dev.riftstrata.Eater;
 import java.util.ArrayList;
 import java.util.List;
@@ -20,6 +21,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.RecordItem;
 import net.minecraft.world.item.Rarity;
+import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.block.entity.BannerPattern;
 import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
 import net.minecraftforge.event.entity.living.LivingDamageEvent;
@@ -103,6 +105,9 @@ public final class CraftCollections {
         var boss=e.getEntity();var reward=reward(boss);
         if(e.isCanceled()||reward==null||!e.isRecentlyHit()||boss.level().isClientSide||boss.getPersistentData().getBoolean(SETTLED))return;
         if(!(boss.level() instanceof net.minecraft.server.level.ServerLevel level))return;
+        // Forge publishes LivingDropsEvent even when ordinary loot was skipped.
+        if(!level.getGameRules().getBoolean(GameRules.RULE_DOMOBLOOT)
+                ||boss instanceof Deerclops deer&&!deer.allowsCraftPatternLoot())return;
         var adv=level.getServer().getAdvancements().getAdvancement(id("crafts/patterns/"+reward.motif()));
         if(adv==null)return;
         // The same vanilla killed_by_player eligibility protects all final boss loot; no segment/proxy is eligible.
