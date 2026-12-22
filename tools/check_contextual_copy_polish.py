@@ -41,10 +41,23 @@ def group(key):
 def main():
     en, zh = (load(ASSETS / f"lang/{locale}.json") for locale in ("en_us", "zh_cn"))
     assert en.keys() == zh.keys(), (en.keys() - zh.keys(), zh.keys() - en.keys())
+    # These dedicated Shift renderers split intentional newlines into separate
+    # components. No other visible keys can contain control characters.
+    relic = load(ROOT / "tools/wild_relics_locales.json")
+    weapon = {locale: load(ROOT / f"art/wild_weapons/{locale}.json")
+              for locale in ("zh_cn", "en_us")}
+    split_content = {locale: {k: v for k, v in relic[locale].items()
+                              if k.endswith((".detail1", ".detail2"))}
+                     | {k: v for k, v in weapon[locale].items() if k.endswith(".detail")}
+                     for locale in ("zh_cn", "en_us")}
     for k in en:
         assert isinstance(zh[k], str) and isinstance(en[k], str) and zh[k].strip() and en[k].strip(), k
         assert PLACEHOLDER.findall(zh[k]) == PLACEHOLDER.findall(en[k]), k
-        assert not re.search(r"[\x00-\x1F\uFFFD]", zh[k] + en[k]), k
+        for locale, val in (("zh_cn",zh[k]),("en_us",en[k])):
+            if "\n" in val:
+                assert split_content[locale].get(k) == val and all(part.strip() for part in val.split("\n")), k
+                val = val.replace("\n", "")
+            assert not re.search(r"[\x00-\x1F\uFFFD]", val), k
     for locale, values in (("en_us", en), ("zh_cn", zh)):
         p = f"src/main/resources/assets/riftstrata/lang/{locale}.json"
         old = json.loads(subprocess.check_output(["git", "show", f"{BASE}:{p}"], cwd=ROOT))
@@ -57,7 +70,7 @@ def main():
         # Static font/layout and server guide files are checked by check_wayfarer_journal.py.
         if (ROOT / p).is_file():
             b = subprocess.check_output(["git", "show", f"{BASE}:{p}"], cwd=ROOT)
-            assert (ROOT / p).read_bytes() == b, p
+            assert (ROOT / p).read_bytes().replace(b"\r\n", b"\n") == b.replace(b"\r\n", b"\n"), p
     sources = [(p, p.read_text(encoding="utf8")) for p in JAVA.rglob("*.java")]
     jrefs = {k for _, s in sources for k in re.findall(
         r'Component\.translatable\(\s*"((?:riftstrata|item\.riftstrata)\.[a-z0-9_.]+)"\s*(?=[,)])', s)}

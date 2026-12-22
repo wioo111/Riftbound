@@ -38,26 +38,16 @@ MODELS = {
  "corrosion_bottle": ("29242a 546047 a7b975 c4db89 725453", [
    "........KKKK....", ".......KoooK....", ".......KoooK....", "......K+oK......", "......K+oK......", ".....K+.++K.....", "....K+..#++K....", "...K+.....##K...", "...K+.#..#X#K...", "...K#X##X###K...", "...K#X#X##K.....", "....K##KKK......", ".....KK........."]),
 }
-COPY = {
- "nightwatch_crossbow": ("守夜人", "Nightwatch", "伏击尚未警觉的敌人。", "Ambush an unaware foe.", "首击最多额外造成3点伤害。多重射击共用一次伏击，冷却3秒。", "An opener adds up to 3 damage. Multishot shares one opener; 3 s cooldown."),
- "gravedigger_shovel": ("掘墓者", "Gravedigger", "重击亡灵，将它们掀退。", "Strike harder and knock back the undead.", "对亡灵最多额外造成2点伤害；仍可挖掘和铺路。", "Up to 2 extra damage to undead. Still digs and makes paths."),
- "funeral_bell_axe": ("送葬钟", "Funeral Bell", "蓄满再斩，震开近处敌人。", "Land a fully charged strike to knock back nearby foes.", "钟声会惊动附近敌人。震荡范围2.7格，冷却3.5秒。", "The bell alerts nearby foes. Pulse radius: 2.7 blocks. Cooldown: 3.5 s."),
- "pale_hunter_bow": ("苍白猎弓", "Pale Hunter", "射中弱点，留下短暂轮廓。", "Hit a weak point to outline the target.", "命中普通敌人的上身会显形3.25秒。大型首领不共用此判定。", "Upper-body hits outline ordinary foes for 3.25 s. Major bosses are exempt."),
- "nameless_dagger": ("无名者", "Nameless", "绕到背后下手，伤害更高。", "Strike from behind for bonus damage.", "背击最多额外造成2点伤害。盾牌仍可招架。", "Backstabs add up to 2 damage. Shields can still block."),
- "deep_well_staff": ("深井", "Deep Well", "右键牵引前方的小型敌人。", "Use to draw small foes toward you.", "牵引前方7格内至多4名敌人。冷却4秒，不穿墙。", "Pulls up to four small foes ahead within 7 blocks, never through walls. Cooldown: 4 s."),
- "ash_oath_sword": ("灰烬之誓", "Ash Oath", "生命垂危时，剑刃更锋利。", "The blade bites deeper at low health.", "生命不高于上限的30%时，最多额外造成2点伤害。", "At 30% health or less, strikes add up to 2 damage."),
- "silverlight_arrow": ("银辉箭", "Silverlight Arrow", "箭尖的银辉会灼伤灵体。", "Silver light sears spirits.", "对灵体最多额外造成3点伤害。不受无限附魔影响。", "Adds up to 3 damage to spirits. Infinity does not preserve these arrows."),
- "armor_piercing_arrow": ("穿甲箭", "Armor-Piercing Arrow", "在护甲上撕开一道缺口。", "Recovers part of the damage armor would stop.", "抵消部分护甲减伤，上限受箭伤限制。不额外穿盾。", "Recovers up to a quarter of armor mitigation, capped by shot damage. No extra shield bypass."),
- "ringing_arrow": ("鸣响箭", "Ringing Arrow", "落处响铃，引开附近敌人。", "A bell rings on impact, drawing nearby foes.", "每支箭只在首次击中时响铃，声源在落点。", "Rings once per shot. The impact point is the sound source."),
- "holy_salt_bottle": ("圣盐瓶", "Holy Salt Bottle", "投向灵体，将它们震散。", "Throw to scatter nearby spirits.", "影响2.5格内未被方块遮住的敌对灵体，并使其减速。", "Pushes and slows hostile spirits within 2.5 blocks. Solid cover blocks the splash."),
- "corrosion_bottle": ("腐蚀瓶", "Corrosion Bottle", "投碎后，暂时削弱敌甲。", "Throw to weaken enemy armor briefly.", "影响2.5格内的敌人，护甲降低20%，持续5秒。不叠加。", "Reduces enemy armor by 20% for 5 s within 2.5 blocks. Does not stack."),
-}
 
 def emit(path, body):
     if isinstance(body, dict):
         body = (json.dumps(body, indent=2, ensure_ascii=False) + "\n").encode()
-    if path.exists() and path.read_bytes() == body:
-        return
+    if path.exists():
+        disk = path.read_bytes()
+        if path.suffix == ".json":
+            disk = disk.replace(b"\r\n", b"\n")
+        if disk == body:
+            return
     if CHECK:
         raise ValueError(f"Outdated or missing: {path.relative_to(ROOT)}")
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -139,16 +129,16 @@ def update():
                       "KKKK........KKK..",".................",".....KKK.........",".....K+K.........",
                       ".....K+K.........",".....KKK........."]
             emit(ASSETS / "textures/entity/wildweapons" / (item + ".png"), png(32, pixels(palette, flight, 32)))
-    for lang, n in (("zh_cn", 0), ("en_us", 1)):
-        out = {}
-        for item, words in COPY.items():
-            key = "item.riftstrata." + item
-            out.update({key: words[n], key + ".hint": words[n+2], key + ".detail": words[n+4]})
-        out["item.riftstrata.deep_well_staff.limit"] = ("消耗魔力：%s" if n == 0 else "Mana: %s")
-        out["effect.riftstrata.armor_corrosion"] = ("蚀甲" if n == 0 else "Corroded Armor")
-        out["entity.riftstrata.wild_arrow"] = ("荒野箭矢" if n == 0 else "Wild Arrow")
-        out["entity.riftstrata.wild_bottle"] = ("荒野投瓶" if n == 0 else "Wild Bottle")
-        emit(ART / f"{lang}.json", out)
+    # The two reviewed locale fragments are authoring input, not generated art.
+    required = {f"item.riftstrata.{item}{suffix}" for item in MODELS
+                for suffix in ("", ".hint", ".limit", ".detail")}
+    required |= {"effect.riftstrata.armor_corrosion", "entity.riftstrata.wild_arrow",
+                 "entity.riftstrata.wild_bottle"}
+    for lang in ("zh_cn", "en_us"):
+        path = ART / f"{lang}.json"
+        translations = json.loads(path.read_text(encoding="utf-8"))
+        if set(translations) != required or any(not isinstance(v,str) or not v.strip() for v in translations.values()):
+            raise ValueError(f"Incomplete reviewed weapon translations: {path}")
     arrows = [f"riftstrata:{item}" for item in MODELS if item.endswith("_arrow")]
     emit(DATA / "minecraft/tags/items/arrows.json", {"replace": False, "values": arrows})
     emit(DATA / "riftstrata/tags/entity_types/wild_spirits.json", {"replace": False, "values": [
@@ -193,4 +183,4 @@ if __name__ == "__main__":
     parser.add_argument("--check", action="store_true")
     CHECK = parser.parse_args().check
     update()
-    print(f"Wild weapons: {len(MODELS)} item models, {len(COPY)} bilingual copy entries; assets {'verified' if CHECK else 'generated'}.")
+    print(f"Wild weapons: {len(MODELS)} item models, {len(MODELS)} bilingual item descriptions; assets {'verified' if CHECK else 'generated'}.")

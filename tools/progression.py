@@ -85,8 +85,7 @@ IRIS = [
 def art():
     sprites = {"life_crystal": RED, "mana_crystal": BLUE, "fallen_star": STAR,
                "amethyst_staff": AMETHYST, "starlight_staff": STARLIGHT,
-               "rift_wing": WING, "iris_focus": IRIS,
-               "amethyst_bolt": BLUE, "starlight_bolt": STAR}
+               "rift_wing": WING, "iris_focus": IRIS}
     for name, silhouette in sprites.items():
         draw_sprite("item/" + name, silhouette)
         parent = "handheld" if name.endswith("staff") or name in {"iris_focus", "rift_wing"} else "generated"

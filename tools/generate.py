@@ -7,7 +7,7 @@ tools = Path(__file__).resolve().parent
 # Fail before running any child if a tracked translation map is unreadable.
 read_locales(tools.parent / "src/main/resources/assets/riftstrata")
 env = dict(os.environ, PYTHONPATH=str(tools), PYTHONDONTWRITEBYTECODE="1", PYTHONUTF8="1")
-for module in sorted((tools/'bosses').glob('*.py')) + [tools/'survival.py', tools/'progression.py', tools/'arrivals.py', tools/'wayfarer_journal.py',
+for module in sorted((tools/'bosses').glob('*.py')) + [tools/'survival.py', tools/'progression.py', tools/'generate_magic_cast_art.py', tools/'arrivals.py', tools/'wayfarer_journal.py',
         tools/'wildlife_assets.py',tools/'wild_relics.py',
         tools/'generate_wild_weapons.py',tools/'sync_wild_resources.py',
         tools/'regenerate_wilderness_world.py']:
