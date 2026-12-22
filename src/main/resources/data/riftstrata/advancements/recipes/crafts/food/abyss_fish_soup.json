@@ -1,0 +1,35 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_source": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "riftstrata:cooked_shark"
+            ]
+          }
+        ]
+      }
+    },
+    "has_the_recipe": {
+      "trigger": "minecraft:recipe_unlocked",
+      "conditions": {
+        "recipe": "riftstrata:crafts/food/abyss_fish_soup"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_source",
+      "has_the_recipe"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "riftstrata:crafts/food/abyss_fish_soup"
+    ]
+  },
+  "sends_telemetry_event": false
+}

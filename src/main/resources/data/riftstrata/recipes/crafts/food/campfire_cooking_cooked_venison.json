@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:campfire_cooking",
+  "category": "food",
+  "ingredient": {
+    "item": "riftstrata:raw_venison"
+  },
+  "result": "riftstrata:cooked_venison",
+  "experience": 0.25,
+  "cookingtime": 600
+}

@@ -1,0 +1,375 @@
+{
+  "28": {
+    "recipe": "riftstrata:crafts/food/star_apple",
+    "output": "riftstrata:star_apple",
+    "count": 2,
+    "ingredients": [
+      {
+        "item": "minecraft:apple"
+      },
+      {
+        "item": "minecraft:apple"
+      },
+      {
+        "item": "riftstrata:fallen_star"
+      },
+      {
+        "item": "minecraft:sugar"
+      }
+    ]
+  },
+  "29": {
+    "recipe": "riftstrata:crafts/food/gel_pudding",
+    "output": "riftstrata:gel_pudding",
+    "count": 2,
+    "ingredients": [
+      {
+        "item": "minecraft:slime_ball"
+      },
+      {
+        "item": "minecraft:sugar"
+      },
+      {
+        "item": "minecraft:sugar"
+      },
+      {
+        "item": "minecraft:milk_bucket"
+      },
+      {
+        "item": "minecraft:bowl"
+      },
+      {
+        "item": "minecraft:bowl"
+      }
+    ]
+  },
+  "30": {
+    "recipe": "riftstrata:crafts/food/hunter_stew",
+    "output": "riftstrata:hunter_stew",
+    "count": 1,
+    "ingredients": [
+      {
+        "item": "riftstrata:cooked_venison"
+      },
+      {
+        "item": "minecraft:potato"
+      },
+      {
+        "item": "minecraft:carrot"
+      },
+      {
+        "item": "minecraft:bowl"
+      }
+    ]
+  },
+  "31": {
+    "recipe": "riftstrata:crafts/food/abyss_fish_soup",
+    "output": "riftstrata:abyss_fish_soup",
+    "count": 1,
+    "ingredients": [
+      {
+        "item": "riftstrata:cooked_shark"
+      },
+      {
+        "item": "minecraft:kelp"
+      },
+      {
+        "item": "minecraft:kelp"
+      },
+      {
+        "item": "minecraft:bowl"
+      }
+    ]
+  },
+  "32": {
+    "recipe": "riftstrata:crafts/food/crab_chowder",
+    "output": "riftstrata:crab_chowder",
+    "count": 1,
+    "ingredients": [
+      {
+        "item": "riftstrata:cooked_crab"
+      },
+      {
+        "item": "minecraft:baked_potato"
+      },
+      {
+        "item": "minecraft:milk_bucket"
+      },
+      {
+        "item": "minecraft:bowl"
+      }
+    ]
+  },
+  "33": {
+    "recipe": "riftstrata:crafts/food/honey_venison",
+    "output": "riftstrata:honey_venison",
+    "count": 2,
+    "ingredients": [
+      {
+        "item": "riftstrata:cooked_venison"
+      },
+      {
+        "item": "riftstrata:cooked_venison"
+      },
+      {
+        "item": "minecraft:honey_bottle"
+      }
+    ]
+  },
+  "34": {
+    "recipe": "riftstrata:crafts/food/glowberry_jam",
+    "output": "riftstrata:glowberry_jam",
+    "count": 2,
+    "ingredients": [
+      {
+        "item": "minecraft:glow_berries"
+      },
+      {
+        "item": "minecraft:glow_berries"
+      },
+      {
+        "item": "minecraft:glow_berries"
+      },
+      {
+        "item": "minecraft:glow_berries"
+      },
+      {
+        "item": "minecraft:sweet_berries"
+      },
+      {
+        "item": "minecraft:sweet_berries"
+      },
+      {
+        "item": "minecraft:sugar"
+      },
+      {
+        "item": "minecraft:glass_bottle"
+      },
+      {
+        "item": "minecraft:glass_bottle"
+      }
+    ]
+  },
+  "35": {
+    "recipe": "riftstrata:crafts/food/eel_sushi",
+    "output": "riftstrata:eel_sushi",
+    "count": 4,
+    "ingredients": [
+      {
+        "item": "riftstrata:cooked_eel"
+      },
+      {
+        "item": "minecraft:dried_kelp"
+      },
+      {
+        "item": "minecraft:dried_kelp"
+      },
+      {
+        "item": "minecraft:wheat"
+      },
+      {
+        "item": "minecraft:wheat"
+      }
+    ]
+  },
+  "46": {
+    "recipe": "riftstrata:crafts/food/smelting_cooked_venison",
+    "output": "riftstrata:cooked_venison",
+    "count": 1,
+    "ingredients": [
+      {
+        "item": "riftstrata:raw_venison"
+      }
+    ]
+  },
+  "60": {
+    "recipe": "riftstrata:crafts/food/smoking_cooked_venison",
+    "output": "riftstrata:cooked_venison",
+    "count": 1,
+    "ingredients": [
+      {
+        "item": "riftstrata:raw_venison"
+      }
+    ]
+  },
+  "68": {
+    "recipe": "riftstrata:crafts/food/campfire_cooking_cooked_venison",
+    "output": "riftstrata:cooked_venison",
+    "count": 1,
+    "ingredients": [
+      {
+        "item": "riftstrata:raw_venison"
+      }
+    ]
+  },
+  "47": {
+    "recipe": "riftstrata:crafts/food/smelting_cooked_shark",
+    "output": "riftstrata:cooked_shark",
+    "count": 1,
+    "ingredients": [
+      {
+        "item": "riftstrata:raw_shark"
+      }
+    ]
+  },
+  "61": {
+    "recipe": "riftstrata:crafts/food/smoking_cooked_shark",
+    "output": "riftstrata:cooked_shark",
+    "count": 1,
+    "ingredients": [
+      {
+        "item": "riftstrata:raw_shark"
+      }
+    ]
+  },
+  "69": {
+    "recipe": "riftstrata:crafts/food/campfire_cooking_cooked_shark",
+    "output": "riftstrata:cooked_shark",
+    "count": 1,
+    "ingredients": [
+      {
+        "item": "riftstrata:raw_shark"
+      }
+    ]
+  },
+  "48": {
+    "recipe": "riftstrata:crafts/food/smelting_cooked_eel",
+    "output": "riftstrata:cooked_eel",
+    "count": 1,
+    "ingredients": [
+      {
+        "item": "riftstrata:raw_eel"
+      }
+    ]
+  },
+  "62": {
+    "recipe": "riftstrata:crafts/food/smoking_cooked_eel",
+    "output": "riftstrata:cooked_eel",
+    "count": 1,
+    "ingredients": [
+      {
+        "item": "riftstrata:raw_eel"
+      }
+    ]
+  },
+  "70": {
+    "recipe": "riftstrata:crafts/food/campfire_cooking_cooked_eel",
+    "output": "riftstrata:cooked_eel",
+    "count": 1,
+    "ingredients": [
+      {
+        "item": "riftstrata:raw_eel"
+      }
+    ]
+  },
+  "49": {
+    "recipe": "riftstrata:crafts/food/smelting_cooked_crab",
+    "output": "riftstrata:cooked_crab",
+    "count": 1,
+    "ingredients": [
+      {
+        "item": "riftstrata:raw_crab"
+      }
+    ]
+  },
+  "63": {
+    "recipe": "riftstrata:crafts/food/smoking_cooked_crab",
+    "output": "riftstrata:cooked_crab",
+    "count": 1,
+    "ingredients": [
+      {
+        "item": "riftstrata:raw_crab"
+      }
+    ]
+  },
+  "71": {
+    "recipe": "riftstrata:crafts/food/campfire_cooking_cooked_crab",
+    "output": "riftstrata:cooked_crab",
+    "count": 1,
+    "ingredients": [
+      {
+        "item": "riftstrata:raw_crab"
+      }
+    ]
+  },
+  "64": {
+    "recipe": "riftstrata:crafts/food/smoking_smoked_rabbit",
+    "output": "riftstrata:smoked_rabbit",
+    "count": 1,
+    "ingredients": [
+      {
+        "item": "minecraft:cooked_rabbit"
+      }
+    ]
+  },
+  "65": {
+    "recipe": "riftstrata:crafts/food/smoking_smoked_cod",
+    "output": "riftstrata:smoked_cod",
+    "count": 1,
+    "ingredients": [
+      {
+        "item": "minecraft:cooked_cod"
+      }
+    ]
+  },
+  "66": {
+    "recipe": "riftstrata:crafts/food/smoking_smoked_salmon",
+    "output": "riftstrata:smoked_salmon",
+    "count": 1,
+    "ingredients": [
+      {
+        "item": "minecraft:cooked_salmon"
+      }
+    ]
+  },
+  "67": {
+    "recipe": "riftstrata:crafts/food/smoking_dried_mutton",
+    "output": "riftstrata:dried_mutton",
+    "count": 1,
+    "ingredients": [
+      {
+        "item": "minecraft:cooked_mutton"
+      }
+    ]
+  },
+  "72": {
+    "recipe": "riftstrata:crafts/food/campfire_cooking_baked_apple",
+    "output": "riftstrata:baked_apple",
+    "count": 1,
+    "ingredients": [
+      {
+        "item": "minecraft:apple"
+      }
+    ]
+  },
+  "73": {
+    "recipe": "riftstrata:crafts/food/campfire_cooking_baked_sweet_berries",
+    "output": "riftstrata:baked_sweet_berries",
+    "count": 1,
+    "ingredients": [
+      {
+        "item": "minecraft:sweet_berries"
+      }
+    ]
+  },
+  "74": {
+    "recipe": "riftstrata:crafts/food/campfire_cooking_baked_glow_berries",
+    "output": "riftstrata:baked_glow_berries",
+    "count": 1,
+    "ingredients": [
+      {
+        "item": "minecraft:glow_berries"
+      }
+    ]
+  },
+  "75": {
+    "recipe": "riftstrata:crafts/food/campfire_cooking_baked_carrot",
+    "output": "riftstrata:baked_carrot",
+    "count": 1,
+    "ingredients": [
+      {
+        "item": "minecraft:carrot"
+      }
+    ]
+  }
+}
