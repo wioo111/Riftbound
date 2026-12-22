@@ -59,9 +59,11 @@ abstract class WildMonster extends Monster implements GeoEntity {
 
     @Override public boolean hurt(DamageSource source, float damage) {
         boolean applied = super.hurt(source, damage);
-        if (applied && isAlive() && !level().isClientSide) triggerAnim("body", "hurt");
+        if (applied && isAlive() && !level().isClientSide && canPlayHurtAnimation()) triggerAnim("body", "hurt");
         return applied;
     }
+
+    protected boolean canPlayHurtAnimation() { return true; }
 
     @Override protected SoundEvent getHurtSound(DamageSource ignored) { return creatureSound("hurt"); }
     @Override protected SoundEvent getDeathSound() { return creatureSound("death"); }
