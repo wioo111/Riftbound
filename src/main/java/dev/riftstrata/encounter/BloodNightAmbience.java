@@ -26,9 +26,11 @@ import net.minecraftforge.fml.common.Mod;
 public final class BloodNightAmbience {
     private static final BlockPos TOWER = new BlockPos(4, 15, 11); // canonical masonry corner
     private static final BlockPos BOARDS = new BlockPos(9, 7, 10); // canonical smithy wall
+    private static final BlockPos CURSED_TORCH = new BlockPos(7, 6, 6);
+    private static final BlockPos CURSED_LANTERN = new BlockPos(20, 6, 6);
     private static final Map<ServerPlayer, Played> PLAYED = new WeakHashMap<>();
-    private record Played(long lostDay, long quietDay) {
-        private static final Played NEVER = new Played(Long.MIN_VALUE, Long.MIN_VALUE);
+    private record Played(long lostDay, long quietDay, long cursedDay) {
+        private static final Played NEVER = new Played(Long.MIN_VALUE, Long.MIN_VALUE, Long.MIN_VALUE);
     }
 
     private BloodNightAmbience() {}
@@ -42,11 +44,31 @@ public final class BloodNightAmbience {
         ServerLevel level = player.serverLevel();
         if (!level.dimension().equals(Level.OVERWORLD)) return;
         var phase = BloodNight.phase(level);
-        if (phase == BloodNight.Phase.NONE || phase == BloodNight.Phase.OMEN) return;
-        long day = Math.floorDiv(level.getDayTime(), 24000L);
+        long dayTime = level.getDayTime();
+        long nightTick = Math.floorMod(dayTime, 24000L);
+        boolean ordinaryNight = nightTick >= 13000 && nightTick < 23000;
+        boolean bloodActive = phase != BloodNight.Phase.NONE && phase != BloodNight.Phase.OMEN;
+        if (!ordinaryNight && !bloodActive) return;
+        long day = Math.floorDiv(dayTime, 24000L);
         Played last = PLAYED.getOrDefault(player, Played.NEVER);
         BlockPos feet = player.blockPosition();
         var building = LongNightVillages.siteAt(level, feet);
+        if (ordinaryNight && building.isPresent() && building.get().id().equals(LongNightVillages.CURSED)) {
+            if (last.cursedDay() != day) {
+                var torch = building.get().anchor(CURSED_TORCH);
+                var lantern = building.get().anchor(CURSED_LANTERN);
+                var a = loaded(level, torch);
+                var b = loaded(level, lantern);
+                if (a != null && a.is(Blocks.REDSTONE_TORCH) && b != null && b.is(Blocks.SOUL_LANTERN)
+                        && lantern.distSqr(feet) <= 18 * 18) {
+                    sound(player, lantern, SoundEvents.RESPAWN_ANCHOR_AMBIENT, .35f, .68f);
+                    player.displayClientMessage(Component.translatable("riftstrata.blood_ambience.cursed_lantern"), true);
+                    PLAYED.put(player, new Played(last.lostDay(), last.quietDay(), day));
+                }
+            }
+            return;
+        }
+        if (!bloodActive) return;
         if (building.isPresent() && building.get().id().equals(LongNightVillages.LOST)) {
             if (last.lostDay() == day) return;
             var tower = building.get().anchor(TOWER);
@@ -60,13 +82,13 @@ public final class BloodNightAmbience {
             if (boards.distSqr(feet) <= 20 * 20)
                 sound(player, boards, SoundEvents.WOODEN_DOOR_CLOSE, .28f, .74f);
             player.displayClientMessage(Component.translatable("riftstrata.blood_ambience.empty_tower"), true);
-            PLAYED.put(player, new Played(day, last.quietDay()));
+            PLAYED.put(player, new Played(day, last.quietDay(), last.cursedDay()));
         } else if (phase == BloodNight.Phase.RISING && last.quietDay() != day && level.isVillage(feet)
                 && !level.getEntitiesOfClass(Villager.class, player.getBoundingBox().inflate(14, 4, 14),
                     Villager::isSleeping).isEmpty()) {
             // Vanilla POI/brain owns their homes, doors and sleep. We report a real quieting, and leave it quiet.
             player.displayClientMessage(Component.translatable("riftstrata.blood_ambience.quiet_homes"), true);
-            PLAYED.put(player, new Played(last.lostDay(), day));
+            PLAYED.put(player, new Played(last.lostDay(), day, last.cursedDay()));
         }
     }
 

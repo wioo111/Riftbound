@@ -653,5 +653,6 @@
   "riftstrata.direction_cue.down": "below",
   "riftstrata.blood_ambience.empty_tower": "An echo in the empty tower; old boards creak.",
   "riftstrata.blood_ambience.quiet_homes": "The villagers are abed. The houses fall quiet.",
-  "riftstrata.direction_cue.horizontal": "%s · %s"
+  "riftstrata.direction_cue.horizontal": "%s · %s",
+  "riftstrata.blood_ambience.cursed_lantern": "After dark, a low hum rises from the blue lantern."
 }

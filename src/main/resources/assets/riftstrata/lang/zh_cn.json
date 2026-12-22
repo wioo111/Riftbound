@@ -653,5 +653,6 @@
   "riftstrata.direction_cue.down": "往下",
   "riftstrata.blood_ambience.empty_tower": "空钟楼传来回响，旧木板轻响。",
   "riftstrata.blood_ambience.quiet_homes": "村人已歇，门内静了下来。",
-  "riftstrata.direction_cue.horizontal": "%s · %s"
+  "riftstrata.direction_cue.horizontal": "%s · %s",
+  "riftstrata.blood_ambience.cursed_lantern": "入夜后，青灯底下传来低鸣。"
 }

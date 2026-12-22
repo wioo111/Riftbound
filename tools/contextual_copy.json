@@ -950,5 +950,9 @@
   "riftstrata.direction_cue.horizontal": [
     "%s · %s",
     "%s · %s"
+  ],
+  "riftstrata.blood_ambience.cursed_lantern": [
+    "入夜后，青灯底下传来低鸣。",
+    "After dark, a low hum rises from the blue lantern."
   ]
 }
