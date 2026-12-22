@@ -1,7 +1,6 @@
 package dev.riftstrata.client;
 
 import dev.riftstrata.*;
-import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
@@ -26,14 +25,6 @@ public final class EyeRenderer extends ArrivalRenderer<CthulhuEye> {
     @Override protected void applyRotations(CthulhuEye e,com.mojang.blaze3d.vertex.PoseStack stack,float age,float yaw,float partial) {
         super.applyRotations(e,stack,age,Mth.lerp(partial,e.oldHeading,e.heading),partial);
     }
-    @Override public void render(CthulhuEye eye,float yaw,float partial,com.mojang.blaze3d.vertex.PoseStack poses,
-            net.minecraft.client.renderer.MultiBufferSource buffers,int light) {
-        if (!eye.servant() && Minecraft.getInstance().options.getCameraType().isFirstPerson() &&
-            eye.getPosition(partial).add(0,1.25,0).distanceToSqr(Minecraft.getInstance().gameRenderer.getMainCamera().getPosition())<3.25)
-            return;
-        super.render(eye,yaw,partial,poses,buffers,light);
-    }
-
     private static class Model extends ArrivalModel<CthulhuEye> {
         private static ResourceLocation id(String s) { return new ResourceLocation(Riftstrata.ID,s); }
         private static final ResourceLocation GEO=id("geo/eye_of_cthulhu.geo.json"),

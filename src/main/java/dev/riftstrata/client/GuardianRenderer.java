@@ -1,6 +1,7 @@
 package dev.riftstrata.client;
 
 import dev.riftstrata.*;
+import net.minecraft.client.renderer.culling.Frustum;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.api.distmarker.Dist;
@@ -21,6 +22,11 @@ public final class GuardianRenderer extends ArrivalRenderer<FroststoneGuardian> 
         shadowRadius = 1.1f;
     }
 
+
+    // Authored rig envelope, independent from the smaller physical body.
+    @Override public boolean shouldRender(FroststoneGuardian boss,Frustum frustum,double x,double y,double z) {
+        return super.shouldRender(boss,frustum,x,y,z) || visibleRig(boss,frustum,x,y,z,3.0,-1.5,5.5);
+    }
     @Override protected float getDeathMaxRotation(FroststoneGuardian entity) { return 0; }
 
     private static final class Model extends ArrivalModel<FroststoneGuardian> {

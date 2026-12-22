@@ -5,7 +5,6 @@ import dev.riftstrata.Riftstrata;
 import dev.riftstrata.combat.WormPath;
 import dev.riftstrata.wyrm.EidolonWyrm;
 import dev.riftstrata.wyrm.WyrmContent;
-import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.culling.Frustum;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.core.BlockPos;
@@ -57,8 +56,6 @@ public final class EidolonRenderer extends ArrivalRenderer<EidolonWyrm> {
             super.setCustomAnimations(entity,id,state);
             float partial=state.getPartialTick();
             Vec3 origin=entity.getPosition(partial);
-            Vec3 headAt=origin.add(0,entity.getBbHeight()*.5,0);
-            Vec3 camera=Minecraft.getInstance().gameRenderer.getMainCamera().getPosition();
             float scale=entity.juvenile()?.52f:1;
             float yaw=(float)Math.toRadians(-Mth.rotLerp(partial,entity.yRotO,entity.getYRot()));
             float pitch=(float)Math.toRadians(Mth.lerp(partial,entity.xRotO,entity.getXRot()));
@@ -66,8 +63,6 @@ public final class EidolonRenderer extends ArrivalRenderer<EidolonWyrm> {
                 bone.setRotY(yaw); bone.setRotX(pitch);
                 bone.setScaleX(scale); bone.setScaleY(scale); bone.setScaleZ(scale);
                 bone.setPosY((float)(entity.getBbHeight()*8));
-                boolean hide=headAt.distanceToSqr(camera)<(entity.juvenile()?1.1:3.8);
-                bone.setHidden(hide); bone.setChildrenHidden(hide);
             });
             WormPath.Samples trail=entity.renderTrail(partial);
             var arrival=Manifestation.find(entity);
@@ -85,8 +80,7 @@ public final class EidolonRenderer extends ArrivalRenderer<EidolonWyrm> {
                 if (horizontal>.12) stableYaw=(float)Math.atan2(trail.dx(slot),trail.dz(slot));
                 var cell=BlockPos.containing(x,y,z);
                 boolean wet=entity.level().hasChunkAt(cell) && entity.level().getFluidState(cell).is(FluidTags.WATER);
-                boolean hide=!wet || camera.distanceToSqr(x,y,z)<(entity.juvenile()?.85:2.2);
-                bone.setHidden(hide); bone.setChildrenHidden(hide);
+                bone.setHidden(!wet); bone.setChildrenHidden(!wet);
                 bone.setPosX((float)((origin.x-x)*16));
                 // Let the crest travel down the spine without slicing the entire body at one height.
                 double lift=arrival==null?0:arrival.rise(slot+1,partial)-arrival.rise(0,partial);

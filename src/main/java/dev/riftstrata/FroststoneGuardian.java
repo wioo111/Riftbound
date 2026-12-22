@@ -96,6 +96,10 @@ public final class FroststoneGuardian extends Monster implements GeoEntity, dev.
         setYBodyRot(yaw);
     }
 
+    // Keep vanilla's horizontal separation for the other living entity, but do
+    // not let contact shove this heavy guardian. Combat knockback stays separate.
+    @Override public boolean isPushable() { return false; }
+
     @Override public boolean hurt(DamageSource source, float amount) {
         boolean reduce = armored() && !source.is(net.minecraft.tags.DamageTypeTags.BYPASSES_ARMOR);
         return super.hurt(source, reduce ? amount*.55f : amount);

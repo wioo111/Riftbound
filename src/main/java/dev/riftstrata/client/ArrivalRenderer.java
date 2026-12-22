@@ -3,8 +3,10 @@ package dev.riftstrata.client;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.culling.Frustum;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.phys.AABB;
 import org.joml.Matrix4f;
 import org.joml.Vector3f;
 import software.bernie.geckolib.animatable.GeoEntity;
@@ -22,6 +24,17 @@ abstract class ArrivalRenderer<T extends Mob & GeoEntity> extends GeoEntityRende
         super(ctx,model);
         for(int i=0;i<input.length;i++) input[i]=new Corner();
         for(int i=0;i<output.length;i++) output[i]=new Corner();
+    }
+
+    /**
+     * Model-space visibility only. Keep the vanilla distance gate and require a
+     * visible frustum box, without changing selection, damage, or collisions.
+     */
+    static boolean visibleRig(Mob mob, Frustum frustum, double x, double y, double z,
+            double radius, double lower, double upper) {
+        if (!mob.shouldRender(x,y,z)) return false;
+        double px=mob.getX(), py=mob.getY(), pz=mob.getZ();
+        return frustum.isVisible(new AABB(px-radius,py+lower,pz-radius,px+radius,py+upper,pz+radius));
     }
 
     @Override public void render(T mob,float yaw,float partial,PoseStack pose,MultiBufferSource buffers,int light) {

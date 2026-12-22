@@ -2,6 +2,7 @@ package dev.riftstrata.client;
 
 import dev.riftstrata.*;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.culling.Frustum;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
@@ -23,6 +24,12 @@ public final class EaterRenderer extends ArrivalRenderer<Eater> {
         shadowRadius=0;
         addRenderLayer(new software.bernie.geckolib.renderer.layer.AutoGlowingGeoLayer<>(this));
     }
+
+    // Authored rig envelope, independent from the smaller physical body.
+    @Override public boolean shouldRender(Eater boss,Frustum frustum,double x,double y,double z) {
+        if (boss.form()==Eater.ROOT) return false;
+        return super.shouldRender(boss,frustum,x,y,z) || boss.form()!=Eater.SPIT && visibleRig(boss,frustum,x,y,z,boss.large()?2.4:2.0,-1.9,3.1);
+    }
     @Override protected float getDeathMaxRotation(Eater e) { return 0; }
     @Override protected void applyRotations(Eater e,com.mojang.blaze3d.vertex.PoseStack stack,float age,float yaw,float partial) {
         super.applyRotations(e,stack,age,Mth.lerp(partial,e.oldHeading,e.heading),partial);
@@ -30,7 +37,10 @@ public final class EaterRenderer extends ArrivalRenderer<Eater> {
     @Override public void render(Eater eye,float yaw,float partial,com.mojang.blaze3d.vertex.PoseStack poses,
             net.minecraft.client.renderer.MultiBufferSource buffers,int light) {
         if(eye.form()==Eater.ROOT) return;
-        if(eye.getPosition(partial).add(0,.56,0).distanceToSqr(Minecraft.getInstance().gameRenderer.getMainCamera().getPosition())<(eye.form()==Eater.SPIT?.3:eye.large()?4.0:3.0)) return;
+        // A body segment is a separate visible entity. Its center-distance bubble used
+        // to erase the entire segment even when the camera was outside its body.
+        if(eye.form()==Eater.SPIT && eye.getPosition(partial).add(0,.56,0)
+                .distanceToSqr(Minecraft.getInstance().gameRenderer.getMainCamera().getPosition())<.3) return;
         poses.pushPose();
         if (eye.large()) poses.scale(1.2f,1.2f,1.2f);
         if (eye.form()==Eater.SPIT) poses.translate(0,-.34,0);

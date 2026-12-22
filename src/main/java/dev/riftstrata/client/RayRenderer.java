@@ -1,6 +1,7 @@
 package dev.riftstrata.client;
 
 import dev.riftstrata.*;
+import net.minecraft.client.renderer.culling.Frustum;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.api.distmarker.Dist;
@@ -34,6 +35,11 @@ public final class RayRenderer extends ArrivalRenderer<RiftRay> {
             var point=new net.minecraft.world.phys.Vec3(v.x,v.y,v.z);
             points[i]=point.distanceToSqr(ray.position())<42?point:null;
         }
+    }
+
+    // Authored rig envelope, independent from the smaller physical body.
+    @Override public boolean shouldRender(RiftRay boss,Frustum frustum,double x,double y,double z) {
+        return super.shouldRender(boss,frustum,x,y,z) || boss.getType()==Riftstrata.RAY.get() && visibleRig(boss,frustum,x,y,z,7.0,-4.0,6.0);
     }
     @Override protected float getDeathMaxRotation(RiftRay ray) { return 0; }
     @Override protected void applyRotations(RiftRay ray,com.mojang.blaze3d.vertex.PoseStack stack,float age,float yaw,float partial) {
