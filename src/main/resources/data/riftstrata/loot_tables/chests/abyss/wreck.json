@@ -55,6 +55,22 @@
           "weight": 1
         }
       ]
+    },
+    {
+      "rolls": 1,
+      "name": "riftstrata_crafts_record_sunken_ship",
+      "conditions": [
+        {
+          "condition": "minecraft:random_chance",
+          "chance": 0.15
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "riftstrata:record_sunken_ship"
+        }
+      ]
     }
   ]
 }
