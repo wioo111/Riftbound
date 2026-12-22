@@ -389,6 +389,26 @@ final class WayfindingTargets {
         return best;
     }
 
+    /** The original entrance guaranteed these pieces. Closed doors and obstructed headroom are not demolition. */
+    static boolean missingEntranceFabric(ServerLevel level, Target target, BlockPos at) {
+        return switch (target.recipe()) {
+            case "corruption", "crimson", "ice" -> {
+                boolean missing=false;
+                for (int step=1;step<=3;step++) {
+                    var rung=existing(level,at.below(step));
+                    if (rung==null) yield false;
+                    missing|=rung.isAir() || rung.is(Blocks.WATER);
+                }
+                yield missing;
+            }
+            case "buoy", "badlands", "ring", "ancient", "mine", "village" -> {
+                var floor=existing(level,at.below());
+                yield floor!=null && (floor.isAir() || floor.is(Blocks.WATER));
+            }
+            default -> false;
+        };
+    }
+
     static boolean remainsCheckable(ServerLevel level, BlockPos at) {
         // A border-adjacent unloaded chunk is uncertainty, not evidence of a ruined entrance.
         var chunks = level.getChunkSource();

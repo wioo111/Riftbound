@@ -20,7 +20,7 @@ final class WayfindingDirectory extends SavedData {
     private static final int PER_TARGET = 8, OVERALL = 96;
     private static final int MAX_RECHARTS = 4096;
     private static final long RANGE_SQUARED = 3072L * 3072;
-    private record Entry(ResourceLocation target, BlockPos at, String evidence, boolean ruined) {}
+    private record Entry(ResourceLocation target, BlockPos at, String evidence, boolean ruined, boolean demolished) {}
     private final Map<ResourceLocation, List<Entry>> entries = new LinkedHashMap<>();
 
     // Part of the original dimension directory; no extra saved data or ticking system.
@@ -65,9 +65,17 @@ final class WayfindingDirectory extends SavedData {
         return entries.getOrDefault(target,List.of()).stream().anyMatch(e -> e.at().equals(at) && e.ruined());
     }
 
+    boolean demolished(ResourceLocation target,BlockPos at) {
+        return entries.getOrDefault(target,List.of()).stream().anyMatch(e -> e.at().equals(at) && e.demolished());
+    }
+
     void note(ResourceLocation target, BlockPos at, String evidence, boolean ruined) {
+        note(target,at,evidence,ruined,false);
+    }
+
+    void note(ResourceLocation target, BlockPos at, String evidence, boolean ruined, boolean demolished) {
         var records = entries.computeIfAbsent(target,key -> new ArrayList<>());
-        var next = new Entry(target,at.immutable(),evidence,ruined);
+        var next = new Entry(target,at.immutable(),evidence,ruined,ruined && demolished);
         if (records.contains(next)) return;
         records.removeIf(e -> e.at().equals(at));
         if (records.size() == PER_TARGET) records.remove(0);
@@ -95,7 +103,7 @@ final class WayfindingDirectory extends SavedData {
                     !row.contains("Anchor",Tag.TAG_LONG)) continue;
             String evidence = row.getString("Evidence");
             if (!evidence.startsWith("verified_") || evidence.length() > 32) continue;
-            d.note(target,BlockPos.of(row.getLong("Anchor")),evidence,row.getBoolean("Ruined"));
+            d.note(target,BlockPos.of(row.getLong("Anchor")),evidence,row.getBoolean("Ruined"),row.getBoolean("Demolished"));
         }
         var replacements=value.getCompound("Recharts");
         for (var key:replacements.getAllKeys()) {
@@ -119,6 +127,7 @@ final class WayfindingDirectory extends SavedData {
             data.putLong("Anchor",row.at().asLong());
             data.putString("Evidence",row.evidence());
             data.putBoolean("Ruined",row.ruined());
+            if (row.demolished()) data.putBoolean("Demolished",true);
             list.add(data);
         }));
         value.put("Entries",list);
