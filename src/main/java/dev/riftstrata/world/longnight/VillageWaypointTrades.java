@@ -49,7 +49,7 @@ public final class VillageWaypointTrades {
         final long delayedCheck;
         long next;
         int markedRetries;
-        boolean placementChecked;
+        boolean placementChecked, awaitingLoadedRetry;
         PurchaseWatch(BlockPos origin, UUID visitor, long now) {
             this.origin = origin.immutable(); this.visitor = visitor;
             this.next = now; this.delayedCheck = now + RETRY_INTERVAL; this.until = now + WATCH_TICKS;
@@ -102,17 +102,20 @@ public final class VillageWaypointTrades {
             }
             var state = Wayfinding.resolve(level, visit.origin, VillageWayfinding.CORRUPTION);
             if (state.status() == Wayfinding.Status.ENTRANCE) { it.remove(); continue; }
-            boolean marked = "area_recheck".equals(state.evidence());
+            if ("area_recheck".equals(state.evidence())) visit.awaitingLoadedRetry = true;
+            boolean marked = visit.awaitingLoadedRetry
+                && ("area_recheck".equals(state.evidence()) || "not_requested".equals(state.evidence()));
             // A FULL event may precede writing the first bounded placement hint. One delayed
             // request lets N1 read that already-loaded candidate, without starting another far search.
             boolean race = !visit.placementChecked && now >= visit.delayedCheck && state.status() == Wayfinding.Status.AREA
                 && "placement_candidate".equals(state.evidence());
             if ((!marked && !race) || now < visit.next) continue;
-            Wayfinding.request(level, visit.origin, VillageWayfinding.CORRUPTION);
+            var queued = Wayfinding.request(level, visit.origin, VillageWayfinding.CORRUPTION);
             visit.next = now + RETRY_INTERVAL;
-            if (marked) {
+            if (marked && "pending".equals(queued.evidence())) {
+                visit.awaitingLoadedRetry = false;
                 if (++visit.markedRetries >= 2) it.remove();
-            } else {
+            } else if (!marked) {
                 // The speculative light check must not spend the confirmed FULL-load retry.
                 visit.placementChecked = true;
             }
