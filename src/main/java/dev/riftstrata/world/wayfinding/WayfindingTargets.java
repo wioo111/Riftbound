@@ -238,7 +238,26 @@ final class WayfindingTargets {
                 !air(level,stair.above()) || !air(level,stair.above(2))) continue;
             best = nearest(origin,best,verifiedApproach(level,p,new BlockPos(x,1,z),new BlockPos(x==0?-1:34,1,z)));
         }
-        return best;
+        return nearest(origin,best, nearest(origin, villagePier(level,p,0,1,6), villagePier(level,p,33,32,27)));
+    }
+
+    @Nullable private static BlockPos villagePier(ServerLevel l,PoolElementStructurePiece p,int edge,int near,int end) {
+        var at = rotate(p,new BlockPos(near,6,3));
+        int inward = Integer.signum(end - near);
+        for (int x = near; x != end+inward; x += inward)
+            if (!walkable(l,rotate(p,new BlockPos(x,6,3)))) return null;
+        if (!air(l,rotate(p,new BlockPos(edge,6,3))) || !air(l,rotate(p,new BlockPos(edge,7,3)))) return null;
+        for (int y=1;y<=5;y++)
+            if (!is(l,rotate(p,new BlockPos(edge,y,3)),Blocks.LADDER)) return null;
+        // Use an ordinary swim-up/land approach; waterlogging the lowest rung is acceptable.
+        var foot = rotate(p,new BlockPos(edge - inward,1,3));
+        return walkable(l,foot) || waterFoot(l,foot) || waterFoot(l,foot.above()) ? at : null;
+    }
+
+    private static boolean waterFoot(ServerLevel l, BlockPos p) {
+        var feet = existing(l,p);
+        var head = existing(l,p.above());
+        return feet != null && head != null && feet.is(Blocks.WATER) && (head.is(Blocks.WATER) || head.isAir());
     }
 
     @Nullable private static BlockPos verifiedApproach(ServerLevel level, PoolElementStructurePiece p,
