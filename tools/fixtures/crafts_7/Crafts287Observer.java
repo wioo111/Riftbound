@@ -136,8 +136,7 @@ public final class Crafts287Observer {
             var splash=BrewingRecipeRegistry.getOutput(brewed,new ItemStack(Items.GUNPOWDER));
             check("native splash #"+(111+i),splash.is(Items.SPLASH_POTION)&&PotionUtils.getPotion(splash)==potion(ids[i]));
             var lingering=BrewingRecipeRegistry.getOutput(splash,new ItemStack(Items.DRAGON_BREATH));
-            check("native lingering policy #"+(111+i),i==4?lingering.isEmpty():
-                    lingering.is(Items.LINGERING_POTION)&&PotionUtils.getPotion(lingering)==potion(ids[i]));
+            check("native lingering policy #"+(111+i),lingering.is(Items.LINGERING_POTION)&&PotionUtils.getPotion(lingering)==potion(ids[i]));
         }
         for(var id:List.of("steadfast","deep_dive","blood_fury")){
             var base=PotionUtils.setPotion(new ItemStack(Items.POTION),potion(id));
