@@ -1,0 +1,45 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "riftstrata:silent_miner",
+      "required": false
+    },
+    {
+      "id": "riftstrata:bell_keeper",
+      "required": false
+    },
+    {
+      "id": "riftstrata:iron_mask_prisoner",
+      "required": false
+    },
+    {
+      "id": "riftstrata:ash_feather_hunter",
+      "required": false
+    },
+    {
+      "id": "riftstrata:acid_beetle",
+      "required": false
+    },
+    {
+      "id": "riftstrata:stele_bearer",
+      "required": false
+    },
+    {
+      "id": "riftstrata:lampless_watchman",
+      "required": false
+    },
+    {
+      "id": "riftstrata:bone_stitcher",
+      "required": false
+    },
+    {
+      "id": "riftstrata:red_clad_ghost",
+      "required": false
+    },
+    {
+      "id": "riftstrata:corpse_dog",
+      "required": false
+    }
+  ]
+}
