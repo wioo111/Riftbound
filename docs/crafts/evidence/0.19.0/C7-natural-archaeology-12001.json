@@ -1,0 +1,128 @@
+{
+  "seed": 12001,
+  "rows": [
+    {
+      "site": "wreck",
+      "starts": [
+        [
+          22,
+          -34
+        ]
+      ],
+      "pieces": [
+        {
+          "template": "abyss/trench_living",
+          "origin": [
+            345,
+            15,
+            -550
+          ],
+          "rotation": "NONE",
+          "targets": [
+            [
+              360,
+              38,
+              -543
+            ]
+          ]
+        }
+      ],
+      "brush_spots": [
+        {
+          "pos": [
+            360,
+            38,
+            -543
+          ],
+          "block": "minecraft:suspicious_sand",
+          "support": "minecraft:cobbled_deepslate",
+          "approach": [
+            [
+              361,
+              37,
+              -543
+            ],
+            [
+              359,
+              39,
+              -543
+            ],
+            [
+              360,
+              39,
+              -542
+            ]
+          ]
+        }
+      ],
+      "expected": 1,
+      "pass": true
+    },
+    {
+      "site": "ancient",
+      "starts": [
+        [
+          0,
+          191
+        ]
+      ],
+      "pieces": [
+        {
+          "template": "ancient/waystation_living_railway",
+          "origin": [
+            0,
+            88,
+            3056
+          ],
+          "rotation": "NONE",
+          "targets": [
+            [
+              15,
+              90,
+              3061
+            ]
+          ]
+        }
+      ],
+      "brush_spots": [
+        {
+          "pos": [
+            15,
+            90,
+            3061
+          ],
+          "block": "minecraft:suspicious_gravel",
+          "support": "minecraft:deepslate_tiles",
+          "approach": [
+            [
+              16,
+              90,
+              3061
+            ],
+            [
+              14,
+              90,
+              3061
+            ],
+            [
+              15,
+              90,
+              3062
+            ],
+            [
+              15,
+              90,
+              3060
+            ]
+          ]
+        }
+      ],
+      "expected": 1,
+      "pass": true
+    }
+  ],
+  "pass": true,
+  "exit": 0,
+  "jar": "016bc28458ada00b9894005b1569ad6426c57e583c558f7fbe02440bab27de64",
+  "log": "bb59813c60e2d0bf8a887c75a7433d104f508649eebcd711455aeecfc7b5135c"
+}
