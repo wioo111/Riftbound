@@ -15,8 +15,8 @@ def read(path):
  return json.loads(path.read_text(encoding='utf-8'),object_pairs_hook=pairs)
 locales={k:read(LANG/(k+'.json')) for k in ('zh_cn','en_us')}
 by={}
-for file in FRAGMENTS+['art/crafts5']:
- source=({code:read(TOOLS.parent/'art/crafts5'/(code+'.json')) for code in locales} if file=='art/crafts5' else read(TOOLS/file))
+for file in FRAGMENTS+['art/crafts5','tools/crafts_6']:
+ source=({code:read(TOOLS.parent/file/(code+'.json')) for code in locales} if file in ('art/crafts5','tools/crafts_6') else read(TOOLS/file))
  assert source['zh_cn'].keys()==source['en_us'].keys(),file
  for key in source['zh_cn']:
   if key in by:raise ValueError(f'{key} shared by {by[key]} and {file}')
