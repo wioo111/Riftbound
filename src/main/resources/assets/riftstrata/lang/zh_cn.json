@@ -846,5 +846,6 @@
   "riftstrata.nighttool.hint.spyglass": "望向地标片刻，辨认它的踪迹。",
   "riftstrata.far_rift_wayfinding.view_open_land": "沿山脊、河岸望一望。镜中还没有可确认的地标。",
   "riftstrata.far_rift_wayfinding.sight_landmark": "望见地标：%s",
-  "riftstrata.world_event.blood.quiet": "猎声暂息，四野安静下来。"
+  "riftstrata.world_event.blood.quiet": "猎声暂息，四野安静下来。",
+  "riftstrata.blood_ambience.cursed_lantern": "入夜后，青灯底下传来低鸣。"
 }
