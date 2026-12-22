@@ -7,6 +7,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.WeakHashMap;
+import java.util.UUID;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
@@ -31,6 +32,7 @@ import net.minecraftforge.fml.common.Mod;
 public final class VillageWaypointTrades {
     private static final String OFFER_FLAG = "riftstrata:wayfinding_offer_issued";
     private static final int MAX_QUEUED = 24, WARM_EVERY = 40, REFRESH_DELAY = 4800;
+    private static final int MAX_WATCHES = 12, WATCH_TICKS = 520, RETRY_INTERVAL = 100;
     private static final Map<ServerLevel, WarmQueue> WARM = new WeakHashMap<>();
 
     private record Recent(int tier, long until) {}
@@ -40,9 +42,21 @@ public final class VillageWaypointTrades {
         int tier;
         WarmJob(BlockPos origin, int tier) { this.origin = origin.immutable(); this.tier = tier; }
     }
+    private static final class PurchaseWatch {
+        final BlockPos origin;
+        final UUID visitor;
+        final long until;
+        long next;
+        int retries;
+        PurchaseWatch(BlockPos origin, UUID visitor, long now) {
+            this.origin = origin.immutable(); this.visitor = visitor;
+            this.next = now; this.until = now + WATCH_TICKS;
+        }
+    }
     private static final class WarmQueue {
         final LinkedHashMap<Long, WarmJob> pending = new LinkedHashMap<>();
         final LinkedHashMap<Long, Recent> cooldown = new LinkedHashMap<>();
+        final LinkedHashMap<Long, PurchaseWatch> visits = new LinkedHashMap<>();
     }
     private VillageWaypointTrades() {}
 
@@ -59,11 +73,49 @@ public final class VillageWaypointTrades {
         return 0;
     }
 
+    private static long regionOf(BlockPos origin) {
+        return ((long)(origin.getX() >> 8) << 32) ^ ((origin.getZ() >> 8) & 0xffffffffL);
+    }
+
+    private static void noteActiveVisit(ServerLevel level, BlockPos origin, net.minecraft.server.level.ServerPlayer visitor) {
+        var state = Wayfinding.resolve(level, origin, VillageWayfinding.CORRUPTION);
+        if (state.status() == Wayfinding.Status.ENTRANCE) return;
+        var queue = WARM.computeIfAbsent(level, ignored -> new WarmQueue());
+        if (queue.visits.size() < MAX_WATCHES)
+            queue.visits.putIfAbsent(regionOf(origin), new PurchaseWatch(origin, visitor.getUUID(), level.getGameTime()));
+    }
+
+    // Only an active customer can maintain this short-lived attempt. It shares the normal
+    // one-request-per-dimension interval and never loads chunks itself.
+    private static boolean retryActiveVisit(ServerLevel level, WarmQueue queue) {
+        long now = level.getGameTime();
+        var it = queue.visits.entrySet().iterator();
+        while (it.hasNext()) {
+            var visit = it.next().getValue();
+            var visitor = level.getPlayerByUUID(visit.visitor);
+            if (now >= visit.until || visitor == null || !level.hasChunkAt(visit.origin)
+                || visitor.distanceToSqr(net.minecraft.world.phys.Vec3.atCenterOf(visit.origin)) > 16 * 16) {
+                it.remove();
+                continue;
+            }
+            var state = Wayfinding.resolve(level, visit.origin, VillageWayfinding.CORRUPTION);
+            if (state.status() == Wayfinding.Status.ENTRANCE) { it.remove(); continue; }
+            // Only a matching FULL load can invalidate the cached lead for this short path.
+            // The ordinary full-route rotation and its cooldown remain independent.
+            if (!"area_recheck".equals(state.evidence()) || now < visit.next) continue;
+            Wayfinding.request(level, visit.origin, VillageWayfinding.CORRUPTION);
+            visit.next = now + RETRY_INTERVAL;
+            if (++visit.retries >= 2) it.remove();
+            return true;
+        }
+        return false;
+    }
+
     private static void schedule(ServerLevel level, BlockPos origin, int merchantTier) {
         if (!level.hasChunkAt(origin)) return;
         int tier = Math.max(2, merchantTier);
         WarmQueue queue = WARM.computeIfAbsent(level, ignored -> new WarmQueue());
-        long region = ((long)(origin.getX() >> 8) << 32) ^ ((origin.getZ() >> 8) & 0xffffffffL);
+        long region = regionOf(origin);
         WarmJob pending = queue.pending.get(region);
         if (pending != null) { pending.tier = Math.max(pending.tier, tier); return; }
         Recent recent = queue.cooldown.get(region);
@@ -77,7 +129,7 @@ public final class VillageWaypointTrades {
         if (event.phase != TickEvent.Phase.END || !(event.level instanceof ServerLevel level)
             || Math.floorMod(level.getGameTime(), WARM_EVERY) != 0) return;
         WarmQueue queue = WARM.get(level);
-        if (queue == null || queue.pending.isEmpty()) return;
+        if (queue == null || retryActiveVisit(level, queue) || queue.pending.isEmpty()) return;
         var take = queue.pending.entrySet().iterator();
         var item = take.next();
         long region = item.getKey();
@@ -118,6 +170,8 @@ public final class VillageWaypointTrades {
         if (!level.hasChunkAt(origin)) return;
         schedule(level, origin, tier);
         if (tier < 2) { showAreaLead(event, level, origin); return; }
+        if (event.getEntity() instanceof net.minecraft.server.level.ServerPlayer customer)
+            noteActiveVisit(level, origin, customer);
 
         ResourceLocation preferred = contextual(level, origin);
         var candidates = VillageWayfinding.routes().stream().filter(r -> r.level() <= tier)
