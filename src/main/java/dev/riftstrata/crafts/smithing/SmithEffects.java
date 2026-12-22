@@ -126,6 +126,8 @@ public final class SmithEffects {
         if(!(e.getEntity() instanceof ServerPlayer p))return;
         STRIKES.remove(p);
         var stack=p.getMainHandItem();
+        var chain=CHAINS.get(p);
+        if(chain!=null&&chain.item()!=stack)CHAINS.remove(p);
         var mark=CraftSmithing.mark(stack);
         if(mark==null)return;
         boolean fully=p.getAttackStrengthScale(.5f)>=.999f;

@@ -44,6 +44,7 @@ public final class SmithClient {
         Vec3 axis=flat.normalize();
         Vec3 wanted=Vec3.directionFromRotation(0,p.getYRot()).scale(p.zza)
                 .add(Vec3.directionFromRotation(0,p.getYRot()-90).scale(p.xxa));
+        if(wanted.lengthSqr()>1)wanted=wanted.normalize(); // vanilla diagonal normalization
         Vec3 turn=wanted.subtract(axis.scale(wanted.dot(axis)));
         double vanillaAirImpulse=p.isSprinting()?.026:.020;
         p.setDeltaMovement(before.add(turn.scale(vanillaAirImpulse*.15)));
