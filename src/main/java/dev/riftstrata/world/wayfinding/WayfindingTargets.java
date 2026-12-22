@@ -1,6 +1,10 @@
 package dev.riftstrata.world.wayfinding;
 
+import java.util.ArrayDeque;
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import javax.annotation.Nullable;
@@ -229,16 +233,70 @@ final class WayfindingTargets {
     }
 
     @Nullable private static BlockPos village(ServerLevel level,PoolElementStructurePiece p,BlockPos origin) {
-        BlockPos best = null;
-        for (int x : new int[]{0,33}) for (int z = 0; z < 3; z++) {
-            var stair = rotate(p,new BlockPos(x==0?1:32,1,z));
-            var first = rotate(p,new BlockPos(x==0?2:31,2,z));
-            if (!is(level,stair,Blocks.STONE_BRICK_STAIRS) ||
-                !is(level,first,Blocks.STONE_BRICK_STAIRS) ||
-                !air(level,stair.above()) || !air(level,stair.above(2))) continue;
-            best = nearest(origin,best,verifiedApproach(level,p,new BlockPos(x,1,z),new BlockPos(x==0?-1:34,1,z)));
+        var west = villageDryMouth(level,p,0);
+        var east = villageDryMouth(level,p,33);
+        if (west == null) west = villagePier(level,p,0,1,6);
+        if (east == null) east = villagePier(level,p,33,32,27);
+        return nearest(origin,west,east);
+    }
+
+    private record Journey(BlockPos local, BlockPos anchor) {}
+    private static final int VILLAGE_EXTERIOR_COLUMNS = 7, VILLAGE_EXTERIOR_VISITS = 96;
+    private static final int[][] STEP_DIRS = {{1,0},{0,-1},{0,1},{-1,0}};
+    private static final int[] STEP_HEIGHTS = {0,1,-1};
+
+    @Nullable private static BlockPos villageDryMouth(ServerLevel l,PoolElementStructurePiece p,int edge) {
+        int outward = edge == 0 ? -1 : 1;
+        var starts = new ArrayList<Journey>(3);
+        for (int z : new int[]{1,0,2}) {
+            var stair = rotate(p,new BlockPos(edge-outward,1,z));
+            var second = rotate(p,new BlockPos(edge-2*outward,2,z));
+            var foot = rotate(p,new BlockPos(edge,1,z));
+            if (!is(l,stair,Blocks.STONE_BRICK_STAIRS) || !is(l,second,Blocks.STONE_BRICK_STAIRS)
+                    || !villageClear(l,stair.above()) || !villageClear(l,stair.above(2))
+                    || !villageWalkable(l,foot)) continue;
+            starts.add(new Journey(new BlockPos(0,1,z),foot));
         }
-        return nearest(origin,best, nearest(origin, villagePier(level,p,0,1,6), villagePier(level,p,33,32,27)));
+        return villageExterior(l,p,edge,outward,starts);
+    }
+
+    /** At most 96 visited positions total; follow genuine adjacent steps, including a short bend. */
+    @Nullable private static BlockPos villageExterior(ServerLevel l,PoolElementStructurePiece piece,
+                                                        int edge,int outward,List<Journey> starts) {
+        if (starts.isEmpty()) return null;
+        var queue = new ArrayDeque<Journey>(starts);
+        var visited = new HashSet<BlockPos>();
+        var walkable = new HashMap<BlockPos,Boolean>();
+        for (var start : starts) visited.add(start.local());
+        for (int count=0;count<VILLAGE_EXTERIOR_VISITS && !queue.isEmpty();count++) {
+            var current=queue.removeFirst();
+            var local=current.local();
+            if (local.getX()==VILLAGE_EXTERIOR_COLUMNS) return current.anchor();
+            for (var step : STEP_DIRS) for (int dy : STEP_HEIGHTS) {
+                var next=local.offset(step[0],dy,step[1]);
+                if (next.getX()<0 || next.getX()>VILLAGE_EXTERIOR_COLUMNS || next.getY()<-4 || next.getY()>6
+                        || next.getZ()<-3 || next.getZ()>6 || visited.contains(next)) continue;
+                if (!walkable.computeIfAbsent(next,q -> villageWalkable(l,villageWorld(piece,edge,outward,q)))) continue;
+                if (dy != 0 && !villageClear(l,villageWorld(piece,edge,outward,dy>0?local.above(2):next.above(2)))) continue;
+                visited.add(next);
+                queue.addLast(new Journey(next,current.anchor()));
+            }
+        }
+        return null;
+    }
+
+    private static BlockPos villageWorld(PoolElementStructurePiece p,int edge,int outward,BlockPos local) {
+        return rotate(p,new BlockPos(edge+outward*local.getX(),local.getY(),local.getZ()));
+    }
+
+    private static boolean villageWalkable(ServerLevel l, BlockPos feet) {
+        return villageClear(l,feet) && villageClear(l,feet.above()) && footing(l,feet.below());
+    }
+
+    private static boolean villageClear(ServerLevel l, BlockPos at) {
+        var s=existing(l,at);
+        return s != null && s.getFluidState().isEmpty() && (s.isAir() || s.is(Blocks.GRASS)
+            || s.is(Blocks.TALL_GRASS) || s.is(Blocks.FERN) || s.is(Blocks.LARGE_FERN) || s.is(Blocks.DEAD_BUSH));
     }
 
     @Nullable private static BlockPos villagePier(ServerLevel l,PoolElementStructurePiece p,int edge,int near,int end) {
@@ -249,9 +307,19 @@ final class WayfindingTargets {
         if (!air(l,rotate(p,new BlockPos(edge,6,3))) || !air(l,rotate(p,new BlockPos(edge,7,3)))) return null;
         for (int y=1;y<=5;y++)
             if (!is(l,rotate(p,new BlockPos(edge,y,3)),Blocks.LADDER)) return null;
-        // Use an ordinary swim-up/land approach; waterlogging the lowest rung is acceptable.
-        var foot = rotate(p,new BlockPos(edge - inward,1,3));
-        return walkable(l,foot) || waterFoot(l,foot) || waterFoot(l,foot.above()) ? at : null;
+        // A real wet approach continues away from the ladder; a single isolated water cell is not a dock.
+        for (int y : new int[]{1,2}) {
+            boolean wet = true;
+            for (int u=1;u<=3;u++)
+                if (!waterFoot(l,rotate(p,new BlockPos(edge-inward*u,y,3)))) { wet=false; break; }
+            if (wet) return at;
+        }
+        var dry=new ArrayList<Journey>(3);
+        for (int y : new int[]{1,0,2}) {
+            var local = new BlockPos(1,y,3);
+            if (villageWalkable(l,villageWorld(p,edge,-inward,local))) dry.add(new Journey(local,at));
+        }
+        return villageExterior(l,p,edge,-inward,dry);
     }
 
     private static boolean waterFoot(ServerLevel l, BlockPos p) {
