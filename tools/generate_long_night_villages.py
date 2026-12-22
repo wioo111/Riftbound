@@ -11,7 +11,7 @@ VARIANTS = {
     "lost_village": ("spruce", "mossy_cobblestone", "forest", "old_growth_pine_taiga", "taiga", "windswept_forest"),
     "cursed_village": ("dark_oak", "stone_bricks", "swamp", "dark_forest"),
 }
-VIEW = {"road":(0,1,1), "sign":(2,3,4), "lectern":(22,6,14), "frame":(18,7,15), "grave_door":(6,2,18)}
+VIEW = {"road":(0,1,1), "sign":(2,3,4), "lectern":(22,6,14), "frame":(18,7,15), "grave_door":(7,1,17)}
 CAPS = {"cartographer":(19,6,12), "blacksmith":(10,6,12), "henhouse":(27,6,13), "crypt":(6,1,7)}
 NS = "riftstrata:"
 PREFIX = "long_night/"
@@ -92,7 +92,18 @@ def author(kind):
     b.box((6,1,15),(6,4,16),"air")
     cache(b,(7,1,19),"crypt")
     light(b,(5,1,18))
-    # Spare dry side alcove: optional iron door can later be fitted by F, never on the only return path.
+    # This iron door leads only to a side vault; the main route and crypt barrel stay open.
+    b.box((7,0,16),(9,0,18),wall)
+    b.box((7,1,16),(9,3,16),wall)
+    b.box((7,1,18),(9,3,18),wall)
+    b.box((9,1,17),(9,3,17),wall)
+    b.box((7,3,17),(8,3,17),wall)
+    b.box((8,1,17),(8,2,17),"air")
+    block(b,(7,0,17),"chiseled_stone_bricks")
+    for y,half in ((1,"lower"),(2,"upper")):
+        block(b,(7,y,17),"iron_door",{"facing":"west","half":half,"hinge":"left","open":"false","powered":"false"})
+    block(b,(8,1,17),"barrel",{"facing":"west","open":"false"},
+          {"id":n.T("minecraft:barrel"),"LootTable":n.T("minecraft:chests/simple_dungeon")})
     house(b,9,10,8,8,wall,wood,12,kind!="lost_village")
     block(b,(15,6,14),"anvil",{"facing":"north"})
     cache(b,CAPS["blacksmith"],"blacksmith")
@@ -191,3 +202,4 @@ def main():
             file.write_bytes(data)
         print(sha256((file.read_bytes() if check else data)).hexdigest(),path)
 if __name__=="__main__": main()
+
