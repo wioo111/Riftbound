@@ -262,15 +262,15 @@ public final class Wayfinding {
             offer(job, WayfindingTargets.featureLead(level, job.target, job.origin));
             return true;
         }
-        if (job.best != null) return true;
+        if (distant == 0 && job.best != null) return true; // genuine generated area outranks a prediction
         if (distant >= 25) return true;
         int[] offset = ringOffset(distant);
         var lead = WayfindingTargets.potential(level, job.target, job.origin, offset[0], offset[1]);
         if (lead != null && horizontalDistance(job.origin, lead.position()) <= (long)MAX_RANGE * MAX_RANGE) {
             offer(job, lead);
-            return true;
         }
-        return false;
+        // Rank all nearby lattice points; enumerating a northwest cell first must not sell a wrong direction.
+        return job.best != null && (job.best.status() == Status.ENTRANCE || distant == 8 || distant == 24);
     }
 
     static int[] ringOffset(int index) {
