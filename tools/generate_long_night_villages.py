@@ -109,7 +109,7 @@ def author(kind):
         block(b,(6,y-1,z),wall)
         if z>10: stairs(b,(6,y,z),"stone_brick_stairs","north")
     b.box((5,0,15),(7,0,20),wall)
-    b.box((5,1,15),(7,3,20),"air")
+    b.box((5,1,15),(9,3,20),"air")
     # Own headspace above the last step, even at a rising terrain seam.
     b.box((6,1,15),(6,3,16),"air")
     cache(b,(7,1,19),"crypt")
