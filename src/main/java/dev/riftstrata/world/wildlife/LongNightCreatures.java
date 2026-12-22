@@ -99,7 +99,7 @@ public final class LongNightCreatures {
     public static net.minecraft.world.entity.Mob createBloodNightMob(ServerLevel level,
             net.minecraft.util.RandomSource random, boolean village) {
         String[] choices = village ? new String[]{"coffin_revenant","mimic","night_hag","wraith"}
-                : new String[]{"wendigo","wraith","shriek_wraith"};
+                : new String[]{"wendigo","wraith"};
         return ALL.get(choices[random.nextInt(choices.length)]).get().create(level);
     }
     /** Existing loaded wraiths only; genuine ringing callers invoke once, after successful ring. */

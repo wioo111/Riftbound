@@ -15,7 +15,6 @@ import net.minecraft.world.entity.MobType;
 import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 
@@ -47,12 +46,16 @@ abstract class LongNightBeast extends WildMonster {
     @Override protected void registerGoals() {
         commonGoals(true);
         visibleTargets();
+        goalSelector.addGoal(6,new net.minecraft.world.entity.ai.goal.MoveTowardsRestrictionGoal(this,1.0));
         goalSelector.addGoal(2,new Hunt());
     }
     @Override SoundEvent creatureSound(String cue) { return LongNightCreatures.sound(getType(),cue); }
     protected final boolean visible(LivingEntity target, double range) {
         return target != null && target.isAlive() && (!(target instanceof Player p) || validPlayer(p))
-            && distanceToSqr(target) <= range * range && hasLineOfSight(target);
+            && canPursue(target) && distanceToSqr(target) <= range * range && hasLineOfSight(target);
+    }
+    private boolean canPursue(LivingEntity living) {
+        return !hasRestriction() || isWithinRestriction() && isWithinRestriction(living.blockPosition());
     }
     protected void announce(LivingEntity target) { triggerAnim("body","listen"); cue("alert",.8f); }
     protected void release(LivingEntity target, Vec3 direction) { hitNear(target,2.48); }
@@ -62,7 +65,7 @@ abstract class LongNightBeast extends WildMonster {
     protected boolean toleratesGlass() { return false; }
     final boolean visibleForAction(LivingEntity target, double range) {
         if (visible(target,range)) return true;
-        if (!toleratesGlass() || target == null || !target.isAlive()
+        if (!toleratesGlass() || target == null || !target.isAlive() || !canPursue(target)
                 || target instanceof Player p && !validPlayer(p) || distanceToSqr(target)>range*range) return false;
         // A glazed window is transparent to the curse; opaque blocks behind the glass still stop it.
         Vec3 a=getEyePosition(), b=target.getEyePosition(), delta=b.subtract(a);
@@ -92,12 +95,19 @@ abstract class LongNightBeast extends WildMonster {
     protected void whileRecovering() {}
     @Override protected void customServerAiStep() {
         super.customServerAiStep();
+        if(tickCount%20==0) dev.riftstrata.encounter.BloodNight.maintainSpawn(this);
+        var target=getTarget();
+        if(target!=null && !canPursue(target)){
+            setTarget(null);
+            interrupt(22);
+        }
         if(recovery>0){ recovery--; whileRecovering(); }
     }
     @Override public boolean doHurtTarget(Entity target) { return false; } // only the timed abilities can strike
     private final class Hunt extends Goal {
         Hunt(){setFlags(EnumSet.of(Flag.MOVE,Flag.LOOK));}
-        @Override public boolean canUse() { return wantsAttack() && getTarget()!=null && getTarget().isAlive(); }
+        @Override public boolean canUse() { var target=getTarget();
+            return wantsAttack() && target!=null && target.isAlive() && canPursue(target); }
         @Override public boolean canContinueToUse() {return canUse();}
         @Override public boolean requiresUpdateEveryTick(){return true;}
         @Override public void stop(){if(preparing()) interrupt(20); getNavigation().stop();}
@@ -141,7 +151,8 @@ abstract class LongNightBeast extends WildMonster {
         }
         @Override protected void whileRecovering(){
             if(active<=0)return;
-            if(horizontalCollision || !isAlive() || --active<=0){brake();return;}
+            if(horizontalCollision || !isAlive() || victim==null || !victim.isAlive()
+                    || !((LongNightBeast)this).canPursue(victim) || --active<=0){brake();return;}
             if(hitNear(victim,1.75)){brake();return;}
             setDeltaMovement(direction.x*velocity(),getDeltaMovement().y,direction.z*velocity());
         }
@@ -267,12 +278,16 @@ abstract class LongNightBeast extends WildMonster {
             int called=0;
             for(var mob:server.getEntitiesOfClass(Monster.class,getBoundingBox().inflate(10),
                     m->m!=this && !(m instanceof Shrieker) && m.isAlive() && m.getTarget()==null
-                        && m.hasLineOfSight(victim) && distanceToSqr(m)<100)){
+                        && m.hasLineOfSight(victim) && distanceToSqr(m)<100 && ordinary(m))){
                 if(SoundMemory.occludedByWool(server,getEyePosition(),mob.getEyePosition()))continue;
                 mob.setTarget(victim);
                 if(++called==3)break;
             }
             hitNear(victim,2.3);
+        }
+        private boolean ordinary(Monster mob){
+            var key=net.minecraftforge.registries.ForgeRegistries.ENTITY_TYPES.getKey(mob.getType());
+            return mob instanceof WildMonster || key!=null && "minecraft".equals(key.getNamespace());
         }
     }
 }
