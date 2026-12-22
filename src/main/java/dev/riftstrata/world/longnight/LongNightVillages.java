@@ -25,7 +25,9 @@ public final class LongNightVillages {
     public static final ResourceLocation LOST = id("lost_village");
     public static final ResourceLocation CURSED = id("cursed_village");
     public static final BlockPos ENTRY = new BlockPos(0,1,1);
-    public static final BlockPos SIGN = new BlockPos(2,3,4);
+    public static final BlockPos WEST_PIER=new BlockPos(1,6,3);
+    public static final BlockPos EAST_PIER=new BlockPos(32,6,3);
+    public static final BlockPos SIGN = new BlockPos(2,6,4);
     public static final BlockPos LECTERN = new BlockPos(22,6,14);
     public static final BlockPos FRAME = new BlockPos(18,7,15);
     public static final BlockPos CARTOGRAPHER_CACHE = new BlockPos(19,6,12);

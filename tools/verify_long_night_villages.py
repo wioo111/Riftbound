@@ -23,6 +23,19 @@ def main():
                 assert contents(b.blocks,(x,5,z))!="air"
                 assert contents(b.blocks,(x,6,z))=="air"
                 assert contents(b.blocks,(x,7,z))=="air"
+        for x,inner,other in ((0,1,6),(33,32,27)):
+            for y in range(1,6):
+                assert contents(b.blocks,(x,y,3))=="ladder"
+                assert contents(b.blocks,(inner,y,3)) not in {"unwritten","air"}
+            for step in range(min(inner,other),max(inner,other)+1):
+                assert contents(b.blocks,(step,5,3)).endswith("_planks")
+                clear(b.blocks,step,5,3)
+        for y in range(1,4):
+            for z in range(15,21):
+                assert contents(b.blocks,(4,y,z))==VARIANTS[kind][1]
+                assert contents(b.blocks,(10,y,z))==VARIANTS[kind][1]
+            for x in range(4,11):
+                assert contents(b.blocks,(x,y,21))==VARIANTS[kind][1]
         assert contents(b.blocks,VIEW["road"])=="air"
         assert contents(b.blocks,VIEW["grave_door"])=="iron_door"
         assert contents(b.blocks,(7,2,17))=="iron_door"
