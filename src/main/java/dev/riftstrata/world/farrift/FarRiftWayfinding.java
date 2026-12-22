@@ -49,7 +49,8 @@ public final class FarRiftWayfinding {
     }
 
     static void followSavedDeparture(ServerPlayer player) {
-        if (!player.isAlive() || player.isSpectator() || player.isSleeping() || player instanceof FakePlayer) return;
+        if (!player.isAlive() || player.isSpectator() || player.isSleeping() || player instanceof FakePlayer
+            || player.connection == null || !player.connection.isAcceptingMessages()) return;
         if (!player.serverLevel().dimension().equals(FarRiftPortal.DIMENSION)) {
             CROUCH.remove(player);
             return;
@@ -63,7 +64,7 @@ public final class FarRiftWayfinding {
             CROUCH.put(player, new Crouch(held, last));
             return;
         }
-        if (pointDeparture(player)) CROUCH.put(player, new Crouch(true, player.tickCount));
+        CROUCH.put(player, new Crouch(true, pointDeparture(player) ? player.tickCount : last));
     }
 
     /** Explicit crouch-air shard feedback is optional; nearby empty-hand and shard block actions are unchanged. */
