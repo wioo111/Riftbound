@@ -360,8 +360,8 @@ final class WayfindingTargets {
     @Nullable private static BlockPos ring(ServerLevel l, PoolElementStructurePiece p, BlockPos origin) {
         if (!is(l, rotate(p, new BlockPos(4,1,3)), Blocks.LODESTONE)
                 || !is(l, rotate(p, new BlockPos(4,4,3)), Blocks.AMETHYST_BLOCK)
-                || !is(l, rotate(p, new BlockPos(2,2,3)), Blocks.CUT_COPPER)
-                || !is(l, rotate(p, new BlockPos(6,2,3)), Blocks.CUT_COPPER)) return null;
+                || !dev.riftstrata.world.farrift.FarRiftPortal.cutCopperSupport(existing(l, rotate(p, new BlockPos(2,2,3))))
+                || !dev.riftstrata.world.farrift.FarRiftPortal.cutCopperSupport(existing(l, rotate(p, new BlockPos(6,2,3))))) return null;
         BlockPos best = null;
         for (int z : new int[]{2,4}) {
             var at = rotate(p, new BlockPos(4,1,z));

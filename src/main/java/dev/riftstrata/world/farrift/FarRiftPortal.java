@@ -437,7 +437,7 @@ public final class FarRiftPortal {
 
     // The naturally placed cut-copper brackets weather unless a player waxes them.
     // Stairs/slabs and other copper shapes still do not match the original frame.
-    private static boolean cutCopperSupport(BlockState s) {
+    public static boolean cutCopperSupport(BlockState s) {
         return s != null && (s.is(Blocks.CUT_COPPER) || s.is(Blocks.EXPOSED_CUT_COPPER)
             || s.is(Blocks.WEATHERED_CUT_COPPER) || s.is(Blocks.OXIDIZED_CUT_COPPER)
             || s.is(Blocks.WAXED_CUT_COPPER) || s.is(Blocks.WAXED_EXPOSED_CUT_COPPER)
