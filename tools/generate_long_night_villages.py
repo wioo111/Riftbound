@@ -1,0 +1,193 @@
+"""Build three rare long-night villages using vanilla blocks and Jigsaw."""
+from pathlib import Path
+from hashlib import sha256
+import json
+import sys
+import generate_ancient as n
+
+ROOT = Path(__file__).resolve().parents[1] / "src/main/resources/data/riftstrata"
+VARIANTS = {
+    "declining_village": ("oak", "cobblestone", "plains", "sunflower_plains", "meadow"),
+    "lost_village": ("spruce", "mossy_cobblestone", "forest", "old_growth_pine_taiga", "taiga", "windswept_forest"),
+    "cursed_village": ("dark_oak", "stone_bricks", "swamp", "dark_forest"),
+}
+VIEW = {"road":(0,1,1), "sign":(2,3,4), "lectern":(22,6,14), "frame":(18,7,15), "grave_door":(6,2,18)}
+CAPS = {"cartographer":(19,6,12), "blacksmith":(10,6,12), "henhouse":(27,6,13), "crypt":(6,1,7)}
+NS = "riftstrata:"
+PREFIX = "long_night/"
+SIZE = (34,18,24)
+PLATFORM = 5
+
+def block(b,p,name,props=None,nbt=None):
+    b.put(*p,name,props,nbt)
+def stairs(b,p,name,facing):
+    block(b,p,name,{"facing":facing,"half":"bottom","shape":"straight","waterlogged":"false"})
+def light(b,p):
+    block(b,p,"lantern",{"hanging":"false","waterlogged":"false"})
+def cache(b,p,key):
+    block(b,p,"barrel",{"facing":"up","open":"false"},
+          {"id":n.T("minecraft:barrel"),"LootTable":n.T(NS+"chests/long_night/"+key)})
+def sign(b,p,wood):
+    # This local-language fallback remains useful before regional N2 knows a real target.
+    lines = [json.dumps({"translate":"block.riftstrata.long_night.entrance"}), *['{"text":""}']*3]
+    blank = ['{"text":""}']*4
+    front = {"messages":n.L(8,lines)}
+    back = {"messages":n.L(8,blank)}
+    block(b,p,wood+"_sign",{"rotation":"12","waterlogged":"false"},
+          {"id":n.T("minecraft:sign"),"front_text":n.C(front),"back_text":n.C(back)})
+def house(b,x,z,w,d,wall,wood,door,lit=True):
+    b.box((x,4,z),(x+w-1,5,z+d-1),wall)
+    b.box((x,6,z),(x+w-1,10,z+d-1),wood+"_planks")
+    b.box((x+1,6,z+1),(x+w-2,9,z+d-2),"air")
+    b.box((x,10,z),(x+w-1,10,z+d-1),wall)
+    b.box((door,6,z),(door,8,z),"air")
+    # Ruined gable uses no generated fluids.
+    b.box((x+1,11,z+1),(x+w-2,11,z+d-2),wood+"_planks")
+    for rx in (x+1,x+w-2):
+        if rx!=door: block(b,(rx,7,z),"glass_pane")
+    if lit: light(b,(x+1,6,z+1))
+def resident(id,x,y,z,village_type,profession="none"):
+    mob = {"id":n.T("minecraft:"+id),"PersistenceRequired":n.B(1)}
+    if id=="villager":
+        mob["VillagerData"]=n.C({"type":n.T("minecraft:"+village_type),"profession":n.T("minecraft:"+profession),"level":n.I(1)})
+    return {"pos":n.L(6,[x+.5,float(y),z+.5]),"blockPos":n.L(3,[x,y,z]),"nbt":n.C(mob)}
+def author(kind):
+    wood,wall,*_=VARIANTS[kind]
+    b=n.Build(SIZE)
+    # Both ends descend to the Jigsaw ground anchor. Interior lanes carry continuous headspace.
+    for x in range(34):
+        h=min(PLATFORM,x,33-x)
+        for z in range(4):
+            b.box((x,0,z),(x,h,z),wall)
+            if 0<h<PLATFORM:
+                if z<3: stairs(b,(x,h,z),"stone_brick_stairs","east" if x<6 else "west")
+            elif h==PLATFORM: block(b,(x,h,z),"coarse_dirt")
+            b.box((x,h+1,z),(x,7,z),"air")
+    for x in range(4,30):
+        b.box((x,4,5),(x,5,9),wall)
+        b.box((x,6,4),(x,8,9),"air")
+    # Three spurs to the main road.
+    for x in (5,12,21,26):
+        b.box((x,4,4),(x+1,5,10),wall)
+        b.box((x,6,4),(x+1,8,10),"air")
+    church=(3,10,6,8)
+    house(b,*church,wall,wood,5,False)
+    b.box((3,10,11),(8,10,14),wall)
+    b.box((4,11,12),(7,14,13),"air")
+    for x in (4,7):
+        b.box((x,10,11),(x,15,11),wall)
+        b.box((x,10,14),(x,15,14),wall)
+    b.box((4,15,11),(7,15,14),wall)
+    light(b,(5,6,12))
+    # Church crypt: reversible straight descent from landing, retaining a clear return path.
+    # A local four-block floor opening and stairs double as the way out.
+    for z in range(10,15):
+        y=5-(z-10)
+        b.box((6,y+1,z),(6,8,z),"air")
+        block(b,(6,y-1,z),wall)
+        if z>10: stairs(b,(6,y,z),"stone_brick_stairs","north")
+    b.box((5,0,15),(7,0,20),wall)
+    b.box((5,1,15),(7,3,20),"air")
+    # Own headspace above the last step, even at a rising terrain seam.
+    b.box((6,1,15),(6,4,16),"air")
+    cache(b,(7,1,19),"crypt")
+    light(b,(5,1,18))
+    # Spare dry side alcove: optional iron door can later be fitted by F, never on the only return path.
+    house(b,9,10,8,8,wall,wood,12,kind!="lost_village")
+    block(b,(15,6,14),"anvil",{"facing":"north"})
+    cache(b,CAPS["blacksmith"],"blacksmith")
+    house(b,17,10,8,8,wall,wood,21,kind=="declining_village")
+    block(b,(18,6,14),"cartography_table")
+    block(b,(22,6,14),"lectern",{"facing":"north","has_book":"false","powered":"false"})
+    block(b,(23,8,16),"bookshelf")
+    block(b,(23,7,14),"bookshelf")
+    # Frame is a real facing-EAST hanging entity on the interior west wall.
+    frame={"id":n.T("minecraft:item_frame"),"Facing":n.B(5),"TileX":n.I(18),"TileY":n.I(7),"TileZ":n.I(15)}
+    cache(b,CAPS["cartographer"],"cartographer")
+    house(b,25,10,6,7,wall,wood,26,kind=="declining_village")
+    cache(b,CAPS["henhouse"],"henhouse")
+    # Fallow field at the eastern edge, visible through a walk-through gate.
+    for x in range(25,32):
+        for z in range(18,22):
+            block(b,(x,5,z),"coarse_dirt" if (x+z)%3 else "rooted_dirt")
+            b.box((x,6,z),(x,7,z),"air")
+    for z in range(14,22):
+        b.box((31,4,z),(32,5,z),wall)
+        b.box((31,6,z),(32,8,z),"air")
+    if kind=="lost_village":
+        for p in ((5,15,12),(17,6,11),(24,10,14),(30,11,15)):
+            block(b,p,"air")
+    if kind=="cursed_village":
+        block(b,(7,6,6),"redstone_torch",{"lit":"true"})
+        block(b,(20,6,6),"soul_lantern",{"hanging":"false","waterlogged":"false"})
+    # Entrance sign on a dry verge, not across the road. N1 can mark the lane at (0,1,1).
+    b.box((2,0,4),(2,2,4),wall)
+    sign(b,(2,3,4),wood)
+    light(b,(2,3,3))
+    entities=[{"pos":n.L(6,[18.02,7.5,15.5]),"blockPos":n.L(3,[18,7,15]),"nbt":n.C(frame)}]
+    if kind!="lost_village":
+        style="swamp" if kind=="cursed_village" else "plains"
+        entities += [resident("villager",20,6,14,style,"cartographer"),resident("villager",14,6,14,style,"toolsmith")]
+        if kind=="cursed_village": entities.append(resident("villager",23,6,8,style))
+        # Claimable vanilla beds lie outside the doorway and usable route.
+        for x in ((19,20,22) if kind=="cursed_village" else (19,20)):
+            for z,part in ((15,"foot"),(16,"head")):
+                block(b,(x,6,z),"white_bed",{"facing":"south","occupied":"false","part":part})
+    return b,entities
+
+def encode(b,entities):
+    import gzip,io
+    b.entities = entities
+    out=io.BytesIO()
+    with gzip.GzipFile(fileobj=out,mode="wb",mtime=0) as gz:
+        gz.write(b"\x0a\x00\x00"+n.value(10,b.to_data()))
+    return out.getvalue()
+
+def products():
+    products={}
+    entries=[]
+    def j(path,body): products[path]=(json.dumps(body,ensure_ascii=False,indent=2)+"\n").encode()
+    def loot(table, vanilla):
+        j("loot_tables/chests/long_night/"+table+".json",{"type":"minecraft:chest","pools":[
+            {"rolls":1,"entries":[{"type":"minecraft:loot_table","name":vanilla}]}
+        ]})
+    loot("cartographer","minecraft:chests/village/village_cartographer")
+    loot("blacksmith","minecraft:chests/village/village_toolsmith")
+    loot("henhouse","minecraft:chests/village/village_butcher")
+    loot("crypt","minecraft:chests/abandoned_mineshaft")
+    for kind,(_,__,*biomes) in VARIANTS.items():
+        key=PREFIX+kind
+        b,e=author(kind)
+        products["structures/"+key+".nbt"]=encode(b,e)
+        j("tags/worldgen/biome/has_structure/"+key+".json",{"replace":False,"values":["minecraft:"+v for v in biomes]})
+        j("worldgen/structure/"+key+".json",{
+            "type":"minecraft:jigsaw","biomes":"#"+NS+"has_structure/"+key,"step":"surface_structures",
+            "spawn_overrides":{},"terrain_adaptation":"beard_thin","start_pool":NS+key,"size":1,
+            "start_height":{"absolute":-5},"project_start_to_heightmap":"WORLD_SURFACE_WG",
+            "max_distance_from_center":48,"use_expansion_hack":False})
+        j("worldgen/template_pool/"+key+".json",{"name":NS+key,"fallback":"minecraft:empty","elements":[{
+            "weight":1,"element":{"element_type":"minecraft:single_pool_element","location":NS+key,
+            "processors":"minecraft:empty","projection":"rigid"}}]})
+        entries.append({"structure":NS+key,"weight":1})
+    j("worldgen/structure_set/long_night_villages.json",{"structures":entries,"placement":{
+        "type":"minecraft:random_spread","spacing":48,"separation":20,"salt":27320261,
+        "exclusion_zone":{"other_set":"minecraft:villages","chunk_count":6}}})
+    j("tags/worldgen/structure/wayfinding/lost_villages.json",
+      {"replace":False,"values":[e["structure"] for e in entries]})
+    return products
+
+def main():
+    check="--check" in sys.argv
+    import gzip
+    assets=products()
+    for path,data in assets.items():
+        file=ROOT/path
+        if check:
+            previous=file.read_bytes()
+            if path.endswith(".nbt"): assert gzip.decompress(previous)==gzip.decompress(data),path
+            else: assert previous==data,path
+        else:
+            file.parent.mkdir(parents=True,exist_ok=True)
+            file.write_bytes(data)
+        print(sha256((file.read_bytes() if check else data)).hexdigest(),path)
+if __name__=="__main__": main()
