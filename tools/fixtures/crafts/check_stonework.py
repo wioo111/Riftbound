@@ -1,4 +1,5 @@
 """Source-level regression: numbered recipes and strictly bounded geology."""
+from argparse import ArgumentParser
 from collections import Counter
 from pathlib import Path
 import gzip
@@ -13,7 +14,13 @@ from crafts_stonework_veins import STONES, int_value, read_nbt
 RES = ROOT / "src/main/resources"
 DATA = RES / "data/riftstrata"
 ASSETS = RES / "assets/riftstrata"
-BASE = sys.argv[1] if len(sys.argv)>1 else "90a00a8"
+arguments=ArgumentParser(description=__doc__)
+arguments.add_argument("base", nargs="?", default="90a00a8")
+arguments.add_argument("--after-archaeology", action="store_true",
+                       help="Reproduce overlapping #288 changes in the control before comparing the #283 delta")
+args=arguments.parse_args()
+if args.after_archaeology:
+    from generate_crafts_archaeology import SITES, overlay as archaeology_overlay
 
 
 def load(path):
@@ -72,7 +79,11 @@ changed=0
 for (pattern,variants),(stone,hosts,positions) in STONES.items():
     for variant in variants:
         p=DATA/"structures"/(pattern.format(variant)+".nbt")
-        old=subprocess.check_output(["git","show",f"{BASE}:{p.relative_to(ROOT).as_posix()}"],cwd=ROOT)
+        old=subprocess.check_output(["git","show",f"{args.base}:{p.relative_to(ROOT).as_posix()}"],cwd=ROOT)
+        if args.after_archaeology:
+            key=pattern.format(variant)
+            if key in SITES:
+                old=gzip.compress(archaeology_overlay(gzip.decompress(old),key,SITES[key]),mtime=0)
         a,first=names(old); b,second=names(p.read_bytes())
         assert a==b and first.keys()==second.keys()
         assert set(positions)=={pos for pos in first if first[pos]!=second[pos]}
