@@ -1,0 +1,11 @@
+{
+  "type": "riftstrata:village_trail",
+  "conditions": [
+    {
+      "condition": "forge:loot_table_id",
+      "loot_table_id": "minecraft:chests/village/village_temple"
+    }
+  ],
+  "item": "riftstrata:holy_salt_bottle",
+  "chance": 0.25
+}
