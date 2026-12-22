@@ -40,6 +40,7 @@ def main():
         fragments = [
             load(wildlife / (language + ".json")),
             load(TOOLS / "long_night_creatures" / (language + ".json")),
+            load(TOOLS / "long_night_trail_translations.json")[language],
             relic[language],
             load(ROOT / "art/wild_weapons" / (language + ".json")),
             story.get(language, {}),

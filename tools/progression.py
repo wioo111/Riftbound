@@ -233,7 +233,8 @@ def worldgen():
 
     tables = {"abandoned_mineshaft": .16, "stronghold_corridor": .12, "simple_dungeon": .14}
     write(ROOT / "data/forge/loot_modifiers", "global_loot_modifiers",
-          {"replace": False, "entries": ["riftstrata:life_crystal_" + chest for chest in tables]})
+          {"replace": False, "entries": ["riftstrata:life_crystal_" + chest for chest in tables]
+           + json.loads(Path(__file__).with_name("long_night_trail_loot_entries.json").read_text(encoding="utf-8"))})
     for chest, chance in tables.items():
         write(DATA, "loot_modifiers/life_crystal_" + chest, {"type": "riftstrata:life_crystal", "conditions": [
             {"condition": "forge:loot_table_id", "loot_table_id": "minecraft:chests/" + chest},

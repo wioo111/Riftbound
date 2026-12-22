@@ -734,5 +734,10 @@
   "riftstrata.summon_sensing.near.deep_sea_trench": "Start at the buoy's blue lights; follow the bubbles and plan your air stops",
   "riftstrata.summon_sensing.near.lost_village": "Follow the old road to the bell tower. Remember your way in.",
   "riftstrata.blood_ambience.empty_tower": "An echo in the empty tower; old boards creak.",
-  "riftstrata.blood_ambience.quiet_homes": "The villagers are abed. The houses fall quiet."
+  "riftstrata.blood_ambience.quiet_homes": "The villagers are abed. The houses fall quiet.",
+  "riftstrata.long_night.trail.wood_site": "Take your bearings. There are ruins nearby.",
+  "riftstrata.long_night.trail.wood_local": "Mark the way home before dark. Scout from high ground with a spyglass.",
+  "riftstrata.long_night.trail.miner": "Something moves near this shaft. Listen for the tapping.",
+  "riftstrata.long_night.trail.mine_site": "There is old masonry nearby. Look for worked stone before digging down.",
+  "riftstrata.long_night.trail.mine_local": "Follow a natural opening and use torches to mark the way back."
 }

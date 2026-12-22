@@ -734,5 +734,10 @@
   "riftstrata.summon_sensing.near.deep_sea_trench": "先回浮标认准蓝灯；下潜走气泡柱，留足换气时间",
   "riftstrata.summon_sensing.near.lost_village": "沿旧路找钟楼，认准来时的路口",
   "riftstrata.blood_ambience.empty_tower": "空钟楼传来回响，旧木板轻响。",
-  "riftstrata.blood_ambience.quiet_homes": "村人已歇，门内静了下来。"
+  "riftstrata.blood_ambience.quiet_homes": "村人已歇，门内静了下来。",
+  "riftstrata.long_night.trail.wood_site": "先认路。附近的旧建筑值得看一眼。",
+  "riftstrata.long_night.trail.wood_local": "白天认地形，入夜前记好回路；有望远镜就登高远眺。",
+  "riftstrata.long_night.trail.miner": "矿道附近有动静，留意敲击从哪边传来。",
+  "riftstrata.long_night.trail.mine_site": "这片岩层挨着旧建筑。找人工砌石，别急着直挖下去。",
+  "riftstrata.long_night.trail.mine_local": "先沿天然洞口探路，用火把记下回头的方向。"
 }

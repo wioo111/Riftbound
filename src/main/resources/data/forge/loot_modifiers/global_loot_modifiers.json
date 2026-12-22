@@ -3,6 +3,13 @@
   "entries": [
     "riftstrata:life_crystal_abandoned_mineshaft",
     "riftstrata:life_crystal_stronghold_corridor",
-    "riftstrata:life_crystal_simple_dungeon"
+    "riftstrata:life_crystal_simple_dungeon",
+    "riftstrata:long_night/silver_vanilla",
+    "riftstrata:long_night/silver_old",
+    "riftstrata:long_night/ringing_vanilla",
+    "riftstrata:long_night/salt_vanilla",
+    "riftstrata:long_night/salt_old",
+    "riftstrata:long_night/rooster_vanilla",
+    "riftstrata:long_night/rooster_old"
   ]
 }
