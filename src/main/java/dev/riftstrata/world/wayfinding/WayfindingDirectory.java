@@ -1,0 +1,92 @@
+package dev.riftstrata.world.wayfinding;
+
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import javax.annotation.Nullable;
+import net.minecraft.core.BlockPos;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.Tag;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.saveddata.SavedData;
+
+/** Records only witnessed access points. A missing or unloaded chunk is never a negative observation. */
+final class WayfindingDirectory extends SavedData {
+    private static final int PER_TARGET = 8, OVERALL = 96;
+    private static final long RANGE_SQUARED = 3072L * 3072;
+    private record Entry(ResourceLocation target, BlockPos at, String evidence, boolean ruined) {}
+    private final Map<ResourceLocation, List<Entry>> entries = new LinkedHashMap<>();
+
+    static WayfindingDirectory get(ServerLevel level) {
+        return level.getDataStorage().computeIfAbsent(WayfindingDirectory::load, WayfindingDirectory::new,
+                "riftstrata_wayfinding_directory");
+    }
+
+    @Nullable Wayfinding.Result closest(ServerLevel level, ResourceLocation target, BlockPos origin) {
+        Entry best = null;
+        long dist = RANGE_SQUARED + 1;
+        for (var item : entries.getOrDefault(target, List.of())) {
+            if (item.ruined() || !level.getWorldBorder().isWithinBounds(item.at())) continue;
+            long current = Wayfinding.horizontalDistance(origin,item.at());
+            if (current < dist) { best = item; dist = current; }
+        }
+        return best == null ? null : new Wayfinding.Result(Wayfinding.Status.ENTRANCE,level.dimension(),best.at(),best.evidence());
+    }
+
+    boolean invalid(ResourceLocation target, BlockPos at) {
+        return entries.getOrDefault(target,List.of()).stream().anyMatch(e -> e.at().equals(at) && e.ruined());
+    }
+
+    void note(ResourceLocation target, BlockPos at, String evidence, boolean ruined) {
+        var records = entries.computeIfAbsent(target,key -> new ArrayList<>());
+        var next = new Entry(target,at.immutable(),evidence,ruined);
+        if (records.contains(next)) return;
+        records.removeIf(e -> e.at().equals(at));
+        if (records.size() == PER_TARGET) records.remove(0);
+        records.add(next);
+        while (entries.values().stream().mapToInt(List::size).sum() > OVERALL) {
+            var oldest = entries.entrySet().iterator().next();
+            oldest.getValue().remove(0);
+            if (oldest.getValue().isEmpty()) entries.remove(oldest.getKey());
+        }
+        setDirty();
+    }
+
+    List<BlockPos> near(ResourceLocation target, BlockPos pos) {
+        return entries.getOrDefault(target,List.of()).stream().filter(e -> e.at().distSqr(pos) <= 100)
+                .map(Entry::at).toList();
+    }
+
+    private static WayfindingDirectory load(CompoundTag value) {
+        var d = new WayfindingDirectory();
+        ListTag list = value.getList("Entries", Tag.TAG_COMPOUND);
+        for (int i = 0; i < Math.min(list.size(), OVERALL); i++) {
+            var row = list.getCompound(i);
+            var target = ResourceLocation.tryParse(row.getString("Target"));
+            if (target == null || WayfindingTargets.get(target) == null ||
+                    !row.contains("Anchor",Tag.TAG_LONG)) continue;
+            String evidence = row.getString("Evidence");
+            if (!evidence.startsWith("verified_") || evidence.length() > 32) continue;
+            d.note(target,BlockPos.of(row.getLong("Anchor")),evidence,row.getBoolean("Ruined"));
+        }
+        d.setDirty(false);
+        return d;
+    }
+
+    @Override public CompoundTag save(CompoundTag value) {
+        var list = new ListTag();
+        entries.values().forEach(rows -> rows.forEach(row -> {
+            var data = new CompoundTag();
+            data.putString("Target",row.target().toString());
+            data.putLong("Anchor",row.at().asLong());
+            data.putString("Evidence",row.evidence());
+            data.putBoolean("Ruined",row.ruined());
+            list.add(data);
+        }));
+        value.put("Entries",list);
+        return value;
+    }
+}

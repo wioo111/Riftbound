@@ -34,10 +34,16 @@ final class WayfindingTargets {
     private static final ResourceKey<Level> FAR_RIFT = ResourceKey.create(Registries.DIMENSION, id("far_rift"));
     private static final Map<ResourceLocation, Target> TARGETS = catalog();
     private static final int MAX_REFERENCES = 4;
+    private static final ResourceLocation[] VILLAGES = {id("long_night/lost_village"),
+        id("long_night/declining_village"),id("long_night/cursed_village")};
     private WayfindingTargets() {}
 
     private static ResourceLocation id(String s) { return new ResourceLocation("riftstrata", s); }
     static Target get(ResourceLocation id) { return TARGETS.get(id); }
+    static java.util.List<ResourceLocation> withEntrances(ResourceKey<Level> key) {
+        return TARGETS.entrySet().stream().filter(e -> e.getValue().dimension().equals(key)
+                && e.getValue().structure() != null && !e.getValue().recipe().isEmpty()).map(Map.Entry::getKey).toList();
+    }
 
     private static Map<ResourceLocation, Target> catalog() {
         var m = new HashMap<ResourceLocation, Target>();
@@ -47,12 +53,12 @@ final class WayfindingTargets {
         put(m, "deep_sea_trench", "abyss_trench", "abyss_trench", 45, "buoy", Level.OVERWORLD);
         alias(m, "abyss_trench", "deep_sea_trench");
         put(m, "wild_badlands_settlement", "wild_badlands_settlement", "wild_badlands_settlement", 69, "badlands", Level.OVERWORLD);
-        put(m, "lost_village", "lost_village", "lost_village", 69, "", Level.OVERWORLD);
-        put(m, "expansion_mine", "expansion_mine", "expansion_mine", 39, "", Level.OVERWORLD);
-        put(m, "ancient_waystation", "ancient_waystation", "ancient_waystations", 43, "", Level.OVERWORLD);
+        put(m, "lost_village", "long_night/lost_village", "long_night_villages", 69, "village", Level.OVERWORLD);
+        put(m, "expansion_mine", "expansion_mine", "expansion_mine", 39, "mine", Level.OVERWORLD);
+        put(m, "ancient_waystation", "ancient_waystation", "ancient_waystations", 43, "ancient", Level.OVERWORLD);
         put(m, "far_rift_ring", "far_rift_gate", "far_rift_gate", 68, "ring", Level.OVERWORLD);
         alias(m, "far_rift_gate", "far_rift_ring");
-        put(m, "ice_temple", "shallow_ice_temple", "shallow_ice_temple", 69, "", Level.OVERWORLD);
+        put(m, "ice_temple", "shallow_ice_temple", "shallow_ice_temple", 69, "ice", Level.OVERWORLD);
         alias(m, "shallow_ice_temple", "ice_temple");
         put(m, "shallow_library", "shallow_library", "shallow_library", 68, "", Level.OVERWORLD);
         put(m, "expansion_prison", "expansion_prison", "expansion_prison", 45, "", Level.OVERWORLD);
@@ -93,7 +99,17 @@ final class WayfindingTargets {
         var chunks = level.getChunkSource();
         var local = chunks.getChunkNow(cx, cz);
         if (local == null) return null;
-        var structure = level.registryAccess().registryOrThrow(Registries.STRUCTURE).get(t.structure());
+        Wayfinding.Result result = null;
+        for (var id : "village".equals(t.recipe()) ? VILLAGES : new ResourceLocation[]{t.structure()}) {
+            result = better(result,loadedStructure(level, t, local,id,origin),origin);
+        }
+        return result;
+    }
+
+    @Nullable private static Wayfinding.Result loadedStructure(ServerLevel level, Target t, LevelChunk local,
+                                                                 ResourceLocation id,BlockPos origin) {
+        var chunks = level.getChunkSource();
+        var structure = level.registryAccess().registryOrThrow(Registries.STRUCTURE).get(id);
         if (structure == null) return null;
         var best = fromStart(level, t, local.getStartForStructure(structure), origin);
         var refs = local.getReferencesForStructure(structure);
@@ -121,6 +137,10 @@ final class WayfindingTargets {
                 case "buoy" -> buoy(level, piece);
                 case "badlands" -> badlands(level, piece, origin);
                 case "ring" -> ring(level, piece, origin);
+                case "ancient" -> ancient(level,piece,origin);
+                case "mine" -> mine(level,piece,origin);
+                case "ice" -> ice(level,piece,origin);
+                case "village" -> village(level,piece,origin);
                 default -> null;
             };
             if (entry != null) best = better(best, new Wayfinding.Result(ENTRANCE, level.dimension(), entry,
@@ -168,6 +188,74 @@ final class WayfindingTargets {
                 || !is(l, rotate(p,new BlockPos(6,49,14)), Blocks.RED_WOOL)
                 || !air(l,at) || !air(l,at.above()) || !footing(l, at.below())) return null;
         return at;
+    }
+
+    @Nullable private static BlockPos ancient(ServerLevel level, PoolElementStructurePiece p, BlockPos origin) {
+        var ladder = rotate(p,new BlockPos(11,30,6));
+        if (!is(level,ladder,Blocks.LADDER) || !is(level,ladder.below(),Blocks.LADDER)
+                || !is(level,ladder.below(2),Blocks.LADDER)) return null;
+        var a = verifiedApproach(level,p,new BlockPos(11,27,14),new BlockPos(11,27,15));
+        var b = verifiedApproach(level,p,new BlockPos(11,32,0),new BlockPos(11,32,-1));
+        return nearest(origin,a,b);
+    }
+
+    @Nullable private static BlockPos mine(ServerLevel level, PoolElementStructurePiece p, BlockPos origin) {
+        // Side opening candidates are accepted only with an open, continuous natural apron and a mine brick rim.
+        BlockPos a = null;
+        for (int z : new int[]{14,15}) {
+            var feet = rotate(p,new BlockPos(17,1,z));
+            if (!is(level,feet.below(),Blocks.DEEPSLATE_BRICKS)) continue;
+            if (!walkable(level,feet) || !walkable(level,rotate(p,new BlockPos(18,1,z)))
+                    || !walkable(level,rotate(p,new BlockPos(19,1,z)))) continue;
+            a = nearest(origin,a,feet);
+        }
+        for (int x : new int[]{7,8,11,12}) {
+            var at = rotate(p,new BlockPos(x,1,0));
+            if (is(level,at.below(),Blocks.DEEPSLATE_BRICKS))
+                a = nearest(origin,a,verifiedApproach(level,p,new BlockPos(x,1,0),new BlockPos(x,1,-1)));
+        }
+        for (int x : new int[]{7,8}) {
+            var at = rotate(p,new BlockPos(x,1,22));
+            if (is(level,at.below(),Blocks.DEEPSLATE_BRICKS))
+                a = nearest(origin,a,verifiedApproach(level,p,new BlockPos(x,1,22),new BlockPos(x,1,23)));
+        }
+        return a;
+    }
+
+    @Nullable private static BlockPos ice(ServerLevel level,PoolElementStructurePiece p,BlockPos origin) {
+        var top = bestLadder(level,p,origin,new BlockPos(2,5,3),new BlockPos(9,5,3));
+        if (top != null) return top;
+        return bestLadder(level,p,origin,new BlockPos(2,4,3),new BlockPos(9,4,3));
+    }
+
+    @Nullable private static BlockPos village(ServerLevel level,PoolElementStructurePiece p,BlockPos origin) {
+        BlockPos best = null;
+        for (int x : new int[]{0,33}) for (int z = 0; z < 3; z++) {
+            var stair = rotate(p,new BlockPos(x==0?1:32,1,z));
+            var first = rotate(p,new BlockPos(x==0?2:31,2,z));
+            if (!is(level,stair,Blocks.STONE_BRICK_STAIRS) ||
+                !is(level,first,Blocks.STONE_BRICK_STAIRS) ||
+                !air(level,stair.above()) || !air(level,stair.above(2))) continue;
+            best = nearest(origin,best,verifiedApproach(level,p,new BlockPos(x,1,z),new BlockPos(x==0?-1:34,1,z)));
+        }
+        return best;
+    }
+
+    @Nullable private static BlockPos verifiedApproach(ServerLevel level, PoolElementStructurePiece p,
+                                                        BlockPos mouth, BlockPos next) {
+        var at = rotate(p,mouth);
+        if (!walkable(level,at)) return null;
+        var out = rotate(p,next);
+        return walkable(level,out) || walkable(level,out.above()) || walkable(level,out.below()) ? at : null;
+    }
+
+    private static boolean walkable(ServerLevel level, BlockPos feet) {
+        return air(level,feet) && air(level,feet.above()) && footing(level,feet.below());
+    }
+
+    @Nullable private static BlockPos nearest(BlockPos origin,@Nullable BlockPos a,@Nullable BlockPos b) {
+        return a == null ? b : b == null ? a : Wayfinding.horizontalDistance(origin,a) <=
+            Wayfinding.horizontalDistance(origin,b) ? a : b;
     }
 
     @Nullable private static BlockPos ring(ServerLevel l, PoolElementStructurePiece p, BlockPos origin) {
@@ -254,6 +342,7 @@ final class WayfindingTargets {
             // A FULL chunk with no genuine start is negative evidence, not a viable first lead.
             var already = chunks.getChunkNow(candidate.x, candidate.z);
             if (already != null) {
+                if ("village".equals(t.recipe())) return loaded(level,t,candidate.x,candidate.z,origin);
                 var start = already.getStartForStructure(structure);
                 return start != null && start.isValid() && level.getWorldBorder().isWithinBounds(start.getBoundingBox().getCenter())
                         ? fromStart(level,t,start,origin) : null;
