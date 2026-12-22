@@ -105,7 +105,10 @@ public final class MoonLord extends Monster implements GeoEntity, dev.riftstrata
         }
         if (organ == MoonAnatomy.CORE) return super.hurt(source, damage);
         lastHit[organ] = now;
-        organHp[organ] = MoonAnatomy.damage(organHp[organ], damage);
+        float before = organHp[organ];
+        organHp[organ] = MoonAnatomy.damage(before, damage);
+        if (organHp[organ] < before)
+            dev.riftstrata.world.crafts.CraftCollections.recordContribution(this, source);
         world.sendParticles(ParticleTypes.END_ROD, parts[organ].getX(), parts[organ].getY() + .4, parts[organ].getZ(), 7, .22, .2, .22, .04);
         if (organHp[organ] == 0) {
             entityData.set(BROKEN, MoonAnatomy.broken(organHp));

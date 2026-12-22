@@ -13,6 +13,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.tags.TagKey;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.BannerPatternItem;
 import net.minecraft.world.item.Item;
@@ -78,8 +79,13 @@ public final class CraftCollections {
     }
     @SubscribeEvent(priority=EventPriority.LOWEST)
     public static void contributed(LivingDamageEvent event){
-        if(event.isCanceled()||event.getAmount()<=0||!(event.getSource().getEntity() instanceof ServerPlayer player))return;
-        LivingEntity boss=root(event.getEntity());
+        if(event.isCanceled()||event.getAmount()<=0)return;
+        recordContribution(root(event.getEntity()),event.getSource());
+    }
+
+    /** For damage actually accepted by the boss's special, non-LivingDamageEvent hit path. */
+    public static void recordContribution(LivingEntity boss,DamageSource source) {
+        if(!(source.getEntity() instanceof ServerPlayer player))return;
         if(boss==null||reward(boss)==null||boss.level().isClientSide||player.isSpectator())return;
         long now=boss.level().getGameTime();
         var persistent=boss.getPersistentData();var contributions=persistent.getCompound(LEDGER);
