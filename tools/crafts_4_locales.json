@@ -1,0 +1,38 @@
+{
+  "zh_cn": {
+    "item.riftstrata.charged_prism": "充能棱晶",
+    "item.riftstrata.storm_compass": "雷暴指南针",
+    "riftstrata.storm.guide": "雷雨里立根露天避雷针，底座侧面挂框，给框上方遮雨。放入紫水晶碎片或普通指南针。",
+    "riftstrata.storm.omen": "蓝白电弧正聚拢",
+    "riftstrata.storm.active": "雷暴已在此聚成",
+    "riftstrata.storm.pulse": "雷纹凝亮，五秒后放电",
+    "riftstrata.storm.charged": "针旁的碎片蓄满了电",
+    "riftstrata.storm.compass": "针旁的指针记下了雷声",
+    "riftstrata.storm.prism_tip": "主手持棱晶潜行使用，修复副手的棱镜激光枪",
+    "riftstrata.storm.compass_tip": "只追寻主世界仍在放电的雷暴",
+    "riftstrata.storm.arrived": "雷声就在附近",
+    "riftstrata.storm.distant": "雷声已远",
+    "riftstrata.storm.humming": "表针沿着电声转动",
+    "riftstrata.storm.offhand": "把受损的棱镜激光枪放在副手",
+    "riftstrata.storm.already_full": "棱镜激光枪完好，无需修复",
+    "riftstrata.storm.repaired": "棱晶融入枪身，裂纹合拢"
+  },
+  "en_us": {
+    "item.riftstrata.charged_prism": "Charged Prism",
+    "item.riftstrata.storm_compass": "Storm Compass",
+    "riftstrata.storm.guide": "Set a lightning rod under open sky. Hang a sheltered frame beside the base, then add a shard or an unbound compass.",
+    "riftstrata.storm.omen": "Blue-white arcs are gathering",
+    "riftstrata.storm.active": "The storm has gathered here",
+    "riftstrata.storm.pulse": "The arc brightens. Strike in five seconds",
+    "riftstrata.storm.charged": "The shard beside the rod is charged",
+    "riftstrata.storm.compass": "The compass has caught the thunder",
+    "riftstrata.storm.prism_tip": "Sneak-use to mend the prism lance in your off hand",
+    "riftstrata.storm.compass_tip": "Tracks an active Overworld storm",
+    "riftstrata.storm.arrived": "The thunder is close",
+    "riftstrata.storm.distant": "The thunder has faded",
+    "riftstrata.storm.humming": "The needle follows the hum",
+    "riftstrata.storm.offhand": "Put a damaged prism lance in your off hand",
+    "riftstrata.storm.already_full": "The prism lance needs no repair",
+    "riftstrata.storm.repaired": "The prism merges into the lance. Its cracks seal."
+  }
+}
