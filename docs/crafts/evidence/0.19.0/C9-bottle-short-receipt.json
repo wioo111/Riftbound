@@ -1,0 +1,17 @@
+{
+  "candidate_sha256": "5b38677fc0136855b24b3bb5d07fd33a27d91c6813d1d28c88a4709f2fc71ae6",
+  "private_probe_sha256": "88e4c488726e3af28ea58640ebef01ffbcee500c1b6857ff62bf06328c92e758",
+  "exit": 0,
+  "verdict": "CRAFTS5_NATIVE_HOLD tick=39 stage=10 java.lang.AssertionError: launched corrosion changes only visible armored target through the original impact handler",
+  "logs": "d142832187de502cbfef82cbf46f45efb32935547375cb55d5b05f1ac0717dfa",
+  "markers": [
+    "CRAFTS5_NATIVE_ASSERT 1 same native Wraith states before impact; no injected invisibility/effect",
+    "CRAFTS5_NATIVE_IMPACT stage=8 contact=BLOCK position=(12.0, 68.5412891973353, 15.500364604510057) age=4 ownerless=true",
+    "CRAFTS5_NATIVE_SALT_STATES wallHit=true nearInvisible=false nearSlowed=true farInvisible=false farSlowed=false actualPlayer=true",
+    "CRAFTS5_NATIVE_ASSERT 2 launched salt actually shatters against solid wall, reveals nearby Wraith but never reaches behind",
+    "CRAFTS5_NATIVE_IMPACT stage=10 contact=BLOCK position=(12.0, 68.59180641009978, 15.558554330058922) age=4 ownerless=true",
+    "CRAFTS5_NATIVE_CORROSION_STATES wallHit=true frontBefore=2.0 frontNow=6.4 rearBefore=2.0 rearNow=8.0",
+    "CRAFTS5_NATIVE_WINDOW n=38 mean_ms=37.0710 p95_ms=231.6536 max_ms=334.5384 chunks_start=2209 chunks_max=2209 chunks_end=2209 fixture=actual_bottles_with_embedded_player_no_human_client",
+    "CRAFTS5_NATIVE_HOLD tick=39 stage=10 java.lang.AssertionError: launched corrosion changes only visible armored target through the original impact handler"
+  ]
+}
