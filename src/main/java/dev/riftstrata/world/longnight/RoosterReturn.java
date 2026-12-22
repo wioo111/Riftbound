@@ -35,11 +35,15 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.SignBlockEntity;
 import net.minecraft.world.level.block.state.properties.BedPart;
 import net.minecraft.core.Direction;
+import net.minecraft.util.Mth;
+import net.minecraft.world.phys.AABB;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
 import net.minecraftforge.event.RegisterCommandsEvent;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.living.LivingDropsEvent;
+import net.minecraftforge.event.entity.living.LivingDeathEvent;
+import net.minecraftforge.event.level.LevelEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import net.minecraftforge.event.entity.player.PlayerEvent;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
@@ -71,15 +75,16 @@ public final class RoosterReturn {
             if(event.getTabKey()==CreativeModeTabs.TOOLS_AND_UTILITIES) event.accept(HEAD.get());
         });
     }
-    private record Bed(BlockPos pos,String color,String biome,String sign) {}
+    private record Bed(BlockPos pos,Direction facing,String color,String biome,String sign) {}
     private record Menu(UUID token, ServerLevel level, Bed origin, List<Bed> destinations,
                         InteractionHand hand, ItemStack stack,int slot,long expires) {}
     private static final class Pending {
-        final Menu menu; final Bed target; final ChunkPos chunk; final long expires;
+        final Menu menu; final Bed target; final List<ChunkPos> required; final long expires;
+        final List<ChunkPos> tickets=new ArrayList<>(4);
         final List<CompletableFuture<Optional<CompoundTag>>> reads;
         boolean ticket;
-        Pending(Menu menu,Bed target,long expires,List<CompletableFuture<Optional<CompoundTag>>> reads) {
-            this.menu=menu;this.target=target;this.chunk=new ChunkPos(target.pos());this.expires=expires;this.reads=reads;
+        Pending(Menu menu,Bed target,List<ChunkPos> required,long expires,List<CompletableFuture<Optional<CompoundTag>>> reads) {
+            this.menu=menu;this.target=target;this.required=required;this.expires=expires;this.reads=reads;
         }
     }
     private static long clock(ServerPlayer p){return p.server.overworld().getGameTime();}
@@ -114,14 +119,14 @@ public final class RoosterReturn {
                 if(!sign.isBlank())break search;
             }
         }
-        return new Bed(head.immutable(),bed.getColor().getName(),biome,sign);
+        return new Bed(head.immutable(),direction,bed.getColor().getName(),biome,sign);
     }
     private static List<Bed> beds(Player p){
         var tags=save(p).getList(ROOT,Tag.TAG_COMPOUND);
         var out=new ArrayList<Bed>();
         for(int i=0;i<Math.min(MAX_BEDS,tags.size());i++){
             var b=tags.getCompound(i);
-            if(b.contains("pos",Tag.TAG_LONG))out.add(new Bed(BlockPos.of(b.getLong("pos")),b.getString("color"),b.getString("biome"),b.getString("sign")));
+            if(b.contains("pos",Tag.TAG_LONG))out.add(new Bed(BlockPos.of(b.getLong("pos")),Direction.from2DDataValue(b.getInt("dir")),b.getString("color"),b.getString("biome"),b.getString("sign")));
         }
         return out;
     }
@@ -139,7 +144,7 @@ public final class RoosterReturn {
         list.add(0,record);
         var tags=new ListTag();
         for(Bed b:list.subList(0,Math.min(MAX_BEDS,list.size()))){
-            var t=new CompoundTag();t.putLong("pos",b.pos().asLong());t.putString("color",b.color());
+            var t=new CompoundTag();t.putLong("pos",b.pos().asLong());t.putString("color",b.color());t.putInt("dir",b.facing().get2DDataValue());
             t.putString("biome",b.biome());t.putString("sign",b.sign());tags.add(t);
         }
         var data=save(p);data.put(ROOT,tags);save(p,data);
@@ -156,10 +161,10 @@ public final class RoosterReturn {
     }
 
     @SubscribeEvent(priority=EventPriority.HIGH) public static void clicked(PlayerInteractEvent.RightClickBlock e){
-        if(!e.getEntity().isShiftKeyDown()||!e.getItemStack().is(HEAD.get())
+        // On the client leave packet creation and the normal bed interaction alone.
+        if(!(e.getEntity() instanceof ServerPlayer p)||!p.isShiftKeyDown()||!e.getItemStack().is(HEAD.get())
             ||!(e.getLevel().getBlockState(e.getPos()).getBlock() instanceof BedBlock))return;
         e.setCanceled(true);e.setCancellationResult(InteractionResult.sidedSuccess(e.getLevel().isClientSide));
-        if(!(e.getEntity() instanceof ServerPlayer p))return;
         if(p.level().dimension()!=Level.OVERWORLD){msg(p,"overworld");return;}
         if(!available(p)||PENDING.containsKey(p.getUUID())){msg(p,"busy");return;}
         var origin=bed(p.serverLevel(),e.getPos(),false);
@@ -182,7 +187,7 @@ public final class RoosterReturn {
     }
 
     private static boolean available(ServerPlayer p){
-        return p.isAlive()&&!p.isSpectator()&&!p.isSleeping()&&!p.isPassenger()
+        return p.connection!=null&&!p.hasDisconnected()&&p.isAlive()&&!p.isSpectator()&&!p.isSleeping()&&!p.isPassenger()
           && p.level().dimension()==Level.OVERWORLD&&clock(p)>=COMBAT.getOrDefault(p.getUUID(),0L)&&clock(p)>=save(p).getLong(READY);
     }
     private static boolean stillThere(ServerPlayer p,Menu m){
@@ -191,7 +196,7 @@ public final class RoosterReturn {
             ||m.hand()==InteractionHand.MAIN_HAND&&m.slot()!=p.getInventory().selected
             ||p.distanceToSqr(m.origin().pos().getX()+.5,m.origin().pos().getY()+.5,m.origin().pos().getZ()+.5)>30.25)return false;
         var source=bed(m.level(),m.origin().pos(),false);
-        return source!=null&&source.color().equals(m.origin().color());
+        return source!=null&&source.facing()==m.origin().facing()&&source.color().equals(m.origin().color());
     }
 
     private static void select(ServerPlayer p,String token,int choice){
@@ -204,21 +209,46 @@ public final class RoosterReturn {
         }
         var destination=m.destinations().get(choice);
         if(!m.level().getWorldBorder().isWithinBounds(destination.pos())){msg(p,"unsafe");return;}
-        if(loaded(m.level(),destination.pos())){complete(p,m,destination);return;}
-        var list=new ArrayList<CompletableFuture<Optional<CompoundTag>>>(9);
-        var c=new ChunkPos(destination.pos());var chunks=m.level().getChunkSource();
-        // Inspect only existing disk records, never request EMPTY or any generated status.
-        for(int dx=-1;dx<=1;dx++)for(int dz=-1;dz<=1;dz++){
-            var n=new ChunkPos(c.x+dx,c.z+dz);
+        var required=requiredChunks(destination);
+        var chunks=m.level().getChunkSource();
+        if(allLoaded(m.level(),required)){complete(p,m,destination);return;}
+        var footprint=new LinkedHashSet<ChunkPos>();
+        // Radius-zero FULL tickets only for occupied geometry. Consult each ticket's immediate
+        // neighborhood on disk first: originals must be already fully generated.
+        for(var c:required)for(int dx=-1;dx<=1;dx++)for(int dz=-1;dz<=1;dz++)
+            footprint.add(new ChunkPos(c.x+dx,c.z+dz));
+        var list=new ArrayList<CompletableFuture<Optional<CompoundTag>>>(16);
+        for(var n:footprint)
             if(chunks.getChunkNow(n.x,n.z)==null)list.add(chunks.chunkMap.read(n));
-        }
-        PENDING.put(p.getUUID(),new Pending(m,destination,clock(p)+LOADING,List.copyOf(list)));
+        PENDING.put(p.getUUID(),new Pending(m,destination,required,clock(p)+LOADING,List.copyOf(list)));
         msg(p,"loading");
+    }
+
+    private static List<ChunkPos> requiredChunks(Bed b){
+        var out=new LinkedHashSet<ChunkPos>();
+        var foot=b.pos().relative(b.facing().getOpposite());
+        for(var end:List.of(b.pos(),foot)){
+            out.add(new ChunkPos(end));
+            for(var dir:Direction.Plane.HORIZONTAL)out.add(new ChunkPos(end.relative(dir)));
+        }
+        return List.copyOf(out);
+    }
+    private static boolean allLoaded(ServerLevel l,List<ChunkPos> needed){
+        for(var c:needed)if(l.getChunkSource().getChunkNow(c.x,c.z)==null)return false;
+        return true;
+    }
+    private static boolean boxLoaded(ServerLevel l,AABB box){
+        int x0=Mth.floor(box.minX)>>4,z0=Mth.floor(box.minZ)>>4;
+        int x1=Mth.floor(Math.nextDown(box.maxX))>>4,z1=Mth.floor(Math.nextDown(box.maxZ))>>4;
+        for(int x=x0;x<=x1;x++)for(int z=z0;z<=z1;z++)
+            if(l.getChunkSource().getChunkNow(x,z)==null)return false;
+        return true;
     }
 
     private static void release(UUID id){
         var q=PENDING.remove(id);
-        if(q!=null&&q.ticket)q.menu.level().getChunkSource().removeRegionTicket(BED_TICKET,q.chunk,0,q.menu.token());
+        if(q!=null)for(var c:q.tickets)
+            q.menu.level().getChunkSource().removeRegionTicket(BED_TICKET,c,0,q.menu.token());
     }
     private static void pending(ServerPlayer p){
         var q=PENDING.get(p.getUUID());
@@ -237,10 +267,13 @@ public final class RoosterReturn {
                     }
                 }
             }catch(RuntimeException ex){release(p.getUUID());msg(p,"not_generated");return;}
-            chunks.addRegionTicket(BED_TICKET,q.chunk,0,q.menu.token());
+            for(var c:q.required)if(chunks.getChunkNow(c.x,c.z)==null){
+                chunks.addRegionTicket(BED_TICKET,c,0,q.menu.token());
+                q.tickets.add(c);
+            }
             q.ticket=true;
         }
-        if(chunks.getChunkNow(q.chunk.x,q.chunk.z)!=null){
+        if(allLoaded(q.menu.level(),q.required)){
             try{complete(p,q.menu,q.target);}finally{release(p.getUUID());}
         }
     }
@@ -261,7 +294,7 @@ public final class RoosterReturn {
     }
     private static void complete(ServerPlayer p,Menu m,Bed target){
         var current=bed(m.level(),target.pos(),false);
-        if(!stillThere(p,m)||current==null||!current.color().equals(target.color())
+        if(!stillThere(p,m)||current==null||current.facing()!=target.facing()||!current.color().equals(target.color())
             ||!p.serverLevel().getWorldBorder().isWithinBounds(target.pos())){msg(p,"unsafe");return;}
         BlockPos spot=null;
         var direction=m.level().getBlockState(target.pos()).getValue(BedBlock.FACING);
@@ -273,7 +306,7 @@ public final class RoosterReturn {
         }
         if(spot==null){msg(p,"unsafe");return;}
         var box=p.getBoundingBox().move(spot.getX()+.5-p.getX(),spot.getY()-p.getY(),spot.getZ()+.5-p.getZ());
-        if(!m.level().noCollision(p,box)){msg(p,"unsafe");return;}
+        if(!boxLoaded(m.level(),box)||!m.level().noCollision(p,box)){msg(p,"unsafe");return;}
         if(!p.teleportTo(m.level(),spot.getX()+.5,spot.getY(),spot.getZ()+.5,Set.of(),p.getYRot(),p.getXRot())){
             msg(p,"unsafe");return;
         }
@@ -303,4 +336,12 @@ public final class RoosterReturn {
     private static void cleanup(Player p){var id=p.getUUID();MENUS.remove(id);release(id);LAST_SLEEP.remove(id);COMBAT.remove(id);}
     @SubscribeEvent public static void logout(PlayerEvent.PlayerLoggedOutEvent e){cleanup(e.getEntity());}
     @SubscribeEvent public static void dimension(PlayerEvent.PlayerChangedDimensionEvent e){cleanup(e.getEntity());}
+    @SubscribeEvent public static void death(LivingDeathEvent e){
+        if(e.getEntity() instanceof ServerPlayer p)cleanup(p);
+    }
+    @SubscribeEvent public static void unload(LevelEvent.Unload e){
+        if(!(e.getLevel() instanceof ServerLevel l))return;
+        for(var id:List.copyOf(PENDING.keySet())) if(PENDING.get(id).menu.level()==l)release(id);
+        MENUS.entrySet().removeIf(x->x.getValue().level()==l);
+    }
 }
