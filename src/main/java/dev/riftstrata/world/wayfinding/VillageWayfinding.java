@@ -1,0 +1,163 @@
+package dev.riftstrata.world.wayfinding;
+
+import dev.riftstrata.Riftstrata;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+import net.minecraft.core.BlockPos;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.StringTag;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.MapItem;
+import net.minecraft.world.level.block.entity.SignBlockEntity;
+import net.minecraft.world.level.saveddata.maps.MapDecoration;
+import net.minecraft.world.level.saveddata.maps.MapItemSavedData;
+
+/** Ordinary vanilla maps and village clues; consumes cached N1 locations without synchronously discovering terrain. */
+public final class VillageWayfinding {
+    public static final String MAP_TAG = "RiftstrataWayfinding";
+    public static final String RESERVED_SIGN = "[riftstrata:wayfinding]";
+    public static final ResourceLocation CORRUPTION = id("corruption_ravine");
+    private static final Map<ResourceLocation, Route> ROUTES = new LinkedHashMap<>();
+    static {
+        route("lost_village", 5, 2, "ruined_road");
+        route("wild_badlands_settlement", 8, 2, "badlands_cliff");
+        route("expansion_mine", 8, 2, "abandoned_rails");
+        route("crystal_cavern", 10, 3, "crystal_growth");
+        route("corruption_ravine", 12, 2, "purple_outcrop");
+        route("crimson_nest", 12, 2, "living_stone");
+        route("ancient_waystation", 15, 3, "copper_rails");
+        route("deep_sea_trench", 15, 3, "blue_buoy");
+        route("far_rift_ring", 20, 4, "broken_ring");
+        route("ice_temple", 12, 3, "ice_spires");
+    }
+
+    public record Route(ResourceLocation target, int emeralds, int level, String clue) {
+        public String nameKey() { return "riftstrata.wayfinding.map." + target.getPath(); }
+        public String shortKey() { return "riftstrata.wayfinding.short." + target.getPath(); }
+    }
+    public record Chart(Route route, BlockPos anchor) {}
+
+    private VillageWayfinding() {}
+    private static ResourceLocation id(String value) { return new ResourceLocation(Riftstrata.ID, value); }
+    private static void route(String key, int emeralds, int level, String clue) {
+        var id = id(key);
+        ROUTES.put(id, new Route(id, emeralds, level, clue));
+    }
+
+    public static List<Route> routes() { return List.copyOf(ROUTES.values()); }
+
+    /** Pure server-thread cache read. AREA is deliberately never promoted to a saleable entrance. */
+    public static Optional<Chart> chart(ServerLevel level, BlockPos origin, ResourceLocation target) {
+        Route route = ROUTES.get(target);
+        if (route == null) return Optional.empty();
+        var match = Wayfinding.resolve(level, origin, target);
+        if (match.status() != Wayfinding.Status.ENTRANCE || !level.dimension().equals(match.dimension())
+            || match.position() == null || !level.getWorldBorder().isWithinBounds(match.position())
+            || level.isOutsideBuildHeight(match.position())) return Optional.empty();
+        return Optional.of(new Chart(route, match.position().immutable()));
+    }
+
+    public static Optional<ItemStack> newExplorationMap(ServerLevel level, BlockPos origin, ResourceLocation target) {
+        return chart(level, origin, target).map(chart -> createMap(level, chart));
+    }
+
+    /** Called once when issuing the item, never on tooltip, frame display, inventory transfer or trade refresh. */
+    private static ItemStack createMap(ServerLevel level, Chart chart) {
+        BlockPos anchor = chart.anchor();
+        // Vanilla owns SavedData, map IDs, frame display and exploration fills. Do not pre-render distant chunks.
+        ItemStack map = MapItem.create(level, anchor.getX(), anchor.getZ(), (byte) 2, true, true);
+        MapItemSavedData.addTargetDecoration(map, anchor, "+", MapDecoration.Type.TARGET_X);
+        map.setHoverName(Component.translatable(chart.route().nameKey()));
+        CompoundTag proof = map.getOrCreateTagElement(MAP_TAG);
+        proof.putString("target", chart.route().target().toString());
+        proof.putString("dimension", level.dimension().location().toString());
+        proof.putLong("anchor", anchor.asLong());
+        return map;
+    }
+
+    public static ResourceLocation mapTarget(ItemStack map) {
+        if (!map.is(Items.FILLED_MAP)) return null;
+        CompoundTag proof = map.getTagElement(MAP_TAG);
+        return proof == null ? null : ResourceLocation.tryParse(proof.getString("target"));
+    }
+
+    public static ItemStack newClueBook(ServerLevel level, BlockPos origin, ResourceLocation target) {
+        Route route = ROUTES.get(target);
+        ItemStack book = new ItemStack(Items.WRITTEN_BOOK);
+        var tag = book.getOrCreateTag();
+        tag.putString("title", "Wayfinding / 寻路");
+        tag.putString("author", "Riftstrata");
+        tag.putBoolean("resolved", true);
+        var pages = new ListTag();
+        Component contents = route == null ? Component.translatable("riftstrata.wayfinding.missing") :
+            Component.translatable(route.nameKey()).append("\n\n").append(clue(level, origin, route));
+        pages.add(StringTag.valueOf(Component.Serializer.toJson(contents)));
+        tag.put("pages", pages);
+        return book;
+    }
+
+    private static Component clue(ServerLevel level, BlockPos origin, Route route) {
+        var found = chart(level, origin, route.target());
+        Component hint = Component.translatable("riftstrata.wayfinding.clue." + route.clue());
+        if (found.isEmpty()) return areaLead(level, origin, route.target()).append("\n").append(hint);
+        return Component.translatable("riftstrata.wayfinding.entrance", direction(origin, found.get().anchor()))
+            .append("\n").append(hint);
+    }
+
+    /** A free lead, never a sale: nominal area hints are explicitly distinguished from an actual entrance. */
+    public static net.minecraft.network.chat.MutableComponent areaLead(ServerLevel level, BlockPos origin, ResourceLocation target) {
+        if (!ROUTES.containsKey(target)) return Component.translatable("riftstrata.wayfinding.missing");
+        var result = Wayfinding.resolve(level, origin, target);
+        if (result.status() == Wayfinding.Status.AREA && level.dimension().equals(result.dimension())
+            && result.position() != null && level.getWorldBorder().isWithinBounds(result.position()))
+            return Component.translatable("riftstrata.wayfinding.area", direction(origin, result.position()));
+        return Component.translatable("riftstrata.wayfinding.short." + target.getPath())
+            .append(" · ").append(Component.translatable("riftstrata.wayfinding.sign." + ROUTES.get(target).clue()));
+    }
+
+    private static Component direction(BlockPos origin, BlockPos anchor) {
+        double x = (double) anchor.getX() - origin.getX(), z = (double) anchor.getZ() - origin.getZ();
+        if (x*x + z*z <= 16) return Component.translatable("riftstrata.wayfinding.dir.near");
+        int sector = Math.floorMod((int) Math.round(Math.atan2(x, -z) * 4 / Math.PI), 8);
+        return Component.translatable("riftstrata.wayfinding.dir."
+            + List.of("n", "ne", "e", "se", "s", "sw", "w", "nw").get(sector));
+    }
+
+    private static Component boardDirection(ServerLevel level, BlockPos sign, ResourceLocation target) {
+        var found = Wayfinding.resolve(level, sign, target);
+        if (found.status() == Wayfinding.Status.AREA && level.dimension().equals(found.dimension())
+            && found.position() != null && level.getWorldBorder().isWithinBounds(found.position()))
+            return Component.translatable("riftstrata.wayfinding.sign.area", direction(sign, found.position()));
+        return Component.translatable("riftstrata.wayfinding.sign.no_map");
+    }
+
+    /** B supplies the reserved template board. Global compass directions stay correct under template rotation. */
+    public static boolean refreshReservedSign(ServerLevel level, BlockPos signPos, BlockPos origin, ResourceLocation target) {
+        if (!level.hasChunkAt(signPos) || !(level.getBlockEntity(signPos) instanceof SignBlockEntity sign) || sign.isWaxed())
+            return false;
+        Route route = ROUTES.get(target);
+        if (route == null) return false;
+        var front = sign.getFrontText();
+        for (boolean filtered : new boolean[]{false, true}) {
+            if (!RESERVED_SIGN.equals(front.getMessage(0, filtered).getString())) return false;
+            for (int i = 1; i < 4; i++) if (!front.getMessage(i, filtered).getString().isBlank()) return false;
+            for (int i = 0; i < 4; i++) if (!sign.getBackText().getMessage(i, filtered).getString().isBlank()) return false;
+        }
+        var found = chart(level, origin, target);
+        var text = front.setMessage(0, Component.translatable(route.shortKey()))
+            .setMessage(1, found.isPresent() ? direction(signPos, found.get().anchor())
+                : boardDirection(level, signPos, target))
+            .setMessage(2, Component.translatable("riftstrata.wayfinding.sign." + route.clue()))
+            .setMessage(3, Component.empty());
+        boolean changed = sign.setText(text, true);
+        if (changed) level.sendBlockUpdated(signPos, sign.getBlockState(), sign.getBlockState(), 3);
+        return changed;
+    }
+}
