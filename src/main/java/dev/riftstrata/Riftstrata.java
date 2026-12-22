@@ -115,6 +115,17 @@ public final class Riftstrata {
     public Riftstrata() {
         GeckoLib.initialize();
         var bus = FMLJavaModLoadingContext.get().getModEventBus();
+        dev.riftstrata.world.stealth.LocalSound.register(bus);
+        dev.riftstrata.world.wildlife.WildCreatures.register(bus);
+        dev.riftstrata.world.relics.WildRelics.register(bus);
+        dev.riftstrata.world.wildweapons.WildWeapons.register(bus);
+        dev.riftstrata.world.wildweapons.WildWeapons.connect(
+            new dev.riftstrata.world.wildweapons.WildWeapons.Integration(
+                dev.riftstrata.world.stealth.LocalSound::emitLure,
+                dev.riftstrata.world.wildlife.WildCreatureTraits::isUnawareOf,
+                dev.riftstrata.world.wildlife.WildCreatureTraits::isGuardExposed,
+                dev.riftstrata.world.wildlife.WildCreatureTraits::isSpectral,
+                dev.riftstrata.world.wildlife.WildCreatureTraits::disperseSpectral));
         dev.riftstrata.world.facilities.ShallowSupplyStructure.register(bus);
         dev.riftstrata.world.facilities.AbandonedFarmStructure.register(bus);
         dev.riftstrata.world.facilities.WaterLiftStationStructure.register(bus);
