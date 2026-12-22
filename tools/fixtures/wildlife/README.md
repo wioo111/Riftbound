@@ -1,0 +1,5 @@
+# WildStealth native GameTest fixture (opt-in)
+
+Use a disposable Forge 1.20.1 / 47.3.0 GameTest world at Normal or Hard. Generate `wild_sound_fixture.nbt` into a test-only resources root with `python -B tools/fixtures/wildlife/build_template.py <test-resources>`. Compile/copy `WildSoundFixture.java` into a test-only project snapshot or GameTest harness flagged for namespace `riftstrata`. Do not put the fixture into the production jar or production saves.
+
+The first fixture compares a production listener behind actual wool against a real Snowball arrival after the wool has been removed, then checks release/absence of a combat target. The second injects well-defined real engine GameEvent contexts for stone and an impact to check bounded mid-route redirection. These are automated controlled proofs if run; they do not establish natural world distribution or player's live input. Dedicated Server data before startup and GameTest screenshots do not count as client presentation proof. Initial fixture source has not been run.

@@ -88,10 +88,17 @@ final class SpellItem extends Item {
                 // Both modes lock the same ItemCooldowns entry, including switching copies or hands.
                 caster.getCooldowns().addCooldown(this, NIGHT_VISION_COOLDOWN);
             } else {
-                if (!PlayerProgression.cast(caster, stack, spell.cost, spell.cooldown))
+                if (!PlayerProgression.cast(caster, stack, spell.cost, spell.cooldown)) {
+                    if (damages() && !caster.isSpectator() && !caster.getCooldowns().isOnCooldown(this)
+                            && !PlayerProgression.canConsumeMana(caster, PlayerProgression.castCost(stack, spell.cost)))
+                        SpellPresentation.manaDenied(caster);
                     return InteractionResultHolder.fail(stack);
+                }
                 switch (spell) {
-                    case AMETHYST, STARLIGHT -> launch(level, caster, stack);
+                    case AMETHYST, STARLIGHT -> {
+                        launch(level, caster, stack);
+                        SpellPresentation.release(level, caster, hand, spell == Spell.STARLIGHT);
+                    }
                     case WING -> {
                         var look = caster.getLookAngle();
                         var horizontal = new Vec3(look.x, 0, look.z).normalize();
