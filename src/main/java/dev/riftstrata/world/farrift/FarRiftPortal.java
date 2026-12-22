@@ -319,7 +319,11 @@ public final class FarRiftPortal {
                 if (data.contains("gate", net.minecraft.nbt.Tag.TAG_LONG))
                     dev.riftstrata.encounter.RiftResonance.opened(level.getServer().overworld(), BlockPos.of(data.getLong("gate")));
             } else {
-                if (phase.equals("return")) dev.riftstrata.encounter.RiftResonance.closed(level, target);
+                // All committed returns end that journey's resonance; spawn/keyless returns
+                // still keep their original pairing and do not change the travel destination.
+                if (data.contains("gate", net.minecraft.nbt.Tag.TAG_LONG))
+                    dev.riftstrata.encounter.RiftResonance.closed(level, BlockPos.of(data.getLong("gate")));
+                else if (phase.equals("return")) dev.riftstrata.encounter.RiftResonance.closed(level, target);
                 tell(p, "returned");
             }
         } else if (FarRiftLandingClock.recover(age)) {
