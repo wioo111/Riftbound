@@ -1,0 +1,113 @@
+{
+  "seed": 2029,
+  "rows": [
+    {
+      "site": "village",
+      "starts": [
+        [
+          48,
+          16
+        ]
+      ],
+      "pieces": [
+        {
+          "template": "long_night/lost_village",
+          "origin": [
+            768,
+            138,
+            256
+          ],
+          "rotation": "CLOCKWISE_180",
+          "targets": [
+            [
+              750,
+              143,
+              241
+            ],
+            [
+              754,
+              143,
+              250
+            ]
+          ]
+        }
+      ],
+      "brush_spots": [
+        {
+          "pos": [
+            750,
+            143,
+            241
+          ],
+          "block": "minecraft:suspicious_gravel",
+          "support": "minecraft:mossy_cobblestone",
+          "approach": [
+            [
+              749,
+              144,
+              241
+            ],
+            [
+              750,
+              144,
+              240
+            ]
+          ]
+        },
+        {
+          "pos": [
+            754,
+            143,
+            250
+          ],
+          "block": "minecraft:suspicious_gravel",
+          "support": "minecraft:mossy_cobblestone",
+          "approach": [
+            [
+              754,
+              144,
+              249
+            ]
+          ]
+        }
+      ],
+      "expected": 2,
+      "pass": true
+    }
+  ],
+  "pass": true,
+  "exit": 0,
+  "jar": "5b38677fc0136855b24b3bb5d07fd33a27d91c6813d1d28c88a4709f2fc71ae6",
+  "log": "8f82c8bb7177a7da425468244c1eb0663281c52a9dd878b3024c5aaed563f26c",
+  "startup_only_prior": {
+    "bootstrap_jar": "016bc28458ada00b9894005b1569ad6426c57e583c558f7fbe02440bab27de64",
+    "bootstrap_log": "d9f419cdeff8a1d5442477d048cdc3ebd1f72bf070aa09093b73f0d9dc87d223",
+    "target_chunk_headers_before": {
+      "46,14": 0,
+      "46,15": 0,
+      "46,16": 0,
+      "46,17": 0,
+      "46,18": 0,
+      "47,14": 0,
+      "47,15": 0,
+      "47,16": 0,
+      "47,17": 0,
+      "47,18": 0,
+      "48,14": 0,
+      "48,15": 0,
+      "48,16": 0,
+      "48,17": 0,
+      "48,18": 0,
+      "49,14": 0,
+      "49,15": 0,
+      "49,16": 0,
+      "49,17": 0,
+      "49,18": 0,
+      "50,14": 0,
+      "50,15": 0,
+      "50,16": 0,
+      "50,17": 0,
+      "50,18": 0
+    }
+  }
+}
