@@ -38,7 +38,7 @@ public final class Wayfinding {
     private static final int MAX_JOBS = 6, MAX_CACHE = 64, WORK_PER_TICK = 4;
     private static final int MAX_RANGE = 3072;
     private static final long MAX_WORK_NANOS = 750_000L;
-    private static final int POSITIVE_TICKS = 600, AREA_TICKS = 1600, MISS_TICKS = 120;
+    private static final int POSITIVE_TICKS = 600, AREA_TICKS = 1600, MISS_TICKS = 120, FOLLOW_TICKS = 24_000;
     private static final Map<ServerLevel, State> LEVELS = new WeakHashMap<>();
 
     private Wayfinding() {}
@@ -50,9 +50,10 @@ public final class Wayfinding {
     }
     private record Cached(Result result, long until) {}
     private record Anchor(ResourceLocation target, BlockPos position) {}
+    private record Follow(ResourceLocation target, long until) {}
     private static final class State {
         final WayfindingDirectory directory;
-        final Map<UUID, ResourceLocation> following = new LinkedHashMap<>();
+        final Map<UUID, Follow> following = new LinkedHashMap<>();
         State(ServerLevel level) { directory = WayfindingDirectory.get(level); }
         final Map<Key, Cached> answers = new LinkedHashMap<>();
         final Map<Key, Job> active = new HashMap<>();
@@ -181,7 +182,7 @@ public final class Wayfinding {
         var state = LEVELS.computeIfAbsent(l,State::new);
         if (state.following.size() >= 64 && !state.following.containsKey(player.getUUID()))
             state.following.remove(state.following.keySet().iterator().next());
-        state.following.put(player.getUUID(), target);
+        state.following.put(player.getUUID(), new Follow(target, l.getGameTime() + FOLLOW_TICKS));
     }
 
     @SubscribeEvent public static void loaded(LevelEvent.Load event) {
@@ -194,8 +195,13 @@ public final class Wayfinding {
         var level = player.serverLevel();
         var state = LEVELS.get(level);
         if (state == null || state.following.isEmpty()) return;
-        var target = state.following.get(player.getUUID());
-        if (target == null) return;
+        var follow = state.following.get(player.getUUID());
+        if (follow == null) return;
+        if (level.getGameTime() >= follow.until()) {
+            state.following.remove(player.getUUID());
+            return;
+        }
+        var target = follow.target();
         var t = WayfindingTargets.get(target);
         var origin = player.blockPosition();
         var result = WayfindingTargets.loaded(level,t, origin.getX() >> 4,origin.getZ() >> 4,origin);
@@ -204,6 +210,14 @@ public final class Wayfinding {
             state.directory.note(target,result.position(),result.evidence(),false);
             state.following.remove(player.getUUID());
         }
+    }
+
+    @SubscribeEvent public static void movedDimension(PlayerEvent.PlayerChangedDimensionEvent event) {
+        if (!(event.getEntity() instanceof ServerPlayer player)) return;
+        var oldLevel = player.getServer().getLevel(event.getFrom());
+        if (oldLevel == null) return;
+        var state = LEVELS.get(oldLevel);
+        if (state != null) state.following.remove(player.getUUID());
     }
 
     @SubscribeEvent public static void logout(PlayerEvent.PlayerLoggedOutEvent event) {
