@@ -1,3 +1,7 @@
+> **0.19.0 · 百工奇术**：与诸界寻踪和长夜无归统一安装。按审核编号 [117条配方](crafts/recipe-matrix.csv) 和 [47项交互](crafts/interaction-matrix.csv) 落地，不为凑数增加独立系统。
+
+> **0.18.0 · 诸界寻踪 × 长夜无归**：在现有单一模组上增加原版地图与召唤物寻踪、三类村庄、血月、八种异种、一次性床返程与原版场景交互。保留旧进度，细节见[生存补充](world/WAYFINDING_LONG_NIGHT_GUIDE.zh-CN.md)及[验收边界](world/WAYFINDING_LONG_NIGHT_QA.zh-CN.md)。
+
 > **0.17.0 · 荒野遗咒**：聚落、居民、遗物、武器与旧功能回归纳入单一 Forge JAR。原有版本与测试证据保留；实测边界见[集成记录](world/WILDERNESS_INTEGRATION.zh-CN.md)。
 
 > **0.15.2** · [十位 Boss 的空间出场与裂隙鳐波浪](SUMMON_EFFECTS.md) · [实机分帧](https://github.com/wioo111/Riftstrata/blob/9c46ddda4fd68f3d28eccf7d44c10ac23c1053d6fce0995cc22f71ca63dd5088/evidence/v0.15.2/README.md)

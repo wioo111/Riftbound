@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "riftstrata:long_night/declining_village",
+    "riftstrata:long_night/lost_village",
+    "riftstrata:long_night/cursed_village"
+  ]
+}

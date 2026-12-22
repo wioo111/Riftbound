@@ -1,0 +1,20 @@
+PASS static: 14 reproducible assets, bell support, mine treads, dry-well exit, nine unique reward tables
+PASS static: 10 older dungeon variants, exact solid clues only; emitted=True
+PASS static: 12 available dungeons/caches, 24 unique registry entries in complete mapping; emitted=True
+PASS static: 10 resident types, 2 settlement variants (3 each), 6 old templates (1 each); emitted=True
+PASS static: all 3 inactive lamps adjacent to one accessible socket; 14 ladder cells intact; sign only, two readable sides
+PASS deterministic resources, hierarchy, textures, UV bounds, clips, events and durations
+PASS ten entrance skeletons, server durations and sound IDs
+PASS ray skeleton, UV, phase skins, glow masks, actions, sound bindings, recipe, loot, advancement
+PASS Eye skeleton, UV, animation targets, three skins and masks, loot and advancement
+PASS Eater models, plates, joints, animations, UV, glow, localization and survival data
+PASS production archive riftstrata-0.18.0-complete.jar
+289 bilingual copy pairs, placeholder parity, 10 client tooltip routes, and 6 source order/quiet-control guards passed
+Wayfarer Journal: 54 translations, 13 icons, four linked rows, legacy IDs and silent rewards verified (resources).
+long_night_creatures PASS {'species': 8, 'bones': 82, 'cuboids': 183, 'clips': 56, 'audio': 32} files 75
+PASS: all variants; 102 dry road stations, 18 two-height crypt stations, 84 spur stations, template/table determinism
+849 bilingual pairs; 192 literal in-mod Java, advancement/data and sound references
+Census: {'advancement': 24, 'biome name': 2, 'block name': 3, 'effect name': 5, 'enchantment name': 5, 'entity name': 63, 'item hint': 55, 'item name': 160, 'journal': 27, 'other feedback/UI': 406, 'subtitle': 81, 'world event': 18}
+Java Component.literal call sites: 3
+54 approved journal strings; material tooltip registration and recipe wiring; all passed
+Programmatically formed keys and real rendering remain separate QA checks.

@@ -1,0 +1,15 @@
+{
+  "exit": 0,
+  "assertions": [
+    "N34_ORIGINAL_PASS bossesCreated=14 journal=13 welcome=1 restoredLife=1 restoredMana=1 mana=33.0 eventPhase=NONE",
+    "N34_N3_PASS hands=20 normal=preserved stack=unchanged empty=pass shard=pass spyglass=pass hit_block=pass",
+    "N34_ENTRY canceled=true dimension=riftstrata:far_rift feet=BlockPos{x=0, y=148, z=0} supportedAt=BlockPos{x=0, y=88, z=3} actualFloor=Block{minecraft:stone} feetBlock=Block{minecraft:air} headBlock=Block{minecraft:air} portalTag={gate:88L,pair:1b,pending:1b,phase:\"enter\",safe_overworld:92L,source_dimension:\"minecraft:overworld\",source_safe:12376L,stand:12376L,target:0L,wait_ticks:0} messages=[translation{key='riftstrata.guide.welcome', args=[keybind{key.advancements}]}, translation{key='riftstrata.progression.life_grown', args=[22]}, translation{key='riftstrata.progression.mana_grown', args=[40]}, translation{key='riftstrata.summon_sensing.pending', args=[]}, translation{key='riftstrata.far_rift.crossing', args=[]}]",
+    "N34_N4_PASS actual_far_rift=true saved_aperture=true private_packet=true shard_unchanged=true keyless_overworld=true no_inventory_change=true",
+    "N34_COMPLETE"
+  ],
+  "sha256": {
+    "native-console.log": "eb158d41aa9289d5c3f4288f36ef4efb85f994c443da5554f82a2db3f79062c6",
+    "PRIVATE-n34-observer.jar": "19e7df2a565295ca5103e23307f6fc1d8e4482cffd6ebb285a4981ee6f645920",
+    "riftstrata-0.18.0-complete.jar": "25580ff7aa6af55f5eb01d49cf81e27f50e2f987662778f77815f413bc4136ce"
+  }
+}

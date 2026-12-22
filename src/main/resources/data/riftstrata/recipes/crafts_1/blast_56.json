@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "ingredient": {
+    "item": "riftstrata:armor_piercing_arrow"
+  },
+  "result": "minecraft:iron_nugget",
+  "experience": 0,
+  "cookingtime": 100
+}

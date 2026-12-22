@@ -68,6 +68,8 @@ public final class Eater extends Monster implements GeoEntity, dev.riftstrata.Ar
         } else xpReward=0;
     }
     private boolean root() { return getType()==Riftstrata.EATER.get(); }
+    /** Read-only root attribution for final-encounter collection rewards, never a segment payout. */
+    public Eater craftsContributionRoot() { return root() ? this : form()!=SPIT ? owner : null; }
     static AttributeSupplier.Builder attributes() {
         return Monster.createMonsterAttributes().add(Attributes.MAX_HEALTH,12).add(Attributes.KNOCKBACK_RESISTANCE,1);
     }

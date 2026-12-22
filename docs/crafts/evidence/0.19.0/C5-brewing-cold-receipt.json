@@ -1,0 +1,26 @@
+{
+  "stage": "cold",
+  "exit": 0,
+  "pass": true,
+  "saved_four_dimensions": true,
+  "asserts": 4,
+  "probe_282": {
+    "requested": false,
+    "pass": null,
+    "asserts": 0,
+    "rows": []
+  },
+  "logs_sha": "4841b3d76ea276195095e8d0ad5028ecc73fda1ca19f038348dc249c3030b288",
+  "jars": {
+    "crafts287qa-2.jar": "912f67304cef492995cfa1f4e070b5c3b102c6289b8e16825f1ae155055787d3",
+    "riftstrata-0.19.0-complete.jar": "7f808841495d6b498cc517398b393e8d6ef08f0ade0b77c6691af41311031d56",
+    "NEVER-SHIP-crafts282.jar": "70ed11ea39f2a89828f7b2ecdaa54259948bb04bbc55abd56d6236645c650a46"
+  },
+  "rows": [
+    "CRAFTS287_ASSERT 1 true restarted campfire still holds uncooked input",
+    "CRAFTS287_ASSERT 2 true restart retains in-process brew inputs",
+    "CRAFTS287_ASSERT 3 true three-bottle native brew paid blaze powder and returned exactly one glass",
+    "CRAFTS287_ASSERT 4 cold campfire resumes and yields one",
+    "CRAFTS287_COLD_PASS 4"
+  ]
+}

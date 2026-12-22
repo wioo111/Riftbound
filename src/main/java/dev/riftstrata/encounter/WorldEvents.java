@@ -33,6 +33,9 @@ public final class WorldEvents {
         long now = level.getGameTime();
         if (now % POLL != 0) return;
         long dayTime = level.getDayTime();
+        BloodNight.tick(level);
+        LocalStorm.tick(level);
+        RiftResonance.tick(level);
         var data = EncounterSavedData.get(level, KEY);
         if (data.owner != null) {
             var player = level.getPlayerByUUID(data.owner);
@@ -59,8 +62,8 @@ public final class WorldEvents {
         BlockPos pos = candidate.blockPosition();
         boolean sky = level.canSeeSky(pos);
         var route = WorldEventPolicy.route(TideHint.diving(candidate), sky, candidate.getY() <= 48,
-            () -> level.isRaining() && ColdFrontHint.snowy(level, pos), () -> BloodNight.mayWarn(level),
-            () -> StarfallClock.mayWarn(dayTime) && !level.isThundering(), random::nextInt);
+            () -> level.isRaining() && ColdFrontHint.snowy(level, pos), () -> false,
+            () -> StarfallClock.mayWarn(dayTime) && !level.isThundering() && BloodNight.phase(level)==BloodNight.Phase.NONE, random::nextInt);
         switch (route) {
             case TIDE -> {
                 TideHint.Target wreck = TideHint.find(level, candidate);
@@ -78,7 +81,7 @@ public final class WorldEvents {
                 BlockPos shelter = ColdFrontHint.find(level, pos);
                 if (shelter != null) reserve(data, candidate, now, dayTime, COLD_FRONT, shelter, WorldEventPolicy.COLD_WARNING, WorldEventPolicy.COLD_ACTIVE);
             }
-            case BLOOD -> reserve(data, candidate, now, dayTime, BLOOD, null, WorldEventPolicy.BLOOD_WARNING, WorldEventPolicy.BLOOD_ACTIVE);
+            case BLOOD -> {} // legacy local blood slot is retired; full-night schedule above
             case STARFALL -> reserve(data, candidate, now, dayTime, STARFALL, null, StarfallClock.WARNING, StarfallClock.ACTIVE);
             case NONE -> {}
         }
@@ -89,7 +92,7 @@ public final class WorldEvents {
             case TREMOR -> TremorHint.pulse(level, player, data.site);
             case COLD_FRONT -> ColdFrontHint.pulse(level, player, data.site);
             case TRENCH_TIDE, VANILLA_TIDE -> TideHint.pulse(level, player, data.site);
-            case BLOOD -> BloodNight.pulse(level, player, first);
+            case BLOOD -> {}
         }
     }
 
@@ -98,9 +101,7 @@ public final class WorldEvents {
         boolean daylight = level.getGameRules().getBoolean(GameRules.RULE_DAYLIGHT);
         if (data.worldEventKind == STARFALL) return StarfallClock.step(now, dayTime, data.worldEventDayTime,
             data.due, data.expires, eligible(player) && !level.isThundering(), daylight);
-        if (data.worldEventKind == BLOOD) return timed(data, now, dayTime, WorldEventPolicy.BLOOD_WARNING + WorldEventPolicy.BLOOD_ACTIVE,
-            eligible(player) && BloodNight.allowed(level) && StarfallClock.night(dayTime) == StarfallClock.night(data.worldEventDayTime),
-            daylight);
+        if (data.worldEventKind == BLOOD) return StarfallClock.Step.FINISH; // migrate legacy owner slot once
         if (!eligible(player) || data.site == null || !level.getWorldBorder().isWithinBounds(data.site)
                 || data.site.distSqr(player.blockPosition()) > 24 * 24)
             return StarfallClock.Step.FINISH;
@@ -156,12 +157,19 @@ public final class WorldEvents {
         };
     }
 
+    @SubscribeEvent public static void login(PlayerEvent.PlayerLoggedInEvent event) {
+        if (event.getEntity() instanceof ServerPlayer player && player.level() instanceof ServerLevel level)
+            BloodNight.sync(level, player);
+    }
+
     @SubscribeEvent public static void logout(PlayerEvent.PlayerLoggedOutEvent event) {
         ownerDeparted(event.getEntity());
     }
 
     @SubscribeEvent public static void changeDimension(PlayerEvent.PlayerChangedDimensionEvent event) {
         if (Level.OVERWORLD.equals(event.getFrom())) ownerDeparted(event.getEntity());
+        if (event.getEntity() instanceof ServerPlayer player && player.level() instanceof ServerLevel level)
+            BloodNight.sync(level,player);
     }
 
     // An immediate respawn can replace the actor between two polls while preserving its UUID.
@@ -185,8 +193,8 @@ public final class WorldEvents {
 
     private static void finish(ServerLevel level, EncounterSavedData data, Player player) {
         if (data.worldEventKind == BLOOD && player instanceof ServerPlayer serverPlayer)
-            BloodNightNetwork.send(serverPlayer, false);
-        if (player != null) announce(player, messageKey(data) + ".end");
+            BloodNight.sync(level,serverPlayer);
+        if (player != null && data.worldEventKind != BLOOD) announce(player, messageKey(data) + ".end");
         data.owner = null;
         data.due = 0;
         data.expires = 0;

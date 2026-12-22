@@ -1,0 +1,13 @@
+{
+  "type": "riftstrata:blast_stack",
+  "category": "misc",
+  "ingredient": {
+    "item": "riftstrata:rusted_iron_parts"
+  },
+  "result": {
+    "item": "minecraft:iron_nugget",
+    "count": 2
+  },
+  "experience": 0,
+  "cookingtime": 100
+}

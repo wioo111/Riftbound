@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:campfire_cooking",
+  "category": "food",
+  "ingredient": {
+    "item": "minecraft:carrot"
+  },
+  "result": "riftstrata:baked_carrot",
+  "experience": 0,
+  "cookingtime": 600
+}

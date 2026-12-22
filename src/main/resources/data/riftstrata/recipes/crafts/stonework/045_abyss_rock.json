@@ -1,0 +1,34 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "minecraft:deepslate"
+    },
+    {
+      "item": "minecraft:deepslate"
+    },
+    {
+      "item": "minecraft:deepslate"
+    },
+    {
+      "item": "minecraft:deepslate"
+    },
+    {
+      "item": "minecraft:prismarine"
+    },
+    {
+      "item": "minecraft:prismarine"
+    },
+    {
+      "item": "riftstrata:rock_shell_fragment"
+    },
+    {
+      "item": "riftstrata:rock_shell_fragment"
+    }
+  ],
+  "result": {
+    "item": "riftstrata:abyss_rock",
+    "count": 8
+  }
+}

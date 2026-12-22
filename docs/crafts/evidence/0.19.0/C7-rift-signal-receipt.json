@@ -1,0 +1,27 @@
+{
+  "trial": "rift2",
+  "verdict": "PASS",
+  "ready": true,
+  "process_exit": 0,
+  "graceful": true,
+  "saved_dimensions": true,
+  "package_sha256": "016bc28458ada00b9894005b1569ad6426c57e583c558f7fbe02440bab27de64",
+  "probe_sha256": "0ece6d01c4541c6dece24cbc59f6f6fb290947b1d6c391e271f3ef7b2d955d45",
+  "console_sha256": "e3ba611494de9562b0dfbb56895c59db78e323afbecf70e587ce6f31ae6912b0",
+  "markers": [
+    "N34_ORIGINAL_PASS bossesCreated=14 journal=13 welcome=1 restoredLife=1 restoredMana=1 mana=33.0 eventPhase=NONE",
+    "N34_N3_PASS hands=20 normal=preserved stack=unchanged empty=pass shard=pass spyglass=pass hit_block=pass",
+    "N34_ENTRY canceled=true dimension=riftstrata:far_rift feet=BlockPos{x=0, y=148, z=0} supportedAt=BlockPos{x=0, y=80, z=3} actualFloor=Block{minecraft:stone} feetBlock=Block{minecraft:air} headBlock=Block{minecraft:air} portalTag={gate:80L,pair:1b,pending:1b,phase:\"enter\",safe_overworld:84L,source_dimension:\"minecraft:overworld\",source_safe:12368L,stand:12368L,target:0L,wait_ticks:0} messages=[translation{key='riftstrata.guide.welcome', args=[keybind{key.advancements}]}, translation{key='riftstrata.progression.life_grown', args=[22]}, translation{key='riftstrata.progression.mana_grown', args=[40]}, translation{key='riftstrata.summon_sensing.pending', args=[]}, translation{key='riftstrata.far_rift.crossing', args=[]}]",
+    "N34_CRAFTS5_SENSOR_ACTIVE native_gate=1 near=15 radius32=15 radius33=0",
+    "N34_N4_PASS actual_far_rift=true saved_aperture=true private_packet=true shard_unchanged=true keyless_overworld=true no_inventory_change=true",
+    "N34_CRAFTS5_SENSOR_CLOSED route=keyless_spawn pair_preserved=true near=0 far=0",
+    "N34_ENTRY canceled=true dimension=riftstrata:far_rift feet=BlockPos{x=0, y=148, z=0} supportedAt=BlockPos{x=0, y=80, z=3} actualFloor=Block{minecraft:stone} feetBlock=Block{minecraft:air} headBlock=Block{minecraft:air} portalTag={gate:80L,pair:1b,pending:1b,phase:\"enter\",safe_overworld:84L,source_dimension:\"minecraft:overworld\",source_safe:12368L,stand:12368L,target:0L,wait_ticks:0} messages=[translation{key='riftstrata.guide.welcome', args=[keybind{key.advancements}]}, translation{key='riftstrata.progression.life_grown', args=[22]}, translation{key='riftstrata.progression.mana_grown', args=[40]}, translation{key='riftstrata.summon_sensing.pending', args=[]}, translation{key='riftstrata.far_rift.crossing', args=[]}, translation{key='riftstrata.direction_cue.report', args=[translation{key='riftstrata.far_rift_wayfinding.arrive', args=[]}, translation{key='riftstrata.direction_cue.here', args=[]}, translation{key='riftstrata.direction_cue.level', args=[]}]}, translation{key='riftstrata.direction_cue.report', args=[translation{key='riftstrata.far_rift_wayfinding.return_close', args=[]}, translation{key='riftstrata.direction_cue.here', args=[]}, translation{key='riftstrata.direction_cue.level', args=[]}]}, translation{key='riftstrata.far_rift.crossing', args=[]}, translation{key='riftstrata.far_rift.returned', args=[]}, translation{key='riftstrata.far_rift.crossing', args=[]}]",
+    "N34_CRAFTS5_SENSOR_ACTIVE native_gate=1 near=15 radius32=15 radius33=0",
+    "N34_CRAFTS5_SENSOR_CLOSED route=return same_gate=true near=0 far=0",
+    "N34_ENTRY canceled=true dimension=riftstrata:far_rift feet=BlockPos{x=0, y=148, z=0} supportedAt=BlockPos{x=0, y=80, z=3} actualFloor=Block{minecraft:stone} feetBlock=Block{minecraft:air} headBlock=Block{minecraft:air} portalTag={gate:80L,pair:1b,pending:1b,phase:\"enter\",safe_overworld:84L,source_dimension:\"minecraft:overworld\",source_safe:12368L,stand:12368L,target:0L,wait_ticks:0} messages=[translation{key='riftstrata.guide.welcome', args=[keybind{key.advancements}]}, translation{key='riftstrata.progression.life_grown', args=[22]}, translation{key='riftstrata.progression.mana_grown', args=[40]}, translation{key='riftstrata.summon_sensing.pending', args=[]}, translation{key='riftstrata.far_rift.crossing', args=[]}, translation{key='riftstrata.direction_cue.report', args=[translation{key='riftstrata.far_rift_wayfinding.arrive', args=[]}, translation{key='riftstrata.direction_cue.here', args=[]}, translation{key='riftstrata.direction_cue.level', args=[]}]}, translation{key='riftstrata.direction_cue.report', args=[translation{key='riftstrata.far_rift_wayfinding.return_close', args=[]}, translation{key='riftstrata.direction_cue.here', args=[]}, translation{key='riftstrata.direction_cue.level', args=[]}]}, translation{key='riftstrata.far_rift.crossing', args=[]}, translation{key='riftstrata.far_rift.returned', args=[]}, translation{key='riftstrata.far_rift.crossing', args=[]}, translation{key='riftstrata.direction_cue.report', args=[translation{key='riftstrata.far_rift_wayfinding.arrive', args=[]}, translation{key='riftstrata.direction_cue.here', args=[]}, translation{key='riftstrata.direction_cue.level', args=[]}]}, translation{key='riftstrata.far_rift.crossing', args=[]}, translation{key='riftstrata.far_rift.returned', args=[]}, translation{key='riftstrata.far_rift.crossing', args=[]}]",
+    "N34_CRAFTS5_SENSOR_ACTIVE native_gate=1 near=15 radius32=15 radius33=0",
+    "N34_CRAFTS5_SENSOR_DAMAGED cap_removed=true near=0 far=0",
+    "N34_COMPLETE"
+  ],
+  "passed": true
+}

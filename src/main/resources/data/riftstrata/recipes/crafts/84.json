@@ -1,0 +1,13 @@
+{
+  "type": "riftstrata:crafts_imbue",
+  "number": 84,
+  "template": {
+    "item": "riftstrata:destroyer_prism"
+  },
+  "base": {
+    "item": "minecraft:crossbow"
+  },
+  "addition": {
+    "item": "minecraft:redstone_block"
+  }
+}

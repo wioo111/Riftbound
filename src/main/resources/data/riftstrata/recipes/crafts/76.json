@@ -1,0 +1,13 @@
+{
+  "type": "riftstrata:crafts_imbue",
+  "number": 76,
+  "template": {
+    "item": "riftstrata:glacier_heart"
+  },
+  "base": {
+    "item": "minecraft:diamond_chestplate"
+  },
+  "addition": {
+    "item": "minecraft:packed_ice"
+  }
+}

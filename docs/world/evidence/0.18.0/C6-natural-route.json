@@ -1,0 +1,30 @@
+{
+  "candidate": "35c3aa1b93ed8b3e826496a8695d646d5bbddcd79a4b2b97d2d5d2d668051557",
+  "observer": "e64f6e2c0b78f243cce9b0ddea58468a566915be858d3791389025c6041987f5",
+  "seed": 735,
+  "preexisting": [
+    7938,
+    200705
+  ],
+  "tests": [
+    "[11:40:24] [Server thread/INFO] [de.ri.qa.wa.WayfindingObserver/]: N1 RESULT origin=BlockPos{x=-304, y=70, z=-432} target=riftstrata:corruption_ravine phase=AREA evidence=placement_candidate anchor=BlockPos{x=-216, y=68, z=-344} dimension=minecraft:overworld ticks=33 loaded_first=2792 loaded_max=2792 passive_p95_ns=4097 passive_max_ns=4406873 end_listener_p95_ns=2739106 end_listener_max_ns=8373407",
+    "[11:41:02] [Server thread/INFO] [de.ri.qa.wa.WayfindingObserver/]: N1 RESULT origin=BlockPos{x=-304, y=70, z=-432} target=riftstrata:corruption_ravine phase=AREA evidence=placement_candidate anchor=BlockPos{x=-216, y=68, z=-344} dimension=minecraft:overworld ticks=1 loaded_first=2857 loaded_max=2857 passive_p95_ns=926 passive_max_ns=126848 end_listener_p95_ns=20180 end_listener_max_ns=20180",
+    "[11:41:04] [Server thread/INFO] [de.ri.qa.wa.WayfindingObserver/]: N1 RESULT origin=BlockPos{x=-224, y=70, z=-352} target=riftstrata:corruption_ravine phase=ENTRANCE evidence=verified_corruption anchor=BlockPos{x=-217, y=73, z=-362} dimension=minecraft:overworld ticks=1 loaded_first=2857 loaded_max=2857 passive_p95_ns=1777 passive_max_ns=132773 end_listener_p95_ns=13427744 end_listener_max_ns=13427744",
+    "[11:41:10] [Server thread/INFO] [de.ri.qa.wa.WayfindingObserver/]: N1 RESULT origin=BlockPos{x=-304, y=70, z=-432} target=riftstrata:corruption_ravine phase=ENTRANCE evidence=verified_corruption anchor=BlockPos{x=-217, y=73, z=-362} dimension=minecraft:overworld ticks=1 loaded_first=2547 loaded_max=2547 passive_p95_ns=652 passive_max_ns=89159 end_listener_p95_ns=176313 end_listener_max_ns=176313",
+    "[11:41:13] [Server thread/INFO] [de.ri.qa.wa.WayfindingObserver/]: N1 RESULT origin=BlockPos{x=-304, y=70, z=-432} target=riftstrata:corruption_ravine phase=UNAVAILABLE evidence=wrong_dimension anchor=null dimension=minecraft:the_nether ticks=1 loaded_first=0 loaded_max=0 passive_p95_ns=513 passive_max_ns=23673 end_listener_p95_ns=2461 end_listener_max_ns=2461",
+    "[11:41:15] [Server thread/INFO] [de.ri.qa.wa.WayfindingObserver/]: N1 RESULT origin=BlockPos{x=-304, y=70, z=-432} target=riftstrata:not_a_known_target phase=UNAVAILABLE evidence=unknown_target anchor=null dimension=minecraft:overworld ticks=1 loaded_first=2209 loaded_max=2209 passive_p95_ns=436 passive_max_ns=2106658 end_listener_p95_ns=7283503 end_listener_max_ns=7283503",
+    "[11:43:41] [Server thread/INFO] [de.ri.qa.wa.WayfindingObserver/]: N1 RESULT origin=BlockPos{x=-304, y=70, z=-432} target=riftstrata:corruption_ravine phase=ENTRANCE evidence=verified_corruption anchor=BlockPos{x=-217, y=73, z=-362} dimension=minecraft:overworld ticks=1 loaded_first=2209 loaded_max=2209 passive_p95_ns=3855 passive_max_ns=8534232 end_listener_p95_ns=67796 end_listener_max_ns=67796"
+  ],
+  "exit": [
+    0,
+    0
+  ],
+  "logs": {
+    "warm.log": "4a3d2d4133531f13b8047c1ccebe9bd23502aea0d42ece9c19db8e19aa76022e",
+    "cold.log": "6ed60e1709dff77d00b61485628fbd9d2b8fbbcabe1a13ece203a3a55e15e4b2"
+  },
+  "saved_region_headers": [
+    266500,
+    317443
+  ]
+}

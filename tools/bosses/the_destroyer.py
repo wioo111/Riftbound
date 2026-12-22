@@ -113,7 +113,9 @@ recipe('prism_lance',[' IP',' RI','S  '],{'I':'minecraft:iron_ingot','P':'riftst
 data('loot_tables/entities/the_destroyer',dict(type='minecraft:entity',pools=[dict(rolls=1,
     conditions=[dict(condition='minecraft:killed_by_player')],entries=[
         dict(type='minecraft:item',name='riftstrata:destroyer_prism',functions=[
-            dict(function='minecraft:set_count',count=3)])])]))
+            dict(function='minecraft:set_count',count=3)])]),
+    dict(rolls=1, conditions=[dict(condition='minecraft:killed_by_player')], entries=[
+        dict(type='minecraft:item',name='riftstrata:charged_prism')])]))
 for name in ('destroyer_segment','destroyer_probe'):
     data('loot_tables/entities/'+name,dict(type='minecraft:entity',pools=[]))
 data('advancements/stop_the_machine',dict(parent='minecraft:adventure/root',display=dict(

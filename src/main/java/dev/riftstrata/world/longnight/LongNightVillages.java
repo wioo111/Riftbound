@@ -1,0 +1,113 @@
+package dev.riftstrata.world.longnight;
+
+import java.util.List;
+import java.util.Optional;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.DoorBlock;
+import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
+import net.minecraft.world.phys.Vec3;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Mirror;
+import net.minecraft.world.level.levelgen.structure.PoolElementStructurePiece;
+import net.minecraft.world.level.levelgen.structure.Structure;
+import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
+
+/** The three authored village pieces. All runtime reads use already-loaded full chunks. */
+public final class LongNightVillages {
+    public static final ResourceLocation DECLINING = id("declining_village");
+    public static final ResourceLocation LOST = id("lost_village");
+    public static final ResourceLocation CURSED = id("cursed_village");
+    public static final BlockPos ENTRY = new BlockPos(0,1,1);
+    public static final BlockPos WEST_PIER=new BlockPos(1,6,3);
+    public static final BlockPos EAST_PIER=new BlockPos(32,6,3);
+    public static final BlockPos SIGN = new BlockPos(2,6,4);
+    public static final BlockPos LECTERN = new BlockPos(22,6,14);
+    public static final BlockPos FRAME = new BlockPos(18,7,15);
+    public static final BlockPos CARTOGRAPHER_CACHE = new BlockPos(19,6,12);
+    public static final BlockPos GRAVE_GATE = new BlockPos(7,2,17);
+    private static final List<ResourceLocation> TYPES = List.of(DECLINING,LOST,CURSED);
+
+    private LongNightVillages() {}
+    private static ResourceLocation id(String name) {
+        return new ResourceLocation("riftstrata","long_night/"+name);
+    }
+
+    public static boolean isLongNightVillage(ServerLevel level,BlockPos pos) {
+        return siteAt(level,pos).isPresent();
+    }
+    public static boolean isLostVillage(ServerLevel level,BlockPos pos) {
+        return siteAt(level,pos).map(site -> site.id().equals(LOST)).orElse(false);
+    }
+    public static boolean isCursedVillage(ServerLevel level,BlockPos pos) {
+        return siteAt(level,pos).map(site -> site.id().equals(CURSED)).orElse(false);
+    }
+
+    public record Site(ResourceLocation id,PoolElementStructurePiece piece) {
+        public BlockPos anchor(BlockPos local) {
+            return piece.getPosition().offset(StructureTemplate.transform(local,Mirror.NONE,piece.getRotation(),BlockPos.ZERO));
+        }
+    }
+    public static Optional<Site> siteAt(ServerLevel level,BlockPos pos) {
+        if (level.dimension()!=Level.OVERWORLD || level.isOutsideBuildHeight(pos) || !level.getWorldBorder().isWithinBounds(pos)) return Optional.empty();
+        var source=level.getChunkSource();
+        var chunk=source.getChunkNow(pos.getX()>>4,pos.getZ()>>4);
+        if (chunk==null) return Optional.empty();
+        var registry=level.registryAccess().registryOrThrow(Registries.STRUCTURE);
+        for (var id:TYPES) {
+            var structure=registry.get(id);
+            if (structure==null) continue;
+            var direct=pieceAt(structure,chunk.getStartForStructure(structure),pos,chunk.getPos().toLong());
+            if (direct!=null) return Optional.of(new Site(id,direct));
+            var refs=chunk.getReferencesForStructure(structure);
+            if (refs.size()>8) continue;
+            for (var it=refs.iterator();it.hasNext();) {
+                long ref=it.nextLong();
+                if (ref==chunk.getPos().toLong()) continue;
+                var startChunk=source.getChunkNow(ChunkPos.getX(ref),ChunkPos.getZ(ref));
+                if (startChunk==null) continue;
+                var part=pieceAt(structure,startChunk.getStartForStructure(structure),pos,ref);
+                if (part!=null) return Optional.of(new Site(id,part));
+            }
+        }
+        return Optional.empty();
+    }
+    public static boolean authoredMarker(ServerLevel level,BlockPos pos,BlockPos local) {
+        return siteAt(level,pos).map(site -> pos.equals(site.anchor(local))).orElse(false);
+    }
+    /** F's key may open this optional native gate, with no effect on arbitrary iron doors. */
+    public static boolean openMarkedGraveGate(ServerPlayer player,BlockPos clicked) {
+        if (!(player.level() instanceof ServerLevel level) || !player.isAlive() || player.isSpectator()
+                || player.distanceToSqr(Vec3.atCenterOf(clicked))>25.0) return false;
+        var match=siteAt(level,clicked);
+        if (match.isEmpty()) return false;
+        var site=match.get();
+        var lower=site.anchor(GRAVE_GATE);
+        if (!clicked.equals(lower) && !clicked.equals(lower.above())) return false;
+        var chunk=level.getChunkSource().getChunkNow(lower.getX()>>4,lower.getZ()>>4);
+        if (chunk==null || !chunk.getBlockState(lower.below()).is(Blocks.CHISELED_STONE_BRICKS)) return false;
+        var bottom=chunk.getBlockState(lower);
+        var top=chunk.getBlockState(lower.above());
+        var facing=site.piece().getRotation().rotate(Direction.WEST);
+        if (!bottom.is(Blocks.IRON_DOOR) || !top.is(Blocks.IRON_DOOR)
+                || bottom.getValue(DoorBlock.HALF)!=DoubleBlockHalf.LOWER || top.getValue(DoorBlock.HALF)!=DoubleBlockHalf.UPPER
+                || bottom.getValue(DoorBlock.FACING)!=facing || top.getValue(DoorBlock.FACING)!=facing
+                || bottom.getValue(DoorBlock.OPEN) || top.getValue(DoorBlock.OPEN)
+                || bottom.getValue(DoorBlock.POWERED) || top.getValue(DoorBlock.POWERED)) return false;
+        ((DoorBlock)bottom.getBlock()).setOpen(player,level,bottom,lower,true);
+        return true;
+    }
+    private static PoolElementStructurePiece pieceAt(Structure structure,
+             net.minecraft.world.level.levelgen.structure.StructureStart start,BlockPos pos,long ref) {
+        if (start==null || !start.isValid() || start.getStructure()!=structure || start.getChunkPos().toLong()!=ref
+                || start.getPieces().size()!=1 || !(start.getPieces().get(0) instanceof PoolElementStructurePiece part)
+                || !part.getBoundingBox().isInside(pos)) return null;
+        return part;
+    }
+}

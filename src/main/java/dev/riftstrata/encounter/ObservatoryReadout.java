@@ -69,7 +69,7 @@ public final class ObservatoryReadout {
             || s.is(Blocks.WAXED_WEATHERED_COPPER) || s.is(Blocks.WAXED_OXIDIZED_COPPER);
     }
 
-    private static boolean isLens(ServerLevel level,BlockPos pos) {
+    public static boolean isLens(ServerLevel level,BlockPos pos) {
         if (level.isOutsideBuildHeight(pos) || !level.getWorldBorder().isWithinBounds(pos)) return false;
         var store=level.getChunkSource();
         var local=store.getChunkNow(pos.getX()>>4,pos.getZ()>>4);

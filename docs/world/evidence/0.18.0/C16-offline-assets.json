@@ -1,0 +1,122 @@
+[
+  {
+    "id": "wendigo",
+    "bones": 12,
+    "cuboids": 24,
+    "clips": 7,
+    "nonempty_faces": 144,
+    "decoded_pcm_samples": [
+      4815,
+      13440,
+      8343,
+      7296
+    ],
+    "zh": "温迪戈",
+    "en": "Wendigo"
+  },
+  {
+    "id": "wraith",
+    "bones": 10,
+    "cuboids": 20,
+    "clips": 7,
+    "nonempty_faces": 120,
+    "decoded_pcm_samples": [
+      4815,
+      13440,
+      8343,
+      7296
+    ],
+    "zh": "虚灵",
+    "en": "Wraith"
+  },
+  {
+    "id": "coffin_revenant",
+    "bones": 10,
+    "cuboids": 23,
+    "clips": 7,
+    "nonempty_faces": 138,
+    "decoded_pcm_samples": [
+      4815,
+      13440,
+      8343,
+      7296
+    ],
+    "zh": "棺甲亡灵",
+    "en": "Coffin Revenant"
+  },
+  {
+    "id": "werewolf",
+    "bones": 10,
+    "cuboids": 23,
+    "clips": 7,
+    "nonempty_faces": 138,
+    "decoded_pcm_samples": [
+      4815,
+      13440,
+      8343,
+      7296
+    ],
+    "zh": "狼人",
+    "en": "Werewolf"
+  },
+  {
+    "id": "mimic",
+    "bones": 10,
+    "cuboids": 23,
+    "clips": 7,
+    "nonempty_faces": 138,
+    "decoded_pcm_samples": [
+      4815,
+      13440,
+      8343,
+      7296
+    ],
+    "zh": "拟声者",
+    "en": "Mimic"
+  },
+  {
+    "id": "night_hag",
+    "bones": 10,
+    "cuboids": 22,
+    "clips": 7,
+    "nonempty_faces": 132,
+    "decoded_pcm_samples": [
+      4815,
+      13440,
+      8343,
+      7296
+    ],
+    "zh": "夜婆",
+    "en": "Night Hag"
+  },
+  {
+    "id": "drowner",
+    "bones": 10,
+    "cuboids": 24,
+    "clips": 7,
+    "nonempty_faces": 144,
+    "decoded_pcm_samples": [
+      4815,
+      13440,
+      8343,
+      7296
+    ],
+    "zh": "水鬼",
+    "en": "Drowner"
+  },
+  {
+    "id": "shriek_wraith",
+    "bones": 10,
+    "cuboids": 24,
+    "clips": 7,
+    "nonempty_faces": 144,
+    "decoded_pcm_samples": [
+      4815,
+      13440,
+      8343,
+      7296
+    ],
+    "zh": "尖啸亡灵",
+    "en": "Shrieking Revenant"
+  }
+]

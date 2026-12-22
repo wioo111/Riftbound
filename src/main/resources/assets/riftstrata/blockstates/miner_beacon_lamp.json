@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "hanging=false": {
+      "model": "riftstrata:block/miner_beacon_lamp"
+    },
+    "hanging=true": {
+      "model": "riftstrata:block/miner_beacon_lamp_hanging"
+    }
+  }
+}

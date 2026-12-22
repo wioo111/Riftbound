@@ -1,0 +1,61 @@
+{
+  "seed": -50119,
+  "rows": [
+    {
+      "site": "ice",
+      "starts": [
+        [
+          340,
+          227
+        ]
+      ],
+      "pieces": [
+        {
+          "template": "ancient/micro_ice_temple_1",
+          "origin": [
+            5439,
+            93,
+            3640
+          ],
+          "rotation": "CLOCKWISE_90",
+          "targets": [
+            [
+              5435,
+              94,
+              3644
+            ]
+          ]
+        }
+      ],
+      "brush_spots": [
+        {
+          "pos": [
+            5435,
+            94,
+            3644
+          ],
+          "block": "minecraft:suspicious_gravel",
+          "support": "minecraft:blue_ice",
+          "approach": [
+            [
+              5435,
+              94,
+              3645
+            ],
+            [
+              5435,
+              94,
+              3643
+            ]
+          ]
+        }
+      ],
+      "expected": 1,
+      "pass": true
+    }
+  ],
+  "pass": true,
+  "exit": 0,
+  "jar": "5b38677fc0136855b24b3bb5d07fd33a27d91c6813d1d28c88a4709f2fc71ae6",
+  "log": "5f438ad8cc5cb6e7a0c65fe385fb083466a8450c9688fe07d87e749986930d69"
+}

@@ -1,0 +1,170 @@
+package dev.riftstrata.world.wayfinding;
+
+import dev.riftstrata.Riftstrata;
+import dev.riftstrata.world.farrift.FarRiftPortal;
+import dev.riftstrata.world.farrift.FarRiftWayfinding;
+import java.util.Map;
+import java.util.WeakHashMap;
+import net.minecraft.ChatFormatting;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.HitResult;
+import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.common.util.FakePlayer;
+import net.minecraftforge.event.entity.player.ItemTooltipEvent;
+import net.minecraftforge.event.entity.player.PlayerInteractEvent;
+import net.minecraftforge.eventbus.api.EventPriority;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.registries.ForgeRegistries;
+
+/** Sensory use is separate from summoning, resonance, durability, inventory and vanilla cooldowns. */
+@Mod.EventBusSubscriber(modid = Riftstrata.ID)
+public final class SummonSensing {
+    private static final String TEXT = "riftstrata.summon_sensing.";
+    private static final Map<String, String> TARGETS = Map.of(
+        "frost_sigil", "snow_fields", "hostile_flare", "snow_fields",
+        "sky_lure", "highlands", "slime_crown", "swamp",
+        "worm_food", "corruption_ravine", "bloody_spine", "crimson_nest",
+        "abyssal_conch", "deep_sea_trench", "mechanical_worm", "ancient_waystation",
+        "suspicious_lens", "sky", "celestial_sigil", "end"
+    );
+    // Tick-thread only and not persisted: it caps repeat traffic without disabling the original use.
+    private static final Map<ServerPlayer, Integer> LAST = new WeakHashMap<>();
+    private static final Map<ServerPlayer, Integer> LAST_RING_CHECK = new WeakHashMap<>();
+
+    private SummonSensing() {}
+
+    @SubscribeEvent(priority = EventPriority.HIGHEST)
+    public static void sense(PlayerInteractEvent.RightClickItem event) {
+        // Server-only cancellation: the normal client use packet must still be sent.
+        if (!(event.getEntity() instanceof ServerPlayer player) || player instanceof FakePlayer
+            || !player.isShiftKeyDown()
+            || !player.isAlive() || player.isSpectator() || player.isSleeping()) return;
+        var level = player.serverLevel();
+        var item = ForgeRegistries.ITEMS.getKey(event.getItemStack().getItem());
+        String target = key(item);
+        boolean shard = event.getItemStack().is(Items.AMETHYST_SHARD);
+        boolean tear = event.getItemStack().is(Items.GHAST_TEAR) && level.dimension().equals(Level.NETHER);
+        if ((target == null && !shard && !tear) || !aimsAtAir(player, level)) return;
+        Integer previous = LAST.get(player);
+        boolean cooled = previous == null || player.tickCount < previous || player.tickCount - previous >= 24;
+        BlockPos localGate = null;
+        if (shard) {
+            if (level.dimension().equals(FarRiftPortal.DIMENSION)) {
+                if (FarRiftWayfinding.senseReturn(player)) accept(event);
+                return;
+            }
+            // Confirm eligibility without requiring a purchased map. Outside the ring context, leave the vanilla item alone.
+            if (!cooled || !level.dimension().equals(Level.OVERWORLD)) return;
+            Integer ring = LAST_RING_CHECK.get(player);
+            if (ring != null && player.tickCount >= ring && player.tickCount - ring < 24) return;
+            LAST_RING_CHECK.put(player, player.tickCount);
+            localGate = FarRiftPortal.nearbyFrame(level, player.blockPosition()).orElse(null);
+            if (localGate == null) return;
+            target = "far_rift_ring";
+        }
+        if (target == null && !tear) return;
+        accept(event);
+        if (!cooled) return;
+        LAST.put(player, player.tickCount);
+        if (tear) {
+            tell(player, "wall");
+            return;
+        }
+        if (localGate != null) {
+            DirectionCue.point(player, localGate, Component.translatable(TEXT + "ring_close"), ParticleTypes.REVERSE_PORTAL);
+            return;
+        }
+        if (target.equals("sky") || target.equals("end")) {
+            tell(player, target);
+            return;
+        }
+        if (!level.dimension().equals(Level.OVERWORLD)) {
+            tell(player, "overworld");
+            return;
+        }
+        var result = Wayfinding.request(level, player.blockPosition(), id(target));
+        if (result.position() == null || !level.dimension().equals(result.dimension())
+            || result.status() == Wayfinding.Status.UNAVAILABLE) {
+            tell(player, result.evidence().equals("pending") ? "pending" : "fallback." + target);
+            return;
+        }
+        if (result.status() == Wayfinding.Status.ENTRANCE
+                && player.blockPosition().distSqr(result.position()) <= 72 * 72
+                && traceApproach(player, target, result.position())) return;
+        var format = result.status() == Wayfinding.Status.ENTRANCE ? "entrance" : "area";
+        var cue = Component.translatable(TEXT + format, Component.translatable(TEXT + "target." + target));
+        if (target.equals("ancient_waystation"))
+            cue = Component.translatable(TEXT + "optional", cue);
+        if (result.status() == Wayfinding.Status.AREA) {
+            DirectionCue.pointArea(player, result.position(), cue, ParticleTypes.END_ROD);
+            Wayfinding.follow(player, id(target));
+        } else DirectionCue.point(player, result.position(), cue, ParticleTypes.END_ROD);
+    }
+
+    /** Route cues name existing physical traces from the selected templates. No old-world block is edited. */
+    public static boolean traceApproach(ServerPlayer player, String target, BlockPos at) {
+        var sound = switch (target) {
+            case "corruption_ravine" -> SoundEvents.DEEPSLATE_STEP;
+            case "crimson_nest" -> SoundEvents.WARDEN_HEARTBEAT;
+            case "ancient_waystation" -> SoundEvents.CHAIN_STEP;
+            case "deep_sea_trench" -> SoundEvents.BUBBLE_COLUMN_UPWARDS_AMBIENT;
+            case "lost_village" -> SoundEvents.BELL_BLOCK;
+            default -> null;
+        };
+        if (sound == null) return false;
+        var particle = switch (target) {
+            case "corruption_ravine" -> ParticleTypes.REVERSE_PORTAL;
+            case "crimson_nest" -> ParticleTypes.CRIMSON_SPORE;
+            case "ancient_waystation" -> ParticleTypes.ELECTRIC_SPARK;
+            case "deep_sea_trench" -> ParticleTypes.GLOW;
+            default -> ParticleTypes.END_ROD;
+        };
+        DirectionCue.point(player, at, Component.translatable(TEXT + "near." + target), particle, sound);
+        return true;
+    }
+
+    private static void accept(PlayerInteractEvent.RightClickItem event) {
+        event.setCancellationResult(InteractionResult.CONSUME);
+        event.setCanceled(true);
+    }
+
+    private static boolean aimsAtAir(Player player, ServerLevel level) {
+        // Forge may run the general item event after an unhandled block use as well.
+        // Refuse the sensing gesture if there is a hit, or if its bounded ray enters an unloaded column.
+        double reach = player.getBlockReach();
+        if (reach > 16 || reach < 0) return false;
+        Vec3 from = player.getEyePosition(), to = from.add(player.getLookAngle().scale(reach));
+        BlockPos a = BlockPos.containing(from), b = BlockPos.containing(to);
+        for (int x = (Math.min(a.getX(), b.getX()) >> 4); x <= (Math.max(a.getX(), b.getX()) >> 4); x++)
+            for (int z = (Math.min(a.getZ(), b.getZ()) >> 4); z <= (Math.max(a.getZ(), b.getZ()) >> 4); z++)
+                if (level.getChunkSource().getChunkNow(x, z) == null) return false;
+        return player.pick(reach, 1, false).getType() == HitResult.Type.MISS;
+    }
+
+    private static String key(ResourceLocation item) {
+        return item != null && Riftstrata.ID.equals(item.getNamespace()) ? TARGETS.get(item.getPath()) : null;
+    }
+
+    private static ResourceLocation id(String path) { return new ResourceLocation(Riftstrata.ID, path); }
+
+    private static void tell(ServerPlayer player, String key) {
+        player.displayClientMessage(Component.translatable(TEXT + key), true);
+    }
+
+    @SubscribeEvent
+    public static void tip(ItemTooltipEvent event) {
+        if (key(ForgeRegistries.ITEMS.getKey(event.getItemStack().getItem())) != null)
+            event.getToolTip().add(Component.translatable(TEXT + "tooltip").withStyle(ChatFormatting.DARK_GRAY));
+    }
+}

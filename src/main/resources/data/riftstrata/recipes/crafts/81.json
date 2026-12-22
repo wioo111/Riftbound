@@ -1,0 +1,13 @@
+{
+  "type": "riftstrata:crafts_imbue",
+  "number": 81,
+  "template": {
+    "item": "riftstrata:shadow_scale"
+  },
+  "base": {
+    "item": "minecraft:diamond_leggings"
+  },
+  "addition": {
+    "item": "minecraft:obsidian"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:vex",
+    "minecraft:phantom",
+    {
+      "id": "riftstrata:wraith",
+      "required": false
+    },
+    {
+      "id": "riftstrata:red_clad_ghost",
+      "required": false
+    }
+  ]
+}

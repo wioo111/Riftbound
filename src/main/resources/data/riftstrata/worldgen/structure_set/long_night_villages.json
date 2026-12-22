@@ -1,0 +1,26 @@
+{
+  "structures": [
+    {
+      "structure": "riftstrata:long_night/declining_village",
+      "weight": 1
+    },
+    {
+      "structure": "riftstrata:long_night/lost_village",
+      "weight": 1
+    },
+    {
+      "structure": "riftstrata:long_night/cursed_village",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 48,
+    "separation": 20,
+    "salt": 27320261,
+    "exclusion_zone": {
+      "other_set": "minecraft:villages",
+      "chunk_count": 6
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "exit": 0,
+  "results": [
+    "LN18_DISK_ASSERT 1 cold destination is not loaded BlockPos{x=256, y=220, z=264}",
+    "LN18_DISK_ASSERT 2 cold destination is not loaded BlockPos{x=320, y=220, z=264}",
+    "LN18_DISK_ASSERT 3 cold destination is not loaded BlockPos{x=384, y=220, z=264}",
+    "LN18_DISK_ASSERT 4 real menu prepared for async case 0",
+    "LN18_DISK_ASSERT 5 disk probe actually switched to async state 0",
+    "LN18_DISK_ASSERT 6 unknown district not generated, no movement or cost",
+    "LN18_DISK_ASSERT 7 real menu prepared for async case 1",
+    "LN18_DISK_ASSERT 8 disk probe actually switched to async state 1",
+    "LN18_DISK_ASSERT 9 disk FULL, but actual stored bed removed preserves item",
+    "LN18_DISK_ASSERT 10 real menu prepared for async case 2",
+    "LN18_DISK_ASSERT 11 disk probe actually switched to async state 2",
+    "LN18_DISK_ASSERT 12 disk FULL authentic remote bed return BlockPos{x=320, y=220, z=264}",
+    "LN18_DISK_ASSERT 13 remote command stale token doesn't consume",
+    "LN18_DISK_ASSERT 14 real menu prepared for async case 3",
+    "LN18_DISK_ASSERT 15 disk probe actually switched to async state 3",
+    "LN18_DISK_ASSERT 16 disk FULL authentic remote bed return BlockPos{x=256, y=220, z=264}",
+    "LN18_DISK_ASSERT 17 remote command stale token doesn't consume",
+    "LN18_DISK_PASS 17"
+  ],
+  "sha256": {
+    "observer-console.log": "ccf731af2cceaeb823eba148a6b0b485172dc25f1328637e1ce199f2adfb1181",
+    "longnightefdisk-r2.jar": "7e0781100b326648e414363982ce8cfdde837d55f369e178e893fb4646acd666",
+    "riftstrata-0.18.0-complete.jar": "47510317c2371bc74e57151e179a0e62972efecaf1712133b1df9b79025ef2c5"
+  }
+}

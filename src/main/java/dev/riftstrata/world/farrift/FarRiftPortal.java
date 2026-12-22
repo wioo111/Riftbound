@@ -207,9 +207,15 @@ public final class FarRiftPortal {
         return data.getCompound(ROOT);
     }
 
-    private static boolean isRiftGround(BlockState s) {
+    static boolean isRiftGround(BlockState s) {
         return s.is(Blocks.END_STONE) || s.is(Blocks.SMOOTH_BASALT)
             || s.is(Blocks.COBBLED_DEEPSLATE) || s.is(Blocks.MOSS_BLOCK);
+    }
+
+    static Optional<BlockPos> savedDeparture(ServerPlayer player) {
+        var travel = player.getPersistentData().getCompound(ROOT);
+        return ReturnRoute.relayPaired(travel) && !travel.getBoolean("pending")
+            ? Optional.of(BlockPos.of(travel.getLong("rift_departure"))) : Optional.empty();
     }
 
     private static void tell(ServerPlayer p, String key) {
@@ -262,6 +268,7 @@ public final class FarRiftPortal {
         if (event.phase != TickEvent.Phase.END || !(event.player instanceof ServerPlayer p)) return;
         if (!p.getPersistentData().contains(ROOT, 10) || !state(p).getBoolean("pending")) {
             updraft(p);
+            FarRiftWayfinding.followSavedDeparture(p);
             return;
         }
         var data = state(p);
@@ -307,7 +314,18 @@ public final class FarRiftPortal {
             level.sendParticles(ParticleTypes.REVERSE_PORTAL, at.getX()+.5, at.getY()+1, at.getZ()+.5,
                 14, .33, .48, .33, .07);
             level.playSound(null, at, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, .7f, 1.1f);
-            tell(p, phase.equals("enter") ? "entered" : "returned");
+            if (phase.equals("enter")) {
+                FarRiftWayfinding.arrival(p, at);
+                if (data.contains("gate", net.minecraft.nbt.Tag.TAG_LONG))
+                    dev.riftstrata.encounter.RiftResonance.opened(level.getServer().overworld(), BlockPos.of(data.getLong("gate")));
+            } else {
+                // All committed returns end that journey's resonance; spawn/keyless returns
+                // still keep their original pairing and do not change the travel destination.
+                if (data.contains("gate", net.minecraft.nbt.Tag.TAG_LONG))
+                    dev.riftstrata.encounter.RiftResonance.closed(level, BlockPos.of(data.getLong("gate")));
+                else if (phase.equals("return")) dev.riftstrata.encounter.RiftResonance.closed(level, target);
+                tell(p, "returned");
+            }
         } else if (FarRiftLandingClock.recover(age)) {
             recover(p, level, data, age);
         }
@@ -342,8 +360,13 @@ public final class FarRiftPortal {
         p.teleportTo(target, at.getX()+.5, at.getY(), at.getZ()+.5, p.getYRot(), p.getXRot());
         if (p.serverLevel().dimension().equals(target.dimension())) {
             data.remove("pending");
-            if (target.dimension().equals(Level.OVERWORLD) && !data.getString("phase").equals(KEYLESS_SPAWN))
-                data.putBoolean("pair", false);
+            if (target.dimension().equals(Level.OVERWORLD)) {
+                var phase = data.getString("phase");
+                if (!phase.equals(KEYLESS_SPAWN)) data.putBoolean("pair", false);
+                // A return that safely lands at the emergency destination still ends this journey.
+                if (!phase.equals("enter") && data.contains("gate", net.minecraft.nbt.Tag.TAG_LONG))
+                    dev.riftstrata.encounter.RiftResonance.closed(target, BlockPos.of(data.getLong("gate")));
+            }
             p.fallDistance = 0;
             tell(p, "fallback");
         }
@@ -377,15 +400,43 @@ public final class FarRiftPortal {
         }
     }
 
+    /** Local shard gesture only: inspect a four-block envelope without generating or loading terrain. */
+    public static Optional<BlockPos> nearbyFrame(ServerLevel level, BlockPos feet) {
+        if (!level.dimension().equals(Level.OVERWORLD)) return Optional.empty();
+        BlockPos best = null;
+        double nearest = 16.01;
+        for (BlockPos probe : BlockPos.betweenClosed(feet.offset(-4, -2, -4), feet.offset(4, 2, 4))) {
+            double distance = probe.distSqr(feet);
+            if (distance >= nearest || frameAxis(level, probe).isEmpty()) continue;
+            best = probe.immutable();
+            nearest = distance;
+        }
+        return Optional.ofNullable(best);
+    }
+
+    public enum ResonanceFrame { UNLOADED, DAMAGED, REPAIRED }
+
+    /** Reads only the same finite repaired-ring proof used for actual entry. */
+    public static ResonanceFrame resonanceFrame(ServerLevel level, BlockPos center) {
+        if (!Level.OVERWORLD.equals(level.dimension()) || level.isOutsideBuildHeight(center)
+            || !level.getWorldBorder().isWithinBounds(center)) return ResonanceFrame.DAMAGED;
+        for (BlockPos p : new BlockPos[]{center, center.east(2), center.west(2), center.north(2), center.south(2)}) {
+            if (level.getChunkSource().getChunkNow(p.getX() >> 4,p.getZ() >> 4) == null)
+                return ResonanceFrame.UNLOADED;
+        }
+        var axis = frameAxis(level,center);
+        return axis.isPresent() && repaired(level,center,axis.get()) ? ResonanceFrame.REPAIRED : ResonanceFrame.DAMAGED;
+    }
+
     static Optional<Direction.Axis> frameAxis(ServerLevel level, BlockPos center) {
         return frameAxis(center, pos -> existing(level, pos));
     }
 
     static Optional<Direction.Axis> frameAxis(BlockPos center, Function<BlockPos, BlockState> read) {
         var lodestone = read.apply(center);
+        if (lodestone == null || !lodestone.is(Blocks.LODESTONE)) return Optional.empty();
         var cap = read.apply(center.above(3));
-        if (lodestone == null || !lodestone.is(Blocks.LODESTONE) || cap == null || !cap.is(Blocks.AMETHYST_BLOCK))
-            return Optional.empty();
+        if (cap == null || !cap.is(Blocks.AMETHYST_BLOCK)) return Optional.empty();
         for (Direction.Axis axis : new Direction.Axis[]{Direction.Axis.X, Direction.Axis.Z}) {
             if (cutCopperSupport(read.apply(side(center, axis, -2, 1)))
                 && cutCopperSupport(read.apply(side(center, axis, 2, 1)))) return Optional.of(axis);
@@ -395,7 +446,7 @@ public final class FarRiftPortal {
 
     // The naturally placed cut-copper brackets weather unless a player waxes them.
     // Stairs/slabs and other copper shapes still do not match the original frame.
-    private static boolean cutCopperSupport(BlockState s) {
+    public static boolean cutCopperSupport(BlockState s) {
         return s != null && (s.is(Blocks.CUT_COPPER) || s.is(Blocks.EXPOSED_CUT_COPPER)
             || s.is(Blocks.WEATHERED_CUT_COPPER) || s.is(Blocks.OXIDIZED_CUT_COPPER)
             || s.is(Blocks.WAXED_CUT_COPPER) || s.is(Blocks.WAXED_EXPOSED_CUT_COPPER)

@@ -1,0 +1,52 @@
+{
+  "variants": {
+    "level=0": {
+      "model": "riftstrata:block/starlight_lamp"
+    },
+    "level=1": {
+      "model": "riftstrata:block/starlight_lamp_1"
+    },
+    "level=2": {
+      "model": "riftstrata:block/starlight_lamp_2"
+    },
+    "level=3": {
+      "model": "riftstrata:block/starlight_lamp_3"
+    },
+    "level=4": {
+      "model": "riftstrata:block/starlight_lamp_4"
+    },
+    "level=5": {
+      "model": "riftstrata:block/starlight_lamp_5"
+    },
+    "level=6": {
+      "model": "riftstrata:block/starlight_lamp_6"
+    },
+    "level=7": {
+      "model": "riftstrata:block/starlight_lamp_7"
+    },
+    "level=8": {
+      "model": "riftstrata:block/starlight_lamp_8"
+    },
+    "level=9": {
+      "model": "riftstrata:block/starlight_lamp_9"
+    },
+    "level=10": {
+      "model": "riftstrata:block/starlight_lamp_10"
+    },
+    "level=11": {
+      "model": "riftstrata:block/starlight_lamp_11"
+    },
+    "level=12": {
+      "model": "riftstrata:block/starlight_lamp_12"
+    },
+    "level=13": {
+      "model": "riftstrata:block/starlight_lamp_13"
+    },
+    "level=14": {
+      "model": "riftstrata:block/starlight_lamp_14"
+    },
+    "level=15": {
+      "model": "riftstrata:block/starlight_lamp_15"
+    }
+  }
+}

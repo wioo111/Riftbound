@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "riftstrata:corruption_rock"
+  },
+  "result": "riftstrata:corruption_rock_brick_wall",
+  "count": 1
+}

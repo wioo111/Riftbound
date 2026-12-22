@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "riftstrata:abyss_rock"
+  },
+  "result": "riftstrata:abyss_rock_brick_wall",
+  "count": 1
+}

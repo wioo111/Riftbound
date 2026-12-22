@@ -102,18 +102,21 @@ final class WildWeaponItems {
 
     static final class Bottle extends HintedItem {
         private final boolean corrosion;
-        Bottle(boolean corrosion) { super(new Item.Properties().stacksTo(16)); this.corrosion = corrosion; }
-        @Override public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
-            ItemStack stack = player.getItemInHand(hand);
-            if (!level.isClientSide()) {
-                var bottle = new WildBottle(level, player, stack);
-                bottle.shootFromRotation(player, player.getXRot(), player.getYRot(), -12f, .75f, 1f);
-                if (!level.addFreshEntity(bottle)) return InteractionResultHolder.fail(stack);
-                player.getCooldowns().addCooldown(this, corrosion ? 36 : 28);
-                if (!player.getAbilities().instabuild) stack.shrink(1);
-                level.playSound(null, player.blockPosition(), SoundEvents.SPLASH_POTION_THROW, SoundSource.PLAYERS, .65f, .9f);
-            }
-            return InteractionResultHolder.sidedSuccess(stack, level.isClientSide());
+        Bottle(boolean corrosion) {
+            super(corrosion ? new Item.Properties().stacksTo(16)
+                : new Item.Properties().stacksTo(16).craftRemainder(Items.GLASS_BOTTLE));
+            this.corrosion = corrosion;
+        }
+        /** A brewing stand uses Forge's native recipe remainder path once per ingredient,
+         * not once per brewed bottle. Manually throwing it does not use the recipe remainder. */
+        @Override public boolean hasCraftingRemainingItem(ItemStack stack){return !corrosion;}
+        @Override public ItemStack getCraftingRemainingItem(ItemStack stack){
+            return corrosion?ItemStack.EMPTY:new ItemStack(Items.GLASS_BOTTLE);
+        }
+        @Override public InteractionResultHolder<ItemStack> use(Level level,Player player,InteractionHand hand){
+            var stack=player.getItemInHand(hand);
+            if(!level.isClientSide()&&!WildBottle.throwFrom(level,player,stack,.9f))return InteractionResultHolder.fail(stack);
+            return InteractionResultHolder.sidedSuccess(stack,level.isClientSide());
         }
     }
 }

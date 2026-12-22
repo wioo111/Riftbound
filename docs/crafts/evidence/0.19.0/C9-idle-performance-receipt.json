@@ -1,0 +1,10 @@
+{
+  "version_file": "riftstrata-0.19.0-complete.jar",
+  "sha256": "5b38677fc0136855b24b3bb5d07fd33a27d91c6813d1d28c88a4709f2fc71ae6",
+  "sample": [
+    "LN_PERF_SAMPLE count=400 mean_ms=6.6559 p95_ms=33.9890 max_ms=170.6371 used_heap_peak_mib=879.76 overworld_loaded=2209 avg_ms_from_server=7.5178"
+  ],
+  "gate": "all other game servers exited; 8s settlement and 160-tick warm-up before 400 actual samples",
+  "exit": 0,
+  "log": "a475ff1175c7cde60177b934fc64c82bad144814fe9686c31935cf0db7bc886b"
+}

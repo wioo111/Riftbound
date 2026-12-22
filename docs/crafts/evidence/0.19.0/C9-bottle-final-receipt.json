@@ -1,0 +1,21 @@
+{
+  "candidate_sha256": "5b38677fc0136855b24b3bb5d07fd33a27d91c6813d1d28c88a4709f2fc71ae6",
+  "private_probe_sha256": "a47ada2fdfab6c39a78a79bd90e30554b1f8a314e94b209ca42025f09efb8686",
+  "exit": 0,
+  "verdict": "PASS",
+  "logs": "4128a4048d6f90837c86b73db1568a24070d6af4ffa8bb4209caf0f93e2a2709",
+  "markers": [
+    "CRAFTS5_NATIVE_ASSERT 1 same native Wraith states before impact; no injected invisibility/effect",
+    "CRAFTS5_NATIVE_IMPACT stage=8 contact=BLOCK position=(12.0, 68.5340085994435, 15.537828671065222) age=4 ownerless=true",
+    "CRAFTS5_NATIVE_SALT_STATES wallHit=true nearInvisible=false nearSlowed=true farInvisible=false farSlowed=false actualPlayer=true",
+    "CRAFTS5_NATIVE_ASSERT 2 launched salt actually shatters against solid wall, reveals nearby Wraith but never reaches behind",
+    "CRAFTS5_NATIVE_ASSERT 3 both control zombies have matching real vanilla armor after normal entity ticks: 8.0/8.0",
+    "CRAFTS5_NATIVE_IMPACT stage=10 contact=BLOCK position=(12.0, 68.6107777795741, 15.468793357162891) age=4 ownerless=true",
+    "CRAFTS5_NATIVE_CORROSION_STATES wallHit=true frontBefore=8.0 frontNow=6.4 rearBefore=8.0 rearNow=8.0",
+    "CRAFTS5_NATIVE_ASSERT 4 launched corrosion changes only visible armored target through the original impact handler",
+    "CRAFTS5_NATIVE_IMPACT stage=12 contact=BLOCK position=(12.0, 68.49886457878905, 15.487206977770082) age=4 ownerless=true",
+    "CRAFTS5_NATIVE_ASSERT 5 two real wall contacts do not stack armor corrosion",
+    "CRAFTS5_NATIVE_WINDOW n=59 mean_ms=25.7791 p95_ms=106.4878 max_ms=204.0642 chunks_start=2209 chunks_max=2209 chunks_end=2209 fixture=actual_bottles_with_embedded_player_no_human_client",
+    "CRAFTS5_NATIVE_PASS count=5"
+  ]
+}

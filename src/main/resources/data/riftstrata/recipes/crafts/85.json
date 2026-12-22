@@ -1,0 +1,13 @@
+{
+  "type": "riftstrata:crafts_imbue",
+  "number": 85,
+  "template": {
+    "item": "riftstrata:eidolon_scale"
+  },
+  "base": {
+    "item": "minecraft:trident"
+  },
+  "addition": {
+    "item": "minecraft:prismarine_crystals"
+  }
+}

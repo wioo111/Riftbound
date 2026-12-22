@@ -8,8 +8,20 @@ tools = Path(__file__).resolve().parent
 read_locales(tools.parent / "src/main/resources/assets/riftstrata")
 env = dict(os.environ, PYTHONPATH=str(tools), PYTHONDONTWRITEBYTECODE="1", PYTHONUTF8="1")
 for module in sorted((tools/'bosses').glob('*.py')) + [tools/'survival.py', tools/'progression.py', tools/'generate_magic_cast_art.py', tools/'arrivals.py', tools/'wayfarer_journal.py',
-        tools/'wildlife_assets.py',tools/'wild_relics.py',
+        tools/'wildlife_assets.py',tools/'long_night_creatures.py',tools/'wild_relics.py',tools/'long_night_e_assets.py',tools/'long_night_f_assets.py',
         tools/'generate_wild_weapons.py',tools/'sync_wild_resources.py',
-        tools/'regenerate_wilderness_world.py']:
+        tools/'regenerate_wilderness_world.py',tools/'generate_long_night_villages.py']:
     subprocess.run([sys.executable,str(module)],env=env,check=True)
 subprocess.run([sys.executable,str(tools/'generate_lighthouse_repair_cue.py'),'--write'],env=env,check=True)
+
+# Each crafts generator owns its resource fragment, then central locale integration is applied.
+subprocess.run([sys.executable,str(tools/'generate_crafts_1.py')],env=env,check=True)
+subprocess.run([sys.executable,str(tools/'crafts_2.py')],env=env,check=True)
+subprocess.run([sys.executable,str(tools/'generate_crafts_stonework.py')],env=env,check=True)
+subprocess.run([sys.executable,str(tools/'crafts_4_assets.py')],env=env,check=True)
+subprocess.run([sys.executable,str(tools/'generate_crafts_archaeology.py'),'--write'],env=env,check=True)
+subprocess.run([sys.executable,str(tools/'crafts_9.py')],env=env,check=True)
+subprocess.run([sys.executable,str(tools/'crafts5.py')],env=env,check=True)
+subprocess.run([sys.executable,str(tools/'crafts_smithing.py')],env=env,check=True)
+subprocess.run([sys.executable,str(tools/'generate_crafts_7.py')],env=env,check=True)
+subprocess.run([sys.executable,str(tools/'sync_crafts_resources.py')],env=env,check=True)

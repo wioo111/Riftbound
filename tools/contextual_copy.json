@@ -572,8 +572,8 @@
     "Follow the bubbles to a nearby wreck. Save enough air for the swim back."
   ],
   "riftstrata.world_event.blood.start": [
-    "血月当空，亡灵躁动。可入睡避开。",
-    "Blood Moon rises. The dead stir; sleep to avoid it."
+    "血月升起，荒野有异种出没。入睡可避过。",
+    "The Blood Moon rises. Strange hunters roam; sleep to pass the night."
   ],
   "riftstrata.far_rift.repair": [
     "门环还缺两块哭泣的黑曜石，补好再回来。",
@@ -886,5 +886,273 @@
   "riftstrata.progression.wing_spent": [
     "落地后才能再次冲刺",
     "Land before dashing again."
+  ],
+  "riftstrata.world_event.blood.warn": [
+    "暮色染红，今夜宜早作准备。",
+    "Dusk turns red. Make ready for the night."
+  ],
+  "riftstrata.world_event.blood.deep": [
+    "夜已深，猎群逼近。守住村口或退入屋内。",
+    "The hunters draw near. Guard the village or take shelter."
+  ],
+  "riftstrata.world_event.blood.ebb": [
+    "月色转淡，猎群的势头正在退去。",
+    "The moon pales. The hunt is fading."
+  ],
+  "riftstrata.world_event.blood.end": [
+    "天光将近，血月已退。",
+    "The Blood Moon has passed."
+  ],
+  "riftstrata.direction_cue.report": [
+    "%s · %s，%s",
+    "%s · %s, %s"
+  ],
+  "riftstrata.direction_cue.east": [
+    "向东",
+    "east"
+  ],
+  "riftstrata.direction_cue.southeast": [
+    "向东南",
+    "southeast"
+  ],
+  "riftstrata.direction_cue.south": [
+    "向南",
+    "south"
+  ],
+  "riftstrata.direction_cue.southwest": [
+    "向西南",
+    "southwest"
+  ],
+  "riftstrata.direction_cue.west": [
+    "向西",
+    "west"
+  ],
+  "riftstrata.direction_cue.northwest": [
+    "向西北",
+    "northwest"
+  ],
+  "riftstrata.direction_cue.north": [
+    "向北",
+    "north"
+  ],
+  "riftstrata.direction_cue.northeast": [
+    "向东北",
+    "northeast"
+  ],
+  "riftstrata.direction_cue.here": [
+    "就在此处",
+    "here"
+  ],
+  "riftstrata.direction_cue.level": [
+    "同一高度",
+    "on this level"
+  ],
+  "riftstrata.direction_cue.up": [
+    "往上",
+    "above"
+  ],
+  "riftstrata.direction_cue.down": [
+    "往下",
+    "below"
+  ],
+  "riftstrata.summon_sensing.tooltip": [
+    "潜行对空使用：感应线索",
+    "Sneak-use in air to sense a lead"
+  ],
+  "riftstrata.summon_sensing.sky": [
+    "夜里找露天处，抬头对空使用。",
+    "Find open sky at night; look up and use normally."
+  ],
+  "riftstrata.summon_sensing.end": [
+    "赴末地，用黑曜石和紫珀块搭祭台。",
+    "In the End, build an altar of obsidian and purpur."
+  ],
+  "riftstrata.summon_sensing.overworld": [
+    "这里没有回应。回主世界再试。",
+    "No answer here. Try again in the Overworld."
+  ],
+  "riftstrata.summon_sensing.entrance": [
+    "寻得入口：%s",
+    "Entrance found: %s"
+  ],
+  "riftstrata.summon_sensing.area": [
+    "只感到大致方位：%s",
+    "Area only: %s"
+  ],
+  "riftstrata.summon_sensing.optional": [
+    "%s · 驿站并非召唤所必需",
+    "%s · A station is optional"
+  ],
+  "riftstrata.summon_sensing.target.snow_fields": [
+    "雪地",
+    "snowfields"
+  ],
+  "riftstrata.summon_sensing.fallback.snow_fields": [
+    "沿雪线查找，附近没有可靠回声。",
+    "Follow the snowline; no reliable echo nearby."
+  ],
+  "riftstrata.summon_sensing.target.highlands": [
+    "高地",
+    "highlands"
+  ],
+  "riftstrata.summon_sensing.fallback.highlands": [
+    "找能看见天空的高处，这里没有可靠回声。",
+    "Look for high ground under open sky; no reliable echo here."
+  ],
+  "riftstrata.summon_sensing.target.swamp": [
+    "沼泽",
+    "swamp"
+  ],
+  "riftstrata.summon_sensing.fallback.swamp": [
+    "沿低洼湿地找沼泽，这里没有可靠回声。",
+    "Look for wet lowlands; no reliable echo here."
+  ],
+  "riftstrata.summon_sensing.target.corruption_ravine": [
+    "腐化裂谷",
+    "Corruption ravine"
+  ],
+  "riftstrata.summon_sensing.fallback.corruption_ravine": [
+    "寻找裸露的紫岩，或向村里的制图师问路。",
+    "Look for exposed purple rock or ask a village cartographer."
+  ],
+  "riftstrata.summon_sensing.target.crimson_nest": [
+    "猩红巢域",
+    "Crimson nest"
+  ],
+  "riftstrata.summon_sensing.fallback.crimson_nest": [
+    "留意赤色岩脉，或向村里的制图师问路。",
+    "Look for red veins or ask a village cartographer."
+  ],
+  "riftstrata.summon_sensing.target.deep_sea_trench": [
+    "深海海沟",
+    "deep-sea trench"
+  ],
+  "riftstrata.summon_sensing.fallback.deep_sea_trench": [
+    "先找开阔深洋与水面浮标；下潜要留足换气时间。",
+    "Look for open deep ocean and surface markers. Leave time to breathe."
+  ],
+  "riftstrata.summon_sensing.target.ancient_waystation": [
+    "远古驿站",
+    "ancient waystation"
+  ],
+  "riftstrata.summon_sensing.fallback.ancient_waystation": [
+    "留意残轨和铜柱。驿站并非召唤所必需。",
+    "Look for rail remains and copper posts. A station is optional."
+  ],
+  "riftstrata.summon_sensing.target.far_rift_ring": [
+    "裂隙石环",
+    "Far Rift ring"
+  ],
+  "riftstrata.summon_sensing.fallback.far_rift_ring": [
+    "这段回声消失了。寻找石环和磁石。",
+    "The echo faded. Look for a stone ring and a lodestone."
+  ],
+  "riftstrata.far_rift_wayfinding.arrive": [
+    "落脚处已记下。空手潜行可辨回路",
+    "Your arrival is marked. Sneak empty-handed to find your way back"
+  ],
+  "riftstrata.far_rift_wayfinding.return_close": [
+    "返程口就在附近。用碎片点地；空手须潜行",
+    "Return nearby. Use a shard on the ground, or sneak and use an empty hand"
+  ],
+  "riftstrata.far_rift_wayfinding.return_far": [
+    "原落脚处在这边。沿相连陆地走，勿横跨虚空",
+    "Original footing this way. Follow connected land; do not cross the void"
+  ],
+  "riftstrata.far_rift_wayfinding.return_obstructed": [
+    "原落脚处已变。可试着持碎片潜行点彼岸地面",
+    "The footing changed. Try sneak-using a shard on Far Rift ground"
+  ],
+  "riftstrata.far_rift_wayfinding.border": [
+    "旧落脚处已越界。持碎片潜行点彼岸地面可求退路",
+    "The old footing is past the border. Sneak-use a shard on Far Rift ground"
+  ],
+  "riftstrata.far_rift_wayfinding.no_tower": [
+    "此处无塔镜校准。沿石柱和断桥找路，勿跨虚空。",
+    "No tower lens here. Use pillars and broken bridges as landmarks; do not cross the void."
+  ],
+  "riftstrata.far_rift_wayfinding.no_landmark": [
+    "这边没有已确认的地标。转向再看，沿陆地行走。",
+    "No confirmed landmark in view. Turn and try again; follow solid ground."
+  ],
+  "riftstrata.far_rift_wayfinding.palace": [
+    "金色王庭 · 沿陆地绕行",
+    "Gold palace · follow solid land"
+  ],
+  "riftstrata.far_rift_wayfinding.village": [
+    "青色村落 · 沿陆地绕行",
+    "Turquoise village · follow solid land"
+  ],
+  "riftstrata.far_rift_wayfinding.whale": [
+    "白色鲸骨 · 沿陆地绕行",
+    "White whale bones · follow solid land"
+  ],
+  "riftstrata.far_rift_wayfinding.shipyard": [
+    "蓝色船坞 · 沿陆地绕行",
+    "Blue shipyard · follow solid land"
+  ],
+  "block.riftstrata.long_night.entrance": [
+    "旧村入口",
+    "Old village road"
+  ],
+  "riftstrata.summon_sensing.near.corruption_ravine": [
+    "循紫岩木桩找梯口，循灵魂灯下行",
+    "Look for posts over purple stone; follow the soul lanterns down"
+  ],
+  "riftstrata.summon_sensing.near.crimson_nest": [
+    "循红灯找窄井，沿梯下行，认准回程灯",
+    "Find the red-lit shaft; take the ladder and note the return lights"
+  ],
+  "riftstrata.summon_sensing.near.ancient_waystation": [
+    "沿残轨找铜饰，顺羊毛标记下井",
+    "Follow the old rail and copper trim to the wool-marked ladder"
+  ],
+  "riftstrata.summon_sensing.near.deep_sea_trench": [
+    "先回浮标认准蓝灯；下潜走气泡柱，留足换气时间",
+    "Start at the buoy's blue lights; follow the bubbles and plan your air stops"
+  ],
+  "riftstrata.summon_sensing.near.lost_village": [
+    "沿旧路找钟楼，认准来时的路口",
+    "Follow the old road to the bell tower. Remember your way in."
+  ],
+  "riftstrata.blood_ambience.empty_tower": [
+    "空钟楼传来回响，旧木板轻响。",
+    "An echo in the empty tower; old boards creak."
+  ],
+  "riftstrata.blood_ambience.quiet_homes": [
+    "村人已歇，门内静了下来。",
+    "The villagers are abed. The houses fall quiet."
+  ],
+  "riftstrata.summon_sensing.pending": [
+    "回声尚远。稍等片刻再试。",
+    "The echo has not returned. Try again in a moment."
+  ],
+  "riftstrata.summon_sensing.wall": [
+    "找临熔岩的下界岩岸，站稳再潜行点岸面。",
+    "Find a Nether rock ledge beside lava. Stand safely, then sneak-use on the ledge."
+  ],
+  "riftstrata.summon_sensing.ring_close": [
+    "石环就在附近：先补齐两侧缺口，再持碎片点磁石",
+    "Ring nearby: repair both gaps, then use a shard on the lodestone"
+  ],
+  "riftstrata.direction_cue.horizontal": [
+    "%s · %s",
+    "%s · %s"
+  ],
+  "riftstrata.far_rift_wayfinding.view_open_land": [
+    "沿山脊、河岸望一望。镜中还没有可确认的地标。",
+    "Scan ridgelines and riverbanks. No landmark can be confirmed yet."
+  ],
+  "riftstrata.far_rift_wayfinding.sight_landmark": [
+    "望见地标：%s",
+    "Landmark in view: %s"
+  ],
+  "riftstrata.world_event.blood.quiet": [
+    "猎声暂息，四野安静下来。",
+    "The hunt falls quiet for now."
+  ],
+  "riftstrata.blood_ambience.cursed_lantern": [
+    "入夜后，青灯底下传来低鸣。",
+    "After dark, a low hum rises from the blue lantern."
   ]
 }

@@ -1,0 +1,13 @@
+{
+  "criteria": {
+    "claimed": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "claimed"
+    ]
+  ],
+  "sends_telemetry_event": false
+}

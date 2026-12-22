@@ -133,6 +133,8 @@ public final class Deerclops extends Monster implements GeoEntity, dev.riftstrat
     }
     public boolean isCorpse() { return entityData.get(CORPSE); }
     @Override protected boolean shouldDropLoot() { return !revived && !isCorpse(); }
+    /** Collection rewards share the ordinary death loot contract, including revivals. */
+    public boolean allowsCraftPatternLoot() { return shouldDropLoot(); }
     @Override public boolean shouldDropExperience() { return !revived && !isCorpse(); }
     @Override public void tick() {
         super.tick();

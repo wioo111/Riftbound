@@ -1,0 +1,68 @@
+LN_VILLAGE_REAL_SITE ids=[riftstrata:long_night/cursed_village, riftstrata:long_night/cursed_village] start=107000 mode=full phase=NONE forcedChunks=0
+LN_VILLAGE_REAL_PHASE time=107001 gameTime=51 phase=NONE
+LN_NAT_PLACEMENT id=night_hag count=1 allow=0 pos=MutableBlockPos{x=203, y=63, z=-2667} biome=minecraft:swamp worldTime=107150
+LN_VILLAGE_REAL_PHASE time=107500 gameTime=550 phase=OMEN
+LN_NAT_PLACEMENT id=shriek_wraith count=1 allow=0 pos=MutableBlockPos{x=179, y=-26, z=-2689} biome=minecraft:dripstone_caves worldTime=108040
+LN_NAT_PLACEMENT id=night_hag count=2 allow=0 pos=MutableBlockPos{x=231, y=28, z=-2606} biome=minecraft:swamp worldTime=108831
+LN_VILLAGE_REAL_PHASE time=109000 gameTime=2050 phase=RISING
+LN_VILLAGE_CLOCK_COUNT cap=4 active=0 naturalTime=109150 phase=RISING
+LN_VILLAGE_CLOCK_COUNT cap=4 active=1 naturalTime=109350 phase=RISING
+LN_NAT_PLACEMENT id=night_hag count=3 allow=0 pos=MutableBlockPos{x=209, y=63, z=-2607} biome=minecraft:swamp worldTime=109526
+LN_VILLAGE_CLOCK_COUNT cap=4 active=2 naturalTime=109550 phase=RISING
+LN_VILLAGE_CLOCK_COUNT cap=4 active=2 naturalTime=109750 phase=RISING
+LN_VILLAGE_CLOCK_COUNT cap=4 active=3 naturalTime=109950 phase=RISING
+LN_VILLAGE_CLOCK_COUNT cap=4 active=4 naturalTime=110150 phase=RISING
+LN_VILLAGE_CLOCK_COUNT cap=4 active=4 naturalTime=110350 phase=RISING
+LN_VILLAGE_CLOCK_COUNT cap=4 active=4 naturalTime=110550 phase=RISING
+LN_VILLAGE_CLOCK_COUNT cap=4 active=4 naturalTime=110750 phase=RISING
+LN_VILLAGE_CLOCK_COUNT cap=4 active=4 naturalTime=110950 phase=RISING
+LN_VILLAGE_CLOCK_COUNT cap=4 active=4 naturalTime=111150 phase=RISING
+LN_VILLAGE_CLOCK_COUNT cap=4 active=4 naturalTime=111350 phase=RISING
+LN_VILLAGE_CLOCK_COUNT cap=4 active=4 naturalTime=111550 phase=RISING
+LN_VILLAGE_CLOCK_COUNT cap=4 active=3 naturalTime=111750 phase=RISING
+LN_NAT_PLACEMENT id=mimic count=1 allow=0 pos=MutableBlockPos{x=122, y=65, z=-2721} biome=minecraft:plains worldTime=111846
+LN_VILLAGE_CLOCK_COUNT cap=4 active=4 naturalTime=111950 phase=RISING
+LN_VILLAGE_CLOCK_COUNT cap=4 active=4 naturalTime=112150 phase=RISING
+LN_VILLAGE_CLOCK_COUNT cap=4 active=4 naturalTime=112350 phase=RISING
+LN_VILLAGE_CLOCK_COUNT cap=4 active=3 naturalTime=112550 phase=RISING
+LN_VILLAGE_CLOCK_COUNT cap=4 active=3 naturalTime=112750 phase=RISING
+LN_VILLAGE_CLOCK_COUNT cap=4 active=4 naturalTime=112950 phase=RISING
+LN_VILLAGE_CLOCK_COUNT cap=4 active=4 naturalTime=113150 phase=RISING
+LN_NAT_PLACEMENT id=coffin_revenant count=1 allow=0 pos=MutableBlockPos{x=192, y=64, z=-2709} biome=minecraft:plains worldTime=113221
+LN_VILLAGE_CLOCK_COUNT cap=4 active=3 naturalTime=113350 phase=RISING
+LN_VILLAGE_REAL_PHASE time=113500 gameTime=6550 phase=DEEP
+LN_VILLAGE_CLOCK_COUNT cap=6 active=4 naturalTime=113550 phase=DEEP
+LN_VILLAGE_CLOCK_COUNT cap=6 active=5 naturalTime=113750 phase=DEEP
+LN_VILLAGE_CLOCK_COUNT cap=6 active=6 naturalTime=113950 phase=DEEP
+LN_VILLAGE_CLOCK_COUNT cap=6 active=6 naturalTime=114150 phase=DEEP
+LN_VILLAGE_CLOCK_COUNT cap=6 active=5 naturalTime=114350 phase=DEEP
+LN_VILLAGE_CLOCK_COUNT cap=6 active=6 naturalTime=114550 phase=DEEP
+LN_VILLAGE_CLOCK_COUNT cap=6 active=4 naturalTime=114750 phase=DEEP
+LN_VILLAGE_CLOCK_COUNT cap=6 active=4 naturalTime=114950 phase=DEEP
+LN_VILLAGE_CLOCK_COUNT cap=6 active=6 naturalTime=115150 phase=DEEP
+LN_VILLAGE_CLOCK_COUNT cap=6 active=5 naturalTime=115350 phase=DEEP
+LN_VILLAGE_CLOCK_COUNT cap=6 active=6 naturalTime=115550 phase=DEEP
+LN_VILLAGE_CLOCK_COUNT cap=6 active=5 naturalTime=115750 phase=DEEP
+LN_VILLAGE_CLOCK_COUNT cap=6 active=6 naturalTime=115950 phase=DEEP
+LN_VILLAGE_CLOCK_COUNT cap=6 active=5 naturalTime=116150 phase=DEEP
+LN_VILLAGE_CLOCK_COUNT cap=6 active=5 naturalTime=116350 phase=DEEP
+LN_VILLAGE_CLOCK_COUNT cap=6 active=6 naturalTime=116550 phase=DEEP
+LN_VILLAGE_CLOCK_COUNT cap=6 active=6 naturalTime=116750 phase=DEEP
+LN_VILLAGE_CLOCK_COUNT cap=6 active=6 naturalTime=116950 phase=DEEP
+LN_VILLAGE_CLOCK_COUNT cap=6 active=6 naturalTime=117150 phase=DEEP
+LN_VILLAGE_CLOCK_COUNT cap=6 active=5 naturalTime=117350 phase=DEEP
+LN_VILLAGE_CLOCK_COUNT cap=6 active=6 naturalTime=117550 phase=DEEP
+LN_VILLAGE_CLOCK_COUNT cap=6 active=6 naturalTime=117750 phase=DEEP
+LN_VILLAGE_CLOCK_COUNT cap=6 active=5 naturalTime=117950 phase=DEEP
+LN_VILLAGE_REAL_PHASE time=118000 gameTime=11050 phase=EBB
+LN_VILLAGE_REAL_PHASE time=119500 gameTime=12550 phase=NONE
+LN_VILLAGE_CLOCK_COMPLETE mode=full trueVillage=true dayTime=119600 phase=NONE phaseTransitions=6 normalTickSteps=12600 clockJumps=0 sharedTwoPlayerSamples=450 peak=6 capViolations=0 slept=false
+LN_NAT_TOTAL coffin_revenant [1, 0, 0, 0, 0] fields=placement,allowed,natural_finalize,natural_join,event_finalize
+LN_NAT_TOTAL drowner [0, 0, 0, 0, 0] fields=placement,allowed,natural_finalize,natural_join,event_finalize
+LN_NAT_TOTAL mimic [1, 0, 0, 0, 0] fields=placement,allowed,natural_finalize,natural_join,event_finalize
+LN_NAT_TOTAL night_hag [4, 0, 0, 0, 0] fields=placement,allowed,natural_finalize,natural_join,event_finalize
+LN_NAT_TOTAL shriek_wraith [1, 0, 0, 0, 0] fields=placement,allowed,natural_finalize,natural_join,event_finalize
+LN_NAT_TOTAL wendigo [0, 0, 0, 0, 0] fields=placement,allowed,natural_finalize,natural_join,event_finalize
+LN_NAT_TOTAL werewolf [0, 0, 0, 0, 0] fields=placement,allowed,natural_finalize,natural_join,event_finalize
+LN_NAT_TOTAL wraith [0, 0, 0, 0, 0] fields=placement,allowed,natural_finalize,natural_join,event_finalize
+LN_NAT_COMPLETE biomeTables={coffin_revenant=9, drowner=5, mimic=9, night_hag=10, shriek_wraith=3, wendigo=6, werewolf=6, wraith=4} eventJoined=0 sharedMultiplayerChecks=450 peak=6

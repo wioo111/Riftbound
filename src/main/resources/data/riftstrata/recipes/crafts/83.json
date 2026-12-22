@@ -1,0 +1,13 @@
+{
+  "type": "riftstrata:crafts_imbue",
+  "number": 83,
+  "template": {
+    "item": "riftstrata:neural_tissue"
+  },
+  "base": {
+    "item": "minecraft:shield"
+  },
+  "addition": {
+    "item": "minecraft:ender_pearl"
+  }
+}

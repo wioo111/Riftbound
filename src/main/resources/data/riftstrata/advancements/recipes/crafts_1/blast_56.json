@@ -1,0 +1,34 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "input": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "riftstrata:armor_piercing_arrow"
+            ]
+          }
+        ]
+      }
+    },
+    "known": {
+      "trigger": "minecraft:recipe_unlocked",
+      "conditions": {
+        "recipe": "riftstrata:crafts_1/blast_56"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "input",
+      "known"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "riftstrata:crafts_1/blast_56"
+    ]
+  }
+}

@@ -25,6 +25,10 @@ final class EncounterSavedData extends SavedData {
         return level.getDataStorage().computeIfAbsent(EncounterSavedData::load, EncounterSavedData::new, key);
     }
 
+    static EncounterSavedData peek(ServerLevel level, String key) {
+        return level.getDataStorage().get(EncounterSavedData::load, key);
+    }
+
     private static EncounterSavedData load(CompoundTag tag) {
         var data = new EncounterSavedData();
         if (tag.hasUUID("Owner")) data.owner = tag.getUUID("Owner");

@@ -1,0 +1,16 @@
+{
+  "zh_cn": {
+    "riftstrata.long_night.trail.wood_site": "先认路。附近的旧建筑值得看一眼。",
+    "riftstrata.long_night.trail.wood_local": "白天认地形，入夜前记好回路；有望远镜就登高远眺。",
+    "riftstrata.long_night.trail.miner": "矿道附近有动静，留意敲击从哪边传来。",
+    "riftstrata.long_night.trail.mine_site": "这片岩层挨着旧建筑。找人工砌石，别急着直挖下去。",
+    "riftstrata.long_night.trail.mine_local": "先沿天然洞口探路，用火把记下回头的方向。"
+  },
+  "en_us": {
+    "riftstrata.long_night.trail.wood_site": "Take your bearings. There are ruins nearby.",
+    "riftstrata.long_night.trail.wood_local": "Mark the way home before dark. Scout from high ground with a spyglass.",
+    "riftstrata.long_night.trail.miner": "Something moves near this shaft. Listen for the tapping.",
+    "riftstrata.long_night.trail.mine_site": "There is old masonry nearby. Look for worked stone before digging down.",
+    "riftstrata.long_night.trail.mine_local": "Follow a natural opening and use torches to mark the way back."
+  }
+}

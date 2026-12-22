@@ -24,16 +24,27 @@ public final class WildArrow extends AbstractArrow {
     enum Kind { RINGING, SILVERLIGHT, PIERCING }
     private static final EntityDataAccessor<Byte> KIND = SynchedEntityData.defineId(WildArrow.class, EntityDataSerializers.BYTE);
     private boolean rang;
+    private boolean dispenserShot;
 
     WildArrow(EntityType<? extends WildArrow> type, Level level) { super(type, level); }
     WildArrow(Level level, LivingEntity owner, Kind kind) {
         super(WildWeapons.ARROW.get(), owner, level);
         entityData.set(KIND, (byte) kind.ordinal());
     }
+    static WildArrow dispensed(ServerLevel level, Vec3 at, Kind kind) {
+        var shot = new WildArrow(WildWeapons.ARROW.get(), level);
+        shot.setPos(at.x, at.y, at.z);
+        shot.entityData.set(KIND, (byte) kind.ordinal());
+        shot.pickup = Pickup.ALLOWED;
+        shot.dispenserShot = true;
+        return shot;
+    }
+    boolean isDispenserShot() { return dispenserShot && getOwner() == null; }
     @Override protected void defineSynchedData() {
         super.defineSynchedData();
         entityData.define(KIND, (byte) 0);
     }
+    public boolean isSilverlight() { return kind() == Kind.SILVERLIGHT; }
     Kind kind() {
         int value = entityData.get(KIND);
         return value == 1 ? Kind.SILVERLIGHT : value == 2 ? Kind.PIERCING : Kind.RINGING;
@@ -65,10 +76,12 @@ public final class WildArrow extends AbstractArrow {
         super.addAdditionalSaveData(tag);
         tag.putByte("Kind", entityData.get(KIND));
         tag.putBoolean("Rang", rang);
+        tag.putBoolean("DispenserShot", dispenserShot);
     }
     @Override public void readAdditionalSaveData(CompoundTag tag) {
         super.readAdditionalSaveData(tag);
         entityData.set(KIND, tag.getByte("Kind"));
         rang = tag.getBoolean("Rang");
+        dispenserShot = tag.getBoolean("DispenserShot");
     }
 }

@@ -1,0 +1,290 @@
+2026-12-22 12:33:04,851 main WARN Advanced terminal features are not available in this environment
+[12:33:05] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeserver, --fml.forgeVersion, 47.3.0, --fml.mcVersion, 1.20.1, --fml.forgeGroup, net.minecraftforge, --fml.mcpVersion, 20230612.114412, nogui]
+[12:33:05] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher 10.0.9+10.0.9+main.dcd20f30 starting: java version 17.0.21.1 by Eclipse Adoptium; OS Linux arch amd64 version 6.18.64
+[12:33:05] [main/WARN] [ne.mi.fm.lo.FMLConfig/CORE]: Configuration file /workspace/scratch/8b668d397669/ln-runtime/crafts3-c4-r2/config/fml.toml is not correct. Correcting
+[12:33:05] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowSkipGLVersions] was corrected from null to []
+[12:33:05] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowSquir] was corrected from null to false
+[12:33:05] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowShowCPU] was corrected from null to false
+[12:33:05] [main/INFO] [ne.mi.fm.lo.ImmediateWindowHandler/]: ImmediateWindowProvider not loading because launch target is forgeserver
+[12:33:05] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.5 Source=union:/workspace/scratch/8b668d397669/ln-runtime/crafts3-c4-r2/libraries/org/spongepowered/mixin/0.8.5/mixin-0.8.5.jar%2365!/ Service=ModLauncher Env=SERVER
+[12:33:06] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /workspace/scratch/8b668d397669/ln-runtime/crafts3-c4-r2/libraries/net/minecraftforge/fmlcore/1.20.1-47.3.0/fmlcore-1.20.1-47.3.0.jar is missing mods.toml file
+[12:33:06] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /workspace/scratch/8b668d397669/ln-runtime/crafts3-c4-r2/libraries/net/minecraftforge/javafmllanguage/1.20.1-47.3.0/javafmllanguage-1.20.1-47.3.0.jar is missing mods.toml file
+[12:33:06] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /workspace/scratch/8b668d397669/ln-runtime/crafts3-c4-r2/libraries/net/minecraftforge/lowcodelanguage/1.20.1-47.3.0/lowcodelanguage-1.20.1-47.3.0.jar is missing mods.toml file
+[12:33:06] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /workspace/scratch/8b668d397669/ln-runtime/crafts3-c4-r2/libraries/net/minecraftforge/mclanguage/1.20.1-47.3.0/mclanguage-1.20.1-47.3.0.jar is missing mods.toml file
+[12:33:06] [main/INFO] [ne.mi.fm.lo.mo.JarInJarDependencyLocator/]: Found 2 dependencies adding them to mods collection
+[12:33:08] [main/INFO] [mixin/]: Compatibility level set to JAVA_17
+[12:33:08] [main/INFO] [cp.mo.mo.LaunchServiceHandler/MODLAUNCHER]: Launching target 'forgeserver' with arguments [nogui]
+[12:33:18] [modloading-worker-0/INFO] [ne.mi.co.ForgeMod/FORGEMOD]: Forge mod loading, version 47.3.0, for MC 1.20.1 with MCP 20230612.114412
+[12:33:18] [modloading-worker-0/INFO] [ne.mi.co.MinecraftForge/FORGE]: MinecraftForge v47.3.0 Initialized
+[12:33:24] [Forge Version Check/INFO] [ne.mi.fm.VersionChecker/]: [forge] Starting version check at https://files.minecraftforge.net/net/minecraftforge/forge/promotions_slim.json
+[12:33:24] [Forge Version Check/WARN] [ne.mi.fm.VersionChecker/]: Failed to process update information
+java.net.ConnectException: null
+	at jdk.internal.net.http.HttpClientImpl.send(HttpClientImpl.java:900) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientFacade.send(HttpClientFacade.java:133) ~[java.net.http:?] {}
+	at net.minecraftforge.fml.VersionChecker$1.openUrlString(VersionChecker.java:139) ~[fmlcore-1.20.1-47.3.0.jar%23108!/:?] {}
+	at net.minecraftforge.fml.VersionChecker$1.process(VersionChecker.java:177) ~[fmlcore-1.20.1-47.3.0.jar%23108!/:?] {}
+	at java.lang.Iterable.forEach(Iterable.java:75) ~[?:?] {}
+	at net.minecraftforge.fml.VersionChecker$1.run(VersionChecker.java:114) ~[fmlcore-1.20.1-47.3.0.jar%23108!/:?] {}
+Caused by: java.net.ConnectException
+	at jdk.internal.net.http.common.Utils.toConnectException(Utils.java:1107) ~[java.net.http:?] {}
+	at jdk.internal.net.http.PlainHttpConnection.connectAsync(PlainHttpConnection.java:203) ~[java.net.http:?] {}
+	at jdk.internal.net.http.AsyncSSLConnection.connectAsync(AsyncSSLConnection.java:56) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Http2Connection.createAsync(Http2Connection.java:450) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Http2ClientImpl.getConnectionFor(Http2ClientImpl.java:133) ~[java.net.http:?] {}
+	at jdk.internal.net.http.ExchangeImpl.get(ExchangeImpl.java:98) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.establishExchange(Exchange.java:374) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsyncImpl0(Exchange.java:567) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsyncImpl(Exchange.java:411) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsync(Exchange.java:403) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsyncImpl(MultiExchange.java:431) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.lambda$responseAsyncImpl$7(MultiExchange.java:473) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture.uniHandle(CompletableFuture.java:934) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.uniHandleStage(CompletableFuture.java:950) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.handle(CompletableFuture.java:2340) ~[?:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsyncImpl(MultiExchange.java:463) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.lambda$responseAsync0$2(MultiExchange.java:351) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture$UniCompose.tryFire(CompletableFuture.java:1150) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.postComplete(CompletableFuture.java:510) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1773) ~[?:?] {}
+	at jdk.internal.net.http.HttpClientImpl$DelegatingExecutor.execute(HttpClientImpl.java:174) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture.completeAsync(CompletableFuture.java:2673) ~[?:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsync(MultiExchange.java:304) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientImpl.sendAsync(HttpClientImpl.java:991) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientImpl.send(HttpClientImpl.java:878) ~[java.net.http:?] {}
+	... 5 more
+Caused by: java.nio.channels.UnresolvedAddressException
+	at sun.nio.ch.Net.checkAddress(Net.java:159) ~[?:?] {}
+	at sun.nio.ch.Net.checkAddress(Net.java:167) ~[?:?] {}
+	at sun.nio.ch.SocketChannelImpl.checkRemote(SocketChannelImpl.java:816) ~[?:?] {}
+	at sun.nio.ch.SocketChannelImpl.connect(SocketChannelImpl.java:839) ~[?:?] {}
+	at jdk.internal.net.http.PlainHttpConnection.lambda$connectAsync$0(PlainHttpConnection.java:187) ~[java.net.http:?] {}
+	at java.security.AccessController.doPrivileged(AccessController.java:569) ~[?:?] {}
+	at jdk.internal.net.http.PlainHttpConnection.connectAsync(PlainHttpConnection.java:189) ~[java.net.http:?] {}
+	at jdk.internal.net.http.AsyncSSLConnection.connectAsync(AsyncSSLConnection.java:56) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Http2Connection.createAsync(Http2Connection.java:450) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Http2ClientImpl.getConnectionFor(Http2ClientImpl.java:133) ~[java.net.http:?] {}
+	at jdk.internal.net.http.ExchangeImpl.get(ExchangeImpl.java:98) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.establishExchange(Exchange.java:374) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsyncImpl0(Exchange.java:567) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsyncImpl(Exchange.java:411) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsync(Exchange.java:403) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsyncImpl(MultiExchange.java:431) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.lambda$responseAsyncImpl$7(MultiExchange.java:473) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture.uniHandle(CompletableFuture.java:934) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.uniHandleStage(CompletableFuture.java:950) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.handle(CompletableFuture.java:2340) ~[?:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsyncImpl(MultiExchange.java:463) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.lambda$responseAsync0$2(MultiExchange.java:351) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture$UniCompose.tryFire(CompletableFuture.java:1150) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.postComplete(CompletableFuture.java:510) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1773) ~[?:?] {}
+	at jdk.internal.net.http.HttpClientImpl$DelegatingExecutor.execute(HttpClientImpl.java:174) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture.completeAsync(CompletableFuture.java:2673) ~[?:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsync(MultiExchange.java:304) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientImpl.sendAsync(HttpClientImpl.java:991) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientImpl.send(HttpClientImpl.java:878) ~[java.net.http:?] {}
+	... 5 more
+[12:33:33] [main/INFO] [mojang/YggdrasilAuthenticationService]: Environment: authHost='https://authserver.mojang.com', accountsHost='https://api.mojang.com', sessionHost='https://sessionserver.mojang.com', servicesHost='https://api.minecraftservices.com', name='PROD'
+[12:33:33] [Yggdrasil Key Fetcher/ERROR] [mojang/YggdrasilServicesKeyInfo]: Failed to request yggdrasil public key
+com.mojang.authlib.exceptions.AuthenticationUnavailableException: Cannot contact authentication server
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:119) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:91) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilServicesKeyInfo.fetch(YggdrasilServicesKeyInfo.java:94) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilServicesKeyInfo.lambda$get$1(YggdrasilServicesKeyInfo.java:81) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:539) ~[?:?] {}
+	at java.util.concurrent.FutureTask.runAndReset(FutureTask.java:305) ~[?:?] {}
+	at java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:305) ~[?:?] {}
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136) ~[?:?] {}
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635) ~[?:?] {}
+	at java.lang.Thread.run(Thread.java:840) ~[?:?] {}
+Caused by: java.net.UnknownHostException: api.minecraftservices.com
+	at sun.nio.ch.NioSocketImpl.connect(NioSocketImpl.java:572) ~[?:?] {}
+	at java.net.SocksSocketImpl.connect(SocksSocketImpl.java:351) ~[?:?] {}
+	at java.net.Socket.connect(Socket.java:633) ~[?:?] {}
+	at sun.security.ssl.SSLSocketImpl.connect(SSLSocketImpl.java:304) ~[?:?] {}
+	at sun.net.NetworkClient.doConnect(NetworkClient.java:178) ~[?:?] {}
+	at sun.net.www.http.HttpClient.openServer(HttpClient.java:541) ~[?:?] {}
+	at sun.net.www.http.HttpClient.openServer(HttpClient.java:646) ~[?:?] {}
+	at sun.net.www.protocol.https.HttpsClient.<init>(HttpsClient.java:267) ~[?:?] {}
+	at sun.net.www.protocol.https.HttpsClient.New(HttpsClient.java:381) ~[?:?] {}
+	at sun.net.www.protocol.https.AbstractDelegateHttpsURLConnection.getNewHttpClient(AbstractDelegateHttpsURLConnection.java:196) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.plainConnect0(HttpURLConnection.java:1310) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.plainConnect(HttpURLConnection.java:1151) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.connect(HttpURLConnection.java:1080) ~[?:?] {}
+	at sun.net.www.protocol.https.AbstractDelegateHttpsURLConnection.connect(AbstractDelegateHttpsURLConnection.java:181) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.getInputStream0(HttpURLConnection.java:1719) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.getInputStream(HttpURLConnection.java:1644) ~[?:?] {}
+	at sun.net.www.protocol.https.HttpsURLConnectionImpl.getInputStream(HttpsURLConnectionImpl.java:224) ~[?:?] {}
+	at com.mojang.authlib.HttpAuthenticationService.performGetRequest(HttpAuthenticationService.java:140) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:96) ~[authlib-4.0.43.jar%2375!/:?] {}
+	... 9 more
+[12:33:34] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:block: Object did not get ID it asked for. Name: riftstrata:ward_candle Expected: 1037 Got: 1039
+[12:33:34] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:item: Object did not get ID it asked for. Name: riftstrata:ward_candle Expected: 1335 Got: 1405
+[12:33:34] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:item: Object did not get ID it asked for. Name: riftstrata:frost_bottle Expected: 1336 Got: 1406
+[12:33:34] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:mob_effect: Object did not get ID it asked for. Name: riftstrata:spirit_sight Expected: 0 Got: 38
+[12:33:34] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:mob_effect: Object did not get ID it asked for. Name: riftstrata:warmth Expected: 34 Got: 39
+[12:33:34] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:mob_effect: Object did not get ID it asked for. Name: riftstrata:steadfast Expected: 35 Got: 40
+[12:33:34] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:mob_effect: Object did not get ID it asked for. Name: riftstrata:hunter_sight Expected: 36 Got: 41
+[12:33:34] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:mob_effect: Object did not get ID it asked for. Name: riftstrata:purity Expected: 37 Got: 42
+[12:33:34] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:mob_effect: Object did not get ID it asked for. Name: riftstrata:deep_dive Expected: 38 Got: 43
+[12:33:34] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:mob_effect: Object did not get ID it asked for. Name: riftstrata:blood_fury Expected: 39 Got: 44
+[12:33:34] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:potion: Object did not get ID it asked for. Name: riftstrata:spirit_sight Expected: 43 Got: 51
+[12:33:34] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:potion: Object did not get ID it asked for. Name: riftstrata:long_spirit_sight Expected: 44 Got: 52
+[12:33:34] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:potion: Object did not get ID it asked for. Name: riftstrata:warmth Expected: 45 Got: 53
+[12:33:34] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:potion: Object did not get ID it asked for. Name: riftstrata:long_warmth Expected: 46 Got: 54
+[12:33:34] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:potion: Object did not get ID it asked for. Name: riftstrata:steadfast Expected: 47 Got: 55
+[12:33:34] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:potion: Object did not get ID it asked for. Name: riftstrata:long_steadfast Expected: 48 Got: 56
+[12:33:34] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:potion: Object did not get ID it asked for. Name: riftstrata:strong_steadfast Expected: 49 Got: 57
+[12:33:34] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:potion: Object did not get ID it asked for. Name: riftstrata:hunter_sight Expected: 50 Got: 58
+[12:33:34] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:potion: Object did not get ID it asked for. Name: riftstrata:long_hunter_sight Expected: 51 Got: 59
+[12:33:34] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:potion: Object did not get ID it asked for. Name: riftstrata:purity Expected: 52 Got: 60
+[12:33:34] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:potion: Object did not get ID it asked for. Name: riftstrata:deep_dive Expected: 53 Got: 61
+[12:33:34] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:potion: Object did not get ID it asked for. Name: riftstrata:long_deep_dive Expected: 54 Got: 62
+[12:33:34] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:potion: Object did not get ID it asked for. Name: riftstrata:strong_deep_dive Expected: 55 Got: 63
+[12:33:34] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:potion: Object did not get ID it asked for. Name: riftstrata:blood_fury Expected: 56 Got: 64
+[12:33:34] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:potion: Object did not get ID it asked for. Name: riftstrata:long_blood_fury Expected: 57 Got: 65
+[12:33:34] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:potion: Object did not get ID it asked for. Name: riftstrata:strong_blood_fury Expected: 58 Got: 66
+[12:33:41] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/workspace/scratch/8b668d397669/ln-runtime/crafts3-c4-r2/libraries/net/minecraft/server/1.20.1-20230612.114412/server-1.20.1-20230612.114412-srg.jar%23107!/assets/.mcassetsroot' uses unexpected schema
+[12:33:41] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/workspace/scratch/8b668d397669/ln-runtime/crafts3-c4-r2/libraries/net/minecraft/server/1.20.1-20230612.114412/server-1.20.1-20230612.114412-srg.jar%23107!/data/.mcassetsroot' uses unexpected schema
+[12:33:42] [main/WARN] [minecraft/Pack]: Missing metadata in pack mod:riftcraftsstoneqa
+[12:33:42] [main/WARN] [minecraft/Pack]: Missing metadata in pack mod:riftcraftscollectionsqa
+[12:33:42] [main/WARN] [minecraft/MinecraftServer]: Missing data pack mod:riftcraftsstoneqa
+[12:33:42] [main/WARN] [minecraft/MinecraftServer]: Missing data pack mod:riftcraftscollectionsqa
+[12:33:51] [main/INFO] [minecraft/RecipeManager]: Loaded 7 recipes
+[12:33:51] [main/INFO] [minecraft/AdvancementList]: Loaded 1421 advancements
+[12:33:52] [Server thread/INFO] [minecraft/DedicatedServer]: Starting minecraft server version 1.20.1
+[12:33:52] [Server thread/INFO] [minecraft/DedicatedServer]: Loading properties
+[12:33:52] [Server thread/INFO] [minecraft/DedicatedServer]: Default game type: SURVIVAL
+[12:33:52] [Server thread/INFO] [minecraft/MinecraftServer]: Generating keypair
+[12:33:53] [Server thread/INFO] [minecraft/DedicatedServer]: Starting Minecraft server on 127.0.0.1:56307
+[12:33:53] [Server thread/INFO] [minecraft/ServerConnectionListener]: Using epoll channel type
+[12:33:53] [Server thread/WARN] [io.ne.ut.in.MacAddressUtil/]: Failed to find a usable hardware address from the network interfaces; using random bytes: ce:6d:14:2d:d3:ff:36:bb
+[12:33:53] [Server thread/WARN] [minecraft/DedicatedServer]: **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[12:33:53] [Server thread/WARN] [minecraft/DedicatedServer]: The server will make no attempt to authenticate usernames. Beware.
+[12:33:53] [Server thread/WARN] [minecraft/DedicatedServer]: While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
+[12:33:53] [Server thread/WARN] [minecraft/DedicatedServer]: To change this, set "online-mode" to "true" in the server.properties file.
+[12:33:53] [Server thread/INFO] [minecraft/DedicatedServer]: Preparing level "Crafts3Synthetic"
+[12:33:53] [Server thread/INFO] [minecraft/MinecraftServer]: Preparing start region for dimension minecraft:overworld
+[12:34:05] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[12:34:05] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[12:34:05] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[12:34:05] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[12:34:05] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[12:34:05] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[12:34:05] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[12:34:05] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[12:34:05] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[12:34:05] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[12:34:05] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[12:34:05] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[12:34:05] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[12:34:05] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[12:34:05] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[12:34:05] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[12:34:05] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[12:34:05] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[12:34:05] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[12:34:05] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[12:34:05] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[12:34:05] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[12:34:05] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[12:34:05] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[12:34:05] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[12:34:06] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[12:34:06] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[12:34:07] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[12:34:07] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[12:34:08] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[12:34:08] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[12:34:09] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[12:34:09] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[12:34:10] [Server thread/INFO] [minecraft/LoggerChunkProgressListener]: Time elapsed: 16952 ms
+[12:34:10] [Server thread/INFO] [minecraft/DedicatedServer]: Done (17.318s)! For help, type "help"
+[12:34:10] [LanServerPinger #1/WARN] [minecraft/LanServerPinger]: LanServerPinger: Network is unreachable
+[12:34:10] [Server thread/INFO] [ne.mi.se.pe.PermissionAPI/]: Successfully initialized permission handler forge:default_handler
+CRAFTS9_NATIVE_ASSERT 1 native tagged loom selector crown
+CRAFTS9_NATIVE_ASSERT 2 native click accepted crown
+CRAFTS9_NATIVE_ASSERT 3 native banner contains motif crown
+CRAFTS9_NATIVE_ASSERT 4 native saved pattern hash round trip crown
+CRAFTS9_NATIVE_ASSERT 5 native loom takes 1 flag/dye and retains pattern crown
+CRAFTS9_NATIVE_ASSERT 6 native tagged loom selector gaze
+CRAFTS9_NATIVE_ASSERT 7 native click accepted gaze
+CRAFTS9_NATIVE_ASSERT 8 native banner contains motif gaze
+CRAFTS9_NATIVE_ASSERT 9 native saved pattern hash round trip gaze
+CRAFTS9_NATIVE_ASSERT 10 native loom takes 1 flag/dye and retains pattern gaze
+CRAFTS9_NATIVE_ASSERT 11 native tagged loom selector winter_horn
+CRAFTS9_NATIVE_ASSERT 12 native click accepted winter_horn
+CRAFTS9_NATIVE_ASSERT 13 native banner contains motif winter_horn
+CRAFTS9_NATIVE_ASSERT 14 native saved pattern hash round trip winter_horn
+CRAFTS9_NATIVE_ASSERT 15 native loom takes 1 flag/dye and retains pattern winter_horn
+CRAFTS9_NATIVE_ASSERT 16 native tagged loom selector ring_serpent
+CRAFTS9_NATIVE_ASSERT 17 native click accepted ring_serpent
+CRAFTS9_NATIVE_ASSERT 18 native banner contains motif ring_serpent
+CRAFTS9_NATIVE_ASSERT 19 native saved pattern hash round trip ring_serpent
+CRAFTS9_NATIVE_ASSERT 20 native loom takes 1 flag/dye and retains pattern ring_serpent
+CRAFTS9_NATIVE_ASSERT 21 native tagged loom selector veins
+CRAFTS9_NATIVE_ASSERT 22 native click accepted veins
+CRAFTS9_NATIVE_ASSERT 23 native banner contains motif veins
+CRAFTS9_NATIVE_ASSERT 24 native saved pattern hash round trip veins
+CRAFTS9_NATIVE_ASSERT 25 native loom takes 1 flag/dye and retains pattern veins
+CRAFTS9_NATIVE_ASSERT 26 native tagged loom selector gear
+CRAFTS9_NATIVE_ASSERT 27 native click accepted gear
+CRAFTS9_NATIVE_ASSERT 28 native banner contains motif gear
+CRAFTS9_NATIVE_ASSERT 29 native saved pattern hash round trip gear
+CRAFTS9_NATIVE_ASSERT 30 native loom takes 1 flag/dye and retains pattern gear
+CRAFTS9_NATIVE_ASSERT 31 native tagged loom selector deep_tide
+CRAFTS9_NATIVE_ASSERT 32 native click accepted deep_tide
+CRAFTS9_NATIVE_ASSERT 33 native banner contains motif deep_tide
+CRAFTS9_NATIVE_ASSERT 34 native saved pattern hash round trip deep_tide
+CRAFTS9_NATIVE_ASSERT 35 native loom takes 1 flag/dye and retains pattern deep_tide
+CRAFTS9_NATIVE_ASSERT 36 native tagged loom selector moonwheel
+CRAFTS9_NATIVE_ASSERT 37 native click accepted moonwheel
+CRAFTS9_NATIVE_ASSERT 38 native banner contains motif moonwheel
+CRAFTS9_NATIVE_ASSERT 39 native saved pattern hash round trip moonwheel
+CRAFTS9_NATIVE_ASSERT 40 native loom takes 1 flag/dye and retains pattern moonwheel
+CRAFTS9_NATIVE_ASSERT 41 existing flower template usable
+CRAFTS9_NATIVE_ASSERT 42 native banner copy retains original
+CRAFTS9_NATIVE_ASSERT 43 native shield receives same pattern
+CRAFTS9_NATIVE_ASSERT 44 native disc consumed exactly once and plays record_snowline
+CRAFTS9_NATIVE_ASSERT 45 native jukebox comparator/duration/sound record_snowline
+CRAFTS9_NATIVE_ASSERT 46 native empty hopper accepts this record record_snowline
+CRAFTS9_NATIVE_ASSERT 47 native full hopper rejects this record record_snowline
+CRAFTS9_NATIVE_ASSERT 48 native duration stops without destroying disc
+CRAFTS9_NATIVE_ASSERT 49 native eject stops and returns same disc once record_snowline
+CRAFTS9_NATIVE_ASSERT 50 native disc consumed exactly once and plays record_last_bell
+CRAFTS9_NATIVE_ASSERT 51 native jukebox comparator/duration/sound record_last_bell
+CRAFTS9_NATIVE_ASSERT 52 native empty hopper accepts this record record_last_bell
+CRAFTS9_NATIVE_ASSERT 53 native full hopper rejects this record record_last_bell
+CRAFTS9_NATIVE_ASSERT 54 native eject stops and returns same disc once record_last_bell
+CRAFTS9_NATIVE_ASSERT 55 native disc consumed exactly once and plays record_purple_earth
+CRAFTS9_NATIVE_ASSERT 56 native jukebox comparator/duration/sound record_purple_earth
+CRAFTS9_NATIVE_ASSERT 57 native empty hopper accepts this record record_purple_earth
+CRAFTS9_NATIVE_ASSERT 58 native full hopper rejects this record record_purple_earth
+CRAFTS9_NATIVE_ASSERT 59 native eject stops and returns same disc once record_purple_earth
+CRAFTS9_NATIVE_ASSERT 60 native disc consumed exactly once and plays record_sunken_ship
+CRAFTS9_NATIVE_ASSERT 61 native jukebox comparator/duration/sound record_sunken_ship
+CRAFTS9_NATIVE_ASSERT 62 native empty hopper accepts this record record_sunken_ship
+CRAFTS9_NATIVE_ASSERT 63 native full hopper rejects this record record_sunken_ship
+CRAFTS9_NATIVE_ASSERT 64 native eject stops and returns same disc once record_sunken_ship
+CRAFTS9_NATIVE_ASSERT 65 native disc consumed exactly once and plays record_stars_fall
+CRAFTS9_NATIVE_ASSERT 66 native jukebox comparator/duration/sound record_stars_fall
+CRAFTS9_NATIVE_ASSERT 67 native empty hopper accepts this record record_stars_fall
+CRAFTS9_NATIVE_ASSERT 68 native full hopper rejects this record record_stars_fall
+CRAFTS9_NATIVE_ASSERT 69 native eject stops and returns same disc once record_stars_fall
+CRAFTS9_NATIVE_PASS 69
+CRAFTS9_DURATION_START 4
+CRAFTS9_DURATION_PLAYING elapsed=20
+CRAFTS9_DURATION_FAIL java.lang.AssertionError: record failed to stop
+[12:35:21] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping the server
+[12:35:21] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[12:35:21] [Server thread/INFO] [minecraft/MinecraftServer]: Saving players
+[12:35:21] [Server thread/INFO] [minecraft/MinecraftServer]: Saving worlds
+[12:35:25] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Crafts3Synthetic]'/minecraft:overworld
+[12:35:43] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Crafts3Synthetic]'/riftstrata:far_rift
+[12:35:43] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Crafts3Synthetic]'/minecraft:the_nether
+[12:35:43] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Crafts3Synthetic]'/minecraft:the_end
+[12:35:43] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (Crafts3Synthetic): All chunks are saved
+[12:35:43] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (far_rift): All chunks are saved
+[12:35:43] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[12:35:43] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[12:35:43] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved

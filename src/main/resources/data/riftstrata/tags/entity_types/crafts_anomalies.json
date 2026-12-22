@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "#riftstrata:wild_weapon_awareness",
+    "riftstrata:wendigo",
+    "riftstrata:wraith",
+    "riftstrata:coffin_revenant",
+    "riftstrata:werewolf",
+    "riftstrata:mimic",
+    "riftstrata:night_hag",
+    "riftstrata:drowner",
+    "riftstrata:shriek_wraith"
+  ]
+}

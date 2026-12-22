@@ -1,0 +1,123 @@
+{
+  "seed": 948123,
+  "rows": [
+    {
+      "site": "mine",
+      "starts": [
+        [
+          -68,
+          -251
+        ]
+      ],
+      "pieces": [
+        {
+          "template": "ancient/expansion_mine_1",
+          "origin": [
+            -1088,
+            -13,
+            -4016
+          ],
+          "rotation": "NONE",
+          "targets": [
+            [
+              -1076,
+              -12,
+              -4008
+            ]
+          ]
+        }
+      ],
+      "brush_spots": [
+        {
+          "pos": [
+            -1076,
+            -12,
+            -4008
+          ],
+          "block": "minecraft:suspicious_gravel",
+          "support": "minecraft:deepslate_bricks",
+          "approach": [
+            [
+              -1075,
+              -12,
+              -4008
+            ],
+            [
+              -1077,
+              -12,
+              -4008
+            ],
+            [
+              -1076,
+              -12,
+              -4007
+            ],
+            [
+              -1076,
+              -12,
+              -4009
+            ]
+          ]
+        }
+      ],
+      "expected": 1,
+      "pass": true
+    },
+    {
+      "site": "wreck",
+      "starts": [
+        [
+          -146,
+          -26
+        ]
+      ],
+      "pieces": [
+        {
+          "template": "abyss/thermal_living",
+          "origin": [
+            -2343,
+            15,
+            -422
+          ],
+          "rotation": "NONE",
+          "targets": [
+            [
+              -2328,
+              38,
+              -415
+            ]
+          ]
+        }
+      ],
+      "brush_spots": [
+        {
+          "pos": [
+            -2328,
+            38,
+            -415
+          ],
+          "block": "minecraft:suspicious_sand",
+          "support": "minecraft:cobbled_deepslate",
+          "approach": [
+            [
+              -2329,
+              39,
+              -415
+            ],
+            [
+              -2328,
+              39,
+              -414
+            ]
+          ]
+        }
+      ],
+      "expected": 1,
+      "pass": true
+    }
+  ],
+  "pass": true,
+  "exit": 0,
+  "jar": "5b38677fc0136855b24b3bb5d07fd33a27d91c6813d1d28c88a4709f2fc71ae6",
+  "log": "7085b34573a813726e3628e12e1ddc864653f5d568b1629ddd124b586336bb42"
+}

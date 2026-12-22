@@ -1,6 +1,34 @@
 {
   "replace": false,
   "values": [
-    "riftstrata:life_crystal_block"
+    "riftstrata:life_crystal_block",
+    "riftstrata:frost_rock",
+    "riftstrata:polished_frost_rock",
+    "riftstrata:frost_rock_bricks",
+    "riftstrata:frost_rock_brick_stairs",
+    "riftstrata:frost_rock_brick_slab",
+    "riftstrata:frost_rock_brick_wall",
+    "riftstrata:chiseled_frost_rock",
+    "riftstrata:corruption_rock",
+    "riftstrata:polished_corruption_rock",
+    "riftstrata:corruption_rock_bricks",
+    "riftstrata:corruption_rock_brick_stairs",
+    "riftstrata:corruption_rock_brick_slab",
+    "riftstrata:corruption_rock_brick_wall",
+    "riftstrata:chiseled_corruption_rock",
+    "riftstrata:crimson_rock",
+    "riftstrata:polished_crimson_rock",
+    "riftstrata:crimson_rock_bricks",
+    "riftstrata:crimson_rock_brick_stairs",
+    "riftstrata:crimson_rock_brick_slab",
+    "riftstrata:crimson_rock_brick_wall",
+    "riftstrata:chiseled_crimson_rock",
+    "riftstrata:abyss_rock",
+    "riftstrata:polished_abyss_rock",
+    "riftstrata:abyss_rock_bricks",
+    "riftstrata:abyss_rock_brick_stairs",
+    "riftstrata:abyss_rock_brick_slab",
+    "riftstrata:abyss_rock_brick_wall",
+    "riftstrata:chiseled_abyss_rock"
   ]
 }
