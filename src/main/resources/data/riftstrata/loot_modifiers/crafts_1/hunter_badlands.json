@@ -1,0 +1,12 @@
+{
+  "type": "riftstrata:crafts_cache_roll",
+  "conditions": [
+    {
+      "condition": "forge:loot_table_id",
+      "loot_table_id": "riftstrata:chests/wild_badlands/hunter"
+    }
+  ],
+  "item": "riftstrata:raw_venison",
+  "chance": 0.58,
+  "max_count": 2
+}

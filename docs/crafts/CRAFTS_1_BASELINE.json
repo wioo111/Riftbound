@@ -1,0 +1,739 @@
+{
+  "base_sha": "90a00a8a68f0174a4505ad29a9f6c6bbd0380276b65ebad8bf904292abeffaf7",
+  "unchanged_reviewed_crafting": [
+    {
+      "reviewed": "01",
+      "id": "riftstrata:frost_sigil",
+      "sha256": "361051318f41b54c2ef3b0307dfa1ca13000184477a35e7bc02a0bdc8bd62790",
+      "actual": {
+        "type": "minecraft:crafting_shaped",
+        "pattern": [
+          " S ",
+          "IAI",
+          " S "
+        ],
+        "key": {
+          "I": {
+            "item": "minecraft:iron_ingot"
+          },
+          "S": {
+            "item": "minecraft:snow_block"
+          },
+          "A": {
+            "item": "minecraft:amethyst_shard"
+          }
+        },
+        "result": {
+          "item": "riftstrata:frost_sigil"
+        }
+      }
+    },
+    {
+      "reviewed": "02",
+      "id": "riftstrata:slime_crown",
+      "sha256": "3e0d1960cda436a695e79b1b3f78a550a20e4c2c3c2876892ab89f58185ebee3",
+      "actual": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "pattern": [
+          "G G",
+          "SRS",
+          "SSS"
+        ],
+        "key": {
+          "G": {
+            "item": "minecraft:gold_ingot"
+          },
+          "S": {
+            "item": "minecraft:slime_ball"
+          },
+          "R": {
+            "item": "minecraft:redstone"
+          }
+        },
+        "result": {
+          "item": "riftstrata:slime_crown"
+        }
+      }
+    },
+    {
+      "reviewed": "03",
+      "id": "riftstrata:suspicious_lens",
+      "sha256": "36c66cf714185859d320d2f75f93e06220573c92cf25ad6a9e213a44353851fd",
+      "actual": {
+        "type": "minecraft:crafting_shaped",
+        "pattern": [
+          " G ",
+          "EAE",
+          " G "
+        ],
+        "key": {
+          "G": {
+            "item": "minecraft:gold_ingot"
+          },
+          "E": {
+            "item": "minecraft:spider_eye"
+          },
+          "A": {
+            "item": "minecraft:amethyst_shard"
+          }
+        },
+        "result": {
+          "item": "riftstrata:suspicious_lens"
+        }
+      }
+    },
+    {
+      "reviewed": "04",
+      "id": "riftstrata:sky_lure",
+      "sha256": "4b875d17cb199ea9a448a225cce0deac342b6d73848078fc7482de804443e91c",
+      "actual": {
+        "type": "minecraft:crafting_shaped",
+        "pattern": [
+          "FCF",
+          " A ",
+          "FCF"
+        ],
+        "key": {
+          "F": {
+            "item": "minecraft:feather"
+          },
+          "C": {
+            "item": "minecraft:copper_ingot"
+          },
+          "A": {
+            "item": "minecraft:amethyst_shard"
+          }
+        },
+        "result": {
+          "item": "riftstrata:sky_lure"
+        }
+      }
+    },
+    {
+      "reviewed": "05",
+      "id": "riftstrata:hostile_flare",
+      "sha256": "502607b584fc5dcf75f7c35930c22dc82dee1c51d50a00ca4376b3f0e9a3ad76",
+      "actual": {
+        "type": "minecraft:crafting_shaped",
+        "pattern": [
+          " S ",
+          "PGP",
+          " R "
+        ],
+        "key": {
+          "S": {
+            "item": "minecraft:snow_block"
+          },
+          "P": {
+            "item": "minecraft:paper"
+          },
+          "G": {
+            "item": "minecraft:gunpowder"
+          },
+          "R": {
+            "item": "minecraft:redstone"
+          }
+        },
+        "result": {
+          "item": "riftstrata:hostile_flare"
+        }
+      }
+    },
+    {
+      "reviewed": "06",
+      "id": "riftstrata:worm_food",
+      "sha256": "26255669175e6f5b2398016383e48b4f1a59e919cc8787e4ad112bb873d9f825",
+      "actual": {
+        "type": "minecraft:crafting_shaped",
+        "pattern": [
+          " F ",
+          "RSR",
+          " F "
+        ],
+        "key": {
+          "F": {
+            "item": "minecraft:rotten_flesh"
+          },
+          "S": {
+            "item": "minecraft:slime_ball"
+          },
+          "R": {
+            "item": "minecraft:red_mushroom"
+          }
+        },
+        "result": {
+          "item": "riftstrata:worm_food"
+        }
+      }
+    },
+    {
+      "reviewed": "07",
+      "id": "riftstrata:bloody_spine",
+      "sha256": "e637f252c31bf5386f4e81be7bbb9f7dee28e502b816afc1bd3b3695af4c5d7e",
+      "actual": {
+        "type": "minecraft:crafting_shaped",
+        "pattern": [
+          " R ",
+          "BFB",
+          " R "
+        ],
+        "key": {
+          "R": {
+            "item": "minecraft:redstone"
+          },
+          "B": {
+            "item": "minecraft:bone"
+          },
+          "F": {
+            "item": "minecraft:rotten_flesh"
+          }
+        },
+        "result": {
+          "item": "riftstrata:bloody_spine"
+        }
+      }
+    },
+    {
+      "reviewed": "08",
+      "id": "riftstrata:mechanical_worm",
+      "sha256": "e802022ad08f7437b01091b21d43e6e333ba47ca31cdb49a228514458305e21a",
+      "actual": {
+        "type": "minecraft:crafting_shaped",
+        "pattern": [
+          " R ",
+          "ISI",
+          " R "
+        ],
+        "key": {
+          "I": {
+            "item": "minecraft:iron_ingot"
+          },
+          "R": {
+            "item": "minecraft:redstone"
+          },
+          "S": {
+            "item": "riftstrata:shadow_scale"
+          }
+        },
+        "result": {
+          "item": "riftstrata:mechanical_worm"
+        }
+      }
+    },
+    {
+      "reviewed": "09",
+      "id": "riftstrata:abyssal_conch",
+      "sha256": "c409a31c5f800410314b41da5e2c605ab3ca0c09a734135db86f8df041707496",
+      "actual": {
+        "type": "minecraft:crafting_shaped",
+        "pattern": [
+          "SPS",
+          "PEP",
+          "SAS"
+        ],
+        "key": {
+          "S": {
+            "item": "minecraft:prismarine_shard"
+          },
+          "P": {
+            "item": "minecraft:prismarine_crystals"
+          },
+          "E": {
+            "item": "minecraft:ender_pearl"
+          },
+          "A": {
+            "item": "minecraft:amethyst_shard"
+          }
+        },
+        "result": {
+          "item": "riftstrata:abyssal_conch"
+        }
+      }
+    },
+    {
+      "reviewed": "10",
+      "id": "riftstrata:celestial_sigil",
+      "sha256": "48700b700b70a4d731676e2d3292d7bdb85c9102752dc14502b7201962fb17a6",
+      "actual": {
+        "type": "minecraft:crafting_shaped",
+        "pattern": [
+          " Q ",
+          "PEP",
+          " B "
+        ],
+        "key": {
+          "Q": {
+            "item": "minecraft:quartz"
+          },
+          "P": {
+            "item": "minecraft:ender_pearl"
+          },
+          "E": {
+            "item": "minecraft:end_crystal"
+          },
+          "B": {
+            "item": "minecraft:blaze_powder"
+          }
+        },
+        "result": {
+          "item": "riftstrata:celestial_sigil"
+        }
+      }
+    },
+    {
+      "reviewed": "11",
+      "id": "riftstrata:rimeblade",
+      "sha256": "4786639d42d4bb44dc3db548849d928ea946439bd11fc626ff07594c7ef72b38",
+      "actual": {
+        "type": "minecraft:crafting_shaped",
+        "pattern": [
+          "  H",
+          " D ",
+          "S  "
+        ],
+        "key": {
+          "H": {
+            "item": "riftstrata:glacier_heart"
+          },
+          "D": {
+            "item": "minecraft:diamond"
+          },
+          "S": {
+            "item": "minecraft:stick"
+          }
+        },
+        "result": {
+          "item": "riftstrata:rimeblade"
+        }
+      }
+    },
+    {
+      "reviewed": "12",
+      "id": "riftstrata:eyebrella",
+      "sha256": "d9360b647ad8a74b0aa79d78c0cb7ff981c097fc9f4347d55c453266762e4115",
+      "actual": {
+        "type": "minecraft:crafting_shaped",
+        "pattern": [
+          "MEM",
+          " S ",
+          " S "
+        ],
+        "key": {
+          "M": {
+            "item": "minecraft:phantom_membrane"
+          },
+          "E": {
+            "item": "riftstrata:deerclops_eyeball"
+          },
+          "S": {
+            "item": "minecraft:stick"
+          }
+        },
+        "result": {
+          "item": "riftstrata:eyebrella"
+        }
+      }
+    },
+    {
+      "reviewed": "13",
+      "id": "riftstrata:scale_diamond",
+      "sha256": "96415d3e090aaacfee8aff8ccb918a324c27cf24fbb0165c60576ddc36d68768",
+      "actual": {
+        "type": "minecraft:crafting_shaped",
+        "pattern": [
+          "SSS",
+          "SSS",
+          "SSS"
+        ],
+        "key": {
+          "S": {
+            "item": "riftstrata:shadow_scale"
+          }
+        },
+        "result": {
+          "item": "minecraft:diamond"
+        }
+      }
+    },
+    {
+      "reviewed": "14",
+      "id": "riftstrata:misdirection_focus",
+      "sha256": "b520984fc1d1a3201ce575b61f6e2b7a96277924d1f12041cf6a0a60aa043844",
+      "actual": {
+        "type": "minecraft:crafting_shaped",
+        "pattern": [
+          "NA ",
+          " ES",
+          " S "
+        ],
+        "key": {
+          "N": {
+            "item": "riftstrata:neural_tissue"
+          },
+          "A": {
+            "item": "minecraft:amethyst_shard"
+          },
+          "E": {
+            "item": "minecraft:ender_pearl"
+          },
+          "S": {
+            "item": "minecraft:stick"
+          }
+        },
+        "result": {
+          "item": "riftstrata:misdirection_focus"
+        }
+      }
+    },
+    {
+      "reviewed": "15",
+      "id": "riftstrata:lunar_ward",
+      "sha256": "ed2c0bfea8f56a9f2155a1708e5deee21be3f3cc168e673dbc33a8481e9aa483",
+      "actual": {
+        "type": "minecraft:crafting_shaped",
+        "pattern": [
+          "ALA",
+          "LEL",
+          " O "
+        ],
+        "key": {
+          "A": {
+            "item": "minecraft:amethyst_shard"
+          },
+          "L": {
+            "item": "riftstrata:luminite_shard"
+          },
+          "E": {
+            "item": "minecraft:ender_eye"
+          },
+          "O": {
+            "item": "minecraft:obsidian"
+          }
+        },
+        "result": {
+          "item": "riftstrata:lunar_ward"
+        }
+      }
+    },
+    {
+      "reviewed": "16",
+      "id": "riftstrata:prism_lance",
+      "sha256": "28b9a531ab4cbece65d9de438297aece8e1af2cce2dbbfd5eb54757fcbf56384",
+      "actual": {
+        "type": "minecraft:crafting_shaped",
+        "pattern": [
+          " IP",
+          " RI",
+          "S  "
+        ],
+        "key": {
+          "I": {
+            "item": "minecraft:iron_ingot"
+          },
+          "P": {
+            "item": "riftstrata:destroyer_prism"
+          },
+          "R": {
+            "item": "minecraft:redstone"
+          },
+          "S": {
+            "item": "minecraft:stick"
+          }
+        },
+        "result": {
+          "item": "riftstrata:prism_lance"
+        }
+      }
+    },
+    {
+      "reviewed": "17",
+      "id": "riftstrata:abyssal_focus",
+      "sha256": "8d15a4b44cad7a2835f80730d112adc3b2b6b8142e7330373293257cc3fc5e40",
+      "actual": {
+        "type": "minecraft:crafting_shaped",
+        "pattern": [
+          " SA",
+          "SPS",
+          "C  "
+        ],
+        "key": {
+          "S": {
+            "item": "riftstrata:eidolon_scale"
+          },
+          "A": {
+            "item": "minecraft:amethyst_shard"
+          },
+          "P": {
+            "item": "minecraft:prismarine_crystals"
+          },
+          "C": {
+            "item": "minecraft:copper_ingot"
+          }
+        },
+        "result": {
+          "item": "riftstrata:abyssal_focus"
+        }
+      }
+    },
+    {
+      "reviewed": "18",
+      "id": "riftstrata:mana_crystal",
+      "sha256": "7fa785bf6759067ebb9a091597a0d2db677807f2776d986c87c7bd5c7e2c1c44",
+      "actual": {
+        "type": "minecraft:crafting_shapeless",
+        "ingredients": [
+          {
+            "item": "riftstrata:fallen_star"
+          },
+          {
+            "item": "riftstrata:fallen_star"
+          },
+          {
+            "item": "riftstrata:fallen_star"
+          },
+          {
+            "item": "minecraft:amethyst_shard"
+          },
+          {
+            "item": "minecraft:lapis_lazuli"
+          }
+        ],
+        "result": {
+          "item": "riftstrata:mana_crystal"
+        }
+      }
+    },
+    {
+      "reviewed": "19",
+      "id": "riftstrata:amethyst_staff",
+      "sha256": "98b05589f39c800b0741176acb060799e07ec5cb8793dff87b4c5c9ce59b9447",
+      "actual": {
+        "type": "minecraft:crafting_shaped",
+        "pattern": [
+          " AL",
+          " SA",
+          "S  "
+        ],
+        "key": {
+          "A": {
+            "item": "minecraft:amethyst_shard"
+          },
+          "L": {
+            "item": "minecraft:lapis_lazuli"
+          },
+          "S": {
+            "item": "minecraft:stick"
+          }
+        },
+        "result": {
+          "item": "riftstrata:amethyst_staff"
+        }
+      }
+    },
+    {
+      "reviewed": "20",
+      "id": "riftstrata:starlight_staff",
+      "sha256": "b0f0892b534e3b21b76a43529a95563ab632588351ee7ec00db5453183d93921",
+      "actual": {
+        "type": "minecraft:crafting_shapeless",
+        "ingredients": [
+          {
+            "item": "riftstrata:fallen_star"
+          },
+          {
+            "item": "riftstrata:fallen_star"
+          },
+          {
+            "item": "minecraft:gold_ingot"
+          },
+          {
+            "item": "minecraft:amethyst_shard"
+          },
+          {
+            "item": "riftstrata:amethyst_staff"
+          }
+        ],
+        "result": {
+          "item": "riftstrata:starlight_staff"
+        }
+      }
+    },
+    {
+      "reviewed": "21",
+      "id": "riftstrata:rift_wing",
+      "sha256": "df79138dfb01668fde526dd4492d40fce6b545489e94261623a46f7c0e5fb04f",
+      "actual": {
+        "type": "minecraft:crafting_shapeless",
+        "ingredients": [
+          {
+            "item": "riftstrata:rift_fin"
+          },
+          {
+            "item": "minecraft:phantom_membrane"
+          },
+          {
+            "item": "minecraft:amethyst_shard"
+          },
+          {
+            "item": "minecraft:copper_ingot"
+          }
+        ],
+        "result": {
+          "item": "riftstrata:rift_wing"
+        }
+      }
+    },
+    {
+      "reviewed": "22",
+      "id": "riftstrata:iris_focus",
+      "sha256": "dae9c5edea60dc57d4fb9074e0bd0536931ec8a5dc6ea5e4abd5616e03023c8e",
+      "actual": {
+        "type": "minecraft:crafting_shapeless",
+        "ingredients": [
+          {
+            "item": "riftstrata:night_iris"
+          },
+          {
+            "item": "minecraft:amethyst_shard"
+          },
+          {
+            "item": "minecraft:glow_ink_sac"
+          },
+          {
+            "item": "minecraft:copper_ingot"
+          }
+        ],
+        "result": {
+          "item": "riftstrata:iris_focus"
+        }
+      }
+    },
+    {
+      "reviewed": "23",
+      "id": "riftstrata:silverlight_arrow",
+      "sha256": "ed8b7153e848f93b2e373c6168cf34eba4eb0ce018e7135328172770ef126246",
+      "actual": {
+        "type": "minecraft:crafting_shapeless",
+        "category": "equipment",
+        "ingredients": [
+          {
+            "item": "minecraft:arrow"
+          },
+          {
+            "item": "minecraft:glowstone_dust"
+          }
+        ],
+        "result": {
+          "item": "riftstrata:silverlight_arrow",
+          "count": 1
+        }
+      }
+    },
+    {
+      "reviewed": "24",
+      "id": "riftstrata:armor_piercing_arrow",
+      "sha256": "6d612a063e70a91decc32b1650f1c462afadbfb5641879446467979707e6832e",
+      "actual": {
+        "type": "minecraft:crafting_shapeless",
+        "category": "equipment",
+        "ingredients": [
+          {
+            "item": "minecraft:arrow"
+          },
+          {
+            "item": "minecraft:iron_nugget"
+          }
+        ],
+        "result": {
+          "item": "riftstrata:armor_piercing_arrow",
+          "count": 1
+        }
+      }
+    },
+    {
+      "reviewed": "25",
+      "id": "riftstrata:ringing_arrow",
+      "sha256": "2da247f8726743d2b5ba33f7d9870e1240470559fc0618586074e1b6c5d04537",
+      "actual": {
+        "type": "minecraft:crafting_shapeless",
+        "category": "equipment",
+        "ingredients": [
+          {
+            "item": "minecraft:arrow"
+          },
+          {
+            "item": "minecraft:copper_ingot"
+          }
+        ],
+        "result": {
+          "item": "riftstrata:ringing_arrow",
+          "count": 1
+        }
+      }
+    },
+    {
+      "reviewed": "26",
+      "id": "riftstrata:holy_salt_bottle",
+      "sha256": "e5e842809d76d505e68d01742974475860737266256ffc05264ae85c2dbc27f6",
+      "actual": {
+        "type": "minecraft:crafting_shapeless",
+        "category": "equipment",
+        "ingredients": [
+          {
+            "item": "minecraft:glass_bottle"
+          },
+          {
+            "item": "minecraft:amethyst_shard"
+          },
+          {
+            "item": "minecraft:sugar"
+          }
+        ],
+        "result": {
+          "item": "riftstrata:holy_salt_bottle",
+          "count": 1
+        }
+      }
+    },
+    {
+      "reviewed": "27",
+      "id": "riftstrata:corrosion_bottle",
+      "sha256": "d2cb8fa8934813ef7a97f231ab5467ae23dda01fa93503fdf5cb95ce2f1ed60a",
+      "actual": {
+        "type": "minecraft:crafting_shapeless",
+        "category": "equipment",
+        "ingredients": [
+          {
+            "item": "minecraft:glass_bottle"
+          },
+          {
+            "item": "minecraft:spider_eye"
+          },
+          {
+            "item": "minecraft:fermented_spider_eye"
+          }
+        ],
+        "result": {
+          "item": "riftstrata:corrosion_bottle",
+          "count": 1
+        }
+      }
+    }
+  ],
+  "unchanged_extra_018_json_recipes": [
+    "dead_copper",
+    "grave_key",
+    "home_bone_flute"
+  ],
+  "existing_brewing_ids": {
+    "108": "awkward + fallen_star -> mana",
+    "109": "awkward + amethyst_shard -> mana_regeneration",
+    "110": "awkward + mana_crystal -> mana_expansion"
+  },
+  "existing_brewing_source_sha256": "f220bc2b818ebf839e78194ea00dd296d04d976afcd8559336aa55ef1d99b019",
+  "existing_brewing_variants_not_counted_as_numbered": {
+    "strength_or_duration": 5,
+    "splash": 8
+  }
+}
