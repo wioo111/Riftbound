@@ -1,0 +1,331 @@
+{
+  "seed": 2029,
+  "stock_village": {
+    "status": "natural start",
+    "structure_id": "minecraft:village_savanna",
+    "chunk": [
+      83,
+      -114
+    ],
+    "chunk_status": "minecraft:full",
+    "first_child": {
+      "BB": [
+        1315,
+        68,
+        -1835,
+        1328,
+        72,
+        -1824
+      ],
+      "PosZ": -1824,
+      "PosX": 1328,
+      "pool_element": {
+        "location": "minecraft:village/savanna/town_centers/savanna_meeting_point_1",
+        "processors": {
+          "processors": []
+        },
+        "projection": "rigid",
+        "element_type": "minecraft:legacy_single_pool_element"
+      },
+      "PosY": 68,
+      "rotation": "CLOCKWISE_180",
+      "id": "minecraft:jigsaw",
+      "GD": 0,
+      "O": -1,
+      "ground_level_delta": 1,
+      "junctions": [
+        {
+          "source_z": -1830,
+          "source_x": 1325,
+          "delta_y": 1,
+          "source_ground_y": 69,
+          "dest_proj": "rigid"
+        },
+        {
+          "source_z": -1829,
+          "source_x": 1329,
+          "delta_y": 0,
+          "source_ground_y": 69,
+          "dest_proj": "terrain_matching"
+        },
+        {
+          "source_z": -1833,
+          "source_x": 1320,
+          "delta_y": 1,
+          "source_ground_y": 69,
+          "dest_proj": "rigid"
+        },
+        {
+          "source_z": -1828,
+          "source_x": 1326,
+          "delta_y": 1,
+          "source_ground_y": 69,
+          "dest_proj": "rigid"
+        },
+        {
+          "source_z": -1826,
+          "source_x": 1318,
+          "delta_y": 1,
+          "source_ground_y": 69,
+          "dest_proj": "rigid"
+        },
+        {
+          "source_z": -1836,
+          "source_x": 1320,
+          "delta_y": 0,
+          "source_ground_y": 69,
+          "dest_proj": "terrain_matching"
+        },
+        {
+          "source_z": -1828,
+          "source_x": 1323,
+          "delta_y": 1,
+          "source_ground_y": 69,
+          "dest_proj": "rigid"
+        },
+        {
+          "source_z": -1828,
+          "source_x": 1320,
+          "delta_y": 1,
+          "source_ground_y": 69,
+          "dest_proj": "rigid"
+        },
+        {
+          "source_z": -1823,
+          "source_x": 1321,
+          "delta_y": 0,
+          "source_ground_y": 69,
+          "dest_proj": "terrain_matching"
+        }
+      ]
+    },
+    "size": 160,
+    "town_center_templates": [
+      "minecraft:village/savanna/town_centers/savanna_meeting_point_1"
+    ],
+    "zombie_family": false,
+    "selected_paths": [
+      "minecraft:village/common/animals/cat_black",
+      "minecraft:village/common/animals/cat_siamese",
+      "minecraft:village/common/animals/cat_tabby",
+      "minecraft:village/common/animals/cows_1",
+      "minecraft:village/common/iron_golem",
+      "minecraft:village/plains/terminators/terminator_01",
+      "minecraft:village/plains/terminators/terminator_02",
+      "minecraft:village/plains/terminators/terminator_03",
+      "minecraft:village/plains/terminators/terminator_04",
+      "minecraft:village/savanna/houses/savanna_animal_pen_1",
+      "minecraft:village/savanna/houses/savanna_cartographer_1",
+      "minecraft:village/savanna/houses/savanna_small_house_1",
+      "minecraft:village/savanna/houses/savanna_small_house_6",
+      "minecraft:village/savanna/houses/savanna_small_house_7",
+      "minecraft:village/savanna/houses/savanna_small_house_8",
+      "minecraft:village/savanna/houses/savanna_temple_2",
+      "minecraft:village/savanna/savanna_lamp_post_01",
+      "minecraft:village/savanna/streets/corner_01",
+      "minecraft:village/savanna/streets/corner_03",
+      "minecraft:village/savanna/streets/crossroad_02",
+      "minecraft:village/savanna/streets/crossroad_03",
+      "minecraft:village/savanna/streets/crossroad_04",
+      "minecraft:village/savanna/streets/crossroad_05",
+      "minecraft:village/savanna/streets/crossroad_06",
+      "minecraft:village/savanna/streets/split_01",
+      "minecraft:village/savanna/streets/straight_02",
+      "minecraft:village/savanna/streets/straight_04",
+      "minecraft:village/savanna/streets/straight_05",
+      "minecraft:village/savanna/streets/straight_06",
+      "minecraft:village/savanna/streets/straight_08",
+      "minecraft:village/savanna/streets/straight_09",
+      "minecraft:village/savanna/streets/straight_10",
+      "minecraft:village/savanna/streets/straight_11",
+      "minecraft:village/savanna/streets/turn_01",
+      "minecraft:village/savanna/terminators/terminator_05",
+      "minecraft:village/savanna/town_centers/savanna_meeting_point_1",
+      "minecraft:village/savanna/villagers/baby",
+      "minecraft:village/savanna/villagers/unemployed"
+    ],
+    "rift_paths": [],
+    "ordinary_village_with_inhabitants": true,
+    "raw_village_entities": {
+      "minecraft:villager": [
+        {
+          "pos": [
+            1306.2795013809143,
+            69.0,
+            -1830.6314552898982
+          ],
+          "uuid": [
+            1396363608,
+            -1839249835,
+            -1414752958,
+            1693277038
+          ]
+        },
+        {
+          "pos": [
+            1301.9302037882712,
+            70.0,
+            -1796.6339469144218
+          ],
+          "uuid": [
+            1972599083,
+            -372029564,
+            -2134261256,
+            530054260
+          ]
+        },
+        {
+          "pos": [
+            1318.453149948719,
+            68.9375,
+            -1825.3973371662912
+          ],
+          "uuid": [
+            1310719928,
+            -1058648410,
+            -1630962586,
+            -31110073
+          ]
+        },
+        {
+          "pos": [
+            1322.9302037882712,
+            69.0,
+            -1827.6339469144218
+          ],
+          "uuid": [
+            -987902956,
+            357777499,
+            -1147219678,
+            1039524422
+          ]
+        },
+        {
+          "pos": [
+            1320.6314552898982,
+            69.0,
+            -1827.7204986190857
+          ],
+          "uuid": [
+            -715680577,
+            446253944,
+            -1862992539,
+            -1790416450
+          ]
+        },
+        {
+          "pos": [
+            1332.7204986190857,
+            69.0,
+            -1826.3685447101018
+          ],
+          "uuid": [
+            -371666115,
+            -1129624236,
+            -2038204863,
+            -346138005
+          ]
+        },
+        {
+          "pos": [
+            1341.2795013809143,
+            69.5625,
+            -1823.6314552898982
+          ],
+          "uuid": [
+            1945894608,
+            -1861794103,
+            -1266240060,
+            67752862
+          ]
+        },
+        {
+          "pos": [
+            1349.6314552898982,
+            69.0,
+            -1823.7204986190857
+          ],
+          "uuid": [
+            -1801789266,
+            1614759535,
+            -1171314143,
+            241844156
+          ]
+        },
+        {
+          "pos": [
+            1382.7204986190857,
+            64.0,
+            -1833.3685447101018
+          ],
+          "uuid": [
+            -502674405,
+            1687045618,
+            -1291497921,
+            -1841578551
+          ]
+        }
+      ],
+      "minecraft:iron_golem": [
+        {
+          "pos": [
+            1325.44,
+            69.0,
+            -1829.55
+          ],
+          "uuid": [
+            1715799237,
+            8408668,
+            -1453770175,
+            -289736335
+          ]
+        }
+      ]
+    }
+  },
+  "corruption_rift": {
+    "status": "natural start",
+    "structure_id": "riftstrata:corruption_rift",
+    "chunk": [
+      83,
+      -118
+    ],
+    "chunk_status": "minecraft:full",
+    "first_child": {
+      "BB": [
+        1304,
+        38,
+        -1888,
+        1328,
+        65,
+        -1858
+      ],
+      "PosZ": -1888,
+      "PosX": 1328,
+      "pool_element": {
+        "location": "riftstrata:world/corruption/rift_0",
+        "processors": "riftstrata:world/corruption/preserve",
+        "projection": "rigid",
+        "element_type": "minecraft:single_pool_element"
+      },
+      "PosY": 38,
+      "rotation": "CLOCKWISE_90",
+      "id": "minecraft:jigsaw",
+      "GD": 0,
+      "O": -1,
+      "ground_level_delta": 1,
+      "junctions": []
+    },
+    "size": 1,
+    "town_center_templates": [],
+    "zombie_family": false,
+    "selected_paths": [
+      "riftstrata:world/corruption/preserve",
+      "riftstrata:world/corruption/rift_0"
+    ],
+    "rift_paths": [
+      "riftstrata:world/corruption/rift_0",
+      "riftstrata:world/corruption/preserve"
+    ]
+  }
+}
