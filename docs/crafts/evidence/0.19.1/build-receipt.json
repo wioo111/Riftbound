@@ -1,0 +1,17 @@
+{
+  "sha256": "a0eb564ab5e5f2636f559e4c88e92bb7cf9761ab69c702d05767c543a42cf2e4",
+  "size": 7276042,
+  "crc": null,
+  "added": [],
+  "removed": [],
+  "changed": [
+    "META-INF/MANIFEST.MF",
+    "META-INF/mods.toml",
+    "dev/riftstrata/crafts/smithing/SmithEffects$1.class",
+    "dev/riftstrata/crafts/smithing/SmithEffects$Breath.class",
+    "dev/riftstrata/crafts/smithing/SmithEffects$Chain.class",
+    "dev/riftstrata/crafts/smithing/SmithEffects$Launch.class",
+    "dev/riftstrata/crafts/smithing/SmithEffects$Strike.class",
+    "dev/riftstrata/crafts/smithing/SmithEffects.class"
+  ]
+}

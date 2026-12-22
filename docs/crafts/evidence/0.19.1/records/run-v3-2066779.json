@@ -1,0 +1,15 @@
+{
+  "seed": 2066779,
+  "package": "5b38677fc0136855b24b3bb5d07fd33a27d91c6813d1d28c88a4709f2fc71ae6",
+  "observer": "4ccb017747b541f7170f880d89295bbf7b9f1c10747f407f2c1935b20fd1e781",
+  "found": [
+    "record_stars_fall"
+  ],
+  "visited": 6,
+  "verified_native_positive": [
+    "DISC289_OPENED record_stars_fall pos=-4644, 82, 4388 action=CONSUME menu=net.minecraft.world.inventory.ChestMenu slot=24 transfer=true seed=6995294646325231755"
+  ],
+  "exit": 0,
+  "log": "83aaa1ecc4e79f2c7d484801b0adb044d27c227985fb7d954919699269c62ab8",
+  "human_gui": false
+}

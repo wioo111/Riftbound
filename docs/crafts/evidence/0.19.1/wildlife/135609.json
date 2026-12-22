@@ -1,0 +1,169 @@
+{
+  "exact_production_sha256": "5b38677fc0136855b24b3bb5d07fd33a27d91c6813d1d28c88a4709f2fc71ae6",
+  "obs_mode": "Dedicated Forge native game server; connected synthetic player; no player account; observe vanilla natural spawn finalization+successful non-disk entity join; no direct spawn or production patch. Normal difficulty day0 moon fixed at night, BloodNight excluded, no forced spawn. After 300 ticks only unrelated non-persistent vanilla hostile entities cleared on 100-tick intervals to facilitate observed authentic vanilla opportunities; no encounter probability claim. Approaches controlled player teleport only; no forced targets; healing simulation. Not graphical/real person input.",
+  "seed": 2029,
+  "native_complete": true,
+  "native_exit_clean_log": true,
+  "log_sha256": "717b3bc7efdfa47c269b606bc6967587ae6721e860b0fc284728bebd922cd531",
+  "phases": [
+    "PHASE phase=village anchor=BlockPos{x=1322, y=69, z=-1828} biome=savanna sky=true isVillage=false moon=0 startedTick=20 wanted=[night_hag, mimic, coffin_revenant]",
+    "PHASE phase=taiga anchor=BlockPos{x=-192, y=64, z=334} biome=dark_forest sky=true isVillage=false moon=0 startedTick=1221 wanted=[wendigo, wraith, werewolf]",
+    "PHASE phase=shore anchor=BlockPos{x=50, y=63, z=-88} biome=river sky=true isVillage=false moon=0 startedTick=2342 wanted=[drowner]",
+    "PHASE phase=full_moon_forest anchor=BlockPos{x=48, y=98, z=96} biome=forest sky=true isVillage=false moon=0 startedTick=3343 wanted=[werewolf, wraith, wendigo]",
+    "PHASE phase=village_retry anchor=BlockPos{x=1322, y=69, z=-1828} biome=savanna sky=true isVillage=true moon=0 startedTick=4344 wanted=[night_hag, mimic, coffin_revenant]",
+    "PHASE phase=swamp_retry anchor=BlockPos{x=574, y=64, z=-1730} biome=mangrove_swamp sky=true isVillage=false moon=0 startedTick=5545 wanted=[drowner, wraith]",
+    "PHASE phase=cave_retry anchor=BlockPos{x=-54, y=30, z=-56} biome=dripstone_caves sky=false isVillage=false moon=0 startedTick=6603 wanted=[shriek_wraith]"
+  ],
+  "turnover_events": [
+    "CONTROLLED_CAP_TURNOVER phase=village discardedVanillaHostiles=47 noSpawnInjection=true",
+    "CONTROLLED_CAP_TURNOVER phase=village discardedVanillaHostiles=36 noSpawnInjection=true",
+    "CONTROLLED_CAP_TURNOVER phase=village discardedVanillaHostiles=36 noSpawnInjection=true",
+    "CONTROLLED_CAP_TURNOVER phase=village discardedVanillaHostiles=34 noSpawnInjection=true",
+    "CONTROLLED_CAP_TURNOVER phase=village discardedVanillaHostiles=24 noSpawnInjection=true",
+    "CONTROLLED_CAP_TURNOVER phase=village discardedVanillaHostiles=21 noSpawnInjection=true",
+    "CONTROLLED_CAP_TURNOVER phase=village discardedVanillaHostiles=27 noSpawnInjection=true",
+    "CONTROLLED_CAP_TURNOVER phase=village discardedVanillaHostiles=25 noSpawnInjection=true",
+    "CONTROLLED_CAP_TURNOVER phase=taiga discardedVanillaHostiles=59 noSpawnInjection=true",
+    "CONTROLLED_CAP_TURNOVER phase=taiga discardedVanillaHostiles=51 noSpawnInjection=true",
+    "CONTROLLED_CAP_TURNOVER phase=taiga discardedVanillaHostiles=50 noSpawnInjection=true",
+    "CONTROLLED_CAP_TURNOVER phase=taiga discardedVanillaHostiles=41 noSpawnInjection=true",
+    "CONTROLLED_CAP_TURNOVER phase=taiga discardedVanillaHostiles=33 noSpawnInjection=true",
+    "CONTROLLED_CAP_TURNOVER phase=taiga discardedVanillaHostiles=37 noSpawnInjection=true",
+    "CONTROLLED_CAP_TURNOVER phase=taiga discardedVanillaHostiles=33 noSpawnInjection=true",
+    "CONTROLLED_CAP_TURNOVER phase=taiga discardedVanillaHostiles=34 noSpawnInjection=true",
+    "CONTROLLED_CAP_TURNOVER phase=shore discardedVanillaHostiles=47 noSpawnInjection=true",
+    "CONTROLLED_CAP_TURNOVER phase=shore discardedVanillaHostiles=43 noSpawnInjection=true",
+    "CONTROLLED_CAP_TURNOVER phase=shore discardedVanillaHostiles=37 noSpawnInjection=true",
+    "CONTROLLED_CAP_TURNOVER phase=shore discardedVanillaHostiles=21 noSpawnInjection=true",
+    "CONTROLLED_CAP_TURNOVER phase=shore discardedVanillaHostiles=20 noSpawnInjection=true",
+    "CONTROLLED_CAP_TURNOVER phase=shore discardedVanillaHostiles=13 noSpawnInjection=true",
+    "CONTROLLED_CAP_TURNOVER phase=shore discardedVanillaHostiles=8 noSpawnInjection=true",
+    "CONTROLLED_CAP_TURNOVER phase=shore discardedVanillaHostiles=9 noSpawnInjection=true",
+    "CONTROLLED_CAP_TURNOVER phase=full_moon_forest discardedVanillaHostiles=57 noSpawnInjection=true",
+    "CONTROLLED_CAP_TURNOVER phase=full_moon_forest discardedVanillaHostiles=54 noSpawnInjection=true",
+    "CONTROLLED_CAP_TURNOVER phase=full_moon_forest discardedVanillaHostiles=39 noSpawnInjection=true",
+    "CONTROLLED_CAP_TURNOVER phase=full_moon_forest discardedVanillaHostiles=33 noSpawnInjection=true",
+    "CONTROLLED_CAP_TURNOVER phase=full_moon_forest discardedVanillaHostiles=24 noSpawnInjection=true",
+    "CONTROLLED_CAP_TURNOVER phase=full_moon_forest discardedVanillaHostiles=23 noSpawnInjection=true",
+    "CONTROLLED_CAP_TURNOVER phase=full_moon_forest discardedVanillaHostiles=19 noSpawnInjection=true",
+    "CONTROLLED_CAP_TURNOVER phase=full_moon_forest discardedVanillaHostiles=19 noSpawnInjection=true",
+    "CONTROLLED_CAP_TURNOVER phase=village_retry discardedVanillaHostiles=61 noSpawnInjection=true",
+    "CONTROLLED_CAP_TURNOVER phase=village_retry discardedVanillaHostiles=49 noSpawnInjection=true",
+    "CONTROLLED_CAP_TURNOVER phase=village_retry discardedVanillaHostiles=44 noSpawnInjection=true",
+    "CONTROLLED_CAP_TURNOVER phase=village_retry discardedVanillaHostiles=43 noSpawnInjection=true",
+    "CONTROLLED_CAP_TURNOVER phase=village_retry discardedVanillaHostiles=41 noSpawnInjection=true",
+    "CONTROLLED_CAP_TURNOVER phase=village_retry discardedVanillaHostiles=41 noSpawnInjection=true",
+    "CONTROLLED_CAP_TURNOVER phase=village_retry discardedVanillaHostiles=34 noSpawnInjection=true",
+    "CONTROLLED_CAP_TURNOVER phase=village_retry discardedVanillaHostiles=25 noSpawnInjection=true",
+    "CONTROLLED_CAP_TURNOVER phase=swamp_retry discardedVanillaHostiles=66 noSpawnInjection=true",
+    "CONTROLLED_CAP_TURNOVER phase=swamp_retry discardedVanillaHostiles=58 noSpawnInjection=true",
+    "CONTROLLED_CAP_TURNOVER phase=swamp_retry discardedVanillaHostiles=49 noSpawnInjection=true",
+    "CONTROLLED_CAP_TURNOVER phase=swamp_retry discardedVanillaHostiles=48 noSpawnInjection=true",
+    "CONTROLLED_CAP_TURNOVER phase=swamp_retry discardedVanillaHostiles=44 noSpawnInjection=true",
+    "CONTROLLED_CAP_TURNOVER phase=swamp_retry discardedVanillaHostiles=39 noSpawnInjection=true",
+    "CONTROLLED_CAP_TURNOVER phase=swamp_retry discardedVanillaHostiles=36 noSpawnInjection=true",
+    "CONTROLLED_CAP_TURNOVER phase=swamp_retry discardedVanillaHostiles=31 noSpawnInjection=true",
+    "CONTROLLED_CAP_TURNOVER phase=cave_retry discardedVanillaHostiles=64 noSpawnInjection=true",
+    "CONTROLLED_CAP_TURNOVER phase=cave_retry discardedVanillaHostiles=64 noSpawnInjection=true"
+  ],
+  "natural_species_pass": 1,
+  "controlled_attack_species_pass": 1,
+  "rows": [
+    {
+      "entity": "wendigo",
+      "native_natural_join_count": 0,
+      "attack_target_count": 0,
+      "damage_event_count": 0,
+      "natural_positive_evidence": [],
+      "actual_damage_evidence": [],
+      "controlled_target_evidence": []
+    },
+    {
+      "entity": "wraith",
+      "native_natural_join_count": 0,
+      "attack_target_count": 0,
+      "damage_event_count": 0,
+      "natural_positive_evidence": [],
+      "actual_damage_evidence": [],
+      "controlled_target_evidence": []
+    },
+    {
+      "entity": "coffin_revenant",
+      "native_natural_join_count": 0,
+      "attack_target_count": 0,
+      "damage_event_count": 0,
+      "natural_positive_evidence": [],
+      "actual_damage_evidence": [],
+      "controlled_target_evidence": []
+    },
+    {
+      "entity": "werewolf",
+      "native_natural_join_count": 0,
+      "attack_target_count": 0,
+      "damage_event_count": 0,
+      "natural_positive_evidence": [],
+      "actual_damage_evidence": [],
+      "controlled_target_evidence": []
+    },
+    {
+      "entity": "mimic",
+      "native_natural_join_count": 0,
+      "attack_target_count": 0,
+      "damage_event_count": 0,
+      "natural_positive_evidence": [],
+      "actual_damage_evidence": [],
+      "controlled_target_evidence": []
+    },
+    {
+      "entity": "night_hag",
+      "native_natural_join_count": 0,
+      "attack_target_count": 0,
+      "damage_event_count": 0,
+      "natural_positive_evidence": [],
+      "actual_damage_evidence": [],
+      "controlled_target_evidence": []
+    },
+    {
+      "entity": "drowner",
+      "native_natural_join_count": 0,
+      "attack_target_count": 0,
+      "damage_event_count": 0,
+      "natural_positive_evidence": [],
+      "actual_damage_evidence": [],
+      "controlled_target_evidence": []
+    },
+    {
+      "entity": "shriek_wraith",
+      "native_natural_join_count": 3,
+      "attack_target_count": 1,
+      "damage_event_count": 1,
+      "natural_positive_evidence": [
+        {
+          "finalize": "FINALIZE type=shriek_wraith uuid=0cedc868-9825-4a29-ba88-8942cab4d6ee position=BlockPos{x=-120, y=-39, z=-14} tick=7009 spawnReason=NATURAL biome=deep_dark",
+          "join": "JOIN type=shriek_wraith uuid=0cedc868-9825-4a29-ba88-8942cab4d6ee pos=BlockPos{x=-120, y=-39, z=-14} biome=deep_dark natural=NATURAL first=true eventTag=false loadedFromDisk=false actualLevelLookup=true tick=7009 phase=cave_retry",
+          "uuid": "0cedc868-9825-4a29-ba88-8942cab4d6ee"
+        },
+        {
+          "finalize": "FINALIZE type=shriek_wraith uuid=e57e7a8a-42bf-4987-9a2e-fd36136d5d07 position=BlockPos{x=-104, y=-32, z=-113} tick=7024 spawnReason=NATURAL biome=deep_dark",
+          "join": "JOIN type=shriek_wraith uuid=e57e7a8a-42bf-4987-9a2e-fd36136d5d07 pos=BlockPos{x=-104, y=-32, z=-113} biome=deep_dark natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=7024 phase=cave_retry",
+          "uuid": "e57e7a8a-42bf-4987-9a2e-fd36136d5d07"
+        },
+        {
+          "finalize": "FINALIZE type=shriek_wraith uuid=7060a60c-0a2e-465a-b180-ec0077ba3b58 position=BlockPos{x=-102, y=-32, z=-113} tick=7024 spawnReason=NATURAL biome=deep_dark",
+          "join": "JOIN type=shriek_wraith uuid=7060a60c-0a2e-465a-b180-ec0077ba3b58 pos=BlockPos{x=-102, y=-32, z=-113} biome=deep_dark natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=7024 phase=cave_retry",
+          "uuid": "7060a60c-0a2e-465a-b180-ec0077ba3b58"
+        }
+      ],
+      "actual_damage_evidence": [
+        "ATTACK_HIT type=shriek_wraith uuid=0cedc868-9825-4a29-ba88-8942cab4d6ee finalDamage=3.0 healthBefore=20.0 healthAfter=17.0 mobTick=46 worldTick=7054 pos=BlockPos{x=-120, y=-39, z=-14} victim=BlockPos{x=-120, y=-39, z=-16}"
+      ],
+      "controlled_target_evidence": [
+        "TARGET type=shriek_wraith uuid=0cedc868-9825-4a29-ba88-8942cab4d6ee naturalSpawn=true worldTick=7024"
+      ]
+    }
+  ],
+  "observer_errors": [],
+  "summary": [
+    "SUMMARY reason=phases exhausted phaseCount=8 naturalJoined={shriek_wraith=0cedc868-9825-4a29-ba88-8942cab4d6ee} attackTargets=[shriek_wraith] hit=[shriek_wraith] placementChecks={coffin_revenant=4, drowner=1, mimic=7, night_hag=5, shriek_wraith=4, werewolf=2} predicatePassed={shriek_wraith=3} finalize={shriek_wraith=3} joins={shriek_wraith=3}"
+  ]
+}

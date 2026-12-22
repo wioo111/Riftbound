@@ -35,7 +35,6 @@ import net.minecraftforge.event.entity.living.*;
 import net.minecraftforge.event.entity.player.ArrowLooseEvent;
 import net.minecraftforge.event.entity.player.AttackEntityEvent;
 import net.minecraftforge.event.entity.player.PlayerEvent;
-import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 
@@ -93,14 +92,12 @@ public final class SmithEffects {
     public static void bow(ArrowLooseEvent e){
         if(!(e.getEntity() instanceof ServerPlayer p))return;
         LAUNCH.remove(p);
-        if(e.hasAmmo()&&CraftSmithing.mark(e.getBow())==Mark.GAZE_BOW&&BowItem.getPowerForTime(e.getCharge())>=1)arm(p,Mark.GAZE_BOW);
-    }
-    @SubscribeEvent(priority=EventPriority.LOWEST)
-    public static void crossbow(PlayerInteractEvent.RightClickItem e){
-        if(!(e.getEntity() instanceof ServerPlayer p))return;
-        LAUNCH.remove(p);
-        if(CraftSmithing.mark(e.getItemStack())==Mark.PRISM_CROSSBOW&&CrossbowItem.isCharged(e.getItemStack()))
-            arm(p,Mark.PRISM_CROSSBOW);
+        if(!e.hasAmmo())return;
+        var mark=CraftSmithing.mark(e.getBow());
+        if(mark==Mark.GAZE_BOW&&BowItem.getPowerForTime(e.getCharge())>=1)arm(p,Mark.GAZE_BOW);
+        // Forge 47's native CrossbowItem.performShooting also emits ArrowLooseEvent.
+        // Arm the actual charged crossbow at that authoritative firing event, not its prior right click.
+        else if(mark==Mark.PRISM_CROSSBOW&&CrossbowItem.isCharged(e.getBow()))arm(p,Mark.PRISM_CROSSBOW);
     }
     @SubscribeEvent(priority=EventPriority.LOWEST)
     public static void trident(LivingEntityUseItemEvent.Stop e){

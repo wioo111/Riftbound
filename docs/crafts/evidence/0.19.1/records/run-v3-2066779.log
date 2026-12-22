@@ -1,0 +1,775 @@
+2026-12-22 13:56:23,821 main WARN Advanced terminal features are not available in this environment
+[13:56:24] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeserver, --fml.forgeVersion, 47.3.0, --fml.mcVersion, 1.20.1, --fml.forgeGroup, net.minecraftforge, --fml.mcpVersion, 20230612.114412, nogui]
+[13:56:24] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher 10.0.9+10.0.9+main.dcd20f30 starting: java version 17.0.21.1 by Eclipse Adoptium; OS Linux arch amd64 version 6.18.64
+[13:56:24] [main/WARN] [ne.mi.fm.lo.FMLConfig/CORE]: Configuration file /workspace/scratch/8b668d397669/disc-qa/run-v3-2066779/config/fml.toml is not correct. Correcting
+[13:56:24] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowSkipGLVersions] was corrected from null to []
+[13:56:24] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowSquir] was corrected from null to false
+[13:56:24] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowShowCPU] was corrected from null to false
+[13:56:24] [main/INFO] [ne.mi.fm.lo.ImmediateWindowHandler/]: ImmediateWindowProvider not loading because launch target is forgeserver
+[13:56:24] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.5 Source=union:/workspace/scratch/8b668d397669/disc-qa/run-v3-2066779/libraries/org/spongepowered/mixin/0.8.5/mixin-0.8.5.jar%2365!/ Service=ModLauncher Env=SERVER
+[13:56:24] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /workspace/scratch/8b668d397669/disc-qa/run-v3-2066779/libraries/net/minecraftforge/fmlcore/1.20.1-47.3.0/fmlcore-1.20.1-47.3.0.jar is missing mods.toml file
+[13:56:24] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /workspace/scratch/8b668d397669/disc-qa/run-v3-2066779/libraries/net/minecraftforge/javafmllanguage/1.20.1-47.3.0/javafmllanguage-1.20.1-47.3.0.jar is missing mods.toml file
+[13:56:24] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /workspace/scratch/8b668d397669/disc-qa/run-v3-2066779/libraries/net/minecraftforge/lowcodelanguage/1.20.1-47.3.0/lowcodelanguage-1.20.1-47.3.0.jar is missing mods.toml file
+[13:56:24] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /workspace/scratch/8b668d397669/disc-qa/run-v3-2066779/libraries/net/minecraftforge/mclanguage/1.20.1-47.3.0/mclanguage-1.20.1-47.3.0.jar is missing mods.toml file
+[13:56:24] [main/INFO] [ne.mi.fm.lo.mo.JarInJarDependencyLocator/]: Found 2 dependencies adding them to mods collection
+[13:56:26] [main/INFO] [mixin/]: Compatibility level set to JAVA_17
+[13:56:26] [main/INFO] [cp.mo.mo.LaunchServiceHandler/MODLAUNCHER]: Launching target 'forgeserver' with arguments [nogui]
+[13:56:35] [modloading-worker-0/INFO] [ne.mi.co.ForgeMod/FORGEMOD]: Forge mod loading, version 47.3.0, for MC 1.20.1 with MCP 20230612.114412
+[13:56:35] [modloading-worker-0/INFO] [ne.mi.co.MinecraftForge/FORGE]: MinecraftForge v47.3.0 Initialized
+[13:56:36] [Forge Version Check/INFO] [ne.mi.fm.VersionChecker/]: [forge] Starting version check at https://files.minecraftforge.net/net/minecraftforge/forge/promotions_slim.json
+[13:56:36] [Forge Version Check/WARN] [ne.mi.fm.VersionChecker/]: Failed to process update information
+java.net.ConnectException: null
+	at jdk.internal.net.http.HttpClientImpl.send(HttpClientImpl.java:900) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientFacade.send(HttpClientFacade.java:133) ~[java.net.http:?] {}
+	at net.minecraftforge.fml.VersionChecker$1.openUrlString(VersionChecker.java:139) ~[fmlcore-1.20.1-47.3.0.jar%23106!/:?] {}
+	at net.minecraftforge.fml.VersionChecker$1.process(VersionChecker.java:177) ~[fmlcore-1.20.1-47.3.0.jar%23106!/:?] {}
+	at java.lang.Iterable.forEach(Iterable.java:75) ~[?:?] {}
+	at net.minecraftforge.fml.VersionChecker$1.run(VersionChecker.java:114) ~[fmlcore-1.20.1-47.3.0.jar%23106!/:?] {}
+Caused by: java.net.ConnectException
+	at jdk.internal.net.http.common.Utils.toConnectException(Utils.java:1107) ~[java.net.http:?] {}
+	at jdk.internal.net.http.PlainHttpConnection.connectAsync(PlainHttpConnection.java:203) ~[java.net.http:?] {}
+	at jdk.internal.net.http.AsyncSSLConnection.connectAsync(AsyncSSLConnection.java:56) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Http2Connection.createAsync(Http2Connection.java:450) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Http2ClientImpl.getConnectionFor(Http2ClientImpl.java:133) ~[java.net.http:?] {}
+	at jdk.internal.net.http.ExchangeImpl.get(ExchangeImpl.java:98) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.establishExchange(Exchange.java:374) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsyncImpl0(Exchange.java:567) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsyncImpl(Exchange.java:411) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsync(Exchange.java:403) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsyncImpl(MultiExchange.java:431) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.lambda$responseAsyncImpl$7(MultiExchange.java:473) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture.uniHandle(CompletableFuture.java:934) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.uniHandleStage(CompletableFuture.java:950) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.handle(CompletableFuture.java:2340) ~[?:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsyncImpl(MultiExchange.java:463) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.lambda$responseAsync0$2(MultiExchange.java:351) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture$UniCompose.tryFire(CompletableFuture.java:1150) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.postComplete(CompletableFuture.java:510) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1773) ~[?:?] {}
+	at jdk.internal.net.http.HttpClientImpl$DelegatingExecutor.execute(HttpClientImpl.java:174) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture.completeAsync(CompletableFuture.java:2673) ~[?:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsync(MultiExchange.java:304) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientImpl.sendAsync(HttpClientImpl.java:991) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientImpl.send(HttpClientImpl.java:878) ~[java.net.http:?] {}
+	... 5 more
+Caused by: java.nio.channels.UnresolvedAddressException
+	at sun.nio.ch.Net.checkAddress(Net.java:159) ~[?:?] {}
+	at sun.nio.ch.Net.checkAddress(Net.java:167) ~[?:?] {}
+	at sun.nio.ch.SocketChannelImpl.checkRemote(SocketChannelImpl.java:816) ~[?:?] {}
+	at sun.nio.ch.SocketChannelImpl.connect(SocketChannelImpl.java:839) ~[?:?] {}
+	at jdk.internal.net.http.PlainHttpConnection.lambda$connectAsync$0(PlainHttpConnection.java:187) ~[java.net.http:?] {}
+	at java.security.AccessController.doPrivileged(AccessController.java:569) ~[?:?] {}
+	at jdk.internal.net.http.PlainHttpConnection.connectAsync(PlainHttpConnection.java:189) ~[java.net.http:?] {}
+	at jdk.internal.net.http.AsyncSSLConnection.connectAsync(AsyncSSLConnection.java:56) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Http2Connection.createAsync(Http2Connection.java:450) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Http2ClientImpl.getConnectionFor(Http2ClientImpl.java:133) ~[java.net.http:?] {}
+	at jdk.internal.net.http.ExchangeImpl.get(ExchangeImpl.java:98) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.establishExchange(Exchange.java:374) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsyncImpl0(Exchange.java:567) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsyncImpl(Exchange.java:411) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsync(Exchange.java:403) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsyncImpl(MultiExchange.java:431) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.lambda$responseAsyncImpl$7(MultiExchange.java:473) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture.uniHandle(CompletableFuture.java:934) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.uniHandleStage(CompletableFuture.java:950) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.handle(CompletableFuture.java:2340) ~[?:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsyncImpl(MultiExchange.java:463) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.lambda$responseAsync0$2(MultiExchange.java:351) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture$UniCompose.tryFire(CompletableFuture.java:1150) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.postComplete(CompletableFuture.java:510) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1773) ~[?:?] {}
+	at jdk.internal.net.http.HttpClientImpl$DelegatingExecutor.execute(HttpClientImpl.java:174) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture.completeAsync(CompletableFuture.java:2673) ~[?:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsync(MultiExchange.java:304) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientImpl.sendAsync(HttpClientImpl.java:991) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientImpl.send(HttpClientImpl.java:878) ~[java.net.http:?] {}
+	... 5 more
+[13:56:38] [main/INFO] [mojang/YggdrasilAuthenticationService]: Environment: authHost='https://authserver.mojang.com', accountsHost='https://api.mojang.com', sessionHost='https://sessionserver.mojang.com', servicesHost='https://api.minecraftservices.com', name='PROD'
+[13:56:38] [Yggdrasil Key Fetcher/ERROR] [mojang/YggdrasilServicesKeyInfo]: Failed to request yggdrasil public key
+com.mojang.authlib.exceptions.AuthenticationUnavailableException: Cannot contact authentication server
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:119) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:91) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilServicesKeyInfo.fetch(YggdrasilServicesKeyInfo.java:94) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilServicesKeyInfo.lambda$get$1(YggdrasilServicesKeyInfo.java:81) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:539) ~[?:?] {}
+	at java.util.concurrent.FutureTask.runAndReset(FutureTask.java:305) ~[?:?] {}
+	at java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:305) ~[?:?] {}
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136) ~[?:?] {}
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635) ~[?:?] {}
+	at java.lang.Thread.run(Thread.java:840) ~[?:?] {}
+Caused by: java.net.UnknownHostException: api.minecraftservices.com
+	at sun.nio.ch.NioSocketImpl.connect(NioSocketImpl.java:572) ~[?:?] {}
+	at java.net.SocksSocketImpl.connect(SocksSocketImpl.java:351) ~[?:?] {}
+	at java.net.Socket.connect(Socket.java:633) ~[?:?] {}
+	at sun.security.ssl.SSLSocketImpl.connect(SSLSocketImpl.java:304) ~[?:?] {}
+	at sun.net.NetworkClient.doConnect(NetworkClient.java:178) ~[?:?] {}
+	at sun.net.www.http.HttpClient.openServer(HttpClient.java:541) ~[?:?] {}
+	at sun.net.www.http.HttpClient.openServer(HttpClient.java:646) ~[?:?] {}
+	at sun.net.www.protocol.https.HttpsClient.<init>(HttpsClient.java:267) ~[?:?] {}
+	at sun.net.www.protocol.https.HttpsClient.New(HttpsClient.java:381) ~[?:?] {}
+	at sun.net.www.protocol.https.AbstractDelegateHttpsURLConnection.getNewHttpClient(AbstractDelegateHttpsURLConnection.java:196) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.plainConnect0(HttpURLConnection.java:1310) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.plainConnect(HttpURLConnection.java:1151) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.connect(HttpURLConnection.java:1080) ~[?:?] {}
+	at sun.net.www.protocol.https.AbstractDelegateHttpsURLConnection.connect(AbstractDelegateHttpsURLConnection.java:181) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.getInputStream0(HttpURLConnection.java:1719) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.getInputStream(HttpURLConnection.java:1644) ~[?:?] {}
+	at sun.net.www.protocol.https.HttpsURLConnectionImpl.getInputStream(HttpsURLConnectionImpl.java:224) ~[?:?] {}
+	at com.mojang.authlib.HttpAuthenticationService.performGetRequest(HttpAuthenticationService.java:140) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:96) ~[authlib-4.0.43.jar%2375!/:?] {}
+	... 9 more
+[13:56:38] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/workspace/scratch/8b668d397669/disc-qa/run-v3-2066779/libraries/net/minecraft/server/1.20.1-20230612.114412/server-1.20.1-20230612.114412-srg.jar%23105!/assets/.mcassetsroot' uses unexpected schema
+[13:56:38] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/workspace/scratch/8b668d397669/disc-qa/run-v3-2066779/libraries/net/minecraft/server/1.20.1-20230612.114412/server-1.20.1-20230612.114412-srg.jar%23105!/data/.mcassetsroot' uses unexpected schema
+[13:56:38] [main/WARN] [minecraft/Pack]: Missing metadata in pack mod:crafts289naturalqa
+[13:56:38] [main/WARN] [minecraft/MinecraftServer]: Missing data pack mod:crafts289naturalqa
+[13:56:41] [main/INFO] [minecraft/RecipeManager]: Loaded 7 recipes
+[13:56:41] [main/INFO] [minecraft/AdvancementList]: Loaded 1421 advancements
+[13:56:42] [Server thread/INFO] [minecraft/DedicatedServer]: Starting minecraft server version 1.20.1
+[13:56:42] [Server thread/INFO] [minecraft/DedicatedServer]: Loading properties
+[13:56:42] [Server thread/INFO] [minecraft/DedicatedServer]: Default game type: SURVIVAL
+[13:56:42] [Server thread/INFO] [minecraft/MinecraftServer]: Generating keypair
+[13:56:43] [Server thread/INFO] [minecraft/DedicatedServer]: Starting Minecraft server on 127.0.0.1:25633
+[13:56:43] [Server thread/INFO] [minecraft/ServerConnectionListener]: Using epoll channel type
+[13:56:43] [Server thread/WARN] [io.ne.ut.in.MacAddressUtil/]: Failed to find a usable hardware address from the network interfaces; using random bytes: 19:57:2c:fe:31:12:06:95
+[13:56:43] [Server thread/WARN] [minecraft/DedicatedServer]: **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[13:56:43] [Server thread/WARN] [minecraft/DedicatedServer]: The server will make no attempt to authenticate usernames. Beware.
+[13:56:43] [Server thread/WARN] [minecraft/DedicatedServer]: While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
+[13:56:43] [Server thread/WARN] [minecraft/DedicatedServer]: To change this, set "online-mode" to "true" in the server.properties file.
+[13:56:43] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Configuration file ./Disc289Synthetic/serverconfig/forge-server.toml is not correct. Correcting
+[13:56:43] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server was corrected from null to its default, SimpleCommentedConfig:{}. 
+[13:56:43] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.removeErroringBlockEntities was corrected from null to its default, false. 
+[13:56:43] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.removeErroringEntities was corrected from null to its default, false. 
+[13:56:43] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.fullBoundingBoxLadders was corrected from null to its default, false. 
+[13:56:43] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.zombieBaseSummonChance was corrected from null to its default, 0.1. 
+[13:56:43] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.zombieBabyChance was corrected from null to its default, 0.05. 
+[13:56:43] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.permissionHandler was corrected from null to its default, forge:default_handler. 
+[13:56:43] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.advertiseDedicatedServerToLan was corrected from null to its default, true. 
+[13:56:43] [Server thread/INFO] [de.ri.wo.LocalUndergroundBiomes/]: Riftstrata local underground biome scope attached to vanilla Overworld
+[13:56:43] [Server thread/INFO] [minecraft/DedicatedServer]: Preparing level "Disc289Synthetic"
+[13:56:59] [Server thread/INFO] [minecraft/MinecraftServer]: Preparing start region for dimension minecraft:overworld
+[13:57:01] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:01] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:01] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:01] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:01] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:01] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:02] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:03] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:03] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:03] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:04] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:04] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:05] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:05] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:06] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:07] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:07] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:08] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:08] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:08] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:09] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:10] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:10] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:11] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:11] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:12] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:12] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:12] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:13] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:13] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:14] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:14] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:15] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:15] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:16] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:16] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:17] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:17] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:18] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:18] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:19] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:20] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:20] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:20] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:21] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:21] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:22] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:22] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:23] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:23] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:24] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:24] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:25] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:25] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:26] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:26] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:27] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:27] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:28] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:28] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:29] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:29] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:30] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:30] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:31] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:31] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:32] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:32] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:33] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:33] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:34] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:34] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:35] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:35] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:36] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:36] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:37] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:37] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:38] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:38] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:39] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:39] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:40] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:40] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:41] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:41] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:42] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:42] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:43] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:43] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:44] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:44] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:45] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:45] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:46] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:46] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:47] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:47] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:48] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:48] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:49] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:49] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:50] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:50] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:51] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:51] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:52] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:52] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:53] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:53] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:54] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:54] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:55] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:55] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:56] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:56] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:57] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 3%
+[13:57:58] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 4%
+[13:57:58] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 4%
+[13:58:00] [Server thread/INFO] [minecraft/LoggerChunkProgressListener]: Time elapsed: 61518 ms
+[13:58:00] [Server thread/INFO] [minecraft/DedicatedServer]: Done (77.652s)! For help, type "help"
+QA> execute in minecraft:overworld run forceload add -14080 11632 -14001 11711
+[13:58:00] [LanServerPinger #1/WARN] [minecraft/LanServerPinger]: LanServerPinger: Network is unreachable
+[13:58:00] [Server thread/INFO] [ne.mi.se.pe.PermissionAPI/]: Successfully initialized permission handler forge:default_handler
+[13:58:21] [Server thread/INFO] [minecraft/MinecraftServer]: Marked [-880, 727] chunks in minecraft:overworld from [-880, 727] to [-876, 731] to be force loaded
+QA> execute in minecraft:overworld run time query gametime
+[13:58:21] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 20019ms or 400 ticks behind
+[13:58:21] [Server thread/INFO] [minecraft/MinecraftServer]: The time is 2
+QA> execute in minecraft:overworld positioned -14048 100 11664 run riftcraftsdiscscan 2
+DISC289_NATURAL_START dimension=minecraft:overworld structure=riftstrata:shallow_ice_temple chunk=-878,729 pieces=1
+DISC289_SCAN dimension=minecraft:overworld origin=-14048, 100, 11664 loaded=25 candidates=1 authentic=[riftstrata:shallow_ice_temple]
+[13:58:21] [Server thread/INFO] [minecraft/PlayerList]: Disc289Synthetic[embedded] logged in with entity id 194 at (5.5, 75.0, 55.5)
+[13:58:21] [Server thread/INFO] [minecraft/MinecraftServer]: Disc289Synthetic joined the game
+DISC289_UNOPENED dimension=minecraft:overworld table=riftstrata:chests/crafts/ice_temple_record seed=-2966314285399456073 pos=-14048, 145, 11652 approaches=1 survival=true
+DISC289_OPENED record_snowline pos=-14048, 145, 11652 action=CONSUME menu=net.minecraft.world.inventory.ChestMenu slot=-1 transfer=false seed=-2966314285399456073
+DISC289_DONE finds=0
+QA> execute in minecraft:overworld run time query gametime
+[13:58:21] [Server thread/INFO] [minecraft/MinecraftServer]: The time is 4
+QA> save-all flush
+[13:58:21] [Server thread/INFO] [minecraft/MinecraftServer]: Saving the game (this may take a moment!)
+[13:58:25] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (Disc289Synthetic): All chunks are saved
+[13:58:25] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[13:58:25] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (far_rift): All chunks are saved
+[13:58:25] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[13:58:25] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+[13:58:25] [Server thread/INFO] [minecraft/MinecraftServer]: Saved the game
+QA> execute in minecraft:overworld run forceload remove -14080 11632 -14001 11711
+[13:58:25] [Server thread/INFO] [minecraft/MinecraftServer]: Unmarked [-880, 727] chunks in minecraft:overworld from [-880, 727] to [-876, 731] for force loading
+QA> execute in riftstrata:far_rift run riftcraftsdiscseek record_stars_fall 0
+DISC289_SEEK_DONE record_stars_fall next=8 positives=0
+QA> execute in riftstrata:far_rift run riftcraftsdiscseek record_stars_fall 8
+DISC289_SEEK_DONE record_stars_fall next=16 positives=0
+QA> execute in riftstrata:far_rift run riftcraftsdiscseek record_stars_fall 16
+DISC289_SEEK_DONE record_stars_fall next=24 positives=0
+QA> execute in riftstrata:far_rift run riftcraftsdiscseek record_stars_fall 24
+DISC289_SEEK_DONE record_stars_fall next=32 positives=0
+QA> execute in riftstrata:far_rift run riftcraftsdiscseek record_stars_fall 32
+DISC289_SEEK_DONE record_stars_fall next=40 positives=0
+QA> execute in riftstrata:far_rift run riftcraftsdiscseek record_stars_fall 40
+DISC289_SEEK_DONE record_stars_fall next=48 positives=0
+QA> execute in riftstrata:far_rift run riftcraftsdiscseek record_stars_fall 48
+DISC289_SEEK_DONE record_stars_fall next=56 positives=0
+QA> execute in riftstrata:far_rift run riftcraftsdiscseek record_stars_fall 56
+DISC289_SEEK_DONE record_stars_fall next=64 positives=0
+QA> execute in riftstrata:far_rift run riftcraftsdiscseek record_stars_fall 64
+DISC289_CANDIDATE record_stars_fall index=68 x=960 z=-1872 box=BoundingBox{minX=950, minY=74, minZ=-1864, maxX=968, maxY=87, maxZ=-1848}
+DISC289_SEEK_DONE record_stars_fall next=72 positives=1
+QA> execute in riftstrata:far_rift run forceload add 928 -1904 1007 -1825
+[13:58:27] [Server thread/INFO] [minecraft/MinecraftServer]: Marked [58, -119] chunks in riftstrata:far_rift from [58, -119] to [62, -115] to be force loaded
+QA> execute in riftstrata:far_rift run time query gametime
+[13:58:27] [Server thread/INFO] [minecraft/MinecraftServer]: The time is 15
+QA> execute in riftstrata:far_rift positioned 960 100 -1872 run riftcraftsdiscscan 2
+DISC289_NATURAL_START dimension=riftstrata:far_rift structure=riftstrata:far_rift/sites/starlit_observatory chunk=60,-117 pieces=1
+DISC289_SCAN dimension=riftstrata:far_rift origin=960, 100, -1872 loaded=25 candidates=1 authentic=[riftstrata:far_rift/sites/starlit_observatory]
+[13:58:29] [Server thread/INFO] [minecraft/PlayerList]: Disc289Synthetic[embedded] logged in with entity id 223 at (8.5, 76.0, 58.5)
+[13:58:29] [Server thread/INFO] [minecraft/MinecraftServer]: Disc289Synthetic joined the game
+DISC289_UNOPENED dimension=riftstrata:far_rift table=riftstrata:chests/wilderness/star_compact seed=-8770713106536887736 pos=956, 75, -1860 approaches=1 survival=true
+DISC289_OPENED record_stars_fall pos=956, 75, -1860 action=CONSUME menu=net.minecraft.world.inventory.ChestMenu slot=-1 transfer=false seed=-8770713106536887736
+DISC289_DONE finds=0
+QA> execute in riftstrata:far_rift run time query gametime
+[13:58:29] [Server thread/INFO] [minecraft/MinecraftServer]: The time is 17
+QA> save-all flush
+[13:58:29] [Server thread/INFO] [minecraft/MinecraftServer]: Saving the game (this may take a moment!)
+[13:58:37] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (Disc289Synthetic): All chunks are saved
+[13:58:37] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[13:58:37] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (far_rift): All chunks are saved
+[13:58:37] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[13:58:37] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+[13:58:37] [Server thread/INFO] [minecraft/MinecraftServer]: Saved the game
+QA> execute in riftstrata:far_rift run forceload remove 928 -1904 1007 -1825
+[13:58:37] [Server thread/INFO] [minecraft/MinecraftServer]: Unmarked [58, -119] chunks in riftstrata:far_rift from [58, -119] to [62, -115] for force loading
+QA> execute in minecraft:overworld run riftcraftsdiscseek record_snowline 0
+DISC289_CANDIDATE record_snowline index=0 x=-14048 z=11664 box=BoundingBox{minX=-14049, minY=144, minZ=11650, maxX=-14044, maxY=149, maxZ=11660}
+DISC289_SEEK_DONE record_snowline next=8 positives=1
+QA> execute in riftstrata:far_rift run riftcraftsdiscseek record_stars_fall 72
+DISC289_SEEK_DONE record_stars_fall next=80 positives=0
+QA> execute in riftstrata:far_rift run riftcraftsdiscseek record_stars_fall 80
+DISC289_SEEK_DONE record_stars_fall next=88 positives=0
+QA> execute in riftstrata:far_rift run riftcraftsdiscseek record_stars_fall 88
+DISC289_SEEK_DONE record_stars_fall next=96 positives=0
+QA> execute in riftstrata:far_rift run riftcraftsdiscseek record_stars_fall 96
+DISC289_SEEK_DONE record_stars_fall next=104 positives=0
+QA> execute in riftstrata:far_rift run riftcraftsdiscseek record_stars_fall 104
+DISC289_SEEK_DONE record_stars_fall next=112 positives=0
+QA> execute in riftstrata:far_rift run riftcraftsdiscseek record_stars_fall 112
+DISC289_SEEK_DONE record_stars_fall next=120 positives=0
+QA> execute in riftstrata:far_rift run riftcraftsdiscseek record_stars_fall 120
+DISC289_SEEK_DONE record_stars_fall next=128 positives=0
+QA> execute in riftstrata:far_rift run riftcraftsdiscseek record_stars_fall 128
+DISC289_SEEK_DONE record_stars_fall next=136 positives=0
+QA> execute in riftstrata:far_rift run riftcraftsdiscseek record_stars_fall 136
+DISC289_SEEK_DONE record_stars_fall next=144 positives=0
+QA> execute in riftstrata:far_rift run riftcraftsdiscseek record_stars_fall 144
+DISC289_CANDIDATE record_stars_fall index=146 x=688 z=-2720 box=BoundingBox{minX=678, minY=78, minZ=-2712, maxX=696, maxY=91, maxZ=-2696}
+DISC289_SEEK_DONE record_stars_fall next=152 positives=1
+QA> execute in riftstrata:far_rift run forceload add 656 -2752 735 -2673
+[13:58:48] [Server thread/INFO] [minecraft/MinecraftServer]: Marked [41, -172] chunks in riftstrata:far_rift from [41, -172] to [45, -168] to be force loaded
+QA> execute in riftstrata:far_rift run time query gametime
+[13:58:48] [Server thread/INFO] [minecraft/MinecraftServer]: The time is 32
+QA> execute in riftstrata:far_rift positioned 688 100 -2720 run riftcraftsdiscscan 2
+DISC289_NATURAL_START dimension=riftstrata:far_rift structure=riftstrata:far_rift/sites/starlit_observatory chunk=43,-170 pieces=1
+DISC289_SCAN dimension=riftstrata:far_rift origin=688, 100, -2720 loaded=25 candidates=1 authentic=[riftstrata:far_rift/sites/starlit_observatory]
+[13:58:48] [Server thread/INFO] [minecraft/PlayerList]: Disc289Synthetic[embedded] logged in with entity id 236 at (4.5, 75.0, 53.5)
+[13:58:48] [Server thread/INFO] [minecraft/MinecraftServer]: Disc289Synthetic joined the game
+DISC289_UNOPENED dimension=riftstrata:far_rift table=riftstrata:chests/wilderness/star_compact seed=5095896504228119398 pos=684, 79, -2708 approaches=1 survival=true
+DISC289_OPENED record_stars_fall pos=684, 79, -2708 action=CONSUME menu=net.minecraft.world.inventory.ChestMenu slot=-1 transfer=false seed=5095896504228119398
+DISC289_DONE finds=0
+QA> execute in riftstrata:far_rift run time query gametime
+[13:58:49] [Server thread/INFO] [minecraft/MinecraftServer]: The time is 34
+QA> save-all flush
+[13:58:49] [Server thread/INFO] [minecraft/MinecraftServer]: Saving the game (this may take a moment!)
+[13:58:55] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (Disc289Synthetic): All chunks are saved
+[13:58:55] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[13:58:55] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (far_rift): All chunks are saved
+[13:58:55] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[13:58:55] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+[13:58:55] [Server thread/INFO] [minecraft/MinecraftServer]: Saved the game
+QA> execute in riftstrata:far_rift run forceload remove 656 -2752 735 -2673
+[13:58:55] [Server thread/INFO] [minecraft/MinecraftServer]: Unmarked [41, -172] chunks in riftstrata:far_rift from [41, -172] to [45, -168] for force loading
+QA> execute in minecraft:overworld run riftcraftsdiscseek record_snowline 8
+DISC289_SEEK_DONE record_snowline next=16 positives=0
+QA> execute in minecraft:overworld run riftcraftsdiscseek record_snowline 16
+DISC289_SEEK_DONE record_snowline next=24 positives=0
+QA> execute in minecraft:overworld run riftcraftsdiscseek record_snowline 24
+DISC289_SEEK_DONE record_snowline next=32 positives=0
+QA> execute in minecraft:overworld run riftcraftsdiscseek record_snowline 32
+DISC289_SEEK_DONE record_snowline next=40 positives=0
+QA> execute in minecraft:overworld run riftcraftsdiscseek record_snowline 40
+DISC289_SEEK_DONE record_snowline next=48 positives=0
+QA> execute in minecraft:overworld run riftcraftsdiscseek record_snowline 48
+DISC289_SEEK_DONE record_snowline next=56 positives=0
+QA> execute in minecraft:overworld run riftcraftsdiscseek record_snowline 56
+DISC289_SEEK_DONE record_snowline next=64 positives=0
+QA> execute in minecraft:overworld run riftcraftsdiscseek record_snowline 64
+DISC289_SEEK_DONE record_snowline next=72 positives=0
+QA> execute in minecraft:overworld run riftcraftsdiscseek record_snowline 72
+DISC289_SEEK_DONE record_snowline next=80 positives=0
+QA> execute in minecraft:overworld run riftcraftsdiscseek record_snowline 80
+DISC289_SEEK_DONE record_snowline next=88 positives=0
+QA> execute in minecraft:overworld run riftcraftsdiscseek record_snowline 88
+DISC289_SEEK_DONE record_snowline next=96 positives=0
+QA> execute in minecraft:overworld run riftcraftsdiscseek record_snowline 96
+DISC289_SEEK_DONE record_snowline next=104 positives=0
+QA> execute in riftstrata:far_rift run riftcraftsdiscseek record_stars_fall 152
+DISC289_SEEK_DONE record_stars_fall next=160 positives=0
+QA> execute in riftstrata:far_rift run riftcraftsdiscseek record_stars_fall 160
+DISC289_SEEK_DONE record_stars_fall next=168 positives=0
+QA> execute in riftstrata:far_rift run riftcraftsdiscseek record_stars_fall 168
+DISC289_SEEK_DONE record_stars_fall next=176 positives=0
+QA> execute in riftstrata:far_rift run riftcraftsdiscseek record_stars_fall 176
+DISC289_SEEK_DONE record_stars_fall next=184 positives=0
+QA> execute in riftstrata:far_rift run riftcraftsdiscseek record_stars_fall 184
+DISC289_SEEK_DONE record_stars_fall next=192 positives=0
+QA> execute in riftstrata:far_rift run riftcraftsdiscseek record_stars_fall 192
+DISC289_SEEK_DONE record_stars_fall next=200 positives=0
+QA> execute in riftstrata:far_rift run riftcraftsdiscseek record_stars_fall 200
+DISC289_SEEK_DONE record_stars_fall next=208 positives=0
+QA> execute in riftstrata:far_rift run riftcraftsdiscseek record_stars_fall 208
+DISC289_SEEK_DONE record_stars_fall next=216 positives=0
+QA> execute in riftstrata:far_rift run riftcraftsdiscseek record_stars_fall 216
+DISC289_SEEK_DONE record_stars_fall next=224 positives=0
+QA> execute in riftstrata:far_rift run riftcraftsdiscseek record_stars_fall 224
+DISC289_SEEK_DONE record_stars_fall next=232 positives=0
+QA> execute in riftstrata:far_rift run riftcraftsdiscseek record_stars_fall 232
+DISC289_SEEK_DONE record_stars_fall next=240 positives=0
+QA> execute in riftstrata:far_rift run riftcraftsdiscseek record_stars_fall 240
+DISC289_SEEK_DONE record_stars_fall next=248 positives=0
+QA> execute in minecraft:overworld run riftcraftsdiscseek record_snowline 104
+DISC289_SEEK_DONE record_snowline next=112 positives=0
+QA> execute in minecraft:overworld run riftcraftsdiscseek record_snowline 112
+DISC289_SEEK_DONE record_snowline next=120 positives=0
+QA> execute in minecraft:overworld run riftcraftsdiscseek record_snowline 120
+DISC289_SEEK_DONE record_snowline next=128 positives=0
+QA> execute in minecraft:overworld run riftcraftsdiscseek record_snowline 128
+DISC289_SEEK_DONE record_snowline next=136 positives=0
+QA> execute in minecraft:overworld run riftcraftsdiscseek record_snowline 136
+DISC289_SEEK_DONE record_snowline next=144 positives=0
+QA> execute in minecraft:overworld run riftcraftsdiscseek record_snowline 144
+DISC289_SEEK_DONE record_snowline next=152 positives=0
+QA> execute in minecraft:overworld run riftcraftsdiscseek record_snowline 152
+DISC289_SEEK_DONE record_snowline next=160 positives=0
+QA> execute in minecraft:overworld run riftcraftsdiscseek record_snowline 160
+DISC289_SEEK_DONE record_snowline next=168 positives=0
+QA> execute in minecraft:overworld run riftcraftsdiscseek record_snowline 168
+DISC289_SEEK_DONE record_snowline next=176 positives=0
+QA> execute in minecraft:overworld run riftcraftsdiscseek record_snowline 176
+DISC289_SEEK_DONE record_snowline next=184 positives=0
+QA> execute in minecraft:overworld run riftcraftsdiscseek record_snowline 184
+DISC289_SEEK_DONE record_snowline next=192 positives=0
+QA> execute in minecraft:overworld run riftcraftsdiscseek record_snowline 192
+DISC289_SEEK_DONE record_snowline next=200 positives=0
+QA> execute in riftstrata:far_rift run riftcraftsdiscseek record_stars_fall 248
+DISC289_SEEK_DONE record_stars_fall next=256 positives=0
+QA> execute in riftstrata:far_rift run riftcraftsdiscseek record_stars_fall 256
+DISC289_SEEK_DONE record_stars_fall next=264 positives=0
+QA> execute in riftstrata:far_rift run riftcraftsdiscseek record_stars_fall 264
+DISC289_SEEK_DONE record_stars_fall next=272 positives=0
+QA> execute in riftstrata:far_rift run riftcraftsdiscseek record_stars_fall 272
+DISC289_SEEK_DONE record_stars_fall next=280 positives=0
+QA> execute in riftstrata:far_rift run riftcraftsdiscseek record_stars_fall 280
+DISC289_SEEK_DONE record_stars_fall next=288 positives=0
+QA> execute in riftstrata:far_rift run riftcraftsdiscseek record_stars_fall 288
+DISC289_SEEK_DONE record_stars_fall next=296 positives=0
+QA> execute in riftstrata:far_rift run riftcraftsdiscseek record_stars_fall 296
+DISC289_SEEK_DONE record_stars_fall next=304 positives=0
+QA> execute in riftstrata:far_rift run riftcraftsdiscseek record_stars_fall 304
+DISC289_SEEK_DONE record_stars_fall next=312 positives=0
+QA> execute in riftstrata:far_rift run riftcraftsdiscseek record_stars_fall 312
+DISC289_SEEK_DONE record_stars_fall next=320 positives=0
+QA> execute in riftstrata:far_rift run riftcraftsdiscseek record_stars_fall 320
+DISC289_CANDIDATE record_stars_fall index=326 x=480 z=-4224 box=BoundingBox{minX=472, minY=74, minZ=-4234, maxX=488, maxY=87, maxZ=-4216}
+DISC289_SEEK_DONE record_stars_fall next=328 positives=1
+QA> execute in riftstrata:far_rift run forceload add 448 -4256 527 -4177
+[13:58:58] [Server thread/INFO] [minecraft/MinecraftServer]: Marked [28, -266] chunks in riftstrata:far_rift from [28, -266] to [32, -262] to be force loaded
+QA> execute in riftstrata:far_rift run time query gametime
+[13:58:58] [Server thread/INFO] [minecraft/MinecraftServer]: The time is 85
+QA> execute in riftstrata:far_rift positioned 480 100 -4224 run riftcraftsdiscscan 2
+DISC289_NATURAL_START dimension=riftstrata:far_rift structure=riftstrata:far_rift/sites/starlit_observatory chunk=30,-264 pieces=1
+DISC289_SCAN dimension=riftstrata:far_rift origin=480, 100, -4224 loaded=25 candidates=1 authentic=[riftstrata:far_rift/sites/starlit_observatory]
+[13:58:58] [Server thread/INFO] [minecraft/PlayerList]: Disc289Synthetic[embedded] logged in with entity id 249 at (-2.5, 73.0, 39.5)
+[13:58:58] [Server thread/INFO] [minecraft/MinecraftServer]: Disc289Synthetic joined the game
+DISC289_UNOPENED dimension=riftstrata:far_rift table=riftstrata:chests/wilderness/star_compact seed=7140699827087215878 pos=484, 75, -4228 approaches=1 survival=true
+DISC289_OPENED record_stars_fall pos=484, 75, -4228 action=CONSUME menu=net.minecraft.world.inventory.ChestMenu slot=-1 transfer=false seed=7140699827087215878
+DISC289_DONE finds=0
+QA> execute in riftstrata:far_rift run time query gametime
+[13:58:58] [Server thread/INFO] [minecraft/MinecraftServer]: The time is 87
+QA> save-all flush
+[13:58:58] [Server thread/INFO] [minecraft/MinecraftServer]: Saving the game (this may take a moment!)
+[13:59:04] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (Disc289Synthetic): All chunks are saved
+[13:59:04] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[13:59:04] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (far_rift): All chunks are saved
+[13:59:04] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[13:59:04] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+[13:59:04] [Server thread/INFO] [minecraft/MinecraftServer]: Saved the game
+QA> execute in riftstrata:far_rift run forceload remove 448 -4256 527 -4177
+[13:59:04] [Server thread/INFO] [minecraft/MinecraftServer]: Unmarked [28, -266] chunks in riftstrata:far_rift from [28, -266] to [32, -262] for force loading
+QA> execute in minecraft:overworld run riftcraftsdiscseek record_snowline 200
+DISC289_SEEK_DONE record_snowline next=208 positives=0
+QA> execute in minecraft:overworld run riftcraftsdiscseek record_snowline 208
+DISC289_SEEK_DONE record_snowline next=216 positives=0
+QA> execute in minecraft:overworld run riftcraftsdiscseek record_snowline 216
+DISC289_SEEK_DONE record_snowline next=224 positives=0
+QA> execute in minecraft:overworld run riftcraftsdiscseek record_snowline 224
+DISC289_SEEK_DONE record_snowline next=232 positives=0
+QA> execute in minecraft:overworld run riftcraftsdiscseek record_snowline 232
+DISC289_SEEK_DONE record_snowline next=240 positives=0
+QA> execute in minecraft:overworld run riftcraftsdiscseek record_snowline 240
+DISC289_SEEK_DONE record_snowline next=248 positives=0
+QA> execute in minecraft:overworld run riftcraftsdiscseek record_snowline 248
+DISC289_SEEK_DONE record_snowline next=256 positives=0
+QA> execute in minecraft:overworld run riftcraftsdiscseek record_snowline 256
+DISC289_SEEK_DONE record_snowline next=264 positives=0
+QA> execute in minecraft:overworld run riftcraftsdiscseek record_snowline 264
+DISC289_SEEK_DONE record_snowline next=272 positives=0
+QA> execute in minecraft:overworld run riftcraftsdiscseek record_snowline 272
+DISC289_SEEK_DONE record_snowline next=280 positives=0
+QA> execute in minecraft:overworld run riftcraftsdiscseek record_snowline 280
+DISC289_SEEK_DONE record_snowline next=288 positives=0
+QA> execute in minecraft:overworld run riftcraftsdiscseek record_snowline 288
+DISC289_SEEK_DONE record_snowline next=296 positives=0
+QA> execute in riftstrata:far_rift run riftcraftsdiscseek record_stars_fall 328
+DISC289_SEEK_DONE record_stars_fall next=336 positives=0
+QA> execute in riftstrata:far_rift run riftcraftsdiscseek record_stars_fall 336
+DISC289_SEEK_DONE record_stars_fall next=344 positives=0
+QA> execute in riftstrata:far_rift run riftcraftsdiscseek record_stars_fall 344
+DISC289_CANDIDATE record_stars_fall index=347 x=4512 z=-1888 box=BoundingBox{minX=4502, minY=80, minZ=-1880, maxX=4520, maxY=93, maxZ=-1864}
+DISC289_SEEK_DONE record_stars_fall next=352 positives=1
+QA> execute in riftstrata:far_rift run forceload add 4480 -1920 4559 -1841
+[13:59:07] [Server thread/INFO] [minecraft/MinecraftServer]: Marked [280, -120] chunks in riftstrata:far_rift from [280, -120] to [284, -116] to be force loaded
+QA> execute in riftstrata:far_rift run time query gametime
+[13:59:07] [Server thread/INFO] [minecraft/MinecraftServer]: The time is 106
+QA> execute in riftstrata:far_rift positioned 4512 100 -1888 run riftcraftsdiscscan 2
+DISC289_NATURAL_START dimension=riftstrata:far_rift structure=riftstrata:far_rift/sites/starlit_observatory chunk=282,-118 pieces=1
+DISC289_SCAN dimension=riftstrata:far_rift origin=4512, 100, -1888 loaded=25 candidates=1 authentic=[riftstrata:far_rift/sites/starlit_observatory]
+[13:59:07] [Server thread/INFO] [minecraft/PlayerList]: Disc289Synthetic[embedded] logged in with entity id 251 at (-7.5, 70.0, 49.5)
+[13:59:07] [Server thread/INFO] [minecraft/MinecraftServer]: Disc289Synthetic joined the game
+DISC289_UNOPENED dimension=riftstrata:far_rift table=riftstrata:chests/wilderness/star_compact seed=-6793221788688188061 pos=4508, 81, -1876 approaches=1 survival=true
+DISC289_OPENED record_stars_fall pos=4508, 81, -1876 action=CONSUME menu=net.minecraft.world.inventory.ChestMenu slot=-1 transfer=false seed=-6793221788688188061
+DISC289_DONE finds=0
+QA> execute in riftstrata:far_rift run time query gametime
+[13:59:07] [Server thread/INFO] [minecraft/MinecraftServer]: The time is 108
+QA> save-all flush
+[13:59:07] [Server thread/INFO] [minecraft/MinecraftServer]: Saving the game (this may take a moment!)
+[13:59:13] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (Disc289Synthetic): All chunks are saved
+[13:59:13] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[13:59:13] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (far_rift): All chunks are saved
+[13:59:13] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[13:59:13] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+[13:59:13] [Server thread/INFO] [minecraft/MinecraftServer]: Saved the game
+QA> execute in riftstrata:far_rift run forceload remove 4480 -1920 4559 -1841
+[13:59:13] [Server thread/INFO] [minecraft/MinecraftServer]: Unmarked [280, -120] chunks in riftstrata:far_rift from [280, -120] to [284, -116] for force loading
+QA> execute in minecraft:overworld run riftcraftsdiscseek record_snowline 296
+DISC289_SEEK_DONE record_snowline next=304 positives=0
+QA> execute in minecraft:overworld run riftcraftsdiscseek record_snowline 304
+DISC289_SEEK_DONE record_snowline next=312 positives=0
+QA> execute in minecraft:overworld run riftcraftsdiscseek record_snowline 312
+DISC289_SEEK_DONE record_snowline next=320 positives=0
+QA> execute in minecraft:overworld run riftcraftsdiscseek record_snowline 320
+DISC289_SEEK_DONE record_snowline next=328 positives=0
+QA> execute in minecraft:overworld run riftcraftsdiscseek record_snowline 328
+DISC289_SEEK_DONE record_snowline next=336 positives=0
+QA> execute in minecraft:overworld run riftcraftsdiscseek record_snowline 336
+DISC289_SEEK_DONE record_snowline next=344 positives=0
+QA> execute in minecraft:overworld run riftcraftsdiscseek record_snowline 344
+DISC289_SEEK_DONE record_snowline next=352 positives=0
+QA> execute in minecraft:overworld run riftcraftsdiscseek record_snowline 352
+DISC289_SEEK_DONE record_snowline next=360 positives=0
+QA> execute in minecraft:overworld run riftcraftsdiscseek record_snowline 360
+DISC289_SEEK_DONE record_snowline next=368 positives=0
+QA> execute in minecraft:overworld run riftcraftsdiscseek record_snowline 368
+DISC289_SEEK_DONE record_snowline next=376 positives=0
+QA> execute in minecraft:overworld run riftcraftsdiscseek record_snowline 376
+DISC289_SEEK_DONE record_snowline next=384 positives=0
+QA> execute in minecraft:overworld run riftcraftsdiscseek record_snowline 384
+DISC289_SEEK_DONE record_snowline next=392 positives=0
+QA> execute in riftstrata:far_rift run riftcraftsdiscseek record_stars_fall 352
+DISC289_SEEK_DONE record_stars_fall next=360 positives=0
+QA> execute in riftstrata:far_rift run riftcraftsdiscseek record_stars_fall 360
+DISC289_SEEK_DONE record_stars_fall next=368 positives=0
+QA> execute in riftstrata:far_rift run riftcraftsdiscseek record_stars_fall 368
+DISC289_SEEK_DONE record_stars_fall next=376 positives=0
+QA> execute in riftstrata:far_rift run riftcraftsdiscseek record_stars_fall 376
+DISC289_CANDIDATE record_stars_fall index=380 x=-4656 z=4368 box=BoundingBox{minX=-4648, minY=81, minZ=4376, maxX=-4632, maxY=94, maxZ=4394}
+DISC289_SEEK_DONE record_stars_fall next=384 positives=1
+QA> execute in riftstrata:far_rift run forceload add -4688 4336 -4609 4415
+[13:59:18] [Server thread/INFO] [minecraft/MinecraftServer]: Marked [-293, 271] chunks in riftstrata:far_rift from [-293, 271] to [-289, 275] to be force loaded
+QA> execute in riftstrata:far_rift run time query gametime
+[13:59:18] [Server thread/INFO] [minecraft/MinecraftServer]: The time is 130
+QA> execute in riftstrata:far_rift positioned -4656 100 4368 run riftcraftsdiscscan 2
+DISC289_NATURAL_START dimension=riftstrata:far_rift structure=riftstrata:far_rift/sites/starlit_observatory chunk=-291,273 pieces=1
+DISC289_SCAN dimension=riftstrata:far_rift origin=-4656, 100, 4368 loaded=25 candidates=1 authentic=[riftstrata:far_rift/sites/starlit_observatory]
+[13:59:19] [Server thread/INFO] [minecraft/PlayerList]: Disc289Synthetic[embedded] logged in with entity id 263 at (0.5, 74.0, 43.5)
+[13:59:19] [Server thread/INFO] [minecraft/MinecraftServer]: Disc289Synthetic joined the game
+DISC289_UNOPENED dimension=riftstrata:far_rift table=riftstrata:chests/wilderness/star_compact seed=6995294646325231755 pos=-4644, 82, 4388 approaches=1 survival=true
+DISC289_OPENED record_stars_fall pos=-4644, 82, 4388 action=CONSUME menu=net.minecraft.world.inventory.ChestMenu slot=24 transfer=true seed=6995294646325231755
+DISC289_DONE finds=1
+QA> execute in riftstrata:far_rift run time query gametime
+[13:59:19] [Server thread/INFO] [minecraft/MinecraftServer]: The time is 132
+QA> save-all flush
+[13:59:19] [Server thread/INFO] [minecraft/MinecraftServer]: Saving the game (this may take a moment!)
+[13:59:24] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (Disc289Synthetic): All chunks are saved
+[13:59:24] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[13:59:24] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (far_rift): All chunks are saved
+[13:59:24] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[13:59:24] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+[13:59:24] [Server thread/INFO] [minecraft/MinecraftServer]: Saved the game
+QA> execute in riftstrata:far_rift run forceload remove -4688 4336 -4609 4415
+[13:59:24] [Server thread/INFO] [minecraft/MinecraftServer]: Unmarked [-293, 271] chunks in riftstrata:far_rift from [-293, 271] to [-289, 275] for force loading
+QA> execute in minecraft:overworld run riftcraftsdiscseek record_snowline 392
+DISC289_SEEK_DONE record_snowline next=400 positives=0
+QA> execute in minecraft:overworld run riftcraftsdiscseek record_snowline 400
+DISC289_SEEK_DONE record_snowline next=408 positives=0
+QA> execute in minecraft:overworld run riftcraftsdiscseek record_snowline 408
+DISC289_SEEK_DONE record_snowline next=416 positives=0
+QA> execute in minecraft:overworld run riftcraftsdiscseek record_snowline 416
+DISC289_SEEK_DONE record_snowline next=424 positives=0
+QA> execute in minecraft:overworld run riftcraftsdiscseek record_snowline 424
+DISC289_SEEK_DONE record_snowline next=432 positives=0
+QA> execute in minecraft:overworld run riftcraftsdiscseek record_snowline 432
+DISC289_SEEK_DONE record_snowline next=440 positives=0
+QA> execute in minecraft:overworld run riftcraftsdiscseek record_snowline 440
+DISC289_SEEK_DONE record_snowline next=448 positives=0
+QA> execute in minecraft:overworld run riftcraftsdiscseek record_snowline 448
+DISC289_SEEK_DONE record_snowline next=456 positives=0
+QA> execute in minecraft:overworld run riftcraftsdiscseek record_snowline 456
+DISC289_SEEK_DONE record_snowline next=464 positives=0
+QA> execute in minecraft:overworld run riftcraftsdiscseek record_snowline 464
+DISC289_SEEK_DONE record_snowline next=472 positives=0
+QA> execute in minecraft:overworld run riftcraftsdiscseek record_snowline 472
+DISC289_SEEK_DONE record_snowline next=480 positives=0
+QA> execute in minecraft:overworld run riftcraftsdiscseek record_snowline 480
+DISC289_SEEK_DONE record_snowline next=488 positives=0
+QA> execute in minecraft:overworld run riftcraftsdiscseek record_snowline 488
+DISC289_SEEK_DONE record_snowline next=496 positives=0
+QA> execute in minecraft:overworld run riftcraftsdiscseek record_snowline 496
+DISC289_SEEK_DONE record_snowline next=504 positives=0
+QA> execute in minecraft:overworld run riftcraftsdiscseek record_snowline 504
+DISC289_SEEK_DONE record_snowline next=512 positives=0
+QA> execute in minecraft:overworld run riftcraftsdiscseek record_snowline 512
+DISC289_SEEK_DONE record_snowline next=520 positives=0
+QA> execute in minecraft:overworld run riftcraftsdiscseek record_snowline 520
+DISC289_SEEK_DONE record_snowline next=528 positives=0
+QA> execute in minecraft:overworld run riftcraftsdiscseek record_snowline 528
+DISC289_SEEK_DONE record_snowline next=536 positives=0
+QA> execute in minecraft:overworld run riftcraftsdiscseek record_snowline 536
+DISC289_SEEK_DONE record_snowline next=544 positives=0
+QA> execute in minecraft:overworld run riftcraftsdiscseek record_snowline 544
+DISC289_SEEK_DONE record_snowline next=552 positives=0
+QA> execute in minecraft:overworld run riftcraftsdiscseek record_snowline 552
+DISC289_SEEK_DONE record_snowline next=560 positives=0
+QA> execute in minecraft:overworld run riftcraftsdiscseek record_snowline 560
+DISC289_SEEK_DONE record_snowline next=568 positives=0
+QA> execute in minecraft:overworld run riftcraftsdiscseek record_snowline 568
+DISC289_SEEK_DONE record_snowline next=576 positives=0
+QA> execute in minecraft:overworld run riftcraftsdiscseek record_snowline 576
+DISC289_SEEK_DONE record_snowline next=584 positives=0
+QA> execute in minecraft:overworld run riftcraftsdiscseek record_snowline 584
+DISC289_SEEK_DONE record_snowline next=592 positives=0
+QA> execute in minecraft:overworld run riftcraftsdiscseek record_snowline 592
+DISC289_SEEK_DONE record_snowline next=600 positives=0
+QA> execute in minecraft:overworld run riftcraftsdiscseek record_snowline 600
+DISC289_SEEK_DONE record_snowline next=608 positives=0
+QA> execute in minecraft:overworld run riftcraftsdiscseek record_snowline 608
+DISC289_SEEK_DONE record_snowline next=616 positives=0
+QA> execute in minecraft:overworld run riftcraftsdiscseek record_snowline 616
+DISC289_SEEK_DONE record_snowline next=624 positives=0
+QA> execute in minecraft:overworld run riftcraftsdiscseek record_snowline 624
+DISC289_SEEK_DONE record_snowline next=632 positives=0
+QA> execute in minecraft:overworld run riftcraftsdiscseek record_snowline 632
+DISC289_SEEK_DONE record_snowline next=640 positives=0
+QA> execute in minecraft:overworld run riftcraftsdiscseek record_snowline 640
+DISC289_SEEK_DONE record_snowline next=648 positives=0
+QA> execute in minecraft:overworld run riftcraftsdiscseek record_snowline 648
+DISC289_SEEK_DONE record_snowline next=656 positives=0
+QA> execute in minecraft:overworld run riftcraftsdiscseek record_snowline 656
+DISC289_SEEK_DONE record_snowline next=664 positives=0
+QA> execute in minecraft:overworld run riftcraftsdiscseek record_snowline 664
+DISC289_SEEK_DONE record_snowline next=672 positives=0
+QA> execute in minecraft:overworld run riftcraftsdiscseek record_snowline 672
+DISC289_SEEK_DONE record_snowline next=680 positives=0
+QA> execute in minecraft:overworld run riftcraftsdiscseek record_snowline 680
+DISC289_SEEK_DONE record_snowline next=688 positives=0
+QA> execute in minecraft:overworld run riftcraftsdiscseek record_snowline 688
+DISC289_SEEK_DONE record_snowline next=696 positives=0
+QA> execute in minecraft:overworld run riftcraftsdiscseek record_snowline 696
+DISC289_SEEK_DONE record_snowline next=704 positives=0
+QA> execute in minecraft:overworld run riftcraftsdiscseek record_snowline 704
+DISC289_SEEK_DONE record_snowline next=712 positives=0
+QA> execute in minecraft:overworld run riftcraftsdiscseek record_snowline 712
+DISC289_SEEK_DONE record_snowline next=720 positives=0
+QA> execute in minecraft:overworld run riftcraftsdiscseek record_snowline 720
+DISC289_SEEK_DONE record_snowline next=728 positives=0
+QA> execute in minecraft:overworld run riftcraftsdiscseek record_snowline 728
+DISC289_SEEK_DONE record_snowline next=736 positives=0
+QA> execute in minecraft:overworld run riftcraftsdiscseek record_snowline 736
+DISC289_SEEK_DONE record_snowline next=744 positives=0
+QA> execute in minecraft:overworld run riftcraftsdiscseek record_snowline 744
+DISC289_SEEK_DONE record_snowline next=752 positives=0
+QA> execute in minecraft:overworld run riftcraftsdiscseek record_snowline 752
+DISC289_SEEK_DONE record_snowline next=760 positives=0
+QA> execute in minecraft:overworld run riftcraftsdiscseek record_snowline 760
+DISC289_SEEK_DONE record_snowline next=768 positives=0
+QA> execute in minecraft:overworld run riftcraftsdiscseek record_snowline 768
+DISC289_SEEK_DONE record_snowline next=776 positives=0
+QA> execute in minecraft:overworld run riftcraftsdiscseek record_snowline 776
+DISC289_SEEK_DONE record_snowline next=784 positives=0
+QA> execute in minecraft:overworld run riftcraftsdiscseek record_snowline 784
+DISC289_SEEK_DONE record_snowline next=792 positives=0
+QA> execute in minecraft:overworld run riftcraftsdiscseek record_snowline 792
+DISC289_SEEK_DONE record_snowline next=800 positives=0
+QA> execute in minecraft:overworld run riftcraftsdiscseek record_snowline 800
+DISC289_SEEK_DONE record_snowline next=808 positives=0
+QA> execute in minecraft:overworld run riftcraftsdiscseek record_snowline 808
+DISC289_SEEK_DONE record_snowline next=816 positives=0
+QA> execute in minecraft:overworld run riftcraftsdiscseek record_snowline 816
+DISC289_SEEK_DONE record_snowline next=824 positives=0
+QA> execute in minecraft:overworld run riftcraftsdiscseek record_snowline 824
+DISC289_SEEK_DONE record_snowline next=832 positives=0
+QA> execute in minecraft:overworld run riftcraftsdiscseek record_snowline 832
+DISC289_SEEK_DONE record_snowline next=840 positives=0
+QA> execute in minecraft:overworld run riftcraftsdiscseek record_snowline 840
+DISC289_SEEK_DONE record_snowline next=848 positives=0
+QA> execute in minecraft:overworld run riftcraftsdiscseek record_snowline 848
+DISC289_SEEK_DONE record_snowline next=856 positives=0
+QA> execute in minecraft:overworld run riftcraftsdiscseek record_snowline 856
+DISC289_SEEK_DONE record_snowline next=864 positives=0
+QA> execute in minecraft:overworld run riftcraftsdiscseek record_snowline 864
+DISC289_SEEK_DONE record_snowline next=872 positives=0
+QA> execute in minecraft:overworld run riftcraftsdiscseek record_snowline 872
+DISC289_SEEK_DONE record_snowline next=880 positives=0
+QA> execute in minecraft:overworld run riftcraftsdiscseek record_snowline 880
+DISC289_SEEK_DONE record_snowline next=888 positives=0
+QA> execute in minecraft:overworld run riftcraftsdiscseek record_snowline 888
+DISC289_SEEK_DONE record_snowline next=896 positives=0
+QA> execute in minecraft:overworld run riftcraftsdiscseek record_snowline 896
+DISC289_SEEK_DONE record_snowline next=904 positives=0
+QA> execute in minecraft:overworld run riftcraftsdiscseek record_snowline 904
+DISC289_SEEK_DONE record_snowline next=912 positives=0
+QA> execute in minecraft:overworld run riftcraftsdiscseek record_snowline 912
+DISC289_SEEK_DONE record_snowline next=920 positives=0
+QA> execute in minecraft:overworld run riftcraftsdiscseek record_snowline 920
+DISC289_SEEK_DONE record_snowline next=928 positives=0
+QA> execute in minecraft:overworld run riftcraftsdiscseek record_snowline 928
+DISC289_SEEK_DONE record_snowline next=936 positives=0
+QA> execute in minecraft:overworld run riftcraftsdiscseek record_snowline 936
+DISC289_SEEK_DONE record_snowline next=944 positives=0
+QA> execute in minecraft:overworld run riftcraftsdiscseek record_snowline 944
+DISC289_SEEK_DONE record_snowline next=952 positives=0
+QA> execute in minecraft:overworld run riftcraftsdiscseek record_snowline 952
+DISC289_SEEK_DONE record_snowline next=960 positives=0
+QA> execute in minecraft:overworld run riftcraftsdiscseek record_snowline 960
+DISC289_SEEK_DONE record_snowline next=968 positives=0
+QA> stop
+[13:59:27] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping the server
+[13:59:27] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[13:59:27] [Server thread/INFO] [minecraft/MinecraftServer]: Saving players
+[13:59:27] [Server thread/INFO] [minecraft/MinecraftServer]: Saving worlds
+[13:59:28] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Disc289Synthetic]'/minecraft:overworld
+[13:59:33] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Disc289Synthetic]'/minecraft:the_nether
+[13:59:33] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Disc289Synthetic]'/riftstrata:far_rift
+[13:59:33] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Disc289Synthetic]'/minecraft:the_end
+[13:59:33] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (Disc289Synthetic): All chunks are saved
+[13:59:33] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[13:59:33] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (far_rift): All chunks are saved
+[13:59:33] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[13:59:33] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
