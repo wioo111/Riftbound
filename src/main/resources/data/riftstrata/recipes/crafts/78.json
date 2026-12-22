@@ -1,0 +1,13 @@
+{
+  "type": "riftstrata:crafts_imbue",
+  "number": 78,
+  "template": {
+    "item": "riftstrata:night_iris"
+  },
+  "base": {
+    "item": "minecraft:bow"
+  },
+  "addition": {
+    "item": "minecraft:glow_ink_sac"
+  }
+}

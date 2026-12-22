@@ -1,0 +1,13 @@
+{
+  "type": "riftstrata:crafts_imbue",
+  "number": 86,
+  "template": {
+    "item": "riftstrata:eidolon_scale"
+  },
+  "base": {
+    "item": "minecraft:diamond_chestplate"
+  },
+  "addition": {
+    "item": "minecraft:sponge"
+  }
+}
