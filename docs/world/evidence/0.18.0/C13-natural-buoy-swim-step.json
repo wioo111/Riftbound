@@ -1,0 +1,436 @@
+{
+  "seed": 12001,
+  "root_chunk": [
+    22,
+    -34
+  ],
+  "root": [
+    345,
+    15,
+    -550
+  ],
+  "rotation": "NONE",
+  "buoy": [
+    349,
+    64,
+    -535
+  ],
+  "start_water": [
+    349,
+    62,
+    -536
+  ],
+  "first_bell": [
+    350,
+    55,
+    -535
+  ],
+  "witness_cells": {
+    "buoy_foot": "minecraft:air",
+    "buoy_head": "minecraft:air",
+    "buoy_floor": "minecraft:stripped_spruce_log",
+    "light": "minecraft:sea_lantern",
+    "flag": "minecraft:red_wool",
+    "lip_column": [
+      "minecraft:air",
+      "minecraft:air",
+      "minecraft:air",
+      "minecraft:water",
+      "minecraft:water"
+    ],
+    "water_from": "minecraft:water",
+    "bell_floor": "minecraft:smooth_stone",
+    "bell_foot": "minecraft:air",
+    "bell_head": "minecraft:air"
+  },
+  "forward": [
+    {
+      "pos": [
+        349,
+        62,
+        -536
+      ],
+      "medium": "water"
+    },
+    {
+      "pos": [
+        349,
+        61,
+        -536
+      ],
+      "medium": "water"
+    },
+    {
+      "pos": [
+        350,
+        61,
+        -536
+      ],
+      "medium": "water"
+    },
+    {
+      "pos": [
+        351,
+        61,
+        -536
+      ],
+      "medium": "water"
+    },
+    {
+      "pos": [
+        352,
+        61,
+        -536
+      ],
+      "medium": "water"
+    },
+    {
+      "pos": [
+        353,
+        61,
+        -536
+      ],
+      "medium": "water"
+    },
+    {
+      "pos": [
+        353,
+        60,
+        -536
+      ],
+      "medium": "water"
+    },
+    {
+      "pos": [
+        353,
+        59,
+        -536
+      ],
+      "medium": "water"
+    },
+    {
+      "pos": [
+        353,
+        58,
+        -536
+      ],
+      "medium": "water"
+    },
+    {
+      "pos": [
+        353,
+        57,
+        -536
+      ],
+      "medium": "water"
+    },
+    {
+      "pos": [
+        353,
+        56,
+        -536
+      ],
+      "medium": "water"
+    },
+    {
+      "pos": [
+        353,
+        55,
+        -536
+      ],
+      "medium": "water"
+    },
+    {
+      "pos": [
+        353,
+        54,
+        -536
+      ],
+      "medium": "water"
+    },
+    {
+      "pos": [
+        353,
+        53,
+        -536
+      ],
+      "medium": "water"
+    },
+    {
+      "pos": [
+        353,
+        52,
+        -536
+      ],
+      "medium": "water"
+    },
+    {
+      "pos": [
+        353,
+        51,
+        -536
+      ],
+      "medium": "water"
+    },
+    {
+      "pos": [
+        352,
+        51,
+        -536
+      ],
+      "medium": "water"
+    },
+    {
+      "pos": [
+        351,
+        51,
+        -536
+      ],
+      "medium": "water"
+    },
+    {
+      "pos": [
+        350,
+        51,
+        -536
+      ],
+      "medium": "water"
+    },
+    {
+      "pos": [
+        350,
+        52,
+        -536
+      ],
+      "medium": "water"
+    },
+    {
+      "pos": [
+        350,
+        53,
+        -536
+      ],
+      "medium": "water"
+    },
+    {
+      "pos": [
+        350,
+        54,
+        -536
+      ],
+      "medium": "water"
+    },
+    {
+      "pos": [
+        350,
+        55,
+        -536
+      ],
+      "medium": "air_above_water"
+    },
+    {
+      "pos": [
+        350,
+        55,
+        -535
+      ],
+      "medium": "dry_floor"
+    }
+  ],
+  "reverse": [
+    {
+      "pos": [
+        350,
+        55,
+        -535
+      ],
+      "medium": "dry_floor"
+    },
+    {
+      "pos": [
+        350,
+        55,
+        -536
+      ],
+      "medium": "air_above_water"
+    },
+    {
+      "pos": [
+        350,
+        54,
+        -536
+      ],
+      "medium": "water"
+    },
+    {
+      "pos": [
+        350,
+        53,
+        -536
+      ],
+      "medium": "water"
+    },
+    {
+      "pos": [
+        350,
+        52,
+        -536
+      ],
+      "medium": "water"
+    },
+    {
+      "pos": [
+        350,
+        51,
+        -536
+      ],
+      "medium": "water"
+    },
+    {
+      "pos": [
+        351,
+        51,
+        -536
+      ],
+      "medium": "water"
+    },
+    {
+      "pos": [
+        352,
+        51,
+        -536
+      ],
+      "medium": "water"
+    },
+    {
+      "pos": [
+        353,
+        51,
+        -536
+      ],
+      "medium": "water"
+    },
+    {
+      "pos": [
+        353,
+        52,
+        -536
+      ],
+      "medium": "water"
+    },
+    {
+      "pos": [
+        353,
+        53,
+        -536
+      ],
+      "medium": "water"
+    },
+    {
+      "pos": [
+        353,
+        54,
+        -536
+      ],
+      "medium": "water"
+    },
+    {
+      "pos": [
+        353,
+        55,
+        -536
+      ],
+      "medium": "water"
+    },
+    {
+      "pos": [
+        353,
+        56,
+        -536
+      ],
+      "medium": "water"
+    },
+    {
+      "pos": [
+        353,
+        57,
+        -536
+      ],
+      "medium": "water"
+    },
+    {
+      "pos": [
+        353,
+        58,
+        -536
+      ],
+      "medium": "water"
+    },
+    {
+      "pos": [
+        353,
+        59,
+        -536
+      ],
+      "medium": "water"
+    },
+    {
+      "pos": [
+        352,
+        59,
+        -536
+      ],
+      "medium": "water"
+    },
+    {
+      "pos": [
+        351,
+        59,
+        -536
+      ],
+      "medium": "water"
+    },
+    {
+      "pos": [
+        350,
+        59,
+        -536
+      ],
+      "medium": "water"
+    },
+    {
+      "pos": [
+        349,
+        59,
+        -536
+      ],
+      "medium": "water"
+    },
+    {
+      "pos": [
+        349,
+        60,
+        -536
+      ],
+      "medium": "water"
+    },
+    {
+      "pos": [
+        349,
+        61,
+        -536
+      ],
+      "medium": "water"
+    },
+    {
+      "pos": [
+        349,
+        62,
+        -536
+      ],
+      "medium": "water"
+    }
+  ],
+  "verdict": "GEOMETRY",
+  "scope": "natural FULL chunks, no entity was moved; true swim inputs, air budget, current not claimed"
+}

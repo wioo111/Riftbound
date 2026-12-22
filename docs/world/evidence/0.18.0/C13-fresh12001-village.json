@@ -1,0 +1,139 @@
+{
+  "seed": 12001,
+  "seed_from_level_dat": 12001,
+  "data_version": 3465,
+  "results": {
+    "cursed_village": {
+      "status": "actual natural Jigsaw start",
+      "chunk_status": "minecraft:full",
+      "chunk": [
+        -36,
+        113
+      ],
+      "piece_origin": [
+        -576,
+        57,
+        1808
+      ],
+      "rotation": "COUNTERCLOCKWISE_90",
+      "marker": [
+        -575,
+        58,
+        1808
+      ],
+      "road_blocked": [
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          33,
+          1,
+          1
+        ]
+      ],
+      "crypt_blocked": [],
+      "west_dry_connected": false,
+      "east_dry_connected": false,
+      "sign_block": [
+        "minecraft:stone_bricks",
+        "minecraft:dark_oak_sign"
+      ],
+      "pier_w": {
+        "intact": true,
+        "bottom_water": true,
+        "anchor": [
+          -573,
+          63,
+          1807
+        ]
+      },
+      "pier_e": {
+        "intact": true,
+        "bottom_water": true,
+        "anchor": [
+          -573,
+          63,
+          1776
+        ]
+      },
+      "crypt_room_water": [],
+      "crypt_lamp_floor": "minecraft:sea_lantern",
+      "crypt_lamp_feet": "minecraft:air",
+      "lectern_block": "minecraft:lectern",
+      "gate_below": "minecraft:chiseled_stone_bricks",
+      "gate": "minecraft:iron_door",
+      "gate_world": [
+        -559,
+        59,
+        1801
+      ],
+      "raised_crypt_floor": true,
+      "bell": "minecraft:bell",
+      "bell_support": "minecraft:stone_bricks",
+      "bell_approach": [
+        "minecraft:air",
+        "minecraft:air"
+      ],
+      "stock_residents_within_35_blocks": {
+        "minecraft:villager": [
+          [
+            -1948556239,
+            1187793021,
+            -1401764067,
+            -1273254963
+          ],
+          [
+            2121703159,
+            -926202024,
+            -1099188607,
+            1094808813
+          ],
+          [
+            942810027,
+            1982090653,
+            -2068791874,
+            9220298
+          ]
+        ],
+        "minecraft:item_frame": [
+          [
+            -94771714,
+            1374243807,
+            -1417517087,
+            -938154366
+          ]
+        ]
+      },
+      "hanging_frames": [
+        {
+          "uuid": [
+            -94771714,
+            1374243807,
+            -1417517087,
+            -938154366
+          ],
+          "tile": [
+            -561,
+            64,
+            1790
+          ],
+          "pos": [
+            -560.5,
+            64.5,
+            1790.96875
+          ],
+          "facing": 2,
+          "expected_tile": [
+            -561,
+            64,
+            1790
+          ],
+          "matched_pose": true,
+          "attached_support": "minecraft:dark_oak_planks"
+        }
+      ]
+    }
+  }
+}
