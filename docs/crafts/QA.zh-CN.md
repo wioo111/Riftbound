@@ -60,3 +60,5 @@ C9 同一真实专服，两位独立连接的合成玩家执行原版伤害和�
 上述注册统计另从0.17真实测试档与C9四维保存后的 `level.dat` Forge fml/Registries 快照交叉读回，滤除原版命名空间：Item 70→152，Block 2→37，EntityType 55→63，Potion 8→24，MobEffect 5→12，SoundEvent 62→100（32怪物、5唱片、1鸡鸣），原有附魔5→5、职业/POI 0→0。八生物注册名为 coffin_revenant、drowner、mimic、night_hag、shriek_wraith、wendigo、werewolf、wraith。两份世界维度均为 Overworld、Far Rift、Nether、End，未增维度。旗纹新增8个原版 BannerPattern 注册及上述8模板 Item。无旧注册名移除。
 
 新增的 `/riftstrata_rooster` 是报晓鸡首现有一次性聊天确认的内部入口（不增按键或常驻界面，不要求玩家知道指令）；仍由服务器校验有效邀请和成本，取消或普通失败不消耗。
+
+最终 C9 真实干净 Forge 实例只放一个 complete.jar（无私有观察器），全新种子 −50119 世界正常创建、天然冰封神庙 Start(340,227)，`micro_ice_temple_1` 原点(5439,93,3640)顺时针90°。考古实际可疑沙砾(5435,94,3644)有蓝冰承托、两个接近位；新增5处霜岩均准确落盘。四维保存退出0，[考古回执](evidence/0.19.0/C9-natural-ice.json)、[霜岩读回](evidence/0.19.0/C9-natural-frost-blocks.json)，日志SHA `5f438ad8cc5cb6e7a0c65fe385fb083466a8450c9688fe07d87e749986930d69`。加上C6三类真实18处石材，覆盖四类全部自然来源；两份旧档控制区域保持原方块。

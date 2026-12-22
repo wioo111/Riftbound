@@ -1,0 +1,88 @@
+{
+  "seed": -50119,
+  "world": "Natural288",
+  "start_chunk": [
+    340,
+    227
+  ],
+  "structure": "riftstrata:shallow_ice_temple",
+  "old_control": false,
+  "parts": [
+    {
+      "template": "riftstrata:ancient/micro_ice_temple_1",
+      "origin": [
+        5439,
+        93,
+        3640
+      ],
+      "rotation": "CLOCKWISE_90",
+      "vein": [
+        {
+          "local": [
+            3,
+            1,
+            0
+          ],
+          "world": [
+            5439,
+            94,
+            3643
+          ],
+          "block": "riftstrata:frost_rock"
+        },
+        {
+          "local": [
+            4,
+            1,
+            0
+          ],
+          "world": [
+            5439,
+            94,
+            3644
+          ],
+          "block": "riftstrata:frost_rock"
+        },
+        {
+          "local": [
+            5,
+            1,
+            0
+          ],
+          "world": [
+            5439,
+            94,
+            3645
+          ],
+          "block": "riftstrata:frost_rock"
+        },
+        {
+          "local": [
+            3,
+            2,
+            0
+          ],
+          "world": [
+            5439,
+            95,
+            3643
+          ],
+          "block": "riftstrata:frost_rock"
+        },
+        {
+          "local": [
+            4,
+            2,
+            0
+          ],
+          "world": [
+            5439,
+            95,
+            3644
+          ],
+          "block": "riftstrata:frost_rock"
+        }
+      ]
+    }
+  ]
+}
