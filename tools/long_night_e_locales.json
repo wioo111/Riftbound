@@ -1,0 +1,34 @@
+{
+  "en_us": {
+    "item.riftstrata.rooster_head": "Dawncaller Head",
+    "subtitles.riftstrata.rooster_return": "A distant crow",
+    "riftstrata.rooster.choose": "Where did you last sleep? Choose a bed.",
+    "riftstrata.rooster.row": "[%s · %s · about %s blocks] %s",
+    "riftstrata.rooster.cancel": "[Stay here]",
+    "riftstrata.rooster.overworld": "The crow only carries through the Overworld.",
+    "riftstrata.rooster.busy": "Wait for the danger to pass or your last journey to finish.",
+    "riftstrata.rooster.unsafe": "That way home is unsafe. Your head remains with you.",
+    "riftstrata.rooster.no_bed": "Sleep in another bed before calling it home.",
+    "riftstrata.rooster.stale": "That choice expired. Try the bed again.",
+    "riftstrata.rooster.loading": "Listening for the distant bed…",
+    "riftstrata.rooster.not_generated": "The road to that bed is not ready.",
+    "riftstrata.rooster.arrived": "The crow has brought you home.",
+    "riftstrata.rooster.hint": "Sneak-use on a bed to choose another bed you slept in."
+  },
+  "zh_cn": {
+    "item.riftstrata.rooster_head": "报晓鸡首",
+    "subtitles.riftstrata.rooster_return": "远处鸡鸣",
+    "riftstrata.rooster.choose": "你曾在哪里睡过？选一张床。",
+    "riftstrata.rooster.row": "[%s · %s · 约%s格] %s",
+    "riftstrata.rooster.cancel": "[留在这里]",
+    "riftstrata.rooster.overworld": "鸡鸣只在主世界传得开。",
+    "riftstrata.rooster.busy": "等危险过去，或等上一次返程结束。",
+    "riftstrata.rooster.unsafe": "那条归途不安全，鸡首还在你手中。",
+    "riftstrata.rooster.no_bed": "先在另一张床上睡一晚。",
+    "riftstrata.rooster.stale": "这次选择已失效，请再试一次。",
+    "riftstrata.rooster.loading": "正辨认远方床铺的回声……",
+    "riftstrata.rooster.not_generated": "通往那张床的路尚未准备好。",
+    "riftstrata.rooster.arrived": "一声鸡鸣，归途已尽。",
+    "riftstrata.rooster.hint": "潜行持它右击床，选一张曾睡过的床返程。"
+  }
+}
