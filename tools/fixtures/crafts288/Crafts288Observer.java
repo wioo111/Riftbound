@@ -53,6 +53,44 @@ public final class Crafts288Observer {
         }
         return got;
     }
+    static ItemStack route(ServerLevel l, BlockPos anchor) {
+        var map=MapItem.create(l,anchor.getX(),anchor.getZ(),(byte)2,true,true);
+        MapItemSavedData.addTargetDecoration(map,anchor,"+",MapDecoration.Type.TARGET_X);
+        var proof=map.getOrCreateTagElement(VillageWayfinding.MAP_TAG);
+        proof.putString("target","riftstrata:corruption_ravine");
+        proof.putString("dimension",l.dimension().location().toString());
+        proof.putLong("anchor",anchor.asLong());
+        return map;
+    }
+
+    private static void rechart(ServerLevel l,CartographyTableMenu menu,net.minecraft.world.entity.player.Player p) {
+        var old=new BlockPos(512,62,0);
+        var knownNew=new BlockPos(640,68,0);
+        var obstruction=new BlockPos(544,71,0);
+        var interrupted=route(l,obstruction);
+        check(take(menu,p,interrupted,new ItemStack(Items.COMPASS),false).isEmpty()
+                && menu.getSlot(0).hasItem() && menu.getSlot(1).hasItem(),"I19 saved obstruction (not demolition) refuses replacement/cost");
+        var issued=route(l,old);
+        for (int i=0;i<p.getInventory().items.size();i++) p.getInventory().items.set(i,new ItemStack(Items.COBBLESTONE,64));
+        menu.getSlot(0).set(issued.copy());
+        menu.getSlot(1).set(new ItemStack(Items.COMPASS));
+        check(menu.getSlot(2).hasItem() && menu.quickMoveStack(p,2).isEmpty()
+                && menu.getSlot(0).hasItem() && menu.getSlot(1).hasItem()
+                && dev.riftstrata.world.wayfinding.Wayfinding.rechartedMap(l,MapItem.getMapId(issued)).isEmpty(),
+                "I19 full inventory no cost, no allocated replacement");
+        p.getInventory().clearContent();
+        var first=take(menu,p,issued.copy(),new ItemStack(Items.COMPASS),false);
+        check(first.is(Items.FILLED_MAP) && !MapItem.getMapId(first).equals(MapItem.getMapId(issued))
+                && first.getTagElement(VillageWayfinding.MAP_TAG).getLong("anchor")==knownNew.asLong()
+                && !menu.getSlot(0).hasItem() && !menu.getSlot(1).hasItem(),"I19 observed-demolition fixture same target, one cost and exact different anchor");
+        var id=MapItem.getMapId(first);
+        var second=take(menu,p,issued.copy(),new ItemStack(Items.COMPASS),false);
+        check(second.is(Items.FILLED_MAP) && id.equals(MapItem.getMapId(second))
+                && ItemStack.isSameItemSameTags(first,second),"I19 old map copy reuses exact replacement map id and proof");
+        check(issued.getTagElement(VillageWayfinding.MAP_TAG).getLong("anchor")==old.asLong(),"I19 old held map stays unchanged");
+        System.out.println("CRAFTS288 RECHART_IDS original="+MapItem.getMapId(issued)+" replacement="+id);
+    }
+
     static void run(ServerLevel l,BlockPos desk) {
         var p=FakePlayerFactory.get(l,new GameProfile(UUID.fromString("d4fd359e-1ce8-4919-aa74-6475d01d0288"),"Crafts288Synthetic"));
         p.moveTo(desk.getX()+.5,desk.getY()+1,desk.getZ()+.5);
@@ -84,7 +122,8 @@ public final class Crafts288Observer {
         check(unchanged.isEmpty() && menu.getSlot(0).hasItem() && menu.getSlot(1).hasItem(),"I19 unknown or untouched anchor no cost");
         check(BuiltInRegistries.LOOT_FUNCTION_TYPE.getOptional(new ResourceLocation("riftstrata","archaeology_reward")).isPresent(),
                 "I44–47 loot function registered on Forge");
-        int total=0;
+        int total=0, exactVillageCharts=0;
+        boolean witnessed=Boolean.getBoolean("riftstrata.qa288.villageChart");
         String[] sites={"village","mine","ancient","wreck","ice"};
         for (int i=0;i<sites.length;i++) {
             String site=sites[i];
@@ -98,13 +137,24 @@ public final class Crafts288Observer {
                 tile.setLootTable(new ResourceLocation("riftstrata","archaeology/"+site),seed*1797991L);
                 tile.brush(l.getGameTime(),p,Direction.UP);
                 var item=tile.getItem();
-                if (item.getCount()!=1 || item.is(Items.FILLED_MAP)) throw new AssertionError("absent/non-single/unsupported exact route: "+site+" "+item);
+                if (item.getCount()!=1) throw new AssertionError("absent or non-single result: "+site+" "+item);
+                if (item.is(Items.FILLED_MAP)) {
+                    var mark=item.getTagElement(VillageWayfinding.MAP_TAG);
+                    if (!witnessed || !site.equals("village") || mark==null
+                            || !"riftstrata:lost_village".equals(mark.getString("target"))
+                            || mark.getLong("anchor")!=new BlockPos(640,70,144).asLong()
+                            || !"minecraft:overworld".equals(mark.getString("dimension"))
+                            || MapItem.getSavedData(item,l)==null) throw new AssertionError("unverified brush chart "+site);
+                    exactVillageCharts++;
+                }
                 results.add(BuiltInRegistries.ITEM.getKey(item.getItem()));
                 total++;
             }
             check(results.size()>=3,"actual BrushableBlockEntity "+site+" outcomes "+results);
         }
         check(total==960,"single-item results, no false-chart roll in synthetic fixture");
+        if (witnessed) check(exactVillageCharts>0,"I44 actual brush fills same-dimension witnessed other-village chart "+exactVillageCharts+"/192");
+        if (Boolean.getBoolean("riftstrata.qa288.rechart")) rechart(l,menu,p);
         System.out.println("CRAFTS288 DONE");
     }
 }

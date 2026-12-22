@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Add supported original archaeology to seven existing natural templates, after their own generators."""
+"""Add supported original archaeology to eight existing natural templates, after their own generators."""
 import argparse
 import gzip
 import json
@@ -17,6 +17,7 @@ SITES = {
     "ancient/expansion_mine_1": (((12,1,8),"air","deepslate_bricks","mine"),),
     "ancient/waystation_living_railway": (((15,2,5),"air","deepslate_tiles","ancient"),),
     "abyss/trench_living": (((15,23,7),"dark_oak_planks","cobbled_deepslate","wreck"),),
+    "abyss/thermal_living": (((15,23,7),"dark_oak_planks","cobbled_deepslate","wreck"),),
     "ancient/micro_ice_temple_0": (((4,1,4),"air","blue_ice","ice"),),
     "ancient/micro_ice_temple_1": (((4,1,4),"air","blue_ice","ice"),),
 }
@@ -114,4 +115,4 @@ if __name__=="__main__":
     p.add_argument("--write",action="store_true")
     args=p.parse_args()
     build(Path(__file__).resolve().parent.parent,args.write)
-    print("PASS: eight supported brush blocks in seven natural templates; five one-roll reward tables")
+    print("PASS: nine supported brush blocks in eight natural templates; five one-roll reward tables")
