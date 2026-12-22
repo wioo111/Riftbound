@@ -209,11 +209,19 @@ def verify(b):
 if __name__=="__main__":
     p=ArgumentParser(description=__doc__)
     p.add_argument("--write",action="store_true")
-    write=p.parse_args().write
-    b=author()
-    verify(b)
-    files=generated(b)
-    assert generated(author())==files
+    p.add_argument("--story",action="store_true",help="apply integrated Issue #259 physical cue layer")
+    args=p.parse_args()
+    write=args.write
+    def candidate():
+        b=author()
+        if args.story:
+            import wild_badlands_story as f
+            f.decorate(b)
+            f.verify(b)
+        verify(b)
+        return b
+    files=generated(candidate())
+    assert generated(candidate())==files
     for rel,data in files.items():
         target=ROOT/rel
         if write:
