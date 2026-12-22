@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "riftstrata:block/frost_rock_brick_slab"
+    },
+    "type=top": {
+      "model": "riftstrata:block/frost_rock_brick_slab_top"
+    },
+    "type=double": {
+      "model": "riftstrata:block/frost_rock_bricks"
+    }
+  }
+}

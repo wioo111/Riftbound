@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/template_wall_side_tall",
+  "textures": {
+    "wall": "riftstrata:block/corruption_rock_bricks"
+  }
+}

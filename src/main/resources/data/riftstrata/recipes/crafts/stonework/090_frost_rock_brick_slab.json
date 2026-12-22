@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "riftstrata:frost_rock"
+  },
+  "result": "riftstrata:frost_rock_brick_slab",
+  "count": 2
+}
