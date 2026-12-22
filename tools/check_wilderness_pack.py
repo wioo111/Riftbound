@@ -39,6 +39,18 @@ def check(jar):
                         assert block != "minecraft:air"
                     for dy in (1,2,3):
                         assert layout.get((x,y+dy,zz),("minecraft:air",{}))[0] in residents.AIR
+            # Omissions are not air: high natural terrain used to fill the
+            # ladder head. Require authored air in all specific bypass cells.
+            for x, zpos in ((6,6),(7,8)):
+                for y in (13,14):
+                    assert layout[x,y,zpos][0] in residents.AIR, (path,x,y,zpos)
+            for x in range(14,18):
+                for y in (7,8,9):
+                    assert layout[x,y,28][0] in residents.AIR, (path,x,y,28)
+            for x,zpos in [(28,zpos) for zpos in range(20,32)]+[(x,31) for x in range(29,38)]:
+                assert layout[x,6,zpos][0] == "minecraft:dark_oak_planks"
+                assert layout[x,7,zpos][0] in residents.AIR
+                assert layout[x,8,zpos][0] in residents.AIR
             actors = [(e["nbt"][1]["id"][1], coords(e["blockPos"][1])) for e in root["entities"][1]]
             assert actors == [(f"riftstrata:{name}",pos) for name,pos in wanted]
             cache_tables = {b.get("LootTable",(0,""))[1] for b in loot.barrels(gzip.decompress(z.read(path)))}

@@ -68,6 +68,10 @@ def author():
                 b.box((x,7,z),(x,9,z),"air")
     # Belltower: open side bays, rafter-supported ceiling bell, climbable rear wall.
     x,z=7,7
+    # Explicitly hollow only the authored room. In a high badlands slope,
+    # implicit omissions above the decking left real terracotta around the
+    # ladder head and barrel (seed 12001).
+    b.box((6,7,6),(8,14,8),"air")
     for xx,zz in ((x-2,z-2),(x+2,z-2),(x-2,z+2),(x+2,z+2)):
         b.box((xx,GROUND,zz),(xx,15,zz),BLOCK)
     b.box((x-2,12,z-2),(x+2,12,z+2),TIMBER)
@@ -139,10 +143,19 @@ def author():
     for y in range(2,7):
         b.put(17,y,28,"ladder",{"facing":"west","waterlogged":"false"})
     loot(b,15,2,30,"grave")
+    # The marker trench meets the existing lateral lane at x14.
+    b.box((14,6,28),(16,6,28),"coarse_dirt")
+    b.box((14,7,28),(17,9,28),"air")
     # Inn, small settlement units with broken rear ingress, and hunter blind.
     room(b,29,22,10,9,door=(34,22))
     b.box((28,12,21),(39,12,31),TIMBER)
     b.box((36,7,30),(37,8,30),"air")
+    # A rear service walk reaches the back door without forcing a sandy drop.
+    for xx,zz in [(28,z) for z in range(20,32)]+[(x,31) for x in range(29,38)]:
+        b.put(xx,6,zz,TIMBER)
+        b.box((xx,7,zz),(xx,9,zz),"air")
+        if (xx+zz)%2==0:
+            b.box((xx,3,zz),(xx,5,zz),RUBBLE)
     b.put(31,7,27,"smoker")
     loot(b,30,7,28,"inn")
     light(b,33,7,24)
@@ -228,6 +241,12 @@ def verify(b):
             assert all(clear((x,y+dy,z)) for dy in (1,2,3))
             assert all(block((x,yy,z))==RUBBLE for yy in range(y))
     assert clear((36,7,30)) and clear((36,8,30))
+    assert all(clear((6,y,6)) for y in (13,14))
+    assert all(clear((7,y,8)) for y in (13,14))
+    assert block((7,12,8))==TIMBER and block((8,13,8))=="barrel"
+    assert all(clear((x,y,28)) for x in range(14,18) for y in (7,8,9))
+    assert all(block((28,6,z))==TIMBER and clear((28,7,z)) and clear((28,8,z)) for z in range(20,32))
+    assert all(block((x,6,31))==TIMBER and clear((x,7,31)) and clear((x,8,31)) for x in range(28,38))
     barrels = [v[2]["LootTable"][1].split("/")[-1] for v in b.blocks.values() if v[0]=="barrel"]
     assert set(barrels)==TABLES.keys() and len(barrels)==len(TABLES)
     assert b.entities==[] and not any(v[0] in {"jigsaw","command_block","spawner"} for v in b.blocks.values())
@@ -265,3 +284,4 @@ if __name__=="__main__":
             assert same, rel
     print(f"PASS static: {len(files)} reproducible assets, bell support, mine treads, dry-well exit, nine unique reward tables")
     print("template wire SHA256 "+sha256((ROOT/"structures/wild_badlands/settlement.nbt").read_bytes()).hexdigest())
+
