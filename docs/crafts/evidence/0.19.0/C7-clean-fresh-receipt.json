@@ -1,0 +1,17 @@
+{
+  "mode": "fresh",
+  "sha256": "016bc28458ada00b9894005b1569ad6426c57e583c558f7fbe02440bab27de64",
+  "mod_files": [
+    "riftstrata-0.19.0-complete.jar"
+  ],
+  "startup": true,
+  "saved": true,
+  "exit": 0,
+  "elapsed_s": 209.5,
+  "world_file": true,
+  "log_sha256": "468c85689cc6c3e914385bdcd04ff992f002e7e44497108bd1810f18098f6a65",
+  "markers": [
+    "[12:49:04] [Server thread/INFO] [minecraft/DedicatedServer]: Done (98.058s)! For help, type \"help\"",
+    "[12:49:39] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved"
+  ]
+}
