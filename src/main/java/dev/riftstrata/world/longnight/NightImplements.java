@@ -92,7 +92,7 @@ public final class NightImplements {
             else msg(p,"death_hint",bearing(dx,dz));
             held.shrink(1);p.getCooldowns().addCooldown(COPPER.get(),100);return;
         }
-        if(held.is(KEY.get())){
+        if(held.is(KEY.get())&&e.getLevel().getBlockState(e.getPos()).is(Blocks.IRON_DOOR)){
             end(e);
             if(e.getEntity() instanceof ServerPlayer p&&!p.isSpectator()&&!p.getCooldowns().isOnCooldown(held.getItem())){
                 boolean opened=gate.test(p,e.getPos());
