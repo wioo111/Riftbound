@@ -119,6 +119,12 @@ public final class Riftstrata {
         dev.riftstrata.world.wildlife.WildCreatures.register(bus);
         dev.riftstrata.world.wildlife.LongNightCreatures.register(bus);
         dev.riftstrata.world.longnight.VillageTrailLoot.register(bus);
+        dev.riftstrata.world.longnight.RoosterReturn.register(bus);
+        dev.riftstrata.world.longnight.RoosterReturn.setBloodSpawnCheck(dev.riftstrata.encounter.BloodNight::isEventSpawn);
+        dev.riftstrata.world.longnight.NightImplements.register(bus);
+        dev.riftstrata.world.longnight.NightImplements.setOmenCheck(level -> dev.riftstrata.encounter.BloodNight.phase(level)==dev.riftstrata.encounter.BloodNight.Phase.OMEN);
+        dev.riftstrata.world.longnight.NightImplements.setGraveGate(dev.riftstrata.world.longnight.LongNightVillages::openMarkedGraveGate);
+        dev.riftstrata.world.longnight.NightImplements.setSpectralDispersal((mob,origin) -> dev.riftstrata.world.wildlife.WildCreatureTraits.disperseSpectral(mob,origin));
         dev.riftstrata.world.relics.WildRelics.register(bus);
         dev.riftstrata.world.wildweapons.WildWeapons.register(bus);
         dev.riftstrata.world.wildweapons.WildWeapons.connect(
