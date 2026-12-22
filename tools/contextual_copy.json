@@ -946,5 +946,9 @@
   "riftstrata.blood_ambience.quiet_homes": [
     "村人已歇，门内静了下来。",
     "The villagers are abed. The houses fall quiet."
+  ],
+  "riftstrata.direction_cue.horizontal": [
+    "%s · %s",
+    "%s · %s"
   ]
 }

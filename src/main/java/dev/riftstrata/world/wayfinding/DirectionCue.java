@@ -25,13 +25,26 @@ public final class DirectionCue {
 
     public static void point(ServerPlayer player, BlockPos target, Component instruction, ParticleOptions particle,
             SoundEvent sound) {
+        point(player, target, instruction, particle, sound, true);
+    }
+
+    public static void pointArea(ServerPlayer player, BlockPos target, Component instruction, ParticleOptions particle) {
+        point(player, target, instruction, particle, SoundEvents.AMETHYST_BLOCK_CHIME, false);
+    }
+
+    private static void point(ServerPlayer player, BlockPos target, Component instruction, ParticleOptions particle,
+            SoundEvent sound, boolean precise) {
         Vec3 delta = Vec3.atCenterOf(target).subtract(player.position());
         String bearing = bearing(delta.x, delta.z);
         String elevation = Math.abs(delta.y) < 4 ? "level" : delta.y > 0 ? "up" : "down";
-        player.displayClientMessage(Component.translatable("riftstrata.direction_cue.report", instruction,
-            Component.translatable("riftstrata.direction_cue." + bearing),
-            Component.translatable("riftstrata.direction_cue." + elevation)), true);
-        Vec3 axis = Vec3.atCenterOf(target).subtract(player.getEyePosition()).normalize();
+        var bearingText = Component.translatable("riftstrata.direction_cue." + bearing);
+        Component message = precise
+            ? Component.translatable("riftstrata.direction_cue.report", instruction, bearingText,
+                Component.translatable("riftstrata.direction_cue." + elevation))
+            : Component.translatable("riftstrata.direction_cue.horizontal", instruction, bearingText);
+        player.displayClientMessage(message, true);
+        Vec3 ray = Vec3.atCenterOf(target).subtract(player.getEyePosition());
+        Vec3 axis = (precise ? ray : ray.multiply(1, 0, 1)).normalize();
         // Place sound behind the player's ears only when the actual target is behind them.
         // Never send success feedback for a target without a verified coordinate.
         Vec3 eye = player.getEyePosition();
