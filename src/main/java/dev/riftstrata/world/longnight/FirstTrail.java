@@ -21,6 +21,7 @@ import net.minecraft.tags.BlockTags;
 import net.minecraft.world.item.PickaxeItem;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.phys.AABB;
 import net.minecraftforge.common.util.FakePlayer;
 import net.minecraftforge.event.level.BlockEvent;
@@ -76,7 +77,7 @@ public final class FirstTrail {
         return advancement!=null && !player.getAdvancements().getOrStartProgress(advancement).isDone()
             && player.getAdvancements().award(advancement,"observed");
     }
-    private record SiteClue(ResourceLocation logicalTarget,BlockPos area) {}
+    private record SiteClue(ResourceLocation logicalTarget,BlockPos area,BoundingBox bounds) {}
     private static void giveSiteCue(ServerLevel level,ServerPlayer player,BlockPos p,Set<ResourceLocation> targets,
                                     String near,String fallback) {
         var found=nearestKnownSite(level,p,targets);
@@ -87,7 +88,8 @@ public final class FirstTrail {
         var clue=found.get();
         var verified=Wayfinding.resolve(level,p,clue.logicalTarget());
         if (verified.status()==Wayfinding.Status.ENTRANCE && verified.dimension().equals(level.dimension())
-                && verified.position()!=null && verified.position().distSqr(p)<=48*48) {
+                && verified.position()!=null && verified.position().distSqr(p)<=48*48
+                && clue.bounds().isInside(verified.position())) {
             DirectionCue.point(player,verified.position(),Component.translatable(PREFIX+near),ParticleTypes.ASH);
         } else {
             // This is a genuine generated area's bearing: it cannot imply a door, destination or downward route.
@@ -125,6 +127,6 @@ public final class FirstTrail {
                 || p.getY()<box.minY()-12 || p.getY()>box.maxY()+10) return old;
         var at=box.getCenter();
         var canonical=key.getPath().startsWith("long_night/")?site("lost_village"):key;
-        return old==null || at.distSqr(p)<old.area().distSqr(p) ? new SiteClue(canonical,at) : old;
+        return old==null || at.distSqr(p)<old.area().distSqr(p) ? new SiteClue(canonical,at,box) : old;
     }
 }
