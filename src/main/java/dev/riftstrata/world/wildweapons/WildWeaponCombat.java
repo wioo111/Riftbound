@@ -107,8 +107,8 @@ public final class WildWeaponCombat {
                 damage += Math.min(2f, .25f * damage);
             else if (stack.is(WildWeapons.FUNERAL_BELL.get()) && matchesSwing(player, target)) {
                 // Arm a primary hit only; vanilla sweeping hits cannot trigger another pulse.
+                player.getPersistentData().put(BELL_TOUCH, player.getPersistentData().getCompound(SWING).copy());
                 player.getPersistentData().remove(SWING);
-                player.getPersistentData().putUUID(BELL_TOUCH, target.getUUID());
             }
         }
         event.setAmount(damage);
@@ -132,8 +132,10 @@ public final class WildWeaponCombat {
             if (stack.is(WildWeapons.GRAVEDIGGER.get()) && target.getMobType() == MobType.UNDEAD)
                 target.knockback(.35, player.getX() - target.getX(), player.getZ() - target.getZ());
             var data = player.getPersistentData();
-            if (stack.is(WildWeapons.FUNERAL_BELL.get()) && data.hasUUID(BELL_TOUCH)
-                && data.getUUID(BELL_TOUCH).equals(target.getUUID())) {
+            var pendingBell = data.getCompound(BELL_TOUCH);
+            if (stack.is(WildWeapons.FUNERAL_BELL.get()) && pendingBell.hasUUID("Target")
+                && pendingBell.getUUID("Target").equals(target.getUUID())
+                && pendingBell.getLong("Tick") == server.getGameTime()) {
                 data.remove(BELL_TOUCH);
                 if (!player.getCooldowns().isOnCooldown(stack.getItem())) {
                     player.getCooldowns().addCooldown(stack.getItem(), 70);
