@@ -675,5 +675,16 @@
   "riftstrata.summon_sensing.target.ancient_waystation": "远古驿站",
   "riftstrata.summon_sensing.fallback.ancient_waystation": "留意残轨和铜柱。驿站并非召唤所必需。",
   "riftstrata.summon_sensing.target.far_rift_ring": "裂隙石环",
-  "riftstrata.summon_sensing.fallback.far_rift_ring": "这段回声消失了。寻找石环和磁石。"
+  "riftstrata.summon_sensing.fallback.far_rift_ring": "这段回声消失了。寻找石环和磁石。",
+  "riftstrata.far_rift_wayfinding.arrive": "落脚处已记下。空手潜行可辨回路",
+  "riftstrata.far_rift_wayfinding.return_close": "返程口就在附近。用碎片点地；空手须潜行",
+  "riftstrata.far_rift_wayfinding.return_far": "原落脚处在这边。沿相连陆地走，勿横跨虚空",
+  "riftstrata.far_rift_wayfinding.return_obstructed": "原落脚处已变。可试着持碎片潜行点彼岸地面",
+  "riftstrata.far_rift_wayfinding.border": "旧落脚处已越界。持碎片潜行点彼岸地面可求退路",
+  "riftstrata.far_rift_wayfinding.no_tower": "此处无塔镜校准。沿石柱和断桥找路，勿跨虚空。",
+  "riftstrata.far_rift_wayfinding.no_landmark": "这边没有已确认的地标。转向再看，沿陆地行走。",
+  "riftstrata.far_rift_wayfinding.palace": "金色王庭 · 沿陆地绕行",
+  "riftstrata.far_rift_wayfinding.village": "青色村落 · 沿陆地绕行",
+  "riftstrata.far_rift_wayfinding.whale": "白色鲸骨 · 沿陆地绕行",
+  "riftstrata.far_rift_wayfinding.shipyard": "蓝色船坞 · 沿陆地绕行"
 }

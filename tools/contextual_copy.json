@@ -1046,5 +1046,49 @@
   "riftstrata.summon_sensing.fallback.far_rift_ring": [
     "这段回声消失了。寻找石环和磁石。",
     "The echo faded. Look for a stone ring and a lodestone."
+  ],
+  "riftstrata.far_rift_wayfinding.arrive": [
+    "落脚处已记下。空手潜行可辨回路",
+    "Your arrival is marked. Sneak empty-handed to find your way back"
+  ],
+  "riftstrata.far_rift_wayfinding.return_close": [
+    "返程口就在附近。用碎片点地；空手须潜行",
+    "Return nearby. Use a shard on the ground, or sneak and use an empty hand"
+  ],
+  "riftstrata.far_rift_wayfinding.return_far": [
+    "原落脚处在这边。沿相连陆地走，勿横跨虚空",
+    "Original footing this way. Follow connected land; do not cross the void"
+  ],
+  "riftstrata.far_rift_wayfinding.return_obstructed": [
+    "原落脚处已变。可试着持碎片潜行点彼岸地面",
+    "The footing changed. Try sneak-using a shard on Far Rift ground"
+  ],
+  "riftstrata.far_rift_wayfinding.border": [
+    "旧落脚处已越界。持碎片潜行点彼岸地面可求退路",
+    "The old footing is past the border. Sneak-use a shard on Far Rift ground"
+  ],
+  "riftstrata.far_rift_wayfinding.no_tower": [
+    "此处无塔镜校准。沿石柱和断桥找路，勿跨虚空。",
+    "No tower lens here. Use pillars and broken bridges as landmarks; do not cross the void."
+  ],
+  "riftstrata.far_rift_wayfinding.no_landmark": [
+    "这边没有已确认的地标。转向再看，沿陆地行走。",
+    "No confirmed landmark in view. Turn and try again; follow solid ground."
+  ],
+  "riftstrata.far_rift_wayfinding.palace": [
+    "金色王庭 · 沿陆地绕行",
+    "Gold palace · follow solid land"
+  ],
+  "riftstrata.far_rift_wayfinding.village": [
+    "青色村落 · 沿陆地绕行",
+    "Turquoise village · follow solid land"
+  ],
+  "riftstrata.far_rift_wayfinding.whale": [
+    "白色鲸骨 · 沿陆地绕行",
+    "White whale bones · follow solid land"
+  ],
+  "riftstrata.far_rift_wayfinding.shipyard": [
+    "蓝色船坞 · 沿陆地绕行",
+    "Blue shipyard · follow solid land"
   ]
 }
