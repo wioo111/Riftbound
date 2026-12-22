@@ -24,6 +24,7 @@ public final class BloodNight {
     private static final String SEEN_DAY = "RiftstrataBloodNightSeenDay";
     private static final String SPAWN = "RiftstrataBloodNightSpawn";
     private static final String SPAWN_DAY = "RiftstrataBloodNightSpawnDay";
+    private static final String SPAWN_ORIGIN = "RiftstrataBloodNightOrigin";
     private static final int SPAWN_PERIOD = 200;
     private BloodNight() {}
 
@@ -39,7 +40,8 @@ public final class BloodNight {
         long day=BloodNightClock.day(level.getDayTime());
         // next is a monotonic day+1 watermark; rewinding to a past night cannot reroll it.
         boolean selected=data.next==day+1 && data.manual;
-        return Phase.valueOf(BloodNightClock.phase(level.getDayTime(),selected,true).name());
+        Phase current=Phase.valueOf(BloodNightClock.phase(level.getDayTime(),selected,true).name());
+        return current.ordinal()<data.expires ? Phase.NONE : current;
     }
 
     static boolean mayWarn(ServerLevel level) { return phase(level)==Phase.OMEN; }
@@ -51,6 +53,24 @@ public final class BloodNight {
             && mob.getPersistentData().getLong(SPAWN_DAY)==BloodNightClock.day(level.getDayTime());
     }
 
+    /** Called only by the eight event-capable creature classes, at low frequency. */
+    public static void maintainSpawn(Mob mob) {
+        var tag=mob.getPersistentData();
+        if (!tag.getBoolean(SPAWN)) return;
+        if (!isEventSpawn(mob) || !tag.contains(SPAWN_ORIGIN)) {
+            tag.remove(SPAWN); tag.remove(SPAWN_DAY); tag.remove(SPAWN_ORIGIN);
+            mob.setTarget(null); mob.getNavigation().stop(); mob.clearRestriction();
+            return;
+        }
+        BlockPos origin=BlockPos.of(tag.getLong(SPAWN_ORIGIN));
+        mob.restrictTo(origin,24);
+        if (!mob.isWithinRestriction()) {
+            mob.setTarget(null); mob.getNavigation().stop();
+            if (mob.level() instanceof ServerLevel level && level.getChunkSource().getChunkNow(origin.getX()>>4,origin.getZ()>>4)!=null)
+                mob.getNavigation().moveTo(origin.getX()+.5,origin.getY(),origin.getZ()+.5,1);
+        }
+    }
+
     static void tick(ServerLevel level) {
         long day=BloodNightClock.day(level.getDayTime());
         long now=level.getGameTime();
@@ -58,7 +78,13 @@ public final class BloodNight {
         if (data.next==0 || day+1>data.next) {
             data.next=day+1;
             data.manual=BloodNightClock.scheduled(level.getSeed(),day);
+            data.expires=0;
             data.setDirty();
+        }
+        if (data.manual && data.next==day+1) {
+            int position=BloodNightClock.phase(level.getDayTime(),true,true).ordinal();
+            if (Math.floorMod(level.getDayTime(),24000L)>=23500) position=5;
+            if (position>data.expires) { data.expires=position; data.setDirty(); }
         }
         Phase phase=phase(level);
         for (var player : level.players()) {
@@ -143,7 +169,9 @@ public final class BloodNight {
             if (!level.noCollision(mob) || !mob.checkSpawnObstruction(level)) continue;
             mob.getPersistentData().putBoolean(SPAWN,true);
             mob.getPersistentData().putLong(SPAWN_DAY,day);
+            mob.getPersistentData().putLong(SPAWN_ORIGIN,pos.asLong());
             mob.finalizeSpawn(level,level.getCurrentDifficultyAt(pos),MobSpawnType.EVENT,null,null);
+            mob.restrictTo(pos,24);
             if (level.addFreshEntity(mob)) return;
         }
     }
