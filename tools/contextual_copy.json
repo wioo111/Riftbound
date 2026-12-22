@@ -248,12 +248,12 @@
     "The wyrm did not appear. You still have the conch. Try again in a moment."
   ],
   "item.riftstrata.abyssal_conch.hint": [
-    "在深海水下吹响螺号，可呼唤成年幻海妖龙。",
-    "Sound it under the deep ocean to call an Adult Eidolon Wyrm."
+    "潜入深海，吹响螺号",
+    "Sound the conch deep underwater."
   ],
   "item.riftstrata.abyssal_conch.hint_detail": [
-    "主世界深海群系内，潜到海平面下至少 10 格并完全入水。你所在的方块及其正上方 15 格都须有水。难度须高于和平；附近已有成年妖龙，或周围没有开阔深水时，无法召唤。",
-    "Not Peaceful. Overworld deep ocean, 10+ blocks below sea level. Fully submerge: your block and all 15 above need water. Find open deep water; no adult Wyrm nearby."
+    "主世界深海，海平面下至少 10 格",
+    "Overworld deep ocean; 10+ blocks below sea level."
   ],
   "riftstrata.worm.near": [
     "附近还有世界吞噬怪。离远一点再试。",
@@ -320,8 +320,8 @@
     "The seal did not open this time. Wait a little and try again."
   ],
   "item.riftstrata.sky_lure.hint": [
-    "黄昏时，山巅的风会把哨声带向远方。按住 Shift 查看条件。",
-    "At dusk, the wind from the peaks carries the call far away. Hold Shift for requirements."
+    "黄昏在高山露天吹响引空哨",
+    "Sound the lure under open sky on a high peak at dusk."
   ],
   "riftstrata.sigil.fail.face": [
     "把霜纹印记放在石块顶面试试。",
@@ -484,12 +484,12 @@
     "Overworld swamp or mangrove swamp, 13000–22999, non-Peaceful. Click the top of a block with dry, safe room for the King and no King already nearby."
   ],
   "item.riftstrata.mechanical_worm.hint": [
-    "入夜后，站上露天通电的红石灯，再用机械蠕虫。",
-    "After nightfall, stand on a powered redstone lamp under open sky and use the Mechanical Worm."
+    "夜里站上露天通电的红石灯，再用蠕虫",
+    "At night, use while standing on a powered lamp under open sky."
   ],
   "item.riftstrata.mechanical_worm.hint_detail": [
-    "主世界夜间 13000–22999，非和平难度。站在露天、收到相邻红石信号的红石灯上使用。前方约 7 格的出场点须已加载，在世界边界内且距世界底部至少 2 格；附近无毁灭者。",
-    "Overworld 13000–22999; not Peaceful. Stand on a redstone lamp: open sky, neighbor power. 7 blocks ahead: loaded, within border, 2+ blocks above world minimum. No Destroyer nearby."
+    "主世界夜间 13000–22999；非和平难度",
+    "Overworld 13000–22999; not on Peaceful."
   ],
   "riftstrata.moon.sigil_hint": [
     "在末地，站上被紫珀块围成十字的黑曜石，再举起徽记。",
@@ -500,52 +500,52 @@
     "The End, non-Peaceful. Stand on obsidian touching one purpur block on each of its four horizontal faces. Leave a dry, open arena with no Moon Lord nearby."
   ],
   "riftstrata.progression.insufficient": [
-    "还需要 %s 点魔力才能施放。等魔力恢复后再试。",
-    "This spell takes %s MP. Wait for your mana to recover."
+    "魔力不足，还差 %s 点",
+    "Not enough mana. Need %s more."
   ],
   "riftstrata.progression.life_limit": [
-    "生命已长满，水晶还在。",
-    "Your health has reached its growth limit. You still have the crystal."
+    "生命已达上限",
+    "Maximum health reached."
   ],
   "riftstrata.progression.mana_limit": [
-    "魔力已长满，水晶还在。可以用它酿造魔力扩容药水。",
-    "Your mana has reached its growth limit. Keep the crystal for brewing Mana Expansion."
+    "魔力已达上限，水晶可留作酿药",
+    "Maximum mana reached. Keep the crystal for brewing."
   ],
   "riftstrata.progression.life_hint": [
-    "右键永久增加一颗心，直到 20 颗心。",
-    "Use to permanently gain one heart, up to 20 hearts."
+    "右键永久增加一颗心",
+    "Use to permanently gain one heart."
   ],
   "riftstrata.progression.mana_hint": [
-    "右键永久增加 20 点魔力，直到 200 点。",
-    "Use to permanently gain 20 MP, up to 200 MP."
+    "右键永久增加 20 点魔力上限",
+    "Use to permanently gain 20 maximum mana."
   ],
   "riftstrata.progression.mana_full_hint": [
-    "满成长后，水晶仍可用来酿造魔力扩容药水。",
-    "At the growth limit, keep spare crystals for brewing Mana Expansion."
+    "基础上限 200 点，满级可留作酿药",
+    "Base cap: 200 mana. Spare crystals can be brewed."
   ],
   "riftstrata.progression.life_full_hint": [
-    "生命长满后，右键不会消耗水晶。",
-    "Using a crystal at the growth limit leaves it in your hand."
+    "上限 20 颗心，满级不消耗水晶",
+    "Cap: 20 hearts. The crystal is kept at the cap."
   ],
   "item.riftstrata.prism_lance.hint": [
     "右键发射红色光束，打到方块就会停下。",
     "Use to fire a red beam. Solid blocks stop it."
   ],
   "item.riftstrata.amethyst_staff.hint": [
-    "右键射出一枚弧线飞行的紫晶弹，消耗 %s 点魔力。",
-    "Use to fire an arcing amethyst bolt. Costs %s MP."
+    "右键射出弧飞的紫晶弹",
+    "Use to fire an arcing amethyst bolt."
   ],
   "item.riftstrata.starlight_staff.hint": [
-    "右键射出远距离星弹，击中后波及周围，消耗 %s 点魔力。",
-    "Use to fire a long-range star bolt that splashes on impact. Costs %s MP."
+    "右键远射星弹，命中生物后散射",
+    "Fire a long-range star that scatters on hitting a creature."
   ],
   "item.riftstrata.fallen_star.hint": [
-    "在工作台配方书里找魔力水晶和星辉法杖。坠星也能用来酿药。",
-    "Check the recipe book for Mana Crystals and Starlight Staves. Fallen stars can also be brewed."
+    "可制作魔力水晶、星辉法杖，也可酿药",
+    "Crafts Mana Crystals and Starlight Staves; also used in brewing."
   ],
   "item.riftstrata.shadow_scale.hint": [
-    "用一片暗影鳞和铁、红石合成机械蠕虫；九片鳞也能换一颗钻石。详见配方书。",
-    "Use one scale with iron and redstone to make a Mechanical Worm, or craft nine scales into a diamond. See the recipe book."
+    "可制作机械蠕虫，或合成钻石",
+    "Crafts a Mechanical Worm or a Diamond."
   ],
   "item.riftstrata.eyebrella.hint": [
     "拿在手中防止冻结，雨中走得更快。",
@@ -572,8 +572,8 @@
     "Follow the bubbles to a nearby wreck. Save enough air for the swim back."
   ],
   "riftstrata.world_event.blood.start": [
-    "血色之夜开始了。想避开的话，照常睡一觉。",
-    "Blood Night has begun. You can still sleep through it."
+    "血月当空，亡灵躁动。可入睡避开。",
+    "Blood Moon rises. The dead stir; sleep to avoid it."
   ],
   "riftstrata.far_rift.repair": [
     "门环还缺两块哭泣的黑曜石，补好再回来。",
@@ -738,5 +738,137 @@
   "advancement.riftstrata.guide.where_giants_dwell.desc": [
     "水晶巨窟里，寻那朝上生长的晶簇。在彼岸的浮岛上，找一片平坦开阔的地方，举起望远镜，望向高空。有些庞然大物，远看时很容易被当成一座岛。",
     "In the great crystal caverns, seek the clusters that grow upright. On the floating islands of the Far Rift, find a broad stretch of level ground and raise your spyglass to the sky. From a distance, a whale can pass for an island."
+  ],
+  "item.riftstrata.rift_fin": [
+    "裂隙鳐鳍",
+    "Prismatic Fin"
+  ],
+  "item.riftstrata.rift_wing": [
+    "流风之翼",
+    "Riftwind Wing"
+  ],
+  "item.riftstrata.glacier_heart.hint": [
+    "用于制作凛冬裂刃",
+    "Crafts the Rimeblade."
+  ],
+  "item.riftstrata.rift_fin.hint": [
+    "用于制作流风之翼",
+    "Crafts the Riftwind Wing."
+  ],
+  "item.riftstrata.deerclops_eyeball.hint": [
+    "用于制作防冻的眼球伞",
+    "Crafts the frost-resistant Eyebrella."
+  ],
+  "item.riftstrata.destroyer_prism.hint": [
+    "用于制作棱镜激光枪",
+    "Crafts the Prism Lance."
+  ],
+  "item.riftstrata.neural_tissue.hint": [
+    "用于制作错位法器",
+    "Crafts the Misdirection Focus."
+  ],
+  "item.riftstrata.eidolon_scale.hint": [
+    "用于制作幻海法器",
+    "Crafts the Abyssal Focus."
+  ],
+  "item.riftstrata.luminite_shard.hint": [
+    "用于制作月华护符",
+    "Crafts the Lunar Ward."
+  ],
+  "riftstrata.progression.wing_ground": [
+    "落地后才能再次冲刺",
+    "Land before dashing again."
+  ],
+  "riftstrata.progression.night_iris_upgrade": [
+    "寻影虹瞳保留夜视，感知需 25 点魔力",
+    "Seeking Iris keeps Night Vision. Sensing costs 25 mana before Efficiency."
+  ],
+  "riftstrata.king_slime.hopper_hint": [
+    "在地面朝前弹跳，短时减轻一次落地伤害",
+    "Bounce forward from the ground; briefly soften one landing."
+  ],
+  "riftstrata.deer.fissure": [
+    "冰裂来袭，横移！",
+    "Ice fissure. Move sideways!"
+  ],
+  "riftstrata.world_event.starfall.end": [
+    "星雨渐息。",
+    "The starfall fades."
+  ],
+  "item.riftstrata.abyssal_conch.hint_detail_2": [
+    "完全入水；所在格及上方 15 格都有水",
+    "Fully submerged; your block and 15 above must be water."
+  ],
+  "item.riftstrata.abyssal_conch.hint_detail_3": [
+    "难度至少为简单；前往开阔深水",
+    "Easy or higher. Find open deep water."
+  ],
+  "item.riftstrata.abyssal_conch.hint_detail_4": [
+    "附近不能已有成年幻海妖龙",
+    "No nearby adult Eidolon Wyrm."
+  ],
+  "item.riftstrata.mechanical_worm.hint_detail_2": [
+    "站上露天且受相邻红石供电的红石灯",
+    "Stand on a redstone lamp powered by adjacent redstone, under open sky."
+  ],
+  "item.riftstrata.mechanical_worm.hint_detail_3": [
+    "前方约 7 格的出场点须已加载且在世界边界内",
+    "Spawn point ~7 blocks ahead: loaded and inside the border."
+  ],
+  "item.riftstrata.mechanical_worm.hint_detail_4": [
+    "出场点距世界底部至少 2 格；附近无毁灭者",
+    "Spawn 2+ blocks above world minimum; no Destroyer nearby."
+  ],
+  "riftstrata.tooltip.shift_conditions": [
+    "按住 Shift 查看条件",
+    "Hold Shift for conditions."
+  ],
+  "riftstrata.tooltip.shift_details": [
+    "按住 Shift 查看详情",
+    "Hold Shift for details."
+  ],
+  "item.riftstrata.rift_wing.hint": [
+    "离地右键前冲，每次离地一次",
+    "Use in midair to dash once per jump."
+  ],
+  "item.riftstrata.iris_focus.hint": [
+    "右键照出 22 格内的敌对生物",
+    "Use to reveal hostile creatures within 22 blocks."
+  ],
+  "riftstrata.progression.spell_cost": [
+    "%s 点魔力，冷却 %s 秒",
+    "%s mana, cooldown %s sec."
+  ],
+  "riftstrata.progression.wing_restrictions": [
+    "水中、载具上或飞行时无法冲刺",
+    "Cannot dash in water, while riding, or while flying."
+  ],
+  "riftstrata.king_slime.kill": [
+    "王冠落地",
+    "The Crown Falls"
+  ],
+  "riftstrata.matriarch.kill": [
+    "万晶俱碎",
+    "A Thousand Crystals Shattered"
+  ],
+  "riftstrata.eye.kill": [
+    "无人注视",
+    "Unwatched"
+  ],
+  "riftstrata.corruption.warning": [
+    "封印将在 5 秒后破裂，后退！",
+    "The seal breaks in 5 seconds. Back away!"
+  ],
+  "riftstrata.destroyer.title": [
+    "机械沉寂",
+    "Silence the Machine"
+  ],
+  "riftstrata.wall.victory": [
+    "熔海余烬",
+    "Embers of the Lava Sea"
+  ],
+  "riftstrata.court_bypass.victory_title": [
+    "王冠坠地",
+    "Crownfall"
   ]
 }

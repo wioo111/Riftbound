@@ -49,12 +49,13 @@ final class SpellItem extends Item {
 
     @Override
     public void appendHoverText(ItemStack stack, Level level, List<Component> tooltip, TooltipFlag flag) {
-        tooltip.add(Component.translatable(getDescriptionId() + ".hint", PlayerProgression.castCost(stack, spell.cost))
-            .withStyle(ChatFormatting.GRAY));
+        tooltip.add(Component.translatable(getDescriptionId() + ".hint").withStyle(ChatFormatting.GRAY));
+        float seconds = spell.cooldown / 20F;
+        tooltip.add(Component.translatable("riftstrata.progression.spell_cost",
+            PlayerProgression.castCost(stack, spell.cost), seconds == (int) seconds
+                ? Integer.toString((int) seconds) : Float.toString(seconds)).withStyle(ChatFormatting.AQUA));
         if (spell == Spell.IRIS) {
             tooltip.add(Component.translatable("riftstrata.progression.iris_night").withStyle(ChatFormatting.GRAY));
-            if (flag.isAdvanced()) tooltip.add(Component.translatable("riftstrata.progression.iris_shared_cooldown")
-                .withStyle(ChatFormatting.DARK_GRAY));
         }
     }
 

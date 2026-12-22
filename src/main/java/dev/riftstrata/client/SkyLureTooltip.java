@@ -35,26 +35,48 @@ public final class SkyLureTooltip {
         Map.entry("item.riftstrata.bloody_spine", new Text("item.riftstrata.bloody_spine.hint", "item.riftstrata.bloody_spine.hint_detail")),
         Map.entry("item.riftstrata.abyssal_conch", new Text("item.riftstrata.abyssal_conch.hint", "item.riftstrata.abyssal_conch.hint_detail"))
     );
+    private static final Map<String, String> ITEM_DETAILS = Map.of(
+        "item.riftstrata.life_crystal", "riftstrata.progression.life_full_hint",
+        "item.riftstrata.mana_crystal", "riftstrata.progression.mana_full_hint",
+        "item.riftstrata.rift_wing", "riftstrata.progression.wing_restrictions",
+        "item.riftstrata.iris_focus", "riftstrata.progression.iris_shared_cooldown"
+    );
+
     private SkyLureTooltip() {}
 
     @SubscribeEvent public static void onTooltip(ItemTooltipEvent event) {
         var stack = event.getItemStack();
-        Text copy = SUMMON_TEXT.get(stack.getItem().getDescriptionId(stack));
-        if (copy == null) return;
+        String item = stack.getItem().getDescriptionId(stack);
         boolean detail = Screen.hasShiftDown();
         var tooltip = event.getToolTip();
-        for (int i=0; i<tooltip.size(); i++) {
+        String itemDetail = ITEM_DETAILS.get(item);
+        if (itemDetail != null) {
+            tooltip.add(Component.translatable(detail ? itemDetail : "riftstrata.tooltip.shift_details")
+                .withStyle(detail ? ChatFormatting.GRAY : ChatFormatting.DARK_GRAY));
+            return;
+        }
+        Text copy = SUMMON_TEXT.get(item);
+        if (copy == null) return;
+        for (int i = 0; i < tooltip.size(); i++) {
             var line = tooltip.get(i);
             if (line.getContents() instanceof TranslatableContents text && text.getKey().equals(copy.hint())) {
                 if (detail) {
                     tooltip.set(i, Component.translatable(copy.detail()).withStyle(line.getStyle()));
                     appendDetails(tooltip, i + 1, copy, line.getStyle());
+                } else {
+                    tooltip.add(i + 1, shiftConditions());
                 }
                 return;
             }
         }
-        tooltip.add(Component.translatable(detail ? copy.detail() : copy.hint()).withStyle(ChatFormatting.GRAY));
-        if (detail) appendDetails(tooltip, tooltip.size(), copy, tooltip.get(tooltip.size() - 1).getStyle());
+        var first = Component.translatable(detail ? copy.detail() : copy.hint()).withStyle(ChatFormatting.GRAY);
+        tooltip.add(first);
+        if (detail) appendDetails(tooltip, tooltip.size(), copy, first.getStyle());
+        else tooltip.add(shiftConditions());
+    }
+
+    private static Component shiftConditions() {
+        return Component.translatable("riftstrata.tooltip.shift_conditions").withStyle(ChatFormatting.DARK_GRAY);
     }
 
     private static void appendDetails(List<Component> tooltip, int index, Text copy, net.minecraft.network.chat.Style style) {

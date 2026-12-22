@@ -36,3 +36,10 @@ def apply_contextual_copy(table, language):
         if not isinstance(pair, list) or len(pair) != 2 or not all(isinstance(x, str) for x in pair):
             raise ValueError(f"{path}: expected two translations for {key!r}")
         table[key] = pair[LANGUAGES.index(language)]
+
+
+def write_locale(assets, language, table):
+    """Keep language resources byte-stable on Linux and Windows."""
+    path = assets / "lang" / (language + ".json")
+    path.write_text(json.dumps(table, ensure_ascii=False, indent=2) + "\n",
+                    encoding="utf-8", newline="\n")

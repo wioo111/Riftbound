@@ -1,5 +1,7 @@
 package dev.riftstrata.brain;
 
+import dev.riftstrata.HintedItem;
+
 import dev.riftstrata.Riftstrata;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
@@ -34,7 +36,7 @@ public final class BrainContent {
     private static final RegistryObject<Item> EGG=ITEMS.register("brain_of_cthulhu_spawn_egg",
         ()->new ForgeSpawnEggItem(BRAIN,0x6e2136,0xdf8790,new Item.Properties()));
     private static final RegistryObject<Item> SPINE=ITEMS.register("bloody_spine",Spine::new);
-    private static final RegistryObject<Item> SAMPLE=ITEMS.register("neural_tissue",()->new Item(new Item.Properties().rarity(Rarity.UNCOMMON)));
+    private static final RegistryObject<Item> SAMPLE=ITEMS.register("neural_tissue",()->new HintedItem(new Item.Properties().rarity(Rarity.UNCOMMON)));
     private static final RegistryObject<Item> RELIC=ITEMS.register("misdirection_focus",Focus::new);
     public static void register(IEventBus bus) {
         ENTITIES.register(bus);
