@@ -69,3 +69,11 @@
 ## 玩家成长
 
 `progression/PlayerProgression` 持有玩家 Capability 和唯一的服务端魔力入口。Boss 奖励通过 `getMana`、`getMaxMana`、`getManaRatio`、`canConsumeMana`、`tryConsumeMana`、`restoreMana` 与成长计数取得状态。物品用 `cast` 统一应用附魔折扣、最低消耗和冷却。注册与协议见 [玩家成长架构](progression/architecture.md)。`EncounterScheduler.naturalCandidate` 为独眼巨鹿和坠星提供相同的低频候选轮转。
+
+## 诸界寻踪与长夜无归
+
+- `world/wayfinding/Wayfinding` 独占入口解析与有限缓存，将真实验证过的入口写入维度级 SavedData，原版地图及交易只消费有证据的入口。区分 AREA 与 ENTRANCE；不加载未探索地形。
+- `encounter/BloodNight` 随现有 WorldEvents 低频调度，按世界日时钟与既有 EncounterSavedData 保持阶段，实际村庄外框共享活动预算。
+- `world/longnight` 使用原版村民、钟、地图、藏书台、床、烛、时钟等。返程限已经生成的区块与玩家真实睡过的床，短期票释放且事务只扣一次。
+- `world/wildlife/LongNightCreatures` 持有八种独立生物与原版刷怪入口，服务端负责动作和反制；Geo 资源和音效由独立生成器维护。
+- 纯客户端渲染与网络视图隔离；玩家可主动忽略线索与夜晚事件。私有验收探针位于 tools 或独立测试目录，不进入发布 JAR。
