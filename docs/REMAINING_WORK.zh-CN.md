@@ -1,10 +1,10 @@
 # 待办与历史开发归档（统一追踪入口）
 
-**整理性质：行政归档，不代表全部实现或验收完成。** 按用户要求撤去历史开发分支、结束历史 PR 与 Issue 的重复追踪；待实现、待核查、待实测的工作统一在本页继续追踪。不得将关闭状态当成完成状态。
+**完工规则：未完成的功能继续开发、修复与真实验收。** 历史归档只用于备份和恢复；所有尚未完成的事项保持活跃，只有实际完成并满足验收条件才结项。不得将行政关闭当成完成。
 
 当前正式发布：[v0.19.1](https://github.com/wioo111/Riftstrata/releases/tag/v0.19.1)，唯一生产 JAR SHA256 `a0eb564ab5e5f2636f559e4c88e92bb7cf9761ab69c702d05767c543a42cf2e4`。本次清理仅新增文档，不改变该 JAR、发布标签、历史包或实际功能。
 
-归档前 main：`8ae004673ea820a49f01797dd1d79125085dd328b90c39b31ea5ae564f0195bf`。完整归档路径和校验：[`archive/pre-cleanup-20261223`](https://github.com/wioo111/Riftstrata/tree/archive/pre-cleanup-20261223) → `c0c72643514df73fc4ed27a77f744a315fa9b0cc652dec6b6b6206fb256e06ff`；[分支恢复映射](archive/20261223-branches.csv)；[工单索引](archive/20261223-work-items.json)。本地完整 Git bundle 314,152,052 字节，SHA256 `18d8dde8c87ed92428c02860b856f623e8fb5794fee36a02c94877668e076078`，独立完整恢复及 fsck 已通过，全部168远端头与186原始refs核对成功。完整119个工单正文、评论、审查及差异数据保存在私有 A 盘归档，原GitHub记录亦可查。。所有原PR/Issue及原提交 SHA 永久保留，原始正文和历史评论不因行政关闭删除。
+归档前 main：`8ae004673ea820a49f01797dd1d79125085dd328b90c39b31ea5ae564f0195bf`。完整归档路径和校验：[`archive/pre-cleanup-20261223`](https://github.com/wioo111/Riftstrata/tree/archive/pre-cleanup-20261223) → `c0c72643514df73fc4ed27a77f744a315fa9b0cc652dec6b6b6206fb256e06ff`；[分支恢复映射](archive/20261223-branches.csv)；[工单索引](archive/20261223-work-items.json)。本地完整 Git bundle 314,152,052 字节，SHA256 `18d8dde8c87ed92428c02860b856f623e8fb5794fee36a02c94877668e076078`，独立完整恢复及 fsck 已通过，全部168远端头与186原始refs核对成功。完整119个工单正文、评论、审查及差异数据保存在私有 A 盘归档，原GitHub记录亦可查。所有原PR/Issue及原提交 SHA 永久保留，原始正文和历史评论保留。
 
 ## 现有未完成验收 / 开发工单（56）
 

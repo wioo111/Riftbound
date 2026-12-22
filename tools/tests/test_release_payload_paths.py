@@ -46,7 +46,7 @@ BAD = [
     "evidence/native-console.txt",
     "com/other/PrivateHook.class",
     "privateqa/DetachedFixture.class",
-    "dev/riftbound/LegacyEntry.class",
+    "dev/legacyexample/LegacyEntry.class",
     "dev/riftstrata_evidence/Injected$Nested.class",
     "DEV/RIFTSTRATA/Alias.class",
     "dev/riftstrata/../other/Traversal.class",

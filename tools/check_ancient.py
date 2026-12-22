@@ -4,6 +4,8 @@ from hashlib import sha256
 from pathlib import Path
 import gzip
 import json
+import os
+import re
 import struct
 from zipfile import ZipFile
 from generate_ancient import SUBFLOOR
@@ -94,16 +96,21 @@ def main():
     def nbt_string(value):
         raw=value.encode("utf-8")
         return struct.pack(">H",len(raw))+raw
-    # Reverse only the eight known renamed NBT string occurrences, then
-    # compare every decompressed byte to the immutable historical content.
+    # The pinned compressed SHA protects the exact current template. An external
+    # historical namespace additionally enables byte-for-byte pre-migration replay.
+    old_id = os.environ.get("RIFTSTRATA_HISTORICAL_NAMESPACE")
+    if old_id is not None:
+        assert re.fullmatch(r"[a-z][a-z0-9_]+", old_id) and old_id != "riftstrata"
     for path, multiplicity in (
         ("ancient/exit",2),("ancient/entry",2),("ancient/works",1),("ancient/city",1),
         ("chests/ancient/supplies",1),("chests/ancient/archive",1),
     ):
         current=nbt_string("riftstrata:"+path)
         assert historic.count(current)==multiplicity,path
-        historic=historic.replace(current,nbt_string("riftbound:"+path))
-    assert sha256(historic).hexdigest()=="6c78b6e1210bb0aa0400fe5602a61fcaea139bca45d6017c38b867309abbb037"
+        if old_id is not None:
+            historic=historic.replace(current,nbt_string(old_id+":"+path))
+    if old_id is not None:
+        assert sha256(historic).hexdigest()=="6c78b6e1210bb0aa0400fe5602a61fcaea139bca45d6017c38b867309abbb037"
     assert unpack(legacy)["size"]==[25,25,15]
     all_tables=set()
     generated={}
@@ -134,8 +141,12 @@ def main():
             generated[label]=blocks
     assert len(generated)==8
     for t in all_tables:
-        assert t.startswith("riftstrata:chests/ancient/")
+        assert t.startswith("riftstrata:chests/ancient/") or t=="riftstrata:archaeology/ancient", t
         loot=js("loot_tables/"+t.split(":")[1])
+        if t=="riftstrata:archaeology/ancient":
+            assert loot["type"]=="minecraft:archaeology"
+            assert any(f.get("function")=="riftstrata:archaeology_reward" and f.get("site")=="ancient"
+                       for pool in loot["pools"] for row in pool["entries"] for f in row.get("functions",[]))
         for pool in loot["pools"]:
             assert all(row["name"].startswith("minecraft:") for row in pool["entries"])
     assert js("advancements/ancient_waystation")["criteria"]["arrival"]["conditions"]["player"]["location"]["structure"]=="riftstrata:ancient_waystation"
