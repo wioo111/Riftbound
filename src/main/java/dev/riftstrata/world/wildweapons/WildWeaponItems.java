@@ -2,10 +2,7 @@ package dev.riftstrata.world.wildweapons;
 
 import dev.riftstrata.HintedItem;
 import dev.riftstrata.progression.PlayerProgression;
-import java.util.List;
-import net.minecraft.ChatFormatting;
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
@@ -91,12 +88,6 @@ final class WildWeaponItems {
             server.playSound(null, caster.blockPosition(), SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, .8f, .65f);
             stack.hurtAndBreak(1, caster, p -> p.broadcastBreakEvent(hand));
             return InteractionResultHolder.consume(stack);
-        }
-
-        @Override public void appendHoverText(ItemStack stack, Level level, List<Component> tooltip, TooltipFlag flag) {
-            super.appendHoverText(stack, level, tooltip, flag);
-            tooltip.add(Component.translatable(getDescriptionId() + ".limit", PlayerProgression.castCost(stack, COST))
-                .withStyle(ChatFormatting.AQUA));
         }
     }
 

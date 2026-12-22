@@ -1,6 +1,7 @@
 package dev.riftstrata.world.wildweapons;
 
 import dev.riftstrata.Riftstrata;
+import dev.riftstrata.progression.PlayerProgression;
 import java.util.ArrayList;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.screens.Screen;
@@ -65,9 +66,21 @@ public final class WildWeaponsClient {
                 || item instanceof WildWeaponItems.Bottle)) return;
             String key = item.getDescriptionId();
             var lines = new ArrayList<Component>();
-            if (!(item instanceof dev.riftstrata.HintedItem))
-                lines.add(Component.translatable(key + ".hint").withStyle(ChatFormatting.GRAY));
-            if (Screen.hasShiftDown()) lines.add(Component.translatable(key + ".detail").withStyle(ChatFormatting.DARK_AQUA));
+            if (item instanceof dev.riftstrata.HintedItem) {
+                // The shared item class already adds the same first line. Place it exactly once.
+                event.getToolTip().removeIf(line -> line.getContents() instanceof
+                    net.minecraft.network.chat.contents.TranslatableContents text
+                    && text.getKey().equals(key + ".hint"));
+            }
+            lines.add(Component.translatable(key + ".hint").withStyle(ChatFormatting.GRAY));
+            var limit = item instanceof WildWeaponItems.DeepWell
+                ? Component.translatable(key + ".limit", PlayerProgression.castCost(event.getItemStack(), WildWeaponItems.DeepWell.COST))
+                : Component.translatable(key + ".limit");
+            lines.add(limit.withStyle(ChatFormatting.DARK_GRAY));
+            if (Screen.hasShiftDown()) {
+                for (String line : Component.translatable(key + ".detail").getString().split("\\n"))
+                    lines.add(Component.literal(line).withStyle(ChatFormatting.DARK_AQUA));
+            }
             event.getToolTip().addAll(Math.min(1, event.getToolTip().size()), lines);
         }
     }

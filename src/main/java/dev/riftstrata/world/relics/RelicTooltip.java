@@ -29,8 +29,10 @@ public final class RelicTooltip {
         }
         if (Screen.hasShiftDown()) {
             var key = item.getDescriptionId();
-            event.getToolTip().add(Component.translatable(key + ".detail1").withStyle(ChatFormatting.GRAY));
-            event.getToolTip().add(Component.translatable(key + ".detail2").withStyle(ChatFormatting.GRAY));
+            for (String part : new String[]{".detail1", ".detail2"}) {
+                for (String line : Component.translatable(key + part).getString().split("\\n"))
+                    tooltip.add(Component.literal(line).withStyle(ChatFormatting.GRAY));
+            }
         } else {
             event.getToolTip().add(Component.translatable("riftstrata.tooltip.shift_details").withStyle(ChatFormatting.DARK_GRAY));
         }
