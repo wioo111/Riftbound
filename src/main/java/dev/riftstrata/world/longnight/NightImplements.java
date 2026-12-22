@@ -24,6 +24,7 @@ import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.level.block.AbstractCandleBlock;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.phys.HitResult;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
 import net.minecraftforge.event.TickEvent;
@@ -73,6 +74,7 @@ public final class NightImplements {
         if(e instanceof PlayerInteractEvent.RightClickItem b)b.setCancellationResult(InteractionResult.sidedSuccess(e.getLevel().isClientSide));
     }
     @SubscribeEvent public static void block(PlayerInteractEvent.RightClickBlock e){
+        if(!(e.getEntity() instanceof ServerPlayer actor)||actor.connection==null||actor.hasDisconnected()||actor.isSpectator())return;
         var held=e.getItemStack();
         if(e.getEntity() instanceof ServerPlayer p && !p.isSpectator()){
             var level=p.serverLevel();var state=level.getBlockState(e.getPos());
@@ -103,11 +105,12 @@ public final class NightImplements {
     }
 
     @SubscribeEvent public static void item(PlayerInteractEvent.RightClickItem e){
+        if(!(e.getEntity() instanceof ServerPlayer actor)||actor.connection==null||actor.hasDisconnected()||actor.isSpectator())return;
         var held=e.getItemStack();
         boolean lamp=held.is(Items.SOUL_LANTERN)&&e.getEntity().isShiftKeyDown();
         boolean clock=held.is(Items.CLOCK)&&e.getEntity().isShiftKeyDown();
         boolean flute=held.is(FLUTE.get());
-        if(!lamp&&!clock&&!flute)return;
+        if((!lamp&&!clock&&!flute)||((lamp||clock)&&!aimsAtAir(actor)))return;
         end(e);
         if(!(e.getEntity() instanceof ServerPlayer p)||p.isSpectator()||p.getCooldowns().isOnCooldown(held.getItem()))return;
         var level=p.serverLevel();
@@ -129,6 +132,17 @@ public final class NightImplements {
             p.getCooldowns().addCooldown(held.getItem(),n>0?180:40);
             if(n>0)level.playSound(null,p.blockPosition(),SoundEvents.AMETHYST_BLOCK_CHIME,SoundSource.PLAYERS,.7f,.75f);
         }
+    }
+
+    private static boolean aimsAtAir(ServerPlayer p){
+        double reach=p.getBlockReach();
+        if(reach<0||reach>16)return false;
+        var from=p.getEyePosition();var to=from.add(p.getLookAngle().scale(reach));
+        var a=BlockPos.containing(from);var b=BlockPos.containing(to);
+        for(int x=Math.min(a.getX(),b.getX())>>4;x<=Math.max(a.getX(),b.getX())>>4;x++)
+            for(int z=Math.min(a.getZ(),b.getZ())>>4;z<=Math.max(a.getZ(),b.getZ())>>4;z++)
+                if(p.serverLevel().getChunkSource().getChunkNow(x,z)==null)return false;
+        return p.pick(reach,1,false).getType()==HitResult.Type.MISS;
     }
 
     static Component bearing(int x,int z){
