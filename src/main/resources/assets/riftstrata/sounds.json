@@ -388,5 +388,197 @@
     "sounds": [
       "riftstrata:wild_cache_latch"
     ]
+  },
+  "night.wendigo.hurt": {
+    "subtitle": "subtitles.riftstrata.night.wendigo.hurt",
+    "sounds": [
+      "riftstrata:wild/wendigo/hurt"
+    ]
+  },
+  "night.wendigo.death": {
+    "subtitle": "subtitles.riftstrata.night.wendigo.death",
+    "sounds": [
+      "riftstrata:wild/wendigo/death"
+    ]
+  },
+  "night.wendigo.alert": {
+    "subtitle": "subtitles.riftstrata.night.wendigo.alert",
+    "sounds": [
+      "riftstrata:wild/wendigo/alert"
+    ]
+  },
+  "night.wendigo.action": {
+    "subtitle": "subtitles.riftstrata.night.wendigo.action",
+    "sounds": [
+      "riftstrata:wild/wendigo/action"
+    ]
+  },
+  "night.wraith.hurt": {
+    "subtitle": "subtitles.riftstrata.night.wraith.hurt",
+    "sounds": [
+      "riftstrata:wild/wraith/hurt"
+    ]
+  },
+  "night.wraith.death": {
+    "subtitle": "subtitles.riftstrata.night.wraith.death",
+    "sounds": [
+      "riftstrata:wild/wraith/death"
+    ]
+  },
+  "night.wraith.alert": {
+    "subtitle": "subtitles.riftstrata.night.wraith.alert",
+    "sounds": [
+      "riftstrata:wild/wraith/alert"
+    ]
+  },
+  "night.wraith.action": {
+    "subtitle": "subtitles.riftstrata.night.wraith.action",
+    "sounds": [
+      "riftstrata:wild/wraith/action"
+    ]
+  },
+  "night.coffin_revenant.hurt": {
+    "subtitle": "subtitles.riftstrata.night.coffin_revenant.hurt",
+    "sounds": [
+      "riftstrata:wild/coffin_revenant/hurt"
+    ]
+  },
+  "night.coffin_revenant.death": {
+    "subtitle": "subtitles.riftstrata.night.coffin_revenant.death",
+    "sounds": [
+      "riftstrata:wild/coffin_revenant/death"
+    ]
+  },
+  "night.coffin_revenant.alert": {
+    "subtitle": "subtitles.riftstrata.night.coffin_revenant.alert",
+    "sounds": [
+      "riftstrata:wild/coffin_revenant/alert"
+    ]
+  },
+  "night.coffin_revenant.action": {
+    "subtitle": "subtitles.riftstrata.night.coffin_revenant.action",
+    "sounds": [
+      "riftstrata:wild/coffin_revenant/action"
+    ]
+  },
+  "night.werewolf.hurt": {
+    "subtitle": "subtitles.riftstrata.night.werewolf.hurt",
+    "sounds": [
+      "riftstrata:wild/werewolf/hurt"
+    ]
+  },
+  "night.werewolf.death": {
+    "subtitle": "subtitles.riftstrata.night.werewolf.death",
+    "sounds": [
+      "riftstrata:wild/werewolf/death"
+    ]
+  },
+  "night.werewolf.alert": {
+    "subtitle": "subtitles.riftstrata.night.werewolf.alert",
+    "sounds": [
+      "riftstrata:wild/werewolf/alert"
+    ]
+  },
+  "night.werewolf.action": {
+    "subtitle": "subtitles.riftstrata.night.werewolf.action",
+    "sounds": [
+      "riftstrata:wild/werewolf/action"
+    ]
+  },
+  "night.mimic.hurt": {
+    "subtitle": "subtitles.riftstrata.night.mimic.hurt",
+    "sounds": [
+      "riftstrata:wild/mimic/hurt"
+    ]
+  },
+  "night.mimic.death": {
+    "subtitle": "subtitles.riftstrata.night.mimic.death",
+    "sounds": [
+      "riftstrata:wild/mimic/death"
+    ]
+  },
+  "night.mimic.alert": {
+    "subtitle": "subtitles.riftstrata.night.mimic.alert",
+    "sounds": [
+      "riftstrata:wild/mimic/alert"
+    ]
+  },
+  "night.mimic.action": {
+    "subtitle": "subtitles.riftstrata.night.mimic.action",
+    "sounds": [
+      "riftstrata:wild/mimic/action"
+    ]
+  },
+  "night.night_hag.hurt": {
+    "subtitle": "subtitles.riftstrata.night.night_hag.hurt",
+    "sounds": [
+      "riftstrata:wild/night_hag/hurt"
+    ]
+  },
+  "night.night_hag.death": {
+    "subtitle": "subtitles.riftstrata.night.night_hag.death",
+    "sounds": [
+      "riftstrata:wild/night_hag/death"
+    ]
+  },
+  "night.night_hag.alert": {
+    "subtitle": "subtitles.riftstrata.night.night_hag.alert",
+    "sounds": [
+      "riftstrata:wild/night_hag/alert"
+    ]
+  },
+  "night.night_hag.action": {
+    "subtitle": "subtitles.riftstrata.night.night_hag.action",
+    "sounds": [
+      "riftstrata:wild/night_hag/action"
+    ]
+  },
+  "night.drowner.hurt": {
+    "subtitle": "subtitles.riftstrata.night.drowner.hurt",
+    "sounds": [
+      "riftstrata:wild/drowner/hurt"
+    ]
+  },
+  "night.drowner.death": {
+    "subtitle": "subtitles.riftstrata.night.drowner.death",
+    "sounds": [
+      "riftstrata:wild/drowner/death"
+    ]
+  },
+  "night.drowner.alert": {
+    "subtitle": "subtitles.riftstrata.night.drowner.alert",
+    "sounds": [
+      "riftstrata:wild/drowner/alert"
+    ]
+  },
+  "night.drowner.action": {
+    "subtitle": "subtitles.riftstrata.night.drowner.action",
+    "sounds": [
+      "riftstrata:wild/drowner/action"
+    ]
+  },
+  "night.shriek_wraith.hurt": {
+    "subtitle": "subtitles.riftstrata.night.shriek_wraith.hurt",
+    "sounds": [
+      "riftstrata:wild/shriek_wraith/hurt"
+    ]
+  },
+  "night.shriek_wraith.death": {
+    "subtitle": "subtitles.riftstrata.night.shriek_wraith.death",
+    "sounds": [
+      "riftstrata:wild/shriek_wraith/death"
+    ]
+  },
+  "night.shriek_wraith.alert": {
+    "subtitle": "subtitles.riftstrata.night.shriek_wraith.alert",
+    "sounds": [
+      "riftstrata:wild/shriek_wraith/alert"
+    ]
+  },
+  "night.shriek_wraith.action": {
+    "subtitle": "subtitles.riftstrata.night.shriek_wraith.action",
+    "sounds": [
+      "riftstrata:wild/shriek_wraith/action"
+    ]
   }
 }

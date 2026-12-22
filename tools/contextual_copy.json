@@ -1090,5 +1090,9 @@
   "riftstrata.far_rift_wayfinding.shipyard": [
     "蓝色船坞 · 沿陆地绕行",
     "Blue shipyard · follow solid land"
+  ],
+  "block.riftstrata.long_night.entrance": [
+    "旧村入口",
+    "Old village road"
   ]
 }

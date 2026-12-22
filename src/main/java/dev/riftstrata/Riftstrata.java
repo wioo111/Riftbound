@@ -117,6 +117,7 @@ public final class Riftstrata {
         var bus = FMLJavaModLoadingContext.get().getModEventBus();
         dev.riftstrata.world.stealth.LocalSound.register(bus);
         dev.riftstrata.world.wildlife.WildCreatures.register(bus);
+        dev.riftstrata.world.wildlife.LongNightCreatures.register(bus);
         dev.riftstrata.world.relics.WildRelics.register(bus);
         dev.riftstrata.world.wildweapons.WildWeapons.register(bus);
         dev.riftstrata.world.wildweapons.WildWeapons.connect(

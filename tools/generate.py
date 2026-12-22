@@ -8,8 +8,8 @@ tools = Path(__file__).resolve().parent
 read_locales(tools.parent / "src/main/resources/assets/riftstrata")
 env = dict(os.environ, PYTHONPATH=str(tools), PYTHONDONTWRITEBYTECODE="1", PYTHONUTF8="1")
 for module in sorted((tools/'bosses').glob('*.py')) + [tools/'survival.py', tools/'progression.py', tools/'generate_magic_cast_art.py', tools/'arrivals.py', tools/'wayfarer_journal.py',
-        tools/'wildlife_assets.py',tools/'wild_relics.py',
+        tools/'wildlife_assets.py',tools/'long_night_creatures.py',tools/'wild_relics.py',
         tools/'generate_wild_weapons.py',tools/'sync_wild_resources.py',
-        tools/'regenerate_wilderness_world.py']:
+        tools/'regenerate_wilderness_world.py',tools/'generate_long_night_villages.py']:
     subprocess.run([sys.executable,str(module)],env=env,check=True)
 subprocess.run([sys.executable,str(tools/'generate_lighthouse_repair_cue.py'),'--write'],env=env,check=True)

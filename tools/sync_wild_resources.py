@@ -39,6 +39,7 @@ def main():
         keys = set()
         fragments = [
             load(wildlife / (language + ".json")),
+            load(TOOLS / "long_night_creatures" / (language + ".json")),
             relic[language],
             load(ROOT / "art/wild_weapons" / (language + ".json")),
             story.get(language, {}),
@@ -54,6 +55,7 @@ def main():
         raise ValueError("Chinese and English wilderness keys differ")
     soundkeys = set()
     append(sounds, load(wildlife / "sounds.json"), soundkeys)
+    append(sounds, load(TOOLS / "long_night_creatures" / "sounds.json"), soundkeys)
     append(sounds, story.get("sounds", {}), soundkeys)
     missing = {sounds[key].get("subtitle") for key in soundkeys} - all_keys[0]
     if missing:
