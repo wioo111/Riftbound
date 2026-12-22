@@ -41,6 +41,7 @@ def main():
             load(wildlife / (language + ".json")),
             load(TOOLS / "long_night_creatures" / (language + ".json")),
             load(TOOLS / "long_night_trail_translations.json")[language],
+            load(ROOT / "art/wayfinding" / (language + ".json")),
             relic[language],
             load(ROOT / "art/wild_weapons" / (language + ".json")),
             story.get(language, {}),
