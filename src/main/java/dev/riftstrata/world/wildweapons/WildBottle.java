@@ -26,6 +26,12 @@ public final class WildBottle extends ThrowableItemProjectile {
         super(WildWeapons.BOTTLE.get(), owner, level);
         setItem(stack);
     }
+    static WildBottle dispensed(ServerLevel level, Vec3 at, ItemStack stack) {
+        var shot = new WildBottle(WildWeapons.BOTTLE.get(), level);
+        shot.setPos(at.x, at.y, at.z);
+        shot.setItem(stack);
+        return shot;
+    }
     @Override protected Item getDefaultItem() { return WildWeapons.HOLY_SALT.get(); }
     @Override protected float getGravity() { return .05f; }
     @Override public Packet<ClientGamePacketListener> getAddEntityPacket() { return NetworkHooks.getEntitySpawningPacket(this); }

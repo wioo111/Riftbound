@@ -314,8 +314,14 @@ public final class FarRiftPortal {
             level.sendParticles(ParticleTypes.REVERSE_PORTAL, at.getX()+.5, at.getY()+1, at.getZ()+.5,
                 14, .33, .48, .33, .07);
             level.playSound(null, at, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, .7f, 1.1f);
-            if (phase.equals("enter")) FarRiftWayfinding.arrival(p, at);
-            else tell(p, "returned");
+            if (phase.equals("enter")) {
+                FarRiftWayfinding.arrival(p, at);
+                if (data.contains("gate", net.minecraft.nbt.Tag.TAG_LONG))
+                    dev.riftstrata.encounter.RiftResonance.opened(level.getServer().overworld(), BlockPos.of(data.getLong("gate")));
+            } else {
+                if (phase.equals("return")) dev.riftstrata.encounter.RiftResonance.closed(level, target);
+                tell(p, "returned");
+            }
         } else if (FarRiftLandingClock.recover(age)) {
             recover(p, level, data, age);
         }
@@ -397,6 +403,20 @@ public final class FarRiftPortal {
             nearest = distance;
         }
         return Optional.ofNullable(best);
+    }
+
+    public enum ResonanceFrame { UNLOADED, DAMAGED, REPAIRED }
+
+    /** Reads only the same finite repaired-ring proof used for actual entry. */
+    public static ResonanceFrame resonanceFrame(ServerLevel level, BlockPos center) {
+        if (!Level.OVERWORLD.equals(level.dimension()) || level.isOutsideBuildHeight(center)
+            || !level.getWorldBorder().isWithinBounds(center)) return ResonanceFrame.DAMAGED;
+        for (BlockPos p : new BlockPos[]{center, center.east(2), center.west(2), center.north(2), center.south(2)}) {
+            if (level.getChunkSource().getChunkNow(p.getX() >> 4,p.getZ() >> 4) == null)
+                return ResonanceFrame.UNLOADED;
+        }
+        var axis = frameAxis(level,center);
+        return axis.isPresent() && repaired(level,center,axis.get()) ? ResonanceFrame.REPAIRED : ResonanceFrame.DAMAGED;
     }
 
     static Optional<Direction.Axis> frameAxis(ServerLevel level, BlockPos center) {

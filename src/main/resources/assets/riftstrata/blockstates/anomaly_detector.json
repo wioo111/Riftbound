@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "riftstrata:block/anomaly_detector"
+    }
+  }
+}

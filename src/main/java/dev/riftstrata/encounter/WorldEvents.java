@@ -34,6 +34,7 @@ public final class WorldEvents {
         if (now % POLL != 0) return;
         long dayTime = level.getDayTime();
         BloodNight.tick(level);
+        RiftResonance.tick(level);
         var data = EncounterSavedData.get(level, KEY);
         if (data.owner != null) {
             var player = level.getPlayerByUUID(data.owner);
