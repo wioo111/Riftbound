@@ -46,11 +46,12 @@ public final class VillageWaypointTrades {
         final BlockPos origin;
         final UUID visitor;
         final long until;
+        final long delayedCheck;
         long next;
         int retries;
         PurchaseWatch(BlockPos origin, UUID visitor, long now) {
             this.origin = origin.immutable(); this.visitor = visitor;
-            this.next = now; this.until = now + WATCH_TICKS;
+            this.next = now; this.delayedCheck = now + RETRY_INTERVAL; this.until = now + WATCH_TICKS;
         }
     }
     private static final class WarmQueue {
@@ -100,9 +101,12 @@ public final class VillageWaypointTrades {
             }
             var state = Wayfinding.resolve(level, visit.origin, VillageWayfinding.CORRUPTION);
             if (state.status() == Wayfinding.Status.ENTRANCE) { it.remove(); continue; }
-            // Only a matching FULL load can invalidate the cached lead for this short path.
-            // The ordinary full-route rotation and its cooldown remain independent.
-            if (!"area_recheck".equals(state.evidence()) || now < visit.next) continue;
+            boolean marked = "area_recheck".equals(state.evidence());
+            // A FULL event may precede writing the first bounded placement hint. One delayed
+            // request lets N1 read that already-loaded candidate, without starting another far search.
+            boolean race = now >= visit.delayedCheck && state.status() == Wayfinding.Status.AREA
+                && "placement_candidate".equals(state.evidence());
+            if ((!marked && !race) || now < visit.next) continue;
             Wayfinding.request(level, visit.origin, VillageWayfinding.CORRUPTION);
             visit.next = now + RETRY_INTERVAL;
             if (++visit.retries >= 2) it.remove();
