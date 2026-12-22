@@ -16,7 +16,7 @@ import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.registries.ForgeRegistries;
 
-final class SmithWorkstations {
+public final class SmithWorkstations {
     private record Repair(String addition,int percent,int levels){}
     private static final Map<String,Repair> REPAIRS=Map.of(
         "riftstrata:rimeblade",new Repair("minecraft:blue_ice",20,2),

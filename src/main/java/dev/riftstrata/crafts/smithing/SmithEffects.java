@@ -39,7 +39,7 @@ import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 
-final class SmithEffects {
+public final class SmithEffects {
     private static final String SHOT="RiftstrataForgedProjectile";
     private static final String MIRAGE_UNTIL="RiftstrataForgedMirageUntil";
     private static final Map<ServerPlayer,Launch> LAUNCH=new WeakHashMap<>();
