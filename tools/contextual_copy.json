@@ -998,5 +998,9 @@
   "riftstrata.summon_sensing.near.lost_village": [
     "沿旧路找钟楼，认准来时的路口",
     "Follow the old road to the bell tower. Remember your way in."
+  ],
+  "riftstrata.summon_sensing.pending": [
+    "回声尚远。稍等片刻再试。",
+    "The echo has not returned. Try again in a moment."
   ]
 }

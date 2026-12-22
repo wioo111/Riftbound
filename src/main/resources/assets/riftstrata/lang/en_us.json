@@ -665,5 +665,6 @@
   "riftstrata.summon_sensing.near.crimson_nest": "Find the red-lit shaft; take the ladder and note the return lights",
   "riftstrata.summon_sensing.near.ancient_waystation": "Follow the old rail and copper trim to the wool-marked ladder",
   "riftstrata.summon_sensing.near.deep_sea_trench": "Start at the buoy's blue lights; follow the bubbles and plan your air stops",
-  "riftstrata.summon_sensing.near.lost_village": "Follow the old road to the bell tower. Remember your way in."
+  "riftstrata.summon_sensing.near.lost_village": "Follow the old road to the bell tower. Remember your way in.",
+  "riftstrata.summon_sensing.pending": "The echo has not returned. Try again in a moment."
 }

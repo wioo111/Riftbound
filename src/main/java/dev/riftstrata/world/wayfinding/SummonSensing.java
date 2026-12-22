@@ -11,7 +11,6 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
-import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Items;
@@ -46,7 +45,7 @@ public final class SummonSensing {
     public static void sense(PlayerInteractEvent.RightClickItem event) {
         // Server-only cancellation: the normal client use packet must still be sent.
         if (!(event.getEntity() instanceof ServerPlayer player) || player instanceof FakePlayer
-            || event.getHand() != InteractionHand.MAIN_HAND || !player.isShiftKeyDown()
+            || !player.isShiftKeyDown()
             || !player.isAlive() || player.isSpectator() || player.isSleeping()) return;
         var level = player.serverLevel();
         var item = ForgeRegistries.ITEMS.getKey(event.getItemStack().getItem());
@@ -57,8 +56,10 @@ public final class SummonSensing {
         boolean cooled = previous == null || player.tickCount < previous || player.tickCount - previous >= 24;
         if (target == null && shard) {
             // Never repurpose ordinary amethyst anywhere else, or override a block ritual.
-            if (!cooled || !level.dimension().equals(Level.OVERWORLD) || !Wayfinding.resolve(level, player.blockPosition(),
-                    id("far_rift_ring")).status().equals(Wayfinding.Status.ENTRANCE)) return;
+            if (!cooled || !level.dimension().equals(Level.OVERWORLD)) return;
+            var known = Wayfinding.resolve(level, player.blockPosition(), id("far_rift_ring"));
+            if (known.status() != Wayfinding.Status.ENTRANCE || known.position() == null
+                || player.blockPosition().distSqr(known.position()) > 64 * 64) return;
             target = "far_rift_ring";
         }
         if (target == null) return;
@@ -77,7 +78,7 @@ public final class SummonSensing {
         var result = Wayfinding.request(level, player.blockPosition(), id(target));
         if (result.position() == null || !level.dimension().equals(result.dimension())
             || result.status() == Wayfinding.Status.UNAVAILABLE) {
-            tell(player, "fallback." + target);
+            tell(player, result.evidence().equals("pending") ? "pending" : "fallback." + target);
             return;
         }
         if (result.status() == Wayfinding.Status.ENTRANCE
@@ -87,7 +88,9 @@ public final class SummonSensing {
         var cue = Component.translatable(TEXT + format, Component.translatable(TEXT + "target." + target));
         if (target.equals("ancient_waystation"))
             cue = Component.translatable(TEXT + "optional", cue);
-        DirectionCue.point(player, result.position(), cue, ParticleTypes.END_ROD);
+        if (result.status() == Wayfinding.Status.AREA)
+            DirectionCue.pointArea(player, result.position(), cue, ParticleTypes.END_ROD);
+        else DirectionCue.point(player, result.position(), cue, ParticleTypes.END_ROD);
     }
 
     /** Route cues name existing physical traces from the selected templates. No old-world block is edited. */
