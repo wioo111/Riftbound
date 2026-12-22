@@ -385,15 +385,29 @@ public final class FarRiftPortal {
         }
     }
 
+    /** Local shard gesture only: inspect a four-block envelope without generating or loading terrain. */
+    public static Optional<BlockPos> nearbyFrame(ServerLevel level, BlockPos feet) {
+        if (!level.dimension().equals(Level.OVERWORLD)) return Optional.empty();
+        BlockPos best = null;
+        double nearest = 16.01;
+        for (BlockPos probe : BlockPos.betweenClosed(feet.offset(-4, -2, -4), feet.offset(4, 2, 4))) {
+            double distance = probe.distSqr(feet);
+            if (distance >= nearest || frameAxis(level, probe).isEmpty()) continue;
+            best = probe.immutable();
+            nearest = distance;
+        }
+        return Optional.ofNullable(best);
+    }
+
     static Optional<Direction.Axis> frameAxis(ServerLevel level, BlockPos center) {
         return frameAxis(center, pos -> existing(level, pos));
     }
 
     static Optional<Direction.Axis> frameAxis(BlockPos center, Function<BlockPos, BlockState> read) {
         var lodestone = read.apply(center);
+        if (lodestone == null || !lodestone.is(Blocks.LODESTONE)) return Optional.empty();
         var cap = read.apply(center.above(3));
-        if (lodestone == null || !lodestone.is(Blocks.LODESTONE) || cap == null || !cap.is(Blocks.AMETHYST_BLOCK))
-            return Optional.empty();
+        if (cap == null || !cap.is(Blocks.AMETHYST_BLOCK)) return Optional.empty();
         for (Direction.Axis axis : new Direction.Axis[]{Direction.Axis.X, Direction.Axis.Z}) {
             if (cutCopperSupport(read.apply(side(center, axis, -2, 1)))
                 && cutCopperSupport(read.apply(side(center, axis, 2, 1)))) return Optional.of(axis);
