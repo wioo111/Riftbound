@@ -62,6 +62,12 @@ public final class NightImplements {
             if(e.getTabKey()==CreativeModeTabs.TOOLS_AND_UTILITIES){e.accept(COPPER.get());e.accept(KEY.get());e.accept(FLUTE.get());}
         });
     }
+    public static void disperseForWard(Mob mob,Vec3 origin){dispersal.accept(mob,origin);}
+    public static boolean hasNormalWardNearby(ServerLevel level,BlockPos at){
+        var wards=WARDS.get(level);
+        return wards!=null&&wards.entrySet().stream().anyMatch(x->x.getKey().distSqr(at)<=64
+                &&x.getValue().expires()>level.getGameTime()&&lit(level,x.getKey()));
+    }
     private static boolean loaded(ServerLevel level,BlockPos pos){
         return level.getChunkSource().getChunkNow(pos.getX()>>4,pos.getZ()>>4)!=null;
     }
@@ -79,6 +85,8 @@ public final class NightImplements {
         if(e.getEntity() instanceof ServerPlayer p && !p.isSpectator()){
             var level=p.serverLevel();var state=level.getBlockState(e.getPos());
             if((held.is(Items.FLINT_AND_STEEL)||held.is(Items.FIRE_CHARGE))&&state.is(BlockTags.CANDLES)
+                &&(!dev.riftstrata.world.crafts.rites.CovenantItems.WARD_BLOCK.isPresent()
+                    ||!state.is(dev.riftstrata.world.crafts.rites.CovenantItems.WARD_BLOCK.get()))
                 &&state.hasProperty(AbstractCandleBlock.LIT)&&!state.getValue(AbstractCandleBlock.LIT)) arm(level,e.getPos());
         }
         if(held.is(COPPER.get())&&e.getLevel().getBlockState(e.getPos()).is(Blocks.SOUL_CAMPFIRE)){
@@ -157,6 +165,7 @@ public final class NightImplements {
         return s.is(BlockTags.CANDLES)&&s.hasProperty(AbstractCandleBlock.LIT)&&s.getValue(AbstractCandleBlock.LIT);
     }
     private static void arm(ServerLevel l,BlockPos at){
+        if(dev.riftstrata.world.crafts.rites.CovenantItems.wardNearby(l,at))return;
         long now=l.getGameTime();
         var wards=WARDS.computeIfAbsent(l,k->new HashMap<>());
         var rests=REST.computeIfAbsent(l,k->new LinkedHashMap<>());
