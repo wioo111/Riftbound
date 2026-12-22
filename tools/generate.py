@@ -12,3 +12,4 @@ for module in sorted((tools/'bosses').glob('*.py')) + [tools/'survival.py', tool
         tools/'generate_wild_weapons.py',tools/'sync_wild_resources.py',
         tools/'regenerate_wilderness_world.py']:
     subprocess.run([sys.executable,str(module)],env=env,check=True)
+subprocess.run([sys.executable,str(tools/'generate_lighthouse_repair_cue.py'),'--write'],env=env,check=True)
