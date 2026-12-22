@@ -978,5 +978,25 @@
   "riftstrata.summon_sensing.fallback.far_rift_ring": [
     "这段回声消失了。寻找石环和磁石。",
     "The echo faded. Look for a stone ring and a lodestone."
+  ],
+  "riftstrata.summon_sensing.near.corruption_ravine": [
+    "循紫岩木桩找梯口，循灵魂灯下行",
+    "Look for posts over purple stone; follow the soul lanterns down"
+  ],
+  "riftstrata.summon_sensing.near.crimson_nest": [
+    "循红灯找窄井，沿梯下行，认准回程灯",
+    "Find the red-lit shaft; take the ladder and note the return lights"
+  ],
+  "riftstrata.summon_sensing.near.ancient_waystation": [
+    "沿残轨找铜饰，顺羊毛标记下井",
+    "Follow the old rail and copper trim to the wool-marked ladder"
+  ],
+  "riftstrata.summon_sensing.near.deep_sea_trench": [
+    "先回浮标认准蓝灯；下潜走气泡柱，留足换气时间",
+    "Start at the buoy's blue lights; follow the bubbles and plan your air stops"
+  ],
+  "riftstrata.summon_sensing.near.lost_village": [
+    "沿旧路找钟楼，认准来时的路口",
+    "Follow the old road to the bell tower. Remember your way in."
   ]
 }
