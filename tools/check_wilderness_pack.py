@@ -1,0 +1,61 @@
+"""Read the shipped structure data, not a regenerated template or source-only fixture."""
+import argparse
+import gzip
+import json
+from pathlib import Path
+from zipfile import ZipFile
+import wild_dungeon_loot as loot
+import wild_dungeon_residents as residents
+
+def coords(values):
+    return tuple(int.from_bytes(v,"big",signed=True) for v in values)
+
+def preview_layout(blob):
+    root = loot.parse_spans(gzip.decompress(blob))
+    pal = [(x["Name"][1], x.get("Properties",(0,{}))[1]) for x in root["palette"][1]]
+    return root, {coords(b["pos"][1]):pal[int.from_bytes(b["state"][1],"big")] for b in root["blocks"][1]}
+
+def check(jar):
+    with ZipFile(jar) as z:
+        assert z.testzip() is None
+        names = set(z.namelist())
+        assert not any("Observer" in name or "/privateqa/" in name for name in names)
+        main = "data/riftstrata/"
+        id = "wild_badlands/settlement"
+        pool = json.loads(z.read(main+"worldgen/template_pool/"+id+".json"))
+        assert {row["element"]["location"] for row in pool["elements"]} == {f"riftstrata:{id}_a", f"riftstrata:{id}_b"}
+        valid = []
+        for suffix, wanted in zip(("_a","_b"), residents.VILLAGES):
+            path = main+"structures/"+id+suffix+".nbt"
+            root, layout = preview_layout(z.read(path))
+            for x in (*range(0,6),*range(37,43)):
+                y = min(x,42-x)
+                for zz in range(17,20):
+                    block, properties = layout[x,y,zz]
+                    if y:
+                        assert block == "minecraft:red_sandstone_stairs", (path,x,y,zz,block)
+                        assert properties["facing"][1] == ("east" if x < 10 else "west")
+                    else:
+                        assert block != "minecraft:air"
+                    for dy in (1,2,3):
+                        assert layout.get((x,y+dy,zz),("minecraft:air",{}))[0] in residents.AIR
+            actors = [(e["nbt"][1]["id"][1], coords(e["blockPos"][1])) for e in root["entities"][1]]
+            assert actors == [(f"riftstrata:{name}",pos) for name,pos in wanted]
+            cache_tables = {b.get("LootTable",(0,""))[1] for b in loot.barrels(gzip.decompress(z.read(path)))}
+            assert {f"riftstrata:chests/wilderness/{name}" for name in ("chapel","grave","hunter","tower")} <= cache_tables
+            valid.append(path)
+        for piece in loot.CACHES:
+            assert main+f"loot_tables/chests/wilderness/{piece.key}.json" in names
+        actual_sounds = json.loads(z.read("assets/riftstrata/sounds.json"))
+        for s in [k for k in actual_sounds if k.startswith("wild.")]+["wild_cache_latch"]:
+            row=actual_sounds[s]
+            assert all("assets/riftstrata/sounds/"+name.split(":",1)[1]+".ogg" in names for name in row["sounds"])
+            for lang in ("zh_cn","en_us"):
+                assert row["subtitle"] in json.loads(z.read(f"assets/riftstrata/lang/{lang}.json"))
+        print(f"PASS package: {len(valid)} active settlement variants with both ramps, 6 resident records, 12 wilderness caches, bilingual sound assets")
+
+if __name__=="__main__":
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("jar",type=Path)
+    check(parser.parse_args().jar)
+
