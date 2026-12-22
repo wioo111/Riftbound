@@ -131,13 +131,8 @@ public final class Wayfinding {
     /** Queue one player-initiated request. Repeated requests in the same region coalesce. */
     public static Result request(ServerLevel level, BlockPos origin, ResourceLocation target) {
         var present = resolve(level, origin, target);
-        if ("placement_candidate".equals(present.evidence())) {
-            // During this explicit request alone, tolerate the cache being written after its ChunkEvent.Load.
-            // getChunkNow returns absence without loading or acquiring a ticket.
-            var at = new ChunkPos(present.position());
-            if (level.getChunkSource().getChunkNow(at.x,at.z) != null)
-                present = unavailable(level,"area_recheck");
-        }
+        // Only an explicit request may consult the one already loaded candidate, never passive map reads.
+        if (candidateNowLoaded(level,present)) present = unavailable(level,"area_recheck");
         if (!present.evidence().equals("not_requested") && !present.evidence().equals("area_recheck")) return present;
         var spec = WayfindingTargets.get(target);
         if (!level.getWorldBorder().isWithinBounds(origin)) return unavailable(level, "outside_border");
@@ -152,6 +147,12 @@ public final class Wayfinding {
         state.active.put(key, job);
         state.queue.addLast(job);
         return unavailable(level, "pending");
+    }
+
+    private static boolean candidateNowLoaded(ServerLevel level, Result result) {
+        if (!"placement_candidate".equals(result.evidence())) return false;
+        var pos = new ChunkPos(result.position());
+        return level.getChunkSource().getChunkNow(pos.x,pos.z) != null;
     }
 
     private static void unindex(State state, Key key) {
@@ -215,7 +216,9 @@ public final class Wayfinding {
                 if (answer.status() == Status.ENTRANCE) {
                     state.directory.note(job.key.target(),answer.position(),answer.evidence(),false);
                 }
-                remember(state, job.key, answer, level.getGameTime() + life);
+                // A placement candidate may become FULL during the same distributed lookup, before its
+                // ChunkEvent can invalidate the not-yet-indexed answer. Publish just the recheck signal.
+                remember(state, job.key, answer, candidateNowLoaded(level,answer) ? AREA_RECHECK : level.getGameTime() + life);
             } else state.queue.addLast(job);
             if (System.nanoTime() - begin >= MAX_WORK_NANOS) break;
         }
