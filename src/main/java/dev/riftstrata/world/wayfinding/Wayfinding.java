@@ -42,7 +42,7 @@ public final class Wayfinding {
     private static final int REGION_SHIFT = 7, LOCAL_RADIUS = 5;
     private static final int MAX_JOBS = 6, MAX_CACHE = 64, WORK_PER_TICK = 4;
     private static final int MAX_RANGE = 3072;
-    private static final long MAX_WORK_NANOS = 750_000L;
+    private static final long MAX_WORK_NANOS = 750_000L, AREA_RECHECK = Long.MIN_VALUE;
     private static final int POSITIVE_TICKS = 600, AREA_TICKS = 1600, MISS_TICKS = 120, FOLLOW_TICKS = 24_000;
     private static final Map<ServerLevel, State> LEVELS = new WeakHashMap<>();
 
@@ -96,7 +96,8 @@ public final class Wayfinding {
                 && (answer.result().position() == null || level.getWorldBorder().isWithinBounds(answer.result().position())
                 && !state.directory.invalid(target,answer.result().position())))
             return answer.result();
-        return unavailable(level, state.active.containsKey(key) ? "pending" : "not_requested");
+        if (state.active.containsKey(key)) return unavailable(level, "pending");
+        return unavailable(level, answer != null && answer.until() == AREA_RECHECK ? "area_recheck" : "not_requested");
     }
 
     /** True only for an anchor whose already-loaded evidence was seen failing after an edit. */
@@ -130,7 +131,14 @@ public final class Wayfinding {
     /** Queue one player-initiated request. Repeated requests in the same region coalesce. */
     public static Result request(ServerLevel level, BlockPos origin, ResourceLocation target) {
         var present = resolve(level, origin, target);
-        if (!present.evidence().equals("not_requested")) return present;
+        if ("placement_candidate".equals(present.evidence())) {
+            // During this explicit request alone, tolerate the cache being written after its ChunkEvent.Load.
+            // getChunkNow returns absence without loading or acquiring a ticket.
+            var at = new ChunkPos(present.position());
+            if (level.getChunkSource().getChunkNow(at.x,at.z) != null)
+                present = unavailable(level,"area_recheck");
+        }
+        if (!present.evidence().equals("not_requested") && !present.evidence().equals("area_recheck")) return present;
         var spec = WayfindingTargets.get(target);
         if (!level.getWorldBorder().isWithinBounds(origin)) return unavailable(level, "outside_border");
         var state = LEVELS.computeIfAbsent(level, State::new);
@@ -182,7 +190,7 @@ public final class Wayfinding {
                 for (var key:matches) {
                     var previous=state.answers.get(key);
                     if (previous != null && previous.until() > now)
-                        state.answers.put(key,new Cached(previous.result(),now));
+                        state.answers.put(key,new Cached(previous.result(),AREA_RECHECK));
                 }
             }
     }
