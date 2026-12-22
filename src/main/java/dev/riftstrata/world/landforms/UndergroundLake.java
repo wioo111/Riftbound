@@ -6,6 +6,7 @@ import net.minecraft.tags.BiomeTags;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.chunk.ImposterProtoChunk;
 import net.minecraft.world.level.chunk.ProtoChunk;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
@@ -36,7 +37,7 @@ final class UndergroundLake extends Feature<NoneFeatureConfiguration> {
         var center=region.getCenter();
         if(center.x!=(origin.getX()>>4) || center.z!=(origin.getZ()>>4)) return false;
         var chunk=region.getChunk(center.x,center.z);
-        if(!(chunk instanceof ProtoChunk) || chunk.isUpgrading()
+        if(!(chunk instanceof ProtoChunk) || chunk instanceof ImposterProtoChunk || chunk.isUpgrading()
             || !chunk.getAllStarts().isEmpty() || !chunk.getAllReferences().isEmpty()) return false;
         int first=ctx.random().nextInt(4), band=hi-lo+1, tried=0;
         for(int dy=0;dy<band;dy++) {
