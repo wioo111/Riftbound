@@ -1,0 +1,21 @@
+{
+  "rewards": {
+    "recipes": [
+      "riftstrata:crafts/81"
+    ]
+  },
+  "criteria": {
+    "boss_material": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "riftstrata:shadow_scale"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "type": "riftstrata:crafts_imbue",
+  "number": 77,
+  "template": {
+    "item": "riftstrata:glacier_heart"
+  },
+  "base": {
+    "item": "minecraft:diamond_pickaxe"
+  },
+  "addition": {
+    "item": "minecraft:blue_ice"
+  }
+}

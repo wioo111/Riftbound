@@ -1,0 +1,21 @@
+{
+  "rewards": {
+    "recipes": [
+      "riftstrata:crafts/87"
+    ]
+  },
+  "criteria": {
+    "boss_material": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "riftstrata:luminite_shard"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}
