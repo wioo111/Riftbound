@@ -90,6 +90,12 @@ def main():
         assert f'"item.riftstrata.{item}", "riftstrata.progression.{key}"' in tooltips
         assert f"riftstrata.progression.{key}" in zh
     assert 'ITEM_DETAILS.get(item)' in tooltips and 'detail ? itemDetail' in tooltips
+    for item in ("mechanical_worm", "abyssal_conch"):
+        key = f"item.riftstrata.{item}"
+        route = re.search(rf'new Text\("{re.escape(key)}\.hint",\s*"{re.escape(key)}\.hint_detail",\s*List\.of\(([^)]+)\)\)', tooltips)
+        assert route and re.findall(r'"([^"]+)"', route[1]) == [f"{key}.hint_detail_{n}" for n in (2, 3, 4)]
+    assert 'appendDetails(tooltip, i + 1, copy, line.getStyle())' in tooltips
+    assert 'appendDetails(tooltip, tooltip.size(), copy, first.getStyle())' in tooltips
     exact_cost = [p for p,s in sources if 'Component.translatable("riftstrata.progression.insufficient"' in s]
     assert exact_cost == [JAVA/"progression/PlayerProgression.java"]
     print(f"{len(zh)} bilingual pairs; {len(refs)} literal in-mod Java, advancement/data and sound references")

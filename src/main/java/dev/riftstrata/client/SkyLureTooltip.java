@@ -25,7 +25,10 @@ public final class SkyLureTooltip {
             "item.riftstrata.hostile_flare.hint_detail_site",
             "item.riftstrata.hostile_flare.hint_detail_busy"))),
         Map.entry("item.riftstrata.slime_crown", new Text("riftstrata.king_slime.crown_hint", "riftstrata.king_slime.crown_hint_detail")),
-        Map.entry("item.riftstrata.mechanical_worm", new Text("item.riftstrata.mechanical_worm.hint", "item.riftstrata.mechanical_worm.hint_detail")),
+        Map.entry("item.riftstrata.mechanical_worm", new Text("item.riftstrata.mechanical_worm.hint", "item.riftstrata.mechanical_worm.hint_detail", List.of(
+            "item.riftstrata.mechanical_worm.hint_detail_2",
+            "item.riftstrata.mechanical_worm.hint_detail_3",
+            "item.riftstrata.mechanical_worm.hint_detail_4"))),
         Map.entry("item.riftstrata.celestial_sigil", new Text("riftstrata.moon.sigil_hint", "riftstrata.moon.sigil_hint_detail")),
         Map.entry("item.riftstrata.sky_lure", new Text("item.riftstrata.sky_lure.hint", "item.riftstrata.sky_lure.conditions", List.of(
             "item.riftstrata.sky_lure.conditions_position",
@@ -33,7 +36,10 @@ public final class SkyLureTooltip {
             "item.riftstrata.sky_lure.conditions_nearby"))),
         Map.entry("item.riftstrata.frost_sigil", new Text("riftstrata.sigil.hint", "riftstrata.sigil.hint_detail")),
         Map.entry("item.riftstrata.bloody_spine", new Text("item.riftstrata.bloody_spine.hint", "item.riftstrata.bloody_spine.hint_detail")),
-        Map.entry("item.riftstrata.abyssal_conch", new Text("item.riftstrata.abyssal_conch.hint", "item.riftstrata.abyssal_conch.hint_detail"))
+        Map.entry("item.riftstrata.abyssal_conch", new Text("item.riftstrata.abyssal_conch.hint", "item.riftstrata.abyssal_conch.hint_detail", List.of(
+            "item.riftstrata.abyssal_conch.hint_detail_2",
+            "item.riftstrata.abyssal_conch.hint_detail_3",
+            "item.riftstrata.abyssal_conch.hint_detail_4")))
     );
     private static final Map<String, String> ITEM_DETAILS = Map.of(
         "item.riftstrata.life_crystal", "riftstrata.progression.life_full_hint",
