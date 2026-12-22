@@ -200,7 +200,7 @@
   "riftstrata.progression.mana_limit": "Maximum mana reached. Keep the crystal for brewing.",
   "riftstrata.progression.insufficient": "Not enough mana. Need %s more.",
   "riftstrata.progression.spell_cost": "%s mana, cooldown %s sec.",
-  "riftstrata.progression.wing_ground": "Land before dashing again.",
+  "riftstrata.progression.wing_ground": "Jump before dashing.",
   "advancement.riftstrata.life_crystal": "Heart of the Cave",
   "advancement.riftstrata.life_crystal.desc": "Use your first Life Crystal",
   "advancement.riftstrata.mana_crystal": "Starlight in Hand",
@@ -462,7 +462,7 @@
   "item.riftstrata.neural_tissue.hint": "Crafts the Misdirection Focus.",
   "item.riftstrata.eidolon_scale.hint": "Crafts the Abyssal Focus.",
   "item.riftstrata.luminite_shard.hint": "Crafts the Lunar Ward.",
-  "item.riftstrata.abyssal_conch.hint_detail_2": "Fully submerged; your block and 15 above must be water.",
+  "item.riftstrata.abyssal_conch.hint_detail_2": "Stay submerged; the 15 blocks above you must all contain water.",
   "item.riftstrata.abyssal_conch.hint_detail_3": "Easy or higher. Find open deep water.",
   "item.riftstrata.abyssal_conch.hint_detail_4": "No nearby adult Eidolon Wyrm.",
   "item.riftstrata.mechanical_worm.hint_detail_2": "Stand on a redstone lamp powered by adjacent redstone, under open sky.",
@@ -470,5 +470,9 @@
   "item.riftstrata.mechanical_worm.hint_detail_4": "Spawn 2+ blocks above world minimum; no Destroyer nearby.",
   "riftstrata.tooltip.shift_conditions": "Hold Shift for conditions.",
   "riftstrata.tooltip.shift_details": "Hold Shift for details.",
-  "riftstrata.progression.wing_restrictions": "Cannot dash in water, while riding, or while flying."
+  "riftstrata.progression.wing_restrictions": "Cannot dash in water, while riding, or while flying.",
+  "riftstrata.progression.wing_water": "Leave the water before dashing.",
+  "riftstrata.progression.wing_mounted": "Dismount before dashing.",
+  "riftstrata.progression.wing_flying": "Stop flying before dashing.",
+  "riftstrata.progression.wing_spent": "Land before dashing again."
 }

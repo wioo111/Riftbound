@@ -64,10 +64,13 @@ final class SpellItem extends Item {
         var stack = player.getItemInHand(hand);
         if (player.getCooldowns().isOnCooldown(this)) return InteractionResultHolder.fail(stack);
         if (player instanceof ServerPlayer caster) {
-            if (spell == Spell.WING && (caster.onGround() || caster.isInWaterOrBubble() || caster.isPassenger()
-                || caster.getAbilities().flying || !PlayerProgression.wingReady(caster))) {
-                caster.displayClientMessage(Component.translatable("riftstrata.progression.wing_ground"), true);
-                return InteractionResultHolder.fail(stack);
+            if (spell == Spell.WING) {
+                String refusal = wingRefusal(caster.onGround(), caster.isInWaterOrBubble(), caster.isPassenger(),
+                    caster.getAbilities().flying, PlayerProgression.wingReady(caster));
+                if (refusal != null) {
+                    caster.displayClientMessage(Component.translatable(refusal), true);
+                    return InteractionResultHolder.fail(stack);
+                }
             }
             boolean nightVision = spell == Spell.IRIS && caster.isCrouching();
             var level = caster.serverLevel();
@@ -109,6 +112,17 @@ final class SpellItem extends Item {
             stack.hurtAndBreak(1, player, entity -> entity.broadcastBreakEvent(hand));
         }
         return InteractionResultHolder.sidedSuccess(stack, world.isClientSide());
+    }
+
+    private static String wingRefusal(boolean grounded, boolean inWater, boolean mounted,
+                                      boolean flying, boolean ready) {
+        // Resolve movement-mode restrictions before suggesting a jump; report one cause at a time.
+        if (mounted) return "riftstrata.progression.wing_mounted";
+        if (inWater) return "riftstrata.progression.wing_water";
+        if (flying) return "riftstrata.progression.wing_flying";
+        if (grounded) return "riftstrata.progression.wing_ground";
+        if (!ready) return "riftstrata.progression.wing_spent";
+        return null;
     }
 
     private void launch(ServerLevel level, ServerPlayer caster, ItemStack stack) {

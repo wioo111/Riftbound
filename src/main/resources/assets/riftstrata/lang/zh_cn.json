@@ -200,7 +200,7 @@
   "riftstrata.progression.mana_limit": "魔力已达上限，水晶可留作酿药",
   "riftstrata.progression.insufficient": "魔力不足，还差 %s 点",
   "riftstrata.progression.spell_cost": "%s 点魔力，冷却 %s 秒",
-  "riftstrata.progression.wing_ground": "落地后才能再次冲刺",
+  "riftstrata.progression.wing_ground": "起跳后再冲刺",
   "advancement.riftstrata.life_crystal": "洞窟心跳",
   "advancement.riftstrata.life_crystal.desc": "使用第一颗生命水晶",
   "advancement.riftstrata.mana_crystal": "手中的星光",
@@ -462,7 +462,7 @@
   "item.riftstrata.neural_tissue.hint": "用于制作错位法器",
   "item.riftstrata.eidolon_scale.hint": "用于制作幻海法器",
   "item.riftstrata.luminite_shard.hint": "用于制作月华护符",
-  "item.riftstrata.abyssal_conch.hint_detail_2": "完全入水；所在格及上方 15 格都有水",
+  "item.riftstrata.abyssal_conch.hint_detail_2": "保持潜水；所在格上方须有连续15格水",
   "item.riftstrata.abyssal_conch.hint_detail_3": "难度至少为简单；前往开阔深水",
   "item.riftstrata.abyssal_conch.hint_detail_4": "附近不能已有成年幻海妖龙",
   "item.riftstrata.mechanical_worm.hint_detail_2": "站上露天且受相邻红石供电的红石灯",
@@ -470,5 +470,9 @@
   "item.riftstrata.mechanical_worm.hint_detail_4": "出场点距世界底部至少 2 格；附近无毁灭者",
   "riftstrata.tooltip.shift_conditions": "按住 Shift 查看条件",
   "riftstrata.tooltip.shift_details": "按住 Shift 查看详情",
-  "riftstrata.progression.wing_restrictions": "水中、载具上或飞行时无法冲刺"
+  "riftstrata.progression.wing_restrictions": "水中、载具上或飞行时无法冲刺",
+  "riftstrata.progression.wing_water": "离开水再冲刺",
+  "riftstrata.progression.wing_mounted": "离开坐骑或载具后再冲刺",
+  "riftstrata.progression.wing_flying": "退出飞行后再冲刺",
+  "riftstrata.progression.wing_spent": "落地后才能再次冲刺"
 }

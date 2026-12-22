@@ -98,6 +98,13 @@ def main():
     assert 'appendDetails(tooltip, tooltip.size(), copy, first.getStyle())' in tooltips
     exact_cost = [p for p,s in sources if 'Component.translatable("riftstrata.progression.insufficient"' in s]
     assert exact_cost == [JAVA/"progression/PlayerProgression.java"]
+    wing = (JAVA/"progression/SpellItem.java").read_text(encoding="utf8")
+    body = wing[wing.index("public InteractionResultHolder<ItemStack> use("):wing.index("private static String wingRefusal(")]
+    assert body.index("isOnCooldown(this)") < body.index("if (spell == Spell.WING)") < body.index("PlayerProgression.cast(")
+    assert body.count("displayClientMessage(Component.translatable(refusal), true)") == 1
+    wing_keys = re.findall(r'return "(riftstrata\.progression\.wing_[a-z]+)"', wing)
+    assert [k.split("_")[-1] for k in wing_keys] == ["mounted", "water", "flying", "ground", "spent"]
+    assert set(wing_keys) <= zh.keys()
     print(f"{len(zh)} bilingual pairs; {len(refs)} literal in-mod Java, advancement/data and sound references")
     print("Census:", dict(sorted(Counter(group(k) for k in zh).items())))
     print("Java Component.literal call sites:", sum(s.count("Component.literal(") for _,s in sources))

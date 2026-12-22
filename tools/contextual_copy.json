@@ -776,8 +776,8 @@
     "Crafts the Lunar Ward."
   ],
   "riftstrata.progression.wing_ground": [
-    "落地后才能再次冲刺",
-    "Land before dashing again."
+    "起跳后再冲刺",
+    "Jump before dashing."
   ],
   "riftstrata.progression.night_iris_upgrade": [
     "寻影虹瞳保留夜视，感知需 25 点魔力",
@@ -796,8 +796,8 @@
     "The starfall fades."
   ],
   "item.riftstrata.abyssal_conch.hint_detail_2": [
-    "完全入水；所在格及上方 15 格都有水",
-    "Fully submerged; your block and 15 above must be water."
+    "保持潜水；所在格上方须有连续15格水",
+    "Stay submerged; the 15 blocks above you must all contain water."
   ],
   "item.riftstrata.abyssal_conch.hint_detail_3": [
     "难度至少为简单；前往开阔深水",
@@ -870,5 +870,21 @@
   "riftstrata.court_bypass.victory_title": [
     "王冠坠地",
     "Crownfall"
+  ],
+  "riftstrata.progression.wing_water": [
+    "离开水再冲刺",
+    "Leave the water before dashing."
+  ],
+  "riftstrata.progression.wing_mounted": [
+    "离开坐骑或载具后再冲刺",
+    "Dismount before dashing."
+  ],
+  "riftstrata.progression.wing_flying": [
+    "退出飞行后再冲刺",
+    "Stop flying before dashing."
+  ],
+  "riftstrata.progression.wing_spent": [
+    "落地后才能再次冲刺",
+    "Land before dashing again."
   ]
 }
