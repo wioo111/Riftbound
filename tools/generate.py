@@ -20,4 +20,5 @@ subprocess.run([sys.executable,str(tools/'generate_crafts_stonework.py')],env=en
 subprocess.run([sys.executable,str(tools/'crafts_4_assets.py')],env=env,check=True)
 subprocess.run([sys.executable,str(tools/'generate_crafts_archaeology.py'),'--write'],env=env,check=True)
 subprocess.run([sys.executable,str(tools/'crafts_9.py')],env=env,check=True)
+subprocess.run([sys.executable,str(tools/'crafts5.py')],env=env,check=True)
 subprocess.run([sys.executable,str(tools/'sync_crafts_resources.py')],env=env,check=True)
