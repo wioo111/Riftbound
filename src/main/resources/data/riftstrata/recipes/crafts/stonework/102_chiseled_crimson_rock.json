@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "riftstrata:polished_crimson_rock"
+  },
+  "result": "riftstrata:chiseled_crimson_rock",
+  "count": 1
+}

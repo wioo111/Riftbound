@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "riftstrata:frost_rock_brick_wall",
+    "riftstrata:corruption_rock_brick_wall",
+    "riftstrata:crimson_rock_brick_wall",
+    "riftstrata:abyss_rock_brick_wall"
+  ]
+}
