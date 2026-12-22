@@ -204,9 +204,12 @@ public final class CthulhuBrain extends Monster implements GeoEntity, dev.riftst
     }
     boolean owns(BrainGuard guard) { return roster!=null && roster.owns(guard.slot(),guard.getUUID())&& !opened; }
     void sight(BrainGuard guard) { if (owns(guard))lastSeen[guard.slot()]=guard.blockPosition(); }
-    void defeated(BrainGuard guard) {
-        if (roster!=null && roster.defeat(guard.slot(),guard.getUUID()))
+    void defeated(BrainGuard guard,DamageSource source) {
+        if (roster!=null && roster.defeat(guard.slot(),guard.getUUID())) {
+            if (isAlive() && !opened)
+                dev.riftstrata.world.crafts.CraftCollections.recordContribution(this,source);
             playSound(SoundEvents.AMETHYST_BLOCK_HIT,.6f,1.3f);
+        }
     }
     private void clearGuards(ServerLevel world) {
         if (roster==null) return;
