@@ -666,5 +666,7 @@
   "riftstrata.summon_sensing.near.ancient_waystation": "Follow the old rail and copper trim to the wool-marked ladder",
   "riftstrata.summon_sensing.near.deep_sea_trench": "Start at the buoy's blue lights; follow the bubbles and plan your air stops",
   "riftstrata.summon_sensing.near.lost_village": "Follow the old road to the bell tower. Remember your way in.",
-  "riftstrata.summon_sensing.pending": "The echo has not returned. Try again in a moment."
+  "riftstrata.summon_sensing.pending": "The echo has not returned. Try again in a moment.",
+  "riftstrata.summon_sensing.wall": "Find a Nether rock ledge beside lava. Stand safely, then sneak-use on the ledge.",
+  "riftstrata.summon_sensing.ring_close": "Ring nearby: repair both gaps, then use a shard on the lodestone"
 }

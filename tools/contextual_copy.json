@@ -1002,5 +1002,13 @@
   "riftstrata.summon_sensing.pending": [
     "回声尚远。稍等片刻再试。",
     "The echo has not returned. Try again in a moment."
+  ],
+  "riftstrata.summon_sensing.wall": [
+    "找临熔岩的下界岩岸，站稳再潜行点岸面。",
+    "Find a Nether rock ledge beside lava. Stand safely, then sneak-use on the ledge."
+  ],
+  "riftstrata.summon_sensing.ring_close": [
+    "石环就在附近：先补齐两侧缺口，再持碎片点磁石",
+    "Ring nearby: repair both gaps, then use a shard on the lodestone"
   ]
 }
