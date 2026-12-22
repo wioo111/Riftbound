@@ -637,5 +637,18 @@
   "item.riftstrata.armor_piercing_arrow.limit": "不额外穿盾。",
   "item.riftstrata.ringing_arrow.limit": "每支箭只响一次。",
   "item.riftstrata.holy_salt_bottle.limit": "只影响无遮挡的敌对灵体。",
-  "item.riftstrata.corrosion_bottle.limit": "只影响无遮挡、有护甲的敌人。"
+  "item.riftstrata.corrosion_bottle.limit": "只影响无遮挡、有护甲的敌人。",
+  "riftstrata.direction_cue.report": "%s · %s，%s",
+  "riftstrata.direction_cue.east": "向东",
+  "riftstrata.direction_cue.southeast": "向东南",
+  "riftstrata.direction_cue.south": "向南",
+  "riftstrata.direction_cue.southwest": "向西南",
+  "riftstrata.direction_cue.west": "向西",
+  "riftstrata.direction_cue.northwest": "向西北",
+  "riftstrata.direction_cue.north": "向北",
+  "riftstrata.direction_cue.northeast": "向东北",
+  "riftstrata.direction_cue.here": "就在此处",
+  "riftstrata.direction_cue.level": "同一高度",
+  "riftstrata.direction_cue.up": "往上",
+  "riftstrata.direction_cue.down": "往下"
 }

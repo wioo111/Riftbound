@@ -7,6 +7,7 @@ import com.mojang.blaze3d.vertex.Tesselator;
 import com.mojang.blaze3d.vertex.VertexFormat;
 import com.mojang.math.Axis;
 import dev.riftstrata.Riftstrata;
+import dev.riftstrata.encounter.BloodNight;
 import dev.riftstrata.encounter.BloodNightNetwork;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
@@ -15,6 +16,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.Level;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.RenderLevelStageEvent;
+import net.minecraftforge.client.event.ViewportEvent;
 import net.minecraftforge.client.event.ClientPlayerNetworkEvent;
 import net.minecraftforge.event.level.LevelEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -27,6 +29,9 @@ public final class BloodNightSky {
     private static ClientLevel world;
     private static int owner;
     private static long expires;
+    private static BloodNight.Phase phase = BloodNight.Phase.NONE;
+    private static float previousStrength;
+    private static long changedAt;
 
     private BloodNightSky() {}
 
@@ -36,6 +41,12 @@ public final class BloodNightSky {
         if (!view.active()) {
             clear();
             return;
+        }
+        if (world != client.level || owner != view.playerId()) clear();
+        if (phase != view.phase()) {
+            previousStrength = phaseStrength(client.level.getGameTime());
+            changedAt = client.level.getGameTime();
+            phase = view.phase();
         }
         world = client.level;
         owner = view.playerId();
@@ -59,20 +70,18 @@ public final class BloodNightSky {
         world = null;
         owner = 0;
         expires = 0;
+        phase = BloodNight.Phase.NONE;
+        previousStrength = 0;
+        changedAt = 0;
     }
 
     @SubscribeEvent public static void draw(RenderLevelStageEvent event) {
         if (event.getStage() != RenderLevelStageEvent.Stage.AFTER_SKY || world == null) return;
         var client = Minecraft.getInstance();
-        if (client.level != world || client.player == null || client.player.getId() != owner
-                || !Level.OVERWORLD.equals(world.dimension()) || world.getGameTime() >= expires) {
-            clear();
+        if (!current(client) || event.getCamera().getFluidInCamera() != net.minecraft.world.level.material.FogType.NONE)
             return;
-        }
-        if (event.getCamera().getFluidInCamera() != net.minecraft.world.level.material.FogType.NONE
-                || world.getRainLevel(event.getPartialTick()) > .85f) return;
-        long tick = Math.floorMod(world.getDayTime(), 24000L);
-        if (tick < 13000 || tick > 22950) return;
+        float alpha = strength(event.getPartialTick());
+        if (alpha <= .002f) return;
         var poses = event.getPoseStack();
         poses.pushPose();
         var previous = RenderSystem.getShaderColor().clone();
@@ -88,7 +97,7 @@ public final class BloodNightSky {
             RenderSystem.depthMask(false);
             RenderSystem.setShader(GameRenderer::getPositionTexShader);
             RenderSystem.setShaderTexture(0, MOON);
-            RenderSystem.setShaderColor(1f, .2f, .22f, .84f * (1f - world.getRainLevel(event.getPartialTick())));
+            RenderSystem.setShaderColor(1f, .2f, .22f, alpha * .84f);
             buffer.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX);
             buffer.vertex(matrix, -20f, -100f, 20f).uv(u + .25f, v + .5f).endVertex();
             buffer.vertex(matrix, 20f, -100f, 20f).uv(u, v + .5f).endVertex();
@@ -101,5 +110,54 @@ public final class BloodNightSky {
             RenderSystem.disableBlend();
             poses.popPose();
         }
+    }
+
+    // Existing vanilla fog distances remain intact; color only matters outdoors on the surface.
+    @SubscribeEvent public static void colorFog(ViewportEvent.ComputeFogColor event) {
+        var client = Minecraft.getInstance();
+        if (!current(client) || event.getCamera().getFluidInCamera() != net.minecraft.world.level.material.FogType.NONE
+                || !world.canSeeSky(client.player.blockPosition())) return;
+        float weight = strength(event.getPartialTick()) * .16f;
+        event.setRed(blend(event.getRed(), .25f, weight));
+        event.setGreen(blend(event.getGreen(), .075f, weight));
+        event.setBlue(blend(event.getBlue(), .083f, weight));
+    }
+
+    private static boolean current(Minecraft client) {
+        if (world == null) return false;
+        if (client.level != world || client.player == null || client.player.getId() != owner
+                || !Level.OVERWORLD.equals(world.dimension()) || world.getGameTime() >= expires) {
+            clear();
+            return false;
+        }
+        return true;
+    }
+
+    private static float strength(double partial) {
+        long tick = Math.floorMod(world.getDayTime(), 24000L);
+        float dawn = 1 - ease((tick - 21900 + partial) / 1075);
+        float dusk = ease((tick - 12500 + partial) / 900);
+        return phaseStrength(world.getGameTime() + partial) * dusk * dawn
+            * (1f - world.getRainLevel((float) partial));
+    }
+
+    private static float phaseStrength(double now) {
+        float goal = switch (phase) {
+            case NONE -> 0f;
+            case OMEN -> .24f;
+            case RISING -> .65f;
+            case DEEP -> 1f;
+            case EBB -> .24f;
+        };
+        return blend(previousStrength, goal, ease((now - changedAt) / 80));
+    }
+
+    private static float ease(double value) {
+        float t = (float)Math.max(0, Math.min(1, value));
+        return t * t * (3 - 2 * t);
+    }
+
+    private static float blend(float from, float to, float weight) {
+        return from + (to - from) * weight;
     }
 }
