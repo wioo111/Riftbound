@@ -36,6 +36,10 @@ final class WayfindingDirectory extends SavedData {
         return best == null ? null : new Wayfinding.Result(Wayfinding.Status.ENTRANCE,level.dimension(),best.at(),best.evidence());
     }
 
+    boolean contains(ResourceLocation target, BlockPos at) {
+        return entries.getOrDefault(target,List.of()).stream().anyMatch(e -> e.at().equals(at));
+    }
+
     boolean invalid(ResourceLocation target, BlockPos at) {
         return entries.getOrDefault(target,List.of()).stream().anyMatch(e -> e.at().equals(at) && e.ruined());
     }
