@@ -1,0 +1,23 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:wither",
+    "minecraft:ender_dragon",
+    "riftstrata:froststone_guardian",
+    "riftstrata:rift_ray",
+    "riftstrata:eye_of_cthulhu",
+    "riftstrata:eater_of_worlds",
+    "riftstrata:eater_segment",
+    "riftstrata:deerclops",
+    "riftstrata:king_slime",
+    "riftstrata:brain_of_cthulhu",
+    "riftstrata:the_destroyer",
+    "riftstrata:destroyer_segment",
+    "riftstrata:eidolon_wyrm",
+    "riftstrata:moon_lord",
+    "riftstrata:sky_whale",
+    "riftstrata:crystal_matriarch",
+    "riftstrata:court_lord",
+    "riftstrata:wall_of_flesh"
+  ]
+}
