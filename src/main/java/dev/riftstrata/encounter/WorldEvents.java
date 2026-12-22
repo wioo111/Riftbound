@@ -35,6 +35,7 @@ public final class WorldEvents {
         long dayTime = level.getDayTime();
         BloodNight.tick(level);
         LocalStorm.tick(level);
+        RiftResonance.tick(level);
         var data = EncounterSavedData.get(level, KEY);
         if (data.owner != null) {
             var player = level.getPlayerByUUID(data.owner);

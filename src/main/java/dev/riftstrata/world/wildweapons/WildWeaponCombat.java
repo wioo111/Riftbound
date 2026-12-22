@@ -88,6 +88,10 @@ public final class WildWeaponCombat {
     @SubscribeEvent(priority = EventPriority.LOW) public static void modifyDamage(LivingHurtEvent event) {
         LivingEntity target = event.getEntity();
         if (!(target.level() instanceof ServerLevel server) || !eligible(target) || !(event.getAmount() > 0f)) return;
+        if (event.getSource().getDirectEntity() instanceof WildArrow shot && shot.isDispenserShot()) {
+            event.setAmount(ammunitionDamage(shot, target, event.getAmount()));
+            return;
+        }
         if (!(event.getSource().getEntity() instanceof ServerPlayer player) || target.isAlliedTo(player)) return;
 
         float damage = event.getAmount();
@@ -100,13 +104,7 @@ public final class WildWeaponCombat {
                 damage += Math.min(3f, .35f * damage);
                 cue(server, target, ParticleTypes.CRIT);
             }
-            if (arrow instanceof WildArrow special) {
-                if (special.kind() == WildArrow.Kind.SILVERLIGHT && spectral(target))
-                    damage += Math.min(3f, .40f * damage);
-                if (special.kind() == WildArrow.Kind.PIERCING && !guardExposed(target))
-                    damage = partiallyPierce(damage, target.getArmorValue(),
-                        (float) target.getAttributeValue(Attributes.ARMOR_TOUGHNESS));
-            }
+            if (arrow instanceof WildArrow special) damage = ammunitionDamage(special, target, damage);
         } else if (event.getSource().is(DamageTypes.PLAYER_ATTACK) && event.getSource().getDirectEntity() == player) {
             var stack = player.getMainHandItem();
             if (stack.is(WildWeapons.GRAVEDIGGER.get()) && target.getMobType() == MobType.UNDEAD)
@@ -151,6 +149,15 @@ public final class WildWeaponCombat {
                 }
             }
         }
+    }
+
+    private static float ammunitionDamage(WildArrow special, LivingEntity target, float damage) {
+        if (special.kind() == WildArrow.Kind.SILVERLIGHT && spectral(target))
+            return damage + Math.min(3f, .40f * damage);
+        if (special.kind() == WildArrow.Kind.PIERCING && !guardExposed(target))
+            return partiallyPierce(damage, target.getArmorValue(),
+                (float) target.getAttributeValue(Attributes.ARMOR_TOUGHNESS));
+        return damage;
     }
 
     private static boolean matchesSwing(ServerPlayer player, LivingEntity target) {

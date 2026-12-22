@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "riftstrata:block/starlight_lamp_3"
+  }
+}

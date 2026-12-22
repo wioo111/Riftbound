@@ -102,7 +102,11 @@ final class WildWeaponItems {
 
     static final class Bottle extends HintedItem {
         private final boolean corrosion;
-        Bottle(boolean corrosion) { super(new Item.Properties().stacksTo(16)); this.corrosion = corrosion; }
+        Bottle(boolean corrosion) {
+            super(corrosion ? new Item.Properties().stacksTo(16)
+                : new Item.Properties().stacksTo(16).craftRemainder(net.minecraft.world.item.Items.GLASS_BOTTLE));
+            this.corrosion = corrosion;
+        }
         @Override public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
             ItemStack stack = player.getItemInHand(hand);
             if (!level.isClientSide()) {
