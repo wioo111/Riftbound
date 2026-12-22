@@ -1,0 +1,60 @@
+{
+  "criteria": {
+    "owned_0": {
+      "trigger": "minecraft:player_generates_container_loot",
+      "conditions": {
+        "loot_table": "riftstrata:chests/wild_badlands/tower"
+      }
+    },
+    "owned_1": {
+      "trigger": "minecraft:player_generates_container_loot",
+      "conditions": {
+        "loot_table": "riftstrata:chests/wild_badlands/inn"
+      }
+    },
+    "owned_2": {
+      "trigger": "minecraft:player_generates_container_loot",
+      "conditions": {
+        "loot_table": "riftstrata:chests/wild_badlands/wagon"
+      }
+    },
+    "owned_3": {
+      "trigger": "minecraft:player_generates_container_loot",
+      "conditions": {
+        "loot_table": "riftstrata:chests/wilderness/tower"
+      }
+    },
+    "owned_4": {
+      "trigger": "minecraft:player_generates_container_loot",
+      "conditions": {
+        "loot_table": "riftstrata:chests/wilderness/chapel"
+      }
+    },
+    "owned_5": {
+      "trigger": "minecraft:player_generates_container_loot",
+      "conditions": {
+        "loot_table": "riftstrata:chests/wilderness/hunter"
+      }
+    },
+    "owned_6": {
+      "trigger": "minecraft:player_generates_container_loot",
+      "conditions": {
+        "loot_table": "riftstrata:chests/wilderness/mine"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "owned_0",
+      "owned_1",
+      "owned_2",
+      "owned_3",
+      "owned_4",
+      "owned_5",
+      "owned_6"
+    ]
+  ],
+  "rewards": {
+    "function": "riftstrata:wild/cache_latch"
+  }
+}
