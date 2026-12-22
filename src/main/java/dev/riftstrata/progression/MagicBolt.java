@@ -41,14 +41,22 @@ public final class MagicBolt extends ThrowableItemProjectile {
 
     @Override
     public void tick() {
-        if (level() instanceof ServerLevel server && (++age > (star() ? 27 : 22) || getOwner() == null
-            || !server.hasChunkAt(BlockPos.containing(position().add(getDeltaMovement()))))) {
-            discard();
-            return;
+        if (level() instanceof ServerLevel server) {
+            boolean expired = ++age > (star() ? 27 : 22);
+            if (getOwner() == null || !server.hasChunkAt(BlockPos.containing(position().add(getDeltaMovement())))) {
+                discard();
+                return;
+            }
+            if (expired) {
+                if (server.hasChunkAt(blockPosition())) SpellPresentation.quietEnd(server, position(), star());
+                discard();
+                return;
+            }
         }
+        Vec3 before = position();
         super.tick();
-        if (level().isClientSide() && tickCount > 1)
-            level().addParticle(star() ? ParticleTypes.END_ROD : ParticleTypes.WITCH, getX(), getY(), getZ(), 0, 0, 0);
+        if (level().isClientSide() && !isRemoved() && tickCount > 1 && tickCount % 2 == 0)
+            SpellPresentation.trail(this, before, star());
     }
 
     @Override
