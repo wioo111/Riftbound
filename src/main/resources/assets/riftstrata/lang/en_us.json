@@ -639,5 +639,6 @@
   "item.riftstrata.holy_salt_bottle.limit": "Only affects exposed hostile spirits.",
   "item.riftstrata.corrosion_bottle.limit": "Only affects exposed foes with armor.",
   "riftstrata.world_event.blood.deep": "The hunters draw near. Guard the village or take shelter.",
-  "riftstrata.world_event.blood.ebb": "The moon pales. The hunt is fading."
+  "riftstrata.world_event.blood.ebb": "The moon pales. The hunt is fading.",
+  "riftstrata.world_event.blood.quiet": "The hunt falls quiet for now."
 }
