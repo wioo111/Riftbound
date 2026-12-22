@@ -49,6 +49,11 @@ def main():
         assert contents(b.blocks,(6,2,17))=="air"
         assert contents(b.blocks,(6,3,17))=="air"
         assert contents(b.blocks,CAPS["crypt"])=="barrel"
+        assert contents(b.blocks,(5,1,18))=="sea_lantern"
+        assert contents(b.blocks,(5,2,18))=="air"
+        assert all(b.blocks.get((x,y,z),("",(),None))[0] not in {"lantern","soul_lantern","ladder","stone_brick_stairs"}
+                   for x in range(5,10) for y in range(1,4) for z in range(15,21))
+
         assert all(contents(b.blocks,(6,max(2,5-(z-10)),z))==VARIANTS[kind][1] for z in range(11,15))
         for key,p in CAPS.items():
             if key=="crypt": continue
