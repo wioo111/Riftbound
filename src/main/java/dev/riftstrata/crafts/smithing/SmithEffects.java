@@ -211,12 +211,9 @@ public final class SmithEffects {
             CHAINS.remove(attacker);
             event.setAmount(event.getAmount()+2f); // primary is the same hurt transaction, no invulnerability-frame loss
             Vec3 position=victim.getBoundingBox().getCenter();
-            int others=0;
             for(var e:level.getEntitiesOfClass(LivingEntity.class,victim.getBoundingBox().inflate(3),
-                    target->target!=victim&&hostile(target,attacker)&&target.distanceToSqr(victim)<=9
-                            &&victim.hasLineOfSight(target))){
+                    target->target!=victim&&hostile(target,attacker)&&target.distanceToSqr(victim)<=9)){
                 e.hurt(attacker.damageSources().indirectMagic(attacker,attacker),2);
-                if(++others==8)break;
             }
             level.sendParticles(ParticleTypes.END_ROD,position.x,position.y,position.z,14,.6,.32,.6,.016);
         }
@@ -225,14 +222,13 @@ public final class SmithEffects {
     public static void shield(ShieldBlockEvent event){
         if(!(event.getEntity() instanceof ServerPlayer p)||event.getBlockedDamage()<=0 || !p.isBlocking()
                 ||CraftSmithing.mark(p.getUseItem())!=Mark.MIRAGE_SHIELD)return;
-        var level=p.serverLevel();int affected=0;
-        for(Mob mob:level.getEntitiesOfClass(Mob.class,p.getBoundingBox().inflate(6,4,6),
-                e->ordinary(e,p)&&e.distanceToSqr(p)<=36&&p.hasLineOfSight(e))){
-            if(affected==0&&!ready(p,"mirage",240))return;
+        var level=p.serverLevel();
+        var nearby=level.getEntitiesOfClass(Mob.class,p.getBoundingBox().inflate(6),
+                e->e.getTarget()!=null&&ordinary(e,p)&&e.distanceToSqr(p)<=36);
+        if(nearby.isEmpty()||!ready(p,"mirage",240))return;
+        for(Mob mob:nearby){
             mob.getPersistentData().putLong(MIRAGE_UNTIL,level.getGameTime()+40);
             mob.setTarget(null);
-            affected++;
-            if(affected>=8)break;
         }
     }
     @SubscribeEvent(priority=EventPriority.LOWEST)
