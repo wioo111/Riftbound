@@ -64,7 +64,7 @@ final class WayfindingDirectory extends SavedData {
                 .map(Entry::at).toList();
     }
 
-    private static WayfindingDirectory load(CompoundTag value) {
+    static WayfindingDirectory load(CompoundTag value) {
         var d = new WayfindingDirectory();
         ListTag list = value.getList("Entries", Tag.TAG_COMPOUND);
         for (int i = 0; i < Math.min(list.size(), OVERALL); i++) {
