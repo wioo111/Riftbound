@@ -52,7 +52,7 @@ public final class DestroyerContent {
         ()->new ForgeSpawnEggItem(TYPE,0x434855,0xff3d55,new Item.Properties()));
     public static final RegistryObject<Item> WORM=ITEMS.register("mechanical_worm",MechanicalWorm::new);
     public static final RegistryObject<Item> PRISM=ITEMS.register("destroyer_prism",
-        ()->new Item(new Item.Properties().rarity(Rarity.RARE)));
+        ()->new HintedItem(new Item.Properties().rarity(Rarity.RARE)));
     public static final RegistryObject<Item> LANCE=ITEMS.register("prism_lance",PrismLance::new);
     private DestroyerContent() {}
     static void register(IEventBus bus) {
@@ -119,7 +119,9 @@ public final class DestroyerContent {
         PrismLance() { super(new Properties().rarity(Rarity.RARE).durability(420)); }
         @Override public void appendHoverText(ItemStack item,Level level,List<Component> lines,TooltipFlag flag) {
             lines.add(Component.translatable("item.riftstrata.prism_lance.hint"));
-            lines.add(Component.translatable("riftstrata.progression.spell_cost",PlayerProgression.castCost(item,COST)));
+            lines.add(Component.translatable("riftstrata.progression.spell_cost",
+                PlayerProgression.castCost(item, COST), Double.toString(COOLDOWN / 20.0))
+                .withStyle(net.minecraft.ChatFormatting.AQUA));
         }
         @Override public InteractionResultHolder<ItemStack> use(Level level,Player player,InteractionHand hand) {
             ItemStack stack=player.getItemInHand(hand);

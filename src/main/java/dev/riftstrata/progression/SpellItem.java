@@ -1,6 +1,7 @@
 package dev.riftstrata.progression;
 
 import java.util.List;
+import java.util.function.BooleanSupplier;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
@@ -49,12 +50,13 @@ final class SpellItem extends Item {
 
     @Override
     public void appendHoverText(ItemStack stack, Level level, List<Component> tooltip, TooltipFlag flag) {
-        tooltip.add(Component.translatable(getDescriptionId() + ".hint", PlayerProgression.castCost(stack, spell.cost))
-            .withStyle(ChatFormatting.GRAY));
+        tooltip.add(Component.translatable(getDescriptionId() + ".hint").withStyle(ChatFormatting.GRAY));
+        float seconds = spell.cooldown / 20F;
+        tooltip.add(Component.translatable("riftstrata.progression.spell_cost",
+            PlayerProgression.castCost(stack, spell.cost), seconds == (int) seconds
+                ? Integer.toString((int) seconds) : Float.toString(seconds)).withStyle(ChatFormatting.AQUA));
         if (spell == Spell.IRIS) {
             tooltip.add(Component.translatable("riftstrata.progression.iris_night").withStyle(ChatFormatting.GRAY));
-            if (flag.isAdvanced()) tooltip.add(Component.translatable("riftstrata.progression.iris_shared_cooldown")
-                .withStyle(ChatFormatting.DARK_GRAY));
         }
     }
 
@@ -63,10 +65,13 @@ final class SpellItem extends Item {
         var stack = player.getItemInHand(hand);
         if (player.getCooldowns().isOnCooldown(this)) return InteractionResultHolder.fail(stack);
         if (player instanceof ServerPlayer caster) {
-            if (spell == Spell.WING && (caster.onGround() || caster.isInWaterOrBubble() || caster.isPassenger()
-                || caster.getAbilities().flying || !PlayerProgression.wingReady(caster))) {
-                caster.displayClientMessage(Component.translatable("riftstrata.progression.wing_ground"), true);
-                return InteractionResultHolder.fail(stack);
+            if (spell == Spell.WING) {
+                String refusal = wingRefusal(caster.onGround(), caster.isInWaterOrBubble(), caster.isPassenger(),
+                    caster.getAbilities().flying, () -> PlayerProgression.wingReady(caster));
+                if (refusal != null) {
+                    caster.displayClientMessage(Component.translatable(refusal), true);
+                    return InteractionResultHolder.fail(stack);
+                }
             }
             boolean nightVision = spell == Spell.IRIS && caster.isCrouching();
             var level = caster.serverLevel();
@@ -108,6 +113,17 @@ final class SpellItem extends Item {
             stack.hurtAndBreak(1, player, entity -> entity.broadcastBreakEvent(hand));
         }
         return InteractionResultHolder.sidedSuccess(stack, world.isClientSide());
+    }
+
+    private static String wingRefusal(boolean grounded, boolean inWater, boolean mounted,
+                                      boolean flying, BooleanSupplier ready) {
+        // Resolve movement-mode restrictions before suggesting a jump; report one cause at a time.
+        if (mounted) return "riftstrata.progression.wing_mounted";
+        if (inWater) return "riftstrata.progression.wing_water";
+        if (flying) return "riftstrata.progression.wing_flying";
+        if (grounded) return "riftstrata.progression.wing_ground";
+        if (!ready.getAsBoolean()) return "riftstrata.progression.wing_spent";
+        return null;
     }
 
     private void launch(ServerLevel level, ServerPlayer caster, ItemStack stack) {

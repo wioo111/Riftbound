@@ -61,12 +61,16 @@ public final class PlayerProgression implements ICapabilitySerializable<Compound
     }
 
     public static boolean tryConsumeMana(ServerPlayer player, int amount) {
-        if (!canConsumeMana(player, amount)) {
-            player.displayClientMessage(Component.translatable("riftstrata.progression.insufficient", amount), true);
+        if (amount <= 0 || player.isSpectator()) return false;
+        boolean creative = player.isCreative();
+        float available = creative ? 0 : getMana(player);
+        if (!creative && available < amount) {
+            int shortage = Mth.ceil(amount - available);
+            player.displayClientMessage(Component.translatable("riftstrata.progression.insufficient", shortage), true);
             return false;
         }
         var data = data(player);
-        if (!player.isCreative()) data.mana = getMana(player) - amount;
+        if (!creative) data.mana = available - amount;
         data.delay = Math.max(data.delay, 40);
         data.sync(player);
         return true;

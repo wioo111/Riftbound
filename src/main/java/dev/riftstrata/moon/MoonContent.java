@@ -1,5 +1,7 @@
 package dev.riftstrata.moon;
 
+import dev.riftstrata.HintedItem;
+
 import java.util.List;
 import dev.riftstrata.Riftstrata;
 import dev.riftstrata.progression.PlayerProgression;
@@ -31,7 +33,7 @@ public final class MoonContent {
         () -> EntityType.Builder.of(MoonTrueEye::new, MobCategory.MONSTER).sized(.58f,.58f).clientTrackingRange(10).updateInterval(2).build("riftstrata:moon_true_eye"));
     private static final RegistryObject<Item> EGG = ITEMS.register("moon_lord_spawn_egg", () -> new ForgeSpawnEggItem(MOON,0x376565,0x88f5cd,new Item.Properties()));
     private static final RegistryObject<Item> SIGIL = ITEMS.register("celestial_sigil", Sigil::new);
-    private static final RegistryObject<Item> LUMINITE = ITEMS.register("luminite_shard", () -> new Item(new Item.Properties().rarity(Rarity.RARE)));
+    private static final RegistryObject<Item> LUMINITE = ITEMS.register("luminite_shard", () -> new HintedItem(new Item.Properties().rarity(Rarity.RARE)));
     private static final RegistryObject<Item> WARD = ITEMS.register("lunar_ward", Ward::new);
 
     private MoonContent() {}

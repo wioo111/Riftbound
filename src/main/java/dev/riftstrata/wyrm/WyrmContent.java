@@ -1,5 +1,7 @@
 package dev.riftstrata.wyrm;
 
+import dev.riftstrata.HintedItem;
+
 import dev.riftstrata.Riftstrata;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
@@ -29,7 +31,7 @@ public final class WyrmContent {
         () -> new ForgeSpawnEggItem(ADULT,0x1d2940,0x53d9ff,new Item.Properties()));
     public static final RegistryObject<Item> CALL = ITEMS.register("abyssal_conch", AbyssalConch::new);
     public static final RegistryObject<Item> SCALE = ITEMS.register("eidolon_scale",
-        () -> new Item(new Item.Properties().rarity(Rarity.RARE)));
+        () -> new HintedItem(new Item.Properties().rarity(Rarity.RARE)));
     public static final RegistryObject<Item> FOCUS = ITEMS.register("abyssal_focus", AbyssalFocus::new);
 
     private WyrmContent() {}

@@ -1,7 +1,7 @@
 """Authoring source for the progression pixel art, block geometry, and data pack."""
 from pathlib import Path
 import json
-from locale_source import read_locales, apply_contextual_copy
+from locale_source import read_locales, apply_contextual_copy, write_locale
 from PIL import Image, ImageDraw
 
 ROOT = Path(__file__).resolve().parents[1] / "src/main/resources"
@@ -248,43 +248,47 @@ STRINGS = {
     "item.riftstrata.fallen_star": ("坠星", "Fallen Star"),
     "item.riftstrata.amethyst_staff": ("紫晶法杖", "Amethyst Staff"),
     "item.riftstrata.starlight_staff": ("星辉法杖", "Starlight Staff"),
-    "item.riftstrata.rift_wing": ("流风鳐翅", "Riftwind Wing"),
+    "item.riftstrata.rift_wing": ("流风之翼", "Riftwind Wing"),
     "item.riftstrata.iris_focus": ("寻影虹瞳", "Watcher Iris"),
     "item.riftstrata.amethyst_bolt": ("紫晶魔弹", "Amethyst Bolt"),
     "item.riftstrata.starlight_bolt": ("星辉魔弹", "Starlight Bolt"),
     "entity.riftstrata.magic_bolt": ("魔弹", "Magic Bolt"),
     "entity.riftstrata.falling_star": ("正在坠落的星光", "Falling Starlight"),
-    "item.riftstrata.amethyst_staff.hint": ("右键发射紫晶弹 · %s 魔力", "Use: fire an arcing amethyst bolt · %s MP"),
-    "item.riftstrata.starlight_staff.hint": ("右键远射星光，命中后溅射 · %s 魔力", "Use: fire a long-range splash bolt · %s MP"),
-    "item.riftstrata.rift_wing.hint": ("离地右键向前推进 · %s 魔力；每次离地一次", "Use while airborne: forward burst · %s MP; once per jump"),
-    "item.riftstrata.iris_focus.hint": ("右键标出 22 格内的敌人 · %s 魔力", "Use: outline hostiles within 22 blocks · %s MP"),
+    "item.riftstrata.amethyst_staff.hint": ("右键射出弧飞的紫晶弹", "Use to fire an arcing amethyst bolt."),
+    "item.riftstrata.starlight_staff.hint": ("右键远射星弹，命中生物后散射", "Fire a long-range star that scatters on hitting a creature."),
+    "item.riftstrata.rift_wing.hint": ("离地右键前冲，每次离地一次", "Use in midair to dash once per jump."),
+    "item.riftstrata.iris_focus.hint": ("右键照出 22 格内的敌对生物", "Use to reveal hostile creatures within 22 blocks."),
     "riftstrata.progression.iris_night": ("潜行右键获得 60 秒夜视 · 0 魔力", "Sneak + use: night vision for 60s · 0 MP"),
     "riftstrata.progression.iris_shared_cooldown": ("两种用法共用冷却：感知 8 秒，夜视 90 秒", "Modes share a cooldown: sense 8s, night vision 90s"),
     "riftstrata.progression.iris_already_lit": ("现有夜视更久，无需重新施放", "Your existing night vision lasts longer; nothing spent."),
     "item.riftstrata.night_iris.hint": ("右键获得 60 秒夜视 · 0 魔力", "Use: night vision for 60s · 0 MP"),
-    "riftstrata.progression.night_iris_upgrade": ("配方书：寻影虹瞳保留夜视；感知需 25 魔力（节流可减免）", "Recipe Book: Seeking Iris keeps night vision; sense costs 25 MP before Efficiency"),
-    "item.riftstrata.glacier_heart.hint": ("配方书：制作能释放霜风的凛冬裂刃", "Recipe Book: craft a frostwind Rimeblade"),
-    "item.riftstrata.rift_fin.hint": ("配方书：制作空中推进用的流风鳐翅", "Recipe Book: craft Rift Wings for air dashes"),
-    "item.riftstrata.shadow_scale.hint": ("配方书：1 片配铁锭和红石可做机械蠕虫；9 片也可合成 1 颗钻石", "Recipe Book: use one scale with iron and redstone for a Mechanical Worm, or nine scales for one diamond"),
-    "item.riftstrata.deerclops_eyeball.hint": ("配方书：制作减轻冻伤的眼球伞", "Recipe Book: craft an Eyebrella for frost protection"),
+    "riftstrata.progression.night_iris_upgrade": ("寻影虹瞳保留夜视，感知需 25 点魔力", "Seeking Iris keeps Night Vision. Sensing costs 25 mana before Efficiency."),
+    "item.riftstrata.glacier_heart.hint": ("用于制作凛冬裂刃", "Crafts the Rimeblade."),
+    "item.riftstrata.rift_fin.hint": ("用于制作流风之翼", "Crafts the Riftwind Wing."),
+    "item.riftstrata.shadow_scale.hint": ("可制作机械蠕虫，或合成钻石", "Crafts a Mechanical Worm or a Diamond."),
+    "item.riftstrata.deerclops_eyeball.hint": ("用于制作防冻的眼球伞", "Crafts the frost-resistant Eyebrella."),
     "item.riftstrata.sky_lure.hint": ("主世界黄昏（11000–13999），在 Y≥100 的露天地面使用。", "Use on open Overworld ground at Y 100+ at dusk (11000–13999)."),
     "item.riftstrata.suspicious_lens.hint": ("主世界夜间，露天仰望至少 30° 后使用。", "At night in the Overworld, look up at least 30° under open sky."),
     "item.riftstrata.worm_food.hint": ("前往主世界腐化之地，在裂谷附近站稳后使用。", "Stand on solid ground in the Overworld Corruption biome near a rift."),
     "item.riftstrata.hostile_flare.hint": ("主世界寒冷地带，夜间在露天地面站稳使用。", "Stand outside in a cold Overworld climate at night."),
     "item.riftstrata.eyebrella.hint": ("拿在手里防冻；下雨露天时短暂加速", "Hold to prevent freezing; move faster in rain"),
-    "item.riftstrata.fallen_star.hint": ("配方书：制作魔力水晶或星辉法杖；也能酿造魔力药水", "Recipe Book: craft Mana Crystals or a Starlight Staff; also used in brewing"),
+    "item.riftstrata.fallen_star.hint": ("可制作魔力水晶、星辉法杖，也可酿药", "Crafts Mana Crystals and Starlight Staves; also used in brewing."),
     "riftstrata.progression.frost_hint": ("潜行右键释放更远、更宽的霜风 · %s 魔力", "Sneak + use: longer, wider frostwind · %s MP"),
-    "riftstrata.progression.life_hint": ("右键永久增加 1 颗心，最多 10 次", "Use to permanently gain one heart, up to ten times"),
-    "riftstrata.progression.mana_hint": ("右键永久增加 20 魔力，最多 9 次", "Use to permanently gain 20 MP, up to nine times"),
-    "riftstrata.progression.life_full_hint": ("生命成长满阶后右键不会消耗水晶", "At the growth limit, use does not consume the crystal"),
-    "riftstrata.progression.mana_full_hint": ("满阶后不会消耗；可用于酿造魔力扩容药水", "At the growth limit, use does not consume it; brew Mana Expansion instead"),
+    "riftstrata.progression.life_hint": ("右键永久增加一颗心", "Use to permanently gain one heart."),
+    "riftstrata.progression.mana_hint": ("右键永久增加 20 点魔力上限", "Use to permanently gain 20 maximum mana."),
+    "riftstrata.progression.life_full_hint": ("上限 20 颗心，满级不消耗水晶", "Cap: 20 hearts. The crystal is kept at the cap."),
+    "riftstrata.progression.mana_full_hint": ("基础上限 200 点，满级可留作酿药", "Base cap: 200 mana. Spare crystals can be brewed."),
     "riftstrata.progression.life_grown": ("生命上限提高至 %s", "Maximum health increased to %s"),
     "riftstrata.progression.mana_grown": ("魔力上限提高至 %s", "Maximum mana increased to %s"),
-    "riftstrata.progression.life_limit": ("已达到生命水晶使用上限", "Life Crystal limit reached"),
-    "riftstrata.progression.mana_limit": ("已达到魔力水晶使用上限", "Mana Crystal limit reached"),
-    "riftstrata.progression.insufficient": ("魔力不足，需要 %s 魔力", "Not enough mana. Requires %s MP."),
-    "riftstrata.progression.spell_cost": ("每次施法消耗 %s 魔力", "%s MP per cast"),
-    "riftstrata.progression.wing_ground": ("着地后重新起跳，才能再次借风", "Land and jump again to catch another gust"),
+    "riftstrata.progression.life_limit": ("生命已达上限", "Maximum health reached."),
+    "riftstrata.progression.mana_limit": ("魔力已达上限，水晶可留作酿药", "Maximum mana reached. Keep the crystal for brewing."),
+    "riftstrata.progression.insufficient": ("魔力不足，还差 %s 点", "Not enough mana. Need %s more."),
+    "riftstrata.progression.spell_cost": ("%s 点魔力，冷却 %s 秒", "%s mana, cooldown %s sec."),
+    "riftstrata.progression.wing_ground": ("起跳后再冲刺", "Jump before dashing."),
+    "riftstrata.progression.wing_water": ("离开水再冲刺", "Leave the water before dashing."),
+    "riftstrata.progression.wing_mounted": ("离开坐骑或载具后再冲刺", "Dismount before dashing."),
+    "riftstrata.progression.wing_flying": ("退出飞行后再冲刺", "Stop flying before dashing."),
+    "riftstrata.progression.wing_spent": ("落地后才能再次冲刺", "Land before dashing again."),
     "advancement.riftstrata.life_crystal": ("洞窟心跳", "Heart of the Cave"),
     "advancement.riftstrata.life_crystal.desc": ("使用第一颗生命水晶", "Use your first Life Crystal"),
     "advancement.riftstrata.mana_crystal": ("手中的星光", "Starlight in Hand"),
@@ -321,7 +325,7 @@ def languages():
                 suffix = ("之箭" if bottle == "tipped_arrow" else "药水") if lang == "zh_cn" else ""
                 strings["item.minecraft." + bottle + ".effect." + kind] = prefix[index] + title[index] + suffix
         apply_contextual_copy(strings, lang)
-        write(ASSETS, "lang/" + lang, strings)
+        write_locale(ASSETS, lang, strings)
 
 
 if __name__ == "__main__":

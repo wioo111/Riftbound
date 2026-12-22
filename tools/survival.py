@@ -2,7 +2,7 @@
 from PIL import Image, ImageDraw
 from rig import ASSETS,save
 import json
-from locale_source import read_locales, apply_contextual_copy
+from locale_source import read_locales, apply_contextual_copy, write_locale
 
 locales = read_locales(ASSETS)
 
@@ -51,9 +51,9 @@ for lang,strings in {
         'riftstrata.wild.slime': ('月光下，沼泽的凝胶开始聚拢……20 秒内离开沼泽或躲到屋檐下。', 'Slimes gather in the moonlight. Leave the swamp or take cover within 20 seconds.'),
         'riftstrata.wild.ray': ('山风里传来一声长鸣……20 秒内离开高地或找掩体。', 'A cry crosses the peaks. Descend or take cover within 20 seconds.'),
         'riftstrata.wild.eye': ('夜空中有什么在注视你……20 秒内躲到屋檐下可以避开它。', 'Something watches from above. Take cover within 20 seconds to escape.'),
-        'item.riftstrata.abyssal_conch.hint': ('潜入主世界深海，脚下所在格到上方连续 16 格均需有水。', 'Dive into a deep Overworld ocean with 16 continuous water blocks from your feet upward.'),
+        'item.riftstrata.abyssal_conch.hint': ("潜入深海，吹响螺号", "Sound the conch deep underwater."),
         'item.riftstrata.bloody_spine.hint': ('主世界猩红之地，Y≤35 的干燥宽敞地下厅。', 'Find a dry, spacious underground Crimson chamber in the Overworld at Y 35 or below.'),
-        'item.riftstrata.mechanical_worm.hint': ('主世界夜间，站在露天且通电的红石灯上使用。', 'Stand on a powered redstone lamp under the open Overworld night sky.'),
+        'item.riftstrata.mechanical_worm.hint': ("夜里站上露天通电的红石灯，再用蠕虫", "At night, use while standing on a powered lamp under open sky."),
         'riftstrata.ritual.cold': ('印记毫无反应，去主世界能降雪的寒冷地带。', 'The sigil needs a snowy climate in the Overworld.'),
     }
     rituals.update({
@@ -87,10 +87,10 @@ for lang,strings in {
         'item.riftstrata.slime_crown':('史莱姆皇冠', 'Slime Crown'),
         'item.riftstrata.gel_hopper':('凝胶弹跳鞍', 'Gel Hopper'),
         'riftstrata.king_slime.blocked':('在非和平难度寻找宽敞的干燥平地，远离其他史莱姆王。', 'Find dry, clear ground on non-Peaceful difficulty, away from other kings.'),
-        'riftstrata.king_slime.kill':('王冠着地', 'The Crown Falls'),
+        'riftstrata.king_slime.kill':("王冠坠地", "The Crown Falls"),
         'riftstrata.king_slime.desc':('引开史莱姆王的重压，再击败它。', "Evade King Slime's body slam and defeat it."),
         'riftstrata.king_slime.crown_hint':('主世界夜间，对沼泽或红树林沼泽的干燥平地使用。', 'Use on dry level ground in an Overworld swamp or mangrove swamp at night.'),
-        'riftstrata.king_slime.hopper_hint':('在地面使用，朝面向弹跳；短时间内减轻一次落地伤害。', 'Use from the ground to bounce forward and soften one landing shortly after.'),
+        'riftstrata.king_slime.hopper_hint':("在地面朝前弹跳，短时减轻一次落地伤害", "Bounce forward from the ground; briefly soften one landing."),
     }.items()})
     texts['riftstrata.sigil.hint']='在主世界寒冷地带，点击紧邻冰或雪的天然岩石顶面。' if lang=='zh_cn' else 'Use atop natural rock touching snow or ice in a cold Overworld climate.'
     texts['riftstrata.blade.hint']='右键释放近距霜风，减速 3 秒 · 0 魔力' if lang=='zh_cn' else 'Use: short frostwind slows enemies for 3s · 0 MP'
@@ -103,14 +103,14 @@ for lang,strings in {
         'riftstrata.eye.night':('请在非和平难度的露天夜晚使用','Use outside at night on non-Peaceful difficulty'),
         'riftstrata.eye.near':('附近已有克苏鲁之眼','An Eye of Cthulhu is already nearby'),
         'riftstrata.eye.space':('前方需要开阔的空域','Clear the airspace ahead'),
-        'riftstrata.eye.kill':('凝视终结','End of the Gaze'),
+        'riftstrata.eye.kill':("无人注视", "Unwatched"),
         'riftstrata.eye.desc':('首次击败克苏鲁之眼','Defeat the Eye of Cthulhu'),
         'riftstrata.bearing.back':('后方俯冲','Dive behind'),
         'riftstrata.bearing.left':('左侧俯冲','Dive left'),
         'riftstrata.bearing.right':('右侧俯冲','Dive right'),
         'riftstrata.bearing.above':('上方俯冲','Dive above'),
         'item.riftstrata.sky_lure':('引空哨','Sky Lure'),
-        'item.riftstrata.rift_fin':('流光鳐翅','Prismatic Fin'),
+        'item.riftstrata.rift_fin':("裂隙鳐鳍", "Prismatic Fin"),
         'entity.riftstrata.ray_pup':('幼鳐','Ray Pup'),
         'riftstrata.lure.peaceful':('和平难度下无法召唤裂隙鳐','Cannot summon in Peaceful'),
         'riftstrata.lure.sky':('需要露天场地和足够的起飞空间','Find a clear launch area under open sky'),
@@ -230,7 +230,7 @@ for lang,strings in {
     locale = locales[lang]
     locale.update(texts)
     apply_contextual_copy(locale, lang)
-    save('lang/'+lang+'.json',locale)
+    write_locale(ASSETS, lang, locale)
 
 def recipe(name,pattern,items):
     data('recipes/'+name,dict(type='minecraft:crafting_shaped',pattern=pattern,

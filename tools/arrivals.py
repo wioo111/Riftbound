@@ -5,7 +5,7 @@ from math import sin, pi, exp, tanh
 from pathlib import Path
 import array, json, random, subprocess, sys
 from rig import ASSETS, save
-from locale_source import read_locales, apply_contextual_copy
+from locale_source import read_locales, apply_contextual_copy, write_locale
 
 # Each tuple is (start tick, Hz, end Hz, decay seconds, amplitude, noise mix).
 # Poses are in Blockbench degrees, sixteenths of a block and local scale factors.
@@ -108,7 +108,6 @@ if __name__=='__main__':
     save('animations/arrivals.animation.json',dict(format_version='1.8.0',animations=atlas))
     save('sounds.json',sounds)
     for lang, text in read_locales(ASSETS).items():
-        file='lang/'+lang+'.json'
         for key,entry in clips.items(): text['riftstrata.arrival_'+key]=entry[lang=='en_us']
         text['riftstrata.attuned']=('已共鸣 · 开战获得 %1$s %2$s 秒' if lang=='zh_cn'
             else 'Attuned · Gain %1$s for %2$s seconds on summon')
@@ -124,4 +123,4 @@ if __name__=='__main__':
                           ('success','共鸣成功','Resonance')]:
             text['arrival.riftstrata.'+key]=(zh+' · %1$s %2$s 秒' if lang=='zh_cn' else en+' · %1$s %2$ss')
         apply_contextual_copy(text, lang)
-        save(file,text)
+        write_locale(ASSETS, lang, text)
