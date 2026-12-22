@@ -1,5 +1,6 @@
 """Issue #258: regenerate original vanilla-scale item art and projectile resources."""
 import argparse
+from io import BytesIO
 import json
 import struct
 import zlib
@@ -39,6 +40,18 @@ MODELS = {
    "........KKKK....", ".......KoooK....", ".......KoooK....", "......K+oK......", "......K+oK......", ".....K+.++K.....", "....K+..#++K....", "...K+.....##K...", "...K+.#..#X#K...", "...K#X##X###K...", "...K#X#X##K.....", "....K##KKK......", ".....KK........."]),
 }
 
+def png_payload(data):
+    # Different zlib versions may compress identical authored RGBA pixels
+    # differently. Keep original shipped bytes if the complete image matches.
+    from PIL import Image
+    with Image.open(BytesIO(data)) as image:
+        if image.format != "PNG" or image.mode != "RGBA" or image.n_frames != 1:
+            raise ValueError("expected one original RGBA PNG")
+        image.verify()
+    with Image.open(BytesIO(data)) as image:
+        return (image.size, image.info, image.tobytes())
+
+
 def emit(path, body):
     if isinstance(body, dict):
         body = (json.dumps(body, indent=2, ensure_ascii=False) + "\n").encode()
@@ -46,7 +59,7 @@ def emit(path, body):
         disk = path.read_bytes()
         if path.suffix == ".json":
             disk = disk.replace(b"\r\n", b"\n")
-        if disk == body:
+        if disk == body or (path.suffix == ".png" and png_payload(disk) == png_payload(body)):
             return
     if CHECK:
         raise ValueError(f"Outdated or missing: {path.relative_to(ROOT)}")
