@@ -6,6 +6,8 @@ Riftstrata 是 Minecraft Java 的单一生存模组。保留原版采集、战�
 
 在同一个模组中集成原版生存拓展、地图寻踪、血月与荒野异种、生态材料、食品、石材、雷暴、红石、锻造、酿造、考古、战旗和五张完整原创唱片。保留原有十四位 Boss 和生命/魔力成长，所有新内容沿原版器具开拓。
 
+- 下载 [0.19.0 唯一完整安装 JAR](artifacts/riftstrata-0.19.0-complete.jar)（[SHA-256 校验](artifacts/riftstrata-0.19.0-complete.jar.sha256)）。只把这一个 JAR 放进 Minecraft 1.20.1 / Forge 47.3.0 实例的 `mods` 文件夹；无需解压或单独安装 GeckoLib。旧版 JAR 不要混装。
+- [统一真实验收报告](docs/crafts/QA.zh-CN.md)
 - [百工奇术生存指南](docs/crafts/PLAYER_GUIDE.zh-CN.md)
 - [117条审核生产配方及实际证据](docs/crafts/recipe-matrix.csv) · [47项特殊交互](docs/crafts/interaction-matrix.csv)
 - [诸界寻踪与长夜无归](docs/world/WAYFINDING_LONG_NIGHT_GUIDE.zh-CN.md)
@@ -25,7 +27,7 @@ Riftstrata 是 Minecraft Java 的单一生存模组。保留原版采集、战�
 ## 0.17.0 下载与验收
 
 - 固定运行环境：**Minecraft Java 1.20.1、Forge 47.3.0、Java 17**。
-- 下载 [唯一完整安装 JAR](artifacts/riftstrata-0.17.0-complete.jar)（[SHA-256 校验](artifacts/riftstrata-0.17.0-complete.jar.sha256)），只把它放进干净 Forge 实例的 `mods`。无需解压；GeckoLib Forge 4.8.6 已内嵌。
+- 历史版本 [0.17.0 完整安装 JAR](artifacts/riftstrata-0.17.0-complete.jar)（[SHA-256 校验](artifacts/riftstrata-0.17.0-complete.jar.sha256)），只把它放进干净 Forge 实例的 `mods`。无需解压；GeckoLib Forge 4.8.6 已内嵌。
 - 本包已完成本轮真实 Forge 专服机制、自然生成、冷启动与资源回归；图形客户端的实际显示和真人操作尚未验收。[本轮验证记录及边界](docs/world/WILDERNESS_0.17.0_QA.zh-CN.md)。历史版本的包不参与本版安装。
 - **不要直接打开迁移前的旧存档。** 先保存完整备份，待独立离线转换工具及适用范围确认后，用已经转换的副本测试；未转换或无法确认版本时，继续使用该存档原来的包。
 
