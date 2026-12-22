@@ -4,7 +4,7 @@ import json
 TOOLS=Path(__file__).resolve().parent
 LANG=TOOLS.parent/'src/main/resources/assets/riftstrata/lang'
 # Add each actual independent fragment only when that feature integrates.
-FRAGMENTS=['crafts_1_locale.json','crafts_2_locales.json','crafts_stonework_lang.json','crafts_4_locales.json','crafts_9_locales.json']
+FRAGMENTS=['crafts_1_locale.json','crafts_2_locales.json','crafts_stonework_lang.json','crafts_4_locales.json','crafts_9_locales.json','crafts_7_locale.json']
 def read(path):
  def pairs(items):
   out={}

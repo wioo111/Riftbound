@@ -130,6 +130,7 @@ public final class Riftstrata {
         dev.riftstrata.world.storm.StormItems.register(bus);
         dev.riftstrata.world.crafts5.RedstoneCrafts.register(bus);
         dev.riftstrata.crafts.smithing.CraftSmithing.register(bus);
+        dev.riftstrata.world.crafts.rites.CovenantItems.register(bus);
         dev.riftstrata.world.longnight.NightImplements.setVillageRally(dev.riftstrata.world.longnight.VillageNightDefense::rallyNearby);
         dev.riftstrata.world.longnight.NightImplements.setOmenCheck(level -> dev.riftstrata.encounter.BloodNight.phase(level)==dev.riftstrata.encounter.BloodNight.Phase.OMEN);
         dev.riftstrata.world.longnight.NightImplements.setGraveGate(dev.riftstrata.world.longnight.LongNightVillages::openMarkedGraveGate);
