@@ -3,6 +3,12 @@ package dev.riftstrata.world.longnight;
 import java.util.List;
 import java.util.Optional;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.DoorBlock;
+import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
+import net.minecraft.world.phys.Vec3;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
@@ -23,6 +29,7 @@ public final class LongNightVillages {
     public static final BlockPos LECTERN = new BlockPos(22,6,14);
     public static final BlockPos FRAME = new BlockPos(18,7,15);
     public static final BlockPos CARTOGRAPHER_CACHE = new BlockPos(19,6,12);
+    public static final BlockPos GRAVE_GATE = new BlockPos(7,1,17);
     private static final List<ResourceLocation> TYPES = List.of(DECLINING,LOST,CURSED);
 
     private LongNightVillages() {}
@@ -71,6 +78,28 @@ public final class LongNightVillages {
     }
     public static boolean authoredMarker(ServerLevel level,BlockPos pos,BlockPos local) {
         return siteAt(level,pos).map(site -> pos.equals(site.anchor(local))).orElse(false);
+    }
+    /** F's key may open this optional native gate, with no effect on arbitrary iron doors. */
+    public static boolean openMarkedGraveGate(ServerPlayer player,BlockPos clicked) {
+        if (!(player.level() instanceof ServerLevel level) || !player.isAlive() || player.isSpectator()
+                || player.distanceToSqr(Vec3.atCenterOf(clicked))>25.0) return false;
+        var match=siteAt(level,clicked);
+        if (match.isEmpty()) return false;
+        var site=match.get();
+        var lower=site.anchor(GRAVE_GATE);
+        if (!clicked.equals(lower) && !clicked.equals(lower.above())) return false;
+        var chunk=level.getChunkSource().getChunkNow(lower.getX()>>4,lower.getZ()>>4);
+        if (chunk==null || !chunk.getBlockState(lower.below()).is(Blocks.CHISELED_STONE_BRICKS)) return false;
+        var bottom=chunk.getBlockState(lower);
+        var top=chunk.getBlockState(lower.above());
+        var facing=site.piece().getRotation().rotate(Direction.WEST);
+        if (!bottom.is(Blocks.IRON_DOOR) || !top.is(Blocks.IRON_DOOR)
+                || bottom.getValue(DoorBlock.HALF)!=DoubleBlockHalf.LOWER || top.getValue(DoorBlock.HALF)!=DoubleBlockHalf.UPPER
+                || bottom.getValue(DoorBlock.FACING)!=facing || top.getValue(DoorBlock.FACING)!=facing
+                || bottom.getValue(DoorBlock.OPEN) || top.getValue(DoorBlock.OPEN)
+                || bottom.getValue(DoorBlock.POWERED) || top.getValue(DoorBlock.POWERED)) return false;
+        ((DoorBlock)bottom.getBlock()).setOpen(player,level,bottom,lower,true);
+        return true;
     }
     private static PoolElementStructurePiece pieceAt(Structure structure,
              net.minecraft.world.level.levelgen.structure.StructureStart start,BlockPos pos,long ref) {

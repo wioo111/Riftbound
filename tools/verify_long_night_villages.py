@@ -24,6 +24,12 @@ def main():
                 assert contents(b.blocks,(x,6,z))=="air"
                 assert contents(b.blocks,(x,7,z))=="air"
         assert contents(b.blocks,VIEW["road"])=="air"
+        assert contents(b.blocks,VIEW["grave_door"])=="iron_door"
+        assert contents(b.blocks,(7,2,17))=="iron_door"
+        assert contents(b.blocks,(7,0,17))=="chiseled_stone_bricks"
+        assert contents(b.blocks,(8,1,17))=="barrel"
+        assert contents(b.blocks,(6,1,17))=="air"
+        assert contents(b.blocks,(6,2,17))=="air"
         for key,p in CAPS.items():
             if key=="crypt": continue
             assert contents(b.blocks,p)=="barrel", (kind,key)
