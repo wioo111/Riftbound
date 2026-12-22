@@ -1,0 +1,31 @@
+{
+  "exact_candidate_sha256": "895b14ad5e1e7fa25be8eacff80adc9e8b3ef4620789a6c6877211b7d6f23b45",
+  "observer_sha256": "aa874f79c6aa78956e9ab7efddd833ef82d9e969e440fcd0a5d89eca99f0c91d",
+  "exit": 0,
+  "origin": [
+    -304,
+    80,
+    -431
+  ],
+  "verdict": "PASS",
+  "log_sha256": "38c9013798412f1878b8cdf5b376e2640481d02a7b61f3030619b13da535443b",
+  "markers": [
+    "RIFT278_TRADE_ARMED seed=735 origin=null route=riftstrata:corruption_ravine",
+    "[12:06:35] [Server thread/INFO] [minecraft/MinecraftServer]: RIFT278_TRADE_GO origin=BlockPos{x=-304, y=80, z=-431}",
+    "RIFT278_REAL_COLD_NO_EMPTY_MAP_PASS initial=Result[status=UNAVAILABLE, dimension=ResourceKey[minecraft:dimension / minecraft:overworld], position=null, evidence=not_requested]",
+    "RIFT278_JOURNEY tick=90 branch=0 villageFull=true ravineFull=false clue=AREA evidence=placement_candidate",
+    "RIFT278_JOURNEY tick=180 branch=0 villageFull=true ravineFull=false clue=AREA evidence=placement_candidate",
+    "RIFT278_JOURNEY tick=270 branch=0 villageFull=true ravineFull=false clue=AREA evidence=placement_candidate",
+    "RIFT278_JOURNEY tick=360 branch=0 villageFull=true ravineFull=false clue=AREA evidence=placement_candidate",
+    "RIFT278_JOURNEY tick=450 branch=0 villageFull=true ravineFull=false clue=AREA evidence=placement_candidate",
+    "RIFT278_JOURNEY tick=540 branch=0 villageFull=true ravineFull=false clue=UNAVAILABLE evidence=pending",
+    "RIFT278_JOURNEY tick=630 branch=0 villageFull=true ravineFull=true clue=UNAVAILABLE evidence=area_recheck",
+    "RIFT278_REAL_READY_FOR_SALE origin=BlockPos{x=-304, y=80, z=-431} originalAnchor=BlockPos{x=-217, y=73, z=-362} villageFull=true ravineFull=true followed=false ticks=679",
+    "RIFT278_REAL_DEBIT selected=1 purchased=true uses=1 emeraldsBefore=32 emeraldsAfter=20 compassBefore=1 compassAfter=0 price=12",
+    "RIFT278_REAL_TRADE_PASS target=riftstrata:corruption_ravine cost=12+compass oldOffer=true mapId=0 originalAnchor=BlockPos{x=-217, y=73, z=-362} exchangedHand=true",
+    "RIFT278_REAL_INVALIDATION_PASS break=BlockPos{x=-217, y=72, z=-362} retiredAnchor=BlockPos{x=-217, y=73, z=-362} heldMapId=0",
+    "RIFT278_REAL_BELL_PASS bell=BlockPos{x=-304, y=84, z=-431} near4=false far15=true",
+    "RIFT278_REAL_GUARD_PASS triggeredBy=LivingHurtEvent nearDefense=true range13Release=true activeMerchantPreserved=true bloodNightDay=4",
+    "RIFT278_TRADE_OBSERVER_PASS"
+  ]
+}
