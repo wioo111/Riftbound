@@ -3,6 +3,7 @@ from argparse import ArgumentParser
 import gzip
 import io
 import json
+import zlib
 from pathlib import Path
 from hashlib import sha256
 
@@ -249,10 +250,18 @@ if __name__=="__main__":
     assert generated(candidate())==files
     for rel,data in files.items():
         target=ROOT/rel
-        if write:
+        raw=target.read_bytes() if target.is_file() else None
+        # Compression can differ across zlib versions; canonical NBT is stable.
+        same=raw==data
+        if not same and raw is not None and target.suffix==".nbt":
+            try:
+                same=gzip.decompress(raw)==gzip.decompress(data)
+            except (OSError, EOFError, zlib.error):
+                same=False
+        if write and not same:
             target.parent.mkdir(parents=True,exist_ok=True)
             target.write_bytes(data)
-        else:
-            assert target.read_bytes()==data, rel
+        elif not write:
+            assert same, rel
     print(f"PASS static: {len(files)} reproducible assets, bell support, mine treads, dry-well exit, nine unique reward tables")
-    print("template SHA256 "+sha256(files["structures/wild_badlands/settlement.nbt"]).hexdigest())
+    print("template wire SHA256 "+sha256((ROOT/"structures/wild_badlands/settlement.nbt").read_bytes()).hexdigest())
