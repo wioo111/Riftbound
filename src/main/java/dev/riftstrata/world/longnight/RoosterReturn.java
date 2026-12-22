@@ -282,7 +282,8 @@ public final class RoosterReturn {
     private static boolean dangerous(net.minecraft.world.level.block.state.BlockState s){
         return s.is(Blocks.FIRE)||s.is(Blocks.SOUL_FIRE)||s.is(Blocks.CACTUS)||s.is(Blocks.MAGMA_BLOCK)
               ||s.is(Blocks.CAMPFIRE)||s.is(Blocks.SOUL_CAMPFIRE)||s.is(Blocks.POWDER_SNOW)
-              ||s.is(Blocks.SWEET_BERRY_BUSH)||s.is(Blocks.WITHER_ROSE)||s.is(Blocks.POINTED_DRIPSTONE);
+              ||s.is(Blocks.SWEET_BERRY_BUSH)||s.is(Blocks.WITHER_ROSE)||s.is(Blocks.POINTED_DRIPSTONE)
+              ||s.is(Blocks.NETHER_PORTAL)||s.is(Blocks.END_PORTAL)||s.is(Blocks.END_GATEWAY);
     }
     private static boolean safe(ServerLevel l, BlockPos p){
         var floor=p.below();var top=p.above();
@@ -302,11 +303,12 @@ public final class RoosterReturn {
         // Stay next to a real half: radius jumps cannot land beyond a sealed wall.
         search:for(int dy:new int[]{0,1,-1})for(var end:List.of(target.pos(),foot))for(var face:Direction.Plane.HORIZONTAL){
             var s=end.relative(face).above(dy);
-            if(safe(m.level(),s)){spot=s;break search;}
+            if(!safe(m.level(),s))continue;
+            var box=p.getBoundingBox().move(s.getX()+.5-p.getX(),s.getY()-p.getY(),s.getZ()+.5-p.getZ());
+            if(!boxLoaded(m.level(),box)||!m.level().noCollision(p,box))continue;
+            spot=s;break search;
         }
         if(spot==null){msg(p,"unsafe");return;}
-        var box=p.getBoundingBox().move(spot.getX()+.5-p.getX(),spot.getY()-p.getY(),spot.getZ()+.5-p.getZ());
-        if(!boxLoaded(m.level(),box)||!m.level().noCollision(p,box)){msg(p,"unsafe");return;}
         if(!p.teleportTo(m.level(),spot.getX()+.5,spot.getY(),spot.getZ()+.5,Set.of(),p.getYRot(),p.getXRot())){
             msg(p,"unsafe");return;
         }
