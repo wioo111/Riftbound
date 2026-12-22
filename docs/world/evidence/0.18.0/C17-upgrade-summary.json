@@ -1,0 +1,94 @@
+{
+  "mode": "static production archive resource keys only",
+  "baseline_sha256": "f088ce132888ad69b965c19480be93f325c67557d6bb61383894031ad972bd99",
+  "candidate_sha256": "7cdbfe3c5b4138e5bd07bbc65e9c3b81b2949a02962684332c65572623103fcb",
+  "removed_persistent_ids": {},
+  "passed": true,
+  "families": {
+    "recipes": {
+      "old": 27,
+      "new": 30,
+      "added_count": 3,
+      "removed": [],
+      "changed": []
+    },
+    "advancements": {
+      "old": 58,
+      "new": 63,
+      "added_count": 5,
+      "removed": [],
+      "changed": []
+    },
+    "loot_tables": {
+      "old": 83,
+      "new": 95,
+      "added_count": 12,
+      "removed": [],
+      "changed": []
+    },
+    "structures": {
+      "old": 58,
+      "new": 61,
+      "added_count": 3,
+      "removed": [],
+      "changed": []
+    },
+    "worldgen_structures": {
+      "old": 22,
+      "new": 25,
+      "added_count": 3,
+      "removed": [],
+      "changed": []
+    },
+    "worldgen_structure_sets": {
+      "old": 22,
+      "new": 23,
+      "added_count": 1,
+      "removed": [],
+      "changed": []
+    },
+    "template_pools": {
+      "old": 29,
+      "new": 32,
+      "added_count": 3,
+      "removed": [],
+      "changed": []
+    },
+    "registered_biome_data": {
+      "old": 6,
+      "new": 6,
+      "added_count": 0,
+      "removed": [],
+      "changed": []
+    },
+    "item_model_resources_not_item_registry": {
+      "old": 78,
+      "new": 82,
+      "added_count": 4,
+      "removed": [],
+      "changed": []
+    },
+    "translations_en_us": {
+      "old": 639,
+      "new": 849,
+      "added_count": 210,
+      "removed": [],
+      "changed": [
+        "riftstrata.world_event.blood.end",
+        "riftstrata.world_event.blood.start",
+        "riftstrata.world_event.blood.warn"
+      ]
+    },
+    "translations_zh_cn": {
+      "old": 639,
+      "new": 849,
+      "added_count": 210,
+      "removed": [],
+      "changed": [
+        "riftstrata.world_event.blood.end",
+        "riftstrata.world_event.blood.start",
+        "riftstrata.world_event.blood.warn"
+      ]
+    }
+  }
+}
