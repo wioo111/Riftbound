@@ -72,6 +72,16 @@ public final class VillageWayfinding {
             .map(chart -> createMap(level, chart));
     }
 
+    /** One actual archaeological find or rechart consumes this known entrance; no allocation in previews. */
+    public static Optional<ItemStack> issueObserved(ServerLevel level, ResourceLocation id, Wayfinding.Result proof) {
+        Route route = ROUTES.get(id);
+        if (route == null || proof.status() != Wayfinding.Status.ENTRANCE || proof.position() == null
+                || !level.dimension().equals(proof.dimension()) || !level.getWorldBorder().isWithinBounds(proof.position())
+                || level.isOutsideBuildHeight(proof.position()) || Wayfinding.isInvalidated(level,id,proof.position()))
+            return Optional.empty();
+        return Optional.of(createMap(level,new Chart(route,proof.position())));
+    }
+
     /** Called once when issuing the item, never on tooltip, frame display, inventory transfer or trade refresh. */
     private static ItemStack createMap(ServerLevel level, Chart chart) {
         BlockPos anchor = chart.anchor();
