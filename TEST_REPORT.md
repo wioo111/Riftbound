@@ -190,3 +190,7 @@ QA T 各列为场景、测试 tick、动作、经过 tick、玩家生命、守�
 ## 月亮领主分支验证
 
 映射 Forge 47.3.0 / Java 17 编译通过；`python tools/check_moon.py` 通过 201 条生产纯规则断言及 20 项资源验证；历史 Boss 日志复核通过。历史结果不能证明月亮领主实机表现。[分支专项验收](docs/bosses/moon_lord/test_plan.md)区分程序化、正式 JAR、真实生存和性能。
+
+## 0.19.0 · 三个里程碑统一验收
+
+[百工奇术完整验收表](docs/crafts/QA.zh-CN.md) · [117条配方](docs/crafts/recipe-matrix.csv) · [47项交互](docs/crafts/interaction-matrix.csv) · [诸界寻踪与长夜无归](docs/world/WAYFINDING_LONG_NIGHT_QA.zh-CN.md)。真实 Forge 专服、静态验证、程序驱动原版输入、自然生成及未运行的客户端均分开标识；旧版发布保留。
