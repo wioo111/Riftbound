@@ -57,7 +57,7 @@ public final class Wayfinding {
         final Map<Key, Cached> answers = new LinkedHashMap<>();
         final Map<Key, Job> active = new HashMap<>();
         final ArrayDeque<Job> queue = new ArrayDeque<>();
-        final Map<Anchor, Long> invalidated = new LinkedHashMap<>();
+        final Map<Anchor, Long> recentChecks = new LinkedHashMap<>();
         final ArrayDeque<Anchor> recheck = new ArrayDeque<>();
     }
     private static final class Job {
@@ -86,7 +86,8 @@ public final class Wayfinding {
         if (remembered != null) return remembered;
         var answer = state.answers.get(key);
         if (answer != null && level.getGameTime() < answer.until()
-                && (answer.result().position() == null || level.getWorldBorder().isWithinBounds(answer.result().position())))
+                && (answer.result().position() == null || level.getWorldBorder().isWithinBounds(answer.result().position())
+                && !state.directory.invalid(target,answer.result().position())))
             return answer.result();
         return unavailable(level, state.active.containsKey(key) ? "pending" : "not_requested");
     }
@@ -96,8 +97,27 @@ public final class Wayfinding {
         if (!level.getServer().isSameThread()) return false;
         var state = LEVELS.get(level);
         if (state == null) return false;
-        var until = state.invalidated.get(new Anchor(target, position));
-        return state.directory.invalid(target,position) || until != null && level.getGameTime() < until;
+        if (!state.directory.contains(target,position)) return false;
+        var known = new Anchor(target,position);
+        long now = level.getGameTime();
+        var checked = state.recentChecks.get(known);
+        if (checked == null || checked != now) {
+            if (state.recentChecks.size() >= MAX_CACHE)
+                state.recentChecks.remove(state.recentChecks.keySet().iterator().next());
+            state.recentChecks.put(known,now);
+            revalidate(level,state,known);
+        }
+        return state.directory.invalid(target,position);
+    }
+
+    private static void revalidate(ServerLevel level, State state, Anchor anchor) {
+        var t = WayfindingTargets.get(anchor.target());
+        var at = anchor.position();
+        if (t == null || !WayfindingTargets.remainsCheckable(level, at)) return;
+        var result = WayfindingTargets.loaded(level,t,at.getX() >> 4,at.getZ() >> 4,at);
+        if (result == null) return; // a missing reference/root stays inconclusive
+        boolean ruined = result.status() != Status.ENTRANCE || !at.equals(result.position());
+        state.directory.note(anchor.target(),at,"verified_" + t.recipe(),ruined);
     }
 
     /** Queue one player-initiated request. Repeated requests in the same region coalesce. */
@@ -131,25 +151,7 @@ public final class Wayfinding {
         var state = LEVELS.get(level);
         if (state == null || state.queue.isEmpty() && state.recheck.isEmpty()) return;
         var edited = state.recheck.pollFirst();
-        if (edited != null) {
-            var t = WayfindingTargets.get(edited.target());
-            var at = edited.position();
-            if (t != null && WayfindingTargets.remainsCheckable(level, at)) {
-                var result = WayfindingTargets.loaded(level,t,at.getX() >> 4,at.getZ() >> 4,at);
-                if (result != null) {
-                    if (result.status() != Status.ENTRANCE || !at.equals(result.position())) {
-                        state.invalidated.remove(edited);
-                        if (state.invalidated.size() >= MAX_CACHE)
-                            state.invalidated.remove(state.invalidated.keySet().iterator().next());
-                        state.invalidated.put(edited,level.getGameTime() + 12_000);
-                        state.directory.note(edited.target(),at,"verified_" + t.recipe(),true);
-                    } else {
-                        state.invalidated.remove(edited);
-                        state.directory.note(edited.target(),at,result.evidence(),false);
-                    }
-                }
-            }
-        }
+        if (edited != null) revalidate(level,state,edited);
         long begin = System.nanoTime();
         for (int count = 0; count < WORK_PER_TICK && !state.queue.isEmpty(); count++) {
             var job = state.queue.removeFirst();
@@ -162,7 +164,6 @@ public final class Wayfinding {
                     case UNAVAILABLE -> MISS_TICKS;
                 };
                 if (answer.status() == Status.ENTRANCE) {
-                    state.invalidated.remove(new Anchor(job.key.target(), answer.position()));
                     state.directory.note(job.key.target(),answer.position(),answer.evidence(),false);
                 }
                 remember(state, job.key, answer, level.getGameTime() + life);
@@ -228,6 +229,7 @@ public final class Wayfinding {
         for (var target : WayfindingTargets.withEntrances(level.dimension())) {
             for (var at : state.directory.near(target,pos)) {
                 var known = new Anchor(target,at);
+                state.recentChecks.remove(known);
                 if (state.recheck.size() < MAX_JOBS && !state.recheck.contains(known)) state.recheck.addLast(known);
             }
         }
