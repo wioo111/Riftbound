@@ -1,0 +1,13 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="All Rights Reserved"
+[[mods]]
+modId="private_crafts_storm_observer"
+version="1"
+displayName="PRIVATE Crafts 04 Local Storm Observer"
+[[dependencies.private_crafts_storm_observer]]
+modId="riftstrata"
+mandatory=true
+versionRange="[0.18,)"
+ordering="AFTER"
+side="SERVER"
