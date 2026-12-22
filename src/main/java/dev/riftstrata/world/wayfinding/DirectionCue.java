@@ -29,7 +29,9 @@ public final class DirectionCue {
     }
 
     public static void pointArea(ServerPlayer player, BlockPos target, Component instruction, ParticleOptions particle) {
-        point(player, target, instruction, particle, SoundEvents.AMETHYST_BLOCK_CHIME, false);
+        // A page turn is only a lead. Reserve the chime for verified precise positions,
+        // and never let an area cue sound like a door or creature near the player.
+        point(player, target, instruction, particle, SoundEvents.BOOK_PAGE_TURN, false);
     }
 
     private static void point(ServerPlayer player, BlockPos target, Component instruction, ParticleOptions particle,
