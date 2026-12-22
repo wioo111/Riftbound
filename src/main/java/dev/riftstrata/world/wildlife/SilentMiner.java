@@ -29,7 +29,8 @@ public final class SilentMiner extends WildMonster {
     static AttributeSupplier.Builder attributes() { return basic(18, .24, 3, 10); }
 
     @Override protected void defineSynchedData() { super.defineSynchedData(); entityData.define(DIGGING, false); }
-    @Override RawAnimation resting() { return entityData.get(DIGGING) ? DIG : WAIT; }
+    boolean digging() { return entityData.get(DIGGING); }
+    @Override RawAnimation resting() { return digging() ? DIG : WAIT; }
 
     @Override public void updateDynamicGameEventListener(BiConsumer<DynamicGameEventListener<?>, ServerLevel> change) {
         if (ears != null && level() instanceof ServerLevel server) change.accept(ears, server);
@@ -64,8 +65,8 @@ public final class SilentMiner extends WildMonster {
         }
         // Hearing never targets the emitter. Even an unrelated player must be physically close and seen.
         Player near = level().getNearestPlayer(getX(), getY(), getZ(), 3.2,
-                entity -> entity instanceof Player p && validPlayer(p));
-        if (near != null && !near.isCrouching() && hasLineOfSight(near)) setTarget(near);
+                entity -> entity instanceof Player p && validPlayer(p) && !p.isCrouching() && hasLineOfSight(p));
+        if (near != null) setTarget(near);
     }
 
     private final class MiningGoal extends Goal {

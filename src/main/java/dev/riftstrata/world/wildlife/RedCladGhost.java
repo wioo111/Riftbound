@@ -22,13 +22,14 @@ public final class RedCladGhost extends WildMonster {
     private static final net.minecraft.network.syncher.EntityDataAccessor<Boolean> VEILED =
             net.minecraft.network.syncher.SynchedEntityData.defineId(RedCladGhost.class,
                     net.minecraft.network.syncher.EntityDataSerializers.BOOLEAN);
+    private static final RawAnimation VEIL = RawAnimation.begin().thenLoop("veil");
     private long unveilAt, nextVeil;
     public RedCladGhost(EntityType<? extends Monster> type, Level level) { super(type, level); }
     @Override public net.minecraft.world.entity.MobType getMobType() { return net.minecraft.world.entity.MobType.UNDEAD; }
     static AttributeSupplier.Builder attributes() { return basic(17, .25, 4, 10); }
     @Override protected void defineSynchedData() { super.defineSynchedData(); entityData.define(VEILED, false); }
     @Override protected void registerGoals() { commonGoals(true); visibleTargets(); addMelee(); }
-    @Override RawAnimation resting() { return entityData.get(VEILED) ? RawAnimation.begin().thenLoop("veil") : super.resting(); }
+    @Override RawAnimation movementAnimation(boolean moving) { return entityData.get(VEILED) ? VEIL : super.movementAnimation(moving); }
     @Override public boolean hurt(DamageSource source, float amount) {
         if (entityData.get(VEILED) && source.getEntity() instanceof LivingEntity) return false;
         return super.hurt(source, amount);
@@ -54,7 +55,6 @@ public final class RedCladGhost extends WildMonster {
                 && distanceToSqr(target) > 9 && distanceToSqr(target) < 40 && hasLineOfSight(target)) {
             entityData.set(VEILED, true);
             unveilAt = now + 17;
-            triggerAnim("body", "action");
         } else if (!entityData.get(VEILED) && now == unveilAt + 12 && target != null && hasLineOfSight(target)
                 && distanceToSqr(target) < 30) {
             Vec3 v = target.position().subtract(position()).multiply(1, 0, 1).normalize().scale(.46);

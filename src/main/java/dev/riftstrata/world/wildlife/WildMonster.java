@@ -71,10 +71,11 @@ abstract class WildMonster extends Monster implements GeoEntity {
     }
 
     RawAnimation resting() { return IDLE; }
+    RawAnimation movementAnimation(boolean moving) { return moving ? WALK : resting(); }
 
     @Override public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
         AnimationController<WildMonster> controller = new AnimationController<>(this, "body", 3,
-                state -> state.setAndContinue(isDeadOrDying() ? DEATH : state.isMoving() ? WALK : resting()));
+                state -> state.setAndContinue(isDeadOrDying() ? DEATH : movementAnimation(state.isMoving())));
         for (String name : new String[]{"attack", "hurt", "listen", "action"}) {
             controller.triggerableAnim(name, RawAnimation.begin().thenPlay(name));
         }

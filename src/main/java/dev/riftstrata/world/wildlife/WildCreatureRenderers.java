@@ -2,6 +2,8 @@ package dev.riftstrata.world.wildlife;
 
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.Mth;
+import software.bernie.geckolib.core.animation.AnimationState;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.EntityRenderersEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -31,6 +33,7 @@ public final class WildCreatureRenderers {
             super(context, new Model<>(id));
             shadowRadius = shadow;
         }
+        @Override protected float getDeathMaxRotation(T mob) { return 0; }
     }
 
     private static final class Model<T extends WildMonster> extends GeoModel<T> {
@@ -39,6 +42,15 @@ public final class WildCreatureRenderers {
             model = new ResourceLocation("riftstrata", "geo/" + id + ".geo.json");
             texture = new ResourceLocation("riftstrata", "textures/entity/" + id + ".png");
             animation = new ResourceLocation("riftstrata", "animations/" + id + ".animation.json");
+        }
+        @Override public void setCustomAnimations(T mob, long instance, AnimationState<T> state) {
+            super.setCustomAnimations(mob, instance, state);
+            if (mob instanceof SilentMiner miner && !miner.digging() && !mob.isDeadOrDying()) {
+                getBone("head").ifPresent(head -> {
+                    head.setRotY(Mth.clamp(Mth.wrapDegrees(mob.yHeadRot - mob.yBodyRot), -70, 70) * Mth.DEG_TO_RAD);
+                    head.setRotX(Mth.clamp(mob.getXRot(), -40, 40) * Mth.DEG_TO_RAD);
+                });
+            }
         }
         @Override public ResourceLocation getModelResource(T mob) { return model; }
         @Override public ResourceLocation getTextureResource(T mob) { return texture; }
