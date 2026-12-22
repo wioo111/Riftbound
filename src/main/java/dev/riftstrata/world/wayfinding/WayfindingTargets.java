@@ -14,6 +14,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.tags.FluidTags;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.EmptyBlockGetter;
 import net.minecraft.world.level.Level;
@@ -241,7 +242,7 @@ final class WayfindingTargets {
     }
 
     private record Journey(BlockPos local, BlockPos anchor) {}
-    private static final int VILLAGE_EXTERIOR_COLUMNS = 7, VILLAGE_EXTERIOR_VISITS = 96;
+    private static final int VILLAGE_EXTERIOR_COLUMNS = 7, VILLAGE_EXTERIOR_VISITS = 72;
     private static final int[][] STEP_DIRS = {{1,0},{0,-1},{0,1},{-1,0}};
     private static final int[] STEP_HEIGHTS = {0,1,-1};
 
@@ -260,7 +261,7 @@ final class WayfindingTargets {
         return villageExterior(l,p,edge,outward,starts);
     }
 
-    /** At most 96 visited positions total; follow genuine adjacent steps, including a short bend. */
+    /** At most 72 visited positions total; follow genuine adjacent steps, including a short bend. */
     @Nullable private static BlockPos villageExterior(ServerLevel l,PoolElementStructurePiece piece,
                                                         int edge,int outward,List<Journey> starts) {
         if (starts.isEmpty()) return null;
@@ -308,11 +309,17 @@ final class WayfindingTargets {
         for (int y=1;y<=5;y++)
             if (!is(l,rotate(p,new BlockPos(edge,y,3)),Blocks.LADDER)) return null;
         // A real wet approach continues away from the ladder; a single isolated water cell is not a dock.
-        for (int y : new int[]{1,2}) {
-            boolean wet = true;
-            for (int u=1;u<=3;u++)
-                if (!waterFoot(l,rotate(p,new BlockPos(edge-inward*u,y,3)))) { wet=false; break; }
-            if (wet) return at;
+        for (int y : new int[]{3,2,4,1,5}) {
+            if (!waterFoot(l,rotate(p,new BlockPos(edge-inward,y,3)))) continue;
+            for (int dz : new int[]{0,-1,1,-2,2}) {
+                boolean wet = true;
+                for (int z=3; z!=3+dz; z+=Integer.signum(dz))
+                    if (!waterFoot(l,rotate(p,new BlockPos(edge-inward,y,z)))) { wet=false; break; }
+                if (!wet) continue;
+                for (int u=1;u<=3;u++)
+                    if (!waterFoot(l,rotate(p,new BlockPos(edge-inward*u,y,3+dz)))) { wet=false; break; }
+                if (wet) return at;
+            }
         }
         var dry=new ArrayList<Journey>(3);
         for (int y : new int[]{1,0,2}) {
@@ -325,7 +332,12 @@ final class WayfindingTargets {
     private static boolean waterFoot(ServerLevel l, BlockPos p) {
         var feet = existing(l,p);
         var head = existing(l,p.above());
-        return feet != null && head != null && feet.is(Blocks.WATER) && (head.is(Blocks.WATER) || head.isAir());
+        return swimmableWater(feet) && head != null && (head.isAir() || swimmableWater(head));
+    }
+
+    private static boolean swimmableWater(@Nullable BlockState state) {
+        return state != null && state.getFluidState().is(FluidTags.WATER)
+                && state.getCollisionShape(EmptyBlockGetter.INSTANCE,BlockPos.ZERO).isEmpty();
     }
 
     @Nullable private static BlockPos verifiedApproach(ServerLevel level, PoolElementStructurePiece p,
