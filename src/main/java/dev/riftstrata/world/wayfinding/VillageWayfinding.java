@@ -125,7 +125,8 @@ public final class VillageWayfinding {
     public static net.minecraft.network.chat.MutableComponent areaLead(ServerLevel level, BlockPos origin, ResourceLocation target) {
         if (!ROUTES.containsKey(target)) return Component.translatable("riftstrata.wayfinding.missing");
         var result = Wayfinding.resolve(level, origin, target);
-        if (result.status() == Wayfinding.Status.AREA && level.dimension().equals(result.dimension())
+        if (result.status() == Wayfinding.Status.AREA && !"feature_cave_range".equals(result.evidence())
+            && level.dimension().equals(result.dimension())
             && result.position() != null && level.getWorldBorder().isWithinBounds(result.position()))
             return Component.translatable("riftstrata.wayfinding.area", direction(origin, result.position()));
         return Component.translatable("riftstrata.wayfinding.short." + target.getPath())
@@ -142,7 +143,8 @@ public final class VillageWayfinding {
 
     private static Component boardDirection(ServerLevel level, BlockPos sign, ResourceLocation target) {
         var found = Wayfinding.resolve(level, sign, target);
-        if (found.status() == Wayfinding.Status.AREA && level.dimension().equals(found.dimension())
+        if (found.status() == Wayfinding.Status.AREA && !"feature_cave_range".equals(found.evidence())
+            && level.dimension().equals(found.dimension())
             && found.position() != null && level.getWorldBorder().isWithinBounds(found.position()))
             return Component.translatable("riftstrata.wayfinding.sign.area", direction(sign, found.position()));
         return Component.translatable("riftstrata.wayfinding.sign.no_map");
