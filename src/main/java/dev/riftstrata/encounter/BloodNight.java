@@ -120,7 +120,9 @@ public final class BloodNight {
             tag.putInt(SEEN,current);
         } else if (phase==Phase.NONE && tag.contains(SEEN_DAY) && tag.getInt(SEEN)>0 && tag.getInt(SEEN)<5) {
             // Mark only once even when a player sleeps past dawn or skips several days.
-            player.displayClientMessage(Component.translatable("riftstrata.world_event.blood.end"),true);
+            long time=Math.floorMod(level.getDayTime(),24000L);
+            boolean dawn=!sameDay || time<11500 || time>=23500;
+            player.displayClientMessage(Component.translatable(dawn?"riftstrata.world_event.blood.end":"riftstrata.world_event.blood.quiet"),true);
             tag.putInt(SEEN,5);
             changed=true;
         }

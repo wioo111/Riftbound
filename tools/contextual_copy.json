@@ -1146,5 +1146,9 @@
   "riftstrata.far_rift_wayfinding.sight_landmark": [
     "望见地标：%s",
     "Landmark in view: %s"
+  ],
+  "riftstrata.world_event.blood.quiet": [
+    "猎声暂息，四野安静下来。",
+    "The hunt falls quiet for now."
   ]
 }
