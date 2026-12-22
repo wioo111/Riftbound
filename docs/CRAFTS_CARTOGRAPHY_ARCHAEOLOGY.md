@@ -19,10 +19,10 @@ Brush the suspicious blocks at the abandoned well and house, beside the rails, i
 | --- | --- | --- |
 | I44 | 刷一刷废井和旧屋的灰砾。 / Brush the gravel at the dry well and old house. | 失落村庄 long_night/lost_village 两点，riftstrata:archaeology/village。铁粒、鸣响箭、另一处失落村庄地图或钟楼唱片。 |
 | I45 | 铁轨旁的砾石里埋着旧东西。 / There are remnants in the gravel beside the tracks. | 巨型矿坑两自然变体共用 riftstrata:archaeology/mine，远古驿站 riftstrata:archaeology/ancient。铁粒、废旧铜件或锈蚀铁件、矿道图或矿工遗灯。 |
-| I46 | 顺着沉船残木找那片细沙。 / Look for fine sand among the wreck timbers. | 海沟沉船 abyss/trench_living，riftstrata:archaeology/wreck。海晶碎片、海晶砂粒、沉船图或深海唱片。 |
+| I46 | 顺着沉船残木找那片细沙。 / Look for fine sand among the wreck timbers. | 海沟沉船 abyss/trench_living 与 abyss/thermal_living，riftstrata:archaeology/wreck。海晶碎片、海晶砂粒、沉船图或深海唱片。 |
 | I47 | 冰庙地面的碎砾没有冻实。 / The rubble on the temple floor hasn't frozen solid. | 冰封神庙两自然变体共用 riftstrata:archaeology/ice。蓝冰、银辉箭、冰原图或雪线唱片。 |
 
-四类都按 65/25/8/2 权重。四地只在原模板中新增八个带支撑的考古点，不替换既有结构入口或机关；冰庙两版主箱使用独立战利品表保留原版雪屋奖池和新增唱片，不改变全局雪屋战利品。
+四类都按 65/25/8/2 权重。四地只在原模板中新增九个带支撑的考古点，不替换既有结构入口或机关；冰庙两版主箱使用独立战利品表保留原版雪屋奖池和新增唱片，不改变全局雪屋战利品。
 
 No remote chunk loads, no preview map allocation and no reroll on copies: the replacement is saved in the existing per-dimension wayfinding directory. The optional records keep at most 4,096 fixed replacements per dimension.
 
