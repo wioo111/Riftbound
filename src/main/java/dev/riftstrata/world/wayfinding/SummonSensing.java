@@ -10,6 +10,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -50,17 +51,20 @@ public final class SummonSensing {
         var level = player.serverLevel();
         var item = ForgeRegistries.ITEMS.getKey(event.getItemStack().getItem());
         String target = key(item);
-        if (target == null && event.getItemStack().is(Items.AMETHYST_SHARD)) {
+        boolean shard = event.getItemStack().is(Items.AMETHYST_SHARD);
+        if ((target == null && !shard) || !aimsAtAir(player, level)) return;
+        Integer previous = LAST.get(player);
+        boolean cooled = previous == null || player.tickCount < previous || player.tickCount - previous >= 24;
+        if (target == null && shard) {
             // Never repurpose ordinary amethyst anywhere else, or override a block ritual.
-            if (!level.dimension().equals(Level.OVERWORLD) || !Wayfinding.resolve(level, player.blockPosition(),
+            if (!cooled || !level.dimension().equals(Level.OVERWORLD) || !Wayfinding.resolve(level, player.blockPosition(),
                     id("far_rift_ring")).status().equals(Wayfinding.Status.ENTRANCE)) return;
             target = "far_rift_ring";
         }
-        if (target == null || !aimsAtAir(player, level)) return;
+        if (target == null) return;
         event.setCancellationResult(InteractionResult.CONSUME);
         event.setCanceled(true);
-        Integer previous = LAST.get(player);
-        if (previous != null && player.tickCount - previous < 24 && player.tickCount >= previous) return;
+        if (!cooled) return;
         LAST.put(player, player.tickCount);
         if (target.equals("sky") || target.equals("end")) {
             tell(player, target);
@@ -76,11 +80,36 @@ public final class SummonSensing {
             tell(player, "fallback." + target);
             return;
         }
+        if (result.status() == Wayfinding.Status.ENTRANCE
+                && player.blockPosition().distSqr(result.position()) <= 72 * 72
+                && traceApproach(player, target, result.position())) return;
         var format = result.status() == Wayfinding.Status.ENTRANCE ? "entrance" : "area";
         var cue = Component.translatable(TEXT + format, Component.translatable(TEXT + "target." + target));
         if (target.equals("ancient_waystation"))
             cue = Component.translatable(TEXT + "optional", cue);
         DirectionCue.point(player, result.position(), cue, ParticleTypes.END_ROD);
+    }
+
+    /** Route cues name existing physical traces from the selected templates. No old-world block is edited. */
+    public static boolean traceApproach(ServerPlayer player, String target, BlockPos at) {
+        var sound = switch (target) {
+            case "corruption_ravine" -> SoundEvents.DEEPSLATE_STEP;
+            case "crimson_nest" -> SoundEvents.WARDEN_HEARTBEAT;
+            case "ancient_waystation" -> SoundEvents.CHAIN_STEP;
+            case "deep_sea_trench" -> SoundEvents.BUBBLE_COLUMN_UPWARDS_AMBIENT;
+            case "lost_village" -> SoundEvents.BELL_BLOCK;
+            default -> null;
+        };
+        if (sound == null) return false;
+        var particle = switch (target) {
+            case "corruption_ravine" -> ParticleTypes.REVERSE_PORTAL;
+            case "crimson_nest" -> ParticleTypes.CRIMSON_SPORE;
+            case "ancient_waystation" -> ParticleTypes.ELECTRIC_SPARK;
+            case "deep_sea_trench" -> ParticleTypes.GLOW;
+            default -> ParticleTypes.END_ROD;
+        };
+        DirectionCue.point(player, at, Component.translatable(TEXT + "near." + target), particle, sound);
+        return true;
     }
 
     private static boolean aimsAtAir(Player player, ServerLevel level) {
