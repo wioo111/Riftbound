@@ -59,13 +59,19 @@ public final class BellKeeper extends WildMonster {
                 }
             }
             candidates.sort(java.util.Comparator.comparingDouble(origin::distSqr));
+            int pathBudget = 8;
             for (BlockPos at : candidates.stream().limit(2).toList()) {
-                // The navigation destination is the floor next to the bell, including hanging bells.
-                BlockPos stand = at.below();
-                for (Direction side : Direction.Plane.HORIZONTAL) {
-                    Path attempt = getNavigation().createPath(stand.relative(side), 0);
-                    if (attempt != null && attempt.canReach()) {
-                        path = attempt; bell = at; return true;
+                // A village bell may be floor-mounted or hang one or two blocks above the approach.
+                for (int drop = 0; drop <= 2; drop++) {
+                    for (Direction side : Direction.Plane.HORIZONTAL) {
+                        BlockPos stand = at.below(drop).relative(side);
+                        if (!server.hasChunkAt(stand) || !server.isEmptyBlock(stand)
+                                || !server.getBlockState(stand.below()).isFaceSturdy(server, stand.below(), Direction.UP)) continue;
+                        if (pathBudget-- == 0) return false;
+                        Path attempt = getNavigation().createPath(stand, 0);
+                        if (attempt != null && attempt.canReach()) {
+                            path = attempt; bell = at; return true;
+                        }
                     }
                 }
             }
