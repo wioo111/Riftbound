@@ -24,11 +24,14 @@ world=dest/"Crafts288Synthetic"
     "server-ip=127.0.0.1\nserver-port=25618\nonline-mode=false\nlevel-name="+world.name
     +"\nlevel-seed=2882029\nlevel-type=minecraft:flat\nspawn-protection=0\nview-distance=4\n"
     +"simulation-distance=4\nallow-nether=true\nmax-tick-time=120000\n")
-subprocess.run([sys.executable,str(pathlib.Path(__file__).with_name("seed_directory.py")),str(world)],check=True)
+witnessed=os.environ.get("QA288_VILLAGE_CHART")=="1"
+subprocess.run([sys.executable,str(pathlib.Path(__file__).with_name("seed_directory.py")),str(world),
+                *(["--village-chart"] if witnessed else [])],check=True)
 rows=[]; ready=threading.Event(); done=threading.Event()
 with (dest/"console.log").open("w",buffering=1) as log:
     p=subprocess.Popen([str(java.resolve()),"-Xms350m","-Xmx1650m","-XX:ActiveProcessorCount=2",
                            "-Driftstrata.qa288=true","-Driftstrata.qa288.rechart=true",
+                           *([ "-Driftstrata.qa288.villageChart=true" ] if witnessed else []),
                            "@libraries/net/minecraftforge/forge/1.20.1-47.3.0/unix_args.txt","nogui"],
                        cwd=dest,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True)
     def read():

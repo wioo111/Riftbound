@@ -122,7 +122,8 @@ public final class Crafts288Observer {
         check(unchanged.isEmpty() && menu.getSlot(0).hasItem() && menu.getSlot(1).hasItem(),"I19 unknown or untouched anchor no cost");
         check(BuiltInRegistries.LOOT_FUNCTION_TYPE.getOptional(new ResourceLocation("riftstrata","archaeology_reward")).isPresent(),
                 "I44–47 loot function registered on Forge");
-        int total=0;
+        int total=0, exactVillageCharts=0;
+        boolean witnessed=Boolean.getBoolean("riftstrata.qa288.villageChart");
         String[] sites={"village","mine","ancient","wreck","ice"};
         for (int i=0;i<sites.length;i++) {
             String site=sites[i];
@@ -136,13 +137,23 @@ public final class Crafts288Observer {
                 tile.setLootTable(new ResourceLocation("riftstrata","archaeology/"+site),seed*1797991L);
                 tile.brush(l.getGameTime(),p,Direction.UP);
                 var item=tile.getItem();
-                if (item.getCount()!=1 || item.is(Items.FILLED_MAP)) throw new AssertionError("absent/non-single/unsupported exact route: "+site+" "+item);
+                if (item.getCount()!=1) throw new AssertionError("absent or non-single result: "+site+" "+item);
+                if (item.is(Items.FILLED_MAP)) {
+                    var mark=item.getTagElement(VillageWayfinding.MAP_TAG);
+                    if (!witnessed || !site.equals("village") || mark==null
+                            || !"riftstrata:lost_village".equals(mark.getString("target"))
+                            || mark.getLong("anchor")!=new BlockPos(640,70,144).asLong()
+                            || !"minecraft:overworld".equals(mark.getString("dimension"))
+                            || MapItem.getSavedData(item,l)==null) throw new AssertionError("unverified brush chart "+site);
+                    exactVillageCharts++;
+                }
                 results.add(BuiltInRegistries.ITEM.getKey(item.getItem()));
                 total++;
             }
             check(results.size()>=3,"actual BrushableBlockEntity "+site+" outcomes "+results);
         }
         check(total==960,"single-item results, no false-chart roll in synthetic fixture");
+        if (witnessed) check(exactVillageCharts>0,"I44 actual brush fills same-dimension witnessed other-village chart "+exactVillageCharts+"/192");
         if (Boolean.getBoolean("riftstrata.qa288.rechart")) rechart(l,menu,p);
         System.out.println("CRAFTS288 DONE");
     }

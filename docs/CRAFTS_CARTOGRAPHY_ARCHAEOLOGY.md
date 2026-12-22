@@ -27,3 +27,22 @@ Brush the suspicious blocks at the abandoned well and house, beside the rails, i
 No remote chunk loads, no preview map allocation and no reroll on copies: the replacement is saved in the existing per-dimension wayfinding directory. The optional records keep at most 4,096 fixed replacements per dimension.
 
 Reproduce with python -B tools/generate.py, then check the overlay with python -B tools/generate_crafts_archaeology.py. tools/tests/CraftsChartBytecodeCheck.java checks the actual Forge 1.20.1 SRG server bytecode. tools/fixtures/crafts288/ is testing only; no QA classes or generated QA state belong in the distributed mod.
+
+## C2 dedicated evidence / 专服回执
+
+Exact candidate SHA-256: ef292f302f41cc8fdd7ae0293bff1a7cad6f96d6c2cd067ebae7dc9309bd10f9.
+Log SHA-256: a1bcc60714bcf35c34318fa6a16e69ba192473785f82a7d782dc439c72f5aff9.
+Normal exit after saving all four dimensions. Nineteen checks passed, including
+actual vanilla inventory output and input costs, locked-map rejection, no
+change for an ordinary untouched chart, and no loss for a saved blocked
+entrance. In a controlled persisted-evidence fixture, two old map copies
+became the same replacement map. Disk readback confirmed original ID 4 →
+replacement ID 5 at (640, 68, 0) in the existing Wayfinding directory. The
+original item retained its old anchor. In 960 actual Forge brush tile trials
+(192 per loot table), every block returned one result; the synthetic area had
+no reliable chart targets so the clue rolls fell back to supplies. Three
+records, the lamp, both metals and ordinary/useful items were observed.
+
+这些是受控 Forge 专服证据，不代替真人客户端、四地皆新自然生成、
+实际客户端声音或在另一名真人账号上的物品传递验证。实际替代入口证据
+在这一轮由隔离测试档预置；不能将坐标报作游戏自然找到的地点。

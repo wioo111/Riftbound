@@ -16,12 +16,14 @@ def text(key,value):
     return label(8,key)+struct.pack(">H",len(b))+b
 def point(x,y,z):
     return ((x&0x3ffffff)<<38)|((z&0x3ffffff)<<12)|(y&0xfff)
-def row(x,y,z,ruined=False,demolished=False):
-    return (text("Target","riftstrata:corruption_ravine")+label(4,"Anchor")+struct.pack(">Q",point(x,y,z))
-            +text("Evidence","verified_corruption")+label(1,"Ruined")+bytes([ruined])
+def row(x,y,z,ruined=False,demolished=False,target="corruption_ravine",evidence="corruption"):
+    return (text("Target","riftstrata:"+target)+label(4,"Anchor")+struct.pack(">Q",point(x,y,z))
+            +text("Evidence","verified_"+evidence)+label(1,"Ruined")+bytes([ruined])
             +label(1,"Demolished")+bytes([demolished])+b"\0")
 
 fixture=[row(512,62,0,True,True),row(544,71,0,True,False),row(640,68,0),row(704,74,0)]
+if "--village-chart" in sys.argv:
+    fixture.append(row(640,70,144,target="lost_village",evidence="village"))
 data=(label(10,"")+label(3,"DataVersion")+struct.pack(">I",3465)+label(10,"data")
       +label(9,"Entries")+struct.pack(">BI",10,len(fixture))+b"".join(fixture)+b"\0\0")
 path=world/"data"/"riftstrata_wayfinding_directory.dat"
