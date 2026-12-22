@@ -1,0 +1,47 @@
+package dev.riftstrata.world.wildlife;
+
+import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.client.event.EntityRenderersEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
+import software.bernie.geckolib.model.GeoModel;
+import software.bernie.geckolib.renderer.GeoEntityRenderer;
+
+@Mod.EventBusSubscriber(modid = "riftstrata", bus = Mod.EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
+public final class WildCreatureRenderers {
+    private WildCreatureRenderers() {}
+
+    @SubscribeEvent public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
+        event.registerEntityRenderer(WildCreatures.SILENT_MINER.get(), ctx -> new Renderer<>(ctx, "silent_miner", 0.31F));
+        event.registerEntityRenderer(WildCreatures.BELL_KEEPER.get(), ctx -> new Renderer<>(ctx, "bell_keeper", 0.35F));
+        event.registerEntityRenderer(WildCreatures.IRON_MASK_PRISONER.get(), ctx -> new Renderer<>(ctx, "iron_mask_prisoner", 0.35F));
+        event.registerEntityRenderer(WildCreatures.ASH_FEATHER_HUNTER.get(), ctx -> new Renderer<>(ctx, "ash_feather_hunter", 0.33F));
+        event.registerEntityRenderer(WildCreatures.ACID_BEETLE.get(), ctx -> new Renderer<>(ctx, "acid_beetle", 0.43F));
+        event.registerEntityRenderer(WildCreatures.STELE_BEARER.get(), ctx -> new Renderer<>(ctx, "stele_bearer", 0.47F));
+        event.registerEntityRenderer(WildCreatures.LAMPLESS_WATCHMAN.get(), ctx -> new Renderer<>(ctx, "lampless_watchman", 0.30F));
+        event.registerEntityRenderer(WildCreatures.BONE_STITCHER.get(), ctx -> new Renderer<>(ctx, "bone_stitcher", 0.42F));
+        event.registerEntityRenderer(WildCreatures.RED_CLAD_GHOST.get(), ctx -> new Renderer<>(ctx, "red_clad_ghost", 0.31F));
+        event.registerEntityRenderer(WildCreatures.CORPSE_DOG.get(), ctx -> new Renderer<>(ctx, "corpse_dog", 0.41F));
+    }
+
+    private static final class Renderer<T extends WildMonster> extends GeoEntityRenderer<T> {
+        Renderer(EntityRendererProvider.Context context, String id, float shadow) {
+            super(context, new Model<>(id));
+            shadowRadius = shadow;
+        }
+    }
+
+    private static final class Model<T extends WildMonster> extends GeoModel<T> {
+        private final ResourceLocation model, texture, animation;
+        Model(String id) {
+            model = new ResourceLocation("riftstrata", "geo/" + id + ".geo.json");
+            texture = new ResourceLocation("riftstrata", "textures/entity/" + id + ".png");
+            animation = new ResourceLocation("riftstrata", "animations/" + id + ".animation.json");
+        }
+        @Override public ResourceLocation getModelResource(T mob) { return model; }
+        @Override public ResourceLocation getTextureResource(T mob) { return texture; }
+        @Override public ResourceLocation getAnimationResource(T mob) { return animation; }
+    }
+}
