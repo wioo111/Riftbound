@@ -15,7 +15,7 @@ def main():
             assert contents(b.blocks,(x,y,1)) in {"coarse_dirt","stone_brick_stairs",VARIANTS[kind][1]}
             clear(b.blocks,x,y,1)
         for z in range(10,16):
-            y=5-(z-10)
+            y=max(2,5-(z-10)) if z<15 else 1
             assert contents(b.blocks,(6,y,z))!="air"
             clear(b.blocks,6,y,z)
         for x in (5,12,21,26):
@@ -42,11 +42,14 @@ def main():
         assert contents(b.blocks,(4,6,11))=="air"
         assert contents(b.blocks,(4,7,11))=="air"
         assert contents(b.blocks,VIEW["grave_door"])=="iron_door"
-        assert contents(b.blocks,(7,2,17))=="iron_door"
-        assert contents(b.blocks,(7,0,17))=="chiseled_stone_bricks"
-        assert contents(b.blocks,(8,1,17))=="barrel"
-        assert contents(b.blocks,(6,1,17))=="air"
+        assert contents(b.blocks,(7,3,17))=="iron_door"
+        assert contents(b.blocks,(7,1,17))=="chiseled_stone_bricks"
+        assert contents(b.blocks,(8,2,17))=="barrel"
+        assert contents(b.blocks,(6,1,17))==VARIANTS[kind][1]
         assert contents(b.blocks,(6,2,17))=="air"
+        assert contents(b.blocks,(6,3,17))=="air"
+        assert contents(b.blocks,CAPS["crypt"])=="barrel"
+        assert all(contents(b.blocks,(6,max(2,5-(z-10)),z))==VARIANTS[kind][1] for z in range(11,15))
         for key,p in CAPS.items():
             if key=="crypt": continue
             assert contents(b.blocks,p)=="barrel", (kind,key)

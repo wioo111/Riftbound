@@ -11,8 +11,8 @@ VARIANTS = {
     "lost_village": ("spruce", "mossy_cobblestone", "forest", "old_growth_pine_taiga", "taiga", "windswept_forest"),
     "cursed_village": ("dark_oak", "stone_bricks", "swamp", "dark_forest"),
 }
-VIEW = {"road":(0,1,1), "sign":(2,6,4), "lectern":(22,6,14), "frame":(18,7,15), "grave_door":(7,1,17), "west_pier":(1,6,3), "east_pier":(32,6,3)}
-CAPS = {"cartographer":(19,6,12), "blacksmith":(10,6,12), "henhouse":(27,6,13), "crypt":(6,1,7)}
+VIEW = {"road":(0,1,1), "sign":(2,6,4), "lectern":(22,6,14), "frame":(18,7,15), "grave_door":(7,2,17), "west_pier":(1,6,3), "east_pier":(32,6,3)}
+CAPS = {"cartographer":(19,6,12), "blacksmith":(10,6,12), "henhouse":(27,6,13), "crypt":(7,2,19)}
 NS = "riftstrata:"
 PREFIX = "long_night/"
 SIZE = (34,18,24)
@@ -106,27 +106,28 @@ def author(kind):
     b.box((5,1,10),(5,5,14),wall)
     b.box((7,1,10),(7,5,14),wall)
     for z in range(10,15):
-        y=5-(z-10)
+        y=max(2,5-(z-10))
         b.box((6,y+1,z),(6,8,z),"air")
         block(b,(6,y-1,z),wall)
-        if z>10: stairs(b,(6,y,z),"stone_brick_stairs","north")
-    b.box((5,0,15),(7,0,20),wall)
-    b.box((5,1,15),(9,3,20),"air")
+        # A waterlogged stair can leak into a sealed crypt when pasted into a river.
+        # Solid one-block steps preserve the vanilla up-and-down route without retaining fluid.
+        if z>10: block(b,(6,y,z),wall)
+    b.box((5,0,15),(9,1,20),wall)
+    b.box((5,2,15),(9,3,20),"air")
     # Own headspace above the last step, even at a rising terrain seam.
-    b.box((6,1,15),(6,3,16),"air")
-    cache(b,(7,1,19),"crypt")
-    light(b,(5,1,18))
+    b.box((6,2,15),(6,3,16),"air")
+    cache(b,(7,2,19),"crypt")
+    light(b,(5,2,18))
     # This iron door leads only to a side vault; the main route and crypt barrel stay open.
     b.box((7,0,16),(9,0,18),wall)
     b.box((7,1,16),(9,3,16),wall)
     b.box((7,1,18),(9,3,18),wall)
     b.box((9,1,17),(9,3,17),wall)
-    b.box((7,3,17),(8,3,17),wall)
-    b.box((8,1,17),(8,2,17),"air")
-    block(b,(7,0,17),"chiseled_stone_bricks")
-    for y,half in ((1,"lower"),(2,"upper")):
+    b.box((8,2,17),(8,3,17),"air")
+    block(b,(7,1,17),"chiseled_stone_bricks")
+    for y,half in ((2,"lower"),(3,"upper")):
         block(b,(7,y,17),"iron_door",{"facing":"west","half":half,"hinge":"left","open":"false","powered":"false"})
-    block(b,(8,1,17),"barrel",{"facing":"west","open":"false"},
+    block(b,(8,2,17),"barrel",{"facing":"west","open":"false"},
           {"id":n.T("minecraft:barrel"),"LootTable":n.T("minecraft:chests/simple_dungeon")})
     house(b,9,10,8,8,wall,wood,12,kind!="lost_village")
     block(b,(15,6,14),"anvil",{"facing":"north"})
