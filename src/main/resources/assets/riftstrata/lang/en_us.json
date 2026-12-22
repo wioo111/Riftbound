@@ -648,5 +648,7 @@
   "riftstrata.far_rift_wayfinding.palace": "Gold palace · follow solid land",
   "riftstrata.far_rift_wayfinding.village": "Turquoise village · follow solid land",
   "riftstrata.far_rift_wayfinding.whale": "White whale bones · follow solid land",
-  "riftstrata.far_rift_wayfinding.shipyard": "Blue shipyard · follow solid land"
+  "riftstrata.far_rift_wayfinding.shipyard": "Blue shipyard · follow solid land",
+  "riftstrata.far_rift_wayfinding.view_open_land": "Scan ridgelines and riverbanks. No landmark can be confirmed yet.",
+  "riftstrata.far_rift_wayfinding.sight_landmark": "Landmark in view: %s"
 }

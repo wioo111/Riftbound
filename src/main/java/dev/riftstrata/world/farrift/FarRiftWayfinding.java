@@ -4,16 +4,19 @@ import dev.riftstrata.Riftstrata;
 import dev.riftstrata.encounter.ObservatoryReadout;
 import dev.riftstrata.world.wayfinding.DirectionCue;
 import dev.riftstrata.world.wayfinding.Wayfinding;
+import dev.riftstrata.world.wayfinding.VillageWayfinding;
 import java.util.Map;
 import java.util.WeakHashMap;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.DustParticleOptions;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.common.util.FakePlayer;
@@ -106,10 +109,15 @@ public final class FarRiftWayfinding {
             || event.getHand() != InteractionHand.MAIN_HAND || !event.getItemStack().is(Items.SPYGLASS)
             || Math.abs(player.getXRot()) >= 30) return;
         ServerLevel level = player.serverLevel();
-        if (!level.dimension().equals(FarRiftPortal.DIMENSION)) return;
+        boolean far = level.dimension().equals(FarRiftPortal.DIMENSION);
+        if (!far && !level.dimension().equals(Level.OVERWORLD)) return;
         Integer last = GLASS.get(player);
         if (last != null && player.tickCount >= last && player.tickCount - last < 40) return;
         GLASS.put(player, player.tickCount);
+        if (!far) {
+            sightOverworld(player, level);
+            return;
+        }
         if (!nearStockLens(level, player.blockPosition())) {
             player.displayClientMessage(message("no_tower"), true);
             return;
@@ -141,6 +149,38 @@ public final class FarRiftWayfinding {
         }
         DirectionCue.pointArea(player, bestPos, message(best.name()), new DustParticleOptions(best.color(), 1f));
         // Let vanilla actually raise and zoom the spyglass. The existing upward whale gesture is untouched.
+    }
+
+    private static void sightOverworld(ServerPlayer player, ServerLevel level) {
+        var origin = player.blockPosition();
+        // An underground viewer gets no above-ground bearing. Ordinary spyglass zoom always continues.
+        if (!level.canSeeSky(origin)) return;
+        Vec3 look = Vec3.directionFromRotation(0, player.getYRot());
+        double best = .86;
+        BlockPos match = null;
+        VillageWayfinding.Route label = null;
+        int range = Math.min(192, level.getServer().getPlayerList().getViewDistance() * 16);
+        for (var route : VillageWayfinding.routes()) {
+            // Passive cache read only: repeatedly panning with glass cannot queue any searches.
+            var result = Wayfinding.resolve(level, origin, route.target());
+            var at = result.position();
+            boolean confirmed = result.status() == Wayfinding.Status.ENTRANCE
+                || (result.status() == Wayfinding.Status.AREA && result.evidence().equals("generated_structure_area"));
+            if (at == null || !confirmed || !level.dimension().equals(result.dimension())) continue;
+            Vec3 delta = Vec3.atCenterOf(at).subtract(player.position()).multiply(1, 0, 1);
+            if (delta.lengthSqr() < 9 || delta.lengthSqr() > range * range) continue;
+            double alignment = delta.normalize().dot(look);
+            if (alignment <= best) continue;
+            best = alignment;
+            match = at;
+            label = route;
+        }
+        if (match == null) {
+            player.displayClientMessage(message("view_open_land"), true);
+            return;
+        }
+        DirectionCue.pointArea(player, match, Component.translatable(TEXT + "sight_landmark",
+            Component.translatable(label.shortKey())), ParticleTypes.END_ROD);
     }
 
     private static boolean nearStockLens(ServerLevel level, BlockPos center) {

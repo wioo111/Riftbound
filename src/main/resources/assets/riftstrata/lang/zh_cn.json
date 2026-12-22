@@ -648,5 +648,7 @@
   "riftstrata.far_rift_wayfinding.palace": "金色王庭 · 沿陆地绕行",
   "riftstrata.far_rift_wayfinding.village": "青色村落 · 沿陆地绕行",
   "riftstrata.far_rift_wayfinding.whale": "白色鲸骨 · 沿陆地绕行",
-  "riftstrata.far_rift_wayfinding.shipyard": "蓝色船坞 · 沿陆地绕行"
+  "riftstrata.far_rift_wayfinding.shipyard": "蓝色船坞 · 沿陆地绕行",
+  "riftstrata.far_rift_wayfinding.view_open_land": "沿山脊、河岸望一望。镜中还没有可确认的地标。",
+  "riftstrata.far_rift_wayfinding.sight_landmark": "望见地标：%s"
 }
