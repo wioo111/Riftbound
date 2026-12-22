@@ -185,7 +185,8 @@ public final class WhaleSkeletonStructure extends Structure {
             if(expected.equals("barrel")){
                 var n=block.getCompound("nbt");
                 if(n.size()!=2||!n.getString("id").equals("minecraft:barrel")
-                    ||!n.getString("LootTable").equals("minecraft:chests/shipwreck_supply"))return false;
+                    ||(!n.getString("LootTable").equals("minecraft:chests/shipwreck_supply")
+                        &&!n.getString("LootTable").equals("riftstrata:chests/wilderness/whale")))return false;
             }else if(block.contains("nbt"))return false;
         }
         return true;
