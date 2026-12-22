@@ -106,9 +106,10 @@ public final class SummonSensing {
         var cue = Component.translatable(TEXT + format, Component.translatable(TEXT + "target." + target));
         if (target.equals("ancient_waystation"))
             cue = Component.translatable(TEXT + "optional", cue);
-        if (result.status() == Wayfinding.Status.AREA)
+        if (result.status() == Wayfinding.Status.AREA) {
             DirectionCue.pointArea(player, result.position(), cue, ParticleTypes.END_ROD);
-        else DirectionCue.point(player, result.position(), cue, ParticleTypes.END_ROD);
+            Wayfinding.follow(player, id(target));
+        } else DirectionCue.point(player, result.position(), cue, ParticleTypes.END_ROD);
     }
 
     /** Route cues name existing physical traces from the selected templates. No old-world block is edited. */
