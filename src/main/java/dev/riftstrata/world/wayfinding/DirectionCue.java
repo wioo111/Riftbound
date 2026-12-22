@@ -34,6 +34,7 @@ public final class DirectionCue {
 
     private static void point(ServerPlayer player, BlockPos target, Component instruction, ParticleOptions particle,
             SoundEvent sound, boolean precise) {
+        if (player.connection == null || !player.connection.isAcceptingMessages()) return;
         Vec3 delta = Vec3.atCenterOf(target).subtract(player.position());
         String bearing = bearing(delta.x, delta.z);
         String elevation = Math.abs(delta.y) < 4 ? "level" : delta.y > 0 ? "up" : "down";

@@ -38,6 +38,7 @@ public final class BloodNightAmbience {
         if (event.phase != TickEvent.Phase.END || !(event.player instanceof ServerPlayer player)
                 || !player.isAlive() || player.isSpectator() || player.isSleeping()
                 || Math.floorMod(player.tickCount + player.getId(), 120) != 37) return;
+        if (player.connection == null || !player.connection.isAcceptingMessages()) return;
         ServerLevel level = player.serverLevel();
         if (!level.dimension().equals(Level.OVERWORLD)) return;
         var phase = BloodNight.phase(level);
