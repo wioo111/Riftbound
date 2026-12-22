@@ -1,3 +1,5 @@
+> **0.19.1 · 正式发布与真实验收**：已将百工奇术、诸界寻踪、长夜无归整合进一个 JAR，修复实测发现的棱晶弩问题；[补验报告](crafts/QA-0.19.1.zh-CN.md)与[正式 Release](https://github.com/wioo111/Riftstrata/releases/tag/v0.19.1)可查。尚未验收的自然箱正例、完整真人路线等继续循原 Issue 逐项验证，不变更已有历史里程碑。
+
 > **0.19.0 · 百工奇术**：与诸界寻踪和长夜无归统一安装。按审核编号 [117条配方](crafts/recipe-matrix.csv) 和 [47项交互](crafts/interaction-matrix.csv) 落地，不为凑数增加独立系统。
 
 > **0.18.0 · 诸界寻踪 × 长夜无归**：在现有单一模组上增加原版地图与召唤物寻踪、三类村庄、血月、八种异种、一次性床返程与原版场景交互。保留旧进度，细节见[生存补充](world/WAYFINDING_LONG_NIGHT_GUIDE.zh-CN.md)及[验收边界](world/WAYFINDING_LONG_NIGHT_QA.zh-CN.md)。

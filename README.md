@@ -6,7 +6,7 @@ Riftstrata 是 Minecraft Java 的单一生存模组。保留原版采集、战�
 
 在同一个模组中集成原版生存拓展、地图寻踪、血月与荒野异种、生态材料、食品、石材、雷暴、红石、锻造、酿造、考古、战旗和五张完整原创唱片。保留原有十四位 Boss 和生命/魔力成长，所有新内容沿原版器具开拓。
 
-- 下载 [0.19.1 唯一完整安装 JAR](artifacts/riftstrata-0.19.1-complete.jar)（[SHA-256 校验](artifacts/riftstrata-0.19.1-complete.jar.sha256)）。只把这一个 JAR 放进 Minecraft 1.20.1 / Forge 47.3.0 实例的 `mods` 文件夹；无需解压或单独安装 GeckoLib。旧版 JAR 不要混装。
+- 下载 [0.19.1 唯一完整安装 JAR（正式 Release）](https://github.com/wioo111/Riftstrata/releases/download/v0.19.1/riftstrata-0.19.1-complete.jar)（[SHA-256 校验](artifacts/riftstrata-0.19.1-complete.jar.sha256)）。只把这一个 JAR 放进 Minecraft 1.20.1 / Forge 47.3.0 实例的 `mods` 文件夹；无需解压或单独安装 GeckoLib。旧版 JAR 不要混装。
 - [0.19.1 实机补验和修复](docs/crafts/QA-0.19.1.zh-CN.md) · [0.19.0 统一真实验收报告](docs/crafts/QA.zh-CN.md) · [历史 0.19.0 JAR](artifacts/riftstrata-0.19.0-complete.jar)
 - [百工奇术生存指南](docs/crafts/PLAYER_GUIDE.zh-CN.md)
 - [117条审核生产配方及实际证据](docs/crafts/recipe-matrix.csv) · [47项特殊交互](docs/crafts/interaction-matrix.csv)
