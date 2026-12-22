@@ -1134,5 +1134,9 @@
   "riftstrata.summon_sensing.ring_close": [
     "石环就在附近：先补齐两侧缺口，再持碎片点磁石",
     "Ring nearby: repair both gaps, then use a shard on the lodestone"
+  ],
+  "riftstrata.direction_cue.horizontal": [
+    "%s · %s",
+    "%s · %s"
   ]
 }

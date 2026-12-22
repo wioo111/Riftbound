@@ -796,5 +796,6 @@
   "riftstrata.wayfinding.dir.near": "nearby",
   "riftstrata.summon_sensing.pending": "The echo has not returned. Try again in a moment.",
   "riftstrata.summon_sensing.wall": "Find a Nether rock ledge beside lava. Stand safely, then sneak-use on the ledge.",
-  "riftstrata.summon_sensing.ring_close": "Ring nearby: repair both gaps, then use a shard on the lodestone"
+  "riftstrata.summon_sensing.ring_close": "Ring nearby: repair both gaps, then use a shard on the lodestone",
+  "riftstrata.direction_cue.horizontal": "%s · %s"
 }
