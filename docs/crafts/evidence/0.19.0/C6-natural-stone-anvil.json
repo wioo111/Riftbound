@@ -1,0 +1,529 @@
+{
+  "candidate": "6d260198ce8af3f4a4b3f29ae5cd0ddda8e14d0b7a6710d1f26d9418125aa655",
+  "initial_centres": {
+    "-224,272": {
+      "path": "/workspace/scratch/8b668d397669/ln-runtime/crafts3-C6-vein-12001/natural/region/r.-1.0.mca",
+      "header_hex": "",
+      "preexisting": false
+    },
+    "-512,48": {
+      "path": "/workspace/scratch/8b668d397669/ln-runtime/crafts3-C6-vein-12001/natural/region/r.-1.0.mca",
+      "header_hex": "",
+      "preexisting": false
+    },
+    "352,-544": {
+      "path": "/workspace/scratch/8b668d397669/ln-runtime/crafts3-C6-vein-12001/natural/region/r.0.-2.mca",
+      "header_hex": "",
+      "preexisting": false
+    }
+  },
+  "positive": [
+    {
+      "seed": 12001,
+      "world": "natural",
+      "start_chunk": [
+        -14,
+        17
+      ],
+      "structure": "riftstrata:corruption_rift",
+      "old_control": false,
+      "parts": [
+        {
+          "template": "riftstrata:world/corruption/rift_1",
+          "origin": [
+            -224,
+            47,
+            272
+          ],
+          "rotation": "COUNTERCLOCKWISE_90",
+          "vein": [
+            {
+              "local": [
+                12,
+                2,
+                22
+              ],
+              "world": [
+                -202,
+                49,
+                260
+              ],
+              "block": "riftstrata:corruption_rock"
+            },
+            {
+              "local": [
+                13,
+                2,
+                22
+              ],
+              "world": [
+                -202,
+                49,
+                259
+              ],
+              "block": "riftstrata:corruption_rock"
+            },
+            {
+              "local": [
+                14,
+                2,
+                22
+              ],
+              "world": [
+                -202,
+                49,
+                258
+              ],
+              "block": "riftstrata:corruption_rock"
+            },
+            {
+              "local": [
+                13,
+                3,
+                22
+              ],
+              "world": [
+                -202,
+                50,
+                259
+              ],
+              "block": "riftstrata:corruption_rock"
+            },
+            {
+              "local": [
+                14,
+                3,
+                22
+              ],
+              "world": [
+                -202,
+                50,
+                258
+              ],
+              "block": "riftstrata:corruption_rock"
+            },
+            {
+              "local": [
+                15,
+                3,
+                22
+              ],
+              "world": [
+                -202,
+                50,
+                257
+              ],
+              "block": "riftstrata:corruption_rock"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 12001,
+      "world": "natural",
+      "start_chunk": [
+        -32,
+        3
+      ],
+      "structure": "riftstrata:crimson_nest",
+      "old_control": false,
+      "parts": [
+        {
+          "template": "riftstrata:world/corruption/nest_deep_1",
+          "origin": [
+            -512,
+            -36,
+            48
+          ],
+          "rotation": "CLOCKWISE_180",
+          "vein": [
+            {
+              "local": [
+                13,
+                6,
+                5
+              ],
+              "world": [
+                -525,
+                -30,
+                43
+              ],
+              "block": "riftstrata:crimson_rock"
+            },
+            {
+              "local": [
+                14,
+                6,
+                5
+              ],
+              "world": [
+                -526,
+                -30,
+                43
+              ],
+              "block": "riftstrata:crimson_rock"
+            },
+            {
+              "local": [
+                15,
+                6,
+                5
+              ],
+              "world": [
+                -527,
+                -30,
+                43
+              ],
+              "block": "riftstrata:crimson_rock"
+            },
+            {
+              "local": [
+                13,
+                7,
+                5
+              ],
+              "world": [
+                -525,
+                -29,
+                43
+              ],
+              "block": "riftstrata:crimson_rock"
+            },
+            {
+              "local": [
+                14,
+                7,
+                5
+              ],
+              "world": [
+                -526,
+                -29,
+                43
+              ],
+              "block": "riftstrata:crimson_rock"
+            },
+            {
+              "local": [
+                15,
+                8,
+                5
+              ],
+              "world": [
+                -527,
+                -28,
+                43
+              ],
+              "block": "riftstrata:crimson_rock"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 12001,
+      "world": "natural",
+      "start_chunk": [
+        22,
+        -34
+      ],
+      "structure": "riftstrata:abyss_trench",
+      "old_control": false,
+      "parts": [
+        {
+          "template": "riftstrata:abyss/trench_living",
+          "origin": [
+            345,
+            15,
+            -550
+          ],
+          "rotation": "NONE",
+          "vein": [
+            {
+              "local": [
+                18,
+                15,
+                8
+              ],
+              "world": [
+                363,
+                30,
+                -542
+              ],
+              "block": "riftstrata:abyss_rock"
+            },
+            {
+              "local": [
+                19,
+                15,
+                8
+              ],
+              "world": [
+                364,
+                30,
+                -542
+              ],
+              "block": "riftstrata:abyss_rock"
+            },
+            {
+              "local": [
+                20,
+                15,
+                8
+              ],
+              "world": [
+                365,
+                30,
+                -542
+              ],
+              "block": "riftstrata:abyss_rock"
+            },
+            {
+              "local": [
+                18,
+                14,
+                8
+              ],
+              "world": [
+                363,
+                29,
+                -542
+              ],
+              "block": "riftstrata:abyss_rock"
+            },
+            {
+              "local": [
+                19,
+                14,
+                8
+              ],
+              "world": [
+                364,
+                29,
+                -542
+              ],
+              "block": "riftstrata:abyss_rock"
+            },
+            {
+              "local": [
+                20,
+                14,
+                8
+              ],
+              "world": [
+                365,
+                29,
+                -542
+              ],
+              "block": "riftstrata:abyss_rock"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "old_controls": [
+    {
+      "seed": 12001,
+      "world": "natural",
+      "start_chunk": [
+        22,
+        -34
+      ],
+      "structure": "riftstrata:abyss_trench",
+      "old_control": true,
+      "parts": [
+        {
+          "template": "riftstrata:abyss/trench_living",
+          "origin": [
+            345,
+            15,
+            -550
+          ],
+          "rotation": "NONE",
+          "vein": [
+            {
+              "local": [
+                18,
+                15,
+                8
+              ],
+              "world": [
+                363,
+                30,
+                -542
+              ],
+              "block": "minecraft:cobbled_deepslate"
+            },
+            {
+              "local": [
+                19,
+                15,
+                8
+              ],
+              "world": [
+                364,
+                30,
+                -542
+              ],
+              "block": "minecraft:tuff"
+            },
+            {
+              "local": [
+                20,
+                15,
+                8
+              ],
+              "world": [
+                365,
+                30,
+                -542
+              ],
+              "block": "minecraft:cobbled_deepslate"
+            },
+            {
+              "local": [
+                18,
+                14,
+                8
+              ],
+              "world": [
+                363,
+                29,
+                -542
+              ],
+              "block": "minecraft:cobbled_deepslate"
+            },
+            {
+              "local": [
+                19,
+                14,
+                8
+              ],
+              "world": [
+                364,
+                29,
+                -542
+              ],
+              "block": "minecraft:cobbled_deepslate"
+            },
+            {
+              "local": [
+                20,
+                14,
+                8
+              ],
+              "world": [
+                365,
+                29,
+                -542
+              ],
+              "block": "minecraft:tuff"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 2029,
+      "world": "natural",
+      "start_chunk": [
+        83,
+        -118
+      ],
+      "structure": "riftstrata:corruption_rift",
+      "old_control": true,
+      "parts": [
+        {
+          "template": "riftstrata:world/corruption/rift_0",
+          "origin": [
+            1328,
+            38,
+            -1888
+          ],
+          "rotation": "CLOCKWISE_90",
+          "vein": [
+            {
+              "local": [
+                12,
+                2,
+                22
+              ],
+              "world": [
+                1306,
+                40,
+                -1876
+              ],
+              "block": "minecraft:deepslate"
+            },
+            {
+              "local": [
+                13,
+                2,
+                22
+              ],
+              "world": [
+                1306,
+                40,
+                -1875
+              ],
+              "block": "minecraft:deepslate"
+            },
+            {
+              "local": [
+                14,
+                2,
+                22
+              ],
+              "world": [
+                1306,
+                40,
+                -1874
+              ],
+              "block": "minecraft:deepslate"
+            },
+            {
+              "local": [
+                13,
+                3,
+                22
+              ],
+              "world": [
+                1306,
+                41,
+                -1875
+              ],
+              "block": "minecraft:deepslate"
+            },
+            {
+              "local": [
+                14,
+                3,
+                22
+              ],
+              "world": [
+                1306,
+                41,
+                -1874
+              ],
+              "block": "minecraft:deepslate"
+            },
+            {
+              "local": [
+                15,
+                3,
+                22
+              ],
+              "world": [
+                1306,
+                41,
+                -1873
+              ],
+              "block": "minecraft:deepslate"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
