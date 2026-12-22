@@ -37,6 +37,10 @@ def main():
             for x in range(4,11):
                 assert contents(b.blocks,(x,y,21))==VARIANTS[kind][1]
         assert contents(b.blocks,VIEW["road"])=="air"
+        assert contents(b.blocks,(4,6,12))=="bell"
+        assert contents(b.blocks,(4,5,12)).endswith("_planks") or contents(b.blocks,(4,5,12))==VARIANTS[kind][1]
+        assert contents(b.blocks,(4,6,11))=="air"
+        assert contents(b.blocks,(4,7,11))=="air"
         assert contents(b.blocks,VIEW["grave_door"])=="iron_door"
         assert contents(b.blocks,(7,2,17))=="iron_door"
         assert contents(b.blocks,(7,0,17))=="chiseled_stone_bricks"

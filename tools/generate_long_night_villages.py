@@ -90,6 +90,8 @@ def author(kind):
         b.box((x,10,14),(x,15,14),wall)
     b.box((4,15,11),(7,15,14),wall)
     light(b,(5,6,12))
+    block(b,(4,6,12),"bell",{"attachment":"floor","facing":"north","powered":"false"},
+          {"id":n.T("minecraft:bell")})
     # Church crypt: reversible straight descent from landing, retaining a clear return path.
     # A local four-block floor opening and stairs double as the way out.
     # Existing neighboring fluid can refill template air; an authored casing
