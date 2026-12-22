@@ -156,9 +156,10 @@ public final class WayfindingObserver {
     }
 
     private static boolean inWindow(Swim t,BlockPos p) {
+        // Diving bells can require passing below the landing and swimming back up beside it.
         return p.getX()>=Math.min(t.from.getX(),t.to.getX())-4 && p.getX()<=Math.max(t.from.getX(),t.to.getX())+4
             && p.getZ()>=Math.min(t.from.getZ(),t.to.getZ())-4 && p.getZ()<=Math.max(t.from.getZ(),t.to.getZ())+4
-            && p.getY()>=Math.min(t.from.getY(),t.to.getY())-2 && p.getY()<=Math.max(t.from.getY(),t.to.getY())+2;
+            && p.getY()>=Math.min(t.from.getY(),t.to.getY())-6 && p.getY()<=Math.max(t.from.getY(),t.to.getY())+2;
     }
 
     private static BlockState present(Swim t,BlockPos p) {
