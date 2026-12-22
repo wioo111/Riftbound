@@ -102,6 +102,12 @@ def main():
     body = wing[wing.index("public InteractionResultHolder<ItemStack> use("):wing.index("private static String wingRefusal(")]
     assert body.index("isOnCooldown(this)") < body.index("if (spell == Spell.WING)") < body.index("PlayerProgression.cast(")
     assert body.count("displayClientMessage(Component.translatable(refusal), true)") == 1
+    assert body.count("() -> PlayerProgression.wingReady(caster)") == 1
+    helper = wing[wing.index("private static String wingRefusal("):wing.index("private void launch(")]
+    assert helper.index("if (grounded)") < helper.index("ready.getAsBoolean()")
+    assert helper.count("ready.getAsBoolean()") == 1
+    current_guide = (ROOT/"docs/PLAYER_GUIDE.zh-CN.md").read_text(encoding="utf8")
+    assert "所在格上方连续十五格都是水" in current_guide and "所在方块及其正上方十五格" not in current_guide
     wing_keys = re.findall(r'return "(riftstrata\.progression\.wing_[a-z]+)"', wing)
     assert [k.split("_")[-1] for k in wing_keys] == ["mounted", "water", "flying", "ground", "spent"]
     assert set(wing_keys) <= zh.keys()

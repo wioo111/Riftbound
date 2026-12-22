@@ -1,6 +1,7 @@
 package dev.riftstrata.progression;
 
 import java.util.List;
+import java.util.function.BooleanSupplier;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
@@ -66,7 +67,7 @@ final class SpellItem extends Item {
         if (player instanceof ServerPlayer caster) {
             if (spell == Spell.WING) {
                 String refusal = wingRefusal(caster.onGround(), caster.isInWaterOrBubble(), caster.isPassenger(),
-                    caster.getAbilities().flying, PlayerProgression.wingReady(caster));
+                    caster.getAbilities().flying, () -> PlayerProgression.wingReady(caster));
                 if (refusal != null) {
                     caster.displayClientMessage(Component.translatable(refusal), true);
                     return InteractionResultHolder.fail(stack);
@@ -115,13 +116,13 @@ final class SpellItem extends Item {
     }
 
     private static String wingRefusal(boolean grounded, boolean inWater, boolean mounted,
-                                      boolean flying, boolean ready) {
+                                      boolean flying, BooleanSupplier ready) {
         // Resolve movement-mode restrictions before suggesting a jump; report one cause at a time.
         if (mounted) return "riftstrata.progression.wing_mounted";
         if (inWater) return "riftstrata.progression.wing_water";
         if (flying) return "riftstrata.progression.wing_flying";
         if (grounded) return "riftstrata.progression.wing_ground";
-        if (!ready) return "riftstrata.progression.wing_spent";
+        if (!ready.getAsBoolean()) return "riftstrata.progression.wing_spent";
         return null;
     }
 
