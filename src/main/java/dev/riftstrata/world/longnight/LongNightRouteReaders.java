@@ -46,10 +46,8 @@ public final class LongNightRouteReaders {
         var found=LongNightVillages.siteAt(level,pos);
         if (found.isEmpty()) return;
         var site=found.get();
-        SignBlockEntity board=null;
         if (existing instanceof SignBlockEntity sign && pos.equals(site.anchor(LongNightVillages.SIGN))) {
             if (!stockBoard(sign)) return;
-            board=sign;
         } else if (!pos.equals(site.anchor(LongNightVillages.LECTERN)) || !state.is(Blocks.LECTERN)
                 || state.getValue(LecternBlock.HAS_BOOK)) return;
         var target=site.id().equals(LongNightVillages.LOST)?OLD_RAILS :
@@ -60,11 +58,8 @@ public final class LongNightRouteReaders {
         var chart=VillageWayfinding.chart(level,pos,target);
         if (chart.isPresent()) {
             var anchor=chart.get().anchor();
-            if (board!=null && level.mayInteract(player,pos)) {
-                var old=board.getFrontText();
-                board.setText(old.setMessage(0,Component.literal(VillageWayfinding.RESERVED_SIGN)),true);
-                if (!VillageWayfinding.refreshReservedSign(level,pos,pos,target)) board.setText(old,true);
-            }
+            // The physical board labels the village. Route evidence can expire when terrain
+            // changes, so only the player's current interaction gets the dynamic direction.
             player.displayClientMessage(Component.translatable("riftstrata.wayfinding.entrance",direction(pos,anchor)),true);
         } else {
             player.displayClientMessage(VillageWayfinding.areaLead(level,pos,target),true);
