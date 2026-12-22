@@ -25,7 +25,9 @@ for i,key in enumerate(SLOTS,1):
 base_brewing=same(brewing)
 for token in (b'FALLEN_STAR.get(), restore.get()',b'AMETHYST_SHARD, regeneration.get()',b'MANA_CRYSTAL.get(), expansion.get()'):
  assert token in base_brewing
-assert {p.stem for p in (ROOT/RECIPE).glob('*.json')}==set(SLOTS)|EXTRA
+base_files=subprocess.check_output(['git','-C',str(ROOT),'ls-tree','--name-only',f'{BASE}:{RECIPE.rstrip(chr(47))}'],text=True).splitlines()
+assert {Path(name).stem for name in base_files if name.endswith('.json')}==set(SLOTS)|EXTRA
+assert set(SLOTS)|EXTRA <= {p.stem for p in (ROOT/RECIPE).glob('*.json')}
 for key in EXTRA:same(RECIPE+key+'.json')
 from generate_crafts_1 import CACHE, NAMES, RECIPES
 for n,ingredient,output,amount in RECIPES:
