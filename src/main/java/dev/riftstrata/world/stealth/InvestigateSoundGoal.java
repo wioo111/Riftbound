@@ -3,6 +3,8 @@ package dev.riftstrata.world.stealth;
 import java.util.EnumSet;
 import java.util.function.Consumer;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.level.pathfinder.Path;
@@ -111,8 +113,29 @@ public final class InvestigateSoundGoal extends Goal {
     }
 
     private boolean moveNear(BlockPos destination, double speed, int tolerance) {
-        if (!mob.level().hasChunkAt(destination)) return false;
-        Path path = mob.getNavigation().createPath(destination, tolerance);
+        if (!(mob.level() instanceof ServerLevel level) || !level.hasChunkAt(destination)) return false;
+        if (level.getBlockState(destination).getCollisionShape(level, destination).isEmpty()) {
+            Path direct = mob.getNavigation().createPath(destination, tolerance);
+            if (direct != null && direct.canReach() && mob.getNavigation().moveTo(direct, speed)) return true;
+        }
+        // Projectile impacts identify the struck block, not a walkable cell. Vanilla ground
+        // navigation moves a solid destination upward, which may leave a two-block wall unreachable.
+        // Ask for one path to a small set of actual approaches at the impact and one block below it.
+        if (tolerance < 2) return false;
+        var approaches = new java.util.LinkedHashSet<BlockPos>();
+        for (int below = 0; below <= 1; below++) {
+            for (Direction side : Direction.Plane.HORIZONTAL) {
+                BlockPos feet = destination.below(below).relative(side);
+                var chunk = level.getChunkSource().getChunkNow(feet.getX() >> 4, feet.getZ() >> 4);
+                if (chunk == null || level.isOutsideBuildHeight(feet.below()) || level.isOutsideBuildHeight(feet.above())
+                        || !level.getWorldBorder().isWithinBounds(feet)
+                        || !chunk.getBlockState(feet).isAir() || !chunk.getBlockState(feet.above()).isAir()
+                        || !chunk.getBlockState(feet.below()).isFaceSturdy(level, feet.below(), Direction.UP)) continue;
+                approaches.add(feet);
+            }
+        }
+        if (approaches.isEmpty()) return false;
+        Path path = mob.getNavigation().createPath(approaches, 0);
         return path != null && path.canReach() && mob.getNavigation().moveTo(path, speed);
     }
 
