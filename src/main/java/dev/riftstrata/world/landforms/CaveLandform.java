@@ -86,7 +86,7 @@ final class CaveLandform extends Feature<NoneFeatureConfiguration> {
 
 
     private static int crown(int x, int z) {
-        return x == 2 || x == 13 || z == 2 || z == 10 ? 3 : 5;
+        return CrystalRoomShape.originalCrown(x, z);
     }
 
     private static boolean cavity(int x, int y, int z) {
@@ -145,9 +145,9 @@ final class CaveLandform extends Feature<NoneFeatureConfiguration> {
     }
 
     private boolean build(WorldGenLevel level, BlockPos base, int facing) {
-
+        boolean gallery = CrystalRoomShape.gallery(base.getX() >> 4, base.getZ() >> 4, base.getY());
         for (int x = 2; x <= 13; x++) for (int z = 2; z <= 10; z++) {
-            int crown = crown(x, z);
+            int crown = lake ? crown(x, z) : CrystalRoomShape.crown(gallery, x, z);
             for (int y = 1; y <= crown; y++)
                 level.setBlock(at(base, facing, x, y, z), Blocks.CAVE_AIR.defaultBlockState(), 2);
         }
@@ -161,12 +161,23 @@ final class CaveLandform extends Feature<NoneFeatureConfiguration> {
 
         for (int z = 3; z <= 9; z += 3) for (int x : new int[]{3, 12}) {
             level.setBlock(at(base, facing, x, 0, z), Blocks.CALCITE.defaultBlockState(), 2);
-            level.setBlock(at(base, facing, x, 1, z), Blocks.AMETHYST_BLOCK.defaultBlockState(), 2);
-            level.setBlock(at(base, facing, x, 2, z), Blocks.AMETHYST_CLUSTER.defaultBlockState()
+            int support = lake ? 1 : CrystalRoomShape.crystalBaseHeight(gallery, x, z);
+            for (int y = 1; y <= support; y++)
+                level.setBlock(at(base, facing, x, y, z), Blocks.AMETHYST_BLOCK.defaultBlockState(), 2);
+            level.setBlock(at(base, facing, x, support + 1, z), Blocks.AMETHYST_CLUSTER.defaultBlockState()
                 .setValue(AmethystClusterBlock.FACING, Direction.UP), 2);
         }
-        for (int z : new int[]{4, 9})
-            level.setBlock(at(base, facing, 8, 4, z), Blocks.SHROOMLIGHT.defaultBlockState(), 2);
+        for (int z : new int[]{4, 9}) {
+            if (lake) level.setBlock(at(base, facing, 8, 4, z), Blocks.SHROOMLIGHT.defaultBlockState(), 2);
+            else {
+                // Both inset ribs and two existing-size lamps replace cells the old mask already cut.
+                int x = CrystalRoomShape.lightWall(gallery, z);
+                level.setBlock(at(base, facing, x, 0, z), Blocks.CALCITE.defaultBlockState(), 2);
+                level.setBlock(at(base, facing, x, 1, z), Blocks.CALCITE.defaultBlockState(), 2);
+                level.setBlock(at(base, facing, x, 2, z), Blocks.SHROOMLIGHT.defaultBlockState(), 2);
+                level.setBlock(at(base, facing, x, 3, z), Blocks.TUFF.defaultBlockState(), 2);
+            }
+        }
 
         if (lake) {
             // Fill after carving. All horizontal neighbors at either water level are solid rock
