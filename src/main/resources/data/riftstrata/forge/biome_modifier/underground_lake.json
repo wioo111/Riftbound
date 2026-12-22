@@ -1,0 +1,6 @@
+{
+  "type": "forge:add_features",
+  "biomes": "#minecraft:is_overworld",
+  "features": "riftstrata:underground_lake",
+  "step": "underground_decoration"
+}

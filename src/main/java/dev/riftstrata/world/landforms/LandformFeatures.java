@@ -14,6 +14,7 @@ public final class LandformFeatures {
         DeferredRegister.create(ForgeRegistries.Keys.BIOME_MODIFIER_SERIALIZERS, "riftstrata");
     static {
         FEATURES.register("crystal_cavern", () -> new CaveLandform(false));
+        FEATURES.register("underground_lake", UndergroundLake::new);
         FEATURES.register("obsidian_rift", ObsidianRift::new);
         FEATURES.register("fluorescent_forest", FluorescentGlade::new);
         FEATURES.register("glacier_cave", GlacierCave::new);
