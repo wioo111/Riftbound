@@ -1,0 +1,15 @@
+{
+  "exit": 0,
+  "results": [
+    "LN18_DISK_ASSERT 1 normal native ServerPlayer sleep 1",
+    "LN18_DISK_ASSERT 2 normal native ServerPlayer sleep 2",
+    "LN18_DISK_ASSERT 3 normal native ServerPlayer sleep 3",
+    "LN18_DISK_ASSERT 4 production onTick stored 3 prior real sleeps",
+    "LN18_DISK_SEEDED 4"
+  ],
+  "sha256": {
+    "observer-console.log": "6a5da5cdc4b0c7e7cb684415eedffc63c09148e73a8cf7c6fa273b8c0d78d3ce",
+    "longnightefdisk-r2.jar": "7e0781100b326648e414363982ce8cfdde837d55f369e178e893fb4646acd666",
+    "riftstrata-0.18.0-complete.jar": "47510317c2371bc74e57151e179a0e62972efecaf1712133b1df9b79025ef2c5"
+  }
+}
