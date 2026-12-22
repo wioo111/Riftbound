@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "name": "minecraft:chests/igloo_chest"
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "name": "riftstrata_crafts_record_snowline",
+      "conditions": [
+        {
+          "condition": "minecraft:random_chance",
+          "chance": 0.15
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "riftstrata:record_snowline"
+        }
+      ]
+    }
+  ]
+}

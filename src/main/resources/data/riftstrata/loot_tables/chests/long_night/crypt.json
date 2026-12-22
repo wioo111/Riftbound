@@ -9,6 +9,22 @@
           "name": "minecraft:chests/abandoned_mineshaft"
         }
       ]
+    },
+    {
+      "rolls": 1,
+      "name": "riftstrata_crafts_record_last_bell",
+      "conditions": [
+        {
+          "condition": "minecraft:random_chance",
+          "chance": 0.15
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "riftstrata:record_last_bell"
+        }
+      ]
     }
   ]
 }
