@@ -79,7 +79,7 @@ def execute(log,cold):
                 tickets(True,vx,vz,16)
                 action('save-all flush','Saved the game')
                 probe(vx,vz)
-                probe(vx,vz,dimension='nether')
+                probe(vx,vz,dimension='the_nether')
                 probe(vx,vz,target='not_a_known_target')
                 tickets(False,vx,vz,16)
                 tickets(True,rx,rz,32)
