@@ -650,5 +650,7 @@
   "riftstrata.direction_cue.here": "here",
   "riftstrata.direction_cue.level": "on this level",
   "riftstrata.direction_cue.up": "above",
-  "riftstrata.direction_cue.down": "below"
+  "riftstrata.direction_cue.down": "below",
+  "riftstrata.blood_ambience.empty_tower": "An echo in the empty tower; old boards creak.",
+  "riftstrata.blood_ambience.quiet_homes": "The villagers are abed. The houses fall quiet."
 }
