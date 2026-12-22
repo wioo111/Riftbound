@@ -1,0 +1,36 @@
+"""Prove the authored routes stay connected after rebuilding the three village pieces."""
+import gzip
+import json
+from generate_long_night_villages import author, products, CAPS, VARIANTS, VIEW, ROOT
+
+def contents(blocks,p):
+    return blocks.get(p,("unwritten",))[0]
+def clear(blocks,x,y,z):
+    for dy in (1,2): assert contents(blocks,(x,y+dy,z))=="air", (x,y,z,dy)
+def main():
+    for kind in VARIANTS:
+        b,e=author(kind)
+        for x in range(34):
+            y=min(5,x,33-x)
+            assert contents(b.blocks,(x,y,1)) in {"coarse_dirt","stone_brick_stairs",VARIANTS[kind][1]}
+            clear(b.blocks,x,y,1)
+        for z in range(10,16):
+            y=5-(z-10)
+            assert contents(b.blocks,(6,y,z))!="air"
+            clear(b.blocks,6,y,z)
+        for x in (5,12,21,26):
+            for z in range(4,11):
+                assert contents(b.blocks,(x,5,z))!="air"
+                assert contents(b.blocks,(x,6,z))=="air"
+                assert contents(b.blocks,(x,7,z))=="air"
+        assert contents(b.blocks,VIEW["road"])=="air"
+        for key,p in CAPS.items():
+            if key=="crypt": continue
+            assert contents(b.blocks,p)=="barrel", (kind,key)
+        assert [sum(item["nbt"][1]["id"][1]=="minecraft:villager" for item in e)]==[{"declining_village":2,"lost_village":0,"cursed_village":3}[kind]]
+    for path,payload in products().items():
+        old=(ROOT/path).read_bytes()
+        if path.endswith(".nbt"): assert gzip.decompress(old)==gzip.decompress(payload)
+        else: assert json.loads(old)==json.loads(payload)
+    print("PASS: all variants; 102 dry road stations, 18 two-height crypt stations, 84 spur stations, template/table determinism")
+if __name__=="__main__": main()
