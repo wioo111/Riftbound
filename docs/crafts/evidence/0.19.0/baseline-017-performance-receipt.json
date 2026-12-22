@@ -1,0 +1,9 @@
+{
+  "version_file": "riftstrata-0.17.0-complete.jar",
+  "sha256": "f088ce132888ad69b965c19480be93f325c67557d6bb61383894031ad972bd99",
+  "sample": [
+    "LN_PERF_SAMPLE count=400 mean_ms=15.1019 p95_ms=56.7586 max_ms=290.1603 used_heap_peak_mib=1311.48 overworld_loaded=2209 avg_ms_from_server=15.0627"
+  ],
+  "exit": 0,
+  "log": "bb66ca4346c816fdccd749d11598b4c4a747dfe5eb0aa3f0c04ee0583f369497"
+}
