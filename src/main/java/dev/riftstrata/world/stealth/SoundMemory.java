@@ -115,7 +115,7 @@ public final class SoundMemory implements GameEventListener {
         return p.isCrouching() || QUIET_BELL.equals(ForgeRegistries.ITEMS.getKey(p.getOffhandItem().getItem()));
     }
 
-    private static boolean occludedByWool(ServerLevel level, Vec3 from, Vec3 to) {
+    public static boolean occludedByWool(ServerLevel level, Vec3 from, Vec3 to) {
         // Vanilla's six almost-coincident center rays avoid leaking through voxel seams.
         Vec3 a = Vec3.atCenterOf(BlockPos.containing(from)), b = Vec3.atCenterOf(BlockPos.containing(to));
         for (Direction d : Direction.values()) {
