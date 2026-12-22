@@ -20,7 +20,6 @@ MODELS = {
     "shriek_wraith": ("Shrieking Revenant", "尖啸亡灵", "494d4e c0b5a0 28272b 615c65 cfaa9c", 262, "veil",31, 30, "A hollow shriek", "空腔尖啸"),
 }
 ZERO = [0,0,0]
-OLD_ASSET = pipeline.ASSET
 
 def rig_for(identifier,palette,h,windup):
     g=Rig(identifier,palette)
