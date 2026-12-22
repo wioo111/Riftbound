@@ -117,7 +117,8 @@ def author(kind):
     # Own headspace above the last step, even at a rising terrain seam.
     b.box((6,2,15),(6,3,16),"air")
     cache(b,(7,2,19),"crypt")
-    light(b,(5,2,18))
+    # Full light block cannot hold the natural water a lantern would trap under sea level.
+    block(b,(5,1,18),"sea_lantern")
     # This iron door leads only to a side vault; the main route and crypt barrel stay open.
     b.box((7,0,16),(9,0,18),wall)
     b.box((7,1,16),(9,3,16),wall)
