@@ -53,6 +53,36 @@ public final class Crafts288Observer {
         }
         return got;
     }
+    static ItemStack route(ServerLevel l, BlockPos anchor) {
+        var map=MapItem.create(l,anchor.getX(),anchor.getZ(),(byte)2,true,true);
+        MapItemSavedData.addTargetDecoration(map,anchor,"+",MapDecoration.Type.TARGET_X);
+        var proof=map.getOrCreateTagElement(VillageWayfinding.MAP_TAG);
+        proof.putString("target","riftstrata:corruption_ravine");
+        proof.putString("dimension",l.dimension().location().toString());
+        proof.putLong("anchor",anchor.asLong());
+        return map;
+    }
+
+    private static void rechart(ServerLevel l,CartographyTableMenu menu,net.minecraft.world.entity.player.Player p) {
+        var old=new BlockPos(512,62,0);
+        var knownNew=new BlockPos(640,68,0);
+        var obstruction=new BlockPos(544,71,0);
+        var interrupted=route(l,obstruction);
+        check(take(menu,p,interrupted,new ItemStack(Items.COMPASS),false).isEmpty()
+                && menu.getSlot(0).hasItem() && menu.getSlot(1).hasItem(),"I19 saved obstruction (not demolition) refuses replacement/cost");
+        var issued=route(l,old);
+        var first=take(menu,p,issued.copy(),new ItemStack(Items.COMPASS),false);
+        check(first.is(Items.FILLED_MAP) && !MapItem.getMapId(first).equals(MapItem.getMapId(issued))
+                && first.getTagElement(VillageWayfinding.MAP_TAG).getLong("anchor")==knownNew.asLong()
+                && !menu.getSlot(0).hasItem() && !menu.getSlot(1).hasItem(),"I19 observed-demolition fixture same target, one cost and exact different anchor");
+        var id=MapItem.getMapId(first);
+        var second=take(menu,p,issued.copy(),new ItemStack(Items.COMPASS),false);
+        check(second.is(Items.FILLED_MAP) && id.equals(MapItem.getMapId(second))
+                && ItemStack.isSameItemSameTags(first,second),"I19 old map copy reuses exact replacement map id and proof");
+        check(issued.getTagElement(VillageWayfinding.MAP_TAG).getLong("anchor")==old.asLong(),"I19 old held map stays unchanged");
+        System.out.println("CRAFTS288 RECHART_IDS original="+MapItem.getMapId(issued)+" replacement="+id);
+    }
+
     static void run(ServerLevel l,BlockPos desk) {
         var p=FakePlayerFactory.get(l,new GameProfile(UUID.fromString("d4fd359e-1ce8-4919-aa74-6475d01d0288"),"Crafts288Synthetic"));
         p.moveTo(desk.getX()+.5,desk.getY()+1,desk.getZ()+.5);
@@ -105,6 +135,7 @@ public final class Crafts288Observer {
             check(results.size()>=3,"actual BrushableBlockEntity "+site+" outcomes "+results);
         }
         check(total==960,"single-item results, no false-chart roll in synthetic fixture");
+        if (Boolean.getBoolean("riftstrata.qa288.rechart")) rechart(l,menu,p);
         System.out.println("CRAFTS288 DONE");
     }
 }
