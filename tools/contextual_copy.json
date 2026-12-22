@@ -1138,5 +1138,13 @@
   "riftstrata.direction_cue.horizontal": [
     "%s · %s",
     "%s · %s"
+  ],
+  "riftstrata.far_rift_wayfinding.view_open_land": [
+    "沿山脊、河岸望一望。镜中还没有可确认的地标。",
+    "Scan ridgelines and riverbanks. No landmark can be confirmed yet."
+  ],
+  "riftstrata.far_rift_wayfinding.sight_landmark": [
+    "望见地标：%s",
+    "Landmark in view: %s"
   ]
 }

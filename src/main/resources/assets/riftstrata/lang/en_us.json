@@ -843,5 +843,7 @@
   "riftstrata.nighttool.hint.lantern": "Sneak-use in the air to reveal nearby spirits.",
   "riftstrata.nighttool.hint.clock": "Sneak-use to listen for the night’s omen.",
   "riftstrata.nighttool.hint.candle": "Newly lit candles briefly ward off nearby spirits.",
-  "riftstrata.nighttool.hint.spyglass": "Hold your gaze on a landmark to read its trail."
+  "riftstrata.nighttool.hint.spyglass": "Hold your gaze on a landmark to read its trail.",
+  "riftstrata.far_rift_wayfinding.view_open_land": "Scan ridgelines and riverbanks. No landmark can be confirmed yet.",
+  "riftstrata.far_rift_wayfinding.sight_landmark": "Landmark in view: %s"
 }

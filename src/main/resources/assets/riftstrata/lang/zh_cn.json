@@ -843,5 +843,7 @@
   "riftstrata.nighttool.hint.lantern": "潜行朝空中举灯，照出附近虚灵。",
   "riftstrata.nighttool.hint.clock": "潜行右击，听听今夜的预兆。",
   "riftstrata.nighttool.hint.candle": "刚点燃时，可短暂驱开附近虚灵。",
-  "riftstrata.nighttool.hint.spyglass": "望向地标片刻，辨认它的踪迹。"
+  "riftstrata.nighttool.hint.spyglass": "望向地标片刻，辨认它的踪迹。",
+  "riftstrata.far_rift_wayfinding.view_open_land": "沿山脊、河岸望一望。镜中还没有可确认的地标。",
+  "riftstrata.far_rift_wayfinding.sight_landmark": "望见地标：%s"
 }
