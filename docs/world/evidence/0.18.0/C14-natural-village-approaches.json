@@ -1,0 +1,106 @@
+{
+  "seed": 2029,
+  "scope": "raw native terrain geometry, no player walking simulation",
+  "selected_by_c14_local_west": {
+    "traversable_block_samples": 174,
+    "local_path": [],
+    "world_path": []
+  },
+  "locally_reachable_east": {
+    "traversable_block_samples": 114,
+    "local_path": [
+      [
+        33,
+        1,
+        1
+      ],
+      [
+        33,
+        1,
+        0
+      ],
+      [
+        33,
+        1,
+        -1
+      ],
+      [
+        33,
+        1,
+        -2
+      ],
+      [
+        33,
+        1,
+        -3
+      ],
+      [
+        33,
+        1,
+        -4
+      ],
+      [
+        33,
+        0,
+        -5
+      ],
+      [
+        33,
+        0,
+        -6
+      ],
+      [
+        33,
+        0,
+        -7
+      ]
+    ],
+    "world_path": [
+      [
+        735,
+        139,
+        255
+      ],
+      [
+        735,
+        139,
+        256
+      ],
+      [
+        735,
+        139,
+        257
+      ],
+      [
+        735,
+        139,
+        258
+      ],
+      [
+        735,
+        139,
+        259
+      ],
+      [
+        735,
+        139,
+        260
+      ],
+      [
+        735,
+        138,
+        261
+      ],
+      [
+        735,
+        138,
+        262
+      ],
+      [
+        735,
+        138,
+        263
+      ]
+    ]
+  }
+}
