@@ -360,8 +360,13 @@ public final class FarRiftPortal {
         p.teleportTo(target, at.getX()+.5, at.getY(), at.getZ()+.5, p.getYRot(), p.getXRot());
         if (p.serverLevel().dimension().equals(target.dimension())) {
             data.remove("pending");
-            if (target.dimension().equals(Level.OVERWORLD) && !data.getString("phase").equals(KEYLESS_SPAWN))
-                data.putBoolean("pair", false);
+            if (target.dimension().equals(Level.OVERWORLD)) {
+                var phase = data.getString("phase");
+                if (!phase.equals(KEYLESS_SPAWN)) data.putBoolean("pair", false);
+                // A return that safely lands at the emergency destination still ends this journey.
+                if (!phase.equals("enter") && data.contains("gate", net.minecraft.nbt.Tag.TAG_LONG))
+                    dev.riftstrata.encounter.RiftResonance.closed(target, BlockPos.of(data.getLong("gate")));
+            }
             p.fallDistance = 0;
             tell(p, "fallback");
         }
