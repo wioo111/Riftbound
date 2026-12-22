@@ -954,5 +954,97 @@
   "riftstrata.direction_cue.down": [
     "往下",
     "below"
+  ],
+  "riftstrata.summon_sensing.tooltip": [
+    "潜行对空使用：感应线索",
+    "Sneak-use in air to sense a lead"
+  ],
+  "riftstrata.summon_sensing.sky": [
+    "夜里找露天处，抬头对空使用。",
+    "Find open sky at night; look up and use normally."
+  ],
+  "riftstrata.summon_sensing.end": [
+    "赴末地，用黑曜石和紫珀块搭祭台。",
+    "In the End, build an altar of obsidian and purpur."
+  ],
+  "riftstrata.summon_sensing.overworld": [
+    "这里没有回应。回主世界再试。",
+    "No answer here. Try again in the Overworld."
+  ],
+  "riftstrata.summon_sensing.entrance": [
+    "寻得入口：%s",
+    "Entrance found: %s"
+  ],
+  "riftstrata.summon_sensing.area": [
+    "只感到大致方位：%s",
+    "Area only: %s"
+  ],
+  "riftstrata.summon_sensing.optional": [
+    "%s · 驿站并非召唤所必需",
+    "%s · A station is optional"
+  ],
+  "riftstrata.summon_sensing.target.snow_fields": [
+    "雪地",
+    "snowfields"
+  ],
+  "riftstrata.summon_sensing.fallback.snow_fields": [
+    "沿雪线查找，附近没有可靠回声。",
+    "Follow the snowline; no reliable echo nearby."
+  ],
+  "riftstrata.summon_sensing.target.highlands": [
+    "高地",
+    "highlands"
+  ],
+  "riftstrata.summon_sensing.fallback.highlands": [
+    "找能看见天空的高处，这里没有可靠回声。",
+    "Look for high ground under open sky; no reliable echo here."
+  ],
+  "riftstrata.summon_sensing.target.swamp": [
+    "沼泽",
+    "swamp"
+  ],
+  "riftstrata.summon_sensing.fallback.swamp": [
+    "沿低洼湿地找沼泽，这里没有可靠回声。",
+    "Look for wet lowlands; no reliable echo here."
+  ],
+  "riftstrata.summon_sensing.target.corruption_ravine": [
+    "腐化裂谷",
+    "Corruption ravine"
+  ],
+  "riftstrata.summon_sensing.fallback.corruption_ravine": [
+    "寻找裸露的紫岩，或向村里的制图师问路。",
+    "Look for exposed purple rock or ask a village cartographer."
+  ],
+  "riftstrata.summon_sensing.target.crimson_nest": [
+    "猩红巢域",
+    "Crimson nest"
+  ],
+  "riftstrata.summon_sensing.fallback.crimson_nest": [
+    "留意赤色岩脉，或向村里的制图师问路。",
+    "Look for red veins or ask a village cartographer."
+  ],
+  "riftstrata.summon_sensing.target.deep_sea_trench": [
+    "深海海沟",
+    "deep-sea trench"
+  ],
+  "riftstrata.summon_sensing.fallback.deep_sea_trench": [
+    "先找开阔深洋与水面浮标；下潜要留足换气时间。",
+    "Look for open deep ocean and surface markers. Leave time to breathe."
+  ],
+  "riftstrata.summon_sensing.target.ancient_waystation": [
+    "远古驿站",
+    "ancient waystation"
+  ],
+  "riftstrata.summon_sensing.fallback.ancient_waystation": [
+    "留意残轨和铜柱。驿站并非召唤所必需。",
+    "Look for rail remains and copper posts. A station is optional."
+  ],
+  "riftstrata.summon_sensing.target.far_rift_ring": [
+    "裂隙石环",
+    "Far Rift ring"
+  ],
+  "riftstrata.summon_sensing.fallback.far_rift_ring": [
+    "这段回声消失了。寻找石环和磁石。",
+    "The echo faded. Look for a stone ring and a lodestone."
   ]
 }
