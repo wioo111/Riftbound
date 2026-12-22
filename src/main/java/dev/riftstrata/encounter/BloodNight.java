@@ -46,10 +46,9 @@ public final class BloodNight {
 
     static boolean mayWarn(ServerLevel level) { return phase(level)==Phase.OMEN; }
     public static boolean isEventSpawn(Mob mob) {
-        if (!(mob.level() instanceof ServerLevel level)) return false;
+        if (!mob.getPersistentData().getBoolean(SPAWN) || !(mob.level() instanceof ServerLevel level)) return false;
         Phase phase=phase(level);
         return (phase==Phase.RISING || phase==Phase.DEEP)
-            && mob.getPersistentData().getBoolean(SPAWN)
             && mob.getPersistentData().getLong(SPAWN_DAY)==BloodNightClock.day(level.getDayTime());
     }
 
