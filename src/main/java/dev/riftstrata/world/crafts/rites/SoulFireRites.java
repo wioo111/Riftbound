@@ -66,7 +66,8 @@ final class SoulFireRites {
     private static void click(PlayerInteractEvent.RightClickBlock e){
         if(!(e.getEntity() instanceof ServerPlayer p)||e.getHand()!=InteractionHand.MAIN_HAND||p.isSpectator())return;
         var l=p.serverLevel();var pos=e.getPos();
-        if(l.getChunkSource().getChunkNow(pos.getX()>>4,pos.getZ()>>4)==null
+        if(!p.isAlive()||p.hasDisconnected()||p.distanceToSqr(net.minecraft.world.phys.Vec3.atCenterOf(pos))>36
+                ||l.getChunkSource().getChunkNow(pos.getX()>>4,pos.getZ()>>4)==null
                 ||!l.getBlockState(pos).is(Blocks.SOUL_CAMPFIRE)
                 ||!(l.getBlockEntity(pos) instanceof CampfireBlockEntity be))return;
         var in=e.getItemStack();var rite=match(in);
