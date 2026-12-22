@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "riftstrata:record_snowline",
+    "riftstrata:record_last_bell",
+    "riftstrata:record_purple_earth",
+    "riftstrata:record_sunken_ship",
+    "riftstrata:record_stars_fall"
+  ]
+}

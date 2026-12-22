@@ -17,6 +17,15 @@ tracks=[
  ('record_purple_earth','紫土之下','Beneath the Violet Earth',68,7,'#9a64af'),
  ('record_sunken_ship','沉船仍在呼吸','The Wreck Still Breathes',76,9,'#59a79f'),
  ('record_stars_fall','群星落尽','When the Stars Have Fallen',80,11,'#d5bf60')]
+# JukeboxBlockEntity.setItem rejects any stack outside this native tag. RecordItem.useOn
+# still shrinks its input when the block rejects the stack, so every new disc must be tagged.
+music_tag=ROOT/'data/minecraft/tags/items/music_discs.json'
+music=get(music_tag) if music_tag.exists() else {'replace':False,'values':[]}
+if music.get('replace'): raise ValueError('must not replace vanilla jukebox discs')
+for disc,*_ in tracks:
+ key='riftstrata:'+disc
+ if key not in music['values']: music['values'].append(key)
+write(music_tag,music)
 locale={'en_us':{},'zh_cn':{}}
 def loc(k,z,e):locale['zh_cn'][k]=z;locale['en_us'][k]=e
 # Original motif artwork on 20x40 cloth domain; draw in a higher-resolution additive alpha mask.
