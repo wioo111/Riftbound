@@ -123,6 +123,8 @@ public final class Riftstrata {
         dev.riftstrata.world.longnight.RoosterReturn.setBloodSpawnCheck(dev.riftstrata.encounter.BloodNight::isEventSpawn);
         dev.riftstrata.world.longnight.NightImplements.register(bus);
         dev.riftstrata.world.crafts.CraftFoods.register(bus);
+        dev.riftstrata.world.crafts.CraftCollections.register(bus);
+        dev.riftstrata.world.crafts.ArchaeologyLoot.register(bus);
         dev.riftstrata.world.crafts.CraftsMaterials.register(bus);
         dev.riftstrata.world.crafts.CraftStonework.register(bus);
         dev.riftstrata.world.storm.StormItems.register(bus);

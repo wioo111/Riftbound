@@ -586,5 +586,50 @@
     "sounds": [
       "riftstrata:rooster_return"
     ]
+  },
+  "record_snowline": {
+    "subtitle": "subtitles.riftstrata.record_snowline",
+    "sounds": [
+      {
+        "name": "riftstrata:records/record_snowline",
+        "stream": true
+      }
+    ]
+  },
+  "record_last_bell": {
+    "subtitle": "subtitles.riftstrata.record_last_bell",
+    "sounds": [
+      {
+        "name": "riftstrata:records/record_last_bell",
+        "stream": true
+      }
+    ]
+  },
+  "record_purple_earth": {
+    "subtitle": "subtitles.riftstrata.record_purple_earth",
+    "sounds": [
+      {
+        "name": "riftstrata:records/record_purple_earth",
+        "stream": true
+      }
+    ]
+  },
+  "record_sunken_ship": {
+    "subtitle": "subtitles.riftstrata.record_sunken_ship",
+    "sounds": [
+      {
+        "name": "riftstrata:records/record_sunken_ship",
+        "stream": true
+      }
+    ]
+  },
+  "record_stars_fall": {
+    "subtitle": "subtitles.riftstrata.record_stars_fall",
+    "sounds": [
+      {
+        "name": "riftstrata:records/record_stars_fall",
+        "stream": true
+      }
+    ]
   }
 }

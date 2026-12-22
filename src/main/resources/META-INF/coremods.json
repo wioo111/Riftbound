@@ -1,1 +1,4 @@
-{"riftstrata_local_underground_biomes":"coremods/riftstrata_local_underground_biomes.js"}
+{
+  "riftstrata_local_underground_biomes": "coremods/riftstrata_local_underground_biomes.js",
+  "riftstrata_chart_maintenance": "coremods/riftstrata_chart_maintenance.js"
+}

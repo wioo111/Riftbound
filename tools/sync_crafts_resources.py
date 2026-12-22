@@ -4,7 +4,7 @@ import json
 TOOLS=Path(__file__).resolve().parent
 LANG=TOOLS.parent/'src/main/resources/assets/riftstrata/lang'
 # Add each actual independent fragment only when that feature integrates.
-FRAGMENTS=['crafts_1_locale.json','crafts_2_locales.json','crafts_stonework_lang.json','crafts_4_locales.json']
+FRAGMENTS=['crafts_1_locale.json','crafts_2_locales.json','crafts_stonework_lang.json','crafts_4_locales.json','crafts_9_locales.json']
 def read(path):
  def pairs(items):
   out={}
@@ -31,3 +31,11 @@ assert locales['zh_cn'].keys()==locales['en_us'].keys()
 for code,table in locales.items():
  (LANG/(code+'.json')).write_text(json.dumps(table,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
 print('Crafts locale keys',len(by),'total',len(locales['zh_cn']))
+
+# Each added record has one original, streaming Ogg. Preserve old sound events.
+sound_path=LANG.parent/'sounds.json'
+sound=read(sound_path)
+for key,val in read(TOOLS/'crafts_9_sounds.json').items():
+ if key in sound and sound[key]!=val: raise ValueError(f'sound conflict: {key}')
+ sound[key]=val
+sound_path.write_text(json.dumps(sound,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
