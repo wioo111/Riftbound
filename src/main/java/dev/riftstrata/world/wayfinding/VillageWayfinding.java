@@ -65,7 +65,11 @@ public final class VillageWayfinding {
     }
 
     public static Optional<ItemStack> newExplorationMap(ServerLevel level, BlockPos origin, ResourceLocation target) {
-        return chart(level, origin, target).map(chart -> createMap(level, chart));
+        // Recheck again at the actual issuance boundary (including edits without a normal player-break event).
+        // The resolver only inspects already-loaded evidence; existing map NBT is left unchanged.
+        return chart(level, origin, target)
+            .filter(chart -> !Wayfinding.isInvalidated(level, target, chart.anchor()))
+            .map(chart -> createMap(level, chart));
     }
 
     /** Called once when issuing the item, never on tooltip, frame display, inventory transfer or trade refresh. */
