@@ -624,5 +624,7 @@
   "item.riftstrata.deep_well_staff.limit": "消耗魔力：%s",
   "effect.riftstrata.armor_corrosion": "蚀甲",
   "entity.riftstrata.wild_arrow": "荒野箭矢",
-  "entity.riftstrata.wild_bottle": "荒野投瓶"
+  "entity.riftstrata.wild_bottle": "荒野投瓶",
+  "subtitles.riftstrata.wild_cache_latch": "旧木箱扣轻响",
+  "riftstrata.prism.wait_for_terrain": "棱镜照不远。走近些，再试一次。"
 }

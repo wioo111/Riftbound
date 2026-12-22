@@ -382,5 +382,11 @@
     "sounds": [
       "riftstrata:wild/corpse_dog/action"
     ]
+  },
+  "wild_cache_latch": {
+    "subtitle": "subtitles.riftstrata.wild_cache_latch",
+    "sounds": [
+      "riftstrata:wild_cache_latch"
+    ]
   }
 }

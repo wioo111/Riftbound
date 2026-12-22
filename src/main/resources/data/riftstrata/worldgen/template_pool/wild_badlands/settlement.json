@@ -6,7 +6,16 @@
       "weight": 1,
       "element": {
         "element_type": "minecraft:single_pool_element",
-        "location": "riftstrata:wild_badlands/settlement",
+        "location": "riftstrata:wild_badlands/settlement_a",
+        "processors": "minecraft:empty",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "riftstrata:wild_badlands/settlement_b",
         "processors": "minecraft:empty",
         "projection": "rigid"
       }
