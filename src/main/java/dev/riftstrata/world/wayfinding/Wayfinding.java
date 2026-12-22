@@ -144,6 +144,13 @@ public final class Wayfinding {
         return state.directory.invalid(target,position);
     }
 
+    /** Cartography requires a positive demolition observation, not a general inability to reach the chart. */
+    public static boolean isDemolished(ServerLevel level,ResourceLocation target,BlockPos position) {
+        if (!isInvalidated(level,target,position)) return false;
+        var state=LEVELS.get(level);
+        return state!=null && state.directory.demolished(target,position);
+    }
+
     private static void revalidate(ServerLevel level, State state, Anchor anchor) {
         var t = WayfindingTargets.get(anchor.target());
         var at = anchor.position();
@@ -151,7 +158,8 @@ public final class Wayfinding {
         var result = WayfindingTargets.loaded(level,t,at.getX() >> 4,at.getZ() >> 4,at);
         if (result == null) return; // a missing reference/root stays inconclusive
         boolean ruined = result.status() != Status.ENTRANCE || !at.equals(result.position());
-        state.directory.note(anchor.target(),at,"verified_" + t.recipe(),ruined);
+        state.directory.note(anchor.target(),at,"verified_" + t.recipe(),ruined,
+                ruined && WayfindingTargets.missingEntranceFabric(level,t,at));
     }
 
     /** Queue one player-initiated request. Repeated requests in the same region coalesce. */

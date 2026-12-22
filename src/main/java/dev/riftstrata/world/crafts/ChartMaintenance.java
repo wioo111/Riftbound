@@ -29,7 +29,7 @@ public final class ChartMaintenance {
         var target=VillageWayfinding.mapTarget(old);
         var state=target==null ? null : MapItem.getSavedData(old,level);
         var id=MapItem.getMapId(old);
-        if (state!=null && !state.locked && id!=null && VillageWayfinding.isOfferInvalidated(server,old)) {
+        if (state!=null && !state.locked && id!=null && old.getTagElement(VillageWayfinding.MAP_TAG)!=null && demolished(server,old,target)) {
             var proof=old.getTagElement(VillageWayfinding.MAP_TAG);
             BlockPos previous=BlockPos.of(proof.getLong("anchor"));
             var settled=Wayfinding.rechartedMap(server,id);
@@ -61,6 +61,13 @@ public final class ChartMaintenance {
         return !position.equals(old) && !VillageWayfinding.isOfferInvalidated(level,map) ? position : null;
     }
 
+    private static boolean demolished(ServerLevel level,ItemStack old,ResourceLocation target) {
+        var proof=old.getTagElement(VillageWayfinding.MAP_TAG);
+        return proof!=null && proof.contains("anchor",Tag.TAG_LONG)
+                && level.dimension().location().toString().equals(proof.getString("dimension"))
+                && Wayfinding.isDemolished(level,target,BlockPos.of(proof.getLong("anchor")));
+    }
+
     private record Take(int id, ItemStack existing, ResourceLocation target, Wayfinding.Result proof) {}
     private static Take verify(ItemStack out, ServerLevel level) {
         var pending=out.getTagElement(PENDING);
@@ -69,7 +76,7 @@ public final class ChartMaintenance {
         var state=MapItem.getSavedData(out,level);
         if (pending==null || target==null || id==null || state==null || state.locked
                 || !pending.contains("new",Tag.TAG_LONG) || !pending.contains("origin",Tag.TAG_LONG)
-                || !VillageWayfinding.isOfferInvalidated(level,out)) return null;
+                || !demolished(level,out,target)) return null;
         var proof=out.getTagElement(VillageWayfinding.MAP_TAG);
         var old=BlockPos.of(proof.getLong("anchor"));
         var expected=BlockPos.of(pending.getLong("new"));
