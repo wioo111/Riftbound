@@ -2,10 +2,7 @@ package dev.riftstrata.world.crafts;
 
 import dev.riftstrata.world.wayfinding.VillageWayfinding;
 import dev.riftstrata.world.wayfinding.Wayfinding;
-import java.util.HashMap;
-import java.util.Map;
 import net.minecraft.core.BlockPos;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
@@ -15,12 +12,10 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.MapItem;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.saveddata.SavedData;
 
 /** Narrow server-side extension of vanilla cartography. Vanilla owns the input slots and consumption. */
 public final class ChartMaintenance {
     private static final String PENDING = "RiftstrataRechartPending";
-    private static final int LIMIT = 4096;
     private ChartMaintenance() {}
 
     public static boolean compass(ItemStack stack) {
@@ -37,10 +32,9 @@ public final class ChartMaintenance {
         if (state!=null && !state.locked && id!=null && VillageWayfinding.isOfferInvalidated(server,old)) {
             var proof=old.getTagElement(VillageWayfinding.MAP_TAG);
             BlockPos previous=BlockPos.of(proof.getLong("anchor"));
-            var storage=Ledger.get(server);
-            var settled=storage.issued.get(id);
-            if (settled!=null || storage.issued.size()<LIMIT) {
-                var replacement=settled==null
+            var settled=Wayfinding.rechartedMap(server,id);
+            if (!settled.isEmpty() || Wayfinding.canRememberRechart(server)) {
+                var replacement=settled.isEmpty()
                         ? Wayfinding.otherEntrance(server,origin,target,previous,0).map(Wayfinding.Result::position).orElse(null)
                         : validSettled(server,settled,target,previous);
                 if (replacement!=null) {
@@ -48,7 +42,7 @@ public final class ChartMaintenance {
                     var pending=output.getOrCreateTagElement(PENDING);
                     pending.putLong("new",replacement.asLong());
                     pending.putLong("origin",origin.asLong());
-                } else if (settled==null) Wayfinding.request(server,origin,target);
+                } else if (settled.isEmpty()) Wayfinding.request(server,origin,target);
             }
         }
         if (!ItemStack.matches(menu.getSlot(2).getItem(),output)) {
@@ -71,7 +65,6 @@ public final class ChartMaintenance {
     private static Take verify(ItemStack out, ServerLevel level) {
         var pending=out.getTagElement(PENDING);
         var target=VillageWayfinding.mapTarget(out);
-        var storage=Ledger.get(level);
         var id=MapItem.getMapId(out);
         var state=MapItem.getSavedData(out,level);
         if (pending==null || target==null || id==null || state==null || state.locked
@@ -80,12 +73,12 @@ public final class ChartMaintenance {
         var proof=out.getTagElement(VillageWayfinding.MAP_TAG);
         var old=BlockPos.of(proof.getLong("anchor"));
         var expected=BlockPos.of(pending.getLong("new"));
-        var map=storage.issued.get(id);
-        if (map!=null) return expected.equals(validSettled(level,map,target,old)) ? new Take(id,map,target,null) : null;
-        if (storage.issued.size()>=LIMIT) return null;
+        var map=Wayfinding.rechartedMap(level,id);
+        if (!map.isEmpty()) return expected.equals(validSettled(level,map,target,old)) ? new Take(id,map,target,null) : null;
+        if (!Wayfinding.canRememberRechart(level)) return null;
         var result=Wayfinding.otherEntrance(level,BlockPos.of(pending.getLong("origin")),target,old,0)
                 .filter(r -> expected.equals(r.position())).orElse(null);
-        return result==null ? null : new Take(id,null,target,result);
+        return result==null ? null : new Take(id,ItemStack.EMPTY,target,result);
     }
 
     public static boolean mayPickup(ItemStack out, Player player) {
@@ -103,40 +96,11 @@ public final class ChartMaintenance {
         var choice=verify(out,server);
         if (choice==null) return;
         var item=choice.existing();
-        if (item==null) {
+        if (item.isEmpty()) {
             item=VillageWayfinding.issueObserved(server,choice.target(),choice.proof()).orElse(null);
             if (item==null) return;
-            var store=Ledger.get(server);
-            store.issued.put(choice.id(),item.copy());
-            store.setDirty();
+            Wayfinding.rememberRechart(server,choice.id(),item);
         }
         out.setTag(item.getTag().copy());
-    }
-
-    private static final class Ledger extends SavedData {
-        final Map<Integer,ItemStack> issued=new HashMap<>();
-        static Ledger get(ServerLevel level) {
-            return level.getServer().overworld().getDataStorage().computeIfAbsent(Ledger::load,Ledger::new,"riftstrata_recharted_maps");
-        }
-        static Ledger load(CompoundTag file) {
-            var result=new Ledger();
-            var records=file.getCompound("maps");
-            for (var key:records.getAllKeys()) {
-                if (result.issued.size()>=LIMIT) break;
-                try {
-                    int id=Integer.parseInt(key);
-                    var stack=ItemStack.of(records.getCompound(key));
-                    if (id>=0 && VillageWayfinding.mapTarget(stack)!=null && MapItem.getMapId(stack)!=null)
-                        result.issued.put(id,stack.copyWithCount(1));
-                } catch (NumberFormatException ignored) {}
-            }
-            return result;
-        }
-        @Override public CompoundTag save(CompoundTag file) {
-            var records=new CompoundTag();
-            issued.forEach((id,stack)->records.put(Integer.toString(id),stack.save(new CompoundTag())));
-            file.put("maps",records);
-            return file;
-        }
     }
 }

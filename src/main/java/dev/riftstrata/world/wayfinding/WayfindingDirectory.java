@@ -11,14 +11,29 @@ import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.MapItem;
 import net.minecraft.world.level.saveddata.SavedData;
 
 /** Records only witnessed access points. A missing or unloaded chunk is never a negative observation. */
 final class WayfindingDirectory extends SavedData {
     private static final int PER_TARGET = 8, OVERALL = 96;
+    private static final int MAX_RECHARTS = 4096;
     private static final long RANGE_SQUARED = 3072L * 3072;
     private record Entry(ResourceLocation target, BlockPos at, String evidence, boolean ruined) {}
     private final Map<ResourceLocation, List<Entry>> entries = new LinkedHashMap<>();
+
+    // Part of the original dimension directory; no extra saved data or ticking system.
+    private final Map<Integer,ItemStack> replacements = new LinkedHashMap<>();
+
+    ItemStack replacement(int oldId) { return replacements.getOrDefault(oldId,ItemStack.EMPTY).copy(); }
+
+    boolean canRememberRechart() { return replacements.size()<MAX_RECHARTS; }
+
+    void rememberRechart(int oldId,ItemStack replacement) {
+        if (oldId<0 || replacement.isEmpty() || !canRememberRechart()) return;
+        if (replacements.putIfAbsent(oldId,replacement.copyWithCount(1))==null) setDirty();
+    }
 
     static WayfindingDirectory get(ServerLevel level) {
         return level.getDataStorage().computeIfAbsent(WayfindingDirectory::load, WayfindingDirectory::new,
@@ -82,6 +97,16 @@ final class WayfindingDirectory extends SavedData {
             if (!evidence.startsWith("verified_") || evidence.length() > 32) continue;
             d.note(target,BlockPos.of(row.getLong("Anchor")),evidence,row.getBoolean("Ruined"));
         }
+        var replacements=value.getCompound("Recharts");
+        for (var key:replacements.getAllKeys()) {
+            if (!d.canRememberRechart()) break;
+            try {
+                int oldId=Integer.parseInt(key);
+                var map=ItemStack.of(replacements.getCompound(key));
+                if (VillageWayfinding.mapTarget(map)!=null && MapItem.getMapId(map)!=null)
+                    d.rememberRechart(oldId,map);
+            } catch (NumberFormatException ignored) {}
+        }
         d.setDirty(false);
         return d;
     }
@@ -97,6 +122,11 @@ final class WayfindingDirectory extends SavedData {
             list.add(data);
         }));
         value.put("Entries",list);
+        if (!replacements.isEmpty()) {
+            var maps=new CompoundTag();
+            replacements.forEach((id,stack)->maps.put(Integer.toString(id),stack.save(new CompoundTag())));
+            value.put("Recharts",maps);
+        }
         return value;
     }
 }

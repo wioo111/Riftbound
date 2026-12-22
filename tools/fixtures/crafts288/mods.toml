@@ -1,0 +1,7 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="UNLICENSED"
+[[mods]]
+modId="crafts288qa"
+version="0"
+displayName="Internal QA only"
