@@ -14,35 +14,35 @@ I12,286,霜岩强化拆除,,,,,,,,READY
 I13,286,暗影强化拆除,,,,,,,,READY
 I14,286,深海强化拆除,,,,,,,,READY
 I15,286,其他强化拆除,,,,,,,,READY
-I16,288,地图复制,,,,,,,,READY
-I17,288,地图缩放,,,,,,,,READY
-I18,288,地图锁定,,,,,,,,READY
-I19,288,地图失效重勘,,,,,,,,READY
-I20,289,王冠旗纹,,,,,,,,READY
-I21,289,凝视旗纹,,,,,,,,READY
-I22,289,寒角旗纹,,,,,,,,READY
-I23,289,环蛇旗纹,,,,,,,,READY
-I24,289,脉络旗纹,,,,,,,,READY
-I25,289,齿轮旗纹,,,,,,,,READY
-I26,289,深潮旗纹,,,,,,,,READY
-I27,289,月轮旗纹,,,,,,,,READY
+I16,288,地图复制,minecraft:filled_map,vanilla cartography/brush,,ChartMaintenance.java; ArchaeologyLoot.java,actual NBT and native UI,mapped; exact 5 ASM targets; original structures overlay; live pending,23705c571573de40dc4207e636c23f432221b49ec151f0a2ee8e195f2ab1a495,SOURCE_INTEGRATED
+I17,288,地图缩放,minecraft:filled_map,vanilla cartography/brush,,ChartMaintenance.java; ArchaeologyLoot.java,actual NBT and native UI,mapped; exact 5 ASM targets; original structures overlay; live pending,23705c571573de40dc4207e636c23f432221b49ec151f0a2ee8e195f2ab1a495,SOURCE_INTEGRATED
+I18,288,地图锁定,minecraft:filled_map,vanilla cartography/brush,,ChartMaintenance.java; ArchaeologyLoot.java,actual NBT and native UI,mapped; exact 5 ASM targets; original structures overlay; live pending,23705c571573de40dc4207e636c23f432221b49ec151f0a2ee8e195f2ab1a495,SOURCE_INTEGRATED
+I19,288,地图失效重勘,minecraft:filled_map,vanilla cartography/brush,,ChartMaintenance.java; ArchaeologyLoot.java,actual NBT and native UI,mapped; exact 5 ASM targets; original structures overlay; live pending,23705c571573de40dc4207e636c23f432221b49ec151f0a2ee8e195f2ab1a495,SOURCE_INTEGRATED
+I20,289,王冠旗纹,riftstrata:pattern_crown,eligible final boss loot; contribution,banner pattern item; vanilla loom,CraftCollections.java,"pattern tag, banner+shield textures, hidden reward progress",mapped; 8 source patterns; native pending,3296d97cf9dd53716bba497c7b669f9c2348d2ffe5712321153c915201ab8a61,SOURCE_INTEGRATED
+I21,289,凝视旗纹,riftstrata:pattern_gaze,eligible final boss loot; contribution,banner pattern item; vanilla loom,CraftCollections.java,"pattern tag, banner+shield textures, hidden reward progress",mapped; 8 source patterns; native pending,3296d97cf9dd53716bba497c7b669f9c2348d2ffe5712321153c915201ab8a61,SOURCE_INTEGRATED
+I22,289,寒角旗纹,riftstrata:pattern_winter_horn,eligible final boss loot; contribution,banner pattern item; vanilla loom,CraftCollections.java,"pattern tag, banner+shield textures, hidden reward progress",mapped; 8 source patterns; native pending,3296d97cf9dd53716bba497c7b669f9c2348d2ffe5712321153c915201ab8a61,SOURCE_INTEGRATED
+I23,289,环蛇旗纹,riftstrata:pattern_ring_serpent,eligible final boss loot; contribution,banner pattern item; vanilla loom,CraftCollections.java,"pattern tag, banner+shield textures, hidden reward progress",mapped; 8 source patterns; native pending,3296d97cf9dd53716bba497c7b669f9c2348d2ffe5712321153c915201ab8a61,SOURCE_INTEGRATED
+I24,289,脉络旗纹,riftstrata:pattern_veins,eligible final boss loot; contribution,banner pattern item; vanilla loom,CraftCollections.java,"pattern tag, banner+shield textures, hidden reward progress",mapped; 8 source patterns; native pending,3296d97cf9dd53716bba497c7b669f9c2348d2ffe5712321153c915201ab8a61,SOURCE_INTEGRATED
+I25,289,齿轮旗纹,riftstrata:pattern_gear,eligible final boss loot; contribution,banner pattern item; vanilla loom,CraftCollections.java,"pattern tag, banner+shield textures, hidden reward progress",mapped; 8 source patterns; native pending,3296d97cf9dd53716bba497c7b669f9c2348d2ffe5712321153c915201ab8a61,SOURCE_INTEGRATED
+I26,289,深潮旗纹,riftstrata:pattern_deep_tide,eligible final boss loot; contribution,banner pattern item; vanilla loom,CraftCollections.java,"pattern tag, banner+shield textures, hidden reward progress",mapped; 8 source patterns; native pending,3296d97cf9dd53716bba497c7b669f9c2348d2ffe5712321153c915201ab8a61,SOURCE_INTEGRATED
+I27,289,月轮旗纹,riftstrata:pattern_moonwheel,eligible final boss loot; contribution,banner pattern item; vanilla loom,CraftCollections.java,"pattern tag, banner+shield textures, hidden reward progress",mapped; 8 source patterns; native pending,3296d97cf9dd53716bba497c7b669f9c2348d2ffe5712321153c915201ab8a61,SOURCE_INTEGRATED
 I28,287,腐化岩清洗,,,,,,,,READY
 I29,287,猩红岩清洗,,,,,,,,READY
 I30,287,锈蚀铁件清洗,,,,,,,,READY
 I31,287,冰霜瓶,,,,,,,,READY
-I32,285,银辉箭发射器,,,,,,,,READY
-I33,285,穿甲箭发射器,,,,,,,,READY
-I34,285,鸣响箭发射器,,,,,,,,READY
-I35,285,圣盐瓶发射器,,,,,,,,READY
-I36,285,腐蚀瓶发射器,,,,,,,,READY
-I37,284,雷击充能棱晶及维修,,,,,,,,READY
-I38,284,雷暴指南针,,,,,,,,READY
-I39,289,雪线以北,,,,,,,,READY
-I40,289,最后一声钟,,,,,,,,READY
-I41,289,紫土之下,,,,,,,,READY
-I42,289,沉船仍在呼吸,,,,,,,,READY
-I43,289,群星落尽,,,,,,,,READY
-I44,288,失落村考古,,,,,,,,READY
-I45,288,矿坑远古驿站考古,,,,,,,,READY
-I46,288,海沟沉船考古,,,,,,,,READY
-I47,288,冰封神庙考古,,,,,,,,READY
+I32,285,银辉箭发射器,riftstrata:silverlight_arrow,vanilla dispenser,one ownerless actual projectile,RedstoneCrafts.java,existing five item model,mapped; static; native pending,cafe0a1ae1aa93c61fc193c330fd49ecc577268b02c284e353e959a58a69b42a,SOURCE_INTEGRATED
+I33,285,穿甲箭发射器,riftstrata:armor_piercing_arrow,vanilla dispenser,one ownerless actual projectile,RedstoneCrafts.java,existing five item model,mapped; static; native pending,cafe0a1ae1aa93c61fc193c330fd49ecc577268b02c284e353e959a58a69b42a,SOURCE_INTEGRATED
+I34,285,鸣响箭发射器,riftstrata:ringing_arrow,vanilla dispenser,one ownerless actual projectile,RedstoneCrafts.java,existing five item model,mapped; static; native pending,cafe0a1ae1aa93c61fc193c330fd49ecc577268b02c284e353e959a58a69b42a,SOURCE_INTEGRATED
+I35,285,圣盐瓶发射器,riftstrata:holy_salt_bottle,vanilla dispenser,one ownerless actual projectile,RedstoneCrafts.java,existing five item model,mapped; static; native pending,cafe0a1ae1aa93c61fc193c330fd49ecc577268b02c284e353e959a58a69b42a,SOURCE_INTEGRATED
+I36,285,腐蚀瓶发射器,riftstrata:corrosion_bottle,vanilla dispenser,one ownerless actual projectile,RedstoneCrafts.java,existing five item model,mapped; static; native pending,cafe0a1ae1aa93c61fc193c330fd49ecc577268b02c284e353e959a58a69b42a,SOURCE_INTEGRATED
+I37,284,雷击充能棱晶及维修,riftstrata:charged_prism,natural lightning/real local event + lightning rod + item frame,one converted object; repair84 or tracker,LocalStorm.java; StormItems.java,original texture+compass property,mapped; 67 resource files + 32 textures; native pending,425846c,SOURCE_INTEGRATED
+I38,284,雷暴指南针,riftstrata:storm_compass,natural lightning/real local event + lightning rod + item frame,one converted object; repair84 or tracker,LocalStorm.java; StormItems.java,original texture+compass property,mapped; 67 resource files + 32 textures; native pending,425846c,SOURCE_INTEGRATED
+I39,289,雪线以北,riftstrata:record_snowline,verified site table 15% one roll,vanilla record item,CraftCollections.java,original Ogg+item texture+sound index,mapped; five separate PCM decode length verified; native pending,3296d97cf9dd53716bba497c7b669f9c2348d2ffe5712321153c915201ab8a61,SOURCE_INTEGRATED
+I40,289,最后一声钟,riftstrata:record_last_bell,verified site table 15% one roll,vanilla record item,CraftCollections.java,original Ogg+item texture+sound index,mapped; five separate PCM decode length verified; native pending,3296d97cf9dd53716bba497c7b669f9c2348d2ffe5712321153c915201ab8a61,SOURCE_INTEGRATED
+I41,289,紫土之下,riftstrata:record_purple_earth,verified site table 15% one roll,vanilla record item,CraftCollections.java,original Ogg+item texture+sound index,mapped; five separate PCM decode length verified; native pending,3296d97cf9dd53716bba497c7b669f9c2348d2ffe5712321153c915201ab8a61,SOURCE_INTEGRATED
+I42,289,沉船仍在呼吸,riftstrata:record_sunken_ship,verified site table 15% one roll,vanilla record item,CraftCollections.java,original Ogg+item texture+sound index,mapped; five separate PCM decode length verified; native pending,3296d97cf9dd53716bba497c7b669f9c2348d2ffe5712321153c915201ab8a61,SOURCE_INTEGRATED
+I43,289,群星落尽,riftstrata:record_stars_fall,verified site table 15% one roll,vanilla record item,CraftCollections.java,original Ogg+item texture+sound index,mapped; five separate PCM decode length verified; native pending,3296d97cf9dd53716bba497c7b669f9c2348d2ffe5712321153c915201ab8a61,SOURCE_INTEGRATED
+I44,288,失落村考古,riftstrata:archaeology/village,vanilla cartography/brush,,ChartMaintenance.java; ArchaeologyLoot.java,actual NBT and native UI,mapped; exact 5 ASM targets; original structures overlay; live pending,23705c571573de40dc4207e636c23f432221b49ec151f0a2ee8e195f2ab1a495,SOURCE_INTEGRATED
+I45,288,矿坑远古驿站考古,riftstrata:archaeology/mine,vanilla cartography/brush,,ChartMaintenance.java; ArchaeologyLoot.java,actual NBT and native UI,mapped; exact 5 ASM targets; original structures overlay; live pending,23705c571573de40dc4207e636c23f432221b49ec151f0a2ee8e195f2ab1a495,SOURCE_INTEGRATED
+I46,288,海沟沉船考古,riftstrata:archaeology/wreck,vanilla cartography/brush,,ChartMaintenance.java; ArchaeologyLoot.java,actual NBT and native UI,mapped; exact 5 ASM targets; original structures overlay; live pending,23705c571573de40dc4207e636c23f432221b49ec151f0a2ee8e195f2ab1a495,SOURCE_INTEGRATED
+I47,288,冰封神庙考古,riftstrata:archaeology/ice,vanilla cartography/brush,,ChartMaintenance.java; ArchaeologyLoot.java,actual NBT and native UI,mapped; exact 5 ASM targets; original structures overlay; live pending,23705c571573de40dc4207e636c23f432221b49ec151f0a2ee8e195f2ab1a495,SOURCE_INTEGRATED
