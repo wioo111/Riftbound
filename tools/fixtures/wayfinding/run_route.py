@@ -13,6 +13,7 @@ import time
 base=Path.cwd()
 jar, observer, data, fixture, java, output=(Path(x).resolve() for x in sys.argv[1:7])
 seed,vx,vz,rx,rz=map(int,sys.argv[7:12])
+near=tuple(map(int,sys.argv[12:16]))
 output.mkdir()
 (output/'libraries').symlink_to(data/'libraries',target_is_directory=True)
 (output/'mods').mkdir()
@@ -88,6 +89,14 @@ def execute(log,cold):
                 time.sleep(4)
                 probe(vx,vz)
                 action('save-all flush','Saved the game')
+                if near:
+                    ax,az,bx,bz=near
+                    tickets(True,ax,az,16)
+                    tickets(True,bx,bz,24)
+                    action('save-all flush','Saved the game')
+                    probe(ax,az)
+                    tickets(False,ax,az,16)
+                    tickets(False,bx,bz,24)
         finally:
             if p.poll() is None:
                 action('stop')
