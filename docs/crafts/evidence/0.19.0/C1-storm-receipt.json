@@ -1,0 +1,18 @@
+{
+  "trial": "storm",
+  "verdict": "PASS",
+  "ready": true,
+  "process_exit": 0,
+  "graceful": true,
+  "saved_dimensions": true,
+  "package_sha256": "b238386146fa2d536374a2efbb3dc1f553b2b0cf0df7a249a46ee88984882bfb",
+  "probe_sha256": "c07fc61ea0416a243807c42e76d9dd1f3ca2b6a340354c86006feac3f4b2ab16",
+  "console_sha256": "3465e92e253b02f9726fc316695b289cbfc45d34c1cb72ad7e9ff301d9da8168",
+  "markers": [
+    "CRAFTS04_NATIVE_REAL_LIGHTNING_AND_REPAIR_PASS",
+    "CRAFTS04_NATIVE_COMPASS_FRAME_PASS",
+    "CRAFTS04_NATIVE_SCHEDULED_PULSE_AND_DISSIPATION_PASS",
+    "CRAFTS04_NATIVE_COMPLETE"
+  ],
+  "passed": true
+}

@@ -1,0 +1,32 @@
+{
+  "exit": 0,
+  "checks": [
+    "CRAFTS288 PASS I16 two maps/same id/destination",
+    "CRAFTS288 PASS I16 vanilla costs spent once",
+    "CRAFTS288 PASS I17 paper scales same route",
+    "CRAFTS288 PASS I18 locks map and preserves route",
+    "CRAFTS288 PASS I17 locked scale no cost",
+    "CRAFTS288 PASS I19 original compass input",
+    "CRAFTS288 PASS I19 rejects bound compass",
+    "CRAFTS288 PASS I19 unknown or untouched anchor no cost",
+    "CRAFTS288 PASS I44\u201347 loot function registered on Forge",
+    "CRAFTS288 PASS actual BrushableBlockEntity village outcomes [riftstrata:record_last_bell, riftstrata:ringing_arrow, minecraft:iron_nugget]",
+    "CRAFTS288 PASS actual BrushableBlockEntity mine outcomes [riftstrata:rusted_iron_parts, riftstrata:miners_lamp, minecraft:iron_nugget, riftstrata:scrap_copper_parts]",
+    "CRAFTS288 PASS actual BrushableBlockEntity ancient outcomes [riftstrata:rusted_iron_parts, riftstrata:miners_lamp, minecraft:iron_nugget, riftstrata:scrap_copper_parts]",
+    "CRAFTS288 PASS actual BrushableBlockEntity wreck outcomes [minecraft:prismarine_shard, minecraft:prismarine_crystals, riftstrata:record_sunken_ship]",
+    "CRAFTS288 PASS actual BrushableBlockEntity ice outcomes [minecraft:blue_ice, riftstrata:silverlight_arrow, riftstrata:record_snowline]",
+    "CRAFTS288 PASS single-item results, no false-chart roll in synthetic fixture",
+    "CRAFTS288 PASS I19 saved obstruction (not demolition) refuses replacement/cost",
+    "CRAFTS288 PASS I19 observed-demolition fixture same target, one cost and exact different anchor",
+    "CRAFTS288 PASS I19 old map copy reuses exact replacement map id and proof",
+    "CRAFTS288 PASS I19 old held map stays unchanged",
+    "CRAFTS288 RECHART_IDS original=4 replacement=5",
+    "CRAFTS288 DONE"
+  ],
+  "passed": true,
+  "sha256": {
+    "riftstrata-0.19.0-complete.jar": "ef292f302f41cc8fdd7ae0293bff1a7cad6f96d6c2cd067ebae7dc9309bd10f9",
+    "NEVER-SHIP-crafts288-r2.jar": "c08b423efa4691e63be9ec05db311c79216c20288851713cebe853c6e8643720",
+    "console.log": "a1bcc60714bcf35c34318fa6a16e69ba192473785f82a7d782dc439c72f5aff9"
+  }
+}

@@ -1,0 +1,315 @@
+2026-12-22 12:31:56,119 main WARN Advanced terminal features are not available in this environment
+[12:31:56] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeserver, --fml.forgeVersion, 47.3.0, --fml.mcVersion, 1.20.1, --fml.forgeGroup, net.minecraftforge, --fml.mcpVersion, 20230612.114412, nogui]
+[12:31:56] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher 10.0.9+10.0.9+main.dcd20f30 starting: java version 17.0.21.1 by Eclipse Adoptium; OS Linux arch amd64 version 6.18.64
+[12:31:56] [main/WARN] [ne.mi.fm.lo.FMLConfig/CORE]: Configuration file /workspace/scratch/8b668d397669/ln-runtime/crafts6-C3-r1/config/fml.toml is not correct. Correcting
+[12:31:56] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowSkipGLVersions] was corrected from null to []
+[12:31:56] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowSquir] was corrected from null to false
+[12:31:56] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowShowCPU] was corrected from null to false
+[12:31:56] [main/INFO] [ne.mi.fm.lo.ImmediateWindowHandler/]: ImmediateWindowProvider not loading because launch target is forgeserver
+[12:31:56] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.5 Source=union:/workspace/scratch/8b668d397669/ln-runtime/crafts6-C3-r1/libraries/org/spongepowered/mixin/0.8.5/mixin-0.8.5.jar%2365!/ Service=ModLauncher Env=SERVER
+[12:31:57] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /workspace/scratch/8b668d397669/ln-runtime/crafts6-C3-r1/libraries/net/minecraftforge/fmlcore/1.20.1-47.3.0/fmlcore-1.20.1-47.3.0.jar is missing mods.toml file
+[12:31:57] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /workspace/scratch/8b668d397669/ln-runtime/crafts6-C3-r1/libraries/net/minecraftforge/javafmllanguage/1.20.1-47.3.0/javafmllanguage-1.20.1-47.3.0.jar is missing mods.toml file
+[12:31:57] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /workspace/scratch/8b668d397669/ln-runtime/crafts6-C3-r1/libraries/net/minecraftforge/lowcodelanguage/1.20.1-47.3.0/lowcodelanguage-1.20.1-47.3.0.jar is missing mods.toml file
+[12:31:57] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /workspace/scratch/8b668d397669/ln-runtime/crafts6-C3-r1/libraries/net/minecraftforge/mclanguage/1.20.1-47.3.0/mclanguage-1.20.1-47.3.0.jar is missing mods.toml file
+[12:31:58] [main/INFO] [ne.mi.fm.lo.mo.JarInJarDependencyLocator/]: Found 2 dependencies adding them to mods collection
+[12:32:03] [main/INFO] [mixin/]: Compatibility level set to JAVA_17
+[12:32:03] [main/INFO] [cp.mo.mo.LaunchServiceHandler/MODLAUNCHER]: Launching target 'forgeserver' with arguments [nogui]
+[12:32:22] [modloading-worker-0/INFO] [ne.mi.co.ForgeMod/FORGEMOD]: Forge mod loading, version 47.3.0, for MC 1.20.1 with MCP 20230612.114412
+[12:32:22] [modloading-worker-0/INFO] [ne.mi.co.MinecraftForge/FORGE]: MinecraftForge v47.3.0 Initialized
+[12:32:28] [Forge Version Check/INFO] [ne.mi.fm.VersionChecker/]: [forge] Starting version check at https://files.minecraftforge.net/net/minecraftforge/forge/promotions_slim.json
+[12:32:29] [Forge Version Check/WARN] [ne.mi.fm.VersionChecker/]: Failed to process update information
+java.net.ConnectException: null
+	at jdk.internal.net.http.HttpClientImpl.send(HttpClientImpl.java:900) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientFacade.send(HttpClientFacade.java:133) ~[java.net.http:?] {}
+	at net.minecraftforge.fml.VersionChecker$1.openUrlString(VersionChecker.java:139) ~[fmlcore-1.20.1-47.3.0.jar%23106!/:?] {}
+	at net.minecraftforge.fml.VersionChecker$1.process(VersionChecker.java:177) ~[fmlcore-1.20.1-47.3.0.jar%23106!/:?] {}
+	at java.lang.Iterable.forEach(Iterable.java:75) ~[?:?] {}
+	at net.minecraftforge.fml.VersionChecker$1.run(VersionChecker.java:114) ~[fmlcore-1.20.1-47.3.0.jar%23106!/:?] {}
+Caused by: java.net.ConnectException
+	at jdk.internal.net.http.common.Utils.toConnectException(Utils.java:1107) ~[java.net.http:?] {}
+	at jdk.internal.net.http.PlainHttpConnection.connectAsync(PlainHttpConnection.java:203) ~[java.net.http:?] {}
+	at jdk.internal.net.http.AsyncSSLConnection.connectAsync(AsyncSSLConnection.java:56) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Http2Connection.createAsync(Http2Connection.java:450) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Http2ClientImpl.getConnectionFor(Http2ClientImpl.java:133) ~[java.net.http:?] {}
+	at jdk.internal.net.http.ExchangeImpl.get(ExchangeImpl.java:98) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.establishExchange(Exchange.java:374) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsyncImpl0(Exchange.java:567) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsyncImpl(Exchange.java:411) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsync(Exchange.java:403) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsyncImpl(MultiExchange.java:431) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.lambda$responseAsyncImpl$7(MultiExchange.java:473) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture.uniHandle(CompletableFuture.java:934) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.uniHandleStage(CompletableFuture.java:950) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.handle(CompletableFuture.java:2340) ~[?:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsyncImpl(MultiExchange.java:463) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.lambda$responseAsync0$2(MultiExchange.java:351) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture$UniCompose.tryFire(CompletableFuture.java:1150) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.postComplete(CompletableFuture.java:510) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1773) ~[?:?] {}
+	at jdk.internal.net.http.HttpClientImpl$DelegatingExecutor.execute(HttpClientImpl.java:174) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture.completeAsync(CompletableFuture.java:2673) ~[?:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsync(MultiExchange.java:304) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientImpl.sendAsync(HttpClientImpl.java:991) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientImpl.send(HttpClientImpl.java:878) ~[java.net.http:?] {}
+	... 5 more
+Caused by: java.nio.channels.UnresolvedAddressException
+	at sun.nio.ch.Net.checkAddress(Net.java:159) ~[?:?] {}
+	at sun.nio.ch.Net.checkAddress(Net.java:167) ~[?:?] {}
+	at sun.nio.ch.SocketChannelImpl.checkRemote(SocketChannelImpl.java:816) ~[?:?] {}
+	at sun.nio.ch.SocketChannelImpl.connect(SocketChannelImpl.java:839) ~[?:?] {}
+	at jdk.internal.net.http.PlainHttpConnection.lambda$connectAsync$0(PlainHttpConnection.java:187) ~[java.net.http:?] {}
+	at java.security.AccessController.doPrivileged(AccessController.java:569) ~[?:?] {}
+	at jdk.internal.net.http.PlainHttpConnection.connectAsync(PlainHttpConnection.java:189) ~[java.net.http:?] {}
+	at jdk.internal.net.http.AsyncSSLConnection.connectAsync(AsyncSSLConnection.java:56) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Http2Connection.createAsync(Http2Connection.java:450) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Http2ClientImpl.getConnectionFor(Http2ClientImpl.java:133) ~[java.net.http:?] {}
+	at jdk.internal.net.http.ExchangeImpl.get(ExchangeImpl.java:98) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.establishExchange(Exchange.java:374) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsyncImpl0(Exchange.java:567) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsyncImpl(Exchange.java:411) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsync(Exchange.java:403) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsyncImpl(MultiExchange.java:431) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.lambda$responseAsyncImpl$7(MultiExchange.java:473) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture.uniHandle(CompletableFuture.java:934) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.uniHandleStage(CompletableFuture.java:950) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.handle(CompletableFuture.java:2340) ~[?:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsyncImpl(MultiExchange.java:463) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.lambda$responseAsync0$2(MultiExchange.java:351) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture$UniCompose.tryFire(CompletableFuture.java:1150) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.postComplete(CompletableFuture.java:510) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1773) ~[?:?] {}
+	at jdk.internal.net.http.HttpClientImpl$DelegatingExecutor.execute(HttpClientImpl.java:174) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture.completeAsync(CompletableFuture.java:2673) ~[?:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsync(MultiExchange.java:304) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientImpl.sendAsync(HttpClientImpl.java:991) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientImpl.send(HttpClientImpl.java:878) ~[java.net.http:?] {}
+	... 5 more
+[12:32:31] [main/INFO] [mojang/YggdrasilAuthenticationService]: Environment: authHost='https://authserver.mojang.com', accountsHost='https://api.mojang.com', sessionHost='https://sessionserver.mojang.com', servicesHost='https://api.minecraftservices.com', name='PROD'
+[12:32:31] [Yggdrasil Key Fetcher/ERROR] [mojang/YggdrasilServicesKeyInfo]: Failed to request yggdrasil public key
+com.mojang.authlib.exceptions.AuthenticationUnavailableException: Cannot contact authentication server
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:119) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:91) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilServicesKeyInfo.fetch(YggdrasilServicesKeyInfo.java:94) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilServicesKeyInfo.lambda$get$1(YggdrasilServicesKeyInfo.java:81) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:539) ~[?:?] {}
+	at java.util.concurrent.FutureTask.runAndReset(FutureTask.java:305) ~[?:?] {}
+	at java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:305) ~[?:?] {}
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136) ~[?:?] {}
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635) ~[?:?] {}
+	at java.lang.Thread.run(Thread.java:840) ~[?:?] {}
+Caused by: java.net.UnknownHostException: api.minecraftservices.com
+	at sun.nio.ch.NioSocketImpl.connect(NioSocketImpl.java:572) ~[?:?] {}
+	at java.net.SocksSocketImpl.connect(SocksSocketImpl.java:351) ~[?:?] {}
+	at java.net.Socket.connect(Socket.java:633) ~[?:?] {}
+	at sun.security.ssl.SSLSocketImpl.connect(SSLSocketImpl.java:304) ~[?:?] {}
+	at sun.net.NetworkClient.doConnect(NetworkClient.java:178) ~[?:?] {}
+	at sun.net.www.http.HttpClient.openServer(HttpClient.java:541) ~[?:?] {}
+	at sun.net.www.http.HttpClient.openServer(HttpClient.java:646) ~[?:?] {}
+	at sun.net.www.protocol.https.HttpsClient.<init>(HttpsClient.java:267) ~[?:?] {}
+	at sun.net.www.protocol.https.HttpsClient.New(HttpsClient.java:381) ~[?:?] {}
+	at sun.net.www.protocol.https.AbstractDelegateHttpsURLConnection.getNewHttpClient(AbstractDelegateHttpsURLConnection.java:196) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.plainConnect0(HttpURLConnection.java:1310) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.plainConnect(HttpURLConnection.java:1151) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.connect(HttpURLConnection.java:1080) ~[?:?] {}
+	at sun.net.www.protocol.https.AbstractDelegateHttpsURLConnection.connect(AbstractDelegateHttpsURLConnection.java:181) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.getInputStream0(HttpURLConnection.java:1719) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.getInputStream(HttpURLConnection.java:1644) ~[?:?] {}
+	at sun.net.www.protocol.https.HttpsURLConnectionImpl.getInputStream(HttpsURLConnectionImpl.java:224) ~[?:?] {}
+	at com.mojang.authlib.HttpAuthenticationService.performGetRequest(HttpAuthenticationService.java:140) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:96) ~[authlib-4.0.43.jar%2375!/:?] {}
+	... 9 more
+[12:32:31] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/workspace/scratch/8b668d397669/ln-runtime/crafts6-C3-r1/libraries/net/minecraft/server/1.20.1-20230612.114412/server-1.20.1-20230612.114412-srg.jar%23105!/assets/.mcassetsroot' uses unexpected schema
+[12:32:31] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/workspace/scratch/8b668d397669/ln-runtime/crafts6-C3-r1/libraries/net/minecraft/server/1.20.1-20230612.114412/server-1.20.1-20230612.114412-srg.jar%23105!/data/.mcassetsroot' uses unexpected schema
+[12:32:31] [main/WARN] [minecraft/Pack]: Missing metadata in pack mod:riftcraftssixqa
+[12:32:31] [main/WARN] [minecraft/MinecraftServer]: Missing data pack mod:riftcraftssixqa
+[12:32:32] [main/ERROR] [minecraft/DedicatedServerProperties]: No key layers in MapLike[{}]
+[12:32:41] [main/INFO] [minecraft/RecipeManager]: Loaded 7 recipes
+[12:32:41] [main/INFO] [minecraft/AdvancementList]: Loaded 1421 advancements
+[12:32:42] [Server thread/INFO] [minecraft/DedicatedServer]: Starting minecraft server version 1.20.1
+[12:32:42] [Server thread/INFO] [minecraft/DedicatedServer]: Loading properties
+[12:32:42] [Server thread/INFO] [minecraft/DedicatedServer]: Default game type: SURVIVAL
+[12:32:42] [Server thread/INFO] [minecraft/MinecraftServer]: Generating keypair
+[12:32:42] [Server thread/INFO] [minecraft/DedicatedServer]: Starting Minecraft server on 127.0.0.1:39823
+[12:32:42] [Server thread/INFO] [minecraft/ServerConnectionListener]: Using epoll channel type
+[12:32:43] [Server thread/WARN] [io.ne.ut.in.MacAddressUtil/]: Failed to find a usable hardware address from the network interfaces; using random bytes: 03:d5:4d:6b:5f:8c:87:07
+[12:32:43] [Server thread/WARN] [minecraft/DedicatedServer]: **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[12:32:43] [Server thread/WARN] [minecraft/DedicatedServer]: The server will make no attempt to authenticate usernames. Beware.
+[12:32:43] [Server thread/WARN] [minecraft/DedicatedServer]: While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
+[12:32:43] [Server thread/WARN] [minecraft/DedicatedServer]: To change this, set "online-mode" to "true" in the server.properties file.
+[12:32:43] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Configuration file ./Crafts6Synthetic/serverconfig/forge-server.toml is not correct. Correcting
+[12:32:43] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server was corrected from null to its default, SimpleCommentedConfig:{}. 
+[12:32:43] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.removeErroringBlockEntities was corrected from null to its default, false. 
+[12:32:43] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.removeErroringEntities was corrected from null to its default, false. 
+[12:32:43] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.fullBoundingBoxLadders was corrected from null to its default, false. 
+[12:32:43] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.zombieBaseSummonChance was corrected from null to its default, 0.1. 
+[12:32:43] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.zombieBabyChance was corrected from null to its default, 0.05. 
+[12:32:43] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.permissionHandler was corrected from null to its default, forge:default_handler. 
+[12:32:43] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.advertiseDedicatedServerToLan was corrected from null to its default, true. 
+[12:32:43] [Server thread/INFO] [minecraft/DedicatedServer]: Preparing level "Crafts6Synthetic"
+[12:32:47] [Server thread/INFO] [minecraft/MinecraftServer]: Preparing start region for dimension minecraft:overworld
+[12:32:49] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[12:32:49] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[12:32:49] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[12:32:49] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[12:32:49] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[12:32:49] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[12:32:50] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[12:32:50] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[12:32:51] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[12:32:51] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[12:32:52] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[12:32:52] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[12:32:53] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[12:32:53] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[12:32:54] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 17%
+[12:32:54] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 85%
+[12:32:56] [Server thread/INFO] [minecraft/LoggerChunkProgressListener]: Time elapsed: 9093 ms
+[12:32:56] [Server thread/INFO] [minecraft/DedicatedServer]: Done (13.281s)! For help, type "help"
+[12:32:56] [LanServerPinger #1/WARN] [minecraft/LanServerPinger]: LanServerPinger: Network is unreachable
+[12:32:56] [Server thread/INFO] [ne.mi.se.pe.PermissionAPI/]: Successfully initialized permission handler forge:default_handler
+CRAFT6_NATIVE_ASSERT 1 native preview identity/name/damage/Mending 76
+CRAFT6_NATIVE_ASSERT 2 native manual/shift smith consumes one each 76
+CRAFT6_NATIVE_ASSERT 3 exact smith container remainder 76
+CRAFT6_NATIVE_ASSERT 4 native no double upgrade 76
+CRAFT6_NATIVE_ASSERT 5 wrong solvent insertion refused 76
+CRAFT6_NATIVE_ASSERT 6 native second slot correct solvent 76
+CRAFT6_NATIVE_ASSERT 7 native grind preview preserves original 76
+CRAFT6_NATIVE_ASSERT 8 native grind take no repeat or refund, preserve Mending 76
+CRAFT6_NATIVE_ASSERT 9 unmodified vanilla netherite upgrade retains marker
+CRAFT6_NATIVE_ASSERT 10 unmodified vanilla trim works on enhanced armor
+CRAFT6_NATIVE_ASSERT 11 native preview identity/name/damage/Mending 77
+CRAFT6_NATIVE_ASSERT 12 native manual/shift smith consumes one each 77
+CRAFT6_NATIVE_ASSERT 13 exact smith container remainder 77
+CRAFT6_NATIVE_ASSERT 14 native no double upgrade 77
+CRAFT6_NATIVE_ASSERT 15 wrong solvent insertion refused 77
+CRAFT6_NATIVE_ASSERT 16 native second slot correct solvent 77
+CRAFT6_NATIVE_ASSERT 17 native grind preview preserves original 77
+CRAFT6_NATIVE_ASSERT 18 native grind take no repeat or refund, preserve Mending 77
+CRAFT6_NATIVE_ASSERT 19 native preview identity/name/damage/Mending 78
+CRAFT6_NATIVE_ASSERT 20 native manual/shift smith consumes one each 78
+CRAFT6_NATIVE_ASSERT 21 exact smith container remainder 78
+CRAFT6_NATIVE_ASSERT 22 native no double upgrade 78
+CRAFT6_NATIVE_ASSERT 23 wrong solvent insertion refused 78
+CRAFT6_NATIVE_ASSERT 24 native second slot correct solvent 78
+CRAFT6_NATIVE_ASSERT 25 native grind preview preserves original 78
+CRAFT6_NATIVE_ASSERT 26 native grind take no repeat or refund, preserve Mending 78
+CRAFT6_NATIVE_ASSERT 27 native preview identity/name/damage/Mending 79
+CRAFT6_NATIVE_ASSERT 28 native manual/shift smith consumes one each 79
+CRAFT6_NATIVE_ASSERT 29 exact smith container remainder 79
+CRAFT6_NATIVE_ASSERT 30 native no double upgrade 79
+CRAFT6_NATIVE_ASSERT 31 wrong solvent insertion refused 79
+CRAFT6_NATIVE_ASSERT 32 native second slot correct solvent 79
+CRAFT6_NATIVE_ASSERT 33 native grind preview preserves original 79
+CRAFT6_NATIVE_ASSERT 34 native grind take no repeat or refund, preserve Mending 79
+CRAFT6_NATIVE_ASSERT 35 native preview identity/name/damage/Mending 80
+CRAFT6_NATIVE_ASSERT 36 native manual/shift smith consumes one each 80
+CRAFT6_NATIVE_ASSERT 37 exact smith container remainder 80
+CRAFT6_NATIVE_ASSERT 38 native no double upgrade 80
+CRAFT6_NATIVE_ASSERT 39 wrong solvent insertion refused 80
+CRAFT6_NATIVE_ASSERT 40 native second slot correct solvent 80
+CRAFT6_NATIVE_ASSERT 41 native grind preview preserves original 80
+CRAFT6_NATIVE_ASSERT 42 native grind take no repeat or refund, preserve Mending 80
+CRAFT6_NATIVE_ASSERT 43 native preview identity/name/damage/Mending 81
+CRAFT6_NATIVE_ASSERT 44 native manual/shift smith consumes one each 81
+CRAFT6_NATIVE_ASSERT 45 exact smith container remainder 81
+CRAFT6_NATIVE_ASSERT 46 native no double upgrade 81
+CRAFT6_NATIVE_ASSERT 47 wrong solvent insertion refused 81
+CRAFT6_NATIVE_ASSERT 48 native second slot correct solvent 81
+CRAFT6_NATIVE_ASSERT 49 native grind preview preserves original 81
+CRAFT6_NATIVE_ASSERT 50 native grind take no repeat or refund, preserve Mending 81
+CRAFT6_NATIVE_ASSERT 51 native preview identity/name/damage/Mending 82
+CRAFT6_NATIVE_ASSERT 52 native manual/shift smith consumes one each 82
+CRAFT6_NATIVE_ASSERT 53 exact smith container remainder 82
+CRAFT6_NATIVE_ASSERT 54 native no double upgrade 82
+CRAFT6_NATIVE_ASSERT 55 wrong solvent insertion refused 82
+CRAFT6_NATIVE_ASSERT 56 native second slot correct solvent 82
+CRAFT6_NATIVE_ASSERT 57 native grind preview preserves original 82
+CRAFT6_NATIVE_ASSERT 58 native grind take no repeat or refund, preserve Mending 82
+CRAFT6_NATIVE_ASSERT 59 native preview identity/name/damage/Mending 83
+CRAFT6_NATIVE_ASSERT 60 native manual/shift smith consumes one each 83
+CRAFT6_NATIVE_ASSERT 61 exact smith container remainder 83
+CRAFT6_NATIVE_ASSERT 62 native no double upgrade 83
+CRAFT6_NATIVE_ASSERT 63 wrong solvent insertion refused 83
+CRAFT6_NATIVE_ASSERT 64 native second slot correct solvent 83
+CRAFT6_NATIVE_ASSERT 65 native grind preview preserves original 83
+CRAFT6_NATIVE_ASSERT 66 native grind take no repeat or refund, preserve Mending 83
+CRAFT6_NATIVE_ASSERT 67 native preview identity/name/damage/Mending 84
+CRAFT6_NATIVE_ASSERT 68 native manual/shift smith consumes one each 84
+CRAFT6_NATIVE_ASSERT 69 exact smith container remainder 84
+CRAFT6_NATIVE_ASSERT 70 native no double upgrade 84
+CRAFT6_NATIVE_ASSERT 71 wrong solvent insertion refused 84
+CRAFT6_NATIVE_ASSERT 72 native second slot correct solvent 84
+CRAFT6_NATIVE_ASSERT 73 native grind preview preserves original 84
+CRAFT6_NATIVE_ASSERT 74 native grind take no repeat or refund, preserve Mending 84
+CRAFT6_NATIVE_ASSERT 75 native preview identity/name/damage/Mending 85
+CRAFT6_NATIVE_ASSERT 76 native manual/shift smith consumes one each 85
+CRAFT6_NATIVE_ASSERT 77 exact smith container remainder 85
+CRAFT6_NATIVE_ASSERT 78 native no double upgrade 85
+CRAFT6_NATIVE_ASSERT 79 wrong solvent insertion refused 85
+CRAFT6_NATIVE_ASSERT 80 native second slot correct solvent 85
+CRAFT6_NATIVE_ASSERT 81 native grind preview preserves original 85
+CRAFT6_NATIVE_ASSERT 82 native grind take no repeat or refund, preserve Mending 85
+CRAFT6_NATIVE_ASSERT 83 native preview identity/name/damage/Mending 86
+CRAFT6_NATIVE_ASSERT 84 native manual/shift smith consumes one each 86
+CRAFT6_NATIVE_ASSERT 85 exact smith container remainder 86
+CRAFT6_NATIVE_ASSERT 86 native no double upgrade 86
+CRAFT6_NATIVE_ASSERT 87 wrong solvent insertion refused 86
+CRAFT6_NATIVE_ASSERT 88 native second slot correct solvent 86
+CRAFT6_NATIVE_ASSERT 89 native grind preview preserves original 86
+CRAFT6_NATIVE_ASSERT 90 native grind take no repeat or refund, preserve Mending 86
+CRAFT6_NATIVE_ASSERT 91 native preview identity/name/damage/Mending 87
+CRAFT6_NATIVE_ASSERT 92 native manual/shift smith consumes one each 87
+CRAFT6_NATIVE_ASSERT 93 exact smith container remainder 87
+CRAFT6_NATIVE_ASSERT 94 native no double upgrade 87
+CRAFT6_NATIVE_ASSERT 95 wrong solvent insertion refused 87
+CRAFT6_NATIVE_ASSERT 96 native second slot correct solvent 87
+CRAFT6_NATIVE_ASSERT 97 native grind preview preserves original 87
+CRAFT6_NATIVE_ASSERT 98 native grind take no repeat or refund, preserve Mending 87
+CRAFT6_NATIVE_ASSERT 99 native anvil preview durability ratio and level cost rimeblade
+CRAFT6_NATIVE_ASSERT 100 native anvil only consumes one reagent + actual level cost rimeblade
+CRAFT6_NATIVE_ASSERT 101 full anvil item cannot consume materials rimeblade
+CRAFT6_NATIVE_ASSERT 102 native anvil preview durability ratio and level cost prism_lance
+CRAFT6_NATIVE_ASSERT 103 native anvil only consumes one reagent + actual level cost prism_lance
+CRAFT6_NATIVE_ASSERT 104 full anvil item cannot consume materials prism_lance
+CRAFT6_NATIVE_ASSERT 105 native anvil preview durability ratio and level cost amethyst_staff
+CRAFT6_NATIVE_ASSERT 106 native anvil only consumes one reagent + actual level cost amethyst_staff
+CRAFT6_NATIVE_ASSERT 107 full anvil item cannot consume materials amethyst_staff
+CRAFT6_NATIVE_ASSERT 108 native anvil preview durability ratio and level cost starlight_staff
+CRAFT6_NATIVE_ASSERT 109 native anvil only consumes one reagent + actual level cost starlight_staff
+CRAFT6_NATIVE_ASSERT 110 full anvil item cannot consume materials starlight_staff
+CRAFT6_NATIVE_ASSERT 111 native anvil preview durability ratio and level cost nightwatch_crossbow
+CRAFT6_NATIVE_ASSERT 112 native anvil only consumes one reagent + actual level cost nightwatch_crossbow
+CRAFT6_NATIVE_ASSERT 113 full anvil item cannot consume materials nightwatch_crossbow
+CRAFT6_NATIVE_ASSERT 114 native anvil preview durability ratio and level cost pale_hunter_bow
+CRAFT6_NATIVE_ASSERT 115 native anvil only consumes one reagent + actual level cost pale_hunter_bow
+CRAFT6_NATIVE_ASSERT 116 full anvil item cannot consume materials pale_hunter_bow
+CRAFT6_NATIVE_ASSERT 117 ordinary one-slot grind still removes vanilla enchantment
+CRAFT6_NATIVE_ASSERT 118 Forge break speed minecraft:packed_ice
+CRAFT6_NATIVE_ASSERT 119 Forge break speed minecraft:snow
+CRAFT6_NATIVE_ASSERT 120 Forge break speed riftstrata:frost_rock
+CRAFT6_NATIVE_ASSERT 121 Forge break speed riftstrata:polished_frost_rock
+CRAFT6_NATIVE_ASSERT 122 Forge break speed riftstrata:frost_rock_bricks
+CRAFT6_NATIVE_ASSERT 123 Forge break speed riftstrata:frost_rock_brick_stairs
+CRAFT6_NATIVE_ASSERT 124 Forge break speed riftstrata:frost_rock_brick_slab
+CRAFT6_NATIVE_ASSERT 125 Forge break speed riftstrata:frost_rock_brick_wall
+CRAFT6_NATIVE_ASSERT 126 Forge break speed riftstrata:chiseled_frost_rock
+CRAFT6_NATIVE_ASSERT 127 Forge break speed minecraft:stone
+CRAFT6_NATIVE_ASSERT 128 Forge fall event scales damage rather than distance
+CRAFT6_NATIVE_ASSERT 129 Forge freeze damage cancelled
+CRAFT6_NATIVE_ASSERT 130 Forge low-health knockback exactly strict <40 percent
+CRAFT6_NATIVE_ASSERT 131 Forge oxygen consumes no air on first alternating underwater unit
+CRAFT6_NATIVE_ASSERT 132 Forge chestplate leaves native water breathing alone
+CRAFT6_NATIVE_PASS total=132
+[12:32:58] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping the server
+[12:32:58] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[12:32:58] [Server thread/INFO] [minecraft/MinecraftServer]: Saving players
+[12:32:58] [Server thread/INFO] [minecraft/MinecraftServer]: Saving worlds
+[12:33:11] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Crafts6Synthetic]'/minecraft:overworld
+[12:33:35] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Crafts6Synthetic]'/riftstrata:far_rift
+[12:33:35] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Crafts6Synthetic]'/minecraft:the_nether
+[12:33:35] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Crafts6Synthetic]'/minecraft:the_end
+[12:33:36] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (Crafts6Synthetic): All chunks are saved
+[12:33:36] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (far_rift): All chunks are saved
+[12:33:36] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[12:33:36] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[12:33:36] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
