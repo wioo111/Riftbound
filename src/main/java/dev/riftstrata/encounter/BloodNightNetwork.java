@@ -17,23 +17,25 @@ import net.minecraftforge.network.simple.SimpleChannel;
 /** Read-only local sky cue. No client-to-server packet or reward action. */
 @Mod.EventBusSubscriber(modid = Riftstrata.ID, bus = Mod.EventBusSubscriber.Bus.MOD)
 public final class BloodNightNetwork {
-    private static final String VERSION = "1";
+    private static final String VERSION = "2";
     private static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(
         new ResourceLocation(Riftstrata.ID, "blood_night"), () -> VERSION, VERSION::equals, VERSION::equals);
 
-    public record View(int playerId, boolean active) {}
+    public record View(int playerId, BloodNight.Phase phase) {
+        public boolean active() { return phase != BloodNight.Phase.NONE; }
+    }
     private BloodNightNetwork() {}
 
     @SubscribeEvent public static void setup(FMLCommonSetupEvent event) {
         event.enqueueWork(() -> CHANNEL.messageBuilder(View.class, 0, NetworkDirection.PLAY_TO_CLIENT)
-            .encoder((view, buffer) -> buffer.writeVarInt(view.playerId()).writeBoolean(view.active()))
-            .decoder(buffer -> new View(buffer.readVarInt(), buffer.readBoolean()))
+            .encoder((view, buffer) -> buffer.writeVarInt(view.playerId()).writeEnum(view.phase()))
+            .decoder(buffer -> new View(buffer.readVarInt(), buffer.readEnum(BloodNight.Phase.class)))
             .consumerMainThread((view, context) ->
                 DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> BloodNightSky.accept(view)))
             .add());
     }
 
-    static void send(ServerPlayer player, boolean active) {
-        CHANNEL.send(PacketDistributor.PLAYER.with(() -> player), new View(player.getId(), active));
+    static void send(ServerPlayer player, BloodNight.Phase phase) {
+        CHANNEL.send(PacketDistributor.PLAYER.with(() -> player), new View(player.getId(), phase));
     }
 }

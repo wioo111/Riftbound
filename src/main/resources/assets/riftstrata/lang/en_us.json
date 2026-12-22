@@ -290,9 +290,9 @@
   "riftstrata.world_event.tide.warn": "A tide stirs below. Watch for bubbles.",
   "riftstrata.world_event.tide.start": "Follow the bubbles to a nearby wreck. Save enough air for the swim back.",
   "riftstrata.world_event.tide.end": "The tide has subsided.",
-  "riftstrata.world_event.blood.warn": "The moon reddens; creatures of the night grow restless.",
-  "riftstrata.world_event.blood.start": "Blood Moon rises. The dead stir; sleep to avoid it.",
-  "riftstrata.world_event.blood.end": "Blood Night has ended.",
+  "riftstrata.world_event.blood.warn": "Dusk turns red. Make ready for the night.",
+  "riftstrata.world_event.blood.start": "The Blood Moon rises. Strange hunters roam; sleep to pass the night.",
+  "riftstrata.world_event.blood.end": "The Blood Moon has passed.",
   "entity.riftstrata.star_deer": "Star Deer",
   "entity.riftstrata.crystal_butterfly": "Crystal Butterfly",
   "entity.riftstrata.floating_whale": "Floating Whale",
@@ -637,5 +637,7 @@
   "item.riftstrata.armor_piercing_arrow.limit": "Does not bypass shields.",
   "item.riftstrata.ringing_arrow.limit": "Each arrow rings once.",
   "item.riftstrata.holy_salt_bottle.limit": "Only affects exposed hostile spirits.",
-  "item.riftstrata.corrosion_bottle.limit": "Only affects exposed foes with armor."
+  "item.riftstrata.corrosion_bottle.limit": "Only affects exposed foes with armor.",
+  "riftstrata.world_event.blood.deep": "The hunters draw near. Guard the village or take shelter.",
+  "riftstrata.world_event.blood.ebb": "The moon pales. The hunt is fading."
 }
