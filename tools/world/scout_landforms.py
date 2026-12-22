@@ -12,12 +12,12 @@ from pathlib import Path
 import struct
 import zlib
 
-import nbtlib
-
 AIR = {"minecraft:air", "minecraft:cave_air", "minecraft:void_air"}
 
 
 def chunks(world):
+    import nbtlib
+
     for region in sorted((world / "region").glob("r.*.*.mca")):
         with region.open("rb") as f:
             offsets = f.read(4096)
@@ -65,29 +65,54 @@ def decode(doc, wanted):
     return blocks
 
 
-# Strong multi-block signatures only for #70's two first slices. Future added classifiers
-# should reference their own actual data shape and be cross-checked against vanilla controls.
+# Strong multi-block signatures for historical and current generated samples.
+AMETHYST = "minecraft:amethyst_block"
+CLUSTER = "minecraft:amethyst_cluster"
+LAMP = "minecraft:shroomlight"
+WATER = "minecraft:water"
+CALCITE = "minecraft:calcite"
+TUFF = "minecraft:tuff"
+
+
+def classify(get, y):
+    if not all(get(x,y+h,11) in AIR for x in (7,8) for h in (1,2)):
+        return None
+
+    def crystal(x, z, height):
+        return all(get(x,y+h,z)==AMETHYST for h in range(1,height+1)) and get(x,y+height+1,z)==CLUSTER
+
+    if all(crystal(x,z,1) for x in (3,12) for z in (3,6,9)) and all(get(8,y+4,z)==LAMP for z in (4,9)):
+        lake_cells = sum(get(x,y-1,z)==WATER for x in range(5,11) for z in range(4,9))
+        if lake_cells in (0,29):
+            return ("underground_lake" if lake_cells else "crystal_cavern", "legacy")
+
+    for gallery in (True, False):
+        def height(x,z):
+            return 2 if not gallery and ((z == 6) == (x == 3)) else 1
+
+        def anchored_lamp(z):
+            x = 2 if gallery or z == 4 else 13
+            return (get(x,y,z),get(x,y+1,z),get(x,y+2,z),get(x,y+3,z)) == (CALCITE,CALCITE,LAMP,TUFF)
+
+        if (all(anchored_lamp(z) for z in (4,9))
+                and all(crystal(x,z,height(x,z)) for x in (3,12) for z in (3,6,9))):
+            return ("crystal_cavern", "vault" if gallery else "fan")
+    return None
+
+
 def sample(doc):
-    amethyst, cluster = "minecraft:amethyst_block", "minecraft:amethyst_cluster"
-    lamp, water = "minecraft:shroomlight", "minecraft:water"
-    b = decode(doc, {amethyst, cluster, lamp, water})
+    b = decode(doc, {AMETHYST, CLUSTER, LAMP, WATER, CALCITE, TUFF})
     for turn in range(4):
         def get(x, y, z):
             x,z = ((x,z),(15-z,x),(15-x,15-z),(z,15-x))[turn]
             return b.get((x,y,z))
         for y in range(-45,24):
-            if not all(get(x,y+1,z)==amethyst and get(x,y+2,z)==cluster
-                       for x in (3,12) for z in (3,6,9)):
-                continue
-            if not all(get(x,y+h,11) in AIR for x in (7,8) for h in (1,2)):
-                continue
-            if not all(get(8,y+4,z)==lamp for z in (4,9)):
-                continue
-            lake_cells = sum(get(x,y-1,z)==water for x in range(5,11) for z in range(4,9))
-            if lake_cells in (0,29):
+            signature = classify(get,y)
+            if signature is not None:
+                kind, variant = signature
                 yield {
                     "x":int(doc["xPos"])*16, "y":y, "z":int(doc["zPos"])*16,
-                    "facing":turn, "kind":"underground_lake" if lake_cells else "crystal_cavern",
+                    "facing":turn, "kind":kind, "variant":variant,
                 }
 
 
