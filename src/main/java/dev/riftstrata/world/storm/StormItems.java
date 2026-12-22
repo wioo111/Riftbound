@@ -7,6 +7,7 @@ import java.util.List;
 import java.util.function.Consumer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -65,7 +66,12 @@ public final class StormItems {
             update(stack,server,p);
             if((selected || p.getOffhandItem()==stack) && (p.tickCount+p.getId())%80==0 && stack.hasTag() && stack.getTag().contains(TARGET)){
                 var at=BlockPos.of(stack.getTag().getLong(TARGET));
-                if(p.blockPosition().distSqr(at)<=24*24){p.playSound(SoundEvents.AMETHYST_BLOCK_CHIME,.3F,1.4F);say(p,"arrived");}
+                if(p.blockPosition().distSqr(at)<=24*24){
+                    p.playSound(SoundEvents.AMETHYST_BLOCK_CHIME,.3F,1.4F);
+                    say(p,"arrived");
+                    server.sendParticles(p,ParticleTypes.ELECTRIC_SPARK,false,p.getX(),p.getEyeY()-.3,p.getZ(),
+                        3,.21,.09,.21,0);
+                }
             }
         }
         @Override public InteractionResultHolder<ItemStack> use(Level level,Player player,InteractionHand hand) {
