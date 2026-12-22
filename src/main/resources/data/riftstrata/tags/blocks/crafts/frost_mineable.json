@@ -9,7 +9,31 @@
     "minecraft:blue_ice",
     "minecraft:frosted_ice",
     {
-      "id": "riftstrata:froststone",
+      "id": "riftstrata:frost_rock",
+      "required": false
+    },
+    {
+      "id": "riftstrata:polished_frost_rock",
+      "required": false
+    },
+    {
+      "id": "riftstrata:frost_rock_bricks",
+      "required": false
+    },
+    {
+      "id": "riftstrata:frost_rock_brick_stairs",
+      "required": false
+    },
+    {
+      "id": "riftstrata:frost_rock_brick_slab",
+      "required": false
+    },
+    {
+      "id": "riftstrata:frost_rock_brick_wall",
+      "required": false
+    },
+    {
+      "id": "riftstrata:chiseled_frost_rock",
       "required": false
     }
   ]

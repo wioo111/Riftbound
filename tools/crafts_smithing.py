@@ -48,7 +48,9 @@ def generate():
     dump(DATA/"tags/blocks/crafts/frost_mineable.json",{"replace":False,"values":[
         "minecraft:snow","minecraft:snow_block","minecraft:powder_snow","minecraft:ice",
         "minecraft:packed_ice","minecraft:blue_ice","minecraft:frosted_ice",
-        {"id":"riftstrata:froststone","required":False},
+        *({"id":"riftstrata:"+name,"required":False} for name in (
+             "frost_rock","polished_frost_rock","frost_rock_bricks","frost_rock_brick_stairs",
+             "frost_rock_brick_slab","frost_rock_brick_wall","chiseled_frost_rock")),
     ]})
     dump(FRAG/"en_us.json",en);dump(FRAG/"zh_cn.json",zh);dump(FRAG/"ledger.json",ledger)
 if __name__=="__main__":generate()
