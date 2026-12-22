@@ -15,6 +15,7 @@ for module in sorted((tools/'bosses').glob('*.py')) + [tools/'survival.py', tool
 subprocess.run([sys.executable,str(tools/'generate_lighthouse_repair_cue.py'),'--write'],env=env,check=True)
 
 # Each crafts generator owns its resource fragment, then central locale integration is applied.
+subprocess.run([sys.executable,str(tools/'generate_crafts_1.py')],env=env,check=True)
 subprocess.run([sys.executable,str(tools/'crafts_2.py')],env=env,check=True)
 subprocess.run([sys.executable,str(tools/'generate_crafts_stonework.py')],env=env,check=True)
 subprocess.run([sys.executable,str(tools/'crafts_4_assets.py')],env=env,check=True)
