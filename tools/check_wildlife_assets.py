@@ -4,10 +4,15 @@ import hashlib
 import json
 from pathlib import Path
 import re
+import shutil
+import subprocess
+import sys
+from tempfile import TemporaryDirectory
 
 from PIL import Image
 
-from wildlife_assets import ASSET, DATA, MODELS, ROOT, SUBS, TOOLS, generate
+from check_asset_regeneration import generation_digest
+from wildlife_assets import ASSET, DATA, MODELS, ROOT, SUBS, TOOLS
 
 
 def load(path):
@@ -75,11 +80,21 @@ def check():
         ASSET / f"geo/{mob}.geo.json", ASSET / f"animations/{mob}.animation.json",
         ASSET / f"textures/entity/{mob}.png", DATA / f"loot_tables/entities/{mob}.json")})
     files += [TOOLS / f"{name}.json" for name in ("en_us", "zh_cn", "sounds")]
-    before = [file.read_bytes() for file in files]
-    generate()
-    assert before == [file.read_bytes() for file in files]
+    # Check PNG pixel and rendering metadata, not Pillow/zlib's compression
+    # bytes. Use a fresh authoring directory so checks never alter shipped art.
+    with TemporaryDirectory(prefix="riftstrata-wildlife-source-") as tmp:
+        scratch = Path(tmp)
+        script = scratch / "tools" / "wildlife_assets.py"
+        script.parent.mkdir()
+        shutil.copyfile(ROOT / "tools" / script.name, script)
+        for file in files:
+            (scratch / file.relative_to(ROOT)).parent.mkdir(parents=True, exist_ok=True)
+        subprocess.run([sys.executable, "-B", str(script)], cwd=scratch, check=True)
+        for file in files:
+            regenerated = scratch / file.relative_to(ROOT)
+            assert generation_digest(file) == generation_digest(regenerated), file.relative_to(ROOT)
     print(f"PASS: 10 entities, {bones_count} bones, {boxes_count} UV cubes, 40 unique Vorbis clips; "
-          "43 generated source files repeat byte for byte.")
+          "43 regenerated files match JSON bytes (newline-normalized) and decoded PNG pixels/metadata.")
 
 
 if __name__ == "__main__":
