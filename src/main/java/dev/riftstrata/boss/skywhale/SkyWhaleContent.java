@@ -123,11 +123,15 @@ public final class SkyWhaleContent {
     }
     static boolean usableGround(ServerLevel level, BlockPos site) { return groundProblem(level,site)==null; }
     private static String groundProblem(ServerLevel level,BlockPos site) {
+        if (site.getY() <= level.getMinBuildHeight()) return "floor";
+        if (site.getY() >= level.getMaxBuildHeight()-1) return "headroom";
         for(int x=-3;x<=3;x++) for(int z=-3;z<=3;z++) {
             BlockPos floor=site.offset(x,-1,z);
+            if (!level.getWorldBorder().isWithinBounds(floor)) return "floor";
             if (!level.hasChunkAt(floor)) return "unloaded";
             var footing=level.getBlockState(floor);
-            if (!(footing.is(Blocks.END_STONE) || footing.is(Blocks.SMOOTH_BASALT))) return "floor";
+            if (!(footing.is(Blocks.END_STONE) || footing.is(Blocks.MOSS_BLOCK)
+                    || footing.is(Blocks.COBBLED_DEEPSLATE) || footing.is(Blocks.SMOOTH_BASALT))) return "floor";
             if (!level.getBlockState(floor.above()).isAir() || !level.getBlockState(floor.above(2)).isAir()) return "headroom";
         }
         return null;
