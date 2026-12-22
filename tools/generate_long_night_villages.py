@@ -226,4 +226,3 @@ def main():
             file.write_bytes(data)
         print(sha256((file.read_bytes() if check else data)).hexdigest(),path)
 if __name__=="__main__": main()
-
