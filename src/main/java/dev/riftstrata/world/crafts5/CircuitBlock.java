@@ -24,8 +24,8 @@ import net.minecraft.world.phys.Vec3;
 
 /** Known local block ticks, never a central coordinate index or force-loading. */
 final class CircuitBlock extends Block {
-    @FunctionalInterface private interface Probe { int read(ServerLevel level, BlockPos pos); }
-    private final Probe probe;
+    @FunctionalInterface private interface SignalReader { int read(ServerLevel level, BlockPos pos); }
+    private final SignalReader probe;
     private final int period;
     private static final net.minecraft.tags.TagKey<net.minecraft.world.entity.EntityType<?>> ANOMALIES =
         TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation(Riftstrata.ID, "crafts_anomalies"));
@@ -46,7 +46,7 @@ final class CircuitBlock extends Block {
                     && e.getType().is(ANOMALIES) && e.distanceToSqr(center) <= 144).isEmpty() ? 0 : 15;
         });
     }
-    private CircuitBlock(Properties p, int period, Probe probe) {
+    private CircuitBlock(Properties p, int period, SignalReader probe) {
         super(p);
         this.period = period;
         this.probe = probe;
