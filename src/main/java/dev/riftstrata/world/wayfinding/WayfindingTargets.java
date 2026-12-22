@@ -347,15 +347,19 @@ final class WayfindingTargets {
     @Nullable static Wayfinding.Result potential(ServerLevel level, Target t, BlockPos origin, int dx, int dz) {
         int x, z;
         Structure structure = null;
+        var structureRegistry = level.registryAccess().registryOrThrow(Registries.STRUCTURE);
         var chunks = level.getChunkSource();
         if (t.set() != null) {
+            if (!level.getServer().getWorldData().worldGenOptions().generateStructures()) return null;
             var set = level.registryAccess().registryOrThrow(Registries.STRUCTURE_SET).get(t.set());
-            structure = level.registryAccess().registryOrThrow(Registries.STRUCTURE).get(t.structure());
+            structure = structureRegistry.get(t.structure());
             if (structure == null || set == null || !(set.placement() instanceof RandomSpreadStructurePlacement placement)) return null;
             int spacing = placement.spacing();
             int gx = Math.floorDiv(origin.getX() >> 4, spacing) + dx;
             int gz = Math.floorDiv(origin.getZ() >> 4, spacing) + dz;
             var candidate = placement.getPotentialStructureChunk(level.getSeed(), gx * spacing, gz * spacing);
+            // Includes the installed structure-set frequency and exclusion zones, never a chunk read.
+            if (!placement.isStructureChunk(chunks.getGeneratorState(),candidate.x,candidate.z)) return null;
             x = candidate.getMiddleBlockX();
             z = candidate.getMiddleBlockZ();
             // A FULL chunk with no genuine start is negative evidence, not a viable first lead.
@@ -376,8 +380,14 @@ final class WayfindingTargets {
         var s = chunks.getGenerator().getBiomeSource();
         var holder = s.getNoiseBiome(QuartPos.fromBlock(x), QuartPos.fromBlock(t.sampleY()),
                 QuartPos.fromBlock(z), chunks.randomState().sampler());
-        if (structure != null) return structure.biomes().contains(holder)
-                ? lead(level,area,"placement_candidate") : null;
+        if (structure != null) {
+            if (structure.biomes().contains(holder)) return lead(level,area,"placement_candidate");
+            if ("village".equals(t.recipe())) for (var id : VILLAGES) {
+                var type = structureRegistry.get(id);
+                if (type != null && type.biomes().contains(holder)) return lead(level,area,"placement_candidate");
+            }
+            return null;
+        }
         return holder.unwrapKey().filter(k -> k.location().getNamespace().equals("minecraft")
                 && t.biomes().contains(k.location().getPath())).isPresent()
                 ? lead(level,area,"biome_area") : null;
