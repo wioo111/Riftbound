@@ -31,7 +31,7 @@ public final class LongNightVillages {
     public static final BlockPos LECTERN = new BlockPos(22,6,14);
     public static final BlockPos FRAME = new BlockPos(18,7,15);
     public static final BlockPos CARTOGRAPHER_CACHE = new BlockPos(19,6,12);
-    public static final BlockPos GRAVE_GATE = new BlockPos(7,1,17);
+    public static final BlockPos GRAVE_GATE = new BlockPos(7,2,17);
     private static final List<ResourceLocation> TYPES = List.of(DECLINING,LOST,CURSED);
 
     private LongNightVillages() {}
