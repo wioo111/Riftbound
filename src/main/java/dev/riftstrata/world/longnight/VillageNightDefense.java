@@ -108,6 +108,67 @@ public final class VillageNightDefense {
         return noticed;
     }
 
+    /**
+     * Safe bone-flute call. Real loaded village, daytime and a walkable meeting tile only.
+     * Sleeping, trading, in-flight, panicked and duty-bound villagers keep their usual state.
+     */
+    public static int rallyNearby(net.minecraft.server.level.ServerPlayer player) {
+        ServerLevel level = player.serverLevel();
+        BlockPos feet = player.blockPosition();
+        if (!player.isAlive() || player.isSpectator() || !player.onGround() || !level.isDay()
+            || BloodNight.phase(level) != BloodNight.Phase.NONE || !fullyLoaded(level, feet, 12)
+            || !level.isVillage(feet) || level.getRaidAt(feet) != null || !safeGatheringTile(level, feet)) return 0;
+        String key = "riftstrata:next_safe_village_rally";
+        var data = player.getPersistentData();
+        long now = level.getGameTime();
+        if (data.getLong(key) > now) return 0;
+        data.putLong(key, now + 120);
+        if (!level.getEntitiesOfClass(net.minecraft.world.entity.Mob.class, new AABB(feet).inflate(12, 5, 12),
+                mob -> mob instanceof Enemy && mob.isAlive()).isEmpty()) return 0;
+
+        int count = 0;
+        var villagers = level.getEntitiesOfClass(Villager.class, new AABB(feet).inflate(7, 2, 7),
+            v -> v.isAlive() && !v.isSleeping() && !v.isTrading() && v.onGround()
+                && v.distanceToSqr(Vec3.atCenterOf(feet)) <= 49 && v.hasLineOfSight(player)
+                && level.getRaidAt(v.blockPosition()) == null);
+        for (Villager villager : villagers) {
+            var brain = villager.getBrain();
+            if ((!brain.isActive(net.minecraft.world.entity.schedule.Activity.IDLE)
+                    && !brain.isActive(net.minecraft.world.entity.schedule.Activity.MEET))
+                || brain.hasMemoryValue(MemoryModuleType.WALK_TARGET)
+                || brain.hasMemoryValue(MemoryModuleType.NEAREST_HOSTILE)
+                || brain.hasMemoryValue(MemoryModuleType.HURT_BY)
+                || brain.hasMemoryValue(MemoryModuleType.HURT_BY_ENTITY)) continue;
+            brain.setMemoryWithExpiry(MemoryModuleType.WALK_TARGET,
+                new net.minecraft.world.entity.ai.memory.WalkTarget(feet, .48f, 2), 70);
+            if (++count >= 4) break;
+        }
+        return count;
+    }
+
+    private static boolean fullyLoaded(ServerLevel level, BlockPos center, int radius) {
+        for (int x = (center.getX() - radius) >> 4; x <= (center.getX() + radius) >> 4; x++)
+            for (int z = (center.getZ() - radius) >> 4; z <= (center.getZ() + radius) >> 4; z++)
+                if (!level.hasChunkAt(new BlockPos(x << 4, center.getY(), z << 4))) return false;
+        return true;
+    }
+
+    private static boolean safeGatheringTile(ServerLevel level, BlockPos feet) {
+        var floor = level.getBlockState(feet.below());
+        var stand = level.getBlockState(feet);
+        return stand.getCollisionShape(level, feet).isEmpty()
+            && level.getBlockState(feet.above()).getCollisionShape(level, feet.above()).isEmpty()
+            && stand.getFluidState().isEmpty()
+            && level.getFluidState(feet.above()).isEmpty()
+            && floor.isFaceSturdy(level, feet.below(), net.minecraft.core.Direction.UP)
+            && !floor.is(net.minecraft.world.level.block.Blocks.MAGMA_BLOCK)
+            && !floor.is(net.minecraft.world.level.block.Blocks.CAMPFIRE)
+            && !floor.is(net.minecraft.world.level.block.Blocks.SOUL_CAMPFIRE)
+            && !stand.is(net.minecraft.tags.BlockTags.FIRE)
+            && !stand.is(net.minecraft.world.level.block.Blocks.SWEET_BERRY_BUSH)
+            && !stand.is(net.minecraft.world.level.block.Blocks.POWDER_SNOW);
+    }
+
     private static void hireNearbyGuard(ServerLevel level, BlockPos center, LivingEntity danger) {
         Scratch scratch = ACTIVE.computeIfAbsent(level, ignored -> new Scratch());
         if (scratch.guards.size() >= MAX_GUARDS) return;
