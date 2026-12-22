@@ -290,9 +290,9 @@
   "riftstrata.world_event.tide.warn": "深水传来潮声。留意气泡。",
   "riftstrata.world_event.tide.start": "沿着气泡寻找附近的沉船，记得留够返程的气。",
   "riftstrata.world_event.tide.end": "潮汐平息了。",
-  "riftstrata.world_event.blood.warn": "月色渐红，夜行生物开始躁动。",
-  "riftstrata.world_event.blood.start": "血月当空，亡灵躁动。可入睡避开。",
-  "riftstrata.world_event.blood.end": "血色之夜结束了。",
+  "riftstrata.world_event.blood.warn": "暮色染红，今夜宜早作准备。",
+  "riftstrata.world_event.blood.start": "血月升起，荒野有异种出没。入睡可避过。",
+  "riftstrata.world_event.blood.end": "天光将近，血月已退。",
   "entity.riftstrata.star_deer": "星辉鹿",
   "entity.riftstrata.crystal_butterfly": "晶翼蝶",
   "entity.riftstrata.floating_whale": "浮空鲸",
@@ -637,5 +637,7 @@
   "item.riftstrata.armor_piercing_arrow.limit": "不额外穿盾。",
   "item.riftstrata.ringing_arrow.limit": "每支箭只响一次。",
   "item.riftstrata.holy_salt_bottle.limit": "只影响无遮挡的敌对灵体。",
-  "item.riftstrata.corrosion_bottle.limit": "只影响无遮挡、有护甲的敌人。"
+  "item.riftstrata.corrosion_bottle.limit": "只影响无遮挡、有护甲的敌人。",
+  "riftstrata.world_event.blood.deep": "夜已深，猎群逼近。守住村口或退入屋内。",
+  "riftstrata.world_event.blood.ebb": "月色转淡，猎群的势头正在退去。"
 }

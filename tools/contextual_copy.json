@@ -572,8 +572,8 @@
     "Follow the bubbles to a nearby wreck. Save enough air for the swim back."
   ],
   "riftstrata.world_event.blood.start": [
-    "血月当空，亡灵躁动。可入睡避开。",
-    "Blood Moon rises. The dead stir; sleep to avoid it."
+    "血月升起，荒野有异种出没。入睡可避过。",
+    "The Blood Moon rises. Strange hunters roam; sleep to pass the night."
   ],
   "riftstrata.far_rift.repair": [
     "门环还缺两块哭泣的黑曜石，补好再回来。",
@@ -886,5 +886,21 @@
   "riftstrata.progression.wing_spent": [
     "落地后才能再次冲刺",
     "Land before dashing again."
+  ],
+  "riftstrata.world_event.blood.warn": [
+    "暮色染红，今夜宜早作准备。",
+    "Dusk turns red. Make ready for the night."
+  ],
+  "riftstrata.world_event.blood.deep": [
+    "夜已深，猎群逼近。守住村口或退入屋内。",
+    "The hunters draw near. Guard the village or take shelter."
+  ],
+  "riftstrata.world_event.blood.ebb": [
+    "月色转淡，猎群的势头正在退去。",
+    "The moon pales. The hunt is fading."
+  ],
+  "riftstrata.world_event.blood.end": [
+    "天光将近，血月已退。",
+    "The Blood Moon has passed."
   ]
 }

@@ -1,52 +1,150 @@
 package dev.riftstrata.encounter;
 
+import dev.riftstrata.world.wildlife.LongNightCreatures;
+import dev.riftstrata.world.longnight.LongNightVillages;
 import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.Difficulty;
 import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.entity.monster.Skeleton;
-import net.minecraft.world.entity.monster.Zombie;
+import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.level.GameRules;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.phys.AABB;
 
-/** Uses existing local night mobs and normal line of sight; never spawns more mobs. */
-final class BloodNight {
+/** Full-night, world-day synchronized event. Polled only by the existing WorldEvents scheduler. */
+public final class BloodNight {
+    public enum Phase { NONE, OMEN, RISING, DEEP, EBB }
+    private static final String KEY = "riftstrata_blood_night";
+    private static final String SEEN = "RiftstrataBloodNightSeen";
+    private static final String SEEN_DAY = "RiftstrataBloodNightSeenDay";
+    private static final String SPAWN = "RiftstrataBloodNightSpawn";
+    private static final String SPAWN_DAY = "RiftstrataBloodNightSpawnDay";
+    private static final int SPAWN_PERIOD = 200;
     private BloodNight() {}
 
     static boolean allowed(ServerLevel level) {
-        return level.getDifficulty() != Difficulty.PEACEFUL
+        return Level.OVERWORLD.equals(level.dimension()) && level.getDifficulty() != Difficulty.PEACEFUL
             && level.getGameRules().getBoolean(GameRules.RULE_DOMOBSPAWNING)
-            && !level.isThundering();
+            && level.getGameRules().getBoolean(GameRules.RULE_DAYLIGHT);
     }
 
-    static boolean mayWarn(ServerLevel level) {
-        return allowed(level) && WorldEventPolicy.bloodWindow(level.getDayTime());
+    public static Phase phase(ServerLevel level) {
+        if (!allowed(level)) return Phase.NONE;
+        var data=EncounterSavedData.get(level, KEY);
+        long day=BloodNightClock.day(level.getDayTime());
+        // next is a monotonic day+1 watermark; rewinding to a past night cannot reroll it.
+        boolean selected=data.next==day+1 && data.manual;
+        return Phase.valueOf(BloodNightClock.phase(level.getDayTime(),selected,true).name());
     }
 
-    static void pulse(ServerLevel level, Player player, boolean first) {
-        if (!(player instanceof ServerPlayer serverPlayer)) return;
-        BloodNightNetwork.send(serverPlayer, true);
-        if (!level.canSeeSky(player.blockPosition())) return;
-        if (first) level.playSound(null, player.blockPosition(), SoundEvents.ZOMBIE_AMBIENT,
-            SoundSource.AMBIENT, 1.3f, .55f);
-        Mob selected = null;
-        double distance = 16 * 16;
-        int inspected = 0;
-        for (var mob : level.getEntitiesOfClass(Mob.class, player.getBoundingBox().inflate(16, 6, 16),
-                candidate -> (candidate instanceof Zombie || candidate instanceof Skeleton)
-                        && candidate.isAlive() && !candidate.isNoAi() && candidate.getTarget() == null)) {
-            if (++inspected > 16) break;
-            BlockPos pos = mob.blockPosition();
-            double next = mob.distanceToSqr(player);
-            if (next < distance && level.getChunkSource().getChunkNow(pos.getX() >> 4, pos.getZ() >> 4) != null
-                    && level.canSeeSky(pos) && mob.canAttack(player) && mob.hasLineOfSight(player)) {
-                selected = mob;
-                distance = next;
-            }
+    static boolean mayWarn(ServerLevel level) { return phase(level)==Phase.OMEN; }
+    public static boolean isEventSpawn(Mob mob) {
+        if (!(mob.level() instanceof ServerLevel level)) return false;
+        Phase phase=phase(level);
+        return (phase==Phase.RISING || phase==Phase.DEEP)
+            && mob.getPersistentData().getBoolean(SPAWN)
+            && mob.getPersistentData().getLong(SPAWN_DAY)==BloodNightClock.day(level.getDayTime());
+    }
+
+    static void tick(ServerLevel level) {
+        long day=BloodNightClock.day(level.getDayTime());
+        long now=level.getGameTime();
+        var data=EncounterSavedData.get(level,KEY);
+        if (data.next==0 || day+1>data.next) {
+            data.next=day+1;
+            data.manual=BloodNightClock.scheduled(level.getSeed(),day);
+            data.setDirty();
         }
-        if (selected != null) selected.setTarget(serverPlayer);
+        Phase phase=phase(level);
+        for (var player : level.players()) {
+            if (player.isSpectator()) continue;
+            updatePlayer(level,player,phase,day,now);
+        }
+        if ((phase!=Phase.RISING && phase!=Phase.DEEP) || now%SPAWN_PERIOD!=0) return;
+        var candidate=EncounterScheduler.naturalCandidate(level,now,SPAWN_PERIOD);
+        if (!(candidate instanceof ServerPlayer player) || player.isCreative() || player.isSpectator()
+                || player.isSleeping() || !player.isAlive() || !level.canSeeSky(player.blockPosition())) return;
+        if (level.getRaidAt(player.blockPosition())!=null) return;
+        spawn(level,player,phase,day);
+    }
+
+    private static void updatePlayer(ServerLevel level,ServerPlayer player,Phase phase,long day,long now) {
+        var tag=player.getPersistentData();
+        boolean sameDay=tag.contains(SEEN_DAY) && tag.getLong(SEEN_DAY)==day;
+        int previous= sameDay ? tag.getInt(SEEN) : 0;
+        // Reconcile state on jumps, sleep, rejoin and daylight game-rule changes; never repeat an omen.
+        int current=phase.ordinal();
+        boolean changed=false;
+        if (phase!=Phase.NONE && current>previous) {
+            changed=true;
+            String suffix=switch(phase) {
+                case OMEN -> "warn";
+                case RISING -> "start";
+                case DEEP -> "deep";
+                case EBB -> "ebb";
+                default -> "end";
+            };
+            player.displayClientMessage(Component.translatable("riftstrata.world_event.blood."+suffix),true);
+            if (phase==Phase.OMEN) level.playSound(null, player.blockPosition(),SoundEvents.WOLF_HOWL,SoundSource.AMBIENT,.6f,.7f);
+            tag.putLong(SEEN_DAY,day);
+            tag.putInt(SEEN,current);
+        } else if (phase==Phase.NONE && tag.contains(SEEN_DAY) && tag.getInt(SEEN)>0 && tag.getInt(SEEN)<5) {
+            // Mark only once even when a player sleeps past dawn or skips several days.
+            player.displayClientMessage(Component.translatable("riftstrata.world_event.blood.end"),true);
+            tag.putInt(SEEN,5);
+            changed=true;
+        }
+        if (now%100==0 || changed) BloodNightNetwork.send(player,phase);
+    }
+
+    static void sync(ServerLevel level,ServerPlayer player) {
+        BloodNightNetwork.send(player,phase(level));
+    }
+
+    private static boolean loadedFringe(ServerLevel level,BlockPos pos) {
+        // Include collision/floor queries across a chunk edge. No calls to getChunk.
+        for (int x : new int[]{-2,2}) for (int z : new int[]{-2,2})
+            if (level.getChunkSource().getChunkNow((pos.getX()+x)>>4,(pos.getZ()+z)>>4)==null) return false;
+        return true;
+    }
+
+    private static void spawn(ServerLevel level,ServerPlayer player,Phase phase,long day) {
+        var center=player.blockPosition();
+        boolean village=level.isVillage(center) || LongNightVillages.isLongNightVillage(level,center);
+        int cap=BloodNightClock.cap(BloodNightClock.Stage.valueOf(phase.name()));
+        if (LongNightVillages.isLostVillage(level,center)) cap=Math.min(8,cap+2);
+        // Overlapping players share the same local count, including survivors from earlier pulses.
+        AABB area=new AABB(center).inflate(40,16,40);
+        var active=level.getEntitiesOfClass(Mob.class,area,
+                mob -> mob.isAlive() && mob.getPersistentData().getBoolean(SPAWN));
+        if (active.size()>=cap) return;
+        var rand=level.getRandom();
+        // Only loaded terrain; a failed ground/collision check simply skips the attempt.
+        for (int i=0;i<8;i++) {
+            int dx=rand.nextInt(49)-24, dz=rand.nextInt(49)-24;
+            if (dx*dx+dz*dz<14*14) continue;
+            var guess=center.offset(dx,0,dz);
+            var chunk=level.getChunkSource().getChunkNow(guess.getX()>>4,guess.getZ()>>4);
+            if (chunk==null || !loadedFringe(level,guess)) continue;
+            var pos=new BlockPos(guess.getX(),chunk.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,guess.getX(),guess.getZ())+1,guess.getZ());
+            if (Math.abs(pos.getY()-center.getY())>10 || !level.getWorldBorder().isWithinBounds(pos)
+                    || level.isOutsideBuildHeight(pos.above()) || level.getRaidAt(pos)!=null
+                    || !chunk.getBlockState(pos.below()).isFaceSturdy(level,pos.below(),net.minecraft.core.Direction.UP)
+                    || !chunk.getBlockState(pos).isAir() || !chunk.getBlockState(pos.above()).isAir()
+                    || !chunk.getFluidState(pos).isEmpty()) continue;
+            Mob mob=LongNightCreatures.createBloodNightMob(level,rand,village);
+            if (mob==null) return;
+            mob.moveTo(pos.getX()+.5,pos.getY(),pos.getZ()+.5,rand.nextFloat()*360f,0);
+            if (!level.noCollision(mob) || !mob.checkSpawnObstruction(level)) continue;
+            mob.getPersistentData().putBoolean(SPAWN,true);
+            mob.getPersistentData().putLong(SPAWN_DAY,day);
+            mob.finalizeSpawn(level,level.getCurrentDifficultyAt(pos),MobSpawnType.EVENT,null,null);
+            if (level.addFreshEntity(mob)) return;
+        }
     }
 }
