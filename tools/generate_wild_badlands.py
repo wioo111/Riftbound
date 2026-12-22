@@ -34,6 +34,24 @@ def light(b, x, y, z):
 def stairs(b, x, y, z, facing="north"):
     b.put(x,y,z,"red_sandstone_stairs",{"facing":facing,"half":"bottom","shape":"straight","waterlogged":"false"})
 
+def main_road_approaches(b):
+    """Keep the footprint and heightmap anchor; terrace both side approaches."""
+    for x_range, height, facing in ((range(0,7),lambda x:x,"east"),
+                                     (range(36,43),lambda x:42-x,"west")):
+        for x in x_range:
+            y=height(x)
+            for z in range(17,20):
+                if y:
+                    b.box((x,0,z),(x,y-1,z),RUBBLE)
+                if y in (0,GROUND):
+                    b.put(x,y,z,RUBBLE)
+                else:
+                    stairs(b,x,y,z,facing)
+                # Remove the original y6 roadway where the grade slopes down.
+                b.box((x,y+1,z),(x,GROUND+3,z),"air")
+    light(b,7,7,16)
+    light(b,35,7,20)
+
 def author():
     b = n.Build(SIZE)
     # Connectors follow real thresholds. Clearing is explicit only on the authored
@@ -145,6 +163,7 @@ def author():
         b.put(x,7,z,"mossy_cobblestone")
         b.put(x,8,z,"cobblestone_wall")
     loot(b,25,7,28,"field")
+    main_road_approaches(b)
     return b
 
 TABLES = {
@@ -200,7 +219,13 @@ def verify(b):
                for z,y in [(12,6),(11,6),(10,5),(9,4),(8,3),(7,2),(6,1)])
     assert all(block((28,y,2))=="ladder" and block((28,y,1))==BLOCK for y in range(1,8))
     assert clear((28,8,2)) and clear((28,2,3)) and clear((28,3,3))
-    assert all(clear((x,y,18)) for x in range(2,41) for y in (7,8))
+    assert all(clear((x,y,18)) for x in range(6,37) for y in (7,8))
+    for x in tuple(range(0,6))+tuple(range(37,43)):
+        y=min(x,42-x)
+        for z in range(17,20):
+            assert block((x,y,z))==(RUBBLE if y==0 else "red_sandstone_stairs")
+            assert all(clear((x,y+dy,z)) for dy in (1,2,3))
+            assert all(block((x,yy,z))==RUBBLE for yy in range(y))
     assert clear((36,7,30)) and clear((36,8,30))
     barrels = [v[2]["LootTable"][1].split("/")[-1] for v in b.blocks.values() if v[0]=="barrel"]
     assert set(barrels)==TABLES.keys() and len(barrels)==len(TABLES)
