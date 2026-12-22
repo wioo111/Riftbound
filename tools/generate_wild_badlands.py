@@ -163,7 +163,7 @@ def generated(b):
         f"worldgen/structure/{name}.json": {
             "type":"minecraft:jigsaw","biomes":"#riftstrata:has_structure/"+name,
             "step":"surface_structures","spawn_overrides":{},"terrain_adaptation":"beard_thin",
-            "start_pool":"riftstrata:"+template,"size":0,"start_height":{"absolute":-6},
+            "start_pool":"riftstrata:"+template,"size":1,"start_height":{"absolute":-6},
             "project_start_to_heightmap":"WORLD_SURFACE_WG","max_distance_from_center":32,
             "use_expansion_hack":False},
         f"worldgen/structure_set/{name}.json": {
