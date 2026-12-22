@@ -114,6 +114,18 @@ public final class Wayfinding {
                 ? java.util.Optional.empty() : java.util.Optional.of(observed);
     }
 
+    public static net.minecraft.world.item.ItemStack rechartedMap(ServerLevel level,int oldId) {
+        return WayfindingDirectory.get(level).replacement(oldId);
+    }
+
+    public static boolean canRememberRechart(ServerLevel level) {
+        return WayfindingDirectory.get(level).canRememberRechart();
+    }
+
+    public static void rememberRechart(ServerLevel level,int oldId,net.minecraft.world.item.ItemStack replacement) {
+        WayfindingDirectory.get(level).rememberRechart(oldId,replacement);
+    }
+
     /** True only for an anchor whose already-loaded evidence was seen failing after an edit. */
     public static boolean isInvalidated(ServerLevel level, ResourceLocation target, BlockPos position) {
         if (!level.getServer().isSameThread()) return false;
