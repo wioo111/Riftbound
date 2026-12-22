@@ -3,9 +3,11 @@ package dev.riftstrata.world.wayfinding;
 import dev.riftstrata.Riftstrata;
 import java.util.ArrayDeque;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.WeakHashMap;
+import java.util.Set;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.SectionPos;
@@ -16,8 +18,11 @@ import net.minecraft.server.level.ServerPlayer;
 import java.util.UUID;
 import net.minecraftforge.event.entity.player.PlayerEvent;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.level.BlockEvent;
+import net.minecraftforge.event.level.ChunkEvent;
 import net.minecraftforge.event.level.LevelEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
@@ -56,6 +61,7 @@ public final class Wayfinding {
         final Map<UUID, Follow> following = new LinkedHashMap<>();
         State(ServerLevel level) { directory = WayfindingDirectory.get(level); }
         final Map<Key, Cached> answers = new LinkedHashMap<>();
+        final Map<Long, Set<Key>> areaByChunk = new HashMap<>();
         final Map<Key, Job> active = new HashMap<>();
         final ArrayDeque<Job> queue = new ArrayDeque<>();
         final Map<Anchor, Long> recentChecks = new LinkedHashMap<>();
@@ -140,11 +146,45 @@ public final class Wayfinding {
         return unavailable(level, "pending");
     }
 
+    private static void unindex(State state, Key key) {
+        var removed = state.answers.remove(key);
+        if (removed == null || !nearLoadCanImprove(removed.result())) return;
+        var pos = new ChunkPos(removed.result().position());
+        var keys = state.areaByChunk.get(pos.toLong());
+        if (keys != null && keys.remove(key) && keys.isEmpty()) state.areaByChunk.remove(pos.toLong());
+    }
+
+    private static boolean nearLoadCanImprove(Result result) {
+        return result.status() == Status.AREA && ("placement_candidate".equals(result.evidence())
+                || "generated_structure_area".equals(result.evidence()));
+    }
+
     private static void remember(State state, Key key, Result result, long until) {
-        state.answers.remove(key);
-        if (state.answers.size() >= MAX_CACHE)
-            state.answers.remove(state.answers.keySet().iterator().next());
+        unindex(state,key);
+        if (state.answers.size() >= MAX_CACHE) unindex(state,state.answers.keySet().iterator().next());
         state.answers.put(key, new Cached(result, until));
+        if (nearLoadCanImprove(result))
+            state.areaByChunk.computeIfAbsent(new ChunkPos(result.position()).toLong(), ignored -> new HashSet<>()).add(key);
+    }
+
+    @SubscribeEvent public static void arrived(ChunkEvent.Load event) {
+        if (!(event.getLevel() instanceof ServerLevel level) || !(event.getChunk() instanceof LevelChunk chunk)
+                || !level.getServer().isSameThread()) return;
+        var state = LEVELS.get(level);
+        if (state == null || state.areaByChunk.isEmpty()) return;
+        var pos=chunk.getPos();
+        long now=level.getGameTime();
+        // This only drops confidence in stale coarse results. It does not request, inspect or generate any chunk.
+        for (int x=pos.x-1; x<=pos.x+1; x++)
+            for (int z=pos.z-1; z<=pos.z+1; z++) {
+                var matches=state.areaByChunk.get(ChunkPos.asLong(x,z));
+                if (matches == null) continue;
+                for (var key:matches) {
+                    var previous=state.answers.get(key);
+                    if (previous != null && previous.until() > now)
+                        state.answers.put(key,new Cached(previous.result(),now));
+                }
+            }
     }
 
     @SubscribeEvent public static void tick(TickEvent.LevelTickEvent event) {
