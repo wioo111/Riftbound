@@ -21,7 +21,8 @@ public final class InvestigateSoundGoal extends Goal {
     private Vec3 handledOrigin;
     private long handledTime = -100;
     private long nextStart;
-    private long deadline;
+    private long deadline, routeLimit;
+    private int redirects;
     private Phase current = Phase.IDLE;
 
     public InvestigateSoundGoal(Mob mob, SoundMemory memory, double speed, Consumer<Phase> phase) {
@@ -48,9 +49,9 @@ public final class InvestigateSoundGoal extends Goal {
 
     @Override public void start() {
         home = mob.blockPosition();
-        handledTime = lead.time();
-        handledOrigin = lead.origin();
-        handledCategory = lead.category();
+        redirects = 0;
+        routeLimit = mob.level().getGameTime() + 165;
+        remember(lead);
         mob.getNavigation().stop();
         setPhase(Phase.LISTEN, 10);
         look(lead.origin());
@@ -58,6 +59,18 @@ public final class InvestigateSoundGoal extends Goal {
 
     @Override public void tick() {
         long now = mob.level().getGameTime();
+        if (now >= routeLimit) { setPhase(Phase.IDLE, 0); return; }
+        SoundMemory.Cue cue = memory.current(now);
+        // A real new impact can divert a search in progress, not just when the mob finally returns.
+        if (current != Phase.IDLE && current != Phase.RETURN && redirects < 2 && cue != null
+                && cue.category() == SoundMemory.Category.IMPACT && cue.time() > handledTime
+                && cue.origin().distanceToSqr(handledOrigin) > 2.25) {
+            redirects++;
+            lead = cue;
+            remember(cue);
+            mob.getNavigation().stop();
+            setPhase(Phase.LISTEN, 8);
+        }
         switch (current) {
             case LISTEN -> {
                 look(lead.origin());
@@ -89,6 +102,12 @@ public final class InvestigateSoundGoal extends Goal {
             }
             default -> { }
         }
+    }
+
+    private void remember(SoundMemory.Cue cue) {
+        handledTime = cue.time();
+        handledOrigin = cue.origin();
+        handledCategory = cue.category();
     }
 
     private boolean moveNear(BlockPos destination, double speed, int tolerance) {

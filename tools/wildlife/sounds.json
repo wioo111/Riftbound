@@ -1,0 +1,242 @@
+{
+  "wild.silent_miner.hurt": {
+    "subtitle": "subtitles.riftstrata.wild.silent_miner.hurt",
+    "sounds": [
+      "riftstrata:wild/silent_miner/hurt"
+    ]
+  },
+  "wild.silent_miner.death": {
+    "subtitle": "subtitles.riftstrata.wild.silent_miner.death",
+    "sounds": [
+      "riftstrata:wild/silent_miner/death"
+    ]
+  },
+  "wild.silent_miner.alert": {
+    "subtitle": "subtitles.riftstrata.wild.silent_miner.alert",
+    "sounds": [
+      "riftstrata:wild/silent_miner/alert"
+    ]
+  },
+  "wild.silent_miner.action": {
+    "subtitle": "subtitles.riftstrata.wild.silent_miner.action",
+    "sounds": [
+      "riftstrata:wild/silent_miner/action"
+    ]
+  },
+  "wild.bell_keeper.hurt": {
+    "subtitle": "subtitles.riftstrata.wild.bell_keeper.hurt",
+    "sounds": [
+      "riftstrata:wild/bell_keeper/hurt"
+    ]
+  },
+  "wild.bell_keeper.death": {
+    "subtitle": "subtitles.riftstrata.wild.bell_keeper.death",
+    "sounds": [
+      "riftstrata:wild/bell_keeper/death"
+    ]
+  },
+  "wild.bell_keeper.alert": {
+    "subtitle": "subtitles.riftstrata.wild.bell_keeper.alert",
+    "sounds": [
+      "riftstrata:wild/bell_keeper/alert"
+    ]
+  },
+  "wild.bell_keeper.action": {
+    "subtitle": "subtitles.riftstrata.wild.bell_keeper.action",
+    "sounds": [
+      "riftstrata:wild/bell_keeper/action"
+    ]
+  },
+  "wild.iron_mask_prisoner.hurt": {
+    "subtitle": "subtitles.riftstrata.wild.iron_mask_prisoner.hurt",
+    "sounds": [
+      "riftstrata:wild/iron_mask_prisoner/hurt"
+    ]
+  },
+  "wild.iron_mask_prisoner.death": {
+    "subtitle": "subtitles.riftstrata.wild.iron_mask_prisoner.death",
+    "sounds": [
+      "riftstrata:wild/iron_mask_prisoner/death"
+    ]
+  },
+  "wild.iron_mask_prisoner.alert": {
+    "subtitle": "subtitles.riftstrata.wild.iron_mask_prisoner.alert",
+    "sounds": [
+      "riftstrata:wild/iron_mask_prisoner/alert"
+    ]
+  },
+  "wild.iron_mask_prisoner.action": {
+    "subtitle": "subtitles.riftstrata.wild.iron_mask_prisoner.action",
+    "sounds": [
+      "riftstrata:wild/iron_mask_prisoner/action"
+    ]
+  },
+  "wild.ash_feather_hunter.hurt": {
+    "subtitle": "subtitles.riftstrata.wild.ash_feather_hunter.hurt",
+    "sounds": [
+      "riftstrata:wild/ash_feather_hunter/hurt"
+    ]
+  },
+  "wild.ash_feather_hunter.death": {
+    "subtitle": "subtitles.riftstrata.wild.ash_feather_hunter.death",
+    "sounds": [
+      "riftstrata:wild/ash_feather_hunter/death"
+    ]
+  },
+  "wild.ash_feather_hunter.alert": {
+    "subtitle": "subtitles.riftstrata.wild.ash_feather_hunter.alert",
+    "sounds": [
+      "riftstrata:wild/ash_feather_hunter/alert"
+    ]
+  },
+  "wild.ash_feather_hunter.action": {
+    "subtitle": "subtitles.riftstrata.wild.ash_feather_hunter.action",
+    "sounds": [
+      "riftstrata:wild/ash_feather_hunter/action"
+    ]
+  },
+  "wild.acid_beetle.hurt": {
+    "subtitle": "subtitles.riftstrata.wild.acid_beetle.hurt",
+    "sounds": [
+      "riftstrata:wild/acid_beetle/hurt"
+    ]
+  },
+  "wild.acid_beetle.death": {
+    "subtitle": "subtitles.riftstrata.wild.acid_beetle.death",
+    "sounds": [
+      "riftstrata:wild/acid_beetle/death"
+    ]
+  },
+  "wild.acid_beetle.alert": {
+    "subtitle": "subtitles.riftstrata.wild.acid_beetle.alert",
+    "sounds": [
+      "riftstrata:wild/acid_beetle/alert"
+    ]
+  },
+  "wild.acid_beetle.action": {
+    "subtitle": "subtitles.riftstrata.wild.acid_beetle.action",
+    "sounds": [
+      "riftstrata:wild/acid_beetle/action"
+    ]
+  },
+  "wild.stele_bearer.hurt": {
+    "subtitle": "subtitles.riftstrata.wild.stele_bearer.hurt",
+    "sounds": [
+      "riftstrata:wild/stele_bearer/hurt"
+    ]
+  },
+  "wild.stele_bearer.death": {
+    "subtitle": "subtitles.riftstrata.wild.stele_bearer.death",
+    "sounds": [
+      "riftstrata:wild/stele_bearer/death"
+    ]
+  },
+  "wild.stele_bearer.alert": {
+    "subtitle": "subtitles.riftstrata.wild.stele_bearer.alert",
+    "sounds": [
+      "riftstrata:wild/stele_bearer/alert"
+    ]
+  },
+  "wild.stele_bearer.action": {
+    "subtitle": "subtitles.riftstrata.wild.stele_bearer.action",
+    "sounds": [
+      "riftstrata:wild/stele_bearer/action"
+    ]
+  },
+  "wild.lampless_watchman.hurt": {
+    "subtitle": "subtitles.riftstrata.wild.lampless_watchman.hurt",
+    "sounds": [
+      "riftstrata:wild/lampless_watchman/hurt"
+    ]
+  },
+  "wild.lampless_watchman.death": {
+    "subtitle": "subtitles.riftstrata.wild.lampless_watchman.death",
+    "sounds": [
+      "riftstrata:wild/lampless_watchman/death"
+    ]
+  },
+  "wild.lampless_watchman.alert": {
+    "subtitle": "subtitles.riftstrata.wild.lampless_watchman.alert",
+    "sounds": [
+      "riftstrata:wild/lampless_watchman/alert"
+    ]
+  },
+  "wild.lampless_watchman.action": {
+    "subtitle": "subtitles.riftstrata.wild.lampless_watchman.action",
+    "sounds": [
+      "riftstrata:wild/lampless_watchman/action"
+    ]
+  },
+  "wild.bone_stitcher.hurt": {
+    "subtitle": "subtitles.riftstrata.wild.bone_stitcher.hurt",
+    "sounds": [
+      "riftstrata:wild/bone_stitcher/hurt"
+    ]
+  },
+  "wild.bone_stitcher.death": {
+    "subtitle": "subtitles.riftstrata.wild.bone_stitcher.death",
+    "sounds": [
+      "riftstrata:wild/bone_stitcher/death"
+    ]
+  },
+  "wild.bone_stitcher.alert": {
+    "subtitle": "subtitles.riftstrata.wild.bone_stitcher.alert",
+    "sounds": [
+      "riftstrata:wild/bone_stitcher/alert"
+    ]
+  },
+  "wild.bone_stitcher.action": {
+    "subtitle": "subtitles.riftstrata.wild.bone_stitcher.action",
+    "sounds": [
+      "riftstrata:wild/bone_stitcher/action"
+    ]
+  },
+  "wild.red_clad_ghost.hurt": {
+    "subtitle": "subtitles.riftstrata.wild.red_clad_ghost.hurt",
+    "sounds": [
+      "riftstrata:wild/red_clad_ghost/hurt"
+    ]
+  },
+  "wild.red_clad_ghost.death": {
+    "subtitle": "subtitles.riftstrata.wild.red_clad_ghost.death",
+    "sounds": [
+      "riftstrata:wild/red_clad_ghost/death"
+    ]
+  },
+  "wild.red_clad_ghost.alert": {
+    "subtitle": "subtitles.riftstrata.wild.red_clad_ghost.alert",
+    "sounds": [
+      "riftstrata:wild/red_clad_ghost/alert"
+    ]
+  },
+  "wild.red_clad_ghost.action": {
+    "subtitle": "subtitles.riftstrata.wild.red_clad_ghost.action",
+    "sounds": [
+      "riftstrata:wild/red_clad_ghost/action"
+    ]
+  },
+  "wild.corpse_dog.hurt": {
+    "subtitle": "subtitles.riftstrata.wild.corpse_dog.hurt",
+    "sounds": [
+      "riftstrata:wild/corpse_dog/hurt"
+    ]
+  },
+  "wild.corpse_dog.death": {
+    "subtitle": "subtitles.riftstrata.wild.corpse_dog.death",
+    "sounds": [
+      "riftstrata:wild/corpse_dog/death"
+    ]
+  },
+  "wild.corpse_dog.alert": {
+    "subtitle": "subtitles.riftstrata.wild.corpse_dog.alert",
+    "sounds": [
+      "riftstrata:wild/corpse_dog/alert"
+    ]
+  },
+  "wild.corpse_dog.action": {
+    "subtitle": "subtitles.riftstrata.wild.corpse_dog.action",
+    "sounds": [
+      "riftstrata:wild/corpse_dog/action"
+    ]
+  }
+}
