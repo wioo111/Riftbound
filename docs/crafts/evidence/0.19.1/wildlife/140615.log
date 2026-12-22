@@ -1,0 +1,631 @@
+2026-12-22 14:06:20,525 main WARN Advanced terminal features are not available in this environment
+[14:06:20] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeserver, --fml.forgeVersion, 47.3.0, --fml.mcVersion, 1.20.1, --fml.forgeGroup, net.minecraftforge, --fml.mcpVersion, 20230612.114412, nogui]
+[14:06:20] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher 10.0.9+10.0.9+main.dcd20f30 starting: java version 17.0.21.1 by Eclipse Adoptium; OS Linux arch amd64 version 6.18.64
+[14:06:20] [main/WARN] [ne.mi.fm.lo.FMLConfig/CORE]: Configuration file /workspace/scratch/8b668d397669/natural-mob-qa/runtime-20261222-140615/config/fml.toml is not correct. Correcting
+[14:06:20] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowSkipGLVersions] was corrected from null to []
+[14:06:20] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowSquir] was corrected from null to false
+[14:06:20] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowShowCPU] was corrected from null to false
+[14:06:21] [main/INFO] [ne.mi.fm.lo.ImmediateWindowHandler/]: ImmediateWindowProvider not loading because launch target is forgeserver
+[14:06:21] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.5 Source=union:/workspace/scratch/8b668d397669/natural-mob-qa/runtime-20261222-140615/libraries/org/spongepowered/mixin/0.8.5/mixin-0.8.5.jar%2365!/ Service=ModLauncher Env=SERVER
+[14:06:21] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /workspace/scratch/8b668d397669/natural-mob-qa/runtime-20261222-140615/libraries/net/minecraftforge/fmlcore/1.20.1-47.3.0/fmlcore-1.20.1-47.3.0.jar is missing mods.toml file
+[14:06:21] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /workspace/scratch/8b668d397669/natural-mob-qa/runtime-20261222-140615/libraries/net/minecraftforge/javafmllanguage/1.20.1-47.3.0/javafmllanguage-1.20.1-47.3.0.jar is missing mods.toml file
+[14:06:21] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /workspace/scratch/8b668d397669/natural-mob-qa/runtime-20261222-140615/libraries/net/minecraftforge/lowcodelanguage/1.20.1-47.3.0/lowcodelanguage-1.20.1-47.3.0.jar is missing mods.toml file
+[14:06:21] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /workspace/scratch/8b668d397669/natural-mob-qa/runtime-20261222-140615/libraries/net/minecraftforge/mclanguage/1.20.1-47.3.0/mclanguage-1.20.1-47.3.0.jar is missing mods.toml file
+[14:06:22] [main/INFO] [ne.mi.fm.lo.mo.JarInJarDependencyLocator/]: Found 2 dependencies adding them to mods collection
+[14:06:24] [main/INFO] [mixin/]: Compatibility level set to JAVA_17
+[14:06:24] [main/INFO] [cp.mo.mo.LaunchServiceHandler/MODLAUNCHER]: Launching target 'forgeserver' with arguments [nogui]
+[14:06:34] [modloading-worker-0/INFO] [ne.mi.co.ForgeMod/FORGEMOD]: Forge mod loading, version 47.3.0, for MC 1.20.1 with MCP 20230612.114412
+[14:06:34] [modloading-worker-0/INFO] [ne.mi.co.MinecraftForge/FORGE]: MinecraftForge v47.3.0 Initialized
+[14:06:37] [Forge Version Check/INFO] [ne.mi.fm.VersionChecker/]: [forge] Starting version check at https://files.minecraftforge.net/net/minecraftforge/forge/promotions_slim.json
+[14:06:38] [Forge Version Check/WARN] [ne.mi.fm.VersionChecker/]: Failed to process update information
+java.net.ConnectException: null
+	at jdk.internal.net.http.HttpClientImpl.send(HttpClientImpl.java:900) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientFacade.send(HttpClientFacade.java:133) ~[java.net.http:?] {}
+	at net.minecraftforge.fml.VersionChecker$1.openUrlString(VersionChecker.java:139) ~[fmlcore-1.20.1-47.3.0.jar%23106!/:?] {}
+	at net.minecraftforge.fml.VersionChecker$1.process(VersionChecker.java:177) ~[fmlcore-1.20.1-47.3.0.jar%23106!/:?] {}
+	at java.lang.Iterable.forEach(Iterable.java:75) ~[?:?] {}
+	at net.minecraftforge.fml.VersionChecker$1.run(VersionChecker.java:114) ~[fmlcore-1.20.1-47.3.0.jar%23106!/:?] {}
+Caused by: java.net.ConnectException
+	at jdk.internal.net.http.common.Utils.toConnectException(Utils.java:1107) ~[java.net.http:?] {}
+	at jdk.internal.net.http.PlainHttpConnection.connectAsync(PlainHttpConnection.java:203) ~[java.net.http:?] {}
+	at jdk.internal.net.http.AsyncSSLConnection.connectAsync(AsyncSSLConnection.java:56) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Http2Connection.createAsync(Http2Connection.java:450) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Http2ClientImpl.getConnectionFor(Http2ClientImpl.java:133) ~[java.net.http:?] {}
+	at jdk.internal.net.http.ExchangeImpl.get(ExchangeImpl.java:98) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.establishExchange(Exchange.java:374) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsyncImpl0(Exchange.java:567) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsyncImpl(Exchange.java:411) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsync(Exchange.java:403) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsyncImpl(MultiExchange.java:431) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.lambda$responseAsyncImpl$7(MultiExchange.java:473) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture.uniHandle(CompletableFuture.java:934) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.uniHandleStage(CompletableFuture.java:950) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.handle(CompletableFuture.java:2340) ~[?:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsyncImpl(MultiExchange.java:463) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.lambda$responseAsync0$2(MultiExchange.java:351) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture$UniCompose.tryFire(CompletableFuture.java:1150) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.postComplete(CompletableFuture.java:510) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1773) ~[?:?] {}
+	at jdk.internal.net.http.HttpClientImpl$DelegatingExecutor.execute(HttpClientImpl.java:174) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture.completeAsync(CompletableFuture.java:2673) ~[?:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsync(MultiExchange.java:304) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientImpl.sendAsync(HttpClientImpl.java:991) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientImpl.send(HttpClientImpl.java:878) ~[java.net.http:?] {}
+	... 5 more
+Caused by: java.nio.channels.UnresolvedAddressException
+	at sun.nio.ch.Net.checkAddress(Net.java:159) ~[?:?] {}
+	at sun.nio.ch.Net.checkAddress(Net.java:167) ~[?:?] {}
+	at sun.nio.ch.SocketChannelImpl.checkRemote(SocketChannelImpl.java:816) ~[?:?] {}
+	at sun.nio.ch.SocketChannelImpl.connect(SocketChannelImpl.java:839) ~[?:?] {}
+	at jdk.internal.net.http.PlainHttpConnection.lambda$connectAsync$0(PlainHttpConnection.java:187) ~[java.net.http:?] {}
+	at java.security.AccessController.doPrivileged(AccessController.java:569) ~[?:?] {}
+	at jdk.internal.net.http.PlainHttpConnection.connectAsync(PlainHttpConnection.java:189) ~[java.net.http:?] {}
+	at jdk.internal.net.http.AsyncSSLConnection.connectAsync(AsyncSSLConnection.java:56) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Http2Connection.createAsync(Http2Connection.java:450) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Http2ClientImpl.getConnectionFor(Http2ClientImpl.java:133) ~[java.net.http:?] {}
+	at jdk.internal.net.http.ExchangeImpl.get(ExchangeImpl.java:98) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.establishExchange(Exchange.java:374) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsyncImpl0(Exchange.java:567) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsyncImpl(Exchange.java:411) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsync(Exchange.java:403) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsyncImpl(MultiExchange.java:431) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.lambda$responseAsyncImpl$7(MultiExchange.java:473) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture.uniHandle(CompletableFuture.java:934) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.uniHandleStage(CompletableFuture.java:950) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.handle(CompletableFuture.java:2340) ~[?:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsyncImpl(MultiExchange.java:463) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.lambda$responseAsync0$2(MultiExchange.java:351) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture$UniCompose.tryFire(CompletableFuture.java:1150) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.postComplete(CompletableFuture.java:510) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1773) ~[?:?] {}
+	at jdk.internal.net.http.HttpClientImpl$DelegatingExecutor.execute(HttpClientImpl.java:174) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture.completeAsync(CompletableFuture.java:2673) ~[?:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsync(MultiExchange.java:304) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientImpl.sendAsync(HttpClientImpl.java:991) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientImpl.send(HttpClientImpl.java:878) ~[java.net.http:?] {}
+	... 5 more
+[14:06:39] [main/INFO] [mojang/YggdrasilAuthenticationService]: Environment: authHost='https://authserver.mojang.com', accountsHost='https://api.mojang.com', sessionHost='https://sessionserver.mojang.com', servicesHost='https://api.minecraftservices.com', name='PROD'
+[14:06:39] [Yggdrasil Key Fetcher/ERROR] [mojang/YggdrasilServicesKeyInfo]: Failed to request yggdrasil public key
+com.mojang.authlib.exceptions.AuthenticationUnavailableException: Cannot contact authentication server
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:119) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:91) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilServicesKeyInfo.fetch(YggdrasilServicesKeyInfo.java:94) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilServicesKeyInfo.lambda$get$1(YggdrasilServicesKeyInfo.java:81) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:539) ~[?:?] {}
+	at java.util.concurrent.FutureTask.runAndReset(FutureTask.java:305) ~[?:?] {}
+	at java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:305) ~[?:?] {}
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136) ~[?:?] {}
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635) ~[?:?] {}
+	at java.lang.Thread.run(Thread.java:840) ~[?:?] {}
+Caused by: java.net.UnknownHostException: api.minecraftservices.com
+	at sun.nio.ch.NioSocketImpl.connect(NioSocketImpl.java:572) ~[?:?] {}
+	at java.net.SocksSocketImpl.connect(SocksSocketImpl.java:351) ~[?:?] {}
+	at java.net.Socket.connect(Socket.java:633) ~[?:?] {}
+	at sun.security.ssl.SSLSocketImpl.connect(SSLSocketImpl.java:304) ~[?:?] {}
+	at sun.net.NetworkClient.doConnect(NetworkClient.java:178) ~[?:?] {}
+	at sun.net.www.http.HttpClient.openServer(HttpClient.java:541) ~[?:?] {}
+	at sun.net.www.http.HttpClient.openServer(HttpClient.java:646) ~[?:?] {}
+	at sun.net.www.protocol.https.HttpsClient.<init>(HttpsClient.java:267) ~[?:?] {}
+	at sun.net.www.protocol.https.HttpsClient.New(HttpsClient.java:381) ~[?:?] {}
+	at sun.net.www.protocol.https.AbstractDelegateHttpsURLConnection.getNewHttpClient(AbstractDelegateHttpsURLConnection.java:196) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.plainConnect0(HttpURLConnection.java:1310) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.plainConnect(HttpURLConnection.java:1151) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.connect(HttpURLConnection.java:1080) ~[?:?] {}
+	at sun.net.www.protocol.https.AbstractDelegateHttpsURLConnection.connect(AbstractDelegateHttpsURLConnection.java:181) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.getInputStream0(HttpURLConnection.java:1719) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.getInputStream(HttpURLConnection.java:1644) ~[?:?] {}
+	at sun.net.www.protocol.https.HttpsURLConnectionImpl.getInputStream(HttpsURLConnectionImpl.java:224) ~[?:?] {}
+	at com.mojang.authlib.HttpAuthenticationService.performGetRequest(HttpAuthenticationService.java:140) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:96) ~[authlib-4.0.43.jar%2375!/:?] {}
+	... 9 more
+[14:06:39] [main/WARN] [ne.mi.co.ForgeHooks/WP]: The following mods have version differences that were not resolved:
+riftstrata (version 0.19.0 -> 0.19.1)
+Things may not work well.
+[14:06:40] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/workspace/scratch/8b668d397669/natural-mob-qa/runtime-20261222-140615/libraries/net/minecraft/server/1.20.1-20230612.114412/server-1.20.1-20230612.114412-srg.jar%23105!/assets/.mcassetsroot' uses unexpected schema
+[14:06:40] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/workspace/scratch/8b668d397669/natural-mob-qa/runtime-20261222-140615/libraries/net/minecraft/server/1.20.1-20230612.114412/server-1.20.1-20230612.114412-srg.jar%23105!/data/.mcassetsroot' uses unexpected schema
+[14:06:41] [main/WARN] [minecraft/Pack]: Missing metadata in pack mod:riftwild275qa
+[14:06:41] [main/WARN] [minecraft/MinecraftServer]: Missing data pack mod:riftwild275qa
+[14:06:43] [main/INFO] [minecraft/RecipeManager]: Loaded 7 recipes
+[14:06:44] [main/INFO] [minecraft/AdvancementList]: Loaded 1421 advancements
+[14:06:44] [Server thread/INFO] [minecraft/DedicatedServer]: Starting minecraft server version 1.20.1
+[14:06:44] [Server thread/INFO] [minecraft/DedicatedServer]: Loading properties
+[14:06:44] [Server thread/INFO] [minecraft/DedicatedServer]: Default game type: SURVIVAL
+[14:06:44] [Server thread/INFO] [minecraft/MinecraftServer]: Generating keypair
+[14:06:45] [Server thread/INFO] [minecraft/DedicatedServer]: Starting Minecraft server on 127.0.0.1:25785
+[14:06:45] [Server thread/INFO] [minecraft/ServerConnectionListener]: Using epoll channel type
+[14:06:45] [Server thread/WARN] [io.ne.ut.in.MacAddressUtil/]: Failed to find a usable hardware address from the network interfaces; using random bytes: c8:e9:a1:75:f2:7c:3f:e0
+[14:06:45] [Server thread/WARN] [minecraft/DedicatedServer]: **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[14:06:45] [Server thread/WARN] [minecraft/DedicatedServer]: The server will make no attempt to authenticate usernames. Beware.
+[14:06:45] [Server thread/WARN] [minecraft/DedicatedServer]: While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
+[14:06:45] [Server thread/WARN] [minecraft/DedicatedServer]: To change this, set "online-mode" to "true" in the server.properties file.
+[14:06:45] [Server thread/INFO] [de.ri.wo.LocalUndergroundBiomes/]: Riftstrata local underground biome scope attached to vanilla Overworld
+[14:06:45] [Server thread/INFO] [minecraft/DedicatedServer]: Preparing level "Wild275Synthetic"
+[14:06:55] [Server thread/INFO] [minecraft/MinecraftServer]: Preparing start region for dimension minecraft:overworld
+[14:07:10] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[14:07:10] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[14:07:10] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[14:07:10] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[14:07:10] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[14:07:10] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[14:07:10] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[14:07:10] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[14:07:10] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[14:07:10] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[14:07:10] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[14:07:10] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[14:07:10] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[14:07:10] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[14:07:10] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[14:07:10] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[14:07:10] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[14:07:10] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[14:07:10] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[14:07:10] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[14:07:10] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[14:07:10] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[14:07:10] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[14:07:10] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[14:07:10] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[14:07:10] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[14:07:10] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[14:07:10] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[14:07:10] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[14:07:10] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[14:07:10] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[14:07:10] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[14:07:11] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[14:07:11] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[14:07:12] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[14:07:14] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[14:07:14] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[14:07:14] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[14:07:14] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[14:07:14] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[14:07:15] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[14:07:15] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[14:07:16] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[14:07:16] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[14:07:17] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 35%
+[14:07:19] [Server thread/INFO] [minecraft/LoggerChunkProgressListener]: Time elapsed: 24046 ms
+[14:07:19] [Server thread/INFO] [minecraft/DedicatedServer]: Done (33.759s)! For help, type "help"
+[14:07:19] [Server thread/INFO] [ne.mi.se.pe.PermissionAPI/]: Successfully initialized permission handler forge:default_handler
+[14:07:19] [LanServerPinger #1/WARN] [minecraft/LanServerPinger]: LanServerPinger: Network is unreachable
+[14:07:20] [Server thread/INFO] [minecraft/PlayerList]: Wild275Observer[embedded] logged in with entity id 225 at (-53.5, 30.0, -55.5)
+[14:07:20] [Server thread/INFO] [minecraft/MinecraftServer]: Wild275Observer joined the game
+WILD275_NATIVE START seed=2029 dayTime=18000 moon=0 spawn=true difficulty=NORMAL window=850
+WILD275_NATIVE PLAYER_CHUNK_MOVE pos=BlockPos{x=1322, y=69, z=-1828} chunk=[82, -115] entityTicks=false loaded=2938
+WILD275_NATIVE PHASE phase=village anchor=BlockPos{x=1322, y=69, z=-1828} biome=savanna sky=true isVillage=true moon=0 startedTick=7075 wanted=[night_hag, mimic, coffin_revenant]
+[14:07:24] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 3532ms or 70 ticks behind
+WILD275_NATIVE READINESS phase=village arrived=50 full=true entityTick=true spawnableChunks=289 player=BlockPos{x=1322, y=69, z=-1828} playerNear=true survival=true connected=true actualVillagers=8 village=true skyDarken=0 night=false loaded=3258
+WILD275_NATIVE READINESS phase=village arrived=100 full=true entityTick=true spawnableChunks=289 player=BlockPos{x=1322, y=69, z=-1828} playerNear=true survival=true connected=true actualVillagers=8 village=true skyDarken=0 night=false loaded=3492
+WILD275_NATIVE READINESS phase=village arrived=150 full=true entityTick=true spawnableChunks=289 player=BlockPos{x=1322, y=69, z=-1828} playerNear=true survival=true connected=true actualVillagers=8 village=true skyDarken=0 night=false loaded=3730
+WILD275_NATIVE READINESS phase=village arrived=200 full=true entityTick=true spawnableChunks=289 player=BlockPos{x=1322, y=69, z=-1828} playerNear=true survival=true connected=true actualVillagers=8 village=true skyDarken=0 night=false loaded=3730
+WILD275_NATIVE READY_NATIVE_NIGHT phase=village full=true entityTick=true spawnableChunks=289 pos=BlockPos{x=1322, y=69, z=-1828} villagers=8 village=true skyDarken=11 loaded=3730
+WILD275_NATIVE PROGRESS phase=village elapsed=100 connected=1 loaded=3730 mobcapState={AMBIENT=>18, MONSTER=>71, CREATURE=>136, UNDERGROUND_WATER_CREATURE=>5, WATER_CREATURE=>7} seen=[] hits=[] placement={} positive={}
+WILD275_NATIVE PROGRESS phase=village elapsed=200 connected=1 loaded=3730 mobcapState={AMBIENT=>18, MONSTER=>72, CREATURE=>136, UNDERGROUND_WATER_CREATURE=>5, WATER_CREATURE=>7} seen=[] hits=[] placement={} positive={}
+WILD275_NATIVE ACCEL_CANDIDATE_SITES phase=village nativeTerrainNoEdits=true registeredBiomeSpecies={coffin_revenant=209, mimic=209, night_hag=209} total=209
+WILD275_NATIVE PLACEMENT_REJECT type=mimic pos=MutableBlockPos{x=1277, y=70, z=-1794} sky=true skyLight=15 blockLight=0 biome=savanna habitat=true accelerated=true
+WILD275_NATIVE PLACEMENT_REJECT type=mimic pos=MutableBlockPos{x=1348, y=69, z=-1806} sky=true skyLight=15 blockLight=0 biome=savanna habitat=true accelerated=true
+WILD275_NATIVE ACCEL_NATIVE_ATTEMPTS phase=village noSpawnInjection=true noWeightOrPlacementChanges=true forcedInvocationOnly=true
+WILD275_NATIVE PROGRESS phase=village elapsed=300 connected=1 loaded=3730 mobcapState={AMBIENT=>18, MONSTER=>73, CREATURE=>136, UNDERGROUND_WATER_CREATURE=>5, WATER_CREATURE=>7} seen=[] hits=[] placement={mimic=2} positive={}
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=village discardedVanillaHostiles=88 noSpawnInjection=true
+WILD275_NATIVE FINALIZE type=coffin_revenant uuid=8b56d576-fa17-4d8f-ba14-55e45347e914 position=BlockPos{x=1278, y=68, z=-1826} tick=7586 accelerated=true spawnReason=NATURAL biome=savanna
+WILD275_NATIVE FINALIZE type=mimic uuid=622a306a-064f-47ef-8a74-946ade98a964 position=BlockPos{x=1369, y=66, z=-1845} tick=7586 accelerated=true spawnReason=NATURAL biome=savanna
+WILD275_NATIVE JOIN type=coffin_revenant uuid=8b56d576-fa17-4d8f-ba14-55e45347e914 pos=BlockPos{x=1278, y=68, z=-1826} biome=savanna accelerated=true natural=NATURAL first=true eventTag=false loadedFromDisk=false actualLevelLookup=true tick=7587 phase=village
+WILD275_NATIVE JOIN type=mimic uuid=622a306a-064f-47ef-8a74-946ade98a964 pos=BlockPos{x=1369, y=66, z=-1845} biome=savanna accelerated=true natural=NATURAL first=true eventTag=false loadedFromDisk=false actualLevelLookup=true tick=7587 phase=village
+WILD275_NATIVE PLAYER_CHUNK_MOVE pos=BlockPos{x=1276, y=68, z=-1825} chunk=[79, -115] entityTicks=true loaded=3730
+WILD275_NATIVE CONTROLLED_APPROACH type=coffin_revenant naturalUuid=8b56d576-fa17-4d8f-ba14-55e45347e914 mob=BlockPos{x=1278, y=68, z=-1826} player=BlockPos{x=1276, y=68, z=-1825} noTargetAssignment/noMobTeleport/noTerrainEdit
+WILD275_NATIVE PLACEMENT_REJECT type=coffin_revenant pos=MutableBlockPos{x=1341, y=-11, z=-1753} sky=false skyLight=0 blockLight=0 biome=savanna habitat=false accelerated=false
+WILD275_NATIVE TARGET type=coffin_revenant uuid=8b56d576-fa17-4d8f-ba14-55e45347e914 naturalSpawn=true worldTick=7589
+WILD275_NATIVE PLACEMENT_REJECT type=coffin_revenant pos=MutableBlockPos{x=1323, y=17, z=-1821} sky=false skyLight=0 blockLight=2 biome=savanna habitat=false accelerated=false
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=village discardedVanillaHostiles=66 noSpawnInjection=true
+WILD275_NATIVE ATTACK_HIT type=coffin_revenant uuid=8b56d576-fa17-4d8f-ba14-55e45347e914 finalDamage=5.0 healthBefore=20.0 healthAfter=15.0 mobTick=19 worldTick=7605 pos=BlockPos{x=1278, y=68, z=-1826} victim=BlockPos{x=1276, y=68, z=-1825}
+WILD275_NATIVE APPROACH_END type=coffin_revenant hit=true target=true live=true
+WILD275_NATIVE PLAYER_CHUNK_MOVE pos=BlockPos{x=1322, y=69, z=-1828} chunk=[82, -115] entityTicks=true loaded=3645
+WILD275_NATIVE PLACEMENT_REJECT type=coffin_revenant pos=MutableBlockPos{x=1289, y=71, z=-1779} sky=true skyLight=15 blockLight=0 biome=savanna habitat=true accelerated=true
+WILD275_NATIVE PLACEMENT_REJECT type=coffin_revenant pos=MutableBlockPos{x=1335, y=68, z=-1793} sky=true skyLight=15 blockLight=0 biome=savanna habitat=true accelerated=true
+WILD275_NATIVE PLAYER_CHUNK_MOVE pos=BlockPos{x=1369, y=66, z=-1847} chunk=[85, -116] entityTicks=false loaded=3645
+WILD275_NATIVE CONTROLLED_APPROACH type=mimic naturalUuid=622a306a-064f-47ef-8a74-946ade98a964 mob=BlockPos{x=1369, y=66, z=-1845} player=BlockPos{x=1369, y=66, z=-1847} noTargetAssignment/noMobTeleport/noTerrainEdit
+WILD275_NATIVE FINALIZE type=mimic uuid=f8d1a6b9-4390-48aa-860f-0449b95c8b90 position=BlockPos{x=1288, y=53, z=-1796} tick=7607 accelerated=false spawnReason=NATURAL biome=savanna
+WILD275_NATIVE PLACEMENT_REJECT type=mimic pos=MutableBlockPos{x=1305, y=69, z=-1745} sky=true skyLight=15 blockLight=0 biome=savanna habitat=false accelerated=false
+WILD275_NATIVE JOIN type=mimic uuid=f8d1a6b9-4390-48aa-860f-0449b95c8b90 pos=BlockPos{x=1288, y=53, z=-1796} biome=savanna accelerated=false natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=7607 phase=village
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=village discardedVanillaHostiles=52 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=village discardedVanillaHostiles=25 noSpawnInjection=true
+WILD275_NATIVE TARGET type=mimic uuid=622a306a-064f-47ef-8a74-946ade98a964 naturalSpawn=true worldTick=7642
+WILD275_NATIVE PLAYER_CHUNK_MOVE pos=BlockPos{x=1369, y=66, z=-1847} chunk=[85, -116] entityTicks=true loaded=3601
+WILD275_NATIVE CONTROLLED_APPROACH type=mimic naturalUuid=622a306a-064f-47ef-8a74-946ade98a964 mob=BlockPos{x=1369, y=66, z=-1845} player=BlockPos{x=1369, y=66, z=-1847} noTargetAssignment/noMobTeleport/noTerrainEdit
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=village discardedVanillaHostiles=34 noSpawnInjection=true
+WILD275_NATIVE ATTACK_HIT type=mimic uuid=622a306a-064f-47ef-8a74-946ade98a964 finalDamage=4.0 healthBefore=20.0 healthAfter=16.0 mobTick=29 worldTick=7664 pos=BlockPos{x=1369, y=66, z=-1845} victim=BlockPos{x=1369, y=66, z=-1847}
+WILD275_NATIVE APPROACH_END type=mimic hit=true target=true live=true
+WILD275_NATIVE PLAYER_CHUNK_MOVE pos=BlockPos{x=1322, y=69, z=-1828} chunk=[82, -115] entityTicks=true loaded=3601
+WILD275_NATIVE PLACEMENT_REJECT type=night_hag pos=MutableBlockPos{x=1286, y=69, z=-1800} sky=true skyLight=15 blockLight=0 biome=savanna habitat=true accelerated=true
+WILD275_NATIVE FINALIZE type=night_hag uuid=5cb55313-0539-484a-bcf0-47ca37c4a516 position=BlockPos{x=1336, y=68, z=-1793} tick=7676 accelerated=true spawnReason=NATURAL biome=savanna
+WILD275_NATIVE ACCEL_NATIVE_ATTEMPTS phase=village noSpawnInjection=true noWeightOrPlacementChanges=true forcedInvocationOnly=true
+WILD275_NATIVE PROGRESS phase=village elapsed=400 connected=1 loaded=3631 mobcapState={AMBIENT=>15, MONSTER=>50, CREATURE=>118, UNDERGROUND_WATER_CREATURE=>7, WATER_CREATURE=>7} seen=[coffin_revenant, mimic] hits=[coffin_revenant, mimic] placement={coffin_revenant=5, mimic=5, night_hag=2} positive={coffin_revenant=1, mimic=2, night_hag=1}
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=village discardedVanillaHostiles=61 noSpawnInjection=true
+WILD275_NATIVE JOIN type=night_hag uuid=5cb55313-0539-484a-bcf0-47ca37c4a516 pos=BlockPos{x=1336, y=68, z=-1793} biome=savanna accelerated=true natural=NATURAL first=true eventTag=false loadedFromDisk=false actualLevelLookup=true tick=7677 phase=village
+WILD275_NATIVE PLAYER_CHUNK_MOVE pos=BlockPos{x=1334, y=68, z=-1793} chunk=[83, -113] entityTicks=true loaded=3730
+WILD275_NATIVE CONTROLLED_APPROACH type=night_hag naturalUuid=5cb55313-0539-484a-bcf0-47ca37c4a516 mob=BlockPos{x=1336, y=68, z=-1793} player=BlockPos{x=1334, y=68, z=-1793} noTargetAssignment/noMobTeleport/noTerrainEdit
+WILD275_NATIVE TARGET type=night_hag uuid=5cb55313-0539-484a-bcf0-47ca37c4a516 naturalSpawn=true worldTick=7682
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=village discardedVanillaHostiles=60 noSpawnInjection=true
+WILD275_NATIVE ATTACK_HIT type=night_hag uuid=5cb55313-0539-484a-bcf0-47ca37c4a516 finalDamage=4.0 healthBefore=20.0 healthAfter=16.0 mobTick=34 worldTick=7710 pos=BlockPos{x=1336, y=68, z=-1793} victim=BlockPos{x=1334, y=68, z=-1793}
+WILD275_NATIVE APPROACH_END type=night_hag hit=true target=true live=true
+WILD275_NATIVE PLAYER_CHUNK_MOVE pos=BlockPos{x=1322, y=69, z=-1828} chunk=[82, -115] entityTicks=true loaded=3650
+WILD275_NATIVE LOCATE phase=taiga biome=minecraft:dark_forest noisePos=BlockPos{x=-192, y=70, z=336}
+WILD275_NATIVE PLAYER_CHUNK_MOVE pos=BlockPos{x=-192, y=64, z=334} chunk=[-12, 20] entityTicks=false loaded=4094
+WILD275_NATIVE PHASE phase=taiga anchor=BlockPos{x=-192, y=64, z=334} biome=dark_forest sky=true isVillage=false moon=0 startedTick=7710 wanted=[wendigo, wraith, werewolf]
+WILD275_NATIVE READY_NATIVE_NIGHT phase=taiga full=true entityTick=true spawnableChunks=289 pos=BlockPos{x=-192, y=64, z=334} villagers=0 village=false skyDarken=11 loaded=2624
+WILD275_NATIVE PROGRESS phase=taiga elapsed=100 connected=1 loaded=3017 mobcapState={AMBIENT=>17, AXOLOTLS=>5, WATER_AMBIENT=>20, MONSTER=>70, CREATURE=>136, UNDERGROUND_WATER_CREATURE=>6, WATER_CREATURE=>11} seen=[coffin_revenant, mimic, night_hag] hits=[coffin_revenant, mimic, night_hag] placement={coffin_revenant=5, mimic=5, night_hag=2} positive={coffin_revenant=1, mimic=2, night_hag=1}
+WILD275_NATIVE PROGRESS phase=taiga elapsed=200 connected=1 loaded=3017 mobcapState={AMBIENT=>17, AXOLOTLS=>5, WATER_AMBIENT=>20, MONSTER=>70, CREATURE=>136, UNDERGROUND_WATER_CREATURE=>6, WATER_CREATURE=>11} seen=[coffin_revenant, mimic, night_hag] hits=[coffin_revenant, mimic, night_hag] placement={coffin_revenant=5, mimic=5, night_hag=2} positive={coffin_revenant=1, mimic=2, night_hag=1}
+WILD275_NATIVE ACCEL_CANDIDATE_SITES phase=taiga nativeTerrainNoEdits=true registeredBiomeSpecies={wendigo=60, werewolf=119, wraith=173} total=226
+WILD275_NATIVE ACCEL_NATIVE_ATTEMPTS phase=taiga noSpawnInjection=true noWeightOrPlacementChanges=true forcedInvocationOnly=true
+WILD275_NATIVE PROGRESS phase=taiga elapsed=300 connected=1 loaded=3017 mobcapState={AMBIENT=>17, AXOLOTLS=>5, WATER_AMBIENT=>20, MONSTER=>70, CREATURE=>136, UNDERGROUND_WATER_CREATURE=>6, WATER_CREATURE=>11} seen=[coffin_revenant, mimic, night_hag] hits=[coffin_revenant, mimic, night_hag] placement={coffin_revenant=5, mimic=5, night_hag=2} positive={coffin_revenant=1, mimic=2, night_hag=1}
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=taiga discardedVanillaHostiles=88 noSpawnInjection=true
+WILD275_NATIVE PLACEMENT_REJECT type=wendigo pos=MutableBlockPos{x=-230, y=70, z=331} sky=false skyLight=14 blockLight=0 biome=dark_forest habitat=false accelerated=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=taiga discardedVanillaHostiles=88 noSpawnInjection=true
+WILD275_NATIVE PLACEMENT_REJECT type=werewolf pos=MutableBlockPos{x=-212, y=69, z=386} sky=true skyLight=15 blockLight=0 biome=dark_forest habitat=true accelerated=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=taiga discardedVanillaHostiles=81 noSpawnInjection=true
+WILD275_NATIVE PLACEMENT_REJECT type=werewolf pos=MutableBlockPos{x=-229, y=70, z=319} sky=false skyLight=14 blockLight=0 biome=dark_forest habitat=false accelerated=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=taiga discardedVanillaHostiles=88 noSpawnInjection=true
+WILD275_NATIVE PLACEMENT_REJECT type=wendigo pos=MutableBlockPos{x=-217, y=70, z=305} sky=false skyLight=14 blockLight=0 biome=dark_forest habitat=false accelerated=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=taiga discardedVanillaHostiles=88 noSpawnInjection=true
+WILD275_NATIVE PLACEMENT_REJECT type=wendigo pos=MutableBlockPos{x=-247, y=64, z=360} sky=true skyLight=15 blockLight=0 biome=dark_forest habitat=true accelerated=true
+WILD275_NATIVE ACCEL_NATIVE_ATTEMPTS phase=taiga noSpawnInjection=true noWeightOrPlacementChanges=true forcedInvocationOnly=true
+WILD275_NATIVE PROGRESS phase=taiga elapsed=400 connected=1 loaded=3017 mobcapState={AMBIENT=>17, AXOLOTLS=>5, WATER_AMBIENT=>20, MONSTER=>73, CREATURE=>136, UNDERGROUND_WATER_CREATURE=>6, WATER_CREATURE=>11} seen=[coffin_revenant, mimic, night_hag] hits=[coffin_revenant, mimic, night_hag] placement={coffin_revenant=5, mimic=5, night_hag=2, wendigo=3, werewolf=2} positive={coffin_revenant=1, mimic=2, night_hag=1}
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=taiga discardedVanillaHostiles=88 noSpawnInjection=true
+WILD275_NATIVE PLACEMENT_REJECT type=werewolf pos=MutableBlockPos{x=-218, y=64, z=352} sky=true skyLight=15 blockLight=0 biome=dark_forest habitat=true accelerated=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=taiga discardedVanillaHostiles=88 noSpawnInjection=true
+WILD275_NATIVE PLACEMENT_REJECT type=wendigo pos=MutableBlockPos{x=-187, y=-44, z=335} sky=false skyLight=0 blockLight=1 biome=dark_forest habitat=false accelerated=false
+WILD275_NATIVE FINALIZE type=wraith uuid=3ffeeba5-6e44-4eb9-b00a-6fb9cf24430c position=BlockPos{x=-231, y=69, z=341} tick=8177 accelerated=true spawnReason=NATURAL biome=dark_forest
+WILD275_NATIVE JOIN type=wraith uuid=3ffeeba5-6e44-4eb9-b00a-6fb9cf24430c pos=BlockPos{x=-231, y=69, z=341} biome=dark_forest accelerated=true natural=NATURAL first=true eventTag=false loadedFromDisk=false actualLevelLookup=true tick=8178 phase=taiga
+WILD275_NATIVE PLAYER_CHUNK_MOVE pos=BlockPos{x=-231, y=69, z=343} chunk=[-15, 21] entityTicks=true loaded=3017
+WILD275_NATIVE CONTROLLED_APPROACH type=wraith naturalUuid=3ffeeba5-6e44-4eb9-b00a-6fb9cf24430c mob=BlockPos{x=-231, y=69, z=341} player=BlockPos{x=-231, y=69, z=343} noTargetAssignment/noMobTeleport/noTerrainEdit
+WILD275_NATIVE TARGET type=wraith uuid=3ffeeba5-6e44-4eb9-b00a-6fb9cf24430c naturalSpawn=true worldTick=8183
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=taiga discardedVanillaHostiles=44 noSpawnInjection=true
+WILD275_NATIVE ATTACK_HIT type=wraith uuid=3ffeeba5-6e44-4eb9-b00a-6fb9cf24430c finalDamage=4.0 healthBefore=20.0 healthAfter=16.0 mobTick=28 worldTick=8205 pos=BlockPos{x=-231, y=69, z=341} victim=BlockPos{x=-231, y=69, z=343}
+WILD275_NATIVE APPROACH_END type=wraith hit=true target=true live=true
+WILD275_NATIVE PLAYER_CHUNK_MOVE pos=BlockPos{x=-192, y=64, z=334} chunk=[-12, 20] entityTicks=true loaded=2995
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=taiga discardedVanillaHostiles=60 noSpawnInjection=true
+WILD275_NATIVE PLACEMENT_REJECT type=wraith pos=MutableBlockPos{x=-211, y=-43, z=323} sky=false skyLight=0 blockLight=0 biome=dark_forest habitat=false accelerated=false
+WILD275_NATIVE PLACEMENT_REJECT type=werewolf pos=MutableBlockPos{x=-174, y=64, z=382} sky=false skyLight=14 blockLight=0 biome=birch_forest habitat=false accelerated=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=taiga discardedVanillaHostiles=80 noSpawnInjection=true
+WILD275_NATIVE ACCEL_NATIVE_ATTEMPTS phase=taiga noSpawnInjection=true noWeightOrPlacementChanges=true forcedInvocationOnly=true
+WILD275_NATIVE PROGRESS phase=taiga elapsed=500 connected=1 loaded=3017 mobcapState={AMBIENT=>15, AXOLOTLS=>5, WATER_AMBIENT=>15, MONSTER=>70, CREATURE=>136, UNDERGROUND_WATER_CREATURE=>6, WATER_CREATURE=>11} seen=[coffin_revenant, mimic, night_hag, wraith] hits=[wraith, coffin_revenant, mimic, night_hag] placement={coffin_revenant=5, mimic=5, night_hag=2, wendigo=4, werewolf=4, wraith=2} positive={coffin_revenant=1, mimic=2, night_hag=1, wraith=1}
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=taiga discardedVanillaHostiles=82 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=taiga discardedVanillaHostiles=88 noSpawnInjection=true
+WILD275_NATIVE PLACEMENT_REJECT type=wraith pos=MutableBlockPos{x=-228, y=70, z=319} sky=false skyLight=13 blockLight=0 biome=dark_forest habitat=true accelerated=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=taiga discardedVanillaHostiles=88 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=taiga discardedVanillaHostiles=88 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=taiga discardedVanillaHostiles=88 noSpawnInjection=true
+WILD275_NATIVE PLACEMENT_REJECT type=werewolf pos=MutableBlockPos{x=-102, y=77, z=365} sky=true skyLight=15 blockLight=0 biome=birch_forest habitat=true accelerated=false
+WILD275_NATIVE ACCEL_NATIVE_ATTEMPTS phase=taiga noSpawnInjection=true noWeightOrPlacementChanges=true forcedInvocationOnly=true
+WILD275_NATIVE PROGRESS phase=taiga elapsed=600 connected=1 loaded=3017 mobcapState={AMBIENT=>15, AXOLOTLS=>5, WATER_AMBIENT=>22, MONSTER=>70, CREATURE=>137, UNDERGROUND_WATER_CREATURE=>6, WATER_CREATURE=>11} seen=[coffin_revenant, mimic, night_hag, wraith] hits=[wraith, coffin_revenant, mimic, night_hag] placement={coffin_revenant=5, mimic=5, night_hag=2, wendigo=4, werewolf=5, wraith=3} positive={coffin_revenant=1, mimic=2, night_hag=1, wraith=1}
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=taiga discardedVanillaHostiles=88 noSpawnInjection=true
+WILD275_NATIVE PLACEMENT_REJECT type=wendigo pos=MutableBlockPos{x=-215, y=70, z=293} sky=true skyLight=15 blockLight=0 biome=dark_forest habitat=true accelerated=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=taiga discardedVanillaHostiles=88 noSpawnInjection=true
+WILD275_NATIVE FINALIZE type=wraith uuid=f6c88e4f-1d7f-4a62-804d-3979831cd178 position=BlockPos{x=-245, y=67, z=353} tick=8387 accelerated=true spawnReason=NATURAL biome=dark_forest
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=taiga discardedVanillaHostiles=88 noSpawnInjection=true
+WILD275_NATIVE JOIN type=wraith uuid=f6c88e4f-1d7f-4a62-804d-3979831cd178 pos=BlockPos{x=-245, y=67, z=353} biome=dark_forest accelerated=true natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=8388 phase=taiga
+WILD275_NATIVE PLACEMENT_REJECT type=wendigo pos=MutableBlockPos{x=-192, y=75, z=310} sky=false skyLight=9 blockLight=0 biome=dark_forest habitat=false accelerated=false
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=taiga discardedVanillaHostiles=88 noSpawnInjection=true
+WILD275_NATIVE PLACEMENT_REJECT type=wraith pos=MutableBlockPos{x=-210, y=70, z=304} sky=true skyLight=15 blockLight=0 biome=dark_forest habitat=true accelerated=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=taiga discardedVanillaHostiles=88 noSpawnInjection=true
+WILD275_NATIVE ACCEL_NATIVE_ATTEMPTS phase=taiga noSpawnInjection=true noWeightOrPlacementChanges=true forcedInvocationOnly=true
+WILD275_NATIVE PROGRESS phase=taiga elapsed=700 connected=1 loaded=3017 mobcapState={AMBIENT=>15, AXOLOTLS=>5, WATER_AMBIENT=>22, MONSTER=>70, CREATURE=>138, UNDERGROUND_WATER_CREATURE=>6, WATER_CREATURE=>10} seen=[coffin_revenant, mimic, night_hag, wraith] hits=[wraith, coffin_revenant, mimic, night_hag] placement={coffin_revenant=5, mimic=5, night_hag=2, wendigo=6, werewolf=5, wraith=5} positive={coffin_revenant=1, mimic=2, night_hag=1, wraith=2}
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=taiga discardedVanillaHostiles=88 noSpawnInjection=true
+WILD275_NATIVE PLACEMENT_REJECT type=wendigo pos=MutableBlockPos{x=-199, y=70, z=300} sky=false skyLight=14 blockLight=0 biome=dark_forest habitat=false accelerated=true
+WILD275_NATIVE FINALIZE type=wraith uuid=a5d4301d-4831-4025-adb0-7d4b66319973 position=BlockPos{x=-207, y=69, z=293} tick=8457 accelerated=true spawnReason=NATURAL biome=dark_forest
+WILD275_NATIVE FINALIZE type=werewolf uuid=1134055b-8efc-4853-8a76-2568cad8f0e9 position=BlockPos{x=-233, y=70, z=340} tick=8457 accelerated=true spawnReason=NATURAL biome=dark_forest
+WILD275_NATIVE JOIN type=wraith uuid=a5d4301d-4831-4025-adb0-7d4b66319973 pos=BlockPos{x=-207, y=69, z=293} biome=dark_forest accelerated=true natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=8458 phase=taiga
+WILD275_NATIVE JOIN type=werewolf uuid=1134055b-8efc-4853-8a76-2568cad8f0e9 pos=BlockPos{x=-233, y=70, z=340} biome=dark_forest accelerated=true natural=NATURAL first=true eventTag=false loadedFromDisk=false actualLevelLookup=true tick=8458 phase=taiga
+WILD275_NATIVE PLAYER_CHUNK_MOVE pos=BlockPos{x=-233, y=70, z=342} chunk=[-15, 21] entityTicks=true loaded=3017
+WILD275_NATIVE CONTROLLED_APPROACH type=werewolf naturalUuid=1134055b-8efc-4853-8a76-2568cad8f0e9 mob=BlockPos{x=-233, y=70, z=340} player=BlockPos{x=-233, y=70, z=342} noTargetAssignment/noMobTeleport/noTerrainEdit
+WILD275_NATIVE TARGET type=werewolf uuid=1134055b-8efc-4853-8a76-2568cad8f0e9 naturalSpawn=true worldTick=8459
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=taiga discardedVanillaHostiles=64 noSpawnInjection=true
+WILD275_NATIVE ATTACK_HIT type=werewolf uuid=1134055b-8efc-4853-8a76-2568cad8f0e9 finalDamage=6.0 healthBefore=20.0 healthAfter=14.0 mobTick=20 worldTick=8477 pos=BlockPos{x=-233, y=70, z=341} victim=BlockPos{x=-233, y=70, z=342}
+WILD275_NATIVE APPROACH_END type=werewolf hit=true target=true live=true
+WILD275_NATIVE PLAYER_CHUNK_MOVE pos=BlockPos{x=-192, y=64, z=334} chunk=[-12, 20] entityTicks=true loaded=3030
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=taiga discardedVanillaHostiles=68 noSpawnInjection=true
+WILD275_NATIVE FINALIZE type=wraith uuid=555538e6-c609-4437-a79d-6c7e55b64173 position=BlockPos{x=-230, y=70, z=310} tick=8507 accelerated=true spawnReason=NATURAL biome=dark_forest
+WILD275_NATIVE PLACEMENT_REJECT type=wendigo pos=MutableBlockPos{x=-237, y=70, z=336} sky=false skyLight=12 blockLight=0 biome=dark_forest habitat=false accelerated=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=taiga discardedVanillaHostiles=79 noSpawnInjection=true
+WILD275_NATIVE JOIN type=wraith uuid=555538e6-c609-4437-a79d-6c7e55b64173 pos=BlockPos{x=-230, y=70, z=310} biome=dark_forest accelerated=true natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=8508 phase=taiga
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=taiga discardedVanillaHostiles=86 noSpawnInjection=true
+WILD275_NATIVE ACCEL_NATIVE_ATTEMPTS phase=taiga noSpawnInjection=true noWeightOrPlacementChanges=true forcedInvocationOnly=true
+WILD275_NATIVE PROGRESS phase=taiga elapsed=800 connected=1 loaded=3017 mobcapState={AMBIENT=>15, AXOLOTLS=>5, WATER_AMBIENT=>21, MONSTER=>71, CREATURE=>139, UNDERGROUND_WATER_CREATURE=>6, WATER_CREATURE=>10} seen=[coffin_revenant, mimic, night_hag, wraith, werewolf] hits=[wraith, werewolf, coffin_revenant, mimic, night_hag] placement={coffin_revenant=5, mimic=5, night_hag=2, wendigo=9, werewolf=6, wraith=7} positive={coffin_revenant=1, mimic=2, night_hag=1, werewolf=1, wraith=4}
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=taiga discardedVanillaHostiles=88 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=taiga discardedVanillaHostiles=87 noSpawnInjection=true
+WILD275_NATIVE FINALIZE type=werewolf uuid=95628f60-dcf7-4e7b-a70b-6efe260c3702 position=BlockPos{x=-241, y=69, z=348} tick=8587 accelerated=true spawnReason=NATURAL biome=dark_forest
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=taiga discardedVanillaHostiles=88 noSpawnInjection=true
+WILD275_NATIVE JOIN type=werewolf uuid=95628f60-dcf7-4e7b-a70b-6efe260c3702 pos=BlockPos{x=-241, y=69, z=348} biome=dark_forest accelerated=true natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=8588 phase=taiga
+WILD275_NATIVE LOCATE phase=shore biome=minecraft:river noisePos=BlockPos{x=48, y=65, z=-96}
+WILD275_NATIVE PLAYER_CHUNK_MOVE pos=BlockPos{x=50, y=63, z=-88} chunk=[3, -6] entityTicks=true loaded=3017
+WILD275_NATIVE PHASE phase=shore anchor=BlockPos{x=50, y=63, z=-88} biome=river sky=true isVillage=false moon=0 startedTick=8597 wanted=[drowner]
+WILD275_NATIVE READY_NATIVE_NIGHT phase=shore full=true entityTick=true spawnableChunks=289 pos=BlockPos{x=50, y=63, z=-88} villagers=0 village=false skyDarken=11 loaded=3017
+WILD275_NATIVE PLACEMENT_REJECT type=night_hag pos=MutableBlockPos{x=109, y=-6, z=-2} sky=false skyLight=0 blockLight=6 biome=savanna habitat=false accelerated=false
+WILD275_NATIVE PLACEMENT_REJECT type=coffin_revenant pos=MutableBlockPos{x=100, y=-9, z=-151} sky=false skyLight=0 blockLight=0 biome=savanna habitat=false accelerated=false
+WILD275_NATIVE PROGRESS phase=shore elapsed=100 connected=1 loaded=2287 mobcapState={AMBIENT=>15, WATER_AMBIENT=>20, MONSTER=>70, CREATURE=>97, UNDERGROUND_WATER_CREATURE=>8, WATER_CREATURE=>7} seen=[coffin_revenant, mimic, night_hag, wraith, werewolf] hits=[wraith, werewolf, coffin_revenant, mimic, night_hag] placement={coffin_revenant=6, mimic=5, night_hag=3, wendigo=9, werewolf=7, wraith=7} positive={coffin_revenant=1, mimic=2, night_hag=1, werewolf=2, wraith=4}
+WILD275_NATIVE PROGRESS phase=shore elapsed=200 connected=1 loaded=2287 mobcapState={AMBIENT=>15, WATER_AMBIENT=>20, MONSTER=>70, CREATURE=>97, UNDERGROUND_WATER_CREATURE=>8, WATER_CREATURE=>7} seen=[coffin_revenant, mimic, night_hag, wraith, werewolf] hits=[wraith, werewolf, coffin_revenant, mimic, night_hag] placement={coffin_revenant=6, mimic=5, night_hag=3, wendigo=9, werewolf=7, wraith=7} positive={coffin_revenant=1, mimic=2, night_hag=1, werewolf=2, wraith=4}
+WILD275_NATIVE ACCEL_CANDIDATE_SITES phase=shore nativeTerrainNoEdits=true registeredBiomeSpecies={} total=0
+WILD275_NATIVE PROGRESS phase=shore elapsed=300 connected=1 loaded=2287 mobcapState={AMBIENT=>15, WATER_AMBIENT=>20, MONSTER=>70, CREATURE=>97, UNDERGROUND_WATER_CREATURE=>8, WATER_CREATURE=>7} seen=[coffin_revenant, mimic, night_hag, wraith, werewolf] hits=[wraith, werewolf, coffin_revenant, mimic, night_hag] placement={coffin_revenant=6, mimic=5, night_hag=3, wendigo=9, werewolf=7, wraith=7} positive={coffin_revenant=1, mimic=2, night_hag=1, werewolf=2, wraith=4}
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=shore discardedVanillaHostiles=69 noSpawnInjection=true
+WILD275_NATIVE ACCEL_CANDIDATE_SITES phase=shore nativeTerrainNoEdits=true registeredBiomeSpecies={} total=0
+WILD275_NATIVE PLACEMENT_REJECT type=coffin_revenant pos=MutableBlockPos{x=-26, y=77, z=-151} sky=true skyLight=15 blockLight=0 biome=savanna habitat=false accelerated=false
+WILD275_NATIVE ACCEL_CANDIDATE_SITES phase=shore nativeTerrainNoEdits=true registeredBiomeSpecies={} total=0
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=shore discardedVanillaHostiles=39 noSpawnInjection=true
+WILD275_NATIVE ACCEL_CANDIDATE_SITES phase=shore nativeTerrainNoEdits=true registeredBiomeSpecies={} total=0
+WILD275_NATIVE ACCEL_CANDIDATE_SITES phase=shore nativeTerrainNoEdits=true registeredBiomeSpecies={} total=0
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=shore discardedVanillaHostiles=67 noSpawnInjection=true
+WILD275_NATIVE ACCEL_CANDIDATE_SITES phase=shore nativeTerrainNoEdits=true registeredBiomeSpecies={} total=0
+WILD275_NATIVE ACCEL_CANDIDATE_SITES phase=shore nativeTerrainNoEdits=true registeredBiomeSpecies={} total=0
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=shore discardedVanillaHostiles=51 noSpawnInjection=true
+WILD275_NATIVE ACCEL_CANDIDATE_SITES phase=shore nativeTerrainNoEdits=true registeredBiomeSpecies={} total=0
+WILD275_NATIVE ACCEL_CANDIDATE_SITES phase=shore nativeTerrainNoEdits=true registeredBiomeSpecies={} total=0
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=shore discardedVanillaHostiles=65 noSpawnInjection=true
+WILD275_NATIVE PLACEMENT_REJECT type=mimic pos=MutableBlockPos{x=-3, y=80, z=-96} sky=true skyLight=15 blockLight=0 biome=savanna habitat=false accelerated=false
+WILD275_NATIVE PLACEMENT_REJECT type=night_hag pos=MutableBlockPos{x=55, y=-14, z=7} sky=false skyLight=0 blockLight=0 biome=savanna habitat=false accelerated=false
+WILD275_NATIVE ACCEL_CANDIDATE_SITES phase=shore nativeTerrainNoEdits=true registeredBiomeSpecies={} total=0
+WILD275_NATIVE PLACEMENT_REJECT type=night_hag pos=MutableBlockPos{x=85, y=95, z=-22} sky=true skyLight=15 blockLight=0 biome=savanna habitat=false accelerated=false
+WILD275_NATIVE PLACEMENT_REJECT type=coffin_revenant pos=MutableBlockPos{x=84, y=-17, z=-143} sky=false skyLight=0 blockLight=0 biome=savanna habitat=false accelerated=false
+WILD275_NATIVE ACCEL_CANDIDATE_SITES phase=shore nativeTerrainNoEdits=true registeredBiomeSpecies={} total=0
+WILD275_NATIVE PROGRESS phase=shore elapsed=400 connected=1 loaded=2287 mobcapState={AMBIENT=>15, WATER_AMBIENT=>20, MONSTER=>44, CREATURE=>98, UNDERGROUND_WATER_CREATURE=>8, WATER_CREATURE=>7} seen=[coffin_revenant, mimic, night_hag, wraith, werewolf] hits=[wraith, werewolf, coffin_revenant, mimic, night_hag] placement={coffin_revenant=8, mimic=6, night_hag=5, wendigo=9, werewolf=7, wraith=7} positive={coffin_revenant=1, mimic=2, night_hag=1, werewolf=2, wraith=4}
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=shore discardedVanillaHostiles=42 noSpawnInjection=true
+WILD275_NATIVE ACCEL_CANDIDATE_SITES phase=shore nativeTerrainNoEdits=true registeredBiomeSpecies={} total=0
+WILD275_NATIVE ACCEL_CANDIDATE_SITES phase=shore nativeTerrainNoEdits=true registeredBiomeSpecies={} total=0
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=shore discardedVanillaHostiles=55 noSpawnInjection=true
+WILD275_NATIVE ACCEL_CANDIDATE_SITES phase=shore nativeTerrainNoEdits=true registeredBiomeSpecies={} total=0
+WILD275_NATIVE PLACEMENT_REJECT type=mimic pos=MutableBlockPos{x=-73, y=79, z=-61} sky=true skyLight=15 blockLight=0 biome=savanna habitat=false accelerated=false
+WILD275_NATIVE ACCEL_CANDIDATE_SITES phase=shore nativeTerrainNoEdits=true registeredBiomeSpecies={} total=0
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=shore discardedVanillaHostiles=40 noSpawnInjection=true
+WILD275_NATIVE PLACEMENT_REJECT type=mimic pos=MutableBlockPos{x=-34, y=95, z=-12} sky=true skyLight=15 blockLight=0 biome=savanna habitat=false accelerated=false
+WILD275_NATIVE ACCEL_CANDIDATE_SITES phase=shore nativeTerrainNoEdits=true registeredBiomeSpecies={} total=0
+WILD275_NATIVE ACCEL_CANDIDATE_SITES phase=shore nativeTerrainNoEdits=true registeredBiomeSpecies={} total=0
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=shore discardedVanillaHostiles=59 noSpawnInjection=true
+WILD275_NATIVE ACCEL_CANDIDATE_SITES phase=shore nativeTerrainNoEdits=true registeredBiomeSpecies={} total=0
+WILD275_NATIVE PLACEMENT_REJECT type=night_hag pos=MutableBlockPos{x=2, y=-16, z=-18} sky=false skyLight=0 blockLight=0 biome=savanna habitat=false accelerated=false
+WILD275_NATIVE ACCEL_CANDIDATE_SITES phase=shore nativeTerrainNoEdits=true registeredBiomeSpecies={} total=0
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=shore discardedVanillaHostiles=57 noSpawnInjection=true
+WILD275_NATIVE ACCEL_CANDIDATE_SITES phase=shore nativeTerrainNoEdits=true registeredBiomeSpecies={} total=0
+WILD275_NATIVE PLACEMENT_REJECT type=shriek_wraith pos=MutableBlockPos{x=11, y=-54, z=-64} sky=false skyLight=0 blockLight=13 biome=deep_dark habitat=true accelerated=false
+WILD275_NATIVE ACCEL_CANDIDATE_SITES phase=shore nativeTerrainNoEdits=true registeredBiomeSpecies={} total=0
+WILD275_NATIVE PROGRESS phase=shore elapsed=500 connected=1 loaded=2287 mobcapState={AMBIENT=>15, WATER_AMBIENT=>20, MONSTER=>57, CREATURE=>98, UNDERGROUND_WATER_CREATURE=>8, WATER_CREATURE=>7} seen=[coffin_revenant, mimic, night_hag, wraith, werewolf] hits=[wraith, werewolf, coffin_revenant, mimic, night_hag] placement={coffin_revenant=10, mimic=8, night_hag=6, shriek_wraith=1, wendigo=9, werewolf=7, wraith=7} positive={coffin_revenant=1, mimic=2, night_hag=1, werewolf=2, wraith=4}
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=shore discardedVanillaHostiles=55 noSpawnInjection=true
+WILD275_NATIVE ACCEL_CANDIDATE_SITES phase=shore nativeTerrainNoEdits=true registeredBiomeSpecies={} total=0
+WILD275_NATIVE ACCEL_CANDIDATE_SITES phase=shore nativeTerrainNoEdits=true registeredBiomeSpecies={} total=0
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=shore discardedVanillaHostiles=46 noSpawnInjection=true
+WILD275_NATIVE PLACEMENT_REJECT type=night_hag pos=MutableBlockPos{x=-69, y=60, z=-76} sky=false skyLight=0 blockLight=0 biome=savanna habitat=false accelerated=false
+WILD275_NATIVE ACCEL_CANDIDATE_SITES phase=shore nativeTerrainNoEdits=true registeredBiomeSpecies={} total=0
+WILD275_NATIVE ACCEL_CANDIDATE_SITES phase=shore nativeTerrainNoEdits=true registeredBiomeSpecies={} total=0
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=shore discardedVanillaHostiles=61 noSpawnInjection=true
+WILD275_NATIVE ACCEL_CANDIDATE_SITES phase=shore nativeTerrainNoEdits=true registeredBiomeSpecies={} total=0
+WILD275_NATIVE ACCEL_CANDIDATE_SITES phase=shore nativeTerrainNoEdits=true registeredBiomeSpecies={} total=0
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=shore discardedVanillaHostiles=62 noSpawnInjection=true
+WILD275_NATIVE ACCEL_CANDIDATE_SITES phase=shore nativeTerrainNoEdits=true registeredBiomeSpecies={} total=0
+WILD275_NATIVE ACCEL_CANDIDATE_SITES phase=shore nativeTerrainNoEdits=true registeredBiomeSpecies={} total=0
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=shore discardedVanillaHostiles=68 noSpawnInjection=true
+WILD275_NATIVE ACCEL_CANDIDATE_SITES phase=shore nativeTerrainNoEdits=true registeredBiomeSpecies={} total=0
+WILD275_NATIVE ACCEL_CANDIDATE_SITES phase=shore nativeTerrainNoEdits=true registeredBiomeSpecies={} total=0
+WILD275_NATIVE PROGRESS phase=shore elapsed=600 connected=1 loaded=2287 mobcapState={AMBIENT=>15, WATER_AMBIENT=>20, MONSTER=>70, CREATURE=>98, UNDERGROUND_WATER_CREATURE=>8, WATER_CREATURE=>7} seen=[coffin_revenant, mimic, night_hag, wraith, werewolf] hits=[wraith, werewolf, coffin_revenant, mimic, night_hag] placement={coffin_revenant=11, mimic=8, night_hag=7, shriek_wraith=1, wendigo=9, werewolf=7, wraith=7} positive={coffin_revenant=1, mimic=2, night_hag=1, werewolf=2, wraith=4}
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=shore discardedVanillaHostiles=69 noSpawnInjection=true
+WILD275_NATIVE PLACEMENT_REJECT type=night_hag pos=MutableBlockPos{x=-12, y=84, z=-89} sky=true skyLight=15 blockLight=0 biome=savanna habitat=false accelerated=false
+WILD275_NATIVE ACCEL_CANDIDATE_SITES phase=shore nativeTerrainNoEdits=true registeredBiomeSpecies={} total=0
+WILD275_NATIVE ACCEL_CANDIDATE_SITES phase=shore nativeTerrainNoEdits=true registeredBiomeSpecies={} total=0
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=shore discardedVanillaHostiles=51 noSpawnInjection=true
+WILD275_NATIVE ACCEL_CANDIDATE_SITES phase=shore nativeTerrainNoEdits=true registeredBiomeSpecies={} total=0
+WILD275_NATIVE ACCEL_CANDIDATE_SITES phase=shore nativeTerrainNoEdits=true registeredBiomeSpecies={} total=0
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=shore discardedVanillaHostiles=50 noSpawnInjection=true
+WILD275_NATIVE ACCEL_CANDIDATE_SITES phase=shore nativeTerrainNoEdits=true registeredBiomeSpecies={} total=0
+WILD275_NATIVE ACCEL_CANDIDATE_SITES phase=shore nativeTerrainNoEdits=true registeredBiomeSpecies={} total=0
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=shore discardedVanillaHostiles=49 noSpawnInjection=true
+WILD275_NATIVE ACCEL_CANDIDATE_SITES phase=shore nativeTerrainNoEdits=true registeredBiomeSpecies={} total=0
+WILD275_NATIVE ACCEL_CANDIDATE_SITES phase=shore nativeTerrainNoEdits=true registeredBiomeSpecies={} total=0
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=shore discardedVanillaHostiles=50 noSpawnInjection=true
+WILD275_NATIVE ACCEL_CANDIDATE_SITES phase=shore nativeTerrainNoEdits=true registeredBiomeSpecies={} total=0
+WILD275_NATIVE ACCEL_CANDIDATE_SITES phase=shore nativeTerrainNoEdits=true registeredBiomeSpecies={} total=0
+WILD275_NATIVE PROGRESS phase=shore elapsed=700 connected=1 loaded=2287 mobcapState={AMBIENT=>15, WATER_AMBIENT=>20, MONSTER=>55, CREATURE=>98, UNDERGROUND_WATER_CREATURE=>6, WATER_CREATURE=>7} seen=[coffin_revenant, mimic, night_hag, wraith, werewolf] hits=[wraith, werewolf, coffin_revenant, mimic, night_hag] placement={coffin_revenant=11, mimic=9, night_hag=10, shriek_wraith=1, wendigo=9, werewolf=7, wraith=7} positive={coffin_revenant=1, mimic=2, night_hag=1, werewolf=2, wraith=4}
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=shore discardedVanillaHostiles=53 noSpawnInjection=true
+WILD275_NATIVE ACCEL_CANDIDATE_SITES phase=shore nativeTerrainNoEdits=true registeredBiomeSpecies={} total=0
+WILD275_NATIVE ACCEL_CANDIDATE_SITES phase=shore nativeTerrainNoEdits=true registeredBiomeSpecies={} total=0
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=shore discardedVanillaHostiles=64 noSpawnInjection=true
+WILD275_NATIVE ACCEL_CANDIDATE_SITES phase=shore nativeTerrainNoEdits=true registeredBiomeSpecies={} total=0
+WILD275_NATIVE ACCEL_CANDIDATE_SITES phase=shore nativeTerrainNoEdits=true registeredBiomeSpecies={} total=0
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=shore discardedVanillaHostiles=64 noSpawnInjection=true
+WILD275_NATIVE ACCEL_CANDIDATE_SITES phase=shore nativeTerrainNoEdits=true registeredBiomeSpecies={} total=0
+WILD275_NATIVE ACCEL_CANDIDATE_SITES phase=shore nativeTerrainNoEdits=true registeredBiomeSpecies={} total=0
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=shore discardedVanillaHostiles=50 noSpawnInjection=true
+WILD275_NATIVE ACCEL_CANDIDATE_SITES phase=shore nativeTerrainNoEdits=true registeredBiomeSpecies={} total=0
+WILD275_NATIVE ACCEL_CANDIDATE_SITES phase=shore nativeTerrainNoEdits=true registeredBiomeSpecies={} total=0
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=shore discardedVanillaHostiles=49 noSpawnInjection=true
+WILD275_NATIVE ACCEL_CANDIDATE_SITES phase=shore nativeTerrainNoEdits=true registeredBiomeSpecies={} total=0
+WILD275_NATIVE ACCEL_CANDIDATE_SITES phase=shore nativeTerrainNoEdits=true registeredBiomeSpecies={} total=0
+WILD275_NATIVE PROGRESS phase=shore elapsed=800 connected=1 loaded=2287 mobcapState={AMBIENT=>15, WATER_AMBIENT=>20, MONSTER=>50, CREATURE=>98, UNDERGROUND_WATER_CREATURE=>6, WATER_CREATURE=>7} seen=[coffin_revenant, mimic, night_hag, wraith, werewolf] hits=[wraith, werewolf, coffin_revenant, mimic, night_hag] placement={coffin_revenant=15, mimic=11, night_hag=10, shriek_wraith=1, wendigo=9, werewolf=7, wraith=7} positive={coffin_revenant=1, mimic=2, night_hag=1, werewolf=2, wraith=4}
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=shore discardedVanillaHostiles=49 noSpawnInjection=true
+WILD275_NATIVE ACCEL_CANDIDATE_SITES phase=shore nativeTerrainNoEdits=true registeredBiomeSpecies={} total=0
+WILD275_NATIVE ACCEL_CANDIDATE_SITES phase=shore nativeTerrainNoEdits=true registeredBiomeSpecies={} total=0
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=shore discardedVanillaHostiles=52 noSpawnInjection=true
+WILD275_NATIVE FINALIZE type=shriek_wraith uuid=55a76587-659b-41de-9fc0-706d16035b96 position=BlockPos{x=-22, y=10, z=-91} tick=9426 accelerated=false spawnReason=NATURAL biome=dripstone_caves
+WILD275_NATIVE JOIN type=shriek_wraith uuid=55a76587-659b-41de-9fc0-706d16035b96 pos=BlockPos{x=-22, y=10, z=-91} biome=dripstone_caves accelerated=false natural=NATURAL first=true eventTag=false loadedFromDisk=false actualLevelLookup=true tick=9426 phase=shore
+WILD275_NATIVE PLAYER_CHUNK_MOVE pos=BlockPos{x=-24, y=10, z=-91} chunk=[-2, -6] entityTicks=true loaded=2287
+WILD275_NATIVE CONTROLLED_APPROACH type=shriek_wraith naturalUuid=55a76587-659b-41de-9fc0-706d16035b96 mob=BlockPos{x=-22, y=10, z=-91} player=BlockPos{x=-24, y=10, z=-91} noTargetAssignment/noMobTeleport/noTerrainEdit
+WILD275_NATIVE TARGET type=shriek_wraith uuid=55a76587-659b-41de-9fc0-706d16035b96 naturalSpawn=true worldTick=9436
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=shore discardedVanillaHostiles=55 noSpawnInjection=true
+WILD275_NATIVE FINALIZE type=shriek_wraith uuid=493e5c0c-5486-4d0f-8c35-5323ba26aa70 position=BlockPos{x=-112, y=-45, z=-122} tick=9439 accelerated=false spawnReason=NATURAL biome=deep_dark
+WILD275_NATIVE FINALIZE type=shriek_wraith uuid=9cce9f7d-b735-47c1-87db-347382eb3603 position=BlockPos{x=-111, y=-45, z=-121} tick=9439 accelerated=false spawnReason=NATURAL biome=deep_dark
+WILD275_NATIVE JOIN type=shriek_wraith uuid=493e5c0c-5486-4d0f-8c35-5323ba26aa70 pos=BlockPos{x=-112, y=-45, z=-122} biome=deep_dark accelerated=false natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=9439 phase=shore
+WILD275_NATIVE JOIN type=shriek_wraith uuid=9cce9f7d-b735-47c1-87db-347382eb3603 pos=BlockPos{x=-111, y=-45, z=-121} biome=deep_dark accelerated=false natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=9439 phase=shore
+WILD275_NATIVE FINALIZE type=shriek_wraith uuid=3782fe8e-1eeb-4101-a614-d390b7160e79 position=BlockPos{x=-109, y=-43, z=-87} tick=9447 accelerated=false spawnReason=NATURAL biome=deep_dark
+WILD275_NATIVE JOIN type=shriek_wraith uuid=3782fe8e-1eeb-4101-a614-d390b7160e79 pos=BlockPos{x=-109, y=-43, z=-87} biome=deep_dark accelerated=false natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=9447 phase=shore
+WILD275_NATIVE PLACEMENT_REJECT type=shriek_wraith pos=MutableBlockPos{x=-114, y=-47, z=-91} sky=false skyLight=0 blockLight=2 biome=deep_dark habitat=true accelerated=false
+WILD275_NATIVE FINALIZE type=shriek_wraith uuid=e47a35f6-cea7-4c5d-a3dd-2b2b8c1424b4 position=BlockPos{x=-113, y=-47, z=-114} tick=9458 accelerated=false spawnReason=NATURAL biome=deep_dark
+WILD275_NATIVE JOIN type=shriek_wraith uuid=e47a35f6-cea7-4c5d-a3dd-2b2b8c1424b4 pos=BlockPos{x=-113, y=-47, z=-114} biome=deep_dark accelerated=false natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=9458 phase=shore
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=shore discardedVanillaHostiles=37 noSpawnInjection=true
+WILD275_NATIVE ATTACK_HIT type=shriek_wraith uuid=55a76587-659b-41de-9fc0-706d16035b96 finalDamage=3.0 healthBefore=20.0 healthAfter=17.0 mobTick=41 worldTick=9466 pos=BlockPos{x=-22, y=10, z=-91} victim=BlockPos{x=-24, y=10, z=-91}
+WILD275_NATIVE APPROACH_END type=shriek_wraith hit=true target=true live=true
+WILD275_NATIVE PLAYER_CHUNK_MOVE pos=BlockPos{x=50, y=63, z=-88} chunk=[3, -6] entityTicks=true loaded=2287
+WILD275_NATIVE LOCATE phase=full_moon_forest biome=minecraft:forest noisePos=BlockPos{x=48, y=70, z=96}
+WILD275_NATIVE PLAYER_CHUNK_MOVE pos=BlockPos{x=48, y=98, z=96} chunk=[3, 6] entityTicks=true loaded=2287
+WILD275_NATIVE PHASE phase=full_moon_forest anchor=BlockPos{x=48, y=98, z=96} biome=forest sky=true isVillage=false moon=0 startedTick=9466 wanted=[werewolf, wraith, wendigo]
+WILD275_NATIVE READY_NATIVE_NIGHT phase=full_moon_forest full=true entityTick=true spawnableChunks=289 pos=BlockPos{x=48, y=98, z=96} villagers=0 village=false skyDarken=11 loaded=2287
+WILD275_NATIVE PROGRESS phase=full_moon_forest elapsed=100 connected=1 loaded=2287 mobcapState={AMBIENT=>16, MONSTER=>70, CREATURE=>96, UNDERGROUND_WATER_CREATURE=>6, WATER_CREATURE=>7} seen=[coffin_revenant, mimic, night_hag, wraith, werewolf, shriek_wraith] hits=[wraith, werewolf, shriek_wraith, coffin_revenant, mimic, night_hag] placement={coffin_revenant=15, mimic=11, night_hag=10, shriek_wraith=7, wendigo=9, werewolf=7, wraith=7} positive={coffin_revenant=1, mimic=2, night_hag=1, shriek_wraith=5, werewolf=2, wraith=4}
+WILD275_NATIVE PROGRESS phase=full_moon_forest elapsed=200 connected=1 loaded=2287 mobcapState={AMBIENT=>16, MONSTER=>70, CREATURE=>96, UNDERGROUND_WATER_CREATURE=>6, WATER_CREATURE=>7} seen=[coffin_revenant, mimic, night_hag, wraith, werewolf, shriek_wraith] hits=[wraith, werewolf, shriek_wraith, coffin_revenant, mimic, night_hag] placement={coffin_revenant=15, mimic=11, night_hag=10, shriek_wraith=7, wendigo=9, werewolf=7, wraith=7} positive={coffin_revenant=1, mimic=2, night_hag=1, shriek_wraith=5, werewolf=2, wraith=4}
+WILD275_NATIVE ACCEL_CANDIDATE_SITES phase=full_moon_forest nativeTerrainNoEdits=true registeredBiomeSpecies={} total=0
+WILD275_NATIVE PROGRESS phase=full_moon_forest elapsed=300 connected=1 loaded=2287 mobcapState={AMBIENT=>16, MONSTER=>70, CREATURE=>96, UNDERGROUND_WATER_CREATURE=>6, WATER_CREATURE=>7} seen=[coffin_revenant, mimic, night_hag, wraith, werewolf, shriek_wraith] hits=[wraith, werewolf, shriek_wraith, coffin_revenant, mimic, night_hag] placement={coffin_revenant=15, mimic=11, night_hag=10, shriek_wraith=7, wendigo=9, werewolf=7, wraith=7} positive={coffin_revenant=1, mimic=2, night_hag=1, shriek_wraith=5, werewolf=2, wraith=4}
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=full_moon_forest discardedVanillaHostiles=69 noSpawnInjection=true
+WILD275_NATIVE ACCEL_CANDIDATE_SITES phase=full_moon_forest nativeTerrainNoEdits=true registeredBiomeSpecies={} total=0
+WILD275_NATIVE ACCEL_CANDIDATE_SITES phase=full_moon_forest nativeTerrainNoEdits=true registeredBiomeSpecies={} total=0
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=full_moon_forest discardedVanillaHostiles=65 noSpawnInjection=true
+WILD275_NATIVE ACCEL_CANDIDATE_SITES phase=full_moon_forest nativeTerrainNoEdits=true registeredBiomeSpecies={} total=0
+WILD275_NATIVE ACCEL_CANDIDATE_SITES phase=full_moon_forest nativeTerrainNoEdits=true registeredBiomeSpecies={} total=0
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=full_moon_forest discardedVanillaHostiles=57 noSpawnInjection=true
+WILD275_NATIVE ACCEL_CANDIDATE_SITES phase=full_moon_forest nativeTerrainNoEdits=true registeredBiomeSpecies={} total=0
+WILD275_NATIVE ACCEL_CANDIDATE_SITES phase=full_moon_forest nativeTerrainNoEdits=true registeredBiomeSpecies={} total=0
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=full_moon_forest discardedVanillaHostiles=53 noSpawnInjection=true
+WILD275_NATIVE ACCEL_CANDIDATE_SITES phase=full_moon_forest nativeTerrainNoEdits=true registeredBiomeSpecies={} total=0
+WILD275_NATIVE ACCEL_CANDIDATE_SITES phase=full_moon_forest nativeTerrainNoEdits=true registeredBiomeSpecies={} total=0
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=full_moon_forest discardedVanillaHostiles=62 noSpawnInjection=true
+WILD275_NATIVE ACCEL_CANDIDATE_SITES phase=full_moon_forest nativeTerrainNoEdits=true registeredBiomeSpecies={} total=0
+WILD275_NATIVE ACCEL_CANDIDATE_SITES phase=full_moon_forest nativeTerrainNoEdits=true registeredBiomeSpecies={} total=0
+WILD275_NATIVE PROGRESS phase=full_moon_forest elapsed=400 connected=1 loaded=2287 mobcapState={AMBIENT=>16, MONSTER=>50, CREATURE=>96, UNDERGROUND_WATER_CREATURE=>6, WATER_CREATURE=>7} seen=[coffin_revenant, mimic, night_hag, wraith, werewolf, shriek_wraith] hits=[wraith, werewolf, shriek_wraith, coffin_revenant, mimic, night_hag] placement={coffin_revenant=18, mimic=12, night_hag=13, shriek_wraith=7, wendigo=9, werewolf=7, wraith=7} positive={coffin_revenant=1, mimic=2, night_hag=1, shriek_wraith=5, werewolf=2, wraith=4}
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=full_moon_forest discardedVanillaHostiles=49 noSpawnInjection=true
+WILD275_NATIVE ACCEL_CANDIDATE_SITES phase=full_moon_forest nativeTerrainNoEdits=true registeredBiomeSpecies={} total=0
+WILD275_NATIVE ACCEL_CANDIDATE_SITES phase=full_moon_forest nativeTerrainNoEdits=true registeredBiomeSpecies={} total=0
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=full_moon_forest discardedVanillaHostiles=51 noSpawnInjection=true
+WILD275_NATIVE ACCEL_CANDIDATE_SITES phase=full_moon_forest nativeTerrainNoEdits=true registeredBiomeSpecies={} total=0
+WILD275_NATIVE ACCEL_CANDIDATE_SITES phase=full_moon_forest nativeTerrainNoEdits=true registeredBiomeSpecies={} total=0
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=full_moon_forest discardedVanillaHostiles=53 noSpawnInjection=true
+WILD275_NATIVE ACCEL_CANDIDATE_SITES phase=full_moon_forest nativeTerrainNoEdits=true registeredBiomeSpecies={} total=0
+WILD275_NATIVE ACCEL_CANDIDATE_SITES phase=full_moon_forest nativeTerrainNoEdits=true registeredBiomeSpecies={} total=0
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=full_moon_forest discardedVanillaHostiles=38 noSpawnInjection=true
+WILD275_NATIVE ACCEL_CANDIDATE_SITES phase=full_moon_forest nativeTerrainNoEdits=true registeredBiomeSpecies={} total=0
+WILD275_NATIVE ACCEL_CANDIDATE_SITES phase=full_moon_forest nativeTerrainNoEdits=true registeredBiomeSpecies={} total=0
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=full_moon_forest discardedVanillaHostiles=63 noSpawnInjection=true
+WILD275_NATIVE ACCEL_CANDIDATE_SITES phase=full_moon_forest nativeTerrainNoEdits=true registeredBiomeSpecies={} total=0
+WILD275_NATIVE ACCEL_CANDIDATE_SITES phase=full_moon_forest nativeTerrainNoEdits=true registeredBiomeSpecies={} total=0
+WILD275_NATIVE PROGRESS phase=full_moon_forest elapsed=500 connected=1 loaded=2287 mobcapState={AMBIENT=>16, MONSTER=>51, CREATURE=>97, UNDERGROUND_WATER_CREATURE=>6, WATER_CREATURE=>7} seen=[coffin_revenant, mimic, night_hag, wraith, werewolf, shriek_wraith] hits=[wraith, werewolf, shriek_wraith, coffin_revenant, mimic, night_hag] placement={coffin_revenant=20, mimic=14, night_hag=15, shriek_wraith=7, wendigo=9, werewolf=7, wraith=7} positive={coffin_revenant=1, mimic=2, night_hag=1, shriek_wraith=5, werewolf=2, wraith=4}
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=full_moon_forest discardedVanillaHostiles=50 noSpawnInjection=true
+WILD275_NATIVE ACCEL_CANDIDATE_SITES phase=full_moon_forest nativeTerrainNoEdits=true registeredBiomeSpecies={} total=0
+WILD275_NATIVE ACCEL_CANDIDATE_SITES phase=full_moon_forest nativeTerrainNoEdits=true registeredBiomeSpecies={} total=0
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=full_moon_forest discardedVanillaHostiles=47 noSpawnInjection=true
+WILD275_NATIVE ACCEL_CANDIDATE_SITES phase=full_moon_forest nativeTerrainNoEdits=true registeredBiomeSpecies={} total=0
+WILD275_NATIVE FINALIZE type=werewolf uuid=aabbeb92-aaaf-42ac-8924-326892b3c023 position=BlockPos{x=-19, y=106, z=78} tick=10007 accelerated=false spawnReason=NATURAL biome=plains
+WILD275_NATIVE JOIN type=werewolf uuid=aabbeb92-aaaf-42ac-8924-326892b3c023 pos=BlockPos{x=-19, y=106, z=78} biome=plains accelerated=false natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=10007 phase=full_moon_forest
+WILD275_NATIVE ACCEL_CANDIDATE_SITES phase=full_moon_forest nativeTerrainNoEdits=true registeredBiomeSpecies={} total=0
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=full_moon_forest discardedVanillaHostiles=54 noSpawnInjection=true
+WILD275_NATIVE ACCEL_CANDIDATE_SITES phase=full_moon_forest nativeTerrainNoEdits=true registeredBiomeSpecies={} total=0
+WILD275_NATIVE ACCEL_CANDIDATE_SITES phase=full_moon_forest nativeTerrainNoEdits=true registeredBiomeSpecies={} total=0
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=full_moon_forest discardedVanillaHostiles=69 noSpawnInjection=true
+WILD275_NATIVE ACCEL_CANDIDATE_SITES phase=full_moon_forest nativeTerrainNoEdits=true registeredBiomeSpecies={} total=0
+WILD275_NATIVE ACCEL_CANDIDATE_SITES phase=full_moon_forest nativeTerrainNoEdits=true registeredBiomeSpecies={} total=0
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=full_moon_forest discardedVanillaHostiles=50 noSpawnInjection=true
+WILD275_NATIVE ACCEL_CANDIDATE_SITES phase=full_moon_forest nativeTerrainNoEdits=true registeredBiomeSpecies={} total=0
+WILD275_NATIVE ACCEL_CANDIDATE_SITES phase=full_moon_forest nativeTerrainNoEdits=true registeredBiomeSpecies={} total=0
+WILD275_NATIVE PROGRESS phase=full_moon_forest elapsed=600 connected=1 loaded=2287 mobcapState={AMBIENT=>16, MONSTER=>61, CREATURE=>97, UNDERGROUND_WATER_CREATURE=>5, WATER_CREATURE=>7} seen=[coffin_revenant, mimic, night_hag, wraith, werewolf, shriek_wraith] hits=[wraith, werewolf, shriek_wraith, coffin_revenant, mimic, night_hag] placement={coffin_revenant=21, mimic=16, night_hag=15, shriek_wraith=7, wendigo=9, werewolf=8, wraith=7} positive={coffin_revenant=1, mimic=2, night_hag=1, shriek_wraith=5, werewolf=3, wraith=4}
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=full_moon_forest discardedVanillaHostiles=59 noSpawnInjection=true
+WILD275_NATIVE ACCEL_CANDIDATE_SITES phase=full_moon_forest nativeTerrainNoEdits=true registeredBiomeSpecies={} total=0
+WILD275_NATIVE ACCEL_CANDIDATE_SITES phase=full_moon_forest nativeTerrainNoEdits=true registeredBiomeSpecies={} total=0
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=full_moon_forest discardedVanillaHostiles=36 noSpawnInjection=true
+WILD275_NATIVE ACCEL_CANDIDATE_SITES phase=full_moon_forest nativeTerrainNoEdits=true registeredBiomeSpecies={} total=0
+WILD275_NATIVE ACCEL_CANDIDATE_SITES phase=full_moon_forest nativeTerrainNoEdits=true registeredBiomeSpecies={} total=0
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=full_moon_forest discardedVanillaHostiles=59 noSpawnInjection=true
+WILD275_NATIVE ACCEL_CANDIDATE_SITES phase=full_moon_forest nativeTerrainNoEdits=true registeredBiomeSpecies={} total=0
+WILD275_NATIVE ACCEL_CANDIDATE_SITES phase=full_moon_forest nativeTerrainNoEdits=true registeredBiomeSpecies={} total=0
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=full_moon_forest discardedVanillaHostiles=48 noSpawnInjection=true
+WILD275_NATIVE ACCEL_CANDIDATE_SITES phase=full_moon_forest nativeTerrainNoEdits=true registeredBiomeSpecies={} total=0
+WILD275_NATIVE ACCEL_CANDIDATE_SITES phase=full_moon_forest nativeTerrainNoEdits=true registeredBiomeSpecies={} total=0
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=full_moon_forest discardedVanillaHostiles=44 noSpawnInjection=true
+WILD275_NATIVE ACCEL_CANDIDATE_SITES phase=full_moon_forest nativeTerrainNoEdits=true registeredBiomeSpecies={} total=0
+WILD275_NATIVE ACCEL_CANDIDATE_SITES phase=full_moon_forest nativeTerrainNoEdits=true registeredBiomeSpecies={} total=0
+WILD275_NATIVE PROGRESS phase=full_moon_forest elapsed=700 connected=1 loaded=2287 mobcapState={AMBIENT=>17, MONSTER=>41, CREATURE=>97, UNDERGROUND_WATER_CREATURE=>5, WATER_CREATURE=>7} seen=[coffin_revenant, mimic, night_hag, wraith, werewolf, shriek_wraith] hits=[wraith, werewolf, shriek_wraith, coffin_revenant, mimic, night_hag] placement={coffin_revenant=21, mimic=16, night_hag=18, shriek_wraith=7, wendigo=9, werewolf=9, wraith=7} positive={coffin_revenant=1, mimic=2, night_hag=1, shriek_wraith=5, werewolf=3, wraith=4}
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=full_moon_forest discardedVanillaHostiles=39 noSpawnInjection=true
+WILD275_NATIVE ACCEL_CANDIDATE_SITES phase=full_moon_forest nativeTerrainNoEdits=true registeredBiomeSpecies={} total=0
+WILD275_NATIVE ACCEL_CANDIDATE_SITES phase=full_moon_forest nativeTerrainNoEdits=true registeredBiomeSpecies={} total=0
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=full_moon_forest discardedVanillaHostiles=41 noSpawnInjection=true
+WILD275_NATIVE ACCEL_CANDIDATE_SITES phase=full_moon_forest nativeTerrainNoEdits=true registeredBiomeSpecies={} total=0
+WILD275_NATIVE ACCEL_CANDIDATE_SITES phase=full_moon_forest nativeTerrainNoEdits=true registeredBiomeSpecies={} total=0
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=full_moon_forest discardedVanillaHostiles=61 noSpawnInjection=true
+WILD275_NATIVE ACCEL_CANDIDATE_SITES phase=full_moon_forest nativeTerrainNoEdits=true registeredBiomeSpecies={} total=0
+WILD275_NATIVE ACCEL_CANDIDATE_SITES phase=full_moon_forest nativeTerrainNoEdits=true registeredBiomeSpecies={} total=0
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=full_moon_forest discardedVanillaHostiles=65 noSpawnInjection=true
+WILD275_NATIVE ACCEL_CANDIDATE_SITES phase=full_moon_forest nativeTerrainNoEdits=true registeredBiomeSpecies={} total=0
+WILD275_NATIVE ACCEL_CANDIDATE_SITES phase=full_moon_forest nativeTerrainNoEdits=true registeredBiomeSpecies={} total=0
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=full_moon_forest discardedVanillaHostiles=42 noSpawnInjection=true
+WILD275_NATIVE ACCEL_CANDIDATE_SITES phase=full_moon_forest nativeTerrainNoEdits=true registeredBiomeSpecies={} total=0
+WILD275_NATIVE ACCEL_CANDIDATE_SITES phase=full_moon_forest nativeTerrainNoEdits=true registeredBiomeSpecies={} total=0
+WILD275_NATIVE PROGRESS phase=full_moon_forest elapsed=800 connected=1 loaded=2287 mobcapState={AMBIENT=>16, MONSTER=>65, CREATURE=>97, UNDERGROUND_WATER_CREATURE=>6, WATER_CREATURE=>7} seen=[coffin_revenant, mimic, night_hag, wraith, werewolf, shriek_wraith] hits=[wraith, werewolf, shriek_wraith, coffin_revenant, mimic, night_hag] placement={coffin_revenant=24, mimic=18, night_hag=19, shriek_wraith=7, wendigo=9, werewolf=9, wraith=7} positive={coffin_revenant=1, mimic=2, night_hag=1, shriek_wraith=5, werewolf=3, wraith=4}
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=full_moon_forest discardedVanillaHostiles=63 noSpawnInjection=true
+WILD275_NATIVE ACCEL_CANDIDATE_SITES phase=full_moon_forest nativeTerrainNoEdits=true registeredBiomeSpecies={} total=0
+WILD275_NATIVE ACCEL_CANDIDATE_SITES phase=full_moon_forest nativeTerrainNoEdits=true registeredBiomeSpecies={} total=0
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=full_moon_forest discardedVanillaHostiles=65 noSpawnInjection=true
+WILD275_NATIVE ACCEL_CANDIDATE_SITES phase=full_moon_forest nativeTerrainNoEdits=true registeredBiomeSpecies={} total=0
+WILD275_NATIVE ACCEL_CANDIDATE_SITES phase=full_moon_forest nativeTerrainNoEdits=true registeredBiomeSpecies={} total=0
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=full_moon_forest discardedVanillaHostiles=68 noSpawnInjection=true
+WILD275_NATIVE ACCEL_CANDIDATE_SITES phase=full_moon_forest nativeTerrainNoEdits=true registeredBiomeSpecies={} total=0
+WILD275_NATIVE LOCATE phase=swamp_retry biome=minecraft:mangrove_swamp noisePos=BlockPos{x=576, y=65, z=-1728}
+WILD275_NATIVE PLAYER_CHUNK_MOVE pos=BlockPos{x=574, y=64, z=-1730} chunk=[35, -109] entityTicks=false loaded=3016
+WILD275_NATIVE PHASE phase=swamp_retry anchor=BlockPos{x=574, y=64, z=-1730} biome=mangrove_swamp sky=true isVillage=false moon=0 startedTick=10317 wanted=[drowner, wraith]
+[14:10:10] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 3153ms or 63 ticks behind
+WILD275_NATIVE READY_NATIVE_NIGHT phase=swamp_retry full=true entityTick=true spawnableChunks=289 pos=BlockPos{x=574, y=64, z=-1730} villagers=0 village=false skyDarken=11 loaded=3277
+WILD275_NATIVE PROGRESS phase=swamp_retry elapsed=100 connected=1 loaded=3730 mobcapState={AMBIENT=>16, WATER_AMBIENT=>21, MONSTER=>70, CREATURE=>153, UNDERGROUND_WATER_CREATURE=>8, WATER_CREATURE=>8} seen=[coffin_revenant, mimic, night_hag, wraith, werewolf, shriek_wraith] hits=[wraith, werewolf, shriek_wraith, coffin_revenant, mimic, night_hag] placement={coffin_revenant=24, mimic=19, night_hag=21, shriek_wraith=7, wendigo=9, werewolf=9, wraith=7} positive={coffin_revenant=1, mimic=2, night_hag=1, shriek_wraith=5, werewolf=3, wraith=4}
+WILD275_NATIVE PROGRESS phase=swamp_retry elapsed=200 connected=1 loaded=3730 mobcapState={AMBIENT=>16, WATER_AMBIENT=>26, MONSTER=>70, CREATURE=>153, UNDERGROUND_WATER_CREATURE=>8, WATER_CREATURE=>8} seen=[coffin_revenant, mimic, night_hag, wraith, werewolf, shriek_wraith] hits=[wraith, werewolf, shriek_wraith, coffin_revenant, mimic, night_hag] placement={coffin_revenant=24, mimic=19, night_hag=21, shriek_wraith=7, wendigo=9, werewolf=9, wraith=7} positive={coffin_revenant=1, mimic=2, night_hag=1, shriek_wraith=5, werewolf=3, wraith=4}
+WILD275_NATIVE ACCEL_CANDIDATE_SITES phase=swamp_retry nativeTerrainNoEdits=true registeredBiomeSpecies={drowner=5} total=5
+WILD275_NATIVE ACCEL_NATIVE_ATTEMPTS phase=swamp_retry noSpawnInjection=true noWeightOrPlacementChanges=true forcedInvocationOnly=true
+WILD275_NATIVE PROGRESS phase=swamp_retry elapsed=300 connected=1 loaded=3730 mobcapState={AMBIENT=>16, WATER_AMBIENT=>25, MONSTER=>70, CREATURE=>153, UNDERGROUND_WATER_CREATURE=>8, WATER_CREATURE=>8} seen=[coffin_revenant, mimic, night_hag, wraith, werewolf, shriek_wraith] hits=[wraith, werewolf, shriek_wraith, coffin_revenant, mimic, night_hag] placement={coffin_revenant=24, mimic=19, night_hag=21, shriek_wraith=7, wendigo=9, werewolf=9, wraith=7} positive={coffin_revenant=1, mimic=2, night_hag=1, shriek_wraith=5, werewolf=3, wraith=4}
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=swamp_retry discardedVanillaHostiles=88 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=swamp_retry discardedVanillaHostiles=87 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=swamp_retry discardedVanillaHostiles=88 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=swamp_retry discardedVanillaHostiles=88 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=swamp_retry discardedVanillaHostiles=84 noSpawnInjection=true
+WILD275_NATIVE ACCEL_NATIVE_ATTEMPTS phase=swamp_retry noSpawnInjection=true noWeightOrPlacementChanges=true forcedInvocationOnly=true
+WILD275_NATIVE PROGRESS phase=swamp_retry elapsed=400 connected=1 loaded=3730 mobcapState={AMBIENT=>16, WATER_AMBIENT=>22, MONSTER=>71, CREATURE=>153, UNDERGROUND_WATER_CREATURE=>8, WATER_CREATURE=>8} seen=[coffin_revenant, mimic, night_hag, wraith, werewolf, shriek_wraith] hits=[wraith, werewolf, shriek_wraith, coffin_revenant, mimic, night_hag] placement={coffin_revenant=24, mimic=19, night_hag=21, shriek_wraith=7, wendigo=9, werewolf=9, wraith=7} positive={coffin_revenant=1, mimic=2, night_hag=1, shriek_wraith=5, werewolf=3, wraith=4}
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=swamp_retry discardedVanillaHostiles=88 noSpawnInjection=true
+WILD275_NATIVE PLACEMENT_REJECT type=drowner pos=MutableBlockPos{x=632, y=63, z=-1731} sky=true skyLight=15 blockLight=0 biome=mangrove_swamp habitat=true accelerated=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=swamp_retry discardedVanillaHostiles=85 noSpawnInjection=true
+WILD275_NATIVE PLACEMENT_REJECT type=drowner pos=MutableBlockPos{x=625, y=63, z=-1736} sky=true skyLight=15 blockLight=0 biome=mangrove_swamp habitat=false accelerated=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=swamp_retry discardedVanillaHostiles=86 noSpawnInjection=true
+WILD275_NATIVE PLACEMENT_REJECT type=drowner pos=MutableBlockPos{x=623, y=63, z=-1745} sky=false skyLight=13 blockLight=0 biome=mangrove_swamp habitat=false accelerated=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=swamp_retry discardedVanillaHostiles=88 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=swamp_retry discardedVanillaHostiles=81 noSpawnInjection=true
+WILD275_NATIVE ACCEL_NATIVE_ATTEMPTS phase=swamp_retry noSpawnInjection=true noWeightOrPlacementChanges=true forcedInvocationOnly=true
+WILD275_NATIVE PROGRESS phase=swamp_retry elapsed=500 connected=1 loaded=3730 mobcapState={AMBIENT=>16, WATER_AMBIENT=>22, MONSTER=>71, CREATURE=>153, UNDERGROUND_WATER_CREATURE=>8, WATER_CREATURE=>8} seen=[coffin_revenant, mimic, night_hag, wraith, werewolf, shriek_wraith] hits=[wraith, werewolf, shriek_wraith, coffin_revenant, mimic, night_hag] placement={coffin_revenant=24, drowner=3, mimic=19, night_hag=23, shriek_wraith=7, wendigo=9, werewolf=9, wraith=7} positive={coffin_revenant=1, mimic=2, night_hag=1, shriek_wraith=5, werewolf=3, wraith=4}
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=swamp_retry discardedVanillaHostiles=88 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=swamp_retry discardedVanillaHostiles=88 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=swamp_retry discardedVanillaHostiles=83 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=swamp_retry discardedVanillaHostiles=87 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=swamp_retry discardedVanillaHostiles=88 noSpawnInjection=true
+WILD275_NATIVE ACCEL_NATIVE_ATTEMPTS phase=swamp_retry noSpawnInjection=true noWeightOrPlacementChanges=true forcedInvocationOnly=true
+WILD275_NATIVE PROGRESS phase=swamp_retry elapsed=600 connected=1 loaded=3730 mobcapState={AMBIENT=>16, WATER_AMBIENT=>20, MONSTER=>71, CREATURE=>153, UNDERGROUND_WATER_CREATURE=>8, WATER_CREATURE=>8} seen=[coffin_revenant, mimic, night_hag, wraith, werewolf, shriek_wraith] hits=[wraith, werewolf, shriek_wraith, coffin_revenant, mimic, night_hag] placement={coffin_revenant=24, drowner=3, mimic=20, night_hag=24, shriek_wraith=7, wendigo=9, werewolf=9, wraith=7} positive={coffin_revenant=1, mimic=2, night_hag=1, shriek_wraith=5, werewolf=3, wraith=4}
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=swamp_retry discardedVanillaHostiles=87 noSpawnInjection=true
+WILD275_NATIVE PLACEMENT_REJECT type=drowner pos=MutableBlockPos{x=491, y=66, z=-1786} sky=true skyLight=15 blockLight=0 biome=mangrove_swamp habitat=false accelerated=false
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=swamp_retry discardedVanillaHostiles=85 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=swamp_retry discardedVanillaHostiles=88 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=swamp_retry discardedVanillaHostiles=86 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=swamp_retry discardedVanillaHostiles=88 noSpawnInjection=true
+WILD275_NATIVE PLACEMENT_REJECT type=drowner pos=MutableBlockPos{x=591, y=65, z=-1698} sky=false skyLight=0 blockLight=0 biome=mangrove_swamp habitat=false accelerated=false
+WILD275_NATIVE ACCEL_NATIVE_ATTEMPTS phase=swamp_retry noSpawnInjection=true noWeightOrPlacementChanges=true forcedInvocationOnly=true
+WILD275_NATIVE PROGRESS phase=swamp_retry elapsed=700 connected=1 loaded=3730 mobcapState={AMBIENT=>15, WATER_AMBIENT=>20, MONSTER=>71, CREATURE=>154, UNDERGROUND_WATER_CREATURE=>7, WATER_CREATURE=>8} seen=[coffin_revenant, mimic, night_hag, wraith, werewolf, shriek_wraith] hits=[wraith, werewolf, shriek_wraith, coffin_revenant, mimic, night_hag] placement={coffin_revenant=27, drowner=5, mimic=21, night_hag=24, shriek_wraith=7, wendigo=9, werewolf=10, wraith=7} positive={coffin_revenant=1, mimic=2, night_hag=1, shriek_wraith=5, werewolf=3, wraith=4}
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=swamp_retry discardedVanillaHostiles=88 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=swamp_retry discardedVanillaHostiles=88 noSpawnInjection=true
+WILD275_NATIVE PLACEMENT_REJECT type=drowner pos=MutableBlockPos{x=617, y=63, z=-1746} sky=false skyLight=13 blockLight=0 biome=mangrove_swamp habitat=false accelerated=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=swamp_retry discardedVanillaHostiles=88 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=swamp_retry discardedVanillaHostiles=85 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=swamp_retry discardedVanillaHostiles=88 noSpawnInjection=true
+WILD275_NATIVE ACCEL_NATIVE_ATTEMPTS phase=swamp_retry noSpawnInjection=true noWeightOrPlacementChanges=true forcedInvocationOnly=true
+WILD275_NATIVE PROGRESS phase=swamp_retry elapsed=800 connected=1 loaded=3730 mobcapState={AMBIENT=>15, WATER_AMBIENT=>25, MONSTER=>83, CREATURE=>153, UNDERGROUND_WATER_CREATURE=>7, WATER_CREATURE=>5} seen=[coffin_revenant, mimic, night_hag, wraith, werewolf, shriek_wraith] hits=[wraith, werewolf, shriek_wraith, coffin_revenant, mimic, night_hag] placement={coffin_revenant=27, drowner=6, mimic=21, night_hag=24, shriek_wraith=7, wendigo=9, werewolf=10, wraith=7} positive={coffin_revenant=1, mimic=2, night_hag=1, shriek_wraith=5, werewolf=3, wraith=4}
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=swamp_retry discardedVanillaHostiles=88 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=swamp_retry discardedVanillaHostiles=86 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=swamp_retry discardedVanillaHostiles=88 noSpawnInjection=true
+WILD275_NATIVE SUMMARY reason=phases exhausted phaseCount=8 naturalJoined={coffin_revenant=8b56d576-fa17-4d8f-ba14-55e45347e914, mimic=622a306a-064f-47ef-8a74-946ade98a964, night_hag=5cb55313-0539-484a-bcf0-47ca37c4a516, wraith=3ffeeba5-6e44-4eb9-b00a-6fb9cf24430c, werewolf=1134055b-8efc-4853-8a76-2568cad8f0e9, shriek_wraith=55a76587-659b-41de-9fc0-706d16035b96} attackTargets=[wraith, werewolf, shriek_wraith, coffin_revenant, mimic, night_hag] hit=[wraith, werewolf, shriek_wraith, coffin_revenant, mimic, night_hag] placementChecks={coffin_revenant=27, drowner=6, mimic=21, night_hag=24, shriek_wraith=7, wendigo=9, werewolf=10, wraith=7} predicatePassed={coffin_revenant=1, mimic=2, night_hag=1, shriek_wraith=5, werewolf=3, wraith=4} finalize={coffin_revenant=1, mimic=2, night_hag=1, shriek_wraith=5, werewolf=3, wraith=4} joins={coffin_revenant=1, mimic=2, night_hag=1, shriek_wraith=5, werewolf=3, wraith=4}
+WILD275_NATIVE COMPLETE_FOR_STOP
+[14:10:52] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping the server
+[14:10:52] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[14:10:52] [Server thread/INFO] [minecraft/MinecraftServer]: Saving players
+[14:10:52] [Server thread/INFO] [minecraft/MinecraftServer]: Saving worlds
+[14:10:55] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Wild275Synthetic]'/minecraft:overworld
+[14:10:57] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Wild275Synthetic]'/minecraft:the_nether
+[14:10:57] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Wild275Synthetic]'/minecraft:the_end
+[14:10:57] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Wild275Synthetic]'/riftstrata:far_rift
+[14:10:57] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (Wild275Synthetic): All chunks are saved
+[14:10:57] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[14:10:57] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[14:10:57] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (far_rift): All chunks are saved
+[14:10:57] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved

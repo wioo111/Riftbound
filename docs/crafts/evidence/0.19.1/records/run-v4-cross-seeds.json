@@ -1,0 +1,14 @@
+{
+  "seed": 2066779,
+  "package": "5b38677fc0136855b24b3bb5d07fd33a27d91c6813d1d28c88a4709f2fc71ae6",
+  "observer": "e2f99aedb495100ae2ea1cd555869ee3c58d5d805571560889c30d133036b4b0",
+  "found": [],
+  "visited": 0,
+  "preflight_candidates_only": [
+    "DISC289_CROSS_CANDIDATE seed=2066779 index=0 x=-14048 z=11664 box=BoundingBox{minX=-14049, minY=144, minZ=11650, maxX=-14044, maxY=149, maxZ=11660}",
+    "DISC289_CROSS_CANDIDATE seed=-50119 index=0 x=5440 z=3632 box=BoundingBox{minX=5434, minY=93, minZ=3640, maxX=5439, maxY=98, maxZ=3650}"
+  ],
+  "exit": 0,
+  "log": "456458dddfd26bb0adee20434fec66828f539962a18fcb0efc5062dd11a330a2",
+  "human_gui": false
+}

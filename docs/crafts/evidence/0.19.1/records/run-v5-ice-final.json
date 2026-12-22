@@ -1,0 +1,16 @@
+{
+  "seed": 2066779,
+  "package": "5b38677fc0136855b24b3bb5d07fd33a27d91c6813d1d28c88a4709f2fc71ae6",
+  "observer": "45abf44fe3931e10bd00d61b0bac26e33caff7b7e4042711680bc883bece10ec",
+  "found": [],
+  "visited": 0,
+  "controlled_and_preflight_results": [
+    "DISC289_CONTROLLED_LOOT 256 hits=36 misses=220 first_seed=29",
+    "DISC289_CONTROLLED_OPEN seed=29 action=CONSUME menu=net.minecraft.world.inventory.ChestMenu slot=18 survival=true transfer=true",
+    "DISC289_CONTROLLED_DONE PASS",
+    "DISC289_CROSS_CANDIDATE seed=120793123 index=3998 x=-36768 z=13744 box=BoundingBox{minX=-36763, minY=154, minZ=13746, maxX=-36753, maxY=159, maxZ=13751}"
+  ],
+  "exit": 0,
+  "log": "c8fe65ced91f3394f1b7bf0016801cda3c9520a027cf3376b17e10bef5a7c4ce",
+  "human_gui": false
+}

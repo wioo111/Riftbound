@@ -1,0 +1,442 @@
+2026-12-22 13:56:13,289 main WARN Advanced terminal features are not available in this environment
+[13:56:13] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeserver, --fml.forgeVersion, 47.3.0, --fml.mcVersion, 1.20.1, --fml.forgeGroup, net.minecraftforge, --fml.mcpVersion, 20230612.114412, nogui]
+[13:56:13] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher 10.0.9+10.0.9+main.dcd20f30 starting: java version 17.0.21.1 by Eclipse Adoptium; OS Linux arch amd64 version 6.18.64
+[13:56:13] [main/WARN] [ne.mi.fm.lo.FMLConfig/CORE]: Configuration file /workspace/scratch/8b668d397669/natural-mob-qa/runtime-20261222-135609/config/fml.toml is not correct. Correcting
+[13:56:13] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowSkipGLVersions] was corrected from null to []
+[13:56:13] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowSquir] was corrected from null to false
+[13:56:13] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowShowCPU] was corrected from null to false
+[13:56:13] [main/INFO] [ne.mi.fm.lo.ImmediateWindowHandler/]: ImmediateWindowProvider not loading because launch target is forgeserver
+[13:56:13] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.5 Source=union:/workspace/scratch/8b668d397669/natural-mob-qa/runtime-20261222-135609/libraries/org/spongepowered/mixin/0.8.5/mixin-0.8.5.jar%2365!/ Service=ModLauncher Env=SERVER
+[13:56:14] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /workspace/scratch/8b668d397669/natural-mob-qa/runtime-20261222-135609/libraries/net/minecraftforge/fmlcore/1.20.1-47.3.0/fmlcore-1.20.1-47.3.0.jar is missing mods.toml file
+[13:56:14] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /workspace/scratch/8b668d397669/natural-mob-qa/runtime-20261222-135609/libraries/net/minecraftforge/javafmllanguage/1.20.1-47.3.0/javafmllanguage-1.20.1-47.3.0.jar is missing mods.toml file
+[13:56:14] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /workspace/scratch/8b668d397669/natural-mob-qa/runtime-20261222-135609/libraries/net/minecraftforge/lowcodelanguage/1.20.1-47.3.0/lowcodelanguage-1.20.1-47.3.0.jar is missing mods.toml file
+[13:56:14] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /workspace/scratch/8b668d397669/natural-mob-qa/runtime-20261222-135609/libraries/net/minecraftforge/mclanguage/1.20.1-47.3.0/mclanguage-1.20.1-47.3.0.jar is missing mods.toml file
+[13:56:14] [main/INFO] [ne.mi.fm.lo.mo.JarInJarDependencyLocator/]: Found 2 dependencies adding them to mods collection
+[13:56:16] [main/INFO] [mixin/]: Compatibility level set to JAVA_17
+[13:56:16] [main/INFO] [cp.mo.mo.LaunchServiceHandler/MODLAUNCHER]: Launching target 'forgeserver' with arguments [nogui]
+[13:56:24] [modloading-worker-0/INFO] [ne.mi.co.ForgeMod/FORGEMOD]: Forge mod loading, version 47.3.0, for MC 1.20.1 with MCP 20230612.114412
+[13:56:24] [modloading-worker-0/INFO] [ne.mi.co.MinecraftForge/FORGE]: MinecraftForge v47.3.0 Initialized
+[13:56:25] [Forge Version Check/INFO] [ne.mi.fm.VersionChecker/]: [forge] Starting version check at https://files.minecraftforge.net/net/minecraftforge/forge/promotions_slim.json
+[13:56:25] [Forge Version Check/WARN] [ne.mi.fm.VersionChecker/]: Failed to process update information
+java.net.ConnectException: null
+	at jdk.internal.net.http.HttpClientImpl.send(HttpClientImpl.java:900) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientFacade.send(HttpClientFacade.java:133) ~[java.net.http:?] {}
+	at net.minecraftforge.fml.VersionChecker$1.openUrlString(VersionChecker.java:139) ~[fmlcore-1.20.1-47.3.0.jar%23106!/:?] {}
+	at net.minecraftforge.fml.VersionChecker$1.process(VersionChecker.java:177) ~[fmlcore-1.20.1-47.3.0.jar%23106!/:?] {}
+	at java.lang.Iterable.forEach(Iterable.java:75) ~[?:?] {}
+	at net.minecraftforge.fml.VersionChecker$1.run(VersionChecker.java:114) ~[fmlcore-1.20.1-47.3.0.jar%23106!/:?] {}
+Caused by: java.net.ConnectException
+	at jdk.internal.net.http.common.Utils.toConnectException(Utils.java:1107) ~[java.net.http:?] {}
+	at jdk.internal.net.http.PlainHttpConnection.connectAsync(PlainHttpConnection.java:203) ~[java.net.http:?] {}
+	at jdk.internal.net.http.AsyncSSLConnection.connectAsync(AsyncSSLConnection.java:56) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Http2Connection.createAsync(Http2Connection.java:450) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Http2ClientImpl.getConnectionFor(Http2ClientImpl.java:133) ~[java.net.http:?] {}
+	at jdk.internal.net.http.ExchangeImpl.get(ExchangeImpl.java:98) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.establishExchange(Exchange.java:374) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsyncImpl0(Exchange.java:567) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsyncImpl(Exchange.java:411) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsync(Exchange.java:403) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsyncImpl(MultiExchange.java:431) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.lambda$responseAsyncImpl$7(MultiExchange.java:473) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture.uniHandle(CompletableFuture.java:934) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.uniHandleStage(CompletableFuture.java:950) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.handle(CompletableFuture.java:2340) ~[?:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsyncImpl(MultiExchange.java:463) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.lambda$responseAsync0$2(MultiExchange.java:351) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture$UniCompose.tryFire(CompletableFuture.java:1150) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.postComplete(CompletableFuture.java:510) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1773) ~[?:?] {}
+	at jdk.internal.net.http.HttpClientImpl$DelegatingExecutor.execute(HttpClientImpl.java:174) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture.completeAsync(CompletableFuture.java:2673) ~[?:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsync(MultiExchange.java:304) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientImpl.sendAsync(HttpClientImpl.java:991) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientImpl.send(HttpClientImpl.java:878) ~[java.net.http:?] {}
+	... 5 more
+Caused by: java.nio.channels.UnresolvedAddressException
+	at sun.nio.ch.Net.checkAddress(Net.java:159) ~[?:?] {}
+	at sun.nio.ch.Net.checkAddress(Net.java:167) ~[?:?] {}
+	at sun.nio.ch.SocketChannelImpl.checkRemote(SocketChannelImpl.java:816) ~[?:?] {}
+	at sun.nio.ch.SocketChannelImpl.connect(SocketChannelImpl.java:839) ~[?:?] {}
+	at jdk.internal.net.http.PlainHttpConnection.lambda$connectAsync$0(PlainHttpConnection.java:187) ~[java.net.http:?] {}
+	at java.security.AccessController.doPrivileged(AccessController.java:569) ~[?:?] {}
+	at jdk.internal.net.http.PlainHttpConnection.connectAsync(PlainHttpConnection.java:189) ~[java.net.http:?] {}
+	at jdk.internal.net.http.AsyncSSLConnection.connectAsync(AsyncSSLConnection.java:56) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Http2Connection.createAsync(Http2Connection.java:450) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Http2ClientImpl.getConnectionFor(Http2ClientImpl.java:133) ~[java.net.http:?] {}
+	at jdk.internal.net.http.ExchangeImpl.get(ExchangeImpl.java:98) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.establishExchange(Exchange.java:374) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsyncImpl0(Exchange.java:567) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsyncImpl(Exchange.java:411) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsync(Exchange.java:403) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsyncImpl(MultiExchange.java:431) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.lambda$responseAsyncImpl$7(MultiExchange.java:473) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture.uniHandle(CompletableFuture.java:934) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.uniHandleStage(CompletableFuture.java:950) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.handle(CompletableFuture.java:2340) ~[?:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsyncImpl(MultiExchange.java:463) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.lambda$responseAsync0$2(MultiExchange.java:351) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture$UniCompose.tryFire(CompletableFuture.java:1150) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.postComplete(CompletableFuture.java:510) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1773) ~[?:?] {}
+	at jdk.internal.net.http.HttpClientImpl$DelegatingExecutor.execute(HttpClientImpl.java:174) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture.completeAsync(CompletableFuture.java:2673) ~[?:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsync(MultiExchange.java:304) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientImpl.sendAsync(HttpClientImpl.java:991) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientImpl.send(HttpClientImpl.java:878) ~[java.net.http:?] {}
+	... 5 more
+[13:56:27] [main/INFO] [mojang/YggdrasilAuthenticationService]: Environment: authHost='https://authserver.mojang.com', accountsHost='https://api.mojang.com', sessionHost='https://sessionserver.mojang.com', servicesHost='https://api.minecraftservices.com', name='PROD'
+[13:56:27] [Yggdrasil Key Fetcher/ERROR] [mojang/YggdrasilServicesKeyInfo]: Failed to request yggdrasil public key
+com.mojang.authlib.exceptions.AuthenticationUnavailableException: Cannot contact authentication server
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:119) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:91) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilServicesKeyInfo.fetch(YggdrasilServicesKeyInfo.java:94) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilServicesKeyInfo.lambda$get$1(YggdrasilServicesKeyInfo.java:81) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:539) ~[?:?] {}
+	at java.util.concurrent.FutureTask.runAndReset(FutureTask.java:305) ~[?:?] {}
+	at java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:305) ~[?:?] {}
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136) ~[?:?] {}
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635) ~[?:?] {}
+	at java.lang.Thread.run(Thread.java:840) ~[?:?] {}
+Caused by: java.net.UnknownHostException: api.minecraftservices.com
+	at sun.nio.ch.NioSocketImpl.connect(NioSocketImpl.java:572) ~[?:?] {}
+	at java.net.SocksSocketImpl.connect(SocksSocketImpl.java:351) ~[?:?] {}
+	at java.net.Socket.connect(Socket.java:633) ~[?:?] {}
+	at sun.security.ssl.SSLSocketImpl.connect(SSLSocketImpl.java:304) ~[?:?] {}
+	at sun.net.NetworkClient.doConnect(NetworkClient.java:178) ~[?:?] {}
+	at sun.net.www.http.HttpClient.openServer(HttpClient.java:541) ~[?:?] {}
+	at sun.net.www.http.HttpClient.openServer(HttpClient.java:646) ~[?:?] {}
+	at sun.net.www.protocol.https.HttpsClient.<init>(HttpsClient.java:267) ~[?:?] {}
+	at sun.net.www.protocol.https.HttpsClient.New(HttpsClient.java:381) ~[?:?] {}
+	at sun.net.www.protocol.https.AbstractDelegateHttpsURLConnection.getNewHttpClient(AbstractDelegateHttpsURLConnection.java:196) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.plainConnect0(HttpURLConnection.java:1310) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.plainConnect(HttpURLConnection.java:1151) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.connect(HttpURLConnection.java:1080) ~[?:?] {}
+	at sun.net.www.protocol.https.AbstractDelegateHttpsURLConnection.connect(AbstractDelegateHttpsURLConnection.java:181) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.getInputStream0(HttpURLConnection.java:1719) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.getInputStream(HttpURLConnection.java:1644) ~[?:?] {}
+	at sun.net.www.protocol.https.HttpsURLConnectionImpl.getInputStream(HttpsURLConnectionImpl.java:224) ~[?:?] {}
+	at com.mojang.authlib.HttpAuthenticationService.performGetRequest(HttpAuthenticationService.java:140) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:96) ~[authlib-4.0.43.jar%2375!/:?] {}
+	... 9 more
+[13:56:27] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/workspace/scratch/8b668d397669/natural-mob-qa/runtime-20261222-135609/libraries/net/minecraft/server/1.20.1-20230612.114412/server-1.20.1-20230612.114412-srg.jar%23105!/assets/.mcassetsroot' uses unexpected schema
+[13:56:27] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/workspace/scratch/8b668d397669/natural-mob-qa/runtime-20261222-135609/libraries/net/minecraft/server/1.20.1-20230612.114412/server-1.20.1-20230612.114412-srg.jar%23105!/data/.mcassetsroot' uses unexpected schema
+[13:56:27] [main/WARN] [minecraft/Pack]: Missing metadata in pack mod:riftwild275qa
+[13:56:27] [main/WARN] [minecraft/MinecraftServer]: Missing data pack mod:riftwild275qa
+[13:56:29] [main/INFO] [minecraft/RecipeManager]: Loaded 7 recipes
+[13:56:29] [main/INFO] [minecraft/AdvancementList]: Loaded 1421 advancements
+[13:56:31] [Server thread/INFO] [minecraft/DedicatedServer]: Starting minecraft server version 1.20.1
+[13:56:31] [Server thread/INFO] [minecraft/DedicatedServer]: Loading properties
+[13:56:31] [Server thread/INFO] [minecraft/DedicatedServer]: Default game type: SURVIVAL
+[13:56:31] [Server thread/INFO] [minecraft/MinecraftServer]: Generating keypair
+[13:56:31] [Server thread/INFO] [minecraft/DedicatedServer]: Starting Minecraft server on 127.0.0.1:25785
+[13:56:31] [Server thread/INFO] [minecraft/ServerConnectionListener]: Using epoll channel type
+[13:56:31] [Server thread/WARN] [io.ne.ut.in.MacAddressUtil/]: Failed to find a usable hardware address from the network interfaces; using random bytes: 96:dc:34:0c:d3:e6:3a:04
+[13:56:31] [Server thread/WARN] [minecraft/DedicatedServer]: **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[13:56:31] [Server thread/WARN] [minecraft/DedicatedServer]: The server will make no attempt to authenticate usernames. Beware.
+[13:56:31] [Server thread/WARN] [minecraft/DedicatedServer]: While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
+[13:56:31] [Server thread/WARN] [minecraft/DedicatedServer]: To change this, set "online-mode" to "true" in the server.properties file.
+[13:56:31] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Configuration file ./Wild275Synthetic/serverconfig/forge-server.toml is not correct. Correcting
+[13:56:31] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server was corrected from null to its default, SimpleCommentedConfig:{}. 
+[13:56:31] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.removeErroringBlockEntities was corrected from null to its default, false. 
+[13:56:31] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.removeErroringEntities was corrected from null to its default, false. 
+[13:56:31] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.fullBoundingBoxLadders was corrected from null to its default, false. 
+[13:56:31] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.zombieBaseSummonChance was corrected from null to its default, 0.1. 
+[13:56:31] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.zombieBabyChance was corrected from null to its default, 0.05. 
+[13:56:31] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.permissionHandler was corrected from null to its default, forge:default_handler. 
+[13:56:31] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.advertiseDedicatedServerToLan was corrected from null to its default, true. 
+[13:56:32] [Server thread/INFO] [de.ri.wo.LocalUndergroundBiomes/]: Riftstrata local underground biome scope attached to vanilla Overworld
+[13:56:32] [Server thread/INFO] [minecraft/DedicatedServer]: Preparing level "Wild275Synthetic"
+[13:56:47] [Server thread/INFO] [minecraft/MinecraftServer]: Preparing start region for dimension minecraft:overworld
+[13:56:48] [Worker-Main-7/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:56:48] [Worker-Main-7/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:56:48] [Worker-Main-7/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:56:48] [Worker-Main-7/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:56:49] [Worker-Main-7/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:56:49] [Worker-Main-7/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:56:50] [Worker-Main-7/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:56:50] [Worker-Main-7/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:56:51] [Worker-Main-7/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:56:51] [Worker-Main-7/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:56:52] [Worker-Main-7/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:56:52] [Worker-Main-7/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:56:53] [Worker-Main-7/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:56:53] [Worker-Main-7/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:56:54] [Worker-Main-7/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:56:54] [Worker-Main-7/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:56:55] [Worker-Main-7/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:56:55] [Worker-Main-7/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:56:56] [Worker-Main-7/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:56:56] [Worker-Main-7/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:56:57] [Worker-Main-7/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:56:57] [Worker-Main-7/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:56:58] [Worker-Main-7/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:56:58] [Worker-Main-7/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:56:59] [Worker-Main-7/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:56:59] [Worker-Main-7/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:00] [Worker-Main-7/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:00] [Worker-Main-7/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:01] [Worker-Main-7/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:01] [Worker-Main-7/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:02] [Worker-Main-7/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:02] [Worker-Main-7/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:03] [Worker-Main-7/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:03] [Worker-Main-7/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:04] [Worker-Main-7/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:04] [Worker-Main-7/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:05] [Worker-Main-7/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:05] [Worker-Main-7/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:06] [Worker-Main-7/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:06] [Worker-Main-7/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:07] [Worker-Main-7/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:07] [Worker-Main-7/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:08] [Worker-Main-7/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:08] [Worker-Main-7/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:09] [Worker-Main-7/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:09] [Worker-Main-7/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:10] [Worker-Main-7/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:10] [Worker-Main-7/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:11] [Worker-Main-7/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:11] [Worker-Main-7/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:12] [Worker-Main-7/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:12] [Worker-Main-7/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:13] [Worker-Main-7/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:13] [Worker-Main-7/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:14] [Worker-Main-7/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:14] [Worker-Main-7/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:15] [Worker-Main-7/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:15] [Worker-Main-7/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:16] [Worker-Main-7/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:16] [Worker-Main-7/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:17] [Worker-Main-7/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:17] [Worker-Main-7/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:18] [Worker-Main-7/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:18] [Worker-Main-7/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:19] [Worker-Main-7/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:19] [Worker-Main-7/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:20] [Worker-Main-7/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:20] [Worker-Main-7/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:21] [Worker-Main-7/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:21] [Worker-Main-7/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:22] [Worker-Main-7/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:22] [Worker-Main-7/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:23] [Worker-Main-7/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:23] [Worker-Main-7/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:24] [Worker-Main-7/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:24] [Worker-Main-7/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:25] [Worker-Main-7/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:25] [Worker-Main-7/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:26] [Worker-Main-7/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:26] [Worker-Main-7/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:27] [Worker-Main-7/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:27] [Worker-Main-7/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:28] [Worker-Main-7/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:28] [Worker-Main-7/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:29] [Worker-Main-7/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:29] [Worker-Main-7/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:30] [Worker-Main-7/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:30] [Worker-Main-7/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:31] [Worker-Main-7/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:31] [Worker-Main-7/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:32] [Worker-Main-7/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:32] [Worker-Main-7/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:33] [Worker-Main-7/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:33] [Worker-Main-7/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:34] [Worker-Main-7/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:34] [Worker-Main-7/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:35] [Worker-Main-7/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:35] [Worker-Main-7/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:36] [Worker-Main-7/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:36] [Worker-Main-7/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:37] [Worker-Main-7/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:37] [Worker-Main-7/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:57:38] [Worker-Main-7/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 6%
+[13:57:40] [Server thread/INFO] [minecraft/LoggerChunkProgressListener]: Time elapsed: 53557 ms
+[13:57:40] [Server thread/INFO] [minecraft/DedicatedServer]: Done (68.788s)! For help, type "help"
+[13:57:40] [LanServerPinger #1/WARN] [minecraft/LanServerPinger]: LanServerPinger: Network is unreachable
+[13:57:40] [Server thread/INFO] [ne.mi.se.pe.PermissionAPI/]: Successfully initialized permission handler forge:default_handler
+[13:57:41] [Server thread/INFO] [minecraft/PlayerList]: Wild275Observer[embedded] logged in with entity id 204 at (-9.5, 96.0, -5.5)
+[13:57:41] [Server thread/INFO] [minecraft/MinecraftServer]: Wild275Observer joined the game
+WILD275_NATIVE START seed=2029 dayTime=18000 moon=0 spawn=true difficulty=NORMAL window=1000
+WILD275_NATIVE PLAYER_CHUNK_MOVE pos=BlockPos{x=1322, y=69, z=-1828} chunk=[82, -115] entityTicks=false loaded=2938
+WILD275_NATIVE PHASE phase=village anchor=BlockPos{x=1322, y=69, z=-1828} biome=savanna sky=true isVillage=false moon=0 startedTick=20 wanted=[night_hag, mimic, coffin_revenant]
+[13:57:47] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 5087ms or 101 ticks behind
+WILD275_NATIVE READINESS phase=village arrived=50 full=true entityTick=false spawnableChunks=289 player=BlockPos{x=1322, y=69, z=-1828} playerNear=true survival=true connected=true actualVillagers=6 village=false skyDarken=0 night=false loaded=3137
+WILD275_NATIVE READINESS phase=village arrived=100 full=true entityTick=true spawnableChunks=289 player=BlockPos{x=1322, y=69, z=-1828} playerNear=true survival=true connected=true actualVillagers=6 village=true skyDarken=0 night=false loaded=3139
+WILD275_NATIVE READINESS phase=village arrived=150 full=true entityTick=true spawnableChunks=289 player=BlockPos{x=1322, y=69, z=-1828} playerNear=true survival=true connected=true actualVillagers=8 village=true skyDarken=0 night=false loaded=3260
+WILD275_NATIVE READINESS phase=village arrived=200 full=true entityTick=true spawnableChunks=289 player=BlockPos{x=1322, y=69, z=-1828} playerNear=true survival=true connected=true actualVillagers=8 village=true skyDarken=0 night=false loaded=3327
+WILD275_NATIVE READY_NATIVE_NIGHT phase=village full=true entityTick=true spawnableChunks=289 pos=BlockPos{x=1322, y=69, z=-1828} villagers=8 village=true skyDarken=11 loaded=3328
+WILD275_NATIVE PROGRESS phase=village elapsed=100 connected=1 loaded=3498 mobcapState={CREATURE=>124, AMBIENT=>15, MONSTER=>72, UNDERGROUND_WATER_CREATURE=>5} seen=[] hits=[] placement={} positive={}
+WILD275_NATIVE PROGRESS phase=village elapsed=200 connected=1 loaded=3703 mobcapState={CREATURE=>128, AMBIENT=>15, WATER_CREATURE=>7, MONSTER=>72, UNDERGROUND_WATER_CREATURE=>5} seen=[] hits=[] placement={} positive={}
+WILD275_NATIVE PROGRESS phase=village elapsed=300 connected=1 loaded=3730 mobcapState={CREATURE=>136, AMBIENT=>15, WATER_CREATURE=>7, MONSTER=>74, UNDERGROUND_WATER_CREATURE=>5} seen=[] hits=[] placement={} positive={}
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=village discardedVanillaHostiles=47 noSpawnInjection=true
+WILD275_NATIVE PROGRESS phase=village elapsed=400 connected=1 loaded=3730 mobcapState={CREATURE=>136, WATER_AMBIENT=>5, AMBIENT=>15, WATER_CREATURE=>7, MONSTER=>73, UNDERGROUND_WATER_CREATURE=>5} seen=[] hits=[] placement={} positive={}
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=village discardedVanillaHostiles=36 noSpawnInjection=true
+WILD275_NATIVE PROGRESS phase=village elapsed=500 connected=1 loaded=3730 mobcapState={CREATURE=>136, WATER_AMBIENT=>5, AMBIENT=>15, WATER_CREATURE=>7, MONSTER=>71, UNDERGROUND_WATER_CREATURE=>5} seen=[] hits=[] placement={} positive={}
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=village discardedVanillaHostiles=36 noSpawnInjection=true
+WILD275_NATIVE PROGRESS phase=village elapsed=600 connected=1 loaded=3730 mobcapState={CREATURE=>136, WATER_AMBIENT=>4, AMBIENT=>15, WATER_CREATURE=>7, MONSTER=>70, UNDERGROUND_WATER_CREATURE=>8} seen=[] hits=[] placement={} positive={}
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=village discardedVanillaHostiles=34 noSpawnInjection=true
+WILD275_NATIVE PROGRESS phase=village elapsed=700 connected=1 loaded=3730 mobcapState={CREATURE=>136, WATER_AMBIENT=>4, AMBIENT=>16, WATER_CREATURE=>6, MONSTER=>72, UNDERGROUND_WATER_CREATURE=>8} seen=[] hits=[] placement={coffin_revenant=1} positive={}
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=village discardedVanillaHostiles=24 noSpawnInjection=true
+WILD275_NATIVE PROGRESS phase=village elapsed=800 connected=1 loaded=3730 mobcapState={CREATURE=>136, WATER_AMBIENT=>4, AMBIENT=>16, WATER_CREATURE=>6, MONSTER=>70, UNDERGROUND_WATER_CREATURE=>8} seen=[] hits=[] placement={coffin_revenant=1} positive={}
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=village discardedVanillaHostiles=21 noSpawnInjection=true
+WILD275_NATIVE PROGRESS phase=village elapsed=900 connected=1 loaded=3730 mobcapState={CREATURE=>136, WATER_AMBIENT=>5, AMBIENT=>15, WATER_CREATURE=>6, MONSTER=>70, UNDERGROUND_WATER_CREATURE=>8} seen=[] hits=[] placement={coffin_revenant=1} positive={}
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=village discardedVanillaHostiles=27 noSpawnInjection=true
+WILD275_NATIVE PROGRESS phase=village elapsed=1000 connected=1 loaded=3730 mobcapState={CREATURE=>136, WATER_AMBIENT=>5, AMBIENT=>16, WATER_CREATURE=>6, MONSTER=>70, UNDERGROUND_WATER_CREATURE=>7} seen=[] hits=[] placement={coffin_revenant=1} positive={}
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=village discardedVanillaHostiles=25 noSpawnInjection=true
+WILD275_NATIVE LOCATE phase=taiga biome=minecraft:dark_forest noisePos=BlockPos{x=-192, y=70, z=336}
+WILD275_NATIVE PLAYER_CHUNK_MOVE pos=BlockPos{x=-192, y=64, z=334} chunk=[-12, 20] entityTicks=false loaded=4059
+WILD275_NATIVE PHASE phase=taiga anchor=BlockPos{x=-192, y=64, z=334} biome=dark_forest sky=true isVillage=false moon=0 startedTick=1221 wanted=[wendigo, wraith, werewolf]
+[13:58:51] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 4157ms or 83 ticks behind
+WILD275_NATIVE READINESS phase=taiga arrived=50 full=true entityTick=false spawnableChunks=289 player=BlockPos{x=-192, y=64, z=334} playerNear=true survival=true connected=true actualVillagers=0 village=false skyDarken=11 night=true loaded=2624
+WILD275_NATIVE READINESS phase=taiga arrived=100 full=true entityTick=false spawnableChunks=289 player=BlockPos{x=-192, y=64, z=334} playerNear=true survival=true connected=true actualVillagers=0 village=false skyDarken=11 night=true loaded=2624
+WILD275_NATIVE READY_NATIVE_NIGHT phase=taiga full=true entityTick=true spawnableChunks=289 pos=BlockPos{x=-192, y=64, z=334} villagers=0 village=false skyDarken=11 loaded=2655
+WILD275_NATIVE PROGRESS phase=taiga elapsed=100 connected=1 loaded=2735 mobcapState={CREATURE=>107, WATER_AMBIENT=>2, AMBIENT=>15, WATER_CREATURE=>8, MONSTER=>27} seen=[] hits=[] placement={coffin_revenant=1} positive={}
+WILD275_NATIVE PROGRESS phase=taiga elapsed=200 connected=1 loaded=2901 mobcapState={CREATURE=>114, WATER_AMBIENT=>6, AMBIENT=>15, WATER_CREATURE=>8, MONSTER=>71, UNDERGROUND_WATER_CREATURE=>6} seen=[] hits=[] placement={coffin_revenant=1} positive={}
+WILD275_NATIVE PROGRESS phase=taiga elapsed=300 connected=1 loaded=2984 mobcapState={CREATURE=>117, WATER_AMBIENT=>9, AXOLOTLS=>4, AMBIENT=>15, WATER_CREATURE=>8, MONSTER=>71, UNDERGROUND_WATER_CREATURE=>6} seen=[] hits=[] placement={coffin_revenant=1} positive={}
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=taiga discardedVanillaHostiles=59 noSpawnInjection=true
+WILD275_NATIVE PROGRESS phase=taiga elapsed=400 connected=1 loaded=3017 mobcapState={CREATURE=>136, WATER_AMBIENT=>16, AXOLOTLS=>5, AMBIENT=>15, WATER_CREATURE=>8, MONSTER=>71, UNDERGROUND_WATER_CREATURE=>6} seen=[] hits=[] placement={coffin_revenant=1} positive={}
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=taiga discardedVanillaHostiles=51 noSpawnInjection=true
+WILD275_NATIVE PROGRESS phase=taiga elapsed=500 connected=1 loaded=3017 mobcapState={CREATURE=>136, WATER_AMBIENT=>17, AXOLOTLS=>5, AMBIENT=>15, WATER_CREATURE=>8, MONSTER=>71, UNDERGROUND_WATER_CREATURE=>6} seen=[] hits=[] placement={coffin_revenant=1} positive={}
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=taiga discardedVanillaHostiles=50 noSpawnInjection=true
+WILD275_NATIVE PROGRESS phase=taiga elapsed=600 connected=1 loaded=3017 mobcapState={CREATURE=>136, WATER_AMBIENT=>19, AXOLOTLS=>5, AMBIENT=>15, WATER_CREATURE=>8, MONSTER=>72, UNDERGROUND_WATER_CREATURE=>7} seen=[] hits=[] placement={coffin_revenant=1, werewolf=1} positive={}
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=taiga discardedVanillaHostiles=41 noSpawnInjection=true
+WILD275_NATIVE PROGRESS phase=taiga elapsed=700 connected=1 loaded=3017 mobcapState={CREATURE=>136, WATER_AMBIENT=>19, AXOLOTLS=>5, AMBIENT=>15, WATER_CREATURE=>8, MONSTER=>70, UNDERGROUND_WATER_CREATURE=>7} seen=[] hits=[] placement={coffin_revenant=1, werewolf=1} positive={}
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=taiga discardedVanillaHostiles=33 noSpawnInjection=true
+WILD275_NATIVE PROGRESS phase=taiga elapsed=800 connected=1 loaded=3017 mobcapState={CREATURE=>136, WATER_AMBIENT=>18, AXOLOTLS=>5, AMBIENT=>15, WATER_CREATURE=>8, MONSTER=>72, UNDERGROUND_WATER_CREATURE=>7} seen=[] hits=[] placement={coffin_revenant=1, werewolf=1} positive={}
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=taiga discardedVanillaHostiles=37 noSpawnInjection=true
+WILD275_NATIVE PROGRESS phase=taiga elapsed=900 connected=1 loaded=3017 mobcapState={CREATURE=>136, WATER_AMBIENT=>21, AXOLOTLS=>5, AMBIENT=>16, WATER_CREATURE=>8, MONSTER=>71, UNDERGROUND_WATER_CREATURE=>7} seen=[] hits=[] placement={coffin_revenant=1, werewolf=1} positive={}
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=taiga discardedVanillaHostiles=33 noSpawnInjection=true
+WILD275_NATIVE PROGRESS phase=taiga elapsed=1000 connected=1 loaded=3017 mobcapState={CREATURE=>136, WATER_AMBIENT=>20, AXOLOTLS=>5, AMBIENT=>16, WATER_CREATURE=>8, MONSTER=>71, UNDERGROUND_WATER_CREATURE=>6} seen=[] hits=[] placement={coffin_revenant=1, werewolf=1} positive={}
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=taiga discardedVanillaHostiles=34 noSpawnInjection=true
+WILD275_NATIVE LOCATE phase=shore biome=minecraft:river noisePos=BlockPos{x=48, y=65, z=-96}
+WILD275_NATIVE PLAYER_CHUNK_MOVE pos=BlockPos{x=50, y=63, z=-88} chunk=[3, -6] entityTicks=true loaded=3017
+WILD275_NATIVE PHASE phase=shore anchor=BlockPos{x=50, y=63, z=-88} biome=river sky=true isVillage=false moon=0 startedTick=2342 wanted=[drowner]
+WILD275_NATIVE READY_NATIVE_NIGHT phase=shore full=true entityTick=true spawnableChunks=289 pos=BlockPos{x=50, y=63, z=-88} villagers=0 village=false skyDarken=11 loaded=3017
+WILD275_NATIVE PROGRESS phase=shore elapsed=100 connected=1 loaded=2287 mobcapState={CREATURE=>97, WATER_AMBIENT=>15, AMBIENT=>15, WATER_CREATURE=>8, MONSTER=>70, UNDERGROUND_WATER_CREATURE=>8} seen=[] hits=[] placement={coffin_revenant=1, night_hag=1, werewolf=1} positive={}
+WILD275_NATIVE PROGRESS phase=shore elapsed=200 connected=1 loaded=2287 mobcapState={CREATURE=>97, WATER_AMBIENT=>22, AMBIENT=>15, WATER_CREATURE=>8, MONSTER=>70, UNDERGROUND_WATER_CREATURE=>8} seen=[] hits=[] placement={coffin_revenant=1, night_hag=1, werewolf=1} positive={}
+WILD275_NATIVE PROGRESS phase=shore elapsed=300 connected=1 loaded=2287 mobcapState={CREATURE=>97, WATER_AMBIENT=>22, AMBIENT=>16, WATER_CREATURE=>8, MONSTER=>70, UNDERGROUND_WATER_CREATURE=>8} seen=[] hits=[] placement={coffin_revenant=1, night_hag=1, werewolf=1} positive={}
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=shore discardedVanillaHostiles=47 noSpawnInjection=true
+WILD275_NATIVE PROGRESS phase=shore elapsed=400 connected=1 loaded=2287 mobcapState={CREATURE=>97, WATER_AMBIENT=>22, AMBIENT=>15, WATER_CREATURE=>8, MONSTER=>70, UNDERGROUND_WATER_CREATURE=>8} seen=[] hits=[] placement={coffin_revenant=1, mimic=1, night_hag=2, werewolf=1} positive={}
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=shore discardedVanillaHostiles=43 noSpawnInjection=true
+WILD275_NATIVE PROGRESS phase=shore elapsed=500 connected=1 loaded=2287 mobcapState={CREATURE=>97, WATER_AMBIENT=>22, AMBIENT=>15, WATER_CREATURE=>8, MONSTER=>71, UNDERGROUND_WATER_CREATURE=>8} seen=[] hits=[] placement={coffin_revenant=1, mimic=1, night_hag=2, werewolf=1} positive={}
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=shore discardedVanillaHostiles=37 noSpawnInjection=true
+WILD275_NATIVE PROGRESS phase=shore elapsed=600 connected=1 loaded=2287 mobcapState={CREATURE=>97, WATER_AMBIENT=>22, AMBIENT=>15, WATER_CREATURE=>8, MONSTER=>70, UNDERGROUND_WATER_CREATURE=>8} seen=[] hits=[] placement={coffin_revenant=1, mimic=1, night_hag=3, werewolf=1} positive={}
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=shore discardedVanillaHostiles=21 noSpawnInjection=true
+WILD275_NATIVE PROGRESS phase=shore elapsed=700 connected=1 loaded=2287 mobcapState={CREATURE=>97, WATER_AMBIENT=>22, AMBIENT=>15, WATER_CREATURE=>8, MONSTER=>70, UNDERGROUND_WATER_CREATURE=>8} seen=[] hits=[] placement={coffin_revenant=1, mimic=1, night_hag=3, werewolf=1} positive={}
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=shore discardedVanillaHostiles=20 noSpawnInjection=true
+WILD275_NATIVE PROGRESS phase=shore elapsed=800 connected=1 loaded=2287 mobcapState={CREATURE=>97, WATER_AMBIENT=>21, AMBIENT=>17, WATER_CREATURE=>8, MONSTER=>70, UNDERGROUND_WATER_CREATURE=>6} seen=[] hits=[] placement={coffin_revenant=1, mimic=2, night_hag=3, werewolf=1} positive={}
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=shore discardedVanillaHostiles=13 noSpawnInjection=true
+WILD275_NATIVE PROGRESS phase=shore elapsed=900 connected=1 loaded=2287 mobcapState={CREATURE=>97, WATER_AMBIENT=>21, AMBIENT=>16, WATER_CREATURE=>7, MONSTER=>70, UNDERGROUND_WATER_CREATURE=>6} seen=[] hits=[] placement={coffin_revenant=1, mimic=2, night_hag=3, werewolf=1} positive={}
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=shore discardedVanillaHostiles=8 noSpawnInjection=true
+WILD275_NATIVE PROGRESS phase=shore elapsed=1000 connected=1 loaded=2287 mobcapState={CREATURE=>97, WATER_AMBIENT=>21, AMBIENT=>15, WATER_CREATURE=>6, MONSTER=>70, UNDERGROUND_WATER_CREATURE=>5} seen=[] hits=[] placement={coffin_revenant=1, mimic=2, night_hag=3, werewolf=1} positive={}
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=shore discardedVanillaHostiles=9 noSpawnInjection=true
+WILD275_NATIVE LOCATE phase=cave biome=minecraft:deep_dark noisePos=BlockPos{x=0, y=-60, z=0}
+WILD275_NATIVE NO_SAFE_STAND phase=cave center=BlockPos{x=0, y=-60, z=0}
+WILD275_NATIVE LOCATE phase=full_moon_forest biome=minecraft:forest noisePos=BlockPos{x=48, y=70, z=96}
+WILD275_NATIVE PLAYER_CHUNK_MOVE pos=BlockPos{x=48, y=98, z=96} chunk=[3, 6] entityTicks=true loaded=2287
+WILD275_NATIVE PHASE phase=full_moon_forest anchor=BlockPos{x=48, y=98, z=96} biome=forest sky=true isVillage=false moon=0 startedTick=3343 wanted=[werewolf, wraith, wendigo]
+WILD275_NATIVE READY_NATIVE_NIGHT phase=full_moon_forest full=true entityTick=true spawnableChunks=289 pos=BlockPos{x=48, y=98, z=96} villagers=0 village=false skyDarken=11 loaded=2321
+WILD275_NATIVE PROGRESS phase=full_moon_forest elapsed=100 connected=1 loaded=2287 mobcapState={CREATURE=>96, AMBIENT=>16, WATER_CREATURE=>7, MONSTER=>70, UNDERGROUND_WATER_CREATURE=>5} seen=[] hits=[] placement={coffin_revenant=1, mimic=2, night_hag=3, werewolf=1} positive={}
+WILD275_NATIVE PROGRESS phase=full_moon_forest elapsed=200 connected=1 loaded=2287 mobcapState={CREATURE=>96, AMBIENT=>15, WATER_CREATURE=>7, MONSTER=>70, UNDERGROUND_WATER_CREATURE=>7} seen=[] hits=[] placement={coffin_revenant=1, mimic=2, night_hag=3, werewolf=1} positive={}
+WILD275_NATIVE PROGRESS phase=full_moon_forest elapsed=300 connected=1 loaded=2287 mobcapState={CREATURE=>96, AMBIENT=>15, WATER_CREATURE=>7, MONSTER=>70, UNDERGROUND_WATER_CREATURE=>7} seen=[] hits=[] placement={coffin_revenant=1, mimic=2, night_hag=3, werewolf=1} positive={}
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=full_moon_forest discardedVanillaHostiles=57 noSpawnInjection=true
+WILD275_NATIVE PROGRESS phase=full_moon_forest elapsed=400 connected=1 loaded=2287 mobcapState={CREATURE=>96, AMBIENT=>17, WATER_CREATURE=>7, MONSTER=>70, UNDERGROUND_WATER_CREATURE=>7} seen=[] hits=[] placement={coffin_revenant=1, mimic=2, night_hag=3, werewolf=2} positive={}
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=full_moon_forest discardedVanillaHostiles=54 noSpawnInjection=true
+WILD275_NATIVE PROGRESS phase=full_moon_forest elapsed=500 connected=1 loaded=2287 mobcapState={CREATURE=>96, AMBIENT=>17, WATER_CREATURE=>7, MONSTER=>70, UNDERGROUND_WATER_CREATURE=>7} seen=[] hits=[] placement={coffin_revenant=2, mimic=2, night_hag=3, werewolf=2} positive={}
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=full_moon_forest discardedVanillaHostiles=39 noSpawnInjection=true
+WILD275_NATIVE PROGRESS phase=full_moon_forest elapsed=600 connected=1 loaded=2287 mobcapState={CREATURE=>96, AMBIENT=>17, WATER_CREATURE=>7, MONSTER=>71, UNDERGROUND_WATER_CREATURE=>6} seen=[] hits=[] placement={coffin_revenant=2, mimic=2, night_hag=3, werewolf=2} positive={}
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=full_moon_forest discardedVanillaHostiles=33 noSpawnInjection=true
+WILD275_NATIVE PROGRESS phase=full_moon_forest elapsed=700 connected=1 loaded=2287 mobcapState={CREATURE=>96, AMBIENT=>15, WATER_CREATURE=>7, MONSTER=>70, UNDERGROUND_WATER_CREATURE=>6} seen=[] hits=[] placement={coffin_revenant=2, mimic=2, night_hag=3, werewolf=2} positive={}
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=full_moon_forest discardedVanillaHostiles=24 noSpawnInjection=true
+WILD275_NATIVE PROGRESS phase=full_moon_forest elapsed=800 connected=1 loaded=2287 mobcapState={CREATURE=>96, AMBIENT=>18, WATER_CREATURE=>5, MONSTER=>72, UNDERGROUND_WATER_CREATURE=>6} seen=[] hits=[] placement={coffin_revenant=2, mimic=3, night_hag=3, werewolf=2} positive={}
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=full_moon_forest discardedVanillaHostiles=23 noSpawnInjection=true
+WILD275_NATIVE PROGRESS phase=full_moon_forest elapsed=900 connected=1 loaded=2287 mobcapState={CREATURE=>96, AMBIENT=>17, WATER_CREATURE=>5, MONSTER=>70, UNDERGROUND_WATER_CREATURE=>6} seen=[] hits=[] placement={coffin_revenant=2, mimic=3, night_hag=3, werewolf=2} positive={}
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=full_moon_forest discardedVanillaHostiles=19 noSpawnInjection=true
+WILD275_NATIVE PROGRESS phase=full_moon_forest elapsed=1000 connected=1 loaded=2287 mobcapState={CREATURE=>96, AMBIENT=>15, WATER_CREATURE=>5, MONSTER=>71, UNDERGROUND_WATER_CREATURE=>5} seen=[] hits=[] placement={coffin_revenant=2, mimic=3, night_hag=3, werewolf=2} positive={}
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=full_moon_forest discardedVanillaHostiles=19 noSpawnInjection=true
+WILD275_NATIVE PLAYER_CHUNK_MOVE pos=BlockPos{x=1322, y=69, z=-1828} chunk=[82, -115] entityTicks=false loaded=3016
+WILD275_NATIVE PHASE phase=village_retry anchor=BlockPos{x=1322, y=69, z=-1828} biome=savanna sky=true isVillage=true moon=0 startedTick=4344 wanted=[night_hag, mimic, coffin_revenant]
+WILD275_NATIVE READINESS phase=village_retry arrived=50 full=true entityTick=true spawnableChunks=289 player=BlockPos{x=1322, y=69, z=-1828} playerNear=true survival=true connected=true actualVillagers=8 village=true skyDarken=0 night=false loaded=3730
+WILD275_NATIVE READINESS phase=village_retry arrived=100 full=true entityTick=true spawnableChunks=289 player=BlockPos{x=1322, y=69, z=-1828} playerNear=true survival=true connected=true actualVillagers=8 village=true skyDarken=0 night=false loaded=3730
+WILD275_NATIVE READINESS phase=village_retry arrived=150 full=true entityTick=true spawnableChunks=289 player=BlockPos{x=1322, y=69, z=-1828} playerNear=true survival=true connected=true actualVillagers=8 village=true skyDarken=0 night=false loaded=3730
+WILD275_NATIVE READINESS phase=village_retry arrived=200 full=true entityTick=true spawnableChunks=289 player=BlockPos{x=1322, y=69, z=-1828} playerNear=true survival=true connected=true actualVillagers=8 village=true skyDarken=0 night=false loaded=3730
+WILD275_NATIVE READY_NATIVE_NIGHT phase=village_retry full=true entityTick=true spawnableChunks=289 pos=BlockPos{x=1322, y=69, z=-1828} villagers=8 village=true skyDarken=11 loaded=3730
+WILD275_NATIVE PROGRESS phase=village_retry elapsed=100 connected=1 loaded=3730 mobcapState={CREATURE=>136, AMBIENT=>15, WATER_CREATURE=>7, MONSTER=>73, UNDERGROUND_WATER_CREATURE=>6} seen=[] hits=[] placement={coffin_revenant=2, mimic=3, night_hag=3, werewolf=2} positive={}
+WILD275_NATIVE PROGRESS phase=village_retry elapsed=200 connected=1 loaded=3730 mobcapState={CREATURE=>136, WATER_AMBIENT=>1, AMBIENT=>15, WATER_CREATURE=>7, MONSTER=>74, UNDERGROUND_WATER_CREATURE=>6} seen=[] hits=[] placement={coffin_revenant=2, mimic=3, night_hag=3, werewolf=2} positive={}
+WILD275_NATIVE PROGRESS phase=village_retry elapsed=300 connected=1 loaded=3730 mobcapState={CREATURE=>136, WATER_AMBIENT=>1, AMBIENT=>15, WATER_CREATURE=>7, MONSTER=>76, UNDERGROUND_WATER_CREATURE=>6} seen=[] hits=[] placement={coffin_revenant=2, mimic=3, night_hag=3, werewolf=2} positive={}
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=village_retry discardedVanillaHostiles=61 noSpawnInjection=true
+WILD275_NATIVE PROGRESS phase=village_retry elapsed=400 connected=1 loaded=3730 mobcapState={CREATURE=>136, WATER_AMBIENT=>1, AMBIENT=>15, WATER_CREATURE=>7, MONSTER=>70, UNDERGROUND_WATER_CREATURE=>6} seen=[] hits=[] placement={coffin_revenant=2, mimic=3, night_hag=4, werewolf=2} positive={}
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=village_retry discardedVanillaHostiles=49 noSpawnInjection=true
+WILD275_NATIVE PROGRESS phase=village_retry elapsed=500 connected=1 loaded=3730 mobcapState={CREATURE=>136, WATER_AMBIENT=>1, AMBIENT=>16, WATER_CREATURE=>7, MONSTER=>74, UNDERGROUND_WATER_CREATURE=>5} seen=[] hits=[] placement={coffin_revenant=2, mimic=4, night_hag=4, werewolf=2} positive={}
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=village_retry discardedVanillaHostiles=44 noSpawnInjection=true
+WILD275_NATIVE PROGRESS phase=village_retry elapsed=600 connected=1 loaded=3730 mobcapState={CREATURE=>136, WATER_AMBIENT=>1, AMBIENT=>15, WATER_CREATURE=>7, MONSTER=>72, UNDERGROUND_WATER_CREATURE=>5} seen=[] hits=[] placement={coffin_revenant=3, mimic=5, night_hag=4, werewolf=2} positive={}
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=village_retry discardedVanillaHostiles=43 noSpawnInjection=true
+WILD275_NATIVE PROGRESS phase=village_retry elapsed=700 connected=1 loaded=3730 mobcapState={CREATURE=>136, WATER_AMBIENT=>1, AMBIENT=>16, WATER_CREATURE=>7, MONSTER=>72, UNDERGROUND_WATER_CREATURE=>7} seen=[] hits=[] placement={coffin_revenant=3, mimic=5, night_hag=4, werewolf=2} positive={}
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=village_retry discardedVanillaHostiles=41 noSpawnInjection=true
+WILD275_NATIVE PROGRESS phase=village_retry elapsed=800 connected=1 loaded=3730 mobcapState={CREATURE=>136, WATER_AMBIENT=>1, AMBIENT=>16, WATER_CREATURE=>7, MONSTER=>71, UNDERGROUND_WATER_CREATURE=>6} seen=[] hits=[] placement={coffin_revenant=3, mimic=5, night_hag=4, werewolf=2} positive={}
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=village_retry discardedVanillaHostiles=41 noSpawnInjection=true
+WILD275_NATIVE PROGRESS phase=village_retry elapsed=900 connected=1 loaded=3730 mobcapState={CREATURE=>136, WATER_AMBIENT=>1, AMBIENT=>16, WATER_CREATURE=>7, MONSTER=>71, UNDERGROUND_WATER_CREATURE=>6} seen=[] hits=[] placement={coffin_revenant=3, mimic=5, night_hag=4, werewolf=2} positive={}
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=village_retry discardedVanillaHostiles=34 noSpawnInjection=true
+WILD275_NATIVE PROGRESS phase=village_retry elapsed=1000 connected=1 loaded=3730 mobcapState={CREATURE=>136, AMBIENT=>15, WATER_CREATURE=>8, MONSTER=>71, UNDERGROUND_WATER_CREATURE=>6} seen=[] hits=[] placement={coffin_revenant=3, mimic=5, night_hag=4, werewolf=2} positive={}
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=village_retry discardedVanillaHostiles=25 noSpawnInjection=true
+WILD275_NATIVE LOCATE phase=swamp_retry biome=minecraft:mangrove_swamp noisePos=BlockPos{x=576, y=65, z=-1728}
+WILD275_NATIVE PLAYER_CHUNK_MOVE pos=BlockPos{x=574, y=64, z=-1730} chunk=[35, -109] entityTicks=false loaded=4459
+WILD275_NATIVE PHASE phase=swamp_retry anchor=BlockPos{x=574, y=64, z=-1730} biome=mangrove_swamp sky=true isVillage=false moon=0 startedTick=5545 wanted=[drowner, wraith]
+[14:02:33] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 6231ms or 124 ticks behind
+WILD275_NATIVE READINESS phase=swamp_retry arrived=50 full=true entityTick=false spawnableChunks=289 player=BlockPos{x=574, y=64, z=-1730} playerNear=true survival=true connected=true actualVillagers=0 village=false skyDarken=11 night=true loaded=3137
+WILD275_NATIVE READY_NATIVE_NIGHT phase=swamp_retry full=true entityTick=true spawnableChunks=289 pos=BlockPos{x=574, y=64, z=-1730} villagers=0 village=false skyDarken=11 loaded=3137
+WILD275_NATIVE PROGRESS phase=swamp_retry elapsed=100 connected=1 loaded=3294 mobcapState={CREATURE=>119, AMBIENT=>15, WATER_CREATURE=>3, MONSTER=>6, UNDERGROUND_WATER_CREATURE=>8} seen=[] hits=[] placement={coffin_revenant=3, mimic=5, night_hag=4, werewolf=2} positive={}
+WILD275_NATIVE PROGRESS phase=swamp_retry elapsed=200 connected=1 loaded=3463 mobcapState={CREATURE=>132, WATER_AMBIENT=>20, AMBIENT=>15, WATER_CREATURE=>3, MONSTER=>71, UNDERGROUND_WATER_CREATURE=>8} seen=[] hits=[] placement={coffin_revenant=3, mimic=5, night_hag=4, werewolf=2} positive={}
+WILD275_NATIVE PROGRESS phase=swamp_retry elapsed=300 connected=1 loaded=3562 mobcapState={CREATURE=>136, WATER_AMBIENT=>20, AMBIENT=>15, WATER_CREATURE=>3, MONSTER=>71, UNDERGROUND_WATER_CREATURE=>8} seen=[] hits=[] placement={coffin_revenant=3, mimic=5, night_hag=4, werewolf=2} positive={}
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=swamp_retry discardedVanillaHostiles=66 noSpawnInjection=true
+WILD275_NATIVE PROGRESS phase=swamp_retry elapsed=400 connected=1 loaded=3697 mobcapState={CREATURE=>136, WATER_AMBIENT=>20, AMBIENT=>15, WATER_CREATURE=>7, MONSTER=>70, UNDERGROUND_WATER_CREATURE=>8} seen=[] hits=[] placement={coffin_revenant=3, mimic=5, night_hag=4, werewolf=2} positive={}
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=swamp_retry discardedVanillaHostiles=58 noSpawnInjection=true
+WILD275_NATIVE PROGRESS phase=swamp_retry elapsed=500 connected=1 loaded=3730 mobcapState={CREATURE=>153, WATER_AMBIENT=>20, AMBIENT=>15, WATER_CREATURE=>7, MONSTER=>70, UNDERGROUND_WATER_CREATURE=>8} seen=[] hits=[] placement={coffin_revenant=3, mimic=5, night_hag=4, werewolf=2} positive={}
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=swamp_retry discardedVanillaHostiles=49 noSpawnInjection=true
+WILD275_NATIVE PROGRESS phase=swamp_retry elapsed=600 connected=1 loaded=3730 mobcapState={CREATURE=>153, WATER_AMBIENT=>20, AMBIENT=>15, WATER_CREATURE=>7, MONSTER=>71, UNDERGROUND_WATER_CREATURE=>8} seen=[] hits=[] placement={coffin_revenant=3, drowner=1, mimic=5, night_hag=4, werewolf=2} positive={}
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=swamp_retry discardedVanillaHostiles=48 noSpawnInjection=true
+WILD275_NATIVE PROGRESS phase=swamp_retry elapsed=700 connected=1 loaded=3730 mobcapState={CREATURE=>153, WATER_AMBIENT=>20, AMBIENT=>15, WATER_CREATURE=>7, MONSTER=>70, UNDERGROUND_WATER_CREATURE=>6} seen=[] hits=[] placement={coffin_revenant=3, drowner=1, mimic=5, night_hag=4, werewolf=2} positive={}
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=swamp_retry discardedVanillaHostiles=44 noSpawnInjection=true
+WILD275_NATIVE PROGRESS phase=swamp_retry elapsed=800 connected=1 loaded=3730 mobcapState={CREATURE=>153, WATER_AMBIENT=>20, AMBIENT=>16, WATER_CREATURE=>7, MONSTER=>70, UNDERGROUND_WATER_CREATURE=>8} seen=[] hits=[] placement={coffin_revenant=3, drowner=1, mimic=5, night_hag=4, werewolf=2} positive={}
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=swamp_retry discardedVanillaHostiles=39 noSpawnInjection=true
+WILD275_NATIVE PROGRESS phase=swamp_retry elapsed=900 connected=1 loaded=3730 mobcapState={CREATURE=>153, WATER_AMBIENT=>26, AMBIENT=>15, WATER_CREATURE=>7, MONSTER=>71, UNDERGROUND_WATER_CREATURE=>8} seen=[] hits=[] placement={coffin_revenant=3, drowner=1, mimic=5, night_hag=5, werewolf=2} positive={}
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=swamp_retry discardedVanillaHostiles=36 noSpawnInjection=true
+WILD275_NATIVE PROGRESS phase=swamp_retry elapsed=1000 connected=1 loaded=3730 mobcapState={CREATURE=>153, WATER_AMBIENT=>25, AMBIENT=>15, WATER_CREATURE=>6, MONSTER=>71, UNDERGROUND_WATER_CREATURE=>8} seen=[] hits=[] placement={coffin_revenant=3, drowner=1, mimic=5, night_hag=5, werewolf=2} positive={}
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=swamp_retry discardedVanillaHostiles=31 noSpawnInjection=true
+WILD275_NATIVE LOCATE phase=cave_retry biome=minecraft:dripstone_caves noisePos=BlockPos{x=-48, y=21, z=-48}
+WILD275_NATIVE PLAYER_CHUNK_MOVE pos=BlockPos{x=-54, y=30, z=-56} chunk=[-4, -4] entityTicks=true loaded=3730
+WILD275_NATIVE PHASE phase=cave_retry anchor=BlockPos{x=-54, y=30, z=-56} biome=dripstone_caves sky=false isVillage=false moon=0 startedTick=6603 wanted=[shriek_wraith]
+WILD275_NATIVE READY_NATIVE_NIGHT phase=cave_retry full=true entityTick=true spawnableChunks=289 pos=BlockPos{x=-54, y=30, z=-56} villagers=0 village=false skyDarken=11 loaded=3730
+WILD275_NATIVE PROGRESS phase=cave_retry elapsed=100 connected=1 loaded=2209 mobcapState={CREATURE=>93, AMBIENT=>16, WATER_CREATURE=>7, MONSTER=>70, UNDERGROUND_WATER_CREATURE=>5} seen=[] hits=[] placement={coffin_revenant=4, drowner=1, mimic=6, night_hag=5, werewolf=2} positive={}
+WILD275_NATIVE PROGRESS phase=cave_retry elapsed=200 connected=1 loaded=2209 mobcapState={CREATURE=>93, AMBIENT=>16, WATER_CREATURE=>7, MONSTER=>70, UNDERGROUND_WATER_CREATURE=>5} seen=[] hits=[] placement={coffin_revenant=4, drowner=1, mimic=6, night_hag=5, werewolf=2} positive={}
+WILD275_NATIVE PROGRESS phase=cave_retry elapsed=300 connected=1 loaded=2209 mobcapState={CREATURE=>93, AMBIENT=>15, WATER_CREATURE=>7, MONSTER=>70, UNDERGROUND_WATER_CREATURE=>5} seen=[] hits=[] placement={coffin_revenant=4, drowner=1, mimic=6, night_hag=5, werewolf=2} positive={}
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=cave_retry discardedVanillaHostiles=64 noSpawnInjection=true
+WILD275_NATIVE PROGRESS phase=cave_retry elapsed=400 connected=1 loaded=2209 mobcapState={CREATURE=>93, AMBIENT=>15, WATER_CREATURE=>7, MONSTER=>71, UNDERGROUND_WATER_CREATURE=>5} seen=[] hits=[] placement={coffin_revenant=4, drowner=1, mimic=7, night_hag=5, shriek_wraith=1, werewolf=2} positive={}
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=cave_retry discardedVanillaHostiles=64 noSpawnInjection=true
+WILD275_NATIVE FINALIZE type=shriek_wraith uuid=0cedc868-9825-4a29-ba88-8942cab4d6ee position=BlockPos{x=-120, y=-39, z=-14} tick=7009 spawnReason=NATURAL biome=deep_dark
+WILD275_NATIVE JOIN type=shriek_wraith uuid=0cedc868-9825-4a29-ba88-8942cab4d6ee pos=BlockPos{x=-120, y=-39, z=-14} biome=deep_dark natural=NATURAL first=true eventTag=false loadedFromDisk=false actualLevelLookup=true tick=7009 phase=cave_retry
+WILD275_NATIVE PLAYER_CHUNK_MOVE pos=BlockPos{x=-120, y=-39, z=-16} chunk=[-8, -1] entityTicks=true loaded=2209
+WILD275_NATIVE CONTROLLED_APPROACH type=shriek_wraith naturalUuid=0cedc868-9825-4a29-ba88-8942cab4d6ee mob=BlockPos{x=-120, y=-39, z=-14} player=BlockPos{x=-120, y=-39, z=-16} noTargetAssignment/noMobTeleport/noTerrainEdit
+WILD275_NATIVE FINALIZE type=shriek_wraith uuid=e57e7a8a-42bf-4987-9a2e-fd36136d5d07 position=BlockPos{x=-104, y=-32, z=-113} tick=7024 spawnReason=NATURAL biome=deep_dark
+WILD275_NATIVE FINALIZE type=shriek_wraith uuid=7060a60c-0a2e-465a-b180-ec0077ba3b58 position=BlockPos{x=-102, y=-32, z=-113} tick=7024 spawnReason=NATURAL biome=deep_dark
+WILD275_NATIVE JOIN type=shriek_wraith uuid=e57e7a8a-42bf-4987-9a2e-fd36136d5d07 pos=BlockPos{x=-104, y=-32, z=-113} biome=deep_dark natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=7024 phase=cave_retry
+WILD275_NATIVE JOIN type=shriek_wraith uuid=7060a60c-0a2e-465a-b180-ec0077ba3b58 pos=BlockPos{x=-102, y=-32, z=-113} biome=deep_dark natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=7024 phase=cave_retry
+WILD275_NATIVE TARGET type=shriek_wraith uuid=0cedc868-9825-4a29-ba88-8942cab4d6ee naturalSpawn=true worldTick=7024
+WILD275_NATIVE ATTACK_HIT type=shriek_wraith uuid=0cedc868-9825-4a29-ba88-8942cab4d6ee finalDamage=3.0 healthBefore=20.0 healthAfter=17.0 mobTick=46 worldTick=7054 pos=BlockPos{x=-120, y=-39, z=-14} victim=BlockPos{x=-120, y=-39, z=-16}
+WILD275_NATIVE APPROACH_END type=shriek_wraith hit=true target=true live=true
+WILD275_NATIVE PLAYER_CHUNK_MOVE pos=BlockPos{x=-54, y=30, z=-56} chunk=[-4, -4] entityTicks=true loaded=2309
+WILD275_NATIVE SUMMARY reason=phases exhausted phaseCount=8 naturalJoined={shriek_wraith=0cedc868-9825-4a29-ba88-8942cab4d6ee} attackTargets=[shriek_wraith] hit=[shriek_wraith] placementChecks={coffin_revenant=4, drowner=1, mimic=7, night_hag=5, shriek_wraith=4, werewolf=2} predicatePassed={shriek_wraith=3} finalize={shriek_wraith=3} joins={shriek_wraith=3}
+WILD275_NATIVE COMPLETE_FOR_STOP
+[14:03:49] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping the server
+[14:03:49] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[14:03:49] [Server thread/INFO] [minecraft/MinecraftServer]: Saving players
+[14:03:49] [Server thread/INFO] [minecraft/MinecraftServer]: Saving worlds
+[14:03:50] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Wild275Synthetic]'/minecraft:overworld
+[14:03:55] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Wild275Synthetic]'/minecraft:the_end
+[14:03:55] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Wild275Synthetic]'/riftstrata:far_rift
+[14:03:55] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Wild275Synthetic]'/minecraft:the_nether
+[14:03:55] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (Wild275Synthetic): All chunks are saved
+[14:03:55] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[14:03:55] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (far_rift): All chunks are saved
+[14:03:55] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[14:03:55] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved

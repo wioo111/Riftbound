@@ -1,0 +1,306 @@
+2026-12-22 14:13:37,707 main WARN Advanced terminal features are not available in this environment
+[14:13:37] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeserver, --fml.forgeVersion, 47.3.0, --fml.mcVersion, 1.20.1, --fml.forgeGroup, net.minecraftforge, --fml.mcpVersion, 20230612.114412, nogui]
+[14:13:37] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher 10.0.9+10.0.9+main.dcd20f30 starting: java version 17.0.21.1 by Eclipse Adoptium; OS Linux arch amd64 version 6.18.64
+[14:13:38] [main/WARN] [ne.mi.fm.lo.FMLConfig/CORE]: Configuration file /workspace/scratch/8b668d397669/disc-qa/run-v7-last-screen/config/fml.toml is not correct. Correcting
+[14:13:38] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowSkipGLVersions] was corrected from null to []
+[14:13:38] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowSquir] was corrected from null to false
+[14:13:38] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowShowCPU] was corrected from null to false
+[14:13:38] [main/INFO] [ne.mi.fm.lo.ImmediateWindowHandler/]: ImmediateWindowProvider not loading because launch target is forgeserver
+[14:13:38] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.5 Source=union:/workspace/scratch/8b668d397669/disc-qa/run-v7-last-screen/libraries/org/spongepowered/mixin/0.8.5/mixin-0.8.5.jar%2365!/ Service=ModLauncher Env=SERVER
+[14:13:39] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /workspace/scratch/8b668d397669/disc-qa/run-v7-last-screen/libraries/net/minecraftforge/fmlcore/1.20.1-47.3.0/fmlcore-1.20.1-47.3.0.jar is missing mods.toml file
+[14:13:39] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /workspace/scratch/8b668d397669/disc-qa/run-v7-last-screen/libraries/net/minecraftforge/javafmllanguage/1.20.1-47.3.0/javafmllanguage-1.20.1-47.3.0.jar is missing mods.toml file
+[14:13:39] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /workspace/scratch/8b668d397669/disc-qa/run-v7-last-screen/libraries/net/minecraftforge/lowcodelanguage/1.20.1-47.3.0/lowcodelanguage-1.20.1-47.3.0.jar is missing mods.toml file
+[14:13:39] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /workspace/scratch/8b668d397669/disc-qa/run-v7-last-screen/libraries/net/minecraftforge/mclanguage/1.20.1-47.3.0/mclanguage-1.20.1-47.3.0.jar is missing mods.toml file
+[14:13:39] [main/INFO] [ne.mi.fm.lo.mo.JarInJarDependencyLocator/]: Found 2 dependencies adding them to mods collection
+[14:13:41] [main/INFO] [mixin/]: Compatibility level set to JAVA_17
+[14:13:41] [main/INFO] [cp.mo.mo.LaunchServiceHandler/MODLAUNCHER]: Launching target 'forgeserver' with arguments [nogui]
+[14:13:50] [modloading-worker-0/INFO] [ne.mi.co.ForgeMod/FORGEMOD]: Forge mod loading, version 47.3.0, for MC 1.20.1 with MCP 20230612.114412
+[14:13:50] [modloading-worker-0/INFO] [ne.mi.co.MinecraftForge/FORGE]: MinecraftForge v47.3.0 Initialized
+[14:13:52] [Forge Version Check/INFO] [ne.mi.fm.VersionChecker/]: [forge] Starting version check at https://files.minecraftforge.net/net/minecraftforge/forge/promotions_slim.json
+[14:13:52] [Forge Version Check/WARN] [ne.mi.fm.VersionChecker/]: Failed to process update information
+java.net.ConnectException: null
+	at jdk.internal.net.http.HttpClientImpl.send(HttpClientImpl.java:900) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientFacade.send(HttpClientFacade.java:133) ~[java.net.http:?] {}
+	at net.minecraftforge.fml.VersionChecker$1.openUrlString(VersionChecker.java:139) ~[fmlcore-1.20.1-47.3.0.jar%23106!/:?] {}
+	at net.minecraftforge.fml.VersionChecker$1.process(VersionChecker.java:177) ~[fmlcore-1.20.1-47.3.0.jar%23106!/:?] {}
+	at java.lang.Iterable.forEach(Iterable.java:75) ~[?:?] {}
+	at net.minecraftforge.fml.VersionChecker$1.run(VersionChecker.java:114) ~[fmlcore-1.20.1-47.3.0.jar%23106!/:?] {}
+Caused by: java.net.ConnectException
+	at jdk.internal.net.http.common.Utils.toConnectException(Utils.java:1107) ~[java.net.http:?] {}
+	at jdk.internal.net.http.PlainHttpConnection.connectAsync(PlainHttpConnection.java:203) ~[java.net.http:?] {}
+	at jdk.internal.net.http.AsyncSSLConnection.connectAsync(AsyncSSLConnection.java:56) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Http2Connection.createAsync(Http2Connection.java:450) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Http2ClientImpl.getConnectionFor(Http2ClientImpl.java:133) ~[java.net.http:?] {}
+	at jdk.internal.net.http.ExchangeImpl.get(ExchangeImpl.java:98) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.establishExchange(Exchange.java:374) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsyncImpl0(Exchange.java:567) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsyncImpl(Exchange.java:411) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsync(Exchange.java:403) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsyncImpl(MultiExchange.java:431) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.lambda$responseAsyncImpl$7(MultiExchange.java:473) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture.uniHandle(CompletableFuture.java:934) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.uniHandleStage(CompletableFuture.java:950) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.handle(CompletableFuture.java:2340) ~[?:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsyncImpl(MultiExchange.java:463) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.lambda$responseAsync0$2(MultiExchange.java:351) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture$UniCompose.tryFire(CompletableFuture.java:1150) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.postComplete(CompletableFuture.java:510) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1773) ~[?:?] {}
+	at jdk.internal.net.http.HttpClientImpl$DelegatingExecutor.execute(HttpClientImpl.java:174) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture.completeAsync(CompletableFuture.java:2673) ~[?:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsync(MultiExchange.java:304) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientImpl.sendAsync(HttpClientImpl.java:991) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientImpl.send(HttpClientImpl.java:878) ~[java.net.http:?] {}
+	... 5 more
+Caused by: java.nio.channels.UnresolvedAddressException
+	at sun.nio.ch.Net.checkAddress(Net.java:159) ~[?:?] {}
+	at sun.nio.ch.Net.checkAddress(Net.java:167) ~[?:?] {}
+	at sun.nio.ch.SocketChannelImpl.checkRemote(SocketChannelImpl.java:816) ~[?:?] {}
+	at sun.nio.ch.SocketChannelImpl.connect(SocketChannelImpl.java:839) ~[?:?] {}
+	at jdk.internal.net.http.PlainHttpConnection.lambda$connectAsync$0(PlainHttpConnection.java:187) ~[java.net.http:?] {}
+	at java.security.AccessController.doPrivileged(AccessController.java:569) ~[?:?] {}
+	at jdk.internal.net.http.PlainHttpConnection.connectAsync(PlainHttpConnection.java:189) ~[java.net.http:?] {}
+	at jdk.internal.net.http.AsyncSSLConnection.connectAsync(AsyncSSLConnection.java:56) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Http2Connection.createAsync(Http2Connection.java:450) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Http2ClientImpl.getConnectionFor(Http2ClientImpl.java:133) ~[java.net.http:?] {}
+	at jdk.internal.net.http.ExchangeImpl.get(ExchangeImpl.java:98) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.establishExchange(Exchange.java:374) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsyncImpl0(Exchange.java:567) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsyncImpl(Exchange.java:411) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsync(Exchange.java:403) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsyncImpl(MultiExchange.java:431) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.lambda$responseAsyncImpl$7(MultiExchange.java:473) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture.uniHandle(CompletableFuture.java:934) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.uniHandleStage(CompletableFuture.java:950) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.handle(CompletableFuture.java:2340) ~[?:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsyncImpl(MultiExchange.java:463) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.lambda$responseAsync0$2(MultiExchange.java:351) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture$UniCompose.tryFire(CompletableFuture.java:1150) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.postComplete(CompletableFuture.java:510) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1773) ~[?:?] {}
+	at jdk.internal.net.http.HttpClientImpl$DelegatingExecutor.execute(HttpClientImpl.java:174) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture.completeAsync(CompletableFuture.java:2673) ~[?:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsync(MultiExchange.java:304) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientImpl.sendAsync(HttpClientImpl.java:991) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientImpl.send(HttpClientImpl.java:878) ~[java.net.http:?] {}
+	... 5 more
+[14:13:54] [main/INFO] [mojang/YggdrasilAuthenticationService]: Environment: authHost='https://authserver.mojang.com', accountsHost='https://api.mojang.com', sessionHost='https://sessionserver.mojang.com', servicesHost='https://api.minecraftservices.com', name='PROD'
+[14:13:54] [Yggdrasil Key Fetcher/ERROR] [mojang/YggdrasilServicesKeyInfo]: Failed to request yggdrasil public key
+com.mojang.authlib.exceptions.AuthenticationUnavailableException: Cannot contact authentication server
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:119) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:91) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilServicesKeyInfo.fetch(YggdrasilServicesKeyInfo.java:94) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilServicesKeyInfo.lambda$get$1(YggdrasilServicesKeyInfo.java:81) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:539) ~[?:?] {}
+	at java.util.concurrent.FutureTask.runAndReset(FutureTask.java:305) ~[?:?] {}
+	at java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:305) ~[?:?] {}
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136) ~[?:?] {}
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635) ~[?:?] {}
+	at java.lang.Thread.run(Thread.java:840) ~[?:?] {}
+Caused by: java.net.UnknownHostException: api.minecraftservices.com
+	at sun.nio.ch.NioSocketImpl.connect(NioSocketImpl.java:572) ~[?:?] {}
+	at java.net.SocksSocketImpl.connect(SocksSocketImpl.java:351) ~[?:?] {}
+	at java.net.Socket.connect(Socket.java:633) ~[?:?] {}
+	at sun.security.ssl.SSLSocketImpl.connect(SSLSocketImpl.java:304) ~[?:?] {}
+	at sun.net.NetworkClient.doConnect(NetworkClient.java:178) ~[?:?] {}
+	at sun.net.www.http.HttpClient.openServer(HttpClient.java:541) ~[?:?] {}
+	at sun.net.www.http.HttpClient.openServer(HttpClient.java:646) ~[?:?] {}
+	at sun.net.www.protocol.https.HttpsClient.<init>(HttpsClient.java:267) ~[?:?] {}
+	at sun.net.www.protocol.https.HttpsClient.New(HttpsClient.java:381) ~[?:?] {}
+	at sun.net.www.protocol.https.AbstractDelegateHttpsURLConnection.getNewHttpClient(AbstractDelegateHttpsURLConnection.java:196) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.plainConnect0(HttpURLConnection.java:1310) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.plainConnect(HttpURLConnection.java:1151) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.connect(HttpURLConnection.java:1080) ~[?:?] {}
+	at sun.net.www.protocol.https.AbstractDelegateHttpsURLConnection.connect(AbstractDelegateHttpsURLConnection.java:181) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.getInputStream0(HttpURLConnection.java:1719) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.getInputStream(HttpURLConnection.java:1644) ~[?:?] {}
+	at sun.net.www.protocol.https.HttpsURLConnectionImpl.getInputStream(HttpsURLConnectionImpl.java:224) ~[?:?] {}
+	at com.mojang.authlib.HttpAuthenticationService.performGetRequest(HttpAuthenticationService.java:140) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:96) ~[authlib-4.0.43.jar%2375!/:?] {}
+	... 9 more
+[14:13:55] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/workspace/scratch/8b668d397669/disc-qa/run-v7-last-screen/libraries/net/minecraft/server/1.20.1-20230612.114412/server-1.20.1-20230612.114412-srg.jar%23105!/assets/.mcassetsroot' uses unexpected schema
+[14:13:55] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/workspace/scratch/8b668d397669/disc-qa/run-v7-last-screen/libraries/net/minecraft/server/1.20.1-20230612.114412/server-1.20.1-20230612.114412-srg.jar%23105!/data/.mcassetsroot' uses unexpected schema
+[14:13:55] [main/WARN] [minecraft/Pack]: Missing metadata in pack mod:crafts289naturalqa
+[14:13:55] [main/WARN] [minecraft/MinecraftServer]: Missing data pack mod:crafts289naturalqa
+[14:13:59] [main/INFO] [minecraft/RecipeManager]: Loaded 7 recipes
+[14:13:59] [main/INFO] [minecraft/AdvancementList]: Loaded 1421 advancements
+[14:13:59] [Server thread/INFO] [minecraft/DedicatedServer]: Starting minecraft server version 1.20.1
+[14:13:59] [Server thread/INFO] [minecraft/DedicatedServer]: Loading properties
+[14:13:59] [Server thread/INFO] [minecraft/DedicatedServer]: Default game type: SURVIVAL
+[14:13:59] [Server thread/INFO] [minecraft/MinecraftServer]: Generating keypair
+[14:14:00] [Server thread/INFO] [minecraft/DedicatedServer]: Starting Minecraft server on 127.0.0.1:25633
+[14:14:00] [Server thread/INFO] [minecraft/ServerConnectionListener]: Using epoll channel type
+[14:14:00] [Server thread/WARN] [io.ne.ut.in.MacAddressUtil/]: Failed to find a usable hardware address from the network interfaces; using random bytes: fe:ee:2e:07:34:61:7c:0b
+[14:14:00] [Server thread/WARN] [minecraft/DedicatedServer]: **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[14:14:00] [Server thread/WARN] [minecraft/DedicatedServer]: The server will make no attempt to authenticate usernames. Beware.
+[14:14:00] [Server thread/WARN] [minecraft/DedicatedServer]: While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
+[14:14:00] [Server thread/WARN] [minecraft/DedicatedServer]: To change this, set "online-mode" to "true" in the server.properties file.
+[14:14:00] [Server thread/INFO] [de.ri.wo.LocalUndergroundBiomes/]: Riftstrata local underground biome scope attached to vanilla Overworld
+[14:14:00] [Server thread/INFO] [minecraft/DedicatedServer]: Preparing level "Disc289Synthetic"
+[14:14:06] [Server thread/INFO] [minecraft/MinecraftServer]: Preparing start region for dimension minecraft:overworld
+[14:14:12] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[14:14:12] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[14:14:12] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[14:14:12] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[14:14:12] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[14:14:12] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[14:14:12] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[14:14:12] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[14:14:12] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[14:14:12] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[14:14:12] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[14:14:12] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[14:14:12] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[14:14:13] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[14:14:13] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[14:14:14] [Server thread/INFO] [minecraft/LoggerChunkProgressListener]: Time elapsed: 7822 ms
+[14:14:14] [Server thread/INFO] [minecraft/DedicatedServer]: Done (14.549s)! For help, type "help"
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 2029 0 0 0
+[14:14:14] [LanServerPinger #1/WARN] [minecraft/LanServerPinger]: LanServerPinger: Network is unreachable
+[14:14:14] [Server thread/INFO] [ne.mi.se.pe.PermissionAPI/]: Successfully initialized permission handler forge:default_handler
+DISC289_CROSS_DONE seed=2029 next=256 cold=3 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 2029 0 0 256
+DISC289_CROSS_DONE seed=2029 next=512 cold=3 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 2029 0 0 512
+DISC289_CROSS_DONE seed=2029 next=768 cold=4 positive=0
+[14:14:17] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 2525ms or 50 ticks behind
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 2029 0 0 768
+DISC289_CROSS_DONE seed=2029 next=1024 cold=6 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 2029 0 0 1024
+DISC289_CROSS_DONE seed=2029 next=1280 cold=1 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 2029 0 0 1280
+DISC289_CROSS_DONE seed=2029 next=1536 cold=1 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 2029 0 0 1536
+DISC289_CROSS_DONE seed=2029 next=1792 cold=6 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 2029 0 0 1792
+DISC289_CROSS_DONE seed=2029 next=2048 cold=3 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 2029 0 0 2048
+DISC289_CROSS_DONE seed=2029 next=2304 cold=2 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 2029 0 0 2304
+DISC289_CROSS_DONE seed=2029 next=2560 cold=3 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 2029 0 0 2560
+DISC289_CROSS_DONE seed=2029 next=2816 cold=1 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 2029 0 0 2816
+DISC289_CROSS_DONE seed=2029 next=3072 cold=2 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 2029 0 0 3072
+DISC289_CROSS_DONE seed=2029 next=3328 cold=1 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 2029 0 0 3328
+DISC289_CROSS_DONE seed=2029 next=3584 cold=5 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 2029 0 0 3584
+DISC289_CROSS_DONE seed=2029 next=3840 cold=5 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 2029 0 0 3840
+DISC289_CROSS_DONE seed=2029 next=4096 cold=4 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 2029 0 0 4096
+DISC289_CROSS_DONE seed=2029 next=4352 cold=3 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 2029 0 0 4352
+DISC289_CROSS_DONE seed=2029 next=4608 cold=3 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 2029 0 0 4608
+DISC289_CROSS_DONE seed=2029 next=4864 cold=5 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 2029 0 0 4864
+DISC289_CROSS_DONE seed=2029 next=5120 cold=0 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 2029 0 0 5120
+DISC289_CROSS_DONE seed=2029 next=5376 cold=2 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 2029 0 0 5376
+DISC289_CROSS_DONE seed=2029 next=5632 cold=1 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 2029 0 0 5632
+DISC289_CROSS_DONE seed=2029 next=5888 cold=1 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 2029 0 0 5888
+DISC289_CROSS_DONE seed=2029 next=6144 cold=2 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 2029 0 0 6144
+DISC289_CROSS_DONE seed=2029 next=6400 cold=3 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 2029 0 0 6400
+DISC289_CROSS_DONE seed=2029 next=6656 cold=2 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 2029 0 0 6656
+DISC289_CROSS_DONE seed=2029 next=6912 cold=1 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 2029 0 0 6912
+DISC289_CROSS_DONE seed=2029 next=7168 cold=2 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 2029 0 0 7168
+DISC289_CROSS_DONE seed=2029 next=7424 cold=1 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 2029 0 0 7424
+DISC289_CROSS_DONE seed=2029 next=7680 cold=2 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 2029 0 0 7680
+DISC289_CROSS_DONE seed=2029 next=7936 cold=4 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 2029 0 0 7936
+DISC289_CROSS_DONE seed=2029 next=8192 cold=0 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 2029 0 0 8192
+DISC289_CROSS_DONE seed=2029 next=8448 cold=1 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 2029 0 0 8448
+DISC289_CROSS_DONE seed=2029 next=8704 cold=1 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 2029 0 0 8704
+DISC289_CROSS_DONE seed=2029 next=8960 cold=1 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 2029 0 0 8960
+DISC289_CROSS_DONE seed=2029 next=9216 cold=1 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 2029 0 0 9216
+DISC289_CROSS_DONE seed=2029 next=9472 cold=3 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 2029 0 0 9472
+DISC289_CROSS_DONE seed=2029 next=9728 cold=2 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 2029 0 0 9728
+DISC289_CROSS_DONE seed=2029 next=9984 cold=3 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 2029 0 0 9984
+DISC289_CROSS_DONE seed=2029 next=10240 cold=1 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 2029 0 0 10240
+DISC289_CROSS_DONE seed=2029 next=10460 cold=3 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 2029 0 0 10460
+DISC289_CROSS_DONE seed=2029 next=10716 cold=2 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 2029 0 0 10716
+DISC289_CROSS_DONE seed=2029 next=10972 cold=4 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 2029 0 0 10972
+DISC289_CROSS_DONE seed=2029 next=11228 cold=2 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 2029 0 0 11228
+DISC289_CROSS_DONE seed=2029 next=11484 cold=3 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 2029 0 0 11484
+DISC289_CROSS_DONE seed=2029 next=11740 cold=2 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 2029 0 0 11740
+DISC289_CROSS_DONE seed=2029 next=11789 cold=4 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 2029 0 0 11789
+DISC289_CROSS_DONE seed=2029 next=12045 cold=4 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 2029 0 0 12045
+DISC289_CROSS_DONE seed=2029 next=12301 cold=3 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 2029 0 0 12301
+DISC289_CROSS_DONE seed=2029 next=12557 cold=1 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 2029 0 0 12557
+DISC289_CROSS_DONE seed=2029 next=12813 cold=1 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 2029 0 0 12813
+DISC289_CROSS_DONE seed=2029 next=13069 cold=1 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 2029 0 0 13069
+DISC289_CROSS_DONE seed=2029 next=13325 cold=2 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 2029 0 0 13325
+DISC289_CROSS_DONE seed=2029 next=13581 cold=0 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 2029 0 0 13581
+DISC289_CROSS_DONE seed=2029 next=13837 cold=2 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 2029 0 0 13837
+DISC289_CROSS_DONE seed=2029 next=14093 cold=0 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 2029 0 0 14093
+DISC289_CROSS_DONE seed=2029 next=14349 cold=2 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 2029 0 0 14349
+DISC289_CROSS_DONE seed=2029 next=14605 cold=1 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 2029 0 0 14605
+DISC289_CROSS_DONE seed=2029 next=14861 cold=4 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 2029 0 0 14861
+DISC289_CROSS_DONE seed=2029 next=15117 cold=3 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 2029 0 0 15117
+DISC289_CROSS_DONE seed=2029 next=15373 cold=2 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 2029 0 0 15373
+DISC289_CROSS_DONE seed=2029 next=15629 cold=2 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 2029 0 0 15629
+DISC289_CROSS_DONE seed=2029 next=15885 cold=1 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 2029 0 0 15885
+DISC289_CROSS_DONE seed=2029 next=16141 cold=1 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 2029 0 0 16141
+DISC289_CROSS_DONE seed=2029 next=16397 cold=0 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 2029 0 0 16397
+DISC289_CROSS_DONE seed=2029 next=16641 cold=3 positive=0
+QA> stop
+[14:15:51] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping the server
+[14:15:51] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[14:15:51] [Server thread/INFO] [minecraft/MinecraftServer]: Saving players
+[14:15:51] [Server thread/INFO] [minecraft/MinecraftServer]: Saving worlds
+[14:15:54] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Disc289Synthetic]'/minecraft:overworld
+[14:15:56] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Disc289Synthetic]'/minecraft:the_nether
+[14:15:56] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Disc289Synthetic]'/minecraft:the_end
+[14:15:56] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Disc289Synthetic]'/riftstrata:far_rift
+[14:15:56] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (Disc289Synthetic): All chunks are saved
+[14:15:56] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[14:15:56] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[14:15:56] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (far_rift): All chunks are saved
+[14:15:56] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved

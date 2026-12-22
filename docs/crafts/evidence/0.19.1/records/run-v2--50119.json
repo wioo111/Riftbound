@@ -1,0 +1,15 @@
+{
+  "seed": -50119,
+  "package": "5b38677fc0136855b24b3bb5d07fd33a27d91c6813d1d28c88a4709f2fc71ae6",
+  "observer": "bf64e102a64c1c7df62e0a6fe4f75a8bfc67fe381e98743a45b251da6f268877",
+  "found": [
+    "record_sunken_ship"
+  ],
+  "visited": 6,
+  "verified_native_positive": [
+    "DISC289_OPENED record_sunken_ship pos=886, 43, -1830 action=CONSUME menu=net.minecraft.world.inventory.ChestMenu slot=23 transfer=true seed=-7012036237681473160"
+  ],
+  "exit": 0,
+  "log": "a97a98ecfb3154892230c91b566e66db39379480651641c0e8db73d4aaa35165",
+  "human_gui": false
+}
