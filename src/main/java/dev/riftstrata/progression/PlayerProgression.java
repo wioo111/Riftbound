@@ -212,14 +212,15 @@ public final class PlayerProgression implements ICapabilitySerializable<Compound
         if (player.isSleeping() && player.getSleepTimer() >= 100) {
             data.mana = max;
         } else if (data.delay == 0 && !(player.isUsingItem() && ProgressionContent.isMagicItem(player.getUseItem())) && data.mana < max) {
-            float rate = nominalRate(player.isSprinting(), stationary, player.isCrouching());
+            float rate = nominalRate(player.isSprinting(), stationary, player.isCrouching())
+                * dev.riftstrata.world.relics.WildRelics.manaRegenerationMultiplier(player);
             float multiplier = hungerMultiplier(player.getFoodData().getFoodLevel());
             int goldPieces = 0;
             for (ItemStack armor : player.getArmorSlots())
                 if (armor.getItem() instanceof ArmorItem piece && piece.getMaterial() == ArmorMaterials.GOLD) goldPieces++;
             var regeneration = player.getEffect(ProgressionContent.REGENERATION.get());
             if (regeneration != null) rate += (regeneration.getAmplifier() + 1) * 4;
-            data.mana = Math.min(max, data.mana + rate * multiplier * dev.riftstrata.world.relics.WildRelics.manaRegenerationMultiplier(player) * (1 + goldPieces * .05f) / 20);
+            data.mana = Math.min(max, data.mana + rate * multiplier * (1 + goldPieces * .05f) / 20);
         }
         if (player.tickCount % 5 == 0 || (data.mana == max && data.sent != null && data.sent.mana() < max))
             data.sync(player);
