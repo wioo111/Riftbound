@@ -63,6 +63,8 @@ public final class EidolonRenderer extends ArrivalRenderer<EidolonWyrm> {
                 bone.setRotY(yaw); bone.setRotX(pitch);
                 bone.setScaleX(scale); bone.setScaleY(scale); bone.setScaleZ(scale);
                 bone.setPosY((float)(entity.getBbHeight()*8));
+                // The baked model can be reused between entities; reset head visibility.
+                bone.setHidden(false); bone.setChildrenHidden(false);
             });
             WormPath.Samples trail=entity.renderTrail(partial);
             var arrival=Manifestation.find(entity);
