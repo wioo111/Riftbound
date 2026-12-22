@@ -1,0 +1,1206 @@
+[
+  {
+    "kind": "PR",
+    "number": 269,
+    "url": "https://github.com/wioo111/Riftstrata/pull/269",
+    "title": "Add local sound cues and wildlife investigation goals (#254)",
+    "state_at_archive": "open",
+    "tracking_status": "administratively_archived_work_not_certified_complete",
+    "original_head": "feature/wild-stealth",
+    "original_tip": "f5442efe55ac371f422de51da535845a1baff3fc67ac1f1498c73ba7bf5e8dfa",
+    "original_base": "stage/wild-relics",
+    "archival_tag": "archive/pre-cleanup-20261223"
+  },
+  {
+    "kind": "PR",
+    "number": 268,
+    "url": "https://github.com/wioo111/Riftstrata/pull/268",
+    "title": "#258 荒野武器与五种投掷物",
+    "state_at_archive": "open",
+    "tracking_status": "administratively_archived_work_not_certified_complete",
+    "original_head": "feature/wild-weapons",
+    "original_tip": "696fb07a70fa2de86d3b081190c4710f20bd460776858ff840c8d44158af954e",
+    "original_base": "stage/wild-relics",
+    "archival_tag": "archive/pre-cleanup-20261223"
+  },
+  {
+    "kind": "PR",
+    "number": 267,
+    "url": "https://github.com/wioo111/Riftstrata/pull/267",
+    "title": "荒野遗咒：十二件副手遗物与代价",
+    "state_at_archive": "open",
+    "tracking_status": "administratively_archived_work_not_certified_complete",
+    "original_head": "feature/wild-relics",
+    "original_tip": "d2e8d0a7ed0eca7ccba2ff351613adb89478d8066bf4de54dd64af15baf07ee3",
+    "original_base": "stage/wild-relics",
+    "archival_tag": "archive/pre-cleanup-20261223"
+  },
+  {
+    "kind": "PR",
+    "number": 242,
+    "url": "https://github.com/wioo111/Riftstrata/pull/242",
+    "title": "#240｜14 个 Boss 的情境召唤提示与双语探索指引",
+    "state_at_archive": "open",
+    "tracking_status": "administratively_archived_work_not_certified_complete",
+    "original_head": "fix/contextual-summon-hints",
+    "original_tip": "019d6c77502d46c4bc41c3aa1086a424909f8a188a346b4fca71ce9a9e0aad10",
+    "original_base": "main",
+    "archival_tag": "archive/pre-cleanup-20261223"
+  },
+  {
+    "kind": "PR",
+    "number": 239,
+    "url": "https://github.com/wioo111/Riftstrata/pull/239",
+    "title": "裂隙中继站｜只按原配对返回，失效时沿用安全回退",
+    "state_at_archive": "open",
+    "tracking_status": "administratively_archived_work_not_certified_complete",
+    "original_head": "feature/riftstrata-paired-relay",
+    "original_tip": "fb0eb462bd668f831f740abaefa233d690dababb0c6d6048d9b5c54497b109ef",
+    "original_base": "main",
+    "archival_tag": "archive/pre-cleanup-20261223"
+  },
+  {
+    "kind": "PR",
+    "number": 236,
+    "url": "https://github.com/wioo111/Riftstrata/pull/236",
+    "title": "Allow all Far Rift surfaces and confirm genuine rear weak-point feedback",
+    "state_at_archive": "open",
+    "tracking_status": "administratively_archived_work_not_certified_complete",
+    "original_head": "feature/riftstrata-whale-surface-rear-native-validation",
+    "original_tip": "3079499c85ede95d2061e4b30856e06230593e3573d90ce7a2507dcf4dba422a",
+    "original_base": "main",
+    "archival_tag": "archive/pre-cleanup-20261223"
+  },
+  {
+    "kind": "PR",
+    "number": 233,
+    "url": "https://github.com/wioo111/Riftstrata/pull/233",
+    "title": "#61 洞穴跌水｜安全短通路可跨洞穴群系边界",
+    "state_at_archive": "open",
+    "tracking_status": "administratively_archived_work_not_certified_complete",
+    "original_head": "feature/cave-cascade-center-host-only",
+    "original_tip": "f716f1977af2868f60bbbae4a9c908981b60fc4d028edecbf52a0c19524da7cf",
+    "original_base": "main",
+    "archival_tag": "archive/pre-cleanup-20261223"
+  },
+  {
+    "kind": "PR",
+    "number": 232,
+    "url": "https://github.com/wioo111/Riftstrata/pull/232",
+    "title": "#63 悬空村落｜保留原模板与双向安全通路",
+    "state_at_archive": "open",
+    "tracking_status": "administratively_archived_work_not_certified_complete",
+    "original_head": "feature/riftstrata-suspended-village-admission",
+    "original_tip": "a944cd6cf69b618e77512ac29f72e4c48bbe8b0659dff1802023c6932b226dc8",
+    "original_base": "main",
+    "archival_tag": "archive/pre-cleanup-20261223"
+  },
+  {
+    "kind": "PR",
+    "number": 226,
+    "url": "https://github.com/wioo111/Riftstrata/pull/226",
+    "title": "#219 后续试验｜窄海岸灯塔，保留原选址保护",
+    "state_at_archive": "open",
+    "tracking_status": "administratively_archived_work_not_certified_complete",
+    "original_head": "feature/riftstrata-coastal-lighthouse-narrow",
+    "original_tip": "115b9c56321bead561448a747d3c72fb0d39959dbfa52e2d6dc1de4fb9a7435b",
+    "original_base": "feature/riftstrata-coastal-lighthouse",
+    "archival_tag": "archive/pre-cleanup-20261223"
+  },
+  {
+    "kind": "PR",
+    "number": 219,
+    "url": "https://github.com/wioo111/Riftstrata/pull/219",
+    "title": "#66 海岸灯塔｜Riftstrata 原样移植与选址复核",
+    "state_at_archive": "open",
+    "tracking_status": "administratively_archived_work_not_certified_complete",
+    "original_head": "feature/riftstrata-coastal-lighthouse",
+    "original_tip": "1504c3a0d81f5061d491d98ffbce90b44d87cbc6c8a0dcc2a6b5b516eb1e8bad",
+    "original_base": "main",
+    "archival_tag": "archive/pre-cleanup-20261223"
+  },
+  {
+    "kind": "PR",
+    "number": 210,
+    "url": "https://github.com/wioo111/Riftstrata/pull/210",
+    "title": "#61 巨树遗林｜双树遗迹和保留自然绕行",
+    "state_at_archive": "open",
+    "tracking_status": "administratively_archived_work_not_certified_complete",
+    "original_head": "feature/riftstrata-giant-grove",
+    "original_tip": "db1c1b3872dc726066afe815a321872d6b8d681e0543f0a98803ecca14f3e3fa",
+    "original_base": "main",
+    "archival_tag": "archive/pre-cleanup-20261223"
+  },
+  {
+    "kind": "PR",
+    "number": 209,
+    "url": "https://github.com/wioo111/Riftstrata/pull/209",
+    "title": "法术弹｜迁移可区分的释放、撞墙与消散反馈",
+    "state_at_archive": "open",
+    "tracking_status": "administratively_archived_work_not_certified_complete",
+    "original_head": "feature/riftstrata-magic-cast-presentation",
+    "original_tip": "9b135d59ee9e135b168bf737fc4ceecb70835f8a836eb0509063349989efb07b",
+    "original_base": "main",
+    "archival_tag": "archive/pre-cleanup-20261223"
+  },
+  {
+    "kind": "PR",
+    "number": 198,
+    "url": "https://github.com/wioo111/Riftstrata/pull/198",
+    "title": "#66 废弃农场｜三格水井与双灌溉田迁入 Riftstrata",
+    "state_at_archive": "open",
+    "tracking_status": "administratively_archived_work_not_certified_complete",
+    "original_head": "feature/riftstrata-abandoned-farm",
+    "original_tip": "f501e76b3fc9ad48e1a6a6269745f447ea2acb5300c15446b185c39b171d5175",
+    "original_base": "main",
+    "archival_tag": "archive/pre-cleanup-20261223"
+  },
+  {
+    "kind": "PR",
+    "number": 196,
+    "url": "https://github.com/wioo111/Riftstrata/pull/196",
+    "title": "#61 洞穴跌水｜迁移封闭水窗和干路出口检查",
+    "state_at_archive": "open",
+    "tracking_status": "administratively_archived_work_not_certified_complete",
+    "original_head": "feature/riftstrata-cave-cascade-egress",
+    "original_tip": "6afda48fbac12cef0732569a9f632190ec31b4acd09d22533cf3d2a6f630d1b1",
+    "original_base": "main",
+    "archival_tag": "archive/pre-cleanup-20261223"
+  },
+  {
+    "kind": "PR",
+    "number": 188,
+    "url": "https://github.com/wioo111/Riftstrata/pull/188",
+    "title": "天穹巨鲸｜迁移后的天然召唤地面与弱点命中反馈",
+    "state_at_archive": "open",
+    "tracking_status": "administratively_archived_work_not_certified_complete",
+    "original_head": "feature/riftstrata-sky-whale-combat",
+    "original_tip": "806ab3d842089c75effe7630d64fdd985f72be564794f3ef33d662ec8e3eaac1",
+    "original_base": "refactor/riftstrata-namespace",
+    "archival_tag": "archive/pre-cleanup-20261223"
+  },
+  {
+    "kind": "PR",
+    "number": 182,
+    "url": "https://github.com/wioo111/Riftstrata/pull/182",
+    "title": "天穹巨鲸｜实际打中背部弱点后给出可辨识反馈",
+    "state_at_archive": "open",
+    "tracking_status": "administratively_archived_work_not_certified_complete",
+    "original_head": "feature/expansion-combat-art-sky-whale-rear-hit",
+    "original_tip": "17d6191f1824e4804382919068ae43dddb83e56c87dc69f8cb6fee0da976e8fe",
+    "original_base": "stage/rift-expansion",
+    "archival_tag": "archive/pre-cleanup-20261223"
+  },
+  {
+    "kind": "PR",
+    "number": 180,
+    "url": "https://github.com/wioo111/Riftstrata/pull/180",
+    "title": "天穹巨鲸｜让四种天然裂隙地表都能作为生存开战点",
+    "state_at_archive": "open",
+    "tracking_status": "administratively_archived_work_not_certified_complete",
+    "original_head": "feature/v0.22.0-sky-whale-native-footing",
+    "original_tip": "27e49da4b1408d9a32bcf8c053166ab672add671f7de5f5c2c6146fbde4dc5b5",
+    "original_base": "stage/rift-expansion",
+    "archival_tag": "archive/pre-cleanup-20261223"
+  },
+  {
+    "kind": "PR",
+    "number": 173,
+    "url": "https://github.com/wioo111/Riftstrata/pull/173",
+    "title": "#63 悬空村落｜修正原入口检查的地表投影高度",
+    "state_at_archive": "open",
+    "tracking_status": "administratively_archived_work_not_certified_complete",
+    "original_head": "feature/expansion-rift-village-projection",
+    "original_tip": "c4f262813dbb7180a3e77fd951be48607041b08ac906a6d47e2bb088c19e898d",
+    "original_base": "feature/expansion-rift-life-structures",
+    "archival_tag": "archive/pre-cleanup-20261223"
+  },
+  {
+    "kind": "PR",
+    "number": 171,
+    "url": "https://github.com/wioo111/Riftstrata/pull/171",
+    "title": "#61 洞穴跌水｜避开两端封死的干通道",
+    "state_at_archive": "open",
+    "tracking_status": "administratively_archived_work_not_certified_complete",
+    "original_head": "feature/expansion-cave-cascade-egress",
+    "original_tip": "f9a093a0b02c91c6e1d762e13157f6b3130337a703a4a93fcae7fb037524afca",
+    "original_base": "feature/expansion-cave-cascade",
+    "archival_tag": "archive/pre-cleanup-20261223"
+  },
+  {
+    "kind": "PR",
+    "number": 168,
+    "url": "https://github.com/wioo111/Riftstrata/pull/168",
+    "title": "#65｜王庭之主：让第二次真冲刺更容易辨认",
+    "state_at_archive": "open",
+    "tracking_status": "administratively_archived_work_not_certified_complete",
+    "original_head": "feature/expansion-polish-court-lord-reprise",
+    "original_tip": "bfad0d094181d2193c6e5ee45aaa78f60f8969a7519f0bc8b160d1d92064e261",
+    "original_base": "feature/expansion-integrated-candidate-rev2",
+    "archival_tag": "archive/pre-cleanup-20261223"
+  },
+  {
+    "kind": "PR",
+    "number": 167,
+    "url": "https://github.com/wioo111/Riftstrata/pull/167",
+    "title": "#68｜天穹巨鲸 Boss：收窄颊腹、保留宽鳍和弱点甲板",
+    "state_at_archive": "open",
+    "tracking_status": "administratively_archived_work_not_certified_complete",
+    "original_head": "feature/expansion-polish-sky-whale-silhouette",
+    "original_tip": "50767ab4bffd8ae1b5d78d2e811ac4c45a8c5076fc36bfb21f5c497c57882a98",
+    "original_base": "feature/expansion-integrated-candidate-rev2",
+    "archival_tag": "archive/pre-cleanup-20261223"
+  },
+  {
+    "kind": "PR",
+    "number": 164,
+    "url": "https://github.com/wioo111/Riftstrata/pull/164",
+    "title": "#66｜废弃农场：排除会封住中央路的生成落点",
+    "state_at_archive": "open",
+    "tracking_status": "administratively_archived_work_not_certified_complete",
+    "original_head": "feature/expansion-farm-entry-gate",
+    "original_tip": "22bc51dc1ed9951a5a07bb2b96a7f62ad2bb10a0ec7642fd3c20cf8eae933414",
+    "original_base": "feature/expansion-facilities-abandoned-farm",
+    "archival_tag": "archive/pre-cleanup-20261223"
+  },
+  {
+    "kind": "PR",
+    "number": 162,
+    "url": "https://github.com/wioo111/Riftstrata/pull/162",
+    "title": "#60 / #68｜巨型矿坑：有绕行步道的原版安全闸（资源候选）",
+    "state_at_archive": "open",
+    "tracking_status": "administratively_archived_work_not_certified_complete",
+    "original_head": "feature/expansion-polish-mine-switchyard",
+    "original_tip": "133a8472fc34a5e71ef761726d3a3ff6050f36b2e478ad0611556942175c957b",
+    "original_base": "feature/expansion-dungeons",
+    "archival_tag": "archive/pre-cleanup-20261223"
+  },
+  {
+    "kind": "PR",
+    "number": 154,
+    "url": "https://github.com/wioo111/Riftstrata/pull/154",
+    "title": "#66 古代升降井｜原版水柱与双向干梯（模板待接入）",
+    "state_at_archive": "open",
+    "tracking_status": "administratively_archived_work_not_certified_complete",
+    "original_head": "feature/expansion-ancient-elevator-asset",
+    "original_tip": "eb0520735fdbe230affa4467ad9a2ba7e3009c27997774721565dfb95977f39b",
+    "original_base": "feature/expansion-living-convergence",
+    "archival_tag": "archive/pre-cleanup-20261223"
+  },
+  {
+    "kind": "PR",
+    "number": 152,
+    "url": "https://github.com/wioo111/Riftstrata/pull/152",
+    "title": "#61 海底矿物渗口｜小型海泡菜栖地与双向游路",
+    "state_at_archive": "open",
+    "tracking_status": "administratively_archived_work_not_certified_complete",
+    "original_head": "feature/expansion-hydrothermal-mineral-seep",
+    "original_tip": "5b566ff241440085094732e7de036e3e5db6d66417e8704ca99281577246f143",
+    "original_base": "stage/rift-expansion",
+    "archival_tag": "archive/pre-cleanup-20261223"
+  },
+  {
+    "kind": "PR",
+    "number": 147,
+    "url": "https://github.com/wioo111/Riftstrata/pull/147",
+    "title": "#64 坍塌王宫｜补齐王庭之主的自然入口接线",
+    "state_at_archive": "open",
+    "tracking_status": "administratively_archived_work_not_certified_complete",
+    "original_head": "feature/expansion-collapsed-palace-terrace",
+    "original_tip": "3dcf40c41dda87ae3f03bb8d9d913e1ceac915e0a2eb2e78ede1f447c179781c",
+    "original_base": "stage/rift-expansion",
+    "archival_tag": "archive/pre-cleanup-20261223"
+  },
+  {
+    "kind": "PR",
+    "number": 145,
+    "url": "https://github.com/wioo111/Riftstrata/pull/145",
+    "title": "#68 灯笼水母｜在安全水下静台短暂停歇",
+    "state_at_archive": "open",
+    "tracking_status": "administratively_archived_work_not_certified_complete",
+    "original_head": "feature/expansion-lantern-jelly-rest",
+    "original_tip": "cb19df18437270d7460dbc50edc0024644e5f2a08d46a558e65af739c3e2b3b7",
+    "original_base": "stage/rift-expansion",
+    "archival_tag": "archive/pre-cleanup-20261223"
+  },
+  {
+    "kind": "PR",
+    "number": 140,
+    "url": "https://github.com/wioo111/Riftstrata/pull/140",
+    "title": "#60 沉没宫殿｜抬高正门，同门进出",
+    "state_at_archive": "open",
+    "tracking_status": "administratively_archived_work_not_certified_complete",
+    "original_head": "feature/expansion-sunken-palace-same-front",
+    "original_tip": "800fb8ec1753855ec033d40c1484577880339b951ccaaa6ad50ad94631a31dd1",
+    "original_base": "feature/expansion-palace-ocean-reservations-r2",
+    "archival_tag": "archive/pre-cleanup-20261223"
+  },
+  {
+    "kind": "PR",
+    "number": 136,
+    "url": "https://github.com/wioo111/Riftstrata/pull/136",
+    "title": "#60 废弃图书馆｜让原有火把挂在两侧砖墙上",
+    "state_at_archive": "open",
+    "tracking_status": "administratively_archived_work_not_certified_complete",
+    "original_head": "feature/expansion-library-stable-wall-torches",
+    "original_tip": "af2ea556d9fb6996f239b35af15674ea892abec35552569685a3b9cc1871ffab",
+    "original_base": "feature/expansion-ice-temple-dry-waterway",
+    "archival_tag": "archive/pre-cleanup-20261223"
+  },
+  {
+    "kind": "PR",
+    "number": 133,
+    "url": "https://github.com/wioo111/Riftstrata/pull/133",
+    "title": "#60 冰封神庙｜收住水道，保留干燥的滑冰通路",
+    "state_at_archive": "open",
+    "tracking_status": "administratively_archived_work_not_certified_complete",
+    "original_head": "feature/expansion-ice-temple-dry-waterway",
+    "original_tip": "1e6a088778a9e2f8d05df8bf7693475abdf8339c1b353466640bb796dd79afc5",
+    "original_base": "feature/expansion-dungeons",
+    "archival_tag": "archive/pre-cleanup-20261223"
+  },
+  {
+    "kind": "PR",
+    "number": 130,
+    "url": "https://github.com/wioo111/Riftstrata/pull/130",
+    "title": "#60 沉没宫殿｜为入口和撤离通道预留海底空间",
+    "state_at_archive": "open",
+    "tracking_status": "administratively_archived_work_not_certified_complete",
+    "original_head": "feature/expansion-palace-ocean-reservations-r2",
+    "original_tip": "2fe1b03aae006456955c67546c630a0b63bfad3f9ee84b62ee161170212f3d71",
+    "original_base": "feature/expansion-dungeons-sunken-palace",
+    "archival_tag": "archive/pre-cleanup-20261223"
+  },
+  {
+    "kind": "PR",
+    "number": 128,
+    "url": "https://github.com/wioo111/Riftstrata/pull/128",
+    "title": "#60 沉没宫殿｜用暖灯标出后门和回程",
+    "state_at_archive": "open",
+    "tracking_status": "administratively_archived_work_not_certified_complete",
+    "original_head": "fix/expansion-sunken-palace-return-lights",
+    "original_tip": "3b0d8edbd07aef5c18a3b2e0ec9a08a633f9ef219960868e92acf8b93844c34e",
+    "original_base": "feature/expansion-dungeons-sunken-palace",
+    "archival_tag": "archive/pre-cleanup-20261223"
+  },
+  {
+    "kind": "PR",
+    "number": 124,
+    "url": "https://github.com/wioo111/Riftstrata/pull/124",
+    "title": "#65 独眼巨鹿｜墙后不再出现中心挥爪粒子",
+    "state_at_archive": "open",
+    "tracking_status": "administratively_archived_work_not_certified_complete",
+    "original_head": "fix/expansion-deer-swipe-loaded-visual-ray",
+    "original_tip": "1b0e97193b51ae39a9ea838a892032619f67afe7ba4acda59edbc631a233cb52",
+    "original_base": "feature/expansion-combat-art-deer-melee",
+    "archival_tag": "archive/pre-cleanup-20261223"
+  },
+  {
+    "kind": "PR",
+    "number": 120,
+    "url": "https://github.com/wioo111/Riftstrata/pull/120",
+    "title": "#61 海底热泉｜排除两头封死的短通道",
+    "state_at_archive": "open",
+    "tracking_status": "administratively_archived_work_not_certified_complete",
+    "original_head": "fix/expansion-hydrothermal-approach",
+    "original_tip": "b22ee41ff5e7a803b95eca01757b072f31d6c2143e9a1fe97bee6da254eb11b8",
+    "original_base": "feature/expansion-hydrothermal-vents",
+    "archival_tag": "archive/pre-cleanup-20261223"
+  },
+  {
+    "kind": "PR",
+    "number": 114,
+    "url": "https://github.com/wioo111/Riftstrata/pull/114",
+    "title": "#60 地下监狱｜给两套路线的火把补上墙体支撑",
+    "state_at_archive": "open",
+    "tracking_status": "administratively_archived_work_not_certified_complete",
+    "original_head": "fix/expansion-prison-supported-torches",
+    "original_tip": "6a900eb0926f3aa73f055f194997ec5baec258463f352eea969119dca9a9a3b7",
+    "original_base": "feature/expansion-dungeons-prison-mouth-qa",
+    "archival_tag": "archive/pre-cleanup-20261223"
+  },
+  {
+    "kind": "PR",
+    "number": 112,
+    "url": "https://github.com/wioo111/Riftstrata/pull/112",
+    "title": "深海地貌｜保留绕行通道的海底热泉",
+    "state_at_archive": "open",
+    "tracking_status": "administratively_archived_work_not_certified_complete",
+    "original_head": "feature/expansion-hydrothermal-vents",
+    "original_tip": "ccdf1c60c78e35c068b9664cf7314c1425b0deb2ab3ee437e5a0a0822b1b7b5a",
+    "original_base": "stage/rift-expansion",
+    "archival_tag": "archive/pre-cleanup-20261223"
+  },
+  {
+    "kind": "PR",
+    "number": 110,
+    "url": "https://github.com/wioo111/Riftstrata/pull/110",
+    "title": "洞穴地貌｜保留干燥通道的小型封闭跌水",
+    "state_at_archive": "open",
+    "tracking_status": "administratively_archived_work_not_certified_complete",
+    "original_head": "feature/expansion-cave-cascade",
+    "original_tip": "a7595d2340ae6dd65591d3ffdbc58447193b619bef3006913f43476766c2318f",
+    "original_base": "stage/rift-expansion",
+    "archival_tag": "archive/pre-cleanup-20261223"
+  },
+  {
+    "kind": "PR",
+    "number": 109,
+    "url": "https://github.com/wioo111/Riftstrata/pull/109",
+    "title": "沉船变体｜仅在两侧水路合格时加入可选储物间",
+    "state_at_archive": "open",
+    "tracking_status": "administratively_archived_work_not_certified_complete",
+    "original_head": "feature/expansion-polish-wreck-pocket",
+    "original_tip": "0ec5d22c2b1439863ed7c74b47930a3c16a9fd3699c9915d84a289d490566c32",
+    "original_base": "stage/rift-expansion",
+    "archival_tag": "archive/pre-cleanup-20261223"
+  },
+  {
+    "kind": "PR",
+    "number": 108,
+    "url": "https://github.com/wioo111/Riftstrata/pull/108",
+    "title": "世界的回响｜潮涌恢复时复核天然原址",
+    "state_at_archive": "open",
+    "tracking_status": "administratively_archived_work_not_certified_complete",
+    "original_head": "feature/expansion-echoes-tide-origin",
+    "original_tip": "e1f7aaac74cc9d53b06930b8e88639edd2f1774b198dc498514b902e2023b194",
+    "original_base": "stage/rift-expansion",
+    "archival_tag": "archive/pre-cleanup-20261223"
+  },
+  {
+    "kind": "PR",
+    "number": 107,
+    "url": "https://github.com/wioo111/Riftstrata/pull/107",
+    "title": "世界的回响｜远古铁路修好后响一声",
+    "state_at_archive": "open",
+    "tracking_status": "administratively_archived_work_not_certified_complete",
+    "original_head": "feature/expansion-echoes-railway",
+    "original_tip": "0fa32244b928ef57faf5d67e1aca5142714970ee84e58b957ee4b6381fa0534e",
+    "original_base": "stage/rift-expansion",
+    "archival_tag": "archive/pre-cleanup-20261223"
+  },
+  {
+    "kind": "PR",
+    "number": 104,
+    "url": "https://github.com/wioo111/Riftstrata/pull/104",
+    "title": "战斗表现｜克苏鲁之脑的 24 刻恢复动作",
+    "state_at_archive": "open",
+    "tracking_status": "administratively_archived_work_not_certified_complete",
+    "original_head": "feature/expansion-combat-art-brain-recovery",
+    "original_tip": "dc93235fcf9a878f074e4fd14b924671095066eb45d16055627f034bdc773039",
+    "original_base": "stage/rift-expansion",
+    "archival_tag": "archive/pre-cleanup-20261223"
+  },
+  {
+    "kind": "PR",
+    "number": 103,
+    "url": "https://github.com/wioo111/Riftstrata/pull/103",
+    "title": "#66 裂隙中继站｜原版拉杆修复，只返回已配对入口",
+    "state_at_archive": "open",
+    "tracking_status": "administratively_archived_work_not_certified_complete",
+    "original_head": "feature/expansion-facilities-rift-relay",
+    "original_tip": "bbfa217fc0e67cbd7b3a49d92f885b22cbf30d4c1f95a40ff032e6ab8fba7dfa",
+    "original_base": "stage/rift-expansion",
+    "archival_tag": "archive/pre-cleanup-20261223"
+  },
+  {
+    "kind": "PR",
+    "number": 100,
+    "url": "https://github.com/wioo111/Riftstrata/pull/100",
+    "title": "[#61] QA preview: isolate dry Glacier Cave ribs",
+    "state_at_archive": "open",
+    "tracking_status": "administratively_archived_work_not_certified_complete",
+    "original_head": "feature/expansion-glacier-cave-qa",
+    "original_tip": "b8f243c1cbeb404ddca4f50f61cfc39f29cd11d2459f02c49a9b9c97946a79c2",
+    "original_base": "feature/expansion-crystal-cavern-worldgen-only",
+    "archival_tag": "archive/pre-cleanup-20261223"
+  },
+  {
+    "kind": "PR",
+    "number": 97,
+    "url": "https://github.com/wioo111/Riftstrata/pull/97",
+    "title": "#66 独立天然水梯站｜维修、干梯绕行和双向出入口",
+    "state_at_archive": "open",
+    "tracking_status": "administratively_archived_work_not_certified_complete",
+    "original_head": "feature/expansion-facilities-water-lift-host",
+    "original_tip": "75702c429996559bf7d832b50ee9851bf5553c079af2fb9243705d9686c77aef",
+    "original_base": "feature/expansion-facilities-water-lift",
+    "archival_tag": "archive/pre-cleanup-20261223"
+  },
+  {
+    "kind": "PR",
+    "number": 96,
+    "url": "https://github.com/wioo111/Riftstrata/pull/96",
+    "title": "#66 观测塔｜原版磁石回航与可走通的双向观景",
+    "state_at_archive": "open",
+    "tracking_status": "administratively_archived_work_not_certified_complete",
+    "original_head": "feature/expansion-facilities-star-observatory",
+    "original_tip": "69958acd50ca4d5cec3903a70c28b6790563c8470acfff64369fd3cfbe2e35a5",
+    "original_base": "feature/expansion-rift-life-structures",
+    "archival_tag": "archive/pre-cleanup-20261223"
+  },
+  {
+    "kind": "PR",
+    "number": 93,
+    "url": "https://github.com/wioo111/Riftstrata/pull/93",
+    "title": "#66 遗迹设施｜可修复原版水梯与独立干梯",
+    "state_at_archive": "open",
+    "tracking_status": "administratively_archived_work_not_certified_complete",
+    "original_head": "feature/expansion-facilities-water-lift",
+    "original_tip": "5abde401bdc7775f5fccb20e2333fbc40acfa8b539d30c3c0d9a8944292dfd51",
+    "original_base": "stage/rift-expansion",
+    "archival_tag": "archive/pre-cleanup-20261223"
+  },
+  {
+    "kind": "PR",
+    "number": 90,
+    "url": "https://github.com/wioo111/Riftstrata/pull/90",
+    "title": "#60 沉没宫殿｜水压守门、下潜入口与干换气室",
+    "state_at_archive": "open",
+    "tracking_status": "administratively_archived_work_not_certified_complete",
+    "original_head": "feature/expansion-dungeons-sunken-palace",
+    "original_tip": "927c7bebc9f4fbc886616b3cf0e1645d7d5c37d6db3b36ce7381e94816485ab1",
+    "original_base": "feature/expansion-dungeons",
+    "archival_tag": "archive/pre-cleanup-20261223"
+  },
+  {
+    "kind": "PR",
+    "number": 88,
+    "url": "https://github.com/wioo111/Riftstrata/pull/88",
+    "title": "#68 极寒风暴：短时可辨方向的掩体雪迹",
+    "state_at_archive": "open",
+    "tracking_status": "administratively_archived_work_not_certified_complete",
+    "original_head": "feature/expansion-polish-cold-front",
+    "original_tip": "70cc52f923e9f756d85979b79b03b99aa42920731330dc6aa8384c2559528e6c",
+    "original_base": "stage/rift-expansion",
+    "archival_tag": "archive/pre-cleanup-20261223"
+  },
+  {
+    "kind": "PR",
+    "number": 87,
+    "url": "https://github.com/wioo111/Riftstrata/pull/87",
+    "title": "#65 近战反馈｜独眼巨鹿挥爪与真实盾挡",
+    "state_at_archive": "open",
+    "tracking_status": "administratively_archived_work_not_certified_complete",
+    "original_head": "feature/expansion-combat-art-deer-melee",
+    "original_tip": "604e1c6d41de924a1a4a81d8e8280bed39c333713255f5d73f80f54290937c99",
+    "original_base": "stage/rift-expansion",
+    "archival_tag": "archive/pre-cleanup-20261223"
+  },
+  {
+    "kind": "PR",
+    "number": 86,
+    "url": "https://github.com/wioo111/Riftstrata/pull/86",
+    "title": "#66 古代海岸灯塔｜登顶补入红石，夜航复用",
+    "state_at_archive": "open",
+    "tracking_status": "administratively_archived_work_not_certified_complete",
+    "original_head": "feature/expansion-facilities-coastal-lighthouse",
+    "original_tip": "49883d705158e979a2e911afa55d1cab236787c75e485c0f83f6fad350d56e86",
+    "original_base": "stage/rift-expansion",
+    "archival_tag": "archive/pre-cleanup-20261223"
+  },
+  {
+    "kind": "PR",
+    "number": 85,
+    "url": "https://github.com/wioo111/Riftstrata/pull/85",
+    "title": "#66 废弃农场｜取水、修复双灌溉田并回访收获",
+    "state_at_archive": "open",
+    "tracking_status": "administratively_archived_work_not_certified_complete",
+    "original_head": "feature/expansion-facilities-abandoned-farm",
+    "original_tip": "6d001eafd4a53e3eb13361c6df956a897c34efb8d6a81aba8158ce528825feb8",
+    "original_base": "stage/rift-expansion",
+    "archival_tag": "archive/pre-cleanup-20261223"
+  },
+  {
+    "kind": "PR",
+    "number": 84,
+    "url": "https://github.com/wioo111/Riftstrata/pull/84",
+    "title": "#64 失落王庭之主｜可绕行王宫决斗、格挡与碎甲",
+    "state_at_archive": "open",
+    "tracking_status": "administratively_archived_work_not_certified_complete",
+    "original_head": "feature/v0.22.0-court-lord",
+    "original_tip": "72864bbd117ae868bf46e5d5a30caf1706281d0f75086a4738f8a24c8ff96ab6",
+    "original_base": "stage/rift-expansion",
+    "archival_tag": "archive/pre-cleanup-20261223"
+  },
+  {
+    "kind": "PR",
+    "number": 83,
+    "url": "https://github.com/wioo111/Riftstrata/pull/83",
+    "title": "[#65] Amethyst and starlight magic release, flight and quiet expiry",
+    "state_at_archive": "open",
+    "tracking_status": "administratively_archived_work_not_certified_complete",
+    "original_head": "feature/expansion-combat-art-magic",
+    "original_tip": "75c3fcc73bdcb0d5045f3ab5a6e971b60ab43bd116687a923a0fd6302223bb3b",
+    "original_base": "stage/rift-expansion",
+    "archival_tag": "archive/pre-cleanup-20261223"
+  },
+  {
+    "kind": "PR",
+    "number": 82,
+    "url": "https://github.com/wioo111/Riftstrata/pull/82",
+    "title": "血肉墙｜下界单轴推进 Boss 与原创三维资产",
+    "state_at_archive": "open",
+    "tracking_status": "administratively_archived_work_not_certified_complete",
+    "original_head": "feature/expansion-wall-of-flesh",
+    "original_tip": "14fb2ec4dbd56015d9844bee03e8cc627511d08fdf796bd771f236f3669486ec",
+    "original_base": "stage/rift-expansion",
+    "archival_tag": "archive/pre-cleanup-20261223"
+  },
+  {
+    "kind": "PR",
+    "number": 80,
+    "url": "https://github.com/wioo111/Riftstrata/pull/80",
+    "title": "#64 天穹巨鲸｜原版望远镜唤战、空中俯冲与地面反击",
+    "state_at_archive": "open",
+    "tracking_status": "administratively_archived_work_not_certified_complete",
+    "original_head": "feature/v0.22.0-sky-whale",
+    "original_tip": "0b4d2644b63e75464aa92d36fdeac86d680b0ca8f9792481af319398226bd9a3",
+    "original_base": "stage/rift-expansion",
+    "archival_tag": "archive/pre-cleanup-20261223"
+  },
+  {
+    "kind": "PR",
+    "number": 78,
+    "url": "https://github.com/wioo111/Riftstrata/pull/78",
+    "title": "#67 世界的回响：地下暂时平息与探索后果",
+    "state_at_archive": "open",
+    "tracking_status": "administratively_archived_work_not_certified_complete",
+    "original_head": "feature/expansion-echoes",
+    "original_tip": "c810c6ecd0da64215ef0243bb207cabf56f72c2608088a78ca124a2baaa7e447",
+    "original_base": "stage/rift-expansion",
+    "archival_tag": "archive/pre-cleanup-20261223"
+  },
+  {
+    "kind": "PR",
+    "number": 76,
+    "url": "https://github.com/wioo111/Riftstrata/pull/76",
+    "title": "#61 双切片实机候选：水晶巨窟与地下湖",
+    "state_at_archive": "open",
+    "tracking_status": "administratively_archived_work_not_certified_complete",
+    "original_head": "feature/expansion-landforms-two-slice",
+    "original_tip": "d300e53d89fdc7b3a5c8e5565bdca8267f358dd53f33c37ea80c3bab15a4e613",
+    "original_base": "stage/rift-expansion",
+    "archival_tag": "archive/pre-cleanup-20261223"
+  },
+  {
+    "kind": "PR",
+    "number": 75,
+    "url": "https://github.com/wioo111/Riftstrata/pull/75",
+    "title": "#63 裂隙彼岸：五处可步行探索的空岛遗迹",
+    "state_at_archive": "open",
+    "tracking_status": "administratively_archived_work_not_certified_complete",
+    "original_head": "feature/expansion-rift-life-structures",
+    "original_tip": "df185ffdb23d2d6dead67b69d7d23a9912ca49235ac2d2a8cfdc35e7a73d48b8",
+    "original_base": "stage/rift-expansion",
+    "archival_tag": "archive/pre-cleanup-20261223"
+  },
+  {
+    "kind": "PR",
+    "number": 74,
+    "url": "https://github.com/wioo111/Riftstrata/pull/74",
+    "title": "#63 裂隙彼岸生态｜八种生物、原创模型与群系配置",
+    "state_at_archive": "open",
+    "tracking_status": "administratively_archived_work_not_certified_complete",
+    "original_head": "feature/expansion-rift-life-creatures",
+    "original_tip": "db7fe7bea28f3ccd403c1b5a2ddb69a3ae6d91f52d4a8adbe1d535ef5a99c5fa",
+    "original_base": "stage/rift-expansion",
+    "archival_tag": "archive/pre-cleanup-20261223"
+  },
+  {
+    "kind": "PR",
+    "number": 72,
+    "url": "https://github.com/wioo111/Riftstrata/pull/72",
+    "title": "#68 水晶洞室变体与固定环境照明",
+    "state_at_archive": "open",
+    "tracking_status": "administratively_archived_work_not_certified_complete",
+    "original_head": "feature/expansion-polish-landforms",
+    "original_tip": "d1eac4fd72b2386ed0e60a5b164cfc4b55a8b2fd4ae9d0d28f4478715f445862",
+    "original_base": "feature/expansion-landforms",
+    "archival_tag": "archive/pre-cleanup-20261223"
+  },
+  {
+    "kind": "PR",
+    "number": 71,
+    "url": "https://github.com/wioo111/Riftstrata/pull/71",
+    "title": "#59 五种世界事件、原版坠星与自然小陨坑",
+    "state_at_archive": "open",
+    "tracking_status": "administratively_archived_work_not_certified_complete",
+    "original_head": "feature/expansion-events",
+    "original_tip": "50c91275614689f532a5c2201e298116a013ce3bbc6df4eb8a34b6df2b2ea71e",
+    "original_base": "stage/rift-expansion",
+    "archival_tag": "archive/pre-cleanup-20261223"
+  },
+  {
+    "kind": "PR",
+    "number": 70,
+    "url": "https://github.com/wioo111/Riftstrata/pull/70",
+    "title": "#61 九类局部地貌：水晶巨窟、地下湖及探索补充",
+    "state_at_archive": "open",
+    "tracking_status": "administratively_archived_work_not_certified_complete",
+    "original_head": "feature/expansion-landforms",
+    "original_tip": "3c4324a5eb7ad6ad35aa83bf266497cf2f2612484b339c548921a065b4f1a6fc",
+    "original_base": "stage/rift-expansion",
+    "archival_tag": "archive/pre-cleanup-20261223"
+  },
+  {
+    "kind": "PR",
+    "number": 69,
+    "url": "https://github.com/wioo111/Riftstrata/pull/69",
+    "title": "W02｜6 类原版方块地牢与两套入口 #60",
+    "state_at_archive": "open",
+    "tracking_status": "administratively_archived_work_not_certified_complete",
+    "original_head": "feature/expansion-dungeons",
+    "original_tip": "1f62e8b01002a79476c67d337e556561d182f233a8b6e56343533b49a9931012",
+    "original_base": "stage/rift-expansion",
+    "archival_tag": "archive/pre-cleanup-20261223"
+  },
+  {
+    "kind": "Issue",
+    "number": 289,
+    "url": "https://github.com/wioo111/Riftstrata/issues/289",
+    "title": "百工奇术 09｜织布机八面战旗与五张可播放唱片 · I20–I27、I39–I43",
+    "state_at_archive": "open",
+    "tracking_status": "administratively_archived_work_not_certified_complete"
+  },
+  {
+    "kind": "Issue",
+    "number": 288,
+    "url": "https://github.com/wioo111/Riftstrata/issues/288",
+    "title": "百工奇术 08｜探险地图维护与四地考古 · I16–I19、I44–I47",
+    "state_at_archive": "open",
+    "tracking_status": "administratively_archived_work_not_certified_complete"
+  },
+  {
+    "kind": "Issue",
+    "number": 287,
+    "url": "https://github.com/wioo111/Riftstrata/issues/287",
+    "title": "百工奇术 07｜酿造、灵魂营火和炼药锅 · 108–117、I01–I05、I28–I31",
+    "state_at_archive": "open",
+    "tracking_status": "administratively_archived_work_not_certified_complete"
+  },
+  {
+    "kind": "Issue",
+    "number": 286,
+    "url": "https://github.com/wioo111/Riftstrata/issues/286",
+    "title": "百工奇术 06｜锻造十二件装备、铁砧维修与砂轮拆除 · 76–87、I06–I15",
+    "state_at_archive": "open",
+    "tracking_status": "administratively_archived_work_not_certified_complete"
+  },
+  {
+    "kind": "Issue",
+    "number": 285,
+    "url": "https://github.com/wioo111/Riftstrata/issues/285",
+    "title": "百工奇术 05｜原版红石接入、灯具与自动防御 · 36–41、I32–I36",
+    "state_at_archive": "open",
+    "tracking_status": "administratively_archived_work_not_certified_complete"
+  },
+  {
+    "kind": "Issue",
+    "number": 284,
+    "url": "https://github.com/wioo111/Riftstrata/issues/284",
+    "title": "百工奇术 04｜局地雷暴、雷暴指南针与充能棱晶 · I37–I38",
+    "state_at_archive": "open",
+    "tracking_status": "administratively_archived_work_not_certified_complete"
+  },
+  {
+    "kind": "Issue",
+    "number": 282,
+    "url": "https://github.com/wioo111/Riftstrata/issues/282",
+    "title": "百工奇术 02｜狩猎、炊事与野外补给 · 28–35、46–49、60–75",
+    "state_at_archive": "open",
+    "tracking_status": "administratively_archived_work_not_certified_complete"
+  },
+  {
+    "kind": "Issue",
+    "number": 281,
+    "url": "https://github.com/wioo111/Riftstrata/issues/281",
+    "title": "百工奇术 01｜生产基线、生态掉落与高炉回收 · 01–27、54–59",
+    "state_at_archive": "open",
+    "tracking_status": "administratively_archived_work_not_certified_complete"
+  },
+  {
+    "kind": "Issue",
+    "number": 280,
+    "url": "https://github.com/wioo111/Riftstrata/issues/280",
+    "title": "百工奇术 00｜开发总控 · 117 条配方、47 项交互与统一交付",
+    "state_at_archive": "open",
+    "tracking_status": "administratively_archived_work_not_certified_complete"
+  },
+  {
+    "kind": "Issue",
+    "number": 279,
+    "url": "https://github.com/wioo111/Riftstrata/issues/279",
+    "title": "[P0] 长夜无归 H｜环境与声音 · 寻路反馈、血月与村庄异响",
+    "state_at_archive": "open",
+    "tracking_status": "administratively_archived_work_not_certified_complete"
+  },
+  {
+    "kind": "Issue",
+    "number": 278,
+    "url": "https://github.com/wioo111/Riftstrata/issues/278",
+    "title": "[P1] 长夜无归 G｜村民、村钟、铁傀儡与制图交易",
+    "state_at_archive": "open",
+    "tracking_status": "administratively_archived_work_not_certified_complete"
+  },
+  {
+    "kind": "Issue",
+    "number": 277,
+    "url": "https://github.com/wioo111/Riftstrata/issues/277",
+    "title": "[P1] 长夜无归 F｜诡异法器 · 七种原版场景交互",
+    "state_at_archive": "open",
+    "tracking_status": "administratively_archived_work_not_certified_complete"
+  },
+  {
+    "kind": "Issue",
+    "number": 276,
+    "url": "https://github.com/wioo111/Riftstrata/issues/276",
+    "title": "[P0] 长夜无归 E｜报晓鸡首 · 床与安全返程",
+    "state_at_archive": "open",
+    "tracking_status": "administratively_archived_work_not_certified_complete"
+  },
+  {
+    "kind": "Issue",
+    "number": 275,
+    "url": "https://github.com/wioo111/Riftstrata/issues/275",
+    "title": "[P0] 长夜无归 D｜荒野异种 · 八种生物与原版反制",
+    "state_at_archive": "open",
+    "tracking_status": "administratively_archived_work_not_certified_complete"
+  },
+  {
+    "kind": "Issue",
+    "number": 274,
+    "url": "https://github.com/wioo111/Riftstrata/issues/274",
+    "title": "[P0] 长夜无归 C｜血月重构 · 入夜预兆、围村、野猎与黎明",
+    "state_at_archive": "open",
+    "tracking_status": "administratively_archived_work_not_certified_complete"
+  },
+  {
+    "kind": "Issue",
+    "number": 273,
+    "url": "https://github.com/wioo111/Riftstrata/issues/273",
+    "title": "[P0] 长夜无归 B｜失落村庄 · 三类村庄变体与探索路线",
+    "state_at_archive": "open",
+    "tracking_status": "administratively_archived_work_not_certified_complete"
+  },
+  {
+    "kind": "Issue",
+    "number": 272,
+    "url": "https://github.com/wioo111/Riftstrata/issues/272",
+    "title": "[P0] 长夜无归 A｜原版生存融合 · 开局第一天与第一夜",
+    "state_at_archive": "open",
+    "tracking_status": "administratively_archived_work_not_certified_complete"
+  },
+  {
+    "kind": "Issue",
+    "number": 271,
+    "url": "https://github.com/wioo111/Riftstrata/issues/271",
+    "title": "P0 · 诸界寻踪｜制图师地图、召唤物感应、入口痕迹与跨维返程指引",
+    "state_at_archive": "open",
+    "tracking_status": "administratively_archived_work_not_certified_complete"
+  },
+  {
+    "kind": "Issue",
+    "number": 261,
+    "url": "https://github.com/wioo111/Riftstrata/issues/261",
+    "title": "全模组中英文文案精修｜物品悬浮、工作台与配方书、战斗提示及荒野遗咒全量覆盖",
+    "state_at_archive": "open",
+    "tracking_status": "administratively_archived_work_not_certified_complete"
+  },
+  {
+    "kind": "Issue",
+    "number": 260,
+    "url": "https://github.com/wioo111/Riftstrata/issues/260",
+    "title": "荒野遗咒 G｜既有地牢融合 · 遗物去向、生态投放和生存收益",
+    "state_at_archive": "open",
+    "tracking_status": "administratively_archived_work_not_certified_complete"
+  },
+  {
+    "kind": "Issue",
+    "number": 259,
+    "url": "https://github.com/wioo111/Riftstrata/issues/259",
+    "title": "荒野遗咒 F｜环境叙事 · 从钟楼、矿镐声和遗留物读懂路线",
+    "state_at_archive": "open",
+    "tracking_status": "administratively_archived_work_not_certified_complete"
+  },
+  {
+    "kind": "Issue",
+    "number": 258,
+    "url": "https://github.com/wioo111/Riftstrata/issues/258",
+    "title": "荒野遗咒 E｜七件命名武器与五种投掷物 · 弱点与反制",
+    "state_at_archive": "open",
+    "tracking_status": "administratively_archived_work_not_certified_complete"
+  },
+  {
+    "kind": "Issue",
+    "number": 257,
+    "url": "https://github.com/wioo111/Riftstrata/issues/257",
+    "title": "荒野遗咒 D｜恶地荒野 · 十类小型建筑与聚落路线",
+    "state_at_archive": "open",
+    "tracking_status": "administratively_archived_work_not_certified_complete"
+  },
+  {
+    "kind": "Issue",
+    "number": 256,
+    "url": "https://github.com/wioo111/Riftstrata/issues/256",
+    "title": "荒野遗咒 C｜十二件副手遗物 · 可取舍的能力与代价",
+    "state_at_archive": "open",
+    "tracking_status": "administratively_archived_work_not_certified_complete"
+  },
+  {
+    "kind": "Issue",
+    "number": 255,
+    "url": "https://github.com/wioo111/Riftstrata/issues/255",
+    "title": "荒野遗咒 B｜十种原创普通怪物 · 动作预警与反制",
+    "state_at_archive": "open",
+    "tracking_status": "administratively_archived_work_not_certified_complete"
+  },
+  {
+    "kind": "Issue",
+    "number": 254,
+    "url": "https://github.com/wioo111/Riftstrata/issues/254",
+    "title": "荒野遗咒 A｜声音、潜行与诱敌 · 雪球落地引开矿工",
+    "state_at_archive": "open",
+    "tracking_status": "administratively_archived_work_not_certified_complete"
+  },
+  {
+    "kind": "Issue",
+    "number": 253,
+    "url": "https://github.com/wioo111/Riftstrata/issues/253",
+    "title": "P0 · 全局修复 H｜14 位 Boss 体型、贴身消失、穿模与实体接触反馈",
+    "state_at_archive": "open",
+    "tracking_status": "administratively_archived_work_not_certified_complete"
+  },
+  {
+    "kind": "Issue",
+    "number": 251,
+    "url": "https://github.com/wioo111/Riftstrata/issues/251",
+    "title": "游戏内引导定稿｜诸界断层·行者手记 · 十二篇中英文全文、图标与四行排版",
+    "state_at_archive": "open",
+    "tracking_status": "administratively_archived_work_not_certified_complete"
+  },
+  {
+    "kind": "Issue",
+    "number": 240,
+    "url": "https://github.com/wioo111/Riftstrata/issues/240",
+    "title": "全模组文案重构｜14 个 Boss 按召唤失败原因提示，Shift 查看精确条件",
+    "state_at_archive": "open",
+    "tracking_status": "administratively_archived_work_not_certified_complete"
+  },
+  {
+    "kind": "Issue",
+    "number": 177,
+    "url": "https://github.com/wioo111/Riftstrata/issues/177",
+    "title": "全量更名｜Riftstrata · 诸界断层，迁移全部内部标识，现行源码与成品旧名零残留",
+    "state_at_archive": "open",
+    "tracking_status": "administratively_archived_work_not_certified_complete"
+  },
+  {
+    "kind": "Issue",
+    "number": 79,
+    "url": "https://github.com/wioo111/Riftstrata/issues/79",
+    "title": "世界扩展追加｜血肉墙独立 Boss、下界生存入口与建模",
+    "state_at_archive": "open",
+    "tracking_status": "administratively_archived_work_not_certified_complete"
+  },
+  {
+    "kind": "Issue",
+    "number": 68,
+    "url": "https://github.com/wioo111/Riftstrata/issues/68",
+    "title": "v0.25+｜第二批内容 · 房间变体、生物行为与环境细节",
+    "state_at_archive": "open",
+    "tracking_status": "administratively_archived_work_not_certified_complete"
+  },
+  {
+    "kind": "Issue",
+    "number": 67,
+    "url": "https://github.com/wioo111/Riftstrata/issues/67",
+    "title": "v0.25｜世界的回响 · 局部变化与终局探索",
+    "state_at_archive": "open",
+    "tracking_status": "administratively_archived_work_not_certified_complete"
+  },
+  {
+    "kind": "Issue",
+    "number": 66,
+    "url": "https://github.com/wioo111/Riftstrata/issues/66",
+    "title": "v0.24｜遗迹复苏 · 八类可修复设施",
+    "state_at_archive": "open",
+    "tracking_status": "administratively_archived_work_not_certified_complete"
+  },
+  {
+    "kind": "Issue",
+    "number": 65,
+    "url": "https://github.com/wioo111/Riftstrata/issues/65",
+    "title": "v0.23｜战斗革新 · 近战、弹道、施法与大型生物反馈",
+    "state_at_archive": "open",
+    "tracking_status": "administratively_archived_work_not_certified_complete"
+  },
+  {
+    "kind": "Issue",
+    "number": 64,
+    "url": "https://github.com/wioo111/Riftstrata/issues/64",
+    "title": "v0.22｜异界君王 · 三场原创大型 Boss 战",
+    "state_at_archive": "open",
+    "tracking_status": "administratively_archived_work_not_certified_complete"
+  },
+  {
+    "kind": "Issue",
+    "number": 63,
+    "url": "https://github.com/wioo111/Riftstrata/issues/63",
+    "title": "v0.21｜星海遗民 · 八种异界生物与五类遗迹",
+    "state_at_archive": "open",
+    "tracking_status": "administratively_archived_work_not_certified_complete"
+  },
+  {
+    "kind": "Issue",
+    "number": 62,
+    "url": "https://github.com/wioo111/Riftstrata/issues/62",
+    "title": "v0.20｜裂隙彼岸 · 独立维度与安全双向入口",
+    "state_at_archive": "open",
+    "tracking_status": "administratively_archived_work_not_certified_complete"
+  },
+  {
+    "kind": "Issue",
+    "number": 61,
+    "url": "https://github.com/wioo111/Riftstrata/issues/61",
+    "title": "v0.19｜荒野奇观 · 八种局部地貌",
+    "state_at_archive": "open",
+    "tracking_status": "administratively_archived_work_not_certified_complete"
+  },
+  {
+    "kind": "Issue",
+    "number": 60,
+    "url": "https://github.com/wioo111/Riftstrata/issues/60",
+    "title": "v0.18｜失落地牢 · 六类可自由探索的大型建筑",
+    "state_at_archive": "open",
+    "tracking_status": "administratively_archived_work_not_certified_complete"
+  },
+  {
+    "kind": "Issue",
+    "number": 59,
+    "url": "https://github.com/wioo111/Riftstrata/issues/59",
+    "title": "v0.17｜异象降临 · 五种可跳过的世界事件",
+    "state_at_archive": "open",
+    "tracking_status": "administratively_archived_work_not_certified_complete"
+  },
+  {
+    "kind": "Issue",
+    "number": 53,
+    "url": "https://github.com/wioo111/Riftstrata/issues/53",
+    "title": "v0.16.0 E｜生存引导与发布验收 · 新手路线、旧档、性能和单包",
+    "state_at_archive": "open",
+    "tracking_status": "administratively_archived_work_not_certified_complete"
+  },
+  {
+    "kind": "Issue",
+    "number": 52,
+    "url": "https://github.com/wioo111/Riftstrata/issues/52",
+    "title": "v0.16.0 D｜战斗手感 · 现有武器、魔力显示与命中反馈",
+    "state_at_archive": "open",
+    "tracking_status": "administratively_archived_work_not_certified_complete"
+  },
+  {
+    "kind": "Issue",
+    "number": 51,
+    "url": "https://github.com/wioo111/Riftstrata/issues/51",
+    "title": "v0.16.0 C｜远古探险 · 三类铁路遗址与两种遗迹生物",
+    "state_at_archive": "open",
+    "tracking_status": "administratively_archived_work_not_certified_complete"
+  },
+  {
+    "kind": "Issue",
+    "number": 50,
+    "url": "https://github.com/wioo111/Riftstrata/issues/50",
+    "title": "v0.16.0 B｜深海生态 · 发光水母、潜鲨与沉船寄居蟹",
+    "state_at_archive": "open",
+    "tracking_status": "administratively_archived_work_not_certified_complete"
+  },
+  {
+    "kind": "Issue",
+    "number": 49,
+    "url": "https://github.com/wioo111/Riftstrata/issues/49",
+    "title": "v0.16.0 A｜地下生态 · 腐化与猩红四种普通生物",
+    "state_at_archive": "open",
+    "tracking_status": "administratively_archived_work_not_certified_complete"
+  },
+  {
+    "kind": "Issue",
+    "number": 36,
+    "url": "https://github.com/wioo111/Riftstrata/issues/36",
+    "title": "C｜远古驿站、可修复矿车线与地下遗址",
+    "state_at_archive": "open",
+    "tracking_status": "administratively_archived_work_not_certified_complete"
+  },
+  {
+    "kind": "Issue",
+    "number": 35,
+    "url": "https://github.com/wioo111/Riftstrata/issues/35",
+    "title": "B｜腐化与猩红双群系、地下路线与旧档兼容",
+    "state_at_archive": "open",
+    "tracking_status": "administratively_archived_work_not_certified_complete"
+  },
+  {
+    "kind": "Issue",
+    "number": 34,
+    "url": "https://github.com/wioo111/Riftstrata/issues/34",
+    "title": "A｜十 Boss 生存引导、成长与装备平衡",
+    "state_at_archive": "open",
+    "tracking_status": "administratively_archived_work_not_certified_complete"
+  },
+  {
+    "kind": "Issue",
+    "number": 33,
+    "url": "https://github.com/wioo111/Riftstrata/issues/33",
+    "title": "D｜深海海沟、沉没城市与可往返潜水路线",
+    "state_at_archive": "open",
+    "tracking_status": "administratively_archived_work_not_certified_complete"
+  },
+  {
+    "kind": "Issue",
+    "number": 18,
+    "url": "https://github.com/wioo111/Riftstrata/issues/18",
+    "title": "World Super｜三个区域并行开发、成长与装备减负、统一生存验收",
+    "state_at_archive": "open",
+    "tracking_status": "administratively_archived_work_not_certified_complete"
+  },
+  {
+    "kind": "Issue",
+    "number": 15,
+    "url": "https://github.com/wioo111/Riftstrata/issues/15",
+    "title": "v0.12.0 · 月亮领主 · 独立器官、真眼与终局核心战｜moon lord",
+    "state_at_archive": "open",
+    "tracking_status": "administratively_archived_work_not_certified_complete"
+  },
+  {
+    "kind": "Issue",
+    "number": 14,
+    "url": "https://github.com/wioo111/Riftstrata/issues/14",
+    "title": "v0.11.0 · 成年幻海妖龙 · 深海三维追踪与多阶段战斗｜eidolon wyrm",
+    "state_at_archive": "open",
+    "tracking_status": "administratively_archived_work_not_certified_complete"
+  },
+  {
+    "kind": "Issue",
+    "number": 13,
+    "url": "https://github.com/wioo111/Riftstrata/issues/13",
+    "title": "v0.10.0 · 毁灭者 · 共享生命、机械体节与探测怪｜the destroyer",
+    "state_at_archive": "open",
+    "tracking_status": "administratively_archived_work_not_certified_complete"
+  },
+  {
+    "kind": "Issue",
+    "number": 12,
+    "url": "https://github.com/wioo111/Riftstrata/issues/12",
+    "title": "v0.9.0 · 克苏鲁之脑 · 群体保护、瞬移与真假目标｜brain of cthulhu",
+    "state_at_archive": "open",
+    "tracking_status": "administratively_archived_work_not_certified_complete"
+  },
+  {
+    "kind": "Issue",
+    "number": 11,
+    "url": "https://github.com/wioo111/Riftstrata/issues/11",
+    "title": "v0.8.0 · 史莱姆王 · 双模型、弹性跳跃与早期生存｜king slime",
+    "state_at_archive": "open",
+    "tracking_status": "administratively_archived_work_not_certified_complete"
+  }
+]
