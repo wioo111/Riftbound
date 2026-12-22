@@ -4,6 +4,7 @@ import dev.riftstrata.Riftstrata;
 import dev.riftstrata.world.wayfinding.VillageWayfinding;
 import dev.riftstrata.world.wayfinding.Wayfinding;
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.WeakHashMap;
 import net.minecraft.core.BlockPos;
@@ -28,19 +29,27 @@ import net.minecraftforge.fml.common.Mod;
 /** Sole owner of the extra navigation offer. Never replaces the vanilla profession pools. */
 @Mod.EventBusSubscriber(modid = Riftstrata.ID)
 public final class VillageWaypointTrades {
+    private static final String OFFER_FLAG = "riftstrata:wayfinding_offer_issued";
     private static final int MAX_QUEUED = 24, WARM_EVERY = 40, REFRESH_DELAY = 4800;
     private static final Map<ServerLevel, WarmQueue> WARM = new WeakHashMap<>();
 
+    private record Recent(int tier, long until) {}
+    private static final class WarmJob {
+        final BlockPos origin;
+        final java.util.Set<ResourceLocation> sent = new java.util.HashSet<>();
+        int tier;
+        WarmJob(BlockPos origin, int tier) { this.origin = origin.immutable(); this.tier = tier; }
+    }
     private static final class WarmQueue {
-        final LinkedHashMap<Long, BlockPos> pending = new LinkedHashMap<>();
-        final LinkedHashMap<Long, Long> cooldown = new LinkedHashMap<>();
+        final LinkedHashMap<Long, WarmJob> pending = new LinkedHashMap<>();
+        final LinkedHashMap<Long, Recent> cooldown = new LinkedHashMap<>();
     }
     private VillageWaypointTrades() {}
 
     @SubscribeEvent
     public static void merchantJoined(EntityJoinLevelEvent event) {
         if (event.getLevel() instanceof ServerLevel level && event.getEntity() instanceof AbstractVillager merchant
-            && merchantTier(merchant) > 0) schedule(level, merchant.blockPosition());
+            && merchantTier(merchant) > 0) schedule(level, merchant.blockPosition(), merchantTier(merchant));
     }
 
     private static int merchantTier(AbstractVillager merchant) {
@@ -50,12 +59,17 @@ public final class VillageWaypointTrades {
         return 0;
     }
 
-    private static void schedule(ServerLevel level, BlockPos origin) {
+    private static void schedule(ServerLevel level, BlockPos origin, int merchantTier) {
         if (!level.hasChunkAt(origin)) return;
+        int tier = Math.max(2, merchantTier);
         WarmQueue queue = WARM.computeIfAbsent(level, ignored -> new WarmQueue());
         long region = ((long)(origin.getX() >> 8) << 32) ^ ((origin.getZ() >> 8) & 0xffffffffL);
-        if (queue.pending.size() < MAX_QUEUED && queue.cooldown.getOrDefault(region, Long.MIN_VALUE) <= level.getGameTime())
-            queue.pending.putIfAbsent(region, origin.immutable());
+        WarmJob pending = queue.pending.get(region);
+        if (pending != null) { pending.tier = Math.max(pending.tier, tier); return; }
+        Recent recent = queue.cooldown.get(region);
+        if (queue.pending.size() < MAX_QUEUED
+            && (recent == null || recent.until() <= level.getGameTime() || tier > recent.tier()))
+            queue.pending.put(region, new WarmJob(origin, tier));
     }
 
     @SubscribeEvent
@@ -67,18 +81,27 @@ public final class VillageWaypointTrades {
         var take = queue.pending.entrySet().iterator();
         var item = take.next();
         long region = item.getKey();
-        BlockPos origin = item.getValue();
+        WarmJob job = item.getValue();
         take.remove();
-        if (!level.hasChunkAt(origin)) return;
+        if (!level.hasChunkAt(job.origin)) return;
+
+        ResourceLocation local = contextual(level, job.origin);
+        List<ResourceLocation> remaining = VillageWayfinding.routes().stream().filter(r -> r.level() <= job.tier)
+            .map(VillageWayfinding.Route::target).filter(id -> !job.sent.contains(id))
+            .sorted(java.util.Comparator.comparingInt(id -> id.equals(VillageWayfinding.CORRUPTION) ? 0
+                : id.equals(local) ? 1 : 2)).toList();
+        if (!remaining.isEmpty()) {
+            ResourceLocation next = remaining.get(0);
+            job.sent.add(next);
+            // One request per dimension per interval; N1 owns per-tick search and failure cooldown.
+            Wayfinding.request(level, job.origin, next);
+            if (remaining.size() > 1) { queue.pending.put(region, job); return; }
+        }
         while (queue.cooldown.size() >= 4 * MAX_QUEUED) {
             var expired = queue.cooldown.keySet().iterator();
             expired.next(); expired.remove();
         }
-        queue.cooldown.put(region, level.getGameTime() + REFRESH_DELAY);
-        // Only a request receipt; N1 owns any deferred search and per-tick budgets.
-        Wayfinding.request(level, origin, VillageWayfinding.CORRUPTION);
-        ResourceLocation contextual = contextual(level, origin);
-        if (!contextual.equals(VillageWayfinding.CORRUPTION)) Wayfinding.request(level, origin, contextual);
+        queue.cooldown.put(region, new Recent(job.tier, level.getGameTime() + REFRESH_DELAY));
     }
 
     @SubscribeEvent(priority = EventPriority.LOWEST)
@@ -93,31 +116,49 @@ public final class VillageWaypointTrades {
         if (tier <= 0) return;
         BlockPos origin = merchant.blockPosition();
         if (!level.hasChunkAt(origin)) return;
-        schedule(level, origin);
+        schedule(level, origin, tier);
         if (tier < 2) { showAreaLead(event, level, origin); return; }
 
         ResourceLocation preferred = contextual(level, origin);
         var candidates = VillageWayfinding.routes().stream().filter(r -> r.level() <= tier)
-            .sorted(java.util.Comparator.comparingInt((VillageWayfinding.Route route) -> priority(route.target(), preferred)))
+            .sorted(java.util.Comparator
+                .comparingInt((VillageWayfinding.Route route) -> priority(route.target(), preferred)))
             .map(route -> VillageWayfinding.chart(level, origin, route.target()))
-            .flatMap(java.util.Optional::stream).findFirst();
-        if (candidates.isEmpty()) { showAreaLead(event, level, origin); return; }
+            .flatMap(java.util.Optional::stream).toList();
+        if (candidates.isEmpty() && !merchant.getPersistentData().getBoolean(OFFER_FLAG)) {
+            showAreaLead(event, level, origin); return;
+        }
 
         var offers = merchant.getOffers();
-        if (offers.stream().anyMatch(o -> VillageWayfinding.mapTarget(o.getResult()) != null)) return;
-        var chart = candidates.get();
-        VillageWayfinding.newExplorationMap(level, origin, chart.route().target()).ifPresent(map ->
-            offers.add(new MerchantOffer(new ItemStack(Items.EMERALD, chart.route().emeralds()),
-                new ItemStack(Items.COMPASS), map, merchant instanceof WanderingTrader ? 1 : 4, 5, .05f)));
+        offers.removeIf(offer -> VillageWayfinding.isOfferInvalidated(level, offer.getResult()));
+        var offered = new java.util.HashSet<ResourceLocation>();
+        for (MerchantOffer offer : offers) {
+            var found = VillageWayfinding.mapTarget(offer.getResult());
+            if (found != null) offered.add(found);
+        }
+        int slots = tier >= 3 && merchant instanceof Villager ? 2 : 1;
+        for (var chart : candidates) {
+            if (offered.size() >= slots) break;
+            if (offered.contains(chart.route().target())) continue;
+            VillageWayfinding.newExplorationMap(level, origin, chart.route().target()).ifPresent(map -> {
+                offers.add(new MerchantOffer(new ItemStack(Items.EMERALD, chart.route().emeralds()),
+                    new ItemStack(Items.COMPASS), map, merchant instanceof WanderingTrader ? 1 : 4, 5, .05f));
+                offered.add(chart.route().target());
+                merchant.getPersistentData().putBoolean(OFFER_FLAG, true);
+            });
+        }
+        if (offered.isEmpty()) showAreaLead(event, level, origin);
     }
 
     private static void showAreaLead(PlayerInteractEvent.EntityInteract event, ServerLevel level, BlockPos origin) {
-        if (!event.getEntity().getItemInHand(event.getHand()).isEmpty()) return;
-        var data = event.getEntity().getPersistentData();
+        if (!(event.getEntity() instanceof net.minecraft.server.level.ServerPlayer player)
+            || !player.getItemInHand(event.getHand()).isEmpty()) return;
+        var data = player.getPersistentData();
         String key = "riftstrata:wayfinding_next_area_lead";
         if (data.getLong(key) > level.getGameTime()) return;
         data.putLong(key, level.getGameTime() + 100);
-        event.getEntity().displayClientMessage(VillageWayfinding.areaLead(level, origin, VillageWayfinding.CORRUPTION), true);
+        player.displayClientMessage(VillageWayfinding.areaLead(level, origin, VillageWayfinding.CORRUPTION), true);
+        Wayfinding.follow(player, VillageWayfinding.CORRUPTION);
     }
 
     private static int priority(ResourceLocation target, ResourceLocation context) {
