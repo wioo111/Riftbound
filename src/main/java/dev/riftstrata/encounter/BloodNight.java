@@ -140,11 +140,23 @@ public final class BloodNight {
 
     private static void spawn(ServerLevel level,ServerPlayer player,Phase phase,long day) {
         var center=player.blockPosition();
-        boolean village=level.isVillage(center) || LongNightVillages.isLongNightVillage(level,center);
+        var site=LongNightVillages.siteAt(level,center);
+        boolean village=level.isVillage(center) || site.isPresent();
         int cap=BloodNightClock.cap(BloodNightClock.Stage.valueOf(phase.name()));
-        if (LongNightVillages.isLostVillage(level,center)) cap=Math.min(8,cap+2);
+        if (site.isPresent() && site.get().id().equals(LongNightVillages.LOST)) cap=Math.min(8,cap+2);
         // Overlapping players share the same local count, including survivors from earlier pulses.
-        AABB area=new AABB(center).inflate(40,16,40);
+        AABB area;
+        if (site.isPresent()) {
+            var box=site.get().piece().getBoundingBox();
+            // Every player inside the same authored village shares its actual structure extent.
+            area=new AABB(box.minX()-28,box.minY()-16,box.minZ()-28,
+                    box.maxX()+29,box.maxY()+17,box.maxZ()+29);
+        } else {
+            // Vanilla village POI membership has no single structure owner; cover a conservative
+            // neighborhood wider than the maximum player-centered spawn offset.
+            int radius=village?72:40;
+            area=new AABB(center).inflate(radius,16,radius);
+        }
         var active=level.getEntitiesOfClass(Mob.class,area,
                 mob -> mob.isAlive() && mob.getPersistentData().getBoolean(SPAWN));
         if (active.size()>=cap) return;
