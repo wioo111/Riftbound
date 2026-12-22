@@ -100,6 +100,20 @@ public final class Wayfinding {
         return unavailable(level, answer != null && answer.until() == AREA_RECHECK ? "area_recheck" : "not_requested");
     }
 
+    /** Use a different observed entrance without scanning, generating or marking an old chunk as invalid. */
+    public static java.util.Optional<Result> otherEntrance(ServerLevel level, BlockPos origin, ResourceLocation target,
+                                                           BlockPos excludeCenter, int exclusionRadius) {
+        if (!level.getServer().isSameThread() || exclusionRadius < 0 || exclusionRadius > 3072)
+            return java.util.Optional.empty();
+        var type = WayfindingTargets.get(target);
+        var state = LEVELS.get(level);
+        if (type == null || state == null || !level.dimension().equals(type.dimension()))
+            return java.util.Optional.empty();
+        var observed = state.directory.closest(level,target,origin,excludeCenter,(long)exclusionRadius*exclusionRadius);
+        return observed == null || isInvalidated(level,target,observed.position())
+                ? java.util.Optional.empty() : java.util.Optional.of(observed);
+    }
+
     /** True only for an anchor whose already-loaded evidence was seen failing after an edit. */
     public static boolean isInvalidated(ServerLevel level, ResourceLocation target, BlockPos position) {
         if (!level.getServer().isSameThread()) return false;
