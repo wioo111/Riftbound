@@ -32,7 +32,7 @@ import net.minecraftforge.fml.common.Mod;
 public final class VillageWaypointTrades {
     private static final String OFFER_FLAG = "riftstrata:wayfinding_offer_issued";
     private static final int MAX_QUEUED = 24, WARM_EVERY = 40, REFRESH_DELAY = 4800;
-    private static final int MAX_WATCHES = 12, WATCH_TICKS = 520, RETRY_INTERVAL = 100;
+    private static final int MAX_WATCHES = 12, WATCH_TICKS = 1200, RETRY_INTERVAL = 100;
     private static final Map<ServerLevel, WarmQueue> WARM = new WeakHashMap<>();
 
     private record Recent(int tier, long until) {}
@@ -48,7 +48,8 @@ public final class VillageWaypointTrades {
         final long until;
         final long delayedCheck;
         long next;
-        int retries;
+        int markedRetries;
+        boolean placementChecked;
         PurchaseWatch(BlockPos origin, UUID visitor, long now) {
             this.origin = origin.immutable(); this.visitor = visitor;
             this.next = now; this.delayedCheck = now + RETRY_INTERVAL; this.until = now + WATCH_TICKS;
@@ -104,12 +105,17 @@ public final class VillageWaypointTrades {
             boolean marked = "area_recheck".equals(state.evidence());
             // A FULL event may precede writing the first bounded placement hint. One delayed
             // request lets N1 read that already-loaded candidate, without starting another far search.
-            boolean race = now >= visit.delayedCheck && state.status() == Wayfinding.Status.AREA
+            boolean race = !visit.placementChecked && now >= visit.delayedCheck && state.status() == Wayfinding.Status.AREA
                 && "placement_candidate".equals(state.evidence());
             if ((!marked && !race) || now < visit.next) continue;
             Wayfinding.request(level, visit.origin, VillageWayfinding.CORRUPTION);
             visit.next = now + RETRY_INTERVAL;
-            if (++visit.retries >= 2) it.remove();
+            if (marked) {
+                if (++visit.markedRetries >= 2) it.remove();
+            } else {
+                // The speculative light check must not spend the confirmed FULL-load retry.
+                visit.placementChecked = true;
+            }
             return true;
         }
         return false;
