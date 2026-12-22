@@ -92,7 +92,7 @@ public final class BellKeeper extends WildMonster {
         }
 
         @Override public void tick() {
-            if (!(level() instanceof ServerLevel server)) return;
+            if (!(level() instanceof ServerLevel server) || !canContinueToUse()) return;
             Vec3 center = Vec3.atCenterOf(bell);
             getLookControl().setLookAt(center.x, center.y, center.z, 30, 35);
             if (center.distanceToSqr(getEyePosition()) > 3.0) {
@@ -108,12 +108,14 @@ public final class BellKeeper extends WildMonster {
             getNavigation().stop();
             if (raiseTicks++ == 0) triggerAnim("body", "action");
             if (raiseTicks < 12) return;
+            // Some AI ticks run active goals before the next full selector cleanup. Seal the
+            // attempt before any bell side effects so that follow-up ticks cannot ring again.
+            deadline = 0;
             if (server.getBlockState(bell).getBlock() instanceof BellBlock block
                     && block.attemptToRing(BellKeeper.this, server, bell, null)) {
                 LocalSound.emitKeeperBell(server, center, BellKeeper.this);
                 nextScan = server.getGameTime() + 260;
             }
-            deadline = 0;
         }
 
         @Override public void stop() { getNavigation().stop(); bell = null; path = null; }
