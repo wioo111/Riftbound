@@ -13,11 +13,14 @@ public final class WildCreatureTraits {
         return target instanceof IronMaskPrisoner prisoner && prisoner.guardExposed();
     }
     public static boolean isSpectral(LivingEntity target) {
-        return target instanceof RedCladGhost;
+        return target instanceof RedCladGhost || LongNightCreatures.isSpectral(target);
     }
     public static boolean disperseSpectral(LivingEntity target, int ticks) {
-        if (!(target instanceof RedCladGhost ghost) || target.level().isClientSide || ticks <= 0) return false;
-        ghost.revealFor(Math.min(ticks, 120));
-        return true;
+        if (target.level().isClientSide || ticks <= 0) return false;
+        if (target instanceof RedCladGhost ghost) {
+            ghost.revealFor(Math.min(ticks, 120));
+            return true;
+        }
+        return LongNightCreatures.disperseSpectral(target, target.position());
     }
 }

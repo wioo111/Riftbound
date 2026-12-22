@@ -34,6 +34,7 @@ public final class WildArrow extends AbstractArrow {
         super.defineSynchedData();
         entityData.define(KIND, (byte) 0);
     }
+    public boolean isSilverlight() { return kind() == Kind.SILVERLIGHT; }
     Kind kind() {
         int value = entityData.get(KIND);
         return value == 1 ? Kind.SILVERLIGHT : value == 2 ? Kind.PIERCING : Kind.RINGING;

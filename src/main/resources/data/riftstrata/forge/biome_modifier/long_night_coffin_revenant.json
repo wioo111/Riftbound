@@ -1,0 +1,20 @@
+{
+  "type": "forge:add_spawns",
+  "biomes": [
+    "minecraft:plains",
+    "minecraft:snowy_plains",
+    "minecraft:taiga",
+    "minecraft:meadow",
+    "minecraft:desert",
+    "minecraft:savanna",
+    "minecraft:badlands",
+    "minecraft:wooded_badlands",
+    "minecraft:eroded_badlands"
+  ],
+  "spawners": {
+    "type": "riftstrata:coffin_revenant",
+    "weight": 4,
+    "minCount": 1,
+    "maxCount": 1
+  }
+}
