@@ -123,6 +123,9 @@ public final class Riftstrata {
         dev.riftstrata.world.longnight.RoosterReturn.setBloodSpawnCheck(dev.riftstrata.encounter.BloodNight::isEventSpawn);
         dev.riftstrata.world.longnight.NightImplements.register(bus);
         dev.riftstrata.world.crafts.CraftFoods.register(bus);
+        dev.riftstrata.world.crafts.CraftsMaterials.register(bus);
+        dev.riftstrata.world.crafts.CraftStonework.register(bus);
+        dev.riftstrata.world.storm.StormItems.register(bus);
         dev.riftstrata.world.longnight.NightImplements.setVillageRally(dev.riftstrata.world.longnight.VillageNightDefense::rallyNearby);
         dev.riftstrata.world.longnight.NightImplements.setOmenCheck(level -> dev.riftstrata.encounter.BloodNight.phase(level)==dev.riftstrata.encounter.BloodNight.Phase.OMEN);
         dev.riftstrata.world.longnight.NightImplements.setGraveGate(dev.riftstrata.world.longnight.LongNightVillages::openMarkedGraveGate);
@@ -200,6 +203,7 @@ public final class Riftstrata {
         if (event.getTabKey() == CreativeModeTabs.SPAWN_EGGS) { event.accept(DEER_EGG.get()); event.accept(EGG.get()); event.accept(RAY_EGG.get()); event.accept(EYE_EGG.get()); event.accept(WORM_EGG.get()); }
         if (event.getTabKey() == CreativeModeTabs.COMBAT) event.accept(BLADE.get());
         if (event.getTabKey() == CreativeModeTabs.FOOD_AND_DRINKS) dev.riftstrata.world.crafts.CraftFoods.accept(event::accept);
+        if (event.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) dev.riftstrata.world.storm.StormItems.accept(event::accept);
         if (event.getTabKey() == CreativeModeTabs.INGREDIENTS) { event.accept(EYEBALL.get()); event.accept(CORE.get()); event.accept(FIN.get()); event.accept(SCALE.get()); }
         if (event.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) { event.accept(FLARE.get()); event.accept(UMBRELLA.get()); event.accept(SIGIL.get()); event.accept(LURE.get()); event.accept(LENS.get()); event.accept(IRIS.get()); event.accept(FOOD.get()); }
     }

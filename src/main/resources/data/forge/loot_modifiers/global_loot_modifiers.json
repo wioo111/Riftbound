@@ -10,6 +10,10 @@
     "riftstrata:long_night/salt_vanilla",
     "riftstrata:long_night/salt_old",
     "riftstrata:long_night/rooster_vanilla",
-    "riftstrata:long_night/rooster_old"
+    "riftstrata:long_night/rooster_old",
+    "riftstrata:crafts_1/hunter_badlands",
+    "riftstrata:crafts_1/hunter_wilderness",
+    "riftstrata:crafts_1/mine_badlands",
+    "riftstrata:crafts_1/mine_wilderness"
   ]
 }

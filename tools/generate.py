@@ -16,4 +16,6 @@ subprocess.run([sys.executable,str(tools/'generate_lighthouse_repair_cue.py'),'-
 
 # Each crafts generator owns its resource fragment, then central locale integration is applied.
 subprocess.run([sys.executable,str(tools/'crafts_2.py')],env=env,check=True)
+subprocess.run([sys.executable,str(tools/'generate_crafts_stonework.py')],env=env,check=True)
+subprocess.run([sys.executable,str(tools/'crafts_4_assets.py')],env=env,check=True)
 subprocess.run([sys.executable,str(tools/'sync_crafts_resources.py')],env=env,check=True)
