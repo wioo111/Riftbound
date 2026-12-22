@@ -1,0 +1,16 @@
+{
+  "sounds": {
+    "wild_cache_latch": {
+      "subtitle": "subtitles.riftstrata.wild_cache_latch",
+      "sounds": [
+        "riftstrata:wild_cache_latch"
+      ]
+    }
+  },
+  "zh_cn": {
+    "subtitles.riftstrata.wild_cache_latch": "旧木箱扣轻响"
+  },
+  "en_us": {
+    "subtitles.riftstrata.wild_cache_latch": "Old wooden latch clicks"
+  }
+}
