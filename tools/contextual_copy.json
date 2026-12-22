@@ -902,5 +902,57 @@
   "riftstrata.world_event.blood.end": [
     "天光将近，血月已退。",
     "The Blood Moon has passed."
+  ],
+  "riftstrata.direction_cue.report": [
+    "%s · %s，%s",
+    "%s · %s, %s"
+  ],
+  "riftstrata.direction_cue.east": [
+    "向东",
+    "east"
+  ],
+  "riftstrata.direction_cue.southeast": [
+    "向东南",
+    "southeast"
+  ],
+  "riftstrata.direction_cue.south": [
+    "向南",
+    "south"
+  ],
+  "riftstrata.direction_cue.southwest": [
+    "向西南",
+    "southwest"
+  ],
+  "riftstrata.direction_cue.west": [
+    "向西",
+    "west"
+  ],
+  "riftstrata.direction_cue.northwest": [
+    "向西北",
+    "northwest"
+  ],
+  "riftstrata.direction_cue.north": [
+    "向北",
+    "north"
+  ],
+  "riftstrata.direction_cue.northeast": [
+    "向东北",
+    "northeast"
+  ],
+  "riftstrata.direction_cue.here": [
+    "就在此处",
+    "here"
+  ],
+  "riftstrata.direction_cue.level": [
+    "同一高度",
+    "on this level"
+  ],
+  "riftstrata.direction_cue.up": [
+    "往上",
+    "above"
+  ],
+  "riftstrata.direction_cue.down": [
+    "往下",
+    "below"
   ]
 }

@@ -639,5 +639,18 @@
   "item.riftstrata.holy_salt_bottle.limit": "Only affects exposed hostile spirits.",
   "item.riftstrata.corrosion_bottle.limit": "Only affects exposed foes with armor.",
   "riftstrata.world_event.blood.deep": "The hunters draw near. Guard the village or take shelter.",
-  "riftstrata.world_event.blood.ebb": "The moon pales. The hunt is fading."
+  "riftstrata.world_event.blood.ebb": "The moon pales. The hunt is fading.",
+  "riftstrata.direction_cue.report": "%s · %s, %s",
+  "riftstrata.direction_cue.east": "east",
+  "riftstrata.direction_cue.southeast": "southeast",
+  "riftstrata.direction_cue.south": "south",
+  "riftstrata.direction_cue.southwest": "southwest",
+  "riftstrata.direction_cue.west": "west",
+  "riftstrata.direction_cue.northwest": "northwest",
+  "riftstrata.direction_cue.north": "north",
+  "riftstrata.direction_cue.northeast": "northeast",
+  "riftstrata.direction_cue.here": "here",
+  "riftstrata.direction_cue.level": "on this level",
+  "riftstrata.direction_cue.up": "above",
+  "riftstrata.direction_cue.down": "below"
 }
