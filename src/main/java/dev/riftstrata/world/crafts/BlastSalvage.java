@@ -5,6 +5,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
 import java.util.WeakHashMap;
+import java.util.concurrent.atomic.AtomicLong;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
@@ -21,6 +22,7 @@ import net.minecraft.world.level.block.entity.BlastFurnaceBlockEntity;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.common.ForgeHooks;
 import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.event.AddReloadListenerEvent;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.event.level.LevelEvent;
@@ -33,12 +35,15 @@ final class BlastSalvage {
     private static final int MAX_ACTIVE_PER_LEVEL=24;
     private static final long CONFIRM_WINDOW=200, COOK_TIME=100;
     private static final Map<ServerLevel,Map<BlockPos,Job>> ACTIVE=new WeakHashMap<>();
+    // A datapack reload can be announced off the logical game thread. Advance a
+    // stamp alone there; the event never touches furnace stacks or the job map.
+    private static final AtomicLong RELOAD_GENERATION=new AtomicLong();
 
     private record Job(UUID owner, BlastFurnaceBlockEntity furnace,ItemStack inputRef,ItemStack fingerprint,
-                       long confirmUntil,long readyAt,ItemStack fuelRef,ItemStack fuelFingerprint) {
+                       long confirmUntil,long readyAt,long generation,ItemStack fuelRef,ItemStack fuelFingerprint) {
         boolean confirmed(){return readyAt!=0;}
         Job start(ItemStack fuel,long now){return new Job(owner,furnace,inputRef,fingerprint,confirmUntil,
-                now+COOK_TIME,fuel,fuel.copy());}
+                now+COOK_TIME,generation,fuel,fuel.copy());}
     }
     private BlastSalvage(){}
     static void register(){
@@ -46,6 +51,11 @@ final class BlastSalvage {
         bus.addListener(EventPriority.HIGH,BlastSalvage::click);
         bus.addListener(EventPriority.NORMAL,BlastSalvage::tick);
         bus.addListener(EventPriority.NORMAL,BlastSalvage::unload);
+        bus.addListener(BlastSalvage::markReload);
+    }
+
+    private static void markReload(AddReloadListenerEvent event){
+        RELOAD_GENERATION.incrementAndGet();
     }
 
     /** Completely ordinary, previously damaged tools are the only candidates. */
@@ -86,7 +96,7 @@ final class BlastSalvage {
             cancelVanilla(e);
             var input=f.getItem(0);
             int out=value(input);
-            if(!activeInput(current,f,input)||out==0||l.getGameTime()>current.confirmUntil()){
+            if(current.generation()!=RELOAD_GENERATION.get()||!activeInput(current,f,input)||out==0||l.getGameTime()>current.confirmUntil()){
                 map.remove(pos);note(p,"expired");return;
             }
             var fuel=f.getItem(1);
@@ -109,7 +119,7 @@ final class BlastSalvage {
         var inserted=held.split(1);
         f.setItem(0,inserted);
         f.setChanged();
-        map.put(pos,new Job(p.getUUID(),f,inserted,inserted.copy(),l.getGameTime()+CONFIRM_WINDOW,0,
+        map.put(pos,new Job(p.getUUID(),f,inserted,inserted.copy(),l.getGameTime()+CONFIRM_WINDOW,0,RELOAD_GENERATION.get(),
                 ItemStack.EMPTY,ItemStack.EMPTY));
         cancelVanilla(e);
         note(p,"confirm",out);
@@ -141,7 +151,7 @@ final class BlastSalvage {
             var entry=it.next();var pos=entry.getKey();var job=entry.getValue();
             var f=at(l,pos);
             var p=l.getPlayerByUUID(job.owner());
-            if(f==null||!activeInput(job,f,f.getItem(0))||!(p instanceof ServerPlayer owner)||!nearby(owner,l,pos)
+            if(job.generation()!=RELOAD_GENERATION.get()||f==null||!activeInput(job,f,f.getItem(0))||!(p instanceof ServerPlayer owner)||!nearby(owner,l,pos)
                     ||(!job.confirmed()&&now>job.confirmUntil())){
                 it.remove();continue;
             }
@@ -157,6 +167,9 @@ final class BlastSalvage {
             if(l.getRecipeManager().getRecipeFor(RecipeType.BLASTING,
                     new net.minecraft.world.SimpleContainer(f.getItem(0).copy()),l).isPresent()){
                 it.remove();note(owner,"other_recipe");continue;
+            }
+            if(job.generation()!=RELOAD_GENERATION.get()){
+                it.remove();note(owner,"expired");continue;
             }
             // All conditions are checked on the server thread. Slots are owned by the original furnace;
             // the fuel container stays in slot 1 and output can be extracted with ordinary hoppers.
