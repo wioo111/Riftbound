@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:spider",
+    "minecraft:cave_spider",
+    {
+      "id": "riftstrata:silent_miner",
+      "required": false
+    }
+  ]
+}
