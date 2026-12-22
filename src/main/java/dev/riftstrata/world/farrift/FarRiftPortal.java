@@ -207,9 +207,15 @@ public final class FarRiftPortal {
         return data.getCompound(ROOT);
     }
 
-    private static boolean isRiftGround(BlockState s) {
+    static boolean isRiftGround(BlockState s) {
         return s.is(Blocks.END_STONE) || s.is(Blocks.SMOOTH_BASALT)
             || s.is(Blocks.COBBLED_DEEPSLATE) || s.is(Blocks.MOSS_BLOCK);
+    }
+
+    static Optional<BlockPos> savedDeparture(ServerPlayer player) {
+        var travel = player.getPersistentData().getCompound(ROOT);
+        return ReturnRoute.relayPaired(travel) && !travel.getBoolean("pending")
+            ? Optional.of(BlockPos.of(travel.getLong("rift_departure"))) : Optional.empty();
     }
 
     private static void tell(ServerPlayer p, String key) {
@@ -262,6 +268,7 @@ public final class FarRiftPortal {
         if (event.phase != TickEvent.Phase.END || !(event.player instanceof ServerPlayer p)) return;
         if (!p.getPersistentData().contains(ROOT, 10) || !state(p).getBoolean("pending")) {
             updraft(p);
+            FarRiftWayfinding.followSavedDeparture(p);
             return;
         }
         var data = state(p);
@@ -307,7 +314,8 @@ public final class FarRiftPortal {
             level.sendParticles(ParticleTypes.REVERSE_PORTAL, at.getX()+.5, at.getY()+1, at.getZ()+.5,
                 14, .33, .48, .33, .07);
             level.playSound(null, at, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, .7f, 1.1f);
-            tell(p, phase.equals("enter") ? "entered" : "returned");
+            if (phase.equals("enter")) FarRiftWayfinding.arrival(p, at);
+            else tell(p, "returned");
         } else if (FarRiftLandingClock.recover(age)) {
             recover(p, level, data, age);
         }

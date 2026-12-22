@@ -637,5 +637,16 @@
   "item.riftstrata.armor_piercing_arrow.limit": "不额外穿盾。",
   "item.riftstrata.ringing_arrow.limit": "每支箭只响一次。",
   "item.riftstrata.holy_salt_bottle.limit": "只影响无遮挡的敌对灵体。",
-  "item.riftstrata.corrosion_bottle.limit": "只影响无遮挡、有护甲的敌人。"
+  "item.riftstrata.corrosion_bottle.limit": "只影响无遮挡、有护甲的敌人。",
+  "riftstrata.far_rift_wayfinding.arrive": "落脚处已记下。空手潜行可辨回路",
+  "riftstrata.far_rift_wayfinding.return_close": "返程口就在附近。用碎片点地；空手须潜行",
+  "riftstrata.far_rift_wayfinding.return_far": "原落脚处在这边。沿相连陆地走，勿横跨虚空",
+  "riftstrata.far_rift_wayfinding.return_obstructed": "原落脚处已变。可试着持碎片潜行点彼岸地面",
+  "riftstrata.far_rift_wayfinding.border": "旧落脚处已越界。持碎片潜行点彼岸地面可求退路",
+  "riftstrata.far_rift_wayfinding.no_tower": "此处无塔镜校准。沿石柱和断桥找路，勿跨虚空。",
+  "riftstrata.far_rift_wayfinding.no_landmark": "这边没有已确认的地标。转向再看，沿陆地行走。",
+  "riftstrata.far_rift_wayfinding.palace": "金色王庭 · 沿陆地绕行",
+  "riftstrata.far_rift_wayfinding.village": "青色村落 · 沿陆地绕行",
+  "riftstrata.far_rift_wayfinding.whale": "白色鲸骨 · 沿陆地绕行",
+  "riftstrata.far_rift_wayfinding.shipyard": "蓝色船坞 · 沿陆地绕行"
 }

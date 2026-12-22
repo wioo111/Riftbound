@@ -1,0 +1,134 @@
+package dev.riftstrata.world.farrift;
+
+import dev.riftstrata.Riftstrata;
+import dev.riftstrata.encounter.ObservatoryReadout;
+import dev.riftstrata.world.wayfinding.DirectionCue;
+import dev.riftstrata.world.wayfinding.Wayfinding;
+import java.util.Map;
+import java.util.WeakHashMap;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.DustParticleOptions;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.common.util.FakePlayer;
+import net.minecraftforge.event.entity.player.PlayerInteractEvent;
+import net.minecraftforge.eventbus.api.EventPriority;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
+import org.joml.Vector3f;
+
+/** Uses the existing aperture, vanilla crouch and spyglass; never alters a travel record or world block. */
+@Mod.EventBusSubscriber(modid = Riftstrata.ID)
+public final class FarRiftWayfinding {
+    private static final String TEXT = "riftstrata.far_rift_wayfinding.";
+    private static final Map<ServerPlayer, Crouch> CROUCH = new WeakHashMap<>();
+    private static final Map<ServerPlayer, Integer> GLASS = new WeakHashMap<>();
+    private static final Landmark[] SITES = {
+        new Landmark("far_rift_palace", "palace", new Vector3f(1f, .71f, .12f)),
+        new Landmark("far_rift_village", "village", new Vector3f(.15f, .90f, .72f)),
+        new Landmark("far_rift_whale", "whale", new Vector3f(.95f, .95f, 1f)),
+        new Landmark("far_rift_shipyard", "shipyard", new Vector3f(.25f, .58f, 1f))
+    };
+
+    private record Landmark(String id, String name, Vector3f color) {}
+    private record Crouch(boolean held, int cue) {}
+
+    private FarRiftWayfinding() {}
+
+    static void arrival(ServerPlayer player, BlockPos at) {
+        // The location has just passed FarRiftPortal.isSafe and is recorded for this exact player.
+        DirectionCue.point(player, at, message("arrive"),
+            new DustParticleOptions(new Vector3f(.8f, .3f, 1f), 1f));
+    }
+
+    static void followSavedDeparture(ServerPlayer player) {
+        if (!player.isAlive() || player.isSpectator() || player.isSleeping() || player instanceof FakePlayer) return;
+        if (!player.serverLevel().dimension().equals(FarRiftPortal.DIMENSION)) {
+            CROUCH.remove(player);
+            return;
+        }
+        boolean held = player.isShiftKeyDown();
+        Crouch prior = CROUCH.get(player);
+        if (prior != null && held == prior.held()) return;
+        int last = prior != null ? prior.cue() : Integer.MIN_VALUE;
+        if (!held || (!player.getMainHandItem().isEmpty() && !player.getMainHandItem().is(Items.AMETHYST_SHARD))
+                || (last != Integer.MIN_VALUE && player.tickCount >= last && player.tickCount - last < 100)) {
+            CROUCH.put(player, new Crouch(held, last));
+            return;
+        }
+        var departure = FarRiftPortal.savedDeparture(player);
+        if (departure.isEmpty()) return;
+        CROUCH.put(player, new Crouch(true, player.tickCount));
+        BlockPos at = departure.get();
+        var level = player.serverLevel();
+        if (!level.getWorldBorder().isWithinBounds(at)) {
+            // The original emergency shard-on-rift-ground route remains available.
+            player.displayClientMessage(message("border"), true);
+            return;
+        }
+        var floor = FarRiftPortal.existing(level, at.below());
+        String text = player.blockPosition().distSqr(at) <= 25
+            ? floor != null && FarRiftPortal.isRiftGround(floor) ? "return_close" : "return_obstructed"
+            : "return_far";
+        DirectionCue.point(player, at, message(text),
+            new DustParticleOptions(new Vector3f(.8f, .3f, 1f), 1f));
+    }
+
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    public static void telescope(PlayerInteractEvent.RightClickItem event) {
+        if (!(event.getEntity() instanceof ServerPlayer player) || player instanceof FakePlayer
+            || !player.isAlive() || player.isSpectator() || !player.isShiftKeyDown()
+            || event.getHand() != InteractionHand.MAIN_HAND || !event.getItemStack().is(Items.SPYGLASS)
+            || Math.abs(player.getXRot()) >= 30) return;
+        ServerLevel level = player.serverLevel();
+        if (!level.dimension().equals(FarRiftPortal.DIMENSION)) return;
+        Integer last = GLASS.get(player);
+        if (last != null && player.tickCount >= last && player.tickCount - last < 40) return;
+        GLASS.put(player, player.tickCount);
+        if (!nearStockLens(level, player.blockPosition())) {
+            player.displayClientMessage(message("no_tower"), true);
+            return;
+        }
+        // Match the landmark the player actually faces. Unknown / area-only targets cannot produce a success cue.
+        Vec3 look = Vec3.directionFromRotation(0, player.getYRot());
+        Landmark best = null;
+        BlockPos bestPos = null;
+        double bestAlignment = .82; // within roughly 35 degrees
+        var origin = player.blockPosition();
+        for (Landmark site : SITES) {
+            var result = Wayfinding.request(level, origin, new ResourceLocation(Riftstrata.ID, site.id()));
+            BlockPos at = result.position();
+            if (result.status() != Wayfinding.Status.ENTRANCE || at == null || !level.dimension().equals(result.dimension()))
+                continue;
+            Vec3 step = Vec3.atCenterOf(at).subtract(player.position()).multiply(1, 0, 1).normalize();
+            double angle = step.dot(look);
+            if (angle > bestAlignment) {
+                bestAlignment = angle;
+                best = site;
+                bestPos = at;
+            }
+        }
+        if (best == null) {
+            player.displayClientMessage(message("no_landmark"), true);
+            return;
+        }
+        DirectionCue.point(player, bestPos, message(best.name()), new DustParticleOptions(best.color(), 1f));
+        // Let vanilla actually raise and zoom the spyglass. The existing upward whale gesture is untouched.
+    }
+
+    private static boolean nearStockLens(ServerLevel level, BlockPos center) {
+        for (BlockPos pos : BlockPos.betweenClosed(center.offset(-2, -3, -2), center.offset(2, 3, 2))) {
+            var state = FarRiftPortal.existing(level, pos);
+            if (state != null && state.is(Blocks.TINTED_GLASS) && ObservatoryReadout.isLens(level, pos)) return true;
+        }
+        return false;
+    }
+
+    private static Component message(String key) { return Component.translatable(TEXT + key); }
+}
