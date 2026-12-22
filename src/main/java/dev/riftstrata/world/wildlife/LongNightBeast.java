@@ -162,14 +162,17 @@ abstract class LongNightBeast extends WildMonster {
         }
         @Override protected void whileRecovering(){
             if(active<=0)return;
-            if(horizontalCollision || !isAlive() || victim==null || !victim.isAlive()
-                    || !((LongNightBeast)this).canPursue(victim) || --active<=0){brake();return;}
-            if(hitNear(victim,1.75)){brake();return;}
+            if(horizontalCollision){brake(true);return;}
+            if(!isAlive() || victim==null || !victim.isAlive()
+                    || !((LongNightBeast)this).canPursue(victim) || --active<=0){brake(false);return;}
+            // hitNear triggers the attack clip on a real hit; a normal stop must not replace it.
+            if(hitNear(victim,1.75)){brake(false);return;}
             setDeltaMovement(direction.x*velocity(),getDeltaMovement().y,direction.z*velocity());
         }
-        private void brake(){
+        private void brake(boolean wallImpact){
             active=0; victim=null;
-            setDeltaMovement(0,getDeltaMovement().y,0); triggerAnim("body","hurt");
+            setDeltaMovement(0,getDeltaMovement().y,0);
+            if(wallImpact) triggerAnim("body","hurt");
         }
     }
     static final class Wendigo extends Charger {
