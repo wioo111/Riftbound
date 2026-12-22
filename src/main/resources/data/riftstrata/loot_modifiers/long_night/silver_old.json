@@ -1,0 +1,11 @@
+{
+  "type": "riftstrata:village_trail",
+  "conditions": [
+    {
+      "condition": "forge:loot_table_id",
+      "loot_table_id": "riftstrata:chests/long_night/blacksmith"
+    }
+  ],
+  "item": "riftstrata:silverlight_arrow",
+  "chance": 0.25
+}
