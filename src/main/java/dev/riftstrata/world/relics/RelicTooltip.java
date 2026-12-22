@@ -33,8 +33,6 @@ public final class RelicTooltip {
                 for (String line : Component.translatable(key + part).getString().split("\\n"))
                     tooltip.add(Component.literal(line).withStyle(ChatFormatting.GRAY));
             }
-        } else {
-            event.getToolTip().add(Component.translatable("riftstrata.tooltip.shift_details").withStyle(ChatFormatting.DARK_GRAY));
         }
     }
 }
