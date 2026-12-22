@@ -28,6 +28,7 @@ import org.joml.Vector3f;
 public final class FarRiftWayfinding {
     private static final String TEXT = "riftstrata.far_rift_wayfinding.";
     private static final Map<ServerPlayer, Crouch> CROUCH = new WeakHashMap<>();
+    private static final Map<ServerPlayer, Integer> SHARD = new WeakHashMap<>();
     private static final Map<ServerPlayer, Integer> GLASS = new WeakHashMap<>();
     private static final Landmark[] SITES = {
         new Landmark("far_rift_palace", "palace", new Vector3f(1f, .71f, .12f)),
@@ -62,15 +63,31 @@ public final class FarRiftWayfinding {
             CROUCH.put(player, new Crouch(held, last));
             return;
         }
+        if (pointDeparture(player)) CROUCH.put(player, new Crouch(true, player.tickCount));
+    }
+
+    /** Explicit crouch-air shard feedback is optional; nearby empty-hand and shard block actions are unchanged. */
+    public static boolean senseReturn(ServerPlayer player) {
+        if (!player.serverLevel().dimension().equals(FarRiftPortal.DIMENSION)
+                || FarRiftPortal.savedDeparture(player).isEmpty()) return false;
+        Integer last = SHARD.get(player);
+        Crouch passive = CROUCH.get(player);
+        if ((last != null && player.tickCount >= last && player.tickCount - last < 32)
+                || (passive != null && passive.cue() >= 0 && player.tickCount >= passive.cue()
+                    && player.tickCount - passive.cue() < 20)) return true;
+        SHARD.put(player, player.tickCount);
+        return pointDeparture(player);
+    }
+
+    private static boolean pointDeparture(ServerPlayer player) {
         var departure = FarRiftPortal.savedDeparture(player);
-        if (departure.isEmpty()) return;
-        CROUCH.put(player, new Crouch(true, player.tickCount));
+        if (departure.isEmpty()) return false;
         BlockPos at = departure.get();
         var level = player.serverLevel();
         if (!level.getWorldBorder().isWithinBounds(at)) {
             // The original emergency shard-on-rift-ground route remains available.
             player.displayClientMessage(message("border"), true);
-            return;
+            return true;
         }
         var floor = FarRiftPortal.existing(level, at.below());
         String text = player.blockPosition().distSqr(at) <= 25
@@ -78,6 +95,7 @@ public final class FarRiftWayfinding {
             : "return_far";
         DirectionCue.point(player, at, message(text),
             new DustParticleOptions(new Vector3f(.8f, .3f, 1f), 1f));
+        return true;
     }
 
     @SubscribeEvent(priority = EventPriority.LOWEST)
