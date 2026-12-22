@@ -1,0 +1,34 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "input": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "riftstrata:rusted_iron_parts"
+            ]
+          }
+        ]
+      }
+    },
+    "known": {
+      "trigger": "minecraft:recipe_unlocked",
+      "conditions": {
+        "recipe": "riftstrata:crafts_1/blast_54"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "input",
+      "known"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "riftstrata:crafts_1/blast_54"
+    ]
+  }
+}
