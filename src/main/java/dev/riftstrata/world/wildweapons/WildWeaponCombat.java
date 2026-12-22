@@ -59,7 +59,17 @@ public final class WildWeaponCombat {
         var impact = new net.minecraft.nbt.CompoundTag();
         impact.putLong("Tick", arrow.level().getGameTime());
         impact.putUUID("Target", hit.getEntity().getUUID());
-        impact.putDouble("Y", hit.getLocation().y);
+        // Forge's Level-based projectile trace returns an EntityHitResult at the entity origin.
+        // Recover the physical entry point from this exact flight segment and real target box.
+        // A hit accepted only by vanilla's extra collision margin may deal vanilla damage, but
+        // never earns a weak-point mark without crossing the target's actual body.
+        var box = hit.getEntity().getBoundingBox();
+        Vec3 from = arrow.position();
+        Vec3 to = from.add(arrow.getDeltaMovement());
+        Vec3 entry = box.contains(from) ? from : box.clip(from, to).orElse(null);
+        double bodyHeight = box.maxY - box.minY;
+        impact.putBoolean("Upper", entry != null && bodyHeight >= .9
+            && entry.y >= box.minY + bodyHeight * .67);
         arrow.getPersistentData().put(IMPACT, impact);
     }
 
@@ -123,9 +133,7 @@ public final class WildWeaponCombat {
             var impact = arrow.getPersistentData().getCompound(IMPACT);
             if (!impact.hasUUID("Target") || !impact.getUUID("Target").equals(target.getUUID())
                 || impact.getLong("Tick") != server.getGameTime()) return;
-            double y = impact.getDouble("Y");
-            if (guardExposed(target) || (target.getBbHeight() >= .9f && y >= target.getY() + target.getBbHeight() * .67f
-                && y <= target.getY() + target.getBbHeight() + .15f))
+            if (guardExposed(target) || impact.getBoolean("Upper"))
                 target.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.GLOWING, 65), player);
         } else if (event.getSource().is(DamageTypes.PLAYER_ATTACK) && event.getSource().getDirectEntity() == player) {
             var stack = player.getMainHandItem();
