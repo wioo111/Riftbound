@@ -113,7 +113,8 @@ public final class FarRiftWayfinding {
             player.displayClientMessage(message("no_tower"), true);
             return;
         }
-        // Match the landmark the player actually faces. Unknown / area-only targets cannot produce a success cue.
+        // For a landmark, a real generated StructureStart suffices for a horizontal bearing.
+        // A predicted biome or potential placement must never masquerade as an existing landmark.
         Vec3 look = Vec3.directionFromRotation(0, player.getYRot());
         Landmark best = null;
         BlockPos bestPos = null;
@@ -122,8 +123,9 @@ public final class FarRiftWayfinding {
         for (Landmark site : SITES) {
             var result = Wayfinding.request(level, origin, new ResourceLocation(Riftstrata.ID, site.id()));
             BlockPos at = result.position();
-            if (result.status() != Wayfinding.Status.ENTRANCE || at == null || !level.dimension().equals(result.dimension()))
-                continue;
+            boolean generated = result.status() == Wayfinding.Status.ENTRANCE
+                || (result.status() == Wayfinding.Status.AREA && result.evidence().equals("generated_structure_area"));
+            if (!generated || at == null || !level.dimension().equals(result.dimension())) continue;
             Vec3 step = Vec3.atCenterOf(at).subtract(player.position()).multiply(1, 0, 1).normalize();
             double angle = step.dot(look);
             if (angle > bestAlignment) {
@@ -136,7 +138,7 @@ public final class FarRiftWayfinding {
             player.displayClientMessage(message("no_landmark"), true);
             return;
         }
-        DirectionCue.point(player, bestPos, message(best.name()), new DustParticleOptions(best.color(), 1f));
+        DirectionCue.pointArea(player, bestPos, message(best.name()), new DustParticleOptions(best.color(), 1f));
         // Let vanilla actually raise and zoom the spyglass. The existing upward whale gesture is untouched.
     }
 
