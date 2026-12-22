@@ -45,7 +45,6 @@ public final class RelicEvents {
 
     private static final class Active {
         Relic relic;
-        long triggerTick = -1;
         MobEffectInstance vision;
         boolean applyingVision;
     }
@@ -107,17 +106,19 @@ public final class RelicEvents {
             }
             case ASH_POCKET_WATCH -> {
                 var save = player.getPersistentData().getCompound(net.minecraft.world.entity.player.Player.PERSISTED_NBT_TAG);
-                if (state.triggerTick < 0 && !player.isCreative() && player.getHealth() > 0
-                    && player.getHealth() <= player.getMaxHealth() * .30f && now >= save.getLong(WATCH_READY)) {
-                    state.triggerTick = now;
-                    save.putLong(WATCH_READY, now + 1200);
+                long ready = save.getLong(WATCH_READY);
+                if (!player.isCreative() && RelicRules.watchTriggers(player.getHealth(), player.getMaxHealth(), now, ready)) {
+                    ready = now + RelicRules.WATCH_COOLDOWN;
+                    save.putLong(WATCH_READY, ready);
                     player.getPersistentData().put(net.minecraft.world.entity.player.Player.PERSISTED_NBT_TAG, save);
-                    player.getCooldowns().addCooldown(player.getOffhandItem().getItem(), 1200);
                 }
-                long age = state.triggerTick < 0 ? Long.MAX_VALUE : now - state.triggerTick;
-                if (age >= 200) state.triggerTick = -1;
-                pass(player, Attributes.MOVEMENT_SPEED, HASTE, age < 80);
-                pass(player, Attributes.ATTACK_DAMAGE, FRAILTY, age >= 80 && age < 200);
+                int remaining = RelicRules.watchRemaining(now, ready);
+                var item = player.getOffhandItem().getItem();
+                if (remaining > 0 && !player.getCooldowns().isOnCooldown(item))
+                    player.getCooldowns().addCooldown(item, remaining);
+                var phase = RelicRules.watchPhase(remaining);
+                pass(player, Attributes.MOVEMENT_SPEED, HASTE, phase == RelicRules.WatchPhase.HASTE);
+                pass(player, Attributes.ATTACK_DAMAGE, FRAILTY, phase == RelicRules.WatchPhase.WEAKNESS);
             }
             case STAR_FRAGMENT -> {
                 // Clamp once when equipment is applied; raising the cap on removal never heals.
@@ -131,10 +132,16 @@ public final class RelicEvents {
     public static void breathe(LivingBreatheEvent event) {
         if (!(event.getEntity() instanceof ServerPlayer player)
             || WildRelics.equipped(player) != Relic.DROWNED_HEART || event.canBreathe()
-            || !player.isEyeInFluid(FluidTags.WATER) || player.tickCount % 4 != 0) return;
+            || !player.isEyeInFluid(FluidTags.WATER)) return;
+        var breath = RelicRules.drownedBreath(player.tickCount,
+            player.isCrouching() && !player.isSwimming(), player.getFoodData().getFoodLevel());
+        if (breath == RelicRules.Breath.DEFAULT) return;
         event.setCanBreathe(true);
-        event.setCanRefillAir(true);
-        event.setRefillAirAmount(1);
+        event.setCanRefillAir(breath == RelicRules.Breath.RESTORE);
+        event.setRefillAirAmount(breath == RelicRules.Breath.RESTORE ? 1 : 0);
+        if (player.tickCount % 20 == 0 && player.isCrouching() && !player.isSwimming()
+            && player.getFoodData().getFoodLevel() >= RelicRules.MIN_RECOVERY_FOOD)
+            player.causeFoodExhaustion(.32f);
     }
 
     @SubscribeEvent
