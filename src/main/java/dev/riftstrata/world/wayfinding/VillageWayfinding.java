@@ -88,6 +88,16 @@ public final class VillageWayfinding {
         return proof == null ? null : ResourceLocation.tryParse(proof.getString("target"));
     }
 
+    /** Only confirmed invalidation of this exact anchor removes a future trade. Held maps stay untouched. */
+    public static boolean isOfferInvalidated(ServerLevel level, ItemStack map) {
+        ResourceLocation target = mapTarget(map);
+        if (target == null) return false;
+        var proof = map.getTagElement(MAP_TAG);
+        if (proof == null || !proof.contains("anchor", net.minecraft.nbt.Tag.TAG_LONG)
+            || !level.dimension().location().toString().equals(proof.getString("dimension"))) return false;
+        return Wayfinding.isInvalidated(level, target, BlockPos.of(proof.getLong("anchor")));
+    }
+
     public static ItemStack newClueBook(ServerLevel level, BlockPos origin, ResourceLocation target) {
         Route route = ROUTES.get(target);
         ItemStack book = new ItemStack(Items.WRITTEN_BOOK);
