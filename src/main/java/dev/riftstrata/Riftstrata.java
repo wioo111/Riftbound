@@ -124,7 +124,16 @@ public final class Riftstrata {
         dev.riftstrata.world.longnight.NightImplements.register(bus);
         dev.riftstrata.world.longnight.NightImplements.setOmenCheck(level -> dev.riftstrata.encounter.BloodNight.phase(level)==dev.riftstrata.encounter.BloodNight.Phase.OMEN);
         dev.riftstrata.world.longnight.NightImplements.setGraveGate(dev.riftstrata.world.longnight.LongNightVillages::openMarkedGraveGate);
-        dev.riftstrata.world.longnight.NightImplements.setSpectralDispersal((mob,origin) -> dev.riftstrata.world.wildlife.WildCreatureTraits.disperseSpectral(mob,origin));
+        dev.riftstrata.world.longnight.NightImplements.setSpectralDispersal((mob,origin) -> {
+            if (dev.riftstrata.world.wildlife.LongNightCreatures.disperseSpectral(mob,origin)) return;
+            dev.riftstrata.world.wildlife.WildCreatureTraits.disperseSpectral(mob,80);
+            mob.setTarget(null);
+            var away=mob.position().subtract(origin).multiply(1,0,1).normalize().scale(4);
+            var at=net.minecraft.core.BlockPos.containing(mob.position().add(away));
+            if (mob.level() instanceof net.minecraft.server.level.ServerLevel level
+                    && level.getChunkSource().getChunkNow(at.getX()>>4,at.getZ()>>4)!=null)
+                mob.getNavigation().moveTo(at.getX()+.5,at.getY(),at.getZ()+.5,1.1);
+        });
         dev.riftstrata.world.relics.WildRelics.register(bus);
         dev.riftstrata.world.wildweapons.WildWeapons.register(bus);
         dev.riftstrata.world.wildweapons.WildWeapons.connect(
