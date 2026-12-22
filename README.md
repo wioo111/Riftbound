@@ -17,6 +17,7 @@ Riftstrata 是 Minecraft Java 的单一生存模组。保留原版采集、战�
 
 - [新手指南、装备、首领与配方](docs/PLAYER_GUIDE.zh-CN.md)
 - [世界扩展：深海、遗迹、裂隙彼岸与事件](docs/world/EXPANSION_CANDIDATE_GUIDE.zh-CN.md)
+- [0.17.0 候选构建与实机记录](docs/world/WILDERNESS_0.17.0_QA.zh-CN.md)
 - [首领注册表](docs/BOSS_REGISTRY.md) · [测试与实机标准](docs/TESTING.md) · [开发规范](AGENTS.md)
 - [各历史版本与原始档案](https://github.com/wioo111/Riftstrata/tree/9c46ddda4fd68f3d28eccf7d44c10ac23c1053d6fce0995cc22f71ca63dd5088)。请按历史发布页面原有文件名查找旧附件。
 
