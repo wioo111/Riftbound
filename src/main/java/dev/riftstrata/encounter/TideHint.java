@@ -1,6 +1,7 @@
 package dev.riftstrata.encounter;
 
 import dev.riftstrata.Riftstrata;
+import dev.riftstrata.world.abyss.SchoolingCurrent;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.core.particles.ParticleTypes;
@@ -10,14 +11,12 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.entity.animal.AbstractSchoolingFish;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.Mirror;
 import net.minecraft.world.level.levelgen.structure.PoolElementStructurePiece;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
-import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
 /** Follow bubbles toward an already loaded submerged vanilla wreck. No changes to air or blocks. */
@@ -103,19 +102,6 @@ final class TideHint {
         if (nearChunk == null || !nearChunk.getFluidState(nearBlock).is(FluidTags.WATER)) return;
         level.sendParticles(ParticleTypes.BUBBLE, near.x, near.y, near.z, 7, .18, .19, .18, .025);
         level.playSound(null, wreck, SoundEvents.BUBBLE_COLUMN_UPWARDS_AMBIENT, SoundSource.AMBIENT, .85f, .7f);
-        int reacted = 0, inspected = 0;
-        for (var fish : level.getEntitiesOfClass(AbstractSchoolingFish.class, new AABB(wreck).inflate(4),
-                f -> f.isAlive() && !f.fromBucket() && !f.isPersistenceRequired() && !f.hasCustomName())) {
-            if (++inspected > 16) break;
-            if (!fish.isInWater()) continue; // Skip fish vanilla currently reports as dry.
-            Vec3 delta = Vec3.atCenterOf(wreck).subtract(fish.position()).multiply(1, .2, 1);
-            if (delta.lengthSqr() < 2 || delta.lengthSqr() > 16) continue;
-            Vec3 drift = delta.normalize().scale(.07);
-            BlockPos next = BlockPos.containing(fish.position().add(drift.scale(4)));
-            var fishChunk = level.getChunkSource().getChunkNow(next.getX() >> 4, next.getZ() >> 4);
-            if (fishChunk == null || !fishChunk.getBlockState(next).is(Blocks.WATER)) continue;
-            fish.setDeltaMovement(fish.getDeltaMovement().add(drift).scale(.97));
-            if (++reacted == 3) break;
-        }
+        SchoolingCurrent.nudge(level, wreck, 4, 2.0, .07, .97);
     }
 }

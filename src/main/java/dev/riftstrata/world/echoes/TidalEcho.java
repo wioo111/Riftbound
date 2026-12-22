@@ -1,6 +1,7 @@
 package dev.riftstrata.world.echoes;
 
 import dev.riftstrata.Riftstrata;
+import dev.riftstrata.world.abyss.SchoolingCurrent;
 import java.lang.ref.WeakReference;
 import java.util.Iterator;
 import java.util.LinkedHashMap;
@@ -16,8 +17,6 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.tags.FluidTags;
-import net.minecraft.world.entity.animal.AbstractSchoolingFish;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
@@ -25,8 +24,6 @@ import net.minecraft.world.level.block.entity.ConduitBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.saveddata.SavedData;
 import net.minecraft.world.level.levelgen.structure.PoolElementStructurePiece;
-import net.minecraft.world.phys.AABB;
-import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.common.util.FakePlayer;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.level.BlockEvent;
@@ -125,23 +122,7 @@ public final class TidalEcho {
     private static void pulse(ServerLevel level, BlockPos pos) {
         level.sendParticles(ParticleTypes.BUBBLE, pos.getX() + .5, pos.getY() + .6, pos.getZ() + .5, 8, .8, .55, .8, .02);
         level.playSound(null, pos, SoundEvents.BUBBLE_COLUMN_UPWARDS_AMBIENT, SoundSource.AMBIENT, .75f, .7f);
-        int changed = 0;
-        for (var fish : level.getEntitiesOfClass(AbstractSchoolingFish.class, new AABB(pos).inflate(5),
-                candidate -> candidate.isAlive() && candidate.isInWater() && !candidate.isPersistenceRequired() && !candidate.fromBucket() && !candidate.hasCustomName())) {
-            var delta = Vec3.atCenterOf(pos).subtract(fish.position()).multiply(1, .2, 1);
-            if (delta.lengthSqr() <= 2 || delta.lengthSqr() > 25) continue;
-            // isInWater is cached from the entity tick; a fish can already be across a dry edge.
-            BlockPos current = BlockPos.containing(fish.position());
-            var currentChunk = level.getChunkSource().getChunkNow(current.getX() >> 4, current.getZ() >> 4);
-            if (currentChunk == null || !currentChunk.getFluidState(current).is(FluidTags.WATER)) continue;
-            var nudge = delta.normalize().scale(.09);
-            BlockPos near = BlockPos.containing(fish.position().add(nudge.scale(4)));
-            var chunk = level.getChunkSource().getChunkNow(near.getX() >> 4, near.getZ() >> 4);
-            if (chunk == null || !chunk.getFluidState(near).is(FluidTags.WATER)
-                    || !chunk.getBlockState(near).is(Blocks.WATER)) continue;
-            fish.setDeltaMovement(fish.getDeltaMovement().add(nudge).scale(.95));
-            if (++changed == 3) break;
-        }
+        SchoolingCurrent.nudge(level, pos, 5, 2.0, .09, .95);
     }
 
     private record NaturalSite(BlockPos core, boolean unavailable) {
