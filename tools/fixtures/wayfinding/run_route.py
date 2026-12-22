@@ -108,5 +108,16 @@ logs=[output/'warm.log',output/'cold.log']
 receipt['exit']=[execute(logs[0],False),execute(logs[1],True)]
 receipt['logs']={log.name:digest(log) for log in logs}
 receipt['saved_region_headers']=[header(vx,vz),header(rx,rz)]
+tests=receipt['tests']
+entry_pattern=r'phase=ENTRANCE evidence=verified_corruption anchor=(BlockPos\{[^}]+\})'
+candidate_entries=[re.search(entry_pattern, line) for line in tests]
+receipt['verified_reopen']=(len(tests)>=7 and bool(candidate_entries[-1]) and any(
+    match and match.group(1)==candidate_entries[-1].group(1) for match in candidate_entries[:-1]))
+receipt['wrong_dimension_rejected']=any('phase=UNAVAILABLE evidence=wrong_dimension' in line for line in tests)
+receipt['unknown_origin_rejected']=any('phase=UNAVAILABLE evidence=unknown_target' in line for line in tests)
+receipt['positive_selector']=any('phase=AREA evidence=placement_candidate' in line
+    or 'phase=ENTRANCE evidence=verified_corruption' in line for line in tests)
+receipt['verdict']='PASS' if (all(receipt[field] for field in ('verified_reopen','wrong_dimension_rejected',
+    'unknown_origin_rejected','positive_selector')) and receipt['exit']==[0,0]) else 'HOLD'
 (output/'receipt.json').write_text(json.dumps(receipt,indent=2)+'\n')
-sys.exit(max(receipt['exit']))
+sys.exit(max(receipt['exit']) or int(receipt['verdict']!='PASS'))
