@@ -1,0 +1,4 @@
+PASS production class inventory (610) and vanilla recipe shapes (48)
+117 approved routes (30 retained, 87 added), 47 distinct approved interactions.
+104 product registry identities, 105 variants counting the distinct armor marks; 108 native JSON files include three preexisting Long Night recipes, plus 10 approved base-brewing routes and 2 manual salvage routes outside JSON.
+Status counts: Counter({'NATIVE_VERIFIED': 47, 'NATIVE_PARTIAL': 40, 'BASELINE_VERIFIED': 30}) Counter({'NATIVE_VERIFIED': 33, 'NATIVE_PARTIAL': 14})
