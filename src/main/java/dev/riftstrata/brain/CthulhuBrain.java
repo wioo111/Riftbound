@@ -255,7 +255,8 @@ public final class CthulhuBrain extends Monster implements GeoEntity, dev.riftst
             case OPENING -> RawAnimation.begin().thenPlay("brain.open");
             case WINDUP -> RawAnimation.begin().thenPlay("brain.windup");
             case LUNGE -> RawAnimation.begin().thenPlay("brain.lunge");
-            case EXPOSED,RECOVER -> RawAnimation.begin().thenLoop("brain.exposed");
+            case RECOVER -> RawAnimation.begin().thenPlay("brain.recover");
+            case EXPOSED -> RawAnimation.begin().thenLoop("brain.exposed");
             default -> RawAnimation.begin().thenLoop("brain.idle");
         })));
         controllers.add(dev.riftstrata.Riftstrata.ENTER_BRAIN.controller(this));
