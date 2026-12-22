@@ -180,8 +180,9 @@ public final class StarlitObservatoryStructure extends Structure {
             if(expected==null||!palette.getCompound(state).getString("Name").equals("minecraft:"+expected))return false;
             if(expected.equals("barrel")){
                 var n=block.getCompound("nbt");
-                if(n.size()!=2||!n.getString("id").equals("minecraft:barrel")
-                    ||!n.contains("Items",Tag.TAG_LIST))return false;
+                if(n.size()!=2||!n.getString("id").equals("minecraft:barrel"))return false;
+                if(n.getString("LootTable").equals("riftstrata:chests/wilderness/star_compact"))continue;
+                if(!n.contains("Items",Tag.TAG_LIST))return false;
                 var items=n.getList("Items",Tag.TAG_COMPOUND);
                 if(items.size()!=2||!oneVanillaItem(items.getCompound(0),0,"minecraft:compass")
                     ||!oneVanillaItem(items.getCompound(1),1,"minecraft:spyglass"))return false;

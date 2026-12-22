@@ -1,0 +1,97 @@
+"""One-shot structure residents for #255/#257/#260; never added to biome spawns."""
+from argparse import ArgumentParser
+from pathlib import Path
+from struct import pack
+import gzip
+import io
+import json
+
+import wild_dungeon_loot as loot
+
+D = "wild_badlands/settlement"
+VILLAGES = (
+    (("bell_keeper",(7,7,9)),("ash_feather_hunter",(6,7,12)),("corpse_dog",(24,7,29))),
+    (("bell_keeper",(7,7,9)),("bone_stitcher",(10,1,29)),("red_clad_ghost",(34,7,27))),
+)
+DUNGEONS = {
+    "ancient/expansion_mine_0": (("silent_miner",(7,1,9)),),
+    "ancient/expansion_mine_1": (("acid_beetle",(13,1,10)),),
+    "ancient/expansion_prison_0": (("iron_mask_prisoner",(14,1,13)),),
+    "ancient/expansion_prison_1": (("iron_mask_prisoner",(14,1,13)),),
+    "ancient/library_courtyard_0": (("lampless_watchman",(14,1,6)),),
+    "ancient/library_courtyard_1": (("stele_bearer",(16,1,8)),),
+}
+REGISTRY = {"riftstrata:"+id for slots in (*VILLAGES,*DUNGEONS.values()) for id,_ in slots}
+AIR={"minecraft:air","minecraft:cave_air","minecraft:void_air"}
+UNSAFE_FLOOR = AIR | {"minecraft:water","minecraft:lava","minecraft:structure_void"}
+
+def insert(data, slots):
+    raw=gzip.decompress(data)
+    root=loot.parse_spans(raw)
+    t,existing,start,end=root["entities"]
+    wanted=["riftstrata:"+id for id,_ in slots]
+    if existing:
+        ids=[e["nbt"][1]["id"][1] for e in existing]
+        if ids==wanted and [tuple(int.from_bytes(v,"big") for v in e["blockPos"][1]) for e in existing]==[p for _,p in slots]:
+            return data
+        raise ValueError(f"Refusing to overwrite existing structure entities: {ids}")
+    if t!=9 or not (1<=len(slots)<=3): raise ValueError("Invalid residents")
+    size=tuple(int.from_bytes(v,"big") for v in root["size"][1])
+    palette=[p["Name"][1] for p in root["palette"][1]]
+    blocks={tuple(int.from_bytes(v,"big") for v in b["pos"][1]):palette[int.from_bytes(b["state"][1],"big")] for b in root["blocks"][1]}
+    payload=b""
+    for (short_id,p),entity_id in zip(slots,wanted):
+        x,y,z=p
+        if not (0<x<size[0]-1 and 0<y<size[1]-2 and 0<z<size[2]-1):
+            raise ValueError(f"{short_id} outside interior: {p}")
+        if blocks.get(p,"minecraft:air") not in AIR or blocks.get((x,y+1,z),"minecraft:air") not in AIR:
+            raise ValueError(f"{short_id} blocked: {p} -> {blocks.get(p)} / {blocks.get((x,y+1,z))}")
+        if blocks.get((x,y-1,z),"minecraft:air") in UNSAFE_FLOOR:
+            raise ValueError(f"{short_id} lacks a dry, solid floor: {p}")
+        payload+=(b"\x09"+loot.btext("pos")+pack(">Biddd",6,3,x+.5,y,z+.5)
+                 +b"\x09"+loot.btext("blockPos")+pack(">Biiii",3,3,x,y,z)
+                 +b"\x0a"+loot.btext("nbt")+loot.string_tag("id",entity_id)
+                 +b"\x01"+loot.btext("PersistenceRequired")+b"\x01\x00\x00")
+    new=(raw[:start]+b"\x09"+loot.btext("entities")+pack(">Bi",10,len(slots))+payload+raw[end:])
+    assert [e["nbt"][1]["id"][1] for e in loot.parse_spans(new)["entities"][1]]==wanted
+    dst=io.BytesIO()
+    with gzip.GzipFile(fileobj=dst,mode="wb",mtime=0,filename="") as gz: gz.write(new)
+    return dst.getvalue()
+
+def build(root):
+    def structure(rel):
+        return root/"structures"/(rel+".nbt")
+    files={structure(rel):insert(structure(rel).read_bytes(),slots) for rel,slots in DUNGEONS.items()}
+    pool=root/"worldgen/template_pool"/(D+".json")
+    cfg=json.loads(pool.read_text(encoding="utf-8"))
+    assert cfg["name"]=="riftstrata:"+D and cfg["fallback"]=="minecraft:empty"
+    row=cfg["elements"][0]
+    assert row["element"]["location"] in {"riftstrata:"+D,"riftstrata:"+D+"_a"}
+    assert row["element"]["element_type"]=="minecraft:single_pool_element"
+    cfg["elements"]=[]
+    for i,slots in enumerate(VILLAGES):
+        path=D+("_a" if i==0 else "_b")
+        files[structure(path)]=insert(structure(D).read_bytes(),slots)
+        cfg["elements"].append({**row,"element":{**row["element"],"location":"riftstrata:"+path}})
+    files[pool]=(json.dumps(cfg,indent=2)+"\n").encode()
+    assert len(REGISTRY)==10
+    return files
+
+if __name__=="__main__":
+    cli=ArgumentParser(description=__doc__)
+    cli.add_argument("--root",type=Path,default=loot.WORLD)
+    cli.add_argument("--apply",action="store_true")
+    cli.add_argument("--verified-ids",type=Path,help="JSON list of confirmed integrated namespaced entity registry IDs")
+    a=cli.parse_args()
+    if a.apply:
+        if not a.verified_ids:cli.error("--apply requires verified integrated entity registry evidence")
+        actual=set(json.loads(a.verified_ids.read_text(encoding="utf-8")))
+        if REGISTRY-actual:cli.error("Unregistered residents: "+", ".join(sorted(REGISTRY-actual)))
+    files=build(a.root)
+    assert files==build(a.root)
+    for path,data in sorted(files.items()):
+        if a.apply:
+            path.parent.mkdir(parents=True,exist_ok=True)
+            path.write_bytes(data)
+        print(loot.sha256(data).hexdigest(),path)
+    print(f"PASS static: 10 resident types, 2 settlement variants (3 each), 6 old templates (1 each); emitted={a.apply}")

@@ -120,7 +120,9 @@ public final class CollapsedPalaceStructure extends Structure {
                 if(!key.equals("minecraft:sea_lantern"))return false;
                 lamp=true;
             } else if(x==5&&y==1&&z==12&&key.equals("minecraft:barrel")){
-                if(!block.getCompound("nbt").getString("LootTable").equals("minecraft:chests/stronghold_corridor"))return false;
+                String loot=block.getCompound("nbt").getString("LootTable");
+                if(!loot.equals("minecraft:chests/stronghold_corridor")
+                    &&!loot.equals("riftstrata:chests/wilderness/court"))return false;
                 barrel=true;
             } else if(z!=6||!NORTH_RUBBLE.contains(key)){
                 return false;
