@@ -1,0 +1,18 @@
+real Forge client pid 36
+shot /workspace/scratch/8b668d397669/qa-final-gui-prep/Run-Court168-Low-77c-R2/screenshots/starting.png
+shot /workspace/scratch/8b668d397669/qa-final-gui-prep/Run-Court168-Low-77c-R2/screenshots/window-first.png
+shot /workspace/scratch/8b668d397669/qa-final-gui-prep/Run-Court168-Low-77c-R2/screenshots/menu-observed.png
+shot /workspace/scratch/8b668d397669/qa-final-gui-prep/Run-Court168-Low-77c-R2/screenshots/worlds-observed.png
+shot /workspace/scratch/8b668d397669/qa-final-gui-prep/Run-Court168-Low-77c-R2/screenshots/warning-observed.png
+shot /workspace/scratch/8b668d397669/qa-final-gui-prep/Run-Court168-Low-77c-R2/screenshots/entry-observed.png
+shot /workspace/scratch/8b668d397669/qa-final-gui-prep/Run-Court168-Low-77c-R2/screenshots/world-load.png
+shot /workspace/scratch/8b668d397669/qa-final-gui-prep/Run-Court168-Low-77c-R2/screenshots/scene-observed.png
+shot /workspace/scratch/8b668d397669/qa-final-gui-prep/Run-Court168-Low-77c-R2/screenshots/scene2.png
+shot /workspace/scratch/8b668d397669/qa-final-gui-prep/Run-Court168-Low-77c-R2/screenshots/live-start.png
+shot /workspace/scratch/8b668d397669/qa-final-gui-prep/Run-Court168-Low-77c-R2/screenshots/debug-observed.png
+shot /workspace/scratch/8b668d397669/qa-final-gui-prep/Run-Court168-Low-77c-R2/screenshots/debug2.png
+shot /workspace/scratch/8b668d397669/qa-final-gui-prep/Run-Court168-Low-77c-R2/screenshots/side-look.png
+shot /workspace/scratch/8b668d397669/qa-final-gui-prep/Run-Court168-Low-77c-R2/screenshots/pause.png
+shot /workspace/scratch/8b668d397669/qa-final-gui-prep/Run-Court168-Low-77c-R2/screenshots/after-save.png
+java exit 0
+isolated Xorg/test client terminated

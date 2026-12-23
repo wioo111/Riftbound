@@ -1,0 +1,3 @@
+[x11grab @ 0x55bed5047540] Cannot get the image data event_error: response_type:0 error_code:1 sequence:9 resource_id:593 minor_code:4 major_code:130.
+[x11grab @ 0x55bed5047540] Continuing without shared memory.
+[aist#1:0/pcm_s16le @ 0x55bed505ad40] Guessed Channel Layout: stereo
