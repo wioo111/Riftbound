@@ -1,0 +1,14 @@
+{
+  "test": [
+    "QA_CRYSTAL_ASK expected=false result=PASS exactSpawn=(-94.5, -28.0, 248.5)",
+    "QA_CRYSTAL_PASS arm=false realWalkSteps=27 asked=3 witnessedTick=-1 map=false reverse=false step=0.19 jump=refused blockage=n/a"
+  ],
+  "arm": "A",
+  "jar": "7cfebd5c06436eff754585e79e266e0ed8da1eb198d11505db05df156d09be3a",
+  "exit": 0,
+  "stop_eof": true,
+  "removed_tickets": false,
+  "failure": "RuntimeError('timeout or exit None Unmarked .* chunks? in minecraft:overworld')",
+  "save_dimension_count": 4,
+  "sha": "20e2d2c99ca734cd34391a6de371fafddd529fcfc7a24ba09609df2eab2e274f"
+}

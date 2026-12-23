@@ -1,0 +1,14 @@
+{
+  "test": [
+    "QA_CRYSTAL_ASK expected=true result=CONSUME exactSpawn=(150.5, -32.0, 136.5)",
+    "QA_CRYSTAL_PASS arm=true realWalkSteps=14 asked=6 witnessedTick=39 map=true reverse=true step=0.38 jump=refused blockage=checked_reversible"
+  ],
+  "arm": "B",
+  "jar": "ca4fa1133d4be830c9da05584a441a18c832b223d37f85e44c7b5d945a297b49",
+  "exit": 0,
+  "stop_eof": true,
+  "removed_tickets": true,
+  "failure": null,
+  "save_dimension_count": 4,
+  "sha": "57e7ff30dd900c7a3090f1baed081686aff2fe1513355013e70bfc51d45a92e9"
+}

@@ -1,0 +1,12 @@
+{
+  "expectation": true,
+  "cold_directory_matches": [
+    {
+      "Target": "riftstrata:crystal_cavern",
+      "Anchor": -25288766423068,
+      "Ruined": 0,
+      "Evidence": "verified_crystal_mouth"
+    }
+  ],
+  "forced_chunks": 0
+}
