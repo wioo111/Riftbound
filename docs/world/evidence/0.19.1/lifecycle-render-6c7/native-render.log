@@ -1,0 +1,101 @@
+LIFECYCLE_REAL_GUI STAGE id=star_deer actualSpawn=58ea50bc-9058-42e7-8a49-f3306a31305c controlledOverworldArena=true
+LIFECYCLE_REAL_GUI FRAME id=star_deer phase=idle actualClip=idle hurtTime=0 deathTime=0 path=star_deer-idle.png
+LIFECYCLE_REAL_GUI FRAME id=star_deer phase=side actualClip=idle hurtTime=0 deathTime=0 path=star_deer-side.png
+LIFECYCLE_REAL_GUI FRAME id=star_deer phase=hurt actualClip=hurt hurtTime=9 deathTime=0 path=star_deer-hurt.png
+LIFECYCLE_REAL_GUI FRAME id=star_deer phase=death actualClip=death hurtTime=0 deathTime=10 path=star_deer-death.png
+LIFECYCLE_REAL_GUI RESULT id=star_deer actualIdleFrame=true actualSideFrame=true actualHurtFrame=true actualDeathFrame=true actualServerRemoved=true
+LIFECYCLE_REAL_GUI STAGE id=floating_whale actualSpawn=187ec4d8-e460-4b3c-b433-3bb04350beaf controlledOverworldArena=true
+LIFECYCLE_REAL_GUI FRAME id=floating_whale phase=idle actualClip=cruise hurtTime=0 deathTime=0 path=floating_whale-idle.png
+LIFECYCLE_REAL_GUI FRAME id=floating_whale phase=side actualClip=cruise hurtTime=0 deathTime=0 path=floating_whale-side.png
+LIFECYCLE_REAL_GUI FRAME id=floating_whale phase=hurt actualClip=hurt hurtTime=5 deathTime=0 path=floating_whale-hurt.png
+LIFECYCLE_REAL_GUI FRAME id=floating_whale phase=death actualClip=death hurtTime=0 deathTime=10 path=floating_whale-death.png
+LIFECYCLE_REAL_GUI RESULT id=floating_whale actualIdleFrame=true actualSideFrame=true actualHurtFrame=true actualDeathFrame=true actualServerRemoved=true
+LIFECYCLE_REAL_GUI STAGE id=crystal_butterfly actualSpawn=3488240e-188d-4ee2-9096-9dc1deeee0cd controlledOverworldArena=true
+LIFECYCLE_REAL_GUI FRAME id=crystal_butterfly phase=idle actualClip=fly hurtTime=0 deathTime=0 path=crystal_butterfly-idle.png
+LIFECYCLE_REAL_GUI FRAME id=crystal_butterfly phase=side actualClip=fly hurtTime=0 deathTime=0 path=crystal_butterfly-side.png
+LIFECYCLE_REAL_GUI FRAME id=crystal_butterfly phase=hurt actualClip=hurt hurtTime=9 deathTime=0 path=crystal_butterfly-hurt.png
+LIFECYCLE_REAL_GUI FRAME id=crystal_butterfly phase=death actualClip=death hurtTime=0 deathTime=10 path=crystal_butterfly-death.png
+LIFECYCLE_REAL_GUI RESULT id=crystal_butterfly actualIdleFrame=true actualSideFrame=true actualHurtFrame=true actualDeathFrame=true actualServerRemoved=true
+LIFECYCLE_REAL_GUI STAGE id=rock_shell actualSpawn=dcdfcb8e-95e2-44f9-91fd-cc5748828c67 controlledOverworldArena=true
+LIFECYCLE_REAL_GUI FRAME id=rock_shell phase=idle actualClip=idle hurtTime=0 deathTime=0 path=rock_shell-idle.png
+LIFECYCLE_REAL_GUI FRAME id=rock_shell phase=side actualClip=idle hurtTime=0 deathTime=0 path=rock_shell-side.png
+LIFECYCLE_REAL_GUI FRAME id=rock_shell phase=hurt actualClip=hurt hurtTime=9 deathTime=0 path=rock_shell-hurt.png
+LIFECYCLE_REAL_GUI FRAME id=rock_shell phase=death actualClip=death hurtTime=0 deathTime=10 path=rock_shell-death.png
+LIFECYCLE_REAL_GUI RESULT id=rock_shell actualIdleFrame=true actualSideFrame=true actualHurtFrame=true actualDeathFrame=true actualServerRemoved=true
+LIFECYCLE_REAL_GUI STAGE id=night_hag actualSpawn=9d42082f-f9c0-4ae9-94f1-d3f4c4072060 controlledOverworldArena=true
+LIFECYCLE_REAL_GUI FRAME id=night_hag phase=idle actualClip=idle hurtTime=0 deathTime=0 path=night_hag-idle.png
+LIFECYCLE_REAL_GUI FRAME id=night_hag phase=side actualClip=idle hurtTime=0 deathTime=0 path=night_hag-side.png
+LIFECYCLE_REAL_GUI FRAME id=night_hag phase=hurt actualClip=hurt hurtTime=8 deathTime=0 path=night_hag-hurt.png
+LIFECYCLE_REAL_GUI FRAME id=night_hag phase=death actualClip=death hurtTime=0 deathTime=11 path=night_hag-death.png
+LIFECYCLE_REAL_GUI RESULT id=night_hag actualIdleFrame=true actualSideFrame=true actualHurtFrame=true actualDeathFrame=true actualServerRemoved=true
+LIFECYCLE_REAL_GUI STAGE id=silent_miner actualSpawn=6c2070f2-957d-4ccc-9e57-96e2d87c27ef controlledOverworldArena=true
+LIFECYCLE_REAL_GUI FRAME id=silent_miner phase=idle actualClip=idle hurtTime=0 deathTime=0 path=silent_miner-idle.png
+LIFECYCLE_REAL_GUI FRAME id=silent_miner phase=side actualClip=idle hurtTime=0 deathTime=0 path=silent_miner-side.png
+LIFECYCLE_REAL_GUI FRAME id=silent_miner phase=hurt actualClip=hurt hurtTime=7 deathTime=0 path=silent_miner-hurt.png
+LIFECYCLE_REAL_GUI FRAME id=silent_miner phase=death actualClip=death hurtTime=0 deathTime=11 path=silent_miner-death.png
+LIFECYCLE_REAL_GUI RESULT id=silent_miner actualIdleFrame=true actualSideFrame=true actualHurtFrame=true actualDeathFrame=true actualServerRemoved=true
+LIFECYCLE_REAL_GUI STAGE id=bell_keeper actualSpawn=65ba41f3-1f8f-4b30-8363-f584840514f9 controlledOverworldArena=true
+LIFECYCLE_REAL_GUI FRAME id=bell_keeper phase=idle actualClip=idle hurtTime=0 deathTime=0 path=bell_keeper-idle.png
+LIFECYCLE_REAL_GUI FRAME id=bell_keeper phase=side actualClip=idle hurtTime=0 deathTime=0 path=bell_keeper-side.png
+LIFECYCLE_REAL_GUI FRAME id=bell_keeper phase=hurt actualClip=hurt hurtTime=6 deathTime=0 path=bell_keeper-hurt.png
+LIFECYCLE_REAL_GUI RESULT id=bell_keeper actualIdleFrame=true actualSideFrame=true actualHurtFrame=true actualDeathFrame=false actualServerRemoved=true
+LIFECYCLE_REAL_GUI STAGE id=iron_mask_prisoner actualSpawn=c53f4713-d747-4dee-a3fc-28508df30b66 controlledOverworldArena=true
+LIFECYCLE_REAL_GUI FRAME id=iron_mask_prisoner phase=idle actualClip=idle hurtTime=0 deathTime=0 path=iron_mask_prisoner-idle.png
+LIFECYCLE_REAL_GUI FRAME id=iron_mask_prisoner phase=side actualClip=idle hurtTime=0 deathTime=0 path=iron_mask_prisoner-side.png
+LIFECYCLE_REAL_GUI FRAME id=iron_mask_prisoner phase=hurt actualClip=hurt hurtTime=9 deathTime=0 path=iron_mask_prisoner-hurt.png
+LIFECYCLE_REAL_GUI FRAME id=iron_mask_prisoner phase=death actualClip=death hurtTime=0 deathTime=10 path=iron_mask_prisoner-death.png
+LIFECYCLE_REAL_GUI RESULT id=iron_mask_prisoner actualIdleFrame=true actualSideFrame=true actualHurtFrame=true actualDeathFrame=true actualServerRemoved=true
+LIFECYCLE_REAL_GUI STAGE id=ash_feather_hunter actualSpawn=249e8c59-ac94-49aa-a2a7-0b8b39d25595 controlledOverworldArena=true
+LIFECYCLE_REAL_GUI FRAME id=ash_feather_hunter phase=idle actualClip=idle hurtTime=0 deathTime=0 path=ash_feather_hunter-idle.png
+LIFECYCLE_REAL_GUI FRAME id=ash_feather_hunter phase=side actualClip=idle hurtTime=0 deathTime=0 path=ash_feather_hunter-side.png
+LIFECYCLE_REAL_GUI FRAME id=ash_feather_hunter phase=hurt actualClip=hurt hurtTime=8 deathTime=0 path=ash_feather_hunter-hurt.png
+LIFECYCLE_REAL_GUI FRAME id=ash_feather_hunter phase=death actualClip=death hurtTime=0 deathTime=12 path=ash_feather_hunter-death.png
+LIFECYCLE_REAL_GUI RESULT id=ash_feather_hunter actualIdleFrame=true actualSideFrame=true actualHurtFrame=true actualDeathFrame=true actualServerRemoved=true
+LIFECYCLE_REAL_GUI STAGE id=acid_beetle actualSpawn=783d34f5-47ad-43b7-8687-dbd89e744c30 controlledOverworldArena=true
+LIFECYCLE_REAL_GUI FRAME id=acid_beetle phase=idle actualClip=idle hurtTime=0 deathTime=0 path=acid_beetle-idle.png
+LIFECYCLE_REAL_GUI FRAME id=acid_beetle phase=side actualClip=idle hurtTime=0 deathTime=0 path=acid_beetle-side.png
+LIFECYCLE_REAL_GUI FRAME id=acid_beetle phase=hurt actualClip=hurt hurtTime=8 deathTime=0 path=acid_beetle-hurt.png
+LIFECYCLE_REAL_GUI FRAME id=acid_beetle phase=death actualClip=death hurtTime=0 deathTime=12 path=acid_beetle-death.png
+LIFECYCLE_REAL_GUI RESULT id=acid_beetle actualIdleFrame=true actualSideFrame=true actualHurtFrame=true actualDeathFrame=true actualServerRemoved=true
+LIFECYCLE_REAL_GUI STAGE id=stele_bearer actualSpawn=73a5588c-686a-41d0-a0b6-c54118a59a7c controlledOverworldArena=true
+LIFECYCLE_REAL_GUI FRAME id=stele_bearer phase=idle actualClip=idle hurtTime=0 deathTime=0 path=stele_bearer-idle.png
+LIFECYCLE_REAL_GUI FRAME id=stele_bearer phase=side actualClip=idle hurtTime=0 deathTime=0 path=stele_bearer-side.png
+LIFECYCLE_REAL_GUI FRAME id=stele_bearer phase=hurt actualClip=hurt hurtTime=8 deathTime=0 path=stele_bearer-hurt.png
+LIFECYCLE_REAL_GUI FRAME id=stele_bearer phase=death actualClip=death hurtTime=0 deathTime=11 path=stele_bearer-death.png
+LIFECYCLE_REAL_GUI RESULT id=stele_bearer actualIdleFrame=true actualSideFrame=true actualHurtFrame=true actualDeathFrame=true actualServerRemoved=true
+LIFECYCLE_REAL_GUI STAGE id=lampless_watchman actualSpawn=49d08961-71fd-416a-a360-02b9027974b0 controlledOverworldArena=true
+LIFECYCLE_REAL_GUI FRAME id=lampless_watchman phase=idle actualClip=idle hurtTime=0 deathTime=0 path=lampless_watchman-idle.png
+LIFECYCLE_REAL_GUI FRAME id=lampless_watchman phase=side actualClip=idle hurtTime=0 deathTime=0 path=lampless_watchman-side.png
+LIFECYCLE_REAL_GUI FRAME id=lampless_watchman phase=hurt actualClip=hurt hurtTime=8 deathTime=0 path=lampless_watchman-hurt.png
+LIFECYCLE_REAL_GUI FRAME id=lampless_watchman phase=death actualClip=death hurtTime=0 deathTime=10 path=lampless_watchman-death.png
+LIFECYCLE_REAL_GUI RESULT id=lampless_watchman actualIdleFrame=true actualSideFrame=true actualHurtFrame=true actualDeathFrame=true actualServerRemoved=true
+LIFECYCLE_REAL_GUI STAGE id=bone_stitcher actualSpawn=c3867df2-f699-4bd4-bd2b-9509e3636367 controlledOverworldArena=true
+LIFECYCLE_REAL_GUI FRAME id=bone_stitcher phase=idle actualClip=crouch hurtTime=0 deathTime=0 path=bone_stitcher-idle.png
+LIFECYCLE_REAL_GUI FRAME id=bone_stitcher phase=side actualClip=crouch hurtTime=0 deathTime=0 path=bone_stitcher-side.png
+LIFECYCLE_REAL_GUI FRAME id=bone_stitcher phase=hurt actualClip=hurt hurtTime=8 deathTime=0 path=bone_stitcher-hurt.png
+LIFECYCLE_REAL_GUI FRAME id=bone_stitcher phase=death actualClip=death hurtTime=0 deathTime=11 path=bone_stitcher-death.png
+LIFECYCLE_REAL_GUI RESULT id=bone_stitcher actualIdleFrame=true actualSideFrame=true actualHurtFrame=true actualDeathFrame=true actualServerRemoved=true
+LIFECYCLE_REAL_GUI STAGE id=red_clad_ghost actualSpawn=b4f0bf09-f490-4151-906a-9e9ec398b93f controlledOverworldArena=true
+LIFECYCLE_REAL_GUI FRAME id=red_clad_ghost phase=idle actualClip=idle hurtTime=0 deathTime=0 path=red_clad_ghost-idle.png
+LIFECYCLE_REAL_GUI FRAME id=red_clad_ghost phase=side actualClip=idle hurtTime=0 deathTime=0 path=red_clad_ghost-side.png
+LIFECYCLE_REAL_GUI FRAME id=red_clad_ghost phase=hurt actualClip=hurt hurtTime=8 deathTime=0 path=red_clad_ghost-hurt.png
+LIFECYCLE_REAL_GUI FRAME id=red_clad_ghost phase=death actualClip=death hurtTime=0 deathTime=10 path=red_clad_ghost-death.png
+LIFECYCLE_REAL_GUI RESULT id=red_clad_ghost actualIdleFrame=true actualSideFrame=true actualHurtFrame=true actualDeathFrame=true actualServerRemoved=true
+LIFECYCLE_REAL_GUI STAGE id=corpse_dog actualSpawn=52cece6a-00be-4455-b0b7-811fa2323b54 controlledOverworldArena=true
+LIFECYCLE_REAL_GUI FRAME id=corpse_dog phase=idle actualClip=idle hurtTime=0 deathTime=0 path=corpse_dog-idle.png
+LIFECYCLE_REAL_GUI FRAME id=corpse_dog phase=side actualClip=idle hurtTime=0 deathTime=0 path=corpse_dog-side.png
+LIFECYCLE_REAL_GUI FRAME id=corpse_dog phase=hurt actualClip=hurt hurtTime=9 deathTime=0 path=corpse_dog-hurt.png
+LIFECYCLE_REAL_GUI FRAME id=corpse_dog phase=death actualClip=death hurtTime=0 deathTime=10 path=corpse_dog-death.png
+LIFECYCLE_REAL_GUI RESULT id=corpse_dog actualIdleFrame=true actualSideFrame=true actualHurtFrame=true actualDeathFrame=true actualServerRemoved=true
+LIFECYCLE_REAL_GUI ALL_STAGES_ENDED check actual screenshot flags individually
+[20:03:52] [Server thread/INFO] [minecraft/MinecraftServer]: [RiftstrataQA: Teleported RiftstrataQA to 0.500000, 121.000000, 0.500000]
+[20:03:52] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Teleported RiftstrataQA to 0.500000, 121.000000, 0.500000
+[20:03:57] [Server thread/INFO] [minecraft/MinecraftServer]: [RiftstrataQA: Summoned new Bell Keeper]
+[20:03:57] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Summoned new Bell Keeper
+[20:04:21] [Server thread/INFO] [minecraft/MinecraftServer]: [RiftstrataQA: Applied 1000.0 damage to Bell Keeper]
+[20:04:22] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Applied 1000.0 damage to Bell Keeper
+[20:04:35] [Server thread/INFO] [minecraft/MinecraftServer]: [RiftstrataQA: Loaded template "riftstrata:abyss/trench_living" at 20, 120, 20]
+[20:04:36] [Server thread/INFO] [minecraft/MinecraftServer]: [RiftstrataQA: Teleported RiftstrataQA to 24.500000, 168.000000, 36.000000]
+[20:04:36] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Loaded template "riftstrata:abyss/trench_living" at 20, 120, 20
+[20:04:36] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Teleported RiftstrataQA to 24.500000, 168.000000, 36.000000
+[20:08:12] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
