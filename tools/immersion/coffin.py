@@ -37,7 +37,7 @@ def model():
  j("mark",(4,22,-3),"head");b("mark",(3,20,-4),(2,5,2),2);b("mark",(4,22,-6),(1,4,3),4)
  for y in (22,23,24):b("mark",(5,y,-6),(2,1,1),4)
  for sign,side in ((-1,"l"),(1,"r")):
-  x=sign*7;lx=sign*2
+  x=sign*7-(1 if side=="r" else 0);lx=sign*2
   j("arm_"+side,(x,18,0),"body");b("arm_"+side,(x-1,11,0),(3,8,4),0,(0,0,sign*14))
   j("hand_"+side,(x,11,-1),"arm_"+side);b("hand_"+side,(x-1,7,-3),(3,5,4),4,(-18,0,0))
   j("leg_"+side,(lx,11,0),"body")
