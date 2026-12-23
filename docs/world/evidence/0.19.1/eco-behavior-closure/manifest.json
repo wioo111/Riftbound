@@ -56,6 +56,10 @@
     "wild255-controlled-six-retry.log": {
       "sha256": "b59e66ec1e6d6b915754cbb58e561a043cdf9eceb9b79b51e138c61908bcb56b",
       "scope": "六项真实行为复测，正常四维落盘 exit0；铃、铁斧45tick、酸液隔墙、火把、腐肉、圣盐；和平6→0"
+    },
+    "native-cave-escape.log": {
+      "sha256": "3b488221d7d84a8b0041d62dea60865931395c654f4468a724445c151f188727",
+      "scope": "原始真实天然地形封印及召唤厅撤离，实际移动梯子/碰撞，43+9步，全程20HP，正常保存"
     }
   }
 }
