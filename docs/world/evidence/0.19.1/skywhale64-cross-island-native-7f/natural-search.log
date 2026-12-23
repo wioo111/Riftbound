@@ -1,0 +1,4 @@
+{"seed": 735, "world": "/tmp/rift271-boss-worker/sky64-stock/native-sky64-cold3/Route271", "full": 196, "hits": [[-98, 69, 80, 1, -1, 12, 8, 67]], "total": 1}
+{"seed": 735, "world": "/tmp/rift271-boss-worker/active64-470e/native-active64-sky-cold-470e/Route271", "full": 196, "hits": [[-98, 69, 80, 1, -1, 12, 8, 67]], "total": 1}
+{"seed": 2029, "world": "/workspace/scratch/8b668d397669/qa-summon-261/v2/run/world", "full": 63, "hits": [], "total": 0}
+{"seed": 12001, "world": "/workspace/scratch/8b668d397669/qa-route271-gui/Route271-R14-VisualWaterCues", "full": 252, "hits": [[278, 75, 233, -1, -1, 15, 6, 71]], "total": 1}

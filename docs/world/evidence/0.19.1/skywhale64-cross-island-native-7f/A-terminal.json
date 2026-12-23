@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "rc": 0,
+  "eof": true,
+  "forced": false,
+  "dimensions": [
+    "minecraft:overworld",
+    "minecraft:the_end",
+    "minecraft:the_nether",
+    "riftstrata:far_rift"
+  ],
+  "cases": [
+    "expectedBridge=false actualOtherSamples=0 voidSamples=0 returned=false maxRange=9.27944919783869 windStart=125"
+  ],
+  "arm": "A",
+  "donor_sha256": "dedef0f7049aff8802733c22450227f8b4e4585209037d44010f3851f855e7e9",
+  "production_sha256": "7f941ac9f1a79910f5a7f04822ba8858ac601f226b0353c4cf74e17bd60aaa28",
+  "observer_sha256": "7e59efb6f86cb1fc195ae19f419cd2ff2234cafb47535b5ecd2c22f32d293568"
+}

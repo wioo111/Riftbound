@@ -1,0 +1,18 @@
+/workspace/scratch/8b668d397669/qa-integrated-20261223/offline-f9425a10-full/riftstrata-0.19.1-candidate-complete.jar: OK
+/workspace/scratch/8b668d397669/qa-integrated-20261223/offline-f9425a10-full/mapped.jar: OK
+MoonCombatNative.java: OK
+SkyWhale.before.java: OK
+source/SkyWhale.java: OK
+donor.sha256: OK
+read_entity.py: OK
+build-7f.sh: OK
+overlay.py: OK
+run_7f.py: OK
+owner-7f.sh: OK
+sky-cross-island.patch: OK
+4757188
+4758288
+Sole modified runtime payload: dev/riftstrata/boss/skywhale/SkyWhale.class 9c8f2a72e32071bce23ed4058f0296d019353b9849418ccde435100098555d7e 82650f4ae13e5baddba170390d9f98d40257cd22589114644c6c4978b280987b
+No errors detected in compressed data of NEVER-SHIP-skyarc-observer.jar.
+0a8a6c0b003cc45023a2745eccf3b8085cfa247bab735d641da30bc3e1dcf729  NEVER-SHIP-skyarc-7f-overlay.jar
+7e59efb6f86cb1fc195ae19f419cd2ff2234cafb47535b5ecd2c22f32d293568  NEVER-SHIP-skyarc-observer.jar

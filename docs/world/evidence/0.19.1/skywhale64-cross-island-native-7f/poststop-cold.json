@@ -1,0 +1,125 @@
+{
+  "A": {
+    "whale": {
+      "id": "riftstrata:sky_whale",
+      "Health": 200.0,
+      "Pos": [
+        -92.67607299320487,
+        74.2517445938633,
+        73.84408339674611
+      ],
+      "Motion": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "Low": 0,
+      "Managed": 1,
+      "Retreat": 0,
+      "DeathTime": 0,
+      "region": "r.-1.0.mca",
+      "region_slot": 154,
+      "uuid": "783701bb-98a4-41bc-b1f0-5cf2a3197b2e"
+    },
+    "actor": [
+      1684300803,
+      16384,
+      -2147483648,
+      100
+    ],
+    "actor_pos": [
+      -97.5,
+      69.0,
+      80.5
+    ],
+    "actor_health": 20.0,
+    "spyglass": 1,
+    "forced": {
+      "data/chunks.dat": [],
+      "dimensions/riftstrata/far_rift/data/chunks.dat": []
+    },
+    "log_sha256": "936a7c7d10bf7b26bc6292f96d316215bc787b31281db4e5defc4a701d3bac2b"
+  },
+  "B": {
+    "whale": {
+      "id": "riftstrata:sky_whale",
+      "Health": 200.0,
+      "Pos": [
+        -95.88756074380822,
+        74.53330754679635,
+        79.63198033927877
+      ],
+      "Motion": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "Low": 0,
+      "Managed": 1,
+      "Retreat": 0,
+      "DeathTime": 0,
+      "region": "r.-1.0.mca",
+      "region_slot": 154,
+      "uuid": "f0c7ed38-3d41-4ac3-8995-382d398ceb2f"
+    },
+    "actor": [
+      1684300803,
+      16384,
+      -2147483648,
+      100
+    ],
+    "actor_pos": [
+      -97.5,
+      69.0,
+      80.5
+    ],
+    "actor_health": 20.0,
+    "spyglass": 1,
+    "forced": {
+      "data/chunks.dat": [],
+      "dimensions/riftstrata/far_rift/data/chunks.dat": []
+    },
+    "log_sha256": "468b98294b118d681ced6db163f801f71f8c26ac344e75ad4a7a559daba4ec28"
+  },
+  "C": {
+    "whale": {
+      "id": "riftstrata:sky_whale",
+      "Health": 200.0,
+      "Pos": [
+        -11.676072993204887,
+        82.2517445938633,
+        -3.1559166032538704
+      ],
+      "Motion": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "Low": 0,
+      "Managed": 1,
+      "Retreat": 0,
+      "DeathTime": 0,
+      "region": "r.-1.-1.mca",
+      "region_slot": 1023,
+      "uuid": "40ce9e0c-a7f2-4a95-ad83-c2c265bae3f0"
+    },
+    "actor": [
+      1684300803,
+      16384,
+      -2147483648,
+      100
+    ],
+    "actor_pos": [
+      -16.5,
+      77.0,
+      3.5
+    ],
+    "actor_health": 20.0,
+    "spyglass": 1,
+    "forced": {
+      "data/chunks.dat": [],
+      "dimensions/riftstrata/far_rift/data/chunks.dat": []
+    },
+    "log_sha256": "4a402daed1a0f7166c6262c5cba515ce27846c678d46a9f5f6e0314bb67249ef"
+  }
+}

@@ -1,0 +1,81 @@
+--- a/src/main/java/dev/riftstrata/boss/skywhale/SkyWhale.java
++++ b/src/main/java/dev/riftstrata/boss/skywhale/SkyWhale.java
+@@ -59,6 +59,9 @@
+     private final ServerBossEvent bar=new ServerBossEvent(getDisplayName(),BossEvent.BossBarColor.BLUE,BossEvent.BossBarOverlay.PROGRESS);
+     private final AnimatableInstanceCache cache=GeckoLibUtil.createInstanceCache(this);
+     private BlockPos home;
++    // Session-local scenery, never part of the saved encounter or player state.
++    private boolean islandArcScouted;
++    private Vec3 outerIsland;
+     private int age, absent, cycles;
+     private boolean attempted, managed;
+     private float lockedYaw;
+@@ -114,6 +117,50 @@
+     }
+     private void toward(Vec3 p,double max) { fly(RayFlight.limit(p.subtract(position()),max)); }
+ 
++    // Scan at most 120 height samples once, from already-FULL chunks only.
++    // A gap must be at least four whole void columns, after the origin platform.
++    private Vec3 outerIsland(ServerLevel level, Vec3 center) {
++        final int[][] directions={{1,0},{0,1},{-1,0},{0,-1},{1,1},{-1,1},{-1,-1},{1,-1}};
++        Vec3 start=center.add(0,6,0);
++        for (var dir:directions) {
++            int dx=dir[0], dz=dir[1], last=dx*dz==0?21:15, gap=0;
++            for (int i=4;i<=last;i++) {
++                int x=home.getX()+dx*i, z=home.getZ()+dz*i;
++                var pos=new BlockPos(x,home.getY(),z);
++                var chunk=level.getChunkSource().getChunkNow(x>>4,z>>4);
++                if (chunk==null || !level.getWorldBorder().isWithinBounds(pos)) break;
++                int top=chunk.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.WORLD_SURFACE,x&15,z&15);
++                if (top<level.getMinBuildHeight()) { gap++; continue; }
++                if (gap>=4 && top>=home.getY()-4 && top<=home.getY()+2
++                        && chunk.getBlockState(pos.atY(top)).isFaceSturdy(level,pos.atY(top),net.minecraft.core.Direction.UP)) {
++                    var point=new Vec3(x+.5,start.y,z+.5);
++                    // Prove inclusive hull sweeps from the entity's actual altitude to
++                    // both waypoints. Dynamic obstructions are checked again every step.
++                    if (RayFlight.clear(this,start.subtract(position()))
++                            && RayFlight.clear(this,point.subtract(position()))) return point;
++                }
++                gap=0;
++            }
++        }
++        return null;
++    }
++
++    private boolean islandCruise(ServerLevel level, Vec3 center) {
++        if (!managed) return false;
++        if (!islandArcScouted) {
++            islandArcScouted=true;
++            outerIsland=outerIsland(level,center);
++        }
++        if (outerIsland==null || age>120) return false;
++        Vec3 dest=age<=60?outerIsland:center.add(0,6,0);
++        var step=RayFlight.limit(dest.subtract(position()),.40);
++        turn(step);
++        if (fly(step)) return true;
++        // No teleport, extra chunk ticket or attack delay if terrain changed.
++        outerIsland=null;
++        return false;
++    }
++
+     private void action(int phase) {
+         entityData.set(PHASE,phase);
+         age=0;
+@@ -148,11 +195,12 @@
+         absent=0;
+         boolean close=p.distanceToSqr(center)<13*13;
+         if (phase==CRUISE) {
+-            // Slow cross-island arc: a low obstacle shortens the arc instead of making flight phase through it.
+-            double theta=age*.047+cycles*1.55;
+-            Vec3 dest=center.add(Math.cos(theta)*10,6+Math.sin(theta*2),Math.sin(theta)*10);
+-            turn(dest.subtract(position()));
+-            toward(dest,.40);
++            if (!islandCruise(level,center)) {
++                double theta=age*.047+cycles*1.55;
++                Vec3 dest=center.add(Math.cos(theta)*10,6+Math.sin(theta*2),Math.sin(theta)*10);
++                turn(dest.subtract(position()));
++                toward(dest,.40);
++            }
+             if (age>=125 && close) {
+                 cycles++;
+                 action(low && cycles%2==0 ? CLOUD : WIND);
