@@ -30,11 +30,27 @@ def frame(b, x0,x1,y0,y1,z0,z1, mat):
                 if x in (x0,x1) or y in (y0,y1) or z in (z0,z1):
                     b.put(x,y,z,mat)
 
-def msg(line):
-    return json.dumps({"text":line},ensure_ascii=False,separators=(",",":"))
+LEGACY_SIGN_LINES = {
+    "surface": "01 SURFACE STOP", "light_trail":"Light trail  >",
+    "wreck":"02 WRECK STOP", "city_lights":"City lights  >",
+    "city":"03 CITY GATE", "return":"Return  <", "tide":"04 TIDE STATION",
+    "repair_ring":"Outside: fix ring", "dust_lamp":"Dust lights lamp",
+    "warm_up":"Warm lamps: up", "reef":"REEF STATION", "blue_down":"Blue lamps: down",
+    "bubbles":"Bubbles: surface", "salvage":"Salvage inside",
+}
+
+def msg(line,localized_signs):
+    if isinstance(line,tuple):
+        key,legacy=line
+        line={"translate":"riftstrata.abyss.sign."+key} if localized_signs else {"text":legacy}
+    else: line={"text":line}
+    return json.dumps(line,ensure_ascii=False,separators=(",",":"))
+
+def clue(key,legacy=None):
+    return (key,LEGACY_SIGN_LINES[key] if legacy is None else legacy)
 
 class Build:
-    def __init__(self): self.blocks={}; self.entities=[]
+    def __init__(self,localized_signs=False): self.blocks={}; self.entities=[]; self.localized_signs=localized_signs
     def put(self,x,y,z,name,nbt=None,**props):
         if not all(0 <= n < m for n,m in zip((x,y,z),SIZE)):
             raise ValueError((x,y,z))
@@ -44,7 +60,7 @@ class Build:
             for y in range(y0,y1+1):
                 for z in range(z0,z1+1): self.put(x,y,z,name)
     def sign(self,x,y,z,lines,rotation="0"):
-        txt={"messages":seq(8,*[msg(s) for s in (lines+[""]*4)[:4]]),"color":strtag("white"),"has_glowing_text":byte(1)}
+        txt={"messages":seq(8,*[msg(s,self.localized_signs) for s in (lines+[""]*4)[:4]]),"color":strtag("white"),"has_glowing_text":byte(1)}
         self.put(x,y,z,"spruce_sign",tagmap({"id":strtag("minecraft:sign"),"front_text":tagmap(txt),"back_text":tagmap(txt),"is_waxed":byte(1)}),rotation=rotation,waterlogged="false")
     def chest(self,x,y,z,table):
         self.put(x,y,z,"chest",tagmap({"id":strtag("minecraft:chest"),"LootTable":strtag("riftstrata:chests/abyss/"+table)}),facing="north",type="single",waterlogged="false")
@@ -88,12 +104,12 @@ def bell(b,cx,y,cz,idx):
     # Dry maintenance platforms over the flooded vestibule, with the central swim shaft left open.
     if idx<3:
         b.fill(cx-1,cx+1,y+1,y+1,cz+1,cz+2,"smooth_stone")
-        b.sign(cx,y+2,cz+1,[["01 SURFACE STOP","Light trail  >"],["02 WRECK STOP","City lights  >"],["03 CITY GATE","Return  <"]][idx],"8")
+        b.sign(cx,y+2,cz+1,[[clue("surface"),clue("light_trail")],[clue("wreck"),clue("city_lights")],[clue("city"),clue("return")]][idx],"8")
         b.chest(cx+1,y+2,cz+2,"wreck" if idx==1 else "supply")
     else:
         b.fill(cx-3,cx+3,y+1,y+1,cz+1,cz+3,"smooth_stone")
         b.chest(cx-2,y+2,cz+2,"city_v013")
-        b.sign(cx-1,y+2,cz+2,["04 TIDE STATION","Outside: fix ring","Dust lights lamp","Warm lights: up"],"8")
+        b.sign(cx-1,y+2,cz+2,[clue("tide"),clue("repair_ring"),clue("dust_lamp"),clue("warm_up","Warm lights: up")],"8")
         b.put(cx-3,y+2,cz+2,"lever",face="floor",facing="east",powered="false")
         b.put(cx-2,y+2,cz+3,"redstone_wire",east="side",west="side",north="none",south="none",power="0")
         b.put(cx-3,y+2,cz+3,"redstone_wire",east="side",west="none",north="side",south="none",power="0")
@@ -138,7 +154,7 @@ def buoy(b):
     for y in (49,50,51): b.put(2,y,14,"dark_oak_fence",north="false",east="false",south="false",west="false",waterlogged="false")
     b.put(2,52,14,LANTERN)
     b.put(6,49,14,"red_wool"); b.put(6,50,14,"white_wool")
-    b.sign(4,49,13,["REEF STATION","Blue lamps: down","Warm lamps: up","Bubbles: surface"],"0")
+    b.sign(4,49,13,[clue("reef"),clue("blue_down"),clue("warm_up"),clue("bubbles")],"0")
 
 def wreck(b):
     # A snapped, visibly open hull and the first dry salvage stop east of the break.
@@ -247,11 +263,11 @@ def wreck_salvage_screen(b):
     for y in (floor+2, floor+3):
         assert b.blocks[x+1,y,z+3] == (state("glass"), None)
         b.put(x+1,y,z+3,"dark_oak_planks")
-    b.sign(x,floor+2,z+1,["02 WRECK STOP","City lights  >","Salvage inside","从钟内取补给"],"8")
+    b.sign(x,floor+2,z+1,[clue("wreck"),clue("city_lights"),clue("salvage")],"8")
 
 
 def generate(thermal=False, living=False):
-    b=Build()
+    b=Build(localized_signs=living)
     geology(b)
     city(b)
     wreck(b)

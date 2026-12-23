@@ -1368,5 +1368,19 @@
   "riftstrata.king_slime.crown_hint_detail_2": "Non-Peaceful; use on the top of a block.",
   "riftstrata.king_slime.crown_hint_detail_3": "Leave dry, safe room; no King Slime nearby.",
   "riftstrata.moon.sigil_hint_detail_2": "Stand on obsidian with purpur on all four sides.",
-  "riftstrata.moon.sigil_hint_detail_3": "Leave a dry, open arena; no Moon Lord nearby."
+  "riftstrata.moon.sigil_hint_detail_3": "Leave a dry, open arena; no Moon Lord nearby.",
+  "riftstrata.abyss.sign.surface": "01 SURFACE STOP",
+  "riftstrata.abyss.sign.light_trail": "Light trail >",
+  "riftstrata.abyss.sign.wreck": "02 WRECK STOP",
+  "riftstrata.abyss.sign.city_lights": "City lights >",
+  "riftstrata.abyss.sign.city": "03 CITY GATE",
+  "riftstrata.abyss.sign.return": "Return <",
+  "riftstrata.abyss.sign.tide": "04 TIDE STATION",
+  "riftstrata.abyss.sign.repair_ring": "Outside: fix ring",
+  "riftstrata.abyss.sign.dust_lamp": "Dust lights lamp",
+  "riftstrata.abyss.sign.warm_up": "Warm lamps: up",
+  "riftstrata.abyss.sign.reef": "REEF STATION",
+  "riftstrata.abyss.sign.blue_down": "Blue lamps: down",
+  "riftstrata.abyss.sign.bubbles": "Bubbles: surface",
+  "riftstrata.abyss.sign.salvage": "Supplies inside"
 }

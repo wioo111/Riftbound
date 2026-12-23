@@ -199,7 +199,7 @@ def outpost():
     a.put(21,2,14,AIR)
     return a
 
-def railway(upper):
+def railway(upper, *, living_signs=False):
     a=Build((25,25+SUBFLOOR,15))
     for (x,y,z),cell in upper.blocks.items():
         a.blocks[x,y+SUBFLOOR,z]=cell
@@ -247,12 +247,12 @@ def railway(upper):
     a.put(16,2,3,"redstone_lamp",{"lit":"false"})
     a.box((13,1,4),(17,1,4),"white_wool")
     a.sign(2,2,5,["Rail / 矿车线","Cart then button","放车后按按钮"],"4")
-    a.sign(10,2,5,["Yellow marks repair","Powered rail","Redstone torch","补动力轨和火把"],"0")
+    a.sign(10,2,5,[("Yellow: repair" if living_signs else "Yellow marks repair"),"Powered rail","Redstone torch","补动力轨和火把"],"0")
     a.sign(21,2,5,["Unloading / 卸货","Return rail","原路可返"],"12")
     return a
 
 def living_railway(upper):
-    a = railway(upper)
+    a = railway(upper,living_signs=True)
     # Stock redstone directly above the empty repair torch socket; keep the legacy railway unchanged.
     a.put(11, 3, 6, "redstone_lamp", {"lit": "false"})
     # Leave the original template frozen for saved pieces. The three optional
@@ -294,7 +294,7 @@ def living_rail_room(role):
         a.put(4, 1, 4, "barrel", {"facing": "up", "open": "false"})
         a.put(5, 1, 2, "barrel", {"facing": "up", "open": "false"})
         a.put(5, 1, 6, "barrel", {"facing": "up", "open": "false"})
-        a.sign(5, 1, 4, ["Loading dock", "Cart beside barrel", "仓储区：车桶相邻"])
+        a.sign(5, 1, 4, ["Loading dock", "Cart by barrel", "仓储区：车桶相邻"])
     elif role == "quarters":
         for x in (1, 5):
             for z in (2, 5):
@@ -428,8 +428,8 @@ def generate():
 
 # These are committed author-owned inputs, outside this generator's write set.
 EXTERNAL_TEMPLATES = {
-    "facility_warehouse_works": "ea0aa5d2b29068db437b16d5931338b9f8c7253a01a150838134f179826e7aa6",
-    "lower_court_cache": "2bf733955ba1be26c265bf8f14220c8dee282e2baaf3ecffee58316a25b56b21",
+    "facility_warehouse_works": "b82d544adc9096380c88df651475225b4d98c58b128f7c20b28b965994c086b5",
+    "lower_court_cache": "2c52a58e3ae3521d939455aae23fdcf351183f4b15b86328e48fd937aa773e13",
 }
 
 

@@ -1202,5 +1202,61 @@
   "riftstrata.blood_ambience.cursed_lantern": [
     "入夜后，青灯底下传来低鸣。",
     "After dark, a low hum rises from the blue lantern."
+  ],
+  "riftstrata.abyss.sign.surface": [
+    "01 水面站",
+    "01 SURFACE STOP"
+  ],
+  "riftstrata.abyss.sign.light_trail": [
+    "循灯前进 >",
+    "Light trail >"
+  ],
+  "riftstrata.abyss.sign.wreck": [
+    "02 沉船站",
+    "02 WRECK STOP"
+  ],
+  "riftstrata.abyss.sign.city_lights": [
+    "循城灯 >",
+    "City lights >"
+  ],
+  "riftstrata.abyss.sign.city": [
+    "03 城门",
+    "03 CITY GATE"
+  ],
+  "riftstrata.abyss.sign.return": [
+    "返程 <",
+    "Return <"
+  ],
+  "riftstrata.abyss.sign.tide": [
+    "04 潮涌站",
+    "04 TIDE STATION"
+  ],
+  "riftstrata.abyss.sign.repair_ring": [
+    "去外侧补齐环架",
+    "Outside: fix ring"
+  ],
+  "riftstrata.abyss.sign.dust_lamp": [
+    "红石粉点亮塔灯",
+    "Dust lights lamp"
+  ],
+  "riftstrata.abyss.sign.warm_up": [
+    "循暖灯上浮",
+    "Warm lamps: up"
+  ],
+  "riftstrata.abyss.sign.reef": [
+    "礁台",
+    "REEF STATION"
+  ],
+  "riftstrata.abyss.sign.blue_down": [
+    "循蓝灯下潜",
+    "Blue lamps: down"
+  ],
+  "riftstrata.abyss.sign.bubbles": [
+    "沿气泡升至水面",
+    "Bubbles: surface"
+  ],
+  "riftstrata.abyss.sign.salvage": [
+    "钟内取补给",
+    "Supplies inside"
   ]
 }

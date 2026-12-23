@@ -1368,5 +1368,19 @@
   "riftstrata.king_slime.crown_hint_detail_2": "非和平；使用时点击方块顶面。",
   "riftstrata.king_slime.crown_hint_detail_3": "留出干燥、安全的空地；附近不能已有史莱姆王。",
   "riftstrata.moon.sigil_hint_detail_2": "站稳在黑曜石上，四个侧面各贴一块紫珀。",
-  "riftstrata.moon.sigil_hint_detail_3": "留出干燥、开阔的空地；附近不能已有月亮领主。"
+  "riftstrata.moon.sigil_hint_detail_3": "留出干燥、开阔的空地；附近不能已有月亮领主。",
+  "riftstrata.abyss.sign.surface": "01 水面站",
+  "riftstrata.abyss.sign.light_trail": "循灯前进 >",
+  "riftstrata.abyss.sign.wreck": "02 沉船站",
+  "riftstrata.abyss.sign.city_lights": "循城灯 >",
+  "riftstrata.abyss.sign.city": "03 城门",
+  "riftstrata.abyss.sign.return": "返程 <",
+  "riftstrata.abyss.sign.tide": "04 潮涌站",
+  "riftstrata.abyss.sign.repair_ring": "去外侧补齐环架",
+  "riftstrata.abyss.sign.dust_lamp": "红石粉点亮塔灯",
+  "riftstrata.abyss.sign.warm_up": "循暖灯上浮",
+  "riftstrata.abyss.sign.reef": "礁台",
+  "riftstrata.abyss.sign.blue_down": "循蓝灯下潜",
+  "riftstrata.abyss.sign.bubbles": "沿气泡升至水面",
+  "riftstrata.abyss.sign.salvage": "钟内取补给"
 }

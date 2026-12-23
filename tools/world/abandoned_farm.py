@@ -54,8 +54,8 @@ class Farm:
             "id":strtag("minecraft:barrel"),"LootTable":strtag("riftstrata:chests/facility/abandoned_farm")
         }),facing="up",open="false")
         self.put(4,2,15,"composter",level="0")
-        self.sign(10,2,2,["供水井 / WELL","只取中格，等回水","Bucket: middle only","Wait for refill"],"0")
-        self.sign(6,2,15,["田区 / PLOTS","保留夹槽两侧","Water stays in","Harvest & replant"],"0")
+        self.sign(10,2,2,["供水井 / WELL","只取中格，等回水","Bucket: center","Wait for refill"],"0")
+        self.sign(6,2,15,["田区 / PLOTS","保留夹槽两侧","Water stays in","Reap & replant"],"0")
 
     def sign(self,x,y,z,lines,rotation):
         texts=[json.dumps({"text":t},ensure_ascii=False,separators=(",",":")) for t in lines]
