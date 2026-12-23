@@ -1,0 +1,11 @@
+{
+  "verdict": "NO_SAMPLE",
+  "reason": "No native random Starfall acquisition was detected in one eligible night; previous independently observed timing remains separate. No forced state, RNG rewrite or guaranteed pickup.",
+  "seed": 12001,
+  "controlled_initial_day": 37000,
+  "game_process_exit": 0,
+  "saved_dimensions": 4,
+  "production_jar_sha256": "a0eb564ab5e5f2636f559e4c88e92bb7cf9761ab69c702d05767c543a42cf2e4",
+  "observer_jar_sha256": "6c02133fc4128ba4f234628376d77e91f1553b3e9cec49997bbe9199f8a3bd23",
+  "raw_sha256": "a985ad15110a8c9ad05822f2b65f3c7159d3f152251c55b7b3a0fe4feb13ead9"
+}
