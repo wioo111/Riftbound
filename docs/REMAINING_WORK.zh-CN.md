@@ -23,9 +23,11 @@
 
 - [#289](https://github.com/wioo111/Riftstrata/issues/289)：五唱片天然实物来源、完整播放与比较器/漏斗，八旗141原生菜单、贡献发放及冷读、实际八旗渲染；修复唱片缓存失效续播，真实PCM和播放实例确认离区停、返回静音、重新插入可播，原版cat对照照常续播且正常弹出。保留最终统一包回归。[GUI与音频实测](world/evidence/0.19.1/gui-supplement-20261223/README.zh-CN.md)。
 
+- [#240](https://github.com/wioo111/Riftstrata/issues/240)：14 Boss实际原生反馈55项，SkyLure四失败两成功实机精确时间/高度边界，加8项原生正负/取消及四边界真实修复。双语普通和Shift实屏、潜行真实操作保留1件、301文案源对照及完整资源再生中英1370逐字节相同；[原生证据](world/evidence/0.19.1/sky-lure-border-closure/receipt.json)，[完整再生](world/evidence/0.19.1/contextual-copy-regeneration/README.zh-CN.md)。最终统一包保留增量回归。
+
 [补验日志、截图散列](crafts/evidence/0.19.1/closure-supplement/sha256.json)，[当前包真实GUI说明](crafts/evidence/0.19.1/supplement-journal/summary.json)。血肉墙真实冷重启带伤UUID保留已通过，但多种子和客户端完整战斗仍待补。
 
-## 现有未完成验收 / 开发工单（44）
+## 现有未完成验收 / 开发工单（43）
 
 逐项以原正文为验收合同。此表是仍须继续完成的工作。原 #283 完成结项，#19–21 的未验收要求归并入 #36/#35/#33。
 
@@ -57,7 +59,6 @@
 | [#67](https://github.com/wioo111/Riftstrata/issues/67) | v0.25｜世界的回响 · 局部变化与终局探索 | 世界演化各前后对照。 |
 | [#68](https://github.com/wioo111/Riftstrata/issues/68) | v0.25+｜第二批内容 · 房间变体、生物行为与环境细节 | 扩充变体其余未验证事项。 |
 | [#79](https://github.com/wioo111/Riftstrata/issues/79) | 世界扩展追加｜血肉墙独立 Boss、下界生存入口与建模 | seed12001真实自然召唤、带伤冷读同UUID/HP/owner/方向与后续命中已通过；另外种子、完整生存战、声画/性能仍待。 |
-| [#240](https://github.com/wioo111/Riftstrata/issues/240) | 全模组文案重构｜14 个 Boss 按召唤失败原因提示，Shift 查看精确条件 | 裂隙鳐真实0.19.1客户端多失败/成功、其他13项及完整边界仍待。 |
 | [#253](https://github.com/wioo111/Riftstrata/issues/253) | P0 · 全局修复 H｜14 位 Boss 体型、贴身消失、穿模与实体接触反馈 | 全14逐阶段近景、碰撞、多人。 |
 | [#254](https://github.com/wioo111/Riftstrata/issues/254) | 荒野遗咒 A｜声音、潜行与诱敌 · 雪球落地引开矿工 | 矿工失联恢复及密集性能。 |
 | [#255](https://github.com/wioo111/Riftstrata/issues/255) | 荒野遗咒 B｜十种原创普通怪物 · 动作预警与反制 | 十种自然行为、和平卸载。 |

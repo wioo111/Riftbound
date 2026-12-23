@@ -1,0 +1,12 @@
+{
+  "zh_cn": {
+    "keys": 1370,
+    "sha256": "15fa92b5f90846450d7ea6960df43666e66b4577b87ab2e64a75e5bf31bce2d7",
+    "all_bytes_identical": true
+  },
+  "en_us": {
+    "keys": 1370,
+    "sha256": "37b9c692683872a39d21e18ccdf293a894593137e757c13c7cfa6ec98ca15675",
+    "all_bytes_identical": true
+  }
+}
