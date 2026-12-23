@@ -1,0 +1,28 @@
+ACTUAL_ORIGINAL_FULL_STAND village (66, 107, 98) support minecraft:dirt_path
+ORIGINAL_DONOR_PRE_TREE (262, '86c16306e36817e116d3b6827d894896dab1b6f0a23b8250a8df3841d374d3fe')
+GATE 4645392 4645400
+FOLDER /workspace/scratch/8b668d397669/qa-wildlife-20261223/pure-ordinary275/runtime-20261223-052202
+PRODUCT_SHA 470e92b6d3022f26f5fa2434c75452a47016d095d2f8474b7505ac6e282c7be5
+PRIVATE_FIXTURE_SHA be9984e2f4c9804d52ce799fd7b10c3869423402b822e06ec3e7c5d0e4688f17
+RUN ['/workspace/scratch/8b668d397669/qa-common/jdk/jdk-17.0.21.1+2/bin/java', '-Xms256m', '-Xmx1150m', '-XX:ActiveProcessorCount=1', '-Driftwild275qa=true', '-Driftwild275qa.window=3000', '-Driftwild275qa.sites=village,66,107,98', '@libraries/net/minecraftforge/forge/1.20.1-47.3.0/unix_args.txt', 'nogui']
+[05:22:26] [Yggdrasil Key Fetcher/ERROR] [mojang/YggdrasilServicesKeyInfo]: Failed to request yggdrasil public key
+[05:23:02] [Server thread/INFO] [minecraft/DedicatedServer]: Done (30.979s)! For help, type "help"
+WILD275_NATIVE TEST_INITIAL_DUSK_ONLY before=421 after=12500 daylightCycle=true
+WILD275_NATIVE START seed=948123 dayTime=12500 moon=0 spawn=true difficulty=NORMAL window=3000
+WILD275_NATIVE PLAYER_CHUNK_MOVE pos=BlockPos{x=66, y=107, z=98} chunk=[4, 6] entityTicks=true loaded=2209
+WILD275_NATIVE COLD_FULL_SITE phase=village anchor=BlockPos{x=66, y=107, z=98} nativeDayTime=12520 elapsedTick=20 wanted=[night_hag, coffin_revenant] noForceLoad=true
+WILD275_NATIVE FRESH_SPECTATOR_PREFLIGHT phase=village ticks=50 full=true near=true loaded=2246 spectator=true
+WILD275_NATIVE FRESH_SPECTATOR_PREFLIGHT phase=village ticks=100 full=true near=true loaded=2246 spectator=true
+WILD275_NATIVE HOLD_COLD_STANDABILITY BlockPos{x=66, y=107, z=98}
+WILD275_NATIVE SUMMARY reason=independent cold sites exhausted phaseCount=1 naturalJoined={} attackTargets=[] hit=[] placementChecks={} predicatePassed={} finalize={} joins={}
+WILD275_NATIVE COMPLETE_FOR_STOP
+[05:23:31] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[05:23:31] [Server thread/INFO] [minecraft/MinecraftServer]: Saving players
+[05:23:31] [Server thread/INFO] [minecraft/MinecraftServer]: Saving worlds
+[05:23:39] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Wild275Synthetic]'/minecraft:overworld
+[05:23:51] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Wild275Synthetic]'/riftstrata:far_rift
+[05:23:51] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Wild275Synthetic]'/minecraft:the_end
+[05:23:51] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Wild275Synthetic]'/minecraft:the_nether
+EXIT 0
+LOG_SHA 663afe82554d0cedb8d1ab03bc26570531eff9fcf657e063c303ffc7ea871a7c
+ORIGINAL_DONOR_POST_TREE_UNCHANGED (262, '86c16306e36817e116d3b6827d894896dab1b6f0a23b8250a8df3841d374d3fe')

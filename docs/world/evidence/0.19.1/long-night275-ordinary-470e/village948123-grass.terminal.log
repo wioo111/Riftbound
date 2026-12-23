@@ -1,0 +1,97 @@
+ACTUAL_ORIGINAL_FULL_STAND village (65, 107, 97) support minecraft:grass_block
+ORIGINAL_DONOR_PRE_TREE (262, '86c16306e36817e116d3b6827d894896dab1b6f0a23b8250a8df3841d374d3fe')
+GATE 4650092 4650336
+FOLDER /workspace/scratch/8b668d397669/qa-wildlife-20261223/pure-ordinary275/runtime-20261223-052409
+PRODUCT_SHA 470e92b6d3022f26f5fa2434c75452a47016d095d2f8474b7505ac6e282c7be5
+PRIVATE_FIXTURE_SHA be9984e2f4c9804d52ce799fd7b10c3869423402b822e06ec3e7c5d0e4688f17
+RUN ['/workspace/scratch/8b668d397669/qa-common/jdk/jdk-17.0.21.1+2/bin/java', '-Xms256m', '-Xmx1150m', '-XX:ActiveProcessorCount=1', '-Driftwild275qa=true', '-Driftwild275qa.window=3000', '-Driftwild275qa.sites=village,65,107,97', '@libraries/net/minecraftforge/forge/1.20.1-47.3.0/unix_args.txt', 'nogui']
+[05:24:49] [Yggdrasil Key Fetcher/ERROR] [mojang/YggdrasilServicesKeyInfo]: Failed to request yggdrasil public key
+[05:25:26] [Server thread/INFO] [minecraft/DedicatedServer]: Done (27.377s)! For help, type "help"
+WILD275_NATIVE TEST_INITIAL_DUSK_ONLY before=421 after=12500 daylightCycle=true
+WILD275_NATIVE START seed=948123 dayTime=12500 moon=0 spawn=true difficulty=NORMAL window=3000
+WILD275_NATIVE PLAYER_CHUNK_MOVE pos=BlockPos{x=65, y=107, z=97} chunk=[4, 6] entityTicks=true loaded=2209
+WILD275_NATIVE COLD_FULL_SITE phase=village anchor=BlockPos{x=65, y=107, z=97} nativeDayTime=12520 elapsedTick=20 wanted=[night_hag, coffin_revenant] noForceLoad=true
+WILD275_NATIVE FRESH_SPECTATOR_PREFLIGHT phase=village ticks=50 full=true near=true loaded=2245 spectator=true
+WILD275_NATIVE FRESH_SPECTATOR_PREFLIGHT phase=village ticks=100 full=true near=true loaded=2246 spectator=true
+WILD275_NATIVE PURE_HABITAT_PREFILTER sampledEvery2Horizontal=true phase=village actualProductionEligible=[coffin_revenant:731, night_hag:731] selected=BlockPos{x=81, y=78, z=129} score=1324 noRandomRuleCall=true noBlocksChanged=true
+WILD275_NATIVE LIVE_DENSITY_NOT_REPOSITIONED selectedHypothetical=BlockPos{x=81, y=78, z=129} actualAnchor=BlockPos{x=65, y=107, z=97}
+WILD275_NATIVE FRESH_SURVIVAL_START phase=village beforeCap={CREATURE=>145} anchor=BlockPos{x=65, y=107, z=97} actualNaturalDayTime=12640 actualRain=false rainLevel=0.0 skyDarken=4 noEntitiesCleared=true noSpawnRuleChange=true
+WILD275_NATIVE FRESH_SURVIVAL_NATIVE_TICKS phase=village actualSurvival=true spawnRule=true
+WILD275_NATIVE PURE_PLACEMENT_RESULT type=coffin_revenant nativeMutable=true pos=MutableBlockPos{x=5, y=112, z=122} pass=false habitat=false biome=meadow sky=true block=0
+WILD275_NATIVE NORMAL_WALK_OBSERVATION phase=village walkedTicks=50 actualDistance=11.42821256716955 survival=true
+WILD275_NATIVE PROGRESS phase=village elapsed=100 nativeDayTime=12740 night=true connected=1 loaded=2209 mobcapState={WATER_CREATURE=>7, AMBIENT=>15, CREATURE=>145, UNDERGROUND_WATER_CREATURE=>6, MONSTER=>57} seen=[] hits=[] placement={coffin_revenant=1} positive={}
+WILD275_NATIVE PURE_PLACEMENT_RESULT type=coffin_revenant nativeMutable=true pos=MutableBlockPos{x=-47, y=83, z=134} pass=false habitat=false biome=meadow sky=false block=10
+WILD275_NATIVE NORMAL_WALK_OBSERVATION phase=village walkedTicks=100 actualDistance=23.772496021851495 survival=true
+WILD275_NATIVE PROGRESS phase=village elapsed=200 nativeDayTime=12840 night=true connected=1 loaded=2209 mobcapState={WATER_CREATURE=>7, AMBIENT=>15, CREATURE=>145, UNDERGROUND_WATER_CREATURE=>4, MONSTER=>70} seen=[] hits=[] placement={coffin_revenant=2} positive={}
+WILD275_NATIVE NORMAL_WALK_OBSERVATION phase=village walkedTicks=150 actualDistance=36.95285034020384 survival=true
+WILD275_NATIVE PROGRESS phase=village elapsed=300 nativeDayTime=12940 night=true connected=1 loaded=2209 mobcapState={WATER_CREATURE=>7, AMBIENT=>15, CREATURE=>145, UNDERGROUND_WATER_CREATURE=>2, MONSTER=>70} seen=[] hits=[] placement={coffin_revenant=2} positive={}
+WILD275_NATIVE NORMAL_WALK_OBSERVATION phase=village walkedTicks=200 actualDistance=48.46106293121533 survival=true
+WILD275_NATIVE PROGRESS phase=village elapsed=400 nativeDayTime=13040 night=true connected=1 loaded=2209 mobcapState={WATER_CREATURE=>7, AMBIENT=>15, CREATURE=>143, UNDERGROUND_WATER_CREATURE=>2, MONSTER=>70} seen=[] hits=[] placement={coffin_revenant=2} positive={}
+WILD275_NATIVE NORMAL_WALK_OBSERVATION phase=village walkedTicks=250 actualDistance=57.46106293121541 survival=true
+WILD275_NATIVE PROGRESS phase=village elapsed=500 nativeDayTime=13140 night=true connected=1 loaded=2209 mobcapState={WATER_CREATURE=>7, AMBIENT=>15, CREATURE=>143, UNDERGROUND_WATER_CREATURE=>5, MONSTER=>72} seen=[] hits=[] placement={coffin_revenant=2} positive={}
+WILD275_NATIVE NORMAL_WALK_OBSERVATION phase=village walkedTicks=300 actualDistance=67.2971337948862 survival=true
+WILD275_NATIVE PROGRESS phase=village elapsed=600 nativeDayTime=13240 night=true connected=1 loaded=2209 mobcapState={WATER_CREATURE=>7, AMBIENT=>15, CREATURE=>142, UNDERGROUND_WATER_CREATURE=>5, MONSTER=>72} seen=[] hits=[] placement={coffin_revenant=2} positive={}
+WILD275_NATIVE NORMAL_WALK_OBSERVATION phase=village walkedTicks=350 actualDistance=79.6414172495683 survival=true
+WILD275_NATIVE PROGRESS phase=village elapsed=700 nativeDayTime=13340 night=true connected=1 loaded=2209 mobcapState={WATER_CREATURE=>7, AMBIENT=>15, CREATURE=>141, UNDERGROUND_WATER_CREATURE=>5, MONSTER=>70} seen=[] hits=[] placement={coffin_revenant=2} positive={}
+WILD275_NATIVE NORMAL_WALK_OBSERVATION phase=village walkedTicks=400 actualDistance=91.14962984057998 survival=true
+WILD275_NATIVE PROGRESS phase=village elapsed=800 nativeDayTime=13440 night=true connected=1 loaded=2209 mobcapState={WATER_CREATURE=>6, AMBIENT=>15, CREATURE=>141, UNDERGROUND_WATER_CREATURE=>5, MONSTER=>70} seen=[] hits=[] placement={coffin_revenant=2} positive={}
+WILD275_NATIVE NORMAL_WALK_OBSERVATION phase=village walkedTicks=450 actualDistance=101.8217715679212 survival=true
+WILD275_NATIVE PROGRESS phase=village elapsed=900 nativeDayTime=13540 night=true connected=1 loaded=2209 mobcapState={WATER_CREATURE=>5, AMBIENT=>15, CREATURE=>141, UNDERGROUND_WATER_CREATURE=>5, MONSTER=>70} seen=[] hits=[] placement={coffin_revenant=2} positive={}
+WILD275_NATIVE PURE_PLACEMENT_RESULT type=night_hag nativeMutable=true pos=MutableBlockPos{x=-5, y=109, z=150} pass=false habitat=false biome=meadow sky=true block=0
+WILD275_NATIVE NORMAL_WALK_OBSERVATION phase=village walkedTicks=500 actualDistance=114.16605502260332 survival=true
+WILD275_NATIVE PROGRESS phase=village elapsed=1000 nativeDayTime=13640 night=true connected=1 loaded=2209 mobcapState={WATER_CREATURE=>5, AMBIENT=>16, CREATURE=>141, UNDERGROUND_WATER_CREATURE=>5, MONSTER=>70} seen=[] hits=[] placement={coffin_revenant=2, night_hag=1} positive={}
+WILD275_NATIVE NORMAL_WALK_OBSERVATION phase=village walkedTicks=550 actualDistance=124.0021258862741 survival=true
+WILD275_NATIVE PROGRESS phase=village elapsed=1100 nativeDayTime=13740 night=true connected=1 loaded=2209 mobcapState={WATER_CREATURE=>5, AMBIENT=>16, CREATURE=>141, UNDERGROUND_WATER_CREATURE=>5, MONSTER=>71} seen=[] hits=[] placement={coffin_revenant=2, night_hag=1} positive={}
+WILD275_NATIVE NORMAL_WALK_OBSERVATION phase=village walkedTicks=600 actualDistance=137.18248020462664 survival=true
+WILD275_NATIVE PROGRESS phase=village elapsed=1200 nativeDayTime=13840 night=true connected=1 loaded=2209 mobcapState={WATER_CREATURE=>5, AMBIENT=>15, CREATURE=>141, UNDERGROUND_WATER_CREATURE=>5, MONSTER=>70} seen=[] hits=[] placement={coffin_revenant=2, night_hag=1} positive={}
+WILD275_NATIVE NORMAL_WALK_OBSERVATION phase=village walkedTicks=650 actualDistance=147.85462193196787 survival=true
+WILD275_NATIVE PROGRESS phase=village elapsed=1300 nativeDayTime=13940 night=true connected=1 loaded=2209 mobcapState={WATER_CREATURE=>8, AMBIENT=>15, CREATURE=>141, UNDERGROUND_WATER_CREATURE=>5, MONSTER=>70} seen=[] hits=[] placement={coffin_revenant=2, night_hag=1} positive={}
+WILD275_NATIVE NORMAL_WALK_OBSERVATION phase=village walkedTicks=700 actualDistance=159.36283452297954 survival=true
+WILD275_NATIVE PROGRESS phase=village elapsed=1400 nativeDayTime=14040 night=true connected=1 loaded=2209 mobcapState={WATER_CREATURE=>8, AMBIENT=>15, CREATURE=>141, UNDERGROUND_WATER_CREATURE=>5, MONSTER=>70} seen=[] hits=[] placement={coffin_revenant=2, night_hag=1} positive={}
+WILD275_NATIVE NORMAL_WALK_OBSERVATION phase=village walkedTicks=750 actualDistance=170.8710471139912 survival=true
+WILD275_NATIVE PROGRESS phase=village elapsed=1500 nativeDayTime=14140 night=true connected=1 loaded=2209 mobcapState={WATER_CREATURE=>8, AMBIENT=>15, CREATURE=>141, UNDERGROUND_WATER_CREATURE=>5, MONSTER=>70} seen=[] hits=[] placement={coffin_revenant=2, night_hag=1} positive={}
+WILD275_NATIVE NORMAL_WALK_OBSERVATION phase=village walkedTicks=800 actualDistance=181.54318884133244 survival=true
+WILD275_NATIVE PROGRESS phase=village elapsed=1600 nativeDayTime=14240 night=true connected=1 loaded=2209 mobcapState={WATER_CREATURE=>8, AMBIENT=>15, CREATURE=>141, UNDERGROUND_WATER_CREATURE=>8, MONSTER=>70} seen=[] hits=[] placement={coffin_revenant=2, night_hag=1} positive={}
+WILD275_NATIVE NORMAL_WALK_OBSERVATION phase=village walkedTicks=850 actualDistance=194.723543159685 survival=true
+WILD275_NATIVE PROGRESS phase=village elapsed=1700 nativeDayTime=14340 night=true connected=1 loaded=2209 mobcapState={WATER_CREATURE=>6, AMBIENT=>15, CREATURE=>141, UNDERGROUND_WATER_CREATURE=>5, MONSTER=>72} seen=[] hits=[] placement={coffin_revenant=2, night_hag=1} positive={}
+WILD275_NATIVE NORMAL_WALK_OBSERVATION phase=village walkedTicks=900 actualDistance=203.72354315968533 survival=true
+WILD275_NATIVE PROGRESS phase=village elapsed=1800 nativeDayTime=14440 night=true connected=1 loaded=2209 mobcapState={WATER_CREATURE=>6, AMBIENT=>15, CREATURE=>141, UNDERGROUND_WATER_CREATURE=>5, MONSTER=>71} seen=[] hits=[] placement={coffin_revenant=2, night_hag=1} positive={}
+WILD275_NATIVE NORMAL_WALK_OBSERVATION phase=village walkedTicks=950 actualDistance=216.9038974780379 survival=true
+WILD275_NATIVE PROGRESS phase=village elapsed=1900 nativeDayTime=14540 night=true connected=1 loaded=2209 mobcapState={WATER_CREATURE=>6, AMBIENT=>15, CREATURE=>141, UNDERGROUND_WATER_CREATURE=>5, MONSTER=>70} seen=[] hits=[] placement={coffin_revenant=2, night_hag=1} positive={}
+WILD275_NATIVE NORMAL_WALK_OBSERVATION phase=village walkedTicks=1000 actualDistance=228.41211006904956 survival=true
+WILD275_NATIVE PROGRESS phase=village elapsed=2000 nativeDayTime=14640 night=true connected=1 loaded=2209 mobcapState={WATER_CREATURE=>5, AMBIENT=>16, CREATURE=>141, UNDERGROUND_WATER_CREATURE=>5, MONSTER=>70} seen=[] hits=[] placement={coffin_revenant=2, night_hag=1} positive={}
+WILD275_NATIVE NORMAL_WALK_OBSERVATION phase=village walkedTicks=1050 actualDistance=239.0842517963908 survival=true
+WILD275_NATIVE PROGRESS phase=village elapsed=2100 nativeDayTime=14740 night=true connected=1 loaded=2209 mobcapState={WATER_CREATURE=>7, AMBIENT=>15, CREATURE=>141, UNDERGROUND_WATER_CREATURE=>5, MONSTER=>70} seen=[] hits=[] placement={coffin_revenant=2, night_hag=1} positive={}
+WILD275_NATIVE PURE_PLACEMENT_RESULT type=night_hag nativeMutable=true pos=MutableBlockPos{x=79, y=118, z=-26} pass=false habitat=false biome=meadow sky=true block=0
+WILD275_NATIVE NORMAL_WALK_OBSERVATION phase=village walkedTicks=1100 actualDistance=251.4285352510729 survival=true
+WILD275_NATIVE PROGRESS phase=village elapsed=2200 nativeDayTime=14840 night=true connected=1 loaded=2209 mobcapState={WATER_CREATURE=>7, AMBIENT=>15, CREATURE=>141, UNDERGROUND_WATER_CREATURE=>5, MONSTER=>72} seen=[] hits=[] placement={coffin_revenant=2, night_hag=2} positive={}
+WILD275_NATIVE NORMAL_WALK_OBSERVATION phase=village walkedTicks=1150 actualDistance=261.2646061147437 survival=true
+WILD275_NATIVE PROGRESS phase=village elapsed=2300 nativeDayTime=14940 night=true connected=1 loaded=2209 mobcapState={WATER_CREATURE=>6, AMBIENT=>16, CREATURE=>141, UNDERGROUND_WATER_CREATURE=>5, MONSTER=>70} seen=[] hits=[] placement={coffin_revenant=2, night_hag=2} positive={}
+WILD275_NATIVE PURE_PLACEMENT_RESULT type=coffin_revenant nativeMutable=true pos=MutableBlockPos{x=14, y=118, z=85} pass=false habitat=false biome=meadow sky=true block=0
+WILD275_NATIVE NORMAL_WALK_OBSERVATION phase=village walkedTicks=1200 actualDistance=274.44496043309624 survival=true
+WILD275_NATIVE PROGRESS phase=village elapsed=2400 nativeDayTime=15040 night=true connected=1 loaded=2209 mobcapState={WATER_CREATURE=>6, AMBIENT=>16, CREATURE=>141, UNDERGROUND_WATER_CREATURE=>5, MONSTER=>70} seen=[] hits=[] placement={coffin_revenant=3, night_hag=2} positive={}
+WILD275_NATIVE NORMAL_WALK_OBSERVATION phase=village walkedTicks=1250 actualDistance=284.281031296767 survival=true
+WILD275_NATIVE PROGRESS phase=village elapsed=2500 nativeDayTime=15140 night=true connected=1 loaded=2209 mobcapState={WATER_CREATURE=>6, AMBIENT=>16, CREATURE=>141, UNDERGROUND_WATER_CREATURE=>5, MONSTER=>71} seen=[] hits=[] placement={coffin_revenant=3, night_hag=2} positive={}
+WILD275_NATIVE NORMAL_WALK_OBSERVATION phase=village walkedTicks=1300 actualDistance=296.62531475144914 survival=true
+WILD275_NATIVE PROGRESS phase=village elapsed=2600 nativeDayTime=15240 night=true connected=1 loaded=2209 mobcapState={WATER_CREATURE=>6, AMBIENT=>16, CREATURE=>141, UNDERGROUND_WATER_CREATURE=>5, MONSTER=>70} seen=[] hits=[] placement={coffin_revenant=3, night_hag=2} positive={}
+WILD275_NATIVE NORMAL_WALK_OBSERVATION phase=village walkedTicks=1350 actualDistance=308.1335273424608 survival=true
+WILD275_NATIVE PROGRESS phase=village elapsed=2700 nativeDayTime=15340 night=true connected=1 loaded=2209 mobcapState={WATER_CREATURE=>5, AMBIENT=>15, CREATURE=>141, UNDERGROUND_WATER_CREATURE=>4, MONSTER=>70} seen=[] hits=[] placement={coffin_revenant=3, night_hag=2} positive={}
+WILD275_NATIVE NORMAL_WALK_OBSERVATION phase=village walkedTicks=1400 actualDistance=318.80566906980204 survival=true
+WILD275_NATIVE PROGRESS phase=village elapsed=2800 nativeDayTime=15440 night=true connected=1 loaded=2209 mobcapState={WATER_CREATURE=>8, AMBIENT=>17, CREATURE=>141, UNDERGROUND_WATER_CREATURE=>8, MONSTER=>70} seen=[] hits=[] placement={coffin_revenant=3, night_hag=2} positive={}
+WILD275_NATIVE NORMAL_WALK_OBSERVATION phase=village walkedTicks=1450 actualDistance=331.9860233881546 survival=true
+WILD275_NATIVE PROGRESS phase=village elapsed=2900 nativeDayTime=15540 night=true connected=1 loaded=2209 mobcapState={WATER_CREATURE=>7, AMBIENT=>16, CREATURE=>141, UNDERGROUND_WATER_CREATURE=>5, MONSTER=>71} seen=[] hits=[] placement={coffin_revenant=3, night_hag=2} positive={}
+WILD275_NATIVE NORMAL_WALK_OBSERVATION phase=village walkedTicks=1500 actualDistance=340.98602338815493 survival=true
+WILD275_NATIVE PROGRESS phase=village elapsed=3000 nativeDayTime=15640 night=true connected=1 loaded=2209 mobcapState={WATER_CREATURE=>7, AMBIENT=>15, CREATURE=>141, UNDERGROUND_WATER_CREATURE=>5, MONSTER=>70} seen=[] hits=[] placement={coffin_revenant=3, night_hag=2} positive={}
+WILD275_NATIVE BOUNDED_ORDINARY_WINDOW_END phase=village elapsed=3000 actualWalkedDistance=340.98602338815493 noCapManipulation=true
+WILD275_NATIVE SUMMARY reason=independent cold sites exhausted phaseCount=1 naturalJoined={} attackTargets=[] hit=[] placementChecks={coffin_revenant=3, night_hag=2} predicatePassed={} finalize={} joins={}
+WILD275_NATIVE COMPLETE_FOR_STOP
+[05:28:28] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[05:28:28] [Server thread/INFO] [minecraft/MinecraftServer]: Saving players
+[05:28:28] [Server thread/INFO] [minecraft/MinecraftServer]: Saving worlds
+[05:28:31] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Wild275Synthetic]'/minecraft:overworld
+[05:28:35] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Wild275Synthetic]'/riftstrata:far_rift
+[05:28:35] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Wild275Synthetic]'/minecraft:the_end
+[05:28:35] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Wild275Synthetic]'/minecraft:the_nether
+EXIT 0
+LOG_SHA 8353406955f8c808424ef741aeb5f8458a0e0432e7cd69a8a830639103cdd9b0
+ORIGINAL_DONOR_POST_TREE_UNCHANGED (262, '86c16306e36817e116d3b6827d894896dab1b6f0a23b8250a8df3841d374d3fe')

@@ -1,0 +1,115 @@
+{
+  "product_sha": "470e92b6d3022f26f5fa2434c75452a47016d095d2f8474b7505ac6e282c7be5",
+  "fixture_sha": "be9984e2f4c9804d52ce799fd7b10c3869423402b822e06ec3e7c5d0e4688f17",
+  "results": [
+    {
+      "case": "forest735",
+      "seed": 735,
+      "log_sha256": "24ac0ca1e33f6fea48b45ade23403b8ac4fda95a0721a1107ee87e3f201fe9f0",
+      "terminal_sha256": "e99b194c15d0eaf643a363d5d4798b42ab7151ed0ca8fe7224eef3c08fedd246",
+      "native_ticks": 3000,
+      "real_final_player": [
+        -142.920000011921,
+        87.0,
+        -179.84000001192095
+      ],
+      "real_cold_health": 20.0,
+      "real_cold_food": 20,
+      "uuid": "532c5fde-7399-398d-b767-cea03d19c0ca",
+      "playerNBTsha": "4d7792a2a96ab288e7ab18ca3c1c6c928bbfbe1d35a1c9c89b6aaf59c21a852c",
+      "start": [
+        -125.5,
+        86,
+        -189.5
+      ],
+      "net_horizontal": 19.9191365321144,
+      "live_monster_cap": [
+        69,
+        73
+      ],
+      "terminal_observations": [
+        "WILD275_NATIVE TEST_INITIAL_DUSK_ONLY before=2463 after=12500 daylightCycle=true",
+        "WILD275_NATIVE PURE_HABITAT_PREFILTER sampledEvery2Horizontal=true phase=forest actualProductionEligible=[wendigo:1424, wraith:2460] selected=BlockPos{x=-142, y=86, z=-182} score=2714 noRandomRuleCall=true noBlocksChanged=true",
+        "WILD275_NATIVE FRESH_SURVIVAL_START phase=forest beforeCap={CREATURE=>20} anchor=BlockPos{x=-126, y=86, z=-190} actualNaturalDayTime=12640 actualRain=false rainLevel=0.0 skyDarken=4 noEntitiesCleared=true noSpawnRuleChange=true",
+        "WILD275_NATIVE BOUNDED_ORDINARY_WINDOW_END phase=forest elapsed=3000 actualWalkedDistance=288.10962974521846 noCapManipulation=true",
+        "WILD275_NATIVE SUMMARY reason=independent cold sites exhausted phaseCount=1 naturalJoined={} attackTargets=[] hit=[] placementChecks={} predicatePassed={} finalize={} joins={}"
+      ],
+      "strict_new_natural_uuids": [],
+      "actual_four_dimensions_exit0_and_original_tree_verified": true,
+      "conclusion": "bounded ordinary negative"
+    },
+    {
+      "case": "village-preflight",
+      "seed": 948123,
+      "log_sha256": "663afe82554d0cedb8d1ab03bc26570531eff9fcf657e063c303ffc7ea871a7c",
+      "terminal_sha256": "6cd8a35b02eeb2772ff7172bbc8c1b8f66b48143b8bcb9386418ef890db03746",
+      "native_ticks": 0,
+      "real_final_player": [
+        66.5,
+        107.0,
+        98.5
+      ],
+      "real_cold_health": 20.0,
+      "real_cold_food": 20,
+      "uuid": "460a62c9-0764-39ff-8c92-b4f9b531af70",
+      "playerNBTsha": "9ddf2f6b3bdc9979dd54cc38784f184f499967552133775b3ada4c798f1adb49",
+      "start": [
+        66.5,
+        107,
+        98.5
+      ],
+      "net_horizontal": 0.0,
+      "live_monster_cap": null,
+      "terminal_observations": [
+        "WILD275_NATIVE TEST_INITIAL_DUSK_ONLY before=421 after=12500 daylightCycle=true",
+        "WILD275_NATIVE HOLD_COLD_STANDABILITY BlockPos{x=66, y=107, z=98}",
+        "WILD275_NATIVE SUMMARY reason=independent cold sites exhausted phaseCount=1 naturalJoined={} attackTargets=[] hit=[] placementChecks={} predicatePassed={} finalize={} joins={}"
+      ],
+      "strict_new_natural_uuids": [],
+      "actual_four_dimensions_exit0_and_original_tree_verified": true,
+      "conclusion": "preflight geometry only, dirt_path not full face; no biological inference"
+    },
+    {
+      "case": "village948123-grass",
+      "seed": 948123,
+      "log_sha256": "8353406955f8c808424ef741aeb5f8458a0e0432e7cd69a8a830639103cdd9b0",
+      "terminal_sha256": "ec9d5252406bfdd2a0f9fea8e3f1b6ccf116dba9936f9ac3b4ef9f7ac8840e46",
+      "native_ticks": 3000,
+      "real_final_player": [
+        64.0199999880789,
+        110.0,
+        93.94000001192092
+      ],
+      "real_cold_health": 20.0,
+      "real_cold_food": 20,
+      "uuid": "460a62c9-0764-39ff-8c92-b4f9b531af70",
+      "playerNBTsha": "53c7e90a96477c6e5b56d43f1c366b86f57d78620f87b4b3e0faf5154ca2fd2f",
+      "start": [
+        65.5,
+        107,
+        97.5
+      ],
+      "net_horizontal": 3.8553858367755565,
+      "live_monster_cap": [
+        57,
+        72
+      ],
+      "terminal_observations": [
+        "WILD275_NATIVE TEST_INITIAL_DUSK_ONLY before=421 after=12500 daylightCycle=true",
+        "WILD275_NATIVE PURE_HABITAT_PREFILTER sampledEvery2Horizontal=true phase=village actualProductionEligible=[coffin_revenant:731, night_hag:731] selected=BlockPos{x=81, y=78, z=129} score=1324 noRandomRuleCall=true noBlocksChanged=true",
+        "WILD275_NATIVE FRESH_SURVIVAL_START phase=village beforeCap={CREATURE=>145} anchor=BlockPos{x=65, y=107, z=97} actualNaturalDayTime=12640 actualRain=false rainLevel=0.0 skyDarken=4 noEntitiesCleared=true noSpawnRuleChange=true",
+        "WILD275_NATIVE PURE_PLACEMENT_RESULT type=coffin_revenant nativeMutable=true pos=MutableBlockPos{x=5, y=112, z=122} pass=false habitat=false biome=meadow sky=true block=0",
+        "WILD275_NATIVE PURE_PLACEMENT_RESULT type=coffin_revenant nativeMutable=true pos=MutableBlockPos{x=-47, y=83, z=134} pass=false habitat=false biome=meadow sky=false block=10",
+        "WILD275_NATIVE PURE_PLACEMENT_RESULT type=night_hag nativeMutable=true pos=MutableBlockPos{x=-5, y=109, z=150} pass=false habitat=false biome=meadow sky=true block=0",
+        "WILD275_NATIVE PURE_PLACEMENT_RESULT type=night_hag nativeMutable=true pos=MutableBlockPos{x=79, y=118, z=-26} pass=false habitat=false biome=meadow sky=true block=0",
+        "WILD275_NATIVE PURE_PLACEMENT_RESULT type=coffin_revenant nativeMutable=true pos=MutableBlockPos{x=14, y=118, z=85} pass=false habitat=false biome=meadow sky=true block=0",
+        "WILD275_NATIVE BOUNDED_ORDINARY_WINDOW_END phase=village elapsed=3000 actualWalkedDistance=340.98602338815493 noCapManipulation=true",
+        "WILD275_NATIVE SUMMARY reason=independent cold sites exhausted phaseCount=1 naturalJoined={} attackTargets=[] hit=[] placementChecks={coffin_revenant=3, night_hag=2} predicatePassed={} finalize={} joins={}"
+      ],
+      "strict_new_natural_uuids": [],
+      "actual_four_dimensions_exit0_and_original_tree_verified": true,
+      "conclusion": "bounded ordinary negative"
+    }
+  ],
+  "scope": "True bounded natural ticks; one private dusk setup, natural daylight thereafter, no cap edits/mass cleanup. Old placement callback filter counted MutableBlockPos only; Finalize and actual JOIN strict. No proof of biological absence or failed spawn engine; no new positives."
+}
