@@ -23,12 +23,14 @@ public final class CrimsonHunterRenderer extends GeoEntityRenderer<CrimsonHunter
         event.registerEntityRenderer(UndergroundEcology.CRIMSON_HUNTER.get(), CrimsonHunterRenderer::new);
     }
 
+    @Override protected float getDeathMaxRotation(CrimsonHunter mob){return 0;}
+
     private static final class Model extends GeoModel<CrimsonHunter> {
         private static final ResourceLocation GEOMETRY = new ResourceLocation(Riftstrata.ID, "geo/crimson_hunter.geo.json");
         private static final ResourceLocation TEXTURE = new ResourceLocation(Riftstrata.ID, "textures/entity/crimson_hunter.png");
         private static final ResourceLocation ANIMATIONS = new ResourceLocation(Riftstrata.ID, "animations/crimson_hunter.animation.json");
         @Override public ResourceLocation getModelResource(CrimsonHunter entity) { return GEOMETRY; }
-        @Override public ResourceLocation getTextureResource(CrimsonHunter entity) { return TEXTURE; }
+        @Override public ResourceLocation getTextureResource(CrimsonHunter entity) { return entity.textureVariant()==0?TEXTURE:new ResourceLocation(Riftstrata.ID,"textures/entity/crimson_hunter_variant_"+entity.textureVariant()+".png"); }
         @Override public ResourceLocation getAnimationResource(CrimsonHunter entity) { return ANIMATIONS; }
     }
 }

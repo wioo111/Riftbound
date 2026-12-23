@@ -1,0 +1,56 @@
+{
+  "crimson_hunter.scrape": {
+    "subtitle": "subtitles.riftstrata.crimson_hunter.scrape",
+    "sounds": [
+      {
+        "name": "riftstrata:wild/crimson_hunter/scrape",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "crimson_hunter.push": {
+    "subtitle": "subtitles.riftstrata.crimson_hunter.push",
+    "sounds": [
+      {
+        "name": "riftstrata:wild/crimson_hunter/push",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "crimson_hunter.recover": {
+    "subtitle": "subtitles.riftstrata.crimson_hunter.recover",
+    "sounds": [
+      {
+        "name": "riftstrata:wild/crimson_hunter/recover",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "crimson_hunter.hurt": {
+    "subtitle": "subtitles.riftstrata.crimson_hunter.hurt",
+    "sounds": [
+      {
+        "name": "riftstrata:wild/crimson_hunter/hurt",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "crimson_hunter.death": {
+    "subtitle": "subtitles.riftstrata.crimson_hunter.death",
+    "sounds": [
+      {
+        "name": "riftstrata:wild/crimson_hunter/death",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "crimson_hunter.step": {
+    "subtitle": "subtitles.riftstrata.crimson_hunter.step",
+    "sounds": [
+      {
+        "name": "riftstrata:wild/crimson_hunter/step",
+        "attenuation_distance": 12
+      }
+    ]
+  }
+}

@@ -6,7 +6,16 @@ import dev.riftstrata.combat.RayFlight;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.syncher.*;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.sounds.SoundEvents;
+import java.util.UUID;
+import java.util.Optional;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.core.particles.BlockParticleOption;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.monster.Zombie;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.item.Items;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.*;
@@ -30,13 +39,67 @@ public final class CrimsonHunter extends Monster implements GeoEntity {
     private static final RawAnimation IDLE=RawAnimation.begin().thenLoop("crimson_hunter.idle"),
         WALK=RawAnimation.begin().thenLoop("crimson_hunter.move"),
         CREEP=RawAnimation.begin().thenLoop("crimson_hunter.stalk"),
+        CROUCH=RawAnimation.begin().thenLoop("crimson_hunter.stalk_idle"),
         WARN=RawAnimation.begin().thenPlayAndHold("crimson_hunter.warning"),
         JUMP=RawAnimation.begin().thenPlayAndHold("crimson_hunter.pounce"),
         BACK=RawAnimation.begin().thenPlayAndHold("crimson_hunter.retreat"),
         HURT=RawAnimation.begin().thenPlayAndHold("crimson_hunter.hurt"),
         DIE=RawAnimation.begin().thenPlayAndHold("crimson_hunter.death");
     private final AnimatableInstanceCache cache=GeckoLibUtil.createInstanceCache(this);
-    private int nextPounce;
+    private int nextPounce, nextPreyPounce;
+    private long nextPrey, preyUntil, carrionUntil;
+    private UUID activePrey, carrionId;
+    private int carrionCount;
+    private Vec3 carrionOrigin;
+    public record CarrionClue(CrimsonHunter hunter,ItemEntity item,boolean waitForHunter){}
+    UUID currentPrey(){return activePrey;}
+    void invalidateCarrion(UUID item){if(item.equals(carrionId)){carrionId=null;carrionOrigin=null;}}
+    void rememberActualCarrion(ItemEntity item,long now){
+        carrionId=item.getUUID();carrionCount=item.getItem().getCount();carrionOrigin=item.position();carrionUntil=now+200;
+    }
+    public int textureVariant(){return Math.floorMod(getUUID().hashCode(),3);}
+    public static Optional<CarrionClue> findCarrion(Mob seeker){
+        if(!(seeker.level() instanceof ServerLevel level)||seeker.getTarget()!=null)return Optional.empty();
+        CarrionClue best=null;double bestDistance=144;
+        for(var hunter:level.getEntitiesOfClass(CrimsonHunter.class,seeker.getBoundingBox().inflate(12,4,12),CrimsonHunter::isAlive)){
+            if(hunter.carrionId==null||hunter.carrionOrigin==null||level.getGameTime()>=hunter.carrionUntil)continue;
+            if(!(level.getEntity(hunter.carrionId) instanceof ItemEntity item)||!item.isAlive()
+                    ||item.getItem().getCount()!=hunter.carrionCount||!item.getItem().is(Items.ROTTEN_FLESH)
+                    ||!CrimsonHunterCarrion.unowned(item)||item.position().distanceToSqr(hunter.carrionOrigin)>9)continue;
+            double distance=seeker.distanceToSqr(item);
+            if(distance>bestDistance)continue;
+            bestDistance=distance;
+            best=new CarrionClue(hunter,item,hunter.getTarget()!=null||hunter.distanceToSqr(item)<=16);
+        }
+        return Optional.ofNullable(best);
+    }
+    @Override protected SoundEvent getHurtSound(DamageSource ignored){return CrimsonHunterSounds.HURT.get();}
+    @Override protected SoundEvent getDeathSound(){return CrimsonHunterSounds.DEATH.get();}
+    @Override protected void playStepSound(BlockPos pos,net.minecraft.world.level.block.state.BlockState state){
+        super.playStepSound(pos,state);
+        if(tickCount%3==0)playSound(CrimsonHunterSounds.STEP.get(),.24f,.91f+random.nextFloat()*.12f);
+    }
+    private void clawMarks(Vec3 from,Vec3 to){
+        if(!(level() instanceof ServerLevel l))return;
+        Vec3 d=to.subtract(from).multiply(1,0,1);
+        if(d.horizontalDistanceSqr()<.0225)return;
+        Vec3 side=new Vec3(-d.z,0,d.x).normalize().scale(.32);
+        for(int sign:new int[]{1,-1})for(double fraction:new double[]{.28,.82}){
+            Vec3 p=from.add(d.scale(fraction)).add(side.scale(sign*(fraction<.5?1:.53)));
+            BlockPos foot=BlockPos.containing(p.x,p.y-.04,p.z);
+            if(!l.hasChunkAt(foot))continue;
+            var state=l.getBlockState(foot);
+            if(state.isAir()||state.getCollisionShape(l,foot).isEmpty())continue;
+            l.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK,state),p.x,p.y+.05,p.z,1,.025,.035,.025,.01);
+        }
+    }
+    private boolean ordinaryPrey(LivingEntity t){
+        if(!(t instanceof Zombie z)||z.getType()!=EntityType.ZOMBIE||z.isBaby()||z.isNoAi()
+            ||z.hasCustomName()||z.isLeashed()||z.isPassenger()||z.isVehicle()||!z.isAlive()
+            ||(z.getTarget()!=null&&z.getTarget()!=this)||z.getY()>35||getY()>35
+            ||!level().getBiome(z.blockPosition()).is(BIOME)||!level().getBiome(blockPosition()).is(BIOME))return false;
+        return level().getNearestPlayer(getX(),getY(),getZ(),12,e->e instanceof Player p&&p.isAlive()&&!p.isCreative()&&!p.isSpectator())==null;
+    }
 
     public CrimsonHunter(EntityType<? extends CrimsonHunter> type,Level level) {
         super(type,level);
@@ -62,11 +125,14 @@ public final class CrimsonHunter extends Monster implements GeoEntity {
         goalSelector.addGoal(7,new WaterAvoidingRandomStrollGoal(this,.72));
         goalSelector.addGoal(8,new RandomLookAroundGoal(this));
         targetSelector.addGoal(1,new NearestAttackableTargetGoal<>(this,Player.class,true));
+        targetSelector.addGoal(3,new NearestAttackableTargetGoal<>(this,Zombie.class,36,true,false,
+            target->level().getGameTime()>=nextPrey&&ordinaryPrey(target)));
     }
 
-    private boolean visible(Player p) {
-        return p!=null && p.isAlive() && !p.isCreative() && !p.isSpectator()
-            && distanceToSqr(p)<=100 && hasLineOfSight(p);
+    private boolean visible(LivingEntity target) {
+        return target!=null && target.isAlive() && (target instanceof Player p
+            ?!p.isCreative()&&!p.isSpectator():ordinaryPrey(target))
+            && distanceToSqr(target)<=100 && hasLineOfSight(target);
     }
 
     private void face(Vec3 dir) {
@@ -117,20 +183,30 @@ public final class CrimsonHunter extends Monster implements GeoEntity {
     }
 
     private final class Hunt extends Goal {
-        private Player victim;
+        private LivingEntity victim;
+        
         private Vec3 locked=Vec3.ZERO, exit=Vec3.ZERO;
         private int left, routeDelay;
-        private boolean hit;
+        private boolean hit, preyHunt;
         Hunt() {setFlags(EnumSet.of(Flag.MOVE,Flag.LOOK));}
-        @Override public boolean canUse() {return !isInWater() && getTarget() instanceof Player p && visible(p);}
+        @Override public boolean canUse() {return !isInWater() && visible(getTarget()) && (getTarget() instanceof Player || activePrey!=null || level().getGameTime()>=nextPrey);}
         @Override public boolean requiresUpdateEveryTick() {return true;}
         @Override public void start() {
-            victim=(Player)getTarget();
+            victim=getTarget();
+            preyHunt=victim instanceof Zombie;
+            if(preyHunt){
+                if(!victim.getUUID().equals(activePrey)){
+                    activePrey=victim.getUUID();
+                    preyUntil=level().getGameTime()+360;
+                }
+            }else if(activePrey!=null){
+                activePrey=null;nextPrey=level().getGameTime()+220;
+            }
             entityData.set(PHASE,STALK);
             routeDelay=0;
         }
         @Override public boolean canContinueToUse() {
-            return !isInWater() && isAlive()
+            return !isInWater() && isAlive() && !(preyHunt&&getTarget() instanceof Player)
                 && switch (entityData.get(PHASE)) {
                     case RETREAT -> left>0;
                     case WARNING, POUNCE -> true; // tick can cancel into local retreat
@@ -142,6 +218,10 @@ public final class CrimsonHunter extends Monster implements GeoEntity {
             Vec3 v=getDeltaMovement();
             setDeltaMovement(0,v.y,0);
             if (victim!=null && getTarget()==victim && !visible(victim)) setTarget(null);
+            if(activePrey!=null && (getTarget()==null || !activePrey.equals(getTarget().getUUID())
+                    || !visible(getTarget()) || level().getGameTime()>=preyUntil)){
+                activePrey=null;nextPrey=level().getGameTime()+220;
+            }
             victim=null;
             locked=Vec3.ZERO;
             exit=Vec3.ZERO;
@@ -154,8 +234,9 @@ public final class CrimsonHunter extends Monster implements GeoEntity {
             // target position, including when the player ducked behind cover.
             exit=locked.reverse().scale(.39);
             left=RETREAT_TICKS;
-            nextPounce=tickCount+55;
+            if(preyHunt)nextPreyPounce=tickCount+55;else nextPounce=tickCount+55;
             entityData.set(PHASE,RETREAT);
+            playSound(CrimsonHunterSounds.RECOVER.get(),.43f,.95f);
         }
 
         @Override public void tick() {
@@ -164,6 +245,11 @@ public final class CrimsonHunter extends Monster implements GeoEntity {
                 if (left>RETREAT_TICKS-5 && !safeStep(exit)) left=Math.min(left,RETREAT_TICKS-5);
                 --left;
                 return;
+            }
+            if(activePrey!=null&&level().getGameTime()>=preyUntil){
+                if(getTarget()==victim)setTarget(null);
+                if(phase==WARNING||phase==POUNCE)retreat();else stop();
+                activePrey=null;nextPrey=level().getGameTime()+220;return;
             }
             if (!visible(victim) || victim!=getTarget()) {
                 if (getTarget()==victim) setTarget(null);
@@ -175,6 +261,7 @@ public final class CrimsonHunter extends Monster implements GeoEntity {
             if (phase==WARNING) {
                 if (--left<=0) {
                     entityData.set(PHASE,POUNCE);
+                    playSound(CrimsonHunterSounds.PUSH.get(),.72f,.96f);
                     left=POUNCE_TICKS;
                 }
                 return;
@@ -183,16 +270,24 @@ public final class CrimsonHunter extends Monster implements GeoEntity {
                 var hull=getBoundingBox();
                 Vec3 before=position();
                 if (!safeStep(locked)) {retreat();return;}
+                clawMarks(before,position());
                 if (!hit && RayFlight.intersects(hull,position().subtract(before),victim.getBoundingBox())) {
-                    hit=RayFlight.strike(CrimsonHunter.this,victim,hull,position().subtract(before),
-                        (float)getAttributeValue(Attributes.ATTACK_DAMAGE));
+                    if(victim instanceof Player player) {
+                        // Exactly the original player contact, shield and damage contract.
+                        hit=RayFlight.strike(CrimsonHunter.this,player,hull,position().subtract(before),
+                            (float)getAttributeValue(Attributes.ATTACK_DAMAGE));
+                    } else if(ordinaryPrey(victim) && hasLineOfSight(victim)) {
+                        // Same original swept contact and native damage source, no fake prey drops.
+                        victim.hurt(damageSources().mobAttack(CrimsonHunter.this),(float)getAttributeValue(Attributes.ATTACK_DAMAGE));
+                        hit=true;
+                    }
                     if (hit) {retreat();return;}
                 }
                 if (--left<=0) retreat();
                 return;
             }
             Vec3 to=victim.position().subtract(position());
-            if (tickCount>=nextPounce && onGround() && Math.abs(to.y)<.7
+            if (tickCount>=(preyHunt?nextPreyPounce:nextPounce) && onGround() && Math.abs(to.y)<.7
                 && to.horizontalDistanceSqr()<=12.25 && to.horizontalDistanceSqr()>=.25) {
                 locked=to.multiply(1,0,1).normalize().scale(.58);
                 if (RayFlight.clear(CrimsonHunter.this,locked)) {
@@ -202,7 +297,7 @@ public final class CrimsonHunter extends Monster implements GeoEntity {
                     left=WARN_TICKS;
                     hit=false;
                     entityData.set(PHASE,WARNING);
-                    playSound(SoundEvents.FOX_AGGRO,.68f,.63f);
+                    playSound(CrimsonHunterSounds.SCRAPE.get(),.68f,.93f);
                     return;
                 }
             }
@@ -210,7 +305,7 @@ public final class CrimsonHunter extends Monster implements GeoEntity {
             routeDelay=10;
             Vec3 horizontal=to.multiply(1,0,1).normalize();
             Vec3 direct=victim.getLookAngle().multiply(1,0,1).normalize();
-            boolean watched=direct.dot(horizontal.reverse())>.56;
+            boolean watched=victim instanceof Player && direct.dot(horizontal.reverse())>.56;
             if (!watched) {
                 Vec3 advance=position().add(horizontal.scale(Math.min(2.0,Math.sqrt(to.horizontalDistanceSqr()))));
                 if (level().hasChunkAt(BlockPos.containing(advance)))
@@ -240,12 +335,12 @@ public final class CrimsonHunter extends Monster implements GeoEntity {
     @Override public AnimatableInstanceCache getAnimatableInstanceCache() {return cache;}
     @Override public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
         controllers.add(new AnimationController<>(this,"hunter",0,state->state.setAndContinue(
-            isDeadOrDying()?DIE:hurtTime>0?HURT:switch(entityData.get(PHASE)) {
-                case STALK -> state.isMoving()?CREEP:IDLE;
+            isDeadOrDying()?DIE:switch(entityData.get(PHASE)) {
+                case STALK -> hurtTime>0?HURT:state.isMoving()?CREEP:CROUCH;
                 case WARNING -> WARN;
                 case POUNCE -> JUMP;
                 case RETREAT -> BACK;
-                default -> state.isMoving()?WALK:IDLE;
+                default -> hurtTime>0?HURT:state.isMoving()?WALK:IDLE;
             })));
     }
 }
