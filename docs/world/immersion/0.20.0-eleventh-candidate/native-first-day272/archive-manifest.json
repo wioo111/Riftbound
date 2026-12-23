@@ -1,0 +1,164 @@
+[
+  {
+    "name": "NEVER-SHIP-firstday272.jar",
+    "originalSHA256": "89eeb9fdc4372487f8762ef2d8bf231cc9999c67c3e4f4004fd3bb74a3ce2e6e",
+    "archiveSHA256": null,
+    "privateObserver": true
+  },
+  {
+    "name": "Wild275Observer.java",
+    "originalSHA256": "5ab34cb77eeca7c6d4cd076621e9d8671c2c3e98e300a14128f169b42ad5c8ff",
+    "archiveSHA256": "5ab34cb77eeca7c6d4cd076621e9d8671c2c3e98e300a14128f169b42ad5c8ff",
+    "workspacePathRedaction": false
+  },
+  {
+    "name": "build.sh",
+    "originalSHA256": "32709537fed801ca699526d4b32738a349da5e41d1e091e0ada8a341b4016fcb",
+    "archiveSHA256": "32709537fed801ca699526d4b32738a349da5e41d1e091e0ada8a341b4016fcb",
+    "workspacePathRedaction": false
+  },
+  {
+    "name": "cold-r4/NEVER-SHIP-firstday272.jar",
+    "originalSHA256": "05f14daab3f79c08ff8afa3d19f50263194aa8e4e859703e15cd743f5a796716",
+    "archiveSHA256": null,
+    "privateObserver": true
+  },
+  {
+    "name": "cold-r4/Wild275Observer.java",
+    "originalSHA256": "b165bab4a15c762b0ac7e6cfcc777b25b1029ecdf659f02c48f9199b94e0bd04",
+    "archiveSHA256": "b165bab4a15c762b0ac7e6cfcc777b25b1029ecdf659f02c48f9199b94e0bd04",
+    "workspacePathRedaction": false
+  },
+  {
+    "name": "cold-r4/actual.raw.log",
+    "originalSHA256": "27512331597c2e4bd9986452d3f6c74dc6e2505182afe6730273ec09e4a4d208",
+    "archiveSHA256": "74b1ae4134e656c04cf955e9e1a4760d675bb31c88db6c56fee8bcae7eb63dfc",
+    "workspacePathRedaction": true
+  },
+  {
+    "name": "compile.log",
+    "originalSHA256": "79dec2e1a8633d160a6cf8e553b934794a0607645169bc8d6a759d0c702d3058",
+    "archiveSHA256": "79dec2e1a8633d160a6cf8e553b934794a0607645169bc8d6a759d0c702d3058",
+    "workspacePathRedaction": false
+  },
+  {
+    "name": "night.raw.log",
+    "originalSHA256": "c374f19bb04713669332ae04bd791cc3a86211e99d4fa8394c6a3f762be56b78",
+    "archiveSHA256": "437d634d4b47e65c2b51687632a29956d3e0ab3125295fd99192d055935aa0ea",
+    "workspacePathRedaction": true
+  },
+  {
+    "name": "receipt.json",
+    "originalSHA256": "2c6f7d4ce9f1c26fd49cafad11d5a54f2617fd8f858e92a6793dd27d3f096aa6",
+    "archiveSHA256": "2c6f7d4ce9f1c26fd49cafad11d5a54f2617fd8f858e92a6793dd27d3f096aa6",
+    "workspacePathRedaction": false
+  },
+  {
+    "name": "remap.log",
+    "originalSHA256": "8f7ad5086d8d355c96d2c9a90e3d369c2b1eb12559b8fa78d5127264f715ff3c",
+    "archiveSHA256": "527a294b54e45613e0c4056bdc2ad89c495a27d7d2236ebc34a72dac100d5258",
+    "workspacePathRedaction": true
+  },
+  {
+    "name": "run-night.py",
+    "originalSHA256": "8012d216c86bf5a9e2df9962ece77dcda594ab989ef8ae7c7d0e32df501fc53a",
+    "archiveSHA256": "8012d216c86bf5a9e2df9962ece77dcda594ab989ef8ae7c7d0e32df501fc53a",
+    "workspacePathRedaction": false
+  },
+  {
+    "name": "run-resume.py",
+    "originalSHA256": "929e4ef738eeaec43341e73aad6f67d112cd9421d3534ef603d6ce55ef734ee9",
+    "archiveSHA256": "929e4ef738eeaec43341e73aad6f67d112cd9421d3534ef603d6ce55ef734ee9",
+    "workspacePathRedaction": false
+  },
+  {
+    "name": "run.py",
+    "originalSHA256": "5df709c3e8f5a56f3acc02abf0abc06efc97410db9526b7732363f14596eef0b",
+    "archiveSHA256": "5df709c3e8f5a56f3acc02abf0abc06efc97410db9526b7732363f14596eef0b",
+    "workspacePathRedaction": false
+  },
+  {
+    "name": "saved-world-tree.sha256",
+    "originalSHA256": "15b7353b1e62ad5e1b890b3a1f6134b8942b1b41428a44645ccb6aeb2c51464b",
+    "archiveSHA256": "15b7353b1e62ad5e1b890b3a1f6134b8942b1b41428a44645ccb6aeb2c51464b",
+    "workspacePathRedaction": false
+  },
+  {
+    "name": "warm-r3/NEVER-SHIP-firstday272.jar",
+    "originalSHA256": "e28675dea75ddcc93c2a2f862c33c011f4a6398b2f71e4d0e34460393a009a92",
+    "archiveSHA256": null,
+    "privateObserver": true
+  },
+  {
+    "name": "warm-r3/Wild275Observer.java",
+    "originalSHA256": "834c6a4db015f994dd74b0b8a2845a01204372acc9826d1c4de86a2d87579649",
+    "archiveSHA256": "834c6a4db015f994dd74b0b8a2845a01204372acc9826d1c4de86a2d87579649",
+    "workspacePathRedaction": false
+  },
+  {
+    "name": "warm-r3/actual.raw.log",
+    "originalSHA256": "110d22e82d424d6259edebf2851c90720be32c1a070eb9a7a65963eb9246c894",
+    "archiveSHA256": "fc136c3dfddbe5876e4e31d093087876d90000a1c20da71f69cf95eb7149bf1d",
+    "workspacePathRedaction": true
+  },
+  {
+    "name": "hold-ray-r1/NEVER-SHIP-firstday272.jar",
+    "originalSHA256": "035052f1f9eac96a4398e3ef2baeb4981cdcefc6c8c7768eaa4beacb10d34162",
+    "archiveSHA256": null,
+    "privateObserver": true
+  },
+  {
+    "name": "hold-ray-r1/Wild275Observer.java",
+    "originalSHA256": "4982bd2ffd611f230dd0c75880c70db665b5f311d3d3152f30c731cad6f62377",
+    "archiveSHA256": "4982bd2ffd611f230dd0c75880c70db665b5f311d3d3152f30c731cad6f62377",
+    "workspacePathRedaction": false
+  },
+  {
+    "name": "hold-ray-r1/actual.raw.log",
+    "originalSHA256": "c60b17a79fe2f44f41b4637538570b759fa71d61a4d9aad54dc37b199fdf38bc",
+    "archiveSHA256": "86d5207734c4c36f46bb0c070ab42df4b552ab7817fce8541989f0bf5167c251",
+    "workspacePathRedaction": true
+  },
+  {
+    "name": "hold-ray-r1/receipt.json",
+    "originalSHA256": "fb97d7d11f2020681ba09b8ab118fd28b1cde8a5e2d44f059a3bbe2f92b79214",
+    "archiveSHA256": "fb97d7d11f2020681ba09b8ab118fd28b1cde8a5e2d44f059a3bbe2f92b79214",
+    "workspacePathRedaction": false
+  },
+  {
+    "name": "hold-ray-r1/saved-world-tree.sha256",
+    "originalSHA256": "0de19dbc21588948df4d4e4893bac1e4e1cd3af2055044a193c4a398b2d2195f",
+    "archiveSHA256": "0de19dbc21588948df4d4e4893bac1e4e1cd3af2055044a193c4a398b2d2195f",
+    "workspacePathRedaction": false
+  },
+  {
+    "name": "hold-ray-r2/NEVER-SHIP-firstday272.jar",
+    "originalSHA256": "b48c27433acbcea28a77d4b69bd66032dbf5f40b0957345d22a3c949fc1b2285",
+    "archiveSHA256": null,
+    "privateObserver": true
+  },
+  {
+    "name": "hold-ray-r2/Wild275Observer.java",
+    "originalSHA256": "d846bd9ad326b4f2a04867a25246f860e70cf03460c1b09ba2cadc87d9459829",
+    "archiveSHA256": "d846bd9ad326b4f2a04867a25246f860e70cf03460c1b09ba2cadc87d9459829",
+    "workspacePathRedaction": false
+  },
+  {
+    "name": "hold-ray-r2/actual.raw.log",
+    "originalSHA256": "2675c867d273c2ecc080fc8ba90c594fdcd669218e1d34367e7ec475b8164858",
+    "archiveSHA256": "08b7c14e4c2c34294f2ec13d8f3739738110fc4666fb3a9beff412b8fde5abc2",
+    "workspacePathRedaction": true
+  },
+  {
+    "name": "hold-ray-r2/receipt.json",
+    "originalSHA256": "308eb4d8bc7d5aebe836cd375e8d6556ee058ccbbd970ec254a4ba2ed5688ab1",
+    "archiveSHA256": "308eb4d8bc7d5aebe836cd375e8d6556ee058ccbbd970ec254a4ba2ed5688ab1",
+    "workspacePathRedaction": false
+  },
+  {
+    "name": "hold-ray-r2/saved-world-tree.sha256",
+    "originalSHA256": "c29d3e9674a8e0f4e85833e51eeaadaa938cba64010a381593373fbe57cdda6f",
+    "archiveSHA256": "c29d3e9674a8e0f4e85833e51eeaadaa938cba64010a381593373fbe57cdda6f",
+    "workspacePathRedaction": false
+  }
+]

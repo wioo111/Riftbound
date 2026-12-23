@@ -1,0 +1,150 @@
+{
+  "exactProdSHA": "a1ff7a0eaf2906b98ae41c277d770f479d1e3767b1a73c3049c6ae6d9a89271a",
+  "originalMotherTree": "20df14b073d08022506974030b27b4fe827d403b2d8c969ab75ae7d1f49419b6",
+  "originalMotherCount": 68,
+  "warmR3Tree": "38c016792e9573b615c6490dadecc9f7836ad3b7518464c66a00025204d460e1",
+  "coldR4Tree": "d55c15591f13dbf81394a1b50e9e11a52f2f6c2103ef2fecc41c39ca64febb7d",
+  "stages": [
+    {
+      "label": "warm actual first day",
+      "rawSHA": "110d22e82d424d6259edebf2851c90720be32c1a070eb9a7a65963eb9246c894",
+      "fixtureSHA": "e28675dea75ddcc93c2a2f862c33c011f4a6398b2f71e4d0e34460393a009a92",
+      "exit": 0,
+      "fourDims": true,
+      "marks": [
+        "WILD275_NATIVE FIRST272_BEGIN initialInventoryEmpty=true xp0=true seed=12001 dayTime=8547 controlledOnlyInitialSpawn=BlockPos{x=77, y=66, z=206} guideNeverOpened=true",
+        "WILD275_NATIVE FIRST272_WELCOME relog=false text={\"translate\":\"riftstrata.guide.welcome\",\"with\":[{\"keybind\":\"key.advancements\"}]}",
+        "WILD275_NATIVE FIRST272_NATIVE_BREAK start=BlockPos{x=77, y=66, z=205} state=Block{minecraft:birch_log}[axis=y] tool=0 air day=8647",
+        "WILD275_NATIVE FIRST272_NATIVE_BREAK_DONE at=BlockPos{x=77, y=66, z=205} inventory=[] xp=0",
+        "WILD275_NATIVE FIRST272_WOOD_CUE systemOverlay=true {\"translate\":\"riftstrata.long_night.trail.wood_local\"}",
+        "WILD275_NATIVE FIRST272_NATIVE_BREAK start=BlockPos{x=77, y=67, z=205} state=Block{minecraft:birch_log}[axis=y] tool=0 air day=8758",
+        "WILD275_NATIVE FIRST272_NATIVE_BREAK_DONE at=BlockPos{x=77, y=67, z=205} inventory=[] xp=0",
+        "WILD275_NATIVE FIRST272_NATIVE_BREAK start=BlockPos{x=77, y=68, z=205} state=Block{minecraft:birch_log}[axis=y] tool=1 birch_log day=8869",
+        "WILD275_NATIVE FIRST272_NATIVE_BREAK_DONE at=BlockPos{x=77, y=68, z=205} inventory=[1 birch_log] xp=0",
+        "WILD275_NATIVE FIRST272_NATIVE_CRAFT result=4 birch_planks actualInventory=[2 birch_log, 4 birch_planks]",
+        "WILD275_NATIVE FIRST272_NATIVE_CRAFT result=4 birch_planks actualInventory=[1 birch_log, 8 birch_planks]",
+        "WILD275_NATIVE FIRST272_NATIVE_CRAFT result=4 birch_planks actualInventory=[12 birch_planks]",
+        "WILD275_NATIVE FIRST272_NATIVE_CRAFT result=1 crafting_table actualInventory=[1 crafting_table, 8 birch_planks]",
+        "WILD275_NATIVE FIRST272_NATIVE_CRAFT result=4 stick actualInventory=[4 stick, 1 crafting_table, 6 birch_planks]",
+        "WILD275_NATIVE FIRST272_NATIVE_TABLE_PLACED result=CONSUME pos=BlockPos{x=78, y=66, z=206}",
+        "WILD275_NATIVE FIRST272_NATIVE_CRAFT result=1 wooden_pickaxe actualInventory=[2 stick, 1 wooden_pickaxe, 3 birch_planks]",
+        "WILD275_NATIVE FIRST272_NATIVE_BREAK start=BlockPos{x=72, y=65, z=221} state=Block{minecraft:stone} tool=1 wooden_pickaxe day=9203",
+        "WILD275_NATIVE FIRST272_NATIVE_BREAK_DONE at=BlockPos{x=72, y=65, z=221} inventory=[2 stick, 1 wooden_pickaxe, 3 birch_planks] xp=0",
+        "WILD275_NATIVE FIRST272_MINE_CUE systemOverlay=true {\"translate\":\"riftstrata.long_night.trail.mine_local\"}",
+        "WILD275_NATIVE FIRST272_NATIVE_BREAK start=BlockPos{x=71, y=65, z=221} state=Block{minecraft:stone} tool=1 wooden_pickaxe day=9323",
+        "WILD275_NATIVE FIRST272_NATIVE_BREAK_DONE at=BlockPos{x=71, y=65, z=221} inventory=[1 cobblestone, 2 stick, 1 wooden_pickaxe, 3 birch_planks] xp=0",
+        "WILD275_NATIVE FIRST272_SAME_PLAYER_LOGOUT persistentWood=true persistentMine=true inventory=[2 cobblestone, 2 stick, 1 wooden_pickaxe, 3 birch_planks] pos=(72.5, 65.12000000000002, 222.5)",
+        "WILD275_NATIVE FIRST272_COLDLIKE_RELOGIN sameUUID=eb696656-bac8-46d4-a61c-a7881d7a2720 wood=true mine=true noTeleport=true pos=(72.5, 65.12000000000002, 222.5) inv=[2 cobblestone, 2 stick, 1 wooden_pickaxe, 3 birch_planks]",
+        "WILD275_NATIVE FIRST272_NATIVE_BREAK start=BlockPos{x=72, y=64, z=221} state=Block{minecraft:stone} tool=1 wooden_pickaxe day=9473",
+        "WILD275_NATIVE FIRST272_NATIVE_BREAK_DONE at=BlockPos{x=72, y=64, z=221} inventory=[2 cobblestone, 2 stick, 1 wooden_pickaxe, 3 birch_planks] xp=0",
+        "WILD275_NATIVE FIRST272_NATIVE_BREAK start=BlockPos{x=72, y=64, z=222} state=Block{minecraft:stone} tool=1 wooden_pickaxe day=9575",
+        "WILD275_NATIVE FIRST272_NATIVE_BREAK_DONE at=BlockPos{x=72, y=64, z=222} inventory=[2 cobblestone, 2 stick, 1 wooden_pickaxe, 3 birch_planks] xp=0"
+      ]
+    },
+    {
+      "label": "cold continuation actual cap placement; immediate light-query HOLD; actual cap verified persisted",
+      "rawSHA": "27512331597c2e4bd9986452d3f6c74dc6e2505182afe6730273ec09e4a4d208",
+      "fixtureSHA": "05f14daab3f79c08ff8afa3d19f50263194aa8e4e859703e15cd743f5a796716",
+      "exit": 0,
+      "fourDims": true,
+      "marks": [
+        "WILD275_NATIVE FIRST272_RESUME_REAL_COLD uuid=eb696656-bac8-46d4-a61c-a7881d7a2720 pos=(72.5, 65.12000000000002, 222.5) originalClock=13934 inv=[4 cobblestone, 2 stick, 1 wooden_pickaxe, 3 birch_planks]",
+        "WILD275_NATIVE FIRST272_NATIVE_BREAK start=BlockPos{x=72, y=63, z=222} state=Block{minecraft:stone} tool=1 wooden_pickaxe day=14041",
+        "WILD275_NATIVE FIRST272_NATIVE_BREAK_DONE at=BlockPos{x=72, y=63, z=222} inventory=[4 cobblestone, 2 stick, 1 wooden_pickaxe, 3 birch_planks] xp=0",
+        "WILD275_NATIVE FIRST272_NATIVE_BREAK start=BlockPos{x=72, y=62, z=222} state=Block{minecraft:stone} tool=1 wooden_pickaxe day=14166",
+        "WILD275_NATIVE FIRST272_NATIVE_BREAK_DONE at=BlockPos{x=72, y=62, z=222} inventory=[5 cobblestone, 2 stick, 1 wooden_pickaxe, 3 birch_planks] xp=0",
+        "WILD275_NATIVE FIRST272_END reason=exception java.lang.IllegalStateException: actual shelter cap unavailable wood=0 mine=0 welcome=0 relogWelcome=0 advWood=true advMine=true originalXP=0 currentXP=0 health=20.0 inventory=[6 cobblestone, 2 stick, 1 wooden_pickaxe, 2 birch_planks] nightTicks=0"
+      ]
+    },
+    {
+      "label": "final night bounded observation PASS",
+      "rawSHA": "c374f19bb04713669332ae04bd791cc3a86211e99d4fa8394c6a3f762be56b78",
+      "fixtureSHA": "89eeb9fdc4372487f8762ef2d8bf231cc9999c67c3e4f4004fd3bb74a3ce2e6e",
+      "exit": 0,
+      "fourDims": true,
+      "marks": [
+        "WILD275_NATIVE FIRST272_RESUME_REAL_COLD uuid=eb696656-bac8-46d4-a61c-a7881d7a2720 pos=(72.5, 62.12, 222.5) originalClock=14292 inv=[6 cobblestone, 2 stick, 1 wooden_pickaxe, 2 birch_planks]",
+        "WILD275_NATIVE FIRST272_NATURAL_NIGHT time=14392 noClockChange=true noGuideOpened=true",
+        "WILD275_NATIVE FIRST272_NATIVE_NIGHT_WINDOW ticks=200 naturalDay=14591 roofIntact=true",
+        "WILD275_NATIVE FIRST272_END reason=PASS actual natural first contact no guide/reward/replay, night shelter wood=0 mine=0 welcome=0 relogWelcome=0 advWood=true advMine=true originalXP=0 currentXP=0 health=20.0 inventory=[6 cobblestone, 2 stick, 1 wooden_pickaxe, 2 birch_planks] nightTicks=200"
+      ]
+    }
+  ],
+  "finalIndependentCold": {
+    "clock": 14592,
+    "daylightRule": "true",
+    "seed": 12001,
+    "player": {
+      "Health": 20.0,
+      "foodLevel": 20,
+      "Pos": [
+        72.5,
+        62.12,
+        222.5
+      ],
+      "Inventory": [
+        {
+          "Slot": 0,
+          "id": "minecraft:cobblestone",
+          "Count": 6
+        },
+        {
+          "Slot": 6,
+          "id": "minecraft:stick",
+          "Count": 2
+        },
+        {
+          "Slot": 7,
+          "id": "minecraft:wooden_pickaxe",
+          "Count": 1,
+          "tag": {
+            "Damage": 6
+          }
+        },
+        {
+          "Slot": 8,
+          "id": "minecraft:birch_planks",
+          "Count": 2
+        }
+      ],
+      "XpTotal": 0
+    },
+    "woodAdv": {
+      "criteria": {
+        "observed": "2026-12-23 13:52:02 -0800"
+      },
+      "done": true
+    },
+    "mineAdv": {
+      "criteria": {
+        "observed": "2026-12-23 13:52:30 -0800"
+      },
+      "done": true
+    },
+    "geometry": {
+      "72,61,222": "minecraft:stone",
+      "71,61,222": "minecraft:stone",
+      "73,61,222": "minecraft:stone",
+      "72,61,221": "minecraft:stone",
+      "72,61,223": "minecraft:stone",
+      "72,62,222": "minecraft:air",
+      "71,62,222": "minecraft:stone",
+      "73,62,222": "minecraft:stone",
+      "72,62,221": "minecraft:stone",
+      "72,62,223": "minecraft:stone",
+      "72,63,222": "minecraft:air",
+      "71,63,222": "minecraft:stone",
+      "73,63,222": "minecraft:stone",
+      "72,63,221": "minecraft:stone",
+      "72,63,223": "minecraft:stone",
+      "72,64,222": "minecraft:birch_planks",
+      "71,64,222": "minecraft:stone",
+      "73,64,222": "minecraft:air",
+      "72,64,221": "minecraft:air",
+      "72,64,223": "minecraft:air"
+    },
+    "savedTreeSHA": "15b7353b1e62ad5e1b890b3a1f6134b8942b1b41428a44645ccb6aeb2c51464b",
+    "savedFileCount": 72
+  },
+  "scope": "disclosed initial stand only, actual native survival first-contact actions, naturally advancing clock and same saved UUID; not blind human first-day exploration nor entire night; no forced tickets or commands"
+}
