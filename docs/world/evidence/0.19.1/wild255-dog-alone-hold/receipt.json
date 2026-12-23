@@ -1,0 +1,22 @@
+{
+  "status": "HOLD actual native target but dog immobile on clear flat path; no damage/death/drop proof",
+  "processExitCode": 0,
+  "stopProtocol": "observer completed with prefixed DOG255 COMPLETE_FOR_STOP; runner expected unprefixed common marker, root requested graceful stop through private abort.flag, all dimensions saved. Next observer marker corrected.",
+  "candidateSha256": "a8959cc7185472396d597cf822f355a20c62c6a9300314cdb62ac28a08653b92",
+  "fixtureSha256": "03d1e441f7ac3f4a7c87c097d83b4ce589992bf4c6e92a4ff1f12842b21f157e",
+  "nativePlayerTicks": 601,
+  "nativeDogObservedTicks": 480,
+  "nativePathSamplesAllStationary": 24,
+  "nativePathSamplesTargeted": 23,
+  "nativePathSamplesTargetedWithNavigationNotDone": 22,
+  "actualHitCount": 0,
+  "actualDeathCount": 0,
+  "actualJoinedDropCount": 0,
+  "files": {
+    "native.log": "773a7fa0ba4af302c884a8abf4a10a7db5ff74eeb069a5a56e60c333df99d5c3",
+    "native-disk-readback.json": "7bfb2494359c8f9f2656ff384910c611269d42fa7873800c36b8c52f4673330b",
+    "CorpseDogObserver-next-control.java": "9ebeefaa0df04fa0ed71392d22c0d2290a1fb7c39e6476534ad2d4f360b8d0ab",
+    "CorpseDogObserver.java": "af23054480785d1c92e6f7e825813b6b116ce53d3485ea9061743b19f1b60ade",
+    "run.py": "395d26de49dfeb8b48bddee5b5aa59e7a136827751dd135a06ef6e656a6f32c5"
+  }
+}

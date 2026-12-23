@@ -1,0 +1,227 @@
+2026-12-23 00:41:32,165 main WARN Advanced terminal features are not available in this environment
+[00:41:32] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeserver, --fml.forgeVersion, 47.3.0, --fml.mcVersion, 1.20.1, --fml.forgeGroup, net.minecraftforge, --fml.mcpVersion, 20230612.114412, nogui]
+[00:41:32] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher 10.0.9+10.0.9+main.dcd20f30 starting: java version 17.0.21.1 by Eclipse Adoptium; OS Linux arch amd64 version 6.18.64
+[00:41:32] [main/WARN] [ne.mi.fm.lo.FMLConfig/CORE]: Configuration file /workspace/scratch/8b668d397669/qa-wildlife-20261223/wild255-negative-v2/runtime-20261223-004129/config/fml.toml is not correct. Correcting
+[00:41:32] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowSkipGLVersions] was corrected from null to []
+[00:41:32] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowSquir] was corrected from null to false
+[00:41:32] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowShowCPU] was corrected from null to false
+[00:41:32] [main/INFO] [ne.mi.fm.lo.ImmediateWindowHandler/]: ImmediateWindowProvider not loading because launch target is forgeserver
+[00:41:32] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.5 Source=union:/workspace/scratch/8b668d397669/qa-wildlife-20261223/wild255-negative-v2/runtime-20261223-004129/libraries/org/spongepowered/mixin/0.8.5/mixin-0.8.5.jar%2365!/ Service=ModLauncher Env=SERVER
+[00:41:32] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /workspace/scratch/8b668d397669/qa-wildlife-20261223/wild255-negative-v2/runtime-20261223-004129/libraries/net/minecraftforge/fmlcore/1.20.1-47.3.0/fmlcore-1.20.1-47.3.0.jar is missing mods.toml file
+[00:41:32] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /workspace/scratch/8b668d397669/qa-wildlife-20261223/wild255-negative-v2/runtime-20261223-004129/libraries/net/minecraftforge/javafmllanguage/1.20.1-47.3.0/javafmllanguage-1.20.1-47.3.0.jar is missing mods.toml file
+[00:41:32] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /workspace/scratch/8b668d397669/qa-wildlife-20261223/wild255-negative-v2/runtime-20261223-004129/libraries/net/minecraftforge/lowcodelanguage/1.20.1-47.3.0/lowcodelanguage-1.20.1-47.3.0.jar is missing mods.toml file
+[00:41:32] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /workspace/scratch/8b668d397669/qa-wildlife-20261223/wild255-negative-v2/runtime-20261223-004129/libraries/net/minecraftforge/mclanguage/1.20.1-47.3.0/mclanguage-1.20.1-47.3.0.jar is missing mods.toml file
+[00:41:33] [main/INFO] [ne.mi.fm.lo.mo.JarInJarDependencyLocator/]: Found 2 dependencies adding them to mods collection
+[00:41:35] [main/INFO] [mixin/]: Compatibility level set to JAVA_17
+[00:41:35] [main/INFO] [cp.mo.mo.LaunchServiceHandler/MODLAUNCHER]: Launching target 'forgeserver' with arguments [nogui]
+[00:41:43] [modloading-worker-0/INFO] [ne.mi.co.ForgeMod/FORGEMOD]: Forge mod loading, version 47.3.0, for MC 1.20.1 with MCP 20230612.114412
+[00:41:43] [modloading-worker-0/INFO] [ne.mi.co.MinecraftForge/FORGE]: MinecraftForge v47.3.0 Initialized
+[00:41:45] [Forge Version Check/INFO] [ne.mi.fm.VersionChecker/]: [forge] Starting version check at https://files.minecraftforge.net/net/minecraftforge/forge/promotions_slim.json
+[00:41:45] [Forge Version Check/WARN] [ne.mi.fm.VersionChecker/]: Failed to process update information
+java.net.ConnectException: null
+	at jdk.internal.net.http.HttpClientImpl.send(HttpClientImpl.java:900) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientFacade.send(HttpClientFacade.java:133) ~[java.net.http:?] {}
+	at net.minecraftforge.fml.VersionChecker$1.openUrlString(VersionChecker.java:139) ~[fmlcore-1.20.1-47.3.0.jar%23106!/:?] {}
+	at net.minecraftforge.fml.VersionChecker$1.process(VersionChecker.java:177) ~[fmlcore-1.20.1-47.3.0.jar%23106!/:?] {}
+	at java.lang.Iterable.forEach(Iterable.java:75) ~[?:?] {}
+	at net.minecraftforge.fml.VersionChecker$1.run(VersionChecker.java:114) ~[fmlcore-1.20.1-47.3.0.jar%23106!/:?] {}
+Caused by: java.net.ConnectException
+	at jdk.internal.net.http.common.Utils.toConnectException(Utils.java:1107) ~[java.net.http:?] {}
+	at jdk.internal.net.http.PlainHttpConnection.connectAsync(PlainHttpConnection.java:203) ~[java.net.http:?] {}
+	at jdk.internal.net.http.AsyncSSLConnection.connectAsync(AsyncSSLConnection.java:56) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Http2Connection.createAsync(Http2Connection.java:450) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Http2ClientImpl.getConnectionFor(Http2ClientImpl.java:133) ~[java.net.http:?] {}
+	at jdk.internal.net.http.ExchangeImpl.get(ExchangeImpl.java:98) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.establishExchange(Exchange.java:374) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsyncImpl0(Exchange.java:567) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsyncImpl(Exchange.java:411) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsync(Exchange.java:403) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsyncImpl(MultiExchange.java:431) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.lambda$responseAsyncImpl$7(MultiExchange.java:473) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture.uniHandle(CompletableFuture.java:934) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.uniHandleStage(CompletableFuture.java:950) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.handle(CompletableFuture.java:2340) ~[?:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsyncImpl(MultiExchange.java:463) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.lambda$responseAsync0$2(MultiExchange.java:351) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture$UniCompose.tryFire(CompletableFuture.java:1150) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.postComplete(CompletableFuture.java:510) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1773) ~[?:?] {}
+	at jdk.internal.net.http.HttpClientImpl$DelegatingExecutor.execute(HttpClientImpl.java:174) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture.completeAsync(CompletableFuture.java:2673) ~[?:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsync(MultiExchange.java:304) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientImpl.sendAsync(HttpClientImpl.java:991) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientImpl.send(HttpClientImpl.java:878) ~[java.net.http:?] {}
+	... 5 more
+Caused by: java.nio.channels.UnresolvedAddressException
+	at sun.nio.ch.Net.checkAddress(Net.java:159) ~[?:?] {}
+	at sun.nio.ch.Net.checkAddress(Net.java:167) ~[?:?] {}
+	at sun.nio.ch.SocketChannelImpl.checkRemote(SocketChannelImpl.java:816) ~[?:?] {}
+	at sun.nio.ch.SocketChannelImpl.connect(SocketChannelImpl.java:839) ~[?:?] {}
+	at jdk.internal.net.http.PlainHttpConnection.lambda$connectAsync$0(PlainHttpConnection.java:187) ~[java.net.http:?] {}
+	at java.security.AccessController.doPrivileged(AccessController.java:569) ~[?:?] {}
+	at jdk.internal.net.http.PlainHttpConnection.connectAsync(PlainHttpConnection.java:189) ~[java.net.http:?] {}
+	at jdk.internal.net.http.AsyncSSLConnection.connectAsync(AsyncSSLConnection.java:56) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Http2Connection.createAsync(Http2Connection.java:450) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Http2ClientImpl.getConnectionFor(Http2ClientImpl.java:133) ~[java.net.http:?] {}
+	at jdk.internal.net.http.ExchangeImpl.get(ExchangeImpl.java:98) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.establishExchange(Exchange.java:374) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsyncImpl0(Exchange.java:567) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsyncImpl(Exchange.java:411) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsync(Exchange.java:403) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsyncImpl(MultiExchange.java:431) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.lambda$responseAsyncImpl$7(MultiExchange.java:473) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture.uniHandle(CompletableFuture.java:934) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.uniHandleStage(CompletableFuture.java:950) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.handle(CompletableFuture.java:2340) ~[?:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsyncImpl(MultiExchange.java:463) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.lambda$responseAsync0$2(MultiExchange.java:351) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture$UniCompose.tryFire(CompletableFuture.java:1150) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.postComplete(CompletableFuture.java:510) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1773) ~[?:?] {}
+	at jdk.internal.net.http.HttpClientImpl$DelegatingExecutor.execute(HttpClientImpl.java:174) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture.completeAsync(CompletableFuture.java:2673) ~[?:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsync(MultiExchange.java:304) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientImpl.sendAsync(HttpClientImpl.java:991) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientImpl.send(HttpClientImpl.java:878) ~[java.net.http:?] {}
+	... 5 more
+[00:41:46] [main/INFO] [mojang/YggdrasilAuthenticationService]: Environment: authHost='https://authserver.mojang.com', accountsHost='https://api.mojang.com', sessionHost='https://sessionserver.mojang.com', servicesHost='https://api.minecraftservices.com', name='PROD'
+[00:41:46] [Yggdrasil Key Fetcher/ERROR] [mojang/YggdrasilServicesKeyInfo]: Failed to request yggdrasil public key
+com.mojang.authlib.exceptions.AuthenticationUnavailableException: Cannot contact authentication server
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:119) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:91) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilServicesKeyInfo.fetch(YggdrasilServicesKeyInfo.java:94) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilServicesKeyInfo.lambda$get$1(YggdrasilServicesKeyInfo.java:81) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:539) ~[?:?] {}
+	at java.util.concurrent.FutureTask.runAndReset(FutureTask.java:305) ~[?:?] {}
+	at java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:305) ~[?:?] {}
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136) ~[?:?] {}
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635) ~[?:?] {}
+	at java.lang.Thread.run(Thread.java:840) ~[?:?] {}
+Caused by: java.net.UnknownHostException: api.minecraftservices.com
+	at sun.nio.ch.NioSocketImpl.connect(NioSocketImpl.java:572) ~[?:?] {}
+	at java.net.SocksSocketImpl.connect(SocksSocketImpl.java:351) ~[?:?] {}
+	at java.net.Socket.connect(Socket.java:633) ~[?:?] {}
+	at sun.security.ssl.SSLSocketImpl.connect(SSLSocketImpl.java:304) ~[?:?] {}
+	at sun.net.NetworkClient.doConnect(NetworkClient.java:178) ~[?:?] {}
+	at sun.net.www.http.HttpClient.openServer(HttpClient.java:541) ~[?:?] {}
+	at sun.net.www.http.HttpClient.openServer(HttpClient.java:646) ~[?:?] {}
+	at sun.net.www.protocol.https.HttpsClient.<init>(HttpsClient.java:267) ~[?:?] {}
+	at sun.net.www.protocol.https.HttpsClient.New(HttpsClient.java:381) ~[?:?] {}
+	at sun.net.www.protocol.https.AbstractDelegateHttpsURLConnection.getNewHttpClient(AbstractDelegateHttpsURLConnection.java:196) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.plainConnect0(HttpURLConnection.java:1310) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.plainConnect(HttpURLConnection.java:1151) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.connect(HttpURLConnection.java:1080) ~[?:?] {}
+	at sun.net.www.protocol.https.AbstractDelegateHttpsURLConnection.connect(AbstractDelegateHttpsURLConnection.java:181) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.getInputStream0(HttpURLConnection.java:1719) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.getInputStream(HttpURLConnection.java:1644) ~[?:?] {}
+	at sun.net.www.protocol.https.HttpsURLConnectionImpl.getInputStream(HttpsURLConnectionImpl.java:224) ~[?:?] {}
+	at com.mojang.authlib.HttpAuthenticationService.performGetRequest(HttpAuthenticationService.java:140) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:96) ~[authlib-4.0.43.jar%2375!/:?] {}
+	... 9 more
+[00:41:46] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/workspace/scratch/8b668d397669/qa-wildlife-20261223/wild255-negative-v2/runtime-20261223-004129/libraries/net/minecraft/server/1.20.1-20230612.114412/server-1.20.1-20230612.114412-srg.jar%23105!/assets/.mcassetsroot' uses unexpected schema
+[00:41:46] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/workspace/scratch/8b668d397669/qa-wildlife-20261223/wild255-negative-v2/runtime-20261223-004129/libraries/net/minecraft/server/1.20.1-20230612.114412/server-1.20.1-20230612.114412-srg.jar%23105!/data/.mcassetsroot' uses unexpected schema
+[00:41:47] [main/WARN] [minecraft/Pack]: Missing metadata in pack mod:riftwild275qa
+[00:41:47] [main/WARN] [minecraft/MinecraftServer]: Missing data pack mod:riftwild275qa
+[00:41:49] [main/INFO] [minecraft/RecipeManager]: Loaded 7 recipes
+[00:41:49] [main/INFO] [minecraft/AdvancementList]: Loaded 1421 advancements
+[00:41:50] [Server thread/INFO] [minecraft/DedicatedServer]: Starting minecraft server version 1.20.1
+[00:41:50] [Server thread/INFO] [minecraft/DedicatedServer]: Loading properties
+[00:41:50] [Server thread/INFO] [minecraft/DedicatedServer]: Default game type: SURVIVAL
+[00:41:50] [Server thread/INFO] [minecraft/MinecraftServer]: Generating keypair
+[00:41:50] [Server thread/INFO] [minecraft/DedicatedServer]: Starting Minecraft server on 127.0.0.1:25814
+[00:41:50] [Server thread/INFO] [minecraft/ServerConnectionListener]: Using epoll channel type
+[00:41:50] [Server thread/WARN] [io.ne.ut.in.MacAddressUtil/]: Failed to find a usable hardware address from the network interfaces; using random bytes: f4:15:73:28:e7:b6:d3:1c
+[00:41:50] [Server thread/WARN] [minecraft/DedicatedServer]: **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[00:41:50] [Server thread/WARN] [minecraft/DedicatedServer]: The server will make no attempt to authenticate usernames. Beware.
+[00:41:50] [Server thread/WARN] [minecraft/DedicatedServer]: While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
+[00:41:50] [Server thread/WARN] [minecraft/DedicatedServer]: To change this, set "online-mode" to "true" in the server.properties file.
+[00:41:51] [Server thread/INFO] [de.ri.wo.LocalUndergroundBiomes/]: Riftstrata local underground biome scope attached to vanilla Overworld
+[00:41:51] [Server thread/INFO] [minecraft/DedicatedServer]: Preparing level "Wild275Synthetic"
+[00:41:59] [Server thread/INFO] [minecraft/MinecraftServer]: Preparing start region for dimension minecraft:overworld
+[00:42:15] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[00:42:15] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[00:42:15] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[00:42:15] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[00:42:15] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[00:42:15] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[00:42:15] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[00:42:15] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[00:42:15] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[00:42:15] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[00:42:15] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[00:42:15] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[00:42:15] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[00:42:15] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[00:42:15] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[00:42:15] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[00:42:15] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[00:42:15] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[00:42:15] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[00:42:15] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[00:42:15] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[00:42:15] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[00:42:15] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[00:42:15] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[00:42:15] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[00:42:15] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[00:42:15] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[00:42:15] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[00:42:15] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[00:42:15] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[00:42:15] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[00:42:15] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[00:42:15] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[00:42:16] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[00:42:16] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[00:42:19] [Server thread/INFO] [minecraft/LoggerChunkProgressListener]: Time elapsed: 19097 ms
+[00:42:19] [Server thread/INFO] [minecraft/DedicatedServer]: Done (28.160s)! For help, type "help"
+[00:42:19] [LanServerPinger #1/WARN] [minecraft/LanServerPinger]: LanServerPinger: Network is unreachable
+[00:42:19] [Server thread/INFO] [ne.mi.se.pe.PermissionAPI/]: Successfully initialized permission handler forge:default_handler
+[00:42:21] [Server thread/INFO] [minecraft/PlayerList]: CorpseDogNative255[embedded] logged in with entity id 84 at (-4.5, 95.0, -0.5)
+[00:42:21] [Server thread/INFO] [minecraft/MinecraftServer]: CorpseDogNative255 joined the game
+WILD275_NATIVE DOG255 START realConnectedPlayer=974e83a1-303c-4025-ad8c-caf5fb310256 difficulty=NORMAL hp=20.0 controlledNoNaturalSpawnsOrRegen=true keepInventory=false noDirectDamageTargetOrHealthWrites=true
+[00:42:22] [Server thread/INFO] [minecraft/MinecraftServer]: CorpseDogNative255 has made the advancement [Diamonds!]
+[00:42:24] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 2671ms or 53 ticks behind
+WILD275_NATIVE DOG255 CONTROLLED_INITIAL_POS=(0.5, 181.0, 0.5) noMidfightTransfer=true
+WILD275_NATIVE DOG255 CONTROLLED_DOG actualUuid=d02514a6-119f-4c48-9de3-dcfb695f936b pos=(-3.5, 181.0, 0.5) nativeAI=true attackTargetNotSet=true
+WILD275_NATIVE DOG255 NATIVE_TICK g=141 pHP=20.0 pTick=140 realPlayerTicks=140 dogTick=20 pPos=(0.5, 181.0, 0.5) dogPos=(-3.5, 181.0, 0.5) dist=4.0 target=null LOS=true targetPredicate=true pAttackable=true pInvuln=false pCreative=false pSpectator=false pNativeLookup=true pEntityTick=true dogEntityTick=true navigationDone=true hits=0
+WILD275_NATIVE DOG255 NATIVE_TICK g=161 pHP=20.0 pTick=160 realPlayerTicks=160 dogTick=40 pPos=(0.5, 181.0, 0.5) dogPos=(-3.5, 181.0, 0.5) dist=4.0 target=974e83a1-303c-4025-ad8c-caf5fb310256 LOS=true targetPredicate=true pAttackable=true pInvuln=false pCreative=false pSpectator=false pNativeLookup=true pEntityTick=true dogEntityTick=true navigationDone=true hits=0
+WILD275_NATIVE DOG255 NATIVE_TICK g=181 pHP=20.0 pTick=180 realPlayerTicks=180 dogTick=60 pPos=(0.5, 181.0, 0.5) dogPos=(-3.5, 181.0, 0.5) dist=4.0 target=974e83a1-303c-4025-ad8c-caf5fb310256 LOS=true targetPredicate=true pAttackable=true pInvuln=false pCreative=false pSpectator=false pNativeLookup=true pEntityTick=true dogEntityTick=true navigationDone=false hits=0
+WILD275_NATIVE DOG255 NATIVE_TICK g=201 pHP=20.0 pTick=200 realPlayerTicks=200 dogTick=80 pPos=(0.5, 181.0, 0.5) dogPos=(-3.5, 181.0, 0.5) dist=4.0 target=974e83a1-303c-4025-ad8c-caf5fb310256 LOS=true targetPredicate=true pAttackable=true pInvuln=false pCreative=false pSpectator=false pNativeLookup=true pEntityTick=true dogEntityTick=true navigationDone=false hits=0
+WILD275_NATIVE DOG255 NATIVE_TICK g=221 pHP=20.0 pTick=220 realPlayerTicks=220 dogTick=100 pPos=(0.5, 181.0, 0.5) dogPos=(-3.5, 181.0, 0.5) dist=4.0 target=974e83a1-303c-4025-ad8c-caf5fb310256 LOS=true targetPredicate=true pAttackable=true pInvuln=false pCreative=false pSpectator=false pNativeLookup=true pEntityTick=true dogEntityTick=true navigationDone=false hits=0
+WILD275_NATIVE DOG255 NATIVE_TICK g=241 pHP=20.0 pTick=240 realPlayerTicks=240 dogTick=120 pPos=(0.5, 181.0, 0.5) dogPos=(-3.5, 181.0, 0.5) dist=4.0 target=974e83a1-303c-4025-ad8c-caf5fb310256 LOS=true targetPredicate=true pAttackable=true pInvuln=false pCreative=false pSpectator=false pNativeLookup=true pEntityTick=true dogEntityTick=true navigationDone=false hits=0
+WILD275_NATIVE DOG255 NATIVE_TICK g=261 pHP=20.0 pTick=260 realPlayerTicks=260 dogTick=140 pPos=(0.5, 181.0, 0.5) dogPos=(-3.5, 181.0, 0.5) dist=4.0 target=974e83a1-303c-4025-ad8c-caf5fb310256 LOS=true targetPredicate=true pAttackable=true pInvuln=false pCreative=false pSpectator=false pNativeLookup=true pEntityTick=true dogEntityTick=true navigationDone=false hits=0
+WILD275_NATIVE DOG255 NATIVE_TICK g=281 pHP=20.0 pTick=280 realPlayerTicks=280 dogTick=160 pPos=(0.5, 181.0, 0.5) dogPos=(-3.5, 181.0, 0.5) dist=4.0 target=974e83a1-303c-4025-ad8c-caf5fb310256 LOS=true targetPredicate=true pAttackable=true pInvuln=false pCreative=false pSpectator=false pNativeLookup=true pEntityTick=true dogEntityTick=true navigationDone=false hits=0
+WILD275_NATIVE DOG255 NATIVE_TICK g=301 pHP=20.0 pTick=300 realPlayerTicks=300 dogTick=180 pPos=(0.5, 181.0, 0.5) dogPos=(-3.5, 181.0, 0.5) dist=4.0 target=974e83a1-303c-4025-ad8c-caf5fb310256 LOS=true targetPredicate=true pAttackable=true pInvuln=false pCreative=false pSpectator=false pNativeLookup=true pEntityTick=true dogEntityTick=true navigationDone=false hits=0
+WILD275_NATIVE DOG255 NATIVE_TICK g=321 pHP=20.0 pTick=320 realPlayerTicks=320 dogTick=200 pPos=(0.5, 181.0, 0.5) dogPos=(-3.5, 181.0, 0.5) dist=4.0 target=974e83a1-303c-4025-ad8c-caf5fb310256 LOS=true targetPredicate=true pAttackable=true pInvuln=false pCreative=false pSpectator=false pNativeLookup=true pEntityTick=true dogEntityTick=true navigationDone=false hits=0
+WILD275_NATIVE DOG255 NATIVE_TICK g=341 pHP=20.0 pTick=340 realPlayerTicks=340 dogTick=220 pPos=(0.5, 181.0, 0.5) dogPos=(-3.5, 181.0, 0.5) dist=4.0 target=974e83a1-303c-4025-ad8c-caf5fb310256 LOS=true targetPredicate=true pAttackable=true pInvuln=false pCreative=false pSpectator=false pNativeLookup=true pEntityTick=true dogEntityTick=true navigationDone=false hits=0
+WILD275_NATIVE DOG255 NATIVE_TICK g=361 pHP=20.0 pTick=360 realPlayerTicks=360 dogTick=240 pPos=(0.5, 181.0, 0.5) dogPos=(-3.5, 181.0, 0.5) dist=4.0 target=974e83a1-303c-4025-ad8c-caf5fb310256 LOS=true targetPredicate=true pAttackable=true pInvuln=false pCreative=false pSpectator=false pNativeLookup=true pEntityTick=true dogEntityTick=true navigationDone=false hits=0
+WILD275_NATIVE DOG255 NATIVE_TICK g=381 pHP=20.0 pTick=380 realPlayerTicks=380 dogTick=260 pPos=(0.5, 181.0, 0.5) dogPos=(-3.5, 181.0, 0.5) dist=4.0 target=974e83a1-303c-4025-ad8c-caf5fb310256 LOS=true targetPredicate=true pAttackable=true pInvuln=false pCreative=false pSpectator=false pNativeLookup=true pEntityTick=true dogEntityTick=true navigationDone=false hits=0
+WILD275_NATIVE DOG255 NATIVE_TICK g=401 pHP=20.0 pTick=400 realPlayerTicks=400 dogTick=280 pPos=(0.5, 181.0, 0.5) dogPos=(-3.5, 181.0, 0.5) dist=4.0 target=974e83a1-303c-4025-ad8c-caf5fb310256 LOS=true targetPredicate=true pAttackable=true pInvuln=false pCreative=false pSpectator=false pNativeLookup=true pEntityTick=true dogEntityTick=true navigationDone=false hits=0
+WILD275_NATIVE DOG255 NATIVE_TICK g=421 pHP=20.0 pTick=420 realPlayerTicks=420 dogTick=300 pPos=(0.5, 181.0, 0.5) dogPos=(-3.5, 181.0, 0.5) dist=4.0 target=974e83a1-303c-4025-ad8c-caf5fb310256 LOS=true targetPredicate=true pAttackable=true pInvuln=false pCreative=false pSpectator=false pNativeLookup=true pEntityTick=true dogEntityTick=true navigationDone=false hits=0
+WILD275_NATIVE DOG255 NATIVE_TICK g=441 pHP=20.0 pTick=440 realPlayerTicks=440 dogTick=320 pPos=(0.5, 181.0, 0.5) dogPos=(-3.5, 181.0, 0.5) dist=4.0 target=974e83a1-303c-4025-ad8c-caf5fb310256 LOS=true targetPredicate=true pAttackable=true pInvuln=false pCreative=false pSpectator=false pNativeLookup=true pEntityTick=true dogEntityTick=true navigationDone=false hits=0
+WILD275_NATIVE DOG255 NATIVE_TICK g=461 pHP=20.0 pTick=460 realPlayerTicks=460 dogTick=340 pPos=(0.5, 181.0, 0.5) dogPos=(-3.5, 181.0, 0.5) dist=4.0 target=974e83a1-303c-4025-ad8c-caf5fb310256 LOS=true targetPredicate=true pAttackable=true pInvuln=false pCreative=false pSpectator=false pNativeLookup=true pEntityTick=true dogEntityTick=true navigationDone=false hits=0
+WILD275_NATIVE DOG255 NATIVE_TICK g=481 pHP=20.0 pTick=480 realPlayerTicks=480 dogTick=360 pPos=(0.5, 181.0, 0.5) dogPos=(-3.5, 181.0, 0.5) dist=4.0 target=974e83a1-303c-4025-ad8c-caf5fb310256 LOS=true targetPredicate=true pAttackable=true pInvuln=false pCreative=false pSpectator=false pNativeLookup=true pEntityTick=true dogEntityTick=true navigationDone=false hits=0
+WILD275_NATIVE DOG255 NATIVE_TICK g=501 pHP=20.0 pTick=500 realPlayerTicks=500 dogTick=380 pPos=(0.5, 181.0, 0.5) dogPos=(-3.5, 181.0, 0.5) dist=4.0 target=974e83a1-303c-4025-ad8c-caf5fb310256 LOS=true targetPredicate=true pAttackable=true pInvuln=false pCreative=false pSpectator=false pNativeLookup=true pEntityTick=true dogEntityTick=true navigationDone=false hits=0
+WILD275_NATIVE DOG255 NATIVE_TICK g=521 pHP=20.0 pTick=520 realPlayerTicks=520 dogTick=400 pPos=(0.5, 181.0, 0.5) dogPos=(-3.5, 181.0, 0.5) dist=4.0 target=974e83a1-303c-4025-ad8c-caf5fb310256 LOS=true targetPredicate=true pAttackable=true pInvuln=false pCreative=false pSpectator=false pNativeLookup=true pEntityTick=true dogEntityTick=true navigationDone=false hits=0
+WILD275_NATIVE DOG255 NATIVE_TICK g=541 pHP=20.0 pTick=540 realPlayerTicks=540 dogTick=420 pPos=(0.5, 181.0, 0.5) dogPos=(-3.5, 181.0, 0.5) dist=4.0 target=974e83a1-303c-4025-ad8c-caf5fb310256 LOS=true targetPredicate=true pAttackable=true pInvuln=false pCreative=false pSpectator=false pNativeLookup=true pEntityTick=true dogEntityTick=true navigationDone=false hits=0
+WILD275_NATIVE DOG255 NATIVE_TICK g=561 pHP=20.0 pTick=560 realPlayerTicks=560 dogTick=440 pPos=(0.5, 181.0, 0.5) dogPos=(-3.5, 181.0, 0.5) dist=4.0 target=974e83a1-303c-4025-ad8c-caf5fb310256 LOS=true targetPredicate=true pAttackable=true pInvuln=false pCreative=false pSpectator=false pNativeLookup=true pEntityTick=true dogEntityTick=true navigationDone=false hits=0
+WILD275_NATIVE DOG255 NATIVE_TICK g=581 pHP=20.0 pTick=580 realPlayerTicks=580 dogTick=460 pPos=(0.5, 181.0, 0.5) dogPos=(-3.5, 181.0, 0.5) dist=4.0 target=974e83a1-303c-4025-ad8c-caf5fb310256 LOS=true targetPredicate=true pAttackable=true pInvuln=false pCreative=false pSpectator=false pNativeLookup=true pEntityTick=true dogEntityTick=true navigationDone=false hits=0
+WILD275_NATIVE DOG255 NATIVE_TICK g=601 pHP=20.0 pTick=600 realPlayerTicks=600 dogTick=480 pPos=(0.5, 181.0, 0.5) dogPos=(-3.5, 181.0, 0.5) dist=4.0 target=974e83a1-303c-4025-ad8c-caf5fb310256 LOS=true targetPredicate=true pAttackable=true pInvuln=false pCreative=false pSpectator=false pNativeLookup=true pEntityTick=true dogEntityTick=true navigationDone=false hits=0
+WILD275_NATIVE DOG255 END result=HOLD actualDogNoKillOrAttack hits=0 deathEvents=0 nativePlayerTicks=601 dogTargetSeen=true nativeCarrionSeen=false actualJoinedDrops=[] retainedDiamonds=0 retainedRottenFlesh=0
+WILD275_NATIVE DOG255 COMPLETE_FOR_STOP
+[00:42:55] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: CorpseDogNative255 lost connection: Disconnected
+[00:42:55] [Server thread/INFO] [minecraft/MinecraftServer]: CorpseDogNative255 left the game
+[00:44:39] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping the server
+[00:44:39] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[00:44:39] [Server thread/INFO] [minecraft/MinecraftServer]: Saving players
+[00:44:39] [Server thread/INFO] [minecraft/MinecraftServer]: Saving worlds
+[00:44:41] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Wild275Synthetic]'/minecraft:overworld
+[00:44:44] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Wild275Synthetic]'/minecraft:the_nether
+[00:44:44] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Wild275Synthetic]'/riftstrata:far_rift
+[00:44:44] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Wild275Synthetic]'/minecraft:the_end
+[00:44:44] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (Wild275Synthetic): All chunks are saved
+[00:44:44] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[00:44:44] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (far_rift): All chunks are saved
+[00:44:44] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[00:44:44] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved

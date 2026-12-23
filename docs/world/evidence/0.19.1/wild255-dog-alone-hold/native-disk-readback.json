@@ -1,0 +1,128 @@
+{
+  "playerDataSha256": "9fd1906a84987309c6f7c56b62e30c7f12586b810339766670a120cb3a0a8a73",
+  "entityRegionSha256": "250e59a48bdf988f4f7b29cc2f228427c9edb5d6d2a346d73760231e24411a9f",
+  "player": {
+    "Pos": [
+      0.5,
+      181.0,
+      0.5
+    ],
+    "OnGround": 1,
+    "Health": 20.0,
+    "Inventory": [
+      {
+        "Slot": 0,
+        "id": "minecraft:diamond",
+        "Count": 3
+      },
+      {
+        "Slot": 1,
+        "id": "minecraft:rotten_flesh",
+        "Count": 3
+      }
+    ],
+    "playerGameType": 0,
+    "abilities": {
+      "invulnerable": 0,
+      "mayfly": 0,
+      "instabuild": 0,
+      "walkSpeed": 0.10000000149011612,
+      "mayBuild": 1,
+      "flying": 0,
+      "flySpeed": 0.05000000074505806
+    },
+    "Invulnerable": 0
+  },
+  "dog": {
+    "id": "riftstrata:corpse_dog",
+    "UUID": [
+      -802876250,
+      295652424,
+      -1646011141,
+      1767871339
+    ],
+    "Pos": [
+      -3.5,
+      181.0,
+      0.5
+    ],
+    "NoAI": null,
+    "OnGround": 1,
+    "Motion": [
+      0.0,
+      -0.0784000015258789,
+      0.0
+    ],
+    "Health": 14.0,
+    "Attributes": [
+      {
+        "Base": 0.08,
+        "Name": "forge:entity_gravity"
+      },
+      {
+        "Base": 0.0,
+        "Name": "forge:step_height_addition"
+      },
+      {
+        "Base": 0.29,
+        "Name": "minecraft:generic.movement_speed"
+      }
+    ],
+    "PersistenceRequired": 1,
+    "NoGravity": null,
+    "Invulnerable": 0,
+    "uuidString": "d02514a6-119f-4c48-9de3-dcfb695f936b"
+  },
+  "routeFullChunkGroundAndHeadroom": [
+    {
+      "x": -4,
+      "z": 0,
+      "cells": [
+        "minecraft:stone",
+        "minecraft:air",
+        "minecraft:air",
+        "minecraft:air"
+      ]
+    },
+    {
+      "x": -3,
+      "z": 0,
+      "cells": [
+        "minecraft:stone",
+        "minecraft:air",
+        "minecraft:air",
+        "minecraft:air"
+      ]
+    },
+    {
+      "x": -2,
+      "z": 0,
+      "cells": [
+        "minecraft:stone",
+        "minecraft:air",
+        "minecraft:air",
+        "minecraft:air"
+      ]
+    },
+    {
+      "x": -1,
+      "z": 0,
+      "cells": [
+        "minecraft:stone",
+        "minecraft:air",
+        "minecraft:air",
+        "minecraft:air"
+      ]
+    },
+    {
+      "x": 0,
+      "z": 0,
+      "cells": [
+        "minecraft:stone",
+        "minecraft:air",
+        "minecraft:air",
+        "minecraft:air"
+      ]
+    }
+  ]
+}
