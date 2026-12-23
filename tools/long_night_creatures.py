@@ -16,7 +16,7 @@ MODELS = {
     "werewolf": ("Werewolf", "狼人", "574b44 9e8174 282326 795750 c8aa51", 122, "pounce",33, 17, "Werewolf lunges", "狼爪扑落"),
     "mimic": ("Mimic", "拟声者", "604332 9c7959 29201f 877064 e2b68b", 171, "dig",27, 22, "Mimic rasps", "拟声者哑鸣"),
     "night_hag": ("Night Hag", "夜婆", "3a3d52 92828f 22202d 56546c c4abc0", 230, "bow",29, 28, "Hag spits a curse", "夜婆低咒"),
-    "drowner": ("Drowner", "水鬼", "3c5d55 7c9d83 222f30 5f6d7b 99c078", 137, "acid",24, 18, "Water breaks", "浅水翻响"),
+    "drowner": ("Drowner", "水鬼", "3c5d55 7c9d83 222f30 5f6d7b 99c078", 137, "acid",24, 18, "Drowner swipes", "水鬼挥击"),
     "shriek_wraith": ("Shrieking Revenant", "尖啸亡灵", "494d4e c0b5a0 28272b 615c65 cfaa9c", 262, "veil",31, 30, "A hollow shriek", "空腔尖啸"),
 }
 ZERO = [0,0,0]

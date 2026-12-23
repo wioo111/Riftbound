@@ -110,7 +110,7 @@ for lang,strings in {
         'riftstrata.bearing.right':('右侧俯冲','Dive right'),
         'riftstrata.bearing.above':('上方俯冲','Dive above'),
         'item.riftstrata.sky_lure':('引空哨','Sky Lure'),
-        'item.riftstrata.rift_fin':("裂隙鳐鳍", "Rift Ray Fin"),
+        'item.riftstrata.rift_fin':("裂隙鳐鳍", "Prismatic Fin"),
         'entity.riftstrata.ray_pup':('幼鳐','Ray Pup'),
         'riftstrata.lure.peaceful':('和平难度下无法召唤裂隙鳐','Cannot summon in Peaceful'),
         'riftstrata.lure.sky':('需要露天场地和足够的起飞空间','Find a clear launch area under open sky'),
