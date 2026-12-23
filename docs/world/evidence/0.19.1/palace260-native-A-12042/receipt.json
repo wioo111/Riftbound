@@ -1,0 +1,137 @@
+{
+  "scope": "native new 2029 natural structure generation, controlled actual survival swim; no GUI/no target item positive",
+  "oldMotherRegionAbsent": "r.-7.4.mca",
+  "mods": {
+    "riftstrata-0.19.1-candidate-complete.jar": "12042c9763970c7010fe7d2fe923329f1ea45f0f7e8703c567d734a3ce7c749b",
+    "NEVER-SHIP-palace-loot260-v3.jar": "be937159b5e173484a28bfdc5d5911190b8ab69ad6f5bc9d72cd0dde820c0b27"
+  },
+  "rawSHA": "ad01e47411b8341633694367d5cf56ff9d0f6e9c1b20533cee55d4ed56e789c4",
+  "terminalSHA": "8dcdffb561feaa29a7f6f5a7dda65737d8a795e1d23606d291fabf793bfaf0be",
+  "warmRunnerSHA": "c79a989c2087ccb4b3d3db3d6a1d537efc6f42718a5c6f48ef9087fc3facd1ac",
+  "naturalStructure": {
+    "chunk": [
+      -202,
+      138
+    ],
+    "status": "minecraft:full",
+    "id": "riftstrata:expansion_sunken_palace",
+    "bbox": [
+      -3246,
+      36,
+      2216,
+      -3224,
+      47,
+      2234
+    ]
+  },
+  "originalLootTable": "riftstrata:chests/wilderness/palace",
+  "originalLootSeed": 3789610945663976405,
+  "savedBarrel": {
+    "keepPacked": 0,
+    "x": -3243,
+    "y": 42,
+    "Items": [],
+    "z": 2226,
+    "id": "minecraft:barrel"
+  },
+  "savedBarrelChunkStatus": "minecraft:full",
+  "actualSavedPlayer": {
+    "uuid": "6b458fee-ded2-4a59-80be-c3617df4e275",
+    "playerNBT_SHA": "d46000ae2c814ef910ad78fba503fe23afda80414850b64ae089727a7f02d57a",
+    "position": [
+      -3221.5,
+      63.0,
+      2229.5
+    ],
+    "health": 20.0,
+    "air": 300,
+    "inventory": [
+      {
+        "Slot": 3,
+        "id": "minecraft:coast_armor_trim_smithing_template",
+        "Count": 2
+      },
+      {
+        "Slot": 4,
+        "id": "minecraft:lapis_lazuli",
+        "Count": 2
+      },
+      {
+        "Slot": 5,
+        "id": "minecraft:gold_nugget",
+        "Count": 5
+      },
+      {
+        "Slot": 6,
+        "id": "minecraft:iron_ingot",
+        "Count": 1
+      },
+      {
+        "Slot": 7,
+        "id": "minecraft:emerald",
+        "Count": 7
+      },
+      {
+        "Slot": 8,
+        "id": "minecraft:iron_nugget",
+        "Count": 10
+      },
+      {
+        "Slot": 100,
+        "id": "minecraft:iron_boots",
+        "Count": 1,
+        "tag": {
+          "Damage": 0
+        }
+      },
+      {
+        "Slot": 101,
+        "id": "minecraft:iron_leggings",
+        "Count": 1,
+        "tag": {
+          "Damage": 0
+        }
+      },
+      {
+        "Slot": 102,
+        "id": "minecraft:iron_chestplate",
+        "Count": 1,
+        "tag": {
+          "Damage": 0
+        }
+      },
+      {
+        "Slot": 103,
+        "id": "minecraft:iron_helmet",
+        "Count": 1,
+        "tag": {
+          "Damage": 0
+        }
+      }
+    ]
+  },
+  "route": {
+    "originalEquipmentOnly": true,
+    "waterBreathingPotion": false,
+    "legs": 5,
+    "minAir": 42,
+    "start": [
+      -3222,
+      63,
+      2229
+    ],
+    "return": [
+      -3222,
+      63,
+      2229
+    ],
+    "targetDrownedHeart": false
+  },
+  "dims": [
+    "DIM-1",
+    "DIM1",
+    "Wild275Synthetic",
+    "far_rift"
+  ],
+  "exit0": true
+}
