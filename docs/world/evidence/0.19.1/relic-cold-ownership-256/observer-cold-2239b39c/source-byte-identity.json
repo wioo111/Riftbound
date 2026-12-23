@@ -1,0 +1,7 @@
+{
+  "exact_original_observer_jar_sha256": "2239b39c5b943b60ef8a8c2fee9556b698f20a84afcd128267ed501486675969",
+  "reconstructed_source_sha256": "2ceb86bf78c3fdee7b10f1b47d13fe3b6eb39e1b51b5cffae052e16dc15a655b",
+  "all_recompiled_remapped_class_bytes_identical": {
+    "privateqa/relic256/Relic256.class": "9655caafb10a3f1857c7994ce3c20e37d2600b0045dfc0ebb807e34a73ba1bb8"
+  }
+}
