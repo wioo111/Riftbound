@@ -1,0 +1,12 @@
+{
+  "base": "f97308a819bd79840039d7ada2721fee7df114bf25a62efd8e366e65e703fcd4",
+  "candidate": "a04452cebb2eb71cd576d739cd060e0bd30f100b97df87ab9d51bb6fe7aa4e9b",
+  "changed": {
+    "assets/riftstrata/lang/en_us.json": "be4465052c146fb285d86c3076fbec5853368fb7611efa70ce0fa378f4a5d02a",
+    "assets/riftstrata/lang/zh_cn.json": "e2696c91103286b978b2ac8b70efeb14831394e2707b43c6ae4e5756875a047f",
+    "data/riftstrata/structures/abyss/thermal_living.nbt": "3667c6c3781779c7ba385e8519f6c16f2949fc0db3d300362855a3ce63724741",
+    "data/riftstrata/structures/abyss/trench_living.nbt": "4a6cbb94d3c68842803f69ce53952d3c9024cc46a494712cb101aa66507c1d98"
+  },
+  "template_core": "baseline generator + approved stonework and archaeology overlay reproduced exact production raw NBT; candidate overlays then exact raw NBT original with only two translated third-line buoy sign strings replaced on front/back faces; every block, loot table, archaeology, dimension unchanged",
+  "runtime": "not yet launched"
+}
