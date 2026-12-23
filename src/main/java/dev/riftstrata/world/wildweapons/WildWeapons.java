@@ -70,6 +70,9 @@ public final class WildWeapons {
         integration = java.util.Objects.requireNonNull(behavior);
     }
 
+    /** Utility magic uses the existing efficiency and echo enchantment category. */
+    public static boolean isUtilityStaff(Item item) { return item instanceof WildWeaponItems.DeepWell; }
+
     private WildWeapons() {}
     private static RegistryObject<Item> item(String id, Supplier<? extends Item> factory) { return ITEMS.register(id, factory); }
 

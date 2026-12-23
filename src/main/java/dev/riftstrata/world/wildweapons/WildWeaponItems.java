@@ -25,7 +25,7 @@ final class WildWeaponItems {
             // Vanilla owns ammo loading, durability, enchantments, launch spread and firework handling.
             if (level.isClientSide() || !isCharged(player.getItemInHand(hand))) return super.use(level, player, hand);
             var previous = WildWeaponCombat.NIGHTWATCH_SHOOTER.get();
-            WildWeaponCombat.NIGHTWATCH_SHOOTER.set(player);
+            WildWeaponCombat.NIGHTWATCH_SHOOTER.set(WildWeaponCombat.beginVolley(player));
             try { return super.use(level, player, hand); }
             finally {
                 if (previous == null) WildWeaponCombat.NIGHTWATCH_SHOOTER.remove();
