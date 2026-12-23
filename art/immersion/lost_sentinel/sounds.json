@@ -1,0 +1,38 @@
+{
+  "lost_sentinel.plate": {
+    "subtitle": "subtitles.riftstrata.lost_sentinel.plate",
+    "sounds": [
+      "riftstrata:entity/lost_sentinel/plate"
+    ]
+  },
+  "lost_sentinel.cloth": {
+    "subtitle": "subtitles.riftstrata.lost_sentinel.cloth",
+    "sounds": [
+      "riftstrata:entity/lost_sentinel/cloth"
+    ]
+  },
+  "lost_sentinel.alert": {
+    "subtitle": "subtitles.riftstrata.lost_sentinel.alert",
+    "sounds": [
+      "riftstrata:entity/lost_sentinel/alert"
+    ]
+  },
+  "lost_sentinel.strike": {
+    "subtitle": "subtitles.riftstrata.lost_sentinel.strike",
+    "sounds": [
+      "riftstrata:entity/lost_sentinel/strike"
+    ]
+  },
+  "lost_sentinel.hurt": {
+    "subtitle": "subtitles.riftstrata.lost_sentinel.hurt",
+    "sounds": [
+      "riftstrata:entity/lost_sentinel/hurt"
+    ]
+  },
+  "lost_sentinel.death": {
+    "subtitle": "subtitles.riftstrata.lost_sentinel.death",
+    "sounds": [
+      "riftstrata:entity/lost_sentinel/death"
+    ]
+  }
+}
