@@ -1202,9 +1202,5 @@
   "riftstrata.blood_ambience.cursed_lantern": [
     "入夜后，青灯底下传来低鸣。",
     "After dark, a low hum rises from the blue lantern."
-  ],
-  "riftstrata.prism.wait_for_terrain": [
-    "前方地形尚未载入，走近些再试。",
-    "Terrain ahead is still loading. Move closer and try again."
   ]
 }
