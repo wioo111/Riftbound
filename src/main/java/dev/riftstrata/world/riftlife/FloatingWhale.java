@@ -82,7 +82,16 @@ public final class FloatingWhale extends PathfinderMob implements GeoEntity {
         if (!isAlive() || hurtTime > 0 || bodyScale() < .8F || entityData.get(BREATHING)
                 || velocity.horizontalDistanceSqr() < .0004 || lastClearance == null
                 || tickCount >= clearanceUntil || lastClearance.distanceToSqr(position()) >= .36) return Optional.empty();
-        return Optional.of(position().add(velocity.normalize().scale(-3.0 * bodyScale())).add(0, .8, 0));
+        // The old y+.8 trailing point was inside the adult core at diagonal headings.
+        // Keep the same short trailing distance, but below the model's hanging belly
+        // cues and the native collision hull; each butterfly still checks its swept route.
+        Vec3 trail=position().add(velocity.normalize().scale(-3.0 * bodyScale())).add(0,-.8*bodyScale(),0);
+        // Vertical motion must not move the nominal under-belly cue back through the body.
+        trail=new Vec3(trail.x,getY()-.8*bodyScale(),trail.z);
+        var air=BlockPos.containing(trail);
+        if(!level().hasChunkAt(air)||level().isOutsideBuildHeight(air)
+                || !level().getBlockState(air).isAir() || !level().getFluidState(air).isEmpty())return Optional.empty();
+        return Optional.of(trail);
     }
     @Override protected SoundEvent getAmbientSound() { return null; } // explicit staggered cruise call
     @Override protected SoundEvent getHurtSound(DamageSource source) { return WhaleSounds.HURT.get(); }

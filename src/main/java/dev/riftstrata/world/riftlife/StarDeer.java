@@ -137,8 +137,12 @@ public final class StarDeer extends PathfinderMob implements GeoEntity {
         }
     }
     private final class DrinkAtBank extends Goal {
-        private BlockPos bank;
-        private long next, started;
+        private static final int RADIUS=6, SIDE=RADIUS*2+1, SAMPLES=32;
+        private BlockPos bank,stand;
+        private net.minecraft.world.level.pathfinder.Path approachPath;
+        private long next, started, approachUntil;
+        private int probeCursor;
+        private boolean approaching;
         DrinkAtBank(){setFlags(java.util.EnumSet.of(Flag.MOVE,Flag.LOOK));}
         private boolean safe(){return onGround()&&!isInWaterOrBubble()&&!threatened();}
         @Override public boolean canUse(){
@@ -147,14 +151,60 @@ public final class StarDeer extends PathfinderMob implements GeoEntity {
             next=now+90+Math.floorMod(getId(),19);
             if(!safe())return false;
             BlockPos feet=blockPosition();
-            if(!level().hasChunkAt(feet)||!level().getBlockState(feet.below()).is(Blocks.MOSS_BLOCK))return false;
-            for(Direction d:Direction.Plane.HORIZONTAL){
-                BlockPos adjacent=feet.relative(d);
-                if(drinkable(adjacent)){bank=adjacent;return true;}
-                // A natural source is contained below the dry moss bank, not spilling over it.
-                if(drinkable(adjacent.below())){bank=adjacent.below();return true;}
+            bank=null;stand=null;approachPath=null;approaching=false;
+            if(level().hasChunkAt(feet)&&level().getBlockState(feet.below()).is(Blocks.MOSS_BLOCK)){
+                for(Direction d:Direction.Plane.HORIZONTAL){
+                    BlockPos adjacent=feet.relative(d);
+                    if(drinkable(adjacent)){bank=adjacent;return true;}
+                    // A natural source is contained below the dry moss bank, not spilling over it.
+                    if(drinkable(adjacent.below())){bank=adjacent.below();return true;}
+                }
+            }
+            return findNearbyBank(feet);
+        }
+        private boolean findNearbyBank(BlockPos feet){
+            // At most 32 candidate cells per existing probe; rotate deterministically
+            // through the same-height and one-lower layers. No distant pool registry.
+            int area=SIDE*SIDE, total=2*area;
+            int first=Math.floorMod(probeCursor+getId()*17,total);
+            probeCursor=(probeCursor+SAMPLES)%total;
+            for(int i=0;i<SAMPLES;i++){
+                int sample=(first+i*17)%total;
+                int plane=sample%area,dx=plane%SIDE-RADIUS,dz=plane/SIDE-RADIUS;
+                if(dx*dx+dz*dz>RADIUS*RADIUS)continue;
+                var source=feet.offset(dx,-(sample/area),dz);
+                if(!drinkable(source)||!level().getFluidState(source).isSource())continue;
+                BlockPos best=null;
+                for(Direction dir:Direction.Plane.HORIZONTAL){
+                    var neighbor=source.relative(dir);
+                    for(int dy=0;dy<=1;dy++){
+                        var candidate=neighbor.above(dy);
+                        if(candidate.distSqr(feet)>RADIUS*RADIUS || !dryBank(candidate))continue;
+                        if(best==null||candidate.distSqr(feet)<best.distSqr(feet))best=candidate;
+                    }
+                }
+                if(best==null)continue;
+                // At most one stock navigation plan in a probe, and only a short fully
+                // loaded route. A blocked candidate can be reconsidered on a later probe.
+                var path=getNavigation().createPath(best,0);
+                if(path==null||!path.canReach()||path.getNodeCount()>16)return false;
+                for(int j=0;j<path.getNodeCount();j++){
+                    var node=path.getNode(j).asBlockPos();
+                    if(!level().hasChunkAt(node)||!level().hasChunkAt(node.below())
+                            ||node.distSqr(feet)>64||!level().getFluidState(node).isEmpty())return false;
+                }
+                stand=best.immutable();bank=source.immutable();approachPath=path;approaching=true;
+                return true;
             }
             return false;
+        }
+        private boolean dryBank(BlockPos p){
+            var floor=p.below();
+            if(level().isOutsideBuildHeight(floor)||!level().hasChunkAt(p)||!level().hasChunkAt(floor)
+                    ||!level().getBlockState(floor).is(Blocks.MOSS_BLOCK)
+                    ||!level().getFluidState(p).isEmpty())return false;
+            var body=getBoundingBox().move(Vec3.atBottomCenterOf(p).subtract(position()));
+            return RiftLifeSpawn.loaded(level(),body)&&level().noCollision(StarDeer.this,body);
         }
         private boolean drinkable(BlockPos water){
             var below=water.below();
@@ -166,12 +216,25 @@ public final class StarDeer extends PathfinderMob implements GeoEntity {
                     && level().getBlockState(above).getCollisionShape(level(),above).isEmpty();
         }
         @Override public void start(){
+            if(approaching){
+                approachUntil=level().getGameTime()+90;
+                if(!getNavigation().moveTo(approachPath,.76))approachUntil=level().getGameTime();
+                return;
+            }
+            beginDrink();
+        }
+        private void beginDrink(){
+            approaching=false;approachPath=null;
             started=level().getGameTime(); getNavigation().stop();
             float yaw=(float)Math.toDegrees(Math.atan2(bank.getZ()+.5-getZ(),bank.getX()+.5-getX()))-90;
             setYRot(yaw);setYBodyRot(yaw);setYHeadRot(yaw);
             entityData.set(DRINK_START,started);
         }
         @Override public boolean canContinueToUse(){
+            if(approaching) return bank!=null&&stand!=null&&level().getGameTime()<approachUntil
+                    && !isInWaterOrBubble()&&!threatened()&&drinkable(bank)
+                    && level().getFluidState(bank).isSource()&&dryBank(stand)
+                    && (blockPosition().equals(stand) || (getNavigation().getPath()==approachPath&&!getNavigation().isDone()));
             return bank!=null && level().getGameTime()-started<40 && drinkable(bank) && safe()
                  && level().hasChunkAt(blockPosition().below())
                  && level().getBlockState(blockPosition().below()).is(Blocks.MOSS_BLOCK)
@@ -180,6 +243,10 @@ public final class StarDeer extends PathfinderMob implements GeoEntity {
         }
         @Override public void tick(){
             if(!(level() instanceof ServerLevel server))return;
+            if(approaching){
+                if(blockPosition().equals(stand)&&safe()&&dryBank(stand))beginDrink();
+                return;
+            }
             long age=level().getGameTime()-started;
             if(age==12||age==24){
                 accent("drink",.36f);
@@ -189,7 +256,10 @@ public final class StarDeer extends PathfinderMob implements GeoEntity {
             if(age==31)accent("antler",.22f);
         }
         @Override public boolean requiresUpdateEveryTick(){return true;}
-        @Override public void stop(){bank=null;entityData.set(DRINK_START,-1L);}
+        @Override public void stop(){
+            if(approaching&&getNavigation().getPath()==approachPath)getNavigation().stop();
+            bank=null;stand=null;approachPath=null;approaching=false;entityData.set(DRINK_START,-1L);
+        }
     }
 
     /** Optional flavor: the moss under the animal is never consumed or replaced. */
