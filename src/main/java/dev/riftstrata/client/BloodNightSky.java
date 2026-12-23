@@ -1,6 +1,10 @@
 package dev.riftstrata.client;
 
 import com.mojang.blaze3d.systems.RenderSystem;
+import com.mojang.blaze3d.platform.NativeImage;
+import net.minecraft.client.renderer.texture.DynamicTexture;
+import net.minecraft.server.packs.resources.ResourceManagerReloadListener;
+import net.minecraftforge.client.event.RegisterClientReloadListenersEvent;
 import com.mojang.blaze3d.vertex.BufferUploader;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.blaze3d.vertex.Tesselator;
@@ -26,6 +30,8 @@ import net.minecraftforge.fml.common.Mod;
 @Mod.EventBusSubscriber(modid = Riftstrata.ID, value = Dist.CLIENT)
 public final class BloodNightSky {
     private static final ResourceLocation MOON = new ResourceLocation("textures/environment/moon_phases.png");
+    private static final ResourceLocation MASK = new ResourceLocation(Riftstrata.ID, "dynamic/blood_moon_mask");
+    private static volatile boolean maskReady;
     private static ClientLevel world;
     private static int owner;
     private static long expires;
@@ -34,6 +40,54 @@ public final class BloodNightSky {
     private static long changedAt;
 
     private BloodNightSky() {}
+
+    /** Vanilla's moon atlas has an opaque nearly black background. Use the
+     * current resource pack atlas, subtract its unlit phase, and draw only the
+     * lit moon pixels. No duplicated vanilla texture or per-frame conversion. */
+    @Mod.EventBusSubscriber(modid = Riftstrata.ID, value = Dist.CLIENT, bus = Mod.EventBusSubscriber.Bus.MOD)
+    public static final class MaskReload {
+        @SubscribeEvent public static void register(RegisterClientReloadListenersEvent event) {
+            event.registerReloadListener((ResourceManagerReloadListener) resources -> {
+                maskReady = false;
+                try (var stream = resources.open(MOON); NativeImage moon = NativeImage.read(stream)) {
+                    int width = moon.getWidth(), height = moon.getHeight();
+                    if (width < 4 || height < 2 || width % 4 != 0 || height % 2 != 0) return;
+                    NativeImage out = new NativeImage(width, height, false);
+                    try {
+                        int w = width / 4, h = height / 2;
+                        for (int y = 0; y < height; y++) for (int x = 0; x < width; x++) {
+                            int pixel = moon.getPixelRGBA(x,y);
+                            int baseline = moon.getPixelRGBA(x % w,h + y % h);
+                            int amount = Math.min(255, Math.max(0, (luma(pixel) - luma(baseline) - 4) * 255 / 75));
+                            amount = amount * (pixel >>> 24) / 255;
+                            out.setPixelRGBA(x,y,(amount << 24) | 0x00FFFFFF);
+                        }
+                    } catch (RuntimeException failure) {
+                        out.close();
+                        throw failure;
+                    }
+                    Runnable apply = () -> {
+                        DynamicTexture texture = null;
+                        try {
+                            texture = new DynamicTexture(out);
+                            Minecraft.getInstance().getTextureManager().register(MASK, texture);
+                            maskReady = true;
+                        } catch (RuntimeException failure) {
+                            if (texture != null) texture.close(); else out.close();
+                            com.mojang.logging.LogUtils.getLogger().warn("Unable to register blood moon mask",failure);
+                        }
+                    };
+                    if (RenderSystem.isOnRenderThread()) apply.run(); else RenderSystem.recordRenderCall(apply::run);
+                } catch (java.io.IOException | RuntimeException failure) {
+                    com.mojang.logging.LogUtils.getLogger().warn("Unable to prepare blood moon mask",failure);
+                }
+            });
+        }
+    }
+
+    private static int luma(int abgr) {
+        return (54 * (abgr & 255) + 183 * ((abgr >>> 8) & 255) + 19 * ((abgr >>> 16) & 255) + 128) >>> 8;
+    }
 
     public static void accept(BloodNightNetwork.View view) {
         var client = Minecraft.getInstance();
@@ -81,7 +135,7 @@ public final class BloodNightSky {
         if (!current(client) || event.getCamera().getFluidInCamera() != net.minecraft.world.level.material.FogType.NONE)
             return;
         float alpha = strength(event.getPartialTick());
-        if (alpha <= .002f) return;
+        if (alpha <= .002f || !maskReady) return;
         var poses = event.getPoseStack();
         poses.pushPose();
         var previous = RenderSystem.getShaderColor().clone();
@@ -96,7 +150,7 @@ public final class BloodNightSky {
             RenderSystem.defaultBlendFunc();
             RenderSystem.depthMask(false);
             RenderSystem.setShader(GameRenderer::getPositionTexShader);
-            RenderSystem.setShaderTexture(0, MOON);
+            RenderSystem.setShaderTexture(0, MASK);
             RenderSystem.setShaderColor(1f, .2f, .22f, alpha * .84f);
             buffer.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX);
             buffer.vertex(matrix, -20f, -100f, 20f).uv(u + .25f, v + .5f).endVertex();
