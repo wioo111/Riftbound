@@ -201,7 +201,7 @@
   ],
   "riftstrata.sky_whale.summon.interrupted": [
     "巨鲸未能现身。留在原位置十八格内，保持平台和上空畅通。望远镜未消耗。",
-    "The whale could not appear. Stay within eighteen blocks of the original spot and keep the platform and sky clear. Your spyglass was not consumed."
+    "Spyglass kept. Stay within 18 blocks of the start; keep platform and sky clear."
   ],
   "riftstrata.matriarch.busy": [
     "共振正在准备、进行或冷却。紫水晶碎片未消耗。",
@@ -209,11 +209,11 @@
   ],
   "riftstrata.matriarch.interrupted": [
     "共振中断。留在距离巨窟中央不到十五格的位置，保持晶簇和中央空地完整。碎片未消耗。",
-    "The resonance stopped. Stay less than fifteen blocks from the cavern center and keep the crystal markers and central clearing intact. Your shard was not consumed."
+    "Shard kept. Stay under 15 blocks from center; keep crystals and clearing intact."
   ],
   "riftstrata.wall.unavailable": [
-    "血肉墙未能现身。主手拿好恶魂之泪，站在原岸块四格内，保持熔岩通道畅通。泪未消耗。",
-    "The Wall of Flesh could not appear. Keep the tear in your main hand, stay within four blocks of the original shore, and keep the lava passage clear. The tear was not consumed."
+    "恶魂之泪未耗。主手持泪，站稳在原岸四格内，疏通熔岩道。",
+    "Tear kept. Main hand; stand within 4 blocks of start shore; clear lava lane."
   ],
   "riftstrata.wyrm.call.spectator": [
     "退出旁观模式再吹响深渊螺号。",
@@ -1274,5 +1274,9 @@
   "riftstrata.observatory.not_fitting": [
     "未合",
     "unfit"
+  ],
+  "riftstrata.far_rift.entered": [
+    "已到裂隙彼岸。用碎片返回；若丢了，回到这里，空主手潜行右键地面。",
+    "Return with a shard. Lost it? Here, sneak-use ground with empty main hand."
   ]
 }

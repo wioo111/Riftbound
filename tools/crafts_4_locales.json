@@ -2,7 +2,7 @@
   "zh_cn": {
     "item.riftstrata.charged_prism": "充能棱晶",
     "item.riftstrata.storm_compass": "雷暴指南针",
-    "riftstrata.storm.guide": "雷雨里立根露天避雷针，底座侧面挂框，给框上方遮雨。放入紫水晶碎片或普通指南针。",
+    "riftstrata.storm.guide": "露天立避雷针，底座侧挂遮雨物品框，放入紫水晶碎片或未绑定指南针。",
     "riftstrata.storm.omen": "蓝白电弧正聚拢",
     "riftstrata.storm.active": "雷暴已在此聚成",
     "riftstrata.storm.pulse": "雷纹凝亮，五秒后放电",
@@ -20,7 +20,7 @@
   "en_us": {
     "item.riftstrata.charged_prism": "Charged Prism",
     "item.riftstrata.storm_compass": "Storm Compass",
-    "riftstrata.storm.guide": "Set a lightning rod under open sky. Hang a sheltered frame beside the base, then add a shard or an unbound compass.",
+    "riftstrata.storm.guide": "Rod under open sky. Roofed frame by base: amethyst shard or unbound compass.",
     "riftstrata.storm.omen": "Blue-white arcs are gathering",
     "riftstrata.storm.active": "The storm has gathered here",
     "riftstrata.storm.pulse": "The arc brightens. Strike in five seconds",
