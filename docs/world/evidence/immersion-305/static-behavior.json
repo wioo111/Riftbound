@@ -1,0 +1,21 @@
+{
+  "old_far_rift_spawn_byte_equal": true,
+  "old_far_rift_spawn_sha256": "6b39854b364b17269d7e508372590d792e7a3baf502642fcb0647c1f160907de",
+  "new_passive_corruption_spawn": {
+    "type": "forge:add_spawns",
+    "biomes": [
+      "riftstrata:corruption"
+    ],
+    "spawners": {
+      "type": "riftstrata:rock_shell",
+      "weight": 1,
+      "minCount": 1,
+      "maxCount": 1
+    }
+  },
+  "original_damage_guard_source_intact": true,
+  "environment_posture_no_guard_refresh": true,
+  "new_native_natural_spawn": "NOT_RUN",
+  "new_native_digging_link": "NOT_RUN",
+  "particle_only_no_block_or_entity_writes": true
+}

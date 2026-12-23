@@ -347,41 +347,106 @@ def whale():
     r.output()
 
 def rock_shell():
-    r = Rig('rock_shell',2.2,1.7)
+    r=Rig('rock_shell',2.2,1.7,256)
     r.bone('root',[0,0,0])
-    r.bone('carapace',[0,5,0],'root')
-    r.box('carapace',[-6,3,-8],[12,6,16],'slate')
-    r.box('carapace',[-5,7,-7],[10,4,14],'shard')
-    r.box('carapace',[-3,10,-5],[6,3,10],'slate')
-    for side in [-1,1]:
-        r.box('carapace',[side*4-1,8,-6],[2,1,12],'vein',[0,side*10,0])
+    r.bone('carapace',[0,4,0],'root')
+    mineral=[];lichen=[];dense=[]
+    def marked(bone,origin,size,color,group,rotation=None):
+        r.box(bone,origin,size,color,rotation)
+        u,v=r.bones[bone]['cubes'][-1]['uv']; w,h,d=size
+        group.append((u,v,2*(w+d),h+d))
+    # Actual low rock hull: irregular overlapping slabs, displaced edges,
+    # chunky fracture on the right and sloping broad dorsal mantle.
+    r.box('carapace',[-7,3,-9],[14,6,18],'slate')
+    r.box('carapace',[-7,7,-8],[10,4,12],'shard',[0,-7,-5],[0,7,0])
+    r.box('carapace',[-3,8,-4],[10,4,12],'slate',[0,11,7],[0,8,0])
+    r.box('carapace',[-5,10,-7],[9,3,9],'slate',[5,13,-8],[0,10,0])
+    r.box('carapace',[1,10,1],[6,3,7],'shard',[-11,-12,9],[1,10,1])
+    # Chunk-like overhanging lips conceal the tucked head and legs.
+    r.box('carapace',[-7,3,-10],[14,3,4],'slate')
+    r.box('carapace',[-8,4,-5],[3,4,12],'slate',[0,0,-8])
+    r.box('carapace',[5,4,-7],[3,4,14],'shard',[0,0,7])
+    r.box('carapace',[-7,3,6],[14,3,4],'slate')
+    # Thin fracture seams interrupt the stony plates without turning them into armor stripes.
+    marked('carapace',[3,10,-3],[1,2,5],'vein',mineral,[0,-15,24])
+    marked('carapace',[5,7,2],[2,3,2],'tip',mineral,[7,20,8])
+    marked('carapace',[-1,10,5],[1,2,3],'vein',mineral,[14,0,-18])
+    r.bone('moss_growth',[-4,11,1],'carapace')
+    marked('moss_growth',[-6,10,-2],[4,2,5],'slate',lichen,[0,-8,0])
+    marked('moss_growth',[-6,11,3],[4,2,4],'slate',dense,[0,15,-6])
+    marked('moss_growth',[-5,12,1],[1,3,1],'slate',lichen,[0,0,-12])
+    marked('moss_growth',[-4,13,1],[3,1,2],'slate',lichen,[0,20,18])
+    marked('moss_growth',[-3,12,4],[1,3,1],'slate',dense,[0,0,17])
+    marked('moss_growth',[-4,14,4],[3,1,1],'slate',dense,[0,-12,-24])
+    # Skin is finer, darker and flexible; no stone plates on the face.
     r.bone('beak',[0,5,-6],'root')
-    r.box('beak',[-3,3,-12],[6,4,6],'joint')
-    r.box('beak',[-2,4,-13],[4,2,3],'shard')
-    r.box('beak',[-3,6,-11],[6,1,1],'eye')
+    r.box('beak',[-2,3,-10],[4,4,5],'chitin')
+    r.box('beak',[-3,4,-13],[6,4,5],'joint')
+    r.box('beak',[-2,3,-14],[4,2,3],'hide')
+    for side in (-1,1):r.box('beak',[min(side*2,side*3),6,-12],[1,1,2],'eye')
     r.bone('tail',[0,5,7],'root')
-    r.box('tail',[-2,3,7],[4,3,4],'shard')
-    r.box('tail',[-1,3,10],[2,2,3],'slate')
-    walk={'carapace.position':loop(24,[0,0,0],[0,.55,0]), 'tail':loop(24,[0,0,0],[0,10,0],[0,-10,0])}
-    # Bedrock-space hull is z=-8..8; stow the beak and tail behind
-    # both rim faces with a half-model-unit margin. The walk/idle rig is unchanged.
-    guard={'carapace.position':loop(12,[0,-2,0],[0,-2,0]),
-           'beak.position':loop(12,[0,0,5.5],[0,0,5.5]),
-           'tail.position':loop(12,[0,0,-5.5],[0,0,-5.5])}
+    r.box('tail',[-2,3,7],[4,3,4],'chitin')
+    r.box('tail',[-1,3,11],[2,2,2],'hide')
+    walk={'carapace.position':loop(24,[0,0,0],[0,.55,0]),'tail':loop(24,[0,0,0],[0,10,0],[0,-10,0]),
+          'moss_growth':loop(24,[0,0,0],[2,0,3],[-2,0,-3]),'beak':loop(24,[0,0,0],[2,4,0],[-2,-4,0])}
+    # Keep every articulated part inside the solid lowered hull during the
+    # finished pose, using the same names as the existing hurt/death motions.
+    guard={'carapace.position':loop(12,[0,-2.7,0],[0,-2.7,0]),
+           'beak.position':loop(12,[0,-1.2,6.2],[0,-1.2,6.2]),
+           'tail.position':loop(12,[0,-1.2,-5.4],[0,-1.2,-5.4]),
+           'moss_growth':loop(12,[0,0,0],[1,0,-1])}
+    tuck={'carapace.position':{0:[0,0,0],3:[0,-.9,0],8:[0,-2.7,0]},
+          'beak.position':{0:[0,0,0],3:[0,-.5,4.7],8:[0,-1.2,6.2]},
+          'tail.position':{0:[0,0,0],3:[0,-.4,-3],8:[0,-1.2,-5.4]}}
+    rise={'carapace.position':{0:[0,-2.7,0],3:[0,-.6,0],7:[0,.7,0],12:[0,0,0]},
+          'beak.position':{0:[0,-1.2,6.2],3:[0,-1.2,6.2],7:[0,-.6,4],12:[0,0,0]},
+          'tail.position':{0:[0,-1.2,-5.4],4:[0,-1.2,-5.4],8:[0,-.3,-2],12:[0,0,0]},
+          'moss_growth':{0:[0,0,0],3:[0,0,7],6:[0,0,-7],9:[0,0,4],12:[0,0,0]}}
     for side,n in [(-1,'left'),(1,'right')]:
         for z,ln in [(-5,'front'),(5,'back')]:
             name=n+'_'+ln
-            r.bone(name,[side*5,4,z],'root')
-            r.box(name,[side*6-1.5,1,z-2],[3,5,4],'slate')
-            r.box(name,[side*6-1.5,0,z-3],[3,2,4],'joint')
-            amp = 21*side if z>0 else -21*side
+            r.bone(name,[side*5,5,z],'root')
+            r.box(name,[side*5-2,2,z-2],[4,3,4],'chitin')
+            r.box(name,[side*5-2,0,z-2],[4,2,4],'joint')
+            r.box(name,[side*5-2,3,z-2],[4,2,3],'hide')
+            amp=15*side if z>0 else -15*side
             walk[name]=loop(24,[0,0,0],[amp,0,0],[-amp,0,0])
-            guard[name+'.position']=loop(12,[-side*2,1,0],[-side*2,1,0])
-    r.clip('idle',50,{'beak':loop(50,[0,0,0],[7,10,0]),'tail':loop(50,[0,0,0],[0,-10,0])})
+            rest=[-side*2,.45,0]
+            guard[name+'.position']=loop(12,rest,rest)
+            tuck[name+'.position']={0:[0,0,0],3:[-side,.15,0],8:rest}
+            rise[name+'.position']={0:rest,4:[-side*1.5,1.5,0],8:[-side*.5,.5,0],12:[0,0,0]}
+    r.clip('idle',54,{'beak':loop(54,[0,0,0],[5,6,0]),'tail':loop(54,[0,0,0],[0,-7,0]),
+                      'carapace.position':loop(54,[0,0,0],[0,.16,0])})
     r.clip('walk',24,walk)
+    r.clip('tuck',8,tuck,False)
     r.clip('guard',12,guard)
+    r.clip('rise',12,rise,False)
+    # Source-painted mineral and moss masks, with independent tint/coverage bits.
+    from itertools import product
+    def recolor(image,regions,base,clear=False):
+        for u,v,w,h in regions:
+            for j in range(h):
+                for i in range(w):
+                    p=image.getpixel((u+i,v+j))
+                    if not p[3]:continue
+                    delta=((i*11+j*7+i*j)%17)-8
+                    if clear:image.putpixel((u+i,v+j),(0,0,0,0))
+                    else:image.putpixel((u+i,v+j),tuple(max(0,min(255,c+delta)) for c in base)+(p[3],))
+    # Base: cool crystal and patchy low moss. Dense flora is hidden only by
+    # cutout alpha, preserving the stable geometry, UV, and physical dimensions.
+    original=r.texture.copy(); glow=r.glow.copy()
+    for amber,high in product((False,True),repeat=2):
+        im=original.copy(); mask=glow.copy()
+        recolor(im,mineral,(212,155,75) if amber else (106,168,193))
+        recolor(mask,mineral,(248,186,100) if amber else (130,210,239))
+        recolor(im,lichen,(84,116,66))
+        recolor(im,dense,(68,105,70),clear=not high)
+        suffix=('_amber' if amber else '')+('_moss' if high else '')
+        if not suffix:r.texture=im;r.glow=mask
+        else:
+            im.save(ASSETS/f'textures/entity/rock_shell{suffix}.png')
+            mask.save(ASSETS/f'textures/entity/rock_shell{suffix}_glowmask.png')
     r.output()
-
 
 def hound():
     r=Rig('rift_hound',2.7,1.8)
