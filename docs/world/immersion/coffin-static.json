@@ -1,0 +1,31 @@
+{
+  "files": {
+    "geo/coffin_revenant.geo.json": "f177bb80e0364e4ae89b1159991ed88f8f264a8eb75592e9444154aad39f2806",
+    "animations/coffin_revenant.animation.json": "c0a4fb6a575dd0eb9fd8dfd209118ae9ce33cde3ab550e27516e7f8fec8e0c95",
+    "textures/entity/coffin_revenant.png": "1f11e9d07bb0e69799f9b2fd33acd18ee9cdeb056ee0eb7a6f7383a8e1ca5eeb",
+    "textures/entity/coffin_revenant_ash.png": "3943ce15acc44611d4c4a5182802c85c51fa8528a4c096e21b9e7ba70470ebeb",
+    "sounds/wild/coffin_revenant/knock.ogg": "134afa71c2e3ce0e0b5b93b6a1393ad5cc52ceb5cd8ddc2dc42eb02d3fdccf48",
+    "sounds/wild/coffin_revenant/creak.ogg": "82b38b3b8855bf3a5205ba93e0ec3ab44e17cedfe7a6f6de1190b21bcd40dcad",
+    "sounds/wild/coffin_revenant/splinter.ogg": "d6ec8c4e2b3a5a5e0d99d680a047d80d4bad3e4eea5ef310973eee7e774ca5bd"
+  },
+  "bones": 14,
+  "cuboids": 55,
+  "clips": {
+    "idle": 48,
+    "walk": 22,
+    "listen": 16,
+    "action": 18,
+    "attack": 13,
+    "hurt": 9,
+    "death": 19,
+    "break_axe": 44,
+    "break_fire": 44
+  },
+  "ordinary_axe_fire_lid_angles": [
+    19,
+    34,
+    56
+  ],
+  "same_variant_alpha": true,
+  "audio_decoded": 3
+}
