@@ -1,0 +1,31 @@
+{
+  "exit": 0,
+  "status": null,
+  "dims": [
+    "DIM-1",
+    "DIM1",
+    "Thermal33Synthetic",
+    "far_rift"
+  ],
+  "records": [
+    "START survival=true fixture_supplied_turtle_shell=true fixture_supplied_water_breathing_potion=1 initial_position=bell4 teleports_during_route=0",
+    "VANILLA_DRINK bottle=true duration=3600",
+    "NATIVE_CHEST use=CONSUME loot=minecraft:nautilus_shell@1 pos=BlockPos{x=900, y=20, z=-1821}",
+    "PASS completed_moves=40 actual_distance=40.0 wet_ticks=245 min_air=300 hp=20.0 loot=minecraft:nautilus_shell@1 dry_return=true",
+    "READY_FOR_CLEAN_STOP"
+  ],
+  "served_jar_sha": "d51c424a8056191d8e68a8467542e0efccc95787a701b53761ea4fce3413a736",
+  "observer_sha": "e1c3d24c7175148e1d50f684b7b8602838b9eedd5904f1111fbd8a6d49c34f95",
+  "original_untouched": true,
+  "original_loot_table": "riftstrata:chests/abyss/thermal",
+  "chest_unpacked": true,
+  "saved_loot": true,
+  "saved_dry_bell": true,
+  "saved_pose": [
+    899.5,
+    28.0,
+    -1830.5
+  ],
+  "force": [],
+  "raw_sha": "908fb987a703e861dcb1529ab03ff41fdd0abb62690ae45544b8b90395e08945"
+}

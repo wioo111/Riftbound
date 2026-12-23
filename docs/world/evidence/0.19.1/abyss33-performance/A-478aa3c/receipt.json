@@ -1,0 +1,823 @@
+{
+  "arm": "A",
+  "production_sha": "478aa3c0695637aab07b146824f2432bc8c9b3db0d3154571e263b29c93210dd",
+  "source_inventory": "dfee0f1ab46f70a1bf58499ec67313b2ff5e6cd905ffe758ab937f1a4d6b8552",
+  "observer": "4e8911dcd0bd0cbdd3f827afe27c80b94b02ae2576ae27d2811dae0786a405c6",
+  "gen_report": "FULL wall_ns=18532024947 ticking_samples=1 full=9",
+  "generation": {
+    "n": 1,
+    "p50_ms": 686.794655,
+    "p95_ms": 686.794655,
+    "max_ms": 686.794655
+  },
+  "steady": {
+    "n": 200,
+    "p50_ms": 13.068595,
+    "p95_ms": 62.595459,
+    "max_ms": 114.273646
+  },
+  "thermal": {
+    "qualified": false,
+    "seed": -50119,
+    "start": [
+      55,
+      -115
+    ],
+    "origin": [
+      873,
+      15,
+      -1846
+    ],
+    "piece": {
+      "BB": [
+        873,
+        15,
+        -1846,
+        903,
+        67,
+        -1818
+      ],
+      "PosZ": -1846,
+      "PosX": 873,
+      "pool_element": {
+        "location": "riftstrata:abyss/thermal_living",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "element_type": "minecraft:single_pool_element"
+      },
+      "PosY": 15,
+      "rotation": "NONE",
+      "id": "minecraft:jigsaw",
+      "GD": 0,
+      "O": -1,
+      "ground_level_delta": 1,
+      "junctions": []
+    },
+    "full_chunks": 9,
+    "saved_native_kelp_cells": 0,
+    "expected_cells": 59,
+    "expected_stems": 9,
+    "archaeology": {
+      "Properties": {
+        "dusted": "0"
+      },
+      "Name": "minecraft:suspicious_sand"
+    },
+    "stems": [
+      {
+        "local": [
+          4,
+          28,
+          18
+        ],
+        "height": 5,
+        "caps": false,
+        "bodies": 0,
+        "root": {
+          "Name": "minecraft:cobbled_deepslate"
+        },
+        "clearance": {
+          "Properties": {
+            "level": "0"
+          },
+          "Name": "minecraft:water"
+        },
+        "wet": true,
+        "intact": false
+      },
+      {
+        "local": [
+          5,
+          27,
+          18
+        ],
+        "height": 7,
+        "caps": false,
+        "bodies": 0,
+        "root": {
+          "Name": "minecraft:cobbled_deepslate"
+        },
+        "clearance": {
+          "Properties": {
+            "level": "0"
+          },
+          "Name": "minecraft:water"
+        },
+        "wet": true,
+        "intact": false
+      },
+      {
+        "local": [
+          5,
+          27,
+          19
+        ],
+        "height": 5,
+        "caps": false,
+        "bodies": 0,
+        "root": {
+          "Name": "minecraft:cobbled_deepslate"
+        },
+        "clearance": {
+          "Properties": {
+            "level": "0"
+          },
+          "Name": "minecraft:water"
+        },
+        "wet": true,
+        "intact": false
+      },
+      {
+        "local": [
+          6,
+          26,
+          18
+        ],
+        "height": 8,
+        "caps": false,
+        "bodies": 0,
+        "root": {
+          "Name": "minecraft:cobbled_deepslate"
+        },
+        "clearance": {
+          "Properties": {
+            "level": "0"
+          },
+          "Name": "minecraft:water"
+        },
+        "wet": true,
+        "intact": false
+      },
+      {
+        "local": [
+          7,
+          25,
+          18
+        ],
+        "height": 7,
+        "caps": false,
+        "bodies": 0,
+        "root": {
+          "Name": "minecraft:cobbled_deepslate"
+        },
+        "clearance": {
+          "Properties": {
+            "level": "0"
+          },
+          "Name": "minecraft:water"
+        },
+        "wet": true,
+        "intact": false
+      },
+      {
+        "local": [
+          8,
+          24,
+          18
+        ],
+        "height": 6,
+        "caps": false,
+        "bodies": 0,
+        "root": {
+          "Name": "minecraft:cobbled_deepslate"
+        },
+        "clearance": {
+          "Properties": {
+            "level": "0"
+          },
+          "Name": "minecraft:water"
+        },
+        "wet": true,
+        "intact": false
+      },
+      {
+        "local": [
+          10,
+          22,
+          19
+        ],
+        "height": 6,
+        "caps": false,
+        "bodies": 0,
+        "root": {
+          "Name": "minecraft:cobbled_deepslate"
+        },
+        "clearance": {
+          "Properties": {
+            "level": "0"
+          },
+          "Name": "minecraft:water"
+        },
+        "wet": true,
+        "intact": false
+      },
+      {
+        "local": [
+          15,
+          17,
+          19
+        ],
+        "height": 7,
+        "caps": false,
+        "bodies": 0,
+        "root": {
+          "Name": "minecraft:cobbled_deepslate"
+        },
+        "clearance": {
+          "Properties": {
+            "level": "0"
+          },
+          "Name": "minecraft:water"
+        },
+        "wet": true,
+        "intact": false
+      },
+      {
+        "local": [
+          18,
+          14,
+          18
+        ],
+        "height": 8,
+        "caps": false,
+        "bodies": 0,
+        "root": {
+          "Name": "minecraft:deepslate_tiles"
+        },
+        "clearance": {
+          "Properties": {
+            "level": "0"
+          },
+          "Name": "minecraft:water"
+        },
+        "wet": true,
+        "intact": false
+      }
+    ],
+    "typed": {
+      "877,43,-1828": {
+        "Properties": {
+          "level": "0"
+        },
+        "Name": "minecraft:water"
+      },
+      "877,44,-1828": {
+        "Properties": {
+          "level": "0"
+        },
+        "Name": "minecraft:water"
+      },
+      "877,45,-1828": {
+        "Properties": {
+          "level": "0"
+        },
+        "Name": "minecraft:water"
+      },
+      "877,46,-1828": {
+        "Properties": {
+          "level": "0"
+        },
+        "Name": "minecraft:water"
+      },
+      "877,47,-1828": {
+        "Properties": {
+          "level": "0"
+        },
+        "Name": "minecraft:water"
+      },
+      "877,42,-1828": {
+        "Name": "minecraft:cobbled_deepslate"
+      },
+      "877,48,-1828": {
+        "Properties": {
+          "level": "0"
+        },
+        "Name": "minecraft:water"
+      },
+      "878,42,-1828": {
+        "Properties": {
+          "level": "0"
+        },
+        "Name": "minecraft:water"
+      },
+      "878,43,-1828": {
+        "Properties": {
+          "level": "0"
+        },
+        "Name": "minecraft:water"
+      },
+      "878,44,-1828": {
+        "Properties": {
+          "level": "0"
+        },
+        "Name": "minecraft:water"
+      },
+      "878,45,-1828": {
+        "Properties": {
+          "level": "0"
+        },
+        "Name": "minecraft:water"
+      },
+      "878,46,-1828": {
+        "Properties": {
+          "level": "0"
+        },
+        "Name": "minecraft:water"
+      },
+      "878,47,-1828": {
+        "Properties": {
+          "level": "0"
+        },
+        "Name": "minecraft:water"
+      },
+      "878,48,-1828": {
+        "Properties": {
+          "level": "0"
+        },
+        "Name": "minecraft:water"
+      },
+      "878,41,-1828": {
+        "Name": "minecraft:cobbled_deepslate"
+      },
+      "878,49,-1828": {
+        "Properties": {
+          "level": "0"
+        },
+        "Name": "minecraft:water"
+      },
+      "878,42,-1827": {
+        "Properties": {
+          "level": "0"
+        },
+        "Name": "minecraft:water"
+      },
+      "878,43,-1827": {
+        "Properties": {
+          "level": "0"
+        },
+        "Name": "minecraft:water"
+      },
+      "878,44,-1827": {
+        "Properties": {
+          "level": "0"
+        },
+        "Name": "minecraft:water"
+      },
+      "878,45,-1827": {
+        "Properties": {
+          "level": "0"
+        },
+        "Name": "minecraft:water"
+      },
+      "878,46,-1827": {
+        "Properties": {
+          "level": "0"
+        },
+        "Name": "minecraft:water"
+      },
+      "878,41,-1827": {
+        "Name": "minecraft:cobbled_deepslate"
+      },
+      "878,47,-1827": {
+        "Properties": {
+          "level": "0"
+        },
+        "Name": "minecraft:water"
+      },
+      "879,41,-1828": {
+        "Properties": {
+          "level": "0"
+        },
+        "Name": "minecraft:water"
+      },
+      "879,42,-1828": {
+        "Properties": {
+          "level": "0"
+        },
+        "Name": "minecraft:water"
+      },
+      "879,43,-1828": {
+        "Properties": {
+          "level": "0"
+        },
+        "Name": "minecraft:water"
+      },
+      "879,44,-1828": {
+        "Properties": {
+          "level": "0"
+        },
+        "Name": "minecraft:water"
+      },
+      "879,45,-1828": {
+        "Properties": {
+          "level": "0"
+        },
+        "Name": "minecraft:water"
+      },
+      "879,46,-1828": {
+        "Properties": {
+          "level": "0"
+        },
+        "Name": "minecraft:water"
+      },
+      "879,47,-1828": {
+        "Properties": {
+          "level": "0"
+        },
+        "Name": "minecraft:water"
+      },
+      "879,48,-1828": {
+        "Properties": {
+          "level": "0"
+        },
+        "Name": "minecraft:water"
+      },
+      "879,40,-1828": {
+        "Name": "minecraft:cobbled_deepslate"
+      },
+      "879,49,-1828": {
+        "Properties": {
+          "level": "0"
+        },
+        "Name": "minecraft:water"
+      },
+      "880,40,-1828": {
+        "Properties": {
+          "level": "0"
+        },
+        "Name": "minecraft:water"
+      },
+      "880,41,-1828": {
+        "Properties": {
+          "level": "0"
+        },
+        "Name": "minecraft:water"
+      },
+      "880,42,-1828": {
+        "Properties": {
+          "level": "0"
+        },
+        "Name": "minecraft:water"
+      },
+      "880,43,-1828": {
+        "Properties": {
+          "level": "0"
+        },
+        "Name": "minecraft:water"
+      },
+      "880,44,-1828": {
+        "Properties": {
+          "level": "0"
+        },
+        "Name": "minecraft:water"
+      },
+      "880,45,-1828": {
+        "Properties": {
+          "level": "0"
+        },
+        "Name": "minecraft:water"
+      },
+      "880,46,-1828": {
+        "Properties": {
+          "level": "0"
+        },
+        "Name": "minecraft:water"
+      },
+      "880,39,-1828": {
+        "Name": "minecraft:cobbled_deepslate"
+      },
+      "880,47,-1828": {
+        "Properties": {
+          "level": "0"
+        },
+        "Name": "minecraft:water"
+      },
+      "881,39,-1828": {
+        "Properties": {
+          "level": "0"
+        },
+        "Name": "minecraft:water"
+      },
+      "881,40,-1828": {
+        "Properties": {
+          "level": "0"
+        },
+        "Name": "minecraft:water"
+      },
+      "881,41,-1828": {
+        "Properties": {
+          "level": "0"
+        },
+        "Name": "minecraft:water"
+      },
+      "881,42,-1828": {
+        "Properties": {
+          "level": "0"
+        },
+        "Name": "minecraft:water"
+      },
+      "881,43,-1828": {
+        "Properties": {
+          "level": "0"
+        },
+        "Name": "minecraft:water"
+      },
+      "881,44,-1828": {
+        "Properties": {
+          "level": "0"
+        },
+        "Name": "minecraft:water"
+      },
+      "881,38,-1828": {
+        "Name": "minecraft:cobbled_deepslate"
+      },
+      "881,45,-1828": {
+        "Properties": {
+          "level": "0"
+        },
+        "Name": "minecraft:water"
+      },
+      "883,37,-1827": {
+        "Properties": {
+          "level": "0"
+        },
+        "Name": "minecraft:water"
+      },
+      "883,38,-1827": {
+        "Properties": {
+          "level": "0"
+        },
+        "Name": "minecraft:water"
+      },
+      "883,39,-1827": {
+        "Properties": {
+          "level": "0"
+        },
+        "Name": "minecraft:water"
+      },
+      "883,40,-1827": {
+        "Properties": {
+          "level": "0"
+        },
+        "Name": "minecraft:water"
+      },
+      "883,41,-1827": {
+        "Properties": {
+          "level": "0"
+        },
+        "Name": "minecraft:water"
+      },
+      "883,42,-1827": {
+        "Properties": {
+          "level": "0"
+        },
+        "Name": "minecraft:water"
+      },
+      "883,36,-1827": {
+        "Name": "minecraft:cobbled_deepslate"
+      },
+      "883,43,-1827": {
+        "Properties": {
+          "level": "0"
+        },
+        "Name": "minecraft:water"
+      },
+      "888,32,-1827": {
+        "Properties": {
+          "half": "lower"
+        },
+        "Name": "minecraft:tall_seagrass"
+      },
+      "888,33,-1827": {
+        "Properties": {
+          "half": "upper"
+        },
+        "Name": "minecraft:tall_seagrass"
+      },
+      "888,34,-1827": {
+        "Properties": {
+          "level": "0"
+        },
+        "Name": "minecraft:water"
+      },
+      "888,35,-1827": {
+        "Properties": {
+          "level": "0"
+        },
+        "Name": "minecraft:water"
+      },
+      "888,36,-1827": {
+        "Properties": {
+          "level": "0"
+        },
+        "Name": "minecraft:water"
+      },
+      "888,37,-1827": {
+        "Properties": {
+          "level": "0"
+        },
+        "Name": "minecraft:water"
+      },
+      "888,38,-1827": {
+        "Properties": {
+          "level": "0"
+        },
+        "Name": "minecraft:water"
+      },
+      "888,31,-1827": {
+        "Name": "minecraft:cobbled_deepslate"
+      },
+      "888,39,-1827": {
+        "Properties": {
+          "level": "0"
+        },
+        "Name": "minecraft:water"
+      },
+      "891,29,-1828": {
+        "Properties": {
+          "level": "0"
+        },
+        "Name": "minecraft:water"
+      },
+      "891,30,-1828": {
+        "Properties": {
+          "level": "0"
+        },
+        "Name": "minecraft:water"
+      },
+      "891,31,-1828": {
+        "Properties": {
+          "level": "0"
+        },
+        "Name": "minecraft:water"
+      },
+      "891,32,-1828": {
+        "Properties": {
+          "level": "0"
+        },
+        "Name": "minecraft:water"
+      },
+      "891,33,-1828": {
+        "Properties": {
+          "level": "0"
+        },
+        "Name": "minecraft:water"
+      },
+      "891,34,-1828": {
+        "Properties": {
+          "level": "0"
+        },
+        "Name": "minecraft:water"
+      },
+      "891,35,-1828": {
+        "Properties": {
+          "level": "0"
+        },
+        "Name": "minecraft:water"
+      },
+      "891,36,-1828": {
+        "Properties": {
+          "level": "0"
+        },
+        "Name": "minecraft:water"
+      },
+      "891,28,-1828": {
+        "Name": "minecraft:deepslate_tiles"
+      },
+      "891,37,-1828": {
+        "Properties": {
+          "level": "0"
+        },
+        "Name": "minecraft:water"
+      },
+      "888,38,-1839": {
+        "Properties": {
+          "dusted": "0"
+        },
+        "Name": "minecraft:suspicious_sand"
+      }
+    }
+  },
+  "route": {
+    "path": [
+      [
+        899,
+        28,
+        -1831
+      ],
+      [
+        899,
+        28,
+        -1832
+      ],
+      [
+        899,
+        27,
+        -1832
+      ],
+      [
+        899,
+        26,
+        -1832
+      ],
+      [
+        899,
+        25,
+        -1832
+      ],
+      [
+        899,
+        24,
+        -1832
+      ],
+      [
+        899,
+        23,
+        -1832
+      ],
+      [
+        899,
+        22,
+        -1832
+      ],
+      [
+        899,
+        21,
+        -1832
+      ],
+      [
+        899,
+        21,
+        -1831
+      ],
+      [
+        899,
+        21,
+        -1830
+      ],
+      [
+        899,
+        21,
+        -1829
+      ],
+      [
+        899,
+        21,
+        -1828
+      ],
+      [
+        899,
+        21,
+        -1827
+      ],
+      [
+        899,
+        20,
+        -1827
+      ],
+      [
+        899,
+        20,
+        -1826
+      ],
+      [
+        899,
+        20,
+        -1825
+      ],
+      [
+        899,
+        20,
+        -1824
+      ],
+      [
+        900,
+        20,
+        -1824
+      ],
+      [
+        900,
+        20,
+        -1823
+      ],
+      [
+        900,
+        20,
+        -1822
+      ]
+    ],
+    "forward": 20,
+    "return_moves": 20,
+    "geometric_only": true,
+    "dry_return": true
+  },
+  "forced": [],
+  "dimensions": [
+    "AbyssPerf33Synthetic",
+    "DIM-1",
+    "DIM1",
+    "far_rift"
+  ],
+  "exit": 0,
+  "raw_sha": "bb9cc720398392af693047c4826a80dd2288bc5a882e89ce4c2d7c26a2453fe2"
+}

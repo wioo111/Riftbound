@@ -1,0 +1,15 @@
+bb9cc720398392af693047c4826a80dd2288bc5a882e89ce4c2d7c26a2453fe2  ./A-478aa3c/raw.log
+4b572007a33f86b7b98118213b854bc1de9d0d1718ad17232171babbdc32e964  ./A-478aa3c/receipt.json
+9a436c50f4fe1a0c49bb9f3c4ac0cb714ab2a96252aa97cc638a62e1cb9094d2  ./B-a8959cc/raw.log
+915690e8fb910e50c68696e120c3f7e59d1bddeee271ff68fb8f423eb297a368  ./B-a8959cc/receipt.json
+ef6d5dc5a9e6f139d5c29d3470c6f5615e3521da6a644459957dd3c1d6d52d8d  ./README.zh-CN.md
+05c04aa287c09fe97a8858400f927df97312fd2773ab9ad55331087e921a2423  ./actual-tick-samples.csv
+49c8d0b12db913d11ceefaf949adefa3502ed7bcd3075986fce844d0f1cafa40  ./fixture/META-INF/mods.toml
+a41c4c1f1471e727d556e4e0aefeeb0358f5ad6db714e8e11510ccaa161ef17b  ./fixture/build.sh
+aa9bb1a9b51bbfc06141c02d8f6cf6e841c28133eed85c40c54c9ff02c97e0f7  ./fixture/privateqa/abyssperf/AbyssPerf.java
+c59e2b69f8e950a9ba4776229f271179708aeff6f954f207ff9b425209e3e875  ./fixture/privateqa/thermal33/ThermalRoute.java
+5f3091e253377ebf066cc6853c38a9588675fa165de0a79292276588fcc16a67  ./fixture/run.py
+d41afadc49417d80d275ad4efaa689ccd0f8b7b8cb8c7ae8bdb92157bbe1f0fd  ./fixture/thermal-run.py
+908fb987a703e861dcb1529ab03ff41fdd0abb62690ae45544b8b90395e08945  ./thermal-route/raw.log
+a131f9a894e09403ea90e5a55fa369034cec158b28bc645edd8522928d56cc4e  ./thermal-route/receipt.json
+6a4d701869afa1c3b41814bdb11d827b727111b04f889c0a7dcd390c9e868e5d  ./verified-comparison.json

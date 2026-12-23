@@ -1,0 +1,324 @@
+{
+  "A-478aa3c": {
+    "production_sha": "478aa3c0695637aab07b146824f2432bc8c9b3db0d3154571e263b29c93210dd",
+    "source_inventory": "dfee0f1ab46f70a1bf58499ec67313b2ff5e6cd905ffe758ab937f1a4d6b8552",
+    "observer": "4e8911dcd0bd0cbdd3f827afe27c80b94b02ae2576ae27d2811dae0786a405c6",
+    "steady": {
+      "n": 200,
+      "p50_ms": 13.068595,
+      "p95_ms": 62.595459,
+      "max_ms": 114.273646
+    },
+    "route": {
+      "path": [
+        [
+          899,
+          28,
+          -1831
+        ],
+        [
+          899,
+          28,
+          -1832
+        ],
+        [
+          899,
+          27,
+          -1832
+        ],
+        [
+          899,
+          26,
+          -1832
+        ],
+        [
+          899,
+          25,
+          -1832
+        ],
+        [
+          899,
+          24,
+          -1832
+        ],
+        [
+          899,
+          23,
+          -1832
+        ],
+        [
+          899,
+          22,
+          -1832
+        ],
+        [
+          899,
+          21,
+          -1832
+        ],
+        [
+          899,
+          21,
+          -1831
+        ],
+        [
+          899,
+          21,
+          -1830
+        ],
+        [
+          899,
+          21,
+          -1829
+        ],
+        [
+          899,
+          21,
+          -1828
+        ],
+        [
+          899,
+          21,
+          -1827
+        ],
+        [
+          899,
+          20,
+          -1827
+        ],
+        [
+          899,
+          20,
+          -1826
+        ],
+        [
+          899,
+          20,
+          -1825
+        ],
+        [
+          899,
+          20,
+          -1824
+        ],
+        [
+          900,
+          20,
+          -1824
+        ],
+        [
+          900,
+          20,
+          -1823
+        ],
+        [
+          900,
+          20,
+          -1822
+        ]
+      ],
+      "forward": 20,
+      "return_moves": 20,
+      "geometric_only": true,
+      "dry_return": true
+    },
+    "dimensions": [
+      "AbyssPerf33Synthetic",
+      "DIM-1",
+      "DIM1",
+      "far_rift"
+    ],
+    "exit": 0,
+    "forced": [],
+    "raw_sha": "bb9cc720398392af693047c4826a80dd2288bc5a882e89ce4c2d7c26a2453fe2",
+    "generation_wall_ns": 18532024947,
+    "generation_tick_samples": 1,
+    "root_piece": {
+      "BB": [
+        873,
+        15,
+        -1846,
+        903,
+        67,
+        -1818
+      ],
+      "PosZ": -1846,
+      "PosX": 873,
+      "pool_element": {
+        "location": "riftstrata:abyss/thermal_living",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "element_type": "minecraft:single_pool_element"
+      },
+      "PosY": 15,
+      "rotation": "NONE",
+      "id": "minecraft:jigsaw",
+      "GD": 0,
+      "O": -1,
+      "ground_level_delta": 1,
+      "junctions": []
+    },
+    "kelp": 0
+  },
+  "B-a8959cc": {
+    "production_sha": "a8959cc7185472396d597cf822f355a20c62c6a9300314cdb62ac28a08653b92",
+    "source_inventory": "dfee0f1ab46f70a1bf58499ec67313b2ff5e6cd905ffe758ab937f1a4d6b8552",
+    "observer": "4e8911dcd0bd0cbdd3f827afe27c80b94b02ae2576ae27d2811dae0786a405c6",
+    "steady": {
+      "n": 200,
+      "p50_ms": 5.094448,
+      "p95_ms": 36.92738,
+      "max_ms": 344.273945
+    },
+    "route": {
+      "path": [
+        [
+          899,
+          28,
+          -1831
+        ],
+        [
+          899,
+          28,
+          -1832
+        ],
+        [
+          899,
+          27,
+          -1832
+        ],
+        [
+          899,
+          26,
+          -1832
+        ],
+        [
+          899,
+          25,
+          -1832
+        ],
+        [
+          899,
+          24,
+          -1832
+        ],
+        [
+          899,
+          23,
+          -1832
+        ],
+        [
+          899,
+          22,
+          -1832
+        ],
+        [
+          899,
+          21,
+          -1832
+        ],
+        [
+          899,
+          21,
+          -1831
+        ],
+        [
+          899,
+          21,
+          -1830
+        ],
+        [
+          899,
+          21,
+          -1829
+        ],
+        [
+          899,
+          21,
+          -1828
+        ],
+        [
+          899,
+          21,
+          -1827
+        ],
+        [
+          899,
+          20,
+          -1827
+        ],
+        [
+          899,
+          20,
+          -1826
+        ],
+        [
+          899,
+          20,
+          -1825
+        ],
+        [
+          899,
+          20,
+          -1824
+        ],
+        [
+          900,
+          20,
+          -1824
+        ],
+        [
+          900,
+          20,
+          -1823
+        ],
+        [
+          900,
+          20,
+          -1822
+        ]
+      ],
+      "forward": 20,
+      "return_moves": 20,
+      "geometric_only": true,
+      "dry_return": true
+    },
+    "dimensions": [
+      "AbyssPerf33Synthetic",
+      "DIM-1",
+      "DIM1",
+      "far_rift"
+    ],
+    "exit": 0,
+    "forced": [],
+    "raw_sha": "9a436c50f4fe1a0c49bb9f3c4ac0cb714ab2a96252aa97cc638a62e1cb9094d2",
+    "generation_wall_ns": 12901458739,
+    "generation_tick_samples": 1,
+    "root_piece": {
+      "BB": [
+        873,
+        15,
+        -1846,
+        903,
+        67,
+        -1818
+      ],
+      "PosZ": -1846,
+      "PosX": 873,
+      "pool_element": {
+        "location": "riftstrata:abyss/thermal_living",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "element_type": "minecraft:single_pool_element"
+      },
+      "PosY": 15,
+      "rotation": "NONE",
+      "id": "minecraft:jigsaw",
+      "GD": 0,
+      "O": -1,
+      "ground_level_delta": 1,
+      "junctions": []
+    },
+    "kelp": 59
+  }
+}
