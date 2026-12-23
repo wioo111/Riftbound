@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "rc": 0,
+  "eof": true,
+  "forced": false,
+  "dimensions": [
+    "minecraft:overworld",
+    "minecraft:the_end",
+    "minecraft:the_nether",
+    "riftstrata:far_rift"
+  ],
+  "cases": [
+    "blocked=true packets=[18.5, 19.5, 20.5, 21.5, 22.5, 23.5, 24.5] centersBeyondWall=5 damage=0.0 wear=2 initialMP=20.0",
+    "blocked=false packets=[18.5, 19.5, 20.5, 21.5, 22.5, 23.5, 24.5] centersBeyondWall=5 damage=6.8880005 wear=2 initialMP=20.0"
+  ],
+  "arm": "A",
+  "production_sha256": "470e92b6d3022f26f5fa2434c75452a47016d095d2f8474b7505ac6e282c7be5",
+  "observer_sha256": "6f753f23a0859f6452585a0cb050a5e0d9e8a99f281a5d66890113e9b3a6c882"
+}
