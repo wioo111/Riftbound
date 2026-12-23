@@ -217,9 +217,11 @@ public final class CthulhuBrain extends Monster implements GeoEntity, dev.riftst
             if (roster.id(i)!=null && world.getEntity(roster.id(i))instanceof BrainGuard g) g.discard();
     }
     @Override public void die(DamageSource source) {
+        boolean firstDeath = !dead;
+        super.die(source);
+        if (!firstDeath || !dead) return;
         if (level() instanceof ServerLevel w) clearGuards(w);
         bar.removeAllPlayers();
-        super.die(source);
     }
     @Override public void addAdditionalSaveData(CompoundTag tag) {
         super.addAdditionalSaveData(tag);
