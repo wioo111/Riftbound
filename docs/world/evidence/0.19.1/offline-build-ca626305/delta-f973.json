@@ -1,0 +1,25 @@
+{
+  "base_sha256": "f97308a819bd79840039d7ada2721fee7df114bf25a62efd8e366e65e703fcd4",
+  "candidate_sha256": "48df3d8621a551545172523966a80c2aee0f1a0e277c450fe15b3f8c9d85b591",
+  "added": [
+    "dev/riftstrata/world/stealth/InvestigateSoundGoal$LastSeen.class"
+  ],
+  "removed": [],
+  "changed": [
+    "assets/riftstrata/lang/en_us.json",
+    "assets/riftstrata/lang/zh_cn.json",
+    "data/riftstrata/structures/abyss/thermal_living.nbt",
+    "data/riftstrata/structures/abyss/trench_living.nbt",
+    "dev/riftstrata/world/longnight/RoosterReturn.class",
+    "dev/riftstrata/world/relics/RelicEvents$1.class",
+    "dev/riftstrata/world/relics/RelicEvents$Active.class",
+    "dev/riftstrata/world/relics/RelicEvents.class",
+    "dev/riftstrata/world/stealth/InvestigateSoundGoal$1.class",
+    "dev/riftstrata/world/stealth/InvestigateSoundGoal.class",
+    "dev/riftstrata/world/stealth/SoundMemory$Category.class",
+    "dev/riftstrata/world/wayfinding/WayfindingTargets$Journey.class",
+    "dev/riftstrata/world/wayfinding/WayfindingTargets.class",
+    "dev/riftstrata/world/wildlife/SilentMiner$MiningGoal.class",
+    "dev/riftstrata/world/wildlife/SilentMiner.class"
+  ]
+}

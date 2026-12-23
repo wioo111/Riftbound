@@ -1,0 +1,152 @@
+{
+  "dev/riftstrata/world/relics/RelicEvents": {
+    "dev/riftstrata/world/relics/RelicEvents$1.class": {
+      "exact_equal": false,
+      "current_sha": "e6af41db1bb16c7a5c1e11ea4b0abeb343377b8584f5ac71d42a2dce2e211098",
+      "tested_sha": "c9e59a958bfaf3fc18a0c388ec91f010e9389d7ea30dbf5545944754a0b94837",
+      "javap_instruction_and_signature_equal": true
+    },
+    "dev/riftstrata/world/relics/RelicEvents$Active.class": {
+      "exact_equal": false,
+      "current_sha": "4d9606cba5db7299e77e5251077d9be1f34ae54ad20b69286124f04b54630c2d",
+      "tested_sha": "5bd1d85d8871f2fe86b7bd6c38ce3575bfc0aa87845f6b08200ed71f1f3062e4",
+      "javap_instruction_and_signature_equal": true
+    },
+    "dev/riftstrata/world/relics/RelicEvents.class": {
+      "exact_equal": true,
+      "current_sha": "ee5087fad2bb755318547ab5cd35ac84b799898d68492940b43cf8824fbf8494",
+      "tested_sha": "ee5087fad2bb755318547ab5cd35ac84b799898d68492940b43cf8824fbf8494"
+    }
+  },
+  "dev/riftstrata/world/stealth/InvestigateSoundGoal": {
+    "dev/riftstrata/world/stealth/InvestigateSoundGoal$1.class": {
+      "exact_equal": true,
+      "current_sha": "4ea4cc83162156429b17435f00b9a9eb4d973926c33d977383acad8745b70ce0",
+      "tested_sha": "4ea4cc83162156429b17435f00b9a9eb4d973926c33d977383acad8745b70ce0"
+    },
+    "dev/riftstrata/world/stealth/InvestigateSoundGoal$LastSeen.class": {
+      "exact_equal": true,
+      "current_sha": "7c8a5fe6d5887e9be02ff58b53739567a0a088fd200241faa330b2b1227a8bf6",
+      "tested_sha": "7c8a5fe6d5887e9be02ff58b53739567a0a088fd200241faa330b2b1227a8bf6"
+    },
+    "dev/riftstrata/world/stealth/InvestigateSoundGoal$Phase.class": {
+      "exact_equal": true,
+      "current_sha": "04ea679e7cdfd7d370ebc1f47241c9ddcb20998256fea17c77055f2f6a935096",
+      "tested_sha": "04ea679e7cdfd7d370ebc1f47241c9ddcb20998256fea17c77055f2f6a935096"
+    },
+    "dev/riftstrata/world/stealth/InvestigateSoundGoal.class": {
+      "exact_equal": true,
+      "current_sha": "2584989107307b7f4beec051278dcbca48fd84819c4b3949e01e1ffecc4b57b5",
+      "tested_sha": "2584989107307b7f4beec051278dcbca48fd84819c4b3949e01e1ffecc4b57b5"
+    }
+  },
+  "dev/riftstrata/world/stealth/SoundMemory": {
+    "dev/riftstrata/world/stealth/SoundMemory$Category.class": {
+      "exact_equal": true,
+      "current_sha": "8f99dc1023ba9a2425bdde963665b1df5faacb87533407d5be0189c4c139b8ff",
+      "tested_sha": "8f99dc1023ba9a2425bdde963665b1df5faacb87533407d5be0189c4c139b8ff"
+    },
+    "dev/riftstrata/world/stealth/SoundMemory$Cue.class": {
+      "exact_equal": true,
+      "current_sha": "9539c756097e1c0a93cb66a3696aeacf330fbbf723e0b282825bba50d2970b74",
+      "tested_sha": "9539c756097e1c0a93cb66a3696aeacf330fbbf723e0b282825bba50d2970b74"
+    },
+    "dev/riftstrata/world/stealth/SoundMemory.class": {
+      "exact_equal": true,
+      "current_sha": "7b5a30f14ca8e978d135fc4051ffea262d04e8943781ffc621dbc0d8eb201759",
+      "tested_sha": "7b5a30f14ca8e978d135fc4051ffea262d04e8943781ffc621dbc0d8eb201759"
+    }
+  },
+  "dev/riftstrata/world/wildlife/SilentMiner": {
+    "dev/riftstrata/world/wildlife/SilentMiner$MiningGoal.class": {
+      "exact_equal": true,
+      "current_sha": "b76c737ac4de9749dc9457f152003595c41440f390c81e116aa27ae8d729b96b",
+      "tested_sha": "b76c737ac4de9749dc9457f152003595c41440f390c81e116aa27ae8d729b96b"
+    },
+    "dev/riftstrata/world/wildlife/SilentMiner.class": {
+      "exact_equal": true,
+      "current_sha": "7784a74375d28602325395cf105d90769d6cbcf7b89cb71a24f74f640c062018",
+      "tested_sha": "7784a74375d28602325395cf105d90769d6cbcf7b89cb71a24f74f640c062018"
+    }
+  },
+  "data/riftstrata/structures/abyss/": {
+    "data/riftstrata/structures/abyss/thermal.nbt": {
+      "exact_equal": true,
+      "current_sha": "bb293dc988b0339b6bf251949377ece553b3eb2e5328f70bf31bc55dfa5c7ef4",
+      "tested_sha": "bb293dc988b0339b6bf251949377ece553b3eb2e5328f70bf31bc55dfa5c7ef4"
+    },
+    "data/riftstrata/structures/abyss/thermal_living.nbt": {
+      "exact_equal": true,
+      "current_sha": "3667c6c3781779c7ba385e8519f6c16f2949fc0db3d300362855a3ce63724741",
+      "tested_sha": "3667c6c3781779c7ba385e8519f6c16f2949fc0db3d300362855a3ce63724741"
+    },
+    "data/riftstrata/structures/abyss/trench.nbt": {
+      "exact_equal": true,
+      "current_sha": "1e4d3bef6161a807fa9a766b76407512583aa1363f1badbfe605ce4fb60f13ad",
+      "tested_sha": "1e4d3bef6161a807fa9a766b76407512583aa1363f1badbfe605ce4fb60f13ad"
+    },
+    "data/riftstrata/structures/abyss/trench_living.nbt": {
+      "exact_equal": true,
+      "current_sha": "4a6cbb94d3c68842803f69ce53952d3c9024cc46a494712cb101aa66507c1d98",
+      "tested_sha": "4a6cbb94d3c68842803f69ce53952d3c9024cc46a494712cb101aa66507c1d98"
+    }
+  },
+  "assets/riftstrata/lang/": {
+    "assets/riftstrata/lang/en_us.json": {
+      "exact_equal": true,
+      "current_sha": "be4465052c146fb285d86c3076fbec5853368fb7611efa70ce0fa378f4a5d02a",
+      "tested_sha": "be4465052c146fb285d86c3076fbec5853368fb7611efa70ce0fa378f4a5d02a"
+    },
+    "assets/riftstrata/lang/zh_cn.json": {
+      "exact_equal": true,
+      "current_sha": "e2696c91103286b978b2ac8b70efeb14831394e2707b43c6ae4e5756875a047f",
+      "tested_sha": "e2696c91103286b978b2ac8b70efeb14831394e2707b43c6ae4e5756875a047f"
+    }
+  },
+  "dev/riftstrata/world/longnight/RoosterReturn": {
+    "dev/riftstrata/world/longnight/RoosterReturn$Bed.class": {
+      "exact_equal": true,
+      "current_sha": "c8a6bd966d1ca4e4d2ec07299b132b007423ceb35df2cdcd76562945e59912a8",
+      "tested_sha": "c8a6bd966d1ca4e4d2ec07299b132b007423ceb35df2cdcd76562945e59912a8"
+    },
+    "dev/riftstrata/world/longnight/RoosterReturn$Menu.class": {
+      "exact_equal": true,
+      "current_sha": "345e9dffff90252c0f634ec4aa1cbce17a00fb4772e3af030c98ae63ce17e149",
+      "tested_sha": "345e9dffff90252c0f634ec4aa1cbce17a00fb4772e3af030c98ae63ce17e149"
+    },
+    "dev/riftstrata/world/longnight/RoosterReturn$Pending.class": {
+      "exact_equal": true,
+      "current_sha": "250832a78d394aa11685e7ad8eddfc5701c7d31d2c455202ef28d5af67c100bb",
+      "tested_sha": "250832a78d394aa11685e7ad8eddfc5701c7d31d2c455202ef28d5af67c100bb"
+    },
+    "dev/riftstrata/world/longnight/RoosterReturn.class": {
+      "exact_equal": true,
+      "current_sha": "fc50c962cc2f89d09efaf3f27258efad06aedea8df0a4d15d8f4b3b8bb2c654a",
+      "tested_sha": "fc50c962cc2f89d09efaf3f27258efad06aedea8df0a4d15d8f4b3b8bb2c654a"
+    }
+  },
+  "dev/riftstrata/world/wayfinding/WayfindingTargets": {
+    "dev/riftstrata/world/wayfinding/WayfindingTargets$Journey.class": {
+      "exact_equal": false,
+      "current_sha": "e11181c6fbbc46d1511342bf7e073ba5383dd23fdf10b25475e334250da7cdbb",
+      "tested_sha": "0129837c2dc731cb39835a36d61b82cb4755deb2d40a6718e192056f29bfe247",
+      "javap_instruction_and_signature_equal": true
+    },
+    "dev/riftstrata/world/wayfinding/WayfindingTargets$Target.class": {
+      "exact_equal": true,
+      "current_sha": "22555ab5bc6aecc20489db665aa7a75689c2125821495261e3b90b3f7ad80335",
+      "tested_sha": "22555ab5bc6aecc20489db665aa7a75689c2125821495261e3b90b3f7ad80335"
+    },
+    "dev/riftstrata/world/wayfinding/WayfindingTargets.class": {
+      "exact_equal": false,
+      "current_sha": "8b7f8e709b32a0b646db5a39260059ed3aedbe4c9169f24e660e7eff7997fb26",
+      "tested_sha": "5da8e81aeb2885ab0408ff4643076cbee4bc72cbcbbc744e87f8f03978656e43",
+      "javap_instruction_and_signature_equal": false
+    }
+  },
+  "ancient_method_instruction_identity": {
+    "ancient": "8d90156c9c82e98ca0d3fadf1efab3439ff3d06ce29e5104d26fc631abf341b1",
+    "ancientApproach": "9a00147b4d5698f95ebe654d4db21f3319694677f51f830dba2c3e07d77b2d1f",
+    "ancientWalkable": "aff987fbd958cd831b1305c3751212f0e32e2cf1e6d544698867d4af9ce199e1"
+  }
+}
