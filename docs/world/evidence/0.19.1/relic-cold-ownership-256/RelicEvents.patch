@@ -1,0 +1,36 @@
+diff --git a/src/main/java/dev/riftstrata/world/relics/RelicEvents.java b/src/main/java/dev/riftstrata/world/relics/RelicEvents.java
+index 2e001179..4057d944 100644
+--- a/src/main/java/dev/riftstrata/world/relics/RelicEvents.java
++++ b/src/main/java/dev/riftstrata/world/relics/RelicEvents.java
+@@ -39,0 +40,2 @@ public final class RelicEvents {
++    // Preserve ownership only for an effect actually supplied by this relic.
++    private static final String VISION_OWNER = "riftstrataRelicVision";
+@@ -233 +235,7 @@ public final class RelicEvents {
+-            if (player.addEffect(effect)) state.vision = player.getEffect(type);
++            if (player.addEffect(effect)) {
++                var applied = player.getEffect(type);
++                if (applied == effect || (current != null && applied == current)) {
++                    state.vision = applied;
++                    player.getPersistentData().putByte(VISION_OWNER, (byte) (type == MobEffects.NIGHT_VISION ? 1 : 2));
++                }
++            }
+@@ -249,0 +258 @@ public final class RelicEvents {
++        player.getPersistentData().remove(VISION_OWNER);
+@@ -265,0 +275,17 @@ public final class RelicEvents {
++    // A live save can retain a temporary relic effect while ACTIVE only exists in RAM.
++    // Consume the saved ownership on login; real and unmarked effects retain their normal duration.
++    @SubscribeEvent(priority = EventPriority.HIGHEST)
++    public static void login(PlayerEvent.PlayerLoggedInEvent event) {
++        if (!(event.getEntity() instanceof ServerPlayer player)) return;
++        var data = player.getPersistentData();
++        byte owner = data.getByte(VISION_OWNER);
++        data.remove(VISION_OWNER);
++        MobEffect type = owner == 1 ? MobEffects.NIGHT_VISION : owner == 2 ? MobEffects.BLINDNESS : null;
++        if (type == null) return;
++        var vision = player.getEffect(type);
++        int max = owner == 1 ? 260 : 26;
++        if (vision != null && vision.isAmbient() && !vision.isVisible() && !vision.showIcon()
++            && vision.getAmplifier() == 0 && vision.getDuration() > 0 && vision.getDuration() <= max)
++            player.removeEffect(type);
++    }
++

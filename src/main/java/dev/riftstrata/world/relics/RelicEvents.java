@@ -37,6 +37,8 @@ public final class RelicEvents {
     private static final WeakHashMap<ServerPlayer, Active> ACTIVE = new WeakHashMap<>();
     private static final String WATCH_READY = "riftstrataRelicWatchReady";
     private static final String ROSARY_READY = "riftstrataRelicRosaryReady";
+    // Preserve ownership only for an effect actually supplied by this relic.
+    private static final String VISION_OWNER = "riftstrataRelicVision";
     private static final StackWalker STACK = StackWalker.getInstance(Option.RETAIN_CLASS_REFERENCE);
     private static final AttributeModifier HASTE = new AttributeModifier(WildRelics.modifierId("watch.speed"),
         "Riftstrata watch speed", .32, AttributeModifier.Operation.MULTIPLY_TOTAL);
@@ -230,7 +232,13 @@ public final class RelicEvents {
         var effect = new MobEffectInstance(type, ticks, 0, true, false, false);
         state.applyingVision = true;
         try {
-            if (player.addEffect(effect)) state.vision = player.getEffect(type);
+            if (player.addEffect(effect)) {
+                var applied = player.getEffect(type);
+                if (applied == effect || (current != null && applied == current)) {
+                    state.vision = applied;
+                    player.getPersistentData().putByte(VISION_OWNER, (byte) (type == MobEffects.NIGHT_VISION ? 1 : 2));
+                }
+            }
         } finally { state.applyingVision = false; }
     }
 
@@ -247,6 +255,7 @@ public final class RelicEvents {
     private static void clearVision(ServerPlayer player, Active state) {
         var vision = state.vision;
         state.vision = null;
+        player.getPersistentData().remove(VISION_OWNER);
         if (vision != null && player.getEffect(vision.getEffect()) == vision) player.removeEffect(vision.getEffect());
     }
 
@@ -261,6 +270,23 @@ public final class RelicEvents {
     @SubscribeEvent public static void equipment(LivingEquipmentChangeEvent event) {
         if (event.getSlot() == EquipmentSlot.OFFHAND && event.getEntity() instanceof ServerPlayer player
             && event.getFrom().getItem() != event.getTo().getItem()) clear(player);
+    }
+
+    // A live save can retain a temporary relic effect while ACTIVE only exists in RAM.
+    // Consume the saved ownership on login; real and unmarked effects retain their normal duration.
+    @SubscribeEvent(priority = EventPriority.HIGHEST)
+    public static void login(PlayerEvent.PlayerLoggedInEvent event) {
+        if (!(event.getEntity() instanceof ServerPlayer player)) return;
+        var data = player.getPersistentData();
+        byte owner = data.getByte(VISION_OWNER);
+        data.remove(VISION_OWNER);
+        MobEffect type = owner == 1 ? MobEffects.NIGHT_VISION : owner == 2 ? MobEffects.BLINDNESS : null;
+        if (type == null) return;
+        var vision = player.getEffect(type);
+        int max = owner == 1 ? 260 : 26;
+        if (vision != null && vision.isAmbient() && !vision.isVisible() && !vision.showIcon()
+            && vision.getAmplifier() == 0 && vision.getDuration() > 0 && vision.getDuration() <= max)
+            player.removeEffect(type);
     }
 
     @SubscribeEvent public static void logout(PlayerEvent.PlayerLoggedOutEvent event) {

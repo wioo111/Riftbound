@@ -1,0 +1,11 @@
+{
+  "B-warm-potion": {
+    "fixture_run": "20261223-054157-928062-fixed-snapshotpotion",
+    "native_log_sha256": "d4a5decc125c01ffdefa2a315e672de10e627a003dbecc57ce1d8366b4d0e839",
+    "snapshot_sha256": "1a5023f691cf54f90ed9b24d1ff95bd50386472752dbedf59e0243755fd03f18"
+  },
+  "B-cold-potion": {
+    "fixture_run": "20261223-054308-165199-fixed-coldpotion",
+    "native_log_sha256": "decf44809cc45bf212507a24870eb16a25a851330fcf1823f30ae3589f85e5fd"
+  }
+}

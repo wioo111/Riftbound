@@ -1,0 +1,20 @@
+{
+  "A-warm": {
+    "fixture_run": "20261223-053217-251394-base-snapshot",
+    "native_log_sha256": "176e6fca76765c87ace01ae3b38742e50b61caa9b2f00d9ce9cb5972f3cb7b4f",
+    "snapshot_sha256": "cc336a7f8718f681968b4a612a3485bdcdf7a62963323d23c1a1f1f7deacf1f8"
+  },
+  "A-cold": {
+    "fixture_run": "20261223-053352-901263-base-coldbase",
+    "native_log_sha256": "b3c7ba000f29bd9edea6a67450da12c2aeaee47ff73b8a348fd09e724e112218"
+  },
+  "B-warm": {
+    "fixture_run": "20261223-053522-200628-fixed-snapshot",
+    "native_log_sha256": "2991f119676bf0e2e7a414a807fc413cd2978b5a18f526a746582ed576e252ca",
+    "snapshot_sha256": "4a5434624eee3a0463a9de6f0e6e7e591ebcc93ca3153ec66cde6d2d3e9d8b39"
+  },
+  "B-cold": {
+    "fixture_run": "20261223-053652-784577-fixed-coldfixed",
+    "native_log_sha256": "622650c19758d177c87d6c373acddf65f20c106824b0b7eff4ad4f49780294c3"
+  }
+}
