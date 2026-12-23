@@ -1,0 +1,62 @@
+diff --git a/src/main/java/dev/riftstrata/boss/skywhale/SkyWhale.java b/src/main/java/dev/riftstrata/boss/skywhale/SkyWhale.java
+index fbf9fd4e..9f8e9d43 100644
+--- a/src/main/java/dev/riftstrata/boss/skywhale/SkyWhale.java
++++ b/src/main/java/dev/riftstrata/boss/skywhale/SkyWhale.java
+@@ -10,6 +10,7 @@ import net.minecraft.network.syncher.SynchedEntityData;
+ import net.minecraft.server.level.ServerBossEvent;
+ import net.minecraft.server.level.ServerLevel;
+ import net.minecraft.server.level.ServerPlayer;
++import net.minecraft.sounds.SoundEvents;
+ import net.minecraft.util.Mth;
+ import net.minecraft.world.BossEvent;
+ import net.minecraft.world.Difficulty;
+@@ -206,15 +207,25 @@ public final class SkyWhale extends Monster implements GeoEntity {
+ 
+     @Override public boolean hurt(DamageSource source,float amount) {
+         Entity attacker=source.getDirectEntity();
++        boolean rearHit=false;
+         if (attacker!=null) {
+             if (weakPointOpen()) {
+                 Vec3 from=(attacker instanceof LivingEntity living ? living.getEyePosition() : attacker.position())
+                     .subtract(position());
+-                if (rearWindow(from.multiply(1,0,1).normalize().dot(getLookAngle().multiply(1,0,1).normalize()),
+-                        from.y)) amount*=1.65F;
++                rearHit=rearWindow(from.multiply(1,0,1).normalize().dot(getLookAngle().multiply(1,0,1).normalize()),
++                    from.y);
++                if (rearHit) amount*=1.65F;
+             } else if (entityData.get(PHASE)==CLOUD) amount*=.6F;
+         }
+-        return super.hurt(source,amount);
++        float before=getHealth();
++        boolean applied=super.hurt(source,amount);
++        if (rearHit && applied && getHealth()<before && level() instanceof ServerLevel server) {
++            Vec3 flash=position().subtract(getLookAngle().multiply(1,0,1).normalize().scale(1.2))
++                .add(0,getBbHeight()*.72,0);
++            server.sendParticles(ParticleTypes.END_ROD,flash.x,flash.y,flash.z,6,.23,.18,.23,.022);
++            playSound(SoundEvents.AMETHYST_BLOCK_CHIME,.85F,.7F);
++        }
++        return applied;
+     }
+ 
+     @Override public void die(DamageSource source) {
+diff --git a/src/main/java/dev/riftstrata/boss/skywhale/SkyWhaleContent.java b/src/main/java/dev/riftstrata/boss/skywhale/SkyWhaleContent.java
+index d44234b2..fdbdc25c 100644
+--- a/src/main/java/dev/riftstrata/boss/skywhale/SkyWhaleContent.java
++++ b/src/main/java/dev/riftstrata/boss/skywhale/SkyWhaleContent.java
+@@ -123,11 +123,15 @@ public final class SkyWhaleContent {
+     }
+     static boolean usableGround(ServerLevel level, BlockPos site) { return groundProblem(level,site)==null; }
+     private static String groundProblem(ServerLevel level,BlockPos site) {
++        if (site.getY() <= level.getMinBuildHeight()) return "floor";
++        if (site.getY() >= level.getMaxBuildHeight()-1) return "headroom";
+         for(int x=-3;x<=3;x++) for(int z=-3;z<=3;z++) {
+             BlockPos floor=site.offset(x,-1,z);
++            if (!level.getWorldBorder().isWithinBounds(floor)) return "floor";
+             if (!level.hasChunkAt(floor)) return "unloaded";
+             var footing=level.getBlockState(floor);
+-            if (!(footing.is(Blocks.END_STONE) || footing.is(Blocks.SMOOTH_BASALT))) return "floor";
++            if (!(footing.is(Blocks.END_STONE) || footing.is(Blocks.MOSS_BLOCK)
++                    || footing.is(Blocks.COBBLED_DEEPSLATE) || footing.is(Blocks.SMOOTH_BASALT))) return "floor";
+             if (!level.getBlockState(floor.above()).isAir() || !level.getBlockState(floor.above(2)).isAir()) return "headroom";
+         }
+         return null;

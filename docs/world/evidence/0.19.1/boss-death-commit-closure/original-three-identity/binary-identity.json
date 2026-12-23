@@ -1,0 +1,56 @@
+{
+  "currentSha": "f97308a819bd79840039d7ada2721fee7df114bf25a62efd8e366e65e703fcd4",
+  "comparisonSha": "d1955943804f2461ccd581ee76e70ba6b21b3ecf117b09254414c41569f514a0",
+  "entries": [
+    {
+      "id": "dev/riftstrata/boss/skywhale/SkyWhale.class",
+      "sha256": "9c8f2a72e32071bce23ed4058f0296d019353b9849418ccde435100098555d7e",
+      "bytesEqual": true
+    },
+    {
+      "id": "dev/riftstrata/boss/skywhale/SkyWhaleContent.class",
+      "sha256": "58d0960417774dc677cc902f4304910d2b4da07ec8b028b50689399eacf523ed",
+      "bytesEqual": true
+    },
+    {
+      "id": "dev/riftstrata/matriarch/CrystalMatriarch.class",
+      "sha256": "124811bce00e46d34e4d69a9dd91b3ffaf0920d6142348ac5159ba34f2971355",
+      "bytesEqual": true
+    },
+    {
+      "id": "dev/riftstrata/matriarch/MatriarchContent.class",
+      "sha256": "00a3e47518bf83e0135c34adc636213808e74b32e434f245d77d2303eeca19bd",
+      "bytesEqual": true
+    },
+    {
+      "id": "dev/riftstrata/boss/courtlord/CourtLord.class",
+      "sha256": "16d2b29af6e9b70a98dc6f693407e248f66b2cddf945ede6dc4d62d0efd29d61",
+      "bytesEqual": true
+    },
+    {
+      "id": "dev/riftstrata/boss/courtlord/CourtLordContent.class",
+      "sha256": "c44bac48599579f600ae3e09d2e57c1232e20dd427b5acc57aab9725830d31d9",
+      "bytesEqual": true
+    },
+    {
+      "id": "dev/riftstrata/encounter/EncounterScheduler.class",
+      "sha256": "8e0faf9d78bb5cae9335ee3426965c25a9c21809d98282b5df2375d1a0330abd",
+      "bytesEqual": true
+    },
+    {
+      "id": "data/riftstrata/loot_tables/entities/sky_whale.json",
+      "sha256": "f4533ece64c3bc4fb6297e4b32e7fd22b8e0fe8ad063f8bcab5787e57b011dd2",
+      "bytesEqual": true
+    },
+    {
+      "id": "data/riftstrata/loot_tables/entities/crystal_matriarch.json",
+      "sha256": "84401e5e4a41c7eab62bce6760715ea087147c78748b375234731167b228f99f",
+      "bytesEqual": true
+    },
+    {
+      "id": "data/riftstrata/loot_tables/entities/court_lord.json",
+      "sha256": "2abbcec896b39dad7bea8b39224f7d20e84336d67669659bff6a234c4193ab4d",
+      "bytesEqual": true
+    }
+  ]
+}
