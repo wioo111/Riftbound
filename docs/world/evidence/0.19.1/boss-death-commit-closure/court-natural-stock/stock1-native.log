@@ -1,0 +1,175 @@
+2026-12-22 22:00:59,893 main WARN Advanced terminal features are not available in this environment
+[22:01:01] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeserver, --fml.forgeVersion, 47.3.0, --fml.mcVersion, 1.20.1, --fml.forgeGroup, net.minecraftforge, --fml.mcpVersion, 20230612.114412, nogui]
+[22:01:01] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher 10.0.9+10.0.9+main.dcd20f30 starting: java version 17.0.21.1 by Eclipse Adoptium; OS Linux arch amd64 version 6.18.64
+[22:01:02] [main/WARN] [ne.mi.fm.lo.FMLConfig/CORE]: Configuration file /tmp/rift271-boss-worker/court64-stock/native-court64-stock1/config/fml.toml is not correct. Correcting
+[22:01:02] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowHeight] was corrected from null to 480
+[22:01:02] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowControl] was corrected from null to true
+[22:01:02] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowFBScale] was corrected from null to 1
+[22:01:02] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowProvider] was corrected from null to fmlearlywindow
+[22:01:02] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowWidth] was corrected from null to 854
+[22:01:02] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowMaximized] was corrected from null to false
+[22:01:02] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [defaultConfigPath] was corrected from null to defaultconfigs
+[22:01:02] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [disableOptimizedDFU] was corrected from null to true
+[22:01:02] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowSkipGLVersions] was corrected from null to []
+[22:01:02] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [maxThreads] was corrected from null to -1
+[22:01:02] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowSquir] was corrected from null to false
+[22:01:02] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowShowCPU] was corrected from null to false
+[22:01:02] [main/INFO] [ne.mi.fm.lo.ImmediateWindowHandler/]: ImmediateWindowProvider not loading because launch target is forgeserver
+[22:01:02] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.5 Source=union:/tmp/rift271-boss-worker/court64-stock/native-court64-stock1/libraries/org/spongepowered/mixin/0.8.5/mixin-0.8.5.jar%2365!/ Service=ModLauncher Env=SERVER
+[22:01:03] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /tmp/rift271-boss-worker/court64-stock/native-court64-stock1/libraries/net/minecraftforge/fmlcore/1.20.1-47.3.0/fmlcore-1.20.1-47.3.0.jar is missing mods.toml file
+[22:01:03] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /tmp/rift271-boss-worker/court64-stock/native-court64-stock1/libraries/net/minecraftforge/javafmllanguage/1.20.1-47.3.0/javafmllanguage-1.20.1-47.3.0.jar is missing mods.toml file
+[22:01:03] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /tmp/rift271-boss-worker/court64-stock/native-court64-stock1/libraries/net/minecraftforge/lowcodelanguage/1.20.1-47.3.0/lowcodelanguage-1.20.1-47.3.0.jar is missing mods.toml file
+[22:01:03] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /tmp/rift271-boss-worker/court64-stock/native-court64-stock1/libraries/net/minecraftforge/mclanguage/1.20.1-47.3.0/mclanguage-1.20.1-47.3.0.jar is missing mods.toml file
+[22:01:04] [main/INFO] [ne.mi.fm.lo.mo.JarInJarDependencyLocator/]: Found 2 dependencies adding them to mods collection
+[22:01:08] [main/INFO] [mixin/]: Compatibility level set to JAVA_17
+[22:01:08] [main/INFO] [cp.mo.mo.LaunchServiceHandler/MODLAUNCHER]: Launching target 'forgeserver' with arguments [nogui]
+[22:01:27] [modloading-worker-0/INFO] [ne.mi.co.ForgeMod/FORGEMOD]: Forge mod loading, version 47.3.0, for MC 1.20.1 with MCP 20230612.114412
+[22:01:27] [modloading-worker-0/INFO] [ne.mi.co.MinecraftForge/FORGE]: MinecraftForge v47.3.0 Initialized
+[22:01:31] [Forge Version Check/INFO] [ne.mi.fm.VersionChecker/]: Global Forge version check system disabled, no further processing.
+[22:01:37] [main/INFO] [mojang/YggdrasilAuthenticationService]: Environment: authHost='https://authserver.mojang.com', accountsHost='https://api.mojang.com', sessionHost='https://sessionserver.mojang.com', servicesHost='https://api.minecraftservices.com', name='PROD'
+[22:01:37] [main/WARN] [ne.mi.co.ForgeHooks/WP]: The following mods have version differences that were not resolved:
+privatesummonqa (version 1 -> MISSING)
+Things may not work well.
+[22:01:38] [Yggdrasil Key Fetcher/ERROR] [mojang/YggdrasilServicesKeyInfo]: Failed to request yggdrasil public key
+com.mojang.authlib.exceptions.AuthenticationUnavailableException: Cannot contact authentication server
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:119) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:91) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilServicesKeyInfo.fetch(YggdrasilServicesKeyInfo.java:94) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilServicesKeyInfo.lambda$get$1(YggdrasilServicesKeyInfo.java:81) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:539) ~[?:?] {}
+	at java.util.concurrent.FutureTask.runAndReset(FutureTask.java:305) ~[?:?] {}
+	at java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:305) ~[?:?] {}
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136) ~[?:?] {}
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635) ~[?:?] {}
+	at java.lang.Thread.run(Thread.java:840) ~[?:?] {}
+Caused by: java.net.UnknownHostException: api.minecraftservices.com
+	at sun.nio.ch.NioSocketImpl.connect(NioSocketImpl.java:572) ~[?:?] {}
+	at java.net.SocksSocketImpl.connect(SocksSocketImpl.java:351) ~[?:?] {}
+	at java.net.Socket.connect(Socket.java:633) ~[?:?] {}
+	at sun.security.ssl.SSLSocketImpl.connect(SSLSocketImpl.java:304) ~[?:?] {}
+	at sun.net.NetworkClient.doConnect(NetworkClient.java:178) ~[?:?] {}
+	at sun.net.www.http.HttpClient.openServer(HttpClient.java:541) ~[?:?] {}
+	at sun.net.www.http.HttpClient.openServer(HttpClient.java:646) ~[?:?] {}
+	at sun.net.www.protocol.https.HttpsClient.<init>(HttpsClient.java:267) ~[?:?] {}
+	at sun.net.www.protocol.https.HttpsClient.New(HttpsClient.java:381) ~[?:?] {}
+	at sun.net.www.protocol.https.AbstractDelegateHttpsURLConnection.getNewHttpClient(AbstractDelegateHttpsURLConnection.java:196) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.plainConnect0(HttpURLConnection.java:1310) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.plainConnect(HttpURLConnection.java:1151) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.connect(HttpURLConnection.java:1080) ~[?:?] {}
+	at sun.net.www.protocol.https.AbstractDelegateHttpsURLConnection.connect(AbstractDelegateHttpsURLConnection.java:181) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.getInputStream0(HttpURLConnection.java:1719) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.getInputStream(HttpURLConnection.java:1644) ~[?:?] {}
+	at sun.net.www.protocol.https.HttpsURLConnectionImpl.getInputStream(HttpsURLConnectionImpl.java:224) ~[?:?] {}
+	at com.mojang.authlib.HttpAuthenticationService.performGetRequest(HttpAuthenticationService.java:140) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:96) ~[authlib-4.0.43.jar%2375!/:?] {}
+	... 9 more
+[22:01:42] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/tmp/rift271-boss-worker/court64-stock/native-court64-stock1/libraries/net/minecraft/server/1.20.1-20230612.114412/server-1.20.1-20230612.114412-srg.jar%23105!/assets/.mcassetsroot' uses unexpected schema
+[22:01:42] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/tmp/rift271-boss-worker/court64-stock/native-court64-stock1/libraries/net/minecraft/server/1.20.1-20230612.114412/server-1.20.1-20230612.114412-srg.jar%23105!/data/.mcassetsroot' uses unexpected schema
+[22:01:42] [main/WARN] [minecraft/Pack]: Missing metadata in pack mod:privatemoonqa
+[22:01:42] [main/WARN] [minecraft/MinecraftServer]: Missing data pack mod:privatemoonqa
+[22:01:48] [main/INFO] [minecraft/RecipeManager]: Loaded 7 recipes
+[22:01:49] [main/INFO] [minecraft/AdvancementList]: Loaded 1421 advancements
+[22:01:51] [Server thread/INFO] [minecraft/DedicatedServer]: Starting minecraft server version 1.20.1
+[22:01:51] [Server thread/INFO] [minecraft/DedicatedServer]: Loading properties
+[22:01:51] [Server thread/INFO] [minecraft/DedicatedServer]: Default game type: SURVIVAL
+[22:01:51] [Server thread/INFO] [minecraft/MinecraftServer]: Generating keypair
+[22:01:51] [Server thread/INFO] [minecraft/DedicatedServer]: Starting Minecraft server on 127.0.0.1:25721
+[22:01:51] [Server thread/INFO] [minecraft/ServerConnectionListener]: Using epoll channel type
+[22:01:51] [Server thread/WARN] [io.ne.ut.in.MacAddressUtil/]: Failed to find a usable hardware address from the network interfaces; using random bytes: 35:77:a6:36:fc:a1:f0:8d
+[22:01:51] [Server thread/WARN] [minecraft/DedicatedServer]: **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[22:01:51] [Server thread/WARN] [minecraft/DedicatedServer]: The server will make no attempt to authenticate usernames. Beware.
+[22:01:51] [Server thread/WARN] [minecraft/DedicatedServer]: While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
+[22:01:51] [Server thread/WARN] [minecraft/DedicatedServer]: To change this, set "online-mode" to "true" in the server.properties file.
+[22:01:52] [Server thread/INFO] [de.ri.wo.LocalUndergroundBiomes/]: Riftstrata local underground biome scope attached to vanilla Overworld
+[22:01:52] [Server thread/INFO] [minecraft/DedicatedServer]: Preparing level "Route271"
+[22:02:14] [Server thread/INFO] [minecraft/MinecraftServer]: Preparing start region for dimension minecraft:overworld
+[22:02:31] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[22:02:31] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[22:02:31] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[22:02:31] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[22:02:31] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[22:02:31] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[22:02:31] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[22:02:31] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[22:02:31] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[22:02:31] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[22:02:31] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[22:02:31] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[22:02:31] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[22:02:31] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[22:02:31] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[22:02:31] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[22:02:31] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[22:02:31] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[22:02:31] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[22:02:31] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[22:02:31] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[22:02:31] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[22:02:31] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[22:02:31] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[22:02:31] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[22:02:31] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[22:02:31] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[22:02:31] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[22:02:31] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[22:02:31] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[22:02:31] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[22:02:31] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[22:02:31] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[22:02:31] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[22:02:31] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[22:02:31] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[22:02:32] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[22:02:32] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[22:02:33] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[22:02:35] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[22:02:35] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[22:02:35] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[22:02:35] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[22:02:35] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[22:02:36] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[22:02:37] [Server thread/INFO] [minecraft/LoggerChunkProgressListener]: Time elapsed: 23378 ms
+[22:02:37] [Server thread/INFO] [minecraft/DedicatedServer]: Done (45.574s)! For help, type "help"
+[22:02:37] [LanServerPinger #1/WARN] [minecraft/LanServerPinger]: LanServerPinger: Network is unreachable
+[22:02:37] [Server thread/INFO] [ne.mi.se.pe.PermissionAPI/]: Successfully initialized permission handler forge:default_handler
+[22:02:38] [Server thread/INFO] [minecraft/PlayerList]: Court64Stock[embedded] logged in with entity id 228 at (367.5, 85.0, 464.5)
+[22:02:38] [Server thread/INFO] [minecraft/MinecraftServer]: Court64Stock joined the game
+[22:02:47] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 10179ms or 203 ticks behind
+[22:02:49] [Server thread/INFO] [minecraft/MinecraftServer]: Court64Stock has made the advancement [Cover Me with Diamonds]
+COURT64_SUMMON 3fbbd0d9-6c67-46a9-b117-eb86d236859c phaseAfter=107 unchangedShards=2
+COURT64_TRACE t=150 state=0/30 boss=167.7435 player=20.0 moves=5 shields=0 phases=[0]
+COURT64_TRACE t=225 state=3/30 boss=141.39151 player=20.0 moves=55 shields=0 phases=[0, 1, 2, 3]
+COURT64_TRACE t=300 state=1/23 boss=132.60751 player=20.0 moves=92 shields=0 phases=[0, 1, 2, 3]
+COURT64_TRACE t=375 state=0/9 boss=97.47153 player=20.0 moves=116 shields=0 phases=[0, 1, 2, 3]
+COURT64_TRACE t=450 state=3/9 boss=88.68753 player=20.0 moves=130 shields=1 phases=[0, 1, 2, 3]
+COURT64_TRACE t=525 state=3/36 boss=79.903534 player=20.0 moves=173 shields=1 phases=[0, 1, 2, 3, 4]
+COURT64_TRACE t=600 state=5/29 boss=79.903534 player=20.0 moves=182 shields=2 phases=[0, 1, 2, 3, 4, 5]
+COURT64_TRACE t=675 state=3/45 boss=44.767536 player=20.0 moves=217 shields=3 phases=[0, 1, 2, 3, 4, 5]
+COURT64_TRACE t=750 state=5/38 boss=44.767536 player=20.0 moves=249 shields=3 phases=[0, 1, 2, 3, 4, 5]
+COURT64_TRACE t=825 state=0/6 boss=9.631535 player=20.0 moves=250 shields=4 phases=[0, 1, 2, 3, 4, 5]
+COURT64_TRACE t=900 state=5/47 boss=9.631535 player=20.0 moves=297 shields=5 phases=[0, 1, 2, 3, 4, 5]
+COURT64_DROPS emerald=3 iron=5 ids=[c9cc03f4-3418-4e15-a7b8-cff4a6ec1484, d2a36d1a-a6af-46c3-a543-3a40bf4868c5]
+[22:03:34] [Server thread/INFO] [minecraft/MinecraftServer]: Court64Stock has made the advancement [Acquire Hardware]
+COURT64_END PASS genuineDrops=3/5 guarded=2.256498 recovery=8.784 nativeShieldBlocks=5 hits=21 FinaleTicks=177 source=natural_preserved
+[22:03:34] [Server thread/INFO] [minecraft/MinecraftServer]: Saving the game (this may take a moment!)
+[22:03:36] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (Route271): All chunks are saved
+[22:03:36] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (far_rift): All chunks are saved
+[22:03:36] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[22:03:36] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[22:03:36] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+[22:03:36] [Server thread/INFO] [minecraft/MinecraftServer]: Saved the game
+[22:03:36] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping the server
+[22:03:36] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[22:03:36] [Server thread/INFO] [minecraft/MinecraftServer]: Saving players
+[22:03:36] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: Court64Stock lost connection: Server closed
+[22:03:36] [Server thread/INFO] [minecraft/MinecraftServer]: Court64Stock left the game
+[22:03:36] [Server thread/INFO] [minecraft/MinecraftServer]: Saving worlds
+[22:03:39] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Wild275Synthetic]'/minecraft:overworld
+[22:03:39] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Wild275Synthetic]'/riftstrata:far_rift
+[22:03:39] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Wild275Synthetic]'/minecraft:the_end
+[22:03:39] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Wild275Synthetic]'/minecraft:the_nether
+[22:03:39] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (Route271): All chunks are saved
+[22:03:39] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (far_rift): All chunks are saved
+[22:03:39] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[22:03:39] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[22:03:39] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
