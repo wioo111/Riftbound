@@ -1,5 +1,6 @@
 package dev.riftstrata.world.wayfinding;
 
+import dev.riftstrata.world.landforms.CrystalEntranceWitness;
 import dev.riftstrata.Riftstrata;
 import java.util.ArrayDeque;
 import java.util.HashMap;
@@ -55,9 +56,11 @@ public final class Wayfinding {
     }
     private record Cached(Result result, long until) {}
     private record Anchor(ResourceLocation target, BlockPos position) {}
-    private record Follow(ResourceLocation target, long until) {}
+    private record CrystalObservation(ServerPlayer player, ResourceLocation target, BlockPos at) {}
+    private record Follow(ResourceLocation target, long until, @Nullable BlockPos lastCrystalApproach, @Nullable net.minecraft.world.phys.Vec3 lastCrystalSample) {}
     private static final class State {
         final WayfindingDirectory directory;
+        CrystalObservation crystalObservation;
         final Map<UUID, Follow> following = new LinkedHashMap<>();
         State(ServerLevel level) { directory = WayfindingDirectory.get(level); }
         final Map<Key, Cached> answers = new LinkedHashMap<>();
@@ -154,7 +157,15 @@ public final class Wayfinding {
     private static void revalidate(ServerLevel level, State state, Anchor anchor) {
         var t = WayfindingTargets.get(anchor.target());
         var at = anchor.position();
-        if (t == null || !WayfindingTargets.remainsCheckable(level, at)) return;
+        if (t == null) return;
+        if (WayfindingTargets.crystal(t)) {
+            var check = CrystalEntranceWitness.recheck(level,at);
+            if (check != CrystalEntranceWitness.Check.UNKNOWN)
+                state.directory.note(anchor.target(),at,"verified_crystal_mouth",
+                        check != CrystalEntranceWitness.Check.OPEN,check == CrystalEntranceWitness.Check.DEMOLISHED);
+            return;
+        }
+        if (!WayfindingTargets.remainsCheckable(level, at)) return;
         var result = WayfindingTargets.loaded(level,t,at.getX() >> 4,at.getZ() >> 4,at);
         if (result == null) return; // a missing reference/root stays inconclusive
         boolean ruined = result.status() != Status.ENTRANCE || !at.equals(result.position());
@@ -233,11 +244,19 @@ public final class Wayfinding {
     @SubscribeEvent public static void tick(TickEvent.LevelTickEvent event) {
         if (event.phase != TickEvent.Phase.END || !(event.level instanceof ServerLevel level)) return;
         var state = LEVELS.get(level);
-        if (state == null || state.queue.isEmpty() && state.recheck.isEmpty()) return;
+        if (state == null || state.queue.isEmpty() && state.recheck.isEmpty() && state.crystalObservation == null) return;
+        long begin = System.nanoTime();
         var edited = state.recheck.pollFirst();
         if (edited != null) revalidate(level,state,edited);
-        long begin = System.nanoTime();
-        for (int count = 0; count < WORK_PER_TICK && !state.queue.isEmpty(); count++) {
+        if (System.nanoTime() - begin >= MAX_WORK_NANOS) return;
+        // At most one close, explicit-follow observation; no per-chunk crystal scanning.
+        var observation = state.crystalObservation;
+        if (observation != null) {
+            state.crystalObservation = null;
+            observeCrystal(level,state,observation);
+            if (System.nanoTime() - begin >= MAX_WORK_NANOS) return;
+        }
+        for (int count = observation == null ? 0 : 1; count < WORK_PER_TICK && !state.queue.isEmpty(); count++) {
             var job = state.queue.removeFirst();
             if (step(level, job)) {
                 state.active.remove(job.key);
@@ -263,11 +282,11 @@ public final class Wayfinding {
         var l = player.serverLevel();
         var t = WayfindingTargets.get(target);
         if (!l.getServer().isSameThread() || t == null || !l.dimension().equals(t.dimension())
-                || t.structure() == null) return;
+                || t.structure() == null && !WayfindingTargets.crystal(t)) return;
         var state = LEVELS.computeIfAbsent(l,State::new);
         if (state.following.size() >= 64 && !state.following.containsKey(player.getUUID()))
             state.following.remove(state.following.keySet().iterator().next());
-        state.following.put(player.getUUID(), new Follow(target, l.getGameTime() + FOLLOW_TICKS));
+        state.following.put(player.getUUID(), new Follow(target, l.getGameTime() + FOLLOW_TICKS,null,null));
     }
 
     @SubscribeEvent public static void loaded(LevelEvent.Load event) {
@@ -275,8 +294,7 @@ public final class Wayfinding {
     }
 
     @SubscribeEvent public static void playerTick(TickEvent.PlayerTickEvent event) {
-        if (event.phase != TickEvent.Phase.END || !(event.player instanceof ServerPlayer player)
-                || ((player.tickCount + player.getId()) % 40) != 0) return;
+        if (event.phase != TickEvent.Phase.END || !(event.player instanceof ServerPlayer player)) return;
         var level = player.serverLevel();
         var state = LEVELS.get(level);
         if (state == null || state.following.isEmpty()) return;
@@ -289,10 +307,41 @@ public final class Wayfinding {
         var target = follow.target();
         var t = WayfindingTargets.get(target);
         var origin = player.blockPosition();
+        if (WayfindingTargets.crystal(t)) {
+            if ((player.tickCount + player.getId()) % 5 != 0 || player.isSpectator()
+                    || player instanceof net.minecraftforge.common.util.FakePlayer) return;
+            var mouth = CrystalEntranceWitness.approachAnchor(origin);
+            var position = player.position();
+            var previous = follow.lastCrystalSample();
+            // A remote jump or idle pause at a newly teleported position is not walking to a mouth.
+            // Minimal movement is sufficient; fast movement still cannot bypass physical terrain checks.
+            double movement = previous == null ? 0 : position.distanceToSqr(previous);
+            var attempted = mouth != null && mouth.equals(follow.lastCrystalApproach()) ? mouth : null;
+            state.following.put(player.getUUID(),new Follow(target,follow.until(),attempted,position));
+            if (state.crystalObservation == null && mouth != null && attempted == null
+                    && movement >= 0.0064 && movement <= 10.5625)
+                state.crystalObservation = new CrystalObservation(player,target,mouth);
+            return;
+        }
+        if ((player.tickCount + player.getId()) % 40 != 0) return;
         var result = WayfindingTargets.loaded(level,t, origin.getX() >> 4,origin.getZ() >> 4,origin);
         if (result != null && result.status() == Status.ENTRANCE
                 && horizontalDistance(origin,result.position()) <= 48L * 48) {
             state.directory.note(target,result.position(),result.evidence(),false);
+            state.following.remove(player.getUUID());
+        }
+    }
+
+    private static void observeCrystal(ServerLevel level,State state,CrystalObservation observation) {
+        var player = observation.player();
+        var follow = state.following.get(player.getUUID());
+        if (follow == null || level.getGameTime() >= follow.until() || !follow.target().equals(observation.target())
+                || player.isRemoved() || !player.isAlive() || player.serverLevel() != level
+                || !observation.at().equals(CrystalEntranceWitness.approachAnchor(player.blockPosition()))) return;
+        state.following.put(player.getUUID(),new Follow(follow.target(),follow.until(),observation.at(),player.position()));
+        var entrance = CrystalEntranceWitness.observe(level,player.blockPosition());
+        if (entrance != null) {
+            state.directory.note(observation.target(),entrance,"verified_crystal_mouth",false);
             state.following.remove(player.getUUID());
         }
     }

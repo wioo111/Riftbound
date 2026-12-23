@@ -181,8 +181,21 @@ public final class VillageWaypointTrades {
         if (tier <= 0) return;
         BlockPos origin = merchant.blockPosition();
         if (!level.hasChunkAt(origin)) return;
+        // Sneak + empty hand asks an experienced cartographer for the free crystal clue.
+        // A normal interaction keeps the exact vanilla trade path and usual corruption lead.
+        if (tier >= 3 && merchant instanceof Villager
+                && event.getEntity() instanceof net.minecraft.server.level.ServerPlayer player
+                && !(player instanceof net.minecraftforge.common.util.FakePlayer)
+                && player.isShiftKeyDown() && player.getMainHandItem().isEmpty()) {
+            var crystal = id("crystal_cavern");
+            player.displayClientMessage(VillageWayfinding.areaLead(level,origin,crystal),true);
+            Wayfinding.follow(player,crystal);
+            event.setCanceled(true);
+            event.setCancellationResult(net.minecraft.world.InteractionResult.CONSUME);
+            return;
+        }
         schedule(level, origin, tier);
-        if (tier < 2) { showAreaLead(event, level, origin); return; }
+        if (tier < 2) { showAreaLead(event, level, origin,tier >= 3 && merchant instanceof Villager); return; }
         if (event.getEntity() instanceof net.minecraft.server.level.ServerPlayer customer)
             noteActiveVisit(level, origin, customer);
 
@@ -193,7 +206,7 @@ public final class VillageWaypointTrades {
             .map(route -> VillageWayfinding.chart(level, origin, route.target()))
             .flatMap(java.util.Optional::stream).toList();
         if (candidates.isEmpty() && !merchant.getPersistentData().getBoolean(OFFER_FLAG)) {
-            showAreaLead(event, level, origin); return;
+            showAreaLead(event, level, origin,tier >= 3 && merchant instanceof Villager); return;
         }
 
         var offers = merchant.getOffers();
@@ -214,17 +227,20 @@ public final class VillageWaypointTrades {
                 merchant.getPersistentData().putBoolean(OFFER_FLAG, true);
             });
         }
-        if (offered.isEmpty()) showAreaLead(event, level, origin);
+        if (offered.isEmpty()) showAreaLead(event, level, origin,tier >= 3 && merchant instanceof Villager);
     }
 
-    private static void showAreaLead(PlayerInteractEvent.EntityInteract event, ServerLevel level, BlockPos origin) {
+    private static void showAreaLead(PlayerInteractEvent.EntityInteract event, ServerLevel level, BlockPos origin, boolean crystalQuestion) {
         if (!(event.getEntity() instanceof net.minecraft.server.level.ServerPlayer player)
             || !player.getItemInHand(event.getHand()).isEmpty()) return;
         var data = player.getPersistentData();
         String key = "riftstrata:wayfinding_next_area_lead";
         if (data.getLong(key) > level.getGameTime()) return;
         data.putLong(key, level.getGameTime() + 100);
-        player.displayClientMessage(VillageWayfinding.areaLead(level, origin, VillageWayfinding.CORRUPTION), true);
+        var notice = VillageWayfinding.areaLead(level, origin, VillageWayfinding.CORRUPTION);
+        if (crystalQuestion && VillageWayfinding.chart(level,origin,id("crystal_cavern")).isEmpty())
+            notice.append(" · ").append(net.minecraft.network.chat.Component.translatable("riftstrata.wayfinding.ask_crystal"));
+        player.displayClientMessage(notice,true);
         Wayfinding.follow(player, VillageWayfinding.CORRUPTION);
     }
 

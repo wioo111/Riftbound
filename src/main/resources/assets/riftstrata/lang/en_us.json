@@ -756,6 +756,7 @@
   "riftstrata.wayfinding.short.crystal_cavern": "Crystal Cavern",
   "riftstrata.wayfinding.clue.crystal_growth": "Check exposed crystal clusters and glints in caves.",
   "riftstrata.wayfinding.sign.crystal_growth": "Look for glints",
+  "riftstrata.wayfinding.ask_crystal": "Sneak and talk empty-handed to ask about crystal caves.",
   "riftstrata.wayfinding.map.corruption_ravine": "Purple Soil Survey",
   "riftstrata.wayfinding.short.corruption_ravine": "Corruption Ravine",
   "riftstrata.wayfinding.clue.purple_outcrop": "Look for purple outcrops and a path down the fissure.",

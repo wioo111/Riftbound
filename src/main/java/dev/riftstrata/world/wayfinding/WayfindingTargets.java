@@ -47,7 +47,7 @@ final class WayfindingTargets {
     static Target get(ResourceLocation id) { return TARGETS.get(id); }
     static java.util.List<ResourceLocation> withEntrances(ResourceKey<Level> key) {
         return TARGETS.entrySet().stream().filter(e -> e.getValue().dimension().equals(key)
-                && e.getValue().structure() != null && !e.getValue().recipe().isEmpty()).map(Map.Entry::getKey).toList();
+                && (crystal(e.getValue()) || e.getValue().structure() != null && !e.getValue().recipe().isEmpty())).map(Map.Entry::getKey).toList();
     }
 
     private static Map<ResourceLocation, Target> catalog() {
@@ -88,6 +88,8 @@ final class WayfindingTargets {
                     feature, Set.of(), true));
         return Map.copyOf(m);
     }
+
+    static boolean crystal(@Nullable Target t) { return t != null && t.feature() && "crystal_cavern".equals(t.recipe()); }
 
     private static void alias(Map<ResourceLocation, Target> m, String alias, String canonical) {
         m.put(id(alias), m.get(id(canonical)));
