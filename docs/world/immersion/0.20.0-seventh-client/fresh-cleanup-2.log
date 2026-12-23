@@ -1,0 +1,14 @@
+focus True
+key t
+wait 0.4
+text /kill @e[tag=qa020]
+wait 0.6
+key Return
+wait 1
+
+
+ACTUAL FEEDBACK /kill @e[tag=qa020] ['[10:59:37] [Server thread/INFO] [minecraft/MinecraftServer]: [Court64Stock: Killed Floating Whale]', '[10:59:37] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Killed Floating Whale']
+wait 1.2
+shot 020-fresh-clean
+
+

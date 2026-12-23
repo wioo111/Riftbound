@@ -1,0 +1,213 @@
+wait 1.2
+shot old-relogin-before-movement
+
+
+focus True
+key t
+wait 0.4
+text /data get entity @e[type=riftstrata:drowner,tag=qa35,limit=1] UUID
+wait 0.6
+key Return
+wait 1
+
+
+ACTUAL FEEDBACK /data get entity @e[type=riftstrata:drowner,tag=qa35,limit=1] UUID ['[10:51:22] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Drowner has the following entity data: [I; 787372264, 1602441067, -2114131671, -1974970598]']
+focus True
+key t
+wait 0.4
+text /data get entity @e[type=riftstrata:drowner,tag=qa35,limit=1] Pos
+wait 0.6
+key Return
+wait 1
+
+
+ACTUAL FEEDBACK /data get entity @e[type=riftstrata:drowner,tag=qa35,limit=1] Pos ['[10:51:27] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Drowner has the following entity data: [-3.25d, 83.0d, 0.5d]']
+focus True
+key t
+wait 0.4
+text /data get entity @e[type=riftstrata:drowner,tag=qa35,limit=1] Health
+wait 0.6
+key Return
+wait 1
+
+
+ACTUAL FEEDBACK /data get entity @e[type=riftstrata:drowner,tag=qa35,limit=1] Health ['[10:51:32] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Drowner has the following entity data: 20.0f']
+OLD SAME UUID actual drowner 2eee58e8-5f83-4f6b-81fc-e9298a48571a
+focus True
+key t
+wait 0.4
+text /data get entity @e[type=riftstrata:lantern_jelly,tag=qa35,limit=1] UUID
+wait 0.6
+key Return
+wait 1
+
+
+ACTUAL FEEDBACK /data get entity @e[type=riftstrata:lantern_jelly,tag=qa35,limit=1] UUID ['[10:51:37] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Lantern Jelly has the following entity data: [I; -146840087, 345262699, -1313945701, -1553012105]']
+focus True
+key t
+wait 0.4
+text /data get entity @e[type=riftstrata:lantern_jelly,tag=qa35,limit=1] Pos
+wait 0.6
+key Return
+wait 1
+
+
+ACTUAL FEEDBACK /data get entity @e[type=riftstrata:lantern_jelly,tag=qa35,limit=1] Pos ['[10:51:42] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Lantern Jelly has the following entity data: [-0.75d, 83.0d, 0.5d]']
+focus True
+key t
+wait 0.4
+text /data get entity @e[type=riftstrata:lantern_jelly,tag=qa35,limit=1] Health
+wait 0.6
+key Return
+wait 1
+
+
+ACTUAL FEEDBACK /data get entity @e[type=riftstrata:lantern_jelly,tag=qa35,limit=1] Health ['[10:51:48] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Lantern Jelly has the following entity data: 6.0f']
+OLD SAME UUID actual lantern_jelly f73f65e9-1494-4a6b-b1ae-c79ba36eea77
+focus True
+key t
+wait 0.4
+text /data get entity @e[type=riftstrata:abyss_stalker,tag=qa35,limit=1] UUID
+wait 0.6
+key Return
+wait 1
+
+
+ACTUAL FEEDBACK /data get entity @e[type=riftstrata:abyss_stalker,tag=qa35,limit=1] UUID ['[10:51:53] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Abyss Stalker has the following entity data: [I; 612508989, 86461517, -1488850352, 466226703]']
+focus True
+key t
+wait 0.4
+text /data get entity @e[type=riftstrata:abyss_stalker,tag=qa35,limit=1] Pos
+wait 0.6
+key Return
+wait 1
+
+
+ACTUAL FEEDBACK /data get entity @e[type=riftstrata:abyss_stalker,tag=qa35,limit=1] Pos ['[10:51:58] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Abyss Stalker has the following entity data: [1.75d, 83.0d, 0.5d]']
+focus True
+key t
+wait 0.4
+text /data get entity @e[type=riftstrata:abyss_stalker,tag=qa35,limit=1] Health
+wait 0.6
+key Return
+wait 1
+
+
+ACTUAL FEEDBACK /data get entity @e[type=riftstrata:abyss_stalker,tag=qa35,limit=1] Health ['[10:52:03] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Abyss Stalker has the following entity data: 14.0f']
+OLD SAME UUID actual abyss_stalker 2482253d-0527-4c4d-a741-f2501bca0e0f
+focus True
+key t
+wait 0.4
+text /data get entity @e[type=riftstrata:wreck_hermit,tag=qa35,limit=1] UUID
+wait 0.6
+key Return
+wait 1
+
+
+ACTUAL FEEDBACK /data get entity @e[type=riftstrata:wreck_hermit,tag=qa35,limit=1] UUID ['[10:52:08] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Wreck Hermit has the following entity data: [I; 1578779368, 397426912, -1142023839, -604538229]']
+focus True
+key t
+wait 0.4
+text /data get entity @e[type=riftstrata:wreck_hermit,tag=qa35,limit=1] Pos
+wait 0.6
+key Return
+wait 1
+
+
+ACTUAL FEEDBACK /data get entity @e[type=riftstrata:wreck_hermit,tag=qa35,limit=1] Pos ['[10:52:13] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Wreck Hermit has the following entity data: [4.25d, 81.1d, 0.5d]']
+focus True
+key t
+wait 0.4
+text /data get entity @e[type=riftstrata:wreck_hermit,tag=qa35,limit=1] Health
+wait 0.6
+key Return
+wait 1
+
+
+ACTUAL FEEDBACK /data get entity @e[type=riftstrata:wreck_hermit,tag=qa35,limit=1] Health ['[10:52:18] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Wreck Hermit has the following entity data: 10.0f']
+OLD SAME UUID actual wreck_hermit 5e1a42e8-17b0-40e0-bbee-1961dbf77a8b
+focus True
+key t
+wait 0.4
+text /tp @s -3.25 82.2 -2.5 facing entity @e[type=riftstrata:drowner,tag=qa35,limit=1] eyes
+wait 0.6
+key Return
+wait 1
+
+
+ACTUAL FEEDBACK /tp @s -3.25 82.2 -2.5 facing entity @e[type=riftstrata:drowner,tag=qa35,limit=1] eyes ['[10:52:24] [Server thread/INFO] [minecraft/MinecraftServer]: [Court64Stock: Teleported Court64Stock to -3.250000, 82.200000, -2.500000]', '[10:52:24] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Teleported Court64Stock to -3.250000, 82.200000, -2.500000']
+wait 0.8
+shot 020-old-drowner-front
+
+
+focus True
+key t
+wait 0.4
+text /tp @s -5.1 82.2 0.5 facing entity @e[type=riftstrata:drowner,tag=qa35,limit=1] eyes
+wait 0.6
+key Return
+wait 1
+
+
+ACTUAL FEEDBACK /tp @s -5.1 82.2 0.5 facing entity @e[type=riftstrata:drowner,tag=qa35,limit=1] eyes ['[10:52:33] [Server thread/INFO] [minecraft/MinecraftServer]: [Court64Stock: Teleported Court64Stock to -5.100000, 82.200000, 0.500000]', '[10:52:33] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Teleported Court64Stock to -5.100000, 82.200000, 0.500000']
+wait 0.8
+shot 020-old-drowner-foot-side
+
+
+focus True
+key t
+wait 0.4
+text /tp @s 1.75 82.2 -2.5 facing entity @e[type=riftstrata:abyss_stalker,tag=qa35,limit=1] eyes
+wait 0.6
+key Return
+wait 1
+
+
+ACTUAL FEEDBACK /tp @s 1.75 82.2 -2.5 facing entity @e[type=riftstrata:abyss_stalker,tag=qa35,limit=1] eyes ['[10:52:39] [Server thread/INFO] [minecraft/MinecraftServer]: [Court64Stock: Teleported Court64Stock to 1.750000, 82.200000, -2.500000]', '[10:52:40] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Teleported Court64Stock to 1.750000, 82.200000, -2.500000']
+wait 0.8
+shot 020-old-stalker-front
+
+
+focus True
+key t
+wait 0.4
+text /tp @s 4.9 82.2 0.5 facing entity @e[type=riftstrata:abyss_stalker,tag=qa35,limit=1] eyes
+wait 0.6
+key Return
+wait 1
+
+
+ACTUAL FEEDBACK /tp @s 4.9 82.2 0.5 facing entity @e[type=riftstrata:abyss_stalker,tag=qa35,limit=1] eyes ['[10:52:47] [Server thread/INFO] [minecraft/MinecraftServer]: [Court64Stock: Teleported Court64Stock to 4.900000, 82.200000, 0.500000]', '[10:52:47] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Teleported Court64Stock to 4.900000, 82.200000, 0.500000']
+wait 0.8
+shot 020-old-stalker-dorsal-side
+
+
+focus True
+key t
+wait 0.4
+text /tp @s -0.75 82.2 -2.5 facing entity @e[type=riftstrata:lantern_jelly,tag=qa35,limit=1] eyes
+wait 0.6
+key Return
+wait 1
+
+
+ACTUAL FEEDBACK /tp @s -0.75 82.2 -2.5 facing entity @e[type=riftstrata:lantern_jelly,tag=qa35,limit=1] eyes ['[10:52:57] [Server thread/INFO] [minecraft/MinecraftServer]: [Court64Stock: Teleported Court64Stock to -0.750000, 82.200000, -2.500000]', '[10:52:57] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Teleported Court64Stock to -0.750000, 82.200000, -2.500000']
+wait 0.8
+shot 020-old-jelly
+
+
+focus True
+key t
+wait 0.4
+text /tp @s 4.25 81.1 -2.5 0 28
+wait 0.6
+key Return
+wait 1
+
+
+ACTUAL FEEDBACK /tp @s 4.25 81.1 -2.5 0 28 ['[10:53:03] [Server thread/INFO] [minecraft/MinecraftServer]: [Court64Stock: Teleported Court64Stock to 4.250000, 81.100000, -2.500000]', '[10:53:03] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Teleported Court64Stock to 4.250000, 81.100000, -2.500000']
+wait 1.2
+shot 020-old-hermit
+
+
+OLD true same UUID visuals complete. Inspect actual images then save/title. Do not kill old four.

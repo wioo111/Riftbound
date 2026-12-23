@@ -1,0 +1,53 @@
+focus True
+key t
+wait 0.4
+text /summon riftstrata:coffin_revenant 0.5 80 0.5 {NoAI:1b,NoGravity:1b,Rotation:[180f,0f],Tags:[qa020]}
+wait 0.6
+key Return
+wait 1
+
+
+ACTUAL FEEDBACK /summon riftstrata:coffin_revenant 0.5 80 0.5 {NoAI:1b,NoGravity:1b,Rotation:[180f,0f],Tags:[qa020]} ['[10:57:15] [Server thread/INFO] [minecraft/MinecraftServer]: [Court64Stock: Summoned new Coffin Revenant]', '[10:57:15] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Summoned new Coffin Revenant']
+focus True
+key t
+wait 0.4
+text /tp @s 0.5 80 -3.8 facing entity @e[type=riftstrata:coffin_revenant,tag=qa020,limit=1] eyes
+wait 0.6
+key Return
+wait 1
+
+
+ACTUAL FEEDBACK /tp @s 0.5 80 -3.8 facing entity @e[type=riftstrata:coffin_revenant,tag=qa020,limit=1] eyes ['[10:57:20] [Server thread/INFO] [minecraft/MinecraftServer]: [Court64Stock: Teleported Court64Stock to 0.500000, 80.000000, -3.800000]', '[10:57:20] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Teleported Court64Stock to 0.500000, 80.000000, -3.800000']
+wait 0.8
+shot 020-fresh-coffin-front
+
+
+focus True
+key t
+wait 0.4
+text /tp @s 3.3 80 0.5 facing entity @e[type=riftstrata:coffin_revenant,tag=qa020,limit=1] eyes
+wait 0.6
+key Return
+wait 1
+
+
+ACTUAL FEEDBACK /tp @s 3.3 80 0.5 facing entity @e[type=riftstrata:coffin_revenant,tag=qa020,limit=1] eyes ['[10:57:28] [Server thread/INFO] [minecraft/MinecraftServer]: [Court64Stock: Teleported Court64Stock to 3.300000, 80.000000, 0.500000]', '[10:57:28] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Teleported Court64Stock to 3.300000, 80.000000, 0.500000']
+wait 0.8
+shot 020-fresh-coffin-rarm
+
+
+focus True
+key t
+wait 0.4
+text /tp @s -3.3 80 0.5 facing entity @e[type=riftstrata:coffin_revenant,tag=qa020,limit=1] eyes
+wait 0.6
+key Return
+wait 1
+
+
+ACTUAL FEEDBACK /tp @s -3.3 80 0.5 facing entity @e[type=riftstrata:coffin_revenant,tag=qa020,limit=1] eyes ['[10:57:36] [Server thread/INFO] [minecraft/MinecraftServer]: [Court64Stock: Teleported Court64Stock to -3.300000, 80.000000, 0.500000]', '[10:57:36] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Teleported Court64Stock to -3.300000, 80.000000, 0.500000']
+wait 0.8
+shot 020-fresh-coffin-larm
+
+
+Observe actual arm attachments and no gap. NoAI only model.

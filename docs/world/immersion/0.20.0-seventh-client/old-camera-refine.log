@@ -1,0 +1,28 @@
+focus True
+key t
+wait 0.4
+text /tp @s -5.8 82.2 0.5 -90 12
+wait 0.6
+key Return
+wait 1
+
+
+ACTUAL FEEDBACK /tp @s -5.8 82.2 0.5 -90 12 ['[10:53:25] [Server thread/INFO] [minecraft/MinecraftServer]: [Court64Stock: Teleported Court64Stock to -5.800000, 82.200000, 0.500000]', '[10:53:25] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Teleported Court64Stock to -5.800000, 82.200000, 0.500000']
+wait 1.8
+shot 020-old-drowner-side-explicit
+
+
+focus True
+key t
+wait 0.4
+text /tp @s -3.25 82.2 -3.5 0 10
+wait 0.6
+key Return
+wait 1
+
+
+ACTUAL FEEDBACK /tp @s -3.25 82.2 -3.5 0 10 ['[10:53:32] [Server thread/INFO] [minecraft/MinecraftServer]: [Court64Stock: Teleported Court64Stock to -3.250000, 82.200000, -3.500000]', '[10:53:32] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Teleported Court64Stock to -3.250000, 82.200000, -3.500000']
+wait 1.5
+shot 020-old-drowner-front-explicit
+
+

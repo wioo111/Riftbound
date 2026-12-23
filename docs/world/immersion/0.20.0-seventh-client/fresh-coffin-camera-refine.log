@@ -1,0 +1,42 @@
+focus True
+key t
+wait 0.4
+text /tp @s 0.5 80 -3.8 0 9
+wait 0.6
+key Return
+wait 1
+
+
+ACTUAL FEEDBACK /tp @s 0.5 80 -3.8 0 9 ['[10:57:49] [Server thread/INFO] [minecraft/MinecraftServer]: [Court64Stock: Teleported Court64Stock to 0.500000, 80.000000, -3.800000]', '[10:57:49] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Teleported Court64Stock to 0.500000, 80.000000, -3.800000']
+wait 1.5
+shot 020-fresh-coffin-front-explicit
+
+
+focus True
+key t
+wait 0.4
+text /tp @s 4 80 0.5 90 9
+wait 0.6
+key Return
+wait 1
+
+
+ACTUAL FEEDBACK /tp @s 4 80 0.5 90 9 ['[10:57:55] [Server thread/INFO] [minecraft/MinecraftServer]: [Court64Stock: Teleported Court64Stock to 4.500000, 80.000000, 0.500000]', '[10:57:55] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Teleported Court64Stock to 4.500000, 80.000000, 0.500000']
+wait 1.5
+shot 020-fresh-coffin-rarm-explicit
+
+
+focus True
+key t
+wait 0.4
+text /tp @s -3 80 0.5 -90 9
+wait 0.6
+key Return
+wait 1
+
+
+ACTUAL FEEDBACK /tp @s -3 80 0.5 -90 9 ['[10:58:01] [Server thread/INFO] [minecraft/MinecraftServer]: [Court64Stock: Teleported Court64Stock to -2.500000, 80.000000, 0.500000]', '[10:58:01] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Teleported Court64Stock to -2.500000, 80.000000, 0.500000']
+wait 1.5
+shot 020-fresh-coffin-larm-explicit
+
+

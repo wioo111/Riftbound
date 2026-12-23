@@ -1,0 +1,7 @@
+video-start drowner020-active 14
+shot drowner020-active-a
+wait 5
+shot drowner020-active-b
+wait 9.5
+video 0
+

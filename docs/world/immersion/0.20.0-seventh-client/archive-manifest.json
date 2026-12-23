@@ -1,0 +1,387 @@
+{
+  "final-private-receipt.json": {
+    "original_sha256": "a909c1c7f856650c2642fe976747b0f10a91f3e66c4f2caee7ef847f54d5d1f3",
+    "archived_sha256": "3fa79130149e4a3d7229b3b1ab1a0be646313a6a642779f2468fb41081cb2d33",
+    "absolute_workspace_path_redacted": true
+  },
+  "fresh-cleanup-1.log": {
+    "original_sha256": "8495cae345db10a1ffab3475372fe650a1d5026619d21c9350cc161495cb0791",
+    "archived_sha256": "8495cae345db10a1ffab3475372fe650a1d5026619d21c9350cc161495cb0791",
+    "absolute_workspace_path_redacted": false
+  },
+  "fresh-drowner-video.log": {
+    "original_sha256": "307243775f2fd5b24d27662fd44b7275af9e309b904e3bdbd48d9ddc69d525aa",
+    "archived_sha256": "307243775f2fd5b24d27662fd44b7275af9e309b904e3bdbd48d9ddc69d525aa",
+    "absolute_workspace_path_redacted": false
+  },
+  "020-controlled-deer-wet-ffmpeg.log": {
+    "original_sha256": "039bf680312d65620c41ab0575d22ffda8d4ec36d7d575cad966b724e26a2b70",
+    "archived_sha256": "039bf680312d65620c41ab0575d22ffda8d4ec36d7d575cad966b724e26a2b70",
+    "absolute_workspace_path_redacted": false
+  },
+  "client-console.log": {
+    "original_sha256": "f44e6a59b7c23057932a1c7db668821224c96b5cedcf581bcd4c1001eb6e1b4d",
+    "archived_sha256": "f7f392edc094617da12f1ce8ac215aa4a7be0d19179f9f960fcd1ae25dce71f5",
+    "absolute_workspace_path_redacted": true
+  },
+  "xorg96-console.log": {
+    "original_sha256": "d77cf8f0809e4149b57c2d6a9604a707756149424c7f31a2c5f05fa56437f70d",
+    "archived_sha256": "ed85b65330a54c40895fd457859bad39e8523ccefda4df24a99e99d7fa62e5d5",
+    "absolute_workspace_path_redacted": true
+  },
+  "drowner-camera-final.log": {
+    "original_sha256": "b6c53312e98241c5e32cab5697346f16b17815e6de75c554c3c7007895720735",
+    "archived_sha256": "b6c53312e98241c5e32cab5697346f16b17815e6de75c554c3c7007895720735",
+    "absolute_workspace_path_redacted": false
+  },
+  "old-geometry-results.log": {
+    "original_sha256": "5fa357497b61c70b92cdb147095b3671a661dbd75e3f586893738f2e711b394c",
+    "archived_sha256": "5fa357497b61c70b92cdb147095b3671a661dbd75e3f586893738f2e711b394c",
+    "absolute_workspace_path_redacted": false
+  },
+  "old-camera-refine.log": {
+    "original_sha256": "8bb0d20f67458ceede22eeb84b441835cb9022945ed7bb96601913868d0fab6a",
+    "archived_sha256": "8bb0d20f67458ceede22eeb84b441835cb9022945ed7bb96601913868d0fab6a",
+    "absolute_workspace_path_redacted": false
+  },
+  "fresh-coffin-camera-refine.log": {
+    "original_sha256": "0def3bf2e1249b0a35ff11161f41bc5d59ebd8f80976665878b7107316490d9d",
+    "archived_sha256": "0def3bf2e1249b0a35ff11161f41bc5d59ebd8f80976665878b7107316490d9d",
+    "absolute_workspace_path_redacted": false
+  },
+  "fresh-drowner-results.log": {
+    "original_sha256": "5f0e45d03edee5c42418b6f6d3179ab14fbc75c42a2adb88f88d47385c925e0d",
+    "archived_sha256": "5f0e45d03edee5c42418b6f6d3179ab14fbc75c42a2adb88f88d47385c925e0d",
+    "absolute_workspace_path_redacted": false
+  },
+  "fresh-cleanup-3.log": {
+    "original_sha256": "f91a7eaaf6fde47780c984db78216e89ce4028b940465f0e17892abeaea2ae5b",
+    "archived_sha256": "f91a7eaaf6fde47780c984db78216e89ce4028b940465f0e17892abeaea2ae5b",
+    "absolute_workspace_path_redacted": false
+  },
+  "drowner020-active-ffmpeg.log": {
+    "original_sha256": "9d87bce7a9b5e800f857b87a8f61e85527a980f07a66a73273e60976b67c4e89",
+    "archived_sha256": "9d87bce7a9b5e800f857b87a8f61e85527a980f07a66a73273e60976b67c4e89",
+    "absolute_workspace_path_redacted": false
+  },
+  "fresh-hag-results.log": {
+    "original_sha256": "66de44d2a1ab766ed373666e24f3e5034759ee75d8ab28070eddc486cfa0016c",
+    "archived_sha256": "66de44d2a1ab766ed373666e24f3e5034759ee75d8ab28070eddc486cfa0016c",
+    "absolute_workspace_path_redacted": false
+  },
+  "whale020-adult-ffmpeg.log": {
+    "original_sha256": "1fc99ab07ef2b99d615a76c9664a47da2a76f362f6961500d0b6cf51c3f5c6d9",
+    "archived_sha256": "1fc99ab07ef2b99d615a76c9664a47da2a76f362f6961500d0b6cf51c3f5c6d9",
+    "absolute_workspace_path_redacted": false
+  },
+  "020-controlled-deer-dry-ffmpeg.log": {
+    "original_sha256": "e4b9a3ddd03815642c8d6f1119115a5e20088a77a306ea8bd52b4822b81fdd8d",
+    "archived_sha256": "e4b9a3ddd03815642c8d6f1119115a5e20088a77a306ea8bd52b4822b81fdd8d",
+    "absolute_workspace_path_redacted": false
+  },
+  "fresh-whale-results.log": {
+    "original_sha256": "b8f09a31dba3a280bf2ef56cb8fff9b836a0678a5bd42d14ff6cb345c1245482",
+    "archived_sha256": "b8f09a31dba3a280bf2ef56cb8fff9b836a0678a5bd42d14ff6cb345c1245482",
+    "absolute_workspace_path_redacted": false
+  },
+  "fresh-coffin-results.log": {
+    "original_sha256": "f2d4801e4d7cd2eb27db88d377167e27a969257de2d25146c3dd00379e60adec",
+    "archived_sha256": "f2d4801e4d7cd2eb27db88d377167e27a969257de2d25146c3dd00379e60adec",
+    "absolute_workspace_path_redacted": false
+  },
+  "fresh-setup-results.log": {
+    "original_sha256": "78ff4c84d183f4ad5d60a88fe8f15bbc42658bcd22208cb566624bcbcae4858e",
+    "archived_sha256": "78ff4c84d183f4ad5d60a88fe8f15bbc42658bcd22208cb566624bcbcae4858e",
+    "absolute_workspace_path_redacted": false
+  },
+  "Xorg96.log": {
+    "original_sha256": "8ed01f54cb0f18775ecb8c70b0aefe707fda5dc12fd66ed29653f82446297591",
+    "archived_sha256": "0eeb22a07341d2e68c312d35a8c9471b957908ed0153636a49d38444bdba81f9",
+    "absolute_workspace_path_redacted": true
+  },
+  "deer-wet-results.log": {
+    "original_sha256": "cee3a04743ff600a392d2143b9cd1a68acb06e17f13c262df2d22e4d1eb67f71",
+    "archived_sha256": "cee3a04743ff600a392d2143b9cd1a68acb06e17f13c262df2d22e4d1eb67f71",
+    "absolute_workspace_path_redacted": false
+  },
+  "fresh-cleanup-2.log": {
+    "original_sha256": "62722c39360aa5a72c08ac35f95732810f115f79bcb3a6e0e23e77e3edeae0f5",
+    "archived_sha256": "62722c39360aa5a72c08ac35f95732810f115f79bcb3a6e0e23e77e3edeae0f5",
+    "absolute_workspace_path_redacted": false
+  },
+  "deer-dry-results.log": {
+    "original_sha256": "b99f78cb7875b741eb35c027df4ecb5c0dff447536046a6f6ee7a7c5618217ca",
+    "archived_sha256": "b99f78cb7875b741eb35c027df4ecb5c0dff447536046a6f6ee7a7c5618217ca",
+    "absolute_workspace_path_redacted": false
+  },
+  "driver-session.log": {
+    "original_sha256": "1ef0edb3a35cff668bf4a3073da3276805b097a23af5d14c6d2ced4fcb070642",
+    "archived_sha256": "9e7568a10081acb536c8321438b4ae96f8fa8ec8e508b67bade1f22e7defd76a",
+    "absolute_workspace_path_redacted": true
+  },
+  "pulse.log": {
+    "original_sha256": "23d4ed9fb38766d633545f418207b99fae57de4b968ddc9c2096599236ae3db4",
+    "archived_sha256": "23d4ed9fb38766d633545f418207b99fae57de4b968ddc9c2096599236ae3db4",
+    "absolute_workspace_path_redacted": false
+  },
+  "drowner020-active.mkv": {
+    "original_sha256": "6134ac3ba60e9486ef01bfaaa140ae7a908c2f318d67f16c08bebef133d9adfc",
+    "archived_sha256": "6134ac3ba60e9486ef01bfaaa140ae7a908c2f318d67f16c08bebef133d9adfc",
+    "absolute_workspace_path_redacted": false
+  },
+  "020-controlled-deer-dry.mkv": {
+    "original_sha256": "c6c246e413dd885e69d4f80ee3034ca0e525702412f72ed033ec545dacbae43d",
+    "archived_sha256": "c6c246e413dd885e69d4f80ee3034ca0e525702412f72ed033ec545dacbae43d",
+    "absolute_workspace_path_redacted": false
+  },
+  "whale020-adult.mkv": {
+    "original_sha256": "3cf86e20fb391cab00a968d35bb6f07c0b2196aae7ce6961d595295761bc26cb",
+    "archived_sha256": "3cf86e20fb391cab00a968d35bb6f07c0b2196aae7ce6961d595295761bc26cb",
+    "absolute_workspace_path_redacted": false
+  },
+  "020-controlled-deer-wet.mkv": {
+    "original_sha256": "49c97b9ad781fcc4bdfd55ebf30064a9dcfa1380f5098631f044908f5c9ca742",
+    "archived_sha256": "49c97b9ad781fcc4bdfd55ebf30064a9dcfa1380f5098631f044908f5c9ca742",
+    "absolute_workspace_path_redacted": false
+  },
+  "deer-dry-28frames.jpg": {
+    "original_sha256": "f4ce90ad764421891f86e9da8057d53e371e3d183f26f8672dd9128882f59bf5",
+    "archived_sha256": "f4ce90ad764421891f86e9da8057d53e371e3d183f26f8672dd9128882f59bf5",
+    "absolute_workspace_path_redacted": false
+  },
+  "deer-wet-28frames.jpg": {
+    "original_sha256": "f41af4dad90c19356f1460c9fabd529509211e664994a919589acf0d1163be31",
+    "archived_sha256": "f41af4dad90c19356f1460c9fabd529509211e664994a919589acf0d1163be31",
+    "absolute_workspace_path_redacted": false
+  },
+  "screenshots/020-old-stalker-front.png": {
+    "original_sha256": "0486ac7c55bf66ac9b8a1f25ce5ed73e95422576cb93634fa4e4942923d7227c",
+    "archived_sha256": "0486ac7c55bf66ac9b8a1f25ce5ed73e95422576cb93634fa4e4942923d7227c",
+    "absolute_workspace_path_redacted": false
+  },
+  "screenshots/fresh-world-settings.png": {
+    "original_sha256": "2a83c9ec62bfb752f9961e0afa5fa39151bfde67e27a2f4bd463e0030211f049",
+    "archived_sha256": "2a83c9ec62bfb752f9961e0afa5fa39151bfde67e27a2f4bd463e0030211f049",
+    "absolute_workspace_path_redacted": false
+  },
+  "screenshots/020-fresh-coffin-rarm-explicit.png": {
+    "original_sha256": "40a472682971c13c0437ed8d176785bbfd31b31e52a418cc48447ffff5bd7c2e",
+    "archived_sha256": "40a472682971c13c0437ed8d176785bbfd31b31e52a418cc48447ffff5bd7c2e",
+    "absolute_workspace_path_redacted": false
+  },
+  "screenshots/fresh-saved-title.png": {
+    "original_sha256": "02be911c28540dd6521b03996a4ba1f4da1de22a6cc9e4caa88561fd2a876888",
+    "archived_sha256": "02be911c28540dd6521b03996a4ba1f4da1de22a6cc9e4caa88561fd2a876888",
+    "absolute_workspace_path_redacted": false
+  },
+  "screenshots/020-fresh-whale-adult-side.png": {
+    "original_sha256": "14cce45fa963fe6b8515b4c2551445af06f218bff081ab899392c9f34a06da3c",
+    "archived_sha256": "14cce45fa963fe6b8515b4c2551445af06f218bff081ab899392c9f34a06da3c",
+    "absolute_workspace_path_redacted": false
+  },
+  "screenshots/old-exit-menu.png": {
+    "original_sha256": "be5433a3224826b0c7cadcba48c05668260bcb4b73572951f51e126b4e617458",
+    "archived_sha256": "be5433a3224826b0c7cadcba48c05668260bcb4b73572951f51e126b4e617458",
+    "absolute_workspace_path_redacted": false
+  },
+  "screenshots/020-active-drowner-start.png": {
+    "original_sha256": "3589d5ab28a3097f32d3fa3b23a3af6cb1e41ad940496cd14d7f50d32801a3b2",
+    "archived_sha256": "3589d5ab28a3097f32d3fa3b23a3af6cb1e41ad940496cd14d7f50d32801a3b2",
+    "absolute_workspace_path_redacted": false
+  },
+  "screenshots/fresh-warning.png": {
+    "original_sha256": "0307bbe1436e40ccaf6d40a30e4fb4c6a0d755eda6a4ca0d7cc6d3a3264c1889",
+    "archived_sha256": "0307bbe1436e40ccaf6d40a30e4fb4c6a0d755eda6a4ca0d7cc6d3a3264c1889",
+    "absolute_workspace_path_redacted": false
+  },
+  "screenshots/fresh-final-menu.png": {
+    "original_sha256": "1b4be6feec7a0822e2a6808fc3f833c90b738f9fadcb4de0df198a057b68d194",
+    "archived_sha256": "1b4be6feec7a0822e2a6808fc3f833c90b738f9fadcb4de0df198a057b68d194",
+    "absolute_workspace_path_redacted": false
+  },
+  "screenshots/whale020-adult-a.png": {
+    "original_sha256": "85b7b96ec9b0d792ded5a80df15460df08468e72187bccd9ff389e7020b64055",
+    "archived_sha256": "85b7b96ec9b0d792ded5a80df15460df08468e72187bccd9ff389e7020b64055",
+    "absolute_workspace_path_redacted": false
+  },
+  "screenshots/020-controlled-deer-dry-mid.png": {
+    "original_sha256": "a6d2169ad742b1f43fc66ea384336f5d989a6be41d0ecf4915260c494c4aad6d",
+    "archived_sha256": "a6d2169ad742b1f43fc66ea384336f5d989a6be41d0ecf4915260c494c4aad6d",
+    "absolute_workspace_path_redacted": false
+  },
+  "screenshots/020-fresh-whale-adult-front.png": {
+    "original_sha256": "e4f5f5965326f0d147c1782ddaccfcbca52a58e0a61df373a64a9ba6b60d59d4",
+    "archived_sha256": "e4f5f5965326f0d147c1782ddaccfcbca52a58e0a61df373a64a9ba6b60d59d4",
+    "absolute_workspace_path_redacted": false
+  },
+  "screenshots/starting.png": {
+    "original_sha256": "5cf9f17946604597012f4742c5354f20df56e0d94de7ff50c84ced7e7b1da67c",
+    "archived_sha256": "5cf9f17946604597012f4742c5354f20df56e0d94de7ff50c84ced7e7b1da67c",
+    "absolute_workspace_path_redacted": false
+  },
+  "screenshots/020-active-drowner-water-close.png": {
+    "original_sha256": "befca08943eba17476530879d4d2fe3936ef50980e1fd4e2c80e526d065b3fab",
+    "archived_sha256": "befca08943eba17476530879d4d2fe3936ef50980e1fd4e2c80e526d065b3fab",
+    "absolute_workspace_path_redacted": false
+  },
+  "screenshots/020-old-drowner-front-explicit.png": {
+    "original_sha256": "03103a04a3ccbba1aec8922578ce048222082848e930ddbbd17995d48c5d281a",
+    "archived_sha256": "03103a04a3ccbba1aec8922578ce048222082848e930ddbbd17995d48c5d281a",
+    "absolute_workspace_path_redacted": false
+  },
+  "screenshots/020-fresh-coffin-rarm.png": {
+    "original_sha256": "cea80e99fc2a98ece512e5070675d2f2ffb00bc5974f9e131cfe737b62f2702e",
+    "archived_sha256": "cea80e99fc2a98ece512e5070675d2f2ffb00bc5974f9e131cfe737b62f2702e",
+    "absolute_workspace_path_redacted": false
+  },
+  "screenshots/020-fresh-coffin-front-explicit.png": {
+    "original_sha256": "12be97f258471b0939e0065b911215d00ee263f157646692ddbf8deee56f0d6f",
+    "archived_sha256": "12be97f258471b0939e0065b911215d00ee263f157646692ddbf8deee56f0d6f",
+    "absolute_workspace_path_redacted": false
+  },
+  "screenshots/drowner020-active-a.png": {
+    "original_sha256": "23ed61db9536befb49ce1f5dbce294e822cb77352a66bb2152c93b6392c036f0",
+    "archived_sha256": "23ed61db9536befb49ce1f5dbce294e822cb77352a66bb2152c93b6392c036f0",
+    "absolute_workspace_path_redacted": false
+  },
+  "screenshots/title-check.png": {
+    "original_sha256": "94501282efbf150e27eb3f3b684d2bb7c3b270aa1ed0024b0cd3ff6a6e37ee32",
+    "archived_sha256": "94501282efbf150e27eb3f3b684d2bb7c3b270aa1ed0024b0cd3ff6a6e37ee32",
+    "absolute_workspace_path_redacted": false
+  },
+  "screenshots/fresh-create-menu.png": {
+    "original_sha256": "dd0b061fbef6b715201bd598dc5bbf3e3cc6e774b9f481b7954351b0845ccc2f",
+    "archived_sha256": "dd0b061fbef6b715201bd598dc5bbf3e3cc6e774b9f481b7954351b0845ccc2f",
+    "absolute_workspace_path_redacted": false
+  },
+  "screenshots/020-hag-seat-observe.png": {
+    "original_sha256": "91ce4d51ef840d24f9bd321838262d06a2a03d30e41521da55497297dc1785d9",
+    "archived_sha256": "91ce4d51ef840d24f9bd321838262d06a2a03d30e41521da55497297dc1785d9",
+    "absolute_workspace_path_redacted": false
+  },
+  "screenshots/020-controlled-deer-wet-mid.png": {
+    "original_sha256": "74ba0d6052832445d5e5ef667521b37a509d1de1dcc25ebe538ff53d3a0860f5",
+    "archived_sha256": "74ba0d6052832445d5e5ef667521b37a509d1de1dcc25ebe538ff53d3a0860f5",
+    "absolute_workspace_path_redacted": false
+  },
+  "screenshots/old-loaded.png": {
+    "original_sha256": "9d45327fe7cc94234d679594159ace89df70d7b675c35de2f2dd53e3d17eae7a",
+    "archived_sha256": "9d45327fe7cc94234d679594159ace89df70d7b675c35de2f2dd53e3d17eae7a",
+    "absolute_workspace_path_redacted": false
+  },
+  "screenshots/020-fresh-coffin-larm-explicit.png": {
+    "original_sha256": "21d4277333fd2c1af68bf8ca520467042904741d642eef73e53bb1ff398d2fe9",
+    "archived_sha256": "21d4277333fd2c1af68bf8ca520467042904741d642eef73e53bb1ff398d2fe9",
+    "absolute_workspace_path_redacted": false
+  },
+  "screenshots/old-list.png": {
+    "original_sha256": "ddf9404694b75df8c9903a2df9870862885475849a7033261847236adcd620ff",
+    "archived_sha256": "ddf9404694b75df8c9903a2df9870862885475849a7033261847236adcd620ff",
+    "absolute_workspace_path_redacted": false
+  },
+  "screenshots/020-fresh-clean.png": {
+    "original_sha256": "8852239e9041ec0d2ffc7cb2d02d8720058fdecfd828f6e35e818b344d5a67a2",
+    "archived_sha256": "8852239e9041ec0d2ffc7cb2d02d8720058fdecfd828f6e35e818b344d5a67a2",
+    "absolute_workspace_path_redacted": false
+  },
+  "screenshots/fresh-loading.png": {
+    "original_sha256": "d18c6044e373c097e4db5165dcc7abe6ba5f349f133e493f978198b849c07a1b",
+    "archived_sha256": "d18c6044e373c097e4db5165dcc7abe6ba5f349f133e493f978198b849c07a1b",
+    "absolute_workspace_path_redacted": false
+  },
+  "screenshots/old-saved-title.png": {
+    "original_sha256": "dcfdb5b7416bd869787ef32738cd42b22d7a2a2aed35821e63efb16e060fd0df",
+    "archived_sha256": "dcfdb5b7416bd869787ef32738cd42b22d7a2a2aed35821e63efb16e060fd0df",
+    "absolute_workspace_path_redacted": false
+  },
+  "screenshots/fresh-game-settings.png": {
+    "original_sha256": "9359802073318131518ef2e145722b91dd114cdb4ce354b64c642b7693a2a8f0",
+    "archived_sha256": "9359802073318131518ef2e145722b91dd114cdb4ce354b64c642b7693a2a8f0",
+    "absolute_workspace_path_redacted": false
+  },
+  "screenshots/020-old-hermit.png": {
+    "original_sha256": "02e4bb2eba7a69503078659f69ec4ef20efd24538a46d411beac6bf3b33cf364",
+    "archived_sha256": "02e4bb2eba7a69503078659f69ec4ef20efd24538a46d411beac6bf3b33cf364",
+    "absolute_workspace_path_redacted": false
+  },
+  "screenshots/old-relogin-before-movement.png": {
+    "original_sha256": "b70c84662228117df7795eb030f3586606b5075a9a69c0a8f020a16b158df857",
+    "archived_sha256": "b70c84662228117df7795eb030f3586606b5075a9a69c0a8f020a16b158df857",
+    "absolute_workspace_path_redacted": false
+  },
+  "screenshots/020-controlled-deer-wet-start.png": {
+    "original_sha256": "cd7a3022376568760586b626b9d7aed6f30c43ff15327e24d8bae6e2f5243de4",
+    "archived_sha256": "cd7a3022376568760586b626b9d7aed6f30c43ff15327e24d8bae6e2f5243de4",
+    "absolute_workspace_path_redacted": false
+  },
+  "screenshots/020-fresh-coffin-front.png": {
+    "original_sha256": "7fbb35106ab5acb04e3c1a27a45fb15eee345d859759a8428a80f65ae7fdda89",
+    "archived_sha256": "7fbb35106ab5acb04e3c1a27a45fb15eee345d859759a8428a80f65ae7fdda89",
+    "absolute_workspace_path_redacted": false
+  },
+  "screenshots/020-fresh-coffin-larm.png": {
+    "original_sha256": "2618291792ecef1e5921da0547de9b7984972d1fd29976b64033fd49502d78da",
+    "archived_sha256": "2618291792ecef1e5921da0547de9b7984972d1fd29976b64033fd49502d78da",
+    "absolute_workspace_path_redacted": false
+  },
+  "screenshots/020-old-drowner-front.png": {
+    "original_sha256": "1d57e6bea212c8a249d858798a2200a8c162fd64c4b9eb567b08a4b0c7ac1836",
+    "archived_sha256": "1d57e6bea212c8a249d858798a2200a8c162fd64c4b9eb567b08a4b0c7ac1836",
+    "absolute_workspace_path_redacted": false
+  },
+  "screenshots/fresh-world-final-settings.png": {
+    "original_sha256": "cf6972cce9ba8ab583279e70e5f252f640e4c68d7c7b585d74f6380d5d0ac107",
+    "archived_sha256": "cf6972cce9ba8ab583279e70e5f252f640e4c68d7c7b585d74f6380d5d0ac107",
+    "absolute_workspace_path_redacted": false
+  },
+  "screenshots/020-old-drowner-side-explicit.png": {
+    "original_sha256": "87df8c22f66bd04d32f405292b5e03f4faf97709148ef7609ac229039c4f8a57",
+    "archived_sha256": "87df8c22f66bd04d32f405292b5e03f4faf97709148ef7609ac229039c4f8a57",
+    "absolute_workspace_path_redacted": false
+  },
+  "screenshots/020-old-jelly.png": {
+    "original_sha256": "5044c6917f037269664817b1b597ec9d76bed6341b665e21dd31960963ebd837",
+    "archived_sha256": "5044c6917f037269664817b1b597ec9d76bed6341b665e21dd31960963ebd837",
+    "absolute_workspace_path_redacted": false
+  },
+  "screenshots/020-old-stalker-dorsal-side.png": {
+    "original_sha256": "7e0daa5b8abfd20342dd25bcaf872bdc407efd7dd11101cfd34d6fd96f4708bd",
+    "archived_sha256": "7e0daa5b8abfd20342dd25bcaf872bdc407efd7dd11101cfd34d6fd96f4708bd",
+    "absolute_workspace_path_redacted": false
+  },
+  "screenshots/020-old-drowner-foot-side.png": {
+    "original_sha256": "0c514f3f6a09c35bdce3ef6a7ff2d8f5cdb83fd3ee386db865feb7417c1b481c",
+    "archived_sha256": "0c514f3f6a09c35bdce3ef6a7ff2d8f5cdb83fd3ee386db865feb7417c1b481c",
+    "absolute_workspace_path_redacted": false
+  },
+  "screenshots/drowner020-active-b.png": {
+    "original_sha256": "c7dfe5974af3a2e5e27f33eb4ec3af58dbb93a48ff3825b4faf1ebe1cba7dd2b",
+    "archived_sha256": "c7dfe5974af3a2e5e27f33eb4ec3af58dbb93a48ff3825b4faf1ebe1cba7dd2b",
+    "absolute_workspace_path_redacted": false
+  },
+  "screenshots/window-first.png": {
+    "original_sha256": "f4ce4e797b04ae8a838efd84b0b43814f1d6de1e60b5c68fd8a951d1a63dfd5e",
+    "archived_sha256": "f4ce4e797b04ae8a838efd84b0b43814f1d6de1e60b5c68fd8a951d1a63dfd5e",
+    "absolute_workspace_path_redacted": false
+  },
+  "screenshots/old-loading.png": {
+    "original_sha256": "b28061cee8d0326c96afc7625dba477c0eaaa68411e04a619038c48ace76a81e",
+    "archived_sha256": "b28061cee8d0326c96afc7625dba477c0eaaa68411e04a619038c48ace76a81e",
+    "absolute_workspace_path_redacted": false
+  },
+  "screenshots/whale020-adult-b.png": {
+    "original_sha256": "bb14f0d16ed7d585bca8da140dd42eab82ffe4b5d0aaec3fad1bf65e314ce1e9",
+    "archived_sha256": "bb14f0d16ed7d585bca8da140dd42eab82ffe4b5d0aaec3fad1bf65e314ce1e9",
+    "absolute_workspace_path_redacted": false
+  },
+  "screenshots/arena-ready.png": {
+    "original_sha256": "588a2bddcd973fce8d6bb21cbbe16f88f7c1efad34667b00a4c4ccca5a88cb5b",
+    "archived_sha256": "588a2bddcd973fce8d6bb21cbbe16f88f7c1efad34667b00a4c4ccca5a88cb5b",
+    "absolute_workspace_path_redacted": false
+  },
+  "screenshots/020-controlled-deer-dry-start.png": {
+    "original_sha256": "a27fef6335a3c39d52bf45c91d4f459145053323c58467db6490c511038d9238",
+    "archived_sha256": "a27fef6335a3c39d52bf45c91d4f459145053323c58467db6490c511038d9238",
+    "absolute_workspace_path_redacted": false
+  }
+}

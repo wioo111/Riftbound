@@ -1,0 +1,129 @@
+focus True
+key t
+wait 0.4
+text /data get entity @e[type=riftstrata:star_deer,tag=qa020drink,limit=1] UUID
+wait 0.6
+key Return
+wait 1
+
+
+ACTUAL FEEDBACK /data get entity @e[type=riftstrata:star_deer,tag=qa020drink,limit=1] UUID ['[11:01:02] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Star Deer has the following entity data: [I; 1695521842, 649873149, -1901883456, -559449248]']
+focus True
+key t
+wait 0.4
+text /execute if block 10 79 -10 moss_block
+wait 0.6
+key Return
+wait 1
+
+
+ACTUAL FEEDBACK /execute if block 10 79 -10 moss_block ['[11:01:06] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Test passed']
+focus True
+key t
+wait 0.4
+text /execute if block 10 78 -10 end_stone
+wait 0.6
+key Return
+wait 1
+
+
+ACTUAL FEEDBACK /execute if block 10 78 -10 end_stone ['[11:01:10] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Test passed']
+focus True
+key t
+wait 0.4
+text /execute if block 9 79 -10 moss_block
+wait 0.6
+key Return
+wait 1
+
+
+ACTUAL FEEDBACK /execute if block 9 79 -10 moss_block ['[11:01:14] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Test passed']
+focus True
+key t
+wait 0.4
+text /execute if block 11 79 -10 moss_block
+wait 0.6
+key Return
+wait 1
+
+
+ACTUAL FEEDBACK /execute if block 11 79 -10 moss_block ['[11:01:18] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Test passed']
+focus True
+key t
+wait 0.4
+text /execute if block 10 79 -9 moss_block
+wait 0.6
+key Return
+wait 1
+
+
+ACTUAL FEEDBACK /execute if block 10 79 -9 moss_block ['[11:01:22] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Test passed']
+focus True
+key t
+wait 0.4
+text /execute if block 10 79 -11 moss_block
+wait 0.6
+key Return
+wait 1
+
+
+ACTUAL FEEDBACK /execute if block 10 79 -11 moss_block ['[11:01:26] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Test passed']
+focus True
+key t
+wait 0.4
+text /execute if block 10 80 -10 air
+wait 0.6
+key Return
+wait 1
+
+
+ACTUAL FEEDBACK /execute if block 10 80 -10 air ['[11:01:30] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Test passed']
+focus True
+key t
+wait 0.4
+text /setblock 10 79 -10 water
+wait 0.6
+key Return
+wait 1
+
+
+ACTUAL FEEDBACK /setblock 10 79 -10 water ['[11:01:33] [Server thread/INFO] [minecraft/MinecraftServer]: [Court64Stock: Changed the block at 10, 79, -10]', '[11:01:33] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Changed the block at 10, 79, -10']
+focus True
+key t
+wait 0.4
+text /execute if block 10 79 -10 water
+wait 0.6
+key Return
+wait 1
+
+
+ACTUAL FEEDBACK /execute if block 10 79 -10 water ['[11:01:37] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Test passed']
+focus True
+key t
+wait 0.4
+text /tp @s 10.5 81 -14.5 0 12
+wait 0.6
+key Return
+wait 1
+
+
+ACTUAL FEEDBACK /tp @s 10.5 81 -14.5 0 12 ['[11:01:41] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Teleported Court64Stock to 10.500000, 81.000000, -14.500000', '[11:01:41] [Server thread/INFO] [minecraft/MinecraftServer]: [Court64Stock: Teleported Court64Stock to 10.500000, 81.000000, -14.500000]']
+video-start 020-controlled-deer-wet 14
+shot 020-controlled-deer-wet-start
+wait 5
+shot 020-controlled-deer-wet-mid
+wait 9.5
+video None
+
+
+focus True
+key t
+wait 0.4
+text /data get entity @e[type=riftstrata:star_deer,tag=qa020drink,limit=1] Pos
+wait 0.6
+key Return
+wait 1
+
+
+ACTUAL FEEDBACK /data get entity @e[type=riftstrata:star_deer,tag=qa020drink,limit=1] Pos ['[11:02:02] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Star Deer has the following entity data: [9.263263052827876d, 80.0d, -7.469871418381088d]']
+Only actual dip toward water with drinking subtitle/voice counts; if no event within first bounded window HOLD. Natural pools separate evidence.

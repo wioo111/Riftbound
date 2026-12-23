@@ -1,0 +1,119 @@
+focus True
+key t
+wait 0.4
+text /fill 8 78 -12 12 78 -8 end_stone
+wait 0.6
+key Return
+wait 1
+
+
+ACTUAL FEEDBACK /fill 8 78 -12 12 78 -8 end_stone ['[10:59:43] [Server thread/INFO] [minecraft/MinecraftServer]: [Court64Stock: Successfully filled 25 block(s)]', '[10:59:43] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Successfully filled 25 block(s)']
+focus True
+key t
+wait 0.4
+text /fill 8 79 -12 12 79 -8 moss_block
+wait 0.6
+key Return
+wait 1
+
+
+ACTUAL FEEDBACK /fill 8 79 -12 12 79 -8 moss_block ['[10:59:48] [Server thread/INFO] [minecraft/MinecraftServer]: [Court64Stock: Successfully filled 25 block(s)]', '[10:59:48] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Successfully filled 25 block(s)']
+focus True
+key t
+wait 0.4
+text /fill 7 80 -13 13 80 -13 oak_fence
+wait 0.6
+key Return
+wait 1
+
+
+ACTUAL FEEDBACK /fill 7 80 -13 13 80 -13 oak_fence ['[10:59:51] [Server thread/INFO] [minecraft/MinecraftServer]: [Court64Stock: Successfully filled 7 block(s)]', '[10:59:51] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Successfully filled 7 block(s)']
+focus True
+key t
+wait 0.4
+text /fill 7 80 -7 13 80 -7 oak_fence
+wait 0.6
+key Return
+wait 1
+
+
+ACTUAL FEEDBACK /fill 7 80 -7 13 80 -7 oak_fence ['[10:59:55] [Server thread/INFO] [minecraft/MinecraftServer]: [Court64Stock: Successfully filled 7 block(s)]', '[10:59:55] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Successfully filled 7 block(s)']
+focus True
+key t
+wait 0.4
+text /fill 7 80 -12 7 80 -8 oak_fence
+wait 0.6
+key Return
+wait 1
+
+
+ACTUAL FEEDBACK /fill 7 80 -12 7 80 -8 oak_fence ['[10:59:59] [Server thread/INFO] [minecraft/MinecraftServer]: [Court64Stock: Successfully filled 5 block(s)]', '[10:59:59] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Successfully filled 5 block(s)']
+focus True
+key t
+wait 0.4
+text /fill 13 80 -12 13 80 -8 oak_fence
+wait 0.6
+key Return
+wait 1
+
+
+ACTUAL FEEDBACK /fill 13 80 -12 13 80 -8 oak_fence ['[11:00:03] [Server thread/INFO] [minecraft/MinecraftServer]: [Court64Stock: Successfully filled 5 block(s)]', '[11:00:03] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Successfully filled 5 block(s)']
+focus True
+key t
+wait 0.4
+text /tp @s 10.5 81 -14.5 0 12
+wait 0.6
+key Return
+wait 1
+
+
+ACTUAL FEEDBACK /tp @s 10.5 81 -14.5 0 12 ['[11:00:06] [Server thread/INFO] [minecraft/MinecraftServer]: [Court64Stock: Teleported Court64Stock to 10.500000, 81.000000, -14.500000]', '[11:00:06] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Teleported Court64Stock to 10.500000, 81.000000, -14.500000']
+focus True
+key t
+wait 0.4
+text /execute if block 10 79 -10 moss_block
+wait 0.6
+key Return
+wait 1
+
+
+ACTUAL FEEDBACK /execute if block 10 79 -10 moss_block ['[11:00:10] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Test passed']
+focus True
+key t
+wait 0.4
+text /summon riftstrata:star_deer 10.5 80 -11.5 {Tags:[qa020drink]}
+wait 0.6
+key Return
+wait 1
+
+
+ACTUAL FEEDBACK /summon riftstrata:star_deer 10.5 80 -11.5 {Tags:[qa020drink]} ['[11:00:15] [Server thread/INFO] [minecraft/MinecraftServer]: [Court64Stock: Summoned new Star Deer]', '[11:00:15] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Summoned new Star Deer']
+focus True
+key t
+wait 0.4
+text /data get entity @e[type=riftstrata:star_deer,tag=qa020drink,limit=1] UUID
+wait 0.6
+key Return
+wait 1
+
+
+ACTUAL FEEDBACK /data get entity @e[type=riftstrata:star_deer,tag=qa020drink,limit=1] UUID ['[11:00:20] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Star Deer has the following entity data: [I; 1695521842, 649873149, -1901883456, -559449248]']
+video-start 020-controlled-deer-dry 14
+shot 020-controlled-deer-dry-start
+wait 5
+shot 020-controlled-deer-dry-mid
+wait 9.5
+video 0
+
+
+focus True
+key t
+wait 0.4
+text /data get entity @e[type=riftstrata:star_deer,tag=qa020drink,limit=1] Pos
+wait 0.6
+key Return
+wait 1
+
+
+ACTUAL FEEDBACK /data get entity @e[type=riftstrata:star_deer,tag=qa020drink,limit=1] Pos ['[11:00:41] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Star Deer has the following entity data: [9.156427612580687d, 80.0d, -10.156427612580687d]']
+Dry finite observation only; inspect video and subtitle. No actual positive inferred.

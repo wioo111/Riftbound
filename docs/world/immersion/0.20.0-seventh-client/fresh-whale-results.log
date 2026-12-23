@@ -1,0 +1,80 @@
+focus True
+key t
+wait 0.4
+text /tp @s 0.5 80 -17.5 0 -26
+wait 0.6
+key Return
+wait 1
+
+
+ACTUAL FEEDBACK /tp @s 0.5 80 -17.5 0 -26 ['[10:58:13] [Server thread/INFO] [minecraft/MinecraftServer]: [Court64Stock: Teleported Court64Stock to 0.500000, 80.000000, -17.500000]', '[10:58:13] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Teleported Court64Stock to 0.500000, 80.000000, -17.500000']
+focus True
+key t
+wait 0.4
+text /summon riftstrata:floating_whale 0.5 84 0.5 {NoGravity:1b,Tags:[qa020]}
+wait 0.6
+key Return
+wait 1
+
+
+ACTUAL FEEDBACK /summon riftstrata:floating_whale 0.5 84 0.5 {NoGravity:1b,Tags:[qa020]} ['[10:58:18] [Server thread/INFO] [minecraft/MinecraftServer]: [Court64Stock: Summoned new Floating Whale]', '[10:58:18] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Summoned new Floating Whale']
+wait 16
+
+
+focus True
+key t
+wait 0.4
+text /data get entity @e[type=riftstrata:floating_whale,tag=qa020,limit=1] RiftAdultHull
+wait 0.6
+key Return
+wait 1
+
+
+ACTUAL FEEDBACK /data get entity @e[type=riftstrata:floating_whale,tag=qa020,limit=1] RiftAdultHull ['[10:58:41] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Floating Whale has the following entity data: 1b']
+focus True
+key t
+wait 0.4
+text /data get entity @e[type=riftstrata:floating_whale,tag=qa020,limit=1] Pos
+wait 0.6
+key Return
+wait 1
+
+
+ACTUAL FEEDBACK /data get entity @e[type=riftstrata:floating_whale,tag=qa020,limit=1] Pos ['[10:58:45] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Floating Whale has the following entity data: [1.3812729046658254d, 95.21253313066711d, 8.650741347054554d]']
+ACTUAL native RiftAdultHull tag true
+focus True
+key t
+wait 0.4
+text /tp @s 0.5 80 -17.5 facing entity @e[type=riftstrata:floating_whale,tag=qa020,limit=1] eyes
+wait 0.6
+key Return
+wait 1
+
+
+ACTUAL FEEDBACK /tp @s 0.5 80 -17.5 facing entity @e[type=riftstrata:floating_whale,tag=qa020,limit=1] eyes ['[10:58:51] [Server thread/INFO] [minecraft/MinecraftServer]: [Court64Stock: Teleported Court64Stock to 0.500000, 80.000000, -17.500000]', '[10:58:51] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Teleported Court64Stock to 0.500000, 80.000000, -17.500000']
+wait 0.8
+shot 020-fresh-whale-adult-front
+
+
+focus True
+key t
+wait 0.4
+text /tp @s -17.5 80 0.5 facing entity @e[type=riftstrata:floating_whale,tag=qa020,limit=1] eyes
+wait 0.6
+key Return
+wait 1
+
+
+ACTUAL FEEDBACK /tp @s -17.5 80 0.5 facing entity @e[type=riftstrata:floating_whale,tag=qa020,limit=1] eyes ['[10:58:59] [Server thread/INFO] [minecraft/MinecraftServer]: [Court64Stock: Teleported Court64Stock to -17.500000, 80.000000, 0.500000]', '[10:58:59] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Teleported Court64Stock to -17.500000, 80.000000, 0.500000']
+wait 0.8
+shot 020-fresh-whale-adult-side
+
+
+video-start whale020-adult 9
+shot whale020-adult-a
+wait 1
+shot whale020-adult-b
+wait 8.5
+video 0
+
+

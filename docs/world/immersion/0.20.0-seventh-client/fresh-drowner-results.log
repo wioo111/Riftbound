@@ -1,0 +1,75 @@
+focus True
+key t
+wait 0.4
+text /time set 15000
+wait 0.6
+key Return
+wait 1
+
+
+ACTUAL FEEDBACK /time set 15000 ['[11:03:24] [Server thread/INFO] [minecraft/MinecraftServer]: [Court64Stock: Set the time to 15000]', '[11:03:24] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Set the time to 15000']
+focus True
+key t
+wait 0.4
+text /fill -4 80 -4 4 80 4 stone
+wait 0.6
+key Return
+wait 1
+
+
+ACTUAL FEEDBACK /fill -4 80 -4 4 80 4 stone ['[11:03:28] [Server thread/INFO] [minecraft/MinecraftServer]: [Court64Stock: Successfully filled 81 block(s)]', '[11:03:28] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Successfully filled 81 block(s)']
+focus True
+key t
+wait 0.4
+text /fill -2 80 -2 2 80 2 air
+wait 0.6
+key Return
+wait 1
+
+
+ACTUAL FEEDBACK /fill -2 80 -2 2 80 2 air ['[11:03:32] [Server thread/INFO] [minecraft/MinecraftServer]: [Court64Stock: Successfully filled 25 block(s)]', '[11:03:32] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Successfully filled 25 block(s)']
+focus True
+key t
+wait 0.4
+text /fill -2 78 -2 2 78 2 stone
+wait 0.6
+key Return
+wait 1
+
+
+ACTUAL FEEDBACK /fill -2 78 -2 2 78 2 stone ['[11:03:35] [Server thread/INFO] [minecraft/MinecraftServer]: [Court64Stock: Successfully filled 25 block(s)]', '[11:03:35] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Successfully filled 25 block(s)']
+focus True
+key t
+wait 0.4
+text /fill -2 79 -2 2 79 2 water
+wait 0.6
+key Return
+wait 1
+
+
+ACTUAL FEEDBACK /fill -2 79 -2 2 79 2 water ['[11:03:39] [Server thread/INFO] [minecraft/MinecraftServer]: [Court64Stock: Successfully filled 25 block(s)]', '[11:03:39] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Successfully filled 25 block(s)']
+focus True
+key t
+wait 0.4
+text /tp @s 0.5 81 -4.5 0 10
+wait 0.6
+key Return
+wait 1
+
+
+ACTUAL FEEDBACK /tp @s 0.5 81 -4.5 0 10 ['[11:03:43] [Server thread/INFO] [minecraft/MinecraftServer]: [Court64Stock: Teleported Court64Stock to 0.500000, 81.000000, -4.500000]', '[11:03:43] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Teleported Court64Stock to 0.500000, 81.000000, -4.500000']
+focus True
+key t
+wait 0.4
+text /summon riftstrata:drowner 0.5 79 0.5 {Tags:[qa020]}
+wait 0.6
+key Return
+wait 1
+
+
+ACTUAL FEEDBACK /summon riftstrata:drowner 0.5 79 0.5 {Tags:[qa020]} ['[11:03:47] [Server thread/INFO] [minecraft/MinecraftServer]: [Court64Stock: Summoned new Drowner]', '[11:03:47] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Summoned new Drowner']
+wait 1.2
+shot 020-active-drowner-start
+
+
+Inspect, then controlled survival actor with legitimate gear actual move in/out basin. No mob movement/NBT edits. Require observed true transition; actual fish path needed to prove cleanup.

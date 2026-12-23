@@ -1,0 +1,342 @@
+{
+  "candidate": "a4ddaa1fce6d14e312987b7dc918bf2c952b7ee58cf22a4e1a9de374951faf53",
+  "source_jar": "${QA_WORKSPACE}/immersion-spec-20261224/qa-825cc7ea/PRIVATE-IMMERSION-825cc7ea-complete.jar",
+  "source_jar_size": 9105426,
+  "old_donor": "${QA_WORKSPACE}/qa-final-gui-prep/Run-Immersion35-Low-PRIVATE/instance/saves/Immersion35VisualQA",
+  "old_donor_immutable": true,
+  "old_donor_manifest_sha": "4ac2f0b01a8c79fc06d1c90a6e00d99ad6155aad57009da006574f348ba03d50",
+  "worlds": {
+    "Immersion35VisualQA": {
+      "manifest_sha_excluding_lock": "35cc438c627122db6fb89123e3055dc55efa06ca68883fdc3a500fdc3851171e",
+      "files": {
+        "session.lock": {
+          "sha256": "51643361c79ecaef25a8de802de24f570ba25d9c2df1d22d94fade11b4f466cc",
+          "bytes": 3
+        },
+        "icon.png": {
+          "sha256": "a17c9e81cdd684d115a97e6ec858a3e49812e48bb6c0412dfd75238f754cae44",
+          "bytes": 4349
+        },
+        "level.dat": {
+          "sha256": "3e6808c6338c5ed1308ad37083e4180277437f132efb11b2a5fae062b0c0e26b",
+          "bytes": 43261
+        },
+        "level.dat_old": {
+          "sha256": "3793e32bea29c1e77fdc06a90b0cba19d0badbebcc6db4435101207051688ed0",
+          "bytes": 43262
+        },
+        "entities/r.0.-1.mca": {
+          "sha256": "17e6fb6c6ec35c1432c8f492c624913c50f5aec716532066590a2097683c4799",
+          "bytes": 20480
+        },
+        "entities/r.-1.0.mca": {
+          "sha256": "ed38118f0cdcca8d07dbdd4da056b28a80ed436ea1850f40d10d8c25c2bef0ce",
+          "bytes": 28672
+        },
+        "entities/r.0.0.mca": {
+          "sha256": "49c4cbdf36b52408c130b50b5bfe5b8d0354c897d372118ee763868d40a47ca8",
+          "bytes": 16384
+        },
+        "entities/r.-1.-1.mca": {
+          "sha256": "39c228952493e275c767ec0b047f16f888b9bbe2b7ccabf5e3779025975c70c7",
+          "bytes": 28672
+        },
+        "data/raids.dat": {
+          "sha256": "4ff968c46d881376e7ed5f093b03d1254f3468fb42441bed78310964bcb38dcf",
+          "bytes": 90
+        },
+        "data/capabilities.dat": {
+          "sha256": "9dad459b3f201df11aafab8f80ff8b27efcbd7332062fdccb74a9dc734c16b92",
+          "bytes": 48
+        },
+        "data/riftstrata_blood_night.dat": {
+          "sha256": "44435d5fa5dab3f9e4e50c5f1d93e762e0a25620d09588561673411a02077a07",
+          "bytes": 88
+        },
+        "playerdata/64646400-0000-4000-8000-000000000064.dat_old": {
+          "sha256": "7c677ec848f576f201482a518c1305f312edc198100ddf2d12f16bfd978368ea",
+          "bytes": 973
+        },
+        "playerdata/64646400-0000-4000-8000-000000000064.dat": {
+          "sha256": "cb21dc5e5a5bf846a7d334680d49fc9487e45e1a7cf215d076ac55c542eb9732",
+          "bytes": 974
+        },
+        "region/r.0.-1.mca": {
+          "sha256": "01247d8181e90a0616e1a145b6102a5b7af55fe5fb3af4ff7033e7c881a0b621",
+          "bytes": 2084864
+        },
+        "region/r.-1.0.mca": {
+          "sha256": "41acb984bdbc0c3e41496bb6d91ba4214f9003f6affa989c077688d050c4e211",
+          "bytes": 2084864
+        },
+        "region/r.0.0.mca": {
+          "sha256": "f0a2fcb70158d0ba47e9ae94409746b2ff0771ad0f2dafc7f6875159a19e4813",
+          "bytes": 2179072
+        },
+        "region/r.-1.-1.mca": {
+          "sha256": "4f12e62c999ee7f3a58aa02aa131d69371c40651d74d4c4a981fdc600f99d571",
+          "bytes": 1994752
+        },
+        "poi/r.0.-1.mca": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "poi/r.-1.0.mca": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "poi/r.0.0.mca": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "poi/r.-1.-1.mca": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "advancements/64646400-0000-4000-8000-000000000064.json": {
+          "sha256": "3d9cb0a3f1d253745076363ea32cc3cf29630428e2bd360bae683e8df57b619a",
+          "bytes": 1630
+        },
+        "serverconfig/forge-server.toml": {
+          "sha256": "03c9b7a3a401c3103f6ab046293e1c95c532cb435fd7b18e86acf3861a8e2b96",
+          "bytes": 1491
+        },
+        "stats/64646400-0000-4000-8000-000000000064.json": {
+          "sha256": "4ef1b5ee401be288f665fcd5401f10e820a83f5ee452b4027e49502194861d0e",
+          "bytes": 249
+        },
+        "DIM1/data/raids_end.dat": {
+          "sha256": "4ff968c46d881376e7ed5f093b03d1254f3468fb42441bed78310964bcb38dcf",
+          "bytes": 90
+        },
+        "DIM1/data/capabilities.dat": {
+          "sha256": "9dad459b3f201df11aafab8f80ff8b27efcbd7332062fdccb74a9dc734c16b92",
+          "bytes": 48
+        },
+        "DIM-1/data/raids.dat": {
+          "sha256": "4ff968c46d881376e7ed5f093b03d1254f3468fb42441bed78310964bcb38dcf",
+          "bytes": 90
+        },
+        "DIM-1/data/capabilities.dat": {
+          "sha256": "9dad459b3f201df11aafab8f80ff8b27efcbd7332062fdccb74a9dc734c16b92",
+          "bytes": 48
+        },
+        "dimensions/riftstrata/far_rift/data/raids.dat": {
+          "sha256": "4ff968c46d881376e7ed5f093b03d1254f3468fb42441bed78310964bcb38dcf",
+          "bytes": 90
+        },
+        "dimensions/riftstrata/far_rift/data/capabilities.dat": {
+          "sha256": "9dad459b3f201df11aafab8f80ff8b27efcbd7332062fdccb74a9dc734c16b92",
+          "bytes": 48
+        }
+      },
+      "bytes": 8534592
+    },
+    "New WorldImmersion020FreshQA": {
+      "manifest_sha_excluding_lock": "5fbb34d64fe99a94f06ba277ebd6470e3adadfa36da193d5dc889ba420642f58",
+      "files": {
+        "session.lock": {
+          "sha256": "51643361c79ecaef25a8de802de24f570ba25d9c2df1d22d94fade11b4f466cc",
+          "bytes": 3
+        },
+        "icon.png": {
+          "sha256": "8c847f1b9bcdd3776cdc89f4631e5c1501b6f8964bb90adcf27bb85eba5c666a",
+          "bytes": 4309
+        },
+        "level.dat": {
+          "sha256": "5ffe2c49ae8169e69e139edf082cf70c24c853a185b3b3b57f3a02e9b47898d8",
+          "bytes": 43195
+        },
+        "level.dat_old": {
+          "sha256": "f212263b6dfa596bac68ed11ba34f4ddaf0c309e11c009510b6898096ff09786",
+          "bytes": 43195
+        },
+        "entities/r.0.-1.mca": {
+          "sha256": "26c465229ea0d625ed13d36e64dbb77e445eb31c40404c903acd52373b65e108",
+          "bytes": 20480
+        },
+        "entities/r.-1.0.mca": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "entities/r.0.0.mca": {
+          "sha256": "11a5cc2ec461c326bcba60b8bd6fb1d914cf9a796f00f018d4cea867d1f69853",
+          "bytes": 40960
+        },
+        "entities/r.-1.-1.mca": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "data/raids.dat": {
+          "sha256": "8ea790a7452f87f92537dbbc04097104fae23615505da0d312521280862cd11a",
+          "bytes": 90
+        },
+        "data/capabilities.dat": {
+          "sha256": "9dad459b3f201df11aafab8f80ff8b27efcbd7332062fdccb74a9dc734c16b92",
+          "bytes": 48
+        },
+        "data/riftstrata_blood_night.dat": {
+          "sha256": "44435d5fa5dab3f9e4e50c5f1d93e762e0a25620d09588561673411a02077a07",
+          "bytes": 88
+        },
+        "playerdata/64646400-0000-4000-8000-000000000064.dat_old": {
+          "sha256": "bd25afcb5c843f7f2693709a226dcc5c13e0b9ac37cd239f0393574c494ba625",
+          "bytes": 885
+        },
+        "playerdata/64646400-0000-4000-8000-000000000064.dat": {
+          "sha256": "61935159f4fe270e5af1636a56d1980da59ab3e44ac44ffe3b2d9e53f56f16db",
+          "bytes": 885
+        },
+        "region/r.0.-1.mca": {
+          "sha256": "cbc21f90d441622387c8e20bac5a95dce8ede4c560b6071bb4e6c0c4928543b0",
+          "bytes": 2080768
+        },
+        "region/r.-1.0.mca": {
+          "sha256": "3074c2a0b3059e329c2eb7c48ffc75d259da35af2da2fcabe939dd41275e0e63",
+          "bytes": 2080768
+        },
+        "region/r.0.0.mca": {
+          "sha256": "bbd82621eb1598829b95232a436d6900d708e831bba6b6b980f1d33088c640e9",
+          "bytes": 2174976
+        },
+        "region/r.-1.-1.mca": {
+          "sha256": "e2e0d2ddb593d4e01dc05b349b0b3e0b4aba547c251d1bcfe6575a0a6c7e6a42",
+          "bytes": 1990656
+        },
+        "advancements/64646400-0000-4000-8000-000000000064.json": {
+          "sha256": "e0a8cb137e0fb64bc170cc36b23c761b23800303148bc20a0a65f67a99ebed33",
+          "bytes": 325
+        },
+        "serverconfig/forge-server.toml": {
+          "sha256": "03c9b7a3a401c3103f6ab046293e1c95c532cb435fd7b18e86acf3861a8e2b96",
+          "bytes": 1491
+        },
+        "stats/64646400-0000-4000-8000-000000000064.json": {
+          "sha256": "30c02bb10c84708f88d8d19167be58ac4eef58c812cca1b386288149883f0fbd",
+          "bytes": 208
+        },
+        "DIM1/data/raids_end.dat": {
+          "sha256": "8ea790a7452f87f92537dbbc04097104fae23615505da0d312521280862cd11a",
+          "bytes": 90
+        },
+        "DIM1/data/capabilities.dat": {
+          "sha256": "9dad459b3f201df11aafab8f80ff8b27efcbd7332062fdccb74a9dc734c16b92",
+          "bytes": 48
+        },
+        "DIM-1/data/raids.dat": {
+          "sha256": "8ea790a7452f87f92537dbbc04097104fae23615505da0d312521280862cd11a",
+          "bytes": 90
+        },
+        "DIM-1/data/capabilities.dat": {
+          "sha256": "9dad459b3f201df11aafab8f80ff8b27efcbd7332062fdccb74a9dc734c16b92",
+          "bytes": 48
+        },
+        "dimensions/riftstrata/far_rift/data/raids.dat": {
+          "sha256": "8ea790a7452f87f92537dbbc04097104fae23615505da0d312521280862cd11a",
+          "bytes": 90
+        },
+        "dimensions/riftstrata/far_rift/data/capabilities.dat": {
+          "sha256": "9dad459b3f201df11aafab8f80ff8b27efcbd7332062fdccb74a9dc734c16b92",
+          "bytes": 48
+        }
+      },
+      "bytes": 8483744
+    }
+  },
+  "two_private_session_locks_acquired_and_released": true,
+  "both_four_dimensions_saved": true,
+  "client_actual_exit0": true,
+  "log_sha256": {
+    "fresh-cleanup-1.log": "8495cae345db10a1ffab3475372fe650a1d5026619d21c9350cc161495cb0791",
+    "fresh-drowner-video.log": "307243775f2fd5b24d27662fd44b7275af9e309b904e3bdbd48d9ddc69d525aa",
+    "020-controlled-deer-wet-ffmpeg.log": "039bf680312d65620c41ab0575d22ffda8d4ec36d7d575cad966b724e26a2b70",
+    "client-console.log": "f44e6a59b7c23057932a1c7db668821224c96b5cedcf581bcd4c1001eb6e1b4d",
+    "xorg96-console.log": "d77cf8f0809e4149b57c2d6a9604a707756149424c7f31a2c5f05fa56437f70d",
+    "drowner-camera-final.log": "b6c53312e98241c5e32cab5697346f16b17815e6de75c554c3c7007895720735",
+    "old-geometry-results.log": "5fa357497b61c70b92cdb147095b3671a661dbd75e3f586893738f2e711b394c",
+    "old-camera-refine.log": "8bb0d20f67458ceede22eeb84b441835cb9022945ed7bb96601913868d0fab6a",
+    "fresh-coffin-camera-refine.log": "0def3bf2e1249b0a35ff11161f41bc5d59ebd8f80976665878b7107316490d9d",
+    "fresh-drowner-results.log": "5f0e45d03edee5c42418b6f6d3179ab14fbc75c42a2adb88f88d47385c925e0d",
+    "fresh-cleanup-3.log": "f91a7eaaf6fde47780c984db78216e89ce4028b940465f0e17892abeaea2ae5b",
+    "drowner020-active-ffmpeg.log": "9d87bce7a9b5e800f857b87a8f61e85527a980f07a66a73273e60976b67c4e89",
+    "fresh-hag-results.log": "66de44d2a1ab766ed373666e24f3e5034759ee75d8ab28070eddc486cfa0016c",
+    "whale020-adult-ffmpeg.log": "1fc99ab07ef2b99d615a76c9664a47da2a76f362f6961500d0b6cf51c3f5c6d9",
+    "020-controlled-deer-dry-ffmpeg.log": "e4b9a3ddd03815642c8d6f1119115a5e20088a77a306ea8bd52b4822b81fdd8d",
+    "fresh-whale-results.log": "b8f09a31dba3a280bf2ef56cb8fff9b836a0678a5bd42d14ff6cb345c1245482",
+    "fresh-coffin-results.log": "f2d4801e4d7cd2eb27db88d377167e27a969257de2d25146c3dd00379e60adec",
+    "fresh-setup-results.log": "78ff4c84d183f4ad5d60a88fe8f15bbc42658bcd22208cb566624bcbcae4858e",
+    "Xorg96.log": "8ed01f54cb0f18775ecb8c70b0aefe707fda5dc12fd66ed29653f82446297591",
+    "deer-wet-results.log": "cee3a04743ff600a392d2143b9cd1a68acb06e17f13c262df2d22e4d1eb67f71",
+    "fresh-cleanup-2.log": "62722c39360aa5a72c08ac35f95732810f115f79bcb3a6e0e23e77e3edeae0f5",
+    "deer-dry-results.log": "b99f78cb7875b741eb35c027df4ecb5c0dff447536046a6f6ee7a7c5618217ca",
+    "driver-session.log": "1ef0edb3a35cff668bf4a3073da3276805b097a23af5d14c6d2ced4fcb070642",
+    "pulse.log": "23d4ed9fb38766d633545f418207b99fae57de4b968ddc9c2096599236ae3db4"
+  },
+  "visual_sha256": {
+    "drowner020-active.mkv": "6134ac3ba60e9486ef01bfaaa140ae7a908c2f318d67f16c08bebef133d9adfc",
+    "020-controlled-deer-dry.mkv": "c6c246e413dd885e69d4f80ee3034ca0e525702412f72ed033ec545dacbae43d",
+    "whale020-adult.mkv": "3cf86e20fb391cab00a968d35bb6f07c0b2196aae7ce6961d595295761bc26cb",
+    "020-controlled-deer-wet.mkv": "49c97b9ad781fcc4bdfd55ebf30064a9dcfa1380f5098631f044908f5c9ca742",
+    "deer-dry-28frames.jpg": "f4ce90ad764421891f86e9da8057d53e371e3d183f26f8672dd9128882f59bf5",
+    "deer-wet-28frames.jpg": "f41af4dad90c19356f1460c9fabd529509211e664994a919589acf0d1163be31",
+    "screenshots/020-old-stalker-front.png": "0486ac7c55bf66ac9b8a1f25ce5ed73e95422576cb93634fa4e4942923d7227c",
+    "screenshots/fresh-world-settings.png": "2a83c9ec62bfb752f9961e0afa5fa39151bfde67e27a2f4bd463e0030211f049",
+    "screenshots/020-fresh-coffin-rarm-explicit.png": "40a472682971c13c0437ed8d176785bbfd31b31e52a418cc48447ffff5bd7c2e",
+    "screenshots/fresh-saved-title.png": "02be911c28540dd6521b03996a4ba1f4da1de22a6cc9e4caa88561fd2a876888",
+    "screenshots/020-fresh-whale-adult-side.png": "14cce45fa963fe6b8515b4c2551445af06f218bff081ab899392c9f34a06da3c",
+    "screenshots/old-exit-menu.png": "be5433a3224826b0c7cadcba48c05668260bcb4b73572951f51e126b4e617458",
+    "screenshots/020-active-drowner-start.png": "3589d5ab28a3097f32d3fa3b23a3af6cb1e41ad940496cd14d7f50d32801a3b2",
+    "screenshots/fresh-warning.png": "0307bbe1436e40ccaf6d40a30e4fb4c6a0d755eda6a4ca0d7cc6d3a3264c1889",
+    "screenshots/fresh-final-menu.png": "1b4be6feec7a0822e2a6808fc3f833c90b738f9fadcb4de0df198a057b68d194",
+    "screenshots/whale020-adult-a.png": "85b7b96ec9b0d792ded5a80df15460df08468e72187bccd9ff389e7020b64055",
+    "screenshots/020-controlled-deer-dry-mid.png": "a6d2169ad742b1f43fc66ea384336f5d989a6be41d0ecf4915260c494c4aad6d",
+    "screenshots/020-fresh-whale-adult-front.png": "e4f5f5965326f0d147c1782ddaccfcbca52a58e0a61df373a64a9ba6b60d59d4",
+    "screenshots/starting.png": "5cf9f17946604597012f4742c5354f20df56e0d94de7ff50c84ced7e7b1da67c",
+    "screenshots/020-active-drowner-water-close.png": "befca08943eba17476530879d4d2fe3936ef50980e1fd4e2c80e526d065b3fab",
+    "screenshots/020-old-drowner-front-explicit.png": "03103a04a3ccbba1aec8922578ce048222082848e930ddbbd17995d48c5d281a",
+    "screenshots/020-fresh-coffin-rarm.png": "cea80e99fc2a98ece512e5070675d2f2ffb00bc5974f9e131cfe737b62f2702e",
+    "screenshots/020-fresh-coffin-front-explicit.png": "12be97f258471b0939e0065b911215d00ee263f157646692ddbf8deee56f0d6f",
+    "screenshots/drowner020-active-a.png": "23ed61db9536befb49ce1f5dbce294e822cb77352a66bb2152c93b6392c036f0",
+    "screenshots/title-check.png": "94501282efbf150e27eb3f3b684d2bb7c3b270aa1ed0024b0cd3ff6a6e37ee32",
+    "screenshots/fresh-create-menu.png": "dd0b061fbef6b715201bd598dc5bbf3e3cc6e774b9f481b7954351b0845ccc2f",
+    "screenshots/020-hag-seat-observe.png": "91ce4d51ef840d24f9bd321838262d06a2a03d30e41521da55497297dc1785d9",
+    "screenshots/020-controlled-deer-wet-mid.png": "74ba0d6052832445d5e5ef667521b37a509d1de1dcc25ebe538ff53d3a0860f5",
+    "screenshots/old-loaded.png": "9d45327fe7cc94234d679594159ace89df70d7b675c35de2f2dd53e3d17eae7a",
+    "screenshots/020-fresh-coffin-larm-explicit.png": "21d4277333fd2c1af68bf8ca520467042904741d642eef73e53bb1ff398d2fe9",
+    "screenshots/old-list.png": "ddf9404694b75df8c9903a2df9870862885475849a7033261847236adcd620ff",
+    "screenshots/020-fresh-clean.png": "8852239e9041ec0d2ffc7cb2d02d8720058fdecfd828f6e35e818b344d5a67a2",
+    "screenshots/fresh-loading.png": "d18c6044e373c097e4db5165dcc7abe6ba5f349f133e493f978198b849c07a1b",
+    "screenshots/old-saved-title.png": "dcfdb5b7416bd869787ef32738cd42b22d7a2a2aed35821e63efb16e060fd0df",
+    "screenshots/fresh-game-settings.png": "9359802073318131518ef2e145722b91dd114cdb4ce354b64c642b7693a2a8f0",
+    "screenshots/020-old-hermit.png": "02e4bb2eba7a69503078659f69ec4ef20efd24538a46d411beac6bf3b33cf364",
+    "screenshots/old-relogin-before-movement.png": "b70c84662228117df7795eb030f3586606b5075a9a69c0a8f020a16b158df857",
+    "screenshots/020-controlled-deer-wet-start.png": "cd7a3022376568760586b626b9d7aed6f30c43ff15327e24d8bae6e2f5243de4",
+    "screenshots/020-fresh-coffin-front.png": "7fbb35106ab5acb04e3c1a27a45fb15eee345d859759a8428a80f65ae7fdda89",
+    "screenshots/020-fresh-coffin-larm.png": "2618291792ecef1e5921da0547de9b7984972d1fd29976b64033fd49502d78da",
+    "screenshots/020-old-drowner-front.png": "1d57e6bea212c8a249d858798a2200a8c162fd64c4b9eb567b08a4b0c7ac1836",
+    "screenshots/fresh-world-final-settings.png": "cf6972cce9ba8ab583279e70e5f252f640e4c68d7c7b585d74f6380d5d0ac107",
+    "screenshots/020-old-drowner-side-explicit.png": "87df8c22f66bd04d32f405292b5e03f4faf97709148ef7609ac229039c4f8a57",
+    "screenshots/020-old-jelly.png": "5044c6917f037269664817b1b597ec9d76bed6341b665e21dd31960963ebd837",
+    "screenshots/020-old-stalker-dorsal-side.png": "7e0daa5b8abfd20342dd25bcaf872bdc407efd7dd11101cfd34d6fd96f4708bd",
+    "screenshots/020-old-drowner-foot-side.png": "0c514f3f6a09c35bdce3ef6a7ff2d8f5cdb83fd3ee386db865feb7417c1b481c",
+    "screenshots/drowner020-active-b.png": "c7dfe5974af3a2e5e27f33eb4ec3af58dbb93a48ff3825b4faf1ebe1cba7dd2b",
+    "screenshots/window-first.png": "f4ce4e797b04ae8a838efd84b0b43814f1d6de1e60b5c68fd8a951d1a63dfd5e",
+    "screenshots/old-loading.png": "b28061cee8d0326c96afc7625dba477c0eaaa68411e04a619038c48ace76a81e",
+    "screenshots/whale020-adult-b.png": "bb14f0d16ed7d585bca8da140dd42eab82ffe4b5d0aaec3fad1bf65e314ce1e9",
+    "screenshots/arena-ready.png": "588a2bddcd973fce8d6bb21cbbe16f88f7c1efad34667b00a4c4ccca5a88cb5b",
+    "screenshots/020-controlled-deer-dry-start.png": "a27fef6335a3c39d52bf45c91d4f459145053323c58467db6490c511038d9238"
+  },
+  "disk_before_bytes": 204279808,
+  "scope": {
+    "old": "same actor position and four original UUID/Pos/HP native readback; controlled old synthetic 0.19.1 clone",
+    "fresh": "new Superflat seed2029 creative Normal, commands solely controlled fixture; four repaired models visible, adult whale 1b native, dry wet deer finite same UUID and hoofbeats, no drinking observed in recorded sample; Hag active no seat confirmed, no support removal; Drowner native swim/reverse subtitles, no shore/cleanup; RedCladGhost natural gate untested"
+  },
+  "reclaimed_only": [
+    "${QA_WORKSPACE}/qa-final-gui-prep/Run-Immersion020-Regress-PRIVATE/instance/saves/Immersion35VisualQA",
+    "${QA_WORKSPACE}/qa-final-gui-prep/Run-Immersion020-Regress-PRIVATE/instance/saves/New WorldImmersion020FreshQA",
+    "${QA_WORKSPACE}/qa-final-gui-prep/Run-Immersion020-Regress-PRIVATE/instance/mods/riftstrata-0.20.0-candidate-complete.jar"
+  ],
+  "reclaimed_logical_bytes": 26123762,
+  "disk_after_bytes": 230662144,
+  "donor_hash_after_reclaim": "4ac2f0b01a8c79fc06d1c90a6e00d99ad6155aad57009da006574f348ba03d50"
+}

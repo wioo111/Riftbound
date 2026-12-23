@@ -1,0 +1,29 @@
+focus True
+key t
+wait 0.4
+text /data get entity @e[type=riftstrata:drowner,tag=qa020,limit=1] Pos
+wait 0.6
+key Return
+wait 1
+
+
+ACTUAL FEEDBACK /data get entity @e[type=riftstrata:drowner,tag=qa020,limit=1] Pos ['[11:04:39] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Drowner has the following entity data: [-1.35036716540237d, 79.52170798288603d, -1.4758325534480137d]']
+focus True
+key t
+wait 0.4
+text /tp @s 0.5 82 -3.5 0 42
+wait 0.6
+key Return
+wait 1
+
+
+ACTUAL FEEDBACK /tp @s 0.5 82 -3.5 0 42 ['[11:04:43] [Server thread/INFO] [minecraft/MinecraftServer]: [Court64Stock: Teleported Court64Stock to 0.500000, 82.000000, -3.500000]', '[11:04:43] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Teleported Court64Stock to 0.500000, 82.000000, -3.500000']
+wait 1
+shot 020-active-drowner-water-close
+
+
+key Escape
+wait 1
+shot fresh-final-menu
+
+
