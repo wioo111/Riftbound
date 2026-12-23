@@ -1,0 +1,143 @@
+Forge Renamer v2.0.4
+lib: /workspace/scratch/8b668d397669/qa-integrated-20261223/offline-e80f7556-full/mapped.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0001-geckolib-forge-1.20.1-4.8.6_mapped_official_1.20.1.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0002-forge-1.20.1-47.3.0_mapped_official_1.20.1.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0003-client-extra.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0004-fmlloader-1.20.1-47.3.0.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0005-JarJarSelector-0.3.19.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0006-JarJarMetadata-0.3.19.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0007-guava-31.1-jre.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0008-jsr305-3.0.2.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0009-java-objc-bridge-1.1.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0010-forgespi-7.0.1.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0011-mergetool-1.1.5-api.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0012-annotations-24.0.1.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0013-securejarhandler-2.1.10.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0014-coremods-5.1.6.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0015-modlauncher-10.0.9.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0016-nashorn-core-15.3.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0017-asm-commons-9.7.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0018-asm-util-9.7.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0019-asm-analysis-9.7.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0020-asm-tree-9.7.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0021-asm-9.7.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0022-accesstransformers-8.0.4.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0023-antlr4-4.9.1.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0024-antlr4-runtime-4.9.1.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0025-fmlcore-1.20.1-47.3.0.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0026-eventbus-6.0.5.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0027-unsafe-0.2.0.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0028-toml-3.6.4.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0029-core-3.6.4.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0030-maven-artifact-3.8.5.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0031-typetools-0.6.3.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0032-terminalconsoleappender-1.2.0.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0033-jline-reader-3.12.1.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0034-jline-terminal-3.12.1.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0035-mixin-0.8.5.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0036-bootstraplauncher-1.1.2.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0037-JarJarFileSystems-0.3.19.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0038-fmlearlydisplay-1.20.1-47.3.0.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0039-javafmllanguage-1.20.1-47.3.0.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0040-lowcodelanguage-1.20.1-47.3.0.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0041-mclanguage-1.20.1-47.3.0.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0042-oshi-core-6.2.2.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0043-gson-2.10.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0044-failureaccess-1.0.1.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0045-icu4j-71.1.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0046-authlib-4.0.43.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0047-blocklist-1.0.10.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0048-brigadier-1.1.8.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0049-datafixerupper-6.0.8.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0050-logging-1.1.1.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0051-patchy-2.2.10.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0052-text2speech-1.17.9.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0053-httpclient-4.5.13.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0054-commons-codec-1.15.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0055-commons-io-2.11.0.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0056-commons-logging-1.2.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0057-netty-handler-4.1.82.Final.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0058-netty-codec-4.1.82.Final.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0059-netty-transport-classes-epoll-4.1.82.Final.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0060-netty-transport-native-unix-common-4.1.82.Final.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0061-netty-transport-4.1.82.Final.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0062-netty-buffer-4.1.82.Final.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0063-netty-resolver-4.1.82.Final.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0064-netty-common-4.1.82.Final.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0065-fastutil-8.5.9.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0066-jna-platform-5.12.1.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0067-jna-5.12.1.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0068-jopt-simple-5.0.4.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0069-commons-compress-1.21.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0070-commons-lang3-3.12.0.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0071-httpcore-4.4.15.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0072-log4j-core-2.19.0.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0073-log4j-slf4j2-impl-2.19.0.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0074-log4j-api-2.19.0.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0075-joml-1.10.5.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0076-lwjgl-glfw-3.3.1.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0077-lwjgl-glfw-3.3.1-natives-windows.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0078-lwjgl-glfw-3.3.1-natives-windows-arm64.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0079-lwjgl-glfw-3.3.1-natives-windows-x86.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0080-lwjgl-jemalloc-3.3.1.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0081-lwjgl-jemalloc-3.3.1-natives-windows.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0082-lwjgl-jemalloc-3.3.1-natives-windows-arm64.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0083-lwjgl-jemalloc-3.3.1-natives-windows-x86.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0084-lwjgl-openal-3.3.1.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0085-lwjgl-openal-3.3.1-natives-windows.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0086-lwjgl-openal-3.3.1-natives-windows-arm64.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0087-lwjgl-openal-3.3.1-natives-windows-x86.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0088-lwjgl-opengl-3.3.1.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0089-lwjgl-opengl-3.3.1-natives-windows.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0090-lwjgl-opengl-3.3.1-natives-windows-arm64.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0091-lwjgl-opengl-3.3.1-natives-windows-x86.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0092-lwjgl-stb-3.3.1.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0093-lwjgl-stb-3.3.1-natives-windows.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0094-lwjgl-stb-3.3.1-natives-windows-arm64.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0095-lwjgl-stb-3.3.1-natives-windows-x86.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0096-lwjgl-tinyfd-3.3.1.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0097-lwjgl-tinyfd-3.3.1-natives-windows.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0098-lwjgl-tinyfd-3.3.1-natives-windows-arm64.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0099-lwjgl-tinyfd-3.3.1-natives-windows-x86.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0100-lwjgl-3.3.1.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0101-lwjgl-3.3.1-natives-windows.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0102-lwjgl-3.3.1-natives-windows-arm64.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0103-lwjgl-3.3.1-natives-windows-x86.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0104-noexception-1.7.1.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0105-slf4j-api-2.0.1.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0106-plexus-utils-3.3.0.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0107-listenablefuture-9999.0-empty-to-avoid-conflict-with-guava.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0108-checker-qual-3.12.0.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0109-error_prone_annotations-2.11.0.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0110-j2objc-annotations-1.3.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0111-ST4-4.3.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0112-antlr-runtime-3.5.2.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0113-org.abego.treelayout.core-1.0.3.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0114-javax.json-1.0.4.jar
+log: null
+input: /workspace/scratch/8b668d397669/qa-ambience279-rebase/copy240-current-audit/native-focus-wall/v2/next/mapped.jar
+output: /workspace/scratch/8b668d397669/qa-ambience279-rebase/copy240-current-audit/native-focus-wall/v2/next/NEVER-SHIP-FocusWallDeepWellObserver.jar
+threads: 1
+Names: /workspace/scratch/8b668d397669/qa-common/compile/tools/mappings.tsrg(reversed: false)
+Fix Annotations: false
+Fix Records: false
+Fix Identifiers: false
+Fix SourceFile: false
+Fix Line Numbers: false
+Strip codesigning signatures: false
+Adding Libraries to Inheritance
+Reading Input: /workspace/scratch/8b668d397669/qa-ambience279-rebase/copy240-current-audit/native-focus-wall/v2/next/mapped.jar
+Adding input to inheritance map
+Processing entries
+Conflicting propagated mapping for net/minecraft/world/entity/LivingEntity/lambda$addAdditionalSaveData$3(Lnet/minecraft/nbt/CompoundTag;Lnet/minecraft/nbt/Tag;)V from net/minecraft/world/entity/player/Player/lambda$addAdditionalSaveData$3(Lnet/minecraft/nbt/CompoundTag;Lnet/minecraft/nbt/Tag;)V: lambda$addAdditionalSaveData$3 -> m_219754_
+Conflicting propagated mapping for net/minecraft/world/entity/vehicle/Boat/addPassenger(Lnet/minecraft/world/entity/Entity;)V from net/minecraft/world/entity/Entity/addPassenger(Lnet/minecraft/world/entity/Entity;)V: addPassenger -> m_20348_
+Adding extras
+Sorting
+Writing Output: /workspace/scratch/8b668d397669/qa-ambience279-rebase/copy240-current-audit/native-focus-wall/v2/next/NEVER-SHIP-FocusWallDeepWellObserver.jar
+  META-INF/
+  META-INF/MANIFEST.MF
+  META-INF/mods.toml
+  privateqa/
+  privateqa/focuswall/
+  privateqa/focuswall/FocusWall$Text.class
+  privateqa/focuswall/FocusWall.class

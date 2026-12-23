@@ -1,0 +1,42 @@
+{
+  "production_sha256": "47349088a63d734dccc898e2997b9b75b89063fe8211b29aab86adf63bf943ac",
+  "observer_sha256": "d448fb708010bb57afd9fe2433dc8fe4335acd750d7a8bd46321aeb1550ff824",
+  "artifacts": {
+    "native-console.log": "fdfc7317c152f8060c3a48079137bc4a9924f12eff75f88d514e019bf20f8e1f",
+    "old-path-guard-hold.log": "ba0fb97721361d1e06cc70d8f35da51be5785392de91913d41ec910e10066753",
+    "FocusWall.java": "fed0a4caa2279c0f425308e35933b66efcb2476a99d152a1fef5256bba73c710",
+    "run_native.py": "50d6961ad62f7118bb52311b722fe31b9a0baec4ddd85146795062ba994e2c6f",
+    "javac.log": "18e77f28e9d722159c9a3016a602d5abad61754456537d1c52e999b80344b00a",
+    "remap.log": "1fa84506dd4e85ff6510ab2393859991a2d79be5a4043d7cf3353dc17cabb6d8"
+  },
+  "cases": [
+    "FOCUSWALL_CASE 1 native Abyssal Focus registry item",
+    "FOCUSWALL_CASE 2 focus riftstrata.wyrm.focus.submerge args=[Text[key=riftstrata.wyrm.focus.submerge, args=[]]] result=FAIL retained=true mana=20.0",
+    "FOCUSWALL_CASE 3 native mount boundary",
+    "FOCUSWALL_CASE 4 focus riftstrata.wyrm.focus.dismount args=[Text[key=riftstrata.wyrm.focus.dismount, args=[]]] result=FAIL retained=true mana=20.0",
+    "FOCUSWALL_CASE 5 focus riftstrata.wyrm.focus.water args=[Text[key=riftstrata.wyrm.focus.water, args=[]]] result=FAIL retained=true mana=20.0",
+    "FOCUSWALL_CASE 6 eye actually in water for both mana cases",
+    "FOCUSWALL_CASE 7 native unaided maximum20 and charge reduces to15",
+    "FOCUSWALL_CASE 8 focus riftstrata.progression.insufficient args=[Text[key=riftstrata.progression.insufficient, args=[5]]] result=FAIL retained=true mana=15.0",
+    "FOCUSWALL_CASE 9 native efficiency enchantment registry",
+    "FOCUSWALL_CASE 10 efficiency III real cast consumes14 of15 and one durability, applies cooldown: CONSUME [] 1.0",
+    "FOCUSWALL_CASE 11 native Deep Well registry item",
+    "FOCUSWALL_CASE 12 Deep Well precondition real cap is20",
+    "FOCUSWALL_CASE 13 focus riftstrata.wild_weapons.deep_well_no_target args=[Text[key=riftstrata.wild_weapons.deep_well_no_target, args=[]]] result=FAIL retained=true mana=20.0",
+    "FOCUSWALL_CASE 14 living registered small target in open four blocks ahead",
+    "FOCUSWALL_CASE 15 actual Deep Well pulls without rejection, 20->8 mana, one durability and cooldown; target velocity (-0.72, 0.12, 0.0) overlays []",
+    "FOCUSWALL_CASE 16 wall north BlockPos{x=6, y=100, z=8} overlay=[] result=PASS untouched=true scheduler unchanged=true",
+    "FOCUSWALL_CASE 17 wall north BlockPos{x=8, y=100, z=8} overlay=[Text[key=riftstrata.wall.shore_face, args=[]]] result=PASS untouched=true scheduler unchanged=true",
+    "FOCUSWALL_CASE 18 wall up BlockPos{x=8, y=100, z=8} overlay=[Text[key=riftstrata.wall.shore_clearance, args=[]]] result=SUCCESS untouched=true scheduler unchanged=true"
+  ],
+  "native_process_exit": 0,
+  "saved_four_dimensions": true,
+  "failed_first_attempt": {
+    "fixture": "Un-normalized LevelResource.ROOT path ended in dot and was rejected before testing production",
+    "controller_exit": 130,
+    "clean_save_verified": false,
+    "old_world_exclusive_lock_verified_free_before_new_run": true,
+    "reused": false
+  },
+  "limits": "Synthetic controlled native Forge single-player entity with EmbeddedChannel and actual useItem/useItemOn. No GUI/font, human survival run or normal Wall spawn claimed in this suite; Wall top negative blocked lava corridor fixture tested for no regression."
+}
