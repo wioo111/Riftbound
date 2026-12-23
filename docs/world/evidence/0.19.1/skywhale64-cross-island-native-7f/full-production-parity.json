@@ -1,0 +1,10 @@
+{
+  "prior_complete": "7f941ac9f1a79910f5a7f04822ba8858ac601f226b0353c4cf74e17bd60aaa28",
+  "complete": "0a8a6c0b003cc45023a2745eccf3b8085cfa247bab735d641da30bc3e1dcf729",
+  "mapped": "635a0f119ce3d136292e388fd882e882e1bcfd6be14ee7f3c7fdaae5d6486456",
+  "actual_native_B_exact_full_jar": true,
+  "members": 2181,
+  "crc": "PASS",
+  "only_member_difference": "dev/riftstrata/boss/skywhale/SkyWhale.class",
+  "candidate_only": true
+}
