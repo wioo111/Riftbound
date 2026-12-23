@@ -1,0 +1,16 @@
+{
+  "arm": "A",
+  "jar": "/tmp/rift-watchtower-final-build/PRIVATE-IMMERSION-b7952dce-complete.jar",
+  "sha": "bd5be8d14dc42110fe46610b27e9539c35746700405dd173495325a5c5a530d8",
+  "donor": "/workspace/scratch/8b668d397669/qa-final-gui-prep/Run-Relic261-ambience68-9d43/instance/saves/QA68-Court",
+  "donorTree": "ab93ace637eec1fe1d7a39efe46f83d8d0481b30ee93c6543fd9ff6f17f82ffb",
+  "original": "/workspace/scratch/8b668d397669/qa-farrift68-native/variants-r1/FarRift68Synthetic",
+  "originalTree": "ef01b7775f74e764ba058fb01e2ca794ba6f821e8fe387727b1c81abeeaafa01",
+  "cloneTree": "ab93ace637eec1fe1d7a39efe46f83d8d0481b30ee93c6543fd9ff6f17f82ffb",
+  "view": [
+    1108.5,
+    73,
+    1780.5
+  ],
+  "controls": "same natural saved chunk; camera-only Creative/TP; no terrain edits; min2 then video options6 if safe"
+}

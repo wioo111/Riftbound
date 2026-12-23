@@ -1,0 +1,24 @@
+real Forge client pid 22
+shot /tmp/rift68-sky-gui-B-863186a6-PRIVATE/screenshots/starting.png
+shot /tmp/rift68-sky-gui-B-863186a6-PRIVATE/screenshots/window-first.png
+shot /tmp/rift68-sky-gui-B-863186a6-PRIVATE/screenshots/B-title.png
+shot /tmp/rift68-sky-gui-B-863186a6-PRIVATE/screenshots/B-world-list.png
+shot /tmp/rift68-sky-gui-B-863186a6-PRIVATE/screenshots/B-load.png
+shot /tmp/rift68-sky-gui-B-863186a6-PRIVATE/screenshots/B-warning.png
+shot /tmp/rift68-sky-gui-B-863186a6-PRIVATE/screenshots/B-location-F3.png
+shot /tmp/rift68-sky-gui-B-863186a6-PRIVATE/screenshots/B-min-heading08.png
+shot /tmp/rift68-sky-gui-B-863186a6-PRIVATE/screenshots/B-min-h08.png
+shot /tmp/rift68-sky-gui-B-863186a6-PRIVATE/screenshots/B-min-h63.png
+shot /tmp/rift68-sky-gui-B-863186a6-PRIVATE/screenshots/B-min-h122.png
+shot /tmp/rift68-sky-gui-B-863186a6-PRIVATE/screenshots/B-min-h184.png
+shot /tmp/rift68-sky-gui-B-863186a6-PRIVATE/screenshots/B-min-h246.png
+shot /tmp/rift68-sky-gui-B-863186a6-PRIVATE/screenshots/B-min-h304.png
+shot /tmp/rift68-sky-gui-B-863186a6-PRIVATE/screenshots/B-min-near.png
+shot /tmp/rift68-sky-gui-B-863186a6-PRIVATE/screenshots/B-before-reload.png
+shot /tmp/rift68-sky-gui-B-863186a6-PRIVATE/screenshots/B-after-reload.png
+shot /tmp/rift68-sky-gui-B-863186a6-PRIVATE/screenshots/B-overworld-F3.png
+shot /tmp/rift68-sky-gui-B-863186a6-PRIVATE/screenshots/B-overworld-no-scar.png
+shot /tmp/rift68-sky-gui-B-863186a6-PRIVATE/screenshots/B-pause.png
+shot /tmp/rift68-sky-gui-B-863186a6-PRIVATE/screenshots/B-title-after-save.png
+java exit 0
+isolated Xorg/test client terminated

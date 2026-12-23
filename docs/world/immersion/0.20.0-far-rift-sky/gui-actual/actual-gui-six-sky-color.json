@@ -1,0 +1,75 @@
+{
+  "crop_absolute": [
+    320,
+    180,
+    960,
+    425
+  ],
+  "base_rgb": [
+    58,
+    42,
+    77
+  ],
+  "new_scar_rgb": [
+    47,
+    36,
+    66
+  ],
+  "scope": "actual A/B same controlled position & headings, min render distance; no performance claim",
+  "pairs": [
+    {
+      "heading": "08",
+      "A_sha": "5d0b62b2a9e43fafa8e9766086750296a3d08efefdde7b2e82562bb56e19f90d",
+      "B_sha": "0296af69eba5cbeab887edb935e52debff1f8cbbd3612f3c3117672b0a70a3dd",
+      "old_sky_pixels_A": 147857,
+      "old_sky_pixels_B": 141509,
+      "scar_pixels_A": 0,
+      "scar_pixels_B": 6747
+    },
+    {
+      "heading": "63",
+      "A_sha": "76751fbaa2849e73c0eba72c2d35ea96422ddfeea101d2d7ade17515671ed363",
+      "B_sha": "ddfda852528397567fc8dbce8dfab853e19f2ab46d126c7808e297f8e9b86992",
+      "old_sky_pixels_A": 128368,
+      "old_sky_pixels_B": 115739,
+      "scar_pixels_A": 0,
+      "scar_pixels_B": 13049
+    },
+    {
+      "heading": "122",
+      "A_sha": "4cac11519ede4df24588bffdb40da87bb5a1ce26c23d9c36451a96ff45a5b869",
+      "B_sha": "e2068d64c4a7c8386a57d78d6ae9245a49dba56a286136c4a889bf5d83e4e2f1",
+      "old_sky_pixels_A": 139256,
+      "old_sky_pixels_B": 130450,
+      "scar_pixels_A": 0,
+      "scar_pixels_B": 8806
+    },
+    {
+      "heading": "184",
+      "A_sha": "c311229ae25d7e66e065b161a3ebfd98cf21f31278fb723f91d6e2cf42f8591d",
+      "B_sha": "dd6744829401b96ec1318e7b0447f46b9125ab67e1b1f26ae6b3a44d4730fc89",
+      "old_sky_pixels_A": 156113,
+      "old_sky_pixels_B": 144482,
+      "scar_pixels_A": 0,
+      "scar_pixels_B": 11991
+    },
+    {
+      "heading": "246",
+      "A_sha": "771f8a430e07c2bbd6895af0b4ce3b9c2f9d20d4c6346e699e1dc9d500cd949e",
+      "B_sha": "f77cd3c6543079a2c603d998562f4808fb61fee5cc37730087affc617c1d158e",
+      "old_sky_pixels_A": 143009,
+      "old_sky_pixels_B": 133522,
+      "scar_pixels_A": 0,
+      "scar_pixels_B": 9487
+    },
+    {
+      "heading": "304",
+      "A_sha": "f45badb5ab5ffe8435f4e854515ad08d06ef4f087d32f0eef7b8ca228f0638ac",
+      "B_sha": "45be0ef1bb7b2590d0bf5cde8e8ec2045dfc87a2f156838baaf3d3da8d34828e",
+      "old_sky_pixels_A": 138635,
+      "old_sky_pixels_B": 129213,
+      "scar_pixels_A": 0,
+      "scar_pixels_B": 9447
+    }
+  ]
+}

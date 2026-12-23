@@ -1,0 +1,16 @@
+{
+  "arm": "B",
+  "jar": "/tmp/rift68-sky-build/PRIVATE-IMMERSION-fe2e5a51-complete.jar",
+  "sha": "863186a605739a0417e71647c37b0d07da410c26d88295ae7fea6efe1b642250",
+  "donor": "/workspace/scratch/8b668d397669/qa-final-gui-prep/Run-Relic261-ambience68-9d43/instance/saves/QA68-Court",
+  "donorTree": "ab93ace637eec1fe1d7a39efe46f83d8d0481b30ee93c6543fd9ff6f17f82ffb",
+  "original": "/workspace/scratch/8b668d397669/qa-farrift68-native/variants-r1/FarRift68Synthetic",
+  "originalTree": "ef01b7775f74e764ba058fb01e2ca794ba6f821e8fe387727b1c81abeeaafa01",
+  "cloneTree": "ab93ace637eec1fe1d7a39efe46f83d8d0481b30ee93c6543fd9ff6f17f82ffb",
+  "view": [
+    1108.5,
+    73,
+    1780.5
+  ],
+  "controls": "same natural saved chunk; camera-only Creative/TP; no terrain edits; min2 then video options6 if safe"
+}
