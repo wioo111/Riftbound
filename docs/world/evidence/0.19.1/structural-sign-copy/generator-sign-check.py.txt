@@ -1,0 +1,51 @@
+import gzip,json
+from pathlib import Path
+import generate_ancient as a
+from world import abyss
+from crafts_stonework_veins import STONES,overlay as stone
+from generate_crafts_archaeology import SITES,overlay as brush
+from wild_dungeon_loot import parse_spans
+class FakePath:
+ def __init__(self): self.blob=None
+ @property
+ def parent(self):return self
+ def mkdir(self,**_):pass
+ def __truediv__(self,_):return self
+ def write_bytes(self,data):self.blob=data
+ def read_bytes(self):return self.blob
+ def stat(self):return type('S',(),{'st_size':len(self.blob)})()
+a._pending={};a.generate()
+for p,b in a._pending.items():
+ if not p.endswith('.nbt'):continue
+ raw=gzip.decompress(b);k=p.removeprefix('structures/').removesuffix('.nbt')
+ if k in SITES:raw=brush(raw,k,SITES[k])
+ assert raw==gzip.decompress((a.ROOT/p).read_bytes()),k
+f=FakePath();real=abyss.ROOT;abyss.ROOT=f
+used=set()
+try:
+ for v in ('trench','thermal'):
+  abyss.generate(thermal=v=='thermal').write(v)
+  assert gzip.decompress(f.blob)==gzip.decompress((real/f'structures/abyss/{v}.nbt').read_bytes()),v
+  n=v+'_living';k='abyss/'+n
+  abyss.generate(thermal=v=='thermal',living=True).write(n)
+  assert stone(f,*STONES[('abyss/{}_living',('trench','thermal'))],False)==6
+  raw=brush(gzip.decompress(f.blob),k,SITES[k]);assert raw==gzip.decompress((real/'structures'/f'{k}.nbt').read_bytes()),n
+  for b in parse_spans(raw)['blocks'][1]:
+   be=b.get('nbt',(0,{}))[1]
+   if be.get('id',(0,''))[1]!='minecraft:sign':continue
+   for face in ('front_text','back_text'):
+    for msg in be[face][1]['messages'][1]:
+     t=json.loads(msg)
+     if t=={'text':''}:continue
+     assert t.keys()=={'translate'};used.add(t['translate'])
+finally:abyss.ROOT=real
+print('PASS: Ancient+archaeology, Abyss+two overlays and frozen legacy raw bytes, 14 live sign keys')
+p=Path('docs/world/evidence/0.19.1/copy-261-lines/tooltip-vanilla-width.py')
+s=p.read_text().split('keys=')[0].replace('root=Path(__file__).resolve().parent','root=Path("../qa-copy-followup").resolve()')
+w={};exec(s,w);width=w['width']
+for loc in ('zh_cn','en_us'):
+ d=json.loads(Path(f'src/main/resources/assets/riftstrata/lang/{loc}.json').read_text())
+ keys={k for k in d if k.startswith('riftstrata.abyss.sign.')};assert used==keys and len(keys)==14
+ widths=[width(d[k]) for k in keys];assert max(widths)<=90;print(loc,'sign max',max(widths))
+for line in ('Yellow: repair','Cart by barrel','Bucket: center','Reap & replant'):
+ assert width(line)<=90; print(line,width(line))
