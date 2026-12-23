@@ -1,0 +1,26 @@
+{
+  "source": "/tmp/rift271-boss-worker/native-2/Route271",
+  "destination": "/workspace/scratch/8b668d397669/qa-route271-gui/Route271-R8-GUI-ThirdFresh",
+  "files": 54,
+  "only_changed": [
+    "level.dat"
+  ],
+  "source_level_sha256": "f1ddd8ad3a1fcbfe4d115a4c0bd57edbf6237daea9cc54faeace433d0f4fea5f",
+  "prepared_level_sha256": "2d3ca4b42be5544a966bbdacb2371ec7d0d06714cd73b503bbe9258155acbd86",
+  "seed": 2029,
+  "level_change": "add Data.Player only",
+  "merchant_and_terrain": "copied, no changes",
+  "cold_start": "unverified until GUI",
+  "distance_blocks": 1.797175498625626,
+  "staging_floor_column": [
+    "minecraft:grass_block",
+    "minecraft:air",
+    "minecraft:air"
+  ],
+  "saved_cartographer_uuid": "7b38fd77-eac8-408a-a3e1-806ea083e837",
+  "saved_cartographer_offers_unused": 2,
+  "yaw_pitch": [
+    123.8339842087976,
+    -0.0
+  ]
+}

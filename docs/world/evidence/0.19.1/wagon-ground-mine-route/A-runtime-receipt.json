@@ -1,0 +1,21 @@
+{
+  "phase": "A baseline true Forge saved native seed12001: full mine stair and wagon route; defect reproduced, B pending memory slot",
+  "productionSHA": "484a53f67e8b4683f1c38e4edcf009b20076ef97980c702d6876d48a763aefc2",
+  "nativeLogSHA": "4f26cfd987f4ef775104a025181ed32106b259efa0639bac2ac88f306a2526c3",
+  "nativeServerExit": 0,
+  "nativeResults": [
+    "WILD275_NATIVE WAGON_NATIVE_SUPPORT wheelOrBed=BlockPos{x=5583, y=79, z=789} block=Block{minecraft:stripped_dark_oak_log}[axis=z] contiguousGroundBelow=1 holesAboveNativeBase=5 cells=[78:Block{minecraft:coarse_dirt}:true, 77:Block{minecraft:air}:false, 76:Block{minecraft:air}:false, 75:Block{minecraft:air}:false, 74:Block{minecraft:air}:false, 73:Block{minecraft:dead_bush}:false, 72:Block{minecraft:red_sand}:true]",
+    "WILD275_NATIVE WAGON_NATIVE_SUPPORT wheelOrBed=BlockPos{x=5586, y=79, z=789} block=Block{minecraft:stripped_dark_oak_log}[axis=z] contiguousGroundBelow=0 holesAboveNativeBase=6 cells=[78:Block{minecraft:air}:false, 77:Block{minecraft:air}:false, 76:Block{minecraft:air}:false, 75:Block{minecraft:air}:false, 74:Block{minecraft:air}:false, 73:Block{minecraft:air}:false, 72:Block{minecraft:red_sand}:true]",
+    "WILD275_NATIVE WAGON_NATIVE_SUPPORT wheelOrBed=BlockPos{x=5583, y=79, z=793} block=Block{minecraft:stripped_dark_oak_log}[axis=z] contiguousGroundBelow=1 holesAboveNativeBase=5 cells=[78:Block{minecraft:coarse_dirt}:true, 77:Block{minecraft:air}:false, 76:Block{minecraft:air}:false, 75:Block{minecraft:air}:false, 74:Block{minecraft:air}:false, 73:Block{minecraft:air}:false, 72:Block{minecraft:red_sand}:true]",
+    "WILD275_NATIVE WAGON_NATIVE_SUPPORT wheelOrBed=BlockPos{x=5586, y=79, z=793} block=Block{minecraft:stripped_dark_oak_log}[axis=z] contiguousGroundBelow=0 holesAboveNativeBase=6 cells=[78:Block{minecraft:air}:false, 77:Block{minecraft:air}:false, 76:Block{minecraft:air}:false, 75:Block{minecraft:air}:false, 74:Block{minecraft:air}:false, 73:Block{minecraft:air}:false, 72:Block{minecraft:stone}:true]",
+    "WILD275_NATIVE WAGON_NATIVE_SUPPORT wheelOrBed=BlockPos{x=5584, y=79, z=791} block=Block{minecraft:dark_oak_planks} contiguousGroundBelow=0 holesAboveNativeBase=6 cells=[78:Block{minecraft:air}:false, 77:Block{minecraft:air}:false, 76:Block{minecraft:air}:false, 75:Block{minecraft:air}:false, 74:Block{minecraft:air}:false, 73:Block{minecraft:air}:false, 72:Block{minecraft:red_sand}:true]",
+    "WILD275_NATIVE MINE_WAGON_NATIVE_LOOT name=mine table=riftstrata:chests/wild_badlands/mine useResult=CONSUME taken=[1 iron_ingot, 2 scrap_copper_parts, 3 iron_ingot, 2 iron_ingot, 1 iron_ingot, 1 scrap_copper_parts, 1 iron_ingot] inventory=[1 iron_sword, 15 bread, 3 scrap_copper_parts, 8 iron_ingot]",
+    "WILD275_NATIVE MINE_WAGON_NATIVE_LOOT name=wagon table=riftstrata:chests/wild_badlands/wagon useResult=CONSUME taken=[1 wheat, 1 wheat, 2 wheat, 1 wheat, 1 wheat, 1 wheat, 1 wheat] inventory=[1 iron_sword, 15 bread, 8 wheat, 3 scrap_copper_parts, 8 iron_ingot]",
+    "WILD275_NATIVE MINE_WAGON_NATIVE_END reason=mineAndWagonRoundTrip rewards=2 hp=13.293332 startHP=18.493332 pos=BlockPos{x=5610, y=79, z=782} index=105 walked=112.01275739287891 stairPoints=14",
+    "[20:51:29] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Wild275Synthetic]'/minecraft:overworld",
+    "[20:51:51] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Wild275Synthetic]'/minecraft:the_end",
+    "[20:51:51] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Wild275Synthetic]'/riftstrata:far_rift",
+    "[20:51:51] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Wild275Synthetic]'/minecraft:the_nether",
+    "[20:51:51] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved"
+  ]
+}

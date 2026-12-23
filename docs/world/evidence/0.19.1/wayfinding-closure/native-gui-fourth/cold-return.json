@@ -1,0 +1,51 @@
+{
+  "posthoc_after_native_save_only": true,
+  "seed": 2029,
+  "health": 20.0,
+  "pos": [
+    1363.4665499785638,
+    66.0,
+    -1825.914957210489
+  ],
+  "allowCommands": 0,
+  "playerGameType": 0,
+  "inventory": [
+    {
+      "Slot": -106,
+      "id": "minecraft:filled_map",
+      "Count": 1,
+      "tag": {
+        "Decorations": [
+          {
+            "x": 1321.0,
+            "z": -1878.0,
+            "id": "+",
+            "type": 4,
+            "rot": 180.0
+          }
+        ],
+        "map": 1,
+        "display": {
+          "Name": "{\"translate\":\"riftstrata.wayfinding.map.corruption_ravine\"}"
+        },
+        "RiftstrataWayfinding": {
+          "dimension": "minecraft:overworld",
+          "anchor": 363388585287744,
+          "target": "riftstrata:corruption_ravine"
+        }
+      }
+    }
+  ],
+  "map": {
+    "dimension": "minecraft:overworld",
+    "scale": 2,
+    "xCenter": 1216,
+    "zCenter": -1856,
+    "locked": 0,
+    "banners": [],
+    "frames": []
+  },
+  "map_dat_sha256": "5575f08226e57e0fde57ab9964c47fddf732e2ecb66cbe85da5e309c3f0f8b8a",
+  "source_commit": "f15673c9c17e4c3fc6e0df5b38011718d99c4d71758a61ab83016610eb017bfa",
+  "package": "484a53f67e8b4683f1c38e4edcf009b20076ef97980c702d6876d48a763aefc2"
+}
