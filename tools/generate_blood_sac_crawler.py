@@ -59,7 +59,7 @@ def art():
             r.bones[leg]['rotation']=[0,-side*spread,0]
             region(leg,[min(side*2,side*8),4,z-1],[6,1,2],'chitin',skin)
             r.bone(shin,[side*7,4,z],leg)
-            region(shin,[min(side*7,side*8),0,z-1],[1,5,2],'joint',skin,[0,0,side*14])
+            region(shin,[min(side*7,side*8),0,z-1],[1,5,2],'joint',skin,[0,0,-side*4])
             region(shin,[min(side*8,side*10),0,z-1],[2,1,2],'chitin',skin)
             tripod=side*(-1)**i
             for kind,ticks,amp in [('walk',20,16),('climb',16,20),('flee',12,32)]:

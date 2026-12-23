@@ -108,7 +108,7 @@ public final class LanternJelly extends WaterAnimal implements GeoEntity {
         return peers;
     }
 
-    private boolean wetBox(ServerLevel world,AABB box){
+    private boolean waterVolume(ServerLevel world,AABB box){
         BlockPos lo=BlockPos.containing(box.minX+1e-5,box.minY+1e-5,box.minZ+1e-5);
         BlockPos hi=BlockPos.containing(box.maxX-1e-5,box.maxY-1e-5,box.maxZ-1e-5);
         if(hi.getX()-lo.getX()>2||hi.getY()-lo.getY()>2||hi.getZ()-lo.getZ()>2)return false;
@@ -117,10 +117,36 @@ public final class LanternJelly extends WaterAnimal implements GeoEntity {
             if(chunk==null)return false;
             for(int y=lo.getY();y<=hi.getY();y++){
                 var p=new BlockPos(x,y,z);
-                if(world.isOutsideBuildHeight(p)||!chunk.getBlockState(p).getFluidState().is(FluidTags.WATER))return false;
+                if(world.isOutsideBuildHeight(p))return false;
+                var fluid=chunk.getBlockState(p).getFluidState();
+                if(!fluid.is(FluidTags.WATER)
+                        ||y+fluid.getHeight(world,p)+1e-5<Math.min(y+1.0,box.maxY))return false;
             }
         }
-        return world.noCollision(this,box);
+        return true;
+    }
+
+    private boolean wetMove(ServerLevel world,AABB box,Vec3 move){
+        AABB swept=box.expandTowards(move);
+        return world.getWorldBorder().isWithinBounds(swept)&&waterVolume(world,swept)
+                &&world.noCollision(this,box.move(move));
+    }
+
+    /** Native downward recovery when the body's top is already out of the water.
+     * Require every swept bottom footprint cell to remain genuine water; never move horizontally here.
+     */
+    private boolean recoverBelowSurface(ServerLevel world,AABB body){
+        if(waterVolume(world,body))return false;
+        Vec3 down=new Vec3(0,-.06,0);
+        AABB swept=body.expandTowards(down);
+        if(world.isOutsideBuildHeight(BlockPos.containing(swept.minX,swept.minY,swept.minZ))
+                ||world.isOutsideBuildHeight(BlockPos.containing(swept.maxX-1e-5,swept.maxY-1e-5,swept.maxZ-1e-5))
+                ||!world.getWorldBorder().isWithinBounds(swept))return false;
+        // The footprint spans each occupied X/Z column across the entire vertical recovery.
+        AABB bottom=new AABB(swept.minX,swept.minY,swept.minZ,swept.maxX,body.minY+.01,swept.maxZ);
+        if(!waterVolume(world,bottom)||!world.noCollision(this,swept))return false;
+        setDeltaMovement(down);
+        return true;
     }
 
     public LanternJelly(EntityType<? extends WaterAnimal> type, Level level) {
@@ -251,12 +277,13 @@ public final class LanternJelly extends WaterAnimal implements GeoEntity {
                 if(!condensed() && depth>=6 && depth<=30)
                     y=phase<10?Math.max(.025,y):Math.min(-.012,y);
                 v=new Vec3(v.x,Math.max(-.10,Math.min(.10,y)),v.z);
-                if(wetBox(world,getBoundingBox().move(v))){
+                AABB body=getBoundingBox();
+                if(wetMove(world,body,v)){
                     setDeltaMovement(v);pushedUp=dy>0&&v.y>0;
-                }else{
+                }else if(!recoverBelowSurface(world,body)){
                     // Native collision still decides motion; do not add active thrust into dry/blocked cells.
                     Vec3 damp=getDeltaMovement().scale(.55);
-                    setDeltaMovement(wetBox(world,getBoundingBox().move(damp))?damp:Vec3.ZERO);
+                    setDeltaMovement(wetMove(world,body,damp)?damp:Vec3.ZERO);
                 }
             }
             double beforeY=getY();

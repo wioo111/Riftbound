@@ -50,7 +50,7 @@ public final class LanternJellyRenderer extends GeoEntityRenderer<LanternJelly> 
         @Override public ResourceLocation getModelResource(LanternJelly jelly) { return GEO; }
         @Override public ResourceLocation getTextureResource(LanternJelly jelly) {
             int variant=Math.floorMod(jelly.getUUID().hashCode(),3);
-            int pulse=Math.min(2,(int)(jelly.pulseContraction(0)*3));
+            int pulse=jelly.isDeadOrDying()?0:Math.min(2,(int)(jelly.pulseContraction(0)*3));
             return SKINS[variant][pulse];
         }
         @Override public void setCustomAnimations(LanternJelly jelly,long instance,AnimationState<LanternJelly> state){

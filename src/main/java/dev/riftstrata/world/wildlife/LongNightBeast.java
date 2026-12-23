@@ -159,9 +159,13 @@ abstract class LongNightBeast extends WildMonster {
         }
         @Override protected void whileRecovering(){
             if(active<=0)return;
+            // Target identity and ordinary-player validity still apply to a committed
+            // charge; losing sight alone must not suppress a genuine wall impact.
+            if(!isAlive() || victim==null || !victim.isAlive() || victim!=getTarget()
+                    || victim.level()!=level() || victim instanceof Player p && !validPlayer(p)
+                    || !((LongNightBeast)this).canPursue(victim)){brake(false);return;}
             if(horizontalCollision){brake(true);return;}
-            if(!isAlive() || victim==null || !victim.isAlive()
-                    || !((LongNightBeast)this).canPursue(victim) || --active<=0){brake(false);return;}
+            if(--active<=0){brake(false);return;}
             // hitNear triggers the attack clip on a real hit; a normal stop must not replace it.
             if(hitNear(victim,1.75)){brake(false);return;}
             setDeltaMovement(direction.x*velocity(),getDeltaMovement().y,direction.z*velocity());
@@ -393,13 +397,10 @@ abstract class LongNightBeast extends WildMonster {
                 if (!validWitness(p,12) || p.distanceToSqr(this)<2.0) return;
                 var step=footfalls.current(now);
                 boolean trueFoot=step!=null && step.category()==SoundMemory.Category.STEP && p.getUUID().equals(step.emitter());
-                boolean trueDoor=false;
-                if(step!=null && step.category()==SoundMemory.Category.ACTION){
-                    BlockPos at=BlockPos.containing(step.origin());
-                    var loaded=server.getChunkSource().getChunkNow(at.getX()>>4,at.getZ()>>4);
-                    trueDoor=loaded!=null&&loaded.getBlockState(at).getBlock() instanceof net.minecraft.world.level.block.DoorBlock;
-                }
-                opening=heard!=null && now<heardUntil?heard:trueFoot?MimicEcho.Voice.STEP:trueDoor?MimicEcho.Voice.DOOR:null;
+                // Only MimicEcho can record a door: its real vanilla open/close
+                // sound is checked against the loaded door at emission. Generic ACTION
+                // also covers impacts, anvil, broken blocks and containers, not door identity.
+                opening=heard!=null && now<heardUntil?heard:trueFoot?MimicEcho.Voice.STEP:null;
                 // Contact at close range may still expose a silent mimic; no invented ambient recording.
                 if(opening==null && distanceToSqr(p)>4.5*4.5)return;
                 if(MimicEcho.isWitnessBusy(server,this,p.getUUID()))return;
