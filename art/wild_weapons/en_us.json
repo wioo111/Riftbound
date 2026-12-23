@@ -10,7 +10,7 @@
   "item.riftstrata.funeral_bell_axe.detail": "A fully charged hit releases a 2.7-block pulse.\nPushes up to 6 foes. Cooldown: 3.5 s.",
   "item.riftstrata.pale_hunter_bow": "Pale Hunter",
   "item.riftstrata.pale_hunter_bow.hint": "Hit high to outline a foe.",
-  "item.riftstrata.pale_hunter_bow.detail": "Hit the upper third of a common foe at least 0.9 blocks tall,\nor hit a foe with its guard down. Outlines for 3.25 s.",
+  "item.riftstrata.pale_hunter_bow.detail": "Ordinary foes glow for 3.25 s:\nHit top third (foe 0.9+ blocks tall),\nor hit while its guard is down.",
   "item.riftstrata.nameless_dagger": "Nameless",
   "item.riftstrata.nameless_dagger.hint": "Strike from behind for bonus damage.",
   "item.riftstrata.nameless_dagger.detail": "Backstabs add 28% damage, up to 2 points.",
