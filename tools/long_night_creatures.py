@@ -6,6 +6,7 @@ from pathlib import Path
 
 import wildlife_assets as pipeline
 from wildlife_assets import Rig, p, r, s, dump
+import mimic_immersion
 
 ASSET, DATA = pipeline.ASSET, pipeline.DATA
 TOOLS = Path(__file__).with_name("long_night_creatures")
@@ -259,6 +260,9 @@ def distinctive_rig(g, species, h):
 
 
 def rig_for(identifier,palette,h,windup):
+    if identifier=="mimic":
+        mimic_immersion.model()
+        return
     g=Rig(identifier,palette)
     def bone(name, pos, parent): g.joint(name,pos,parent)
     def box(name, origin, extent, material, angle=None): g.box(name,origin,extent,material,angle)
@@ -359,7 +363,8 @@ BIOMES={
  "wraith":["dark_forest","swamp","snowy_plains","taiga"],
  "coffin_revenant":["plains","snowy_plains","taiga","meadow","desert","savanna","badlands","wooded_badlands","eroded_badlands"],
  "werewolf":["forest","birch_forest","dark_forest","plains","meadow","taiga"],
- "mimic":["plains","snowy_plains","taiga","meadow","desert","savanna","badlands","wooded_badlands","eroded_badlands"],
+ "mimic":["plains","snowy_plains","taiga","meadow","desert","savanna","badlands","wooded_badlands","eroded_badlands",
+          "forest","birch_forest","old_growth_birch_forest","dark_forest"],
  "night_hag":["plains","snowy_plains","taiga","meadow","desert","savanna","swamp","badlands","wooded_badlands","eroded_badlands"],
  "drowner":["river","frozen_river","swamp","mangrove_swamp","beach"],
  "shriek_wraith":["dripstone_caves","lush_caves","deep_dark"],
@@ -376,7 +381,10 @@ def generate(with_audio=False):
             key=f"subtitles.riftstrata.night.{identifier}.{cue}"
             en[key],zh[key]=line_en,line_zh
             sounds[f"night.{identifier}.{cue}"]={"subtitle":key,"sounds":[f"riftstrata:wild/{identifier}/{cue}"]}
-            if with_audio: pipeline.audio(identifier,cue,frequency,style)
+            if with_audio and identifier!="mimic": pipeline.audio(identifier,cue,frequency,style)
+        if identifier=="mimic":
+            mimic_immersion.fragments()
+            if with_audio: mimic_immersion.audio()
         item="minecraft:string" if identifier in {"wraith","night_hag","shriek_wraith"} else "minecraft:bone" if identifier in {"wendigo","coffin_revenant"} else "minecraft:rotten_flesh"
         dump(DATA / f"loot_tables/entities/{identifier}.json", {"type":"minecraft:entity","pools":[
             {"rolls":1,"entries":[{"type":"minecraft:item","name":item}],"conditions":[
