@@ -1,0 +1,282 @@
+2026-12-23 06:56:18,825 main WARN Advanced terminal features are not available in this environment
+[06:56:19] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeserver, --fml.forgeVersion, 47.3.0, --fml.mcVersion, 1.20.1, --fml.forgeGroup, net.minecraftforge, --fml.mcpVersion, 20230612.114412, nogui]
+[06:56:19] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher 10.0.9+10.0.9+main.dcd20f30 starting: java version 17.0.21.1 by Eclipse Adoptium; OS Linux arch amd64 version 6.18.64
+[06:56:19] [main/WARN] [ne.mi.fm.lo.FMLConfig/CORE]: Configuration file /workspace/scratch/8b668d397669/qa-farrift63-spawn-worker/relog-edge/native-7f-relog1/config/fml.toml is not correct. Correcting
+[06:56:19] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowSkipGLVersions] was corrected from null to []
+[06:56:19] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowSquir] was corrected from null to false
+[06:56:19] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowShowCPU] was corrected from null to false
+[06:56:19] [main/INFO] [ne.mi.fm.lo.ImmediateWindowHandler/]: ImmediateWindowProvider not loading because launch target is forgeserver
+[06:56:19] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.5 Source=union:/workspace/scratch/8b668d397669/qa-farrift63-spawn-worker/relog-edge/native-7f-relog1/libraries/org/spongepowered/mixin/0.8.5/mixin-0.8.5.jar%2365!/ Service=ModLauncher Env=SERVER
+[06:56:20] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /workspace/scratch/8b668d397669/qa-farrift63-spawn-worker/relog-edge/native-7f-relog1/libraries/net/minecraftforge/fmlcore/1.20.1-47.3.0/fmlcore-1.20.1-47.3.0.jar is missing mods.toml file
+[06:56:20] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /workspace/scratch/8b668d397669/qa-farrift63-spawn-worker/relog-edge/native-7f-relog1/libraries/net/minecraftforge/javafmllanguage/1.20.1-47.3.0/javafmllanguage-1.20.1-47.3.0.jar is missing mods.toml file
+[06:56:20] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /workspace/scratch/8b668d397669/qa-farrift63-spawn-worker/relog-edge/native-7f-relog1/libraries/net/minecraftforge/lowcodelanguage/1.20.1-47.3.0/lowcodelanguage-1.20.1-47.3.0.jar is missing mods.toml file
+[06:56:20] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /workspace/scratch/8b668d397669/qa-farrift63-spawn-worker/relog-edge/native-7f-relog1/libraries/net/minecraftforge/mclanguage/1.20.1-47.3.0/mclanguage-1.20.1-47.3.0.jar is missing mods.toml file
+[06:56:20] [main/INFO] [ne.mi.fm.lo.mo.JarInJarDependencyLocator/]: Found 2 dependencies adding them to mods collection
+[06:56:23] [main/INFO] [mixin/]: Compatibility level set to JAVA_17
+[06:56:23] [main/INFO] [cp.mo.mo.LaunchServiceHandler/MODLAUNCHER]: Launching target 'forgeserver' with arguments [nogui]
+[06:56:34] [modloading-worker-0/INFO] [ne.mi.co.ForgeMod/FORGEMOD]: Forge mod loading, version 47.3.0, for MC 1.20.1 with MCP 20230612.114412
+[06:56:34] [modloading-worker-0/INFO] [ne.mi.co.MinecraftForge/FORGE]: MinecraftForge v47.3.0 Initialized
+[06:56:35] [Forge Version Check/INFO] [ne.mi.fm.VersionChecker/]: [forge] Starting version check at https://files.minecraftforge.net/net/minecraftforge/forge/promotions_slim.json
+[06:56:35] [Forge Version Check/WARN] [ne.mi.fm.VersionChecker/]: Failed to process update information
+java.net.ConnectException: null
+	at jdk.internal.net.http.HttpClientImpl.send(HttpClientImpl.java:900) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientFacade.send(HttpClientFacade.java:133) ~[java.net.http:?] {}
+	at net.minecraftforge.fml.VersionChecker$1.openUrlString(VersionChecker.java:139) ~[fmlcore-1.20.1-47.3.0.jar%23106!/:?] {}
+	at net.minecraftforge.fml.VersionChecker$1.process(VersionChecker.java:177) ~[fmlcore-1.20.1-47.3.0.jar%23106!/:?] {}
+	at java.lang.Iterable.forEach(Iterable.java:75) ~[?:?] {}
+	at net.minecraftforge.fml.VersionChecker$1.run(VersionChecker.java:114) ~[fmlcore-1.20.1-47.3.0.jar%23106!/:?] {}
+Caused by: java.net.ConnectException
+	at jdk.internal.net.http.common.Utils.toConnectException(Utils.java:1107) ~[java.net.http:?] {}
+	at jdk.internal.net.http.PlainHttpConnection.connectAsync(PlainHttpConnection.java:203) ~[java.net.http:?] {}
+	at jdk.internal.net.http.AsyncSSLConnection.connectAsync(AsyncSSLConnection.java:56) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Http2Connection.createAsync(Http2Connection.java:450) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Http2ClientImpl.getConnectionFor(Http2ClientImpl.java:133) ~[java.net.http:?] {}
+	at jdk.internal.net.http.ExchangeImpl.get(ExchangeImpl.java:98) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.establishExchange(Exchange.java:374) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsyncImpl0(Exchange.java:567) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsyncImpl(Exchange.java:411) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsync(Exchange.java:403) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsyncImpl(MultiExchange.java:431) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.lambda$responseAsyncImpl$7(MultiExchange.java:473) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture.uniHandle(CompletableFuture.java:934) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.uniHandleStage(CompletableFuture.java:950) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.handle(CompletableFuture.java:2340) ~[?:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsyncImpl(MultiExchange.java:463) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.lambda$responseAsync0$2(MultiExchange.java:351) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture$UniCompose.tryFire(CompletableFuture.java:1150) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.postComplete(CompletableFuture.java:510) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1773) ~[?:?] {}
+	at jdk.internal.net.http.HttpClientImpl$DelegatingExecutor.execute(HttpClientImpl.java:174) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture.completeAsync(CompletableFuture.java:2673) ~[?:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsync(MultiExchange.java:304) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientImpl.sendAsync(HttpClientImpl.java:991) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientImpl.send(HttpClientImpl.java:878) ~[java.net.http:?] {}
+	... 5 more
+Caused by: java.nio.channels.UnresolvedAddressException
+	at sun.nio.ch.Net.checkAddress(Net.java:159) ~[?:?] {}
+	at sun.nio.ch.Net.checkAddress(Net.java:167) ~[?:?] {}
+	at sun.nio.ch.SocketChannelImpl.checkRemote(SocketChannelImpl.java:816) ~[?:?] {}
+	at sun.nio.ch.SocketChannelImpl.connect(SocketChannelImpl.java:839) ~[?:?] {}
+	at jdk.internal.net.http.PlainHttpConnection.lambda$connectAsync$0(PlainHttpConnection.java:187) ~[java.net.http:?] {}
+	at java.security.AccessController.doPrivileged(AccessController.java:569) ~[?:?] {}
+	at jdk.internal.net.http.PlainHttpConnection.connectAsync(PlainHttpConnection.java:189) ~[java.net.http:?] {}
+	at jdk.internal.net.http.AsyncSSLConnection.connectAsync(AsyncSSLConnection.java:56) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Http2Connection.createAsync(Http2Connection.java:450) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Http2ClientImpl.getConnectionFor(Http2ClientImpl.java:133) ~[java.net.http:?] {}
+	at jdk.internal.net.http.ExchangeImpl.get(ExchangeImpl.java:98) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.establishExchange(Exchange.java:374) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsyncImpl0(Exchange.java:567) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsyncImpl(Exchange.java:411) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsync(Exchange.java:403) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsyncImpl(MultiExchange.java:431) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.lambda$responseAsyncImpl$7(MultiExchange.java:473) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture.uniHandle(CompletableFuture.java:934) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.uniHandleStage(CompletableFuture.java:950) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.handle(CompletableFuture.java:2340) ~[?:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsyncImpl(MultiExchange.java:463) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.lambda$responseAsync0$2(MultiExchange.java:351) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture$UniCompose.tryFire(CompletableFuture.java:1150) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.postComplete(CompletableFuture.java:510) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1773) ~[?:?] {}
+	at jdk.internal.net.http.HttpClientImpl$DelegatingExecutor.execute(HttpClientImpl.java:174) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture.completeAsync(CompletableFuture.java:2673) ~[?:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsync(MultiExchange.java:304) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientImpl.sendAsync(HttpClientImpl.java:991) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientImpl.send(HttpClientImpl.java:878) ~[java.net.http:?] {}
+	... 5 more
+[06:56:37] [main/INFO] [mojang/YggdrasilAuthenticationService]: Environment: authHost='https://authserver.mojang.com', accountsHost='https://api.mojang.com', sessionHost='https://sessionserver.mojang.com', servicesHost='https://api.minecraftservices.com', name='PROD'
+[06:56:37] [Yggdrasil Key Fetcher/ERROR] [mojang/YggdrasilServicesKeyInfo]: Failed to request yggdrasil public key
+com.mojang.authlib.exceptions.AuthenticationUnavailableException: Cannot contact authentication server
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:119) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:91) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilServicesKeyInfo.fetch(YggdrasilServicesKeyInfo.java:94) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilServicesKeyInfo.lambda$get$1(YggdrasilServicesKeyInfo.java:81) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:539) ~[?:?] {}
+	at java.util.concurrent.FutureTask.runAndReset(FutureTask.java:305) ~[?:?] {}
+	at java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:305) ~[?:?] {}
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136) ~[?:?] {}
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635) ~[?:?] {}
+	at java.lang.Thread.run(Thread.java:840) ~[?:?] {}
+Caused by: java.net.UnknownHostException: api.minecraftservices.com
+	at sun.nio.ch.NioSocketImpl.connect(NioSocketImpl.java:572) ~[?:?] {}
+	at java.net.SocksSocketImpl.connect(SocksSocketImpl.java:351) ~[?:?] {}
+	at java.net.Socket.connect(Socket.java:633) ~[?:?] {}
+	at sun.security.ssl.SSLSocketImpl.connect(SSLSocketImpl.java:304) ~[?:?] {}
+	at sun.net.NetworkClient.doConnect(NetworkClient.java:178) ~[?:?] {}
+	at sun.net.www.http.HttpClient.openServer(HttpClient.java:541) ~[?:?] {}
+	at sun.net.www.http.HttpClient.openServer(HttpClient.java:646) ~[?:?] {}
+	at sun.net.www.protocol.https.HttpsClient.<init>(HttpsClient.java:267) ~[?:?] {}
+	at sun.net.www.protocol.https.HttpsClient.New(HttpsClient.java:381) ~[?:?] {}
+	at sun.net.www.protocol.https.AbstractDelegateHttpsURLConnection.getNewHttpClient(AbstractDelegateHttpsURLConnection.java:196) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.plainConnect0(HttpURLConnection.java:1310) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.plainConnect(HttpURLConnection.java:1151) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.connect(HttpURLConnection.java:1080) ~[?:?] {}
+	at sun.net.www.protocol.https.AbstractDelegateHttpsURLConnection.connect(AbstractDelegateHttpsURLConnection.java:181) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.getInputStream0(HttpURLConnection.java:1719) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.getInputStream(HttpURLConnection.java:1644) ~[?:?] {}
+	at sun.net.www.protocol.https.HttpsURLConnectionImpl.getInputStream(HttpsURLConnectionImpl.java:224) ~[?:?] {}
+	at com.mojang.authlib.HttpAuthenticationService.performGetRequest(HttpAuthenticationService.java:140) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:96) ~[authlib-4.0.43.jar%2375!/:?] {}
+	... 9 more
+[06:56:37] [main/WARN] [ne.mi.co.ForgeHooks/WP]: The following mods have version differences that were not resolved:
+privatewhale63 (version 1 -> MISSING)
+Things may not work well.
+[06:56:39] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/workspace/scratch/8b668d397669/qa-farrift63-spawn-worker/relog-edge/native-7f-relog1/libraries/net/minecraft/server/1.20.1-20230612.114412/server-1.20.1-20230612.114412-srg.jar%23105!/assets/.mcassetsroot' uses unexpected schema
+[06:56:39] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/workspace/scratch/8b668d397669/qa-farrift63-spawn-worker/relog-edge/native-7f-relog1/libraries/net/minecraft/server/1.20.1-20230612.114412/server-1.20.1-20230612.114412-srg.jar%23105!/data/.mcassetsroot' uses unexpected schema
+[06:56:39] [main/WARN] [minecraft/MinecraftServer]: Missing data pack mod:privatewhale63
+[06:56:42] [main/INFO] [minecraft/RecipeManager]: Loaded 7 recipes
+[06:56:42] [main/INFO] [minecraft/AdvancementList]: Loaded 1421 advancements
+[06:56:43] [Server thread/INFO] [minecraft/DedicatedServer]: Starting minecraft server version 1.20.1
+[06:56:43] [Server thread/INFO] [minecraft/DedicatedServer]: Loading properties
+[06:56:43] [Server thread/INFO] [minecraft/DedicatedServer]: Default game type: SURVIVAL
+[06:56:43] [Server thread/INFO] [minecraft/MinecraftServer]: Generating keypair
+[06:56:43] [Server thread/INFO] [minecraft/DedicatedServer]: Starting Minecraft server on 127.0.0.1:26976
+[06:56:44] [Server thread/INFO] [minecraft/ServerConnectionListener]: Using epoll channel type
+[06:56:44] [Server thread/WARN] [io.ne.ut.in.MacAddressUtil/]: Failed to find a usable hardware address from the network interfaces; using random bytes: 9a:d2:d8:34:02:5f:f0:a4
+[06:56:44] [Server thread/WARN] [minecraft/DedicatedServer]: **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[06:56:44] [Server thread/WARN] [minecraft/DedicatedServer]: The server will make no attempt to authenticate usernames. Beware.
+[06:56:44] [Server thread/WARN] [minecraft/DedicatedServer]: While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
+[06:56:44] [Server thread/WARN] [minecraft/DedicatedServer]: To change this, set "online-mode" to "true" in the server.properties file.
+[06:56:44] [Server thread/INFO] [de.ri.wo.LocalUndergroundBiomes/]: Riftstrata local underground biome scope attached to vanilla Overworld
+[06:56:44] [Server thread/INFO] [minecraft/DedicatedServer]: Preparing level "WhaleRelog63Synthetic"
+[06:56:53] [Server thread/INFO] [minecraft/MinecraftServer]: Preparing start region for dimension minecraft:overworld
+[06:57:09] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[06:57:09] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[06:57:09] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[06:57:09] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[06:57:09] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[06:57:09] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[06:57:09] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[06:57:09] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[06:57:09] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[06:57:09] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[06:57:09] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[06:57:10] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[06:57:10] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[06:57:10] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[06:57:10] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[06:57:10] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[06:57:10] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[06:57:10] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[06:57:10] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[06:57:10] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[06:57:10] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[06:57:10] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[06:57:10] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[06:57:10] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[06:57:10] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[06:57:10] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[06:57:10] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[06:57:10] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[06:57:10] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[06:57:10] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[06:57:10] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[06:57:10] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[06:57:10] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[06:57:10] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[06:57:10] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[06:57:10] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[06:57:11] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[06:57:11] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[06:57:12] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[06:57:12] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[06:57:13] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[06:57:13] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[06:57:14] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[06:57:14] [Server thread/INFO] [minecraft/LoggerChunkProgressListener]: Time elapsed: 21849 ms
+[06:57:14] [Server thread/INFO] [minecraft/DedicatedServer]: Done (30.703s)! For help, type "help"
+[06:57:15] [LanServerPinger #1/WARN] [minecraft/LanServerPinger]: LanServerPinger: Network is unreachable
+[06:57:15] [Server thread/INFO] [ne.mi.se.pe.PermissionAPI/]: Successfully initialized permission handler forge:default_handler
+[06:57:16] [Server thread/INFO] [minecraft/PlayerList]: Whale63QA[embedded] logged in with entity id 104 at (355.5, 79.0, -35.5)
+[06:57:16] [Server thread/INFO] [minecraft/MinecraftServer]: Whale63QA joined the game
+RELOG63_NATIVE SAME_ACTOR uuid=f6331200-1000-4000-8000-000000000001 health=20.0 actualPos=(355.5, 79.0, -35.5) mode=SURVIVAL normal=NORMAL exactColdLogin=true originalItems=1 iron_boots
+RELOG63_NATIVE DISK_EVENT uuid=3096f679-9546-4241-9a64-23dec3228986 class=riftstrata:floating_whale pos=(362.77560445443305, 77.78177469120071, -12.161642584235123)
+RELOG63_NATIVE DISK_EVENT uuid=6536121e-4732-469c-b762-4fd43736a1e3 class=riftstrata:lost_sentinel pos=(331.54673794631987, 68.0, -10.47547330938668)
+RELOG63_NATIVE NORMAL_COLD_ENTITIES whale=3096f679-9546-4241-9a64-23dec3228986 initial=(362.77560445443305, 77.78177469120071, -12.161642584235123) anchor=BlockPos{x=371, y=73, z=-14} sentinel=6536121e-4732-469c-b762-4fd43736a1e3 initial=(331.54673794631987, 68.0, -10.47547330938668) post=BlockPos{x=331, y=69, z=-7} bothLoadedFromDisk=[6536121e-4732-469c-b762-4fd43736a1e3, 3096f679-9546-4241-9a64-23dec3228986]
+RELOG63_NATIVE CONTROLLED_INITIAL_STAND (331.5, 68.0, -10.5) nativeMovementOnlyAfterThis=true
+RELOG63_NATIVE CHASE realTarget=f6331200-1000-4000-8000-000000000001 sentinelPos=(331.5575474268477, 68.0, -10.469800814006101) actualNavMoving=false hp=18.08
+RELOG63_NATIVE CHASE realTarget=f6331200-1000-4000-8000-000000000001 sentinelPos=(331.56999999284744, 68.0, -10.44322074046211) actualNavMoving=false hp=18.08
+RELOG63_NATIVE CHASE realTarget=f6331200-1000-4000-8000-000000000001 sentinelPos=(331.56999999284744, 68.0, -10.430000007152557) actualNavMoving=false hp=18.08
+RELOG63_NATIVE CHASE realTarget=f6331200-1000-4000-8000-000000000001 sentinelPos=(331.56999999284744, 68.0, -10.430000007152557) actualNavMoving=false hp=18.08
+RELOG63_NATIVE CHASE realTarget=f6331200-1000-4000-8000-000000000001 sentinelPos=(331.56999999284744, 68.0, -10.430000007152557) actualNavMoving=false hp=18.08
+RELOG63_NATIVE CHASE realTarget=f6331200-1000-4000-8000-000000000001 sentinelPos=(331.56999999284744, 68.0, -10.430000007152557) actualNavMoving=false hp=18.08
+RELOG63_NATIVE CHASE realTarget=f6331200-1000-4000-8000-000000000001 sentinelPos=(331.56999999284744, 68.0, -10.430000007152557) actualNavMoving=false hp=18.08
+RELOG63_NATIVE CHASE realTarget=f6331200-1000-4000-8000-000000000001 sentinelPos=(331.56999999284744, 68.0, -10.430000007152557) actualNavMoving=false hp=18.08
+RELOG63_NATIVE CHASE realTarget=f6331200-1000-4000-8000-000000000001 sentinelPos=(331.56999999284744, 68.0, -10.430000007152557) actualNavMoving=false hp=18.08
+RELOG63_NATIVE CHASE realTarget=f6331200-1000-4000-8000-000000000001 sentinelPos=(331.56999999284744, 68.0, -10.430000007152557) actualNavMoving=false hp=18.08
+RELOG63_NATIVE CHASE realTarget=f6331200-1000-4000-8000-000000000001 sentinelPos=(331.56999999284744, 68.0, -10.430000007152557) actualNavMoving=false hp=18.913334
+RELOG63_NATIVE CHASE realTarget=f6331200-1000-4000-8000-000000000001 sentinelPos=(331.56999999284744, 68.0, -10.430000007152557) actualNavMoving=false hp=18.913334
+RELOG63_NATIVE NAV_CHANGE dest=BlockPos{x=331, y=68, z=-11} loaded=true target=f6331200-1000-4000-8000-000000000001 riskyVoidColumn=false moving=false
+RELOG63_NATIVE REAL_NODE i=0 pos=(331.5, 68.0, -10.5) postDistanceSqr=17.0 sentinelTarget=true hp=18.913334
+RELOG63_NATIVE NAV_CHANGE dest=BlockPos{x=330, y=68, z=-11} loaded=true target=f6331200-1000-4000-8000-000000000001 riskyVoidColumn=false moving=true
+RELOG63_NATIVE REAL_NODE i=1 pos=(330.5, 68.0, -10.5) postDistanceSqr=18.0 sentinelTarget=true hp=17.66
+RELOG63_NATIVE CRUISE_NATIVE pos=(364.6483518243048, 78.00087358464052, -11.755908025679348) noGravity=true grounded=false target=null savedAnchor=BlockPos{x=371, y=73, z=-14}
+RELOG63_NATIVE PATROL_NATIVE post=BlockPos{x=331, y=69, z=-7} phase=0 actual=(331.2694742039908, 68.0, -10.438575068283056) nav=BlockPos{x=330, y=68, z=-11} target=f6331200-1000-4000-8000-000000000001
+RELOG63_NATIVE REAL_NODE i=2 pos=(329.5, 67.0, -10.5) postDistanceSqr=24.0 sentinelTarget=true hp=18.16
+RELOG63_NATIVE NAV_CHANGE dest=BlockPos{x=329, y=68, z=-10} loaded=true target=f6331200-1000-4000-8000-000000000001 riskyVoidColumn=false moving=true
+RELOG63_NATIVE REAL_NODE i=3 pos=(329.5, 68.0, -9.5) postDistanceSqr=14.0 sentinelTarget=true hp=16.573334
+RELOG63_NATIVE CRUISE_NATIVE pos=(365.973161208592, 78.12693156075345, -11.184153152813176) noGravity=true grounded=false target=null savedAnchor=BlockPos{x=371, y=73, z=-14}
+RELOG63_NATIVE PATROL_NATIVE post=BlockPos{x=331, y=69, z=-7} phase=0 actual=(330.56554883805387, 68.0, -10.407936729556777) nav=BlockPos{x=329, y=68, z=-10} target=f6331200-1000-4000-8000-000000000001
+RELOG63_NATIVE NAV_CHANGE dest=BlockPos{x=328, y=68, z=-10} loaded=true target=f6331200-1000-4000-8000-000000000001 riskyVoidColumn=false moving=true
+RELOG63_NATIVE REAL_NODE i=4 pos=(328.5, 68.0, -9.5) postDistanceSqr=19.0 sentinelTarget=true hp=15.526668
+RELOG63_NATIVE REAL_NODE i=5 pos=(328.5, 69.0, -8.5) postDistanceSqr=13.0 sentinelTarget=true hp=15.693335
+RELOG63_NATIVE NAV_CHANGE dest=BlockPos{x=328, y=69, z=-9} loaded=true target=f6331200-1000-4000-8000-000000000001 riskyVoidColumn=false moving=true
+RELOG63_NATIVE CRUISE_NATIVE pos=(367.2298566052179, 78.23828995427026, -10.473977345438797) noGravity=true grounded=false target=null savedAnchor=BlockPos{x=371, y=73, z=-14}
+RELOG63_NATIVE PATROL_NATIVE post=BlockPos{x=331, y=69, z=-7} phase=0 actual=(329.4474680364661, 68.41999998688698, -9.430000007152557) nav=BlockPos{x=328, y=69, z=-9} target=f6331200-1000-4000-8000-000000000001
+RELOG63_NATIVE REAL_NODE i=6 pos=(327.5, 70.0, -8.5) postDistanceSqr=21.0 sentinelTarget=true hp=15.860002
+RELOG63_NATIVE REAL_NODE i=7 pos=(326.5, 71.0, -8.5) postDistanceSqr=33.0 sentinelTarget=true hp=16.026669
+RELOG63_NATIVE REAL_NODE i=8 pos=(325.5, 72.0, -8.5) postDistanceSqr=49.0 sentinelTarget=true hp=16.026669
+RELOG63_NATIVE NAV_CHANGE dest=BlockPos{x=325, y=72, z=-9} loaded=true target=f6331200-1000-4000-8000-000000000001 riskyVoidColumn=false moving=true
+RELOG63_NATIVE CRUISE_NATIVE pos=(368.38575175368175, 78.30803216581788, -9.607810985572511) noGravity=true grounded=false target=null savedAnchor=BlockPos{x=371, y=73, z=-14}
+RELOG63_NATIVE PATROL_NATIVE post=BlockPos{x=331, y=69, z=-7} phase=0 actual=(329.459278222328, 69.0, -8.368029525615352) nav=BlockPos{x=325, y=72, z=-9} target=f6331200-1000-4000-8000-000000000001
+RELOG63_NATIVE NAV_CHANGE dest=BlockPos{x=324, y=73, z=-9} loaded=true target=f6331200-1000-4000-8000-000000000001 riskyVoidColumn=false moving=true
+RELOG63_NATIVE REAL_NODE i=9 pos=(324.5, 73.0, -8.5) postDistanceSqr=69.0 sentinelTarget=true hp=16.193335
+RELOG63_NATIVE REAL_NODE i=10 pos=(323.5, 74.0, -8.5) postDistanceSqr=93.0 sentinelTarget=true hp=16.193335
+RELOG63_NATIVE CRUISE_NATIVE pos=(369.3803107965048, 78.30850589977999, -8.560656772404984) noGravity=true grounded=false target=null savedAnchor=BlockPos{x=371, y=73, z=-14}
+RELOG63_NATIVE PATROL_NATIVE post=BlockPos{x=331, y=69, z=-7} phase=0 actual=(328.39641161133386, 70.25220334025373, -8.444934524377027) nav=BlockPos{x=324, y=73, z=-9} target=f6331200-1000-4000-8000-000000000001
+RELOG63_NATIVE REAL_NODE i=11 pos=(322.5, 74.0, -8.5) postDistanceSqr=110.0 sentinelTarget=true hp=16.193335
+RELOG63_NATIVE REAL_NODE i=12 pos=(321.5, 75.0, -8.5) postDistanceSqr=140.0 sentinelTarget=true hp=16.193335
+RELOG63_NATIVE CRUISE_NATIVE pos=(370.0764838416661, 78.27626630646269, -7.305098712103355) noGravity=true grounded=false target=null savedAnchor=BlockPos{x=371, y=73, z=-14}
+RELOG63_NATIVE PATROL_NATIVE post=BlockPos{x=331, y=69, z=-7} phase=0 actual=(327.4092044392794, 71.24918707874468, -8.462732209419645) nav=BlockPos{x=324, y=73, z=-9} target=f6331200-1000-4000-8000-000000000001
+RELOG63_NATIVE REAL_NODE i=13 pos=(320.5, 76.0, -8.5) postDistanceSqr=174.0 sentinelTarget=true hp=16.193335
+RELOG63_NATIVE NAV_CHANGE dest=BlockPos{x=319, y=76, z=-9} loaded=true target=none riskyVoidColumn=false moving=false
+RELOG63_NATIVE REAL_NODE i=14 pos=(319.5, 76.0, -8.5) postDistanceSqr=197.0 sentinelTarget=false hp=16.193335
+RELOG63_NATIVE CRUISE_NATIVE pos=(370.1093953353612, 77.95539551068845, -5.926832180128857) noGravity=true grounded=false target=null savedAnchor=BlockPos{x=371, y=73, z=-14}
+RELOG63_NATIVE PATROL_NATIVE post=BlockPos{x=331, y=69, z=-7} phase=1 actual=(326.9268805953984, 71.0, -8.467503544782598) nav=BlockPos{x=319, y=76, z=-9} target=none
+RELOG63_NATIVE REAL_NODE i=15 pos=(318.5, 77.0, -8.5) postDistanceSqr=237.0 sentinelTarget=false hp=16.193335
+RELOG63_NATIVE EXTERIOR_RETREAT noFurtherTeleport=true realChaserMoved=5.8696055794426565
+RELOG63_NATIVE CRUISE_NATIVE pos=(368.96644793915834, 77.46424109494001, -5.174227101145402) noGravity=true grounded=false target=null savedAnchor=BlockPos{x=371, y=73, z=-14}
+RELOG63_NATIVE PATROL_NATIVE post=BlockPos{x=331, y=69, z=-7} phase=2 actual=(326.9268805953984, 71.0, -8.467503544782598) nav=BlockPos{x=319, y=76, z=-9} target=none
+RELOG63_NATIVE CRUISE_NATIVE pos=(367.5864718124001, 77.19337282689473, -5.46861825574058) noGravity=true grounded=false target=null savedAnchor=BlockPos{x=371, y=73, z=-14}
+RELOG63_NATIVE PATROL_NATIVE post=BlockPos{x=331, y=69, z=-7} phase=2 actual=(326.9268805953984, 71.0, -8.467503544782598) nav=BlockPos{x=319, y=76, z=-9} target=none
+RELOG63_NATIVE NAV_CHANGE dest=BlockPos{x=331, y=68, z=-12} loaded=true target=none riskyVoidColumn=false moving=true
+RELOG63_NATIVE CRUISE_NATIVE pos=(366.3326513907625, 77.04987176332402, -6.175685304322636) noGravity=true grounded=false target=null savedAnchor=BlockPos{x=371, y=73, z=-14}
+RELOG63_NATIVE PATROL_NATIVE post=BlockPos{x=331, y=69, z=-7} phase=3 actual=(326.92734141766596, 71.0, -8.511745756695767) nav=BlockPos{x=331, y=68, z=-12} target=none
+RELOG63_NATIVE CRUISE_NATIVE pos=(365.22028410293825, 77.01688209387652, -7.097275113090393) noGravity=true grounded=false target=null savedAnchor=BlockPos{x=371, y=73, z=-14}
+RELOG63_NATIVE PATROL_NATIVE post=BlockPos{x=331, y=69, z=-7} phase=0 actual=(326.92734141766596, 71.0, -8.511745756695767) nav=BlockPos{x=331, y=68, z=-12} target=none
+RELOG63_NATIVE CRUISE_NATIVE pos=(364.27306007634, 77.03528083043182, -8.187097346610233) noGravity=true grounded=false target=null savedAnchor=BlockPos{x=371, y=73, z=-14}
+RELOG63_NATIVE PATROL_NATIVE post=BlockPos{x=331, y=69, z=-7} phase=1 actual=(326.92734141766596, 71.0, -8.511745756695767) nav=BlockPos{x=331, y=68, z=-12} target=none
+RELOG63_NATIVE CRUISE_NATIVE pos=(363.5194779047447, 77.18170847218923, -9.404339933387776) noGravity=true grounded=false target=null savedAnchor=BlockPos{x=371, y=73, z=-14}
+RELOG63_NATIVE PATROL_NATIVE post=BlockPos{x=331, y=69, z=-7} phase=1 actual=(326.92734141766596, 71.0, -8.511745756695767) nav=BlockPos{x=331, y=68, z=-12} target=none
+RELOG63_NATIVE NAV_CHANGE dest=BlockPos{x=318, y=77, z=-9} loaded=true target=none riskyVoidColumn=false moving=false
+RELOG63_NATIVE CRUISE_NATIVE pos=(362.9706216376929, 77.44692766735572, -10.723885473847739) noGravity=true grounded=false target=null savedAnchor=BlockPos{x=371, y=73, z=-14}
+RELOG63_NATIVE PATROL_NATIVE post=BlockPos{x=331, y=69, z=-7} phase=2 actual=(326.8547661586182, 71.0, -8.512469636662258) nav=BlockPos{x=318, y=77, z=-9} target=none
+RELOG63_NATIVE NAV_CHANGE dest=BlockPos{x=331, y=68, z=-12} loaded=true target=none riskyVoidColumn=false moving=true
+RELOG63_NATIVE CRUISE_NATIVE pos=(362.6389026100659, 77.73477313831997, -12.110954077113862) noGravity=true grounded=false target=null savedAnchor=BlockPos{x=371, y=73, z=-14}
+RELOG63_NATIVE PATROL_NATIVE post=BlockPos{x=331, y=69, z=-7} phase=3 actual=(326.9342331653968, 71.0, -8.675520850984988) nav=BlockPos{x=331, y=68, z=-12} target=none
+[06:57:37] [Server thread/INFO] [minecraft/MinecraftServer]: Whale63QA was slain by Rift Hound
+RELOG63_NATIVE RESULT status=HOLD reason=actorOrTime stage=3 actor=(318.5, 77.0, -8.5) hp=0.0 force=0
+RELOG63_NATIVE COMPLETE_FOR_STOP
+[06:57:37] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping the server
+[06:57:37] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[06:57:37] [Server thread/INFO] [minecraft/MinecraftServer]: Saving players
+[06:57:37] [Server thread/INFO] [minecraft/MinecraftServer]: Saving worlds
+[06:57:39] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Wild275Synthetic]'/minecraft:overworld
+[06:57:43] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Wild275Synthetic]'/riftstrata:far_rift
+[06:57:44] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Wild275Synthetic]'/minecraft:the_nether
+[06:57:44] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Wild275Synthetic]'/minecraft:the_end
+[06:57:44] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (WhaleRelog63Synthetic): All chunks are saved
+[06:57:44] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (far_rift): All chunks are saved
+[06:57:44] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[06:57:44] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[06:57:44] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved

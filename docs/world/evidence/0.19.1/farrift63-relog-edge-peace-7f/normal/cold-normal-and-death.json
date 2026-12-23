@@ -1,0 +1,34 @@
+{
+  "normal_difficulty": 2,
+  "whale_pos": [
+    362.5829968919262,
+    77.8272483559979,
+    -12.534725903560304
+  ],
+  "whale_anchor": [
+    371,
+    73,
+    -14
+  ],
+  "whale_hp": 24.0,
+  "sentinel_pos": [
+    327.0644499625968,
+    71.0,
+    -8.867664849834368
+  ],
+  "sentinel_post": [
+    331,
+    69,
+    -7
+  ],
+  "sentinel_hp": 20.0,
+  "sentinel_patrol_phase": 3,
+  "actor_pos": [
+    318.5,
+    77.0,
+    -8.5
+  ],
+  "actor_hp": 0.0,
+  "zero_tickets": true,
+  "source_untouched": true
+}

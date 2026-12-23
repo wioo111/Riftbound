@@ -1,0 +1,24 @@
+{
+  "whale_uuid": "3096f679-9546-4241-9a64-23dec3228986",
+  "anchor": [
+    371,
+    73,
+    -14
+  ],
+  "whale_pos": [
+    366.6116699659221,
+    78.18554939436008,
+    -10.847319146170554
+  ],
+  "whale_HP": 24.0,
+  "sentinel_not_saved_in_bounded_scope": true,
+  "actor_uuid": "f6331200-1000-4000-8000-000000000001",
+  "actor_pos": [
+    355.5,
+    79.0,
+    -35.5
+  ],
+  "actor_HP": 20.0,
+  "difficulty_restored": "NORMAL",
+  "forced": []
+}

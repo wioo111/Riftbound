@@ -1,0 +1,296 @@
+{
+  "prod": "7f941ac9f1a79910f5a7f04822ba8858ac601f226b0353c4cf74e17bd60aaa28",
+  "mapped": "bab2aaec6fd3f3434bc05f0a57fd5615a48b1e1b80dcb3be746fe46a5f585322",
+  "mother": "qa-farrift63-spawn-worker/clean-r2/ordinary-7f941a-seed12001/Whale63Synthetic",
+  "tree": [
+    98,
+    "c736010e2abcb8c19dd2b0431ee654529539837c28ed1e21c5beae0e391d9866"
+  ],
+  "native_spawn_raw": "54d1f88c042e74889a87347210fa9582bc5fe89e15bbe1dc587e3bde08bdc3b2",
+  "actor": {
+    "id": "f6331200-1000-4000-8000-000000000001",
+    "pos": [
+      355.5,
+      79.0,
+      -35.5
+    ],
+    "health": 20.0,
+    "inventory": [
+      {
+        "Slot": 100,
+        "id": "minecraft:iron_boots",
+        "Count": 1,
+        "tag": {
+          "Damage": 0
+        }
+      },
+      {
+        "Slot": 101,
+        "id": "minecraft:iron_leggings",
+        "Count": 1,
+        "tag": {
+          "Damage": 0
+        }
+      },
+      {
+        "Slot": 102,
+        "id": "minecraft:iron_chestplate",
+        "Count": 1,
+        "tag": {
+          "Damage": 0
+        }
+      },
+      {
+        "Slot": 103,
+        "id": "minecraft:iron_helmet",
+        "Count": 1,
+        "tag": {
+          "Damage": 0
+        }
+      }
+    ]
+  },
+  "whale": {
+    "id": "3096f679-9546-4241-9a64-23dec3228986",
+    "pos": [
+      362.77560445443305,
+      77.78177469120071,
+      -12.161642584235123
+    ],
+    "hp": 24.0,
+    "anchor": [
+      371,
+      73,
+      -14
+    ]
+  },
+  "sentinel": {
+    "id": "6536121e-4732-469c-b762-4fd43736a1e3",
+    "pos": [
+      331.54673794631987,
+      68.0,
+      -10.47547330938668
+    ],
+    "hp": 20.0,
+    "post": [
+      331,
+      69,
+      -7
+    ],
+    "patrol_phase": 0
+  },
+  "route": [
+    {
+      "stand": [
+        331,
+        68,
+        -11
+      ],
+      "cells": [
+        "minecraft:end_stone",
+        "minecraft:air",
+        "minecraft:air"
+      ]
+    },
+    {
+      "stand": [
+        330,
+        68,
+        -11
+      ],
+      "cells": [
+        "minecraft:end_stone",
+        "minecraft:air",
+        "minecraft:air"
+      ]
+    },
+    {
+      "stand": [
+        329,
+        67,
+        -11
+      ],
+      "cells": [
+        "minecraft:end_stone",
+        "minecraft:air",
+        "minecraft:air"
+      ]
+    },
+    {
+      "stand": [
+        329,
+        68,
+        -10
+      ],
+      "cells": [
+        "minecraft:end_stone",
+        "minecraft:air",
+        "minecraft:air"
+      ]
+    },
+    {
+      "stand": [
+        328,
+        68,
+        -10
+      ],
+      "cells": [
+        "minecraft:end_stone",
+        "minecraft:air",
+        "minecraft:air"
+      ]
+    },
+    {
+      "stand": [
+        328,
+        69,
+        -9
+      ],
+      "cells": [
+        "minecraft:end_stone",
+        "minecraft:air",
+        "minecraft:air"
+      ]
+    },
+    {
+      "stand": [
+        327,
+        70,
+        -9
+      ],
+      "cells": [
+        "minecraft:end_stone",
+        "minecraft:air",
+        "minecraft:air"
+      ]
+    },
+    {
+      "stand": [
+        326,
+        71,
+        -9
+      ],
+      "cells": [
+        "minecraft:end_stone",
+        "minecraft:air",
+        "minecraft:air"
+      ]
+    },
+    {
+      "stand": [
+        325,
+        72,
+        -9
+      ],
+      "cells": [
+        "minecraft:end_stone",
+        "minecraft:air",
+        "minecraft:air"
+      ]
+    },
+    {
+      "stand": [
+        324,
+        73,
+        -9
+      ],
+      "cells": [
+        "minecraft:end_stone",
+        "minecraft:air",
+        "minecraft:air"
+      ]
+    },
+    {
+      "stand": [
+        323,
+        74,
+        -9
+      ],
+      "cells": [
+        "minecraft:end_stone",
+        "minecraft:air",
+        "minecraft:air"
+      ]
+    },
+    {
+      "stand": [
+        322,
+        74,
+        -9
+      ],
+      "cells": [
+        "minecraft:end_stone",
+        "minecraft:air",
+        "minecraft:air"
+      ]
+    },
+    {
+      "stand": [
+        321,
+        75,
+        -9
+      ],
+      "cells": [
+        "minecraft:cobbled_deepslate",
+        "minecraft:air",
+        "minecraft:air"
+      ]
+    },
+    {
+      "stand": [
+        320,
+        76,
+        -9
+      ],
+      "cells": [
+        "minecraft:cobbled_deepslate",
+        "minecraft:air",
+        "minecraft:air"
+      ]
+    },
+    {
+      "stand": [
+        319,
+        76,
+        -9
+      ],
+      "cells": [
+        "minecraft:cobbled_deepslate",
+        "minecraft:air",
+        "minecraft:air"
+      ]
+    },
+    {
+      "stand": [
+        318,
+        77,
+        -9
+      ],
+      "cells": [
+        "minecraft:cobbled_deepslate",
+        "minecraft:air",
+        "minecraft:air"
+      ]
+    }
+  ],
+  "north_floor": "minecraft:end_stone",
+  "void_risks": [
+    [
+      331,
+      -2
+    ],
+    [
+      329,
+      -13
+    ]
+  ],
+  "cold_species_count": {
+    "star_deer": 7,
+    "rock_shell": 0,
+    "floating_whale": 1,
+    "lost_sentinel": 30,
+    "court_guard": 0,
+    "rift_hound": 11,
+    "void_eel": 1
+  }
+}

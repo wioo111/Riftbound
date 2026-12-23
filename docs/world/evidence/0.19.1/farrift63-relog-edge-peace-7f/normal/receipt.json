@@ -1,0 +1,23 @@
+{
+  "prod": "7f941ac9f1a79910f5a7f04822ba8858ac601f226b0353c4cf74e17bd60aaa28",
+  "fixture": "39d41ed82c273c7ac9616581595cbb70a6a7520797c9fafb2633616a79b034ff",
+  "raw_sha": "5990bfe3b689449ef23bdafd062023c110775668fd0fef727dbbbfa2627a0504",
+  "source_unchanged": true,
+  "java_exit": 0,
+  "stop": [
+    "observer-terminal"
+  ],
+  "all_dimensions_saved": true,
+  "status": "HOLD",
+  "reason": "AssertionError()",
+  "last_observations": [
+    "RELOG63_NATIVE NAV_CHANGE dest=BlockPos{x=318, y=77, z=-9} loaded=true target=none riskyVoidColumn=false moving=false\n",
+    "RELOG63_NATIVE CRUISE_NATIVE pos=(362.9706216376929, 77.44692766735572, -10.723885473847739) noGravity=true grounded=false target=null savedAnchor=BlockPos{x=371, y=73, z=-14}\n",
+    "RELOG63_NATIVE PATROL_NATIVE post=BlockPos{x=331, y=69, z=-7} phase=2 actual=(326.8547661586182, 71.0, -8.512469636662258) nav=BlockPos{x=318, y=77, z=-9} target=none\n",
+    "RELOG63_NATIVE NAV_CHANGE dest=BlockPos{x=331, y=68, z=-12} loaded=true target=none riskyVoidColumn=false moving=true\n",
+    "RELOG63_NATIVE CRUISE_NATIVE pos=(362.6389026100659, 77.73477313831997, -12.110954077113862) noGravity=true grounded=false target=null savedAnchor=BlockPos{x=371, y=73, z=-14}\n",
+    "RELOG63_NATIVE PATROL_NATIVE post=BlockPos{x=331, y=69, z=-7} phase=3 actual=(326.9342331653968, 71.0, -8.675520850984988) nav=BlockPos{x=331, y=68, z=-12} target=none\n",
+    "RELOG63_NATIVE RESULT status=HOLD reason=actorOrTime stage=3 actor=(318.5, 77.0, -8.5) hp=0.0 force=0\n",
+    "RELOG63_NATIVE COMPLETE_FOR_STOP\n"
+  ]
+}

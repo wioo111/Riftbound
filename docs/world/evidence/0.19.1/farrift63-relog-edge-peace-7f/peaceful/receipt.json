@@ -1,0 +1,36 @@
+{
+  "prod": "7f941ac9f1a79910f5a7f04822ba8858ac601f226b0353c4cf74e17bd60aaa28",
+  "fixture": "f2812b23fc0f3b4477f33542a6ec1bbbf3c6625b50df016577265ece48922df4",
+  "raw_sha": "cddda7eb6e8a3e93c1ac780255229489f7831d8407ccaa4dc3528992682d2b9d",
+  "source_unchanged": true,
+  "java_exit": 0,
+  "stop": [
+    "observer-terminal"
+  ],
+  "all_dimensions_saved": true,
+  "cold": {
+    "whale_uuid": "3096f679-9546-4241-9a64-23dec3228986",
+    "anchor": [
+      371,
+      73,
+      -14
+    ],
+    "whale_pos": [
+      366.6116699659221,
+      78.18554939436008,
+      -10.847319146170554
+    ],
+    "whale_HP": 24.0,
+    "sentinel_not_saved_in_bounded_scope": true,
+    "actor_uuid": "f6331200-1000-4000-8000-000000000001",
+    "actor_pos": [
+      355.5,
+      79.0,
+      -35.5
+    ],
+    "actor_HP": 20.0,
+    "difficulty_restored": "NORMAL",
+    "forced": []
+  },
+  "status": "PASS"
+}
