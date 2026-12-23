@@ -1,0 +1,98 @@
+{
+  "A": {
+    "prep": {
+      "arm": "A",
+      "base_sha": "470e92b6d3022f26f5fa2434c75452a47016d095d2f8474b7505ac6e282c7be5",
+      "selected_jar": "470e92b6d3022f26f5fa2434c75452a47016d095d2f8474b7505ac6e282c7be5",
+      "observer_sha": "d0a0a0dd02d3f21928cb1a3440203e0df9fb2e4251b4addf146b01caa4f76e8e",
+      "donor_tree": "93c838c5bf27e78ab7a7671dcfa9c1aab185094784a20daf8a94f106d330edaa",
+      "options_sha": "b779d4d7265f9d5372f635504298409fc1532280738c659cf5a169fdae715944",
+      "gui_started": false
+    },
+    "raw": "qa-final-gui-prep/Run-Brain253-A-470e/client-console.log",
+    "raw_sha256": "7f21715002371647a7105f929f49e085fbdf27c5fdbd2e265d2ba6a88d105115",
+    "first": "BRAIN253_VIEW wall=2026-12-23T13:47:12.975367310Z id=25300000-0000-4000-8000-000000000253 tick=35 phase=3 root=false echo_mask=2 geom_mask=2 loaded_mask=7 blocked_mask=0 eligible_phase=true render=false dist=true camera=(16.5, 201.61999988555908, 13.5) brain=(12.911376953125, 200.224365234375, 13.5) echo=(3.5886075496673584, 0.0, 0.0) difficulty=HARD box=AABB[11.871376991271973, 200.224365234375, 12.460000038146973] -> [13.951376914978027, 202.02436518669128, 14.539999961853027]",
+    "next": "BRAIN253_VIEW wall=2026-12-23T13:47:14.412997762Z id=25300000-0000-4000-8000-000000000253 tick=60 phase=4 root=true echo_mask=0 geom_mask=0 loaded_mask=0 blocked_mask=0 eligible_phase=false render=true dist=true camera=(16.544990336121867, 201.61999988555908, 13.5) brain=(21.4, 200.4, 13.5) echo=(3.5886075496673584, 0.0, 0.0) difficulty=HARD box=AABB[20.36000003814697, 200.4, 12.460000038146973] -> [22.439999961853026, 202.1999999523163, 14.539999961853027]",
+    "frames_within_phase_wall_bounds": [
+      {
+        "image": "qa-final-gui-prep/Run-Brain253-A-470e/screenshots/nativewindup-05.png",
+        "time": "2026-12-23T13:47:13.916246+00:00",
+        "sha256": "af9ee3c723124fee7f398b60de7daa1dfab2185024c1a25d1ee668fe3d476a51"
+      }
+    ],
+    "blocked_matching_controls": [],
+    "other_attempts": 0,
+    "all_dimensions_saved": true,
+    "other_phase_root_absent_kept_false": true
+  },
+  "B": {
+    "prep": {
+      "arm": "B",
+      "base_sha": "470e92b6d3022f26f5fa2434c75452a47016d095d2f8474b7505ac6e282c7be5",
+      "selected_jar": "d601294eb4d90e8586b0010e6bd900ff399d792adf21aef030d0d4abef549e60",
+      "observer_sha": "d0a0a0dd02d3f21928cb1a3440203e0df9fb2e4251b4addf146b01caa4f76e8e",
+      "donor_tree": "93c838c5bf27e78ab7a7671dcfa9c1aab185094784a20daf8a94f106d330edaa",
+      "options_sha": "b779d4d7265f9d5372f635504298409fc1532280738c659cf5a169fdae715944",
+      "gui_started": false
+    },
+    "raw": "qa-final-gui-prep/Run-Brain253-B-470e/client-console.log",
+    "raw_sha256": "e5b9e9f186b59b89c457a9d4f38b5dd3cfba793feaae92acc11783257afe146f",
+    "first": "BRAIN253_VIEW wall=2026-12-23T13:51:41.486524883Z id=25300000-0000-4000-8000-000000000253 tick=55 phase=3 root=false echo_mask=2 geom_mask=2 loaded_mask=7 blocked_mask=0 eligible_phase=true render=true dist=true camera=(16.5, 201.61999988555908, 13.5) brain=(12.911376953125, 200.224365234375, 13.5) echo=(3.5886075496673584, 0.0, 0.0) difficulty=HARD box=AABB[11.871376991271973, 200.224365234375, 12.460000038146973] -> [13.951376914978027, 202.02436518669128, 14.539999961853027]",
+    "next": "BRAIN253_VIEW wall=2026-12-23T13:51:42.928204371Z id=25300000-0000-4000-8000-000000000253 tick=84 phase=4 root=true echo_mask=0 geom_mask=0 loaded_mask=0 blocked_mask=0 eligible_phase=false render=true dist=true camera=(16.5, 201.61999988555908, 13.5) brain=(15.740917968749999, 200.28291015625, 13.5) echo=(3.5886075496673584, 0.0, 0.0) difficulty=HARD box=AABB[14.700918006896972, 200.28291015625, 12.460000038146973] -> [16.780917930603025, 202.0829101085663, 14.539999961853027]",
+    "frames_within_phase_wall_bounds": [
+      {
+        "image": "qa-final-gui-prep/Run-Brain253-B-470e/instance/screenshots/2026-12-23_05.51.41_4.png",
+        "time": "2026-12-23T13:51:41.607652+00:00",
+        "sha256": "b353550fb680fd294449142f5d0d58e68f142e5b25fdad7985ea884c084ed1ca"
+      },
+      {
+        "image": "qa-final-gui-prep/Run-Brain253-B-470e/instance/screenshots/2026-12-23_05.51.41_5.png",
+        "time": "2026-12-23T13:51:41.763648+00:00",
+        "sha256": "3589ce88da10d5680711a5c3d12c139a66a1a1c2f1ea2d051348338b09499dc4"
+      },
+      {
+        "image": "qa-final-gui-prep/Run-Brain253-B-470e/instance/screenshots/2026-12-23_05.51.41_6.png",
+        "time": "2026-12-23T13:51:41.915644+00:00",
+        "sha256": "0ab891757dbbac1b762cd8f49c2bb4878f1385713c6dccfc5e9af10be8f99537"
+      },
+      {
+        "image": "qa-final-gui-prep/Run-Brain253-B-470e/instance/screenshots/2026-12-23_05.51.42.png",
+        "time": "2026-12-23T13:51:42.083639+00:00",
+        "sha256": "16b8d66414dde1f83050cdeb6e5510190ae2ad0dd9c0bbd295ade000d6c295ad"
+      },
+      {
+        "image": "qa-final-gui-prep/Run-Brain253-B-470e/instance/screenshots/2026-12-23_05.51.42_2.png",
+        "time": "2026-12-23T13:51:42.263635+00:00",
+        "sha256": "8d867481f857da6bf03187e441b4df41511c5600b28aaddef6b66814dbe52f41"
+      },
+      {
+        "image": "qa-final-gui-prep/Run-Brain253-B-470e/instance/screenshots/2026-12-23_05.51.42_3.png",
+        "time": "2026-12-23T13:51:42.435630+00:00",
+        "sha256": "39ebe304b597fedf2464f7abeb816e683d46a3a594b30518ff7369d3655cd354"
+      },
+      {
+        "image": "qa-final-gui-prep/Run-Brain253-B-470e/instance/screenshots/2026-12-23_05.51.42_4.png",
+        "time": "2026-12-23T13:51:42.571626+00:00",
+        "sha256": "85331a126d631dc0237e14b67231f718cda5684813f2689d41047fe494c24064"
+      },
+      {
+        "image": "qa-final-gui-prep/Run-Brain253-B-470e/instance/screenshots/2026-12-23_05.51.42_5.png",
+        "time": "2026-12-23T13:51:42.735622+00:00",
+        "sha256": "3de18165bc9af35940a21d0f7eb4af4c0603855b937200a2f54de9e10448a5ad"
+      },
+      {
+        "image": "qa-final-gui-prep/Run-Brain253-B-470e/instance/screenshots/2026-12-23_05.51.42_6.png",
+        "time": "2026-12-23T13:51:42.899618+00:00",
+        "sha256": "c7293420d09e1830f9112163094311ab40bcac89ad2125767739c858118d1370"
+      }
+    ],
+    "blocked_matching_controls": [
+      "BRAIN253_VIEW wall=2026-12-23T13:52:19.881399698Z id=25300000-0000-4000-8000-000000000253 tick=43 phase=3 root=false echo_mask=0 geom_mask=2 loaded_mask=7 blocked_mask=2 eligible_phase=true render=false dist=true camera=(16.5, 201.61999988555908, 13.5) brain=(12.911376953125, 200.224365234375, 13.5) echo=(3.5886075496673584, 0.0, 0.0) difficulty=HARD box=AABB[11.871376991271973, 200.224365234375, 12.460000038146973] -> [13.951376914978027, 202.02436518669128, 14.539999961853027]"
+    ],
+    "other_attempts": 1,
+    "all_dimensions_saved": true,
+    "other_phase_root_absent_kept_false": true
+  },
+  "matched_measured_scene": true,
+  "note": "Wall metadata chooses candidate frames. Visual inspection required."
+}
