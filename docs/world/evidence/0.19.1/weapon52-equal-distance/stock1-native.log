@@ -1,0 +1,294 @@
+2026-12-22 21:45:18,142 main WARN Advanced terminal features are not available in this environment
+[21:45:18] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeserver, --fml.forgeVersion, 47.3.0, --fml.mcVersion, 1.20.1, --fml.forgeGroup, net.minecraftforge, --fml.mcpVersion, 20230612.114412, nogui]
+[21:45:18] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher 10.0.9+10.0.9+main.dcd20f30 starting: java version 17.0.21.1 by Eclipse Adoptium; OS Linux arch amd64 version 6.18.64
+[21:45:19] [main/WARN] [ne.mi.fm.lo.FMLConfig/CORE]: Configuration file /tmp/rift271-boss-worker/weapon52/native-weapon52-stock1/config/fml.toml is not correct. Correcting
+[21:45:19] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowHeight] was corrected from null to 480
+[21:45:19] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowControl] was corrected from null to true
+[21:45:19] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowFBScale] was corrected from null to 1
+[21:45:19] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowProvider] was corrected from null to fmlearlywindow
+[21:45:19] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowWidth] was corrected from null to 854
+[21:45:19] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowMaximized] was corrected from null to false
+[21:45:19] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [defaultConfigPath] was corrected from null to defaultconfigs
+[21:45:19] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [disableOptimizedDFU] was corrected from null to true
+[21:45:19] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowSkipGLVersions] was corrected from null to []
+[21:45:19] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [maxThreads] was corrected from null to -1
+[21:45:19] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowSquir] was corrected from null to false
+[21:45:19] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowShowCPU] was corrected from null to false
+[21:45:19] [main/INFO] [ne.mi.fm.lo.ImmediateWindowHandler/]: ImmediateWindowProvider not loading because launch target is forgeserver
+[21:45:20] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.5 Source=union:/tmp/rift271-boss-worker/weapon52/native-weapon52-stock1/libraries/org/spongepowered/mixin/0.8.5/mixin-0.8.5.jar%2365!/ Service=ModLauncher Env=SERVER
+[21:45:21] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /tmp/rift271-boss-worker/weapon52/native-weapon52-stock1/libraries/net/minecraftforge/fmlcore/1.20.1-47.3.0/fmlcore-1.20.1-47.3.0.jar is missing mods.toml file
+[21:45:21] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /tmp/rift271-boss-worker/weapon52/native-weapon52-stock1/libraries/net/minecraftforge/javafmllanguage/1.20.1-47.3.0/javafmllanguage-1.20.1-47.3.0.jar is missing mods.toml file
+[21:45:21] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /tmp/rift271-boss-worker/weapon52/native-weapon52-stock1/libraries/net/minecraftforge/lowcodelanguage/1.20.1-47.3.0/lowcodelanguage-1.20.1-47.3.0.jar is missing mods.toml file
+[21:45:21] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /tmp/rift271-boss-worker/weapon52/native-weapon52-stock1/libraries/net/minecraftforge/mclanguage/1.20.1-47.3.0/mclanguage-1.20.1-47.3.0.jar is missing mods.toml file
+[21:45:22] [main/INFO] [ne.mi.fm.lo.mo.JarInJarDependencyLocator/]: Found 2 dependencies adding them to mods collection
+[21:45:28] [main/INFO] [mixin/]: Compatibility level set to JAVA_17
+[21:45:28] [main/INFO] [cp.mo.mo.LaunchServiceHandler/MODLAUNCHER]: Launching target 'forgeserver' with arguments [nogui]
+[21:45:49] [modloading-worker-0/INFO] [ne.mi.co.ForgeMod/FORGEMOD]: Forge mod loading, version 47.3.0, for MC 1.20.1 with MCP 20230612.114412
+[21:45:49] [modloading-worker-0/INFO] [ne.mi.co.MinecraftForge/FORGE]: MinecraftForge v47.3.0 Initialized
+[21:45:51] [Forge Version Check/INFO] [ne.mi.fm.VersionChecker/]: Global Forge version check system disabled, no further processing.
+[21:45:52] [main/INFO] [mojang/YggdrasilAuthenticationService]: Environment: authHost='https://authserver.mojang.com', accountsHost='https://api.mojang.com', sessionHost='https://sessionserver.mojang.com', servicesHost='https://api.minecraftservices.com', name='PROD'
+[21:45:52] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/tmp/rift271-boss-worker/weapon52/native-weapon52-stock1/libraries/net/minecraft/server/1.20.1-20230612.114412/server-1.20.1-20230612.114412-srg.jar%23105!/assets/.mcassetsroot' uses unexpected schema
+[21:45:52] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/tmp/rift271-boss-worker/weapon52/native-weapon52-stock1/libraries/net/minecraft/server/1.20.1-20230612.114412/server-1.20.1-20230612.114412-srg.jar%23105!/data/.mcassetsroot' uses unexpected schema
+[21:45:53] [main/WARN] [minecraft/Pack]: Missing metadata in pack mod:privatemoonqa
+[21:45:53] [main/WARN] [minecraft/MinecraftServer]: Missing data pack mod:privatemoonqa
+[21:45:53] [Yggdrasil Key Fetcher/ERROR] [mojang/YggdrasilServicesKeyInfo]: Failed to request yggdrasil public key
+com.mojang.authlib.exceptions.AuthenticationUnavailableException: Cannot contact authentication server
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:119) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:91) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilServicesKeyInfo.fetch(YggdrasilServicesKeyInfo.java:94) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilServicesKeyInfo.lambda$get$1(YggdrasilServicesKeyInfo.java:81) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:539) ~[?:?] {}
+	at java.util.concurrent.FutureTask.runAndReset(FutureTask.java:305) ~[?:?] {}
+	at java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:305) ~[?:?] {}
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136) ~[?:?] {}
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635) ~[?:?] {}
+	at java.lang.Thread.run(Thread.java:840) ~[?:?] {}
+Caused by: java.net.UnknownHostException: api.minecraftservices.com
+	at sun.nio.ch.NioSocketImpl.connect(NioSocketImpl.java:572) ~[?:?] {}
+	at java.net.SocksSocketImpl.connect(SocksSocketImpl.java:351) ~[?:?] {}
+	at java.net.Socket.connect(Socket.java:633) ~[?:?] {}
+	at sun.security.ssl.SSLSocketImpl.connect(SSLSocketImpl.java:304) ~[?:?] {}
+	at sun.net.NetworkClient.doConnect(NetworkClient.java:178) ~[?:?] {}
+	at sun.net.www.http.HttpClient.openServer(HttpClient.java:541) ~[?:?] {}
+	at sun.net.www.http.HttpClient.openServer(HttpClient.java:646) ~[?:?] {}
+	at sun.net.www.protocol.https.HttpsClient.<init>(HttpsClient.java:267) ~[?:?] {}
+	at sun.net.www.protocol.https.HttpsClient.New(HttpsClient.java:381) ~[?:?] {}
+	at sun.net.www.protocol.https.AbstractDelegateHttpsURLConnection.getNewHttpClient(AbstractDelegateHttpsURLConnection.java:196) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.plainConnect0(HttpURLConnection.java:1310) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.plainConnect(HttpURLConnection.java:1151) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.connect(HttpURLConnection.java:1080) ~[?:?] {}
+	at sun.net.www.protocol.https.AbstractDelegateHttpsURLConnection.connect(AbstractDelegateHttpsURLConnection.java:181) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.getInputStream0(HttpURLConnection.java:1719) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.getInputStream(HttpURLConnection.java:1644) ~[?:?] {}
+	at sun.net.www.protocol.https.HttpsURLConnectionImpl.getInputStream(HttpsURLConnectionImpl.java:224) ~[?:?] {}
+	at com.mojang.authlib.HttpAuthenticationService.performGetRequest(HttpAuthenticationService.java:140) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:96) ~[authlib-4.0.43.jar%2375!/:?] {}
+	... 9 more
+[21:45:55] [main/INFO] [minecraft/RecipeManager]: Loaded 7 recipes
+[21:45:55] [main/INFO] [minecraft/AdvancementList]: Loaded 1421 advancements
+[21:45:56] [Server thread/INFO] [minecraft/DedicatedServer]: Starting minecraft server version 1.20.1
+[21:45:56] [Server thread/INFO] [minecraft/DedicatedServer]: Loading properties
+[21:45:56] [Server thread/INFO] [minecraft/DedicatedServer]: Default game type: SURVIVAL
+[21:45:56] [Server thread/INFO] [minecraft/MinecraftServer]: Generating keypair
+[21:45:56] [Server thread/INFO] [minecraft/DedicatedServer]: Starting Minecraft server on 127.0.0.1:25712
+[21:45:56] [Server thread/INFO] [minecraft/ServerConnectionListener]: Using epoll channel type
+[21:45:56] [Server thread/WARN] [io.ne.ut.in.MacAddressUtil/]: Failed to find a usable hardware address from the network interfaces; using random bytes: 3d:18:09:4e:e4:2b:5a:12
+[21:45:56] [Server thread/WARN] [minecraft/DedicatedServer]: **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[21:45:56] [Server thread/WARN] [minecraft/DedicatedServer]: The server will make no attempt to authenticate usernames. Beware.
+[21:45:56] [Server thread/WARN] [minecraft/DedicatedServer]: While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
+[21:45:56] [Server thread/WARN] [minecraft/DedicatedServer]: To change this, set "online-mode" to "true" in the server.properties file.
+[21:45:56] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Configuration file ./Route271/serverconfig/forge-server.toml is not correct. Correcting
+[21:45:56] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server was corrected from null to its default, SimpleCommentedConfig:{}. 
+[21:45:56] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.removeErroringBlockEntities was corrected from null to its default, false. 
+[21:45:56] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.removeErroringEntities was corrected from null to its default, false. 
+[21:45:56] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.fullBoundingBoxLadders was corrected from null to its default, false. 
+[21:45:56] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.zombieBaseSummonChance was corrected from null to its default, 0.1. 
+[21:45:56] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.zombieBabyChance was corrected from null to its default, 0.05. 
+[21:45:56] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.permissionHandler was corrected from null to its default, forge:default_handler. 
+[21:45:57] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.advertiseDedicatedServerToLan was corrected from null to its default, true. 
+[21:45:57] [Server thread/INFO] [de.ri.wo.LocalUndergroundBiomes/]: Riftstrata local underground biome scope attached to vanilla Overworld
+[21:45:57] [Server thread/INFO] [minecraft/DedicatedServer]: Preparing level "Route271"
+[21:46:12] [Server thread/INFO] [minecraft/MinecraftServer]: Preparing start region for dimension minecraft:overworld
+[21:46:18] [Worker-Main-6/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:46:18] [Worker-Main-6/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:46:18] [Worker-Main-6/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:46:18] [Worker-Main-6/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:46:18] [Worker-Main-6/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:46:18] [Worker-Main-6/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:46:18] [Worker-Main-6/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:46:18] [Worker-Main-6/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:46:18] [Worker-Main-6/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:46:18] [Worker-Main-6/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:46:18] [Worker-Main-6/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:46:18] [Worker-Main-6/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:46:18] [Worker-Main-6/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:46:19] [Worker-Main-6/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:46:19] [Worker-Main-6/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:46:20] [Worker-Main-6/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:46:20] [Worker-Main-6/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:46:21] [Worker-Main-6/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:46:21] [Worker-Main-6/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:46:22] [Worker-Main-6/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:46:22] [Worker-Main-6/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:46:23] [Worker-Main-6/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:46:23] [Worker-Main-6/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:46:24] [Worker-Main-6/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:46:24] [Worker-Main-6/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:46:25] [Worker-Main-6/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:46:25] [Worker-Main-6/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:46:26] [Worker-Main-6/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:46:26] [Worker-Main-6/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:46:27] [Worker-Main-6/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:46:27] [Worker-Main-6/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:46:28] [Worker-Main-6/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:46:28] [Worker-Main-6/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:46:29] [Worker-Main-6/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:46:29] [Worker-Main-6/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:46:30] [Worker-Main-6/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:46:30] [Worker-Main-6/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:46:31] [Worker-Main-6/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:46:31] [Worker-Main-6/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:46:32] [Worker-Main-6/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:46:32] [Worker-Main-6/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:46:33] [Worker-Main-6/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:46:33] [Worker-Main-6/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:46:34] [Worker-Main-6/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:46:34] [Worker-Main-6/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:46:35] [Worker-Main-6/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:46:35] [Worker-Main-6/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:46:36] [Worker-Main-6/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:46:36] [Worker-Main-6/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:46:37] [Worker-Main-6/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:46:37] [Worker-Main-6/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:46:38] [Worker-Main-6/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:46:38] [Worker-Main-6/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:46:39] [Worker-Main-6/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:46:39] [Worker-Main-6/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:46:40] [Worker-Main-6/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:46:40] [Worker-Main-6/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:46:41] [Worker-Main-6/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:46:41] [Worker-Main-6/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:46:42] [Worker-Main-6/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:46:42] [Worker-Main-6/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:46:43] [Worker-Main-6/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:46:43] [Worker-Main-6/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:46:44] [Worker-Main-6/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:46:44] [Worker-Main-6/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:46:45] [Worker-Main-6/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:46:45] [Worker-Main-6/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:46:46] [Worker-Main-6/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:46:46] [Worker-Main-6/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:46:47] [Worker-Main-6/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:46:47] [Worker-Main-6/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:46:48] [Worker-Main-6/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:46:48] [Worker-Main-6/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:46:49] [Worker-Main-6/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:46:49] [Worker-Main-6/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:46:50] [Worker-Main-6/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:46:50] [Worker-Main-6/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:46:51] [Worker-Main-6/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:46:51] [Worker-Main-6/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:46:52] [Worker-Main-6/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:46:52] [Worker-Main-6/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:46:53] [Worker-Main-6/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:46:53] [Worker-Main-6/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:46:54] [Worker-Main-6/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:46:54] [Worker-Main-6/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:46:55] [Worker-Main-6/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:46:55] [Worker-Main-6/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:46:56] [Worker-Main-6/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:46:56] [Worker-Main-6/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:46:57] [Worker-Main-6/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:46:57] [Worker-Main-6/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:46:58] [Worker-Main-6/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:46:58] [Worker-Main-6/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:46:59] [Worker-Main-6/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:46:59] [Worker-Main-6/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:47:00] [Worker-Main-6/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:47:00] [Worker-Main-6/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:47:01] [Worker-Main-6/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:47:01] [Worker-Main-6/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:47:02] [Worker-Main-6/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:47:02] [Worker-Main-6/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:47:03] [Worker-Main-6/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:47:04] [Worker-Main-6/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:47:04] [Worker-Main-6/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:47:04] [Worker-Main-6/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:47:05] [Worker-Main-6/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:47:05] [Worker-Main-6/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:47:06] [Worker-Main-6/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:47:07] [Worker-Main-6/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:47:07] [Worker-Main-6/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:47:07] [Worker-Main-6/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:47:08] [Worker-Main-6/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:47:08] [Worker-Main-6/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:47:09] [Worker-Main-6/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:47:09] [Worker-Main-6/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:47:10] [Worker-Main-6/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:47:10] [Worker-Main-6/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:47:11] [Worker-Main-6/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:47:11] [Worker-Main-6/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:47:12] [Worker-Main-6/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:47:12] [Worker-Main-6/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:47:13] [Worker-Main-6/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:47:13] [Worker-Main-6/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:47:14] [Worker-Main-6/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:47:14] [Worker-Main-6/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:47:15] [Worker-Main-6/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:47:15] [Worker-Main-6/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:47:16] [Worker-Main-6/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:47:16] [Worker-Main-6/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:47:17] [Worker-Main-6/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:47:17] [Worker-Main-6/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:47:18] [Worker-Main-6/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:47:19] [Worker-Main-6/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 15%
+[21:47:19] [Worker-Main-6/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 58%
+[21:47:21] [Server thread/INFO] [minecraft/LoggerChunkProgressListener]: Time elapsed: 68858 ms
+[21:47:21] [Server thread/INFO] [minecraft/DedicatedServer]: Done (84.792s)! For help, type "help"
+[21:47:21] [LanServerPinger #1/WARN] [minecraft/LanServerPinger]: LanServerPinger: Network is unreachable
+[21:47:21] [Server thread/INFO] [ne.mi.se.pe.PermissionAPI/]: Successfully initialized permission handler forge:default_handler
+[21:47:22] [Server thread/INFO] [minecraft/PlayerList]: Weapon52Stock[embedded] logged in with entity id 204 at (17.5, 148.0, 17.5)
+[21:47:22] [Server thread/INFO] [minecraft/MinecraftServer]: Weapon52Stock joined the game
+WEAPON52_CASE name=prism distance=5.0 layout=one window=65 hpLoss=[11.5] affected=1 manaStart=20.0 consumed=14.0 end=20.0 wear=1 attempts=2 acceptedPaidOrCooldown=1 nativePhysicalActions=0 nativeCooldown=27 measuredRecast=n/a nativeDamageEvents=1
+WEAPON52_CASE name=prism distance=5.0 layout=one window=240 hpLoss=[46.0] affected=1 manaStart=20.0 consumed=56.0 end=14.759996 wear=4 attempts=48 acceptedPaidOrCooldown=4 nativePhysicalActions=0 nativeCooldown=27 measuredRecast=55 nativeDamageEvents=4
+WEAPON52_CASE name=prism distance=5.0 layout=four window=65 hpLoss=[11.5, 0.0, 0.0, 0.0] affected=1 manaStart=20.0 consumed=14.0 end=20.0 wear=1 attempts=2 acceptedPaidOrCooldown=1 nativePhysicalActions=0 nativeCooldown=27 measuredRecast=n/a nativeDamageEvents=1
+WEAPON52_CASE name=prism distance=5.0 layout=four window=240 hpLoss=[46.0, 0.0, 0.0, 0.0] affected=1 manaStart=20.0 consumed=56.0 end=14.759996 wear=4 attempts=48 acceptedPaidOrCooldown=4 nativePhysicalActions=0 nativeCooldown=27 measuredRecast=55 nativeDamageEvents=4
+WEAPON52_CASE name=star distance=5.0 layout=one window=65 hpLoss=[6.8880005] affected=1 manaStart=20.0 consumed=12.0 end=20.0 wear=1 attempts=2 acceptedPaidOrCooldown=1 nativePhysicalActions=0 nativeCooldown=20 measuredRecast=n/a nativeDamageEvents=1
+WEAPON52_CASE name=star distance=5.0 layout=one window=240 hpLoss=[34.440002] affected=1 manaStart=20.0 consumed=60.0 end=2.659997 wear=5 attempts=48 acceptedPaidOrCooldown=5 nativePhysicalActions=0 nativeCooldown=20 measuredRecast=50 nativeDamageEvents=5
+WEAPON52_CASE name=star distance=5.0 layout=four window=65 hpLoss=[6.8880005, 3.0964508, 3.0964508, 3.0964508] affected=4 manaStart=20.0 consumed=12.0 end=20.0 wear=1 attempts=2 acceptedPaidOrCooldown=1 nativePhysicalActions=0 nativeCooldown=20 measuredRecast=n/a nativeDamageEvents=4
+WEAPON52_CASE name=star distance=5.0 layout=four window=240 hpLoss=[34.440002, 15.482254, 15.482254, 15.482254] affected=4 manaStart=20.0 consumed=60.0 end=2.659997 wear=5 attempts=48 acceptedPaidOrCooldown=5 nativePhysicalActions=0 nativeCooldown=20 measuredRecast=50 nativeDamageEvents=20
+WEAPON52_CASE name=rime distance=5.0 layout=one window=65 hpLoss=[6.8880005] affected=1 manaStart=20.0 consumed=0.0 end=20.0 wear=2 attempts=2 acceptedPaidOrCooldown=1 nativePhysicalActions=0 nativeCooldown=100 measuredRecast=n/a nativeDamageEvents=1
+WEAPON52_CASE name=rime distance=5.0 layout=one window=240 hpLoss=[20.664001] affected=1 manaStart=20.0 consumed=0.0 end=20.0 wear=6 attempts=48 acceptedPaidOrCooldown=3 nativePhysicalActions=0 nativeCooldown=100 measuredRecast=100 nativeDamageEvents=3
+WEAPON52_CASE name=rime distance=5.0 layout=four window=65 hpLoss=[6.8880005, 6.8880005, 6.8880005, 6.8880005] affected=4 manaStart=20.0 consumed=0.0 end=20.0 wear=2 attempts=2 acceptedPaidOrCooldown=1 nativePhysicalActions=0 nativeCooldown=100 measuredRecast=n/a nativeDamageEvents=4
+WEAPON52_CASE name=rime distance=5.0 layout=four window=240 hpLoss=[20.664001, 20.664001, 20.664001, 20.664001] affected=4 manaStart=20.0 consumed=0.0 end=20.0 wear=6 attempts=48 acceptedPaidOrCooldown=3 nativePhysicalActions=0 nativeCooldown=100 measuredRecast=100 nativeDamageEvents=12
+WEAPON52_CASE name=rime_sneak distance=5.0 layout=one window=65 hpLoss=[9.839996] affected=1 manaStart=40.0 consumed=35.0 end=33.79999 wear=3 attempts=2 acceptedPaidOrCooldown=1 nativePhysicalActions=0 nativeCooldown=120 measuredRecast=n/a nativeDamageEvents=1
+WEAPON52_CASE name=rime_sneak distance=5.0 layout=one window=240 hpLoss=[19.679993] affected=1 manaStart=40.0 consumed=70.0 end=40.0 wear=6 attempts=48 acceptedPaidOrCooldown=2 nativePhysicalActions=0 nativeCooldown=120 measuredRecast=120 nativeDamageEvents=2
+WEAPON52_CASE name=rime_sneak distance=5.0 layout=four window=65 hpLoss=[9.839996, 9.839996, 9.839996, 9.839996] affected=4 manaStart=40.0 consumed=35.0 end=33.79999 wear=3 attempts=2 acceptedPaidOrCooldown=1 nativePhysicalActions=0 nativeCooldown=120 measuredRecast=n/a nativeDamageEvents=4
+WEAPON52_CASE name=rime_sneak distance=5.0 layout=four window=240 hpLoss=[19.679993, 19.679993, 19.679993, 19.679993] affected=4 manaStart=40.0 consumed=70.0 end=40.0 wear=6 attempts=48 acceptedPaidOrCooldown=2 nativePhysicalActions=0 nativeCooldown=120 measuredRecast=120 nativeDamageEvents=8
+[21:50:04] [Server thread/INFO] [minecraft/MinecraftServer]: Weapon52Stock has made the advancement [Take Aim]
+WEAPON52_CASE name=bow distance=5.0 layout=one window=65 hpLoss=[10.824005] affected=1 manaStart=20.0 consumed=0.0 end=20.0 wear=1 attempts=1 acceptedPaidOrCooldown=0 nativePhysicalActions=1 nativeCooldown=0 measuredRecast=n/a nativeDamageEvents=1
+WEAPON52_CASE name=bow distance=5.0 layout=one window=240 hpLoss=[89.54398] affected=1 manaStart=20.0 consumed=0.0 end=20.0 wear=11 attempts=12 acceptedPaidOrCooldown=0 nativePhysicalActions=11 nativeCooldown=0 measuredRecast=n/a nativeDamageEvents=11
+WEAPON52_CASE name=bow distance=5.0 layout=four window=65 hpLoss=[8.856003, 0.0, 0.0, 0.0] affected=1 manaStart=20.0 consumed=0.0 end=20.0 wear=1 attempts=1 acceptedPaidOrCooldown=0 nativePhysicalActions=1 nativeCooldown=0 measuredRecast=n/a nativeDamageEvents=1
+WEAPON52_CASE name=bow distance=5.0 layout=four window=240 hpLoss=[82.65602, 0.0, 0.0, 0.0] affected=1 manaStart=20.0 consumed=0.0 end=20.0 wear=11 attempts=12 acceptedPaidOrCooldown=0 nativePhysicalActions=11 nativeCooldown=0 measuredRecast=n/a nativeDamageEvents=11
+[21:50:41] [Server thread/INFO] [minecraft/MinecraftServer]: Weapon52Stock has made the advancement [Ol' Betsy]
+WEAPON52_CASE name=crossbow distance=5.0 layout=one window=65 hpLoss=[9.839996] affected=1 manaStart=20.0 consumed=0.0 end=20.0 wear=1 attempts=2 acceptedPaidOrCooldown=1 nativePhysicalActions=1 nativeCooldown=0 measuredRecast=n/a nativeDamageEvents=1
+WEAPON52_CASE name=crossbow distance=5.0 layout=one window=240 hpLoss=[69.864] affected=1 manaStart=20.0 consumed=0.0 end=20.0 wear=8 attempts=17 acceptedPaidOrCooldown=8 nativePhysicalActions=8 nativeCooldown=0 measuredRecast=27 nativeDamageEvents=8
+WEAPON52_CASE name=crossbow distance=5.0 layout=four window=65 hpLoss=[7.871994, 0.0, 0.0, 0.0] affected=1 manaStart=20.0 consumed=0.0 end=20.0 wear=1 attempts=2 acceptedPaidOrCooldown=1 nativePhysicalActions=1 nativeCooldown=0 measuredRecast=n/a nativeDamageEvents=1
+WEAPON52_CASE name=crossbow distance=5.0 layout=four window=240 hpLoss=[68.87999, 0.0, 0.0, 0.0] affected=1 manaStart=20.0 consumed=0.0 end=20.0 wear=8 attempts=17 acceptedPaidOrCooldown=8 nativePhysicalActions=8 nativeCooldown=0 measuredRecast=27 nativeDamageEvents=8
+WEAPON52_CASE name=diamond distance=5.0 layout=one window=65 hpLoss=[1.3359528] affected=1 manaStart=20.0 consumed=0.0 end=20.0 wear=1 attempts=0 acceptedPaidOrCooldown=0 nativePhysicalActions=1 nativeCooldown=0 measuredRecast=n/a nativeDamageEvents=1
+WEAPON52_END HOLD java.lang.IllegalStateException: 5m vanilla melee should be out of stock reach
+java.lang.IllegalStateException: 5m vanilla melee should be out of stock reach
+	at TRANSFORMER/privatemoonqa@1/privatemoonqa.MoonCombatNative.ck(MoonCombatNative.java:93)
+	at TRANSFORMER/privatemoonqa@1/privatemoonqa.MoonCombatNative.stopCell(MoonCombatNative.java:182)
+	at TRANSFORMER/privatemoonqa@1/privatemoonqa.MoonCombatNative.tick(MoonCombatNative.java:267)
+	at TRANSFORMER/privatemoonqa@1/privatemoonqa.__MoonCombatNative_tick_ServerTickEvent.invoke(.dynamic)
+	at MC-BOOTSTRAP/net.minecraftforge.eventbus/net.minecraftforge.eventbus.ASMEventHandler.invoke(ASMEventHandler.java:73)
+	at MC-BOOTSTRAP/net.minecraftforge.eventbus/net.minecraftforge.eventbus.EventBus.post(EventBus.java:315)
+	at MC-BOOTSTRAP/net.minecraftforge.eventbus/net.minecraftforge.eventbus.EventBus.post(EventBus.java:296)
+	at TRANSFORMER/forge@47.3.0/net.minecraftforge.event.ForgeEventFactory.onPostServerTick(ForgeEventFactory.java:950)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.server.MinecraftServer.m_5705_(MinecraftServer.java:835)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.server.MinecraftServer.m_130011_(MinecraftServer.java:661)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.server.MinecraftServer.m_206580_(MinecraftServer.java:251)
+	at java.base/java.lang.Thread.run(Thread.java:840)
+[21:51:22] [Server thread/INFO] [minecraft/MinecraftServer]: Saving the game (this may take a moment!)
+[21:51:23] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (Route271): All chunks are saved
+[21:51:23] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (far_rift): All chunks are saved
+[21:51:23] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[21:51:23] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[21:51:23] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+[21:51:23] [Server thread/INFO] [minecraft/MinecraftServer]: Saved the game
+[21:51:23] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping the server
+[21:51:23] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[21:51:23] [Server thread/INFO] [minecraft/MinecraftServer]: Saving players
+[21:51:23] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: Weapon52Stock lost connection: Server closed
+[21:51:23] [Server thread/INFO] [minecraft/MinecraftServer]: Weapon52Stock left the game
+[21:51:23] [Server thread/INFO] [minecraft/MinecraftServer]: Saving worlds
+[21:51:32] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Route271]'/minecraft:overworld
+[21:51:34] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Route271]'/riftstrata:far_rift
+[21:51:34] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Route271]'/minecraft:the_nether
+[21:51:34] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Route271]'/minecraft:the_end
+[21:51:34] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (Route271): All chunks are saved
+[21:51:34] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (far_rift): All chunks are saved
+[21:51:34] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[21:51:34] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[21:51:34] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
