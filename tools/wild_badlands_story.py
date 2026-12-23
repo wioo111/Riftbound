@@ -28,8 +28,10 @@ def decorate(b):
     # by conspicuously open gaps in both barricades. No collision on the track.
     for x,z in ((7,14),(8,13),(7,12),(8,11),(7,10)):
         b.put(x,6,z,"gravel")
-    for x,z in ((6,10),(9,10),(6,13),(9,13)):
+    for x,z in ((6,10),(9,10),(9,13)):
         b.put(x,7,z,"red_sandstone_wall")
+    # The hut entry must not require jumping a 1.5-block wall.
+    b.box((6,7,13),(6,8,13),"air")
     # Campsite forks: a cool outer lane and warm lantern on the mine side.
     for p in ((21,7,13),(27,7,13)):
         b.put(*p,"lantern",{"hanging":"false","waterlogged":"false"})
@@ -62,6 +64,7 @@ def verify(b):
     # its arrow slit or the tower supports/ladder.
     assert state(b,(5,7,10))=="dark_oak_planks"
     assert all(state(b,(7,y,z))=="air" for y in (7,8) for z in (9,10,11))
+    assert all(state(b,(6,y,z))=="air" for y in (7,8) for z in (13,14,15))
     assert state(b,(7,7,7))=="bell"
     for y,z in ((6,12),(5,10),(4,9),(3,8),(2,7),(1,6)):
         assert state(b,(24,y,z))=="red_sandstone_stairs"
