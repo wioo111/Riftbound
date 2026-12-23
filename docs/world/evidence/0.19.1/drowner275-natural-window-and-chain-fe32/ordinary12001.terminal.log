@@ -1,0 +1,223 @@
+ACTUAL_ORIGINAL_FULL_SHORE_ROUTE 108 [-530, 67, 1754] [-540, 63, 1839] horizontalNet 85.58621384311844 uniqueDirectedNativePositions 0 directMode False
+ORIGINAL_DONOR_PRE_TREE (103, 'bef3629c0d008be1d18b45b7a8d468ee131fa7404fbf1854c65b3766d2677591')
+GATE 4021508 4021256
+FOLDER /workspace/scratch/8b668d397669/qa-wildlife-20261223/drowner-shore-fix/runtime-20261223-075642
+PRODUCT_SHA fe32c660456681f7a7caaaa6a1324a0e20caf1e23f4adb8b7aa72ea62b387a46
+PRIVATE_FIXTURE_SHA b57cc1b076802f4fcdb937b9d3eedb0f389611063c49eecd64f28b6eca4a39a2
+RUN ['/workspace/scratch/8b668d397669/qa-common/jdk/jdk-17.0.21.1+2/bin/java', '-Xms256m', '-Xmx1150m', '-XX:ActiveProcessorCount=1', '-Driftwild275qa=true', '-Driftwild275qa.window=3000', '-Driftwild275qa.directChain=false', '-Driftwild275qa.chain=', '-Driftwild275qa.sites=shore,-530,67,1754', '-Driftwild275qa.route=-530,67,1754;-531,67,1754;-532,67,1754;-533,67,1754;-534,67,1754;-535,67,1754;-536,67,1754;-537,67,1754;-538,67,1754;-539,67,1754;-540,67,1754;-541,67,1754;-542,67,1754;-542,66,1755;-542,66,1756;-542,65,1757;-542,65,1758;-542,64,1759;-542,64,1760;-542,64,1761;-542,64,1762;-542,64,1763;-542,64,1764;-542,64,1765;-542,64,1766;-542,64,1767;-542,64,1768;-542,64,1769;-542,64,1770;-542,64,1771;-542,64,1772;-542,64,1773;-542,64,1774;-542,64,1775;-541,64,1775;-541,64,1776;-541,64,1777;-542,64,1777;-542,64,1778;-543,64,1778;-543,64,1779;-543,64,1780;-543,64,1781;-543,64,1782;-543,64,1783;-543,64,1784;-543,64,1785;-543,64,1786;-543,64,1787;-543,64,1788;-543,64,1789;-543,64,1790;-543,64,1791;-542,64,1791;-542,64,1792;-542,64,1793;-542,64,1794;-541,64,1794;-541,64,1795;-541,64,1796;-541,64,1797;-541,64,1798;-541,64,1799;-540,64,1799;-539,64,1799;-538,64,1799;-538,64,1800;-538,64,1801;-538,64,1802;-539,64,1802;-539,64,1803;-539,64,1804;-539,64,1805;-539,64,1806;-539,64,1807;-539,64,1808;-539,64,1809;-539,64,1810;-539,64,1811;-539,64,1812;-539,64,1813;-539,64,1814;-539,64,1815;-539,64,1816;-539,64,1817;-539,64,1818;-539,64,1819;-539,64,1820;-539,64,1821;-539,64,1822;-539,64,1823;-539,64,1824;-539,64,1825;-539,64,1826;-539,64,1827;-539,64,1828;-539,64,1829;-539,64,1830;-539,64,1831;-539,64,1832;-539,64,1833;-539,64,1834;-539,63,1835;-540,63,1835;-540,63,1836;-540,63,1837;-540,63,1838;-540,63,1839', '@libraries/net/minecraftforge/forge/1.20.1-47.3.0/unix_args.txt', 'nogui']
+[07:57:11] [Yggdrasil Key Fetcher/ERROR] [mojang/YggdrasilServicesKeyInfo]: Failed to request yggdrasil public key
+[07:57:50] [Server thread/INFO] [minecraft/DedicatedServer]: Done (28.492s)! For help, type "help"
+WILD275_NATIVE TEST_INITIAL_MIDNIGHT_ONLY before=1555008 after=1554000 daylightCycle=true controlledChainMode=false
+WILD275_NATIVE START seed=12001 dayTime=1554000 moon=0 spawn=true difficulty=NORMAL window=3000
+WILD275_NATIVE PLAYER_CHUNK_MOVE pos=BlockPos{x=-530, y=67, z=1754} chunk=[-34, 109] entityTicks=false loaded=2938
+WILD275_NATIVE COLD_FULL_SITE phase=shore anchor=BlockPos{x=-530, y=67, z=1754} nativeDayTime=1554020 elapsedTick=20 wanted=[drowner] noForceLoad=true
+WILD275_NATIVE FRESH_SPECTATOR_PREFLIGHT phase=shore ticks=50 full=true near=true loaded=3165 spectator=true
+WILD275_NATIVE FRESH_SPECTATOR_PREFLIGHT phase=shore ticks=100 full=true near=true loaded=3168 spectator=true
+WILD275_NATIVE PURE_HABITAT_PREFILTER sampledEvery2Horizontal=true phase=shore actualProductionEligible=[drowner:123] selected=BlockPos{x=-526, y=68, z=1746} score=114 noRandomRuleCall=true noBlocksChanged=true
+WILD275_NATIVE LIVE_DENSITY_NOT_REPOSITIONED selectedHypothetical=BlockPos{x=-526, y=68, z=1746} actualAnchor=BlockPos{x=-530, y=67, z=1754}
+WILD275_NATIVE FRESH_SURVIVAL_START phase=shore beforeCap={CREATURE=>73} anchor=BlockPos{x=-530, y=67, z=1754} actualNaturalDayTime=1554140 actualRain=false rainLevel=0.0 skyDarken=11 noEntitiesCleared=true noSpawnRuleChange=true
+WILD275_NATIVE FRESH_SURVIVAL_NATIVE_TICKS phase=shore actualSurvival=true spawnRule=true
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=0 target=BlockPos{x=-530, y=67, z=1754} actual=(-529.5, 67.0, 1754.5) biome=swamp health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=1 target=BlockPos{x=-531, y=67, z=1754} actual=(-530.5, 67.0, 1754.5) biome=swamp health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=2 target=BlockPos{x=-532, y=67, z=1754} actual=(-531.5, 67.0, 1754.5) biome=swamp health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=3 target=BlockPos{x=-533, y=67, z=1754} actual=(-532.5, 67.0, 1754.5) biome=swamp health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=4 target=BlockPos{x=-534, y=67, z=1754} actual=(-533.5, 67.0, 1754.5) biome=swamp health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=5 target=BlockPos{x=-535, y=67, z=1754} actual=(-534.5, 67.0, 1754.5) biome=swamp health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=6 target=BlockPos{x=-536, y=67, z=1754} actual=(-535.5, 67.0, 1754.5) biome=swamp health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=7 target=BlockPos{x=-537, y=67, z=1754} actual=(-536.5, 67.0, 1754.5) biome=swamp health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=8 target=BlockPos{x=-538, y=67, z=1754} actual=(-537.5, 67.0, 1754.5) biome=swamp health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=9 target=BlockPos{x=-539, y=67, z=1754} actual=(-538.5, 67.0, 1754.5) biome=swamp health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=10 target=BlockPos{x=-540, y=67, z=1754} actual=(-539.5, 67.0, 1754.5) biome=swamp health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=11 target=BlockPos{x=-541, y=67, z=1754} actual=(-540.5, 67.0, 1754.5) biome=swamp health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=12 target=BlockPos{x=-542, y=67, z=1754} actual=(-541.5, 67.0, 1754.5) biome=swamp health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=13 target=BlockPos{x=-542, y=66, z=1755} actual=(-541.5, 66.14584062504457, 1755.5) biome=swamp health=20.0
+WILD275_NATIVE NORMAL_WALK_OBSERVATION phase=shore walkedTicks=86 actualDistance=14.308494332412868 netMax=12.165525060596439 routeIndex=14 defenseHits=0 defenseKills=0 hp=20.0 food=20 survival=true
+WILD275_NATIVE PROGRESS phase=shore elapsed=100 nativeDayTime=1554240 night=true connected=1 loaded=3554 mobcapState={AMBIENT=>16, CREATURE=>88, UNDERGROUND_WATER_CREATURE=>6, MONSTER=>70} seen=[] hits=[] placement={} positive={}
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=14 target=BlockPos{x=-542, y=66, z=1756} actual=(-541.5, 66.0, 1756.5) biome=swamp health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=15 target=BlockPos{x=-542, y=65, z=1757} actual=(-541.5, 65.14584062504457, 1757.5) biome=swamp health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=16 target=BlockPos{x=-542, y=65, z=1758} actual=(-541.5, 65.0, 1758.5) biome=swamp health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=17 target=BlockPos{x=-542, y=64, z=1759} actual=(-541.5, 64.14584062504457, 1759.5) biome=swamp health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=18 target=BlockPos{x=-542, y=64, z=1760} actual=(-541.5, 64.0, 1760.5) biome=swamp health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=19 target=BlockPos{x=-542, y=64, z=1761} actual=(-541.5, 64.0, 1761.5) biome=swamp health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=20 target=BlockPos{x=-542, y=64, z=1762} actual=(-541.5, 64.0, 1762.5) biome=swamp health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=21 target=BlockPos{x=-542, y=64, z=1763} actual=(-541.5, 64.0, 1763.5) biome=swamp health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=22 target=BlockPos{x=-542, y=64, z=1764} actual=(-541.5, 64.0, 1764.5) biome=swamp health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=23 target=BlockPos{x=-542, y=64, z=1765} actual=(-541.5, 64.0, 1765.5) biome=swamp health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=24 target=BlockPos{x=-542, y=64, z=1766} actual=(-541.5, 64.0, 1766.5) biome=swamp health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=25 target=BlockPos{x=-542, y=64, z=1767} actual=(-541.5, 64.0, 1767.5) biome=swamp health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=26 target=BlockPos{x=-542, y=64, z=1768} actual=(-541.5, 64.0, 1768.5) biome=swamp health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=27 target=BlockPos{x=-542, y=64, z=1769} actual=(-541.5, 64.0, 1769.5) biome=swamp health=20.0
+WILD275_NATIVE NORMAL_WALK_OBSERVATION phase=shore walkedTicks=172 actualDistance=28.605482997238898 netMax=19.74493352736365 routeIndex=28 defenseHits=0 defenseKills=0 hp=20.0 food=20 survival=true
+WILD275_NATIVE PROGRESS phase=shore elapsed=200 nativeDayTime=1554340 night=true connected=1 loaded=3577 mobcapState={AMBIENT=>16, CREATURE=>94, UNDERGROUND_WATER_CREATURE=>6, MONSTER=>70} seen=[] hits=[] placement={} positive={}
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=28 target=BlockPos{x=-542, y=64, z=1770} actual=(-541.5, 64.0, 1770.5) biome=swamp health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=29 target=BlockPos{x=-542, y=64, z=1771} actual=(-541.5, 64.0, 1771.5) biome=swamp health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=30 target=BlockPos{x=-542, y=64, z=1772} actual=(-541.5, 64.0, 1772.5) biome=swamp health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=31 target=BlockPos{x=-542, y=64, z=1773} actual=(-541.5, 64.0, 1773.5) biome=swamp health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=32 target=BlockPos{x=-542, y=64, z=1774} actual=(-541.5, 64.0, 1774.5) biome=swamp health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=33 target=BlockPos{x=-542, y=64, z=1775} actual=(-541.5119153652523, 64.0, 1775.4710072978385) biome=swamp health=19.58
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=34 target=BlockPos{x=-541, y=64, z=1775} actual=(-540.5622675986782, 64.0, 1775.4704378723313) biome=swamp health=20.0
+WILD275_NATIVE NORMAL_DEFENSE target=minecraft:spider uuid=47c42bc1-b944-4b16-9c2c-a779d764c0c4 actualBefore=16.0 actualAfter=10.0 victimHealth=20.0 distance=2.6795359 autonomousTarget=true
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=35 target=BlockPos{x=-541, y=64, z=1776} actual=(-540.5, 64.0, 1776.4929545332984) biome=swamp health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=36 target=BlockPos{x=-541, y=64, z=1777} actual=(-540.5, 64.0, 1777.4785297944377) biome=swamp health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=37 target=BlockPos{x=-542, y=64, z=1777} actual=(-541.5, 64.0, 1777.5) biome=swamp health=20.0
+WILD275_NATIVE NORMAL_WALK_OBSERVATION phase=shore walkedTicks=262 actualDistance=43.670710046785885 netMax=26.54880123042507 routeIndex=38 defenseHits=1 defenseKills=0 hp=18.08 food=20 survival=true
+WILD275_NATIVE PROGRESS phase=shore elapsed=300 nativeDayTime=1554440 night=true connected=1 loaded=3577 mobcapState={AMBIENT=>15, CREATURE=>92, UNDERGROUND_WATER_CREATURE=>6, MONSTER=>71} seen=[] hits=[] placement={} positive={}
+WILD275_NATIVE NORMAL_DEFENSE target=minecraft:spider uuid=47c42bc1-b944-4b16-9c2c-a779d764c0c4 actualBefore=10.0 actualAfter=4.0 victimHealth=18.08 distance=2.9340665 autonomousTarget=true
+WILD275_NATIVE NORMAL_DEFENSE target=minecraft:spider uuid=47c42bc1-b944-4b16-9c2c-a779d764c0c4 actualBefore=4.0 actualAfter=0.0 victimHealth=18.746668 distance=1.971615 autonomousTarget=true
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=38 target=BlockPos{x=-542, y=64, z=1778} actual=(-541.5267467199295, 64.0, 1778.4836547963998) biome=swamp health=18.746668
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=39 target=BlockPos{x=-543, y=64, z=1778} actual=(-542.4893979166657, 64.0, 1778.4863170713204) biome=swamp health=18.913334
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=40 target=BlockPos{x=-543, y=64, z=1779} actual=(-542.5121309782352, 64.0, 1779.458914154853) biome=swamp health=19.08
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=41 target=BlockPos{x=-543, y=64, z=1780} actual=(-542.5069811630101, 64.0, 1780.4625424768521) biome=swamp health=19.08
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=42 target=BlockPos{x=-543, y=64, z=1781} actual=(-542.5003263276545, 64.0, 1781.4823995953982) biome=swamp health=19.246666
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=43 target=BlockPos{x=-543, y=64, z=1782} actual=(-542.5, 64.0, 1782.5) biome=swamp health=19.413332
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=44 target=BlockPos{x=-543, y=64, z=1783} actual=(-542.5, 64.0, 1783.5) biome=swamp health=19.413332
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=45 target=BlockPos{x=-543, y=64, z=1784} actual=(-542.5, 64.0, 1784.5) biome=swamp health=19.413332
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=46 target=BlockPos{x=-543, y=64, z=1785} actual=(-542.5, 64.0, 1785.5) biome=swamp health=19.413332
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=47 target=BlockPos{x=-543, y=64, z=1786} actual=(-542.5, 64.0, 1786.5) biome=swamp health=19.413332
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=48 target=BlockPos{x=-543, y=64, z=1787} actual=(-542.5, 64.0, 1787.5) biome=swamp health=19.413332
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=49 target=BlockPos{x=-543, y=64, z=1788} actual=(-542.5, 64.0, 1788.5) biome=swamp health=19.413332
+WILD275_NATIVE NORMAL_WALK_OBSERVATION phase=shore walkedTicks=350 actualDistance=58.43920636159926 netMax=36.87736568682767 routeIndex=50 defenseHits=3 defenseKills=1 hp=19.413332 food=20 survival=true
+WILD275_NATIVE PROGRESS phase=shore elapsed=400 nativeDayTime=1554540 night=true connected=1 loaded=3578 mobcapState={AMBIENT=>16, CREATURE=>92, UNDERGROUND_WATER_CREATURE=>6, MONSTER=>70} seen=[] hits=[] placement={} positive={}
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=50 target=BlockPos{x=-543, y=64, z=1789} actual=(-542.5, 64.0, 1789.5) biome=swamp health=19.413332
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=51 target=BlockPos{x=-543, y=64, z=1790} actual=(-542.5, 64.0, 1790.5) biome=swamp health=19.413332
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=52 target=BlockPos{x=-543, y=64, z=1791} actual=(-542.5, 64.0, 1791.5) biome=swamp health=19.413332
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=53 target=BlockPos{x=-542, y=64, z=1791} actual=(-541.5, 64.0, 1791.5) biome=swamp health=19.413332
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=54 target=BlockPos{x=-542, y=64, z=1792} actual=(-541.5, 64.0, 1792.5) biome=swamp health=19.413332
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=55 target=BlockPos{x=-542, y=64, z=1793} actual=(-541.5, 64.0, 1793.5) biome=swamp health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=56 target=BlockPos{x=-542, y=64, z=1794} actual=(-541.5, 64.0, 1794.5) biome=swamp health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=57 target=BlockPos{x=-541, y=64, z=1794} actual=(-540.5, 64.0, 1794.5) biome=swamp health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=58 target=BlockPos{x=-541, y=64, z=1795} actual=(-540.5, 64.0, 1795.5) biome=swamp health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=59 target=BlockPos{x=-541, y=64, z=1796} actual=(-540.5, 64.0, 1796.5) biome=swamp health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=60 target=BlockPos{x=-541, y=64, z=1797} actual=(-540.5, 64.0, 1797.5) biome=swamp health=20.0
+WILD275_NATIVE NORMAL_DEFENSE target=riftstrata:night_hag uuid=ccfb58f9-dcd1-4764-8b7d-0b6e94e50ef3 actualBefore=19.0 actualAfter=13.0 victimHealth=18.08 distance=2.8122025 autonomousTarget=true
+WILD275_NATIVE NORMAL_WALK_OBSERVATION phase=shore walkedTicks=439 actualDistance=73.18804291408168 netMax=46.13277682028814 routeIndex=61 defenseHits=4 defenseKills=1 hp=18.08 food=19 survival=true
+WILD275_NATIVE PROGRESS phase=shore elapsed=500 nativeDayTime=1554640 night=true connected=1 loaded=3578 mobcapState={AMBIENT=>16, CREATURE=>88, UNDERGROUND_WATER_CREATURE=>6, MONSTER=>71} seen=[] hits=[] placement={} positive={}
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=61 target=BlockPos{x=-541, y=64, z=1798} actual=(-540.5065090954156, 64.0, 1798.5498073724289) biome=swamp health=18.08
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=62 target=BlockPos{x=-541, y=64, z=1799} actual=(-540.5036963157843, 64.0, 1799.528284080218) biome=swamp health=18.08
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=63 target=BlockPos{x=-540, y=64, z=1799} actual=(-539.5045681987374, 64.0, 1799.5159890590646) biome=swamp health=18.08
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=64 target=BlockPos{x=-539, y=64, z=1799} actual=(-538.5, 64.0, 1799.5075530390147) biome=swamp health=18.08
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=65 target=BlockPos{x=-538, y=64, z=1799} actual=(-537.5, 64.0, 1799.5039031169279) biome=swamp health=18.08
+WILD275_NATIVE NORMAL_DEFENSE target=riftstrata:night_hag uuid=ccfb58f9-dcd1-4764-8b7d-0b6e94e50ef3 actualBefore=13.0 actualAfter=7.0 victimHealth=18.08 distance=2.9692404 autonomousTarget=true
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=66 target=BlockPos{x=-538, y=64, z=1800} actual=(-537.5, 64.0, 1800.5) biome=swamp health=18.08
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=67 target=BlockPos{x=-538, y=64, z=1801} actual=(-537.5, 64.0, 1801.5) biome=swamp health=18.08
+WILD275_NATIVE NORMAL_DEFENSE target=riftstrata:night_hag uuid=ccfb58f9-dcd1-4764-8b7d-0b6e94e50ef3 actualBefore=7.0 actualAfter=1.0 victimHealth=18.08 distance=2.9100246 autonomousTarget=true
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=68 target=BlockPos{x=-538, y=64, z=1802} actual=(-537.5, 64.0, 1802.5) biome=swamp health=18.08
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=69 target=BlockPos{x=-539, y=64, z=1802} actual=(-538.5039677781213, 64.0, 1802.5703659411554) biome=swamp health=13.16
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=70 target=BlockPos{x=-539, y=64, z=1803} actual=(-538.500540419055, 64.0, 1803.5177741281607) biome=swamp health=13.16
+WILD275_NATIVE NORMAL_DEFENSE target=riftstrata:night_hag uuid=ccfb58f9-dcd1-4764-8b7d-0b6e94e50ef3 actualBefore=1.0 actualAfter=0.0 victimHealth=13.16 distance=2.8421578 autonomousTarget=true
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=71 target=BlockPos{x=-539, y=64, z=1804} actual=(-538.5, 64.0, 1804.5249354927087) biome=swamp health=13.16
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=72 target=BlockPos{x=-539, y=64, z=1805} actual=(-538.5, 64.0, 1805.483886699891) biome=swamp health=13.16
+WILD275_NATIVE NORMAL_WALK_OBSERVATION phase=shore walkedTicks=527 actualDistance=87.74402331251224 netMax=52.13126015449166 routeIndex=73 defenseHits=7 defenseKills=2 hp=13.16 food=17 survival=true
+WILD275_NATIVE PROGRESS phase=shore elapsed=600 nativeDayTime=1554740 night=true connected=1 loaded=3578 mobcapState={AMBIENT=>16, CREATURE=>88, UNDERGROUND_WATER_CREATURE=>6, MONSTER=>71} seen=[] hits=[] placement={} positive={}
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=73 target=BlockPos{x=-539, y=64, z=1806} actual=(-538.5, 64.0, 1806.5073173902417) biome=swamp health=13.16
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=74 target=BlockPos{x=-539, y=64, z=1807} actual=(-538.5, 64.0, 1807.5037813428032) biome=swamp health=13.16
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=75 target=BlockPos{x=-539, y=64, z=1808} actual=(-538.5, 64.0, 1808.5) biome=swamp health=13.16
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=76 target=BlockPos{x=-539, y=64, z=1809} actual=(-538.5, 64.0, 1809.5) biome=swamp health=13.16
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=77 target=BlockPos{x=-539, y=64, z=1810} actual=(-538.5, 64.0, 1810.5) biome=swamp health=13.16
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=78 target=BlockPos{x=-539, y=64, z=1811} actual=(-538.5, 64.0, 1811.5) biome=swamp health=13.16
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=79 target=BlockPos{x=-539, y=64, z=1812} actual=(-538.5, 64.0, 1812.5) biome=swamp health=13.16
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=80 target=BlockPos{x=-539, y=64, z=1813} actual=(-538.5, 64.0, 1813.5) biome=swamp health=13.16
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=81 target=BlockPos{x=-539, y=64, z=1814} actual=(-538.5, 64.0, 1814.5) biome=swamp health=13.16
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=82 target=BlockPos{x=-539, y=64, z=1815} actual=(-538.5, 64.0, 1815.5) biome=swamp health=13.16
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=83 target=BlockPos{x=-539, y=64, z=1816} actual=(-538.5, 64.0, 1816.5) biome=swamp health=13.16
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=84 target=BlockPos{x=-539, y=64, z=1817} actual=(-538.5, 64.0, 1817.5) biome=swamp health=13.16
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=85 target=BlockPos{x=-539, y=64, z=1818} actual=(-538.5, 64.0, 1818.5) biome=swamp health=13.16
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=86 target=BlockPos{x=-539, y=64, z=1819} actual=(-538.5, 64.0, 1819.5) biome=swamp health=13.16
+WILD275_NATIVE NORMAL_WALK_OBSERVATION phase=shore walkedTicks=613 actualDistance=101.98862343894973 netMax=66.29375837890048 routeIndex=87 defenseHits=7 defenseKills=2 hp=13.16 food=17 survival=true
+WILD275_NATIVE PROGRESS phase=shore elapsed=700 nativeDayTime=1554840 night=true connected=1 loaded=3578 mobcapState={AMBIENT=>16, CREATURE=>95, UNDERGROUND_WATER_CREATURE=>4, MONSTER=>71} seen=[] hits=[] placement={} positive={}
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=87 target=BlockPos{x=-539, y=64, z=1820} actual=(-538.5, 64.0, 1820.5) biome=swamp health=13.16
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=88 target=BlockPos{x=-539, y=64, z=1821} actual=(-538.5, 64.0, 1821.5) biome=swamp health=13.16
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=89 target=BlockPos{x=-539, y=64, z=1822} actual=(-538.5, 64.0, 1822.5) biome=swamp health=13.16
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=90 target=BlockPos{x=-539, y=64, z=1823} actual=(-538.5, 64.0, 1823.5) biome=swamp health=13.16
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=91 target=BlockPos{x=-539, y=64, z=1824} actual=(-538.5, 64.0, 1824.5) biome=swamp health=13.16
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=92 target=BlockPos{x=-539, y=64, z=1825} actual=(-538.5, 64.0, 1825.5) biome=swamp health=13.16
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=93 target=BlockPos{x=-539, y=64, z=1826} actual=(-538.5, 64.0, 1826.5) biome=swamp health=13.16
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=94 target=BlockPos{x=-539, y=64, z=1827} actual=(-538.5, 64.0, 1827.5) biome=swamp health=13.16
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=95 target=BlockPos{x=-539, y=64, z=1828} actual=(-538.5, 64.0, 1828.5) biome=swamp health=13.16
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=96 target=BlockPos{x=-539, y=64, z=1829} actual=(-538.5, 64.0, 1829.5) biome=swamp health=13.16
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=97 target=BlockPos{x=-539, y=64, z=1830} actual=(-538.5, 64.0, 1830.5) biome=swamp health=13.16
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=98 target=BlockPos{x=-539, y=64, z=1831} actual=(-538.5, 64.0, 1831.5) biome=swamp health=13.16
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=99 target=BlockPos{x=-539, y=64, z=1832} actual=(-538.5, 64.0, 1832.5) biome=swamp health=13.16
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=100 target=BlockPos{x=-539, y=64, z=1833} actual=(-538.5, 64.0, 1833.5) biome=swamp health=13.16
+WILD275_NATIVE NORMAL_WALK_OBSERVATION phase=shore walkedTicks=699 actualDistance=116.30862343894944 netMax=80.50465825031493 routeIndex=101 defenseHits=7 defenseKills=2 hp=13.16 food=17 survival=true
+WILD275_NATIVE PROGRESS phase=shore elapsed=800 nativeDayTime=1554940 night=true connected=1 loaded=3578 mobcapState={AMBIENT=>15, CREATURE=>95, UNDERGROUND_WATER_CREATURE=>5, MONSTER=>71} seen=[] hits=[] placement={} positive={}
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=101 target=BlockPos{x=-539, y=64, z=1834} actual=(-538.5, 64.0, 1834.5) biome=swamp health=13.16
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=102 target=BlockPos{x=-539, y=63, z=1835} actual=(-538.5, 63.14584062504455, 1835.5) biome=swamp health=13.16
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=103 target=BlockPos{x=-540, y=63, z=1835} actual=(-539.5, 63.0, 1835.5) biome=swamp health=13.16
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=104 target=BlockPos{x=-540, y=63, z=1836} actual=(-539.5, 63.0, 1836.5) biome=swamp health=13.16
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=105 target=BlockPos{x=-540, y=63, z=1837} actual=(-539.5, 63.0, 1837.5) biome=swamp health=13.16
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=106 target=BlockPos{x=-540, y=63, z=1838} actual=(-539.5, 63.0, 1838.5) biome=swamp health=13.16
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=107 target=BlockPos{x=-540, y=63, z=1839} actual=(-539.5, 63.0, 1839.5) biome=swamp health=13.16
+WILD275_NATIVE NORMAL_WALK_OBSERVATION phase=shore walkedTicks=737 actualDistance=122.61711777136233 netMax=85.58621384311844 routeIndex=108 defenseHits=7 defenseKills=2 hp=13.16 food=17 survival=true
+WILD275_NATIVE PROGRESS phase=shore elapsed=900 nativeDayTime=1555040 night=true connected=1 loaded=3578 mobcapState={AMBIENT=>14, CREATURE=>95, WATER_CREATURE=>5, WATER_AMBIENT=>3, UNDERGROUND_WATER_CREATURE=>5, MONSTER=>71} seen=[] hits=[] placement={} positive={}
+WILD275_NATIVE NORMAL_WALK_OBSERVATION phase=shore walkedTicks=737 actualDistance=122.61711777136233 netMax=85.58621384311844 routeIndex=108 defenseHits=7 defenseKills=2 hp=13.16 food=17 survival=true
+WILD275_NATIVE PROGRESS phase=shore elapsed=1000 nativeDayTime=1555140 night=true connected=1 loaded=3578 mobcapState={AMBIENT=>15, CREATURE=>95, WATER_CREATURE=>5, WATER_AMBIENT=>3, UNDERGROUND_WATER_CREATURE=>5, MONSTER=>70} seen=[] hits=[] placement={} positive={}
+WILD275_NATIVE NORMAL_DEFENSE target=minecraft:slime uuid=5e841bbf-f8a5-416b-b35c-651e80eec775 actualBefore=16.0 actualAfter=10.0 victimHealth=13.16 distance=2.867194 autonomousTarget=true
+WILD275_NATIVE NORMAL_DEFENSE target=minecraft:slime uuid=5e841bbf-f8a5-416b-b35c-651e80eec775 actualBefore=10.0 actualAfter=4.0 victimHealth=13.16 distance=2.9329636 autonomousTarget=true
+WILD275_NATIVE NORMAL_DEFENSE target=minecraft:slime uuid=5e841bbf-f8a5-416b-b35c-651e80eec775 actualBefore=4.0 actualAfter=0.0 victimHealth=13.16 distance=2.888626 autonomousTarget=true
+WILD275_NATIVE NORMAL_WALK_OBSERVATION phase=shore walkedTicks=737 actualDistance=122.61711777136233 netMax=85.58621384311844 routeIndex=108 defenseHits=10 defenseKills=3 hp=13.16 food=17 survival=true
+WILD275_NATIVE PROGRESS phase=shore elapsed=1100 nativeDayTime=1555240 night=true connected=1 loaded=3578 mobcapState={AMBIENT=>16, CREATURE=>95, WATER_CREATURE=>5, WATER_AMBIENT=>3, UNDERGROUND_WATER_CREATURE=>4, MONSTER=>72} seen=[] hits=[] placement={} positive={}
+WILD275_NATIVE NORMAL_DEFENSE target=minecraft:slime uuid=a11bc24b-20e4-4a59-8056-b138657a8172 actualBefore=4.0 actualAfter=0.0 victimHealth=13.16 distance=2.9798973 autonomousTarget=true
+WILD275_NATIVE NORMAL_DEFENSE target=minecraft:slime uuid=8386e9f1-9c83-445a-bfb0-6d006226489e actualBefore=4.0 actualAfter=0.0 victimHealth=13.16 distance=2.8911874 autonomousTarget=true
+WILD275_NATIVE NORMAL_DEFENSE target=minecraft:slime uuid=5bffbccf-b9e6-4a20-b1b1-b7cfe9c03749 actualBefore=4.0 actualAfter=0.0 victimHealth=13.16 distance=2.8853722 autonomousTarget=true
+WILD275_NATIVE NORMAL_WALK_OBSERVATION phase=shore walkedTicks=737 actualDistance=122.61711777136233 netMax=85.58621384311844 routeIndex=108 defenseHits=13 defenseKills=6 hp=13.16 food=17 survival=true
+WILD275_NATIVE PROGRESS phase=shore elapsed=1200 nativeDayTime=1555340 night=true connected=1 loaded=3578 mobcapState={AMBIENT=>16, CREATURE=>95, WATER_CREATURE=>5, WATER_AMBIENT=>3, UNDERGROUND_WATER_CREATURE=>5, MONSTER=>76} seen=[] hits=[] placement={} positive={}
+WILD275_NATIVE NORMAL_DEFENSE target=minecraft:slime uuid=aa3fa23d-643b-4e2a-b4d6-3032b4546bd1 actualBefore=1.0 actualAfter=0.0 victimHealth=13.16 distance=2.9242706 autonomousTarget=true
+WILD275_NATIVE NORMAL_DEFENSE target=minecraft:slime uuid=09269b15-f560-4973-896f-db5b1511e436 actualBefore=1.0 actualAfter=0.0 victimHealth=13.16 distance=2.771252 autonomousTarget=true
+WILD275_NATIVE NORMAL_DEFENSE target=minecraft:slime uuid=e00e25a7-f2ba-4cd7-b5f6-85d99d2c7c54 actualBefore=1.0 actualAfter=0.0 victimHealth=13.16 distance=2.787175 autonomousTarget=true
+WILD275_NATIVE NORMAL_DEFENSE target=minecraft:slime uuid=52c63832-dac6-4478-bf7c-1dd6017ff267 actualBefore=1.0 actualAfter=0.0 victimHealth=13.16 distance=2.6825216 autonomousTarget=true
+WILD275_NATIVE NORMAL_DEFENSE target=minecraft:slime uuid=b4aa083e-c957-43e2-830a-06850146a24d actualBefore=1.0 actualAfter=0.0 victimHealth=13.16 distance=2.9786625 autonomousTarget=true
+WILD275_NATIVE NORMAL_WALK_OBSERVATION phase=shore walkedTicks=737 actualDistance=122.61711777136233 netMax=85.58621384311844 routeIndex=108 defenseHits=18 defenseKills=11 hp=13.16 food=17 survival=true
+WILD275_NATIVE PROGRESS phase=shore elapsed=1300 nativeDayTime=1555440 night=true connected=1 loaded=3578 mobcapState={AMBIENT=>15, CREATURE=>95, WATER_CREATURE=>5, WATER_AMBIENT=>3, UNDERGROUND_WATER_CREATURE=>5, MONSTER=>76} seen=[] hits=[] placement={} positive={}
+WILD275_NATIVE NORMAL_DEFENSE target=minecraft:slime uuid=dfc3ee77-86de-4721-aaa4-55883a604374 actualBefore=1.0 actualAfter=0.0 victimHealth=13.16 distance=2.9414399 autonomousTarget=true
+WILD275_NATIVE NORMAL_DEFENSE target=minecraft:slime uuid=205226e8-a3dc-47d5-b3f8-66d1f74793d3 actualBefore=1.0 actualAfter=0.0 victimHealth=13.16 distance=2.9816005 autonomousTarget=true
+WILD275_NATIVE NORMAL_DEFENSE target=minecraft:slime uuid=ec657c89-7a44-44bc-acc1-5f5a07789591 actualBefore=1.0 actualAfter=0.0 victimHealth=13.16 distance=2.99622 autonomousTarget=true
+WILD275_NATIVE NORMAL_DEFENSE target=minecraft:slime uuid=c8b892e6-4033-4ba5-aa49-89ea1aa3e68c actualBefore=1.0 actualAfter=0.0 victimHealth=13.16 distance=2.5447364 autonomousTarget=true
+WILD275_NATIVE NORMAL_DEFENSE target=minecraft:slime uuid=d92b599c-6446-455e-ae74-f9168089ce6d actualBefore=1.0 actualAfter=0.0 victimHealth=13.16 distance=2.99759 autonomousTarget=true
+WILD275_NATIVE NORMAL_WALK_OBSERVATION phase=shore walkedTicks=737 actualDistance=122.61711777136233 netMax=85.58621384311844 routeIndex=108 defenseHits=23 defenseKills=16 hp=13.16 food=17 survival=true
+WILD275_NATIVE PROGRESS phase=shore elapsed=1400 nativeDayTime=1555540 night=true connected=1 loaded=3578 mobcapState={AMBIENT=>15, CREATURE=>95, WATER_CREATURE=>5, WATER_AMBIENT=>4, UNDERGROUND_WATER_CREATURE=>5, MONSTER=>70} seen=[] hits=[] placement={} positive={}
+WILD275_NATIVE NORMAL_WALK_OBSERVATION phase=shore walkedTicks=737 actualDistance=122.61711777136233 netMax=85.58621384311844 routeIndex=108 defenseHits=23 defenseKills=16 hp=13.16 food=17 survival=true
+WILD275_NATIVE PROGRESS phase=shore elapsed=1500 nativeDayTime=1555640 night=true connected=1 loaded=3578 mobcapState={AMBIENT=>16, CREATURE=>95, WATER_CREATURE=>5, WATER_AMBIENT=>4, UNDERGROUND_WATER_CREATURE=>5, MONSTER=>71} seen=[] hits=[] placement={} positive={}
+WILD275_NATIVE NORMAL_WALK_OBSERVATION phase=shore walkedTicks=737 actualDistance=122.61711777136233 netMax=85.58621384311844 routeIndex=108 defenseHits=23 defenseKills=16 hp=13.16 food=17 survival=true
+WILD275_NATIVE PROGRESS phase=shore elapsed=1600 nativeDayTime=1555740 night=true connected=1 loaded=3578 mobcapState={AMBIENT=>16, CREATURE=>95, WATER_CREATURE=>5, WATER_AMBIENT=>3, UNDERGROUND_WATER_CREATURE=>5, MONSTER=>70} seen=[] hits=[] placement={} positive={}
+WILD275_NATIVE NORMAL_WALK_OBSERVATION phase=shore walkedTicks=737 actualDistance=122.61711777136233 netMax=85.58621384311844 routeIndex=108 defenseHits=23 defenseKills=16 hp=13.16 food=17 survival=true
+WILD275_NATIVE PROGRESS phase=shore elapsed=1700 nativeDayTime=1555840 night=true connected=1 loaded=3578 mobcapState={AMBIENT=>15, CREATURE=>95, WATER_CREATURE=>5, WATER_AMBIENT=>2, UNDERGROUND_WATER_CREATURE=>5, MONSTER=>70} seen=[] hits=[] placement={} positive={}
+WILD275_NATIVE NORMAL_WALK_OBSERVATION phase=shore walkedTicks=737 actualDistance=122.61711777136233 netMax=85.58621384311844 routeIndex=108 defenseHits=23 defenseKills=16 hp=13.16 food=17 survival=true
+WILD275_NATIVE PROGRESS phase=shore elapsed=1800 nativeDayTime=1555940 night=true connected=1 loaded=3578 mobcapState={AMBIENT=>15, CREATURE=>95, WATER_CREATURE=>5, WATER_AMBIENT=>2, UNDERGROUND_WATER_CREATURE=>5, MONSTER=>72} seen=[] hits=[] placement={} positive={}
+WILD275_NATIVE NORMAL_WALK_OBSERVATION phase=shore walkedTicks=737 actualDistance=122.61711777136233 netMax=85.58621384311844 routeIndex=108 defenseHits=23 defenseKills=16 hp=13.16 food=17 survival=true
+WILD275_NATIVE PROGRESS phase=shore elapsed=1900 nativeDayTime=1556040 night=true connected=1 loaded=3578 mobcapState={AMBIENT=>15, CREATURE=>95, WATER_CREATURE=>5, WATER_AMBIENT=>2, UNDERGROUND_WATER_CREATURE=>5, MONSTER=>71} seen=[] hits=[] placement={} positive={}
+WILD275_NATIVE NORMAL_WALK_OBSERVATION phase=shore walkedTicks=737 actualDistance=122.61711777136233 netMax=85.58621384311844 routeIndex=108 defenseHits=23 defenseKills=16 hp=13.16 food=17 survival=true
+WILD275_NATIVE PROGRESS phase=shore elapsed=2000 nativeDayTime=1556140 night=true connected=1 loaded=3578 mobcapState={AMBIENT=>15, CREATURE=>95, WATER_CREATURE=>5, WATER_AMBIENT=>2, UNDERGROUND_WATER_CREATURE=>6, MONSTER=>71} seen=[] hits=[] placement={} positive={}
+WILD275_NATIVE NORMAL_WALK_OBSERVATION phase=shore walkedTicks=737 actualDistance=122.61711777136233 netMax=85.58621384311844 routeIndex=108 defenseHits=23 defenseKills=16 hp=13.16 food=17 survival=true
+WILD275_NATIVE PROGRESS phase=shore elapsed=2100 nativeDayTime=1556240 night=true connected=1 loaded=3578 mobcapState={AMBIENT=>15, CREATURE=>95, WATER_CREATURE=>5, WATER_AMBIENT=>3, UNDERGROUND_WATER_CREATURE=>6, MONSTER=>70} seen=[] hits=[] placement={} positive={}
+WILD275_NATIVE NORMAL_WALK_OBSERVATION phase=shore walkedTicks=737 actualDistance=122.61711777136233 netMax=85.58621384311844 routeIndex=108 defenseHits=23 defenseKills=16 hp=13.16 food=17 survival=true
+WILD275_NATIVE PROGRESS phase=shore elapsed=2200 nativeDayTime=1556340 night=true connected=1 loaded=3578 mobcapState={AMBIENT=>17, CREATURE=>95, WATER_CREATURE=>5, WATER_AMBIENT=>3, UNDERGROUND_WATER_CREATURE=>5, MONSTER=>70} seen=[] hits=[] placement={} positive={}
+WILD275_NATIVE NORMAL_WALK_OBSERVATION phase=shore walkedTicks=737 actualDistance=122.61711777136233 netMax=85.58621384311844 routeIndex=108 defenseHits=23 defenseKills=16 hp=13.16 food=17 survival=true
+WILD275_NATIVE PROGRESS phase=shore elapsed=2300 nativeDayTime=1556440 night=true connected=1 loaded=3578 mobcapState={AMBIENT=>16, CREATURE=>95, WATER_CREATURE=>5, WATER_AMBIENT=>3, UNDERGROUND_WATER_CREATURE=>5, MONSTER=>71} seen=[] hits=[] placement={} positive={}
+WILD275_NATIVE NORMAL_WALK_OBSERVATION phase=shore walkedTicks=737 actualDistance=122.61711777136233 netMax=85.58621384311844 routeIndex=108 defenseHits=23 defenseKills=16 hp=13.16 food=17 survival=true
+WILD275_NATIVE PROGRESS phase=shore elapsed=2400 nativeDayTime=1556540 night=true connected=1 loaded=3578 mobcapState={AMBIENT=>15, CREATURE=>95, WATER_CREATURE=>4, WATER_AMBIENT=>2, UNDERGROUND_WATER_CREATURE=>7, MONSTER=>71} seen=[] hits=[] placement={} positive={}
+WILD275_NATIVE NORMAL_WALK_OBSERVATION phase=shore walkedTicks=737 actualDistance=122.61711777136233 netMax=85.58621384311844 routeIndex=108 defenseHits=23 defenseKills=16 hp=13.16 food=17 survival=true
+WILD275_NATIVE PROGRESS phase=shore elapsed=2500 nativeDayTime=1556640 night=true connected=1 loaded=3578 mobcapState={AMBIENT=>15, CREATURE=>95, WATER_CREATURE=>6, WATER_AMBIENT=>1, UNDERGROUND_WATER_CREATURE=>6, MONSTER=>71} seen=[] hits=[] placement={} positive={}
+WILD275_NATIVE NORMAL_WALK_OBSERVATION phase=shore walkedTicks=737 actualDistance=122.61711777136233 netMax=85.58621384311844 routeIndex=108 defenseHits=23 defenseKills=16 hp=13.16 food=17 survival=true
+WILD275_NATIVE PROGRESS phase=shore elapsed=2600 nativeDayTime=1556740 night=true connected=1 loaded=3578 mobcapState={AMBIENT=>15, CREATURE=>95, WATER_CREATURE=>6, WATER_AMBIENT=>1, UNDERGROUND_WATER_CREATURE=>6, MONSTER=>70} seen=[] hits=[] placement={} positive={}
+WILD275_NATIVE NORMAL_WALK_OBSERVATION phase=shore walkedTicks=737 actualDistance=122.61711777136233 netMax=85.58621384311844 routeIndex=108 defenseHits=23 defenseKills=16 hp=13.16 food=17 survival=true
+WILD275_NATIVE PROGRESS phase=shore elapsed=2700 nativeDayTime=1556840 night=true connected=1 loaded=3578 mobcapState={AMBIENT=>15, CREATURE=>95, WATER_CREATURE=>6, WATER_AMBIENT=>1, UNDERGROUND_WATER_CREATURE=>5, MONSTER=>71} seen=[] hits=[] placement={} positive={}
+WILD275_NATIVE NORMAL_WALK_OBSERVATION phase=shore walkedTicks=737 actualDistance=122.61711777136233 netMax=85.58621384311844 routeIndex=108 defenseHits=23 defenseKills=16 hp=13.16 food=17 survival=true
+WILD275_NATIVE PROGRESS phase=shore elapsed=2800 nativeDayTime=1556940 night=true connected=1 loaded=3578 mobcapState={AMBIENT=>15, CREATURE=>95, WATER_CREATURE=>5, WATER_AMBIENT=>1, UNDERGROUND_WATER_CREATURE=>5, MONSTER=>70} seen=[] hits=[] placement={} positive={}
+WILD275_NATIVE NORMAL_WALK_OBSERVATION phase=shore walkedTicks=737 actualDistance=122.61711777136233 netMax=85.58621384311844 routeIndex=108 defenseHits=23 defenseKills=16 hp=13.16 food=17 survival=true
+WILD275_NATIVE PROGRESS phase=shore elapsed=2900 nativeDayTime=1557040 night=true connected=1 loaded=3578 mobcapState={AMBIENT=>15, CREATURE=>95, WATER_CREATURE=>5, WATER_AMBIENT=>1, UNDERGROUND_WATER_CREATURE=>5, MONSTER=>70} seen=[] hits=[] placement={} positive={}
+WILD275_NATIVE NORMAL_WALK_OBSERVATION phase=shore walkedTicks=737 actualDistance=122.61711777136233 netMax=85.58621384311844 routeIndex=108 defenseHits=23 defenseKills=16 hp=13.16 food=17 survival=true
+WILD275_NATIVE PROGRESS phase=shore elapsed=3000 nativeDayTime=1557140 night=true connected=1 loaded=3578 mobcapState={AMBIENT=>15, CREATURE=>95, WATER_CREATURE=>5, WATER_AMBIENT=>1, UNDERGROUND_WATER_CREATURE=>5, MONSTER=>70} seen=[] hits=[] placement={} positive={}
+WILD275_NATIVE BOUNDED_ORDINARY_WINDOW_END phase=shore elapsed=3000 actualWalkedDistance=122.61711777136233 pathCompleted=true netMax=85.58621384311844 nativeDefenseHits=23 nativeDefenseKills=16 noCapManipulation=true
+WILD275_NATIVE SUMMARY reason=independent cold sites exhausted phaseCount=1 naturalJoined={} attackTargets=[] hit=[] placementChecks={} predicatePassed={} finalize={} joins={} pathIndex=108 pathTotal=108 maxNet=85.58621384311844 defenseHits=23 defenseKills=16 directMode=false directCalls=0 directEligible=0 uniqueSitesVisited=0
+WILD275_NATIVE COMPLETE_FOR_STOP
+[08:00:33] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[08:00:33] [Server thread/INFO] [minecraft/MinecraftServer]: Saving players
+[08:00:33] [Server thread/INFO] [minecraft/MinecraftServer]: Saving worlds
+[08:00:35] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Wild275Synthetic]'/minecraft:overworld
+[08:00:44] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Wild275Synthetic]'/minecraft:the_nether
+[08:00:44] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Wild275Synthetic]'/minecraft:the_end
+[08:00:44] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Wild275Synthetic]'/riftstrata:far_rift
+EXIT 0
+LOG_SHA 9686a51d0ed8b0e14faa4535bbe42ab583eaa2750f451c41e281de5dc69b83c9
+ORIGINAL_DONOR_POST_TREE_UNCHANGED (103, 'bef3629c0d008be1d18b45b7a8d468ee131fa7404fbf1854c65b3766d2677591')

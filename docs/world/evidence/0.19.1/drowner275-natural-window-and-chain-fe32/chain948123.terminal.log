@@ -1,0 +1,223 @@
+ACTUAL_ORIGINAL_FULL_SHORE_ROUTE 1 [-322, 67, 1394] [-322, 67, 1394] horizontalNet 0.0 uniqueDirectedNativePositions 179 directMode True
+ORIGINAL_DONOR_PRE_TREE (297, '22388b3e7aed9a5e1bb21e2f8a8c33cec548a26124d7889b75d8062bf9b7fd50')
+GATE 4009460 4009208
+FOLDER /workspace/scratch/8b668d397669/qa-wildlife-20261223/drowner-shore-fix/runtime-20261223-080102
+PRODUCT_SHA fe32c660456681f7a7caaaa6a1324a0e20caf1e23f4adb8b7aa72ea62b387a46
+PRIVATE_FIXTURE_SHA b57cc1b076802f4fcdb937b9d3eedb0f389611063c49eecd64f28b6eca4a39a2
+RUN ['/workspace/scratch/8b668d397669/qa-common/jdk/jdk-17.0.21.1+2/bin/java', '-Xms256m', '-Xmx1150m', '-XX:ActiveProcessorCount=1', '-Driftwild275qa=true', '-Driftwild275qa.window=3000', '-Driftwild275qa.directChain=true', '-Driftwild275qa.chain=-376,63,1357;-376,63,1358;-375,63,1357;-374,63,1356;-384,63,1368;-380,63,1364;-380,63,1365;-379,63,1364;-384,63,1379;-384,63,1380;-384,63,1387;-383,63,1380;-383,63,1381;-382,63,1380;-382,63,1381;-381,63,1380;-381,63,1381;-381,63,1382;-381,63,1383;-381,63,1384;-380,63,1382;-380,63,1383;-380,63,1384;-380,63,1385;-379,63,1385;-377,63,1385;-377,63,1386;-375,63,1385;-375,63,1386;-374,63,1384;-373,63,1384;-373,63,1385;-369,63,1419;-369,63,1420;-369,63,1421;-369,63,1422;-369,63,1423;-354,63,1372;-353,63,1365;-353,63,1366;-353,63,1367;-353,63,1368;-353,63,1369;-353,63,1372;-353,63,1373;-353,63,1374;-353,63,1375;-364,63,1386;-364,63,1387;-363,63,1386;-363,63,1387;-362,63,1386;-362,63,1387;-361,63,1386;-361,63,1387;-360,63,1386;-360,63,1387;-359,63,1386;-359,63,1387;-358,63,1385;-358,63,1386;-357,63,1385;-357,63,1386;-355,63,1382;-355,63,1383;-354,63,1378;-354,63,1380;-354,63,1382;-354,63,1383;-353,63,1376;-353,63,1377;-353,63,1378;-353,63,1380;-368,63,1418;-368,63,1419;-368,63,1420;-368,63,1421;-368,63,1422;-368,63,1423;-367,63,1417;-367,63,1418;-366,63,1416;-366,63,1417;-365,63,1416;-365,63,1417;-364,63,1416;-364,63,1417;-363,63,1417;-360,63,1417;-359,63,1417;-358,63,1417;-357,63,1417;-356,63,1418;-355,63,1417;-354,63,1417;-353,63,1416;-338,63,1358;-338,63,1359;-337,63,1352;-337,63,1353;-337,63,1354;-337,63,1355;-337,63,1356;-337,63,1357;-339,63,1362;-339,63,1363;-338,63,1360;-338,63,1361;-338,63,1363;-352,63,1415;-352,63,1416;-351,63,1415;-350,63,1414;-350,63,1415;-349,63,1414;-349,63,1415;-348,63,1414;-347,63,1414;-346,63,1414;-345,63,1414;-344,63,1414;-343,63,1414;-343,63,1415;-342,63,1415;-342,63,1416;-341,63,1415;-341,63,1416;-340,63,1416;-340,63,1417;-339,63,1417;-338,63,1417;-337,63,1417;-337,63,1418;-322,63,1343;-321,63,1340;-321,63,1341;-321,63,1343;-336,63,1352;-336,63,1353;-336,63,1354;-334,63,1351;-334,63,1352;-333,63,1350;-333,63,1351;-332,63,1349;-332,63,1350;-331,63,1348;-331,63,1349;-330,63,1348;-330,63,1349;-329,63,1347;-329,63,1348;-328,63,1347;-327,63,1347;-326,63,1347;-325,63,1346;-325,63,1347;-324,63,1345;-324,63,1346;-323,63,1345;-323,63,1346;-336,63,1418;-335,63,1418;-319,63,1420;-318,63,1421;-318,63,1422;-318,63,1423;-297,63,1303;-296,63,1303;-295,63,1302;-294,63,1302;-294,63,1303;-293,63,1302;-292,63,1301;-291,63,1301;-291,63,1302;-290,63,1300;-290,63,1301;-289,63,1300', '-Driftwild275qa.sites=shore,-322,67,1394', '-Driftwild275qa.route=-322,67,1394', '@libraries/net/minecraftforge/forge/1.20.1-47.3.0/unix_args.txt', 'nogui']
+[08:01:25] [Yggdrasil Key Fetcher/ERROR] [mojang/YggdrasilServicesKeyInfo]: Failed to request yggdrasil public key
+[08:02:03] [Server thread/INFO] [minecraft/DedicatedServer]: Done (32.754s)! For help, type "help"
+WILD275_NATIVE TEST_INITIAL_MIDNIGHT_ONLY before=843 after=18000 daylightCycle=true controlledChainMode=true
+WILD275_NATIVE START seed=948123 dayTime=18000 moon=0 spawn=true difficulty=NORMAL window=3000
+WILD275_NATIVE PLAYER_CHUNK_MOVE pos=BlockPos{x=-322, y=67, z=1394} chunk=[-21, 87] entityTicks=false loaded=2938
+WILD275_NATIVE COLD_FULL_SITE phase=shore anchor=BlockPos{x=-322, y=67, z=1394} nativeDayTime=18020 elapsedTick=20 wanted=[drowner] noForceLoad=true
+WILD275_NATIVE FRESH_SPECTATOR_PREFLIGHT phase=shore ticks=50 full=true near=true loaded=3137 spectator=true
+WILD275_NATIVE FRESH_SPECTATOR_PREFLIGHT phase=shore ticks=100 full=true near=true loaded=3137 spectator=true
+WILD275_NATIVE PURE_HABITAT_PREFILTER sampledEvery2Horizontal=true phase=shore actualProductionEligible=[drowner:57] selected=BlockPos{x=-330, y=68, z=1390} score=54 noRandomRuleCall=true noBlocksChanged=true
+WILD275_NATIVE LIVE_DENSITY_NOT_REPOSITIONED selectedHypothetical=BlockPos{x=-330, y=68, z=1390} actualAnchor=BlockPos{x=-322, y=67, z=1394}
+WILD275_NATIVE FRESH_SURVIVAL_START phase=shore beforeCap={CREATURE=>146} anchor=BlockPos{x=-322, y=67, z=1394} actualNaturalDayTime=18140 actualRain=false rainLevel=0.0 skyDarken=11 noEntitiesCleared=true noSpawnRuleChange=true
+WILD275_NATIVE FRESH_SURVIVAL_NATIVE_TICKS phase=shore actualSurvival=true spawnRule=true
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=0 target=BlockPos{x=-322, y=67, z=1394} actual=(-321.5, 67.0, 1394.5) biome=savanna health=20.0
+WILD275_NATIVE DIRECT_SITE idx=1 pos=BlockPos{x=-376, y=63, z=1357} loaded=false distanceSq=4301.0 habitat=false member=false vanillaPosition=false sky=false
+WILD275_NATIVE DIRECT_SITE idx=2 pos=BlockPos{x=-376, y=63, z=1358} loaded=false distanceSq=4228.0 habitat=false member=false vanillaPosition=false sky=false
+WILD275_NATIVE DIRECT_SITE idx=3 pos=BlockPos{x=-375, y=63, z=1357} loaded=false distanceSq=4194.0 habitat=false member=false vanillaPosition=false sky=false
+WILD275_NATIVE NORMAL_WALK_OBSERVATION phase=shore walkedTicks=0 actualDistance=0.0 netMax=0.0 routeIndex=1 defenseHits=0 defenseKills=0 hp=20.0 food=20 survival=true
+WILD275_NATIVE PROGRESS phase=shore elapsed=100 nativeDayTime=18240 night=true connected=1 loaded=3297 mobcapState={CREATURE=>155, AMBIENT=>15, MONSTER=>9, UNDERGROUND_WATER_CREATURE=>8, WATER_CREATURE=>3} seen=[] hits=[] placement={} positive={}
+WILD275_NATIVE DIRECT_SITE idx=4 pos=BlockPos{x=-374, y=63, z=1356} loaded=false distanceSq=4164.0 habitat=false member=false vanillaPosition=false sky=false
+WILD275_NATIVE DIRECT_SITE idx=5 pos=BlockPos{x=-384, y=63, z=1368} loaded=false distanceSq=4536.0 habitat=false member=false vanillaPosition=false sky=false
+WILD275_NATIVE DIRECT_SITE idx=6 pos=BlockPos{x=-380, y=63, z=1364} loaded=false distanceSq=4280.0 habitat=false member=false vanillaPosition=false sky=false
+WILD275_NATIVE DIRECT_SITE idx=7 pos=BlockPos{x=-380, y=63, z=1365} loaded=false distanceSq=4221.0 habitat=false member=false vanillaPosition=false sky=false
+WILD275_NATIVE DIRECT_SITE idx=8 pos=BlockPos{x=-379, y=63, z=1364} loaded=false distanceSq=4165.0 habitat=false member=false vanillaPosition=false sky=false
+WILD275_NATIVE DIRECT_SITE idx=9 pos=BlockPos{x=-384, y=63, z=1379} loaded=false distanceSq=4085.0 habitat=false member=false vanillaPosition=false sky=false
+WILD275_NATIVE DIRECT_SITE idx=10 pos=BlockPos{x=-384, y=63, z=1380} loaded=false distanceSq=4056.0 habitat=false member=false vanillaPosition=false sky=false
+WILD275_NATIVE DIRECT_SITE idx=11 pos=BlockPos{x=-384, y=63, z=1387} loaded=false distanceSq=3909.0 habitat=false member=false vanillaPosition=false sky=false
+WILD275_NATIVE DIRECT_SITE idx=12 pos=BlockPos{x=-383, y=63, z=1380} loaded=false distanceSq=3933.0 habitat=false member=false vanillaPosition=false sky=false
+WILD275_NATIVE DIRECT_SITE idx=13 pos=BlockPos{x=-383, y=63, z=1381} loaded=false distanceSq=3906.0 habitat=false member=false vanillaPosition=false sky=false
+WILD275_NATIVE DIRECT_SITE idx=14 pos=BlockPos{x=-382, y=63, z=1380} loaded=false distanceSq=3812.0 habitat=false member=false vanillaPosition=false sky=false
+WILD275_NATIVE DIRECT_SITE idx=15 pos=BlockPos{x=-382, y=63, z=1381} loaded=false distanceSq=3785.0 habitat=false member=false vanillaPosition=false sky=false
+WILD275_NATIVE DIRECT_SITE idx=16 pos=BlockPos{x=-381, y=63, z=1380} loaded=false distanceSq=3693.0 habitat=false member=false vanillaPosition=false sky=false
+WILD275_NATIVE DIRECT_SITE idx=17 pos=BlockPos{x=-381, y=63, z=1381} loaded=false distanceSq=3666.0 habitat=false member=false vanillaPosition=false sky=false
+WILD275_NATIVE DIRECT_SITE idx=18 pos=BlockPos{x=-381, y=63, z=1382} loaded=false distanceSq=3641.0 habitat=false member=false vanillaPosition=false sky=false
+WILD275_NATIVE DIRECT_SITE idx=19 pos=BlockPos{x=-381, y=63, z=1383} loaded=false distanceSq=3618.0 habitat=false member=false vanillaPosition=false sky=false
+WILD275_NATIVE DIRECT_SITE idx=20 pos=BlockPos{x=-381, y=63, z=1384} loaded=false distanceSq=3597.0 habitat=false member=false vanillaPosition=false sky=false
+WILD275_NATIVE DIRECT_SITE idx=21 pos=BlockPos{x=-380, y=63, z=1382} loaded=false distanceSq=3524.0 habitat=false member=false vanillaPosition=false sky=false
+WILD275_NATIVE DIRECT_SITE idx=22 pos=BlockPos{x=-380, y=63, z=1383} loaded=false distanceSq=3501.0 habitat=false member=false vanillaPosition=false sky=false
+WILD275_NATIVE DIRECT_SITE idx=23 pos=BlockPos{x=-380, y=63, z=1384} loaded=false distanceSq=3480.0 habitat=false member=false vanillaPosition=false sky=false
+WILD275_NATIVE DIRECT_SITE idx=24 pos=BlockPos{x=-380, y=63, z=1385} loaded=false distanceSq=3461.0 habitat=false member=false vanillaPosition=false sky=false
+WILD275_NATIVE DIRECT_SITE idx=25 pos=BlockPos{x=-379, y=63, z=1385} loaded=false distanceSq=3346.0 habitat=false member=false vanillaPosition=false sky=false
+WILD275_NATIVE DIRECT_SITE idx=26 pos=BlockPos{x=-377, y=63, z=1385} loaded=false distanceSq=3122.0 habitat=false member=false vanillaPosition=false sky=false
+WILD275_NATIVE DIRECT_SITE idx=27 pos=BlockPos{x=-377, y=63, z=1386} loaded=false distanceSq=3105.0 habitat=false member=false vanillaPosition=false sky=false
+WILD275_NATIVE DIRECT_SITE idx=28 pos=BlockPos{x=-375, y=63, z=1385} loaded=false distanceSq=2906.0 habitat=false member=false vanillaPosition=false sky=false
+WILD275_NATIVE DIRECT_SITE idx=29 pos=BlockPos{x=-375, y=63, z=1386} loaded=false distanceSq=2889.0 habitat=false member=false vanillaPosition=false sky=false
+WILD275_NATIVE DIRECT_SITE idx=30 pos=BlockPos{x=-374, y=63, z=1384} loaded=false distanceSq=2820.0 habitat=false member=false vanillaPosition=false sky=false
+WILD275_NATIVE DIRECT_SITE idx=31 pos=BlockPos{x=-373, y=63, z=1384} loaded=false distanceSq=2717.0 habitat=false member=false vanillaPosition=false sky=false
+WILD275_NATIVE DIRECT_SITE idx=32 pos=BlockPos{x=-373, y=63, z=1385} loaded=false distanceSq=2698.0 habitat=false member=false vanillaPosition=false sky=false
+WILD275_NATIVE DIRECT_SITE idx=33 pos=BlockPos{x=-369, y=63, z=1419} loaded=false distanceSq=2850.0 habitat=false member=false vanillaPosition=false sky=false
+WILD275_NATIVE DIRECT_SITE idx=34 pos=BlockPos{x=-369, y=63, z=1420} loaded=false distanceSq=2901.0 habitat=false member=false vanillaPosition=false sky=false
+WILD275_NATIVE DIRECT_SITE idx=35 pos=BlockPos{x=-369, y=63, z=1421} loaded=false distanceSq=2954.0 habitat=false member=false vanillaPosition=false sky=false
+WILD275_NATIVE DIRECT_SITE idx=36 pos=BlockPos{x=-369, y=63, z=1422} loaded=false distanceSq=3009.0 habitat=false member=false vanillaPosition=false sky=false
+WILD275_NATIVE DIRECT_SITE idx=37 pos=BlockPos{x=-369, y=63, z=1423} loaded=false distanceSq=3066.0 habitat=false member=false vanillaPosition=false sky=false
+WILD275_NATIVE DIRECT_SITE idx=38 pos=BlockPos{x=-354, y=63, z=1372} loaded=true distanceSq=1524.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=39 pos=BlockPos{x=-353, y=63, z=1365} loaded=true distanceSq=1818.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=40 pos=BlockPos{x=-353, y=63, z=1366} loaded=true distanceSq=1761.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=41 pos=BlockPos{x=-353, y=63, z=1367} loaded=true distanceSq=1706.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=42 pos=BlockPos{x=-353, y=63, z=1368} loaded=true distanceSq=1653.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=43 pos=BlockPos{x=-353, y=63, z=1369} loaded=true distanceSq=1602.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=44 pos=BlockPos{x=-353, y=63, z=1372} loaded=true distanceSq=1461.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=45 pos=BlockPos{x=-353, y=63, z=1373} loaded=true distanceSq=1418.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=46 pos=BlockPos{x=-353, y=63, z=1374} loaded=true distanceSq=1377.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=47 pos=BlockPos{x=-353, y=63, z=1375} loaded=true distanceSq=1338.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=48 pos=BlockPos{x=-364, y=63, z=1386} loaded=true distanceSq=1844.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=49 pos=BlockPos{x=-364, y=63, z=1387} loaded=true distanceSq=1829.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=50 pos=BlockPos{x=-363, y=63, z=1386} loaded=true distanceSq=1761.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=51 pos=BlockPos{x=-363, y=63, z=1387} loaded=true distanceSq=1746.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=52 pos=BlockPos{x=-362, y=63, z=1386} loaded=true distanceSq=1680.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=53 pos=BlockPos{x=-362, y=63, z=1387} loaded=true distanceSq=1665.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=54 pos=BlockPos{x=-361, y=63, z=1386} loaded=true distanceSq=1601.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=55 pos=BlockPos{x=-361, y=63, z=1387} loaded=true distanceSq=1586.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=56 pos=BlockPos{x=-360, y=63, z=1386} loaded=true distanceSq=1524.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=57 pos=BlockPos{x=-360, y=63, z=1387} loaded=true distanceSq=1509.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=58 pos=BlockPos{x=-359, y=63, z=1386} loaded=true distanceSq=1449.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=59 pos=BlockPos{x=-359, y=63, z=1387} loaded=true distanceSq=1434.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=60 pos=BlockPos{x=-358, y=63, z=1385} loaded=true distanceSq=1393.0 habitat=true member=false vanillaPosition=false sky=true
+WILD275_NATIVE DIRECT_SITE idx=61 pos=BlockPos{x=-358, y=63, z=1386} loaded=true distanceSq=1376.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=62 pos=BlockPos{x=-357, y=63, z=1385} loaded=true distanceSq=1322.0 habitat=true member=false vanillaPosition=false sky=true
+WILD275_NATIVE DIRECT_SITE idx=63 pos=BlockPos{x=-357, y=63, z=1386} loaded=true distanceSq=1305.0 habitat=true member=false vanillaPosition=false sky=true
+WILD275_NATIVE NORMAL_WALK_OBSERVATION phase=shore walkedTicks=0 actualDistance=0.0 netMax=0.0 routeIndex=1 defenseHits=0 defenseKills=0 hp=20.0 food=20 survival=true
+WILD275_NATIVE PROGRESS phase=shore elapsed=200 nativeDayTime=18340 night=true connected=1 loaded=3391 mobcapState={CREATURE=>161, AMBIENT=>19, MONSTER=>65, UNDERGROUND_WATER_CREATURE=>10, WATER_CREATURE=>8} seen=[] hits=[] placement={} positive={}
+WILD275_NATIVE DIRECT_SITE idx=64 pos=BlockPos{x=-355, y=63, z=1382} loaded=true distanceSq=1249.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=65 pos=BlockPos{x=-355, y=63, z=1383} loaded=true distanceSq=1226.0 habitat=true member=false vanillaPosition=false sky=true
+WILD275_NATIVE DIRECT_SITE idx=66 pos=BlockPos{x=-354, y=63, z=1378} loaded=true distanceSq=1296.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=67 pos=BlockPos{x=-354, y=63, z=1380} loaded=true distanceSq=1236.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=68 pos=BlockPos{x=-354, y=63, z=1382} loaded=true distanceSq=1184.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=69 pos=BlockPos{x=-354, y=63, z=1383} loaded=true distanceSq=1161.0 habitat=true member=false vanillaPosition=false sky=true
+WILD275_NATIVE DIRECT_SITE idx=70 pos=BlockPos{x=-353, y=63, z=1376} loaded=true distanceSq=1301.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=71 pos=BlockPos{x=-353, y=63, z=1377} loaded=true distanceSq=1266.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=72 pos=BlockPos{x=-353, y=63, z=1378} loaded=true distanceSq=1233.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=73 pos=BlockPos{x=-353, y=63, z=1380} loaded=true distanceSq=1173.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=74 pos=BlockPos{x=-368, y=63, z=1418} loaded=true distanceSq=2708.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=75 pos=BlockPos{x=-368, y=63, z=1419} loaded=true distanceSq=2757.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=76 pos=BlockPos{x=-368, y=63, z=1420} loaded=true distanceSq=2808.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=77 pos=BlockPos{x=-368, y=63, z=1421} loaded=true distanceSq=2861.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=78 pos=BlockPos{x=-368, y=63, z=1422} loaded=true distanceSq=2916.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=79 pos=BlockPos{x=-368, y=63, z=1423} loaded=true distanceSq=2973.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=80 pos=BlockPos{x=-367, y=63, z=1417} loaded=true distanceSq=2570.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=81 pos=BlockPos{x=-367, y=63, z=1418} loaded=true distanceSq=2617.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=82 pos=BlockPos{x=-366, y=63, z=1416} loaded=true distanceSq=2436.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=83 pos=BlockPos{x=-366, y=63, z=1417} loaded=true distanceSq=2481.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=84 pos=BlockPos{x=-365, y=63, z=1416} loaded=true distanceSq=2349.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=85 pos=BlockPos{x=-365, y=63, z=1417} loaded=true distanceSq=2394.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=86 pos=BlockPos{x=-364, y=63, z=1416} loaded=true distanceSq=2264.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=87 pos=BlockPos{x=-364, y=63, z=1417} loaded=true distanceSq=2309.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=88 pos=BlockPos{x=-363, y=63, z=1417} loaded=true distanceSq=2226.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=89 pos=BlockPos{x=-360, y=63, z=1417} loaded=true distanceSq=1989.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=90 pos=BlockPos{x=-359, y=63, z=1417} loaded=true distanceSq=1914.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=91 pos=BlockPos{x=-358, y=63, z=1417} loaded=true distanceSq=1841.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=92 pos=BlockPos{x=-357, y=63, z=1417} loaded=true distanceSq=1770.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=93 pos=BlockPos{x=-356, y=63, z=1418} loaded=true distanceSq=1748.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=94 pos=BlockPos{x=-355, y=63, z=1417} loaded=true distanceSq=1634.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=95 pos=BlockPos{x=-354, y=63, z=1417} loaded=true distanceSq=1569.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=96 pos=BlockPos{x=-353, y=63, z=1416} loaded=true distanceSq=1461.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=97 pos=BlockPos{x=-338, y=63, z=1358} loaded=false distanceSq=1568.0 habitat=false member=false vanillaPosition=false sky=false
+WILD275_NATIVE DIRECT_SITE idx=98 pos=BlockPos{x=-338, y=63, z=1359} loaded=false distanceSq=1497.0 habitat=false member=false vanillaPosition=false sky=false
+WILD275_NATIVE DIRECT_SITE idx=99 pos=BlockPos{x=-337, y=63, z=1352} loaded=false distanceSq=2005.0 habitat=false member=false vanillaPosition=false sky=false
+WILD275_NATIVE DIRECT_SITE idx=100 pos=BlockPos{x=-337, y=63, z=1353} loaded=false distanceSq=1922.0 habitat=false member=false vanillaPosition=false sky=false
+WILD275_NATIVE DIRECT_SITE idx=101 pos=BlockPos{x=-337, y=63, z=1354} loaded=false distanceSq=1841.0 habitat=false member=false vanillaPosition=false sky=false
+WILD275_NATIVE DIRECT_SITE idx=102 pos=BlockPos{x=-337, y=63, z=1355} loaded=false distanceSq=1762.0 habitat=false member=false vanillaPosition=false sky=false
+WILD275_NATIVE DIRECT_SITE idx=103 pos=BlockPos{x=-337, y=63, z=1356} loaded=false distanceSq=1685.0 habitat=false member=false vanillaPosition=false sky=false
+WILD275_NATIVE DIRECT_SITE idx=104 pos=BlockPos{x=-337, y=63, z=1357} loaded=false distanceSq=1610.0 habitat=false member=false vanillaPosition=false sky=false
+WILD275_NATIVE DIRECT_SITE idx=105 pos=BlockPos{x=-339, y=63, z=1362} loaded=true distanceSq=1329.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=106 pos=BlockPos{x=-339, y=63, z=1363} loaded=true distanceSq=1266.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=107 pos=BlockPos{x=-338, y=63, z=1360} loaded=true distanceSq=1428.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=108 pos=BlockPos{x=-338, y=63, z=1361} loaded=true distanceSq=1361.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=109 pos=BlockPos{x=-338, y=63, z=1363} loaded=true distanceSq=1233.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=110 pos=BlockPos{x=-352, y=63, z=1415} loaded=true distanceSq=1357.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=111 pos=BlockPos{x=-352, y=63, z=1416} loaded=true distanceSq=1400.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=112 pos=BlockPos{x=-351, y=63, z=1415} loaded=true distanceSq=1298.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=113 pos=BlockPos{x=-350, y=63, z=1414} loaded=true distanceSq=1200.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=114 pos=BlockPos{x=-350, y=63, z=1415} loaded=true distanceSq=1241.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=115 pos=BlockPos{x=-349, y=63, z=1414} loaded=true distanceSq=1145.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=116 pos=BlockPos{x=-349, y=63, z=1415} loaded=true distanceSq=1186.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=117 pos=BlockPos{x=-348, y=63, z=1414} loaded=true distanceSq=1092.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=118 pos=BlockPos{x=-347, y=63, z=1414} loaded=true distanceSq=1041.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=119 pos=BlockPos{x=-346, y=63, z=1414} loaded=true distanceSq=992.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=120 pos=BlockPos{x=-345, y=63, z=1414} loaded=true distanceSq=945.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=121 pos=BlockPos{x=-344, y=63, z=1414} loaded=true distanceSq=900.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=122 pos=BlockPos{x=-343, y=63, z=1414} loaded=true distanceSq=857.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=123 pos=BlockPos{x=-343, y=63, z=1415} loaded=true distanceSq=898.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE NORMAL_WALK_OBSERVATION phase=shore walkedTicks=0 actualDistance=0.0 netMax=0.0 routeIndex=1 defenseHits=0 defenseKills=0 hp=20.0 food=20 survival=true
+WILD275_NATIVE PROGRESS phase=shore elapsed=300 nativeDayTime=18440 night=true connected=1 loaded=3427 mobcapState={CREATURE=>161, AMBIENT=>22, MONSTER=>89, UNDERGROUND_WATER_CREATURE=>11, WATER_CREATURE=>10} seen=[] hits=[] placement={} positive={}
+WILD275_NATIVE DIRECT_SITE idx=124 pos=BlockPos{x=-342, y=63, z=1415} loaded=true distanceSq=857.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=125 pos=BlockPos{x=-342, y=63, z=1416} loaded=true distanceSq=900.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=126 pos=BlockPos{x=-341, y=63, z=1415} loaded=true distanceSq=818.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=127 pos=BlockPos{x=-341, y=63, z=1416} loaded=true distanceSq=861.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=128 pos=BlockPos{x=-340, y=63, z=1416} loaded=true distanceSq=824.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=129 pos=BlockPos{x=-340, y=63, z=1417} loaded=true distanceSq=869.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=130 pos=BlockPos{x=-339, y=63, z=1417} loaded=true distanceSq=834.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=131 pos=BlockPos{x=-338, y=63, z=1417} loaded=true distanceSq=801.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=132 pos=BlockPos{x=-337, y=63, z=1417} loaded=true distanceSq=770.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=133 pos=BlockPos{x=-337, y=63, z=1418} loaded=true distanceSq=817.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=134 pos=BlockPos{x=-322, y=63, z=1343} loaded=false distanceSq=2617.0 habitat=false member=false vanillaPosition=false sky=false
+WILD275_NATIVE DIRECT_SITE idx=135 pos=BlockPos{x=-321, y=63, z=1340} loaded=false distanceSq=2933.0 habitat=false member=false vanillaPosition=false sky=false
+WILD275_NATIVE NORMAL_DEFENSE target=minecraft:zombie uuid=f47061d8-713a-4eb7-a92e-cc7d2c7a9bc1 actualBefore=20.0 actualAfter=14.096 victimHealth=20.0 distance=2.9906979 autonomousTarget=true
+WILD275_NATIVE DIRECT_SITE idx=136 pos=BlockPos{x=-321, y=63, z=1341} loaded=false distanceSq=2826.0 habitat=false member=false vanillaPosition=false sky=false
+WILD275_NATIVE DIRECT_SITE idx=137 pos=BlockPos{x=-321, y=63, z=1343} loaded=false distanceSq=2618.0 habitat=false member=false vanillaPosition=false sky=false
+WILD275_NATIVE DIRECT_SITE idx=138 pos=BlockPos{x=-336, y=63, z=1352} loaded=true distanceSq=1976.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=139 pos=BlockPos{x=-336, y=63, z=1353} loaded=true distanceSq=1893.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=140 pos=BlockPos{x=-336, y=63, z=1354} loaded=true distanceSq=1812.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=141 pos=BlockPos{x=-334, y=63, z=1351} loaded=true distanceSq=2009.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=142 pos=BlockPos{x=-334, y=63, z=1352} loaded=true distanceSq=1924.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=143 pos=BlockPos{x=-333, y=63, z=1350} loaded=true distanceSq=2073.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=144 pos=BlockPos{x=-333, y=63, z=1351} loaded=true distanceSq=1986.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=145 pos=BlockPos{x=-332, y=63, z=1349} loaded=true distanceSq=2141.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=146 pos=BlockPos{x=-332, y=63, z=1350} loaded=true distanceSq=2052.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=147 pos=BlockPos{x=-331, y=63, z=1348} loaded=true distanceSq=2213.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=148 pos=BlockPos{x=-331, y=63, z=1349} loaded=true distanceSq=2122.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=149 pos=BlockPos{x=-330, y=63, z=1348} loaded=true distanceSq=2196.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=150 pos=BlockPos{x=-330, y=63, z=1349} loaded=true distanceSq=2105.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE NORMAL_DEFENSE target=minecraft:zombie uuid=f47061d8-713a-4eb7-a92e-cc7d2c7a9bc1 actualBefore=14.096 actualAfter=8.191999 victimHealth=20.0 distance=2.980199 autonomousTarget=true
+WILD275_NATIVE DIRECT_SITE idx=151 pos=BlockPos{x=-329, y=63, z=1347} loaded=true distanceSq=2274.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=152 pos=BlockPos{x=-329, y=63, z=1348} loaded=true distanceSq=2181.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=153 pos=BlockPos{x=-328, y=63, z=1347} loaded=true distanceSq=2261.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=154 pos=BlockPos{x=-327, y=63, z=1347} loaded=true distanceSq=2250.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=155 pos=BlockPos{x=-326, y=63, z=1347} loaded=true distanceSq=2241.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=156 pos=BlockPos{x=-325, y=63, z=1346} loaded=true distanceSq=2329.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=157 pos=BlockPos{x=-325, y=63, z=1347} loaded=true distanceSq=2234.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=158 pos=BlockPos{x=-324, y=63, z=1345} loaded=true distanceSq=2421.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=159 pos=BlockPos{x=-324, y=63, z=1346} loaded=true distanceSq=2324.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=160 pos=BlockPos{x=-323, y=63, z=1345} loaded=true distanceSq=2418.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=161 pos=BlockPos{x=-323, y=63, z=1346} loaded=true distanceSq=2321.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=162 pos=BlockPos{x=-336, y=63, z=1418} loaded=true distanceSq=788.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=163 pos=BlockPos{x=-335, y=63, z=1418} loaded=true distanceSq=761.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=164 pos=BlockPos{x=-319, y=63, z=1420} loaded=true distanceSq=701.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=165 pos=BlockPos{x=-318, y=63, z=1421} loaded=true distanceSq=761.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE NORMAL_DEFENSE target=minecraft:zombie uuid=f47061d8-713a-4eb7-a92e-cc7d2c7a9bc1 actualBefore=8.191999 actualAfter=2.2879992 victimHealth=20.0 distance=2.9405825 autonomousTarget=true
+WILD275_NATIVE DIRECT_SITE idx=166 pos=BlockPos{x=-318, y=63, z=1422} loaded=true distanceSq=816.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=167 pos=BlockPos{x=-318, y=63, z=1423} loaded=true distanceSq=873.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=168 pos=BlockPos{x=-297, y=63, z=1303} loaded=false distanceSq=8922.0 habitat=false member=false vanillaPosition=false sky=false
+WILD275_NATIVE DIRECT_SITE idx=169 pos=BlockPos{x=-296, y=63, z=1303} loaded=false distanceSq=8973.0 habitat=false member=false vanillaPosition=false sky=false
+WILD275_NATIVE DIRECT_SITE idx=170 pos=BlockPos{x=-295, y=63, z=1302} loaded=false distanceSq=9209.0 habitat=false member=false vanillaPosition=false sky=false
+WILD275_NATIVE DIRECT_SITE idx=171 pos=BlockPos{x=-294, y=63, z=1302} loaded=false distanceSq=9264.0 habitat=false member=false vanillaPosition=false sky=false
+WILD275_NATIVE DIRECT_SITE idx=172 pos=BlockPos{x=-294, y=63, z=1303} loaded=false distanceSq=9081.0 habitat=false member=false vanillaPosition=false sky=false
+WILD275_NATIVE DIRECT_SITE idx=173 pos=BlockPos{x=-293, y=63, z=1302} loaded=false distanceSq=9321.0 habitat=false member=false vanillaPosition=false sky=false
+WILD275_NATIVE DIRECT_SITE idx=174 pos=BlockPos{x=-292, y=63, z=1301} loaded=false distanceSq=9565.0 habitat=false member=false vanillaPosition=false sky=false
+WILD275_NATIVE DIRECT_SITE idx=175 pos=BlockPos{x=-291, y=63, z=1301} loaded=false distanceSq=9626.0 habitat=false member=false vanillaPosition=false sky=false
+WILD275_NATIVE DIRECT_SITE idx=176 pos=BlockPos{x=-291, y=63, z=1302} loaded=false distanceSq=9441.0 habitat=false member=false vanillaPosition=false sky=false
+WILD275_NATIVE DIRECT_SITE idx=177 pos=BlockPos{x=-290, y=63, z=1300} loaded=false distanceSq=9876.0 habitat=false member=false vanillaPosition=false sky=false
+WILD275_NATIVE NORMAL_DEFENSE target=minecraft:zombie uuid=f47061d8-713a-4eb7-a92e-cc7d2c7a9bc1 actualBefore=2.2879992 actualAfter=0.0 victimHealth=20.0 distance=2.898028 autonomousTarget=true
+WILD275_NATIVE DIRECT_SITE idx=178 pos=BlockPos{x=-290, y=63, z=1301} loaded=false distanceSq=9689.0 habitat=false member=false vanillaPosition=false sky=false
+WILD275_NATIVE DIRECT_SITE idx=179 pos=BlockPos{x=-289, y=63, z=1300} loaded=false distanceSq=9941.0 habitat=false member=false vanillaPosition=false sky=false
+WILD275_NATIVE NORMAL_WALK_OBSERVATION phase=shore walkedTicks=0 actualDistance=0.0 netMax=0.0 routeIndex=1 defenseHits=4 defenseKills=1 hp=20.0 food=20 survival=true
+WILD275_NATIVE PROGRESS phase=shore elapsed=400 nativeDayTime=18540 night=true connected=1 loaded=3494 mobcapState={CREATURE=>160, WATER_AMBIENT=>27, AMBIENT=>23, MONSTER=>94, UNDERGROUND_WATER_CREATURE=>11, WATER_CREATURE=>10} seen=[] hits=[] placement={} positive={}
+WILD275_NATIVE SUMMARY reason=unique direct native terrain sites exhausted phaseCount=1 naturalJoined={} attackTargets=[] hit=[] placementChecks={} predicatePassed={} finalize={} joins={} pathIndex=1 pathTotal=1 maxNet=0.0 defenseHits=4 defenseKills=1 directMode=true directCalls=113 directEligible=113 uniqueSitesVisited=179
+WILD275_NATIVE COMPLETE_FOR_STOP
+[08:02:47] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[08:02:47] [Server thread/INFO] [minecraft/MinecraftServer]: Saving players
+[08:02:47] [Server thread/INFO] [minecraft/MinecraftServer]: Saving worlds
+[08:02:51] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Wild275Synthetic]'/minecraft:overworld
+[08:02:56] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Wild275Synthetic]'/riftstrata:far_rift
+[08:02:56] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Wild275Synthetic]'/minecraft:the_end
+[08:02:56] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Wild275Synthetic]'/minecraft:the_nether
+EXIT 0
+LOG_SHA 7e4bb933480706f454f76f142908394c077350e5ed378311d6880c4de0d157eb
+ORIGINAL_DONOR_POST_TREE_UNCHANGED (297, '22388b3e7aed9a5e1bb21e2f8a8c33cec548a26124d7889b75d8062bf9b7fd50')

@@ -1,0 +1,404 @@
+2026-12-23 08:01:06,070 main WARN Advanced terminal features are not available in this environment
+[08:01:06] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeserver, --fml.forgeVersion, 47.3.0, --fml.mcVersion, 1.20.1, --fml.forgeGroup, net.minecraftforge, --fml.mcpVersion, 20230612.114412, nogui]
+[08:01:06] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher 10.0.9+10.0.9+main.dcd20f30 starting: java version 17.0.21.1 by Eclipse Adoptium; OS Linux arch amd64 version 6.18.64
+[08:01:06] [main/WARN] [ne.mi.fm.lo.FMLConfig/CORE]: Configuration file /workspace/scratch/8b668d397669/qa-wildlife-20261223/drowner-shore-fix/runtime-20261223-080102/config/fml.toml is not correct. Correcting
+[08:01:06] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowSkipGLVersions] was corrected from null to []
+[08:01:06] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowSquir] was corrected from null to false
+[08:01:06] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowShowCPU] was corrected from null to false
+[08:01:06] [main/INFO] [ne.mi.fm.lo.ImmediateWindowHandler/]: ImmediateWindowProvider not loading because launch target is forgeserver
+[08:01:06] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.5 Source=union:/workspace/scratch/8b668d397669/qa-wildlife-20261223/drowner-shore-fix/runtime-20261223-080102/libraries/org/spongepowered/mixin/0.8.5/mixin-0.8.5.jar%2365!/ Service=ModLauncher Env=SERVER
+[08:01:06] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /workspace/scratch/8b668d397669/qa-wildlife-20261223/drowner-shore-fix/runtime-20261223-080102/libraries/net/minecraftforge/fmlcore/1.20.1-47.3.0/fmlcore-1.20.1-47.3.0.jar is missing mods.toml file
+[08:01:06] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /workspace/scratch/8b668d397669/qa-wildlife-20261223/drowner-shore-fix/runtime-20261223-080102/libraries/net/minecraftforge/javafmllanguage/1.20.1-47.3.0/javafmllanguage-1.20.1-47.3.0.jar is missing mods.toml file
+[08:01:06] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /workspace/scratch/8b668d397669/qa-wildlife-20261223/drowner-shore-fix/runtime-20261223-080102/libraries/net/minecraftforge/lowcodelanguage/1.20.1-47.3.0/lowcodelanguage-1.20.1-47.3.0.jar is missing mods.toml file
+[08:01:07] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /workspace/scratch/8b668d397669/qa-wildlife-20261223/drowner-shore-fix/runtime-20261223-080102/libraries/net/minecraftforge/mclanguage/1.20.1-47.3.0/mclanguage-1.20.1-47.3.0.jar is missing mods.toml file
+[08:01:07] [main/INFO] [ne.mi.fm.lo.mo.JarInJarDependencyLocator/]: Found 2 dependencies adding them to mods collection
+[08:01:09] [main/INFO] [mixin/]: Compatibility level set to JAVA_17
+[08:01:09] [main/INFO] [cp.mo.mo.LaunchServiceHandler/MODLAUNCHER]: Launching target 'forgeserver' with arguments [nogui]
+[08:01:21] [modloading-worker-0/INFO] [ne.mi.co.ForgeMod/FORGEMOD]: Forge mod loading, version 47.3.0, for MC 1.20.1 with MCP 20230612.114412
+[08:01:21] [modloading-worker-0/INFO] [ne.mi.co.MinecraftForge/FORGE]: MinecraftForge v47.3.0 Initialized
+[08:01:24] [Forge Version Check/INFO] [ne.mi.fm.VersionChecker/]: [forge] Starting version check at https://files.minecraftforge.net/net/minecraftforge/forge/promotions_slim.json
+[08:01:25] [Forge Version Check/WARN] [ne.mi.fm.VersionChecker/]: Failed to process update information
+java.net.ConnectException: null
+	at jdk.internal.net.http.HttpClientImpl.send(HttpClientImpl.java:900) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientFacade.send(HttpClientFacade.java:133) ~[java.net.http:?] {}
+	at net.minecraftforge.fml.VersionChecker$1.openUrlString(VersionChecker.java:139) ~[fmlcore-1.20.1-47.3.0.jar%23106!/:?] {}
+	at net.minecraftforge.fml.VersionChecker$1.process(VersionChecker.java:177) ~[fmlcore-1.20.1-47.3.0.jar%23106!/:?] {}
+	at java.lang.Iterable.forEach(Iterable.java:75) ~[?:?] {}
+	at net.minecraftforge.fml.VersionChecker$1.run(VersionChecker.java:114) ~[fmlcore-1.20.1-47.3.0.jar%23106!/:?] {}
+Caused by: java.net.ConnectException
+	at jdk.internal.net.http.common.Utils.toConnectException(Utils.java:1107) ~[java.net.http:?] {}
+	at jdk.internal.net.http.PlainHttpConnection.connectAsync(PlainHttpConnection.java:203) ~[java.net.http:?] {}
+	at jdk.internal.net.http.AsyncSSLConnection.connectAsync(AsyncSSLConnection.java:56) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Http2Connection.createAsync(Http2Connection.java:450) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Http2ClientImpl.getConnectionFor(Http2ClientImpl.java:133) ~[java.net.http:?] {}
+	at jdk.internal.net.http.ExchangeImpl.get(ExchangeImpl.java:98) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.establishExchange(Exchange.java:374) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsyncImpl0(Exchange.java:567) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsyncImpl(Exchange.java:411) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsync(Exchange.java:403) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsyncImpl(MultiExchange.java:431) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.lambda$responseAsyncImpl$7(MultiExchange.java:473) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture.uniHandle(CompletableFuture.java:934) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.uniHandleStage(CompletableFuture.java:950) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.handle(CompletableFuture.java:2340) ~[?:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsyncImpl(MultiExchange.java:463) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.lambda$responseAsync0$2(MultiExchange.java:351) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture$UniCompose.tryFire(CompletableFuture.java:1150) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.postComplete(CompletableFuture.java:510) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1773) ~[?:?] {}
+	at jdk.internal.net.http.HttpClientImpl$DelegatingExecutor.execute(HttpClientImpl.java:174) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture.completeAsync(CompletableFuture.java:2673) ~[?:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsync(MultiExchange.java:304) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientImpl.sendAsync(HttpClientImpl.java:991) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientImpl.send(HttpClientImpl.java:878) ~[java.net.http:?] {}
+	... 5 more
+Caused by: java.nio.channels.UnresolvedAddressException
+	at sun.nio.ch.Net.checkAddress(Net.java:159) ~[?:?] {}
+	at sun.nio.ch.Net.checkAddress(Net.java:167) ~[?:?] {}
+	at sun.nio.ch.SocketChannelImpl.checkRemote(SocketChannelImpl.java:816) ~[?:?] {}
+	at sun.nio.ch.SocketChannelImpl.connect(SocketChannelImpl.java:839) ~[?:?] {}
+	at jdk.internal.net.http.PlainHttpConnection.lambda$connectAsync$0(PlainHttpConnection.java:187) ~[java.net.http:?] {}
+	at java.security.AccessController.doPrivileged(AccessController.java:569) ~[?:?] {}
+	at jdk.internal.net.http.PlainHttpConnection.connectAsync(PlainHttpConnection.java:189) ~[java.net.http:?] {}
+	at jdk.internal.net.http.AsyncSSLConnection.connectAsync(AsyncSSLConnection.java:56) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Http2Connection.createAsync(Http2Connection.java:450) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Http2ClientImpl.getConnectionFor(Http2ClientImpl.java:133) ~[java.net.http:?] {}
+	at jdk.internal.net.http.ExchangeImpl.get(ExchangeImpl.java:98) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.establishExchange(Exchange.java:374) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsyncImpl0(Exchange.java:567) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsyncImpl(Exchange.java:411) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsync(Exchange.java:403) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsyncImpl(MultiExchange.java:431) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.lambda$responseAsyncImpl$7(MultiExchange.java:473) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture.uniHandle(CompletableFuture.java:934) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.uniHandleStage(CompletableFuture.java:950) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.handle(CompletableFuture.java:2340) ~[?:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsyncImpl(MultiExchange.java:463) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.lambda$responseAsync0$2(MultiExchange.java:351) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture$UniCompose.tryFire(CompletableFuture.java:1150) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.postComplete(CompletableFuture.java:510) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1773) ~[?:?] {}
+	at jdk.internal.net.http.HttpClientImpl$DelegatingExecutor.execute(HttpClientImpl.java:174) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture.completeAsync(CompletableFuture.java:2673) ~[?:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsync(MultiExchange.java:304) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientImpl.sendAsync(HttpClientImpl.java:991) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientImpl.send(HttpClientImpl.java:878) ~[java.net.http:?] {}
+	... 5 more
+[08:01:25] [main/INFO] [mojang/YggdrasilAuthenticationService]: Environment: authHost='https://authserver.mojang.com', accountsHost='https://api.mojang.com', sessionHost='https://sessionserver.mojang.com', servicesHost='https://api.minecraftservices.com', name='PROD'
+[08:01:25] [Yggdrasil Key Fetcher/ERROR] [mojang/YggdrasilServicesKeyInfo]: Failed to request yggdrasil public key
+com.mojang.authlib.exceptions.AuthenticationUnavailableException: Cannot contact authentication server
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:119) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:91) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilServicesKeyInfo.fetch(YggdrasilServicesKeyInfo.java:94) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilServicesKeyInfo.lambda$get$1(YggdrasilServicesKeyInfo.java:81) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:539) ~[?:?] {}
+	at java.util.concurrent.FutureTask.runAndReset(FutureTask.java:305) ~[?:?] {}
+	at java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:305) ~[?:?] {}
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136) ~[?:?] {}
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635) ~[?:?] {}
+	at java.lang.Thread.run(Thread.java:840) ~[?:?] {}
+Caused by: java.net.UnknownHostException: api.minecraftservices.com
+	at sun.nio.ch.NioSocketImpl.connect(NioSocketImpl.java:572) ~[?:?] {}
+	at java.net.SocksSocketImpl.connect(SocksSocketImpl.java:351) ~[?:?] {}
+	at java.net.Socket.connect(Socket.java:633) ~[?:?] {}
+	at sun.security.ssl.SSLSocketImpl.connect(SSLSocketImpl.java:304) ~[?:?] {}
+	at sun.net.NetworkClient.doConnect(NetworkClient.java:178) ~[?:?] {}
+	at sun.net.www.http.HttpClient.openServer(HttpClient.java:541) ~[?:?] {}
+	at sun.net.www.http.HttpClient.openServer(HttpClient.java:646) ~[?:?] {}
+	at sun.net.www.protocol.https.HttpsClient.<init>(HttpsClient.java:267) ~[?:?] {}
+	at sun.net.www.protocol.https.HttpsClient.New(HttpsClient.java:381) ~[?:?] {}
+	at sun.net.www.protocol.https.AbstractDelegateHttpsURLConnection.getNewHttpClient(AbstractDelegateHttpsURLConnection.java:196) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.plainConnect0(HttpURLConnection.java:1310) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.plainConnect(HttpURLConnection.java:1151) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.connect(HttpURLConnection.java:1080) ~[?:?] {}
+	at sun.net.www.protocol.https.AbstractDelegateHttpsURLConnection.connect(AbstractDelegateHttpsURLConnection.java:181) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.getInputStream0(HttpURLConnection.java:1719) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.getInputStream(HttpURLConnection.java:1644) ~[?:?] {}
+	at sun.net.www.protocol.https.HttpsURLConnectionImpl.getInputStream(HttpsURLConnectionImpl.java:224) ~[?:?] {}
+	at com.mojang.authlib.HttpAuthenticationService.performGetRequest(HttpAuthenticationService.java:140) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:96) ~[authlib-4.0.43.jar%2375!/:?] {}
+	... 9 more
+[08:01:25] [main/WARN] [ne.mi.co.ForgeHooks/WP]: The following mods have version differences that were not resolved:
+riftwayfindingqa (version 1 -> MISSING)
+Things may not work well.
+[08:01:26] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/workspace/scratch/8b668d397669/qa-wildlife-20261223/drowner-shore-fix/runtime-20261223-080102/libraries/net/minecraft/server/1.20.1-20230612.114412/server-1.20.1-20230612.114412-srg.jar%23105!/assets/.mcassetsroot' uses unexpected schema
+[08:01:26] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/workspace/scratch/8b668d397669/qa-wildlife-20261223/drowner-shore-fix/runtime-20261223-080102/libraries/net/minecraft/server/1.20.1-20230612.114412/server-1.20.1-20230612.114412-srg.jar%23105!/data/.mcassetsroot' uses unexpected schema
+[08:01:26] [main/WARN] [minecraft/Pack]: Missing metadata in pack mod:riftwild275qa
+[08:01:26] [main/WARN] [minecraft/MinecraftServer]: Missing data pack mod:riftwild275qa
+[08:01:29] [main/INFO] [minecraft/RecipeManager]: Loaded 7 recipes
+[08:01:29] [main/INFO] [minecraft/AdvancementList]: Loaded 1421 advancements
+[08:01:30] [Server thread/INFO] [minecraft/DedicatedServer]: Starting minecraft server version 1.20.1
+[08:01:30] [Server thread/INFO] [minecraft/DedicatedServer]: Loading properties
+[08:01:30] [Server thread/INFO] [minecraft/DedicatedServer]: Default game type: SURVIVAL
+[08:01:30] [Server thread/INFO] [minecraft/MinecraftServer]: Generating keypair
+[08:01:30] [Server thread/INFO] [minecraft/DedicatedServer]: Starting Minecraft server on 127.0.0.1:25731
+[08:01:30] [Server thread/INFO] [minecraft/ServerConnectionListener]: Using epoll channel type
+[08:01:30] [Server thread/WARN] [io.ne.ut.in.MacAddressUtil/]: Failed to find a usable hardware address from the network interfaces; using random bytes: 66:b2:34:93:a6:4d:e9:18
+[08:01:30] [Server thread/WARN] [minecraft/DedicatedServer]: **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[08:01:30] [Server thread/WARN] [minecraft/DedicatedServer]: The server will make no attempt to authenticate usernames. Beware.
+[08:01:30] [Server thread/WARN] [minecraft/DedicatedServer]: While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
+[08:01:30] [Server thread/WARN] [minecraft/DedicatedServer]: To change this, set "online-mode" to "true" in the server.properties file.
+[08:01:31] [Server thread/INFO] [de.ri.wo.LocalUndergroundBiomes/]: Riftstrata local underground biome scope attached to vanilla Overworld
+[08:01:31] [Server thread/INFO] [minecraft/DedicatedServer]: Preparing level "Wild275Synthetic"
+[08:01:45] [Server thread/INFO] [minecraft/MinecraftServer]: Preparing start region for dimension minecraft:overworld
+[08:01:53] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[08:01:53] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[08:01:53] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[08:01:53] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[08:01:53] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[08:01:53] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[08:01:53] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[08:01:53] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[08:01:53] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[08:01:53] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[08:01:54] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[08:01:54] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[08:01:54] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[08:01:54] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[08:01:54] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[08:01:54] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[08:01:54] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[08:01:54] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[08:01:54] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[08:01:54] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[08:01:55] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[08:01:55] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[08:01:56] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[08:01:56] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[08:01:57] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[08:01:57] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[08:01:58] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[08:01:58] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[08:01:59] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[08:01:59] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[08:02:00] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[08:02:00] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[08:02:01] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[08:02:01] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[08:02:03] [Server thread/INFO] [minecraft/LoggerChunkProgressListener]: Time elapsed: 18645 ms
+[08:02:03] [Server thread/INFO] [minecraft/DedicatedServer]: Done (32.754s)! For help, type "help"
+[08:02:03] [LanServerPinger #1/WARN] [minecraft/LanServerPinger]: LanServerPinger: Network is unreachable
+[08:02:03] [Server thread/INFO] [ne.mi.se.pe.PermissionAPI/]: Successfully initialized permission handler forge:default_handler
+WILD275_NATIVE TEST_INITIAL_MIDNIGHT_ONLY before=843 after=18000 daylightCycle=true controlledChainMode=true
+[08:02:03] [Server thread/INFO] [minecraft/PlayerList]: Wild275Observer[embedded] logged in with entity id 153 at (-8.5, 99.0, 8.5)
+[08:02:04] [Server thread/INFO] [minecraft/MinecraftServer]: Wild275Observer joined the game
+WILD275_NATIVE START seed=948123 dayTime=18000 moon=0 spawn=true difficulty=NORMAL window=3000
+[08:02:04] [Server thread/INFO] [minecraft/MinecraftServer]: Wild275Observer has made the advancement [Suit Up]
+WILD275_NATIVE PLAYER_CHUNK_MOVE pos=BlockPos{x=-322, y=67, z=1394} chunk=[-21, 87] entityTicks=false loaded=2938
+WILD275_NATIVE COLD_FULL_SITE phase=shore anchor=BlockPos{x=-322, y=67, z=1394} nativeDayTime=18020 elapsedTick=20 wanted=[drowner] noForceLoad=true
+[08:02:11] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 6339ms or 126 ticks behind
+WILD275_NATIVE FRESH_SPECTATOR_PREFLIGHT phase=shore ticks=50 full=true near=true loaded=3137 spectator=true
+WILD275_NATIVE FRESH_SPECTATOR_PREFLIGHT phase=shore ticks=100 full=true near=true loaded=3137 spectator=true
+WILD275_NATIVE PURE_HABITAT_PREFILTER sampledEvery2Horizontal=true phase=shore actualProductionEligible=[drowner:57] selected=BlockPos{x=-330, y=68, z=1390} score=54 noRandomRuleCall=true noBlocksChanged=true
+WILD275_NATIVE LIVE_DENSITY_NOT_REPOSITIONED selectedHypothetical=BlockPos{x=-330, y=68, z=1390} actualAnchor=BlockPos{x=-322, y=67, z=1394}
+WILD275_NATIVE FRESH_SURVIVAL_START phase=shore beforeCap={CREATURE=>146} anchor=BlockPos{x=-322, y=67, z=1394} actualNaturalDayTime=18140 actualRain=false rainLevel=0.0 skyDarken=11 noEntitiesCleared=true noSpawnRuleChange=true
+WILD275_NATIVE FRESH_SURVIVAL_NATIVE_TICKS phase=shore actualSurvival=true spawnRule=true
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=0 target=BlockPos{x=-322, y=67, z=1394} actual=(-321.5, 67.0, 1394.5) biome=savanna health=20.0
+WILD275_NATIVE DIRECT_SITE idx=1 pos=BlockPos{x=-376, y=63, z=1357} loaded=false distanceSq=4301.0 habitat=false member=false vanillaPosition=false sky=false
+WILD275_NATIVE DIRECT_SITE idx=2 pos=BlockPos{x=-376, y=63, z=1358} loaded=false distanceSq=4228.0 habitat=false member=false vanillaPosition=false sky=false
+WILD275_NATIVE DIRECT_SITE idx=3 pos=BlockPos{x=-375, y=63, z=1357} loaded=false distanceSq=4194.0 habitat=false member=false vanillaPosition=false sky=false
+WILD275_NATIVE NORMAL_WALK_OBSERVATION phase=shore walkedTicks=0 actualDistance=0.0 netMax=0.0 routeIndex=1 defenseHits=0 defenseKills=0 hp=20.0 food=20 survival=true
+WILD275_NATIVE PROGRESS phase=shore elapsed=100 nativeDayTime=18240 night=true connected=1 loaded=3297 mobcapState={CREATURE=>155, AMBIENT=>15, MONSTER=>9, UNDERGROUND_WATER_CREATURE=>8, WATER_CREATURE=>3} seen=[] hits=[] placement={} positive={}
+WILD275_NATIVE DIRECT_SITE idx=4 pos=BlockPos{x=-374, y=63, z=1356} loaded=false distanceSq=4164.0 habitat=false member=false vanillaPosition=false sky=false
+WILD275_NATIVE DIRECT_SITE idx=5 pos=BlockPos{x=-384, y=63, z=1368} loaded=false distanceSq=4536.0 habitat=false member=false vanillaPosition=false sky=false
+WILD275_NATIVE DIRECT_SITE idx=6 pos=BlockPos{x=-380, y=63, z=1364} loaded=false distanceSq=4280.0 habitat=false member=false vanillaPosition=false sky=false
+WILD275_NATIVE DIRECT_SITE idx=7 pos=BlockPos{x=-380, y=63, z=1365} loaded=false distanceSq=4221.0 habitat=false member=false vanillaPosition=false sky=false
+WILD275_NATIVE DIRECT_SITE idx=8 pos=BlockPos{x=-379, y=63, z=1364} loaded=false distanceSq=4165.0 habitat=false member=false vanillaPosition=false sky=false
+WILD275_NATIVE DIRECT_SITE idx=9 pos=BlockPos{x=-384, y=63, z=1379} loaded=false distanceSq=4085.0 habitat=false member=false vanillaPosition=false sky=false
+WILD275_NATIVE DIRECT_SITE idx=10 pos=BlockPos{x=-384, y=63, z=1380} loaded=false distanceSq=4056.0 habitat=false member=false vanillaPosition=false sky=false
+WILD275_NATIVE DIRECT_SITE idx=11 pos=BlockPos{x=-384, y=63, z=1387} loaded=false distanceSq=3909.0 habitat=false member=false vanillaPosition=false sky=false
+WILD275_NATIVE DIRECT_SITE idx=12 pos=BlockPos{x=-383, y=63, z=1380} loaded=false distanceSq=3933.0 habitat=false member=false vanillaPosition=false sky=false
+WILD275_NATIVE DIRECT_SITE idx=13 pos=BlockPos{x=-383, y=63, z=1381} loaded=false distanceSq=3906.0 habitat=false member=false vanillaPosition=false sky=false
+WILD275_NATIVE DIRECT_SITE idx=14 pos=BlockPos{x=-382, y=63, z=1380} loaded=false distanceSq=3812.0 habitat=false member=false vanillaPosition=false sky=false
+WILD275_NATIVE DIRECT_SITE idx=15 pos=BlockPos{x=-382, y=63, z=1381} loaded=false distanceSq=3785.0 habitat=false member=false vanillaPosition=false sky=false
+WILD275_NATIVE DIRECT_SITE idx=16 pos=BlockPos{x=-381, y=63, z=1380} loaded=false distanceSq=3693.0 habitat=false member=false vanillaPosition=false sky=false
+WILD275_NATIVE DIRECT_SITE idx=17 pos=BlockPos{x=-381, y=63, z=1381} loaded=false distanceSq=3666.0 habitat=false member=false vanillaPosition=false sky=false
+WILD275_NATIVE DIRECT_SITE idx=18 pos=BlockPos{x=-381, y=63, z=1382} loaded=false distanceSq=3641.0 habitat=false member=false vanillaPosition=false sky=false
+WILD275_NATIVE DIRECT_SITE idx=19 pos=BlockPos{x=-381, y=63, z=1383} loaded=false distanceSq=3618.0 habitat=false member=false vanillaPosition=false sky=false
+WILD275_NATIVE DIRECT_SITE idx=20 pos=BlockPos{x=-381, y=63, z=1384} loaded=false distanceSq=3597.0 habitat=false member=false vanillaPosition=false sky=false
+WILD275_NATIVE DIRECT_SITE idx=21 pos=BlockPos{x=-380, y=63, z=1382} loaded=false distanceSq=3524.0 habitat=false member=false vanillaPosition=false sky=false
+WILD275_NATIVE DIRECT_SITE idx=22 pos=BlockPos{x=-380, y=63, z=1383} loaded=false distanceSq=3501.0 habitat=false member=false vanillaPosition=false sky=false
+WILD275_NATIVE DIRECT_SITE idx=23 pos=BlockPos{x=-380, y=63, z=1384} loaded=false distanceSq=3480.0 habitat=false member=false vanillaPosition=false sky=false
+WILD275_NATIVE DIRECT_SITE idx=24 pos=BlockPos{x=-380, y=63, z=1385} loaded=false distanceSq=3461.0 habitat=false member=false vanillaPosition=false sky=false
+WILD275_NATIVE DIRECT_SITE idx=25 pos=BlockPos{x=-379, y=63, z=1385} loaded=false distanceSq=3346.0 habitat=false member=false vanillaPosition=false sky=false
+WILD275_NATIVE DIRECT_SITE idx=26 pos=BlockPos{x=-377, y=63, z=1385} loaded=false distanceSq=3122.0 habitat=false member=false vanillaPosition=false sky=false
+WILD275_NATIVE DIRECT_SITE idx=27 pos=BlockPos{x=-377, y=63, z=1386} loaded=false distanceSq=3105.0 habitat=false member=false vanillaPosition=false sky=false
+WILD275_NATIVE DIRECT_SITE idx=28 pos=BlockPos{x=-375, y=63, z=1385} loaded=false distanceSq=2906.0 habitat=false member=false vanillaPosition=false sky=false
+WILD275_NATIVE DIRECT_SITE idx=29 pos=BlockPos{x=-375, y=63, z=1386} loaded=false distanceSq=2889.0 habitat=false member=false vanillaPosition=false sky=false
+WILD275_NATIVE DIRECT_SITE idx=30 pos=BlockPos{x=-374, y=63, z=1384} loaded=false distanceSq=2820.0 habitat=false member=false vanillaPosition=false sky=false
+WILD275_NATIVE DIRECT_SITE idx=31 pos=BlockPos{x=-373, y=63, z=1384} loaded=false distanceSq=2717.0 habitat=false member=false vanillaPosition=false sky=false
+WILD275_NATIVE DIRECT_SITE idx=32 pos=BlockPos{x=-373, y=63, z=1385} loaded=false distanceSq=2698.0 habitat=false member=false vanillaPosition=false sky=false
+WILD275_NATIVE DIRECT_SITE idx=33 pos=BlockPos{x=-369, y=63, z=1419} loaded=false distanceSq=2850.0 habitat=false member=false vanillaPosition=false sky=false
+WILD275_NATIVE DIRECT_SITE idx=34 pos=BlockPos{x=-369, y=63, z=1420} loaded=false distanceSq=2901.0 habitat=false member=false vanillaPosition=false sky=false
+WILD275_NATIVE DIRECT_SITE idx=35 pos=BlockPos{x=-369, y=63, z=1421} loaded=false distanceSq=2954.0 habitat=false member=false vanillaPosition=false sky=false
+WILD275_NATIVE DIRECT_SITE idx=36 pos=BlockPos{x=-369, y=63, z=1422} loaded=false distanceSq=3009.0 habitat=false member=false vanillaPosition=false sky=false
+WILD275_NATIVE DIRECT_SITE idx=37 pos=BlockPos{x=-369, y=63, z=1423} loaded=false distanceSq=3066.0 habitat=false member=false vanillaPosition=false sky=false
+WILD275_NATIVE DIRECT_SITE idx=38 pos=BlockPos{x=-354, y=63, z=1372} loaded=true distanceSq=1524.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=39 pos=BlockPos{x=-353, y=63, z=1365} loaded=true distanceSq=1818.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=40 pos=BlockPos{x=-353, y=63, z=1366} loaded=true distanceSq=1761.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=41 pos=BlockPos{x=-353, y=63, z=1367} loaded=true distanceSq=1706.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=42 pos=BlockPos{x=-353, y=63, z=1368} loaded=true distanceSq=1653.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=43 pos=BlockPos{x=-353, y=63, z=1369} loaded=true distanceSq=1602.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=44 pos=BlockPos{x=-353, y=63, z=1372} loaded=true distanceSq=1461.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=45 pos=BlockPos{x=-353, y=63, z=1373} loaded=true distanceSq=1418.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=46 pos=BlockPos{x=-353, y=63, z=1374} loaded=true distanceSq=1377.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=47 pos=BlockPos{x=-353, y=63, z=1375} loaded=true distanceSq=1338.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=48 pos=BlockPos{x=-364, y=63, z=1386} loaded=true distanceSq=1844.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=49 pos=BlockPos{x=-364, y=63, z=1387} loaded=true distanceSq=1829.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=50 pos=BlockPos{x=-363, y=63, z=1386} loaded=true distanceSq=1761.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=51 pos=BlockPos{x=-363, y=63, z=1387} loaded=true distanceSq=1746.0 habitat=true member=true vanillaPosition=true sky=true
+[08:02:32] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 6228ms or 124 ticks behind
+WILD275_NATIVE DIRECT_SITE idx=52 pos=BlockPos{x=-362, y=63, z=1386} loaded=true distanceSq=1680.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=53 pos=BlockPos{x=-362, y=63, z=1387} loaded=true distanceSq=1665.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=54 pos=BlockPos{x=-361, y=63, z=1386} loaded=true distanceSq=1601.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=55 pos=BlockPos{x=-361, y=63, z=1387} loaded=true distanceSq=1586.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=56 pos=BlockPos{x=-360, y=63, z=1386} loaded=true distanceSq=1524.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=57 pos=BlockPos{x=-360, y=63, z=1387} loaded=true distanceSq=1509.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=58 pos=BlockPos{x=-359, y=63, z=1386} loaded=true distanceSq=1449.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=59 pos=BlockPos{x=-359, y=63, z=1387} loaded=true distanceSq=1434.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=60 pos=BlockPos{x=-358, y=63, z=1385} loaded=true distanceSq=1393.0 habitat=true member=false vanillaPosition=false sky=true
+WILD275_NATIVE DIRECT_SITE idx=61 pos=BlockPos{x=-358, y=63, z=1386} loaded=true distanceSq=1376.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=62 pos=BlockPos{x=-357, y=63, z=1385} loaded=true distanceSq=1322.0 habitat=true member=false vanillaPosition=false sky=true
+WILD275_NATIVE DIRECT_SITE idx=63 pos=BlockPos{x=-357, y=63, z=1386} loaded=true distanceSq=1305.0 habitat=true member=false vanillaPosition=false sky=true
+WILD275_NATIVE NORMAL_WALK_OBSERVATION phase=shore walkedTicks=0 actualDistance=0.0 netMax=0.0 routeIndex=1 defenseHits=0 defenseKills=0 hp=20.0 food=20 survival=true
+WILD275_NATIVE PROGRESS phase=shore elapsed=200 nativeDayTime=18340 night=true connected=1 loaded=3391 mobcapState={CREATURE=>161, AMBIENT=>19, MONSTER=>65, UNDERGROUND_WATER_CREATURE=>10, WATER_CREATURE=>8} seen=[] hits=[] placement={} positive={}
+WILD275_NATIVE DIRECT_SITE idx=64 pos=BlockPos{x=-355, y=63, z=1382} loaded=true distanceSq=1249.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=65 pos=BlockPos{x=-355, y=63, z=1383} loaded=true distanceSq=1226.0 habitat=true member=false vanillaPosition=false sky=true
+WILD275_NATIVE DIRECT_SITE idx=66 pos=BlockPos{x=-354, y=63, z=1378} loaded=true distanceSq=1296.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=67 pos=BlockPos{x=-354, y=63, z=1380} loaded=true distanceSq=1236.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=68 pos=BlockPos{x=-354, y=63, z=1382} loaded=true distanceSq=1184.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=69 pos=BlockPos{x=-354, y=63, z=1383} loaded=true distanceSq=1161.0 habitat=true member=false vanillaPosition=false sky=true
+WILD275_NATIVE DIRECT_SITE idx=70 pos=BlockPos{x=-353, y=63, z=1376} loaded=true distanceSq=1301.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=71 pos=BlockPos{x=-353, y=63, z=1377} loaded=true distanceSq=1266.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=72 pos=BlockPos{x=-353, y=63, z=1378} loaded=true distanceSq=1233.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=73 pos=BlockPos{x=-353, y=63, z=1380} loaded=true distanceSq=1173.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=74 pos=BlockPos{x=-368, y=63, z=1418} loaded=true distanceSq=2708.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=75 pos=BlockPos{x=-368, y=63, z=1419} loaded=true distanceSq=2757.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=76 pos=BlockPos{x=-368, y=63, z=1420} loaded=true distanceSq=2808.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=77 pos=BlockPos{x=-368, y=63, z=1421} loaded=true distanceSq=2861.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=78 pos=BlockPos{x=-368, y=63, z=1422} loaded=true distanceSq=2916.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=79 pos=BlockPos{x=-368, y=63, z=1423} loaded=true distanceSq=2973.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=80 pos=BlockPos{x=-367, y=63, z=1417} loaded=true distanceSq=2570.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=81 pos=BlockPos{x=-367, y=63, z=1418} loaded=true distanceSq=2617.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=82 pos=BlockPos{x=-366, y=63, z=1416} loaded=true distanceSq=2436.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=83 pos=BlockPos{x=-366, y=63, z=1417} loaded=true distanceSq=2481.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=84 pos=BlockPos{x=-365, y=63, z=1416} loaded=true distanceSq=2349.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=85 pos=BlockPos{x=-365, y=63, z=1417} loaded=true distanceSq=2394.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=86 pos=BlockPos{x=-364, y=63, z=1416} loaded=true distanceSq=2264.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=87 pos=BlockPos{x=-364, y=63, z=1417} loaded=true distanceSq=2309.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=88 pos=BlockPos{x=-363, y=63, z=1417} loaded=true distanceSq=2226.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=89 pos=BlockPos{x=-360, y=63, z=1417} loaded=true distanceSq=1989.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=90 pos=BlockPos{x=-359, y=63, z=1417} loaded=true distanceSq=1914.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=91 pos=BlockPos{x=-358, y=63, z=1417} loaded=true distanceSq=1841.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=92 pos=BlockPos{x=-357, y=63, z=1417} loaded=true distanceSq=1770.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=93 pos=BlockPos{x=-356, y=63, z=1418} loaded=true distanceSq=1748.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=94 pos=BlockPos{x=-355, y=63, z=1417} loaded=true distanceSq=1634.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=95 pos=BlockPos{x=-354, y=63, z=1417} loaded=true distanceSq=1569.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=96 pos=BlockPos{x=-353, y=63, z=1416} loaded=true distanceSq=1461.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=97 pos=BlockPos{x=-338, y=63, z=1358} loaded=false distanceSq=1568.0 habitat=false member=false vanillaPosition=false sky=false
+WILD275_NATIVE DIRECT_SITE idx=98 pos=BlockPos{x=-338, y=63, z=1359} loaded=false distanceSq=1497.0 habitat=false member=false vanillaPosition=false sky=false
+WILD275_NATIVE DIRECT_SITE idx=99 pos=BlockPos{x=-337, y=63, z=1352} loaded=false distanceSq=2005.0 habitat=false member=false vanillaPosition=false sky=false
+WILD275_NATIVE DIRECT_SITE idx=100 pos=BlockPos{x=-337, y=63, z=1353} loaded=false distanceSq=1922.0 habitat=false member=false vanillaPosition=false sky=false
+WILD275_NATIVE DIRECT_SITE idx=101 pos=BlockPos{x=-337, y=63, z=1354} loaded=false distanceSq=1841.0 habitat=false member=false vanillaPosition=false sky=false
+WILD275_NATIVE DIRECT_SITE idx=102 pos=BlockPos{x=-337, y=63, z=1355} loaded=false distanceSq=1762.0 habitat=false member=false vanillaPosition=false sky=false
+WILD275_NATIVE DIRECT_SITE idx=103 pos=BlockPos{x=-337, y=63, z=1356} loaded=false distanceSq=1685.0 habitat=false member=false vanillaPosition=false sky=false
+WILD275_NATIVE DIRECT_SITE idx=104 pos=BlockPos{x=-337, y=63, z=1357} loaded=false distanceSq=1610.0 habitat=false member=false vanillaPosition=false sky=false
+WILD275_NATIVE DIRECT_SITE idx=105 pos=BlockPos{x=-339, y=63, z=1362} loaded=true distanceSq=1329.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=106 pos=BlockPos{x=-339, y=63, z=1363} loaded=true distanceSq=1266.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=107 pos=BlockPos{x=-338, y=63, z=1360} loaded=true distanceSq=1428.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=108 pos=BlockPos{x=-338, y=63, z=1361} loaded=true distanceSq=1361.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=109 pos=BlockPos{x=-338, y=63, z=1363} loaded=true distanceSq=1233.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=110 pos=BlockPos{x=-352, y=63, z=1415} loaded=true distanceSq=1357.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=111 pos=BlockPos{x=-352, y=63, z=1416} loaded=true distanceSq=1400.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=112 pos=BlockPos{x=-351, y=63, z=1415} loaded=true distanceSq=1298.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=113 pos=BlockPos{x=-350, y=63, z=1414} loaded=true distanceSq=1200.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=114 pos=BlockPos{x=-350, y=63, z=1415} loaded=true distanceSq=1241.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=115 pos=BlockPos{x=-349, y=63, z=1414} loaded=true distanceSq=1145.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=116 pos=BlockPos{x=-349, y=63, z=1415} loaded=true distanceSq=1186.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=117 pos=BlockPos{x=-348, y=63, z=1414} loaded=true distanceSq=1092.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=118 pos=BlockPos{x=-347, y=63, z=1414} loaded=true distanceSq=1041.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=119 pos=BlockPos{x=-346, y=63, z=1414} loaded=true distanceSq=992.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=120 pos=BlockPos{x=-345, y=63, z=1414} loaded=true distanceSq=945.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=121 pos=BlockPos{x=-344, y=63, z=1414} loaded=true distanceSq=900.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=122 pos=BlockPos{x=-343, y=63, z=1414} loaded=true distanceSq=857.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=123 pos=BlockPos{x=-343, y=63, z=1415} loaded=true distanceSq=898.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE NORMAL_WALK_OBSERVATION phase=shore walkedTicks=0 actualDistance=0.0 netMax=0.0 routeIndex=1 defenseHits=0 defenseKills=0 hp=20.0 food=20 survival=true
+WILD275_NATIVE PROGRESS phase=shore elapsed=300 nativeDayTime=18440 night=true connected=1 loaded=3427 mobcapState={CREATURE=>161, AMBIENT=>22, MONSTER=>89, UNDERGROUND_WATER_CREATURE=>11, WATER_CREATURE=>10} seen=[] hits=[] placement={} positive={}
+WILD275_NATIVE DIRECT_SITE idx=124 pos=BlockPos{x=-342, y=63, z=1415} loaded=true distanceSq=857.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=125 pos=BlockPos{x=-342, y=63, z=1416} loaded=true distanceSq=900.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=126 pos=BlockPos{x=-341, y=63, z=1415} loaded=true distanceSq=818.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=127 pos=BlockPos{x=-341, y=63, z=1416} loaded=true distanceSq=861.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=128 pos=BlockPos{x=-340, y=63, z=1416} loaded=true distanceSq=824.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=129 pos=BlockPos{x=-340, y=63, z=1417} loaded=true distanceSq=869.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=130 pos=BlockPos{x=-339, y=63, z=1417} loaded=true distanceSq=834.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=131 pos=BlockPos{x=-338, y=63, z=1417} loaded=true distanceSq=801.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=132 pos=BlockPos{x=-337, y=63, z=1417} loaded=true distanceSq=770.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=133 pos=BlockPos{x=-337, y=63, z=1418} loaded=true distanceSq=817.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=134 pos=BlockPos{x=-322, y=63, z=1343} loaded=false distanceSq=2617.0 habitat=false member=false vanillaPosition=false sky=false
+WILD275_NATIVE DIRECT_SITE idx=135 pos=BlockPos{x=-321, y=63, z=1340} loaded=false distanceSq=2933.0 habitat=false member=false vanillaPosition=false sky=false
+WILD275_NATIVE NORMAL_DEFENSE target=minecraft:zombie uuid=f47061d8-713a-4eb7-a92e-cc7d2c7a9bc1 actualBefore=20.0 actualAfter=14.096 victimHealth=20.0 distance=2.9906979 autonomousTarget=true
+WILD275_NATIVE DIRECT_SITE idx=136 pos=BlockPos{x=-321, y=63, z=1341} loaded=false distanceSq=2826.0 habitat=false member=false vanillaPosition=false sky=false
+WILD275_NATIVE DIRECT_SITE idx=137 pos=BlockPos{x=-321, y=63, z=1343} loaded=false distanceSq=2618.0 habitat=false member=false vanillaPosition=false sky=false
+WILD275_NATIVE DIRECT_SITE idx=138 pos=BlockPos{x=-336, y=63, z=1352} loaded=true distanceSq=1976.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=139 pos=BlockPos{x=-336, y=63, z=1353} loaded=true distanceSq=1893.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=140 pos=BlockPos{x=-336, y=63, z=1354} loaded=true distanceSq=1812.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=141 pos=BlockPos{x=-334, y=63, z=1351} loaded=true distanceSq=2009.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=142 pos=BlockPos{x=-334, y=63, z=1352} loaded=true distanceSq=1924.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=143 pos=BlockPos{x=-333, y=63, z=1350} loaded=true distanceSq=2073.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=144 pos=BlockPos{x=-333, y=63, z=1351} loaded=true distanceSq=1986.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=145 pos=BlockPos{x=-332, y=63, z=1349} loaded=true distanceSq=2141.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=146 pos=BlockPos{x=-332, y=63, z=1350} loaded=true distanceSq=2052.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=147 pos=BlockPos{x=-331, y=63, z=1348} loaded=true distanceSq=2213.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=148 pos=BlockPos{x=-331, y=63, z=1349} loaded=true distanceSq=2122.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=149 pos=BlockPos{x=-330, y=63, z=1348} loaded=true distanceSq=2196.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=150 pos=BlockPos{x=-330, y=63, z=1349} loaded=true distanceSq=2105.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE NORMAL_DEFENSE target=minecraft:zombie uuid=f47061d8-713a-4eb7-a92e-cc7d2c7a9bc1 actualBefore=14.096 actualAfter=8.191999 victimHealth=20.0 distance=2.980199 autonomousTarget=true
+WILD275_NATIVE DIRECT_SITE idx=151 pos=BlockPos{x=-329, y=63, z=1347} loaded=true distanceSq=2274.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=152 pos=BlockPos{x=-329, y=63, z=1348} loaded=true distanceSq=2181.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=153 pos=BlockPos{x=-328, y=63, z=1347} loaded=true distanceSq=2261.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=154 pos=BlockPos{x=-327, y=63, z=1347} loaded=true distanceSq=2250.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=155 pos=BlockPos{x=-326, y=63, z=1347} loaded=true distanceSq=2241.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=156 pos=BlockPos{x=-325, y=63, z=1346} loaded=true distanceSq=2329.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=157 pos=BlockPos{x=-325, y=63, z=1347} loaded=true distanceSq=2234.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=158 pos=BlockPos{x=-324, y=63, z=1345} loaded=true distanceSq=2421.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=159 pos=BlockPos{x=-324, y=63, z=1346} loaded=true distanceSq=2324.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=160 pos=BlockPos{x=-323, y=63, z=1345} loaded=true distanceSq=2418.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=161 pos=BlockPos{x=-323, y=63, z=1346} loaded=true distanceSq=2321.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=162 pos=BlockPos{x=-336, y=63, z=1418} loaded=true distanceSq=788.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=163 pos=BlockPos{x=-335, y=63, z=1418} loaded=true distanceSq=761.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=164 pos=BlockPos{x=-319, y=63, z=1420} loaded=true distanceSq=701.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=165 pos=BlockPos{x=-318, y=63, z=1421} loaded=true distanceSq=761.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE NORMAL_DEFENSE target=minecraft:zombie uuid=f47061d8-713a-4eb7-a92e-cc7d2c7a9bc1 actualBefore=8.191999 actualAfter=2.2879992 victimHealth=20.0 distance=2.9405825 autonomousTarget=true
+WILD275_NATIVE DIRECT_SITE idx=166 pos=BlockPos{x=-318, y=63, z=1422} loaded=true distanceSq=816.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=167 pos=BlockPos{x=-318, y=63, z=1423} loaded=true distanceSq=873.0 habitat=true member=true vanillaPosition=true sky=true
+WILD275_NATIVE DIRECT_SITE idx=168 pos=BlockPos{x=-297, y=63, z=1303} loaded=false distanceSq=8922.0 habitat=false member=false vanillaPosition=false sky=false
+WILD275_NATIVE DIRECT_SITE idx=169 pos=BlockPos{x=-296, y=63, z=1303} loaded=false distanceSq=8973.0 habitat=false member=false vanillaPosition=false sky=false
+WILD275_NATIVE DIRECT_SITE idx=170 pos=BlockPos{x=-295, y=63, z=1302} loaded=false distanceSq=9209.0 habitat=false member=false vanillaPosition=false sky=false
+WILD275_NATIVE DIRECT_SITE idx=171 pos=BlockPos{x=-294, y=63, z=1302} loaded=false distanceSq=9264.0 habitat=false member=false vanillaPosition=false sky=false
+WILD275_NATIVE DIRECT_SITE idx=172 pos=BlockPos{x=-294, y=63, z=1303} loaded=false distanceSq=9081.0 habitat=false member=false vanillaPosition=false sky=false
+WILD275_NATIVE DIRECT_SITE idx=173 pos=BlockPos{x=-293, y=63, z=1302} loaded=false distanceSq=9321.0 habitat=false member=false vanillaPosition=false sky=false
+WILD275_NATIVE DIRECT_SITE idx=174 pos=BlockPos{x=-292, y=63, z=1301} loaded=false distanceSq=9565.0 habitat=false member=false vanillaPosition=false sky=false
+WILD275_NATIVE DIRECT_SITE idx=175 pos=BlockPos{x=-291, y=63, z=1301} loaded=false distanceSq=9626.0 habitat=false member=false vanillaPosition=false sky=false
+WILD275_NATIVE DIRECT_SITE idx=176 pos=BlockPos{x=-291, y=63, z=1302} loaded=false distanceSq=9441.0 habitat=false member=false vanillaPosition=false sky=false
+WILD275_NATIVE DIRECT_SITE idx=177 pos=BlockPos{x=-290, y=63, z=1300} loaded=false distanceSq=9876.0 habitat=false member=false vanillaPosition=false sky=false
+[08:02:43] [Server thread/INFO] [minecraft/MinecraftServer]: Wild275Observer has made the advancement [Monster Hunter]
+WILD275_NATIVE NORMAL_DEFENSE target=minecraft:zombie uuid=f47061d8-713a-4eb7-a92e-cc7d2c7a9bc1 actualBefore=2.2879992 actualAfter=0.0 victimHealth=20.0 distance=2.898028 autonomousTarget=true
+WILD275_NATIVE DIRECT_SITE idx=178 pos=BlockPos{x=-290, y=63, z=1301} loaded=false distanceSq=9689.0 habitat=false member=false vanillaPosition=false sky=false
+WILD275_NATIVE DIRECT_SITE idx=179 pos=BlockPos{x=-289, y=63, z=1300} loaded=false distanceSq=9941.0 habitat=false member=false vanillaPosition=false sky=false
+WILD275_NATIVE NORMAL_WALK_OBSERVATION phase=shore walkedTicks=0 actualDistance=0.0 netMax=0.0 routeIndex=1 defenseHits=4 defenseKills=1 hp=20.0 food=20 survival=true
+WILD275_NATIVE PROGRESS phase=shore elapsed=400 nativeDayTime=18540 night=true connected=1 loaded=3494 mobcapState={CREATURE=>160, WATER_AMBIENT=>27, AMBIENT=>23, MONSTER=>94, UNDERGROUND_WATER_CREATURE=>11, WATER_CREATURE=>10} seen=[] hits=[] placement={} positive={}
+WILD275_NATIVE SUMMARY reason=unique direct native terrain sites exhausted phaseCount=1 naturalJoined={} attackTargets=[] hit=[] placementChecks={} predicatePassed={} finalize={} joins={} pathIndex=1 pathTotal=1 maxNet=0.0 defenseHits=4 defenseKills=1 directMode=true directCalls=113 directEligible=113 uniqueSitesVisited=179
+WILD275_NATIVE COMPLETE_FOR_STOP
+[08:02:47] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping the server
+[08:02:47] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[08:02:47] [Server thread/INFO] [minecraft/MinecraftServer]: Saving players
+[08:02:47] [Server thread/INFO] [minecraft/MinecraftServer]: Saving worlds
+[08:02:51] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Wild275Synthetic]'/minecraft:overworld
+[08:02:56] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Wild275Synthetic]'/riftstrata:far_rift
+[08:02:56] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Wild275Synthetic]'/minecraft:the_end
+[08:02:56] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Wild275Synthetic]'/minecraft:the_nether
+[08:02:56] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (Wild275Synthetic): All chunks are saved
+[08:02:56] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (far_rift): All chunks are saved
+[08:02:56] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[08:02:56] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[08:02:56] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
