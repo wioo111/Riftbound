@@ -1,0 +1,549 @@
+2026-12-23 09:23:35,059 main WARN Advanced terminal features are not available in this environment
+[09:23:35] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeserver, --fml.forgeVersion, 47.3.0, --fml.mcVersion, 1.20.1, --fml.forgeGroup, net.minecraftforge, --fml.mcpVersion, 20230612.114412, nogui]
+[09:23:35] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher 10.0.9+10.0.9+main.dcd20f30 starting: java version 17.0.21.1 by Eclipse Adoptium; OS Linux arch amd64 version 6.18.64
+[09:23:35] [main/WARN] [ne.mi.fm.lo.FMLConfig/CORE]: Configuration file /workspace/scratch/8b668d397669/qa-wildlife-20261223/pure-ordinary275/runtime-immersion-first-20261223-092331/config/fml.toml is not correct. Correcting
+[09:23:35] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowSkipGLVersions] was corrected from null to []
+[09:23:35] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowSquir] was corrected from null to false
+[09:23:35] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowShowCPU] was corrected from null to false
+[09:23:35] [main/INFO] [ne.mi.fm.lo.ImmediateWindowHandler/]: ImmediateWindowProvider not loading because launch target is forgeserver
+[09:23:35] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.5 Source=union:/workspace/scratch/8b668d397669/qa-wildlife-20261223/pure-ordinary275/runtime-immersion-first-20261223-092331/libraries/org/spongepowered/mixin/0.8.5/mixin-0.8.5.jar%2365!/ Service=ModLauncher Env=SERVER
+[09:23:36] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /workspace/scratch/8b668d397669/qa-wildlife-20261223/pure-ordinary275/runtime-immersion-first-20261223-092331/libraries/net/minecraftforge/fmlcore/1.20.1-47.3.0/fmlcore-1.20.1-47.3.0.jar is missing mods.toml file
+[09:23:36] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /workspace/scratch/8b668d397669/qa-wildlife-20261223/pure-ordinary275/runtime-immersion-first-20261223-092331/libraries/net/minecraftforge/javafmllanguage/1.20.1-47.3.0/javafmllanguage-1.20.1-47.3.0.jar is missing mods.toml file
+[09:23:36] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /workspace/scratch/8b668d397669/qa-wildlife-20261223/pure-ordinary275/runtime-immersion-first-20261223-092331/libraries/net/minecraftforge/lowcodelanguage/1.20.1-47.3.0/lowcodelanguage-1.20.1-47.3.0.jar is missing mods.toml file
+[09:23:36] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /workspace/scratch/8b668d397669/qa-wildlife-20261223/pure-ordinary275/runtime-immersion-first-20261223-092331/libraries/net/minecraftforge/mclanguage/1.20.1-47.3.0/mclanguage-1.20.1-47.3.0.jar is missing mods.toml file
+[09:23:36] [main/INFO] [ne.mi.fm.lo.mo.JarInJarDependencyLocator/]: Found 2 dependencies adding them to mods collection
+[09:23:38] [main/INFO] [mixin/]: Compatibility level set to JAVA_17
+[09:23:38] [main/INFO] [cp.mo.mo.LaunchServiceHandler/MODLAUNCHER]: Launching target 'forgeserver' with arguments [nogui]
+[09:23:47] [modloading-worker-0/INFO] [ne.mi.co.ForgeMod/FORGEMOD]: Forge mod loading, version 47.3.0, for MC 1.20.1 with MCP 20230612.114412
+[09:23:47] [modloading-worker-0/INFO] [ne.mi.co.MinecraftForge/FORGE]: MinecraftForge v47.3.0 Initialized
+[09:23:49] [Forge Version Check/INFO] [ne.mi.fm.VersionChecker/]: [forge] Starting version check at https://files.minecraftforge.net/net/minecraftforge/forge/promotions_slim.json
+[09:23:49] [Forge Version Check/WARN] [ne.mi.fm.VersionChecker/]: Failed to process update information
+java.net.ConnectException: null
+	at jdk.internal.net.http.HttpClientImpl.send(HttpClientImpl.java:900) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientFacade.send(HttpClientFacade.java:133) ~[java.net.http:?] {}
+	at net.minecraftforge.fml.VersionChecker$1.openUrlString(VersionChecker.java:139) ~[fmlcore-1.20.1-47.3.0.jar%23106!/:?] {}
+	at net.minecraftforge.fml.VersionChecker$1.process(VersionChecker.java:177) ~[fmlcore-1.20.1-47.3.0.jar%23106!/:?] {}
+	at java.lang.Iterable.forEach(Iterable.java:75) ~[?:?] {}
+	at net.minecraftforge.fml.VersionChecker$1.run(VersionChecker.java:114) ~[fmlcore-1.20.1-47.3.0.jar%23106!/:?] {}
+Caused by: java.net.ConnectException
+	at jdk.internal.net.http.common.Utils.toConnectException(Utils.java:1107) ~[java.net.http:?] {}
+	at jdk.internal.net.http.PlainHttpConnection.connectAsync(PlainHttpConnection.java:203) ~[java.net.http:?] {}
+	at jdk.internal.net.http.AsyncSSLConnection.connectAsync(AsyncSSLConnection.java:56) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Http2Connection.createAsync(Http2Connection.java:450) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Http2ClientImpl.getConnectionFor(Http2ClientImpl.java:133) ~[java.net.http:?] {}
+	at jdk.internal.net.http.ExchangeImpl.get(ExchangeImpl.java:98) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.establishExchange(Exchange.java:374) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsyncImpl0(Exchange.java:567) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsyncImpl(Exchange.java:411) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsync(Exchange.java:403) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsyncImpl(MultiExchange.java:431) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.lambda$responseAsyncImpl$7(MultiExchange.java:473) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture.uniHandle(CompletableFuture.java:934) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.uniHandleStage(CompletableFuture.java:950) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.handle(CompletableFuture.java:2340) ~[?:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsyncImpl(MultiExchange.java:463) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.lambda$responseAsync0$2(MultiExchange.java:351) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture$UniCompose.tryFire(CompletableFuture.java:1150) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.postComplete(CompletableFuture.java:510) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1773) ~[?:?] {}
+	at jdk.internal.net.http.HttpClientImpl$DelegatingExecutor.execute(HttpClientImpl.java:174) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture.completeAsync(CompletableFuture.java:2673) ~[?:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsync(MultiExchange.java:304) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientImpl.sendAsync(HttpClientImpl.java:991) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientImpl.send(HttpClientImpl.java:878) ~[java.net.http:?] {}
+	... 5 more
+Caused by: java.nio.channels.UnresolvedAddressException
+	at sun.nio.ch.Net.checkAddress(Net.java:159) ~[?:?] {}
+	at sun.nio.ch.Net.checkAddress(Net.java:167) ~[?:?] {}
+	at sun.nio.ch.SocketChannelImpl.checkRemote(SocketChannelImpl.java:816) ~[?:?] {}
+	at sun.nio.ch.SocketChannelImpl.connect(SocketChannelImpl.java:839) ~[?:?] {}
+	at jdk.internal.net.http.PlainHttpConnection.lambda$connectAsync$0(PlainHttpConnection.java:187) ~[java.net.http:?] {}
+	at java.security.AccessController.doPrivileged(AccessController.java:569) ~[?:?] {}
+	at jdk.internal.net.http.PlainHttpConnection.connectAsync(PlainHttpConnection.java:189) ~[java.net.http:?] {}
+	at jdk.internal.net.http.AsyncSSLConnection.connectAsync(AsyncSSLConnection.java:56) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Http2Connection.createAsync(Http2Connection.java:450) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Http2ClientImpl.getConnectionFor(Http2ClientImpl.java:133) ~[java.net.http:?] {}
+	at jdk.internal.net.http.ExchangeImpl.get(ExchangeImpl.java:98) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.establishExchange(Exchange.java:374) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsyncImpl0(Exchange.java:567) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsyncImpl(Exchange.java:411) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsync(Exchange.java:403) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsyncImpl(MultiExchange.java:431) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.lambda$responseAsyncImpl$7(MultiExchange.java:473) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture.uniHandle(CompletableFuture.java:934) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.uniHandleStage(CompletableFuture.java:950) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.handle(CompletableFuture.java:2340) ~[?:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsyncImpl(MultiExchange.java:463) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.lambda$responseAsync0$2(MultiExchange.java:351) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture$UniCompose.tryFire(CompletableFuture.java:1150) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.postComplete(CompletableFuture.java:510) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1773) ~[?:?] {}
+	at jdk.internal.net.http.HttpClientImpl$DelegatingExecutor.execute(HttpClientImpl.java:174) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture.completeAsync(CompletableFuture.java:2673) ~[?:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsync(MultiExchange.java:304) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientImpl.sendAsync(HttpClientImpl.java:991) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientImpl.send(HttpClientImpl.java:878) ~[java.net.http:?] {}
+	... 5 more
+[09:23:51] [main/INFO] [mojang/YggdrasilAuthenticationService]: Environment: authHost='https://authserver.mojang.com', accountsHost='https://api.mojang.com', sessionHost='https://sessionserver.mojang.com', servicesHost='https://api.minecraftservices.com', name='PROD'
+[09:23:51] [Yggdrasil Key Fetcher/ERROR] [mojang/YggdrasilServicesKeyInfo]: Failed to request yggdrasil public key
+com.mojang.authlib.exceptions.AuthenticationUnavailableException: Cannot contact authentication server
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:119) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:91) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilServicesKeyInfo.fetch(YggdrasilServicesKeyInfo.java:94) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilServicesKeyInfo.lambda$get$1(YggdrasilServicesKeyInfo.java:81) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:539) ~[?:?] {}
+	at java.util.concurrent.FutureTask.runAndReset(FutureTask.java:305) ~[?:?] {}
+	at java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:305) ~[?:?] {}
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136) ~[?:?] {}
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635) ~[?:?] {}
+	at java.lang.Thread.run(Thread.java:840) ~[?:?] {}
+Caused by: java.net.UnknownHostException: api.minecraftservices.com
+	at sun.nio.ch.NioSocketImpl.connect(NioSocketImpl.java:572) ~[?:?] {}
+	at java.net.SocksSocketImpl.connect(SocksSocketImpl.java:351) ~[?:?] {}
+	at java.net.Socket.connect(Socket.java:633) ~[?:?] {}
+	at sun.security.ssl.SSLSocketImpl.connect(SSLSocketImpl.java:304) ~[?:?] {}
+	at sun.net.NetworkClient.doConnect(NetworkClient.java:178) ~[?:?] {}
+	at sun.net.www.http.HttpClient.openServer(HttpClient.java:541) ~[?:?] {}
+	at sun.net.www.http.HttpClient.openServer(HttpClient.java:646) ~[?:?] {}
+	at sun.net.www.protocol.https.HttpsClient.<init>(HttpsClient.java:267) ~[?:?] {}
+	at sun.net.www.protocol.https.HttpsClient.New(HttpsClient.java:381) ~[?:?] {}
+	at sun.net.www.protocol.https.AbstractDelegateHttpsURLConnection.getNewHttpClient(AbstractDelegateHttpsURLConnection.java:196) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.plainConnect0(HttpURLConnection.java:1310) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.plainConnect(HttpURLConnection.java:1151) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.connect(HttpURLConnection.java:1080) ~[?:?] {}
+	at sun.net.www.protocol.https.AbstractDelegateHttpsURLConnection.connect(AbstractDelegateHttpsURLConnection.java:181) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.getInputStream0(HttpURLConnection.java:1719) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.getInputStream(HttpURLConnection.java:1644) ~[?:?] {}
+	at sun.net.www.protocol.https.HttpsURLConnectionImpl.getInputStream(HttpsURLConnectionImpl.java:224) ~[?:?] {}
+	at com.mojang.authlib.HttpAuthenticationService.performGetRequest(HttpAuthenticationService.java:140) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:96) ~[authlib-4.0.43.jar%2375!/:?] {}
+	... 9 more
+[09:23:51] [main/WARN] [ne.mi.co.ForgeHooks/WP]: The following mods have version differences that were not resolved:
+riftlandform61qa (version 1 -> MISSING)
+Things may not work well.
+[09:23:51] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wild.bell_keeper.ring Expected: 1482 Got: 1574
+[09:23:51] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wild.bell_keeper.step Expected: 1483 Got: 1575
+[09:23:51] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wild.red_clad_ghost.cloth Expected: 1512 Got: 1576
+[09:23:51] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wild.red_clad_ghost.appear Expected: 1513 Got: 1577
+[09:23:51] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:night.wendigo.branch Expected: 1522 Got: 1578
+[09:23:51] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:night.wendigo.breath Expected: 1523 Got: 1579
+[09:23:51] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:night.wendigo.impact Expected: 1524 Got: 1580
+[09:23:51] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:night.werewolf.howl Expected: 1537 Got: 1581
+[09:23:51] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:night.werewolf.growl Expected: 1538 Got: 1582
+[09:23:51] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:night.werewolf.scrape Expected: 1539 Got: 1583
+[09:23:51] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:night.mimic.echo_sheep Expected: 1544 Got: 1584
+[09:23:51] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:night.mimic.echo_villager Expected: 1545 Got: 1585
+[09:23:51] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:night.mimic.echo_animal_hurt Expected: 1546 Got: 1586
+[09:23:51] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:night.mimic.echo_door Expected: 1547 Got: 1587
+[09:23:51] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:night.mimic.echo_step Expected: 1548 Got: 1588
+[09:23:51] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:night.mimic.voice_crack Expected: 1549 Got: 1589
+[09:23:51] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:night.drowner.reverse Expected: 1558 Got: 1590
+[09:23:51] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:night.drowner.swim Expected: 1559 Got: 1591
+[09:23:51] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:night.drowner.shore Expected: 1560 Got: 1592
+[09:23:51] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:night.drowner.enter Expected: 1561 Got: 1593
+[09:23:51] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:night.drowner.leave Expected: 1562 Got: 1594
+[09:23:51] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:floating_whale_call Expected: 1581 Got: 1595
+[09:23:51] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:floating_whale_hurt Expected: 1582 Got: 1596
+[09:23:51] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:floating_whale_death Expected: 1583 Got: 1597
+[09:23:51] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:court_guard.armor_rise Expected: 1584 Got: 1598
+[09:23:51] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:court_guard.shield_set Expected: 1585 Got: 1599
+[09:23:51] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:court_guard.step Expected: 1586 Got: 1600
+[09:23:51] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:court_guard.strike Expected: 1587 Got: 1601
+[09:23:51] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:court_guard.hurt Expected: 1588 Got: 1602
+[09:23:51] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:court_guard.death Expected: 1589 Got: 1603
+[09:23:51] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:crystal_butterfly_wings Expected: 1590 Got: 1604
+[09:23:51] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:crystal_butterfly_perch Expected: 1591 Got: 1605
+[09:23:51] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:crystal_butterfly_hurt Expected: 1592 Got: 1606
+[09:23:51] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:crystal_butterfly_death Expected: 1593 Got: 1607
+[09:23:51] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:lost_sentinel.plate Expected: 1594 Got: 1608
+[09:23:51] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:lost_sentinel.cloth Expected: 1595 Got: 1609
+[09:23:51] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:lost_sentinel.alert Expected: 1596 Got: 1610
+[09:23:51] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:lost_sentinel.strike Expected: 1597 Got: 1611
+[09:23:51] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:lost_sentinel.hurt Expected: 1598 Got: 1612
+[09:23:51] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:lost_sentinel.death Expected: 1599 Got: 1613
+[09:23:51] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:rift.star_deer.hoof Expected: 1600 Got: 1614
+[09:23:51] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:rift.star_deer.drink Expected: 1601 Got: 1615
+[09:23:51] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:rift.star_deer.antler Expected: 1602 Got: 1616
+[09:23:51] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:rift.star_deer.hurt Expected: 1603 Got: 1617
+[09:23:51] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:rift.star_deer.death Expected: 1604 Got: 1618
+[09:23:52] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/workspace/scratch/8b668d397669/qa-wildlife-20261223/pure-ordinary275/runtime-immersion-first-20261223-092331/libraries/net/minecraft/server/1.20.1-20230612.114412/server-1.20.1-20230612.114412-srg.jar%23105!/assets/.mcassetsroot' uses unexpected schema
+[09:23:52] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/workspace/scratch/8b668d397669/qa-wildlife-20261223/pure-ordinary275/runtime-immersion-first-20261223-092331/libraries/net/minecraft/server/1.20.1-20230612.114412/server-1.20.1-20230612.114412-srg.jar%23105!/data/.mcassetsroot' uses unexpected schema
+[09:23:52] [main/WARN] [minecraft/Pack]: Missing metadata in pack mod:riftwild275qa
+[09:23:52] [main/WARN] [minecraft/MinecraftServer]: Missing data pack mod:riftwild275qa
+[09:23:55] [main/INFO] [minecraft/RecipeManager]: Loaded 7 recipes
+[09:23:55] [main/INFO] [minecraft/AdvancementList]: Loaded 1421 advancements
+[09:23:56] [Server thread/INFO] [minecraft/DedicatedServer]: Starting minecraft server version 1.20.1
+[09:23:56] [Server thread/INFO] [minecraft/DedicatedServer]: Loading properties
+[09:23:56] [Server thread/INFO] [minecraft/DedicatedServer]: Default game type: SURVIVAL
+[09:23:56] [Server thread/INFO] [minecraft/MinecraftServer]: Generating keypair
+[09:23:57] [Server thread/INFO] [minecraft/DedicatedServer]: Starting Minecraft server on 127.0.0.1:26982
+[09:23:57] [Server thread/INFO] [minecraft/ServerConnectionListener]: Using epoll channel type
+[09:23:57] [Server thread/WARN] [io.ne.ut.in.MacAddressUtil/]: Failed to find a usable hardware address from the network interfaces; using random bytes: d7:61:45:06:2e:f2:fa:bf
+[09:23:58] [Server thread/WARN] [minecraft/DedicatedServer]: **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[09:23:58] [Server thread/WARN] [minecraft/DedicatedServer]: The server will make no attempt to authenticate usernames. Beware.
+[09:23:58] [Server thread/WARN] [minecraft/DedicatedServer]: While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
+[09:23:58] [Server thread/WARN] [minecraft/DedicatedServer]: To change this, set "online-mode" to "true" in the server.properties file.
+[09:23:58] [Server thread/INFO] [de.ri.wo.LocalUndergroundBiomes/]: Riftstrata local underground biome scope attached to vanilla Overworld
+[09:23:58] [Server thread/INFO] [minecraft/DedicatedServer]: Preparing level "Wild275Synthetic"
+[09:24:09] [Server thread/INFO] [minecraft/MinecraftServer]: Preparing start region for dimension minecraft:overworld
+[09:24:30] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[09:24:30] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[09:24:30] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[09:24:30] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[09:24:30] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[09:24:30] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[09:24:30] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[09:24:30] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[09:24:30] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[09:24:30] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[09:24:30] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[09:24:30] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[09:24:30] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[09:24:30] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[09:24:30] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[09:24:30] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[09:24:30] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[09:24:30] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[09:24:30] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[09:24:30] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[09:24:30] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[09:24:30] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[09:24:30] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[09:24:30] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[09:24:30] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[09:24:30] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[09:24:30] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[09:24:30] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[09:24:30] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[09:24:30] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[09:24:30] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[09:24:30] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[09:24:30] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[09:24:30] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[09:24:30] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[09:24:30] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[09:24:30] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[09:24:30] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[09:24:30] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[09:24:30] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[09:24:30] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[09:24:30] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[09:24:30] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[09:24:30] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[09:24:31] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[09:24:31] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[09:24:32] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[09:24:32] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[09:24:33] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[09:24:33] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[09:24:34] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[09:24:34] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[09:24:35] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[09:24:35] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[09:24:36] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[09:24:36] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[09:24:37] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[09:24:38] [Server thread/INFO] [minecraft/LoggerChunkProgressListener]: Time elapsed: 29255 ms
+[09:24:38] [Server thread/INFO] [minecraft/DedicatedServer]: Done (40.138s)! For help, type "help"
+[09:24:38] [LanServerPinger #1/WARN] [minecraft/LanServerPinger]: LanServerPinger: Network is unreachable
+[09:24:38] [Server thread/INFO] [ne.mi.se.pe.PermissionAPI/]: Successfully initialized permission handler forge:default_handler
+WILD275_NATIVE TEST_INITIAL_DUSK_ONLY before=18000 after=12500 daylightCycle=true
+[09:24:39] [Server thread/INFO] [minecraft/PlayerList]: Wild275Observer[embedded] logged in with entity id 97 at (73.5, 67.0, 218.5)
+[09:24:39] [Server thread/INFO] [minecraft/MinecraftServer]: Wild275Observer joined the game
+WILD275_NATIVE START seed=12001 dayTime=12500 moon=0 spawn=true difficulty=NORMAL window=3000
+[09:24:40] [Server thread/INFO] [minecraft/MinecraftServer]: Wild275Observer has made the advancement [Suit Up]
+WILD275_NATIVE PLAYER_CHUNK_MOVE pos=BlockPos{x=-3728, y=76, z=-1697} chunk=[-233, -107] entityTicks=false loaded=2938
+WILD275_NATIVE COLD_FULL_SITE phase=forest anchor=BlockPos{x=-3728, y=76, z=-1697} nativeDayTime=12520 elapsedTick=20 wanted=[wraith, wendigo] noForceLoad=true
+[09:24:54] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 13003ms or 260 ticks behind
+WILD275_NATIVE FRESH_SPECTATOR_PREFLIGHT phase=forest ticks=50 full=true near=true loaded=3137 spectator=true
+WILD275_NATIVE FRESH_SPECTATOR_PREFLIGHT phase=forest ticks=100 full=true near=true loaded=3137 spectator=true
+WILD275_NATIVE PURE_HABITAT_PREFILTER sampledEvery2Horizontal=true phase=forest actualProductionEligible=[wendigo:793, wraith:2538] selected=BlockPos{x=-3712, y=76, z=-1705} score=2456 noRandomRuleCall=true noBlocksChanged=true
+WILD275_NATIVE LIVE_DENSITY_NOT_REPOSITIONED selectedHypothetical=BlockPos{x=-3712, y=76, z=-1705} actualAnchor=BlockPos{x=-3728, y=76, z=-1697}
+WILD275_NATIVE FRESH_SURVIVAL_START phase=forest beforeCap={CREATURE=>79} anchor=BlockPos{x=-3728, y=76, z=-1697} actualNaturalDayTime=12640 actualRain=false rainLevel=0.0 skyDarken=4 noEntitiesCleared=true noSpawnRuleChange=true
+WILD275_NATIVE FRESH_SURVIVAL_NATIVE_TICKS phase=forest actualSurvival=true spawnRule=true
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=0 target=BlockPos{x=-3728, y=76, z=-1697} actual=(-3727.5, 76.0, -1696.5) biome=dark_forest health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=1 target=BlockPos{x=-3728, y=76, z=-1698} actual=(-3727.5, 76.0, -1697.5) biome=dark_forest health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=2 target=BlockPos{x=-3727, y=76, z=-1698} actual=(-3726.5, 76.0, -1697.5) biome=dark_forest health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=3 target=BlockPos{x=-3727, y=75, z=-1699} actual=(-3726.5, 75.14584062504457, -1698.5) biome=dark_forest health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=4 target=BlockPos{x=-3727, y=75, z=-1700} actual=(-3726.5, 75.0, -1699.5) biome=dark_forest health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=5 target=BlockPos{x=-3727, y=75, z=-1701} actual=(-3726.5, 75.0, -1700.5) biome=dark_forest health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=6 target=BlockPos{x=-3727, y=75, z=-1702} actual=(-3726.5, 75.0, -1701.5) biome=dark_forest health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=7 target=BlockPos{x=-3726, y=75, z=-1702} actual=(-3725.5, 75.0, -1701.5) biome=dark_forest health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=8 target=BlockPos{x=-3725, y=75, z=-1702} actual=(-3724.5, 75.0, -1701.5) biome=dark_forest health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=9 target=BlockPos{x=-3724, y=75, z=-1702} actual=(-3723.5, 75.0, -1701.5) biome=dark_forest health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=10 target=BlockPos{x=-3723, y=75, z=-1702} actual=(-3722.5, 75.0, -1701.5) biome=dark_forest health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=11 target=BlockPos{x=-3722, y=75, z=-1702} actual=(-3721.5, 75.0, -1701.5) biome=dark_forest health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=12 target=BlockPos{x=-3721, y=75, z=-1702} actual=(-3720.5, 75.0, -1701.5) biome=dark_forest health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=13 target=BlockPos{x=-3720, y=75, z=-1702} actual=(-3719.5, 75.0, -1701.5) biome=dark_forest health=20.0
+WILD275_NATIVE NORMAL_WALK_OBSERVATION phase=forest walkedTicks=86 actualDistance=14.308494332412868 netMax=10.295630140987 routeIndex=14 defenseHits=0 defenseKills=0 hp=20.0 food=20 survival=true
+WILD275_NATIVE PROGRESS phase=forest elapsed=100 nativeDayTime=12740 night=true connected=1 loaded=3385 mobcapState={CREATURE=>85, WATER_AMBIENT=>18, AMBIENT=>15, AXOLOTLS=>3, MONSTER=>12} seen=[] hits=[] placement={} positive={}
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=14 target=BlockPos{x=-3719, y=75, z=-1702} actual=(-3718.5, 75.0, -1701.5) biome=dark_forest health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=15 target=BlockPos{x=-3719, y=75, z=-1703} actual=(-3718.5, 75.0, -1702.5) biome=dark_forest health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=16 target=BlockPos{x=-3718, y=75, z=-1703} actual=(-3717.5, 75.0, -1702.5) biome=dark_forest health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=17 target=BlockPos{x=-3717, y=75, z=-1703} actual=(-3716.5, 75.0, -1702.5) biome=dark_forest health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=18 target=BlockPos{x=-3716, y=75, z=-1703} actual=(-3715.5, 75.0, -1702.5) biome=dark_forest health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=19 target=BlockPos{x=-3715, y=75, z=-1703} actual=(-3714.5, 75.0, -1702.5) biome=dark_forest health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=20 target=BlockPos{x=-3714, y=75, z=-1703} actual=(-3713.5, 75.0, -1702.5) biome=dark_forest health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=21 target=BlockPos{x=-3713, y=75, z=-1703} actual=(-3712.5, 75.0, -1702.5) biome=dark_forest health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=22 target=BlockPos{x=-3712, y=75, z=-1703} actual=(-3711.5, 75.0, -1702.5) biome=dark_forest health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=23 target=BlockPos{x=-3711, y=75, z=-1703} actual=(-3710.5, 75.0, -1702.5) biome=dark_forest health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=24 target=BlockPos{x=-3711, y=75, z=-1704} actual=(-3710.5, 75.0, -1703.5) biome=dark_forest health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=25 target=BlockPos{x=-3711, y=75, z=-1705} actual=(-3710.5, 75.0, -1704.5) biome=dark_forest health=20.0
+[09:25:24] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 15599ms or 311 ticks behind
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=26 target=BlockPos{x=-3710, y=75, z=-1705} actual=(-3709.5, 75.0, -1704.5) biome=dark_forest health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=27 target=BlockPos{x=-3710, y=75, z=-1706} actual=(-3709.5, 75.0, -1705.5) biome=dark_forest health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=28 target=BlockPos{x=-3710, y=75, z=-1707} actual=(-3709.5, 75.0, -1706.5) biome=dark_forest health=20.0
+WILD275_NATIVE NORMAL_WALK_OBSERVATION phase=forest walkedTicks=171 actualDistance=28.478494332412943 netMax=20.674353677926707 routeIndex=29 defenseHits=0 defenseKills=0 hp=20.0 food=20 survival=true
+WILD275_NATIVE PROGRESS phase=forest elapsed=200 nativeDayTime=12840 night=true connected=1 loaded=3386 mobcapState={CREATURE=>85, WATER_AMBIENT=>20, AMBIENT=>15, AXOLOTLS=>4, MONSTER=>26} seen=[] hits=[] placement={} positive={}
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=29 target=BlockPos{x=-3710, y=75, z=-1708} actual=(-3709.5, 75.0, -1707.5) biome=dark_forest health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=30 target=BlockPos{x=-3710, y=75, z=-1709} actual=(-3709.5, 75.0, -1708.5) biome=dark_forest health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=31 target=BlockPos{x=-3710, y=75, z=-1710} actual=(-3709.5, 75.0, -1709.5) biome=dark_forest health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=32 target=BlockPos{x=-3710, y=75, z=-1711} actual=(-3709.5, 75.0, -1710.5) biome=dark_forest health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=33 target=BlockPos{x=-3710, y=75, z=-1712} actual=(-3709.5, 75.0, -1711.5) biome=dark_forest health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=34 target=BlockPos{x=-3710, y=75, z=-1713} actual=(-3709.5, 75.0, -1712.5) biome=dark_forest health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=35 target=BlockPos{x=-3710, y=75, z=-1714} actual=(-3709.5, 75.0, -1713.5) biome=dark_forest health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=36 target=BlockPos{x=-3710, y=75, z=-1715} actual=(-3709.5, 75.0, -1714.5) biome=dark_forest health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=37 target=BlockPos{x=-3710, y=75, z=-1716} actual=(-3709.5, 75.0, -1715.5) biome=dark_forest health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=38 target=BlockPos{x=-3710, y=75, z=-1717} actual=(-3709.5, 75.0, -1716.5) biome=dark_forest health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=39 target=BlockPos{x=-3710, y=75, z=-1718} actual=(-3709.5, 75.0, -1717.5) biome=dark_forest health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=40 target=BlockPos{x=-3709, y=75, z=-1718} actual=(-3708.5, 75.0, -1717.5) biome=dark_forest health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=41 target=BlockPos{x=-3708, y=75, z=-1718} actual=(-3707.5, 75.0, -1717.5) biome=dark_forest health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=42 target=BlockPos{x=-3708, y=75, z=-1719} actual=(-3707.5, 75.0, -1718.5) biome=dark_forest health=20.0
+WILD275_NATIVE NORMAL_WALK_OBSERVATION phase=forest walkedTicks=257 actualDistance=42.81849433241309 netMax=30.1114612730769 routeIndex=43 defenseHits=0 defenseKills=0 hp=20.0 food=20 survival=true
+WILD275_NATIVE PROGRESS phase=forest elapsed=300 nativeDayTime=12940 night=true connected=1 loaded=3461 mobcapState={CREATURE=>101, WATER_AMBIENT=>20, AMBIENT=>15, AXOLOTLS=>7, UNDERGROUND_WATER_CREATURE=>4, MONSTER=>35} seen=[] hits=[] placement={} positive={}
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=43 target=BlockPos{x=-3708, y=75, z=-1720} actual=(-3707.5, 75.0, -1719.5) biome=dark_forest health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=44 target=BlockPos{x=-3708, y=75, z=-1721} actual=(-3707.5, 75.0, -1720.5) biome=dark_forest health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=45 target=BlockPos{x=-3708, y=75, z=-1722} actual=(-3707.5, 75.0, -1721.5) biome=dark_forest health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=46 target=BlockPos{x=-3708, y=75, z=-1723} actual=(-3707.5, 75.0, -1722.5) biome=dark_forest health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=47 target=BlockPos{x=-3708, y=75, z=-1724} actual=(-3707.5, 75.0, -1723.5) biome=dark_forest health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=48 target=BlockPos{x=-3708, y=75, z=-1725} actual=(-3707.5, 75.0, -1724.5) biome=dark_forest health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=49 target=BlockPos{x=-3708, y=75, z=-1726} actual=(-3707.5, 75.0, -1725.5) biome=dark_forest health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=50 target=BlockPos{x=-3708, y=74, z=-1727} actual=(-3707.5, 74.14584062504457, -1726.5) biome=dark_forest health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=51 target=BlockPos{x=-3708, y=74, z=-1728} actual=(-3707.5, 74.0, -1727.5) biome=dark_forest health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=52 target=BlockPos{x=-3708, y=74, z=-1729} actual=(-3707.5, 74.0, -1728.5) biome=dark_forest health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=53 target=BlockPos{x=-3708, y=74, z=-1730} actual=(-3707.5, 74.0, -1729.5) biome=dark_forest health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=54 target=BlockPos{x=-3707, y=74, z=-1730} actual=(-3706.5, 74.0, -1729.5) biome=dark_forest health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=55 target=BlockPos{x=-3707, y=74, z=-1731} actual=(-3706.5, 74.0, -1730.5) biome=dark_forest health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=56 target=BlockPos{x=-3707, y=74, z=-1732} actual=(-3706.5, 74.0, -1731.5) biome=dark_forest health=20.0
+WILD275_NATIVE NORMAL_WALK_OBSERVATION phase=forest walkedTicks=343 actualDistance=57.12698866482596 netMax=41.25481911243843 routeIndex=57 defenseHits=0 defenseKills=0 hp=20.0 food=20 survival=true
+WILD275_NATIVE PROGRESS phase=forest elapsed=400 nativeDayTime=13040 night=true connected=1 loaded=3538 mobcapState={CREATURE=>110, WATER_AMBIENT=>18, AMBIENT=>15, AXOLOTLS=>7, UNDERGROUND_WATER_CREATURE=>8, MONSTER=>70} seen=[] hits=[] placement={} positive={}
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=57 target=BlockPos{x=-3707, y=74, z=-1733} actual=(-3706.5, 74.0, -1732.5) biome=dark_forest health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=58 target=BlockPos{x=-3707, y=73, z=-1734} actual=(-3706.5, 73.14584062504457, -1733.5) biome=dark_forest health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=59 target=BlockPos{x=-3707, y=73, z=-1735} actual=(-3706.5, 73.0, -1734.5) biome=dark_forest health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=60 target=BlockPos{x=-3707, y=73, z=-1736} actual=(-3706.5, 73.0, -1735.5) biome=dark_forest health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=61 target=BlockPos{x=-3707, y=73, z=-1737} actual=(-3706.5, 73.0, -1736.5) biome=dark_forest health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=62 target=BlockPos{x=-3707, y=73, z=-1738} actual=(-3706.5, 73.0, -1737.5) biome=dark_forest health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=63 target=BlockPos{x=-3707, y=73, z=-1739} actual=(-3706.5, 73.0, -1738.5) biome=dark_forest health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=64 target=BlockPos{x=-3707, y=73, z=-1740} actual=(-3706.5, 73.0, -1739.5) biome=dark_forest health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=65 target=BlockPos{x=-3706, y=73, z=-1740} actual=(-3705.5, 73.0, -1739.5) biome=dark_forest health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=66 target=BlockPos{x=-3705, y=73, z=-1740} actual=(-3704.5, 73.0, -1739.5) biome=dark_forest health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=67 target=BlockPos{x=-3704, y=73, z=-1740} actual=(-3703.5, 73.0, -1739.5) biome=dark_forest health=20.0
+[09:25:54] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 14340ms or 286 ticks behind
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=68 target=BlockPos{x=-3703, y=73, z=-1740} actual=(-3702.5, 73.0, -1739.5) biome=dark_forest health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=69 target=BlockPos{x=-3702, y=73, z=-1740} actual=(-3701.5, 73.0, -1739.5) biome=dark_forest health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=70 target=BlockPos{x=-3701, y=73, z=-1740} actual=(-3700.5, 73.0, -1739.5) biome=dark_forest health=20.0
+WILD275_NATIVE NORMAL_WALK_OBSERVATION phase=forest walkedTicks=429 actualDistance=71.43548299723884 netMax=51.20664117084833 routeIndex=71 defenseHits=0 defenseKills=0 hp=20.0 food=20 survival=true
+WILD275_NATIVE PROGRESS phase=forest elapsed=500 nativeDayTime=13140 night=true connected=1 loaded=3538 mobcapState={CREATURE=>110, WATER_AMBIENT=>15, AMBIENT=>15, AXOLOTLS=>7, UNDERGROUND_WATER_CREATURE=>8, MONSTER=>72} seen=[] hits=[] placement={} positive={}
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=71 target=BlockPos{x=-3701, y=73, z=-1741} actual=(-3700.5, 73.0, -1740.5) biome=dark_forest health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=72 target=BlockPos{x=-3701, y=73, z=-1742} actual=(-3700.5, 73.0, -1741.5) biome=dark_forest health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=73 target=BlockPos{x=-3701, y=73, z=-1743} actual=(-3700.5, 73.0, -1742.5) biome=dark_forest health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=74 target=BlockPos{x=-3701, y=73, z=-1744} actual=(-3700.5, 73.0, -1743.5) biome=dark_forest health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=75 target=BlockPos{x=-3700, y=73, z=-1744} actual=(-3699.5, 73.0, -1743.5) biome=dark_forest health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=76 target=BlockPos{x=-3699, y=73, z=-1744} actual=(-3698.5, 73.0, -1743.5) biome=dark_forest health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=77 target=BlockPos{x=-3698, y=73, z=-1744} actual=(-3697.5, 73.0, -1743.5) biome=dark_forest health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=78 target=BlockPos{x=-3698, y=73, z=-1745} actual=(-3697.5, 73.0, -1744.5) biome=dark_forest health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=79 target=BlockPos{x=-3698, y=73, z=-1746} actual=(-3697.5, 73.0, -1745.5) biome=dark_forest health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=80 target=BlockPos{x=-3698, y=73, z=-1747} actual=(-3697.5, 73.0, -1746.5) biome=dark_forest health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=81 target=BlockPos{x=-3698, y=73, z=-1748} actual=(-3697.5, 73.0, -1747.5) biome=dark_forest health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=82 target=BlockPos{x=-3698, y=73, z=-1749} actual=(-3697.5, 73.0, -1748.5) biome=dark_forest health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=83 target=BlockPos{x=-3697, y=73, z=-1749} actual=(-3696.5, 73.0, -1748.5) biome=dark_forest health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=84 target=BlockPos{x=-3696, y=73, z=-1749} actual=(-3695.5, 73.0, -1748.5) biome=dark_forest health=20.0
+WILD275_NATIVE NORMAL_WALK_OBSERVATION phase=forest walkedTicks=515 actualDistance=85.77548299723898 netMax=61.507093086895466 routeIndex=85 defenseHits=0 defenseKills=0 hp=20.0 food=20 survival=true
+WILD275_NATIVE PROGRESS phase=forest elapsed=600 nativeDayTime=13240 night=true connected=1 loaded=3539 mobcapState={CREATURE=>111, WATER_AMBIENT=>15, AMBIENT=>16, AXOLOTLS=>7, UNDERGROUND_WATER_CREATURE=>7, MONSTER=>70} seen=[] hits=[] placement={} positive={}
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=85 target=BlockPos{x=-3695, y=73, z=-1749} actual=(-3694.5, 73.0, -1748.5) biome=dark_forest health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=86 target=BlockPos{x=-3694, y=73, z=-1749} actual=(-3693.5, 73.0, -1748.5) biome=dark_forest health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=87 target=BlockPos{x=-3693, y=72, z=-1749} actual=(-3692.5, 72.14584062504457, -1748.5) biome=dark_forest health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=88 target=BlockPos{x=-3692, y=72, z=-1749} actual=(-3691.5, 72.0, -1748.5) biome=dark_forest health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=89 target=BlockPos{x=-3692, y=72, z=-1750} actual=(-3691.5, 72.0, -1749.5) biome=dark_forest health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=90 target=BlockPos{x=-3691, y=72, z=-1750} actual=(-3690.5, 72.0, -1749.5) biome=dark_forest health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=91 target=BlockPos{x=-3691, y=72, z=-1751} actual=(-3690.5, 72.0, -1750.5) biome=dark_forest health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=92 target=BlockPos{x=-3691, y=72, z=-1752} actual=(-3690.5, 72.0, -1751.5) biome=dark_forest health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=93 target=BlockPos{x=-3691, y=72, z=-1753} actual=(-3690.5, 72.0, -1752.5) biome=dark_forest health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=94 target=BlockPos{x=-3691, y=72, z=-1754} actual=(-3690.5, 72.0, -1753.5) biome=dark_forest health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=95 target=BlockPos{x=-3691, y=72, z=-1755} actual=(-3690.5, 72.0, -1754.5) biome=dark_forest health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=96 target=BlockPos{x=-3690, y=72, z=-1755} actual=(-3689.5, 72.0, -1754.5) biome=dark_forest health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=97 target=BlockPos{x=-3689, y=72, z=-1755} actual=(-3688.5, 72.0, -1754.5) biome=dark_forest health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=98 target=BlockPos{x=-3689, y=72, z=-1756} actual=(-3688.5, 72.0, -1755.5) biome=dark_forest health=20.0
+WILD275_NATIVE NORMAL_WALK_OBSERVATION phase=forest walkedTicks=601 actualDistance=100.08397732965184 netMax=71.43544288376775 routeIndex=99 defenseHits=0 defenseKills=0 hp=20.0 food=20 survival=true
+WILD275_NATIVE PROGRESS phase=forest elapsed=700 nativeDayTime=13340 night=true connected=1 loaded=3539 mobcapState={CREATURE=>115, WATER_AMBIENT=>1, AMBIENT=>15, AXOLOTLS=>7, UNDERGROUND_WATER_CREATURE=>7, MONSTER=>70} seen=[] hits=[] placement={} positive={}
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=99 target=BlockPos{x=-3689, y=72, z=-1757} actual=(-3688.5, 72.0, -1756.5) biome=dark_forest health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=100 target=BlockPos{x=-3689, y=72, z=-1758} actual=(-3688.5, 72.0, -1757.5) biome=dark_forest health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=101 target=BlockPos{x=-3689, y=72, z=-1759} actual=(-3688.5, 72.0, -1758.5) biome=dark_forest health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=102 target=BlockPos{x=-3689, y=72, z=-1760} actual=(-3688.5, 72.0, -1759.5) biome=dark_forest health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=103 target=BlockPos{x=-3688, y=72, z=-1760} actual=(-3687.5, 72.0, -1759.5) biome=dark_forest health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=104 target=BlockPos{x=-3687, y=72, z=-1760} actual=(-3686.5, 72.0, -1759.5) biome=dark_forest health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=105 target=BlockPos{x=-3686, y=72, z=-1760} actual=(-3685.5, 72.0, -1759.5) biome=dark_forest health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=106 target=BlockPos{x=-3685, y=72, z=-1760} actual=(-3684.5, 72.0, -1759.5) biome=dark_forest health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=107 target=BlockPos{x=-3684, y=72, z=-1760} actual=(-3683.5, 72.0, -1759.5) biome=dark_forest health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=108 target=BlockPos{x=-3683, y=72, z=-1760} actual=(-3682.5, 72.0, -1759.5) biome=dark_forest health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=109 target=BlockPos{x=-3682, y=72, z=-1760} actual=(-3681.5, 72.0, -1759.5) biome=dark_forest health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=110 target=BlockPos{x=-3681, y=72, z=-1760} actual=(-3680.5, 72.0, -1759.5) biome=dark_forest health=20.0
+[09:26:21] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 12115ms or 242 ticks behind
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=111 target=BlockPos{x=-3680, y=72, z=-1760} actual=(-3679.5, 72.0, -1759.5) biome=dark_forest health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=112 target=BlockPos{x=-3679, y=72, z=-1760} actual=(-3678.5, 72.0, -1759.5) biome=dark_forest health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=113 target=BlockPos{x=-3678, y=72, z=-1760} actual=(-3677.5, 72.0, -1759.5) biome=dark_forest health=20.0
+WILD275_NATIVE NORMAL_WALK_OBSERVATION phase=forest walkedTicks=686 actualDistance=114.23397732965148 netMax=80.43009387039157 routeIndex=114 defenseHits=0 defenseKills=0 hp=20.0 food=20 survival=true
+WILD275_NATIVE PROGRESS phase=forest elapsed=800 nativeDayTime=13440 night=true connected=1 loaded=3573 mobcapState={CREATURE=>117, WATER_AMBIENT=>1, AMBIENT=>17, AXOLOTLS=>7, UNDERGROUND_WATER_CREATURE=>6, MONSTER=>70} seen=[] hits=[] placement={} positive={}
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=114 target=BlockPos{x=-3677, y=72, z=-1760} actual=(-3676.5, 72.0, -1759.5) biome=dark_forest health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=115 target=BlockPos{x=-3676, y=72, z=-1760} actual=(-3675.5, 72.0, -1759.5) biome=dark_forest health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=116 target=BlockPos{x=-3675, y=72, z=-1760} actual=(-3674.5, 72.0, -1759.5) biome=dark_forest health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=117 target=BlockPos{x=-3674, y=72, z=-1760} actual=(-3673.5, 72.0, -1759.5) biome=dark_forest health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=118 target=BlockPos{x=-3673, y=72, z=-1760} actual=(-3672.5, 72.0, -1759.5) biome=dark_forest health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=119 target=BlockPos{x=-3672, y=72, z=-1760} actual=(-3671.5, 72.0, -1759.5) biome=dark_forest health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=120 target=BlockPos{x=-3671, y=72, z=-1760} actual=(-3670.5, 72.0, -1759.5) biome=dark_forest health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=121 target=BlockPos{x=-3670, y=72, z=-1760} actual=(-3669.5, 72.0, -1759.5) biome=dark_forest health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=122 target=BlockPos{x=-3670, y=72, z=-1761} actual=(-3669.5, 72.0, -1760.5) biome=dark_forest health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=123 target=BlockPos{x=-3670, y=72, z=-1762} actual=(-3669.5, 72.0, -1761.5) biome=dark_forest health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=124 target=BlockPos{x=-3670, y=72, z=-1763} actual=(-3669.5, 72.0, -1762.5) biome=dark_forest health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=125 target=BlockPos{x=-3670, y=72, z=-1764} actual=(-3669.5, 72.0, -1763.5) biome=dark_forest health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=126 target=BlockPos{x=-3670, y=72, z=-1765} actual=(-3669.5, 72.0, -1764.5) biome=dark_forest health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=127 target=BlockPos{x=-3670, y=72, z=-1766} actual=(-3669.5, 72.0, -1765.5) biome=dark_forest health=20.0
+WILD275_NATIVE NORMAL_WALK_OBSERVATION phase=forest walkedTicks=772 actualDistance=128.57397732965163 netMax=90.39931194428429 routeIndex=128 defenseHits=0 defenseKills=0 hp=20.0 food=20 survival=true
+WILD275_NATIVE PROGRESS phase=forest elapsed=900 nativeDayTime=13540 night=true connected=1 loaded=3564 mobcapState={CREATURE=>109, AMBIENT=>17, AXOLOTLS=>7, UNDERGROUND_WATER_CREATURE=>6, MONSTER=>70} seen=[] hits=[] placement={} positive={}
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=128 target=BlockPos{x=-3670, y=72, z=-1767} actual=(-3669.5, 72.0, -1766.5) biome=dark_forest health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=129 target=BlockPos{x=-3670, y=72, z=-1768} actual=(-3669.5, 72.0, -1767.5) biome=dark_forest health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=130 target=BlockPos{x=-3670, y=72, z=-1769} actual=(-3669.5, 72.0, -1768.5) biome=dark_forest health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=131 target=BlockPos{x=-3670, y=72, z=-1770} actual=(-3669.5, 72.0, -1769.5) biome=dark_forest health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=132 target=BlockPos{x=-3670, y=72, z=-1771} actual=(-3669.5, 72.0, -1770.5) biome=dark_forest health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=133 target=BlockPos{x=-3670, y=72, z=-1772} actual=(-3669.5, 72.0, -1771.5) biome=dark_forest health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=134 target=BlockPos{x=-3670, y=72, z=-1773} actual=(-3669.5, 72.0, -1772.5) biome=dark_forest health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=135 target=BlockPos{x=-3670, y=72, z=-1774} actual=(-3669.5, 72.0, -1773.5) biome=dark_forest health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=136 target=BlockPos{x=-3670, y=72, z=-1775} actual=(-3669.5, 72.0, -1774.5) biome=dark_forest health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=137 target=BlockPos{x=-3670, y=72, z=-1776} actual=(-3669.5, 72.0, -1775.5) biome=dark_forest health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=138 target=BlockPos{x=-3670, y=72, z=-1777} actual=(-3669.5, 72.0, -1776.5) biome=dark_forest health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=139 target=BlockPos{x=-3670, y=72, z=-1778} actual=(-3669.5, 72.0, -1777.5) biome=dark_forest health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=140 target=BlockPos{x=-3670, y=72, z=-1779} actual=(-3669.5, 72.0, -1778.5) biome=dark_forest health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=141 target=BlockPos{x=-3670, y=72, z=-1780} actual=(-3669.5, 72.0, -1779.5) biome=dark_forest health=20.0
+WILD275_NATIVE NORMAL_WALK_OBSERVATION phase=forest walkedTicks=858 actualDistance=142.91397732965177 netMax=101.81523658077924 routeIndex=142 defenseHits=0 defenseKills=0 hp=20.0 food=20 survival=true
+WILD275_NATIVE PROGRESS phase=forest elapsed=1000 nativeDayTime=13640 night=true connected=1 loaded=3578 mobcapState={CREATURE=>108, WATER_AMBIENT=>1, AMBIENT=>15, AXOLOTLS=>6, UNDERGROUND_WATER_CREATURE=>6, MONSTER=>72, WATER_CREATURE=>1} seen=[] hits=[] placement={} positive={}
+WILD275_NATIVE NORMAL_DEFENSE target=minecraft:spider uuid=531c8101-b3f6-46f4-9689-3b18a1110298 actualBefore=16.0 actualAfter=10.0 victimHealth=20.0 distance=2.9670215 autonomousTarget=true
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=142 target=BlockPos{x=-3670, y=72, z=-1781} actual=(-3669.5, 72.0, -1780.5) biome=dark_forest health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=143 target=BlockPos{x=-3670, y=72, z=-1782} actual=(-3669.5, 72.0, -1781.5) biome=dark_forest health=20.0
+WILD275_NATIVE NORMAL_DEFENSE target=minecraft:spider uuid=531c8101-b3f6-46f4-9689-3b18a1110298 actualBefore=10.0 actualAfter=4.000001 victimHealth=20.0 distance=2.665501 autonomousTarget=true
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=144 target=BlockPos{x=-3670, y=72, z=-1783} actual=(-3669.5, 72.0, -1782.5) biome=dark_forest health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=145 target=BlockPos{x=-3670, y=72, z=-1784} actual=(-3669.5, 72.0, -1783.5) biome=dark_forest health=20.0
+[09:26:38] [Server thread/INFO] [minecraft/MinecraftServer]: Wild275Observer has made the advancement [Monster Hunter]
+WILD275_NATIVE NORMAL_DEFENSE target=minecraft:spider uuid=531c8101-b3f6-46f4-9689-3b18a1110298 actualBefore=4.000001 actualAfter=0.0 victimHealth=20.0 distance=2.9521186 autonomousTarget=true
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=146 target=BlockPos{x=-3670, y=72, z=-1785} actual=(-3669.5, 72.0, -1784.5) biome=dark_forest health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=147 target=BlockPos{x=-3670, y=72, z=-1786} actual=(-3669.5, 72.0, -1785.5) biome=dark_forest health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=148 target=BlockPos{x=-3670, y=72, z=-1787} actual=(-3669.5, 72.0, -1786.5) biome=dark_forest health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=149 target=BlockPos{x=-3670, y=72, z=-1788} actual=(-3669.5, 72.0, -1787.5) biome=dark_forest health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=150 target=BlockPos{x=-3669, y=72, z=-1788} actual=(-3668.5, 72.0, -1787.5) biome=dark_forest health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=151 target=BlockPos{x=-3668, y=72, z=-1788} actual=(-3667.5, 72.0, -1787.5) biome=dark_forest health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=152 target=BlockPos{x=-3668, y=72, z=-1789} actual=(-3667.5, 72.0, -1788.5) biome=dark_forest health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=153 target=BlockPos{x=-3668, y=72, z=-1790} actual=(-3667.5, 72.0, -1789.5) biome=dark_forest health=20.0
+[09:26:40] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 4095ms or 81 ticks behind
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=154 target=BlockPos{x=-3668, y=72, z=-1791} actual=(-3667.5, 72.0, -1790.5) biome=dark_forest health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=155 target=BlockPos{x=-3668, y=72, z=-1792} actual=(-3667.5, 72.0, -1791.5) biome=dark_forest health=20.0
+WILD275_NATIVE NORMAL_WALK_OBSERVATION phase=forest walkedTicks=944 actualDistance=157.23397732965148 netMax=113.20777358467925 routeIndex=156 defenseHits=3 defenseKills=1 hp=20.0 food=20 survival=true
+WILD275_NATIVE PROGRESS phase=forest elapsed=1100 nativeDayTime=13740 night=true connected=1 loaded=3578 mobcapState={CREATURE=>110, WATER_AMBIENT=>4, AMBIENT=>15, AXOLOTLS=>6, UNDERGROUND_WATER_CREATURE=>6, MONSTER=>70, WATER_CREATURE=>2} seen=[] hits=[] placement={} positive={}
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=156 target=BlockPos{x=-3668, y=72, z=-1793} actual=(-3667.5, 72.0, -1792.5) biome=dark_forest health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=157 target=BlockPos{x=-3668, y=72, z=-1794} actual=(-3667.5, 72.0, -1793.5) biome=dark_forest health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=158 target=BlockPos{x=-3668, y=72, z=-1795} actual=(-3667.5, 72.0, -1794.5) biome=dark_forest health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=159 target=BlockPos{x=-3668, y=72, z=-1796} actual=(-3667.5, 72.0, -1795.5) biome=dark_forest health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=160 target=BlockPos{x=-3668, y=72, z=-1797} actual=(-3667.5, 72.0, -1796.5) biome=dark_forest health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=161 target=BlockPos{x=-3668, y=72, z=-1798} actual=(-3667.5, 72.0, -1797.5) biome=dark_forest health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=162 target=BlockPos{x=-3667, y=72, z=-1798} actual=(-3666.5, 72.0, -1797.5) biome=dark_forest health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=163 target=BlockPos{x=-3666, y=72, z=-1798} actual=(-3665.5, 72.0, -1797.5) biome=dark_forest health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=164 target=BlockPos{x=-3665, y=72, z=-1798} actual=(-3664.5, 72.0, -1797.5) biome=dark_forest health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=165 target=BlockPos{x=-3664, y=72, z=-1798} actual=(-3663.5, 72.0, -1797.5) biome=dark_forest health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=166 target=BlockPos{x=-3663, y=72, z=-1798} actual=(-3662.5, 72.0, -1797.5) biome=dark_forest health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=167 target=BlockPos{x=-3662, y=72, z=-1798} actual=(-3661.5, 72.0, -1797.5) biome=dark_forest health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=168 target=BlockPos{x=-3661, y=72, z=-1798} actual=(-3660.5, 72.0, -1797.5) biome=dark_forest health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=169 target=BlockPos{x=-3660, y=72, z=-1798} actual=(-3659.5, 72.0, -1797.5) biome=dark_forest health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=170 target=BlockPos{x=-3659, y=72, z=-1798} actual=(-3658.5, 72.0, -1797.5) biome=dark_forest health=20.0
+WILD275_NATIVE NORMAL_WALK_OBSERVATION phase=forest walkedTicks=1029 actualDistance=171.40397732965155 netMax=122.41523148693553 routeIndex=171 defenseHits=3 defenseKills=1 hp=20.0 food=20 survival=true
+WILD275_NATIVE PROGRESS phase=forest elapsed=1200 nativeDayTime=13840 night=true connected=1 loaded=3540 mobcapState={CREATURE=>108, WATER_AMBIENT=>3, AMBIENT=>15, AXOLOTLS=>5, UNDERGROUND_WATER_CREATURE=>4, MONSTER=>70, WATER_CREATURE=>2} seen=[] hits=[] placement={} positive={}
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=171 target=BlockPos{x=-3658, y=72, z=-1798} actual=(-3657.5, 72.0, -1797.5) biome=dark_forest health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=172 target=BlockPos{x=-3657, y=72, z=-1798} actual=(-3656.5, 72.0, -1797.5) biome=dark_forest health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=173 target=BlockPos{x=-3656, y=72, z=-1798} actual=(-3655.5, 72.0, -1797.5) biome=dark_forest health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=174 target=BlockPos{x=-3655, y=72, z=-1798} actual=(-3654.5, 72.0, -1797.5) biome=dark_forest health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=175 target=BlockPos{x=-3654, y=72, z=-1798} actual=(-3653.5, 72.0, -1797.5) biome=dark_forest health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=176 target=BlockPos{x=-3653, y=72, z=-1798} actual=(-3652.5, 72.0, -1797.5) biome=dark_forest health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=177 target=BlockPos{x=-3652, y=72, z=-1798} actual=(-3651.5, 72.0, -1797.5) biome=dark_forest health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=178 target=BlockPos{x=-3651, y=72, z=-1798} actual=(-3650.5, 72.0, -1797.5) biome=dark_forest health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=179 target=BlockPos{x=-3650, y=72, z=-1798} actual=(-3649.5, 72.0, -1797.5) biome=dark_forest health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=180 target=BlockPos{x=-3649, y=72, z=-1798} actual=(-3648.5, 72.0, -1797.5) biome=dark_forest health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=181 target=BlockPos{x=-3649, y=72, z=-1799} actual=(-3648.5, 72.0, -1798.5) biome=dark_forest health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=182 target=BlockPos{x=-3648, y=72, z=-1799} actual=(-3647.5, 72.0, -1798.5) biome=dark_forest health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=183 target=BlockPos{x=-3647, y=72, z=-1799} actual=(-3646.5, 72.0, -1798.5) biome=dark_forest health=20.0
+WILD275_NATIVE NORMAL_DEFENSE target=minecraft:creeper uuid=9168cf45-a289-43ce-b0fd-691fb7ddb813 actualBefore=20.0 actualAfter=14.0 victimHealth=20.0 distance=2.9062805 autonomousTarget=true
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=184 target=BlockPos{x=-3647, y=72, z=-1800} actual=(-3646.5, 72.0, -1799.5) biome=dark_forest health=20.0
+WILD275_NATIVE NORMAL_WALK_OBSERVATION phase=forest walkedTicks=1115 actualDistance=185.7439773296517 netMax=131.43561199309738 routeIndex=185 defenseHits=4 defenseKills=1 hp=20.0 food=20 survival=true
+WILD275_NATIVE PROGRESS phase=forest elapsed=1300 nativeDayTime=13940 night=true connected=1 loaded=3575 mobcapState={CREATURE=>108, WATER_AMBIENT=>4, AMBIENT=>16, AXOLOTLS=>5, UNDERGROUND_WATER_CREATURE=>5, MONSTER=>70, WATER_CREATURE=>5} seen=[] hits=[] placement={} positive={}
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=185 target=BlockPos{x=-3647, y=72, z=-1801} actual=(-3646.5, 72.0, -1800.5) biome=dark_forest health=20.0
+WILD275_NATIVE NORMAL_DEFENSE target=minecraft:creeper uuid=9168cf45-a289-43ce-b0fd-691fb7ddb813 actualBefore=14.0 actualAfter=8.0 victimHealth=20.0 distance=2.9304497 autonomousTarget=true
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=186 target=BlockPos{x=-3647, y=72, z=-1802} actual=(-3646.5, 72.0, -1801.5) biome=dark_forest health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=187 target=BlockPos{x=-3647, y=72, z=-1803} actual=(-3646.5, 72.0, -1802.5) biome=dark_forest health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=188 target=BlockPos{x=-3647, y=72, z=-1804} actual=(-3646.5, 72.0, -1803.5) biome=dark_forest health=20.0
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=189 target=BlockPos{x=-3647, y=72, z=-1805} actual=(-3646.5, 72.0, -1804.451340730455) biome=dark_forest health=9.313333
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=190 target=BlockPos{x=-3647, y=72, z=-1806} actual=(-3646.5, 72.0, -1805.479177243108) biome=dark_forest health=9.98
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=191 target=BlockPos{x=-3647, y=72, z=-1807} actual=(-3646.5, 72.0, -1806.490208043682) biome=dark_forest health=10.48
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=192 target=BlockPos{x=-3647, y=72, z=-1808} actual=(-3646.5, 72.0, -1807.4623637271222) biome=dark_forest health=10.48
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=193 target=BlockPos{x=-3646, y=72, z=-1808} actual=(-3645.5, 72.0, -1807.5) biome=dark_forest health=10.813333
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=194 target=BlockPos{x=-3645, y=72, z=-1808} actual=(-3644.5, 72.0, -1807.5) biome=dark_forest health=11.146666
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=195 target=BlockPos{x=-3644, y=72, z=-1808} actual=(-3643.5, 72.0, -1807.5) biome=dark_forest health=11.146666
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=196 target=BlockPos{x=-3643, y=72, z=-1808} actual=(-3642.5, 72.0, -1807.5) biome=dark_forest health=11.313333
+WILD275_NATIVE ORDINARY_PATH_WITNESS index=197 target=BlockPos{x=-3642, y=72, z=-1808} actual=(-3641.5, 72.0, -1807.5) biome=dark_forest health=11.48
+WILD275_NATIVE NORMAL_WALK_OBSERVATION phase=forest walkedTicks=1200 actualDistance=199.98110285559173 netMax=140.41723540933285 routeIndex=198 defenseHits=5 defenseKills=1 hp=11.48 food=20 survival=true
+WILD275_NATIVE PROGRESS phase=forest elapsed=1400 nativeDayTime=14040 night=true connected=1 loaded=3578 mobcapState={CREATURE=>112, WATER_AMBIENT=>6, AMBIENT=>16, AXOLOTLS=>5, UNDERGROUND_WATER_CREATURE=>5, MONSTER=>70, WATER_CREATURE=>5} seen=[] hits=[] placement={} positive={}
+WILD275_NATIVE NORMAL_WALK_OBSERVATION phase=forest walkedTicks=1200 actualDistance=199.98110285559173 netMax=140.41723540933285 routeIndex=198 defenseHits=5 defenseKills=1 hp=12.8133335 food=19 survival=true
+WILD275_NATIVE PROGRESS phase=forest elapsed=1500 nativeDayTime=14140 night=true connected=1 loaded=3578 mobcapState={CREATURE=>112, WATER_AMBIENT=>8, AMBIENT=>17, AXOLOTLS=>5, UNDERGROUND_WATER_CREATURE=>5, MONSTER=>72, WATER_CREATURE=>5} seen=[] hits=[] placement={} positive={}
+WILD275_NATIVE NORMAL_WALK_OBSERVATION phase=forest walkedTicks=1200 actualDistance=199.98110285559173 netMax=140.41723540933285 routeIndex=198 defenseHits=5 defenseKills=1 hp=13.8133335 food=17 survival=true
+WILD275_NATIVE PROGRESS phase=forest elapsed=1600 nativeDayTime=14240 night=true connected=1 loaded=3578 mobcapState={CREATURE=>112, WATER_AMBIENT=>11, AMBIENT=>16, AXOLOTLS=>5, UNDERGROUND_WATER_CREATURE=>5, MONSTER=>72, WATER_CREATURE=>5} seen=[] hits=[] placement={} positive={}
+WILD275_NATIVE NORMAL_WALK_OBSERVATION phase=forest walkedTicks=1200 actualDistance=199.98110285559173 netMax=140.41723540933285 routeIndex=198 defenseHits=5 defenseKills=1 hp=13.8133335 food=17 survival=true
+WILD275_NATIVE PROGRESS phase=forest elapsed=1700 nativeDayTime=14340 night=true connected=1 loaded=3578 mobcapState={CREATURE=>112, WATER_AMBIENT=>11, AMBIENT=>16, AXOLOTLS=>5, UNDERGROUND_WATER_CREATURE=>8, MONSTER=>70, WATER_CREATURE=>5} seen=[] hits=[] placement={} positive={}
+WILD275_NATIVE NORMAL_WALK_OBSERVATION phase=forest walkedTicks=1200 actualDistance=199.98110285559173 netMax=140.41723540933285 routeIndex=198 defenseHits=5 defenseKills=1 hp=13.8133335 food=17 survival=true
+WILD275_NATIVE PROGRESS phase=forest elapsed=1800 nativeDayTime=14440 night=true connected=1 loaded=3578 mobcapState={CREATURE=>112, WATER_AMBIENT=>11, AMBIENT=>16, AXOLOTLS=>5, UNDERGROUND_WATER_CREATURE=>8, MONSTER=>70, WATER_CREATURE=>5} seen=[] hits=[] placement={} positive={}
+WILD275_NATIVE NORMAL_WALK_OBSERVATION phase=forest walkedTicks=1200 actualDistance=199.98110285559173 netMax=140.41723540933285 routeIndex=198 defenseHits=5 defenseKills=1 hp=13.8133335 food=17 survival=true
+WILD275_NATIVE PROGRESS phase=forest elapsed=1900 nativeDayTime=14540 night=true connected=1 loaded=3578 mobcapState={CREATURE=>112, WATER_AMBIENT=>16, AMBIENT=>15, AXOLOTLS=>5, UNDERGROUND_WATER_CREATURE=>8, MONSTER=>70, WATER_CREATURE=>6} seen=[] hits=[] placement={} positive={}
+WILD275_NATIVE NORMAL_WALK_OBSERVATION phase=forest walkedTicks=1200 actualDistance=199.98110285559173 netMax=140.41723540933285 routeIndex=198 defenseHits=5 defenseKills=1 hp=13.8133335 food=17 survival=true
+WILD275_NATIVE PROGRESS phase=forest elapsed=2000 nativeDayTime=14640 night=true connected=1 loaded=3578 mobcapState={CREATURE=>112, WATER_AMBIENT=>20, AMBIENT=>15, AXOLOTLS=>5, UNDERGROUND_WATER_CREATURE=>8, MONSTER=>70, WATER_CREATURE=>6} seen=[] hits=[] placement={} positive={}
+WILD275_NATIVE NORMAL_WALK_OBSERVATION phase=forest walkedTicks=1200 actualDistance=199.98110285559173 netMax=140.41723540933285 routeIndex=198 defenseHits=5 defenseKills=1 hp=13.8133335 food=17 survival=true
+WILD275_NATIVE PROGRESS phase=forest elapsed=2100 nativeDayTime=14740 night=true connected=1 loaded=3578 mobcapState={CREATURE=>112, WATER_AMBIENT=>20, AMBIENT=>16, AXOLOTLS=>5, UNDERGROUND_WATER_CREATURE=>8, MONSTER=>70, WATER_CREATURE=>6} seen=[] hits=[] placement={} positive={}
+WILD275_NATIVE NORMAL_WALK_OBSERVATION phase=forest walkedTicks=1200 actualDistance=199.98110285559173 netMax=140.41723540933285 routeIndex=198 defenseHits=5 defenseKills=1 hp=13.8133335 food=17 survival=true
+WILD275_NATIVE PROGRESS phase=forest elapsed=2200 nativeDayTime=14840 night=true connected=1 loaded=3578 mobcapState={CREATURE=>112, WATER_AMBIENT=>19, AMBIENT=>15, AXOLOTLS=>8, UNDERGROUND_WATER_CREATURE=>8, MONSTER=>71, WATER_CREATURE=>6} seen=[] hits=[] placement={} positive={}
+WILD275_NATIVE NORMAL_WALK_OBSERVATION phase=forest walkedTicks=1200 actualDistance=199.98110285559173 netMax=140.41723540933285 routeIndex=198 defenseHits=5 defenseKills=1 hp=13.8133335 food=17 survival=true
+WILD275_NATIVE PROGRESS phase=forest elapsed=2300 nativeDayTime=14940 night=true connected=1 loaded=3578 mobcapState={CREATURE=>112, WATER_AMBIENT=>17, AMBIENT=>15, AXOLOTLS=>8, UNDERGROUND_WATER_CREATURE=>8, MONSTER=>70, WATER_CREATURE=>6} seen=[] hits=[] placement={} positive={}
+WILD275_NATIVE NORMAL_WALK_OBSERVATION phase=forest walkedTicks=1200 actualDistance=199.98110285559173 netMax=140.41723540933285 routeIndex=198 defenseHits=5 defenseKills=1 hp=13.8133335 food=17 survival=true
+WILD275_NATIVE PROGRESS phase=forest elapsed=2400 nativeDayTime=15040 night=true connected=1 loaded=3578 mobcapState={CREATURE=>112, WATER_AMBIENT=>18, AMBIENT=>15, AXOLOTLS=>8, UNDERGROUND_WATER_CREATURE=>7, MONSTER=>70, WATER_CREATURE=>5} seen=[] hits=[] placement={} positive={}
+WILD275_NATIVE NORMAL_DEFENSE target=minecraft:creeper uuid=15184fb8-77e7-43c5-83be-116ec0d22bbd actualBefore=20.0 actualAfter=14.0 victimHealth=13.8133335 distance=2.9929419 autonomousTarget=true
+WILD275_NATIVE NORMAL_WALK_OBSERVATION phase=forest walkedTicks=1200 actualDistance=199.98110285559173 netMax=140.41723540933285 routeIndex=198 defenseHits=6 defenseKills=1 hp=13.8133335 food=17 survival=true
+WILD275_NATIVE PROGRESS phase=forest elapsed=2500 nativeDayTime=15140 night=true connected=1 loaded=3578 mobcapState={CREATURE=>112, WATER_AMBIENT=>16, AMBIENT=>15, AXOLOTLS=>8, UNDERGROUND_WATER_CREATURE=>6, MONSTER=>70, WATER_CREATURE=>5} seen=[] hits=[] placement={} positive={}
+WILD275_NATIVE NORMAL_WALK_OBSERVATION phase=forest walkedTicks=1200 actualDistance=199.98110285559173 netMax=140.41723540933285 routeIndex=198 defenseHits=6 defenseKills=1 hp=11.3133335 food=17 survival=true
+WILD275_NATIVE PROGRESS phase=forest elapsed=2600 nativeDayTime=15240 night=true connected=1 loaded=3578 mobcapState={CREATURE=>112, WATER_AMBIENT=>20, AMBIENT=>15, AXOLOTLS=>8, UNDERGROUND_WATER_CREATURE=>6, MONSTER=>70, WATER_CREATURE=>5} seen=[] hits=[] placement={} positive={}
+WILD275_NATIVE NORMAL_WALK_OBSERVATION phase=forest walkedTicks=1200 actualDistance=199.98110285559173 netMax=140.41723540933285 routeIndex=198 defenseHits=6 defenseKills=1 hp=11.3133335 food=17 survival=true
+WILD275_NATIVE PROGRESS phase=forest elapsed=2700 nativeDayTime=15340 night=true connected=1 loaded=3578 mobcapState={CREATURE=>112, WATER_AMBIENT=>19, AMBIENT=>15, AXOLOTLS=>8, UNDERGROUND_WATER_CREATURE=>6, MONSTER=>70, WATER_CREATURE=>5} seen=[] hits=[] placement={} positive={}
+WILD275_NATIVE NORMAL_WALK_OBSERVATION phase=forest walkedTicks=1200 actualDistance=199.98110285559173 netMax=140.41723540933285 routeIndex=198 defenseHits=6 defenseKills=1 hp=11.3133335 food=17 survival=true
+WILD275_NATIVE PROGRESS phase=forest elapsed=2800 nativeDayTime=15440 night=true connected=1 loaded=3578 mobcapState={CREATURE=>112, WATER_AMBIENT=>18, AMBIENT=>16, AXOLOTLS=>8, UNDERGROUND_WATER_CREATURE=>6, MONSTER=>73, WATER_CREATURE=>5} seen=[] hits=[] placement={} positive={}
+[09:28:11] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 2465ms or 49 ticks behind
+WILD275_NATIVE NORMAL_WALK_OBSERVATION phase=forest walkedTicks=1200 actualDistance=199.98110285559173 netMax=140.41723540933285 routeIndex=198 defenseHits=6 defenseKills=1 hp=11.3133335 food=17 survival=true
+WILD275_NATIVE PROGRESS phase=forest elapsed=2900 nativeDayTime=15540 night=true connected=1 loaded=3578 mobcapState={CREATURE=>112, WATER_AMBIENT=>20, AMBIENT=>15, AXOLOTLS=>8, UNDERGROUND_WATER_CREATURE=>6, MONSTER=>70, WATER_CREATURE=>5} seen=[] hits=[] placement={} positive={}
+WILD275_NATIVE NORMAL_WALK_OBSERVATION phase=forest walkedTicks=1200 actualDistance=199.98110285559173 netMax=140.41723540933285 routeIndex=198 defenseHits=6 defenseKills=1 hp=11.3133335 food=17 survival=true
+WILD275_NATIVE PROGRESS phase=forest elapsed=3000 nativeDayTime=15640 night=true connected=1 loaded=3578 mobcapState={CREATURE=>112, WATER_AMBIENT=>18, AMBIENT=>15, AXOLOTLS=>6, UNDERGROUND_WATER_CREATURE=>8, MONSTER=>71, WATER_CREATURE=>5} seen=[] hits=[] placement={} positive={}
+WILD275_NATIVE BOUNDED_ORDINARY_WINDOW_END phase=forest elapsed=3000 actualWalkedDistance=199.98110285559173 pathCompleted=true netMax=140.41723540933285 nativeDefenseHits=6 nativeDefenseKills=1 noCapManipulation=true
+WILD275_NATIVE SUMMARY reason=independent cold sites exhausted phaseCount=1 naturalJoined={} attackTargets=[] hit=[] placementChecks={} predicatePassed={} finalize={} joins={} pathIndex=198 pathTotal=198 maxNet=140.41723540933285 defenseHits=6 defenseKills=1
+WILD275_NATIVE COMPLETE_FOR_STOP
+[09:28:22] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping the server
+[09:28:22] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[09:28:22] [Server thread/INFO] [minecraft/MinecraftServer]: Saving players
+[09:28:22] [Server thread/INFO] [minecraft/MinecraftServer]: Saving worlds
+[09:28:34] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Wild275Synthetic]'/minecraft:overworld
+[09:28:44] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Wild275Synthetic]'/riftstrata:far_rift
+[09:28:44] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Wild275Synthetic]'/minecraft:the_end
+[09:28:44] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Wild275Synthetic]'/minecraft:the_nether
+[09:28:44] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (Wild275Synthetic): All chunks are saved
+[09:28:44] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (far_rift): All chunks are saved
+[09:28:44] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[09:28:44] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[09:28:44] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
