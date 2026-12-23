@@ -1,0 +1,839 @@
+{
+  "issue": 275,
+  "product_sha": "117b5eeb34689d492e7f57b8396a5c366e93b054daf5484b5d23a917dc12f372",
+  "mapped_sha": "7507c7584dd8fea14e1db32093c8100f2a7d46c2582e9ccf1a02863f8a071eaa",
+  "fixture_sha": "9a186791b8252ba68468758a335b728566bb4051196b2ada490b6faaaf517fd8",
+  "source_sha": "6f632716eed455df23f8eda7a5c589680dd454bfa59c00cbc8ab0d3dee571c63",
+  "runtime": "qa-wildlife-20261223/night275-avoidance-v1/runtime-20261223-072335",
+  "raw_sha": "80d04ace6eb3b32b60f521fe88ac86071745adec7f4cdb422d3a58b72dca542e",
+  "terminal_sha": "c543c2bb07e7cde7a3daeb3a909b8641003f5887f63c682079787daacba2e96b",
+  "actual_cases": [
+    {
+      "case": "wendigo_wall",
+      "raw_result": "WILD275_NATIVE NIGHT275_AVOIDANCE CASE_RESULT name=wendigo_wall status=PASS realControlledOnly=true detail=warning=24 active=true collision=true blockedWallSamples=1 wallCrossAttempts=0 actualEvadeNoDamage=true realCounter=true playerTicks=148 hp=20.0 mob=c279b69a-588d-4383-b580-a4e2ae2eaf8d mobTarget=true actualPlayerDamage=0 actualWeaponDamage=1",
+      "uuid": "7c489edd-0a78-349e-b34a-cc15afb308c4",
+      "player_dat_sha256": "2cce2c52fccb0ee8bf2075b9c5daf8b0efa568ce1afe522e7f4bb7b4d4da87b1",
+      "cold_health": 20.0,
+      "cold_food": 20,
+      "cold_position": [
+        6.1331523196657045,
+        181.0,
+        2.9495326770743526
+      ],
+      "cold_inventory": [
+        {
+          "Slot": 0,
+          "id": "minecraft:iron_sword",
+          "Count": 1,
+          "tag": {
+            "Damage": 1
+          }
+        },
+        {
+          "Slot": 100,
+          "id": "minecraft:iron_boots",
+          "Count": 1,
+          "tag": {
+            "Damage": 0
+          }
+        },
+        {
+          "Slot": 101,
+          "id": "minecraft:iron_leggings",
+          "Count": 1,
+          "tag": {
+            "Damage": 0
+          }
+        },
+        {
+          "Slot": 102,
+          "id": "minecraft:iron_chestplate",
+          "Count": 1,
+          "tag": {
+            "Damage": 0
+          }
+        },
+        {
+          "Slot": 103,
+          "id": "minecraft:iron_helmet",
+          "Count": 1,
+          "tag": {
+            "Damage": 0
+          }
+        }
+      ]
+    },
+    {
+      "case": "werewolf_wall",
+      "raw_result": "WILD275_NATIVE NIGHT275_AVOIDANCE CASE_RESULT name=werewolf_wall status=PASS realControlledOnly=true detail=warning=17 active=true collision=true blockedWallSamples=1 wallCrossAttempts=0 actualEvadeNoDamage=true realCounter=true playerTicks=133 hp=20.0 mob=303880e9-5171-4997-b565-69d92bff1a27 mobTarget=true actualPlayerDamage=0 actualWeaponDamage=1",
+      "uuid": "7d9a625c-2bcd-3b2a-9175-10335d4a54e7",
+      "player_dat_sha256": "471a04b63ba4d0f537edc92654386eeb91c2b6f76e802361946b9e0b8aa656a5",
+      "cold_health": 20.0,
+      "cold_food": 20,
+      "cold_position": [
+        3.384801497570798,
+        181.0,
+        2.8725932460717027
+      ],
+      "cold_inventory": [
+        {
+          "Slot": 0,
+          "id": "minecraft:iron_sword",
+          "Count": 1,
+          "tag": {
+            "Damage": 1
+          }
+        },
+        {
+          "Slot": 100,
+          "id": "minecraft:iron_boots",
+          "Count": 1,
+          "tag": {
+            "Damage": 0
+          }
+        },
+        {
+          "Slot": 101,
+          "id": "minecraft:iron_leggings",
+          "Count": 1,
+          "tag": {
+            "Damage": 0
+          }
+        },
+        {
+          "Slot": 102,
+          "id": "minecraft:iron_chestplate",
+          "Count": 1,
+          "tag": {
+            "Damage": 0
+          }
+        },
+        {
+          "Slot": 103,
+          "id": "minecraft:iron_helmet",
+          "Count": 1,
+          "tag": {
+            "Damage": 0
+          }
+        }
+      ]
+    },
+    {
+      "case": "mimic_interrupt",
+      "raw_result": "WILD275_NATIVE NIGHT275_AVOIDANCE CASE_RESULT name=mimic_interrupt status=PASS realControlledOnly=true detail=beforeWind=22 actualCounterDamage=1 recovery=16 noReleaseDamage=true recruited=0 newMobs=0 playerTicks=116 hp=20.0 mob=046f0f99-be72-46c4-bb59-7a5f0e848def mobTarget=true actualPlayerDamage=0 actualWeaponDamage=1",
+      "uuid": "4ec41d8f-b42a-3e82-8381-afa0a33b4a97",
+      "player_dat_sha256": "0805509e9019a26405c543fc51adc038b9bebf20146452d43a3d973c53a41960",
+      "cold_health": 20.0,
+      "cold_food": 20,
+      "cold_position": [
+        2.5,
+        181.0,
+        0.5
+      ],
+      "cold_inventory": [
+        {
+          "Slot": 0,
+          "id": "minecraft:iron_sword",
+          "Count": 1,
+          "tag": {
+            "Damage": 1
+          }
+        },
+        {
+          "Slot": 100,
+          "id": "minecraft:iron_boots",
+          "Count": 1,
+          "tag": {
+            "Damage": 0
+          }
+        },
+        {
+          "Slot": 101,
+          "id": "minecraft:iron_leggings",
+          "Count": 1,
+          "tag": {
+            "Damage": 0
+          }
+        },
+        {
+          "Slot": 102,
+          "id": "minecraft:iron_chestplate",
+          "Count": 1,
+          "tag": {
+            "Damage": 0
+          }
+        },
+        {
+          "Slot": 103,
+          "id": "minecraft:iron_helmet",
+          "Count": 1,
+          "tag": {
+            "Damage": 0
+          }
+        }
+      ]
+    },
+    {
+      "case": "shrieker_interrupt",
+      "raw_result": "WILD275_NATIVE NIGHT275_AVOIDANCE CASE_RESULT name=shrieker_interrupt status=PASS realControlledOnly=true detail=beforeWind=30 actualCounterDamage=1 recovery=35 noReleaseDamage=true recruited=0 newMobs=0 playerTicks=132 hp=20.0 mob=53c102c0-1a36-40ba-b57e-31639d51507f mobTarget=true actualPlayerDamage=0 actualWeaponDamage=1",
+      "uuid": "ea716031-ed28-3b80-95af-ebeffd319cc9",
+      "player_dat_sha256": "5f4d47e5f90a356c2373a51d9b4153e31f03a0d0e6bff5da439a90defa0b26e5",
+      "cold_health": 20.0,
+      "cold_food": 20,
+      "cold_position": [
+        2.5,
+        181.0,
+        0.5
+      ],
+      "cold_inventory": [
+        {
+          "Slot": 0,
+          "id": "minecraft:iron_sword",
+          "Count": 1,
+          "tag": {
+            "Damage": 1
+          }
+        },
+        {
+          "Slot": 100,
+          "id": "minecraft:iron_boots",
+          "Count": 1,
+          "tag": {
+            "Damage": 0
+          }
+        },
+        {
+          "Slot": 101,
+          "id": "minecraft:iron_leggings",
+          "Count": 1,
+          "tag": {
+            "Damage": 0
+          }
+        },
+        {
+          "Slot": 102,
+          "id": "minecraft:iron_chestplate",
+          "Count": 1,
+          "tag": {
+            "Damage": 0
+          }
+        },
+        {
+          "Slot": 103,
+          "id": "minecraft:iron_helmet",
+          "Count": 1,
+          "tag": {
+            "Damage": 0
+          }
+        }
+      ]
+    },
+    {
+      "case": "coffin_axe",
+      "raw_result": "WILD275_NATIVE NIGHT275_AVOIDANCE CASE_RESULT name=coffin_axe status=PASS realControlledOnly=true detail=actualFrontalAxe=true mobHp=25.0->16.0 recovery=43 playerTicks=101 hp=20.0 mob=0c3f4216-0606-4b43-9ce3-677ff320c612 mobTarget=false actualPlayerDamage=0 actualWeaponDamage=1",
+      "uuid": "6f8f85ba-3cd7-3138-bb1a-6274803109b0",
+      "player_dat_sha256": "bfa7e3d40bce1ee5052276a072fcaf988b192856f57b37b8d143f7e731fe643b",
+      "cold_health": 20.0,
+      "cold_food": 20,
+      "cold_position": [
+        2.5,
+        181.0,
+        0.5
+      ],
+      "cold_inventory": [
+        {
+          "Slot": 0,
+          "id": "minecraft:iron_axe",
+          "Count": 1,
+          "tag": {
+            "Damage": 2
+          }
+        },
+        {
+          "Slot": 100,
+          "id": "minecraft:iron_boots",
+          "Count": 1,
+          "tag": {
+            "Damage": 0
+          }
+        },
+        {
+          "Slot": 101,
+          "id": "minecraft:iron_leggings",
+          "Count": 1,
+          "tag": {
+            "Damage": 0
+          }
+        },
+        {
+          "Slot": 102,
+          "id": "minecraft:iron_chestplate",
+          "Count": 1,
+          "tag": {
+            "Damage": 0
+          }
+        },
+        {
+          "Slot": 103,
+          "id": "minecraft:iron_helmet",
+          "Count": 1,
+          "tag": {
+            "Damage": 0
+          }
+        }
+      ]
+    },
+    {
+      "case": "drowner_range",
+      "raw_result": "WILD275_NATIVE NIGHT275_AVOIDANCE CASE_RESULT name=drowner_range status=PASS realControlledOnly=true detail=realWarning=18 withdrewRange=3.38 nativeRecovery=41 noDragDamage=true actualMovement=1.38 playerTicks=129 hp=20.0 mob=bd31abb3-b8b0-49ae-99bf-18b4f53600ae mobTarget=true actualPlayerDamage=0 actualWeaponDamage=0",
+      "uuid": "67a340ac-61c8-3b7d-aaba-e165a6408593",
+      "player_dat_sha256": "41a1152ef9a78a8c999239c62e83aa7447f4a19862bf4e13708254fb4106607b",
+      "cold_health": 20.0,
+      "cold_food": 20,
+      "cold_position": [
+        3.88,
+        181.0,
+        0.5
+      ],
+      "cold_inventory": [
+        {
+          "Slot": 0,
+          "id": "minecraft:iron_sword",
+          "Count": 1,
+          "tag": {
+            "Damage": 0
+          }
+        },
+        {
+          "Slot": 100,
+          "id": "minecraft:iron_boots",
+          "Count": 1,
+          "tag": {
+            "Damage": 0
+          }
+        },
+        {
+          "Slot": 101,
+          "id": "minecraft:iron_leggings",
+          "Count": 1,
+          "tag": {
+            "Damage": 0
+          }
+        },
+        {
+          "Slot": 102,
+          "id": "minecraft:iron_chestplate",
+          "Count": 1,
+          "tag": {
+            "Damage": 0
+          }
+        },
+        {
+          "Slot": 103,
+          "id": "minecraft:iron_helmet",
+          "Count": 1,
+          "tag": {
+            "Damage": 0
+          }
+        }
+      ]
+    },
+    {
+      "case": "wraith_near",
+      "raw_result": "WILD275_NATIVE NIGHT275_AVOIDANCE CASE_RESULT name=wraith_near status=PASS realControlledOnly=true detail=farInvisible=true nearVisible=true actualCloseRange=2.6476075649261475 noForcedVisibility=true playerTicks=138 hp=20.0 mob=6dcd7107-b311-44d5-b9bc-f836a321e0a7 mobTarget=true actualPlayerDamage=0 actualWeaponDamage=0",
+      "uuid": "67c578c1-4981-3e0a-a696-44e01d985b59",
+      "player_dat_sha256": "b407aa9b9425fdd8e2d3b0cb303345a5ac1006ce20954b293b99a617c3de57b6",
+      "cold_health": 20.0,
+      "cold_food": 20,
+      "cold_position": [
+        4.7600000000000025,
+        181.0,
+        0.5
+      ],
+      "cold_inventory": [
+        {
+          "Slot": 0,
+          "id": "minecraft:iron_sword",
+          "Count": 1,
+          "tag": {
+            "Damage": 0
+          }
+        },
+        {
+          "Slot": 100,
+          "id": "minecraft:iron_boots",
+          "Count": 1,
+          "tag": {
+            "Damage": 0
+          }
+        },
+        {
+          "Slot": 101,
+          "id": "minecraft:iron_leggings",
+          "Count": 1,
+          "tag": {
+            "Damage": 0
+          }
+        },
+        {
+          "Slot": 102,
+          "id": "minecraft:iron_chestplate",
+          "Count": 1,
+          "tag": {
+            "Damage": 0
+          }
+        },
+        {
+          "Slot": 103,
+          "id": "minecraft:iron_helmet",
+          "Count": 1,
+          "tag": {
+            "Damage": 0
+          }
+        }
+      ]
+    },
+    {
+      "case": "narrow_wendigo",
+      "raw_result": "WILD275_NATIVE NIGHT275_AVOIDANCE CASE_RESULT name=narrow_wendigo status=PASS realControlledOnly=true detail=narrowPath=6.329800341007532 nearVisible=2 mobWidth=0.82 mobHeight=2.46 blockOverlapSamples=0 wallExtentViolations=0 actualRetreat=true opaqueLOSfalseTicks=4 noOpaqueDamage=true playerTicks=196 hp=16.880001 mob=055479b2-d31f-4f90-925e-6357992d55e8 mobTarget=true actualPlayerDamage=1 actualWeaponDamage=0",
+      "uuid": "c254a36b-7830-3976-9803-75d490e60087",
+      "player_dat_sha256": "15cecb78dee3e679946b6be258d06d219d123c45ee8d21ac1b29daacb9875b63",
+      "cold_health": 16.880001068115234,
+      "cold_food": 20,
+      "cold_position": [
+        4.500000000000002,
+        181.0,
+        3.5
+      ],
+      "cold_inventory": [
+        {
+          "Slot": 0,
+          "id": "minecraft:iron_sword",
+          "Count": 1,
+          "tag": {
+            "Damage": 0
+          }
+        },
+        {
+          "Slot": 100,
+          "id": "minecraft:iron_boots",
+          "Count": 1,
+          "tag": {
+            "Damage": 1
+          }
+        },
+        {
+          "Slot": 101,
+          "id": "minecraft:iron_leggings",
+          "Count": 1,
+          "tag": {
+            "Damage": 1
+          }
+        },
+        {
+          "Slot": 102,
+          "id": "minecraft:iron_chestplate",
+          "Count": 1,
+          "tag": {
+            "Damage": 1
+          }
+        },
+        {
+          "Slot": 103,
+          "id": "minecraft:iron_helmet",
+          "Count": 1,
+          "tag": {
+            "Damage": 1
+          }
+        }
+      ]
+    },
+    {
+      "case": "narrow_werewolf",
+      "raw_result": "WILD275_NATIVE NIGHT275_AVOIDANCE CASE_RESULT name=narrow_werewolf status=PASS realControlledOnly=true detail=narrowPath=5.458966629744232 nearVisible=2 mobWidth=0.78 mobHeight=2.07 blockOverlapSamples=0 wallExtentViolations=0 actualRetreat=true opaqueLOSfalseTicks=4 noOpaqueDamage=true playerTicks=214 hp=16.880001 mob=59ee4d99-8a80-48ef-ae42-2b6c6be6af6c mobTarget=true actualPlayerDamage=1 actualWeaponDamage=0",
+      "uuid": "13c0887f-089c-337e-b7de-fad0caf253bd",
+      "player_dat_sha256": "737b01218a7ee5df506b444110d624aabc11a796ed0fee79481de45cdd1d9313",
+      "cold_health": 16.880001068115234,
+      "cold_food": 20,
+      "cold_position": [
+        4.5,
+        181.0,
+        3.5
+      ],
+      "cold_inventory": [
+        {
+          "Slot": 0,
+          "id": "minecraft:iron_sword",
+          "Count": 1,
+          "tag": {
+            "Damage": 0
+          }
+        },
+        {
+          "Slot": 100,
+          "id": "minecraft:iron_boots",
+          "Count": 1,
+          "tag": {
+            "Damage": 1
+          }
+        },
+        {
+          "Slot": 101,
+          "id": "minecraft:iron_leggings",
+          "Count": 1,
+          "tag": {
+            "Damage": 1
+          }
+        },
+        {
+          "Slot": 102,
+          "id": "minecraft:iron_chestplate",
+          "Count": 1,
+          "tag": {
+            "Damage": 1
+          }
+        },
+        {
+          "Slot": 103,
+          "id": "minecraft:iron_helmet",
+          "Count": 1,
+          "tag": {
+            "Damage": 1
+          }
+        }
+      ]
+    },
+    {
+      "case": "narrow_wraith",
+      "raw_result": "WILD275_NATIVE NIGHT275_AVOIDANCE CASE_RESULT name=narrow_wraith status=PASS realControlledOnly=true detail=narrowPath=5.566014387808033 nearVisible=2 mobWidth=0.65 mobHeight=1.89 blockOverlapSamples=0 wallExtentViolations=0 actualRetreat=true opaqueLOSfalseTicks=4 noOpaqueDamage=true playerTicks=201 hp=20.0 mob=7f81cbb5-4bdb-4ab6-bd8a-f578874c3bb1 mobTarget=true actualPlayerDamage=0 actualWeaponDamage=0",
+      "uuid": "fad264e2-9d6d-351c-9348-6283451137e2",
+      "player_dat_sha256": "011b3e436b918fd2f53aed52c30ee547953254e1b9aacf855806acfed92b9c4d",
+      "cold_health": 20.0,
+      "cold_food": 20,
+      "cold_position": [
+        4.500000000000002,
+        181.0,
+        3.5
+      ],
+      "cold_inventory": [
+        {
+          "Slot": 0,
+          "id": "minecraft:iron_sword",
+          "Count": 1,
+          "tag": {
+            "Damage": 0
+          }
+        },
+        {
+          "Slot": 100,
+          "id": "minecraft:iron_boots",
+          "Count": 1,
+          "tag": {
+            "Damage": 0
+          }
+        },
+        {
+          "Slot": 101,
+          "id": "minecraft:iron_leggings",
+          "Count": 1,
+          "tag": {
+            "Damage": 0
+          }
+        },
+        {
+          "Slot": 102,
+          "id": "minecraft:iron_chestplate",
+          "Count": 1,
+          "tag": {
+            "Damage": 0
+          }
+        },
+        {
+          "Slot": 103,
+          "id": "minecraft:iron_helmet",
+          "Count": 1,
+          "tag": {
+            "Damage": 0
+          }
+        }
+      ]
+    },
+    {
+      "case": "narrow_coffin_revenant",
+      "raw_result": "WILD275_NATIVE NIGHT275_AVOIDANCE CASE_RESULT name=narrow_coffin_revenant status=PASS realControlledOnly=true detail=narrowPath=5.300997945814295 nearVisible=2 mobWidth=0.86 mobHeight=1.96 blockOverlapSamples=0 wallExtentViolations=0 actualRetreat=true opaqueLOSfalseTicks=4 noOpaqueDamage=true playerTicks=208 hp=20.0 mob=b949d824-ca09-40c8-9a0d-2ceb73126de7 mobTarget=true actualPlayerDamage=0 actualWeaponDamage=0",
+      "uuid": "8568c56f-b42e-3203-96cb-48b75952e74b",
+      "player_dat_sha256": "b4863693c3b7174fc2b276a96ca639bbbac9cb43efed5653391fe34e3b96f217",
+      "cold_health": 20.0,
+      "cold_food": 20,
+      "cold_position": [
+        4.500000000000002,
+        181.0,
+        3.5
+      ],
+      "cold_inventory": [
+        {
+          "Slot": 0,
+          "id": "minecraft:iron_sword",
+          "Count": 1,
+          "tag": {
+            "Damage": 0
+          }
+        },
+        {
+          "Slot": 100,
+          "id": "minecraft:iron_boots",
+          "Count": 1,
+          "tag": {
+            "Damage": 0
+          }
+        },
+        {
+          "Slot": 101,
+          "id": "minecraft:iron_leggings",
+          "Count": 1,
+          "tag": {
+            "Damage": 0
+          }
+        },
+        {
+          "Slot": 102,
+          "id": "minecraft:iron_chestplate",
+          "Count": 1,
+          "tag": {
+            "Damage": 0
+          }
+        },
+        {
+          "Slot": 103,
+          "id": "minecraft:iron_helmet",
+          "Count": 1,
+          "tag": {
+            "Damage": 0
+          }
+        }
+      ]
+    },
+    {
+      "case": "narrow_mimic",
+      "raw_result": "WILD275_NATIVE NIGHT275_AVOIDANCE CASE_RESULT name=narrow_mimic status=PASS realControlledOnly=true detail=narrowPath=4.468825049085199 nearVisible=2 mobWidth=0.72 mobHeight=1.71 blockOverlapSamples=0 wallExtentViolations=0 actualRetreat=true opaqueLOSfalseTicks=4 noOpaqueDamage=true playerTicks=201 hp=20.0 mob=544cbbce-7446-4c1d-9e2c-78d781f7cd0b mobTarget=true actualPlayerDamage=0 actualWeaponDamage=0",
+      "uuid": "08dc9c8b-f1f5-3803-94dd-6a423daf6d52",
+      "player_dat_sha256": "d4070b37f5872e66eca32f2c6fcdcb4372d9fb31a128223c03e6f1f3cc44a6ad",
+      "cold_health": 20.0,
+      "cold_food": 20,
+      "cold_position": [
+        4.500000000000002,
+        181.0,
+        3.5
+      ],
+      "cold_inventory": [
+        {
+          "Slot": 0,
+          "id": "minecraft:iron_sword",
+          "Count": 1,
+          "tag": {
+            "Damage": 0
+          }
+        },
+        {
+          "Slot": 100,
+          "id": "minecraft:iron_boots",
+          "Count": 1,
+          "tag": {
+            "Damage": 0
+          }
+        },
+        {
+          "Slot": 101,
+          "id": "minecraft:iron_leggings",
+          "Count": 1,
+          "tag": {
+            "Damage": 0
+          }
+        },
+        {
+          "Slot": 102,
+          "id": "minecraft:iron_chestplate",
+          "Count": 1,
+          "tag": {
+            "Damage": 0
+          }
+        },
+        {
+          "Slot": 103,
+          "id": "minecraft:iron_helmet",
+          "Count": 1,
+          "tag": {
+            "Damage": 0
+          }
+        }
+      ]
+    },
+    {
+      "case": "narrow_night_hag",
+      "raw_result": "WILD275_NATIVE NIGHT275_AVOIDANCE CASE_RESULT name=narrow_night_hag status=PASS realControlledOnly=true detail=narrowPath=2.814749181578986 nearVisible=2 mobWidth=0.66 mobHeight=1.84 blockOverlapSamples=0 wallExtentViolations=0 actualRetreat=true opaqueLOSfalseTicks=4 noOpaqueDamage=true playerTicks=213 hp=16.0 mob=83e73bfb-c7dc-44a7-852e-f112c9585b70 mobTarget=false actualPlayerDamage=1 actualWeaponDamage=0",
+      "uuid": "6422d797-8925-35cb-8ba1-3d3983a9feeb",
+      "player_dat_sha256": "5f0abca0f74b9874c0b0d20022126f8d7fe22803576a70a3cda946c375aa4ae1",
+      "cold_health": 16.0,
+      "cold_food": 20,
+      "cold_position": [
+        4.5,
+        181.0,
+        3.5
+      ],
+      "cold_inventory": [
+        {
+          "Slot": 0,
+          "id": "minecraft:iron_sword",
+          "Count": 1,
+          "tag": {
+            "Damage": 0
+          }
+        },
+        {
+          "Slot": 100,
+          "id": "minecraft:iron_boots",
+          "Count": 1,
+          "tag": {
+            "Damage": 0
+          }
+        },
+        {
+          "Slot": 101,
+          "id": "minecraft:iron_leggings",
+          "Count": 1,
+          "tag": {
+            "Damage": 0
+          }
+        },
+        {
+          "Slot": 102,
+          "id": "minecraft:iron_chestplate",
+          "Count": 1,
+          "tag": {
+            "Damage": 0
+          }
+        },
+        {
+          "Slot": 103,
+          "id": "minecraft:iron_helmet",
+          "Count": 1,
+          "tag": {
+            "Damage": 0
+          }
+        }
+      ]
+    },
+    {
+      "case": "narrow_drowner",
+      "raw_result": "WILD275_NATIVE NIGHT275_AVOIDANCE CASE_RESULT name=narrow_drowner status=PASS realControlledOnly=true detail=narrowPath=5.340130762388706 nearVisible=2 mobWidth=0.75 mobHeight=1.54 blockOverlapSamples=0 wallExtentViolations=0 actualRetreat=true opaqueLOSfalseTicks=4 noOpaqueDamage=true playerTicks=206 hp=20.0 mob=f3264c28-9a29-4041-8036-d3dcca3b61e4 mobTarget=true actualPlayerDamage=0 actualWeaponDamage=0",
+      "uuid": "1183d9d3-108e-3f81-9e1b-3d8691983233",
+      "player_dat_sha256": "3ac65266a589492ba64363ca75c64a18bfc28f030fc63847ebfa5cef5b3b75d0",
+      "cold_health": 20.0,
+      "cold_food": 20,
+      "cold_position": [
+        4.5,
+        181.0,
+        3.5
+      ],
+      "cold_inventory": [
+        {
+          "Slot": 0,
+          "id": "minecraft:iron_sword",
+          "Count": 1,
+          "tag": {
+            "Damage": 0
+          }
+        },
+        {
+          "Slot": 100,
+          "id": "minecraft:iron_boots",
+          "Count": 1,
+          "tag": {
+            "Damage": 0
+          }
+        },
+        {
+          "Slot": 101,
+          "id": "minecraft:iron_leggings",
+          "Count": 1,
+          "tag": {
+            "Damage": 0
+          }
+        },
+        {
+          "Slot": 102,
+          "id": "minecraft:iron_chestplate",
+          "Count": 1,
+          "tag": {
+            "Damage": 0
+          }
+        },
+        {
+          "Slot": 103,
+          "id": "minecraft:iron_helmet",
+          "Count": 1,
+          "tag": {
+            "Damage": 0
+          }
+        }
+      ]
+    },
+    {
+      "case": "narrow_shriek_wraith",
+      "raw_result": "WILD275_NATIVE NIGHT275_AVOIDANCE CASE_RESULT name=narrow_shriek_wraith status=PASS realControlledOnly=true detail=narrowPath=1.1382646281531796 nearVisible=2 mobWidth=0.68 mobHeight=1.93 blockOverlapSamples=0 wallExtentViolations=0 actualRetreat=true opaqueLOSfalseTicks=4 noOpaqueDamage=true playerTicks=225 hp=18.62 mob=a0d1ffe9-4353-499c-b844-84f1ab9a37f4 mobTarget=true actualPlayerDamage=1 actualWeaponDamage=0",
+      "uuid": "fed963dd-9563-3605-9746-f477ba9de76a",
+      "player_dat_sha256": "ae63224d2cf9b4bd89911a98f21fbe566d699fa32e5c14fbe263a759295b7c52",
+      "cold_health": 18.6200008392334,
+      "cold_food": 20,
+      "cold_position": [
+        4.5,
+        181.0,
+        3.5
+      ],
+      "cold_inventory": [
+        {
+          "Slot": 0,
+          "id": "minecraft:iron_sword",
+          "Count": 1,
+          "tag": {
+            "Damage": 0
+          }
+        },
+        {
+          "Slot": 100,
+          "id": "minecraft:iron_boots",
+          "Count": 1,
+          "tag": {
+            "Damage": 1
+          }
+        },
+        {
+          "Slot": 101,
+          "id": "minecraft:iron_leggings",
+          "Count": 1,
+          "tag": {
+            "Damage": 1
+          }
+        },
+        {
+          "Slot": 102,
+          "id": "minecraft:iron_chestplate",
+          "Count": 1,
+          "tag": {
+            "Damage": 1
+          }
+        },
+        {
+          "Slot": 103,
+          "id": "minecraft:iron_helmet",
+          "Count": 1,
+          "tag": {
+            "Damage": 1
+          }
+        }
+      ]
+    }
+  ],
+  "actual_four_dimension_exit0_original_25_tree_unchanged": true,
+  "scope": "Controlled private native Forge sky arena, ordinary survival player movement/weapon/real autonomous mob, no forced target/no midcase teleport/no actual natural spawn or graphical visibility declaration. 15/15 actual. Eight 1-wide 3-high collision and non-invisible near controls, each actual opaque corner escape four consecutive ticks without further damage; does not imply permanent safe zone or no opposite-side pursuit. Healthy original source not altered. First javac private typo only; failing source and javac log included. No production modifications."
+}

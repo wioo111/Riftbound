@@ -1,0 +1,6 @@
+/workspace/scratch/8b668d397669/qa-wildlife-20261223/night275-avoidance-v1/src/privateqa/wild275/NightAvoidanceObserver.java:73: error: cannot find symbol
+ void drain(){wire.runPendingTasks();wire.runScheduledPendingTasks();for(int i=0;i<2048;i++){Object packet=wire.readOutbound();if(packet==null)break;if(packet instanceof ClientboundKeepAlivePacket k)p.connection.handleKeepAlive(new ServerboundKeepAlivePacket(k.getId()));else if(packet instanceof ClientboundPlayerPositionPacket a)p.connection.handleAcceptTeleportationPacket(new ServerboundAcceptTeleportationPacket(a.getId()));ReferenceCountUtil.release(packet);}}
+                                                                                                                                                                                                                                                                                                                                                       ^
+  symbol:   method handleAcceptTeleportationPacket(ServerboundAcceptTeleportationPacket)
+  location: variable connection of type ServerGamePacketListenerImpl
+1 error
