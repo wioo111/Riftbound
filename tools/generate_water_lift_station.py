@@ -7,7 +7,7 @@ SIZE=(20,13,22)
 
 def station():
     a=n.Build(SIZE)
-    for (x,y,z),state in lift().blocks.items():
+    for (x,y,z),state in lift(live_signs=True).blocks.items():
         aa,bb,cc=x+SHIFT[0],y+SHIFT[1],z+SHIFT[2]
         a.blocks[aa,bb,cc]=state
     # North lower vestibule: structurally outside the module. Rise to grade by vanilla stone stairs.
@@ -38,7 +38,7 @@ def station():
     for x in range(13,20):
         for z in (11,15): a.put(x,9,z,"deepslate_bricks")
     a.put(16,9,15,"ochre_froglight")
-    a.sign(18,10,15,["上口 / UPPER","水梯或干梯下行","Water or dry ladder","No key needed"])
+    a.sign(18,10,15,["上口 / UPPER","水梯或干梯下行","Water or ladder","No key needed"])
     return a
 
 def write():

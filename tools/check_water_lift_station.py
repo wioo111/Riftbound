@@ -21,7 +21,7 @@ assert verify(raw)==37
 raw_module=root/"structures/ancient/facility_water_lift.nbt"
 assert matches(raw_module,raw_module.read_bytes(),raw_nbt(raw))
 host=station()
-for p,state in raw.blocks.items():
+for p,state in lift(live_signs=True).blocks.items():
     assert host.blocks[tuple(a+b for a,b in zip(p,SHIFT))]==state
 b={p:state[0] for p,state in host.blocks.items()}
 dry={"air","ladder","spruce_sign","warped_wall_sign"}
