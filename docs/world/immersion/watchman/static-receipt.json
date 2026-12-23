@@ -1,0 +1,101 @@
+{
+  "scope": "resource and model projection only; no JVM/client/server test",
+  "bones": 15,
+  "cubes": 37,
+  "uv_no_overlap": true,
+  "variants": 3,
+  "variant_missing_rails_and_hem": true,
+  "raise_wait_lower_continuity": true,
+  "model_y": {
+    "idle": 0.0,
+    "raise_lamp": 0.0,
+    "wait_lamp": 0.0,
+    "lower_lamp": 0.0,
+    "death": 0.0
+  },
+  "actual_template_exact_four_state_changes": [
+    [
+      18,
+      2,
+      4
+    ],
+    [
+      18,
+      2,
+      9
+    ],
+    [
+      17,
+      4,
+      4
+    ],
+    [
+      17,
+      4,
+      9
+    ]
+  ],
+  "template_sha": "ded1080a1beb27ea56e42e084cd96141ccedce5b61706988e360fdf765463f22",
+  "comparison": "copper_sentinel",
+  "animations": {
+    "idle": 4.0,
+    "walk": 1.9,
+    "raise_lamp": 0.7,
+    "wait_lamp": 2.9,
+    "lower_lamp": 0.7,
+    "yield": 2.0,
+    "listen": 0.65,
+    "attack": 0.8,
+    "action": 0.95,
+    "hurt": 0.45,
+    "death": 0.95
+  },
+  "audio": {
+    "hurt": {
+      "codec_name": "vorbis",
+      "sample_rate": "24000",
+      "channels": 1,
+      "duration": "0.240000",
+      "sha256": "ddb635008c12ee30d34ef22a34dfcdf59eddc23564057896b21b1628acba2f70"
+    },
+    "death": {
+      "codec_name": "vorbis",
+      "sample_rate": "24000",
+      "channels": 1,
+      "duration": "0.640000",
+      "sha256": "f52d35ec668a1eedb2c93adf9c30fa603688a3b0aa76d527ae5cf594318b14c2"
+    },
+    "alert": {
+      "codec_name": "vorbis",
+      "sample_rate": "24000",
+      "channels": 1,
+      "duration": "0.340000",
+      "sha256": "02a67034f8e6cc87e8fb4e54c6a70eac1c5bd6067b62f347178663b425d337e2"
+    },
+    "action": {
+      "codec_name": "vorbis",
+      "sample_rate": "24000",
+      "channels": 1,
+      "duration": "0.310000",
+      "sha256": "c22f620e090d7da763b1729fa0bbc27f1905ef12d15bd5bd1fc25019b43e117c"
+    },
+    "clink": {
+      "codec_name": "vorbis",
+      "sample_rate": "24000",
+      "channels": 1,
+      "duration": "0.370000",
+      "sha256": "8a0171abafa5a530861e70dd5b06dc09cc872e562723cfa81c5d42beb61af467"
+    },
+    "failure": {
+      "codec_name": "vorbis",
+      "sample_rate": "24000",
+      "channels": 1,
+      "duration": "0.550000",
+      "sha256": "fac2446c5bedbae0627d3f20172a3205a6b70cb0161c881243120824be0ae4e5"
+    }
+  },
+  "preview_hashes": {
+    "offline-silhouettes.png": "ac3d2332e76e4443de16c04fdb6769269b183f65d8a6e4cbceb8eb37a330f31f",
+    "offline-model-keyframes.png": "6356a462a7d57f9ea273106a6fe6259b00c252b6ae1423bcb8f0f8aa717db6af"
+  }
+}
