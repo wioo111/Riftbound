@@ -1,0 +1,47 @@
+{
+  "wild.iron_mask_prisoner.action": {
+    "subtitle": "subtitles.riftstrata.wild.iron_mask_prisoner.action",
+    "sounds": [
+      {
+        "name": "riftstrata:wild/iron_mask_prisoner/action",
+        "attenuation_distance": 14
+      }
+    ]
+  },
+  "wild.iron_mask_prisoner.alert": {
+    "subtitle": "subtitles.riftstrata.wild.iron_mask_prisoner.alert",
+    "sounds": [
+      {
+        "name": "riftstrata:wild/iron_mask_prisoner/alert",
+        "attenuation_distance": 14
+      }
+    ]
+  },
+  "wild.iron_mask_prisoner.hurt": {
+    "subtitle": "subtitles.riftstrata.wild.iron_mask_prisoner.hurt",
+    "sounds": [
+      {
+        "name": "riftstrata:wild/iron_mask_prisoner/hurt",
+        "attenuation_distance": 14
+      }
+    ]
+  },
+  "wild.iron_mask_prisoner.death": {
+    "subtitle": "subtitles.riftstrata.wild.iron_mask_prisoner.death",
+    "sounds": [
+      {
+        "name": "riftstrata:wild/iron_mask_prisoner/death",
+        "attenuation_distance": 14
+      }
+    ]
+  },
+  "wild.iron_mask_prisoner.drag": {
+    "subtitle": "subtitles.riftstrata.wild.iron_mask_prisoner.drag",
+    "sounds": [
+      {
+        "name": "riftstrata:wild/iron_mask_prisoner/drag",
+        "attenuation_distance": 14
+      }
+    ]
+  }
+}
