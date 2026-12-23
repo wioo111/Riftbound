@@ -44,9 +44,11 @@ public final class WildCreatures {
 
     private static <T extends Monster> RegistryObject<EntityType<T>> type(
             String id, EntityType.EntityFactory<T> factory, float width, float height) {
-        String[] cues = id.equals("bell_keeper")
-                ? new String[]{"hurt", "death", "alert", "action", "ring", "step"}
-                : new String[]{"hurt", "death", "alert", "action"};
+        String[] cues = switch (id) {
+            case "bell_keeper" -> new String[]{"hurt", "death", "alert", "action", "ring", "step"};
+            case "red_clad_ghost" -> new String[]{"hurt", "death", "alert", "action", "cloth", "appear"};
+            default -> new String[]{"hurt", "death", "alert", "action"};
+        };
         for (String cue : cues) {
             String key = "wild." + id + "." + cue;
             CUES.put(key, SOUNDS.register(key, () -> SoundEvent.createVariableRangeEvent(new ResourceLocation(MOD, key))));
@@ -68,6 +70,9 @@ public final class WildCreatures {
     }
 
     private static void placement(net.minecraftforge.event.entity.SpawnPlacementRegisterEvent event) {
+        event.register(RED_CLAD_GHOST.get(), net.minecraft.world.entity.SpawnPlacements.Type.ON_GROUND,
+                net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                RedCladGhost::canAppear, net.minecraftforge.event.entity.SpawnPlacementRegisterEvent.Operation.REPLACE);
         event.register(BELL_KEEPER.get(), net.minecraft.world.entity.SpawnPlacements.Type.ON_GROUND,
                 net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                 (type, world, reason, pos, random) -> {

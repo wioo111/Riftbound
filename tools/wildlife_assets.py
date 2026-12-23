@@ -439,6 +439,9 @@ def generate(with_audio=False):
             "rolls": 1, "entries": [{"type": "minecraft:item", "name": item}],
             "conditions": [{"condition": "minecraft:killed_by_player"},
                            {"condition": "minecraft:random_chance_with_looting", "chance": .24, "looting_multiplier": .08}]}]})
+    from immersion_red_ghost import generate as red_ghost
+    red_ghost.generate(); red_ghost.fragments()
+    if with_audio: red_ghost.audio()
     dump(TOOLS / "en_us.json", en)
     dump(TOOLS / "zh_cn.json", zh)
     dump(TOOLS / "sounds.json", sounds)

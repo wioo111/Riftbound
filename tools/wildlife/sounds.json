@@ -47,6 +47,18 @@
       "riftstrata:wild/bell_keeper/action"
     ]
   },
+  "wild.bell_keeper.step": {
+    "subtitle": "subtitles.riftstrata.wild.bell_keeper.step",
+    "sounds": [
+      "riftstrata:wild/bell_keeper/step"
+    ]
+  },
+  "wild.bell_keeper.ring": {
+    "subtitle": "subtitles.riftstrata.wild.bell_keeper.ring",
+    "sounds": [
+      "riftstrata:wild/bell_keeper/ring"
+    ]
+  },
   "wild.iron_mask_prisoner.hurt": {
     "subtitle": "subtitles.riftstrata.wild.iron_mask_prisoner.hurt",
     "sounds": [
@@ -237,18 +249,6 @@
     "subtitle": "subtitles.riftstrata.wild.corpse_dog.action",
     "sounds": [
       "riftstrata:wild/corpse_dog/action"
-    ]
-  },
-  "wild.bell_keeper.step": {
-    "subtitle": "subtitles.riftstrata.wild.bell_keeper.step",
-    "sounds": [
-      "riftstrata:wild/bell_keeper/step"
-    ]
-  },
-  "wild.bell_keeper.ring": {
-    "subtitle": "subtitles.riftstrata.wild.bell_keeper.ring",
-    "sounds": [
-      "riftstrata:wild/bell_keeper/ring"
     ]
   }
 }

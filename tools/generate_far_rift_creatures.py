@@ -556,3 +556,4 @@ if __name__ == '__main__':
     sentinel()
     guard()
     spawns()
+    import generate_court_guard_immersion  # independent, authored layer after base guard

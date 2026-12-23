@@ -24,6 +24,40 @@ def append(dst, source, ownership, reserved=()):
         ownership.add(key)
         dst[key] = value
 
+def overlay_species(base, fragment, *, prefix):
+    # Overrides must belong to just the authoring species; shared translations
+    # and other sources remain subject to strict duplicate/protected-key checks.
+    for key,value in fragment.items():
+        if not key.startswith(prefix):
+            raise ValueError(f"out-of-scope immersion asset: {key}")
+        base[key]=value
+    return base
+
+def wild_fragment(filename):
+    prefix = "wild.red_clad_ghost." if filename == "sounds.json" else "subtitles.riftstrata.wild.red_clad_ghost."
+    return overlay_species(load(TOOLS/"wildlife"/filename), load(TOOLS/"immersion_red_ghost"/filename), prefix=prefix)
+
+def night_fragment(filename):
+    result=load(TOOLS/"long_night_creatures"/filename)
+    for species, folder in (("mimic","living_mimic"),("drowner","immersion_drowner")):
+        prefix = f"night.{species}." if filename == "sounds.json" else f"subtitles.riftstrata.night.{species}."
+        overlay_species(result,load(TOOLS/folder/filename),prefix=prefix)
+    cues={"branch":("A branch snaps","枯枝折裂"),"breath":("Wendigo pants","温迪戈粗喘"),"impact":("Heavy impact","沉重撞响")}
+    for cue, pair in cues.items():
+        sound=f"night.wendigo.{cue}"
+        key=f"subtitles.riftstrata.{sound}"
+        if filename=="sounds.json": result[sound]={"subtitle":key,"sounds":[f"riftstrata:wild/wendigo/{cue}"]}
+        else: result[key]=pair[0 if filename=="en_us.json" else 1]
+    return result
+
+def whale_fragment(filename):
+    result={}
+    for cue,pair in {"call":("Floating whale calls","浮空鲸长鸣"),"hurt":("Floating whale hurts","浮空鲸受伤"),"death":("Floating whale fades","浮空鲸哀鸣")}.items():
+        sound=f"floating_whale_{cue}"; key=f"subtitles.riftstrata.{sound}"
+        if filename=="sounds.json":result[sound]={"subtitle":key,"sounds":[f"riftstrata:entity/{sound}"]}
+        else:result[key]=pair[0 if filename=="en_us.json" else 1]
+    return result
+
 def main():
     locales = read_locales(ASSETS)
     protected = load(TOOLS / "contextual_copy.json")
@@ -39,8 +73,10 @@ def main():
     for language in LANGUAGES:
         keys = set()
         fragments = [
-            load(wildlife / (language + ".json")),
-            load(TOOLS / "long_night_creatures" / (language + ".json")),
+            wild_fragment(language + ".json"),
+            night_fragment(language + ".json"),
+            whale_fragment(language + ".json"),
+            load(ROOT / "art/immersion/court_guard" / (language + ".json")),
             load(TOOLS / "long_night_trail_translations.json")[language],
             load(TOOLS / "long_night_e_locales.json")[language],
             load(TOOLS / "long_night_f_locales.json")[language],
@@ -60,8 +96,10 @@ def main():
     if all_keys[0] != all_keys[1]:
         raise ValueError("Chinese and English wilderness keys differ")
     soundkeys = set()
-    append(sounds, load(wildlife / "sounds.json"), soundkeys)
-    append(sounds, load(TOOLS / "long_night_creatures" / "sounds.json"), soundkeys)
+    append(sounds, wild_fragment("sounds.json"), soundkeys)
+    append(sounds, night_fragment("sounds.json"), soundkeys)
+    append(sounds, whale_fragment("sounds.json"), soundkeys)
+    append(sounds, load(ROOT/"art/immersion/court_guard"/"sounds.json"), soundkeys)
     append(sounds, load(TOOLS / "long_night_e_sounds.json"), soundkeys)
     append(sounds, story.get("sounds", {}), soundkeys)
     append(sounds, ambience["sounds"], soundkeys)

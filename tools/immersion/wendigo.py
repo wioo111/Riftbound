@@ -89,13 +89,7 @@ def enhance(g,windup):
      assert len(values)==round(g.clips[name]["animation_length"]*20)+1
      pose(g.clips[name],"root","position",{t:[0,y,0] for t,y in enumerate(values)})
 def generate_visual():
- saved=Rig.save
- def save(g,height,width):
-  enhance(g,24)
-  saved(g,4.5,max(width,3.6))
- Rig.save=save
- try:old.rig_for("wendigo",old.MODELS["wendigo"][2],39,24)
- finally:Rig.save=saved
+ old.rig_for("wendigo",old.MODELS["wendigo"][2],39,24)
 def generate_audio():
  dest=old.ASSET/"sounds/wild/wendigo"
  # Deterministic synthesized dry branch crack, growl, and a damped wall thud.

@@ -45,10 +45,18 @@ public final class WildCreatureRenderers {
             return spectral ? RenderType.entityTranslucent(texture)
                     : super.getRenderType(mob, texture, buffers, partialTick);
         }
+        @Override public void render(T mob, float yaw, float partial, com.mojang.blaze3d.vertex.PoseStack pose,
+                                      MultiBufferSource buffers, int light) {
+            if (mob instanceof RedCladGhost ghost) RedGhostTrace.render(ghost, pose, buffers, partial);
+            super.render(mob, yaw, partial, pose, buffers, light);
+        }
         @Override protected float getDeathMaxRotation(T mob) { return 0; }
         @Override public boolean shouldRender(T mob, net.minecraft.client.renderer.culling.Frustum frustum,
                                               double x, double y, double z) {
             if (super.shouldRender(mob, frustum, x, y, z)) return true;
+            if (mob instanceof RedCladGhost ghost && mob.shouldRender(x,y,z)
+                    && ghost.clothTrace().filter(p -> ghost.level().hasChunkAt(p))
+                            .map(p -> frustum.isVisible(new net.minecraft.world.phys.AABB(p).inflate(.6))).orElse(false)) return true;
             // Fallen articulated creatures can extend outside their upright hitboxes.
             // Preserve ordinary distance and live-entity culling.
             return mob.isDeadOrDying() && mob.shouldRender(x, y, z)
@@ -73,6 +81,8 @@ public final class WildCreatureRenderers {
                 // This is a client-only visual correction to the actual local water height.
                 getBone("root").ifPresent(root -> root.setPosY(DrownerImmersion.peekOffset(drowner)));
             }
+            if (mob instanceof LongNightBeast.Wendigo)
+                getBone("antler_variant").ifPresent(bone -> bone.setHidden((mob.getUUID().getLeastSignificantBits() & 1L) != 0));
             if (mob instanceof SilentMiner miner && !miner.digging() && !mob.isDeadOrDying()) {
                 getBone("head").ifPresent(head -> {
                     head.setRotY(Mth.clamp(Mth.wrapDegrees(mob.yHeadRot - mob.yBodyRot), -70, 70) * Mth.DEG_TO_RAD);
@@ -86,6 +96,8 @@ public final class WildCreatureRenderers {
                 int variant = DrownerImmersion.variant(drowner);
                 if (variant > 0) return new ResourceLocation("riftstrata", "textures/entity/drowner_variant_" + variant + ".png");
             }
+            if (mob instanceof RedCladGhost ghost && ghost.textureVariant() > 0)
+                return new ResourceLocation("riftstrata", "textures/entity/red_clad_ghost_variant_" + ghost.textureVariant() + ".png");
             return texture;
         }
         @Override public ResourceLocation getAnimationResource(T mob) { return animation; }

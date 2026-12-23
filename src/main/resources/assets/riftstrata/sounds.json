@@ -350,25 +350,37 @@
   "wild.red_clad_ghost.hurt": {
     "subtitle": "subtitles.riftstrata.wild.red_clad_ghost.hurt",
     "sounds": [
-      "riftstrata:wild/red_clad_ghost/hurt"
+      {
+        "name": "riftstrata:wild/red_clad_ghost/hurt",
+        "attenuation_distance": 12
+      }
     ]
   },
   "wild.red_clad_ghost.death": {
     "subtitle": "subtitles.riftstrata.wild.red_clad_ghost.death",
     "sounds": [
-      "riftstrata:wild/red_clad_ghost/death"
+      {
+        "name": "riftstrata:wild/red_clad_ghost/death",
+        "attenuation_distance": 12
+      }
     ]
   },
   "wild.red_clad_ghost.alert": {
     "subtitle": "subtitles.riftstrata.wild.red_clad_ghost.alert",
     "sounds": [
-      "riftstrata:wild/red_clad_ghost/alert"
+      {
+        "name": "riftstrata:wild/red_clad_ghost/alert",
+        "attenuation_distance": 12
+      }
     ]
   },
   "wild.red_clad_ghost.action": {
     "subtitle": "subtitles.riftstrata.wild.red_clad_ghost.action",
     "sounds": [
-      "riftstrata:wild/red_clad_ghost/action"
+      {
+        "name": "riftstrata:wild/red_clad_ghost/action",
+        "attenuation_distance": 12
+      }
     ]
   },
   "wild.corpse_dog.hurt": {
@@ -500,25 +512,37 @@
   "night.mimic.hurt": {
     "subtitle": "subtitles.riftstrata.night.mimic.hurt",
     "sounds": [
-      "riftstrata:wild/mimic/hurt"
+      {
+        "name": "riftstrata:wild/mimic/hurt",
+        "attenuation_distance": 13
+      }
     ]
   },
   "night.mimic.death": {
     "subtitle": "subtitles.riftstrata.night.mimic.death",
     "sounds": [
-      "riftstrata:wild/mimic/death"
+      {
+        "name": "riftstrata:wild/mimic/death",
+        "attenuation_distance": 13
+      }
     ]
   },
   "night.mimic.alert": {
     "subtitle": "subtitles.riftstrata.night.mimic.alert",
     "sounds": [
-      "riftstrata:wild/mimic/alert"
+      {
+        "name": "riftstrata:wild/mimic/alert",
+        "attenuation_distance": 13
+      }
     ]
   },
   "night.mimic.action": {
     "subtitle": "subtitles.riftstrata.night.mimic.action",
     "sounds": [
-      "riftstrata:wild/mimic/action"
+      {
+        "name": "riftstrata:wild/mimic/action",
+        "attenuation_distance": 13
+      }
     ]
   },
   "night.night_hag.hurt": {
@@ -548,25 +572,37 @@
   "night.drowner.hurt": {
     "subtitle": "subtitles.riftstrata.night.drowner.hurt",
     "sounds": [
-      "riftstrata:wild/drowner/hurt"
+      {
+        "name": "riftstrata:wild/drowner/hurt",
+        "attenuation_distance": 12
+      }
     ]
   },
   "night.drowner.death": {
     "subtitle": "subtitles.riftstrata.night.drowner.death",
     "sounds": [
-      "riftstrata:wild/drowner/death"
+      {
+        "name": "riftstrata:wild/drowner/death",
+        "attenuation_distance": 12
+      }
     ]
   },
   "night.drowner.alert": {
     "subtitle": "subtitles.riftstrata.night.drowner.alert",
     "sounds": [
-      "riftstrata:wild/drowner/alert"
+      {
+        "name": "riftstrata:wild/drowner/alert",
+        "attenuation_distance": 12
+      }
     ]
   },
   "night.drowner.action": {
     "subtitle": "subtitles.riftstrata.night.drowner.action",
     "sounds": [
-      "riftstrata:wild/drowner/action"
+      {
+        "name": "riftstrata:wild/drowner/action",
+        "attenuation_distance": 12
+      }
     ]
   },
   "night.shriek_wraith.hurt": {
@@ -681,6 +717,195 @@
     "subtitle": "subtitles.riftstrata.wild.bell_keeper.ring",
     "sounds": [
       "riftstrata:wild/bell_keeper/ring"
+    ]
+  },
+  "wild.red_clad_ghost.cloth": {
+    "subtitle": "subtitles.riftstrata.wild.red_clad_ghost.cloth",
+    "sounds": [
+      {
+        "name": "riftstrata:wild/red_clad_ghost/cloth",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "wild.red_clad_ghost.appear": {
+    "subtitle": "subtitles.riftstrata.wild.red_clad_ghost.appear",
+    "sounds": [
+      {
+        "name": "riftstrata:wild/red_clad_ghost/appear",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "night.mimic.echo_sheep": {
+    "subtitle": "subtitles.riftstrata.night.mimic.echo_sheep",
+    "sounds": [
+      {
+        "name": "riftstrata:wild/mimic/echo_sheep",
+        "attenuation_distance": 13
+      }
+    ]
+  },
+  "night.mimic.echo_villager": {
+    "subtitle": "subtitles.riftstrata.night.mimic.echo_villager",
+    "sounds": [
+      {
+        "name": "riftstrata:wild/mimic/echo_villager",
+        "attenuation_distance": 13
+      }
+    ]
+  },
+  "night.mimic.echo_animal_hurt": {
+    "subtitle": "subtitles.riftstrata.night.mimic.echo_animal_hurt",
+    "sounds": [
+      {
+        "name": "riftstrata:wild/mimic/echo_animal_hurt",
+        "attenuation_distance": 13
+      }
+    ]
+  },
+  "night.mimic.echo_door": {
+    "subtitle": "subtitles.riftstrata.night.mimic.echo_door",
+    "sounds": [
+      {
+        "name": "riftstrata:wild/mimic/echo_door",
+        "attenuation_distance": 13
+      }
+    ]
+  },
+  "night.mimic.echo_step": {
+    "subtitle": "subtitles.riftstrata.night.mimic.echo_step",
+    "sounds": [
+      {
+        "name": "riftstrata:wild/mimic/echo_step",
+        "attenuation_distance": 13
+      }
+    ]
+  },
+  "night.mimic.voice_crack": {
+    "subtitle": "subtitles.riftstrata.night.mimic.voice_crack",
+    "sounds": [
+      {
+        "name": "riftstrata:wild/mimic/voice_crack",
+        "attenuation_distance": 13
+      }
+    ]
+  },
+  "night.drowner.reverse": {
+    "subtitle": "subtitles.riftstrata.night.drowner.reverse",
+    "sounds": [
+      {
+        "name": "riftstrata:wild/drowner/reverse",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "night.drowner.swim": {
+    "subtitle": "subtitles.riftstrata.night.drowner.swim",
+    "sounds": [
+      {
+        "name": "riftstrata:wild/drowner/swim",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "night.drowner.shore": {
+    "subtitle": "subtitles.riftstrata.night.drowner.shore",
+    "sounds": [
+      {
+        "name": "riftstrata:wild/drowner/shore",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "night.drowner.enter": {
+    "subtitle": "subtitles.riftstrata.night.drowner.enter",
+    "sounds": [
+      {
+        "name": "riftstrata:wild/drowner/enter",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "night.drowner.leave": {
+    "subtitle": "subtitles.riftstrata.night.drowner.leave",
+    "sounds": [
+      {
+        "name": "riftstrata:wild/drowner/leave",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "night.wendigo.branch": {
+    "subtitle": "subtitles.riftstrata.night.wendigo.branch",
+    "sounds": [
+      "riftstrata:wild/wendigo/branch"
+    ]
+  },
+  "night.wendigo.breath": {
+    "subtitle": "subtitles.riftstrata.night.wendigo.breath",
+    "sounds": [
+      "riftstrata:wild/wendigo/breath"
+    ]
+  },
+  "night.wendigo.impact": {
+    "subtitle": "subtitles.riftstrata.night.wendigo.impact",
+    "sounds": [
+      "riftstrata:wild/wendigo/impact"
+    ]
+  },
+  "floating_whale_call": {
+    "subtitle": "subtitles.riftstrata.floating_whale_call",
+    "sounds": [
+      "riftstrata:entity/floating_whale_call"
+    ]
+  },
+  "floating_whale_hurt": {
+    "subtitle": "subtitles.riftstrata.floating_whale_hurt",
+    "sounds": [
+      "riftstrata:entity/floating_whale_hurt"
+    ]
+  },
+  "floating_whale_death": {
+    "subtitle": "subtitles.riftstrata.floating_whale_death",
+    "sounds": [
+      "riftstrata:entity/floating_whale_death"
+    ]
+  },
+  "court_guard.armor_rise": {
+    "subtitle": "subtitles.riftstrata.court_guard.armor_rise",
+    "sounds": [
+      "riftstrata:entity/court_guard/armor_rise"
+    ]
+  },
+  "court_guard.shield_set": {
+    "subtitle": "subtitles.riftstrata.court_guard.shield_set",
+    "sounds": [
+      "riftstrata:entity/court_guard/shield_set"
+    ]
+  },
+  "court_guard.step": {
+    "subtitle": "subtitles.riftstrata.court_guard.step",
+    "sounds": [
+      "riftstrata:entity/court_guard/step"
+    ]
+  },
+  "court_guard.strike": {
+    "subtitle": "subtitles.riftstrata.court_guard.strike",
+    "sounds": [
+      "riftstrata:entity/court_guard/strike"
+    ]
+  },
+  "court_guard.hurt": {
+    "subtitle": "subtitles.riftstrata.court_guard.hurt",
+    "sounds": [
+      "riftstrata:entity/court_guard/hurt"
+    ]
+  },
+  "court_guard.death": {
+    "subtitle": "subtitles.riftstrata.court_guard.death",
+    "sounds": [
+      "riftstrata:entity/court_guard/death"
     ]
   }
 }

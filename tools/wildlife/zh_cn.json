@@ -9,6 +9,8 @@
   "subtitles.riftstrata.wild.bell_keeper.death": "吊钟看守倒下",
   "subtitles.riftstrata.wild.bell_keeper.alert": "吊钟看守警觉",
   "subtitles.riftstrata.wild.bell_keeper.action": "铜铃作响",
+  "subtitles.riftstrata.wild.bell_keeper.step": "铜钟轻碰",
+  "subtitles.riftstrata.wild.bell_keeper.ring": "看守警钟轰鸣",
   "entity.riftstrata.iron_mask_prisoner": "铁面囚徒",
   "subtitles.riftstrata.wild.iron_mask_prisoner.hurt": "铁面囚徒受击",
   "subtitles.riftstrata.wild.iron_mask_prisoner.death": "铁面囚徒倒下",
@@ -48,7 +50,5 @@
   "subtitles.riftstrata.wild.corpse_dog.hurt": "食尸犬受击",
   "subtitles.riftstrata.wild.corpse_dog.death": "食尸犬倒下",
   "subtitles.riftstrata.wild.corpse_dog.alert": "食尸犬警觉",
-  "subtitles.riftstrata.wild.corpse_dog.action": "食尸犬嗅闻",
-  "subtitles.riftstrata.wild.bell_keeper.step": "铜钟轻碰",
-  "subtitles.riftstrata.wild.bell_keeper.ring": "看守警钟轰鸣"
+  "subtitles.riftstrata.wild.corpse_dog.action": "食尸犬嗅闻"
 }

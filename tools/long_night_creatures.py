@@ -356,7 +356,12 @@ def rig_for(identifier,palette,h,windup):
         for clip,frames in (("listen",{0:ZERO,windup//2:[16,0,0],windup:[29,0,0]}),
                             ("action",{0:[29,0,0],5:[37,0,0],18:ZERO})):
             g.clips[clip]["bones"]["jaw"]={"rotation":{str(t/20):v for t,v in frames.items()}}
-    g.save(3.25 if identifier=="wendigo" else 2.7, 3.6 if floating else 2.9)
+    if identifier=="wendigo":
+        from immersion import wendigo
+        wendigo.enhance(g,windup)
+        g.save(4.5, 3.6)
+    else:
+        g.save(2.7, 3.6 if floating else 2.9)
 
 BIOMES={
  "wendigo":["taiga","snowy_taiga","old_growth_pine_taiga","old_growth_spruce_taiga","grove","dark_forest"],
@@ -393,6 +398,9 @@ def generate(with_audio=False):
         dump(DATA / f"forge/biome_modifier/long_night_{identifier}.json",{"type":"forge:add_spawns",
             "biomes":[f"minecraft:{biome}" for biome in BIOMES[identifier]],
             "spawners":{"type":f"riftstrata:{identifier}","weight": 4 if identifier in {"coffin_revenant","mimic","night_hag"} else 2,"minCount":1,"maxCount":1}})
+    from immersion_drowner import generate as drowner
+    drowner.generate(); drowner.fragments()
+    if with_audio: drowner.audio()
     dump(TOOLS / "en_us.json",en); dump(TOOLS / "zh_cn.json",zh); dump(TOOLS / "sounds.json",sounds)
 
 if __name__=="__main__":

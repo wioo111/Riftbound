@@ -31,7 +31,7 @@ public final class LongNightCreatures {
     private static final Map<String, RegistryObject<SoundEvent>> SOUND = new LinkedHashMap<>();
     static final Map<String, RegistryObject<EntityType<LongNightBeast>>> ALL = new LinkedHashMap<>();
     static {
-        add("wendigo", LongNightBeast.Wendigo::new, .82f, 2.46f);
+        add("wendigo", LongNightBeast.Wendigo::new, .82f, 3.45f);
         add("wraith", LongNightBeast.Wraith::new, .65f, 1.89f);
         add("coffin_revenant", LongNightBeast.Coffin::new, .86f, 1.96f);
         add("werewolf", LongNightBeast.Werewolf::new, .78f, 2.07f);
@@ -44,6 +44,7 @@ public final class LongNightCreatures {
         ALL.put(id, TYPES.register(id, () -> EntityType.Builder.of(factory, MobCategory.MONSTER)
                 .sized(width, height).clientTrackingRange(8).build("riftstrata:" + id)));
         String[] cues = switch (id) {
+            case "wendigo" -> new String[]{"hurt", "death", "alert", "action", "branch", "breath", "impact"};
             case "mimic" -> new String[]{"hurt", "death", "alert", "action", "echo_sheep", "echo_villager",
                     "echo_animal_hurt", "echo_door", "echo_step", "voice_crack"};
             case "drowner" -> new String[]{"hurt", "death", "alert", "action", "reverse", "swim", "shore", "enter", "leave"};

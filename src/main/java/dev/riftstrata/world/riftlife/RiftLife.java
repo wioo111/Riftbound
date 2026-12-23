@@ -42,10 +42,10 @@ public final class RiftLife {
                     .build("riftstrata:lost_sentinel"));
 
     public static final RegistryObject<EntityType<CourtGuard>> COURT_GUARD = TYPES.register("court_guard",
-            () -> EntityType.Builder.of(CourtGuard::new, MobCategory.MONSTER).sized(1.13F, 2.38F).clientTrackingRange(8)
+            () -> EntityType.Builder.of(CourtGuard::new, MobCategory.MONSTER).sized(1.45F, 3.0F).clientTrackingRange(8)
                     .build("riftstrata:court_guard"));
 
-    public static void register(IEventBus bus) { TYPES.register(bus); }
+    public static void register(IEventBus bus) { TYPES.register(bus); WhaleSounds.register(bus); CourtGuardSounds.register(bus); }
 
     @SubscribeEvent public static void attributes(EntityAttributeCreationEvent event) {
         event.put(FLOATING_WHALE.get(), FloatingWhale.attributes().build());

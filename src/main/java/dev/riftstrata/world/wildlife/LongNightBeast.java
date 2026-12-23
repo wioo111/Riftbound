@@ -169,14 +169,29 @@ abstract class LongNightBeast extends WildMonster {
         private void brake(boolean wallImpact){
             active=0; victim=null;
             setDeltaMovement(0,getDeltaMovement().y,0);
-            if(wallImpact) triggerAnim("body","hurt");
+            if(wallImpact) {triggerAnim("body","hurt"); onWallImpact();}
         }
+        protected void onWallImpact(){}
     }
     static final class Wendigo extends Charger {
         Wendigo(EntityType<? extends Monster> type,Level level){super(type,level);}
         @Override Profile profile(){return Profile.WENDIGO;}
         @Override int travelTicks(){return 11;}
         @Override double velocity(){return .73;}
+        @Override protected void announce(LivingEntity target){
+            cue("branch", .65f);
+            super.announce(target);
+        }
+        @Override protected void customServerAiStep(){
+            super.customServerAiStep();
+            if (visible(getTarget(), 14) && Math.floorMod(tickCount + getId(),80)==0)
+                cue("breath", .48f);
+            if (!recovering()) WendigoPresence.disturb(this);
+        }
+        @Override protected void onWallImpact(){cue("impact", .75f);}
+        @Override protected float getStandingEyeHeight(net.minecraft.world.entity.Pose pose, net.minecraft.world.entity.EntityDimensions dimensions){
+            return Math.min(2.67f, dimensions.height*.85f);
+        }
     }
     static final class Werewolf extends Charger {
         Werewolf(EntityType<? extends Monster> type,Level level){super(type,level);}
@@ -403,7 +418,7 @@ abstract class LongNightBeast extends WildMonster {
                 default -> (getUUID().getLeastSignificantBits()&1L)==0L?(moving?LEFT_WALK:LEFT_IDLE):(moving?WALK:IDLE);
             };
         }
-        @Override public void registerControllers(software.bernie.geckolib.core.animatable.AnimatableManager.ControllerRegistrar c){
+        @Override public void registerControllers(software.bernie.geckolib.core.animation.AnimatableManager.ControllerRegistrar c){
             var controller=new software.bernie.geckolib.core.animation.AnimationController<Mimic>(this,"body",2,state->{
                 var death=deathAnimation();
                 if(death!=null){state.getController().transitionLength(0);return state.setAndContinue(death);}
@@ -450,6 +465,18 @@ abstract class LongNightBeast extends WildMonster {
         }
     }
     static final class Drowner extends LongNightBeast {
+        private final DrownerImmersion immersion = new DrownerImmersion();
+        @Override protected void registerGoals(){
+            super.registerGoals();
+            goalSelector.addGoal(5, DrownerImmersion.swimIdleGoal(this));
+        }
+        @Override protected void customServerAiStep(){
+            super.customServerAiStep();
+            immersion.tick(this);
+        }
+        @Override software.bernie.geckolib.core.animation.RawAnimation movementAnimation(boolean moving){
+            return DrownerImmersion.movement(this, moving);
+        }
         Drowner(EntityType<? extends Monster> type,Level level){super(type,level);}
         @Override Profile profile(){return Profile.DROWNER;}
         @Override public MobType getMobType(){return MobType.UNDEAD;}

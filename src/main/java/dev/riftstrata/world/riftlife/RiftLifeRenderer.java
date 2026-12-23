@@ -18,7 +18,7 @@ public final class RiftLifeRenderer {
     private RiftLifeRenderer() {}
 
     @SubscribeEvent public static void renderers(EntityRenderersEvent.RegisterRenderers event) {
-        event.registerEntityRenderer(RiftLife.FLOATING_WHALE.get(), ctx -> new Renderer<>(ctx, "floating_whale", 1.10F));
+        event.registerEntityRenderer(RiftLife.FLOATING_WHALE.get(), FloatingWhaleRenderer::new);
         event.registerEntityRenderer(RiftLife.ROCK_SHELL.get(), ctx -> new Renderer<>(ctx, "rock_shell", .46F));
         event.registerEntityRenderer(RiftLife.RIFT_HOUND.get(), ctx -> new Renderer<>(ctx, "rift_hound", .48F));
         event.registerEntityRenderer(RiftLife.VOID_EEL.get(), ctx -> new Renderer<>(ctx, "void_eel", .27F));
@@ -58,7 +58,13 @@ public final class RiftLifeRenderer {
             clips = new ResourceLocation(Riftstrata.ID, "animations/" + id + ".animation.json");
         }
         @Override public ResourceLocation getModelResource(T mob) { return geometry; }
-        @Override public ResourceLocation getTextureResource(T mob) { return skin; }
+        @Override public ResourceLocation getTextureResource(T mob) {
+            if (mob instanceof CourtGuard) {
+                int variant = Math.floorMod(mob.getUUID().hashCode(),3);
+                if (variant > 0) return new ResourceLocation(Riftstrata.ID, "textures/entity/court_guard_worn" + variant + ".png");
+            }
+            return skin;
+        }
         @Override public ResourceLocation getAnimationResource(T mob) { return clips; }
     }
 }
