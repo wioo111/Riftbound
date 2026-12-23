@@ -48,6 +48,14 @@
     "current-abyss-route-geometry.json": {
       "sha256": "063b7b364ebdced5b655eccf06dcb3f121d307033cb77dc73b5c4a52f137b04c",
       "scope": "read-only geometry or actual saved entity NBT; no live route inference"
+    },
+    "wild255-controlled-first.log": {
+      "sha256": "2a7a396eb61f4d0b4c49b04bc8515d4084733e1b3454017067d894bdaece094a",
+      "scope": "十种行为首轮实际控制场：矿工、铁囚正背箭、灰羽箭限制、酸正例、负碑侧伤、缝骨侧闪、幽魂初步、十种和平；部分夹具缺项，不混读为全部通过"
+    },
+    "wild255-controlled-six-retry.log": {
+      "sha256": "b59e66ec1e6d6b915754cbb58e561a043cdf9eceb9b79b51e138c61908bcb56b",
+      "scope": "六项真实行为复测，正常四维落盘 exit0；铃、铁斧45tick、酸液隔墙、火把、腐肉、圣盐；和平6→0"
     }
   }
 }
