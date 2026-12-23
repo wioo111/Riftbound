@@ -6,13 +6,16 @@ import numpy as np
 from scipy.signal import fftconvolve,resample_poly,find_peaks
 D=Path(__file__).resolve().parent
 RATE=44100; WORK=6000
-A=D/'src/main/resources/assets/riftstrata/sounds/ambient/far_rift'
+REL=Path('src/main/resources/assets/riftstrata/sounds/ambient/far_rift')
+A=next((parent/REL for parent in (D,*D.parents) if (parent/REL).is_dir()), None)
 S=('sky_isles','void_wastes','starlit_woods','shattered_court')
 h=lambda d:hashlib.sha256(d).hexdigest()
 p=argparse.ArgumentParser();p.add_argument('raw',type=Path)
-p.add_argument('expected',choices=S[2:]);p.add_argument('--subtitle',type=Path)
+p.add_argument('expected',choices=S[2:]);p.add_argument('--assets',type=Path,default=A,help='directory containing four reference OGG files');p.add_argument('--subtitle',type=Path)
 p.add_argument('--biome',type=Path);p.add_argument('--health',type=Path);p.add_argument('--pending',action='store_true')
 a=p.parse_args()
+if a.assets is None or not all((a.assets/(label+'.ogg')).is_file() for label in S):
+    p.error('provide --assets with all four OGG reference files')
 before=a.raw.stat()
 assert 4*RATE*5<before.st_size<4*RATE*600,'capture must contain >5s and <10m'
 read_count=before.st_size//4*4
@@ -25,7 +28,7 @@ raw=0.5*(data[:,0].astype(np.float32)+data[:,1].astype(np.float32))
 q=resample_poly(raw,20,147);q-=np.median(q)
 e=np.cumsum(np.r_[0.,q*q].astype(np.float64)); all_results={}
 for label in S:
-    file=A/(label+'.ogg')
+    file=a.assets/(label+'.ogg')
     template=np.frombuffer(subprocess.check_output(['ffmpeg','-threads','1','-nostdin','-loglevel','error','-i',str(file),'-f','s16le','-ac','1','-ar','6000','-']),'<i2').astype(np.float32)
     count=len(template);template-=template.mean();template/=np.linalg.norm(template)
     energy=e[count:]-e[:-count]
