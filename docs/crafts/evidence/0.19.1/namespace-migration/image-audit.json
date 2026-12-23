@@ -1,0 +1,11 @@
+{
+  "scope": "313 PNG textures and project art in src/main/resources and art",
+  "ocr_completed": 311,
+  "retired_id_ocr_hits": 0,
+  "ocr_timeout_visual_review": [
+    "assets/riftstrata/textures/entity/deerclops_crystal.png",
+    "assets/riftstrata/textures/entity/deerclops.png"
+  ],
+  "visual_review_result": "Both timeout images are non-text UV tile atlases; no retired name was observed.",
+  "boundary": "OCR is an aid and cannot conclusively detect all stylized or occluded lettering. In-game actual journal and current namespace are independently verified."
+}

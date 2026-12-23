@@ -36,8 +36,10 @@ def conversion(old, target=DEST_ID):
          "invalid retired namespace")
     # Exact identity, namespace, persistent underscore keys, translation keys
     # and command tokens. Do not change substrings of unrelated identifiers.
-    pattern = re.compile(rb"(?<![a-z0-9_])" + re.escape(old.encode("ascii")) +
-                         rb"(?=$|[:._/\s\"'<>])", re.I)
+    # Match persisted CamelCase tags without treating an unrelated lowercase
+    # word starting with the retired ID as part of the mod namespace.
+    pattern = re.compile(rb"(?<![a-zA-Z0-9_])(?i:" + re.escape(old.encode("ascii")) +
+                         rb")(?=$|[:._/\s\"'<>]|[A-Z])")
     new = target.encode("ascii")
     def swap(value):
         def replace(m):

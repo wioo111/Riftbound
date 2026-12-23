@@ -80,6 +80,9 @@ class SaveTest(unittest.TestCase):
     def test_token_boundaries(self):
         f=conversion(OLD)
         self.assertEqual(f(b"notexamplelegacy:thing"),b"notexamplelegacy:thing")
+        self.assertEqual(f(b"examplelegacyish"),b"examplelegacyish")
+        self.assertEqual(f(b"ExamplelegacyBloodNightSeenDay"),b"RiftstrataBloodNightSeenDay")
+        self.assertEqual(f(b"RiftstrataSmithing"),b"RiftstrataSmithing")
         self.assertEqual(f(b'execute in examplelegacy:far_rift'),b'execute in riftstrata:far_rift')
         self.assertEqual(f(b'examplelegacy_encounter'),b'riftstrata_encounter')
 
