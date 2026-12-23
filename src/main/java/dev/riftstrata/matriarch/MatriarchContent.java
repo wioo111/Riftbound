@@ -109,6 +109,7 @@ public final class MatriarchContent {
         var state=w.getBlockState(block);
         if (state.is(Blocks.SHROOMLIGHT)) return CavernRitualSite.Marker.LIGHT;
         if (state.is(Blocks.CALCITE)) return CavernRitualSite.Marker.CALCITE;
+        if (state.is(Blocks.TUFF)) return CavernRitualSite.Marker.TUFF;
         if (state.is(Blocks.AMETHYST_BLOCK)) return CavernRitualSite.Marker.AMETHYST;
         if (state.is(Blocks.AMETHYST_CLUSTER) && state.getValue(AmethystClusterBlock.FACING)==Direction.UP)
             return CavernRitualSite.Marker.CLUSTER_UP;

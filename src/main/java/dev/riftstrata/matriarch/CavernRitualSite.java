@@ -2,7 +2,7 @@ package dev.riftstrata.matriarch;
 
 /** Geometry for a W03 crystal cavern ritual. Reads only known marker coordinates. */
 final class CavernRitualSite {
-    enum Marker { LIGHT, CALCITE, AMETHYST, CLUSTER_UP, OTHER }
+    enum Marker { LIGHT, CALCITE, AMETHYST, CLUSTER_UP, TUFF, OTHER }
     record Pos(int x, int y, int z) {
         Pos add(Pos other) { return new Pos(x+other.x,y+other.y,z+other.z); }
         Pos minus(Pos other) { return new Pos(x-other.x,y-other.y,z-other.z); }
@@ -23,19 +23,52 @@ final class CavernRitualSite {
 
     static Pos match(Pos clicked,Markers world) {
         for (int face=0;face<4;face++) for (int x:SIDES) for (int z:ROWS) {
-            Pos base=clicked.minus(rotate(face,x,2,z));
-            if (signature(base,face,world)) return base.add(rotate(face,8,1,6));
+            Pos low=clicked.minus(rotate(face,x,2,z));
+            if (legacySignature(low,face,world) || room(low,face,true,world)
+                    || modernHeight(false,x,z)==1 && room(low,face,false,world))
+                return low.add(rotate(face,8,1,6));
+            if (modernHeight(false,x,z)==2) {
+                Pos high=clicked.minus(rotate(face,x,3,z));
+                if (room(high,face,false,world)) return high.add(rotate(face,8,1,6));
+            }
         }
         return null;
     }
 
     static boolean matchesCenter(Pos center,Markers world) {
-        for (int face=0;face<4;face++)
-            if (signature(center.minus(rotate(face,8,1,6)),face,world)) return true;
+        for (int face=0;face<4;face++) {
+            Pos base=center.minus(rotate(face,8,1,6));
+            if (legacySignature(base,face,world) || room(base,face,true,world) || room(base,face,false,world))
+                return true;
+        }
         return false;
     }
 
-    private static boolean signature(Pos base,int face,Markers world) {
+    // These are the two published dry-room layouts, independent of how a version selects one.
+    // The earlier roof-lamp layout is still handled separately for genuinely existing chunks.
+    private static int modernHeight(boolean gallery,int x,int z) {
+        return !gallery && ((z==6)==(x==3)) ? 2 : 1;
+    }
+
+    private static boolean room(Pos base,int face,boolean gallery,Markers world) {
+        for (int z:new int[]{4,9}) {
+            int x=gallery || z==4 ? 2 : 13;
+            Pos floor=base.add(rotate(face,x,0,z));
+            if (world.at(floor.above(2))!=Marker.LIGHT || world.at(floor)!=Marker.CALCITE
+                    || world.at(floor.above(1))!=Marker.CALCITE || world.at(floor.above(3))!=Marker.TUFF)
+                return false;
+        }
+        for (int x:SIDES) for (int z:ROWS) {
+            Pos floor=base.add(rotate(face,x,0,z));
+            int h=modernHeight(gallery,x,z);
+            if (world.at(floor)!=Marker.CALCITE || world.at(floor.above(1))!=Marker.AMETHYST
+                    || h==2 && world.at(floor.above(2))!=Marker.AMETHYST
+                    || world.at(floor.above(h+1))!=Marker.CLUSTER_UP) return false;
+        }
+        return true;
+    }
+
+    private static boolean legacySignature(Pos base,int face,Markers world) {
         if (world.at(base.add(rotate(face,8,4,4)))!=Marker.LIGHT
                 || world.at(base.add(rotate(face,8,4,9)))!=Marker.LIGHT) return false;
         int pairs=0;

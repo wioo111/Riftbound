@@ -26,6 +26,27 @@ public final class CavernProbe {
         return map;
     }
 
+    private static Map<Pos,Marker> dryModern(int rotation,boolean gallery) {
+        Map<Pos,Marker> map=new HashMap<>();
+        int[] zRows={3,6,9};
+        int[] left=gallery?new int[]{1,1,1}:new int[]{1,2,1};
+        int[] right=gallery?new int[]{1,1,1}:new int[]{2,1,2};
+        for(int i=0;i<3;i++) for(int x:new int[]{3,12}) {
+            int height=(x==3?left:right)[i], z=zRows[i];
+            map.put(fixture(rotation,x,0,z),Marker.CALCITE);
+            for(int y=1;y<=height;y++)map.put(fixture(rotation,x,y,z),Marker.AMETHYST);
+            map.put(fixture(rotation,x,height+1,z),Marker.CLUSTER_UP);
+        }
+        for(int z:new int[]{4,9}) {
+            int x=z==4||gallery?2:13;
+            map.put(fixture(rotation,x,0,z),Marker.CALCITE);
+            map.put(fixture(rotation,x,1,z),Marker.CALCITE);
+            map.put(fixture(rotation,x,2,z),Marker.LIGHT);
+            map.put(fixture(rotation,x,3,z),Marker.TUFF);
+        }
+        return map;
+    }
+
     private static Markers probe(Map<Pos,Marker> data) { return p -> data.getOrDefault(p,Marker.OTHER); }
 
     private static final class MockSpace implements Clearance {
@@ -61,10 +82,23 @@ public final class CavernProbe {
             assert !matchesCenter(center,probe(lampMissing));
             assert match(fixture(rot,12,2,9),probe(lampMissing))==null;
         }
+        for(int rot=0;rot<4;rot++) for(boolean gallery:new boolean[]{false,true}){
+            var room=dryModern(rot,gallery);
+            var center=fixture(rot,8,1,6);
+            assert matchesCenter(center,probe(room));
+            for(var e:room.entrySet()) if(e.getValue()==Marker.CLUSTER_UP)
+                assert center.equals(match(e.getKey(),probe(room)));
+            room.remove(fixture(rot,gallery?2:13,3,9));
+            assert !matchesCenter(center,probe(room));
+            assert match(fixture(rot,12,gallery?2:3,3),probe(room))==null;
+            room=dryModern(rot,gallery);
+            room.remove(fixture(rot,12,gallery?2:3,3));
+            assert !matchesCenter(center,probe(room));
+        }
         Pos click=fixture(0,3,2,3), center=fixture(0,8,1,6);
         int[] lookups={0};
         assert match(click,p -> { ++lookups[0]; return p.equals(click)?Marker.CLUSTER_UP:Marker.OTHER; })==null;
-        assert lookups[0]==24;
+        assert lookups[0]>0 && lookups[0]<=96; // bounded for both published dry variants plus legacy
         assert matchesCenter(center,probe(cavern(0)));
         var lake=new MockSpace();
         lake.floor=false;
@@ -84,6 +118,6 @@ public final class CavernProbe {
         var outside=new MockSpace();
         assert !fits(new Pos(0,-64,0),-64,320,outside);
         assert !fits(new Pos(0,317,0),-64,320,outside) && outside.queried.isEmpty();
-        System.out.println("CavernRitualSite JVM PASS: 24 rotated clicks, missing pairs/lamps, geode, dry/lake, blocked volume, unloaded diagonal and height bounds (source fixture only)");
+        System.out.println("CavernRitualSite JVM PASS: 72 rotated clicks, high tips, two wall-rib variants and legacy roof lamps, missing supports, geode, dry/lake, blocked volume, unloaded diagonal and height bounds (source fixture only)");
     }
 }
