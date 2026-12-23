@@ -1,0 +1,2 @@
+# 0.20.0 万物有灵 · unified development candidate
+Version 0.20.0 is reserved locally for the integrated 35-creature immersion milestone and recovered historical features. The existing 0.19.1 release remains intact. Candidate bytes and source must be verified on a clean Forge 1.20.1 / 47.3.0 instance and old-world test copies before describing the package as final. No GitHub Release is created by this change.
