@@ -1,0 +1,95 @@
+LIFECYCLE_REAL_GUI STAGE id=star_deer actualSpawn=52cae2db-54d6-41b7-a59b-a2cdf0fc19ef controlledOverworldArena=true
+LIFECYCLE_REAL_GUI FRAME id=star_deer phase=idle actualClip=none hurtTime=0 deathTime=0 path=star_deer-idle.png
+LIFECYCLE_REAL_GUI FRAME id=star_deer phase=hurt actualClip=hurt hurtTime=4 deathTime=0 path=star_deer-hurt.png
+LIFECYCLE_REAL_GUI FRAME id=star_deer phase=death actualClip=death hurtTime=0 deathTime=10 path=star_deer-death.png
+LIFECYCLE_REAL_GUI RESULT id=star_deer actualIdleFrame=true actualSideFrame=false actualHurtFrame=true actualDeathFrame=true actualServerRemoved=true
+LIFECYCLE_REAL_GUI STAGE id=floating_whale actualSpawn=47bb749f-8f28-4bd1-84a4-b5438a100319 controlledOverworldArena=true
+LIFECYCLE_REAL_GUI FRAME id=floating_whale phase=idle actualClip=cruise hurtTime=0 deathTime=0 path=floating_whale-idle.png
+LIFECYCLE_REAL_GUI FRAME id=floating_whale phase=side actualClip=cruise hurtTime=0 deathTime=0 path=floating_whale-side.png
+LIFECYCLE_REAL_GUI FRAME id=floating_whale phase=hurt actualClip=hurt hurtTime=9 deathTime=0 path=floating_whale-hurt.png
+LIFECYCLE_REAL_GUI FRAME id=floating_whale phase=death actualClip=death hurtTime=0 deathTime=11 path=floating_whale-death.png
+LIFECYCLE_REAL_GUI RESULT id=floating_whale actualIdleFrame=true actualSideFrame=true actualHurtFrame=true actualDeathFrame=true actualServerRemoved=true
+LIFECYCLE_REAL_GUI STAGE id=crystal_butterfly actualSpawn=61864db3-db05-48b2-be3a-debf74402978 controlledOverworldArena=true
+LIFECYCLE_REAL_GUI FRAME id=crystal_butterfly phase=idle actualClip=fly hurtTime=0 deathTime=0 path=crystal_butterfly-idle.png
+LIFECYCLE_REAL_GUI FRAME id=crystal_butterfly phase=side actualClip=fly hurtTime=0 deathTime=0 path=crystal_butterfly-side.png
+LIFECYCLE_REAL_GUI FRAME id=crystal_butterfly phase=hurt actualClip=hurt hurtTime=6 deathTime=0 path=crystal_butterfly-hurt.png
+LIFECYCLE_REAL_GUI FRAME id=crystal_butterfly phase=death actualClip=death hurtTime=0 deathTime=10 path=crystal_butterfly-death.png
+LIFECYCLE_REAL_GUI RESULT id=crystal_butterfly actualIdleFrame=true actualSideFrame=true actualHurtFrame=true actualDeathFrame=true actualServerRemoved=true
+LIFECYCLE_REAL_GUI STAGE id=rock_shell actualSpawn=cd9ccb11-7f82-46db-a8ca-d6bcf9bf88ef controlledOverworldArena=true
+LIFECYCLE_REAL_GUI FRAME id=rock_shell phase=idle actualClip=idle hurtTime=0 deathTime=0 path=rock_shell-idle.png
+LIFECYCLE_REAL_GUI FRAME id=rock_shell phase=side actualClip=idle hurtTime=0 deathTime=0 path=rock_shell-side.png
+LIFECYCLE_REAL_GUI FRAME id=rock_shell phase=hurt actualClip=hurt hurtTime=8 deathTime=0 path=rock_shell-hurt.png
+LIFECYCLE_REAL_GUI FRAME id=rock_shell phase=death actualClip=death hurtTime=0 deathTime=10 path=rock_shell-death.png
+LIFECYCLE_REAL_GUI RESULT id=rock_shell actualIdleFrame=true actualSideFrame=true actualHurtFrame=true actualDeathFrame=true actualServerRemoved=true
+LIFECYCLE_REAL_GUI STAGE id=rift_hound actualSpawn=a251673e-f5db-4560-9791-ff7c99ea3f61 controlledOverworldArena=true
+LIFECYCLE_REAL_GUI FRAME id=rift_hound phase=idle actualClip=idle hurtTime=0 deathTime=0 path=rift_hound-idle.png
+LIFECYCLE_REAL_GUI FRAME id=rift_hound phase=side actualClip=idle hurtTime=0 deathTime=0 path=rift_hound-side.png
+LIFECYCLE_REAL_GUI FRAME id=rift_hound phase=hurt actualClip=hurt hurtTime=9 deathTime=0 path=rift_hound-hurt.png
+LIFECYCLE_REAL_GUI FRAME id=rift_hound phase=death actualClip=death hurtTime=0 deathTime=11 path=rift_hound-death.png
+LIFECYCLE_REAL_GUI RESULT id=rift_hound actualIdleFrame=true actualSideFrame=true actualHurtFrame=true actualDeathFrame=true actualServerRemoved=true
+LIFECYCLE_REAL_GUI STAGE id=void_eel actualSpawn=7f0b2acd-c601-4ae0-ae3d-deeeb44e5daa controlledOverworldArena=true
+LIFECYCLE_REAL_GUI FRAME id=void_eel phase=idle actualClip=lurk hurtTime=0 deathTime=0 path=void_eel-idle.png
+LIFECYCLE_REAL_GUI FRAME id=void_eel phase=side actualClip=lurk hurtTime=0 deathTime=0 path=void_eel-side.png
+LIFECYCLE_REAL_GUI FRAME id=void_eel phase=hurt actualClip=hurt hurtTime=6 deathTime=0 path=void_eel-hurt.png
+LIFECYCLE_REAL_GUI FRAME id=void_eel phase=death actualClip=death hurtTime=0 deathTime=10 path=void_eel-death.png
+LIFECYCLE_REAL_GUI RESULT id=void_eel actualIdleFrame=true actualSideFrame=true actualHurtFrame=true actualDeathFrame=true actualServerRemoved=true
+LIFECYCLE_REAL_GUI STAGE id=lost_sentinel actualSpawn=42cbac81-56c0-43ea-b332-3a4fcadcc8c4 controlledOverworldArena=true
+LIFECYCLE_REAL_GUI FRAME id=lost_sentinel phase=idle actualClip=idle hurtTime=0 deathTime=0 path=lost_sentinel-idle.png
+LIFECYCLE_REAL_GUI FRAME id=lost_sentinel phase=side actualClip=idle hurtTime=0 deathTime=0 path=lost_sentinel-side.png
+LIFECYCLE_REAL_GUI FRAME id=lost_sentinel phase=hurt actualClip=hurt hurtTime=8 deathTime=0 path=lost_sentinel-hurt.png
+LIFECYCLE_REAL_GUI FRAME id=lost_sentinel phase=death actualClip=death hurtTime=0 deathTime=11 path=lost_sentinel-death.png
+LIFECYCLE_REAL_GUI RESULT id=lost_sentinel actualIdleFrame=true actualSideFrame=true actualHurtFrame=true actualDeathFrame=true actualServerRemoved=true
+LIFECYCLE_REAL_GUI STAGE id=court_guard actualSpawn=bf75baac-b71f-49b9-81f5-e7e0224eded6 controlledOverworldArena=true
+LIFECYCLE_REAL_GUI FRAME id=court_guard phase=idle actualClip=idle hurtTime=0 deathTime=0 path=court_guard-idle.png
+LIFECYCLE_REAL_GUI FRAME id=court_guard phase=side actualClip=idle hurtTime=0 deathTime=0 path=court_guard-side.png
+LIFECYCLE_REAL_GUI FRAME id=court_guard phase=hurt actualClip=hurt hurtTime=8 deathTime=0 path=court_guard-hurt.png
+LIFECYCLE_REAL_GUI FRAME id=court_guard phase=death actualClip=death hurtTime=0 deathTime=10 path=court_guard-death.png
+LIFECYCLE_REAL_GUI RESULT id=court_guard actualIdleFrame=true actualSideFrame=true actualHurtFrame=true actualDeathFrame=true actualServerRemoved=true
+LIFECYCLE_REAL_GUI STAGE id=wendigo actualSpawn=1f6cd180-81f5-4f73-8825-807f0f3e25dd controlledOverworldArena=true
+LIFECYCLE_REAL_GUI FRAME id=wendigo phase=idle actualClip=idle hurtTime=0 deathTime=0 path=wendigo-idle.png
+LIFECYCLE_REAL_GUI FRAME id=wendigo phase=side actualClip=idle hurtTime=0 deathTime=0 path=wendigo-side.png
+LIFECYCLE_REAL_GUI FRAME id=wendigo phase=hurt actualClip=hurt hurtTime=9 deathTime=0 path=wendigo-hurt.png
+LIFECYCLE_REAL_GUI FRAME id=wendigo phase=death actualClip=death hurtTime=0 deathTime=10 path=wendigo-death.png
+LIFECYCLE_REAL_GUI RESULT id=wendigo actualIdleFrame=true actualSideFrame=true actualHurtFrame=true actualDeathFrame=true actualServerRemoved=true
+LIFECYCLE_REAL_GUI STAGE id=wraith actualSpawn=4d25f9fd-09ac-40fe-af21-153965658106 controlledOverworldArena=true
+LIFECYCLE_REAL_GUI FRAME id=wraith phase=idle actualClip=idle hurtTime=0 deathTime=0 path=wraith-idle.png
+LIFECYCLE_REAL_GUI FRAME id=wraith phase=side actualClip=idle hurtTime=0 deathTime=0 path=wraith-side.png
+LIFECYCLE_REAL_GUI FRAME id=wraith phase=hurt actualClip=hurt hurtTime=7 deathTime=0 path=wraith-hurt.png
+LIFECYCLE_REAL_GUI FRAME id=wraith phase=death actualClip=death hurtTime=0 deathTime=10 path=wraith-death.png
+LIFECYCLE_REAL_GUI RESULT id=wraith actualIdleFrame=true actualSideFrame=true actualHurtFrame=true actualDeathFrame=true actualServerRemoved=true
+LIFECYCLE_REAL_GUI STAGE id=coffin_revenant actualSpawn=67e9e803-3ea8-40e2-8724-75eb44b7f88c controlledOverworldArena=true
+LIFECYCLE_REAL_GUI FRAME id=coffin_revenant phase=idle actualClip=idle hurtTime=0 deathTime=0 path=coffin_revenant-idle.png
+LIFECYCLE_REAL_GUI FRAME id=coffin_revenant phase=side actualClip=idle hurtTime=0 deathTime=0 path=coffin_revenant-side.png
+LIFECYCLE_REAL_GUI FRAME id=coffin_revenant phase=hurt actualClip=hurt hurtTime=3 deathTime=0 path=coffin_revenant-hurt.png
+LIFECYCLE_REAL_GUI FRAME id=coffin_revenant phase=death actualClip=death hurtTime=0 deathTime=10 path=coffin_revenant-death.png
+LIFECYCLE_REAL_GUI RESULT id=coffin_revenant actualIdleFrame=true actualSideFrame=true actualHurtFrame=true actualDeathFrame=true actualServerRemoved=true
+LIFECYCLE_REAL_GUI STAGE id=werewolf actualSpawn=fcb7c409-899d-435a-947f-ac85bc8df819 controlledOverworldArena=true
+LIFECYCLE_REAL_GUI FRAME id=werewolf phase=idle actualClip=idle hurtTime=0 deathTime=0 path=werewolf-idle.png
+LIFECYCLE_REAL_GUI FRAME id=werewolf phase=side actualClip=idle hurtTime=0 deathTime=0 path=werewolf-side.png
+LIFECYCLE_REAL_GUI FRAME id=werewolf phase=hurt actualClip=hurt hurtTime=7 deathTime=0 path=werewolf-hurt.png
+LIFECYCLE_REAL_GUI FRAME id=werewolf phase=death actualClip=death hurtTime=0 deathTime=11 path=werewolf-death.png
+LIFECYCLE_REAL_GUI RESULT id=werewolf actualIdleFrame=true actualSideFrame=true actualHurtFrame=true actualDeathFrame=true actualServerRemoved=true
+LIFECYCLE_REAL_GUI STAGE id=mimic actualSpawn=7c334a2e-4410-45a7-87b8-5e2a0af3eead controlledOverworldArena=true
+LIFECYCLE_REAL_GUI FRAME id=mimic phase=idle actualClip=idle hurtTime=0 deathTime=0 path=mimic-idle.png
+LIFECYCLE_REAL_GUI FRAME id=mimic phase=side actualClip=idle hurtTime=0 deathTime=0 path=mimic-side.png
+LIFECYCLE_REAL_GUI FRAME id=mimic phase=hurt actualClip=hurt hurtTime=9 deathTime=0 path=mimic-hurt.png
+LIFECYCLE_REAL_GUI FRAME id=mimic phase=death actualClip=death hurtTime=0 deathTime=10 path=mimic-death.png
+LIFECYCLE_REAL_GUI RESULT id=mimic actualIdleFrame=true actualSideFrame=true actualHurtFrame=true actualDeathFrame=true actualServerRemoved=true
+LIFECYCLE_REAL_GUI STAGE id=night_hag actualSpawn=f01fd611-7ebc-4872-a43e-2de038f1dde0 controlledOverworldArena=true
+LIFECYCLE_REAL_GUI FRAME id=night_hag phase=idle actualClip=idle hurtTime=0 deathTime=0 path=night_hag-idle.png
+LIFECYCLE_REAL_GUI FRAME id=night_hag phase=side actualClip=idle hurtTime=0 deathTime=0 path=night_hag-side.png
+LIFECYCLE_REAL_GUI FRAME id=night_hag phase=death actualClip=death hurtTime=0 deathTime=12 path=night_hag-death.png
+LIFECYCLE_REAL_GUI RESULT id=night_hag actualIdleFrame=true actualSideFrame=true actualHurtFrame=false actualDeathFrame=true actualServerRemoved=true
+LIFECYCLE_REAL_GUI STAGE id=drowner actualSpawn=863ed260-258d-4cdb-a3d1-970f311852a3 controlledOverworldArena=true
+LIFECYCLE_REAL_GUI FRAME id=drowner phase=idle actualClip=idle hurtTime=0 deathTime=0 path=drowner-idle.png
+LIFECYCLE_REAL_GUI FRAME id=drowner phase=side actualClip=idle hurtTime=0 deathTime=0 path=drowner-side.png
+LIFECYCLE_REAL_GUI FRAME id=drowner phase=hurt actualClip=hurt hurtTime=8 deathTime=0 path=drowner-hurt.png
+LIFECYCLE_REAL_GUI FRAME id=drowner phase=death actualClip=death hurtTime=0 deathTime=10 path=drowner-death.png
+LIFECYCLE_REAL_GUI RESULT id=drowner actualIdleFrame=true actualSideFrame=true actualHurtFrame=true actualDeathFrame=true actualServerRemoved=true
+LIFECYCLE_REAL_GUI STAGE id=shriek_wraith actualSpawn=055e1fac-829c-41c0-94b6-358e3babb8dd controlledOverworldArena=true
+LIFECYCLE_REAL_GUI FRAME id=shriek_wraith phase=idle actualClip=idle hurtTime=0 deathTime=0 path=shriek_wraith-idle.png
+LIFECYCLE_REAL_GUI FRAME id=shriek_wraith phase=side actualClip=idle hurtTime=0 deathTime=0 path=shriek_wraith-side.png
+LIFECYCLE_REAL_GUI FRAME id=shriek_wraith phase=hurt actualClip=hurt hurtTime=9 deathTime=0 path=shriek_wraith-hurt.png
+LIFECYCLE_REAL_GUI FRAME id=shriek_wraith phase=death actualClip=death hurtTime=0 deathTime=10 path=shriek_wraith-death.png
+LIFECYCLE_REAL_GUI RESULT id=shriek_wraith actualIdleFrame=true actualSideFrame=true actualHurtFrame=true actualDeathFrame=true actualServerRemoved=true
+LIFECYCLE_REAL_GUI ALL_STAGES_ENDED check actual screenshot flags individually

@@ -1,0 +1,65 @@
+package privateqa.wild275;
+import java.nio.file.*;
+import java.util.*;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.Screenshot;
+import net.minecraft.core.BlockPos;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.GameType;
+import net.minecraft.world.entity.*;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.storage.LevelResource;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.client.event.RenderLevelStageEvent;
+import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.registries.ForgeRegistries;
+import software.bernie.geckolib.animatable.GeoEntity;
+
+@Mod("riftwild275qa")
+public final class VisualLifecycle {
+ @Mod.EventBusSubscriber(modid="riftwild275qa",value=Dist.CLIENT)
+ public static class Probe {
+  static final String[] IDS=System.getProperty("riftwild275qa.gui.ids","star_deer,floating_whale,crystal_butterfly,rock_shell,rift_hound,void_eel,lost_sentinel,court_guard,wendigo,wraith,coffin_revenant,werewolf,mimic,night_hag,drowner,shriek_wraith").split(",");
+  static volatile int entityId=-1,phase=-1;static volatile boolean idle,side,hurt,death;static volatile int age;static Mob mob;static boolean done;
+  static boolean safe(Minecraft mc){return mc.getSingleplayerServer()!=null&&Files.exists(mc.gameDirectory.toPath().resolve("allow-lifecycle-visual"))&&mc.getSingleplayerServer().getWorldPath(LevelResource.ROOT).toAbsolutePath().normalize().startsWith(mc.gameDirectory.toPath().toAbsolutePath().normalize());}
+  static void out(String s){System.out.println("LIFECYCLE_REAL_GUI "+s);}
+  static void next(ServerLevel w,ServerPlayer p){
+   if(mob!=null&&!mob.isRemoved())mob.discard();phase++;age=0;idle=side=hurt=death=false;
+   if(phase>=IDS.length){done=true;out("ALL_STAGES_ENDED check actual screenshot flags individually");return;}
+   String id=IDS[phase];double d=id.equals("floating_whale")?8:id.equals("crystal_butterfly")?3.5:5.5;
+   for(int x=-10;x<=10;x++)for(int z=-10;z<=12;z++)w.setBlockAndUpdate(new BlockPos(x,120,z),Blocks.STONE.defaultBlockState());
+   w.setDayTime(6000);p.setGameMode(GameType.CREATIVE);p.teleportTo(w,.5,121,.5,Set.of(),0,0);
+   mob=(Mob)ForgeRegistries.ENTITY_TYPES.getValue(new ResourceLocation("riftstrata",id)).create(w);mob.moveTo(.5,121,.5+d,180,0);mob.setNoAi(true);mob.setPersistenceRequired();w.addFreshEntity(mob);entityId=mob.getId();
+   out("STAGE id="+id+" actualSpawn="+mob.getUUID()+" controlledOverworldArena=true");
+  }
+  @SubscribeEvent public static void worldTick(TickEvent.LevelTickEvent e){
+   if(done||e.phase!=TickEvent.Phase.END||!(e.level instanceof ServerLevel w)||w!=w.getServer().overworld())return;
+   var mc=Minecraft.getInstance();if(!safe(mc)||w.players().isEmpty())return;
+   ServerPlayer p=w.players().get(0);
+   if(phase<0){next(w,p);return;}age++;
+   if(mob==null)return;
+   if(age==25){p.teleportTo(w,mob.getX()+5,121,mob.getZ(),Set.of(),90,0);}
+   if(age==55){p.teleportTo(w,.5,121,.5,Set.of(),0,0);}
+   if(age==70){mob.hurt(p.damageSources().playerAttack(p),3.0F);}
+   if(age==104&&!hurt){mob.hurt(p.damageSources().playerAttack(p),3.0F);}
+   if(age==138){if(phase>=8){((GeoEntity)mob).triggerAnim("body","attack");}mob.hurt(p.damageSources().playerAttack(p),1000F);}
+   if(age>=170){out("RESULT id="+IDS[phase]+" actualIdleFrame="+idle+" actualSideFrame="+side+" actualHurtFrame="+hurt+" actualDeathFrame="+death+" actualServerRemoved="+mob.isRemoved());next(w,p);}
+  }
+  @SubscribeEvent public static void frame(RenderLevelStageEvent e){
+   if(done||e.getStage()!=RenderLevelStageEvent.Stage.AFTER_LEVEL||phase<0||phase>=IDS.length)return;
+   var mc=Minecraft.getInstance();if(!safe(mc)||mc.level==null)return;
+   Entity fromWorld=mc.level.getEntity(entityId);if(!(fromWorld instanceof LivingEntity m)||!(m instanceof GeoEntity g))return;
+   var mgr=g.getAnimatableInstanceCache().getManagerForId(m.getId());
+   String clip=mgr.getAnimationControllers().values().stream().map(c->c.getCurrentRawAnimation()).filter(Objects::nonNull).flatMap(r->r.getAnimationStages().stream()).map(x->x.animationName()).findFirst().orElse("none");
+   String tag=null;if(!idle&&age>=8&&age<24){tag="idle";}else if(!side&&age>=35&&age<53){tag="side";}
+   else if(!hurt&&m.hurtTime>=2&&m.hurtTime<=9&&clip.equals("hurt")){tag="hurt";}
+   else if(!death&&m.deathTime>=10&&m.deathTime<=18&&clip.equals("death")){tag="death";}
+   if(tag==null)return;
+   try{Path folder=mc.gameDirectory.toPath().resolve("lifecycle-visual-evidence");Files.createDirectories(folder);Path file=folder.resolve(IDS[phase]+"-"+tag+".png");try(var image=Screenshot.takeScreenshot(mc.getMainRenderTarget())){image.writeToFile(file.toFile());}switch(tag){case "idle"->idle=true;case "side"->side=true;case "hurt"->hurt=true;case "death"->death=true;}out("FRAME id="+IDS[phase]+" phase="+tag+" actualClip="+clip+" hurtTime="+m.hurtTime+" deathTime="+m.deathTime+" path="+file.getFileName());}catch(Exception ex){out("FRAME_HOLD screenshot error "+ex);}
+  }
+ }
+}

@@ -1,0 +1,10 @@
+[22Dec2026 19:44:14.877] [Render thread/WARN] [net.minecraft.server.MinecraftServer/]: Missing data pack mod:riftwild275qa
+[22Dec2026 19:47:18.679] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[GUI sequence synthetic]'/minecraft:overworld
+[22Dec2026 19:47:18.873] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[GUI sequence synthetic]'/riftstrata:far_rift
+[22Dec2026 19:47:18.881] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[GUI sequence synthetic]'/minecraft:the_nether
+[22Dec2026 19:47:18.881] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[GUI sequence synthetic]'/minecraft:the_end
+[22Dec2026 19:47:46.321] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[GUI sequence synthetic]'/minecraft:overworld
+[22Dec2026 19:47:47.694] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[GUI sequence synthetic]'/riftstrata:far_rift
+[22Dec2026 19:47:47.696] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[GUI sequence synthetic]'/minecraft:the_nether
+[22Dec2026 19:47:47.698] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[GUI sequence synthetic]'/minecraft:the_end
+[22Dec2026 19:47:47.729] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage: All dimensions are saved

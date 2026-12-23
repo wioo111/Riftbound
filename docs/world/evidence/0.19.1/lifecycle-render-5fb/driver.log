@@ -1,0 +1,12 @@
+real Forge client pid 19
+shot /workspace/scratch/8b668d397669/qa-gui-sequence/Full-5fb-Lifecycle/screenshots/starting.png
+shot /workspace/scratch/8b668d397669/qa-gui-sequence/Full-5fb-Lifecycle/screenshots/window-first.png
+shot /workspace/scratch/8b668d397669/qa-gui-sequence/Full-5fb-Lifecycle/screenshots/lifecycle-client-state.png
+shot /workspace/scratch/8b668d397669/qa-gui-sequence/Full-5fb-Lifecycle/screenshots/lifecycle-main-or-world.png
+shot /workspace/scratch/8b668d397669/qa-gui-sequence/Full-5fb-Lifecycle/screenshots/lifecycle-world-select.png
+shot /workspace/scratch/8b668d397669/qa-gui-sequence/Full-5fb-Lifecycle/screenshots/lifecycle-loading.png
+shot /workspace/scratch/8b668d397669/qa-gui-sequence/Full-5fb-Lifecycle/screenshots/lifecycle-night-vision-control.png
+shot /workspace/scratch/8b668d397669/qa-gui-sequence/Full-5fb-Lifecycle/screenshots/lifecycle-save-menu.png
+shot /workspace/scratch/8b668d397669/qa-gui-sequence/Full-5fb-Lifecycle/screenshots/lifecycle-saved-title.png
+java exit 0
+isolated Xorg/test client terminated
