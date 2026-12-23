@@ -1,0 +1,25 @@
+{
+  "A_production_jar_sha256": "a0eb564ab5e5f2636f559e4c88e92bb7cf9761ab69c702d05767c543a42cf2e4",
+  "B_candidate_sha256": "4d36b880158c36f41152dc519da977fbe9b75d41bc4b643c3082aa72b2d64f86",
+  "B_candidate_size": 7276179,
+  "probe_jar_sha256": "fdc9cd6d578bfdc21be2995b82ae131190f488ed6fef6d1266d5a715cd8c4157",
+  "A_expected_observation_count": 18,
+  "B_expected_observation_count": 16,
+  "A_exit": 0,
+  "B_exit": 0,
+  "both_four_dimensions_saved": true,
+  "method": "Actual Forge controlled placement of two Overworld rings and safe stone landing platform in naturally loaded Far Rift central chunks, two independent embedded native ServerPlayer actors; real gameMode.useItemOn and native portal transport; no command-based dimension travel. Actual stone floor rejection A and positive B, adjacent unrelated floor remains rejected, actual NBT player save/load, broken source ring safe fallback retaining shard, controlled natural EndStone affirmative old regression. Private initial fixture compile failure and cloud interrupted startup preserved. Not networked two-player, cold relog for new stone floor, or natural cycle discovery. Natural four biomes and terrain separately read from previously sealed exact-production Anvil files.",
+  "sha256": {
+    "A-cloud-interrupted.log": "88f0b37a22dda0bf2e5f7b95f42b264fe0ed0a833953e9cf75a01857f2c20829",
+    "A-native-official.log": "09017f0474e98f324160b03f84c24ddcd65562a6987c26872c807c481316477b",
+    "A-private-fixture-hold.log": "add3e0b60bcbaf2a59f12ac45c6dcf03173ee279ba161d099141911d8ebff165",
+    "B-native-fixed.log": "fd32ead31bdb4c75879196b0ad548cc6693f070c0eca6d91d81547fe43854bd8",
+    "Rift62QA-source.java.txt": "9c22ae714aab9ca35bc8d9d76bdaeb8aae0631f1706dd8263779668544662bbb",
+    "actual-biome-cold-read.json": "b2a760003598c303967a23e99bcc886d4e3a583630e973c63d87cd2210280d43",
+    "actual-dry-surface.json": "9d8c8fe5224172bab28d417fe9a1a7207780fb4f5fd8bcd0070a606a36829bd6",
+    "runner.py.txt": "44dcbca0a25ce55380a78958d6826b482551adffe5f06f9a941507e0978d64c4",
+    "safe-saved-floor.diff": "d1dc430db7e74f9070de9d7997da41deb56c10604a1752fe6e7c197796919b76",
+    "scan-biomes.py.txt": "3b61f198aeb6c50e9a1a7c2f801181e4290f261e5491925951df7abb5bc0ea35",
+    "scan-surface.py.txt": "2c2397106b802c123f286ed396c54e5b1d4b84aa67cfc5bc7b681eb57909c450"
+  }
+}

@@ -1,0 +1,39 @@
+from pathlib import Path
+import sys,json,collections,hashlib,gzip,math
+source=Path('qa-wildlife-20261223/read_residents_nbt.py').read_text().split('\nids=')[0]
+world=Path(sys.argv[1]);sys.argv[1]=str(world/'dimensions/riftstrata/far_rift');ns={};exec(source,ns)
+level=ns['LEVEL'];chunk=ns['chunk'];nbt=ns['nbt'];counts=collections.Counter();examples={};chunks=0
+seed=nbt(gzip.decompress((world/'level.dat').read_bytes()))['Data']['WorldGenSettings']['seed']
+def packed(arr,bits,idx):
+ n=64//bits;return (arr[idx//n]>>(bits*(idx%n)))&((1<<bits)-1)
+def state(sec,x,y,z):
+ if not sec:return 'minecraft:air'
+ s=sec.get('block_states',{});pal=s.get('palette',[])
+ if not pal:return 'minecraft:air'
+ if len(pal)==1:return pal[0]['Name']
+ return pal[packed(s['data'],max(4,(len(pal)-1).bit_length()),(y&15)*256+z*16+x)]['Name']
+def biome(sec,x,y,z):
+ if not sec:return None
+ b=sec.get('biomes',{});pal=b.get('palette',[])
+ if not pal:return None
+ if len(pal)==1:return pal[0]
+ return pal[packed(b['data'],max(1,(len(pal)-1).bit_length()),((y&15)//4)*16+(z//4)*4+x//4)]
+expected={'riftstrata:far_rift_sky_isles':'minecraft:end_stone','riftstrata:far_rift_starlit_woods':'minecraft:moss_block','riftstrata:far_rift_void_wastes':'minecraft:cobbled_deepslate','riftstrata:far_rift_shattered_court':'minecraft:smooth_basalt'}
+for f in sorted((level/'region').glob('r.*.mca')):
+ _,rx,rz,_=f.name.split('.');rx=int(rx);rz=int(rz);table=f.open('rb').read(4096)
+ for i in range(1024):
+  if not int.from_bytes(table[i*4:i*4+3],'big'):continue
+  cx=(rx<<5)+(i&31);cz=(rz<<5)+(i>>5);a=chunk('region',cx,cz)
+  if not a or a.get('Status') not in ('full','minecraft:full'):continue
+  height=a.get('Heightmaps',{}).get('MOTION_BLOCKING_NO_LEAVES')
+  if not height:continue
+  chunks+=1;sections={s['Y']:s for s in a.get('sections',[])}
+  for x in (2,6,10,14):
+   for z in (2,6,10,14):
+    y=packed(height,8,z*16+x)
+    if not 1<y<127:continue
+    floor=state(sections.get((y-1)//16),x,y-1,z);foot=state(sections.get(y//16),x,y,z);head=state(sections.get((y+1)//16),x,y+1,z);bi=biome(sections.get((y-1)//16),x,y-1,z)
+    if expected.get(bi)!=floor or foot not in ('minecraft:air','minecraft:cave_air') or head not in ('minecraft:air','minecraft:cave_air'):continue
+    counts[bi]+=1;examples.setdefault(bi,{'position':[cx*16+x,y,cz*16+z],'floor':floor,'feet':foot,'head':head,'chunk':[cx,cz]})
+  chunk.cache_clear()
+print(json.dumps({'world':str(world),'seed':seed,'full_chunks_with_heightmaps':chunks,'sample_columns_per_chunk':16,'dry_matching_surface_samples':dict(counts),'examples':examples},indent=2))

@@ -104,7 +104,8 @@ public final class FarRiftPortal {
                 return;
             }
             beginReturn(player, travel, ReturnRoute.PAIR);
-        } else if (level.dimension().equals(DIMENSION) && isRiftGround(state)) {
+        } else if (level.dimension().equals(DIMENSION)
+                && (isRiftGround(state) || isSavedLandingFloor(player, travel, pos))) {
             boolean aperture = travel.contains("rift_departure", 4)
                 && BlockPos.of(travel.getLong("rift_departure")).distSqr(pos) <= 16
                 && BlockPos.of(travel.getLong("rift_departure")).distSqr(player.blockPosition()) <= 25;
@@ -123,10 +124,10 @@ public final class FarRiftPortal {
     private static void keylessReturn(PlayerInteractEvent.RightClickBlock event, ServerPlayer player, ServerLevel level) {
         if (!level.dimension().equals(DIMENSION) || !player.isShiftKeyDown()) return;
         BlockPos clicked = event.getPos();
-        var ground = existing(level, clicked);
-        if (ground == null || !isRiftGround(ground)) return;
         var travel = player.getPersistentData().getCompound(ROOT).copy();
         if (!ReturnRoute.keylessAtSavedDeparture(travel, clicked, player.blockPosition())) return;
+        var ground = existing(level, clicked);
+        if (ground == null || (!isRiftGround(ground) && !isSavedLandingFloor(player, travel, clicked))) return;
         acknowledge(event);
         if (travel.getBoolean("pending")) return;
         if (!preflight(player, travel)) {
@@ -210,6 +211,18 @@ public final class FarRiftPortal {
     static boolean isRiftGround(BlockState s) {
         return s.is(Blocks.END_STONE) || s.is(Blocks.SMOOTH_BASALT)
             || s.is(Blocks.COBBLED_DEEPSLATE) || s.is(Blocks.MOSS_BLOCK);
+    }
+
+    /** The landing search may select safe non-native flooring (e.g. a repaired
+     * island platform). It must not strand the player who loses their shard.
+     * Only the exact floor below this player's authenticated saved arrival
+     * is added; all ordinary ground, distance, and safety checks still apply. */
+    private static boolean isSavedLandingFloor(ServerPlayer player, CompoundTag travel, BlockPos clicked) {
+        ServerLevel level = player.serverLevel();
+        if (!level.dimension().equals(DIMENSION)
+                || !ReturnRoute.keylessAtSavedDeparture(travel, clicked, player.blockPosition())) return false;
+        BlockPos departure = BlockPos.of(travel.getLong("rift_departure"));
+        return clicked.equals(departure.below()) && isSafe(level, departure);
     }
 
     static Optional<BlockPos> savedDeparture(ServerPlayer player) {

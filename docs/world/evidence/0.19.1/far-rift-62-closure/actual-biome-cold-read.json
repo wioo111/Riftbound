@@ -1,0 +1,128 @@
+[
+  {
+    "world": "qa-events-20261223/storm/run/StormNativeSynthetic",
+    "seed": 12001,
+    "stored_full_chunks": 312,
+    "full_chunks_with_actual_biome_palette": {
+      "riftstrata:far_rift_shattered_court": 154,
+      "riftstrata:far_rift_starlit_woods": 112,
+      "riftstrata:far_rift_sky_isles": 4,
+      "riftstrata:far_rift_void_wastes": 75
+    },
+    "samples": {
+      "riftstrata:far_rift_shattered_court": {
+        "chunk": [
+          -1,
+          -1
+        ],
+        "sectionY": 0,
+        "file": "r.-1.-1.mca"
+      },
+      "riftstrata:far_rift_starlit_woods": {
+        "chunk": [
+          7,
+          -10
+        ],
+        "sectionY": 0,
+        "file": "r.0.-1.mca"
+      },
+      "riftstrata:far_rift_sky_isles": {
+        "chunk": [
+          16,
+          -5
+        ],
+        "sectionY": 0,
+        "file": "r.0.-1.mca"
+      },
+      "riftstrata:far_rift_void_wastes": {
+        "chunk": [
+          16,
+          -2
+        ],
+        "sectionY": 0,
+        "file": "r.0.-1.mca"
+      }
+    }
+  },
+  {
+    "world": "qa-summon-261/court-end/run/world",
+    "seed": 2029,
+    "stored_full_chunks": 22,
+    "full_chunks_with_actual_biome_palette": {
+      "riftstrata:far_rift_shattered_court": 18,
+      "riftstrata:far_rift_void_wastes": 9
+    },
+    "samples": {
+      "riftstrata:far_rift_shattered_court": {
+        "chunk": [
+          20,
+          28
+        ],
+        "sectionY": 0,
+        "file": "r.0.0.mca"
+      },
+      "riftstrata:far_rift_void_wastes": {
+        "chunk": [
+          23,
+          30
+        ],
+        "sectionY": 0,
+        "file": "r.0.0.mca"
+      }
+    }
+  },
+  {
+    "world": "qa-legacy177-real/crossdim/run/Legacy177Synthetic",
+    "seed": 2029,
+    "stored_full_chunks": 9,
+    "full_chunks_with_actual_biome_palette": {
+      "riftstrata:far_rift_void_wastes": 9
+    },
+    "samples": {
+      "riftstrata:far_rift_void_wastes": {
+        "chunk": [
+          -1,
+          -1
+        ],
+        "sectionY": 0,
+        "file": "r.-1.-1.mca"
+      }
+    }
+  },
+  {
+    "world": "/tmp/rift271-boss-worker/native-15/Route271",
+    "seed": 12001,
+    "stored_full_chunks": 252,
+    "full_chunks_with_actual_biome_palette": {
+      "riftstrata:far_rift_shattered_court": 140,
+      "riftstrata:far_rift_starlit_woods": 61,
+      "riftstrata:far_rift_void_wastes": 73
+    },
+    "samples": {
+      "riftstrata:far_rift_shattered_court": {
+        "chunk": [
+          -1,
+          -1
+        ],
+        "sectionY": 0,
+        "file": "r.-1.-1.mca"
+      },
+      "riftstrata:far_rift_starlit_woods": {
+        "chunk": [
+          1,
+          -8
+        ],
+        "sectionY": 0,
+        "file": "r.0.-1.mca"
+      },
+      "riftstrata:far_rift_void_wastes": {
+        "chunk": [
+          13,
+          7
+        ],
+        "sectionY": 0,
+        "file": "r.0.0.mca"
+      }
+    }
+  }
+]

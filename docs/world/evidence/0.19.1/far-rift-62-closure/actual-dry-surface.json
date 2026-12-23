@@ -1,0 +1,70 @@
+{
+  "world": "qa-events-20261223/storm/run/StormNativeSynthetic",
+  "seed": 12001,
+  "full_chunks_with_heightmaps": 312,
+  "sample_columns_per_chunk": 16,
+  "dry_matching_surface_samples": {
+    "riftstrata:far_rift_shattered_court": 394,
+    "riftstrata:far_rift_starlit_woods": 532,
+    "riftstrata:far_rift_sky_isles": 9,
+    "riftstrata:far_rift_void_wastes": 688
+  },
+  "examples": {
+    "riftstrata:far_rift_shattered_court": {
+      "position": [
+        -14,
+        73,
+        -14
+      ],
+      "floor": "minecraft:smooth_basalt",
+      "feet": "minecraft:air",
+      "head": "minecraft:air",
+      "chunk": [
+        -1,
+        -1
+      ]
+    },
+    "riftstrata:far_rift_starlit_woods": {
+      "position": [
+        166,
+        72,
+        -158
+      ],
+      "floor": "minecraft:moss_block",
+      "feet": "minecraft:air",
+      "head": "minecraft:air",
+      "chunk": [
+        10,
+        -10
+      ]
+    },
+    "riftstrata:far_rift_sky_isles": {
+      "position": [
+        266,
+        70,
+        -50
+      ],
+      "floor": "minecraft:end_stone",
+      "feet": "minecraft:air",
+      "head": "minecraft:air",
+      "chunk": [
+        16,
+        -4
+      ]
+    },
+    "riftstrata:far_rift_void_wastes": {
+      "position": [
+        270,
+        74,
+        -26
+      ],
+      "floor": "minecraft:cobbled_deepslate",
+      "feet": "minecraft:air",
+      "head": "minecraft:air",
+      "chunk": [
+        16,
+        -2
+      ]
+    }
+  }
+}

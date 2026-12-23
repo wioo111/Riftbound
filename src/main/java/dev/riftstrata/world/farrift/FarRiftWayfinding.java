@@ -95,7 +95,7 @@ public final class FarRiftWayfinding {
         }
         var floor = FarRiftPortal.existing(level, at.below());
         String text = player.blockPosition().distSqr(at) <= 25
-            ? floor != null && FarRiftPortal.isRiftGround(floor) ? "return_close" : "return_obstructed"
+            ? (floor != null && FarRiftPortal.isRiftGround(floor)) || FarRiftPortal.isSafe(level, at) ? "return_close" : "return_obstructed"
             : "return_far";
         DirectionCue.point(player, at, message(text),
             new DustParticleOptions(new Vector3f(.8f, .3f, 1f), 1f));
