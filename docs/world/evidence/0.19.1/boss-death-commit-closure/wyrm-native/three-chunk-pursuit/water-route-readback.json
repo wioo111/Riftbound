@@ -1,0 +1,43 @@
+{
+  "seed": 12001,
+  "full_chunks": [
+    [
+      20,
+      -35
+    ],
+    [
+      21,
+      -35
+    ],
+    [
+      22,
+      -35
+    ],
+    [
+      23,
+      -35
+    ]
+  ],
+  "route_xyz": [
+    [
+      330,
+      48,
+      -546
+    ],
+    [
+      379,
+      48,
+      -546
+    ]
+  ],
+  "borders_x": [
+    336,
+    352,
+    368
+  ],
+  "actual_water_cells": 600,
+  "non_water_cells": 0,
+  "raw_region_sha256": "68eb35f5857eeae78cbb9248d662ddcfacced5e6a58caf121ad7bd84ec0ef5fb",
+  "raw_level_dat_sha256": "db5f146a3ef8979bc23bb79f05de99baba80ae428bc66ca0807116ce00371caa",
+  "decoder_sha256": "91032481660289c9a1bc1b7328fbc724e76fc5447c75f87c4fafd12c50a67608"
+}

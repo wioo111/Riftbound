@@ -1,0 +1,18 @@
+{
+ "seed":12001,
+ "candidate_sha256":"ae3efd2fe1d2bfb80b222220b0baa276ef50b7c51f6db47709f8fd7f31880a7d",
+ "observer_sha256":"09e4fa4e505b632820ccf2376bf5fea01babfc271e0b0a7894025dad3c10e174",
+ "natural_water_route":{"x":[330,379],"y":48,"z":-546,"reversed":true,"afterwards":"ascended original water column, withdrew"},
+ "player_crossed":[336,352,368],
+ "head_crossed":[336,352,368],
+ "native_head_x":[332.5413708053538,377.771372014658],
+ "native_main_thread_head_samples":1371,
+ "head_swept_rock_intersections":0,
+ "head_center_non_water_samples":0,
+ "large_step_bound_max_blocks_per_tick":1.039591498404255,
+ "vanilla_loaded_chunk_counts":[3282,3611],
+ "forced_chunks_added":0,
+ "retreat_ticks_observed":460,
+ "scope":"Synthetic registered Survival player; initial controlled placement and one controlled boss spawn only, thereafter native ServerboundMovePlayerPacket and normal vanilla player tickets. Shape and center sweep checks are performed only on already loaded chunks. No teleport after placement, block changes or forced loading. Mod treats departure natively. No special cave-mouth traversal or GUI tested.",
+ "terminal":"Normal STOP; all four dimensions saved; EOF and JVM exit 0."
+}
