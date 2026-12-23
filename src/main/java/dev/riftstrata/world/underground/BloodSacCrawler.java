@@ -57,7 +57,7 @@ public final class BloodSacCrawler extends Spider implements GeoEntity {
     private int panicTicks;
     private Vec3 threat,lastObserved;
     private AcidBeetle feedingHost;
-    private boolean wallActive;
+    private boolean wallActive, scaleChosen;
     private Direction activeWall;
     private int nextPulse,nextFeet,nextTrace,nextAlarm;
 
@@ -133,7 +133,13 @@ public final class BloodSacCrawler extends Spider implements GeoEntity {
     @Override public void tick() {
         super.tick();
         if(!(level() instanceof ServerLevel world)||!isAlive())return;
-        if(tickCount==1)entityData.set(SIZE,stableSize(getUUID().getLeastSignificantBits()));
+        if(!scaleChosen){
+            scaleChosen=true;
+            float scale=stableSize(getUUID().getLeastSignificantBits());
+            AABB candidate=EntityDimensions.scalable(.84F*scale,.53F*scale).makeBoundingBox(position());
+            if(loadedBox(candidate)&&level().getWorldBorder().isWithinBounds(candidate)
+                    &&level().noCollision(this,candidate))entityData.set(SIZE,scale);
+        }
         if(panicTicks>0){
             if(--panicTicks<=36)entityData.set(TENSING,false);
             if(panicTicks==0)entityData.set(FLEEING,false);
@@ -150,6 +156,18 @@ public final class BloodSacCrawler extends Spider implements GeoEntity {
         }
         if(moved&&wallActive&&tickCount>=nextTrace)trace(world,now);
 
+    }
+
+    @Override public void addAdditionalSaveData(net.minecraft.nbt.CompoundTag tag){
+        super.addAdditionalSaveData(tag);
+        if(scaleChosen)tag.putFloat("BloodSacScale",bodyScale());
+        else tag.remove("BloodSacScale");
+    }
+    @Override public void readAdditionalSaveData(net.minecraft.nbt.CompoundTag tag){
+        super.readAdditionalSaveData(tag);
+        float saved=tag.getFloat("BloodSacScale");
+        scaleChosen=tag.contains("BloodSacScale",net.minecraft.nbt.Tag.TAG_FLOAT)&&Float.isFinite(saved);
+        entityData.set(SIZE,scaleChosen?Math.max(.9F,Math.min(1.1F,saved)):1F);
     }
 
     // Never inherit Spider jockey/effect variants for this ambient creature.
@@ -252,7 +270,7 @@ public final class BloodSacCrawler extends Spider implements GeoEntity {
         }
         @Override public boolean canContinueToUse(){
             return feedingHost==host&&host!=null&&host.isAlive()&&!host.isRemoved()&&host.level()==level()
-                    &&panicTicks==0&&!isInWater()&&tickCount<deadline&&distanceToSqr(host)<=64
+                    &&!host.isInWater()&&panicTicks==0&&!isInWater()&&tickCount<deadline&&distanceToSqr(host)<=64
                     &&level().hasChunkAt(host.blockPosition())&&hasLineOfSight(host)&&safeStand(stand)
                     &&(settle==0||stand.distSqr(host.blockPosition())<=25);
         }

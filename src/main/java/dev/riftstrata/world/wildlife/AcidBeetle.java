@@ -112,6 +112,16 @@ public final class AcidBeetle extends WildMonster {
             if (predicted != null) {
                 if (now >= spitAt) {
                     Vec3 from = getEyePosition();
+                    // The old prediction is local (7m range + 1.5m lead). A displaced
+                    // attacker cannot cast an old beam through unknown or distant chunks.
+                    var lower = net.minecraft.core.BlockPos.containing(Math.min(from.x,predicted.x),
+                            Math.min(from.y,predicted.y),Math.min(from.z,predicted.z));
+                    var upper = net.minecraft.core.BlockPos.containing(Math.max(from.x,predicted.x),
+                            Math.max(from.y,predicted.y),Math.max(from.z,predicted.z));
+                    if(from.distanceToSqr(predicted)>100 || level().isOutsideBuildHeight(lower)
+                            ||level().isOutsideBuildHeight(upper)||!level().hasChunksAt(lower,upper)){
+                        predicted=null;ready=now+52;return;
+                    }
                     var hit = level().clip(new net.minecraft.world.level.ClipContext(from, predicted,
                             net.minecraft.world.level.ClipContext.Block.COLLIDER,
                             net.minecraft.world.level.ClipContext.Fluid.NONE, AcidBeetle.this));
@@ -163,6 +173,9 @@ public final class AcidBeetle extends WildMonster {
                         || level().containsAnyLiquid(clearance)) continue;
                 var path = getNavigation().createPath(next, 0);
                 if (path != null && path.canReach() && path.getNodeCount() <= 8) {
+                    boolean loaded=true;
+                    for(int i=0;i<path.getNodeCount();i++)if(!level().hasChunkAt(path.getNode(i).asBlockPos())){loaded=false;break;}
+                    if(!loaded)continue;
                     getNavigation().moveTo(path, speed);
                     return;
                 }

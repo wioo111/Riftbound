@@ -40,14 +40,22 @@ final class CorrosionRoost {
                 BlockPos.containing(hull.maxX,hull.maxY,hull.maxZ)) || !level.noCollision(wing,hull))return false;
         for(BlockPos p:BlockPos.betweenClosed(BlockPos.containing(hull.minX,hull.minY,hull.minZ),BlockPos.containing(hull.maxX,hull.maxY,hull.maxZ)))
             if(!level.getBlockState(p).getFluidState().isEmpty())return false;
-        // Same perch cannot be occupied or reserved by an existing other wing.
-        return level.getEntitiesOfClass(CorrosionWing.class,hull.inflate(.55,1,.55),
-               other->other!=wing && other.isAlive()).isEmpty();
+        // Existing roof reservations are local entity state, not a global lease table.
+        // A selection starts within ten blocks and approaches directly, so one bounded query
+        // covers both a nearby occupant and another wing approaching the same exact roof.
+        AABB contact=hull.inflate(.55,1,.55);
+        var conflicts=new java.util.ArrayList<CorrosionWing>(1);
+        level.getEntities(net.minecraft.world.level.entity.EntityTypeTest.forClass(CorrosionWing.class),
+                hull.inflate(10,10,10),other->other!=wing&&other.isAlive()
+                        &&(other.reservesRoost(roof)||other.getBoundingBox().intersects(contact)),conflicts,1);
+        return conflicts.isEmpty();
     }
     /** Max 9×7 checked cells each staggered search; favor actual nearby acid beetle colonies. */
     static BlockPos select(CorrosionWing wing, Vec3 home){
         if(!(wing.level() instanceof ServerLevel level))return null;
-        var beetles=level.getEntitiesOfClass(AcidBeetle.class,wing.getBoundingBox().inflate(10,8,10),AcidBeetle::isAlive);
+        var beetles=new java.util.ArrayList<AcidBeetle>(8);
+        level.getEntities(net.minecraft.world.level.entity.EntityTypeTest.forClass(AcidBeetle.class),
+                wing.getBoundingBox().inflate(10,8,10),AcidBeetle::isAlive,beetles,8);
         BlockPos origin=BlockPos.containing(home);BlockPos result=null;double score=Double.POSITIVE_INFINITY;
         for(int[] offset:COLUMNS)for(int y=1;y<=7;y++){
             BlockPos roof=origin.offset(offset[0],y,offset[1]);
@@ -57,6 +65,7 @@ final class CorrosionRoost {
             if(!suitable(wing,roof))break;
             Vec3 location=hanging(wing,roof);
             double distance=location.distanceToSqr(wing.position());
+            if(distance>100)break;
             double colony=beetles.stream().filter(b->b.getY()<location.y)
                 .mapToDouble(b->b.position().distanceToSqr(location)).min().orElse(100);
             double ranking=distance+.17*Math.min(100,colony);

@@ -113,6 +113,24 @@ public final class CorrosionWing extends Monster implements GeoEntity {
         return position().distanceToSqr(before.add(d)) < .0025;
     }
 
+    boolean reservesRoost(BlockPos at){
+        int phase=entityData.get(PHASE);
+        return isAlive()&&!isRemoved()&&!isNoAi()&&at.equals(roof)&&(phase==APPROACH||phase==PERCHED);
+    }
+
+    @Override public boolean hurt(net.minecraft.world.damagesource.DamageSource source,float amount){
+        boolean accepted=super.hurt(source,amount);
+        if(accepted&&isAlive()&&level() instanceof ServerLevel){
+            int phase=entityData.get(PHASE);
+            if(phase==APPROACH||phase==PERCHED){
+                roof=null;roostSearch=80;remaining=8;
+                entityData.set(PHASE,phase==PERCHED?UNFOLD:ORBIT);search=0;
+                if(phase==PERCHED)playSound(CorrosionWingSounds.MEMBRANE.get(),.63f,1f);
+            }
+        }
+        return accepted;
+    }
+
     private void recover() {
         roof=null;
         roostSearch=60;
