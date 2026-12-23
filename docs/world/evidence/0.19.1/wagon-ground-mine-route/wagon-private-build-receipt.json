@@ -1,0 +1,12 @@
+{
+  "baseline_source": "f15673c9",
+  "baseline_sha": "484a53f67e8b4683f1c38e4edcf009b20076ef97980c702d6876d48a763aefc2",
+  "private_candidate_sha": "d1955943804f2461ccd581ee76e70ba6b21b3ecf117b09254414c41569f514a0",
+  "patch_sha": "e4fb1e9d39cb1eeddceb7ce52ce7290500671c2eea9a0dae8be176f873386db4",
+  "changed_entries": [
+    "data/riftstrata/structures/wild_badlands/settlement.nbt",
+    "data/riftstrata/structures/wild_badlands/settlement_a.nbt",
+    "data/riftstrata/structures/wild_badlands/settlement_b.nbt"
+  ],
+  "all_java_and_other_resources_byte_identical": true
+}

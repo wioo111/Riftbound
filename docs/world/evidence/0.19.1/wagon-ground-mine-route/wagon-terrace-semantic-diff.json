@@ -1,0 +1,122 @@
+{
+  "settlement.nbt": {
+    "before_sha": "915c7022a9328dfde2434ef49bf127ddf37170fbfbfeab49c41492e021bfeebb",
+    "after_sha": "6fdb50c6f69f3b6aa627d687baf674042e7923080ef1b7ac1f53508a8e08659e",
+    "pure_new_cells": 217,
+    "old_authored_cells_changed": 0,
+    "all_changed_positions_in_terrace": true,
+    "template_size_unchanged": true,
+    "block_entity_nbt_unchanged": true,
+    "resident_nbt_unchanged": true,
+    "all_four_wheels_seven_contiguous_support_cells": [
+      [
+        30,
+        7,
+        "minecraft:stripped_dark_oak_log",
+        true
+      ],
+      [
+        30,
+        11,
+        "minecraft:stripped_dark_oak_log",
+        true
+      ],
+      [
+        33,
+        7,
+        "minecraft:stripped_dark_oak_log",
+        true
+      ],
+      [
+        33,
+        11,
+        "minecraft:stripped_dark_oak_log",
+        true
+      ]
+    ],
+    "changed_material_counts": {
+      "minecraft:terracotta": 182,
+      "minecraft:red_sandstone": 35
+    }
+  },
+  "settlement_a.nbt": {
+    "before_sha": "398025eaa7c15e930c0da537bc22ed8ca0b357992cd9c84ff35410d08c43b3b2",
+    "after_sha": "5816a4d57b5d34c27948c10cdf2f63e4f2fe92bb54677079d3fac249a5e792f3",
+    "pure_new_cells": 217,
+    "old_authored_cells_changed": 0,
+    "all_changed_positions_in_terrace": true,
+    "template_size_unchanged": true,
+    "block_entity_nbt_unchanged": true,
+    "resident_nbt_unchanged": true,
+    "all_four_wheels_seven_contiguous_support_cells": [
+      [
+        30,
+        7,
+        "minecraft:stripped_dark_oak_log",
+        true
+      ],
+      [
+        30,
+        11,
+        "minecraft:stripped_dark_oak_log",
+        true
+      ],
+      [
+        33,
+        7,
+        "minecraft:stripped_dark_oak_log",
+        true
+      ],
+      [
+        33,
+        11,
+        "minecraft:stripped_dark_oak_log",
+        true
+      ]
+    ],
+    "changed_material_counts": {
+      "minecraft:terracotta": 182,
+      "minecraft:red_sandstone": 35
+    }
+  },
+  "settlement_b.nbt": {
+    "before_sha": "49cd7950e5a1746da49033168f0d43e6e188b0f542fabc25f58d60ad5236e080",
+    "after_sha": "28c832f3d0adf687a07e7815ea5b79fab2109c5ecaf58de03b2bec1efbf285ef",
+    "pure_new_cells": 217,
+    "old_authored_cells_changed": 0,
+    "all_changed_positions_in_terrace": true,
+    "template_size_unchanged": true,
+    "block_entity_nbt_unchanged": true,
+    "resident_nbt_unchanged": true,
+    "all_four_wheels_seven_contiguous_support_cells": [
+      [
+        30,
+        7,
+        "minecraft:stripped_dark_oak_log",
+        true
+      ],
+      [
+        30,
+        11,
+        "minecraft:stripped_dark_oak_log",
+        true
+      ],
+      [
+        33,
+        7,
+        "minecraft:stripped_dark_oak_log",
+        true
+      ],
+      [
+        33,
+        11,
+        "minecraft:stripped_dark_oak_log",
+        true
+      ]
+    ],
+    "changed_material_counts": {
+      "minecraft:terracotta": 182,
+      "minecraft:red_sandstone": 35
+    }
+  }
+}

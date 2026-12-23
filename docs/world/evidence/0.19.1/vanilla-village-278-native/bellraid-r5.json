@@ -1,0 +1,44 @@
+[
+  {
+    "command": "village278ready 1324 69 -1830",
+    "expect": "QA278_STANDS_READY",
+    "timeout": 180,
+    "delay": 0
+  },
+  {
+    "command": "village278join 1324 69 -1830",
+    "expect": "QA278_JOIN",
+    "timeout": 20,
+    "delay": 0
+  },
+  {
+    "command": "village278raidwatch 1322 69 -1830",
+    "expect": "QA278_RAID_ARMED",
+    "timeout": 20,
+    "delay": 1
+  },
+  {
+    "command": "effect give QA278A minecraft:bad_omen 30 0 true",
+    "expect": "QA278_RAID_ACTIVE",
+    "timeout": 25,
+    "delay": 0
+  },
+  {
+    "command": "summon riftstrata:wraith 1320.5 69 -1828.5",
+    "expect": "Summoned",
+    "timeout": 20,
+    "delay": 0
+  },
+  {
+    "command": "village278bellraid 1322 69 -1830",
+    "expect": "QA278_BELL_FIRST",
+    "timeout": 20,
+    "delay": 0
+  },
+  {
+    "command": "village278bellrepeat 1322 69 -1830",
+    "expect": "QA278_PASS bellrepeat",
+    "timeout": 20,
+    "delay": 0.2
+  }
+]

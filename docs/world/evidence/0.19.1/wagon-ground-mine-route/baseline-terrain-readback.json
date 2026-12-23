@@ -1,0 +1,382 @@
+{
+  "seed": 12001,
+  "world": "qa-bell-route-20261223/runtime-20261222-192302/Wild275Synthetic",
+  "actual_native_source_jar_sha": "2afa1cb8650f712c6119bbe0b208f559679c3996d62cc74126ca686b7d84141d",
+  "actual_native_start": {
+    "chunk": [
+      351,
+      50
+    ],
+    "rotation": "CLOCKWISE_180",
+    "template": "riftstrata:wild_badlands/settlement_a",
+    "bbox": [
+      5574,
+      72,
+      766,
+      5616,
+      89,
+      800
+    ]
+  },
+  "real_saved_wheel_support": [
+    {
+      "pos": [
+        5583,
+        79,
+        789
+      ],
+      "wheel_or_deck": "minecraft:stripped_dark_oak_log",
+      "contiguous_support": 1,
+      "column": [
+        {
+          "y": 78,
+          "state": "minecraft:coarse_dirt"
+        },
+        {
+          "y": 77,
+          "state": "minecraft:air"
+        },
+        {
+          "y": 76,
+          "state": "minecraft:air"
+        },
+        {
+          "y": 75,
+          "state": "minecraft:air"
+        },
+        {
+          "y": 74,
+          "state": "minecraft:air"
+        },
+        {
+          "y": 73,
+          "state": "minecraft:dead_bush"
+        },
+        {
+          "y": 72,
+          "state": "minecraft:red_sand"
+        }
+      ]
+    },
+    {
+      "pos": [
+        5586,
+        79,
+        789
+      ],
+      "wheel_or_deck": "minecraft:stripped_dark_oak_log",
+      "contiguous_support": 0,
+      "column": [
+        {
+          "y": 78,
+          "state": "minecraft:air"
+        },
+        {
+          "y": 77,
+          "state": "minecraft:air"
+        },
+        {
+          "y": 76,
+          "state": "minecraft:air"
+        },
+        {
+          "y": 75,
+          "state": "minecraft:air"
+        },
+        {
+          "y": 74,
+          "state": "minecraft:air"
+        },
+        {
+          "y": 73,
+          "state": "minecraft:air"
+        },
+        {
+          "y": 72,
+          "state": "minecraft:red_sand"
+        }
+      ]
+    },
+    {
+      "pos": [
+        5583,
+        79,
+        793
+      ],
+      "wheel_or_deck": "minecraft:stripped_dark_oak_log",
+      "contiguous_support": 1,
+      "column": [
+        {
+          "y": 78,
+          "state": "minecraft:coarse_dirt"
+        },
+        {
+          "y": 77,
+          "state": "minecraft:air"
+        },
+        {
+          "y": 76,
+          "state": "minecraft:air"
+        },
+        {
+          "y": 75,
+          "state": "minecraft:air"
+        },
+        {
+          "y": 74,
+          "state": "minecraft:air"
+        },
+        {
+          "y": 73,
+          "state": "minecraft:air"
+        },
+        {
+          "y": 72,
+          "state": "minecraft:red_sand"
+        }
+      ]
+    },
+    {
+      "pos": [
+        5586,
+        79,
+        793
+      ],
+      "wheel_or_deck": "minecraft:stripped_dark_oak_log",
+      "contiguous_support": 0,
+      "column": [
+        {
+          "y": 78,
+          "state": "minecraft:air"
+        },
+        {
+          "y": 77,
+          "state": "minecraft:air"
+        },
+        {
+          "y": 76,
+          "state": "minecraft:air"
+        },
+        {
+          "y": 75,
+          "state": "minecraft:air"
+        },
+        {
+          "y": 74,
+          "state": "minecraft:air"
+        },
+        {
+          "y": 73,
+          "state": "minecraft:air"
+        },
+        {
+          "y": 72,
+          "state": "minecraft:stone"
+        }
+      ]
+    },
+    {
+      "pos": [
+        5584,
+        79,
+        791
+      ],
+      "wheel_or_deck": "minecraft:dark_oak_planks",
+      "contiguous_support": 0,
+      "column": [
+        {
+          "y": 78,
+          "state": "minecraft:air"
+        },
+        {
+          "y": 77,
+          "state": "minecraft:air"
+        },
+        {
+          "y": 76,
+          "state": "minecraft:air"
+        },
+        {
+          "y": 75,
+          "state": "minecraft:air"
+        },
+        {
+          "y": 74,
+          "state": "minecraft:air"
+        },
+        {
+          "y": 73,
+          "state": "minecraft:air"
+        },
+        {
+          "y": 72,
+          "state": "minecraft:red_sand"
+        }
+      ]
+    }
+  ],
+  "real_saved_mine_treads": [
+    {
+      "pos": [
+        5592,
+        78,
+        788
+      ],
+      "state": {
+        "Properties": {
+          "waterlogged": "false",
+          "half": "bottom",
+          "shape": "straight",
+          "facing": "north"
+        },
+        "Name": "minecraft:red_sandstone_stairs"
+      },
+      "above": [
+        "minecraft:air",
+        "minecraft:air"
+      ]
+    },
+    {
+      "pos": [
+        5592,
+        78,
+        789
+      ],
+      "state": {
+        "Properties": {
+          "waterlogged": "false",
+          "half": "bottom",
+          "shape": "straight",
+          "facing": "north"
+        },
+        "Name": "minecraft:red_sandstone_stairs"
+      },
+      "above": [
+        "minecraft:air",
+        "minecraft:air"
+      ]
+    },
+    {
+      "pos": [
+        5592,
+        77,
+        790
+      ],
+      "state": {
+        "Properties": {
+          "waterlogged": "false",
+          "half": "bottom",
+          "shape": "straight",
+          "facing": "north"
+        },
+        "Name": "minecraft:red_sandstone_stairs"
+      },
+      "above": [
+        "minecraft:air",
+        "minecraft:air"
+      ]
+    },
+    {
+      "pos": [
+        5592,
+        76,
+        791
+      ],
+      "state": {
+        "Properties": {
+          "waterlogged": "false",
+          "half": "bottom",
+          "shape": "straight",
+          "facing": "north"
+        },
+        "Name": "minecraft:red_sandstone_stairs"
+      },
+      "above": [
+        "minecraft:air",
+        "minecraft:air"
+      ]
+    },
+    {
+      "pos": [
+        5592,
+        75,
+        792
+      ],
+      "state": {
+        "Properties": {
+          "waterlogged": "false",
+          "half": "bottom",
+          "shape": "straight",
+          "facing": "north"
+        },
+        "Name": "minecraft:red_sandstone_stairs"
+      },
+      "above": [
+        "minecraft:air",
+        "minecraft:air"
+      ]
+    },
+    {
+      "pos": [
+        5592,
+        74,
+        793
+      ],
+      "state": {
+        "Properties": {
+          "waterlogged": "false",
+          "half": "bottom",
+          "shape": "straight",
+          "facing": "north"
+        },
+        "Name": "minecraft:red_sandstone_stairs"
+      },
+      "above": [
+        "minecraft:air",
+        "minecraft:air"
+      ]
+    },
+    {
+      "pos": [
+        5592,
+        73,
+        794
+      ],
+      "state": {
+        "Properties": {
+          "waterlogged": "false",
+          "half": "bottom",
+          "shape": "straight",
+          "facing": "north"
+        },
+        "Name": "minecraft:red_sandstone_stairs"
+      },
+      "above": [
+        "minecraft:air",
+        "minecraft:air"
+      ]
+    }
+  ],
+  "real_saved_unopened_barrels": [
+    {
+      "pos": [
+        5595,
+        73,
+        797
+      ],
+      "loot_table": "riftstrata:chests/wild_badlands/mine",
+      "unopened": true
+    },
+    {
+      "pos": [
+        5584,
+        80,
+        791
+      ],
+      "loot_table": "riftstrata:chests/wild_badlands/wagon",
+      "unopened": true
+    }
+  ],
+  "route_to_mine_entry": "24 dry supported saved points",
+  "route_to_wagon_access": "36 dry supported saved points from street, player eye to barrel center about 2.83 blocks; no direct walk onto wagon platform from same-level dry BFS; actual ray and movement will be tested."
+}

@@ -1,0 +1,23 @@
+{
+  "status": "Prepared; runtime mine/stair and new generated wagon A/B not yet run. Natural source terrain confirmed.",
+  "issue": 257,
+  "baseline_source": "f15673c9",
+  "baseline_sha": "484a53f67e8b4683f1c38e4edcf009b20076ef97980c702d6876d48a763aefc2",
+  "private_candidate_sha": "d1955943804f2461ccd581ee76e70ba6b21b3ecf117b09254414c41569f514a0",
+  "probe_sha": "1ddf23327666dc7a5a7ea49174a65537e16de3b7b7bf6a41ffa638dbafe0e129",
+  "source_saved_world_A": "qa-bell-route-20261223/runtime-20261222-192302/Wild275Synthetic",
+  "fresh_target_absent_world_B": "qa-bell-route-20261223/seed-scaffold/BellSeedScaffoldSynthetic",
+  "scope": "One local new-template-only authored terraced foundation. Pure additions 217 cells per template, no existing authored state or entity/loot change. Actual A native stored wheels support 1/0/1/0 plus deck0. B expected seven contiguous full foundation cells per wheel/deck. Two routes with original survival collision, one initial placement only, actual line-of-sight and item-container retrieval; no simulated success claim. Existing saved old regions remain unchanged.",
+  "files": {
+    "wagon-private-build-receipt.json": "acf72dfb5b7c04a184cd1cebd9e01d30c5f629c861586fbbf8c6fd987ce93de7",
+    "regenerate-final.log": "955ea1f05b5e6ee8be94c59cdb15584b4e09ffbbfc64d00d5dc72c0542bd8e97",
+    "package-check.log": "3defd849a3b37efad267304341346193cd9de9db8c5e66bb85987fd08cbe4301",
+    "wagon-terrace-semantic-diff.json": "365d4252705b1a7d661397a0da7bd87c99fdf12dfe3fbeccf0da96bf632d0a02",
+    "wagon-ground-terrace.patch": "e4fb1e9d39cb1eeddceb7ce52ce7290500671c2eea9a0dae8be176f873386db4",
+    "NativeObserver.java": "21b86bfa33ccc6ff72eb95766dc4bc634c547aa0bd50a70605e357ea3e4152da",
+    "planned-native-route.json": "7eac7d65c9b22bb14b52b15851bdc18ce53399448e6f4c1d4be86242f3a6367b",
+    "base-sha": "eead058b4450b0db397bfba7e2bab5ec679f24110d4ff527aab5deb6a4b2489c",
+    "baseline-terrain-readback.json": "fb009b062241bf3f1bbe57fd4e4f685cab0060541b90bcd1a89a78d6c578e289",
+    "run.py": "395d26de49dfeb8b48bddee5b5aa59e7a136827751dd135a06ef6e656a6f32c5"
+  }
+}
