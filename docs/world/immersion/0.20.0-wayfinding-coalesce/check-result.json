@@ -1,0 +1,21 @@
+{
+  "old": {
+    "first_500_requests": 500,
+    "active_after_500": 1,
+    "peak_queue": 505,
+    "remaining_unindexed_A_after_first_completion": 499,
+    "other_five_admitted": true,
+    "seventh_denied": true,
+    "original_cached_area_preserved": true
+  },
+  "fixed": {
+    "first_500_requests": 1,
+    "active_after_500": 1,
+    "peak_queue": 6,
+    "remaining_unindexed_A_after_first_completion": 0,
+    "other_five_admitted": true,
+    "seventh_denied": true,
+    "original_cached_area_preserved": true
+  },
+  "test_kind": "static control-flow and isolated admission model; no real chunk events or performance measurement"
+}

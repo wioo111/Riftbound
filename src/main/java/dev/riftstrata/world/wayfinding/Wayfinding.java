@@ -226,8 +226,12 @@ public final class Wayfinding {
         var state = LEVELS.computeIfAbsent(level, State::new);
         // Backpressure is not a new terrain result. Keep the existing AREA anchor
         // and its chunk-load index intact until a search actually gets admitted.
-        if (state.active.size() >= MAX_JOBS) return unavailable(level, "queue_full");
         var key = Key.forOrigin(target, origin);
+        // A still-valid cached AREA can be returned ahead of an active job by resolve().
+        // If its candidate is now loaded, repeat requests must reuse that job rather than
+        // replacing its active index while appending another copy to the queue.
+        if (state.active.containsKey(key)) return unavailable(level, "pending");
+        if (state.active.size() >= MAX_JOBS) return unavailable(level, "queue_full");
         var job = new Job(key, origin, spec);
         state.active.put(key, job);
         state.queue.addLast(job);
