@@ -1,0 +1,35 @@
+{
+  "prod_sha": "a4ddaa1fce6d14e312987b7dc918bf2c952b7ee58cf22a4e1a9de374951faf53",
+  "observer_sha": "24ed74c6e1602aa25b90a0aeb96f3262eafc478b3a24ef4c8f83fcb803bd9eed",
+  "raw_sha": "cc24e5fa3982d07e75f238bf3ac1104da8a5795f5065ae4a93ed9873c19057b4",
+  "java_exit": 0,
+  "stop": [
+    "observed-terminal"
+  ],
+  "all_dimensions_saved": true,
+  "summary": [
+    "DEER302 SUMMARY reason=hold-actor inspected=4 naturalPools=1 naturalDeer=3 dryNegativeSamples=55 drinkingSamples=0 drinkingActors=0 maxObservedDrinkAge=0 forced=0"
+  ],
+  "pools": [
+    "DEER302 POOL_NATURAL_SOURCE pos=BlockPos{x=259, y=77, z=-126} completeNative5x5=true tick=360"
+  ],
+  "drinks": [],
+  "natural": [
+    "DEER302 NATURAL_JOIN uuid=a42978ba-882e-446e-8ac5-795f25d3e21c pos=BlockPos{x=233, y=79, z=-156} tick=4000",
+    "DEER302 NATURAL_JOIN uuid=76edbf62-29d1-4f5b-8646-c29e221c97d8 pos=BlockPos{x=234, y=79, z=-155} tick=4000",
+    "DEER302 NATURAL_JOIN uuid=3038d2d4-e983-4375-aec9-17be92c0f31f pos=BlockPos{x=234, y=79, z=-156} tick=4000"
+  ],
+  "initial_mode": "cold-world-new-far-terrain",
+  "donor": {
+    "tree": [
+      33,
+      "4adf0bf7c68d14c1b54c02f4f4b162139e0a802f597af68a2aa0ce66e81d3283"
+    ],
+    "source_log_sha": "d08653e77739dd57b0fd13ecf6fda01a216935e5e08eb8f41275fea68eeabd3f",
+    "seed": 12001,
+    "far_rift_region_files": 0,
+    "target_chunks_absent": 4
+  },
+  "source_unchanged": true,
+  "classification": "HOLD-execution"
+}
