@@ -373,6 +373,7 @@ def rig_for(identifier,palette,h,windup):
         from immersion import wendigo
         wendigo.enhance(g,windup)
         g.save(4.5, 3.6)
+        wendigo.save_variants(g)
     else:
         g.save(2.7, 3.6 if floating else 2.9)
 

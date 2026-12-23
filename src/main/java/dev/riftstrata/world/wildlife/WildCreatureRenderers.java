@@ -87,8 +87,11 @@ public final class WildCreatureRenderers {
                 // This is a client-only visual correction to the actual local water height.
                 getBone("root").ifPresent(root -> root.setPosY(DrownerImmersion.peekOffset(drowner)));
             }
-            if (mob instanceof LongNightBeast.Wendigo)
-                getBone("antler_variant").ifPresent(bone -> bone.setHidden((mob.getUUID().getLeastSignificantBits() & 1L) != 0));
+            if (mob instanceof LongNightBeast.Wendigo) {
+                long seed=mob.getUUID().getLeastSignificantBits();
+                getBone("antler_variant").ifPresent(bone -> bone.setHidden((seed & 1L) != 0));
+                getBone("antler_left_tip").ifPresent(bone -> bone.setHidden((seed & 2L) != 0));
+            }
             if (mob instanceof LongNightBeast.Wraith ghost) {
                 float lag = WraithMotionVisual.lag(ghost);
                 for (int i=0;i<5;i++) {
@@ -121,6 +124,11 @@ public final class WildCreatureRenderers {
             return model;
         }
         @Override public ResourceLocation getTextureResource(T mob) {
+            if (mob instanceof LongNightBeast.Wendigo) {
+                int pigment=Math.floorMod(mob.getUUID().getMostSignificantBits(),3);
+                if (pigment==1) return new ResourceLocation("riftstrata","textures/entity/wendigo_ashen.png");
+                if (pigment==2) return new ResourceLocation("riftstrata","textures/entity/wendigo_ochre.png");
+            }
             if (mob instanceof LongNightBeast.Drowner drowner) {
                 int variant = DrownerImmersion.variant(drowner);
                 if (variant > 0) return new ResourceLocation("riftstrata", "textures/entity/drowner_variant_" + variant + ".png");

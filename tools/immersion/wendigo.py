@@ -24,6 +24,12 @@ def enhance(g,windup):
  del left[11:]
  g.joint("antler_variant",(7.7,42,-2.9),"antler_1")
  g.bones["antler_variant"]["cubes"]=[right.pop(-1),right.pop(-1)]
+ # A second physical break is on the shorter left inner fork, never its
+ # shared stem. Move only its connected distal two blocks, preserving UV,
+ # coordinates, pivot motion and the full unbroken existing silhouette.
+ g.joint("antler_left_tip",(-5.6,40.75,-5.7),"antler_0")
+ g.bones["antler_left_tip"]["cubes"]=left[7:9]
+ del left[7:9]
  # Dense vertical shoulder fringe and visible exposed vertebrae are real
  # separately articulated cuboids. Their material is the existing carbon/ash palette.
  g.joint("mane",(0,26,3),"body")
@@ -88,6 +94,30 @@ def enhance(g,windup):
  for name,values in offsets.items():
      assert len(values)==round(g.clips[name]["animation_length"]*20)+1
      pose(g.clips[name],"root","position",{t:[0,y,0] for t,y in enumerate(values)})
+def bone_pixels(g):
+ # Recolour only existing authored skull/muzzle bone and antler UV faces.
+ # Eye sockets and the jaw remain untouched; no atlas-wide color shift.
+ cubes=[*g.bones["head"]["cubes"][:2]]
+ for name,bone in g.bones.items():
+  if name.startswith("antler"):cubes.extend(bone["cubes"])
+ pixels=set()
+ for c in cubes:
+  u,v=c["uv"];w,h,d=c["size"]
+  for x in range(u,u+2*(w+d)):
+   for y in range(v,v+h+d):
+    if g.skin.getpixel((x,y))[3]:pixels.add((x,y))
+ return pixels
+
+def save_variants(g):
+ # Stable three-bone-pigment family; the original ivory base stays exact.
+ # Luminance variations survive instead of applying a flat recolour.
+ for suffix,channels in (("ashen",(.77,.90,1.05)),("ochre",(1.07,.86,.61))):
+  image=g.skin.copy()
+  for xy in bone_pixels(g):
+   p=image.getpixel(xy)
+   image.putpixel(xy,tuple(max(0,min(255,round(p[i]*channels[i])))for i in range(3))+(p[3],))
+  image.save(old.ASSET/f"textures/entity/wendigo_{suffix}.png",optimize=False)
+
 def generate_visual():
  old.rig_for("wendigo",old.MODELS["wendigo"][2],39,24)
 def generate_audio():
