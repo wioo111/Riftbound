@@ -255,7 +255,8 @@ public final class LanternJelly extends WaterAnimal implements GeoEntity {
                     setDeltaMovement(v);pushedUp=dy>0&&v.y>0;
                 }else{
                     // Native collision still decides motion; do not add active thrust into dry/blocked cells.
-                    setDeltaMovement(getDeltaMovement().scale(.55));
+                    Vec3 damp=getDeltaMovement().scale(.55);
+                    setDeltaMovement(wetBox(world,getBoundingBox().move(damp))?damp:Vec3.ZERO);
                 }
             }
             double beforeY=getY();
