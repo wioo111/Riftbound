@@ -8,6 +8,8 @@
 
 ## 本轮已满足功能验收（等待远端确认关闭）
 
+- [#15](https://github.com/wioo111/Riftstrata/issues/15)：在既有六种破眼顺序、部位独立状态、死亡与冷读专项证据上，追加真实末地祭坛召唤（消耗一枚）、普通钻石防护IV生存角色原版力量IV弓23次充能释放，三真眼先后释放、核心170HP保持封锁直到三眼均破坏，实际击杀、拾得原生4夜明碎片，原版合成菜单消耗3制作月华护符，再实际施展12魔力、耐久1、冷却与抵抗生效。独立冷进同UUID、同末地位置、护符耐久和1剩余碎片一致，九实际区块无原Boss/真眼/重复掉落。两次真服零强加载、四维保存exit0；晚期装备与场地系受控前置，非真人完整游程，图形和综合性能仍由统一回归覆盖。[完整闭环](world/evidence/0.19.1/moon-death-closure/survival-ritual-reward/receipt.md)。
+
 - [#257](https://github.com/wioo111/Riftstrata/issues/257)：十类恶地聚落实际结构与真实战利品；真实 seed12001 马车五列支撑由原0/1格补齐为7格、105点112米双向路线，seed735 实走183点189.95米，seed−50119 原生矿井马车、14台阶与703刻潜行，受幽灵攻击中断后同一玩家与损耗原样冷续，从真实击杀、铁镐破上下两层墙到返回原街，16.13HP。三种子存盘区域记录、地形适配与路线实际验收；密度为有条件局部占有率及候选下界，不声称无偏全局密度。全部参与的专服正常四维保存退出；非真人/客户端体验。[三种子链证据](world/evidence/0.19.1/badlands-multiseed-257/final-receipt.json)、[马车地基真实修复](world/evidence/0.19.1/wagon-ground-mine-route/final-receipt.json)。
 
 - [#14](https://github.com/wioo111/Riftstrata/issues/14)：真实天然深海神殿外，原版三叉戟生存战两次蜕变与击杀；冷读同一玩家、同一三鳞片掉落实体后真实拾取；第二个海螺实际消耗生成另一280HP成年妖龙，同一实体再冷启，原版船真实乘坐后458刻撤退并正常移除，无新增掉落且原3鳞片保留。三个原生服四维保存、exit0，浮空输入夹具失败保留并以真实船修正。图形动作与真人体验由综合回归区分。[真实证据](world/evidence/0.19.1/boss-death-commit-closure/wyrm-native/trident-survival/receipt.md)。
@@ -51,7 +53,6 @@
 
 | 原任务 | 原标题 | 主要剩余事项 |
 |---|---|---|
-| [#15](https://github.com/wioo111/Riftstrata/issues/15) | v0.12.0 · 月亮领主 · 独立器官、真眼与终局核心战｜moon lord | 月领主完整真人战奖励、多伤害源、冷档性能。 |
 | [#18](https://github.com/wioo111/Riftstrata/issues/18) | World Super｜三个区域并行开发、成长与装备减负、统一生存验收 | 跨三区无攻略。 |
 | [#33](https://github.com/wioo111/Riftstrata/issues/33) | D｜深海海沟、沉没城市与可往返潜水路线 | 普通无药海沟往返；旧#21的巨藻林深水街区、底部巨兽遗迹及潮涌沉城等归并要求。 |
 | [#34](https://github.com/wioo111/Riftstrata/issues/34) | A｜十 Boss 生存引导、成长与装备平衡 | 19场缺失基准已真实补齐（历史总180组合键；新19为0.19.1，15死4超时）；仍须新角色无指令自然首杀、奖励使用和路线。 |

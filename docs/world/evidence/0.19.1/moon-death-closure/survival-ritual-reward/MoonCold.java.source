@@ -1,0 +1,119 @@
+package privatemoonqa;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.item.Item;
+import net.minecraft.core.Direction;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.NbtIo;
+import net.minecraft.world.level.storage.LevelResource;
+import java.io.IOException;
+import net.minecraft.network.Connection;
+import net.minecraft.network.ConnectionProtocol;
+import net.minecraft.network.protocol.game.ClientboundPlayerPositionPacket;
+import net.minecraft.network.protocol.game.ServerboundAcceptTeleportationPacket;
+import net.minecraft.network.protocol.game.ClientboundKeepAlivePacket;
+import net.minecraft.network.protocol.game.ServerboundKeepAlivePacket;
+import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
+import io.netty.util.ReferenceCountUtil;
+import java.util.HashMap;
+import java.util.Map;
+import io.netty.channel.embedded.EmbeddedChannel;
+import com.mojang.authlib.GameProfile;
+import java.util.UUID;
+import net.minecraft.network.protocol.PacketFlow;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.event.entity.player.PlayerInteractEvent;
+
+@Mod("privatemoonqa")
+@Mod.EventBusSubscriber(modid="privatemoonqa")
+public final class MoonCombatNative {
+    private record LocalClient(ServerPlayer player, EmbeddedChannel channel) {}
+    private static final Map<UUID,LocalClient> LOCAL_CLIENTS=new HashMap<>();
+    /** Consume actual outbound packets and acknowledge the real teleport packet on the owning server thread. */
+    @SubscribeEvent
+    public static void onTick(TickEvent.ServerTickEvent event) {
+        if(event.phase!=TickEvent.Phase.END)return;
+        for(var local:LOCAL_CLIENTS.values()) {
+            local.channel().runPendingTasks();
+            ClientboundPlayerPositionPacket teleport=null;
+            ClientboundKeepAlivePacket keepalive=null;
+            Object message;
+            while((message=local.channel().readOutbound())!=null) {
+                if(message instanceof ClientboundPlayerPositionPacket pos)teleport=pos;
+                if(message instanceof ClientboundKeepAlivePacket keep)keepalive=keep;
+                ReferenceCountUtil.release(message);
+            }
+            var connection=local.player().connection;
+            if(teleport!=null)connection.handleAcceptTeleportPacket(new ServerboundAcceptTeleportationPacket(teleport.getId()));
+            if(keepalive!=null)connection.handleKeepAlive(new ServerboundKeepAlivePacket(keepalive.getId()));
+        }
+    }
+    /** In-process server connection: no socket, client authentication or fake teleport implementation. */
+    private static ServerPlayer join(ServerLevel spawn, GameProfile profile, BlockPos physicalStand) {
+        var server=spawn.getServer();
+        var p=new ServerPlayer(server,spawn,profile);
+        p.moveTo(physicalStand.getX()+.5,physicalStand.getY(),physicalStand.getZ()+.5,0,0);
+        var wire=new Connection(PacketFlow.SERVERBOUND);
+        var ch=new EmbeddedChannel(wire);
+        wire.setProtocol(ConnectionProtocol.PLAY);
+        ch.runPendingTasks();
+        server.getPlayerList().placeNewPlayer(wire,p);
+        LOCAL_CLIENTS.put(profile.getId(),new LocalClient(p,ch));
+        server.getConnection().getConnections().add(wire); // native packet-listener and player tick scheduling
+        return p;
+    }
+
+
+
+
+
+
+    static ServerLevel w;static ServerPlayer p;
+    static final UUID ACTOR=UUID.fromString("15151500-0000-4000-8000-000000000015");
+    static final UUID MOON=UUID.fromString("fa66dbdb-6293-4fca-8f93-0ee12239880c");
+    static final Vec3 SAVED=new Vec3(22.234774186508,106.0,20.419890615676472);
+    static int ticks;static boolean alive,first;
+    static void ck(boolean b,String s){if(!b)throw new IllegalStateException(s);}
+    static Item item(String n){return net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(new net.minecraft.resources.ResourceLocation("riftstrata",n));}
+    @SubscribeEvent public static void command(net.minecraftforge.event.RegisterCommandsEvent e){
+      e.getDispatcher().register(net.minecraft.commands.Commands.literal("moon15qa").requires(q->q.hasPermission(4)).executes(c->{
+        w=c.getSource().getServer().getLevel(net.minecraft.world.level.Level.END);
+        ck(w!=null&&!alive&&ticks==0,"native End cold");
+        // PlayerList.placeNewPlayer itself reads the same UUID's original NBT; no relocation, no HP/item changes.
+        p=join(w,new GameProfile(ACTOR,"Moon15Stock"),BlockPos.containing(SAVED));alive=true;return 1;
+      }));
+    }
+    @SubscribeEvent public static void cold(TickEvent.ServerTickEvent e){
+      if(e.phase!=TickEvent.Phase.END||!alive)return;
+      try{
+        ck(++ticks<350,"bounded cold rejoin");
+        ck(p.getUUID().equals(ACTOR)&&p.level()==w&&!p.isCreative()&&!p.isSpectator()&&p.isAlive(),"same saved Survival player in End");
+        ck(p.position().distanceToSqr(SAVED)<1.1,"saved lobby position unchanged");
+        ck(w.getForcedChunks().isEmpty(),"no custom forced loads");
+        if(!first){first=true;System.out.println("MOON15_COLD_NATIVE player="+p.getUUID()+" pos="+p.position()+" game="+p.gameMode.getGameModeForPlayer());}
+        var shard=item("luminite_shard");var ward=item("lunar_ward");
+        ck(p.getInventory().countItem(shard)==1&&p.getInventory().countItem(ward)==1&&p.getMainHandItem().is(ward)
+            &&p.getMainHandItem().getDamageValue()==1,"earned ward + one original shard preserved");
+        for(int x=0;x<=2;x++)for(int z=0;z<=2;z++)
+          if(w.getChunkSource().getChunkNow(x,z)==null||!w.areEntitiesLoaded(net.minecraft.world.level.ChunkPos.asLong(x,z)))return;
+        if(ticks<45)return;
+        var box=p.getBoundingBox().inflate(31);
+        ck(w.getEntity(MOON)==null&&w.getEntitiesOfClass(dev.riftstrata.moon.MoonLord.class,box).isEmpty()
+            &&w.getEntitiesOfClass(dev.riftstrata.moon.MoonTrueEye.class,box).isEmpty(),"closed boss and eyes did not respawn after cold load");
+        ck(w.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class,box,
+            x->x.getItem().is(shard)||x.getItem().is(ward)).isEmpty(),"same real area held no duplicate reward");
+        alive=false;System.out.println("MOON15_END PASS coldSamePlayer=true ward=1 wear=1 shards=1 originalBoss=0 eyes=0 groundDuplicates=0");
+      }catch(Throwable t){alive=false;System.out.println("MOON15_END HOLD "+t);t.printStackTrace();}
+    }
+}
