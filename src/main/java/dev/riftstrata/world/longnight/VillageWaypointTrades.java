@@ -34,6 +34,7 @@ public final class VillageWaypointTrades {
     private static final ResourceLocation CRYSTAL = id("crystal_cavern");
     private static final String OFFER_FLAG = "riftstrata:wayfinding_offer_issued";
     private static final int MAX_QUEUED = 24, WARM_EVERY = 40, REFRESH_DELAY = 4800;
+    private static final int MAX_WARM_QUEUE_FULL = 3;
     private static final int MAX_WATCHES = 12, WATCH_TICKS = 1200, RETRY_INTERVAL = 100;
     private static final Map<ServerLevel, WarmQueue> WARM = new WeakHashMap<>();
 
@@ -41,7 +42,7 @@ public final class VillageWaypointTrades {
     private static final class WarmJob {
         final BlockPos origin;
         final java.util.Set<ResourceLocation> sent = new java.util.HashSet<>();
-        int tier;
+        int tier, queueFull;
         WarmJob(BlockPos origin, int tier) { this.origin = origin.immutable(); this.tier = tier; }
     }
     private static final class PurchaseWatch {
@@ -117,7 +118,7 @@ public final class VillageWaypointTrades {
             if (marked && "pending".equals(queued.evidence())) {
                 visit.awaitingLoadedRetry = false;
                 if (++visit.markedRetries >= 2) it.remove();
-            } else if (!marked) {
+            } else if (!marked && !"queue_full".equals(queued.evidence())) {
                 // The speculative light check must not spend the confirmed FULL-load retry.
                 visit.placementChecked = true;
             }
@@ -159,9 +160,15 @@ public final class VillageWaypointTrades {
                 : id.equals(local) ? 1 : 2)).toList();
         if (!remaining.isEmpty()) {
             ResourceLocation next = remaining.get(0);
+            // Saturation (including its short cached result) did not submit this target.
+            // Yield to other regions, and do not record the long completed-refresh cooldown.
+            var result = Wayfinding.request(level, job.origin, next);
+            if ("queue_full".equals(result.evidence())) {
+                if (++job.queueFull < MAX_WARM_QUEUE_FULL) queue.pending.put(region, job);
+                return;
+            }
+            job.queueFull = 0;
             job.sent.add(next);
-            // One request per dimension per interval; N1 owns per-tick search and failure cooldown.
-            Wayfinding.request(level, job.origin, next);
             if (remaining.size() > 1) { queue.pending.put(region, job); return; }
         }
         while (queue.cooldown.size() >= 4 * MAX_QUEUED) {
