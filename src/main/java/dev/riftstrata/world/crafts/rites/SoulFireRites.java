@@ -75,12 +75,13 @@ final class SoulFireRites {
         if(rite==null&&!salt)return; // raw normal food remains under the vanilla hook, and the old dead-copper campfire feature is excluded
         var tags=read(be);
         if(salt){
+            // This targeted ritual must not fall through to ordinary item throwing.
+            cancel(e);
             if(tags.getInt("pair_mask")!=0)return;
             int mask=0;
             for(int i=0;i<4;i++)if(tags.getCompound(slot(i)).getString("rite").equals("candle")&&be.getItems().get(i).is(Items.CANDLE))
                 mask|=1<<i;
-            if(Integer.bitCount(mask)!=2)return; // preserve normal salt use elsewhere
-            cancel(e);
+            if(Integer.bitCount(mask)!=2){hint(p,"candle_ready");return;}
             if(!l.getBlockState(pos).getValue(CampfireBlock.LIT)){hint(p,"unlit");return;}
             tags.putInt("pair_mask",mask);tags.putInt("pair_left",900);tags.putLong("pair_born",l.getGameTime());
             save(be,tags);track(l,be);

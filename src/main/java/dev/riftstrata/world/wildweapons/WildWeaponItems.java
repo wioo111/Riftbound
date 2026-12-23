@@ -9,13 +9,16 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.AbstractArrow;
 import net.minecraft.world.item.*;
+import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Blocks;
 
 final class WildWeaponItems {
     private WildWeaponItems() {}
@@ -116,6 +119,13 @@ final class WildWeaponItems {
         @Override public boolean hasCraftingRemainingItem(ItemStack stack){return !corrosion;}
         @Override public ItemStack getCraftingRemainingItem(ItemStack stack){
             return corrosion?ItemStack.EMPTY:new ItemStack(Items.GLASS_BOTTLE);
+        }
+        // Consume the client block interaction so it cannot fall through into a second, generic throw.
+        @Override public InteractionResult useOn(UseOnContext context) {
+            if (!corrosion && context.getHand()==InteractionHand.MAIN_HAND
+                    && context.getLevel().getBlockState(context.getClickedPos()).is(Blocks.SOUL_CAMPFIRE))
+                return InteractionResult.sidedSuccess(context.getLevel().isClientSide());
+            return super.useOn(context);
         }
         @Override public InteractionResultHolder<ItemStack> use(Level level,Player player,InteractionHand hand){
             var stack=player.getItemInHand(hand);
