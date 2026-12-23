@@ -1,0 +1,14 @@
+{
+  "removed_only": "qa-immersion-independent-review/deer302-bank-native/bank-a2dec407-r2/Deer302BankSynthetic",
+  "removed_tree": [
+    56,
+    "d564ccd04c9b9b01e0154274749640505b8e93f136cff99b552e7607cb6bcd6f"
+  ],
+  "original_unchanged": [
+    49,
+    "a78537b770822a38a9e458f471e46398bcc4aead4539df6651e7e8a923deaac2"
+  ],
+  "recovered_bytes": 24391680,
+  "raw_sha": "f23810754ecb02af4992926ff16a6c06104ace361e6cd0573c67f3571bc07e6c",
+  "cold_receipt_sha": "02c325dc9f0b6ce6a4c4d8c7e8244c7c62ca4ce8a428b43b8dc65dd3362acf80"
+}

@@ -1,0 +1,39 @@
+{
+  "prod_sha": "a2dec407cf5814a4e160afc833d331888b7ca33ca8be3eff2210774880e9aa7c",
+  "observer_sha": "8f719d55b155f1331cf46609eb4c2a9d78dc171d4597ee80480670fdc3d5b77e",
+  "raw_sha": "f23810754ecb02af4992926ff16a6c06104ace361e6cd0573c67f3571bc07e6c",
+  "java_exit": 0,
+  "stop": [
+    "observed-terminal"
+  ],
+  "all_dimensions_saved": true,
+  "summary": [
+    "DEERBANK302 SUMMARY reason=hold-actor uuid=a42978ba-882e-446e-8ac5-795f25d3e21c placedOnce=false actualPath=false moved=false moveTicks=0 drySamples=737 drinkSamples=0 maxAge=0 threatSeen=false threatSamples=0 sourceStillReal=true forced=0"
+  ],
+  "forecast": [],
+  "observed_probe": [],
+  "path": [],
+  "drinks": [],
+  "completed": [],
+  "placement": [],
+  "identity": [
+    "DEERBANK302 COLD_UUID_ACTUAL pos=(223.8475924263458, 79.0, -155.22538719826375) hp=14.0 sameNaturalUUID=true"
+  ],
+  "initial_mode": "controlled-natural-deer-cold-pool",
+  "donor": {
+    "tree": [
+      49,
+      "a78537b770822a38a9e458f471e46398bcc4aead4539df6651e7e8a923deaac2"
+    ],
+    "source_log_sha": "cc24e5fa3982d07e75f238bf3ac1104da8a5795f5065ae4a93ed9873c19057b4",
+    "seed": 12001,
+    "source": [
+      259,
+      77,
+      -126
+    ],
+    "natural_deer": "a42978ba-882e-446e-8ac5-795f25d3e21c"
+  },
+  "source_unchanged": true,
+  "classification": "HOLD-execution"
+}

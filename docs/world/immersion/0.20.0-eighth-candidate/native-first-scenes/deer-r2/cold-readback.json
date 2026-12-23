@@ -1,0 +1,181 @@
+{
+  "world_tree": [
+    56,
+    "d564ccd04c9b9b01e0154274749640505b8e93f136cff99b552e7607cb6bcd6f"
+  ],
+  "mother_tree": [
+    49,
+    "a78537b770822a38a9e458f471e46398bcc4aead4539df6651e7e8a923deaac2"
+  ],
+  "water_state": {
+    "Properties": {
+      "level": "0"
+    },
+    "Name": "minecraft:water"
+  },
+  "bounded_saved_chunks": 81,
+  "saved_deer": [
+    {
+      "uuid": "0d15da0b-7a65-4a61-904f-c85a25f8ec59",
+      "tracked": false,
+      "pos": [
+        186.0,
+        77.0,
+        -85.0
+      ],
+      "health": 14.0,
+      "distance": 83.92109389182198
+    },
+    {
+      "uuid": "a5a60ec7-9aa9-4bc2-9054-9fdf9a9ac4df",
+      "tracked": false,
+      "pos": [
+        189.64798137353804,
+        76.0,
+        -81.51263843714818
+      ],
+      "health": 14.0,
+      "distance": 82.56174951787686
+    },
+    {
+      "uuid": "76edbf62-29d1-4f5b-8646-c29e221c97d8",
+      "tracked": false,
+      "pos": [
+        215.24027443801924,
+        80.0,
+        -156.46731442154064
+      ],
+      "health": 14.0,
+      "distance": 54.07539060704427
+    },
+    {
+      "uuid": "a42978ba-882e-446e-8ac5-795f25d3e21c",
+      "tracked": true,
+      "pos": [
+        218.8330996239005,
+        81.0,
+        -158.46712540581396
+      ],
+      "health": 14.0,
+      "distance": 52.467877255729206
+    },
+    {
+      "uuid": "3038d2d4-e983-4375-aec9-17be92c0f31f",
+      "tracked": false,
+      "pos": [
+        224.9710645070858,
+        87.0,
+        -186.49635356717053
+      ],
+      "health": 11.0,
+      "distance": 70.73225950558279
+    },
+    {
+      "uuid": "7efd8b74-bcce-49b1-ac6b-5e71aa58d6e7",
+      "tracked": false,
+      "pos": [
+        283.69735471609664,
+        79.0,
+        -121.03265753199581
+      ],
+      "health": 11.0,
+      "distance": 24.651959840609795
+    }
+  ],
+  "hounds_near_pool": [
+    {
+      "uuid": "6ea29d11-b234-490f-91a8-3bec8698c644",
+      "tracked": false,
+      "pos": [
+        249.6836412093441,
+        75.0,
+        -126.34470698169478
+      ],
+      "health": 14.0,
+      "distance": 10.164862507275306
+    },
+    {
+      "uuid": "6b353ccc-04e7-4030-a2c1-76a9e6f3aa40",
+      "tracked": false,
+      "pos": [
+        262.3324519645353,
+        81.0,
+        -137.25496672241883
+      ],
+      "health": 14.0,
+      "distance": 12.58777290772971
+    },
+    {
+      "uuid": "1c6794d3-0a2e-46c0-9d25-a35309510b4c",
+      "tracked": false,
+      "pos": [
+        258.6659609252095,
+        75.0,
+        -113.07457053263565
+      ],
+      "health": 14.0,
+      "distance": 12.701847055712951
+    },
+    {
+      "uuid": "8eb0dc42-ab86-4337-ad70-f9bb7ada435e",
+      "tracked": false,
+      "pos": [
+        263.7013301187255,
+        80.0,
+        -117.98892190816407
+      ],
+      "health": 14.0,
+      "distance": 8.96200138742276
+    },
+    {
+      "uuid": "18ed6bf9-0966-442a-a1ea-66a627159913",
+      "tracked": false,
+      "pos": [
+        270.99526225636555,
+        82.0,
+        -122.87359827933815
+      ],
+      "health": 14.0,
+      "distance": 12.620976203959735
+    },
+    {
+      "uuid": "bed5f6a5-89fe-4679-8195-4c766faec1c7",
+      "tracked": false,
+      "pos": [
+        270.68300601074253,
+        82.0,
+        -126.26078869924369
+      ],
+      "health": 14.0,
+      "distance": 12.078427997102954
+    },
+    {
+      "uuid": "05379a9b-17ff-4174-857e-61a6b6d6dfb7",
+      "tracked": false,
+      "pos": [
+        267.82103560528446,
+        81.0,
+        -124.85047043115725
+      ],
+      "health": 14.0,
+      "distance": 9.050498450649712
+    },
+    {
+      "uuid": "6334f822-90cb-43da-bb97-b34da581b0d6",
+      "tracked": false,
+      "pos": [
+        272.5808813235581,
+        83.0,
+        -124.67687134282778
+      ],
+      "health": 14.0,
+      "distance": 14.213971893431818
+    }
+  ],
+  "actor_death": [
+    "[11:17:45] [Server thread/INFO] [minecraft/MinecraftServer]: DeerBank302QA was slain by Rift Hound"
+  ],
+  "target_uuid_seen": true,
+  "raw_sha": "f23810754ecb02af4992926ff16a6c06104ace361e6cd0573c67f3571bc07e6c",
+  "receipt_sha": "f2c3e7a5fc0a11383428f3fe493b65795992e9abf329d1c9419174a255826d43"
+}

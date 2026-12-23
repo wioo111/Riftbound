@@ -1,0 +1,22 @@
+{
+  "raw.log": {
+    "original_sha256": "f23810754ecb02af4992926ff16a6c06104ace361e6cd0573c67f3571bc07e6c",
+    "archived_sha256": "34d953b53491fc55d3cfbb12a470b406206b7a3fbe384f0a211956b53acaaea3"
+  },
+  "receipt.json": {
+    "original_sha256": "f2c3e7a5fc0a11383428f3fe493b65795992e9abf329d1c9419174a255826d43",
+    "archived_sha256": "f2c3e7a5fc0a11383428f3fe493b65795992e9abf329d1c9419174a255826d43"
+  },
+  "cold-readback.json": {
+    "original_sha256": "02c325dc9f0b6ce6a4c4d8c7e8244c7c62ca4ce8a428b43b8dc65dd3362acf80",
+    "archived_sha256": "02c325dc9f0b6ce6a4c4d8c7e8244c7c62ca4ce8a428b43b8dc65dd3362acf80"
+  },
+  "world-files.sha256": {
+    "original_sha256": "d564ccd04c9b9b01e0154274749640505b8e93f136cff99b552e7607cb6bcd6f",
+    "archived_sha256": "d564ccd04c9b9b01e0154274749640505b8e93f136cff99b552e7607cb6bcd6f"
+  },
+  "cleanup-receipt.json": {
+    "original_sha256": "3712378422cd9a930c4b68b1e7e846db85f8202e815c4bc73b425734c064525d",
+    "archived_sha256": "3712378422cd9a930c4b68b1e7e846db85f8202e815c4bc73b425734c064525d"
+  }
+}
