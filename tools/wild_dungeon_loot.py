@@ -139,7 +139,23 @@ def pools(cache, fixed=False):
         chance("riftstrata:"+e,weight=2,count=4 if e.endswith("_arrow") else 1) for e in cache.extras]
 
 def save_table(outs,path,cache,fixed=False):
-    outs[path]=(json.dumps({"type":"minecraft:chest","pools":pools(cache,fixed)},indent=2)+"\n").encode()
+    # #289 owns the named record roll in both observatory tables. Rebuilding
+    # #260 alone must not erase it; the full resource pipeline adds it again
+    # later but individual generator runs also have to preserve released loot.
+    # All #260 pools are unnamed. Reject an unknown named overlay instead of
+    # silently losing or adopting another module's unreviewed reward.
+    extra=[]
+    if path.is_file():
+        existing=json.loads(path.read_text(encoding="utf-8"))
+        named=[pool for pool in existing["pools"] if "name" in pool]
+        if named:
+            approved={"rolls":1,"name":"riftstrata_crafts_record_stars_fall",
+                      "conditions":[{"condition":"minecraft:random_chance","chance":0.15}],
+                      "entries":[{"type":"minecraft:item","name":"riftstrata:record_stars_fall"}]}
+            if cache.key!="star" or named!=[approved]:
+                raise ValueError(f"Unexpected named loot overlay, refusing to overwrite: {path}")
+            extra=named
+    outs[path]=(json.dumps({"type":"minecraft:chest","pools":pools(cache,fixed)+extra},indent=2)+"\n").encode()
 
 def build(root, allow_future):
     outs={}
