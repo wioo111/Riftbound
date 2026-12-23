@@ -1,0 +1,9 @@
+BUILD_MEM 4500920
+BUILD_MEM 4500744
+Note: qa-salt287-native/src/dev/riftstrata/world/wildweapons/WildWeaponItems.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Traceback (most recent call last):
+  File "/workspace/scratch/8b668d397669/qa-salt287-native/overlay.py", line 14, in <module>
+    assert changed==wanted,changed
+           ^^^^^^^^^^^^^^^
+AssertionError: {'dev/riftstrata/world/wildweapons/WildWeaponItems$DeepWell.class', 'dev/riftstrata/world/wildweapons/WildWeaponItems$AshOath.class', 'dev/riftstrata/world/wildweapons/WildWeaponItems$Nightwatch.class', 'dev/riftstrata/world/wildweapons/WildWeaponItems$Bottle.class', 'dev/riftstrata/world/wildweapons/WildWeaponItems$PaleHunter.class', 'dev/riftstrata/world/wildweapons/WildWeaponItems$Ammunition.class', 'dev/riftstrata/world/wildweapons/WildWeaponItems$Gravedigger.class', 'dev/riftstrata/world/wildweapons/WildWeaponItems.class', 'dev/riftstrata/world/wildweapons/WildWeaponItems$Nameless.class', 'dev/riftstrata/world/wildweapons/WildWeaponItems$FuneralBell.class', 'dev/riftstrata/world/crafts/rites/SoulFireRites.class'}

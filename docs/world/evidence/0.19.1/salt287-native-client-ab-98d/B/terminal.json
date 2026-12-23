@@ -1,0 +1,23 @@
+{
+  "raw_sha": "8ebc202c537d758caa47eeb4bea0bbe6e14674a957d56f877a062ab8bbf47765",
+  "base_sha": "98d39e2041c4a04246d5f798509b02368908c4570f542639f077497a3e99ff19",
+  "overlay_sha": "60054a232729772f6b903d559885c8c48fc514c2bd2617ffae06dff4fffec814",
+  "observer_sha": "423fa6a3f87a3d53afed111fb938033a8c2c54ebba2560db96ba312e1f94cf19",
+  "java_exit": 0,
+  "driver_result": "java exit 0; isolated Xorg/test client terminated",
+  "native_shutdown": [
+    "[06:21:30] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved",
+    "[06:21:50] [Render thread/INFO] [minecraft/Minecraft]: Stopping!"
+  ],
+  "first_click": 73791,
+  "repeat": 73845,
+  "empty": 74249,
+  "one_candle": 74574,
+  "normal_air": 74091,
+  "corrosion": 74670,
+  "offhand": 75097,
+  "normal_campfire": 75259,
+  "ritual_completion": 74692,
+  "actual_cold_ward_candles": 2,
+  "all_assertions": true
+}

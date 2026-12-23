@@ -1,0 +1,10 @@
+{
+  "arm": "B",
+  "base_sha": "98d39e2041c4a04246d5f798509b02368908c4570f542639f077497a3e99ff19",
+  "selected_jar": "60054a232729772f6b903d559885c8c48fc514c2bd2617ffae06dff4fffec814",
+  "observer_sha": "423fa6a3f87a3d53afed111fb938033a8c2c54ebba2560db96ba312e1f94cf19",
+  "donor_tree": "93c838c5bf27e78ab7a7671dcfa9c1aab185094784a20daf8a94f106d330edaa",
+  "player": "29553319-af1c-3b7e-bdd8-36de7bfa00a1",
+  "options_sha": "c8f79dc298777544e6343d203a6c9c9c56e86fb5b044cc2371df7dcc12a9c1c7",
+  "gui_started": false
+}

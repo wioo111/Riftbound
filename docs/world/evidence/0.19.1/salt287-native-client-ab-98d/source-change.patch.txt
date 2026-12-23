@@ -1,0 +1,37 @@
+commit 8711bfb32340bf1257fe43b2629292f640804d839f8b4152bd8cf888c412bbd1
+Author:     Codex <codex@openai.com>
+AuthorDate: Wed Dec 23 06:22:29 2026 -0800
+Commit:     Codex <codex@openai.com>
+CommitDate: Wed Dec 23 06:22:29 2026 -0800
+
+    Prevent holy salt campfire ritual from falling through to duplicate throw (#287 I03)
+
+diff --git a/src/main/java/dev/riftstrata/world/crafts/rites/SoulFireRites.java b/src/main/java/dev/riftstrata/world/crafts/rites/SoulFireRites.java
+index 05d8eaef..c3418fa4 100644
+--- a/src/main/java/dev/riftstrata/world/crafts/rites/SoulFireRites.java
++++ b/src/main/java/dev/riftstrata/world/crafts/rites/SoulFireRites.java
+@@ -77,0 +78,2 @@ final class SoulFireRites {
++            // This targeted ritual must not fall through to ordinary item throwing.
++            cancel(e);
+@@ -82,2 +84 @@ final class SoulFireRites {
+-            if(Integer.bitCount(mask)!=2)return; // preserve normal salt use elsewhere
+-            cancel(e);
++            if(Integer.bitCount(mask)!=2){hint(p,"candle_ready");return;}
+diff --git a/src/main/java/dev/riftstrata/world/wildweapons/WildWeaponItems.java b/src/main/java/dev/riftstrata/world/wildweapons/WildWeaponItems.java
+index 386f6c50..b925bd61 100644
+--- a/src/main/java/dev/riftstrata/world/wildweapons/WildWeaponItems.java
++++ b/src/main/java/dev/riftstrata/world/wildweapons/WildWeaponItems.java
+@@ -11,0 +12 @@ import net.minecraft.world.InteractionHand;
++import net.minecraft.world.InteractionResult;
+@@ -17,0 +19 @@ import net.minecraft.world.item.*;
++import net.minecraft.world.item.context.UseOnContext;
+@@ -18,0 +21 @@ import net.minecraft.world.level.Level;
++import net.minecraft.world.level.block.Blocks;
+@@ -119,0 +123,7 @@ final class WildWeaponItems {
++        // Consume the client block interaction so it cannot fall through into a second, generic throw.
++        @Override public InteractionResult useOn(UseOnContext context) {
++            if (!corrosion && context.getHand()==InteractionHand.MAIN_HAND
++                    && context.getLevel().getBlockState(context.getClickedPos()).is(Blocks.SOUL_CAMPFIRE))
++                return InteractionResult.sidedSuccess(context.getLevel().isClientSide());
++            return super.useOn(context);
++        }

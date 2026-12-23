@@ -1,0 +1,7 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="Private QA only"
+[[mods]]
+modId="salt287privateqa"
+version="1"
+displayName="Private Salt 287 GUI Observer (never ship)"

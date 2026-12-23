@@ -1,0 +1,53 @@
+{
+  "actor": [
+    693449497,
+    -1357104258,
+    -1109903650,
+    2079981729
+  ],
+  "inventory": [
+    {
+      "Slot": 0,
+      "id": "riftstrata:holy_salt_bottle",
+      "Count": 1
+    },
+    {
+      "Slot": 1,
+      "id": "minecraft:glass_bottle",
+      "Count": 1
+    },
+    {
+      "Slot": 2,
+      "id": "riftstrata:ward_candle",
+      "Count": 2
+    }
+  ],
+  "position": [
+    50.5,
+    200.4375,
+    53.82128020985538
+  ],
+  "campfire": {
+    "ForgeData": {},
+    "keepPacked": 0,
+    "x": 50,
+    "y": 200,
+    "Items": [],
+    "z": 53,
+    "CookingTimes": [
+      1009,
+      987,
+      0,
+      0
+    ],
+    "CookingTotalTimes": [
+      2000000000,
+      2000000000,
+      0,
+      0
+    ],
+    "id": "minecraft:campfire"
+  },
+  "same_world": "GUI sequence synthetic",
+  "forced": []
+}

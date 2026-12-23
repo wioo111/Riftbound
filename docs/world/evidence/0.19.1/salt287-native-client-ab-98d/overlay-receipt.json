@@ -1,0 +1,21 @@
+{
+  "stock_sha": "98d39e2041c4a04246d5f798509b02368908c4570f542639f077497a3e99ff19",
+  "overlay_sha": "60054a232729772f6b903d559885c8c48fc514c2bd2617ffae06dff4fffec814",
+  "observer_sha": "423fa6a3f87a3d53afed111fb938033a8c2c54ebba2560db96ba312e1f94cf19",
+  "only_changed": [
+    "dev/riftstrata/world/crafts/rites/SoulFireRites.class",
+    "dev/riftstrata/world/wildweapons/WildWeaponItems$Bottle.class"
+  ],
+  "ignored_recompiled_siblings": [
+    "dev/riftstrata/world/wildweapons/WildWeaponItems$Ammunition.class",
+    "dev/riftstrata/world/wildweapons/WildWeaponItems$AshOath.class",
+    "dev/riftstrata/world/wildweapons/WildWeaponItems$DeepWell.class",
+    "dev/riftstrata/world/wildweapons/WildWeaponItems$FuneralBell.class",
+    "dev/riftstrata/world/wildweapons/WildWeaponItems$Gravedigger.class",
+    "dev/riftstrata/world/wildweapons/WildWeaponItems$Nameless.class",
+    "dev/riftstrata/world/wildweapons/WildWeaponItems$Nightwatch.class",
+    "dev/riftstrata/world/wildweapons/WildWeaponItems$PaleHunter.class",
+    "dev/riftstrata/world/wildweapons/WildWeaponItems.class"
+  ],
+  "runtime": false
+}

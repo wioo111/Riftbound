@@ -1,0 +1,806 @@
+2026-12-23 06:12:32,855 main WARN Advanced terminal features are not available in this environment
+[06:12:33] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher running: args [--username, RiftstrataQA, --uuid, 29553319af1c3b7ebdd836de7bfa00a1, --accessToken, ❄❄❄❄❄❄❄❄, --userType, legacy, --version, 1.20.1-forge-47.3.0, --versionType, release, --gameDir, /workspace/scratch/8b668d397669/qa-final-gui-prep/Run-Salt287-A-98d/instance, --assetsDir, /workspace/scratch/8b668d397669/gui-qa-new/assets, --assetIndex, 5, --width, 854, --height, 480, --launchTarget, forgeclient, --fml.forgeVersion, 47.3.0, --fml.mcVersion, 1.20.1, --fml.forgeGroup, net.minecraftforge, --fml.mcpVersion, 20230612.114412, --quickPlaySingleplayer, Salt280Synthetic]
+[06:12:33] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher 10.0.9+10.0.9+main.dcd20f30 starting: java version 17.0.21.1 by Eclipse Adoptium; OS Linux arch amd64 version 6.18.64
+[06:12:33] [main/INFO] [ne.mi.fm.lo.ImmediateWindowHandler/]: Loading ImmediateWindowProvider fmlearlywindow
+[06:12:33] [main/INFO] [EARLYDISPLAY/]: Trying GL version 4.6
+[06:12:33] [main/INFO] [EARLYDISPLAY/]: Trying GL version 4.5
+[06:12:33] [main/INFO] [EARLYDISPLAY/]: Requested GL version 4.5 got version 4.5
+[06:12:33] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.5 Source=union:/workspace/scratch/8b668d397669/gui-qa-new/instance/libraries/org/spongepowered/mixin/0.8.5/mixin-0.8.5.jar%23141!/ Service=ModLauncher Env=CLIENT
+[06:12:34] [pool-2-thread-1/INFO] [EARLYDISPLAY/]: GL info: llvmpipe (LLVM 19.1.7, 256 bits) GL version 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1, Mesa
+[06:12:34] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /workspace/scratch/8b668d397669/gui-qa-new/instance/libraries/net/minecraftforge/fmlcore/1.20.1-47.3.0/fmlcore-1.20.1-47.3.0.jar is missing mods.toml file
+[06:12:34] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /workspace/scratch/8b668d397669/gui-qa-new/instance/libraries/net/minecraftforge/javafmllanguage/1.20.1-47.3.0/javafmllanguage-1.20.1-47.3.0.jar is missing mods.toml file
+[06:12:34] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /workspace/scratch/8b668d397669/gui-qa-new/instance/libraries/net/minecraftforge/lowcodelanguage/1.20.1-47.3.0/lowcodelanguage-1.20.1-47.3.0.jar is missing mods.toml file
+[06:12:34] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /workspace/scratch/8b668d397669/gui-qa-new/instance/libraries/net/minecraftforge/mclanguage/1.20.1-47.3.0/mclanguage-1.20.1-47.3.0.jar is missing mods.toml file
+[06:12:34] [main/INFO] [ne.mi.fm.lo.mo.JarInJarDependencyLocator/]: Found 2 dependencies adding them to mods collection
+[06:12:37] [main/INFO] [mixin/]: Compatibility level set to JAVA_17
+[06:12:37] [main/INFO] [cp.mo.mo.LaunchServiceHandler/MODLAUNCHER]: Launching target 'forgeclient' with arguments [--version, 1.20.1-forge-47.3.0, --gameDir, /workspace/scratch/8b668d397669/qa-final-gui-prep/Run-Salt287-A-98d/instance, --assetsDir, /workspace/scratch/8b668d397669/gui-qa-new/assets, --uuid, 29553319af1c3b7ebdd836de7bfa00a1, --username, RiftstrataQA, --accessToken, ❄❄❄❄❄❄❄❄, --userType, legacy, --versionType, release, --assetIndex, 5, --width, 854, --height, 480, --quickPlaySingleplayer, Salt280Synthetic]
+[06:12:53] [Datafixer Bootstrap/INFO] [mojang/DataFixerBuilder]: 188 Datafixer optimizations took 436 milliseconds
+[06:13:01] [Render thread/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/workspace/scratch/8b668d397669/gui-qa-new/instance/libraries/net/minecraft/client/1.20.1-20230612.114412/client-1.20.1-20230612.114412-srg.jar%23152!/assets/.mcassetsroot' uses unexpected schema
+[06:13:01] [Render thread/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/workspace/scratch/8b668d397669/gui-qa-new/instance/libraries/net/minecraft/client/1.20.1-20230612.114412/client-1.20.1-20230612.114412-srg.jar%23152!/data/.mcassetsroot' uses unexpected schema
+[06:13:02] [Render thread/INFO] [mojang/YggdrasilAuthenticationService]: Environment: authHost='https://authserver.mojang.com', accountsHost='https://api.mojang.com', sessionHost='https://sessionserver.mojang.com', servicesHost='https://api.minecraftservices.com', name='PROD'
+[06:13:02] [Render thread/INFO] [minecraft/Minecraft]: Setting user: RiftstrataQA
+[06:13:02] [Render thread/INFO] [minecraft/Minecraft]: Backend library: LWJGL version 3.3.1 build 7
+[06:13:02] [Yggdrasil Key Fetcher/ERROR] [mojang/YggdrasilServicesKeyInfo]: Failed to request yggdrasil public key
+com.mojang.authlib.exceptions.AuthenticationUnavailableException: Cannot contact authentication server
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:119) ~[authlib-4.0.43.jar%2379!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:91) ~[authlib-4.0.43.jar%2379!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilServicesKeyInfo.fetch(YggdrasilServicesKeyInfo.java:94) ~[authlib-4.0.43.jar%2379!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilServicesKeyInfo.lambda$get$1(YggdrasilServicesKeyInfo.java:81) ~[authlib-4.0.43.jar%2379!/:?] {}
+	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:539) ~[?:?] {}
+	at java.util.concurrent.FutureTask.runAndReset(FutureTask.java:305) ~[?:?] {}
+	at java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:305) ~[?:?] {}
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136) ~[?:?] {}
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635) ~[?:?] {}
+	at java.lang.Thread.run(Thread.java:840) ~[?:?] {}
+Caused by: java.net.UnknownHostException: api.minecraftservices.com
+	at sun.nio.ch.NioSocketImpl.connect(NioSocketImpl.java:572) ~[?:?] {}
+	at java.net.SocksSocketImpl.connect(SocksSocketImpl.java:351) ~[?:?] {}
+	at java.net.Socket.connect(Socket.java:633) ~[?:?] {}
+	at sun.security.ssl.SSLSocketImpl.connect(SSLSocketImpl.java:304) ~[?:?] {}
+	at sun.net.NetworkClient.doConnect(NetworkClient.java:178) ~[?:?] {}
+	at sun.net.www.http.HttpClient.openServer(HttpClient.java:541) ~[?:?] {}
+	at sun.net.www.http.HttpClient.openServer(HttpClient.java:646) ~[?:?] {}
+	at sun.net.www.protocol.https.HttpsClient.<init>(HttpsClient.java:267) ~[?:?] {}
+	at sun.net.www.protocol.https.HttpsClient.New(HttpsClient.java:381) ~[?:?] {}
+	at sun.net.www.protocol.https.AbstractDelegateHttpsURLConnection.getNewHttpClient(AbstractDelegateHttpsURLConnection.java:196) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.plainConnect0(HttpURLConnection.java:1310) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.plainConnect(HttpURLConnection.java:1151) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.connect(HttpURLConnection.java:1080) ~[?:?] {}
+	at sun.net.www.protocol.https.AbstractDelegateHttpsURLConnection.connect(AbstractDelegateHttpsURLConnection.java:181) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.getInputStream0(HttpURLConnection.java:1719) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.getInputStream(HttpURLConnection.java:1644) ~[?:?] {}
+	at sun.net.www.protocol.https.HttpsURLConnectionImpl.getInputStream(HttpsURLConnectionImpl.java:224) ~[?:?] {}
+	at com.mojang.authlib.HttpAuthenticationService.performGetRequest(HttpAuthenticationService.java:140) ~[authlib-4.0.43.jar%2379!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:96) ~[authlib-4.0.43.jar%2379!/:?] {}
+	... 9 more
+[06:13:03] [modloading-worker-0/INFO] [ne.mi.co.ForgeMod/FORGEMOD]: Forge mod loading, version 47.3.0, for MC 1.20.1 with MCP 20230612.114412
+[06:13:03] [modloading-worker-0/INFO] [ne.mi.co.MinecraftForge/FORGE]: MinecraftForge v47.3.0 Initialized
+[06:13:09] [Render thread/WARN] [minecraft/Pack]: Missing metadata in pack mod:salt287privateqa
+[06:13:11] [Render thread/INFO] [minecraft/ReloadableResourceManager]: Reloading ResourceManager: vanilla, mod_resources
+[06:13:12] [Worker-Main-1/INFO] [minecraft/UnihexProvider]: Found unifont_all_no_pua-15.0.06.hex, loading
+[06:13:12] [Forge Version Check/INFO] [ne.mi.fm.VersionChecker/]: [forge] Starting version check at https://files.minecraftforge.net/net/minecraftforge/forge/promotions_slim.json
+[06:13:13] [Forge Version Check/WARN] [ne.mi.fm.VersionChecker/]: Failed to process update information
+java.net.ConnectException: null
+	at jdk.internal.net.http.HttpClientImpl.send(HttpClientImpl.java:900) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientFacade.send(HttpClientFacade.java:133) ~[java.net.http:?] {}
+	at net.minecraftforge.fml.VersionChecker$1.openUrlString(VersionChecker.java:139) ~[fmlcore-1.20.1-47.3.0.jar%23153!/:?] {}
+	at net.minecraftforge.fml.VersionChecker$1.process(VersionChecker.java:177) ~[fmlcore-1.20.1-47.3.0.jar%23153!/:?] {}
+	at java.lang.Iterable.forEach(Iterable.java:75) ~[?:?] {}
+	at net.minecraftforge.fml.VersionChecker$1.run(VersionChecker.java:114) ~[fmlcore-1.20.1-47.3.0.jar%23153!/:?] {}
+Caused by: java.net.ConnectException
+	at jdk.internal.net.http.common.Utils.toConnectException(Utils.java:1107) ~[java.net.http:?] {}
+	at jdk.internal.net.http.PlainHttpConnection.connectAsync(PlainHttpConnection.java:203) ~[java.net.http:?] {}
+	at jdk.internal.net.http.AsyncSSLConnection.connectAsync(AsyncSSLConnection.java:56) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Http2Connection.createAsync(Http2Connection.java:450) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Http2ClientImpl.getConnectionFor(Http2ClientImpl.java:133) ~[java.net.http:?] {}
+	at jdk.internal.net.http.ExchangeImpl.get(ExchangeImpl.java:98) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.establishExchange(Exchange.java:374) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsyncImpl0(Exchange.java:567) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsyncImpl(Exchange.java:411) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsync(Exchange.java:403) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsyncImpl(MultiExchange.java:431) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.lambda$responseAsyncImpl$7(MultiExchange.java:473) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture.uniHandle(CompletableFuture.java:934) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.uniHandleStage(CompletableFuture.java:950) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.handle(CompletableFuture.java:2340) ~[?:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsyncImpl(MultiExchange.java:463) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.lambda$responseAsync0$2(MultiExchange.java:351) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture$UniCompose.tryFire(CompletableFuture.java:1150) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.postComplete(CompletableFuture.java:510) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1773) ~[?:?] {}
+	at jdk.internal.net.http.HttpClientImpl$DelegatingExecutor.execute(HttpClientImpl.java:174) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture.completeAsync(CompletableFuture.java:2673) ~[?:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsync(MultiExchange.java:304) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientImpl.sendAsync(HttpClientImpl.java:991) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientImpl.send(HttpClientImpl.java:878) ~[java.net.http:?] {}
+	... 5 more
+Caused by: java.nio.channels.UnresolvedAddressException
+	at sun.nio.ch.Net.checkAddress(Net.java:159) ~[?:?] {}
+	at sun.nio.ch.Net.checkAddress(Net.java:167) ~[?:?] {}
+	at sun.nio.ch.SocketChannelImpl.checkRemote(SocketChannelImpl.java:816) ~[?:?] {}
+	at sun.nio.ch.SocketChannelImpl.connect(SocketChannelImpl.java:839) ~[?:?] {}
+	at jdk.internal.net.http.PlainHttpConnection.lambda$connectAsync$0(PlainHttpConnection.java:187) ~[java.net.http:?] {}
+	at java.security.AccessController.doPrivileged(AccessController.java:569) ~[?:?] {}
+	at jdk.internal.net.http.PlainHttpConnection.connectAsync(PlainHttpConnection.java:189) ~[java.net.http:?] {}
+	at jdk.internal.net.http.AsyncSSLConnection.connectAsync(AsyncSSLConnection.java:56) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Http2Connection.createAsync(Http2Connection.java:450) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Http2ClientImpl.getConnectionFor(Http2ClientImpl.java:133) ~[java.net.http:?] {}
+	at jdk.internal.net.http.ExchangeImpl.get(ExchangeImpl.java:98) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.establishExchange(Exchange.java:374) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsyncImpl0(Exchange.java:567) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsyncImpl(Exchange.java:411) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsync(Exchange.java:403) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsyncImpl(MultiExchange.java:431) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.lambda$responseAsyncImpl$7(MultiExchange.java:473) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture.uniHandle(CompletableFuture.java:934) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.uniHandleStage(CompletableFuture.java:950) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.handle(CompletableFuture.java:2340) ~[?:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsyncImpl(MultiExchange.java:463) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.lambda$responseAsync0$2(MultiExchange.java:351) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture$UniCompose.tryFire(CompletableFuture.java:1150) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.postComplete(CompletableFuture.java:510) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1773) ~[?:?] {}
+	at jdk.internal.net.http.HttpClientImpl$DelegatingExecutor.execute(HttpClientImpl.java:174) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture.completeAsync(CompletableFuture.java:2673) ~[?:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsync(MultiExchange.java:304) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientImpl.sendAsync(HttpClientImpl.java:991) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientImpl.send(HttpClientImpl.java:878) ~[java.net.http:?] {}
+	... 5 more
+[06:13:32] [Render thread/WARN] [minecraft/SoundEngine]: Missing sound for event: minecraft:item.goat_horn.play
+[06:13:32] [Render thread/WARN] [minecraft/SoundEngine]: Missing sound for event: minecraft:entity.goat.screaming.horn_break
+[06:13:32] [Render thread/INFO] [mojang/Library]: OpenAL initialized on device Null Output
+[06:13:32] [Render thread/INFO] [minecraft/SoundEngine]: Sound engine started
+[06:13:32] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 1024x1024x4 minecraft:textures/atlas/blocks.png-atlas
+[06:13:32] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 256x256x4 minecraft:textures/atlas/signs.png-atlas
+[06:13:32] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 512x512x4 minecraft:textures/atlas/shield_patterns.png-atlas
+[06:13:32] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 512x512x4 minecraft:textures/atlas/banner_patterns.png-atlas
+[06:13:32] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 1024x1024x4 minecraft:textures/atlas/armor_trims.png-atlas
+[06:13:32] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 128x64x4 minecraft:textures/atlas/decorated_pot.png-atlas
+[06:13:32] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 256x256x4 minecraft:textures/atlas/chest.png-atlas
+[06:13:32] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 512x256x4 minecraft:textures/atlas/shulker_boxes.png-atlas
+[06:13:32] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 512x256x4 minecraft:textures/atlas/beds.png-atlas
+[06:13:33] [Render thread/WARN] [minecraft/ShaderInstance]: Shader rendertype_entity_translucent_emissive could not find sampler named Sampler2 in the specified shader program.
+[06:13:33] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 256x256x0 minecraft:textures/atlas/particles.png-atlas
+[06:13:33] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 256x256x0 minecraft:textures/atlas/paintings.png-atlas
+[06:13:33] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 256x128x0 minecraft:textures/atlas/mob_effects.png-atlas
+[06:14:48] [Render thread/WARN] [minecraft/Pack]: Missing metadata in pack mod:salt287privateqa
+[06:14:48] [Render thread/WARN] [minecraft/MinecraftServer]: Missing data pack mod:salt287privateqa
+[06:14:54] [Render thread/INFO] [minecraft/RecipeManager]: Loaded 7 recipes
+[06:14:54] [Render thread/INFO] [minecraft/AdvancementList]: Loaded 1421 advancements
+[06:14:54] [Server thread/INFO] [minecraft/IntegratedServer]: Starting integrated minecraft server version 1.20.1
+[06:14:54] [Server thread/INFO] [minecraft/MinecraftServer]: Generating keypair
+[06:14:55] [Server thread/INFO] [de.ri.wo.LocalUndergroundBiomes/]: Riftstrata local underground biome scope attached to vanilla Overworld
+[06:15:21] [Server thread/INFO] [minecraft/MinecraftServer]: Preparing start region for dimension minecraft:overworld
+[06:15:31] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: 准备生成区域中：0%
+[06:15:31] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: 准备生成区域中：0%
+[06:15:31] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: 准备生成区域中：0%
+[06:15:31] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: 准备生成区域中：0%
+[06:15:31] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: 准备生成区域中：0%
+[06:15:31] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: 准备生成区域中：0%
+[06:15:31] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: 准备生成区域中：0%
+[06:15:31] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: 准备生成区域中：0%
+[06:15:31] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: 准备生成区域中：0%
+[06:15:31] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: 准备生成区域中：0%
+[06:15:31] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: 准备生成区域中：0%
+[06:15:31] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: 准备生成区域中：0%
+[06:15:31] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: 准备生成区域中：0%
+[06:15:31] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: 准备生成区域中：0%
+[06:15:31] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: 准备生成区域中：0%
+[06:15:31] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: 准备生成区域中：0%
+[06:15:31] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: 准备生成区域中：0%
+[06:15:31] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: 准备生成区域中：0%
+[06:15:31] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: 准备生成区域中：0%
+[06:15:31] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: 准备生成区域中：0%
+[06:15:31] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: 准备生成区域中：0%
+[06:15:31] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: 准备生成区域中：0%
+[06:15:32] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: 准备生成区域中：0%
+[06:15:32] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: 准备生成区域中：0%
+[06:15:33] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: 准备生成区域中：0%
+[06:15:33] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: 准备生成区域中：0%
+[06:15:34] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: 准备生成区域中：0%
+[06:15:34] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: 准备生成区域中：0%
+[06:15:35] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: 准备生成区域中：0%
+[06:15:35] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: 准备生成区域中：0%
+[06:15:36] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: 准备生成区域中：0%
+[06:15:36] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: 准备生成区域中：0%
+[06:15:37] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: 准备生成区域中：0%
+[06:15:37] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: 准备生成区域中：0%
+[06:15:38] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: 准备生成区域中：0%
+[06:15:39] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: 准备生成区域中：0%
+[06:15:39] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: 准备生成区域中：17%
+[06:15:40] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Time elapsed: 19229 ms
+[06:15:40] [Server thread/INFO] [ne.mi.se.pe.PermissionAPI/]: Successfully initialized permission handler forge:default_handler
+[06:15:41] [Server thread/INFO] [minecraft/IntegratedServer]: Changing view distance to 4, from 10
+[06:15:41] [Server thread/INFO] [minecraft/IntegratedServer]: Changing simulation distance to 5, from 0
+[06:15:42] [Render thread/WARN] [io.ne.ut.in.SystemPropertyUtil/]: Unable to parse the boolean system property 'java.net.preferIPv6Addresses':system - using the default value: false
+[06:15:42] [Render thread/WARN] [io.ne.ut.in.MacAddressUtil/]: Failed to find a usable hardware address from the network interfaces; using random bytes: a6:e8:b4:90:e8:32:df:22
+[06:15:42] [Netty Local Client IO #0/INFO] [ne.mi.ne.NetworkHooks/]: Connected to a modded server.
+[06:15:43] [Server thread/INFO] [minecraft/PlayerList]: RiftstrataQA[local:E:609b0530] logged in with entity id 140 at (40.5, 200.0, 6.5)
+[06:15:44] [Server thread/INFO] [minecraft/MinecraftServer]: RiftstrataQA加入了游戏
+[06:15:44] [Render thread/WARN] [minecraft/ClientPacketListener]: Ignoring chat session from RiftstrataQA due to missing Services public key
+[06:15:44] [Worker-Main-1/WARN] [mojang/YggdrasilMinecraftSessionService]: Couldn't look up profile properties for com.mojang.authlib.GameProfile@20d04463[id=29553319-af1c-3b7e-bdd8-36de7bfa00a1,name=RiftstrataQA,properties={},legacy=false]
+com.mojang.authlib.exceptions.AuthenticationUnavailableException: Cannot contact authentication server
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:119) ~[authlib-4.0.43.jar%2379!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:91) ~[authlib-4.0.43.jar%2379!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilMinecraftSessionService.fillGameProfile(YggdrasilMinecraftSessionService.java:175) ~[authlib-4.0.43.jar%2379!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilMinecraftSessionService$1.load(YggdrasilMinecraftSessionService.java:51) ~[authlib-4.0.43.jar%2379!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilMinecraftSessionService$1.load(YggdrasilMinecraftSessionService.java:48) ~[authlib-4.0.43.jar%2379!/:?] {}
+	at com.google.common.cache.LocalCache$LoadingValueReference.loadFuture(LocalCache.java:3533) ~[guava-31.1-jre.jar%2377!/:?] {}
+	at com.google.common.cache.LocalCache$Segment.loadSync(LocalCache.java:2282) ~[guava-31.1-jre.jar%2377!/:?] {}
+	at com.google.common.cache.LocalCache$Segment.lockedGetOrLoad(LocalCache.java:2159) ~[guava-31.1-jre.jar%2377!/:?] {}
+	at com.google.common.cache.LocalCache$Segment.get(LocalCache.java:2049) ~[guava-31.1-jre.jar%2377!/:?] {}
+	at com.google.common.cache.LocalCache.get(LocalCache.java:3966) ~[guava-31.1-jre.jar%2377!/:?] {}
+	at com.google.common.cache.LocalCache.getOrLoad(LocalCache.java:3989) ~[guava-31.1-jre.jar%2377!/:?] {}
+	at com.google.common.cache.LocalCache$LocalLoadingCache.get(LocalCache.java:4950) ~[guava-31.1-jre.jar%2377!/:?] {}
+	at com.google.common.cache.LocalCache$LocalLoadingCache.getUnchecked(LocalCache.java:4956) ~[guava-31.1-jre.jar%2377!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilMinecraftSessionService.fillProfileProperties(YggdrasilMinecraftSessionService.java:149) ~[authlib-4.0.43.jar%2379!/:?] {}
+	at net.minecraft.client.Minecraft.m_91095_(Minecraft.java:2438) ~[client-1.20.1-20230612.114412-srg.jar%23152!/:?] {re:classloading,pl:accesstransformer:B,pl:runtimedistcleaner:A}
+	at net.minecraft.client.resources.SkinManager.m_118821_(SkinManager.java:107) ~[client-1.20.1-20230612.114412-srg.jar%23152!/:?] {re:classloading}
+	at java.util.concurrent.ForkJoinTask$RunnableExecuteAction.exec(ForkJoinTask.java:1395) ~[?:?] {}
+	at java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:373) ~[?:?] {}
+	at java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1182) ~[?:?] {}
+	at java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1655) ~[?:?] {}
+	at java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1622) ~[?:?] {}
+	at java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:165) ~[?:?] {}
+Caused by: java.net.UnknownHostException: sessionserver.mojang.com
+	at sun.nio.ch.NioSocketImpl.connect(NioSocketImpl.java:572) ~[?:?] {}
+	at java.net.SocksSocketImpl.connect(SocksSocketImpl.java:351) ~[?:?] {}
+	at java.net.Socket.connect(Socket.java:633) ~[?:?] {}
+	at sun.security.ssl.SSLSocketImpl.connect(SSLSocketImpl.java:304) ~[?:?] {}
+	at sun.net.NetworkClient.doConnect(NetworkClient.java:178) ~[?:?] {}
+	at sun.net.www.http.HttpClient.openServer(HttpClient.java:541) ~[?:?] {}
+	at sun.net.www.http.HttpClient.openServer(HttpClient.java:646) ~[?:?] {}
+	at sun.net.www.protocol.https.HttpsClient.<init>(HttpsClient.java:267) ~[?:?] {}
+	at sun.net.www.protocol.https.HttpsClient.New(HttpsClient.java:381) ~[?:?] {}
+	at sun.net.www.protocol.https.AbstractDelegateHttpsURLConnection.getNewHttpClient(AbstractDelegateHttpsURLConnection.java:196) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.plainConnect0(HttpURLConnection.java:1310) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.plainConnect(HttpURLConnection.java:1151) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.connect(HttpURLConnection.java:1080) ~[?:?] {}
+	at sun.net.www.protocol.https.AbstractDelegateHttpsURLConnection.connect(AbstractDelegateHttpsURLConnection.java:181) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.getInputStream0(HttpURLConnection.java:1719) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.getInputStream(HttpURLConnection.java:1644) ~[?:?] {}
+	at sun.net.www.protocol.https.HttpsURLConnectionImpl.getInputStream(HttpsURLConnectionImpl.java:224) ~[?:?] {}
+	at com.mojang.authlib.HttpAuthenticationService.performGetRequest(HttpAuthenticationService.java:140) ~[authlib-4.0.43.jar%2379!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:96) ~[authlib-4.0.43.jar%2379!/:?] {}
+	... 21 more
+[06:15:44] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 3861ms or 77 ticks behind
+[06:15:45] [Render thread/INFO] [minecraft/AdvancementList]: Loaded 121 advancements
+[06:15:58] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] 未知或不完整的命令。错误见下
+[06:15:58] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] <--[此处]
+[06:15:59] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] 未知或不完整的命令。错误见下
+[06:15:59] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] <--[此处]
+[06:16:01] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] 未知或不完整的命令。错误见下
+[06:16:01] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] <--[此处]
+[06:16:03] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] 未知或不完整的命令。错误见下
+[06:16:03] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] <--[此处]
+[06:16:04] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] 未知或不完整的命令。错误见下
+[06:16:04] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] <--[此处]
+[06:16:11] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 11343ms or 226 ticks behind
+[06:16:13] [Server thread/INFO] [minecraft/MinecraftServer]: [RiftstrataQA: 已成功填充143个方块]
+[06:16:13] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] 已成功填充143个方块
+[06:16:15] [Server thread/INFO] [minecraft/MinecraftServer]: [RiftstrataQA: 已更改位于50, 200, 53的方块]
+[06:16:15] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] 已更改位于50, 200, 53的方块
+[06:16:17] [Server thread/INFO] [minecraft/MinecraftServer]: [RiftstrataQA: 已将RiftstrataQA传送至50.500000, 200.000000, 50.500000]
+[06:16:17] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] 已将RiftstrataQA传送至50.500000, 200.000000, 50.500000
+SALT287_NATIVE STATE tick=73485 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=0 corrosion=0 main=riftstrata:blind_eye*1 off=- lit=true slots=[-:, -:, -:, -:] pair_mask=0 pair_left=0
+[06:16:19] [Render thread/INFO] [minecraft/AdvancementList]: Loaded 121 advancements
+[06:16:19] [Server thread/INFO] [minecraft/MinecraftServer]: [RiftstrataQA: 已移除玩家RiftstrataQA的9个物品]
+SALT287_NATIVE STATE tick=73514 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=0 corrosion=0 main=- off=- lit=true slots=[-:, -:, -:, -:] pair_mask=0 pair_left=0
+[06:16:20] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] 已移除玩家RiftstrataQA的9个物品
+[06:16:21] [Server thread/INFO] [minecraft/MinecraftServer]: [RiftstrataQA: 已用[蜡烛]替换RiftstrataQA的槽位]
+[06:16:21] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] 已用[蜡烛]替换RiftstrataQA的槽位
+SALT287_NATIVE STATE tick=73544 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=0 corrosion=0 main=minecraft:candle*2 off=- lit=true slots=[-:, -:, -:, -:] pair_mask=0 pair_left=0
+[06:16:29] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 3022ms or 60 ticks behind
+SALT287_NATIVE BLOCK tick=73694 pos=MutableBlockPos{x=50, y=200, z=53} hand=MAIN_HAND item=minecraft:candle*1 canceled=true result=CONSUME
+SALT287_NATIVE STATE tick=73695 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=0 corrosion=0 main=minecraft:candle*1 off=- lit=true slots=[minecraft:candle*1:candle, -:, -:, -:] pair_mask=0 pair_left=0
+SALT287_NATIVE BLOCK tick=73716 pos=MutableBlockPos{x=50, y=200, z=53} hand=MAIN_HAND item=- canceled=true result=CONSUME
+SALT287_NATIVE STATE tick=73717 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=0 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=0 pair_left=0
+[06:16:39] [Server thread/INFO] [minecraft/MinecraftServer]: [RiftstrataQA: 已用[圣盐瓶]替换RiftstrataQA的槽位]
+[06:16:39] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] 已用[圣盐瓶]替换RiftstrataQA的槽位
+SALT287_NATIVE STATE tick=73844 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=3 glass=0 corrosion=0 main=riftstrata:holy_salt_bottle*3 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=0 pair_left=0
+SALT287_NATIVE BLOCK tick=73863 pos=MutableBlockPos{x=50, y=200, z=53} hand=MAIN_HAND item=riftstrata:holy_salt_bottle*2 canceled=true result=CONSUME
+SALT287_NATIVE ITEM tick=73863 hand=MAIN_HAND item=riftstrata:holy_salt_bottle*2 canceled=false
+SALT287_NATIVE PROJECTILE_JOIN tick=73863 uuid=02c8e5fc-7af0-4fd9-8272-0ae8043a2dd7 owner=29553319-af1c-3b7e-bdd8-36de7bfa00a1 item=riftstrata:holy_salt_bottle*1 pos=(50.5, 201.52000000327826, 50.5)
+SALT287_NATIVE STATE tick=73864 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=1 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*1 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=900
+SALT287_NATIVE STATE tick=73865 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=1 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*1 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=899
+SALT287_NATIVE STATE tick=73866 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=1 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*1 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=898
+SALT287_NATIVE STATE tick=73867 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=1 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*1 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=897
+SALT287_NATIVE STATE tick=73868 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=1 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*1 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=896
+SALT287_NATIVE STATE tick=73869 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=1 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*1 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=895
+SALT287_NATIVE STATE tick=73870 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=1 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*1 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=894
+SALT287_NATIVE STATE tick=73871 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=1 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*1 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=893
+SALT287_NATIVE STATE tick=73872 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=1 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*1 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=892
+SALT287_NATIVE STATE tick=73873 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=1 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*1 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=891
+SALT287_NATIVE STATE tick=73874 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=1 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*1 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=890
+SALT287_NATIVE STATE tick=73875 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=1 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*1 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=889
+SALT287_NATIVE STATE tick=73876 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=1 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*1 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=888
+SALT287_NATIVE STATE tick=73877 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=1 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*1 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=887
+SALT287_NATIVE STATE tick=73878 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=1 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*1 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=886
+SALT287_NATIVE STATE tick=73879 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=1 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*1 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=885
+SALT287_NATIVE STATE tick=73880 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=1 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*1 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=884
+SALT287_NATIVE STATE tick=73881 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=1 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*1 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=883
+SALT287_NATIVE STATE tick=73882 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=1 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*1 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=882
+SALT287_NATIVE STATE tick=73883 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=1 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*1 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=881
+SALT287_NATIVE STATE tick=73884 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=1 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*1 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=880
+SALT287_NATIVE STATE tick=73885 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=1 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*1 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=879
+SALT287_NATIVE STATE tick=73886 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=1 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*1 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=878
+SALT287_NATIVE STATE tick=73887 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=1 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*1 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=877
+SALT287_NATIVE STATE tick=73888 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=1 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*1 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=876
+SALT287_NATIVE STATE tick=73889 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=1 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*1 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=875
+SALT287_NATIVE STATE tick=73890 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=1 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*1 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=874
+SALT287_NATIVE STATE tick=73891 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=1 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*1 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=873
+SALT287_NATIVE STATE tick=73892 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=1 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*1 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=872
+SALT287_NATIVE STATE tick=73893 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=1 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*1 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=871
+SALT287_NATIVE STATE tick=73894 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=1 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*1 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=870
+SALT287_NATIVE STATE tick=73895 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=1 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*1 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=869
+SALT287_NATIVE STATE tick=73896 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=1 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*1 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=868
+SALT287_NATIVE STATE tick=73897 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=1 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*1 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=867
+SALT287_NATIVE STATE tick=73898 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=1 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*1 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=866
+SALT287_NATIVE STATE tick=73899 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=1 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*1 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=865
+SALT287_NATIVE STATE tick=73900 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=1 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*1 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=864
+SALT287_NATIVE STATE tick=73901 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=1 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*1 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=863
+SALT287_NATIVE STATE tick=73902 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=1 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*1 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=862
+SALT287_NATIVE STATE tick=73903 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=1 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*1 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=861
+SALT287_NATIVE STATE tick=73904 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=1 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*1 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=860
+SALT287_NATIVE STATE tick=73905 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=1 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*1 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=859
+SALT287_NATIVE STATE tick=73906 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=1 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*1 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=858
+SALT287_NATIVE STATE tick=73907 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=1 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*1 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=857
+SALT287_NATIVE STATE tick=73908 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=1 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*1 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=856
+SALT287_NATIVE STATE tick=73909 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=1 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*1 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=855
+SALT287_NATIVE STATE tick=73910 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=1 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*1 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=854
+SALT287_NATIVE STATE tick=73911 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=1 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*1 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=853
+SALT287_NATIVE STATE tick=73912 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=1 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*1 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=852
+SALT287_NATIVE STATE tick=73913 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=1 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*1 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=851
+SALT287_NATIVE STATE tick=73914 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=1 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*1 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=850
+SALT287_NATIVE STATE tick=73915 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=1 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*1 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=849
+SALT287_NATIVE STATE tick=73916 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=1 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*1 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=848
+SALT287_NATIVE STATE tick=73917 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=1 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*1 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=847
+SALT287_NATIVE STATE tick=73918 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=1 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*1 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=846
+SALT287_NATIVE STATE tick=73919 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=1 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*1 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=845
+SALT287_NATIVE STATE tick=73920 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=1 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*1 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=844
+SALT287_NATIVE STATE tick=73921 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=1 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*1 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=843
+SALT287_NATIVE STATE tick=73922 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=1 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*1 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=842
+SALT287_NATIVE STATE tick=73923 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=1 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*1 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=841
+SALT287_NATIVE STATE tick=73924 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=1 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*1 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=840
+SALT287_NATIVE STATE tick=73925 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=1 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*1 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=839
+SALT287_NATIVE STATE tick=73926 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=1 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*1 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=838
+SALT287_NATIVE STATE tick=73927 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=1 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*1 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=837
+SALT287_NATIVE STATE tick=73928 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=1 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*1 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=836
+SALT287_NATIVE STATE tick=73929 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=1 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*1 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=835
+SALT287_NATIVE STATE tick=73930 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=1 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*1 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=834
+SALT287_NATIVE STATE tick=73931 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=1 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*1 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=833
+SALT287_NATIVE STATE tick=73932 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=1 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*1 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=832
+SALT287_NATIVE STATE tick=73933 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=1 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*1 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=831
+SALT287_NATIVE STATE tick=73934 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=1 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*1 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=830
+SALT287_NATIVE STATE tick=73935 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=1 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*1 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=829
+SALT287_NATIVE STATE tick=73936 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=1 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*1 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=828
+SALT287_NATIVE STATE tick=73937 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=1 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*1 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=827
+SALT287_NATIVE STATE tick=73938 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=1 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*1 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=826
+SALT287_NATIVE STATE tick=73939 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=1 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*1 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=825
+SALT287_NATIVE STATE tick=73940 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=1 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*1 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=824
+SALT287_NATIVE STATE tick=73941 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=1 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*1 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=823
+SALT287_NATIVE STATE tick=73942 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=1 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*1 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=822
+SALT287_NATIVE STATE tick=73943 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=1 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*1 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=821
+SALT287_NATIVE STATE tick=73944 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=1 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*1 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=820
+SALT287_NATIVE STATE tick=73945 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=1 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*1 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=819
+SALT287_NATIVE STATE tick=73946 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=1 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*1 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=818
+SALT287_NATIVE STATE tick=73947 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=1 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*1 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=817
+SALT287_NATIVE STATE tick=73948 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=1 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*1 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=816
+SALT287_NATIVE STATE tick=73949 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=1 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*1 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=815
+SALT287_NATIVE STATE tick=73950 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=1 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*1 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=814
+SALT287_NATIVE STATE tick=73951 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=1 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*1 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=813
+SALT287_NATIVE STATE tick=73952 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=1 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*1 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=812
+SALT287_NATIVE STATE tick=73953 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=1 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*1 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=811
+SALT287_NATIVE STATE tick=73954 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=1 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*1 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=810
+SALT287_NATIVE STATE tick=73955 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=1 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*1 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=809
+SALT287_NATIVE STATE tick=73956 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=1 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*1 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=808
+SALT287_NATIVE STATE tick=73957 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=1 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*1 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=807
+SALT287_NATIVE STATE tick=73958 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=1 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*1 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=806
+SALT287_NATIVE STATE tick=73959 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=1 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*1 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=805
+SALT287_NATIVE STATE tick=73960 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=1 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*1 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=804
+SALT287_NATIVE STATE tick=73961 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=1 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*1 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=803
+SALT287_NATIVE STATE tick=73962 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=1 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*1 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=802
+SALT287_NATIVE STATE tick=73963 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=1 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*1 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=801
+SALT287_NATIVE STATE tick=73964 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=1 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*1 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=800
+SALT287_NATIVE STATE tick=73965 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=1 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*1 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=799
+SALT287_NATIVE STATE tick=73966 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=1 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*1 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=798
+SALT287_NATIVE STATE tick=73967 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=1 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*1 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=797
+SALT287_NATIVE STATE tick=73968 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=1 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*1 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=796
+SALT287_NATIVE STATE tick=73969 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=1 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*1 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=795
+SALT287_NATIVE STATE tick=73970 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=1 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*1 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=794
+SALT287_NATIVE STATE tick=73971 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=1 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*1 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=793
+SALT287_NATIVE STATE tick=73972 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=1 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*1 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=792
+SALT287_NATIVE STATE tick=73973 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=1 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*1 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=791
+SALT287_NATIVE STATE tick=73974 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=1 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*1 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=790
+SALT287_NATIVE STATE tick=73975 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=1 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*1 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=789
+SALT287_NATIVE STATE tick=73976 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=1 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*1 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=788
+SALT287_NATIVE STATE tick=73977 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=1 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*1 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=787
+SALT287_NATIVE STATE tick=73978 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=1 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*1 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=786
+SALT287_NATIVE STATE tick=73979 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=1 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*1 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=785
+SALT287_NATIVE STATE tick=73980 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=1 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*1 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=784
+SALT287_NATIVE STATE tick=73981 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=1 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*1 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=783
+SALT287_NATIVE STATE tick=73982 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=1 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*1 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=782
+SALT287_NATIVE STATE tick=73983 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=1 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*1 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=781
+SALT287_NATIVE STATE tick=73984 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=1 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*1 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=780
+SALT287_NATIVE STATE tick=73985 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=1 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*1 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=779
+SALT287_NATIVE STATE tick=73986 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=1 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*1 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=778
+SALT287_NATIVE BLOCK tick=73986 pos=MutableBlockPos{x=50, y=200, z=53} hand=MAIN_HAND item=riftstrata:holy_salt_bottle*1 canceled=false result=PASS
+SALT287_NATIVE ITEM tick=73986 hand=MAIN_HAND item=riftstrata:holy_salt_bottle*1 canceled=false
+SALT287_NATIVE PROJECTILE_JOIN tick=73986 uuid=58aec805-008b-4edf-a4c2-454e32b9842f owner=29553319-af1c-3b7e-bdd8-36de7bfa00a1 item=riftstrata:holy_salt_bottle*1 pos=(50.5, 201.52000000327826, 50.5)
+SALT287_NATIVE STATE tick=73987 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=777
+SALT287_NATIVE STATE tick=73988 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=776
+SALT287_NATIVE STATE tick=73989 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=775
+SALT287_NATIVE STATE tick=73990 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=774
+SALT287_NATIVE STATE tick=73991 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=773
+SALT287_NATIVE STATE tick=73992 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=772
+SALT287_NATIVE STATE tick=73993 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=771
+SALT287_NATIVE STATE tick=73994 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=770
+SALT287_NATIVE STATE tick=73995 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=769
+SALT287_NATIVE STATE tick=73996 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=768
+SALT287_NATIVE STATE tick=73997 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=767
+SALT287_NATIVE STATE tick=73998 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=766
+SALT287_NATIVE STATE tick=73999 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=765
+SALT287_NATIVE STATE tick=74000 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=764
+SALT287_NATIVE STATE tick=74001 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=763
+SALT287_NATIVE STATE tick=74002 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=762
+SALT287_NATIVE STATE tick=74003 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=761
+SALT287_NATIVE STATE tick=74004 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=760
+SALT287_NATIVE STATE tick=74005 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=759
+SALT287_NATIVE STATE tick=74006 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=758
+SALT287_NATIVE STATE tick=74007 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=757
+SALT287_NATIVE STATE tick=74008 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=756
+SALT287_NATIVE STATE tick=74009 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=755
+SALT287_NATIVE STATE tick=74010 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=754
+SALT287_NATIVE STATE tick=74011 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=753
+SALT287_NATIVE STATE tick=74012 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=752
+SALT287_NATIVE STATE tick=74013 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=751
+SALT287_NATIVE STATE tick=74014 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=750
+SALT287_NATIVE STATE tick=74015 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=749
+SALT287_NATIVE STATE tick=74016 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=748
+SALT287_NATIVE STATE tick=74017 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=747
+SALT287_NATIVE STATE tick=74018 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=746
+SALT287_NATIVE STATE tick=74019 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=745
+SALT287_NATIVE STATE tick=74020 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=744
+SALT287_NATIVE STATE tick=74021 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=743
+SALT287_NATIVE STATE tick=74022 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=742
+SALT287_NATIVE STATE tick=74023 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=741
+SALT287_NATIVE STATE tick=74024 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=740
+SALT287_NATIVE STATE tick=74025 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=739
+SALT287_NATIVE STATE tick=74026 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=738
+SALT287_NATIVE STATE tick=74027 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=737
+SALT287_NATIVE STATE tick=74028 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=736
+SALT287_NATIVE STATE tick=74029 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=735
+SALT287_NATIVE STATE tick=74030 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=734
+SALT287_NATIVE STATE tick=74031 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=733
+SALT287_NATIVE STATE tick=74032 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=732
+SALT287_NATIVE STATE tick=74033 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=731
+SALT287_NATIVE STATE tick=74034 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=730
+SALT287_NATIVE STATE tick=74035 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=729
+SALT287_NATIVE STATE tick=74036 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=728
+SALT287_NATIVE STATE tick=74037 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=727
+SALT287_NATIVE STATE tick=74038 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=726
+SALT287_NATIVE STATE tick=74039 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=725
+SALT287_NATIVE STATE tick=74040 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=724
+SALT287_NATIVE STATE tick=74041 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=723
+SALT287_NATIVE STATE tick=74042 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=722
+SALT287_NATIVE STATE tick=74043 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=721
+SALT287_NATIVE STATE tick=74044 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=720
+SALT287_NATIVE STATE tick=74045 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=719
+SALT287_NATIVE STATE tick=74046 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=718
+SALT287_NATIVE STATE tick=74047 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=717
+SALT287_NATIVE STATE tick=74048 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=716
+SALT287_NATIVE STATE tick=74049 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=715
+SALT287_NATIVE STATE tick=74050 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=714
+SALT287_NATIVE STATE tick=74051 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=713
+SALT287_NATIVE STATE tick=74052 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=712
+SALT287_NATIVE STATE tick=74053 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=711
+SALT287_NATIVE STATE tick=74054 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=710
+SALT287_NATIVE STATE tick=74055 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=709
+SALT287_NATIVE STATE tick=74056 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=708
+SALT287_NATIVE STATE tick=74057 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=707
+SALT287_NATIVE STATE tick=74058 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=706
+SALT287_NATIVE STATE tick=74059 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=705
+SALT287_NATIVE STATE tick=74060 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=704
+SALT287_NATIVE STATE tick=74061 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=703
+SALT287_NATIVE STATE tick=74062 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=702
+SALT287_NATIVE STATE tick=74063 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=701
+SALT287_NATIVE STATE tick=74064 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=700
+SALT287_NATIVE STATE tick=74065 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=699
+SALT287_NATIVE STATE tick=74066 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=698
+SALT287_NATIVE STATE tick=74067 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=697
+SALT287_NATIVE STATE tick=74068 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=696
+SALT287_NATIVE STATE tick=74069 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=695
+SALT287_NATIVE STATE tick=74070 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=694
+SALT287_NATIVE STATE tick=74071 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=693
+SALT287_NATIVE STATE tick=74072 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=692
+SALT287_NATIVE STATE tick=74073 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=691
+SALT287_NATIVE STATE tick=74074 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=690
+SALT287_NATIVE STATE tick=74075 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=689
+SALT287_NATIVE STATE tick=74076 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=688
+SALT287_NATIVE STATE tick=74077 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=687
+SALT287_NATIVE STATE tick=74078 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=686
+SALT287_NATIVE STATE tick=74079 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=685
+SALT287_NATIVE STATE tick=74080 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=684
+SALT287_NATIVE STATE tick=74081 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=683
+SALT287_NATIVE STATE tick=74082 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=682
+SALT287_NATIVE STATE tick=74083 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=681
+SALT287_NATIVE STATE tick=74084 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=680
+SALT287_NATIVE STATE tick=74085 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=679
+SALT287_NATIVE STATE tick=74086 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=678
+SALT287_NATIVE STATE tick=74087 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=677
+SALT287_NATIVE STATE tick=74088 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=676
+SALT287_NATIVE STATE tick=74089 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=675
+SALT287_NATIVE STATE tick=74090 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=674
+SALT287_NATIVE STATE tick=74091 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=673
+SALT287_NATIVE STATE tick=74092 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=672
+SALT287_NATIVE STATE tick=74093 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=671
+SALT287_NATIVE STATE tick=74094 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=670
+SALT287_NATIVE STATE tick=74095 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=669
+SALT287_NATIVE STATE tick=74096 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=668
+SALT287_NATIVE STATE tick=74097 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=667
+SALT287_NATIVE STATE tick=74098 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=666
+SALT287_NATIVE STATE tick=74099 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=665
+SALT287_NATIVE STATE tick=74100 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=664
+SALT287_NATIVE STATE tick=74101 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=663
+SALT287_NATIVE STATE tick=74102 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=662
+SALT287_NATIVE STATE tick=74103 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=661
+SALT287_NATIVE STATE tick=74104 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=660
+SALT287_NATIVE STATE tick=74105 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=659
+SALT287_NATIVE STATE tick=74106 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=658
+SALT287_NATIVE STATE tick=74107 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=657
+SALT287_NATIVE STATE tick=74108 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=656
+SALT287_NATIVE STATE tick=74109 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=655
+SALT287_NATIVE STATE tick=74110 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=654
+SALT287_NATIVE STATE tick=74111 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=653
+SALT287_NATIVE STATE tick=74112 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=652
+SALT287_NATIVE STATE tick=74113 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=651
+SALT287_NATIVE STATE tick=74114 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=650
+SALT287_NATIVE STATE tick=74115 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=649
+SALT287_NATIVE STATE tick=74116 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=648
+SALT287_NATIVE STATE tick=74117 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=647
+SALT287_NATIVE STATE tick=74118 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=646
+SALT287_NATIVE STATE tick=74119 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=645
+SALT287_NATIVE STATE tick=74120 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=644
+SALT287_NATIVE STATE tick=74121 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=643
+SALT287_NATIVE STATE tick=74122 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=642
+SALT287_NATIVE STATE tick=74123 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=641
+SALT287_NATIVE STATE tick=74124 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=640
+SALT287_NATIVE STATE tick=74125 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=639
+SALT287_NATIVE STATE tick=74126 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=638
+SALT287_NATIVE STATE tick=74127 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=637
+SALT287_NATIVE STATE tick=74128 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=636
+SALT287_NATIVE STATE tick=74129 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=635
+SALT287_NATIVE STATE tick=74130 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=634
+SALT287_NATIVE STATE tick=74131 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=633
+SALT287_NATIVE STATE tick=74132 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=632
+SALT287_NATIVE STATE tick=74133 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=631
+SALT287_NATIVE STATE tick=74134 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=630
+SALT287_NATIVE STATE tick=74135 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=629
+SALT287_NATIVE STATE tick=74136 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=628
+SALT287_NATIVE STATE tick=74137 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=627
+SALT287_NATIVE STATE tick=74138 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=626
+SALT287_NATIVE STATE tick=74139 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=625
+SALT287_NATIVE STATE tick=74140 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=624
+SALT287_NATIVE STATE tick=74141 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=623
+SALT287_NATIVE STATE tick=74142 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=622
+SALT287_NATIVE STATE tick=74143 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=621
+SALT287_NATIVE STATE tick=74144 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=620
+SALT287_NATIVE STATE tick=74145 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=619
+SALT287_NATIVE STATE tick=74146 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=618
+SALT287_NATIVE STATE tick=74147 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=617
+SALT287_NATIVE STATE tick=74148 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=616
+SALT287_NATIVE STATE tick=74149 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=615
+SALT287_NATIVE STATE tick=74150 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=614
+SALT287_NATIVE STATE tick=74151 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=613
+SALT287_NATIVE STATE tick=74152 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=612
+SALT287_NATIVE STATE tick=74153 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=611
+SALT287_NATIVE STATE tick=74154 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=610
+SALT287_NATIVE STATE tick=74155 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=609
+SALT287_NATIVE STATE tick=74156 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=608
+SALT287_NATIVE STATE tick=74157 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=607
+SALT287_NATIVE STATE tick=74158 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=606
+SALT287_NATIVE STATE tick=74159 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=605
+SALT287_NATIVE STATE tick=74160 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=604
+SALT287_NATIVE STATE tick=74161 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=603
+SALT287_NATIVE STATE tick=74162 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=602
+SALT287_NATIVE STATE tick=74163 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=601
+SALT287_NATIVE STATE tick=74164 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=600
+SALT287_NATIVE STATE tick=74165 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=599
+SALT287_NATIVE STATE tick=74166 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=598
+SALT287_NATIVE STATE tick=74167 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=597
+SALT287_NATIVE STATE tick=74168 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=596
+SALT287_NATIVE STATE tick=74169 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=595
+SALT287_NATIVE STATE tick=74170 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=594
+SALT287_NATIVE STATE tick=74171 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=593
+SALT287_NATIVE STATE tick=74172 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=592
+SALT287_NATIVE STATE tick=74173 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=591
+SALT287_NATIVE STATE tick=74174 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=590
+SALT287_NATIVE STATE tick=74175 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=589
+SALT287_NATIVE STATE tick=74176 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=588
+SALT287_NATIVE STATE tick=74177 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=587
+SALT287_NATIVE STATE tick=74178 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=586
+SALT287_NATIVE STATE tick=74179 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=585
+SALT287_NATIVE STATE tick=74180 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=584
+SALT287_NATIVE STATE tick=74181 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=583
+SALT287_NATIVE STATE tick=74182 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=582
+SALT287_NATIVE STATE tick=74183 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=581
+SALT287_NATIVE STATE tick=74184 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=580
+SALT287_NATIVE STATE tick=74185 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=579
+SALT287_NATIVE STATE tick=74186 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=578
+SALT287_NATIVE STATE tick=74187 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=577
+SALT287_NATIVE STATE tick=74188 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=576
+SALT287_NATIVE STATE tick=74189 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=575
+SALT287_NATIVE STATE tick=74190 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=574
+SALT287_NATIVE STATE tick=74191 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=573
+SALT287_NATIVE STATE tick=74192 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=572
+SALT287_NATIVE STATE tick=74193 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=571
+SALT287_NATIVE STATE tick=74194 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=570
+SALT287_NATIVE STATE tick=74195 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=569
+SALT287_NATIVE STATE tick=74196 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=568
+SALT287_NATIVE STATE tick=74197 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=567
+SALT287_NATIVE STATE tick=74198 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=566
+SALT287_NATIVE STATE tick=74199 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=565
+SALT287_NATIVE STATE tick=74200 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=564
+SALT287_NATIVE STATE tick=74201 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=563
+SALT287_NATIVE STATE tick=74202 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=562
+SALT287_NATIVE STATE tick=74203 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=561
+SALT287_NATIVE STATE tick=74204 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=560
+SALT287_NATIVE STATE tick=74205 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=559
+SALT287_NATIVE STATE tick=74206 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=558
+SALT287_NATIVE STATE tick=74207 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=557
+SALT287_NATIVE STATE tick=74208 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=556
+SALT287_NATIVE STATE tick=74209 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=555
+SALT287_NATIVE STATE tick=74210 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=554
+SALT287_NATIVE STATE tick=74211 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=553
+SALT287_NATIVE STATE tick=74212 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=552
+SALT287_NATIVE STATE tick=74213 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=551
+SALT287_NATIVE STATE tick=74214 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=550
+SALT287_NATIVE STATE tick=74215 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=549
+SALT287_NATIVE STATE tick=74216 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=548
+SALT287_NATIVE STATE tick=74217 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=547
+SALT287_NATIVE STATE tick=74218 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=546
+SALT287_NATIVE STATE tick=74219 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=545
+SALT287_NATIVE STATE tick=74220 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=544
+SALT287_NATIVE STATE tick=74221 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=543
+SALT287_NATIVE STATE tick=74222 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=542
+SALT287_NATIVE STATE tick=74223 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=541
+SALT287_NATIVE STATE tick=74224 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=540
+SALT287_NATIVE STATE tick=74225 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=539
+SALT287_NATIVE STATE tick=74226 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=538
+SALT287_NATIVE STATE tick=74227 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=537
+SALT287_NATIVE STATE tick=74228 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=536
+SALT287_NATIVE STATE tick=74229 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=535
+SALT287_NATIVE STATE tick=74230 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=534
+SALT287_NATIVE STATE tick=74231 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=533
+SALT287_NATIVE STATE tick=74232 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=532
+SALT287_NATIVE STATE tick=74233 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=531
+SALT287_NATIVE STATE tick=74234 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=530
+SALT287_NATIVE STATE tick=74235 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=529
+SALT287_NATIVE STATE tick=74236 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=528
+SALT287_NATIVE STATE tick=74237 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=527
+SALT287_NATIVE STATE tick=74238 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=526
+SALT287_NATIVE STATE tick=74239 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=525
+SALT287_NATIVE STATE tick=74240 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=524
+SALT287_NATIVE STATE tick=74241 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=523
+SALT287_NATIVE STATE tick=74242 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=522
+SALT287_NATIVE STATE tick=74243 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=521
+SALT287_NATIVE STATE tick=74244 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=520
+SALT287_NATIVE STATE tick=74245 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=519
+SALT287_NATIVE STATE tick=74246 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=518
+SALT287_NATIVE STATE tick=74247 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=517
+SALT287_NATIVE STATE tick=74248 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=516
+SALT287_NATIVE STATE tick=74249 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=515
+SALT287_NATIVE STATE tick=74250 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=514
+SALT287_NATIVE STATE tick=74251 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=513
+SALT287_NATIVE STATE tick=74252 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=512
+SALT287_NATIVE STATE tick=74253 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=511
+SALT287_NATIVE STATE tick=74254 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=510
+SALT287_NATIVE STATE tick=74255 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=509
+SALT287_NATIVE STATE tick=74256 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=508
+SALT287_NATIVE STATE tick=74257 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=507
+SALT287_NATIVE STATE tick=74258 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=506
+SALT287_NATIVE STATE tick=74259 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=505
+SALT287_NATIVE STATE tick=74260 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=504
+SALT287_NATIVE STATE tick=74261 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=503
+SALT287_NATIVE STATE tick=74262 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=502
+SALT287_NATIVE STATE tick=74263 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=0 glass=1 corrosion=0 main=- off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=501
+[06:16:59] [Server thread/INFO] [minecraft/MinecraftServer]: [RiftstrataQA: 已用[圣盐瓶]替换RiftstrataQA的槽位]
+[06:16:59] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] 已用[圣盐瓶]替换RiftstrataQA的槽位
+SALT287_NATIVE STATE tick=74264 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=2 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*2 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=500
+SALT287_NATIVE STATE tick=74265 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=2 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*2 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=499
+SALT287_NATIVE STATE tick=74266 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=2 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*2 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=498
+SALT287_NATIVE STATE tick=74267 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=2 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*2 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=497
+SALT287_NATIVE STATE tick=74268 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=2 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*2 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=496
+SALT287_NATIVE STATE tick=74269 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=2 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*2 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=495
+SALT287_NATIVE STATE tick=74270 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=2 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*2 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=494
+SALT287_NATIVE STATE tick=74271 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=2 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*2 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=493
+SALT287_NATIVE STATE tick=74272 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=2 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*2 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=492
+SALT287_NATIVE STATE tick=74273 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=2 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*2 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=491
+SALT287_NATIVE STATE tick=74274 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=2 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*2 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=490
+SALT287_NATIVE STATE tick=74275 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=2 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*2 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=489
+SALT287_NATIVE STATE tick=74276 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=2 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*2 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=488
+SALT287_NATIVE STATE tick=74277 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=2 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*2 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=487
+SALT287_NATIVE STATE tick=74278 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=2 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*2 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=486
+SALT287_NATIVE STATE tick=74279 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=2 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*2 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=485
+SALT287_NATIVE STATE tick=74280 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=2 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*2 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=484
+SALT287_NATIVE STATE tick=74281 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=2 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*2 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=483
+SALT287_NATIVE STATE tick=74282 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=2 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*2 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=482
+SALT287_NATIVE STATE tick=74283 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=2 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*2 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=481
+SALT287_NATIVE STATE tick=74284 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=2 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*2 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=480
+SALT287_NATIVE STATE tick=74285 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=2 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*2 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=479
+SALT287_NATIVE STATE tick=74286 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=2 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*2 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=478
+SALT287_NATIVE STATE tick=74287 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=2 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*2 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=477
+SALT287_NATIVE STATE tick=74288 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=2 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*2 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=476
+SALT287_NATIVE STATE tick=74289 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=2 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*2 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=475
+SALT287_NATIVE STATE tick=74290 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=2 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*2 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=474
+SALT287_NATIVE STATE tick=74291 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=2 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*2 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=473
+[06:17:00] [Server thread/INFO] [minecraft/MinecraftServer]: [RiftstrataQA: 已将RiftstrataQA传送至50.500000, 200.000000, 50.500000]
+SALT287_NATIVE STATE tick=74292 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=2 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*2 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=472
+[06:17:00] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] 已将RiftstrataQA传送至50.500000, 200.000000, 50.500000
+SALT287_NATIVE STATE tick=74293 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=2 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*2 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=471
+SALT287_NATIVE STATE tick=74294 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=2 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*2 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=470
+SALT287_NATIVE STATE tick=74295 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=2 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*2 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=469
+SALT287_NATIVE STATE tick=74296 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=2 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*2 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=468
+SALT287_NATIVE STATE tick=74297 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=2 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*2 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=467
+SALT287_NATIVE STATE tick=74298 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=2 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*2 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=466
+SALT287_NATIVE STATE tick=74299 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=2 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*2 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=465
+SALT287_NATIVE STATE tick=74300 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=2 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*2 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=464
+SALT287_NATIVE STATE tick=74301 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=2 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*2 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=463
+SALT287_NATIVE STATE tick=74302 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=2 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*2 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=462
+SALT287_NATIVE STATE tick=74303 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=2 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*2 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=461
+SALT287_NATIVE STATE tick=74304 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=2 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*2 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=460
+SALT287_NATIVE ITEM tick=74304 hand=MAIN_HAND item=riftstrata:holy_salt_bottle*2 canceled=false
+SALT287_NATIVE PROJECTILE_JOIN tick=74304 uuid=b7ed8661-2ec5-4fdd-bde7-c6a384e97822 owner=29553319-af1c-3b7e-bdd8-36de7bfa00a1 item=riftstrata:holy_salt_bottle*1 pos=(50.5, 201.52000000327826, 50.5)
+SALT287_NATIVE STATE tick=74305 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=1 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*1 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=459
+SALT287_NATIVE STATE tick=74306 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=1 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*1 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=458
+SALT287_NATIVE STATE tick=74307 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=1 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*1 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=457
+SALT287_NATIVE STATE tick=74308 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=1 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*1 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=456
+SALT287_NATIVE STATE tick=74309 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=1 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*1 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=455
+SALT287_NATIVE STATE tick=74310 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=1 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*1 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=454
+SALT287_NATIVE STATE tick=74311 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=1 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*1 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=453
+SALT287_NATIVE STATE tick=74312 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=1 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*1 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=452
+SALT287_NATIVE STATE tick=74313 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=1 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*1 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=451
+SALT287_NATIVE STATE tick=74314 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=1 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*1 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=450
+SALT287_NATIVE STATE tick=74315 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=1 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*1 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=449
+SALT287_NATIVE STATE tick=74316 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=1 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*1 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=448
+SALT287_NATIVE STATE tick=74317 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=1 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*1 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=447
+SALT287_NATIVE STATE tick=74318 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=1 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*1 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=446
+SALT287_NATIVE STATE tick=74319 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=1 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*1 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=445
+SALT287_NATIVE STATE tick=74320 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=1 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*1 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=444
+SALT287_NATIVE STATE tick=74321 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=1 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*1 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=443
+SALT287_NATIVE STATE tick=74322 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=1 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*1 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=442
+SALT287_NATIVE STATE tick=74323 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=1 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*1 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=441
+SALT287_NATIVE STATE tick=74324 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=1 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*1 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=440
+SALT287_NATIVE STATE tick=74325 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=1 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*1 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=439
+SALT287_NATIVE STATE tick=74326 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=1 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*1 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=438
+SALT287_NATIVE STATE tick=74327 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=1 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*1 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=437
+SALT287_NATIVE STATE tick=74328 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=1 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*1 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=436
+SALT287_NATIVE STATE tick=74329 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=1 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*1 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=435
+SALT287_NATIVE STATE tick=74330 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=1 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*1 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=434
+SALT287_NATIVE STATE tick=74331 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=1 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*1 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=433
+SALT287_NATIVE STATE tick=74332 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=1 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*1 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=432
+SALT287_NATIVE STATE tick=74333 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=1 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*1 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=431
+SALT287_NATIVE STATE tick=74334 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=1 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*1 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=430
+SALT287_NATIVE STATE tick=74335 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=1 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*1 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=429
+SALT287_NATIVE STATE tick=74336 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=1 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*1 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=428
+SALT287_NATIVE STATE tick=74337 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=1 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*1 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=427
+SALT287_NATIVE STATE tick=74338 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=1 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*1 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=426
+SALT287_NATIVE STATE tick=74339 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=1 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*1 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=425
+SALT287_NATIVE STATE tick=74340 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=1 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*1 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=424
+SALT287_NATIVE STATE tick=74341 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=1 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*1 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=423
+SALT287_NATIVE STATE tick=74342 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=1 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*1 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=422
+SALT287_NATIVE STATE tick=74343 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=1 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*1 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=421
+SALT287_NATIVE STATE tick=74344 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=1 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*1 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=420
+SALT287_NATIVE STATE tick=74345 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=1 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*1 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=419
+SALT287_NATIVE STATE tick=74346 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=1 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*1 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=418
+SALT287_NATIVE STATE tick=74347 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=1 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*1 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=417
+SALT287_NATIVE STATE tick=74348 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=1 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*1 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=416
+SALT287_NATIVE STATE tick=74349 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=1 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*1 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=415
+SALT287_NATIVE STATE tick=74350 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=1 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*1 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=414
+SALT287_NATIVE STATE tick=74351 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=1 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*1 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=413
+SALT287_NATIVE STATE tick=74352 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=1 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*1 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=412
+SALT287_NATIVE STATE tick=74353 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=1 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*1 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=411
+SALT287_NATIVE STATE tick=74354 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=1 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*1 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=410
+[06:17:04] [Server thread/INFO] [minecraft/IntegratedServer]: Saving and pausing game...
+[06:17:04] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[GUI sequence synthetic]'/minecraft:overworld
+[06:17:06] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[GUI sequence synthetic]'/minecraft:the_nether
+[06:17:06] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[GUI sequence synthetic]'/riftstrata:far_rift
+[06:17:06] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[GUI sequence synthetic]'/minecraft:the_end
+[06:17:06] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 2282ms or 45 ticks behind
+SALT287_NATIVE STATE tick=74355 actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 salt=1 glass=1 corrosion=0 main=riftstrata:holy_salt_bottle*1 off=- lit=true slots=[minecraft:candle*1:candle, minecraft:candle*1:candle, -:, -:] pair_mask=3 pair_left=409
+[06:17:13] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: RiftstrataQA lost connection: 连接中断
+[06:17:13] [Server thread/INFO] [minecraft/MinecraftServer]: RiftstrataQA退出了游戏
+[06:17:13] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: Stopping singleplayer server as player logged out
+[06:17:13] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[06:17:13] [Server thread/INFO] [minecraft/MinecraftServer]: Saving players
+[06:17:13] [Server thread/INFO] [minecraft/MinecraftServer]: Saving worlds
+[06:17:15] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[GUI sequence synthetic]'/minecraft:overworld
+[06:17:15] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[GUI sequence synthetic]'/minecraft:the_nether
+[06:17:15] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[GUI sequence synthetic]'/riftstrata:far_rift
+[06:17:15] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[GUI sequence synthetic]'/minecraft:the_end
+[06:17:15] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (Salt280Synthetic): All chunks are saved
+[06:17:15] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[06:17:15] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (far_rift): All chunks are saved
+[06:17:15] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[06:17:15] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+[06:17:28] [Render thread/INFO] [minecraft/Minecraft]: Stopping!

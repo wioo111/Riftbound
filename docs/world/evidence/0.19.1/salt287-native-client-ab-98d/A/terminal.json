@@ -1,0 +1,25 @@
+{
+  "raw_sha": "d7f5c98ad8e1120d72cb242a27bba4bda7d8c7d20dca281b0d20a6d2c606426e",
+  "base_sha": "98d39e2041c4a04246d5f798509b02368908c4570f542639f077497a3e99ff19",
+  "observer_sha": "423fa6a3f87a3d53afed111fb938033a8c2c54ebba2560db96ba312e1f94cf19",
+  "java_exit": 0,
+  "driver_result": "java exit 0; isolated Xorg/test client terminated",
+  "native_shutdown": [
+    "[06:17:15] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved",
+    "[06:17:28] [Render thread/INFO] [minecraft/Minecraft]: Stopping!"
+  ],
+  "first_click_tick": 73863,
+  "first_press": {
+    "before": 3,
+    "after": 1,
+    "returned_glass": 1,
+    "projectile": "02c8e5fc-7af0-4fd9-8272-0ae8043a2dd7"
+  },
+  "repeat_click_tick": 73986,
+  "repeat_press": {
+    "before": 1,
+    "after": 0,
+    "projectile": "58aec805-008b-4edf-a4c2-454e32b9842f"
+  },
+  "ordinary_air_tick": 74304
+}

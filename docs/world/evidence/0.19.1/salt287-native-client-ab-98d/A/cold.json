@@ -1,0 +1,75 @@
+{
+  "actor": [
+    693449497,
+    -1357104258,
+    -1109903650,
+    2079981729
+  ],
+  "inventory": [
+    {
+      "Slot": 0,
+      "id": "riftstrata:holy_salt_bottle",
+      "Count": 1
+    },
+    {
+      "Slot": 1,
+      "id": "minecraft:glass_bottle",
+      "Count": 1
+    }
+  ],
+  "position": [
+    50.5,
+    200.0,
+    50.5
+  ],
+  "campfire": {
+    "ForgeData": {
+      "riftstrata_soul_rites": {
+        "pair_left": 408,
+        "pair_born": 73863,
+        "s0": {
+          "left": 0,
+          "rite": "candle",
+          "born": 73694
+        },
+        "pair_mask": 3,
+        "s1": {
+          "left": 0,
+          "rite": "candle",
+          "born": 73716
+        }
+      }
+    },
+    "keepPacked": 0,
+    "x": 50,
+    "y": 200,
+    "Items": [
+      {
+        "Slot": 0,
+        "id": "minecraft:candle",
+        "Count": 1
+      },
+      {
+        "Slot": 1,
+        "id": "minecraft:candle",
+        "Count": 1
+      }
+    ],
+    "z": 53,
+    "CookingTimes": [
+      661,
+      639,
+      0,
+      0
+    ],
+    "CookingTotalTimes": [
+      2000000000,
+      2000000000,
+      0,
+      0
+    ],
+    "id": "minecraft:campfire"
+  },
+  "same_world": "GUI sequence synthetic",
+  "forced": []
+}
