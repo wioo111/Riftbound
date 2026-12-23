@@ -161,10 +161,12 @@ public class RiftRay extends Monster implements GeoEntity, dev.riftstrata.Arriva
     }
 
     @Override public void die(DamageSource damage) {
+        boolean firstDeath = !dead;
+        super.die(damage);
+        if (!firstDeath || !dead) return;
         recall();
         setAction(RayAction.CRUISE,0);
         lock(Vec3.ZERO);
-        super.die(damage);
     }
 
     @Override public void onRemovedFromWorld() {

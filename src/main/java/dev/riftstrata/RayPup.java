@@ -54,10 +54,12 @@ public final class RayPup extends RiftRay {
     }
 
     @Override public void die(net.minecraft.world.damagesource.DamageSource source) {
+        boolean firstDeath = !dead;
+        super.die(source);
+        if (!firstDeath || !dead) return;
         if (owner!=null && level() instanceof ServerLevel world && world.getEntity(owner) instanceof RiftRay r
                 && r.owns(getUUID()) && r.action()==RayAction.WEAVE)
             r.opened(r.opened() | (side<0?1:2));
-        super.die(source);
     }
 
     @Override public void onRemovedFromWorld() {
