@@ -1,0 +1,286 @@
+2026-12-22 20:01:35,857 main WARN Advanced terminal features are not available in this environment
+[20:01:36] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeserver, --fml.forgeVersion, 47.3.0, --fml.mcVersion, 1.20.1, --fml.forgeGroup, net.minecraftforge, --fml.mcpVersion, 20230612.114412, nogui]
+[20:01:36] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher 10.0.9+10.0.9+main.dcd20f30 starting: java version 17.0.21.1 by Eclipse Adoptium; OS Linux arch amd64 version 6.18.64
+[20:01:36] [main/WARN] [ne.mi.fm.lo.FMLConfig/CORE]: Configuration file /workspace/scratch/8b668d397669/qa-wildweapon258-rest/run/config/fml.toml is not correct. Correcting
+[20:01:36] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowSkipGLVersions] was corrected from null to []
+[20:01:36] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowSquir] was corrected from null to false
+[20:01:36] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowShowCPU] was corrected from null to false
+[20:01:36] [main/INFO] [ne.mi.fm.lo.ImmediateWindowHandler/]: ImmediateWindowProvider not loading because launch target is forgeserver
+[20:01:36] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.5 Source=union:/workspace/scratch/8b668d397669/qa-wildweapon258-rest/run/libraries/org/spongepowered/mixin/0.8.5/mixin-0.8.5.jar%2365!/ Service=ModLauncher Env=SERVER
+[20:01:37] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /workspace/scratch/8b668d397669/qa-wildweapon258-rest/run/libraries/net/minecraftforge/fmlcore/1.20.1-47.3.0/fmlcore-1.20.1-47.3.0.jar is missing mods.toml file
+[20:01:37] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /workspace/scratch/8b668d397669/qa-wildweapon258-rest/run/libraries/net/minecraftforge/javafmllanguage/1.20.1-47.3.0/javafmllanguage-1.20.1-47.3.0.jar is missing mods.toml file
+[20:01:37] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /workspace/scratch/8b668d397669/qa-wildweapon258-rest/run/libraries/net/minecraftforge/lowcodelanguage/1.20.1-47.3.0/lowcodelanguage-1.20.1-47.3.0.jar is missing mods.toml file
+[20:01:37] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /workspace/scratch/8b668d397669/qa-wildweapon258-rest/run/libraries/net/minecraftforge/mclanguage/1.20.1-47.3.0/mclanguage-1.20.1-47.3.0.jar is missing mods.toml file
+[20:01:37] [main/INFO] [ne.mi.fm.lo.mo.JarInJarDependencyLocator/]: Found 2 dependencies adding them to mods collection
+[20:01:40] [main/INFO] [mixin/]: Compatibility level set to JAVA_17
+[20:01:40] [main/INFO] [cp.mo.mo.LaunchServiceHandler/MODLAUNCHER]: Launching target 'forgeserver' with arguments [nogui]
+[20:01:52] [modloading-worker-0/INFO] [ne.mi.co.ForgeMod/FORGEMOD]: Forge mod loading, version 47.3.0, for MC 1.20.1 with MCP 20230612.114412
+[20:01:52] [modloading-worker-0/INFO] [ne.mi.co.MinecraftForge/FORGE]: MinecraftForge v47.3.0 Initialized
+[20:01:58] [Forge Version Check/INFO] [ne.mi.fm.VersionChecker/]: [forge] Starting version check at https://files.minecraftforge.net/net/minecraftforge/forge/promotions_slim.json
+[20:01:58] [Forge Version Check/WARN] [ne.mi.fm.VersionChecker/]: Failed to process update information
+java.net.ConnectException: null
+	at jdk.internal.net.http.HttpClientImpl.send(HttpClientImpl.java:900) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientFacade.send(HttpClientFacade.java:133) ~[java.net.http:?] {}
+	at net.minecraftforge.fml.VersionChecker$1.openUrlString(VersionChecker.java:139) ~[fmlcore-1.20.1-47.3.0.jar%23106!/:?] {}
+	at net.minecraftforge.fml.VersionChecker$1.process(VersionChecker.java:177) ~[fmlcore-1.20.1-47.3.0.jar%23106!/:?] {}
+	at java.lang.Iterable.forEach(Iterable.java:75) ~[?:?] {}
+	at net.minecraftforge.fml.VersionChecker$1.run(VersionChecker.java:114) ~[fmlcore-1.20.1-47.3.0.jar%23106!/:?] {}
+Caused by: java.net.ConnectException
+	at jdk.internal.net.http.common.Utils.toConnectException(Utils.java:1107) ~[java.net.http:?] {}
+	at jdk.internal.net.http.PlainHttpConnection.connectAsync(PlainHttpConnection.java:203) ~[java.net.http:?] {}
+	at jdk.internal.net.http.AsyncSSLConnection.connectAsync(AsyncSSLConnection.java:56) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Http2Connection.createAsync(Http2Connection.java:450) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Http2ClientImpl.getConnectionFor(Http2ClientImpl.java:133) ~[java.net.http:?] {}
+	at jdk.internal.net.http.ExchangeImpl.get(ExchangeImpl.java:98) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.establishExchange(Exchange.java:374) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsyncImpl0(Exchange.java:567) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsyncImpl(Exchange.java:411) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsync(Exchange.java:403) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsyncImpl(MultiExchange.java:431) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.lambda$responseAsyncImpl$7(MultiExchange.java:473) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture.uniHandle(CompletableFuture.java:934) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.uniHandleStage(CompletableFuture.java:950) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.handle(CompletableFuture.java:2340) ~[?:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsyncImpl(MultiExchange.java:463) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.lambda$responseAsync0$2(MultiExchange.java:351) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture$UniCompose.tryFire(CompletableFuture.java:1150) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.postComplete(CompletableFuture.java:510) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1773) ~[?:?] {}
+	at jdk.internal.net.http.HttpClientImpl$DelegatingExecutor.execute(HttpClientImpl.java:174) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture.completeAsync(CompletableFuture.java:2673) ~[?:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsync(MultiExchange.java:304) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientImpl.sendAsync(HttpClientImpl.java:991) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientImpl.send(HttpClientImpl.java:878) ~[java.net.http:?] {}
+	... 5 more
+Caused by: java.nio.channels.UnresolvedAddressException
+	at sun.nio.ch.Net.checkAddress(Net.java:159) ~[?:?] {}
+	at sun.nio.ch.Net.checkAddress(Net.java:167) ~[?:?] {}
+	at sun.nio.ch.SocketChannelImpl.checkRemote(SocketChannelImpl.java:816) ~[?:?] {}
+	at sun.nio.ch.SocketChannelImpl.connect(SocketChannelImpl.java:839) ~[?:?] {}
+	at jdk.internal.net.http.PlainHttpConnection.lambda$connectAsync$0(PlainHttpConnection.java:187) ~[java.net.http:?] {}
+	at java.security.AccessController.doPrivileged(AccessController.java:569) ~[?:?] {}
+	at jdk.internal.net.http.PlainHttpConnection.connectAsync(PlainHttpConnection.java:189) ~[java.net.http:?] {}
+	at jdk.internal.net.http.AsyncSSLConnection.connectAsync(AsyncSSLConnection.java:56) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Http2Connection.createAsync(Http2Connection.java:450) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Http2ClientImpl.getConnectionFor(Http2ClientImpl.java:133) ~[java.net.http:?] {}
+	at jdk.internal.net.http.ExchangeImpl.get(ExchangeImpl.java:98) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.establishExchange(Exchange.java:374) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsyncImpl0(Exchange.java:567) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsyncImpl(Exchange.java:411) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsync(Exchange.java:403) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsyncImpl(MultiExchange.java:431) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.lambda$responseAsyncImpl$7(MultiExchange.java:473) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture.uniHandle(CompletableFuture.java:934) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.uniHandleStage(CompletableFuture.java:950) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.handle(CompletableFuture.java:2340) ~[?:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsyncImpl(MultiExchange.java:463) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.lambda$responseAsync0$2(MultiExchange.java:351) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture$UniCompose.tryFire(CompletableFuture.java:1150) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.postComplete(CompletableFuture.java:510) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1773) ~[?:?] {}
+	at jdk.internal.net.http.HttpClientImpl$DelegatingExecutor.execute(HttpClientImpl.java:174) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture.completeAsync(CompletableFuture.java:2673) ~[?:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsync(MultiExchange.java:304) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientImpl.sendAsync(HttpClientImpl.java:991) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientImpl.send(HttpClientImpl.java:878) ~[java.net.http:?] {}
+	... 5 more
+[20:02:02] [main/INFO] [mojang/YggdrasilAuthenticationService]: Environment: authHost='https://authserver.mojang.com', accountsHost='https://api.mojang.com', sessionHost='https://sessionserver.mojang.com', servicesHost='https://api.minecraftservices.com', name='PROD'
+[20:02:02] [Yggdrasil Key Fetcher/ERROR] [mojang/YggdrasilServicesKeyInfo]: Failed to request yggdrasil public key
+com.mojang.authlib.exceptions.AuthenticationUnavailableException: Cannot contact authentication server
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:119) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:91) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilServicesKeyInfo.fetch(YggdrasilServicesKeyInfo.java:94) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilServicesKeyInfo.lambda$get$1(YggdrasilServicesKeyInfo.java:81) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:539) ~[?:?] {}
+	at java.util.concurrent.FutureTask.runAndReset(FutureTask.java:305) ~[?:?] {}
+	at java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:305) ~[?:?] {}
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136) ~[?:?] {}
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635) ~[?:?] {}
+	at java.lang.Thread.run(Thread.java:840) ~[?:?] {}
+Caused by: java.net.UnknownHostException: api.minecraftservices.com
+	at sun.nio.ch.NioSocketImpl.connect(NioSocketImpl.java:572) ~[?:?] {}
+	at java.net.SocksSocketImpl.connect(SocksSocketImpl.java:351) ~[?:?] {}
+	at java.net.Socket.connect(Socket.java:633) ~[?:?] {}
+	at sun.security.ssl.SSLSocketImpl.connect(SSLSocketImpl.java:304) ~[?:?] {}
+	at sun.net.NetworkClient.doConnect(NetworkClient.java:178) ~[?:?] {}
+	at sun.net.www.http.HttpClient.openServer(HttpClient.java:541) ~[?:?] {}
+	at sun.net.www.http.HttpClient.openServer(HttpClient.java:646) ~[?:?] {}
+	at sun.net.www.protocol.https.HttpsClient.<init>(HttpsClient.java:267) ~[?:?] {}
+	at sun.net.www.protocol.https.HttpsClient.New(HttpsClient.java:381) ~[?:?] {}
+	at sun.net.www.protocol.https.AbstractDelegateHttpsURLConnection.getNewHttpClient(AbstractDelegateHttpsURLConnection.java:196) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.plainConnect0(HttpURLConnection.java:1310) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.plainConnect(HttpURLConnection.java:1151) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.connect(HttpURLConnection.java:1080) ~[?:?] {}
+	at sun.net.www.protocol.https.AbstractDelegateHttpsURLConnection.connect(AbstractDelegateHttpsURLConnection.java:181) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.getInputStream0(HttpURLConnection.java:1719) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.getInputStream(HttpURLConnection.java:1644) ~[?:?] {}
+	at sun.net.www.protocol.https.HttpsURLConnectionImpl.getInputStream(HttpsURLConnectionImpl.java:224) ~[?:?] {}
+	at com.mojang.authlib.HttpAuthenticationService.performGetRequest(HttpAuthenticationService.java:140) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:96) ~[authlib-4.0.43.jar%2375!/:?] {}
+	... 9 more
+[20:02:03] [main/WARN] [ne.mi.co.ForgeHooks/WP]: The following mods have version differences that were not resolved:
+smithnextqa (version 1 -> MISSING)
+Things may not work well.
+[20:02:06] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/workspace/scratch/8b668d397669/qa-wildweapon258-rest/run/libraries/net/minecraft/server/1.20.1-20230612.114412/server-1.20.1-20230612.114412-srg.jar%23105!/assets/.mcassetsroot' uses unexpected schema
+[20:02:06] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/workspace/scratch/8b668d397669/qa-wildweapon258-rest/run/libraries/net/minecraft/server/1.20.1-20230612.114412/server-1.20.1-20230612.114412-srg.jar%23105!/data/.mcassetsroot' uses unexpected schema
+[20:02:06] [main/WARN] [minecraft/Pack]: Missing metadata in pack mod:wildrestqa
+[20:02:06] [main/WARN] [minecraft/MinecraftServer]: Missing data pack mod:wildrestqa
+[20:02:12] [main/INFO] [minecraft/RecipeManager]: Loaded 7 recipes
+[20:02:13] [main/INFO] [minecraft/AdvancementList]: Loaded 1421 advancements
+[20:02:14] [Server thread/INFO] [minecraft/DedicatedServer]: Starting minecraft server version 1.20.1
+[20:02:14] [Server thread/INFO] [minecraft/DedicatedServer]: Loading properties
+[20:02:14] [Server thread/INFO] [minecraft/DedicatedServer]: Default game type: SURVIVAL
+[20:02:14] [Server thread/INFO] [minecraft/MinecraftServer]: Generating keypair
+[20:02:14] [Server thread/INFO] [minecraft/DedicatedServer]: Starting Minecraft server on 127.0.0.1:25820
+[20:02:14] [Server thread/INFO] [minecraft/ServerConnectionListener]: Using epoll channel type
+[20:02:14] [Server thread/WARN] [io.ne.ut.in.MacAddressUtil/]: Failed to find a usable hardware address from the network interfaces; using random bytes: dc:48:16:bd:e0:d7:95:8f
+[20:02:15] [Server thread/WARN] [minecraft/DedicatedServer]: **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[20:02:15] [Server thread/WARN] [minecraft/DedicatedServer]: The server will make no attempt to authenticate usernames. Beware.
+[20:02:15] [Server thread/WARN] [minecraft/DedicatedServer]: While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
+[20:02:15] [Server thread/WARN] [minecraft/DedicatedServer]: To change this, set "online-mode" to "true" in the server.properties file.
+[20:02:15] [Server thread/INFO] [minecraft/DedicatedServer]: Preparing level "WildRestSynthetic"
+[20:02:15] [Server thread/INFO] [minecraft/MinecraftServer]: Preparing start region for dimension minecraft:overworld
+[20:02:28] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:02:28] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:02:28] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:02:28] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:02:28] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:02:28] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:02:28] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:02:28] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:02:28] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:02:28] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:02:28] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:02:28] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:02:28] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:02:28] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:02:28] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:02:28] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:02:28] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:02:28] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:02:28] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:02:28] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:02:28] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:02:28] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:02:28] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:02:28] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:02:28] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:02:28] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:02:28] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:02:29] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:02:29] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:02:29] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:02:30] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:02:30] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:02:32] [Server thread/INFO] [minecraft/LoggerChunkProgressListener]: Time elapsed: 16608 ms
+[20:02:32] [Server thread/INFO] [minecraft/DedicatedServer]: Done (16.953s)! For help, type "help"
+[20:02:32] [LanServerPinger #1/WARN] [minecraft/LanServerPinger]: LanServerPinger: Network is unreachable
+[20:02:32] [Server thread/INFO] [ne.mi.se.pe.PermissionAPI/]: Successfully initialized permission handler forge:default_handler
+[20:02:32] [Server thread/INFO] [minecraft/MinecraftServer]: Marked [-1, -1] chunks in minecraft:overworld from [-1, -1] to [1, 1] to be force loaded
+WILDREST_ASSERT 1 isolated world
+WILDREST_MELEE item=iron_shovel low=false back=false damage=4.5 strength=1.0 push=(0.0, 0.0, 0.4000000059604645)
+WILDREST_ASSERT 2 native melee full attack iron_shovel
+WILDREST_MELEE item=gravedigger_shovel low=false back=false damage=5.8500004 strength=1.0 push=(0.0, 0.0, 0.5750000029802322)
+WILDREST_ASSERT 3 native melee full attack gravedigger_shovel
+WILDREST_ASSERT 4 gravedigger bounded undead damage 4.5→5.8500004
+WILDREST_MELEE item=nameless_dagger low=false back=false damage=5.0 strength=1.0 push=(0.0, 0.0, 0.4000000059604645)
+WILDREST_ASSERT 5 native melee full attack nameless_dagger
+WILDREST_MELEE item=nameless_dagger low=false back=true damage=6.3999996 strength=1.0 push=(0.0, 0.0, 0.4000000059604645)
+WILDREST_ASSERT 6 native melee full attack nameless_dagger
+WILDREST_ASSERT 7 nameless rear advantage only 5.0→6.3999996
+WILDREST_MELEE item=ash_oath_sword low=false back=false damage=6.0 strength=1.0 push=(0.0, 0.0, 0.4000000059604645)
+WILDREST_ASSERT 8 native melee full attack ash_oath_sword
+WILDREST_MELEE item=ash_oath_sword low=true back=false damage=7.5 strength=1.0 push=(0.0, 0.0, 0.4000000059604645)
+WILDREST_ASSERT 9 native melee full attack ash_oath_sword
+WILDREST_ASSERT 10 ash oath real low health bounded boost 6.0→7.5
+WILDREST_ASSERT 11 funeral bell real full primary attack shocks neighbor without splash damage
+WILDREST_ASSERT 12 original bow starts draw pale_hunter_bow / arrow
+WILDREST_ASSERT 13 native bow spawns one arrow and consumes durability
+WILDREST_ASSERT 14 native Infinity ammunition policy arrow
+[20:02:57] [Server thread/INFO] [minecraft/MinecraftServer]: WildRest has made the advancement [Take Aim]
+WILDREST_ARROW damage=6.0 base=2.0 height=0.45 tags={"riftstrata:pale_hunter_shot":1b,"riftstrata:wild_arrow_impact":{Target:[I;1394461286,-186364701,-1887195417,1198226085],Tick:3648L,Upper:0b}}
+WILDREST_ASSERT 15 real original projectile collision causes damage
+WILDREST_ASSERT 16 pale actual lower body no mark
+WILDREST_ASSERT 17 original bow starts draw pale_hunter_bow / arrow
+WILDREST_ASSERT 18 native bow spawns one arrow and consumes durability
+WILDREST_ASSERT 19 native Infinity ammunition policy arrow
+WILDREST_ARROW damage=11.0 base=3.5 height=1.6 tags={"riftstrata:pale_hunter_shot":1b,"riftstrata:wild_arrow_impact":{Target:[I;-2133388005,-332839033,-1397832441,-1840314791],Tick:3648L,Upper:1b}}
+WILDREST_ASSERT 20 real original projectile collision causes damage
+WILDREST_ASSERT 21 pale true upper-body physical impact applies glow
+WILDREST_ASSERT 22 original bow starts draw bow / arrow
+WILDREST_ASSERT 23 native bow spawns one arrow and consumes durability
+WILDREST_ASSERT 24 native Infinity ammunition policy arrow
+WILDREST_ARROW damage=6.0 base=2.0 height=0.4 tags={}
+WILDREST_ASSERT 25 real original projectile collision causes damage
+WILDREST_ASSERT 26 original bow starts draw bow / silverlight_arrow
+WILDREST_ASSERT 27 native bow spawns one arrow and consumes durability
+WILDREST_ASSERT 28 native Infinity ammunition policy silverlight_arrow
+WILDREST_ARROW damage=8.4 base=2.0 height=0.4 tags={}
+WILDREST_ASSERT 29 real original projectile collision causes damage
+WILDREST_ASSERT 30 silverlight actual spectral bonus capped 6.0→8.4
+WILDREST_ASSERT 31 original bow starts draw bow / arrow
+WILDREST_ASSERT 32 native bow spawns one arrow and consumes durability
+WILDREST_ASSERT 33 native Infinity ammunition policy arrow
+WILDREST_ARROW damage=3.8400002 base=2.0 height=1.0 tags={}
+WILDREST_ASSERT 34 real original projectile collision causes damage
+WILDREST_ASSERT 35 original bow starts draw bow / armor_piercing_arrow
+WILDREST_ASSERT 36 native bow spawns one arrow and consumes durability
+WILDREST_ASSERT 37 native Infinity ammunition policy armor_piercing_arrow
+WILDREST_ARROW damage=4.376876 base=2.0 height=1.0 tags={}
+WILDREST_ASSERT 38 real original projectile collision causes damage
+WILDREST_ASSERT 39 armor-piercing native armor mitigation partial only 3.8400002→4.376876
+WILDREST_ASSERT 40 native server player active vanilla shield
+WILDREST_ASSERT 41 original bow starts draw bow / armor_piercing_arrow
+WILDREST_ASSERT 42 native bow spawns one arrow and consumes durability
+WILDREST_ASSERT 43 native Infinity ammunition policy armor_piercing_arrow
+[20:02:57] [Server thread/INFO] [minecraft/MinecraftServer]: WildShield has made the advancement [Not Today, Thank You]
+WILDREST_ASSERT 44 special piercing ammunition does not bypass ordinary vanilla shield
+WILDREST_ASSERT 45 normal crossbow true charge consumes special ammo once
+[20:02:57] [Server thread/INFO] [minecraft/MinecraftServer]: WildRest has made the advancement [Ol' Betsy]
+WILDREST_ASSERT 46 native piercing enchant coexists with special arrow
+WILDREST_ASSERT 47 native piercing enchanted special arrow physically damages two distinct armored targets
+WILDREST_ASSERT 48 original bow starts draw bow / arrow
+WILDREST_ASSERT 49 native bow spawns one arrow and consumes durability
+WILDREST_ASSERT 50 native Infinity ammunition policy arrow
+WILDREST_ARROW damage=6.0 base=2.0 height=1.0 tags={"riftstrata:nightwatch_shot":1b}
+WILDREST_ASSERT 51 real original projectile collision causes damage
+WILDREST_ASSERT 52 original bow starts draw bow / arrow
+WILDREST_ASSERT 53 native bow spawns one arrow and consumes durability
+WILDREST_ASSERT 54 native Infinity ammunition policy arrow
+WILDREST_ARROW damage=6.0 base=2.0 height=1.0 tags={}
+WILDREST_ASSERT 55 real original projectile collision causes damage
+WILDREST_ASSERT 56 old boolean-only nightwatch arrow no new repeat bonus
+WILDREST_ASSERT 57 native bottle action consumes one holy_salt_bottle
+WILDREST_ASSERT 58 holy salt actual impact reveals/repels/slows eligible spirit
+WILDREST_ASSERT 59 native bottle action consumes one corrosion_bottle
+WILDREST_ASSERT 60 actual corrosion native armor 10→8
+WILDREST_ASSERT 61 native mob ticks expire corrosion and restore armor
+WILDREST_ASSERT 62 original bow starts draw bow / ringing_arrow
+WILDREST_ASSERT 63 native bow spawns one arrow and consumes durability
+WILDREST_ASSERT 64 native Infinity ammunition policy ringing_arrow
+WILDREST_RING tag={Air:300s,CanUpdate:1b,DispenserShot:0b,FallDistance:0.0f,Fire:-1s,ForgeData:{},HasBeenShot:1b,Invulnerable:0b,Kind:0b,LeftOwner:1b,Motion:[0.0d,0.0d,2.475000023841858d],NoGravity:1b,OnGround:0b,Owner:[I;1159210079,752110002,-1446813611,-1483145588],PierceLevel:0b,PortalCooldown:0,Pos:[0.5d,-46.6d,3.949999999254942d],Rang:1b,Rotation:[-0.020440944f,0.22214405f],ShotFromCrossbow:0b,SoundEvent:"minecraft:entity.arrow.hit",UUID:[I;400562552,-757775311,-2027066469,-678107634],crit:0b,damage:2.0d,inBlockState:{Name:"minecraft:stone"},inGround:1b,life:0s,pickup:1b,shake:7b} cue=Cue[category=IMPACT, origin=(0.5, -46.6, 4.0), time=3651, score=6.8780484544150315, emitter=17e01978-d2d5-4431-872d-6b9bd794e60e]
+WILDREST_ASSERT 65 native ringing arrow first real impact records ring once
+WILDREST_ASSERT 66 actual native opted-in miner hears impact location, not emitter target
+WILDREST_ASSERT 67 actual arrow entity pickup returns correct ringing ammunition once
+WILDREST_PASS total=67 failures=0
+[20:02:58] [Server thread/INFO] [minecraft/MinecraftServer]: Unmarked all force loaded chunks in minecraft:overworld
+[20:02:58] [Server thread/INFO] [minecraft/MinecraftServer]: Saving the game (this may take a moment!)
+[20:02:58] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (WildRestSynthetic): All chunks are saved
+[20:02:58] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[20:02:58] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[20:02:58] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (far_rift): All chunks are saved
+[20:02:58] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+[20:02:58] [Server thread/INFO] [minecraft/MinecraftServer]: Saved the game
+[20:02:58] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping the server
+[20:02:58] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[20:02:58] [Server thread/INFO] [minecraft/MinecraftServer]: Saving players
+[20:02:58] [Server thread/INFO] [minecraft/MinecraftServer]: Saving worlds
+[20:02:59] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[SmithNextSynthetic]'/minecraft:overworld
+[20:02:59] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[SmithNextSynthetic]'/minecraft:the_nether
+[20:02:59] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[SmithNextSynthetic]'/minecraft:the_end
+[20:02:59] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[SmithNextSynthetic]'/riftstrata:far_rift
+[20:02:59] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (WildRestSynthetic): All chunks are saved
+[20:02:59] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[20:02:59] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[20:02:59] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (far_rift): All chunks are saved
+[20:02:59] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
