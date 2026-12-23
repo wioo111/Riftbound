@@ -1,0 +1,9 @@
+{
+  "previous_candidate_sha": "0f20c3460d80de0fa6553e423fb56cc2ce7d9197167fea13b7063aa0c8d9627d",
+  "weight8_candidate_sha": "4f03dab21c57d8f5c0ae40fec60d852bd72b40d588263b0505f859d76ba39d5f",
+  "source_and_resource_patch_sha": "1a11ff4385e207b384c277a27def535764247371d40f0e2976701f04582f0cb3",
+  "changed_entry": "data/riftstrata/forge/biome_modifier/long_night_drowner.json",
+  "weight": 8,
+  "minCount": 1,
+  "maxCount": 1
+}

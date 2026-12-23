@@ -1,0 +1,103 @@
+{
+  "exact_probe_sha": "33c669c21ea1692ca21994fd1d0154d5e3b15fa86ebf1fed0c377d3ae3745680",
+  "source_save_same": "seed2029 runtime-20261222-193034/Wild275Synthetic",
+  "candidate_A_weight2_sha": "0f20c3460d80de0fa6553e423fb56cc2ce7d9197167fea13b7063aa0c8d9627d",
+  "candidate_B_weight8_sha": "4f03dab21c57d8f5c0ae40fec60d852bd72b40d588263b0505f859d76ba39d5f",
+  "scope": "Matched saved source, exact two anchor routes and actual survival movement. Independent world RNG and loaded readiness may differ. Ordinary 500 ticks each route, no cap clearance or directed spawning. Both ordinary samples zero; pool selection weight shift confirmed, natural appearance probability unestimated.",
+  "runs": {
+    "A-weight2-same-route.log": {
+      "log_sha256": "f583f7a2ab4d5291068655958d3b0025a433f925332df41d55d21ece70f1e560",
+      "weight_pools": [
+        {
+          "position": "BlockPos{x=32, y=63, z=-2505}",
+          "biome": "swamp",
+          "drowner": 2,
+          "drowned": 0,
+          "total": 524,
+          "relative_drowner_candidate_probability": 0.003816793893129771
+        },
+        {
+          "position": "BlockPos{x=-1632, y=63, z=314}",
+          "biome": "river",
+          "drowner": 2,
+          "drowned": 100,
+          "total": 617,
+          "relative_drowner_candidate_probability": 0.0032414910858995136
+        }
+      ],
+      "movement": {
+        "swamp_new_north": {
+          "walked_ticks": 112,
+          "actual_distance": 17.679999976146405
+        },
+        "river_new_west": {
+          "walked_ticks": 177,
+          "actual_distance": 28.320000000010566
+        }
+      },
+      "actual_anchor": [
+        [
+          "swamp_new_north",
+          "{CREATURE=>130}",
+          "BlockPos{x=82, y=87, z=-2496}"
+        ],
+        [
+          "river_new_west",
+          "{CREATURE=>102}",
+          "BlockPos{x=-1612, y=67, z=384}"
+        ]
+      ],
+      "placements": 0,
+      "new_joins": 0,
+      "all_four_dimensions_saved": true,
+      "exit_code": 0
+    },
+    "B-weight8-same-route.log": {
+      "log_sha256": "75b69894c8c50abae89fa8d418649c7a852b3af66903d9142f0942b363ff0151",
+      "weight_pools": [
+        {
+          "position": "BlockPos{x=32, y=63, z=-2505}",
+          "biome": "swamp",
+          "drowner": 8,
+          "drowned": 0,
+          "total": 530,
+          "relative_drowner_candidate_probability": 0.01509433962264151
+        },
+        {
+          "position": "BlockPos{x=-1620, y=63, z=320}",
+          "biome": "river",
+          "drowner": 8,
+          "drowned": 100,
+          "total": 623,
+          "relative_drowner_candidate_probability": 0.012841091492776886
+        }
+      ],
+      "movement": {
+        "swamp_new_north": {
+          "walked_ticks": 112,
+          "actual_distance": 17.679999976146405
+        },
+        "river_new_west": {
+          "walked_ticks": 177,
+          "actual_distance": 28.320000000010566
+        }
+      },
+      "actual_anchor": [
+        [
+          "swamp_new_north",
+          "{CREATURE=>126}",
+          "BlockPos{x=82, y=87, z=-2496}"
+        ],
+        [
+          "river_new_west",
+          "{CREATURE=>102}",
+          "BlockPos{x=-1612, y=67, z=384}"
+        ]
+      ],
+      "placements": 0,
+      "new_joins": 0,
+      "all_four_dimensions_saved": true,
+      "exit_code": 0
+    }
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "seed": 2029,
+  "weight2_private_candidate_sha": "0f20c3460d80de0fa6553e423fb56cc2ce7d9197167fea13b7063aa0c8d9627d",
+  "runs": {
+    "fresh-ordinary-weight2.log": {
+      "sha256": "48e90f8d88a6d0b318e3cb1464328ab14fb8e86fe8df6227e112b5bf356bf2fd",
+      "all_four_dimensions_saved": true,
+      "native_habitat_samples": [
+        [
+          "mangrove_known_positive",
+          "124",
+          "BlockPos{x=582, y=64, z=-1758}",
+          "120"
+        ],
+        [
+          "swamp_density_known",
+          "379",
+          "BlockPos{x=226, y=63, z=-1986}",
+          "324"
+        ],
+        [
+          "beach_density_known",
+          "97",
+          "BlockPos{x=-288, y=63, z=200}",
+          "97"
+        ]
+      ],
+      "fresh_cap_before": [
+        [
+          "mangrove_known_positive",
+          "{CREATURE=>112}"
+        ],
+        [
+          "swamp_density_known",
+          "{CREATURE=>109}"
+        ],
+        [
+          "beach_density_known",
+          "{CREATURE=>116}"
+        ]
+      ],
+      "finalizes": 0,
+      "new_joins": 0,
+      "summary": "WILD275_NATIVE SUMMARY reason=phases exhausted phaseCount=3 naturalJoined={} attackTargets=[] hit=[] placementChecks={} predicatePassed={} finalize={} joins={}"
+    },
+    "old-saved-ordinary.log": {
+      "sha256": "72f64fe95c27405e9cac7d39065f1d54c583033a5be549f286b2e9d395f8719a",
+      "all_four_dimensions_saved": true,
+      "native_habitat_samples": [
+        [
+          "mangrove_known_positive",
+          "109",
+          "BlockPos{x=594, y=65, z=-1770}",
+          "108"
+        ]
+      ],
+      "fresh_cap_before": [],
+      "finalizes": 0,
+      "new_joins": 0,
+      "summary": null
+    },
+    "native-chain-weight2.log": {
+      "sha256": "904baa7f7776b1e4469b0f27bbf04e280ea74ae20c5d36dece93d4244ac33eb6",
+      "all_four_dimensions_saved": true,
+      "native_habitat_samples": [
+        [
+          "swamp_density_known",
+          "459",
+          "BlockPos{x=210, y=69, z=-1994}",
+          "367"
+        ]
+      ],
+      "fresh_cap_before": [],
+      "finalizes": 0,
+      "new_joins": 0,
+      "summary": "WILD275_NATIVE SUMMARY reason=phases exhausted phaseCount=1 naturalJoined={} attackTargets=[] hit=[] placementChecks={drowner=2322} predicatePassed={drowner=99} finalize={} joins={}"
+    }
+  },
+  "scope": "Ordinary frozen-night normal-difficulty native spawn ticks, no direct injection, no cap clearing. Fresh spectator placement then survival. Native-chain separate controlled calls, 99 legal candidate placements (probe preflight, not 99 spawned entities) and 200 category calls; no new Drowner joined. Zero positive samples do not prove zero probability. A/B weight8 candidate not accepted yet."
+}

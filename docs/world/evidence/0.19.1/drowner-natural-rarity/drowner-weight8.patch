@@ -1,0 +1,22 @@
+--- a/src/main/resources/data/riftstrata/forge/biome_modifier/long_night_drowner.json
++++ b/src/main/resources/data/riftstrata/forge/biome_modifier/long_night_drowner.json
+@@ -9,7 +9,7 @@
+   ],
+   "spawners": {
+     "type": "riftstrata:drowner",
+-    "weight": 2,
++    "weight": 8,
+     "minCount": 1,
+     "maxCount": 1
+   }
+--- a/tools/long_night_creatures.py
++++ b/tools/long_night_creatures.py
+@@ -236,7 +236,7 @@
+                 {"condition":"minecraft:random_chance_with_looting","chance":.25,"looting_multiplier":.075}]}]})
+         dump(DATA / f"forge/biome_modifier/long_night_{identifier}.json",{"type":"forge:add_spawns",
+             "biomes":[f"minecraft:{biome}" for biome in BIOMES[identifier]],
+-            "spawners":{"type":f"riftstrata:{identifier}","weight": 4 if identifier in {"coffin_revenant","mimic","night_hag"} else 2,"minCount":1,"maxCount":1}})
++            "spawners":{"type":f"riftstrata:{identifier}","weight": 8 if identifier == "drowner" else 4 if identifier in {"coffin_revenant","mimic","night_hag"} else 2,"minCount":1,"maxCount":1}})
+     dump(TOOLS / "en_us.json",en); dump(TOOLS / "zh_cn.json",zh); dump(TOOLS / "sounds.json",sounds)
+ 
+ if __name__=="__main__":

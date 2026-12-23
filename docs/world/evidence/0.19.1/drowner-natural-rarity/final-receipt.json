@@ -1,0 +1,51 @@
+{
+  "decision": "DO NOT MERGE WEIGHT8. Ordinary A/B both zero; directed native-chain A/B both zero. Weight8 changes selection-pool share but did not show any real new drowner join. Keep verified shallow-water bug fix, retain issue #275 ordinary natural evidence HOLD. Original earlier pre-fix native-chain positive must not become current-candidate ordinary proof. Zero samples do not establish zero true spawn probability.",
+  "exact_probe_sha": "764f51d3630037f4721b2d78496130093f146dd2e1adb251af107edbab1447de",
+  "A_weight2_candidate_sha": "0f20c3460d80de0fa6553e423fb56cc2ce7d9197167fea13b7063aa0c8d9627d",
+  "B_weight8_candidate_sha": "4f03dab21c57d8f5c0ae40fec60d852bd72b40d588263b0505f859d76ba39d5f",
+  "retained_shallow_fix_patch_sha": "e53ef5bc1e27084350430d0ee8c5db6be36c05df2b866d9a2957dfb3f440fc63",
+  "rejected_weight_patch_sha": "1a11ff4385e207b384c277a27def535764247371d40f0e2976701f04582f0cb3",
+  "native_chain_runs": {
+    "2": {
+      "log_sha256": "904baa7f7776b1e4469b0f27bbf04e280ea74ae20c5d36dece93d4244ac33eb6",
+      "native_preflight_actual_spawn_placement_and_collision_sites": 99,
+      "observer_all_placement_events_including_preflight": 2322,
+      "observer_positive_predicates_including_preflight": 99,
+      "last_logged_direct_call_count": 180,
+      "actual_call_cap": 200,
+      "finalize_events": 0,
+      "new_joins": 0,
+      "exit_code": 0,
+      "all_four_dimensions_saved": true
+    },
+    "8": {
+      "log_sha256": "98b0e31f0d53f341dfac984db38dce39515ad76f8cbc26e34b818779c0bb66b8",
+      "native_preflight_actual_spawn_placement_and_collision_sites": 69,
+      "observer_all_placement_events_including_preflight": 1780,
+      "observer_positive_predicates_including_preflight": 69,
+      "last_logged_direct_call_count": 180,
+      "actual_call_cap": 200,
+      "finalize_events": 0,
+      "new_joins": 0,
+      "exit_code": 0,
+      "all_four_dimensions_saved": true
+    }
+  },
+  "all_evidence_files": {
+    "native-chain-weight8.log": "98b0e31f0d53f341dfac984db38dce39515ad76f8cbc26e34b818779c0bb66b8",
+    "drowner-weight8.patch": "1a11ff4385e207b384c277a27def535764247371d40f0e2976701f04582f0cb3",
+    "B-weight8-same-route.log": "75b69894c8c50abae89fa8d418649c7a852b3af66903d9142f0942b363ff0151",
+    "native-chain.java": "a8b6c52c106bd60a83376b212ed5fcd5d84aac7234d7d8c47a6e1a90ff302212",
+    "fresh-ordinary-weight2.log": "48e90f8d88a6d0b318e3cb1464328ab14fb8e86fe8df6227e112b5bf356bf2fd",
+    "fresh-ordinary.java": "f41348f17b7898be49c43b7a74e4a404a89b7dfc1cc374f3f714f2c702821f84",
+    "runner-weight8.py": "1a646a6738a706867395ce8ee9da00280498907367a0b8da7e103523ce7cfe3d",
+    "runner-b-ordinary.py": "5bdc66b36b7a1b65adf6fe0738cbff241a1983da2a51532d12fd82adf6582ebc",
+    "ordinary-weight-ab-receipt.json": "f1e7aa71b11fff80bd2030bb801976bba6a7265958c7fbe497ce481a3c931175",
+    "old-saved-ordinary.log": "72f64fe95c27405e9cac7d39065f1d54c583033a5be549f286b2e9d395f8719a",
+    "A-weight2-same-route.log": "f583f7a2ab4d5291068655958d3b0025a433f925332df41d55d21ece70f1e560",
+    "native-chain-weight2.log": "904baa7f7776b1e4469b0f27bbf04e280ea74ae20c5d36dece93d4244ac33eb6",
+    "weight8-private-build.json": "f155b1443ae8d2bfe6b2cc3746f38eb797a33fd6acf0eb8e697e9fbef79e863a",
+    "weight-ab.java": "18a9e9ad631ea89126bc01d851582ae0de0737ffb6f0b45808972906503cc1c5",
+    "baseline-receipt.json": "42594b5aa2ce1bc59b0157e53f01659df33e64ec61dd8a67734c991210bc7b60"
+  }
+}
