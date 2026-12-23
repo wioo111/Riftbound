@@ -1,0 +1,63 @@
+{
+  "target": "lost_village",
+  "donor": "/workspace/scratch/8b668d397669/close-crafts/brush/run-brush-v4-cold-2029/CloseBrushSynthetic",
+  "seed": 2029,
+  "origin": [
+    752,
+    144,
+    249
+  ],
+  "level_sha256": "c407776c048f7fd324c403de0e47a2c7d05e658114b54ea4f9286c7ba53f7dc8",
+  "start_chunk": [
+    48,
+    16
+  ],
+  "structure": "riftstrata:long_night/lost_village",
+  "parts": [
+    {
+      "BB": [
+        735,
+        138,
+        233,
+        768,
+        155,
+        256
+      ],
+      "PosZ": 256,
+      "PosX": 768,
+      "pool_element": {
+        "location": "riftstrata:long_night/lost_village",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "element_type": "minecraft:single_pool_element"
+      },
+      "PosY": 138,
+      "rotation": "CLOCKWISE_180",
+      "id": "minecraft:jigsaw",
+      "GD": 0,
+      "O": -1,
+      "ground_level_delta": 1,
+      "junctions": []
+    }
+  ],
+  "native_bell": [
+    764,
+    144,
+    244
+  ],
+  "bell_stand": [
+    764,
+    144,
+    242
+  ],
+  "controlled_ghost": [
+    763,
+    144,
+    247
+  ],
+  "expected_n1": [
+    735,
+    139,
+    255
+  ]
+}

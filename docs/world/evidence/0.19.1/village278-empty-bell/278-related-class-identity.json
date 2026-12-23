@@ -1,0 +1,60 @@
+{
+  "identical_bytes": true,
+  "versions": {
+    "current_f973": {
+      "jar_sha256": "f97308a819bd79840039d7ada2721fee7df114bf25a62efd8e366e65e703fcd4",
+      "class_sha256": {
+        "dev/riftstrata/world/longnight/VillageNightDefense.class": "382d5b79bbd5b23caa7c9fc6a379bc731187152409f1b956d66b8040152b6db7",
+        "dev/riftstrata/world/longnight/VillageNightDefense$Guard.class": "e04fdc56bd12ae03828b02bad5e67624868a9b4610add0298617c5fbff71a4ee",
+        "dev/riftstrata/world/longnight/VillageNightDefense$Scratch.class": "877ef289fd5d0b7208af5e5efeac6c15f664755f52af3fbf2ac0c950f2b1f886",
+        "dev/riftstrata/world/wayfinding/VillageWayfinding.class": "5bc3d0c36002a148a62e16bcb7c2a816f49e3d10581b9e3d06847a832e7c6590",
+        "dev/riftstrata/encounter/BloodNight.class": "65372a883b5dcad56d5ffb665957825d3c802c3c381f04494bcf481504691cc4",
+        "dev/riftstrata/encounter/BloodNightClock.class": "4043ea90098f8dbb1f2577884ff2b23096ac0dffa4b05dbf40eb7c3bc3f3af27",
+        "dev/riftstrata/world/longnight/NightImplements.class": "eee103762a86083749ba5c06fa51442a95ef6efdedd7abb6f89e7cd073cb3abb"
+      }
+    },
+    "route_gui_and_trader_r17": {
+      "jar_sha256": "484a53f67e8b4683f1c38e4edcf009b20076ef97980c702d6876d48a763aefc2",
+      "class_sha256": {
+        "dev/riftstrata/world/longnight/VillageNightDefense.class": "382d5b79bbd5b23caa7c9fc6a379bc731187152409f1b956d66b8040152b6db7",
+        "dev/riftstrata/world/longnight/VillageNightDefense$Guard.class": "e04fdc56bd12ae03828b02bad5e67624868a9b4610add0298617c5fbff71a4ee",
+        "dev/riftstrata/world/longnight/VillageNightDefense$Scratch.class": "877ef289fd5d0b7208af5e5efeac6c15f664755f52af3fbf2ac0c950f2b1f886",
+        "dev/riftstrata/world/wayfinding/VillageWayfinding.class": "5bc3d0c36002a148a62e16bcb7c2a816f49e3d10581b9e3d06847a832e7c6590",
+        "dev/riftstrata/encounter/BloodNight.class": "65372a883b5dcad56d5ffb665957825d3c802c3c381f04494bcf481504691cc4",
+        "dev/riftstrata/encounter/BloodNightClock.class": "4043ea90098f8dbb1f2577884ff2b23096ac0dffa4b05dbf40eb7c3bc3f3af27",
+        "dev/riftstrata/world/longnight/NightImplements.class": "eee103762a86083749ba5c06fa51442a95ef6efdedd7abb6f89e7cd073cb3abb"
+      }
+    },
+    "rally_nighttool2B": {
+      "jar_sha256": "1bd499ad42928de35e3841c1876d15b2f71113b7f69cd2dff5373566142902d0",
+      "class_sha256": {
+        "dev/riftstrata/world/longnight/VillageNightDefense.class": "382d5b79bbd5b23caa7c9fc6a379bc731187152409f1b956d66b8040152b6db7",
+        "dev/riftstrata/world/longnight/VillageNightDefense$Guard.class": "e04fdc56bd12ae03828b02bad5e67624868a9b4610add0298617c5fbff71a4ee",
+        "dev/riftstrata/world/longnight/VillageNightDefense$Scratch.class": "877ef289fd5d0b7208af5e5efeac6c15f664755f52af3fbf2ac0c950f2b1f886",
+        "dev/riftstrata/world/wayfinding/VillageWayfinding.class": "5bc3d0c36002a148a62e16bcb7c2a816f49e3d10581b9e3d06847a832e7c6590",
+        "dev/riftstrata/encounter/BloodNight.class": "65372a883b5dcad56d5ffb665957825d3c802c3c381f04494bcf481504691cc4",
+        "dev/riftstrata/encounter/BloodNightClock.class": "4043ea90098f8dbb1f2577884ff2b23096ac0dffa4b05dbf40eb7c3bc3f3af27",
+        "dev/riftstrata/world/longnight/NightImplements.class": "eee103762a86083749ba5c06fa51442a95ef6efdedd7abb6f89e7cd073cb3abb"
+      }
+    },
+    "r7_prior_r6": {
+      "jar_sha256": "23b9a7892b1ac8d78bf019db8985c467bee71d268901d62904ac3ba12ab0d55c",
+      "class_sha256": {
+        "dev/riftstrata/world/longnight/VillageNightDefense.class": "382d5b79bbd5b23caa7c9fc6a379bc731187152409f1b956d66b8040152b6db7",
+        "dev/riftstrata/world/longnight/VillageNightDefense$Guard.class": "e04fdc56bd12ae03828b02bad5e67624868a9b4610add0298617c5fbff71a4ee",
+        "dev/riftstrata/world/longnight/VillageNightDefense$Scratch.class": "877ef289fd5d0b7208af5e5efeac6c15f664755f52af3fbf2ac0c950f2b1f886",
+        "dev/riftstrata/world/wayfinding/VillageWayfinding.class": "5bc3d0c36002a148a62e16bcb7c2a816f49e3d10581b9e3d06847a832e7c6590",
+        "dev/riftstrata/encounter/BloodNight.class": "65372a883b5dcad56d5ffb665957825d3c802c3c381f04494bcf481504691cc4",
+        "dev/riftstrata/encounter/BloodNightClock.class": "4043ea90098f8dbb1f2577884ff2b23096ac0dffa4b05dbf40eb7c3bc3f3af27",
+        "dev/riftstrata/world/longnight/NightImplements.class": "eee103762a86083749ba5c06fa51442a95ef6efdedd7abb6f89e7cd073cb3abb"
+      }
+    }
+  },
+  "production_source_sha256": {
+    "world/longnight/VillageNightDefense.java": "0039a5afe4062e0715cf8cf77b48068fe5d55d58d08f24f6dd5f9e0015581bf3",
+    "world/wayfinding/VillageWayfinding.java": "48b22de1bb05ece497898148f29364ebbc00a7bff17bf7a3a3b3824af4f46b5d",
+    "encounter/BloodNight.java": "255669b3dc03b499016fe0fc43fb9e97b42f655dc311353bc485392af06b0ad1",
+    "encounter/BloodNightClock.java": "2e0d0e08c5ca2cd2ffdec99dec571a73d79b18557988ec009a4b0d5bbcdfb4c8"
+  },
+  "caution": "Class identity supports comparison across these exact JARs for the marked subsystems only; separate N1 updates, structures, historical tests and exact whole-package runs remain scoped."
+}

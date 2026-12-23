@@ -1,0 +1,19 @@
+{
+  "actor": "27800000-0000-4000-8000-000000000009",
+  "bell_ring_stored": 1,
+  "persisted_bell": {
+    "Properties": {
+      "powered": "false",
+      "attachment": "floor",
+      "facing": "north"
+    },
+    "Name": "minecraft:bell"
+  },
+  "persisted_live_villagers_in_structure_and_guard_area": 0,
+  "native_controlled_wraith_flee_runtime": 40,
+  "actual_entity_ticking": true,
+  "sha": "48df3d8621a551545172523966a80c2aee0f1a0e277c450fe15b3f8c9d85b591",
+  "zero_forced": true,
+  "clean_exit": true,
+  "separation": "wraith fixture spawned through native world API for effect observation only, not claimed natural; lost village and bell are original natural dedicated save"
+}

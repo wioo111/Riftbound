@@ -1,0 +1,13 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="MIT"
+[[mods]]
+modId="riftlostbellqa"
+version="1"
+displayName="Private Lost Bell QA"
+[[dependencies.riftlostbellqa]]
+modId="riftstrata"
+mandatory=true
+versionRange="[0.17,)"
+ordering="AFTER"
+side="SERVER"

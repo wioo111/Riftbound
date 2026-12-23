@@ -1,0 +1,11 @@
+{
+  "first": "f97308a819bd79840039d7ada2721fee7df114bf25a62efd8e366e65e703fcd4",
+  "second": "48df3d8621a551545172523966a80c2aee0f1a0e277c450fe15b3f8c9d85b591",
+  "same_relevant_classes": {
+    "dev/riftstrata/world/longnight/VillageNightDefense$Guard.class": "e04fdc56bd12ae03828b02bad5e67624868a9b4610add0298617c5fbff71a4ee",
+    "dev/riftstrata/world/longnight/VillageNightDefense$Scratch.class": "877ef289fd5d0b7208af5e5efeac6c15f664755f52af3fbf2ac0c950f2b1f886",
+    "dev/riftstrata/world/longnight/VillageNightDefense.class": "382d5b79bbd5b23caa7c9fc6a379bc731187152409f1b956d66b8040152b6db7",
+    "dev/riftstrata/world/wildlife/LongNightBeast$Wraith.class": "3ed7a05260134473ed64ad047a0cc687eeb9cecdf53b283119a9b7cd4e63aaf7",
+    "dev/riftstrata/world/wildlife/LongNightCreatures.class": "1567eab228d0060734e641703ab7e009432b8360e070a99489b2f7714a7033ff"
+  }
+}

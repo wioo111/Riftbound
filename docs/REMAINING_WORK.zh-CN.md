@@ -47,7 +47,9 @@
 
 - [#274](https://github.com/wioo111/Riftstrata/issues/274)：历史C9真实双玩家12600刻自然整夜、峰值6，睡眠跳夜、原版袭击让位及冷重载既有实证。当前真实客户端修复红月透明遮罩，前兆实音RMS1642.798，黎明后0，六阶段日志与同相位图像保留；[客户端补验](world/evidence/0.19.1/gui-supplement-20261223/README.zh-CN.md)。最终统一包回归仍保留。
 
-## 现有未完成验收 / 开发工单（36）
+- [#278](https://github.com/wioo111/Riftstrata/issues/278)：自然新旧制图、流浪商人真实15绿宝石+指南针限售、无图/毁入口撤售、双人原版交易竞争、连续敲钟与原版袭击、村民安全集合及铁傀儡13格追击限制、天然地图可见走到入口均有实际证据。追加f973同UUID天然制图师真实血月整夜至次日WORK，原版24纸实扣换1绿宝石；48df原版空失落村0活居民，玩家真实原钟敲响统计+1、明确受控虚灵逃离40刻，冷存档原钟/零村民/统计仍在。两次正式服四维/零票/EOF/exit0。证据分包与适用边界完整列明，保留最终整体回归。[原文逐项闭环](world/evidence/0.19.1/village278-empty-bell/full-contract.zh-CN.md)；[R7复工实测](world/evidence/0.19.1/village278-native-work/README.zh-CN.md)。
+
+## 现有未完成验收 / 开发工单（32）
 
 逐项以原正文为验收合同。此表是仍须继续完成的工作。原 #283 完成结项，#19–21 的未验收要求归并入 #36/#35/#33。
 
@@ -83,7 +85,6 @@
 | [#272](https://github.com/wioo111/Riftstrata/issues/272) | [P0] 长夜无归 A｜原版生存融合 · 开局第一天与第一夜 | 旧档首日无手记、首夜。 |
 | [#273](https://github.com/wioo111/Riftstrata/issues/273) | [P0] 长夜无归 B｜失落村庄 · 三类村庄变体与探索路线 | 地图到村、墓室退出、昼夜居民重载。 |
 | [#275](https://github.com/wioo111/Riftstrata/issues/275) | [P0] 长夜无归 D｜荒野异种 · 八种生物与原版反制 | 其余五种普通tick自然正例、逐种反制近景。 |
-| [#278](https://github.com/wioo111/Riftstrata/issues/278) | [P1] 长夜无归 G｜村民、村钟、铁傀儡与制图交易 | 流浪商人、多人、次日。 |
 | [#279](https://github.com/wioo111/Riftstrata/issues/279) | [P0] 长夜无归 H｜环境与声音 · 寻路反馈、血月与村庄异响 | 实屏字幕低设置、听辨、性能。 |
 | [#280](https://github.com/wioo111/Riftstrata/issues/280) | 百工奇术 00｜开发总控 · 117 条配方、47 项交互与统一交付 | 百工奇术总控：所有子任务下述未验事项与统一完整验收。 |
 
