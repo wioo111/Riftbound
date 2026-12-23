@@ -1,0 +1,11 @@
+{
+  "test": [],
+  "arm": "A",
+  "jar": "5079a48be49e20c5fcfd532cb0b43061c2fa1cea83ea2d922d246ff372217c17",
+  "exit": 0,
+  "stop_eof": true,
+  "removed_tickets": false,
+  "failure": "RuntimeError('timeout or exit 0 Done \\\\(.+\\\\)! For help')",
+  "save_dimension_count": 0,
+  "sha": "a01e427286e271b6aedb82c24596cadec0cd3619fa6c410e4b6075709a8ae5f5"
+}

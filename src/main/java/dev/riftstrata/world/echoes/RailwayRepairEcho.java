@@ -61,7 +61,7 @@ public final class RailwayRepairEcho {
         var gap = world(root, GAP);
         var lamp = state(level, world(root, LAMP));
         var gapState = state(level, gap);
-        if (lamp == null || !lamp.is(Blocks.REDSTONE_LAMP)
+        if (!repairLampLit(lamp)
                 || !litTorch(state(level, world(root, TORCH)))
                 || !alignedGap(root, gapState) || !gapState.getValue(PoweredRailBlock.POWERED)) return;
         for (int x = 2; x <= 22; x++) {
@@ -78,6 +78,10 @@ public final class RailwayRepairEcho {
         level.sendParticles(ParticleTypes.ELECTRIC_SPARK, gap.getX() + .5, gap.getY() + .3, gap.getZ() + .5,
             7, .26, .1, .26, .015);
         level.playSound(null, gap, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.BLOCKS, .65f, .9f);
+    }
+
+    static boolean repairLampLit(BlockState state) {
+        return state != null && state.is(Blocks.REDSTONE_LAMP) && state.getValue(BlockStateProperties.LIT);
     }
 
     private static boolean litTorch(BlockState state) {

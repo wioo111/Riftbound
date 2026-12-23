@@ -1,0 +1,16 @@
+{
+  "test": [
+    "QA_RAIL_DARK_CONTROL lit=false powered=true injected=true",
+    "QA_RAIL_DARK_COUNT 0",
+    "QA_RAIL_OBSERVED_CHIME #1",
+    "QA_RAIL_PASS lit=true powered=true survivalPlacement=4 repeat=0"
+  ],
+  "arm": "B",
+  "jar": "2f70b4540bec3bc6164be768ea0f68b9b02496aae4ab1f29295c64eba4f9fb6d",
+  "exit": 0,
+  "stop_eof": true,
+  "removed_tickets": true,
+  "failure": null,
+  "save_dimension_count": 4,
+  "sha": "69a94c95e796a3b959a53aa6147d230cf2ad14751f7293d4722573b8eeecde3b"
+}

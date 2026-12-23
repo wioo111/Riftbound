@@ -1,0 +1,172 @@
+{
+  "seed": 12001,
+  "natural": true,
+  "chunk_count": 2,
+  "forced": false,
+  "states": {
+    "2": {
+      "Properties": {
+        "waterlogged": "false",
+        "shape": "east_west",
+        "powered": "false"
+      },
+      "Name": "minecraft:powered_rail"
+    },
+    "3": {
+      "Properties": {
+        "waterlogged": "false",
+        "shape": "east_west"
+      },
+      "Name": "minecraft:rail"
+    },
+    "4": {
+      "Properties": {
+        "waterlogged": "false",
+        "shape": "east_west"
+      },
+      "Name": "minecraft:rail"
+    },
+    "5": {
+      "Properties": {
+        "waterlogged": "false",
+        "shape": "east_west"
+      },
+      "Name": "minecraft:rail"
+    },
+    "6": {
+      "Properties": {
+        "waterlogged": "false",
+        "shape": "east_west",
+        "powered": "true"
+      },
+      "Name": "minecraft:powered_rail"
+    },
+    "7": {
+      "Properties": {
+        "waterlogged": "false",
+        "shape": "east_west"
+      },
+      "Name": "minecraft:rail"
+    },
+    "8": {
+      "Properties": {
+        "waterlogged": "false",
+        "shape": "east_west"
+      },
+      "Name": "minecraft:rail"
+    },
+    "9": {
+      "Properties": {
+        "waterlogged": "false",
+        "shape": "east_west"
+      },
+      "Name": "minecraft:rail"
+    },
+    "10": {
+      "Properties": {
+        "waterlogged": "false",
+        "shape": "east_west"
+      },
+      "Name": "minecraft:rail"
+    },
+    "11": {
+      "Properties": {
+        "waterlogged": "false",
+        "shape": "east_west",
+        "powered": "true"
+      },
+      "Name": "minecraft:powered_rail"
+    },
+    "12": {
+      "Properties": {
+        "waterlogged": "false",
+        "shape": "east_west"
+      },
+      "Name": "minecraft:rail"
+    },
+    "13": {
+      "Properties": {
+        "waterlogged": "false",
+        "shape": "east_west"
+      },
+      "Name": "minecraft:rail"
+    },
+    "14": {
+      "Properties": {
+        "waterlogged": "false",
+        "shape": "east_west"
+      },
+      "Name": "minecraft:rail"
+    },
+    "15": {
+      "Properties": {
+        "waterlogged": "false",
+        "shape": "east_west"
+      },
+      "Name": "minecraft:rail"
+    },
+    "16": {
+      "Properties": {
+        "waterlogged": "false",
+        "shape": "east_west"
+      },
+      "Name": "minecraft:rail"
+    },
+    "17": {
+      "Properties": {
+        "waterlogged": "false",
+        "shape": "east_west",
+        "powered": "true"
+      },
+      "Name": "minecraft:powered_rail"
+    },
+    "18": {
+      "Properties": {
+        "waterlogged": "false",
+        "shape": "east_west"
+      },
+      "Name": "minecraft:rail"
+    },
+    "19": {
+      "Properties": {
+        "waterlogged": "false",
+        "shape": "east_west"
+      },
+      "Name": "minecraft:rail"
+    },
+    "20": {
+      "Properties": {
+        "waterlogged": "false",
+        "shape": "east_west"
+      },
+      "Name": "minecraft:rail"
+    },
+    "21": {
+      "Properties": {
+        "waterlogged": "false",
+        "shape": "east_west"
+      },
+      "Name": "minecraft:rail"
+    },
+    "22": {
+      "Properties": {
+        "waterlogged": "false",
+        "shape": "east_west",
+        "powered": "false"
+      },
+      "Name": "minecraft:powered_rail"
+    },
+    "torch": {
+      "Properties": {
+        "lit": "true"
+      },
+      "Name": "minecraft:redstone_torch"
+    },
+    "lamp": {
+      "Properties": {
+        "lit": "true"
+      },
+      "Name": "minecraft:redstone_lamp"
+    }
+  }
+}
