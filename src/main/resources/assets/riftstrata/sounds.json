@@ -218,25 +218,37 @@
   "wild.iron_mask_prisoner.hurt": {
     "subtitle": "subtitles.riftstrata.wild.iron_mask_prisoner.hurt",
     "sounds": [
-      "riftstrata:wild/iron_mask_prisoner/hurt"
+      {
+        "name": "riftstrata:wild/iron_mask_prisoner/hurt",
+        "attenuation_distance": 14
+      }
     ]
   },
   "wild.iron_mask_prisoner.death": {
     "subtitle": "subtitles.riftstrata.wild.iron_mask_prisoner.death",
     "sounds": [
-      "riftstrata:wild/iron_mask_prisoner/death"
+      {
+        "name": "riftstrata:wild/iron_mask_prisoner/death",
+        "attenuation_distance": 14
+      }
     ]
   },
   "wild.iron_mask_prisoner.alert": {
     "subtitle": "subtitles.riftstrata.wild.iron_mask_prisoner.alert",
     "sounds": [
-      "riftstrata:wild/iron_mask_prisoner/alert"
+      {
+        "name": "riftstrata:wild/iron_mask_prisoner/alert",
+        "attenuation_distance": 14
+      }
     ]
   },
   "wild.iron_mask_prisoner.action": {
     "subtitle": "subtitles.riftstrata.wild.iron_mask_prisoner.action",
     "sounds": [
-      "riftstrata:wild/iron_mask_prisoner/action"
+      {
+        "name": "riftstrata:wild/iron_mask_prisoner/action",
+        "attenuation_distance": 14
+      }
     ]
   },
   "wild.ash_feather_hunter.hurt": {
@@ -1431,6 +1443,27 @@
     "subtitle": "subtitles.riftstrata.wild.ash_feather_hunter.release",
     "sounds": [
       "riftstrata:wild/ash_feather_hunter/release"
+    ]
+  },
+  "wild.iron_mask_prisoner.drag": {
+    "subtitle": "subtitles.riftstrata.wild.iron_mask_prisoner.drag",
+    "sounds": [
+      {
+        "name": "riftstrata:wild/iron_mask_prisoner/drag",
+        "attenuation_distance": 14
+      }
+    ]
+  },
+  "wild.corrosion_wing.membrane": {
+    "subtitle": "subtitles.riftstrata.wild.corrosion_wing.membrane",
+    "sounds": [
+      "riftstrata:wild/corrosion_wing/membrane"
+    ]
+  },
+  "wild.corrosion_wing.drip": {
+    "subtitle": "subtitles.riftstrata.wild.corrosion_wing.drip",
+    "sounds": [
+      "riftstrata:wild/corrosion_wing/drip"
     ]
   }
 }

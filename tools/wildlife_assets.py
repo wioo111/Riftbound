@@ -451,6 +451,9 @@ def generate(with_audio=False):
     from immersion_watchman import generate as watchman
     watchman.generate();watchman.fragments()
     if with_audio:watchman.audio()
+    import immersion_iron_prisoner
+    immersion_iron_prisoner.prisoner()
+    if with_audio: immersion_iron_prisoner.sounds()
     import generate_ash_feather_hunter_immersion  # independent authored layer after base assets
     dump(TOOLS / "en_us.json", en)
     dump(TOOLS / "zh_cn.json", zh)

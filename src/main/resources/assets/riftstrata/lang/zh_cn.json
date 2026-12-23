@@ -488,10 +488,10 @@
   "subtitles.riftstrata.wild.bell_keeper.alert": "吊钟看守警觉",
   "subtitles.riftstrata.wild.bell_keeper.action": "铜铃作响",
   "entity.riftstrata.iron_mask_prisoner": "铁面囚徒",
-  "subtitles.riftstrata.wild.iron_mask_prisoner.hurt": "铁面囚徒受击",
-  "subtitles.riftstrata.wild.iron_mask_prisoner.death": "铁面囚徒倒下",
-  "subtitles.riftstrata.wild.iron_mask_prisoner.alert": "铁面囚徒警觉",
-  "subtitles.riftstrata.wild.iron_mask_prisoner.action": "铁面铿响",
+  "subtitles.riftstrata.wild.iron_mask_prisoner.hurt": "囚徒受击",
+  "subtitles.riftstrata.wild.iron_mask_prisoner.death": "囚徒倒地",
+  "subtitles.riftstrata.wild.iron_mask_prisoner.alert": "囚徒警觉",
+  "subtitles.riftstrata.wild.iron_mask_prisoner.action": "铁笼回响",
   "entity.riftstrata.ash_feather_hunter": "灰羽猎手",
   "subtitles.riftstrata.wild.ash_feather_hunter.hurt": "灰羽猎手受击",
   "subtitles.riftstrata.wild.ash_feather_hunter.death": "灰羽猎手倒下",
@@ -1492,5 +1492,8 @@
   "subtitles.riftstrata.wild.lampless_watchman.failure": "打火未燃",
   "subtitles.riftstrata.wild.ash_feather_hunter.feather": "灰羽窸窣",
   "subtitles.riftstrata.wild.ash_feather_hunter.draw": "弓弦渐紧",
-  "subtitles.riftstrata.wild.ash_feather_hunter.release": "弓弦松响"
+  "subtitles.riftstrata.wild.ash_feather_hunter.release": "弓弦松响",
+  "subtitles.riftstrata.wild.iron_mask_prisoner.drag": "断链刮地",
+  "subtitles.riftstrata.wild.corrosion_wing.membrane": "破翼拍响",
+  "subtitles.riftstrata.wild.corrosion_wing.drip": "酸滴嘶响"
 }

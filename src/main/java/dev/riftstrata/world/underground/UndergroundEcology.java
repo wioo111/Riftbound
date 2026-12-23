@@ -35,6 +35,7 @@ public final class UndergroundEcology {
     public static void register(IEventBus bus) {
         ENTITIES.register(bus);
         CragBurrowerSounds.register(bus);
+        CorrosionWingSounds.register(bus);
         bus.addListener(UndergroundEcology::attributes);
         bus.addListener(UndergroundEcology::placements);
     }

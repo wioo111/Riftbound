@@ -488,10 +488,10 @@
   "subtitles.riftstrata.wild.bell_keeper.alert": "Bell Keeper stirs",
   "subtitles.riftstrata.wild.bell_keeper.action": "Bronze clatters",
   "entity.riftstrata.iron_mask_prisoner": "Iron-Masked Prisoner",
-  "subtitles.riftstrata.wild.iron_mask_prisoner.hurt": "Iron-Masked Prisoner recoils",
-  "subtitles.riftstrata.wild.iron_mask_prisoner.death": "Iron-Masked Prisoner falls",
-  "subtitles.riftstrata.wild.iron_mask_prisoner.alert": "Iron-Masked Prisoner stirs",
-  "subtitles.riftstrata.wild.iron_mask_prisoner.action": "Iron mask clangs",
+  "subtitles.riftstrata.wild.iron_mask_prisoner.hurt": "Prisoner recoils",
+  "subtitles.riftstrata.wild.iron_mask_prisoner.death": "Prisoner falls",
+  "subtitles.riftstrata.wild.iron_mask_prisoner.alert": "Prisoner stirs",
+  "subtitles.riftstrata.wild.iron_mask_prisoner.action": "Iron cage clangs",
   "entity.riftstrata.ash_feather_hunter": "Ash-Feather Hunter",
   "subtitles.riftstrata.wild.ash_feather_hunter.hurt": "Ash-Feather Hunter recoils",
   "subtitles.riftstrata.wild.ash_feather_hunter.death": "Ash-Feather Hunter falls",
@@ -1492,5 +1492,8 @@
   "subtitles.riftstrata.wild.lampless_watchman.failure": "Flint scrapes; no flame",
   "subtitles.riftstrata.wild.ash_feather_hunter.feather": "Feathers rustle",
   "subtitles.riftstrata.wild.ash_feather_hunter.draw": "Bowstring draws taut",
-  "subtitles.riftstrata.wild.ash_feather_hunter.release": "Bowstring snaps"
+  "subtitles.riftstrata.wild.ash_feather_hunter.release": "Bowstring snaps",
+  "subtitles.riftstrata.wild.iron_mask_prisoner.drag": "Broken chain scrapes",
+  "subtitles.riftstrata.wild.corrosion_wing.membrane": "Torn membranes flap",
+  "subtitles.riftstrata.wild.corrosion_wing.drip": "An acid drop hisses"
 }

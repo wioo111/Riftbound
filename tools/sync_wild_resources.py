@@ -40,6 +40,8 @@ def wild_fragment(filename):
     overlay_species(result,load(TOOLS/"immersion_silent_miner_fragments"/filename),prefix=prefix)
     prefix="wild.lampless_watchman." if filename=="sounds.json" else "subtitles.riftstrata.wild.lampless_watchman."
     overlay_species(result,load(TOOLS/"immersion_watchman"/filename),prefix=prefix)
+    prefix="wild.iron_mask_prisoner." if filename=="sounds.json" else "subtitles.riftstrata.wild.iron_mask_prisoner."
+    overlay_species(result,load(TOOLS/"immersion_iron_prisoner_fragments"/filename),prefix=prefix)
     prefix="wild.ash_feather_hunter." if filename=="sounds.json" else "subtitles.riftstrata.wild.ash_feather_hunter."
     overlay_species(result,load(ROOT/"art/immersion/ash_feather_hunter"/filename),prefix=prefix)
     for cue,pair in {"drag":("Stone scrapes the ground","石碑拖地"),"chain":("A chain strains","锁链绷紧"),"fall":("A heavy stele falls","巨碑砸地")}.items():
@@ -105,6 +107,14 @@ def crag_fragment(filename):
         else:result[key]=pair[0 if filename=="en_us.json" else 1]
     return result
 
+def corrosion_wing_fragment(filename):
+    result={}
+    for cue,pair in {"membrane":("Torn membranes flap","破翼拍响"),"drip":("An acid drop hisses","酸滴嘶响")}.items():
+        sound=f"wild.corrosion_wing.{cue}";key=f"subtitles.riftstrata.{sound}"
+        if filename=="sounds.json":result[sound]={"subtitle":key,"sounds":[f"riftstrata:wild/corrosion_wing/{cue}"]}
+        else:result[key]=pair[0 if filename=="en_us.json" else 1]
+    return result
+
 def main():
     locales = read_locales(ASSETS)
     protected = load(TOOLS / "contextual_copy.json")
@@ -126,6 +136,7 @@ def main():
             butterfly_fragment(language + ".json"),
             rock_shell_fragment(language + ".json"),
             crag_fragment(language + ".json"),
+            corrosion_wing_fragment(language + ".json"),
             load(ROOT/"art/immersion/copper_sentinel"/(language + ".json")),
             load(ROOT/"art/immersion/ruin_scavenger"/(language + ".json")),
             load(ROOT / "art/immersion/lost_sentinel" / (language + ".json")),
@@ -158,6 +169,7 @@ def main():
     append(sounds, butterfly_fragment("sounds.json"), soundkeys)
     append(sounds, rock_shell_fragment("sounds.json"), soundkeys)
     append(sounds, crag_fragment("sounds.json"), soundkeys)
+    append(sounds, corrosion_wing_fragment("sounds.json"), soundkeys)
     append(sounds, load(ROOT/"art/immersion/copper_sentinel"/"sounds.json"), soundkeys)
     append(sounds, load(ROOT/"art/immersion/ruin_scavenger"/"sounds.json"), soundkeys)
     append(sounds, load(ROOT/"art/immersion/lost_sentinel"/"sounds.json"), soundkeys)
