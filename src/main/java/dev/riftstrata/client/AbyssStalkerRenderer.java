@@ -37,7 +37,7 @@ public final class AbyssStalkerRenderer extends GeoEntityRenderer<AbyssStalker> 
             new ResourceLocation(Riftstrata.ID, "animations/abyss_stalker.animation.json");
 
         @Override public ResourceLocation getModelResource(AbyssStalker stalker) { return GEO; }
-        @Override public ResourceLocation getTextureResource(AbyssStalker stalker) { return SKIN; }
+        @Override public ResourceLocation getTextureResource(AbyssStalker stalker) { return stalker.textureVariant()==0?SKIN:new ResourceLocation(Riftstrata.ID,"textures/entity/abyss_stalker_variant_"+stalker.textureVariant()+".png"); }
         @Override public ResourceLocation getAnimationResource(AbyssStalker stalker) { return CLIPS; }
     }
 }

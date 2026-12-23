@@ -1,0 +1,56 @@
+{
+  "abyss_stalker.rumble": {
+    "subtitle": "subtitles.riftstrata.abyss_stalker.rumble",
+    "sounds": [
+      {
+        "name": "riftstrata:wild/abyss_stalker/rumble",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "abyss_stalker.rush": {
+    "subtitle": "subtitles.riftstrata.abyss_stalker.rush",
+    "sounds": [
+      {
+        "name": "riftstrata:wild/abyss_stalker/rush",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "abyss_stalker.bite": {
+    "subtitle": "subtitles.riftstrata.abyss_stalker.bite",
+    "sounds": [
+      {
+        "name": "riftstrata:wild/abyss_stalker/bite",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "abyss_stalker.turn": {
+    "subtitle": "subtitles.riftstrata.abyss_stalker.turn",
+    "sounds": [
+      {
+        "name": "riftstrata:wild/abyss_stalker/turn",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "abyss_stalker.hurt": {
+    "subtitle": "subtitles.riftstrata.abyss_stalker.hurt",
+    "sounds": [
+      {
+        "name": "riftstrata:wild/abyss_stalker/hurt",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "abyss_stalker.death": {
+    "subtitle": "subtitles.riftstrata.abyss_stalker.death",
+    "sounds": [
+      {
+        "name": "riftstrata:wild/abyss_stalker/death",
+        "attenuation_distance": 12
+      }
+    ]
+  }
+}

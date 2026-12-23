@@ -1,0 +1,95 @@
+{
+  "scope": "resource and model projection only; no JVM/client/server test",
+  "bones": 32,
+  "cubes": 65,
+  "uv_no_overlap": true,
+  "variants": 3,
+  "emission_only_photophore_uv": true,
+  "glow_pixels": [
+    60,
+    54,
+    54
+  ],
+  "original_windup_rush_recover_intervals": true,
+  "warning_rush_continuity": true,
+  "model_xyz_extent": {
+    "swim": [
+      20.904,
+      13.171,
+      40.133
+    ],
+    "warning": [
+      21.214,
+      14.404,
+      39.67
+    ],
+    "rush": [
+      21.256,
+      14.869,
+      40.41
+    ],
+    "recover": [
+      20.993,
+      13.191,
+      40.323
+    ]
+  },
+  "comparison_scale_pixels_per_model_unit": 2.5,
+  "animations": {
+    "swim": 1.4,
+    "circle": 1.1,
+    "warning": 0.9,
+    "rush": 0.5,
+    "recover": 1.1,
+    "hurt": 0.5,
+    "death": 0.9
+  },
+  "audio": {
+    "rumble": {
+      "codec_name": "vorbis",
+      "sample_rate": "24000",
+      "channels": 1,
+      "duration": "0.730000",
+      "sha256": "c14baffad18b6a58b52e144235210da387f7eae7189c8996d520378bbd04ef26"
+    },
+    "rush": {
+      "codec_name": "vorbis",
+      "sample_rate": "24000",
+      "channels": 1,
+      "duration": "0.440000",
+      "sha256": "0ac2aaed5029bce5c10210ced845dd592c59eb5e6a6a790735d830b2bbf36129"
+    },
+    "bite": {
+      "codec_name": "vorbis",
+      "sample_rate": "24000",
+      "channels": 1,
+      "duration": "0.220000",
+      "sha256": "e03dcf4ea17f6fc4c78bb64198a70b71e57d1b42b6fae96a4e05648f42d1df3a"
+    },
+    "turn": {
+      "codec_name": "vorbis",
+      "sample_rate": "24000",
+      "channels": 1,
+      "duration": "0.430000",
+      "sha256": "3ed489dbc5d0ee1306cbd2d4ae4ebe1f0765f571879bb3dcbd2a1620f7610c9a"
+    },
+    "hurt": {
+      "codec_name": "vorbis",
+      "sample_rate": "24000",
+      "channels": 1,
+      "duration": "0.240000",
+      "sha256": "69690df54aaaf3b29e0b6e48f998c09b5fae0273671f6c463f6dca7161113dff"
+    },
+    "death": {
+      "codec_name": "vorbis",
+      "sample_rate": "24000",
+      "channels": 1,
+      "duration": "0.700000",
+      "sha256": "f0aeed196eeb0b247199dbc7e6c47de3f1f4d08e2e53e37adca62cde41a42a7a"
+    }
+  },
+  "preview_hashes": {
+    "offline-silhouettes.png": "7b7a65a9889c97d45b479d2336b64440a58049799354f28efdb76e723a23c935",
+    "offline-model-keyframes.png": "b329e041edce47d4e6516cc43b96a72e539baf3dfb1aa34a4900271e62d38844"
+  }
+}
