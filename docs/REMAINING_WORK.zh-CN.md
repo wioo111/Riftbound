@@ -8,6 +8,8 @@
 
 ## 本轮已满足功能验收（等待远端确认关闭）
 
+- [#63](https://github.com/wioo111/Riftstrata/issues/63)：按原Issue自然生成、真实路线/实景、八生物动作、多角度、边缘、脱战、和平及重登范围独立评审结项（待统一远端确认关闭）。八个物种均有真实原版自然生成来源，其中七个普通NATURAL、岩壳为真实CHUNK_GENERATION；精确7f原版4800刻鲸自然新UUID、真实离地浮游及满血冷存，另六鹿自然新生。五类遗迹真实天然空间与原版生存路线/原箱开取，造船厂和悬空村落还跨另一端并返回，共71件原生奖励。八种标志行为有独立真实原生机制验证，各有客户端 idle/side/hurt/death 四图。最新7f真冷重登原鲸+哨兵锚点，实际追击/损伤/16站退至范围外并清目标、巡逻选承托北点避空岛边缘（其后真因无关天然猎犬死亡，原样保留）；另一冷臂真实和平60刻移除13哨兵+5猎犬，原鲸+5鹿存活，恢复NORMAL，原母本及原角色HP20冷验。未实际加载的鳗/王庭守卫沿原Monster，岩壳/蝶沿PathfinderMob，均无和平覆盖方法；群体机制抽验不冒充逐种和平实测。所有参与新原生运行四维EOF0，无强加载，实际受控定位与自然玩法区分，不要求人为增加每种遗迹另外出口、全种子频率或真人盲找。[普通自然鲸](world/evidence/0.19.1/farrift63-ordinary-whale-7f/RESULT.md)、[五遗迹路线](world/evidence/0.19.1/farrift63-natural-routes-98d/RESULT.md)、[冷重登与边缘](world/evidence/0.19.1/farrift63-relog-edge-peace-7f/normal/RESULT.md)、[真和平](world/evidence/0.19.1/farrift63-relog-edge-peace-7f/peaceful/RESULT.md)、[标志行为](world/evidence/0.19.1/eco-B6-mechanism-closure/)、[鹿鲸蝶岩壳实机](world/evidence/0.19.1/lifecycle-render-6c7/frames/)、[犬鳗哨兵守卫及其余实机](world/evidence/0.19.1/lifecycle-render-5fb/frames/)。
+
 - [#15](https://github.com/wioo111/Riftstrata/issues/15)：在既有六种破眼顺序、部位独立状态、死亡与冷读专项证据上，追加真实末地祭坛召唤（消耗一枚）、普通钻石防护IV生存角色原版力量IV弓23次充能释放，三真眼先后释放、核心170HP保持封锁直到三眼均破坏，实际击杀、拾得原生4夜明碎片，原版合成菜单消耗3制作月华护符，再实际施展12魔力、耐久1、冷却与抵抗生效。独立冷进同UUID、同末地位置、护符耐久和1剩余碎片一致，九实际区块无原Boss/真眼/重复掉落。两次真服零强加载、四维保存exit0；晚期装备与场地系受控前置，非真人完整游程，图形和综合性能仍由统一回归覆盖。[完整闭环](world/evidence/0.19.1/moon-death-closure/survival-ritual-reward/receipt.md)。
 
 - [#257](https://github.com/wioo111/Riftstrata/issues/257)：十类恶地聚落实际结构与真实战利品；真实 seed12001 马车五列支撑由原0/1格补齐为7格、105点112米双向路线，seed735 实走183点189.95米，seed−50119 原生矿井马车、14台阶与703刻潜行，受幽灵攻击中断后同一玩家与损耗原样冷续，从真实击杀、铁镐破上下两层墙到返回原街，16.13HP。三种子存盘区域记录、地形适配与路线实际验收；密度为有条件局部占有率及候选下界，不声称无偏全局密度。全部参与的专服正常四维保存退出；非真人/客户端体验。[三种子链证据](world/evidence/0.19.1/badlands-multiseed-257/final-receipt.json)、[马车地基真实修复](world/evidence/0.19.1/wagon-ground-mine-route/final-receipt.json)。
@@ -53,7 +55,7 @@
 
 - [#256](https://github.com/wioo111/Riftstrata/issues/256)：十二副手遗物收益、代价、切手、盾牌/图腾、真实药水和夜视归属对照；新增候选 a895 实机中英48张有效Tooltip、实际星辰残片死亡/重生跨维以及羽骨原版物理A/B/A。灰烬怀表真实冷暖同一UUID、死亡与原物拾回、完整1200刻冷却仅在g1290再次触发且无叠加，四维保存exit0；独立冷盘回读仍唯一原表，均有生产源码和真实日志证据。自然获取完整路线继续由#260追踪；最终统一JAR再复验，不声称真人全程或自然传送门对照。[图形与药水](world/evidence/0.19.1/relic261-final-gui-a895/README.zh-CN.md)、[羽骨](world/evidence/0.19.1/rel256-feather-native-jump/README.zh-CN.md)、[怀表暖冷生命周期](world/evidence/0.19.1/rel256-watch-native-cold/README.zh-CN.md)。
 
-## 现有未完成验收 / 开发工单（30）
+## 现有未完成验收 / 开发工单（29）
 
 逐项以原正文为验收合同。此表是仍须继续完成的工作。原 #283 完成结项，#19–21 的未验收要求归并入 #36/#35/#33。
 
@@ -71,7 +73,6 @@
 | [#59](https://github.com/wioo111/Riftstrata/issues/59) | v0.17｜异象降临 · 五种可跳过的世界事件 | 真雪地原生随机两臂NO_SAMPLE/HOLD；复用真实雪地及原版时钟，在私有QA中两臂仅控制一次原生随机输入，真实Cold与Blood OMEN重叠在旧版复现；最小修复使t2060清旧槽、保留正确冷却和一次blood.warn、无旧cold.end。纯生产修复本地ebaec949；[实际原生对照](world/evidence/0.19.1/blood-primary-conflict-controlled-7504/README.zh-CN.md)。独立新获取期受控原生对照亦通过：A真RISING后t1800新Cold.warn/新槽，B同候选t1800/2000均无Cold或额外冷却，真实血月正常。[获取对照](world/evidence/0.19.1/blood-primary-conflict-controlled-7504/fresh/README.zh-CN.md)。其他普通触发、全生命周期仍待。 |
 | [#60](https://github.com/wioo111/Riftstrata/issues/60) | v0.18｜失落地牢 · 六类可自由探索的大型建筑 | 六地牢跨种子及完整路线；沉没宫殿 seed2029 天然入口修复，原生铁装无药往返及实物奖励已验证。 |
 | [#61](https://github.com/wioo111/Riftstrata/issues/61) | v0.19｜荒野奇观 · 八种局部地貌 | 八地貌全频、流体。 |
-| [#63](https://github.com/wioo111/Riftstrata/issues/63) | v0.21｜星海遗民 · 八种异界生物与五类遗迹 | 八生物均有原生生成正例（五种普通刷怪，三种加速或新区块）。五类自然遗迹均有实际生存路线正例：精确98d新造船厂69路点、悬空村落75路点，两处实际跨另一出口再返回，满血，共71件原生战利品，四桶重开为空和冷读、母盘不变、四维保存退出0；另三类崩塌王宫、星象塔、巨鲸骨骸保留精确f77d真实原路往返证据。精确7f独立普通原生窗口4800刻，实际新增浮空鲸1、鹿6、晶蝶23、哨兵76、猎犬74、虚空鳗6（真实NATURAL新UUID），鲸出生(371,73,-14)後浮游，冷盘同UUID 24HP、末位y77.78，0强加载，12个调度END采样9低于cap、3满（其中一次出生后11/10），正常四维EOF0；只清理隔离副本历史36票与固定时钟遗留（原91份其它文件和母本不变），初始守卫HOLD零抽样。精确7f同原自然鲸与哨兵真正冷重登同UUID锚点和HP，哨兵实际追击/伤害、16节点现实撤退超196距离平方真实清目标、自然转向承托北边而避开空列，长等待被无关天然猎犬自然杀死如实保留；独立同原冷母本正常登录→60刻合法和平，保持加载原13哨兵+5猎犬全部移除、原鲸+5鹿仍活，恢复NORMAL/原鲸锚点24满血/原actor HP20原位的独立冷证。双臂无强加载、母本不变、四维EOF0。和平实证为上述实际物种，不外推未实际加载的鳗、岩壳、王庭、晶蝶；多角度、动作与遗迹实景依据原合同综合独立审查。[冷重登与边缘/和平](world/evidence/0.19.1/farrift63-relog-edge-peace-7f/normal/RESULT.md)。[五遗迹真实证据](world/evidence/0.19.1/farrift63-natural-routes-98d/RESULT.md)、[鲸真实普通生成](world/evidence/0.19.1/farrift63-ordinary-whale-7f/RESULT.md)。 |
 | [#64](https://github.com/wioo111/Riftstrata/issues/64) | v0.22｜异界君王 · 三场原创大型 Boss 战 | 三Boss完整自然战及奖励。 精确470e三原创Boss同真实活体冷读均通过：巨鲸83.84HP/phase3保持，晶簇锁束REFLECT2重启安全回IDLE，王庭FEINT受伤167.7435HP重启RECOVER3；三者玩家离场真实移除、0陈旧伤/原生掉落，五次原生四维EOF0，独立冷盘暖在/冷退后无。精确98d母体真实原版弓7次释放/6次实际正伤害，172→71.04255HP、箭58→51，破壳保活OPEN停盘剩51刻；真冷读同UUID/HP/破壳及51刻全一致、真实50次递减观察至正常IDLE、退出后411刻移除无伤无奖，两服四维EOF0、冷盘原Boss无残留且母本不变。仍待巨鲸跨岛、母体与王庭真实战斗声画和无提示初见。[五臂证据](world/evidence/0.19.1/original64-active-cold-470e/README.zh-CN.md)、[OPEN新冷读](world/evidence/0.19.1/matriarch64-open-native-98d/README.md)。 |
 | [#65](https://github.com/wioo111/Riftstrata/issues/65) | v0.23｜战斗革新 · 近战、弹道、施法与大型生物反馈 | 动作及性能。 新真实发现霜刃隔墙0伤但旧包仍发5个墙后粒子中心，单类视觉修复后墙后0、墙前2；开旷7中心、6.8880005伤、减速和耐久2全保持，两独立四维EOF0，未声称粒子扩散完全遮挡或强化GUI验证。[真实A/B](world/evidence/0.19.1/rime65-wall-trace-470e/README.zh-CN.md)。 |
 | [#67](https://github.com/wioo111/Riftstrata/issues/67) | v0.25｜世界的回响 · 局部变化与终局探索 | 世界演化各前后对照。 |
