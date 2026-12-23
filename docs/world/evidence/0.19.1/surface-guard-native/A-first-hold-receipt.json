@@ -1,0 +1,16 @@
+{
+  "arm": "A",
+  "failure": "RuntimeError('deadline or JVM exit')",
+  "eof": true,
+  "exit": 0,
+  "dims": [
+    "minecraft:overworld",
+    "minecraft:the_end",
+    "minecraft:the_nether",
+    "riftstrata:far_rift"
+  ],
+  "closed": [],
+  "jar": "ae15a952397e2ebd541295b5cfe4bc0dc522ae7d37029264daea7a7011a660c1",
+  "observer": "e13a582b6c66bf3ba1c8242b7c4bca0199eed46a154134c505a7f037ac4d6086",
+  "raw": "3b314d1185e485aac3c5cbb0ca51a12da2b4dd445ad8f4e64c1cf48805f80356"
+}

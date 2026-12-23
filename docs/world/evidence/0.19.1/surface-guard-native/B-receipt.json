@@ -1,0 +1,19 @@
+{
+  "arm": "B",
+  "failure": null,
+  "eof": true,
+  "exit": 0,
+  "dims": [
+    "minecraft:overworld",
+    "minecraft:the_end",
+    "minecraft:the_nether",
+    "riftstrata:far_rift"
+  ],
+  "closed": [
+    "obsidian",
+    "glade"
+  ],
+  "jar": "484a53f67e8b4683f1c38e4edcf009b20076ef97980c702d6876d48a763aefc2",
+  "observer": "e13a582b6c66bf3ba1c8242b7c4bca0199eed46a154134c505a7f037ac4d6086",
+  "raw": "67f0599852e118aeb87cf66453ef133d92e91968b0f530f6b0d227cc20184f29"
+}

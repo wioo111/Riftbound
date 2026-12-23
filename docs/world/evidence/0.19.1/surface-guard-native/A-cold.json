@@ -1,0 +1,1069 @@
+[
+  {
+    "kind": "obsidian",
+    "origin": [
+      5929,
+      86,
+      1991
+    ],
+    "target_y": 86,
+    "biome": "minecraft:eroded_badlands",
+    "full": 9,
+    "matched": 57,
+    "expected": 57,
+    "dry_reciprocal": true,
+    "route": {
+      "-4,-1": {
+        "-2": {
+          "Name": "minecraft:terracotta"
+        },
+        "-1": {
+          "Name": "minecraft:terracotta"
+        },
+        "0": {
+          "Name": "minecraft:air"
+        },
+        "1": {
+          "Name": "minecraft:air"
+        }
+      },
+      "-4,0": {
+        "-2": {
+          "Name": "minecraft:terracotta"
+        },
+        "-1": {
+          "Name": "minecraft:terracotta"
+        },
+        "0": {
+          "Name": "minecraft:air"
+        },
+        "1": {
+          "Name": "minecraft:air"
+        }
+      },
+      "-4,1": {
+        "-2": {
+          "Name": "minecraft:terracotta"
+        },
+        "-1": {
+          "Name": "minecraft:terracotta"
+        },
+        "0": {
+          "Name": "minecraft:air"
+        },
+        "1": {
+          "Name": "minecraft:air"
+        }
+      },
+      "-3,-1": {
+        "-2": {
+          "Name": "minecraft:terracotta"
+        },
+        "-1": {
+          "Name": "minecraft:terracotta"
+        },
+        "0": {
+          "Name": "minecraft:air"
+        },
+        "1": {
+          "Name": "minecraft:air"
+        }
+      },
+      "-3,0": {
+        "-2": {
+          "Name": "minecraft:terracotta"
+        },
+        "-1": {
+          "Name": "minecraft:terracotta"
+        },
+        "0": {
+          "Name": "minecraft:air"
+        },
+        "1": {
+          "Name": "minecraft:air"
+        }
+      },
+      "-3,1": {
+        "-2": {
+          "Name": "minecraft:terracotta"
+        },
+        "-1": {
+          "Name": "minecraft:terracotta"
+        },
+        "0": {
+          "Name": "minecraft:air"
+        },
+        "1": {
+          "Name": "minecraft:air"
+        }
+      },
+      "-2,-1": {
+        "-2": {
+          "Name": "minecraft:terracotta"
+        },
+        "-1": {
+          "Name": "minecraft:terracotta"
+        },
+        "0": {
+          "Name": "minecraft:air"
+        },
+        "1": {
+          "Name": "minecraft:air"
+        }
+      },
+      "-2,0": {
+        "-2": {
+          "Name": "minecraft:terracotta"
+        },
+        "-1": {
+          "Name": "minecraft:terracotta"
+        },
+        "0": {
+          "Name": "minecraft:air"
+        },
+        "1": {
+          "Name": "minecraft:air"
+        }
+      },
+      "-2,1": {
+        "-2": {
+          "Name": "minecraft:terracotta"
+        },
+        "-1": {
+          "Name": "minecraft:terracotta"
+        },
+        "0": {
+          "Name": "minecraft:air"
+        },
+        "1": {
+          "Name": "minecraft:air"
+        }
+      },
+      "-1,-1": {
+        "-2": {
+          "Name": "minecraft:terracotta"
+        },
+        "-1": {
+          "Name": "minecraft:terracotta"
+        },
+        "0": {
+          "Name": "minecraft:air"
+        },
+        "1": {
+          "Name": "minecraft:air"
+        }
+      },
+      "-1,0": {
+        "-2": {
+          "Name": "minecraft:terracotta"
+        },
+        "-1": {
+          "Name": "minecraft:terracotta"
+        },
+        "0": {
+          "Name": "minecraft:air"
+        },
+        "1": {
+          "Name": "minecraft:air"
+        }
+      },
+      "-1,1": {
+        "-2": {
+          "Name": "minecraft:terracotta"
+        },
+        "-1": {
+          "Name": "minecraft:terracotta"
+        },
+        "0": {
+          "Name": "minecraft:air"
+        },
+        "1": {
+          "Name": "minecraft:air"
+        }
+      },
+      "0,-1": {
+        "-2": {
+          "Name": "minecraft:terracotta"
+        },
+        "-1": {
+          "Name": "minecraft:terracotta"
+        },
+        "0": {
+          "Name": "minecraft:air"
+        },
+        "1": {
+          "Name": "minecraft:air"
+        }
+      },
+      "0,0": {
+        "-2": {
+          "Name": "minecraft:terracotta"
+        },
+        "-1": {
+          "Name": "minecraft:terracotta"
+        },
+        "0": {
+          "Name": "minecraft:air"
+        },
+        "1": {
+          "Name": "minecraft:air"
+        }
+      },
+      "0,1": {
+        "-2": {
+          "Name": "minecraft:terracotta"
+        },
+        "-1": {
+          "Name": "minecraft:terracotta"
+        },
+        "0": {
+          "Name": "minecraft:air"
+        },
+        "1": {
+          "Name": "minecraft:air"
+        }
+      },
+      "1,-1": {
+        "-2": {
+          "Name": "minecraft:terracotta"
+        },
+        "-1": {
+          "Name": "minecraft:terracotta"
+        },
+        "0": {
+          "Name": "minecraft:air"
+        },
+        "1": {
+          "Name": "minecraft:air"
+        }
+      },
+      "1,0": {
+        "-2": {
+          "Name": "minecraft:terracotta"
+        },
+        "-1": {
+          "Name": "minecraft:terracotta"
+        },
+        "0": {
+          "Name": "minecraft:air"
+        },
+        "1": {
+          "Name": "minecraft:air"
+        }
+      },
+      "1,1": {
+        "-2": {
+          "Name": "minecraft:terracotta"
+        },
+        "-1": {
+          "Name": "minecraft:terracotta"
+        },
+        "0": {
+          "Name": "minecraft:air"
+        },
+        "1": {
+          "Name": "minecraft:air"
+        }
+      },
+      "2,-1": {
+        "-2": {
+          "Name": "minecraft:terracotta"
+        },
+        "-1": {
+          "Name": "minecraft:terracotta"
+        },
+        "0": {
+          "Name": "minecraft:air"
+        },
+        "1": {
+          "Name": "minecraft:air"
+        }
+      },
+      "2,0": {
+        "-2": {
+          "Name": "minecraft:terracotta"
+        },
+        "-1": {
+          "Name": "minecraft:terracotta"
+        },
+        "0": {
+          "Name": "minecraft:air"
+        },
+        "1": {
+          "Name": "minecraft:air"
+        }
+      },
+      "2,1": {
+        "-2": {
+          "Name": "minecraft:terracotta"
+        },
+        "-1": {
+          "Name": "minecraft:terracotta"
+        },
+        "0": {
+          "Name": "minecraft:air"
+        },
+        "1": {
+          "Name": "minecraft:air"
+        }
+      },
+      "3,-1": {
+        "-2": {
+          "Name": "minecraft:terracotta"
+        },
+        "-1": {
+          "Name": "minecraft:terracotta"
+        },
+        "0": {
+          "Name": "minecraft:dead_bush"
+        },
+        "1": {
+          "Name": "minecraft:air"
+        }
+      },
+      "3,0": {
+        "-2": {
+          "Name": "minecraft:terracotta"
+        },
+        "-1": {
+          "Name": "minecraft:terracotta"
+        },
+        "0": {
+          "Name": "minecraft:air"
+        },
+        "1": {
+          "Name": "minecraft:air"
+        }
+      },
+      "3,1": {
+        "-2": {
+          "Name": "minecraft:terracotta"
+        },
+        "-1": {
+          "Name": "minecraft:terracotta"
+        },
+        "0": {
+          "Name": "minecraft:air"
+        },
+        "1": {
+          "Name": "minecraft:air"
+        }
+      },
+      "4,-1": {
+        "-2": {
+          "Name": "minecraft:terracotta"
+        },
+        "-1": {
+          "Name": "minecraft:terracotta"
+        },
+        "0": {
+          "Name": "minecraft:air"
+        },
+        "1": {
+          "Name": "minecraft:air"
+        }
+      },
+      "4,0": {
+        "-2": {
+          "Name": "minecraft:terracotta"
+        },
+        "-1": {
+          "Name": "minecraft:terracotta"
+        },
+        "0": {
+          "Name": "minecraft:air"
+        },
+        "1": {
+          "Name": "minecraft:air"
+        }
+      },
+      "4,1": {
+        "-2": {
+          "Name": "minecraft:terracotta"
+        },
+        "-1": {
+          "Name": "minecraft:terracotta"
+        },
+        "0": {
+          "Name": "minecraft:air"
+        },
+        "1": {
+          "Name": "minecraft:air"
+        }
+      }
+    },
+    "shape": {
+      "-3,0,-3": {
+        "Properties": {
+          "axis": "y"
+        },
+        "Name": "minecraft:basalt"
+      },
+      "-3,0,-2": {
+        "Name": "minecraft:blackstone"
+      },
+      "-3,0,2": {
+        "Name": "minecraft:blackstone"
+      },
+      "-3,0,3": {
+        "Properties": {
+          "axis": "y"
+        },
+        "Name": "minecraft:basalt"
+      },
+      "-3,1,-2": {
+        "Name": "minecraft:obsidian"
+      },
+      "-3,1,2": {
+        "Name": "minecraft:obsidian"
+      },
+      "-3,2,-2": {
+        "Name": "minecraft:obsidian"
+      },
+      "-3,2,2": {
+        "Name": "minecraft:obsidian"
+      },
+      "-3,3,-2": {
+        "Name": "minecraft:obsidian"
+      },
+      "-2,0,-3": {
+        "Properties": {
+          "axis": "y"
+        },
+        "Name": "minecraft:basalt"
+      },
+      "-2,0,-2": {
+        "Name": "minecraft:blackstone"
+      },
+      "-2,0,2": {
+        "Name": "minecraft:blackstone"
+      },
+      "-2,0,3": {
+        "Properties": {
+          "axis": "y"
+        },
+        "Name": "minecraft:basalt"
+      },
+      "-2,1,-2": {
+        "Name": "minecraft:obsidian"
+      },
+      "-2,1,2": {
+        "Name": "minecraft:obsidian"
+      },
+      "-2,2,2": {
+        "Name": "minecraft:obsidian"
+      },
+      "-2,3,2": {
+        "Name": "minecraft:obsidian"
+      },
+      "-1,0,-3": {
+        "Properties": {
+          "axis": "y"
+        },
+        "Name": "minecraft:basalt"
+      },
+      "-1,0,-2": {
+        "Name": "minecraft:blackstone"
+      },
+      "-1,0,2": {
+        "Name": "minecraft:blackstone"
+      },
+      "-1,0,3": {
+        "Properties": {
+          "axis": "y"
+        },
+        "Name": "minecraft:basalt"
+      },
+      "-1,1,-2": {
+        "Name": "minecraft:obsidian"
+      },
+      "-1,1,2": {
+        "Name": "minecraft:obsidian"
+      },
+      "-1,2,-2": {
+        "Name": "minecraft:obsidian"
+      },
+      "0,0,-3": {
+        "Properties": {
+          "axis": "y"
+        },
+        "Name": "minecraft:basalt"
+      },
+      "0,0,-2": {
+        "Name": "minecraft:blackstone"
+      },
+      "0,0,2": {
+        "Name": "minecraft:blackstone"
+      },
+      "0,0,3": {
+        "Properties": {
+          "axis": "y"
+        },
+        "Name": "minecraft:basalt"
+      },
+      "0,1,-2": {
+        "Name": "minecraft:obsidian"
+      },
+      "0,1,2": {
+        "Name": "minecraft:obsidian"
+      },
+      "0,2,-2": {
+        "Name": "minecraft:obsidian"
+      },
+      "0,2,2": {
+        "Name": "minecraft:obsidian"
+      },
+      "0,3,-2": {
+        "Name": "minecraft:obsidian"
+      },
+      "1,0,-3": {
+        "Properties": {
+          "axis": "y"
+        },
+        "Name": "minecraft:basalt"
+      },
+      "1,0,-2": {
+        "Name": "minecraft:blackstone"
+      },
+      "1,0,2": {
+        "Name": "minecraft:blackstone"
+      },
+      "1,0,3": {
+        "Properties": {
+          "axis": "y"
+        },
+        "Name": "minecraft:basalt"
+      },
+      "1,1,-2": {
+        "Name": "minecraft:obsidian"
+      },
+      "1,1,2": {
+        "Name": "minecraft:obsidian"
+      },
+      "1,2,2": {
+        "Name": "minecraft:obsidian"
+      },
+      "1,3,2": {
+        "Name": "minecraft:obsidian"
+      },
+      "2,0,-3": {
+        "Properties": {
+          "axis": "y"
+        },
+        "Name": "minecraft:basalt"
+      },
+      "2,0,-2": {
+        "Name": "minecraft:blackstone"
+      },
+      "2,0,2": {
+        "Name": "minecraft:blackstone"
+      },
+      "2,0,3": {
+        "Properties": {
+          "axis": "y"
+        },
+        "Name": "minecraft:basalt"
+      },
+      "2,1,-2": {
+        "Name": "minecraft:obsidian"
+      },
+      "2,1,2": {
+        "Name": "minecraft:obsidian"
+      },
+      "2,2,-2": {
+        "Name": "minecraft:obsidian"
+      },
+      "3,0,-3": {
+        "Properties": {
+          "axis": "y"
+        },
+        "Name": "minecraft:basalt"
+      },
+      "3,0,-2": {
+        "Name": "minecraft:blackstone"
+      },
+      "3,0,2": {
+        "Name": "minecraft:blackstone"
+      },
+      "3,0,3": {
+        "Properties": {
+          "axis": "y"
+        },
+        "Name": "minecraft:basalt"
+      },
+      "3,1,-2": {
+        "Name": "minecraft:obsidian"
+      },
+      "3,1,2": {
+        "Name": "minecraft:obsidian"
+      },
+      "3,2,-2": {
+        "Name": "minecraft:obsidian"
+      },
+      "3,2,2": {
+        "Name": "minecraft:obsidian"
+      },
+      "3,3,-2": {
+        "Name": "minecraft:obsidian"
+      }
+    },
+    "start_keys": [],
+    "reference_keys": []
+  },
+  {
+    "kind": "glade",
+    "origin": [
+      -234,
+      64,
+      647
+    ],
+    "target_y": 64,
+    "biome": "minecraft:dark_forest",
+    "full": 9,
+    "matched": 0,
+    "expected": 30,
+    "dry_reciprocal": true,
+    "route": {
+      "-4,0": {
+        "-2": {
+          "Name": "minecraft:dirt"
+        },
+        "-1": {
+          "Properties": {
+            "snowy": "false"
+          },
+          "Name": "minecraft:grass_block"
+        },
+        "0": {
+          "Name": "minecraft:air"
+        },
+        "1": {
+          "Name": "minecraft:air"
+        }
+      },
+      "-4,1": {
+        "-2": {
+          "Name": "minecraft:rooted_dirt"
+        },
+        "-1": {
+          "Name": "minecraft:dirt"
+        },
+        "0": {
+          "Properties": {
+            "snowy": "false"
+          },
+          "Name": "minecraft:grass_block"
+        },
+        "1": {
+          "Name": "minecraft:air"
+        }
+      },
+      "-3,0": {
+        "-2": {
+          "Name": "minecraft:dirt"
+        },
+        "-1": {
+          "Properties": {
+            "snowy": "false"
+          },
+          "Name": "minecraft:grass_block"
+        },
+        "0": {
+          "Name": "minecraft:air"
+        },
+        "1": {
+          "Name": "minecraft:air"
+        }
+      },
+      "-3,1": {
+        "-2": {
+          "Name": "minecraft:dirt"
+        },
+        "-1": {
+          "Name": "minecraft:dirt"
+        },
+        "0": {
+          "Properties": {
+            "snowy": "false"
+          },
+          "Name": "minecraft:grass_block"
+        },
+        "1": {
+          "Name": "minecraft:air"
+        }
+      },
+      "-2,0": {
+        "-2": {
+          "Name": "minecraft:dirt"
+        },
+        "-1": {
+          "Properties": {
+            "snowy": "false"
+          },
+          "Name": "minecraft:grass_block"
+        },
+        "0": {
+          "Name": "minecraft:air"
+        },
+        "1": {
+          "Name": "minecraft:air"
+        }
+      },
+      "-2,1": {
+        "-2": {
+          "Name": "minecraft:dirt"
+        },
+        "-1": {
+          "Properties": {
+            "snowy": "false"
+          },
+          "Name": "minecraft:grass_block"
+        },
+        "0": {
+          "Name": "minecraft:air"
+        },
+        "1": {
+          "Name": "minecraft:air"
+        }
+      },
+      "-1,0": {
+        "-2": {
+          "Name": "minecraft:dirt"
+        },
+        "-1": {
+          "Properties": {
+            "snowy": "false"
+          },
+          "Name": "minecraft:grass_block"
+        },
+        "0": {
+          "Name": "minecraft:air"
+        },
+        "1": {
+          "Name": "minecraft:air"
+        }
+      },
+      "-1,1": {
+        "-2": {
+          "Name": "minecraft:dirt"
+        },
+        "-1": {
+          "Properties": {
+            "snowy": "false"
+          },
+          "Name": "minecraft:grass_block"
+        },
+        "0": {
+          "Name": "minecraft:air"
+        },
+        "1": {
+          "Name": "minecraft:air"
+        }
+      },
+      "0,0": {
+        "-2": {
+          "Name": "minecraft:dirt"
+        },
+        "-1": {
+          "Properties": {
+            "snowy": "false"
+          },
+          "Name": "minecraft:grass_block"
+        },
+        "0": {
+          "Name": "minecraft:air"
+        },
+        "1": {
+          "Name": "minecraft:air"
+        }
+      },
+      "0,1": {
+        "-2": {
+          "Name": "minecraft:dirt"
+        },
+        "-1": {
+          "Properties": {
+            "snowy": "false"
+          },
+          "Name": "minecraft:grass_block"
+        },
+        "0": {
+          "Name": "minecraft:air"
+        },
+        "1": {
+          "Name": "minecraft:air"
+        }
+      },
+      "1,0": {
+        "-2": {
+          "Name": "minecraft:dirt"
+        },
+        "-1": {
+          "Properties": {
+            "snowy": "false"
+          },
+          "Name": "minecraft:grass_block"
+        },
+        "0": {
+          "Name": "minecraft:air"
+        },
+        "1": {
+          "Name": "minecraft:air"
+        }
+      },
+      "1,1": {
+        "-2": {
+          "Name": "minecraft:dirt"
+        },
+        "-1": {
+          "Properties": {
+            "snowy": "false"
+          },
+          "Name": "minecraft:grass_block"
+        },
+        "0": {
+          "Name": "minecraft:air"
+        },
+        "1": {
+          "Name": "minecraft:air"
+        }
+      },
+      "2,0": {
+        "-2": {
+          "Name": "minecraft:dirt"
+        },
+        "-1": {
+          "Properties": {
+            "snowy": "false"
+          },
+          "Name": "minecraft:grass_block"
+        },
+        "0": {
+          "Name": "minecraft:air"
+        },
+        "1": {
+          "Name": "minecraft:air"
+        }
+      },
+      "2,1": {
+        "-2": {
+          "Name": "minecraft:dirt"
+        },
+        "-1": {
+          "Properties": {
+            "snowy": "false"
+          },
+          "Name": "minecraft:grass_block"
+        },
+        "0": {
+          "Name": "minecraft:air"
+        },
+        "1": {
+          "Name": "minecraft:air"
+        }
+      },
+      "3,0": {
+        "-2": {
+          "Name": "minecraft:dirt"
+        },
+        "-1": {
+          "Properties": {
+            "snowy": "false"
+          },
+          "Name": "minecraft:grass_block"
+        },
+        "0": {
+          "Name": "minecraft:air"
+        },
+        "1": {
+          "Name": "minecraft:air"
+        }
+      },
+      "3,1": {
+        "-2": {
+          "Name": "minecraft:dirt"
+        },
+        "-1": {
+          "Properties": {
+            "snowy": "false"
+          },
+          "Name": "minecraft:grass_block"
+        },
+        "0": {
+          "Name": "minecraft:air"
+        },
+        "1": {
+          "Name": "minecraft:air"
+        }
+      },
+      "4,0": {
+        "-2": {
+          "Name": "minecraft:dirt"
+        },
+        "-1": {
+          "Properties": {
+            "snowy": "false"
+          },
+          "Name": "minecraft:grass_block"
+        },
+        "0": {
+          "Name": "minecraft:air"
+        },
+        "1": {
+          "Name": "minecraft:air"
+        }
+      },
+      "4,1": {
+        "-2": {
+          "Name": "minecraft:dirt"
+        },
+        "-1": {
+          "Properties": {
+            "snowy": "false"
+          },
+          "Name": "minecraft:grass_block"
+        },
+        "0": {
+          "Name": "minecraft:air"
+        },
+        "1": {
+          "Name": "minecraft:air"
+        }
+      }
+    },
+    "shape": {
+      "-4,3,-3": {
+        "Name": "minecraft:air"
+      },
+      "-3,0,-3": {
+        "Name": "minecraft:air"
+      },
+      "-3,1,-3": {
+        "Name": "minecraft:air"
+      },
+      "-3,1,-2": {
+        "Name": "minecraft:air"
+      },
+      "-3,2,-3": {
+        "Name": "minecraft:air"
+      },
+      "-3,3,-4": {
+        "Name": "minecraft:air"
+      },
+      "-3,3,-3": {
+        "Name": "minecraft:air"
+      },
+      "-3,3,-2": {
+        "Name": "minecraft:air"
+      },
+      "-3,4,-3": {
+        "Properties": {
+          "east": "false",
+          "south": "false",
+          "north": "false",
+          "west": "false",
+          "up": "true",
+          "down": "false"
+        },
+        "Name": "minecraft:brown_mushroom_block"
+      },
+      "-2,3,-3": {
+        "Name": "minecraft:air"
+      },
+      "-1,3,3": {
+        "Name": "minecraft:air"
+      },
+      "0,0,3": {
+        "Name": "minecraft:air"
+      },
+      "0,1,2": {
+        "Properties": {
+          "east": "false",
+          "south": "false",
+          "north": "true",
+          "west": "false",
+          "up": "false",
+          "down": "false"
+        },
+        "Name": "minecraft:red_mushroom_block"
+      },
+      "0,1,3": {
+        "Name": "minecraft:air"
+      },
+      "0,2,3": {
+        "Name": "minecraft:air"
+      },
+      "0,3,2": {
+        "Properties": {
+          "east": "false",
+          "south": "false",
+          "north": "true",
+          "west": "false",
+          "up": "true",
+          "down": "false"
+        },
+        "Name": "minecraft:red_mushroom_block"
+      },
+      "0,3,3": {
+        "Name": "minecraft:air"
+      },
+      "0,3,4": {
+        "Properties": {
+          "east": "true",
+          "south": "true",
+          "north": "true",
+          "west": "true",
+          "up": "false",
+          "down": "false"
+        },
+        "Name": "minecraft:mushroom_stem"
+      },
+      "0,4,3": {
+        "Properties": {
+          "east": "false",
+          "south": "false",
+          "north": "true",
+          "west": "false",
+          "up": "true",
+          "down": "false"
+        },
+        "Name": "minecraft:red_mushroom_block"
+      },
+      "1,3,3": {
+        "Name": "minecraft:air"
+      },
+      "2,3,-2": {
+        "Name": "minecraft:air"
+      },
+      "3,0,-2": {
+        "Name": "minecraft:air"
+      },
+      "3,1,-2": {
+        "Name": "minecraft:air"
+      },
+      "3,1,-1": {
+        "Name": "minecraft:air"
+      },
+      "3,2,-2": {
+        "Name": "minecraft:air"
+      },
+      "3,3,-3": {
+        "Name": "minecraft:air"
+      },
+      "3,3,-2": {
+        "Name": "minecraft:air"
+      },
+      "3,3,-1": {
+        "Name": "minecraft:air"
+      },
+      "3,4,-2": {
+        "Name": "minecraft:air"
+      },
+      "4,3,-2": {
+        "Name": "minecraft:air"
+      }
+    },
+    "start_keys": [],
+    "reference_keys": []
+  }
+]
