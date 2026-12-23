@@ -1,0 +1,78 @@
+{
+  "mode": "palace-fresh-C",
+  "scope": "natural generated/saved geometry and controlled actual survival swim, no human/client claim",
+  "mods": {
+    "riftstrata-0.19.1-candidate-complete.jar": "12042c9763970c7010fe7d2fe923329f1ea45f0f7e8703c567d734a3ce7c749b",
+    "NEVER-SHIP-palace-loot260-v4.jar": "462080c5f2263aaeed1f05b78509ac559a63d931aa0f40561925c2116175095b"
+  },
+  "rawSHA": "55258b2b06695c0d312bcbce58bdcaa2d7f8a7006b9aa20e270028cf0488f889",
+  "terminalSHA": "0943d1e8f496708edfe7b77d0fe46d0d5f398938c66d0d69df004d2439ff17b5",
+  "savedDimensions": [
+    "DIM-1",
+    "DIM1",
+    "Wild275Synthetic",
+    "far_rift"
+  ],
+  "actualSavedStructureChunk": [
+    -201,
+    214
+  ],
+  "actualSavedBarrel": {
+    "keepPacked": 0,
+    "x": -3227,
+    "y": 43,
+    "Items": [],
+    "z": 3442,
+    "id": "minecraft:barrel"
+  },
+  "actualPlayerUUID": "6b458fee-ded2-4a59-80be-c3617df4e275",
+  "actualPlayerNBT_SHA": "b6be51f5e1747292a1d7a5246ab610d8bc467181f5d421de78b466e9c1a8c71e",
+  "actualPlayerPosition": [
+    -3205.5,
+    63.0,
+    3437.5
+  ],
+  "actualPlayerHealth": 20.0,
+  "actualAir": 300,
+  "actualInventory": [
+    {
+      "Slot": 3,
+      "id": "minecraft:gold_nugget",
+      "Count": 2
+    },
+    {
+      "Slot": 4,
+      "id": "minecraft:lapis_lazuli",
+      "Count": 1
+    },
+    {
+      "Slot": 5,
+      "id": "riftstrata:nameless_dagger",
+      "Count": 1,
+      "tag": {
+        "Damage": 0
+      }
+    },
+    {
+      "Slot": 6,
+      "id": "minecraft:iron_ingot",
+      "Count": 3
+    },
+    {
+      "Slot": 7,
+      "id": "minecraft:iron_nugget",
+      "Count": 5
+    },
+    {
+      "Slot": 8,
+      "id": "minecraft:emerald",
+      "Count": 7
+    }
+  ],
+  "actualHeart": false,
+  "minAir": 72,
+  "rawEnd": "WILD275_NATIVE PALACE_NATIVE_ROUTE_END run=0 completedLegs=5 minAir=72 hp=20.0 reason=nativeFullRoundTripNoDrownedHeartRandomResult mode=palace-fresh-C desiredDrownedHeart=false oldOpened=false maxStepError=1.819100425848319E-13 position=BlockPos{x=-3206, y=63, z=3437}",
+  "normalExit": true,
+  "passNativeRouteAndPersistence": true,
+  "nativeOriginalLootSeed": -7037384361829572063
+}

@@ -1,0 +1,73 @@
+WORLD_SOURCE /workspace/scratch/8b668d397669/qa-palace-front-20261223/native-B/PalaceSynthetic
+FOLDER /workspace/scratch/8b668d397669/qa-wildlife-20261223/story260-latest/runtime-20261223-023613
+PRODUCT_SHA 12042c9763970c7010fe7d2fe923329f1ea45f0f7e8703c567d734a3ce7c749b
+PRIVATE_FIXTURE_SHA 462080c5f2263aaeed1f05b78509ac559a63d931aa0f40561925c2116175095b
+RUN ['/workspace/scratch/8b668d397669/qa-common/jdk/jdk-17.0.21.1+2/bin/java', '-Xms256m', '-Xmx1150m', '-XX:ActiveProcessorCount=1', '-Driftwild275qa=true', '-Driftwild275qa.suite=palace-fresh-C', '-Driftwild275qa.window=2400', '@libraries/net/minecraftforge/forge/1.20.1-47.3.0/unix_args.txt', 'nogui']
+PID 11
+[02:36:41] [Yggdrasil Key Fetcher/ERROR] [mojang/YggdrasilServicesKeyInfo]: Failed to request yggdrasil public key
+[02:37:24] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[02:37:24] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[02:37:24] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[02:37:24] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[02:37:24] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[02:37:24] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[02:37:24] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[02:37:24] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[02:37:24] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[02:37:24] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[02:37:24] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[02:37:24] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[02:37:25] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[02:37:25] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[02:37:25] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[02:37:25] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[02:37:25] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[02:37:25] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[02:37:25] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[02:37:25] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[02:37:26] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[02:37:26] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[02:37:27] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[02:37:27] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[02:37:28] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[02:37:28] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[02:37:29] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[02:37:29] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[02:37:30] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 55%
+[02:37:31] [Server thread/INFO] [minecraft/DedicatedServer]: Done (40.639s)! For help, type "help"
+WILD275_NATIVE PALACE_NATIVE_ROUTE_START ordinaryIron=true oneInitialPositioning=true noEffectsNoAirSet=true cold=false pos=BlockPos{x=-3206, y=63, z=3437}
+WILD275_NATIVE PALACE_NATIVE_ROUTE_PROGRESS run=0 leg=0 index=4 air=287 inWater=true underwater=true hp=20.0
+WILD275_NATIVE PALACE_NATIVE_ROUTE_PROGRESS run=0 leg=0 index=14 air=227 inWater=true underwater=true hp=20.0
+WILD275_NATIVE PALACE_NATIVE_ROUTE_PROGRESS run=0 leg=0 index=24 air=167 inWater=true underwater=true hp=20.0
+WILD275_NATIVE PALACE_NATIVE_ROUTE_PROGRESS run=0 leg=0 index=35 air=107 inWater=true underwater=true hp=20.0
+WILD275_NATIVE PALACE_NATIVE_ROUTE_PROGRESS run=0 leg=0 index=43 air=177 inWater=false underwater=false hp=20.0
+WILD275_NATIVE PALACE_NATIVE_LEG_RESULT leg=0 air=297 hp=20.0 actualDry=true position=BlockPos{x=-3214, y=41, z=3436} waited=45
+WILD275_NATIVE PALACE_NATIVE_ROUTE_PROGRESS run=0 leg=1 index=5 air=281 inWater=true underwater=true hp=20.0
+WILD275_NATIVE PALACE_NATIVE_ROUTE_PROGRESS run=0 leg=1 index=15 air=221 inWater=true underwater=true hp=20.0
+WILD275_NATIVE PALACE_NATIVE_ROUTE_PROGRESS run=0 leg=1 index=25 air=206 inWater=true underwater=false hp=20.0
+WILD275_NATIVE NATIVE_PALACE_REAL_START mode=palace-fresh-C chunk=[-201, 214] bbox=BoundingBox{minX=-3230, minY=37, minZ=3432, maxX=-3208, maxY=48, maxZ=3450}
+WILD275_NATIVE PALACE_NATIVE_LOOT realBarrelUse=CONSUME originalTable=riftstrata:chests/wilderness/palace originalSeed=-7037384361829572063 transfer=[1 emerald, 1 iron_nugget, 4 emerald, 1 iron_ingot, 1 nameless_dagger, 1 emerald, 1 iron_nugget, 1 lapis_lazuli, 2 iron_nugget, 1 iron_nugget, 1 gold_nugget, 1 emerald, 1 gold_nugget, 2 iron_ingot] desiredHeart=false pos=BlockPos{x=-3227, y=43, z=3442}
+WILD275_NATIVE PALACE_ACTUAL_REOPEN_EMPTY desiredHeart=false oldOpened=false
+WILD275_NATIVE PALACE_NATIVE_LEG_RESULT leg=1 air=298 hp=20.0 actualDry=true position=BlockPos{x=-3226, y=43, z=3441} waited=21
+WILD275_NATIVE PALACE_NATIVE_ROUTE_PROGRESS run=0 leg=2 index=6 air=274 inWater=true underwater=true hp=20.0
+WILD275_NATIVE PALACE_NATIVE_ROUTE_PROGRESS run=0 leg=2 index=16 air=214 inWater=true underwater=true hp=20.0
+WILD275_NATIVE PALACE_NATIVE_ROUTE_PROGRESS run=0 leg=2 index=26 air=234 inWater=false underwater=false hp=20.0
+WILD275_NATIVE PALACE_NATIVE_LEG_RESULT leg=2 air=298 hp=20.0 actualDry=true position=BlockPos{x=-3214, y=41, z=3436} waited=21
+WILD275_NATIVE PALACE_NATIVE_ROUTE_PROGRESS run=0 leg=3 index=8 air=267 inWater=true underwater=true hp=20.0
+WILD275_NATIVE PALACE_NATIVE_ROUTE_PROGRESS run=0 leg=3 index=18 air=207 inWater=true underwater=true hp=20.0
+WILD275_NATIVE PALACE_NATIVE_LEG_RESULT leg=3 air=207 hp=20.0 actualDry=false position=BlockPos{x=-3208, y=41, z=3437} waited=0
+WILD275_NATIVE PALACE_NATIVE_ROUTE_PROGRESS run=0 leg=4 index=10 air=147 inWater=true underwater=true hp=20.0
+WILD275_NATIVE PALACE_NATIVE_ROUTE_PROGRESS run=0 leg=4 index=20 air=87 inWater=true underwater=true hp=20.0
+WILD275_NATIVE PALACE_NATIVE_ROUTE_PROGRESS run=0 leg=4 index=25 air=252 inWater=false underwater=false hp=20.0
+WILD275_NATIVE PALACE_NATIVE_LEG_RESULT leg=4 air=296 hp=20.0 actualDry=true position=BlockPos{x=-3206, y=63, z=3437} waited=45
+WILD275_NATIVE PALACE_NATIVE_ROUTE_END run=0 completedLegs=5 minAir=72 hp=20.0 reason=nativeFullRoundTripNoDrownedHeartRandomResult mode=palace-fresh-C desiredDrownedHeart=false oldOpened=false maxStepError=1.819100425848319E-13 position=BlockPos{x=-3206, y=63, z=3437}
+WILD275_NATIVE COMPLETE_FOR_STOP
+[02:39:09] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[02:39:09] [Server thread/INFO] [minecraft/MinecraftServer]: Saving players
+[02:39:09] [Server thread/INFO] [minecraft/MinecraftServer]: Saving worlds
+[02:39:12] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[PalaceSynthetic]'/minecraft:overworld
+[02:39:20] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[PalaceSynthetic]'/minecraft:the_end
+[02:39:20] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[PalaceSynthetic]'/riftstrata:far_rift
+[02:39:20] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[PalaceSynthetic]'/minecraft:the_nether
+EXIT 0
+LOG_SHA 55258b2b06695c0d312bcbce58bdcaa2d7f8a7006b9aa20e270028cf0488f889
