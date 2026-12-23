@@ -11,12 +11,13 @@
 - [#251](https://github.com/wioo111/Riftstrata/issues/251)：双语13节点、真实改键K、首入、GUI缩放及构造旧状态重登补九篇；历史旧版二进制档未重新加载（按用户此前要求停止旧档专项）。
 - [#276](https://github.com/wioo111/Riftstrata/issues/276)：C12真实远床冷重启17项、正常睡眠4项，并在正式0.19.1追加31项双玩家/换手/毁床/战斗/超时/重复/消耗；均完成。
 - [#282](https://github.com/wioo111/Riftstrata/issues/282)：28配方，20食物，实际食用/营养/魔力及满背包原版容器归还、冷重启；正式0.19.1实证。
+- [#285](https://github.com/wioo111/Riftstrata/issues/285)：既有36–41配方、I32–36发射器、漏斗/投掷器和实际C7/C8传送共鸣；追加真实守村电路及冷重启7项、5类弹药连续脉冲与空弹20项、实际1200刻超时，正式0.19.1真服保存退出0。
 - [#286](https://github.com/wioo111/Riftstrata/issues/286)：既有C3/C5锻造、铁砧、砂轮主流程；正式0.19.1原生追加25项及真实客户端30样本精确15%空中转向。
 - [#287](https://github.com/wioo111/Riftstrata/issues/287)：十药、九特殊交互在既有C5实测基础上补齐正式0.19.1全变体、效果、旧药、失败及重载。
 
 [补验日志、截图散列](crafts/evidence/0.19.1/closure-supplement/sha256.json)，[当前包真实GUI说明](crafts/evidence/0.19.1/supplement-journal/summary.json)。血肉墙真实冷重启带伤UUID保留已通过，但多种子和客户端完整战斗仍待补；#277 还缺望远镜多角色及其他正例。
 
-## 现有未完成验收 / 开发工单（51）
+## 现有未完成验收 / 开发工单（50）
 
 逐项以原正文为验收合同。此表是仍须继续完成的工作。原 #283 完成结项，#19–21 的未验收要求归并入 #36/#35/#33。
 
@@ -70,7 +71,6 @@
 | [#280](https://github.com/wioo111/Riftstrata/issues/280) | 百工奇术 00｜开发总控 · 117 条配方、47 项交互与统一交付 | 百工奇术总控：所有子任务下述未验事项与统一完整验收。 |
 | [#281](https://github.com/wioo111/Riftstrata/issues/281) | 百工奇术 01｜生产基线、生态掉落与高炉回收 · 01–27、54–59 | 七目标生物自然刷新、抢夺及原料掉落链。 |
 | [#284](https://github.com/wioo111/Riftstrata/issues/284) | 百工奇术 04｜局地雷暴、雷暴指南针与充能棱晶 · I37–I38 | 首次自然雷暴到下一处完整路线、多方争用、重登。 |
-| [#285](https://github.com/wioo111/Riftstrata/issues/285) | 百工奇术 05｜原版红石接入、灯具与自动防御 · 36–41、I32–I36 | 守村电路端到端及重载。 |
 | [#288](https://github.com/wioo111/Riftstrata/issues/288) | 百工奇术 08｜探险地图维护与四地考古 · I16–I19、I44–I47 | 四地自然刷取、有效图、满包与重登。 |
 | [#289](https://github.com/wioo111/Riftstrata/issues/289) | 百工奇术 09｜织布机八面战旗与五张可播放唱片 · I20–I27、I39–I43 | 冰寺唱片自然中奖、Boss资格及真人听感；三个自然箱未中奖，256次真实抽取36中。 |
 
