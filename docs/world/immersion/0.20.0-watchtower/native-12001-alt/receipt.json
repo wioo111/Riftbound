@@ -1,0 +1,94 @@
+{
+  "seed": 12001,
+  "production_sha": "bd5be8d14dc42110fe46610b27e9539c35746700405dd173495325a5c5a530d8",
+  "fixture_sha": "17f06442975442515515bf6ca6d9dab4d3a28704171a81712059a2580130fb16",
+  "raw_sha": "4c144e559aa2830153af8d5103fc3a0e064ebdab652ec67152f9577acea334c0",
+  "exit": 0,
+  "dimensions": [
+    "minecraft:overworld",
+    "minecraft:the_end",
+    "minecraft:the_nether",
+    "riftstrata:far_rift"
+  ],
+  "stop": [
+    "observer-terminal"
+  ],
+  "events": [
+    "ARM_READY seed=12001 sites=1 initial_full=0 zero_force=true",
+    "BEGIN site=tower center=-87,-24 initial=(-1479.5, 240.0, -375.5) far=true",
+    "LOAD site=tower x=-88 z=-23 new=true",
+    "LOAD site=tower x=-88 z=-24 new=true",
+    "LOAD site=tower x=-88 z=-25 new=true",
+    "LOAD site=tower x=-87 z=-23 new=true",
+    "LOAD site=tower x=-87 z=-24 new=true",
+    "LOAD site=tower x=-87 z=-25 new=true",
+    "LOAD site=tower x=-86 z=-24 new=true",
+    "LOAD site=tower x=-86 z=-23 new=true",
+    "LOAD site=tower x=-86 z=-25 new=true",
+    "WINDOW site=tower ticks=892 full=9 new=9 distance=96.0 force=0 creative=true",
+    "PASS_PLAYER_WINDOWS seed=12001 sites=1",
+    "READY_FOR_CLEAN_STOP"
+  ],
+  "new_full_windows": {
+    "tower": true
+  },
+  "clean": true,
+  "donor_unchanged": true,
+  "forcing": false,
+  "eligible_denominator": "9 FULL each selected window; no general frequency or chunk-generation CPU-time claim",
+  "positive": {
+    "tower": false
+  },
+  "cold": {
+    "tower": {
+      "qualified": false,
+      "origin": [
+        -1384,
+        69,
+        -376
+      ],
+      "rotation": "CLOCKWISE_90",
+      "child": {
+        "BB": [
+          -1390,
+          69,
+          -376,
+          -1384,
+          81,
+          -370
+        ],
+        "PosZ": -376,
+        "PosX": -1384,
+        "pool_element": {
+          "location": "riftstrata:ancient/watchtower",
+          "processors": "minecraft:empty",
+          "projection": "rigid",
+          "element_type": "minecraft:single_pool_element"
+        },
+        "PosY": 69,
+        "rotation": "CLOCKWISE_90",
+        "id": "minecraft:jigsaw",
+        "GD": 0,
+        "O": -1,
+        "ground_level_delta": 1,
+        "junctions": []
+      },
+      "authored": 296,
+      "mismatches": [],
+      "footing": true,
+      "doors": true,
+      "lanes": [],
+      "archive": [
+        {
+          "LootTable": "riftstrata:chests/ancient/archive",
+          "keepPacked": 0,
+          "x": -1388,
+          "y": 71,
+          "z": -371,
+          "id": "minecraft:barrel",
+          "LootTableSeed": -3769285724574300977
+        }
+      ]
+    }
+  }
+}
