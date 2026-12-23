@@ -1,6 +1,7 @@
 package dev.riftstrata.client;
 
 import dev.riftstrata.*;
+import net.minecraft.client.renderer.culling.Frustum;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
@@ -20,6 +21,11 @@ public final class EyeRenderer extends ArrivalRenderer<CthulhuEye> {
         super(ctx,new Model());
         shadowRadius=1.1f;
         addRenderLayer(new software.bernie.geckolib.renderer.layer.AutoGlowingGeoLayer<>(this));
+    }
+    // The animated model can reach beyond the physical box; this bounds only frustum testing.
+    @Override public boolean shouldRender(CthulhuEye boss, Frustum frustum, double x, double y, double z) {
+        return super.shouldRender(boss, frustum, x, y, z)
+            || boss.getType()==Riftstrata.EYE.get() && visibleRig(boss, frustum, x, y, z, 5.0, -4.0, 6.0);
     }
     @Override protected float getDeathMaxRotation(CthulhuEye e) { return 0; }
     @Override protected void applyRotations(CthulhuEye e,com.mojang.blaze3d.vertex.PoseStack stack,float age,float yaw,float partial) {

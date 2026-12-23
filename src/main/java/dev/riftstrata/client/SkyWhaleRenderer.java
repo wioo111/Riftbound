@@ -2,6 +2,7 @@ package dev.riftstrata.client;
 
 import dev.riftstrata.boss.skywhale.SkyWhale;
 import dev.riftstrata.boss.skywhale.SkyWhaleContent;
+import net.minecraft.client.renderer.culling.Frustum;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.api.distmarker.Dist;
@@ -22,6 +23,12 @@ public final class SkyWhaleRenderer extends GeoEntityRenderer<SkyWhale> {
         super(ctx,new Model());
         shadowRadius=1.85F;
         addRenderLayer(new AutoGlowingGeoLayer<>(this));
+    }
+    @Override public boolean shouldRender(SkyWhale whale, Frustum frustum, double x, double y, double z) {
+        // Authored 14 x 9 visibility envelope centered two blocks above the root.
+        // Keep selection, movement and the tail weak spot on their existing boxes.
+        return super.shouldRender(whale, frustum, x, y, z)
+            || ArrivalRenderer.visibleRig(whale, frustum, x, y, z, 7.0, -2.5, 6.5);
     }
     @Override protected float getDeathMaxRotation(SkyWhale e) { return 0; }
     private static final class Model extends GeoModel<SkyWhale> {

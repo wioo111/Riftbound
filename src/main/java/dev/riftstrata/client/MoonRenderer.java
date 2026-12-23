@@ -4,6 +4,7 @@ import software.bernie.geckolib.renderer.GeoEntityRenderer;
 
 import dev.riftstrata.Riftstrata;
 import dev.riftstrata.moon.*;
+import net.minecraft.client.renderer.culling.Frustum;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.Entity;
@@ -24,6 +25,12 @@ public final class MoonRenderer extends ArrivalRenderer<MoonLord> {
     @SubscribeEvent public static void register(EntityRenderersEvent.RegisterRenderers event) {
         event.registerEntityRenderer(MoonContent.MOON.get(),MoonRenderer::new);
         event.registerEntityRenderer(MoonContent.TRUE_EYE.get(),context -> new GeoEntityRenderer<>(context,new Model<MoonTrueEye>("moon_true_eye")));
+    }
+    @Override public boolean shouldRender(MoonLord boss, Frustum frustum, double x, double y, double z) {
+        // The palms are drawn by this root renderer, outside its body hitbox.
+        // Use the authored 7.2 x 6.6 visibility envelope; keep part hitboxes independent.
+        return super.shouldRender(boss, frustum, x, y, z)
+            || visibleRig(boss, frustum, x, y, z, 3.6, -1.3, 5.3);
     }
     @Override protected float getDeathMaxRotation(MoonLord boss) { return 0; }
 
