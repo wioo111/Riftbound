@@ -46,12 +46,14 @@ import net.minecraftforge.registries.RegistryObject;
 public final class LostShipyardStructure extends Structure {
     private static final ResourceLocation YARD=new ResourceLocation(Riftstrata.ID,"far_rift/sites/lost_shipyard");
     private static final ResourceLocation COMPACT=YARD.withSuffix("_compact");
+    private static final ResourceLocation RUPTURED=YARD.withSuffix("_ruptured");
     private static final ResourceKey<NoiseGeneratorSettings> FAR_RIFT=ResourceKey.create(
         Registries.NOISE_SETTINGS,new ResourceLocation(Riftstrata.ID,"far_rift"));
     private static final ResourceKey<StructureTemplatePool> POOL=ResourceKey.create(Registries.TEMPLATE_POOL,YARD);
     private static final Set<String> BIOMES=Set.of("riftstrata:far_rift_shattered_court","riftstrata:far_rift_void_wastes");
-    private static final Map<BlockPos,String> FIXTURES=outline();
-    private static Map<BlockPos,String> outline(){
+    private static final Map<BlockPos,String> FIXTURES=outline(false);
+    private static final Map<BlockPos,String> RUPTURED_FIXTURES=outline(true);
+    private static Map<BlockPos,String> outline(boolean ruptured){
         var map=new java.util.HashMap<BlockPos,String>();
         map.put(new BlockPos(4,1,10),"barrel:supply");
         map.put(new BlockPos(11,1,6),"barrel:treasure");
@@ -63,6 +65,12 @@ public final class LostShipyardStructure extends Structure {
         }
         for(int z=8;z<=10;z++)map.put(new BlockPos(8,5,z),"stripped_spruce_log:z");
         for(int x:new int[]{6,10})for(int z:new int[]{9,10})map.put(new BlockPos(x,1,z),"spruce_planks");
+        if(ruptured){
+            for(int x=5;x<=11;x++)map.remove(new BlockPos(x,5,7));
+            for(int x:new int[]{5,11})map.remove(new BlockPos(x,4,7));
+            for(int z=8;z<=10;z++)map.remove(new BlockPos(8,5,z));
+            map.remove(new BlockPos(8,4,7));
+        }
         return Map.copyOf(map);
     }
     static final RandomSpreadStructurePlacement COURT=new RandomSpreadStructurePlacement(22,9,RandomSpreadType.LINEAR,116630107);
@@ -107,10 +115,13 @@ public final class LostShipyardStructure extends Structure {
             return Optional.empty();
         var elem=(SinglePoolElement)root.getElement();
         var encoded=SinglePoolElement.CODEC.encodeStart(RegistryOps.create(NbtOps.INSTANCE,c.registryAccess()),elem).result();
-        if(encoded.isEmpty()||!(encoded.get() instanceof CompoundTag row)||!row.getString("location").equals(COMPACT.toString())
+        if(encoded.isEmpty()||!(encoded.get() instanceof CompoundTag row)
             ||!row.getString("processors").equals("minecraft:empty")||!row.getString("projection").equals("rigid"))return Optional.empty();
-        var template=c.structureTemplateManager().get(COMPACT);
-        if(template.isEmpty()||!authoredFootprint(template.get().save(new CompoundTag())))return Optional.empty();
+        String name=row.getString("location");
+        boolean ruptured=RUPTURED.toString().equals(name);
+        if(!ruptured&&!COMPACT.toString().equals(name))return Optional.empty();
+        var template=c.structureTemplateManager().get(ruptured?RUPTURED:COMPACT);
+        if(template.isEmpty()||!authoredFootprint(template.get().save(new CompoundTag()),ruptured))return Optional.empty();
         return Optional.of(new GenerationStub(stub.position(),Either.right(builder)));
     }
 
@@ -175,17 +186,21 @@ public final class LostShipyardStructure extends Structure {
     }
 
     static boolean authoredFootprint(CompoundTag source){
+        return authoredFootprint(source,false);
+    }
+    static boolean authoredFootprint(CompoundTag source,boolean ruptured){
+        var expectedLayout=ruptured?RUPTURED_FIXTURES:FIXTURES;
         if(source.contains("palettes")||!source.getList("entities",Tag.TAG_COMPOUND).isEmpty())return false;
         var palette=source.getList("palette",Tag.TAG_COMPOUND);
         var blocks=source.getList("blocks",Tag.TAG_COMPOUND);
-        if(blocks.size()!=FIXTURES.size())return false;
+        if(blocks.size()!=expectedLayout.size())return false;
         var seen=new HashSet<BlockPos>();
         for(int i=0;i<blocks.size();i++){
             var block=blocks.getCompound(i);var pos=block.getList("pos",Tag.TAG_INT);int state=block.getInt("state");
             if(pos.size()!=3||state<0||state>=palette.size())return false;
             var p=new BlockPos(pos.getInt(0),pos.getInt(1),pos.getInt(2));
             if(!seen.add(p))return false;
-            String expected=FIXTURES.get(p);
+            String expected=expectedLayout.get(p);
             if(expected==null)return false;
             var stateTag=palette.getCompound(state);
             String[] fields=expected.split(":");
