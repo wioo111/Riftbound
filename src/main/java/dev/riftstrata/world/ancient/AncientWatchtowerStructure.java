@@ -84,7 +84,7 @@ public final class AncientWatchtowerStructure extends Structure {
         // Ancient waystations can extend across several chunks; village and small surface ruins are
         // separately kept clear to reduce the chance of a new landmark replacing navigable buildings.
         if(!avoids(c,reg,"riftstrata",Map.of("ancient_waystations",5),false))return false;
-        if(!avoids(c,reg,"riftstrata",Map.of("abandoned_farm",1,"shallow_supply",1,"far_rift_gate",1),true))return false;
+        if(!avoids(c,reg,"riftstrata",Map.of("abandoned_farm",1,"shallow_supply",1,"far_rift_gate",1,"long_night_villages",4,"shallow_library",2),true))return false;
         return avoids(c,reg,"minecraft",Map.of("villages",3,"pillager_outposts",2),false);
     }
     private static boolean avoids(GenerationContext c,net.minecraft.core.Registry<net.minecraft.world.level.levelgen.structure.StructureSet> reg,

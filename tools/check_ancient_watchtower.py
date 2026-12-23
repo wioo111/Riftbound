@@ -22,6 +22,21 @@ assert name(2,9,3)=='minecraft:deepslate_tiles' and name(2,10,3)==name(2,11,3)==
 assert all(name(x,12,z)=='minecraft:ochre_froglight' for x,z in ((0,0),(0,6),(6,0),(6,6)))
 barrels=[b for b in d['blocks'] if d['palette'][b['state']]['Name']=='minecraft:barrel']
 assert len(barrels)==1 and barrels[0]['nbt']['LootTable']=='riftstrata:chests/ancient/archive'
+signs=[q for q in d['blocks'] if d['palette'][q['state']]['Name']=='minecraft:spruce_sign']
+assert len(signs)==2
+keys=set()
+for sign in signs:
+ for line in sign['nbt']['front_text']['messages']:
+  k=json.loads(line)['translate']
+  assert k.startswith('riftstrata.wayfinding.sign.watchtower_')
+  keys.add(k)
+assert len(keys)==8
+for lang in ('zh_cn','en_us'):
+ langmap=json.loads((ROOT/'src/main/resources/assets/riftstrata/lang'/f'{lang}.json').read_text())
+ for key in keys:assert 0<len(langmap[key])<=16
+source=json.loads((ROOT/'tools/contextual_copy.json').read_text())
+assert keys<=source.keys()
+
 struct=json.loads((base/'worldgen/structure/ancient_watchtower.json').read_text());assert struct['type']=='riftstrata:ancient_watchtower' and struct['terrain_adaptation']=='none'
 sets=json.loads((base/'worldgen/structure_set/ancient_watchtowers.json').read_text());assert sets['placement']['exclusion_zone']=={'other_set':'minecraft:ancient_cities','chunk_count':8}
 assert hashlib.sha256((base/'structures/ancient/waystation_living_railway.nbt').read_bytes()).hexdigest()=='030ec21ae2da2361605c4e731a01f90d29f76025c427f2f979f189af84ab192b'

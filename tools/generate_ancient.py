@@ -80,6 +80,11 @@ class Build:
         lines=[json.dumps({"text":v},ensure_ascii=False,separators=(",",":")) for v in (text+["","","",""])[:4]]
         self.put(x,y,z,"spruce_sign",{"rotation":angle,"waterlogged":"false"},
             {"id":T("minecraft:sign"),"is_waxed":B(1),"front_text":C({"messages":L(8,lines),"color":T("yellow"),"has_glowing_text":B(1)})})
+    def translated_sign(self,x,y,z,keys,angle="0"):
+        lines=[json.dumps({"translate":key},ensure_ascii=False,separators=(",",":")) for key in keys]
+        lines=(lines+[json.dumps({"text":""})]*4)[:4]
+        self.put(x,y,z,"spruce_sign",{"rotation":angle,"waterlogged":"false"},
+            {"id":T("minecraft:sign"),"is_waxed":B(1),"front_text":C({"messages":L(8,lines),"color":T("yellow"),"has_glowing_text":B(1)})})
     def jigsaw(self,x,y,z,face,name="exit",target="entry",pool="minecraft:empty",final="minecraft:air"):
         self.put(x,y,z,"jigsaw",{"orientation":face},
              {"id":T("minecraft:jigsaw"),"joint":T("aligned"),"name":T("riftstrata:ancient/"+name),
@@ -421,8 +426,9 @@ def watchtower():
     a.put(4,0,3,'yellow_wool')
     # Reuse archive pool including real ordinary map/compass, not a fabricated destination.
     a.chest(5,1,4,'archive')
-    a.sign(4,1,2,['瞭望遗塔 / Lookout','寻铜井，沿羊毛','Copper wells','Follow the wool'])
-    a.sign(4,9,4,['山间古站','Seek old wells','铜纹为记','Copper traces'])
+    prefix="riftstrata.wayfinding.sign.watchtower_"
+    a.translated_sign(4,1,2,[prefix+v for v in ("title","wells","wool","records")])
+    a.translated_sign(4,9,4,[prefix+v for v in ("waystation","copper","quiet","return")])
     a.put(4,4,3,LIGHT)
     for y in range(5,8):a.put(4,y,3,"chain",{"axis":"y","waterlogged":"false"})
     # A real lower masonry course supports the walking floor one block above
