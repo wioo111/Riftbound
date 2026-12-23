@@ -1,0 +1,7 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="All Rights Reserved"
+[[mods]]
+modId="abyssbreach21qa"
+version="0.0.1"
+displayName="Private Abyss 21 broken air-bell observer"

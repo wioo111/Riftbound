@@ -1,0 +1,57 @@
+{
+  "roots_same_player": "33000000-0000-4000-8000-000000000001",
+  "original_actor_sha": "93e4f58880547b1365d8cb1a7d9a83688a01558f3ba74a9f7a6a74e51e539f5c",
+  "world_origin_hash": "a5427959957a4134891af0081c61a1fc73dc3485190aafa3822a83b33e328149",
+  "old_world_untouched": true,
+  "production_sha": "a8959cc7185472396d597cf822f355a20c62c6a9300314cdb62ac28a08653b92",
+  "observer_sha": "d27970303d35b0eafb2f1aabe5ac6507e2076bfc9c6fb78e895cf9b24e6e58e1",
+  "records": [],
+  "exit": 0,
+  "dimensions": [
+    "AbyssBreach21Synthetic",
+    "DIM-1",
+    "DIM1",
+    "far_rift"
+  ],
+  "forced": [],
+  "hold": "unexpected EOF or interrupt",
+  "inventory_unchanged": true,
+  "breached": false,
+  "flowed": false,
+  "controls": true,
+  "events_ok": false,
+  "cold_blocks": {
+    "(367, 29, -535)": {
+      "Name": "minecraft:glass"
+    },
+    "(368, 29, -535)": {
+      "Name": "minecraft:air"
+    },
+    "(366, 29, -535)": {
+      "Properties": {
+        "level": "0"
+      },
+      "Name": "minecraft:water"
+    },
+    "(367, 29, -534)": {
+      "Name": "minecraft:prismarine_bricks"
+    },
+    "(367, 28, -535)": {
+      "Name": "minecraft:glass"
+    },
+    "(365, 35, -535)": {
+      "Name": "minecraft:air"
+    },
+    "(365, 36, -535)": {
+      "Name": "minecraft:air"
+    }
+  },
+  "raw_sha": "c5ff0d927ddedddc2b23355321f486b2cf8506ba61b7c54537b09263fa7c330e",
+  "cold_saved_pos": [
+    371.5,
+    27.999999999999986,
+    -534.5
+  ],
+  "cold_saved_hp": 20.0,
+  "cold_saved_air": 300
+}

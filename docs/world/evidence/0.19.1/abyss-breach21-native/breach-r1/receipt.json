@@ -1,0 +1,66 @@
+{
+  "roots_same_player": "33000000-0000-4000-8000-000000000001",
+  "original_actor_sha": "9051d5d1b41974beb8f44bed64dea844f5aa52694e88b72562a79f1b03f03163",
+  "world_origin_hash": "cbe639c2296c1cae01c6504ffe091192d158053c41e3c35471d98c0f9aa28cba",
+  "old_world_untouched": true,
+  "production_sha": "a8959cc7185472396d597cf822f355a20c62c6a9300314cdb62ac28a08653b92",
+  "observer_sha": "fb49f11f4092b8467655ee8a3ec4f52a55e7be79c0ee5b8f494379349aa577ef",
+  "records": [
+    "REJOIN actor=33000000-0000-4000-8000-000000000001 position=(349.5, 63.0, -535.5) no_moveset_or_items=true saved_conduit_ticks=174",
+    "SAVED_EFFECT_NATURALLY_EXPIRED no_potions=true",
+    "ROUTE_LEG 0 pos=BlockPos{x=350, y=55, z=-535} air=296",
+    "ROUTE_LEG 1 pos=BlockPos{x=358, y=43, z=-535} air=300",
+    "ROUTE_LEG 2 pos=BlockPos{x=365, y=35, z=-535} air=300",
+    "NATIVE_BREAK_START ray=east hand=empty source=BlockPos{x=366, y=29, z=-535} glass=BlockPos{x=367, y=29, z=-535} dry_next_chunk=BlockPos{x=368, y=29, z=-535}",
+    "HOLD java.lang.IllegalStateException: native glass breaking not observed",
+    "READY_FOR_CLEAN_STOP"
+  ],
+  "exit": 0,
+  "dimensions": [
+    "AbyssBreach21Synthetic",
+    "DIM-1",
+    "DIM1",
+    "far_rift"
+  ],
+  "forced": [],
+  "hold": "observer HOLD",
+  "inventory_unchanged": true,
+  "breached": false,
+  "flowed": false,
+  "controls": true,
+  "events_ok": false,
+  "cold_blocks": {
+    "(367, 29, -535)": {
+      "Name": "minecraft:glass"
+    },
+    "(368, 29, -535)": {
+      "Name": "minecraft:air"
+    },
+    "(366, 29, -535)": {
+      "Properties": {
+        "level": "0"
+      },
+      "Name": "minecraft:water"
+    },
+    "(367, 29, -534)": {
+      "Name": "minecraft:prismarine_bricks"
+    },
+    "(367, 28, -535)": {
+      "Name": "minecraft:glass"
+    },
+    "(365, 35, -535)": {
+      "Name": "minecraft:air"
+    },
+    "(365, 36, -535)": {
+      "Name": "minecraft:air"
+    }
+  },
+  "raw_sha": "e20baa2098fae92e45867674e5a1bc1fb0619e32fbe3d8f30d1b5b28dea2e3ed",
+  "cold_saved_pos": [
+    371.5,
+    27.999999999999986,
+    -534.5
+  ],
+  "cold_saved_hp": 20.0,
+  "cold_saved_air": 300
+}

@@ -1,0 +1,82 @@
+{
+  "roots_same_player": "33000000-0000-4000-8000-000000000001",
+  "original_actor_sha": "93e4f58880547b1365d8cb1a7d9a83688a01558f3ba74a9f7a6a74e51e539f5c",
+  "world_origin_hash": "a5427959957a4134891af0081c61a1fc73dc3485190aafa3822a83b33e328149",
+  "old_world_untouched": true,
+  "production_sha": "a8959cc7185472396d597cf822f355a20c62c6a9300314cdb62ac28a08653b92",
+  "observer_sha": "b404d767d23471025677ddeb7bee7edf9c37d40d932e5b55426a119e4b874f83",
+  "records": [
+    "COLD_CONTINUATION from_r1=true prior_completed_legs=3 native_conduit_ticks=179 position=(371.5, 27.999999999999986, -534.5) no_added_items_or_effects=true",
+    "NATIVE_SETTLE landed=true delta=(0.0, 0.0, 0.0) eye_wet=false",
+    "NATIVE_SETTLE landed=true delta=(0.0, 0.0, 0.0) eye_wet=false",
+    "NATIVE_SETTLE landed=true delta=(0.0, 0.0, 0.0) eye_wet=false",
+    "NATIVE_SETTLE landed=true delta=(0.0, 0.0, 0.0) eye_wet=false",
+    "NATIVE_DIG_TIMING grounded=false eye_wet=false progress=0.026666667 held_ticks=40",
+    "NATIVE_BREAK_START ray=east hand=empty source=BlockPos{x=366, y=29, z=-535} glass=BlockPos{x=367, y=29, z=-535} dry_next_chunk=BlockPos{x=368, y=29, z=-535}",
+    "NATIVE_BREAK_STOP held_ticks=40",
+    "NATIVE_SINGLE_PANE_OPENED elapsed=40 state=Block{minecraft:air}",
+    "NATIVE_CROSS_CHUNK_FLUID source_chunk=22,-34 flooded_chunk=23,-34 elapsed=10 source_still_level0=true interior=Block{minecraft:water}[level=2] lower_pane_intact=true end_wall_intact=true protected_behind_solid_now=Block{minecraft:air}",
+    "ROUTE_LEG 3 pos=BlockPos{x=371, y=27, z=-535} air=300",
+    "RETREAT dry_third_bell=BlockPos{x=365, y=35, z=-535} oxygen=300 wall_damaged_elsewhere=true",
+    "ROUTE_LEG 4 pos=BlockPos{x=365, y=35, z=-535} air=300",
+    "ROUTE_LEG 5 pos=BlockPos{x=358, y=43, z=-535} air=300",
+    "ROUTE_LEG 6 pos=BlockPos{x=350, y=55, z=-535} air=300",
+    "ROUTE_LEG 7 pos=BlockPos{x=349, y=63, z=-536} air=300",
+    "PASS same_surface=(349.5, 63.0, -535.5) min_air=300 hp=20 wet_ticks=586 distance=121.99999999999837 completed_legs=5 natural_conduit_effect_ticks_seen=816 no_added_effects=true",
+    "READY_FOR_CLEAN_STOP"
+  ],
+  "exit": 0,
+  "dimensions": [
+    "AbyssBreach21Synthetic",
+    "DIM-1",
+    "DIM1",
+    "far_rift"
+  ],
+  "forced": [],
+  "hold": null,
+  "inventory_unchanged": true,
+  "breached": true,
+  "flowed": true,
+  "controls": true,
+  "events_ok": true,
+  "cold_blocks": {
+    "(367, 29, -535)": {
+      "Properties": {
+        "level": "1"
+      },
+      "Name": "minecraft:water"
+    },
+    "(368, 29, -535)": {
+      "Properties": {
+        "level": "2"
+      },
+      "Name": "minecraft:water"
+    },
+    "(366, 29, -535)": {
+      "Properties": {
+        "level": "0"
+      },
+      "Name": "minecraft:water"
+    },
+    "(367, 29, -534)": {
+      "Name": "minecraft:prismarine_bricks"
+    },
+    "(367, 28, -535)": {
+      "Name": "minecraft:glass"
+    },
+    "(365, 35, -535)": {
+      "Name": "minecraft:air"
+    },
+    "(365, 36, -535)": {
+      "Name": "minecraft:air"
+    }
+  },
+  "raw_sha": "a7adfb2a4b7df8c43e56871e8b6399bc40b3e2c37b75bdc64c6171334e17d86a",
+  "cold_saved_pos": [
+    349.5,
+    63.0,
+    -535.5
+  ],
+  "cold_saved_hp": 20.0,
+  "cold_saved_air": 300
+}
