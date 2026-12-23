@@ -112,9 +112,21 @@ public final class Wayfinding {
         var state = LEVELS.get(level);
         if (type == null || state == null || !level.dimension().equals(type.dimension()))
             return java.util.Optional.empty();
-        var observed = state.directory.closest(level,target,origin,excludeCenter,(long)exclusionRadius*exclusionRadius);
-        return observed == null || isInvalidated(level,target,observed.position())
-                ? java.util.Optional.empty() : java.util.Optional.of(observed);
+        return firstUsableAlternative(
+                () -> state.directory.closest(level,target,origin,excludeCenter,(long)exclusionRadius*exclusionRadius),
+                candidate -> !isInvalidated(level,target,candidate.position()));
+    }
+
+    // A failed live recheck records the invalidation in the directory, so the next
+    // closest() skips it. Bound the walk to the existing per-target directory cap.
+    static java.util.Optional<Result> firstUsableAlternative(java.util.function.Supplier<Result> closest,
+                                                               java.util.function.Predicate<Result> usable) {
+        for (int i = 0; i < WayfindingDirectory.PER_TARGET; i++) {
+            var observed = closest.get();
+            if (observed == null) break;
+            if (usable.test(observed)) return java.util.Optional.of(observed);
+        }
+        return java.util.Optional.empty();
     }
 
     public static net.minecraft.world.item.ItemStack rechartedMap(ServerLevel level,int oldId) {

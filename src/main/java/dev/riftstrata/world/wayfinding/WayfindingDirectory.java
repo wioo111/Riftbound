@@ -17,7 +17,8 @@ import net.minecraft.world.level.saveddata.SavedData;
 
 /** Records only witnessed access points. A missing or unloaded chunk is never a negative observation. */
 final class WayfindingDirectory extends SavedData {
-    private static final int PER_TARGET = 8, OVERALL = 96;
+    static final int PER_TARGET = 8;
+    private static final int OVERALL = 96;
     private static final int MAX_RECHARTS = 4096;
     private static final int MAX_DEMOLITIONS = 4096;
     private static final long RANGE_SQUARED = 3072L * 3072;
