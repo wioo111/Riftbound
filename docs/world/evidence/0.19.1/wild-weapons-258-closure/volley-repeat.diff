@@ -1,0 +1,78 @@
+--- a/src/main/java/dev/riftstrata/world/wildweapons/WildWeaponCombat.java
++++ b/src/main/java/dev/riftstrata/world/wildweapons/WildWeaponCombat.java
+@@ -29,9 +29,12 @@
+ 
+ @Mod.EventBusSubscriber(modid = Riftstrata.ID)
+ public final class WildWeaponCombat {
+-    static final ThreadLocal<Player> NIGHTWATCH_SHOOTER = new ThreadLocal<>();
++    record Volley(Player shooter, long sequence) {}
++    static final ThreadLocal<Volley> NIGHTWATCH_SHOOTER = new ThreadLocal<>();
+     static final String PALE_MARK = "riftstrata:pale_hunter_shot";
+-    private static final String NIGHTWATCH_SHOT = "riftstrata:nightwatch_shot";
++    private static final String NIGHTWATCH_VOLLEY = "riftstrata:nightwatch_volley";
++    private static final String VOLLEY_SEQUENCE = "riftstrata:nightwatch_volley_sequence";
++    private static final String VOLLEY_CLAIMED = "riftstrata:nightwatch_volley_claimed";
+     private static final String NEXT_OPENER = "riftstrata:wild_next_opener";
+     private static final String SWING = "riftstrata:wild_bell_swing";
+     private static final String BELL_TOUCH = "riftstrata:wild_bell_touch";
+@@ -47,9 +50,34 @@
+ 
+     @SubscribeEvent public static void projectile(EntityJoinLevelEvent event) {
+         if (!(event.getLevel() instanceof ServerLevel) || event.loadedFromDisk()) return;
++        var volley = NIGHTWATCH_SHOOTER.get();
+         if (event.getEntity() instanceof AbstractArrow arrow && arrow.shotFromCrossbow()
+-            && arrow.getOwner() != null && arrow.getOwner() == NIGHTWATCH_SHOOTER.get())
+-            arrow.getPersistentData().putBoolean(NIGHTWATCH_SHOT, true);
++            && volley != null && arrow.getOwner() == volley.shooter())
++            arrow.getPersistentData().putLong(NIGHTWATCH_VOLLEY, volley.sequence());
++    }
++
++    static Volley beginVolley(Player player) {
++        var persisted = player.getPersistentData().getCompound(Player.PERSISTED_NBT_TAG);
++        long sequence = persisted.getLong(VOLLEY_SEQUENCE) + 1;
++        persisted.putLong(VOLLEY_SEQUENCE, sequence);
++        persisted.putLong(VOLLEY_CLAIMED, persisted.getLong(VOLLEY_CLAIMED) << 1);
++        player.getPersistentData().put(Player.PERSISTED_NBT_TAG, persisted);
++        return new Volley(player, sequence);
++    }
++
++    private static boolean claimVolley(ServerPlayer player, AbstractArrow arrow) {
++        var persisted = player.getPersistentData().getCompound(Player.PERSISTED_NBT_TAG);
++        long sequence = arrow.getPersistentData().getLong(NIGHTWATCH_VOLLEY);
++        long age = persisted.getLong(VOLLEY_SEQUENCE) - sequence;
++        // Keep 64 recent volleys, including still-airborne unclaimed shots. Older
++        // projectiles retain vanilla damage, but cannot regain this one-shot bonus.
++        if (sequence <= 0 || age < 0 || age >= Long.SIZE) return false;
++        long claims = persisted.getLong(VOLLEY_CLAIMED);
++        long bit = 1L << age;
++        if ((claims & bit) != 0) return false;
++        persisted.putLong(VOLLEY_CLAIMED, claims | bit);
++        player.getPersistentData().put(Player.PERSISTED_NBT_TAG, persisted);
++        return true;
+     }
+ 
+     @SubscribeEvent(priority = EventPriority.LOWEST) public static void locateImpact(ProjectileImpactEvent event) {
+@@ -96,9 +124,10 @@
+ 
+         float damage = event.getAmount();
+         if (event.getSource().getDirectEntity() instanceof AbstractArrow arrow) {
+-            if (arrow.getPersistentData().getBoolean(NIGHTWATCH_SHOT) && target instanceof Mob mob
++            if (arrow.getPersistentData().getLong(NIGHTWATCH_VOLLEY) > 0 && target instanceof Mob mob
+                 && unaware(mob, player) && mob.getLastHurtByMob() != player
+-                && player.getPersistentData().getLong(NEXT_OPENER) <= server.getGameTime()) {
++                && player.getPersistentData().getLong(NEXT_OPENER) <= server.getGameTime()
++                && claimVolley(player, arrow)) {
+                 // The whole volley shares a bounded window; switching stacks does not refresh it.
+                 player.getPersistentData().putLong(NEXT_OPENER, server.getGameTime() + 60);
+                 damage += Math.min(3f, .35f * damage);
+--- a/src/main/java/dev/riftstrata/world/wildweapons/WildWeaponItems.java
++++ b/src/main/java/dev/riftstrata/world/wildweapons/WildWeaponItems.java
+@@ -25,7 +25,7 @@
+             // Vanilla owns ammo loading, durability, enchantments, launch spread and firework handling.
+             if (level.isClientSide() || !isCharged(player.getItemInHand(hand))) return super.use(level, player, hand);
+             var previous = WildWeaponCombat.NIGHTWATCH_SHOOTER.get();
+-            WildWeaponCombat.NIGHTWATCH_SHOOTER.set(player);
++            WildWeaponCombat.NIGHTWATCH_SHOOTER.set(WildWeaponCombat.beginVolley(player));
+             try { return super.use(level, player, hand); }
+             finally {
+                 if (previous == null) WildWeaponCombat.NIGHTWATCH_SHOOTER.remove();

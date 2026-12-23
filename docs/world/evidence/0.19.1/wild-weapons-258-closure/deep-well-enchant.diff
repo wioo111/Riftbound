@@ -1,0 +1,24 @@
+--- a/src/main/java/dev/riftstrata/world/wildweapons/WildWeapons.java
++++ b/src/main/java/dev/riftstrata/world/wildweapons/WildWeapons.java
+@@ -70,6 +70,9 @@
+         integration = java.util.Objects.requireNonNull(behavior);
+     }
+ 
++    /** Utility magic uses the existing efficiency and echo enchantment category. */
++    public static boolean isUtilityStaff(Item item) { return item instanceof WildWeaponItems.DeepWell; }
++
+     private WildWeapons() {}
+     private static RegistryObject<Item> item(String id, Supplier<? extends Item> factory) { return ITEMS.register(id, factory); }
+ 
+--- a/src/main/java/dev/riftstrata/progression/ProgressionContent.java
++++ b/src/main/java/dev/riftstrata/progression/ProgressionContent.java
+@@ -81,7 +81,8 @@
+         () -> new MagicBrewing.Effect(MagicBrewing.Kind.EXPANSION, 0x8e83eb));
+ 
+     private static final EnchantmentCategory CASTING = EnchantmentCategory.create("riftstrata_casting",
+-        item -> item instanceof SpellItem || item instanceof dev.riftstrata.Rimeblade || item instanceof dev.riftstrata.wyrm.AbyssalFocus);
++        item -> item instanceof SpellItem || item instanceof dev.riftstrata.Rimeblade || item instanceof dev.riftstrata.wyrm.AbyssalFocus
++            || dev.riftstrata.world.wildweapons.WildWeapons.isUtilityStaff(item));
+     private static final EnchantmentCategory MAGIC_DAMAGE = EnchantmentCategory.create("riftstrata_magic_damage",
+         item -> item instanceof dev.riftstrata.Rimeblade || item instanceof SpellItem spell && spell.damages());
+     private static final EnchantmentCategory MAGIC_BOLT = EnchantmentCategory.create("riftstrata_magic_bolt",
