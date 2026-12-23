@@ -1,0 +1,32 @@
+{
+  "passed": false,
+  "arm": "A",
+  "prod": "a1ff7a0eaf2906b98ae41c277d770f479d1e3767b1a73c3049c6ae6d9a89271a",
+  "observer": "82da8f43d5289c4e2b46afa71ce88fe7882dbbf60a82f55acf641ff99403c5c4",
+  "cart_uuid": null,
+  "exit": 0,
+  "eof": true,
+  "forced": false,
+  "dimensions": [
+    "minecraft:overworld",
+    "minecraft:the_end",
+    "minecraft:the_nether",
+    "riftstrata:far_rift"
+  ],
+  "marks": [
+    "CORRUPTIONTWO35_COLD_LOGIN same=35000000-0000-4000-8000-000000000037 pos=(-409.46000000000015, 130.0, -457.5)",
+    "CORRUPTIONTWO35_COLD_LIVE_ROOT same=c606a0ec-2a22-4b8c-865e-d13184431a69 hp=12.0 spent=true",
+    "CORRUPTIONTWO35_CHECK phase=1 index=8 player=(-408.5, 123.04000000000002, -457.5) hp=18.62",
+    "CORRUPTIONTWO35_CHECK phase=1 index=16 player=(-408.5, 115.04000000000002, -457.5) hp=17.406668",
+    "CORRUPTIONTWO35_CHECK phase=1 index=24 player=(-407.5, 114.0, -451.5) hp=18.406668",
+    "CORRUPTIONTWO35_CHECK phase=1 index=32 player=(-408.5, 107.04000000000002, -451.5) hp=19.406668",
+    "CORRUPTIONTWO35_CHECK phase=1 index=40 player=(-408.5, 107.0, -459.5) hp=19.406668",
+    "CORRUPTIONTWO35_CLICK real=west spent=true game=4996",
+    "CORRUPTIONTWO35_HINT riftstrata.corruption.spent",
+    "CORRUPTIONTWO35_COLD_RETRY_NO_DUPLICATE original=c606a0ec-2a22-4b8c-865e-d13184431a69 actualStillPresent=true spent=true warning=0 ticks=120",
+    "CORRUPTIONTWO35_CHECK phase=2 index=40 player=(-408.5, 107.0, -459.53999999999985) hp=12.146667",
+    "CORRUPTIONTWO35_HOLD java.lang.IllegalStateException: safe living actor, no potion effects or tickets"
+  ],
+  "source_untouched": true,
+  "raw_sha": "046949704a8beb67ea01d459785298034e3c749892e0b7d052bbcb0d12deaf76"
+}

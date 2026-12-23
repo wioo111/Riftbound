@@ -1,0 +1,162 @@
+{
+  "source": {
+    "player": {
+      "Pos": [
+        -409.46000000000015,
+        130.0,
+        -457.5
+      ],
+      "Health": 20.0,
+      "HurtTime": 0,
+      "Air": 300,
+      "Fire": -20,
+      "foodLevel": 20,
+      "Inventory": [
+        {
+          "Slot": 100,
+          "id": "minecraft:iron_boots",
+          "Count": 1,
+          "tag": {
+            "Damage": 1
+          }
+        },
+        {
+          "Slot": 101,
+          "id": "minecraft:iron_leggings",
+          "Count": 1,
+          "tag": {
+            "Damage": 1
+          }
+        },
+        {
+          "Slot": 102,
+          "id": "minecraft:iron_chestplate",
+          "Count": 1,
+          "tag": {
+            "Damage": 1
+          }
+        },
+        {
+          "Slot": 103,
+          "id": "minecraft:iron_helmet",
+          "Count": 1,
+          "tag": {
+            "Damage": 1
+          }
+        }
+      ],
+      "ActiveEffects": null,
+      "playerGameType": 0
+    },
+    "ledger": {
+      "Active": [
+        -972644116,
+        706890636,
+        -2040606415,
+        -2075977111
+      ],
+      "Due": 4254,
+      "Next": 0,
+      "Manual": 1,
+      "Expires": 16256
+    },
+    "seal_block": "riftstrata:corruption_seal",
+    "eaters": [
+      {
+        "id": "riftstrata:eater_of_worlds",
+        "UUID": [
+          -972644116,
+          706890636,
+          -2040606415,
+          -2075977111
+        ],
+        "Health": 12.0,
+        "Pos": [
+          -409.46000000000015,
+          130.5,
+          -457.5
+        ]
+      }
+    ]
+  },
+  "final": {
+    "player": {
+      "Pos": [
+        -408.5,
+        107.0,
+        -454.5
+      ],
+      "Health": 9.386666297912598,
+      "HurtTime": 9,
+      "Air": 300,
+      "Fire": -20,
+      "foodLevel": 17,
+      "Inventory": [
+        {
+          "Slot": 100,
+          "id": "minecraft:iron_boots",
+          "Count": 1,
+          "tag": {
+            "Damage": 9
+          }
+        },
+        {
+          "Slot": 101,
+          "id": "minecraft:iron_leggings",
+          "Count": 1,
+          "tag": {
+            "Damage": 9
+          }
+        },
+        {
+          "Slot": 102,
+          "id": "minecraft:iron_chestplate",
+          "Count": 1,
+          "tag": {
+            "Damage": 9
+          }
+        },
+        {
+          "Slot": 103,
+          "id": "minecraft:iron_helmet",
+          "Count": 1,
+          "tag": {
+            "Damage": 9
+          }
+        }
+      ],
+      "ActiveEffects": null,
+      "playerGameType": 0
+    },
+    "ledger": {
+      "Active": [
+        -972644116,
+        706890636,
+        -2040606415,
+        -2075977111
+      ],
+      "Due": 4254,
+      "Next": 0,
+      "Manual": 1,
+      "Expires": 16256
+    },
+    "seal_block": "riftstrata:corruption_seal",
+    "eaters": [
+      {
+        "id": "riftstrata:eater_of_worlds",
+        "UUID": [
+          -972644116,
+          706890636,
+          -2040606415,
+          -2075977111
+        ],
+        "Health": 12.0,
+        "Pos": [
+          -408.5,
+          107.5,
+          -454.5
+        ]
+      }
+    ]
+  }
+}
