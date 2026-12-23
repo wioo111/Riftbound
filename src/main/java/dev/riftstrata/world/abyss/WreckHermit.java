@@ -8,7 +8,11 @@ import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.core.particles.BlockParticleOption;
+import net.minecraft.world.entity.EntityDimensions;
+import net.minecraft.world.entity.Pose;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.world.Difficulty;
 import net.minecraft.world.damagesource.DamageSource;
@@ -30,22 +34,44 @@ import software.bernie.geckolib.util.GeckoLibUtil;
 
 /** A territorial floor-crawler, placed once with the wreck rather than biome spawning. */
 public final class WreckHermit extends WaterAnimal implements GeoEntity {
-    private static final int OPEN = 0, WITHDRAW = 1, SHELL = 2, EMERGE = 3, TELL = 4, SNAP = 5;
+    private static final int OPEN = 0, WITHDRAW = 1, SHELL = 2, EMERGE = 3, TELL = 4, SNAP = 5, PEEK = 6, DASH = 7, HIDE = 8, SHARK_HIDE = 9;
     private static final int WITHDRAW_TICKS = 6, SHELL_TICKS = 22, EMERGE_TICKS = 18, TELL_TICKS = 12;
     private static final EntityDataAccessor<Integer> PHASE =
         SynchedEntityData.defineId(WreckHermit.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Float> SIZE = SynchedEntityData.defineId(WreckHermit.class, EntityDataSerializers.FLOAT);
     private static final RawAnimation IDLE = RawAnimation.begin().thenLoop("idle");
     private static final RawAnimation SCUTTLE = RawAnimation.begin().thenLoop("scuttle");
     private static final RawAnimation[] CLIPS = {IDLE, RawAnimation.begin().thenPlayAndHold("withdraw"),
         RawAnimation.begin().thenLoop("shell"), RawAnimation.begin().thenPlayAndHold("emerge"),
-        RawAnimation.begin().thenPlayAndHold("tell"), RawAnimation.begin().thenPlayAndHold("snap")};
+        RawAnimation.begin().thenPlayAndHold("tell"), RawAnimation.begin().thenPlayAndHold("snap"), RawAnimation.begin().thenPlayAndHold("peek"),
+        RawAnimation.begin().thenLoop("dash"), RawAnimation.begin().thenLoop("shell"), RawAnimation.begin().thenLoop("shell")};
     private static final RawAnimation HURT = RawAnimation.begin().thenPlayAndHold("hurt"),
         DEATH = RawAnimation.begin().thenPlayAndHold("death");
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
     private BlockPos home;
     private Player opponent;
     private Vec3 step = Vec3.ZERO;
-    private int ticks, guardAt, snapAt;
+    private int ticks, guardAt, snapAt, nextThreat, nextTrace, nextShellSound;
+    private boolean shark;
+
+    public int shellVariant() { return Math.floorMod(getUUID().getMostSignificantBits(), 6); }
+    public float bodyScale() { return entityData == null || !entityData.hasItem(SIZE) ? 1F : entityData.get(SIZE); }
+    @Override public EntityDimensions getDimensions(Pose pose) { return EntityDimensions.scalable(.82F * bodyScale(), .64F * bodyScale()); }
+    @Override public void onSyncedDataUpdated(EntityDataAccessor<?> accessor) {
+        super.onSyncedDataUpdated(accessor);
+        if (SIZE.equals(accessor)) refreshDimensions();
+    }
+    @Override public AABB getBoundingBoxForCulling() { return getBoundingBox().inflate(.3); }
+    @Override protected SoundEvent getAmbientSound() { return null; }
+    @Override protected SoundEvent getHurtSound(DamageSource damage) { return WreckHermitSounds.HURT.get(); }
+    @Override protected SoundEvent getDeathSound() { return WreckHermitSounds.DEATH.get(); }
+    private void shellClack() {
+        if (tickCount < nextShellSound) return;
+        nextShellSound = tickCount + 12;
+        SoundEvent event = shellVariant()==4 ? WreckHermitSounds.COPPER.get() :
+            shellVariant()==5 ? WreckHermitSounds.CORAL.get() : WreckHermitSounds.WOOD.get();
+        playSound(event,.48F,1F/bodyScale());
+    }
 
     public WreckHermit(EntityType<? extends WaterAnimal> type, Level level) { super(type, level); }
 
@@ -57,16 +83,19 @@ public final class WreckHermit extends WaterAnimal implements GeoEntity {
     @Override protected void defineSynchedData() {
         super.defineSynchedData();
         entityData.define(PHASE, OPEN);
+        entityData.define(SIZE, 1F);
     }
 
     @Override public void addAdditionalSaveData(CompoundTag tag) {
         super.addAdditionalSaveData(tag);
         if (home != null) tag.putLong("WreckHome", home.asLong());
+        tag.putFloat("HermitScale", bodyScale());
     }
 
     @Override public void readAdditionalSaveData(CompoundTag tag) {
         super.readAdditionalSaveData(tag);
         if (tag.contains("WreckHome", 4)) home = BlockPos.of(tag.getLong("WreckHome"));
+        if (tag.contains("HermitScale", 5)) entityData.set(SIZE, Math.max(.9F,Math.min(1.1F,tag.getFloat("HermitScale"))));
     }
 
     private void phase(int next, int duration) {
@@ -99,6 +128,11 @@ public final class WreckHermit extends WaterAnimal implements GeoEntity {
     @Override protected void customServerAiStep() {
         super.customServerAiStep();
         if (home == null) home = blockPosition();
+        if (tickCount == 1 && bodyScale() == 1F) {
+            float scale = .9F + .2F * Math.floorMod(getUUID().getLeastSignificantBits(),1001)/1000F;
+            AABB box = EntityDimensions.scalable(.82F*scale,.64F*scale).makeBoundingBox(position());
+            if (loaded(box) && level().noCollision(this,box)) entityData.set(SIZE,scale);
+        }
         if (!isInWater() || level().getDifficulty() == Difficulty.PEACEFUL) {
             if (entityData.get(PHASE) != OPEN) phase(OPEN, 0);
             opponent = null;
@@ -106,6 +140,34 @@ public final class WreckHermit extends WaterAnimal implements GeoEntity {
             return;
         }
         int stage = entityData.get(PHASE);
+        if (tickCount >= nextThreat) {
+            nextThreat = tickCount + 12;
+            shark = AbyssStalker.threatNear(this, 7);
+        }
+        // Only ordinary locomotion is interrupted: preserve all original attack and shield stages.
+        if (shark && (stage==OPEN || stage==PEEK || stage==DASH || stage==HIDE)) {
+            phase(SHARK_HIDE, 0); opponent=null; shellClack(); return;
+        }
+        if (stage==SHARK_HIDE) {
+            if (!shark) phase(EMERGE, EMERGE_TICKS);
+            return;
+        }
+        if (stage==PEEK || stage==DASH || stage==HIDE) {
+            if (stage!=HIDE && (!usableOpponent(opponent) || !hasLineOfSight(opponent))) {
+                phase(HIDE,12); shellClack(); return;
+            }
+            if (--ticks>0) return;
+            if (stage==PEEK) {
+                Vec3 cross=opponent.position().subtract(position()).multiply(1,0,1).normalize();
+                Vec3 lateral=new Vec3(-cross.z,0,cross.x).scale(.11);
+                if (walkable(position().add(lateral.scale(2)))) { phase(DASH,12); step=lateral; }
+                else if (walkable(position().subtract(lateral.scale(2)))) { phase(DASH,12); step=lateral.scale(-1); }
+                else phase(HIDE,12);
+                shellClack();
+            } else if (stage==DASH) { phase(HIDE,12); shellClack(); }
+            else { phase(OPEN,0); guardAt=tickCount+21; }
+            return;
+        }
         if (stage == OPEN) {
             if ((tickCount + getId()) % 10 != 0) return;
             opponent = level().getNearestPlayer(getX(), getY(), getZ(), 5, e -> e instanceof Player p && usableOpponent(p));
@@ -116,9 +178,13 @@ public final class WreckHermit extends WaterAnimal implements GeoEntity {
                     phase(WITHDRAW, WITHDRAW_TICKS);
                     return;
                 }
-                Vec3 cross = opponent.position().subtract(position()).multiply(1, 0, 1).normalize();
-                step = new Vec3(-cross.z, 0, cross.x).scale(.045);
-                if (!walkable(position().add(step))) step = step.scale(-1);
+                if (horizontalDistanceTo(opponent)>2.8 && tickCount>=guardAt) {
+                    turnTo(opponent.position()); phase(PEEK,6); shellClack();
+                } else {
+                    Vec3 cross = opponent.position().subtract(position()).multiply(1, 0, 1).normalize();
+                    step = new Vec3(-cross.z, 0, cross.x).scale(.045);
+                    if (!walkable(position().add(step))) step = step.scale(-1);
+                }
                 return;
             }
             Vec3 center = Vec3.atBottomCenterOf(home);
@@ -136,17 +202,18 @@ public final class WreckHermit extends WaterAnimal implements GeoEntity {
             return;
         }
         if (--ticks > 0) return;
-        if (stage == WITHDRAW) phase(SHELL, SHELL_TICKS);
+        if (stage == WITHDRAW) { phase(SHELL, SHELL_TICKS); shellClack(); }
         else if (stage == SHELL) phase(EMERGE, EMERGE_TICKS);
         else if (stage == EMERGE && usableOpponent(opponent) && horizontalDistanceTo(opponent) <= 2.15
             && tickCount >= snapAt && hasLineOfSight(opponent)) {
             turnTo(opponent.position());
             phase(TELL, TELL_TICKS);
-            playSound(SoundEvents.TURTLE_EGG_CRACK, .85F, 1.32F);
+            playSound(WreckHermitSounds.CLAW.get(), .85F, 1.32F);
             if (level() instanceof ServerLevel server)
                 server.sendParticles(ParticleTypes.BUBBLE, getX(), getY()+.35, getZ(), 4, .28, .12, .28, .03);
         } else if (stage == TELL) {
             phase(SNAP, 9);
+            playSound(WreckHermitSounds.CLAW.get(), .55F, .85F);
             snapAt = tickCount + 44;
             if (usableOpponent(opponent) && distanceToSqr(opponent) <= 2.25 * 2.25
                 && forward(opponent.position()) && hasLineOfSight(opponent)) doHurtTarget(opponent);
@@ -168,21 +235,40 @@ public final class WreckHermit extends WaterAnimal implements GeoEntity {
         yBodyRot = dir;
     }
 
+    private boolean loaded(AABB box) {
+        return level().hasChunkAt(BlockPos.containing(box.minX,box.minY,box.minZ))
+            && level().hasChunkAt(BlockPos.containing(box.maxX-1e-5,box.maxY,box.maxZ-1e-5));
+    }
+
     private boolean walkable(Vec3 destination) {
         if (home == null || destination.distanceToSqr(Vec3.atBottomCenterOf(home)) > 4.5 * 4.5) return false;
         BlockPos pos = BlockPos.containing(destination.x, destination.y + .03, destination.z);
         if (!level().hasChunkAt(pos) || !level().getFluidState(pos).is(FluidTags.WATER)) return false;
         BlockPos base = pos.below();
-        return level().getBlockState(base).isFaceSturdy(level(), base, Direction.UP)
-            && level().noCollision(this, getBoundingBox().move(destination.subtract(position())));
+        AABB moved=getBoundingBox().move(destination.subtract(position()));
+        return loaded(moved) && level().getBlockState(base).isFaceSturdy(level(), base, Direction.UP)
+            && level().noCollision(this, moved);
     }
 
     @Override public void travel(Vec3 input) {
         if (isEffectiveAi() && isInWater()) {
-            boolean mayStep = entityData.get(PHASE) == OPEN && walkable(position().add(step));
+            int stage=entityData.get(PHASE);
+            boolean mayStep = (stage==OPEN || stage==DASH) && walkable(position().add(step));
+            if (stage==DASH && !mayStep) { phase(HIDE,12); shellClack(); }
             Vec3 delta = (mayStep ? step : Vec3.ZERO).add(0, -.08, 0);
             setDeltaMovement(delta);
+            Vec3 before=position();
             move(MoverType.SELF, delta);
+            if (mayStep && before.subtract(position()).horizontalDistanceSqr()>.0006 &&
+                level() instanceof ServerLevel server && tickCount>=nextTrace) {
+                BlockPos floor=blockPosition().below();
+                if (server.hasChunkAt(floor) && server.getBlockState(floor).is(net.minecraft.tags.BlockTags.SAND)) {
+                    server.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK,server.getBlockState(floor)),
+                        getX(),getY()+.07,getZ(),3,.22,.03,.22,.008);
+                }
+                playSound(WreckHermitSounds.FEET.get(),.23F,1F/bodyScale());
+                nextTrace=tickCount+8;
+            }
         } else super.travel(input);
     }
 

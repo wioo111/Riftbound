@@ -1,6 +1,8 @@
 package dev.riftstrata.client;
 
 import dev.riftstrata.Riftstrata;
+import com.mojang.blaze3d.vertex.PoseStack;
+import net.minecraft.client.renderer.MultiBufferSource;
 import dev.riftstrata.world.abyss.AbyssEcology;
 import dev.riftstrata.world.abyss.WreckHermit;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
@@ -24,6 +26,10 @@ public final class WreckHermitRenderer extends GeoEntityRenderer<WreckHermit> {
         shadowRadius = 0.18F;
     }
 
+    @Override public void render(WreckHermit e,float yaw,float partial,PoseStack pose,MultiBufferSource buffer,int light){
+        pose.pushPose(); float scale=e.bodyScale();pose.scale(scale,scale,scale);shadowRadius=.18F*scale;
+        super.render(e,yaw,partial,pose,buffer,light);pose.popPose();
+    }
     @Override protected float getDeathMaxRotation(WreckHermit hermit) {
         return 0;
     }
@@ -34,8 +40,8 @@ public final class WreckHermitRenderer extends GeoEntityRenderer<WreckHermit> {
         private static final ResourceLocation CLIPS =
             new ResourceLocation(Riftstrata.ID, "animations/wreck_hermit.animation.json");
 
-        @Override public ResourceLocation getModelResource(WreckHermit hermit) { return GEO; }
-        @Override public ResourceLocation getTextureResource(WreckHermit hermit) { return SKIN; }
+        @Override public ResourceLocation getModelResource(WreckHermit hermit) { return hermit.shellVariant()==0?GEO:new ResourceLocation(Riftstrata.ID,"geo/wreck_hermit_"+hermit.shellVariant()+".geo.json"); }
+        @Override public ResourceLocation getTextureResource(WreckHermit hermit) { return hermit.shellVariant()==0?SKIN:new ResourceLocation(Riftstrata.ID,"textures/entity/wreck_hermit_"+hermit.shellVariant()+".png"); }
         @Override public ResourceLocation getAnimationResource(WreckHermit hermit) { return CLIPS; }
     }
 }
