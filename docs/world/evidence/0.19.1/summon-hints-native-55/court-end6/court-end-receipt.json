@@ -1,0 +1,72 @@
+{
+  "production_sha256": "a0eb564ab5e5f2636f559e4c88e92bb7cf9761ab69c702d05767c543a42cf2e4",
+  "harness_sha256": "819dfe5c7ff25ca33e54b48d746f7d247c69d897a4f8b55e3ff5a4ff22e9b166",
+  "cases": 6,
+  "overlay_rejections": 6,
+  "silent_controls": 0,
+  "actual_eye_positive": false,
+  "actual_mana_15_need_20_overlay_5": false,
+  "pass_record": "SUMMON_NATIVE_PASS cases=6 scope=court_end_addendum",
+  "hold_record": null,
+  "clean_saved": true,
+  "by_item": {
+    "amethyst_shard": 2,
+    "celestial_sigil": 4
+  },
+  "rows": [
+    {
+      "id": "minecraft:amethyst_shard:court_lord.summon.clearance",
+      "result": "FAIL",
+      "overlays": "riftstrata.court_lord.summon.clearance",
+      "stack_size": "1",
+      "mod_entities": "0",
+      "zh_cn": "祭台中央要保留 5×5 平滑玄武岩地面和四格净空；原有海晶灯可以保留。",
+      "en_us": "Keep the central 5×5 smooth basalt floor and four blocks of headroom clear. The original sea lantern can stay."
+    },
+    {
+      "id": "minecraft:amethyst_shard:court_lord.summon.peaceful",
+      "result": "FAIL",
+      "overlays": "riftstrata.court_lord.summon.peaceful",
+      "stack_size": "1",
+      "mod_entities": "0",
+      "zh_cn": "和平难度下不能召唤失落王庭之主。",
+      "en_us": "The Court Lord cannot be summoned on Peaceful."
+    },
+    {
+      "id": "celestial_sigil:moon.non_peaceful",
+      "result": "FAIL",
+      "overlays": "riftstrata.moon.non_peaceful",
+      "stack_size": "1",
+      "mod_entities": "0",
+      "zh_cn": "把难度调为非和平后再试。",
+      "en_us": "Switch to a non-Peaceful difficulty and try again."
+    },
+    {
+      "id": "celestial_sigil:moon.land_on_altar",
+      "result": "FAIL",
+      "overlays": "riftstrata.moon.land_on_altar",
+      "stack_size": "1",
+      "mod_entities": "0",
+      "zh_cn": "先落到祭坛中央的黑曜石上，再使用天界符文。",
+      "en_us": "Land on the altar's central obsidian before using the Celestial Sigil."
+    },
+    {
+      "id": "celestial_sigil:moon.stand_obsidian",
+      "result": "FAIL",
+      "overlays": "riftstrata.moon.stand_obsidian",
+      "stack_size": "1",
+      "mod_entities": "0",
+      "zh_cn": "站稳在祭坛中央的黑曜石上。",
+      "en_us": "Stand on the central obsidian block."
+    },
+    {
+      "id": "celestial_sigil:moon.add_purpur",
+      "result": "FAIL",
+      "overlays": "riftstrata.moon.add_purpur",
+      "stack_size": "1",
+      "mod_entities": "0",
+      "zh_cn": "在中央黑曜石的同层四边各紧贴一个紫珀块。",
+      "en_us": "Place a purpur block against each horizontal side of the central obsidian."
+    }
+  ]
+}

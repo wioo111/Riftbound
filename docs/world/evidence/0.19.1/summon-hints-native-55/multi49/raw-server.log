@@ -1,0 +1,278 @@
+[0.001s][warning][perf,memops] Cannot use file /tmp/hsperfdata_agent/6 because it is locked by another process (errno = 11)
+2026-12-22 17:23:17,247 main WARN Advanced terminal features are not available in this environment
+[17:23:17] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeserver, --fml.forgeVersion, 47.3.0, --fml.mcVersion, 1.20.1, --fml.forgeGroup, net.minecraftforge, --fml.mcpVersion, 20230612.114412, nogui]
+[17:23:17] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher 10.0.9+10.0.9+main.dcd20f30 starting: java version 17.0.21.1 by Eclipse Adoptium; OS Linux arch amd64 version 6.18.64
+[17:23:17] [main/WARN] [ne.mi.fm.lo.FMLConfig/CORE]: Configuration file <QA workspace>/qa-summon-261/v2/run/config/fml.toml is not correct. Correcting
+[17:23:17] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowSkipGLVersions] was corrected from null to []
+[17:23:17] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowSquir] was corrected from null to false
+[17:23:17] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowShowCPU] was corrected from null to false
+[17:23:17] [main/INFO] [ne.mi.fm.lo.ImmediateWindowHandler/]: ImmediateWindowProvider not loading because launch target is forgeserver
+[17:23:18] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.5 Source=union:<QA workspace>/qa-summon-261/v2/run/libraries/org/spongepowered/mixin/0.8.5/mixin-0.8.5.jar%2365!/ Service=ModLauncher Env=SERVER
+[17:23:18] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file <QA workspace>/qa-summon-261/v2/run/libraries/net/minecraftforge/fmlcore/1.20.1-47.3.0/fmlcore-1.20.1-47.3.0.jar is missing mods.toml file
+[17:23:18] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file <QA workspace>/qa-summon-261/v2/run/libraries/net/minecraftforge/javafmllanguage/1.20.1-47.3.0/javafmllanguage-1.20.1-47.3.0.jar is missing mods.toml file
+[17:23:18] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file <QA workspace>/qa-summon-261/v2/run/libraries/net/minecraftforge/lowcodelanguage/1.20.1-47.3.0/lowcodelanguage-1.20.1-47.3.0.jar is missing mods.toml file
+[17:23:18] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file <QA workspace>/qa-summon-261/v2/run/libraries/net/minecraftforge/mclanguage/1.20.1-47.3.0/mclanguage-1.20.1-47.3.0.jar is missing mods.toml file
+[17:23:18] [main/INFO] [ne.mi.fm.lo.mo.JarInJarDependencyLocator/]: Found 2 dependencies adding them to mods collection
+[17:23:21] [main/INFO] [mixin/]: Compatibility level set to JAVA_17
+[17:23:21] [main/INFO] [cp.mo.mo.LaunchServiceHandler/MODLAUNCHER]: Launching target 'forgeserver' with arguments [nogui]
+[17:23:38] [modloading-worker-0/INFO] [ne.mi.co.ForgeMod/FORGEMOD]: Forge mod loading, version 47.3.0, for MC 1.20.1 with MCP 20230612.114412
+[17:23:38] [modloading-worker-0/INFO] [ne.mi.co.MinecraftForge/FORGE]: MinecraftForge v47.3.0 Initialized
+[17:23:40] [Forge Version Check/INFO] [ne.mi.fm.VersionChecker/]: [forge] Starting version check at https://files.minecraftforge.net/net/minecraftforge/forge/promotions_slim.json
+[17:23:40] [Forge Version Check/WARN] [ne.mi.fm.VersionChecker/]: Failed to process update information
+java.net.ConnectException: null
+	at jdk.internal.net.http.HttpClientImpl.send(HttpClientImpl.java:900) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientFacade.send(HttpClientFacade.java:133) ~[java.net.http:?] {}
+	at net.minecraftforge.fml.VersionChecker$1.openUrlString(VersionChecker.java:139) ~[fmlcore-1.20.1-47.3.0.jar%23106!/:?] {}
+	at net.minecraftforge.fml.VersionChecker$1.process(VersionChecker.java:177) ~[fmlcore-1.20.1-47.3.0.jar%23106!/:?] {}
+	at java.lang.Iterable.forEach(Iterable.java:75) ~[?:?] {}
+	at net.minecraftforge.fml.VersionChecker$1.run(VersionChecker.java:114) ~[fmlcore-1.20.1-47.3.0.jar%23106!/:?] {}
+Caused by: java.net.ConnectException
+	at jdk.internal.net.http.common.Utils.toConnectException(Utils.java:1107) ~[java.net.http:?] {}
+	at jdk.internal.net.http.PlainHttpConnection.connectAsync(PlainHttpConnection.java:203) ~[java.net.http:?] {}
+	at jdk.internal.net.http.AsyncSSLConnection.connectAsync(AsyncSSLConnection.java:56) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Http2Connection.createAsync(Http2Connection.java:450) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Http2ClientImpl.getConnectionFor(Http2ClientImpl.java:133) ~[java.net.http:?] {}
+	at jdk.internal.net.http.ExchangeImpl.get(ExchangeImpl.java:98) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.establishExchange(Exchange.java:374) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsyncImpl0(Exchange.java:567) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsyncImpl(Exchange.java:411) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsync(Exchange.java:403) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsyncImpl(MultiExchange.java:431) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.lambda$responseAsyncImpl$7(MultiExchange.java:473) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture.uniHandle(CompletableFuture.java:934) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.uniHandleStage(CompletableFuture.java:950) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.handle(CompletableFuture.java:2340) ~[?:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsyncImpl(MultiExchange.java:463) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.lambda$responseAsync0$2(MultiExchange.java:351) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture$UniCompose.tryFire(CompletableFuture.java:1150) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.postComplete(CompletableFuture.java:510) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1773) ~[?:?] {}
+	at jdk.internal.net.http.HttpClientImpl$DelegatingExecutor.execute(HttpClientImpl.java:174) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture.completeAsync(CompletableFuture.java:2673) ~[?:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsync(MultiExchange.java:304) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientImpl.sendAsync(HttpClientImpl.java:991) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientImpl.send(HttpClientImpl.java:878) ~[java.net.http:?] {}
+	... 5 more
+Caused by: java.nio.channels.UnresolvedAddressException
+	at sun.nio.ch.Net.checkAddress(Net.java:159) ~[?:?] {}
+	at sun.nio.ch.Net.checkAddress(Net.java:167) ~[?:?] {}
+	at sun.nio.ch.SocketChannelImpl.checkRemote(SocketChannelImpl.java:816) ~[?:?] {}
+	at sun.nio.ch.SocketChannelImpl.connect(SocketChannelImpl.java:839) ~[?:?] {}
+	at jdk.internal.net.http.PlainHttpConnection.lambda$connectAsync$0(PlainHttpConnection.java:187) ~[java.net.http:?] {}
+	at java.security.AccessController.doPrivileged(AccessController.java:569) ~[?:?] {}
+	at jdk.internal.net.http.PlainHttpConnection.connectAsync(PlainHttpConnection.java:189) ~[java.net.http:?] {}
+	at jdk.internal.net.http.AsyncSSLConnection.connectAsync(AsyncSSLConnection.java:56) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Http2Connection.createAsync(Http2Connection.java:450) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Http2ClientImpl.getConnectionFor(Http2ClientImpl.java:133) ~[java.net.http:?] {}
+	at jdk.internal.net.http.ExchangeImpl.get(ExchangeImpl.java:98) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.establishExchange(Exchange.java:374) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsyncImpl0(Exchange.java:567) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsyncImpl(Exchange.java:411) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsync(Exchange.java:403) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsyncImpl(MultiExchange.java:431) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.lambda$responseAsyncImpl$7(MultiExchange.java:473) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture.uniHandle(CompletableFuture.java:934) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.uniHandleStage(CompletableFuture.java:950) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.handle(CompletableFuture.java:2340) ~[?:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsyncImpl(MultiExchange.java:463) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.lambda$responseAsync0$2(MultiExchange.java:351) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture$UniCompose.tryFire(CompletableFuture.java:1150) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.postComplete(CompletableFuture.java:510) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1773) ~[?:?] {}
+	at jdk.internal.net.http.HttpClientImpl$DelegatingExecutor.execute(HttpClientImpl.java:174) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture.completeAsync(CompletableFuture.java:2673) ~[?:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsync(MultiExchange.java:304) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientImpl.sendAsync(HttpClientImpl.java:991) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientImpl.send(HttpClientImpl.java:878) ~[java.net.http:?] {}
+	... 5 more
+[17:23:43] [main/INFO] [mojang/YggdrasilAuthenticationService]: Environment: authHost='https://authserver.mojang.com', accountsHost='https://api.mojang.com', sessionHost='https://sessionserver.mojang.com', servicesHost='https://api.minecraftservices.com', name='PROD'
+[17:23:43] [Yggdrasil Key Fetcher/ERROR] [mojang/YggdrasilServicesKeyInfo]: Failed to request yggdrasil public key
+com.mojang.authlib.exceptions.AuthenticationUnavailableException: Cannot contact authentication server
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:119) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:91) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilServicesKeyInfo.fetch(YggdrasilServicesKeyInfo.java:94) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilServicesKeyInfo.lambda$get$1(YggdrasilServicesKeyInfo.java:81) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:539) ~[?:?] {}
+	at java.util.concurrent.FutureTask.runAndReset(FutureTask.java:305) ~[?:?] {}
+	at java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:305) ~[?:?] {}
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136) ~[?:?] {}
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635) ~[?:?] {}
+	at java.lang.Thread.run(Thread.java:840) ~[?:?] {}
+Caused by: java.net.UnknownHostException: api.minecraftservices.com
+	at sun.nio.ch.NioSocketImpl.connect(NioSocketImpl.java:572) ~[?:?] {}
+	at java.net.SocksSocketImpl.connect(SocksSocketImpl.java:351) ~[?:?] {}
+	at java.net.Socket.connect(Socket.java:633) ~[?:?] {}
+	at sun.security.ssl.SSLSocketImpl.connect(SSLSocketImpl.java:304) ~[?:?] {}
+	at sun.net.NetworkClient.doConnect(NetworkClient.java:178) ~[?:?] {}
+	at sun.net.www.http.HttpClient.openServer(HttpClient.java:541) ~[?:?] {}
+	at sun.net.www.http.HttpClient.openServer(HttpClient.java:646) ~[?:?] {}
+	at sun.net.www.protocol.https.HttpsClient.<init>(HttpsClient.java:267) ~[?:?] {}
+	at sun.net.www.protocol.https.HttpsClient.New(HttpsClient.java:381) ~[?:?] {}
+	at sun.net.www.protocol.https.AbstractDelegateHttpsURLConnection.getNewHttpClient(AbstractDelegateHttpsURLConnection.java:196) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.plainConnect0(HttpURLConnection.java:1310) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.plainConnect(HttpURLConnection.java:1151) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.connect(HttpURLConnection.java:1080) ~[?:?] {}
+	at sun.net.www.protocol.https.AbstractDelegateHttpsURLConnection.connect(AbstractDelegateHttpsURLConnection.java:181) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.getInputStream0(HttpURLConnection.java:1719) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.getInputStream(HttpURLConnection.java:1644) ~[?:?] {}
+	at sun.net.www.protocol.https.HttpsURLConnectionImpl.getInputStream(HttpsURLConnectionImpl.java:224) ~[?:?] {}
+	at com.mojang.authlib.HttpAuthenticationService.performGetRequest(HttpAuthenticationService.java:140) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:96) ~[authlib-4.0.43.jar%2375!/:?] {}
+	... 9 more
+[17:23:43] [main/WARN] [ne.mi.co.ForgeHooks/WP]: The following mods have version differences that were not resolved:
+riftwild275qa (version 0.0.2 -> MISSING)
+Things may not work well.
+[17:23:45] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:<QA workspace>/qa-summon-261/v2/run/libraries/net/minecraft/server/1.20.1-20230612.114412/server-1.20.1-20230612.114412-srg.jar%23105!/assets/.mcassetsroot' uses unexpected schema
+[17:23:45] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:<QA workspace>/qa-summon-261/v2/run/libraries/net/minecraft/server/1.20.1-20230612.114412/server-1.20.1-20230612.114412-srg.jar%23105!/data/.mcassetsroot' uses unexpected schema
+[17:23:45] [main/WARN] [minecraft/Pack]: Missing metadata in pack mod:privatesummonqa
+[17:23:45] [main/WARN] [minecraft/MinecraftServer]: Missing data pack mod:privatesummonqa
+[17:23:49] [main/INFO] [minecraft/RecipeManager]: Loaded 7 recipes
+[17:23:49] [main/INFO] [minecraft/AdvancementList]: Loaded 1421 advancements
+[17:23:52] [Server thread/INFO] [minecraft/DedicatedServer]: Starting minecraft server version 1.20.1
+[17:23:52] [Server thread/INFO] [minecraft/DedicatedServer]: Loading properties
+[17:23:52] [Server thread/INFO] [minecraft/DedicatedServer]: Default game type: SURVIVAL
+[17:23:52] [Server thread/INFO] [minecraft/MinecraftServer]: Generating keypair
+[17:23:52] [Server thread/INFO] [minecraft/DedicatedServer]: Starting Minecraft server on 127.0.0.1:25659
+[17:23:52] [Server thread/INFO] [minecraft/ServerConnectionListener]: Using epoll channel type
+[17:23:52] [Server thread/WARN] [io.ne.ut.in.MacAddressUtil/]: Failed to find a usable hardware address from the network interfaces; using random test address omitted
+[17:23:52] [Server thread/WARN] [minecraft/DedicatedServer]: **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[17:23:52] [Server thread/WARN] [minecraft/DedicatedServer]: The server will make no attempt to authenticate usernames. Beware.
+[17:23:52] [Server thread/WARN] [minecraft/DedicatedServer]: While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
+[17:23:52] [Server thread/WARN] [minecraft/DedicatedServer]: To change this, set "online-mode" to "true" in the server.properties file.
+[17:23:52] [Server thread/INFO] [de.ri.wo.LocalUndergroundBiomes/]: Riftstrata local underground biome scope attached to vanilla Overworld
+[17:23:52] [Server thread/INFO] [minecraft/DedicatedServer]: Preparing level "world"
+[17:24:12] [Server thread/INFO] [minecraft/MinecraftServer]: Preparing start region for dimension minecraft:overworld
+[17:24:29] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[17:24:29] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[17:24:29] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[17:24:29] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[17:24:29] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[17:24:29] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[17:24:29] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[17:24:29] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[17:24:29] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[17:24:29] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[17:24:29] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[17:24:29] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[17:24:29] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[17:24:29] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[17:24:29] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[17:24:29] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[17:24:29] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[17:24:29] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[17:24:29] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[17:24:29] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[17:24:29] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[17:24:29] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[17:24:29] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[17:24:29] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[17:24:29] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[17:24:29] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[17:24:29] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[17:24:30] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[17:24:30] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[17:24:30] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[17:24:30] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[17:24:30] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[17:24:30] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[17:24:30] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[17:24:30] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[17:24:30] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[17:24:30] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[17:24:30] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[17:24:31] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[17:24:31] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[17:24:32] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[17:24:32] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[17:24:33] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[17:24:33] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[17:24:34] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[17:24:34] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[17:24:35] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[17:24:35] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 6%
+[17:24:36] [Server thread/INFO] [minecraft/LoggerChunkProgressListener]: Time elapsed: 24153 ms
+[17:24:36] [Server thread/INFO] [minecraft/DedicatedServer]: Done (43.545s)! For help, type "help"
+[17:24:36] [LanServerPinger #1/WARN] [minecraft/LanServerPinger]: LanServerPinger: Network is unreachable
+[17:24:36] [Server thread/INFO] [ne.mi.se.pe.PermissionAPI/]: Successfully initialized permission handler forge:default_handler
+[17:24:36] [Server thread/INFO] [minecraft/PlayerList]: summon_probe[embedded] logged in with entity id 139 at (0.5, 120.0, 0.5)
+[17:24:36] [Server thread/INFO] [minecraft/MinecraftServer]: summon_probe joined the game
+SUMMON_NATIVE_CASE Receipt[id=frost_sigil:sigil.fail.face, result=FAIL, overlays=[riftstrata.sigil.fail.face], stackSize=1, activeBosses=0]
+SUMMON_NATIVE_CASE Receipt[id=sky_lure:lure.dusk, result=FAIL, overlays=[riftstrata.lure.dusk], stackSize=1, activeBosses=0]
+SUMMON_NATIVE_CASE Receipt[id=sky_lure:lure.sky, result=FAIL, overlays=[riftstrata.lure.sky], stackSize=1, activeBosses=0]
+SUMMON_NATIVE_CASE Receipt[id=suspicious_lens:eye.wait_night, result=FAIL, overlays=[riftstrata.eye.wait_night], stackSize=1, activeBosses=0]
+SUMMON_NATIVE_CASE Receipt[id=suspicious_lens:eye.look_up, result=FAIL, overlays=[riftstrata.eye.look_up], stackSize=1, activeBosses=0]
+SUMMON_NATIVE_CASE Receipt[id=suspicious_lens:eye.open_sky, result=FAIL, overlays=[riftstrata.eye.open_sky], stackSize=1, activeBosses=0]
+SUMMON_NATIVE_CASE Receipt[id=worm_food:ritual.stand, result=FAIL, overlays=[riftstrata.ritual.stand], stackSize=1, activeBosses=0]
+SUMMON_NATIVE_CASE Receipt[id=hostile_flare:deer.open_sky, result=FAIL, overlays=[riftstrata.deer.open_sky], stackSize=1, activeBosses=0]
+SUMMON_NATIVE_CASE Receipt[id=slime_crown:king_slime.top_face, result=FAIL, overlays=[riftstrata.king_slime.top_face], stackSize=1, activeBosses=0]
+SUMMON_NATIVE_CASE Receipt[id=bloody_spine:brain.depth, result=FAIL, overlays=[riftstrata.brain.depth], stackSize=1, activeBosses=0]
+SUMMON_NATIVE_CASE Receipt[id=mechanical_worm:destroyer.wait_night, result=FAIL, overlays=[riftstrata.destroyer.wait_night], stackSize=1, activeBosses=0]
+SUMMON_NATIVE_CASE Receipt[id=mechanical_worm:ritual.stand, result=FAIL, overlays=[riftstrata.ritual.stand], stackSize=1, activeBosses=0]
+SUMMON_NATIVE_CASE Receipt[id=mechanical_worm:destroyer.open_sky, result=FAIL, overlays=[riftstrata.destroyer.open_sky], stackSize=1, activeBosses=0]
+SUMMON_NATIVE_CASE Receipt[id=abyssal_conch:wyrm.call.depth, result=FAIL, overlays=[riftstrata.wyrm.call.depth], stackSize=1, activeBosses=0]
+SUMMON_NATIVE_CASE Receipt[id=celestial_sigil:moon.go_end, result=FAIL, overlays=[riftstrata.moon.go_end], stackSize=1, activeBosses=0]
+SUMMON_NATIVE_CASE Receipt[id=minecraft:spyglass:null, result=CONSUME, overlays=[], stackSize=1, activeBosses=0]
+SUMMON_NATIVE_CASE Receipt[id=minecraft:ghast_tear:null, result=PASS, overlays=[], stackSize=1, activeBosses=0]
+SUMMON_NATIVE_CASE Receipt[id=minecraft:amethyst_shard:null, result=PASS, overlays=[], stackSize=1, activeBosses=0]
+SUMMON_NATIVE_CASE Receipt[id=frost_sigil:sigil.fail.peaceful, result=FAIL, overlays=[riftstrata.sigil.fail.peaceful], stackSize=1, activeBosses=0]
+SUMMON_NATIVE_CASE Receipt[id=suspicious_lens:eye.non_peaceful, result=FAIL, overlays=[riftstrata.eye.non_peaceful], stackSize=1, activeBosses=0]
+SUMMON_NATIVE_CASE Receipt[id=worm_food:ritual.non_peaceful, result=FAIL, overlays=[riftstrata.ritual.non_peaceful], stackSize=1, activeBosses=0]
+SUMMON_NATIVE_CASE Receipt[id=hostile_flare:ritual.non_peaceful, result=FAIL, overlays=[riftstrata.ritual.non_peaceful], stackSize=1, activeBosses=0]
+SUMMON_NATIVE_CASE Receipt[id=slime_crown:king_slime.non_peaceful, result=FAIL, overlays=[riftstrata.king_slime.non_peaceful], stackSize=1, activeBosses=0]
+SUMMON_NATIVE_CASE Receipt[id=mechanical_worm:ritual.non_peaceful, result=FAIL, overlays=[riftstrata.ritual.non_peaceful], stackSize=1, activeBosses=0]
+SUMMON_NATIVE_CASE Receipt[id=abyssal_conch:wyrm.call.peaceful, result=FAIL, overlays=[riftstrata.wyrm.call.peaceful], stackSize=1, activeBosses=0]
+SUMMON_NATIVE_CASE Receipt[id=hostile_flare:ritual.stand, result=FAIL, overlays=[riftstrata.ritual.stand], stackSize=1, activeBosses=0]
+SUMMON_NATIVE_CASE Receipt[id=slime_crown:king_slime.wait_night, result=FAIL, overlays=[riftstrata.king_slime.wait_night], stackSize=1, activeBosses=0]
+SUMMON_NATIVE_CASE Receipt[id=mechanical_worm:destroyer.stand_lamp, result=FAIL, overlays=[riftstrata.destroyer.stand_lamp], stackSize=1, activeBosses=0]
+SUMMON_NATIVE_CASE Receipt[id=mechanical_worm:destroyer.power_lamp, result=FAIL, overlays=[riftstrata.destroyer.power_lamp], stackSize=1, activeBosses=0]
+SUMMON_NATIVE_CASE Receipt[id=minecraft:amethyst_shard:matriarch.nest_clearance, result=SUCCESS, overlays=[riftstrata.matriarch.nest_clearance], stackSize=1, activeBosses=0]
+SUMMON_NATIVE_CASE Receipt[id=minecraft:amethyst_shard:matriarch.peaceful, result=PASS, overlays=[riftstrata.matriarch.peaceful], stackSize=1, activeBosses=0]
+SUMMON_NATIVE_POSITIVE eye_of_cthulhu item_consumed=true entity=64b328c4-190f-4ca1-b920-c0ca9a4a9afa overlays=[]
+SUMMON_NATIVE_MANA before=15 required=20 shortage=5 overlayArg=5 noConsumption=true noCooldown=true
+[17:24:39] [Server thread/INFO] [minecraft/MinecraftServer]: summon_probe has made the advancement [We Need to Go Deeper]
+SUMMON_NATIVE_PHASE 1 minecraft:the_nether BlockPos{x=8, y=119, z=8}
+[17:24:59] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 21732ms or 434 ticks behind
+SUMMON_NATIVE_CASE Receipt[id=frost_sigil:sigil.fail.dimension, result=FAIL, overlays=[riftstrata.sigil.fail.dimension], stackSize=1, activeBosses=0]
+SUMMON_NATIVE_CASE Receipt[id=sky_lure:lure.overworld, result=FAIL, overlays=[riftstrata.lure.overworld], stackSize=1, activeBosses=0]
+SUMMON_NATIVE_CASE Receipt[id=suspicious_lens:eye.overworld, result=FAIL, overlays=[riftstrata.eye.overworld], stackSize=1, activeBosses=0]
+SUMMON_NATIVE_CASE Receipt[id=worm_food:ritual.overworld, result=FAIL, overlays=[riftstrata.ritual.overworld], stackSize=1, activeBosses=0]
+SUMMON_NATIVE_CASE Receipt[id=hostile_flare:ritual.overworld, result=FAIL, overlays=[riftstrata.ritual.overworld], stackSize=1, activeBosses=0]
+SUMMON_NATIVE_CASE Receipt[id=slime_crown:king_slime.overworld, result=FAIL, overlays=[riftstrata.king_slime.overworld], stackSize=1, activeBosses=0]
+SUMMON_NATIVE_CASE Receipt[id=bloody_spine:brain.dimension, result=FAIL, overlays=[riftstrata.brain.dimension], stackSize=1, activeBosses=0]
+SUMMON_NATIVE_CASE Receipt[id=mechanical_worm:ritual.overworld, result=FAIL, overlays=[riftstrata.ritual.overworld], stackSize=1, activeBosses=0]
+SUMMON_NATIVE_CASE Receipt[id=minecraft:ghast_tear:wall.shore_lava, result=PASS, overlays=[riftstrata.wall.shore_lava], stackSize=1, activeBosses=0]
+SUMMON_NATIVE_CASE Receipt[id=minecraft:ghast_tear:wall.shore_block, result=PASS, overlays=[riftstrata.wall.shore_block], stackSize=1, activeBosses=0]
+SUMMON_NATIVE_CASE Receipt[id=minecraft:ghast_tear:wall.shore_stance, result=SUCCESS, overlays=[riftstrata.wall.shore_stance], stackSize=1, activeBosses=0]
+SUMMON_NATIVE_CASE Receipt[id=minecraft:ghast_tear:null, result=PASS, overlays=[], stackSize=1, activeBosses=0]
+SUMMON_NATIVE_PHASE 2 riftstrata:far_rift BlockPos{x=8, y=116, z=8}
+SUMMON_NATIVE_CASE Receipt[id=minecraft:spyglass:sky_whale.summon.land, result=CONSUME, overlays=[riftstrata.sky_whale.summon.land], stackSize=1, activeBosses=0]
+SUMMON_NATIVE_CASE Receipt[id=minecraft:spyglass:sky_whale.summon.sky, result=CONSUME, overlays=[riftstrata.sky_whale.summon.sky], stackSize=1, activeBosses=0]
+SUMMON_NATIVE_CASE Receipt[id=minecraft:spyglass:sky_whale.summon.look_up, result=CONSUME, overlays=[riftstrata.sky_whale.summon.look_up], stackSize=1, activeBosses=0]
+SUMMON_NATIVE_CASE Receipt[id=ordinary basalt off-hand, result=PASS, overlays=[], stackSize=1, activeBosses=0]
+SUMMON_NATIVE_COURT_SEARCH seed=2029 center=BlockPos{x=376, y=85, z=456}
+SUMMON_NATIVE_HOLD java.lang.AssertionError: real canonical royal dais absent in recorded chunk
+java.lang.AssertionError: real canonical royal dais absent in recorded chunk
+	at TRANSFORMER/privatesummonqa@1/privateqa.summon.SummonSuite.court(SummonSuite.java:277)
+	at TRANSFORMER/privatesummonqa@1/privateqa.summon.SummonSuite.tick(SummonSuite.java:87)
+	at TRANSFORMER/privatesummonqa@1/privateqa.summon.__SummonSuite_tick_ServerTickEvent.invoke(.dynamic)
+	at MC-BOOTSTRAP/net.minecraftforge.eventbus/net.minecraftforge.eventbus.ASMEventHandler.invoke(ASMEventHandler.java:73)
+	at MC-BOOTSTRAP/net.minecraftforge.eventbus/net.minecraftforge.eventbus.EventBus.post(EventBus.java:315)
+	at MC-BOOTSTRAP/net.minecraftforge.eventbus/net.minecraftforge.eventbus.EventBus.post(EventBus.java:296)
+	at TRANSFORMER/forge@47.3.0/net.minecraftforge.event.ForgeEventFactory.onPostServerTick(ForgeEventFactory.java:950)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.server.MinecraftServer.m_5705_(MinecraftServer.java:835)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.server.MinecraftServer.m_130011_(MinecraftServer.java:661)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.server.MinecraftServer.m_206580_(MinecraftServer.java:251)
+	at java.base/java.lang.Thread.run(Thread.java:840)
+[17:25:23] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping the server
+[17:25:23] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[17:25:23] [Server thread/INFO] [minecraft/MinecraftServer]: Saving players
+[17:25:23] [Server thread/INFO] [minecraft/MinecraftServer]: Saving worlds
+[17:25:29] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Wild275Synthetic]'/minecraft:overworld
+[17:26:21] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Wild275Synthetic]'/minecraft:the_nether
+[17:26:21] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Wild275Synthetic]'/riftstrata:far_rift
+[17:26:23] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Wild275Synthetic]'/minecraft:the_end
+[17:26:23] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (world): All chunks are saved
+[17:26:23] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[17:26:23] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (far_rift): All chunks are saved
+[17:26:23] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[17:26:23] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved

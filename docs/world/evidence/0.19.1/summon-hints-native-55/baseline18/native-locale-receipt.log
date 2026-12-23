@@ -1,0 +1,31 @@
+zh_cn riftstrata.sigil.fail.face 把霜纹印记放在石块顶面试试。
+zh_cn riftstrata.lure.dusk 等到黄昏再吹哨，那时高空的风最活跃。
+zh_cn riftstrata.lure.sky 哨声被挡住了，去露天的地方试试。
+zh_cn riftstrata.eye.wait_night 等到夜晚再使用。晶状体仍在。
+zh_cn riftstrata.eye.look_up 向上仰望至少 30° 后再使用。晶状体仍在。
+zh_cn riftstrata.eye.open_sky 走到头顶无遮挡的室外再使用。晶状体仍在。
+zh_cn riftstrata.ritual.stand 先站稳再使用。
+zh_cn riftstrata.deer.open_sky 走到露天处再发射信号弹。
+zh_cn riftstrata.king_slime.top_face 用王冠右击脚下方块的上表面。王冠仍在。
+zh_cn riftstrata.brain.depth 脊骨还没感到地下的脉动。沿着猩红地穴再往下走。
+zh_cn riftstrata.destroyer.wait_night 等到晚上再使用。
+zh_cn riftstrata.ritual.stand 先站稳再使用。
+zh_cn riftstrata.destroyer.open_sky 把红石灯放到露天处。
+zh_cn riftstrata.wyrm.call.depth 带上螺号去主世界的深海，再往下潜一些。
+zh_cn riftstrata.moon.go_end 前往末地再使用天界符文。
+en_us riftstrata.sigil.fail.face Try placing the Frost Sigil on the top of a stone block.
+en_us riftstrata.lure.dusk Blow the lure at dusk, when the winds high above are strongest.
+en_us riftstrata.lure.sky The call is blocked overhead. Try somewhere under open sky.
+en_us riftstrata.eye.wait_night Wait until night. Your lens was kept.
+en_us riftstrata.eye.look_up Look up at least 30 degrees before using the lens. Your lens was kept.
+en_us riftstrata.eye.open_sky Move outside with no roof overhead. Your lens was kept.
+en_us riftstrata.ritual.stand Stand on solid ground before using this.
+en_us riftstrata.deer.open_sky Move under open sky before firing the flare.
+en_us riftstrata.king_slime.top_face Use the crown on the top face of a ground block. Your crown was kept.
+en_us riftstrata.brain.depth The spine feels no pulse here. Go deeper into the Crimson.
+en_us riftstrata.destroyer.wait_night Wait until night before using this.
+en_us riftstrata.ritual.stand Stand on solid ground before using this.
+en_us riftstrata.destroyer.open_sky Move the redstone lamp under open sky.
+en_us riftstrata.wyrm.call.depth Take the conch to a deep ocean in the Overworld and dive farther down.
+en_us riftstrata.moon.go_end Take the Celestial Sigil to the End.
+15 actual translated keys, 3 silent controls; both package languages resolved
