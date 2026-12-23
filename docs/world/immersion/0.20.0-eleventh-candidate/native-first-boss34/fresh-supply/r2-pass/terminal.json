@@ -1,0 +1,12 @@
+{
+  "runtime": "/tmp/rift34-supply-cold/runtime-20261223-145510",
+  "exit": 0,
+  "rawSHA": "5fb74de4d62ea21e00ebc458f978431e5167b19a5fe30bc4e2644578931dee57",
+  "productionSHA": "a1ff7a0eaf2906b98ae41c277d770f479d1e3767b1a73c3049c6ae6d9a89271a",
+  "fixtureSHA": "d4196769e98142d5779d710919fa31e1462c881280d02aaf1c6f2cf8d7022f8b",
+  "originalMotherTree": [
+    31,
+    "d854b2dfd2a6bf6689d9a1037d21e026c6d39e9d49f13d6a5434028c969374fc"
+  ],
+  "originalMotherUnchanged": true
+}
