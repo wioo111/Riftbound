@@ -18,12 +18,16 @@ import java.util.ArrayList;
 
 /** Native placement may only admit a new court bell keeper inside existing loaded palace pieces.
  * No structure search, generation, tickets or extra spawner. */
-final class CourtBellHabitat {
+public final class CourtBellHabitat {
     private static final ResourceLocation FAR_RIFT = new ResourceLocation("riftstrata", "far_rift");
     private static final ResourceLocation PALACE = new ResourceLocation("riftstrata", "far_rift/sites/collapsed_palace");
     private CourtBellHabitat() {}
     static boolean isFarRift(ServerLevel level) { return level.dimension().location().equals(FAR_RIFT); }
     static boolean matches(ServerLevel level, BlockPos feet) {
+        return isInsidePalaceWing(level,feet) && unoccupied(level,feet);
+    }
+    /** Shared read-only loaded palace proof for the genuinely related residents. */
+    public static boolean isInsidePalaceWing(ServerLevel level, BlockPos feet) {
         if (!isFarRift(level) || level.getDifficulty() == Difficulty.PEACEFUL
                 || !level.getWorldBorder().isWithinBounds(feet)
                 || level.isOutsideBuildHeight(feet.below()) || level.isOutsideBuildHeight(feet.above(2))) return false;
@@ -37,14 +41,14 @@ final class CourtBellHabitat {
                 || !local.getBlockState(feet.above(2)).isAir()) return false;
         var structure = level.registryAccess().registryOrThrow(Registries.STRUCTURE).get(PALACE);
         if (structure == null) return false;
-        if (contains(local.getStartForStructure(structure), feet)) return unoccupied(level, feet);
+        if (contains(local.getStartForStructure(structure), feet)) return true;
         var refs = local.getReferencesForStructure(structure);
         if (refs.size() > 8) return false;
         for (var it = refs.iterator(); it.hasNext();) {
             long ref = it.nextLong();
             if (ref == local.getPos().toLong()) continue;
             var startChunk = chunks.getChunkNow(ChunkPos.getX(ref), ChunkPos.getZ(ref));
-            if (startChunk != null && contains(startChunk.getStartForStructure(structure), feet)) return unoccupied(level, feet);
+            if (startChunk != null && contains(startChunk.getStartForStructure(structure), feet)) return true;
         }
         return false;
     }

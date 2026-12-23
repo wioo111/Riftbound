@@ -27,8 +27,14 @@ public final class AncientMobContent {
         ENTITIES.register(bus);
         AncientImmersionSounds.register(bus);
         bus.addListener(AncientMobContent::attributes);
+        bus.addListener(AncientMobContent::placement);
     }
 
+    private static void placement(net.minecraftforge.event.entity.SpawnPlacementRegisterEvent event){
+        event.register(COPPER_SENTINEL.get(), net.minecraft.world.entity.SpawnPlacements.Type.ON_GROUND,
+                net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                CopperRuinHabitat::canSpawn,net.minecraftforge.event.entity.SpawnPlacementRegisterEvent.Operation.REPLACE);
+    }
     private static void attributes(EntityAttributeCreationEvent event) {
         event.put(COPPER_SENTINEL.get(), CopperSentinel.attributes().build());
         event.put(RUIN_SCAVENGER.get(), RuinScavenger.attributes().build());

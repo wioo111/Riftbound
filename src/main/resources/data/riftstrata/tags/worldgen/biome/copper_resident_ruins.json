@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "#riftstrata:has_structure/shallow_library",
+    "#riftstrata:has_structure/expansion_prison",
+    "riftstrata:far_rift_shattered_court"
+  ]
+}
