@@ -1,0 +1,5048 @@
+{
+  "A": {
+    "native_raw_sha": "9e9bfbc5df11e2fb42839f5316be50c2d3853237a56262a73b6471d8c10716c1",
+    "real_fresh_chunks": 16,
+    "sites": [
+      {
+        "origin": [
+          -999,
+          38,
+          -2182
+        ],
+        "rot": 2,
+        "materials": [
+          [
+            [
+              -996,
+              38,
+              -2183
+            ],
+            {
+              "Name": "minecraft:tuff"
+            }
+          ],
+          [
+            [
+              -997,
+              38,
+              -2182
+            ],
+            {
+              "Name": "minecraft:smooth_basalt"
+            }
+          ],
+          [
+            [
+              -997,
+              39,
+              -2182
+            ],
+            {
+              "Name": "minecraft:smooth_basalt"
+            }
+          ],
+          [
+            [
+              -997,
+              40,
+              -2182
+            ],
+            {
+              "Name": "minecraft:calcite"
+            }
+          ],
+          [
+            [
+              -997,
+              38,
+              -2183
+            ],
+            {
+              "Name": "minecraft:calcite"
+            }
+          ],
+          [
+            [
+              -997,
+              39,
+              -2183
+            ],
+            {
+              "Properties": {
+                "waterlogged": "true",
+                "pickles": "3"
+              },
+              "Name": "minecraft:sea_pickle"
+            }
+          ],
+          [
+            [
+              -998,
+              38,
+              -2182
+            ],
+            {
+              "Name": "minecraft:calcite"
+            }
+          ],
+          [
+            [
+              -998,
+              39,
+              -2182
+            ],
+            {
+              "Properties": {
+                "waterlogged": "true",
+                "pickles": "2"
+              },
+              "Name": "minecraft:sea_pickle"
+            }
+          ],
+          [
+            [
+              -1001,
+              38,
+              -2181
+            ],
+            {
+              "Name": "minecraft:smooth_basalt"
+            }
+          ],
+          [
+            [
+              -1001,
+              39,
+              -2181
+            ],
+            {
+              "Name": "minecraft:calcite"
+            }
+          ],
+          [
+            [
+              -1001,
+              38,
+              -2182
+            ],
+            {
+              "Name": "minecraft:deepslate_copper_ore"
+            }
+          ],
+          [
+            [
+              -1001,
+              39,
+              -2182
+            ],
+            {
+              "Properties": {
+                "waterlogged": "true",
+                "pickles": "2"
+              },
+              "Name": "minecraft:sea_pickle"
+            }
+          ],
+          [
+            [
+              -1002,
+              38,
+              -2181
+            ],
+            {
+              "Name": "minecraft:calcite"
+            }
+          ],
+          [
+            [
+              -1002,
+              39,
+              -2181
+            ],
+            {
+              "Properties": {
+                "waterlogged": "true",
+                "pickles": "1"
+              },
+              "Name": "minecraft:sea_pickle"
+            }
+          ]
+        ],
+        "replaced_tuff": [
+          [
+            -1001,
+            38,
+            -2182
+          ]
+        ],
+        "wet_route": [
+          [
+            [
+              -999,
+              38,
+              -2178
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -999,
+              39,
+              -2178
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -999,
+              40,
+              -2178
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -999,
+              41,
+              -2178
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -999,
+              38,
+              -2179
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -999,
+              39,
+              -2179
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -999,
+              40,
+              -2179
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -999,
+              41,
+              -2179
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -999,
+              38,
+              -2180
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -999,
+              39,
+              -2180
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -999,
+              40,
+              -2180
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -999,
+              41,
+              -2180
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -999,
+              38,
+              -2181
+            ],
+            {
+              "Properties": {
+                "half": "lower"
+              },
+              "Name": "minecraft:tall_seagrass"
+            }
+          ],
+          [
+            [
+              -999,
+              39,
+              -2181
+            ],
+            {
+              "Properties": {
+                "half": "upper"
+              },
+              "Name": "minecraft:tall_seagrass"
+            }
+          ],
+          [
+            [
+              -999,
+              40,
+              -2181
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -999,
+              41,
+              -2181
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -999,
+              38,
+              -2182
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -999,
+              39,
+              -2182
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -999,
+              40,
+              -2182
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -999,
+              41,
+              -2182
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -999,
+              38,
+              -2183
+            ],
+            {
+              "Name": "minecraft:seagrass"
+            }
+          ],
+          [
+            [
+              -999,
+              39,
+              -2183
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -999,
+              40,
+              -2183
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -999,
+              41,
+              -2183
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -999,
+              38,
+              -2184
+            ],
+            {
+              "Properties": {
+                "half": "lower"
+              },
+              "Name": "minecraft:tall_seagrass"
+            }
+          ],
+          [
+            [
+              -999,
+              39,
+              -2184
+            ],
+            {
+              "Properties": {
+                "half": "upper"
+              },
+              "Name": "minecraft:tall_seagrass"
+            }
+          ],
+          [
+            [
+              -999,
+              40,
+              -2184
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -999,
+              41,
+              -2184
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -999,
+              38,
+              -2185
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -999,
+              39,
+              -2185
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -999,
+              40,
+              -2185
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -999,
+              41,
+              -2185
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -999,
+              38,
+              -2186
+            ],
+            {
+              "Properties": {
+                "half": "lower"
+              },
+              "Name": "minecraft:tall_seagrass"
+            }
+          ],
+          [
+            [
+              -999,
+              39,
+              -2186
+            ],
+            {
+              "Properties": {
+                "half": "upper"
+              },
+              "Name": "minecraft:tall_seagrass"
+            }
+          ],
+          [
+            [
+              -999,
+              40,
+              -2186
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -999,
+              41,
+              -2186
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -1000,
+              38,
+              -2178
+            ],
+            {
+              "Name": "minecraft:kelp_plant"
+            }
+          ],
+          [
+            [
+              -1000,
+              39,
+              -2178
+            ],
+            {
+              "Name": "minecraft:kelp_plant"
+            }
+          ],
+          [
+            [
+              -1000,
+              40,
+              -2178
+            ],
+            {
+              "Name": "minecraft:kelp_plant"
+            }
+          ],
+          [
+            [
+              -1000,
+              41,
+              -2178
+            ],
+            {
+              "Name": "minecraft:kelp_plant"
+            }
+          ],
+          [
+            [
+              -1000,
+              38,
+              -2179
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -1000,
+              39,
+              -2179
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -1000,
+              40,
+              -2179
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -1000,
+              41,
+              -2179
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -1000,
+              38,
+              -2180
+            ],
+            {
+              "Properties": {
+                "half": "lower"
+              },
+              "Name": "minecraft:tall_seagrass"
+            }
+          ],
+          [
+            [
+              -1000,
+              39,
+              -2180
+            ],
+            {
+              "Properties": {
+                "half": "upper"
+              },
+              "Name": "minecraft:tall_seagrass"
+            }
+          ],
+          [
+            [
+              -1000,
+              40,
+              -2180
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -1000,
+              41,
+              -2180
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -1000,
+              38,
+              -2181
+            ],
+            {
+              "Properties": {
+                "half": "lower"
+              },
+              "Name": "minecraft:tall_seagrass"
+            }
+          ],
+          [
+            [
+              -1000,
+              39,
+              -2181
+            ],
+            {
+              "Properties": {
+                "half": "upper"
+              },
+              "Name": "minecraft:tall_seagrass"
+            }
+          ],
+          [
+            [
+              -1000,
+              40,
+              -2181
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -1000,
+              41,
+              -2181
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -1000,
+              38,
+              -2182
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -1000,
+              39,
+              -2182
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -1000,
+              40,
+              -2182
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -1000,
+              41,
+              -2182
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -1000,
+              38,
+              -2183
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -1000,
+              39,
+              -2183
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -1000,
+              40,
+              -2183
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -1000,
+              41,
+              -2183
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -1000,
+              38,
+              -2184
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -1000,
+              39,
+              -2184
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -1000,
+              40,
+              -2184
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -1000,
+              41,
+              -2184
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -1000,
+              38,
+              -2185
+            ],
+            {
+              "Properties": {
+                "half": "lower"
+              },
+              "Name": "minecraft:tall_seagrass"
+            }
+          ],
+          [
+            [
+              -1000,
+              39,
+              -2185
+            ],
+            {
+              "Properties": {
+                "half": "upper"
+              },
+              "Name": "minecraft:tall_seagrass"
+            }
+          ],
+          [
+            [
+              -1000,
+              40,
+              -2185
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -1000,
+              41,
+              -2185
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -1000,
+              38,
+              -2186
+            ],
+            {
+              "Name": "minecraft:kelp_plant"
+            }
+          ],
+          [
+            [
+              -1000,
+              39,
+              -2186
+            ],
+            {
+              "Name": "minecraft:kelp_plant"
+            }
+          ],
+          [
+            [
+              -1000,
+              40,
+              -2186
+            ],
+            {
+              "Name": "minecraft:kelp_plant"
+            }
+          ],
+          [
+            [
+              -1000,
+              41,
+              -2186
+            ],
+            {
+              "Properties": {
+                "age": "22"
+              },
+              "Name": "minecraft:kelp"
+            }
+          ]
+        ],
+        "floors": [
+          [
+            [
+              -999,
+              37,
+              -2178
+            ],
+            {
+              "Name": "minecraft:gravel"
+            }
+          ],
+          [
+            [
+              -999,
+              37,
+              -2179
+            ],
+            {
+              "Name": "minecraft:gravel"
+            }
+          ],
+          [
+            [
+              -999,
+              37,
+              -2180
+            ],
+            {
+              "Name": "minecraft:gravel"
+            }
+          ],
+          [
+            [
+              -999,
+              37,
+              -2181
+            ],
+            {
+              "Name": "minecraft:gravel"
+            }
+          ],
+          [
+            [
+              -999,
+              37,
+              -2182
+            ],
+            {
+              "Name": "minecraft:gravel"
+            }
+          ],
+          [
+            [
+              -999,
+              37,
+              -2183
+            ],
+            {
+              "Name": "minecraft:gravel"
+            }
+          ],
+          [
+            [
+              -999,
+              37,
+              -2184
+            ],
+            {
+              "Name": "minecraft:gravel"
+            }
+          ],
+          [
+            [
+              -999,
+              37,
+              -2185
+            ],
+            {
+              "Name": "minecraft:gravel"
+            }
+          ],
+          [
+            [
+              -999,
+              37,
+              -2186
+            ],
+            {
+              "Name": "minecraft:gravel"
+            }
+          ],
+          [
+            [
+              -1000,
+              37,
+              -2178
+            ],
+            {
+              "Name": "minecraft:gravel"
+            }
+          ],
+          [
+            [
+              -1000,
+              37,
+              -2179
+            ],
+            {
+              "Name": "minecraft:gravel"
+            }
+          ],
+          [
+            [
+              -1000,
+              37,
+              -2180
+            ],
+            {
+              "Name": "minecraft:gravel"
+            }
+          ],
+          [
+            [
+              -1000,
+              37,
+              -2181
+            ],
+            {
+              "Name": "minecraft:gravel"
+            }
+          ],
+          [
+            [
+              -1000,
+              37,
+              -2182
+            ],
+            {
+              "Name": "minecraft:gravel"
+            }
+          ],
+          [
+            [
+              -1000,
+              37,
+              -2183
+            ],
+            {
+              "Name": "minecraft:gravel"
+            }
+          ],
+          [
+            [
+              -1000,
+              37,
+              -2184
+            ],
+            {
+              "Name": "minecraft:gravel"
+            }
+          ],
+          [
+            [
+              -1000,
+              37,
+              -2185
+            ],
+            {
+              "Name": "minecraft:gravel"
+            }
+          ],
+          [
+            [
+              -1000,
+              37,
+              -2186
+            ],
+            {
+              "Name": "minecraft:gravel"
+            }
+          ]
+        ]
+      },
+      {
+        "origin": [
+          -983,
+          39,
+          -2169
+        ],
+        "rot": 3,
+        "materials": [
+          [
+            [
+              -982,
+              39,
+              -2166
+            ],
+            {
+              "Name": "minecraft:deepslate_copper_ore"
+            }
+          ],
+          [
+            [
+              -983,
+              39,
+              -2167
+            ],
+            {
+              "Name": "minecraft:smooth_basalt"
+            }
+          ],
+          [
+            [
+              -983,
+              40,
+              -2167
+            ],
+            {
+              "Name": "minecraft:smooth_basalt"
+            }
+          ],
+          [
+            [
+              -983,
+              41,
+              -2167
+            ],
+            {
+              "Name": "minecraft:calcite"
+            }
+          ],
+          [
+            [
+              -982,
+              39,
+              -2167
+            ],
+            {
+              "Name": "minecraft:calcite"
+            }
+          ],
+          [
+            [
+              -982,
+              40,
+              -2167
+            ],
+            {
+              "Properties": {
+                "waterlogged": "true",
+                "pickles": "3"
+              },
+              "Name": "minecraft:sea_pickle"
+            }
+          ],
+          [
+            [
+              -983,
+              39,
+              -2168
+            ],
+            {
+              "Name": "minecraft:calcite"
+            }
+          ],
+          [
+            [
+              -983,
+              40,
+              -2168
+            ],
+            {
+              "Properties": {
+                "waterlogged": "true",
+                "pickles": "2"
+              },
+              "Name": "minecraft:sea_pickle"
+            }
+          ],
+          [
+            [
+              -984,
+              39,
+              -2171
+            ],
+            {
+              "Name": "minecraft:smooth_basalt"
+            }
+          ],
+          [
+            [
+              -984,
+              40,
+              -2171
+            ],
+            {
+              "Name": "minecraft:calcite"
+            }
+          ],
+          [
+            [
+              -983,
+              39,
+              -2171
+            ],
+            {
+              "Name": "minecraft:tuff"
+            }
+          ],
+          [
+            [
+              -983,
+              40,
+              -2171
+            ],
+            {
+              "Properties": {
+                "waterlogged": "true",
+                "pickles": "2"
+              },
+              "Name": "minecraft:sea_pickle"
+            }
+          ],
+          [
+            [
+              -984,
+              39,
+              -2172
+            ],
+            {
+              "Name": "minecraft:calcite"
+            }
+          ],
+          [
+            [
+              -984,
+              40,
+              -2172
+            ],
+            {
+              "Properties": {
+                "waterlogged": "true",
+                "pickles": "1"
+              },
+              "Name": "minecraft:sea_pickle"
+            }
+          ]
+        ],
+        "replaced_tuff": [
+          [
+            -982,
+            39,
+            -2166
+          ]
+        ],
+        "wet_route": [
+          [
+            [
+              -987,
+              39,
+              -2169
+            ],
+            {
+              "Name": "minecraft:seagrass"
+            }
+          ],
+          [
+            [
+              -987,
+              40,
+              -2169
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -987,
+              41,
+              -2169
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -987,
+              42,
+              -2169
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -986,
+              39,
+              -2169
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -986,
+              40,
+              -2169
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -986,
+              41,
+              -2169
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -986,
+              42,
+              -2169
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -985,
+              39,
+              -2169
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -985,
+              40,
+              -2169
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -985,
+              41,
+              -2169
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -985,
+              42,
+              -2169
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -984,
+              39,
+              -2169
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -984,
+              40,
+              -2169
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -984,
+              41,
+              -2169
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -984,
+              42,
+              -2169
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -983,
+              39,
+              -2169
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -983,
+              40,
+              -2169
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -983,
+              41,
+              -2169
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -983,
+              42,
+              -2169
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -982,
+              39,
+              -2169
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -982,
+              40,
+              -2169
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -982,
+              41,
+              -2169
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -982,
+              42,
+              -2169
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -981,
+              39,
+              -2169
+            ],
+            {
+              "Name": "minecraft:kelp_plant"
+            }
+          ],
+          [
+            [
+              -981,
+              40,
+              -2169
+            ],
+            {
+              "Name": "minecraft:kelp_plant"
+            }
+          ],
+          [
+            [
+              -981,
+              41,
+              -2169
+            ],
+            {
+              "Name": "minecraft:kelp_plant"
+            }
+          ],
+          [
+            [
+              -981,
+              42,
+              -2169
+            ],
+            {
+              "Name": "minecraft:kelp_plant"
+            }
+          ],
+          [
+            [
+              -980,
+              39,
+              -2169
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -980,
+              40,
+              -2169
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -980,
+              41,
+              -2169
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -980,
+              42,
+              -2169
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -979,
+              39,
+              -2169
+            ],
+            {
+              "Name": "minecraft:kelp_plant"
+            }
+          ],
+          [
+            [
+              -979,
+              40,
+              -2169
+            ],
+            {
+              "Name": "minecraft:kelp_plant"
+            }
+          ],
+          [
+            [
+              -979,
+              41,
+              -2169
+            ],
+            {
+              "Name": "minecraft:kelp_plant"
+            }
+          ],
+          [
+            [
+              -979,
+              42,
+              -2169
+            ],
+            {
+              "Name": "minecraft:kelp_plant"
+            }
+          ],
+          [
+            [
+              -987,
+              39,
+              -2170
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -987,
+              40,
+              -2170
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -987,
+              41,
+              -2170
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -987,
+              42,
+              -2170
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -986,
+              39,
+              -2170
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -986,
+              40,
+              -2170
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -986,
+              41,
+              -2170
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -986,
+              42,
+              -2170
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -985,
+              39,
+              -2170
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -985,
+              40,
+              -2170
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -985,
+              41,
+              -2170
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -985,
+              42,
+              -2170
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -984,
+              39,
+              -2170
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -984,
+              40,
+              -2170
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -984,
+              41,
+              -2170
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -984,
+              42,
+              -2170
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -983,
+              39,
+              -2170
+            ],
+            {
+              "Name": "minecraft:kelp_plant"
+            }
+          ],
+          [
+            [
+              -983,
+              40,
+              -2170
+            ],
+            {
+              "Name": "minecraft:kelp_plant"
+            }
+          ],
+          [
+            [
+              -983,
+              41,
+              -2170
+            ],
+            {
+              "Name": "minecraft:kelp_plant"
+            }
+          ],
+          [
+            [
+              -983,
+              42,
+              -2170
+            ],
+            {
+              "Name": "minecraft:kelp_plant"
+            }
+          ],
+          [
+            [
+              -982,
+              39,
+              -2170
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -982,
+              40,
+              -2170
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -982,
+              41,
+              -2170
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -982,
+              42,
+              -2170
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -981,
+              39,
+              -2170
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -981,
+              40,
+              -2170
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -981,
+              41,
+              -2170
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -981,
+              42,
+              -2170
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -980,
+              39,
+              -2170
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -980,
+              40,
+              -2170
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -980,
+              41,
+              -2170
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -980,
+              42,
+              -2170
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -979,
+              39,
+              -2170
+            ],
+            {
+              "Name": "minecraft:kelp_plant"
+            }
+          ],
+          [
+            [
+              -979,
+              40,
+              -2170
+            ],
+            {
+              "Name": "minecraft:kelp_plant"
+            }
+          ],
+          [
+            [
+              -979,
+              41,
+              -2170
+            ],
+            {
+              "Properties": {
+                "age": "22"
+              },
+              "Name": "minecraft:kelp"
+            }
+          ],
+          [
+            [
+              -979,
+              42,
+              -2170
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ]
+        ],
+        "floors": [
+          [
+            [
+              -987,
+              38,
+              -2169
+            ],
+            {
+              "Name": "minecraft:gravel"
+            }
+          ],
+          [
+            [
+              -986,
+              38,
+              -2169
+            ],
+            {
+              "Name": "minecraft:gravel"
+            }
+          ],
+          [
+            [
+              -985,
+              38,
+              -2169
+            ],
+            {
+              "Name": "minecraft:gravel"
+            }
+          ],
+          [
+            [
+              -984,
+              38,
+              -2169
+            ],
+            {
+              "Name": "minecraft:gravel"
+            }
+          ],
+          [
+            [
+              -983,
+              38,
+              -2169
+            ],
+            {
+              "Name": "minecraft:gravel"
+            }
+          ],
+          [
+            [
+              -982,
+              38,
+              -2169
+            ],
+            {
+              "Name": "minecraft:gravel"
+            }
+          ],
+          [
+            [
+              -981,
+              38,
+              -2169
+            ],
+            {
+              "Name": "minecraft:gravel"
+            }
+          ],
+          [
+            [
+              -980,
+              38,
+              -2169
+            ],
+            {
+              "Name": "minecraft:gravel"
+            }
+          ],
+          [
+            [
+              -979,
+              38,
+              -2169
+            ],
+            {
+              "Name": "minecraft:gravel"
+            }
+          ],
+          [
+            [
+              -987,
+              38,
+              -2170
+            ],
+            {
+              "Name": "minecraft:gravel"
+            }
+          ],
+          [
+            [
+              -986,
+              38,
+              -2170
+            ],
+            {
+              "Name": "minecraft:gravel"
+            }
+          ],
+          [
+            [
+              -985,
+              38,
+              -2170
+            ],
+            {
+              "Name": "minecraft:gravel"
+            }
+          ],
+          [
+            [
+              -984,
+              38,
+              -2170
+            ],
+            {
+              "Name": "minecraft:gravel"
+            }
+          ],
+          [
+            [
+              -983,
+              38,
+              -2170
+            ],
+            {
+              "Name": "minecraft:gravel"
+            }
+          ],
+          [
+            [
+              -982,
+              38,
+              -2170
+            ],
+            {
+              "Name": "minecraft:gravel"
+            }
+          ],
+          [
+            [
+              -981,
+              38,
+              -2170
+            ],
+            {
+              "Name": "minecraft:gravel"
+            }
+          ],
+          [
+            [
+              -980,
+              38,
+              -2170
+            ],
+            {
+              "Name": "minecraft:gravel"
+            }
+          ],
+          [
+            [
+              -979,
+              38,
+              -2170
+            ],
+            {
+              "Name": "minecraft:gravel"
+            }
+          ]
+        ]
+      }
+    ]
+  },
+  "B": {
+    "native_raw_sha": "560f27a9eed0ae3fcef2c1a515548c9d152ba61115aeebfae31f9dabd44375a3",
+    "real_fresh_chunks": 16,
+    "sites": [
+      {
+        "origin": [
+          -999,
+          38,
+          -2182
+        ],
+        "rot": 2,
+        "materials": [
+          [
+            [
+              -996,
+              38,
+              -2183
+            ],
+            {
+              "Name": "minecraft:tuff"
+            }
+          ],
+          [
+            [
+              -997,
+              38,
+              -2182
+            ],
+            {
+              "Name": "minecraft:smooth_basalt"
+            }
+          ],
+          [
+            [
+              -997,
+              39,
+              -2182
+            ],
+            {
+              "Name": "minecraft:smooth_basalt"
+            }
+          ],
+          [
+            [
+              -997,
+              40,
+              -2182
+            ],
+            {
+              "Name": "minecraft:calcite"
+            }
+          ],
+          [
+            [
+              -997,
+              38,
+              -2183
+            ],
+            {
+              "Name": "minecraft:calcite"
+            }
+          ],
+          [
+            [
+              -997,
+              39,
+              -2183
+            ],
+            {
+              "Properties": {
+                "waterlogged": "true",
+                "pickles": "3"
+              },
+              "Name": "minecraft:sea_pickle"
+            }
+          ],
+          [
+            [
+              -998,
+              38,
+              -2182
+            ],
+            {
+              "Name": "minecraft:calcite"
+            }
+          ],
+          [
+            [
+              -998,
+              39,
+              -2182
+            ],
+            {
+              "Properties": {
+                "waterlogged": "true",
+                "pickles": "2"
+              },
+              "Name": "minecraft:sea_pickle"
+            }
+          ],
+          [
+            [
+              -1001,
+              38,
+              -2181
+            ],
+            {
+              "Name": "minecraft:smooth_basalt"
+            }
+          ],
+          [
+            [
+              -1001,
+              39,
+              -2181
+            ],
+            {
+              "Name": "minecraft:calcite"
+            }
+          ],
+          [
+            [
+              -1001,
+              38,
+              -2182
+            ],
+            {
+              "Name": "minecraft:deepslate_copper_ore"
+            }
+          ],
+          [
+            [
+              -1001,
+              39,
+              -2182
+            ],
+            {
+              "Properties": {
+                "waterlogged": "true",
+                "pickles": "2"
+              },
+              "Name": "minecraft:sea_pickle"
+            }
+          ],
+          [
+            [
+              -1002,
+              38,
+              -2181
+            ],
+            {
+              "Name": "minecraft:calcite"
+            }
+          ],
+          [
+            [
+              -1002,
+              39,
+              -2181
+            ],
+            {
+              "Properties": {
+                "waterlogged": "true",
+                "pickles": "1"
+              },
+              "Name": "minecraft:sea_pickle"
+            }
+          ]
+        ],
+        "replaced_tuff": [
+          [
+            -1001,
+            38,
+            -2182
+          ]
+        ],
+        "wet_route": [
+          [
+            [
+              -999,
+              38,
+              -2178
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -999,
+              39,
+              -2178
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -999,
+              40,
+              -2178
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -999,
+              41,
+              -2178
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -999,
+              38,
+              -2179
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -999,
+              39,
+              -2179
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -999,
+              40,
+              -2179
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -999,
+              41,
+              -2179
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -999,
+              38,
+              -2180
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -999,
+              39,
+              -2180
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -999,
+              40,
+              -2180
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -999,
+              41,
+              -2180
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -999,
+              38,
+              -2181
+            ],
+            {
+              "Properties": {
+                "half": "lower"
+              },
+              "Name": "minecraft:tall_seagrass"
+            }
+          ],
+          [
+            [
+              -999,
+              39,
+              -2181
+            ],
+            {
+              "Properties": {
+                "half": "upper"
+              },
+              "Name": "minecraft:tall_seagrass"
+            }
+          ],
+          [
+            [
+              -999,
+              40,
+              -2181
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -999,
+              41,
+              -2181
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -999,
+              38,
+              -2182
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -999,
+              39,
+              -2182
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -999,
+              40,
+              -2182
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -999,
+              41,
+              -2182
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -999,
+              38,
+              -2183
+            ],
+            {
+              "Name": "minecraft:seagrass"
+            }
+          ],
+          [
+            [
+              -999,
+              39,
+              -2183
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -999,
+              40,
+              -2183
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -999,
+              41,
+              -2183
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -999,
+              38,
+              -2184
+            ],
+            {
+              "Properties": {
+                "half": "lower"
+              },
+              "Name": "minecraft:tall_seagrass"
+            }
+          ],
+          [
+            [
+              -999,
+              39,
+              -2184
+            ],
+            {
+              "Properties": {
+                "half": "upper"
+              },
+              "Name": "minecraft:tall_seagrass"
+            }
+          ],
+          [
+            [
+              -999,
+              40,
+              -2184
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -999,
+              41,
+              -2184
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -999,
+              38,
+              -2185
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -999,
+              39,
+              -2185
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -999,
+              40,
+              -2185
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -999,
+              41,
+              -2185
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -999,
+              38,
+              -2186
+            ],
+            {
+              "Properties": {
+                "half": "lower"
+              },
+              "Name": "minecraft:tall_seagrass"
+            }
+          ],
+          [
+            [
+              -999,
+              39,
+              -2186
+            ],
+            {
+              "Properties": {
+                "half": "upper"
+              },
+              "Name": "minecraft:tall_seagrass"
+            }
+          ],
+          [
+            [
+              -999,
+              40,
+              -2186
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -999,
+              41,
+              -2186
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -1000,
+              38,
+              -2178
+            ],
+            {
+              "Name": "minecraft:kelp_plant"
+            }
+          ],
+          [
+            [
+              -1000,
+              39,
+              -2178
+            ],
+            {
+              "Name": "minecraft:kelp_plant"
+            }
+          ],
+          [
+            [
+              -1000,
+              40,
+              -2178
+            ],
+            {
+              "Name": "minecraft:kelp_plant"
+            }
+          ],
+          [
+            [
+              -1000,
+              41,
+              -2178
+            ],
+            {
+              "Name": "minecraft:kelp_plant"
+            }
+          ],
+          [
+            [
+              -1000,
+              38,
+              -2179
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -1000,
+              39,
+              -2179
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -1000,
+              40,
+              -2179
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -1000,
+              41,
+              -2179
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -1000,
+              38,
+              -2180
+            ],
+            {
+              "Properties": {
+                "half": "lower"
+              },
+              "Name": "minecraft:tall_seagrass"
+            }
+          ],
+          [
+            [
+              -1000,
+              39,
+              -2180
+            ],
+            {
+              "Properties": {
+                "half": "upper"
+              },
+              "Name": "minecraft:tall_seagrass"
+            }
+          ],
+          [
+            [
+              -1000,
+              40,
+              -2180
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -1000,
+              41,
+              -2180
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -1000,
+              38,
+              -2181
+            ],
+            {
+              "Properties": {
+                "half": "lower"
+              },
+              "Name": "minecraft:tall_seagrass"
+            }
+          ],
+          [
+            [
+              -1000,
+              39,
+              -2181
+            ],
+            {
+              "Properties": {
+                "half": "upper"
+              },
+              "Name": "minecraft:tall_seagrass"
+            }
+          ],
+          [
+            [
+              -1000,
+              40,
+              -2181
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -1000,
+              41,
+              -2181
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -1000,
+              38,
+              -2182
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -1000,
+              39,
+              -2182
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -1000,
+              40,
+              -2182
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -1000,
+              41,
+              -2182
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -1000,
+              38,
+              -2183
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -1000,
+              39,
+              -2183
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -1000,
+              40,
+              -2183
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -1000,
+              41,
+              -2183
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -1000,
+              38,
+              -2184
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -1000,
+              39,
+              -2184
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -1000,
+              40,
+              -2184
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -1000,
+              41,
+              -2184
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -1000,
+              38,
+              -2185
+            ],
+            {
+              "Properties": {
+                "half": "lower"
+              },
+              "Name": "minecraft:tall_seagrass"
+            }
+          ],
+          [
+            [
+              -1000,
+              39,
+              -2185
+            ],
+            {
+              "Properties": {
+                "half": "upper"
+              },
+              "Name": "minecraft:tall_seagrass"
+            }
+          ],
+          [
+            [
+              -1000,
+              40,
+              -2185
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -1000,
+              41,
+              -2185
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -1000,
+              38,
+              -2186
+            ],
+            {
+              "Name": "minecraft:kelp_plant"
+            }
+          ],
+          [
+            [
+              -1000,
+              39,
+              -2186
+            ],
+            {
+              "Name": "minecraft:kelp_plant"
+            }
+          ],
+          [
+            [
+              -1000,
+              40,
+              -2186
+            ],
+            {
+              "Name": "minecraft:kelp_plant"
+            }
+          ],
+          [
+            [
+              -1000,
+              41,
+              -2186
+            ],
+            {
+              "Properties": {
+                "age": "22"
+              },
+              "Name": "minecraft:kelp"
+            }
+          ]
+        ],
+        "floors": [
+          [
+            [
+              -999,
+              37,
+              -2178
+            ],
+            {
+              "Name": "minecraft:gravel"
+            }
+          ],
+          [
+            [
+              -999,
+              37,
+              -2179
+            ],
+            {
+              "Name": "minecraft:gravel"
+            }
+          ],
+          [
+            [
+              -999,
+              37,
+              -2180
+            ],
+            {
+              "Name": "minecraft:gravel"
+            }
+          ],
+          [
+            [
+              -999,
+              37,
+              -2181
+            ],
+            {
+              "Name": "minecraft:gravel"
+            }
+          ],
+          [
+            [
+              -999,
+              37,
+              -2182
+            ],
+            {
+              "Name": "minecraft:gravel"
+            }
+          ],
+          [
+            [
+              -999,
+              37,
+              -2183
+            ],
+            {
+              "Name": "minecraft:gravel"
+            }
+          ],
+          [
+            [
+              -999,
+              37,
+              -2184
+            ],
+            {
+              "Name": "minecraft:gravel"
+            }
+          ],
+          [
+            [
+              -999,
+              37,
+              -2185
+            ],
+            {
+              "Name": "minecraft:gravel"
+            }
+          ],
+          [
+            [
+              -999,
+              37,
+              -2186
+            ],
+            {
+              "Name": "minecraft:gravel"
+            }
+          ],
+          [
+            [
+              -1000,
+              37,
+              -2178
+            ],
+            {
+              "Name": "minecraft:gravel"
+            }
+          ],
+          [
+            [
+              -1000,
+              37,
+              -2179
+            ],
+            {
+              "Name": "minecraft:gravel"
+            }
+          ],
+          [
+            [
+              -1000,
+              37,
+              -2180
+            ],
+            {
+              "Name": "minecraft:gravel"
+            }
+          ],
+          [
+            [
+              -1000,
+              37,
+              -2181
+            ],
+            {
+              "Name": "minecraft:gravel"
+            }
+          ],
+          [
+            [
+              -1000,
+              37,
+              -2182
+            ],
+            {
+              "Name": "minecraft:gravel"
+            }
+          ],
+          [
+            [
+              -1000,
+              37,
+              -2183
+            ],
+            {
+              "Name": "minecraft:gravel"
+            }
+          ],
+          [
+            [
+              -1000,
+              37,
+              -2184
+            ],
+            {
+              "Name": "minecraft:gravel"
+            }
+          ],
+          [
+            [
+              -1000,
+              37,
+              -2185
+            ],
+            {
+              "Name": "minecraft:gravel"
+            }
+          ],
+          [
+            [
+              -1000,
+              37,
+              -2186
+            ],
+            {
+              "Name": "minecraft:gravel"
+            }
+          ]
+        ]
+      },
+      {
+        "origin": [
+          -983,
+          39,
+          -2169
+        ],
+        "rot": 3,
+        "materials": [
+          [
+            [
+              -982,
+              39,
+              -2166
+            ],
+            {
+              "Name": "minecraft:deepslate_copper_ore"
+            }
+          ],
+          [
+            [
+              -983,
+              39,
+              -2167
+            ],
+            {
+              "Name": "minecraft:smooth_basalt"
+            }
+          ],
+          [
+            [
+              -983,
+              40,
+              -2167
+            ],
+            {
+              "Name": "minecraft:smooth_basalt"
+            }
+          ],
+          [
+            [
+              -983,
+              41,
+              -2167
+            ],
+            {
+              "Name": "minecraft:calcite"
+            }
+          ],
+          [
+            [
+              -982,
+              39,
+              -2167
+            ],
+            {
+              "Name": "minecraft:calcite"
+            }
+          ],
+          [
+            [
+              -982,
+              40,
+              -2167
+            ],
+            {
+              "Properties": {
+                "waterlogged": "true",
+                "pickles": "3"
+              },
+              "Name": "minecraft:sea_pickle"
+            }
+          ],
+          [
+            [
+              -983,
+              39,
+              -2168
+            ],
+            {
+              "Name": "minecraft:calcite"
+            }
+          ],
+          [
+            [
+              -983,
+              40,
+              -2168
+            ],
+            {
+              "Properties": {
+                "waterlogged": "true",
+                "pickles": "2"
+              },
+              "Name": "minecraft:sea_pickle"
+            }
+          ],
+          [
+            [
+              -984,
+              39,
+              -2171
+            ],
+            {
+              "Name": "minecraft:smooth_basalt"
+            }
+          ],
+          [
+            [
+              -984,
+              40,
+              -2171
+            ],
+            {
+              "Name": "minecraft:calcite"
+            }
+          ],
+          [
+            [
+              -983,
+              39,
+              -2171
+            ],
+            {
+              "Name": "minecraft:tuff"
+            }
+          ],
+          [
+            [
+              -983,
+              40,
+              -2171
+            ],
+            {
+              "Properties": {
+                "waterlogged": "true",
+                "pickles": "2"
+              },
+              "Name": "minecraft:sea_pickle"
+            }
+          ],
+          [
+            [
+              -984,
+              39,
+              -2172
+            ],
+            {
+              "Name": "minecraft:calcite"
+            }
+          ],
+          [
+            [
+              -984,
+              40,
+              -2172
+            ],
+            {
+              "Properties": {
+                "waterlogged": "true",
+                "pickles": "1"
+              },
+              "Name": "minecraft:sea_pickle"
+            }
+          ]
+        ],
+        "replaced_tuff": [
+          [
+            -982,
+            39,
+            -2166
+          ]
+        ],
+        "wet_route": [
+          [
+            [
+              -987,
+              39,
+              -2169
+            ],
+            {
+              "Name": "minecraft:seagrass"
+            }
+          ],
+          [
+            [
+              -987,
+              40,
+              -2169
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -987,
+              41,
+              -2169
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -987,
+              42,
+              -2169
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -986,
+              39,
+              -2169
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -986,
+              40,
+              -2169
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -986,
+              41,
+              -2169
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -986,
+              42,
+              -2169
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -985,
+              39,
+              -2169
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -985,
+              40,
+              -2169
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -985,
+              41,
+              -2169
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -985,
+              42,
+              -2169
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -984,
+              39,
+              -2169
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -984,
+              40,
+              -2169
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -984,
+              41,
+              -2169
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -984,
+              42,
+              -2169
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -983,
+              39,
+              -2169
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -983,
+              40,
+              -2169
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -983,
+              41,
+              -2169
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -983,
+              42,
+              -2169
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -982,
+              39,
+              -2169
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -982,
+              40,
+              -2169
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -982,
+              41,
+              -2169
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -982,
+              42,
+              -2169
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -981,
+              39,
+              -2169
+            ],
+            {
+              "Name": "minecraft:kelp_plant"
+            }
+          ],
+          [
+            [
+              -981,
+              40,
+              -2169
+            ],
+            {
+              "Name": "minecraft:kelp_plant"
+            }
+          ],
+          [
+            [
+              -981,
+              41,
+              -2169
+            ],
+            {
+              "Name": "minecraft:kelp_plant"
+            }
+          ],
+          [
+            [
+              -981,
+              42,
+              -2169
+            ],
+            {
+              "Name": "minecraft:kelp_plant"
+            }
+          ],
+          [
+            [
+              -980,
+              39,
+              -2169
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -980,
+              40,
+              -2169
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -980,
+              41,
+              -2169
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -980,
+              42,
+              -2169
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -979,
+              39,
+              -2169
+            ],
+            {
+              "Name": "minecraft:kelp_plant"
+            }
+          ],
+          [
+            [
+              -979,
+              40,
+              -2169
+            ],
+            {
+              "Name": "minecraft:kelp_plant"
+            }
+          ],
+          [
+            [
+              -979,
+              41,
+              -2169
+            ],
+            {
+              "Name": "minecraft:kelp_plant"
+            }
+          ],
+          [
+            [
+              -979,
+              42,
+              -2169
+            ],
+            {
+              "Name": "minecraft:kelp_plant"
+            }
+          ],
+          [
+            [
+              -987,
+              39,
+              -2170
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -987,
+              40,
+              -2170
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -987,
+              41,
+              -2170
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -987,
+              42,
+              -2170
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -986,
+              39,
+              -2170
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -986,
+              40,
+              -2170
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -986,
+              41,
+              -2170
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -986,
+              42,
+              -2170
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -985,
+              39,
+              -2170
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -985,
+              40,
+              -2170
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -985,
+              41,
+              -2170
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -985,
+              42,
+              -2170
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -984,
+              39,
+              -2170
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -984,
+              40,
+              -2170
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -984,
+              41,
+              -2170
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -984,
+              42,
+              -2170
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -983,
+              39,
+              -2170
+            ],
+            {
+              "Name": "minecraft:kelp_plant"
+            }
+          ],
+          [
+            [
+              -983,
+              40,
+              -2170
+            ],
+            {
+              "Name": "minecraft:kelp_plant"
+            }
+          ],
+          [
+            [
+              -983,
+              41,
+              -2170
+            ],
+            {
+              "Name": "minecraft:kelp_plant"
+            }
+          ],
+          [
+            [
+              -983,
+              42,
+              -2170
+            ],
+            {
+              "Name": "minecraft:kelp_plant"
+            }
+          ],
+          [
+            [
+              -982,
+              39,
+              -2170
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -982,
+              40,
+              -2170
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -982,
+              41,
+              -2170
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -982,
+              42,
+              -2170
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -981,
+              39,
+              -2170
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -981,
+              40,
+              -2170
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -981,
+              41,
+              -2170
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -981,
+              42,
+              -2170
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -980,
+              39,
+              -2170
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -980,
+              40,
+              -2170
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -980,
+              41,
+              -2170
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -980,
+              42,
+              -2170
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ],
+          [
+            [
+              -979,
+              39,
+              -2170
+            ],
+            {
+              "Name": "minecraft:kelp_plant"
+            }
+          ],
+          [
+            [
+              -979,
+              40,
+              -2170
+            ],
+            {
+              "Name": "minecraft:kelp_plant"
+            }
+          ],
+          [
+            [
+              -979,
+              41,
+              -2170
+            ],
+            {
+              "Properties": {
+                "age": "22"
+              },
+              "Name": "minecraft:kelp"
+            }
+          ],
+          [
+            [
+              -979,
+              42,
+              -2170
+            ],
+            {
+              "Properties": {
+                "level": "0"
+              },
+              "Name": "minecraft:water"
+            }
+          ]
+        ],
+        "floors": [
+          [
+            [
+              -987,
+              38,
+              -2169
+            ],
+            {
+              "Name": "minecraft:gravel"
+            }
+          ],
+          [
+            [
+              -986,
+              38,
+              -2169
+            ],
+            {
+              "Name": "minecraft:gravel"
+            }
+          ],
+          [
+            [
+              -985,
+              38,
+              -2169
+            ],
+            {
+              "Name": "minecraft:gravel"
+            }
+          ],
+          [
+            [
+              -984,
+              38,
+              -2169
+            ],
+            {
+              "Name": "minecraft:gravel"
+            }
+          ],
+          [
+            [
+              -983,
+              38,
+              -2169
+            ],
+            {
+              "Name": "minecraft:gravel"
+            }
+          ],
+          [
+            [
+              -982,
+              38,
+              -2169
+            ],
+            {
+              "Name": "minecraft:gravel"
+            }
+          ],
+          [
+            [
+              -981,
+              38,
+              -2169
+            ],
+            {
+              "Name": "minecraft:gravel"
+            }
+          ],
+          [
+            [
+              -980,
+              38,
+              -2169
+            ],
+            {
+              "Name": "minecraft:gravel"
+            }
+          ],
+          [
+            [
+              -979,
+              38,
+              -2169
+            ],
+            {
+              "Name": "minecraft:gravel"
+            }
+          ],
+          [
+            [
+              -987,
+              38,
+              -2170
+            ],
+            {
+              "Name": "minecraft:gravel"
+            }
+          ],
+          [
+            [
+              -986,
+              38,
+              -2170
+            ],
+            {
+              "Name": "minecraft:gravel"
+            }
+          ],
+          [
+            [
+              -985,
+              38,
+              -2170
+            ],
+            {
+              "Name": "minecraft:gravel"
+            }
+          ],
+          [
+            [
+              -984,
+              38,
+              -2170
+            ],
+            {
+              "Name": "minecraft:gravel"
+            }
+          ],
+          [
+            [
+              -983,
+              38,
+              -2170
+            ],
+            {
+              "Name": "minecraft:gravel"
+            }
+          ],
+          [
+            [
+              -982,
+              38,
+              -2170
+            ],
+            {
+              "Name": "minecraft:gravel"
+            }
+          ],
+          [
+            [
+              -981,
+              38,
+              -2170
+            ],
+            {
+              "Name": "minecraft:gravel"
+            }
+          ],
+          [
+            [
+              -980,
+              38,
+              -2170
+            ],
+            {
+              "Name": "minecraft:gravel"
+            }
+          ],
+          [
+            [
+              -979,
+              38,
+              -2170
+            ],
+            {
+              "Name": "minecraft:gravel"
+            }
+          ]
+        ]
+      }
+    ]
+  }
+}

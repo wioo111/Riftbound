@@ -24,11 +24,19 @@ final class MineralSeepPlan {
             default -> c;
         };
     }
+    private static final int APPROACH_END=4;
     static boolean contained(int x,int z,int cx,int cz){
         return ((x-3)>>4)==cx&&((x+3)>>4)==cx&&((z-3)>>4)==cz&&((z+3)>>4)==cz;
     }
+    static boolean approachesContained(int x,int z,int cx,int cz,int turn){
+        if(!contained(x,z,cx,cz))return false;
+        // Rotation swaps the long approach axis, not the old 14-write envelope.
+        return (turn&1)==0
+            ? ((z-APPROACH_END)>>4)==cz&&((z+APPROACH_END)>>4)==cz
+            : ((x-APPROACH_END)>>4)==cx&&((x+APPROACH_END)>>4)==cx;
+    }
     static boolean ready(int turn,Test water,Test floor,Test host,Test writeAllowed){
-        for(int x=0;x<=1;x++)for(int z=-3;z<=3;z++) {
+        for(int x=0;x<=1;x++)for(int z=-APPROACH_END;z<=APPROACH_END;z++) {
             if(!floor.has(rot(new Cell(x,-1,z),turn)))return false;
             for(int y=0;y<=3;y++){
                 var c=rot(new Cell(x,y,z),turn);

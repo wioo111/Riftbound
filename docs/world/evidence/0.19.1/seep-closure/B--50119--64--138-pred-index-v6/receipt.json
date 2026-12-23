@@ -1,0 +1,13 @@
+{
+  "arm": "B",
+  "seed": -50119,
+  "wanted": 16,
+  "confirmed": 16,
+  "hits": [],
+  "exit": 0,
+  "stop_eof": true,
+  "removed_tickets": true,
+  "failure": null,
+  "save_dimension_count": 4,
+  "sha": "560f27a9eed0ae3fcef2c1a515548c9d152ba61115aeebfae31f9dabd44375a3"
+}

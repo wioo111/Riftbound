@@ -31,6 +31,7 @@ final class HydrothermalSeep extends Feature<NoneFeatureConfiguration> {
         if(chunk.getClass()!=ProtoChunk.class||chunk.isUpgrading()||chunk.isOldNoiseGeneration()
             ||!chunk.getAllStarts().isEmpty()||!chunk.getAllReferences().isEmpty())return false;
         int turn=c.random().nextInt(4);
+        if(!MineralSeepPlan.approachesContained(pos.getX(),pos.getZ(),center.x,center.z,turn))return false;
         if(!MineralSeepPlan.ready(turn, cell->{
             var s=chunk.getBlockState(at(pos,cell));
             return s.is(Blocks.WATER)&&s.getFluidState().is(Fluids.WATER)&&s.getFluidState().isSource();
