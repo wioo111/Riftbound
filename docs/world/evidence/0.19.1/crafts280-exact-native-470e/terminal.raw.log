@@ -1,0 +1,371 @@
+2026-12-23 05:08:02,039 main WARN Advanced terminal features are not available in this environment
+[05:08:02] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeserver, --fml.forgeVersion, 47.3.0, --fml.mcVersion, 1.20.1, --fml.forgeGroup, net.minecraftforge, --fml.mcpVersion, 20230612.114412, nogui]
+[05:08:02] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher 10.0.9+10.0.9+main.dcd20f30 starting: java version 17.0.21.1 by Eclipse Adoptium; OS Linux arch amd64 version 6.18.64
+[05:08:02] [main/WARN] [ne.mi.fm.lo.FMLConfig/CORE]: Configuration file /workspace/scratch/8b668d397669/close-crafts/280-final-registry-probe/run-470e92b6/config/fml.toml is not correct. Correcting
+[05:08:02] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowHeight] was corrected from null to 480
+[05:08:02] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowControl] was corrected from null to true
+[05:08:02] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowFBScale] was corrected from null to 1
+[05:08:02] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowProvider] was corrected from null to fmlearlywindow
+[05:08:02] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowWidth] was corrected from null to 854
+[05:08:02] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowMaximized] was corrected from null to false
+[05:08:02] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [defaultConfigPath] was corrected from null to defaultconfigs
+[05:08:02] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [disableOptimizedDFU] was corrected from null to true
+[05:08:02] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowSkipGLVersions] was corrected from null to []
+[05:08:02] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [maxThreads] was corrected from null to -1
+[05:08:02] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowSquir] was corrected from null to false
+[05:08:02] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowShowCPU] was corrected from null to false
+[05:08:02] [main/INFO] [ne.mi.fm.lo.ImmediateWindowHandler/]: ImmediateWindowProvider not loading because launch target is forgeserver
+[05:08:02] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.5 Source=union:/workspace/scratch/8b668d397669/close-crafts/280-final-registry-probe/run-470e92b6/libraries/org/spongepowered/mixin/0.8.5/mixin-0.8.5.jar%2365!/ Service=ModLauncher Env=SERVER
+[05:08:02] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /workspace/scratch/8b668d397669/close-crafts/280-final-registry-probe/run-470e92b6/libraries/net/minecraftforge/fmlcore/1.20.1-47.3.0/fmlcore-1.20.1-47.3.0.jar is missing mods.toml file
+[05:08:02] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /workspace/scratch/8b668d397669/close-crafts/280-final-registry-probe/run-470e92b6/libraries/net/minecraftforge/javafmllanguage/1.20.1-47.3.0/javafmllanguage-1.20.1-47.3.0.jar is missing mods.toml file
+[05:08:02] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /workspace/scratch/8b668d397669/close-crafts/280-final-registry-probe/run-470e92b6/libraries/net/minecraftforge/lowcodelanguage/1.20.1-47.3.0/lowcodelanguage-1.20.1-47.3.0.jar is missing mods.toml file
+[05:08:02] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /workspace/scratch/8b668d397669/close-crafts/280-final-registry-probe/run-470e92b6/libraries/net/minecraftforge/mclanguage/1.20.1-47.3.0/mclanguage-1.20.1-47.3.0.jar is missing mods.toml file
+[05:08:03] [main/INFO] [ne.mi.fm.lo.mo.JarInJarDependencyLocator/]: Found 2 dependencies adding them to mods collection
+[05:08:04] [main/INFO] [mixin/]: Compatibility level set to JAVA_17
+[05:08:04] [main/INFO] [cp.mo.mo.LaunchServiceHandler/MODLAUNCHER]: Launching target 'forgeserver' with arguments [nogui]
+[05:08:21] [modloading-worker-0/INFO] [ne.mi.co.ForgeMod/FORGEMOD]: Forge mod loading, version 47.3.0, for MC 1.20.1 with MCP 20230612.114412
+[05:08:21] [modloading-worker-0/INFO] [ne.mi.co.MinecraftForge/FORGE]: MinecraftForge v47.3.0 Initialized
+[05:08:24] [Forge Version Check/INFO] [ne.mi.fm.VersionChecker/]: Global Forge version check system disabled, no further processing.
+[05:08:27] [main/INFO] [mojang/YggdrasilAuthenticationService]: Environment: authHost='https://authserver.mojang.com', accountsHost='https://api.mojang.com', sessionHost='https://sessionserver.mojang.com', servicesHost='https://api.minecraftservices.com', name='PROD'
+[05:08:27] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/workspace/scratch/8b668d397669/close-crafts/280-final-registry-probe/run-470e92b6/libraries/net/minecraft/server/1.20.1-20230612.114412/server-1.20.1-20230612.114412-srg.jar%23105!/assets/.mcassetsroot' uses unexpected schema
+[05:08:27] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/workspace/scratch/8b668d397669/close-crafts/280-final-registry-probe/run-470e92b6/libraries/net/minecraft/server/1.20.1-20230612.114412/server-1.20.1-20230612.114412-srg.jar%23105!/data/.mcassetsroot' uses unexpected schema
+[05:08:27] [main/WARN] [minecraft/Pack]: Missing metadata in pack mod:crafts280finalprivate
+[05:08:27] [main/WARN] [minecraft/MinecraftServer]: Missing data pack mod:crafts280finalprivate
+[05:08:27] [Yggdrasil Key Fetcher/ERROR] [mojang/YggdrasilServicesKeyInfo]: Failed to request yggdrasil public key
+com.mojang.authlib.exceptions.AuthenticationUnavailableException: Cannot contact authentication server
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:119) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:91) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilServicesKeyInfo.fetch(YggdrasilServicesKeyInfo.java:94) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilServicesKeyInfo.lambda$get$1(YggdrasilServicesKeyInfo.java:81) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:539) ~[?:?] {}
+	at java.util.concurrent.FutureTask.runAndReset(FutureTask.java:305) ~[?:?] {}
+	at java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:305) ~[?:?] {}
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136) ~[?:?] {}
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635) ~[?:?] {}
+	at java.lang.Thread.run(Thread.java:840) ~[?:?] {}
+Caused by: java.net.UnknownHostException: api.minecraftservices.com
+	at sun.nio.ch.NioSocketImpl.connect(NioSocketImpl.java:572) ~[?:?] {}
+	at java.net.SocksSocketImpl.connect(SocksSocketImpl.java:351) ~[?:?] {}
+	at java.net.Socket.connect(Socket.java:633) ~[?:?] {}
+	at sun.security.ssl.SSLSocketImpl.connect(SSLSocketImpl.java:304) ~[?:?] {}
+	at sun.net.NetworkClient.doConnect(NetworkClient.java:178) ~[?:?] {}
+	at sun.net.www.http.HttpClient.openServer(HttpClient.java:541) ~[?:?] {}
+	at sun.net.www.http.HttpClient.openServer(HttpClient.java:646) ~[?:?] {}
+	at sun.net.www.protocol.https.HttpsClient.<init>(HttpsClient.java:267) ~[?:?] {}
+	at sun.net.www.protocol.https.HttpsClient.New(HttpsClient.java:381) ~[?:?] {}
+	at sun.net.www.protocol.https.AbstractDelegateHttpsURLConnection.getNewHttpClient(AbstractDelegateHttpsURLConnection.java:196) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.plainConnect0(HttpURLConnection.java:1310) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.plainConnect(HttpURLConnection.java:1151) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.connect(HttpURLConnection.java:1080) ~[?:?] {}
+	at sun.net.www.protocol.https.AbstractDelegateHttpsURLConnection.connect(AbstractDelegateHttpsURLConnection.java:181) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.getInputStream0(HttpURLConnection.java:1719) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.getInputStream(HttpURLConnection.java:1644) ~[?:?] {}
+	at sun.net.www.protocol.https.HttpsURLConnectionImpl.getInputStream(HttpsURLConnectionImpl.java:224) ~[?:?] {}
+	at com.mojang.authlib.HttpAuthenticationService.performGetRequest(HttpAuthenticationService.java:140) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:96) ~[authlib-4.0.43.jar%2375!/:?] {}
+	... 9 more
+[05:08:30] [main/INFO] [minecraft/RecipeManager]: Loaded 7 recipes
+[05:08:30] [main/INFO] [minecraft/AdvancementList]: Loaded 1421 advancements
+[05:08:31] [Server thread/INFO] [minecraft/DedicatedServer]: Starting minecraft server version 1.20.1
+[05:08:31] [Server thread/INFO] [minecraft/DedicatedServer]: Loading properties
+[05:08:31] [Server thread/INFO] [minecraft/DedicatedServer]: Default game type: SURVIVAL
+[05:08:31] [Server thread/INFO] [minecraft/MinecraftServer]: Generating keypair
+[05:08:31] [Server thread/INFO] [minecraft/DedicatedServer]: Starting Minecraft server on 127.0.0.1:25958
+[05:08:31] [Server thread/INFO] [minecraft/ServerConnectionListener]: Using epoll channel type
+[05:08:31] [Server thread/WARN] [io.ne.ut.in.MacAddressUtil/]: Failed to find a usable hardware address from the network interfaces; using random bytes: 01:0f:84:9f:3d:43:30:3a
+[05:08:32] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Configuration file ./Crafts280FinalSynthetic/serverconfig/forge-server.toml is not correct. Correcting
+[05:08:32] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server was corrected from null to its default, SimpleCommentedConfig:{}. 
+[05:08:32] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.removeErroringBlockEntities was corrected from null to its default, false. 
+[05:08:32] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.removeErroringEntities was corrected from null to its default, false. 
+[05:08:32] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.fullBoundingBoxLadders was corrected from null to its default, false. 
+[05:08:32] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.zombieBaseSummonChance was corrected from null to its default, 0.1. 
+[05:08:32] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.zombieBabyChance was corrected from null to its default, 0.05. 
+[05:08:32] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.permissionHandler was corrected from null to its default, forge:default_handler. 
+[05:08:32] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.advertiseDedicatedServerToLan was corrected from null to its default, true. 
+[05:08:32] [Server thread/INFO] [de.ri.wo.LocalUndergroundBiomes/]: Riftstrata local underground biome scope attached to vanilla Overworld
+[05:08:32] [Server thread/INFO] [minecraft/DedicatedServer]: Preparing level "Crafts280FinalSynthetic"
+[05:08:47] [Server thread/INFO] [minecraft/MinecraftServer]: Preparing start region for dimension minecraft:overworld
+[05:08:51] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[05:08:51] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[05:08:51] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[05:08:51] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[05:08:51] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[05:08:51] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[05:08:51] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[05:08:51] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[05:08:51] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[05:08:53] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[05:08:53] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[05:08:53] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[05:08:53] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[05:08:54] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[05:08:54] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[05:08:55] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[05:08:55] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[05:08:56] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[05:08:56] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[05:08:57] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[05:08:57] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[05:08:58] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[05:08:58] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[05:08:59] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[05:08:59] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[05:09:00] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[05:09:00] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[05:09:01] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[05:09:01] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[05:09:02] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[05:09:02] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[05:09:03] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[05:09:03] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[05:09:04] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[05:09:04] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[05:09:05] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[05:09:05] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[05:09:06] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[05:09:06] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[05:09:07] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[05:09:07] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[05:09:08] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[05:09:08] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[05:09:09] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[05:09:09] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[05:09:10] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[05:09:10] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[05:09:11] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[05:09:11] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[05:09:12] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[05:09:12] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[05:09:13] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[05:09:13] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[05:09:14] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[05:09:14] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[05:09:15] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[05:09:15] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[05:09:16] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[05:09:16] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[05:09:17] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[05:09:17] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[05:09:18] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[05:09:18] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[05:09:19] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[05:09:19] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[05:09:20] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[05:09:20] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[05:09:21] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[05:09:21] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[05:09:22] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[05:09:22] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[05:09:23] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[05:09:23] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[05:09:24] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[05:09:24] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[05:09:25] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[05:09:25] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[05:09:26] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[05:09:26] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[05:09:27] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[05:09:27] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[05:09:28] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[05:09:28] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[05:09:29] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[05:09:29] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[05:09:30] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[05:09:30] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[05:09:31] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[05:09:31] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[05:09:32] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[05:09:32] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[05:09:33] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[05:09:33] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[05:09:34] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[05:09:34] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[05:09:35] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[05:09:35] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[05:09:36] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[05:09:36] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[05:09:37] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[05:09:37] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[05:09:38] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[05:09:38] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[05:09:39] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[05:09:39] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[05:09:40] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[05:09:40] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[05:09:41] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[05:09:41] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[05:09:42] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[05:09:42] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[05:09:43] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[05:09:44] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[05:09:44] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[05:09:44] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[05:09:45] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[05:09:45] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[05:09:46] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[05:09:46] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[05:09:47] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[05:09:47] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[05:09:48] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[05:09:48] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[05:09:49] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[05:09:49] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[05:09:50] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[05:09:50] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[05:09:52] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[05:09:52] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[05:09:52] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[05:09:52] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[05:09:53] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[05:09:53] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[05:09:54] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[05:09:54] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[05:09:55] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[05:09:55] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[05:09:56] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[05:09:56] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[05:09:57] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[05:09:57] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[05:09:58] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 1%
+[05:09:58] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 2%
+[05:09:59] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 2%
+[05:09:59] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 4%
+[05:10:00] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 9%
+[05:10:00] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 15%
+[05:10:01] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 22%
+[05:10:01] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 31%
+[05:10:02] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 42%
+[05:10:02] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 68%
+[05:10:08] [Server thread/INFO] [minecraft/LoggerChunkProgressListener]: Time elapsed: 80912 ms
+[05:10:08] [Server thread/INFO] [minecraft/DedicatedServer]: Done (96.253s)! For help, type "help"
+[05:10:08] [LanServerPinger #1/WARN] [minecraft/LanServerPinger]: LanServerPinger: Network is unreachable
+[05:10:08] [Server thread/INFO] [ne.mi.se.pe.PermissionAPI/]: Successfully initialized permission handler forge:default_handler
+PRIVATE_CRAFTS280_RECIPE 1 riftstrata:frost_sigil minecraft:crafting_shaped riftstrata:frost_sigil 1
+PRIVATE_CRAFTS280_RECIPE 2 riftstrata:slime_crown minecraft:crafting_shaped riftstrata:slime_crown 1
+PRIVATE_CRAFTS280_RECIPE 3 riftstrata:suspicious_lens minecraft:crafting_shaped riftstrata:suspicious_lens 1
+PRIVATE_CRAFTS280_RECIPE 4 riftstrata:sky_lure minecraft:crafting_shaped riftstrata:sky_lure 1
+PRIVATE_CRAFTS280_RECIPE 5 riftstrata:hostile_flare minecraft:crafting_shaped riftstrata:hostile_flare 1
+PRIVATE_CRAFTS280_RECIPE 6 riftstrata:worm_food minecraft:crafting_shaped riftstrata:worm_food 1
+PRIVATE_CRAFTS280_RECIPE 7 riftstrata:bloody_spine minecraft:crafting_shaped riftstrata:bloody_spine 1
+PRIVATE_CRAFTS280_RECIPE 8 riftstrata:mechanical_worm minecraft:crafting_shaped riftstrata:mechanical_worm 1
+PRIVATE_CRAFTS280_RECIPE 9 riftstrata:abyssal_conch minecraft:crafting_shaped riftstrata:abyssal_conch 1
+PRIVATE_CRAFTS280_RECIPE 10 riftstrata:celestial_sigil minecraft:crafting_shaped riftstrata:celestial_sigil 1
+PRIVATE_CRAFTS280_RECIPE 11 riftstrata:rimeblade minecraft:crafting_shaped riftstrata:rimeblade 1
+PRIVATE_CRAFTS280_RECIPE 12 riftstrata:eyebrella minecraft:crafting_shaped riftstrata:eyebrella 1
+PRIVATE_CRAFTS280_RECIPE 13 riftstrata:scale_diamond minecraft:crafting_shaped minecraft:diamond 1
+PRIVATE_CRAFTS280_RECIPE 14 riftstrata:misdirection_focus minecraft:crafting_shaped riftstrata:misdirection_focus 1
+PRIVATE_CRAFTS280_RECIPE 15 riftstrata:lunar_ward minecraft:crafting_shaped riftstrata:lunar_ward 1
+PRIVATE_CRAFTS280_RECIPE 16 riftstrata:prism_lance minecraft:crafting_shaped riftstrata:prism_lance 1
+PRIVATE_CRAFTS280_RECIPE 17 riftstrata:abyssal_focus minecraft:crafting_shaped riftstrata:abyssal_focus 1
+PRIVATE_CRAFTS280_RECIPE 18 riftstrata:mana_crystal minecraft:crafting_shapeless riftstrata:mana_crystal 1
+PRIVATE_CRAFTS280_RECIPE 19 riftstrata:amethyst_staff minecraft:crafting_shaped riftstrata:amethyst_staff 1
+PRIVATE_CRAFTS280_RECIPE 20 riftstrata:starlight_staff minecraft:crafting_shapeless riftstrata:starlight_staff 1
+PRIVATE_CRAFTS280_RECIPE 21 riftstrata:rift_wing minecraft:crafting_shapeless riftstrata:rift_wing 1
+PRIVATE_CRAFTS280_RECIPE 22 riftstrata:iris_focus minecraft:crafting_shapeless riftstrata:iris_focus 1
+PRIVATE_CRAFTS280_RECIPE 23 riftstrata:silverlight_arrow minecraft:crafting_shapeless riftstrata:silverlight_arrow 1
+PRIVATE_CRAFTS280_RECIPE 24 riftstrata:armor_piercing_arrow minecraft:crafting_shapeless riftstrata:armor_piercing_arrow 1
+PRIVATE_CRAFTS280_RECIPE 25 riftstrata:ringing_arrow minecraft:crafting_shapeless riftstrata:ringing_arrow 1
+PRIVATE_CRAFTS280_RECIPE 26 riftstrata:holy_salt_bottle minecraft:crafting_shapeless riftstrata:holy_salt_bottle 1
+PRIVATE_CRAFTS280_RECIPE 27 riftstrata:corrosion_bottle minecraft:crafting_shapeless riftstrata:corrosion_bottle 1
+PRIVATE_CRAFTS280_RECIPE 28 riftstrata:crafts/food/star_apple minecraft:crafting_shapeless riftstrata:star_apple 2
+PRIVATE_CRAFTS280_RECIPE 29 riftstrata:crafts/food/gel_pudding minecraft:crafting_shapeless riftstrata:gel_pudding 2
+PRIVATE_CRAFTS280_RECIPE 30 riftstrata:crafts/food/hunter_stew minecraft:crafting_shapeless riftstrata:hunter_stew 1
+PRIVATE_CRAFTS280_RECIPE 31 riftstrata:crafts/food/abyss_fish_soup minecraft:crafting_shapeless riftstrata:abyss_fish_soup 1
+PRIVATE_CRAFTS280_RECIPE 32 riftstrata:crafts/food/crab_chowder minecraft:crafting_shapeless riftstrata:crab_chowder 1
+PRIVATE_CRAFTS280_RECIPE 33 riftstrata:crafts/food/honey_venison minecraft:crafting_shapeless riftstrata:honey_venison 2
+PRIVATE_CRAFTS280_RECIPE 34 riftstrata:crafts/food/glowberry_jam minecraft:crafting_shapeless riftstrata:glowberry_jam 2
+PRIVATE_CRAFTS280_RECIPE 35 riftstrata:crafts/food/eel_sushi minecraft:crafting_shapeless riftstrata:eel_sushi 4
+PRIVATE_CRAFTS280_RECIPE 36 riftstrata:blood_moon_sensor minecraft:crafting_shapeless riftstrata:blood_moon_sensor 1
+PRIVATE_CRAFTS280_RECIPE 37 riftstrata:anomaly_detector minecraft:crafting_shapeless riftstrata:anomaly_detector 1
+PRIVATE_CRAFTS280_RECIPE 38 riftstrata:starlight_lamp minecraft:crafting_shapeless riftstrata:starlight_lamp 2
+PRIVATE_CRAFTS280_RECIPE 39 riftstrata:spirit_bell minecraft:crafting_shapeless riftstrata:spirit_bell 1
+PRIVATE_CRAFTS280_RECIPE 40 riftstrata:rift_sensor minecraft:crafting_shapeless riftstrata:rift_sensor 1
+PRIVATE_CRAFTS280_RECIPE 41 riftstrata:miner_beacon_lamp minecraft:crafting_shapeless riftstrata:miner_beacon_lamp 4
+PRIVATE_CRAFTS280_RECIPE 42 riftstrata:crafts/stonework/042_frost_rock minecraft:crafting_shapeless riftstrata:frost_rock 8
+PRIVATE_CRAFTS280_RECIPE 43 riftstrata:crafts/stonework/043_corruption_rock minecraft:crafting_shapeless riftstrata:corruption_rock 8
+PRIVATE_CRAFTS280_RECIPE 44 riftstrata:crafts/stonework/044_crimson_rock minecraft:crafting_shapeless riftstrata:crimson_rock 8
+PRIVATE_CRAFTS280_RECIPE 45 riftstrata:crafts/stonework/045_abyss_rock minecraft:crafting_shapeless riftstrata:abyss_rock 8
+PRIVATE_CRAFTS280_RECIPE 46 riftstrata:crafts/food/smelting_cooked_venison minecraft:smelting riftstrata:cooked_venison 1
+PRIVATE_CRAFTS280_RECIPE 47 riftstrata:crafts/food/smelting_cooked_shark minecraft:smelting riftstrata:cooked_shark 1
+PRIVATE_CRAFTS280_RECIPE 48 riftstrata:crafts/food/smelting_cooked_eel minecraft:smelting riftstrata:cooked_eel 1
+PRIVATE_CRAFTS280_RECIPE 49 riftstrata:crafts/food/smelting_cooked_crab minecraft:smelting riftstrata:cooked_crab 1
+PRIVATE_CRAFTS280_RECIPE 50 riftstrata:crafts/stonework/050_polished_frost_rock minecraft:smelting riftstrata:polished_frost_rock 1
+PRIVATE_CRAFTS280_RECIPE 51 riftstrata:crafts/stonework/051_polished_corruption_rock minecraft:smelting riftstrata:polished_corruption_rock 1
+PRIVATE_CRAFTS280_RECIPE 52 riftstrata:crafts/stonework/052_polished_crimson_rock minecraft:smelting riftstrata:polished_crimson_rock 1
+PRIVATE_CRAFTS280_RECIPE 53 riftstrata:crafts/stonework/053_polished_abyss_rock minecraft:smelting riftstrata:polished_abyss_rock 1
+PRIVATE_CRAFTS280_RECIPE 54 riftstrata:crafts_1/blast_54 riftstrata:blast_stack minecraft:iron_nugget 2
+PRIVATE_CRAFTS280_RECIPE 55 riftstrata:crafts_1/blast_55 minecraft:blasting minecraft:copper_ingot 1
+PRIVATE_CRAFTS280_RECIPE 56 riftstrata:crafts_1/blast_56 minecraft:blasting minecraft:iron_nugget 1
+PRIVATE_CRAFTS280_RECIPE 57 riftstrata:crafts_1/blast_57 minecraft:blasting minecraft:copper_ingot 1
+PRIVATE_CRAFTS280_RECIPE 60 riftstrata:crafts/food/smoking_cooked_venison minecraft:smoking riftstrata:cooked_venison 1
+PRIVATE_CRAFTS280_RECIPE 61 riftstrata:crafts/food/smoking_cooked_shark minecraft:smoking riftstrata:cooked_shark 1
+PRIVATE_CRAFTS280_RECIPE 62 riftstrata:crafts/food/smoking_cooked_eel minecraft:smoking riftstrata:cooked_eel 1
+PRIVATE_CRAFTS280_RECIPE 63 riftstrata:crafts/food/smoking_cooked_crab minecraft:smoking riftstrata:cooked_crab 1
+PRIVATE_CRAFTS280_RECIPE 64 riftstrata:crafts/food/smoking_smoked_rabbit minecraft:smoking riftstrata:smoked_rabbit 1
+PRIVATE_CRAFTS280_RECIPE 65 riftstrata:crafts/food/smoking_smoked_cod minecraft:smoking riftstrata:smoked_cod 1
+PRIVATE_CRAFTS280_RECIPE 66 riftstrata:crafts/food/smoking_smoked_salmon minecraft:smoking riftstrata:smoked_salmon 1
+PRIVATE_CRAFTS280_RECIPE 67 riftstrata:crafts/food/smoking_dried_mutton minecraft:smoking riftstrata:dried_mutton 1
+PRIVATE_CRAFTS280_RECIPE 68 riftstrata:crafts/food/campfire_cooking_cooked_venison minecraft:campfire_cooking riftstrata:cooked_venison 1
+PRIVATE_CRAFTS280_RECIPE 69 riftstrata:crafts/food/campfire_cooking_cooked_shark minecraft:campfire_cooking riftstrata:cooked_shark 1
+PRIVATE_CRAFTS280_RECIPE 70 riftstrata:crafts/food/campfire_cooking_cooked_eel minecraft:campfire_cooking riftstrata:cooked_eel 1
+PRIVATE_CRAFTS280_RECIPE 71 riftstrata:crafts/food/campfire_cooking_cooked_crab minecraft:campfire_cooking riftstrata:cooked_crab 1
+PRIVATE_CRAFTS280_RECIPE 72 riftstrata:crafts/food/campfire_cooking_baked_apple minecraft:campfire_cooking riftstrata:baked_apple 1
+PRIVATE_CRAFTS280_RECIPE 73 riftstrata:crafts/food/campfire_cooking_baked_sweet_berries minecraft:campfire_cooking riftstrata:baked_sweet_berries 1
+PRIVATE_CRAFTS280_RECIPE 74 riftstrata:crafts/food/campfire_cooking_baked_glow_berries minecraft:campfire_cooking riftstrata:baked_glow_berries 1
+PRIVATE_CRAFTS280_RECIPE 75 riftstrata:crafts/food/campfire_cooking_baked_carrot minecraft:campfire_cooking riftstrata:baked_carrot 1
+PRIVATE_CRAFTS280_RECIPE 76 riftstrata:crafts/76 riftstrata:crafts_imbue minecraft:diamond_chestplate 1
+PRIVATE_CRAFTS280_RECIPE 77 riftstrata:crafts/77 riftstrata:crafts_imbue minecraft:diamond_pickaxe 1
+PRIVATE_CRAFTS280_RECIPE 78 riftstrata:crafts/78 riftstrata:crafts_imbue minecraft:bow 1
+PRIVATE_CRAFTS280_RECIPE 79 riftstrata:crafts/79 riftstrata:crafts_imbue minecraft:diamond_boots 1
+PRIVATE_CRAFTS280_RECIPE 80 riftstrata:crafts/80 riftstrata:crafts_imbue minecraft:diamond_helmet 1
+PRIVATE_CRAFTS280_RECIPE 81 riftstrata:crafts/81 riftstrata:crafts_imbue minecraft:diamond_leggings 1
+PRIVATE_CRAFTS280_RECIPE 82 riftstrata:crafts/82 riftstrata:crafts_imbue minecraft:diamond_sword 1
+PRIVATE_CRAFTS280_RECIPE 83 riftstrata:crafts/83 riftstrata:crafts_imbue minecraft:shield 1
+PRIVATE_CRAFTS280_RECIPE 84 riftstrata:crafts/84 riftstrata:crafts_imbue minecraft:crossbow 1
+PRIVATE_CRAFTS280_RECIPE 85 riftstrata:crafts/85 riftstrata:crafts_imbue minecraft:trident 1
+PRIVATE_CRAFTS280_RECIPE 86 riftstrata:crafts/86 riftstrata:crafts_imbue minecraft:diamond_chestplate 1
+PRIVATE_CRAFTS280_RECIPE 87 riftstrata:crafts/87 riftstrata:crafts_imbue minecraft:netherite_sword 1
+PRIVATE_CRAFTS280_RECIPE 88 riftstrata:crafts/stonework/088_frost_rock_bricks minecraft:stonecutting riftstrata:frost_rock_bricks 1
+PRIVATE_CRAFTS280_RECIPE 89 riftstrata:crafts/stonework/089_frost_rock_brick_stairs minecraft:stonecutting riftstrata:frost_rock_brick_stairs 1
+PRIVATE_CRAFTS280_RECIPE 90 riftstrata:crafts/stonework/090_frost_rock_brick_slab minecraft:stonecutting riftstrata:frost_rock_brick_slab 2
+PRIVATE_CRAFTS280_RECIPE 91 riftstrata:crafts/stonework/091_frost_rock_brick_wall minecraft:stonecutting riftstrata:frost_rock_brick_wall 1
+PRIVATE_CRAFTS280_RECIPE 92 riftstrata:crafts/stonework/092_chiseled_frost_rock minecraft:stonecutting riftstrata:chiseled_frost_rock 1
+PRIVATE_CRAFTS280_RECIPE 93 riftstrata:crafts/stonework/093_corruption_rock_bricks minecraft:stonecutting riftstrata:corruption_rock_bricks 1
+PRIVATE_CRAFTS280_RECIPE 94 riftstrata:crafts/stonework/094_corruption_rock_brick_stairs minecraft:stonecutting riftstrata:corruption_rock_brick_stairs 1
+PRIVATE_CRAFTS280_RECIPE 95 riftstrata:crafts/stonework/095_corruption_rock_brick_slab minecraft:stonecutting riftstrata:corruption_rock_brick_slab 2
+PRIVATE_CRAFTS280_RECIPE 96 riftstrata:crafts/stonework/096_corruption_rock_brick_wall minecraft:stonecutting riftstrata:corruption_rock_brick_wall 1
+PRIVATE_CRAFTS280_RECIPE 97 riftstrata:crafts/stonework/097_chiseled_corruption_rock minecraft:stonecutting riftstrata:chiseled_corruption_rock 1
+PRIVATE_CRAFTS280_RECIPE 98 riftstrata:crafts/stonework/098_crimson_rock_bricks minecraft:stonecutting riftstrata:crimson_rock_bricks 1
+PRIVATE_CRAFTS280_RECIPE 99 riftstrata:crafts/stonework/099_crimson_rock_brick_stairs minecraft:stonecutting riftstrata:crimson_rock_brick_stairs 1
+PRIVATE_CRAFTS280_RECIPE 100 riftstrata:crafts/stonework/100_crimson_rock_brick_slab minecraft:stonecutting riftstrata:crimson_rock_brick_slab 2
+PRIVATE_CRAFTS280_RECIPE 101 riftstrata:crafts/stonework/101_crimson_rock_brick_wall minecraft:stonecutting riftstrata:crimson_rock_brick_wall 1
+PRIVATE_CRAFTS280_RECIPE 102 riftstrata:crafts/stonework/102_chiseled_crimson_rock minecraft:stonecutting riftstrata:chiseled_crimson_rock 1
+PRIVATE_CRAFTS280_RECIPE 103 riftstrata:crafts/stonework/103_abyss_rock_bricks minecraft:stonecutting riftstrata:abyss_rock_bricks 1
+PRIVATE_CRAFTS280_RECIPE 104 riftstrata:crafts/stonework/104_abyss_rock_brick_stairs minecraft:stonecutting riftstrata:abyss_rock_brick_stairs 1
+PRIVATE_CRAFTS280_RECIPE 105 riftstrata:crafts/stonework/105_abyss_rock_brick_slab minecraft:stonecutting riftstrata:abyss_rock_brick_slab 2
+PRIVATE_CRAFTS280_RECIPE 106 riftstrata:crafts/stonework/106_abyss_rock_brick_wall minecraft:stonecutting riftstrata:abyss_rock_brick_wall 1
+PRIVATE_CRAFTS280_RECIPE 107 riftstrata:crafts/stonework/107_chiseled_abyss_rock minecraft:stonecutting riftstrata:chiseled_abyss_rock 1
+PRIVATE_CRAFTS280_PASS approved-loaded-recipe-metadata=105 ; not station execution
+PRIVATE_CRAFTS280_STOP_READY
+STOP_REQUEST completed metadata observer
+[05:10:09] [Server thread/INFO] [minecraft/MinecraftServer]: No force loaded chunks were found in minecraft:overworld
+[05:10:09] [Server thread/INFO] [minecraft/MinecraftServer]: Saving the game (this may take a moment!)
+[05:10:16] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (Crafts280FinalSynthetic): All chunks are saved
+[05:10:16] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[05:10:16] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (far_rift): All chunks are saved
+[05:10:16] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[05:10:16] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+[05:10:16] [Server thread/INFO] [minecraft/MinecraftServer]: Saved the game
+[05:10:16] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping the server
+[05:10:16] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[05:10:16] [Server thread/INFO] [minecraft/MinecraftServer]: Saving players
+[05:10:16] [Server thread/INFO] [minecraft/MinecraftServer]: Saving worlds
+[05:10:18] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Crafts280FinalSynthetic]'/minecraft:overworld
+[05:10:27] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Crafts280FinalSynthetic]'/minecraft:the_end
+[05:10:27] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Crafts280FinalSynthetic]'/riftstrata:far_rift
+[05:10:27] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Crafts280FinalSynthetic]'/minecraft:the_nether
+[05:10:27] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (Crafts280FinalSynthetic): All chunks are saved
+[05:10:27] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[05:10:27] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (far_rift): All chunks are saved
+[05:10:27] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[05:10:27] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved

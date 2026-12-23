@@ -1,0 +1,10 @@
+{
+  "production_sha": "470e92b6d3022f26f5fa2434c75452a47016d095d2f8474b7505ac6e282c7be5",
+  "mapped_sha": "bdc172ed22ee657c258356561f4742aca3984c54e54778f3122aafd533e24185",
+  "source_commit": "46b0d0dc5cd793104f0a1b7c69eadfa3c8f47513c0bd5a14952ecbdb6983c714",
+  "observer_sha": "988d70f744a1464957e58b7d48f18d9402ee3a4f07ea4e798a3e78c43714882b",
+  "source_sha": "15577913d8e06b7b9e3cfd57318e40b984ef591ed5ae173ac36c135fd5d74c6f",
+  "expected_sha": "c6b7c490da56152dba649da417f70885f0dbd584febd42aff85d499060f34418",
+  "expected_count": 105,
+  "production_unchanged": true
+}

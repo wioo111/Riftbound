@@ -1,0 +1,25 @@
+{
+  "production_sha": "470e92b6d3022f26f5fa2434c75452a47016d095d2f8474b7505ac6e282c7be5",
+  "observer_sha": "988d70f744a1464957e58b7d48f18d9402ee3a4f07ea4e798a3e78c43714882b",
+  "source_commit": "46b0d0dc5cd793104f0a1b7c69eadfa3c8f47513c0bd5a14952ecbdb6983c714",
+  "expected_count": 105,
+  "loaded_count": 105,
+  "matched": true,
+  "passed_marker": true,
+  "holds": [],
+  "startup_kib": [
+    4732964,
+    4745364
+  ],
+  "dimensions": [
+    "minecraft:overworld",
+    "minecraft:the_end",
+    "minecraft:the_nether",
+    "riftstrata:far_rift"
+  ],
+  "no_forceload": true,
+  "eof": true,
+  "exit": 0,
+  "raw_sha": "7a822b8636663fd786e0110e3a870a957089db342ed1e035b84f106a907d125e",
+  "scope": "Actual Forge recipe loading, serializers, product metadata/count. No station, recipe unlock, brewing or interaction execution."
+}
