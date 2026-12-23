@@ -1,0 +1,88 @@
+{
+  "base": "48df3d8621a551545172523966a80c2aee0f1a0e277c450fe15b3f8c9d85b591",
+  "candidate": "478aa3c0695637aab07b146824f2432bc8c9b3db0d3154571e263b29c93210dd",
+  "changed": [
+    "assets/riftstrata/lang/en_us.json",
+    "assets/riftstrata/lang/zh_cn.json",
+    "assets/riftstrata/sounds.json",
+    "data/riftstrata/structures/abyss/thermal_living.nbt",
+    "data/riftstrata/structures/abyss/trench_living.nbt",
+    "dev/riftstrata/encounter/BloodNightAmbience$Played.class",
+    "dev/riftstrata/encounter/BloodNightAmbience.class",
+    "dev/riftstrata/matriarch/CavernRitualSite$Marker.class",
+    "dev/riftstrata/matriarch/CavernRitualSite.class",
+    "dev/riftstrata/matriarch/MatriarchContent$1.class",
+    "dev/riftstrata/matriarch/MatriarchContent$Rite.class",
+    "dev/riftstrata/matriarch/MatriarchContent.class"
+  ],
+  "tested_member_identity": {
+    "dev/riftstrata/matriarch/CavernRitualSite$Clearance.class": {
+      "exact": true
+    },
+    "dev/riftstrata/matriarch/CavernRitualSite$Marker.class": {
+      "exact": true
+    },
+    "dev/riftstrata/matriarch/CavernRitualSite$Markers.class": {
+      "exact": true
+    },
+    "dev/riftstrata/matriarch/CavernRitualSite$Pos.class": {
+      "exact": true
+    },
+    "dev/riftstrata/matriarch/CavernRitualSite$Space.class": {
+      "exact": true
+    },
+    "dev/riftstrata/matriarch/CavernRitualSite.class": {
+      "exact": true
+    },
+    "dev/riftstrata/matriarch/CrystalMatriarch$Beam.class": {
+      "exact": true
+    },
+    "dev/riftstrata/matriarch/CrystalMatriarch.class": {
+      "exact": true
+    },
+    "dev/riftstrata/matriarch/MatriarchContent$1.class": {
+      "exact": false,
+      "instructions_and_signatures_equal": true
+    },
+    "dev/riftstrata/matriarch/MatriarchContent$ModEvents.class": {
+      "exact": true
+    },
+    "dev/riftstrata/matriarch/MatriarchContent$Rite.class": {
+      "exact": false,
+      "instructions_and_signatures_equal": true
+    },
+    "dev/riftstrata/matriarch/MatriarchContent.class": {
+      "exact": true
+    },
+    "dev/riftstrata/matriarch/MatriarchRenderer$Model.class": {
+      "exact": true
+    },
+    "dev/riftstrata/matriarch/MatriarchRenderer.class": {
+      "exact": true
+    },
+    "dev/riftstrata/matriarch/PrismMath$Point.class": {
+      "exact": true
+    },
+    "dev/riftstrata/matriarch/PrismMath.class": {
+      "exact": true
+    },
+    "dev/riftstrata/encounter/BloodNightAmbience$Played.class": {
+      "exact": true
+    },
+    "dev/riftstrata/encounter/BloodNightAmbience.class": {
+      "exact": true
+    },
+    "data/riftstrata/structures/abyss/thermal.nbt": {
+      "exact": true
+    },
+    "data/riftstrata/structures/abyss/thermal_living.nbt": {
+      "exact": true
+    },
+    "data/riftstrata/structures/abyss/trench.nbt": {
+      "exact": true
+    },
+    "data/riftstrata/structures/abyss/trench_living.nbt": {
+      "exact": true
+    }
+  }
+}
