@@ -70,6 +70,8 @@ def build_palace(v):
     a.put(8,6,19,'dark_prismarine')
     a.put(11,7,17,'sea_lantern')
     put_cache(a,(3,1,18),'underwater_ruin_big')
+    from generate_dungeon_room_variants import apply_build_room
+    apply_build_room('expansion_sunken_palace',v,a)
     return a
 
 def check_palace(a,v):

@@ -73,6 +73,8 @@ def upgrade(arm):
         a.put(xx,6,zz,"soul_wall_torch",{"facing":"north"})
         a.put(xx,6,zz+1,"deepslate_bricks")
     add_side_shrine(a)
+    from generate_dungeon_room_variants import apply_build_room
+    apply_build_room(NAME,arm,a)
     return a
 
 def verify(a,arm):

@@ -119,6 +119,8 @@ def generate():
     for variant in (0,1):
         candidate=build_shallow(variant)
         add_optional_recess(candidate)
+        from generate_dungeon_room_variants import apply_build_room
+        apply_build_room("expansion_prison",variant,candidate)
         geom(candidate,variant)
         name=f'expansion_prison_{variant}'
         candidate.write(name)

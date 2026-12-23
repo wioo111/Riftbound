@@ -26,3 +26,6 @@ subprocess.run([sys.executable,str(tools/'crafts5.py')],env=env,check=True)
 subprocess.run([sys.executable,str(tools/'crafts_smithing.py')],env=env,check=True)
 subprocess.run([sys.executable,str(tools/'generate_crafts_7.py')],env=env,check=True)
 subprocess.run([sys.executable,str(tools/'sync_crafts_resources.py')],env=env,check=True)
+
+# #68 exact existing dungeon room geometry; final idempotent overlay after loot/craft sources.
+subprocess.run([sys.executable,str(tools/'generate_dungeon_room_variants.py'),'--apply'],env=env,check=True)
