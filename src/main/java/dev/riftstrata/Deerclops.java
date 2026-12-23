@@ -114,7 +114,7 @@ public final class Deerclops extends Monster implements GeoEntity, dev.riftstrat
     @Override public void die(DamageSource source) {
         boolean firstDeath = !dead;
         super.die(source);
-        if (!firstDeath || !isDeadOrDying() || !(level() instanceof ServerLevel level)) return;
+        if (!firstDeath || !dead || !(level() instanceof ServerLevel level)) return;
         if (event) DeerEncounter.SCHEDULER.finish(level,getUUID());
         if (revived) {
             if(source.getEntity() instanceof Player) spawnAtLocation(Items.ECHO_SHARD);
