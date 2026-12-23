@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "rc": 0,
+  "eof": true,
+  "forced": false,
+  "dimensions": [
+    "minecraft:overworld",
+    "minecraft:the_end",
+    "minecraft:the_nether",
+    "riftstrata:far_rift"
+  ],
+  "boss": "6769967b-104e-4826-a1e8-821fa9c4d57e",
+  "actor": "64646401-0000-4000-8000-000000000064",
+  "production_sha256": "470e92b6d3022f26f5fa2434c75452a47016d095d2f8474b7505ac6e282c7be5",
+  "observer_sha256": "60ebfc6c3261f8fdc20acd1da6b58b466bdc7a8e42cced6681a532924d9e241e"
+}

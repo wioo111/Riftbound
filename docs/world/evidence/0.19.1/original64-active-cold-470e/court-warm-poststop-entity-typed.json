@@ -1,0 +1,20 @@
+[
+  {
+    "id": "riftstrata:court_lord",
+    "Health": 167.74349975585938,
+    "Pos": [
+      367.5,
+      85.0,
+      464.5
+    ],
+    "Motion": [
+      0.0,
+      -0.0784000015258789,
+      0.0
+    ],
+    "DeathTime": 0,
+    "region": "r.0.0.mca",
+    "region_slot": 950,
+    "uuid": "d0a4d0cb-4786-49f4-9b14-64fc023f444a"
+  }
+]

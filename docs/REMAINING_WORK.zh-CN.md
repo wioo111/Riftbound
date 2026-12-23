@@ -72,7 +72,7 @@
 | [#60](https://github.com/wioo111/Riftstrata/issues/60) | v0.18｜失落地牢 · 六类可自由探索的大型建筑 | 六地牢跨种子及完整路线；沉没宫殿 seed2029 天然入口修复，原生铁装无药往返及实物奖励已验证。 |
 | [#61](https://github.com/wioo111/Riftstrata/issues/61) | v0.19｜荒野奇观 · 八种局部地貌 | 八地貌全频、流体。 |
 | [#63](https://github.com/wioo111/Riftstrata/issues/63) | v0.21｜星海遗民 · 八种异界生物与五类遗迹 | 八生物均有原生生成正例（五种普通刷怪，三种加速或新区块），五遗迹和普通浮空鲸生成频率等仍须补齐。 |
-| [#64](https://github.com/wioo111/Riftstrata/issues/64) | v0.22｜异界君王 · 三场原创大型 Boss 战 | 三Boss完整自然战及奖励。 |
+| [#64](https://github.com/wioo111/Riftstrata/issues/64) | v0.22｜异界君王 · 三场原创大型 Boss 战 | 三Boss完整自然战及奖励。 精确470e三原创Boss同真实活体冷读均通过：巨鲸83.84HP/phase3保持，晶簇锁束REFLECT2重启安全回IDLE，王庭FEINT受伤167.7435HP重启RECOVER3；三者玩家离场真实移除、0陈旧伤/原生掉落，五次原生四维EOF0，独立冷盘暖在/冷退后无。仍待母体破壳OPEN冷计时、跨岛与真实战斗声画。[五臂证据](world/evidence/0.19.1/original64-active-cold-470e/README.zh-CN.md)。 |
 | [#65](https://github.com/wioo111/Riftstrata/issues/65) | v0.23｜战斗革新 · 近战、弹道、施法与大型生物反馈 | 动作及性能。 新真实发现霜刃隔墙0伤但旧包仍发5个墙后粒子中心，单类视觉修复后墙后0、墙前2；开旷7中心、6.8880005伤、减速和耐久2全保持，两独立四维EOF0，未声称粒子扩散完全遮挡或强化GUI验证。[真实A/B](world/evidence/0.19.1/rime65-wall-trace-470e/README.zh-CN.md)。 |
 | [#67](https://github.com/wioo111/Riftstrata/issues/67) | v0.25｜世界的回响 · 局部变化与终局探索 | 世界演化各前后对照。 |
 | [#68](https://github.com/wioo111/Riftstrata/issues/68) | v0.25+｜第二批内容 · 房间变体、生物行为与环境细节 | 星辉林、破碎王庭原创环境声已有真实客户端随机播放、录音匹配及中文字幕证据；其余变体与行为仍需验收。 |

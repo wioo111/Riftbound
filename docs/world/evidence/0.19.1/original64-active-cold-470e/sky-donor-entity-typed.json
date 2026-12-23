@@ -1,0 +1,23 @@
+[
+  {
+    "id": "riftstrata:sky_whale",
+    "Health": 83.83999633789062,
+    "Pos": [
+      -16.5,
+      85.525,
+      3.5
+    ],
+    "Motion": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "Low": 1,
+    "Managed": 1,
+    "Retreat": 0,
+    "DeathTime": 0,
+    "region": "r.-1.0.mca",
+    "region_slot": 30,
+    "uuid": "624d47da-5c18-41fd-8828-6b893e177678"
+  }
+]

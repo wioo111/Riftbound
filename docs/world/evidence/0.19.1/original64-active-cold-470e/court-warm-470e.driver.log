@@ -1,0 +1,4 @@
+PIN 470e92b6d3022f26f5fa2434c75452a47016d095d2f8474b7505ac6e282c7be5 8c832cc41d503511919ac63f15595dd92b135e09be22e0203846d681577928a2
+COURT64_SUMMON d0a4d0cb-4786-49f4-9b14-64fc023f444a phaseAfter=101 unchangedShards=2
+COURT64_END PASS armed natural Court FEINT uuid=d0a4d0cb-4786-49f4-9b14-64fc023f444a actualAge=3 HP=167.7435 player=64646400-0000-4000-8000-000000000064
+TERMINAL {'passed': True, 'rc': 0, 'eof': True, 'dimensions': ['minecraft:overworld', 'minecraft:the_end', 'minecraft:the_nether', 'riftstrata:far_rift']}

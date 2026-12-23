@@ -1,0 +1,22 @@
+[
+  {
+    "id": "riftstrata:crystal_matriarch",
+    "Health": 172.0,
+    "Pos": [
+      153.5,
+      -32.0,
+      136.5
+    ],
+    "Motion": [
+      0.0,
+      -0.0784000015258789,
+      0.0
+    ],
+    "MatriarchOpen": 0,
+    "MatriarchShellBroken": 0,
+    "DeathTime": 0,
+    "region": "r.0.0.mca",
+    "region_slot": 265,
+    "uuid": "6769967b-104e-4826-a1e8-821fa9c4d57e"
+  }
+]
