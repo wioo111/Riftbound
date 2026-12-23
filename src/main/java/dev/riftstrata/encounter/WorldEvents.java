@@ -30,6 +30,7 @@ public final class WorldEvents {
     @SubscribeEvent public static void tick(TickEvent.LevelTickEvent event) {
         if (event.phase != TickEvent.Phase.END || !(event.level instanceof ServerLevel level)
                 || !Level.OVERWORLD.equals(level.dimension())) return;
+        BloodNight.observeClock(level);
         long now = level.getGameTime();
         if (now % POLL != 0) return;
         long dayTime = level.getDayTime();

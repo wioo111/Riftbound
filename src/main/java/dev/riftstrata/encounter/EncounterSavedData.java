@@ -16,6 +16,8 @@ final class EncounterSavedData extends SavedData {
     long next;
     long expires;
     long worldEventDayTime;
+    Long bloodClockOffset;
+    boolean bloodClockMoving;
     int worldEventKind;
     boolean manual;
     BlockPos site;
@@ -38,6 +40,10 @@ final class EncounterSavedData extends SavedData {
         data.next = tag.getLong("Next");
         data.expires = tag.getLong("Expires");
         data.worldEventDayTime = tag.getLong("WorldEventDayTime");
+        if (tag.contains("BloodClockOffset", Tag.TAG_LONG)) {
+            data.bloodClockOffset=tag.getLong("BloodClockOffset");
+            data.bloodClockMoving=!tag.contains("BloodClockMoving",Tag.TAG_BYTE) || tag.getBoolean("BloodClockMoving");
+        }
         data.worldEventKind = tag.getInt("WorldEventKind");
         data.manual = tag.getBoolean("Manual");
         if (tag.contains("Site")) data.site = BlockPos.of(tag.getLong("Site"));
@@ -54,6 +60,10 @@ final class EncounterSavedData extends SavedData {
         tag.putLong("Due", due);
         tag.putLong("Next", next);
         tag.putLong("Expires", expires);
+        if (bloodClockOffset != null) {
+            tag.putLong("BloodClockOffset",bloodClockOffset);
+            tag.putBoolean("BloodClockMoving",bloodClockMoving);
+        }
         if (owner != null && (worldEventKind != 0 || worldEventDayTime != 0)) {
             tag.putLong("WorldEventDayTime", worldEventDayTime);
             if (worldEventKind != 0) tag.putInt("WorldEventKind", worldEventKind);

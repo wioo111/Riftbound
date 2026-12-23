@@ -37,11 +37,43 @@ public final class BloodNight {
     public static Phase phase(ServerLevel level) {
         if (!allowed(level)) return Phase.NONE;
         var data=EncounterSavedData.get(level, KEY);
-        long day=BloodNightClock.day(level.getDayTime());
+        long dayTime=level.getDayTime();
+        long day=BloodNightClock.day(dayTime);
+        // The same-phase rewind is not caught by the coarse phase watermark.
+        if (clockChanged(data,dayTime,level.getGameTime(),true)) return Phase.NONE;
         // next is a monotonic day+1 watermark; rewinding to a past night cannot reroll it.
         boolean selected=data.next==day+1 && data.manual;
-        Phase current=Phase.valueOf(BloodNightClock.phase(level.getDayTime(),selected,true).name());
+        Phase current=Phase.valueOf(BloodNightClock.phase(dayTime,selected,true).name());
         return current.ordinal()<data.expires ? Phase.NONE : current;
+    }
+
+    private static boolean clockChanged(EncounterSavedData data,long dayTime,long gameTime,boolean moving) {
+        if (data.bloodClockOffset==null || data.bloodClockMoving!=moving) return false;
+        return data.bloodClockOffset!=(moving ? dayTime-gameTime : dayTime);
+    }
+
+    /** Runs from the existing Overworld END-tick callback before its scheduler poll. */
+    static void observeClock(ServerLevel level) {
+        var data=EncounterSavedData.peek(level,KEY);
+        if (data==null || data.bloodClockOffset==null || !data.manual || data.expires>=5) return;
+        long dayTime=level.getDayTime();
+        if (data.next!=BloodNightClock.day(dayTime)+1) return; // normal sleep/dawn/new-day logic owns this
+        long now=level.getGameTime();
+        boolean moving=level.getGameRules().getBoolean(GameRules.RULE_DAYLIGHT);
+        if (data.bloodClockMoving!=moving) {
+            long oldExpected=data.bloodClockMoving ? now+data.bloodClockOffset : data.bloodClockOffset;
+            // At most one vanilla tick straddles a gamerule transition. Freezing can omit it;
+            // resuming can add it. A manual jump beyond that allowance still terminates the day.
+            long alternate=oldExpected+(moving ? 1 : -1);
+            if (dayTime==oldExpected || dayTime==alternate) {
+                data.bloodClockMoving=moving;
+                data.bloodClockOffset=moving ? dayTime-now : dayTime;
+                data.setDirty();
+                return;
+            }
+        } else if (!clockChanged(data,dayTime,now,moving)) return;
+        data.expires=5;
+        data.setDirty();
     }
 
     static boolean mayWarn(ServerLevel level) { return phase(level)==Phase.OMEN; }
@@ -71,18 +103,28 @@ public final class BloodNight {
     }
 
     static void tick(ServerLevel level) {
-        long day=BloodNightClock.day(level.getDayTime());
+        long dayTime=level.getDayTime();
+        long day=BloodNightClock.day(dayTime);
         long now=level.getGameTime();
         var data=EncounterSavedData.get(level,KEY);
         if (data.next==0 || day+1>data.next) {
             data.next=day+1;
             data.manual=BloodNightClock.scheduled(level.getSeed(),day);
             data.expires=0;
+            data.bloodClockOffset=null;
             data.setDirty();
         }
         if (data.manual && data.next==day+1) {
-            int position=BloodNightClock.phase(level.getDayTime(),true,true).ordinal();
-            if (Math.floorMod(level.getDayTime(),24000L)>=23500) position=5;
+            int position=BloodNightClock.phase(dayTime,true,true).ordinal();
+            if (Math.floorMod(dayTime,24000L)>=23500) position=5;
+            else if (data.bloodClockOffset==null && position>0 && position<5
+                    && position>=data.expires && allowed(level)) {
+                // Legacy snapshots backfill once in their first still-valid active phase.
+                // Normal ticking preserves this offset, so there is no extra per-poll save.
+                data.bloodClockOffset=dayTime-now;
+                data.bloodClockMoving=true;
+                data.setDirty();
+            }
             if (position>data.expires) { data.expires=position; data.setDirty(); }
         }
         Phase phase=phase(level);

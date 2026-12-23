@@ -1,0 +1,18 @@
+{
+  "dimensions": [
+    "minecraft:overworld",
+    "minecraft:the_end",
+    "minecraft:the_nether",
+    "riftstrata:far_rift"
+  ],
+  "cold_inputs": {
+    "level.dat": "8cd29029a4299860ddb401f7d4b11bde3ff9dea39fcadf0dac6faf1263d70cfb",
+    "data/riftstrata_blood_night.dat": "435dff924b2e4365aceda8cc2778cdb87917aa3d197d50ed9dfe949b1054401f",
+    "playerdata/f9b9d491-4e60-423c-9611-0000000059a7.dat": "23cbb6eef4a4647ef163af11e74bd2d54c1758bc7b18dbdd687dd6b207b074cb"
+  },
+  "EOF": true,
+  "exit": 0,
+  "passed": true,
+  "log_SHA256": "3219470cfed9940f95655f8ea6ffee7300f8a4b1b6875ae019037148447d64cc",
+  "result": "BLOOD_CLOCK_NATIVE_PASS warm"
+}
