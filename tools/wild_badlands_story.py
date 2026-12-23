@@ -66,6 +66,9 @@ def verify(b):
     assert all(state(b,(7,y,z))=="air" for y in (7,8) for z in (9,10,11))
     assert all(state(b,(6,y,z))=="air" for y in (7,8) for z in (13,14,15))
     assert state(b,(7,7,7))=="bell"
+    assert all(state(b,(28,6,z))=="dark_oak_planks" for z in range(3,16))
+    assert all(state(b,(28,y,z))=="air" for y in (7,8) for z in range(3,19))
+    assert state(b,(29,7,13))=="lantern"
     for y,z in ((6,12),(5,10),(4,9),(3,8),(2,7),(1,6)):
         assert state(b,(24,y,z))=="red_sandstone_stairs"
     assert len(CUES)==11

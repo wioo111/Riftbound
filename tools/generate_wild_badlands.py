@@ -179,6 +179,11 @@ def author():
         b.put(x,7,z,"mossy_cobblestone")
         b.put(x,8,z,"cobblestone_wall")
     loot(b,25,7,28,"field")
+    # Keep the natural dry well reachable from the main street above the
+    # mine ceiling. Move the existing route lantern clear of the footpath.
+    b.box((28,6,3),(28,6,11),TIMBER)
+    b.box((28,7,3),(28,8,18),"air")
+    light(b,29,7,13)
     main_road_approaches(b)
     return b
 
