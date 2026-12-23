@@ -235,25 +235,74 @@ def whale():
     r = Rig('floating_whale',16,7,1024)
     r.bone('root',[0,49,0])
     r.bone('mantle',[0,49,0],'root')
-    # Curved, layered abdomen and gently rounded rostrum.
-    for z,w,h,y,d in [(-100,24,19,42,18),(-82,42,31,36,20),
-                      (-62,66,46,26,27),(-35,78,54,22,45),
-                      (10,70,46,26,25),(35,49,32,34,22)]:
-        r.box('mantle',[-w//2,y,z],[w,h,d],'blue')
-        r.box('mantle',[-w//2+3,y-5,z+1],[w-6,9,d-2],'pale')
-        r.box('mantle',[-w//3,y+h-2,z+2],[2*w//3,5,d-4],'hide')
-    # Actual ventral keel relief: parallel, long pale ribs with narrow gaps.
-    for x in [-21,-14,-7,0,7,14,21]:
-        r.box('mantle',[x-1,15,-45],[2,3,67],'joint')
-    # Discontinuous star-cloud freckles in painted atlas plus geometric dorsal crystals.
-    for z,x,h in [(-18,-9,13),(2,10,16),(19,-8,9)]:
-        r.box('mantle',[x-2,74,z],[4,h,5],'crystal',[0,0,-13 if x<0 else 12],[x,74,z])
-        r.box('mantle',[x-1,74+h-2,z+1],[2,3,2],'tip')
-    r.bone('peduncle',[0,48,49],'mantle')
-    r.box('peduncle',[-18,34,49],[36,28,24],'blue')
-    r.bone('tail',[0,48,70],'peduncle')
-    r.box('tail',[-10,38,70],[20,19,24],'blue')
-    r.bone('fluke',[0,48,91],'tail')
+    # Cross-sections use a stepped ellipse, not a pile of rectangular dorsal
+    # plates. Seven contiguous height bands trace a rounded whale cross-section.
+    # Longitudinal stations make the rostrum blunt/round, swell at the shoulder,
+    # then taper steadily into the peduncle. Pigment is evaluated in model space.
+    import math
+    def organic_box(bone, origin, size, color='blue', rotation=None):
+        r.box(bone,origin,size,color,rotation)
+        cube=r.bones[bone]['cubes'][-1];u,v=cube['uv']
+        ox,oy,oz=origin;w,h,d=size
+        faces=[
+            (d,0,w,d,lambda i,j:(ox+i,oy+h,oz+j)),
+            (d+w,0,w,d,lambda i,j:(ox+i,oy,oz+j)),
+            (0,d,d,h,lambda i,j:(ox,oy+h-j,oz+i)),
+            (d,d,w,h,lambda i,j:(ox+i,oy+h-j,oz)),
+            (d+w,d,d,h,lambda i,j:(ox+w,oy+h-j,oz+d-i)),
+            (2*d+w,d,w,h,lambda i,j:(ox+w-i,oy+h-j,oz+d))]
+        for fx,fy,fw,fh,xyz in faces:
+            for j in range(fh):
+                for i in range(fw):
+                    x,y,z=xyz(i,j)
+                    # A gradual deep-indigo dorsal / silver-teal belly transition.
+                    belly=max(0,min(1,(46-y)/29))
+                    base=tuple(a+(b-a)*belly for a,b in zip((42,66,110),(108,147,164)))
+                    # A few coherent softly bounded nebula patches and fine filaments,
+                    # continuous over adjacent body stations; no per-box random speckle.
+                    side=1 if x>=0 else -1
+                    cloud=0.
+                    for cz,cy,cx,sig in [(-54,60,26,24),(-4,49,40,19),(28,64,-23,17),(-35,75,-4,12)]:
+                        cloud=max(cloud, math.exp(-((z-cz)**2+(y-cy)**2*2.3+(x-cx)**2*.6)/(sig*sig)))
+                    wave=math.sin(z*.12+x*.19)+math.sin(y*.23-z*.074+side)
+                    filament=cloud*max(0,1-abs(wave-.25)*2.9)
+                    grain=((int(x)*17+int(y)*11+int(z)*13)%11)-5
+                    # Rare coherent bright nodes along the cloud filaments, not uniform dust.
+                    star = cloud>.47 and belly<.35 and ((int(x)*17+int(y)*13+int(z)*29)%173==0)
+                    tint=(64*cloud+35*filament+38*star,22*cloud+47*filament+45*star,
+                          80*cloud+54*filament+36*star)
+                    # Ventral pleats run lengthwise because phase depends on x, not z.
+                    pleat=0
+                    if y<35 and -89<z<40:
+                        pleat=18*max(0,1-abs(math.sin((x+.035*z)*.62))*4)*belly
+                    pixel=tuple(max(0,min(255,round(c+t+grain-pleat))) for c,t in zip(base,tint))+(255,)
+                    r.texture.putpixel((u+fx+i,v+fy+j),pixel)
+                    if star or (filament>.64 and belly<.35 and (int(z)+int(y))%7==0):
+                        r.glow.putpixel((u+fx+i,v+fy+j),tuple(min(255,c+38) for c in pixel[:3])+(165 if star else 110,))
+    def ellipse(bone,z,depth,width,height,center):
+        # Fractions represent height bands of a faceted horizontal ellipse.
+        bounds=[-1,-.79,-.50,-.18,.18,.50,.79,1]
+        ys=[round(center+height*.5*t) for t in bounds]
+        for k in range(7):
+            mid=(bounds[k]+bounds[k+1])*.5
+            w=max(4,int(width*math.sqrt(1-mid*mid)))//2*2
+            organic_box(bone,[-w//2,ys[k],z],[w,ys[k+1]-ys[k],depth])
+    for z,d,w,h,cy in [(-100,9,24,24,48),(-91,13,42,34,47),(-78,15,61,47,47),
+                       (-63,19,73,55,46),(-44,24,78,60,46),(-20,26,77,60,47),
+                       (6,22,70,53,48),(28,19,57,44,49),(47,9,43,33,49)]:
+        ellipse('mantle',z,d,w,h,cy)
+    # Few irregular dorsal growths, integrated at the true shoulder contour.
+    for z,x,y,h,angle in [(-26,-13,74,10,-24),(-19,-8,75,14,17),(15,12,70,11,31)]:
+        r.box('mantle',[x-2,y,z],[4,h,5],'crystal',[8,0,angle],[x,y,z])
+        r.box('mantle',[x-1,y+h-2,z+1],[2,3,2],'tip',[8,0,angle],[x,y,z])
+    r.bone('peduncle',[0,49,52],'mantle')
+    ellipse('peduncle',52,12,37,29,49)
+    ellipse('peduncle',64,10,28,23,49)
+    r.bone('tail',[0,49,72],'peduncle')
+    ellipse('tail',72,12,22,18,49)
+    ellipse('tail',84,9,16,15,49)
+    r.bone('fluke',[0,49,90],'tail')
+    organic_box('fluke',[-12,44,88],[24,10,19])
     tracks={'root.position':loop(156,[0,0,0],[0,2.8,0]),
             'mantle':loop(156,[0,0,0],[-3,0,0],[3,0,0]),
             'peduncle':loop(156,[0,0,0],[12,0,0],[-12,0,0]),
@@ -263,36 +312,36 @@ def whale():
             'peduncle':loop(32,[0,0,0],[4,0,0]),'tail':loop(32,[-6,0,0],[-3,0,0]),
             'fluke':loop(32,[-15,0,0],[-9,0,0])}
     for side,n in [(-1,'left'),(1,'right')]:
-        r.box('mantle',[side*30-2,47,-63],[4,4,5],'eye')
-        r.bone(n+'_flipper',[side*35,37,-36],'mantle')
-        r.box(n+'_flipper',[min(side*35,side*64),32,-35],[29,9,27],'blue',[0,side*21,0])
-        r.bone(n+'_flipper_tip',[side*57,36,-22],n+'_flipper')
-        r.box(n+'_flipper_tip',[min(side*56,side*79),33,-18],[23,6,15],'pale',[0,side*27,0])
-        r.box('fluke',[min(0,side*45),45,91],[45,5,20],'blue',[0,-side*17,0])
-        r.box('fluke',[min(side*31,side*54),45,101],[23,4,17],'pale',[0,-side*25,0])
+        # Paired windows in the rounded head sit on opposite side surfaces.
+        r.box('mantle',[min(side*33,side*37),47,-56],[4,4,5],'eye')
+        r.bone(n+'_flipper',[side*35,37,-37],'mantle')
+        organic_box(n+'_flipper',[min(side*35,side*54),31,-39],[19,12,29],rotation=[0,side*15,0])
+        organic_box(n+'_flipper',[min(side*52,side*65),33,-30],[13,9,23],rotation=[0,side*22,0])
+        r.bone(n+'_flipper_tip',[side*58,37,-24],n+'_flipper')
+        organic_box(n+'_flipper_tip',[min(side*58,side*73),34,-23],[15,7,18],rotation=[0,side*28,0])
+        organic_box(n+'_flipper_tip',[min(side*71,side*79),35,-15],[8,5,11],rotation=[0,side*35,0])
+        # Thick crescent fluke lobes: deep proximal chord, taper and sweep at tips,
+        # with open trailing central notch rather than a straight thin board.
+        organic_box('fluke',[min(side*7,side*24),43,91],[17,11,24],rotation=[0,-side*11,0])
+        organic_box('fluke',[min(side*21,side*40),44,93],[19,9,24],rotation=[0,-side*20,0])
+        organic_box('fluke',[min(side*38,side*51),45,97],[13,7,20],rotation=[0,-side*28,0])
+        organic_box('fluke',[min(side*49,side*56),46,102],[7,5,13],rotation=[0,-side*32,0])
         tracks[n+'_flipper']=loop(156,[0,0,side*5],[0,0,-side*12],[0,0,side*14])
         tracks[n+'_flipper_tip']=loop(156,[0,0,-side*8],[0,0,side*8],[0,0,-side*12])
         breath[n+'_flipper']=loop(32,[0,0,side*5],[0,0,side*13])
         breath[n+'_flipper_tip']=loop(32,[0,0,0],[0,0,side*5])
-        for i,z in enumerate([-37,-12,12]):
-            name=n+'_barbel_'+str(i); end=name+'_tip'; x=side*(23-i*4)
-            r.bone(name,[x,21,z],'mantle')
-            r.box(name,[x-1,12,z-1],[2,10,2],'vein',[9,0,side*9])
-            r.bone(end,[x,12,z],name)
-            r.box(end,[x-1,4,z-1],[2,8,2],'vein',[11,0,side*9])
-            r.box(end,[x-1,3,z-1],[2,2,2],'tip')
+        for i,z in enumerate([-42,-12,17]):
+            name=n+'_barbel_'+str(i); end=name+'_tip'
+            x=side*(18-i*3); top=(23,25,26)[i];joint=(12,16,18)[i];tip=(3,6,11)[i]
+            r.bone(name,[x,top,z],'mantle')
+            r.box(name,[x-1,joint,z-1],[2,top-joint,2],'vein',[10+i*3,0,side*(7+i*3)])
+            r.bone(end,[x,joint,z],name)
+            r.box(end,[x-1,tip+1,z-1],[2,joint-tip-1,2],'vein',[13+i*3,0,side*(12+i)])
+            r.box(end,[x-1,tip,z-1],[2,2,2],'tip')
             tracks[name]=loop(156,[0,0,side*(4+i)],[11+i,0,-side*4],[-7-i,0,side*8])
-            tracks[end]=loop(156,[-7,0,0],[8,0,side*8],[4,0,-side*8])
+            tracks[end]=loop(156,[-7,0,0],[8+i,0,side*8],[4+i,0,-side*8])
             breath[name]=loop(32,[0,0,0],[4+i,0,side*3])
             breath[end]=loop(32,[0,0,0],[3,0,-side*3])
-    # Pigment is painted into the atlas, not a flat colour replacement.
-    for y in range(r.atlas_size):
-        for x in range(r.atlas_size):
-            p=r.texture.getpixel((x,y))
-            if p[3] and 30 < p[0] < 116 and p[2] > p[0]+45:
-                cloud=((x*39+y*17+x*y*5)%103<9 and (x//11+y//17)%4==0)
-                if cloud:
-                    r.texture.putpixel((x,y),tuple(min(255,c+d) for c,d in zip(p[:3],(42,29,38)))+(255,))
     r.clip('cruise',156,tracks)
     r.clip('breathe',32,breath)
     r.output()
