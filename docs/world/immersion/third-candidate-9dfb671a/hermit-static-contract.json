@@ -1,0 +1,131 @@
+{
+  "geometry": [
+    {
+      "variant": 0,
+      "bones": 27,
+      "cubes": 35,
+      "geometry_sha": "efe9e0cee9de596c80d11cda1f78510ddfd4ec1f3ebfe0e8d03d2d6f0c2711e2",
+      "texture_sha": "eb70e0ee48b8fd43ed0b83940df4885c03f24e2602ce3b809f5ce8936edefd5f",
+      "uv_rect_pixels": 2262,
+      "tucked_span": 3.875
+    },
+    {
+      "variant": 1,
+      "bones": 27,
+      "cubes": 35,
+      "geometry_sha": "5122190598756d55cc2ee762353609336d94e0e12226c5df3708500110ecd0e9",
+      "texture_sha": "755b1e0d8449ec3fedffdce9c4a75f04be32644490469318505c48e5e747bcc9",
+      "uv_rect_pixels": 1468,
+      "tucked_span": 3.875
+    },
+    {
+      "variant": 2,
+      "bones": 27,
+      "cubes": 34,
+      "geometry_sha": "8c0bb260a7c69b51b8260d576727edd4ef0a285f381d0a1354ca759096a90c12",
+      "texture_sha": "df2833ed907a88226486399e19ccb5a699cae051a4896724fe84b28aa6897353",
+      "uv_rect_pixels": 1292,
+      "tucked_span": 3.875
+    },
+    {
+      "variant": 3,
+      "bones": 27,
+      "cubes": 34,
+      "geometry_sha": "8d01d7769da6826f23bdbd3ace6d9121a291f32fd7a8b925531fb99b100d56d1",
+      "texture_sha": "3203a1b6c8ca730d7c234913c1c5688183aad2b93ff6fb54557ccc511c0569e8",
+      "uv_rect_pixels": 1568,
+      "tucked_span": 3.875
+    },
+    {
+      "variant": 4,
+      "bones": 27,
+      "cubes": 34,
+      "geometry_sha": "abd88f851220debc330fc18acb51aa18fa62f634098ffde5d510f678951ab25d",
+      "texture_sha": "7030a91723fc1f15404a1ed51edd9bb7ae52e71e45e3b289299c56744569e71b",
+      "uv_rect_pixels": 1464,
+      "tucked_span": 3.875
+    },
+    {
+      "variant": 5,
+      "bones": 27,
+      "cubes": 35,
+      "geometry_sha": "b2860f1e594711808a7fb554b90044227525a0478c163a5dab4c7b5d179c45dd",
+      "texture_sha": "b56aeab95a89aa7dc03f951afb4202a133bd2bcdc02aeae2edd72b9c5659974d",
+      "uv_rect_pixels": 1488,
+      "tucked_span": 3.875
+    }
+  ],
+  "animations": [
+    "idle",
+    "shell",
+    "peek",
+    "withdraw",
+    "emerge",
+    "tell",
+    "snap",
+    "hurt",
+    "death",
+    "scuttle",
+    "dash"
+  ],
+  "sounds": [
+    {
+      "name": "wreck_hermit_claw",
+      "sha": "a93467a378f70677eff34caf7c13130818fe063cb21843a10c70007a69075348",
+      "duration": "0.240000"
+    },
+    {
+      "name": "wreck_hermit_copper",
+      "sha": "9a281197cbd8ffebbd01e7e5c90f0b3d58e279780eee9a7dbd124058bba1d7cd",
+      "duration": "0.550000"
+    },
+    {
+      "name": "wreck_hermit_coral",
+      "sha": "2c853682d706b2c31465692b54c4da3406e06f4523a7f15bb236c0af2dd76094",
+      "duration": "0.320000"
+    },
+    {
+      "name": "wreck_hermit_death",
+      "sha": "e896ae6a5f75c8d275987a81a49f627c30ca1bcddd64b3f8c7b783a2070bdeda",
+      "duration": "0.660000"
+    },
+    {
+      "name": "wreck_hermit_feet",
+      "sha": "edb6b0724206cf33a788106f7cf036077de7b684163e9259f4de3f85fcf2482f",
+      "duration": "0.250000"
+    },
+    {
+      "name": "wreck_hermit_hurt",
+      "sha": "31505b08dd73f5253d855777efb97e2230369120f020764996c6490bd9403567",
+      "duration": "0.340000"
+    },
+    {
+      "name": "wreck_hermit_wood",
+      "sha": "d93183ab417fde041fdba837c8121ee014b9ad58ffacd68b34f97448e62a048a",
+      "duration": "0.380000"
+    }
+  ],
+  "unchanged_templates": [
+    {
+      "name": "thermal.nbt",
+      "sha": "bb293dc988b0339b6bf251949377ece553b3eb2e5328f70bf31bc55dfa5c7ef4",
+      "authored_hermit_entities": 0
+    },
+    {
+      "name": "thermal_living.nbt",
+      "sha": "40e99d2ef9c29f9e208ac92ade81c60f035808c82b467b4a0d542bd654c73302",
+      "authored_hermit_entities": 1
+    },
+    {
+      "name": "trench.nbt",
+      "sha": "1e4d3bef6161a807fa9a766b76407512583aa1363f1badbfe605ce4fb60f13ad",
+      "authored_hermit_entities": 0
+    },
+    {
+      "name": "trench_living.nbt",
+      "sha": "14c48c46d39b5e5c1b745dd15456133eca033dd3fe0726459aa8ebd449093d88",
+      "authored_hermit_entities": 1
+    }
+  ],
+  "status": "offline asset checks only; natural AI/render/save/reload require Forge"
+}
