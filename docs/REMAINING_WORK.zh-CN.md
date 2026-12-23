@@ -8,6 +8,8 @@
 
 ## 本轮已满足功能验收（等待远端确认关闭）
 
+- [#14](https://github.com/wioo111/Riftstrata/issues/14)：真实天然深海神殿外，原版三叉戟生存战两次蜕变与击杀；冷读同一玩家、同一三鳞片掉落实体后真实拾取；第二个海螺实际消耗生成另一280HP成年妖龙，同一实体再冷启，原版船真实乘坐后458刻撤退并正常移除，无新增掉落且原3鳞片保留。三个原生服四维保存、exit0，浮空输入夹具失败保留并以真实船修正。图形动作与真人体验由综合回归区分。[真实证据](world/evidence/0.19.1/boss-death-commit-closure/wyrm-native/trident-survival/receipt.md)。
+
 - [#13](https://github.com/wioo111/Riftstrata/issues/13)：真实原版白天拒绝且不耗机械蠕虫、夜间供能露天灯具消耗1召唤330HP毁灭者；真正39次原版弓释放/26次根伤害，头身尾都扣同一血池；372个蓄力样本、实际探测怪，另一条世界吞噬怪30+体节同场769刻且击杀毁灭者后仍活、归属体节正确清除，3普通+1充能棱镜均实际拾取。另一Boss为控制夹具置入，未声称自然双Boss召唤；4维保存exit0、零强加载。[真实证据](world/evidence/0.19.1/boss-death-commit-closure/destroyer-stock/receipt.md)。
 
 - [#12](https://github.com/wioo111/Riftstrata/issues/12)：真实猩红地形困难生存控制场，脊椎正常扣1，20个真守卫均计入玩家击杀且不掉奖、本体148HP未绕过保护；735刻开核、761刻暴露、原生安全瞬移、六阶段及三个镜像位置无额外受击实体；真实弓51次释放/19次本体伤害，击杀后同玩家拾取全部3份神经组织，20HP，四维保存退出0。剩余法器与画面细审交由战斗/综合回归，不将本轮宣称真人或自然装备收集。[详细证据](world/evidence/0.19.1/boss-death-commit-closure/brain-stock/receipt.md)。
@@ -47,7 +49,6 @@
 
 | 原任务 | 原标题 | 主要剩余事项 |
 |---|---|---|
-| [#14](https://github.com/wioo111/Riftstrata/issues/14) | v0.11.0 · 成年幻海妖龙 · 深海三维追踪与多阶段战斗｜eidolon wyrm | 妖龙深水全场、退战。 |
 | [#15](https://github.com/wioo111/Riftstrata/issues/15) | v0.12.0 · 月亮领主 · 独立器官、真眼与终局核心战｜moon lord | 月领主完整真人战奖励、多伤害源、冷档性能。 |
 | [#18](https://github.com/wioo111/Riftstrata/issues/18) | World Super｜三个区域并行开发、成长与装备减负、统一生存验收 | 跨三区无攻略。 |
 | [#33](https://github.com/wioo111/Riftstrata/issues/33) | D｜深海海沟、沉没城市与可往返潜水路线 | 普通无药海沟往返；旧#21的巨藻林深水街区、底部巨兽遗迹及潮涌沉城等归并要求。 |
