@@ -1,6 +1,15 @@
 package dev.riftstrata.world.riftlife;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.phys.Vec3;
+import net.minecraft.tags.FluidTags;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraftforge.registries.ForgeRegistries;
+import java.util.Optional;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
@@ -19,6 +28,10 @@ import software.bernie.geckolib.util.GeckoLibUtil;
 
 public final class StarDeer extends PathfinderMob implements GeoEntity {
     private static final EntityDataAccessor<Boolean> GRAZING=SynchedEntityData.defineId(StarDeer.class,EntityDataSerializers.BOOLEAN);
+    private static final EntityDataAccessor<Long> DRINK_START=SynchedEntityData.defineId(StarDeer.class,EntityDataSerializers.LONG);
+    private static final RawAnimation DRINK=RawAnimation.begin().thenPlayAndHold("drink");
+    private static final RawAnimation LEAP=RawAnimation.begin().thenLoop("leap");
+    private int flightDelay;
     private final AnimatableInstanceCache animations = GeckoLibUtil.createInstanceCache(this);
     private static final RawAnimation IDLE = RawAnimation.begin().thenLoop("idle");
     private static final RawAnimation WALK = RawAnimation.begin().thenLoop("walk");
@@ -40,6 +53,7 @@ public final class StarDeer extends PathfinderMob implements GeoEntity {
     @Override protected void defineSynchedData() {
         super.defineSynchedData();
         entityData.define(GRAZING,false);
+        entityData.define(DRINK_START,-1L);
     }
 
     @Override protected void registerGoals() {
@@ -48,10 +62,123 @@ public final class StarDeer extends PathfinderMob implements GeoEntity {
         goalSelector.addGoal(2, new AvoidEntityGoal<>(this, Player.class,
                 entity -> entity instanceof Player player && !player.isCrouching() && !player.isCreative() && !player.isSpectator(), 7F, 1.15, 1.42,
                 player -> true));
+        goalSelector.addGoal(1, new AvoidEntityGoal<>(this, RiftHound.class, 10F, 1.20, 1.42));
+        goalSelector.addGoal(3, new DrinkAtBank());
         goalSelector.addGoal(3, new GrazeOnMoss());
         goalSelector.addGoal(4, new WaterAvoidingRandomStrollGoal(this, .66));
         goalSelector.addGoal(5, new LookAtPlayerGoal(this, Player.class, 9F));
         goalSelector.addGoal(6, new RandomLookAroundGoal(this));
+    }
+
+    /** Local predator interface: no targets are acquired by the deer. */
+    public boolean separatedFromHerd() {
+        return level().getEntitiesOfClass(StarDeer.class,getBoundingBox().inflate(8,3,8),
+                other->other!=this && other.isAlive()).isEmpty();
+    }
+
+    private boolean threatened() {
+        return level().getNearestPlayer(getX(),getY(),getZ(),7,
+            e->e instanceof Player p && p.isAlive() && !p.isCreative() && !p.isSpectator()
+                && !p.isCrouching() && hasLineOfSight(p))!=null
+            || !level().getEntitiesOfClass(RiftHound.class,getBoundingBox().inflate(10,3,10),
+                h->h.isAlive()&&hasLineOfSight(h)).isEmpty();
+    }
+
+    /** Authored perch at left lower antler fork, transformed by the drink pose and body yaw. */
+    public Optional<Vec3> butterflyPerchSignal() {
+        if (!isAlive() || hurtTime>0 || !onGround() || isInWaterOrBubble()
+                || getDeltaMovement().horizontalDistanceSqr()>.015 || entityData.get(GRAZING)
+                || flightDelay>0 || Math.abs(net.minecraft.util.Mth.wrapDegrees(getYHeadRot()-yBodyRot))>9) return Optional.empty();
+        long start=entityData.get(DRINK_START);
+        double age=start<0?0:Math.max(0,level().getGameTime()-start);
+        double dip=start<0?0:Math.min(1,Math.min(age/9,Math.max(0,(40-age)/9)));
+        double a=Math.toRadians(-65*dip);
+        // Local authored point (0,33,-10), relative to neck pivot (0,20,-6).
+        double dy=13*Math.cos(a)+4*Math.sin(a);
+        double dz=13*Math.sin(a)-4*Math.cos(a);
+        Vec3 model=new Vec3(0,(20+dy)/16.0,(6-dz)/16.0);
+        return Optional.of(position().add(model.yRot((float)Math.toRadians(-getYHeadRot()))));
+    }
+
+    private void accent(String cue,float volume) {
+        SoundEvent sound=ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("riftstrata","rift.star_deer."+cue));
+        if(sound!=null)playSound(sound,volume,.94f+getRandom().nextFloat()*.12f);
+    }
+
+    @Override protected void playStepSound(BlockPos pos,net.minecraft.world.level.block.state.BlockState state){
+        if(!level().isClientSide)accent("hoof",.34f);
+    }
+
+    @Override protected SoundEvent getHurtSound(net.minecraft.world.damagesource.DamageSource source){
+        return ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("riftstrata","rift.star_deer.hurt"));
+    }
+    @Override protected SoundEvent getDeathSound(){
+        return ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("riftstrata","rift.star_deer.death"));
+    }
+
+    @Override protected void customServerAiStep() {
+        super.customServerAiStep();
+        if(!(level() instanceof ServerLevel server))return;
+        if(flightDelay>0){
+            // Permit butterflies to detach before a normal jump, never jump blindly at the void.
+            if(--flightDelay==16 && onGround() && !getNavigation().isDone()) {
+                var path=getNavigation().getPath();
+                if(path!=null && !path.isDone()){
+                    BlockPos next=path.getNextNodePos();
+                    if(server.hasChunkAt(next)&&server.getBlockState(next.below()).isFaceSturdy(server,next.below(),Direction.UP)) getJumpControl().jump();
+                }
+            }
+        } else if(tickCount%12==Math.floorMod(getId(),12) && onGround() && !getNavigation().isDone()
+                && getDeltaMovement().horizontalDistanceSqr()>.015
+                && !server.getEntitiesOfClass(RiftHound.class,getBoundingBox().inflate(7,3,7),
+                    h->h.isAlive()&&hasLineOfSight(h)).isEmpty()) flightDelay=20;
+        if(onGround() && getDeltaMovement().horizontalDistanceSqr()>.012 && tickCount%10==0){
+            server.sendParticles(ParticleTypes.END_ROD,getX(),getY()+.08,getZ(),1,.16,.025,.16,.005);
+        }
+    }
+    private final class DrinkAtBank extends Goal {
+        private BlockPos bank;
+        private long next, started;
+        DrinkAtBank(){setFlags(java.util.EnumSet.of(Flag.MOVE,Flag.LOOK));}
+        private boolean safe(){return onGround()&&!isInWaterOrBubble()&&!threatened();}
+        @Override public boolean canUse(){
+            long now=level().getGameTime();
+            if(now<next)return false;
+            next=now+90+Math.floorMod(getId(),19);
+            if(!safe())return false;
+            BlockPos feet=blockPosition();
+            if(!level().hasChunkAt(feet)||!level().getBlockState(feet.below()).is(Blocks.MOSS_BLOCK))return false;
+            for(Direction d:Direction.Plane.HORIZONTAL){
+                BlockPos water=feet.relative(d), below=water.below();
+                if(level().hasChunkAt(water) && level().getFluidState(water).is(FluidTags.WATER)
+                        && level().getBlockState(below).isFaceSturdy(level(),below,Direction.UP)){
+                    bank=water;return true;
+                }
+            }
+            return false;
+        }
+        @Override public void start(){
+            started=level().getGameTime(); getNavigation().stop();
+            float yaw=(float)Math.toDegrees(Math.atan2(bank.getZ()+.5-getZ(),bank.getX()+.5-getX()))-90;
+            setYRot(yaw);setYBodyRot(yaw);setYHeadRot(yaw);
+            entityData.set(DRINK_START,started);
+        }
+        @Override public boolean canContinueToUse(){
+            return bank!=null && level().getGameTime()-started<40 && level().hasChunkAt(bank)
+                 && level().getFluidState(bank).is(FluidTags.WATER) && safe();
+        }
+        @Override public void tick(){
+            if(!(level() instanceof ServerLevel server))return;
+            long age=level().getGameTime()-started;
+            if(age==12||age==24){
+                accent("drink",.36f);
+                server.sendParticles(ParticleTypes.SPLASH,bank.getX()+.5,bank.getY()+.85,bank.getZ()+.5,2,.08,.02,.08,.01);
+                server.sendParticles(ParticleTypes.END_ROD,bank.getX()+.5,bank.getY()+.9,bank.getZ()+.5,1,.10,.01,.10,.001);
+            }
+            if(age==31)accent("antler",.22f);
+        }
+        @Override public boolean requiresUpdateEveryTick(){return true;}
+        @Override public void stop(){bank=null;entityData.set(DRINK_START,-1L);}
     }
 
     /** Optional flavor: the moss under the animal is never consumed or replaced. */
@@ -108,7 +235,7 @@ public final class StarDeer extends PathfinderMob implements GeoEntity {
                 return state.setAndContinue(reaction);
             }
             state.getController().transitionLength(3);
-            return state.setAndContinue(entityData.get(GRAZING) ? GRAZE : !state.isMoving() ? IDLE : getDeltaMovement().horizontalDistanceSqr() > .071 ? FLEE : WALK);
+            return state.setAndContinue(entityData.get(DRINK_START)>=0 ? DRINK : entityData.get(GRAZING) ? GRAZE : !onGround() ? LEAP : !state.isMoving() ? IDLE : getDeltaMovement().horizontalDistanceSqr() > .071 ? FLEE : WALK);
         }));
     }
     @Override public AnimatableInstanceCache getAnimatableInstanceCache() { return animations; }

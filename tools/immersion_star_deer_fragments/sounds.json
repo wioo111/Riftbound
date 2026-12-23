@@ -1,0 +1,47 @@
+{
+  "rift.star_deer.hoof": {
+    "subtitle": "subtitles.riftstrata.rift.star_deer.hoof",
+    "sounds": [
+      {
+        "name": "riftstrata:riftlife/star_deer/hoof",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "rift.star_deer.drink": {
+    "subtitle": "subtitles.riftstrata.rift.star_deer.drink",
+    "sounds": [
+      {
+        "name": "riftstrata:riftlife/star_deer/drink",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "rift.star_deer.antler": {
+    "subtitle": "subtitles.riftstrata.rift.star_deer.antler",
+    "sounds": [
+      {
+        "name": "riftstrata:riftlife/star_deer/antler",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "rift.star_deer.hurt": {
+    "subtitle": "subtitles.riftstrata.rift.star_deer.hurt",
+    "sounds": [
+      {
+        "name": "riftstrata:riftlife/star_deer/hurt",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "rift.star_deer.death": {
+    "subtitle": "subtitles.riftstrata.rift.star_deer.death",
+    "sounds": [
+      {
+        "name": "riftstrata:riftlife/star_deer/death",
+        "attenuation_distance": 12
+      }
+    ]
+  }
+}
