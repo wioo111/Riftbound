@@ -1,0 +1,50 @@
+[
+  {
+    "name": "WaterCold.java",
+    "originalSHA256": "77778562d7d6ddf0dc2af6b67f5c6d53f757acdbae740d92005c70b2047317ec",
+    "archiveSHA256": "77778562d7d6ddf0dc2af6b67f5c6d53f757acdbae740d92005c70b2047317ec",
+    "workspacePathRedaction": false
+  },
+  {
+    "name": "actual.raw.log",
+    "originalSHA256": "69a7a750e9cee603d7093c7cb3ea985573f5533369aa7fa9b51dfbcfdcc1132b",
+    "archiveSHA256": "64db2c7703670be71c56345fed39ed618b7b6384d55a88cff345d79b057f5cb8",
+    "workspacePathRedaction": true
+  },
+  {
+    "name": "receipt.json",
+    "originalSHA256": "db78c5a99211090cff5d9a70b213e86e9af1732e658fc1b4dc065e4e11a85e4e",
+    "archiveSHA256": "db78c5a99211090cff5d9a70b213e86e9af1732e658fc1b4dc065e4e11a85e4e",
+    "workspacePathRedaction": false
+  },
+  {
+    "name": "archive.py",
+    "originalSHA256": "d8f033fc9b92b6ea35b5308774eca9582c5916c948d03f5f722174a282cdf91d",
+    "archiveSHA256": "d8f033fc9b92b6ea35b5308774eca9582c5916c948d03f5f722174a282cdf91d",
+    "workspacePathRedaction": false
+  },
+  {
+    "name": "compile.log",
+    "originalSHA256": "79dec2e1a8633d160a6cf8e553b934794a0607645169bc8d6a759d0c702d3058",
+    "archiveSHA256": "79dec2e1a8633d160a6cf8e553b934794a0607645169bc8d6a759d0c702d3058",
+    "workspacePathRedaction": false
+  },
+  {
+    "name": "remap.log",
+    "originalSHA256": "29b068cba0b3ff249b6cb74c3faf7cd35e3ba08e7127374f4e122cd5f4ed9429",
+    "archiveSHA256": "fe122d6057678a35ac43fb05a6178ee37f4a92b5530eeda1ae1d3054a73a1abd",
+    "workspacePathRedaction": true
+  },
+  {
+    "name": "run.py",
+    "originalSHA256": "4f63ab4b7af946466901d94c22d5822ea3932c7127804fc1d8d351ef298d672a",
+    "archiveSHA256": "4f63ab4b7af946466901d94c22d5822ea3932c7127804fc1d8d351ef298d672a",
+    "workspacePathRedaction": false
+  },
+  {
+    "name": "build.sh",
+    "originalSHA256": "63073bd7412eec7af7f90859b817a1f91bf166e6c1bb4656835660b157a2e12e",
+    "archiveSHA256": "63073bd7412eec7af7f90859b817a1f91bf166e6c1bb4656835660b157a2e12e",
+    "workspacePathRedaction": false
+  }
+]
