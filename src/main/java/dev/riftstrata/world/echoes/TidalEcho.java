@@ -39,6 +39,7 @@ public final class TidalEcho {
     private static final String TRENCH_LIVING = "riftstrata:abyss/trench_living", THERMAL_LIVING = "riftstrata:abyss/thermal_living";
     private static final String TRENCH_WRECK_POCKET="riftstrata:abyss/trench_living_wreck_pocket";
     private static final BlockPos TEMPLATE_CORE = new BlockPos(25, 13, 6);
+    private static final BlockPos TEMPLATE_UPPER_WATER = new BlockPos(25, 42, 6);
     private static final BlockPos TEMPLATE_GAP = new BlockPos(25, 13, 8);
     private static final BlockPos FRAME_FINGERPRINT = new BlockPos(25, 13, 4);
     private static final int MAX = 8, POLL = 20, PULSE = 100;
@@ -77,6 +78,7 @@ public final class TidalEcho {
             var entry = it.next();
             var pos = entry.getKey();
             var period = entry.getValue();
+            BlockPos upperWater = null;
             var step = TidalEchoClock.check(now, period.expiry(), period.active(), TidalEchoClock.Core.UNLOADED, period.inactiveSince());
             if (step != TidalEchoClock.Step.STOP) {
                 var chunk = level.getChunkSource().getChunkNow(pos.getX() >> 4, pos.getZ() >> 4);
@@ -105,9 +107,10 @@ public final class TidalEcho {
                 if (step == TidalEchoClock.Step.START || ongoingPulse) {
                     var site = naturalCoreForGap(level, gap);
                     var action = TidalEchoClock.effect(pos.equals(site.core()), site.unavailable());
+                    upperWater = site.upperWater();
                     if (action == TidalEchoClock.Effect.WAIT) continue; // Keep the original finite deadline.
                     if (action == TidalEchoClock.Effect.DROP) step = TidalEchoClock.Step.STOP;
-                    else if (ongoingPulse) pulse(level, pos);
+                    else if (ongoingPulse) pulse(level, pos, site.upperWater());
                 }
             }
             if (step == TidalEchoClock.Step.STOP) {
@@ -116,21 +119,21 @@ public final class TidalEcho {
             } else if (step == TidalEchoClock.Step.START) {
                 entry.setValue(new Period(now + TidalEchoClock.ACTIVE, true, period.gap()));
                 changed = true;
-                pulse(level, pos);
+                pulse(level, pos, upperWater);
             }
         }
         if (changed) data.setDirty();
     }
 
-    private static void pulse(ServerLevel level, BlockPos pos) {
+    private static void pulse(ServerLevel level, BlockPos pos, BlockPos upperWater) {
         level.sendParticles(ParticleTypes.BUBBLE, pos.getX() + .5, pos.getY() + .6, pos.getZ() + .5, 8, .8, .55, .8, .02);
         level.playSound(null, pos, SoundEvents.BUBBLE_COLUMN_UPWARDS_AMBIENT, SoundSource.AMBIENT, .75f, .7f);
-        SchoolingCurrent.nudge(level, pos, 5, 2.0, .09, .95);
+        SchoolingCurrent.nudgeRestored(level, pos, upperWater);
     }
 
-    private record NaturalSite(BlockPos core, boolean unavailable) {
-        static final NaturalSite UNAVAILABLE = new NaturalSite(null, true);
-        static final NaturalSite MISMATCH = new NaturalSite(null, false);
+    private record NaturalSite(BlockPos core, boolean unavailable, BlockPos upperWater) {
+        static final NaturalSite UNAVAILABLE = new NaturalSite(null, true, null);
+        static final NaturalSite MISMATCH = new NaturalSite(null, false, null);
     }
 
     private static NaturalSite naturalCoreForGap(ServerLevel level, BlockPos placed) {
@@ -166,7 +169,14 @@ public final class TidalEcho {
             var frameChunk = chunks.getChunkNow(footprint.getX() >> 4, footprint.getZ() >> 4);
             if (!chunk.getBlockState(placed.below()).is(Blocks.SHROOMLIGHT)) knownCanonicalMismatch = true;
             else if (frameChunk == null) unavailable = true;
-            else if (frameChunk.getBlockState(footprint).is(Blocks.PRISMARINE)) return new NaturalSite(core, false);
+            else if (frameChunk.getBlockState(footprint).is(Blocks.PRISMARINE)) {
+                BlockPos upper = LoadedTemplateAnchor.world(piece, TEMPLATE_UPPER_WATER);
+                // Bound the aperture to this exact recognized natural piece and its submerged section.
+                if (!box.isInside(upper) || !box.isInside(upper.offset(-1, 0, -1))
+                        || !box.isInside(upper.offset(1, 1, 1))
+                        || upper.getY() + 1 >= level.getSeaLevel()) upper = null;
+                return new NaturalSite(core, false, upper);
+            }
             else knownCanonicalMismatch = true;
         }
         return TidalEchoClock.deferOrigin(unavailable, knownCanonicalMismatch)
