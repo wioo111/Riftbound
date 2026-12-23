@@ -151,36 +151,44 @@ def distinctive_rig(g, species, h):
             b("arm_"+side,(x-1,10,-4),(3,11,4),3,(7,0,sign*-7))
             b("hand_"+side,(x-1,6,-6),(3,6,4),0,(7,0,sign*6))
             b("hand_"+side,(x-1,4,-6),(1,4,3),1)
-            lx=sign*2
-            b("leg_"+side,(lx-1,10,-1),(2,7,3),0,(-14,0,sign*8))
-            b("leg_"+side,(lx-1,3,0),(2,8,2),3,(10,0,sign*-8))
-            b("leg_"+side,(lx-1,0,-3),(2,3,4),2)
+            # Narrow angular hocks open into an animal stance. Finish both
+            # shoes flat on ground, splayed around individual ankle pivots.
+            leg="leg_"+side
+            b(leg,(sign*4.0-1,8.5,-.5),(2,8,3),0,(-7,0,sign*13))
+            g.bones[leg]["cubes"][-1]["pivot"]=[sign*4.0,8.5,1]
+            b(leg,(sign*5.8-1,2,1),(2,8,2),3,(7,0,sign*14))
+            g.bones[leg]["cubes"][-1]["pivot"]=[sign*5.8,2,2]
+            b(leg,(sign*5.8-1.5,0,-2),(3,3,5),2,(0,-sign*22,0))
+            g.bones[leg]["cubes"][-1]["pivot"]=[sign*5.8,1.5,2]
             b("head",(sign*3-1,32,-9),(2,2,1),2)
             b("head",(sign*3-1,32,-10),(1,1,1),4)
             name="antler_"+str(int(sign>0))
             j(name,(sign*3,34,-3),"head")
-            b(name,(sign*4-1,34,-4),(2,6,2),1,(0,0,-sign*25))
-            b(name,(sign*7-1,38,-4),(2,5,2),1,(-17,0,-sign*29))
-            b(name,(sign*6-1,37,-6),(1,4,2),1,(35,0,sign*19))
+            # Short overlapping voxels create an uninterrupted branch
+            # silhouette in each viewing direction (including the rear).
+            for x,y,z in ((3.1,34,-3),(4.3,36,-3.1),(5.6,38,-3.6),
+                          (6.7,40,-3.3),(7.7,42,-2.9),(8.6,44,-2.7)):
+                b(name,(sign*x-1,y-.6,z-1),(2,3,2),1)
+            for twig in (((5.45,39,-4.0),(5.10,40.1,-4.6),(4.95,41.25,-5.2),(4.75,42.4,-5.8)),
+                         ((7.9,42,-2.65),(8.55,42.5,-2.15),(9.25,43,-1.65),(9.95,43.45,-1.1))):
+                for x,y,z in twig:b(name,(sign*x-.5,y-.5,z-.5),(1,2,1),1)
     elif species=="wraith":
-        # Empty leg anchors preserve old animation references. Single trailing ribbon.
-        veil("body",(-5,13,-3),(10,11,6),0,218)
-        veil("body",(-4,10,-2),(8,5,5),3,172,(-20,0,0))
-        veil("head",(-5,23,-4),(10,7,8),0,233)
-        veil("head",(-4,24,-5),(8,5,1),2,221)
-        veil("head",(-3,26,-6),(2,1,1),4,242)
-        veil("head",(1,26,-6),(2,1,1),4,242)
-        veil("mark",(-3,16,-5),(6,2,1),1,164)
-        for sign,side in ((-1,"l"),(1,"r")):
-            x=sign*6
-            veil("arm_"+side,(x-2,15,-1),(4,9,4),3,180,(2,0,sign*25))
-            veil("hand_"+side,(x-1,13,-6),(3,3,5),1,151,(23,0,sign*15))
-        tail=(((-3,8,2),(6,5,7),161),((-2,6,7),(5,4,6),113),
-              ((-1,5,11),(4,3,6),77),((0,4,15),(2,2,6),48),((1,3,19),(1,1,4),29))
+        # A single candle-flame silhouette and one taper, with no visible limbs,
+        # separate head or mask. Legacy skeletal anchors remain for old tracks.
+        veil("body",(-4,11,-4),(8,13,8),0,219)
+        veil("body",(-5,14,-3),(10,8,7),3,189)
+        veil("body",(-3,21,-3),(6,6,6),0,213)
+        veil("body",(-2,26,-2),(4,3,5),3,159)
+        veil("body",(-3,8,-2),(6,8,6),0,190,(-9,0,0))
+        veil("body",(-2,6,0),(5,6,6),3,157,(-10,0,0))
+        veil("mark",(-3,18,-5),(2,2,1),4,228)
+        veil("mark",(1,18,-5),(2,2,1),4,228)
+        tail=(((-3,7,2),(6,6,7),163),((-2,6,6),(5,5,7),116),
+              ((-1,5,10),(4,4,7),81),((0,4,14),(3,3,7),52),((1,3,18),(2,2,6),29))
         parent="body"
         for i,(origin,size,alpha) in enumerate(tail):
             name=f"vapour_{i}"; j(name,(origin[0]+size[0]/2,origin[1]+1,origin[2]),parent)
-            veil(name,origin,size,3,alpha,(10,0,i*3));parent=name
+            veil(name,origin,size,3,alpha,(8,0,i*2));parent=name
     elif species=="coffin_revenant":
         b("body",(-4,10,-2),(8,10,5),0)
         b("body",(-3,10,-3),(6,4,2),2)
@@ -323,6 +331,20 @@ def rig_for(identifier,palette,h,windup):
     g.clip("hurt",9,(r("body",{0:ZERO,2:[-14,0,12],9:ZERO}), *hurt_extra))
     g.clip("death",19,(r("root",{0:ZERO,8:[-8,0,-25],19:[0,0,-84]}),
                        p("root",{0:ZERO,12:[0,-2,0],19:[0,2,0]}), *death_extra))
+    # Re-anchor the two remodeled visual corpses to y=0; exact old death
+    # angle, end time, gameplay and all other body tracks remain intact.
+    settle_y={
+        "wendigo":[0.0, 0.6407, 0.8569, 1.0647, 1.2684, 1.3509, 1.3158, 1.1775, 1.4389, 1.5664, 1.6067, 2.092, 2.2689, 3.2177, 4.1982, 4.7697, 5.3411, 4.8937, 5.4575, 6.0289],
+        "wraith":[0.0, -0.1667, -0.3333, -0.5, -0.6667, -0.8333, -1.0, -1.1667, -1.3333, -1.5, -1.6667, -1.4572, -1.5341, -0.7851, -0.0003, 0.5712, 1.1426, 1.7091, 2.3333, 2.9047],
+    }.get(identifier)
+    if settle_y:
+        g.clips["death"]["bones"]["root"]["position"]={str(t/20):[0,y,0] for t,y in enumerate(settle_y)}
+    if floating:
+        # Shape the whole ghost and ripple its taper during each existing telegraph.
+        for clip,end,crest in (("listen",windup,windup-1),("action",18,5)):
+            g.clips[clip]["bones"]["body"]["scale"]={"0.0":[1,1,1],str(crest/20):[1.13,.93,1.09],str(end/20):[1,1,1]}
+            g.clips[clip]["bones"]["vapour_1"]={"rotation":{"0.0":ZERO,str(crest/20):[7,-9,3],str(end/20):ZERO}}
+            g.clips[clip]["bones"]["vapour_3"]={"rotation":{"0.0":ZERO,str(crest/20):[-7,9,-3],str(end/20):ZERO}}
     if identifier=="shriek_wraith":
         # The attack key shows an opening mouth; the original animation lengths stay unchanged.
         jaw=g.bones["head"]
