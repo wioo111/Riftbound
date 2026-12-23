@@ -30,7 +30,7 @@ final class AbyssSharkEcology {
             return state.getCollisionShape(world,at,ctx).clip(a,b,at)!=null?Boolean.FALSE:null;
         },world->Boolean.TRUE);
     }
-    private void clear(){
+    void clear(){
         for(Flee f:fled)stop(f);
         fled.clear();
     }
@@ -43,6 +43,7 @@ final class AbyssSharkEcology {
             while(it.hasNext()){
                 Flee f=it.next();
                 if(!f.fish.isAlive()||!f.fish.isInWater()||f.fish.level()!=level||shark.distanceToSqr(f.fish)>100
+                    ||f.fish.isNoAi()||f.fish.isLeashed()||f.fish.hasCustomName()||f.fish.getTarget()!=null||f.fish.hurtTime>0
                     ||f.fish.getNavigation().getPath()!=f.path||now>=f.until){
                     stop(f);it.remove();
                 }

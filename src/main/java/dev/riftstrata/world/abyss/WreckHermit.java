@@ -52,7 +52,7 @@ public final class WreckHermit extends WaterAnimal implements GeoEntity {
     private Player opponent;
     private Vec3 step = Vec3.ZERO;
     private int ticks, guardAt, snapAt, nextThreat, nextTrace, nextShellSound;
-    private boolean shark;
+    private boolean shark, scaleChosen;
 
     public int shellVariant() { return Math.floorMod(getUUID().getMostSignificantBits(), 6); }
     public float bodyScale() { return entityData == null || !entityData.hasItem(SIZE) ? 1F : entityData.get(SIZE); }
@@ -89,13 +89,16 @@ public final class WreckHermit extends WaterAnimal implements GeoEntity {
     @Override public void addAdditionalSaveData(CompoundTag tag) {
         super.addAdditionalSaveData(tag);
         if (home != null) tag.putLong("WreckHome", home.asLong());
-        tag.putFloat("HermitScale", bodyScale());
+        if(scaleChosen) tag.putFloat("HermitScale",bodyScale());
+        else tag.remove("HermitScale");
     }
 
     @Override public void readAdditionalSaveData(CompoundTag tag) {
         super.readAdditionalSaveData(tag);
         if (tag.contains("WreckHome", 4)) home = BlockPos.of(tag.getLong("WreckHome"));
-        if (tag.contains("HermitScale", 5)) entityData.set(SIZE, Math.max(.9F,Math.min(1.1F,tag.getFloat("HermitScale"))));
+        float saved = tag.getFloat("HermitScale");
+        scaleChosen = tag.contains("HermitScale", 5) && Float.isFinite(saved);
+        entityData.set(SIZE,scaleChosen ? Math.max(.9F,Math.min(1.1F,saved)) : 1F);
     }
 
     private void phase(int next, int duration) {
@@ -128,7 +131,8 @@ public final class WreckHermit extends WaterAnimal implements GeoEntity {
     @Override protected void customServerAiStep() {
         super.customServerAiStep();
         if (home == null) home = blockPosition();
-        if (tickCount == 1 && bodyScale() == 1F) {
+        if (!scaleChosen) {
+            scaleChosen=true; // even a collision-safe 1.0 fallback is a stable choice
             float scale = .9F + .2F * Math.floorMod(getUUID().getLeastSignificantBits(),1001)/1000F;
             AABB box = EntityDimensions.scalable(.82F*scale,.64F*scale).makeBoundingBox(position());
             if (loaded(box) && level().noCollision(this,box)) entityData.set(SIZE,scale);
@@ -137,6 +141,7 @@ public final class WreckHermit extends WaterAnimal implements GeoEntity {
             if (entityData.get(PHASE) != OPEN) phase(OPEN, 0);
             opponent = null;
             step = Vec3.ZERO;
+            shark=false;nextThreat=tickCount;
             return;
         }
         int stage = entityData.get(PHASE);
@@ -145,7 +150,7 @@ public final class WreckHermit extends WaterAnimal implements GeoEntity {
             shark = AbyssStalker.threatNear(this, 7);
         }
         // Only ordinary locomotion is interrupted: preserve all original attack and shield stages.
-        if (shark && (stage==OPEN || stage==PEEK || stage==DASH || stage==HIDE)) {
+        if (shark && (stage==OPEN || stage==PEEK || stage==DASH || stage==HIDE || stage==EMERGE&&!usableOpponent(opponent))) {
             phase(SHARK_HIDE, 0); opponent=null; shellClack(); return;
         }
         if (stage==SHARK_HIDE) {
@@ -236,8 +241,11 @@ public final class WreckHermit extends WaterAnimal implements GeoEntity {
     }
 
     private boolean loaded(AABB box) {
+        double maxX=box.maxX-1e-5,maxZ=box.maxZ-1e-5;
         return level().hasChunkAt(BlockPos.containing(box.minX,box.minY,box.minZ))
-            && level().hasChunkAt(BlockPos.containing(box.maxX-1e-5,box.maxY,box.maxZ-1e-5));
+            && level().hasChunkAt(BlockPos.containing(box.minX,box.minY,maxZ))
+            && level().hasChunkAt(BlockPos.containing(maxX,box.minY,box.minZ))
+            && level().hasChunkAt(BlockPos.containing(maxX,box.minY,maxZ));
     }
 
     private boolean walkable(Vec3 destination) {

@@ -85,6 +85,15 @@ public final class AbyssStalker extends WaterAnimal implements Enemy, GeoEntity 
         if(tickCount%12==0 && isInWater() && openWater(position()))lastDeep=position();
         ecology.tick(this);
     }
+    @Override public void die(DamageSource damage) {
+        boolean firstDeath = !dead;
+        super.die(damage);
+        if(firstDeath && dead && level() instanceof ServerLevel) ecology.clear();
+    }
+    @Override public void onRemovedFromWorld() {
+        if(level() instanceof ServerLevel) ecology.clear();
+        super.onRemovedFromWorld();
+    }
     private final class ShallowTurn extends Goal {
         private Vec3 dest;
         private long deadline,next;
