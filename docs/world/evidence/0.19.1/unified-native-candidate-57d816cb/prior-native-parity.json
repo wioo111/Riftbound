@@ -1,0 +1,29 @@
+{
+  "current_sha256": "7504f7fe19d8858cc70d8f6c0cad4f69af429774e8e202f1670cb16864a319fb",
+  "prior_gui_qa_sha256": "2128b533e91768918fa590d74ff2ec23d9f9769450291afa8d299ae7d4adf4bc",
+  "members": 2181,
+  "classes": 628,
+  "byte_equal": 2178,
+  "differences": {
+    "assets/riftstrata/lang/en_us.json": {
+      "full_sha256": "adf252a9991e936203ffbc22461abfede9e92912b966ede116a3da8b9a990536",
+      "prior_sha256": "c8379c33f30a836fa5e61006b25212d1d5175e18067bbb2fa86473caf09a7c67",
+      "equal_json_values": true,
+      "same_key_order": false
+    },
+    "assets/riftstrata/lang/zh_cn.json": {
+      "full_sha256": "d846f99a759f5e20018a44fa001c58207f78ad2c9bd4b90375b8667d2aaf48d3",
+      "prior_sha256": "5b9c0d02672d83aad053b2ae5d5f954fa936f718814e5b2ca34b6f08e36fb93b",
+      "equal_json_values": true,
+      "same_key_order": false
+    },
+    "assets/riftstrata/sounds.json": {
+      "full_sha256": "dbff6d019efeb0294ed7bfa1f1021cfdb3af0af344093fef163e0b725260a466",
+      "prior_sha256": "ec61d43dc415bad1b3c41caec04a1f401bc81d5c6f8e2b857cf1b07444ee695c",
+      "equal_json_values": true,
+      "same_key_order": false
+    }
+  },
+  "CRC": "both pass",
+  "scope": "Actual complete full-source compile; prior native tests on independent QA assembly. Byte-equivalence including every class, all resources except three JSON whose values match; still need current complete jar direct launch before release."
+}
