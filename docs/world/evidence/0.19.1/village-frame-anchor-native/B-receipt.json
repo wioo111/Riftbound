@@ -1,0 +1,10 @@
+{
+  "arm": "B",
+  "exit": 0,
+  "eof": true,
+  "failure": null,
+  "candidate": "23b9a7892b1ac8d78bf019db8985c467bee71d268901d62904ac3ba12ab0d55c",
+  "raw": "abb7aa38cee23517c275b54dbc533093fc0e6d1663041490857b65103e921d15",
+  "four_dims": true,
+  "warning_same_coord": 0
+}

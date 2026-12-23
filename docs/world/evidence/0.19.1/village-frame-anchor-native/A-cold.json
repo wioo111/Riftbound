@@ -1,0 +1,55 @@
+{
+  "seed": 2029,
+  "full": 12,
+  "structure": {
+    "references": 0,
+    "ChunkZ": -119,
+    "id": "riftstrata:long_night/declining_village",
+    "Children": [
+      {
+        "BB": [
+          185,
+          94,
+          -1904,
+          208,
+          111,
+          -1871
+        ],
+        "PosZ": -1904,
+        "PosX": 208,
+        "pool_element": {
+          "location": "riftstrata:long_night/declining_village",
+          "processors": "minecraft:empty",
+          "projection": "rigid",
+          "element_type": "minecraft:single_pool_element"
+        },
+        "PosY": 94,
+        "rotation": "CLOCKWISE_90",
+        "id": "minecraft:jigsaw",
+        "GD": 0,
+        "O": -1,
+        "ground_level_delta": 1,
+        "junctions": []
+      }
+    ],
+    "ChunkX": 13
+  },
+  "art": {
+    "id": "minecraft:item_frame",
+    "TileX": 193,
+    "TileY": 101,
+    "TileZ": -1886,
+    "Pos": [
+      193.5,
+      101.5,
+      -1885.96875
+    ],
+    "Facing": 3,
+    "Item": null,
+    "Invisible": 0,
+    "Fixed": 0
+  },
+  "backing": "minecraft:oak_planks",
+  "forced": 0,
+  "warning": 1
+}
