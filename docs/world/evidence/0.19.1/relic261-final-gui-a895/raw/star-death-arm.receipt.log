@@ -1,0 +1,39 @@
+click 503 319
+wait .55
+move 761 319
+wait .6
+shot abyssal-focus-crafting-result-normal
+down Shift_L
+wait 1.5
+shot abyssal-focus-crafting-result-shift
+up Shift_L
+key Escape
+wait .4
+key slash
+wait .25
+paste gamerule keepInventory true
+key Return
+wait .4
+key slash
+wait .25
+paste spawnpoint @s 50 200 52
+key Return
+wait .4
+key slash
+wait .25
+paste item replace entity @s weapon.offhand with riftstrata:star_fragment
+key Return
+wait .4
+key slash
+wait .25
+paste attribute @s minecraft:generic.max_health get
+key Return
+wait .4
+shot star-equipped-before-death
+key slash
+wait .3
+paste kill @s
+key Return
+wait 1.2
+shot star-actual-death
+

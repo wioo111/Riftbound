@@ -1,0 +1,36 @@
+key slash
+wait .25
+paste say QA STAR inside Nether
+key Return
+wait .65
+key slash
+wait .25
+paste attribute @s minecraft:generic.max_health get
+key Return
+wait .65
+shot star-nether-attribute
+key slash
+wait .25
+paste execute in minecraft:overworld run tp @s 50.5 200 52.5
+key Return
+wait .65
+wait 8
+key slash
+wait .25
+paste attribute @s minecraft:generic.max_health get
+key Return
+wait .65
+shot star-return-attribute
+key slash
+wait .25
+paste function guiseq:qa256_grid
+key Return
+wait .65
+key Escape
+wait .7
+click 585 324
+wait .6
+click 560 276
+wait .6
+shot scale-options-native
+

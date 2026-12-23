@@ -1,0 +1,23 @@
+{
+  "lost-village-low.pcm": {
+    "sha256": "d98a25a810604bc2cd56e18e50191cdc2afe81e10154c35e5772b69bf583d6d4",
+    "seconds": 12.445578231292517,
+    "nonzero": 86817,
+    "peak": 40,
+    "rms": 1.9755474296756481
+  },
+  "lost-village-mute-confirm.pcm": {
+    "sha256": "771bae4a992a8332cea9f6fabfc32e27ae50c168b26f1d2cc5caf04a66b141f4",
+    "seconds": 11.642267573696145,
+    "nonzero": 0,
+    "peak": 0,
+    "rms": 0.0
+  },
+  "lost-village-mute.pcm": {
+    "sha256": "a7181c5ca7e2148db19611fb5445e613d6fe7d1140db35a9eae12b73a48399df",
+    "seconds": 11.913174603174603,
+    "nonzero": 0,
+    "peak": 0,
+    "rms": 0.0
+  }
+}

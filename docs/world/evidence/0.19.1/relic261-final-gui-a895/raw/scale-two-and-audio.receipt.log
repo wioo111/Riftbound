@@ -1,0 +1,22 @@
+move 792 378
+wait .65
+shot s2-drowned-normal
+down Shift_L
+wait 1.5
+shot s2-drowned-shift
+up Shift_L
+move 937 378
+wait .65
+shot s2-lamp-normal
+down Shift_L
+wait 1.5
+shot s2-lamp-shift
+up Shift_L
+key e
+wait .5
+key Escape
+wait .5
+click 535 409
+wait .6
+shot s2-options-before-audio
+

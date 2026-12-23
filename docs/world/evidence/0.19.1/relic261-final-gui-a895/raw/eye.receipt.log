@@ -1,0 +1,38 @@
+key slash
+wait .45
+paste function guiseq:qa256_eye
+key Return
+wait .8
+
+key 4
+key f
+wait .55
+shot relic261-en_us-s1-eye-standing
+down Shift_L
+wait .22
+shot relic261-en_us-s1-eye-crouch-0
+wait .26
+shot relic261-en_us-s1-eye-crouch-1
+wait .26
+shot relic261-en_us-s1-eye-crouch-2
+wait .26
+shot relic261-en_us-s1-eye-crouch-3
+wait .26
+shot relic261-en_us-s1-eye-crouch-4
+wait .26
+shot relic261-en_us-s1-eye-crouch-5
+wait .26
+shot relic261-en_us-s1-eye-crouch-6
+wait .26
+shot relic261-en_us-s1-eye-crouch-7
+wait .26
+shot relic261-en_us-s1-eye-crouch-8
+wait .26
+shot relic261-en_us-s1-eye-crouch-9
+wait .26
+up Shift_L
+key 3
+key f
+wait .9
+shot relic261-en_us-s1-eye-release-shield
+

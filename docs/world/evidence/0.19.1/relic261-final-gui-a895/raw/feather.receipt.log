@@ -1,0 +1,84 @@
+key slash
+wait .45
+paste function guiseq:qa256_pad
+key Return
+wait .8
+
+key F3
+wait .4
+key 1
+shot relic261-en_us-s1-feather-baseline-floor
+
+wait .2
+down space
+wait .10
+up space
+shot relic261-en_us-s1-ordinary-jump-0
+wait .085
+shot relic261-en_us-s1-ordinary-jump-1
+wait .085
+shot relic261-en_us-s1-ordinary-jump-2
+wait .085
+shot relic261-en_us-s1-ordinary-jump-3
+wait .085
+shot relic261-en_us-s1-ordinary-jump-4
+wait .085
+shot relic261-en_us-s1-ordinary-jump-5
+wait .085
+shot relic261-en_us-s1-ordinary-jump-6
+wait .085
+shot relic261-en_us-s1-ordinary-jump-7
+wait .085
+wait 1.1
+shot relic261-en_us-s1-ordinary-landed
+
+key f
+wait .2
+down space
+wait .10
+up space
+shot relic261-en_us-s1-feather-jump-0
+wait .085
+shot relic261-en_us-s1-feather-jump-1
+wait .085
+shot relic261-en_us-s1-feather-jump-2
+wait .085
+shot relic261-en_us-s1-feather-jump-3
+wait .085
+shot relic261-en_us-s1-feather-jump-4
+wait .085
+shot relic261-en_us-s1-feather-jump-5
+wait .085
+shot relic261-en_us-s1-feather-jump-6
+wait .085
+shot relic261-en_us-s1-feather-jump-7
+wait .085
+wait 1.1
+shot relic261-en_us-s1-feather-landed
+
+key f
+wait .2
+down space
+wait .10
+up space
+shot relic261-en_us-s1-removed-jump-0
+wait .085
+shot relic261-en_us-s1-removed-jump-1
+wait .085
+shot relic261-en_us-s1-removed-jump-2
+wait .085
+shot relic261-en_us-s1-removed-jump-3
+wait .085
+shot relic261-en_us-s1-removed-jump-4
+wait .085
+shot relic261-en_us-s1-removed-jump-5
+wait .085
+shot relic261-en_us-s1-removed-jump-6
+wait .085
+shot relic261-en_us-s1-removed-jump-7
+wait .085
+wait 1.1
+shot relic261-en_us-s1-removed-landed
+
+key F3
+

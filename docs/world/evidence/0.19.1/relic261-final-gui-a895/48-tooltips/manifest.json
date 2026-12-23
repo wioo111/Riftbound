@@ -1,0 +1,854 @@
+{
+  "candidate": "a8959cc7185472396d597cf822f355a20c62c6a9300314cdb62ac28a08653b92",
+  "viewport_xywh": [
+    213,
+    120,
+    854,
+    480
+  ],
+  "gui_scale": 1,
+  "cases": [
+    {
+      "locale": "zh_cn",
+      "item": "blind_eye",
+      "expected": {
+        "title": "盲者之眼",
+        "benefit": "副手：潜行时察觉移动的敌人",
+        "cost": "潜行窥探时，远处会变暗",
+        "detail1": "每2秒用灵火标记10格内的移动敌人。",
+        "detail2": "只标记视线内至多6名敌人；失明1.3秒。"
+      },
+      "files": {
+        "normal": {
+          "file": "relic261-zh_cn-s1-blind_eye-normal.png",
+          "original": "relic261-zh_cn-s1-blind_eye-normal.png",
+          "bbox_ltrb": [
+            649,
+            345,
+            771,
+            380
+          ],
+          "sha256": "f0525611b2f68731ce03842cd7e312284f426fc1eb9b31705e21b806a659502f"
+        },
+        "shift": {
+          "file": "relic261-zh_cn-s1-blind_eye-shift.png",
+          "original": "relic261-zh_cn-s1-blind_eye-shift.png",
+          "bbox_ltrb": [
+            654,
+            354,
+            823,
+            409
+          ],
+          "sha256": "d3323e3c642708c1bf58bbcd1aba896123457de07ca32bf64c467152c4768591"
+        }
+      }
+    },
+    {
+      "locale": "zh_cn",
+      "item": "ash_pocket_watch",
+      "expected": {
+        "title": "灰烬怀表",
+        "benefit": "副手：命悬一线时加快脚步",
+        "cost": "疾行过后，近战乏力",
+        "detail1": "生命不高于30%时，移速提高32%，持续4秒。",
+        "detail2": "随后近战伤害降低25%，持续6秒；冷却60秒。"
+      },
+      "files": {
+        "normal": {
+          "file": "relic261-zh_cn-s1-ash_pocket_watch-normal.png",
+          "original": "relic261-zh_cn-s1-ash_pocket_watch-normal.png",
+          "bbox_ltrb": [
+            672,
+            354,
+            785,
+            389
+          ],
+          "sha256": "56c384e06cac654b16a1538272fdc917736cf4551d91a2521371b5550e9ee315"
+        },
+        "shift": {
+          "file": "relic261-zh_cn-s1-ash_pocket_watch-shift.png",
+          "original": "relic261-zh_cn-s1-ash_pocket_watch-shift-verifiedhold.png",
+          "bbox_ltrb": [
+            672,
+            354,
+            866,
+            409
+          ],
+          "sha256": "99abe11ef18bcd40f83f5dbeeb3adfd28c5e0fa25830dc6a311b5fde87a6c24b"
+        }
+      }
+    },
+    {
+      "locale": "zh_cn",
+      "item": "hunter_finger",
+      "expected": {
+        "title": "猎人的断指",
+        "benefit": "副手：射中敌人上部时更致命",
+        "cost": "近身攻击的威力减弱",
+        "detail1": "弹射物命中实体碰撞箱上三分之一时，伤害提高25%。",
+        "detail2": "玩家近战伤害降低15%。"
+      },
+      "files": {
+        "normal": {
+          "file": "relic261-zh_cn-s1-hunter_finger-normal.png",
+          "original": "relic261-zh_cn-s1-hunter_finger-normal.png",
+          "bbox_ltrb": [
+            672,
+            354,
+            785,
+            389
+          ],
+          "sha256": "da13e19abefe4e0c803532d0fa59e040e07b2d7652517626e7d2b7fbac7d3257"
+        },
+        "shift": {
+          "file": "relic261-zh_cn-s1-hunter_finger-shift.png",
+          "original": "relic261-zh_cn-s1-hunter_finger-shift-verifiedhold.png",
+          "bbox_ltrb": [
+            690,
+            354,
+            911,
+            409
+          ],
+          "sha256": "71c8fba168ad264226cbcded2a7f44e4df0d2c66a2b2238086279978ba3dd756"
+        }
+      }
+    },
+    {
+      "locale": "zh_cn",
+      "item": "silent_copper_bell",
+      "expected": {
+        "title": "沉默铜铃",
+        "benefit": "副手：脚步更难被循声怪察觉",
+        "cost": "持铃时移动速度降低",
+        "detail1": "副手持铃时，脚步的寻声范围至多2格。",
+        "detail2": "移动速度降低15%；不掩盖挖掘、开箱等声响。"
+      },
+      "files": {
+        "normal": {
+          "file": "relic261-zh_cn-s1-silent_copper_bell-normal.png",
+          "original": "relic261-zh_cn-s1-silent_copper_bell-normal.png",
+          "bbox_ltrb": [
+            708,
+            354,
+            830,
+            389
+          ],
+          "sha256": "99b92d6049e652d916e33a56e669dd3afb4ae47e69617d1d8edc55a58990a5ba"
+        },
+        "shift": {
+          "file": "relic261-zh_cn-s1-silent_copper_bell-shift.png",
+          "original": "relic261-zh_cn-s1-silent_copper_bell-shift.png",
+          "bbox_ltrb": [
+            708,
+            354,
+            902,
+            409
+          ],
+          "sha256": "9a535fd896bb85861b61af6175d111d96f42323f55b8ba48f9e95b69bbd7928c"
+        }
+      }
+    },
+    {
+      "locale": "zh_cn",
+      "item": "drowned_heart",
+      "expected": {
+        "title": "溺者心脏",
+        "benefit": "副手：在水下慢慢回气",
+        "cost": "离水后更快消耗饱食",
+        "detail1": "浸水时每4刻回1点空气；潜行不游泳且饱食至少7点时，\n间隔也不耗氧。",
+        "detail2": "水下屏息会消耗饱食。\n离水后也更容易饿。"
+      },
+      "files": {
+        "normal": {
+          "file": "relic261-zh_cn-s1-drowned_heart-normal.png",
+          "original": "relic261-zh_cn-s1-drowned_heart-normal.png",
+          "bbox_ltrb": [
+            726,
+            354,
+            821,
+            389
+          ],
+          "sha256": "e7df4ea9b23efd8ee01d4e1a0b2c2fc12b53b87d49e1fd57fde47a2f7381cd48"
+        },
+        "shift": {
+          "file": "relic261-zh_cn-s1-drowned_heart-shift.png",
+          "original": "relic261-zh_cn-s1-drowned_heart-shift.png",
+          "bbox_ltrb": [
+            726,
+            354,
+            956,
+            429
+          ],
+          "sha256": "d1378d5c304bf20550c87b073db61652149cfeccf23337281d66d396eeb2f7e6"
+        }
+      }
+    },
+    {
+      "locale": "zh_cn",
+      "item": "rift_featherbone",
+      "expected": {
+        "title": "裂隙羽骨",
+        "benefit": "副手：跳得更高，落得更缓",
+        "cost": "受攻击时更容易被击退",
+        "detail1": "重力降低35%；落地仍可能受伤。",
+        "detail2": "受到的击退强度提高25%。"
+      },
+      "files": {
+        "normal": {
+          "file": "relic261-zh_cn-s1-rift_featherbone-normal.png",
+          "original": "relic261-zh_cn-s1-rift_featherbone-normal.png",
+          "bbox_ltrb": [
+            744,
+            354,
+            857,
+            389
+          ],
+          "sha256": "4a1c9ed730233f96dd2923ab1982da0c43bf0b0d605c7793fa2a1dac0391227a"
+        },
+        "shift": {
+          "file": "relic261-zh_cn-s1-rift_featherbone-shift.png",
+          "original": "relic261-zh_cn-s1-rift_featherbone-shift.png",
+          "bbox_ltrb": [
+            744,
+            354,
+            884,
+            409
+          ],
+          "sha256": "589b9a16585c2fda8350318346464fcd54cee5c571f5d264cddb5ac62c1996c0"
+        }
+      }
+    },
+    {
+      "locale": "zh_cn",
+      "item": "blood_rosary",
+      "expected": {
+        "title": "血色念珠",
+        "benefit": "副手：近战斩杀敌人可回血",
+        "cost": "饱食带来的自然恢复减半",
+        "detail1": "近战击杀敌对生物时回复1颗心，冷却5秒。",
+        "detail2": "饱食回血减半；药水和其他治疗不受影响。"
+      },
+      "files": {
+        "normal": {
+          "file": "relic261-zh_cn-s1-blood_rosary-normal.png",
+          "original": "relic261-zh_cn-s1-blood_rosary-normal.png",
+          "bbox_ltrb": [
+            762,
+            354,
+            875,
+            389
+          ],
+          "sha256": "b9e156c7bc63af0be67b50612f00ac1f2c202c472f868509f7a0530f1b1758ef"
+        },
+        "shift": {
+          "file": "relic261-zh_cn-s1-blood_rosary-shift.png",
+          "original": "relic261-zh_cn-s1-blood_rosary-shift.png",
+          "bbox_ltrb": [
+            762,
+            354,
+            941,
+            409
+          ],
+          "sha256": "0a1dbde3b79fb26ed1b4c4a263eaa27da26769c0e6bd0f6b2c647512e3748f20"
+        }
+      }
+    },
+    {
+      "locale": "zh_cn",
+      "item": "old_king_seal",
+      "expected": {
+        "title": "旧王印玺",
+        "benefit": "副手：打击首领时伤害提高",
+        "cost": "打普通敌对生物时伤害降低",
+        "detail1": "对首领造成的伤害提高20%。",
+        "detail2": "对其他敌对生物造成的伤害降低15%。"
+      },
+      "files": {
+        "normal": {
+          "file": "relic261-zh_cn-s1-old_king_seal-normal.png",
+          "original": "relic261-zh_cn-s1-old_king_seal-normal.png",
+          "bbox_ltrb": [
+            780,
+            354,
+            893,
+            389
+          ],
+          "sha256": "2c833167122d4aea9d56ac0de532d07b0131ef7da6888528214f0dfe02c0cc5a"
+        },
+        "shift": {
+          "file": "relic261-zh_cn-s1-old_king_seal-shift.png",
+          "original": "relic261-zh_cn-s1-old_king_seal-shift.png",
+          "bbox_ltrb": [
+            780,
+            354,
+            938,
+            409
+          ],
+          "sha256": "3a755bcb82345d3b0c0ac458002ad8d9307874c53eaf69e27db6f8d539549bf9"
+        }
+      }
+    },
+    {
+      "locale": "zh_cn",
+      "item": "miners_lamp",
+      "expected": {
+        "title": "矿工遗灯",
+        "benefit": "副手：遮天处获夜视，星火指北",
+        "cost": "感光怪更容易发现你",
+        "detail1": "遮天处补足13秒夜视；明亮火星指北。",
+        "detail2": "9格内有视线且未锁敌的感光怪可被吸引。"
+      },
+      "files": {
+        "normal": {
+          "file": "relic261-zh_cn-s1-miners_lamp-normal.png",
+          "original": "relic261-zh_cn-s1-miners_lamp-normal.png",
+          "bbox_ltrb": [
+            798,
+            354,
+            929,
+            389
+          ],
+          "sha256": "3c938cced7be54ffcc36408736c276454f26a38b520dc2b326c43cd9d83593a8"
+        },
+        "shift": {
+          "file": "relic261-zh_cn-s1-miners_lamp-shift.png",
+          "original": "relic261-zh_cn-s1-miners_lamp-shift.png",
+          "bbox_ltrb": [
+            798,
+            354,
+            971,
+            409
+          ],
+          "sha256": "448587def1e0c8c4640c4354b4cee0c6316f92a3fcf71b9c0362c5c9b845ce4f"
+        }
+      }
+    },
+    {
+      "locale": "zh_cn",
+      "item": "star_fragment",
+      "expected": {
+        "title": "星辰残片",
+        "benefit": "副手：静候片刻，魔力恢复更快",
+        "cost": "生命上限降低两成",
+        "detail1": "自然回魔速度提高35%，不跳过施法后停顿。",
+        "detail2": "最大生命降低20%；移开时不补回失去的生命。"
+      },
+      "files": {
+        "normal": {
+          "file": "relic261-zh_cn-s1-star_fragment-normal.png",
+          "original": "relic261-zh_cn-s1-star_fragment-normal.png",
+          "bbox_ltrb": [
+            654,
+            372,
+            785,
+            407
+          ],
+          "sha256": "4c1cf33abf2e5002040bb1f7866a7af0d6440ed7c23b0bac9dd4e479ed8c56cd"
+        },
+        "shift": {
+          "file": "relic261-zh_cn-s1-star_fragment-shift.png",
+          "original": "relic261-zh_cn-s1-star_fragment-shift.png",
+          "bbox_ltrb": [
+            654,
+            372,
+            848,
+            427
+          ],
+          "sha256": "9611e796936c396266c13bec78a81b697f13350a00e67a742b9f7db68a65a220"
+        }
+      }
+    },
+    {
+      "locale": "zh_cn",
+      "item": "iron_coffin_nail",
+      "expected": {
+        "title": "铁棺钉",
+        "benefit": "副手：添护甲，站得更稳",
+        "cost": "挥动武器的速度降低",
+        "detail1": "护甲提高3点，抗击退提高20个百分点。",
+        "detail2": "攻击速度降低18%。"
+      },
+      "files": {
+        "normal": {
+          "file": "relic261-zh_cn-s1-iron_coffin_nail-normal.png",
+          "original": "relic261-zh_cn-s1-iron_coffin_nail-normal.png",
+          "bbox_ltrb": [
+            672,
+            372,
+            776,
+            407
+          ],
+          "sha256": "1b85fb374d67bf16a99de6fc24f4ef289d216cedf5744bde5fb96b83b17ea656"
+        },
+        "shift": {
+          "file": "relic261-zh_cn-s1-iron_coffin_nail-shift.png",
+          "original": "relic261-zh_cn-s1-iron_coffin_nail-shift.png",
+          "bbox_ltrb": [
+            672,
+            372,
+            839,
+            427
+          ],
+          "sha256": "76af220487c70d30dcfd5cf46fc9ca6fe59bb3f8d17078fbf2217495be60fef7"
+        }
+      }
+    },
+    {
+      "locale": "zh_cn",
+      "item": "hollow_mask",
+      "expected": {
+        "title": "空洞面具",
+        "benefit": "副手：灵体在远处更难发现你",
+        "cost": "其他怪物的攻击更伤人",
+        "detail1": "灵体初次察觉你的距离缩短至通常的55%。",
+        "detail2": "主动攻击仍会招来反击；其他敌对怪物伤害提高15%。"
+      },
+      "files": {
+        "normal": {
+          "file": "relic261-zh_cn-s1-hollow_mask-normal.png",
+          "original": "relic261-zh_cn-s1-hollow_mask-normal.png",
+          "bbox_ltrb": [
+            690,
+            372,
+            812,
+            407
+          ],
+          "sha256": "8e982ae931f0950e16be4185e38de34c0b2c44e614afe7e0cb4062ba5fd4391c"
+        },
+        "shift": {
+          "file": "relic261-zh_cn-s1-hollow_mask-shift.png",
+          "original": "relic261-zh_cn-s1-hollow_mask-shift.png",
+          "bbox_ltrb": [
+            690,
+            372,
+            911,
+            427
+          ],
+          "sha256": "570df097cab13087e864cede2abdda2ba5e9d09e683a22968cec1ad62b6b1e86"
+        }
+      }
+    },
+    {
+      "locale": "en_us",
+      "item": "blind_eye",
+      "expected": {
+        "title": "Blind Seer's Eye",
+        "benefit": "Off hand: Crouch to spot moving foes",
+        "cost": "Crouching briefly dims your sight",
+        "detail1": "Every 2 s, soul sparks mark moving foes within 10 blocks.",
+        "detail2": "Marks up to 6 foes in sight. Blindness lasts 1.3 s."
+      },
+      "files": {
+        "normal": {
+          "file": "relic261-en_us-s1-blind_eye-normal.png",
+          "original": "relic261-en_us-s1-blind_eye-normal.png",
+          "bbox_ltrb": [
+            654,
+            354,
+            848,
+            389
+          ],
+          "sha256": "3c47d60eb02f13a0e0a0cf0cf5c3a6b8fcaf9cc7c84fce98db3e4cda19634aff"
+        },
+        "shift": {
+          "file": "relic261-en_us-s1-blind_eye-shift.png",
+          "original": "relic261-en_us-s1-blind_eye-shift.png",
+          "bbox_ltrb": [
+            654,
+            354,
+            949,
+            409
+          ],
+          "sha256": "b083f4d1524e514d50f612d68f8acd220680eb1ba3515a110ffc4030ac485a8d"
+        }
+      }
+    },
+    {
+      "locale": "en_us",
+      "item": "ash_pocket_watch",
+      "expected": {
+        "title": "Ashen Watch",
+        "benefit": "Off hand: Run faster when near death",
+        "cost": "Your blows weaken afterward",
+        "detail1": "At 30% health or less: +32% speed for 4s.",
+        "detail2": "Then −25% melee damage for 6s; 60s cooldown."
+      },
+      "files": {
+        "normal": {
+          "file": "relic261-en_us-s1-ash_pocket_watch-normal.png",
+          "original": "relic261-en_us-s1-ash_pocket_watch-normal.png",
+          "bbox_ltrb": [
+            672,
+            354,
+            870,
+            389
+          ],
+          "sha256": "ba9e9f1ab68081d35ce5b2a468eefd322fe0337ffcaef6186f30bb2a122617e8"
+        },
+        "shift": {
+          "file": "relic261-en_us-s1-ash_pocket_watch-shift.png",
+          "original": "relic261-en_us-s1-ash_pocket_watch-shift.png",
+          "bbox_ltrb": [
+            672,
+            354,
+            912,
+            409
+          ],
+          "sha256": "e18d5f204e1d6f6b77bf8e10be3ba59939d73a544b665ca005b17b8d69788591"
+        }
+      }
+    },
+    {
+      "locale": "en_us",
+      "item": "hunter_finger",
+      "expected": {
+        "title": "Hunter's Finger",
+        "benefit": "Off hand: Shots aimed high hit harder",
+        "cost": "Your melee blows hit softer",
+        "detail1": "Projectile hits in the top third deal +25% damage.",
+        "detail2": "Player melee attacks deal 15% less."
+      },
+      "files": {
+        "normal": {
+          "file": "relic261-en_us-s1-hunter_finger-normal.png",
+          "original": "relic261-en_us-s1-hunter_finger-normal.png",
+          "bbox_ltrb": [
+            690,
+            354,
+            883,
+            389
+          ],
+          "sha256": "18b61cba76371cfc33a77387d69bab5473919f1abf1f11d325b0e8bf23e2c716"
+        },
+        "shift": {
+          "file": "relic261-en_us-s1-hunter_finger-shift.png",
+          "original": "relic261-en_us-s1-hunter_finger-shift.png",
+          "bbox_ltrb": [
+            690,
+            354,
+            943,
+            409
+          ],
+          "sha256": "160f5eeb89409efbc547c51a02723080a22bea14b0b5e462166679dfce6c7241"
+        }
+      }
+    },
+    {
+      "locale": "en_us",
+      "item": "silent_copper_bell",
+      "expected": {
+        "title": "Silent Copper Bell",
+        "benefit": "Off hand: Sound hunters hear less of your steps",
+        "cost": "You move more slowly",
+        "detail1": "Off hand: caps footstep detection at 2 blocks.",
+        "detail2": "Move 15% slower; digging and chests still make noise."
+      },
+      "files": {
+        "normal": {
+          "file": "relic261-en_us-s1-silent_copper_bell-normal.png",
+          "original": "relic261-en_us-s1-silent_copper_bell-normal.png",
+          "bbox_ltrb": [
+            708,
+            354,
+            965,
+            389
+          ],
+          "sha256": "b8e411b0b7d003b3d2ce19a0fa33a8852acfc6843738949f9b210f238089539b"
+        },
+        "shift": {
+          "file": "relic261-en_us-s1-silent_copper_bell-shift.png",
+          "original": "relic261-en_us-s1-silent_copper_bell-shift.png",
+          "bbox_ltrb": [
+            708,
+            354,
+            977,
+            409
+          ],
+          "sha256": "6654eec1b0663aa2d0d97d2db5163de3a8d67136b32b02625f31d4621ebfbc78"
+        }
+      }
+    },
+    {
+      "locale": "en_us",
+      "item": "drowned_heart",
+      "expected": {
+        "title": "Drowned Heart",
+        "benefit": "Off hand: Slowly recover air underwater",
+        "cost": "Hunger comes sooner out of water",
+        "detail1": "Regain 1 air every 4 ticks underwater.\nCrouch without swimming at 7+ food to hold air.",
+        "detail2": "Holding air underwater uses food.\nOut of water, hunger comes faster."
+      },
+      "files": {
+        "normal": {
+          "file": "relic261-en_us-s1-drowned_heart-normal.png",
+          "original": "relic261-en_us-s1-drowned_heart-normal.png",
+          "bbox_ltrb": [
+            726,
+            354,
+            937,
+            389
+          ],
+          "sha256": "fc66e3e01e28a53fd23c1f48a548c88bbe8da153ebf63c7157cc400fef896a3c"
+        },
+        "shift": {
+          "file": "relic261-en_us-s1-drowned_heart-shift.png",
+          "original": "relic261-en_us-s1-drowned_heart-shift.png",
+          "bbox_ltrb": [
+            726,
+            354,
+            965,
+            429
+          ],
+          "sha256": "5883d8a45802aa2175f1e0a9955ef9474cb0900b2551b58fd8093b572cddfa46"
+        }
+      }
+    },
+    {
+      "locale": "en_us",
+      "item": "rift_featherbone",
+      "expected": {
+        "title": "Rift Featherbone",
+        "benefit": "Off hand: Jump higher and fall slower",
+        "cost": "Hits knock you farther back",
+        "detail1": "Gravity drops 35%; falls can still hurt.",
+        "detail2": "Knockback received is 25% stronger."
+      },
+      "files": {
+        "normal": {
+          "file": "relic261-en_us-s1-rift_featherbone-normal.png",
+          "original": "relic261-en_us-s1-rift_featherbone-normal.png",
+          "bbox_ltrb": [
+            744,
+            354,
+            939,
+            389
+          ],
+          "sha256": "ed73accb7bc28815ec3c04ea68c2be7b50b08518bbd057823c3063d624d2d5b4"
+        },
+        "shift": {
+          "file": "relic261-en_us-s1-rift_featherbone-shift.png",
+          "original": "relic261-en_us-s1-rift_featherbone-shift.png",
+          "bbox_ltrb": [
+            744,
+            354,
+            942,
+            409
+          ],
+          "sha256": "ffd3287ed2952594c77d56e5ca0e2716063956bc6a9c2b85981776dcf97ac653"
+        }
+      }
+    },
+    {
+      "locale": "en_us",
+      "item": "blood_rosary",
+      "expected": {
+        "title": "Blood Rosary",
+        "benefit": "Off hand: Melee kills restore health",
+        "cost": "Natural healing is weaker",
+        "detail1": "Melee kills on hostile mobs restore 1 heart; 5s cooldown.",
+        "detail2": "Food-based healing is halved; potions heal normally."
+      },
+      "files": {
+        "normal": {
+          "file": "relic261-en_us-s1-blood_rosary-normal.png",
+          "original": "relic261-en_us-s1-blood_rosary-normal.png",
+          "bbox_ltrb": [
+            762,
+            354,
+            946,
+            389
+          ],
+          "sha256": "05419881de2192c8bddbd3a5a5849c4850bf6b7251d3a5bbaf40649dba2d0941"
+        },
+        "shift": {
+          "file": "relic261-en_us-s1-blood_rosary-shift.png",
+          "original": "relic261-en_us-s1-blood_rosary-shift.png",
+          "bbox_ltrb": [
+            762,
+            354,
+            1053,
+            409
+          ],
+          "sha256": "c72b7101725808a1413f8ccab60bb116855567a4beae3ac0e45035d945c6ae60"
+        }
+      }
+    },
+    {
+      "locale": "en_us",
+      "item": "old_king_seal",
+      "expected": {
+        "title": "Old King's Seal",
+        "benefit": "Off hand: Hit bosses harder",
+        "cost": "Hit other hostile mobs less hard",
+        "detail1": "Deal 20% more damage to bosses.",
+        "detail2": "Deal 15% less to other hostile mobs."
+      },
+      "files": {
+        "normal": {
+          "file": "relic261-en_us-s1-old_king_seal-normal.png",
+          "original": "relic261-en_us-s1-old_king_seal-normal.png",
+          "bbox_ltrb": [
+            780,
+            354,
+            947,
+            389
+          ],
+          "sha256": "5c8ab9c4e67d73964cabfedbcdf9e6ac6412b6b82d2f4238021d4580627699ea"
+        },
+        "shift": {
+          "file": "relic261-en_us-s1-old_king_seal-shift.png",
+          "original": "relic261-en_us-s1-old_king_seal-shift.png",
+          "bbox_ltrb": [
+            780,
+            354,
+            966,
+            409
+          ],
+          "sha256": "9c6d6d313d3a6a13eea133667633ce6098cb764d1783b8b447ff1ce899397346"
+        }
+      }
+    },
+    {
+      "locale": "en_us",
+      "item": "miners_lamp",
+      "expected": {
+        "title": "Miner's Lamp",
+        "benefit": "Off hand: In cover, see in the dark; sparks point north.",
+        "cost": "Light-sensitive foes notice you sooner",
+        "detail1": "Under cover: 13 s of night vision.\nThe brighter spark points north.",
+        "detail2": "Unalerted light-sensitive foes in sight within 9 blocks may attack."
+      },
+      "files": {
+        "normal": {
+          "file": "relic261-en_us-s1-miners_lamp-normal.png",
+          "original": "relic261-en_us-s1-miners_lamp-normal.png",
+          "bbox_ltrb": [
+            494,
+            354,
+            779,
+            389
+          ],
+          "sha256": "9c8bf6cef7d83e78b33ba591c871da9e3f6fe14419f2009bc368e67c2f25853c"
+        },
+        "shift": {
+          "file": "relic261-en_us-s1-miners_lamp-shift.png",
+          "original": "relic261-en_us-s1-miners_lamp-shift.png",
+          "bbox_ltrb": [
+            448,
+            354,
+            779,
+            419
+          ],
+          "sha256": "105c3eb26cb5664d4022dd999e8b98b09e42bababb519fd2820ad88593956682"
+        }
+      }
+    },
+    {
+      "locale": "en_us",
+      "item": "star_fragment",
+      "expected": {
+        "title": "Star Fragment",
+        "benefit": "Off hand: Your mana recovers faster",
+        "cost": "You have less maximum health",
+        "detail1": "Natural mana recovery rises 35%; cast delay is unchanged.",
+        "detail2": "Lowers max health by 20%; removing it never heals."
+      },
+      "files": {
+        "normal": {
+          "file": "relic261-en_us-s1-star_fragment-normal.png",
+          "original": "relic261-en_us-s1-star_fragment-normal.png",
+          "bbox_ltrb": [
+            654,
+            372,
+            850,
+            407
+          ],
+          "sha256": "1d6c2d529d8c346c767dddf0f379fd210ac2260fad74ce722629eadc5851e56c"
+        },
+        "shift": {
+          "file": "relic261-en_us-s1-star_fragment-shift.png",
+          "original": "relic261-en_us-s1-star_fragment-shift.png",
+          "bbox_ltrb": [
+            654,
+            372,
+            959,
+            427
+          ],
+          "sha256": "c03f37f4364bcedce6a404249c6081c13c05c7ea80867ca1ed060c0a5794f8e7"
+        }
+      }
+    },
+    {
+      "locale": "en_us",
+      "item": "iron_coffin_nail",
+      "expected": {
+        "title": "Iron Coffin Nail",
+        "benefit": "Off hand: Gain armor and resist knockback",
+        "cost": "You swing weapons more slowly",
+        "detail1": "+3 armor and +20 percentage points of knockback resistance.",
+        "detail2": "Attack speed drops by 18%."
+      },
+      "files": {
+        "normal": {
+          "file": "relic261-en_us-s1-iron_coffin_nail-normal.png",
+          "original": "relic261-en_us-s1-iron_coffin_nail-normal.png",
+          "bbox_ltrb": [
+            672,
+            372,
+            892,
+            407
+          ],
+          "sha256": "02530828d69627010f70dc868de197492e367311d7e33d54317ad0c07c1feee1"
+        },
+        "shift": {
+          "file": "relic261-en_us-s1-iron_coffin_nail-shift.png",
+          "original": "relic261-en_us-s1-iron_coffin_nail-shift.png",
+          "bbox_ltrb": [
+            672,
+            372,
+            993,
+            427
+          ],
+          "sha256": "18f9de70a0250d71f667c89fbeffcda1eac473ed0ee45f0ede991ff9e822e24b"
+        }
+      }
+    },
+    {
+      "locale": "en_us",
+      "item": "hollow_mask",
+      "expected": {
+        "title": "Hollow Mask",
+        "benefit": "Off hand: Spirits overlook you at a distance",
+        "cost": "Most other monsters hit you harder",
+        "detail1": "Spirits first notice you at 55% of normal follow range.",
+        "detail2": "Spirits still retaliate.\nOther hostile monsters deal 15% more damage."
+      },
+      "files": {
+        "normal": {
+          "file": "relic261-en_us-s1-hollow_mask-normal.png",
+          "original": "relic261-en_us-s1-hollow_mask-normal.png",
+          "bbox_ltrb": [
+            690,
+            372,
+            917,
+            407
+          ],
+          "sha256": "578d84d248d82f2dfc2da5aabdd5630e9fa27789a016261dc5e193588d47a984"
+        },
+        "shift": {
+          "file": "relic261-en_us-s1-hollow_mask-shift.png",
+          "original": "relic261-en_us-s1-hollow_mask-shift.png",
+          "bbox_ltrb": [
+            690,
+            372,
+            967,
+            437
+          ],
+          "sha256": "2505d314a02bdd25d56d1779fc4640cb661d736d0f8d837d49559694f26596f5"
+        }
+      }
+    }
+  ],
+  "source_manifest_SHA256": "be2b7ef8714bdccaad6665a87a012819731966f0f852db05835c134e5fa1cd2f",
+  "test_scope": "Real Forge client live inventory and real language settings, screenshot bounds—not OCR of all strings. Verified CN two recaptures longer hold are used; early input missed frames kept original."
+}

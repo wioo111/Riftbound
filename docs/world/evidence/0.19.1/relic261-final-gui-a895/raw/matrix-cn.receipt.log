@@ -1,0 +1,108 @@
+move 645 369
+wait .55
+shot relic261-zh_cn-s1-blind_eye-normal
+down Shift_L
+wait .55
+shot relic261-zh_cn-s1-blind_eye-shift
+up Shift_L
+wait .2
+
+move 663 369
+wait .55
+shot relic261-zh_cn-s1-ash_pocket_watch-normal
+down Shift_L
+wait .55
+shot relic261-zh_cn-s1-ash_pocket_watch-shift
+up Shift_L
+wait .2
+
+move 681 369
+wait .55
+shot relic261-zh_cn-s1-hunter_finger-normal
+down Shift_L
+wait .55
+shot relic261-zh_cn-s1-hunter_finger-shift
+up Shift_L
+wait .2
+
+move 699 369
+wait .55
+shot relic261-zh_cn-s1-silent_copper_bell-normal
+down Shift_L
+wait .55
+shot relic261-zh_cn-s1-silent_copper_bell-shift
+up Shift_L
+wait .2
+
+move 717 369
+wait .55
+shot relic261-zh_cn-s1-drowned_heart-normal
+down Shift_L
+wait .55
+shot relic261-zh_cn-s1-drowned_heart-shift
+up Shift_L
+wait .2
+
+move 735 369
+wait .55
+shot relic261-zh_cn-s1-rift_featherbone-normal
+down Shift_L
+wait .55
+shot relic261-zh_cn-s1-rift_featherbone-shift
+up Shift_L
+wait .2
+
+move 753 369
+wait .55
+shot relic261-zh_cn-s1-blood_rosary-normal
+down Shift_L
+wait .55
+shot relic261-zh_cn-s1-blood_rosary-shift
+up Shift_L
+wait .2
+
+move 771 369
+wait .55
+shot relic261-zh_cn-s1-old_king_seal-normal
+down Shift_L
+wait .55
+shot relic261-zh_cn-s1-old_king_seal-shift
+up Shift_L
+wait .2
+
+move 789 369
+wait .55
+shot relic261-zh_cn-s1-miners_lamp-normal
+down Shift_L
+wait .55
+shot relic261-zh_cn-s1-miners_lamp-shift
+up Shift_L
+wait .2
+
+move 645 387
+wait .55
+shot relic261-zh_cn-s1-star_fragment-normal
+down Shift_L
+wait .55
+shot relic261-zh_cn-s1-star_fragment-shift
+up Shift_L
+wait .2
+
+move 663 387
+wait .55
+shot relic261-zh_cn-s1-iron_coffin_nail-normal
+down Shift_L
+wait .55
+shot relic261-zh_cn-s1-iron_coffin_nail-shift
+up Shift_L
+wait .2
+
+move 681 387
+wait .55
+shot relic261-zh_cn-s1-hollow_mask-normal
+down Shift_L
+wait .55
+shot relic261-zh_cn-s1-hollow_mask-shift
+up Shift_L
+wait .2
+

@@ -1,0 +1,28 @@
+click 638 264
+wait .65
+audio-start lost-village-mute-confirm
+key slash
+wait .25
+paste time set 4651000
+key Return
+wait 1.25
+shot lost-village-mute-confirm-1
+wait 1.25
+shot lost-village-mute-confirm-2
+wait .9
+shot lost-village-mute-confirm-3
+wait .9
+shot lost-village-mute-confirm-4
+wait .9
+shot lost-village-mute-confirm-5
+wait .9
+shot lost-village-mute-confirm-6
+wait .9
+shot lost-village-mute-confirm-7
+audio-stop
+key Escape
+wait .6
+click 639 504
+wait 5
+shot final-title-verify
+

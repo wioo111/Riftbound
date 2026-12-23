@@ -1,0 +1,96 @@
+click 397 212
+wait .35
+shot lost-village-setting-low
+click 637 567
+wait .6
+click 637 555
+wait .6
+click 639 264
+wait .7
+key slash
+wait .25
+paste gamerule doDaylightCycle true
+key Return
+wait .65
+key slash
+wait .25
+paste gamerule doMobSpawning true
+key Return
+wait .65
+key slash
+wait .25
+paste time set 4417000
+key Return
+wait .65
+key slash
+wait .25
+paste tp @s 766.5 151 233.5 7 0
+key Return
+wait .65
+wait 4
+key slash
+wait .25
+paste setblock 766 150 233 minecraft:glass keep
+key Return
+wait .65
+key slash
+wait .25
+paste tp @s 766.5 151 233.5 7 0
+key Return
+wait .65
+audio-start lost-village-low
+key slash
+wait .25
+paste time set 4435000
+key Return
+wait .65
+wait .85
+shot lost-village-low-1
+wait .85
+shot lost-village-low-2
+wait .85
+shot lost-village-low-3
+wait .85
+shot lost-village-low-4
+wait .85
+shot lost-village-low-5
+wait .85
+shot lost-village-low-6
+audio-stop
+key Escape
+wait .55
+click 532 408
+wait .55
+click 796 303
+wait .55
+click 333 212
+wait .35
+shot lost-village-setting-mute
+click 637 567
+wait .6
+click 637 555
+wait .6
+click 639 264
+wait .7
+audio-start lost-village-mute
+key slash
+wait .25
+paste time set 4579000
+key Return
+wait .65
+wait .85
+shot lost-village-mute-1
+wait .85
+shot lost-village-mute-2
+wait .85
+shot lost-village-mute-3
+wait .85
+shot lost-village-mute-4
+wait .85
+shot lost-village-mute-5
+wait .85
+shot lost-village-mute-6
+audio-stop
+key Escape
+wait .7
+shot final-save-menu

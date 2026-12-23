@@ -1,0 +1,23 @@
+key slash
+wait .25
+paste say QA STAR new equip
+key Return
+wait .65
+key slash
+wait .25
+paste item replace entity @s weapon.offhand with riftstrata:star_fragment
+key Return
+wait .65
+key slash
+wait .25
+paste attribute @s minecraft:generic.max_health get
+key Return
+wait .65
+key slash
+wait .25
+paste execute in minecraft:the_nether run tp @s 0.5 129 0.5
+key Return
+wait .65
+wait 11
+shot star-nether-ready
+

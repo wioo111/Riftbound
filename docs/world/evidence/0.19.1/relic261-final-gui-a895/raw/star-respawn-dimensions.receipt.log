@@ -1,0 +1,62 @@
+click 639 321
+wait 2
+key slash
+wait .25
+paste say QA STAR respawn
+key Return
+wait .55
+key slash
+wait .25
+paste attribute @s minecraft:generic.max_health get
+key Return
+wait .55
+shot star-after-respawn
+key slash
+wait .25
+paste execute in minecraft:the_nether run tp @s 0.5 129 0.5
+key Return
+wait .55
+wait 3.2
+key slash
+wait .25
+paste say QA STAR nether
+key Return
+wait .55
+key slash
+wait .25
+paste attribute @s minecraft:generic.max_health get
+key Return
+wait .55
+key F3
+wait .4
+shot star-nether-check
+key slash
+wait .25
+paste execute in minecraft:overworld run tp @s 50.5 200 52.5
+key Return
+wait .55
+wait 3.2
+key slash
+wait .25
+paste say QA STAR return
+key Return
+wait .55
+key slash
+wait .25
+paste attribute @s minecraft:generic.max_health get
+key Return
+wait .55
+shot star-overworld-return
+key F3
+key slash
+wait .25
+paste item replace entity @s weapon.offhand with minecraft:air
+key Return
+wait .55
+key slash
+wait .25
+paste attribute @s minecraft:generic.max_health get
+key Return
+wait .55
+shot star-offhand-removed
+

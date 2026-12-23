@@ -1,0 +1,35 @@
+key slash
+wait .45
+paste function guiseq:qa256_cave
+key Return
+wait .8
+
+key 1
+wait .3
+shot relic261-en_us-s1-lamp-off
+key f
+wait 1.45
+shot relic261-en_us-s1-lamp-on
+key 9
+key f
+wait .7
+shot relic261-en_us-s1-lamp-removed
+key f
+wait 1.3
+key 2
+wait .25
+shot relic261-en_us-s1-potion-before-use
+down r
+wait 2.3
+up r
+wait .4
+shot relic261-en_us-s1-actual-potion-used
+key 3
+key f
+wait .65
+shot relic261-en_us-s1-potion-after-offhand-shield
+key e
+wait .4
+shot relic261-en_us-s1-potion-glass-bottle-and-effect
+key e
+

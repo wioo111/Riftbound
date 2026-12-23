@@ -1,0 +1,174 @@
+{
+  "zh_cn": {
+    "blind_eye": {
+      "title": "盲者之眼",
+      "benefit": "副手：潜行时察觉移动的敌人",
+      "cost": "潜行窥探时，远处会变暗",
+      "detail1": "每2秒用灵火标记10格内的移动敌人。",
+      "detail2": "只标记视线内至多6名敌人；失明1.3秒。"
+    },
+    "ash_pocket_watch": {
+      "title": "灰烬怀表",
+      "benefit": "副手：命悬一线时加快脚步",
+      "cost": "疾行过后，近战乏力",
+      "detail1": "生命不高于30%时，移速提高32%，持续4秒。",
+      "detail2": "随后近战伤害降低25%，持续6秒；冷却60秒。"
+    },
+    "hunter_finger": {
+      "title": "猎人的断指",
+      "benefit": "副手：射中敌人上部时更致命",
+      "cost": "近身攻击的威力减弱",
+      "detail1": "弹射物命中实体碰撞箱上三分之一时，伤害提高25%。",
+      "detail2": "玩家近战伤害降低15%。"
+    },
+    "silent_copper_bell": {
+      "title": "沉默铜铃",
+      "benefit": "副手：脚步更难被循声怪察觉",
+      "cost": "持铃时移动速度降低",
+      "detail1": "副手持铃时，脚步的寻声范围至多2格。",
+      "detail2": "移动速度降低15%；不掩盖挖掘、开箱等声响。"
+    },
+    "drowned_heart": {
+      "title": "溺者心脏",
+      "benefit": "副手：在水下慢慢回气",
+      "cost": "离水后更快消耗饱食",
+      "detail1": "浸水时每4刻回1点空气；潜行不游泳且饱食至少7点时，\n间隔也不耗氧。",
+      "detail2": "水下屏息会消耗饱食。\n离水后也更容易饿。"
+    },
+    "rift_featherbone": {
+      "title": "裂隙羽骨",
+      "benefit": "副手：跳得更高，落得更缓",
+      "cost": "受攻击时更容易被击退",
+      "detail1": "重力降低35%；落地仍可能受伤。",
+      "detail2": "受到的击退强度提高25%。"
+    },
+    "blood_rosary": {
+      "title": "血色念珠",
+      "benefit": "副手：近战斩杀敌人可回血",
+      "cost": "饱食带来的自然恢复减半",
+      "detail1": "近战击杀敌对生物时回复1颗心，冷却5秒。",
+      "detail2": "饱食回血减半；药水和其他治疗不受影响。"
+    },
+    "old_king_seal": {
+      "title": "旧王印玺",
+      "benefit": "副手：打击首领时伤害提高",
+      "cost": "打普通敌对生物时伤害降低",
+      "detail1": "对首领造成的伤害提高20%。",
+      "detail2": "对其他敌对生物造成的伤害降低15%。"
+    },
+    "miners_lamp": {
+      "title": "矿工遗灯",
+      "benefit": "副手：遮天处获夜视，星火指北",
+      "cost": "感光怪更容易发现你",
+      "detail1": "遮天处补足13秒夜视；明亮火星指北。",
+      "detail2": "9格内有视线且未锁敌的感光怪可被吸引。"
+    },
+    "star_fragment": {
+      "title": "星辰残片",
+      "benefit": "副手：静候片刻，魔力恢复更快",
+      "cost": "生命上限降低两成",
+      "detail1": "自然回魔速度提高35%，不跳过施法后停顿。",
+      "detail2": "最大生命降低20%；移开时不补回失去的生命。"
+    },
+    "iron_coffin_nail": {
+      "title": "铁棺钉",
+      "benefit": "副手：添护甲，站得更稳",
+      "cost": "挥动武器的速度降低",
+      "detail1": "护甲提高3点，抗击退提高20个百分点。",
+      "detail2": "攻击速度降低18%。"
+    },
+    "hollow_mask": {
+      "title": "空洞面具",
+      "benefit": "副手：灵体在远处更难发现你",
+      "cost": "其他怪物的攻击更伤人",
+      "detail1": "灵体初次察觉你的距离缩短至通常的55%。",
+      "detail2": "主动攻击仍会招来反击；其他敌对怪物伤害提高15%。"
+    }
+  },
+  "en_us": {
+    "blind_eye": {
+      "title": "Blind Seer's Eye",
+      "benefit": "Off hand: Crouch to spot moving foes",
+      "cost": "Crouching briefly dims your sight",
+      "detail1": "Every 2 s, soul sparks mark moving foes within 10 blocks.",
+      "detail2": "Marks up to 6 foes in sight. Blindness lasts 1.3 s."
+    },
+    "ash_pocket_watch": {
+      "title": "Ashen Watch",
+      "benefit": "Off hand: Run faster when near death",
+      "cost": "Your blows weaken afterward",
+      "detail1": "At 30% health or less: +32% speed for 4s.",
+      "detail2": "Then −25% melee damage for 6s; 60s cooldown."
+    },
+    "hunter_finger": {
+      "title": "Hunter's Finger",
+      "benefit": "Off hand: Shots aimed high hit harder",
+      "cost": "Your melee blows hit softer",
+      "detail1": "Projectile hits in the top third deal +25% damage.",
+      "detail2": "Player melee attacks deal 15% less."
+    },
+    "silent_copper_bell": {
+      "title": "Silent Copper Bell",
+      "benefit": "Off hand: Sound hunters hear less of your steps",
+      "cost": "You move more slowly",
+      "detail1": "Off hand: caps footstep detection at 2 blocks.",
+      "detail2": "Move 15% slower; digging and chests still make noise."
+    },
+    "drowned_heart": {
+      "title": "Drowned Heart",
+      "benefit": "Off hand: Slowly recover air underwater",
+      "cost": "Hunger comes sooner out of water",
+      "detail1": "Regain 1 air every 4 ticks underwater.\nCrouch without swimming at 7+ food to hold air.",
+      "detail2": "Holding air underwater uses food.\nOut of water, hunger comes faster."
+    },
+    "rift_featherbone": {
+      "title": "Rift Featherbone",
+      "benefit": "Off hand: Jump higher and fall slower",
+      "cost": "Hits knock you farther back",
+      "detail1": "Gravity drops 35%; falls can still hurt.",
+      "detail2": "Knockback received is 25% stronger."
+    },
+    "blood_rosary": {
+      "title": "Blood Rosary",
+      "benefit": "Off hand: Melee kills restore health",
+      "cost": "Natural healing is weaker",
+      "detail1": "Melee kills on hostile mobs restore 1 heart; 5s cooldown.",
+      "detail2": "Food-based healing is halved; potions heal normally."
+    },
+    "old_king_seal": {
+      "title": "Old King's Seal",
+      "benefit": "Off hand: Hit bosses harder",
+      "cost": "Hit other hostile mobs less hard",
+      "detail1": "Deal 20% more damage to bosses.",
+      "detail2": "Deal 15% less to other hostile mobs."
+    },
+    "miners_lamp": {
+      "title": "Miner's Lamp",
+      "benefit": "Off hand: In cover, see in the dark; sparks point north.",
+      "cost": "Light-sensitive foes notice you sooner",
+      "detail1": "Under cover: 13 s of night vision.\nThe brighter spark points north.",
+      "detail2": "Unalerted light-sensitive foes in sight within 9 blocks may attack."
+    },
+    "star_fragment": {
+      "title": "Star Fragment",
+      "benefit": "Off hand: Your mana recovers faster",
+      "cost": "You have less maximum health",
+      "detail1": "Natural mana recovery rises 35%; cast delay is unchanged.",
+      "detail2": "Lowers max health by 20%; removing it never heals."
+    },
+    "iron_coffin_nail": {
+      "title": "Iron Coffin Nail",
+      "benefit": "Off hand: Gain armor and resist knockback",
+      "cost": "You swing weapons more slowly",
+      "detail1": "+3 armor and +20 percentage points of knockback resistance.",
+      "detail2": "Attack speed drops by 18%."
+    },
+    "hollow_mask": {
+      "title": "Hollow Mask",
+      "benefit": "Off hand: Spirits overlook you at a distance",
+      "cost": "Most other monsters hit you harder",
+      "detail1": "Spirits first notice you at 55% of normal follow range.",
+      "detail2": "Spirits still retaliate.\nOther hostile monsters deal 15% more damage."
+    }
+  }
+}

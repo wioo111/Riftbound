@@ -1,0 +1,11 @@
+key slash
+wait .45
+paste function guiseq:qa261_bench_abys
+key Return
+wait .8
+
+shot relic261-en_us-s1-bench-crosshair
+key r
+wait .55
+shot relic261-en_us-s1-bench-recipe-book-layout
+
