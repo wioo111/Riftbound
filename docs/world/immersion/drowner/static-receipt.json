@@ -1,0 +1,96 @@
+{
+  "scope": "static checks and offline three-dimensional keyframe projections, not game renderer or native tests",
+  "bone_count": 24,
+  "cube_count": 63,
+  "all_original_pivots_and_cubes_preserved": true,
+  "all_original_combat_keyframes_and_timings_preserved": true,
+  "uv_no_overlap": true,
+  "variants": 3,
+  "body_height": "unchanged entity registration",
+  "animations": {
+    "idle": 2.8,
+    "walk": 1.5,
+    "listen": 0.9,
+    "action": 0.9,
+    "attack": 0.65,
+    "hurt": 0.45,
+    "death": 0.95,
+    "surface_peek": 2.6,
+    "swim": 2.1,
+    "submerged_idle": 2.7
+  },
+  "surface_waterline_model_units": 18.5,
+  "surface_nonhead_max": 17.6545536563191,
+  "offline_scope": "top row Drowner; bottom prior #300 actual resource; name-hidden comparison",
+  "audio": {
+    "reverse": {
+      "codec_name": "vorbis",
+      "sample_rate": "24000",
+      "channels": 1,
+      "duration": "0.920000",
+      "sha256": "f39dec0044d382a28fb404d8497f5190c79e749d7915d37360c7ed67db348e2d"
+    },
+    "swim": {
+      "codec_name": "vorbis",
+      "sample_rate": "24000",
+      "channels": 1,
+      "duration": "0.750000",
+      "sha256": "36d9dead4305ff45de15a23ac2f7683b9760b7ba64ccc6f45626b23cda9dd308"
+    },
+    "shore": {
+      "codec_name": "vorbis",
+      "sample_rate": "24000",
+      "channels": 1,
+      "duration": "0.700000",
+      "sha256": "b72e2f77542f9f05801ff955840931da16c538f82c39824868cafc21824baf15"
+    },
+    "enter": {
+      "codec_name": "vorbis",
+      "sample_rate": "24000",
+      "channels": 1,
+      "duration": "0.620000",
+      "sha256": "9407da55972b154dedbf4ad58b5d215a3a0975ea5f92da4fa328394eb0ec5439"
+    },
+    "leave": {
+      "codec_name": "vorbis",
+      "sample_rate": "24000",
+      "channels": 1,
+      "duration": "0.760000",
+      "sha256": "f7b2db3b3a1d7bc1a9403d650ac410886c9e44a685efec5b1902375664e8a7a1"
+    },
+    "alert": {
+      "codec_name": "vorbis",
+      "sample_rate": "24000",
+      "channels": 1,
+      "duration": "0.820000",
+      "sha256": "fd6beb261edb81d403e861114f59faf8786ef51f7854e4b0799cd2fff7ca083f"
+    },
+    "action": {
+      "codec_name": "vorbis",
+      "sample_rate": "24000",
+      "channels": 1,
+      "duration": "0.660000",
+      "sha256": "5327c82a7991033321657be51e37f00a5edfa2bd1676b4ac3308b8f3903c28be"
+    },
+    "hurt": {
+      "codec_name": "vorbis",
+      "sample_rate": "24000",
+      "channels": 1,
+      "duration": "0.430000",
+      "sha256": "acbbd9722102af230a3a75efa25be474813170b1f4e996081c18b3c403986d8f"
+    },
+    "death": {
+      "codec_name": "vorbis",
+      "sample_rate": "24000",
+      "channels": 1,
+      "duration": "0.980000",
+      "sha256": "540d4247111526885e9da9c3fd16aad4d857c3e365bfe654d0acab57a1315128"
+    }
+  },
+  "deterministic_generated_geometry_animation_textures": true,
+  "actual_runtime_tests": "pending integration sole game slot",
+  "preview_hashes": {
+    "offline-silhouettes.png": "508a41eb847ef33beac829c84e0a75049c7379c87a6bfe87d5b3e2d4fd4ff1f9",
+    "offline-model-keyframes.png": "8c69b7d6590d665fc0ce3332f2fd760a4c55d725f6a170834c343d1371a7879a"
+  }
+}
