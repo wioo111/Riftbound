@@ -1259,28 +1259,20 @@
     "钟内取补给",
     "Supplies inside"
   ],
-  "riftstrata.wayfinding.short.wild_badlands_settlement": [
-    "恶地聚落",
-    "Badlands Village"
+  "riftstrata.observatory.sky": [
+    "主世界%s·月相%s/8｜流星%s·血月%s（非预报）",
+    "Overworld %s · Moon %s/8 · Starfall %s · Blood Moon %s (not a forecast)"
   ],
-  "riftstrata.wayfinding.sign.living_stone": [
-    "找暗红地表",
-    "Seek crimson"
+  "riftstrata.observatory.thunder": [
+    "雷雨",
+    "Thunder"
   ],
-  "riftstrata.wayfinding.short.ancient_waystation": [
-    "远古驿站",
-    "Ancient Station"
+  "riftstrata.observatory.fitting": [
+    "吻合",
+    "fit"
   ],
-  "riftstrata.wayfinding.sign.copper_rails": [
-    "找铜柱残轨",
-    "Copper pillars"
-  ],
-  "riftstrata.wayfinding.sign.no_map": [
-    "入口尚未勘明",
-    "Entry uncharted"
-  ],
-  "item.riftstrata.pale_hunter_bow.detail": [
-    "普通敌人满足一项即显形3.25秒：\n身高≥0.9格且中箭处在上1/3；\n或已破防且被箭命中。",
-    "Ordinary foes glow for 3.25 s:\nHit top third (foe 0.9+ blocks tall),\nor hit while its guard is down."
+  "riftstrata.observatory.not_fitting": [
+    "未合",
+    "unfit"
   ]
 }
