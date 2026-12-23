@@ -1,0 +1,20 @@
+{
+  "owner": "root-approved synthetic Minecraft QA only",
+  "loopback": "127.0.0.1",
+  "port": 25739,
+  "seed": 2029,
+  "forge": "47.3.0",
+  "forge_args_sha256": "8bf4398328de5707a6bfb5ea84d286cc20bf72884b19b83f351495f1e7cd654a",
+  "fresh_world_absent": true,
+  "vm_started": false,
+  "scope": "controlled synthetic item use, no natural discovery",
+  "sha256": {
+    "mods/riftstrata-0.19.1-candidate-complete.jar": "07a71bb5f3f1050e5a4b13d45b7ff35d4d509ad5ee8cc9c5f0f6d177459e8b56",
+    "mods/privatesummonqa.jar": "802bbc7d380821380db2f098c7d0a5d3cd787fbb4c0f40712eba9991b75afb7b",
+    "server.properties": "4426962e99673d8b5196ee054831dc3a964f441270e5fd9ca62977bda0182c4a",
+    "config/fml.toml": "051fccc4c587acf242456e48b5aa130ab7d22254df520adba231df4c7b1cdd3b",
+    "whitelist.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "eula.txt": "ee27072e4a23e088522f740ddaab0c7c4145c186969e90a86254faa3a5ec5ce6"
+  },
+  "runner_sha256": "7e8d39782c38e504b942e61adcf3e70ab04ef35fb499ec91096b38dfbbc3b40f"
+}

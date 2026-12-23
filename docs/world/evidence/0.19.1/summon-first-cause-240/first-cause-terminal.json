@@ -1,0 +1,31 @@
+{
+  "passed": true,
+  "exit": 0,
+  "eof": true,
+  "forced": false,
+  "dimensions": [
+    "minecraft:overworld",
+    "minecraft:the_end",
+    "minecraft:the_nether",
+    "riftstrata:far_rift"
+  ],
+  "reported_full_save": true,
+  "cases": [
+    "mechanical_worm:destroyer.wait_night",
+    "slime_crown:king_slime.non_peaceful",
+    "slime_crown:king_slime.top_face",
+    "slime_crown:king_slime.swamp",
+    "slime_crown:king_slime.ground",
+    "success:king_slime",
+    "slime_crown:king_slime.nearby",
+    "slime_crown:king_slime.wait_night",
+    "mechanical_worm:destroyer.retry",
+    "success:the_destroyer",
+    "mechanical_worm:destroyer.near",
+    "mechanical_worm:destroyer.wait_night"
+  ],
+  "production": "07a71bb5f3f1050e5a4b13d45b7ff35d4d509ad5ee8cc9c5f0f6d177459e8b56",
+  "observer": "802bbc7d380821380db2f098c7d0a5d3cd787fbb4c0f40712eba9991b75afb7b",
+  "log_sha256": "ae8d103f58d1ab48fa2626c53e2f199bd393aa2579fe79510e5c1a65e973cc25",
+  "scope": "synthetic controlled server-side boss item use; no natural discovery claim"
+}
