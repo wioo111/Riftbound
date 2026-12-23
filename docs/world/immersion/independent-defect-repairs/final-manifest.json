@@ -1,0 +1,874 @@
+{
+  "commit": "31161da4ca7becfc9f21de7fa10fe18c788e4b5fa748f045ab3faea7242bef9d",
+  "language_sha256": "56dbeb17b6fe411ac8766dbb4e69cbb98fbbfadb769728d7d0f488e158dc0402",
+  "renderer_basis_sha256": "463e40e036bab286a83a152f23fe4ba840e80740b58fc49466a9334f3bf8619b",
+  "scale": "authored GeckoLib coordinates, 16 model units=1 nominal block; no UUID runtime scale, no camera/shader/renderer effects",
+  "species": [
+    {
+      "issue": 293,
+      "id": "wendigo",
+      "label": "温迪戈",
+      "assets": {
+        "geo/wendigo.geo.json": "ce7f6d1b6bb1981e72a2e389f23805a75d304ba772f6accafc912991889140c7",
+        "textures/entity/wendigo.png": "2967b454d5fa83b55d5293f61fbf36aa750a287d18877268d0867d129efda430",
+        "animations/wendigo.animation.json": "ea17c9385845e1f98c95ff6980430111fd20ee341ae099998f90a6cf48c49934"
+      },
+      "pose": "idle",
+      "movement": "walk",
+      "movement_seconds": 0.37400000000000005,
+      "nominal_bounds": [
+        27.193777381393552,
+        57.00917458121719,
+        25.160873670775786
+      ]
+    },
+    {
+      "issue": 294,
+      "id": "wraith",
+      "label": "虚灵",
+      "assets": {
+        "geo/wraith.geo.json": "36dc566c2fc98bb45f8083035924109f07ff4cd18d077305ee3d9fb6669e17ac",
+        "textures/entity/wraith.png": "6b4e86a203a8fed99c1572be4498b070c6fa9e8545ed55fa144781e62a7f5e3b",
+        "animations/wraith.animation.json": "13f87cbae1b2834b58984e27e886a0fbea1d1c84b442d25bb7d2d688b6a6fb54"
+      },
+      "pose": "idle",
+      "movement": "walk",
+      "movement_seconds": 0.37400000000000005,
+      "nominal_bounds": [
+        10.0,
+        25.561893564892667,
+        29.472501611872882
+      ]
+    },
+    {
+      "issue": 295,
+      "id": "coffin_revenant",
+      "label": "棺甲亡灵",
+      "assets": {
+        "geo/coffin_revenant.geo.json": "f177bb80e0364e4ae89b1159991ed88f8f264a8eb75592e9444154aad39f2806",
+        "textures/entity/coffin_revenant.png": "1f11e9d07bb0e69799f9b2fd33acd18ee9cdeb056ee0eb7a6f7383a8e1ca5eeb",
+        "animations/coffin_revenant.animation.json": "c0a4fb6a575dd0eb9fd8dfd209118ae9ce33cde3ab550e27516e7f8fec8e0c95"
+      },
+      "pose": "idle",
+      "movement": "walk",
+      "movement_seconds": 0.37400000000000005,
+      "nominal_bounds": [
+        17.394730970027325,
+        35.55628558694555,
+        13.203785737334119
+      ]
+    },
+    {
+      "issue": 296,
+      "id": "werewolf",
+      "label": "狼人",
+      "assets": {
+        "geo/werewolf.geo.json": "35056a9b7572b9c11b691315610749be6afbe6e1b904e2726a47eaeb6440f818",
+        "textures/entity/werewolf.png": "9f0476e83d29068df5c29ab0cb605719f1c6e5bfb4d2354367c0781f24592c4c",
+        "animations/werewolf.animation.json": "3ad2942efb155e903e6c9b2961e373592b3f995e281272a96f161099fea3295a"
+      },
+      "pose": "idle",
+      "movement": "walk",
+      "movement_seconds": 0.37400000000000005,
+      "nominal_bounds": [
+        20.363566851441483,
+        33.153482667568234,
+        30.0036134877065
+      ]
+    },
+    {
+      "issue": 297,
+      "id": "mimic",
+      "label": "拟声者",
+      "assets": {
+        "geo/mimic.geo.json": "65c5120a96447fe4239b594078a9f4b0dd50fd9c18459080db29b3f4b4fae45e",
+        "textures/entity/mimic.png": "644ff7dadfb2887dedaff357ccfa808b39cbe86f9f5ea412d6a1e8224c1c9a14",
+        "animations/mimic.animation.json": "c29a849022ceccaa1df020404fd20fb26483c0b243267b489950423812f33523"
+      },
+      "pose": "idle",
+      "movement": "walk",
+      "movement_seconds": 0.40800000000000003,
+      "nominal_bounds": [
+        11.280014418080238,
+        27.013041111720316,
+        12.284592213745523
+      ]
+    },
+    {
+      "issue": 298,
+      "id": "night_hag",
+      "label": "夜婆",
+      "assets": {
+        "geo/night_hag.geo.json": "cc23d4870442f0f47dfd485893adc975a8cb6a4c17f49be615ef0e8b5215803a",
+        "textures/entity/night_hag.png": "6995db5e2cf7def186612fee3993f9841e18f1ebfdfb0afea8865c22496e1697",
+        "animations/night_hag.animation.json": "2117746dbb0d1bda6ffdc1fc3082560e1dfb493df2cd21533028fb10237d4fd3"
+      },
+      "pose": "idle",
+      "movement": "walk",
+      "movement_seconds": 0.544,
+      "nominal_bounds": [
+        12.122207132304812,
+        28.91968415591364,
+        18.446265587100818
+      ]
+    },
+    {
+      "issue": 299,
+      "id": "drowner",
+      "label": "水鬼",
+      "assets": {
+        "geo/drowner.geo.json": "79b1181d57c440e571737570ab1ec4f9609d1e3342f4f18277d48e4c1afb89ff",
+        "textures/entity/drowner.png": "ec120f739a7ebafd2decda75fcd3751dbb4e6eb52e12ce222f74eb6506f177e8",
+        "animations/drowner.animation.json": "bb98175d563c29dd014e8fd743e114f5e5ac5d407b89a3d4b1e28aadcd35df50"
+      },
+      "pose": "idle",
+      "movement": "walk",
+      "movement_seconds": 0.51,
+      "nominal_bounds": [
+        17.0,
+        20.474870420449243,
+        23.32671778485259
+      ]
+    },
+    {
+      "issue": 300,
+      "id": "shriek_wraith",
+      "label": "尖啸亡灵",
+      "assets": {
+        "geo/shriek_wraith.geo.json": "c141cddc647646164432da200bb61a3ecbde2f8db320924108c903a1bcfe106e",
+        "textures/entity/shriek_wraith.png": "61d623255899c821916c0bac67354d11c38c90b941afa9f4f8d2a02dc6c7c854",
+        "animations/shriek_wraith.animation.json": "9652c709c33d04a4bafd4acf1801a8c7646dade2ac7ca54e8db6f70dba3602c7"
+      },
+      "pose": "idle",
+      "movement": "walk",
+      "movement_seconds": 0.6120000000000001,
+      "nominal_bounds": [
+        14.748936071079509,
+        33.0696924048944,
+        11.336988341344933
+      ]
+    },
+    {
+      "issue": 301,
+      "id": "red_clad_ghost",
+      "label": "红衣幽魂",
+      "assets": {
+        "geo/red_clad_ghost.geo.json": "652d24cb5c475fd8e28c92016950327855c484e4b40c85c895e42434bba7a203",
+        "textures/entity/red_clad_ghost.png": "cac634e8dcce63883a6e925a4fe2dec7e58a621dbc7d1da7e31115e3a9b75c63",
+        "animations/red_clad_ghost.animation.json": "514cb81201ac967223f081e76be3e2a2e1ddf086435a692483ebc628c6e268f3"
+      },
+      "pose": "idle",
+      "movement": "walk",
+      "movement_seconds": 0.8160000000000001,
+      "nominal_bounds": [
+        12.0,
+        30.0,
+        16.0
+      ]
+    },
+    {
+      "issue": 302,
+      "id": "star_deer",
+      "label": "星辉鹿",
+      "assets": {
+        "geo/star_deer.geo.json": "9941ce47c2c304e34d7f17e0da58dc648cda71508f861d3ef0848a5959f70f32",
+        "textures/entity/star_deer.png": "f05b1fa4466b0bb3f5cdf5ecb11cae9f2bd284d5ba26ffa2320ec2fc747eee37",
+        "animations/star_deer.animation.json": "3e00c2959bddcdbab631f428261e8e04c283a3e1a8107f279481de8b5f35d60b"
+      },
+      "pose": "idle",
+      "movement": "walk",
+      "movement_seconds": 0.37400000000000005,
+      "nominal_bounds": [
+        12.866025403784437,
+        39.71410161513776,
+        27.464101615137757
+      ]
+    },
+    {
+      "issue": 303,
+      "id": "floating_whale",
+      "label": "浮空鲸",
+      "assets": {
+        "geo/floating_whale.geo.json": "e2ebb85df6d9e739cf29f448dc542acc1c3bbe099ad2339e0705ab0c07e706cb",
+        "textures/entity/floating_whale.png": "30171ba75e7c12fd45fa61588cecf5c3b74bdc0e8d1937b51323099401c868f2",
+        "animations/floating_whale.animation.json": "1a0199060155217301d9d85678edc3e8a5bdae511ea9e8d34ecd01fc6a922bd5"
+      },
+      "pose": "cruise",
+      "movement": "cruise",
+      "movement_seconds": 2.652,
+      "nominal_bounds": [
+        173.30315057339544,
+        86.97230709133385,
+        238.11560375008338
+      ]
+    },
+    {
+      "issue": 304,
+      "id": "crystal_butterfly",
+      "label": "晶翼蝶",
+      "assets": {
+        "geo/crystal_butterfly.geo.json": "d3ae573b929c6164615612458f9025198ab6346363e542c46ac757893645ba73",
+        "textures/entity/crystal_butterfly.png": "6c8b61a4f55ae146a68206661ed0bf829172ea0e2456e75d00ac79fff4929e92",
+        "animations/crystal_butterfly.animation.json": "bcf1a940feb699797266ff81d67d172d73b28bf2d6b055889e9ee72c8216b9d0"
+      },
+      "pose": "fly",
+      "movement": "fly",
+      "movement_seconds": 0.20400000000000001,
+      "nominal_bounds": [
+        32.25679362676054,
+        5.045636504105319,
+        22.271924178504513
+      ]
+    },
+    {
+      "issue": 305,
+      "id": "rock_shell",
+      "label": "岩壳兽",
+      "assets": {
+        "geo/rock_shell.geo.json": "ae649b136548825764b41514fa0d689097557989ec8d98bff8eea5e03fb03ffd",
+        "textures/entity/rock_shell.png": "3b2cf2fa4e3a4bd8eba55ffbc43766d5f8e388afab46a033a0e2d1a47692c7b4",
+        "animations/rock_shell.animation.json": "9cf4e101c460b7a830ba80f1259a796ea4f8400f6157ce3cf5a273575b511546"
+      },
+      "pose": "idle",
+      "movement": "walk",
+      "movement_seconds": 0.40800000000000003,
+      "nominal_bounds": [
+        17.301580182812128,
+        15.594031335697467,
+        27.0
+      ]
+    },
+    {
+      "issue": 306,
+      "id": "rift_hound",
+      "label": "裂隙猎犬",
+      "assets": {
+        "geo/rift_hound.geo.json": "5581139729a14c2124c5d9fdd87732b34aa2c8efba1aea7be63dbd6053cb6ca1",
+        "textures/entity/rift_hound.png": "395a404e6784b0aa5c2af6eae0091d5c922c2e7b273eb0183d645f12e872d3aa",
+        "animations/rift_hound.animation.json": "23e4800f4cdd8831aa592afa5972cb04b8c09f90bdb86c3dd044d18a7e8cd557"
+      },
+      "pose": "idle",
+      "movement": "bound",
+      "movement_seconds": 0.238,
+      "nominal_bounds": [
+        8.56573361653802,
+        15.60721653200648,
+        38.18017562309147
+      ]
+    },
+    {
+      "issue": 307,
+      "id": "void_eel",
+      "label": "虚空鳗",
+      "assets": {
+        "geo/void_eel.geo.json": "dfe716cb81f35c16873924131306aa26c86b3de398d66b13cf2cda8a3f54cd2c",
+        "textures/entity/void_eel.png": "4a85a9e3128e0032fcbb7d9b0e3f3d7209ab04abf12376514cce5d86a1f52590",
+        "animations/void_eel.animation.json": "cafdd7458989b5a0755eb585e44e415777254d5e174eacb6233e4b97ff6d09ea"
+      },
+      "pose": "lurk",
+      "movement": "lurk",
+      "movement_seconds": 0.68,
+      "nominal_bounds": [
+        29.521892789151416,
+        15.645910939272582,
+        87.11133388929018
+      ]
+    },
+    {
+      "issue": 308,
+      "id": "lost_sentinel",
+      "label": "失落哨兵",
+      "assets": {
+        "geo/lost_sentinel.geo.json": "92f0267ce7191ce07f8e0e090e7efa9906f3b800e40f377041977d79c1204397",
+        "textures/entity/lost_sentinel.png": "bd3fc27ec3e48091083f66b905ae7f1b444f58c05a9f2345375ec2c1d43dbb4f",
+        "animations/lost_sentinel.animation.json": "e370a353a8ad0333dd2b2624488a56f7df8ebcb8b8b1cee3a1043942db27f2e5"
+      },
+      "pose": "idle",
+      "movement": "patrol",
+      "movement_seconds": 0.544,
+      "nominal_bounds": [
+        12.0,
+        32.00897637470213,
+        9.252006899446611
+      ]
+    },
+    {
+      "issue": 309,
+      "id": "court_guard",
+      "label": "王庭守卫",
+      "assets": {
+        "geo/court_guard.geo.json": "dd194acf3ebfb18ba5c5420c232bbda9a2d2e36a30e259a64a3d15ed46051ddb",
+        "textures/entity/court_guard.png": "0926d2aa26882afa01a4df848c64dc2e783f0cc69682fc5baf6225896670be39",
+        "animations/court_guard.animation.json": "c0fca24db2e87e6bb14514b1d3a32aa5725d620d52e6a5b6faac36c7f2eba7b9"
+      },
+      "pose": "kneel",
+      "movement": "kneel",
+      "movement_seconds": 1.36,
+      "nominal_bounds": [
+        23.231569246949398,
+        38.36738344088688,
+        29.00633897761725
+      ]
+    },
+    {
+      "issue": 310,
+      "id": "copper_sentinel",
+      "label": "铜制巡守者",
+      "assets": {
+        "geo/copper_sentinel.geo.json": "9877ec0f349883539e9f8681258c8d0e0c40c31f5cecda18769507c77e259544",
+        "textures/entity/copper_sentinel.png": "0680a1694c831bbee0869c6ac5a11185bfefd3259373e83829ffde0220da77a6",
+        "animations/copper_sentinel.animation.json": "b95152f699c7ccfde99b3ccc2253d3e566b2f90a69e35924f47a406b2aa88342"
+      },
+      "pose": "sentinel.sleep",
+      "movement": "sentinel.walk",
+      "movement_seconds": 0.40800000000000003,
+      "nominal_bounds": [
+        12.0,
+        23.0,
+        12.0
+      ]
+    },
+    {
+      "issue": 311,
+      "id": "ruin_scavenger",
+      "label": "遗迹拾荒兽",
+      "assets": {
+        "geo/ruin_scavenger.geo.json": "43780b0956e142a73f798fa7ae73bdd0e90d061b16b48933e211ef9a7346c8ac",
+        "textures/entity/ruin_scavenger.png": "92d42b087bd3892aa8ec6681354e1a921dc4dd2b4f40d2c5274b3405564e145f",
+        "animations/ruin_scavenger.animation.json": "4e9acf4b7495e5ea1d4793fc0a31cca302122a8558af515d9a40b94da895cc2a"
+      },
+      "pose": "scavenger.idle",
+      "movement": "scavenger.walk",
+      "movement_seconds": 0.40800000000000003,
+      "nominal_bounds": [
+        8.0,
+        9.0,
+        16.0
+      ]
+    },
+    {
+      "issue": 312,
+      "id": "silent_miner",
+      "label": "缄默矿工",
+      "assets": {
+        "geo/silent_miner.geo.json": "3a2e4eb02e04c97510747357e2cde4ba165dc4e4f480f0f324240b3b94f2a0ea",
+        "textures/entity/silent_miner.png": "5332f54914540b4bfdaf2336d7176366fd4b62d6e316f419f392f908da741c09",
+        "animations/silent_miner.animation.json": "14a04744b969ce594c5fda28616617d2abd1868b5863b258ffa4302d1f7ba940"
+      },
+      "pose": "idle",
+      "movement": "walk",
+      "movement_seconds": 0.40800000000000003,
+      "nominal_bounds": [
+        17.27432319114479,
+        28.884101248707992,
+        19.81024905848686
+      ]
+    },
+    {
+      "issue": 313,
+      "id": "bell_keeper",
+      "label": "吊钟看守",
+      "assets": {
+        "geo/bell_keeper.geo.json": "d109cdb0850b19da5da929ed06bbd06a9168b7a196d94ac79a480bd619477129",
+        "textures/entity/bell_keeper.png": "490f691942f29d2cc95b14dc35a1e8a923f41bccd4991ef3d04d03c781b2c0b7",
+        "animations/bell_keeper.animation.json": "92a6fb6ff3939d9637cd37263eb3234a6cc6560841559324644d611df0f5bb03"
+      },
+      "pose": "idle",
+      "movement": "walk",
+      "movement_seconds": 0.40800000000000003,
+      "nominal_bounds": [
+        19.27545922998779,
+        32.0,
+        12.0
+      ]
+    },
+    {
+      "issue": 314,
+      "id": "stele_bearer",
+      "label": "负碑者",
+      "assets": {
+        "geo/stele_bearer.geo.json": "291da5df9f701b10f392cf9b3d6b5cf0a028edfcd59f4824705de011ba12e8cf",
+        "textures/entity/stele_bearer.png": "df9bafeace0e5032b22aba8cd2498f271e76b6ba70381724a59247377bcd1bd5",
+        "animations/stele_bearer.animation.json": "7d3df4ac45baabee4d4eb97260d11fc94e1d064340e40de11bacdcc4b97e0e75"
+      },
+      "pose": "idle",
+      "movement": "walk",
+      "movement_seconds": 0.37400000000000005,
+      "nominal_bounds": [
+        19.094514092181456,
+        36.48643184295138,
+        28.77694442118792
+      ]
+    },
+    {
+      "issue": 315,
+      "id": "lampless_watchman",
+      "label": "无灯巡夜人",
+      "assets": {
+        "geo/lampless_watchman.geo.json": "ca2d03e4a7f2955e19e7cd63f1c2f508e4437f46d8dffca1e449cd2059631888",
+        "textures/entity/lampless_watchman.png": "d09f9a2711da64a30032a4da9d9af6423bf1ff46aa3738b95d3464715c63bdb4",
+        "animations/lampless_watchman.animation.json": "a395302518e241df6ad82bc2a180ae9ab203f99fd4875d438d9f97b9b0a8e195"
+      },
+      "pose": "idle",
+      "movement": "walk",
+      "movement_seconds": 0.646,
+      "nominal_bounds": [
+        13.01213045182656,
+        34.0,
+        14.0
+      ]
+    },
+    {
+      "issue": 316,
+      "id": "ash_feather_hunter",
+      "label": "灰羽猎手",
+      "assets": {
+        "geo/ash_feather_hunter.geo.json": "5893398c94bef11bd45380d87381dfce2f346f9a7bdfb0948b870ecb60701a21",
+        "textures/entity/ash_feather_hunter.png": "5379cfa5c668e613060ae9ee492e1b0074becb521ece1e8081f36bd5faf1dca6",
+        "animations/ash_feather_hunter.animation.json": "1b0c5097b4e7a49389a3358e4343f574f6c3e8b066d51def5c5760d4c02810fb"
+      },
+      "pose": "idle",
+      "movement": "walk",
+      "movement_seconds": 0.44200000000000006,
+      "nominal_bounds": [
+        13.172393507913139,
+        27.786915349979854,
+        17.365950911268335
+      ]
+    },
+    {
+      "issue": 317,
+      "id": "iron_mask_prisoner",
+      "label": "铁面囚徒",
+      "assets": {
+        "geo/iron_mask_prisoner.geo.json": "c7ef1295a8a1c4c7a668e5b737ef5b076c887e76e1e7e1342fbe43e0b901cee1",
+        "textures/entity/iron_mask_prisoner.png": "2bbb9b1e7236edda785311565e1e1bbb8cf3473e745502501d1a243a8023a2cb",
+        "animations/iron_mask_prisoner.animation.json": "5b693d84916e71696277dc10252f279fe6d15aa29ab0add85d84de7c3a83b66d"
+      },
+      "pose": "idle",
+      "movement": "walk",
+      "movement_seconds": 0.544,
+      "nominal_bounds": [
+        15.0,
+        32.46347797748146,
+        20.778796376902964
+      ]
+    },
+    {
+      "issue": 318,
+      "id": "crag_burrower",
+      "label": "裂岩潜虫",
+      "assets": {
+        "geo/crag_burrower.geo.json": "88615a7a8d29128876613f0c656340217a82ccc95433ff0ae1a1df1a6479bd8b",
+        "textures/entity/crag_burrower.png": "10a8a1e9e2adfe6054d524928dbda6bf5c4ba0e01616a71b1cf3d6555ac842d5",
+        "animations/crag_burrower.animation.json": "c7700d413c0dc3b74baa706e6e949d346b9b3519502d800185cf2af8944ee941"
+      },
+      "pose": "burrower.idle",
+      "movement": "burrower.move",
+      "movement_seconds": 0.30600000000000005,
+      "nominal_bounds": [
+        19.82177435765598,
+        10.0,
+        43.0
+      ]
+    },
+    {
+      "issue": 319,
+      "id": "corrosion_wing",
+      "label": "腐蚀翼兽",
+      "assets": {
+        "geo/corrosion_wing.geo.json": "f2fd96b72828c3f4e6e2c2fdd0cb0a1620a951e592a23395583cc663c8ab59e5",
+        "textures/entity/corrosion_wing.png": "875e90172f3f828994eb6a68113a066ff3b06a6d0bbc9919a3dd8f7a9df522c3",
+        "animations/corrosion_wing.animation.json": "6ad1c857bd0358a0629018b3d9631d1e35e11a28f4e2c513768dea260db9f125"
+      },
+      "pose": "corrosion_wing.fly",
+      "movement": "corrosion_wing.fly",
+      "movement_seconds": 0.20400000000000001,
+      "nominal_bounds": [
+        35.178070117530304,
+        11.470235798849835,
+        25.399368369002396
+      ]
+    },
+    {
+      "issue": 320,
+      "id": "blood_sac_crawler",
+      "label": "血囊爬虫",
+      "assets": {
+        "geo/blood_sac_crawler.geo.json": "17507ee1408f1f6a624e06c66851e6e0f76d8d95045a70e11a6a7a9cf0a1f77e",
+        "textures/entity/blood_sac_crawler.png": "0bd7b108a94fd424ca20e8a2c45609dd9e43a360fcfce170dbe1034ff4c195b1",
+        "animations/blood_sac_crawler.animation.json": "c46d88b6dc133f92bfff295f36d1f352a180673e900b7cb03ffb2d2039af37ad"
+      },
+      "pose": "blood_sac_crawler.idle",
+      "movement": "blood_sac_crawler.walk",
+      "movement_seconds": 0.34,
+      "nominal_bounds": [
+        20.113426654963245,
+        11.0,
+        23.0
+      ]
+    },
+    {
+      "issue": 321,
+      "id": "crimson_hunter",
+      "label": "猩红猎手",
+      "assets": {
+        "geo/crimson_hunter.geo.json": "327d5c3786e7820588c09ffeea75d991f592fb46ac9ff5403b85ed1beacfc332",
+        "textures/entity/crimson_hunter.png": "c3afbb7ba10553be14fffd2c1ba4eb67957683c5d915db91e0343ffdf7432c40",
+        "animations/crimson_hunter.animation.json": "766df2596967a7779812dbd7f0e95fe819f2550a3d180876c011c6b7169e348e"
+      },
+      "pose": "crimson_hunter.idle",
+      "movement": "crimson_hunter.move",
+      "movement_seconds": 0.238,
+      "nominal_bounds": [
+        15.085581438384509,
+        14.050266183836934,
+        24.55910149656185
+      ]
+    },
+    {
+      "issue": 322,
+      "id": "corpse_dog",
+      "label": "食尸犬",
+      "assets": {
+        "geo/corpse_dog.geo.json": "495ef1f7e6f1dbf88a2e677b9ad1117ed691956da48b01ed06aad1ac4c96dccd",
+        "textures/entity/corpse_dog.png": "60c6e117fa19e14001a3f549a3a9e2377e5bb0730d90c477bfd98be6b8bbc465",
+        "animations/corpse_dog.animation.json": "6bcbd2b679da93cb7a84f3e468ae2df35310849cfd7cb9024740f781e7a70cd7"
+      },
+      "pose": "idle",
+      "movement": "walk",
+      "movement_seconds": 0.476,
+      "nominal_bounds": [
+        8.0,
+        12.941267801892042,
+        30.807435897933367
+      ]
+    },
+    {
+      "issue": 323,
+      "id": "bone_stitcher",
+      "label": "缝骨兽",
+      "assets": {
+        "geo/bone_stitcher.geo.json": "4e32777685e006d3a503be2044ae4db1d426fa157f8fc854a29b4205afb951e8",
+        "textures/entity/bone_stitcher.png": "82826b7fa5ff8e76c1caf1a8555413a5bb55c06934b497cb3427ae47b2fa8d42",
+        "animations/bone_stitcher.animation.json": "91f68b8b4adc269c947d213bb830fc4a8859e0b9899501eb051d018d2beabf43"
+      },
+      "pose": "idle",
+      "movement": "walk",
+      "movement_seconds": 0.51,
+      "nominal_bounds": [
+        16.288972522527104,
+        16.703323919165552,
+        29.110763980641394
+      ]
+    },
+    {
+      "issue": 324,
+      "id": "acid_beetle",
+      "label": "腐囊巨虫",
+      "assets": {
+        "geo/acid_beetle.geo.json": "b0e0607d9eefa19c43e9e057d2a535f7a7a2a5e991367612e77be447f62e568b",
+        "textures/entity/acid_beetle.png": "729b78d417fb50dc68496bd94cae095f95f709ac407817690844533ea32a6af1",
+        "animations/acid_beetle.animation.json": "4db23c44b5d83f103f4fd9493389070dc3e4cd8cb4748362b5a47a7c8b46c94d"
+      },
+      "pose": "idle",
+      "movement": "walk",
+      "movement_seconds": 0.34,
+      "nominal_bounds": [
+        12.0,
+        9.6,
+        14.24
+      ]
+    },
+    {
+      "issue": 325,
+      "id": "lantern_jelly",
+      "label": "灯笼水母",
+      "assets": {
+        "geo/lantern_jelly.geo.json": "d514b7aed62a55305a4b1043c281115fcf2a5d2efe7d169484097832165e4c35",
+        "textures/entity/lantern_jelly.png": "66df19249d0d9a17367608f25ad82422892c9c512b5ce482f7fb42e6bb3070f6",
+        "animations/lantern_jelly.animation.json": "98680aa91536f69f14c7eb10c907cfb306e3d0eab9bc3d61b99115bb0f52b991"
+      },
+      "pose": "idle",
+      "movement": "swim",
+      "movement_seconds": 0.68,
+      "nominal_bounds": [
+        12.0,
+        15.0,
+        10.0
+      ]
+    },
+    {
+      "issue": 326,
+      "id": "abyss_stalker",
+      "label": "深渊潜鲨",
+      "assets": {
+        "geo/abyss_stalker.geo.json": "74737f485ac07f98294bf289b019e70df46b9e86ec6b108ef8fd810b8168b9ad",
+        "textures/entity/abyss_stalker.png": "1b011f6b682de43f14cce88d27129f85b700c9ca664a29721b5f1991e17fe65f",
+        "animations/abyss_stalker.animation.json": "5e142f51fb53d107ea7dca771329028a91bf17df63c8edfe74906202c29fbe87"
+      },
+      "pose": "swim",
+      "movement": "swim",
+      "movement_seconds": 0.476,
+      "nominal_bounds": [
+        21.042128797617927,
+        14.087466597686113,
+        37.13682074953219
+      ]
+    },
+    {
+      "issue": 327,
+      "id": "wreck_hermit",
+      "label": "沉船寄居蟹",
+      "assets": {
+        "geo/wreck_hermit.geo.json": "efe9e0cee9de596c80d11cda1f78510ddfd4ec1f3ebfe0e8d03d2d6f0c2711e2",
+        "textures/entity/wreck_hermit.png": "eb70e0ee48b8fd43ed0b83940df4885c03f24e2602ce3b809f5ce8936edefd5f",
+        "animations/wreck_hermit.animation.json": "fe548acb9dc42b7d91df2b377bdbf94f021d3fc4220fbc37c5f3db6b7ded2f45"
+      },
+      "pose": "idle",
+      "movement": "idle",
+      "movement_seconds": 0.7480000000000001,
+      "nominal_bounds": [
+        10.0,
+        7.0,
+        9.2
+      ]
+    }
+  ],
+  "family_masks": [
+    [
+      "三个虫类",
+      [
+        "crag_burrower",
+        "blood_sac_crawler",
+        "acid_beetle"
+      ]
+    ],
+    [
+      "三犬与狼人",
+      [
+        "rift_hound",
+        "corpse_dog",
+        "werewolf",
+        "crimson_hunter"
+      ]
+    ],
+    [
+      "遗迹人形",
+      [
+        "lost_sentinel",
+        "court_guard",
+        "copper_sentinel",
+        "silent_miner",
+        "bell_keeper",
+        "stele_bearer",
+        "lampless_watchman",
+        "ash_feather_hunter",
+        "iron_mask_prisoner"
+      ]
+    ],
+    [
+      "水鬼与尖啸",
+      [
+        "drowner",
+        "shriek_wraith",
+        "wraith"
+      ]
+    ],
+    [
+      "鲸与鲨",
+      [
+        "floating_whale",
+        "abyss_stalker",
+        "void_eel"
+      ]
+    ],
+    [
+      "异界两守卫",
+      [
+        "lost_sentinel",
+        "court_guard"
+      ]
+    ],
+    [
+      "长夜人形",
+      [
+        "wendigo",
+        "mimic",
+        "werewolf",
+        "coffin_revenant",
+        "red_clad_ghost",
+        "night_hag"
+      ]
+    ]
+  ],
+  "outputs": {
+    "01_总览_16种.png": "a957da376e6508629991d0a93918d26df8452bbd531aba1802428f47fc7a370e",
+    "02_总览_19种.png": "63f7e5d47fb247e4c09906d9bb413c59863a7a76d5149645567b90bf2a699bfa",
+    "03_三视图动作_01.png": "ecdecb706224159194e0abbfb127e0be3aff847c93bc17fb89b7bd96dac71c5c",
+    "04_三视图动作_02.png": "37ef7e13ca0f90661125f5533978269bf4458eaef2e2eb18837c98e6a9c86f94",
+    "05_三视图动作_03.png": "ec355218686e7fe78061313d39360d82c05fe92f8ffca4ce54308a810512ff24",
+    "06_三视图动作_04.png": "3f78f705dd4e25caf8174420ef6e281590a5114b01ec46ad566839c4ae270827",
+    "07_三视图动作_05.png": "8807a17d138b6df1960adc8fd4a66e621fb02e636e1bd041bc8fb55aa92f87af",
+    "08_三视图动作_06.png": "25f220ec9e97cf7175a79d03399f9e68af84dfa8aaff05e635bcea1960eb5480",
+    "09_三视图动作_07.png": "d288998b1e5e0532bbd39b4d70a97fdc7ecd7ae74157838d9e07b416be46aca1",
+    "10_35种统一比例黑色剪影.png": "17c104694e3ab748b2be9999c820b87e99b7b9a8cf04db9d8b2c60228d0ff92b",
+    "11_同类遮名辨识.png": "8585226a00de0049fe28f24e8ca72e103a135e25a0ac7855b90f6a396bec1b89"
+  },
+  "final_outputs": {
+    "01_总览_16种.png": "a957da376e6508629991d0a93918d26df8452bbd531aba1802428f47fc7a370e",
+    "02_总览_19种.png": "63f7e5d47fb247e4c09906d9bb413c59863a7a76d5149645567b90bf2a699bfa",
+    "03_三视图动作_01.png": "ecdecb706224159194e0abbfb127e0be3aff847c93bc17fb89b7bd96dac71c5c",
+    "04_三视图动作_02.png": "37ef7e13ca0f90661125f5533978269bf4458eaef2e2eb18837c98e6a9c86f94",
+    "05_三视图动作_03.png": "ec355218686e7fe78061313d39360d82c05fe92f8ffca4ce54308a810512ff24",
+    "06_三视图动作_04.png": "3f78f705dd4e25caf8174420ef6e281590a5114b01ec46ad566839c4ae270827",
+    "07_三视图动作_05.png": "8807a17d138b6df1960adc8fd4a66e621fb02e636e1bd041bc8fb55aa92f87af",
+    "08_三视图动作_06.png": "25f220ec9e97cf7175a79d03399f9e68af84dfa8aaff05e635bcea1960eb5480",
+    "09_三视图动作_07.png": "d288998b1e5e0532bbd39b4d70a97fdc7ecd7ae74157838d9e07b416be46aca1",
+    "10_35种统一比例黑色剪影.png": "17c104694e3ab748b2be9999c820b87e99b7b9a8cf04db9d8b2c60228d0ff92b",
+    "11_同类遮名辨识.png": "8585226a00de0049fe28f24e8ca72e103a135e25a0ac7855b90f6a396bec1b89",
+    "12_温迪戈12种稳定组合.png": "7428700f0899928b948e8fb50ea6e00d05eaa76a1f8a0a0fec9c8307b85ecca4",
+    "13_温迪戈骨色独立复核.png": "6e6fec52f6b7279ce9c73635c6e2a246d6f975c9273d5467939b81e178171cc3",
+    "14_温迪戈断角独立复核.png": "99513bc76f306fc6a6d55f0725337f249e5ffc41250a91e190ac179622e8571e"
+  },
+  "wendigo_variants": {
+    "exact_asset_commit": "31161da4ca7becfc9f21de7fa10fe18c788e4b5fa748f045ab3faea7242bef9d",
+    "renderer_sha256": "bd14f2227c8f87f3d6ece87264d60ff0d825fce3a303f4750c73abf697d39694",
+    "independent_evidence_commit": "267181e4a4c9096d4940b759442b3126f4fb6b92fdf54565be6d8fe6f13b0e7f",
+    "verified_files": {
+      "geo/wendigo.geo.json": "ce7f6d1b6bb1981e72a2e389f23805a75d304ba772f6accafc912991889140c7",
+      "animations/wendigo.animation.json": "ea17c9385845e1f98c95ff6980430111fd20ee341ae099998f90a6cf48c49934",
+      "textures/entity/wendigo.png": "2967b454d5fa83b55d5293f61fbf36aa750a287d18877268d0867d129efda430",
+      "textures/entity/wendigo_ashen.png": "4b64f886f49f9db72f3fcf8af47ed2eb98c6d7037a2b24c73987ee7ea8f5086c",
+      "textures/entity/wendigo_ochre.png": "98e6c2ae3dbd6b462fa0a720f7a80ff83f26f3797f96f9e99e1099d9858f06c4",
+      "sounds/wild/wendigo/branch.ogg": "e2afbbfa545744b4adfba71023297cf2db3f880aa227bfab9f9c91e44d643867",
+      "sounds/wild/wendigo/breath.ogg": "39ca7ec14a231c0c3fc3aaaa678bd6b61f93575e1fad1d7651f7029a85428bbd",
+      "sounds/wild/wendigo/impact.ogg": "36fbe0c7b3a9ffefe98ff49a4ed5298e497b426c3ab90b71e06ec5f92893531f"
+    },
+    "copied_independent_evidence": {
+      "13_温迪戈骨色独立复核.png": "6e6fec52f6b7279ce9c73635c6e2a246d6f975c9273d5467939b81e178171cc3",
+      "14_温迪戈断角独立复核.png": "99513bc76f306fc6a6d55f0725337f249e5ffc41250a91e190ac179622e8571e",
+      "wendigo-independent-verified.json": "ff00c85ac3e85a0890e35b7b37e0fb294234dfede8799f3b74df7e1327bceaaa"
+    },
+    "actual_combinations": [
+      {
+        "uuid_example": "00000000-0000-0000-0000-000000000000",
+        "pigment": 0,
+        "fracture_mask": 0,
+        "texture": "textures/entity/wendigo.png",
+        "texture_sha256": "2967b454d5fa83b55d5293f61fbf36aa750a287d18877268d0867d129efda430",
+        "hidden_distal_bones": []
+      },
+      {
+        "uuid_example": "00000000-0000-0000-0000-000000000001",
+        "pigment": 0,
+        "fracture_mask": 1,
+        "texture": "textures/entity/wendigo.png",
+        "texture_sha256": "2967b454d5fa83b55d5293f61fbf36aa750a287d18877268d0867d129efda430",
+        "hidden_distal_bones": [
+          "antler_variant"
+        ]
+      },
+      {
+        "uuid_example": "00000000-0000-0000-0000-000000000002",
+        "pigment": 0,
+        "fracture_mask": 2,
+        "texture": "textures/entity/wendigo.png",
+        "texture_sha256": "2967b454d5fa83b55d5293f61fbf36aa750a287d18877268d0867d129efda430",
+        "hidden_distal_bones": [
+          "antler_left_tip"
+        ]
+      },
+      {
+        "uuid_example": "00000000-0000-0000-0000-000000000003",
+        "pigment": 0,
+        "fracture_mask": 3,
+        "texture": "textures/entity/wendigo.png",
+        "texture_sha256": "2967b454d5fa83b55d5293f61fbf36aa750a287d18877268d0867d129efda430",
+        "hidden_distal_bones": [
+          "antler_variant",
+          "antler_left_tip"
+        ]
+      },
+      {
+        "uuid_example": "00000000-0000-0001-0000-000000000000",
+        "pigment": 1,
+        "fracture_mask": 0,
+        "texture": "textures/entity/wendigo_ashen.png",
+        "texture_sha256": "4b64f886f49f9db72f3fcf8af47ed2eb98c6d7037a2b24c73987ee7ea8f5086c",
+        "hidden_distal_bones": []
+      },
+      {
+        "uuid_example": "00000000-0000-0001-0000-000000000001",
+        "pigment": 1,
+        "fracture_mask": 1,
+        "texture": "textures/entity/wendigo_ashen.png",
+        "texture_sha256": "4b64f886f49f9db72f3fcf8af47ed2eb98c6d7037a2b24c73987ee7ea8f5086c",
+        "hidden_distal_bones": [
+          "antler_variant"
+        ]
+      },
+      {
+        "uuid_example": "00000000-0000-0001-0000-000000000002",
+        "pigment": 1,
+        "fracture_mask": 2,
+        "texture": "textures/entity/wendigo_ashen.png",
+        "texture_sha256": "4b64f886f49f9db72f3fcf8af47ed2eb98c6d7037a2b24c73987ee7ea8f5086c",
+        "hidden_distal_bones": [
+          "antler_left_tip"
+        ]
+      },
+      {
+        "uuid_example": "00000000-0000-0001-0000-000000000003",
+        "pigment": 1,
+        "fracture_mask": 3,
+        "texture": "textures/entity/wendigo_ashen.png",
+        "texture_sha256": "4b64f886f49f9db72f3fcf8af47ed2eb98c6d7037a2b24c73987ee7ea8f5086c",
+        "hidden_distal_bones": [
+          "antler_variant",
+          "antler_left_tip"
+        ]
+      },
+      {
+        "uuid_example": "00000000-0000-0002-0000-000000000000",
+        "pigment": 2,
+        "fracture_mask": 0,
+        "texture": "textures/entity/wendigo_ochre.png",
+        "texture_sha256": "98e6c2ae3dbd6b462fa0a720f7a80ff83f26f3797f96f9e99e1099d9858f06c4",
+        "hidden_distal_bones": []
+      },
+      {
+        "uuid_example": "00000000-0000-0002-0000-000000000001",
+        "pigment": 2,
+        "fracture_mask": 1,
+        "texture": "textures/entity/wendigo_ochre.png",
+        "texture_sha256": "98e6c2ae3dbd6b462fa0a720f7a80ff83f26f3797f96f9e99e1099d9858f06c4",
+        "hidden_distal_bones": [
+          "antler_variant"
+        ]
+      },
+      {
+        "uuid_example": "00000000-0000-0002-0000-000000000002",
+        "pigment": 2,
+        "fracture_mask": 2,
+        "texture": "textures/entity/wendigo_ochre.png",
+        "texture_sha256": "98e6c2ae3dbd6b462fa0a720f7a80ff83f26f3797f96f9e99e1099d9858f06c4",
+        "hidden_distal_bones": [
+          "antler_left_tip"
+        ]
+      },
+      {
+        "uuid_example": "00000000-0000-0002-0000-000000000003",
+        "pigment": 2,
+        "fracture_mask": 3,
+        "texture": "textures/entity/wendigo_ochre.png",
+        "texture_sha256": "98e6c2ae3dbd6b462fa0a720f7a80ff83f26f3797f96f9e99e1099d9858f06c4",
+        "hidden_distal_bones": [
+          "antler_variant",
+          "antler_left_tip"
+        ]
+      }
+    ],
+    "variant_image_sha256": "7428700f0899928b948e8fb50ea6e00d05eaa76a1f8a0a0fec9c8307b85ecca4"
+  }
+}
