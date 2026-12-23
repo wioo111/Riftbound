@@ -1,0 +1,1 @@
+PASS exact compiled production pendingRupture method: 1296 boundary cases and 14 cold-resume one-burst countdowns; only method bytecode copied to remove Minecraft class bootstrap, no entity/game invocation.

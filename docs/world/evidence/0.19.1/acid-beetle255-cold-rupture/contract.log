@@ -1,0 +1,15 @@
+Exception in thread "main" java.lang.ExceptionInInitializerError
+	at net.minecraft.resources.ResourceKey.createRegistryKey(ResourceKey.java:26)
+	at net.minecraft.core.registries.Registries.createRegistryKey(Registries.java:200)
+	at net.minecraft.core.registries.Registries.<clinit>(Registries.java:93)
+	at net.minecraft.world.flag.FeatureElement.<clinit>(FeatureElement.java:18)
+	at net.minecraft.network.syncher.EntityDataSerializers.<clinit>(EntityDataSerializers.java:55)
+	at net.minecraft.world.entity.Entity.<clinit>(Entity.java:199)
+	at dev.riftstrata.world.wildlife.RuptureContract.main(RuptureContract.java:3)
+Caused by: java.lang.IllegalArgumentException: Not bootstrapped (called from registry ResourceKey[minecraft:root / minecraft:root])
+	at net.minecraft.server.Bootstrap.createBootstrapException(Bootstrap.java:113)
+	at net.minecraft.server.Bootstrap.checkBootstrapCalled(Bootstrap.java:106)
+	at net.minecraft.core.MappedRegistry.<init>(MappedRegistry.java:85)
+	at net.minecraft.core.MappedRegistry.<init>(MappedRegistry.java:81)
+	at net.minecraft.core.registries.BuiltInRegistries.<clinit>(BuiltInRegistries.java:113)
+	... 7 more

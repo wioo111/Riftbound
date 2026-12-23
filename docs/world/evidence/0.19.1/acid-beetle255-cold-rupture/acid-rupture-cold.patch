@@ -1,0 +1,41 @@
+--- a/src/main/java/dev/riftstrata/world/wildlife/AcidBeetle.java
++++ b/src/main/java/dev/riftstrata/world/wildlife/AcidBeetle.java
+@@ -19,6 +19,8 @@
+ import software.bernie.geckolib.core.animation.RawAnimation;
+ 
+ public final class AcidBeetle extends WildMonster {
++    private static final int RUPTURE_TICKS = 14;
++    private static final String RUPTURE_TAG = "WildAcidRupture";
+     private int rupture;
+     public AcidBeetle(EntityType<? extends Monster> type, Level level) { super(type, level); }
+     static AttributeSupplier.Builder attributes() { return basic(15, .245, 2, 11); }
+@@ -27,11 +29,28 @@
+         boolean firstDeath = !dead;
+         super.die(source);
+         if (!firstDeath || !dead) return;
+-        if (!level().isClientSide && deathTime == 0 && rupture == 0) { rupture = 14; cue("alert", .75F); }
++        if (!level().isClientSide && deathTime == 0 && rupture == 0) { rupture = RUPTURE_TICKS; cue("alert", .75F); }
+     }
+     @Override protected void tickDeath() {
+         if (!level().isClientSide && rupture > 0 && --rupture == 0) acid(position(), 2.05, 2);
+         super.tickDeath();
++    }
++    // Only an explicitly accepted, still-pending death burst may survive a chunk
++    // unload or world restart. Vanilla persists Health and DeathTime, but those
++    // alone do not prove Forge accepted die(); legacy or canceled deaths must not arm it.
++    static int pendingRupture(boolean dying, int age, int remaining) {
++        return dying && age >= 0 && age < RUPTURE_TICKS
++                && remaining == RUPTURE_TICKS - age ? remaining : 0;
++    }
++    @Override public void addAdditionalSaveData(net.minecraft.nbt.CompoundTag tag) {
++        super.addAdditionalSaveData(tag);
++        int pending = pendingRupture(isDeadOrDying(), deathTime, rupture);
++        if (pending > 0) tag.putInt(RUPTURE_TAG, pending);
++    }
++    @Override public void readAdditionalSaveData(net.minecraft.nbt.CompoundTag tag) {
++        super.readAdditionalSaveData(tag);
++        rupture = tag.contains(RUPTURE_TAG, net.minecraft.nbt.Tag.TAG_INT)
++                ? pendingRupture(isDeadOrDying(), deathTime, tag.getInt(RUPTURE_TAG)) : 0;
+     }
+     private void acid(Vec3 impact, double radius, int damage) {
+         if (!(level() instanceof ServerLevel server)) return;

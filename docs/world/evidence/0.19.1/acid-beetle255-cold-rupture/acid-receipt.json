@@ -1,0 +1,11 @@
+{
+  "baseline": "65a1bc51",
+  "baselineSHA": "478aa3c0695637aab07b146824f2432bc8c9b3db0d3154571e263b29c93210dd",
+  "candidateSHA": "92fdbe8b92496b83935fdebdc5664e667fb885499844f44369c82ce080f20dca",
+  "patchSHA": "d90799e4b5aeb5b39b677663c2f428f93131181c2b71e99615ba5756856b6514",
+  "changedEntries": [
+    "dev/riftstrata/world/wildlife/AcidBeetle.class"
+  ],
+  "privateCandidate": true,
+  "runtimeNotYetTested": true
+}

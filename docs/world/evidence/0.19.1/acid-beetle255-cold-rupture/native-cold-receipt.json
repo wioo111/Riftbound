@@ -1,0 +1,97 @@
+{
+  "issue": 255,
+  "scope": "Native cold-death countdown persistence only; no new natural spawn or GUI claim. Two independent native save copies, player credited native iron-sword kill, actual cold process and no duplicate burst. Before this patch all existing ordinary damage/loot/AI unchanged. A run reached completion but old harness waited because sentinel prefix mismatched; private abort flagged graceful normal stop, subsequent runner corrected. First direct static helper execution failed due unbootstrapped registry, exact method bytecode test passed without launching game.",
+  "base": "65a1bc51d486b9427f707ba7653f01edb6342b296e94bbb518ff554a2d9e135c",
+  "baseCompleteSHA": "478aa3c0695637aab07b146824f2432bc8c9b3db0d3154571e263b29c93210dd",
+  "candidateCompleteSHA": "92fdbe8b92496b83935fdebdc5664e667fb885499844f44369c82ce080f20dca",
+  "probeSHA": "e7148eafd2c32e00bda261ee315f4559c12bf72342ccb99377d160ec212a6431",
+  "patchSHA": "d90799e4b5aeb5b39b677663c2f428f93131181c2b71e99615ba5756856b6514",
+  "seed": 948123,
+  "sameNaturalUUID": "3ef3a4b6-72cf-40cf-9788-da9b82bc2af6",
+  "A_actualDamage": 0,
+  "B_actualDamageCount": 1,
+  "B_actualDamageAfterIronArmor": 0.88,
+  "B_damageEventBeforeVanillaDeathTimeIncrement": 13,
+  "B_actualBurstDeathTick": 14,
+  "sameNativeCorpseRemovedAfter": 20,
+  "noRepeatExtraTicks": 50,
+  "runs": {
+    "A-warm": {
+      "sourceFolder": "qa-wildlife-20261223/acid-cold-and-village-job/runtime-20261222-224324/Wild275Synthetic",
+      "actualSavedCorpse": [
+        {
+          "id": "riftstrata:acid_beetle",
+          "UUID": [
+            1056154806,
+            1926185167,
+            -1752638821,
+            -2101597450
+          ],
+          "Health": 0.0,
+          "DeathTime": 4,
+          "WildAcidRupture": null,
+          "Pos": [
+            -1074.4799999892712,
+            -11.063680920983304,
+            -4005.5
+          ]
+        }
+      ],
+      "logSHA": "4997226811d8c411e62fce90402c07438541325677ca07fc0a55565bbe72f6d2",
+      "exit": 0,
+      "allDimensionsSaved": true
+    },
+    "A-cold": {
+      "sourceFolder": "qa-wildlife-20261223/acid-cold-and-village-job/runtime-20261222-224610/Wild275Synthetic",
+      "actualSavedCorpse": [],
+      "logSHA": "d039fc2283081a2c8fbad8ec1447d9865a305f5b0c48ae68eff3bbdf26a40898",
+      "exit": 0,
+      "allDimensionsSaved": true
+    },
+    "B-warm": {
+      "sourceFolder": "qa-wildlife-20261223/acid-cold-and-village-job/runtime-20261222-224917/Wild275Synthetic",
+      "actualSavedCorpse": [
+        {
+          "id": "riftstrata:acid_beetle",
+          "UUID": [
+            1056154806,
+            1926185167,
+            -1752638821,
+            -2101597450
+          ],
+          "Health": 0.0,
+          "DeathTime": 4,
+          "WildAcidRupture": 10,
+          "Pos": [
+            -1074.4799999892712,
+            -11.063680920983304,
+            -4005.5
+          ]
+        }
+      ],
+      "logSHA": "9d59157847001c70be39ba545051569dd362dfac701b41b0d474f185b1c21cef",
+      "exit": 0,
+      "allDimensionsSaved": true
+    },
+    "B-cold": {
+      "sourceFolder": "qa-wildlife-20261223/acid-cold-and-village-job/runtime-20261222-225105/Wild275Synthetic",
+      "actualSavedCorpse": [],
+      "logSHA": "9194682cd3b784c3cafbfcdfea5353338eec6a37856f4129ae7a37f6cd74f875",
+      "exit": 0,
+      "allDimensionsSaved": true
+    }
+  },
+  "evidenceSHA": {
+    "A-cold.log": "d039fc2283081a2c8fbad8ec1447d9865a305f5b0c48ae68eff3bbdf26a40898",
+    "A-warm.log": "4997226811d8c411e62fce90402c07438541325677ca07fc0a55565bbe72f6d2",
+    "B-cold.log": "9194682cd3b784c3cafbfcdfea5353338eec6a37856f4129ae7a37f6cd74f875",
+    "B-warm.log": "9d59157847001c70be39ba545051569dd362dfac701b41b0d474f185b1c21cef",
+    "ExtractRuptureContract.java": "c6be6f8c3b450544b8dcfee8379c5ad74f8b3915f8addf15172a67555ed7a773",
+    "Wild275Observer.java": "8479a40eb8f4b77afc298097919e0139ebdee690e6f03d398dfc1fa0fb7373f2",
+    "acid-receipt.json": "a0498fbbcfa1dfe830b634f0ad66401117cbc28a5a2bc5f52b6ecf6563462fa3",
+    "acid-rupture-cold.patch": "d90799e4b5aeb5b39b677663c2f428f93131181c2b71e99615ba5756856b6514",
+    "contract-exact-bytecode.log": "3a7590806eb12e59409d8c937d523d0a349ef88790ddc35bfceeb2cec0e82011",
+    "contract.log": "3ff0ec0105878d2db7c8d74f3433c33f0d67a96f1bccc2d116ead446833aaf2e",
+    "run.py": "153d02543444b9743e591841f5878ab7a3a3ccae9e25420f979d3dfbb0971eaf"
+  }
+}
