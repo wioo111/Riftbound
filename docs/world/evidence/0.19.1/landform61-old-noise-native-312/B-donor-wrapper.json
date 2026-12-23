@@ -1,0 +1,35 @@
+{
+  "arm": "B",
+  "production_sha": "117b5eeb34689d492e7f57b8396a5c366e93b054daf5484b5d23a917dc12f372",
+  "observer_sha": "867ec7a9f931af7ff2744069b45bb552a7b1079f416abbba817d85b4ba394790",
+  "raw_sha": "144328f8a8e0ca3342647a9cedb7583ebfe3df159a9945a7e08430a58dff7e32",
+  "java_exit": 0,
+  "four_save": true,
+  "stop": [
+    "observer-terminal"
+  ],
+  "cases": [
+    "OLDNOISE61 CHECK arm=B feature=crystal_cavern state=fresh old=false upgrade=false advanced=true first=first_block expect=true",
+    "OLDNOISE61 CHECK arm=B feature=crystal_cavern state=blend_only old=true upgrade=false advanced=false first=none expect=false",
+    "OLDNOISE61 CHECK arm=B feature=crystal_cavern state=retrogen_only old=false upgrade=true advanced=false first=none expect=false",
+    "OLDNOISE61 CHECK arm=B feature=crystal_cavern state=both old=true upgrade=true advanced=false first=none expect=false",
+    "OLDNOISE61 CHECK arm=B feature=underground_lake state=fresh old=false upgrade=false advanced=true first=first_block expect=true",
+    "OLDNOISE61 CHECK arm=B feature=underground_lake state=blend_only old=true upgrade=false advanced=false first=none expect=false",
+    "OLDNOISE61 CHECK arm=B feature=underground_lake state=retrogen_only old=false upgrade=true advanced=false first=none expect=false",
+    "OLDNOISE61 CHECK arm=B feature=underground_lake state=both old=true upgrade=true advanced=false first=none expect=false",
+    "OLDNOISE61 CHECK arm=B feature=cave_cascade state=fresh old=false upgrade=false advanced=true first=first_block expect=true",
+    "OLDNOISE61 CHECK arm=B feature=cave_cascade state=blend_only old=true upgrade=false advanced=false first=none expect=false",
+    "OLDNOISE61 CHECK arm=B feature=cave_cascade state=retrogen_only old=false upgrade=true advanced=false first=none expect=false",
+    "OLDNOISE61 CHECK arm=B feature=cave_cascade state=both old=true upgrade=true advanced=false first=none expect=false",
+    "OLDNOISE61 CHECK arm=B feature=glacier_cave state=fresh old=false upgrade=false advanced=true first=first_biome expect=true",
+    "OLDNOISE61 CHECK arm=B feature=glacier_cave state=blend_only old=true upgrade=false advanced=false first=none expect=false",
+    "OLDNOISE61 CHECK arm=B feature=glacier_cave state=retrogen_only old=false upgrade=true advanced=false first=none expect=false",
+    "OLDNOISE61 CHECK arm=B feature=glacier_cave state=both old=true upgrade=true advanced=false first=none expect=false"
+  ],
+  "terminal": [
+    "OLDNOISE61 PASS arm=B cases=16 actual_registry=true fixture_in_memory=true writes=0"
+  ],
+  "donor_unchanged": true,
+  "donor_manifest_sha": "b34000daaba0b69280b2f28feb3773ff4a31028aa8705fc7ac65134e03fe382a",
+  "pass": true
+}

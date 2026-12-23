@@ -1,0 +1,4 @@
+0a8a6c0b003cc45023a2745eccf3b8085cfa247bab735d641da30bc3e1dcf729  qa-integrated-20261223/offline-312eca18-full/riftstrata-0.19.1-candidate-complete.jar
+635a0f119ce3d136292e388fd882e882e1bcfd6be14ee7f3c7fdaae5d6486456  qa-integrated-20261223/offline-312eca18-full/mapped.jar
+117b5eeb34689d492e7f57b8396a5c366e93b054daf5484b5d23a917dc12f372  /tmp/rift-old-noise61/build-312/PRIVATE-312-old-noise-B.jar
+867ec7a9f931af7ff2744069b45bb552a7b1079f416abbba817d85b4ba394790  /tmp/rift-old-noise61/build-312/observer-srg.jar

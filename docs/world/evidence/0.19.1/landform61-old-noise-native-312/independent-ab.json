@@ -1,0 +1,352 @@
+{
+  "scope": "in-memory true Forge production place entrance; no terrain writes, no regenerated B positive claimed",
+  "arms": {
+    "A": {
+      "wrapper": {
+        "arm": "A",
+        "production_sha": "0a8a6c0b003cc45023a2745eccf3b8085cfa247bab735d641da30bc3e1dcf729",
+        "observer_sha": "867ec7a9f931af7ff2744069b45bb552a7b1079f416abbba817d85b4ba394790",
+        "raw_sha": "59e912c1139bee1a99d1458f6b2bb05abfbf6024085f6cbb865df0faeea6ff72",
+        "java_exit": 0,
+        "four_save": true,
+        "stop": [
+          "safety"
+        ],
+        "terminal": [
+          "OLDNOISE61 PASS arm=A cases=16 actual_registry=true fixture_in_memory=true writes=0"
+        ],
+        "pass": false
+      },
+      "observations": [
+        {
+          "feature": "crystal_cavern",
+          "state": "fresh",
+          "old": "false",
+          "upgrade": "false",
+          "advanced": "true",
+          "first": "first_block",
+          "expected": "true"
+        },
+        {
+          "feature": "crystal_cavern",
+          "state": "blend_only",
+          "old": "true",
+          "upgrade": "false",
+          "advanced": "true",
+          "first": "first_block",
+          "expected": "true"
+        },
+        {
+          "feature": "crystal_cavern",
+          "state": "retrogen_only",
+          "old": "false",
+          "upgrade": "true",
+          "advanced": "false",
+          "first": "none",
+          "expected": "false"
+        },
+        {
+          "feature": "crystal_cavern",
+          "state": "both",
+          "old": "true",
+          "upgrade": "true",
+          "advanced": "false",
+          "first": "none",
+          "expected": "false"
+        },
+        {
+          "feature": "underground_lake",
+          "state": "fresh",
+          "old": "false",
+          "upgrade": "false",
+          "advanced": "true",
+          "first": "first_block",
+          "expected": "true"
+        },
+        {
+          "feature": "underground_lake",
+          "state": "blend_only",
+          "old": "true",
+          "upgrade": "false",
+          "advanced": "true",
+          "first": "first_block",
+          "expected": "true"
+        },
+        {
+          "feature": "underground_lake",
+          "state": "retrogen_only",
+          "old": "false",
+          "upgrade": "true",
+          "advanced": "false",
+          "first": "none",
+          "expected": "false"
+        },
+        {
+          "feature": "underground_lake",
+          "state": "both",
+          "old": "true",
+          "upgrade": "true",
+          "advanced": "false",
+          "first": "none",
+          "expected": "false"
+        },
+        {
+          "feature": "cave_cascade",
+          "state": "fresh",
+          "old": "false",
+          "upgrade": "false",
+          "advanced": "true",
+          "first": "first_block",
+          "expected": "true"
+        },
+        {
+          "feature": "cave_cascade",
+          "state": "blend_only",
+          "old": "true",
+          "upgrade": "false",
+          "advanced": "true",
+          "first": "first_block",
+          "expected": "true"
+        },
+        {
+          "feature": "cave_cascade",
+          "state": "retrogen_only",
+          "old": "false",
+          "upgrade": "true",
+          "advanced": "false",
+          "first": "none",
+          "expected": "false"
+        },
+        {
+          "feature": "cave_cascade",
+          "state": "both",
+          "old": "true",
+          "upgrade": "true",
+          "advanced": "false",
+          "first": "none",
+          "expected": "false"
+        },
+        {
+          "feature": "glacier_cave",
+          "state": "fresh",
+          "old": "false",
+          "upgrade": "false",
+          "advanced": "true",
+          "first": "first_biome",
+          "expected": "true"
+        },
+        {
+          "feature": "glacier_cave",
+          "state": "blend_only",
+          "old": "true",
+          "upgrade": "false",
+          "advanced": "true",
+          "first": "first_biome",
+          "expected": "true"
+        },
+        {
+          "feature": "glacier_cave",
+          "state": "retrogen_only",
+          "old": "false",
+          "upgrade": "true",
+          "advanced": "false",
+          "first": "none",
+          "expected": "false"
+        },
+        {
+          "feature": "glacier_cave",
+          "state": "both",
+          "old": "true",
+          "upgrade": "true",
+          "advanced": "false",
+          "first": "none",
+          "expected": "false"
+        }
+      ],
+      "dimensions": [
+        "minecraft:overworld",
+        "minecraft:the_end",
+        "minecraft:the_nether",
+        "riftstrata:far_rift"
+      ]
+    },
+    "B-donor": {
+      "wrapper": {
+        "arm": "B",
+        "production_sha": "117b5eeb34689d492e7f57b8396a5c366e93b054daf5484b5d23a917dc12f372",
+        "observer_sha": "867ec7a9f931af7ff2744069b45bb552a7b1079f416abbba817d85b4ba394790",
+        "raw_sha": "144328f8a8e0ca3342647a9cedb7583ebfe3df159a9945a7e08430a58dff7e32",
+        "java_exit": 0,
+        "four_save": true,
+        "stop": [
+          "observer-terminal"
+        ],
+        "terminal": [
+          "OLDNOISE61 PASS arm=B cases=16 actual_registry=true fixture_in_memory=true writes=0"
+        ],
+        "donor_unchanged": true,
+        "donor_manifest_sha": "b34000daaba0b69280b2f28feb3773ff4a31028aa8705fc7ac65134e03fe382a",
+        "pass": true
+      },
+      "observations": [
+        {
+          "feature": "crystal_cavern",
+          "state": "fresh",
+          "old": "false",
+          "upgrade": "false",
+          "advanced": "true",
+          "first": "first_block",
+          "expected": "true"
+        },
+        {
+          "feature": "crystal_cavern",
+          "state": "blend_only",
+          "old": "true",
+          "upgrade": "false",
+          "advanced": "false",
+          "first": "none",
+          "expected": "false"
+        },
+        {
+          "feature": "crystal_cavern",
+          "state": "retrogen_only",
+          "old": "false",
+          "upgrade": "true",
+          "advanced": "false",
+          "first": "none",
+          "expected": "false"
+        },
+        {
+          "feature": "crystal_cavern",
+          "state": "both",
+          "old": "true",
+          "upgrade": "true",
+          "advanced": "false",
+          "first": "none",
+          "expected": "false"
+        },
+        {
+          "feature": "underground_lake",
+          "state": "fresh",
+          "old": "false",
+          "upgrade": "false",
+          "advanced": "true",
+          "first": "first_block",
+          "expected": "true"
+        },
+        {
+          "feature": "underground_lake",
+          "state": "blend_only",
+          "old": "true",
+          "upgrade": "false",
+          "advanced": "false",
+          "first": "none",
+          "expected": "false"
+        },
+        {
+          "feature": "underground_lake",
+          "state": "retrogen_only",
+          "old": "false",
+          "upgrade": "true",
+          "advanced": "false",
+          "first": "none",
+          "expected": "false"
+        },
+        {
+          "feature": "underground_lake",
+          "state": "both",
+          "old": "true",
+          "upgrade": "true",
+          "advanced": "false",
+          "first": "none",
+          "expected": "false"
+        },
+        {
+          "feature": "cave_cascade",
+          "state": "fresh",
+          "old": "false",
+          "upgrade": "false",
+          "advanced": "true",
+          "first": "first_block",
+          "expected": "true"
+        },
+        {
+          "feature": "cave_cascade",
+          "state": "blend_only",
+          "old": "true",
+          "upgrade": "false",
+          "advanced": "false",
+          "first": "none",
+          "expected": "false"
+        },
+        {
+          "feature": "cave_cascade",
+          "state": "retrogen_only",
+          "old": "false",
+          "upgrade": "true",
+          "advanced": "false",
+          "first": "none",
+          "expected": "false"
+        },
+        {
+          "feature": "cave_cascade",
+          "state": "both",
+          "old": "true",
+          "upgrade": "true",
+          "advanced": "false",
+          "first": "none",
+          "expected": "false"
+        },
+        {
+          "feature": "glacier_cave",
+          "state": "fresh",
+          "old": "false",
+          "upgrade": "false",
+          "advanced": "true",
+          "first": "first_biome",
+          "expected": "true"
+        },
+        {
+          "feature": "glacier_cave",
+          "state": "blend_only",
+          "old": "true",
+          "upgrade": "false",
+          "advanced": "false",
+          "first": "none",
+          "expected": "false"
+        },
+        {
+          "feature": "glacier_cave",
+          "state": "retrogen_only",
+          "old": "false",
+          "upgrade": "true",
+          "advanced": "false",
+          "first": "none",
+          "expected": "false"
+        },
+        {
+          "feature": "glacier_cave",
+          "state": "both",
+          "old": "true",
+          "upgrade": "true",
+          "advanced": "false",
+          "first": "none",
+          "expected": "false"
+        }
+      ],
+      "dimensions": [
+        "minecraft:overworld",
+        "minecraft:the_end",
+        "minecraft:the_nether",
+        "riftstrata:far_rift"
+      ]
+    }
+  },
+  "only_changes": [
+    "crystal_cavern",
+    "underground_lake",
+    "cave_cascade",
+    "glacier_cave"
+  ],
+  "a_wrapper_limitation": "Pre-queued normal stop was tagged safety; raw real A 16/16 PASS precedes actual stop, Java exit0, four dimensions."
+}

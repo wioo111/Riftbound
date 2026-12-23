@@ -1,0 +1,44 @@
+--- a/src/main/java/dev/riftstrata/world/landforms/CaveLandform.java
++++ b/src/main/java/dev/riftstrata/world/landforms/CaveLandform.java
+@@ -50,7 +50,7 @@
+         var centerChunk = level.getChunk(decorationCenter.x, decorationCenter.z);
+         // BelowZeroRetrogen can reject part of the mask's writes even when its reads fit.
+         // Leave marked upgrades and any known center structure starts/references untouched.
+-        if (centerChunk.isUpgrading() || !centerChunk.getAllStarts().isEmpty()
++        if (centerChunk.isUpgrading() || centerChunk.isOldNoiseGeneration() || !centerChunk.getAllStarts().isEmpty()
+                 || !centerChunk.getAllReferences().isEmpty()) return false;
+         int cx = (ctx.origin().getX() & ~15), cz = (ctx.origin().getZ() & ~15);
+         int first = ctx.random().nextInt(4), height = hi - lo + 1, tried = 0;
+--- a/src/main/java/dev/riftstrata/world/landforms/CaveCascade.java
++++ b/src/main/java/dev/riftstrata/world/landforms/CaveCascade.java
+@@ -30,7 +30,7 @@
+         var o=ctx.origin();
+         if (center.x!=(o.getX()>>4) || center.z!=(o.getZ()>>4)) return false;
+         var chunk=level.getChunk(center.x,center.z);
+-        if (chunk.isUpgrading() || !chunk.getAllStarts().isEmpty() || !chunk.getAllReferences().isEmpty()) return false;
++        if (chunk.isUpgrading() || chunk.isOldNoiseGeneration() || !chunk.getAllStarts().isEmpty() || !chunk.getAllReferences().isEmpty()) return false;
+         int low=Math.max(MIN_Y, level.getMinBuildHeight()+1);
+         int high=Math.min(MAX_Y,level.getMaxBuildHeight()-4);
+         if (low>high) return false;
+--- a/src/main/java/dev/riftstrata/world/landforms/GlacierCave.java
++++ b/src/main/java/dev/riftstrata/world/landforms/GlacierCave.java
+@@ -23,7 +23,7 @@
+                 || y < -42 || y > 34 || y - 1 < level.getMinBuildHeight()
+                 || y + 4 >= level.getMaxBuildHeight()) return false;
+         var chunk = level.getChunk(center.x, center.z);
+-        if (chunk.isUpgrading() || !chunk.getAllStarts().isEmpty() || !chunk.getAllReferences().isEmpty()) return false;
++        if (chunk.isUpgrading() || chunk.isOldNoiseGeneration() || !chunk.getAllStarts().isEmpty() || !chunk.getAllReferences().isEmpty()) return false;
+         if (!cold(level, origin) || !cold(level, origin.offset(-5, 0, 0))
+                 || !cold(level, origin.offset(5, 0, 0))) return false;
+ 
+--- a/src/main/java/dev/riftstrata/world/landforms/UndergroundLake.java
++++ b/src/main/java/dev/riftstrata/world/landforms/UndergroundLake.java
+@@ -37,7 +37,7 @@
+         var center=region.getCenter();
+         if(center.x!=(origin.getX()>>4) || center.z!=(origin.getZ()>>4)) return false;
+         var chunk=region.getChunk(center.x,center.z);
+-        if(!(chunk instanceof ProtoChunk) || chunk instanceof ImposterProtoChunk || chunk.isUpgrading()
++        if(!(chunk instanceof ProtoChunk) || chunk instanceof ImposterProtoChunk || chunk.isUpgrading() || chunk.isOldNoiseGeneration()
+             || !chunk.getAllStarts().isEmpty() || !chunk.getAllReferences().isEmpty()) return false;
+         int first=ctx.random().nextInt(4), band=hi-lo+1, tried=0;
+         for(int dy=0;dy<band;dy++) {
