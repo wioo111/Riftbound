@@ -1,0 +1,86 @@
+{
+  "facts": {
+    "12001": {
+      "origin": [
+        -728,
+        35,
+        -2342
+      ],
+      "turn": 2,
+      "expected_writes": 14,
+      "exact_retained": 13,
+      "documented_ore_state": {
+        "pos": [
+          -725,
+          35,
+          -2343
+        ],
+        "Name": "minecraft:andesite"
+      },
+      "wet_path": 72,
+      "supports": 18,
+      "actual_Forge_indices_equal": 166,
+      "evidence_kind": "exact cold typed original/candidate, after real native; no swimming reenactment"
+    },
+    "948123": {
+      "origin": [
+        -1097,
+        37,
+        -1941
+      ],
+      "turn": 0,
+      "expected_writes": 14,
+      "exact_retained": 14,
+      "wet_path": 72,
+      "supports": 18,
+      "actual_Forge_indices_equal": 166,
+      "evidence_kind": "exact cold typed original/candidate, after real native; no swimming reenactment"
+    },
+    "-50119": {
+      "scope": "-50119 prior actual current mod natural A/B and one vanilla swimmer return; newer 12001/948123 do not recreate swimming",
+      "root": "qa-repo/docs/world/evidence/0.19.1/seep-closure",
+      "manifest": "623bb35df5de0b312deb3741f032f35ea1ff7f103639780ad5b075e9d82ca609",
+      "narrative": "b2dd5138a33a7e097fa98c483bb34deb0b1cd35269e0a943b7584222dc0279ee",
+      "typed_native_AB": "c5633f37455b6efedf6bd6de50f66351dd8a389f6ca90c950dc2e63145ea9a35",
+      "typed_swim": "ea75784d9ce7487b414990a8ca0e71ecff3d05bf4c4e4b9b58b330c49abcc2bc"
+    }
+  },
+  "file_sha256": {
+    "README.zh-CN.md": "5aaa00dfeb17580e351e3128156abfe5751942f298cea61fd4c3773b9f54b76b",
+    "manifest.json": "4eb60851498cbd0d9c85f1e2714572ee8f52528e345919f0e626a9da7a8f5bce",
+    "production.patch": "822bfca399a4332795eb0aeb3f5d7af25d3f7dd03945921f98da2313cfff4874",
+    "fixture.log": "24147e8358f4590e9cd2ae50f39df1dadd8df2bbd7cd6992c1cf1cccf9658c89",
+    "batch.py": "6a2c502ead8a3d33b582a59f063d3d957cf0f7d4c0d006e465a6f30389638bd6",
+    "batch-glade-seep-r2-original.py": "2d22df3211ed8e7ee036bc803d30f3b0372c104146fd6989277d5e463bc5b47d",
+    "verify_pair.py": "3773d85faad512e2640c2cb4d50a406b66366641d3ebffd43622a65ec421327e",
+    "recheck_seep_r2.py": "ffe579fe5d3286930e0b3c65fe9e55ddf299d5a3ce1bfa8c9d88c4df26b30722",
+    "candidate-forward-javap.log": "ac8c6c08c408c3847e4caf3b921ab1c9a605dcb2dbcac56fc6f69201aedd95ba",
+    "stock-forward-javap.log": "87ca6b99a417852bd9d1fc3cbc0fd9ff1dcbb47dcecbbf03149b8772e57e4a6b",
+    "indices-forward-javap.log": "4e2b73de5a8e003c1c14cb97b927b8b39ef3787e845db9a336c5041daf4c08d9",
+    "src/main/java/dev/riftstrata/world/landforms/FreshLandformChunk.java": "67d025021f2167133180a624171ab321e27cdc4944ce9972a8c5adba79e2e3b4",
+    "src/main/java/dev/riftstrata/world/landforms/CaveLandform.java": "58e05fe4fb5bc3f9ccf984098835762f7383d10c3eeacbfef9c632c9ba689b26",
+    "src/main/java/dev/riftstrata/world/landforms/UndergroundLake.java": "af3b5e6a2bcb172d6ab97e4230096485befa3072c2cb0afe82a8a4f08665681c",
+    "src/main/java/dev/riftstrata/world/landforms/GlacierCave.java": "e851ecc9743e55b0a80260f49a0b5a84073ffaf06d102a195aca78573c3eec5e",
+    "src/main/java/dev/riftstrata/world/landforms/CaveCascade.java": "b82733299ac44e80320a7515bd3d912e155feceea3566284a28126a167e533de",
+    "test/dev/riftstrata/world/landforms/FreshLandformChunkProbe.java": "89053bde97742965aca3f63230e98b8fb89ea5fd4830b2768d8e1a2c8ba7e4a4",
+    "observer-src/privateqa/landform61/LandformIndices.java": "663a7611bd21022517043557e3a77a4c66415873944ac26fca8ed7488fd2a524",
+    "A-12001-seep-paired-r1/receipt.json": "bbd7cccdd57c7ab1d0de4d2d23d135b11516b9f8a563c03a38e3e86f1412ab4b",
+    "A-12001-seep-paired-r1/raw.log": "2a02a262dac816d8d1bd242389236a02a5127966f89db5a7a516bf0f61cf2a59",
+    "B-12001-glade-seep-r2/receipt-derived.json": "6f7788a74f83cc391b21ba84e148f0b2bd7bd0649d5b6af56be670063e23e8af",
+    "B-12001-glade-seep-r2/receipt.json": "136ba396d959b7f702f73b75f822c21b834485f84dd09271a4af5d98e9487f62",
+    "B-12001-glade-seep-r2/raw.log": "0cb1810ccebac3116108deb0ba18a76a3b1a8b0d5b4f9edb26f04fe1e2798ac6",
+    "A-948123-seep-paired-r1/receipt.json": "c97f24edce7a9f1f91f0ae875b763443057f83d404a05fde6a2c4081a5df74be",
+    "A-948123-seep-paired-r1/raw.log": "c88a8e5c045fe3ce1d8e917d6a9c83c68a35c6efbad29595579b4776b1170c13",
+    "B-948123-seep-r1/receipt.json": "a1c3e32e1c1e11032809867353cf8c5c023f0da4414103153009b0fb5c098060",
+    "B-948123-seep-r1/raw.log": "f34cade667a108054ebb28de6238f1765c3e5211a67c8dbaf1202d08bed36845",
+    "12001-pair.txt": "511c1926a779aa62c712dc2d757f11176fe687bb98b04f826faac886b08628a3",
+    "948123-pair.txt": "3d172efbd9343e0a92fd5ae02011f7bc5d4eb360c27e5990682f7f89a27c5d91"
+  },
+  "nonclaims": [
+    "not all #61 complete",
+    "no native performance/real-player evidence from these two new seeds",
+    "no original early fitting or glade failures rewritten",
+    "no official or published artifact"
+  ],
+  "excluded": "worlds, world NBT archives, GUI files, PC files, user data, all JARs"
+}
