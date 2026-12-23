@@ -230,43 +230,72 @@ def butterfly():
 
 
 def whale():
-    r = Rig('floating_whale',5.4,3.2,256)
-    r.bone('root',[0,12,0])
-    r.bone('mantle',[0,12,0],'root')
-    r.box('mantle',[-14,5,-16],[28,15,29],'blue')
-    r.box('mantle',[-10,3,-20],[20,7,33],'pale')
-    r.box('mantle',[-10,18,-11],[20,4,21],'hide')
-    r.box('mantle',[-7,9,-23],[14,7,9],'crystal')
-    r.box('mantle',[-7,13,-24],[14,1,2],'vein')
-    r.bone('peduncle',[0,12,10],'mantle')
-    r.box('peduncle',[-6,7,10],[12,10,11],'blue')
-    r.bone('tail',[0,12,20],'peduncle')
-    r.box('tail',[-3,9,20],[6,6,11],'blue')
-    r.bone('fluke',[0,12,28],'tail')
-    tracks={'root.position':loop(72,[0,0,0],[0,1.7,0]),'mantle':loop(72,[0,0,0],[-5,0,0],[5,0,0]),
-            'peduncle':loop(72,[0,0,0],[13,0,0],[-13,0,0]),
-            'tail':loop(72,[-7,0,0],[15,0,0],[-18,0,0]),'fluke':loop(72,[-13,0,0],[9,0,0],[-18,0,0])}
+    # Model-space 16 units per block. An adult has a 14-block longitudinal
+    # silhouette; the core stays inside a separately tested passive hull.
+    r = Rig('floating_whale',16,7,1024)
+    r.bone('root',[0,49,0])
+    r.bone('mantle',[0,49,0],'root')
+    # Curved, layered abdomen and gently rounded rostrum.
+    for z,w,h,y,d in [(-100,24,19,42,18),(-82,42,31,36,20),
+                      (-62,66,46,26,27),(-35,78,54,22,45),
+                      (10,70,46,26,25),(35,49,32,34,22)]:
+        r.box('mantle',[-w//2,y,z],[w,h,d],'blue')
+        r.box('mantle',[-w//2+3,y-5,z+1],[w-6,9,d-2],'pale')
+        r.box('mantle',[-w//3,y+h-2,z+2],[2*w//3,5,d-4],'hide')
+    # Actual ventral keel relief: parallel, long pale ribs with narrow gaps.
+    for x in [-21,-14,-7,0,7,14,21]:
+        r.box('mantle',[x-1,15,-45],[2,3,67],'joint')
+    # Discontinuous star-cloud freckles in painted atlas plus geometric dorsal crystals.
+    for z,x,h in [(-18,-9,13),(2,10,16),(19,-8,9)]:
+        r.box('mantle',[x-2,74,z],[4,h,5],'crystal',[0,0,-13 if x<0 else 12],[x,74,z])
+        r.box('mantle',[x-1,74+h-2,z+1],[2,3,2],'tip')
+    r.bone('peduncle',[0,48,49],'mantle')
+    r.box('peduncle',[-18,34,49],[36,28,24],'blue')
+    r.bone('tail',[0,48,70],'peduncle')
+    r.box('tail',[-10,38,70],[20,19,24],'blue')
+    r.bone('fluke',[0,48,91],'tail')
+    tracks={'root.position':loop(156,[0,0,0],[0,2.8,0]),
+            'mantle':loop(156,[0,0,0],[-3,0,0],[3,0,0]),
+            'peduncle':loop(156,[0,0,0],[12,0,0],[-12,0,0]),
+            'tail':{0:[-6,0,0],39:[12,0,0],78:[6,0,0],117:[-13,0,0],156:[-6,0,0]},
+            'fluke':{0:[-15,0,0],39:[6,0,0],78:[14,0,0],117:[-8,0,0],156:[-15,0,0]}}
+    breath={'mantle':loop(32,[0,0,0],[-2,0,0]),
+            'peduncle':loop(32,[0,0,0],[4,0,0]),'tail':loop(32,[-6,0,0],[-3,0,0]),
+            'fluke':loop(32,[-15,0,0],[-9,0,0])}
     for side,n in [(-1,'left'),(1,'right')]:
-        r.box('mantle',[side*13-1,12,-11],[2,2,2],'eye')
-        r.box('mantle',[side*13-1,7,-7],[2,2,9],'vein')
-        r.bone(n+'_flipper',[side*12,9,-5],'mantle')
-        r.box(n+'_flipper',[min(side*12,side*23),7,-5],[11,3,8],'blue',[0,side*27,0])
-        r.box(n+'_flipper',[min(side*20,side*27),7,-2],[7,2,5],'vein',[0,side*30,0])
-        r.box('fluke',[min(0,side*12),11,28],[12,2,9],'blue',[0,side*-19,0])
-        r.box('fluke',[min(side*5,side*14),11,33],[9,2,4],'vein',[0,side*-11,0])
-        tracks[n+'_flipper']=loop(72,[0,0,side*5],[0,0,-side*15],[0,0,side*16])
-    r.clip('cruise',72,tracks)
-    # 32 ticks, matching the passive whale's brief orbit pause; no root translation.
-    r.clip('breathe',32,{
-        'mantle':{0:[0,0,0],12:[-6,0,0],24:[-2,0,0],32:[0,0,0]},
-        'peduncle':{0:[0,0,0],12:[4,0,0],24:[2,0,0],32:[0,0,0]},
-        'tail':{0:[-7,0,0],12:[-4,0,0],24:[-6,0,0],32:[-7,0,0]},
-        'fluke':{0:[-13,0,0],12:[-7,0,0],24:[-11,0,0],32:[-13,0,0]},
-        'left_flipper':{0:[0,0,-5],12:[0,0,-20],24:[0,0,-10],32:[0,0,-5]},
-        'right_flipper':{0:[0,0,5],12:[0,0,20],24:[0,0,10],32:[0,0,5]},
-    })
+        r.box('mantle',[side*30-2,47,-63],[4,4,5],'eye')
+        r.bone(n+'_flipper',[side*35,37,-36],'mantle')
+        r.box(n+'_flipper',[min(side*35,side*64),32,-35],[29,9,27],'blue',[0,side*21,0])
+        r.bone(n+'_flipper_tip',[side*57,36,-22],n+'_flipper')
+        r.box(n+'_flipper_tip',[min(side*56,side*79),33,-18],[23,6,15],'pale',[0,side*27,0])
+        r.box('fluke',[min(0,side*45),45,91],[45,5,20],'blue',[0,-side*17,0])
+        r.box('fluke',[min(side*31,side*54),45,101],[23,4,17],'pale',[0,-side*25,0])
+        tracks[n+'_flipper']=loop(156,[0,0,side*5],[0,0,-side*12],[0,0,side*14])
+        tracks[n+'_flipper_tip']=loop(156,[0,0,-side*8],[0,0,side*8],[0,0,-side*12])
+        breath[n+'_flipper']=loop(32,[0,0,side*5],[0,0,side*13])
+        breath[n+'_flipper_tip']=loop(32,[0,0,0],[0,0,side*5])
+        for i,z in enumerate([-37,-12,12]):
+            name=n+'_barbel_'+str(i); end=name+'_tip'; x=side*(23-i*4)
+            r.bone(name,[x,21,z],'mantle')
+            r.box(name,[x-1,12,z-1],[2,10,2],'vein',[9,0,side*9])
+            r.bone(end,[x,12,z],name)
+            r.box(end,[x-1,4,z-1],[2,8,2],'vein',[11,0,side*9])
+            r.box(end,[x-1,3,z-1],[2,2,2],'tip')
+            tracks[name]=loop(156,[0,0,side*(4+i)],[11+i,0,-side*4],[-7-i,0,side*8])
+            tracks[end]=loop(156,[-7,0,0],[8,0,side*8],[4,0,-side*8])
+            breath[name]=loop(32,[0,0,0],[4+i,0,side*3])
+            breath[end]=loop(32,[0,0,0],[3,0,-side*3])
+    # Pigment is painted into the atlas, not a flat colour replacement.
+    for y in range(r.atlas_size):
+        for x in range(r.atlas_size):
+            p=r.texture.getpixel((x,y))
+            if p[3] and 30 < p[0] < 116 and p[2] > p[0]+45:
+                cloud=((x*39+y*17+x*y*5)%103<9 and (x//11+y//17)%4==0)
+                if cloud:
+                    r.texture.putpixel((x,y),tuple(min(255,c+d) for c,d in zip(p[:3],(42,29,38)))+(255,))
+    r.clip('cruise',156,tracks)
+    r.clip('breathe',32,breath)
     r.output()
-
 
 def rock_shell():
     r = Rig('rock_shell',2.2,1.7)
