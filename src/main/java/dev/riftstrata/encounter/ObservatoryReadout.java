@@ -93,7 +93,7 @@ public final class ObservatoryReadout {
                     || start.getPieces().size()!=1 || !(start.getPieces().get(0) instanceof PoolElementStructurePiece part)
                     || !part.getBoundingBox().isInside(pos)
                     || !part.getPosition().offset(StructureTemplate.transform(LENS,Mirror.NONE,part.getRotation(),BlockPos.ZERO)).equals(pos)
-                    || !StarlitObservatoryStructure.compactPiece(part,level.registryAccess())) continue;
+                    || !StarlitObservatoryStructure.canonicalPiece(part,level.registryAccess())) continue;
             matching++;
         }
         return matching==1;

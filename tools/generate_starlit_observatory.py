@@ -15,8 +15,13 @@ def payload(kind,v):
 EXTRA={(6,1,8):'sea_lantern',(6,1,6):'amethyst_block',(10,1,6):'amethyst_block',
  (8,1,6):'polished_basalt',(8,2,6):'copper_block',(8,3,6):'copper_block',(8,4,6):'tinted_glass',
  (4,1,12):'barrel',(9,1,6):'lodestone'}
-def emit():
+SCREENS={
+ (6,2,6):'copper_block',(10,2,6):'copper_block',
+ **{(x,3,6):'polished_deepslate' for x in (5,6,7,9,10)}
+}
+def emit(screened=False):
  rows={(x,0,z):'polished_deepslate' for x in range(4,11) for z in range(6,13)}|EXTRA
+ if screened:rows|=SCREENS
  states=sorted(set(rows.values()))
  blocks=[]
  for pos,key in sorted(rows.items()):
@@ -37,8 +42,10 @@ def emit():
  return out.getvalue()
 if __name__=='__main__':
  if len(sys.argv)!=2 or sys.argv[1] not in ('--check','--write'):raise SystemExit('choose --check or --write')
- target=Path(__file__).resolve().parent.parent/'src/main/resources/data/riftstrata/structures/far_rift/sites/starlit_observatory_compact.nbt'
- b=emit()
- if sys.argv[1]=='--write':
-  target.parent.mkdir(parents=True,exist_ok=True);target.write_bytes(b)
- elif target.read_bytes()!=b:raise SystemExit('template differs')
+ folder=Path(__file__).resolve().parent.parent/'src/main/resources/data/riftstrata/structures/far_rift/sites'
+ for suffix,variant in (('compact',False),('screened',True)):
+  target=folder/f'starlit_observatory_{suffix}.nbt'
+  b=emit(variant)
+  if sys.argv[1]=='--write':
+   target.parent.mkdir(parents=True,exist_ok=True);target.write_bytes(b)
+  elif target.read_bytes()!=b:raise SystemExit(f'template differs: {target.name}')
