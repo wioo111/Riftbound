@@ -1,0 +1,12 @@
+{
+  "combined": "6c3a7b1d60a9881ccf7f90d2e3a2d6adcb00a926561615eeeabaffc0a4d2fc60",
+  "sky": "863186a605739a0417e71647c37b0d07da410c26d88295ae7fea6efe1b642250",
+  "queue": "70b475e00ccff93595251a919812ced95c543f30264831e12ede10b2edbbd940",
+  "only_sky_differences": [
+    "dev/riftstrata/world/wayfinding/Wayfinding$1.class",
+    "dev/riftstrata/world/wayfinding/Wayfinding.class"
+  ],
+  "queue_bytes_exact": true,
+  "other_sky_bytes_exact": true,
+  "entries": 2517
+}
