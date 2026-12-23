@@ -1,0 +1,31 @@
+{
+  "samples": {
+    "blood2-omen-positive.pcm": {
+      "sha256": "2e676b42253f9ed9d618100a5eb2a55ed75aad59f2cc7baa453f80055328aa83",
+      "bytes": 1750468
+    },
+    "blood2-quiet-before.pcm": {
+      "sha256": "f4f190c32f7d1cae8c81336d815d05b126012396d56cf969e4aea09a317cdeec",
+      "bytes": 703688
+    },
+    "blood2-dawn-after.pcm": {
+      "sha256": "dd1570b46d489832328604d20deda2443f74261436f66fead68bc160f4eb1b79",
+      "bytes": 1746164
+    }
+  },
+  "rms": {
+    "quiet_before": 0,
+    "omen_positive": 1642.798082591528,
+    "dawn_after": 0
+  },
+  "times": [
+    3514400,
+    3515600,
+    3527520
+  ],
+  "assets": {
+    "wolf1": "84556bac99c01ad006552cf5d96494817e9b1700",
+    "wolf2": "cdb0293c5e2bdbda21798af4e61a4c171c8b1ec0"
+  },
+  "candidate": "73a571ff6d6fb0aa27f3d4901675b725ff2a0a38bcfd75fb92778eef0cacf09f"
+}

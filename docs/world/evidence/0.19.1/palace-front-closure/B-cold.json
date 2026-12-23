@@ -1,0 +1,36 @@
+{
+  "full": 20,
+  "start": {
+    "references": 0,
+    "ChunkZ": -154,
+    "id": "riftstrata:expansion_sunken_palace",
+    "Children": [
+      {
+        "BB": [
+          -2702,
+          43,
+          -2456,
+          -2680,
+          54,
+          -2438
+        ],
+        "PosZ": -2456,
+        "PosX": -2680,
+        "pool_element": {
+          "location": "riftstrata:ancient/expansion_sunken_palace_1",
+          "processors": "minecraft:empty",
+          "projection": "rigid",
+          "element_type": "minecraft:single_pool_element"
+        },
+        "PosY": 43,
+        "rotation": "CLOCKWISE_90",
+        "id": "minecraft:jigsaw",
+        "GD": 0,
+        "O": -1,
+        "ground_level_delta": 1,
+        "junctions": []
+      }
+    ],
+    "ChunkX": -168
+  }
+}
