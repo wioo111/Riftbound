@@ -1,0 +1,144 @@
+{
+  "A": {
+    "jar": "a0eb564ab5e5f2636f559e4c88e92bb7cf9761ab69c702d05767c543a42cf2e4",
+    "frames": {
+      "0-center": {
+        "raw_F2": "2026-12-22_17.49.00.png",
+        "fixture_command": "tp @s 96 200 8 180 8",
+        "sha256": "751ae4ad01fc15e44bdb879dee75bb833e7fa1edc2d1c7b321acf8decf9c9ff3"
+      },
+      "0-left": {
+        "raw_F2": "2026-12-22_17.49.11.png",
+        "fixture_command": "tp @s 120 200 0 149.113 1.3",
+        "sha256": "1eea1c619716da925969df3bd09bf3384c094632a974f1ba2e260a9a3c668d60"
+      },
+      "0-right": {
+        "raw_F2": "2026-12-22_17.49.23.png",
+        "fixture_command": "tp @s 120 200 0 30.887 1.3",
+        "sha256": "98e195fcf1302d0ef83b9673330a18bd988e1f79a075046a8d5b518ca992c23f"
+      },
+      "1-center": {
+        "raw_F2": "2026-12-22_17.49.39.png",
+        "fixture_command": "tp @s 152 200 8 180 8",
+        "sha256": "1ddb37c420012f1469fdb860c2d64101fc23a4e15c534679a82f2939ae30accc"
+      },
+      "1-left": {
+        "raw_F2": "2026-12-22_17.49.50.png",
+        "fixture_command": "tp @s 152 200 24 235.365 1.3",
+        "sha256": "5b8aefbf7172f3ea9b739e8ce7a66ac3908e253d945a87cdf8a7db37afc98781"
+      },
+      "1-right": {
+        "raw_F2": "2026-12-22_17.50.01.png",
+        "fixture_command": "tp @s 152 200 24 124.635 1.3",
+        "sha256": "e56bf5b089a24d6d26dc56475a1223fc9c1a8df1c9d10cda8d2f3d77dde31ac4"
+      },
+      "2-center": {
+        "raw_F2": "2026-12-22_17.50.17.png",
+        "fixture_command": "tp @s 208 200 8 180 8",
+        "sha256": "d6ff705c16990dd2644babf52ea72a17dedd462f91336fa5ce4eae10461063b1"
+      },
+      "2-left": {
+        "raw_F2": "2026-12-22_17.50.28.png",
+        "fixture_command": "tp @s 232 200 0 147.169 1.3",
+        "sha256": "41b4c28b273f9335d434755650e06e216d136e60eceb8bb1ed712d08eab0f501"
+      },
+      "2-right": {
+        "raw_F2": "2026-12-22_17.50.42.png",
+        "fixture_command": "tp @s 232 200 0 32.831 1.3",
+        "sha256": "74ae2c5c9027732796a7bab6e1a4b8d37f9315959bc71eebdec8c095fcff80f6"
+      }
+    }
+  },
+  "B": {
+    "jar": "3e09188c648b4d0022e3440fb62084e73a5d91a0b9daa7d9a2a05f10b530700e",
+    "frames": {
+      "0-center": {
+        "raw_F2": "2026-12-22_17.58.11.png",
+        "fixture_command": "tp @s 96 200 8 180 8",
+        "sha256": "9cb221cbcabfb41ff4611403525a3d2ff6bfc8524cf8f3dad1b660ee352d0c07"
+      },
+      "0-left": {
+        "raw_F2": "2026-12-22_17.58.24.png",
+        "fixture_command": "tp @s 120 200 0 149.113 1.3",
+        "sha256": "f633a0b6a8e57b693b8af2f85e2e52af45ee5451d8e98dd33efb1974776556f5"
+      },
+      "0-right": {
+        "raw_F2": "2026-12-22_17.58.38.png",
+        "fixture_command": "tp @s 120 200 0 30.887 1.3",
+        "sha256": "ad01230d03fe2dc62976747fb8f0d5701693c68d44334c5f9e8e252d5e278f48"
+      },
+      "1-center": {
+        "raw_F2": "2026-12-22_17.58.54.png",
+        "fixture_command": "tp @s 152 200 8 180 8",
+        "sha256": "70fb650a71510ff67c75c8933799c8b5101864cca8693be97239b404e62b2afd"
+      },
+      "1-left": {
+        "raw_F2": "2026-12-22_17.59.05.png",
+        "fixture_command": "tp @s 152 200 24 235.365 1.3",
+        "sha256": "4b9257d6489c91188ef479f851b618102f43b36cdcd11ccbf505e495ed7c3b04"
+      },
+      "1-right": {
+        "raw_F2": "2026-12-22_17.59.18.png",
+        "fixture_command": "tp @s 152 200 24 124.635 1.3",
+        "sha256": "c8069f3855d010adf579e023063b6ba2d00fb8b9fa71cc48783889fe6043af92"
+      },
+      "2-center": {
+        "raw_F2": "2026-12-22_17.59.31.png",
+        "fixture_command": "tp @s 208 200 8 180 8",
+        "sha256": "a7b82893c1c21131f65db4081db6c4e74f56b540aacbaa507d7cb183927bceed"
+      },
+      "2-left": {
+        "raw_F2": "2026-12-22_17.59.39.png",
+        "fixture_command": "tp @s 232 200 0 147.169 1.3",
+        "sha256": "42597e499798a8047c7bd1447bb654fba32c42f4e00859e852c42f536e29e34b"
+      },
+      "2-right": {
+        "raw_F2": "2026-12-22_17.59.48.png",
+        "fixture_command": "tp @s 232 200 0 32.831 1.3",
+        "sha256": "b91d41309f35759cd1ab028a7e44b7aa06514e49c80ee767ac278ca717bd1b69"
+      }
+    }
+  },
+  "whale_tapered_fin": {
+    "roi_xyxy": [
+      0,
+      108,
+      58,
+      201
+    ],
+    "images_left_to_right": [
+      "A raw pixels",
+      "B raw pixels",
+      "absolute RGB difference"
+    ],
+    "pixel_changed_count": 5394
+  },
+  "moon_palm": {
+    "roi_xyxy": [
+      0,
+      106,
+      75,
+      181
+    ],
+    "images_left_to_right": [
+      "A raw pixels",
+      "B raw pixels",
+      "absolute RGB difference"
+    ],
+    "pixel_changed_count": 0
+  },
+  "night_eye_fine_tendrils": {
+    "roi_xyxy": [
+      0,
+      116,
+      50,
+      193
+    ],
+    "images_left_to_right": [
+      "A raw pixels",
+      "B raw pixels",
+      "absolute RGB difference"
+    ],
+    "pixel_changed_count": 0
+  }
+}
