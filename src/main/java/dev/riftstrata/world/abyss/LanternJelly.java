@@ -126,6 +126,10 @@ public final class LanternJelly extends WaterAnimal implements GeoEntity {
         return true;
     }
 
+    private boolean wetBox(ServerLevel world,AABB box){
+        return world.getWorldBorder().isWithinBounds(box)&&waterVolume(world,box)&&world.noCollision(this,box);
+    }
+
     private boolean wetMove(ServerLevel world,AABB box,Vec3 move){
         AABB swept=box.expandTowards(move);
         return world.getWorldBorder().isWithinBounds(swept)&&waterVolume(world,swept)
