@@ -1,0 +1,49 @@
+{
+  "seed": 12001,
+  "production_sha": "bd5be8d14dc42110fe46610b27e9539c35746700405dd173495325a5c5a530d8",
+  "fixture_sha": "3f33dd6bdd3213f79cf44e327e084de8e9ed1210c896cea8fb36bff40da3cc00",
+  "raw_sha": "625a4300b08a6dd8ba4f33849bd2eaf4f8b9b834d62d92cd4530a00bac759110",
+  "exit": 0,
+  "dimensions": [
+    "minecraft:overworld",
+    "minecraft:the_end",
+    "minecraft:the_nether",
+    "riftstrata:far_rift"
+  ],
+  "stop": [
+    "observer-terminal"
+  ],
+  "events": [
+    "ARM_READY seed=12001 sites=1 initial_full=0 zero_force=true",
+    "BEGIN site=tower center=66,-23 initial=(968.5, 240.0, -359.5) far=true",
+    "LOAD site=tower x=65 z=-22 new=true",
+    "LOAD site=tower x=65 z=-23 new=true",
+    "LOAD site=tower x=65 z=-24 new=true",
+    "LOAD site=tower x=66 z=-24 new=true",
+    "LOAD site=tower x=66 z=-23 new=true",
+    "LOAD site=tower x=66 z=-22 new=true",
+    "LOAD site=tower x=67 z=-24 new=true",
+    "LOAD site=tower x=67 z=-23 new=true",
+    "LOAD site=tower x=67 z=-22 new=true",
+    "WINDOW site=tower ticks=626 full=9 new=9 distance=96.0 force=0 creative=true",
+    "PASS_PLAYER_WINDOWS seed=12001 sites=1",
+    "READY_FOR_CLEAN_STOP"
+  ],
+  "new_full_windows": {
+    "tower": true
+  },
+  "clean": true,
+  "donor_unchanged": true,
+  "forcing": false,
+  "eligible_denominator": "9 FULL each selected window; no general frequency or chunk-generation CPU-time claim",
+  "positive": {
+    "tower": false
+  },
+  "cold": {
+    "tower": {
+      "qualified": false,
+      "saved_start": {},
+      "starts": []
+    }
+  }
+}

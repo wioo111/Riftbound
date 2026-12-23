@@ -80,6 +80,11 @@ class Build:
         lines=[json.dumps({"text":v},ensure_ascii=False,separators=(",",":")) for v in (text+["","","",""])[:4]]
         self.put(x,y,z,"spruce_sign",{"rotation":angle,"waterlogged":"false"},
             {"id":T("minecraft:sign"),"is_waxed":B(1),"front_text":C({"messages":L(8,lines),"color":T("yellow"),"has_glowing_text":B(1)})})
+    def translated_sign(self,x,y,z,keys,angle="0"):
+        lines=[json.dumps({"translate":key},ensure_ascii=False,separators=(",",":")) for key in keys]
+        lines=(lines+[json.dumps({"text":""})]*4)[:4]
+        self.put(x,y,z,"spruce_sign",{"rotation":angle,"waterlogged":"false"},
+            {"id":T("minecraft:sign"),"is_waxed":B(1),"front_text":C({"messages":L(8,lines),"color":T("yellow"),"has_glowing_text":B(1)})})
     def jigsaw(self,x,y,z,face,name="exit",target="entry",pool="minecraft:empty",final="minecraft:air"):
         self.put(x,y,z,"jigsaw",{"orientation":face},
              {"id":T("minecraft:jigsaw"),"joint":T("aligned"),"name":T("riftstrata:ancient/"+name),
@@ -389,7 +394,58 @@ def loot(name,entries):
         pools.append({"rolls":rolls,"entries":rows})
     j("loot_tables/chests/ancient/"+name+".json",{"type":"minecraft:chest","pools":pools})
 
+def watchtower():
+    # Detached old survey tower; both entries and deck are accessible with vanilla movement.
+    a=Build((7,12,7))
+    a.box((0,0,0),(6,0,6),BRICK)
+    a.box((0,1,0),(6,11,6),AIR)
+    for y in range(1,8):
+        for x,z in ((0,0),(0,6),(6,0),(6,6)):
+            a.put(x,y,z,BRICK if y%3 else 'chiseled_deepslate')
+        for z in (0,6):
+            for x in (1,5):
+                solid=y<3 or y in (4,7)
+                a.put(x,y,z,BRICK if solid else 'spruce_fence',None if solid else {'east':'false','north':'false','south':'false','west':'false','waterlogged':'false'})
+        for x in (0,6):
+            for z in (1,5):a.put(x,y,z,BRICK)
+    for z in (0,6):
+        a.box((2,1,z),(3,2,z),AIR)
+        a.put(2,0,z,'yellow_wool');a.put(3,0,z,TRIM)
+        a.box((2,3,z),(3,3,z),TRIM)
+    for x in (0,6):
+        for y in range(1,10):a.put(x,y,3,STONE)
+    a.box((0,8,0),(6,8,6),TILE)
+    for y in range(1,10):a.put(1,y,3,'ladder',{'facing':'east','waterlogged':'false'})
+    for x in range(7):
+        for z in range(7):
+            if x in (0,6) or z in (0,6):
+                a.put(x,9,z,'spruce_fence',{'east':str(z in (0,6) and x<6).lower(),'west':str(z in (0,6) and x>0).lower(),'north':str(x in (0,6) and z>0).lower(),'south':str(x in (0,6) and z<6).lower(),'waterlogged':'false'})
+    a.put(0,9,3,STONE)
+    for x,z in ((0,0),(0,6),(6,0),(6,6)):
+        a.put(x,9,z,BRICK);a.put(x,10,z,TRIM);a.put(x,11,z,LIGHT)
+    a.put(4,0,3,'yellow_wool')
+    # Reuse archive pool including real ordinary map/compass, not a fabricated destination.
+    a.chest(5,1,4,'archive')
+    prefix="riftstrata.wayfinding.sign.watchtower_"
+    a.translated_sign(4,1,2,[prefix+v for v in ("title","wells","wool","records")])
+    a.translated_sign(4,9,4,[prefix+v for v in ("waystation","copper","quiet","return")])
+    a.put(4,4,3,LIGHT)
+    for y in range(5,8):a.put(4,y,3,"chain",{"axis":"y","waterlogged":"false"})
+    # A real lower masonry course supports the walking floor one block above
+    # the projected terrain. The surface may rise by one block across the
+    # footprint without cutting into playable interior space.
+    raised=Build((7,13,7))
+    raised.box((0,0,0),(6,0,6),STONE)
+    for (x,y,z),data in a.blocks.items():
+        raised.blocks[x,y+1,z]=data
+    raised.write('watchtower')
+    pool('watchtower',['watchtower'])
+    j('tags/worldgen/biome/has_structure/ancient_watchtower.json',{'replace':False,'values':['minecraft:meadow','minecraft:windswept_hills','minecraft:windswept_gravelly_hills','minecraft:windswept_forest','minecraft:grove','minecraft:stony_peaks','minecraft:jagged_peaks','minecraft:forest','minecraft:birch_forest','minecraft:taiga','minecraft:plains']})
+    j('worldgen/structure/ancient_watchtower.json',{'type':'riftstrata:ancient_watchtower','biomes':'#riftstrata:has_structure/ancient_watchtower','step':'surface_structures','spawn_overrides':{},'terrain_adaptation':'none','start_pool':'riftstrata:ancient/watchtower'})
+    j('worldgen/structure_set/ancient_watchtowers.json',{'structures':[{'structure':'riftstrata:ancient_watchtower','weight':1}],'placement':{'type':'minecraft:random_spread','spacing':30,'separation':12,'salt':23841027,'exclusion_zone':{'other_set':'minecraft:ancient_cities','chunk_count':8}}})
+
 def generate():
+    watchtower()
     legacy = outpost()
     legacy.write("waystation") # Stable ID/bytes: old saved Jigsaw children still resolve here.
     railway(legacy).write("waystation_railway")
@@ -466,6 +522,14 @@ def main():
         generate()
     finally:
         _pending = None
+
+    # Archaeology owns the reviewed brushable marker on this generated template.
+    # Apply its existing idempotent overlay before comparison so a re-generation
+    # cannot silently restore the old air cell or change the released template.
+    from generate_crafts_archaeology import overlay, SITES
+    key = "ancient/waystation_living_railway"
+    asset = "structures/" + key + ".nbt"
+    outputs[asset] = gzip.compress(overlay(gzip.decompress(outputs[asset]), key, SITES[key]), mtime=0)
 
     changes = []
     for path, new in outputs.items():

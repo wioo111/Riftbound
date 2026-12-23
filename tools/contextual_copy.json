@@ -1322,5 +1322,37 @@
   "riftstrata.wild_weapons.deep_well_no_target": [
     "瞄准前方无遮挡的小型敌人。",
     "Aim at a small enemy in the open."
+  ],
+  "riftstrata.wayfinding.sign.watchtower_title": [
+    "旧瞭望塔",
+    "Old lookout"
+  ],
+  "riftstrata.wayfinding.sign.watchtower_wells": [
+    "寻找铜井",
+    "Copper wells"
+  ],
+  "riftstrata.wayfinding.sign.watchtower_wool": [
+    "沿羊毛",
+    "Follow wool"
+  ],
+  "riftstrata.wayfinding.sign.watchtower_records": [
+    "地下档案",
+    "Buried records"
+  ],
+  "riftstrata.wayfinding.sign.watchtower_waystation": [
+    "山间古站",
+    "Old waystation"
+  ],
+  "riftstrata.wayfinding.sign.watchtower_copper": [
+    "铜纹为记",
+    "Copper marks"
+  ],
+  "riftstrata.wayfinding.sign.watchtower_quiet": [
+    "羊毛静行",
+    "Wool is quiet"
+  ],
+  "riftstrata.wayfinding.sign.watchtower_return": [
+    "记住来路",
+    "Know the way"
   ]
 }

@@ -1528,5 +1528,13 @@
   "subtitles.riftstrata.wreck_hermit_claw": "蟹钳碰响",
   "subtitles.riftstrata.wreck_hermit_feet": "蟹足沙响",
   "subtitles.riftstrata.wreck_hermit_hurt": "寄居蟹受伤",
-  "subtitles.riftstrata.wreck_hermit_death": "寄居蟹倒下"
+  "subtitles.riftstrata.wreck_hermit_death": "寄居蟹倒下",
+  "riftstrata.wayfinding.sign.watchtower_title": "旧瞭望塔",
+  "riftstrata.wayfinding.sign.watchtower_wells": "寻找铜井",
+  "riftstrata.wayfinding.sign.watchtower_wool": "沿羊毛",
+  "riftstrata.wayfinding.sign.watchtower_records": "地下档案",
+  "riftstrata.wayfinding.sign.watchtower_waystation": "山间古站",
+  "riftstrata.wayfinding.sign.watchtower_copper": "铜纹为记",
+  "riftstrata.wayfinding.sign.watchtower_quiet": "羊毛静行",
+  "riftstrata.wayfinding.sign.watchtower_return": "记住来路"
 }
