@@ -1,7 +1,7 @@
 from pathlib import Path
 import math,re,json
 from PIL import Image,ImageDraw
-src=Path(__file__).with_name('FarRiftBackdrop.java').read_text()
+src=(Path(__file__).resolve().parents[4]/'src/main/java/dev/riftstrata/client/FarRiftBackdrop.java').read_text()
 def arr(key):
  text=src.split('float[][] '+key+' = {',1)[1].split('};',1)[0]
  return [[float(v.strip().rstrip('f')) for v in grp.split(',')] for grp in re.findall(r'\{([^{}]+)\}',text)]
