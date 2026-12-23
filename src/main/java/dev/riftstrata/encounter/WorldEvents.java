@@ -42,7 +42,9 @@ public final class WorldEvents {
             var player = level.getPlayerByUUID(data.owner);
             var step = step(level, data, player);
             if (step == StarfallClock.Step.FINISH) {
-                finish(level, data, player);
+                // BloodNight.tick has already sent its one-time transition cue on this tick.
+                // Do not overwrite it with an obsolete local event action bar for the same owner.
+                finish(level, data, bloodOwnsPrimary(level) ? null : player);
             } else if (step == StarfallClock.Step.BEGIN) {
                 data.due = 0;
                 data.setDirty();
@@ -55,7 +57,7 @@ public final class WorldEvents {
             }
             return;
         }
-        if (now < data.next || !level.getGameRules().getBoolean(GameRules.RULE_DAYLIGHT)) return;
+        if (bloodOwnsPrimary(level) || now < data.next || !level.getGameRules().getBoolean(GameRules.RULE_DAYLIGHT)) return;
         var candidate = EncounterScheduler.naturalCandidate(level, now, CANDIDATE_PERIOD);
         if (!eligible(candidate)) return;
         var random = level.getRandom();
@@ -64,7 +66,7 @@ public final class WorldEvents {
         boolean sky = level.canSeeSky(pos);
         var route = WorldEventPolicy.route(TideHint.diving(candidate), sky, candidate.getY() <= 48,
             () -> level.isRaining() && ColdFrontHint.snowy(level, pos), () -> false,
-            () -> StarfallClock.mayWarn(dayTime) && !level.isThundering() && BloodNight.phase(level)==BloodNight.Phase.NONE, random::nextInt);
+            () -> StarfallClock.mayWarn(dayTime) && !level.isThundering(), random::nextInt);
         switch (route) {
             case TIDE -> {
                 TideHint.Target wreck = TideHint.find(level, candidate);
@@ -97,7 +99,12 @@ public final class WorldEvents {
         }
     }
 
+    private static boolean bloodOwnsPrimary(ServerLevel level) {
+        return BloodNight.phase(level) != BloodNight.Phase.NONE;
+    }
+
     private static StarfallClock.Step step(ServerLevel level, EncounterSavedData data, Player player) {
+        if (bloodOwnsPrimary(level)) return StarfallClock.Step.FINISH;
         long now = level.getGameTime(), dayTime = level.getDayTime();
         boolean daylight = level.getGameRules().getBoolean(GameRules.RULE_DAYLIGHT);
         if (data.worldEventKind == STARFALL) return StarfallClock.step(now, dayTime, data.worldEventDayTime,
@@ -219,7 +226,7 @@ public final class WorldEvents {
     public static Player starCandidate(ServerLevel level) {
         long now = level.getGameTime();
         Player regular = EncounterScheduler.naturalCandidate(level, now, CANDIDATE_PERIOD);
-        if (regular == null || !Level.OVERWORLD.equals(level.dimension())) return regular;
+        if (regular == null || !Level.OVERWORLD.equals(level.dimension()) || bloodOwnsPrimary(level)) return regular;
         var data = EncounterSavedData.get(level, KEY);
         if (data.owner == null || data.worldEventKind != STARFALL || data.due != 0
                 || now != data.expires - StarfallClock.ACTIVE + CANDIDATE_PERIOD) return regular;
@@ -234,7 +241,7 @@ public final class WorldEvents {
 
     /** Hook in the existing star attempt: no additional spawn pass and no direct item reward. */
     public static float starChance(ServerLevel level, Player player, float normal) {
-        if (!Level.OVERWORLD.equals(level.dimension())) return normal;
+        if (!Level.OVERWORLD.equals(level.dimension()) || bloodOwnsPrimary(level)) return normal;
         var data = EncounterSavedData.get(level, KEY);
         if (!player.getUUID().equals(data.owner) || data.due != 0 || data.worldEventKind != STARFALL) return normal;
         return StarfallClock.step(level.getGameTime(), level.getDayTime(), data.worldEventDayTime,
