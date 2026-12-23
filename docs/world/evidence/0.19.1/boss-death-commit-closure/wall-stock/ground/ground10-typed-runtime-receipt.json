@@ -1,0 +1,318 @@
+{
+  "runtime": "real native Forge Java17; test-only observer beside exact production, synthetic registered Survival actor, fixture stock kit pre-supplied; natural shore unchanged",
+  "prod_sha256": "478aa3c0695637aab07b146824f2432bc8c9b3db0d3154571e263b29c93210dd",
+  "observer_sha256": "5f667a9e0998cd09d4dd338159ec244e22a236b5a9816a813fb1352495bdb4cd",
+  "raw_sha256": "e03e347fc53797a8ea5eb2683d3d31d2de8823404da43c9fb6c76510bb504500",
+  "valid_seed": 12001,
+  "actual_native_swept": 32,
+  "dry_route_post_bridge": 18,
+  "first_killed_uuid": "59bffab4-d6de-429d-8174-b425459dad7b",
+  "first_reward_uuid": "ee3cf0c0-b5ac-4564-8445-5c613d05a504",
+  "all_four_saved": true,
+  "eof": true,
+  "exit": 0,
+  "sealed_uuid": {
+    "uuid": "04876a2a-4638-4c94-88c4-f290ce1abf86",
+    "pos": [
+      -228.5,
+      32.0,
+      -38.375
+    ],
+    "health": 220.0,
+    "deathTime": 0,
+    "owner": "79797900-0000-4000-8000-000000000079",
+    "heading": 0
+  },
+  "sealed_player": {
+    "uuid": "79797900-0000-4000-8000-000000000079",
+    "health": 20.0,
+    "pos": [
+      -228.49547056204509,
+      32.0,
+      -26.174520807837883
+    ],
+    "dimension": "minecraft:the_nether",
+    "inventory": {
+      "minecraft:blaze_powder": 7,
+      "minecraft:cobblestone": 3
+    }
+  },
+  "sealed_scheduler": {
+    "Active": "04876a2a-4638-4c94-88c4-f290ce1abf86",
+    "Due": 9513,
+    "Next": 9322,
+    "Manual": 1,
+    "Expires": 21531
+  },
+  "world_time": 9532,
+  "bridge_changed_voxels": [
+    {
+      "pos": [
+        -230,
+        31,
+        -18
+      ],
+      "prior": "minecraft:lava",
+      "after": "minecraft:cobblestone"
+    },
+    {
+      "pos": [
+        -230,
+        31,
+        -17
+      ],
+      "prior": "minecraft:lava",
+      "after": "minecraft:cobblestone"
+    },
+    {
+      "pos": [
+        -230,
+        31,
+        -16
+      ],
+      "prior": "minecraft:lava",
+      "after": "minecraft:cobblestone"
+    },
+    {
+      "pos": [
+        -230,
+        31,
+        -15
+      ],
+      "prior": "minecraft:lava",
+      "after": "minecraft:cobblestone"
+    },
+    {
+      "pos": [
+        -230,
+        31,
+        -14
+      ],
+      "prior": "minecraft:lava",
+      "after": "minecraft:cobblestone"
+    },
+    {
+      "pos": [
+        -230,
+        31,
+        -13
+      ],
+      "prior": "minecraft:lava",
+      "after": "minecraft:cobblestone"
+    },
+    {
+      "pos": [
+        -230,
+        31,
+        -12
+      ],
+      "prior": "minecraft:lava",
+      "after": "minecraft:cobblestone"
+    },
+    {
+      "pos": [
+        -230,
+        31,
+        -11
+      ],
+      "prior": "minecraft:lava",
+      "after": "minecraft:cobblestone"
+    },
+    {
+      "pos": [
+        -230,
+        31,
+        -10
+      ],
+      "prior": "minecraft:lava",
+      "after": "minecraft:cobblestone"
+    },
+    {
+      "pos": [
+        -229,
+        31,
+        -19
+      ],
+      "prior": "minecraft:lava",
+      "after": "minecraft:cobblestone"
+    },
+    {
+      "pos": [
+        -229,
+        31,
+        -18
+      ],
+      "prior": "minecraft:lava",
+      "after": "minecraft:cobblestone"
+    },
+    {
+      "pos": [
+        -229,
+        31,
+        -17
+      ],
+      "prior": "minecraft:lava",
+      "after": "minecraft:cobblestone"
+    },
+    {
+      "pos": [
+        -229,
+        31,
+        -16
+      ],
+      "prior": "minecraft:lava",
+      "after": "minecraft:cobblestone"
+    },
+    {
+      "pos": [
+        -229,
+        31,
+        -15
+      ],
+      "prior": "minecraft:lava",
+      "after": "minecraft:cobblestone"
+    },
+    {
+      "pos": [
+        -229,
+        31,
+        -14
+      ],
+      "prior": "minecraft:lava",
+      "after": "minecraft:cobblestone"
+    },
+    {
+      "pos": [
+        -229,
+        31,
+        -13
+      ],
+      "prior": "minecraft:lava",
+      "after": "minecraft:cobblestone"
+    },
+    {
+      "pos": [
+        -229,
+        31,
+        -12
+      ],
+      "prior": "minecraft:lava",
+      "after": "minecraft:cobblestone"
+    },
+    {
+      "pos": [
+        -229,
+        31,
+        -11
+      ],
+      "prior": "minecraft:lava",
+      "after": "minecraft:cobblestone"
+    },
+    {
+      "pos": [
+        -229,
+        31,
+        -10
+      ],
+      "prior": "minecraft:lava",
+      "after": "minecraft:cobblestone"
+    },
+    {
+      "pos": [
+        -228,
+        31,
+        -19
+      ],
+      "prior": "minecraft:lava",
+      "after": "minecraft:cobblestone"
+    },
+    {
+      "pos": [
+        -228,
+        31,
+        -18
+      ],
+      "prior": "minecraft:lava",
+      "after": "minecraft:cobblestone"
+    },
+    {
+      "pos": [
+        -228,
+        31,
+        -17
+      ],
+      "prior": "minecraft:lava",
+      "after": "minecraft:cobblestone"
+    },
+    {
+      "pos": [
+        -228,
+        31,
+        -16
+      ],
+      "prior": "minecraft:lava",
+      "after": "minecraft:cobblestone"
+    },
+    {
+      "pos": [
+        -228,
+        31,
+        -15
+      ],
+      "prior": "minecraft:lava",
+      "after": "minecraft:cobblestone"
+    },
+    {
+      "pos": [
+        -228,
+        31,
+        -14
+      ],
+      "prior": "minecraft:lava",
+      "after": "minecraft:cobblestone"
+    },
+    {
+      "pos": [
+        -228,
+        31,
+        -13
+      ],
+      "prior": "minecraft:lava",
+      "after": "minecraft:cobblestone"
+    },
+    {
+      "pos": [
+        -228,
+        31,
+        -12
+      ],
+      "prior": "minecraft:lava",
+      "after": "minecraft:cobblestone"
+    },
+    {
+      "pos": [
+        -228,
+        31,
+        -11
+      ],
+      "prior": "minecraft:lava",
+      "after": "minecraft:cobblestone"
+    },
+    {
+      "pos": [
+        -228,
+        31,
+        -10
+      ],
+      "prior": "minecraft:lava",
+      "after": "minecraft:cobblestone"
+    }
+  ],
+  "sealed_file_sha256": {
+    "level.dat": "ff03f079364af18489539e42b4fa5e99697119e48df6bd1882fec0488c792afd",
+    "playerdata/79797900-0000-4000-8000-000000000079.dat": "334ebc1d11c10707b9d9a6c97e7193204e77f9fc9d6a67e2962354467feb9e52",
+    "DIM-1/data/wall_of_flesh.dat": "8a887d9692ac7f29f75b20f488d8af189a7fb84b4b21a7b922d649aa992296da",
+    "DIM-1/entities/r.-1.-1.mca": "49f131b72c606e49af77281adbd3f428cebf9b2f66a87db0f599fd8e9f91b7f2",
+    "DIM-1/entities/r.-1.0.mca": "6ffb7d1b1a8eb8040a9e7ac5b6f2ae2443aad50953472d4c60129556912a5683"
+  }
+}

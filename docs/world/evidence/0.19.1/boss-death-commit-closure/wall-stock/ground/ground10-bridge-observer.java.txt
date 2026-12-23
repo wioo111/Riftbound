@@ -1,0 +1,322 @@
+package privatemoonqa;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.item.Item;
+import net.minecraft.core.Direction;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.NbtIo;
+import net.minecraft.world.level.storage.LevelResource;
+import java.io.IOException;
+import net.minecraft.network.Connection;
+import net.minecraft.network.ConnectionProtocol;
+import net.minecraft.network.protocol.game.ClientboundPlayerPositionPacket;
+import net.minecraft.network.protocol.game.ServerboundAcceptTeleportationPacket;
+import net.minecraft.network.protocol.game.ClientboundKeepAlivePacket;
+import net.minecraft.network.protocol.game.ServerboundKeepAlivePacket;
+import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
+import io.netty.util.ReferenceCountUtil;
+import java.util.HashMap;
+import java.util.Map;
+import io.netty.channel.embedded.EmbeddedChannel;
+import com.mojang.authlib.GameProfile;
+import java.util.UUID;
+import net.minecraft.network.protocol.PacketFlow;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.event.entity.player.PlayerInteractEvent;
+
+@Mod("privatemoonqa")
+@Mod.EventBusSubscriber(modid="privatemoonqa")
+public final class MoonCombatNative {
+    private record LocalClient(ServerPlayer player, EmbeddedChannel channel) {}
+    private static final Map<UUID,LocalClient> LOCAL_CLIENTS=new HashMap<>();
+    /** Consume actual outbound packets and acknowledge the real teleport packet on the owning server thread. */
+    @SubscribeEvent
+    public static void onTick(TickEvent.ServerTickEvent event) {
+        if(event.phase!=TickEvent.Phase.END)return;
+        for(var local:LOCAL_CLIENTS.values()) {
+            local.channel().runPendingTasks();
+            ClientboundPlayerPositionPacket teleport=null;
+            ClientboundKeepAlivePacket keepalive=null;
+            Object message;
+            while((message=local.channel().readOutbound())!=null) {
+                if(message instanceof ClientboundPlayerPositionPacket pos)teleport=pos;
+                if(message instanceof ClientboundKeepAlivePacket keep)keepalive=keep;
+                if(message instanceof net.minecraft.network.protocol.game.ClientboundSystemChatPacket out && out.overlay() && out.content().getContents() instanceof net.minecraft.network.chat.contents.TranslatableContents tr && tr.getKey().startsWith("riftstrata.wall.")) say("NATIVE_HINT "+tr.getKey());
+                ReferenceCountUtil.release(message);
+            }
+            var connection=local.player().connection;
+            if(teleport!=null)connection.handleAcceptTeleportPacket(new ServerboundAcceptTeleportationPacket(teleport.getId()));
+            if(keepalive!=null)connection.handleKeepAlive(new ServerboundKeepAlivePacket(keepalive.getId()));
+        }
+    }
+    /** In-process server connection: no socket, client authentication or fake teleport implementation. */
+    private static ServerPlayer join(ServerLevel spawn, GameProfile profile, BlockPos physicalStand) {
+        var server=spawn.getServer();
+        var p=new ServerPlayer(server,spawn,profile);
+        p.moveTo(physicalStand.getX()+.5,physicalStand.getY(),physicalStand.getZ()+.5,0,0);
+        var wire=new Connection(PacketFlow.SERVERBOUND);
+        var ch=new EmbeddedChannel(wire);
+        wire.setProtocol(ConnectionProtocol.PLAY);
+        ch.runPendingTasks();
+        server.getPlayerList().placeNewPlayer(wire,p);
+        LOCAL_CLIENTS.put(profile.getId(),new LocalClient(p,ch));
+        server.getConnection().getConnections().add(wire); // native packet-listener and player tick scheduling
+        return p;
+    }
+
+
+
+
+
+    static final UUID ACTOR=UUID.fromString("c312ec92-895e-4a95-9609-4a7c2a6b8e2d");
+    static final UUID WALL=UUID.fromString("20606e26-a588-4894-a607-b7be64567bb8");
+    static final Vec3 SAVED=new Vec3(-214.875,32,23.5);
+    static final Vec3 SHORE=new Vec3(764.5,32,321.5);
+    static final BlockPos LIP=new BlockPos(-229,31,-27);
+    static final Vec3 LIP_STAND=Vec3.atBottomCenterOf(LIP.above());
+    static int runway,dryRun, bridgeZ=-19, bridgeStep, bridgePlaced;
+    static Direction heading;
+    static BlockPos predictionStart;
+    static final UUID FRESH=UUID.fromString("79797900-0000-4000-8000-000000000079");
+    static ServerLevel w;static ServerPlayer p;static dev.riftstrata.wall.WallOfFlesh boss;
+    static int stage,age,since,shots,hits,kills,tearStart,powderStart,tearLoot,powderLoot;
+    static final java.util.Set<String> rhythmStates=new java.util.TreeSet<>();
+    static final java.util.Set<UUID> lootIds=new java.util.HashSet<>();
+    static final java.lang.reflect.Field RHYTHM;
+    static {try{RHYTHM=dev.riftstrata.wall.WallOfFlesh.class.getDeclaredField("rhythm");RHYTHM.setAccessible(true);}catch(Exception e){throw new RuntimeException(e);}}
+    static void ck(boolean b,String s){if(!b)throw new IllegalStateException(s);}
+    static void say(String s){System.out.println("WALL79_"+s);}
+    static void set(int n){stage=n;since=age;}
+    static void goPotion(){set(11);}
+    static int count(Item i){return p.getInventory().countItem(i);}
+    static boolean preflight() throws Exception{
+      var clazz=dev.riftstrata.wall.WallContent.class;
+      var pMethod=clazz.getDeclaredMethod("plan",ServerLevel.class,BlockPos.class);pMethod.setAccessible(true);
+      Object nativePlan=pMethod.invoke(null,w,LIP);
+      if(nativePlan==null)return false;
+      var from=nativePlan.getClass().getDeclaredMethod("spawn");from.setAccessible(true);
+      var h=nativePlan.getClass().getDeclaredMethod("heading");h.setAccessible(true);
+      predictionStart=(BlockPos)from.invoke(nativePlan);heading=(Direction)h.invoke(nativePlan);
+      var pass=dev.riftstrata.wall.WallOfFlesh.class.getDeclaredMethod("passage",ServerLevel.class,net.minecraft.world.phys.AABB.class);
+      pass.setAccessible(true);
+      for(int i=0;i<52;i++){
+         var pos=predictionStart.relative(heading,i);
+         var a=new net.minecraft.world.phys.AABB(pos.getX()+.5-1.625,pos.getY(),pos.getZ()+.5-1.625,pos.getX()+.5+1.625,pos.getY()+6.1,pos.getZ()+.5+1.625);
+         if(!((Boolean)pass.invoke(null,w,a)))break;
+         runway++;
+      }
+      for(int i=0;i<28;i++){
+        var at=LIP.relative(heading,i);
+        if(!w.hasChunkAt(at)||!w.getBlockState(at).isFaceSturdy(w,at,Direction.UP)
+            ||!w.getBlockState(at.above()).isAir()||!w.getBlockState(at.above(2)).isAir())break;
+        dryRun++;
+      }
+      say("PLAN_NATIVE lip="+LIP+" spawn="+predictionStart+" heading="+heading+" actualSwept="+runway+" straightDry="+dryRun);
+      return runway>=30&&dryRun>=7;
+    }
+    static void bridge() {
+      if(bridgeZ> -10){
+        if(p.position().distanceToSqr(LIP_STAND)>.06){walk(LIP_STAND,.22);return;}
+        say("SURVIVAL_BRIDGE actual "+bridgePlaced+" cobblestone via ordinary uses, y31 below Wall collision start, original lip untouched");
+        set(10);return;
+      }
+      p.getInventory().selected=8;p.setShiftKeyDown(true);
+      BlockPos target=new BlockPos(bridgeStep==0?-229:bridgeStep==1?-230:-228,31,bridgeZ);
+      if(w.getFluidState(target).is(net.minecraft.tags.FluidTags.LAVA)){
+         Direction preferred=bridgeStep==0?Direction.SOUTH:bridgeStep==1?Direction.WEST:Direction.EAST;
+         Direction face=null;
+         for(Direction candidate:new Direction[]{preferred,Direction.SOUTH,Direction.EAST,Direction.WEST,Direction.NORTH}){
+           var at=target.relative(candidate.getOpposite());
+           if(w.hasChunkAt(at)&&w.getBlockState(at).isFaceSturdy(w,at,candidate)){face=candidate;break;}
+         }
+         ck(face!=null,"native neighboring support missing for "+target);
+         var support=target.relative(face.getOpposite());
+         var contact=Vec3.atCenterOf(support).add(.5*face.getStepX(),0,.5*face.getStepZ());
+         // Ordinary crouch bridge: move just past the upper edge, where the full body still overlaps its actual block.
+         var stand=new Vec3(contact.x+.12*face.getStepX(),32,contact.z+.12*face.getStepZ());
+         if(p.position().distanceToSqr(stand)>.0004){
+           double dx=stand.x-p.getX(),dz=stand.z-p.getZ();
+           var delta=new Vec3(dx,0,dz);
+           var q=p.position().add(delta.normalize().scale(Math.min(delta.length(),.12)));
+           var body=p.getBoundingBox().move(q.subtract(p.position()));
+           var tiny=new net.minecraft.world.phys.AABB(body.minX,body.minY-.15,body.minZ,body.maxX,body.minY+.005,body.maxZ);
+           ck(!w.noCollision(p,tiny),"physical floor beneath cautious bridge approach "+q+" to "+target);
+           p.connection.handleMovePlayer(new net.minecraft.network.protocol.game.ServerboundMovePlayerPacket.Pos(q.x,32,q.z,true));
+           return;
+         }
+         ck(p.onGround()&&p.isShiftKeyDown(),"actual crouch bridge stance");
+         var inside=contact.add(-.02*face.getStepX(),0,-.02*face.getStepZ());
+         var clipped=w.clip(new net.minecraft.world.level.ClipContext(p.getEyePosition(),inside,net.minecraft.world.level.ClipContext.Block.OUTLINE,net.minecraft.world.level.ClipContext.Fluid.NONE,p));
+         ck(p.getEyePosition().distanceTo(contact)<4.5&&clipped.getType()==net.minecraft.world.phys.HitResult.Type.BLOCK&&clipped.getBlockPos().equals(support)&&clipped.getDirection()==face,"ordinary exact face line of sight at "+target+" from "+p.position()+" hit "+clipped.getBlockPos()+" "+clipped.getDirection());
+         var h=new BlockHitResult(contact,face,support,false);
+         int n=count(Items.COBBLESTONE);
+         var r=p.gameMode.useItemOn(p,w,p.getMainHandItem(),InteractionHand.MAIN_HAND,h);
+         ck(r.consumesAction()&&w.getBlockState(target).is(Blocks.COBBLESTONE)&&count(Items.COBBLESTONE)==n-1,"native placed one bridge block, no direct set");
+         bridgePlaced++; say("NATIVE_BRIDGE placement="+target+" support="+h.getBlockPos()+" face="+h.getDirection()+" belowBossEnvelope Y31 before="+n+" after="+count(Items.COBBLESTONE));
+      }else ck(w.getBlockState(target).isFaceSturdy(w,target,Direction.UP),"ordinary natural floor");
+      p.setShiftKeyDown(false);
+      if(++bridgeStep==3){bridgeStep=0;bridgeZ++;}
+    }
+    @SubscribeEvent public static void command(net.minecraftforge.event.RegisterCommandsEvent e){
+      e.getDispatcher().register(net.minecraft.commands.Commands.literal("wall79qa").requires(q->q.hasPermission(4)).executes(c->{
+       w=c.getSource().getServer().getLevel(net.minecraft.world.level.Level.NETHER);
+       ck(w!=null&&stage==0&&w.getSeed()==12001&&w.getForcedChunks().isEmpty(),"fresh exact seed12001");
+       w.getGameRules().getRule(net.minecraft.world.level.GameRules.RULE_DOMOBSPAWNING).set(false,w.getServer());
+       p=join(w,new GameProfile(FRESH,"Wall79Fresh"),LIP.above());
+       ck(p.position().distanceToSqr(new Vec3(-228.5,32,-19.70))<.02&&p.getInventory().countItem(Items.GHAST_TEAR)==2,"same actual cold actor retained two unused tears on the original natural shore before first bridge target");
+       ck(p.getUUID().equals(FRESH)&&p.level()==w&&!p.isCreative()&&!p.isSpectator(),"new independent actual survival player");
+       say("COLD previous imported ordinary encounter already ended; actual in-game time="+w.getGameTime()+" prior saved due next=6088");set(9);return 1;
+      }));
+    }
+    @SubscribeEvent public static void hit(net.minecraftforge.event.entity.living.LivingDamageEvent e){
+      if(e.getEntity()==boss&&e.getSource().getEntity()==p&&e.getSource().getDirectEntity() instanceof net.minecraft.world.entity.projectile.AbstractArrow)hits++;
+    }
+    @SubscribeEvent public static void death(net.minecraftforge.event.entity.living.LivingDeathEvent e){
+      if(e.getEntity()==boss&&e.getSource().getEntity()==p&&e.getSource().getDirectEntity() instanceof net.minecraft.world.entity.projectile.AbstractArrow){kills++;say("DEATH "+boss.getUUID());}
+    }
+    @SubscribeEvent public static void drops(net.minecraftforge.event.entity.living.LivingDropsEvent e){
+      if(e.getEntity()!=boss)return;
+      for(var it:e.getDrops()){
+        if(it.getItem().is(Items.GHAST_TEAR)){tearLoot+=it.getItem().getCount();lootIds.add(it.getUUID());}
+        if(it.getItem().is(Items.BLAZE_POWDER)){powderLoot+=it.getItem().getCount();lootIds.add(it.getUUID());}
+      }
+      say("LOOT tears="+tearLoot+" powder="+powderLoot+" UUIDs="+lootIds);
+    }
+    static void walk(Vec3 target,double speed){
+      var q=p.position();var dir=target.subtract(q);if(dir.lengthSqr()<.04)return;
+      double dy=p.isInLava()&&q.y<32.05?.19:Math.max(-.18,Math.min(.18,target.y-q.y));
+      Vec3 step=dir.multiply(1,0,1).normalize().scale(Math.min(speed,dir.horizontalDistance())).add(0,dy,0);
+      var n=q.add(step);p.connection.handleMovePlayer(new net.minecraft.network.protocol.game.ServerboundMovePlayerPacket.Pos(n.x,n.y,n.z,!p.isInLava()&&Math.abs(dy)<.01));
+    }
+    static void aim(Vec3 target){var a=target.subtract(p.getEyePosition());p.setYRot((float)Math.toDegrees(Math.atan2(-a.x,a.z)));p.setXRot((float)-Math.toDegrees(Math.atan2(a.y,a.horizontalDistance())));}
+    static boolean gearCleared(){return !p.hasEffect(net.minecraft.world.effect.MobEffects.REGENERATION)&&!p.hasEffect(net.minecraft.world.effect.MobEffects.DAMAGE_RESISTANCE)&&!p.hasEffect(net.minecraft.world.effect.MobEffects.FIRE_RESISTANCE);}
+    @SubscribeEvent public static void tick(TickEvent.ServerTickEvent e){
+      if(e.phase!=TickEvent.Phase.END||stage<=0)return;
+      try{
+        ck(++age<8500&&p.isAlive()&&!p.hasDisconnected()&&p.level()==w&&p.getMaxHealth()==20,"bounded same genuine survival");
+        ck(w.getForcedChunks().isEmpty(),"no forced chunks");
+        if(stage==9){
+          if(age%300==0)say("WAIT_EXISTING_COOLDOWN actualTime="+w.getGameTime()+" remaining="+Math.max(0,6088-w.getGameTime()));
+          if(w.getGameTime()<6088)return;
+          p.getInventory().setItem(8,new ItemStack(Items.COBBLESTONE,32));
+          set(19);return;
+        }
+        if(stage==19){ck(age-since<400,"ordinary bridge and walk return deadline");bridge();return;}
+        if(stage==10){
+          if(age-since>=5&&age-since<80){
+            var q=p.position();
+            p.connection.handleMovePlayer(new net.minecraft.network.protocol.game.ServerboundMovePlayerPacket.Pos(q.x,q.y,q.z,true));
+          }
+          if(age%100==0)say("PRE actual age="+age+" hp="+p.getHealth()+" pos="+p.position()+" grounded="+p.onGround()+" alive="+p.isAlive()+" conn="+!p.hasDisconnected()+" floor="+w.getBlockState(LIP));
+          if(age-since<28||!w.isPositionEntityTicking(LIP)||!p.onGround()){ck(age-since<400,"native readiness");return;}
+          if(age-since<80||!w.hasChunkAt(LIP.relative(Direction.WEST,20))){ck(age-since<400,"warm footprint");return;}
+          ck(w.getBlockState(LIP).is(Blocks.NETHERRACK)||w.getBlockState(LIP).is(Blocks.BASALT)||w.getBlockState(LIP).is(Blocks.BLACKSTONE),"authentic original natural lip");
+          ck(preflight(),"actual passage not large enough at this forecast point; no change or trigger");
+          ck(Direction.Plane.HORIZONTAL.stream().anyMatch(d->w.getFluidState(LIP.relative(d)).is(net.minecraft.tags.FluidTags.LAVA)),"natural lava rim");
+          for(var en:Map.of(net.minecraft.world.entity.EquipmentSlot.HEAD,Items.DIAMOND_HELMET,net.minecraft.world.entity.EquipmentSlot.CHEST,Items.DIAMOND_CHESTPLATE,
+               net.minecraft.world.entity.EquipmentSlot.LEGS,Items.DIAMOND_LEGGINGS,net.minecraft.world.entity.EquipmentSlot.FEET,Items.DIAMOND_BOOTS,
+               net.minecraft.world.entity.EquipmentSlot.OFFHAND,Items.SHIELD).entrySet()){
+             var gear=new ItemStack(en.getValue());
+             if(en.getKey()!=net.minecraft.world.entity.EquipmentSlot.OFFHAND)gear.enchant(net.minecraft.world.item.enchantment.Enchantments.ALL_DAMAGE_PROTECTION,4);
+             p.setItemSlot(en.getKey(),gear);
+          }
+          p.getInventory().setItem(2,new ItemStack(Items.GHAST_TEAR,2));
+          p.getInventory().setItem(6,net.minecraft.world.item.alchemy.PotionUtils.setPotion(new ItemStack(Items.POTION),net.minecraft.world.item.alchemy.Potions.LONG_FIRE_RESISTANCE));
+          var bow=new ItemStack(Items.BOW);bow.enchant(net.minecraft.world.item.enchantment.Enchantments.POWER_ARROWS,5);
+          p.getInventory().setItem(0,bow);
+          p.getInventory().setItem(3,net.minecraft.world.item.alchemy.PotionUtils.setPotion(new ItemStack(Items.TIPPED_ARROW,33),net.minecraft.world.item.alchemy.Potions.STRONG_HARMING));
+          p.getInventory().setItem(4,new ItemStack(Items.GOLDEN_APPLE,10));
+          p.getInventory().selected=6;p.gameMode.useItem(p,w,p.getMainHandItem(),InteractionHand.MAIN_HAND);goPotion();return;
+        }
+        if(stage==11){
+          if(p.isUsingItem()||!p.hasEffect(net.minecraft.world.effect.MobEffects.FIRE_RESISTANCE))return;
+          ck(p.getMainHandItem().is(Items.GLASS_BOTTLE)&&!p.hasEffect(net.minecraft.world.effect.MobEffects.DAMAGE_RESISTANCE),"ordinary potion finished prior to combat");
+          p.getInventory().selected=2;p.setShiftKeyDown(true);
+          var h=new BlockHitResult(Vec3.atCenterOf(LIP).add(0,.5,0),Direction.UP,LIP,false);
+          var r=p.gameMode.useItemOn(p,w,p.getMainHandItem(),InteractionHand.MAIN_HAND,h);
+          ck(r.consumesAction()&&count(Items.GHAST_TEAR)==2,"genuine natural rim request before one debit");
+          say("ARMED nativeLip="+LIP+" player="+p.position()+" zeroDebitUntilSpawn");
+          p.setShiftKeyDown(false);set(12);return;
+        }
+        if(stage==12){
+          var roots=w.getEntitiesOfClass(dev.riftstrata.wall.WallOfFlesh.class,p.getBoundingBox().inflate(36),z->z.isAlive());
+          if(roots.isEmpty()){ck(age-since<290,"await native scheduler");return;}
+          ck(roots.size()==1&&count(Items.GHAST_TEAR)==1,"one spend at genuine spawn");
+          boss=roots.get(0);var tag=boss.saveWithoutId(new CompoundTag());
+          ck(tag.getUUID("WallOwner").equals(FRESH)&&boss.getHealth()==220&&boss.position().distanceTo(net.minecraft.world.phys.Vec3.atBottomCenterOf(predictionStart))<.8,"full runway exact planned owned native boss");
+          tearStart=count(Items.GHAST_TEAR);powderStart=count(Items.BLAZE_POWDER);
+          p.getInventory().selected=0;
+          say("ENTRY "+boss.getUUID()+" hp=220 at="+boss.position()+" original consumed=1");set(4);return;
+        }
+        if(stage==4&&boss.isAlive()){
+          var rhythm=RHYTHM.get(boss).toString();rhythmStates.add(rhythm.split(",")[0]);
+          double along=boss.position().subtract(LIP_STAND).dot(new Vec3(heading.getStepX(),0,heading.getStepZ()));
+          int forward=(int)Math.min(dryRun-1,Math.max(1,Math.floor(along+4)));
+          Vec3 desired=Vec3.atBottomCenterOf(LIP.relative(heading,forward).above());
+          walk(desired,.25);
+          if(age%80==0)say("TRACE age="+age+" bossHP="+boss.getHealth()+" playerHP="+p.getHealth()+" boss="+boss.position()+" p="+p.position()+" hits="+hits+" active="+rhythm);
+          if(p.isUsingItem()&&p.getUseItem().is(Items.GOLDEN_APPLE))return;
+          if(p.getHealth()<=10&&!p.getInventory().getItem(4).isEmpty()){
+            p.stopUsingItem();p.getInventory().selected=4;p.gameMode.useItem(p,w,p.getMainHandItem(),InteractionHand.MAIN_HAND);return;
+          }
+          p.getInventory().selected=0;
+          if(along<.25&&boss.getHealth()<49)return; // Nonlethal arrows can precede the dry stretch; delay only potential killing damage.
+          aim(boss.getBoundingBox().getCenter().add(0,.6,0));
+          if(!p.isUsingItem())p.gameMode.useItem(p,w,p.getMainHandItem(),InteractionHand.MAIN_HAND);
+          else if(p.getTicksUsingItem()>=20){p.releaseUsingItem();shots++;}
+          return;
+        }
+        if(stage==4){
+          ck(kills==1&&hits>3&&!lootIds.isEmpty()&&tearLoot+powderLoot>=2,"actual credit + original loot");
+          p.stopUsingItem();set(5);
+        }
+        if(stage==5){
+          ck(age-since<360,"native pickup deadline");
+          if(count(Items.GHAST_TEAR)==tearStart+tearLoot&&count(Items.BLAZE_POWDER)==powderStart+powderLoot&&boss.isRemoved()){
+             var out=new java.util.Properties();
+             out.setProperty("tears",Integer.toString(count(Items.GHAST_TEAR)));out.setProperty("powder",Integer.toString(count(Items.BLAZE_POWDER)));
+             try(var sink=java.nio.file.Files.newOutputStream(w.getServer().getWorldPath(LevelResource.ROOT).resolve("wall79-earned.properties"))){out.store(sink,"actual collected counts, never applied to a player");}
+             say("KILL_PICKUP PASS shots="+shots+" hits="+hits+" actualTearsPicked="+tearLoot+" actualPowderPicked="+powderLoot+" phases="+rhythmStates);set(6);return;
+          }
+          var items=w.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class,p.getBoundingBox().inflate(22),i->lootIds.contains(i.getUUID()));
+          if(!items.isEmpty())walk(items.get(0).position(),.23);
+        }
+        if(stage==6){
+          ck(age-since<600,"return to original dry lip after actual loot");
+          if(p.position().distanceToSqr(LIP_STAND)>.16){walk(LIP_STAND,.24);return;}
+          ck(p.onGround(),"actual ordinary repeat stance");
+          p.getInventory().selected=2;
+          ck(p.getMainHandItem().is(Items.GHAST_TEAR)&&count(Items.GHAST_TEAR)==tearStart+tearLoot,"post victory actual inventory");
+          p.setShiftKeyDown(true);
+          var h=new BlockHitResult(Vec3.atCenterOf(LIP).add(0,.5,0),Direction.UP,LIP,false);
+          p.gameMode.useItemOn(p,w,p.getMainHandItem(),InteractionHand.MAIN_HAND,h);
+          p.setShiftKeyDown(false);set(7);return;
+        }
+        if(stage==7){
+          ck(w.getEntitiesOfClass(dev.riftstrata.wall.WallOfFlesh.class,p.getBoundingBox().inflate(34),x->x.isAlive()).isEmpty()&&count(Items.GHAST_TEAR)==tearStart+tearLoot,"natural early rejection no cost");
+          if(age-since<2460)return;
+          p.setShiftKeyDown(true);
+          var h=new BlockHitResult(Vec3.atCenterOf(LIP).add(0,.5,0),Direction.UP,LIP,false);
+          p.gameMode.useItemOn(p,w,p.getMainHandItem(),InteractionHand.MAIN_HAND,h);
+          p.setShiftKeyDown(false);set(8);return;
+        }
+        if(stage==8){
+          var roots=w.getEntitiesOfClass(dev.riftstrata.wall.WallOfFlesh.class,p.getBoundingBox().inflate(36),x->x.isAlive());
+          if(roots.isEmpty()){ck(age-since<260,"next genuine ritual spawns");return;}
+          ck(roots.size()==1&&!roots.get(0).getUUID().equals(boss.getUUID())&&count(Items.GHAST_TEAR)==tearStart+tearLoot-1&&count(Items.BLAZE_POWDER)==powderStart+powderLoot,"same shore repeat after normal cooldown and exactly one new cost");
+          stage=-1;say("END PASS twice same natural shore distinct second="+roots.get(0).getUUID()+" actual reward tears="+tearLoot+" powder="+powderLoot);
+        }
+      }catch(Throwable t){stage=-1;say("END HOLD "+t);t.printStackTrace();}
+    }
+}

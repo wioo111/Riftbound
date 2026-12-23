@@ -1,0 +1,212 @@
+2026-12-22 23:39:33,367 main WARN Advanced terminal features are not available in this environment
+[23:39:33] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeserver, --fml.forgeVersion, 47.3.0, --fml.mcVersion, 1.20.1, --fml.forgeGroup, net.minecraftforge, --fml.mcpVersion, 20230612.114412, nogui]
+[23:39:33] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher 10.0.9+10.0.9+main.dcd20f30 starting: java version 17.0.21.1 by Eclipse Adoptium; OS Linux arch amd64 version 6.18.64
+[23:39:34] [main/WARN] [ne.mi.fm.lo.FMLConfig/CORE]: Configuration file /tmp/rift271-boss-worker/wall79-stock/native-wall79-ground10/config/fml.toml is not correct. Correcting
+[23:39:34] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowHeight] was corrected from null to 480
+[23:39:34] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowControl] was corrected from null to true
+[23:39:34] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowFBScale] was corrected from null to 1
+[23:39:34] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowProvider] was corrected from null to fmlearlywindow
+[23:39:34] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowWidth] was corrected from null to 854
+[23:39:34] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowMaximized] was corrected from null to false
+[23:39:34] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [defaultConfigPath] was corrected from null to defaultconfigs
+[23:39:34] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [disableOptimizedDFU] was corrected from null to true
+[23:39:34] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowSkipGLVersions] was corrected from null to []
+[23:39:34] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [maxThreads] was corrected from null to -1
+[23:39:34] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowSquir] was corrected from null to false
+[23:39:34] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowShowCPU] was corrected from null to false
+[23:39:34] [main/INFO] [ne.mi.fm.lo.ImmediateWindowHandler/]: ImmediateWindowProvider not loading because launch target is forgeserver
+[23:39:34] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.5 Source=union:/tmp/rift271-boss-worker/wall79-stock/native-wall79-ground10/libraries/org/spongepowered/mixin/0.8.5/mixin-0.8.5.jar%2365!/ Service=ModLauncher Env=SERVER
+[23:39:35] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /tmp/rift271-boss-worker/wall79-stock/native-wall79-ground10/libraries/net/minecraftforge/fmlcore/1.20.1-47.3.0/fmlcore-1.20.1-47.3.0.jar is missing mods.toml file
+[23:39:35] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /tmp/rift271-boss-worker/wall79-stock/native-wall79-ground10/libraries/net/minecraftforge/javafmllanguage/1.20.1-47.3.0/javafmllanguage-1.20.1-47.3.0.jar is missing mods.toml file
+[23:39:35] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /tmp/rift271-boss-worker/wall79-stock/native-wall79-ground10/libraries/net/minecraftforge/lowcodelanguage/1.20.1-47.3.0/lowcodelanguage-1.20.1-47.3.0.jar is missing mods.toml file
+[23:39:35] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /tmp/rift271-boss-worker/wall79-stock/native-wall79-ground10/libraries/net/minecraftforge/mclanguage/1.20.1-47.3.0/mclanguage-1.20.1-47.3.0.jar is missing mods.toml file
+[23:39:36] [main/INFO] [ne.mi.fm.lo.mo.JarInJarDependencyLocator/]: Found 2 dependencies adding them to mods collection
+[23:39:38] [main/INFO] [mixin/]: Compatibility level set to JAVA_17
+[23:39:38] [main/INFO] [cp.mo.mo.LaunchServiceHandler/MODLAUNCHER]: Launching target 'forgeserver' with arguments [nogui]
+[23:39:53] [modloading-worker-0/INFO] [ne.mi.co.ForgeMod/FORGEMOD]: Forge mod loading, version 47.3.0, for MC 1.20.1 with MCP 20230612.114412
+[23:39:53] [modloading-worker-0/INFO] [ne.mi.co.MinecraftForge/FORGE]: MinecraftForge v47.3.0 Initialized
+[23:39:56] [Forge Version Check/INFO] [ne.mi.fm.VersionChecker/]: Global Forge version check system disabled, no further processing.
+[23:39:58] [main/INFO] [mojang/YggdrasilAuthenticationService]: Environment: authHost='https://authserver.mojang.com', accountsHost='https://api.mojang.com', sessionHost='https://sessionserver.mojang.com', servicesHost='https://api.minecraftservices.com', name='PROD'
+[23:39:59] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/tmp/rift271-boss-worker/wall79-stock/native-wall79-ground10/libraries/net/minecraft/server/1.20.1-20230612.114412/server-1.20.1-20230612.114412-srg.jar%23105!/assets/.mcassetsroot' uses unexpected schema
+[23:39:59] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/tmp/rift271-boss-worker/wall79-stock/native-wall79-ground10/libraries/net/minecraft/server/1.20.1-20230612.114412/server-1.20.1-20230612.114412-srg.jar%23105!/data/.mcassetsroot' uses unexpected schema
+[23:39:59] [Yggdrasil Key Fetcher/ERROR] [mojang/YggdrasilServicesKeyInfo]: Failed to request yggdrasil public key
+com.mojang.authlib.exceptions.AuthenticationUnavailableException: Cannot contact authentication server
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:119) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:91) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilServicesKeyInfo.fetch(YggdrasilServicesKeyInfo.java:94) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilServicesKeyInfo.lambda$get$1(YggdrasilServicesKeyInfo.java:81) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:539) ~[?:?] {}
+	at java.util.concurrent.FutureTask.runAndReset(FutureTask.java:305) ~[?:?] {}
+	at java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:305) ~[?:?] {}
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136) ~[?:?] {}
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635) ~[?:?] {}
+	at java.lang.Thread.run(Thread.java:840) ~[?:?] {}
+Caused by: java.net.UnknownHostException: api.minecraftservices.com
+	at sun.nio.ch.NioSocketImpl.connect(NioSocketImpl.java:572) ~[?:?] {}
+	at java.net.SocksSocketImpl.connect(SocksSocketImpl.java:351) ~[?:?] {}
+	at java.net.Socket.connect(Socket.java:633) ~[?:?] {}
+	at sun.security.ssl.SSLSocketImpl.connect(SSLSocketImpl.java:304) ~[?:?] {}
+	at sun.net.NetworkClient.doConnect(NetworkClient.java:178) ~[?:?] {}
+	at sun.net.www.http.HttpClient.openServer(HttpClient.java:541) ~[?:?] {}
+	at sun.net.www.http.HttpClient.openServer(HttpClient.java:646) ~[?:?] {}
+	at sun.net.www.protocol.https.HttpsClient.<init>(HttpsClient.java:267) ~[?:?] {}
+	at sun.net.www.protocol.https.HttpsClient.New(HttpsClient.java:381) ~[?:?] {}
+	at sun.net.www.protocol.https.AbstractDelegateHttpsURLConnection.getNewHttpClient(AbstractDelegateHttpsURLConnection.java:196) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.plainConnect0(HttpURLConnection.java:1310) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.plainConnect(HttpURLConnection.java:1151) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.connect(HttpURLConnection.java:1080) ~[?:?] {}
+	at sun.net.www.protocol.https.AbstractDelegateHttpsURLConnection.connect(AbstractDelegateHttpsURLConnection.java:181) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.getInputStream0(HttpURLConnection.java:1719) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.getInputStream(HttpURLConnection.java:1644) ~[?:?] {}
+	at sun.net.www.protocol.https.HttpsURLConnectionImpl.getInputStream(HttpsURLConnectionImpl.java:224) ~[?:?] {}
+	at com.mojang.authlib.HttpAuthenticationService.performGetRequest(HttpAuthenticationService.java:140) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:96) ~[authlib-4.0.43.jar%2375!/:?] {}
+	... 9 more
+[23:39:59] [main/WARN] [minecraft/Pack]: Missing metadata in pack mod:privatemoonqa
+[23:39:59] [main/WARN] [minecraft/MinecraftServer]: Missing data pack mod:privatemoonqa
+[23:40:03] [main/INFO] [minecraft/RecipeManager]: Loaded 7 recipes
+[23:40:03] [main/INFO] [minecraft/AdvancementList]: Loaded 1421 advancements
+[23:40:04] [Server thread/INFO] [minecraft/DedicatedServer]: Starting minecraft server version 1.20.1
+[23:40:04] [Server thread/INFO] [minecraft/DedicatedServer]: Loading properties
+[23:40:04] [Server thread/INFO] [minecraft/DedicatedServer]: Default game type: SURVIVAL
+[23:40:04] [Server thread/INFO] [minecraft/MinecraftServer]: Generating keypair
+[23:40:04] [Server thread/INFO] [minecraft/DedicatedServer]: Starting Minecraft server on 127.0.0.1:25717
+[23:40:04] [Server thread/INFO] [minecraft/ServerConnectionListener]: Using epoll channel type
+[23:40:04] [Server thread/WARN] [io.ne.ut.in.MacAddressUtil/]: Failed to find a usable hardware address from the network interfaces; using random bytes: 6c:b1:09:7d:37:c4:91:54
+[23:40:04] [Server thread/WARN] [minecraft/DedicatedServer]: **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[23:40:04] [Server thread/WARN] [minecraft/DedicatedServer]: The server will make no attempt to authenticate usernames. Beware.
+[23:40:04] [Server thread/WARN] [minecraft/DedicatedServer]: While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
+[23:40:04] [Server thread/WARN] [minecraft/DedicatedServer]: To change this, set "online-mode" to "true" in the server.properties file.
+[23:40:04] [Server thread/INFO] [de.ri.wo.LocalUndergroundBiomes/]: Riftstrata local underground biome scope attached to vanilla Overworld
+[23:40:04] [Server thread/INFO] [minecraft/DedicatedServer]: Preparing level "Route271"
+[23:40:18] [Server thread/INFO] [minecraft/MinecraftServer]: Preparing start region for dimension minecraft:overworld
+[23:40:41] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[23:40:41] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[23:40:42] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[23:40:42] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[23:40:42] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[23:40:42] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[23:40:42] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[23:40:42] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[23:40:42] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[23:40:42] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[23:40:42] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[23:40:42] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[23:40:42] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[23:40:42] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[23:40:42] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[23:40:42] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[23:40:42] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[23:40:42] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[23:40:42] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[23:40:42] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[23:40:42] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[23:40:42] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[23:40:42] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[23:40:42] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[23:40:42] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[23:40:42] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[23:40:42] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[23:40:42] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[23:40:42] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[23:40:42] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[23:40:42] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[23:40:42] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[23:40:42] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[23:40:42] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[23:40:42] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[23:40:42] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[23:40:42] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[23:40:42] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[23:40:42] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[23:40:42] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[23:40:42] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[23:40:42] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[23:40:42] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[23:40:42] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[23:40:42] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[23:40:42] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[23:40:42] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[23:40:42] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[23:40:42] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[23:40:42] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[23:40:43] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[23:40:43] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[23:40:45] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 91%
+[23:40:45] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 91%
+[23:40:45] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 91%
+[23:40:46] [Server thread/INFO] [minecraft/LoggerChunkProgressListener]: Time elapsed: 28444 ms
+[23:40:46] [Server thread/INFO] [minecraft/DedicatedServer]: Done (41.804s)! For help, type "help"
+[23:40:46] [LanServerPinger #1/WARN] [minecraft/LanServerPinger]: LanServerPinger: Network is unreachable
+[23:40:46] [Server thread/INFO] [ne.mi.se.pe.PermissionAPI/]: Successfully initialized permission handler forge:default_handler
+[23:40:47] [Server thread/INFO] [minecraft/PlayerList]: Wall79Fresh[embedded] logged in with entity id 133 at (-228.5, 32.0, -19.700000000000024)
+[23:40:47] [Server thread/INFO] [minecraft/MinecraftServer]: Wall79Fresh joined the game
+WALL79_COLD previous imported ordinary encounter already ended; actual in-game time=6125 prior saved due next=6088
+[23:40:53] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 6862ms or 137 ticks behind
+WALL79_NATIVE_BRIDGE placement=BlockPos{x=-229, y=31, z=-19} support=BlockPos{x=-229, y=31, z=-20} face=south belowBossEnvelope Y31 before=32 after=31
+WALL79_NATIVE_BRIDGE placement=BlockPos{x=-228, y=31, z=-19} support=BlockPos{x=-229, y=31, z=-19} face=east belowBossEnvelope Y31 before=31 after=30
+WALL79_NATIVE_BRIDGE placement=BlockPos{x=-229, y=31, z=-18} support=BlockPos{x=-229, y=31, z=-19} face=south belowBossEnvelope Y31 before=30 after=29
+WALL79_NATIVE_BRIDGE placement=BlockPos{x=-230, y=31, z=-18} support=BlockPos{x=-229, y=31, z=-18} face=west belowBossEnvelope Y31 before=29 after=28
+WALL79_NATIVE_BRIDGE placement=BlockPos{x=-228, y=31, z=-18} support=BlockPos{x=-229, y=31, z=-18} face=east belowBossEnvelope Y31 before=28 after=27
+WALL79_NATIVE_BRIDGE placement=BlockPos{x=-229, y=31, z=-17} support=BlockPos{x=-229, y=31, z=-18} face=south belowBossEnvelope Y31 before=27 after=26
+WALL79_NATIVE_BRIDGE placement=BlockPos{x=-230, y=31, z=-17} support=BlockPos{x=-229, y=31, z=-17} face=west belowBossEnvelope Y31 before=26 after=25
+WALL79_NATIVE_BRIDGE placement=BlockPos{x=-228, y=31, z=-17} support=BlockPos{x=-229, y=31, z=-17} face=east belowBossEnvelope Y31 before=25 after=24
+WALL79_NATIVE_BRIDGE placement=BlockPos{x=-229, y=31, z=-16} support=BlockPos{x=-229, y=31, z=-17} face=south belowBossEnvelope Y31 before=24 after=23
+WALL79_NATIVE_BRIDGE placement=BlockPos{x=-230, y=31, z=-16} support=BlockPos{x=-229, y=31, z=-16} face=west belowBossEnvelope Y31 before=23 after=22
+WALL79_NATIVE_BRIDGE placement=BlockPos{x=-228, y=31, z=-16} support=BlockPos{x=-229, y=31, z=-16} face=east belowBossEnvelope Y31 before=22 after=21
+WALL79_NATIVE_BRIDGE placement=BlockPos{x=-229, y=31, z=-15} support=BlockPos{x=-229, y=31, z=-16} face=south belowBossEnvelope Y31 before=21 after=20
+WALL79_NATIVE_BRIDGE placement=BlockPos{x=-230, y=31, z=-15} support=BlockPos{x=-229, y=31, z=-15} face=west belowBossEnvelope Y31 before=20 after=19
+WALL79_NATIVE_BRIDGE placement=BlockPos{x=-228, y=31, z=-15} support=BlockPos{x=-229, y=31, z=-15} face=east belowBossEnvelope Y31 before=19 after=18
+WALL79_NATIVE_BRIDGE placement=BlockPos{x=-229, y=31, z=-14} support=BlockPos{x=-229, y=31, z=-15} face=south belowBossEnvelope Y31 before=18 after=17
+WALL79_NATIVE_BRIDGE placement=BlockPos{x=-230, y=31, z=-14} support=BlockPos{x=-229, y=31, z=-14} face=west belowBossEnvelope Y31 before=17 after=16
+WALL79_NATIVE_BRIDGE placement=BlockPos{x=-228, y=31, z=-14} support=BlockPos{x=-229, y=31, z=-14} face=east belowBossEnvelope Y31 before=16 after=15
+WALL79_NATIVE_BRIDGE placement=BlockPos{x=-229, y=31, z=-13} support=BlockPos{x=-229, y=31, z=-14} face=south belowBossEnvelope Y31 before=15 after=14
+WALL79_NATIVE_BRIDGE placement=BlockPos{x=-230, y=31, z=-13} support=BlockPos{x=-229, y=31, z=-13} face=west belowBossEnvelope Y31 before=14 after=13
+WALL79_NATIVE_BRIDGE placement=BlockPos{x=-228, y=31, z=-13} support=BlockPos{x=-229, y=31, z=-13} face=east belowBossEnvelope Y31 before=13 after=12
+WALL79_NATIVE_BRIDGE placement=BlockPos{x=-229, y=31, z=-12} support=BlockPos{x=-229, y=31, z=-13} face=south belowBossEnvelope Y31 before=12 after=11
+WALL79_NATIVE_BRIDGE placement=BlockPos{x=-230, y=31, z=-12} support=BlockPos{x=-229, y=31, z=-12} face=west belowBossEnvelope Y31 before=11 after=10
+WALL79_NATIVE_BRIDGE placement=BlockPos{x=-228, y=31, z=-12} support=BlockPos{x=-229, y=31, z=-12} face=east belowBossEnvelope Y31 before=10 after=9
+WALL79_NATIVE_BRIDGE placement=BlockPos{x=-229, y=31, z=-11} support=BlockPos{x=-229, y=31, z=-12} face=south belowBossEnvelope Y31 before=9 after=8
+WALL79_NATIVE_BRIDGE placement=BlockPos{x=-230, y=31, z=-11} support=BlockPos{x=-229, y=31, z=-11} face=west belowBossEnvelope Y31 before=8 after=7
+WALL79_NATIVE_BRIDGE placement=BlockPos{x=-228, y=31, z=-11} support=BlockPos{x=-229, y=31, z=-11} face=east belowBossEnvelope Y31 before=7 after=6
+WALL79_NATIVE_BRIDGE placement=BlockPos{x=-229, y=31, z=-10} support=BlockPos{x=-229, y=31, z=-11} face=south belowBossEnvelope Y31 before=6 after=5
+WALL79_NATIVE_BRIDGE placement=BlockPos{x=-230, y=31, z=-10} support=BlockPos{x=-229, y=31, z=-10} face=west belowBossEnvelope Y31 before=5 after=4
+WALL79_NATIVE_BRIDGE placement=BlockPos{x=-228, y=31, z=-10} support=BlockPos{x=-229, y=31, z=-10} face=east belowBossEnvelope Y31 before=4 after=3
+WALL79_SURVIVAL_BRIDGE actual 29 cobblestone via ordinary uses, y31 below Wall collision start, original lip untouched
+WALL79_PRE actual age=400 hp=20.0 pos=(-228.4974012972439, 32.0, -26.42874524700999) grounded=true alive=true conn=true floor=Block{minecraft:netherrack}
+WALL79_PLAN_NATIVE lip=BlockPos{x=-229, y=31, z=-27} spawn=BlockPos{x=-229, y=32, z=-39} heading=south actualSwept=32 straightDry=18
+WALL79_ARMED nativeLip=BlockPos{x=-229, y=31, z=-27} player=(-228.4974012972439, 32.0, -26.42874524700999) zeroDebitUntilSpawn
+WALL79_NATIVE_HINT riftstrata.wall.warning
+WALL79_ENTRY 59bffab4-d6de-429d-8174-b425459dad7b hp=220 at=(-228.5, 32.0, -38.5) original consumed=1
+[23:41:23] [Server thread/INFO] [minecraft/MinecraftServer]: Wall79Fresh has made the advancement [Take Aim]
+WALL79_TRACE age=640 bossHP=142.65201 playerHP=20.0 boss=(-228.5, 32.0, -32.889999999999986) p=(-228.49949984842755, 32.0, -25.678748182960447) hits=3 active=State[mode=WALK, age=5, blocked=0, absent=0, committedRage=false]
+WALL79_TRACE age=720 bossHP=53.836006 playerHP=20.0 boss=(-228.5, 32.0, -25.130000000000024) p=(-228.4999989957272, 32.0, -22.178748275096986) hits=7 active=State[mode=WINDUP, age=0, blocked=0, absent=0, committedRage=true]
+WALL79_DEATH 59bffab4-d6de-429d-8174-b425459dad7b
+[23:41:32] [Server thread/INFO] [minecraft/MinecraftServer]: Wall79Fresh has completed the challenge [Embers of the Lava Sea]
+WALL79_LOOT tears=0 powder=7 UUIDs=[ee3cf0c0-b5ac-4564-8445-5c613d05a504]
+WALL79_KILL_PICKUP PASS shots=10 hits=10 actualTearsPicked=0 actualPowderPicked=7 phases=[State[mode=RECOVER, State[mode=SECOND_WINDUP, State[mode=WALK, State[mode=WINDUP]
+WALL79_NATIVE_HINT riftstrata.wall.shore_busy
+WALL79_NATIVE_HINT riftstrata.wall.warning
+WALL79_END PASS twice same natural shore distinct second=04876a2a-4638-4c94-88c4-f290ce1abf86 actual reward tears=0 powder=7
+[23:43:44] [Server thread/INFO] [minecraft/MinecraftServer]: Saving the game (this may take a moment!)
+[23:43:44] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (Route271): All chunks are saved
+[23:43:44] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (far_rift): All chunks are saved
+[23:43:44] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[23:43:44] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[23:43:44] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+[23:43:44] [Server thread/INFO] [minecraft/MinecraftServer]: Saved the game
+[23:43:44] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping the server
+[23:43:44] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[23:43:44] [Server thread/INFO] [minecraft/MinecraftServer]: Saving players
+[23:43:44] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: Wall79Fresh lost connection: Server closed
+[23:43:44] [Server thread/INFO] [minecraft/MinecraftServer]: Wall79Fresh left the game
+[23:43:44] [Server thread/INFO] [minecraft/MinecraftServer]: Saving worlds
+[23:43:46] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[WallCold12001]'/minecraft:overworld
+[23:43:47] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[WallCold12001]'/riftstrata:far_rift
+[23:43:47] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[WallCold12001]'/minecraft:the_end
+[23:43:47] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[WallCold12001]'/minecraft:the_nether
+[23:43:47] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (Route271): All chunks are saved
+[23:43:47] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (far_rift): All chunks are saved
+[23:43:47] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[23:43:47] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[23:43:47] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
