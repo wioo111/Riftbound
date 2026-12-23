@@ -1,0 +1,1760 @@
+{
+  "candidate_rows": [
+    {
+      "target": "collapsed_palace",
+      "chunk": [
+        2,
+        -175
+      ],
+      "before": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      },
+      "after": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      }
+    },
+    {
+      "target": "collapsed_palace",
+      "chunk": [
+        7,
+        -148
+      ],
+      "before": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      },
+      "after": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      }
+    },
+    {
+      "target": "collapsed_palace",
+      "chunk": [
+        11,
+        -132
+      ],
+      "before": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      },
+      "after": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      }
+    },
+    {
+      "target": "collapsed_palace",
+      "chunk": [
+        12,
+        -101
+      ],
+      "before": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      },
+      "after": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      }
+    },
+    {
+      "target": "collapsed_palace",
+      "chunk": [
+        1,
+        -82
+      ],
+      "before": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      },
+      "after": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      }
+    },
+    {
+      "target": "collapsed_palace",
+      "chunk": [
+        31,
+        -171
+      ],
+      "before": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      },
+      "after": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      }
+    },
+    {
+      "target": "collapsed_palace",
+      "chunk": [
+        32,
+        -151
+      ],
+      "before": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      },
+      "after": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      }
+    },
+    {
+      "target": "collapsed_palace",
+      "chunk": [
+        26,
+        -121
+      ],
+      "before": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      },
+      "after": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      }
+    },
+    {
+      "target": "collapsed_palace",
+      "chunk": [
+        27,
+        -110
+      ],
+      "before": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      },
+      "after": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      }
+    },
+    {
+      "target": "collapsed_palace",
+      "chunk": [
+        33,
+        -76
+      ],
+      "before": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      },
+      "after": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      }
+    },
+    {
+      "target": "collapsed_palace",
+      "chunk": [
+        52,
+        -174
+      ],
+      "before": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      },
+      "after": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      }
+    },
+    {
+      "target": "collapsed_palace",
+      "chunk": [
+        48,
+        -153
+      ],
+      "before": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      },
+      "after": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      }
+    },
+    {
+      "target": "collapsed_palace",
+      "chunk": [
+        49,
+        -125
+      ],
+      "before": {
+        "loaded_on_disk": true,
+        "status": "minecraft:structure_starts",
+        "valid_start": false
+      },
+      "after": {
+        "loaded_on_disk": true,
+        "status": "minecraft:structure_starts",
+        "valid_start": false
+      }
+    },
+    {
+      "target": "collapsed_palace",
+      "chunk": [
+        46,
+        -100
+      ],
+      "before": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      },
+      "after": {
+        "loaded_on_disk": true,
+        "status": "minecraft:structure_starts",
+        "valid_start": false
+      }
+    },
+    {
+      "target": "collapsed_palace",
+      "chunk": [
+        45,
+        -80
+      ],
+      "before": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      },
+      "after": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      }
+    },
+    {
+      "target": "collapsed_palace",
+      "chunk": [
+        72,
+        -176
+      ],
+      "before": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      },
+      "after": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      }
+    },
+    {
+      "target": "collapsed_palace",
+      "chunk": [
+        70,
+        -150
+      ],
+      "before": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      },
+      "after": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      }
+    },
+    {
+      "target": "collapsed_palace",
+      "chunk": [
+        68,
+        -128
+      ],
+      "before": {
+        "loaded_on_disk": true,
+        "status": "minecraft:structure_starts",
+        "valid_start": false
+      },
+      "after": {
+        "loaded_on_disk": true,
+        "status": "minecraft:structure_starts",
+        "valid_start": false
+      }
+    },
+    {
+      "target": "collapsed_palace",
+      "chunk": [
+        70,
+        -107
+      ],
+      "before": {
+        "loaded_on_disk": true,
+        "status": "minecraft:structure_starts",
+        "valid_start": false
+      },
+      "after": {
+        "loaded_on_disk": true,
+        "status": "minecraft:structure_starts",
+        "valid_start": false
+      }
+    },
+    {
+      "target": "collapsed_palace",
+      "chunk": [
+        74,
+        -80
+      ],
+      "before": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      },
+      "after": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      }
+    },
+    {
+      "target": "collapsed_palace",
+      "chunk": [
+        94,
+        -167
+      ],
+      "before": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      },
+      "after": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      }
+    },
+    {
+      "target": "collapsed_palace",
+      "chunk": [
+        98,
+        -143
+      ],
+      "before": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      },
+      "after": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      }
+    },
+    {
+      "target": "collapsed_palace",
+      "chunk": [
+        95,
+        -131
+      ],
+      "before": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      },
+      "after": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      }
+    },
+    {
+      "target": "collapsed_palace",
+      "chunk": [
+        89,
+        -103
+      ],
+      "before": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      },
+      "after": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      }
+    },
+    {
+      "target": "collapsed_palace",
+      "chunk": [
+        100,
+        -83
+      ],
+      "before": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      },
+      "after": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      }
+    },
+    {
+      "target": "suspended_village",
+      "chunk": [
+        -33,
+        -197
+      ],
+      "before": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      },
+      "after": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      }
+    },
+    {
+      "target": "suspended_village",
+      "chunk": [
+        -22,
+        -165
+      ],
+      "before": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      },
+      "after": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      }
+    },
+    {
+      "target": "suspended_village",
+      "chunk": [
+        -34,
+        -109
+      ],
+      "before": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      },
+      "after": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      }
+    },
+    {
+      "target": "suspended_village",
+      "chunk": [
+        -41,
+        -76
+      ],
+      "before": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      },
+      "after": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      }
+    },
+    {
+      "target": "suspended_village",
+      "chunk": [
+        -21,
+        -30
+      ],
+      "before": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      },
+      "after": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      }
+    },
+    {
+      "target": "suspended_village",
+      "chunk": [
+        5,
+        -191
+      ],
+      "before": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      },
+      "after": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      }
+    },
+    {
+      "target": "suspended_village",
+      "chunk": [
+        7,
+        -164
+      ],
+      "before": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      },
+      "after": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      }
+    },
+    {
+      "target": "suspended_village",
+      "chunk": [
+        7,
+        -115
+      ],
+      "before": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      },
+      "after": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      }
+    },
+    {
+      "target": "suspended_village",
+      "chunk": [
+        16,
+        -68
+      ],
+      "before": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      },
+      "after": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      }
+    },
+    {
+      "target": "suspended_village",
+      "chunk": [
+        7,
+        -33
+      ],
+      "before": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      },
+      "after": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      }
+    },
+    {
+      "target": "suspended_village",
+      "chunk": [
+        42,
+        -192
+      ],
+      "before": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      },
+      "after": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      }
+    },
+    {
+      "target": "suspended_village",
+      "chunk": [
+        44,
+        -167
+      ],
+      "before": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      },
+      "after": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      }
+    },
+    {
+      "target": "suspended_village",
+      "chunk": [
+        49,
+        -121
+      ],
+      "before": {
+        "loaded_on_disk": true,
+        "status": "minecraft:structure_starts",
+        "valid_start": false
+      },
+      "after": {
+        "loaded_on_disk": true,
+        "status": "minecraft:structure_starts",
+        "valid_start": false
+      }
+    },
+    {
+      "target": "suspended_village",
+      "chunk": [
+        64,
+        -66
+      ],
+      "before": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      },
+      "after": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      }
+    },
+    {
+      "target": "suspended_village",
+      "chunk": [
+        43,
+        -32
+      ],
+      "before": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      },
+      "after": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      }
+    },
+    {
+      "target": "suspended_village",
+      "chunk": [
+        88,
+        -187
+      ],
+      "before": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      },
+      "after": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      }
+    },
+    {
+      "target": "suspended_village",
+      "chunk": [
+        100,
+        -165
+      ],
+      "before": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      },
+      "after": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      }
+    },
+    {
+      "target": "suspended_village",
+      "chunk": [
+        96,
+        -125
+      ],
+      "before": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      },
+      "after": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      }
+    },
+    {
+      "target": "suspended_village",
+      "chunk": [
+        99,
+        -80
+      ],
+      "before": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      },
+      "after": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      }
+    },
+    {
+      "target": "suspended_village",
+      "chunk": [
+        102,
+        -31
+      ],
+      "before": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      },
+      "after": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      }
+    },
+    {
+      "target": "suspended_village",
+      "chunk": [
+        142,
+        -207
+      ],
+      "before": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      },
+      "after": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      }
+    },
+    {
+      "target": "suspended_village",
+      "chunk": [
+        136,
+        -162
+      ],
+      "before": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      },
+      "after": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      }
+    },
+    {
+      "target": "suspended_village",
+      "chunk": [
+        131,
+        -119
+      ],
+      "before": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      },
+      "after": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      }
+    },
+    {
+      "target": "suspended_village",
+      "chunk": [
+        142,
+        -79
+      ],
+      "before": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      },
+      "after": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      }
+    },
+    {
+      "target": "suspended_village",
+      "chunk": [
+        127,
+        -20
+      ],
+      "before": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      },
+      "after": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      }
+    },
+    {
+      "target": "whale_skeleton",
+      "chunk": [
+        -27,
+        -202
+      ],
+      "before": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      },
+      "after": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      }
+    },
+    {
+      "target": "whale_skeleton",
+      "chunk": [
+        -24,
+        -152
+      ],
+      "before": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      },
+      "after": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      }
+    },
+    {
+      "target": "whale_skeleton",
+      "chunk": [
+        -31,
+        -123
+      ],
+      "before": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      },
+      "after": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      }
+    },
+    {
+      "target": "whale_skeleton",
+      "chunk": [
+        -28,
+        -101
+      ],
+      "before": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      },
+      "after": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      }
+    },
+    {
+      "target": "whale_skeleton",
+      "chunk": [
+        -34,
+        -60
+      ],
+      "before": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      },
+      "after": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      }
+    },
+    {
+      "target": "whale_skeleton",
+      "chunk": [
+        18,
+        -202
+      ],
+      "before": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      },
+      "after": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      }
+    },
+    {
+      "target": "whale_skeleton",
+      "chunk": [
+        0,
+        -151
+      ],
+      "before": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      },
+      "after": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      }
+    },
+    {
+      "target": "whale_skeleton",
+      "chunk": [
+        18,
+        -127
+      ],
+      "before": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      },
+      "after": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      }
+    },
+    {
+      "target": "whale_skeleton",
+      "chunk": [
+        7,
+        -95
+      ],
+      "before": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      },
+      "after": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      }
+    },
+    {
+      "target": "whale_skeleton",
+      "chunk": [
+        15,
+        -52
+      ],
+      "before": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      },
+      "after": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      }
+    },
+    {
+      "target": "whale_skeleton",
+      "chunk": [
+        52,
+        -189
+      ],
+      "before": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      },
+      "after": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      }
+    },
+    {
+      "target": "whale_skeleton",
+      "chunk": [
+        47,
+        -164
+      ],
+      "before": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      },
+      "after": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      }
+    },
+    {
+      "target": "whale_skeleton",
+      "chunk": [
+        51,
+        -129
+      ],
+      "before": {
+        "loaded_on_disk": true,
+        "status": "minecraft:structure_starts",
+        "valid_start": false
+      },
+      "after": {
+        "loaded_on_disk": true,
+        "status": "minecraft:structure_starts",
+        "valid_start": false
+      }
+    },
+    {
+      "target": "whale_skeleton",
+      "chunk": [
+        38,
+        -89
+      ],
+      "before": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      },
+      "after": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      }
+    },
+    {
+      "target": "whale_skeleton",
+      "chunk": [
+        47,
+        -58
+      ],
+      "before": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      },
+      "after": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      }
+    },
+    {
+      "target": "whale_skeleton",
+      "chunk": [
+        79,
+        -195
+      ],
+      "before": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      },
+      "after": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      }
+    },
+    {
+      "target": "whale_skeleton",
+      "chunk": [
+        80,
+        -163
+      ],
+      "before": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      },
+      "after": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      }
+    },
+    {
+      "target": "whale_skeleton",
+      "chunk": [
+        71,
+        -132
+      ],
+      "before": {
+        "loaded_on_disk": true,
+        "status": "minecraft:structure_starts",
+        "valid_start": false
+      },
+      "after": {
+        "loaded_on_disk": true,
+        "status": "minecraft:structure_starts",
+        "valid_start": false
+      }
+    },
+    {
+      "target": "whale_skeleton",
+      "chunk": [
+        83,
+        -88
+      ],
+      "before": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      },
+      "after": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      }
+    },
+    {
+      "target": "whale_skeleton",
+      "chunk": [
+        83,
+        -64
+      ],
+      "before": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      },
+      "after": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      }
+    },
+    {
+      "target": "whale_skeleton",
+      "chunk": [
+        118,
+        -186
+      ],
+      "before": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      },
+      "after": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      }
+    },
+    {
+      "target": "whale_skeleton",
+      "chunk": [
+        121,
+        -169
+      ],
+      "before": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      },
+      "after": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      }
+    },
+    {
+      "target": "whale_skeleton",
+      "chunk": [
+        111,
+        -125
+      ],
+      "before": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      },
+      "after": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      }
+    },
+    {
+      "target": "whale_skeleton",
+      "chunk": [
+        120,
+        -93
+      ],
+      "before": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      },
+      "after": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      }
+    },
+    {
+      "target": "whale_skeleton",
+      "chunk": [
+        118,
+        -51
+      ],
+      "before": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      },
+      "after": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      }
+    },
+    {
+      "target": "lost_shipyard",
+      "chunk": [
+        -34,
+        -214
+      ],
+      "before": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      },
+      "after": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      }
+    },
+    {
+      "target": "lost_shipyard",
+      "chunk": [
+        -19,
+        -188
+      ],
+      "before": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      },
+      "after": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      }
+    },
+    {
+      "target": "lost_shipyard",
+      "chunk": [
+        -33,
+        -140
+      ],
+      "before": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      },
+      "after": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      }
+    },
+    {
+      "target": "lost_shipyard",
+      "chunk": [
+        -26,
+        -101
+      ],
+      "before": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      },
+      "after": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      }
+    },
+    {
+      "target": "lost_shipyard",
+      "chunk": [
+        -30,
+        -63
+      ],
+      "before": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      },
+      "after": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      }
+    },
+    {
+      "target": "lost_shipyard",
+      "chunk": [
+        5,
+        -215
+      ],
+      "before": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      },
+      "after": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      }
+    },
+    {
+      "target": "lost_shipyard",
+      "chunk": [
+        20,
+        -170
+      ],
+      "before": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      },
+      "after": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      }
+    },
+    {
+      "target": "lost_shipyard",
+      "chunk": [
+        11,
+        -143
+      ],
+      "before": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      },
+      "after": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      }
+    },
+    {
+      "target": "lost_shipyard",
+      "chunk": [
+        15,
+        -96
+      ],
+      "before": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      },
+      "after": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      }
+    },
+    {
+      "target": "lost_shipyard",
+      "chunk": [
+        11,
+        -62
+      ],
+      "before": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      },
+      "after": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      }
+    },
+    {
+      "target": "lost_shipyard",
+      "chunk": [
+        40,
+        -220
+      ],
+      "before": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      },
+      "after": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      }
+    },
+    {
+      "target": "lost_shipyard",
+      "chunk": [
+        56,
+        -188
+      ],
+      "before": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      },
+      "after": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      }
+    },
+    {
+      "target": "lost_shipyard",
+      "chunk": [
+        53,
+        -138
+      ],
+      "before": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      },
+      "after": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      }
+    },
+    {
+      "target": "lost_shipyard",
+      "chunk": [
+        50,
+        -94
+      ],
+      "before": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      },
+      "after": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      }
+    },
+    {
+      "target": "lost_shipyard",
+      "chunk": [
+        47,
+        -67
+      ],
+      "before": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      },
+      "after": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      }
+    },
+    {
+      "target": "lost_shipyard",
+      "chunk": [
+        84,
+        -225
+      ],
+      "before": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      },
+      "after": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      }
+    },
+    {
+      "target": "lost_shipyard",
+      "chunk": [
+        95,
+        -170
+      ],
+      "before": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      },
+      "after": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      }
+    },
+    {
+      "target": "lost_shipyard",
+      "chunk": [
+        97,
+        -134
+      ],
+      "before": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      },
+      "after": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      }
+    },
+    {
+      "target": "lost_shipyard",
+      "chunk": [
+        86,
+        -103
+      ],
+      "before": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      },
+      "after": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      }
+    },
+    {
+      "target": "lost_shipyard",
+      "chunk": [
+        88,
+        -74
+      ],
+      "before": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      },
+      "after": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      }
+    },
+    {
+      "target": "lost_shipyard",
+      "chunk": [
+        115,
+        -225
+      ],
+      "before": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      },
+      "after": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      }
+    },
+    {
+      "target": "lost_shipyard",
+      "chunk": [
+        123,
+        -189
+      ],
+      "before": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      },
+      "after": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      }
+    },
+    {
+      "target": "lost_shipyard",
+      "chunk": [
+        124,
+        -148
+      ],
+      "before": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      },
+      "after": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      }
+    },
+    {
+      "target": "lost_shipyard",
+      "chunk": [
+        131,
+        -103
+      ],
+      "before": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      },
+      "after": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      }
+    },
+    {
+      "target": "lost_shipyard",
+      "chunk": [
+        133,
+        -73
+      ],
+      "before": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      },
+      "after": {
+        "loaded_on_disk": false,
+        "status": null,
+        "valid_start": false
+      }
+    }
+  ],
+  "actor": [
+    693449497,
+    -1357104258,
+    -1109903650,
+    2079981729
+  ],
+  "health": 20.0,
+  "pos": [
+    961.5,
+    75.0,
+    -1857.5610075876768
+  ],
+  "inventory": [
+    {
+      "Slot": 0,
+      "id": "minecraft:spyglass",
+      "Count": 1
+    },
+    {
+      "Slot": 100,
+      "id": "minecraft:iron_boots",
+      "Count": 1,
+      "tag": {
+        "Damage": 0
+      }
+    },
+    {
+      "Slot": 101,
+      "id": "minecraft:iron_leggings",
+      "Count": 1,
+      "tag": {
+        "Damage": 0
+      }
+    },
+    {
+      "Slot": 102,
+      "id": "minecraft:iron_chestplate",
+      "Count": 1,
+      "tag": {
+        "Damage": 0
+      }
+    },
+    {
+      "Slot": 103,
+      "id": "minecraft:iron_helmet",
+      "Count": 1,
+      "tag": {
+        "Damage": 0
+      }
+    }
+  ],
+  "forced": {
+    "dimensions/riftstrata/far_rift/data/chunks.dat": 0
+  },
+  "mother_unchanged": true,
+  "scope": "same exact 100 allowed root disk checks"
+}
