@@ -1,0 +1,56 @@
+{
+  "wild.red_clad_ghost.hurt": {
+    "subtitle": "subtitles.riftstrata.wild.red_clad_ghost.hurt",
+    "sounds": [
+      {
+        "name": "riftstrata:wild/red_clad_ghost/hurt",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "wild.red_clad_ghost.death": {
+    "subtitle": "subtitles.riftstrata.wild.red_clad_ghost.death",
+    "sounds": [
+      {
+        "name": "riftstrata:wild/red_clad_ghost/death",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "wild.red_clad_ghost.alert": {
+    "subtitle": "subtitles.riftstrata.wild.red_clad_ghost.alert",
+    "sounds": [
+      {
+        "name": "riftstrata:wild/red_clad_ghost/alert",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "wild.red_clad_ghost.action": {
+    "subtitle": "subtitles.riftstrata.wild.red_clad_ghost.action",
+    "sounds": [
+      {
+        "name": "riftstrata:wild/red_clad_ghost/action",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "wild.red_clad_ghost.cloth": {
+    "subtitle": "subtitles.riftstrata.wild.red_clad_ghost.cloth",
+    "sounds": [
+      {
+        "name": "riftstrata:wild/red_clad_ghost/cloth",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "wild.red_clad_ghost.appear": {
+    "subtitle": "subtitles.riftstrata.wild.red_clad_ghost.appear",
+    "sounds": [
+      {
+        "name": "riftstrata:wild/red_clad_ghost/appear",
+        "attenuation_distance": 12
+      }
+    ]
+  }
+}
