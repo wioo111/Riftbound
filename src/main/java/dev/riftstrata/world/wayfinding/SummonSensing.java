@@ -93,7 +93,10 @@ public final class SummonSensing {
             tell(player, "overworld");
             return;
         }
-        var result = Wayfinding.request(level, player.blockPosition(), id(target));
+        var route = id(target);
+        var origin = player.blockPosition();
+        var result = checkedLead(() -> Wayfinding.request(level, origin, route),
+                at -> Wayfinding.isInvalidated(level, route, at));
         if (result.position() == null || !level.dimension().equals(result.dimension())
             || result.status() == Wayfinding.Status.UNAVAILABLE) {
             tell(player, result.evidence().equals("pending") ? "pending" : "fallback." + target);
@@ -110,6 +113,19 @@ public final class SummonSensing {
             DirectionCue.pointArea(player, result.position(), cue, ParticleTypes.END_ROD);
             Wayfinding.follow(player, id(target));
         } else DirectionCue.point(player, result.position(), cue, ParticleTypes.END_ROD);
+    }
+
+    // Active sensing can recheck already-loaded evidence without relying on a caught
+    // player-break event. If a stale entrance is retired, one ordinary request may
+    // return a different lead or queue the existing search. Never echo a second stale root.
+    static Wayfinding.Result checkedLead(java.util.function.Supplier<Wayfinding.Result> request,
+                                        java.util.function.Predicate<BlockPos> invalidated) {
+        var result = request.get();
+        if (result.status() != Wayfinding.Status.ENTRANCE || !invalidated.test(result.position())) return result;
+        var next = request.get();
+        return next.status() == Wayfinding.Status.ENTRANCE && invalidated.test(next.position())
+                ? new Wayfinding.Result(Wayfinding.Status.UNAVAILABLE, next.dimension(), null, "invalidated_entrance")
+                : next;
     }
 
     /** Route cues name existing physical traces from the selected templates. No old-world block is edited. */
