@@ -1,0 +1,39 @@
+--- a/src/main/java/dev/riftstrata/world/wayfinding/Wayfinding.java
++++ b/src/main/java/dev/riftstrata/world/wayfinding/Wayfinding.java
+@@ -112,9 +112,21 @@
+         var state = LEVELS.get(level);
+         if (type == null || state == null || !level.dimension().equals(type.dimension()))
+             return java.util.Optional.empty();
+-        var observed = state.directory.closest(level,target,origin,excludeCenter,(long)exclusionRadius*exclusionRadius);
+-        return observed == null || isInvalidated(level,target,observed.position())
+-                ? java.util.Optional.empty() : java.util.Optional.of(observed);
++        return firstUsableAlternative(
++                () -> state.directory.closest(level,target,origin,excludeCenter,(long)exclusionRadius*exclusionRadius),
++                candidate -> !isInvalidated(level,target,candidate.position()));
++    }
++
++    // A failed live recheck records the invalidation in the directory, so the next
++    // closest() skips it. Bound the walk to the existing per-target directory cap.
++    static java.util.Optional<Result> firstUsableAlternative(java.util.function.Supplier<Result> closest,
++                                                               java.util.function.Predicate<Result> usable) {
++        for (int i = 0; i < WayfindingDirectory.PER_TARGET; i++) {
++            var observed = closest.get();
++            if (observed == null) break;
++            if (usable.test(observed)) return java.util.Optional.of(observed);
++        }
++        return java.util.Optional.empty();
+     }
+ 
+     public static net.minecraft.world.item.ItemStack rechartedMap(ServerLevel level,int oldId) {
+--- a/src/main/java/dev/riftstrata/world/wayfinding/WayfindingDirectory.java
++++ b/src/main/java/dev/riftstrata/world/wayfinding/WayfindingDirectory.java
+@@ -17,7 +17,8 @@
+ 
+ /** Records only witnessed access points. A missing or unloaded chunk is never a negative observation. */
+ final class WayfindingDirectory extends SavedData {
+-    private static final int PER_TARGET = 8, OVERALL = 96;
++    static final int PER_TARGET = 8;
++    private static final int OVERALL = 96;
+     private static final int MAX_RECHARTS = 4096;
+     private static final int MAX_DEMOLITIONS = 4096;
+     private static final long RANGE_SQUARED = 3072L * 3072;

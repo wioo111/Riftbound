@@ -1,0 +1,31 @@
+{
+  "arm": "A",
+  "mode": "menu",
+  "jar_sha": "f77dca6f67d957d7c19041aa9b93053542ec7b6813b2ca32041a52e36b4425e9",
+  "observer_sha": "bf052f78be53cb0ce8b49adbca275562f9cce94b3c48f05a2494fa5eca883d9f",
+  "donor": "/workspace/scratch/8b668d397669/qa-route271-gui/alternate-recovery-candidate/native-fixture/run-native-A-R2/Alternate271Synthetic",
+  "donor_level_sha": "c7f14243462b4b07f5a16f16340a6a2a2ef37b2d4c228c55653a7bb3ee3f53c5",
+  "startup": [
+    4915304,
+    4910692
+  ],
+  "donor_unchanged": true,
+  "raw_sha": "92464946ce519aceeb99581a73107a016fb6e57b52e36dd122a34fac447d82a2",
+  "experiments": [
+    "NATIVE_ALT271 JOIN original stored synthetic owner; fixture stand shift and desk only; no tickets or manual witness",
+    "NATIVE_ALT271 DIAG tick=80 playerTick=80 pos=(128.5, 98.0, -250.5) physicalFar=false physicalNear=false farWorldRoot=true answer=Result[status=ENTRANCE, dimension=ResourceKey[minecraft:dimension / minecraft:overworld], position=BlockPos{x=128, y=98, z=-252}, evidence=verified_corruption] loadedOnly=Result[status=ENTRANCE, dimension=ResourceKey[minecraft:dimension / minecraft:overworld], position=BlockPos{x=128, y=98, z=-252}, evidence=verified_corruption]",
+    "NATIVE_ALT271 NATIVE_WITNESSED_SECOND Result[status=ENTRANCE, dimension=ResourceKey[minecraft:dimension / minecraft:overworld], position=BlockPos{x=128, y=98, z=-252}, evidence=verified_corruption]; previous near BlockPos{x=137, y=98, z=-262}",
+    "NATIVE_ALT271 MENU_INITIAL arm=A output=1 filled_map inputs=true,true",
+    "NATIVE_ALT271 MENU_PASS arm=A actual anchor=BlockPos{x=128, y=98, z=-252} map=6",
+    "NATIVE_ALT271 STOP_NOW"
+  ],
+  "dimensions": [
+    "minecraft:overworld",
+    "minecraft:the_end",
+    "minecraft:the_nether",
+    "riftstrata:far_rift"
+  ],
+  "exit": 0,
+  "eof": true,
+  "no_forceload": true
+}

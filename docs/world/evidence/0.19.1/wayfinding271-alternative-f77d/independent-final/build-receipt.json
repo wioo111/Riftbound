@@ -1,0 +1,13 @@
+{
+  "baseline": "f77dca6f67d957d7c19041aa9b93053542ec7b6813b2ca32041a52e36b4425e9",
+  "repair": "5cfcc055850813b960d522f0f12c8e8e7cc9115933f899db8797c54cc3040a17",
+  "observer": "bf052f78be53cb0ce8b49adbca275562f9cce94b3c48f05a2494fa5eca883d9f",
+  "changed_classes": [
+    "dev/riftstrata/world/wayfinding/Wayfinding$1.class",
+    "dev/riftstrata/world/wayfinding/Wayfinding.class",
+    "dev/riftstrata/world/wayfinding/WayfindingDirectory$Entry.class",
+    "dev/riftstrata/world/wayfinding/WayfindingDirectory$RetiredAnchor.class",
+    "dev/riftstrata/world/wayfinding/WayfindingDirectory.class"
+  ],
+  "class_members": 14
+}

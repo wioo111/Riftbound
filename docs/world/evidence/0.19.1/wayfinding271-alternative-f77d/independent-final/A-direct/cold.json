@@ -1,0 +1,19 @@
+{
+  "arm": "A",
+  "mode": "direct",
+  "opening": "f77dca6f67d957d7c19041aa9b93053542ec7b6813b2ca32041a52e36b4425e9",
+  "known_far_anchor": [
+    128,
+    98,
+    -252
+  ],
+  "old_map": 2,
+  "scaled_old": null,
+  "cold_replacement": null,
+  "near_ladder_gone": true,
+  "far_native_ladders": 3,
+  "far_clearance": 2,
+  "no_force": true,
+  "normal_eof": true,
+  "saved_directory_sha": "4187818b64a6ba0d7660aee413cdb16ca47fbabb9a2819d95ee1fef74facdb2b"
+}
