@@ -48,12 +48,27 @@ final class LongNightHabitat {
         return paths >= 2 && lumber >= 1;
     }
     private static boolean shore(ServerLevel level, BlockPos pos) {
+        return nearbyShallowWater(level, pos) != null;
+    }
+
+    /** At most nine same-column or adjoining loaded samples; never request a chunk. */
+    static BlockPos nearbyShallowWater(ServerLevel level, BlockPos pos) {
+        if (isShallowWater(level,pos)) return pos;
         for (var dir : net.minecraft.core.Direction.Plane.HORIZONTAL) {
-            var sample = pos.relative(dir).below();
-            if (level.hasChunkAt(sample) && level.getFluidState(sample).is(FluidTags.WATER)
-                    && !level.getFluidState(sample.below()).is(FluidTags.WATER)
-                    && !level.getFluidState(sample.above()).is(FluidTags.WATER)) return true;
+            BlockPos near = pos.relative(dir);
+            if (isShallowWater(level,near)) return near;
+            if (isShallowWater(level,near.below())) return near.below();
         }
-        return false;
+        return null;
+    }
+
+    private static boolean isShallowWater(ServerLevel level, BlockPos pos) {
+        return level.hasChunkAt(pos)
+            && level.getFluidState(pos).is(FluidTags.WATER)
+            && !level.getFluidState(pos.below()).is(FluidTags.WATER)
+            && !level.getFluidState(pos.above()).is(FluidTags.WATER)
+            && level.getBlockState(pos).getCollisionShape(level,pos).isEmpty()
+            && level.getBlockState(pos.above()).getCollisionShape(level,pos.above()).isEmpty()
+            && level.getBlockState(pos.below()).isFaceSturdy(level,pos.below(),net.minecraft.core.Direction.UP);
     }
 }

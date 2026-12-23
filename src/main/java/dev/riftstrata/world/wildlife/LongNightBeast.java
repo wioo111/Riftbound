@@ -6,7 +6,6 @@ import dev.riftstrata.encounter.BloodNight;
 import net.minecraft.core.BlockPos;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
-import net.minecraft.tags.FluidTags;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
@@ -268,17 +267,9 @@ abstract class LongNightBeast extends WildMonster {
         @Override public MobType getMobType(){return MobType.UNDEAD;}
         @Override protected void release(LivingEntity victim,Vec3 facing){
             if(victim==null || victim.isBlocking() || !visible(victim,2.8)) return;
-            BlockPos wet=blockPosition();
-            if(!level().getFluidState(wet).is(FluidTags.WATER)){
-                for(var dir:net.minecraft.core.Direction.Plane.HORIZONTAL){
-                    var near=blockPosition().relative(dir).below();
-                    if(level().hasChunkAt(near) && level().getFluidState(near).is(FluidTags.WATER)){
-                        wet=near; break;
-                    }
-                }
-            }
-            if(!level().getFluidState(wet).is(FluidTags.WATER)
-                    || level().getFluidState(wet.below()).is(FluidTags.WATER))return;
+            if (!(level() instanceof net.minecraft.server.level.ServerLevel server)) return;
+            BlockPos wet=LongNightHabitat.nearbyShallowWater(server,blockPosition());
+            if(wet==null)return;
             Vec3 pull=Vec3.atCenterOf(wet).subtract(victim.position()).multiply(1,0,1).normalize().scale(.38);
             if(hitNear(victim,2.8)){victim.push(pull.x,.03,pull.z);victim.hurtMarked=true;}
         }
