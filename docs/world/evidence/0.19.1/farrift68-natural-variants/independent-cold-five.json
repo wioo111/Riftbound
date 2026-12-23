@@ -1,0 +1,408 @@
+{
+  "collapsed_palace": {
+    "site": {
+      "seed": 12001,
+      "key": "collapsed_palace",
+      "chunk": [
+        69,
+        111
+      ],
+      "root": [
+        1112,
+        73,
+        1784
+      ],
+      "rotation": "NONE",
+      "template": "riftstrata:far_rift/sites/collapsed_palace_gallery",
+      "box": [
+        1112,
+        73,
+        1784,
+        1128,
+        86,
+        1802
+      ],
+      "pieces": 1
+    },
+    "full": 4,
+    "changed": {
+      "(6, 2, 6)": {
+        "Name": "minecraft:cracked_polished_blackstone_bricks"
+      },
+      "(7, 2, 6)": {
+        "Name": "minecraft:cracked_polished_blackstone_bricks"
+      },
+      "(9, 2, 6)": {
+        "Name": "minecraft:cracked_polished_blackstone_bricks"
+      },
+      "(10, 2, 6)": {
+        "Name": "minecraft:cracked_polished_blackstone_bricks"
+      }
+    },
+    "protected": {
+      "(6, 1, 8)": {
+        "Name": "minecraft:sea_lantern"
+      },
+      "(5, 1, 12)": {
+        "state": {
+          "Properties": {
+            "facing": "up",
+            "open": "false"
+          },
+          "Name": "minecraft:barrel"
+        },
+        "loot_table": "riftstrata:chests/wilderness/court"
+      }
+    },
+    "recognized_native_cells": 66,
+    "authored_cells": 66
+  },
+  "lost_shipyard": {
+    "site": {
+      "seed": 12001,
+      "key": "lost_shipyard",
+      "chunk": [
+        88,
+        156
+      ],
+      "root": [
+        1416,
+        77,
+        2504
+      ],
+      "rotation": "NONE",
+      "template": "riftstrata:far_rift/sites/lost_shipyard_ruptured",
+      "box": [
+        1416,
+        77,
+        2504,
+        1432,
+        90,
+        2522
+      ],
+      "pieces": 1
+    },
+    "full": 4,
+    "changed": {
+      "(5, 4, 7)": {
+        "Name": "minecraft:air"
+      },
+      "(5, 5, 7)": {
+        "Name": "minecraft:air"
+      },
+      "(6, 5, 7)": {
+        "Name": "minecraft:air"
+      },
+      "(7, 5, 7)": {
+        "Name": "minecraft:air"
+      },
+      "(8, 4, 7)": {
+        "Name": "minecraft:air"
+      },
+      "(8, 5, 7)": {
+        "Name": "minecraft:air"
+      },
+      "(8, 5, 8)": {
+        "Name": "minecraft:air"
+      },
+      "(8, 5, 9)": {
+        "Name": "minecraft:air"
+      },
+      "(8, 5, 10)": {
+        "Name": "minecraft:air"
+      },
+      "(9, 5, 7)": {
+        "Name": "minecraft:air"
+      },
+      "(10, 5, 7)": {
+        "Name": "minecraft:air"
+      },
+      "(11, 4, 7)": {
+        "Name": "minecraft:air"
+      },
+      "(11, 5, 7)": {
+        "Name": "minecraft:air"
+      }
+    },
+    "protected": {
+      "(4, 1, 10)": {
+        "state": {
+          "Properties": {
+            "facing": "up",
+            "open": "false"
+          },
+          "Name": "minecraft:barrel"
+        },
+        "loot_table": "minecraft:chests/shipwreck_supply"
+      },
+      "(6, 1, 8)": {
+        "Name": "minecraft:sea_lantern"
+      },
+      "(11, 1, 6)": {
+        "state": {
+          "Properties": {
+            "facing": "up",
+            "open": "false"
+          },
+          "Name": "minecraft:barrel"
+        },
+        "loot_table": "minecraft:chests/shipwreck_treasure"
+      }
+    },
+    "recognized_native_cells": 29,
+    "authored_cells": 29
+  },
+  "starlit_observatory": {
+    "site": {
+      "seed": 12001,
+      "key": "starlit_observatory",
+      "chunk": [
+        129,
+        -169
+      ],
+      "root": [
+        2072,
+        82,
+        -2696
+      ],
+      "rotation": "COUNTERCLOCKWISE_90",
+      "template": "riftstrata:far_rift/sites/starlit_observatory_screened",
+      "box": [
+        2072,
+        82,
+        -2712,
+        2090,
+        95,
+        -2696
+      ],
+      "pieces": 1
+    },
+    "full": 4,
+    "changed": {
+      "(5, 3, 6)": {
+        "Name": "minecraft:polished_deepslate"
+      },
+      "(6, 2, 6)": {
+        "Name": "minecraft:copper_block"
+      },
+      "(6, 3, 6)": {
+        "Name": "minecraft:polished_deepslate"
+      },
+      "(7, 3, 6)": {
+        "Name": "minecraft:polished_deepslate"
+      },
+      "(9, 3, 6)": {
+        "Name": "minecraft:polished_deepslate"
+      },
+      "(10, 2, 6)": {
+        "Name": "minecraft:copper_block"
+      },
+      "(10, 3, 6)": {
+        "Name": "minecraft:polished_deepslate"
+      }
+    },
+    "protected": {
+      "(4, 1, 12)": {
+        "state": {
+          "Properties": {
+            "facing": "north",
+            "open": "false"
+          },
+          "Name": "minecraft:barrel"
+        },
+        "loot_table": "riftstrata:chests/wilderness/star_compact"
+      },
+      "(6, 1, 8)": {
+        "Name": "minecraft:sea_lantern"
+      },
+      "(8, 4, 6)": {
+        "Name": "minecraft:tinted_glass"
+      },
+      "(9, 1, 6)": {
+        "Name": "minecraft:lodestone"
+      }
+    },
+    "recognized_native_cells": 65,
+    "authored_cells": 65
+  },
+  "whale_skeleton": {
+    "site": {
+      "seed": 12001,
+      "key": "whale_skeleton",
+      "chunk": [
+        -15,
+        205
+      ],
+      "root": [
+        -232,
+        78,
+        3288
+      ],
+      "rotation": "NONE",
+      "template": "riftstrata:far_rift/sites/whale_skeleton_fractured",
+      "box": [
+        -232,
+        78,
+        3288,
+        -216,
+        91,
+        3306
+      ],
+      "pieces": 1
+    },
+    "full": 4,
+    "changed": {
+      "(7, 4, 7)": {
+        "Name": "minecraft:air"
+      },
+      "(8, 4, 7)": {
+        "Name": "minecraft:air"
+      },
+      "(8, 5, 6)": {
+        "Name": "minecraft:air"
+      },
+      "(8, 5, 7)": {
+        "Name": "minecraft:air"
+      },
+      "(8, 5, 8)": {
+        "Name": "minecraft:air"
+      },
+      "(9, 4, 7)": {
+        "Name": "minecraft:air"
+      }
+    },
+    "protected": {
+      "(4, 1, 10)": {
+        "state": {
+          "Properties": {
+            "facing": "up",
+            "open": "false"
+          },
+          "Name": "minecraft:barrel"
+        },
+        "loot_table": "riftstrata:chests/wilderness/whale"
+      },
+      "(6, 1, 8)": {
+        "Name": "minecraft:sea_lantern"
+      }
+    },
+    "recognized_native_cells": 29,
+    "authored_cells": 29
+  },
+  "suspended_village": {
+    "site": {
+      "seed": -50119,
+      "key": "suspended_village",
+      "chunk": [
+        -20,
+        105
+      ],
+      "root": [
+        -312,
+        77,
+        1688
+      ],
+      "rotation": "CLOCKWISE_90",
+      "template": "riftstrata:far_rift/sites/village_split/deck_courtyard",
+      "box": [
+        -330,
+        77,
+        1688,
+        -312,
+        90,
+        1704
+      ],
+      "pieces": 6
+    },
+    "full": 4,
+    "changed": {
+      "(2, 5, 2)": {
+        "Name": "minecraft:air"
+      },
+      "(2, 5, 6)": {
+        "Name": "minecraft:air"
+      },
+      "(3, 5, 2)": {
+        "Name": "minecraft:air"
+      },
+      "(3, 5, 3)": {
+        "Name": "minecraft:air"
+      },
+      "(3, 5, 4)": {
+        "Name": "minecraft:air"
+      },
+      "(3, 5, 5)": {
+        "Name": "minecraft:air"
+      },
+      "(3, 5, 6)": {
+        "Name": "minecraft:air"
+      },
+      "(4, 6, 2)": {
+        "Name": "minecraft:air"
+      },
+      "(4, 6, 3)": {
+        "Name": "minecraft:air"
+      },
+      "(4, 6, 4)": {
+        "Name": "minecraft:air"
+      },
+      "(4, 6, 5)": {
+        "Name": "minecraft:air"
+      },
+      "(4, 6, 6)": {
+        "Name": "minecraft:air"
+      },
+      "(5, 5, 2)": {
+        "Name": "minecraft:air"
+      },
+      "(5, 5, 3)": {
+        "Name": "minecraft:air"
+      },
+      "(5, 5, 4)": {
+        "Name": "minecraft:air"
+      },
+      "(5, 5, 5)": {
+        "Name": "minecraft:air"
+      },
+      "(5, 5, 6)": {
+        "Name": "minecraft:air"
+      },
+      "(6, 5, 2)": {
+        "Name": "minecraft:air"
+      },
+      "(6, 5, 6)": {
+        "Name": "minecraft:air"
+      }
+    },
+    "protected": {
+      "(5, 1, 6)": {
+        "state": {
+          "Properties": {
+            "facing": "up",
+            "open": "false"
+          },
+          "Name": "minecraft:barrel"
+        },
+        "loot_table": "minecraft:chests/village/village_plains_house"
+      },
+      "(6, 1, 8)": {
+        "Name": "minecraft:sea_lantern"
+      },
+      "(6, 1, 16)": {
+        "Name": "minecraft:sea_lantern"
+      },
+      "(12, 1, 15)": {
+        "state": {
+          "Properties": {
+            "facing": "up",
+            "open": "false"
+          },
+          "Name": "minecraft:barrel"
+        },
+        "loot_table": "minecraft:chests/village/village_plains_house"
+      }
+    },
+    "recognized_native_cells": 299,
+    "authored_cells": 299
+  }
+}

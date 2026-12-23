@@ -1,0 +1,132 @@
+{
+  "seed": -50119,
+  "jar_sha": "a8959cc7185472396d597cf822f355a20c62c6a9300314cdb62ac28a08653b92",
+  "fail": null,
+  "exit": 0,
+  "dimensions": [
+    "DIM-1",
+    "DIM1",
+    "FarRift68Synthetic",
+    "far_rift"
+  ],
+  "far_rift_forced": [],
+  "observed": {
+    "suspended_village": {
+      "site": {
+        "seed": -50119,
+        "key": "suspended_village",
+        "chunk": [
+          -20,
+          105
+        ],
+        "root": [
+          -312,
+          77,
+          1688
+        ],
+        "rotation": "CLOCKWISE_90",
+        "template": "riftstrata:far_rift/sites/village_split/deck_courtyard",
+        "box": [
+          -330,
+          77,
+          1688,
+          -312,
+          90,
+          1704
+        ],
+        "pieces": 6
+      },
+      "full": 4,
+      "changed": {
+        "(2, 5, 2)": {
+          "Name": "minecraft:air"
+        },
+        "(2, 5, 6)": {
+          "Name": "minecraft:air"
+        },
+        "(3, 5, 2)": {
+          "Name": "minecraft:air"
+        },
+        "(3, 5, 3)": {
+          "Name": "minecraft:air"
+        },
+        "(3, 5, 4)": {
+          "Name": "minecraft:air"
+        },
+        "(3, 5, 5)": {
+          "Name": "minecraft:air"
+        },
+        "(3, 5, 6)": {
+          "Name": "minecraft:air"
+        },
+        "(4, 6, 2)": {
+          "Name": "minecraft:air"
+        },
+        "(4, 6, 3)": {
+          "Name": "minecraft:air"
+        },
+        "(4, 6, 4)": {
+          "Name": "minecraft:air"
+        },
+        "(4, 6, 5)": {
+          "Name": "minecraft:air"
+        },
+        "(4, 6, 6)": {
+          "Name": "minecraft:air"
+        },
+        "(5, 5, 2)": {
+          "Name": "minecraft:air"
+        },
+        "(5, 5, 3)": {
+          "Name": "minecraft:air"
+        },
+        "(5, 5, 4)": {
+          "Name": "minecraft:air"
+        },
+        "(5, 5, 5)": {
+          "Name": "minecraft:air"
+        },
+        "(5, 5, 6)": {
+          "Name": "minecraft:air"
+        },
+        "(6, 5, 2)": {
+          "Name": "minecraft:air"
+        },
+        "(6, 5, 6)": {
+          "Name": "minecraft:air"
+        }
+      },
+      "protected": {
+        "(5, 1, 6)": {
+          "state": {
+            "Properties": {
+              "facing": "up",
+              "open": "false"
+            },
+            "Name": "minecraft:barrel"
+          },
+          "loot_table": "minecraft:chests/village/village_plains_house"
+        },
+        "(6, 1, 8)": {
+          "Name": "minecraft:sea_lantern"
+        },
+        "(6, 1, 16)": {
+          "Name": "minecraft:sea_lantern"
+        },
+        "(12, 1, 15)": {
+          "state": {
+            "Properties": {
+              "facing": "up",
+              "open": "false"
+            },
+            "Name": "minecraft:barrel"
+          },
+          "loot_table": "minecraft:chests/village/village_plains_house"
+        }
+      },
+      "recognized_native_cells": 299,
+      "authored_cells": 299
+    }
+  },
+  "raw_sha": "2c9a1d0504aefcf2a96777ac83f83d0adf91cc9048947c1ef64fe177bb4594ee"
+}

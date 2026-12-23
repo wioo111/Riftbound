@@ -1,0 +1,23 @@
+VAR68_SUM 2029 collapsed_palace tested=225 rejected=224 stock=1 variant=0
+VAR68_HIT 2029 lost_shipyard 159 40 2552 76 648 CLOCKWISE_90 riftstrata:far_rift/sites/lost_shipyard_ruptured 2534 76 648 2552 89 664 1
+VAR68_SUM 2029 lost_shipyard tested=78 rejected=77 stock=0 variant=1
+VAR68_HIT 2029 starlit_observatory -14 71 -216 78 1144 NONE riftstrata:far_rift/sites/starlit_observatory_screened -216 78 1144 -200 91 1162 1
+VAR68_SUM 2029 starlit_observatory tested=16 rejected=15 stock=0 variant=1
+VAR68_SUM 2029 suspended_village tested=225 rejected=224 stock=1 variant=0
+VAR68_SUM 2029 whale_skeleton tested=225 rejected=222 stock=3 variant=0
+VAR68_HIT 12001 collapsed_palace 69 111 1112 73 1784 NONE riftstrata:far_rift/sites/collapsed_palace_gallery 1112 73 1784 1128 86 1802 1
+VAR68_SUM 12001 collapsed_palace tested=108 rejected=107 stock=0 variant=1
+VAR68_HIT 12001 lost_shipyard 88 156 1416 77 2504 NONE riftstrata:far_rift/sites/lost_shipyard_ruptured 1416 77 2504 1432 90 2522 1
+VAR68_SUM 12001 lost_shipyard tested=70 rejected=67 stock=2 variant=1
+VAR68_HIT 12001 starlit_observatory 129 -169 2072 82 -2696 COUNTERCLOCKWISE_90 riftstrata:far_rift/sites/starlit_observatory_screened 2072 82 -2712 2090 95 -2696 1
+VAR68_SUM 12001 starlit_observatory tested=153 rejected=151 stock=1 variant=1
+VAR68_SUM 12001 suspended_village tested=225 rejected=225 stock=0 variant=0
+VAR68_HIT 12001 whale_skeleton -15 205 -232 78 3288 NONE riftstrata:far_rift/sites/whale_skeleton_fractured -232 78 3288 -216 91 3306 1
+VAR68_SUM 12001 whale_skeleton tested=144 rejected=139 stock=4 variant=1
+VAR68_SUM -50119 collapsed_palace tested=225 rejected=223 stock=2 variant=0
+VAR68_SUM -50119 lost_shipyard tested=225 rejected=221 stock=4 variant=0
+VAR68_SUM -50119 starlit_observatory tested=225 rejected=224 stock=1 variant=0
+VAR68_HIT -50119 suspended_village -20 105 -312 77 1688 CLOCKWISE_90 riftstrata:far_rift/sites/village_split/deck_courtyard -330 77 1688 -312 90 1704 6
+VAR68_SUM -50119 suspended_village tested=16 rejected=15 stock=0 variant=1
+VAR68_HIT -50119 whale_skeleton 113 -31 1816 73 -488 CLOCKWISE_180 riftstrata:far_rift/sites/whale_skeleton_fractured 1800 73 -506 1816 86 -488 1
+VAR68_SUM -50119 whale_skeleton tested=45 rejected=43 stock=1 variant=1
