@@ -1,6 +1,13 @@
 package dev.riftstrata.world.abyss;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.network.syncher.*;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.level.entity.EntityTypeTest;
+import net.minecraft.world.phys.AABB;
+import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.util.RandomSource;
@@ -36,7 +43,85 @@ public final class LanternJelly extends WaterAnimal implements GeoEntity {
     private static final RawAnimation DEATH = RawAnimation.begin().thenPlayAndHold("death");
     private final AnimatableInstanceCache animationCache = GeckoLibUtil.createInstanceCache(this);
 
-    private boolean resting; // AI-only; existing idle animation follows actual slowing.
+    private static final EntityDataAccessor<Boolean> CONDENSED=SynchedEntityData.defineId(LanternJelly.class,EntityDataSerializers.BOOLEAN);
+    private static final EntityDataAccessor<Boolean> RESTING=SynchedEntityData.defineId(LanternJelly.class,EntityDataSerializers.BOOLEAN);
+    private boolean resting;
+    private long condenseUntil,lastPulseSound=Long.MIN_VALUE;
+    private Vec3 groupDrift=Vec3.ZERO;
+    private boolean pushedUp;
+
+    @Override protected void defineSynchedData(){
+        super.defineSynchedData();entityData.define(CONDENSED,false);entityData.define(RESTING,false);
+    }
+    public boolean condensed(){return entityData.get(CONDENSED);}
+    public boolean shelfResting(){return entityData.get(RESTING);}
+    public int pulseOffset(){return Math.floorMod(getUUID().hashCode(),40);}
+    public float pulsePhase(float partial){return (Math.floorMod(level().getGameTime()+pulseOffset(),40L)+partial)%40F;}
+    public float pulseContraction(float partial){
+        float p=pulsePhase(partial);
+        float c=p<=10?p/10F:p<=26?(26-p)/16F:0F;
+        c=c*c*(3-2*c);
+        if(condensed())return .9F;
+        return shelfResting()?c*.25F:c;
+    }
+    private SoundEvent sound(String name){
+        return ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("riftstrata","lantern_jelly."+name));
+    }
+    @Override protected SoundEvent getHurtSound(DamageSource source){return sound("hurt");}
+    @Override protected SoundEvent getDeathSound(){return sound("death");}
+
+    @Override public void tick(){
+        super.tick();
+        if(!(level() instanceof ServerLevel world)||!isAlive())return;
+        long now=world.getGameTime();
+        if(!isInWater()||isPassenger()){
+            groupDrift=Vec3.ZERO;condenseUntil=0;entityData.set(CONDENSED,false);return;
+        }
+        // Bounded, discontinuous local queries; no global herd or state map.
+        if(Math.floorMod(now+pulseOffset(),12)==0){
+            if(AbyssStalker.threatNear(this,5))condenseUntil=now+24;
+        }
+        entityData.set(CONDENSED,now<condenseUntil);
+        if(Math.floorMod(now+pulseOffset(),20)==0){
+            var peers=nearby(world,2.7,8);
+            Vec3 repulsion=Vec3.ZERO;
+            for(LanternJelly peer:peers){
+                Vec3 away=position().subtract(peer.position()).multiply(1,0,1);
+                double d=away.length();
+                if(d>.05&&d<2.1)repulsion=repulsion.add(away.scale((2.1-d)*.018/d));
+            }
+            groupDrift=repulsion.lengthSqr()>.0016?repulsion.normalize().scale(.04):repulsion;
+        }
+        if((int)pulsePhase(0)==3 && pushedUp && !condensed() && !resting
+            && (lastPulseSound==Long.MIN_VALUE||now-lastPulseSound>=80)){
+            var peers=nearby(world,6,16);
+            if(peers.stream().noneMatch(peer->peer.lastPulseSound!=Long.MIN_VALUE&&now-peer.lastPulseSound<20)){
+                SoundEvent event=sound("pulse");
+                if(event!=null){playSound(event,.24F,.94F+random.nextFloat()*.12F);lastPulseSound=now;}
+            }
+        }
+    }
+    private java.util.ArrayList<LanternJelly> nearby(ServerLevel world,double radius,int max){
+        var peers=new java.util.ArrayList<LanternJelly>(max);
+        world.getEntities(EntityTypeTest.forClass(LanternJelly.class),getBoundingBox().inflate(radius),
+            other->other!=this&&other.isAlive()&&other.isInWater()&&distanceToSqr(other)<=radius*radius,peers,max);
+        return peers;
+    }
+
+    private boolean wetBox(ServerLevel world,AABB box){
+        BlockPos lo=BlockPos.containing(box.minX+1e-5,box.minY+1e-5,box.minZ+1e-5);
+        BlockPos hi=BlockPos.containing(box.maxX-1e-5,box.maxY-1e-5,box.maxZ-1e-5);
+        if(hi.getX()-lo.getX()>2||hi.getY()-lo.getY()>2||hi.getZ()-lo.getZ()>2)return false;
+        for(int x=lo.getX();x<=hi.getX();x++)for(int z=lo.getZ();z<=hi.getZ();z++){
+            var chunk=world.getChunkSource().getChunkNow(x>>4,z>>4);
+            if(chunk==null)return false;
+            for(int y=lo.getY();y<=hi.getY();y++){
+                var p=new BlockPos(x,y,z);
+                if(world.isOutsideBuildHeight(p)||!chunk.getBlockState(p).getFluidState().is(FluidTags.WATER))return false;
+            }
+        }
+        return world.noCollision(this,box);
+    }
 
     public LanternJelly(EntityType<? extends WaterAnimal> type, Level level) {
         super(type, level);
@@ -59,7 +144,14 @@ public final class LanternJelly extends WaterAnimal implements GeoEntity {
 
     @Override protected void registerGoals() {
         goalSelector.addGoal(0, new ShelfRest());
-        goalSelector.addGoal(1, new RandomSwimmingGoal(this, 0.85, 65));
+        goalSelector.addGoal(1,new RandomSwimmingGoal(this,.85,65){
+            @Override protected Vec3 getPosition(){
+                Vec3 p=super.getPosition();
+                if(p==null||!(level() instanceof ServerLevel world))return null;
+                double depth=world.getSeaLevel()-p.y;
+                return depth>=6&&depth<=30&&wetBox(world,getBoundingBox().move(p.subtract(position())))?p:null;
+            }
+        });
     }
 
     /** Short drifts near submerged shelves; does not seek or change blocks. */
@@ -80,7 +172,7 @@ public final class LanternJelly extends WaterAnimal implements GeoEntity {
             window.start(level().getGameTime());
             getNavigation().stop();
             setSpeed(0);
-            resting = true;
+            resting = true;entityData.set(RESTING,true);
         }
 
         @Override public boolean canContinueToUse() {
@@ -88,7 +180,7 @@ public final class LanternJelly extends WaterAnimal implements GeoEntity {
             return calm() && window.active(now) && (!window.recheck(now) || localShelf());
         }
 
-        @Override public void stop() { resting = false; }
+        @Override public void stop() { resting = false;entityData.set(RESTING,false); }
 
         private boolean localShelf() {
             if (!(level() instanceof ServerLevel server)) return false;
@@ -143,8 +235,33 @@ public final class LanternJelly extends WaterAnimal implements GeoEntity {
 
     @Override public void travel(Vec3 input) {
         if (isEffectiveAi() && isInWater()) {
+            pushedUp=false;
             if (!resting || hurtTime > 0) moveRelative(getSpeed(), input);
+            if(level() instanceof ServerLevel world && !resting && hurtTime==0 && !isPassenger()){
+                float phase=pulsePhase(0);
+                double dy=phase<10?.013:phase<26?-.006:-.002;
+                if(condensed())dy*=.18;
+                double depth=world.getSeaLevel()-getY();
+                if(depth<6)dy=Math.min(dy,-.018);
+                else if(depth>30)dy=Math.max(dy,.018);
+                Vec3 v=getDeltaMovement().add(groupDrift.scale(condensed()?.12:.3)).add(0,dy,0);
+                double y=v.y;
+                // In open water a normal contraction really rises and the relaxation
+                // really sinks; depth boundaries and hurt/rest remain explicit exceptions.
+                if(!condensed() && depth>=6 && depth<=30)
+                    y=phase<10?Math.max(.025,y):Math.min(-.012,y);
+                v=new Vec3(v.x,Math.max(-.10,Math.min(.10,y)),v.z);
+                if(wetBox(world,getBoundingBox().move(v))){
+                    setDeltaMovement(v);pushedUp=dy>0&&v.y>0;
+                }else{
+                    // Native collision still decides motion; do not add active thrust into dry/blocked cells.
+                    Vec3 damp=getDeltaMovement().scale(.55);
+                    setDeltaMovement(wetBox(world,getBoundingBox().move(damp))?damp:Vec3.ZERO);
+                }
+            }
+            double beforeY=getY();
             move(net.minecraft.world.entity.MoverType.SELF, getDeltaMovement());
+            pushedUp=pushedUp&&getY()>beforeY+.0005;
             setDeltaMovement(getDeltaMovement().scale(resting && hurtTime == 0 ? 0.55 : 0.86));
         } else {
             super.travel(input);
