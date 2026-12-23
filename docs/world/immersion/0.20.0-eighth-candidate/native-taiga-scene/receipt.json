@@ -1,0 +1,439 @@
+{
+  "exactProdSHA": "a2dec407cf5814a4e160afc833d331888b7ca33ca8be3eff2210774880e9aa7c",
+  "observerSHA": "4a1152d638d14878f3a26180c125e805fb30b2ea21980c9458cab71665eed034",
+  "rawSHA": "1d50b2e2dc50b07974beed20ffeba7f36dfb8210453d08143ac1acfc072347dd",
+  "exit": 0,
+  "savedFourDimensions": true,
+  "originalDonorTreeBeforeAfter": "6fb185d0ed0f2fe4e5a180b6b2028728c86ae30acd485dfef880ac267785b11e",
+  "originalDonorPath": "../immersion-spec-20261224/qa-5e81c0b9/taiga-control/runtime-2029/Taiga2029Synthetic",
+  "result": "WILD275_NATIVE TAIGA292 RESULT bounded natural cooldown observation observed=[d6134221-62af-4e66-a94f-ec82a226f609, 1bb7f142-79ff-469c-9645-13db6fa2fa45] actualPlayerTicks=590 steps=110 elapsed=491 evidence={MOD_SERVER_SOUND:positionCandidate:riftstrata:night.mimic.echo_step=1, MOD_SERVER_SOUND:positionCandidate:riftstrata:night.mimic.voice_crack=1, REAL_ANIMAL_SOUND:positionCandidate:minecraft:entity.chicken.ambient=3, REAL_ANIMAL_SOUND:positionCandidate:minecraft:entity.chicken.step=2, REAL_ANIMAL_SOUND:positionCandidate:minecraft:entity.fox.ambient=9, REAL_ANIMAL_SOUND:positionCandidate:minecraft:entity.fox.screech=1, REAL_ANIMAL_SOUND:positionCandidate:minecraft:entity.fox.sniff=13, REAL_ANIMAL_SOUND:positionCandidate:minecraft:entity.pig.ambient=14, REAL_ANIMAL_SOUND:positionCandidate:minecraft:entity.pig.step=14, REAL_ANIMAL_SOUND:positionCandidate:minecraft:entity.sheep.death=4, REAL_ANIMAL_SOUND:positionCandidate:minecraft:entity.sheep.hurt=1, REAL_ANIMAL_SOUND:positionCandidate:minecraft:entity.sheep.step=6, REAL_ANIMAL_SOUND:unresolved:minecraft:entity.fox.ambient=3, REAL_ANIMAL_SOUND:unresolved:minecraft:entity.pig.ambient=6, REAL_ANIMAL_SOUND:unresolved:minecraft:entity.pig.step=11, REAL_ANIMAL_SOUND:unresolved:minecraft:entity.sheep.ambient=1, REAL_ANIMAL_SOUND:unresolved:minecraft:entity.sheep.hurt=2, REAL_ANIMAL_SOUND:unresolved:minecraft:entity.sheep.step=1, riftstrata:mimic:extraStep=1, riftstrata:mimic:form=7, riftstrata:mimic:heardActual=1, riftstrata:mimic:opening=3, riftstrata:mimic:realPlayerStepAccepted=1, riftstrata:mimic:sheepReply=1, riftstrata:mimic:targetPlayer=3, riftstrata:wendigo:boneTrace=1, riftstrata:wendigo:targetPlayer=1, riftstrata:wendigo:treeTrace=1} finalHP=20.0 nativeForceTickets=0 originalSecondSeen=false noEntityOrSoundInjection=true",
+  "positionsAndStates": [
+    "WILD275_NATIVE TAIGA292 ACTUAL_JOIN id=riftstrata:mimic uuid=d6134221-62af-4e66-a94f-ec82a226f609 loaded=DISK originalProof=true pos=(-1434.5, 71.0, 742.5)",
+    "WILD275_NATIVE TAIGA292 ACTUAL_JOIN id=riftstrata:wendigo uuid=1bb7f142-79ff-469c-9645-13db6fa2fa45 loaded=DISK originalProof=true pos=(-1411.3139083400654, 70.0, 742.5000025747784)",
+    "WILD275_NATIVE TAIGA292 TICKING uuid=d6134221-62af-4e66-a94f-ec82a226f609 type=riftstrata:mimic origin=DISK original=true pos=(-1434.5, 71.0, 742.5) hp=17.0 nativeAge=56 noAI=false",
+    "WILD275_NATIVE TAIGA292 ACTUAL_STATE id=riftstrata:mimic uuid=d6134221-62af-4e66-a94f-ec82a226f609 targetPlayer old=null now=false loc=(-1434.5, 71.0, 742.5) g=11641",
+    "WILD275_NATIVE TAIGA292 ACTUAL_STATE id=riftstrata:mimic uuid=d6134221-62af-4e66-a94f-ec82a226f609 form old=null now=0 loc=(-1434.5, 71.0, 742.5) g=11641",
+    "WILD275_NATIVE TAIGA292 ACTUAL_STATE id=riftstrata:mimic uuid=d6134221-62af-4e66-a94f-ec82a226f609 heardActual old=null now=null loc=(-1434.5, 71.0, 742.5) g=11641",
+    "WILD275_NATIVE TAIGA292 ACTUAL_STATE id=riftstrata:mimic uuid=d6134221-62af-4e66-a94f-ec82a226f609 opening old=null now=null loc=(-1434.5, 71.0, 742.5) g=11641",
+    "WILD275_NATIVE TAIGA292 ACTUAL_STATE id=riftstrata:mimic uuid=d6134221-62af-4e66-a94f-ec82a226f609 extraStep old=null now=false loc=(-1434.5, 71.0, 742.5) g=11641",
+    "WILD275_NATIVE TAIGA292 ACTUAL_STATE id=riftstrata:mimic uuid=d6134221-62af-4e66-a94f-ec82a226f609 sheepReply old=null now=false loc=(-1434.5, 71.0, 742.5) g=11641",
+    "WILD275_NATIVE TAIGA292 MOD_SERVER_SOUND key=riftstrata:night.mimic.echo_step exactSource=riftstrata:mimic:d6134221-62af-4e66-a94f-ec82a226f609 pos=(-1435.6238037074877, 71.0, 743.6227126186408) nearMimicDistances=[d6134221-62af-4e66-a94f-ec82a226f609:0.00] g=11673 notClientAudio=true",
+    "WILD275_NATIVE TAIGA292 ACTUAL_STATE id=riftstrata:mimic uuid=d6134221-62af-4e66-a94f-ec82a226f609 form old=0 now=1 loc=(-1435.6733340841445, 71.0, 743.6720877901303) g=11673",
+    "WILD275_NATIVE TAIGA292 ACTUAL_STATE id=riftstrata:mimic uuid=d6134221-62af-4e66-a94f-ec82a226f609 realPlayerStepAccepted old=null now=true loc=(-1435.6733340841445, 71.0, 743.6720877901303) g=11673",
+    "WILD275_NATIVE TAIGA292 ACTUAL_STATE id=riftstrata:mimic uuid=d6134221-62af-4e66-a94f-ec82a226f609 opening old=null now=STEP loc=(-1435.6733340841445, 71.0, 743.6720877901303) g=11673",
+    "WILD275_NATIVE TAIGA292 ACTUAL_STATE id=riftstrata:mimic uuid=d6134221-62af-4e66-a94f-ec82a226f609 form old=1 now=0 loc=(-1435.6817646006327, 71.0, 743.7027001416928) g=11685",
+    "WILD275_NATIVE TAIGA292 ACTUAL_STATE id=riftstrata:mimic uuid=d6134221-62af-4e66-a94f-ec82a226f609 opening old=STEP now=null loc=(-1435.6817646006327, 71.0, 743.7027001416928) g=11685",
+    "WILD275_NATIVE TAIGA292 TICKING uuid=1bb7f142-79ff-469c-9645-13db6fa2fa45 type=riftstrata:wendigo origin=DISK original=true pos=(-1411.3139083400654, 70.0, 742.5000025747784) hp=26.0 nativeAge=1 noAI=false",
+    "WILD275_NATIVE TAIGA292 ACTUAL_STATE id=riftstrata:wendigo uuid=1bb7f142-79ff-469c-9645-13db6fa2fa45 targetPlayer old=null now=false loc=(-1411.3139083400654, 70.0, 742.5000025747784) g=11729",
+    "WILD275_NATIVE TAIGA292 ACTUAL_STATE id=riftstrata:wendigo uuid=1bb7f142-79ff-469c-9645-13db6fa2fa45 treeTrace old=null now=Optional.empty loc=(-1411.3139083400654, 70.0, 742.5000025747784) g=11729",
+    "WILD275_NATIVE TAIGA292 ACTUAL_STATE id=riftstrata:wendigo uuid=1bb7f142-79ff-469c-9645-13db6fa2fa45 boneTrace old=null now=Optional.empty loc=(-1411.3139083400654, 70.0, 742.5000025747784) g=11729",
+    "WILD275_NATIVE TAIGA292 ACTUAL_JOIN id=riftstrata:mimic uuid=7b217a86-7d78-490d-bee8-0aba7aed04d3 loaded=DISK originalProof=true pos=(-1429.8354835277933, 79.0, 824.9449640493773)",
+    "WILD275_NATIVE TAIGA292 ACTUAL_STATE id=riftstrata:mimic uuid=d6134221-62af-4e66-a94f-ec82a226f609 form old=0 now=1 loc=(-1435.6817646006327, 71.0, 743.7027001416928) g=11785",
+    "WILD275_NATIVE TAIGA292 ACTUAL_STATE id=riftstrata:mimic uuid=d6134221-62af-4e66-a94f-ec82a226f609 form old=1 now=2 loc=(-1435.6817646006327, 71.0, 743.7027001416928) g=11825",
+    "WILD275_NATIVE TAIGA292 MOD_SERVER_SOUND key=riftstrata:night.mimic.voice_crack exactSource=riftstrata:mimic:d6134221-62af-4e66-a94f-ec82a226f609 pos=(-1435.6817646006327, 71.0, 743.7027001416928) nearMimicDistances=[7b217a86-7d78-490d-bee8-0aba7aed04d3:81.84, d6134221-62af-4e66-a94f-ec82a226f609:0.00] g=11849 notClientAudio=true",
+    "WILD275_NATIVE TAIGA292 ACTUAL_STATE id=riftstrata:mimic uuid=d6134221-62af-4e66-a94f-ec82a226f609 targetPlayer old=false now=true loc=(-1435.6817646006327, 71.0, 743.7027001416928) g=11849",
+    "WILD275_NATIVE TAIGA292 ACTUAL_STATE id=riftstrata:mimic uuid=d6134221-62af-4e66-a94f-ec82a226f609 form old=2 now=3 loc=(-1435.6817646006327, 71.0, 743.7027001416928) g=11849",
+    "WILD275_NATIVE TAIGA292 ACTUAL_STATE id=riftstrata:mimic uuid=d6134221-62af-4e66-a94f-ec82a226f609 targetPlayer old=true now=false loc=(-1432.9477171556814, 71.0, 743.4966643536127) g=11907",
+    "WILD275_NATIVE TAIGA292 ACTUAL_STATE id=riftstrata:mimic uuid=d6134221-62af-4e66-a94f-ec82a226f609 form old=3 now=0 loc=(-1432.9477171556814, 71.0, 743.4966643536127) g=11907",
+    "WILD275_NATIVE TAIGA292 RESULT bounded natural cooldown observation observed=[d6134221-62af-4e66-a94f-ec82a226f609, 1bb7f142-79ff-469c-9645-13db6fa2fa45] actualPlayerTicks=590 steps=110 elapsed=491 evidence={MOD_SERVER_SOUND:positionCandidate:riftstrata:night.mimic.echo_step=1, MOD_SERVER_SOUND:positionCandidate:riftstrata:night.mimic.voice_crack=1, REAL_ANIMAL_SOUND:positionCandidate:minecraft:entity.chicken.ambient=3, REAL_ANIMAL_SOUND:positionCandidate:minecraft:entity.chicken.step=2, REAL_ANIMAL_SOUND:positionCandidate:minecraft:entity.fox.ambient=9, REAL_ANIMAL_SOUND:positionCandidate:minecraft:entity.fox.screech=1, REAL_ANIMAL_SOUND:positionCandidate:minecraft:entity.fox.sniff=13, REAL_ANIMAL_SOUND:positionCandidate:minecraft:entity.pig.ambient=14, REAL_ANIMAL_SOUND:positionCandidate:minecraft:entity.pig.step=14, REAL_ANIMAL_SOUND:positionCandidate:minecraft:entity.sheep.death=4, REAL_ANIMAL_SOUND:positionCandidate:minecraft:entity.sheep.hurt=1, REAL_ANIMAL_SOUND:positionCandidate:minecraft:entity.sheep.step=6, REAL_ANIMAL_SOUND:unresolved:minecraft:entity.fox.ambient=3, REAL_ANIMAL_SOUND:unresolved:minecraft:entity.pig.ambient=6, REAL_ANIMAL_SOUND:unresolved:minecraft:entity.pig.step=11, REAL_ANIMAL_SOUND:unresolved:minecraft:entity.sheep.ambient=1, REAL_ANIMAL_SOUND:unresolved:minecraft:entity.sheep.hurt=2, REAL_ANIMAL_SOUND:unresolved:minecraft:entity.sheep.step=1, riftstrata:mimic:extraStep=1, riftstrata:mimic:form=7, riftstrata:mimic:heardActual=1, riftstrata:mimic:opening=3, riftstrata:mimic:realPlayerStepAccepted=1, riftstrata:mimic:sheepReply=1, riftstrata:mimic:targetPlayer=3, riftstrata:wendigo:boneTrace=1, riftstrata:wendigo:targetPlayer=1, riftstrata:wendigo:treeTrace=1} finalHP=20.0 nativeForceTickets=0 originalSecondSeen=false noEntityOrSoundInjection=true"
+  ],
+  "actualPlayerCold": {
+    "Pos": [
+      -1421.5,
+      71.0,
+      742.5
+    ],
+    "Health": 20.0,
+    "UUID": [
+      -829322790,
+      -1145418392,
+      -1534218964,
+      419627777
+    ],
+    "playerGameType": 0,
+    "Dimension": "minecraft:overworld"
+  },
+  "actualOriginalResidentsCold": [
+    {
+      "uuid": "d6134221-62af-4e66-a94f-ec82a226f609",
+      "id": "riftstrata:mimic",
+      "pos": [
+        -1430.082101668614,
+        70.7531999805212,
+        736.3600000143051
+      ],
+      "health": 17.0,
+      "persist": 0
+    },
+    {
+      "uuid": "1bb7f142-79ff-469c-9645-13db6fa2fa45",
+      "id": "riftstrata:wendigo",
+      "pos": [
+        -1411.3139083400654,
+        70.0,
+        742.5000025747784
+      ],
+      "health": 26.0,
+      "persist": 0
+    },
+    {
+      "uuid": "7b217a86-7d78-490d-bee8-0aba7aed04d3",
+      "id": "riftstrata:mimic",
+      "pos": [
+        -1429.8354835277933,
+        79.0,
+        824.9449640493773
+      ],
+      "health": 17.0,
+      "persist": 0
+    }
+  ],
+  "boundary": "Earlier controlled original NATURAL, this run cold legitimate existing UUIDs not a new ordinary NATURAL encounter; positionCandidate sounds NOT exact emitting source; own player STEP accepted, actual mimic forms and target/recovery seen. No sheep within accepted radius; second original mimic joined but not ticking. Wendigo original actual ticking only, no attack observed this run. No client audio/visual claims. No new Java started. Only private generated third-party-free test copy reclaimed after hash manifest.",
+  "finalPrivateCopyTree": "90fbaeb799d64c647ac756d56808fd25cd178d75e769f60471a2e08633684df1",
+  "finalPrivateCopyManifest": [
+    {
+      "path": "DIM-1/data/capabilities.dat",
+      "sha256": "9dad459b3f201df11aafab8f80ff8b27efcbd7332062fdccb74a9dc734c16b92",
+      "bytes": 48
+    },
+    {
+      "path": "DIM-1/data/raids.dat",
+      "sha256": "16d42c93a807a174c14b8d8bd7ec7d10ce7979090fe44f046ff7b9cb1451ee64",
+      "bytes": 90
+    },
+    {
+      "path": "DIM1/data/capabilities.dat",
+      "sha256": "9dad459b3f201df11aafab8f80ff8b27efcbd7332062fdccb74a9dc734c16b92",
+      "bytes": 48
+    },
+    {
+      "path": "DIM1/data/raids_end.dat",
+      "sha256": "16d42c93a807a174c14b8d8bd7ec7d10ce7979090fe44f046ff7b9cb1451ee64",
+      "bytes": 90
+    },
+    {
+      "path": "advancements/6b458fee-ded2-4a59-80be-c3617df4e275.json",
+      "sha256": "4e4b8e1c1deb44e13f19afbbc5e98dd885553fdc89eb0c4ebb7338b16f0d0710",
+      "bytes": 1842
+    },
+    {
+      "path": "advancements/ce9189da-bbba-4d68-a48d-ad2c19030301.json",
+      "sha256": "0e88879148e70af75d734771bf528f3efc33ef096bca3e95dfd54f4e13ec932a",
+      "bytes": 2431
+    },
+    {
+      "path": "data/capabilities.dat",
+      "sha256": "9dad459b3f201df11aafab8f80ff8b27efcbd7332062fdccb74a9dc734c16b92",
+      "bytes": 48
+    },
+    {
+      "path": "data/raids.dat",
+      "sha256": "16d42c93a807a174c14b8d8bd7ec7d10ce7979090fe44f046ff7b9cb1451ee64",
+      "bytes": 90
+    },
+    {
+      "path": "data/random_sequences.dat",
+      "sha256": "c156c068f2cb6876cbeb00a90387b5a73118d76151ec5dad27d02cb55cb76551",
+      "bytes": 734
+    },
+    {
+      "path": "data/riftstrata_blood_night.dat",
+      "sha256": "44435d5fa5dab3f9e4e50c5f1d93e762e0a25620d09588561673411a02077a07",
+      "bytes": 88
+    },
+    {
+      "path": "data/riftstrata_wayfinding_directory.dat",
+      "sha256": "fc3a04c0efa3d3e97c9268006a1f30d825cf2bd6adc5ad0f5809ec361e7233bb",
+      "bytes": 144
+    },
+    {
+      "path": "dimensions/riftstrata/far_rift/data/capabilities.dat",
+      "sha256": "9dad459b3f201df11aafab8f80ff8b27efcbd7332062fdccb74a9dc734c16b92",
+      "bytes": 48
+    },
+    {
+      "path": "dimensions/riftstrata/far_rift/data/raids.dat",
+      "sha256": "16d42c93a807a174c14b8d8bd7ec7d10ce7979090fe44f046ff7b9cb1451ee64",
+      "bytes": 90
+    },
+    {
+      "path": "entities/r.-1.-1.mca",
+      "sha256": "0589d911b68c528f49bcb781497a0825c58f666e4923d2ea9ee7e4d42ccbdf2e",
+      "bytes": 53248
+    },
+    {
+      "path": "entities/r.-1.0.mca",
+      "sha256": "1821a336a8441e8c2c148ab3a482839b9135038b658bf0b2e3959a7484f75775",
+      "bytes": 57344
+    },
+    {
+      "path": "entities/r.-3.1.mca",
+      "sha256": "2ec8384f1947119c6c9b2a15abc0193bb5056716d50432a190290f04047dc4f1",
+      "bytes": 315392
+    },
+    {
+      "path": "entities/r.0.-1.mca",
+      "sha256": "ccdda3ebca77559d7a61281ecd899615dc6a080d40addca9c8c27207238ba3a1",
+      "bytes": 61440
+    },
+    {
+      "path": "entities/r.0.-4.mca",
+      "sha256": "e4cdecce43a1d534beaffe0d7ec08d6cb0fca274e43904e030200bcc4a2eb903",
+      "bytes": 36864
+    },
+    {
+      "path": "entities/r.0.0.mca",
+      "sha256": "a6e5e2f676c7e34f4d07aa1141c200504d27831deb4995f8ae666e2ccc2d4bc8",
+      "bytes": 98304
+    },
+    {
+      "path": "entities/r.1.-4.mca",
+      "sha256": "fd16844d49390ca4f73ab104408efabec17a9b77f5bd7ef3710e9079ff7c959a",
+      "bytes": 249856
+    },
+    {
+      "path": "entities/r.2.-4.mca",
+      "sha256": "0fa8a12ac0ba7fb3dece47062b0f062e64421e0b21fe4aece52b6fabf8e02849",
+      "bytes": 196608
+    },
+    {
+      "path": "level.dat",
+      "sha256": "c7c2b71797b8b0e5d6a3458c9f2eff7ebea1781ba5dfbf6d26bf2d5ea60a1336",
+      "bytes": 42315
+    },
+    {
+      "path": "level.dat_old",
+      "sha256": "0280443c61a9c289fc205aef8ce881258d9edef0d6cbf4dc46561a200931bcd7",
+      "bytes": 42318
+    },
+    {
+      "path": "playerdata/6b458fee-ded2-4a59-80be-c3617df4e275.dat",
+      "sha256": "8968c1b4c75895bb258e9b64ccaebb514c89182268888bd210a52087c3fe7aa7",
+      "bytes": 1050
+    },
+    {
+      "path": "playerdata/6b458fee-ded2-4a59-80be-c3617df4e275.dat_old",
+      "sha256": "f6d85dd2894cfca57f2f1e82c44f5a77cf5beb884fa422ce1ecf32430676f4f8",
+      "bytes": 1049
+    },
+    {
+      "path": "playerdata/ce9189da-bbba-4d68-a48d-ad2c19030301.dat",
+      "sha256": "69404632ffc9a104c03bc1caf037a80e2c2023abbd1d34a619fa5f960ea192eb",
+      "bytes": 1044
+    },
+    {
+      "path": "playerdata/ce9189da-bbba-4d68-a48d-ad2c19030301.dat_old",
+      "sha256": "69404632ffc9a104c03bc1caf037a80e2c2023abbd1d34a619fa5f960ea192eb",
+      "bytes": 1044
+    },
+    {
+      "path": "poi/r.-1.-1.mca",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "poi/r.-1.0.mca",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "poi/r.-3.0.mca",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "poi/r.-3.1.mca",
+      "sha256": "33de5c39d0411329e33d6846d70e8fd97ab253cdbadd816b327e16b96bfccb0d",
+      "bytes": 24576
+    },
+    {
+      "path": "poi/r.-3.2.mca",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "poi/r.-4.0.mca",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "poi/r.-4.1.mca",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "poi/r.-4.2.mca",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "poi/r.0.-1.mca",
+      "sha256": "7899f019d82bc3d4bf051ec060e8ab654f9916bbec9e5257d3043f4ab9b6639c",
+      "bytes": 12288
+    },
+    {
+      "path": "poi/r.0.-3.mca",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "poi/r.0.-4.mca",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "poi/r.0.0.mca",
+      "sha256": "352236f063eedd6382462ad7c051e2e4d704ab6fc6af09f91b52073ff5ae6914",
+      "bytes": 16384
+    },
+    {
+      "path": "poi/r.1.-3.mca",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "poi/r.1.-4.mca",
+      "sha256": "5daa5a52254fe87f5cc2b10bf18a4959ed3dbdd6745c7cb4ba43146aaa5dfe1a",
+      "bytes": 16384
+    },
+    {
+      "path": "poi/r.2.-4.mca",
+      "sha256": "bb63f7030fb69c27e8d06e8ea74542caaac65e2873b93adb72382801e0db19ab",
+      "bytes": 40960
+    },
+    {
+      "path": "poi/r.2.-5.mca",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "poi/r.3.-4.mca",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "poi/r.3.-5.mca",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "region/r.-1.-1.mca",
+      "sha256": "877770efeb437fa3a3d17593002c9d3aa47abb6d0c721c1de15a28993b7aa2a0",
+      "bytes": 2871296
+    },
+    {
+      "path": "region/r.-1.0.mca",
+      "sha256": "b41d116c27bc1be04c055956d9d24700c4572542c2b2dfbe0fb09f85025e6123",
+      "bytes": 2752512
+    },
+    {
+      "path": "region/r.-3.0.mca",
+      "sha256": "292cf1b88cfdaa1a23aa0f240a749ab43ed089a2a0cea494334148bdf6e102bb",
+      "bytes": 315392
+    },
+    {
+      "path": "region/r.-3.1.mca",
+      "sha256": "be0ce130044af123f7a808282c52b8a2fe21a428b273ad7bd681fa7652a75af9",
+      "bytes": 5726208
+    },
+    {
+      "path": "region/r.-3.2.mca",
+      "sha256": "dfbb74935b1acd90748d844c33fd455b509dbf12118828bdfecfcf7c9c7d829c",
+      "bytes": 552960
+    },
+    {
+      "path": "region/r.-4.0.mca",
+      "sha256": "58ac4ebcd5ab980da5518433de66edd2de4c51ae7ea83c918b9ea889fc424938",
+      "bytes": 143360
+    },
+    {
+      "path": "region/r.-4.1.mca",
+      "sha256": "42e249f1c3b3546d9642b6aa63e5241fa8b5b737562c85255fb97421c88a2981",
+      "bytes": 1699840
+    },
+    {
+      "path": "region/r.-4.2.mca",
+      "sha256": "0935a6281df40ee9ffba56d3455e0fe8d9d8ecab42a615caf7f39e6158c6d06e",
+      "bytes": 237568
+    },
+    {
+      "path": "region/r.0.-1.mca",
+      "sha256": "65a199530f705fa24bd6b02ec5ee4705e65b8a09518baf9421f4b13a017c9ed2",
+      "bytes": 2867200
+    },
+    {
+      "path": "region/r.0.-3.mca",
+      "sha256": "ea81948cd79f299101e4ede7319fa1975c2069cbaa5ad71dc8de18e8c01dc0ac",
+      "bytes": 278528
+    },
+    {
+      "path": "region/r.0.-4.mca",
+      "sha256": "427d91fa95c449a32078e5ab83dc475d2c70f82211acff57f30c8861dbc47930",
+      "bytes": 2191360
+    },
+    {
+      "path": "region/r.0.0.mca",
+      "sha256": "ebcb405c980dc5bcc2ec7a9f3445399b20f6d5b0b7851cc2320dec168a572a7a",
+      "bytes": 3063808
+    },
+    {
+      "path": "region/r.1.-3.mca",
+      "sha256": "b4d936a6e9d4a2b4a632f97187c868aba350a4945cb00bf9d68ae62f44e808d0",
+      "bytes": 544768
+    },
+    {
+      "path": "region/r.1.-4.mca",
+      "sha256": "fa802fc107c80d4a172cd83963a297ccf0fa9b65f8f578d069ac3c02eef9ef12",
+      "bytes": 4890624
+    },
+    {
+      "path": "region/r.2.-3.mca",
+      "sha256": "125b721ade50bfb844e02c357e039ead61e7e283bb5fbca1d742189b62d7fa85",
+      "bytes": 135168
+    },
+    {
+      "path": "region/r.2.-4.mca",
+      "sha256": "a4ce7951d3e4525fe50423b2d139e4151023125c96f54a6e01f81b0774cd2e02",
+      "bytes": 5607424
+    },
+    {
+      "path": "region/r.2.-5.mca",
+      "sha256": "cbab277d0f336acfc9358cead8be2a757df5cfc9902dc9d1ef4dc02b983be3a4",
+      "bytes": 520192
+    },
+    {
+      "path": "region/r.3.-4.mca",
+      "sha256": "bfdf98df31c51720921975ab66195b463fdafcf346d302f887ff3448ef59ff84",
+      "bytes": 798720
+    },
+    {
+      "path": "region/r.3.-5.mca",
+      "sha256": "8453e836d28fa063c82a35d6fc3c6dc9785fe967b58c502e0e16aac993168418",
+      "bytes": 102400
+    },
+    {
+      "path": "serverconfig/forge-server.toml",
+      "sha256": "03c9b7a3a401c3103f6ab046293e1c95c532cb435fd7b18e86acf3861a8e2b96",
+      "bytes": 1491
+    },
+    {
+      "path": "stats/6b458fee-ded2-4a59-80be-c3617df4e275.json",
+      "sha256": "45fa8be9a37da1a4bc99d7f40c4ef59b0f8ccd9a4b74a11081db9c0eecf9a349",
+      "bytes": 105
+    },
+    {
+      "path": "stats/ce9189da-bbba-4d68-a48d-ad2c19030301.json",
+      "sha256": "53c8abddc631e6de413bf4eeb96e811bc8385ded3527478bc8d6c5e0402108fa",
+      "bytes": 200
+    }
+  ],
+  "evidenceSHAs": {
+    "TaigaSceneObserver.java": "2aab7c14fdae99f259bef96f34d2f9682a68331d47cd911c44de00e845290daf",
+    "build.sh": "974ad7408549c52ead954d3ef24d5b4116918b0e5f7b0f297a5c447d81f602ca",
+    "run.py": "fb146ca172b02ce97a81feb63ae87783951b9072e4d783826cb470f3d63914e9",
+    "compile.log": "79dec2e1a8633d160a6cf8e553b934794a0607645169bc8d6a759d0c702d3058",
+    "remap.log": "1a696fa5e38401d1f81423b92a5c84927836da52aad606736d9a9f1a11d207fc",
+    "NEVER-SHIP-taiga-scene.jar": "4a1152d638d14878f3a26180c125e805fb30b2ea21980c9458cab71665eed034",
+    "actual.raw.log": "1d50b2e2dc50b07974beed20ffeba7f36dfb8210453d08143ac1acfc072347dd"
+  }
+}

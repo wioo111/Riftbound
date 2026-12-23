@@ -1,0 +1,354 @@
+2026-12-23 11:37:09,568 main WARN Advanced terminal features are not available in this environment
+[11:37:10] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeserver, --fml.forgeVersion, 47.3.0, --fml.mcVersion, 1.20.1, --fml.forgeGroup, net.minecraftforge, --fml.mcpVersion, 20230612.114412, nogui]
+[11:37:10] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher 10.0.9+10.0.9+main.dcd20f30 starting: java version 17.0.21.1 by Eclipse Adoptium; OS Linux arch amd64 version 6.18.64
+[11:37:10] [main/WARN] [ne.mi.fm.lo.FMLConfig/CORE]: Configuration file ${QA_WORKSPACE}/qa-taiga-immersion/runtime-20261223-113704/config/fml.toml is not correct. Correcting
+[11:37:10] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowSkipGLVersions] was corrected from null to []
+[11:37:10] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowSquir] was corrected from null to false
+[11:37:10] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowShowCPU] was corrected from null to false
+[11:37:10] [main/INFO] [ne.mi.fm.lo.ImmediateWindowHandler/]: ImmediateWindowProvider not loading because launch target is forgeserver
+[11:37:10] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.5 Source=union:${QA_WORKSPACE}/qa-taiga-immersion/runtime-20261223-113704/libraries/org/spongepowered/mixin/0.8.5/mixin-0.8.5.jar%2365!/ Service=ModLauncher Env=SERVER
+[11:37:11] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file ${QA_WORKSPACE}/qa-taiga-immersion/runtime-20261223-113704/libraries/net/minecraftforge/fmlcore/1.20.1-47.3.0/fmlcore-1.20.1-47.3.0.jar is missing mods.toml file
+[11:37:11] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file ${QA_WORKSPACE}/qa-taiga-immersion/runtime-20261223-113704/libraries/net/minecraftforge/javafmllanguage/1.20.1-47.3.0/javafmllanguage-1.20.1-47.3.0.jar is missing mods.toml file
+[11:37:11] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file ${QA_WORKSPACE}/qa-taiga-immersion/runtime-20261223-113704/libraries/net/minecraftforge/lowcodelanguage/1.20.1-47.3.0/lowcodelanguage-1.20.1-47.3.0.jar is missing mods.toml file
+[11:37:11] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file ${QA_WORKSPACE}/qa-taiga-immersion/runtime-20261223-113704/libraries/net/minecraftforge/mclanguage/1.20.1-47.3.0/mclanguage-1.20.1-47.3.0.jar is missing mods.toml file
+[11:37:12] [main/INFO] [ne.mi.fm.lo.mo.JarInJarDependencyLocator/]: Found 2 dependencies adding them to mods collection
+[11:37:16] [main/INFO] [mixin/]: Compatibility level set to JAVA_17
+[11:37:16] [main/INFO] [cp.mo.mo.LaunchServiceHandler/MODLAUNCHER]: Launching target 'forgeserver' with arguments [nogui]
+[11:37:26] [modloading-worker-0/INFO] [ne.mi.co.ForgeMod/FORGEMOD]: Forge mod loading, version 47.3.0, for MC 1.20.1 with MCP 20230612.114412
+[11:37:26] [modloading-worker-0/INFO] [ne.mi.co.MinecraftForge/FORGE]: MinecraftForge v47.3.0 Initialized
+[11:37:28] [Forge Version Check/INFO] [ne.mi.fm.VersionChecker/]: [forge] Starting version check at https://files.minecraftforge.net/net/minecraftforge/forge/promotions_slim.json
+[11:37:28] [Forge Version Check/WARN] [ne.mi.fm.VersionChecker/]: Failed to process update information
+java.net.ConnectException: null
+	at jdk.internal.net.http.HttpClientImpl.send(HttpClientImpl.java:900) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientFacade.send(HttpClientFacade.java:133) ~[java.net.http:?] {}
+	at net.minecraftforge.fml.VersionChecker$1.openUrlString(VersionChecker.java:139) ~[fmlcore-1.20.1-47.3.0.jar%23106!/:?] {}
+	at net.minecraftforge.fml.VersionChecker$1.process(VersionChecker.java:177) ~[fmlcore-1.20.1-47.3.0.jar%23106!/:?] {}
+	at java.lang.Iterable.forEach(Iterable.java:75) ~[?:?] {}
+	at net.minecraftforge.fml.VersionChecker$1.run(VersionChecker.java:114) ~[fmlcore-1.20.1-47.3.0.jar%23106!/:?] {}
+Caused by: java.net.ConnectException
+	at jdk.internal.net.http.common.Utils.toConnectException(Utils.java:1107) ~[java.net.http:?] {}
+	at jdk.internal.net.http.PlainHttpConnection.connectAsync(PlainHttpConnection.java:203) ~[java.net.http:?] {}
+	at jdk.internal.net.http.AsyncSSLConnection.connectAsync(AsyncSSLConnection.java:56) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Http2Connection.createAsync(Http2Connection.java:450) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Http2ClientImpl.getConnectionFor(Http2ClientImpl.java:133) ~[java.net.http:?] {}
+	at jdk.internal.net.http.ExchangeImpl.get(ExchangeImpl.java:98) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.establishExchange(Exchange.java:374) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsyncImpl0(Exchange.java:567) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsyncImpl(Exchange.java:411) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsync(Exchange.java:403) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsyncImpl(MultiExchange.java:431) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.lambda$responseAsyncImpl$7(MultiExchange.java:473) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture.uniHandle(CompletableFuture.java:934) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.uniHandleStage(CompletableFuture.java:950) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.handle(CompletableFuture.java:2340) ~[?:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsyncImpl(MultiExchange.java:463) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.lambda$responseAsync0$2(MultiExchange.java:351) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture$UniCompose.tryFire(CompletableFuture.java:1150) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.postComplete(CompletableFuture.java:510) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1773) ~[?:?] {}
+	at jdk.internal.net.http.HttpClientImpl$DelegatingExecutor.execute(HttpClientImpl.java:174) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture.completeAsync(CompletableFuture.java:2673) ~[?:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsync(MultiExchange.java:304) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientImpl.sendAsync(HttpClientImpl.java:991) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientImpl.send(HttpClientImpl.java:878) ~[java.net.http:?] {}
+	... 5 more
+Caused by: java.nio.channels.UnresolvedAddressException
+	at sun.nio.ch.Net.checkAddress(Net.java:159) ~[?:?] {}
+	at sun.nio.ch.Net.checkAddress(Net.java:167) ~[?:?] {}
+	at sun.nio.ch.SocketChannelImpl.checkRemote(SocketChannelImpl.java:816) ~[?:?] {}
+	at sun.nio.ch.SocketChannelImpl.connect(SocketChannelImpl.java:839) ~[?:?] {}
+	at jdk.internal.net.http.PlainHttpConnection.lambda$connectAsync$0(PlainHttpConnection.java:187) ~[java.net.http:?] {}
+	at java.security.AccessController.doPrivileged(AccessController.java:569) ~[?:?] {}
+	at jdk.internal.net.http.PlainHttpConnection.connectAsync(PlainHttpConnection.java:189) ~[java.net.http:?] {}
+	at jdk.internal.net.http.AsyncSSLConnection.connectAsync(AsyncSSLConnection.java:56) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Http2Connection.createAsync(Http2Connection.java:450) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Http2ClientImpl.getConnectionFor(Http2ClientImpl.java:133) ~[java.net.http:?] {}
+	at jdk.internal.net.http.ExchangeImpl.get(ExchangeImpl.java:98) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.establishExchange(Exchange.java:374) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsyncImpl0(Exchange.java:567) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsyncImpl(Exchange.java:411) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsync(Exchange.java:403) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsyncImpl(MultiExchange.java:431) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.lambda$responseAsyncImpl$7(MultiExchange.java:473) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture.uniHandle(CompletableFuture.java:934) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.uniHandleStage(CompletableFuture.java:950) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.handle(CompletableFuture.java:2340) ~[?:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsyncImpl(MultiExchange.java:463) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.lambda$responseAsync0$2(MultiExchange.java:351) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture$UniCompose.tryFire(CompletableFuture.java:1150) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.postComplete(CompletableFuture.java:510) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1773) ~[?:?] {}
+	at jdk.internal.net.http.HttpClientImpl$DelegatingExecutor.execute(HttpClientImpl.java:174) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture.completeAsync(CompletableFuture.java:2673) ~[?:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsync(MultiExchange.java:304) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientImpl.sendAsync(HttpClientImpl.java:991) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientImpl.send(HttpClientImpl.java:878) ~[java.net.http:?] {}
+	... 5 more
+[11:37:30] [main/INFO] [mojang/YggdrasilAuthenticationService]: Environment: authHost='https://authserver.mojang.com', accountsHost='https://api.mojang.com', sessionHost='https://sessionserver.mojang.com', servicesHost='https://api.minecraftservices.com', name='PROD'
+[11:37:30] [Yggdrasil Key Fetcher/ERROR] [mojang/YggdrasilServicesKeyInfo]: Failed to request yggdrasil public key
+com.mojang.authlib.exceptions.AuthenticationUnavailableException: Cannot contact authentication server
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:119) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:91) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilServicesKeyInfo.fetch(YggdrasilServicesKeyInfo.java:94) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilServicesKeyInfo.lambda$get$1(YggdrasilServicesKeyInfo.java:81) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:539) ~[?:?] {}
+	at java.util.concurrent.FutureTask.runAndReset(FutureTask.java:305) ~[?:?] {}
+	at java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:305) ~[?:?] {}
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136) ~[?:?] {}
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635) ~[?:?] {}
+	at java.lang.Thread.run(Thread.java:840) ~[?:?] {}
+Caused by: java.net.UnknownHostException: api.minecraftservices.com
+	at sun.nio.ch.NioSocketImpl.connect(NioSocketImpl.java:572) ~[?:?] {}
+	at java.net.SocksSocketImpl.connect(SocksSocketImpl.java:351) ~[?:?] {}
+	at java.net.Socket.connect(Socket.java:633) ~[?:?] {}
+	at sun.security.ssl.SSLSocketImpl.connect(SSLSocketImpl.java:304) ~[?:?] {}
+	at sun.net.NetworkClient.doConnect(NetworkClient.java:178) ~[?:?] {}
+	at sun.net.www.http.HttpClient.openServer(HttpClient.java:541) ~[?:?] {}
+	at sun.net.www.http.HttpClient.openServer(HttpClient.java:646) ~[?:?] {}
+	at sun.net.www.protocol.https.HttpsClient.<init>(HttpsClient.java:267) ~[?:?] {}
+	at sun.net.www.protocol.https.HttpsClient.New(HttpsClient.java:381) ~[?:?] {}
+	at sun.net.www.protocol.https.AbstractDelegateHttpsURLConnection.getNewHttpClient(AbstractDelegateHttpsURLConnection.java:196) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.plainConnect0(HttpURLConnection.java:1310) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.plainConnect(HttpURLConnection.java:1151) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.connect(HttpURLConnection.java:1080) ~[?:?] {}
+	at sun.net.www.protocol.https.AbstractDelegateHttpsURLConnection.connect(AbstractDelegateHttpsURLConnection.java:181) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.getInputStream0(HttpURLConnection.java:1719) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.getInputStream(HttpURLConnection.java:1644) ~[?:?] {}
+	at sun.net.www.protocol.https.HttpsURLConnectionImpl.getInputStream(HttpsURLConnectionImpl.java:224) ~[?:?] {}
+	at com.mojang.authlib.HttpAuthenticationService.performGetRequest(HttpAuthenticationService.java:140) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:96) ~[authlib-4.0.43.jar%2375!/:?] {}
+	... 9 more
+[11:37:30] [main/WARN] [ne.mi.co.ForgeHooks/WP]: The following mods have version differences that were not resolved:
+riftstrata (version 0.19.1 -> 0.20.0)
+Things may not work well.
+[11:37:30] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wild.iron_mask_prisoner.drag Expected: 1488 Got: 1669
+[11:37:30] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wild.acid_beetle.slither Expected: 1500 Got: 1670
+[11:37:30] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wild.acid_beetle.vent Expected: 1501 Got: 1671
+[11:37:30] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wild.corpse_dog.pant Expected: 1529 Got: 1672
+[11:37:30] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wild.corpse_dog.growl Expected: 1530 Got: 1673
+[11:37:30] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wild.corpse_dog.gnaw Expected: 1531 Got: 1674
+[11:37:30] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wild.corrosion_wing.membrane Expected: 1661 Got: 1675
+[11:37:30] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wild.corrosion_wing.drip Expected: 1662 Got: 1676
+[11:37:30] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:blood_sac_crawler_pulse Expected: 1663 Got: 1677
+[11:37:30] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:blood_sac_crawler_feet Expected: 1664 Got: 1678
+[11:37:30] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:blood_sac_crawler_tense Expected: 1665 Got: 1679
+[11:37:30] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:blood_sac_crawler_forage Expected: 1666 Got: 1680
+[11:37:30] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:blood_sac_crawler_hurt Expected: 1667 Got: 1681
+[11:37:30] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:blood_sac_crawler_death Expected: 1668 Got: 1682
+[11:37:30] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:crimson_hunter.scrape Expected: 1669 Got: 1683
+[11:37:30] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:crimson_hunter.push Expected: 1670 Got: 1684
+[11:37:30] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:crimson_hunter.recover Expected: 1671 Got: 1685
+[11:37:30] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:crimson_hunter.hurt Expected: 1672 Got: 1686
+[11:37:30] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:crimson_hunter.death Expected: 1673 Got: 1687
+[11:37:30] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:crimson_hunter.step Expected: 1674 Got: 1688
+[11:37:30] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:lantern_jelly.pulse Expected: 1675 Got: 1689
+[11:37:30] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:lantern_jelly.hurt Expected: 1676 Got: 1690
+[11:37:30] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:lantern_jelly.death Expected: 1677 Got: 1691
+[11:37:30] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:abyss_stalker.rumble Expected: 1678 Got: 1692
+[11:37:30] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:abyss_stalker.rush Expected: 1679 Got: 1693
+[11:37:30] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:abyss_stalker.bite Expected: 1680 Got: 1694
+[11:37:30] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:abyss_stalker.turn Expected: 1681 Got: 1695
+[11:37:30] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:abyss_stalker.hurt Expected: 1682 Got: 1696
+[11:37:30] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:abyss_stalker.death Expected: 1683 Got: 1697
+[11:37:30] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wreck_hermit_wood Expected: 1684 Got: 1698
+[11:37:30] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wreck_hermit_feet Expected: 1685 Got: 1699
+[11:37:30] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wreck_hermit_copper Expected: 1686 Got: 1700
+[11:37:30] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wreck_hermit_coral Expected: 1687 Got: 1701
+[11:37:30] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wreck_hermit_hurt Expected: 1688 Got: 1702
+[11:37:30] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wreck_hermit_death Expected: 1689 Got: 1703
+[11:37:30] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wreck_hermit_claw Expected: 1690 Got: 1704
+[11:37:32] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:${QA_WORKSPACE}/qa-taiga-immersion/runtime-20261223-113704/libraries/net/minecraft/server/1.20.1-20230612.114412/server-1.20.1-20230612.114412-srg.jar%23105!/assets/.mcassetsroot' uses unexpected schema
+[11:37:32] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:${QA_WORKSPACE}/qa-taiga-immersion/runtime-20261223-113704/libraries/net/minecraft/server/1.20.1-20230612.114412/server-1.20.1-20230612.114412-srg.jar%23105!/data/.mcassetsroot' uses unexpected schema
+[11:37:32] [main/WARN] [minecraft/Pack]: Missing metadata in pack mod:riftwild275qa
+[11:37:32] [main/WARN] [minecraft/MinecraftServer]: Missing data pack mod:riftwild275qa
+[11:37:34] [main/INFO] [minecraft/RecipeManager]: Loaded 7 recipes
+[11:37:34] [main/INFO] [minecraft/AdvancementList]: Loaded 1421 advancements
+[11:37:36] [Server thread/INFO] [minecraft/DedicatedServer]: Starting minecraft server version 1.20.1
+[11:37:36] [Server thread/INFO] [minecraft/DedicatedServer]: Loading properties
+[11:37:36] [Server thread/INFO] [minecraft/DedicatedServer]: Default game type: SURVIVAL
+[11:37:36] [Server thread/INFO] [minecraft/MinecraftServer]: Generating keypair
+[11:37:36] [Server thread/INFO] [minecraft/DedicatedServer]: Starting Minecraft server on 127.0.0.1:25731
+[11:37:37] [Server thread/INFO] [minecraft/ServerConnectionListener]: Using epoll channel type
+[11:37:37] [Server thread/WARN] [io.ne.ut.in.MacAddressUtil/]: Failed to find a usable hardware address from the network interfaces; using random bytes: 17:8c:41:c1:35:b1:f1:ae
+[11:37:37] [Server thread/WARN] [minecraft/DedicatedServer]: **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[11:37:37] [Server thread/WARN] [minecraft/DedicatedServer]: The server will make no attempt to authenticate usernames. Beware.
+[11:37:37] [Server thread/WARN] [minecraft/DedicatedServer]: While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
+[11:37:37] [Server thread/WARN] [minecraft/DedicatedServer]: To change this, set "online-mode" to "true" in the server.properties file.
+[11:37:37] [Server thread/INFO] [de.ri.wo.LocalUndergroundBiomes/]: Riftstrata local underground biome scope attached to vanilla Overworld
+[11:37:37] [Server thread/INFO] [minecraft/DedicatedServer]: Preparing level "Wild275Synthetic"
+[11:37:46] [Server thread/INFO] [minecraft/MinecraftServer]: Preparing start region for dimension minecraft:overworld
+[11:37:56] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[11:37:56] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[11:37:56] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[11:37:56] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[11:37:56] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[11:37:56] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[11:37:56] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[11:37:56] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[11:37:56] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[11:37:56] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[11:37:56] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[11:37:56] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[11:37:56] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[11:37:56] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[11:37:56] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[11:37:56] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[11:37:56] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[11:37:56] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[11:37:56] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[11:37:56] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[11:37:56] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[11:37:57] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[11:37:58] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[11:37:58] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[11:37:58] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[11:37:59] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[11:37:59] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[11:38:00] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[11:38:02] [Server thread/INFO] [minecraft/LoggerChunkProgressListener]: Time elapsed: 15590 ms
+[11:38:02] [Server thread/INFO] [minecraft/DedicatedServer]: Done (25.363s)! For help, type "help"
+[11:38:02] [LanServerPinger #1/WARN] [minecraft/LanServerPinger]: LanServerPinger: Network is unreachable
+[11:38:02] [Server thread/INFO] [ne.mi.se.pe.PermissionAPI/]: Successfully initialized permission handler forge:default_handler
+WILD275_NATIVE TAIGA292 CONTROLLED_COPY_DAYLIGHT_RESTORE old=false new=true preservedDayTime=18000 preservedGameTime=11540
+[11:38:03] [Server thread/INFO] [minecraft/PlayerList]: TaigaSceneNative[embedded] logged in with entity id 148 at (-9.5, 96.0, 8.5)
+[11:38:04] [Server thread/INFO] [minecraft/MinecraftServer]: TaigaSceneNative joined the game
+WILD275_NATIVE TAIGA292 START seed=2029 ordinaryRules=true actualPlayer=ce9189da-bbba-4d68-a48d-ad2c19030301 placementOnlyOnce=true nearOriginalM1=true
+[11:38:07] [Server thread/INFO] [minecraft/MinecraftServer]: TaigaSceneNative has made the advancement [Suit Up]
+[11:38:10] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 2180ms or 43 ticks behind
+WILD275_NATIVE TAIGA292 ACTUAL_JOIN id=riftstrata:mimic uuid=d6134221-62af-4e66-a94f-ec82a226f609 loaded=DISK originalProof=true pos=(-1434.5, 71.0, 742.5)
+WILD275_NATIVE TAIGA292 ACTUAL_JOIN id=riftstrata:wendigo uuid=1bb7f142-79ff-469c-9645-13db6fa2fa45 loaded=DISK originalProof=true pos=(-1411.3139083400654, 70.0, 742.5000025747784)
+WILD275_NATIVE TAIGA292 REAL_ANIMAL_SOUND key=minecraft:entity.fox.ambient exactSource=minecraft:fox:0f7cb0d9-f5bd-4277-b011-d169c4a336ec pos=(-1444.0028096450926, 71.0, 735.8718463488841) nearMimicDistances=[d6134221-62af-4e66-a94f-ec82a226f609:11.59] g=11605 notClientAudio=true
+WILD275_NATIVE TAIGA292 REAL_ANIMAL_SOUND key=minecraft:entity.fox.ambient exactSource=minecraft:fox:081e6080-bb97-47f0-844a-699c7b88291b pos=(-1446.624707859922, 71.0, 733.4369263253514) nearMimicDistances=[d6134221-62af-4e66-a94f-ec82a226f609:15.14] g=11618 notClientAudio=true
+WILD275_NATIVE TAIGA292 ACTUAL_NATURAL_START_SUPPORT pos=(-1441.5, 71.0, 742.5) block=Block{minecraft:grass_block}[snowy=false] actualBiome=Optional[ResourceKey[minecraft:worldgen/biome / minecraft:taiga]]
+WILD275_NATIVE TAIGA292 TICKING uuid=d6134221-62af-4e66-a94f-ec82a226f609 type=riftstrata:mimic origin=DISK original=true pos=(-1434.5, 71.0, 742.5) hp=17.0 nativeAge=56 noAI=false
+WILD275_NATIVE TAIGA292 ACTUAL_STATE id=riftstrata:mimic uuid=d6134221-62af-4e66-a94f-ec82a226f609 targetPlayer old=null now=false loc=(-1434.5, 71.0, 742.5) g=11641
+WILD275_NATIVE TAIGA292 ACTUAL_STATE id=riftstrata:mimic uuid=d6134221-62af-4e66-a94f-ec82a226f609 form old=null now=0 loc=(-1434.5, 71.0, 742.5) g=11641
+WILD275_NATIVE TAIGA292 ACTUAL_STATE id=riftstrata:mimic uuid=d6134221-62af-4e66-a94f-ec82a226f609 heardActual old=null now=null loc=(-1434.5, 71.0, 742.5) g=11641
+WILD275_NATIVE TAIGA292 ACTUAL_STATE id=riftstrata:mimic uuid=d6134221-62af-4e66-a94f-ec82a226f609 opening old=null now=null loc=(-1434.5, 71.0, 742.5) g=11641
+WILD275_NATIVE TAIGA292 ACTUAL_STATE id=riftstrata:mimic uuid=d6134221-62af-4e66-a94f-ec82a226f609 extraStep old=null now=false loc=(-1434.5, 71.0, 742.5) g=11641
+WILD275_NATIVE TAIGA292 ACTUAL_STATE id=riftstrata:mimic uuid=d6134221-62af-4e66-a94f-ec82a226f609 sheepReply old=null now=false loc=(-1434.5, 71.0, 742.5) g=11641
+WILD275_NATIVE TAIGA292 MOD_SERVER_SOUND key=riftstrata:night.mimic.echo_step exactSource=riftstrata:mimic:d6134221-62af-4e66-a94f-ec82a226f609 pos=(-1435.6238037074877, 71.0, 743.6227126186408) nearMimicDistances=[d6134221-62af-4e66-a94f-ec82a226f609:0.00] g=11673 notClientAudio=true
+WILD275_NATIVE TAIGA292 ACTUAL_STATE id=riftstrata:mimic uuid=d6134221-62af-4e66-a94f-ec82a226f609 form old=0 now=1 loc=(-1435.6733340841445, 71.0, 743.6720877901303) g=11673
+WILD275_NATIVE TAIGA292 ACTUAL_STATE id=riftstrata:mimic uuid=d6134221-62af-4e66-a94f-ec82a226f609 realPlayerStepAccepted old=null now=true loc=(-1435.6733340841445, 71.0, 743.6720877901303) g=11673
+WILD275_NATIVE TAIGA292 ACTUAL_STATE id=riftstrata:mimic uuid=d6134221-62af-4e66-a94f-ec82a226f609 opening old=null now=STEP loc=(-1435.6733340841445, 71.0, 743.6720877901303) g=11673
+WILD275_NATIVE TAIGA292 ACTUAL_STATE id=riftstrata:mimic uuid=d6134221-62af-4e66-a94f-ec82a226f609 form old=1 now=0 loc=(-1435.6817646006327, 71.0, 743.7027001416928) g=11685
+WILD275_NATIVE TAIGA292 ACTUAL_STATE id=riftstrata:mimic uuid=d6134221-62af-4e66-a94f-ec82a226f609 opening old=STEP now=null loc=(-1435.6817646006327, 71.0, 743.7027001416928) g=11685
+WILD275_NATIVE TAIGA292 TICKING uuid=1bb7f142-79ff-469c-9645-13db6fa2fa45 type=riftstrata:wendigo origin=DISK original=true pos=(-1411.3139083400654, 70.0, 742.5000025747784) hp=26.0 nativeAge=1 noAI=false
+WILD275_NATIVE TAIGA292 ACTUAL_STATE id=riftstrata:wendigo uuid=1bb7f142-79ff-469c-9645-13db6fa2fa45 targetPlayer old=null now=false loc=(-1411.3139083400654, 70.0, 742.5000025747784) g=11729
+WILD275_NATIVE TAIGA292 ACTUAL_STATE id=riftstrata:wendigo uuid=1bb7f142-79ff-469c-9645-13db6fa2fa45 treeTrace old=null now=Optional.empty loc=(-1411.3139083400654, 70.0, 742.5000025747784) g=11729
+WILD275_NATIVE TAIGA292 ACTUAL_STATE id=riftstrata:wendigo uuid=1bb7f142-79ff-469c-9645-13db6fa2fa45 boneTrace old=null now=Optional.empty loc=(-1411.3139083400654, 70.0, 742.5000025747784) g=11729
+WILD275_NATIVE TAIGA292 REAL_ANIMAL_SOUND key=minecraft:entity.sheep.hurt exactSource=unresolved pos=(-1421.671567963978, 71.0, 697.2132790903365) nearMimicDistances=[d6134221-62af-4e66-a94f-ec82a226f609:48.55] g=11731 notClientAudio=true
+WILD275_NATIVE TAIGA292 ACTUAL_JOIN id=riftstrata:mimic uuid=7b217a86-7d78-490d-bee8-0aba7aed04d3 loaded=DISK originalProof=true pos=(-1429.8354835277933, 79.0, 824.9449640493773)
+WILD275_NATIVE TAIGA292 REAL_ANIMAL_SOUND key=minecraft:entity.fox.sniff exactSource=minecraft:fox:d08a5a07-b54c-4a0a-9ba3-1defdc3264ea pos=(-1422.8623190420376, 71.0, 716.3543609574061) nearMimicDistances=[7b217a86-7d78-490d-bee8-0aba7aed04d3:109.11, d6134221-62af-4e66-a94f-ec82a226f609:30.20] g=11739 notClientAudio=true
+WILD275_NATIVE TAIGA292 REAL_ANIMAL_SOUND key=minecraft:entity.sheep.step exactSource=unresolved pos=(-1419.9713691792372, 71.0, 698.7168292653661) nearMimicDistances=[7b217a86-7d78-490d-bee8-0aba7aed04d3:126.87, d6134221-62af-4e66-a94f-ec82a226f609:47.65] g=11740 notClientAudio=true
+WILD275_NATIVE TAIGA292 REAL_ANIMAL_SOUND key=minecraft:entity.fox.ambient exactSource=minecraft:fox:e2c17887-71c7-408d-a9c1-c242570af22c pos=(-1423.572964904875, 71.0, 713.5050107576058) nearMimicDistances=[7b217a86-7d78-490d-bee8-0aba7aed04d3:111.90, d6134221-62af-4e66-a94f-ec82a226f609:32.53] g=11743 notClientAudio=true
+WILD275_NATIVE TAIGA292 REAL_ANIMAL_SOUND key=minecraft:entity.fox.ambient exactSource=minecraft:fox:0f7cb0d9-f5bd-4277-b011-d169c4a336ec pos=(-1452.699999988079, 72.0, 723.8287344652302) nearMimicDistances=[7b217a86-7d78-490d-bee8-0aba7aed04d3:103.91, d6134221-62af-4e66-a94f-ec82a226f609:26.18] g=11744 notClientAudio=true
+WILD275_NATIVE TAIGA292 REAL_ANIMAL_SOUND key=minecraft:entity.fox.sniff exactSource=minecraft:fox:d08a5a07-b54c-4a0a-9ba3-1defdc3264ea pos=(-1423.760110461442, 71.0, 715.2978218217584) nearMimicDistances=[7b217a86-7d78-490d-bee8-0aba7aed04d3:110.11, d6134221-62af-4e66-a94f-ec82a226f609:30.81] g=11744 notClientAudio=true
+WILD275_NATIVE TAIGA292 REAL_ANIMAL_SOUND key=minecraft:entity.fox.sniff exactSource=minecraft:fox:e2c17887-71c7-408d-a9c1-c242570af22c pos=(-1423.948662330199, 71.0, 713.0915774187898) nearMimicDistances=[7b217a86-7d78-490d-bee8-0aba7aed04d3:112.29, d6134221-62af-4e66-a94f-ec82a226f609:32.78] g=11745 notClientAudio=true
+WILD275_NATIVE TAIGA292 REAL_ANIMAL_SOUND key=minecraft:entity.fox.sniff exactSource=minecraft:fox:e2c17887-71c7-408d-a9c1-c242570af22c pos=(-1424.20853282663, 71.0, 712.6102777447419) nearMimicDistances=[7b217a86-7d78-490d-bee8-0aba7aed04d3:112.76, d6134221-62af-4e66-a94f-ec82a226f609:33.14] g=11747 notClientAudio=true
+WILD275_NATIVE TAIGA292 REAL_ANIMAL_SOUND key=minecraft:entity.chicken.ambient exactSource=minecraft:chicken:e06df876-391f-4e6b-8220-59884feec9f7 pos=(-1388.7144417952675, 68.0, 753.2855582047326) nearMimicDistances=[7b217a86-7d78-490d-bee8-0aba7aed04d3:83.35, d6134221-62af-4e66-a94f-ec82a226f609:48.03] g=11750 notClientAudio=true
+WILD275_NATIVE TAIGA292 REAL_ANIMAL_SOUND key=minecraft:entity.fox.sniff exactSource=minecraft:fox:e2c17887-71c7-408d-a9c1-c242570af22c pos=(-1424.641178903848, 71.0, 711.6006203112761) nearMimicDistances=[7b217a86-7d78-490d-bee8-0aba7aed04d3:113.74, d6134221-62af-4e66-a94f-ec82a226f609:33.95] g=11751 notClientAudio=true
+WILD275_NATIVE TAIGA292 REAL_ANIMAL_SOUND key=minecraft:entity.sheep.death exactSource=minecraft:sheep:8ddc623a-55e6-46cb-9d90-7ad56356bfb7 pos=(-1420.550000011921, 71.0, 698.8924570788143) nearMimicDistances=[7b217a86-7d78-490d-bee8-0aba7aed04d3:126.65, d6134221-62af-4e66-a94f-ec82a226f609:47.30] g=11751 notClientAudio=true
+WILD275_NATIVE TAIGA292 REAL_ANIMAL_SOUND key=minecraft:entity.sheep.death exactSource=minecraft:sheep:a9633a43-c7a7-46d7-849d-b780112fe954 pos=(-1422.5382558857712, 71.0, 698.1787491679119) nearMimicDistances=[7b217a86-7d78-490d-bee8-0aba7aed04d3:127.23, d6134221-62af-4e66-a94f-ec82a226f609:47.38] g=11752 notClientAudio=true
+WILD275_NATIVE TAIGA292 REAL_ANIMAL_SOUND key=minecraft:entity.fox.sniff exactSource=minecraft:fox:d08a5a07-b54c-4a0a-9ba3-1defdc3264ea pos=(-1425.6462952704387, 71.0, 713.7094307602675) nearMimicDistances=[7b217a86-7d78-490d-bee8-0aba7aed04d3:111.60, d6134221-62af-4e66-a94f-ec82a226f609:31.63] g=11753 notClientAudio=true
+WILD275_NATIVE TAIGA292 REAL_ANIMAL_SOUND key=minecraft:entity.pig.ambient exactSource=minecraft:pig:cf804f28-d57b-4b1c-b2ec-a6dc9144d79e pos=(-1399.5152911265236, 69.0, 703.9071064043749) nearMimicDistances=[7b217a86-7d78-490d-bee8-0aba7aed04d3:125.18, d6134221-62af-4e66-a94f-ec82a226f609:53.81] g=11757 notClientAudio=true
+WILD275_NATIVE TAIGA292 REAL_ANIMAL_SOUND key=minecraft:entity.pig.ambient exactSource=minecraft:pig:b582ad44-ab56-48f6-ba2a-b7ad3e0f5eb3 pos=(-1444.0, 72.0, 696.0) nearMimicDistances=[7b217a86-7d78-490d-bee8-0aba7aed04d3:129.91, d6134221-62af-4e66-a94f-ec82a226f609:48.43] g=11757 notClientAudio=true
+WILD275_NATIVE TAIGA292 REAL_ANIMAL_SOUND key=minecraft:entity.sheep.step exactSource=minecraft:sheep:8ddc623a-55e6-46cb-9d90-7ad56356bfb7 pos=(-1420.550000011921, 71.0, 700.5799012400336) nearMimicDistances=[7b217a86-7d78-490d-bee8-0aba7aed04d3:124.97, d6134221-62af-4e66-a94f-ec82a226f609:45.70] g=11760 notClientAudio=true
+WILD275_NATIVE TAIGA292 REAL_ANIMAL_SOUND key=minecraft:entity.sheep.step exactSource=minecraft:sheep:a9633a43-c7a7-46d7-849d-b780112fe954 pos=(-1422.449999988079, 71.0, 699.8773511880339) nearMimicDistances=[7b217a86-7d78-490d-bee8-0aba7aed04d3:125.54, d6134221-62af-4e66-a94f-ec82a226f609:45.78] g=11761 notClientAudio=true
+WILD275_NATIVE TAIGA292 REAL_ANIMAL_SOUND key=minecraft:entity.pig.ambient exactSource=unresolved pos=(-1400.262767441963, 69.0, 705.4272912763447) nearMimicDistances=[7b217a86-7d78-490d-bee8-0aba7aed04d3:123.53, d6134221-62af-4e66-a94f-ec82a226f609:52.19] g=11762 notClientAudio=true
+WILD275_NATIVE TAIGA292 REAL_ANIMAL_SOUND key=minecraft:entity.pig.ambient exactSource=unresolved pos=(-1401.2023590201095, 69.0, 704.8692233108499) nearMimicDistances=[7b217a86-7d78-490d-bee8-0aba7aed04d3:123.85, d6134221-62af-4e66-a94f-ec82a226f609:51.97] g=11763 notClientAudio=true
+WILD275_NATIVE TAIGA292 REAL_ANIMAL_SOUND key=minecraft:entity.pig.ambient exactSource=minecraft:pig:5f0e5887-0ae9-407f-b37e-8e3dd7c62d19 pos=(-1398.4019116981576, 69.0, 705.2084695279865) nearMimicDistances=[7b217a86-7d78-490d-bee8-0aba7aed04d3:124.20, d6134221-62af-4e66-a94f-ec82a226f609:53.62] g=11763 notClientAudio=true
+WILD275_NATIVE TAIGA292 REAL_ANIMAL_SOUND key=minecraft:entity.sheep.ambient exactSource=unresolved pos=(-1419.0, 71.0, 699.0) nearMimicDistances=[7b217a86-7d78-490d-bee8-0aba7aed04d3:126.66, d6134221-62af-4e66-a94f-ec82a226f609:47.71] g=11765 notClientAudio=true
+WILD275_NATIVE TAIGA292 REAL_ANIMAL_SOUND key=minecraft:entity.sheep.hurt exactSource=unresolved pos=(-1419.0, 71.0, 699.0) nearMimicDistances=[7b217a86-7d78-490d-bee8-0aba7aed04d3:126.66, d6134221-62af-4e66-a94f-ec82a226f609:47.71] g=11769 notClientAudio=true
+WILD275_NATIVE TAIGA292 REAL_ANIMAL_SOUND key=minecraft:entity.pig.ambient exactSource=minecraft:pig:b304089e-8ca2-408a-a2a6-c4fd1df889f8 pos=(-1448.4648170396497, 72.0, 696.5303436852329) nearMimicDistances=[7b217a86-7d78-490d-bee8-0aba7aed04d3:129.95, d6134221-62af-4e66-a94f-ec82a226f609:48.88] g=11769 notClientAudio=true
+WILD275_NATIVE TAIGA292 REAL_ANIMAL_SOUND key=minecraft:entity.fox.sniff exactSource=minecraft:fox:d08a5a07-b54c-4a0a-9ba3-1defdc3264ea pos=(-1428.1712690065976, 72.0, 711.821236695495) nearMimicDistances=[7b217a86-7d78-490d-bee8-0aba7aed04d3:113.35, d6134221-62af-4e66-a94f-ec82a226f609:32.77] g=11774 notClientAudio=true
+WILD275_NATIVE TAIGA292 REAL_ANIMAL_SOUND key=minecraft:entity.pig.step exactSource=minecraft:pig:b304089e-8ca2-408a-a2a6-c4fd1df889f8 pos=(-1447.558804836082, 72.0, 696.5184937990261) nearMimicDistances=[7b217a86-7d78-490d-bee8-0aba7aed04d3:129.83, d6134221-62af-4e66-a94f-ec82a226f609:48.67] g=11775 notClientAudio=true
+WILD275_NATIVE TAIGA292 REAL_ANIMAL_SOUND key=minecraft:entity.fox.sniff exactSource=minecraft:fox:d08a5a07-b54c-4a0a-9ba3-1defdc3264ea pos=(-1429.1627444846745, 72.0, 710.8678541607155) nearMimicDistances=[7b217a86-7d78-490d-bee8-0aba7aed04d3:114.29, d6134221-62af-4e66-a94f-ec82a226f609:33.49] g=11779 notClientAudio=true
+WILD275_NATIVE TAIGA292 REAL_ANIMAL_SOUND key=minecraft:entity.sheep.hurt exactSource=minecraft:sheep:2c21bf89-b7e2-452c-a150-b7fcd65180b2 pos=(-1418.9346391648314, 71.0, 700.3235362718359) nearMimicDistances=[7b217a86-7d78-490d-bee8-0aba7aed04d3:125.35, d6134221-62af-4e66-a94f-ec82a226f609:46.50] g=11780 notClientAudio=true
+WILD275_NATIVE TAIGA292 ACTUAL_STATE id=riftstrata:mimic uuid=d6134221-62af-4e66-a94f-ec82a226f609 form old=0 now=1 loc=(-1435.6817646006327, 71.0, 743.7027001416928) g=11785
+WILD275_NATIVE TAIGA292 REAL_ANIMAL_SOUND key=minecraft:entity.pig.step exactSource=unresolved pos=(-1400.479474788952, 69.0, 704.4033881301168) nearMimicDistances=[7b217a86-7d78-490d-bee8-0aba7aed04d3:124.47, d6134221-62af-4e66-a94f-ec82a226f609:52.80] g=11786 notClientAudio=true
+WILD275_NATIVE TAIGA292 REAL_ANIMAL_SOUND key=minecraft:entity.pig.step exactSource=minecraft:pig:b304089e-8ca2-408a-a2a6-c4fd1df889f8 pos=(-1446.3879204147902, 72.0, 697.5733809997384) nearMimicDistances=[7b217a86-7d78-490d-bee8-0aba7aed04d3:128.63, d6134221-62af-4e66-a94f-ec82a226f609:47.37] g=11788 notClientAudio=true
+WILD275_NATIVE TAIGA292 REAL_ANIMAL_SOUND key=minecraft:entity.sheep.death exactSource=minecraft:sheep:554d0832-62f1-4bfc-a54c-927bbc47e1f8 pos=(-1418.4618474613007, 71.0, 699.1457718700568) nearMimicDistances=[7b217a86-7d78-490d-bee8-0aba7aed04d3:126.57, d6134221-62af-4e66-a94f-ec82a226f609:47.77] g=11789 notClientAudio=true
+WILD275_NATIVE TAIGA292 REAL_ANIMAL_SOUND key=minecraft:entity.sheep.step exactSource=minecraft:sheep:2c21bf89-b7e2-452c-a150-b7fcd65180b2 pos=(-1418.5005443764053, 71.0, 701.2935468970217) nearMimicDistances=[7b217a86-7d78-490d-bee8-0aba7aed04d3:124.43, d6134221-62af-4e66-a94f-ec82a226f609:45.76] g=11795 notClientAudio=true
+WILD275_NATIVE TAIGA292 REAL_ANIMAL_SOUND key=minecraft:entity.sheep.step exactSource=minecraft:sheep:554d0832-62f1-4bfc-a54c-927bbc47e1f8 pos=(-1418.449999988079, 71.0, 697.3657484874443) nearMimicDistances=[7b217a86-7d78-490d-bee8-0aba7aed04d3:128.34, d6134221-62af-4e66-a94f-ec82a226f609:49.44] g=11798 notClientAudio=true
+WILD275_NATIVE TAIGA292 REAL_ANIMAL_SOUND key=minecraft:entity.fox.ambient exactSource=minecraft:fox:081e6080-bb97-47f0-844a-699c7b88291b pos=(-1444.4999915937358, 71.0, 728.0708582159632) nearMimicDistances=[7b217a86-7d78-490d-bee8-0aba7aed04d3:98.30, d6134221-62af-4e66-a94f-ec82a226f609:17.95] g=11799 notClientAudio=true
+WILD275_NATIVE TAIGA292 REAL_ANIMAL_SOUND key=minecraft:entity.sheep.death exactSource=minecraft:sheep:2c21bf89-b7e2-452c-a150-b7fcd65180b2 pos=(-1418.4643274534283, 71.0, 702.0844464786126) nearMimicDistances=[7b217a86-7d78-490d-bee8-0aba7aed04d3:123.64, d6134221-62af-4e66-a94f-ec82a226f609:45.04] g=11800 notClientAudio=true
+WILD275_NATIVE TAIGA292 REAL_ANIMAL_SOUND key=minecraft:entity.sheep.step exactSource=minecraft:sheep:554d0832-62f1-4bfc-a54c-927bbc47e1f8 pos=(-1418.449999988079, 71.0, 697.2219220815559) nearMimicDistances=[7b217a86-7d78-490d-bee8-0aba7aed04d3:128.48, d6134221-62af-4e66-a94f-ec82a226f609:49.57] g=11800 notClientAudio=true
+WILD275_NATIVE TAIGA292 REAL_ANIMAL_SOUND key=minecraft:entity.pig.step exactSource=minecraft:pig:b304089e-8ca2-408a-a2a6-c4fd1df889f8 pos=(-1444.6934534411812, 72.0, 697.4845518182575) nearMimicDistances=[7b217a86-7d78-490d-bee8-0aba7aed04d3:128.51, d6134221-62af-4e66-a94f-ec82a226f609:47.10] g=11801 notClientAudio=true
+WILD275_NATIVE TAIGA292 REAL_ANIMAL_SOUND key=minecraft:entity.pig.ambient exactSource=minecraft:pig:8ab51211-b7f1-4c7e-96f2-073210b4ede5 pos=(-1447.0, 72.0, 700.0) nearMimicDistances=[7b217a86-7d78-490d-bee8-0aba7aed04d3:126.31, d6134221-62af-4e66-a94f-ec82a226f609:45.16] g=11802 notClientAudio=true
+WILD275_NATIVE TAIGA292 REAL_ANIMAL_SOUND key=minecraft:entity.pig.step exactSource=unresolved pos=(-1399.2999349849717, 69.0, 704.610502559016) nearMimicDistances=[7b217a86-7d78-490d-bee8-0aba7aed04d3:124.55, d6134221-62af-4e66-a94f-ec82a226f609:53.44] g=11803 notClientAudio=true
+WILD275_NATIVE TAIGA292 REAL_ANIMAL_SOUND key=minecraft:entity.pig.step exactSource=unresolved pos=(-1399.9802515319811, 69.0, 703.7945441636948) nearMimicDistances=[7b217a86-7d78-490d-bee8-0aba7aed04d3:125.17, d6134221-62af-4e66-a94f-ec82a226f609:53.58] g=11807 notClientAudio=true
+WILD275_NATIVE TAIGA292 REAL_ANIMAL_SOUND key=minecraft:entity.sheep.step exactSource=minecraft:sheep:2c21bf89-b7e2-452c-a150-b7fcd65180b2 pos=(-1417.7074566401477, 71.0, 702.5500000119209) nearMimicDistances=[7b217a86-7d78-490d-bee8-0aba7aed04d3:123.25, d6134221-62af-4e66-a94f-ec82a226f609:44.91] g=11809 notClientAudio=true
+WILD275_NATIVE TAIGA292 REAL_ANIMAL_SOUND key=minecraft:entity.pig.step exactSource=minecraft:pig:b304089e-8ca2-408a-a2a6-c4fd1df889f8 pos=(-1443.0715491062351, 72.0, 697.7923652903125) nearMimicDistances=[7b217a86-7d78-490d-bee8-0aba7aed04d3:128.03, d6134221-62af-4e66-a94f-ec82a226f609:46.51] g=11814 notClientAudio=true
+WILD275_NATIVE TAIGA292 REAL_ANIMAL_SOUND key=minecraft:entity.pig.step exactSource=unresolved pos=(-1398.212764784213, 69.0, 703.2638629242206) nearMimicDistances=[7b217a86-7d78-490d-bee8-0aba7aed04d3:126.12, d6134221-62af-4e66-a94f-ec82a226f609:55.17] g=11815 notClientAudio=true
+WILD275_NATIVE TAIGA292 REAL_ANIMAL_SOUND key=minecraft:entity.fox.ambient exactSource=unresolved pos=(-1432.5585865719477, 71.0, 707.1140536498007) nearMimicDistances=[7b217a86-7d78-490d-bee8-0aba7aed04d3:118.13, d6134221-62af-4e66-a94f-ec82a226f609:36.72] g=11817 notClientAudio=true
+WILD275_NATIVE TAIGA292 REAL_ANIMAL_SOUND key=minecraft:entity.pig.step exactSource=unresolved pos=(-1398.673799738965, 69.0, 702.6712901418033) nearMimicDistances=[7b217a86-7d78-490d-bee8-0aba7aed04d3:126.58, d6134221-62af-4e66-a94f-ec82a226f609:55.29] g=11821 notClientAudio=true
+WILD275_NATIVE TAIGA292 ACTUAL_STATE id=riftstrata:mimic uuid=d6134221-62af-4e66-a94f-ec82a226f609 form old=1 now=2 loc=(-1435.6817646006327, 71.0, 743.7027001416928) g=11825
+WILD275_NATIVE TAIGA292 REAL_ANIMAL_SOUND key=minecraft:entity.pig.step exactSource=unresolved pos=(-1397.0894443786465, 69.0, 702.0720898223607) nearMimicDistances=[7b217a86-7d78-490d-bee8-0aba7aed04d3:127.55, d6134221-62af-4e66-a94f-ec82a226f609:56.80] g=11827 notClientAudio=true
+WILD275_NATIVE TAIGA292 REAL_ANIMAL_SOUND key=minecraft:entity.pig.step exactSource=unresolved pos=(-1397.1557261688447, 69.0, 702.5050915472428) nearMimicDistances=[7b217a86-7d78-490d-bee8-0aba7aed04d3:127.12, d6134221-62af-4e66-a94f-ec82a226f609:56.44] g=11834 notClientAudio=true
+WILD275_NATIVE TAIGA292 REAL_ANIMAL_SOUND key=minecraft:entity.pig.step exactSource=unresolved pos=(-1395.7114093359407, 69.0, 701.4270806306032) nearMimicDistances=[7b217a86-7d78-490d-bee8-0aba7aed04d3:128.53, d6134221-62af-4e66-a94f-ec82a226f609:58.21] g=11839 notClientAudio=true
+WILD275_NATIVE TAIGA292 REAL_ANIMAL_SOUND key=minecraft:entity.pig.step exactSource=minecraft:pig:8ab51211-b7f1-4c7e-96f2-073210b4ede5 pos=(-1448.0678483975933, 72.0, 699.0109262356415) nearMimicDistances=[7b217a86-7d78-490d-bee8-0aba7aed04d3:127.44, d6134221-62af-4e66-a94f-ec82a226f609:46.39] g=11841 notClientAudio=true
+WILD275_NATIVE TAIGA292 REAL_ANIMAL_SOUND key=minecraft:entity.chicken.step exactSource=minecraft:chicken:e06df876-391f-4e6b-8220-59884feec9f7 pos=(-1387.0930524769876, 69.0, 753.5074371109979) nearMimicDistances=[7b217a86-7d78-490d-bee8-0aba7aed04d3:83.85, d6134221-62af-4e66-a94f-ec82a226f609:49.61] g=11843 notClientAudio=true
+WILD275_NATIVE TAIGA292 REAL_ANIMAL_SOUND key=minecraft:entity.pig.step exactSource=minecraft:pig:cf804f28-d57b-4b1c-b2ec-a6dc9144d79e pos=(-1395.7349567672534, 69.0, 701.8001076976368) nearMimicDistances=[7b217a86-7d78-490d-bee8-0aba7aed04d3:128.17, d6134221-62af-4e66-a94f-ec82a226f609:57.93] g=11848 notClientAudio=true
+WILD275_NATIVE TAIGA292 MOD_SERVER_SOUND key=riftstrata:night.mimic.voice_crack exactSource=riftstrata:mimic:d6134221-62af-4e66-a94f-ec82a226f609 pos=(-1435.6817646006327, 71.0, 743.7027001416928) nearMimicDistances=[7b217a86-7d78-490d-bee8-0aba7aed04d3:81.84, d6134221-62af-4e66-a94f-ec82a226f609:0.00] g=11849 notClientAudio=true
+WILD275_NATIVE TAIGA292 ACTUAL_STATE id=riftstrata:mimic uuid=d6134221-62af-4e66-a94f-ec82a226f609 targetPlayer old=false now=true loc=(-1435.6817646006327, 71.0, 743.7027001416928) g=11849
+WILD275_NATIVE TAIGA292 ACTUAL_STATE id=riftstrata:mimic uuid=d6134221-62af-4e66-a94f-ec82a226f609 form old=2 now=3 loc=(-1435.6817646006327, 71.0, 743.7027001416928) g=11849
+WILD275_NATIVE TAIGA292 REAL_ANIMAL_SOUND key=minecraft:entity.pig.step exactSource=minecraft:pig:7b02d9ea-bea0-4089-a4ab-6a8131ed8761 pos=(-1394.1211455559514, 69.0, 701.3161388999204) nearMimicDistances=[7b217a86-7d78-490d-bee8-0aba7aed04d3:129.07, d6134221-62af-4e66-a94f-ec82a226f609:59.40] g=11851 notClientAudio=true
+WILD275_NATIVE TAIGA292 REAL_ANIMAL_SOUND key=minecraft:entity.pig.step exactSource=minecraft:pig:8ab51211-b7f1-4c7e-96f2-073210b4ede5 pos=(-1449.2812383242135, 72.0, 697.7447694845177) nearMimicDistances=[7b217a86-7d78-490d-bee8-0aba7aed04d3:128.87, d6134221-62af-4e66-a94f-ec82a226f609:47.94] g=11854 notClientAudio=true
+WILD275_NATIVE TAIGA292 REAL_ANIMAL_SOUND key=minecraft:entity.pig.step exactSource=unresolved pos=(-1394.3510503737616, 69.0, 701.5158335035094) nearMimicDistances=[7b217a86-7d78-490d-bee8-0aba7aed04d3:128.82, d6134221-62af-4e66-a94f-ec82a226f609:59.09] g=11860 notClientAudio=true
+WILD275_NATIVE TAIGA292 REAL_ANIMAL_SOUND key=minecraft:entity.chicken.step exactSource=minecraft:chicken:e06df876-391f-4e6b-8220-59884feec9f7 pos=(-1384.6968475161336, 70.0, 753.5022451580971) nearMimicDistances=[7b217a86-7d78-490d-bee8-0aba7aed04d3:84.99, d6134221-62af-4e66-a94f-ec82a226f609:51.93] g=11865 notClientAudio=true
+[11:38:28] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 3530ms or 70 ticks behind
+WILD275_NATIVE TAIGA292 REAL_ANIMAL_SOUND key=minecraft:entity.pig.step exactSource=minecraft:pig:8ab51211-b7f1-4c7e-96f2-073210b4ede5 pos=(-1450.6123078295666, 72.0, 696.8753249401894) nearMimicDistances=[7b217a86-7d78-490d-bee8-0aba7aed04d3:129.93, d6134221-62af-4e66-a94f-ec82a226f609:49.16] g=11866 notClientAudio=true
+WILD275_NATIVE TAIGA292 REAL_ANIMAL_SOUND key=minecraft:entity.pig.step exactSource=minecraft:pig:7b02d9ea-bea0-4089-a4ab-6a8131ed8761 pos=(-1393.1874038596898, 68.0, 700.2104167317821) nearMimicDistances=[7b217a86-7d78-490d-bee8-0aba7aed04d3:130.47, d6134221-62af-4e66-a94f-ec82a226f609:60.88] g=11867 notClientAudio=true
+WILD275_NATIVE TAIGA292 REAL_ANIMAL_SOUND key=minecraft:entity.pig.step exactSource=unresolved pos=(-1392.6059276495014, 69.0, 701.4902384534994) nearMimicDistances=[7b217a86-7d78-490d-bee8-0aba7aed04d3:129.33, d6134221-62af-4e66-a94f-ec82a226f609:60.34] g=11873 notClientAudio=true
+WILD275_NATIVE TAIGA292 REAL_ANIMAL_SOUND key=minecraft:entity.pig.step exactSource=minecraft:pig:8ab51211-b7f1-4c7e-96f2-073210b4ede5 pos=(-1452.1995425714056, 72.0, 696.5907069709604) nearMimicDistances=[7b217a86-7d78-490d-bee8-0aba7aed04d3:130.48, d6134221-62af-4e66-a94f-ec82a226f609:49.93] g=11878 notClientAudio=true
+WILD275_NATIVE TAIGA292 REAL_ANIMAL_SOUND key=minecraft:entity.pig.step exactSource=minecraft:pig:7b02d9ea-bea0-4089-a4ab-6a8131ed8761 pos=(-1391.8320498497758, 68.0, 699.9713844569948) nearMimicDistances=[7b217a86-7d78-490d-bee8-0aba7aed04d3:131.09, d6134221-62af-4e66-a94f-ec82a226f609:62.00] g=11880 notClientAudio=true
+WILD275_NATIVE TAIGA292 REAL_ANIMAL_SOUND key=minecraft:entity.fox.ambient exactSource=minecraft:fox:0f7cb0d9-f5bd-4277-b011-d169c4a336ec pos=(-1452.4566853767271, 73.16610926093821, 723.2794813290662) nearMimicDistances=[7b217a86-7d78-490d-bee8-0aba7aed04d3:104.32, d6134221-62af-4e66-a94f-ec82a226f609:26.52] g=11885 notClientAudio=true
+WILD275_NATIVE TAIGA292 REAL_ANIMAL_SOUND key=minecraft:entity.pig.step exactSource=unresolved pos=(-1391.4800013731476, 69.0, 700.475024364553) nearMimicDistances=[7b217a86-7d78-490d-bee8-0aba7aed04d3:130.63, d6134221-62af-4e66-a94f-ec82a226f609:61.80] g=11885 notClientAudio=true
+WILD275_NATIVE TAIGA292 REAL_ANIMAL_SOUND key=minecraft:entity.fox.sniff exactSource=minecraft:fox:0f7cb0d9-f5bd-4277-b011-d169c4a336ec pos=(-1452.4430427643836, 73.24918707874468, 723.2601747288821) nearMimicDistances=[7b217a86-7d78-490d-bee8-0aba7aed04d3:104.33, d6134221-62af-4e66-a94f-ec82a226f609:26.52] g=11886 notClientAudio=true
+WILD275_NATIVE TAIGA292 REAL_ANIMAL_SOUND key=minecraft:entity.fox.sniff exactSource=minecraft:fox:0f7cb0d9-f5bd-4277-b011-d169c4a336ec pos=(-1452.407563891704, 73.02442408821369, 723.1722437473703) nearMimicDistances=[7b217a86-7d78-490d-bee8-0aba7aed04d3:104.42, d6134221-62af-4e66-a94f-ec82a226f609:26.55] g=11889 notClientAudio=true
+WILD275_NATIVE TAIGA292 REAL_ANIMAL_SOUND key=minecraft:entity.pig.step exactSource=minecraft:pig:8ab51211-b7f1-4c7e-96f2-073210b4ede5 pos=(-1453.930377178511, 72.0, 696.4551484089758) nearMimicDistances=[7b217a86-7d78-490d-bee8-0aba7aed04d3:130.92, d6134221-62af-4e66-a94f-ec82a226f609:50.65] g=11891 notClientAudio=true
+WILD275_NATIVE TAIGA292 REAL_ANIMAL_SOUND key=minecraft:entity.fox.sniff exactSource=minecraft:fox:0f7cb0d9-f5bd-4277-b011-d169c4a336ec pos=(-1452.073266418041, 73.0, 722.3379554019158) nearMimicDistances=[7b217a86-7d78-490d-bee8-0aba7aed04d3:105.16, d6134221-62af-4e66-a94f-ec82a226f609:27.37] g=11894 notClientAudio=true
+WILD275_NATIVE TAIGA292 REAL_ANIMAL_SOUND key=minecraft:entity.chicken.ambient exactSource=minecraft:chicken:e06df876-391f-4e6b-8220-59884feec9f7 pos=(-1384.4339347758953, 70.0, 753.5020807347322) nearMimicDistances=[7b217a86-7d78-490d-bee8-0aba7aed04d3:85.13, d6134221-62af-4e66-a94f-ec82a226f609:51.07] g=11895 notClientAudio=true
+WILD275_NATIVE TAIGA292 REAL_ANIMAL_SOUND key=minecraft:entity.pig.ambient exactSource=minecraft:pig:b582ad44-ab56-48f6-ba2a-b7ad3e0f5eb3 pos=(-1444.0, 72.0, 696.0) nearMimicDistances=[7b217a86-7d78-490d-bee8-0aba7aed04d3:129.91, d6134221-62af-4e66-a94f-ec82a226f609:48.57] g=11899 notClientAudio=true
+WILD275_NATIVE TAIGA292 REAL_ANIMAL_SOUND key=minecraft:entity.pig.step exactSource=minecraft:pig:8ab51211-b7f1-4c7e-96f2-073210b4ede5 pos=(-1455.2810749573555, 72.0, 695.7222853332958) nearMimicDistances=[7b217a86-7d78-490d-bee8-0aba7aed04d3:131.89, d6134221-62af-4e66-a94f-ec82a226f609:52.60] g=11904 notClientAudio=true
+WILD275_NATIVE TAIGA292 REAL_ANIMAL_SOUND key=minecraft:entity.pig.ambient exactSource=minecraft:pig:b304089e-8ca2-408a-a2a6-c4fd1df889f8 pos=(-1442.3887483934336, 72.0, 698.6457990659786) nearMimicDistances=[7b217a86-7d78-490d-bee8-0aba7aed04d3:127.11, d6134221-62af-4e66-a94f-ec82a226f609:45.77] g=11904 notClientAudio=true
+WILD275_NATIVE TAIGA292 REAL_ANIMAL_SOUND key=minecraft:entity.fox.sniff exactSource=minecraft:fox:0f7cb0d9-f5bd-4277-b011-d169c4a336ec pos=(-1449.893505667433, 72.0, 721.5846978045864) nearMimicDistances=[7b217a86-7d78-490d-bee8-0aba7aed04d3:105.52, d6134221-62af-4e66-a94f-ec82a226f609:27.67] g=11907 notClientAudio=true
+WILD275_NATIVE TAIGA292 ACTUAL_STATE id=riftstrata:mimic uuid=d6134221-62af-4e66-a94f-ec82a226f609 targetPlayer old=true now=false loc=(-1432.9477171556814, 71.0, 743.4966643536127) g=11907
+WILD275_NATIVE TAIGA292 ACTUAL_STATE id=riftstrata:mimic uuid=d6134221-62af-4e66-a94f-ec82a226f609 form old=3 now=0 loc=(-1432.9477171556814, 71.0, 743.4966643536127) g=11907
+WILD275_NATIVE TAIGA292 REAL_ANIMAL_SOUND key=minecraft:entity.pig.ambient exactSource=unresolved pos=(-1391.4926883100193, 68.0, 700.5500000119209) nearMimicDistances=[7b217a86-7d78-490d-bee8-0aba7aed04d3:130.63, d6134221-62af-4e66-a94f-ec82a226f609:59.71] g=11911 notClientAudio=true
+WILD275_NATIVE TAIGA292 REAL_ANIMAL_SOUND key=minecraft:entity.pig.ambient exactSource=minecraft:pig:5f0e5887-0ae9-407f-b37e-8e3dd7c62d19 pos=(-1398.2053387347287, 69.0, 705.3761030310599) nearMimicDistances=[7b217a86-7d78-490d-bee8-0aba7aed04d3:124.09, d6134221-62af-4e66-a94f-ec82a226f609:51.56] g=11916 notClientAudio=true
+WILD275_NATIVE TAIGA292 REAL_ANIMAL_SOUND key=minecraft:entity.fox.sniff exactSource=minecraft:fox:0f7cb0d9-f5bd-4277-b011-d169c4a336ec pos=(-1447.6889335862545, 72.0, 719.6920225623848) nearMimicDistances=[7b217a86-7d78-490d-bee8-0aba7aed04d3:106.99, d6134221-62af-4e66-a94f-ec82a226f609:28.06] g=11918 notClientAudio=true
+WILD275_NATIVE TAIGA292 REAL_ANIMAL_SOUND key=minecraft:entity.pig.ambient exactSource=minecraft:pig:12b5df1c-a62e-4eac-8561-574b0f1ad7e4 pos=(-1401.5967837907508, 69.0, 705.0747445480589) nearMimicDistances=[7b217a86-7d78-490d-bee8-0aba7aed04d3:123.56, d6134221-62af-4e66-a94f-ec82a226f609:49.58] g=11918 notClientAudio=true
+WILD275_NATIVE TAIGA292 REAL_ANIMAL_SOUND key=minecraft:entity.pig.ambient exactSource=unresolved pos=(-1391.3649142635738, 68.0, 699.5653669932627) nearMimicDistances=[7b217a86-7d78-490d-bee8-0aba7aed04d3:131.61, d6134221-62af-4e66-a94f-ec82a226f609:60.51] g=11924 notClientAudio=true
+WILD275_NATIVE TAIGA292 REAL_ANIMAL_SOUND key=minecraft:entity.fox.ambient exactSource=unresolved pos=(-1432.2026856154437, 71.0, 706.1958315764863) nearMimicDistances=[7b217a86-7d78-490d-bee8-0aba7aed04d3:119.04, d6134221-62af-4e66-a94f-ec82a226f609:37.31] g=11925 notClientAudio=true
+WILD275_NATIVE TAIGA292 REAL_ANIMAL_SOUND key=minecraft:entity.fox.ambient exactSource=minecraft:fox:081e6080-bb97-47f0-844a-699c7b88291b pos=(-1441.9527228796505, 72.0, 726.6792732286801) nearMimicDistances=[7b217a86-7d78-490d-bee8-0aba7aed04d3:99.26, d6134221-62af-4e66-a94f-ec82a226f609:19.14] g=11966 notClientAudio=true
+WILD275_NATIVE TAIGA292 REAL_ANIMAL_SOUND key=minecraft:entity.fox.ambient exactSource=unresolved pos=(-1432.5585865719477, 71.0, 707.1140536498007) nearMimicDistances=[7b217a86-7d78-490d-bee8-0aba7aed04d3:118.13, d6134221-62af-4e66-a94f-ec82a226f609:36.18] g=11980 notClientAudio=true
+WILD275_NATIVE TAIGA292 REAL_ANIMAL_SOUND key=minecraft:entity.pig.ambient exactSource=minecraft:pig:8ab51211-b7f1-4c7e-96f2-073210b4ede5 pos=(-1455.771407185371, 72.0, 695.2315403678284) nearMimicDistances=[7b217a86-7d78-490d-bee8-0aba7aed04d3:132.47, d6134221-62af-4e66-a94f-ec82a226f609:53.23] g=11984 notClientAudio=true
+WILD275_NATIVE TAIGA292 REAL_ANIMAL_SOUND key=minecraft:entity.chicken.ambient exactSource=minecraft:chicken:e06df876-391f-4e6b-8220-59884feec9f7 pos=(-1384.4339347758953, 70.0, 753.5020807347322) nearMimicDistances=[7b217a86-7d78-490d-bee8-0aba7aed04d3:85.13, d6134221-62af-4e66-a94f-ec82a226f609:47.86] g=12035 notClientAudio=true
+WILD275_NATIVE TAIGA292 REAL_ANIMAL_SOUND key=minecraft:entity.pig.ambient exactSource=minecraft:pig:b582ad44-ab56-48f6-ba2a-b7ad3e0f5eb3 pos=(-1444.0, 72.0, 696.0) nearMimicDistances=[7b217a86-7d78-490d-bee8-0aba7aed04d3:129.91, d6134221-62af-4e66-a94f-ec82a226f609:46.20] g=12039 notClientAudio=true
+WILD275_NATIVE TAIGA292 REAL_ANIMAL_SOUND key=minecraft:entity.fox.screech exactSource=minecraft:fox:0f7cb0d9-f5bd-4277-b011-d169c4a336ec pos=(-1442.4083756875045, 72.0, 713.3370722301818) nearMimicDistances=[7b217a86-7d78-490d-bee8-0aba7aed04d3:112.53, d6134221-62af-4e66-a94f-ec82a226f609:29.31] g=12042 notClientAudio=true
+WILD275_NATIVE TAIGA292 REAL_ANIMAL_SOUND key=minecraft:entity.pig.ambient exactSource=unresolved pos=(-1391.4926883100193, 68.0, 700.5500000119209) nearMimicDistances=[7b217a86-7d78-490d-bee8-0aba7aed04d3:130.63, d6134221-62af-4e66-a94f-ec82a226f609:55.20] g=12046 notClientAudio=true
+WILD275_NATIVE TAIGA292 REAL_ANIMAL_SOUND key=minecraft:entity.pig.ambient exactSource=minecraft:pig:b304089e-8ca2-408a-a2a6-c4fd1df889f8 pos=(-1442.3887483934336, 72.0, 698.6457990659786) nearMimicDistances=[7b217a86-7d78-490d-bee8-0aba7aed04d3:127.11, d6134221-62af-4e66-a94f-ec82a226f609:42.77] g=12047 notClientAudio=true
+WILD275_NATIVE TAIGA292 REAL_ANIMAL_SOUND key=minecraft:entity.pig.ambient exactSource=minecraft:pig:12b5df1c-a62e-4eac-8561-574b0f1ad7e4 pos=(-1401.5967837907508, 69.0, 705.0747445480589) nearMimicDistances=[7b217a86-7d78-490d-bee8-0aba7aed04d3:123.56, d6134221-62af-4e66-a94f-ec82a226f609:44.21] g=12058 notClientAudio=true
+WILD275_NATIVE TAIGA292 REAL_ANIMAL_SOUND key=minecraft:entity.pig.ambient exactSource=unresolved pos=(-1391.3649142635738, 68.0, 699.5653669932627) nearMimicDistances=[7b217a86-7d78-490d-bee8-0aba7aed04d3:131.61, d6134221-62af-4e66-a94f-ec82a226f609:54.08] g=12074 notClientAudio=true
+WILD275_NATIVE TAIGA292 REAL_ANIMAL_SOUND key=minecraft:entity.pig.ambient exactSource=minecraft:pig:5f0e5887-0ae9-407f-b37e-8e3dd7c62d19 pos=(-1398.2053387347287, 69.0, 705.3761030310599) nearMimicDistances=[7b217a86-7d78-490d-bee8-0aba7aed04d3:124.09, d6134221-62af-4e66-a94f-ec82a226f609:44.91] g=12077 notClientAudio=true
+WILD275_NATIVE TAIGA292 REAL_ANIMAL_SOUND key=minecraft:entity.fox.ambient exactSource=minecraft:fox:e2c17887-71c7-408d-a9c1-c242570af22c pos=(-1432.2026856154437, 71.0, 706.1958315764863) nearMimicDistances=[7b217a86-7d78-490d-bee8-0aba7aed04d3:119.04, d6134221-62af-4e66-a94f-ec82a226f609:31.21] g=12102 notClientAudio=true
+WILD275_NATIVE TAIGA292 REAL_ANIMAL_SOUND key=minecraft:entity.fox.ambient exactSource=minecraft:fox:d08a5a07-b54c-4a0a-9ba3-1defdc3264ea pos=(-1434.088577648089, 71.0, 707.6271250904744) nearMimicDistances=[7b217a86-7d78-490d-bee8-0aba7aed04d3:117.67, d6134221-62af-4e66-a94f-ec82a226f609:29.73] g=12108 notClientAudio=true
+WILD275_NATIVE TAIGA292 RESULT bounded natural cooldown observation observed=[d6134221-62af-4e66-a94f-ec82a226f609, 1bb7f142-79ff-469c-9645-13db6fa2fa45] actualPlayerTicks=590 steps=110 elapsed=491 evidence={MOD_SERVER_SOUND:positionCandidate:riftstrata:night.mimic.echo_step=1, MOD_SERVER_SOUND:positionCandidate:riftstrata:night.mimic.voice_crack=1, REAL_ANIMAL_SOUND:positionCandidate:minecraft:entity.chicken.ambient=3, REAL_ANIMAL_SOUND:positionCandidate:minecraft:entity.chicken.step=2, REAL_ANIMAL_SOUND:positionCandidate:minecraft:entity.fox.ambient=9, REAL_ANIMAL_SOUND:positionCandidate:minecraft:entity.fox.screech=1, REAL_ANIMAL_SOUND:positionCandidate:minecraft:entity.fox.sniff=13, REAL_ANIMAL_SOUND:positionCandidate:minecraft:entity.pig.ambient=14, REAL_ANIMAL_SOUND:positionCandidate:minecraft:entity.pig.step=14, REAL_ANIMAL_SOUND:positionCandidate:minecraft:entity.sheep.death=4, REAL_ANIMAL_SOUND:positionCandidate:minecraft:entity.sheep.hurt=1, REAL_ANIMAL_SOUND:positionCandidate:minecraft:entity.sheep.step=6, REAL_ANIMAL_SOUND:unresolved:minecraft:entity.fox.ambient=3, REAL_ANIMAL_SOUND:unresolved:minecraft:entity.pig.ambient=6, REAL_ANIMAL_SOUND:unresolved:minecraft:entity.pig.step=11, REAL_ANIMAL_SOUND:unresolved:minecraft:entity.sheep.ambient=1, REAL_ANIMAL_SOUND:unresolved:minecraft:entity.sheep.hurt=2, REAL_ANIMAL_SOUND:unresolved:minecraft:entity.sheep.step=1, riftstrata:mimic:extraStep=1, riftstrata:mimic:form=7, riftstrata:mimic:heardActual=1, riftstrata:mimic:opening=3, riftstrata:mimic:realPlayerStepAccepted=1, riftstrata:mimic:sheepReply=1, riftstrata:mimic:targetPlayer=3, riftstrata:wendigo:boneTrace=1, riftstrata:wendigo:targetPlayer=1, riftstrata:wendigo:treeTrace=1} finalHP=20.0 nativeForceTickets=0 originalSecondSeen=false noEntityOrSoundInjection=true
+WILD275_NATIVE COMPLETE_FOR_STOP
+[11:38:42] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: TaigaSceneNative lost connection: Disconnected
+[11:38:42] [Server thread/INFO] [minecraft/MinecraftServer]: TaigaSceneNative left the game
+[11:38:42] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping the server
+[11:38:42] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[11:38:42] [Server thread/INFO] [minecraft/MinecraftServer]: Saving players
+[11:38:42] [Server thread/INFO] [minecraft/MinecraftServer]: Saving worlds
+[11:38:46] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Wild275Synthetic]'/minecraft:overworld
+[11:38:51] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Wild275Synthetic]'/minecraft:the_nether
+[11:38:51] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Wild275Synthetic]'/minecraft:the_end
+[11:38:51] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Wild275Synthetic]'/riftstrata:far_rift
+[11:38:51] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (Wild275Synthetic): All chunks are saved
+[11:38:51] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[11:38:51] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[11:38:51] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (far_rift): All chunks are saved
+[11:38:51] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved

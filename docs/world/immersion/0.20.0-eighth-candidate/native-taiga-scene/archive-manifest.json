@@ -1,0 +1,30 @@
+{
+  "actual.raw.log": {
+    "original_sha256": "1d50b2e2dc50b07974beed20ffeba7f36dfb8210453d08143ac1acfc072347dd",
+    "archive_sha256": "042226761235630ed65e9d8ebe0bb4cd1728cfc3ba89ab82703e069fbd87b54f"
+  },
+  "build.sh": {
+    "original_sha256": "974ad7408549c52ead954d3ef24d5b4116918b0e5f7b0f297a5c447d81f602ca",
+    "archive_sha256": "974ad7408549c52ead954d3ef24d5b4116918b0e5f7b0f297a5c447d81f602ca"
+  },
+  "TaigaSceneObserver.java": {
+    "original_sha256": "2aab7c14fdae99f259bef96f34d2f9682a68331d47cd911c44de00e845290daf",
+    "archive_sha256": "2aab7c14fdae99f259bef96f34d2f9682a68331d47cd911c44de00e845290daf"
+  },
+  "compile.log": {
+    "original_sha256": "79dec2e1a8633d160a6cf8e553b934794a0607645169bc8d6a759d0c702d3058",
+    "archive_sha256": "79dec2e1a8633d160a6cf8e553b934794a0607645169bc8d6a759d0c702d3058"
+  },
+  "remap.log": {
+    "original_sha256": "1a696fa5e38401d1f81423b92a5c84927836da52aad606736d9a9f1a11d207fc",
+    "archive_sha256": "d647c73d1b9a1db660cb261286fe2a7656484dfe33fdfd1e9be5c7f547757201"
+  },
+  "receipt.json": {
+    "original_sha256": "d040d54574455b9297e8a578495bfe5978f6a3bc8faf5fe4d1912890f110d08d",
+    "archive_sha256": "d040d54574455b9297e8a578495bfe5978f6a3bc8faf5fe4d1912890f110d08d"
+  },
+  "run.py": {
+    "original_sha256": "fb146ca172b02ce97a81feb63ae87783951b9072e4d783826cb470f3d63914e9",
+    "archive_sha256": "fb146ca172b02ce97a81feb63ae87783951b9072e4d783826cb470f3d63914e9"
+  }
+}
