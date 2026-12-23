@@ -10,3 +10,32 @@ From the repo root with Python 3 and standard library only:
     python -I -B tools/generate_facility_warehouse_works.py
 
 The default verifies exact committed `facility_warehouse_works.nbt` and `ancient/works.json`, without writes. In a disposable checkout use `--write` to recreate a missing mounted NBT and/or append the reviewed Warehouse entry to the exact three-entry works pool. Existing files must match reviewed bytes; no suspicious paths, symlinks, unrelated pool mutations, or different generation families are accepted. The four weights remain unchanged at 1. These are deterministic source-generation checks, not evidence of a new natural start or a player's repair.
+
+### Offline save conversion and active namespace audit
+
+Save migration is an external authoring operation, never part of the player JAR.
+Stop Minecraft and make a separate complete backup first. Supply a **copy** of
+that backup to the converter and a new, non-existent destination folder outside
+the source. The historical identity is read from the frozen source's
+`gradle.properties`.
+
+```
+python tools/authoring/migrate_save_copy.py --source <stopped-backup-copy> --destination <new-copy> --historical-gradle <migration-baseline-gradle.properties>
+python tools/authoring/audit_active_namespace.py --retired-id <historical-mod-id> --jar <complete.jar>
+```
+
+The converter parses standard Java 1.20.1 NBT, region sectors and external chunk
+sidecars, player and world JSON, and supported command/config text. It validates
+path/key collisions, detects the absence of a retired identity, checks
+idempotence, and verifies that the input file bytes remained unchanged. A
+malformed or unsupported format stops the entire staged conversion; compressed
+third-party datapacks and nonstandard data require separate review. The
+converted folder must be independently checked against the actual registered
+IDs and loaded with a disposable Forge test instance before adopting it. No
+original player save is modified. This tool does not guarantee compatibility
+with arbitrary mods or pre-migration release worlds.
+
+The audit scans active tracked files and the specified current JAR, including
+nested JARs and gzip NBT; historical archives are excluded. Image text remains a
+separate visual review. An unknown format/inspection-limit failure is a failed
+audit, not a clean result.

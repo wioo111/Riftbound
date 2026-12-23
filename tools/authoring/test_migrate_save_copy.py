@@ -59,6 +59,24 @@ class SaveTest(unittest.TestCase):
             (src/"r.0.0.mca").write_bytes(raw)
             with self.assertRaises(ValueError):migrate(src,p/"target",OLD)
             self.assertFalse((p/"target").exists())
+    def test_external_region_and_repeat_detection(self):
+        with tempfile.TemporaryDirectory() as temp:
+            p=Path(temp);src=p/"original";src.mkdir()
+            (src/"level.dat").write_bytes(gzip.compress(nbt("Dimension",OLD+":far_rift")))
+            regiondir=src/"region";regiondir.mkdir()
+            stub=bytearray(3*SECTOR)
+            stub[0:4]=b"\x00\x00\x02\x01"
+            stub[2*SECTOR:2*SECTOR+5]=struct.pack(">I",1)+b"\x82"
+            (regiondir/"r.-1.2.mca").write_bytes(stub)
+            (regiondir/"c.-32.64.mcc").write_bytes(zlib.compress(nbt("id",OLD+":mob")))
+            dst=p/"converted"
+            migrate(src,dst,OLD)
+            self.assertEqual(zlib.decompress((dst/"region/c.-32.64.mcc").read_bytes()),nbt("id","riftstrata:mob"))
+            self.assertEqual((dst/"region/r.-1.2.mca").read_bytes(),bytes(stub))
+            with self.assertRaises(ValueError):migrate(dst,p/"repeat",OLD)
+            (regiondir/"c.0.0.mcc").write_bytes(zlib.compress(nbt("id",OLD+":orphan")))
+            with self.assertRaises(ValueError):migrate(src,p/"orphan",OLD)
+            self.assertFalse((p/"orphan").exists())
     def test_token_boundaries(self):
         f=conversion(OLD)
         self.assertEqual(f(b"notexamplelegacy:thing"),b"notexamplelegacy:thing")

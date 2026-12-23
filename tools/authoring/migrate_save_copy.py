@@ -66,7 +66,7 @@ def chunk_bytes(payload, method, swap):
     return gzip.compress(changed, mtime=0) if method == 1 else zlib.compress(changed) if method == 2 else changed
 
 
-def region(raw, swap):
+def region(raw, swap, external=None):
     if not raw:
         return raw  # Vanilla creates empty POI/entity region files.
     need(len(raw) >= 2*SECTOR and len(raw) % SECTOR == 0, "invalid region size")
@@ -85,9 +85,16 @@ def region(raw, swap):
         size = struct.unpack_from(">I", raw, start)[0]
         need(1 <= size <= n*SECTOR - 4, "invalid region chunk length")
         method = raw[start+4]
-        need(not method & 0x80, "external region chunk requires explicit conversion; no data copied")
-        body = chunk_bytes(raw[start+5:start+4+size], method, swap)
-        packet = struct.pack(">I", len(body)+1) + bytes([method]) + body
+        if method & 0x80:
+            need(size == 1 and n == 1, "invalid external region chunk stub")
+            need(external is not None, "external region chunk requires its matching sidecar")
+            # The sidecar stores compressed payload only. Java derives its name
+            # from the region coordinates and the 32×32 local chunk index.
+            external(idx, method & 0x7f)
+            packet = struct.pack(">I", 1) + bytes([method])
+        else:
+            body = chunk_bytes(raw[start+5:start+4+size], method, swap)
+            packet = struct.pack(">I", len(body)+1) + bytes([method]) + body
         count = (len(packet)+SECTOR-1)//SECTOR
         offset = len(out)//SECTOR
         need(count <= 255 and offset < 2**24, "converted region beyond internal sector limits")
@@ -160,7 +167,11 @@ def migrate(source, dest, old, *, target_id=DEST_ID):
     try:
         files = changed = 0
         input_hashes = {}
-        for part,new in paths.values():
+        external_data = {}
+        # Region headers are processed first, so each external chunk sidecar is
+        # proven to belong to exactly one live region entry before copying.
+        ordered = sorted(paths.values(), key=lambda x: (not x[0].is_dir(), x[0].suffix != ".mca", x[0].as_posix()))
+        for part,new in ordered:
             target = stage/new
             if part.is_dir():
                 target.mkdir(parents=True, exist_ok=True)
@@ -170,12 +181,33 @@ def migrate(source, dest, old, *, target_id=DEST_ID):
             need((stat.st_size,stat.st_mtime_ns)==original_stat[part], "source changed during conversion; stop the game first")
             raw = part.read_bytes()
             input_hashes[part]=sha256(raw).digest()
-            data = payload(part,raw,swap)
-            need(payload(new,data,swap) == data, "file conversion is not idempotent")
+            if part.suffix == ".mca":
+                coords=re.fullmatch(r"r\.(-?\d+)\.(-?\d+)\.mca",part.name)
+                need(coords is not None, "invalid region filename")
+                rx,rz=map(int,coords.groups())
+                def sidecar(idx):
+                    return part.with_name(f"c.{rx*32+idx%32}.{rz*32+idx//32}.mcc")
+                def convert_external(idx,method):
+                    side=sidecar(idx)
+                    need(side in original_stat and side not in external_data, "missing or duplicate external chunk sidecar")
+                    external_data[side]=(method,chunk_bytes(side.read_bytes(),method,swap))
+                data=region(raw,swap,convert_external)
+                def verify_external(idx,method):
+                    m,b=external_data[sidecar(idx)]
+                    need(m==method and chunk_bytes(b,m,swap)==b, "external chunk conversion is not idempotent")
+                need(region(data,swap,verify_external)==data, "region conversion is not idempotent")
+            elif part.suffix == ".mcc":
+                need(part in external_data,"orphan external chunk sidecar")
+                method,data=external_data.pop(part)
+                need(chunk_bytes(raw,method,swap)==data, "external chunk sidecar changed during conversion")
+            else:
+                data = payload(part,raw,swap)
+                need(payload(new,data,swap) == data, "file conversion is not idempotent")
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_bytes(data)
             files += 1
             changed += (raw != data or new != part.relative_to(source))
+        need(not external_data,"uncopied region sidecar")
         for part, digest in input_hashes.items():
             need(sha256(part.read_bytes()).digest()==digest, "source changed during conversion; stop the game first")
         need(swap.matches > 0, "no retired identity found; already converted or wrong baseline")
