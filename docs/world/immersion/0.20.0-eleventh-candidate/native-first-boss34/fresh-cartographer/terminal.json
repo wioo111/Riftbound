@@ -1,0 +1,12 @@
+{
+  "runtime": "/tmp/rift34-cartographer/runtime-20261223-151233",
+  "exit": 0,
+  "rawSHA": "a593c23f70366e8cab2d46b89bcd71036074517159b9045ee8056bc65f910152",
+  "productionSHA": "a1ff7a0eaf2906b98ae41c277d770f479d1e3767b1a73c3049c6ae6d9a89271a",
+  "fixtureSHA": "be46cd5b0354c9c3b54e167dabbc17cb1530cd57e916c1254edc2f9551b796f5",
+  "originalMotherTree": [
+    31,
+    "d66efcc804a3e6c17679ad9a968c85ab5e3ec48daff785e65cf0e5db26789aa9"
+  ],
+  "originalMotherUnchanged": true
+}
