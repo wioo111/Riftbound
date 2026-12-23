@@ -1,0 +1,46 @@
+--- a/src/main/java/dev/riftstrata/world/wayfinding/Wayfinding.java
++++ b/src/main/java/dev/riftstrata/world/wayfinding/Wayfinding.java
+@@ -415,8 +415,14 @@
+         if (lead != null && horizontalDistance(job.origin, lead.position()) <= (long)MAX_RANGE * MAX_RANGE) {
+             offer(job, lead);
+         }
+-        // Rank all nearby lattice points; enumerating a northwest cell first must not sell a wrong direction.
+-        return job.best != null && (job.best.status() == Status.ENTRANCE || distant == 8 || distant == 24);
++        // Rank nearby lattice points. N4 cannot use an unconfirmed area, so it may
++        // finish the existing second ring looking for a real, currently loaded root.
++        return distantComplete(job, distant);
++    }
++
++    private static boolean distantComplete(Job job, int distant) {
++        return job.best != null && (job.best.status() == Status.ENTRANCE || distant == 24
++                || distant == 8 && (!isTelescopeLandmark(job) || confirmedStructure(job.best)));
+     }
+ 
+     static int[] ringOffset(int index) {
+@@ -435,9 +441,26 @@
+         return x * x + z * z;
+     }
+ 
++    private static boolean isTelescopeLandmark(Job job) {
++        return switch (job.key.target().getPath()) {
++            case "far_rift_palace", "far_rift_village", "far_rift_whale", "far_rift_shipyard" -> true;
++            default -> false;
++        };
++    }
++
++    private static boolean confirmedStructure(Result result) {
++        return result.status() == Status.ENTRANCE
++                || result.status() == Status.AREA && result.evidence().equals("generated_structure_area");
++    }
++
+     private static void offer(Job job, @Nullable Result result) {
+         if (result == null) return;
+         var old = job.best;
++        if (old != null && isTelescopeLandmark(job) && old.status() == Status.AREA && result.status() == Status.AREA
++                && confirmedStructure(old) != confirmedStructure(result)) {
++            if (confirmedStructure(result)) job.best = result;
++            return;
++        }
+         if (old == null || result.status().ordinal() < old.status().ordinal()
+                 || result.status() == old.status() && horizontalDistance(job.origin, result.position())
+                 < horizontalDistance(job.origin, old.position())) job.best = result;

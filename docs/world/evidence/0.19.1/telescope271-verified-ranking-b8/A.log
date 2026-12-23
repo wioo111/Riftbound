@@ -1,0 +1,5 @@
+N4_RANK_PASS far_rift_palace baseline_reproduces_masked_actual
+N4_RANK_PASS far_rift_village baseline_reproduces_masked_actual
+N4_RANK_PASS far_rift_whale baseline_reproduces_masked_actual
+N4_RANK_PASS far_rift_shipyard baseline_reproduces_masked_actual
+N4_RANK_TOTAL 4 JDK_ONLY_SAME_JAVA_CLASSES; no game, chunk or native runtime assertions
