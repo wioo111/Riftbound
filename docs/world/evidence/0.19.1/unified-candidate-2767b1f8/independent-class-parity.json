@@ -1,0 +1,45 @@
+{
+  "package": "12042c9763970c7010fe7d2fe923329f1ea45f0f7e8703c567d734a3ce7c749b",
+  "production_classes": 628,
+  "added": [
+    "dev/riftstrata/world/CrimsonLairCue.class",
+    "dev/riftstrata/world/landforms/FluorescentGlade$Placement.class",
+    "dev/riftstrata/world/landforms/FluorescentGladePlan$Site.class"
+  ],
+  "changed": [
+    "dev/riftstrata/Riftstrata.class",
+    "dev/riftstrata/encounter/BloodNight$1.class",
+    "dev/riftstrata/encounter/BloodNight.class",
+    "dev/riftstrata/encounter/EncounterSavedData.class",
+    "dev/riftstrata/encounter/WorldEvents$1.class",
+    "dev/riftstrata/encounter/WorldEvents.class",
+    "dev/riftstrata/world/landforms/FluorescentGlade$1.class",
+    "dev/riftstrata/world/landforms/FluorescentGlade.class",
+    "dev/riftstrata/world/landforms/FluorescentGladePlan.class"
+  ],
+  "verified_candidate_byte_parity": {
+    "Clock": [
+      "dev/riftstrata/encounter/BloodNight.class",
+      "dev/riftstrata/encounter/EncounterSavedData.class",
+      "dev/riftstrata/encounter/WorldEvents.class"
+    ],
+    "Crimson": [
+      "dev/riftstrata/Riftstrata.class",
+      "dev/riftstrata/world/CrimsonLairCue.class"
+    ],
+    "Glade": [
+      "dev/riftstrata/world/landforms/FluorescentGlade.class",
+      "dev/riftstrata/world/landforms/FluorescentGlade$Placement.class",
+      "dev/riftstrata/world/landforms/FluorescentGladePlan.class",
+      "dev/riftstrata/world/landforms/FluorescentGladePlan$Site.class"
+    ]
+  },
+  "synthetic_enum_helpers_identical_javap_code_and_descriptors": {
+    "dev.riftstrata.encounter.BloodNight$1": "ae6e331470cc2c10822fc1833e86987dde26f338ab97daba879c47b463a4cd29",
+    "dev.riftstrata.encounter.WorldEvents$1": "e1187d964d0c4ec80836a037d05aa35f1356966b44504188c970bf8c3c27443d",
+    "dev.riftstrata.world.landforms.FluorescentGlade$1": "e4808f5866067e5026d314dabe69dc795b935940848200bc448319c3f39046ec"
+  },
+  "removed": [],
+  "nonclass_changed": [],
+  "all_other_existing_members_unchanged": true
+}
