@@ -1,0 +1,49 @@
+{
+  "seed": -50119,
+  "oldOrFresh": "fresh25+sameCopyColdContinuation",
+  "realNativeRoot": [
+    -213,
+    119
+  ],
+  "ordinarySnapshots": [
+    "ANCIENT51 SAMPLE ORDINARY_0 allMob=2 vanilla=0 copper=1 scavenger=1 exactByType={riftstrata:copper_sentinel=1, riftstrata:ruin_scavenger=1} window=AABB[-3441.0, 107.0, 1871.0] -> [-3398.0, 158.0, 1924.0]",
+    "ANCIENT51 SAMPLE ORDINARY_100 allMob=2 vanilla=0 copper=1 scavenger=1 exactByType={riftstrata:copper_sentinel=1, riftstrata:ruin_scavenger=1} window=AABB[-3441.0, 107.0, 1871.0] -> [-3398.0, 158.0, 1924.0]",
+    "ANCIENT51 SAMPLE ORDINARY_200 allMob=2 vanilla=0 copper=1 scavenger=1 exactByType={riftstrata:copper_sentinel=1, riftstrata:ruin_scavenger=1} window=AABB[-3441.0, 107.0, 1871.0] -> [-3398.0, 158.0, 1924.0]",
+    "ANCIENT51 SAMPLE ORDINARY_300 allMob=2 vanilla=0 copper=1 scavenger=1 exactByType={riftstrata:copper_sentinel=1, riftstrata:ruin_scavenger=1} window=AABB[-3441.0, 107.0, 1871.0] -> [-3398.0, 158.0, 1924.0]",
+    "ANCIENT51 SAMPLE RELOAD allMob=4 vanilla=2 copper=1 scavenger=1 exactByType={minecraft:skeleton=2, riftstrata:copper_sentinel=1, riftstrata:ruin_scavenger=1} window=AABB[-3441.0, 107.0, 1871.0] -> [-3398.0, 158.0, 1924.0]"
+  ],
+  "savedResidents": {
+    "b47f2bbe-f511-4831-a867-45bde6909e44": {
+      "id": "riftstrata:ruin_scavenger",
+      "pos": [
+        -3426.5,
+        117.0,
+        1908.5
+      ],
+      "persist": 1
+    },
+    "c7c224a4-10e5-4c4b-b0cc-9ba2816f6c05": {
+      "id": "riftstrata:copper_sentinel",
+      "pos": [
+        -3410.480815834869,
+        117.0,
+        1909.5261761884562
+      ],
+      "persist": 1
+    }
+  },
+  "originalTree": [
+    38,
+    "8231b36c35e7035f1ee59a097f3ddaed014e7954a89ce0b4ff0171740ba9c696"
+  ],
+  "prod": "6a4d6180292e2488b880e57905faf63200a3ce0f9a9d5fdfb120fae257e64c66",
+  "fixture": "e40420e25917ae53b9dc68a878fff68f4dc1788c8efbf794c31b9554b333a4f4",
+  "rawSha": "0030cb0a5049019cb3a46d33d2cf534e25a884fe4504ebfe1b8fd5f0045573db",
+  "javaExit": 0,
+  "dimensions": [
+    "minecraft:overworld",
+    "minecraft:the_nether",
+    "minecraft:the_end",
+    "riftstrata:far_rift"
+  ]
+}

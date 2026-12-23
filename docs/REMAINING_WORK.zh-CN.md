@@ -67,7 +67,9 @@
 
 - [#261](https://github.com/wioo111/Riftstrata/issues/261)：1397双语键与331召唤文案全静态通过；现已实机两语遗物48图、原版工作台/交易/创造/手记、差5魔力。已在统一2767b1f8包新增48张八召唤物双语普通/Shift和小窗两档缩放实屏、原版拾取/配方书解锁/2×2合成/容器转入取回、真实差5点、魔眼日拒保留/夜召/警示/死亡重生；石环真实双返及失败、安全回退、观星台同屏字幕、报晓床新逻辑作为独立功能场景由 #271 等工单追踪；不冒充在本轮文案专项逐项操作。[实际截图](world/evidence/0.19.1/unified-client-2767b1f8/README.zh-CN.md)。历史未调用 entered 键不计动态通过。 第十精确完整包最终中英文各1530键无重复/空白且集合一致，真实菜单中英切换、右侧机械蠕虫普通/Shift、真实双语昼召拒绝均保留2枚晶状体、K手记两章、四维存盘正常退出。中文盲眼Shift一次溺亡帧明确失败保留，同物品历史双语48图含有效中文Shift，不冒称最终该帧通过。[第十双语实际回归](world/immersion/0.20.0-tenth-candidate/native-copy261-bilingual/README.md)。原文案专项满足，正式合流后才关闭。
 
-## 现有未完成验收 / 开发工单（24）
+- [#51](https://github.com/wioo111/Riftstrata/issues/51)：精确fe32真天然仓翼完整原版生存空车、满1728、同车原生转运、冷重进、满桶停/菜单腾空恢复。砖1728守恒、原三桶旧轨不变、四维EOF0；首轮实放桶/漏斗但钢轨空腔射线HOLD保留，次轮实际边缘命中修正。[实证](world/evidence/0.19.1/warehouse51-natural-native-fe32/README.zh-CN.md)。已有自然动力站/居住区、铜卫与拾荒兽行为及原地铁路修复； 第十精确包补齐3种子居民真生成/局部数量/重载：12001原两真自然UUID各1，局部300刻四窗总5/7/8/8；948123、−50119两目标25格事前全ABSENT，现役两真自然驿站各6结构piece，铜卫和拾荒兽各1，局部四窗各2/2（有限窗口，不冒充全局比例）；原玩家退出后实际3/25刻卸载，再登录原两UUID原生冷存且满血。12001原root卸载4刻并同样重登；−50119首轮站位拒保留，原同存档冷续、原居民UUID未替换。三原母逐SHA不变，四维EOF0。[三seed真实证据](world/immersion/0.20.0-tenth-candidate/native-ancient51-residency/README.md)。原合同满足，正式合流后远端关闭。
+
+## 现有未完成验收 / 开发工单（23）
 
 逐项以原正文为验收合同。此表是仍须继续完成的工作。原 #283 完成结项，#19–21 的未验收要求归并入 #36/#35/#33。
 
@@ -78,7 +80,6 @@
 | [#34](https://github.com/wioo111/Riftstrata/issues/34) | A｜十 Boss 生存引导、成长与装备平衡 | 19场缺失基准已真实补齐（历史总180组合键；新19为0.19.1，15死4超时）；统一f77d独立单JAR实际续档、原版采4粗铁1煤、制炉冶炼4铁锭、铁镐及盾、副手装备、睡眠与原床重生、四维保存退出0；回程两次蜘蛛死亡，冷存档保留掉落物，尚未回收并首杀及使用奖励。[实际进度](world/evidence/0.19.1/fresh-survival-948123-f77d/README.zh-CN.md)。 |
 | [#35](https://github.com/wioo111/Riftstrata/issues/35) | B｜腐化与猩红双群系、地下路线与旧档兼容 | 双群系真实旧seed948123进出重登曾通过；发现猩红另两种子井口覆土。最小生产候选在−50119产生真新增短梯，普通剑盾奶生存147点下井、真召唤再原路返岸；旧已生成巢现场加载与4FULL完整状态不变。独立12001实际初版无新井，最小背墙修复后新井真生成、148点实际普通生存召唤往返始终满血；生产合入10bd9067（生成资源一致性通过）。旧#20东笼实际铁镐拆除、采掘统计与耐久各变1、原路退回中心后340刻东笼增援0，原生西北笼及70母本文件保留；[实机和冷盘](world/evidence/0.19.1/crimson20-native-cage-r4/README.zh-CN.md)。当前b245独立实际同一−50119天然双边界，腐化干廊24米/猩红干梯30米真实往返，服务端56站读取getBiome，27返程站同入程（猩红斑杂边缘按真实结果保留），两角色20HP回起点、52母本不变、四维EOF0零强载。[双边界真实回归](world/evidence/0.19.1/biomes35-natural-dual-boundary-b245/README.zh-CN.md)。仍核其余同包跨种子统计与适用活体重登防重；[完整真实源/负例/兼容证据](world/evidence/0.19.1/crimson-mouth-native-35/README.zh-CN.md)。 |
 | [#36](https://github.com/wioo111/Riftstrata/issues/36) | C｜远古驿站、可修复矿车线与地下遗址 | 精确b8新实测旧档同一原矿车真实按钮轮廓、带人双向跨区块，阶梯24段往返355有效移动，原未开档案桶原版菜单取1指南针，15.33HP；旧矿车归西、同角色冷盘实际1指南针且原桶其他铁/书/图仍在，母本95文件不变，零强加载、四维EOF0。R1按钮瞄准中心夹具HOLD，R2真实轮廓纠正通过，不修改生产/地形；仍待无提示路线、性能、旧#19原版声控机关多解与大王都完整。[真实证据](world/evidence/0.19.1/rail36-cold-archive-b8/README.md)。 |
-| [#51](https://github.com/wioo111/Riftstrata/issues/51) | v0.16.0 C｜远古探险 · 三类铁路遗址与两种遗迹生物 | 精确fe32真天然仓翼完整原版生存空车、满1728、同车原生转运、冷重进、满桶停/菜单腾空恢复。砖1728守恒、原三桶旧轨不变、四维EOF0；首轮实放桶/漏斗但钢轨空腔射线HOLD保留，次轮实际边缘命中修正。[实证](world/evidence/0.19.1/warehouse51-natural-native-fe32/README.zh-CN.md)。已有自然动力站/居住区、铜卫与拾荒兽行为及原地铁路修复；三种子原生结构居民与普通在场局部数量占比尚待核。 |
 | [#53](https://github.com/wioo111/Riftstrata/issues/53) | v0.16.0 E｜生存引导与发布验收 · 新手路线、旧档、性能和单包 | 同#34及全量真人引导。 |
 | [#59](https://github.com/wioo111/Riftstrata/issues/59) | v0.17｜异象降临 · 五种可跳过的世界事件 | 真雪地原生随机两臂NO_SAMPLE/HOLD；复用真实雪地及原版时钟，在私有QA中两臂仅控制一次原生随机输入，真实Cold与Blood OMEN重叠在旧版复现；最小修复使t2060清旧槽、保留正确冷却和一次blood.warn、无旧cold.end。纯生产修复本地ebaec949；[实际原生对照](world/evidence/0.19.1/blood-primary-conflict-controlled-7504/README.zh-CN.md)。独立新获取期受控原生对照亦通过：A真RISING后t1800新Cold.warn/新槽，B同候选t1800/2000均无Cold或额外冷却，真实血月正常。[获取对照](world/evidence/0.19.1/blood-primary-conflict-controlled-7504/fresh/README.zh-CN.md)。其他普通触发、全生命周期仍待。 |
 | [#60](https://github.com/wioo111/Riftstrata/issues/60) | v0.18｜失落地牢 · 六类可自由探索的大型建筑 | 六地牢跨种子及完整路线；沉没宫殿 seed2029 天然入口修复，原生铁装无药往返及实物奖励已验证。 |

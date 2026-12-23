@@ -1,0 +1,128 @@
+[
+  {
+    "name": "AncientResidentsNative.java",
+    "originalSHA256": "5d16f7dbbd5b1ab1377d90806e34f8aafbe5cfc3fb2ba47134d5f81b6f6f7cf4",
+    "archiveSHA256": "5d16f7dbbd5b1ab1377d90806e34f8aafbe5cfc3fb2ba47134d5f81b6f6f7cf4",
+    "workspacePathRedaction": false
+  },
+  {
+    "name": "AncientResidentsNative-r1.java.txt",
+    "originalSHA256": "167bfb4be7cf2c3973c47b44ec23050134c7d7174f88ad3cd18c5ada792b4787",
+    "archiveSHA256": "167bfb4be7cf2c3973c47b44ec23050134c7d7174f88ad3cd18c5ada792b4787",
+    "workspacePathRedaction": false
+  },
+  {
+    "name": "run-r1.py.txt",
+    "originalSHA256": "bac5afd6888991da275fba50022a6814ee85fd3279e697374cffad2840ef208c",
+    "archiveSHA256": "b0fa0332d4ea3335f3bbd463e6f703c46030feaa140e8bf703ac10a290583752",
+    "workspacePathRedaction": true
+  },
+  {
+    "name": "build.sh",
+    "originalSHA256": "fcd55bcffb2ed95ec33697594338b6e817da2f30b095b46d04b4b056531d1afb",
+    "archiveSHA256": "7f400bdd74a9ab689cf6e8412a782e9fcc003fe87310b9e4a376448e67bf13db",
+    "workspacePathRedaction": true
+  },
+  {
+    "name": "run.py",
+    "originalSHA256": "5d5884d5b7a03d88231d5739af6fbe1780112672dca58825aaad86502956a41f",
+    "archiveSHA256": "67b1a4a0bd071edb6dde6cace20b9189bae0fe3f5473acf5878516a189d9a408",
+    "workspacePathRedaction": true
+  },
+  {
+    "name": "Observer-r1.jar",
+    "originalSHA256": "92700054f7ccbd15b847864819be241eb8f5320e17767798d59d0716383f0d8b",
+    "archiveSHA256": null,
+    "privateObserverOrSyntheticCold": true
+  },
+  {
+    "name": "Observer-r2.jar",
+    "originalSHA256": "e40420e25917ae53b9dc68a878fff68f4dc1788c8efbf794c31b9554b333a4f4",
+    "archiveSHA256": null,
+    "privateObserverOrSyntheticCold": true
+  },
+  {
+    "name": "README.md",
+    "originalSHA256": "191d7ecde2d2338f2dcd935a34700037205b61898d237d4be1b0340ff5b1d3be",
+    "archiveSHA256": "191d7ecde2d2338f2dcd935a34700037205b61898d237d4be1b0340ff5b1d3be",
+    "workspacePathRedaction": false
+  },
+  {
+    "name": "-50119/SHA256SUMS",
+    "originalSHA256": "38e934638c4faf064ec18cc6ba235ef898102441f97f3505271ab17aba6476b5",
+    "archiveSHA256": "38e934638c4faf064ec18cc6ba235ef898102441f97f3505271ab17aba6476b5",
+    "workspacePathRedaction": false
+  },
+  {
+    "name": "12001/SHA256SUMS",
+    "originalSHA256": "48ff17f4082c2d1077d680427a1125c80a36ba24af7d99b4d5c3917873bad954",
+    "archiveSHA256": "48ff17f4082c2d1077d680427a1125c80a36ba24af7d99b4d5c3917873bad954",
+    "workspacePathRedaction": false
+  },
+  {
+    "name": "948123/SHA256SUMS",
+    "originalSHA256": "bc0c0c935b37566dc9f4b43f4ea2220e8cc805f6551f008c3deb5e4f23fdd33f",
+    "archiveSHA256": "bc0c0c935b37566dc9f4b43f4ea2220e8cc805f6551f008c3deb5e4f23fdd33f",
+    "workspacePathRedaction": false
+  },
+  {
+    "name": "12001/a0510000-0000-4000-8000-000000000051.dat",
+    "originalSHA256": "350632e9b4214124a63ab69d93e2c5ee1a222ab4ac249cc2ae61d9d9cc94ac6e",
+    "archiveSHA256": null,
+    "privateObserverOrSyntheticCold": true
+  },
+  {
+    "name": "12001/native.log",
+    "originalSHA256": "ddb6a00311cc9444df0a2461794f248c3a8d79396df87844db37fc90fc47c2c1",
+    "archiveSHA256": "ddb6a00311cc9444df0a2461794f248c3a8d79396df87844db37fc90fc47c2c1",
+    "workspacePathRedaction": false
+  },
+  {
+    "name": "12001/receipt.json",
+    "originalSHA256": "3bfd586b96318d2db1c3f74f515074e34c72f27561a50c2617d9eea3ce4af73f",
+    "archiveSHA256": "3bfd586b96318d2db1c3f74f515074e34c72f27561a50c2617d9eea3ce4af73f",
+    "workspacePathRedaction": false
+  },
+  {
+    "name": "948123/a0510000-0000-4000-8000-000000000051.dat",
+    "originalSHA256": "8607f7d4ae1f02461b02849beeca821fde6cfa9051a752aa03d041c587483829",
+    "archiveSHA256": null,
+    "privateObserverOrSyntheticCold": true
+  },
+  {
+    "name": "948123/native.log",
+    "originalSHA256": "8381ba1188d4c378769c4bacf4abe10338c3d838f23fdca4e5a18e26611f5289",
+    "archiveSHA256": "8381ba1188d4c378769c4bacf4abe10338c3d838f23fdca4e5a18e26611f5289",
+    "workspacePathRedaction": false
+  },
+  {
+    "name": "948123/receipt.json",
+    "originalSHA256": "af312829f8942d2490f9fbe4014200cb8ba996e30b45355bb767a2a6d31d31d6",
+    "archiveSHA256": "af312829f8942d2490f9fbe4014200cb8ba996e30b45355bb767a2a6d31d31d6",
+    "workspacePathRedaction": false
+  },
+  {
+    "name": "-50119/a0510000-0000-4000-8000-000000000051.dat",
+    "originalSHA256": "fbbac1848cfae3b07287e8d3d93af5990cfd5de587fd5ca5efbd3497eb6e5f19",
+    "archiveSHA256": null,
+    "privateObserverOrSyntheticCold": true
+  },
+  {
+    "name": "-50119/native-r2.log",
+    "originalSHA256": "0030cb0a5049019cb3a46d33d2cf534e25a884fe4504ebfe1b8fd5f0045573db",
+    "archiveSHA256": "0030cb0a5049019cb3a46d33d2cf534e25a884fe4504ebfe1b8fd5f0045573db",
+    "workspacePathRedaction": false
+  },
+  {
+    "name": "-50119/native.log",
+    "originalSHA256": "f4dcf1b168384fdcc3d5a32b9d2df3eadb6c183e9dfcf2fecd6e94c0c28199ad",
+    "archiveSHA256": "f4dcf1b168384fdcc3d5a32b9d2df3eadb6c183e9dfcf2fecd6e94c0c28199ad",
+    "workspacePathRedaction": false
+  },
+  {
+    "name": "-50119/receipt.json",
+    "originalSHA256": "de19b100b34c7c242833d2fb03145419f2bf053edd0fd11d350af3647195b0d7",
+    "archiveSHA256": "de19b100b34c7c242833d2fb03145419f2bf053edd0fd11d350af3647195b0d7",
+    "workspacePathRedaction": false
+  }
+]

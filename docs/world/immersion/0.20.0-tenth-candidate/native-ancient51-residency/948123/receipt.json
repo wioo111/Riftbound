@@ -1,0 +1,49 @@
+{
+  "seed": 948123,
+  "oldOrFresh": "fresh25",
+  "realNativeRoot": [
+    -259,
+    -54
+  ],
+  "ordinarySnapshots": [
+    "ANCIENT51 SAMPLE ORDINARY_0 allMob=2 vanilla=0 copper=1 scavenger=1 exactByType={riftstrata:copper_sentinel=1, riftstrata:ruin_scavenger=1} window=AABB[-4177.0, 67.0, -897.0] -> [-4134.0, 118.0, -844.0]",
+    "ANCIENT51 SAMPLE ORDINARY_100 allMob=2 vanilla=0 copper=1 scavenger=1 exactByType={riftstrata:copper_sentinel=1, riftstrata:ruin_scavenger=1} window=AABB[-4177.0, 67.0, -897.0] -> [-4134.0, 118.0, -844.0]",
+    "ANCIENT51 SAMPLE ORDINARY_200 allMob=2 vanilla=0 copper=1 scavenger=1 exactByType={riftstrata:copper_sentinel=1, riftstrata:ruin_scavenger=1} window=AABB[-4177.0, 67.0, -897.0] -> [-4134.0, 118.0, -844.0]",
+    "ANCIENT51 SAMPLE ORDINARY_300 allMob=2 vanilla=0 copper=1 scavenger=1 exactByType={riftstrata:copper_sentinel=1, riftstrata:ruin_scavenger=1} window=AABB[-4177.0, 67.0, -897.0] -> [-4134.0, 118.0, -844.0]",
+    "ANCIENT51 SAMPLE RELOAD allMob=2 vanilla=0 copper=1 scavenger=1 exactByType={riftstrata:copper_sentinel=1, riftstrata:ruin_scavenger=1} window=AABB[-4177.0, 67.0, -897.0] -> [-4134.0, 118.0, -844.0]"
+  ],
+  "savedResidents": {
+    "2f3e3e28-36a1-42cf-a717-b656e6c64b81": {
+      "id": "riftstrata:ruin_scavenger",
+      "pos": [
+        -4162.5,
+        77.0,
+        -859.5
+      ],
+      "persist": 1
+    },
+    "47412602-96b0-455a-969e-18ca47256957": {
+      "id": "riftstrata:copper_sentinel",
+      "pos": [
+        -4146.41806922025,
+        77.0,
+        -858.4945616755165
+      ],
+      "persist": 1
+    }
+  },
+  "originalTree": [
+    262,
+    "86c16306e36817e116d3b6827d894896dab1b6f0a23b8250a8df3841d374d3fe"
+  ],
+  "prod": "6a4d6180292e2488b880e57905faf63200a3ce0f9a9d5fdfb120fae257e64c66",
+  "fixture": "92700054f7ccbd15b847864819be241eb8f5320e17767798d59d0716383f0d8b",
+  "rawSha": "8381ba1188d4c378769c4bacf4abe10338c3d838f23fdca4e5a18e26611f5289",
+  "javaExit": 0,
+  "dimensions": [
+    "minecraft:overworld",
+    "minecraft:the_nether",
+    "minecraft:the_end",
+    "riftstrata:far_rift"
+  ]
+}

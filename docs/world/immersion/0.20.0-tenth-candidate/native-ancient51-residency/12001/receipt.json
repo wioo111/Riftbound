@@ -1,0 +1,49 @@
+{
+  "seed": 12001,
+  "oldOrFresh": "naturalColdExisting",
+  "realNativeRoot": [
+    0,
+    191
+  ],
+  "ordinarySnapshots": [
+    "ANCIENT51 SAMPLE ORDINARY_0 allMob=5 vanilla=3 copper=1 scavenger=1 exactByType={minecraft:rabbit=3, riftstrata:copper_sentinel=1, riftstrata:ruin_scavenger=1} window=AABB[-9.0, 80.0, 3037.0] -> [34.0, 131.0, 3090.0]",
+    "ANCIENT51 SAMPLE ORDINARY_100 allMob=7 vanilla=5 copper=1 scavenger=1 exactByType={minecraft:creeper=2, minecraft:rabbit=3, riftstrata:copper_sentinel=1, riftstrata:ruin_scavenger=1} window=AABB[-9.0, 80.0, 3037.0] -> [34.0, 131.0, 3090.0]",
+    "ANCIENT51 SAMPLE ORDINARY_200 allMob=8 vanilla=6 copper=1 scavenger=1 exactByType={minecraft:creeper=3, minecraft:rabbit=3, riftstrata:copper_sentinel=1, riftstrata:ruin_scavenger=1} window=AABB[-9.0, 80.0, 3037.0] -> [34.0, 131.0, 3090.0]",
+    "ANCIENT51 SAMPLE ORDINARY_300 allMob=8 vanilla=6 copper=1 scavenger=1 exactByType={minecraft:creeper=3, minecraft:rabbit=3, riftstrata:copper_sentinel=1, riftstrata:ruin_scavenger=1} window=AABB[-9.0, 80.0, 3037.0] -> [34.0, 131.0, 3090.0]",
+    "ANCIENT51 SAMPLE RELOAD allMob=11 vanilla=9 copper=1 scavenger=1 exactByType={minecraft:creeper=6, minecraft:rabbit=2, minecraft:skeleton=1, riftstrata:copper_sentinel=1, riftstrata:ruin_scavenger=1} window=AABB[-9.0, 80.0, 3037.0] -> [34.0, 131.0, 3090.0]"
+  ],
+  "savedResidents": {
+    "19996b9e-cd61-49d4-9791-b7c804d69858": {
+      "id": "riftstrata:copper_sentinel",
+      "pos": [
+        3.5246765176252413,
+        90.0,
+        3052.145583944987
+      ],
+      "persist": 1
+    },
+    "2736bb69-c6ae-4d3b-b3a8-1224d1603b9e": {
+      "id": "riftstrata:ruin_scavenger",
+      "pos": [
+        19.5,
+        90.0,
+        3052.5
+      ],
+      "persist": 1
+    }
+  },
+  "originalTree": [
+    56,
+    "2697577c545b084f74c6b8f40d4b82fe7f3b95e336543e864d3e0c97a715cb87"
+  ],
+  "prod": "6a4d6180292e2488b880e57905faf63200a3ce0f9a9d5fdfb120fae257e64c66",
+  "fixture": "92700054f7ccbd15b847864819be241eb8f5320e17767798d59d0716383f0d8b",
+  "rawSha": "ddb6a00311cc9444df0a2461794f248c3a8d79396df87844db37fc90fc47c2c1",
+  "javaExit": 0,
+  "dimensions": [
+    "minecraft:overworld",
+    "minecraft:the_nether",
+    "minecraft:the_end",
+    "riftstrata:far_rift"
+  ]
+}
