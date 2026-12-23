@@ -108,87 +108,206 @@ def extra_reactions(identifier):
                                                    for tracks in authored[identifier])
     return attack_tracks, hurt_tracks, (*death_tracks, p("body",ground_clearance[identifier]))
 
+def distinctive_rig(g, species, h):
+    """Author only visibly distinct species; leave other rigs byte-for-byte."""
+    j,b=g.joint,g.box
+    palettes={
+      "wendigo":"1b2024 827d6c 0c0f12 3e4b50 da8b55",
+      "wraith":"344157 8b98ac 1b2333 6d7798 e8e9ec",
+      "coffin_revenant":"322a25 835d3d 1b1a1b 4b3d37 a38a59",
+      "drowner":"274b43 579179 162b2b 395747 77795e",
+      "shriek_wraith":"352d3a a29b93 080810 625768 9e726c"}
+    g.palette=[tuple(bytes.fromhex(c)) for c in palettes[species].split()]
+    def veil(name, corner, size, mat, alpha, angle=None):
+        b(name,corner,size,mat,angle)
+        u,v=g.bones[name]["cubes"][-1]["uv"]; w,y,d=size
+        for py in range(v,v+y+d):
+            for px in range(u,u+2*(w+d)):
+                col=g.skin.getpixel((px,py))
+                if col[3]:g.skin.putpixel((px,py),(*col[:3],alpha))
+    hip={"wendigo":18,"wraith":16,"coffin_revenant":13,"drowner":11,"shriek_wraith":15}[species]
+    neck={"wendigo":33,"wraith":26,"coffin_revenant":23,"drowner":18,"shriek_wraith":25}[species]
+    shoulder={"wendigo":(9,27,-1),"wraith":(6,22,0),"coffin_revenant":(7,18,0),"drowner":(6,14,-1),"shriek_wraith":(4,21,0)}[species]
+    j("root",(0,0,0)); j("body",(0,hip,0),"root"); j("head",(0,neck,0),"body")
+    j("mark",(0,hip+3,0),"head" if species=="coffin_revenant" else "body")
+    for sign,side in ((-1,"l"),(1,"r")):
+        x,y,z=shoulder; x*=sign
+        j("arm_"+side,(x,y,z),"body"); j("hand_"+side,(x,hip-1,z),"arm_"+side)
+        j("leg_"+side,(sign*2,hip-2,0),"body")
+    if species=="wendigo":
+        # Heavy scapular hump, long muzzle, hollow eye sockets and wiry hocks.
+        b("body",(-9,21,-3),(18,8,9),0)
+        b("body",(-6,27,-1),(12,5,7),3)
+        b("body",(-5,17,-2),(10,6,7),2)
+        b("body",(-3,15,0),(6,5,5),0)
+        b("body",(-3,27,-8),(6,7,7),0,(-29,0,0))
+        b("mark",(-1,25,5),(2,7,2),3,(-13,0,0))
+        b("head",(-4,29,-8),(8,7,7),1)
+        b("head",(-3,29,-13),(6,4,5),1)
+        b("head",(-2,27,-12),(4,2,4),3)
+        for sign,side in ((-1,"l"),(1,"r")):
+            x=sign*9
+            b("arm_"+side,(x-2,18,-3),(4,10,6),0,(0,0,sign*11))
+            b("arm_"+side,(x-1,10,-4),(3,11,4),3,(7,0,sign*-7))
+            b("hand_"+side,(x-1,6,-6),(3,6,4),0,(7,0,sign*6))
+            b("hand_"+side,(x-1,4,-6),(1,4,3),1)
+            lx=sign*2
+            b("leg_"+side,(lx-1,10,-1),(2,7,3),0,(-14,0,sign*8))
+            b("leg_"+side,(lx-1,3,0),(2,8,2),3,(10,0,sign*-8))
+            b("leg_"+side,(lx-1,0,-3),(2,3,4),2)
+            b("head",(sign*3-1,32,-9),(2,2,1),2)
+            b("head",(sign*3-1,32,-10),(1,1,1),4)
+            name="antler_"+str(int(sign>0))
+            j(name,(sign*3,34,-3),"head")
+            b(name,(sign*4-1,34,-4),(2,6,2),1,(0,0,-sign*25))
+            b(name,(sign*7-1,38,-4),(2,5,2),1,(-17,0,-sign*29))
+            b(name,(sign*6-1,37,-6),(1,4,2),1,(35,0,sign*19))
+    elif species=="wraith":
+        # Empty leg anchors preserve old animation references. Single trailing ribbon.
+        veil("body",(-5,13,-3),(10,11,6),0,218)
+        veil("body",(-4,10,-2),(8,5,5),3,172,(-20,0,0))
+        veil("head",(-5,23,-4),(10,7,8),0,233)
+        veil("head",(-4,24,-5),(8,5,1),2,221)
+        veil("head",(-3,26,-6),(2,1,1),4,242)
+        veil("head",(1,26,-6),(2,1,1),4,242)
+        veil("mark",(-3,16,-5),(6,2,1),1,164)
+        for sign,side in ((-1,"l"),(1,"r")):
+            x=sign*6
+            veil("arm_"+side,(x-2,15,-1),(4,9,4),3,180,(2,0,sign*25))
+            veil("hand_"+side,(x-1,13,-6),(3,3,5),1,151,(23,0,sign*15))
+        tail=(((-3,8,2),(6,5,7),161),((-2,6,7),(5,4,6),113),
+              ((-1,5,11),(4,3,6),77),((0,4,15),(2,2,6),48),((1,3,19),(1,1,4),29))
+        parent="body"
+        for i,(origin,size,alpha) in enumerate(tail):
+            name=f"vapour_{i}"; j(name,(origin[0]+size[0]/2,origin[1]+1,origin[2]),parent)
+            veil(name,origin,size,3,alpha,(10,0,i*3));parent=name
+    elif species=="coffin_revenant":
+        b("body",(-4,10,-2),(8,10,5),0)
+        b("body",(-3,10,-3),(6,4,2),2)
+        # A narrow casket foot and lid crown, wide coffin shoulders, and oblique
+        # solid rails make the six-sided silhouette distinct from a crate/helmet.
+        for y,width,height,depth in ((12,5,5,7),(17,7,5,8),(22,10,5,9),(27,14,4,9),(31,9,4,8)):
+            x=-(width//2); z=-(depth//2)
+            b("head",(x,y,z),(width,height,depth),1)
+            b("head",(x+1,y,z-1),(width-2,height,1),3)
+        for side in (-1,1):
+            for x,y,thick,len_,angle in ((2.5,12,1,10,-side*14),(4.5,21,1,11,-side*21),(6,29,1,8,side*37)):
+                px=round(side*x)
+                b("head",(px,y,-5),(thick,len_,2),4,(0,0,angle))
+                g.bones["head"]["cubes"][-1]["pivot"]=[px+.5,y+1,-4]
+        for x,y,length in ((-1,15,8),(1,16,12),(-3,24,6),(3,25,6)):
+            b("head",(x,y,-6),(1,length,1),2)
+        b("head",(-4,30,-6),(8,1,1),4)
+        b("head",(-2,19,-6),(5,1,1),4)
+        b("head",(-1,24,-6),(3,3,1),4)
+        b("head",(0,25,-7),(1,1,1),2)
+        b("mark",(5,18,2),(2,6,2),4)
+        for sign,side in ((-1,"l"),(1,"r")):
+            x=sign*7;lx=sign*2
+            b("arm_"+side,(x-1,11,0),(3,8,4),0,(0,0,sign*14))
+            b("hand_"+side,(x-1,7,-3),(3,5,4),4,(-18,0,0))
+            b("leg_"+side,(lx-1,2,-1),(3,10,3),0)
+            b("leg_"+side,(lx-1,0,-3),(3,3,5),3)
+    elif species=="drowner":
+        # Low, flattened swimming profile: broad wet ribs, side gills and webbing.
+        b("body",(-6,10,-3),(12,7,9),0,(-15,0,0))
+        b("body",(-4,15,0),(8,4,7),2,(-17,0,0))
+        b("body",(-3,9,3),(6,7,5),3,(-23,0,0))
+        b("mark",(-4,15,4),(3,5,4),3,(-25,0,12))
+        b("head",(-5,14,-8),(10,6,8),0)
+        b("head",(-4,13,-11),(8,5,4),1)
+        b("head",(-3,14,-12),(6,1,1),2)
+        for sign,side in ((-1,"l"),(1,"r")):
+            gx=sign*5
+            for dz in (0,2,4):
+                b("head",(gx-1,16,-8+dz),(2,4,1),2,(0,0,sign*14))
+            b("head",(sign*3-1,17,-11),(1,1,1),4)
+            x=sign*6;lx=sign*3
+            b("arm_"+side,(x-1,8,-3),(3,8,4),3,(14,0,sign*16))
+            b("hand_"+side,(x-2,5,-8),(5,2,8),1,(-12,0,sign*14))
+            for t in (0,2,4):b("hand_"+side,(x-2+t,5,-9),(1,2,3),4)
+            b("leg_"+side,(lx-1,2,0),(3,9,4),0,(-12,0,0))
+            b("leg_"+side,(lx-1,0,0),(3,6,4),3)
+            b("leg_"+side,(lx-2,0,-2),(4,2,6),1)
+    else:
+        # Narrow pillar body and a gaping, geometrically open hood; no chest badge.
+        b("body",(-3,12,-2),(6,9,4),0)
+        b("body",(-4,19,-3),(8,3,7),3)
+        b("body",(-2,20,-2),(4,6,4),3)
+        b("mark",(-1,20,-4),(2,4,2),4)
+        b("head",(-4,25,0),(8,8,4),0)
+        b("head",(-5,30,-5),(10,4,6),1,(-5,0,0))
+        b("head",(-4,22,-4),(8,9,2),2)
+        b("head",(-5,22,-7),(2,10,5),1,(3,0,-9))
+        b("head",(3,22,-7),(2,10,5),1,(3,0,9))
+        b("head",(-4,20,-7),(8,2,5),1,(8,0,0))
+        for i in (-3,-1,1,3):b("head",(i,28,-7),(1,2,1),1)
+        for sign,side in ((-1,"l"),(1,"r")):
+            x=sign*4;lx=sign*2
+            b("arm_"+side,(x-1,11,-1),(2,11,3),0,(0,0,sign*16))
+            b("hand_"+side,(x-1,8,-3),(2,5,3),1,(-17,0,0))
+            b("leg_"+side,(lx-1,2,0),(2,11,3),0)
+            b("leg_"+side,(lx-1,0,-2),(2,2,4),3)
+
+
 def rig_for(identifier,palette,h,windup):
     g=Rig(identifier,palette)
     def bone(name, pos, parent): g.joint(name,pos,parent)
     def box(name, origin, extent, material, angle=None): g.box(name,origin,extent,material,angle)
     quadruped=identifier in {"wendigo","werewolf","drowner"}
     floating=identifier=="wraith"
-    torso=h//2
-    breadth = 10 if identifier=="coffin_revenant" else 8
-    bone("root",(0,0,0),None); bone("body",(0,torso,0),"root")
-    box("body",(-breadth//2,torso-3,-3),(breadth,h//4,6),0)
-    box("body",(-3,torso-1,-4),(6,6,1),2)
-    bone("head",(0,h-8,0),"body")
-    box("head",(-4,h-9,-3),(8,7,7 if quadruped else 6),1)
-    box("head",(-3,h-7,-4),(6,2,1),2)
-    for sign,side in ((-1,"l"),(1,"r")):
-        box("head",(sign*2-1,h-7,-5),(2,1,1),4)
-        shoulder=sign*(breadth//2+1)
-        bone("arm_"+side,(shoulder,h-10,0),"body")
-        box("arm_"+side,(shoulder-2,torso-2,-2),(4,h-9-torso+2,4),0,(0,0,sign*8))
-        bone("hand_"+side,(shoulder,torso-1,0),"arm_"+side)
-        box("hand_"+side,(shoulder-1,torso-7,-2),(3,6,4),1)
-        for i in range(2):
-            box("hand_"+side,(shoulder-1+i*2,torso-8,-2),(1,2,3),4)
-        bone("leg_"+side,(sign*2,torso-2,0),"body")
-        if not floating:
-            box("leg_"+side,(sign*2-1,3,-2),(3,torso-4,4),0)
-            box("leg_"+side,(sign*2-1,0,-3),(3,4,5),3)
-        else:
-            box("leg_"+side,(sign*3-1,5,-2),(3,torso-4,4),3,(0,0,sign*20))
-    bone("mark",(0,torso+3,-4),"body")
-    if identifier=="wendigo":
-        for i,sign in enumerate((-1,1)):
-            name=f"antler_{i}"
-            bone(name,(sign*4,h-3,0),"head")
-            box(name,(sign*4-1,h-4,-1),(2,5,3),1,(0,0,sign*32))
-            box(name,(sign*6-1,h-1,-1),(2,3,2),1,(20,0,sign*25))
-        box("head",(-2,h-10,-7),(4,5,4),1)
-        box("mark",(-2,torso+1,-5),(4,6,2),2)
-    elif identifier=="wraith":
-        box("mark",(-5,torso-2,-5),(10,7,2),3)
-        box("head",(-5,h-9,-3),(1,7,6),3)
-        box("head",(4,h-9,-3),(1,7,6),3)
-        box("body",(-4,torso+2,3),(8,8,2),2)
-    elif identifier=="coffin_revenant":
-        box("mark",(-5,torso-5,-6),(10,15,2),3)
-        box("mark",(-4,torso+7,-7),(8,4,2),3)
-        for dy in (-3,4,9):
-            box("mark",(-4,torso+dy,-7),(8,1,1),4)
-    elif identifier=="werewolf":
-        box("head",(-3,h-10,-8),(6,4,5),0)
-        box("head",(-2,h-9,-9),(4,2,1),2)
-        box("head",(-4,h-3,-1),(2,4,3),0,(0,0,-14))
-        box("head",(2,h-3,-1),(2,4,3),0,(0,0,14))
-        box("mark",(-2,torso+4,2),(4,5,5),2)
-    elif identifier=="mimic":
-        box("mark",(-5,torso-2,-5),(10,10,2),3)
-        box("mark",(-2,torso+2,-7),(4,3,2),2)
-        for i in range(3):
-            box("head",(i*2-3,h-9,-5),(1,2,2),4)
-    elif identifier=="night_hag":
-        box("head",(-6,h-3,-4),(12,2,9),2)
-        box("head",(-3,h-1,-2),(6,3,5),3,(0,0,12))
-        box("head",(-1,h-8,-6),(2,3,3),1,(27,0,0))
-        box("mark",(-2,torso+4,-6),(4,5,3),3)
-    elif identifier=="drowner":
-        box("head",(-5,h-9,-2),(2,6,5),3)
-        box("head",(3,h-9,-2),(2,6,5),3)
-        for i in range(3):
-            box("mark",(-3,torso+i*2,-5),(6,1,1),4)
-        box("body",(-1,torso+1,2),(2,8,4),2,(-23,0,0))
+    if identifier in {"wendigo","wraith","coffin_revenant","drowner","shriek_wraith"}:
+        distinctive_rig(g,identifier,h)
     else:
-        box("head",(-3,h-11,-5),(6,6,2),2)
-        box("head",(-2,h-11,-6),(4,4,1),4)
-        box("mark",(-4,torso+1,-6),(8,7,2),2)
-        for i in range(3):
-            box("mark",(-3,torso+1+i*2,-7),(6,1,1),1)
+        torso=h//2
+        breadth = 10 if identifier=="coffin_revenant" else 8
+        bone("root",(0,0,0),None); bone("body",(0,torso,0),"root")
+        box("body",(-breadth//2,torso-3,-3),(breadth,h//4,6),0)
+        box("body",(-3,torso-1,-4),(6,6,1),2)
+        bone("head",(0,h-8,0),"body")
+        box("head",(-4,h-9,-3),(8,7,7 if quadruped else 6),1)
+        box("head",(-3,h-7,-4),(6,2,1),2)
+        for sign,side in ((-1,"l"),(1,"r")):
+            box("head",(sign*2-1,h-7,-5),(2,1,1),4)
+            shoulder=sign*(breadth//2+1)
+            bone("arm_"+side,(shoulder,h-10,0),"body")
+            box("arm_"+side,(shoulder-2,torso-2,-2),(4,h-9-torso+2,4),0,(0,0,sign*8))
+            bone("hand_"+side,(shoulder,torso-1,0),"arm_"+side)
+            box("hand_"+side,(shoulder-1,torso-7,-2),(3,6,4),1)
+            for i in range(2):
+                box("hand_"+side,(shoulder-1+i*2,torso-8,-2),(1,2,3),4)
+            bone("leg_"+side,(sign*2,torso-2,0),"body")
+            if not floating:
+                box("leg_"+side,(sign*2-1,3,-2),(3,torso-4,4),0)
+                box("leg_"+side,(sign*2-1,0,-3),(3,4,5),3)
+            else:
+                box("leg_"+side,(sign*3-1,5,-2),(3,torso-4,4),3,(0,0,sign*20))
+        bone("mark",(0,torso+3,-4),"body")
+        if identifier=="werewolf":
+            box("head",(-3,h-10,-8),(6,4,5),0)
+            box("head",(-2,h-9,-9),(4,2,1),2)
+            box("head",(-4,h-3,-1),(2,4,3),0,(0,0,-14))
+            box("head",(2,h-3,-1),(2,4,3),0,(0,0,14))
+            box("mark",(-2,torso+4,2),(4,5,5),2)
+        elif identifier=="mimic":
+            box("mark",(-5,torso-2,-5),(10,10,2),3)
+            box("mark",(-2,torso+2,-7),(4,3,2),2)
+            for i in range(3):
+                box("head",(i*2-3,h-9,-5),(1,2,2),4)
+        elif identifier=="night_hag":
+            box("head",(-6,h-3,-4),(12,2,9),2)
+            box("head",(-3,h-1,-2),(6,3,5),3,(0,0,12))
+            box("head",(-1,h-8,-6),(2,3,3),1,(27,0,0))
+            box("mark",(-2,torso+4,-6),(4,5,3),3)
     lean={"wendigo":37,"werewolf":29,"mimic":-14,"night_hag":-20,"drowner":28,"shriek_wraith":-33}.get(identifier,10)
-    g.clip("idle",48,(r("body",{0:ZERO,24:[3,0,2],48:ZERO}),r("head",{0:ZERO,24:[-4,9,0],48:ZERO})),True)
+    drift=(r("vapour_1",{0:[0,-4,0],24:[2,7,-2],48:[0,-4,0]}),
+           r("vapour_3",{0:[3,4,0],24:[-3,-6,2],48:[3,4,0]})) if floating else ()
+    g.clip("idle",48,(r("body",{0:ZERO,24:[3,0,2],48:ZERO}),r("head",{0:ZERO,24:[-4,9,0],48:ZERO}),*drift),True)
     if floating:
         g.clip("walk",22,(p("body",{0:[0,1,0],11:[0,-1,0],22:[0,1,0]}),
-                         r("arm_l",{0:[-24,0,-10],11:[-19,0,-14],22:[-24,0,-10]})),True)
+                         r("arm_l",{0:[-24,0,-10],11:[-19,0,-14],22:[-24,0,-10]}),
+                         r("vapour_1",{0:[0,-6,0],11:[-4,7,2],22:[0,-6,0]}),
+                         r("vapour_3",{0:[4,6,0],11:[-2,-8,2],22:[4,6,0]})),True)
     else:
         g.clip("walk",22,tuple(r(f"{limb}_{side}",{0:[amp*sign,0,0],11:[-amp*sign,0,0],22:[amp*sign,0,0]})
                    for limb,amp in (("leg",25),("arm",-19)) for side,sign in (("l",1),("r",-1))),True)
@@ -204,7 +323,14 @@ def rig_for(identifier,palette,h,windup):
     g.clip("hurt",9,(r("body",{0:ZERO,2:[-14,0,12],9:ZERO}), *hurt_extra))
     g.clip("death",19,(r("root",{0:ZERO,8:[-8,0,-25],19:[0,0,-84]}),
                        p("root",{0:ZERO,12:[0,-2,0],19:[0,2,0]}), *death_extra))
-    g.save(3.25 if identifier=="wendigo" else 2.7, 2.9)
+    if identifier=="shriek_wraith":
+        # The attack key shows an opening mouth; the original animation lengths stay unchanged.
+        jaw=g.bones["head"]
+        g.joint("jaw",(0,22,-3),"head");g.bones["jaw"]["cubes"]=[jaw["cubes"].pop(5)]
+        for clip,frames in (("listen",{0:ZERO,windup//2:[16,0,0],windup:[29,0,0]}),
+                            ("action",{0:[29,0,0],5:[37,0,0],18:ZERO})):
+            g.clips[clip]["bones"]["jaw"]={"rotation":{str(t/20):v for t,v in frames.items()}}
+    g.save(3.25 if identifier=="wendigo" else 2.7, 3.6 if floating else 2.9)
 
 BIOMES={
  "wendigo":["taiga","snowy_taiga","old_growth_pine_taiga","old_growth_spruce_taiga","grove","dark_forest"],

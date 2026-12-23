@@ -1,5 +1,7 @@
 package dev.riftstrata.world.wildlife;
 
+import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
@@ -31,9 +33,17 @@ public final class WildCreatureRenderers {
     }
 
     private static final class Renderer<T extends WildMonster> extends GeoEntityRenderer<T> {
+        private final boolean spectral;
         Renderer(EntityRendererProvider.Context context, String id, float shadow) {
             super(context, new Model<>(id));
+            spectral = "wraith".equals(id);
             shadowRadius = shadow;
+        }
+        @Override public RenderType getRenderType(T mob, ResourceLocation texture,
+                                                   MultiBufferSource buffers, float partialTick) {
+            // Preserve true per-texel alpha on the trailing wraith ribbon only.
+            return spectral ? RenderType.entityTranslucent(texture)
+                    : super.getRenderType(mob, texture, buffers, partialTick);
         }
         @Override protected float getDeathMaxRotation(T mob) { return 0; }
         @Override public boolean shouldRender(T mob, net.minecraft.client.renderer.culling.Frustum frustum,
