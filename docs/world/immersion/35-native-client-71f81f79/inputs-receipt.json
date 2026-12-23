@@ -1,0 +1,16 @@
+{
+  "source_jar": "/workspace/scratch/8b668d397669/immersion-spec-20261224/qa-71f81f79/PRIVATE-IMMERSION-71f81f79-complete.jar",
+  "sha256": "024370ab5771aba533173d541466b6e1d4cdd9dfcfcd9e61695309aae6d710fd",
+  "bytes": 9083259,
+  "sole_mod": "instance/mods/riftstrata-0.19.1-candidate-complete.jar",
+  "source_prior": "Run-LongNight275-Low-b245 only isolated launch arguments/options",
+  "fresh_empty_saves": true,
+  "controlled_command_fixture": true,
+  "width": 640,
+  "height": 360,
+  "heap_MiB": 1280,
+  "cpu": 1,
+  "particle_mode_initial": "minimal",
+  "credentials_copied": false,
+  "prior_world_copied": false
+}

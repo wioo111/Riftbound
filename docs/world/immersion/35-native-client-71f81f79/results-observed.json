@@ -1,0 +1,905 @@
+{
+  "candidate_sha256": "024370ab5771aba533173d541466b6e1d4cdd9dfcfcd9e61695309aae6d710fd",
+  "test_world_mode": "fresh synthetic command-built, no natural generation claim",
+  "species": [
+    {
+      "id": "wendigo",
+      "static_view": "ACTUAL_VISIBLE",
+      "views": [
+        {
+          "name": "group01-front.png",
+          "sha256": "daeff6dd35666686070758b94c8f0f133a4cb93b018f2f12640efaee76c06599"
+        },
+        {
+          "name": "wendigo-front.png",
+          "sha256": "409aa84b650bdd9dc423f8ef04fb139907ecb9f18fec96e4315d4b9b1d766052"
+        }
+      ],
+      "visual_identity": "Actual current rendered entity, no missing pink-black texture observed in inspected front/group views",
+      "native_ai": "NOT_RUN",
+      "native_animation": "NOT_RUN",
+      "audio_subtitles": "NOT_RUN",
+      "low_particles": "NOT_RUN",
+      "command_death_visual": "NOT_RUN",
+      "evidence": [],
+      "notes": [
+        "Observed controlled summon via actual UI and native feedback. NoAI/NoGravity static. No natural ecology or attack claim.",
+        "Close camera cut antler tips; group view captures whole form."
+      ]
+    },
+    {
+      "id": "wraith",
+      "static_view": "ACTUAL_VISIBLE",
+      "views": [
+        {
+          "name": "group01-front.png",
+          "sha256": "daeff6dd35666686070758b94c8f0f133a4cb93b018f2f12640efaee76c06599"
+        },
+        {
+          "name": "wraith-front.png",
+          "sha256": "2f87525a28d7cb0e1cc53887d3ab1652deff3bf6dae16aef08a3aaabc00163ec"
+        }
+      ],
+      "visual_identity": "Actual current rendered entity, no missing pink-black texture observed in inspected front/group views",
+      "native_ai": "NOT_RUN",
+      "native_animation": "NOT_RUN",
+      "audio_subtitles": "NOT_RUN",
+      "low_particles": "NOT_RUN",
+      "command_death_visual": "NOT_RUN",
+      "evidence": [],
+      "notes": [
+        "Observed controlled summon via actual UI and native feedback. NoAI/NoGravity static. No natural ecology or attack claim."
+      ]
+    },
+    {
+      "id": "coffin_revenant",
+      "static_view": "ACTUAL_VISIBLE",
+      "views": [
+        {
+          "name": "group01-front.png",
+          "sha256": "daeff6dd35666686070758b94c8f0f133a4cb93b018f2f12640efaee76c06599"
+        },
+        {
+          "name": "coffin_revenant-front.png",
+          "sha256": "91b7059e10afedd80305d31d9ca6346b3e99aff298086a6339e62ee0409b40a0"
+        }
+      ],
+      "visual_identity": "Actual current rendered entity, no missing pink-black texture observed in inspected front/group views",
+      "native_ai": "NOT_RUN",
+      "native_animation": "NOT_RUN",
+      "audio_subtitles": "NOT_RUN",
+      "low_particles": "NOT_RUN",
+      "command_death_visual": "NOT_RUN",
+      "evidence": [],
+      "notes": [
+        "Observed controlled summon via actual UI and native feedback. NoAI/NoGravity static. No natural ecology or attack claim."
+      ]
+    },
+    {
+      "id": "werewolf",
+      "static_view": "ACTUAL_VISIBLE",
+      "views": [
+        {
+          "name": "group01-front.png",
+          "sha256": "daeff6dd35666686070758b94c8f0f133a4cb93b018f2f12640efaee76c06599"
+        },
+        {
+          "name": "werewolf-front.png",
+          "sha256": "b483a80f5a8d2fc6761f993aee366973614e5f0d1c20faa78eb070a3c704fb15"
+        }
+      ],
+      "visual_identity": "Actual current rendered entity, no missing pink-black texture observed in inspected front/group views",
+      "native_ai": "NOT_RUN",
+      "native_animation": "NOT_RUN",
+      "audio_subtitles": "NOT_RUN",
+      "low_particles": "NOT_RUN",
+      "command_death_visual": "NOT_RUN",
+      "evidence": [],
+      "notes": [
+        "Observed controlled summon via actual UI and native feedback. NoAI/NoGravity static. No natural ecology or attack claim."
+      ]
+    },
+    {
+      "id": "mimic",
+      "static_view": "ACTUAL_VISIBLE",
+      "views": [
+        {
+          "name": "group02-front.png",
+          "sha256": "39db9837258ef56a2b1e7dbdebd428f715703677cb7ab89dad3856bf4b797220"
+        },
+        {
+          "name": "mimic-front.png",
+          "sha256": "975b49a4f92aa4a71f09d5bc448a935ab669fb8550e141e84ea99755bd384222"
+        }
+      ],
+      "visual_identity": "Actual current rendered entity, no missing pink-black texture observed in inspected front/group views",
+      "native_ai": "NOT_RUN",
+      "native_animation": "NOT_RUN",
+      "audio_subtitles": "NOT_RUN",
+      "low_particles": "NOT_RUN",
+      "command_death_visual": "NOT_RUN",
+      "evidence": [],
+      "notes": [
+        "Observed controlled summon via actual UI and native feedback. NoAI/NoGravity static. No natural ecology or attack claim."
+      ]
+    },
+    {
+      "id": "night_hag",
+      "static_view": "ACTUAL_VISIBLE",
+      "views": [
+        {
+          "name": "group02-front.png",
+          "sha256": "39db9837258ef56a2b1e7dbdebd428f715703677cb7ab89dad3856bf4b797220"
+        },
+        {
+          "name": "night_hag-front.png",
+          "sha256": "89efa4fcc7ae7c0d158979d9267f5930a3357fb228046fb8c24dcf4f630f469f"
+        }
+      ],
+      "visual_identity": "Actual current rendered entity, no missing pink-black texture observed in inspected front/group views",
+      "native_ai": "NOT_RUN",
+      "native_animation": "NOT_RUN",
+      "audio_subtitles": "NOT_RUN",
+      "low_particles": "NOT_RUN",
+      "command_death_visual": "NOT_RUN",
+      "evidence": [],
+      "notes": [
+        "Observed controlled summon via actual UI and native feedback. NoAI/NoGravity static. No natural ecology or attack claim."
+      ]
+    },
+    {
+      "id": "drowner",
+      "static_view": "ACTUAL_VISIBLE",
+      "views": [
+        {
+          "name": "screenshots/groupwater-front.png",
+          "sha256": "1eb61a23e3f8879f07cebdb3e7cabf6ef5322209e647f6afa927743492880e4d"
+        },
+        {
+          "name": "screenshots/drowner-front.png",
+          "sha256": "ab82730fb19ebb47c30f47991d8603b51524702a14a315f8f4301c3b73d7b46e"
+        },
+        {
+          "name": "screenshots/drowner-water-close.png",
+          "sha256": "8fc869b4da6c97d7f075540d77cc9c006937ddf58ffa8cfb8f0dc981d02beb33"
+        }
+      ],
+      "visual_identity": "Actual current model visible in controlled underwater close camera, no missing magenta texture observed.",
+      "native_ai": "NOT_RUN",
+      "native_animation": "NOT_RUN",
+      "audio_subtitles": "NOT_RUN",
+      "low_particles": "NOT_RUN",
+      "command_death_visual": "NOT_RUN",
+      "evidence": [],
+      "notes": [
+        "Actual native command spawn and controlled water tank; static renderer only, no natural ecology/attack or activation claim."
+      ]
+    },
+    {
+      "id": "shriek_wraith",
+      "static_view": "ACTUAL_VISIBLE",
+      "views": [
+        {
+          "name": "group02-front.png",
+          "sha256": "39db9837258ef56a2b1e7dbdebd428f715703677cb7ab89dad3856bf4b797220"
+        },
+        {
+          "name": "shriek_wraith-front.png",
+          "sha256": "314ac3b95716f7843db07ba50e52c3d158c2687a3241e4c3c953f907e5cb9b3c"
+        }
+      ],
+      "visual_identity": "Actual current rendered entity, no missing pink-black texture observed in inspected front/group views",
+      "native_ai": "NOT_RUN",
+      "native_animation": "NOT_RUN",
+      "audio_subtitles": "NOT_RUN",
+      "low_particles": "NOT_RUN",
+      "command_death_visual": "NOT_RUN",
+      "evidence": [],
+      "notes": [
+        "Observed controlled summon via actual UI and native feedback. NoAI/NoGravity static. No natural ecology or attack claim."
+      ]
+    },
+    {
+      "id": "star_deer",
+      "static_view": "ACTUAL_VISIBLE",
+      "views": [
+        {
+          "name": "group02-front.png",
+          "sha256": "39db9837258ef56a2b1e7dbdebd428f715703677cb7ab89dad3856bf4b797220"
+        },
+        {
+          "name": "star_deer-front.png",
+          "sha256": "0290cc0d3992fb26bb5b5bd5e8c95471e121259a0fb49d65723bba7f2eae8112"
+        }
+      ],
+      "visual_identity": "Actual current rendered entity, no missing pink-black texture observed in inspected front/group views",
+      "native_ai": "NOT_RUN",
+      "native_animation": "NOT_RUN",
+      "audio_subtitles": "NOT_RUN",
+      "low_particles": "NOT_RUN",
+      "command_death_visual": "NOT_RUN",
+      "evidence": [],
+      "notes": [
+        "Observed controlled summon via actual UI and native feedback. NoAI/NoGravity static. No natural ecology or attack claim."
+      ]
+    },
+    {
+      "id": "crystal_butterfly",
+      "static_view": "ACTUAL_VISIBLE",
+      "views": [
+        {
+          "name": "screenshots/crystal_butterfly-front.png",
+          "sha256": "d9a8337f61dd19efa4f897a94e04f80f9240a2ece3e246866700560211f8fafb"
+        }
+      ],
+      "visual_identity": "Actual current rendered entity; no missing pink-black texture observed in inspected views",
+      "native_ai": "NOT_RUN",
+      "native_animation": "NOT_RUN",
+      "audio_subtitles": "NOT_RUN",
+      "low_particles": "NOT_RUN",
+      "command_death_visual": "NOT_RUN",
+      "evidence": [],
+      "notes": [
+        "Actual command-spawn controlled rendering. Not natural population/AI evidence."
+      ]
+    },
+    {
+      "id": "floating_whale",
+      "static_view": "ACTUAL_VISIBLE",
+      "views": [
+        {
+          "name": "screenshots/floating_whale-front.png",
+          "sha256": "bae960b0affd218c141271293fa302ea85fc2e2072dfbcc83724221c24eebdfd"
+        },
+        {
+          "name": "screenshots/floating_whale-side.png",
+          "sha256": "48bdb3497ed8c5948d79508a86cc3ac7bfce3b0b8d2918d3f2436517f2404868"
+        },
+        {
+          "name": "screenshots/whale-active-a.png",
+          "sha256": "037350b271663c3339df5c229ec444460f0cb30280d2664853a2bd7f92c6f1db"
+        },
+        {
+          "name": "screenshots/whale-active-b.png",
+          "sha256": "2e795c52dcbae452ed7cfebdd6b483121f333ab5f6154023111413e0e737f17d"
+        },
+        {
+          "name": "screenshots/whale-active-c.png",
+          "sha256": "d90ece6b6ba6cc01dd39b7f7944d211c396bcd8987814f172aa0ad501365ac54"
+        },
+        {
+          "name": "whale_active_motion.mkv",
+          "sha256": "33f0fd738718f0b3b66a5ddf437cd4282a4fa42e2b0573e91145dc78100b7854"
+        }
+      ],
+      "visual_identity": "Actual current rendered entity; no missing pink-black texture observed in inspected views",
+      "native_ai": "NOT_RUN",
+      "native_animation": "CONTROLLED_AI_MOTION_OBSERVED_ADULT_HOLD",
+      "audio_subtitles": "NOT_RUN",
+      "low_particles": "NOT_RUN",
+      "command_death_visual": "NOT_RUN",
+      "evidence": [],
+      "notes": [
+        "Actual command-spawn controlled rendering. Not natural population/AI evidence.",
+        "NoAI actual juvenile scale .27 visible. Separate command AI-enabled specimen had visible body pose/position change but adult hull never visibly emerged; adult rendering HOLD. Not natural."
+      ]
+    },
+    {
+      "id": "rock_shell",
+      "static_view": "ACTUAL_VISIBLE",
+      "views": [
+        {
+          "name": "group03-front.png",
+          "sha256": "3d1674ad04b796099fff49800edb72cef9c88c2db2304ca99787d7368e27f2ee"
+        },
+        {
+          "name": "rock_shell-front.png",
+          "sha256": "fe659d4f31055b1cae5a1f247b598d04998aca9394e865e0ace6d0ca2739f19c"
+        }
+      ],
+      "visual_identity": "Actual current rendered entity, no missing pink-black texture observed in inspected front/group views",
+      "native_ai": "NOT_RUN",
+      "native_animation": "NOT_RUN",
+      "audio_subtitles": "NOT_RUN",
+      "low_particles": "NOT_RUN",
+      "command_death_visual": "NOT_RUN",
+      "evidence": [],
+      "notes": [
+        "Observed controlled summon via actual UI and native feedback. NoAI/NoGravity static. No natural ecology or attack claim."
+      ]
+    },
+    {
+      "id": "rift_hound",
+      "static_view": "ACTUAL_VISIBLE",
+      "views": [
+        {
+          "name": "group03-front.png",
+          "sha256": "3d1674ad04b796099fff49800edb72cef9c88c2db2304ca99787d7368e27f2ee"
+        },
+        {
+          "name": "rift_hound-front.png",
+          "sha256": "d60fd81b486f5bea7916c204fd836a2a4bca4c6953acabb84c78113969930170"
+        }
+      ],
+      "visual_identity": "Actual current rendered entity, no missing pink-black texture observed in inspected front/group views",
+      "native_ai": "NOT_RUN",
+      "native_animation": "NOT_RUN",
+      "audio_subtitles": "NOT_RUN",
+      "low_particles": "NOT_RUN",
+      "command_death_visual": "NOT_RUN",
+      "evidence": [],
+      "notes": [
+        "Observed controlled summon via actual UI and native feedback. NoAI/NoGravity static. No natural ecology or attack claim."
+      ]
+    },
+    {
+      "id": "void_eel",
+      "static_view": "ACTUAL_VISIBLE",
+      "views": [
+        {
+          "name": "screenshots/void_eel-front.png",
+          "sha256": "eb15f16e7403d911e39cd9566ab3a8fbecde834ff5e83b35ec57a33354cdc1fe"
+        }
+      ],
+      "visual_identity": "Actual current rendered entity; no missing pink-black texture observed in inspected views",
+      "native_ai": "NOT_RUN",
+      "native_animation": "NOT_RUN",
+      "audio_subtitles": "NOT_RUN",
+      "low_particles": "NOT_RUN",
+      "command_death_visual": "NOT_RUN",
+      "evidence": [],
+      "notes": [
+        "Actual command-spawn controlled rendering. Not natural population/AI evidence."
+      ]
+    },
+    {
+      "id": "lost_sentinel",
+      "static_view": "ACTUAL_VISIBLE",
+      "views": [
+        {
+          "name": "group03-front.png",
+          "sha256": "3d1674ad04b796099fff49800edb72cef9c88c2db2304ca99787d7368e27f2ee"
+        },
+        {
+          "name": "lost_sentinel-front.png",
+          "sha256": "a9066c0700444cda62cc3514f13335f7eb082fbbbbd3a64c4b85c18c64b8df64"
+        }
+      ],
+      "visual_identity": "Actual current rendered entity, no missing pink-black texture observed in inspected front/group views",
+      "native_ai": "NOT_RUN",
+      "native_animation": "NOT_RUN",
+      "audio_subtitles": "NOT_RUN",
+      "low_particles": "NOT_RUN",
+      "command_death_visual": "NOT_RUN",
+      "evidence": [],
+      "notes": [
+        "Observed controlled summon via actual UI and native feedback. NoAI/NoGravity static. No natural ecology or attack claim."
+      ]
+    },
+    {
+      "id": "court_guard",
+      "static_view": "ACTUAL_VISIBLE",
+      "views": [
+        {
+          "name": "group03-front.png",
+          "sha256": "3d1674ad04b796099fff49800edb72cef9c88c2db2304ca99787d7368e27f2ee"
+        },
+        {
+          "name": "court_guard-front.png",
+          "sha256": "4e9b18dca182882961e0abce3ce8edc4282782228c1e95ce776d8295d9a3f0a7"
+        }
+      ],
+      "visual_identity": "Actual current rendered entity, no missing pink-black texture observed in inspected front/group views",
+      "native_ai": "NOT_RUN",
+      "native_animation": "NOT_RUN",
+      "audio_subtitles": "NOT_RUN",
+      "low_particles": "NOT_RUN",
+      "command_death_visual": "NOT_RUN",
+      "evidence": [],
+      "notes": [
+        "Observed controlled summon via actual UI and native feedback. NoAI/NoGravity static. No natural ecology or attack claim."
+      ]
+    },
+    {
+      "id": "copper_sentinel",
+      "static_view": "ACTUAL_VISIBLE",
+      "views": [
+        {
+          "name": "group04-front.png",
+          "sha256": "79b78f6e1a2b057f94ca7cb3ddabec32884d362dcae56a521ad03fa28dd92f25"
+        },
+        {
+          "name": "copper_sentinel-front.png",
+          "sha256": "ecd6350b84569557bb1e1095a4079a399e8c33145fe0be900f7aeca283c2a35c"
+        }
+      ],
+      "visual_identity": "Actual current rendered entity, no missing pink-black texture observed in inspected front/group views",
+      "native_ai": "NOT_RUN",
+      "native_animation": "NOT_RUN",
+      "audio_subtitles": "NOT_RUN",
+      "low_particles": "NOT_RUN",
+      "command_death_visual": "NOT_RUN",
+      "evidence": [],
+      "notes": [
+        "Observed controlled summon via actual UI and native feedback. NoAI/NoGravity static. No natural ecology or attack claim."
+      ]
+    },
+    {
+      "id": "ruin_scavenger",
+      "static_view": "ACTUAL_VISIBLE",
+      "views": [
+        {
+          "name": "group04-front.png",
+          "sha256": "79b78f6e1a2b057f94ca7cb3ddabec32884d362dcae56a521ad03fa28dd92f25"
+        },
+        {
+          "name": "ruin_scavenger-front.png",
+          "sha256": "993463ca81c841214f11583144de6282a3e93068a44bbf41a52fa9c97fe5d433"
+        }
+      ],
+      "visual_identity": "Actual current rendered entity, no missing pink-black texture observed in inspected front/group views",
+      "native_ai": "NOT_RUN",
+      "native_animation": "NOT_RUN",
+      "audio_subtitles": "NOT_RUN",
+      "low_particles": "NOT_RUN",
+      "command_death_visual": "NOT_RUN",
+      "evidence": [],
+      "notes": [
+        "Observed controlled summon via actual UI and native feedback. NoAI/NoGravity static. No natural ecology or attack claim."
+      ]
+    },
+    {
+      "id": "silent_miner",
+      "static_view": "ACTUAL_VISIBLE",
+      "views": [
+        {
+          "name": "group04-front.png",
+          "sha256": "79b78f6e1a2b057f94ca7cb3ddabec32884d362dcae56a521ad03fa28dd92f25"
+        },
+        {
+          "name": "silent_miner-front.png",
+          "sha256": "5ac31b307de06c95e03b6633d3a6a183e33d04bc39d288b71c2e7f80fa1896db"
+        }
+      ],
+      "visual_identity": "Actual current rendered entity, no missing pink-black texture observed in inspected front/group views",
+      "native_ai": "NOT_RUN",
+      "native_animation": "NOT_RUN",
+      "audio_subtitles": "NOT_RUN",
+      "low_particles": "NOT_RUN",
+      "command_death_visual": "NOT_RUN",
+      "evidence": [],
+      "notes": [
+        "Observed controlled summon via actual UI and native feedback. NoAI/NoGravity static. No natural ecology or attack claim."
+      ]
+    },
+    {
+      "id": "bell_keeper",
+      "static_view": "ACTUAL_VISIBLE",
+      "views": [
+        {
+          "name": "group04-front.png",
+          "sha256": "79b78f6e1a2b057f94ca7cb3ddabec32884d362dcae56a521ad03fa28dd92f25"
+        },
+        {
+          "name": "bell_keeper-front.png",
+          "sha256": "04b5d41f06ab5c7e364755f7e42e842e161c30bc2e80f89c96411e5a5db8257b"
+        },
+        {
+          "name": "bell_keeper-back.png",
+          "sha256": "d7619dc55579ed668bbe8014dcac6770da8f68cc067082dc20a725665385cb03"
+        },
+        {
+          "name": "bell_keeper-side.png",
+          "sha256": "dc7fe44da530e4d22ada3df5930fb5a481d71ff8b378fc6619afcc8e9c6fa567"
+        }
+      ],
+      "visual_identity": "Actual current rendered entity, no missing pink-black texture observed in inspected front/group views",
+      "native_ai": "NOT_RUN",
+      "native_animation": "NOT_RUN",
+      "audio_subtitles": "NOT_RUN",
+      "low_particles": "NOT_RUN",
+      "command_death_visual": "NOT_RUN",
+      "evidence": [],
+      "notes": [
+        "Observed controlled summon via actual UI and native feedback. NoAI/NoGravity static. No natural ecology or attack claim.",
+        "Rear and side clearly show flaring copper bell and timber yoke."
+      ]
+    },
+    {
+      "id": "iron_mask_prisoner",
+      "static_view": "ACTUAL_VISIBLE",
+      "views": [
+        {
+          "name": "group05-front.png",
+          "sha256": "f67704ae25fd1d60076568f572c6be6427f00ea54344092b2afd9b5be4843c01"
+        },
+        {
+          "name": "iron_mask_prisoner-front.png",
+          "sha256": "aaec7d047e742b50f994648f01f9a6c89390ffc274087828079160a7f0d06164"
+        }
+      ],
+      "visual_identity": "Actual current rendered entity, no missing pink-black texture observed in inspected front/group views",
+      "native_ai": "NOT_RUN",
+      "native_animation": "NOT_RUN",
+      "audio_subtitles": "NOT_RUN",
+      "low_particles": "NOT_RUN",
+      "command_death_visual": "NOT_RUN",
+      "evidence": [],
+      "notes": [
+        "Observed controlled summon via actual UI and native feedback. NoAI/NoGravity static. No natural ecology or attack claim."
+      ]
+    },
+    {
+      "id": "ash_feather_hunter",
+      "static_view": "ACTUAL_VISIBLE",
+      "views": [
+        {
+          "name": "group05-front.png",
+          "sha256": "f67704ae25fd1d60076568f572c6be6427f00ea54344092b2afd9b5be4843c01"
+        },
+        {
+          "name": "ash_feather_hunter-front.png",
+          "sha256": "a2df0c928c7c8aa5098cdb7d29e0bd7470cec2ef467307affbf7055d1e7fb9dd"
+        }
+      ],
+      "visual_identity": "Actual current rendered entity, no missing pink-black texture observed in inspected front/group views",
+      "native_ai": "NOT_RUN",
+      "native_animation": "NOT_RUN",
+      "audio_subtitles": "NOT_RUN",
+      "low_particles": "NOT_RUN",
+      "command_death_visual": "NOT_RUN",
+      "evidence": [],
+      "notes": [
+        "Observed controlled summon via actual UI and native feedback. NoAI/NoGravity static. No natural ecology or attack claim."
+      ]
+    },
+    {
+      "id": "acid_beetle",
+      "static_view": "ACTUAL_VISIBLE",
+      "views": [
+        {
+          "name": "group05-front.png",
+          "sha256": "f67704ae25fd1d60076568f572c6be6427f00ea54344092b2afd9b5be4843c01"
+        },
+        {
+          "name": "acid_beetle-front.png",
+          "sha256": "a12280b62a4254a846ce88196cf9ca1cf70dae07684a0849c9e64dda10fa5959"
+        }
+      ],
+      "visual_identity": "Actual current rendered entity, no missing pink-black texture observed in inspected front/group views",
+      "native_ai": "NOT_RUN",
+      "native_animation": "NOT_RUN",
+      "audio_subtitles": "NOT_RUN",
+      "low_particles": "NOT_RUN",
+      "command_death_visual": "NOT_RUN",
+      "evidence": [],
+      "notes": [
+        "Observed controlled summon via actual UI and native feedback. NoAI/NoGravity static. No natural ecology or attack claim."
+      ]
+    },
+    {
+      "id": "stele_bearer",
+      "static_view": "ACTUAL_VISIBLE",
+      "views": [
+        {
+          "name": "group05-front.png",
+          "sha256": "f67704ae25fd1d60076568f572c6be6427f00ea54344092b2afd9b5be4843c01"
+        },
+        {
+          "name": "stele_bearer-front.png",
+          "sha256": "434595e217d64c68436e50ca934b512fa2e9e253f80bbed73d853acc2cf52944"
+        }
+      ],
+      "visual_identity": "Actual current rendered entity, no missing pink-black texture observed in inspected front/group views",
+      "native_ai": "NOT_RUN",
+      "native_animation": "NOT_RUN",
+      "audio_subtitles": "NOT_RUN",
+      "low_particles": "NOT_RUN",
+      "command_death_visual": "NOT_RUN",
+      "evidence": [],
+      "notes": [
+        "Observed controlled summon via actual UI and native feedback. NoAI/NoGravity static. No natural ecology or attack claim."
+      ]
+    },
+    {
+      "id": "lampless_watchman",
+      "static_view": "ACTUAL_VISIBLE",
+      "views": [
+        {
+          "name": "screenshots/group06-front.png",
+          "sha256": "9d4dda6733d05bdb2872baa69f75ae8132c3f2237591690b75683dea13b285be"
+        },
+        {
+          "name": "screenshots/lampless_watchman-front.png",
+          "sha256": "b496bf7ad4b71f0425f17b884be7d458207d1c72def7fb9a980a733420b4932f"
+        }
+      ],
+      "visual_identity": "Actual current rendered entity; no missing pink-black texture observed in inspected views",
+      "native_ai": "NOT_RUN",
+      "native_animation": "NOT_RUN",
+      "audio_subtitles": "NOT_RUN",
+      "low_particles": "NOT_RUN",
+      "command_death_visual": "NOT_RUN",
+      "evidence": [],
+      "notes": [
+        "Actual command-spawn controlled rendering. Not natural population/AI evidence."
+      ]
+    },
+    {
+      "id": "bone_stitcher",
+      "static_view": "ACTUAL_VISIBLE",
+      "views": [
+        {
+          "name": "screenshots/group06-front.png",
+          "sha256": "9d4dda6733d05bdb2872baa69f75ae8132c3f2237591690b75683dea13b285be"
+        },
+        {
+          "name": "screenshots/bone_stitcher-front.png",
+          "sha256": "a411fd1134605ac947c0a321384f98757eb0ff832f1594d98698b4675eae48a3"
+        }
+      ],
+      "visual_identity": "Actual current rendered entity; no missing pink-black texture observed in inspected views",
+      "native_ai": "NOT_RUN",
+      "native_animation": "NOT_RUN",
+      "audio_subtitles": "NOT_RUN",
+      "low_particles": "NOT_RUN",
+      "command_death_visual": "NOT_RUN",
+      "evidence": [],
+      "notes": [
+        "Actual command-spawn controlled rendering. Not natural population/AI evidence."
+      ]
+    },
+    {
+      "id": "red_clad_ghost",
+      "static_view": "ACTUAL_VISIBLE",
+      "views": [
+        {
+          "name": "screenshots/group06-front.png",
+          "sha256": "9d4dda6733d05bdb2872baa69f75ae8132c3f2237591690b75683dea13b285be"
+        },
+        {
+          "name": "screenshots/red_clad_ghost-front.png",
+          "sha256": "f68069886a5acd58cf0ea37d089b2c684829742f33be947ce37cea30f67117f3"
+        }
+      ],
+      "visual_identity": "Actual current rendered entity; no missing pink-black texture observed in inspected views",
+      "native_ai": "NOT_RUN",
+      "native_animation": "NOT_RUN",
+      "audio_subtitles": "NOT_RUN",
+      "low_particles": "NOT_RUN",
+      "command_death_visual": "NOT_RUN",
+      "evidence": [],
+      "notes": [
+        "Actual command-spawn controlled rendering. Not natural population/AI evidence."
+      ]
+    },
+    {
+      "id": "corpse_dog",
+      "static_view": "ACTUAL_VISIBLE",
+      "views": [
+        {
+          "name": "screenshots/group06-front.png",
+          "sha256": "9d4dda6733d05bdb2872baa69f75ae8132c3f2237591690b75683dea13b285be"
+        },
+        {
+          "name": "screenshots/corpse_dog-front.png",
+          "sha256": "6efc8a1e1a8c1d33eb1c2882d517f21e4069b9671646a8668f6b343572cb03e0"
+        }
+      ],
+      "visual_identity": "Actual current rendered entity; no missing pink-black texture observed in inspected views",
+      "native_ai": "NOT_RUN",
+      "native_animation": "NOT_RUN",
+      "audio_subtitles": "NOT_RUN",
+      "low_particles": "NOT_RUN",
+      "command_death_visual": "NOT_RUN",
+      "evidence": [],
+      "notes": [
+        "Actual command-spawn controlled rendering. Not natural population/AI evidence."
+      ]
+    },
+    {
+      "id": "crag_burrower",
+      "static_view": "ACTUAL_VISIBLE",
+      "views": [
+        {
+          "name": "screenshots/group07-front.png",
+          "sha256": "0fdc2b5e63e85f672d523f479f8afbc971d86615a01204a92e5d0949037fa4c6"
+        },
+        {
+          "name": "screenshots/crag_burrower-front.png",
+          "sha256": "857b48d21d9806857a35acc6014c5f2a418b7f92b8c49289bb57733e9b3d3555"
+        }
+      ],
+      "visual_identity": "Actual current rendered entity; no missing pink-black texture observed in inspected views",
+      "native_ai": "NOT_RUN",
+      "native_animation": "NOT_RUN",
+      "audio_subtitles": "NOT_RUN",
+      "low_particles": "NOT_RUN",
+      "command_death_visual": "NOT_RUN",
+      "evidence": [],
+      "notes": [
+        "Actual command-spawn controlled rendering. Not natural population/AI evidence."
+      ]
+    },
+    {
+      "id": "corrosion_wing",
+      "static_view": "ACTUAL_VISIBLE",
+      "views": [
+        {
+          "name": "screenshots/crystal_butterfly-front.png",
+          "sha256": "d9a8337f61dd19efa4f897a94e04f80f9240a2ece3e246866700560211f8fafb"
+        },
+        {
+          "name": "screenshots/void_eel-front.png",
+          "sha256": "eb15f16e7403d911e39cd9566ab3a8fbecde834ff5e83b35ec57a33354cdc1fe"
+        },
+        {
+          "name": "screenshots/corrosion_wing-aimed.png",
+          "sha256": "3ce27abc7feddf22d9825c821e650257e3b8351c182f72604a5057738418ec78"
+        }
+      ],
+      "visual_identity": "Actual current rendered entity; no missing pink-black texture observed in inspected views",
+      "native_ai": "NOT_RUN",
+      "native_animation": "NOT_RUN",
+      "audio_subtitles": "ACTUAL_NATIVE_SUBTITLE_ONLY",
+      "low_particles": "NOT_RUN",
+      "command_death_visual": "NOT_RUN",
+      "evidence": [],
+      "notes": [
+        "Actual command-spawn controlled rendering. Not natural population/AI evidence.",
+        "Actual Torn membranes flap subtitle after spawn, native wing moves beyond fixed aim. Separate actual retarget screenshot preserved. Audio waveform not independently recorded."
+      ]
+    },
+    {
+      "id": "blood_sac_crawler",
+      "static_view": "ACTUAL_VISIBLE",
+      "views": [
+        {
+          "name": "screenshots/group07-front.png",
+          "sha256": "0fdc2b5e63e85f672d523f479f8afbc971d86615a01204a92e5d0949037fa4c6"
+        },
+        {
+          "name": "screenshots/blood_sac_crawler-front.png",
+          "sha256": "23ebbd16835695ed212a379aeeaa92f33e08e2ef25fe2c46086028b2cd6ecb1b"
+        },
+        {
+          "name": "screenshots/blood-pulse-a.png",
+          "sha256": "7c39d276a6245769b71f36cca79acce169187bd20b7234c426699646c19bf2f6"
+        },
+        {
+          "name": "screenshots/blood-pulse-b.png",
+          "sha256": "5a5c6a9a06f00f6804923cf26e78aba0bc0194b766e5aac7311119cba4e307b0"
+        },
+        {
+          "name": "blood_sac_actual_pulse.mkv",
+          "sha256": "d2055393f53eb0ba33a200845203a7aa4f368edb4998f93da161b4a4fdab254f"
+        }
+      ],
+      "visual_identity": "Actual current rendered entity; no missing pink-black texture observed in inspected views",
+      "native_ai": "NOT_RUN",
+      "native_animation": "ACTUAL_FIXED_VIEW_PULSE_CHANGED406_PIXELS",
+      "audio_subtitles": "ACTUAL_SAC_PULSES_SUBTITLE_AND_CAPTURED_NONZERO_AUDIO",
+      "low_particles": "ACTUAL_CLIENT_INITIAL_MINIMAL_OPTIONS_CONFIG; VISIBLE_CUE; SETTINGS_UI_NOT_SEPARATELY_INSPECTED",
+      "command_death_visual": "NOT_RUN",
+      "evidence": [],
+      "notes": [
+        "Actual command-spawn controlled rendering. Not natural population/AI evidence.",
+        "9.000s H264_640x360/FLAC stereo, maximum -37.8dB, mean -60.7dB, exact SHA d2055393...; controlled NoAI but native periodic tick, not AI ecology."
+      ]
+    },
+    {
+      "id": "crimson_hunter",
+      "static_view": "ACTUAL_VISIBLE",
+      "views": [
+        {
+          "name": "screenshots/group07-front.png",
+          "sha256": "0fdc2b5e63e85f672d523f479f8afbc971d86615a01204a92e5d0949037fa4c6"
+        },
+        {
+          "name": "screenshots/crimson_hunter-front.png",
+          "sha256": "7238cbe950564e1d829c0334dc358c4abb454f9c29afc6c2c40ca276a3c9c9a8"
+        }
+      ],
+      "visual_identity": "Actual current rendered entity; no missing pink-black texture observed in inspected views",
+      "native_ai": "NOT_RUN",
+      "native_animation": "NOT_RUN",
+      "audio_subtitles": "NOT_RUN",
+      "low_particles": "NOT_RUN",
+      "command_death_visual": "NOT_RUN",
+      "evidence": [],
+      "notes": [
+        "Actual command-spawn controlled rendering. Not natural population/AI evidence."
+      ]
+    },
+    {
+      "id": "lantern_jelly",
+      "static_view": "ACTUAL_VISIBLE",
+      "views": [
+        {
+          "name": "screenshots/groupwater-front.png",
+          "sha256": "1eb61a23e3f8879f07cebdb3e7cabf6ef5322209e647f6afa927743492880e4d"
+        },
+        {
+          "name": "screenshots/lantern_jelly-front.png",
+          "sha256": "92a63390d4b19440dbe50f002577091f50d8b6012e81b07b9443837911efd1f7"
+        },
+        {
+          "name": "screenshots/lantern_jelly-water-close.png",
+          "sha256": "8e889229276007d52fafb02432b55712203f1e3453d311c8247610ff5612b5d9"
+        }
+      ],
+      "visual_identity": "Actual current model visible in controlled underwater close camera, no missing magenta texture observed.",
+      "native_ai": "NOT_RUN",
+      "native_animation": "NOT_RUN",
+      "audio_subtitles": "NOT_RUN",
+      "low_particles": "NOT_RUN",
+      "command_death_visual": "NOT_RUN",
+      "evidence": [],
+      "notes": [
+        "Actual native command spawn and controlled water tank; static renderer only, no natural ecology/attack or activation claim.",
+        "Actual translucent umbrella and hanging filaments visible; blue glass grid remains visible through shell. No native pulse timing asserted in this arm."
+      ]
+    },
+    {
+      "id": "abyss_stalker",
+      "static_view": "ACTUAL_VISIBLE",
+      "views": [
+        {
+          "name": "screenshots/groupwater-front.png",
+          "sha256": "1eb61a23e3f8879f07cebdb3e7cabf6ef5322209e647f6afa927743492880e4d"
+        },
+        {
+          "name": "screenshots/abyss_stalker-front.png",
+          "sha256": "ad684a521e3ae1c2f2b2fe3db4c7e399af622a6d272c34ab8edc8a42a1246a14"
+        },
+        {
+          "name": "screenshots/abyss_stalker-water-close.png",
+          "sha256": "d7864d17abc690fd200fe06d7196656618ed47f10e3cb534d7c31fda333f33ec"
+        }
+      ],
+      "visual_identity": "Actual current model visible in controlled underwater close camera, no missing magenta texture observed.",
+      "native_ai": "NOT_RUN",
+      "native_animation": "NOT_RUN",
+      "audio_subtitles": "NOT_RUN",
+      "low_particles": "NOT_RUN",
+      "command_death_visual": "NOT_RUN",
+      "evidence": [],
+      "notes": [
+        "Actual native command spawn and controlled water tank; static renderer only, no natural ecology/attack or activation claim."
+      ]
+    },
+    {
+      "id": "wreck_hermit",
+      "static_view": "ACTUAL_VISIBLE",
+      "views": [
+        {
+          "name": "screenshots/groupwater-front.png",
+          "sha256": "1eb61a23e3f8879f07cebdb3e7cabf6ef5322209e647f6afa927743492880e4d"
+        },
+        {
+          "name": "screenshots/wreck_hermit-front.png",
+          "sha256": "3d5f9c7453a35a29563bd229dcc77728236536b2f1828452cf1b638719c70e64"
+        },
+        {
+          "name": "screenshots/wreck_hermit-water-close.png",
+          "sha256": "82f5224c44f2e81cf21f7c257ce97ffb3d197f21315135602ce96371de79a6c3"
+        },
+        {
+          "name": "screenshots/wreck_hermit-water-full.png",
+          "sha256": "60f6de2cc810602f7d08bb89ea6455afe2376c6bc169bbef90b2abe154c9ffb7"
+        }
+      ],
+      "visual_identity": "Actual current model visible in controlled underwater close camera, no missing magenta texture observed.",
+      "native_ai": "NOT_RUN",
+      "native_animation": "NOT_RUN",
+      "audio_subtitles": "NOT_RUN",
+      "low_particles": "NOT_RUN",
+      "command_death_visual": "NOT_RUN",
+      "evidence": [],
+      "notes": [
+        "Actual native command spawn and controlled water tank; static renderer only, no natural ecology/attack or activation claim.",
+        "Initial aimed underwater image cropped lower subject, corrected true downward camera single frame clearly visible."
+      ]
+    }
+  ]
+}
