@@ -234,15 +234,197 @@ abstract class LongNightBeast extends WildMonster {
         }
     }
     static final class Mimic extends LongNightBeast {
+        static final int MASK=0, LURE=1, TURN=2, EXPOSED=3;
+        static final int TURN_TICKS=23, EXPOSURE_TICKS=104;
+        private static final net.minecraft.network.syncher.EntityDataAccessor<Byte> FORM =
+            net.minecraft.network.syncher.SynchedEntityData.defineId(Mimic.class,
+                net.minecraft.network.syncher.EntityDataSerializers.BYTE);
+        private static final software.bernie.geckolib.core.animation.RawAnimation
+            IDLE=loop("idle"), WALK=loop("walk"), LEFT_IDLE=loop("idle_left"), LEFT_WALK=loop("walk_left"), LURE_POSE=loop("lure"),
+            OPEN_IDLE=loop("exposed_idle"), CRAWL=loop("crawl"),
+            DEATH_OPEN=software.bernie.geckolib.core.animation.RawAnimation.begin().thenPlayAndHold("death_exposed");
+        private final SoundMemory footfalls=new SoundMemory(this,SoundMemory.Category.STEP,SoundMemory.Category.ACTION);
+        private final net.minecraft.world.level.gameevent.DynamicGameEventListener<SoundMemory> ears =
+            new net.minecraft.world.level.gameevent.DynamicGameEventListener<>(footfalls);
+        private MimicEcho.Voice heard, opening;
+        private int sourceId;
+        private long heardUntil, heardAt, phaseAt, muteUntil;
+        private double moved;
+        private Vec3 lastFoot;
+        private java.util.UUID witness;
+        private float lockedYaw;
+        private int stationary, priorMoving;
+        private boolean extraStep, sheepReply;
+
         Mimic(EntityType<? extends Monster> type,Level level){super(type,level);}
+        private static software.bernie.geckolib.core.animation.RawAnimation loop(String clip) {
+            return software.bernie.geckolib.core.animation.RawAnimation.begin().thenLoop(clip);
+        }
         @Override Profile profile(){return Profile.MIMIC;}
+        @Override protected void defineSynchedData(){
+            super.defineSynchedData();
+            entityData.define(FORM,(byte)MASK);
+        }
+        private int form(){return entityData.get(FORM);}
+        private void form(int next,long now){
+            entityData.set(FORM,(byte)next);
+            phaseAt=now;
+        }
+        private boolean stableTurn(){return form()==LURE || form()==TURN;}
+        @Override protected float tickHeadTurn(float yaw,float speed) {
+            if (!level().isClientSide && stableTurn()) {
+                setYBodyRot(lockedYaw); setYRot(lockedYaw); setYHeadRot(lockedYaw);
+                return speed;
+            }
+            return super.tickHeadTurn(yaw,speed);
+        }
+        @Override public void updateDynamicGameEventListener(
+                java.util.function.BiConsumer<net.minecraft.world.level.gameevent.DynamicGameEventListener<?>,net.minecraft.server.level.ServerLevel> change) {
+            super.updateDynamicGameEventListener(change);
+            if(level() instanceof net.minecraft.server.level.ServerLevel server) change.accept(ears,server);
+        }
+        // Keep the baseline village pressure goal; native player combat now begins after the staged reveal.
+        @Override void visibleTargets() {}
+        @Override protected boolean wantsAttack(){return form()==EXPOSED || form()==MASK && getTarget() instanceof Villager;}
+        @Override protected software.bernie.geckolib.core.animation.RawAnimation deathAnimation(){
+            return isDeadOrDying() && form()==EXPOSED?DEATH_OPEN:super.deathAnimation();
+        }
+        private boolean validWitness(Player p,double range){
+            return p!=null && validPlayer(p) && p.level()==level() && p.onGround()
+                && distanceToSqr(p)<=range*range && hasLineOfSight(p);
+        }
+        boolean hasMimicWitness(java.util.UUID player){return form()!=MASK && player.equals(witness);}
+        boolean hearMimicSource(MimicEcho.Voice sample,int id,Vec3 at){
+            if (form()!=MASK || isNoAi() || !isAlive()) return false;
+            long now=level().getGameTime();
+            if (now<muteUntil) return false;
+            if (heard!=null && sourceId==id && now-heardAt<28) return true; // the same sound must not fan out
+            if (heard==MimicEcho.Voice.SHEEP && now<heardUntil && sample!=heard) return false;
+            if (level() instanceof net.minecraft.server.level.ServerLevel server
+                    && SoundMemory.occludedByWool(server,at,getEyePosition())) return false;
+            heard=sample; sourceId=id; heardAt=now; heardUntil=now+240;
+            return true;
+        }
+        private void voice(String sample,float volume){
+            var event=net.minecraftforge.registries.ForgeRegistries.SOUND_EVENTS.getValue(
+                new net.minecraft.resources.ResourceLocation("riftstrata","night.mimic."+sample));
+            if(event==null) event=creatureSound("alert"); // bootstrap before Integration merges the independent catalog
+            playSound(event,volume,1.0f);
+        }
+        private void abort(long now,int cooloff){
+            witness=null; lastFoot=null; heard=null; opening=null;
+            muteUntil=now+cooloff;
+            setTarget(null);
+            form(MASK,now);
+        }
         @Override protected void customServerAiStep(){
             super.customServerAiStep();
-            if(tickCount%89==0 && !preparing() && !recovering()
-                    && level().getNearestPlayer(this,11)!=null)
-                playSound(random.nextBoolean()?SoundEvents.WOODEN_DOOR_OPEN:SoundEvents.WOOD_STEP,.64f,.96f);
+            if (!(level() instanceof net.minecraft.server.level.ServerLevel server) || isNoAi()) return;
+            long now=level().getGameTime();
+            int shape=form();
+            if (isInWater() || isOnFire()) { if(shape!=MASK)abort(now,80);return; }
+            if(shape==MASK){
+                if (now<muteUntil || tickCount%8!=0 || !onGround())return;
+                Player p=level().getNearestPlayer(this,12);
+                if (!validWitness(p,12) || p.distanceToSqr(this)<2.0) return;
+                var step=footfalls.current(now);
+                boolean trueFoot=step!=null && step.category()==SoundMemory.Category.STEP && p.getUUID().equals(step.emitter());
+                boolean trueDoor=false;
+                if(step!=null && step.category()==SoundMemory.Category.ACTION){
+                    BlockPos at=BlockPos.containing(step.origin());
+                    var loaded=server.getChunkSource().getChunkNow(at.getX()>>4,at.getZ()>>4);
+                    trueDoor=loaded!=null&&loaded.getBlockState(at).getBlock() instanceof net.minecraft.world.level.block.DoorBlock;
+                }
+                opening=heard!=null && now<heardUntil?heard:trueFoot?MimicEcho.Voice.STEP:trueDoor?MimicEcho.Voice.DOOR:null;
+                // Contact at close range may still expose a silent mimic; no invented ambient recording.
+                if(opening==null && distanceToSqr(p)>4.5*4.5)return;
+                if(MimicEcho.isWitnessBusy(server,this,p.getUUID()))return;
+                witness=p.getUUID();
+                lockedYaw=net.minecraft.util.Mth.wrapDegrees((float)Math.toDegrees(
+                    Math.atan2(p.getZ()-getZ(),p.getX()-getX()))+90f);
+                lastFoot=p.position(); moved=0; stationary=priorMoving=0;
+                extraStep=sheepReply=false;
+                setTarget(null);
+                form(LURE,now);
+                if (opening!=null) voice(opening.key,.63f);
+            } else if (shape==LURE || shape==TURN) {
+                Player p=witness==null?null:server.getPlayerByUUID(witness);
+                if(!validWitness(p,13)){abort(now,94);return;}
+                getNavigation().stop();
+                setDeltaMovement(0,getDeltaMovement().y,0);
+                setYBodyRot(lockedYaw);setYRot(lockedYaw);setYHeadRot(lockedYaw);
+                long age=now-phaseAt;
+                if(shape==TURN){
+                    if(age>=TURN_TICKS){
+                        form(EXPOSED,now);setTarget(p);
+                    }
+                    return;
+                }
+                if (age>=3 && age%2==0) {
+                    moved=p.position().subtract(lastFoot).horizontalDistanceSqr();
+                    lastFoot=p.position();
+                    if(moved>.011) {priorMoving=Math.min(12,priorMoving+1); stationary=0;}
+                    else if (moved<.0025) stationary++;
+                    else stationary=0;
+                }
+                if(!extraStep && priorMoving>=2 && stationary>=2 && age>=8){
+                    extraStep=true;
+                    voice(MimicEcho.Voice.STEP.key,.67f);
+                }
+                if (extraStep && !sheepReply && stationary>=5 && opening==MimicEcho.Voice.SHEEP) {
+                    sheepReply=true;
+                    voice(MimicEcho.Voice.SHEEP.key,.64f);
+                }
+                boolean close=distanceToSqr(p)<=4.5*4.5;
+                if((extraStep && (opening!=MimicEcho.Voice.SHEEP || sheepReply) && stationary>=8 && close)
+                        || (close && age>=40)) {
+                    boolean turned=(getUUID().getLeastSignificantBits()&1L)==0L;
+                    form(TURN,now);
+                    triggerAnim("body",turned?"turn_left":"turn_right");
+                } else if(age>=74) abort(now,100);
+            } else {
+                if(witness==null && getTarget() instanceof Villager v && visible(v,14)) return;
+                Player p=witness==null?null:server.getPlayerByUUID(witness);
+                if(!validWitness(p,14) || now-phaseAt>=EXPOSURE_TICKS && !preparing() && !recovering()){
+                    if(preparing())interrupt(24);
+                    abort(now,120);
+                }
+            }
         }
-        @Override public boolean hurt(DamageSource s,float n){if(preparing())interrupt(31);return super.hurt(s,n);}
+        @Override protected void announce(LivingEntity target){
+            if(target instanceof Villager && form()==MASK)form(EXPOSED,level().getGameTime());
+            triggerAnim("body","listen");
+            voice("voice_crack",.82f);
+        }
+        @Override protected software.bernie.geckolib.core.animation.RawAnimation movementAnimation(boolean moving){
+            return switch(form()){
+                case LURE,TURN -> LURE_POSE;
+                case EXPOSED -> moving?CRAWL:OPEN_IDLE;
+                default -> (getUUID().getLeastSignificantBits()&1L)==0L?(moving?LEFT_WALK:LEFT_IDLE):(moving?WALK:IDLE);
+            };
+        }
+        @Override public void registerControllers(software.bernie.geckolib.core.animatable.AnimatableManager.ControllerRegistrar c){
+            var controller=new software.bernie.geckolib.core.animation.AnimationController<Mimic>(this,"body",2,state->{
+                var death=deathAnimation();
+                if(death!=null){state.getController().transitionLength(0);return state.setAndContinue(death);}
+                if(state.getController().isPlayingTriggeredAnimation())
+                    return software.bernie.geckolib.core.object.PlayState.CONTINUE;
+                return state.setAndContinue(movementAnimation(state.isMoving()));
+            }).receiveTriggeredAnimations();
+            for(String clip:new String[]{"attack","hurt","listen","action","turn_left","turn_right"})
+                controller.triggerableAnim(clip,software.bernie.geckolib.core.animation.RawAnimation.begin().thenPlay(clip));
+            c.add(controller);
+        }
+        @Override protected boolean canPlayHurtAnimation(){return !preparing()&&!stableTurn();}
+        @Override public boolean hurt(DamageSource s,float n){
+            boolean hit=super.hurt(s,n);
+            if(hit && isAlive() && !level().isClientSide && (preparing() || stableTurn())){
+                interrupt(31);
+                abort(level().getGameTime(),120);
+                triggerAnim("body","hurt");
+            }
+            return hit;
+        }
     }
     static final class Hag extends LongNightBeast {
         Hag(EntityType<? extends Monster> type,Level level){super(type,level);}
