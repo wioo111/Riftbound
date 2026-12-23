@@ -1,0 +1,110 @@
+key slash
+wait .8
+paste setblock 8 200 7 minecraft:air
+key Return
+wait 1.0
+
+
+key slash
+wait .8
+paste setblock 8 200 7 minecraft:jukebox
+key Return
+wait 1.0
+
+
+key slash
+wait .8
+paste function guiseq:disc
+key Return
+wait 1.0
+
+
+key slash
+wait .8
+paste item replace entity @s hotbar.0 with minecraft:music_disc_cat
+key Return
+wait 1.0
+
+
+focus True
+key 1
+wait 1
+key F3
+wait 1
+shot vanilla-preflight
+key F3
+
+
+audio-start vanilla-silence
+wait 2
+audio-stop
+
+
+click 640 360 3
+
+
+wait 1.2
+key F3
+wait .4
+shot vanilla-inserted
+key F3
+
+
+audio-start vanilla-near
+wait 4
+audio-stop
+
+
+actual baseline/near RMS 0.26666359580218724 954.322940266935
+key slash
+wait .8
+paste function guiseq:disc_unload
+key Return
+wait 1.0
+
+
+key F3
+wait .6
+shot vanilla-away
+key F3
+
+
+audio-start vanilla-far
+wait 4
+audio-stop
+
+
+key slash
+wait .8
+paste function guiseq:disc_return
+key Return
+wait 1.0
+
+
+key F3
+wait .6
+shot vanilla-return
+key F3
+
+
+audio-start vanilla-return
+wait 4
+audio-stop
+
+
+click 640 360 3
+
+
+wait .8
+key F3
+wait .6
+shot vanilla-ejected
+key F3
+
+
+audio-start vanilla-ejected
+wait 3
+audio-stop
+
+
+{'silence': 0.26666359580218724, 'near': 954.322940266935, 'far': 0.0, 'return': 2039.783800850889, 'ejected': 0.0, 'duration_bound_s': 35.25639224052429, 'away_ack_s': 14.303356409072876, 'return_ack_s': 29.275951862335205, 'disc_length_s': 185}

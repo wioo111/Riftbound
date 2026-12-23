@@ -1,0 +1,63 @@
+key slash
+wait .8
+paste setblock 8 200 7 minecraft:air
+key Return
+wait 1.0
+
+
+key slash
+wait .8
+paste setblock 8 200 7 minecraft:jukebox
+key Return
+wait 1.0
+
+
+key slash
+wait .8
+paste function guiseq:disc
+key Return
+wait 1.0
+
+
+key slash
+wait .8
+paste item replace entity @s hotbar.0 with minecraft:music_disc_cat
+key Return
+wait 1.0
+
+
+focus True
+key 1
+wait 1
+key F3
+wait 1
+shot vanilla-preflight
+key F3
+
+
+audio-start vanilla-silence
+wait 2
+audio-stop
+
+
+click 640 360 3
+
+
+wait 1.2
+key F3
+wait .4
+shot vanilla-inserted
+key F3
+
+
+audio-start vanilla-near
+wait 4
+audio-stop
+
+
+actual baseline/near RMS 0.0 2.5672367139312327
+Traceback (most recent call last):
+  File "/workspace/scratch/8b668d397669/qa-gui-sequence/disc-vanilla-verified.py", line 32, in <module>
+    if near<max(20,silent*3):raise RuntimeError('Inserting real record not verified audible; abandon far attribution')
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Inserting real record not verified audible; abandon far attribution

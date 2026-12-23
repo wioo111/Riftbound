@@ -1,4 +1,4 @@
-2980a209920300867444b291dfdaa27f7a35fef19922ed10a6a7aabcb9c561a9  ./README.zh-CN.md
+4dfbb32ba96a82bd9e3cb4b24662b7fc16dc07808b8dcc6b94c0ac6e073d3112  ./README.zh-CN.md
 1721a9c423735942faf96b0053e85e9f706f335e8fce8e353c1f87e2421a82c8  ./blood-moon-A/blood-moon-control.png
 6cd2918f1c9e1d5bacdf77d8ac9a4fd56e2764f9b00f8f1a0b94ff1634b6063e  ./blood-moon-A/blood-moon-red.png
 693619102824d54d584ceaaf1bb546ea17a8d2b43477ec9cf21dc37da656853d  ./blood-moon-B/actual-pixel-compare.json
@@ -48,6 +48,15 @@ d863a8541a079f859a66f1c87c262757a9cbeed7b121ee6ed2ee3eb3d7636de9  ./record-D-cac
 d4096ede0601be6e25b89d040b3a292f597087a9e7c7023484446756cbd99af3  ./record-D-cache-expiry/record-reinsert2.pcm
 ed7e357c2928b887019ccc45e41e03bf20c0b18b8c8bd949c4699ce97ba3c0e4  ./record-D-cache-expiry/record-reinsert2.png
 02b946755de9a6ade9caa11b1ac407cc2b404fdb810bb6af7505913752ef01ed  ./record-D-cache-expiry/reinsert2-preflight.png
+b6aa86a2adb1fad2acf38240a03e4635573ebeb0791d72e11eb5a8a5fb5379ac  ./record-D-vanilla-control/private-raw-pcm-sha256.txt
+e0b91f3f43a6bcf1eee999b768379311f36ce2a3ac1d032cfdf07cb1978f594f  ./record-D-vanilla-control/vanilla-away.png
+c0b97cb4c308b7a57ae0f2e78ecaa9d09bd61be97b9d33cdf14b3dc747e444b8  ./record-D-vanilla-control/vanilla-ejected.png
+f64138cb084e37ea675c20e039a81a2660363f2e70559ce50dccb5539ef62414  ./record-D-vanilla-control/vanilla-inserted.png
+3d5145cc7f5ad40c7607de0f2a34e3a89781ad1e446643325fce620695db66db  ./record-D-vanilla-control/vanilla-missing-asset-HOLD.log
+7a277d6e558168aa6043e7432c834ef8e9ab14a4ac7479f7fd7452e9ef672100  ./record-D-vanilla-control/vanilla-preflight.png
+1ac5cbe26e5040628d2c35fc333c73ddb5a7b132eff08580b8d8285633dd64c5  ./record-D-vanilla-control/vanilla-return.png
+4916f8cff55befe2319a405ea4af2e1c50856f413f378257aa20c3a483a3aafe  ./record-D-vanilla-control/vanilla-run.log
+0dfb9bf3b52d436aaf61bca73e96f0c7054b59b0764654cf8d0100f2262a6a4f  ./record-D-vanilla-control/vanilla-summary.json
 3024d4485e22e09619110a404bfd2e7f2b8b94109c01b704b29638969fa2866a  ./tooltip-en/lure-tooltip-en-normal.png
 027396bc92624dd58a60e704422e57858b821097550a11c606ab22f972214c78  ./tooltip-en/lure-tooltip-en-release.png
 628e03bfa5f4f48d9e8301f984de2306f60f5abb96313f8e13b4ff72ab57d81f  ./tooltip-en/lure-tooltip-en-shift.png
