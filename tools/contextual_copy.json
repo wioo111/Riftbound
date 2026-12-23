@@ -1278,5 +1278,9 @@
   "riftstrata.far_rift.entered": [
     "已到裂隙彼岸。用碎片返回；若丢了，回到这里，空主手潜行右键地面。",
     "Return with a shard. Lost it? Here, sneak-use ground with empty main hand."
+  ],
+  "riftstrata.abyss.sign.bell_under": [
+    "潜至钟底再上浮",
+    "Under bell, rise"
   ]
 }

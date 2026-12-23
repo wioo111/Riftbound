@@ -154,7 +154,7 @@ def buoy(b):
     for y in (49,50,51): b.put(2,y,14,"dark_oak_fence",north="false",east="false",south="false",west="false",waterlogged="false")
     b.put(2,52,14,LANTERN)
     b.put(6,49,14,"red_wool"); b.put(6,50,14,"white_wool")
-    b.sign(4,49,13,[clue("reef"),clue("blue_down"),clue("warm_up"),clue("bubbles")],"0")
+    b.sign(4,49,13,[clue("reef"),clue("blue_down"),clue("bell_under","Under bell, rise"),clue("bubbles")],"0")
 
 def wreck(b):
     # A snapped, visibly open hull and the first dry salvage stop east of the break.
