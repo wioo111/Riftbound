@@ -1,0 +1,146 @@
+{
+  "commit": "fc9acca0",
+  "source_hashes": {
+    "deer": "e733923bfeaf4a4f1c7d90c6ee49131b48f959f100e0efd0425406e3a8deef4d",
+    "whale": "29c351fef0354643dd5c996aeab1c36358225d65e9bfbdf88ef945f391b8f595",
+    "butterfly": "5c2ef8bd27383477d681f0c2998c179fc65c775deeed6c3b83c8e85dd927e1cc"
+  },
+  "cold_sha256": "d15e71b9af6596fc8c2f5af65d09249cc356fc6ada84ec653bb056eea837f6f9",
+  "native_pool": [
+    259,
+    77,
+    -126
+  ],
+  "source_level": 0,
+  "samples_per_probe": 32,
+  "max_admitted_circle_cells_per_probe": 25,
+  "rotating_residues": 338,
+  "max_fixed_origin_probe_coverage": 18,
+  "actual_native_dry_starts": [
+    {
+      "feet": [
+        261,
+        78,
+        -126
+      ],
+      "source_index": 251,
+      "max_static_probes": 18,
+      "old_adjacent": false
+    },
+    {
+      "feet": [
+        257,
+        78,
+        -126
+      ],
+      "source_index": 255,
+      "max_static_probes": 18,
+      "old_adjacent": false
+    },
+    {
+      "feet": [
+        259,
+        78,
+        -124
+      ],
+      "source_index": 227,
+      "max_static_probes": 18,
+      "old_adjacent": false
+    },
+    {
+      "feet": [
+        259,
+        78,
+        -128
+      ],
+      "source_index": 279,
+      "max_static_probes": 18,
+      "old_adjacent": false
+    },
+    {
+      "feet": [
+        261,
+        78,
+        -125
+      ],
+      "source_index": 238,
+      "max_static_probes": 18,
+      "old_adjacent": false
+    },
+    {
+      "feet": [
+        261,
+        78,
+        -127
+      ],
+      "source_index": 264,
+      "max_static_probes": 18,
+      "old_adjacent": false
+    },
+    {
+      "feet": [
+        257,
+        78,
+        -125
+      ],
+      "source_index": 242,
+      "max_static_probes": 18,
+      "old_adjacent": false
+    },
+    {
+      "feet": [
+        257,
+        78,
+        -127
+      ],
+      "source_index": 268,
+      "max_static_probes": 18,
+      "old_adjacent": false
+    },
+    {
+      "feet": [
+        260,
+        78,
+        -124
+      ],
+      "source_index": 226,
+      "max_static_probes": 18,
+      "old_adjacent": false
+    },
+    {
+      "feet": [
+        260,
+        78,
+        -128
+      ],
+      "source_index": 278,
+      "max_static_probes": 18,
+      "old_adjacent": false
+    },
+    {
+      "feet": [
+        258,
+        78,
+        -124
+      ],
+      "source_index": 228,
+      "max_static_probes": 18,
+      "old_adjacent": false
+    },
+    {
+      "feet": [
+        258,
+        78,
+        -128
+      ],
+      "source_index": 280,
+      "max_static_probes": 18,
+      "old_adjacent": false
+    }
+  ],
+  "max_source_path_creation_per_probe": 1,
+  "max_accepted_nodes": 16,
+  "old_core_intersection_headings": 468,
+  "new_external_3_slot_geometry_cases": 3240,
+  "classification": "static arithmetic/source/previous native NBT only; no new actual AI path or drink, no native butterfly acquisition"
+}

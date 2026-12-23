@@ -1,0 +1,28 @@
+{
+  "seventh": "a4ddaa1fce6d14e312987b7dc918bf2c952b7ee58cf22a4e1a9de374951faf53",
+  "eighth": "a2dec407cf5814a4e160afc833d331888b7ca33ca8be3eff2210774880e9aa7c",
+  "total_zip_entries": 2509,
+  "byte_equal_entries": 2505,
+  "changed": [
+    {
+      "name": "dev/riftstrata/world/riftlife/FloatingWhale.class",
+      "old": "0507a03ca609f701204ff6267ee380c6a6993f35d0e25ccea71b3dbf3de2c564",
+      "new": "a5a1491f07c73c1fc2578c648e64cad3a3fa43201feacedb67938c3437f04677"
+    },
+    {
+      "name": "dev/riftstrata/world/riftlife/StarDeer$DrinkAtBank.class",
+      "old": "aa61c91086911efbd143ca697281d1391ca9e0aac69646b58e4908d00e9d2e47",
+      "new": "804c3d2ecbe085431a3d23eb6ef9c8753c6939191e8840fc769262bdf0f79a5b"
+    },
+    {
+      "name": "dev/riftstrata/world/riftlife/StarDeer$GrazeOnMoss.class",
+      "old": "0e7232f745ccb9f1174c25ea865a35faf421fdd0b75098e9b6ced3af6a658328",
+      "new": "d5ae7e32d45e27d3c8f4d8f4165ed8717e928ee854741a3e2447d4b82e0709d8"
+    },
+    {
+      "name": "dev/riftstrata/world/riftlife/StarDeer.class",
+      "old": "cbc6b1b327df7ef8316d5f826421b87ac16c7ec5239b530c039bef1ff60e86ea",
+      "new": "f302cc8630689559306c8379e1ab2fa2cb05f06f01d7b4f7da9bf9417c5c059e"
+    }
+  ]
+}

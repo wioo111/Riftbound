@@ -1,0 +1,17 @@
+{
+  "exact-package-static.log": {
+    "original_sha256": "c5e033d1e5ce5f65e7cb444cb2a5f00bced553c39a3a22a7c83cc214f2add58b",
+    "archived_sha256": "b10a6fdbfc458de89077f6da65a8de2e42472d2341d56ce406c7833e3f3f3637",
+    "portable_or_path_redacted": true
+  },
+  "moon-check.log": {
+    "original_sha256": "3a25a84be6434db60127bab7f4ad6d93dffff32fe37b4202a6cfcb41c6aab66d",
+    "archived_sha256": "3a25a84be6434db60127bab7f4ad6d93dffff32fe37b4202a6cfcb41c6aab66d",
+    "portable_or_path_redacted": false
+  },
+  "302-303-recompute.py": {
+    "original_sha256": "db569730b63c10f246c1adb81c64c7e795de642cf9e506e1670ecac2cb939c3c",
+    "archived_sha256": "9d8d3ebc712dbef4441a40ccd7002fd021f494c1c9c92a068e7deacdaba5abcf",
+    "portable_or_path_redacted": true
+  }
+}
