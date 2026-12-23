@@ -1,0 +1,36 @@
+[
+  {
+    "seed": 12001,
+    "variant": "trench",
+    "origin": [
+      345,
+      15,
+      -550
+    ],
+    "all_native_relic_blocks_verified": 51,
+    "full_chunks_read": [
+      [
+        22,
+        -34
+      ]
+    ],
+    "fail": []
+  },
+  {
+    "seed": -50119,
+    "variant": "thermal",
+    "origin": [
+      873,
+      15,
+      -1846
+    ],
+    "all_native_relic_blocks_verified": 51,
+    "full_chunks_read": [
+      [
+        55,
+        -115
+      ]
+    ],
+    "fail": []
+  }
+]

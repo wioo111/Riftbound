@@ -1,0 +1,46 @@
+[
+  {
+    "seed": 12001,
+    "sign": [
+      349,
+      64,
+      -537
+    ],
+    "messages_both_faces": [
+      {
+        "translate": "riftstrata.abyss.sign.reef"
+      },
+      {
+        "translate": "riftstrata.abyss.sign.blue_down"
+      },
+      {
+        "translate": "riftstrata.abyss.sign.bell_under"
+      },
+      {
+        "translate": "riftstrata.abyss.sign.bubbles"
+      }
+    ]
+  },
+  {
+    "seed": -50119,
+    "sign": [
+      877,
+      64,
+      -1833
+    ],
+    "messages_both_faces": [
+      {
+        "translate": "riftstrata.abyss.sign.reef"
+      },
+      {
+        "translate": "riftstrata.abyss.sign.blue_down"
+      },
+      {
+        "translate": "riftstrata.abyss.sign.bell_under"
+      },
+      {
+        "translate": "riftstrata.abyss.sign.bubbles"
+      }
+    ]
+  }
+]
