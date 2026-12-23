@@ -68,7 +68,7 @@
 | [#50](https://github.com/wioo111/Riftstrata/issues/50) | v0.16.0 B｜深海生态 · 发光水母、潜鲨与沉船寄居蟹 | 地下、海洋、遗迹相关生物的三种子行为及全路线，按原文逐条验收。 |
 | [#51](https://github.com/wioo111/Riftstrata/issues/51) | v0.16.0 C｜远古探险 · 三类铁路遗址与两种遗迹生物 | 地下、海洋、遗迹相关生物的三种子行为及全路线，按原文逐条验收。 |
 | [#53](https://github.com/wioo111/Riftstrata/issues/53) | v0.16.0 E｜生存引导与发布验收 · 新手路线、旧档、性能和单包 | 同#34及全量真人引导。 |
-| [#59](https://github.com/wioo111/Riftstrata/issues/59) | v0.17｜异象降临 · 五种可跳过的世界事件 | 真雪地原生随机两臂NO_SAMPLE/HOLD；复用真实雪地及原版时钟，在私有QA中两臂仅控制一次原生随机输入，真实Cold与Blood OMEN重叠在旧版复现；最小修复使t2060清旧槽、保留正确冷却和一次blood.warn、无旧cold.end。纯生产修复本地ebaec949；[实际原生对照](world/evidence/0.19.1/blood-primary-conflict-controlled-7504/README.zh-CN.md)。新获取期的独立受控对照及五事件其他普通触发、全生命周期仍待。 |
+| [#59](https://github.com/wioo111/Riftstrata/issues/59) | v0.17｜异象降临 · 五种可跳过的世界事件 | 真雪地原生随机两臂NO_SAMPLE/HOLD；复用真实雪地及原版时钟，在私有QA中两臂仅控制一次原生随机输入，真实Cold与Blood OMEN重叠在旧版复现；最小修复使t2060清旧槽、保留正确冷却和一次blood.warn、无旧cold.end。纯生产修复本地ebaec949；[实际原生对照](world/evidence/0.19.1/blood-primary-conflict-controlled-7504/README.zh-CN.md)。独立新获取期受控原生对照亦通过：A真RISING后t1800新Cold.warn/新槽，B同候选t1800/2000均无Cold或额外冷却，真实血月正常。[获取对照](world/evidence/0.19.1/blood-primary-conflict-controlled-7504/fresh/README.zh-CN.md)。其他普通触发、全生命周期仍待。 |
 | [#60](https://github.com/wioo111/Riftstrata/issues/60) | v0.18｜失落地牢 · 六类可自由探索的大型建筑 | 六地牢跨种子及完整路线；沉没宫殿 seed2029 天然入口修复，原生铁装无药往返及实物奖励已验证。 |
 | [#61](https://github.com/wioo111/Riftstrata/issues/61) | v0.19｜荒野奇观 · 八种局部地貌 | 八地貌全频、流体。 |
 | [#63](https://github.com/wioo111/Riftstrata/issues/63) | v0.21｜星海遗民 · 八种异界生物与五类遗迹 | 八生物均有原生生成正例（五种普通刷怪，三种加速或新区块），五遗迹和普通浮空鲸生成频率等仍须补齐。 |

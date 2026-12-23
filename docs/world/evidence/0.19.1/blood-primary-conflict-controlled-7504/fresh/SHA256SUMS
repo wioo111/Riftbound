@@ -1,0 +1,15 @@
+e0803a7fd77b91be42d151acc2bce878cbfe6cb328c7b3426575e2d3af6522b9  ./A/input.json
+51b6f935e9ac70b8aba4fc1406c9ddfaa6fa1f68c6d51a50f23a56e4a395d8a6  ./A/native.log
+06e16484a101aabae41348bdd2a546cd72501ae48a7ed8438a4eab6a5bc1f7cd  ./A/terminal.json
+d9804ed9dda7f0dfcbe34fefa7299ea46cb118b8da7cab00eaeeea9ccb6ae866  ./B-short/input.json
+62c30d69f09e849f295e1c0dc6c864de6f586c8da5ea3febe488f21d7ee13c25  ./B-short/native.log
+16c7645d5fa6bffccc98e357f30da7134cbb8395db548d6cfa3d850a8f0aae00  ./B-short/terminal.json
+eee5e80b04d99476b88c7489687aff282738094d0b28c6941b0e4376a99eec26  ./README.zh-CN.md
+7c85c0452dff36f7c3c3589e9b6cb6dc2991cb33316849371811cb587d245f0c  ./independent-check.json
+55858a323f1eea02318541813c5c0ad20841f0ee33f2b84445c15a64e55e76df  ./sources/ColdConflictNative-A.java
+3c077d0a148fdd799341cfe6db24a876c6b39580000eee951c7b9cca5c1c5292  ./sources/ColdConflictNative-B-short.java
+40b9b948bc46f7c3de93fbca2780fc76007b23f771f1d30b67a79b4b24850884  ./sources/START-FRESH-B.sh
+1d247eda2ec91099319a183fadcfe49f1a22b86189056ae42206efa8c3b8f34f  ./sources/WorldEvents-R2-on-V2-7504.patch.gz
+9062a9254e779bf824085c25511353993a59abccd634597fecdf8f841dfb4d65  ./sources/archive-fresh.py
+af6209f16c0e65af85565514fdad84e5ccab8b60e88f10a3635870238d9a770f  ./sources/runner-A.py
+c07733740421dbb565444e77db5aad9eb6aa25abb32b90b1631276b499eb4120  ./sources/runner-fresh-B.py

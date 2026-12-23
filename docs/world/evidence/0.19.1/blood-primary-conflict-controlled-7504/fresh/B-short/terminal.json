@@ -1,0 +1,27 @@
+{
+  "verdict": "PASS",
+  "exit": 0,
+  "eof": true,
+  "forced": false,
+  "dimensions": [
+    "minecraft:overworld",
+    "minecraft:the_end",
+    "minecraft:the_nether",
+    "riftstrata:far_rift"
+  ],
+  "marker": [
+    "CONFLICT_NATIVE_ACTIONBAR riftstrata.world_event.blood.end",
+    "CONFLICT_NATIVE_SETUP seed=-50119 stand=BlockPos{x=5430, y=104, z=3655} native shelter=BlockPos{x=5439, y=104, z=3655} rain=true biome=Optional[ResourceKey[minecraft:worldgen/biome / minecraft:snowy_slopes]] initial controlled positioning/weather only",
+    "CONFLICT_NATIVE_ARM mode=acquire-B game=1600 initialDay=252900 inventory=[]",
+    "CONFLICT_NATIVE_ACTIONBAR riftstrata.world_event.blood.warn",
+    "CONFLICT_NATIVE_BLOOD phase=OMEN firstGame=1620 clock=252920 state={Due:0L,Expires:0L,Manual:0b,Next:0L}",
+    "CONFLICT_NATIVE_ACTIONBAR riftstrata.world_event.blood.start",
+    "CONFLICT_NATIVE_FRESH_OPPORTUNITY game=1800 dayTime=253100 candidate=f9b9d491-4e60-423c-9611-000000000159 state={Due:0L,Expires:0L,Manual:0b,Next:0L}",
+    "CONFLICT_NATIVE_FRESH_OPPORTUNITY game=2000 dayTime=253300 candidate=f9b9d491-4e60-423c-9611-000000000159 state={Due:0L,Expires:0L,Manual:0b,Next:0L}",
+    "CONFLICT_NATIVE_PASS mode=acquire-B blood=RISING now=2000 clock=253300 polls=2 inventory=empty state={Due:0L,Expires:0L,Manual:0b,Next:0L} overlays={riftstrata.world_event.blood.end=1, riftstrata.world_event.blood.start=1, riftstrata.world_event.blood.warn=1}"
+  ],
+  "jar": "d712d844b6749aa5f8852eed50892d67d6bc852ae4d14d08b54d85bc8655a4e6",
+  "observer": "494fe4be74d092a13c3374804e338d865ca206e889ef04a0d447d1995aedbb7a",
+  "raw_sha": "62c30d69f09e849f295e1c0dc6c864de6f586c8da5ea3febe488f21d7ee13c25",
+  "donor_unchanged": true
+}

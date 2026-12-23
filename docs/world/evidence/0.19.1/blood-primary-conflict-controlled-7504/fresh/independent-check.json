@@ -1,0 +1,42 @@
+{
+  "same_42_file_inputs": true,
+  "candidates": [
+    [
+      "1800",
+      "253100",
+      "f9b9d491-4e60-423c-9611-000000000159",
+      "Due:0L,Expires:0L,Manual:0b,Next:0L"
+    ],
+    [
+      "2000",
+      "253300",
+      "f9b9d491-4e60-423c-9611-000000000159",
+      "Due:0L,Expires:0L,Manual:0b,Next:0L"
+    ]
+  ],
+  "A_live_marker": [
+    "CONFLICT_NATIVE_ACTIONBAR riftstrata.world_event.blood.end",
+    "CONFLICT_NATIVE_SETUP seed=-50119 stand=BlockPos{x=5430, y=104, z=3655} native shelter=BlockPos{x=5439, y=104, z=3655} rain=true biome=Optional[ResourceKey[minecraft:worldgen/biome / minecraft:snowy_slopes]] initial controlled positioning/weather only",
+    "CONFLICT_NATIVE_ARM mode=acquire-A game=1600 initialDay=252900 inventory=[]",
+    "CONFLICT_NATIVE_ACTIONBAR riftstrata.world_event.blood.warn",
+    "CONFLICT_NATIVE_BLOOD phase=OMEN firstGame=1620 clock=252920 state={Due:0L,Expires:0L,Manual:0b,Next:0L}",
+    "CONFLICT_NATIVE_ACTIONBAR riftstrata.world_event.blood.start",
+    "CONFLICT_NATIVE_CONTROLLED_DRAW bound=18 original=12 returned=0 dayTime=253100 game=1800 arm=acquire-A",
+    "CONFLICT_NATIVE_ACTIONBAR riftstrata.world_event.cold_front.warn",
+    "CONFLICT_NATIVE_PASS mode=acquire-A blood=RISING now=1800 clock=253100 polls=1 inventory=empty state={Due:1900L,Expires:2600L,Manual:0b,Next:0L,Owner:[I;-105261935,1314931260,-1777270784,345],Site:1495060950839400L,WorldEventDayTime:253100L,WorldEventKind:2} overlays={riftstrata.world_event.cold_front.warn=1, riftstrata.world_event.blood.end=1, riftstrata.world_event.blood.start=1, riftstrata.world_event.blood.warn=1}"
+  ],
+  "B_live_marker": [
+    "CONFLICT_NATIVE_ACTIONBAR riftstrata.world_event.blood.end",
+    "CONFLICT_NATIVE_SETUP seed=-50119 stand=BlockPos{x=5430, y=104, z=3655} native shelter=BlockPos{x=5439, y=104, z=3655} rain=true biome=Optional[ResourceKey[minecraft:worldgen/biome / minecraft:snowy_slopes]] initial controlled positioning/weather only",
+    "CONFLICT_NATIVE_ARM mode=acquire-B game=1600 initialDay=252900 inventory=[]",
+    "CONFLICT_NATIVE_ACTIONBAR riftstrata.world_event.blood.warn",
+    "CONFLICT_NATIVE_BLOOD phase=OMEN firstGame=1620 clock=252920 state={Due:0L,Expires:0L,Manual:0b,Next:0L}",
+    "CONFLICT_NATIVE_ACTIONBAR riftstrata.world_event.blood.start",
+    "CONFLICT_NATIVE_FRESH_OPPORTUNITY game=1800 dayTime=253100 candidate=f9b9d491-4e60-423c-9611-000000000159 state={Due:0L,Expires:0L,Manual:0b,Next:0L}",
+    "CONFLICT_NATIVE_FRESH_OPPORTUNITY game=2000 dayTime=253300 candidate=f9b9d491-4e60-423c-9611-000000000159 state={Due:0L,Expires:0L,Manual:0b,Next:0L}",
+    "CONFLICT_NATIVE_PASS mode=acquire-B blood=RISING now=2000 clock=253300 polls=2 inventory=empty state={Due:0L,Expires:0L,Manual:0b,Next:0L} overlays={riftstrata.world_event.blood.end=1, riftstrata.world_event.blood.start=1, riftstrata.world_event.blood.warn=1}"
+  ],
+  "B_cold_world_events_saveddata_present": false,
+  "B_cold_blood_saveddata_sha": "3d64441d04f4c0890660e7914bee52d768b9b3f299c9fdfce3d47fb4037b216b",
+  "production_patch": "b93b59607449ac41082c5e47a7815751d305829725dea32db8ad0d521df3b189"
+}
