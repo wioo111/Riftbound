@@ -60,6 +60,10 @@
     "native-cave-escape.log": {
       "sha256": "3b488221d7d84a8b0041d62dea60865931395c654f4468a724445c151f188727",
       "scope": "原始真实天然地形封印及召唤厅撤离，实际移动梯子/碰撞，43+9步，全程20HP，正常保存"
+    },
+    "native-abyss-roundtrip.log": {
+      "sha256": "66e8c6e16321afd46b692ee6eea4b960313c2ab60b6a56edbea1f659c4430b45",
+      "scope": "精确0.19.1，Normal=2、doMobSpawning=true（源与最终level.dat），真实天然潜水钟及沉船/沉城路线；无药6腿最低氧152，水肺药水10腿最低300，均20HP；无遭遇数监听，不宣称战斗；四维保存exit0"
     }
   }
 }
