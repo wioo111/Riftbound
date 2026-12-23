@@ -43,7 +43,7 @@ def pose(pt,b,clip,t):
  pivot=bone['pivot'];sc=sample('scale',[1,1,1]);v=rot([(x-y)*q for x,y,q in zip(pt,pivot,sc)],sample('rotation',[0,0,0]))
  pt=tuple(x+y+z for x,y,z in zip(v,pivot,sample('position',[0,0,0])))
  return pose(pt,bone.get('parent'),clip,t)
-im=Image.new('RGB',(840,600),'#e9e3da');d=ImageDraw.Draw(im)
+im=Image.new('RGB',(840,900),'#e9e3da');d=ImageDraw.Draw(im)
 def draw(cx,cy,angle,clip,t,shadow=False):
  polys=[]
  for b,c in boxes:
@@ -58,6 +58,15 @@ for i,(v,angle) in enumerate([('front',0),('side',90),('back',180),('silhouette'
  draw(105+210*i,255,angle,'idle',0,i==3);d.text((20+210*i,18),v,fill='black')
 for i,(clip,t) in enumerate([('walk',.3),('action',.3),('action',.6),('hurt',.1)]):
  draw(105+210*i,560,38,clip,t);d.text((20+210*i,323),f'{clip} {t:.1f}s',fill='black')
+for i,(clip,t) in enumerate([('listen',.4),('attack',.1),('attack',.55),('death',.95)]):
+ draw(105+210*i,860,38,clip,t);d.text((20+210*i,622),f'{clip} {t:.2f}s',fill='black')
+assert an['listen']['animation_length']==.4
+assert an['attack']['animation_length']==1
+java=(R/'src/main/java/dev/riftstrata/world/wildlife/BellKeeper.java').read_text()
+assert java.count('LocalSound.emitKeeperBell(')==1
+assert 'windup = 8;' in java and 'nextMelee = now + 20;' in java
+assert 'if (p == committed && valid(p) && inReach(p))' in java
+assert 'addMelee();' not in java
 im.save(P/'authored-views.png')
 print('PASS UV boxes',len(boxes),'bones',len(bones),'clips',len(an),'strike',.6)
 for f in sorted((A/'sounds/wild/bell_keeper').glob('*.ogg')):
