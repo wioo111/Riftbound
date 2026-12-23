@@ -1,0 +1,15 @@
+256f180268dc22b828496ee8502e71aac8a5d8a6d91581925cc6914417b8c7cb  ./README.zh-CN.md
+2a8945ee1a5d4c2130e6c511712f0116a83ad57109ab8f706b997d070337a7c8  ./actual-events.log
+9fd1de6a2bb7550467a1024662bd6d7a6017465e4e8ccba343261d55fbd7e3eb  ./audio-health-village279-bell-recovered-start.txt
+e52840c23e5701734acbd11744e17756955780781f033dce0777535562291f19  ./audio-health-village279-bell-recovered-stop.txt
+77650b8f6b3c47ac77369bfae5f935179506d2f02a78bff4672c6b0863a24175  ./audio-health-village279-bell-start.txt
+268a7039829ec817c8f211d28173012e033786a10c1f71ea2f709665905764fb  ./audio-health-village279-bell-stop.txt
+0a9ac18bb9c876c040f734941dda95c95678da7df10dc832add595231df23ce8  ./clip-and-controls.json
+57bc2fe428557b9339234e1cd9299f95445b2d3bdff1b2056e8fb33bbd16647f  ./receipt.json
+461186d41b1b6b0b5afd3bba330c93a6ee6f867e40986b3ed55d9bd308011413  ./recheck.py
+42fcf5d9222775ad83107f9d9a010ab1af383353378b7bc85b3581bd7bc40acc  ./village279-audio-reload.png
+c88faa6244d5e36f7c1e4dbca5ff445a4af1a8dea20083979644736b4e0cd356  ./village279-bell-02.png
+a83f5817670b86ac0bc2f8fc210e8c1b48a6b339704eaef2f5a5315c83e276e4  ./village279-bell-f3.png
+fb264dbb1ef76cd47e11b9fd1fe24b9ad7ad60861802d6b1c97f3829c7938c4c  ./village279-bell-recovered-04.png
+3fdde2f13a336d3596f23f04272a43cf54dcef64bd247aa98ccfd7bafa1efe84  ./village279-bell-recovered-f3.png
+f7632d33ca2f82049f16a692cbec5b408ea8fb205cb9432bf6a1f6da2c833a1a  ./village279-diagnostic-reload.png

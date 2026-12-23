@@ -1,0 +1,177 @@
+{
+  "scope": "private local runtime QA; no original vanilla audio asset in bundle; diagnostics not native gameplay proof",
+  "native_bell_pitch_in_production": 0.64,
+  "comparison_pitches": [
+    0.64,
+    0.9,
+    1.0
+  ],
+  "source_minecraft_asset_id": "minecraft/sounds/block/bell/resonate.ogg",
+  "source_vanilla_asset_sha1": "aff8308a03703e5b3ee01c688a0094cfc7127d8a",
+  "asset_rate": 48000,
+  "raw_format": "stereo 44100Hz signed PCM16LE",
+  "analysis": "6kHz averaged mono normalized waveform crosscorrelation, exact source pitch fixed .64 by production; .90 is diagnostic control, 1.00 is additional comparison",
+  "trials": {
+    "bell-native": {
+      "sha": "c2a0d9f0bcaeaf16b36611963aa4979185bce1d8425b9d369458b783dca46559",
+      "frames": 987277,
+      "seconds": 22.387233560090703,
+      "raw_peak": 0,
+      "nonzero_samples": 0,
+      "templates": {
+        "0.64": {
+          "corr": 0.0,
+          "status": "digital silence",
+          "reference_sec": 5.906
+        },
+        "0.9": {
+          "corr": 0.0,
+          "status": "digital silence",
+          "reference_sec": 4.199833333333333
+        },
+        "1.0": {
+          "corr": 0.0,
+          "status": "digital silence",
+          "reference_sec": 3.7798333333333334
+        }
+      }
+    },
+    "diagnostic-vanilla": {
+      "sha": "47c45722067d20c1628264d2eb793ab051489151c8c4eab830d86bed3f6f111e",
+      "frames": 248924,
+      "seconds": 5.644535147392291,
+      "raw_peak": 0,
+      "nonzero_samples": 0,
+      "templates": {
+        "0.64": {
+          "status": "recording shorter than reference",
+          "reference_sec": 5.906
+        },
+        "0.9": {
+          "corr": 0.0,
+          "status": "digital silence",
+          "reference_sec": 4.199833333333333
+        },
+        "1.0": {
+          "corr": 0.0,
+          "status": "digital silence",
+          "reference_sec": 3.7798333333333334
+        }
+      }
+    },
+    "diagnostic-alias": {
+      "sha": "da2116e7bae6d30bc75ca73efee631147bafd8cebf866a7cfe7d4e458a72e2d7",
+      "frames": 254016,
+      "seconds": 5.76,
+      "raw_peak": 0,
+      "nonzero_samples": 0,
+      "templates": {
+        "0.64": {
+          "status": "recording shorter than reference",
+          "reference_sec": 5.906
+        },
+        "0.9": {
+          "corr": 0.0,
+          "status": "digital silence",
+          "reference_sec": 4.199833333333333
+        },
+        "1.0": {
+          "corr": 0.0,
+          "status": "digital silence",
+          "reference_sec": 3.7798333333333334
+        }
+      }
+    },
+    "diagnostic-custom": {
+      "sha": "a1ed2867fd004def5ab1fc1d6a39ca46b18caee26d827472a0f6279337575f1c",
+      "frames": 295890,
+      "seconds": 6.70952380952381,
+      "raw_peak": 0,
+      "nonzero_samples": 0,
+      "templates": {
+        "0.64": {
+          "corr": 0.0,
+          "status": "digital silence",
+          "reference_sec": 5.906
+        },
+        "0.9": {
+          "corr": 0.0,
+          "status": "digital silence",
+          "reference_sec": 4.199833333333333
+        },
+        "1.0": {
+          "corr": 0.0,
+          "status": "digital silence",
+          "reference_sec": 3.7798333333333334
+        }
+      }
+    },
+    "diagnostic-reload": {
+      "sha": "59d3e785ea59f4740676070cd0c0f5941b963aac43a5f936c78b438dab0fcbd0",
+      "frames": 294588,
+      "seconds": 6.68,
+      "raw_peak": 3675,
+      "nonzero_samples": 233752,
+      "templates": {
+        "0.64": {
+          "corr": 0.001018,
+          "start_sec": 0.7673333333333333,
+          "end_sec": 6.673333333333333,
+          "pcm_start_frame": 33839,
+          "pcm_end_exclusive": 294294
+        },
+        "0.9": {
+          "corr": 0.485845,
+          "start_sec": 2.415,
+          "end_sec": 6.614833333333333,
+          "pcm_start_frame": 106502,
+          "pcm_end_exclusive": 291714
+        },
+        "1.0": {
+          "corr": 0.00361,
+          "start_sec": 2.878,
+          "end_sec": 6.6578333333333335,
+          "pcm_start_frame": 126920,
+          "pcm_end_exclusive": 293610
+        }
+      },
+      "matched_intro_0.90": {
+        "corr": 0.989172,
+        "start_sec": 2.5401666666666665,
+        "end_sec": 4.206833333333333,
+        "pcm_start_frame": 112021,
+        "pcm_end_exclusive": 185521
+      }
+    },
+    "bell-recovered": {
+      "sha": "817a4877ae8a6411da6eba7586997ad4440d271f70fadfe39ef3b52ca5db6193",
+      "frames": 853102,
+      "seconds": 19.34471655328798,
+      "raw_peak": 488,
+      "nonzero_samples": 246256,
+      "templates": {
+        "0.64": {
+          "corr": 0.955459,
+          "start_sec": 6.2603333333333335,
+          "end_sec": 12.166333333333334,
+          "pcm_start_frame": 276081,
+          "pcm_end_exclusive": 536535
+        },
+        "0.9": {
+          "corr": 0.042425,
+          "start_sec": 7.1345,
+          "end_sec": 11.334333333333333,
+          "pcm_start_frame": 314631,
+          "pcm_end_exclusive": 499844
+        },
+        "1.0": {
+          "corr": 0.001935,
+          "start_sec": 7.521333333333334,
+          "end_sec": 11.301166666666667,
+          "pcm_start_frame": 331691,
+          "pcm_end_exclusive": 498381
+        }
+      }
+    }
+  }
+}

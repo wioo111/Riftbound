@@ -1,0 +1,22 @@
+pactl list short sinks exit=0
+0	qa_sink	module-null-sink.c	s16le 2ch 44100Hz	RUNNING
+
+pactl list short sink-inputs exit=0
+3	0	1349	protocol-native.c	float32le 2ch 44100Hz
+
+pactl list short source-outputs exit=0
+7	0	1384	protocol-native.c	s16le 2ch 44100Hz
+
+pactl get-sink-mute qa_sink exit=0
+Mute: no
+
+pactl get-sink-volume qa_sink exit=0
+Volume: front-left: 65536 / 100% / 0.00 dB,   front-right: 65536 / 100% / 0.00 dB
+        balance 0.00
+
+pactl get-source-mute qa_sink.monitor exit=0
+Mute: no
+
+pactl get-source-volume qa_sink.monitor exit=0
+Volume: front-left: 65536 / 100% / 0.00 dB,   front-right: 65536 / 100% / 0.00 dB
+        balance 0.00

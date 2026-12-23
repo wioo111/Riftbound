@@ -1,0 +1,24 @@
+{
+  "source_runtime_sha": "817a4877ae8a6411da6eba7586997ad4440d271f70fadfe39ef3b52ca5db6193",
+  "clip_frames": [
+    276081,
+    536535
+  ],
+  "clip_pcm_sha": "7b7d8ffed3cb6ac652ab8a01fd000a2dd262b09229402a7fe8e8f27e92b5fec8",
+  "source_log_full_sha": "f9c8416617086cd5c374091ff19454a1fe2a43e2622ac1e99fa4ac4104dcd44e",
+  "capture_birth_epoch_fixture": "2026-12-23 03:07:40.494176287 -0800",
+  "recording_file_last_write_ns": 1798024079833521193,
+  "subtitle_mtime_ns": 1798024068273918462,
+  "subtitle_visual": "空钟回响",
+  "actionbar_visual": "空钟楼传来一声回响。",
+  "coords": [
+    766.5,
+    151,
+    233.5
+  ],
+  "day_before": 197,
+  "day_after": 198,
+  "controlled_clock": true,
+  "native_mod_cue_not_playsound": true,
+  "claim_boundary": "Pre-reload zero matrix indicates capture/runtime audio path fault, not missing production cue. Raw vanilla game asset is not exported."
+}
