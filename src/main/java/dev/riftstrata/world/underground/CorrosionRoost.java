@@ -76,9 +76,21 @@ final class CorrosionRoost {
             if(!s.getCollisionShape(level,p).isEmpty()){hit=p;break;}
         }
         if(hit==null)return;
+        Vec3 from=wing.position().add(0,.14,0);
+        Vec3 down=new Vec3(from.x,hit.getY()-.02,from.z);
+        // Exact vertical shape hit, not the center of a guessed block (stairs,
+        // slabs and partial collision shapes therefore do not fake a puddle).
+        var contact=level.clip(new net.minecraft.world.level.ClipContext(from,down,
+                net.minecraft.world.level.ClipContext.Block.COLLIDER,
+                net.minecraft.world.level.ClipContext.Fluid.ANY,wing));
+        if(contact.getType()!=net.minecraft.world.phys.HitResult.Type.BLOCK
+                || contact.getDirection()!=Direction.UP || !contact.getBlockPos().equals(hit))return;
+        Vec3 at=contact.getLocation();
         level.sendParticles(net.minecraft.core.particles.ParticleTypes.DRIPPING_WATER,
-                wing.getX(),wing.getY()+.14,wing.getZ(),2,.08,.04,.08,.01);
-        level.sendParticles(ACID,hit.getX()+.5,hit.getY()+1.08,hit.getZ()+.5,3,.08,.025,.08,0);
-        wing.playSound(CorrosionWingSounds.DRIP.get(),.45f,.95f);
+                from.x,from.y,from.z,2,.08,.04,.08,.01);
+        // Actual traced landing and sound share exactly the same position.
+        level.sendParticles(ACID,at.x,at.y+.06,at.z,3,.08,.025,.08,0);
+        level.playSound(null,at.x,at.y,at.z,CorrosionWingSounds.DRIP.get(),
+                net.minecraft.sounds.SoundSource.HOSTILE,.45f,.95f);
     }
 }
