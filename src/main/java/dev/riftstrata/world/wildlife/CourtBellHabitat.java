@@ -9,6 +9,12 @@ import net.minecraft.world.Difficulty;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.EmptyBlockGetter;
 import net.minecraft.world.level.levelgen.structure.StructureStart;
+import net.minecraft.world.level.levelgen.structure.PoolElementStructurePiece;
+import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
+import net.minecraft.world.level.block.Mirror;
+import net.minecraft.world.level.entity.EntityTypeTest;
+import net.minecraft.world.phys.AABB;
+import java.util.ArrayList;
 
 /** Native placement may only admit a new court bell keeper inside existing loaded palace pieces.
  * No structure search, generation, tickets or extra spawner. */
@@ -31,19 +37,34 @@ final class CourtBellHabitat {
                 || !local.getBlockState(feet.above(2)).isAir()) return false;
         var structure = level.registryAccess().registryOrThrow(Registries.STRUCTURE).get(PALACE);
         if (structure == null) return false;
-        if (contains(local.getStartForStructure(structure), feet)) return true;
+        if (contains(local.getStartForStructure(structure), feet)) return unoccupied(level, feet);
         var refs = local.getReferencesForStructure(structure);
         if (refs.size() > 8) return false;
         for (var it = refs.iterator(); it.hasNext();) {
             long ref = it.nextLong();
             if (ref == local.getPos().toLong()) continue;
             var startChunk = chunks.getChunkNow(ChunkPos.getX(ref), ChunkPos.getZ(ref));
-            if (startChunk != null && contains(startChunk.getStartForStructure(structure), feet)) return true;
+            if (startChunk != null && contains(startChunk.getStartForStructure(structure), feet)) return unoccupied(level, feet);
         }
         return false;
     }
+    private static boolean unoccupied(ServerLevel level, BlockPos feet) {
+        var nearby = new ArrayList<BellKeeper>(1);
+        level.getEntities(EntityTypeTest.forClass(BellKeeper.class), new AABB(feet).inflate(12),
+                BellKeeper::isAlive, nearby, 1);
+        return nearby.isEmpty();
+    }
     private static boolean contains(StructureStart start, BlockPos at) {
         if (start == null || !start.isValid() || start.getPieces().size() > 8) return false;
-        return start.getPieces().stream().anyMatch(piece -> piece.getBoundingBox().isInside(at));
+        // The authored encounter focus at local (8,0,9) and its native seven-wide
+        // ritual pad belong to the boss. Only a surrounding palace wing is eligible.
+        for (var raw : start.getPieces()) {
+            if (!(raw instanceof PoolElementStructurePiece piece) || !piece.getBoundingBox().isInside(at)) continue;
+            BlockPos focus = piece.getPosition().offset(StructureTemplate.transform(
+                    new BlockPos(8,0,9), Mirror.NONE, piece.getRotation(), BlockPos.ZERO));
+            long dx = (long)at.getX() - focus.getX(), dz = (long)at.getZ() - focus.getZ();
+            if (dx*dx + dz*dz > 25) return true;
+        }
+        return false;
     }
 }
