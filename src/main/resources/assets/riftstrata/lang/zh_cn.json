@@ -176,7 +176,7 @@
   "item.riftstrata.iris_focus.hint": "右键照出 22 格内的敌对生物",
   "riftstrata.progression.iris_night": "潜行右键获得 60 秒夜视 · 0 魔力",
   "riftstrata.progression.iris_shared_cooldown": "两种用法共用冷却：感知 8 秒，夜视 90 秒",
-  "riftstrata.progression.iris_already_lit": "现有夜视更久，无需重新施放",
+  "riftstrata.progression.iris_already_lit": "已有的夜视至少还剩60秒，未消耗魔力。",
   "item.riftstrata.night_iris.hint": "右键获得 60 秒夜视 · 0 魔力",
   "riftstrata.progression.night_iris_upgrade": "寻影虹瞳保留夜视，感知需 25 点魔力",
   "item.riftstrata.glacier_heart.hint": "用于制作凛冬裂刃",
