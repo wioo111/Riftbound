@@ -549,7 +549,7 @@
   "item.riftstrata.drowned_heart.benefit": "副手：在水下慢慢回气",
   "item.riftstrata.drowned_heart.cost": "离水后更快消耗饱食",
   "item.riftstrata.drowned_heart.detail1": "浸水时每4刻回1点空气；潜行不游泳且饱食至少7点时，\n间隔也不耗氧。",
-  "item.riftstrata.drowned_heart.detail2": "停下游动、潜行休息会消耗饱食；离水也更容易饿。",
+  "item.riftstrata.drowned_heart.detail2": "水下屏息会消耗饱食。\n离水后也更容易饿。",
   "item.riftstrata.rift_featherbone": "裂隙羽骨",
   "item.riftstrata.rift_featherbone.benefit": "副手：跳得更高，落得更缓",
   "item.riftstrata.rift_featherbone.cost": "受攻击时更容易被击退",
