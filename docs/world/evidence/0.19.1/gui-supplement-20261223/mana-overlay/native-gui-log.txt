@@ -1,0 +1,10 @@
+[18:51:48] [Server thread/INFO] [minecraft/MinecraftServer]: [RiftstrataQA: Set own game mode to Survival Mode]
+[18:51:48] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Set own game mode to Survival Mode
+[18:51:58] [Server thread/INFO] [minecraft/MinecraftServer]: [RiftstrataQA: Replaced a slot on RiftstrataQA with [Starlight Staff]]
+[18:51:58] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Replaced a slot on RiftstrataQA with [Starlight Staff]
+[18:52:20] [Server thread/INFO] [minecraft/MinecraftServer]: [RiftstrataQA: Replaced a slot on RiftstrataQA with [Mana Crystal]]
+[18:52:20] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Replaced a slot on RiftstrataQA with [Mana Crystal]
+[18:52:23] [Server thread/INFO] [minecraft/MinecraftServer]: RiftstrataQA has made the advancement [Starlight in Hand]
+[18:52:23] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] RiftstrataQA has made the advancement [Starlight in Hand]
+[18:52:40] [Server thread/INFO] [minecraft/MinecraftServer]: RiftstrataQA was slain by Moon Lord
+[18:52:40] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] RiftstrataQA was slain by Moon Lord
