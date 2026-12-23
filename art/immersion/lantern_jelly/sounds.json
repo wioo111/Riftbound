@@ -1,0 +1,20 @@
+{
+  "lantern_jelly.pulse": {
+    "subtitle": "subtitles.riftstrata.lantern_jelly.pulse",
+    "sounds": [
+      "riftstrata:entity/lantern_jelly/pulse"
+    ]
+  },
+  "lantern_jelly.hurt": {
+    "subtitle": "subtitles.riftstrata.lantern_jelly.hurt",
+    "sounds": [
+      "riftstrata:entity/lantern_jelly/hurt"
+    ]
+  },
+  "lantern_jelly.death": {
+    "subtitle": "subtitles.riftstrata.lantern_jelly.death",
+    "sounds": [
+      "riftstrata:entity/lantern_jelly/death"
+    ]
+  }
+}
