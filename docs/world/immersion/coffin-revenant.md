@@ -1,0 +1,8 @@
+# #295 棺甲亡灵独立实现与合流接线
+原用户批准整棺头顶套入上半身、上宽下窄大棺形，现从实际原比例继承五段轮廓，将原实心木块重建为立体左右木板/后板/黑色内衬/上下盖与真正可开盖，不增加独立人头或胸背外挂。钉、锈箍、封条、独立伸出抓边的枯手，真实偏心头骨与腿错拍。实际原注册 .86×1.96保留，旧批准棺顶已高出，新增资源最大约2.28格为木质盖/外观余量；不得擅自改变实体碰撞/游戏平衡，整棺近景和窄路需实机。
+- 主共享生成器在rig_for identifier=="coffin_revenant"早分支执行 coffin_immersion.model() return；现独立资源确定复现。本种原为16t前摇、18t动作、13t击、9t普通震动、19t死亡，走22t，原时序全保留。实际地面采样九段最低≥0.0665px，终点0.08px，未测真实客户端。
+- 新两段 break_axe、break_fire 各44t，匹配原斧/火已存在的 interrupt(44)。普通震动lid开19°、斧断34°、火灼56°；真实盖转绕自有hinge独立于身体并露出暗内部与手，不增加伤害或恢复时间。共享 WildMonster body controller须仅为此实体追加两个 triggerableAnim，原Coffin.hurt斧/fire分支保留 interrupt(44)；应在真实 super.hurt 返回后触发新破防动画避免 WildMonster普通hurt覆盖，既有真实断防判定无论健康扣除与否均发生且不能更改判定。处理既有同时斧+火源时按真实fire类别选择；不改变 attack/ordinary伤害、朝向dot>.45拒伤、非恢复状态判定。
+- 共享renderer基于已有UUID独立选择 ash纹理 coffin_revenant_ash.png（真实相同alpha），独立 bit 隐藏 seal_tip 骨（封条破损，可无持续状态）；另独立bit隐藏lid_chip可见木盖上缘缺角（保持完整壳、可动盖与遮挡）。无新碰撞或实体状态。每次设置隐藏状态避免跨实体泄漏。
+- 新3个纯合成无外来版权Vorbis。night.coffin_revenant.knock（“Coffin knocks from within”/「棺内闷响」）、creak（“Wooden hinge creaks”/「木轴吱响」）、splinter（“Wood splinters”/「棺木崩裂」）。复用现有SoundEvent variable-range。CoffinPresence.guardKnock()在真正面拒伤分支补内响，不能二次触发伤害或改返回；建议此分支替代旧action cue以免叠音（保留既有真实攻击的action）。breakCue在真实既有破防分支一次，并且该函数不操纵状态。walk从该实体已有AI服务端每tick一处调用，内部14t个体错峰，真地面、位移、有界加载才产生3木屑和1浅色封条粒子以及木轴声，停步/卸载自然清理；没有持久方块、生成掉落或玩家建筑修改。
+- 现Shrieker release只查真实10格附近已存在普通空闲怪，以同一目标触发，原最多3/遮挡wool，保留。将CoffinPresence.canAnswerShriek(coffin)作为仅Coffin专属过滤，既有准备/恢复时不接新召援、不重置44t/原attack，不造额外实体/事件。
+- 当前独立静态资源复生成、UV/骨骼、9段各真实持续时间、3原创音频解码、半tick地面接触已验。未真实Forge编译/联动；接线后须正侧背、偏心踏步、盾反制斧火和普通伤害同一实体真实clip、独立自然原生村庄、#300呼叫正负及破防R2、保存重载/声画/低粒子性能。短粒子不等于长时物质痕迹，但不会导致无限物品。不要把旧b245五模型图像当本轮完整验收。

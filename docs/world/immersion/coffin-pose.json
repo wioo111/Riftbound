@@ -1,0 +1,47 @@
+{
+  "idle": {
+    "min_floor_px": 0.08,
+    "max_height_px": 35.6363,
+    "end_min_floor_px": 0.08
+  },
+  "walk": {
+    "min_floor_px": 0.0741,
+    "max_height_px": 36.2463,
+    "end_min_floor_px": 0.08
+  },
+  "listen": {
+    "min_floor_px": 0.0795,
+    "max_height_px": 36.2454,
+    "end_min_floor_px": 0.08
+  },
+  "action": {
+    "min_floor_px": 0.0772,
+    "max_height_px": 36.3838,
+    "end_min_floor_px": 0.08
+  },
+  "attack": {
+    "min_floor_px": 0.0779,
+    "max_height_px": 36.4685,
+    "end_min_floor_px": 0.08
+  },
+  "hurt": {
+    "min_floor_px": 0.0669,
+    "max_height_px": 36.4087,
+    "end_min_floor_px": 0.08
+  },
+  "death": {
+    "min_floor_px": 0.0728,
+    "max_height_px": 36.1665,
+    "end_min_floor_px": 0.08
+  },
+  "break_axe": {
+    "min_floor_px": 0.0665,
+    "max_height_px": 36.3396,
+    "end_min_floor_px": 0.08
+  },
+  "break_fire": {
+    "min_floor_px": 0.0665,
+    "max_height_px": 36.5127,
+    "end_min_floor_px": 0.08
+  }
+}
