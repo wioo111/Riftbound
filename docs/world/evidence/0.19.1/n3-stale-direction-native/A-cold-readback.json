@@ -1,0 +1,28 @@
+{
+  "arm": "A",
+  "sourceJar": "47349088a63d734dccc898e2997b9b75b89063fe8211b29aab86adf63bf943ac",
+  "exploded": false,
+  "actualNeighbourSupportRemoved": [
+    137,
+    97,
+    -263
+  ],
+  "nearTopLadderGone": true,
+  "temporaryHeadCleared": true,
+  "farLaddersAndClearance": true,
+  "nearRetired": false,
+  "availableFarAnchor": [
+    128,
+    98,
+    -252
+  ],
+  "actualActionBar": [
+    "NATIVE_N3_STALE TEMPORARY_HEAD cue={\"translate\":\"riftstrata.direction_cue.report\",\"with\":[{\"translate\":\"riftstrata.summon_sensing.near.corruption_ravine\"},{\"translate\":\"riftstrata.direction_cue.north\"},{\"translate\":\"riftstrata.direction_cue.level\"}]}",
+    "NATIVE_N3_STALE SUPPORT_UPDATE actionbar={\"translate\":\"riftstrata.direction_cue.report\",\"with\":[{\"translate\":\"riftstrata.summon_sensing.near.corruption_ravine\"},{\"translate\":\"riftstrata.direction_cue.north\"},{\"translate\":\"riftstrata.direction_cue.level\"}]} playerBreakEvents=1"
+  ],
+  "wormFoodCount": 2,
+  "normal_eof": true,
+  "zero_force": true,
+  "four_dimensions": true,
+  "directory_sha": "72e4a9769dc164c74604a546eb81d0269f678a92f5ea947bf2dc51f71d274b87"
+}

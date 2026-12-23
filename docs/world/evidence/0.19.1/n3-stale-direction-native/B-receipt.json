@@ -1,0 +1,24 @@
+{
+  "arm": "B",
+  "jar_sha": "d63cad593d8b9786a5aec202b34e9d026d2e9c141a026b233b906deb1d294c77",
+  "observer_sha": "ab3024a42e32705988af6a0ee1b2c4e774fa8319b1602b0540d4783f01b745db",
+  "donor": "/workspace/scratch/8b668d397669/qa-route271-gui/alternate-recovery-candidate/native-fixture/run-native-A-R2/Alternate271Synthetic",
+  "donor_level_sha": "c7f14243462b4b07f5a16f16340a6a2a2ef37b2d4c228c55653a7bb3ee3f53c5",
+  "experiments": [
+    "NATIVE_N3_STALE JOIN natural near and far directory from real earlier follow; only disclosed fixture player/materials and controlled block edits",
+    "NATIVE_N3_STALE TEMPORARY_HEAD cue={\"translate\":\"riftstrata.direction_cue.report\",\"with\":[{\"translate\":\"riftstrata.summon_sensing.near.corruption_ravine\"},{\"translate\":\"riftstrata.direction_cue.southwest\"},{\"translate\":\"riftstrata.direction_cue.level\"}]}",
+    "NATIVE_N3_STALE SUPPORT_UPDATE actionbar={\"translate\":\"riftstrata.direction_cue.report\",\"with\":[{\"translate\":\"riftstrata.summon_sensing.near.corruption_ravine\"},{\"translate\":\"riftstrata.direction_cue.southwest\"},{\"translate\":\"riftstrata.direction_cue.level\"}]} playerBreakEvents=1",
+    "NATIVE_N3_STALE B_PASS",
+    "NATIVE_N3_STALE STOP_NOW"
+  ],
+  "dimensions": [
+    "minecraft:overworld",
+    "minecraft:the_end",
+    "minecraft:the_nether",
+    "riftstrata:far_rift"
+  ],
+  "exit": 0,
+  "eof": true,
+  "no_forceload": true,
+  "scope": "Actual server use of Worm Food and visible action-bar packet; natural anchors, temporary head obstruction, no-actor ladder support physics; no player account or graphics."
+}

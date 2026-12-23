@@ -1,0 +1,7 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="Private QA only"
+[[mods]]
+modId="nativestalen3271"
+version="1"
+displayName="Native Stale Sensing Test #271 (never ship)"

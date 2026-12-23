@@ -1,0 +1,9 @@
+{
+  "jar_A": "47349088a63d734dccc898e2997b9b75b89063fe8211b29aab86adf63bf943ac",
+  "jar_B": "d63cad593d8b9786a5aec202b34e9d026d2e9c141a026b233b906deb1d294c77",
+  "modified": [
+    "dev/riftstrata/world/wayfinding/SummonSensing.class"
+  ],
+  "entry_count": 2161,
+  "all_other_bytes_identical": true
+}
