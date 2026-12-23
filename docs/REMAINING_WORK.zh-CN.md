@@ -2,7 +2,7 @@
 
 **完工规则：未完成的功能继续开发、修复与真实验收。** 历史归档只用于备份和恢复；所有尚未完成的事项保持活跃，只有实际完成并满足验收条件才结项。不得将行政关闭当成完成。
 
-当前正式发布：[v0.19.1](https://github.com/wioo111/Riftstrata/releases/tag/v0.19.1)，唯一生产 JAR SHA256 `a0eb564ab5e5f2636f559e4c88e92bb7cf9761ab69c702d05767c543a42cf2e4`。本次清理仅新增文档，不改变该 JAR、发布标签、历史包或实际功能。
+当前正式发布：[v0.19.1](https://github.com/wioo111/Riftstrata/releases/tag/v0.19.1)，唯一生产 JAR SHA256 `a0eb564ab5e5f2636f559e4c88e92bb7cf9761ab69c702d05767c543a42cf2e4`。该 JAR、发布标签和历史包保持原字节。补验和实际修复继续在统一源码上进行，新的玩家包只在生产修复通过验收后重新构建。
 
 归档前 main：`8ae004673ea820a49f01797dd1d79125085dd328b90c39b31ea5ae564f0195bf`。完整归档路径和校验：[`archive/pre-cleanup-20261223`](https://github.com/wioo111/Riftstrata/tree/archive/pre-cleanup-20261223) → `c0c72643514df73fc4ed27a77f744a315fa9b0cc652dec6b6b6206fb256e06ff`；[分支恢复映射](archive/20261223-branches.csv)；[工单索引](archive/20261223-work-items.json)。本地完整 Git bundle 314,152,052 字节，SHA256 `18d8dde8c87ed92428c02860b856f623e8fb5794fee36a02c94877668e076078`，独立完整恢复及 fsck 已通过，全部168远端头与186原始refs核对成功。完整119个工单正文、评论、审查及差异数据保存在私有 A 盘归档，原GitHub记录亦可查。所有原PR/Issue及原提交 SHA 永久保留，原始正文和历史评论保留。
 
@@ -30,7 +30,7 @@
 | [#15](https://github.com/wioo111/Riftstrata/issues/15) | v0.12.0 · 月亮领主 · 独立器官、真眼与终局核心战｜moon lord | 月领主完整真人战奖励、多伤害源、冷档性能。 |
 | [#18](https://github.com/wioo111/Riftstrata/issues/18) | World Super｜三个区域并行开发、成长与装备减负、统一生存验收 | 跨三区无攻略。 |
 | [#33](https://github.com/wioo111/Riftstrata/issues/33) | D｜深海海沟、沉没城市与可往返潜水路线 | 普通无药海沟往返；旧#21的巨藻林深水街区、底部巨兽遗迹及潮涌沉城等归并要求。 |
-| [#34](https://github.com/wioo111/Riftstrata/issues/34) | A｜十 Boss 生存引导、成长与装备平衡 | 十Boss基准缺19场、自然首杀。 |
+| [#34](https://github.com/wioo111/Riftstrata/issues/34) | A｜十 Boss 生存引导、成长与装备平衡 | 19场缺失基准已真实补齐（历史总180组合键；新19为0.19.1，15死4超时）；仍须新角色无指令自然首杀、奖励使用和路线。 |
 | [#35](https://github.com/wioo111/Riftstrata/issues/35) | B｜腐化与猩红双群系、地下路线与旧档兼容 | 双群系实际两Boss进出重登；旧#20的独立自然群系完整区别、自然破封与猩红支巢探索压力。 |
 | [#36](https://github.com/wioo111/Riftstrata/issues/36) | C｜远古驿站、可修复矿车线与地下遗址 | 无提示连续铁路路线性能；旧#19原版声控机关多解、档案室及大王都、双向线路和重启。 |
 | [#49](https://github.com/wioo111/Riftstrata/issues/49) | v0.16.0 A｜地下生态 · 腐化与猩红四种普通生物 | 地下、海洋、遗迹相关生物的三种子行为及全路线，按原文逐条验收。 |
@@ -48,9 +48,9 @@
 | [#66](https://github.com/wioo111/Riftstrata/issues/66) | v0.24｜遗迹复苏 · 八类可修复设施 | 八设施全流程。 |
 | [#67](https://github.com/wioo111/Riftstrata/issues/67) | v0.25｜世界的回响 · 局部变化与终局探索 | 世界演化各前后对照。 |
 | [#68](https://github.com/wioo111/Riftstrata/issues/68) | v0.25+｜第二批内容 · 房间变体、生物行为与环境细节 | 扩充变体其余未验证事项。 |
-| [#79](https://github.com/wioo111/Riftstrata/issues/79) | 世界扩展追加｜血肉墙独立 Boss、下界生存入口与建模 | 带伤冷读、三个种子、声画、性能。 |
+| [#79](https://github.com/wioo111/Riftstrata/issues/79) | 世界扩展追加｜血肉墙独立 Boss、下界生存入口与建模 | seed12001真实自然召唤、带伤冷读同UUID/HP/owner/方向与后续命中已通过；另外种子、完整生存战、声画/性能仍待。 |
 | [#177](https://github.com/wioo111/Riftstrata/issues/177) | 全量更名｜Riftstrata · 诸界断层，迁移全部内部标识，现行源码与成品旧名零残留 | 最终全量零旧命名、旧档转换覆盖。 |
-| [#240](https://github.com/wioo111/Riftstrata/issues/240) | 全模组文案重构｜14 个 Boss 按召唤失败原因提示，Shift 查看精确条件 | 全14召唤边界、新版客户端。 |
+| [#240](https://github.com/wioo111/Riftstrata/issues/240) | 全模组文案重构｜14 个 Boss 按召唤失败原因提示，Shift 查看精确条件 | 裂隙鳐真实0.19.1客户端多失败/成功、其他13项及完整边界仍待。 |
 | [#253](https://github.com/wioo111/Riftstrata/issues/253) | P0 · 全局修复 H｜14 位 Boss 体型、贴身消失、穿模与实体接触反馈 | 全14逐阶段近景、碰撞、多人。 |
 | [#254](https://github.com/wioo111/Riftstrata/issues/254) | 荒野遗咒 A｜声音、潜行与诱敌 · 雪球落地引开矿工 | 矿工失联恢复及密集性能。 |
 | [#255](https://github.com/wioo111/Riftstrata/issues/255) | 荒野遗咒 B｜十种原创普通怪物 · 动作预警与反制 | 十种自然行为、和平卸载。 |
