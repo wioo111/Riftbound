@@ -1,0 +1,28 @@
+{
+  "baseline": "470e92b6d3022f26f5fa2434c75452a47016d095d2f8474b7505ac6e282c7be5",
+  "candidate": "98d39e2041c4a04246d5f798509b02368908c4570f542639f077497a3e99ff19",
+  "members": 2181,
+  "crc": "PASS",
+  "changed": [
+    {
+      "path": "dev/riftstrata/Rimeblade.class",
+      "old_sha": "5ce469259ebe290b133ce6eee1fc20c011cc8dd31619b84ba0cde10ddf18e6e9",
+      "new_sha": "716bf4f2c66303a891e879ccc50710bb3a016ae4d352a19fae985a1b78b36100"
+    },
+    {
+      "path": "dev/riftstrata/client/BrainRenderer$1.class",
+      "old_sha": "70486b7bed20f205b33bcaf119561dc9ba79691eb76e381de531dde0df000823",
+      "new_sha": "1d2097dda900d99a182d964c4b3c8a4f9dde0bb2c0e1148b9403404f031272c5"
+    },
+    {
+      "path": "dev/riftstrata/client/BrainRenderer$Model.class",
+      "old_sha": "efa14404bf46197d5e276bf6b5d4f72a66670a95938608ceac76b3df0655dcc7",
+      "new_sha": "de793f34e94763a42b797e2e68b762c6e0375e43d94ab3663d01f88c4f9b19d8"
+    },
+    {
+      "path": "dev/riftstrata/client/BrainRenderer.class",
+      "old_sha": "9a19aae5a1dcfeffe7de4b1a648446d77a3766478f4376ce07b5e0dba02da927",
+      "new_sha": "2aa4bbd732749b2341d40d5d6c7e03bceb31005bb36937f7bf13cabca5e8d233"
+    }
+  ]
+}
