@@ -3,6 +3,7 @@ package dev.riftstrata.world.wildweapons;
 import dev.riftstrata.HintedItem;
 import dev.riftstrata.progression.PlayerProgression;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
@@ -77,7 +78,10 @@ final class WildWeaponItems {
                     && offset.lengthSqr() <= RANGE * RANGE && offset.lengthSqr() > 2.25
                     && aim.dot(offset.normalize()) >= .62 && caster.hasLineOfSight(mob);
             }).stream().sorted(java.util.Comparator.comparingDouble(caster::distanceToSqr)).limit(4).toList();
-            if (targets.isEmpty()) return InteractionResultHolder.fail(stack);
+            if (targets.isEmpty()) {
+                caster.displayClientMessage(Component.translatable("riftstrata.wild_weapons.deep_well_no_target"), true);
+                return InteractionResultHolder.fail(stack);
+            }
             if (!PlayerProgression.cast(caster, stack, COST, COOLDOWN)) return InteractionResultHolder.fail(stack);
             for (Mob mob : targets) {
                 var toward = caster.position().subtract(mob.position()).multiply(1, 0, 1).normalize();

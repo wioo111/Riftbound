@@ -1394,5 +1394,6 @@
   "item.riftstrata.abyssal_focus.cost": "%s mana · %s s cooldown",
   "riftstrata.wyrm.focus.dismount": "Dismount before using the focus.",
   "riftstrata.wyrm.focus.submerge": "Put your head underwater first.",
-  "riftstrata.wall.shore_face": "Use the tear on top of the lava shore block."
+  "riftstrata.wall.shore_face": "Use the tear on top of the lava shore block.",
+  "riftstrata.wild_weapons.deep_well_no_target": "Aim at a small enemy in the open."
 }
