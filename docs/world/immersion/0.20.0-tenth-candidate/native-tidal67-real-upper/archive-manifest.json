@@ -1,0 +1,56 @@
+[
+  {
+    "name": "TidalFish67.java",
+    "originalSHA256": "e593ce95e7d63c413eb18db4fe23e46614093a8b81ee20ead1deba685c444fb6",
+    "archiveSHA256": "e593ce95e7d63c413eb18db4fe23e46614093a8b81ee20ead1deba685c444fb6",
+    "workspacePathRedaction": false
+  },
+  {
+    "name": "actual.raw.log",
+    "originalSHA256": "2195fa296779e4501e5c576ca712328c12de8ef8d5f758d3e1fc09d7d30d211d",
+    "archiveSHA256": "695366332d85611cffac91864c510ad9cdda3b72b007446cf687089da7e53ea4",
+    "workspacePathRedaction": true
+  },
+  {
+    "name": "receipt.json",
+    "originalSHA256": "a233c5c5ef467c3baedca928c8053d07a9ebabc4951745830c00e2891fe9a52e",
+    "archiveSHA256": "a233c5c5ef467c3baedca928c8053d07a9ebabc4951745830c00e2891fe9a52e",
+    "workspacePathRedaction": false
+  },
+  {
+    "name": "cold-geometry-evidence.json",
+    "originalSHA256": "2e4823880287efdb55498cbfe8e01b51d9fe57640b98ac3ced268d806738bf29",
+    "archiveSHA256": "2e4823880287efdb55498cbfe8e01b51d9fe57640b98ac3ced268d806738bf29",
+    "workspacePathRedaction": false
+  },
+  {
+    "name": "compile.log",
+    "originalSHA256": "79dec2e1a8633d160a6cf8e553b934794a0607645169bc8d6a759d0c702d3058",
+    "archiveSHA256": "79dec2e1a8633d160a6cf8e553b934794a0607645169bc8d6a759d0c702d3058",
+    "workspacePathRedaction": false
+  },
+  {
+    "name": "remap.log",
+    "originalSHA256": "3069be8f856b7b582e3be7f89bd1314bb923677edd8d300e8cbaeb7ebb70ee3d",
+    "archiveSHA256": "9c90759307ca489aa619addf2730fb1edad2d5bdc9bce84bdd413995e742159c",
+    "workspacePathRedaction": true
+  },
+  {
+    "name": "run.py",
+    "originalSHA256": "344018abc9a88b3b5e2d52646e63e144887d7e8b4a393766c01e7d3d1014d429",
+    "archiveSHA256": "344018abc9a88b3b5e2d52646e63e144887d7e8b4a393766c01e7d3d1014d429",
+    "workspacePathRedaction": false
+  },
+  {
+    "name": "build.sh",
+    "originalSHA256": "25499cd6b7e1c0094b6f067f61b7009b5e20580f2c980ba3126196c4b339879a",
+    "archiveSHA256": "25499cd6b7e1c0094b6f067f61b7009b5e20580f2c980ba3126196c4b339879a",
+    "workspacePathRedaction": false
+  },
+  {
+    "name": "tidal-upper-natural.patch",
+    "originalSHA256": "2adbe23668034646883c0e2dcfb2ded2021ecb2e67a4eb7762e5b4d7419e9834",
+    "archiveSHA256": "2adbe23668034646883c0e2dcfb2ded2021ecb2e67a4eb7762e5b4d7419e9834",
+    "workspacePathRedaction": false
+  }
+]

@@ -1,0 +1,393 @@
+2026-12-23 12:01:34,113 main WARN Advanced terminal features are not available in this environment
+[12:01:34] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeserver, --fml.forgeVersion, 47.3.0, --fml.mcVersion, 1.20.1, --fml.forgeGroup, net.minecraftforge, --fml.mcpVersion, 20230612.114412, nogui]
+[12:01:34] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher 10.0.9+10.0.9+main.dcd20f30 starting: java version 17.0.21.1 by Eclipse Adoptium; OS Linux arch amd64 version 6.18.64
+[12:01:34] [main/WARN] [ne.mi.fm.lo.FMLConfig/CORE]: Configuration file <DOT_CLOUD_WORKSPACE>/qa-tidal67-upper-candidate/runtime-20261223-120128/config/fml.toml is not correct. Correcting
+[12:01:34] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowSkipGLVersions] was corrected from null to []
+[12:01:34] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowSquir] was corrected from null to false
+[12:01:34] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowShowCPU] was corrected from null to false
+[12:01:35] [main/INFO] [ne.mi.fm.lo.ImmediateWindowHandler/]: ImmediateWindowProvider not loading because launch target is forgeserver
+[12:01:35] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.5 Source=union:<DOT_CLOUD_WORKSPACE>/qa-tidal67-upper-candidate/runtime-20261223-120128/libraries/org/spongepowered/mixin/0.8.5/mixin-0.8.5.jar%2365!/ Service=ModLauncher Env=SERVER
+[12:01:35] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file <DOT_CLOUD_WORKSPACE>/qa-tidal67-upper-candidate/runtime-20261223-120128/libraries/net/minecraftforge/fmlcore/1.20.1-47.3.0/fmlcore-1.20.1-47.3.0.jar is missing mods.toml file
+[12:01:35] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file <DOT_CLOUD_WORKSPACE>/qa-tidal67-upper-candidate/runtime-20261223-120128/libraries/net/minecraftforge/javafmllanguage/1.20.1-47.3.0/javafmllanguage-1.20.1-47.3.0.jar is missing mods.toml file
+[12:01:35] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file <DOT_CLOUD_WORKSPACE>/qa-tidal67-upper-candidate/runtime-20261223-120128/libraries/net/minecraftforge/lowcodelanguage/1.20.1-47.3.0/lowcodelanguage-1.20.1-47.3.0.jar is missing mods.toml file
+[12:01:35] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file <DOT_CLOUD_WORKSPACE>/qa-tidal67-upper-candidate/runtime-20261223-120128/libraries/net/minecraftforge/mclanguage/1.20.1-47.3.0/mclanguage-1.20.1-47.3.0.jar is missing mods.toml file
+[12:01:36] [main/INFO] [ne.mi.fm.lo.mo.JarInJarDependencyLocator/]: Found 2 dependencies adding them to mods collection
+[12:01:40] [main/INFO] [mixin/]: Compatibility level set to JAVA_17
+[12:01:40] [main/INFO] [cp.mo.mo.LaunchServiceHandler/MODLAUNCHER]: Launching target 'forgeserver' with arguments [nogui]
+[12:01:57] [modloading-worker-0/INFO] [ne.mi.co.ForgeMod/FORGEMOD]: Forge mod loading, version 47.3.0, for MC 1.20.1 with MCP 20230612.114412
+[12:01:57] [modloading-worker-0/INFO] [ne.mi.co.MinecraftForge/FORGE]: MinecraftForge v47.3.0 Initialized
+[12:02:00] [Forge Version Check/INFO] [ne.mi.fm.VersionChecker/]: [forge] Starting version check at https://files.minecraftforge.net/net/minecraftforge/forge/promotions_slim.json
+[12:02:00] [Forge Version Check/WARN] [ne.mi.fm.VersionChecker/]: Failed to process update information
+java.net.ConnectException: null
+	at jdk.internal.net.http.HttpClientImpl.send(HttpClientImpl.java:900) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientFacade.send(HttpClientFacade.java:133) ~[java.net.http:?] {}
+	at net.minecraftforge.fml.VersionChecker$1.openUrlString(VersionChecker.java:139) ~[fmlcore-1.20.1-47.3.0.jar%23106!/:?] {}
+	at net.minecraftforge.fml.VersionChecker$1.process(VersionChecker.java:177) ~[fmlcore-1.20.1-47.3.0.jar%23106!/:?] {}
+	at java.lang.Iterable.forEach(Iterable.java:75) ~[?:?] {}
+	at net.minecraftforge.fml.VersionChecker$1.run(VersionChecker.java:114) ~[fmlcore-1.20.1-47.3.0.jar%23106!/:?] {}
+Caused by: java.net.ConnectException
+	at jdk.internal.net.http.common.Utils.toConnectException(Utils.java:1107) ~[java.net.http:?] {}
+	at jdk.internal.net.http.PlainHttpConnection.connectAsync(PlainHttpConnection.java:203) ~[java.net.http:?] {}
+	at jdk.internal.net.http.AsyncSSLConnection.connectAsync(AsyncSSLConnection.java:56) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Http2Connection.createAsync(Http2Connection.java:450) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Http2ClientImpl.getConnectionFor(Http2ClientImpl.java:133) ~[java.net.http:?] {}
+	at jdk.internal.net.http.ExchangeImpl.get(ExchangeImpl.java:98) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.establishExchange(Exchange.java:374) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsyncImpl0(Exchange.java:567) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsyncImpl(Exchange.java:411) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsync(Exchange.java:403) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsyncImpl(MultiExchange.java:431) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.lambda$responseAsyncImpl$7(MultiExchange.java:473) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture.uniHandle(CompletableFuture.java:934) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.uniHandleStage(CompletableFuture.java:950) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.handle(CompletableFuture.java:2340) ~[?:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsyncImpl(MultiExchange.java:463) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.lambda$responseAsync0$2(MultiExchange.java:351) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture$UniCompose.tryFire(CompletableFuture.java:1150) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.postComplete(CompletableFuture.java:510) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1773) ~[?:?] {}
+	at jdk.internal.net.http.HttpClientImpl$DelegatingExecutor.execute(HttpClientImpl.java:174) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture.completeAsync(CompletableFuture.java:2673) ~[?:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsync(MultiExchange.java:304) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientImpl.sendAsync(HttpClientImpl.java:991) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientImpl.send(HttpClientImpl.java:878) ~[java.net.http:?] {}
+	... 5 more
+Caused by: java.nio.channels.UnresolvedAddressException
+	at sun.nio.ch.Net.checkAddress(Net.java:159) ~[?:?] {}
+	at sun.nio.ch.Net.checkAddress(Net.java:167) ~[?:?] {}
+	at sun.nio.ch.SocketChannelImpl.checkRemote(SocketChannelImpl.java:816) ~[?:?] {}
+	at sun.nio.ch.SocketChannelImpl.connect(SocketChannelImpl.java:839) ~[?:?] {}
+	at jdk.internal.net.http.PlainHttpConnection.lambda$connectAsync$0(PlainHttpConnection.java:187) ~[java.net.http:?] {}
+	at java.security.AccessController.doPrivileged(AccessController.java:569) ~[?:?] {}
+	at jdk.internal.net.http.PlainHttpConnection.connectAsync(PlainHttpConnection.java:189) ~[java.net.http:?] {}
+	at jdk.internal.net.http.AsyncSSLConnection.connectAsync(AsyncSSLConnection.java:56) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Http2Connection.createAsync(Http2Connection.java:450) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Http2ClientImpl.getConnectionFor(Http2ClientImpl.java:133) ~[java.net.http:?] {}
+	at jdk.internal.net.http.ExchangeImpl.get(ExchangeImpl.java:98) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.establishExchange(Exchange.java:374) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsyncImpl0(Exchange.java:567) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsyncImpl(Exchange.java:411) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsync(Exchange.java:403) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsyncImpl(MultiExchange.java:431) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.lambda$responseAsyncImpl$7(MultiExchange.java:473) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture.uniHandle(CompletableFuture.java:934) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.uniHandleStage(CompletableFuture.java:950) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.handle(CompletableFuture.java:2340) ~[?:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsyncImpl(MultiExchange.java:463) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.lambda$responseAsync0$2(MultiExchange.java:351) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture$UniCompose.tryFire(CompletableFuture.java:1150) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.postComplete(CompletableFuture.java:510) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1773) ~[?:?] {}
+	at jdk.internal.net.http.HttpClientImpl$DelegatingExecutor.execute(HttpClientImpl.java:174) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture.completeAsync(CompletableFuture.java:2673) ~[?:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsync(MultiExchange.java:304) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientImpl.sendAsync(HttpClientImpl.java:991) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientImpl.send(HttpClientImpl.java:878) ~[java.net.http:?] {}
+	... 5 more
+[12:02:03] [main/INFO] [mojang/YggdrasilAuthenticationService]: Environment: authHost='https://authserver.mojang.com', accountsHost='https://api.mojang.com', sessionHost='https://sessionserver.mojang.com', servicesHost='https://api.minecraftservices.com', name='PROD'
+[12:02:03] [Yggdrasil Key Fetcher/ERROR] [mojang/YggdrasilServicesKeyInfo]: Failed to request yggdrasil public key
+com.mojang.authlib.exceptions.AuthenticationUnavailableException: Cannot contact authentication server
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:119) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:91) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilServicesKeyInfo.fetch(YggdrasilServicesKeyInfo.java:94) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilServicesKeyInfo.lambda$get$1(YggdrasilServicesKeyInfo.java:81) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:539) ~[?:?] {}
+	at java.util.concurrent.FutureTask.runAndReset(FutureTask.java:305) ~[?:?] {}
+	at java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:305) ~[?:?] {}
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136) ~[?:?] {}
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635) ~[?:?] {}
+	at java.lang.Thread.run(Thread.java:840) ~[?:?] {}
+Caused by: java.net.UnknownHostException: api.minecraftservices.com
+	at sun.nio.ch.NioSocketImpl.connect(NioSocketImpl.java:572) ~[?:?] {}
+	at java.net.SocksSocketImpl.connect(SocksSocketImpl.java:351) ~[?:?] {}
+	at java.net.Socket.connect(Socket.java:633) ~[?:?] {}
+	at sun.security.ssl.SSLSocketImpl.connect(SSLSocketImpl.java:304) ~[?:?] {}
+	at sun.net.NetworkClient.doConnect(NetworkClient.java:178) ~[?:?] {}
+	at sun.net.www.http.HttpClient.openServer(HttpClient.java:541) ~[?:?] {}
+	at sun.net.www.http.HttpClient.openServer(HttpClient.java:646) ~[?:?] {}
+	at sun.net.www.protocol.https.HttpsClient.<init>(HttpsClient.java:267) ~[?:?] {}
+	at sun.net.www.protocol.https.HttpsClient.New(HttpsClient.java:381) ~[?:?] {}
+	at sun.net.www.protocol.https.AbstractDelegateHttpsURLConnection.getNewHttpClient(AbstractDelegateHttpsURLConnection.java:196) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.plainConnect0(HttpURLConnection.java:1310) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.plainConnect(HttpURLConnection.java:1151) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.connect(HttpURLConnection.java:1080) ~[?:?] {}
+	at sun.net.www.protocol.https.AbstractDelegateHttpsURLConnection.connect(AbstractDelegateHttpsURLConnection.java:181) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.getInputStream0(HttpURLConnection.java:1719) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.getInputStream(HttpURLConnection.java:1644) ~[?:?] {}
+	at sun.net.www.protocol.https.HttpsURLConnectionImpl.getInputStream(HttpsURLConnectionImpl.java:224) ~[?:?] {}
+	at com.mojang.authlib.HttpAuthenticationService.performGetRequest(HttpAuthenticationService.java:140) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:96) ~[authlib-4.0.43.jar%2375!/:?] {}
+	... 9 more
+[12:02:03] [main/WARN] [ne.mi.co.ForgeHooks/WP]: The following mods have version differences that were not resolved:
+riftstrata (version 0.19.1 -> 0.20.0)
+riftthermal33qa (version 0.0.1 -> MISSING)
+Things may not work well.
+[12:02:03] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wild.bell_keeper.ring Expected: 1482 Got: 1574
+[12:02:03] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wild.bell_keeper.step Expected: 1483 Got: 1575
+[12:02:03] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wild.iron_mask_prisoner.drag Expected: 1488 Got: 1576
+[12:02:03] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wild.ash_feather_hunter.feather Expected: 1493 Got: 1577
+[12:02:03] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wild.ash_feather_hunter.draw Expected: 1494 Got: 1578
+[12:02:03] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wild.ash_feather_hunter.release Expected: 1495 Got: 1579
+[12:02:03] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wild.acid_beetle.slither Expected: 1500 Got: 1580
+[12:02:03] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wild.acid_beetle.vent Expected: 1501 Got: 1581
+[12:02:03] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wild.stele_bearer.drag Expected: 1506 Got: 1582
+[12:02:03] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wild.stele_bearer.chain Expected: 1507 Got: 1583
+[12:02:03] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wild.stele_bearer.fall Expected: 1508 Got: 1584
+[12:02:03] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wild.lampless_watchman.clink Expected: 1513 Got: 1585
+[12:02:03] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wild.lampless_watchman.failure Expected: 1514 Got: 1586
+[12:02:03] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wild.red_clad_ghost.cloth Expected: 1523 Got: 1587
+[12:02:03] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wild.red_clad_ghost.appear Expected: 1524 Got: 1588
+[12:02:03] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wild.corpse_dog.pant Expected: 1529 Got: 1589
+[12:02:03] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wild.corpse_dog.growl Expected: 1530 Got: 1590
+[12:02:03] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wild.corpse_dog.gnaw Expected: 1531 Got: 1591
+[12:02:03] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:night.wendigo.branch Expected: 1536 Got: 1592
+[12:02:03] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:night.wendigo.breath Expected: 1537 Got: 1593
+[12:02:03] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:night.wendigo.impact Expected: 1538 Got: 1594
+[12:02:03] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:night.wraith.drift Expected: 1543 Got: 1595
+[12:02:03] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:night.wraith.manifest Expected: 1544 Got: 1596
+[12:02:03] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:night.coffin_revenant.knock Expected: 1549 Got: 1597
+[12:02:03] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:night.coffin_revenant.creak Expected: 1550 Got: 1598
+[12:02:03] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:night.coffin_revenant.splinter Expected: 1551 Got: 1599
+[12:02:03] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:night.werewolf.howl Expected: 1556 Got: 1600
+[12:02:03] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:night.werewolf.growl Expected: 1557 Got: 1601
+[12:02:03] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:night.werewolf.scrape Expected: 1558 Got: 1602
+[12:02:03] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:night.mimic.echo_sheep Expected: 1563 Got: 1603
+[12:02:03] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:night.mimic.echo_villager Expected: 1564 Got: 1604
+[12:02:03] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:night.mimic.echo_animal_hurt Expected: 1565 Got: 1605
+[12:02:03] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:night.mimic.echo_door Expected: 1566 Got: 1606
+[12:02:03] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:night.mimic.echo_step Expected: 1567 Got: 1607
+[12:02:03] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:night.mimic.voice_crack Expected: 1568 Got: 1608
+[12:02:03] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:night.night_hag.hum Expected: 1573 Got: 1609
+[12:02:03] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:night.night_hag.basket Expected: 1574 Got: 1610
+[12:02:03] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:night.night_hag.curse Expected: 1575 Got: 1611
+[12:02:03] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:night.drowner.reverse Expected: 1580 Got: 1612
+[12:02:03] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:night.drowner.swim Expected: 1581 Got: 1613
+[12:02:03] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:night.drowner.shore Expected: 1582 Got: 1614
+[12:02:03] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:night.drowner.enter Expected: 1583 Got: 1615
+[12:02:03] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:night.drowner.leave Expected: 1584 Got: 1616
+[12:02:03] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:night.shriek_wraith.inhale Expected: 1589 Got: 1617
+[12:02:03] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:floating_whale_call Expected: 1604 Got: 1618
+[12:02:03] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:floating_whale_hurt Expected: 1605 Got: 1619
+[12:02:03] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:floating_whale_death Expected: 1606 Got: 1620
+[12:02:03] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:rock_shell_scrape Expected: 1607 Got: 1621
+[12:02:03] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:rock_shell_pebbles Expected: 1608 Got: 1622
+[12:02:03] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:rock_shell_hurt Expected: 1609 Got: 1623
+[12:02:03] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:rock_shell_death Expected: 1610 Got: 1624
+[12:02:03] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:court_guard.armor_rise Expected: 1611 Got: 1625
+[12:02:03] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:court_guard.shield_set Expected: 1612 Got: 1626
+[12:02:03] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:court_guard.step Expected: 1613 Got: 1627
+[12:02:03] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:court_guard.strike Expected: 1614 Got: 1628
+[12:02:03] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:court_guard.hurt Expected: 1615 Got: 1629
+[12:02:03] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:court_guard.death Expected: 1616 Got: 1630
+[12:02:03] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:crystal_butterfly_wings Expected: 1617 Got: 1631
+[12:02:03] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:crystal_butterfly_perch Expected: 1618 Got: 1632
+[12:02:03] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:crystal_butterfly_hurt Expected: 1619 Got: 1633
+[12:02:03] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:crystal_butterfly_death Expected: 1620 Got: 1634
+[12:02:03] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:lost_sentinel.plate Expected: 1621 Got: 1635
+[12:02:03] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:lost_sentinel.cloth Expected: 1622 Got: 1636
+[12:02:03] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:lost_sentinel.alert Expected: 1623 Got: 1637
+[12:02:03] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:lost_sentinel.strike Expected: 1624 Got: 1638
+[12:02:03] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:lost_sentinel.hurt Expected: 1625 Got: 1639
+[12:02:03] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:lost_sentinel.death Expected: 1626 Got: 1640
+[12:02:03] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:rift.void_eel.glide Expected: 1627 Got: 1641
+[12:02:03] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:rift.void_eel.open Expected: 1628 Got: 1642
+[12:02:03] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:rift.void_eel.snap Expected: 1629 Got: 1643
+[12:02:03] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:rift.void_eel.rift Expected: 1630 Got: 1644
+[12:02:03] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:rift.void_eel.hurt Expected: 1631 Got: 1645
+[12:02:03] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:rift.void_eel.death Expected: 1632 Got: 1646
+[12:02:03] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:rift.rift_hound.tear Expected: 1633 Got: 1647
+[12:02:03] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:rift.rift_hound.close Expected: 1634 Got: 1648
+[12:02:03] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:rift.rift_hound.claw Expected: 1635 Got: 1649
+[12:02:03] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:rift.rift_hound.bite Expected: 1636 Got: 1650
+[12:02:03] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:rift.rift_hound.hurt Expected: 1637 Got: 1651
+[12:02:03] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:rift.rift_hound.death Expected: 1638 Got: 1652
+[12:02:03] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:rift.star_deer.hoof Expected: 1639 Got: 1653
+[12:02:03] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:rift.star_deer.drink Expected: 1640 Got: 1654
+[12:02:03] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:rift.star_deer.antler Expected: 1641 Got: 1655
+[12:02:03] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:rift.star_deer.hurt Expected: 1642 Got: 1656
+[12:02:03] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:rift.star_deer.death Expected: 1643 Got: 1657
+[12:02:03] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:ruin_scavenger.sniff Expected: 1644 Got: 1658
+[12:02:03] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:ruin_scavenger.rootle Expected: 1645 Got: 1659
+[12:02:03] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:ruin_scavenger.rattle Expected: 1646 Got: 1660
+[12:02:03] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:ruin_scavenger.grip Expected: 1647 Got: 1661
+[12:02:03] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:ruin_scavenger.hurt Expected: 1648 Got: 1662
+[12:02:03] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:ruin_scavenger.death Expected: 1649 Got: 1663
+[12:02:03] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:copper_sentinel.ratchet Expected: 1650 Got: 1664
+[12:02:03] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:copper_sentinel.lock Expected: 1651 Got: 1665
+[12:02:03] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:copper_sentinel.step Expected: 1652 Got: 1666
+[12:02:03] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:copper_sentinel.strike Expected: 1653 Got: 1667
+[12:02:03] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:copper_sentinel.hurt Expected: 1654 Got: 1668
+[12:02:03] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:copper_sentinel.death Expected: 1655 Got: 1669
+[12:02:03] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:crag_burrower_dig Expected: 1656 Got: 1670
+[12:02:03] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:crag_burrower_emerge Expected: 1657 Got: 1671
+[12:02:03] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:crag_burrower_warn Expected: 1658 Got: 1672
+[12:02:03] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:crag_burrower_hurt Expected: 1659 Got: 1673
+[12:02:03] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:crag_burrower_death Expected: 1660 Got: 1674
+[12:02:03] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wild.corrosion_wing.membrane Expected: 1661 Got: 1675
+[12:02:03] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wild.corrosion_wing.drip Expected: 1662 Got: 1676
+[12:02:03] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:blood_sac_crawler_pulse Expected: 1663 Got: 1677
+[12:02:03] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:blood_sac_crawler_feet Expected: 1664 Got: 1678
+[12:02:03] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:blood_sac_crawler_tense Expected: 1665 Got: 1679
+[12:02:03] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:blood_sac_crawler_forage Expected: 1666 Got: 1680
+[12:02:03] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:blood_sac_crawler_hurt Expected: 1667 Got: 1681
+[12:02:03] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:blood_sac_crawler_death Expected: 1668 Got: 1682
+[12:02:03] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:crimson_hunter.scrape Expected: 1669 Got: 1683
+[12:02:03] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:crimson_hunter.push Expected: 1670 Got: 1684
+[12:02:03] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:crimson_hunter.recover Expected: 1671 Got: 1685
+[12:02:03] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:crimson_hunter.hurt Expected: 1672 Got: 1686
+[12:02:03] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:crimson_hunter.death Expected: 1673 Got: 1687
+[12:02:03] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:crimson_hunter.step Expected: 1674 Got: 1688
+[12:02:03] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:lantern_jelly.pulse Expected: 1675 Got: 1689
+[12:02:03] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:lantern_jelly.hurt Expected: 1676 Got: 1690
+[12:02:03] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:lantern_jelly.death Expected: 1677 Got: 1691
+[12:02:03] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:abyss_stalker.rumble Expected: 1678 Got: 1692
+[12:02:03] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:abyss_stalker.rush Expected: 1679 Got: 1693
+[12:02:03] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:abyss_stalker.bite Expected: 1680 Got: 1694
+[12:02:03] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:abyss_stalker.turn Expected: 1681 Got: 1695
+[12:02:03] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:abyss_stalker.hurt Expected: 1682 Got: 1696
+[12:02:03] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:abyss_stalker.death Expected: 1683 Got: 1697
+[12:02:03] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wreck_hermit_wood Expected: 1684 Got: 1698
+[12:02:03] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wreck_hermit_feet Expected: 1685 Got: 1699
+[12:02:03] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wreck_hermit_copper Expected: 1686 Got: 1700
+[12:02:03] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wreck_hermit_coral Expected: 1687 Got: 1701
+[12:02:03] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wreck_hermit_hurt Expected: 1688 Got: 1702
+[12:02:03] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wreck_hermit_death Expected: 1689 Got: 1703
+[12:02:03] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wreck_hermit_claw Expected: 1690 Got: 1704
+[12:02:06] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:<DOT_CLOUD_WORKSPACE>/qa-tidal67-upper-candidate/runtime-20261223-120128/libraries/net/minecraft/server/1.20.1-20230612.114412/server-1.20.1-20230612.114412-srg.jar%23105!/assets/.mcassetsroot' uses unexpected schema
+[12:02:06] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:<DOT_CLOUD_WORKSPACE>/qa-tidal67-upper-candidate/runtime-20261223-120128/libraries/net/minecraft/server/1.20.1-20230612.114412/server-1.20.1-20230612.114412-srg.jar%23105!/data/.mcassetsroot' uses unexpected schema
+[12:02:06] [main/WARN] [minecraft/Pack]: Missing metadata in pack mod:tidalfish67qa
+[12:02:06] [main/WARN] [minecraft/MinecraftServer]: Missing data pack mod:tidalfish67qa
+[12:02:10] [main/INFO] [minecraft/RecipeManager]: Loaded 7 recipes
+[12:02:10] [main/INFO] [minecraft/AdvancementList]: Loaded 1421 advancements
+[12:02:11] [Server thread/INFO] [minecraft/DedicatedServer]: Starting minecraft server version 1.20.1
+[12:02:11] [Server thread/INFO] [minecraft/DedicatedServer]: Loading properties
+[12:02:11] [Server thread/INFO] [minecraft/DedicatedServer]: Default game type: SURVIVAL
+[12:02:11] [Server thread/INFO] [minecraft/MinecraftServer]: Generating keypair
+[12:02:11] [Server thread/INFO] [minecraft/DedicatedServer]: Starting Minecraft server on 127.0.0.1:25731
+[12:02:11] [Server thread/INFO] [minecraft/ServerConnectionListener]: Using epoll channel type
+[12:02:12] [Server thread/WARN] [io.ne.ut.in.MacAddressUtil/]: Failed to find a usable hardware address from the network interfaces; using random bytes: 05:94:e4:cf:6b:91:6c:85
+[12:02:12] [Server thread/WARN] [minecraft/DedicatedServer]: **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[12:02:12] [Server thread/WARN] [minecraft/DedicatedServer]: The server will make no attempt to authenticate usernames. Beware.
+[12:02:12] [Server thread/WARN] [minecraft/DedicatedServer]: While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
+[12:02:12] [Server thread/WARN] [minecraft/DedicatedServer]: To change this, set "online-mode" to "true" in the server.properties file.
+[12:02:12] [Server thread/INFO] [de.ri.wo.LocalUndergroundBiomes/]: Riftstrata local underground biome scope attached to vanilla Overworld
+[12:02:12] [Server thread/INFO] [minecraft/DedicatedServer]: Preparing level "TidalFish67Synthetic"
+[12:02:26] [Server thread/INFO] [minecraft/MinecraftServer]: Preparing start region for dimension minecraft:overworld
+[12:02:37] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[12:02:37] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[12:02:37] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[12:02:37] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[12:02:37] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[12:02:37] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[12:02:37] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[12:02:37] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[12:02:37] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[12:02:37] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[12:02:37] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[12:02:37] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[12:02:37] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[12:02:37] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[12:02:37] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[12:02:37] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[12:02:37] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[12:02:37] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[12:02:37] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[12:02:37] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[12:02:37] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[12:02:37] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[12:02:37] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[12:02:37] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[12:02:38] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[12:02:38] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[12:02:39] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[12:02:39] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[12:02:40] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[12:02:40] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[12:02:41] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[12:02:41] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 4%
+[12:02:42] [Server thread/INFO] [minecraft/LoggerChunkProgressListener]: Time elapsed: 15945 ms
+[12:02:42] [Server thread/INFO] [minecraft/DedicatedServer]: Done (29.807s)! For help, type "help"
+[12:02:42] [LanServerPinger #1/WARN] [minecraft/LanServerPinger]: LanServerPinger: Network is unreachable
+[12:02:42] [Server thread/INFO] [ne.mi.se.pe.PermissionAPI/]: Successfully initialized permission handler forge:default_handler
+[12:02:42] [Server thread/INFO] [minecraft/PlayerList]: TidalFish67[embedded] logged in with entity id 233 at (897.5, 28.0, -1838.5)
+[12:02:42] [Server thread/INFO] [minecraft/MinecraftServer]: TidalFish67 joined the game
+TIDALFISH67_SETUP seed=-50119 original fish only/new actual NATURAL, ordinary one potion and one repair block; no fish spawned or moved by QA
+[12:02:45] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 2208ms or 44 ticks behind
+TIDALFISH67_ORIGINAL_DISK_JOIN uuid=f40217ca-3f0d-4de1-8d09-54c687b039d7 pos=(898.6137549558204, 61.57626932304029, -1844.3988448508262)
+TIDALFISH67_ORIGINAL_DISK_JOIN uuid=a3818313-dfab-4917-b23e-9e6659dc73b4 pos=(896.4387306824616, 53.999364942196415, -1841.4605985957933)
+TIDALFISH67_ORIGINAL_DISK_JOIN uuid=bf0a88e4-1ef6-4b63-8e6c-272ce4a326b7 pos=(900.880747232031, 57.99448416727788, -1835.3932573893337)
+TIDALFISH67_ORIGINAL_DISK_JOIN uuid=3cfd4f25-536b-4cc2-896d-acb08b82c266 pos=(897.3752018148937, 61.88006637696205, -1835.8520199871152)
+TIDALFISH67_PRE_REPAIR_ACTUAL_VELOCITY uuid=f40217ca-3f0d-4de1-8d09-54c687b039d7 pos=(898.6137549558204, 61.621269323040316, -1844.3988448508262) before=(0.0, -4.999999999999996E-4, 0.0) after=(0.0, -4.999999999999996E-4, 0.0) deepEligible=0 game=760
+TIDALFISH67_PRE_REPAIR_ACTUAL_VELOCITY uuid=a3818313-dfab-4917-b23e-9e6659dc73b4 pos=(896.6602841380142, 53.99739997546731, -1841.4605985957933) before=(0.014011952170864223, -0.005124272581336018, 0.0) after=(0.014011952170864223, -0.005124272581336018, 0.0) deepEligible=0 game=760
+TIDALFISH67_PRE_REPAIR_ACTUAL_VELOCITY uuid=bf0a88e4-1ef6-4b63-8e6c-272ce4a326b7 pos=(901.0677358236724, 57.780007648365306, -1835.3932573893337) before=(0.008551429251259304, -0.014808516987256062, 0.0) after=(0.008551429251259304, -0.014808516987256062, 0.0) deepEligible=0 game=760
+TIDALFISH67_PRE_REPAIR_ACTUAL_VELOCITY uuid=f40217ca-3f0d-4de1-8d09-54c687b039d7 pos=(898.6137549558204, 61.72126932304037, -1844.3988448508262) before=(0.0, -4.999999999999996E-4, 0.0) after=(0.0, -4.999999999999996E-4, 0.0) deepEligible=0 game=780
+TIDALFISH67_PRE_REPAIR_ACTUAL_VELOCITY uuid=a3818313-dfab-4917-b23e-9e6659dc73b4 pos=(896.6185097692336, 53.99896909315572, -1841.3903137928914) before=(-0.020841379670469028, -0.004756909178635905, 0.013831202054643978) after=(-0.020841379670469028, -0.004756909178635905, 0.013831202054643978) deepEligible=0 game=780
+TIDALFISH67_PRE_REPAIR_ACTUAL_VELOCITY uuid=bf0a88e4-1ef6-4b63-8e6c-272ce4a326b7 pos=(901.1234331260654, 57.6938473453108, -1835.3932573893337) before=(0.0, -0.006192486681805363, 0.0) after=(0.0, -0.006192486681805363, 0.0) deepEligible=0 game=780
+TIDALFISH67_PRE_REPAIR_ACTUAL_VELOCITY uuid=a3818313-dfab-4917-b23e-9e6659dc73b4 pos=(895.853605076553, 54.091542400061634, -1840.742419949371) before=(-0.04149207548098609, 0.04875237172300726, 0.037181465228147456) after=(-0.04149207548098609, 0.04875237172300726, 0.037181465228147456) deepEligible=0 game=800
+TIDALFISH67_PRE_REPAIR_ACTUAL_VELOCITY uuid=f40217ca-3f0d-4de1-8d09-54c687b039d7 pos=(898.6101531017358, 61.7474350128252, -1844.3990578347823) before=(-0.0015835918166798993, -0.03708428921572922, 0.00128268580298764) after=(-0.0015835918166798993, -0.03708428921572922, 0.00128268580298764) deepEligible=0 game=800
+TIDALFISH67_PRE_REPAIR_ACTUAL_VELOCITY uuid=bf0a88e4-1ef6-4b63-8e6c-272ce4a326b7 pos=(901.1590926554117, 57.92809069761758, -1835.2683849519071) before=(0.005872410070341046, 0.020388124481974686, 0.02151194298552505) after=(0.005872410070341046, 0.020388124481974686, 0.02151194298552505) deepEligible=0 game=800
+TIDALFISH67_PLACEMENT face=up actualBlock=Block{minecraft:prismarine} game=800
+TIDALFISH67_RESTORED firstTick=840 expiry=2040 beforeNaturalUnchanged=9
+TIDALFISH67_EXACT_UPPER_NUDGE uuid=a3818313-dfab-4917-b23e-9e6659dc73b4 sourceNaturalOrKnownCold=true pos=(893.9134876597069, 56.220894649070146, -1838.8935311514083) deltaBefore=(-0.044008323477334924, 0.0024260917097057143, 0.04314464988992896) expected=(0.042954293681623235, 0.0023047871242204286, 0.02977941649594253) deltaAfter=(0.042954293681623235, 0.0023047871242204286, 0.02977941649594253) horizontalAdded=true loadedPlainWaterSweep=true game=840
+TIDALFISH67_EXACT_UPPER_NUDGE uuid=f40217ca-3f0d-4de1-8d09-54c687b039d7 sourceNaturalOrKnownCold=true pos=(897.3052249258984, 57.24354856753328, -1843.3927959317673) deltaBefore=(-0.049479666751341946, -0.0467865649474286, 0.031216538005702992) expected=(-0.021919051598784826, -0.044447236700057166, 0.11139255043860424) deltaAfter=(-0.021919051598784826, -0.044447236700057166, 0.11139255043860424) horizontalAdded=true loadedPlainWaterSweep=true game=840
+TIDALFISH67_EXACT_UPPER_NUDGE uuid=add91d46-0e5f-4c5f-b072-e549565c8f9b sourceNaturalOrKnownCold=false pos=(897.3777450518797, 61.053831856916176, -1835.0067930042378) deltaBefore=(-0.03873768414931514, -0.0017532834185500102, -0.03293598202440851) expected=(-0.01608219330332356, -0.0016656192476225096, -0.114240911892258) deltaAfter=(-0.01608219330332356, -0.0016656192476225096, -0.114240911892258) horizontalAdded=true loadedPlainWaterSweep=true game=840
+TIDALFISH67_PULSE_EXACT upperChanged=3 actualDeepEligible=0 accurateUpperEligible=4 game=840
+TIDALFISH67_PULSE_ACCOUNT game=840 deepEligible=0 upperEligible=4
+TIDALFISH67_DISPLACEMENT uuid=a3818313-dfab-4917-b23e-9e6659dc73b4 toward=0.03320589258566993 pos=(893.9515571003641, 56.21815266780697, -1838.8589357076912)
+TIDALFISH67_DISPLACEMENT uuid=f40217ca-3f0d-4de1-8d09-54c687b039d7 toward=0.10115872078325817 pos=(897.2771741837471, 57.195720924678376, -1843.2783705472802)
+TIDALFISH67_EXACT_UPPER_NUDGE uuid=a3818313-dfab-4917-b23e-9e6659dc73b4 sourceNaturalOrKnownCold=true pos=(895.4994438630264, 57.00504112153065, -1837.9264896180173) deltaBefore=(0.05095367171349359, 0.016059964226906427, -0.027343631453725883) expected=(0.12412600407701942, 0.015256966015561105, -0.06568449924955952) deltaAfter=(0.12412600407701942, 0.015256966015561105, -0.06568449924955952) horizontalAdded=true loadedPlainWaterSweep=true game=940
+TIDALFISH67_EXACT_UPPER_NUDGE uuid=8b9d0533-fb12-4ddd-b492-e8628c220aca sourceNaturalOrKnownCold=false pos=(899.4012426346469, 60.253703292500816, -1840.592233398161) deltaBefore=(-0.00894094034768162, -0.020093340788396065, -0.00903343618745062) expected=(-0.06291002767726928, -0.01908867374897626, 0.057366202404320304) deltaAfter=(-0.06291002767726928, -0.01908867374897626, 0.057366202404320304) horizontalAdded=true loadedPlainWaterSweep=true game=940
+TIDALFISH67_EXACT_UPPER_NUDGE uuid=a72932ba-8805-47c3-be57-8aacddbdc2bd sourceNaturalOrKnownCold=false pos=(900.8503037966798, 61.36651877649218, -1836.7148313866421) deltaBefore=(0.0, -4.999999999999996E-4, 0.0) expected=(-0.05514082022524104, -4.7499999999999957E-4, -0.06534324712537361) deltaAfter=(-0.05514082022524104, -4.7499999999999957E-4, -0.06534324712537361) horizontalAdded=true loadedPlainWaterSweep=true game=940
+TIDALFISH67_PULSE_EXACT upperChanged=3 actualDeepEligible=0 accurateUpperEligible=4 game=940
+TIDALFISH67_PULSE_ACCOUNT game=940 deepEligible=0 upperEligible=4
+TIDALFISH67_DISPLACEMENT uuid=a3818313-dfab-4917-b23e-9e6659dc73b4 toward=0.14717492238089683 pos=(895.6289593637499, 57.02515950439362, -1837.9964134779718)
+TIDALFISH67_EXACT_UPPER_NUDGE uuid=f93a22b9-0a24-41ba-8728-f96c81f2bbce sourceNaturalOrKnownCold=false pos=(900.9033331840615, 61.787221708868636, -1836.3498317913156) deltaBefore=(0.0, -4.999999999999996E-4, 0.0) expected=(-0.05186044238208044, -4.7499999999999957E-4, -0.06797605840246192) deltaAfter=(-0.05186044238208044, -4.7499999999999957E-4, -0.06797605840246192) horizontalAdded=true loadedPlainWaterSweep=true game=1040
+TIDALFISH67_EXACT_UPPER_NUDGE uuid=a72932ba-8805-47c3-be57-8aacddbdc2bd sourceNaturalOrKnownCold=false pos=(900.3277534121756, 61.866518776492434, -1837.3405640985852) deltaBefore=(0.0, -4.999999999999996E-4, 0.0) expected=(-0.055237543621917, -4.7499999999999957E-4, -0.06526150300611239) deltaAfter=(-0.055237543621917, -4.7499999999999957E-4, -0.06526150300611239) horizontalAdded=true loadedPlainWaterSweep=true game=1040
+TIDALFISH67_EXACT_UPPER_NUDGE uuid=2f55507b-9ce8-469a-b8a7-6dee8dc41c6c sourceNaturalOrKnownCold=false pos=(899.6836641606171, 60.999834121239935, -1837.3510382058676) deltaBefore=(0.006291043340075884, -0.005298424721688192, 0.005426849871804328) expected=(-0.035273980492311736, -0.005033503485603782, -0.06973540386863455) deltaAfter=(-0.035273980492311736, -0.005033503485603782, -0.06973540386863455) horizontalAdded=true loadedPlainWaterSweep=true game=1040
+TIDALFISH67_PULSE_EXACT upperChanged=3 actualDeepEligible=0 accurateUpperEligible=5 game=1040
+TIDALFISH67_PULSE_ACCOUNT game=1040 deepEligible=0 upperEligible=5
+TIDALFISH67_EXACT_UPPER_NUDGE uuid=f93a22b9-0a24-41ba-8728-f96c81f2bbce sourceNaturalOrKnownCold=false pos=(900.4113742496918, 61.82676743877058, -1837.0081753212796) deltaBefore=(0.0, -0.005000151237153793, 0.0) expected=(-0.0520376191368414, -0.004750143675296103, -0.06784052029995817) deltaAfter=(-0.0520376191368414, -0.004750143675296103, -0.06784052029995817) horizontalAdded=true loadedPlainWaterSweep=true game=1140
+TIDALFISH67_EXACT_UPPER_NUDGE uuid=a72932ba-8805-47c3-be57-8aacddbdc2bd sourceNaturalOrKnownCold=false pos=(899.8042864136653, 62.36651877649269, -1837.965514021614) deltaBefore=(0.0, -4.999999999999996E-4, 0.0) expected=(-0.055373282624009014, -4.7499999999999957E-4, -0.06514637036275789) deltaAfter=(-0.055373282624009014, -4.7499999999999957E-4, -0.06514637036275789) horizontalAdded=true loadedPlainWaterSweep=true game=1140
+TIDALFISH67_EXACT_UPPER_NUDGE uuid=2f55507b-9ce8-469a-b8a7-6dee8dc41c6c sourceNaturalOrKnownCold=false pos=(900.7049483286581, 61.353208521362596, -1837.548464899205) deltaBefore=(0.0, -4.999999999999996E-4, 0.0) expected=(-0.06402473800860659, -4.7499999999999957E-4, -0.056666417946869455) deltaAfter=(-0.06402473800860659, -4.7499999999999957E-4, -0.056666417946869455) horizontalAdded=true loadedPlainWaterSweep=true game=1140
+TIDALFISH67_PULSE_EXACT upperChanged=3 actualDeepEligible=0 accurateUpperEligible=6 game=1140
+TIDALFISH67_PULSE_ACCOUNT game=1140 deepEligible=0 upperEligible=6
+TIDALFISH67_EXACT_UPPER_NUDGE uuid=f93a22b9-0a24-41ba-8728-f96c81f2bbce sourceNaturalOrKnownCold=false pos=(899.8775871212777, 62.50476778981296, -1838.1719255106923) deltaBefore=(0.0, -4.999999999999996E-4, 0.0) expected=(-0.06155367703251263, -4.7499999999999957E-4, -0.05934134177600912) deltaAfter=(-0.06155367703251263, -4.7499999999999957E-4, -0.05934134177600912) horizontalAdded=true loadedPlainWaterSweep=true game=1240
+TIDALFISH67_EXACT_UPPER_NUDGE uuid=2f55507b-9ce8-469a-b8a7-6dee8dc41c6c sourceNaturalOrKnownCold=false pos=(899.8792498115407, 60.72046528697133, -1838.25786514002) deltaBefore=(0.0, -0.005003057326021011, 0.0) expected=(-0.06353309282997954, -0.0047529044597199605, -0.057217096356396845) deltaAfter=(-0.06353309282997954, -0.0047529044597199605, -0.057217096356396845) horizontalAdded=true loadedPlainWaterSweep=true game=1240
+TIDALFISH67_EXACT_UPPER_NUDGE uuid=86e9aadd-1c72-46bb-b6df-fa11c27dc2a3 sourceNaturalOrKnownCold=false pos=(899.5709176663496, 62.06650195684069, -1837.552049874191) deltaBefore=(0.0, -0.005000042994056027, 0.0) expected=(-0.041190619129370325, -0.004750040844353226, -0.07492384731004642) deltaAfter=(-0.041190619129370325, -0.004750040844353226, -0.07492384731004642) horizontalAdded=true loadedPlainWaterSweep=true game=1240
+TIDALFISH67_PULSE_EXACT upperChanged=3 actualDeepEligible=0 accurateUpperEligible=6 game=1240
+TIDALFISH67_PULSE_ACCOUNT game=1240 deepEligible=0 upperEligible=6
+TIDALFISH67_PULSE_EXACT upperChanged=0 actualDeepEligible=0 accurateUpperEligible=0 game=1340
+TIDALFISH67_PULSE_ACCOUNT game=1340 deepEligible=0 upperEligible=0
+TIDALFISH67_EXACT_UPPER_NUDGE uuid=f40217ca-3f0d-4de1-8d09-54c687b039d7 sourceNaturalOrKnownCold=true pos=(898.6229284213152, 61.96316629266128, -1841.0093842170022) deltaBefore=(0.0350608618930835, 0.0016999775710969329, -0.008507769385237268) expected=(0.02636744200006302, 0.0016149786925420862, 0.07713546445632145) deltaAfter=(0.02636744200006302, 0.0016149786925420862, 0.07713546445632145) horizontalAdded=true loadedPlainWaterSweep=true game=1440
+TIDALFISH67_EXACT_UPPER_NUDGE uuid=f93a22b9-0a24-41ba-8728-f96c81f2bbce sourceNaturalOrKnownCold=false pos=(899.556387611487, 61.93117532694194, -1840.6218417350744) deltaBefore=(0.003924570189294765, -0.005744676046962327, -0.004770347977307217) expected=(-0.05488612545496083, -0.005457442244614211, 0.0577144082035482) deltaAfter=(-0.05488612545496083, -0.005457442244614211, 0.0577144082035482) horizontalAdded=true loadedPlainWaterSweep=true game=1440
+TIDALFISH67_EXACT_UPPER_NUDGE uuid=2f55507b-9ce8-469a-b8a7-6dee8dc41c6c sourceNaturalOrKnownCold=false pos=(900.0733937237869, 61.97160722106885, -1840.0436053136239) deltaBefore=(0.0243877354420532, -0.005738804490801965, -0.012128627340212878) expected=(-0.057644315324331494, -0.0054518642662618666, 0.01639846551873363) deltaAfter=(-0.057644315324331494, -0.0054518642662618666, 0.01639846551873363) horizontalAdded=true loadedPlainWaterSweep=true game=1440
+TIDALFISH67_PULSE_EXACT upperChanged=3 actualDeepEligible=0 accurateUpperEligible=5 game=1440
+TIDALFISH67_PULSE_ACCOUNT game=1440 deepEligible=0 upperEligible=5
+TIDALFISH67_DISPLACEMENT uuid=f40217ca-3f0d-4de1-8d09-54c687b039d7 toward=0.07723756461317254 pos=(898.6543132120313, 61.970314962785814, -1840.9293348562383)
+TIDALFISH67_EXACT_UPPER_NUDGE uuid=f40217ca-3f0d-4de1-8d09-54c687b039d7 sourceNaturalOrKnownCold=true pos=(900.2201499227631, 62.3727777435995, -1840.2668451698612) deltaBefore=(0.012422585493510916, -4.999999999999996E-4, 0.010029279994204023) expected=(-0.06629005447723782, -4.7499999999999957E-4, 0.044341117435251834) deltaAfter=(-0.06629005447723782, -4.7499999999999957E-4, 0.044341117435251834) horizontalAdded=true loadedPlainWaterSweep=true game=1540
+TIDALFISH67_EXACT_UPPER_NUDGE uuid=f93a22b9-0a24-41ba-8728-f96c81f2bbce sourceNaturalOrKnownCold=false pos=(899.5172047578727, 62.014697523753746, -1840.8921753292773) deltaBefore=(-0.023737923303519468, -0.00932619873088812, 0.01645500273972924) expected=(-0.07299246283305498, -0.008859888794343714, 0.08466783447945533) deltaAfter=(-0.07299246283305498, -0.008859888794343714, 0.08466783447945533) horizontalAdded=true loadedPlainWaterSweep=true game=1540
+TIDALFISH67_EXACT_UPPER_NUDGE uuid=add91d46-0e5f-4c5f-b072-e549565c8f9b sourceNaturalOrKnownCold=false pos=(899.9882746451882, 62.536688527119786, -1838.99445109877) deltaBefore=(0.0, -0.005005060687917562, 0.0) expected=(-0.08095676678041461, -0.004754807653521684, -0.02750003477200632) deltaAfter=(-0.08095676678041461, -0.004754807653521684, -0.02750003477200632) horizontalAdded=true loadedPlainWaterSweep=true game=1540
+TIDALFISH67_PULSE_EXACT upperChanged=3 actualDeepEligible=0 accurateUpperEligible=4 game=1540
+TIDALFISH67_PULSE_ACCOUNT game=1540 deepEligible=0 upperEligible=4
+TIDALFISH67_DISPLACEMENT uuid=f40217ca-3f0d-4de1-8d09-54c687b039d7 toward=0.07860059866373399 pos=(900.1538598682858, 62.3777777435995, -1840.2225040524258)
+TIDALFISH67_EXACT_UPPER_NUDGE uuid=f40217ca-3f0d-4de1-8d09-54c687b039d7 sourceNaturalOrKnownCold=true pos=(899.9146072305078, 62.50115137784369, -1840.1475278942123) deltaBefore=(0.0, -0.00500044109748912, 0.0) expected=(-0.07774238837346713, -0.004750419042614663, 0.03558610754197489) deltaAfter=(-0.07774238837346713, -0.004750419042614663, 0.03558610754197489) horizontalAdded=true loadedPlainWaterSweep=true game=1640
+TIDALFISH67_EXACT_UPPER_NUDGE uuid=f93a22b9-0a24-41ba-8728-f96c81f2bbce sourceNaturalOrKnownCold=false pos=(899.0386882062289, 61.94651114519625, -1840.9337178178916) deltaBefore=(0.031667357692493285, -0.0050001808991245785, -0.01174702448067596) expected=(1.1844743538706737E-5, -0.004750171854168349, 0.0688772937725369) deltaAfter=(1.1844743538706737E-5, -0.004750171854168349, 0.0688772937725369) horizontalAdded=true loadedPlainWaterSweep=true game=1640
+TIDALFISH67_EXACT_UPPER_NUDGE uuid=2f55507b-9ce8-469a-b8a7-6dee8dc41c6c sourceNaturalOrKnownCold=false pos=(900.1540316278009, 62.004196744447455, -1840.0233426025225) deltaBefore=(0.0, -0.005001611237633564, 0.0) expected=(-0.0815169150076533, -0.004751530675751886, 0.025792296672359858) deltaAfter=(-0.0815169150076533, -0.004751530675751886, 0.025792296672359858) horizontalAdded=true loadedPlainWaterSweep=true game=1640
+TIDALFISH67_PULSE_EXACT upperChanged=3 actualDeepEligible=0 accurateUpperEligible=3 game=1640
+TIDALFISH67_PULSE_ACCOUNT game=1640 deepEligible=0 upperEligible=3
+TIDALFISH67_DISPLACEMENT uuid=f40217ca-3f0d-4de1-8d09-54c687b039d7 toward=0.08550000000006061 pos=(899.8368648421343, 62.50140095880108, -1840.1119417866703)
+TIDALFISH67_EXACT_UPPER_NUDGE uuid=f93a22b9-0a24-41ba-8728-f96c81f2bbce sourceNaturalOrKnownCold=false pos=(898.4915204980599, 61.948865112926256, -1841.2513779979663) deltaBefore=(0.017629107950111102, -0.004999993364214965, -0.024307018342063405) expected=(0.01716160597639132, -0.004749993696004216, 0.06240733047889203) deltaAfter=(0.01716160597639132, -0.004749993696004216, 0.06240733047889203) horizontalAdded=true loadedPlainWaterSweep=true game=1740
+TIDALFISH67_EXACT_UPPER_NUDGE uuid=3cfd4f25-536b-4cc2-896d-acb08b82c266 sourceNaturalOrKnownCold=true pos=(897.9643723085949, 62.000000719361374, -1841.130335122342) deltaBefore=(-0.024794689281866473, -0.005000018952181242, 0.03161867585896479) expected=(0.0031317298810142127, -0.004750018004572179, 0.11126625220739182) deltaAfter=(0.0031317298810142127, -0.004750018004572179, 0.11126625220739182) horizontalAdded=true loadedPlainWaterSweep=true game=1740
+TIDALFISH67_EXACT_UPPER_NUDGE uuid=add91d46-0e5f-4c5f-b072-e549565c8f9b sourceNaturalOrKnownCold=false pos=(899.1135971859363, 62.33859083102966, -1837.9672997099417) deltaBefore=(0.0, -4.999999999999996E-4, 0.0) expected=(-0.03177698599367559, -4.7499999999999957E-4, -0.07937551991110196) deltaAfter=(-0.03177698599367559, -4.7499999999999957E-4, -0.07937551991110196) horizontalAdded=true loadedPlainWaterSweep=true game=1740
+TIDALFISH67_PULSE_EXACT upperChanged=3 actualDeepEligible=0 accurateUpperEligible=3 game=1740
+TIDALFISH67_PULSE_ACCOUNT game=1740 deepEligible=0 upperEligible=3
+TIDALFISH67_DISPLACEMENT uuid=3cfd4f25-536b-4cc2-896d-acb08b82c266 toward=0.11300735533861093 pos=(897.9719250572389, 62.0002506407722, -1841.0138665198365)
+TIDALFISH67_EXACT_UPPER_NUDGE uuid=f93a22b9-0a24-41ba-8728-f96c81f2bbce sourceNaturalOrKnownCold=false pos=(898.641634235484, 61.95132589659353, -1841.4306522880568) deltaBefore=(0.0, -0.004999993359482835, 0.0) expected=(-0.006255539656591305, -0.004749993691508693, 0.08527085213368524) deltaAfter=(-0.006255539656591305, -0.004749993691508693, 0.08527085213368524) horizontalAdded=true loadedPlainWaterSweep=true game=1840
+TIDALFISH67_EXACT_UPPER_NUDGE uuid=2f55507b-9ce8-469a-b8a7-6dee8dc41c6c sourceNaturalOrKnownCold=false pos=(899.7608035730299, 62.00017611635896, -1840.6838056609638) deltaBefore=(0.0, -0.004999999514672827, 0.0) expected=(-0.06233095468304841, -0.004749999538939185, 0.058524371746305544) deltaAfter=(-0.06233095468304841, -0.004749999538939185, 0.058524371746305544) horizontalAdded=true loadedPlainWaterSweep=true game=1840
+TIDALFISH67_EXACT_UPPER_NUDGE uuid=f256e9da-fcba-40f2-b999-34a2c087c45c sourceNaturalOrKnownCold=false pos=(899.1703918500797, 61.94250584852706, -1840.788475806381) deltaBefore=(0.02077453852809222, -0.005016902146665907, -0.011647186266570343) expected=(-0.01972765958630035, -0.004766057039332612, 0.06478294454859496) deltaAfter=(-0.01972765958630035, -0.004766057039332612, 0.06478294454859496) horizontalAdded=true loadedPlainWaterSweep=true game=1840
+TIDALFISH67_PULSE_EXACT upperChanged=3 actualDeepEligible=0 accurateUpperEligible=3 game=1840
+TIDALFISH67_PULSE_ACCOUNT game=1840 deepEligible=0 upperEligible=3
+TIDALFISH67_EXACT_UPPER_NUDGE uuid=f93a22b9-0a24-41ba-8728-f96c81f2bbce sourceNaturalOrKnownCold=false pos=(898.4586834273572, 61.95368058166755, -1841.2546855087796) deltaBefore=(0.0, -0.004999993359482716, 0.0) expected=(0.002012661563784014, -0.00474999369150858, 0.08547630779011027) deltaAfter=(0.002012661563784014, -0.00474999369150858, 0.08547630779011027) horizontalAdded=true loadedPlainWaterSweep=true game=1940
+TIDALFISH67_PULSE_EXACT upperChanged=1 actualDeepEligible=0 accurateUpperEligible=1 game=1940
+TIDALFISH67_PULSE_ACCOUNT game=1940 deepEligible=0 upperEligible=1
+TIDALFISH67_NATURAL_EXPIRE at=2040 original=2040 priorPulses=12
