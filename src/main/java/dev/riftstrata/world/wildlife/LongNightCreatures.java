@@ -43,7 +43,13 @@ public final class LongNightCreatures {
     private static void add(String id, EntityType.EntityFactory<LongNightBeast> factory, float width, float height) {
         ALL.put(id, TYPES.register(id, () -> EntityType.Builder.of(factory, MobCategory.MONSTER)
                 .sized(width, height).clientTrackingRange(8).build("riftstrata:" + id)));
-        for (String cue : new String[]{"hurt", "death", "alert", "action"}) {
+        String[] cues = switch (id) {
+            case "mimic" -> new String[]{"hurt", "death", "alert", "action", "echo_sheep", "echo_villager",
+                    "echo_animal_hurt", "echo_door", "echo_step", "voice_crack"};
+            case "drowner" -> new String[]{"hurt", "death", "alert", "action", "reverse", "swim", "shore", "enter", "leave"};
+            default -> new String[]{"hurt", "death", "alert", "action"};
+        };
+        for (String cue : cues) {
             String name = "night." + id + "." + cue;
             SOUND.put(name, SOUNDS.register(name, () -> SoundEvent.createVariableRangeEvent(new ResourceLocation("riftstrata", name))));
         }
