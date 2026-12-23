@@ -1,0 +1,80 @@
+{
+  "scope": "resource and actual model projection only; no JVM/client/server test",
+  "bones": 29,
+  "cubes": 46,
+  "uv_no_overlap": true,
+  "variants": 3,
+  "original_combat_tracks_and_durations_preserved_except_visual_death_root_grounding": true,
+  "seated_rise_idle_min_model_y": {
+    "sit": 0.059319329064564386,
+    "rise": 0.0,
+    "idle": 0.0,
+    "death": 0.0
+  },
+  "animations": {
+    "idle": 3.3,
+    "walk": 1.6,
+    "sit": 4.0,
+    "rise": 0.9,
+    "listen": 1.4,
+    "action": 0.9,
+    "attack": 0.65,
+    "hurt": 0.45,
+    "death": 0.95
+  },
+  "audio": {
+    "hurt": {
+      "codec_name": "vorbis",
+      "sample_rate": "24000",
+      "channels": 1,
+      "duration": "0.240000",
+      "sha256": "f57e720d900b2c3a1298e5c08362587aa7ea29c307b1535a0b87d1b9dc537904"
+    },
+    "death": {
+      "codec_name": "vorbis",
+      "sample_rate": "24000",
+      "channels": 1,
+      "duration": "0.700000",
+      "sha256": "464dbff3e4a7d97083986987b07fa2b2db3d0032ea615557fca4cdb1cac175a0"
+    },
+    "alert": {
+      "codec_name": "vorbis",
+      "sample_rate": "24000",
+      "channels": 1,
+      "duration": "0.140000",
+      "sha256": "ace5d550ef92c25c641ef23659a0b38a9807a8ad39dd8a2ecebd23075f2269b2"
+    },
+    "action": {
+      "codec_name": "vorbis",
+      "sample_rate": "24000",
+      "channels": 1,
+      "duration": "0.300000",
+      "sha256": "af625ed9b13f80cf64a9f01765670bf6092cb530e71cf60f2c4b565ff219a638"
+    },
+    "hum": {
+      "codec_name": "vorbis",
+      "sample_rate": "24000",
+      "channels": 1,
+      "duration": "1.340000",
+      "sha256": "2c796c84bd59967023cb429bc494f6f64c761cd08fe9127cb5415288bd43f10d"
+    },
+    "basket": {
+      "codec_name": "vorbis",
+      "sample_rate": "24000",
+      "channels": 1,
+      "duration": "0.380000",
+      "sha256": "175721258a9913ec71cf960c8c9f78f74f151cbada14637ad92d65845161133d"
+    },
+    "curse": {
+      "codec_name": "vorbis",
+      "sample_rate": "24000",
+      "channels": 1,
+      "duration": "0.130000",
+      "sha256": "62a0d8a775923528eb7128a8bbe9e95be0a47b70ccb56e04123b34ca9ac436c6"
+    }
+  },
+  "preview_hashes": {
+    "offline-silhouettes.png": "813b79aa8009b44a6fa302ce59380d76d4f20d8670eb457691d71d023d1ba0a5",
+    "offline-model-keyframes.png": "6559d989aba1401e949bdebd5c1936925f832bd5fd80aa702c53d6e7cc1843cb"
+  }
+}
