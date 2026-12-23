@@ -1,0 +1,157 @@
+--- a/src/main/java/dev/riftstrata/world/farrift/CollapsedPalaceStructure.java
++++ b/src/main/java/dev/riftstrata/world/farrift/CollapsedPalaceStructure.java
+@@ -40,6 +40,7 @@
+ /** Only the original Court Palace ID; no other station, terrain writes or chunk access. */
+ public final class CollapsedPalaceStructure extends Structure {
+     private static final ResourceLocation PALACE=new ResourceLocation(Riftstrata.ID,"far_rift/sites/collapsed_palace");
++    private static final ResourceLocation GALLERY=PALACE.withSuffix("_gallery");
+     private static final ResourceKey<NoiseGeneratorSettings> FAR_RIFT=ResourceKey.create(
+         Registries.NOISE_SETTINGS,new ResourceLocation(Riftstrata.ID,"far_rift"));
+     private static final ResourceKey<StructureTemplatePool> POOL=ResourceKey.create(Registries.TEMPLATE_POOL,PALACE);
+@@ -80,15 +81,24 @@
+             return Optional.empty();
+         if(terrain(p,root.getRotation(),(x,z)->generator.getBaseColumn(x,z,c.heightAccessor(),c.randomState()))!=Terrain.CLEAR)
+             return Optional.empty();
+-        var elem=(SinglePoolElement)root.getElement();
+-        var encoded=SinglePoolElement.CODEC.encodeStart(RegistryOps.create(NbtOps.INSTANCE,c.registryAccess()),elem).result();
+-        if(encoded.isEmpty()||!(encoded.get() instanceof CompoundTag row)||!row.getString("location").equals(PALACE.toString())
+-            ||!row.getString("processors").equals("minecraft:empty")||!row.getString("projection").equals("rigid"))return Optional.empty();
+-        var template=c.structureTemplateManager().get(PALACE);
+-        if(template.isEmpty()||!authoredFootprint(template.get().save(new CompoundTag())))return Optional.empty();
++        var id=canonicalTemplate(root,c.registryAccess());
++        if(id.isEmpty())return Optional.empty();
++        var template=c.structureTemplateManager().get(id.get());
++        if(template.isEmpty()||!authoredFootprint(template.get().save(new CompoundTag()),id.get().equals(GALLERY)))return Optional.empty();
+         return Optional.of(new GenerationStub(stub.position(),Either.right(builder)));
+     }
+ 
++    static Optional<ResourceLocation> canonicalTemplate(PoolElementStructurePiece part,net.minecraft.core.RegistryAccess registry) {
++        if(part.getElement().getClass()!=SinglePoolElement.class)return Optional.empty();
++        var encoded=SinglePoolElement.CODEC.encodeStart(RegistryOps.create(NbtOps.INSTANCE,registry),(SinglePoolElement)part.getElement()).result();
++        if(encoded.isEmpty()||!(encoded.get() instanceof CompoundTag row)
++            ||!row.getString("processors").equals("minecraft:empty")||!row.getString("projection").equals("rigid"))return Optional.empty();
++        var name=row.getString("location");
++        if(name.equals(PALACE.toString()))return Optional.of(PALACE);
++        if(name.equals(GALLERY.toString()))return Optional.of(GALLERY);
++        return Optional.empty();
++    }
++
+     // Leaves the original 49-cell placement and natural south terrace untouched.
+     private static boolean sidePassage(int x,int z) {
+         return x==11&&z>=6&&z<=12
+@@ -98,11 +108,15 @@
+     // Also reject an overridden template that writes unsupported wings, blocks the
+     // central arena, or injects entities. The resource ID alone is not a footprint.
+     static boolean authoredFootprint(CompoundTag root) {
++        return authoredFootprint(root,false);
++    }
++
++    static boolean authoredFootprint(CompoundTag root,boolean gallery) {
+         if(root.contains("palettes")||!root.getList("entities",Tag.TAG_COMPOUND).isEmpty())return false;
+         var palette=root.getList("palette",Tag.TAG_COMPOUND);
+         var blocks=root.getList("blocks",Tag.TAG_COMPOUND);
+         if(palette.isEmpty()||blocks.size()<50||blocks.size()>80)return false;
+-        int floors=0;boolean lamp=false,barrel=false;
++        int floors=0,pillars=0;boolean lamp=false,barrel=false;
+         var seen=new HashSet<BlockPos>();
+         for(int i=0;i<blocks.size();i++){
+             var block=blocks.getCompound(i);var pos=block.getList("pos",Tag.TAG_INT);
+@@ -124,11 +138,14 @@
+                 if(!loot.equals("minecraft:chests/stronghold_corridor")
+                     &&!loot.equals("riftstrata:chests/wilderness/court"))return false;
+                 barrel=true;
++            } else if(z==6&&y==2&&(x==6||x==7||x==9||x==10)){
++                if(!gallery||!key.equals("minecraft:cracked_polished_blackstone_bricks")||block.contains("nbt"))return false;
++                pillars++;
+             } else if(z!=6||!NORTH_RUBBLE.contains(key)){
+                 return false;
+             }
+         }
+-        return floors==49&&lamp&&barrel;
++        return floors==49&&lamp&&barrel&&(!gallery||pillars==4);
+     }
+ 
+     enum Terrain { CLEAR, PAD_UNSUPPORTED, PAD_BLOCKED, TERRACE_BLOCKED }
+--- a/src/main/java/dev/riftstrata/world/farrift/CourtBypassClue.java
++++ b/src/main/java/dev/riftstrata/world/farrift/CourtBypassClue.java
+@@ -101,12 +101,7 @@
+                 ||!CollapsedPalaceStructure.matches(part.getBoundingBox(),part.getPosition(),part.getRotation())
+                 ||!CollapsedPalaceStructure.world(part.getPosition(),part.getRotation(),LAMP.getX(),LAMP.getY(),LAMP.getZ()).equals(pos))
+                 continue;
+-            var coded=SinglePoolElement.CODEC.encodeStart(RegistryOps.create(NbtOps.INSTANCE,level.registryAccess()),
+-                (SinglePoolElement)part.getElement()).result();
+-            if(coded.isEmpty()||!(coded.get() instanceof CompoundTag tag)
+-                ||!tag.getString("location").equals(PALACE.toString())
+-                ||!tag.getString("processors").equals("minecraft:empty")
+-                ||!tag.getString("projection").equals("rigid"))continue;
++            if(CollapsedPalaceStructure.canonicalTemplate(part,level.registryAccess()).isEmpty())continue;
+             if(match!=null)return null;
+             match=part;
+         }
+--- a/src/main/resources/data/riftstrata/worldgen/template_pool/far_rift/sites/collapsed_palace.json
++++ b/src/main/resources/data/riftstrata/worldgen/template_pool/far_rift/sites/collapsed_palace.json
+@@ -3,13 +3,22 @@
+   "fallback": "minecraft:empty",
+   "elements": [
+     {
+-      "weight": 1,
++      "weight": 2,
+       "element": {
+         "element_type": "minecraft:single_pool_element",
+         "location": "riftstrata:far_rift/sites/collapsed_palace",
+         "processors": "minecraft:empty",
+         "projection": "rigid"
+       }
++    },
++    {
++      "weight": 1,
++      "element": {
++        "element_type": "minecraft:single_pool_element",
++        "location": "riftstrata:far_rift/sites/collapsed_palace_gallery",
++        "processors": "minecraft:empty",
++        "projection": "rigid"
++      }
+     }
+   ]
+ }
+--- /dev/null
++++ b/tools/BuildCourtGallery.java
+@@ -0,0 +1,38 @@
++import java.io.File;
++import net.minecraft.nbt.*;
++
++/** Derive the currently shipped Palace Gallery from the verified passage/loot template. */
++class BuildCourtGallery {
++    public static void main(String[] args)throws Exception{
++        var source=new File(args[0]);
++        var output=new File(args[1]);
++        if(output.exists()||source.getCanonicalFile().equals(output.getCanonicalFile()))throw new IllegalArgumentException("new output only");
++        var root=NbtIo.readCompressed(source);
++        var size=root.getList("size",Tag.TAG_INT);
++        if(size.size()!=3||size.getInt(0)!=17||size.getInt(1)!=14||size.getInt(2)!=19||root.contains("palettes")
++           ||!root.getList("entities",Tag.TAG_COMPOUND).isEmpty())throw new IllegalArgumentException("wrong palace shape");
++        var rows=root.getList("blocks",Tag.TAG_COMPOUND);
++        var palette=root.getList("palette",Tag.TAG_COMPOUND);
++        var names=new java.util.HashMap<String,Integer>();
++        for(int i=0;i<palette.size();i++)names.put(palette.getCompound(i).getString("Name"),i);
++        Integer pillar=names.get("minecraft:cracked_polished_blackstone_bricks");
++        if(pillar==null)throw new IllegalArgumentException("missing original stone palette");
++        for(int x:new int[]{6,7,9,10}){
++            int found=0;
++            for(Tag tag:rows){
++                var row=(CompoundTag)tag;var p=row.getList("pos",Tag.TAG_INT);
++                if(p.getInt(0)!=x||p.getInt(2)!=6)continue;
++                int y=p.getInt(1);
++                if(y==2)throw new IllegalArgumentException("existing pillar");
++                if(y==3&&palette.getCompound(row.getInt("state")).getString("Name").equals("minecraft:chiseled_polished_blackstone"))found|=1;
++                if(y==1&&java.util.Set.of("minecraft:tuff","minecraft:polished_blackstone_wall").contains(
++                    palette.getCompound(row.getInt("state")).getString("Name")))found|=2;
++            }
++            if(found!=3)throw new IllegalArgumentException("pillar would move the historical north wall");
++            var node=new CompoundTag();var pos=new ListTag();
++            for(int n:new int[]{x,2,6})pos.add(IntTag.valueOf(n));
++            node.put("pos",pos);node.putInt("state",pillar);rows.add(node);
++        }
++        NbtIo.writeCompressed(root,output);
++    }
++}
