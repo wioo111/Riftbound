@@ -3,18 +3,21 @@
     "min_floor_px": 0.08,
     "max_height_px": 33.2335,
     "final_min_floor_px": 0.08,
+    "tail_tip_max_signed_gap_px": -1.2293,
     "contacts": {}
   },
   "walk": {
     "min_floor_px": 0.0716,
     "max_height_px": 32.8782,
     "final_min_floor_px": 0.08,
+    "tail_tip_max_signed_gap_px": -1.2293,
     "contacts": {}
   },
   "listen": {
     "min_floor_px": 0.0577,
     "max_height_px": 34.2018,
     "final_min_floor_px": 0.08,
+    "tail_tip_max_signed_gap_px": -1.2293,
     "contacts": {
       "0.0": {
         "hand_l": 3.166,
@@ -130,6 +133,7 @@
     "min_floor_px": -0.0646,
     "max_height_px": 33.2537,
     "final_min_floor_px": 0.08,
+    "tail_tip_max_signed_gap_px": -1.2293,
     "contacts": {
       "0.0": {
         "hand_l": 0.08,
@@ -251,18 +255,21 @@
     "min_floor_px": 0.0648,
     "max_height_px": 33.2537,
     "final_min_floor_px": 0.08,
+    "tail_tip_max_signed_gap_px": -1.2293,
     "contacts": {}
   },
   "hurt": {
     "min_floor_px": 0.0495,
     "max_height_px": 34.6951,
     "final_min_floor_px": 0.08,
+    "tail_tip_max_signed_gap_px": -1.2293,
     "contacts": {}
   },
   "death": {
     "min_floor_px": 0.0732,
     "max_height_px": 34.2707,
     "final_min_floor_px": 0.08,
+    "tail_tip_max_signed_gap_px": -1.2293,
     "contacts": {}
   }
 }

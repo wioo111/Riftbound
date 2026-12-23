@@ -46,7 +46,7 @@ def model():
   for i in (-1,1):b("hock_"+side,(x+i,0,-3),(1,1,2),4)
   j("rag_"+side,(x,13,0),"body");b("rag_"+side,(x-1,8,2),(2,5,2),3,(0,0,sign*12))
  j("tail",(0,13,3),"body");b("tail",(-2,10,3),(4,4,8),0,(25,0,0))
- j("tail_tip",(0,11,10),"tail");b("tail_tip",(-1,9,9),(3,3,7),1,(16,0,0))
+ j("tail_tip",(0,12,8),"tail");b("tail_tip",(-1,10,7),(3,3,7),1,(8,0,0))
  # Seven exact historical clip durations; 17-tick windup before the real
  # server's 8-tick sprint. Use planted forelimbs/rear hocks in the sprint.
  g.clip("idle",48,(r("body",{0:[2,0,0],24:[4,0,0],48:[2,0,0]}),
