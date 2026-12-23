@@ -8,6 +8,8 @@
 
 ## 本轮已满足功能验收（等待远端确认关闭）
 
+- [#12](https://github.com/wioo111/Riftstrata/issues/12)：真实猩红地形困难生存控制场，脊椎正常扣1，20个真守卫均计入玩家击杀且不掉奖、本体148HP未绕过保护；735刻开核、761刻暴露、原生安全瞬移、六阶段及三个镜像位置无额外受击实体；真实弓51次释放/19次本体伤害，击杀后同玩家拾取全部3份神经组织，20HP，四维保存退出0。剩余法器与画面细审交由战斗/综合回归，不将本轮宣称真人或自然装备收集。[详细证据](world/evidence/0.19.1/boss-death-commit-closure/brain-stock/README.zh-CN.md)。
+
 - [#258](https://github.com/wioo111/Riftstrata/issues/258)：七武器五弹药剩余原版附魔、换手、穿透与音效功能实测；真实多箭旧重复触发8.1→修复6，普通首次仍8.1；深井原版铁砧节流III实测12→9；67项其余原生行为和46项破防/Boss及体节对照；真实两语正常与Shift共48屏，拉弓、弩装箭/烟花、发射、耐久；[原生闭环](world/evidence/0.19.1/wild-weapons-258-closure/receipt.json)与[实机补验](world/evidence/0.19.1/wild-weapons-258-native-gui/README.zh-CN.md)。苍白弓短文后继由#261最终包复验。未声明逐帧精确弦态或真人全程。
 
 - [#11](https://github.com/wioo111/Riftstrata/issues/11)：剩余普通铁装生存完整战在真实Forge服的隔离天然沼泽通过，20HP角色原版弓射21箭命中19次，击杀、唯一弹跳器掉落拾取与使用、再次消耗皇冠唤战均有证据。为隔离前两场原版僵尸干扰，第三场关闭额外自然刷怪；无战斗中传送、无Boss数值替换。未声称真人或开放混战。[真实三轮日志](world/evidence/0.19.1/boss-death-commit-closure/king-slime-stock/receipt.md)。
@@ -37,13 +39,12 @@
 
 - [#274](https://github.com/wioo111/Riftstrata/issues/274)：历史C9真实双玩家12600刻自然整夜、峰值6，睡眠跳夜、原版袭击让位及冷重载既有实证。当前真实客户端修复红月透明遮罩，前兆实音RMS1642.798，黎明后0，六阶段日志与同相位图像保留；[客户端补验](world/evidence/0.19.1/gui-supplement-20261223/README.zh-CN.md)。最终统一包回归仍保留。
 
-## 现有未完成验收 / 开发工单（38）
+## 现有未完成验收 / 开发工单（37）
 
 逐项以原正文为验收合同。此表是仍须继续完成的工作。原 #283 完成结项，#19–21 的未验收要求归并入 #36/#35/#33。
 
 | 原任务 | 原标题 | 主要剩余事项 |
 |---|---|---|
-| [#12](https://github.com/wioo111/Riftstrata/issues/12) | v0.9.0 · 克苏鲁之脑 · 群体保护、瞬移与真假目标｜brain of cthulhu | 脑全仆后真假、通关奖励。 |
 | [#13](https://github.com/wioo111/Riftstrata/issues/13) | v0.10.0 · 毁灭者 · 共享生命、机械体节与探测怪｜the destroyer | 毁灭者完整夜战、同场。 |
 | [#14](https://github.com/wioo111/Riftstrata/issues/14) | v0.11.0 · 成年幻海妖龙 · 深海三维追踪与多阶段战斗｜eidolon wyrm | 妖龙深水全场、退战。 |
 | [#15](https://github.com/wioo111/Riftstrata/issues/15) | v0.12.0 · 月亮领主 · 独立器官、真眼与终局核心战｜moon lord | 月领主完整真人战奖励、多伤害源、冷档性能。 |

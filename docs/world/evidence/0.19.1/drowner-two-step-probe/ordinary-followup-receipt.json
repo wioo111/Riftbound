@@ -1,0 +1,78 @@
+{
+  "candidate_sha": "80c714fd59cdc92c67ad9b7b7bbd4fb1c3c95d2f47ff05094a914c386f95a3a8",
+  "probe_sha": "e0e971e5177d540bd12ba14135fab055636633b7ef211938233aa221a7f69200",
+  "seed": 2029,
+  "actual_valid_routes": 1,
+  "skipped_routes": [
+    "rain_southwest_remote_river: no safe natural stand",
+    "clear_northeast_remote_swamp: located previously visited region",
+    "rain_northwest_remote_swamp: located previously visited region"
+  ],
+  "actual_ordinary_window_ticks": 300,
+  "actual_walked_distance": 16.279999988072632,
+  "actual_registered_shore_prefilter_sites": 539,
+  "actual_ordinary_native_placement_events": 1,
+  "habitat_passes": 1,
+  "combined_rule_passes": 0,
+  "new_natural_entity_joins": 0,
+  "candidate_actual_pos": [
+    4442,
+    63,
+    -1550
+  ],
+  "saved_terrain_floor_feet_head": [
+    "minecraft:grass_block",
+    "minecraft:air",
+    "minecraft:air"
+  ],
+  "saved_adjacent_water": [
+    {
+      "pos": [
+        4443,
+        62,
+        -1551
+      ],
+      "horizontal_manhattan_distance": 2,
+      "below": "minecraft:dirt",
+      "above": "minecraft:air"
+    },
+    {
+      "pos": [
+        4443,
+        62,
+        -1550
+      ],
+      "horizontal_manhattan_distance": 1,
+      "below": "minecraft:dirt",
+      "above": "minecraft:air"
+    },
+    {
+      "pos": [
+        4443,
+        62,
+        -1549
+      ],
+      "horizontal_manhattan_distance": 2,
+      "below": "minecraft:dirt",
+      "above": "minecraft:air"
+    },
+    {
+      "pos": [
+        4444,
+        62,
+        -1550
+      ],
+      "horizontal_manhattan_distance": 2,
+      "below": "minecraft:dirt",
+      "above": "minecraft:air"
+    }
+  ],
+  "interpretation": "This original tick candidate had existing adjacent shallow water; it does not demonstrate a spawn newly possible solely because of two-step extension. Combined default predicate failed. No ordinary new drowner UUID, natural spawn HOLD. The 77 true newly valid terrain qualification A/B results stand separately.",
+  "exit_code": 0,
+  "four_dimensions_saved": true,
+  "files": {
+    "B-ordinary-followup.log": "8eaabc43945b6f32b3a68ca0895bee61e583709fbc1f836b416d8cae38196a0a",
+    "ordinary-followup.java": "c30e4ecb85fdbc209561e85e46bf45d050d59dece5e279b0f623e8b0f860c5f0",
+    "runner-two-step-B.py": "2659989bc028b306f9cdba52e34395975b3f91d47ed8f50cf4fa19d3aca9aac4"
+  }
+}
