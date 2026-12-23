@@ -1,0 +1,107 @@
+{
+  "cold": "PASS",
+  "before": {
+    "actor": "f2710002-1c5d-4ea9-916e-811882631127",
+    "pos": [
+      767.5,
+      144.0,
+      253.5
+    ],
+    "health": 20.0,
+    "actualMap": {
+      "Decorations": [
+        {
+          "x": 735.0,
+          "z": 255.0,
+          "id": "+",
+          "type": 4,
+          "rot": 180.0
+        }
+      ],
+      "map": 1,
+      "display": {
+        "Name": "{\"translate\":\"riftstrata.wayfinding.map.lost_village\"}"
+      },
+      "RiftstrataWayfinding": {
+        "dimension": "minecraft:overworld",
+        "anchor": 202035262648459,
+        "target": "riftstrata:lost_village"
+      }
+    },
+    "mapMetadata": {
+      "xCenter": 704,
+      "zCenter": 192,
+      "scale": 2,
+      "dimension": "minecraft:overworld",
+      "locked": 0,
+      "trackingPosition": 1,
+      "unlimitedTracking": 1
+    },
+    "mapFileSha": "dd2fbf2f91b45910d71984b84364dae6081c597a120e711ccb8e9cf2c9741306",
+    "structureRoot": [
+      48,
+      16
+    ],
+    "pieceBB": [
+      735,
+      138,
+      233,
+      768,
+      155,
+      256
+    ]
+  },
+  "after": {
+    "actor": "f2710002-1c5d-4ea9-916e-811882631127",
+    "pos": [
+      735.5,
+      139.07999999999993,
+      255.5
+    ],
+    "health": 20.0,
+    "actualMap": {
+      "Decorations": [
+        {
+          "x": 735.0,
+          "z": 255.0,
+          "id": "+",
+          "type": 4,
+          "rot": 180.0
+        }
+      ],
+      "map": 1,
+      "display": {
+        "Name": "{\"translate\":\"riftstrata.wayfinding.map.lost_village\"}"
+      },
+      "RiftstrataWayfinding": {
+        "dimension": "minecraft:overworld",
+        "anchor": 202035262648459,
+        "target": "riftstrata:lost_village"
+      }
+    },
+    "mapMetadata": {
+      "xCenter": 704,
+      "zCenter": 192,
+      "scale": 2,
+      "dimension": "minecraft:overworld",
+      "locked": 0,
+      "trackingPosition": 1,
+      "unlimitedTracking": 1
+    },
+    "mapFileSha": "ae31d0f87436439c38d2302fe0bfeeaab740eae857ee0843b609cd0dedf6b2ff",
+    "structureRoot": [
+      48,
+      16
+    ],
+    "pieceBB": [
+      735,
+      138,
+      233,
+      768,
+      155,
+      256
+    ],
+    "nativeRawSha": "6bf4e88896c52e3f095d4bd7789ed5842ed81e8bba99d2f74f6fc1ff8041703d"
+  },
+  "note": "Map pixels may legitimately update while retaining original map identity and decoration; no replacement map."
+}
