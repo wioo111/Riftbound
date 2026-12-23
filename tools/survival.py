@@ -93,7 +93,7 @@ for lang,strings in {
         'riftstrata.king_slime.hopper_hint':("在地面朝前弹跳，短时减轻一次落地伤害", "Bounce forward from the ground; briefly soften one landing."),
     }.items()})
     texts['riftstrata.sigil.hint']='在主世界寒冷地带，点击紧邻冰或雪的天然岩石顶面。' if lang=='zh_cn' else 'Use atop natural rock touching snow or ice in a cold Overworld climate.'
-    texts['riftstrata.blade.hint']='右键释放近距霜风，减速 3 秒 · 0 魔力' if lang=='zh_cn' else 'Use: short frostwind slows enemies for 3s · 0 MP'
+    texts['riftstrata.blade.hint']='右键霜风，减速3秒 · 0魔力 · 冷却5秒' if lang=='zh_cn' else 'Use: slow foes for 3 s · 0 MP · 5 s cooldown'
     texts.update({k:v[lang=='en_us'] for k,v in {
         'entity.riftstrata.servant_of_cthulhu':('克苏鲁之仆','Servant of Cthulhu'),
         'entity.riftstrata.eye_of_cthulhu':('克苏鲁之眼','Eye of Cthulhu'),

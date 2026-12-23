@@ -274,7 +274,7 @@ STRINGS = {
     "item.riftstrata.hostile_flare.hint": ("主世界寒冷地带，夜间在露天地面站稳使用。", "Stand outside in a cold Overworld climate at night."),
     "item.riftstrata.eyebrella.hint": ("拿在手里防冻；下雨露天时短暂加速", "Hold to prevent freezing; move faster in rain"),
     "item.riftstrata.fallen_star.hint": ("可制作魔力水晶、星辉法杖，也可酿药", "Crafts Mana Crystals and Starlight Staves; also used in brewing."),
-    "riftstrata.progression.frost_hint": ("潜行右键释放更远、更宽的霜风 · %s 魔力", "Sneak + use: longer, wider frostwind · %s MP"),
+    "riftstrata.progression.frost_hint": ("潜行右键：更远、更宽 · %s魔力 · 冷却6秒", "Sneak + use: wider, farther · %s MP · 6 s cooldown"),
     "riftstrata.progression.life_hint": ("右键永久增加一颗心", "Use to permanently gain one heart."),
     "riftstrata.progression.mana_hint": ("右键永久增加 20 点魔力上限", "Use to permanently gain 20 maximum mana."),
     "riftstrata.progression.life_full_hint": ("上限 20 颗心，满级不消耗水晶", "Cap: 20 hearts. The crystal is kept at the cap."),
