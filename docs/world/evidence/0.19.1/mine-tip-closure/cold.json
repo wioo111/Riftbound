@@ -1,0 +1,282 @@
+{
+  "protected": {
+    "(13079, -12, 23544)": {
+      "before": {
+        "Properties": {
+          "waterlogged": "false",
+          "vertical_direction": "up",
+          "thickness": "base"
+        },
+        "Name": "minecraft:pointed_dripstone"
+      },
+      "after": {
+        "Properties": {
+          "waterlogged": "false",
+          "vertical_direction": "up",
+          "thickness": "base"
+        },
+        "Name": "minecraft:pointed_dripstone"
+      }
+    },
+    "(13079, -11, 23544)": {
+      "before": {
+        "Properties": {
+          "waterlogged": "false",
+          "vertical_direction": "up",
+          "thickness": "middle"
+        },
+        "Name": "minecraft:pointed_dripstone"
+      },
+      "after": {
+        "Properties": {
+          "waterlogged": "false",
+          "vertical_direction": "up",
+          "thickness": "middle"
+        },
+        "Name": "minecraft:pointed_dripstone"
+      }
+    },
+    "(13079, -10, 23544)": {
+      "before": {
+        "Properties": {
+          "waterlogged": "false",
+          "vertical_direction": "up",
+          "thickness": "middle"
+        },
+        "Name": "minecraft:pointed_dripstone"
+      },
+      "after": {
+        "Properties": {
+          "waterlogged": "false",
+          "vertical_direction": "up",
+          "thickness": "middle"
+        },
+        "Name": "minecraft:pointed_dripstone"
+      }
+    },
+    "(13079, -9, 23544)": {
+      "before": {
+        "Properties": {
+          "waterlogged": "false",
+          "vertical_direction": "up",
+          "thickness": "frustum"
+        },
+        "Name": "minecraft:pointed_dripstone"
+      },
+      "after": {
+        "Properties": {
+          "waterlogged": "false",
+          "vertical_direction": "up",
+          "thickness": "frustum"
+        },
+        "Name": "minecraft:pointed_dripstone"
+      }
+    },
+    "(13079, -8, 23544)": {
+      "before": {
+        "Properties": {
+          "waterlogged": "false",
+          "vertical_direction": "up",
+          "thickness": "tip"
+        },
+        "Name": "minecraft:pointed_dripstone"
+      },
+      "after": {
+        "Properties": {
+          "waterlogged": "false",
+          "vertical_direction": "up",
+          "thickness": "tip"
+        },
+        "Name": "minecraft:pointed_dripstone"
+      }
+    }
+  },
+  "dug": [
+    {
+      "pos": [
+        13081,
+        -12,
+        23543
+      ],
+      "before": {
+        "Properties": {
+          "waterlogged": "false",
+          "vertical_direction": "up",
+          "thickness": "tip"
+        },
+        "Name": "minecraft:pointed_dripstone"
+      },
+      "after": {
+        "Name": "minecraft:air"
+      }
+    },
+    {
+      "pos": [
+        13080,
+        -9,
+        23543
+      ],
+      "before": {
+        "Properties": {
+          "waterlogged": "false",
+          "vertical_direction": "up",
+          "thickness": "tip"
+        },
+        "Name": "minecraft:pointed_dripstone"
+      },
+      "after": {
+        "Name": "minecraft:air"
+      }
+    },
+    {
+      "pos": [
+        13080,
+        -10,
+        23543
+      ],
+      "before": {
+        "Properties": {
+          "waterlogged": "false",
+          "vertical_direction": "up",
+          "thickness": "frustum"
+        },
+        "Name": "minecraft:pointed_dripstone"
+      },
+      "after": {
+        "Name": "minecraft:air"
+      }
+    },
+    {
+      "pos": [
+        13080,
+        -11,
+        23543
+      ],
+      "before": {
+        "Properties": {
+          "waterlogged": "false",
+          "vertical_direction": "up",
+          "thickness": "middle"
+        },
+        "Name": "minecraft:pointed_dripstone"
+      },
+      "after": {
+        "Name": "minecraft:air"
+      }
+    },
+    {
+      "pos": [
+        13080,
+        -12,
+        23543
+      ],
+      "before": {
+        "Properties": {
+          "waterlogged": "false",
+          "vertical_direction": "up",
+          "thickness": "base"
+        },
+        "Name": "minecraft:pointed_dripstone"
+      },
+      "after": {
+        "Name": "minecraft:air"
+      }
+    }
+  ],
+  "inventory": [
+    {
+      "Slot": 0,
+      "id": "minecraft:iron_pickaxe",
+      "Count": 1,
+      "tag": {
+        "Damage": 5
+      }
+    },
+    {
+      "Slot": 1,
+      "id": "minecraft:pointed_dripstone",
+      "Count": 5
+    },
+    {
+      "Slot": 2,
+      "id": "minecraft:bread",
+      "Count": 3
+    },
+    {
+      "Slot": 3,
+      "id": "minecraft:melon_seeds",
+      "Count": 3
+    },
+    {
+      "Slot": 4,
+      "id": "minecraft:enchanted_book",
+      "Count": 1,
+      "tag": {
+        "StoredEnchantments": [
+          {
+            "lvl": 2,
+            "id": "minecraft:unbreaking"
+          }
+        ]
+      }
+    },
+    {
+      "Slot": 5,
+      "id": "riftstrata:scrap_copper_parts",
+      "Count": 2
+    },
+    {
+      "Slot": 6,
+      "id": "minecraft:coal",
+      "Count": 6
+    },
+    {
+      "Slot": 7,
+      "id": "minecraft:activator_rail",
+      "Count": 4
+    },
+    {
+      "Slot": 8,
+      "id": "minecraft:torch",
+      "Count": 15
+    },
+    {
+      "Slot": 100,
+      "id": "minecraft:iron_boots",
+      "Count": 1,
+      "tag": {
+        "Damage": 0
+      }
+    },
+    {
+      "Slot": 101,
+      "id": "minecraft:iron_leggings",
+      "Count": 1,
+      "tag": {
+        "Damage": 0
+      }
+    },
+    {
+      "Slot": 102,
+      "id": "minecraft:iron_chestplate",
+      "Count": 1,
+      "tag": {
+        "Damage": 0
+      }
+    },
+    {
+      "Slot": 103,
+      "id": "minecraft:iron_helmet",
+      "Count": 1,
+      "tag": {
+        "Damage": 0
+      }
+    }
+  ],
+  "health": 20.0,
+  "pos": [
+    13083.5,
+    -12.0,
+    23543.5
+  ]
+}

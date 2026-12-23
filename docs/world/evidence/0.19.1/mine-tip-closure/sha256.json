@@ -1,0 +1,11 @@
+{
+  "README.zh-CN.md": "f119fa2ecacdb07cbb4c28c3e08f022f6843feb5377a01f8af8b8840cf2138ff",
+  "target-before-generation.json": "22b5832bd61092913b8ae749dd5801832d42a29b14339afd6257e50a21005227",
+  "runner.py": "908bd7050f96f113b237e8cbc873648b26e86a73f796875926fa0f2dfe0ffd32",
+  "cold.json": "8a3db83f7c28eeff092a2cc103fa57d75e35480612cbe6998c837dc6dccc35f4",
+  "C-real-iron-pick-roundtrip.log": "9c7f9b4f23cdd51a2d4fa4ee2c46f51b59f2fb0e3da60c8474067b6afca9d8b1",
+  "B-partial-automatic.log": "bf198f4da30e25efae6ca808b07eda7653d0e229d0dcad623706f0ceb156b75f",
+  "A-original-collision.log": "e6db61526b03ab27d44c35154dc3ca779da669c6828bf4cac6aa78ae7bae6b20",
+  "src.java": "944f99f9f87f8353663ed6ff6e4add71d0b81b0d10955b77a6cde1da3de753de",
+  "mining-src.java": "6fb99da4087c380f649945782510900d938838614529c533bcc67c72456aec3e"
+}

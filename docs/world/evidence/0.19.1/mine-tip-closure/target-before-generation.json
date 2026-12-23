@@ -1,0 +1,21 @@
+{
+  "source": "qa-wildlife-20261223/runtime-20261222-162923/Wild275Synthetic",
+  "copied": [
+    "entities/r.-1.-1.mca",
+    "entities/r.-1.0.mca",
+    "entities/r.0.-1.mca",
+    "entities/r.0.0.mca",
+    "level.dat",
+    "poi/r.-1.-1.mca",
+    "poi/r.-1.0.mca",
+    "poi/r.0.-1.mca",
+    "poi/r.0.0.mca",
+    "region/r.-1.-1.mca",
+    "region/r.-1.0.mca",
+    "region/r.0.-1.mca",
+    "region/r.0.0.mca"
+  ],
+  "target_absent": true,
+  "seed": 948123,
+  "scope": "Copied only spawn region chunks and original level.dat; all target chunks genuinely new; no user world."
+}
