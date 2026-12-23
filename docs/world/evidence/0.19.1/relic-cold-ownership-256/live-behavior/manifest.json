@@ -1,0 +1,17 @@
+{
+  "production_sha256": "c20a49c05887f5691f0e7f9d0818ddf5f44c46cee04aa259e33acd7ce01fe3a9",
+  "logs": [
+    {
+      "artifact": "full-60-and-invalid-lamp-fixture.log",
+      "sha256": "22a546d7d3513f11765f28e3e04f10e8b95900dc73b6cd8842f72888e04a189e",
+      "observer_sha256": "2239b39c5b943b60ef8a8c2fee9556b698f20a84afcd128267ed501486675969",
+      "outcome": "n=60 failures=1"
+    },
+    {
+      "artifact": "lamp-eye-focused-corrected.log",
+      "sha256": "881e3f054ffe12121a4163ea6fa0da2b4147be756b987268139ce4807f5558a1",
+      "observer_sha256": "416a7051327a425a97a54f47187337038eccf2a20b6268af472fa38c97fa7873",
+      "outcome": "RELIC256_PASS n=12 failures=0"
+    }
+  ]
+}

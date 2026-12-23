@@ -1,0 +1,25 @@
+{
+  "production_sha256": "c20a49c05887f5691f0e7f9d0818ddf5f44c46cee04aa259e33acd7ce01fe3a9",
+  "observer_sha256": "ae56bfb2da5f346ab340e6a6b7c8c125d812e5e34aac93df0a7632c216eacf52",
+  "exact_source_sha256": "d60fa7f1a8fb690ac67a3005c75e035a30eb713346f8f95d09a7477e46678a9d",
+  "native_log_sha256": "4b561cf0737cc089b5812ea19879a8e22fa202633f2a236516a3e0d8f40c451f",
+  "run": "20261223-055012-219789-fixed-extra",
+  "save_all_dimensions": true,
+  "exit_code": 0,
+  "passed_assertions": 17,
+  "controls": {
+    "Wither_damage_normal_and_seal": [
+      6.0,
+      7.20001220703125
+    ],
+    "ordinary_enemy_damage_normal_and_masked": [
+      4.0,
+      4.600000381469727
+    ],
+    "native_food_healing_normal_and_rosary": [
+      1.0,
+      0.5
+    ],
+    "dry_drowned_heart_exhaustion_difference": 0.30000001192092896
+  }
+}
