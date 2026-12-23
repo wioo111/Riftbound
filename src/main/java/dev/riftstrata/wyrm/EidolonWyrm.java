@@ -130,12 +130,14 @@ public final class EidolonWyrm extends Monster implements GeoEntity, dev.riftstr
         return super.hurt(damage,amount);
     }
     @Override public void die(DamageSource source) {
+        boolean firstDeath = !dead;
+        super.die(source);
+        if (!firstDeath || !dead) return;
         if (level() instanceof ServerLevel sea && child!=null && sea.getEntity(child) instanceof EidolonWyrm minion) {
             minion.discard();
         }
         bar.setProgress(0);
         bar.removeAllPlayers();
-        super.die(source);
     }
     @Override protected SoundEvent getHurtSound(DamageSource source) { return SoundEvents.GUARDIAN_HURT; }
     @Override protected SoundEvent getDeathSound() { return SoundEvents.ELDER_GUARDIAN_DEATH; }
