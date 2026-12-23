@@ -1,0 +1,9 @@
+# #294 虚灵独立实现与合流接线
+保留用户认可的单体轮廓；geo原字节完全不变。无独立头壳、腿、手、甲。六个真实身躯块、两块内嵌正面深色眼点，边缘只对少量纹素降alpha，尾由5个旧的连续分节表达3视觉淡化段，纹素透明度163,116,81,52,29。避免增加复杂装饰。第二套中性雾色由现有UUID低位决定，完全相同alpha与UV、轮廓、尺寸、碰撞/眼高和寻路。
+- 共享生成器唯一作者在原Wraith rig_for末尾g.save前调用 `wraith_immersion.enhance(g,windup)`，g.save之后调用 `wraith_immersion.save_variant(g)`，不同时调用独立 generate()（后者复用旧rig_for，会递归/重复。接线后独立脚本应直接执行共享rig_for）。仅此种！原音效与战斗接口保持。
+- `WraithMotionVisual` client-only，每活跃实例弱键、每真实tick一次更新，急转根据真实yBodyRot差量滞后，乘.72逐tick衰减急停，最多±.095rad，不保持跨维/冷启动状态。共享GeoModel.setCustomAnimations调用一次 lag(ghost)，向vapour_0..4的既有rotY加 lag*(i+1)/5（各七段都会写该骨rotY，禁止叠加到其他生物）。基于真实骨骼检查，此两极限与原片所有采样点相邻尾段最大SAT签名间隙−0.5483px，保持真正连接。必须保留原Renderer entityTranslucent，禁止使用默认cutout或全身GetTexture替换错误方式；`neutralMist` 选择wraith_mist.png，两个变体实际alpha逐像素相同。动态的真实透明排序、近远弱光及不串骨要另实机。
+- 真实idle轻漂（无实体腿），walk身先倾且尾分节时间逐渐错开，22t前摇身凝聚、原18t释放后收拢，hurt改视觉根补偿；保持七原clip长度。单个伤害与银箭、圣盐、SpiritBell、村钟原机制不改。
+- 服务端真实Wraith.customServerAiStep在已有super和退避判断中调用 `WraithPresence.tick(this)`，类内仅真实移动速度范围、loaded检查，12t stagger两云雾粒子沿实际位移，120t stagger稀疏风低鸣，两者在停止/卸载自动结束。无粒子密集、无方块永久变更或掉落。新cue `night.wraith.drift` -> wild/wraith/drift、字幕「幽风低鸣」/“A faint spectral hum”。现有announce先setInvisible(false)，再 `WraithPresence.manifested(this)`，必须早于原22 tick实际释放，不修改攻击时间。对应 `night.wraith.manifest` -> wild/wraith/manifest、字幕「虚灵现形」/“A wraith takes shape”。原音效系统 variable range 注册、本地低音量和个体错峰；两OGG原始程序合成，无外部素材。
+- 生态复用现有真实村钟事件 VillageNightDefense.bellRang（vanilla BLOCK_CHANGE、真钟BellBlockEntity.shaking&&ticks==0，已有位置冷却，实际调用 repelWraiths）。不因地图、寻路声音、普通播放钟声而触发该入口；保留真实SpiritBell特效、银光箭、圣盐正当反制，无新伤害、刷新或全世界查询。新漂移提示不是可用来替代原版村钟信号。
+## 已证与未证
+check_wraith.py 独立资产 byte-stable、7动画时长、UV、5透明层、无肢体、2音频真实解码；wraith-pose.json 为实际资源离线骨骼抽样。真实b245旧五模型素材的GUI已验证原真实Wraith alpha，但新#294尚未实机。未完成：共享生成/注册/客户端接线、实际暖/冷旧存档、真实自然出现/真实村钟正负/非钟声音不会退避、银箭与盐反制回归、真实转向与急停、浅色墙/深色树林/透明排序、低粒子静音、帧耗。不能把已有行为源码和离线资源当作验收全过。

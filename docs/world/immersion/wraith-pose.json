@@ -1,0 +1,93 @@
+{
+  "hitbox_pixels": [
+    10.4,
+    30.24
+  ],
+  "visible_bounds": {
+    "visible_bounds_width": 3.6,
+    "visible_bounds_height": 2.7,
+    "visible_bounds_offset": [
+      0,
+      1.161,
+      0
+    ]
+  },
+  "bind_box": [
+    [
+      -5.0,
+      2.88,
+      -5.0
+    ],
+    [
+      5.0,
+      29.0,
+      24.081
+    ]
+  ],
+  "idle": {
+    "height_floor_min_px_and_tick": [
+      3.685,
+      0.0
+    ],
+    "end_floor_px": 3.685,
+    "largest_tail_separating_axis_gap_px_and_tick": [
+      -0.555,
+      44.0
+    ]
+  },
+  "walk": {
+    "height_floor_min_px_and_tick": [
+      5.747,
+      11.0
+    ],
+    "end_floor_px": 7.137,
+    "largest_tail_separating_axis_gap_px_and_tick": [
+      -0.556,
+      4.0
+    ]
+  },
+  "listen": {
+    "height_floor_min_px_and_tick": [
+      2.749,
+      0.0
+    ],
+    "end_floor_px": 6.194,
+    "largest_tail_separating_axis_gap_px_and_tick": [
+      -0.534,
+      22.0
+    ]
+  },
+  "action": {
+    "height_floor_min_px_and_tick": [
+      2.88,
+      18.0
+    ],
+    "end_floor_px": 2.88,
+    "largest_tail_separating_axis_gap_px_and_tick": [
+      -0.534,
+      0.0
+    ]
+  },
+  "hurt": {
+    "height_floor_min_px_and_tick": [
+      0.057,
+      2.5
+    ],
+    "end_floor_px": 2.88,
+    "largest_tail_separating_axis_gap_px_and_tick": [
+      -0.544,
+      0.0
+    ]
+  },
+  "death": {
+    "height_floor_min_px_and_tick": [
+      0.012,
+      19.0
+    ],
+    "end_floor_px": 0.012,
+    "largest_tail_separating_axis_gap_px_and_tick": [
+      -0.544,
+      0.0
+    ]
+  }
+}

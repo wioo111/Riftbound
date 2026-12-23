@@ -1,0 +1,22 @@
+{
+  "hashes": {
+    "geo/wraith.geo.json": "36dc566c2fc98bb45f8083035924109f07ff4cd18d077305ee3d9fb6669e17ac",
+    "animations/wraith.animation.json": "13f87cbae1b2834b58984e27e886a0fbea1d1c84b442d25bb7d2d688b6a6fb54",
+    "textures/entity/wraith.png": "6b4e86a203a8fed99c1572be4498b070c6fa9e8545ed55fa144781e62a7f5e3b",
+    "textures/entity/wraith_mist.png": "c8d9283f953134c3b9c9b0856bbf041f394557691525dac9f45726a6d0edb113",
+    "sounds/wild/wraith/drift.ogg": "2da807108688f7ed3cc0229175cf5367d2b1d0ba00b240e41608bd3b9eb66fc6",
+    "sounds/wild/wraith/manifest.ogg": "b35146d2c5767c1f0af8145ba017b3f5ef2c9e785e727d4c35b7031ba611dbd0"
+  },
+  "tail_alpha": [
+    163,
+    116,
+    81,
+    52,
+    29
+  ],
+  "body_without_limbs": true,
+  "variant_alpha_same": true,
+  "bones": 15,
+  "clips": 7,
+  "audio": 2
+}
