@@ -1,0 +1,1 @@
+{"file": "aa3362c3-eb8c-4694-adcd-04276c5f0a6a.dat", "player_uuid": [-1439472957, -343128428, -1379072985, 1818167914], "playerGameType": 0, "dimension": "minecraft:overworld", "position": [-125394.5, 135.0, 21715.5], "record": {"Slot": 8, "id": "riftstrata:record_snowline", "Count": 1}}

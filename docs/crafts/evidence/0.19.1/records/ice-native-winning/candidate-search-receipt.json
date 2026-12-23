@@ -1,0 +1,20 @@
+{
+  "package": "a0eb564ab5e5f2636f559e4c88e92bb7cf9761ab69c702d05767c543a42cf2e4",
+  "observer": "d1f3ef330eb948c69337ee9bae90d9d7822a94136b86f7b02c41e6f049a85146",
+  "seed": -50119,
+  "pulse_observer": null,
+  "eco_observer": null,
+  "warm": {
+    "label": "warm",
+    "records": [
+      "BRUSH288_NATIVE_PASS ice mode=full loot={Count:1b,id:\"riftstrata:silverlight_arrow\"} drop=1 inventory=0 age=94",
+      "DISC289_PREDICT_CONTROL world=-50119 chest=5437, 0, 3648 lootSeed=2351166111727656350 seq=37:4 prize=false",
+      "DISC289_PREDICT_CONTROL world=2066779 chest=-14048, 0, 11652 lootSeed=-2966314285399456073 seq=37:4 prize=false",
+      "DISC289_PREDICT_CONTROL world=12001 chest=53969, 0, 53968 lootSeed=-4567778559370149396 seq=37:4 prize=false",
+      "DISC289_PREDICT_CONTROL world=735 chest=-66930, 0, 160 lootSeed=8930904326942221572 seq=37:4 prize=false",
+      "DISC289_CROSS_CANDIDATE seed=735 index=30048 x=-125408 z=21712 box=BoundingBox{minX=-125403, minY=134, minZ=21714, maxX=-125393, maxY=139, maxZ=21719} predictedSeed=8155967325075832841 predictedChestXZ=-125395,21716 guaranteedLootTablePrediction=true"
+    ],
+    "exit": 0,
+    "log_sha": "3f22225f5f58602bf09c2d51b8f48d5b3806085641fe3c359d92117a7573e348"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "package": "a0eb564ab5e5f2636f559e4c88e92bb7cf9761ab69c702d05767c543a42cf2e4",
+  "observer": "d1f3ef330eb948c69337ee9bae90d9d7822a94136b86f7b02c41e6f049a85146",
+  "seed": 735,
+  "pulse_observer": null,
+  "eco_observer": null,
+  "warm": {
+    "label": "warm",
+    "records": [
+      "[17:03:13] [Server thread/INFO] [minecraft/MinecraftServer]: -125395, 135, 21716 has the following block data: {LootTable: \"riftstrata:chests/crafts/ice_temple_record\", x: -125395, y: 135, z: 21716, id: \"minecraft:barrel\", LootTableSeed: 8155967325075832841L}",
+      "DISC289_NATURAL_START dimension=minecraft:overworld structure=riftstrata:shallow_ice_temple chunk=-7838,1357 pieces=1",
+      "DISC289_SCAN dimension=minecraft:overworld origin=-125408, 100, 21712 loaded=25 candidates=1 authentic=[riftstrata:shallow_ice_temple]",
+      "DISC289_UNOPENED dimension=minecraft:overworld table=riftstrata:chests/crafts/ice_temple_record seed=8155967325075832841 pos=-125395, 135, 21716 approaches=1 survival=true",
+      "DISC289_OPENED record_snowline pos=-125395, 135, 21716 action=CONSUME menu=net.minecraft.world.inventory.ChestMenu slot=20 transfer=true seed=8155967325075832841",
+      "DISC289_DONE finds=1",
+      "[17:03:14] [Server thread/INFO] [minecraft/MinecraftServer]: -125395, 135, 21716 has the following block data: {x: -125395, y: 135, Items: [{Slot: 0b, id: \"minecraft:coal\", Count: 1b}, {Slot: 1b, id: \"minecraft:apple\", Count: 1b}, {Slot: 7b, id: \"minecraft:golden_apple\", Count: 1b}, {Slot: 12b, id: \"minecraft:gold_nugget\", Count: 1b}, {Slot: 16b, id: \"minecraft:gold_nugget\", Count: 1b}, {Slot: 21b, id: \"minecraft:rotten_flesh\", Count: 1b}, {Slot: 23b, id: \"minecraft:coal\", Count: 1b}], z: 21716, id: \"minecraft:barrel\"}"
+    ],
+    "exit": 0,
+    "log_sha": "445c6f5a31839e1b79b1215087a4cb5a9ed2fd6a71881af6435984325a967416"
+  },
+  "cold": {
+    "label": "cold",
+    "records": [
+      "[17:04:46] [Server thread/INFO] [minecraft/MinecraftServer]: -125395, 135, 21716 has the following block data: {x: -125395, y: 135, Items: [{Slot: 0b, id: \"minecraft:coal\", Count: 1b}, {Slot: 1b, id: \"minecraft:apple\", Count: 1b}, {Slot: 7b, id: \"minecraft:golden_apple\", Count: 1b}, {Slot: 12b, id: \"minecraft:gold_nugget\", Count: 1b}, {Slot: 16b, id: \"minecraft:gold_nugget\", Count: 1b}, {Slot: 21b, id: \"minecraft:rotten_flesh\", Count: 1b}, {Slot: 23b, id: \"minecraft:coal\", Count: 1b}], z: 21716, id: \"minecraft:barrel\"}",
+      "[17:04:47] [Server thread/INFO] [minecraft/MinecraftServer]: -125395, 135, 21716 has the following block data: {x: -125395, y: 135, Items: [{Slot: 0b, id: \"minecraft:coal\", Count: 1b}, {Slot: 1b, id: \"minecraft:apple\", Count: 1b}, {Slot: 7b, id: \"minecraft:golden_apple\", Count: 1b}, {Slot: 12b, id: \"minecraft:gold_nugget\", Count: 1b}, {Slot: 16b, id: \"minecraft:gold_nugget\", Count: 1b}, {Slot: 21b, id: \"minecraft:rotten_flesh\", Count: 1b}, {Slot: 23b, id: \"minecraft:coal\", Count: 1b}], z: 21716, id: \"minecraft:barrel\"}",
+      "COLD: no original loot table, no record in natural barrel, scan finds=0"
+    ],
+    "exit": 0,
+    "log_sha": "d8e0603b66569bced8d99140badef1c349bd0211c3cb20dfbd39d5470f031d71"
+  }
+}
