@@ -2,7 +2,6 @@ package dev.riftstrata.world.landforms;
 
 import static dev.riftstrata.world.landforms.UndergroundLakeMask.*;
 import java.util.HashSet;
-import java.util.Map;
 import java.util.Set;
 
 final class UndergroundLakeCheck {
@@ -19,6 +18,28 @@ final class UndergroundLakeCheck {
     private static void require(boolean fact,String label) {
         checked++;
         if(!fact) throw new AssertionError(label);
+    }
+
+    // Exercise every actual read performed by fits, including faces above/around
+    // the carved volume and the untouched external throat, after the same turn
+    // the feature applies to production coordinates.
+    private static Set<Cell> rotatedReadFootprint(Terrain base,int facing) {
+        var read=new HashSet<Cell>();
+        var bound=-7*16;
+        var terrain=new Terrain() {
+            private void seen(Cell local) {
+                Cell p=turn(local,facing);
+                require(p.x()>0 && p.x()<15 && p.z()>0 && p.z()<15,"turned read stays inside natural chunk");
+                require(((bound+p.x())>>4)==-7&&((bound+p.z())>>4)==-7,"negative-world chunk containment");
+                require(p.y()>=-1&&p.y()<=4,"read within guarded vertical band");
+                read.add(p);
+            }
+            public boolean dryAir(Cell p){seen(p);return base.dryAir(p);}
+            public boolean rock(Cell p){seen(p);return base.rock(p);}
+            public boolean canWrite(Cell p){seen(p);return base.canWrite(p);}
+        };
+        require(fits(terrain),"all actual production mask checks pass for each facing");
+        return read;
     }
 
     public static void main(String[] args) {
@@ -56,12 +77,18 @@ final class UndergroundLakeCheck {
             require(writes.get(new Cell(c.x(),1,c.z()))==Kind.AIR
                 && writes.get(new Cell(c.x(),2,c.z()))==Kind.AIR,"two high bypass");
         }
+        var stock=rotatedReadFootprint(original,0);
+        require(stock.contains(new Cell(7,0,13))&&stock.contains(new Cell(8,2,13)),"outer untouched mouth checked");
         for(int facing=0;facing<4;facing++) {
             Set<Cell> seen=new HashSet<>();
             for(var w:WRITES) {
                 Cell c=turn(w.cell(),facing);
                 require(c.x()>0 && c.x()<15 && c.z()>0 && c.z()<15 && seen.add(c),"rotated write in its chunk only");
             }
+            Set<Cell> turned=new HashSet<>();
+            for(Cell c:stock)turned.add(turn(c,facing));
+            require(turned.equals(rotatedReadFootprint(original,facing)),"rotation preserves full read footprint");
+            require(turned.containsAll(seen),"every write preflighted in same footprint");
         }
         System.out.println("Underground lake: "+checked+" checks; "+WRITES.size()+" maximum writes; 15 water sources.");
     }

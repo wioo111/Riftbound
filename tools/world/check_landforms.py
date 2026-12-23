@@ -1,58 +1,79 @@
-"""Static resource contract and modeled water containment; does not replace Forge tests."""
-from pathlib import Path
+"""Validate the shipped #61 resource chains; these checks do not generate Minecraft chunks."""
+from argparse import ArgumentParser
 import json
+from pathlib import Path
+import shutil
+import subprocess
+import tempfile
 
-root = Path(__file__).resolve().parents[2] / "src/main/resources/data/riftstrata"
-for name in ("crystal_cavern",):
-    configured = json.loads((root / "worldgen/configured_feature" / (name + ".json")).read_text())
-    placed = json.loads((root / "worldgen/placed_feature" / (name + ".json")).read_text())
-    modifier = json.loads((root / "forge/biome_modifier" / (name + ".json")).read_text())
-    assert configured == {"type": "riftstrata:" + name, "config": {}}
-    assert placed["feature"] == modifier["features"] == configured["type"]
-    assert modifier["step"] == "underground_decoration"
-    assert placed["placement"][-1]["type"] == "minecraft:biome"
-for rotate in (
-    lambda x,z:(x,z), lambda x,z:(15-z,x), lambda x,z:(15-x,15-z), lambda x,z:(z,15-x)
-):
-    inspected = {(*rotate(x,z),y) for x in range(1,15) for z in range(1,12) for y in range(-3,7)}
-    sources = {(*rotate(x,z),y) for x in range(5,11) for z in range(4,9) for y in (-2,-1)}
-    sources.remove((*rotate(8,8),-1))  # the calcite exit step replaces water
-    assert len(sources) == 59
-    for x,z,y in sources:
-        for dx,dz,dy in ((1,0,0),(-1,0,0),(0,1,0),(0,-1,0),(0,0,-1)):
-            assert (x+dx,z+dz,y+dy) in inspected  # original stone wherever it is not a source
-    assert all(1 <= x <= 14 and 1 <= z <= 14 for x,z,_ in inspected)
-print("PASS: two natural feature data chains, four bounded rotations and 59-source basin shell.")
+# id: active stage, stock rarity, exact native placement sequence
+R='minecraft:rarity_filter'
+I='minecraft:in_square'
+H='minecraft:heightmap'
+Y='minecraft:height_range'
+B='minecraft:biome'
+CHAINS={
+ 'ancient_grove':('strongholds',20,(R,I,H,B)),
+ 'cave_cascade':('top_layer_modification',4,(R,)),
+ 'crystal_cavern':('underground_decoration',4,(R,Y,B)),
+ 'floating_rocks':('surface_structures',32,(R,I,H,B)),
+ 'fluorescent_forest':('vegetal_decoration',14,(R,I,H,B)),
+ 'glacier_cave':('underground_decoration',9,(R,I,Y,B)),
+ 'glacier_grotto':('top_layer_modification',9,(R,'riftstrata:glacier_inset',Y,B)),
+ 'hydrothermal_vents':('raw_generation',12,(R,I,H,B)),
+ 'obsidian_rift':('surface_structures',16,(R,I,H,B)),
+ 'underground_lake':('underground_decoration',6,(R,Y,B)),
+}
+Y_BANDS={'crystal_cavern':(-45,17),'glacier_cave':(-42,34),'glacier_grotto':(-42,34),'underground_lake':(-40,12)}
 
-def cavity(x, y, z):
-    if y < 1 or x < 2 or x > 13 or z < 2:
-        return False
-    if z == 11:
-        return 7 <= x <= 8 and y <= 3
-    return z <= 10 and y <= (3 if x in (2, 13) or z in (2, 10) else 5)
+def verify(root):
+ def get(kind,name):
+    p=root/kind/(name+'.json')
+    return json.loads(p.read_text(encoding='utf8'))
+ for name,(stage,rarity,steps) in CHAINS.items():
+    key='riftstrata:'+name
+    cfg=get('worldgen/configured_feature',name)
+    placed=get('worldgen/placed_feature',name)
+    modifier=get('forge/biome_modifier',name)
+    assert cfg=={'type':key,'config':{}},(name,cfg)
+    assert placed['feature']==key,(name,placed)
+    assert tuple(p['type'] for p in placed['placement'])==steps,(name,placed)
+    assert placed['placement'][0]=={'type':R,'chance':rarity},(name,placed)
+    if name=='cave_cascade':
+        # The production biome modifier deliberately appends late with its own
+        # pinned holder handoff; do not infer placement from Forge add_features.
+        assert modifier=={'type':'riftstrata:cave_cascade_late','feature':key},modifier
+    else:
+        assert (modifier['type'],modifier['step'],modifier['features'])==('forge:add_features',stage,key),(name,modifier)
+        assert isinstance(modifier['biomes'],(list,str)) and modifier['biomes'],(name,modifier)
+    if name in Y_BANDS:
+        h=next(p['height'] for p in placed['placement'] if p['type']==Y)
+        assert (h['min_inclusive']['absolute'],h['max_inclusive']['absolute'])==Y_BANDS[name],(name,h)
+    print(f'PASS {name}: {stage}, rarity 1/{rarity}, exact placement chain')
+ print('PASS: 10 current data chains, including the two Glacier paths and late Cascade. No natural generation or lake geometry asserted.')
 
-adj = ((1,0,0),(-1,0,0),(0,1,0),(0,-1,0),(0,0,1),(0,0,-1))
-cut = {(x,y,z) for x in range(1,15) for y in range(1,7) for z in range(1,13) if cavity(x,y,z)}
-floor = {(x,0,z) for x,y,z in cut if y == 1}
-wall = cut | {(x+a,y+b,z+c) for x,y,z in cut for a,b,c in adj}
-assert floor <= wall and len(cut) == 470 and len(floor) == 110
-core_lake = {(x,z) for x in range(5,11) for z in range(4,9)}
-outer_lake = core_lake | {(x+a,z+c) for x,z in core_lake for a,b,c in adj if b == 0}
-basin = {(x,y,z) for x,z in outer_lake for y in range(-3,1)}
-assert len(basin) == 208
-for x,z in core_lake:
-    for y in (-2,-1):
-        assert {(x+a,y+b,z+c) for a,b,c in adj if b <= 0} <= basin
-assert (1,6,1) not in wall | basin  # old unnecessary outer corner
-assert {(x,y,12) for x in (7,8) for y in (1,2,3)} <= wall
-assert all(1 <= x <= 14 and 1 <= z <= 14 and -3 <= y <= 6 for x,y,z in wall | basin)
-assert len(wall) + len(basin) + 12 == 1070  # maximum incl. four mouth-floor/eight own air cells
-print("PASS: exact-mask corner relief, mouth shell, chunk bounds, and watertight basin model (not native worldgen).")
+def geometry(repo, javac):
+    executable=shutil.which(javac)
+    if executable is None:raise RuntimeError(f'No Java 17 compiler found: {javac}')
+    java=str(Path(executable).resolve().with_name('java'))
+    folder=repo/'src/main/java/dev/riftstrata/world/landforms'
+    sources=(folder/'UndergroundLakeMask.java',folder/'CrystalRoomShape.java',
+             repo/'tools/tests/UndergroundLakeCheck.java',repo/'tools/world/CrystalRoomShapeTest.java')
+    # These fixtures compile only the production masks and pure Java tests:
+    # no Forge runtime, game process, save, or command placement.
+    with tempfile.TemporaryDirectory(prefix='riftstrata-landforms-geometry-') as build:
+        subprocess.run([executable,'-J-XX:-UsePerfData','-J-XX:ActiveProcessorCount=1','-J-Xmx160m',
+                        '--release','17','-d',build,*(str(s) for s in sources)],check=True)
+        for cls in ('UndergroundLakeCheck','CrystalRoomShapeTest'):
+            subprocess.run([java,'-XX:-UsePerfData','-XX:ActiveProcessorCount=1','-Xmx160m','-cp',build,
+                            'dev.riftstrata.world.landforms.'+cls],check=True)
 
-for start in range(-45, 18):
-    scan = {-45 + (start + 45 + dy) % 63 for dy in range(63)}
-    assert scan == set(range(-45, 18))
-assert 63 * 4 == 252 and 3 * (len(wall)) + 252 * 12 == 5574
-for part in ("worldgen/configured_feature", "worldgen/placed_feature", "forge/biome_modifier"):
-    assert not (root / part / "underground_lake.json").exists()
-print("PASS: crystal-only active chain, all 63 vertical candidates visited once, three bounded full mask trials.")
+if __name__=='__main__':
+    p=ArgumentParser(description=__doc__)
+    p.add_argument('--repo-root',type=Path,default=Path(__file__).resolve().parents[2])
+    p.add_argument('--data-root',type=Path)
+    p.add_argument('--geometry',action='store_true',help='also run the actual Java masks and geometry fixtures')
+    p.add_argument('--javac',default='javac')
+    args=p.parse_args()
+    verify(args.data_root or args.repo_root/'src/main/resources/data/riftstrata')
+    if args.geometry:geometry(args.repo_root,args.javac)
