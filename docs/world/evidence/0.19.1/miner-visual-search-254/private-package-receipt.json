@@ -1,0 +1,14 @@
+{
+  "base_sha256": "d1955943804f2461ccd581ee76e70ba6b21b3ecf117b09254414c41569f514a0",
+  "candidate_sha256": "8996cd4e89aa82c87181faddb5c1da716ba75b38d95cb57eec41e4002601ff05",
+  "observer_sha256": "e4de33ca94eb2e73bdebeda8328d852944777788de760231bdc4b374e80e0a09",
+  "exact_diff": [
+    "dev/riftstrata/world/stealth/InvestigateSoundGoal$1.class",
+    "dev/riftstrata/world/stealth/InvestigateSoundGoal$LastSeen.class",
+    "dev/riftstrata/world/stealth/InvestigateSoundGoal.class",
+    "dev/riftstrata/world/stealth/SoundMemory$Category.class",
+    "dev/riftstrata/world/wildlife/SilentMiner$MiningGoal.class",
+    "dev/riftstrata/world/wildlife/SilentMiner.class"
+  ],
+  "runtime_launched": false
+}

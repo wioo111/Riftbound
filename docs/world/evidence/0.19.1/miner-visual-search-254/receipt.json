@@ -1,0 +1,16 @@
+{
+  "source_commit": "97db2e99",
+  "base": "d1955943804f2461ccd581ee76e70ba6b21b3ecf117b09254414c41569f514a0",
+  "candidate": "8996cd4e89aa82c87181faddb5c1da716ba75b38d95cb57eec41e4002601ff05",
+  "observer": "e4de33ca94eb2e73bdebeda8328d852944777788de760231bdc4b374e80e0a09",
+  "native_checks_each": 18,
+  "exit_each": 0,
+  "source_files_verified_against_baseline": 3,
+  "sha256": {
+    "A-native.log": "72e979d0b7bfd2b39faf93b11638b836c320d8bcbbc638e06937d6718ca5d82e",
+    "B-native.log": "cfd6d8a7b85a9d51ed01baa16fc6eb4e1e2c6c1ae89c033884f7fb7ae315c0cb",
+    "Stealth254.java": "6c64724b7d02b85a7a0f4eebd6a3cf12cbf4333ea330064268afef6ebeffea3a",
+    "private-package-receipt.json": "5e436d2cc0ea7b3cf25c7bc93133b40fe78aeaabee206c64a832abe98325bfcb",
+    "runner.py": "8a12eb36ae079d40e0a3e7f3b319092731d6a9310e5e76a9bae43727e7516004"
+  }
+}
