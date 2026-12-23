@@ -1,0 +1,272 @@
+[
+  {
+    "name": "production.patch",
+    "originalSHA256": "7baba5bd4333757fb3f46b336a145e0f6cb651985b6859024ab074a0b1810b9e",
+    "archiveSHA256": "7baba5bd4333757fb3f46b336a145e0f6cb651985b6859024ab074a0b1810b9e",
+    "workspacePathRedaction": false
+  },
+  {
+    "name": "RespiteWindow.java",
+    "originalSHA256": "20876b31a4c16dd2dd3053bacbab8e006e318ee255f5f8d699149fbd280f1f17",
+    "archiveSHA256": "20876b31a4c16dd2dd3053bacbab8e006e318ee255f5f8d699149fbd280f1f17",
+    "workspacePathRedaction": false
+  },
+  {
+    "name": "RespiteOverlapProbe.java",
+    "originalSHA256": "a60da1bc68b2f87b597f21d605774f4978358c6dc22d968f5c09e442fc97ac58",
+    "archiveSHA256": "a60da1bc68b2f87b597f21d605774f4978358c6dc22d968f5c09e442fc97ac58",
+    "workspacePathRedaction": false
+  },
+  {
+    "name": "static-receipt.json",
+    "originalSHA256": "aaad67a08648fdab6227d03968479bdf327b316fcaac70fd6d9d10e8f671fa36",
+    "archiveSHA256": "aaad67a08648fdab6227d03968479bdf327b316fcaac70fd6d9d10e8f671fa36",
+    "workspacePathRedaction": false
+  },
+  {
+    "name": "check_discrete.py",
+    "originalSHA256": "e18f3f53c0d0538b0232eefb24a1bfc620ea99adcc58806a7ac281e98097c4fa",
+    "archiveSHA256": "e18f3f53c0d0538b0232eefb24a1bfc620ea99adcc58806a7ac281e98097c4fa",
+    "workspacePathRedaction": false
+  },
+  {
+    "name": "build-candidate.sh",
+    "originalSHA256": "8acb270d1825a61dd71b5d257c94b97918664bce6993f5bedc79e5cfc19e239f",
+    "archiveSHA256": "8acb270d1825a61dd71b5d257c94b97918664bce6993f5bedc79e5cfc19e239f",
+    "workspacePathRedaction": false
+  },
+  {
+    "name": "unit-A.log",
+    "originalSHA256": "4512cd0afef206ddd02364210142ba70b5290bf0c198e63744d077662f861b06",
+    "archiveSHA256": "4512cd0afef206ddd02364210142ba70b5290bf0c198e63744d077662f861b06",
+    "workspacePathRedaction": false
+  },
+  {
+    "name": "unit-B.log",
+    "originalSHA256": "1222987b9cf08fbb3709d476ffbd0da7aba4cd34aa31ae10800acc1710b3202d",
+    "archiveSHA256": "1222987b9cf08fbb3709d476ffbd0da7aba4cd34aa31ae10800acc1710b3202d",
+    "workspacePathRedaction": false
+  },
+  {
+    "name": "manifest.json",
+    "originalSHA256": "e397b59978a3fc328619cc73c44b88761a0a70fef6ff061074f6a58e2b9ebf56",
+    "archiveSHA256": "8e87554e13d84d70c8fb4550694dd05877579bdf2f861857f7a5b22d8efc3116",
+    "workspacePathRedaction": true
+  },
+  {
+    "name": "A-warm/receipt.json",
+    "originalSHA256": "64ab54e42333ec7a802e762a42bf879721d5c1f71f98cf23abb3be555cb1cd70",
+    "archiveSHA256": "64ab54e42333ec7a802e762a42bf879721d5c1f71f98cf23abb3be555cb1cd70",
+    "workspacePathRedaction": false
+  },
+  {
+    "name": "A-warm/runtime.log",
+    "originalSHA256": "c5f954efc1d6ebf8c815e0c26e0a140f626571c22e5e757c451b6523669296ba",
+    "archiveSHA256": "042c806d09edb14df9a9e0bdd76eecd9e13f11494a114136de126cd40cc72191",
+    "workspacePathRedaction": true
+  },
+  {
+    "name": "A-warm/world-archive.json",
+    "originalSHA256": "c235d502e529a9436f3b79bf53930b0569cfa4950aff22a3eba40835a872071e",
+    "archiveSHA256": "a5c722cd9c5b7c9a4540ac6178fb1c3edacbe1dd14f277ba4cb8c58ded72fff4",
+    "workspacePathRedaction": true
+  },
+  {
+    "name": "A-warm/Respite67Synthetic.sealed.tar.gz",
+    "originalSHA256": "8be4d9143c55b960f5536b0a7ee180205069967cf04a8b0e62138914efac1239",
+    "archiveSHA256": null,
+    "privateRecoverableWorldArchive": true
+  },
+  {
+    "name": "r2/B-warm/receipt.json",
+    "originalSHA256": "d49e2ddff29304a4b5c367c62e5c0bf9212b8af545997e5708dd9123a4716952",
+    "archiveSHA256": "d49e2ddff29304a4b5c367c62e5c0bf9212b8af545997e5708dd9123a4716952",
+    "workspacePathRedaction": false
+  },
+  {
+    "name": "r2/B-warm/runtime.log",
+    "originalSHA256": "e8777f96ae3e2789caf08ca3b9c70069ef1dccb635e09c6b0e8d58cd0c4b7980",
+    "archiveSHA256": "0bc0f66e553b2654981c33bb4cb65aa8e61a13e2094efc8ccde50d86061b5822",
+    "workspacePathRedaction": true
+  },
+  {
+    "name": "r2/B-warm/world-archive.json",
+    "originalSHA256": "bde3371e524deb0ab51d1146dd98b705c74e2aa84d58cb79fd1bfb9e82ce6c95",
+    "archiveSHA256": "3a5755c92be565e1cf016d93522abe88dd432ad98fcd3ac075b2260a1763b76b",
+    "workspacePathRedaction": true
+  },
+  {
+    "name": "r2/B-warm/Respite67Synthetic.sealed.tar.gz",
+    "originalSHA256": "01007d3f2e8abfaac5dd3562a750fcaa127ec2e16197fb794d3fb5d65b11a003",
+    "archiveSHA256": null,
+    "privateRecoverableWorldArchive": true
+  },
+  {
+    "name": "r2/RespiteNative.java",
+    "originalSHA256": "ae29e75a5aa43357e316a2524cd23d055ea9be4965891b479f02628f776e08ec",
+    "archiveSHA256": "ae29e75a5aa43357e316a2524cd23d055ea9be4965891b479f02628f776e08ec",
+    "workspacePathRedaction": false
+  },
+  {
+    "name": "r2/build-observer.sh",
+    "originalSHA256": "f03b1f0a0f86fb752818e52a20e3a217193bee992d8ef1858e9ddadce0d42332",
+    "archiveSHA256": "f03b1f0a0f86fb752818e52a20e3a217193bee992d8ef1858e9ddadce0d42332",
+    "workspacePathRedaction": false
+  },
+  {
+    "name": "r2/run.py",
+    "originalSHA256": "1af5d2e4216a24f8789bdea494d4121d830b76123e5dc5b0941f5940ff44ed67",
+    "archiveSHA256": "1af5d2e4216a24f8789bdea494d4121d830b76123e5dc5b0941f5940ff44ed67",
+    "workspacePathRedaction": false
+  },
+  {
+    "name": "r2/manifest.json",
+    "originalSHA256": "eda1522e96ce6614f553c004adbf080b25edbd096f351e528229e444e1f5bd18",
+    "archiveSHA256": "047062f0b13fd81f7355c3d5b26f2187cfd323d33fb9c4a6b3424e5d897af027",
+    "workspacePathRedaction": true
+  },
+  {
+    "name": "r2/A-warm/receipt.json",
+    "originalSHA256": "2e4169349b5c433cee7dd431a438faeec62f161183320f3cc6aa0060294cf74d",
+    "archiveSHA256": "2e4169349b5c433cee7dd431a438faeec62f161183320f3cc6aa0060294cf74d",
+    "workspacePathRedaction": false
+  },
+  {
+    "name": "r2/A-warm/runtime.log",
+    "originalSHA256": "fc760b5fccce67f31bf62b1730eac67d0b492e4367c04041c47290d9a5ebf794",
+    "archiveSHA256": "402c2852d52045941ab3833ed00ee338aa9002694f49b8915178f0a320e1c846",
+    "workspacePathRedaction": true
+  },
+  {
+    "name": "r2/A-warm/cold.json",
+    "originalSHA256": "9b2bb592ac24454a8a07e047e44c11767ddb2356ce3de80a95151650b08e498e",
+    "archiveSHA256": "9b2bb592ac24454a8a07e047e44c11767ddb2356ce3de80a95151650b08e498e",
+    "workspacePathRedaction": false
+  },
+  {
+    "name": "r2/A-warm/world-archive.json",
+    "originalSHA256": "da705e495eb19ec1e40fdc2b8bb8797f985fc529ccb03131a1342b2da8ed9e4d",
+    "archiveSHA256": "57e875298dbbf6972396ebc71b8b7fcb241e3d755a62930aa04efd053a8d59fa",
+    "workspacePathRedaction": true
+  },
+  {
+    "name": "r2/A-warm/Respite67Synthetic.sealed.tar.gz",
+    "originalSHA256": "218bb193e32dfc34b14373b9f7fe33bdefccec80960d250379b98f25174c8cdb",
+    "archiveSHA256": null,
+    "privateRecoverableWorldArchive": true
+  },
+  {
+    "name": "r2/A-cold/receipt.json",
+    "originalSHA256": "2e4abcff0b05132e62fd40b0273ebf4ce60e975781c56c0646742d42f919f92b",
+    "archiveSHA256": "2e4abcff0b05132e62fd40b0273ebf4ce60e975781c56c0646742d42f919f92b",
+    "workspacePathRedaction": false
+  },
+  {
+    "name": "r2/A-cold/runtime.log",
+    "originalSHA256": "aaaa26719e39c8eef39ef6dde300f9e60b5de9fe91b12e8f3059b572e96f4935",
+    "archiveSHA256": "b0d7bce5ffdcb638f68e14cc926b9e3c0bf1d17765f7e7ceae885ccba288950d",
+    "workspacePathRedaction": true
+  },
+  {
+    "name": "r2/A-cold/cold.json",
+    "originalSHA256": "beeffd8e21076c1ebcee1a4f772ee9ea78597b3cd516788e3971afdd103b248f",
+    "archiveSHA256": "beeffd8e21076c1ebcee1a4f772ee9ea78597b3cd516788e3971afdd103b248f",
+    "workspacePathRedaction": false
+  },
+  {
+    "name": "r2/A-cold/world-archive.json",
+    "originalSHA256": "7dfd8f2b00543fc0bb435a18ace072de36a56ec608873d1c183f20bf4cb31007",
+    "archiveSHA256": "9bcb921ca1e605cd84500a2d091434a53e97aeb1ef7c5a0671654f14c7c7a5af",
+    "workspacePathRedaction": true
+  },
+  {
+    "name": "r2/A-cold/Respite67Synthetic.sealed.tar.gz",
+    "originalSHA256": "d9a92102559d342ec36852f2c5e14bcdadf3e6965b5616519447bd710c4fe5af",
+    "archiveSHA256": null,
+    "privateRecoverableWorldArchive": true
+  },
+  {
+    "name": "r3/RespiteNative.java",
+    "originalSHA256": "99897de885cc31c4103092dcae4715f3b0f6d8f8cc87fa7a46ccfcbf0210898c",
+    "archiveSHA256": "99897de885cc31c4103092dcae4715f3b0f6d8f8cc87fa7a46ccfcbf0210898c",
+    "workspacePathRedaction": false
+  },
+  {
+    "name": "r3/build-observer.sh",
+    "originalSHA256": "f03b1f0a0f86fb752818e52a20e3a217193bee992d8ef1858e9ddadce0d42332",
+    "archiveSHA256": "f03b1f0a0f86fb752818e52a20e3a217193bee992d8ef1858e9ddadce0d42332",
+    "workspacePathRedaction": false
+  },
+  {
+    "name": "r3/run.py",
+    "originalSHA256": "1af5d2e4216a24f8789bdea494d4121d830b76123e5dc5b0941f5940ff44ed67",
+    "archiveSHA256": "1af5d2e4216a24f8789bdea494d4121d830b76123e5dc5b0941f5940ff44ed67",
+    "workspacePathRedaction": false
+  },
+  {
+    "name": "r3/manifest.json",
+    "originalSHA256": "9f9b95c1e10330424c42ff9bad017e61a02dd412794a2bc2ac1ecfa91826acd1",
+    "archiveSHA256": "ca2859bcc2557f837979a209a36322034dfa49202d5a4fd2ecc89aaec4a738ea",
+    "workspacePathRedaction": true
+  },
+  {
+    "name": "r3/B-warm/receipt.json",
+    "originalSHA256": "38876e0f97d3f0f51947671c8c292ff4f8f6507f839b4843d441f6ec55f3eb07",
+    "archiveSHA256": "38876e0f97d3f0f51947671c8c292ff4f8f6507f839b4843d441f6ec55f3eb07",
+    "workspacePathRedaction": false
+  },
+  {
+    "name": "r3/B-warm/runtime.log",
+    "originalSHA256": "12d416aa6f9224b267918c0362ac059fa3b52557bf54c3315ae767f95fd88a7e",
+    "archiveSHA256": "4f7832f2444dadbbf23655b6e48efb9bb876d3a10609bfe6530c66a2c2f7d2e4",
+    "workspacePathRedaction": true
+  },
+  {
+    "name": "r3/B-warm/cold.json",
+    "originalSHA256": "08cad421563857cebb31fb2bf5d633b61327d580ce96282c150a76a7aedbb58b",
+    "archiveSHA256": "08cad421563857cebb31fb2bf5d633b61327d580ce96282c150a76a7aedbb58b",
+    "workspacePathRedaction": false
+  },
+  {
+    "name": "r3/B-warm/world-archive.json",
+    "originalSHA256": "cf96a3e81328bf57f008615215d516e0a107e3733accba511f27c419f1e5ccea",
+    "archiveSHA256": "b8f615c1843c706ec23c6192d08aa3ddafb3bd072afc05423ea497caf51be495",
+    "workspacePathRedaction": true
+  },
+  {
+    "name": "r3/B-warm/Respite67Synthetic.sealed.tar.gz",
+    "originalSHA256": "148822928a798f05e2806ae564644f6e5d1d64593b00ff121bd0dcf2ea048b54",
+    "archiveSHA256": null,
+    "privateRecoverableWorldArchive": true
+  },
+  {
+    "name": "r3/B-cold/receipt.json",
+    "originalSHA256": "c8b1c6ea099295f4f7e8e46f7710219ac44423b083cd09aafcadc3f2156647fa",
+    "archiveSHA256": "c8b1c6ea099295f4f7e8e46f7710219ac44423b083cd09aafcadc3f2156647fa",
+    "workspacePathRedaction": false
+  },
+  {
+    "name": "r3/B-cold/runtime.log",
+    "originalSHA256": "243342833c45b1fe6b9d6a2d71ad9d871000294959b77727cae218c018303987",
+    "archiveSHA256": "9af794d011001524853276bea8723acf1226efee718c78d7eda1bc9960d9a521",
+    "workspacePathRedaction": true
+  },
+  {
+    "name": "r3/B-cold/cold.json",
+    "originalSHA256": "979aaff2b713249c6bbdb48325fb6f47d12975e25b1c856f2bf59b202718b86f",
+    "archiveSHA256": "979aaff2b713249c6bbdb48325fb6f47d12975e25b1c856f2bf59b202718b86f",
+    "workspacePathRedaction": false
+  },
+  {
+    "name": "r3/B-cold/world-archive.json",
+    "originalSHA256": "df548f9e6ac042cbf5c08708f31ac2362b58c7da7140c4150333ab2eb054fa97",
+    "archiveSHA256": "f276bfce80896820fe6cb2f307439f2ec70fab6a0852200e831a90e0ff548b06",
+    "workspacePathRedaction": true
+  },
+  {
+    "name": "r3/B-cold/Respite67Synthetic.sealed.tar.gz",
+    "originalSHA256": "4ea04bff0f15850df1d42b0017bd15c8620e8b1efe46fe932f0cd1b9723b45ab",
+    "archiveSHA256": null,
+    "privateRecoverableWorldArchive": true
+  }
+]

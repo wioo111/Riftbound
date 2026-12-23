@@ -1,0 +1,10 @@
+{
+  "stock": "<DOT_CLOUD_WORKSPACE>/immersion-spec-20261224/qa-2d1551f1/PRIVATE-IMMERSION-2d1551f1-complete.jar",
+  "stock_sha": "6a4d6180292e2488b880e57905faf63200a3ce0f9a9d5fdfb120fae257e64c66",
+  "candidate": "<DOT_CLOUD_WORKSPACE>/qa-respite67-discrete-private/PRIVATE-Respite67Discrete-B.jar",
+  "candidate_sha": "d9cc5706231de4c21408cff0344829b8111b09bb72a0af041313bd098ae768a9",
+  "observer": "<DOT_CLOUD_WORKSPACE>/qa-respite67-discrete-private/NEVER-SHIP-respite67-native.jar",
+  "observer_sha": "aca181f151f013ada42274a55db50245dec617c597f36a8b2425d7f65c680910",
+  "patch_sha": "7baba5bd4333757fb3f46b336a145e0f6cb651985b6859024ab074a0b1810b9e",
+  "scope": "controlled flat lab / actual native root-death and event subscriber, not natural exploration or natural spawn frequency"
+}

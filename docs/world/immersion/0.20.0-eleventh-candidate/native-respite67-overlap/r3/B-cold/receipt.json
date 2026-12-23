@@ -1,0 +1,22 @@
+{
+  "arm": "B",
+  "phase": "cold",
+  "ids": [
+    "6476d3a0-af61-4b1d-bc58-a6bb4f1383cd",
+    "c5d8d513-84b1-48bd-be4f-0099a1fe33d3",
+    "e3607e54-0e26-4fc9-b343-7123011cb42e"
+  ],
+  "expiry": null,
+  "failure": null,
+  "exit": 0,
+  "eof": true,
+  "dims": [
+    "minecraft:overworld",
+    "minecraft:the_end",
+    "minecraft:the_nether",
+    "riftstrata:far_rift"
+  ],
+  "jar": "d9cc5706231de4c21408cff0344829b8111b09bb72a0af041313bd098ae768a9",
+  "observer": "3db5a23bee533aa2da4a8cfe3484dfc23a709916ecaf9332627dba535c63fda2",
+  "raw": "243342833c45b1fe6b9d6a2d71ad9d871000294959b77727cae218c018303987"
+}

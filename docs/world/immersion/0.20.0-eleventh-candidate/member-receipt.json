@@ -1,0 +1,13 @@
+{
+  "members": 2510,
+  "changed": {
+    "dev/riftstrata/world/echoes/RespiteWindow$Zone.class": "87a4f48f77acb41c1ef0d0cc31f63dbaf063d184619ce8236a3139afdfd4cf19",
+    "dev/riftstrata/world/echoes/RespiteWindow.class": "b0f9a5bc1c4ffea6a1cdf6981091ac9c175d4398d66eeea5a9d10f03bfdf2f61"
+  },
+  "added": [],
+  "removed": [],
+  "exact_all_member_match_native_B": true,
+  "zip_timestamps": "1980-01-01",
+  "jar_sha256": "a1ff7a0eaf2906b98ae41c277d770f479d1e3767b1a73c3049c6ae6d9a89271a",
+  "jar_bytes": 9113430
+}

@@ -1,0 +1,5 @@
+# Eleventh private 0.20.0 candidate
+
+Source 77c836e79cabb4de670245f7e5af6d0ef33047b392be8d8e5739bdb2c5243a62. Whole production Java17 compile / FART reobf / deterministic single complete JAR (one GeckoLib 4.8.6). 9,113,430 bytes, SHA256 a1ff7a0eaf2906b98ae41c277d770f479d1e3767b1a73c3049c6ae6d9a89271a. Mapped source jar SHA51664c947f075c3471ee0b35898a48b68173fb58a48b1eac645fd7fc3bedcaa3. 710 classes,1795 resources,2510 members with fixed 1980 timestamps and successful ZIP CRC. Only RespiteWindow and Zone class member bytes changed vs exact tenth, zero added/deleted; all 2510 members exactly match the private verified B. The different complete-archive hash reflects archive repack; production member bytes agree.
+
+The actual full offline static batch passed. Separate Moon check did not execute its Java compilation due to javac PATH absence; no new Moon pass asserted. All other class/resource member hashes are unchanged from tenth, whose pinned Moon checks and GUI smoke are previous evidence. Further independent live verification uses this exact eleventh candidate. See [actual native respite A/B](native-respite67-overlap/README.md).

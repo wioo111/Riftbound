@@ -1,0 +1,18 @@
+{
+  "arm": "A",
+  "phase": "warm",
+  "ids": [],
+  "expiry": null,
+  "failure": "AssertionError('RESPITE67_NATIVE HOLD java.lang.AssertionError: bounded capture stage 5 time=3306 messages=1 credited=2 checks=4 dead=1\\n')",
+  "exit": 0,
+  "eof": true,
+  "dims": [
+    "minecraft:overworld",
+    "minecraft:the_end",
+    "minecraft:the_nether",
+    "riftstrata:far_rift"
+  ],
+  "jar": "6a4d6180292e2488b880e57905faf63200a3ce0f9a9d5fdfb120fae257e64c66",
+  "observer": "aca181f151f013ada42274a55db50245dec617c597f36a8b2425d7f65c680910",
+  "raw": "c5f954efc1d6ebf8c815e0c26e0a140f626571c22e5e757c451b6523669296ba"
+}

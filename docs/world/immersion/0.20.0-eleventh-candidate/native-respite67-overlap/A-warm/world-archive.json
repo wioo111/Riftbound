@@ -1,0 +1,386 @@
+{
+  "source": "<DOT_CLOUD_WORKSPACE>/qa-respite67-discrete-private/A-warm/Respite67Synthetic",
+  "archive": "<DOT_CLOUD_WORKSPACE>/qa-respite67-discrete-private/A-warm/Respite67Synthetic.sealed.tar.gz",
+  "sha256": "8be4d9143c55b960f5536b0a7ee180205069967cf04a8b0e62138914efac1239",
+  "tree": {
+    "Respite67Synthetic": [
+      true,
+      493,
+      1000,
+      1000,
+      1798061585,
+      0,
+      null
+    ],
+    "Respite67Synthetic/DIM-1": [
+      true,
+      493,
+      1000,
+      1000,
+      1798061403,
+      0,
+      null
+    ],
+    "Respite67Synthetic/DIM-1/data": [
+      true,
+      493,
+      1000,
+      1000,
+      1798061585,
+      0,
+      null
+    ],
+    "Respite67Synthetic/DIM-1/data/capabilities.dat": [
+      false,
+      420,
+      1000,
+      1000,
+      1798061585,
+      48,
+      "9dad459b3f201df11aafab8f80ff8b27efcbd7332062fdccb74a9dc734c16b92"
+    ],
+    "Respite67Synthetic/DIM-1/data/raids.dat": [
+      false,
+      420,
+      1000,
+      1000,
+      1798061585,
+      90,
+      "b0d9ecd1ca493a795739d958d83d7454732d47ee0e093d30665cb55df42afd32"
+    ],
+    "Respite67Synthetic/DIM1": [
+      true,
+      493,
+      1000,
+      1000,
+      1798061403,
+      0,
+      null
+    ],
+    "Respite67Synthetic/DIM1/data": [
+      true,
+      493,
+      1000,
+      1000,
+      1798061585,
+      0,
+      null
+    ],
+    "Respite67Synthetic/DIM1/data/capabilities.dat": [
+      false,
+      420,
+      1000,
+      1000,
+      1798061585,
+      48,
+      "9dad459b3f201df11aafab8f80ff8b27efcbd7332062fdccb74a9dc734c16b92"
+    ],
+    "Respite67Synthetic/DIM1/data/raids_end.dat": [
+      false,
+      420,
+      1000,
+      1000,
+      1798061585,
+      90,
+      "b0d9ecd1ca493a795739d958d83d7454732d47ee0e093d30665cb55df42afd32"
+    ],
+    "Respite67Synthetic/advancements": [
+      true,
+      493,
+      1000,
+      1000,
+      1798061577,
+      0,
+      null
+    ],
+    "Respite67Synthetic/advancements/a472cf9d-dc31-48b3-ac1b-cc67944a0981.json": [
+      false,
+      420,
+      1000,
+      1000,
+      1798061577,
+      2377,
+      "64e5884f3c9d1961ac6f2f85610a492dafe49aab9fd4347c35ebd1e855a44608"
+    ],
+    "Respite67Synthetic/data": [
+      true,
+      493,
+      1000,
+      1000,
+      1798061580,
+      0,
+      null
+    ],
+    "Respite67Synthetic/data/capabilities.dat": [
+      false,
+      420,
+      1000,
+      1000,
+      1798061580,
+      48,
+      "9dad459b3f201df11aafab8f80ff8b27efcbd7332062fdccb74a9dc734c16b92"
+    ],
+    "Respite67Synthetic/data/raids.dat": [
+      false,
+      420,
+      1000,
+      1000,
+      1798061580,
+      90,
+      "b0d9ecd1ca493a795739d958d83d7454732d47ee0e093d30665cb55df42afd32"
+    ],
+    "Respite67Synthetic/data/riftstrata_blood_night.dat": [
+      false,
+      420,
+      1000,
+      1000,
+      1798061580,
+      88,
+      "44435d5fa5dab3f9e4e50c5f1d93e762e0a25620d09588561673411a02077a07"
+    ],
+    "Respite67Synthetic/data/riftstrata_underground_respite.dat": [
+      false,
+      420,
+      1000,
+      1000,
+      1798061580,
+      119,
+      "764b9cf2896673ee0658901d012d513630d5e32d1e4d8a7b8006e8b666d6f14a"
+    ],
+    "Respite67Synthetic/datapacks": [
+      true,
+      493,
+      1000,
+      1000,
+      1798061395,
+      0,
+      null
+    ],
+    "Respite67Synthetic/dimensions": [
+      true,
+      493,
+      1000,
+      1000,
+      1798061403,
+      0,
+      null
+    ],
+    "Respite67Synthetic/dimensions/riftstrata": [
+      true,
+      493,
+      1000,
+      1000,
+      1798061403,
+      0,
+      null
+    ],
+    "Respite67Synthetic/dimensions/riftstrata/far_rift": [
+      true,
+      493,
+      1000,
+      1000,
+      1798061403,
+      0,
+      null
+    ],
+    "Respite67Synthetic/dimensions/riftstrata/far_rift/data": [
+      true,
+      493,
+      1000,
+      1000,
+      1798061585,
+      0,
+      null
+    ],
+    "Respite67Synthetic/dimensions/riftstrata/far_rift/data/capabilities.dat": [
+      false,
+      420,
+      1000,
+      1000,
+      1798061585,
+      48,
+      "9dad459b3f201df11aafab8f80ff8b27efcbd7332062fdccb74a9dc734c16b92"
+    ],
+    "Respite67Synthetic/dimensions/riftstrata/far_rift/data/raids.dat": [
+      false,
+      420,
+      1000,
+      1000,
+      1798061585,
+      90,
+      "b0d9ecd1ca493a795739d958d83d7454732d47ee0e093d30665cb55df42afd32"
+    ],
+    "Respite67Synthetic/entities": [
+      true,
+      493,
+      1000,
+      1000,
+      1798061412,
+      0,
+      null
+    ],
+    "Respite67Synthetic/entities/r.-1.-1.mca": [
+      false,
+      420,
+      1000,
+      1000,
+      1798061585,
+      36864,
+      "2cb3f10495102b829a159e27daedca62194a88064dcccdd074e8c42420fcef53"
+    ],
+    "Respite67Synthetic/entities/r.-1.0.mca": [
+      false,
+      420,
+      1000,
+      1000,
+      1798061585,
+      45056,
+      "f771f43ce42de96daf748a8c6e00e4dc47cefeb1597bba4a9e845c93df0f7d8c"
+    ],
+    "Respite67Synthetic/entities/r.0.-1.mca": [
+      false,
+      420,
+      1000,
+      1000,
+      1798061585,
+      73728,
+      "aecf89907927b6741fcb40d02dc48abbcec53f5f24d2e09c777aed468a7fab89"
+    ],
+    "Respite67Synthetic/entities/r.0.0.mca": [
+      false,
+      420,
+      1000,
+      1000,
+      1798061585,
+      61440,
+      "351fded2332c0c02853afa7361443f89898475c777c777482b5642904cb88f70"
+    ],
+    "Respite67Synthetic/level.dat": [
+      false,
+      420,
+      1000,
+      1000,
+      1798061585,
+      42412,
+      "7b7726e2ebd5f7486f3c3b0265be825dd601276f032456d86b8fd98700897d5f"
+    ],
+    "Respite67Synthetic/level.dat_old": [
+      false,
+      420,
+      1000,
+      1000,
+      1798061399,
+      42306,
+      "f8da9826eb9a02ab43f3e451c73dd1dc2ae56bb4be7932269a5d656f1075611a"
+    ],
+    "Respite67Synthetic/playerdata": [
+      true,
+      493,
+      1000,
+      1000,
+      1798061577,
+      0,
+      null
+    ],
+    "Respite67Synthetic/playerdata/a472cf9d-dc31-48b3-ac1b-cc67944a0981.dat": [
+      false,
+      420,
+      1000,
+      1000,
+      1798061577,
+      926,
+      "bfb8e1d06c6dfa71329d1f32d6035246e0131ef783ca4a6578fae0f48b498356"
+    ],
+    "Respite67Synthetic/region": [
+      true,
+      493,
+      1000,
+      1000,
+      1798061400,
+      0,
+      null
+    ],
+    "Respite67Synthetic/region/r.-1.-1.mca": [
+      false,
+      420,
+      1000,
+      1000,
+      1798061585,
+      1990656,
+      "ffc4b21314ff60c641d24acf24efa519098f1e033b582c791ecbc6dbb063b88f"
+    ],
+    "Respite67Synthetic/region/r.-1.0.mca": [
+      false,
+      420,
+      1000,
+      1000,
+      1798061585,
+      2080768,
+      "700b989c06c9b3316a1231eac099804fc41670bc9e30f260bc78b0e49970c546"
+    ],
+    "Respite67Synthetic/region/r.0.-1.mca": [
+      false,
+      420,
+      1000,
+      1000,
+      1798061585,
+      2080768,
+      "ab9aafa2992cf7c5dbf89108f3cc67b2b2b9943dfc265d0e1fcfbeddd3c551a6"
+    ],
+    "Respite67Synthetic/region/r.0.0.mca": [
+      false,
+      420,
+      1000,
+      1000,
+      1798061585,
+      2174976,
+      "6bd189ee88c4f2384faad3c48c2226c56318dbb4339b0e9a0bbcb32ca4c0122f"
+    ],
+    "Respite67Synthetic/serverconfig": [
+      true,
+      493,
+      1000,
+      1000,
+      1798061400,
+      0,
+      null
+    ],
+    "Respite67Synthetic/serverconfig/forge-server.toml": [
+      false,
+      420,
+      1000,
+      1000,
+      1798061585,
+      1491,
+      "03c9b7a3a401c3103f6ab046293e1c95c532cb435fd7b18e86acf3861a8e2b96"
+    ],
+    "Respite67Synthetic/session.lock": [
+      false,
+      420,
+      1000,
+      1000,
+      1798061395,
+      3,
+      "51643361c79ecaef25a8de802de24f570ba25d9c2df1d22d94fade11b4f466cc"
+    ],
+    "Respite67Synthetic/stats": [
+      true,
+      493,
+      1000,
+      1000,
+      1798061577,
+      0,
+      null
+    ],
+    "Respite67Synthetic/stats/a472cf9d-dc31-48b3-ac1b-cc67944a0981.json": [
+      false,
+      420,
+      1000,
+      1000,
+      1798061577,
+      427,
+      "32550dd9b137d134839e3606e646c8667580f28cc9c28c423d95eebdac2f15a4"
+    ]
+  },
+  "restore_command": "cd <DOT_CLOUD_WORKSPACE>/qa-respite67-discrete-private/A-warm && echo \"8be4d9143c55b960f5536b0a7ee180205069967cf04a8b0e62138914efac1239  Respite67Synthetic.sealed.tar.gz\" | sha256sum -c - && tar -xzf Respite67Synthetic.sealed.tar.gz"
+}

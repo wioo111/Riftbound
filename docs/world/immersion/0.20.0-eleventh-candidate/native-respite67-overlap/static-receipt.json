@@ -1,0 +1,22 @@
+{
+  "disc_blocks": 1793,
+  "overlap_displacements": 7109,
+  "tested_offsets_vertical_edges": 68607,
+  "continuous_false_count": 104,
+  "examples": [
+    [
+      33,
+      34
+    ],
+    [
+      7,
+      47
+    ]
+  ],
+  "touching_axis48": true,
+  "independent_axis49": true,
+  "independent_vertical25": true,
+  "concrete_overlap25": true,
+  "no_world_scan": true,
+  "scope": "exact independent integer geometry only; Java/Forge not executed"
+}

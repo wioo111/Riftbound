@@ -1,0 +1,21 @@
+{
+  "zones": [
+    {
+      "X": 0,
+      "Y": 20,
+      "Z": 0,
+      "Source": "6476d3a0-af61-4b1d-bc58-a6bb4f1383cd",
+      "Expiry": 2446
+    },
+    {
+      "X": 49,
+      "Y": 20,
+      "Z": 0,
+      "Source": "e3607e54-0e26-4fc9-b343-7123011cb42e",
+      "Expiry": 4681
+    }
+  ],
+  "game_time": 2461,
+  "forced": 0,
+  "phase": "cold"
+}

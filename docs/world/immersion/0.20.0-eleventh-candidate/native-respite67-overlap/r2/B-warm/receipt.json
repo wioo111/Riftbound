@@ -1,0 +1,18 @@
+{
+  "arm": "B",
+  "phase": "warm",
+  "ids": [],
+  "expiry": null,
+  "failure": "AssertionError('RESPITE67_NATIVE HOLD java.lang.AssertionError: lab roof visible at all probe positions time=3 messages=0 credited=0 checks=0 dead=0\\n')",
+  "exit": 0,
+  "eof": true,
+  "dims": [
+    "minecraft:overworld",
+    "minecraft:the_end",
+    "minecraft:the_nether",
+    "riftstrata:far_rift"
+  ],
+  "jar": "d9cc5706231de4c21408cff0344829b8111b09bb72a0af041313bd098ae768a9",
+  "observer": "37562e1c31ce099e6018c023c104f1f9561a1019c7c86c780858d2d86e169403",
+  "raw": "e8777f96ae3e2789caf08ca3b9c70069ef1dccb635e09c6b0e8d58cd0c4b7980"
+}
