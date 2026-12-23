@@ -1,0 +1,196 @@
+Compiled from "NearestAttackableTargetGoal.java"
+public class net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal<T extends net.minecraft.world.entity.LivingEntity> extends net.minecraft.world.entity.ai.goal.target.TargetGoal {
+  private static final int DEFAULT_RANDOM_INTERVAL;
+
+  protected final java.lang.Class<T> targetType;
+
+  protected final int randomInterval;
+
+  protected net.minecraft.world.entity.LivingEntity target;
+
+  protected net.minecraft.world.entity.ai.targeting.TargetingConditions targetConditions;
+
+  public net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal(net.minecraft.world.entity.Mob, java.lang.Class<T>, boolean);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: aload_2
+       3: bipush        10
+       5: iload_3
+       6: iconst_0
+       7: aconst_null
+       8: invokespecial #34                 // Method "<init>":(Lnet/minecraft/world/entity/Mob;Ljava/lang/Class;IZZLjava/util/function/Predicate;)V
+      11: return
+
+  public net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal(net.minecraft.world.entity.Mob, java.lang.Class<T>, boolean, java.util.function.Predicate<net.minecraft.world.entity.LivingEntity>);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: aload_2
+       3: bipush        10
+       5: iload_3
+       6: iconst_0
+       7: aload         4
+       9: invokespecial #34                 // Method "<init>":(Lnet/minecraft/world/entity/Mob;Ljava/lang/Class;IZZLjava/util/function/Predicate;)V
+      12: return
+
+  public net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal(net.minecraft.world.entity.Mob, java.lang.Class<T>, boolean, boolean);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: aload_2
+       3: bipush        10
+       5: iload_3
+       6: iload         4
+       8: aconst_null
+       9: invokespecial #34                 // Method "<init>":(Lnet/minecraft/world/entity/Mob;Ljava/lang/Class;IZZLjava/util/function/Predicate;)V
+      12: return
+
+  public net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal(net.minecraft.world.entity.Mob, java.lang.Class<T>, int, boolean, boolean, java.util.function.Predicate<net.minecraft.world.entity.LivingEntity>);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: iload         4
+       4: iload         5
+       6: invokespecial #60                 // Method net/minecraft/world/entity/ai/goal/target/TargetGoal."<init>":(Lnet/minecraft/world/entity/Mob;ZZ)V
+       9: aload_0
+      10: aload_2
+      11: putfield      #62                 // Field targetType:Ljava/lang/Class;
+      14: aload_0
+      15: iload_3
+      16: invokestatic  #66                 // Method reducedTickDelay:(I)I
+      19: putfield      #68                 // Field randomInterval:I
+      22: aload_0
+      23: getstatic     #72                 // Field net/minecraft/world/entity/ai/goal/Goal$Flag.TARGET:Lnet/minecraft/world/entity/ai/goal/Goal$Flag;
+      26: invokestatic  #78                 // Method java/util/EnumSet.of:(Ljava/lang/Enum;)Ljava/util/EnumSet;
+      29: invokevirtual #82                 // Method setFlags:(Ljava/util/EnumSet;)V
+      32: aload_0
+      33: invokestatic  #88                 // Method net/minecraft/world/entity/ai/targeting/TargetingConditions.forCombat:()Lnet/minecraft/world/entity/ai/targeting/TargetingConditions;
+      36: aload_0
+      37: invokevirtual #92                 // Method getFollowDistance:()D
+      40: invokevirtual #96                 // Method net/minecraft/world/entity/ai/targeting/TargetingConditions.range:(D)Lnet/minecraft/world/entity/ai/targeting/TargetingConditions;
+      43: aload         6
+      45: invokevirtual #100                // Method net/minecraft/world/entity/ai/targeting/TargetingConditions.selector:(Ljava/util/function/Predicate;)Lnet/minecraft/world/entity/ai/targeting/TargetingConditions;
+      48: putfield      #102                // Field targetConditions:Lnet/minecraft/world/entity/ai/targeting/TargetingConditions;
+      51: return
+
+  public boolean canUse();
+    Code:
+       0: aload_0
+       1: getfield      #68                 // Field randomInterval:I
+       4: ifle          28
+       7: aload_0
+       8: getfield      #113                // Field mob:Lnet/minecraft/world/entity/Mob;
+      11: invokevirtual #119                // Method net/minecraft/world/entity/Mob.getRandom:()Lnet/minecraft/util/RandomSource;
+      14: aload_0
+      15: getfield      #68                 // Field randomInterval:I
+      18: invokeinterface #124,  2          // InterfaceMethod net/minecraft/util/RandomSource.nextInt:(I)I
+      23: ifeq          28
+      26: iconst_0
+      27: ireturn
+      28: aload_0
+      29: invokevirtual #128                // Method findTarget:()V
+      32: aload_0
+      33: getfield      #130                // Field target:Lnet/minecraft/world/entity/LivingEntity;
+      36: ifnull        43
+      39: iconst_1
+      40: goto          44
+      43: iconst_0
+      44: ireturn
+
+  protected net.minecraft.world.phys.AABB getTargetSearchArea(double);
+    Code:
+       0: aload_0
+       1: getfield      #113                // Field mob:Lnet/minecraft/world/entity/Mob;
+       4: invokevirtual #136                // Method net/minecraft/world/entity/Mob.getBoundingBox:()Lnet/minecraft/world/phys/AABB;
+       7: dload_1
+       8: ldc2_w        #137                // double 4.0d
+      11: dload_1
+      12: invokevirtual #144                // Method net/minecraft/world/phys/AABB.inflate:(DDD)Lnet/minecraft/world/phys/AABB;
+      15: areturn
+
+  protected void findTarget();
+    Code:
+       0: aload_0
+       1: getfield      #62                 // Field targetType:Ljava/lang/Class;
+       4: ldc           #148                // class net/minecraft/world/entity/player/Player
+       6: if_acmpeq     18
+       9: aload_0
+      10: getfield      #62                 // Field targetType:Ljava/lang/Class;
+      13: ldc           #150                // class net/minecraft/server/level/ServerPlayer
+      15: if_acmpne     64
+      18: aload_0
+      19: aload_0
+      20: getfield      #113                // Field mob:Lnet/minecraft/world/entity/Mob;
+      23: invokevirtual #154                // Method net/minecraft/world/entity/Mob.level:()Lnet/minecraft/world/level/Level;
+      26: aload_0
+      27: getfield      #102                // Field targetConditions:Lnet/minecraft/world/entity/ai/targeting/TargetingConditions;
+      30: aload_0
+      31: getfield      #113                // Field mob:Lnet/minecraft/world/entity/Mob;
+      34: aload_0
+      35: getfield      #113                // Field mob:Lnet/minecraft/world/entity/Mob;
+      38: invokevirtual #157                // Method net/minecraft/world/entity/Mob.getX:()D
+      41: aload_0
+      42: getfield      #113                // Field mob:Lnet/minecraft/world/entity/Mob;
+      45: invokevirtual #160                // Method net/minecraft/world/entity/Mob.getEyeY:()D
+      48: aload_0
+      49: getfield      #113                // Field mob:Lnet/minecraft/world/entity/Mob;
+      52: invokevirtual #163                // Method net/minecraft/world/entity/Mob.getZ:()D
+      55: invokevirtual #169                // Method net/minecraft/world/level/Level.getNearestPlayer:(Lnet/minecraft/world/entity/ai/targeting/TargetingConditions;Lnet/minecraft/world/entity/LivingEntity;DDD)Lnet/minecraft/world/entity/player/Player;
+      58: putfield      #130                // Field target:Lnet/minecraft/world/entity/LivingEntity;
+      61: goto          134
+      64: aload_0
+      65: aload_0
+      66: getfield      #113                // Field mob:Lnet/minecraft/world/entity/Mob;
+      69: invokevirtual #154                // Method net/minecraft/world/entity/Mob.level:()Lnet/minecraft/world/level/Level;
+      72: aload_0
+      73: getfield      #113                // Field mob:Lnet/minecraft/world/entity/Mob;
+      76: invokevirtual #154                // Method net/minecraft/world/entity/Mob.level:()Lnet/minecraft/world/level/Level;
+      79: aload_0
+      80: getfield      #62                 // Field targetType:Ljava/lang/Class;
+      83: aload_0
+      84: aload_0
+      85: invokevirtual #92                 // Method getFollowDistance:()D
+      88: invokevirtual #171                // Method getTargetSearchArea:(D)Lnet/minecraft/world/phys/AABB;
+      91: invokedynamic #190,  0            // InvokeDynamic #0:test:()Ljava/util/function/Predicate;
+      96: invokevirtual #194                // Method net/minecraft/world/level/Level.getEntitiesOfClass:(Ljava/lang/Class;Lnet/minecraft/world/phys/AABB;Ljava/util/function/Predicate;)Ljava/util/List;
+      99: aload_0
+     100: getfield      #102                // Field targetConditions:Lnet/minecraft/world/entity/ai/targeting/TargetingConditions;
+     103: aload_0
+     104: getfield      #113                // Field mob:Lnet/minecraft/world/entity/Mob;
+     107: aload_0
+     108: getfield      #113                // Field mob:Lnet/minecraft/world/entity/Mob;
+     111: invokevirtual #157                // Method net/minecraft/world/entity/Mob.getX:()D
+     114: aload_0
+     115: getfield      #113                // Field mob:Lnet/minecraft/world/entity/Mob;
+     118: invokevirtual #160                // Method net/minecraft/world/entity/Mob.getEyeY:()D
+     121: aload_0
+     122: getfield      #113                // Field mob:Lnet/minecraft/world/entity/Mob;
+     125: invokevirtual #163                // Method net/minecraft/world/entity/Mob.getZ:()D
+     128: invokevirtual #198                // Method net/minecraft/world/level/Level.getNearestEntity:(Ljava/util/List;Lnet/minecraft/world/entity/ai/targeting/TargetingConditions;Lnet/minecraft/world/entity/LivingEntity;DDD)Lnet/minecraft/world/entity/LivingEntity;
+     131: putfield      #130                // Field target:Lnet/minecraft/world/entity/LivingEntity;
+     134: return
+
+  public void start();
+    Code:
+       0: aload_0
+       1: getfield      #113                // Field mob:Lnet/minecraft/world/entity/Mob;
+       4: aload_0
+       5: getfield      #130                // Field target:Lnet/minecraft/world/entity/LivingEntity;
+       8: invokevirtual #203                // Method net/minecraft/world/entity/Mob.setTarget:(Lnet/minecraft/world/entity/LivingEntity;)V
+      11: aload_0
+      12: invokespecial #205                // Method net/minecraft/world/entity/ai/goal/target/TargetGoal.start:()V
+      15: return
+
+  public void setTarget(net.minecraft.world.entity.LivingEntity);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: putfield      #130                // Field target:Lnet/minecraft/world/entity/LivingEntity;
+       5: return
+
+  private static boolean lambda$findTarget$0(net.minecraft.world.entity.LivingEntity);
+    Code:
+       0: iconst_1
+       1: ireturn
+}

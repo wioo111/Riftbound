@@ -1,0 +1,54 @@
+--- a/src/main/java/dev/riftstrata/world/wildlife/LongNightBeast.java
++++ b/src/main/java/dev/riftstrata/world/wildlife/LongNightBeast.java
+@@ -77,21 +77,19 @@
+         if (visible(target,range)) return true;
+         if (!toleratesGlass() || target == null || !target.isAlive() || !canPursue(target)
+                 || target instanceof Player p && !validPlayer(p) || distanceToSqr(target)>range*range) return false;
+-        // A glazed window is transparent to the curse; opaque blocks behind the glass still stop it.
+-        Vec3 a=getEyePosition(), b=target.getEyePosition(), delta=b.subtract(a);
+-        int steps=(int)Math.ceil(delta.length()*5);
+-        BlockPos last=null;
+-        for(int i=1;i<steps;i++){
+-            var at=BlockPos.containing(a.add(delta.scale((double)i/steps)));
+-            if(at.equals(last)) continue;
+-            if(!level().hasChunkAt(at)) return false;
+-            var state=level().getBlockState(at);
+-            if(!state.is(net.minecraft.tags.BlockTags.IMPERMEABLE)
+-                && !(state.getBlock() instanceof net.minecraft.world.level.block.StainedGlassPaneBlock)
+-                && !state.getCollisionShape(level(),at).isEmpty()) return false;
+-            last=at;
+-        }
+-        return true;
++        // Use vanilla's exact voxel traversal, skipping only glass. Ordinary clear
++        // panes are IronBarsBlock, not StainedGlassPaneBlock, and lack the
++        // impermeable tag; recognize them without treating iron bars as glass.
++        Vec3 a = getEyePosition(), b = target.getEyePosition();
++        var collision = net.minecraft.world.phys.shapes.CollisionContext.of(this);
++        return net.minecraft.world.level.BlockGetter.traverseBlocks(a, b, level(), (world, at) -> {
++            if (!world.hasChunkAt(at)) return Boolean.FALSE;
++            var state = world.getBlockState(at);
++            if (state.is(net.minecraft.tags.BlockTags.IMPERMEABLE)
++                    || state.is(net.minecraft.world.level.block.Blocks.GLASS_PANE)
++                    || state.getBlock() instanceof net.minecraft.world.level.block.StainedGlassPaneBlock) return null;
++            return state.getCollisionShape(world, at, collision).clip(a, b, at) != null ? Boolean.FALSE : null;
++        }, world -> Boolean.TRUE);
+     }
+     protected final boolean preparing() { return windup > 0; }
+     protected final boolean recovering() { return recovery > 0; }
+@@ -253,7 +251,15 @@
+         @Override protected void registerGoals(){
+             super.registerGoals();
+             targetSelector.addGoal(1,new net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal<>(
+-                this,Player.class,12,false,false,p->visibleForHag(p)));
++                this,Player.class,12,false,false,p->visibleForHag(p)) {
++                    // mustSee=false only disables the continuation sight timeout;
++                    // vanilla still applies ordinary LOS during initial acquisition.
++                    // Our predicate above performs the exact glass-only ray test.
++                    { targetConditions.ignoreLineOfSight(); }
++                    @Override public boolean canContinueToUse() {
++                        return super.canContinueToUse() && visibleForHag(getTarget());
++                    }
++                });
+         }
+         private boolean visibleForHag(LivingEntity p){ return visibleForAction(p,profile().reach); }
+         @Override protected void release(LivingEntity t,Vec3 direction){

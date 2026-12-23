@@ -1,0 +1,14 @@
+{
+  "base": "qa-integrated-20261223/offline-65a1bc51-full/riftstrata-0.19.1-candidate-complete.jar",
+  "sha256A": "478aa3c0695637aab07b146824f2432bc8c9b3db0d3154571e263b29c93210dd",
+  "sha256B2": "9277af48d1c8de6ce6318153c04a1acace126ca7e3e7786f06503dcb780c8f6d",
+  "changed": [
+    "dev/riftstrata/world/wildlife/LongNightBeast$Hag.class",
+    "dev/riftstrata/world/wildlife/LongNightBeast.class"
+  ],
+  "added": [
+    "dev/riftstrata/world/wildlife/LongNightBeast$Hag$1.class"
+  ],
+  "patchSHA256": "f28424424c5d835851f01de8403af2631a5217d479f56aa01bcb99a0aed9ccc6",
+  "actualNative": "A all three transparent FAIL, B2 pending"
+}

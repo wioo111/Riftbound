@@ -1,0 +1,54 @@
+{
+  "issue": 275,
+  "scope": "actual Forge 1.20.1/47.3.0 controlled native server autonomous AI; controlled test arena; not new natural sightings or GUI/human evidence",
+  "sourceIntegrated": "ae67cbaf",
+  "samePretestSource": "qa-wildlife-20261223/hag-transparent-window/runtime-20261222-230611/Wild275Synthetic",
+  "initialization": {
+    "actualCompleteDimensionsSaved": true,
+    "lowMemoryStopBeforeTesting": true,
+    "sourceLog": "d1d2cf68b8237da598ad449462a6e0161b8f467ce191b2daeb1aa864fd567673"
+  },
+  "A": {
+    "productionSHA": "478aa3c0695637aab07b146824f2432bc8c9b3db0d3154571e263b29c93210dd",
+    "fixtureSHA": "91e8a81c2370c8611a86a831fb461def8d6ec983cff5fe91834c325465ef9c7a",
+    "coolSavedExit": 0,
+    "cases": [
+      "name=glass_block damage=0 hp=20.0->20.0 targeted=false warned=false vanillaLOSAny=false barrierIntact=true oppositeSides=true effect=false",
+      "name=clear_pane damage=0 hp=20.0->20.0 targeted=false warned=false vanillaLOSAny=false barrierIntact=true oppositeSides=true effect=false",
+      "name=stained_pane damage=0 hp=20.0->20.0 targeted=false warned=false vanillaLOSAny=false barrierIntact=true oppositeSides=true effect=false",
+      "name=iron_bars damage=0 hp=20.0->20.0 targeted=false warned=false vanillaLOSAny=false barrierIntact=true oppositeSides=true effect=false",
+      "name=stone damage=0 hp=20.0->20.0 targeted=false warned=false vanillaLOSAny=false barrierIntact=true oppositeSides=true effect=false",
+      "name=pane_then_stone damage=0 hp=20.0->20.0 targeted=false warned=false vanillaLOSAny=false barrierIntact=true oppositeSides=true effect=false"
+    ],
+    "logSHA": "687ca7fb8beeb04d195b7935488c0c469b508cfd35d8f3d8e7b0efc8016ac4b7"
+  },
+  "B2": {
+    "productionSHA": "9277af48d1c8de6ce6318153c04a1acace126ca7e3e7786f06503dcb780c8f6d",
+    "fixtureSHA": "cfa89798c757c56b5aa097f243a0eff5d9f36050f85e156612e2987cce9dd2bd",
+    "coolSavedExit": 0,
+    "cases": [
+      "name=glass_block damage=1 hp=20.0->16.0 targeted=true warned=true vanillaLOSAny=false barrierIntact=true oppositeSides=true dynamicBlocked=false effect=true",
+      "name=clear_pane damage=1 hp=20.0->16.0 targeted=true warned=true vanillaLOSAny=false barrierIntact=true oppositeSides=true dynamicBlocked=false effect=true",
+      "name=stained_pane damage=1 hp=20.0->16.0 targeted=true warned=true vanillaLOSAny=false barrierIntact=true oppositeSides=true dynamicBlocked=false effect=true",
+      "name=iron_bars damage=0 hp=20.0->20.0 targeted=false warned=false vanillaLOSAny=false barrierIntact=true oppositeSides=true dynamicBlocked=false effect=false",
+      "name=stone damage=0 hp=20.0->20.0 targeted=false warned=false vanillaLOSAny=false barrierIntact=true oppositeSides=true dynamicBlocked=false effect=false",
+      "name=pane_then_stone damage=0 hp=20.0->20.0 targeted=false warned=false vanillaLOSAny=false barrierIntact=true oppositeSides=true dynamicBlocked=false effect=false",
+      "name=ordinary_air damage=1 hp=20.0->16.0 targeted=true warned=true vanillaLOSAny=true barrierIntact=true oppositeSides=true dynamicBlocked=false effect=true",
+      "name=glass_then_opaque_during_windup damage=0 hp=20.0->20.0 targeted=true warned=true vanillaLOSAny=false barrierIntact=true oppositeSides=true dynamicBlocked=true effect=false"
+    ],
+    "logSHA": "fcb6d967090ffbaf1961f786cc27496d886c5c5a5c8c6da50e1fae83a32997a6"
+  },
+  "verification": "Three glass positives in A failed actual autonomous target acquisition. B changed only Hag and shared glass-tolerant helper, explicit custom goal ignores vanilla acquisition sight only, exact native DDA filters glass, ordinary air unchanged, all three opaque arms zero damage, live windup interrupted. No other mechanics or balance edits. No user saves.",
+  "files": {
+    "native-initial-low-memory.log": "d1d2cf68b8237da598ad449462a6e0161b8f467ce191b2daeb1aa864fd567673",
+    "hag-transparent-window-b2.patch": "f28424424c5d835851f01de8403af2631a5217d479f56aa01bcb99a0aed9ccc6",
+    "candidate-receipt.json": "f3c588419569fe707ffe6a3d4efa1b65ea5fd606a6f82be519dc10c2706a66e5",
+    "mapped-vanilla-target-goal.javap": "025badc454f7afcd1a4061a3c30cde8fec805b3ee8e39e13e866f004e59b8839",
+    "observer-B2.java": "4cb3f21afc741092a9f1781e9cc4a253d2be91f38bc3907ef60ca0f70fba465e",
+    "LongNightBeast-B2.java": "564dfb2fab3d3e8a6e3a735b53cca42d264d40a16ed49af45e78ba709012a7f1",
+    "observer-A.java": "cac86443999a3b43a3c62d4a996ee37e0fce8ed15c8347a5726d5ac38edc2af8",
+    "native-A.log": "687ca7fb8beeb04d195b7935488c0c469b508cfd35d8f3d8e7b0efc8016ac4b7",
+    "native-B2.log": "fcb6d967090ffbaf1961f786cc27496d886c5c5a5c8c6da50e1fae83a32997a6",
+    "run.py": "153d02543444b9743e591841f5878ab7a3a3ccae9e25420f979d3dfbb0971eaf"
+  }
+}
