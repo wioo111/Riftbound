@@ -140,7 +140,7 @@ final class WayfindingTargets {
             if (!(raw instanceof PoolElementStructurePiece piece)) continue;
             var entry = switch (t.recipe()) {
                 case "corruption" -> bestLadder(level, piece, origin, new BlockPos(10,25,7), new BlockPos(20,25,16));
-                case "crimson" -> bestLadder(level, piece, origin, new BlockPos(8,95,10), new BlockPos(22,95,20));
+                case "crimson" -> crimson(level,piece,origin);
                 case "buoy" -> buoy(level, piece);
                 case "badlands" -> badlands(level, piece, origin);
                 case "ring" -> ring(level, piece, origin);
@@ -227,6 +227,16 @@ final class WayfindingTargets {
                 a = nearest(origin,a,verifiedApproach(level,p,new BlockPos(x,1,22),new BlockPos(x,1,23)));
         }
         return a;
+    }
+
+    @Nullable private static BlockPos crimson(ServerLevel level,PoolElementStructurePiece p,BlockPos origin) {
+        // The deep ladders at (8,95,10)/(22,95,20) terminate under a solid gallery roof.
+        // The original outer shafts are retained in the deep template shifted up by 88.
+        var box = p.getBoundingBox();
+        if (box.getXSpan() != 31 || box.getZSpan() != 31) return null;
+        int y = switch (box.getYSpan()) { case 25 -> 22; case 113 -> 110; default -> -1; };
+        if (y < 0) return null;
+        return bestLadder(level,p,origin,new BlockPos(14,y,4),new BlockPos(20,y,25));
     }
 
     @Nullable private static BlockPos ice(ServerLevel level,PoolElementStructurePiece p,BlockPos origin) {

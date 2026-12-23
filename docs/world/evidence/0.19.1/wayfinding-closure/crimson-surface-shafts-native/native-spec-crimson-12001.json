@@ -1,0 +1,121 @@
+{
+  "target": "crimson_nest",
+  "donor": "/workspace/scratch/8b668d397669/qa-surface61-1229/native-A/Surface61Synthetic",
+  "seed": 12001,
+  "origin": [
+    -532,
+    75,
+    23
+  ],
+  "level_sha256": "9550b70b5dc82c6cf0e241d7c59024ee6848cd889331d7661b0e9254e6f481a4",
+  "start_chunk": [
+    -32,
+    3
+  ],
+  "start_structure": "riftstrata:crimson_nest",
+  "expected_patch_result": null,
+  "actual": [
+    {
+      "local": [
+        8,
+        95,
+        10
+      ],
+      "world": [
+        -520,
+        59,
+        38
+      ],
+      "column": [
+        "minecraft:ladder",
+        "minecraft:ladder",
+        "minecraft:ladder",
+        "minecraft:red_terracotta",
+        "minecraft:red_terracotta",
+        "minecraft:red_terracotta"
+      ]
+    },
+    {
+      "local": [
+        22,
+        95,
+        20
+      ],
+      "world": [
+        -534,
+        59,
+        28
+      ],
+      "column": [
+        "minecraft:ladder",
+        "minecraft:ladder",
+        "minecraft:ladder",
+        "minecraft:red_terracotta",
+        "minecraft:red_terracotta",
+        "minecraft:red_terracotta"
+      ]
+    },
+    {
+      "local": [
+        14,
+        110,
+        4
+      ],
+      "world": [
+        -526,
+        74,
+        44
+      ],
+      "column": [
+        "minecraft:ladder",
+        "minecraft:ladder",
+        "minecraft:ladder",
+        "minecraft:dirt",
+        "minecraft:dirt",
+        "minecraft:dirt"
+      ]
+    },
+    {
+      "local": [
+        20,
+        110,
+        25
+      ],
+      "world": [
+        -532,
+        74,
+        23
+      ],
+      "column": [
+        "minecraft:ladder",
+        "minecraft:ladder",
+        "minecraft:ladder",
+        "minecraft:air",
+        "minecraft:oak_leaves",
+        "minecraft:oak_leaves"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "BB": [
+        -542,
+        -36,
+        18,
+        -512,
+        76,
+        48
+      ],
+      "rotation": "CLOCKWISE_180",
+      "PosX": -512,
+      "PosY": -36,
+      "PosZ": 48,
+      "pool_element": {
+        "location": "riftstrata:world/corruption/nest_deep_1",
+        "processors": "riftstrata:world/corruption/preserve",
+        "projection": "rigid",
+        "element_type": "minecraft:single_pool_element"
+      }
+    }
+  ]
+}

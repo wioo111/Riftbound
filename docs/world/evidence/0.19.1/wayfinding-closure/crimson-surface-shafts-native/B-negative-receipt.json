@@ -1,0 +1,30 @@
+{
+  "jar_sha": "8496477453488fb7a4addec5e8589a77fd39653b69cf673458a002e12513dffd",
+  "observer_sha": "dbff2aa2a4a889b2e2f96c551591b0fee813707061bfbf13ff31ac609ae771ad",
+  "donor": "/workspace/scratch/8b668d397669/qa-surface61-1229/native-A/Surface61Synthetic",
+  "seed": 12001,
+  "target": "crimson_nest",
+  "origin": [
+    -532,
+    75,
+    23
+  ],
+  "donor_level_sha256": "9550b70b5dc82c6cf0e241d7c59024ee6848cd889331d7661b0e9254e6f481a4",
+  "probe_results": [
+    "[21:29:51] [Server thread/INFO] [de.ri.qa.wa.WayfindingObserver/]: N1 RESULT origin=BlockPos{x=-532, y=75, z=23} target=riftstrata:crimson_nest phase=AREA evidence=generated_structure_area anchor=BlockPos{x=-527, y=20, z=33} dimension=minecraft:overworld ticks=34 loaded_first=3270 loaded_max=3270 passive_p95_ns=3503 passive_max_ns=3385178 end_listener_p95_ns=7010458 end_listener_max_ns=7366840",
+    "[21:29:56] [Server thread/INFO] [de.ri.qa.wa.WayfindingObserver/]: N1 RESULT origin=BlockPos{x=-532, y=75, z=23} target=riftstrata:crimson_nest phase=AREA evidence=generated_structure_area anchor=BlockPos{x=-527, y=20, z=33} dimension=minecraft:overworld ticks=1 loaded_first=3270 loaded_max=3270 passive_p95_ns=1127 passive_max_ns=3572499 end_listener_p95_ns=208603 end_listener_max_ns=208603",
+    "[21:30:01] [Server thread/INFO] [de.ri.qa.wa.WayfindingObserver/]: N1 RESULT origin=BlockPos{x=-532, y=75, z=23} target=riftstrata:crimson_nest phase=AREA evidence=generated_structure_area anchor=BlockPos{x=-527, y=20, z=33} dimension=minecraft:overworld ticks=1 loaded_first=3270 loaded_max=3270 passive_p95_ns=2000 passive_max_ns=2933628 end_listener_p95_ns=77767 end_listener_max_ns=77767",
+    "[21:30:06] [Server thread/INFO] [de.ri.qa.wa.WayfindingObserver/]: N1 RESULT origin=BlockPos{x=-532, y=75, z=23} target=riftstrata:crimson_nest phase=AREA evidence=generated_structure_area anchor=BlockPos{x=-527, y=20, z=33} dimension=minecraft:overworld ticks=1 loaded_first=3270 loaded_max=3270 passive_p95_ns=1978 passive_max_ns=9188533 end_listener_p95_ns=33784 end_listener_max_ns=33784"
+  ],
+  "retickets": 0,
+  "stop_reason": "probe finished",
+  "forced_zero_readback": true,
+  "exit": 0,
+  "eof": true,
+  "dimensions": [
+    "minecraft:overworld",
+    "minecraft:the_end",
+    "minecraft:the_nether",
+    "riftstrata:far_rift"
+  ]
+}

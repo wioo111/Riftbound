@@ -1,0 +1,23 @@
+{
+  "passed": true,
+  "baseline_jar": "484a53f67e8b4683f1c38e4edcf009b20076ef97980c702d6876d48a763aefc2",
+  "one_class_private_jar": "8496477453488fb7a4addec5e8589a77fd39653b69cf673458a002e12513dffd",
+  "changed": [
+    "dev/riftstrata/world/wayfinding/WayfindingTargets.class"
+  ],
+  "observer_sha": "dbff2aa2a4a889b2e2f96c551591b0fee813707061bfbf13ff31ac609ae771ad",
+  "A": "natural 948123 valid outdoor ladder, baseline AREA only due to checking covered inner ladder",
+  "B": "same natural 948123 donor and query, verified_crimson (-274,64,1316)",
+  "B_negative": "same B jar, natural 12001 has dirt/leaf blocked mouths, AREA only",
+  "all": {
+    "exit": 0,
+    "eof": true,
+    "four_dimensions_saved": true,
+    "forced_chunks": 0
+  },
+  "limitations": [
+    "Read-only N1, no buying and no native traversing in these probes",
+    "Original shallow v0/v1 y22 retained by shape/code, no shallow-world live probe",
+    "Private patched JAR changes only WayfindingTargets.class versus original; integrated Crimson+Ice package itself needs a fresh build."
+  ]
+}
