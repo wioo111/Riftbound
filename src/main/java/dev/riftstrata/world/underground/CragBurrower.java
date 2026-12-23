@@ -87,6 +87,10 @@ public final class CragBurrower extends Monster implements GeoEntity {
     @Override protected SoundEvent getDeathSound(){return CragBurrowerSounds.DEATH.get();}
 
     /** Server-side, current actual excavation point, never an inferred or persistent event. */
+    public boolean hasCurrentDiggingSignal(){
+        return !level().isClientSide && burrowActive && !retreating && isAlive() && !isRemoved()
+                && hurtTime==0 && signalAt!=null && level().getGameTime()<=signalUntil;
+    }
     public Optional<Vec3> diggingSignal(){
         if(level().isClientSide||!burrowActive||retreating||!isAlive()||isRemoved()||hurtTime>0
                 ||digTarget==null||digTarget!=getTarget()||!digTarget.isAlive()

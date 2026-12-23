@@ -114,7 +114,8 @@ public final class CorpseDog extends WildMonster {
             if(!cheap(item.getItem())||!unowned(item))continue;
             var proof=new CompoundTag();
             proof.putString("Id",ForgeRegistries.ITEMS.getKey(item.getItem().getItem()).toString());
-            proof.putUUID("Item",item.getUUID());proof.putInt("Count",item.getItem().getCount());proof.putLong("Until",server.getGameTime()+140);
+            proof.putUUID("Item",item.getUUID());proof.putString("Dimension",server.dimension().location().toString());
+            proof.putInt("Count",item.getItem().getCount());proof.putLong("Until",server.getGameTime()+140);
             item.getPersistentData().put(NATURAL_MORSEL,proof);
         }
     }
@@ -125,7 +126,9 @@ public final class CorpseDog extends WildMonster {
         var tag=item.getPersistentData().getCompound(NATURAL_MORSEL);
         if(!item.isAlive()||!cheap(item.getItem())||!unowned(item)
             ||!tag.hasUUID("Item")||!tag.getUUID("Item").equals(item.getUUID())
-            ||tag.getInt("Count")!=item.getItem().getCount()||tag.getLong("Until")<world.getGameTime()
+            ||!tag.getString("Dimension").equals(world.dimension().location().toString())
+            ||tag.getInt("Count")!=item.getItem().getCount()||tag.getLong("Until")<=world.getGameTime()
+            ||tag.getLong("Until")>world.getGameTime()+140
             ||!tag.getString("Id").equals(ForgeRegistries.ITEMS.getKey(item.getItem().getItem()).toString())){
             item.getPersistentData().remove(NATURAL_MORSEL);return false;
         }
@@ -202,8 +205,8 @@ public final class CorpseDog extends WildMonster {
             var linked=CrimsonHunter.findCarrion(CorpseDog.this);
             if(linked.isPresent()){
                 var clue=linked.get();
-                if(clue.waitForHunter())return false;
                 if(linkedEligible(clue.item())&&!clue.item().getUUID().equals(lastCarrion)){
+                    if(clue.waitForHunter())return false;
                     carrion=clue.item();hunterClue=true;return true;
                 }
             }

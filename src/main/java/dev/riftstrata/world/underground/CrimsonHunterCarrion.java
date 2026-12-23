@@ -26,6 +26,7 @@ public final class CrimsonHunterCarrion {
             // not on a second copied stack or a hunter that could leave the area.
             CompoundTag proof=new CompoundTag();
             proof.putUUID("Hunter",hunter.getUUID());proof.putUUID("Item",item.getUUID());
+            proof.putString("Dimension",level.dimension().location().toString());
             proof.putInt("Count",item.getItem().getCount());proof.putLong("Until",level.getGameTime()+200);
             proof.putDouble("X",item.getX());proof.putDouble("Y",item.getY());proof.putDouble("Z",item.getZ());
             item.getPersistentData().put(PROOF,proof);
@@ -38,6 +39,9 @@ public final class CrimsonHunterCarrion {
         CompoundTag proof=item.getPersistentData().getCompound(PROOF);
         var origin=new net.minecraft.world.phys.Vec3(proof.getDouble("X"),proof.getDouble("Y"),proof.getDouble("Z"));
         if(!proof.hasUUID("Hunter")||!proof.hasUUID("Item")||!proof.getUUID("Item").equals(item.getUUID())
+                ||!proof.getString("Dimension").equals(level.dimension().location().toString())
+                ||!proof.contains("X",net.minecraft.nbt.Tag.TAG_DOUBLE)||!proof.contains("Y",net.minecraft.nbt.Tag.TAG_DOUBLE)||!proof.contains("Z",net.minecraft.nbt.Tag.TAG_DOUBLE)
+                ||!Double.isFinite(origin.x)||!Double.isFinite(origin.y)||!Double.isFinite(origin.z)
                 ||!item.isAlive()||!item.getItem().is(Items.ROTTEN_FLESH)||!unowned(item)
                 ||item.getItem().getCount()!=proof.getInt("Count")||level.getGameTime()>=proof.getLong("Until")
                 ||proof.getLong("Until")>level.getGameTime()+200||item.position().distanceToSqr(origin)>9){

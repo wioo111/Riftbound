@@ -135,7 +135,7 @@ public final class SilentMiner extends WildMonster {
             vibration=null;
             var diggers=new java.util.ArrayList<CragBurrower>(4);
             server.getEntities(net.minecraft.world.level.entity.EntityTypeTest.forClass(CragBurrower.class),
-                    getBoundingBox().inflate(8,3,8),CragBurrower::isAlive,diggers,4);
+                    getBoundingBox().inflate(8,3,8),CragBurrower::hasCurrentDiggingSignal,diggers,4);
             for(CragBurrower bug:diggers){
                 Optional<Vec3> source=bug.diggingSurfaceSignal();
                 if(source.isPresent()&&dev.riftstrata.world.underground.GroundVibration.connected(server,position(),source.get(),8)){

@@ -133,7 +133,7 @@ public final class RockShell extends PathfinderMob implements GeoEntity {
         if(level() instanceof ServerLevel vibrationWorld && tickCount%12==Math.floorMod(getId(),12)){
             var diggers=new java.util.ArrayList<CragBurrower>(4);
             vibrationWorld.getEntities(net.minecraft.world.level.entity.EntityTypeTest.forClass(CragBurrower.class),
-                    getBoundingBox().inflate(7,3,7),CragBurrower::isAlive,diggers,4);
+                    getBoundingBox().inflate(7,3,7),CragBurrower::hasCurrentDiggingSignal,diggers,4);
             for(var bug:diggers){
                 var signal=bug.diggingSurfaceSignal();
                 if(signal.isPresent()&&dev.riftstrata.world.underground.GroundVibration.connected(vibrationWorld,position(),signal.get(),7)){
