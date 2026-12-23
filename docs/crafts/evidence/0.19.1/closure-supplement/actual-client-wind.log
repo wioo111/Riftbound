@@ -1,0 +1,636 @@
+RIFTSTRATA_QA_LAUNCH id=2e28c9ddc45c41bfa83c6bc3d0be1401
+[32m[15:45:53] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher running: args [--username, Dev, --uuid, 380df991f603344ca090369bad2a924a, --accessToken, ❄❄❄❄❄❄❄❄, --userType, legacy, --version, 1.20.1-forge-47.3.0, --versionType, release, --gameDir, /workspace/scratch/8b668d397669/qa-bench-current/instances/wind-12001, --assetsDir, /workspace/scratch/8b668d397669/gui-qa-new/assets, --assetIndex, 5, --width, 854, --height, 480, --launchTarget, forgeclient, --fml.forgeVersion, 47.3.0, --fml.mcVersion, 1.20.1, --fml.forgeGroup, net.minecraftforge, --fml.mcpVersion, 20230612.114412]
+[m[32m[15:45:53] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher 10.0.9+10.0.9+main.dcd20f30 starting: java version 17.0.21.1 by Eclipse Adoptium; OS Linux arch amd64 version 6.18.64
+[m[32m[15:45:53] [main/INFO] [ne.mi.fm.lo.ImmediateWindowHandler/]: Loading ImmediateWindowProvider fmlearlywindow
+[m[32m[15:45:54] [main/INFO] [EARLYDISPLAY/]: Trying GL version 4.6
+[m[32m[15:45:54] [main/INFO] [EARLYDISPLAY/]: Trying GL version 4.5
+[m[32m[15:45:54] [main/INFO] [EARLYDISPLAY/]: Requested GL version 4.5 got version 4.5
+[m[32m[15:45:54] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.5 Source=union:/workspace/scratch/8b668d397669/gui-qa-new/instance/libraries/org/spongepowered/mixin/0.8.5/mixin-0.8.5.jar%23141!/ Service=ModLauncher Env=CLIENT
+[m[32m[15:45:54] [pool-2-thread-1/INFO] [EARLYDISPLAY/]: GL info: llvmpipe (LLVM 19.1.7, 256 bits) GL version 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1, Mesa
+[m[33m[15:45:55] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /workspace/scratch/8b668d397669/gui-qa-new/instance/libraries/net/minecraftforge/fmlcore/1.20.1-47.3.0/fmlcore-1.20.1-47.3.0.jar is missing mods.toml file
+[m[33m[15:45:55] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /workspace/scratch/8b668d397669/gui-qa-new/instance/libraries/net/minecraftforge/javafmllanguage/1.20.1-47.3.0/javafmllanguage-1.20.1-47.3.0.jar is missing mods.toml file
+[m[33m[15:45:55] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /workspace/scratch/8b668d397669/gui-qa-new/instance/libraries/net/minecraftforge/lowcodelanguage/1.20.1-47.3.0/lowcodelanguage-1.20.1-47.3.0.jar is missing mods.toml file
+[m[33m[15:45:55] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /workspace/scratch/8b668d397669/gui-qa-new/instance/libraries/net/minecraftforge/mclanguage/1.20.1-47.3.0/mclanguage-1.20.1-47.3.0.jar is missing mods.toml file
+[m[32m[15:45:55] [main/INFO] [ne.mi.fm.lo.mo.JarInJarDependencyLocator/]: Found 2 dependencies adding them to mods collection
+[m[32m[15:45:57] [main/INFO] [mixin/]: Compatibility level set to JAVA_17
+[m[32m[15:45:57] [main/INFO] [cp.mo.mo.LaunchServiceHandler/MODLAUNCHER]: Launching target 'forgeclient' with arguments [--version, 1.20.1-forge-47.3.0, --gameDir, /workspace/scratch/8b668d397669/qa-bench-current/instances/wind-12001, --assetsDir, /workspace/scratch/8b668d397669/gui-qa-new/assets, --uuid, 380df991f603344ca090369bad2a924a, --username, Dev, --accessToken, ❄❄❄❄❄❄❄❄, --userType, legacy, --versionType, release, --assetIndex, 5, --width, 854, --height, 480]
+[m[32m[15:46:08] [Datafixer Bootstrap/INFO] [mojang/DataFixerBuilder]: 188 Datafixer optimizations took 469 milliseconds
+[m[33m[15:46:15] [Render thread/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/workspace/scratch/8b668d397669/gui-qa-new/instance/libraries/net/minecraft/client/1.20.1-20230612.114412/client-1.20.1-20230612.114412-srg.jar%23154!/assets/.mcassetsroot' uses unexpected schema
+[m[33m[15:46:15] [Render thread/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/workspace/scratch/8b668d397669/gui-qa-new/instance/libraries/net/minecraft/client/1.20.1-20230612.114412/client-1.20.1-20230612.114412-srg.jar%23154!/data/.mcassetsroot' uses unexpected schema
+[m[32m[15:46:15] [Render thread/INFO] [mojang/YggdrasilAuthenticationService]: Environment: authHost='https://authserver.mojang.com', accountsHost='https://api.mojang.com', sessionHost='https://sessionserver.mojang.com', servicesHost='https://api.minecraftservices.com', name='PROD'
+[m[32m[15:46:15] [Render thread/INFO] [minecraft/Minecraft]: Setting user: Dev
+[m[1;31m[15:46:15] [Render thread/ERROR] [minecraft/Options]: Error parsing option value 4 for option Simulation Distance: Value 4 outside of range [5:33]
+[m[32m[15:46:15] [Render thread/INFO] [minecraft/Minecraft]: Backend library: LWJGL version 3.3.1 build 7
+[m[1;31m[15:46:16] [Yggdrasil Key Fetcher/ERROR] [mojang/YggdrasilServicesKeyInfo]: Failed to request yggdrasil public key
+com.mojang.authlib.exceptions.AuthenticationUnavailableException: Cannot contact authentication server
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:119) ~[authlib-4.0.43.jar%2379!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:91) ~[authlib-4.0.43.jar%2379!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilServicesKeyInfo.fetch(YggdrasilServicesKeyInfo.java:94) ~[authlib-4.0.43.jar%2379!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilServicesKeyInfo.lambda$get$1(YggdrasilServicesKeyInfo.java:81) ~[authlib-4.0.43.jar%2379!/:?] {}
+	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:539) ~[?:?] {}
+	at java.util.concurrent.FutureTask.runAndReset(FutureTask.java:305) ~[?:?] {}
+	at java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:305) ~[?:?] {}
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136) ~[?:?] {}
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635) ~[?:?] {}
+	at java.lang.Thread.run(Thread.java:840) ~[?:?] {}
+Caused by: java.net.UnknownHostException: api.minecraftservices.com
+	at sun.nio.ch.NioSocketImpl.connect(NioSocketImpl.java:572) ~[?:?] {}
+	at java.net.SocksSocketImpl.connect(SocksSocketImpl.java:351) ~[?:?] {}
+	at java.net.Socket.connect(Socket.java:633) ~[?:?] {}
+	at sun.security.ssl.SSLSocketImpl.connect(SSLSocketImpl.java:304) ~[?:?] {}
+	at sun.net.NetworkClient.doConnect(NetworkClient.java:178) ~[?:?] {}
+	at sun.net.www.http.HttpClient.openServer(HttpClient.java:541) ~[?:?] {}
+	at sun.net.www.http.HttpClient.openServer(HttpClient.java:646) ~[?:?] {}
+	at sun.net.www.protocol.https.HttpsClient.<init>(HttpsClient.java:267) ~[?:?] {}
+	at sun.net.www.protocol.https.HttpsClient.New(HttpsClient.java:381) ~[?:?] {}
+	at sun.net.www.protocol.https.AbstractDelegateHttpsURLConnection.getNewHttpClient(AbstractDelegateHttpsURLConnection.java:196) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.plainConnect0(HttpURLConnection.java:1310) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.plainConnect(HttpURLConnection.java:1151) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.connect(HttpURLConnection.java:1080) ~[?:?] {}
+	at sun.net.www.protocol.https.AbstractDelegateHttpsURLConnection.connect(AbstractDelegateHttpsURLConnection.java:181) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.getInputStream0(HttpURLConnection.java:1719) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.getInputStream(HttpURLConnection.java:1644) ~[?:?] {}
+	at sun.net.www.protocol.https.HttpsURLConnectionImpl.getInputStream(HttpsURLConnectionImpl.java:224) ~[?:?] {}
+	at com.mojang.authlib.HttpAuthenticationService.performGetRequest(HttpAuthenticationService.java:140) ~[authlib-4.0.43.jar%2379!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:96) ~[authlib-4.0.43.jar%2379!/:?] {}
+	... 9 more
+[m[32m[15:46:16] [modloading-worker-0/INFO] [ne.mi.co.ForgeMod/FORGEMOD]: Forge mod loading, version 47.3.0, for MC 1.20.1 with MCP 20230612.114412
+[m[32m[15:46:16] [modloading-worker-0/INFO] [ne.mi.co.MinecraftForge/FORGE]: MinecraftForge v47.3.0 Initialized
+[m[33m[15:46:21] [Render thread/WARN] [minecraft/Pack]: Missing metadata in pack mod:smithwindqa
+[m[33m[15:46:21] [Render thread/WARN] [minecraft/Pack]: Missing metadata in pack mod:benchworldqa
+[mPROGRESSION_PROBE ready
+[32m[15:46:22] [Render thread/INFO] [minecraft/ReloadableResourceManager]: Reloading ResourceManager: vanilla, mod_resources
+[m[33m[15:46:22] [modloading-worker-0/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Configuration file /workspace/scratch/8b668d397669/qa-bench-current/instances/wind-12001/config/forge-client.toml is not correct. Correcting
+[m[33m[15:46:22] [modloading-worker-0/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key client was corrected from null to its default, SimpleCommentedConfig:{}. 
+[m[33m[15:46:22] [modloading-worker-0/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key client.alwaysSetupTerrainOffThread was corrected from null to its default, false. 
+[m[33m[15:46:22] [modloading-worker-0/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key client.experimentalForgeLightPipelineEnabled was corrected from null to its default, false. 
+[m[33m[15:46:22] [modloading-worker-0/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key client.showLoadWarnings was corrected from null to its default, true. 
+[m[33m[15:46:22] [modloading-worker-0/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key client.useCombinedDepthStencilAttachment was corrected from null to its default, false. 
+[m[33m[15:46:22] [modloading-worker-0/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key client.compressLanIPv6Addresses was corrected from null to its default, true. 
+[m[33m[15:46:22] [modloading-worker-0/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key client.calculateAllNormals was corrected from null to its default, false. 
+[m[33m[15:46:22] [modloading-worker-0/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key client.stabilizeDirectionGetNearest was corrected from null to its default, true. 
+[m[32m[15:46:24] [Worker-Main-1/INFO] [minecraft/UnihexProvider]: Found unifont_all_no_pua-15.0.06.hex, loading
+[m[32m[15:46:29] [Forge Version Check/INFO] [ne.mi.fm.VersionChecker/]: [forge] Starting version check at https://files.minecraftforge.net/net/minecraftforge/forge/promotions_slim.json
+[m[33m[15:46:29] [Forge Version Check/WARN] [ne.mi.fm.VersionChecker/]: Failed to process update information
+java.net.ConnectException: null
+	at jdk.internal.net.http.HttpClientImpl.send(HttpClientImpl.java:900) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientFacade.send(HttpClientFacade.java:133) ~[java.net.http:?] {}
+	at net.minecraftforge.fml.VersionChecker$1.openUrlString(VersionChecker.java:139) ~[fmlcore-1.20.1-47.3.0.jar%23155!/:?] {}
+	at net.minecraftforge.fml.VersionChecker$1.process(VersionChecker.java:177) ~[fmlcore-1.20.1-47.3.0.jar%23155!/:?] {}
+	at java.lang.Iterable.forEach(Iterable.java:75) ~[?:?] {}
+	at net.minecraftforge.fml.VersionChecker$1.run(VersionChecker.java:114) ~[fmlcore-1.20.1-47.3.0.jar%23155!/:?] {}
+Caused by: java.net.ConnectException
+	at jdk.internal.net.http.common.Utils.toConnectException(Utils.java:1107) ~[java.net.http:?] {}
+	at jdk.internal.net.http.PlainHttpConnection.connectAsync(PlainHttpConnection.java:203) ~[java.net.http:?] {}
+	at jdk.internal.net.http.AsyncSSLConnection.connectAsync(AsyncSSLConnection.java:56) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Http2Connection.createAsync(Http2Connection.java:450) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Http2ClientImpl.getConnectionFor(Http2ClientImpl.java:133) ~[java.net.http:?] {}
+	at jdk.internal.net.http.ExchangeImpl.get(ExchangeImpl.java:98) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.establishExchange(Exchange.java:374) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsyncImpl0(Exchange.java:567) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsyncImpl(Exchange.java:411) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsync(Exchange.java:403) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsyncImpl(MultiExchange.java:431) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.lambda$responseAsyncImpl$7(MultiExchange.java:473) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture.uniHandle(CompletableFuture.java:934) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.uniHandleStage(CompletableFuture.java:950) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.handle(CompletableFuture.java:2340) ~[?:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsyncImpl(MultiExchange.java:463) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.lambda$responseAsync0$2(MultiExchange.java:351) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture$UniCompose.tryFire(CompletableFuture.java:1150) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.postComplete(CompletableFuture.java:510) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1773) ~[?:?] {}
+	at jdk.internal.net.http.HttpClientImpl$DelegatingExecutor.execute(HttpClientImpl.java:174) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture.completeAsync(CompletableFuture.java:2673) ~[?:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsync(MultiExchange.java:304) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientImpl.sendAsync(HttpClientImpl.java:991) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientImpl.send(HttpClientImpl.java:878) ~[java.net.http:?] {}
+	... 5 more
+Caused by: java.nio.channels.UnresolvedAddressException
+	at sun.nio.ch.Net.checkAddress(Net.java:159) ~[?:?] {}
+	at sun.nio.ch.Net.checkAddress(Net.java:167) ~[?:?] {}
+	at sun.nio.ch.SocketChannelImpl.checkRemote(SocketChannelImpl.java:816) ~[?:?] {}
+	at sun.nio.ch.SocketChannelImpl.connect(SocketChannelImpl.java:839) ~[?:?] {}
+	at jdk.internal.net.http.PlainHttpConnection.lambda$connectAsync$0(PlainHttpConnection.java:187) ~[java.net.http:?] {}
+	at java.security.AccessController.doPrivileged(AccessController.java:569) ~[?:?] {}
+	at jdk.internal.net.http.PlainHttpConnection.connectAsync(PlainHttpConnection.java:189) ~[java.net.http:?] {}
+	at jdk.internal.net.http.AsyncSSLConnection.connectAsync(AsyncSSLConnection.java:56) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Http2Connection.createAsync(Http2Connection.java:450) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Http2ClientImpl.getConnectionFor(Http2ClientImpl.java:133) ~[java.net.http:?] {}
+	at jdk.internal.net.http.ExchangeImpl.get(ExchangeImpl.java:98) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.establishExchange(Exchange.java:374) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsyncImpl0(Exchange.java:567) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsyncImpl(Exchange.java:411) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsync(Exchange.java:403) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsyncImpl(MultiExchange.java:431) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.lambda$responseAsyncImpl$7(MultiExchange.java:473) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture.uniHandle(CompletableFuture.java:934) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.uniHandleStage(CompletableFuture.java:950) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.handle(CompletableFuture.java:2340) ~[?:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsyncImpl(MultiExchange.java:463) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.lambda$responseAsync0$2(MultiExchange.java:351) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture$UniCompose.tryFire(CompletableFuture.java:1150) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.postComplete(CompletableFuture.java:510) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1773) ~[?:?] {}
+	at jdk.internal.net.http.HttpClientImpl$DelegatingExecutor.execute(HttpClientImpl.java:174) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture.completeAsync(CompletableFuture.java:2673) ~[?:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsync(MultiExchange.java:304) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientImpl.sendAsync(HttpClientImpl.java:991) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientImpl.send(HttpClientImpl.java:878) ~[java.net.http:?] {}
+	... 5 more
+[m[33m[15:46:38] [Render thread/WARN] [minecraft/SoundEngine]: Missing sound for event: minecraft:item.goat_horn.play
+[m[33m[15:46:38] [Render thread/WARN] [minecraft/SoundEngine]: Missing sound for event: minecraft:entity.goat.screaming.horn_break
+[m[ALSOFT] (EE) Failed to set real-time priority for thread: Operation not permitted (1)
+[32m[15:46:38] [Render thread/INFO] [mojang/Library]: OpenAL initialized on device No Output
+[m[32m[15:46:38] [Render thread/INFO] [minecraft/SoundEngine]: Sound engine started
+[m[32m[15:46:39] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 1024x1024x4 minecraft:textures/atlas/blocks.png-atlas
+[m[32m[15:46:40] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 256x256x4 minecraft:textures/atlas/signs.png-atlas
+[m[32m[15:46:40] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 512x512x4 minecraft:textures/atlas/banner_patterns.png-atlas
+[m[32m[15:46:40] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 512x512x4 minecraft:textures/atlas/shield_patterns.png-atlas
+[m[32m[15:46:40] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 1024x1024x4 minecraft:textures/atlas/armor_trims.png-atlas
+[m[32m[15:46:40] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 256x256x4 minecraft:textures/atlas/chest.png-atlas
+[m[32m[15:46:40] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 128x64x4 minecraft:textures/atlas/decorated_pot.png-atlas
+[m[32m[15:46:40] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 512x256x4 minecraft:textures/atlas/beds.png-atlas
+[m[32m[15:46:40] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 512x256x4 minecraft:textures/atlas/shulker_boxes.png-atlas
+[m[33m[15:46:42] [Render thread/WARN] [minecraft/ShaderInstance]: Shader rendertype_entity_translucent_emissive could not find sampler named Sampler2 in the specified shader program.
+[m[32m[15:46:43] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 256x256x0 minecraft:textures/atlas/particles.png-atlas
+[m[32m[15:46:43] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 256x256x0 minecraft:textures/atlas/paintings.png-atlas
+[m[32m[15:46:43] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 256x128x0 minecraft:textures/atlas/mob_effects.png-atlas
+[m[33m[15:47:28] [Render thread/WARN] [minecraft/Pack]: Missing metadata in pack mod:smithwindqa
+[m[33m[15:47:28] [Render thread/WARN] [minecraft/Pack]: Missing metadata in pack mod:benchworldqa
+[m[33m[15:47:28] [Render thread/WARN] [minecraft/MinecraftServer]: Missing data pack mod:smithwindqa
+[m[33m[15:47:28] [Render thread/WARN] [minecraft/MinecraftServer]: Missing data pack mod:benchworldqa
+[m[32m[15:47:33] [Render thread/INFO] [minecraft/RecipeManager]: Loaded 7 recipes
+[m[32m[15:47:33] [Render thread/INFO] [minecraft/AdvancementList]: Loaded 1421 advancements
+[mBENCH_NATIVE_WORLD_SETUP seed=12001 folder=Bench12001
+[33m[15:48:24] [Render thread/WARN] [minecraft/Pack]: Missing metadata in pack mod:smithwindqa
+[m[33m[15:48:24] [Render thread/WARN] [minecraft/Pack]: Missing metadata in pack mod:benchworldqa
+[m[33m[15:48:24] [Render thread/WARN] [minecraft/MinecraftServer]: Missing data pack mod:smithwindqa
+[m[33m[15:48:24] [Render thread/WARN] [minecraft/MinecraftServer]: Missing data pack mod:benchworldqa
+[m[32m[15:48:24] [Server thread/INFO] [minecraft/IntegratedServer]: Starting integrated minecraft server version 1.20.1
+[m[32m[15:48:24] [Server thread/INFO] [minecraft/MinecraftServer]: Generating keypair
+[m[33m[15:48:24] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Configuration file /workspace/scratch/8b668d397669/qa-bench-current/instances/wind-12001/saves/Bench12001/serverconfig/forge-server.toml is not correct. Correcting
+[m[33m[15:48:24] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server was corrected from null to its default, SimpleCommentedConfig:{}. 
+[m[33m[15:48:24] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.removeErroringBlockEntities was corrected from null to its default, false. 
+[m[33m[15:48:24] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.removeErroringEntities was corrected from null to its default, false. 
+[m[33m[15:48:24] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.fullBoundingBoxLadders was corrected from null to its default, false. 
+[m[33m[15:48:24] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.zombieBaseSummonChance was corrected from null to its default, 0.1. 
+[m[33m[15:48:24] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.zombieBabyChance was corrected from null to its default, 0.05. 
+[m[33m[15:48:24] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.permissionHandler was corrected from null to its default, forge:default_handler. 
+[m[33m[15:48:24] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.advertiseDedicatedServerToLan was corrected from null to its default, true. 
+[m[32m[15:48:24] [Server thread/INFO] [de.ri.wo.LocalUndergroundBiomes/]: Riftstrata local underground biome scope attached to vanilla Overworld
+[m[32m[15:48:49] [Server thread/INFO] [minecraft/MinecraftServer]: Preparing start region for dimension minecraft:overworld
+[m[32m[15:48:52] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[m[32m[15:48:52] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[m[32m[15:48:52] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[m[32m[15:48:52] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[m[32m[15:48:52] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[m[32m[15:48:52] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[m[32m[15:48:52] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[m[32m[15:48:53] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[m[32m[15:48:53] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[m[32m[15:48:54] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[m[32m[15:48:55] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[m[32m[15:48:55] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[m[32m[15:48:55] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[m[32m[15:48:56] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[m[32m[15:48:56] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[m[32m[15:48:57] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[m[32m[15:48:57] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[m[32m[15:48:58] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[m[32m[15:48:58] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[m[32m[15:48:59] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[m[32m[15:49:00] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[m[32m[15:49:00] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[m[32m[15:49:00] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[m[32m[15:49:01] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[m[32m[15:49:01] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[m[32m[15:49:02] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[m[32m[15:49:02] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[m[32m[15:49:03] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[m[32m[15:49:03] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[m[32m[15:49:04] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[m[32m[15:49:04] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[m[32m[15:49:05] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[m[32m[15:49:05] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[m[32m[15:49:06] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[m[32m[15:49:06] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[m[32m[15:49:07] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[m[32m[15:49:07] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 3%
+[m[32m[15:49:08] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 9%
+[m[32m[15:49:08] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 9%
+[m[32m[15:49:09] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 10%
+[m[32m[15:49:09] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 10%
+[m[32m[15:49:10] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 10%
+[m[32m[15:49:10] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 10%
+[m[32m[15:49:11] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 10%
+[m[32m[15:49:11] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 10%
+[m[32m[15:49:12] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 10%
+[m[32m[15:49:12] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 10%
+[m[32m[15:49:13] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 10%
+[m[32m[15:49:13] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 10%
+[m[32m[15:49:14] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 10%
+[m[32m[15:49:14] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 10%
+[m[32m[15:49:15] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 10%
+[m[32m[15:49:15] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 10%
+[m[32m[15:49:16] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 10%
+[m[32m[15:49:16] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 10%
+[m[32m[15:49:17] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 10%
+[m[32m[15:49:17] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 10%
+[m[32m[15:49:18] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 10%
+[m[32m[15:49:18] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 10%
+[m[32m[15:49:19] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 10%
+[m[32m[15:49:20] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 10%
+[m[32m[15:49:20] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 10%
+[m[32m[15:49:20] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 10%
+[m[32m[15:49:21] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 10%
+[m[32m[15:49:21] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 10%
+[m[32m[15:49:22] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 10%
+[m[32m[15:49:22] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 10%
+[m[32m[15:49:23] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 10%
+[m[32m[15:49:23] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 10%
+[m[32m[15:49:24] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 10%
+[m[32m[15:49:24] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 10%
+[m[32m[15:49:25] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 10%
+[m[32m[15:49:25] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 10%
+[m[32m[15:49:26] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 10%
+[m[32m[15:49:27] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 10%
+[m[32m[15:49:27] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 10%
+[m[32m[15:49:27] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 10%
+[m[32m[15:49:28] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 10%
+[m[32m[15:49:28] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 10%
+[m[32m[15:49:29] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 10%
+[m[32m[15:49:29] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 10%
+[m[32m[15:49:30] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 10%
+[m[32m[15:49:30] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 10%
+[m[32m[15:49:31] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 10%
+[m[32m[15:49:31] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 10%
+[m[32m[15:49:32] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 10%
+[m[32m[15:49:32] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 10%
+[m[32m[15:49:33] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 10%
+[m[32m[15:49:33] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 10%
+[m[32m[15:49:34] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 10%
+[m[32m[15:49:34] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 10%
+[m[32m[15:49:35] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 10%
+[m[32m[15:49:35] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 10%
+[m[32m[15:49:36] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 10%
+[m[32m[15:49:36] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 10%
+[m[32m[15:49:37] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 10%
+[m[32m[15:49:38] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 10%
+[m[32m[15:49:38] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 10%
+[m[32m[15:49:38] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 10%
+[m[32m[15:49:39] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 10%
+[m[32m[15:49:39] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 10%
+[m[32m[15:49:40] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 10%
+[m[32m[15:49:40] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 10%
+[m[32m[15:49:41] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 10%
+[m[32m[15:49:41] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 10%
+[m[32m[15:49:42] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 10%
+[m[32m[15:49:43] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 10%
+[m[32m[15:49:43] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 10%
+[m[32m[15:49:43] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 10%
+[m[32m[15:49:44] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 10%
+[m[32m[15:49:44] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 10%
+[m[32m[15:49:45] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 10%
+[m[32m[15:49:45] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 10%
+[m[32m[15:49:46] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 10%
+[m[32m[15:49:47] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 10%
+[m[32m[15:49:47] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 10%
+[m[32m[15:49:47] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 60%
+[m[32m[15:49:48] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 61%
+[m[32m[15:49:48] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 61%
+[m[32m[15:49:49] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 61%
+[m[32m[15:49:49] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 62%
+[m[32m[15:49:50] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 63%
+[m[32m[15:49:50] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 63%
+[m[32m[15:49:51] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 63%
+[m[32m[15:49:51] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 64%
+[m[32m[15:49:52] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 65%
+[m[32m[15:49:52] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 66%
+[m[32m[15:49:53] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 66%
+[m[32m[15:49:53] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 66%
+[m[32m[15:49:54] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 66%
+[m[32m[15:49:54] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 67%
+[m[32m[15:49:55] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 68%
+[m[32m[15:49:55] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 69%
+[m[32m[15:49:56] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 69%
+[m[32m[15:49:56] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 69%
+[m[32m[15:49:57] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 70%
+[m[32m[15:49:57] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 71%
+[m[32m[15:49:58] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 71%
+[m[32m[15:49:58] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 72%
+[m[32m[15:49:59] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 73%
+[m[32m[15:49:59] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 74%
+[m[32m[15:50:00] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 74%
+[m[32m[15:50:00] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 74%
+[m[32m[15:50:01] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 75%
+[m[32m[15:50:01] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 76%
+[m[32m[15:50:02] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 77%
+[m[32m[15:50:02] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 78%
+[m[32m[15:50:03] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 79%
+[m[32m[15:50:03] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 80%
+[m[32m[15:50:04] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 81%
+[m[32m[15:50:04] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 82%
+[m[32m[15:50:05] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 83%
+[m[32m[15:50:05] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 83%
+[m[32m[15:50:06] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 84%
+[m[32m[15:50:06] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 84%
+[m[32m[15:50:07] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 85%
+[m[32m[15:50:07] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 86%
+[m[32m[15:50:08] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 86%
+[m[32m[15:50:08] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 87%
+[m[32m[15:50:09] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 88%
+[m[32m[15:50:09] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 88%
+[m[32m[15:50:10] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 89%
+[m[32m[15:50:10] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 90%
+[m[32m[15:50:11] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 90%
+[m[32m[15:50:11] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 92%
+[m[32m[15:50:12] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 93%
+[m[32m[15:50:12] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 94%
+[m[32m[15:50:13] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 95%
+[m[32m[15:50:13] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 96%
+[m[32m[15:50:14] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 96%
+[m[32m[15:50:14] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 97%
+[m[32m[15:50:15] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 98%
+[m[32m[15:50:15] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 98%
+[m[32m[15:50:16] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Time elapsed: 86296 ms
+[m[32m[15:50:16] [Server thread/INFO] [ne.mi.se.pe.PermissionAPI/]: Successfully initialized permission handler forge:default_handler
+[m[32m[15:50:16] [Server thread/INFO] [minecraft/IntegratedServer]: Changing view distance to 4, from 10
+[m[32m[15:50:16] [Server thread/INFO] [minecraft/IntegratedServer]: Changing simulation distance to 12, from 0
+[m[33m[15:50:16] [Render thread/WARN] [io.ne.ut.in.SystemPropertyUtil/]: Unable to parse the boolean system property 'java.net.preferIPv6Addresses':system - using the default value: false
+[m[33m[15:50:16] [Render thread/WARN] [io.ne.ut.in.MacAddressUtil/]: Failed to find a usable hardware address from the network interfaces; using random bytes: 4b:8f:54:5d:fa:69:35:a1
+[m[32m[15:50:18] [Netty Local Client IO #0/INFO] [ne.mi.ne.NetworkHooks/]: Connected to a modded server.
+[m[32m[15:50:18] [Server thread/INFO] [minecraft/PlayerList]: Dev[local:E:9e23b141] logged in with entity id 171 at (75.5, 70.0, 204.5)
+[m[32m[15:50:18] [Server thread/INFO] [minecraft/MinecraftServer]: Dev joined the game
+[m[32m[15:50:18] [Server thread/INFO] [minecraft/MinecraftServer]: Gamerule doMobSpawning is now set to: false
+[mPROGRESSION_PROBE command=0 gamerule doMobSpawning false
+[32m[15:50:18] [Server thread/INFO] [minecraft/MinecraftServer]: Gamerule doDaylightCycle is now set to: false
+[mPROGRESSION_PROBE command=0 gamerule doDaylightCycle false
+[32m[15:50:18] [Server thread/INFO] [minecraft/MinecraftServer]: Set the time to 6000
+[mPROGRESSION_PROBE command=6000 time set noon
+[32m[15:50:18] [Server thread/INFO] [minecraft/MinecraftServer]: Set Dev's game mode to Spectator Mode
+[mPROGRESSION_PROBE command=1 gamemode spectator Dev
+[33m[15:50:18] [Render thread/WARN] [minecraft/ClientPacketListener]: Ignoring chat session from Dev due to missing Services public key
+[m[32m[15:50:18] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Press [L] to read [3mRiftstrata — A Wayfarer's Journal[m.[m
+[m[32m[15:50:18] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] [Server: Gamerule doMobSpawning is now set to: false]
+[m[32m[15:50:18] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] [Server: Gamerule doDaylightCycle is now set to: false]
+[m[32m[15:50:18] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] [Server: Set the time to 6000]
+[m[32m[15:50:18] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Your game mode has been updated to Spectator Mode
+[m[32m[15:50:18] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] [Server: Set Dev's game mode to Spectator Mode]
+[m[32m[15:50:22] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 0.500000, 122.000000, 0.500000
+[mPROGRESSION_PROBE command=1 tp Dev 0.5 122 0.5 0 0
+[33m[15:50:22] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 5525ms or 110 ticks behind
+[m[32m[15:50:22] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] [Server: Teleported Dev to 0.500000, 122.000000, 0.500000]
+[m[32m[15:50:22] [Render thread/INFO] [minecraft/AdvancementList]: Loaded 15 advancements
+[m[32m[15:50:22] [Server thread/INFO] [minecraft/MinecraftServer]: Test failed
+[mPROGRESSION_PROBE command=0 execute if loaded -20 120 -20
+[32m[15:50:22] [Server thread/INFO] [minecraft/MinecraftServer]: Test failed
+[mPROGRESSION_PROBE command=0 execute if loaded -20 120 -20
+[32m[15:50:23] [Server thread/INFO] [minecraft/MinecraftServer]: Test failed
+[mPROGRESSION_PROBE command=0 execute if loaded -20 120 -20
+[32m[15:50:23] [Server thread/INFO] [minecraft/MinecraftServer]: Test failed
+[mPROGRESSION_PROBE command=0 execute if loaded -20 120 -20
+[32m[15:50:24] [Server thread/INFO] [minecraft/MinecraftServer]: Test failed
+[mPROGRESSION_PROBE command=0 execute if loaded -20 120 -20
+[32m[15:50:25] [Server thread/INFO] [minecraft/MinecraftServer]: Test failed
+[mPROGRESSION_PROBE command=0 execute if loaded -20 120 -20
+[32m[15:50:25] [Server thread/INFO] [minecraft/MinecraftServer]: Test failed
+[mPROGRESSION_PROBE command=0 execute if loaded -20 120 -20
+[32m[15:50:26] [Server thread/INFO] [minecraft/MinecraftServer]: Test failed
+[mPROGRESSION_PROBE command=0 execute if loaded -20 120 -20
+[32m[15:50:27] [Server thread/INFO] [minecraft/MinecraftServer]: Test failed
+[mPROGRESSION_PROBE command=0 execute if loaded -20 120 -20
+[32m[15:50:28] [Server thread/INFO] [minecraft/MinecraftServer]: Test failed
+[mPROGRESSION_PROBE command=0 execute if loaded -20 120 -20
+[32m[15:50:28] [Server thread/INFO] [minecraft/MinecraftServer]: Test failed
+[mPROGRESSION_PROBE command=0 execute if loaded -20 120 -20
+[32m[15:50:29] [Server thread/INFO] [minecraft/MinecraftServer]: Test failed
+[mPROGRESSION_PROBE command=0 execute if loaded -20 120 -20
+[32m[15:50:30] [Server thread/INFO] [minecraft/MinecraftServer]: Test failed
+[mPROGRESSION_PROBE command=0 execute if loaded -20 120 -20
+[32m[15:50:30] [Server thread/INFO] [minecraft/MinecraftServer]: Test failed
+[mPROGRESSION_PROBE command=0 execute if loaded -20 120 -20
+[32m[15:50:31] [Server thread/INFO] [minecraft/MinecraftServer]: Test passed
+[mPROGRESSION_PROBE command=1 execute if loaded -20 120 -20
+[32m[15:50:32] [Server thread/INFO] [minecraft/MinecraftServer]: Test passed
+[mPROGRESSION_PROBE command=1 execute if loaded 20 120 20
+[32m[15:50:32] [Server thread/INFO] [minecraft/MinecraftServer]: Test passed
+[mPROGRESSION_PROBE command=1 execute if loaded -20 120 20
+[32m[15:50:32] [Server thread/INFO] [minecraft/MinecraftServer]: Test passed
+[mPROGRESSION_PROBE command=1 execute if loaded 20 120 -20
+[32m[15:50:33] [Server thread/INFO] [minecraft/MinecraftServer]: Successfully filled 1681 block(s)
+[mPROGRESSION_PROBE command=1681 fill -20 120 -20 20 120 20 minecraft:stone
+[32m[15:50:33] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] [Server: Successfully filled 1681 block(s)]
+[m[32m[15:50:33] [Server thread/INFO] [minecraft/MinecraftServer]: Test passed
+[mPROGRESSION_PROBE command=1 execute if block 0 120 0 minecraft:stone
+[32m[15:50:34] [Server thread/INFO] [minecraft/MinecraftServer]: Set Dev's game mode to Survival Mode
+[mPROGRESSION_PROBE command=1 gamemode survival Dev
+[32m[15:50:34] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 0.500000, 121.000000, 0.500000
+[mPROGRESSION_PROBE command=1 tp Dev 0.5 121 0.5 0 0
+[32m[15:50:34] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Your game mode has been updated to Survival Mode
+[m[32m[15:50:34] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] [Server: Set Dev's game mode to Survival Mode]
+[m[32m[15:50:34] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] [Server: Teleported Dev to 0.500000, 121.000000, 0.500000]
+[m[32m[15:50:34] [Server thread/INFO] [minecraft/MinecraftServer]: Dev has made the advancement [Cover Me with Diamonds]
+[m[32m[15:50:34] [Server thread/INFO] [minecraft/MinecraftServer]: Replaced a slot on Dev with [Diamond Boots]
+[mPROGRESSION_PROBE command=1 item replace entity Dev armor.feet with minecraft:diamond_boots
+[32m[15:50:34] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Dev has made the advancement [Cover Me with Diamonds]
+[m[32m[15:50:34] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] [Server: Replaced a slot on Dev with [Diamond Boots]]
+[m[32m[15:50:34] [Render thread/INFO] [minecraft/AdvancementList]: Loaded 22 advancements
+[m[33m[15:50:34] [Worker-Main-1/WARN] [mojang/YggdrasilMinecraftSessionService]: Couldn't look up profile properties for com.mojang.authlib.GameProfile@d37c91a[id=380df991-f603-344c-a090-369bad2a924a,name=Dev,properties={},legacy=false]
+com.mojang.authlib.exceptions.AuthenticationUnavailableException: Cannot contact authentication server
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:119) ~[authlib-4.0.43.jar%2379!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:91) ~[authlib-4.0.43.jar%2379!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilMinecraftSessionService.fillGameProfile(YggdrasilMinecraftSessionService.java:175) ~[authlib-4.0.43.jar%2379!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilMinecraftSessionService$1.load(YggdrasilMinecraftSessionService.java:51) ~[authlib-4.0.43.jar%2379!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilMinecraftSessionService$1.load(YggdrasilMinecraftSessionService.java:48) ~[authlib-4.0.43.jar%2379!/:?] {}
+	at com.google.common.cache.LocalCache$LoadingValueReference.loadFuture(LocalCache.java:3533) ~[guava-31.1-jre.jar%2377!/:?] {}
+	at com.google.common.cache.LocalCache$Segment.loadSync(LocalCache.java:2282) ~[guava-31.1-jre.jar%2377!/:?] {}
+	at com.google.common.cache.LocalCache$Segment.lockedGetOrLoad(LocalCache.java:2159) ~[guava-31.1-jre.jar%2377!/:?] {}
+	at com.google.common.cache.LocalCache$Segment.get(LocalCache.java:2049) ~[guava-31.1-jre.jar%2377!/:?] {}
+	at com.google.common.cache.LocalCache.get(LocalCache.java:3966) ~[guava-31.1-jre.jar%2377!/:?] {}
+	at com.google.common.cache.LocalCache.getOrLoad(LocalCache.java:3989) ~[guava-31.1-jre.jar%2377!/:?] {}
+	at com.google.common.cache.LocalCache$LocalLoadingCache.get(LocalCache.java:4950) ~[guava-31.1-jre.jar%2377!/:?] {}
+	at com.google.common.cache.LocalCache$LocalLoadingCache.getUnchecked(LocalCache.java:4956) ~[guava-31.1-jre.jar%2377!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilMinecraftSessionService.fillProfileProperties(YggdrasilMinecraftSessionService.java:149) ~[authlib-4.0.43.jar%2379!/:?] {}
+	at net.minecraft.client.Minecraft.m_91095_(Minecraft.java:2438) ~[client-1.20.1-20230612.114412-srg.jar%23154!/:?] {re:classloading,pl:accesstransformer:B,pl:runtimedistcleaner:A}
+	at net.minecraft.client.resources.SkinManager.m_118821_(SkinManager.java:107) ~[client-1.20.1-20230612.114412-srg.jar%23154!/:?] {re:classloading}
+	at java.util.concurrent.ForkJoinTask$RunnableExecuteAction.exec(ForkJoinTask.java:1395) ~[?:?] {}
+	at java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:373) ~[?:?] {}
+	at java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1182) ~[?:?] {}
+	at java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1655) ~[?:?] {}
+	at java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1622) ~[?:?] {}
+	at java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:165) ~[?:?] {}
+Caused by: java.net.UnknownHostException: sessionserver.mojang.com
+	at sun.nio.ch.NioSocketImpl.connect(NioSocketImpl.java:572) ~[?:?] {}
+	at java.net.SocksSocketImpl.connect(SocksSocketImpl.java:351) ~[?:?] {}
+	at java.net.Socket.connect(Socket.java:633) ~[?:?] {}
+	at sun.security.ssl.SSLSocketImpl.connect(SSLSocketImpl.java:304) ~[?:?] {}
+	at sun.net.NetworkClient.doConnect(NetworkClient.java:178) ~[?:?] {}
+	at sun.net.www.http.HttpClient.openServer(HttpClient.java:541) ~[?:?] {}
+	at sun.net.www.http.HttpClient.openServer(HttpClient.java:646) ~[?:?] {}
+	at sun.net.www.protocol.https.HttpsClient.<init>(HttpsClient.java:267) ~[?:?] {}
+	at sun.net.www.protocol.https.HttpsClient.New(HttpsClient.java:381) ~[?:?] {}
+	at sun.net.www.protocol.https.AbstractDelegateHttpsURLConnection.getNewHttpClient(AbstractDelegateHttpsURLConnection.java:196) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.plainConnect0(HttpURLConnection.java:1310) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.plainConnect(HttpURLConnection.java:1151) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.connect(HttpURLConnection.java:1080) ~[?:?] {}
+	at sun.net.www.protocol.https.AbstractDelegateHttpsURLConnection.connect(AbstractDelegateHttpsURLConnection.java:181) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.getInputStream0(HttpURLConnection.java:1719) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.getInputStream(HttpURLConnection.java:1644) ~[?:?] {}
+	at sun.net.www.protocol.https.HttpsURLConnectionImpl.getInputStream(HttpsURLConnectionImpl.java:224) ~[?:?] {}
+	at com.mojang.authlib.HttpAuthenticationService.performGetRequest(HttpAuthenticationService.java:140) ~[authlib-4.0.43.jar%2379!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:96) ~[authlib-4.0.43.jar%2379!/:?] {}
+	... 21 more
+[m[32m[15:50:34] [Server thread/INFO] [minecraft/MinecraftServer]: Expected whitespace to end one argument, but found trailing data
+[m[32m[15:50:34] [Server thread/INFO] [minecraft/MinecraftServer]: ...entity Dev[nbt={Inventory:[{Slot:100b,id:"minecraft:diamond_boots"}]}]<--[HERE]
+[mPROGRESSION_PROBE command=0 execute if entity Dev[nbt={Inventory:[{Slot:100b,id:"minecraft:diamond_boots"}]}]
+[32m[15:50:35] [Server thread/INFO] [minecraft/MinecraftServer]: Expected whitespace to end one argument, but found trailing data
+[m[32m[15:50:35] [Server thread/INFO] [minecraft/MinecraftServer]: ...entity Dev[nbt={Inventory:[{Slot:100b,id:"minecraft:diamond_boots"}]}]<--[HERE]
+[mPROGRESSION_PROBE command=0 execute if entity Dev[nbt={Inventory:[{Slot:100b,id:"minecraft:diamond_boots"}]}]
+[32m[15:50:36] [Server thread/INFO] [minecraft/MinecraftServer]: Expected whitespace to end one argument, but found trailing data
+[m[32m[15:50:36] [Server thread/INFO] [minecraft/MinecraftServer]: ...entity Dev[nbt={Inventory:[{Slot:100b,id:"minecraft:diamond_boots"}]}]<--[HERE]
+[mPROGRESSION_PROBE command=0 execute if entity Dev[nbt={Inventory:[{Slot:100b,id:"minecraft:diamond_boots"}]}]
+[32m[15:50:36] [Server thread/INFO] [minecraft/MinecraftServer]: Expected whitespace to end one argument, but found trailing data
+[m[32m[15:50:36] [Server thread/INFO] [minecraft/MinecraftServer]: ...entity Dev[nbt={Inventory:[{Slot:100b,id:"minecraft:diamond_boots"}]}]<--[HERE]
+[mPROGRESSION_PROBE command=0 execute if entity Dev[nbt={Inventory:[{Slot:100b,id:"minecraft:diamond_boots"}]}]
+[32m[15:50:37] [Server thread/INFO] [minecraft/MinecraftServer]: Expected whitespace to end one argument, but found trailing data
+[m[32m[15:50:37] [Server thread/INFO] [minecraft/MinecraftServer]: ...entity Dev[nbt={Inventory:[{Slot:100b,id:"minecraft:diamond_boots"}]}]<--[HERE]
+[mPROGRESSION_PROBE command=0 execute if entity Dev[nbt={Inventory:[{Slot:100b,id:"minecraft:diamond_boots"}]}]
+[32m[15:50:38] [Server thread/INFO] [minecraft/MinecraftServer]: Expected whitespace to end one argument, but found trailing data
+[m[32m[15:50:38] [Server thread/INFO] [minecraft/MinecraftServer]: ...entity Dev[nbt={Inventory:[{Slot:100b,id:"minecraft:diamond_boots"}]}]<--[HERE]
+[mPROGRESSION_PROBE command=0 execute if entity Dev[nbt={Inventory:[{Slot:100b,id:"minecraft:diamond_boots"}]}]
+[32m[15:50:38] [Server thread/INFO] [minecraft/MinecraftServer]: Expected whitespace to end one argument, but found trailing data
+[m[32m[15:50:38] [Server thread/INFO] [minecraft/MinecraftServer]: ...entity Dev[nbt={Inventory:[{Slot:100b,id:"minecraft:diamond_boots"}]}]<--[HERE]
+[mPROGRESSION_PROBE command=0 execute if entity Dev[nbt={Inventory:[{Slot:100b,id:"minecraft:diamond_boots"}]}]
+[32m[15:50:39] [Server thread/INFO] [minecraft/MinecraftServer]: Expected whitespace to end one argument, but found trailing data
+[m[32m[15:50:39] [Server thread/INFO] [minecraft/MinecraftServer]: ...entity Dev[nbt={Inventory:[{Slot:100b,id:"minecraft:diamond_boots"}]}]<--[HERE]
+[mPROGRESSION_PROBE command=0 execute if entity Dev[nbt={Inventory:[{Slot:100b,id:"minecraft:diamond_boots"}]}]
+[32m[15:50:40] [Server thread/INFO] [minecraft/MinecraftServer]: Expected whitespace to end one argument, but found trailing data
+[m[32m[15:50:40] [Server thread/INFO] [minecraft/MinecraftServer]: ...entity Dev[nbt={Inventory:[{Slot:100b,id:"minecraft:diamond_boots"}]}]<--[HERE]
+[mPROGRESSION_PROBE command=0 execute if entity Dev[nbt={Inventory:[{Slot:100b,id:"minecraft:diamond_boots"}]}]
+[32m[15:50:40] [Server thread/INFO] [minecraft/MinecraftServer]: Expected whitespace to end one argument, but found trailing data
+[m[32m[15:50:40] [Server thread/INFO] [minecraft/MinecraftServer]: ...entity Dev[nbt={Inventory:[{Slot:100b,id:"minecraft:diamond_boots"}]}]<--[HERE]
+[mPROGRESSION_PROBE command=0 execute if entity Dev[nbt={Inventory:[{Slot:100b,id:"minecraft:diamond_boots"}]}]
+[32m[15:50:41] [Server thread/INFO] [minecraft/MinecraftServer]: Expected whitespace to end one argument, but found trailing data
+[m[32m[15:50:41] [Server thread/INFO] [minecraft/MinecraftServer]: ...entity Dev[nbt={Inventory:[{Slot:100b,id:"minecraft:diamond_boots"}]}]<--[HERE]
+[mPROGRESSION_PROBE command=0 execute if entity Dev[nbt={Inventory:[{Slot:100b,id:"minecraft:diamond_boots"}]}]
+[32m[15:50:42] [Server thread/INFO] [minecraft/MinecraftServer]: Expected whitespace to end one argument, but found trailing data
+[m[32m[15:50:42] [Server thread/INFO] [minecraft/MinecraftServer]: ...entity Dev[nbt={Inventory:[{Slot:100b,id:"minecraft:diamond_boots"}]}]<--[HERE]
+[mPROGRESSION_PROBE command=0 execute if entity Dev[nbt={Inventory:[{Slot:100b,id:"minecraft:diamond_boots"}]}]
+[32m[15:50:42] [Server thread/INFO] [minecraft/MinecraftServer]: Expected whitespace to end one argument, but found trailing data
+[m[32m[15:50:42] [Server thread/INFO] [minecraft/MinecraftServer]: ...entity Dev[nbt={Inventory:[{Slot:100b,id:"minecraft:diamond_boots"}]}]<--[HERE]
+[mPROGRESSION_PROBE command=0 execute if entity Dev[nbt={Inventory:[{Slot:100b,id:"minecraft:diamond_boots"}]}]
+[32m[15:50:43] [Server thread/INFO] [minecraft/MinecraftServer]: Expected whitespace to end one argument, but found trailing data
+[m[32m[15:50:43] [Server thread/INFO] [minecraft/MinecraftServer]: ...entity Dev[nbt={Inventory:[{Slot:100b,id:"minecraft:diamond_boots"}]}]<--[HERE]
+[mPROGRESSION_PROBE command=0 execute if entity Dev[nbt={Inventory:[{Slot:100b,id:"minecraft:diamond_boots"}]}]
+[32m[15:50:44] [Server thread/INFO] [minecraft/MinecraftServer]: Expected whitespace to end one argument, but found trailing data
+[m[32m[15:50:44] [Server thread/INFO] [minecraft/MinecraftServer]: ...entity Dev[nbt={Inventory:[{Slot:100b,id:"minecraft:diamond_boots"}]}]<--[HERE]
+[mPROGRESSION_PROBE command=0 execute if entity Dev[nbt={Inventory:[{Slot:100b,id:"minecraft:diamond_boots"}]}]
+[32m[15:51:01] [Server thread/INFO] [minecraft/MinecraftServer]: Gamerule doMobSpawning is now set to: false
+[mPROGRESSION_PROBE command=0 gamerule doMobSpawning false
+[32m[15:51:01] [Server thread/INFO] [minecraft/MinecraftServer]: Gamerule doDaylightCycle is now set to: false
+[mPROGRESSION_PROBE command=0 gamerule doDaylightCycle false
+[32m[15:51:01] [Server thread/INFO] [minecraft/MinecraftServer]: Set the time to 6000
+[mPROGRESSION_PROBE command=6000 time set noon
+[32m[15:51:01] [Server thread/INFO] [minecraft/MinecraftServer]: Set Dev's game mode to Spectator Mode
+[mPROGRESSION_PROBE command=1 gamemode spectator Dev
+[32m[15:51:01] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 0.500000, 122.000000, 0.500000
+[mPROGRESSION_PROBE command=1 tp Dev 0.5 122 0.5 0 0
+[32m[15:51:01] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] [Server: Gamerule doMobSpawning is now set to: false]
+[m[32m[15:51:01] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] [Server: Gamerule doDaylightCycle is now set to: false]
+[m[32m[15:51:01] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] [Server: Set the time to 6000]
+[m[32m[15:51:01] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Your game mode has been updated to Spectator Mode
+[m[32m[15:51:01] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] [Server: Set Dev's game mode to Spectator Mode]
+[m[32m[15:51:01] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] [Server: Teleported Dev to 0.500000, 122.000000, 0.500000]
+[m[32m[15:51:02] [Server thread/INFO] [minecraft/MinecraftServer]: Test passed
+[mPROGRESSION_PROBE command=1 execute if loaded -20 120 -20
+[32m[15:51:02] [Server thread/INFO] [minecraft/MinecraftServer]: Test passed
+[mPROGRESSION_PROBE command=1 execute if loaded 20 120 20
+[32m[15:51:03] [Server thread/INFO] [minecraft/MinecraftServer]: Test passed
+[mPROGRESSION_PROBE command=1 execute if loaded -20 120 20
+[32m[15:51:03] [Server thread/INFO] [minecraft/MinecraftServer]: Test passed
+[mPROGRESSION_PROBE command=1 execute if loaded 20 120 -20
+[32m[15:51:03] [Server thread/INFO] [minecraft/MinecraftServer]: No blocks were filled
+[mPROGRESSION_PROBE command=0 fill -20 120 -20 20 120 20 minecraft:stone
+[32m[15:51:04] [Server thread/INFO] [minecraft/MinecraftServer]: Test passed
+[mPROGRESSION_PROBE command=1 execute if block 0 120 0 minecraft:stone
+[32m[15:51:04] [Server thread/INFO] [minecraft/MinecraftServer]: Set Dev's game mode to Survival Mode
+[mPROGRESSION_PROBE command=1 gamemode survival Dev
+[32m[15:51:04] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 0.500000, 121.000000, 0.500000
+[mPROGRESSION_PROBE command=1 tp Dev 0.5 121 0.5 0 0
+[32m[15:51:04] [Server thread/INFO] [minecraft/MinecraftServer]: Replaced a slot on Dev with [Diamond Boots]
+[mPROGRESSION_PROBE command=1 item replace entity Dev armor.feet with minecraft:diamond_boots
+[32m[15:51:04] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Your game mode has been updated to Survival Mode
+[m[32m[15:51:04] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] [Server: Set Dev's game mode to Survival Mode]
+[m[32m[15:51:04] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] [Server: Teleported Dev to 0.500000, 121.000000, 0.500000]
+[m[32m[15:51:04] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] [Server: Replaced a slot on Dev with [Diamond Boots]]
+[m[32m[15:51:05] [Server thread/INFO] [minecraft/MinecraftServer]: Test passed, count: 1
+[mPROGRESSION_PROBE command=1 execute if entity @a[name=Dev,nbt={Inventory:[{Slot:100b,id:"minecraft:diamond_boots"}]}]
+SMITHWIND_CLIENT mark=0 sample=1 tick=995 sprint=false input=(0.98000,0.00000) before=(0.017836000462502232, 0.0030162615090425808, 0.12491471658913103) turn=(0.9604193009657049, 0.0, -0.1371338747264218) actualDelta=(0.0, 0.0, 0.0) baseline=0.02000 measuredRatio=0.000000000 residual=0.000000000000 PASS
+SMITHWIND_CLIENT mark=0 sample=2 tick=996 sprint=false input=(0.98000,0.00000) before=(0.034066761351146994, -0.07544406518948656, 0.11367239537212806) turn=(0.8992347312594127, 0.0, -0.26949388097427673) actualDelta=(0.0, 0.0, 0.0) baseline=0.02000 measuredRatio=0.000000000 residual=0.000000000000 PASS
+SMITHWIND_CLIENT mark=0 sample=3 tick=997 sprint=false input=(0.98000,0.00000) before=(0.04883675418548237, -0.15233518685055708, 0.10344188276981374) turn=(0.8013769331320023, 0.0, -0.37834431513947786) actualDelta=(0.0, 0.0, 0.0) baseline=0.02000 measuredRatio=0.000000000 residual=0.000000000000 PASS
+SMITHWIND_CLIENT mark=0 sample=4 tick=998 sprint=false input=(0.98000,0.00000) before=(0.06227744805208603, -0.22768848754498797, 0.09413211603340184) turn=(0.68163980176099, 0.0, -0.4509702865846661) actualDelta=(0.0, 0.0, 0.0) baseline=0.02000 measuredRatio=0.000000000 residual=0.000000000000 PASS
+SMITHWIND_CLIENT mark=0 sample=5 tick=999 sprint=false input=(0.98000,0.00000) before=(0.07450847982319159, -0.30153472366278034, 0.08566022805910867) turn=(0.5579033516784953, 0.0, -0.4852722385135878) actualDelta=(0.0, 0.0, 0.0) baseline=0.02000 measuredRatio=0.000000000 residual=0.000000000000 PASS
+SMITHWIND_CLIENT mark=0 sample=6 tick=1000 sprint=false input=(0.98000,0.00000) before=(0.08563871905566922, -0.3739040364667221, 0.07795080978031778) turn=(0.44404628331163354, 0.0, -0.487840408732237) actualDelta=(0.0, 0.0, 0.0) baseline=0.02000 measuredRatio=0.000000000 residual=0.000000000000 PASS
+SMITHWIND_CLIENT mark=0 sample=7 tick=1001 sprint=false input=(0.98000,0.00000) before=(0.09576723704912601, -0.4448259643949201, 0.07093523894443052) turn=(0.3471880873817511, 0.0, -0.46872674794212976) actualDelta=(0.0, 0.0, 0.0) baseline=0.02000 measuredRatio=0.000000000 residual=0.000000000000 PASS
+SMITHWIND_CLIENT mark=0 sample=8 tick=1030 sprint=false input=(0.98000,0.00000) before=(0.017836000462502232, 0.08307781780646721, 0.11960680596284896) turn=(0.9586814770305396, 0.0, -0.1429604538810288) actualDelta=(0.0, 0.0, 0.0) baseline=0.02000 measuredRatio=0.000000000 residual=0.000000000000 PASS
+SMITHWIND_CLIENT mark=0 sample=9 tick=1031 sprint=false input=(0.98000,0.00000) before=(0.034066761351146994, 0.0030162615090425808, 0.10884219656300588) turn=(0.8925610494130665, 0.0, -0.2793646694192049) actualDelta=(0.0, 0.0, 0.0) baseline=0.02000 measuredRatio=0.000000000 residual=0.000000000000 PASS
+SMITHWIND_CLIENT mark=0 sample=10 tick=1032 sprint=false input=(0.98000,0.00000) before=(0.04883675418548237, -0.07544406518948656, 0.09904640172683556) turn=(0.7883406338196024, 0.0, -0.38870667764848366) actualDelta=(0.0, 0.0, 0.0) baseline=0.02000 measuredRatio=0.000000000 residual=0.000000000000 PASS
+SMITHWIND_CLIENT mark=0 sample=11 tick=1033 sprint=false input=(0.98000,0.00000) before=(0.06227744805208603, -0.15233518685055708, 0.09013222816901562) turn=(0.6633181091785537, 0.0, -0.4583239527698283) actualDelta=(0.0, 0.0, 0.0) baseline=0.02000 measuredRatio=0.000000000 residual=0.000000000000 PASS
+SMITHWIND_CLIENT mark=0 sample=12 tick=1034 sprint=false input=(0.98000,0.00000) before=(0.07450847982319159, -0.22768848754498797, 0.08202032999761596) turn=(0.5369223495312152, 0.0, -0.4877481966706299) actualDelta=(0.0, 0.0, 0.0) baseline=0.02000 measuredRatio=0.000000000 residual=0.000000000000 PASS
+SMITHWIND_CLIENT mark=0 sample=13 tick=1035 sprint=false input=(0.98000,0.00000) before=(0.08563871905566922, -0.30153472366278034, 0.07463850244889929) turn=(0.42305555408138107, 0.0, -0.48540544829018295) actualDelta=(0.0, 0.0, 0.0) baseline=0.02000 measuredRatio=0.000000000 residual=0.000000000000 PASS
+SMITHWIND_CLIENT mark=0 sample=14 tick=1036 sprint=false input=(0.98000,0.00000) before=(0.09576723704912601, -0.3739040364667221, 0.06792103918597098) turn=(0.32797411964155254, 0.0, -0.46243661225045757) actualDelta=(0.0, 0.0, 0.0) baseline=0.02000 measuredRatio=0.000000000 residual=0.000000000000 PASS
+SMITHWIND_CLIENT mark=0 sample=15 tick=1037 sprint=false input=(0.98000,0.00000) before=(0.10498418868880265, -0.4448259643949201, 0.06180814744053373) turn=(0.25224771891181985, 0.0, -0.4284551991149254) actualDelta=(0.0, 0.0, 0.0) baseline=0.02000 measuredRatio=0.000000000 residual=0.000000000000 PASS
+SMITHWIND_CLIENT mark=0 sample=16 tick=1065 sprint=false input=(0.98000,0.00000) before=(0.017836000462502232, 0.08307781780646721, 0.11960680596284896) turn=(0.9586814770305396, 0.0, -0.1429604538810288) actualDelta=(0.0, 0.0, 0.0) baseline=0.02000 measuredRatio=0.000000000 residual=0.000000000000 PASS
+SMITHWIND_CLIENT mark=0 sample=17 tick=1066 sprint=false input=(0.98000,0.00000) before=(0.034066761351146994, 0.0030162615090425808, 0.10884219656300588) turn=(0.8925610494130665, 0.0, -0.2793646694192049) actualDelta=(0.0, 0.0, 0.0) baseline=0.02000 measuredRatio=0.000000000 residual=0.000000000000 PASS
+SMITHWIND_CLIENT mark=0 sample=18 tick=1067 sprint=false input=(0.98000,0.00000) before=(0.04883675418548237, -0.07544406518948656, 0.09904640172683556) turn=(0.7883406338196024, 0.0, -0.38870667764848366) actualDelta=(0.0, 0.0, 0.0) baseline=0.02000 measuredRatio=0.000000000 residual=0.000000000000 PASS
+SMITHWIND_CLIENT mark=0 sample=19 tick=1068 sprint=false input=(0.98000,0.00000) before=(0.06227744805208603, -0.15233518685055708, 0.09013222816901562) turn=(0.6633181091785537, 0.0, -0.4583239527698283) actualDelta=(0.0, 0.0, 0.0) baseline=0.02000 measuredRatio=0.000000000 residual=0.000000000000 PASS
+SMITHWIND_CLIENT mark=0 sample=20 tick=1069 sprint=false input=(0.98000,0.00000) before=(0.07450847982319159, -0.22768848754498797, 0.08202032999761596) turn=(0.5369223495312152, 0.0, -0.4877481966706299) actualDelta=(0.0, 0.0, 0.0) baseline=0.02000 measuredRatio=0.000000000 residual=0.000000000000 PASS
+SMITHWIND_CLIENT mark=0 sample=21 tick=1070 sprint=false input=(0.98000,0.00000) before=(0.08563871905566922, -0.30153472366278034, 0.07463850244889929) turn=(0.42305555408138107, 0.0, -0.48540544829018295) actualDelta=(0.0, 0.0, 0.0) baseline=0.02000 measuredRatio=0.000000000 residual=0.000000000000 PASS
+SMITHWIND_CLIENT mark=0 sample=22 tick=1071 sprint=false input=(0.98000,0.00000) before=(0.09576723704912601, -0.3739040364667221, 0.06792103918597098) turn=(0.32797411964155254, 0.0, -0.46243661225045757) actualDelta=(0.0, 0.0, 0.0) baseline=0.02000 measuredRatio=0.000000000 residual=0.000000000000 PASS
+SMITHWIND_CLIENT mark=0 sample=23 tick=1072 sprint=false input=(0.98000,0.00000) before=(0.10498418868880265, -0.4448259643949201, 0.06180814744053373) turn=(0.25224771891181985, 0.0, -0.4284551991149254) actualDelta=(0.0, 0.0, 0.0) baseline=0.02000 measuredRatio=0.000000000 residual=0.000000000000 PASS
+SMITHWIND_CLIENT mark=0 sample=24 tick=1101 sprint=false input=(0.98000,0.00000) before=(0.017836000462502232, 0.08307781780646721, 0.11970175048865252) turn=(0.9587145480732153, 0.0, -0.1428519888225235) actualDelta=(0.0, 0.0, 0.0) baseline=0.02000 measuredRatio=0.000000000 residual=0.000000000000 PASS
+SMITHWIND_CLIENT mark=0 sample=25 tick=1102 sprint=false input=(0.98000,0.00000) before=(0.034066761351146994, 0.0030162615090425808, 0.10892859608397713) turn=(0.8926873500328582, 0.0, -0.27918258389479517) actualDelta=(0.0, 0.0, 0.0) baseline=0.02000 measuredRatio=0.000000000 residual=0.000000000000 PASS
+SMITHWIND_CLIENT mark=0 sample=26 tick=1103 sprint=false input=(0.98000,0.00000) before=(0.04883675418548237, -0.07544406518948656, 0.09912502529318531) turn=(0.7885851906389763, 0.0, -0.388518852788581) actualDelta=(0.0, 0.0, 0.0) baseline=0.02000 measuredRatio=0.000000000 residual=0.000000000000 PASS
+SMITHWIND_CLIENT mark=0 sample=27 tick=1104 sprint=false input=(0.98000,0.00000) before=(0.06227744805208603, -0.15233518685055708, 0.09020377561645589) turn=(0.6636581795350087, 0.0, -0.4581952087689939) actualDelta=(0.0, 0.0, 0.0) baseline=0.02000 measuredRatio=0.000000000 residual=0.000000000000 PASS
+SMITHWIND_CLIENT mark=0 sample=28 tick=1105 sprint=false input=(0.98000,0.00000) before=(0.07450847982319159, -0.22768848754498797, 0.08208543817666301) turn=(0.5373075651503179, 0.0, -0.48771098462909057) actualDelta=(0.0, 0.0, 0.0) baseline=0.02000 measuredRatio=0.000000000 residual=0.000000000000 PASS
+SMITHWIND_CLIENT mark=0 sample=29 tick=1106 sprint=false input=(0.98000,0.00000) before=(0.08563871905566922, -0.30153472366278034, 0.07469775089353964) turn=(0.42343714841596125, 0.0, -0.4854579228578147) actualDelta=(0.0, 0.0, 0.0) baseline=0.02000 measuredRatio=0.000000000 residual=0.000000000000 PASS
+SMITHWIND_CLIENT mark=0 sample=30 tick=1107 sprint=false input=(0.98000,0.00000) before=(0.09576723704912601, -0.3739040364667221, 0.06797495527214754) turn=(0.328320508511026, 0.0, -0.4625578323778374) actualDelta=(0.0, 0.0, 0.0) baseline=0.02000 measuredRatio=0.000000000 residual=0.000000000000 PASS
+[32m[15:51:18] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 0.500000, 121.000000, 0.500000
+[mPROGRESSION_PROBE command=1 tp Dev 0.5 121 0.5 0 0
+[32m[15:51:18] [Server thread/INFO] [minecraft/MinecraftServer]: Replaced a slot on Dev with [Diamond Boots]
+[mPROGRESSION_PROBE command=1 item replace entity Dev armor.feet with minecraft:diamond_boots{RiftstrataSmithing:79}
+[32m[15:51:18] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] [Server: Teleported Dev to 0.500000, 121.000000, 0.500000]
+[m[32m[15:51:18] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] [Server: Replaced a slot on Dev with [Diamond Boots]]
+[m[32m[15:51:18] [Server thread/INFO] [minecraft/MinecraftServer]: Test passed, count: 1
+[mPROGRESSION_PROBE command=1 execute if entity @a[name=Dev,nbt={Inventory:[{Slot:100b,id:"minecraft:diamond_boots",tag:{RiftstrataSmithing:79}}]}]
+SMITHWIND_CLIENT mark=79 sample=1 tick=1258 sprint=false input=(0.98000,0.00000) before=(0.017836000462502232, 0.08307781780646721, 0.11970175048865252) turn=(0.9587145480732153, 0.0, -0.1428519888225235) actualDelta=(0.0028761436442196475, 0.0, -4.2855596646756977E-4) baseline=0.02000 measuredRatio=0.150000000 residual=0.000000000000 PASS
+SMITHWIND_CLIENT mark=79 sample=2 tick=1259 sprint=false input=(0.98000,0.00000) before=(0.03668405214281674, 0.0030162615090425808, 0.10853861014325232) turn=(0.8795299450233462, 0.0, -0.29726493016467853) actualDelta=(0.0026385898350700376, 0.0, -8.917947904940327E-4) baseline=0.02000 measuredRatio=0.150000000 residual=0.000000000000 PASS
+SMITHWIND_CLIENT mark=79 sample=3 tick=1260 sprint=false input=(0.98000,0.00000) before=(0.05361960569365653, -0.07544406518948656, 0.09795860479416013) turn=(0.7540700903870392, 0.0, -0.4127553776097006) actualDelta=(0.002262210271161115, 0.0, -0.0012382661328290967) baseline=0.02000 measuredRatio=0.150000000 residual=0.000000000000 PASS
+SMITHWIND_CLIENT mark=79 sample=4 tick=1261 sprint=false input=(0.98000,0.00000) before=(0.06868845445604524, -0.15233518685055708, 0.08801551071840306) turn=(0.6090571067028621, 0.0, -0.47531612318580746) actualDelta=(0.001827171320108581, 0.0, -0.0014259483695574227) baseline=0.02000 measuredRatio=0.150000000 residual=0.000000000000 PASS
+SMITHWIND_CLIENT mark=79 sample=5 tick=1262 sprint=false input=(0.98000,0.00000) before=(0.08200522176814809, -0.22768848754498797, 0.07879650400835118) turn=(0.4704523843581059, 0.0, -0.4896099464838147) actualDelta=(0.001411357153074319, 0.0, -0.0014688298394514437) baseline=0.02000 measuredRatio=0.150000000 residual=0.000000000000 PASS
+SMITHWIND_CLIENT mark=79 sample=6 tick=1263 sprint=false input=(0.98000,0.00000) before=(0.09374508946850146, -0.30153472366278034, 0.07036818552169773) turn=(0.3531812512980912, 0.0, -0.47051103785144266) actualDelta=(0.0010595437538942765, 0.0, -0.0014115331135543252) baseline=0.02000 measuredRatio=0.150000000 residual=0.000000000000 PASS
+SMITHWIND_CLIENT mark=79 sample=7 tick=1264 sprint=false input=(0.98000,0.00000) before=(0.10410821918123281, -0.3739040364667221, 0.06275055549987067) turn=(0.26115589838673947, 0.0, -0.43327864260539445) actualDelta=(7.834676951602171E-4, 0.0, -0.0012998359278161842) baseline=0.02000 measuredRatio=0.150000000 residual=0.000000000000 PASS
+SMITHWIND_CLIENT mark=79 sample=8 tick=1265 sprint=false input=(0.98000,0.00000) before=(0.11328743827091385, -0.4448259643949201, 0.05592015642217884) turn=(0.19199937496192565, 0.0, -0.38896739084274723) actualDelta=(5.759981248857765E-4, 0.0, -0.0011669021725282391) baseline=0.02000 measuredRatio=0.150000000 residual=0.000000000000 PASS
+SMITHWIND_CLIENT mark=79 sample=9 tick=1293 sprint=false input=(0.98000,0.00000) before=(0.017836000462502232, 0.08307781780646721, 0.11960680596284896) turn=(0.9586814770305396, 0.0, -0.1429604538810288) actualDelta=(0.0028760444310916185, 0.0, -4.2888136164308255E-4) baseline=0.02000 measuredRatio=0.150000000 residual=0.000000000000 PASS
+SMITHWIND_CLIENT mark=79 sample=10 tick=1294 sprint=false input=(0.98000,0.00000) before=(0.03668396185886763, 0.0030162615090425808, 0.10845191451266281) turn=(0.8793861932983967, 0.0, -0.2974532051290491) actualDelta=(0.002638158579895189, 0.0, -8.923596153871532E-4) baseline=0.02000 measuredRatio=0.150000000 residual=0.000000000000 PASS
+SMITHWIND_CLIENT mark=79 sample=11 tick=1295 sprint=false input=(0.98000,0.00000) before=(0.05361913109304005, -0.07544406518948656, 0.09787919777738244) turn=(0.7537910910558016, 0.0, -0.41293374124308846) actualDelta=(0.0022613732731674024, 0.0, -0.001238801223729269) baseline=0.02000 measuredRatio=0.150000000 residual=0.000000000000 PASS
+SMITHWIND_CLIENT mark=79 sample=12 tick=1296 sprint=false input=(0.98000,0.00000) before=(0.06868726090127557, -0.15233518685055708, 0.08794276339831965) turn=(0.6086837982758841, 0.0, -0.47540947365037994) actualDelta=(0.0018260513948276519, 0.0, -0.0014262284209511367) baseline=0.02000 measuredRatio=0.150000000 residual=0.000000000000 PASS
+SMITHWIND_CLIENT mark=79 sample=13 tick=1297 sprint=false input=(0.98000,0.00000) before=(0.08200311650124137, -0.22768848754498797, 0.07873004909839178) turn=(0.4700521875055941, 0.0, -0.48959380484460996) actualDelta=(0.001410156562516779, 0.0, -0.0014687814145338263) baseline=0.02000 measuredRatio=0.150000000 residual=0.000000000000 PASS
+SMITHWIND_CLIENT mark=79 sample=14 tick=1298 sprint=false input=(0.98000,0.00000) before=(0.0937420811381223, -0.30153472366278034, 0.07030775561856811) turn=(0.35280768089763936, 0.0, -0.4704022473464477) actualDelta=(0.0010584230426929214, 0.0, -0.0014112067420393448) baseline=0.02000 measuredRatio=0.150000000 residual=0.000000000000 PASS
+SMITHWIND_CLIENT mark=79 sample=15 tick=1299 sprint=false input=(0.98000,0.00000) before=(0.10410446175328625, -0.3739040364667221, 0.06269586128452508) turn=(0.2608357703096801, 0.0, -0.43310940974018314) actualDelta=(7.825073109290342E-4, 0.0, -0.0012993282292205477) baseline=0.02000 measuredRatio=0.150000000 residual=0.000000000000 PASS
+SMITHWIND_CLIENT mark=79 sample=16 tick=1300 sprint=false input=(0.98000,0.00000) before=(0.11328314506170838, -0.4448259643949201, 0.05587084669051528) turn=(0.1917388234017421, 0.0, -0.3887676352158838) actualDelta=(5.752164702052254E-4, 0.0, -0.0011663029056476482) baseline=0.02000 measuredRatio=0.150000000 residual=0.000000000000 PASS
+SMITHWIND_CLIENT mark=79 sample=17 tick=1329 sprint=false input=(0.98000,0.00000) before=(0.017836000462502232, 0.0030162615090425808, 0.12507295745165065) turn=(0.9604678293411185, 0.0, -0.13696729490840567) actualDelta=(0.0028814034880233555, 0.0, -4.1090188472521494E-4) baseline=0.02000 measuredRatio=0.150000000 residual=0.000000000000 PASS
+SMITHWIND_CLIENT mark=79 sample=18 tick=1330 sprint=false input=(0.98000,0.00000) before=(0.03668883860081606, -0.07544406518948656, 0.11344247383529465) turn=(0.8872019307786952, 0.0, -0.28693316836453475) actualDelta=(0.002661605792336083, 0.0, -8.607995050936013E-4) baseline=0.02000 measuredRatio=0.150000000 residual=0.000000000000 PASS
+SMITHWIND_CLIENT mark=79 sample=19 tick=1331 sprint=false input=(0.98000,0.00000) before=(0.053644905892277155, -0.15233518685055708, 0.10244932659305488) turn=(0.7691209786525324, 0.0, -0.4027300509595368) actualDelta=(0.0023073629359575965, 0.0, -0.0012081901528786104) baseline=0.02000 measuredRatio=0.150000000 residual=0.000000000000 PASS
+SMITHWIND_CLIENT mark=79 sample=20 tick=1332 sprint=false input=(0.98000,0.00000) before=(0.06875256656360251, -0.22768848754498797, 0.09212943681571487) turn=(0.6294540228279069, 0.0, -0.4697367214972621) actualDelta=(0.0018883620684837232, 0.0, -0.0014092101644917893) baseline=0.02000 measuredRatio=0.150000000 residual=0.000000000000 PASS
+SMITHWIND_CLIENT mark=79 sample=21 tick=1333 sprint=false input=(0.98000,0.00000) before=(0.08211924737033278, -0.30153472366278034, 0.08255540863184563) turn=(0.492595642990197, 0.0, -0.48999313467943995) actualDelta=(0.0014777869289705897, 0.0, -0.001469979404038313) baseline=0.02000 measuredRatio=0.150000000 residual=0.000000000000 PASS
+SMITHWIND_CLIENT mark=79 sample=22 tick=1334 sprint=false input=(0.98000,0.00000) before=(0.09390930386728778, -0.3739040364667221, 0.07378774272385467) turn=(0.37408107535681256, 0.0, -0.4760911782889885) actualDelta=(0.0011222432260704351, 0.0, -0.001428273534866964) baseline=0.02000 measuredRatio=0.150000000 residual=0.000000000000 PASS
+SMITHWIND_CLIENT mark=79 sample=23 tick=1335 sprint=false input=(0.98000,0.00000) before=(0.10431471080975972, -0.4448259643949201, 0.06584711885968142) turn=(0.27922810323192837, 0.0, -0.44235191065331986) actualDelta=(8.376843096957881E-4, 0.0, -0.0013270557319599585) baseline=0.02000 measuredRatio=0.150000000 residual=0.000000000000 PASS
+SMITHWIND_CLIENT mark=79 sample=24 tick=1364 sprint=false input=(0.98000,0.00000) before=(0.017836000462502232, 0.08307781780646721, 0.11970175048865252) turn=(0.9587145480732153, 0.0, -0.1428519888225235) actualDelta=(0.0028761436442196475, 0.0, -4.2855596646756977E-4) baseline=0.02000 measuredRatio=0.150000000 residual=0.000000000000 PASS
+SMITHWIND_CLIENT mark=79 sample=25 tick=1365 sprint=false input=(0.98000,0.00000) before=(0.03668405214281674, 0.0030162615090425808, 0.10853861014325232) turn=(0.8795299450233462, 0.0, -0.29726493016467853) actualDelta=(0.0026385898350700376, 0.0, -8.917947904940327E-4) baseline=0.02000 measuredRatio=0.150000000 residual=0.000000000000 PASS
+SMITHWIND_CLIENT mark=79 sample=26 tick=1366 sprint=false input=(0.98000,0.00000) before=(0.05361960569365653, -0.07544406518948656, 0.09795860479416013) turn=(0.7540700903870392, 0.0, -0.4127553776097006) actualDelta=(0.002262210271161115, 0.0, -0.0012382661328290967) baseline=0.02000 measuredRatio=0.150000000 residual=0.000000000000 PASS
+SMITHWIND_CLIENT mark=79 sample=27 tick=1367 sprint=false input=(0.98000,0.00000) before=(0.06868845445604524, -0.15233518685055708, 0.08801551071840306) turn=(0.6090571067028621, 0.0, -0.47531612318580746) actualDelta=(0.001827171320108581, 0.0, -0.0014259483695574227) baseline=0.02000 measuredRatio=0.150000000 residual=0.000000000000 PASS
+SMITHWIND_CLIENT mark=79 sample=28 tick=1368 sprint=false input=(0.98000,0.00000) before=(0.08200522176814809, -0.22768848754498797, 0.07879650400835118) turn=(0.4704523843581059, 0.0, -0.4896099464838147) actualDelta=(0.001411357153074319, 0.0, -0.0014688298394514437) baseline=0.02000 measuredRatio=0.150000000 residual=0.000000000000 PASS
+SMITHWIND_CLIENT mark=79 sample=29 tick=1369 sprint=false input=(0.98000,0.00000) before=(0.09374508946850146, -0.30153472366278034, 0.07036818552169773) turn=(0.3531812512980912, 0.0, -0.47051103785144266) actualDelta=(0.0010595437538942765, 0.0, -0.0014115331135543252) baseline=0.02000 measuredRatio=0.150000000 residual=0.000000000000 PASS
+SMITHWIND_CLIENT mark=79 sample=30 tick=1370 sprint=false input=(0.98000,0.00000) before=(0.10410821918123281, -0.3739040364667221, 0.06275055549987067) turn=(0.26115589838673947, 0.0, -0.43327864260539445) actualDelta=(7.834676951602171E-4, 0.0, -0.0012998359278161842) baseline=0.02000 measuredRatio=0.150000000 residual=0.000000000000 PASS

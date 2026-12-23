@@ -1,0 +1,31 @@
+{
+  "artifact": "riftstrata 0.19.1",
+  "sha256": "a0eb564ab5e5f2636f559e4c88e92bb7cf9761ab69c702d05767c543a42cf2e4",
+  "method": "real Forge 47.3.0 Java17 offline GUI. Xorg authenticated loopback and Mesa llvmpipe. True X keyboard and mouse, synthetic test world isolated; game commands for test setup, not natural human play. Actual game F2 screenshots and display screenshots.",
+  "journal": "EN fresh survival first entry and actual bound K, 13 EN / 13 ZH hover screens; relog constructed older state from exact same version world with 9 guide flags removed restores 13 and no duplicate first hint, old historic binary save not tested; GUI scales 1,2 and fullscreen/windowed tested.",
+  "sky_lure": {
+    "Y99_10999": "altitude first; stack16",
+    "Y100_10999": "dusk;16",
+    "Y100_14000": "dusk;16",
+    "peaceful": "16 unchanged",
+    "obstructed_sky_and_space": "16 unchanged",
+    "false_positive_names": "240-Y100-time11000-success.png and 240-Ray-near-fail.png are failed preliminary attempts due to standing in collision volume; both remained16. Do not count as success/near.",
+    "success_11000": "240-offset-success.png actual aim from x10.5 at x14, Y100, time11000: summon, boss bar and 9s arrival, stack15.",
+    "near": "240-offset-near.png boss exists nearby;15 unchanged.",
+    "success_13999": "240-offset-13999-success.png actual summon at time13999, count14."
+  },
+  "audio": {
+    "sample_rate": 44100,
+    "channels": 2,
+    "seconds": 4.344512471655329,
+    "nonzero": 187743,
+    "peak": 10471,
+    "rms": [
+      1622.791,
+      2127.699
+    ],
+    "note": "Actual OpenAL->Pulse null sink stereo stream at summon; other game sounds possible, not human hearing or isolated sound event quantification. Screenshot has two subtitles with direction arrows."
+  },
+  "death": "gui-end-pause.png actual survival death by RiftRay; then GUI exit saves all four dimensions.",
+  "not_verified": "other 13 Boss context triggers, SkyLure border/ceiling/dimension/add failure, all #279 cues, all #253 close-collision tests, natural human exploration."
+}

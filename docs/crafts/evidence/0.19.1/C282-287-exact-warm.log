@@ -1,0 +1,295 @@
+[0.001s][warning][perf,memops] Cannot use file /tmp/hsperfdata_agent/5 because it is locked by another process (errno = 11)
+2026-12-22 15:27:43,836 main WARN Advanced terminal features are not available in this environment
+[15:27:44] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeserver, --fml.forgeVersion, 47.3.0, --fml.mcVersion, 1.20.1, --fml.forgeGroup, net.minecraftforge, --fml.mcpVersion, 20230612.114412, nogui]
+[15:27:44] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher 10.0.9+10.0.9+main.dcd20f30 starting: java version 17.0.21.1 by Eclipse Adoptium; OS Linux arch amd64 version 6.18.64
+[15:27:45] [main/WARN] [ne.mi.fm.lo.FMLConfig/CORE]: Configuration file /workspace/scratch/8b668d397669/close-crafts/exact/run-exact/config/fml.toml is not correct. Correcting
+[15:27:45] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowSkipGLVersions] was corrected from null to []
+[15:27:45] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowSquir] was corrected from null to false
+[15:27:45] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowShowCPU] was corrected from null to false
+[15:27:46] [main/INFO] [ne.mi.fm.lo.ImmediateWindowHandler/]: ImmediateWindowProvider not loading because launch target is forgeserver
+[15:27:46] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.5 Source=union:/workspace/scratch/8b668d397669/close-crafts/exact/run-exact/libraries/org/spongepowered/mixin/0.8.5/mixin-0.8.5.jar%2365!/ Service=ModLauncher Env=SERVER
+[15:27:47] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /workspace/scratch/8b668d397669/close-crafts/exact/run-exact/libraries/net/minecraftforge/fmlcore/1.20.1-47.3.0/fmlcore-1.20.1-47.3.0.jar is missing mods.toml file
+[15:27:47] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /workspace/scratch/8b668d397669/close-crafts/exact/run-exact/libraries/net/minecraftforge/javafmllanguage/1.20.1-47.3.0/javafmllanguage-1.20.1-47.3.0.jar is missing mods.toml file
+[15:27:47] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /workspace/scratch/8b668d397669/close-crafts/exact/run-exact/libraries/net/minecraftforge/lowcodelanguage/1.20.1-47.3.0/lowcodelanguage-1.20.1-47.3.0.jar is missing mods.toml file
+[15:27:47] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /workspace/scratch/8b668d397669/close-crafts/exact/run-exact/libraries/net/minecraftforge/mclanguage/1.20.1-47.3.0/mclanguage-1.20.1-47.3.0.jar is missing mods.toml file
+[15:27:47] [main/INFO] [ne.mi.fm.lo.mo.JarInJarDependencyLocator/]: Found 2 dependencies adding them to mods collection
+[15:27:51] [main/INFO] [mixin/]: Compatibility level set to JAVA_17
+[15:27:51] [main/INFO] [cp.mo.mo.LaunchServiceHandler/MODLAUNCHER]: Launching target 'forgeserver' with arguments [nogui]
+[15:28:11] [modloading-worker-0/INFO] [ne.mi.co.ForgeMod/FORGEMOD]: Forge mod loading, version 47.3.0, for MC 1.20.1 with MCP 20230612.114412
+[15:28:11] [modloading-worker-0/INFO] [ne.mi.co.MinecraftForge/FORGE]: MinecraftForge v47.3.0 Initialized
+[15:28:16] [Forge Version Check/INFO] [ne.mi.fm.VersionChecker/]: [forge] Starting version check at https://files.minecraftforge.net/net/minecraftforge/forge/promotions_slim.json
+[15:28:16] [Forge Version Check/WARN] [ne.mi.fm.VersionChecker/]: Failed to process update information
+java.net.ConnectException: null
+	at jdk.internal.net.http.HttpClientImpl.send(HttpClientImpl.java:900) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientFacade.send(HttpClientFacade.java:133) ~[java.net.http:?] {}
+	at net.minecraftforge.fml.VersionChecker$1.openUrlString(VersionChecker.java:139) ~[fmlcore-1.20.1-47.3.0.jar%23106!/:?] {}
+	at net.minecraftforge.fml.VersionChecker$1.process(VersionChecker.java:177) ~[fmlcore-1.20.1-47.3.0.jar%23106!/:?] {}
+	at java.lang.Iterable.forEach(Iterable.java:75) ~[?:?] {}
+	at net.minecraftforge.fml.VersionChecker$1.run(VersionChecker.java:114) ~[fmlcore-1.20.1-47.3.0.jar%23106!/:?] {}
+Caused by: java.net.ConnectException
+	at jdk.internal.net.http.common.Utils.toConnectException(Utils.java:1107) ~[java.net.http:?] {}
+	at jdk.internal.net.http.PlainHttpConnection.connectAsync(PlainHttpConnection.java:203) ~[java.net.http:?] {}
+	at jdk.internal.net.http.AsyncSSLConnection.connectAsync(AsyncSSLConnection.java:56) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Http2Connection.createAsync(Http2Connection.java:450) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Http2ClientImpl.getConnectionFor(Http2ClientImpl.java:133) ~[java.net.http:?] {}
+	at jdk.internal.net.http.ExchangeImpl.get(ExchangeImpl.java:98) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.establishExchange(Exchange.java:374) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsyncImpl0(Exchange.java:567) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsyncImpl(Exchange.java:411) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsync(Exchange.java:403) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsyncImpl(MultiExchange.java:431) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.lambda$responseAsyncImpl$7(MultiExchange.java:473) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture.uniHandle(CompletableFuture.java:934) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.uniHandleStage(CompletableFuture.java:950) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.handle(CompletableFuture.java:2340) ~[?:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsyncImpl(MultiExchange.java:463) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.lambda$responseAsync0$2(MultiExchange.java:351) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture$UniCompose.tryFire(CompletableFuture.java:1150) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.postComplete(CompletableFuture.java:510) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1773) ~[?:?] {}
+	at jdk.internal.net.http.HttpClientImpl$DelegatingExecutor.execute(HttpClientImpl.java:174) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture.completeAsync(CompletableFuture.java:2673) ~[?:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsync(MultiExchange.java:304) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientImpl.sendAsync(HttpClientImpl.java:991) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientImpl.send(HttpClientImpl.java:878) ~[java.net.http:?] {}
+	... 5 more
+Caused by: java.nio.channels.UnresolvedAddressException
+	at sun.nio.ch.Net.checkAddress(Net.java:159) ~[?:?] {}
+	at sun.nio.ch.Net.checkAddress(Net.java:167) ~[?:?] {}
+	at sun.nio.ch.SocketChannelImpl.checkRemote(SocketChannelImpl.java:816) ~[?:?] {}
+	at sun.nio.ch.SocketChannelImpl.connect(SocketChannelImpl.java:839) ~[?:?] {}
+	at jdk.internal.net.http.PlainHttpConnection.lambda$connectAsync$0(PlainHttpConnection.java:187) ~[java.net.http:?] {}
+	at java.security.AccessController.doPrivileged(AccessController.java:569) ~[?:?] {}
+	at jdk.internal.net.http.PlainHttpConnection.connectAsync(PlainHttpConnection.java:189) ~[java.net.http:?] {}
+	at jdk.internal.net.http.AsyncSSLConnection.connectAsync(AsyncSSLConnection.java:56) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Http2Connection.createAsync(Http2Connection.java:450) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Http2ClientImpl.getConnectionFor(Http2ClientImpl.java:133) ~[java.net.http:?] {}
+	at jdk.internal.net.http.ExchangeImpl.get(ExchangeImpl.java:98) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.establishExchange(Exchange.java:374) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsyncImpl0(Exchange.java:567) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsyncImpl(Exchange.java:411) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsync(Exchange.java:403) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsyncImpl(MultiExchange.java:431) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.lambda$responseAsyncImpl$7(MultiExchange.java:473) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture.uniHandle(CompletableFuture.java:934) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.uniHandleStage(CompletableFuture.java:950) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.handle(CompletableFuture.java:2340) ~[?:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsyncImpl(MultiExchange.java:463) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.lambda$responseAsync0$2(MultiExchange.java:351) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture$UniCompose.tryFire(CompletableFuture.java:1150) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.postComplete(CompletableFuture.java:510) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1773) ~[?:?] {}
+	at jdk.internal.net.http.HttpClientImpl$DelegatingExecutor.execute(HttpClientImpl.java:174) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture.completeAsync(CompletableFuture.java:2673) ~[?:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsync(MultiExchange.java:304) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientImpl.sendAsync(HttpClientImpl.java:991) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientImpl.send(HttpClientImpl.java:878) ~[java.net.http:?] {}
+	... 5 more
+[15:28:18] [main/INFO] [mojang/YggdrasilAuthenticationService]: Environment: authHost='https://authserver.mojang.com', accountsHost='https://api.mojang.com', sessionHost='https://sessionserver.mojang.com', servicesHost='https://api.minecraftservices.com', name='PROD'
+[15:28:18] [Yggdrasil Key Fetcher/ERROR] [mojang/YggdrasilServicesKeyInfo]: Failed to request yggdrasil public key
+com.mojang.authlib.exceptions.AuthenticationUnavailableException: Cannot contact authentication server
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:119) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:91) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilServicesKeyInfo.fetch(YggdrasilServicesKeyInfo.java:94) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilServicesKeyInfo.lambda$get$1(YggdrasilServicesKeyInfo.java:81) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:539) ~[?:?] {}
+	at java.util.concurrent.FutureTask.runAndReset(FutureTask.java:305) ~[?:?] {}
+	at java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:305) ~[?:?] {}
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136) ~[?:?] {}
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635) ~[?:?] {}
+	at java.lang.Thread.run(Thread.java:840) ~[?:?] {}
+Caused by: java.net.UnknownHostException: api.minecraftservices.com
+	at sun.nio.ch.NioSocketImpl.connect(NioSocketImpl.java:572) ~[?:?] {}
+	at java.net.SocksSocketImpl.connect(SocksSocketImpl.java:351) ~[?:?] {}
+	at java.net.Socket.connect(Socket.java:633) ~[?:?] {}
+	at sun.security.ssl.SSLSocketImpl.connect(SSLSocketImpl.java:304) ~[?:?] {}
+	at sun.net.NetworkClient.doConnect(NetworkClient.java:178) ~[?:?] {}
+	at sun.net.www.http.HttpClient.openServer(HttpClient.java:541) ~[?:?] {}
+	at sun.net.www.http.HttpClient.openServer(HttpClient.java:646) ~[?:?] {}
+	at sun.net.www.protocol.https.HttpsClient.<init>(HttpsClient.java:267) ~[?:?] {}
+	at sun.net.www.protocol.https.HttpsClient.New(HttpsClient.java:381) ~[?:?] {}
+	at sun.net.www.protocol.https.AbstractDelegateHttpsURLConnection.getNewHttpClient(AbstractDelegateHttpsURLConnection.java:196) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.plainConnect0(HttpURLConnection.java:1310) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.plainConnect(HttpURLConnection.java:1151) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.connect(HttpURLConnection.java:1080) ~[?:?] {}
+	at sun.net.www.protocol.https.AbstractDelegateHttpsURLConnection.connect(AbstractDelegateHttpsURLConnection.java:181) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.getInputStream0(HttpURLConnection.java:1719) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.getInputStream(HttpURLConnection.java:1644) ~[?:?] {}
+	at sun.net.www.protocol.https.HttpsURLConnectionImpl.getInputStream(HttpsURLConnectionImpl.java:224) ~[?:?] {}
+	at com.mojang.authlib.HttpAuthenticationService.performGetRequest(HttpAuthenticationService.java:140) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:96) ~[authlib-4.0.43.jar%2375!/:?] {}
+	... 9 more
+[15:28:18] [main/WARN] [ne.mi.co.ForgeHooks/WP]: The following mods have version differences that were not resolved:
+craftsclosureqa (version 1.0 -> MISSING)
+Things may not work well.
+[15:28:19] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/workspace/scratch/8b668d397669/close-crafts/exact/run-exact/libraries/net/minecraft/server/1.20.1-20230612.114412/server-1.20.1-20230612.114412-srg.jar%23105!/assets/.mcassetsroot' uses unexpected schema
+[15:28:19] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/workspace/scratch/8b668d397669/close-crafts/exact/run-exact/libraries/net/minecraft/server/1.20.1-20230612.114412/server-1.20.1-20230612.114412-srg.jar%23105!/data/.mcassetsroot' uses unexpected schema
+[15:28:19] [main/WARN] [minecraft/Pack]: Missing metadata in pack mod:craftsexactqa
+[15:28:19] [main/WARN] [minecraft/MinecraftServer]: Missing data pack mod:craftsexactqa
+[15:28:23] [main/INFO] [minecraft/RecipeManager]: Loaded 7 recipes
+[15:28:23] [main/INFO] [minecraft/AdvancementList]: Loaded 1421 advancements
+[15:28:26] [Server thread/INFO] [minecraft/DedicatedServer]: Starting minecraft server version 1.20.1
+[15:28:26] [Server thread/INFO] [minecraft/DedicatedServer]: Loading properties
+[15:28:26] [Server thread/INFO] [minecraft/DedicatedServer]: Default game type: SURVIVAL
+[15:28:26] [Server thread/INFO] [minecraft/MinecraftServer]: Generating keypair
+[15:28:27] [Server thread/INFO] [minecraft/DedicatedServer]: Starting Minecraft server on 127.0.0.1:26588
+[15:28:27] [Server thread/INFO] [minecraft/ServerConnectionListener]: Using epoll channel type
+[15:28:27] [Server thread/WARN] [io.ne.ut.in.MacAddressUtil/]: Failed to find a usable hardware address from the network interfaces; using random bytes: d2:9b:e0:9c:4a:42:ca:4f
+[15:28:27] [Server thread/WARN] [minecraft/DedicatedServer]: **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[15:28:27] [Server thread/WARN] [minecraft/DedicatedServer]: The server will make no attempt to authenticate usernames. Beware.
+[15:28:27] [Server thread/WARN] [minecraft/DedicatedServer]: While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
+[15:28:27] [Server thread/WARN] [minecraft/DedicatedServer]: To change this, set "online-mode" to "true" in the server.properties file.
+[15:28:27] [Server thread/INFO] [minecraft/DedicatedServer]: Preparing level "CloseCraftsSynthetic"
+[15:28:28] [Server thread/INFO] [minecraft/MinecraftServer]: Preparing start region for dimension minecraft:overworld
+[15:28:43] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[15:28:43] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[15:28:43] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[15:28:43] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[15:28:43] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[15:28:43] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[15:28:43] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[15:28:44] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[15:28:44] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[15:28:44] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[15:28:44] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[15:28:44] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[15:28:44] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[15:28:44] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[15:28:44] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[15:28:44] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[15:28:44] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[15:28:44] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[15:28:44] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[15:28:44] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[15:28:44] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[15:28:44] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[15:28:44] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[15:28:44] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[15:28:44] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[15:28:44] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[15:28:44] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[15:28:44] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[15:28:44] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[15:28:44] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[15:28:44] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[15:28:44] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[15:28:44] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[15:28:45] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[15:28:46] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[15:28:46] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[15:28:46] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[15:28:47] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[15:28:47] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[15:28:48] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[15:28:48] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[15:28:49] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 14%
+[15:28:49] [Server thread/INFO] [minecraft/LoggerChunkProgressListener]: Time elapsed: 21289 ms
+[15:28:49] [Server thread/INFO] [minecraft/DedicatedServer]: Done (22.186s)! For help, type "help"
+QA> craftsexact
+[15:29:21] [LanServerPinger #1/WARN] [minecraft/LanServerPinger]: LanServerPinger: Network is unreachable
+[15:29:21] [Server thread/INFO] [ne.mi.se.pe.PermissionAPI/]: Successfully initialized permission handler forge:default_handler
+[15:29:24] [Server thread/INFO] [minecraft/PlayerList]: CraftsExactSynthetic[embedded] logged in with entity id 3 at (10.5, -60.0, -8.5)
+[15:29:24] [Server thread/INFO] [minecraft/MinecraftServer]: CraftsExactSynthetic joined the game
+EXACT_CRAFTS_ASSERT 1 #282 star apple exact nutrition and native mana
+EXACT_CRAFTS_ASSERT 2 #282 honey venison exact nutrition and detox
+EXACT_CRAFTS_ASSERT 3 #282 hunter stew high sat
+EXACT_CRAFTS_ASSERT 4 #282 jam exact duration, food and bottle
+EXACT_CRAFTS_ASSERT 5 #282 actual crafting menu result honey_venison
+EXACT_CRAFTS_ASSERT 6 #282 full inventory direct result consumption honey_venison
+EXACT_CRAFTS_ASSERT 7 #282 full inventory craft container conserved honey_venison
+EXACT_CRAFTS_ASSERT 8 #282 actual crafting menu result gel_pudding
+EXACT_CRAFTS_ASSERT 9 #282 full inventory direct result consumption gel_pudding
+EXACT_CRAFTS_ASSERT 10 #282 full inventory craft container conserved gel_pudding
+EXACT_CRAFTS_ASSERT 11 #287 native variant spirit_sight → long_spirit_sight
+EXACT_CRAFTS_ASSERT 12 #287 native variant warmth → long_warmth
+EXACT_CRAFTS_ASSERT 13 #287 native variant steadfast → long_steadfast
+EXACT_CRAFTS_ASSERT 14 #287 native variant hunter_sight → long_hunter_sight
+EXACT_CRAFTS_ASSERT 15 #287 native variant deep_dive → long_deep_dive
+EXACT_CRAFTS_ASSERT 16 #287 native variant blood_fury → long_blood_fury
+EXACT_CRAFTS_ASSERT 17 #287 native variant steadfast → strong_steadfast
+EXACT_CRAFTS_ASSERT 18 #287 native variant deep_dive → strong_deep_dive
+EXACT_CRAFTS_ASSERT 19 #287 native variant blood_fury → strong_blood_fury
+EXACT_CRAFTS_ASSERT 20 #287 unsupported variant rejected spirit_sight glowstone_dust
+EXACT_CRAFTS_ASSERT 21 #287 unsupported variant rejected warmth glowstone_dust
+EXACT_CRAFTS_ASSERT 22 #287 unsupported variant rejected hunter_sight glowstone_dust
+EXACT_CRAFTS_ASSERT 23 #287 unsupported variant rejected purity glowstone_dust
+EXACT_CRAFTS_ASSERT 24 #287 unsupported variant rejected purity redstone
+EXACT_CRAFTS_ASSERT 25 #287 native variant mana → strong_mana
+EXACT_CRAFTS_ASSERT 26 #287 native variant mana_regeneration → long_mana_regeneration
+EXACT_CRAFTS_ASSERT 27 #287 native variant mana_regeneration → strong_mana_regeneration
+EXACT_CRAFTS_ASSERT 28 #287 native variant mana_expansion → long_mana_expansion
+EXACT_CRAFTS_ASSERT 29 #287 native variant mana_expansion → strong_mana_expansion
+EXACT_CRAFTS_ASSERT 30 #287 actual splash spirit_sight
+EXACT_CRAFTS_ASSERT 31 #287 vanilla lingering spirit_sight
+EXACT_CRAFTS_ASSERT 32 #287 actual splash long_spirit_sight
+EXACT_CRAFTS_ASSERT 33 #287 vanilla lingering long_spirit_sight
+EXACT_CRAFTS_ASSERT 34 #287 actual splash warmth
+EXACT_CRAFTS_ASSERT 35 #287 vanilla lingering warmth
+EXACT_CRAFTS_ASSERT 36 #287 actual splash long_warmth
+EXACT_CRAFTS_ASSERT 37 #287 vanilla lingering long_warmth
+EXACT_CRAFTS_ASSERT 38 #287 actual splash steadfast
+EXACT_CRAFTS_ASSERT 39 #287 vanilla lingering steadfast
+EXACT_CRAFTS_ASSERT 40 #287 actual splash long_steadfast
+EXACT_CRAFTS_ASSERT 41 #287 vanilla lingering long_steadfast
+EXACT_CRAFTS_ASSERT 42 #287 actual splash strong_steadfast
+EXACT_CRAFTS_ASSERT 43 #287 vanilla lingering strong_steadfast
+EXACT_CRAFTS_ASSERT 44 #287 actual splash hunter_sight
+EXACT_CRAFTS_ASSERT 45 #287 vanilla lingering hunter_sight
+EXACT_CRAFTS_ASSERT 46 #287 actual splash long_hunter_sight
+EXACT_CRAFTS_ASSERT 47 #287 vanilla lingering long_hunter_sight
+EXACT_CRAFTS_ASSERT 48 #287 actual splash purity
+EXACT_CRAFTS_ASSERT 49 #287 vanilla lingering purity
+EXACT_CRAFTS_ASSERT 50 #287 actual splash deep_dive
+EXACT_CRAFTS_ASSERT 51 #287 vanilla lingering deep_dive
+EXACT_CRAFTS_ASSERT 52 #287 actual splash long_deep_dive
+EXACT_CRAFTS_ASSERT 53 #287 vanilla lingering long_deep_dive
+EXACT_CRAFTS_ASSERT 54 #287 actual splash strong_deep_dive
+EXACT_CRAFTS_ASSERT 55 #287 vanilla lingering strong_deep_dive
+EXACT_CRAFTS_ASSERT 56 #287 actual splash blood_fury
+EXACT_CRAFTS_ASSERT 57 #287 vanilla lingering blood_fury
+EXACT_CRAFTS_ASSERT 58 #287 actual splash long_blood_fury
+EXACT_CRAFTS_ASSERT 59 #287 vanilla lingering long_blood_fury
+EXACT_CRAFTS_ASSERT 60 #287 actual splash strong_blood_fury
+EXACT_CRAFTS_ASSERT 61 #287 vanilla lingering strong_blood_fury
+EXACT_CRAFTS_ASSERT 62 #287 actual splash mana
+EXACT_CRAFTS_ASSERT 63 #287 vanilla lingering mana
+EXACT_CRAFTS_ASSERT 64 #287 actual splash strong_mana
+EXACT_CRAFTS_ASSERT 65 #287 vanilla lingering strong_mana
+EXACT_CRAFTS_ASSERT 66 #287 actual splash mana_regeneration
+EXACT_CRAFTS_ASSERT 67 #287 vanilla lingering mana_regeneration
+EXACT_CRAFTS_ASSERT 68 #287 actual splash long_mana_regeneration
+EXACT_CRAFTS_ASSERT 69 #287 vanilla lingering long_mana_regeneration
+EXACT_CRAFTS_ASSERT 70 #287 actual splash strong_mana_regeneration
+EXACT_CRAFTS_ASSERT 71 #287 vanilla lingering strong_mana_regeneration
+EXACT_CRAFTS_ASSERT 72 #287 actual splash mana_expansion
+EXACT_CRAFTS_ASSERT 73 #287 vanilla lingering mana_expansion
+EXACT_CRAFTS_ASSERT 74 #287 actual splash long_mana_expansion
+EXACT_CRAFTS_ASSERT 75 #287 vanilla lingering long_mana_expansion
+EXACT_CRAFTS_ASSERT 76 #287 actual splash strong_mana_expansion
+EXACT_CRAFTS_ASSERT 77 #287 vanilla lingering strong_mana_expansion
+EXACT_CRAFTS_ASSERT 78 #287 legacy strong expansion preserved
+EXACT_CRAFTS_ASSERT 79 #287 legacy strong mana actual restore80 + sickness
+EXACT_CRAFTS_PASS 79
+QA> save-all flush
+[15:29:25] [Server thread/INFO] [minecraft/MinecraftServer]: Saving the game (this may take a moment!)
+[15:29:33] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (CloseCraftsSynthetic): All chunks are saved
+[15:29:33] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[15:29:33] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[15:29:33] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (far_rift): All chunks are saved
+[15:29:33] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+[15:29:33] [Server thread/INFO] [minecraft/MinecraftServer]: Saved the game
+QA> stop
+[15:29:33] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 11532ms or 230 ticks behind
+[15:29:33] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping the server
+[15:29:33] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[15:29:33] [Server thread/INFO] [minecraft/MinecraftServer]: Saving players
+[15:29:33] [Server thread/INFO] [minecraft/MinecraftServer]: Saving worlds
+[15:29:38] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[CloseCraftsSynthetic]'/minecraft:overworld
+[15:29:50] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[CloseCraftsSynthetic]'/minecraft:the_nether
+[15:29:50] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[CloseCraftsSynthetic]'/minecraft:the_end
+[15:29:50] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[CloseCraftsSynthetic]'/riftstrata:far_rift
+[15:29:50] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (CloseCraftsSynthetic): All chunks are saved
+[15:29:50] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[15:29:50] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[15:29:50] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (far_rift): All chunks are saved
+[15:29:50] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved

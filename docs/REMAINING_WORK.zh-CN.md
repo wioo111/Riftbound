@@ -6,9 +6,19 @@
 
 归档前 main：`8ae004673ea820a49f01797dd1d79125085dd328b90c39b31ea5ae564f0195bf`。完整归档路径和校验：[`archive/pre-cleanup-20261223`](https://github.com/wioo111/Riftstrata/tree/archive/pre-cleanup-20261223) → `c0c72643514df73fc4ed27a77f744a315fa9b0cc652dec6b6b6206fb256e06ff`；[分支恢复映射](archive/20261223-branches.csv)；[工单索引](archive/20261223-work-items.json)。本地完整 Git bundle 314,152,052 字节，SHA256 `18d8dde8c87ed92428c02860b856f623e8fb5794fee36a02c94877668e076078`，独立完整恢复及 fsck 已通过，全部168远端头与186原始refs核对成功。完整119个工单正文、评论、审查及差异数据保存在私有 A 盘归档，原GitHub记录亦可查。所有原PR/Issue及原提交 SHA 永久保留，原始正文和历史评论保留。
 
-## 现有未完成验收 / 开发工单（56）
+## 本轮已满足功能验收（等待远端确认关闭）
 
-逐项以原正文为验收合同。此表是仍开放的工作，不是已完成列表。原 #283 完成结项，#19–21 的未验收要求归并入 #36/#35/#33。
+- [#251](https://github.com/wioo111/Riftstrata/issues/251)：双语13节点、真实改键K、首入、GUI缩放及构造旧状态重登补九篇；历史旧版二进制档未重新加载（按用户此前要求停止旧档专项）。
+- [#276](https://github.com/wioo111/Riftstrata/issues/276)：C12真实远床冷重启17项、正常睡眠4项，并在正式0.19.1追加31项双玩家/换手/毁床/战斗/超时/重复/消耗；均完成。
+- [#282](https://github.com/wioo111/Riftstrata/issues/282)：28配方，20食物，实际食用/营养/魔力及满背包原版容器归还、冷重启；正式0.19.1实证。
+- [#286](https://github.com/wioo111/Riftstrata/issues/286)：既有C3/C5锻造、铁砧、砂轮主流程；正式0.19.1原生追加25项及真实客户端30样本精确15%空中转向。
+- [#287](https://github.com/wioo111/Riftstrata/issues/287)：十药、九特殊交互在既有C5实测基础上补齐正式0.19.1全变体、效果、旧药、失败及重载。
+
+[补验日志、截图散列](crafts/evidence/0.19.1/closure-supplement/sha256.json)，[当前包真实GUI说明](crafts/evidence/0.19.1/supplement-journal/summary.json)。血肉墙真实冷重启带伤UUID保留已通过，但多种子和客户端完整战斗仍待补；#277 还缺望远镜多角色及其他正例。
+
+## 现有未完成验收 / 开发工单（51）
+
+逐项以原正文为验收合同。此表是仍须继续完成的工作。原 #283 完成结项，#19–21 的未验收要求归并入 #36/#35/#33。
 
 | 原任务 | 原标题 | 主要剩余事项 |
 |---|---|---|
@@ -40,7 +50,6 @@
 | [#79](https://github.com/wioo111/Riftstrata/issues/79) | 世界扩展追加｜血肉墙独立 Boss、下界生存入口与建模 | 带伤冷读、三个种子、声画、性能。 |
 | [#177](https://github.com/wioo111/Riftstrata/issues/177) | 全量更名｜Riftstrata · 诸界断层，迁移全部内部标识，现行源码与成品旧名零残留 | 最终全量零旧命名、旧档转换覆盖。 |
 | [#240](https://github.com/wioo111/Riftstrata/issues/240) | 全模组文案重构｜14 个 Boss 按召唤失败原因提示，Shift 查看精确条件 | 全14召唤边界、新版客户端。 |
-| [#251](https://github.com/wioo111/Riftstrata/issues/251) | 游戏内引导定稿｜诸界断层·行者手记 · 十二篇中英文全文、图标与四行排版 | 实际改键、新版英文及旧角色扩篇。 |
 | [#253](https://github.com/wioo111/Riftstrata/issues/253) | P0 · 全局修复 H｜14 位 Boss 体型、贴身消失、穿模与实体接触反馈 | 全14逐阶段近景、碰撞、多人。 |
 | [#254](https://github.com/wioo111/Riftstrata/issues/254) | 荒野遗咒 A｜声音、潜行与诱敌 · 雪球落地引开矿工 | 矿工失联恢复及密集性能。 |
 | [#255](https://github.com/wioo111/Riftstrata/issues/255) | 荒野遗咒 B｜十种原创普通怪物 · 动作预警与反制 | 十种自然行为、和平卸载。 |
@@ -55,17 +64,13 @@
 | [#273](https://github.com/wioo111/Riftstrata/issues/273) | [P0] 长夜无归 B｜失落村庄 · 三类村庄变体与探索路线 | 地图到村、墓室退出、昼夜居民重载。 |
 | [#274](https://github.com/wioo111/Riftstrata/issues/274) | [P0] 长夜无归 C｜血月重构 · 入夜预兆、围村、野猎与黎明 | 黎明残色残音客户端。 |
 | [#275](https://github.com/wioo111/Riftstrata/issues/275) | [P0] 长夜无归 D｜荒野异种 · 八种生物与原版反制 | 其余五种普通tick自然正例、逐种反制近景。 |
-| [#276](https://github.com/wioo111/Riftstrata/issues/276) | [P0] 长夜无归 E｜报晓鸡首 · 床与安全返程 | 多人、战斗、换手、超时。 |
 | [#277](https://github.com/wioo111/Riftstrata/issues/277) | [P1] 长夜无归 F｜诡异法器 · 七种原版场景交互 | 各负分支多人重复。 |
 | [#278](https://github.com/wioo111/Riftstrata/issues/278) | [P1] 长夜无归 G｜村民、村钟、铁傀儡与制图交易 | 流浪商人、多人、次日。 |
 | [#279](https://github.com/wioo111/Riftstrata/issues/279) | [P0] 长夜无归 H｜环境与声音 · 寻路反馈、血月与村庄异响 | 实屏字幕低设置、听辨、性能。 |
 | [#280](https://github.com/wioo111/Riftstrata/issues/280) | 百工奇术 00｜开发总控 · 117 条配方、47 项交互与统一交付 | 百工奇术总控：所有子任务下述未验事项与统一完整验收。 |
 | [#281](https://github.com/wioo111/Riftstrata/issues/281) | 百工奇术 01｜生产基线、生态掉落与高炉回收 · 01–27、54–59 | 七目标生物自然刷新、抢夺及原料掉落链。 |
-| [#282](https://github.com/wioo111/Riftstrata/issues/282) | 百工奇术 02｜狩猎、炊事与野外补给 · 28–35、46–49、60–75 | 部分食物实际效果、满包与重启。 |
 | [#284](https://github.com/wioo111/Riftstrata/issues/284) | 百工奇术 04｜局地雷暴、雷暴指南针与充能棱晶 · I37–I38 | 首次自然雷暴到下一处完整路线、多方争用、重登。 |
 | [#285](https://github.com/wioo111/Riftstrata/issues/285) | 百工奇术 05｜原版红石接入、灯具与自动防御 · 36–41、I32–I36 | 守村电路端到端及重载。 |
-| [#286](https://github.com/wioo111/Riftstrata/issues/286) | 百工奇术 06｜锻造十二件装备、铁砧维修与砂轮拆除 · 76–87、I06–I15 | 实际雪地减速、流风靴精确转向增幅15%、卸下/死亡清除连击链；保留已通过39项实测。 |
-| [#287](https://github.com/wioo111/Riftstrata/issues/287) | 百工奇术 07｜酿造、灵魂营火和炼药锅 · 108–117、I01–I05、I28–I31 | 旧三剂回归、新药部分实际效果。 |
 | [#288](https://github.com/wioo111/Riftstrata/issues/288) | 百工奇术 08｜探险地图维护与四地考古 · I16–I19、I44–I47 | 四地自然刷取、有效图、满包与重登。 |
 | [#289](https://github.com/wioo111/Riftstrata/issues/289) | 百工奇术 09｜织布机八面战旗与五张可播放唱片 · I20–I27、I39–I43 | 冰寺唱片自然中奖、Boss资格及真人听感；三个自然箱未中奖，256次真实抽取36中。 |
 
