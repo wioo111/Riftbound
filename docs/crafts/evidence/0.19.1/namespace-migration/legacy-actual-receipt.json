@@ -5,7 +5,13 @@
   "source_historic_git_commit": null,
   "source_scope": "Actual official pre-rename Forge synthetic world, exact input ZIP and manifest of 27 files; one disposable QA player, not personal data",
   "source_world_sha256": "2f53a62a9fc00ff4a1091a5c2825fb1f0edfcc0e3abd0d90c957bf32eb54b379",
-  "converted": {"files":27,"changed":16,"identity_matches":332,"source_untouched":true,"decoded_retired_id_hits":0},
+  "converted": {
+    "files": 27,
+    "changed": 16,
+    "identity_matches": 332,
+    "source_untouched": true,
+    "decoded_retired_id_hits": 0
+  },
   "production_package": "a0eb564ab5e5f2636f559e4c88e92bb7cf9761ab69c702d05767c543a42cf2e4",
   "private_observer_sha256": "fc54b96dfab6c38d097e5d36dd169fd3fd7e00a6bbd132730e2d14496b9b0e45",
   "native_assertions_passed": 18,
@@ -16,5 +22,14 @@
   "renamed_keys": 130,
   "original_mod_block_positions_preserved": 3,
   "native_player_uuid": "fdaffec9-4aa7-3ca0-91e9-063bcc975695",
-  "boundary": "Authentic saved historic player loaded with original inventory, health, mana, earned advancements, original block positions and numeric registry IDs. Historic boss entity persistence test is independent; no original user save opened."
+  "boundary": "Authentic saved historic player loaded with original inventory, health, mana, earned advancements, original block positions and numeric registry IDs. Historic boss entity persistence test is independent; no original user save opened.",
+  "source_production_input_match": {
+    "scope": "src/main + gradle directory + five root Gradle/build wrapper files",
+    "files": 706,
+    "matched_candidates": [
+      "9c46ddda4fd68f3d28eccf7d44c10ac23c1053d6fce0995cc22f71ca63dd5088",
+      "ef0839dc9d1119e70d89ff1e24d23c8d7a2ff52f49f7188a56371a62777a14de"
+    ],
+    "comparison": "Exact Git SHA-256 blobs, zero additions, deletions or content differences across both candidates; 208 historical commits reviewed. Artifact does not embed checkout HEAD."
+  }
 }
