@@ -1,0 +1,64 @@
+{
+  "seed": 948123,
+  "status": "PASS real natural template resident cold read, actual native unload, real disk reload, Peaceful removal and Normal non-recreation; Creative observer loading only, not combat",
+  "candidateSha256": "a8959cc7185472396d597cf822f355a20c62c6a9300314cdb62ac28a08653b92",
+  "fixtureSha256": "a71d3587a7efc00747a8fbfa030cf60e0b4f0914002369152de0e1cd4b93c2c7",
+  "processExitCode": 0,
+  "expectedCount": 2,
+  "initialCount": 2,
+  "actualUnloadedCount": 2,
+  "sameUuidDiskReloadNewObjects": 2,
+  "actualPeacefulRemovedCount": 2,
+  "postPeacefulStoredOldUUIDCount": 0,
+  "untouchedOtherNaturalSitesIdenticalActualRecords": [],
+  "originalDonorEntities": [
+    {
+      "type": "riftstrata:acid_beetle",
+      "uuid": [
+        1056154806,
+        1926185167,
+        -1752638821,
+        -2101597450
+      ],
+      "pos": [
+        -1074.5,
+        -12.0,
+        -4005.5
+      ],
+      "chunk": [
+        -68,
+        -251
+      ],
+      "persistent": 1,
+      "uuidString": "3ef3a4b6-72cf-40cf-9788-da9b82bc2af6"
+    },
+    {
+      "type": "riftstrata:silent_miner",
+      "uuid": [
+        466894043,
+        -856667651,
+        -1310739800,
+        -9965967
+      ],
+      "pos": [
+        13065.5,
+        -12.0,
+        23545.5
+      ],
+      "chunk": [
+        816,
+        1471
+      ],
+      "persistent": 1,
+      "uuidString": "1bd43cdb-ccf0-49fd-b1df-b2a8ff67ee71"
+    }
+  ],
+  "actualRemainingTargetEntities": [],
+  "files": {
+    "native.log": "f547b01231cce56a6a23159f4f84a8eefc1e88b0364fcd56be20e3fd941abe69",
+    "actual-post-peaceful-entities-readback.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "Wild275Observer.java": "8b034dd23deaf1ba26b968a8bcdfbf272c99cf4fd13f8bcb63b3d382ac193168",
+    "donor-entities-readback.jsonl": "60e19578c1e5c935f56d950d0e9bb21fa712270cd368d469034a294b9ef6e093",
+    "run.py": "395d26de49dfeb8b48bddee5b5aa59e7a136827751dd135a06ef6e656a6f32c5"
+  }
+}

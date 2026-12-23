@@ -1,0 +1,22 @@
+{
+  "testStatus": "HOLD: observer demanded removal reason at callback, actual callback reported null; no later reload or peaceful test",
+  "processExitCode": 0,
+  "nativeLogSha256": "41fe934547127703b4bf2491ea4416e498b8807e37037f36b145e9c0a1852f1a",
+  "seed": 12001,
+  "candidateSha256": "a8959cc7185472396d597cf822f355a20c62c6a9300314cdb62ac28a08653b92",
+  "fixtureV2Sha256": "2377bab491b1a5e9db8e01df5b0b9408e6120fa5ca9574cb4bb958b5524b5961",
+  "fixtureV3Sha256": "a71d3587a7efc00747a8fbfa030cf60e0b4f0914002369152de0e1cd4b93c2c7",
+  "actualInitial": 3,
+  "actualDiskAfterStopSameUUIDCount": 3,
+  "leaveCallbackReason": "null, not credited as unload proof",
+  "laterActualReload": "not reached by v2",
+  "actualPeacefulRemoval": "not reached by v2",
+  "files": {
+    "v2-native.log": "41fe934547127703b4bf2491ea4416e498b8807e37037f36b145e9c0a1852f1a",
+    "actual-v2-post-stop-entities-readback.jsonl": "f736711b4470aa123474a0766cf09a9d2869093c2477ebffea44f5873cf9165e",
+    "Wild275Observer-v2.java": "2a873a640a8fe1a1a1da15431f7f12d8fdecf242fbcc655a9684434896d511a9",
+    "Wild275Observer-v3.java": "8b034dd23deaf1ba26b968a8bcdfbf272c99cf4fd13f8bcb63b3d382ac193168",
+    "donor-entities-readback.jsonl": "f736711b4470aa123474a0766cf09a9d2869093c2477ebffea44f5873cf9165e",
+    "matched-uuid-disk-readback.json": "4366a9b66a89fa294b651c6971e139b5ea4beddd990de790e27caab61285ff34"
+  }
+}

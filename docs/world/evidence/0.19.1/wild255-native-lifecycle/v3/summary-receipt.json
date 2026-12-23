@@ -1,0 +1,343 @@
+{
+  "scope": "Actual controlled Creative observer loading natural structure residents; no entity creation, world edits or natural-spawn augmentation. Prior actual behavioral survival tests separate.",
+  "candidateSha256": "a8959cc7185472396d597cf822f355a20c62c6a9300314cdb62ac28a08653b92",
+  "fixtureSha256": "a71d3587a7efc00747a8fbfa030cf60e0b4f0914002369152de0e1cd4b93c2c7",
+  "completeSeeds": 4,
+  "uniqueSpecies": 10,
+  "uniqueOriginalNaturalUUIDs": 12,
+  "actualColdInitial": 12,
+  "actualFullChunkUnloaded": 12,
+  "sameUuidDiskLoadedNewObject": 12,
+  "actualNativePeacefulRemoved": 12,
+  "actualNormalNoRecreationAndDiskAbsent": 12,
+  "v2HOLDReceiptSha256": "8aa71cd6c34a825a2864f1b4b8dbcff2095a44b59284dbcfb466e4c71a04d169",
+  "v2HOLDExplanation": "Forge EntityLeaveLevelEvent is from onTrackingEnd, removalReason null at that stage. v3 waits for actual removed original with UNLOADED_TO_CHUNK plus FullChunk absent and no entity tick, then new object loadedFromDisk. The actual v2 HOLD is preserved, not represented as passing.",
+  "arms": [
+    {
+      "seed": 12001,
+      "count": 3,
+      "receiptSha256": "84f5111a72a03dd32ead817306f66918a8a16fbaebecffc4fd972d043d8e040e",
+      "nativeLogSha256": "764bc82b7b06f79f8fb1b35142603841539abb9d9f748b16906f35216f751241"
+    },
+    {
+      "seed": 735,
+      "count": 3,
+      "receiptSha256": "94b94977e5a3e8cef35d53225dd6b4afc3a22ffa526e5001faef64a651a42fcf",
+      "nativeLogSha256": "f61b0f78e4dd6f6e6bb820a1b90a6ff800f7bf3bcbb5cf0409c8e0f31711fc9b"
+    },
+    {
+      "seed": 948123,
+      "count": 2,
+      "receiptSha256": "860f303c1d84845a5a38fe811bb03a6c0454f8ed18aca5c34d2e20e2bd4a4a20",
+      "nativeLogSha256": "f547b01231cce56a6a23159f4f84a8eefc1e88b0364fcd56be20e3fd941abe69"
+    },
+    {
+      "seed": 2029,
+      "count": 4,
+      "receiptSha256": "e417630786200f8251dd1167d87e1e04afe6869364156d7b034214c024820295",
+      "nativeLogSha256": "e9fb9b016ad9ceeff9fc475ab3f82fa0f930657112a7e373e2993fd98f62ae12"
+    }
+  ],
+  "rows": [
+    {
+      "type": "riftstrata:corpse_dog",
+      "uuid": [
+        1405492690,
+        -1675473579,
+        -1946157971,
+        -1286153957
+      ],
+      "pos": [
+        5592.5,
+        79.0,
+        771.5
+      ],
+      "chunk": [
+        349,
+        48
+      ],
+      "persistent": 1,
+      "uuidString": "53c61dd2-9c22-4d55-8bff-fc6db356d91b",
+      "seed": 12001,
+      "actualNativeUnloaded": true,
+      "sameUuidDiskLoadedNewObject": true,
+      "actualPeacefulRemoved": true,
+      "afterNormalOriginalUuidAbsentFromAnvil": true
+    },
+    {
+      "type": "riftstrata:bell_keeper",
+      "uuid": [
+        -975107874,
+        1359233955,
+        -1700446715,
+        249029604
+      ],
+      "pos": [
+        5609.5,
+        79.0,
+        791.5
+      ],
+      "chunk": [
+        350,
+        49
+      ],
+      "persistent": 1,
+      "uuidString": "c5e108de-5104-43a3-9aa5-3e050ed7e3e4",
+      "seed": 12001,
+      "actualNativeUnloaded": true,
+      "sameUuidDiskLoadedNewObject": true,
+      "actualPeacefulRemoved": true,
+      "afterNormalOriginalUuidAbsentFromAnvil": true
+    },
+    {
+      "type": "riftstrata:ash_feather_hunter",
+      "uuid": [
+        714492843,
+        174997979,
+        -1244599172,
+        771707966
+      ],
+      "pos": [
+        5610.5,
+        79.0,
+        788.5
+      ],
+      "chunk": [
+        350,
+        49
+      ],
+      "persistent": 1,
+      "uuidString": "2a964bab-0a6e-41db-b5d0-ec7c2dff543e",
+      "seed": 12001,
+      "actualNativeUnloaded": true,
+      "sameUuidDiskLoadedNewObject": true,
+      "actualPeacefulRemoved": true,
+      "afterNormalOriginalUuidAbsentFromAnvil": true
+    },
+    {
+      "type": "riftstrata:bell_keeper",
+      "uuid": [
+        956599872,
+        -68270494,
+        -1656799080,
+        -311657227
+      ],
+      "pos": [
+        -2040.5,
+        94.0,
+        -4552.5
+      ],
+      "chunk": [
+        -128,
+        -285
+      ],
+      "persistent": 1,
+      "uuidString": "39048e40-fbee-4662-9d3f-4098ed6c7cf5",
+      "seed": 735,
+      "actualNativeUnloaded": true,
+      "sameUuidDiskLoadedNewObject": true,
+      "actualPeacefulRemoved": true,
+      "afterNormalOriginalUuidAbsentFromAnvil": true
+    },
+    {
+      "type": "riftstrata:bone_stitcher",
+      "uuid": [
+        -1751355488,
+        995313149,
+        -1569830116,
+        -2026560685
+      ],
+      "pos": [
+        -2060.5,
+        88.0,
+        -4549.5
+      ],
+      "chunk": [
+        -129,
+        -285
+      ],
+      "persistent": 1,
+      "uuidString": "979c6fa0-3b53-45fd-a26e-4b1c87352353",
+      "seed": 735,
+      "actualNativeUnloaded": true,
+      "sameUuidDiskLoadedNewObject": true,
+      "actualPeacefulRemoved": true,
+      "afterNormalOriginalUuidAbsentFromAnvil": true
+    },
+    {
+      "type": "riftstrata:red_clad_ghost",
+      "uuid": [
+        -252193791,
+        -2023142254,
+        -1114704294,
+        -1068519772
+      ],
+      "pos": [
+        -2058.5,
+        94.0,
+        -4525.5
+      ],
+      "chunk": [
+        -129,
+        -283
+      ],
+      "persistent": 1,
+      "uuidString": "f0f7d401-8769-4c92-bd8e-f65ac04faea4",
+      "seed": 735,
+      "actualNativeUnloaded": true,
+      "sameUuidDiskLoadedNewObject": true,
+      "actualPeacefulRemoved": true,
+      "afterNormalOriginalUuidAbsentFromAnvil": true
+    },
+    {
+      "type": "riftstrata:acid_beetle",
+      "uuid": [
+        1056154806,
+        1926185167,
+        -1752638821,
+        -2101597450
+      ],
+      "pos": [
+        -1074.5,
+        -12.0,
+        -4005.5
+      ],
+      "chunk": [
+        -68,
+        -251
+      ],
+      "persistent": 1,
+      "uuidString": "3ef3a4b6-72cf-40cf-9788-da9b82bc2af6",
+      "seed": 948123,
+      "actualNativeUnloaded": true,
+      "sameUuidDiskLoadedNewObject": true,
+      "actualPeacefulRemoved": true,
+      "afterNormalOriginalUuidAbsentFromAnvil": true
+    },
+    {
+      "type": "riftstrata:silent_miner",
+      "uuid": [
+        466894043,
+        -856667651,
+        -1310739800,
+        -9965967
+      ],
+      "pos": [
+        13065.5,
+        -12.0,
+        23545.5
+      ],
+      "chunk": [
+        816,
+        1471
+      ],
+      "persistent": 1,
+      "uuidString": "1bd43cdb-ccf0-49fd-b1df-b2a8ff67ee71",
+      "seed": 948123,
+      "actualNativeUnloaded": true,
+      "sameUuidDiskLoadedNewObject": true,
+      "actualPeacefulRemoved": true,
+      "afterNormalOriginalUuidAbsentFromAnvil": true
+    },
+    {
+      "type": "riftstrata:iron_mask_prisoner",
+      "uuid": [
+        1042212617,
+        2039040486,
+        -1362909127,
+        -1236640186
+      ],
+      "pos": [
+        -7418.340744468447,
+        77.0,
+        -9832.615000009537
+      ],
+      "chunk": [
+        -464,
+        -615
+      ],
+      "persistent": 1,
+      "uuidString": "3e1ee709-7989-49e6-aec3-a839b64a5e46",
+      "seed": 2029,
+      "actualNativeUnloaded": true,
+      "sameUuidDiskLoadedNewObject": true,
+      "actualPeacefulRemoved": true,
+      "afterNormalOriginalUuidAbsentFromAnvil": true
+    },
+    {
+      "type": "riftstrata:lampless_watchman",
+      "uuid": [
+        -1644967837,
+        810043310,
+        -1820837968,
+        54489446
+      ],
+      "pos": [
+        -1717.5075588818393,
+        57.0,
+        -1076.797992431769
+      ],
+      "chunk": [
+        -108,
+        -68
+      ],
+      "persistent": 1,
+      "uuidString": "9df3c863-3048-47ae-9378-37b0033f7166",
+      "seed": 2029,
+      "actualNativeUnloaded": true,
+      "sameUuidDiskLoadedNewObject": true,
+      "actualPeacefulRemoved": true,
+      "afterNormalOriginalUuidAbsentFromAnvil": true
+    },
+    {
+      "type": "riftstrata:stele_bearer",
+      "uuid": [
+        -1166632326,
+        -2039134923,
+        -1488316261,
+        1408723428
+      ],
+      "pos": [
+        -3168.5,
+        65.0,
+        -1317.5
+      ],
+      "chunk": [
+        -199,
+        -83
+      ],
+      "persistent": 1,
+      "uuidString": "ba769a7a-8675-4535-a74a-189b53f769e4",
+      "seed": 2029,
+      "actualNativeUnloaded": true,
+      "sameUuidDiskLoadedNewObject": true,
+      "actualPeacefulRemoved": true,
+      "afterNormalOriginalUuidAbsentFromAnvil": true
+    },
+    {
+      "type": "riftstrata:iron_mask_prisoner",
+      "uuid": [
+        -857464335,
+        -1195357660,
+        -1917925738,
+        1838759134
+      ],
+      "pos": [
+        1085.5,
+        73.0,
+        2486.5
+      ],
+      "chunk": [
+        67,
+        155
+      ],
+      "persistent": 1,
+      "uuidString": "cce421f1-b8c0-4a24-8dae-c6966d993cde",
+      "seed": 2029,
+      "actualNativeUnloaded": true,
+      "sameUuidDiskLoadedNewObject": true,
+      "actualPeacefulRemoved": true,
+      "afterNormalOriginalUuidAbsentFromAnvil": true
+    }
+  ]
+}

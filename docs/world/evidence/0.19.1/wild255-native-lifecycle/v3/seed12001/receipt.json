@@ -1,0 +1,83 @@
+{
+  "seed": 12001,
+  "status": "PASS native real natural template resident cold unload, actual disk reload, Peaceful removal and Normal non-recreation; Creative observer loading only, not combat",
+  "candidateSha256": "a8959cc7185472396d597cf822f355a20c62c6a9300314cdb62ac28a08653b92",
+  "fixtureSha256": "a71d3587a7efc00747a8fbfa030cf60e0b4f0914002369152de0e1cd4b93c2c7",
+  "processExitCode": 0,
+  "expectedCount": 3,
+  "initialCount": 3,
+  "actualUnloadedCount": 3,
+  "sameUuidDiskReloadNewObjects": 3,
+  "actualPeacefulRemovedCount": 3,
+  "postPeacefulStoredOldUUIDCount": 0,
+  "originalDonorEntities": [
+    {
+      "type": "riftstrata:corpse_dog",
+      "uuid": [
+        1405492690,
+        -1675473579,
+        -1946157971,
+        -1286153957
+      ],
+      "pos": [
+        5592.5,
+        79.0,
+        771.5
+      ],
+      "chunk": [
+        349,
+        48
+      ],
+      "persistent": 1,
+      "uuidString": "53c61dd2-9c22-4d55-8bff-fc6db356d91b"
+    },
+    {
+      "type": "riftstrata:bell_keeper",
+      "uuid": [
+        -975107874,
+        1359233955,
+        -1700446715,
+        249029604
+      ],
+      "pos": [
+        5609.5,
+        79.0,
+        791.5
+      ],
+      "chunk": [
+        350,
+        49
+      ],
+      "persistent": 1,
+      "uuidString": "c5e108de-5104-43a3-9aa5-3e050ed7e3e4"
+    },
+    {
+      "type": "riftstrata:ash_feather_hunter",
+      "uuid": [
+        714492843,
+        174997979,
+        -1244599172,
+        771707966
+      ],
+      "pos": [
+        5610.5,
+        79.0,
+        788.5
+      ],
+      "chunk": [
+        350,
+        49
+      ],
+      "persistent": 1,
+      "uuidString": "2a964bab-0a6e-41db-b5d0-ec7c2dff543e"
+    }
+  ],
+  "actualRemainingTargetEntities": [],
+  "files": {
+    "native.log": "764bc82b7b06f79f8fb1b35142603841539abb9d9f748b16906f35216f751241",
+    "actual-post-peaceful-entities-readback.jsonl": "aeeb30c9f96201011addb32cf7325336d0165ad22e4709a31888df850bedd462",
+    "Wild275Observer.java": "8b034dd23deaf1ba26b968a8bcdfbf272c99cf4fd13f8bcb63b3d382ac193168",
+    "donor-entities-readback.jsonl": "f736711b4470aa123474a0766cf09a9d2869093c2477ebffea44f5873cf9165e",
+    "run.py": "395d26de49dfeb8b48bddee5b5aa59e7a136827751dd135a06ef6e656a6f32c5"
+  }
+}

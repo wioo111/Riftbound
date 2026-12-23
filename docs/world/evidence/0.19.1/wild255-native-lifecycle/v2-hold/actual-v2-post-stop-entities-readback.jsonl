@@ -1,0 +1,7 @@
+{"type": "riftstrata:wreck_hermit", "uuid": [-844512932, 229264669, -1236632961, 1643801195], "pos": [359.5, 39.0, -542.5], "chunk": [22, -34], "persistent": 1}
+{"type": "riftstrata:copper_sentinel", "uuid": [429484958, -849262124, -1752057912, 81172568], "pos": [3.5, 90.0, 3051.5], "chunk": [0, 190], "persistent": 1}
+{"type": "riftstrata:ruin_scavenger", "uuid": [657898345, -961655493, -1280830940, -782222434], "pos": [19.5, 90.0, 3052.5], "chunk": [1, 190], "persistent": 1}
+{"type": "riftstrata:corpse_dog", "uuid": [1405492690, -1675473579, -1946157971, -1286153957], "pos": [5592.5, 79.0, 771.5], "chunk": [349, 48], "persistent": 1}
+{"type": "riftstrata:bell_keeper", "uuid": [-975107874, 1359233955, -1700446715, 249029604], "pos": [5609.5, 79.0, 791.5], "chunk": [350, 49], "persistent": 1}
+{"type": "riftstrata:ash_feather_hunter", "uuid": [714492843, 174997979, -1244599172, 771707966], "pos": [5610.5, 79.0, 788.5], "chunk": [350, 49], "persistent": 1}
+{"type": "riftstrata:iron_mask_prisoner", "uuid": [28423617, 1213876371, -1222646883, -538480562], "pos": [3091.5, 101.0, -613.5], "chunk": [193, -39], "persistent": 1}
