@@ -285,13 +285,17 @@ abstract class LongNightBeast extends WildMonster {
         @Override public MobType getMobType(){return MobType.UNDEAD;}
         @Override public boolean hurt(DamageSource source,float value){
             boolean axe=source.getDirectEntity() instanceof LivingEntity h && h.getMainHandItem().is(ItemTags.AXES);
-            if(axe || isOnFire() || source.is(net.minecraft.tags.DamageTypeTags.IS_FIRE)) {interrupt(44);triggerAnim("body","hurt");}
+            boolean fire=isOnFire() || source.is(net.minecraft.tags.DamageTypeTags.IS_FIRE);
+            if(axe || fire) interrupt(44);
             else if(!recovering() && !preparing() && source.getSourcePosition()!=null){
                 Vec3 relative=source.getSourcePosition().subtract(position()).multiply(1,0,1).normalize();
-                if(Vec3.directionFromRotation(0,yBodyRot).dot(relative)>.45){cue("action",.6f);return false;}
+                if(Vec3.directionFromRotation(0,yBodyRot).dot(relative)>.45){CoffinPresence.guardKnock(this);return false;}
             }
-            return super.hurt(source,value);
+            boolean hit=super.hurt(source,value);
+            if(axe||fire)CoffinPresence.breakCue(this,fire);
+            return hit;
         }
+        @Override protected void customServerAiStep(){super.customServerAiStep();CoffinPresence.walk(this);}
     }
     static final class Mimic extends LongNightBeast {
         static final int MASK=0, LURE=1, TURN=2, EXPOSED=3;
@@ -551,26 +555,22 @@ abstract class LongNightBeast extends WildMonster {
         }
     }
     static final class Shrieker extends LongNightBeast {
+        private final ShriekerImmersion immersion=new ShriekerImmersion();
+        @Override protected void announce(LivingEntity target){super.announce(target);immersion.begin(this);}
+        @Override protected void duringWindup(LivingEntity target){immersion.during(this);}
+        @Override protected void customServerAiStep(){super.customServerAiStep();immersion.tick(this);}
+        @Override void cue(String cue,float volume){
+            if(cue.equals("alert"))ShriekerImmersion.audio(this,cue,volume);
+            else if(!cue.equals("action"))super.cue(cue,volume);
+        }
         Shrieker(EntityType<? extends Monster> type,Level level){super(type,level);}
         @Override Profile profile(){return Profile.SHRIEKER;}
         @Override public MobType getMobType(){return MobType.UNDEAD;}
         @Override public boolean hurt(DamageSource s,float n){if(preparing() && s.getEntity()!=null)interrupt(50);return super.hurt(s,n);}
         @Override protected void release(LivingEntity victim,Vec3 direction){
             if(!(level() instanceof net.minecraft.server.level.ServerLevel server) || !visible(victim,9))return;
-            int called=0;
-            for(var mob:server.getEntitiesOfClass(Monster.class,getBoundingBox().inflate(10),
-                    m->m!=this && !(m instanceof Shrieker) && m.isAlive() && m.getTarget()==null
-                        && m.hasLineOfSight(victim) && distanceToSqr(m)<100 && ordinary(m))){
-                if(SoundMemory.occludedByWool(server,getEyePosition(),mob.getEyePosition()))continue;
-                mob.setTarget(victim);
-                if(++called==3)break;
-            }
+            immersion.recruit(this,victim);
             hitNear(victim,2.3);
-        }
-        private boolean ordinary(Monster mob){
-            var key=net.minecraftforge.registries.ForgeRegistries.ENTITY_TYPES.getKey(mob.getType());
-            return mob instanceof WildMonster || key!=null && "minecraft".equals(key.getNamespace())
-                    && mob.getType()!=EntityType.WITHER && mob.getType()!=EntityType.ELDER_GUARDIAN;
         }
     }
 }

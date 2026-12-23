@@ -96,6 +96,11 @@ public final class WildCreatureRenderers {
                     getBone("vapour_"+i).ifPresent(bone -> bone.setRotY(bone.getRotY()+add));
                 }
             }
+            if (mob instanceof LongNightBeast.Coffin) {
+                long id=mob.getUUID().getLeastSignificantBits();
+                getBone("seal_tip").ifPresent(bone -> bone.setHidden((id&2L)!=0));
+                getBone("lid_chip").ifPresent(bone -> bone.setHidden((id&4L)!=0));
+            }
             if (mob instanceof LongNightBeast.Werewolf) {
                 long id=mob.getUUID().getLeastSignificantBits();
                 getBone("ear_tip").ifPresent(bone -> bone.setHidden((id & 2L)!=0));
@@ -114,6 +119,10 @@ public final class WildCreatureRenderers {
                 int variant = DrownerImmersion.variant(drowner);
                 if (variant > 0) return new ResourceLocation("riftstrata", "textures/entity/drowner_variant_" + variant + ".png");
             }
+            if (mob instanceof LongNightBeast.Coffin && (mob.getUUID().getLeastSignificantBits()&1L)!=0)
+                return new ResourceLocation("riftstrata","textures/entity/coffin_revenant_ash.png");
+            if (mob instanceof LongNightBeast.Shrieker shrieker && ShriekerImmersion.variant(shrieker)>0)
+                return new ResourceLocation("riftstrata","textures/entity/shriek_wraith_variant_"+ShriekerImmersion.variant(shrieker)+".png");
             if (mob instanceof LongNightBeast.Wraith ghost && WraithMotionVisual.neutralMist(ghost))
                 return new ResourceLocation("riftstrata","textures/entity/wraith_mist.png");
             if (mob instanceof LongNightBeast.Hag hag && NightHagImmersion.variant(hag)>0)

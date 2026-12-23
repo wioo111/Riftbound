@@ -44,6 +44,8 @@ public final class LongNightCreatures {
         ALL.put(id, TYPES.register(id, () -> EntityType.Builder.of(factory, MobCategory.MONSTER)
                 .sized(width, height).clientTrackingRange(8).build("riftstrata:" + id)));
         String[] cues = switch (id) {
+            case "coffin_revenant" -> new String[]{"hurt","death","alert","action","knock","creak","splinter"};
+            case "shriek_wraith" -> new String[]{"hurt","death","alert","action","inhale"};
             case "wraith" -> new String[]{"hurt","death","alert","action","drift","manifest"};
             case "night_hag" -> new String[]{"hurt","death","alert","action","hum","basket","curse"};
             case "werewolf" -> new String[]{"hurt","death","alert","action","howl","growl","scrape"};

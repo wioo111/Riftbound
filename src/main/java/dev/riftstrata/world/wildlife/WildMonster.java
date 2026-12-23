@@ -96,6 +96,8 @@ abstract class WildMonster extends Monster implements GeoEntity {
         for (String name : new String[]{"attack", "hurt", "listen", "action"}) {
             controller.triggerableAnim(name, RawAnimation.begin().thenPlay(name));
         }
+        if (this instanceof LongNightBeast.Coffin)
+            for(String name:new String[]{"break_axe","break_fire"})controller.triggerableAnim(name,RawAnimation.begin().thenPlay(name));
         controllers.add(controller);
     }
 

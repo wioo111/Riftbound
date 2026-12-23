@@ -260,6 +260,10 @@ def distinctive_rig(g, species, h):
 
 
 def rig_for(identifier,palette,h,windup):
+    if identifier=="coffin_revenant":
+        from immersion import coffin
+        coffin.model()
+        return
     if identifier=="werewolf":
         from immersion import werewolf
         werewolf.model()
@@ -413,6 +417,9 @@ def generate(with_audio=False):
     from immersion_night_hag import generate as hag
     hag.generate(); hag.habitat(); hag.fragments()
     if with_audio: hag.audio()
+    from immersion_shrieker import generate as shrieker
+    shrieker.generate();shrieker.fragments()
+    if with_audio:shrieker.audio()
     dump(TOOLS / "en_us.json",en); dump(TOOLS / "zh_cn.json",zh); dump(TOOLS / "sounds.json",sounds)
 
 if __name__=="__main__":

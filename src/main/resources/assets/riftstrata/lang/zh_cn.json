@@ -727,9 +727,9 @@
   "subtitles.riftstrata.night.drowner.action": "水花猛攫",
   "entity.riftstrata.shriek_wraith": "尖啸亡灵",
   "subtitles.riftstrata.night.shriek_wraith.hurt": "尖啸亡灵受击",
-  "subtitles.riftstrata.night.shriek_wraith.death": "尖啸亡灵倒下",
-  "subtitles.riftstrata.night.shriek_wraith.alert": "尖啸亡灵惊动",
-  "subtitles.riftstrata.night.shriek_wraith.action": "空腔尖啸",
+  "subtitles.riftstrata.night.shriek_wraith.death": "空息消散",
+  "subtitles.riftstrata.night.shriek_wraith.alert": "空腔吸气",
+  "subtitles.riftstrata.night.shriek_wraith.action": "撕裂尖啸",
   "riftstrata.summon_sensing.near.corruption_ravine": "循紫岩木桩找梯口，循灵魂灯下行",
   "riftstrata.summon_sensing.near.crimson_nest": "循红灯找窄井，沿梯下行，认准回程灯",
   "riftstrata.summon_sensing.near.ancient_waystation": "沿残轨找铜饰，顺羊毛标记下井",
@@ -1469,5 +1469,9 @@
   "subtitles.riftstrata.rift.void_eel.snap": "虚空鳗合颚",
   "subtitles.riftstrata.rift.void_eel.rift": "虚空鳗隐入裂隙",
   "subtitles.riftstrata.rift.void_eel.hurt": "虚空鳗受伤",
-  "subtitles.riftstrata.rift.void_eel.death": "虚空鳗死亡"
+  "subtitles.riftstrata.rift.void_eel.death": "虚空鳗死亡",
+  "subtitles.riftstrata.night.shriek_wraith.inhale": "吸气渐盛",
+  "subtitles.riftstrata.night.coffin_revenant.knock": "棺内闷响",
+  "subtitles.riftstrata.night.coffin_revenant.creak": "木轴吱响",
+  "subtitles.riftstrata.night.coffin_revenant.splinter": "棺木崩裂"
 }

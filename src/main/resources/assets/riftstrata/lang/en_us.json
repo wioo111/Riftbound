@@ -726,10 +726,10 @@
   "subtitles.riftstrata.night.drowner.alert": "Water coils",
   "subtitles.riftstrata.night.drowner.action": "Water grabs",
   "entity.riftstrata.shriek_wraith": "Shrieking Revenant",
-  "subtitles.riftstrata.night.shriek_wraith.hurt": "Shrieking Revenant recoils",
-  "subtitles.riftstrata.night.shriek_wraith.death": "Shrieking Revenant falls",
-  "subtitles.riftstrata.night.shriek_wraith.alert": "Shrieking Revenant stirs",
-  "subtitles.riftstrata.night.shriek_wraith.action": "A hollow shriek",
+  "subtitles.riftstrata.night.shriek_wraith.hurt": "Revenant gasps",
+  "subtitles.riftstrata.night.shriek_wraith.death": "Hollow breath fades",
+  "subtitles.riftstrata.night.shriek_wraith.alert": "A hollow inhale",
+  "subtitles.riftstrata.night.shriek_wraith.action": "A tearing shriek",
   "riftstrata.summon_sensing.near.corruption_ravine": "Look for posts over purple stone; follow the soul lanterns down",
   "riftstrata.summon_sensing.near.crimson_nest": "Find the red-lit shaft; take the ladder and note the return lights",
   "riftstrata.summon_sensing.near.ancient_waystation": "Follow the old rail and copper trim to the wool-marked ladder",
@@ -1469,5 +1469,9 @@
   "subtitles.riftstrata.rift.void_eel.snap": "Void eel snaps",
   "subtitles.riftstrata.rift.void_eel.rift": "Void eel fades into rift",
   "subtitles.riftstrata.rift.void_eel.hurt": "Void eel hurt",
-  "subtitles.riftstrata.rift.void_eel.death": "Void eel dies"
+  "subtitles.riftstrata.rift.void_eel.death": "Void eel dies",
+  "subtitles.riftstrata.night.shriek_wraith.inhale": "Breath gathers",
+  "subtitles.riftstrata.night.coffin_revenant.knock": "Coffin knocks from within",
+  "subtitles.riftstrata.night.coffin_revenant.creak": "Wooden hinge creaks",
+  "subtitles.riftstrata.night.coffin_revenant.splinter": "Wood splinters"
 }

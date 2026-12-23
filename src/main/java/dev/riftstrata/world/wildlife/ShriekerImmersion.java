@@ -43,6 +43,7 @@ final class ShriekerImmersion {
         return !SoundMemory.occludedByWool(level,from,to);
     }
     private static boolean ordinary(Monster mob){
+        if(mob instanceof LongNightBeast.Coffin coffin && !CoffinPresence.canAnswerShriek(coffin))return false;
         var key=ForgeRegistries.ENTITY_TYPES.getKey(mob.getType());
         return mob instanceof WildMonster || key!=null && "minecraft".equals(key.getNamespace())
             && mob.getType()!=EntityType.WITHER && mob.getType()!=EntityType.ELDER_GUARDIAN;

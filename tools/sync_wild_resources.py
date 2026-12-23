@@ -39,12 +39,16 @@ def wild_fragment(filename):
 
 def night_fragment(filename):
     result=load(TOOLS/"long_night_creatures"/filename)
-    for species, folder in (("mimic","living_mimic"),("drowner","immersion_drowner"),("night_hag","immersion_night_hag")):
+    for species, folder in (("mimic","living_mimic"),("drowner","immersion_drowner"),("night_hag","immersion_night_hag"),("shriek_wraith","immersion_shrieker")):
         prefix = f"night.{species}." if filename == "sounds.json" else f"subtitles.riftstrata.night.{species}."
         overlay_species(result,load(TOOLS/folder/filename),prefix=prefix)
     for cue,pair in {"howl":("A distant howl","远处狼嗥"),"growl":("Werewolf snarls","狼人低吼"),"scrape":("Claws scrape the ground","狼爪刨土")}.items():
         sound=f"night.werewolf.{cue}"; key=f"subtitles.riftstrata.{sound}"
         if filename=="sounds.json":result[sound]={"subtitle":key,"sounds":[f"riftstrata:wild/werewolf/{cue}"]}
+        else:result[key]=pair[0 if filename=="en_us.json" else 1]
+    for cue,pair in {"knock":("Coffin knocks from within","棺内闷响"),"creak":("Wooden hinge creaks","木轴吱响"),"splinter":("Wood splinters","棺木崩裂")}.items():
+        sound=f"night.coffin_revenant.{cue}";key=f"subtitles.riftstrata.{sound}"
+        if filename=="sounds.json":result[sound]={"subtitle":key,"sounds":[f"riftstrata:wild/coffin_revenant/{cue}"]}
         else:result[key]=pair[0 if filename=="en_us.json" else 1]
     for cue,pair in {"drift":("A faint spectral hum","幽风低鸣"),"manifest":("A wraith takes shape","虚灵现形")}.items():
         sound=f"night.wraith.{cue}";key=f"subtitles.riftstrata.{sound}"
