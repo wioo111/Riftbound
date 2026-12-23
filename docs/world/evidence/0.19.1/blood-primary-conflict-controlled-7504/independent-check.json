@@ -1,0 +1,72 @@
+{
+  "A-controlled": {
+    "verdict": "PASS",
+    "exit": 0,
+    "eof": true,
+    "dimensions": [
+      "minecraft:overworld",
+      "minecraft:the_end",
+      "minecraft:the_nether",
+      "riftstrata:far_rift"
+    ],
+    "raw_sha": "6c05e658e67d356c0c3c65b5f94e76cba463b67f4529262378667c35996589b4",
+    "jar": "660dacdc1b7ad988bf2512cdbf4c4a95e039351af8714530a4213bb1608d9629",
+    "observer": "0ece3b6bd4bc008e67ea49e4ae9b5393686809ce97803df84aab808c632e35d3"
+  },
+  "B-controlled": {
+    "verdict": "PASS",
+    "exit": 0,
+    "eof": true,
+    "dimensions": [
+      "minecraft:overworld",
+      "minecraft:the_end",
+      "minecraft:the_nether",
+      "riftstrata:far_rift"
+    ],
+    "raw_sha": "8dc5163a3967a638eb8399aa1fbf5679a4f310e9947c9242374a905c4ba7f6fd",
+    "jar": "d712d844b6749aa5f8852eed50892d67d6bc852ae4d14d08b54d85bc8655a4e6",
+    "observer": "0ece3b6bd4bc008e67ea49e4ae9b5393686809ce97803df84aab808c632e35d3"
+  },
+  "A-uncontrolled": {
+    "verdict": "NO_SAMPLE",
+    "exit": 0,
+    "eof": true,
+    "dimensions": [
+      "minecraft:overworld",
+      "minecraft:the_end",
+      "minecraft:the_nether",
+      "riftstrata:far_rift"
+    ],
+    "raw_sha": "53ff10a81589e8e97065732d16546474bbcf5f67eee310a2d98f8d11ef0537c7",
+    "jar": "7504f7fe19d8858cc70d8f6c0cad4f69af429774e8e202f1670cb16864a319fb",
+    "observer": "c348f68fc881e314be5b6f1a6ee66bf2ada630f03e82a3834d33c849ba0f92cd"
+  },
+  "B-uncontrolled": {
+    "verdict": "HOLD",
+    "exit": 0,
+    "eof": true,
+    "dimensions": [
+      "minecraft:overworld",
+      "minecraft:the_end",
+      "minecraft:the_nether",
+      "riftstrata:far_rift"
+    ],
+    "raw_sha": "c97d69e0abf708ec98783a3dea1e2111dad949690729a8617a87e3c2f5d6e7ec",
+    "jar": "59f6661116cd7376ca70a3d6ab06a27265c1fe9ba9f30b0f5409be43380f2328",
+    "observer": "c348f68fc881e314be5b6f1a6ee66bf2ada630f03e82a3834d33c849ba0f92cd"
+  },
+  "cold_post_save_A_after_actor_departed": {
+    "Due": 0,
+    "Next": 50080,
+    "Manual": 0,
+    "Expires": 0
+  },
+  "cold_post_save_B": {
+    "Due": 0,
+    "Next": 50060,
+    "Manual": 0,
+    "Expires": 0
+  },
+  "same_42_files_mother_unchanged": true,
+  "pure_production_patch_sha": "b93b59607449ac41082c5e47a7815751d305829725dea32db8ad0d521df3b189"
+}

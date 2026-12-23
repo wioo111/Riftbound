@@ -1,0 +1,28 @@
+{
+  "verdict": "PASS",
+  "exit": 0,
+  "eof": true,
+  "forced": false,
+  "dimensions": [
+    "minecraft:overworld",
+    "minecraft:the_end",
+    "minecraft:the_nether",
+    "riftstrata:far_rift"
+  ],
+  "marker": [
+    "CONFLICT_NATIVE_ACTIONBAR riftstrata.world_event.blood.end",
+    "CONFLICT_NATIVE_SETUP seed=-50119 stand=BlockPos{x=5430, y=104, z=3655} native shelter=BlockPos{x=5439, y=104, z=3655} rain=true biome=Optional[ResourceKey[minecraft:worldgen/biome / minecraft:snowy_slopes]] initial controlled positioning/weather only",
+    "CONFLICT_NATIVE_ARM mode=transition-A game=1600 initialDay=251040 inventory=[]",
+    "CONFLICT_NATIVE_CONTROLLED_DRAW bound=18 original=15 returned=0 dayTime=251240 game=1800 arm=transition-A",
+    "CONFLICT_NATIVE_ACTIONBAR riftstrata.world_event.cold_front.warn",
+    "CONFLICT_NATIVE_PREEXISTING clock=251240 game=1800 owner=f9b9d491-4e60-423c-9611-000000000159 state={Due:1900L,Expires:2600L,Manual:0b,Next:0L,Owner:[I;-105261935,1314931260,-1777270784,345],Site:1495060950839400L,WorldEventDayTime:251240L,WorldEventKind:2}",
+    "CONFLICT_NATIVE_ACTIONBAR riftstrata.world_event.cold_front.start",
+    "CONFLICT_NATIVE_ACTIONBAR riftstrata.world_event.blood.warn",
+    "CONFLICT_NATIVE_BLOOD phase=OMEN firstGame=2060 clock=251500 state={Due:0L,Expires:2600L,Manual:0b,Next:0L,Owner:[I;-105261935,1314931260,-1777270784,345],Site:1495060950839400L,WorldEventDayTime:251240L,WorldEventKind:2}",
+    "CONFLICT_NATIVE_PASS mode=transition-A blood=OMEN now=2080 clock=251520 polls=0 inventory=empty state={Due:0L,Expires:2600L,Manual:0b,Next:0L,Owner:[I;-105261935,1314931260,-1777270784,345],Site:1495060950839400L,WorldEventDayTime:251240L,WorldEventKind:2} overlays={riftstrata.world_event.cold_front.warn=1, riftstrata.world_event.cold_front.start=1, riftstrata.world_event.blood.end=1, riftstrata.world_event.blood.warn=1}"
+  ],
+  "jar": "660dacdc1b7ad988bf2512cdbf4c4a95e039351af8714530a4213bb1608d9629",
+  "observer": "0ece3b6bd4bc008e67ea49e4ae9b5393686809ce97803df84aab808c632e35d3",
+  "raw_sha": "6c05e658e67d356c0c3c65b5f94e76cba463b67f4529262378667c35996589b4",
+  "donor_unchanged": true
+}

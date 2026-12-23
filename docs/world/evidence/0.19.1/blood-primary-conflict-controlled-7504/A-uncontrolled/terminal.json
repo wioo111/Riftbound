@@ -1,0 +1,33 @@
+{
+  "verdict": "NO_SAMPLE",
+  "exit": 0,
+  "eof": true,
+  "forced": false,
+  "dimensions": [
+    "minecraft:overworld",
+    "minecraft:the_end",
+    "minecraft:the_nether",
+    "riftstrata:far_rift"
+  ],
+  "marker": [
+    "CONFLICT_NATIVE_SITE candidate=BlockPos{x=5424, y=93, z=3644} sky=true precipitation=RAIN biome=Optional[ResourceKey[minecraft:worldgen/biome / minecraft:plains]] first=Block{minecraft:air} head=Block{minecraft:air} floor=Block{minecraft:stone} sturdy=true nativeShelter=BlockPos{x=5424, y=93, z=3631} exactRoofChunk=true",
+    "CONFLICT_NATIVE_SITE candidate=BlockPos{x=5424, y=92, z=3643} sky=true precipitation=RAIN biome=Optional[ResourceKey[minecraft:worldgen/biome / minecraft:plains]] first=Block{minecraft:air} head=Block{minecraft:air} floor=Block{minecraft:stone} sturdy=true nativeShelter=BlockPos{x=5424, y=93, z=3634} exactRoofChunk=true",
+    "CONFLICT_NATIVE_SITE candidate=BlockPos{x=5424, y=94, z=3645} sky=true precipitation=RAIN biome=Optional[ResourceKey[minecraft:worldgen/biome / minecraft:plains]] first=Block{minecraft:air} head=Block{minecraft:air} floor=Block{minecraft:stone} sturdy=true nativeShelter=BlockPos{x=5424, y=93, z=3632} exactRoofChunk=true",
+    "CONFLICT_NATIVE_SITE candidate=BlockPos{x=5424, y=92, z=3642} sky=true precipitation=RAIN biome=Optional[ResourceKey[minecraft:worldgen/biome / minecraft:plains]] first=Block{minecraft:air} head=Block{minecraft:air} floor=Block{minecraft:stone} sturdy=true nativeShelter=BlockPos{x=5424, y=93, z=3633} exactRoofChunk=true",
+    "CONFLICT_NATIVE_SITE candidate=BlockPos{x=5424, y=91, z=3641} sky=true precipitation=RAIN biome=Optional[ResourceKey[minecraft:worldgen/biome / minecraft:plains]] first=Block{minecraft:air} head=Block{minecraft:air} floor=Block{minecraft:stone} sturdy=true nativeShelter=BlockPos{x=5437, y=91, z=3641} exactRoofChunk=true",
+    "CONFLICT_NATIVE_SITE candidate=BlockPos{x=5424, y=91, z=3638} sky=true precipitation=RAIN biome=Optional[ResourceKey[minecraft:worldgen/biome / minecraft:plains]] first=Block{minecraft:air} head=Block{minecraft:air} floor=Block{minecraft:stone} sturdy=true nativeShelter=BlockPos{x=5437, y=92, z=3638} exactRoofChunk=true",
+    "CONFLICT_NATIVE_SITE candidate=BlockPos{x=5424, y=92, z=3637} sky=true precipitation=RAIN biome=Optional[ResourceKey[minecraft:worldgen/biome / minecraft:plains]] first=Block{minecraft:air} head=Block{minecraft:air} floor=Block{minecraft:stone} sturdy=true nativeShelter=BlockPos{x=5424, y=93, z=3632} exactRoofChunk=true",
+    "CONFLICT_NATIVE_SITE candidate=BlockPos{x=5424, y=92, z=3636} sky=true precipitation=RAIN biome=Optional[ResourceKey[minecraft:worldgen/biome / minecraft:plains]] first=Block{minecraft:air} head=Block{minecraft:air} floor=Block{minecraft:stone} sturdy=true nativeShelter=BlockPos{x=5424, y=93, z=3631} exactRoofChunk=true",
+    "CONFLICT_NATIVE_SITE candidate=BlockPos{x=5469, y=116, z=3656} sky=true precipitation=RAIN biome=Optional[ResourceKey[minecraft:worldgen/biome / minecraft:meadow]] first=Block{minecraft:air} head=Block{minecraft:air} floor=Block{minecraft:snow_block} sturdy=true nativeShelter=BlockPos{x=5469, y=116, z=3665} exactRoofChunk=true",
+    "CONFLICT_NATIVE_SITE candidate=BlockPos{x=5475, y=114, z=3668} sky=true precipitation=RAIN biome=Optional[ResourceKey[minecraft:worldgen/biome / minecraft:meadow]] first=Block{minecraft:air} head=Block{minecraft:air} floor=Block{minecraft:grass_block}[snowy=false] sturdy=true nativeShelter=BlockPos{x=5470, y=115, z=3668} exactRoofChunk=true",
+    "CONFLICT_NATIVE_SETUP seed=-50119 stand=BlockPos{x=5430, y=104, z=3655} native shelter=BlockPos{x=5439, y=104, z=3655} rain=true biome=Optional[ResourceKey[minecraft:worldgen/biome / minecraft:snowy_slopes]] initial controlled positioning/weather only",
+    "CONFLICT_NATIVE_ARM mode=transition-A game=560 initialDay=34800 inventory=[]",
+    "CONFLICT_NATIVE_ACTIONBAR riftstrata.world_event.blood.warn",
+    "CONFLICT_NATIVE_BLOOD phase=OMEN firstGame=1260 clock=35500 state={Due:0L,Expires:0L,Manual:0b,Next:0L}",
+    "CONFLICT_NATIVE_NO_SAMPLE true Blood=true native preexisting=false window has closed"
+  ],
+  "jar": "7504f7fe19d8858cc70d8f6c0cad4f69af429774e8e202f1670cb16864a319fb",
+  "observer": "c348f68fc881e314be5b6f1a6ee66bf2ada630f03e82a3834d33c849ba0f92cd",
+  "raw_sha": "53ff10a81589e8e97065732d16546474bbcf5f67eee310a2d98f8d11ef0537c7",
+  "donor_unchanged": true
+}

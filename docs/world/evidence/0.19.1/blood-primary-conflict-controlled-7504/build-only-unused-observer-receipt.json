@@ -1,0 +1,8 @@
+{
+  "a": "7504f7fe19d8858cc70d8f6c0cad4f69af429774e8e202f1670cb16864a319fb",
+  "b": "59f6661116cd7376ca70a3d6ab06a27265c1fe9ba9f30b0f5409be43380f2328",
+  "observer": "892fa17801965b0c79eb01d629e3b0ed42ef4dbc00ac2ad717d38cc19887af56",
+  "only_changed": "dev/riftstrata/encounter/WorldEvents.class",
+  "preserves_BloodNight_observeClock_reference": true,
+  "archive_CRC_pass": true
+}
