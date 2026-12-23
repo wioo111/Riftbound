@@ -1,0 +1,166 @@
+{
+  "production": "a8959cc7185472396d597cf822f355a20c62c6a9300314cdb62ac28a08653b92",
+  "seed": 948123,
+  "arms": {
+    "approach": {
+      "terminal_sha": "95ce7c46c6909fda91be78abc43d7486b2c4a457b0a85c7a43b83b560d9d8b88",
+      "raw_sha": "35260551d435092c0f7621f24204379780146871d1aa9d66b61a42ea7f69ad84",
+      "strict_pass": false,
+      "observer": "066d08a75d91e2e83f050134fe7bbfdaab5ab75587c2a8cdf88443bce18e2e55",
+      "four_dimensions": [
+        "minecraft:overworld",
+        "minecraft:the_end",
+        "minecraft:the_nether",
+        "riftstrata:far_rift"
+      ],
+      "cold_player": {
+        "uuid": "35000000-0000-4000-8000-000000000036",
+        "xyz": [
+          -312.30000001192093,
+          85.99850350280346,
+          -499.5
+        ],
+        "health": 20.0,
+        "on_ground": false,
+        "inventory_only_armor": true,
+        "sha": "20919c4c45976af332aaa6ec287d0ff2303ee952cef7dfb3bf86c123063e79d8"
+      },
+      "cold_seal": {
+        "xyz": [
+          -307,
+          79,
+          -511
+        ],
+        "state": {
+          "Properties": {
+            "spent": "true"
+          },
+          "Name": "riftstrata:corruption_seal"
+        },
+        "ledger_sha": "7b4a4c4896e01aa87ba7f1f323803470403569f84d88ff4532273a64a9f73486",
+        "active": "86011d50-02c3-4fd4-9c57-ec0aa1703563"
+      },
+      "cold_boss": {
+        "uuid": "86011d50-02c3-4fd4-9c57-ec0aa1703563",
+        "xyz": [
+          -312.30000001192093,
+          86.49850350280346,
+          -499.5
+        ],
+        "health": 12.0,
+        "uniq_chain_slots": 67,
+        "same_health_each_slot": 6,
+        "region": "r.-1.-1.mca",
+        "region_sha": "8feae4594853793d00cb4a518b237a301191abaa03ad1fbe3666ef210caf4de4"
+      },
+      "forced_entries": 0
+    },
+    "traverse": {
+      "terminal_sha": "053864d31f9df96b2d72284a4a99b737e81c5f65f0658e5d4778c25378bda2ff",
+      "raw_sha": "69f9ac8d844ef1aab46967631d96bd86b3a0c710b670c53d606cafec01833933",
+      "strict_pass": false,
+      "observer": "611954b13fcb71e0ce49c6541d05c712db07ac693dec61cffa4b4d95d43f8806",
+      "four_dimensions": [
+        "minecraft:overworld",
+        "minecraft:the_end",
+        "minecraft:the_nether",
+        "riftstrata:far_rift"
+      ],
+      "cold_player": {
+        "uuid": "35000000-0000-4000-8000-000000000036",
+        "xyz": [
+          -313.46000000000015,
+          102.0,
+          -505.5
+        ],
+        "health": 20.0,
+        "on_ground": false,
+        "inventory_only_armor": true,
+        "sha": "df642c064e4be75ac5efb6f39ea0f29cd3bc16162bf4f67b54305b23c4b4df4e"
+      },
+      "cold_seal": {
+        "xyz": [
+          -307,
+          79,
+          -511
+        ],
+        "state": {
+          "Properties": {
+            "spent": "true"
+          },
+          "Name": "riftstrata:corruption_seal"
+        },
+        "ledger_sha": "7b4a4c4896e01aa87ba7f1f323803470403569f84d88ff4532273a64a9f73486",
+        "active": "86011d50-02c3-4fd4-9c57-ec0aa1703563"
+      },
+      "cold_boss": {
+        "uuid": "86011d50-02c3-4fd4-9c57-ec0aa1703563",
+        "xyz": [
+          -313.46000000000015,
+          102.5,
+          -505.5
+        ],
+        "health": 12.0,
+        "uniq_chain_slots": 67,
+        "same_health_each_slot": 6,
+        "region": "r.-1.-1.mca",
+        "region_sha": "29a90c94b5a961892a0aeb5b4ba49f4651f341e4375e0a906edcd6e8ab26180e"
+      },
+      "forced_entries": 0
+    },
+    "settle": {
+      "terminal_sha": "6dc9a98a01fe26d170af43a64093c483a07242aaa6a2aaf9e77d97829803a8f1",
+      "raw_sha": "73ec8256bc1398cb39acc4d9ca17e496cf67eab280f602bb12abe3a3ff0544b5",
+      "strict_pass": true,
+      "observer": "43730c3e233a298a3d7f9e3761c31b35ca75e9cd532e988de5bc6ead10f49122",
+      "four_dimensions": [
+        "minecraft:overworld",
+        "minecraft:the_end",
+        "minecraft:the_nether",
+        "riftstrata:far_rift"
+      ],
+      "cold_player": {
+        "uuid": "35000000-0000-4000-8000-000000000036",
+        "xyz": [
+          -313.46000000000015,
+          102.0,
+          -505.5
+        ],
+        "health": 20.0,
+        "on_ground": true,
+        "inventory_only_armor": true,
+        "sha": "340f7c4a378a498bc3c54d39df906c5edf6b87c5df6f2207829a287fecf4bcbb"
+      },
+      "cold_seal": {
+        "xyz": [
+          -307,
+          79,
+          -511
+        ],
+        "state": {
+          "Properties": {
+            "spent": "true"
+          },
+          "Name": "riftstrata:corruption_seal"
+        },
+        "ledger_sha": "7b4a4c4896e01aa87ba7f1f323803470403569f84d88ff4532273a64a9f73486",
+        "active": "86011d50-02c3-4fd4-9c57-ec0aa1703563"
+      },
+      "cold_boss": {
+        "uuid": "86011d50-02c3-4fd4-9c57-ec0aa1703563",
+        "xyz": [
+          -313.46000000000015,
+          102.5,
+          -505.5
+        ],
+        "health": 12.0,
+        "uniq_chain_slots": 67,
+        "same_health_each_slot": 6,
+        "region": "r.-1.-1.mca",
+        "region_sha": "3d927a3db27f94e608d9a6e4c7e65179bee4072909c59f98dd8cc03564c7fb28"
+      },
+      "forced_entries": 0
+    }
+  },
+  "scope": "Synthetic native actor; one cold continuity across three JVMs; no new item, second Boss, terrain alteration or fight. Seal at y79 is not a cave biome crossing."
+}

@@ -1,0 +1,31 @@
+{
+  "passed": false,
+  "arm": "A",
+  "prod": "a8959cc7185472396d597cf822f355a20c62c6a9300314cdb62ac28a08653b92",
+  "observer": "066d08a75d91e2e83f050134fe7bbfdaab5ab75587c2a8cdf88443bce18e2e55",
+  "cart_uuid": null,
+  "exit": 0,
+  "eof": true,
+  "forced": false,
+  "dimensions": [
+    "minecraft:overworld",
+    "minecraft:the_end",
+    "minecraft:the_nether",
+    "riftstrata:far_rift"
+  ],
+  "marks": [
+    "CORRUPTIONSEAL35_SETUP native safe exterior; ordinary iron armor only, empty hand, no terrain/AI/time changes",
+    "CORRUPTIONSEAL35_CHECK phase=1 index=12 player=(-312.5, 91.04000000000002, -505.5) hp=20.0",
+    "CORRUPTIONSEAL35_CHECK phase=1 index=24 player=(-311.5, 86.0, -499.5) hp=20.0",
+    "CORRUPTIONSEAL35_CHECK phase=1 index=36 player=(-308.5, 79.0, -499.5) hp=20.0",
+    "CORRUPTIONSEAL35_CLICK real=south spent=false game=1077",
+    "CORRUPTIONSEAL35_HINT riftstrata.corruption.warning",
+    "CORRUPTIONSEAL35_NATIVE_SPAWN uuid=86011d50-02c3-4fd4-9c57-ec0aa1703563 wait=119 hp=12.0 sealSpent=true",
+    "CORRUPTIONSEAL35_CLICK real=south spent=true game=1196",
+    "CORRUPTIONSEAL35_HINT riftstrata.corruption.spent",
+    "CORRUPTIONSEAL35_CHECK phase=2 index=36 player=(-308.5, 79.0, -499.5) hp=20.0",
+    "CORRUPTIONSEAL35_HOLD java.lang.IllegalStateException: blocked native route BlockPos{x=-312, y=86, z=-500} observed=(-312.30000001192093, 85.99850350280346, -499.5)"
+  ],
+  "source_untouched": true,
+  "raw_sha": "35260551d435092c0f7621f24204379780146871d1aa9d66b61a42ea7f69ad84"
+}

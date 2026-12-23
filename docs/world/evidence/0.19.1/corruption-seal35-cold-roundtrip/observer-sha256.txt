@@ -1,0 +1,4 @@
+Private QA observer binaries retained outside formal mod; corresponding source and driver included.
+066d08a75d91e2e83f050134fe7bbfdaab5ab75587c2a8cdf88443bce18e2e55  approach/CorruptionSeal35-PRIVATE.jar
+43730c3e233a298a3d7f9e3761c31b35ca75e9cd532e988de5bc6ead10f49122  settle/CorruptionSeal35-PRIVATE.jar
+611954b13fcb71e0ce49c6541d05c712db07ac693dec61cffa4b4d95d43f8806  traverse/CorruptionSeal35-PRIVATE.jar

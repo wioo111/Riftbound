@@ -1,0 +1,25 @@
+{
+  "passed": true,
+  "arm": "A",
+  "prod": "a8959cc7185472396d597cf822f355a20c62c6a9300314cdb62ac28a08653b92",
+  "observer": "43730c3e233a298a3d7f9e3761c31b35ca75e9cd532e988de5bc6ead10f49122",
+  "cart_uuid": null,
+  "exit": 0,
+  "eof": true,
+  "forced": false,
+  "dimensions": [
+    "minecraft:overworld",
+    "minecraft:the_end",
+    "minecraft:the_nether",
+    "riftstrata:far_rift"
+  ],
+  "marks": [
+    "CORRUPTIONSEAL35_COLD_JOIN saved same UUID=35000000-0000-4000-8000-000000000036 pos=(-313.46000000000015, 102.0, -505.5), no relocation, no item use",
+    "CORRUPTIONSEAL35_COLD_ORIGINAL spent=true root=86011d50-02c3-4fd4-9c57-ec0aa1703563 hp=12.0 actual no replay",
+    "CORRUPTIONSEAL35_EXIT_BEFORE actualBlock=BlockPos{x=-314, y=102, z=-506} exact=true grounded=false sky=true floor=true dryBody=true sealSpent=true sameLiveRoot=true newRoots=0 sealCues=0 empty=true",
+    "CORRUPTIONSEAL35_EXIT_SETTLED actual=(-313.46000000000015, 102.0, -505.5) grounded=true hp=20.0 noOverlap=true root=86011d50-02c3-4fd4-9c57-ec0aa1703563 spent=true",
+    "CORRUPTIONSEAL35_PASS original outdoor natural platform, genuinely grounded at (-313.46000000000015, 102.0, -505.5) hp=20.0 original active Eater=86011d50-02c3-4fd4-9c57-ec0aa1703563 spent=true and zero repeat"
+  ],
+  "source_untouched": true,
+  "raw_sha": "73ec8256bc1398cb39acc4d9ca17e496cf67eab280f602bb12abe3a3ff0544b5"
+}

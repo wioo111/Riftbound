@@ -1,0 +1,29 @@
+{
+  "passed": false,
+  "arm": "A",
+  "prod": "a8959cc7185472396d597cf822f355a20c62c6a9300314cdb62ac28a08653b92",
+  "observer": "611954b13fcb71e0ce49c6541d05c712db07ac693dec61cffa4b4d95d43f8806",
+  "cart_uuid": null,
+  "exit": 0,
+  "eof": true,
+  "forced": false,
+  "dimensions": [
+    "minecraft:overworld",
+    "minecraft:the_end",
+    "minecraft:the_nether",
+    "riftstrata:far_rift"
+  ],
+  "marks": [
+    "CORRUPTIONSEAL35_COLD_JOIN saved same UUID=35000000-0000-4000-8000-000000000036 pos=(-312.30000001192093, 85.99850350280346, -499.5), no relocation, no item use",
+    "CORRUPTIONSEAL35_COLD_ORIGINAL spent=true root=86011d50-02c3-4fd4-9c57-ec0aa1703563 hp=12.0 actual no replay",
+    "CORRUPTIONSEAL35_TOP_LIP from=BlockPos{x=-313, y=86, z=-500} to=BlockPos{x=-312, y=86, z=-500} feet=(-312.30000001192093, 86.125, -499.5)",
+    "CORRUPTIONSEAL35_LIP_LANDED point=BlockPos{x=-312, y=86, z=-500} native=(-311.5000000119208, 86.0, -499.5) hp=20.0",
+    "CORRUPTIONSEAL35_CHECK index=16 player=(-312.49836931681494, 86.9592329203729, -505.5) hp=20.0",
+    "CORRUPTIONSEAL35_CHECK index=8 player=(-312.5, 94.95999999999998, -505.5) hp=20.0",
+    "CORRUPTIONSEAL35_TOP_LIP from=BlockPos{x=-313, y=102, z=-506} to=BlockPos{x=-314, y=102, z=-506} feet=(-312.5, 102.125, -505.5)",
+    "CORRUPTIONSEAL35_LIP_LANDED point=BlockPos{x=-314, y=102, z=-506} native=(-313.46000000000015, 102.0, -505.5) hp=20.0",
+    "CORRUPTIONSEAL35_HOLD java.lang.IllegalStateException: same natural supported exterior; still spent, no new root/warning or item use"
+  ],
+  "source_untouched": true,
+  "raw_sha": "69f9ac8d844ef1aab46967631d96bd86b3a0c710b670c53d606cafec01833933"
+}
