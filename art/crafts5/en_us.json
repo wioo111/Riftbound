@@ -1,14 +1,14 @@
 {
   "block.riftstrata.blood_moon_sensor": "Blood Moon Sensor",
-  "tooltip.riftstrata.blood_moon_sensor": "Outputs 7 at the omen and 15 during the Blood Moon.",
+  "tooltip.riftstrata.blood_moon_sensor": "Outputs 7 at the omen, 15 while rising or deep, and 0 as it wanes.",
   "block.riftstrata.anomaly_detector": "Anomaly Detector",
   "tooltip.riftstrata.anomaly_detector": "Outputs 15 when a hostile aberration is within 12 blocks.",
   "block.riftstrata.starlight_lamp": "Starlight Lamp",
   "tooltip.riftstrata.starlight_lamp": "Light follows the strength of the redstone signal.",
   "block.riftstrata.spirit_bell": "Spirit Bell",
-  "tooltip.riftstrata.spirit_bell": "A rising signal repels nearby spirits in sight.",
+  "tooltip.riftstrata.spirit_bell": "A rising signal repels nearby spirits in sight. Cooldown: 30 s.",
   "block.riftstrata.rift_sensor": "Rift Sensor",
-  "tooltip.riftstrata.rift_sensor": "Outputs 15 during a rift resonance within 32 blocks.",
+  "tooltip.riftstrata.rift_sensor": "In the Overworld, outputs 15 when a rift gate resonates within 32 blocks.",
   "block.riftstrata.miner_beacon_lamp": "Miner's Beacon",
   "tooltip.riftstrata.miner_beacon_lamp": "Blue-white light; hangs or stands like a lantern."
 }
