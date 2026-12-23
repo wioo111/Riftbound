@@ -1,0 +1,153 @@
+{
+  "seed": -50119,
+  "jar": "7f941ac9f1a79910f5a7f04822ba8858ac601f226b0353c4cf74e17bd60aaa28",
+  "observer": "633ee8d2727f5a0c0bd7c5c242c39a0518726e05de1ebd5a1afaff2d2308814f",
+  "same_original_files": 45,
+  "raw": "7e66593a3d901dd29ac8bc6a668953d105bb0fcd661ca76f1c99f692ae8b2df1",
+  "native_actor": "26000000-0000-4000-8000-000000050119",
+  "actor_sha": "4973f973da523a43acee68c458df157895850441f070bc5970b077ea25de97e1",
+  "position": [
+    -369.5,
+    77.0,
+    1606.5
+  ],
+  "health": 20.0,
+  "inventory": [
+    {
+      "Slot": 0,
+      "id": "minecraft:iron_sword",
+      "Count": 1,
+      "tag": {
+        "Damage": 0
+      }
+    },
+    {
+      "Slot": 1,
+      "id": "minecraft:bread",
+      "Count": 15
+    },
+    {
+      "Slot": 3,
+      "id": "riftstrata:gravedigger_shovel",
+      "Count": 1,
+      "tag": {
+        "Damage": 0
+      }
+    },
+    {
+      "Slot": 4,
+      "id": "minecraft:iron_nugget",
+      "Count": 5
+    },
+    {
+      "Slot": 5,
+      "id": "riftstrata:holy_salt_bottle",
+      "Count": 1
+    },
+    {
+      "Slot": 6,
+      "id": "minecraft:candle",
+      "Count": 9
+    },
+    {
+      "Slot": 7,
+      "id": "minecraft:gold_nugget",
+      "Count": 4
+    },
+    {
+      "Slot": 8,
+      "id": "minecraft:copper_ingot",
+      "Count": 6
+    },
+    {
+      "Slot": 100,
+      "id": "minecraft:iron_boots",
+      "Count": 1,
+      "tag": {
+        "Damage": 7
+      }
+    },
+    {
+      "Slot": 101,
+      "id": "minecraft:iron_leggings",
+      "Count": 1,
+      "tag": {
+        "Damage": 7
+      }
+    },
+    {
+      "Slot": 102,
+      "id": "minecraft:iron_chestplate",
+      "Count": 1,
+      "tag": {
+        "Damage": 7
+      }
+    },
+    {
+      "Slot": 103,
+      "id": "minecraft:iron_helmet",
+      "Count": 1,
+      "tag": {
+        "Damage": 7
+      }
+    },
+    {
+      "Slot": -106,
+      "id": "minecraft:shield",
+      "Count": 1,
+      "tag": {
+        "Damage": 0
+      }
+    }
+  ],
+  "caches": {
+    "tower": {
+      "at": [
+        -360,
+        83,
+        1608
+      ],
+      "full_empty_no_loot_table": true,
+      "actual_native_rolls": {
+        "minecraft:copper_ingot": 6
+      },
+      "target_found": false
+    },
+    "chapel": {
+      "at": [
+        -382,
+        71,
+        1607
+      ],
+      "full_empty_no_loot_table": true,
+      "actual_native_rolls": {
+        "minecraft:gold_nugget": 4,
+        "minecraft:candle": 8,
+        "riftstrata:holy_salt_bottle": 1
+      },
+      "target_found": true
+    },
+    "grave": {
+      "at": [
+        -382,
+        72,
+        1615
+      ],
+      "full_empty_no_loot_table": true,
+      "actual_native_rolls": {
+        "minecraft:iron_nugget": 5,
+        "riftstrata:gravedigger_shovel": 1,
+        "minecraft:candle": 1
+      },
+      "target_found": true
+    }
+  },
+  "four_saves": [
+    "minecraft:overworld",
+    "minecraft:the_end",
+    "minecraft:the_nether",
+    "riftstrata:far_rift"
+  ],
+  "forced": [],
+  "native_pass": "FOURCACHE260_PASS all routes and native one-shot menus opened=[tower, chapel, grave] collected=[riftstrata:holy_salt_bottle, riftstrata:gravedigger_shovel] minHP=14.94000244140625 actualMoveTicks=1034 ladderTicks=256 finalPos=(-369.5, 77.0, 1606.5) hp=20.0 inventoryNBT=[{Count:1b,Slot:0b,id:\"minecraft:iron_sword\",tag:{Damage:0}},{Count:15b,Slot:1b,id:\"minecraft:bread\"},{Count:1b,Slot:3b,id:\"riftstrata:gravedigger_shovel\",tag:{Damage:0}},{Count:5b,Slot:4b,id:\"minecraft:iron_nugget\"},{Count:1b,Slot:5b,id:\"riftstrata:holy_salt_bottle\"},{Count:9b,Slot:6b,id:\"minecraft:candle\"},{Count:4b,Slot:7b,id:\"minecraft:gold_nugget\"},{Count:6b,Slot:8b,id:\"minecraft:copper_ingot\"},{Count:1b,Slot:100b,id:\"minecraft:iron_boots\",tag:{Damage:7}},{Count:1b,Slot:101b,id:\"minecraft:iron_leggings\",tag:{Damage:7}},{Count:1b,Slot:102b,id:\"minecraft:iron_chestplate\",tag:{Damage:7}},{Count:1b,Slot:103b,id:\"minecraft:iron_helmet\",tag:{Damage:7}},{Count:1b,Slot:-106b,id:\"minecraft:shield\",tag:{Damage:0}}]"
+}
