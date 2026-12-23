@@ -1,0 +1,524 @@
+{
+  "localOccupancy": {
+    "12001": {
+      "savedPath": "qa-wildlife-20261223/wagon-mine-257/runtime-20261222-210148/Wild275Synthetic",
+      "actual11x11LocalFootprintStatusCounts": {
+        "minecraft:full": 110,
+        "minecraft:initialize_light": 11
+      },
+      "validFullStarts": [
+        {
+          "chunk": [
+            351,
+            50
+          ],
+          "piece": [
+            {
+              "BB": [
+                5574,
+                72,
+                766,
+                5616,
+                89,
+                800
+              ],
+              "PosZ": 800,
+              "PosX": 5616,
+              "pool_element": {
+                "location": "riftstrata:wild_badlands/settlement_a",
+                "processors": "minecraft:empty",
+                "projection": "rigid",
+                "element_type": "minecraft:single_pool_element"
+              },
+              "PosY": 72,
+              "rotation": "CLOCKWISE_180",
+              "id": "minecraft:jigsaw",
+              "GD": 0,
+              "O": -1,
+              "ground_level_delta": 1,
+              "junctions": []
+            }
+          ]
+        }
+      ],
+      "conditioning": "start selected first, local occupancy not unbiased global density"
+    },
+    "735": {
+      "savedPath": "qa-wildlife-20261223/wild257-multiseed/runtime-20261222-211239/Wild275Synthetic",
+      "actual11x11LocalFootprintStatusCounts": {
+        "minecraft:full": 121
+      },
+      "validFullStarts": [
+        {
+          "chunk": [
+            -127,
+            -285
+          ],
+          "piece": [
+            {
+              "BB": [
+                -2066,
+                87,
+                -4560,
+                -2032,
+                104,
+                -4518
+              ],
+              "PosZ": -4560,
+              "PosX": -2032,
+              "pool_element": {
+                "location": "riftstrata:wild_badlands/settlement_b",
+                "processors": "minecraft:empty",
+                "projection": "rigid",
+                "element_type": "minecraft:single_pool_element"
+              },
+              "PosY": 87,
+              "rotation": "CLOCKWISE_90",
+              "id": "minecraft:jigsaw",
+              "GD": 0,
+              "O": -1,
+              "ground_level_delta": 1,
+              "junctions": []
+            }
+          ]
+        }
+      ],
+      "conditioning": "start selected first, local occupancy not unbiased global density"
+    },
+    "-50119": {
+      "savedPath": "qa-wildlife-20261223/wild257-multiseed/runtime-20261222-212735/Wild275Synthetic",
+      "actual11x11LocalFootprintStatusCounts": {
+        "minecraft:full": 121
+      },
+      "validFullStarts": [
+        {
+          "chunk": [
+            -22,
+            100
+          ],
+          "piece": [
+            {
+              "BB": [
+                -386,
+                70,
+                1600,
+                -352,
+                87,
+                1642
+              ],
+              "PosZ": 1600,
+              "PosX": -352,
+              "pool_element": {
+                "location": "riftstrata:wild_badlands/settlement_b",
+                "processors": "minecraft:empty",
+                "projection": "rigid",
+                "element_type": "minecraft:single_pool_element"
+              },
+              "PosY": 70,
+              "rotation": "CLOCKWISE_90",
+              "id": "minecraft:jigsaw",
+              "GD": 0,
+              "O": -1,
+              "ground_level_delta": 1,
+              "junctions": []
+            }
+          ]
+        }
+      ],
+      "conditioning": "start selected first, local occupancy not unbiased global density"
+    }
+  },
+  "coldPlayerChain": [
+    {
+      "stage": "runtime-20261222-211758",
+      "playerFileSHA": "fea7e6fce4a5bc0648ae4b816af0e2b2ab0b867293e8c409c342d68648966f03",
+      "health": 9.886667251586914,
+      "position": [
+        -380.4999999933163,
+        77.0,
+        1630.535128264317
+      ],
+      "foodLevel": 20,
+      "foodSaturationLevel": 1.0,
+      "inventory": [
+        {
+          "Slot": 0,
+          "id": "minecraft:iron_sword",
+          "Count": 1,
+          "tag": {
+            "Damage": 2
+          }
+        },
+        {
+          "Slot": 1,
+          "id": "minecraft:bread",
+          "Count": 31
+        },
+        {
+          "Slot": 2,
+          "id": "minecraft:iron_pickaxe",
+          "Count": 1,
+          "tag": {
+            "Damage": 1
+          }
+        },
+        {
+          "Slot": 3,
+          "id": "minecraft:iron_axe",
+          "Count": 1,
+          "tag": {
+            "Damage": 7
+          }
+        },
+        {
+          "Slot": 4,
+          "id": "minecraft:oak_log",
+          "Count": 2
+        },
+        {
+          "Slot": 5,
+          "id": "minecraft:oak_sapling",
+          "Count": 1
+        },
+        {
+          "Slot": 6,
+          "id": "riftstrata:scrap_copper_parts",
+          "Count": 1
+        },
+        {
+          "Slot": 7,
+          "id": "minecraft:iron_ingot",
+          "Count": 3
+        },
+        {
+          "Slot": 8,
+          "id": "minecraft:rail",
+          "Count": 3
+        },
+        {
+          "Slot": 9,
+          "id": "minecraft:cut_red_sandstone",
+          "Count": 1
+        },
+        {
+          "Slot": 33,
+          "id": "minecraft:wheat",
+          "Count": 1
+        },
+        {
+          "Slot": 34,
+          "id": "minecraft:leather",
+          "Count": 5
+        },
+        {
+          "Slot": 35,
+          "id": "minecraft:iron_nugget",
+          "Count": 2
+        },
+        {
+          "Slot": 100,
+          "id": "minecraft:iron_boots",
+          "Count": 1,
+          "tag": {
+            "Damage": 9
+          }
+        },
+        {
+          "Slot": 101,
+          "id": "minecraft:iron_leggings",
+          "Count": 1,
+          "tag": {
+            "Damage": 9
+          }
+        },
+        {
+          "Slot": 102,
+          "id": "minecraft:iron_chestplate",
+          "Count": 1,
+          "tag": {
+            "Damage": 9
+          }
+        },
+        {
+          "Slot": 103,
+          "id": "minecraft:iron_helmet",
+          "Count": 1,
+          "tag": {
+            "Damage": 9
+          }
+        },
+        {
+          "Slot": -106,
+          "id": "minecraft:shield",
+          "Count": 1,
+          "tag": {
+            "Damage": 0
+          }
+        }
+      ],
+      "wallLower": "minecraft:air",
+      "wallUpper": "minecraft:cut_red_sandstone"
+    },
+    {
+      "stage": "runtime-20261222-212514",
+      "playerFileSHA": "81146c6a401b2381ff78dd6adf8f71fd4bcd4c91c0dc1d103c227f7c03090d4c",
+      "health": 7.460001468658447,
+      "position": [
+        -380.4999999933163,
+        77.0,
+        1630.535128264317
+      ],
+      "foodLevel": 20,
+      "foodSaturationLevel": 3.0,
+      "inventory": [
+        {
+          "Slot": 0,
+          "id": "minecraft:iron_sword",
+          "Count": 1,
+          "tag": {
+            "Damage": 5
+          }
+        },
+        {
+          "Slot": 1,
+          "id": "minecraft:bread",
+          "Count": 30
+        },
+        {
+          "Slot": 2,
+          "id": "minecraft:iron_pickaxe",
+          "Count": 1,
+          "tag": {
+            "Damage": 1
+          }
+        },
+        {
+          "Slot": 3,
+          "id": "minecraft:iron_axe",
+          "Count": 1,
+          "tag": {
+            "Damage": 7
+          }
+        },
+        {
+          "Slot": 4,
+          "id": "minecraft:oak_log",
+          "Count": 2
+        },
+        {
+          "Slot": 5,
+          "id": "minecraft:oak_sapling",
+          "Count": 1
+        },
+        {
+          "Slot": 6,
+          "id": "riftstrata:scrap_copper_parts",
+          "Count": 1
+        },
+        {
+          "Slot": 7,
+          "id": "minecraft:iron_ingot",
+          "Count": 3
+        },
+        {
+          "Slot": 8,
+          "id": "minecraft:rail",
+          "Count": 3
+        },
+        {
+          "Slot": 9,
+          "id": "minecraft:cut_red_sandstone",
+          "Count": 1
+        },
+        {
+          "Slot": 33,
+          "id": "minecraft:wheat",
+          "Count": 1
+        },
+        {
+          "Slot": 34,
+          "id": "minecraft:leather",
+          "Count": 5
+        },
+        {
+          "Slot": 35,
+          "id": "minecraft:iron_nugget",
+          "Count": 2
+        },
+        {
+          "Slot": 100,
+          "id": "minecraft:iron_boots",
+          "Count": 1,
+          "tag": {
+            "Damage": 12
+          }
+        },
+        {
+          "Slot": 101,
+          "id": "minecraft:iron_leggings",
+          "Count": 1,
+          "tag": {
+            "Damage": 12
+          }
+        },
+        {
+          "Slot": 102,
+          "id": "minecraft:iron_chestplate",
+          "Count": 1,
+          "tag": {
+            "Damage": 12
+          }
+        },
+        {
+          "Slot": 103,
+          "id": "minecraft:iron_helmet",
+          "Count": 1,
+          "tag": {
+            "Damage": 12
+          }
+        },
+        {
+          "Slot": -106,
+          "id": "minecraft:shield",
+          "Count": 1,
+          "tag": {
+            "Damage": 0
+          }
+        }
+      ],
+      "wallLower": "minecraft:air",
+      "wallUpper": "minecraft:cut_red_sandstone"
+    },
+    {
+      "stage": "runtime-20261222-212735",
+      "playerFileSHA": "584befa7ee186c01571aba257e0d43438dbc40782c4a01e7d50db7a8c051be53",
+      "health": 16.126670837402344,
+      "position": [
+        -369.5,
+        77.0,
+        1606.5
+      ],
+      "foodLevel": 17,
+      "foodSaturationLevel": 0.0,
+      "inventory": [
+        {
+          "Slot": 0,
+          "id": "minecraft:iron_sword",
+          "Count": 1,
+          "tag": {
+            "Damage": 5
+          }
+        },
+        {
+          "Slot": 1,
+          "id": "minecraft:bread",
+          "Count": 29
+        },
+        {
+          "Slot": 2,
+          "id": "minecraft:iron_pickaxe",
+          "Count": 1,
+          "tag": {
+            "Damage": 2
+          }
+        },
+        {
+          "Slot": 3,
+          "id": "minecraft:iron_axe",
+          "Count": 1,
+          "tag": {
+            "Damage": 7
+          }
+        },
+        {
+          "Slot": 4,
+          "id": "minecraft:oak_log",
+          "Count": 2
+        },
+        {
+          "Slot": 5,
+          "id": "minecraft:oak_sapling",
+          "Count": 1
+        },
+        {
+          "Slot": 6,
+          "id": "riftstrata:scrap_copper_parts",
+          "Count": 1
+        },
+        {
+          "Slot": 7,
+          "id": "minecraft:iron_ingot",
+          "Count": 3
+        },
+        {
+          "Slot": 8,
+          "id": "minecraft:rail",
+          "Count": 3
+        },
+        {
+          "Slot": 9,
+          "id": "minecraft:cut_red_sandstone",
+          "Count": 2
+        },
+        {
+          "Slot": 33,
+          "id": "minecraft:wheat",
+          "Count": 1
+        },
+        {
+          "Slot": 34,
+          "id": "minecraft:leather",
+          "Count": 5
+        },
+        {
+          "Slot": 35,
+          "id": "minecraft:iron_nugget",
+          "Count": 2
+        },
+        {
+          "Slot": 100,
+          "id": "minecraft:iron_boots",
+          "Count": 1,
+          "tag": {
+            "Damage": 12
+          }
+        },
+        {
+          "Slot": 101,
+          "id": "minecraft:iron_leggings",
+          "Count": 1,
+          "tag": {
+            "Damage": 12
+          }
+        },
+        {
+          "Slot": 102,
+          "id": "minecraft:iron_chestplate",
+          "Count": 1,
+          "tag": {
+            "Damage": 12
+          }
+        },
+        {
+          "Slot": 103,
+          "id": "minecraft:iron_helmet",
+          "Count": 1,
+          "tag": {
+            "Damage": 12
+          }
+        },
+        {
+          "Slot": -106,
+          "id": "minecraft:shield",
+          "Count": 1,
+          "tag": {
+            "Damage": 0
+          }
+        }
+      ],
+      "wallLower": "minecraft:air",
+      "wallUpper": "minecraft:air"
+    }
+  ],
+  "boundedCandidateGridCaveat": "735:289 candidate cells,4 approximate climate prefilters,1 true structural start. -50119:289 cells,7 prefilt,5 true starts. Lower bound only; not complete area census because other climate heights not generated. 12001 local conditional occupancy only. Actual all 3 starts with FULL target and structure rotations confirmed."
+}

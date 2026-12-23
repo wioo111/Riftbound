@@ -1,0 +1,81 @@
+{
+  "issue": 257,
+  "scope": "Three seeds true native saved settlement route, all ten classes and nine loot sources established seed12001 by separate prior evidence; representative core/escape routes confirmed 735 and -50119. No claim of unbiased broad density, in-client GUI or blind human play.",
+  "exactProductSHA": "d1955943804f2461ccd581ee76e70ba6b21b3ecf117b09254414c41569f514a0",
+  "seeds": {
+    "12001": {
+      "priorEvidence": [
+        "badlands-surface-closure",
+        "bell-route-closure",
+        "dry-well-route-closure",
+        "wagon-ground-mine-route",
+        "wilderness-crypt-route"
+      ],
+      "startChunk": [
+        351,
+        50
+      ],
+      "all10ActualRouteClasses": true,
+      "localFullCount": 110
+    },
+    "735": {
+      "startChunk": [
+        -127,
+        -285
+      ],
+      "validGridStarts": 1,
+      "cells": 289,
+      "prefilter": 4,
+      "localFullCount": 121,
+      "actualRoutePoints": 183,
+      "walkedM": 189.94788565702802,
+      "sneakTicks": 703,
+      "attacks": 3,
+      "trees": 6,
+      "wallEscape": true,
+      "finalHP": 20.0,
+      "exit": 0
+    },
+    "-50119": {
+      "startChunk": [
+        -22,
+        100
+      ],
+      "validGridStarts": 5,
+      "cells": 289,
+      "prefilter": 7,
+      "localFullCount": 121,
+      "actualRoutePoints": 183,
+      "walkedM": 189.9478856572202,
+      "sneakTicks": 703,
+      "successfulAttacks": 5,
+      "trees": 7,
+      "wallEscape": true,
+      "finalHP": 16.12667,
+      "warmExit": 0,
+      "firstColdGuardStopExit": 0,
+      "finalColdExit": 0,
+      "coldChain": "One initially positioned synthetic player, same UUID original saved state preserved throughout both cold resumes, no later teleport or health/gear/world reset. Warm blocked by real hostile mining interruption; first cold kills that ghost but memory guard stops; second cold finishes original wall and route. Hold evidence retained; not one uninterrupted run."
+    }
+  },
+  "probeSHAs": [
+    "64d428ee9194e87cf71a6b537fa7b45a1579fda54967eddaa681710e69d85da0",
+    "ed4725e88a74edac4bb00852ca9210c4e999699487840c8966441720d7e61095",
+    "527386f281cc6360b090539eaaa67199dc1484d132103f729df00c2f786d9d70"
+  ],
+  "files": {
+    "route-local.json": "0c6bd3285b6e3e065120a3c763778b0dfefa0f97dad42ea608fd004f9ba40d7d",
+    "seed735-native.log": "5b3e144650233240f39393aff88795d2d7535b582d4298f5d38b739fa3f9c3c9",
+    "seed735-receipt.json": "582c25fe2e8f32e12e71cf5fedb71c9df4d960d15ab48d14aa4af4ed3f7edd5f",
+    "three-seed-natural-readbacks.json": "225648ec535104b859c24ff255ff096f28937d9575e5c67c7b125a62f77b9abb",
+    "seed-50119-cold-return.log": "3165dd394c6147630a4a01856dda6544a1f8c8247ae88b2bb1f15ccbe67e0b61",
+    "NativeObserver.java": "750fa4765d5ec7176579f37f892fd0bcdebe0739ffca8e2794cc2ba6e23d84a7",
+    "Cold2Observer.java": "372b5a58d0a617f972d21a973375a54765f3d095c9ab3b721f86fd2fbcc5956b",
+    "seed-50119-warm-HOLD.log": "49e083c656179ef7a106013db829ccfb6021134c4edc4db697cab5ea1cdd50cf",
+    "compile.log": "79dec2e1a8633d160a6cf8e553b934794a0607645169bc8d6a759d0c702d3058",
+    "ColdObserver.java": "dee6d630b63b5a1f09cc76c9701f8e56571ddeedf13e48eae7d626383a7b0de1",
+    "remap.log": "c447d2b046790ceae1d991131db00f66c92c5839ce66398481fa0651d6f4ea2b",
+    "run.py": "395d26de49dfeb8b48bddee5b5aa59e7a136827751dd135a06ef6e656a6f32c5",
+    "seed-50119-cold-memory-stop.log": "6ec64b7991d8225fb29b9bfc0509d317f48e96b48225a03fe8a3f560744a4f2a"
+  }
+}

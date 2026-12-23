@@ -1,0 +1,49 @@
+{
+  "seed": 735,
+  "exactProductSHA": "d1955943804f2461ccd581ee76e70ba6b21b3ecf117b09254414c41569f514a0",
+  "privateFixtureSHA": "64d428ee9194e87cf71a6b537fa7b45a1579fda54967eddaa681710e69d85da0",
+  "exit": 0,
+  "status": "actual controlled survival on real native generated chunks; no GUI; density lower bound only",
+  "logSHA": "5b3e144650233240f39393aff88795d2d7535b582d4298f5d38b739fa3f9c3c9",
+  "rows": {
+    "SETTLEMENT_GRID_SURVEY": [
+      "WILD275_NATIVE SETTLEMENT_GRID_SURVEY seed=735 candidateCells=289 sampledClimateCandidates=4 realStarts=1 radius=8 spacing=48 lowerBoundOnly=true"
+    ],
+    "SETTLEMENT_GRID_NATIVE_START": [
+      "WILD275_NATIVE SETTLEMENT_GRID_NATIVE_START seed=735 chunk=[-127, -285] bbox=BoundingBox{minX=-2078, minY=75, minZ=-4572, maxX=-2020, maxY=116, maxZ=-4506}"
+    ],
+    "MINE_WAGON_NATIVE_END": [
+      "WILD275_NATIVE MINE_WAGON_NATIVE_END reason=mineWagonStealthAndWallEscape rewards=2 hp=20.0 startHP=20.0 pos=BlockPos{x=-2050, y=94, z=-4554} index=183 walked=189.94788565702802 stairPoints=14 sneakTicks=703 attackCount=3 treesCleared=6 wallDone=true origin=BlockPos{x=-2050, y=94, z=-4554} seed=735 transform=BlockPos{x=-2032, y=87, z=-4560} rotation=CLOCKWISE_90"
+    ],
+    "SETTLEMENT_NATIVE_ALL_LOOT": [
+      "WILD275_NATIVE SETTLEMENT_NATIVE_ALL_LOOT pos=BlockPos{x=-2040, y=100, z=-4552} table=riftstrata:chests/wilderness/tower",
+      "WILD275_NATIVE SETTLEMENT_NATIVE_ALL_LOOT pos=BlockPos{x=-2046, y=94, z=-4534} table=riftstrata:chests/wild_badlands/camp",
+      "WILD275_NATIVE SETTLEMENT_NATIVE_ALL_LOOT pos=BlockPos{x=-2035, y=88, z=-4539} table=riftstrata:chests/wild_badlands/mine",
+      "WILD275_NATIVE SETTLEMENT_NATIVE_ALL_LOOT pos=BlockPos{x=-2062, y=88, z=-4553} table=riftstrata:chests/wilderness/chapel",
+      "WILD275_NATIVE SETTLEMENT_NATIVE_ALL_LOOT pos=BlockPos{x=-2062, y=89, z=-4545} table=riftstrata:chests/wilderness/grave",
+      "WILD275_NATIVE SETTLEMENT_NATIVE_ALL_LOOT pos=BlockPos{x=-2060, y=94, z=-4530} table=riftstrata:chests/wild_badlands/inn",
+      "WILD275_NATIVE SETTLEMENT_NATIVE_ALL_LOOT pos=BlockPos{x=-2043, y=94, z=-4555} table=riftstrata:chests/wilderness/hunter",
+      "WILD275_NATIVE SETTLEMENT_NATIVE_ALL_LOOT pos=BlockPos{x=-2041, y=95, z=-4528} table=riftstrata:chests/wild_badlands/wagon",
+      "WILD275_NATIVE SETTLEMENT_NATIVE_ALL_LOOT pos=BlockPos{x=-2060, y=94, z=-4535} table=riftstrata:chests/wild_badlands/field"
+    ],
+    "MINE_WAGON_NATIVE_LOOT": [
+      "WILD275_NATIVE MINE_WAGON_NATIVE_LOOT name=mine table=riftstrata:chests/wild_badlands/mine useResult=CONSUME taken=[1 iron_ingot, 1 rail, 1 rail, 1 rail] inventory=[1 iron_sword, 32 bread, 1 iron_pickaxe, 1 iron_axe, 2 oak_log, 3 rail, 1 iron_ingot]",
+      "WILD275_NATIVE MINE_WAGON_NATIVE_LOOT name=wagon table=riftstrata:chests/wild_badlands/wagon useResult=CONSUME taken=[3 leather, 2 iron_nugget, 1 iron_nugget, 1 leather] inventory=[1 iron_sword, 32 bread, 1 iron_pickaxe, 1 iron_axe, 2 oak_log, 3 iron_nugget, 4 leather, 3 rail, 1 iron_ingot]"
+    ],
+    "SETTLEMENT_NATIVE_ASSAULT": [
+      "WILD275_NATIVE SETTLEMENT_NATIVE_ASSAULT target=riftstrata:red_clad_ghost HP=17.0->8.0",
+      "WILD275_NATIVE SETTLEMENT_NATIVE_ASSAULT target=riftstrata:red_clad_ghost HP=8.0->2.0",
+      "WILD275_NATIVE SETTLEMENT_NATIVE_ASSAULT target=riftstrata:red_clad_ghost HP=2.0->0.0"
+    ],
+    "SETTLEMENT_NATIVE_WALL_ESCAPE": [
+      "WILD275_NATIVE SETTLEMENT_NATIVE_WALL_ESCAPE bothBlocksAir=true sneakTicks=703"
+    ],
+    "WAGON_NATIVE_SUPPORT": [
+      "WILD275_NATIVE WAGON_NATIVE_SUPPORT wheelOrBed=BlockPos{x=-2043, y=94, z=-4527} block=Block{minecraft:stripped_dark_oak_log}[axis=x] contiguousGroundBelow=7 holesAboveNativeBase=0 cells=[93:Block{minecraft:coarse_dirt}:true, 92:Block{minecraft:red_sandstone}:true, 91:Block{minecraft:terracotta}:true, 90:Block{minecraft:terracotta}:true, 89:Block{minecraft:terracotta}:true, 88:Block{minecraft:terracotta}:true, 87:Block{minecraft:terracotta}:true]",
+      "WILD275_NATIVE WAGON_NATIVE_SUPPORT wheelOrBed=BlockPos{x=-2043, y=94, z=-4530} block=Block{minecraft:stripped_dark_oak_log}[axis=x] contiguousGroundBelow=7 holesAboveNativeBase=0 cells=[93:Block{minecraft:red_sandstone}:true, 92:Block{minecraft:red_sandstone}:true, 91:Block{minecraft:terracotta}:true, 90:Block{minecraft:terracotta}:true, 89:Block{minecraft:terracotta}:true, 88:Block{minecraft:terracotta}:true, 87:Block{minecraft:terracotta}:true]",
+      "WILD275_NATIVE WAGON_NATIVE_SUPPORT wheelOrBed=BlockPos{x=-2039, y=94, z=-4527} block=Block{minecraft:stripped_dark_oak_log}[axis=x] contiguousGroundBelow=7 holesAboveNativeBase=0 cells=[93:Block{minecraft:coarse_dirt}:true, 92:Block{minecraft:red_sandstone}:true, 91:Block{minecraft:terracotta}:true, 90:Block{minecraft:terracotta}:true, 89:Block{minecraft:terracotta}:true, 88:Block{minecraft:terracotta}:true, 87:Block{minecraft:terracotta}:true]",
+      "WILD275_NATIVE WAGON_NATIVE_SUPPORT wheelOrBed=BlockPos{x=-2039, y=94, z=-4530} block=Block{minecraft:stripped_dark_oak_log}[axis=x] contiguousGroundBelow=7 holesAboveNativeBase=0 cells=[93:Block{minecraft:red_sandstone}:true, 92:Block{minecraft:red_sandstone}:true, 91:Block{minecraft:terracotta}:true, 90:Block{minecraft:terracotta}:true, 89:Block{minecraft:terracotta}:true, 88:Block{minecraft:terracotta}:true, 87:Block{minecraft:terracotta}:true]",
+      "WILD275_NATIVE WAGON_NATIVE_SUPPORT wheelOrBed=BlockPos{x=-2041, y=94, z=-4528} block=Block{minecraft:dark_oak_planks} contiguousGroundBelow=7 holesAboveNativeBase=0 cells=[93:Block{minecraft:red_sandstone}:true, 92:Block{minecraft:red_sandstone}:true, 91:Block{minecraft:terracotta}:true, 90:Block{minecraft:terracotta}:true, 89:Block{minecraft:terracotta}:true, 88:Block{minecraft:terracotta}:true, 87:Block{minecraft:terracotta}:true]"
+    ]
+  }
+}

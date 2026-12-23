@@ -8,6 +8,8 @@
 
 ## 本轮已满足功能验收（等待远端确认关闭）
 
+- [#257](https://github.com/wioo111/Riftstrata/issues/257)：十类恶地聚落实际结构与真实战利品；真实 seed12001 马车五列支撑由原0/1格补齐为7格、105点112米双向路线，seed735 实走183点189.95米，seed−50119 原生矿井马车、14台阶与703刻潜行，受幽灵攻击中断后同一玩家与损耗原样冷续，从真实击杀、铁镐破上下两层墙到返回原街，16.13HP。三种子存盘区域记录、地形适配与路线实际验收；密度为有条件局部占有率及候选下界，不声称无偏全局密度。全部参与的专服正常四维保存退出；非真人/客户端体验。[三种子链证据](world/evidence/0.19.1/badlands-multiseed-257/final-receipt.json)、[马车地基真实修复](world/evidence/0.19.1/wagon-ground-mine-route/final-receipt.json)。
+
 - [#14](https://github.com/wioo111/Riftstrata/issues/14)：真实天然深海神殿外，原版三叉戟生存战两次蜕变与击杀；冷读同一玩家、同一三鳞片掉落实体后真实拾取；第二个海螺实际消耗生成另一280HP成年妖龙，同一实体再冷启，原版船真实乘坐后458刻撤退并正常移除，无新增掉落且原3鳞片保留。三个原生服四维保存、exit0，浮空输入夹具失败保留并以真实船修正。图形动作与真人体验由综合回归区分。[真实证据](world/evidence/0.19.1/boss-death-commit-closure/wyrm-native/trident-survival/receipt.md)。
 
 - [#13](https://github.com/wioo111/Riftstrata/issues/13)：真实原版白天拒绝且不耗机械蠕虫、夜间供能露天灯具消耗1召唤330HP毁灭者；真正39次原版弓释放/26次根伤害，头身尾都扣同一血池；372个蓄力样本、实际探测怪，另一条世界吞噬怪30+体节同场769刻且击杀毁灭者后仍活、归属体节正确清除，3普通+1充能棱镜均实际拾取。另一Boss为控制夹具置入，未声称自然双Boss召唤；4维保存exit0、零强加载。[真实证据](world/evidence/0.19.1/boss-death-commit-closure/destroyer-stock/receipt.md)。
@@ -73,7 +75,6 @@
 | [#254](https://github.com/wioo111/Riftstrata/issues/254) | 荒野遗咒 A｜声音、潜行与诱敌 · 雪球落地引开矿工 | 矿工失联恢复及密集性能。 |
 | [#255](https://github.com/wioo111/Riftstrata/issues/255) | 荒野遗咒 B｜十种原创普通怪物 · 动作预警与反制 | 十种自然行为、和平卸载。 |
 | [#256](https://github.com/wioo111/Riftstrata/issues/256) | 荒野遗咒 C｜十二件副手遗物 · 可取舍的能力与代价 | 切手药水、GUI、旧档。 |
-| [#257](https://github.com/wioo111/Riftstrata/issues/257) | 荒野遗咒 D｜恶地荒野 · 十类小型建筑与聚落路线 | 十类结构组合、三个种子。 |
 | [#259](https://github.com/wioo111/Riftstrata/issues/259) | 荒野遗咒 F｜环境叙事 · 从钟楼、矿镐声和遗留物读懂路线 | 十类真实线索夜间、静音、低粒子条件。 |
 | [#260](https://github.com/wioo111/Riftstrata/issues/260) | 荒野遗咒 G｜既有地牢融合 · 遗物去向、生态投放和生存收益 | 完整来源与三条路线。 |
 | [#261](https://github.com/wioo111/Riftstrata/issues/261) | 全模组中英文文案精修｜物品悬浮、工作台与配方书、战斗提示及荒野遗咒全量覆盖 | 全动态文案、21个实际场景。 |
