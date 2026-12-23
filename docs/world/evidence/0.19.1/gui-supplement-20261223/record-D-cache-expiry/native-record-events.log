@@ -14,3 +14,11 @@ RIFT_RECORD_PROBE TICK same=true chunk=absent active=false
 [18:46:01] [Server thread/INFO] [minecraft/MinecraftServer]: [RiftstrataQA: Executed 1 command(s) from function 'guiseq:disc_return']
 [18:46:01] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Executed 1 command(s) from function 'guiseq:disc_return'
 RIFT_RECORD_PROBE TICK same=true chunk=1610048287 active=false
+[18:48:00] [Server thread/INFO] [minecraft/MinecraftServer]: [RiftstrataQA: Executed 4 command(s) from function 'guiseq:disc']
+[18:48:00] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Executed 4 command(s) from function 'guiseq:disc'
+RIFT_RECORD_PROBE PLAY instance=329617651 pos=8.5,200.5,7.5 source=RECORDS relative=false main=true chunk=[0, 0] sameOriginal=true
+RIFT_RECORD_PROBE STREAM instance=329617651 thread=Sound engine
+RIFT_RECORD_PROBE TICK same=true chunk=1610048287 active=true
+RIFT_RECORD_PROBE TICK same=true chunk=1610048287 active=false
+[18:48:45] [Server thread/INFO] [minecraft/MinecraftServer]: [RiftstrataQA: Executed 4 command(s) from function 'guiseq:disc']
+[18:48:45] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Executed 4 command(s) from function 'guiseq:disc'

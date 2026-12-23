@@ -1,4 +1,4 @@
-924bc296087abf41bdd596d1b7cdb02f1dd1aa458fc6b2a9f51f57d468441e8b  ./README.zh-CN.md
+2980a209920300867444b291dfdaa27f7a35fef19922ed10a6a7aabcb9c561a9  ./README.zh-CN.md
 1721a9c423735942faf96b0053e85e9f706f335e8fce8e353c1f87e2421a82c8  ./blood-moon-A/blood-moon-control.png
 6cd2918f1c9e1d5bacdf77d8ac9a4fd56e2764f9b00f8f1a0b94ff1634b6063e  ./blood-moon-A/blood-moon-red.png
 693619102824d54d584ceaaf1bb546ea17a8d2b43477ec9cf21dc37da656853d  ./blood-moon-B/actual-pixel-compare.json
@@ -30,7 +30,8 @@ ebbd43b8185d67066ec71faf5cace59db6d2f9bfea59e366d1da73f46e87be59  ./record-B-unl
 8e4f0ef075c091421e3e44981589bfd3e2b891ad5ffb170c44d7398a75c246a6  ./record-B-unload-only/raw3-silence.pcm
 2e61cf0b341f279c723412aa3fa52cf167145ccb0ed031560793c8f28c6d4442  ./record-B-unload-only/raw3-summary.json
 cbe021a70447359e75a8cfaec0f2eed9c99c77510b2e97d4e07af18dd7a78d77  ./record-D-cache-expiry/RecordProbe.java
-cbc7105cdbce78415ab48948937692cf3c36347b4982c55acb1edeabfe036b4f  ./record-D-cache-expiry/native-record-events.log
+67db4884eb80355968e23f14496f88a1c247037e3df79986961d8e92b32907f4  ./record-D-cache-expiry/flags-eight-original.png
+c3d1f15f33df4730761b6094b26890fa70f927706b23d829a689399753854fc8  ./record-D-cache-expiry/native-record-events.log
 0640bcc20a9cf2bec406eaf8cd553aedfefc3f860a00d8a8b1488880b1c234d3  ./record-D-cache-expiry/production.patch
 7430d6155743b6375324364964d4956f397aa1be11e00abd6e17b839abf58cee  ./record-D-cache-expiry/raw3-away.png
 515b6ecc9bb1c6ae00ffdd478c0846aafc44b18aaa53048b1fca6c343310fc04  ./record-D-cache-expiry/raw3-ejected.pcm
@@ -44,6 +45,9 @@ d11a49761e381561bebd2cbfe0298643ccd968f81c66888a586f44250bd0f7b8  ./record-D-cac
 bebedd1eadfb8dd9cb6ee0b1e865a2acaf91f9d801ceed5c3924eb4e1f6cf13f  ./record-D-cache-expiry/raw3-run.log
 d863a8541a079f859a66f1c87c262757a9cbeed7b121ee6ed2ee3eb3d7636de9  ./record-D-cache-expiry/raw3-silence.pcm
 9801a59a5b4fdfc80b7eb23289d408d9a8aabb54607c1b5dd1a23aa254b03227  ./record-D-cache-expiry/raw3-summary.json
+d4096ede0601be6e25b89d040b3a292f597087a9e7c7023484446756cbd99af3  ./record-D-cache-expiry/record-reinsert2.pcm
+ed7e357c2928b887019ccc45e41e03bf20c0b18b8c8bd949c4699ce97ba3c0e4  ./record-D-cache-expiry/record-reinsert2.png
+02b946755de9a6ade9caa11b1ac407cc2b404fdb810bb6af7505913752ef01ed  ./record-D-cache-expiry/reinsert2-preflight.png
 3024d4485e22e09619110a404bfd2e7f2b8b94109c01b704b29638969fa2866a  ./tooltip-en/lure-tooltip-en-normal.png
 027396bc92624dd58a60e704422e57858b821097550a11c606ab22f972214c78  ./tooltip-en/lure-tooltip-en-release.png
 628e03bfa5f4f48d9e8301f984de2306f60f5abb96313f8e13b4ff72ab57d81f  ./tooltip-en/lure-tooltip-en-shift.png
