@@ -1,0 +1,49 @@
+{
+  "bind_min": [
+    -16.192388155425114,
+    -0.002265556351389364,
+    -8.596324530154963
+  ],
+  "bind_max": [
+    16.192388155425114,
+    6.131203248693869,
+    13.389084080378343
+  ],
+  "atlas_alpha": {
+    "base": {
+      "opaque": 242,
+      "translucent": 1612,
+      "clear": 63682
+    },
+    "_violet": {
+      "opaque": 242,
+      "translucent": 1612,
+      "clear": 63682
+    },
+    "_teal": {
+      "opaque": 242,
+      "translucent": 1612,
+      "clear": 63682
+    }
+  },
+  "independent_wing_names": [
+    "left",
+    "right",
+    "left_hind",
+    "right_hind"
+  ],
+  "kind": "actual offline model source; not client render",
+  "fold_actual_bbox": [
+    [
+      -4.664943428483998,
+      -0.002265556351389364,
+      -8.596324530154963
+    ],
+    [
+      4.664943428483998,
+      18.14664317556397,
+      13.389084080378343
+    ]
+  ],
+  "fold_upward_positive": true
+}
