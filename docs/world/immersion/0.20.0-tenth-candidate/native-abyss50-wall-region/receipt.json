@@ -1,0 +1,1289 @@
+{
+  "seed": 12001,
+  "exactProdSHA": "6a4d6180292e2488b880e57905faf63200a3ce0f9a9d5fdfb120fae257e64c66",
+  "observerSHA": "cfa938c486c1da22b76d3029d9ed61f6faa37cbf2e6d65d665bb9123dc4b260a",
+  "rawSHA": "08a6453ce4c7c103b7e08f0a2093d36628b7fc7cb44c577885491de9fc779ee0",
+  "realExit": 0,
+  "savedFourDimensions": true,
+  "actualMarks": [
+    "WILD275_NATIVE ABYSS50_WALL START private naturally loaded open deep-water, controlled walls/entities for behavior only; no ordinary spawn rate claim",
+    "WILD275_NATIVE ABYSS50_WALL REGION actualPos=BlockPos{x=320, y=40, z=-560} biome=Optional[ResourceKey[minecraft:worldgen/biome / minecraft:deep_cold_ocean]] deepExpected=true",
+    "WILD275_NATIVE ABYSS50_WALL SPAWN_REGION id=abyss_stalker actualBiomeListed=true actualPlacementPredicate=true actualCategory=WATER_CREATURE pos=BlockPos{x=320, y=40, z=-560} distinction=both required for natural selection; hermit not registered as biome spawn",
+    "WILD275_NATIVE ABYSS50_WALL SPAWN_REGION id=lantern_jelly actualBiomeListed=true actualPlacementPredicate=true actualCategory=WATER_AMBIENT pos=BlockPos{x=320, y=40, z=-560} distinction=both required for natural selection; hermit not registered as biome spawn",
+    "WILD275_NATIVE ABYSS50_WALL SPAWN_REGION id=wreck_hermit actualBiomeListed=false actualPlacementPredicate=true actualCategory=WATER_CREATURE pos=BlockPos{x=320, y=40, z=-560} distinction=both required for natural selection; hermit not registered as biome spawn",
+    "WILD275_NATIVE ABYSS50_WALL VIEW pos=(0.5, 62.05, 128.5) stage=1 force=0",
+    "WILD275_NATIVE ABYSS50_WALL REGION actualPos=BlockPos{x=0, y=50, z=128} biome=Optional[ResourceKey[minecraft:worldgen/biome / minecraft:ocean]] deepExpected=false",
+    "WILD275_NATIVE ABYSS50_WALL SPAWN_REGION id=abyss_stalker actualBiomeListed=false actualPlacementPredicate=false actualCategory=WATER_CREATURE pos=BlockPos{x=0, y=50, z=128} distinction=both required for natural selection; hermit not registered as biome spawn",
+    "WILD275_NATIVE ABYSS50_WALL SPAWN_REGION id=lantern_jelly actualBiomeListed=false actualPlacementPredicate=true actualCategory=WATER_AMBIENT pos=BlockPos{x=0, y=50, z=128} distinction=both required for natural selection; hermit not registered as biome spawn",
+    "WILD275_NATIVE ABYSS50_WALL SPAWN_REGION id=wreck_hermit actualBiomeListed=false actualPlacementPredicate=true actualCategory=WATER_CREATURE pos=BlockPos{x=0, y=50, z=128} distinction=both required for natural selection; hermit not registered as biome spawn",
+    "WILD275_NATIVE ABYSS50_WALL VIEW pos=(320.5, 40.05, -559.5) stage=2 force=0",
+    "WILD275_NATIVE ABYSS50_WALL CONTROLLED_ARENA placedIntoOriginalPlainWater=116 nativeFloorAndWall=true noNaturalTerrainOutsideArenaChange",
+    "WILD275_NATIVE ABYSS50_WALL VIEW pos=(311.5, 41.05, -564.5) stage=3 force=0",
+    "WILD275_NATIVE ABYSS50_WALL CONTROLLED_ENTITY id=abyss_stalker uuid=3b2d1bb3-f9b9-47e7-b4c7-1cb2a56dd7e5 position=(309.0, 41.02, -565.0) noAiMutation/noTargetInjection",
+    "WILD275_NATIVE ABYSS50_WALL WALL_CONTROL id=abyss_stalker actualTicks=110 maxMove=1.240817634365058 phases=[0] requestAccepted=true noCrossOrCollision=true HP=20.0",
+    "WILD275_NATIVE ABYSS50_WALL CONTROLLED_DIVIDER closed=false",
+    "WILD275_NATIVE ABYSS50_WALL OPEN_CONTROL id=abyss_stalker actualTicks=100 maxMove=0.886511879091646 phases=[0] requestAccepted=true alive=true",
+    "WILD275_NATIVE ABYSS50_WALL CONTROLLED_DIVIDER closed=true",
+    "WILD275_NATIVE ABYSS50_WALL CONTROLLED_ENTITY id=lantern_jelly uuid=9ac8b7a6-1f24-4ec2-8187-0bc1c356922e position=(309.0, 41.02, -565.0) noAiMutation/noTargetInjection",
+    "WILD275_NATIVE ABYSS50_WALL WALL_CONTROL id=lantern_jelly actualTicks=110 maxMove=1.0518853037023155 phases=[-1] requestAccepted=true noCrossOrCollision=true HP=20.0",
+    "WILD275_NATIVE ABYSS50_WALL CONTROLLED_DIVIDER closed=false",
+    "WILD275_NATIVE ABYSS50_WALL OPEN_CONTROL id=lantern_jelly actualTicks=100 maxMove=1.1825310933197668 phases=[-1] requestAccepted=true alive=true",
+    "WILD275_NATIVE ABYSS50_WALL CONTROLLED_DIVIDER closed=true",
+    "WILD275_NATIVE ABYSS50_WALL CONTROLLED_ENTITY id=wreck_hermit uuid=e6c367ba-97a9-4377-b8b2-5258da8dc09a position=(309.0, 41.02, -565.0) noAiMutation/noTargetInjection",
+    "WILD275_NATIVE ABYSS50_WALL WALL_CONTROL id=wreck_hermit actualTicks=110 maxMove=0.641506182498421 phases=[0] requestAccepted=false noCrossOrCollision=true HP=20.0",
+    "WILD275_NATIVE ABYSS50_WALL CONTROLLED_DIVIDER closed=false",
+    "WILD275_NATIVE ABYSS50_WALL OPEN_CONTROL id=wreck_hermit actualTicks=100 maxMove=0.8948490750892681 phases=[0, 1, 2, 3, 4, 5] requestAccepted=true alive=true",
+    "WILD275_NATIVE ABYSS50_WALL RESULT PASS actual three blocked+open and native biome placement list stage=4 tested=3 tick=860 hp=20.0 forced=0",
+    "WILD275_NATIVE ABYSS50_WALL COMPLETE_FOR_STOP"
+  ],
+  "originalDonorTreeBeforeAfter": "1dda23b7518894c9a48b171fb1941edac5f2a99721e0f73d66edb011a2d35b1d",
+  "originalDonorCount": 70,
+  "actualPlayerCold": {
+    "Pos": [
+      311.5,
+      41.05,
+      -564.5
+    ],
+    "Health": 20.0,
+    "Air": 300,
+    "UUID": [
+      637534208,
+      16384,
+      -2147483648,
+      20561
+    ],
+    "playerGameType": 0,
+    "Dimension": "minecraft:overworld",
+    "foodLevel": 20
+  },
+  "controlledAnimalsAllAbsentAfterCleanup": [
+    "3b2d1bb3-f9b9-47e7-b4c7-1cb2a56dd7e5",
+    "9ac8b7a6-1f24-4ec2-8187-0bc1c356922e",
+    "e6c367ba-97a9-4377-b8b2-5258da8dc09a"
+  ],
+  "restoredOriginalWaterActualCold": [
+    [
+      307,
+      40,
+      -567,
+      "minecraft:water"
+    ],
+    [
+      307,
+      40,
+      -566,
+      "minecraft:water"
+    ],
+    [
+      307,
+      40,
+      -565,
+      "minecraft:water"
+    ],
+    [
+      307,
+      40,
+      -564,
+      "minecraft:water"
+    ],
+    [
+      307,
+      40,
+      -563,
+      "minecraft:water"
+    ],
+    [
+      307,
+      41,
+      -567,
+      "minecraft:water"
+    ],
+    [
+      307,
+      41,
+      -566,
+      "minecraft:water"
+    ],
+    [
+      307,
+      41,
+      -565,
+      "minecraft:water"
+    ],
+    [
+      307,
+      41,
+      -564,
+      "minecraft:water"
+    ],
+    [
+      307,
+      41,
+      -563,
+      "minecraft:water"
+    ],
+    [
+      307,
+      42,
+      -567,
+      "minecraft:water"
+    ],
+    [
+      307,
+      42,
+      -566,
+      "minecraft:water"
+    ],
+    [
+      307,
+      42,
+      -565,
+      "minecraft:water"
+    ],
+    [
+      307,
+      42,
+      -564,
+      "minecraft:water"
+    ],
+    [
+      307,
+      42,
+      -563,
+      "minecraft:water"
+    ],
+    [
+      307,
+      43,
+      -567,
+      "minecraft:water"
+    ],
+    [
+      307,
+      43,
+      -566,
+      "minecraft:water"
+    ],
+    [
+      307,
+      43,
+      -565,
+      "minecraft:water"
+    ],
+    [
+      307,
+      43,
+      -564,
+      "minecraft:water"
+    ],
+    [
+      307,
+      43,
+      -563,
+      "minecraft:water"
+    ],
+    [
+      308,
+      40,
+      -567,
+      "minecraft:water"
+    ],
+    [
+      308,
+      40,
+      -566,
+      "minecraft:water"
+    ],
+    [
+      308,
+      40,
+      -565,
+      "minecraft:water"
+    ],
+    [
+      308,
+      40,
+      -564,
+      "minecraft:water"
+    ],
+    [
+      308,
+      40,
+      -563,
+      "minecraft:water"
+    ],
+    [
+      308,
+      41,
+      -567,
+      "minecraft:water"
+    ],
+    [
+      308,
+      41,
+      -566,
+      "minecraft:water"
+    ],
+    [
+      308,
+      41,
+      -565,
+      "minecraft:water"
+    ],
+    [
+      308,
+      41,
+      -564,
+      "minecraft:water"
+    ],
+    [
+      308,
+      41,
+      -563,
+      "minecraft:water"
+    ],
+    [
+      308,
+      42,
+      -567,
+      "minecraft:water"
+    ],
+    [
+      308,
+      42,
+      -566,
+      "minecraft:water"
+    ],
+    [
+      308,
+      42,
+      -565,
+      "minecraft:water"
+    ],
+    [
+      308,
+      42,
+      -564,
+      "minecraft:water"
+    ],
+    [
+      308,
+      42,
+      -563,
+      "minecraft:water"
+    ],
+    [
+      308,
+      43,
+      -567,
+      "minecraft:water"
+    ],
+    [
+      308,
+      43,
+      -566,
+      "minecraft:water"
+    ],
+    [
+      308,
+      43,
+      -565,
+      "minecraft:water"
+    ],
+    [
+      308,
+      43,
+      -564,
+      "minecraft:water"
+    ],
+    [
+      308,
+      43,
+      -563,
+      "minecraft:water"
+    ],
+    [
+      309,
+      40,
+      -567,
+      "minecraft:water"
+    ],
+    [
+      309,
+      40,
+      -566,
+      "minecraft:water"
+    ],
+    [
+      309,
+      40,
+      -565,
+      "minecraft:water"
+    ],
+    [
+      309,
+      40,
+      -564,
+      "minecraft:water"
+    ],
+    [
+      309,
+      40,
+      -563,
+      "minecraft:water"
+    ],
+    [
+      309,
+      41,
+      -567,
+      "minecraft:water"
+    ],
+    [
+      309,
+      41,
+      -566,
+      "minecraft:water"
+    ],
+    [
+      309,
+      41,
+      -565,
+      "minecraft:water"
+    ],
+    [
+      309,
+      41,
+      -564,
+      "minecraft:water"
+    ],
+    [
+      309,
+      41,
+      -563,
+      "minecraft:water"
+    ],
+    [
+      309,
+      42,
+      -567,
+      "minecraft:water"
+    ],
+    [
+      309,
+      42,
+      -566,
+      "minecraft:water"
+    ],
+    [
+      309,
+      42,
+      -565,
+      "minecraft:water"
+    ],
+    [
+      309,
+      42,
+      -564,
+      "minecraft:water"
+    ],
+    [
+      309,
+      42,
+      -563,
+      "minecraft:water"
+    ],
+    [
+      309,
+      43,
+      -567,
+      "minecraft:water"
+    ],
+    [
+      309,
+      43,
+      -566,
+      "minecraft:water"
+    ],
+    [
+      309,
+      43,
+      -565,
+      "minecraft:water"
+    ],
+    [
+      309,
+      43,
+      -564,
+      "minecraft:water"
+    ],
+    [
+      309,
+      43,
+      -563,
+      "minecraft:water"
+    ],
+    [
+      310,
+      40,
+      -567,
+      "minecraft:water"
+    ],
+    [
+      310,
+      40,
+      -566,
+      "minecraft:water"
+    ],
+    [
+      310,
+      40,
+      -565,
+      "minecraft:water"
+    ],
+    [
+      310,
+      40,
+      -564,
+      "minecraft:water"
+    ],
+    [
+      310,
+      40,
+      -563,
+      "minecraft:water"
+    ],
+    [
+      310,
+      41,
+      -567,
+      "minecraft:water"
+    ],
+    [
+      310,
+      41,
+      -566,
+      "minecraft:water"
+    ],
+    [
+      310,
+      41,
+      -565,
+      "minecraft:water"
+    ],
+    [
+      310,
+      41,
+      -564,
+      "minecraft:water"
+    ],
+    [
+      310,
+      41,
+      -563,
+      "minecraft:water"
+    ],
+    [
+      310,
+      42,
+      -567,
+      "minecraft:water"
+    ],
+    [
+      310,
+      42,
+      -566,
+      "minecraft:water"
+    ],
+    [
+      310,
+      42,
+      -565,
+      "minecraft:water"
+    ],
+    [
+      310,
+      42,
+      -564,
+      "minecraft:water"
+    ],
+    [
+      310,
+      42,
+      -563,
+      "minecraft:water"
+    ],
+    [
+      310,
+      43,
+      -567,
+      "minecraft:water"
+    ],
+    [
+      310,
+      43,
+      -566,
+      "minecraft:water"
+    ],
+    [
+      310,
+      43,
+      -565,
+      "minecraft:water"
+    ],
+    [
+      310,
+      43,
+      -564,
+      "minecraft:water"
+    ],
+    [
+      310,
+      43,
+      -563,
+      "minecraft:water"
+    ],
+    [
+      311,
+      40,
+      -567,
+      "minecraft:water"
+    ],
+    [
+      311,
+      40,
+      -566,
+      "minecraft:water"
+    ],
+    [
+      311,
+      40,
+      -565,
+      "minecraft:water"
+    ],
+    [
+      311,
+      40,
+      -564,
+      "minecraft:water"
+    ],
+    [
+      311,
+      40,
+      -563,
+      "minecraft:water"
+    ],
+    [
+      311,
+      41,
+      -567,
+      "minecraft:water"
+    ],
+    [
+      311,
+      41,
+      -566,
+      "minecraft:water"
+    ],
+    [
+      311,
+      41,
+      -565,
+      "minecraft:water"
+    ],
+    [
+      311,
+      41,
+      -564,
+      "minecraft:water"
+    ],
+    [
+      311,
+      41,
+      -563,
+      "minecraft:water"
+    ],
+    [
+      311,
+      42,
+      -567,
+      "minecraft:water"
+    ],
+    [
+      311,
+      42,
+      -566,
+      "minecraft:water"
+    ],
+    [
+      311,
+      42,
+      -565,
+      "minecraft:water"
+    ],
+    [
+      311,
+      42,
+      -564,
+      "minecraft:water"
+    ],
+    [
+      311,
+      42,
+      -563,
+      "minecraft:water"
+    ],
+    [
+      311,
+      43,
+      -567,
+      "minecraft:water"
+    ],
+    [
+      311,
+      43,
+      -566,
+      "minecraft:water"
+    ],
+    [
+      311,
+      43,
+      -565,
+      "minecraft:water"
+    ],
+    [
+      311,
+      43,
+      -564,
+      "minecraft:water"
+    ],
+    [
+      311,
+      43,
+      -563,
+      "minecraft:water"
+    ],
+    [
+      312,
+      40,
+      -567,
+      "minecraft:water"
+    ],
+    [
+      312,
+      40,
+      -566,
+      "minecraft:water"
+    ],
+    [
+      312,
+      40,
+      -565,
+      "minecraft:water"
+    ],
+    [
+      312,
+      40,
+      -564,
+      "minecraft:water"
+    ],
+    [
+      312,
+      40,
+      -563,
+      "minecraft:water"
+    ],
+    [
+      312,
+      41,
+      -567,
+      "minecraft:water"
+    ],
+    [
+      312,
+      41,
+      -566,
+      "minecraft:water"
+    ],
+    [
+      312,
+      41,
+      -565,
+      "minecraft:water"
+    ],
+    [
+      312,
+      41,
+      -564,
+      "minecraft:water"
+    ],
+    [
+      312,
+      41,
+      -563,
+      "minecraft:water"
+    ],
+    [
+      312,
+      42,
+      -567,
+      "minecraft:water"
+    ],
+    [
+      312,
+      42,
+      -566,
+      "minecraft:water"
+    ],
+    [
+      312,
+      42,
+      -565,
+      "minecraft:water"
+    ],
+    [
+      312,
+      42,
+      -564,
+      "minecraft:water"
+    ],
+    [
+      312,
+      42,
+      -563,
+      "minecraft:water"
+    ],
+    [
+      312,
+      43,
+      -567,
+      "minecraft:water"
+    ],
+    [
+      312,
+      43,
+      -566,
+      "minecraft:water"
+    ],
+    [
+      312,
+      43,
+      -565,
+      "minecraft:water"
+    ],
+    [
+      312,
+      43,
+      -564,
+      "minecraft:water"
+    ],
+    [
+      312,
+      43,
+      -563,
+      "minecraft:water"
+    ],
+    [
+      313,
+      40,
+      -567,
+      "minecraft:water"
+    ],
+    [
+      313,
+      40,
+      -566,
+      "minecraft:water"
+    ],
+    [
+      313,
+      40,
+      -565,
+      "minecraft:water"
+    ],
+    [
+      313,
+      40,
+      -564,
+      "minecraft:water"
+    ],
+    [
+      313,
+      40,
+      -563,
+      "minecraft:water"
+    ],
+    [
+      313,
+      41,
+      -567,
+      "minecraft:water"
+    ],
+    [
+      313,
+      41,
+      -566,
+      "minecraft:water"
+    ],
+    [
+      313,
+      41,
+      -565,
+      "minecraft:water"
+    ],
+    [
+      313,
+      41,
+      -564,
+      "minecraft:water"
+    ],
+    [
+      313,
+      41,
+      -563,
+      "minecraft:water"
+    ],
+    [
+      313,
+      42,
+      -567,
+      "minecraft:water"
+    ],
+    [
+      313,
+      42,
+      -566,
+      "minecraft:water"
+    ],
+    [
+      313,
+      42,
+      -565,
+      "minecraft:water"
+    ],
+    [
+      313,
+      42,
+      -564,
+      "minecraft:water"
+    ],
+    [
+      313,
+      42,
+      -563,
+      "minecraft:water"
+    ],
+    [
+      313,
+      43,
+      -567,
+      "minecraft:water"
+    ],
+    [
+      313,
+      43,
+      -566,
+      "minecraft:water"
+    ],
+    [
+      313,
+      43,
+      -565,
+      "minecraft:water"
+    ],
+    [
+      313,
+      43,
+      -564,
+      "minecraft:water"
+    ],
+    [
+      313,
+      43,
+      -563,
+      "minecraft:water"
+    ]
+  ],
+  "boundary": "Real loaded deep cold ocean vs real loaded outside ordinary ocean spawn biome lists and placement checks; crab structural only (no biome list). Controlled spawned entities and 116 wall cells in existing native pure water, not natural spawn proof. Original actual native collision checks, real tick and movement on both sides, no AI or target edits, no force. Jelly has no PHASE data, -1 is not animation result. First 3 sides area no-cross verified irrespective normal navigation reported accept/retry. Original donor unchanged. Independent cold disk 140/140 original water and no controlled entity leftovers; only private duplicate removed.",
+  "finalPrivateCopyManifest": [
+    {
+      "path": "DIM-1/data/capabilities.dat",
+      "sha256": "9dad459b3f201df11aafab8f80ff8b27efcbd7332062fdccb74a9dc734c16b92",
+      "bytes": 48
+    },
+    {
+      "path": "DIM-1/data/raids.dat",
+      "sha256": "02b596fc92eabfdf025bd3af28d46f8902c0848d15d86efa3d7426d3e879dd02",
+      "bytes": 90
+    },
+    {
+      "path": "DIM1/data/capabilities.dat",
+      "sha256": "9dad459b3f201df11aafab8f80ff8b27efcbd7332062fdccb74a9dc734c16b92",
+      "bytes": 48
+    },
+    {
+      "path": "DIM1/data/raids_end.dat",
+      "sha256": "02b596fc92eabfdf025bd3af28d46f8902c0848d15d86efa3d7426d3e879dd02",
+      "bytes": 90
+    },
+    {
+      "path": "advancements/26000000-0000-4000-8000-000000005051.json",
+      "sha256": "eb692290bf3e12a5c190f92a56db2d5811682ea6b37eee842af29104b512d2bd",
+      "bytes": 3486
+    },
+    {
+      "path": "advancements/6b458fee-ded2-4a59-80be-c3617df4e275.json",
+      "sha256": "cb1a5f9c11828942e120d79156bd0c30020c316c48aec4df883d74c5eb9eea06",
+      "bytes": 3147
+    },
+    {
+      "path": "data/capabilities.dat",
+      "sha256": "9dad459b3f201df11aafab8f80ff8b27efcbd7332062fdccb74a9dc734c16b92",
+      "bytes": 48
+    },
+    {
+      "path": "data/raids.dat",
+      "sha256": "02b596fc92eabfdf025bd3af28d46f8902c0848d15d86efa3d7426d3e879dd02",
+      "bytes": 90
+    },
+    {
+      "path": "data/random_sequences.dat",
+      "sha256": "448394836309ac41b60e0af91c977246bf3016665ca79edf050b993a9003128c",
+      "bytes": 623
+    },
+    {
+      "path": "data/riftstrata_blood_night.dat",
+      "sha256": "44435d5fa5dab3f9e4e50c5f1d93e762e0a25620d09588561673411a02077a07",
+      "bytes": 88
+    },
+    {
+      "path": "dimensions/riftstrata/far_rift/data/capabilities.dat",
+      "sha256": "9dad459b3f201df11aafab8f80ff8b27efcbd7332062fdccb74a9dc734c16b92",
+      "bytes": 48
+    },
+    {
+      "path": "dimensions/riftstrata/far_rift/data/raids.dat",
+      "sha256": "02b596fc92eabfdf025bd3af28d46f8902c0848d15d86efa3d7426d3e879dd02",
+      "bytes": 90
+    },
+    {
+      "path": "entities/r.-1.-1.mca",
+      "sha256": "b3444863b179d84b9a5a947a68ca56ae6e108c95969c45f80207b731f0ee1a13",
+      "bytes": 12288
+    },
+    {
+      "path": "entities/r.-1.0.mca",
+      "sha256": "6b5c7875401375939f642ee836cfd74d2a84a47750ffcbd3ff72e852e04019a4",
+      "bytes": 135168
+    },
+    {
+      "path": "entities/r.-1.5.mca",
+      "sha256": "6139f7e8c14eb8fc0fd91b427657c1a6f4b635c947b938ef3301b2fe14b0786c",
+      "bytes": 24576
+    },
+    {
+      "path": "entities/r.-1.6.mca",
+      "sha256": "d22a4dbc0eb599d8aae17cfafd2e41a8803d505e88cfaf7c45c9c428a5c5ee03",
+      "bytes": 16384
+    },
+    {
+      "path": "entities/r.-2.-1.mca",
+      "sha256": "2411613fcfbb5227feaa89ff94f39444b7a72623a0e10bdb5eb9d381ac7f5aca",
+      "bytes": 28672
+    },
+    {
+      "path": "entities/r.-2.0.mca",
+      "sha256": "253b9543a08df69c3a2b024689aaee2885df9c7dbb517f56c4404e2d4260f03c",
+      "bytes": 32768
+    },
+    {
+      "path": "entities/r.0.-1.mca",
+      "sha256": "88523e0631bcf98caaf1ba03f44ed7ee4762c3cda8d223e2a24906e7f133f603",
+      "bytes": 77824
+    },
+    {
+      "path": "entities/r.0.-2.mca",
+      "sha256": "7d9b2a00a35f1567e150692dff2bddf0541a541b6ea254976654879e5626f493",
+      "bytes": 229376
+    },
+    {
+      "path": "entities/r.0.0.mca",
+      "sha256": "181354a59ecae93bbdc735484b057b1b57706979c529102e3b03f1ad773c22b0",
+      "bytes": 184320
+    },
+    {
+      "path": "entities/r.0.5.mca",
+      "sha256": "0dc9a471cfc4ff4dcc24be1aa677c3b75b33fcfbed85481c88f7047c53560cc4",
+      "bytes": 16384
+    },
+    {
+      "path": "entities/r.0.6.mca",
+      "sha256": "df82c9b5cddfc95aea551a104e8b8836136e34885209f546d3537494325734ef",
+      "bytes": 12288
+    },
+    {
+      "path": "entities/r.10.1.mca",
+      "sha256": "e6e5c9fa5596009004183984d2891032cc817d6551b6c2ddccaa213e06c8f921",
+      "bytes": 16384
+    },
+    {
+      "path": "entities/r.11.1.mca",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "entities/r.5.-2.mca",
+      "sha256": "ccc2b08209d973fe5e5446a0490e2c44cd48686ddb619d4b90632184cc5af90e",
+      "bytes": 12288
+    },
+    {
+      "path": "entities/r.6.-2.mca",
+      "sha256": "bd4087425b10280e19f9c6b3c97eb62f8bf8fc15174c873986f18358932e584d",
+      "bytes": 36864
+    },
+    {
+      "path": "level.dat",
+      "sha256": "c15ad6b8ab7fe00f2df6c356e501cb5f8d7e901d502888a40959ae749134d8aa",
+      "bytes": 42324
+    },
+    {
+      "path": "level.dat_old",
+      "sha256": "7b1e2f7a0494369e94d8aa9d668d2e4d61ed504c03b5856e9b3b75b70d1e295c",
+      "bytes": 42324
+    },
+    {
+      "path": "playerdata/26000000-0000-4000-8000-000000005051.dat",
+      "sha256": "9a48e6bc9ba8a620306a398248ab42012e8cccf35e1d20e23db6c32c7766dd4c",
+      "bytes": 1106
+    },
+    {
+      "path": "playerdata/26000000-0000-4000-8000-000000005051.dat_old",
+      "sha256": "9a48e6bc9ba8a620306a398248ab42012e8cccf35e1d20e23db6c32c7766dd4c",
+      "bytes": 1106
+    },
+    {
+      "path": "playerdata/6b458fee-ded2-4a59-80be-c3617df4e275.dat",
+      "sha256": "a4d55788e333c9b2ea7bddcf31fb875a594601a5fe3b24437492537d0420d240",
+      "bytes": 936
+    },
+    {
+      "path": "playerdata/6b458fee-ded2-4a59-80be-c3617df4e275.dat_old",
+      "sha256": "9d1ff7c8b81d07ea3f2f1d05f13b3cc8801bb92554bc63344ca703624a1b91ee",
+      "bytes": 826
+    },
+    {
+      "path": "poi/r.-1.-1.mca",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "poi/r.-1.0.mca",
+      "sha256": "ccff1d762c3d6f73235f174794e945499bbd1fffa1d47dfdd559661591e4cda2",
+      "bytes": 16384
+    },
+    {
+      "path": "poi/r.-1.1.mca",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "poi/r.-2.-1.mca",
+      "sha256": "e62034000ba6035d2ee2129d5eb8b05e441acbc9220299eff45760aaaf615cbe",
+      "bytes": 12288
+    },
+    {
+      "path": "poi/r.0.-1.mca",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "poi/r.0.-2.mca",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "poi/r.0.0.mca",
+      "sha256": "adc46d5fbd87df83c3bc1e4dcd097277a918eb58dc5dab2bdeac519df6045041",
+      "bytes": 20480
+    },
+    {
+      "path": "poi/r.0.1.mca",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "poi/r.0.5.mca",
+      "sha256": "04dd4694c56195c31332b500314567be62a02c02a3ee611712f22dcdbafaa20d",
+      "bytes": 20480
+    },
+    {
+      "path": "poi/r.0.6.mca",
+      "sha256": "6c1da3807892c941398253ae22e44fda84c7c54647c863da7b62dbcec89ee791",
+      "bytes": 12288
+    },
+    {
+      "path": "poi/r.1.-1.mca",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "poi/r.1.-2.mca",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "poi/r.10.1.mca",
+      "sha256": "fa132f915b821b59b716774970742ed103ffc64467c803e6d18162b16bfe2b83",
+      "bytes": 24576
+    },
+    {
+      "path": "poi/r.6.-1.mca",
+      "sha256": "f30250bcc84e59f2d73c93dc3fefe70c24d3750512bc0479efc0a7e4d88e3ca8",
+      "bytes": 12288
+    },
+    {
+      "path": "poi/r.6.-2.mca",
+      "sha256": "ab7b61142f2c21661b6c5886c4e5dae6778132d1d13328038995210cfcf3c918",
+      "bytes": 20480
+    },
+    {
+      "path": "region/r.-1.-1.mca",
+      "sha256": "b8749d2c652189982c42775aa90a5460f6cb61c52c28e97f628621759d909619",
+      "bytes": 1880064
+    },
+    {
+      "path": "region/r.-1.0.mca",
+      "sha256": "610609c39091501625efe7ff09f8787a0c8024558b373eef1af37f395c212108",
+      "bytes": 7081984
+    },
+    {
+      "path": "region/r.-1.1.mca",
+      "sha256": "6bc08f20c954d79c0c9a43bbbcfa4f6e50b45927e44cb7d90baa85f9157c3ed0",
+      "bytes": 475136
+    },
+    {
+      "path": "region/r.-1.5.mca",
+      "sha256": "eb547585baa58adcab48472c4b2c32045b4728db5c21dbcb15ed9dd4a2f9510d",
+      "bytes": 1593344
+    },
+    {
+      "path": "region/r.-1.6.mca",
+      "sha256": "e29ba8e2963d430718335e1e589fcc06d623174a93f2694ee0d3a962c9cea10c",
+      "bytes": 1421312
+    },
+    {
+      "path": "region/r.-2.-1.mca",
+      "sha256": "b5afb054e2e9f428e2c9a990bbf1d969dbdf2dd89d41e6730e9be93fda39bb5e",
+      "bytes": 1331200
+    },
+    {
+      "path": "region/r.-2.0.mca",
+      "sha256": "576ae4efb80f663cb07000d447e67123d6ca51128dcd9da292b54b21e90511c8",
+      "bytes": 2260992
+    },
+    {
+      "path": "region/r.0.-1.mca",
+      "sha256": "75b84b3c7cb37a05c4f50cc494767515885088a2d927e27e084e13feb3110b62",
+      "bytes": 4055040
+    },
+    {
+      "path": "region/r.0.-2.mca",
+      "sha256": "81821d28796c7e68c5447c94368b99dc467d27f6b84e8b02ba90f9a8e10b5366",
+      "bytes": 4759552
+    },
+    {
+      "path": "region/r.0.0.mca",
+      "sha256": "fbc82cbe138889b70c8d807ccb2bfe6bca8707fcf94f280b77f2df435548e5e0",
+      "bytes": 5734400
+    },
+    {
+      "path": "region/r.0.1.mca",
+      "sha256": "9b7d98dec5cdc61818cf85823eafba83ff700cf80c19a49616ebc340dd533829",
+      "bytes": 471040
+    },
+    {
+      "path": "region/r.0.5.mca",
+      "sha256": "4f54b099921c643ecf9ef8519f87f8502759ff9c1b9d4fa26749c3b23d5638f9",
+      "bytes": 1765376
+    },
+    {
+      "path": "region/r.0.6.mca",
+      "sha256": "43ec649e0af99b5031824b35e55b3378b21e09f3f86df428e6414619e1828e27",
+      "bytes": 1560576
+    },
+    {
+      "path": "region/r.1.-1.mca",
+      "sha256": "0e23c58357c8cad80a340a65cde0d2e365218064ade0c9aef415675459452a75",
+      "bytes": 552960
+    },
+    {
+      "path": "region/r.1.-2.mca",
+      "sha256": "f93df6e342bf90f5ac35b31e9d739dbe5b18d55fe887612740299ce9de8e4b17",
+      "bytes": 782336
+    },
+    {
+      "path": "region/r.10.1.mca",
+      "sha256": "a8135551165ae6f9ea02898a828e3f3fd4f6b87a2c01488fafdcf19121ae8f25",
+      "bytes": 2641920
+    },
+    {
+      "path": "region/r.10.2.mca",
+      "sha256": "ab46c66d4f1b26f018897f42d60ba65beaeedb3e7c02b8c6f8ee993c0bf5f5fc",
+      "bytes": 282624
+    },
+    {
+      "path": "region/r.11.1.mca",
+      "sha256": "b51badf918d64434a8a8f13a2d624fc695e960c9ce880d2bb84cd7258bb01173",
+      "bytes": 2502656
+    },
+    {
+      "path": "region/r.11.2.mca",
+      "sha256": "0da16732e65ef9d79301933c6624d4305e524bc575864a94dd84fd75f144958a",
+      "bytes": 262144
+    },
+    {
+      "path": "region/r.5.-1.mca",
+      "sha256": "7a38236ad7054fb0df975345a42b79425354d1220b479dba79d794df0597c7d6",
+      "bytes": 798720
+    },
+    {
+      "path": "region/r.5.-2.mca",
+      "sha256": "8ba8b9adfebd15a9a3bf527c000db69a888b0c34a97bc5f304e5be016b78bf57",
+      "bytes": 1671168
+    },
+    {
+      "path": "region/r.6.-1.mca",
+      "sha256": "55ea9899a77b873dfb0ea8c03e195ef84bd6453e4428b202cd06968eb4f79b4c",
+      "bytes": 1118208
+    },
+    {
+      "path": "region/r.6.-2.mca",
+      "sha256": "c4cf62dc3a18f98276db9995b92111a2fe145fe2991fe4e1f53c2ff7fd3a1c49",
+      "bytes": 2793472
+    },
+    {
+      "path": "serverconfig/forge-server.toml",
+      "sha256": "03c9b7a3a401c3103f6ab046293e1c95c532cb435fd7b18e86acf3861a8e2b96",
+      "bytes": 1491
+    },
+    {
+      "path": "stats/26000000-0000-4000-8000-000000005051.json",
+      "sha256": "938d5d292dab259c31ae09b47734e4098a058544d29e22b3f0ced3ab6d3aa7eb",
+      "bytes": 312
+    },
+    {
+      "path": "stats/6b458fee-ded2-4a59-80be-c3617df4e275.json",
+      "sha256": "23026f5dce7e0f37a809693b97946084917c9c55a2519ce3e762533d36d2c4bc",
+      "bytes": 76
+    }
+  ],
+  "finalPrivateCopyTree": "d81293f4267ab341a8b27c52327b8224bc2c78f635fdd08eaa8950351f2e7567",
+  "evidenceSHAs": {
+    "WaterWall.java": "5fd9401bf154758bc780578b9411c7577ff2e60c7ec3483da65ae3662d9d1649",
+    "build.sh": "d77c8a020c2496858aefb1753e2a65d866b093e69def7725ffaa3d2dd70fce44",
+    "run.py": "c96b3b28f2bbda10e1767ae69da171c38abb0cba56e320437d1f0e44eafb32e6",
+    "compile.log": "845fa72132c2576b455e3478558ede4ae08af228f7930082f97ad88ce9d1704b",
+    "remap.log": "6460e1b7488208405fb7f4dbbb3f55068e918f7ac2c29ed472ad7aa00cd9f3d5",
+    "NEVER-SHIP-abyss50-wall.jar": "cfa938c486c1da22b76d3029d9ed61f6faa37cbf2e6d65d665bb9123dc4b260a",
+    "actual.raw.log": "08a6453ce4c7c103b7e08f0a2093d36628b7fc7cb44c577885491de9fc779ee0"
+  }
+}

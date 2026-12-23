@@ -1,0 +1,44 @@
+[
+  {
+    "name": "WaterWall.java",
+    "originalSHA256": "5fd9401bf154758bc780578b9411c7577ff2e60c7ec3483da65ae3662d9d1649",
+    "archiveSHA256": "5fd9401bf154758bc780578b9411c7577ff2e60c7ec3483da65ae3662d9d1649",
+    "workspacePathRedaction": false
+  },
+  {
+    "name": "actual.raw.log",
+    "originalSHA256": "08a6453ce4c7c103b7e08f0a2093d36628b7fc7cb44c577885491de9fc779ee0",
+    "archiveSHA256": "2783ca849427d20017e9302ee346d52c6ce7b294f24299d266aa415f2e9992c3",
+    "workspacePathRedaction": true
+  },
+  {
+    "name": "receipt.json",
+    "originalSHA256": "d0207ae870f5288f53366a0c1f9d5f7bf5166c6616db97e42019baca41fe7b66",
+    "archiveSHA256": "d0207ae870f5288f53366a0c1f9d5f7bf5166c6616db97e42019baca41fe7b66",
+    "workspacePathRedaction": false
+  },
+  {
+    "name": "compile.log",
+    "originalSHA256": "845fa72132c2576b455e3478558ede4ae08af228f7930082f97ad88ce9d1704b",
+    "archiveSHA256": "845fa72132c2576b455e3478558ede4ae08af228f7930082f97ad88ce9d1704b",
+    "workspacePathRedaction": false
+  },
+  {
+    "name": "remap.log",
+    "originalSHA256": "6460e1b7488208405fb7f4dbbb3f55068e918f7ac2c29ed472ad7aa00cd9f3d5",
+    "archiveSHA256": "17d53adbd4947544aaa9b80ad5858ed86d9f367fc9741233f4ee6332b68172d1",
+    "workspacePathRedaction": true
+  },
+  {
+    "name": "run.py",
+    "originalSHA256": "c96b3b28f2bbda10e1767ae69da171c38abb0cba56e320437d1f0e44eafb32e6",
+    "archiveSHA256": "c96b3b28f2bbda10e1767ae69da171c38abb0cba56e320437d1f0e44eafb32e6",
+    "workspacePathRedaction": false
+  },
+  {
+    "name": "build.sh",
+    "originalSHA256": "d77c8a020c2496858aefb1753e2a65d866b093e69def7725ffaa3d2dd70fce44",
+    "archiveSHA256": "d77c8a020c2496858aefb1753e2a65d866b093e69def7725ffaa3d2dd70fce44",
+    "workspacePathRedaction": false
+  }
+]
