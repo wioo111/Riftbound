@@ -1,0 +1,27 @@
+{
+  "mode": "compiled from exact runtime source 359395f7; corrected author-only generator at 05e2e536, exact runtime source inventory identical, then actual full checks rerun and packaged",
+  "compile_source_commit": "359395f7e375dcd289f7b23c0acdcefa58bc4edddaa7e00ddc5809a853207207",
+  "author_source_commit": "05e2e5367fc790dd7ede054aa800aa39bdc301dbe934536641f355ea76171424",
+  "author_only_diff": [
+    "tools/crafts_smithing.py"
+  ],
+  "runtime_file_count": 1831,
+  "runtime_inventory_file_sha256": "fd0a9dc4347b2b53e08fc1a324badc65cdf57ef0b75b555299aa1075ce98d2a0",
+  "class_count": 623,
+  "remapped_sha256": "d65a06c8fcb3d0f9e49ee7eff9037259eddd96b09433b926561956eb067e967e",
+  "thin_sha256": "3edceef20ed3cab000cc49a7e2dee0b4f5790cb3937a51b8b92b6e27893f166a",
+  "complete_sha256": "a8959cc7185472396d597cf822f355a20c62c6a9300314cdb62ac28a08653b92",
+  "complete_bytes": 7299934,
+  "checks": {
+    "production-check.log": "ab29823d1e5ab8162b2c202f66843f9d124e726219b140012014859fa81a91f8",
+    "check.py.log": "78d3e8ea90fd6a0fd0cd86df2bade0cf71b909934d65858975b03ac3538a7f68",
+    "check-after-author-fix.log": "6720eeaadd59d11709d7b1a0b5cefd24cbc06b920ccfa00cf42c6f6dfe58a227",
+    "check_progression.py.log": "068cda02c0468e59c30c412d7188e0796bb1b7f00032d1fb93cba65a399bdd2d",
+    "check_wayfarer_journal.py.log": "f73d3480d26f7b1bf3f10b0c5287731a7b72a3f51be3c6dfd6ade706de2f7dbe",
+    "check_deer.py.log": "4ef675d0e05acc0bfc292cf49dcf19af9788f211db73d83e3de078ac2cc83925",
+    "check_moon.py.log": "3a25a84be6434db60127bab7f4ad6d93dffff32fe37b4202a6cfcb41c6aab66d",
+    "pack-after-author-fix.log": "5d8ae2d740fc3f5e6ff93ad24a0b3cb6585bb9653472ebbc92a8bac775fb012e"
+  },
+  "candidate_only": true,
+  "full_checks_after_author_fix": true
+}
