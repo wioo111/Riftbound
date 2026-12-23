@@ -1,0 +1,41 @@
+{
+  "actualPlayerDataSha256": "5dde6a82bcd8cd5fabe20b08ad8ce4cdfdd3c208a49b984caa84aa0f4b33f52a",
+  "readback": {
+    "Health": 20.0,
+    "Pos": [
+      1.5,
+      211.0,
+      0.5
+    ],
+    "Dimension": "minecraft:overworld",
+    "Motion": [
+      0.0,
+      -0.0784000015258789,
+      0.0
+    ],
+    "playerGameType": 0,
+    "abilities": {
+      "invulnerable": 0,
+      "mayfly": 0,
+      "instabuild": 0,
+      "walkSpeed": 0.10000000149011612,
+      "mayBuild": 1,
+      "flying": 0,
+      "flySpeed": 0.05000000074505806
+    },
+    "Invulnerable": 0,
+    "Inventory": [
+      {
+        "Slot": 0,
+        "id": "minecraft:diamond",
+        "Count": 3
+      }
+    ],
+    "FallDistance": 0.0,
+    "OnGround": 1,
+    "HurtTime": 0,
+    "DeathTime": 0,
+    "foodLevel": 20,
+    "ForgeData": {}
+  }
+}

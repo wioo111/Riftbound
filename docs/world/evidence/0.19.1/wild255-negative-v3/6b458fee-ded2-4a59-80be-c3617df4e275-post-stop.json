@@ -1,0 +1,68 @@
+{
+  "actualPlayerDataSha256": "86855bc529778b9c4a011ec0a9a73e97d43f113cd71191686ccb41db98f09476",
+  "readback": {
+    "Health": 20.0,
+    "Pos": [
+      1.5,
+      211.0,
+      0.5
+    ],
+    "Dimension": "minecraft:overworld",
+    "Motion": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "playerGameType": 3,
+    "abilities": {
+      "invulnerable": 1,
+      "mayfly": 1,
+      "instabuild": 0,
+      "walkSpeed": 0.10000000149011612,
+      "mayBuild": 0,
+      "flying": 1,
+      "flySpeed": 0.05000000074505806
+    },
+    "Invulnerable": 0,
+    "Inventory": [
+      {
+        "Slot": 100,
+        "id": "minecraft:iron_boots",
+        "Count": 1,
+        "tag": {
+          "Damage": 0
+        }
+      },
+      {
+        "Slot": 101,
+        "id": "minecraft:iron_leggings",
+        "Count": 1,
+        "tag": {
+          "Damage": 0
+        }
+      },
+      {
+        "Slot": 102,
+        "id": "minecraft:iron_chestplate",
+        "Count": 1,
+        "tag": {
+          "Damage": 0
+        }
+      },
+      {
+        "Slot": 103,
+        "id": "minecraft:iron_helmet",
+        "Count": 1,
+        "tag": {
+          "Damage": 0
+        }
+      }
+    ],
+    "FallDistance": 0.0,
+    "OnGround": 0,
+    "HurtTime": 0,
+    "DeathTime": 0,
+    "foodLevel": 17,
+    "ForgeData": {}
+  }
+}

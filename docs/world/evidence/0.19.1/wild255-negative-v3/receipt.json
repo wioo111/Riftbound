@@ -1,0 +1,49 @@
+{
+  "seed": 2029,
+  "scope": "Controlled native ordinary AI, private arena, not natural generation or human gameplay. Actual process normal EXIT0 and four dimensions saved.",
+  "candidateSha256": "a8959cc7185472396d597cf822f355a20c62c6a9300314cdb62ac28a08653b92",
+  "fixtureSha256": "85e12cce7046ffac9de08ef0f85fe8dbb2d485275b5b49467c7eb2c0cb498f0b",
+  "processExitCode": 0,
+  "passedFive": 5,
+  "holdOne": 1,
+  "rows": [
+    {
+      "species": "silent_miner",
+      "finding": "sneakSafe=true standNearTarget=true returnedMining=true realServerGoal=true",
+      "status": "PASS controlled behavior evidence"
+    },
+    {
+      "species": "bell_keeper",
+      "finding": "removedDuringGoal=true noPrematureRing=true bellAbsent=true",
+      "status": "PASS controlled behavior evidence"
+    },
+    {
+      "species": "stele_bearer",
+      "finding": "projectileProtectedDamage=0.65999985 projectileExposedDamage=3.0",
+      "status": "PASS controlled behavior evidence"
+    },
+    {
+      "species": "lampless_watchman",
+      "finding": "existingTorchCue=false actualNewTorchCue=true newTorchIntact=true",
+      "status": "PASS controlled behavior evidence"
+    },
+    {
+      "species": "bone_stitcher",
+      "finding": "actualWindup=true hp=20.0->20.0 wallIntact=true mobCrossedWall=false",
+      "status": "PASS controlled behavior evidence"
+    },
+    {
+      "species": "corpse_dog",
+      "finding": "actualAutonomousKill=false remainingHP=20.0 noManualKill=true",
+      "status": "HOLD no actual player death/drop"
+    }
+  ],
+  "actualCorpseVictimDiskReadback": "Survival 20 HP, ability invulnerable=false, entity Invulnerable=false, 3 diamonds still inventory, position(1.5,211,0.5); observer spectator exactly co-located. Cannot infer why no actual attack; next single-player fully connected and native tick/AI/LOS instrumentation.",
+  "files": {
+    "native.log": "eef46e73b46ea21974e5eb78da739438abb6d64db0f53a610da63e4fbc71ae93",
+    "6b458fee-ded2-4a59-80be-c3617df4e275-post-stop.json": "1acaeb053e7014b88e59f13afc6873bf8530df1ad1c555ab05cf0400cc293594",
+    "Wild275Observer.java": "e44f8d6923af725c1bd19a569498c14b2dcd76503583dbcadf429335881861be",
+    "974e83a1-303c-4025-ad8c-caf5fb310255-post-stop.json": "264a47a42deabdf62ec08aa2a8b1104fc6482761b784819185be009c13782fdb",
+    "run.py": "395d26de49dfeb8b48bddee5b5aa59e7a136827751dd135a06ef6e656a6f32c5"
+  }
+}
