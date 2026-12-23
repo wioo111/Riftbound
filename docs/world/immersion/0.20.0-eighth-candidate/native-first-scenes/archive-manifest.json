@@ -1,0 +1,30 @@
+{
+  "deer-r1/raw.log": {
+    "original_sha256": "35d50b297d4a612ca4fab14945207535491668a8eef8c7286489db432b57436a",
+    "archived_sha256": "49798382fc7ae1c22614e49e76245e14e4655e60b4e00d244affaf1f3ed58e3d"
+  },
+  "deer-r1/receipt.json": {
+    "original_sha256": "5d169ea6bcb8205671469ae8a0914fd8a141df9ee6dde05b116b0b777aca77a2",
+    "archived_sha256": "5d169ea6bcb8205671469ae8a0914fd8a141df9ee6dde05b116b0b777aca77a2"
+  },
+  "deer-r1/cold-readback.json": {
+    "original_sha256": "4298978760cc739363ff8687ea0a64fa378338bb5c2e0381eba78fdd606e44be",
+    "archived_sha256": "4298978760cc739363ff8687ea0a64fa378338bb5c2e0381eba78fdd606e44be"
+  },
+  "deer-r1/world-files.sha256": {
+    "original_sha256": "be900bf586abc5b4c0061e07f0723804dc72a4aa68298458f3f0e140b6811e15",
+    "archived_sha256": "be900bf586abc5b4c0061e07f0723804dc72a4aa68298458f3f0e140b6811e15"
+  },
+  "deer-r1/cleanup-receipt.json": {
+    "original_sha256": "18bcc5c27868e59d7fdef0970182830dbcfa206a566e439cd6470bb2f9fe7506",
+    "archived_sha256": "18bcc5c27868e59d7fdef0970182830dbcfa206a566e439cd6470bb2f9fe7506"
+  },
+  "whale-r1/native.log": {
+    "original_sha256": "45fdb3ee96dca6074ff40b43208924f5cfecbf527c7065ad6a5fe9f0a15970d2",
+    "archived_sha256": "8617c5d6e27f1d926f365fbc8456e90299f161390860ee975e085816f50ebac1"
+  },
+  "whale-r1/terminal.json": {
+    "original_sha256": "dbf2baba5a687ff87695cb8c56c199e3f24062218f2a761c22748a4a29a86b68",
+    "archived_sha256": "dbf2baba5a687ff87695cb8c56c199e3f24062218f2a761c22748a4a29a86b68"
+  }
+}

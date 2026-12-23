@@ -1,0 +1,100 @@
+{
+  "world_tree": [
+    55,
+    "be900bf586abc5b4c0061e07f0723804dc72a4aa68298458f3f0e140b6811e15"
+  ],
+  "mother_tree": [
+    49,
+    "a78537b770822a38a9e458f471e46398bcc4aead4539df6651e7e8a923deaac2"
+  ],
+  "water_state": {
+    "Properties": {
+      "level": "0"
+    },
+    "Name": "minecraft:water"
+  },
+  "bounded_saved_chunks": 81,
+  "saved_deer": [
+    {
+      "uuid": "3038d2d4-e983-4375-aec9-17be92c0f31f",
+      "tracked": false,
+      "pos": [
+        214.95851756568703,
+        83.0,
+        -162.29637049375674
+      ],
+      "health": 11.0,
+      "distance": 58.03590732434552
+    },
+    {
+      "uuid": "76edbf62-29d1-4f5b-8646-c29e221c97d8",
+      "tracked": false,
+      "pos": [
+        224.68848356605633,
+        76.0,
+        -149.3599128701829
+      ],
+      "health": 14.0,
+      "distance": 42.230168346851876
+    },
+    {
+      "uuid": "7efd8b74-bcce-49b1-ac6b-5e71aa58d6e7",
+      "tracked": false,
+      "pos": [
+        281.74417561343773,
+        83.0,
+        -137.08694268085486
+      ],
+      "health": 11.0,
+      "distance": 25.677044016219508
+    },
+    {
+      "uuid": "035beed0-f8f1-4556-8775-dccfb67a2dc2",
+      "tracked": false,
+      "pos": [
+        305.2489492097032,
+        72.0,
+        -72.93279865159946
+      ],
+      "health": 14.0,
+      "distance": 69.9036981238853
+    },
+    {
+      "uuid": "ea122acf-70b9-4fb2-a818-c8b06b9c418e",
+      "tracked": false,
+      "pos": [
+        305.6001206849005,
+        78.0,
+        -58.41342632410881
+      ],
+      "health": 14.0,
+      "distance": 81.40073399382322
+    },
+    {
+      "uuid": "08a2e3fa-af7d-4e1b-b925-ba7631d60149",
+      "tracked": false,
+      "pos": [
+        330.860476159643,
+        76.0,
+        -186.77186182747835
+      ],
+      "health": 14.0,
+      "distance": 94.06810622913896
+    },
+    {
+      "uuid": "9bd36b3c-b77c-4268-9484-e545b2b9869b",
+      "tracked": false,
+      "pos": [
+        331.0,
+        75.0,
+        -191.0
+      ],
+      "health": 14.0,
+      "distance": 96.99871133164605
+    }
+  ],
+  "target_uuid_seen": false,
+  "raw_sha": "35d50b297d4a612ca4fab14945207535491668a8eef8c7286489db432b57436a",
+  "receipt_sha": "5d169ea6bcb8205671469ae8a0914fd8a141df9ee6dde05b116b0b777aca77a2",
+  "reason": "live actor no longer valid; absent from bounded saved slots does not prove death"
+}

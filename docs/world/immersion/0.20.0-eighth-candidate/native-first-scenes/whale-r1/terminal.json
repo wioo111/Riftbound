@@ -1,0 +1,24 @@
+{
+  "passed": false,
+  "rc": 0,
+  "eof": true,
+  "four_dimensions_saved": true,
+  "saved_dimension_ids": [
+    "minecraft:overworld",
+    "minecraft:the_nether",
+    "minecraft:the_end",
+    "riftstrata:far_rift"
+  ],
+  "stop": [
+    "native-result"
+  ],
+  "result": [
+    "WHALE_FOLLOW8 RESULT pass=false reason=HOLD historic whale missing/tick unavailable ticks=959 observing=900 playerTicks=959 adultTicks=596 signalTicksOutside=561 signalAbsent=35 historicalWhaleDisk=true historicalButterflyDisk=false entered=0 followedTicks=0 actualFollowingDistance=0.0 actualWhaleDisplacement=10.406221070079816 relationExited=0 followedUUID=null controlledPlacement=false placedUUID=null forced=0 HP=20.0"
+  ],
+  "source_before_after": [
+    98,
+    "de8b2cfc2d08786b267fc9c424564bcdfb49d9d3810c5ec57648720c5d61ded8"
+  ],
+  "raw_sha": "45fdb3ee96dca6074ff40b43208924f5cfecbf527c7065ad6a5fe9f0a15970d2",
+  "controlled_initial_placement_requested": true
+}
