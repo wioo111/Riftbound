@@ -1,0 +1,6 @@
+PIN 484a53f67e8b4683f1c38e4edcf009b20076ef97980c702d6876d48a763aefc2 a246c34452efb090f0f5dbf76b2565473ba03be28bb30b5fc397c58819a20ed8
+ROUTE271_R17_REQUEST Result[status=UNAVAILABLE, dimension=ResourceKey[minecraft:dimension / minecraft:overworld], position=null, evidence=pending] actor=(349.4409188309204, 64.0, -534.5590811690796)
+ROUTE271_R17_GENERATED Result[status=ENTRANCE, dimension=ResourceKey[minecraft:dimension / minecraft:overworld], position=BlockPos{x=349, y=64, z=-535}, evidence=verified_buoy] nativeTrader=dea93477-9d78-4405-b56d-60ce5e2122d7
+ROUTE271_R17_BUY cost=15+compass stock=1 id=0 proof={anchor:96207265239104L,dimension:"minecraft:overworld",target:"riftstrata:deep_sea_trench"} sixVanilla=true otherCustom=0
+ROUTE271_END PASS forced=0 artificial positioning between trader and buoy explicitly; genuine native entrance, short collision approach, merchant menu and purchase
+TERMINAL {'passed': True, 'rc': 0, 'eof': True, 'dimensions': ['minecraft:overworld', 'minecraft:the_end', 'minecraft:the_nether', 'riftstrata:far_rift']}

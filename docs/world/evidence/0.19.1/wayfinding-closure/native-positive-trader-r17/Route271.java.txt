@@ -1,0 +1,106 @@
+package qa.route271;
+import com.mojang.authlib.GameProfile;
+import io.netty.channel.embedded.EmbeddedChannel;
+import net.minecraft.commands.Commands;
+import net.minecraft.core.*;
+import net.minecraft.network.*;
+import net.minecraft.network.protocol.PacketFlow;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.*;
+import net.minecraft.server.network.ServerGamePacketListenerImpl;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.MoverType;
+import net.minecraft.world.entity.npc.*;
+import net.minecraft.world.inventory.*;
+import net.minecraft.world.item.*;
+import net.minecraft.world.phys.*;
+import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.event.RegisterCommandsEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
+import dev.riftstrata.world.wayfinding.VillageWayfinding;
+import java.util.*;
+
+@Mod("route271qa")
+public final class Route271 {
+ final BlockPos buoy=new BlockPos(349,64,-535), merchantPin=new BlockPos(43,69,243);
+ final UUID merchantId=UUID.fromString("dea93477-9d78-4405-b56d-60ce5e2122d7");
+ final ResourceLocation target=new ResourceLocation("riftstrata","deep_sea_trench");
+ final java.util.Set<net.minecraft.world.level.ChunkPos> held=new HashSet<>();
+ ServerLevel level;ServerPlayer actor;EmbeddedChannel channel;
+ net.minecraft.world.entity.npc.WanderingTrader trader;
+ List<String> initial; int stage,age;
+ record Joined(ServerPlayer player, EmbeddedChannel channel) {}
+ Joined join(UUID uuid,String name){
+ var server=level.getServer(); var p=new ServerPlayer(server,level,new GameProfile(uuid,name));
+ var wire=new Connection(PacketFlow.SERVERBOUND); var ch=new EmbeddedChannel(wire); wire.setProtocol(net.minecraft.network.ConnectionProtocol.PLAY); ch.runPendingTasks();
+ server.getPlayerList().placeNewPlayer(wire,p); p.setGameMode(net.minecraft.world.level.GameType.SURVIVAL); return new Joined(p,ch);
+ }
+
+ public Route271(){MinecraftForge.EVENT_BUS.register(this);}
+ static void check(boolean ok,String label){if(!ok)throw new IllegalStateException(label);}
+ @SubscribeEvent public void cmd(RegisterCommandsEvent e){e.getDispatcher().register(Commands.literal("route271qa").requires(q->q.hasPermission(4)).executes(c->{
+ level=c.getSource().getServer().overworld();check(level.getSeed()==12001&&level.getForcedChunks().isEmpty(),"true no-village seed");
+ for(var position:List.of(buoy,buoy.offset(16,0,0),merchantPin)){
+   var cp=new net.minecraft.world.level.ChunkPos(position);if(level.setChunkForced(cp.x,cp.z,true))held.add(cp);
+ }stage=1;return 1;}));}
+ void finish(boolean ok,String why){
+ if(actor!=null){level.getServer().getPlayerList().remove(actor);channel.finishAndReleaseAll();}
+ for(var cp:held)level.setChunkForced(cp.x,cp.z,false);
+ stage=-1;System.out.println("ROUTE271_END "+(ok?"PASS":"HOLD")+" forced="+level.getForcedChunks().size()+" "+why);}
+ @SubscribeEvent public void tick(TickEvent.ServerTickEvent e){
+ if(e.phase!=TickEvent.Phase.END||stage<=0)return;
+ try{check(++age<1500,"bounded phase="+stage);
+ if(stage==1){
+ if(!level.isPositionEntityTicking(merchantPin)||!level.hasChunkAt(buoy))return;
+ var entity=level.getEntity(merchantId);if(entity==null)return;
+ check(entity instanceof net.minecraft.world.entity.npc.WanderingTrader&&entity.isAlive(),"same native persisted trader, not spawned");
+ trader=(net.minecraft.world.entity.npc.WanderingTrader)entity;
+ initial=trader.getOffers().stream().map(x->x.createTag().toString()).toList();check(initial.size()==6,"original six vanilla offers");
+ var j=join(UUID.fromString("3d04360e-cb38-4f00-88ec-71427508f5c0"),"Route271TraderPos");actor=j.player();channel=j.channel();
+ check(level.getBlockState(buoy.below()).is(net.minecraft.world.level.block.Blocks.STRIPPED_SPRUCE_LOG)&&level.getBlockState(buoy).isAir(),"authentic natural buoy");
+ actor.teleportTo(level,buoy.getX()+.25,buoy.getY(),buoy.getZ()+.25,0,0);
+ stage=2;return;}
+ if(stage==2){
+ var pos=actor.position();var aim=Vec3.atBottomCenterOf(buoy);
+ if(pos.distanceToSqr(aim)>.025){actor.move(MoverType.SELF,aim.subtract(pos).normalize().scale(.09));return;}
+ var state=dev.riftstrata.world.wayfinding.Wayfinding.request(level,actor.blockPosition(),target);
+ System.out.println("ROUTE271_R17_REQUEST "+state+" actor="+pos);stage=3;return;}
+ if(stage==3){
+ var r=dev.riftstrata.world.wayfinding.Wayfinding.resolve(level,buoy,target);
+ if(r.status()!=dev.riftstrata.world.wayfinding.Wayfinding.Status.ENTRANCE)return;
+ check(r.position().equals(buoy),"positive must match actual natural buoy");
+ var near=VillageWayfinding.chart(level,trader.blockPosition(),target);
+ check(near.isPresent()&&near.get().anchor().equals(buoy),"same confirmed chart from trader region");
+ System.out.println("ROUTE271_R17_GENERATED "+r+" nativeTrader="+trader.getUUID());
+ actor.teleportTo(level,trader.getX()+1, trader.getY(),trader.getZ(),0,0);
+ actor.getInventory().clearContent();
+ actor.getInventory().setItem(1,new ItemStack(Items.EMERALD,15));
+ actor.getInventory().setItem(2,new ItemStack(Items.COMPASS));
+ actor.interactOn(trader,InteractionHand.MAIN_HAND);
+ check(actor.containerMenu instanceof MerchantMenu,"original trader menu");
+ MerchantMenu menu=(MerchantMenu)actor.containerMenu;
+ var offers=trader.getOffers();
+ check(offers.stream().map(x->x.createTag().toString()).toList().containsAll(initial),"six original offers preserved");
+ var allCharts=offers.stream().filter(x->VillageWayfinding.mapTarget(x.getResult())!=null).toList();
+ check(allCharts.size()==1&&target.equals(VillageWayfinding.mapTarget(allCharts.get(0).getResult())),"only known natural chart ");
+ var offer=allCharts.get(0);int idx=offers.indexOf(offer);
+ check(offer.getMaxUses()==1&&offer.getCostA().getCount()==15&&offer.getCostB().is(Items.COMPASS),"wandering stock/price");
+ menu.setSelectionHint(idx);menu.tryMoveItems(idx);menu.clicked(2,0,ClickType.PICKUP,actor);
+ var out=menu.getCarried().copy();check(out.is(Items.FILLED_MAP)&&offer.getUses()==1&&offer.isOutOfStock(),"real purchase and vanilla one-use");
+ var proof=out.getTagElement(VillageWayfinding.MAP_TAG);
+ check(proof!=null&&proof.getLong("anchor")==buoy.asLong()&&proof.getString("dimension").equals("minecraft:overworld"),"true natural anchor");
+ menu.setCarried(ItemStack.EMPTY);actor.closeContainer();
+ check(actor.getInventory().countItem(Items.EMERALD)==0&&actor.getInventory().countItem(Items.COMPASS)==0,"debit exact15 and compass");
+ actor.setItemInHand(InteractionHand.MAIN_HAND,out);
+ int id=net.minecraft.world.item.MapItem.getMapId(out);
+ actor.interactOn(trader,InteractionHand.MAIN_HAND);
+ check(actor.containerMenu instanceof MerchantMenu&&trader.getOffers().stream().filter(x->VillageWayfinding.mapTarget(x.getResult())!=null).count()==1&&offer.isOutOfStock()
+       &&net.minecraft.world.item.MapItem.getMapId(offer.getResult())==id&&ItemStack.isSameItemSameTags(offer.getResult(),out),"second opening cannot regenerate sold chart or anchor");
+ actor.closeContainer();
+ System.out.println("ROUTE271_R17_BUY cost=15+compass stock=1 id="+id+" proof="+proof+" sixVanilla=true otherCustom=0");
+ finish(true,"artificial positioning between trader and buoy explicitly; genuine native entrance, short collision approach, merchant menu and purchase");return;}
+ }catch(Exception x){finish(false,x.toString());}
+ }
+}

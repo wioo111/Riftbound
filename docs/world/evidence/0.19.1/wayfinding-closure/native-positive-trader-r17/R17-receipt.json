@@ -1,0 +1,48 @@
+{
+  "verdict": "PASS",
+  "native_pos_purchase": true,
+  "actual_trader_original_offers_preserved": 6,
+  "price": [
+    15,
+    1
+  ],
+  "repeat_sale": "out of stock; same map ID",
+  "cold_player_inventory": [
+    {
+      "Slot": 0,
+      "id": "minecraft:filled_map",
+      "Count": 1,
+      "tag": {
+        "Decorations": [
+          {
+            "x": 349.0,
+            "z": -535.0,
+            "id": "+",
+            "type": 4,
+            "rot": 180.0
+          }
+        ],
+        "map": 0,
+        "display": {
+          "Name": "{\"translate\":\"riftstrata.wayfinding.map.deep_sea_trench\"}"
+        },
+        "RiftstrataWayfinding": {
+          "dimension": "minecraft:overworld",
+          "anchor": 96207265239104,
+          "target": "riftstrata:deep_sea_trench"
+        }
+      }
+    }
+  ],
+  "forced_tickets_at_exit": 0,
+  "saved_dimensions": [
+    "minecraft:overworld",
+    "minecraft:the_nether",
+    "minecraft:the_end",
+    "riftstrata:far_rift"
+  ],
+  "exit_code": 0,
+  "log_sha256": "a8fba0f84ca8a9c773b7af00a53a66a6244c850fe2971b52c6ea66d65ab6dd38",
+  "production_sha256": "484a53f67e8b4683f1c38e4edcf009b20076ef97980c702d6876d48a763aefc2",
+  "limitation": "two disclosed controlled positions and temporary QA tickets; source native village-free within surveyed 121 FULL spawn chunks, not ordinary travel or GUI"
+}
