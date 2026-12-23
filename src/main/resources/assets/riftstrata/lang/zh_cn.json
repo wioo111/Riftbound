@@ -1512,5 +1512,14 @@
   "subtitles.riftstrata.crimson_hunter.recover": "双镰收回",
   "subtitles.riftstrata.crimson_hunter.hurt": "猎手受击",
   "subtitles.riftstrata.crimson_hunter.death": "猎手倒毙",
-  "subtitles.riftstrata.crimson_hunter.step": "骨爪轻叩"
+  "subtitles.riftstrata.crimson_hunter.step": "骨爪轻叩",
+  "subtitles.riftstrata.lantern_jelly.pulse": "水母轻柔脉冲",
+  "subtitles.riftstrata.lantern_jelly.hurt": "水母受扰",
+  "subtitles.riftstrata.lantern_jelly.death": "水母光息渐隐",
+  "subtitles.riftstrata.abyss_stalker.rumble": "深水低鸣",
+  "subtitles.riftstrata.abyss_stalker.rush": "潜鲨破水",
+  "subtitles.riftstrata.abyss_stalker.bite": "鲨颚咬合",
+  "subtitles.riftstrata.abyss_stalker.turn": "尾鳍扫水",
+  "subtitles.riftstrata.abyss_stalker.hurt": "潜鲨受击",
+  "subtitles.riftstrata.abyss_stalker.death": "潜鲨沉落"
 }

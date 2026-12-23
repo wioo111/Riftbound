@@ -155,6 +155,8 @@ def main():
             corrosion_wing_fragment(language + ".json"),
             blood_sac_fragment(language + ".json"),
             load(TOOLS/"immersion_crimson_hunter"/(language + ".json")),
+            load(ROOT/"art/immersion/lantern_jelly"/(language + ".json")),
+            load(TOOLS/"immersion_abyss_stalker"/(language + ".json")),
             load(ROOT/"art/immersion/copper_sentinel"/(language + ".json")),
             load(ROOT/"art/immersion/ruin_scavenger"/(language + ".json")),
             load(ROOT / "art/immersion/lost_sentinel" / (language + ".json")),
@@ -190,6 +192,8 @@ def main():
     append(sounds, corrosion_wing_fragment("sounds.json"), soundkeys)
     append(sounds, blood_sac_fragment("sounds.json"), soundkeys)
     append(sounds,load(TOOLS/"immersion_crimson_hunter"/"sounds.json"),soundkeys)
+    append(sounds,load(ROOT/"art/immersion/lantern_jelly"/"sounds.json"),soundkeys)
+    append(sounds,load(TOOLS/"immersion_abyss_stalker"/"sounds.json"),soundkeys)
     append(sounds, load(ROOT/"art/immersion/copper_sentinel"/"sounds.json"), soundkeys)
     append(sounds, load(ROOT/"art/immersion/ruin_scavenger"/"sounds.json"), soundkeys)
     append(sounds, load(ROOT/"art/immersion/lost_sentinel"/"sounds.json"), soundkeys)

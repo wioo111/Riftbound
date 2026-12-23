@@ -1512,5 +1512,14 @@
   "subtitles.riftstrata.crimson_hunter.recover": "Scythes retract",
   "subtitles.riftstrata.crimson_hunter.hurt": "Hunter recoils",
   "subtitles.riftstrata.crimson_hunter.death": "Hunter collapses",
-  "subtitles.riftstrata.crimson_hunter.step": "Claws tap stone"
+  "subtitles.riftstrata.crimson_hunter.step": "Claws tap stone",
+  "subtitles.riftstrata.lantern_jelly.pulse": "Soft jelly pulse",
+  "subtitles.riftstrata.lantern_jelly.hurt": "Jelly recoils",
+  "subtitles.riftstrata.lantern_jelly.death": "Jelly fades",
+  "subtitles.riftstrata.abyss_stalker.rumble": "Abyssal current rumbles",
+  "subtitles.riftstrata.abyss_stalker.rush": "Water breaks around the shark",
+  "subtitles.riftstrata.abyss_stalker.bite": "Jaws crack shut",
+  "subtitles.riftstrata.abyss_stalker.turn": "Tail sweeps water",
+  "subtitles.riftstrata.abyss_stalker.hurt": "Shark recoils",
+  "subtitles.riftstrata.abyss_stalker.death": "Abyssal shark sinks"
 }

@@ -32,6 +32,8 @@ public final class AbyssEcology {
     /** Invoke once from the mod's shared registration. */
     public static void register(IEventBus bus) {
         TYPES.register(bus);
+        LanternJellySounds.register(bus);
+        AbyssStalkerSounds.register(bus);
         bus.addListener(AbyssEcology::attributes);
         bus.addListener(AbyssEcology::spawnPlacements);
     }
