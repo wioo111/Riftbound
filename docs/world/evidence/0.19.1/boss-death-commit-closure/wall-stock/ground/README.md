@@ -10,3 +10,5 @@ Cold third run uses the exact same actor and natural donor, waits true game time
 All arms saved four dimensions, EOF, exit0; a probe HOLD is distinct from process failure.
 
 Bridge attempts ground5 and ground6 both hit fixed low-memory safety after actor rejoined and before any placement or combat. Both saved four dimensions and exited cleanly. The bridge observer is compiled but actual placement remains unverified.
+
+Ground7 restored the exact same player and genuinely elapsed prior cooldown 6088. First bridge placement was never attempted: distinct cold state, actual (-229,31,-19) was lava, invalid native anchor for first target -18, while the naturally present neighboring (-229,31,-20) remains magma. Zero blocks were placed. There was no new fight, pickup, or second invitation. Four dimensions saved, JVM exit0 and EOF.
