@@ -1,0 +1,9 @@
+{
+ "base_sha256":"a0eb564ab5e5f2636f559e4c88e92bb7cf9761ab69c702d05767c543a42cf2e4",
+ "private_candidate_sha256":"05636a6e383ce8a816b2edb9e2b2683b58ea116b1dc41077a26714558c773837",
+ "observer_sha256":"a356467f0000f5680bd76d0e16b04afe3e9d001140375b4efaebc0c5d658afb0",
+ "baseline":"After Forge canceled the lethal player hit and left Health at zero during the callback, true EntityJoinLevelEvent saw premature resurrectable corpse e612732a-9fb9-4edc-8462-0c4513e440d1 at y=96.08 (cancel=1 accept=0).",
+ "candidate":"First actual lethal hit canceled: no corpse and no loot. Second actual player hit accepted: exactly one corpse 4493b200-8500-44bc-a019-35a2e42a6a7c and one native drops event with 1 deerclops_eyeball + 8 beef.",
+ "terminal":"Four dimensions saved, EOF and Java exit 0 for both exact cloned world runs.",
+ "scope":"Controlled native Survival-player combat; no client or player-account requirement; event hook only for observation and one cancellation. Tests ordinary corpse spawning, not a claimed new resurrection feature."
+}
