@@ -1,0 +1,37 @@
+{
+  "geometry": "resume",
+  "arm": "B",
+  "site": "declining",
+  "legacy": false,
+  "jar_sha": "a06d2167a0e5d32b58b60d852203b5e89882f8a68079ed21abcbf486a5a28a2e",
+  "observer_sha": "92a8cef4df018222350967bd181cb8d7902d4f27e72f7acb0e459f356118705f",
+  "donor": "/workspace/scratch/8b668d397669/qa-route271-gui/lost-village-specific-candidate/declining273-r2/run-crypt273-fresh/LostChart271Synthetic",
+  "donor_level_sha": "17e105ebde547e18eb0e5ccd7da5b73b4728cf3e602773d7440b1e92003ea514",
+  "startup_KiB": [
+    4739512,
+    4740904
+  ],
+  "donor_manifest_sha": "f4a1d1132412e7288c1acc2eb7279423df9feaf77c19668befd9aeff4a9cd148",
+  "terminal_raw_sha": "cebdb9d7e48dcb3b5d16c2f2f51a403c3bbf7a95a5cba08e515936d4b977b5b1",
+  "experiments": [
+    "LOST_CHART271 START natural=riftstrata:long_night/declining_village candidate=true synthetic vanilla merchant only; no test tickets",
+    "LOST_CHART271 DECLINING273_RESUME_COLD_REOPEN originalIds=[8e299653-695e-4bd9-b950-c7f28a1caff0, 6c302021-7d3b-406b-9723-02183e2373df] actualDayTime=26356 noRouteReplay=true noMerchant=true",
+    "LOST_CHART271 DECLINING273_RESIDENTS phase=2 actualTicks=30 data=[8e299653-695e-4bd9-b950-c7f28a1caff0:BlockPos{x=178, y=63, z=979}:sleep=Optional.empty:job=Optional[ResourceKey[minecraft:dimension / minecraft:overworld] BlockPos{x=170, y=63, z=988}], 6c302021-7d3b-406b-9723-02183e2373df:BlockPos{x=201, y=67, z=985}:sleep=Optional.empty:job=Optional[ResourceKey[minecraft:dimension / minecraft:overworld] BlockPos{x=178, y=63, z=990}]]",
+    "LOST_CHART271 DECLINING273_CONTROLLED_CLOCK phase=3 dayTime=36400 gameTime=836 mob/rules/brain unchanged",
+    "LOST_CHART271 DECLINING273_RESIDENTS phase=3 actualTicks=410 data=[8e299653-695e-4bd9-b950-c7f28a1caff0:BlockPos{x=180, y=63, z=992}:sleep=Optional[BlockPos{x=180, y=63, z=992}]:job=Optional[ResourceKey[minecraft:dimension / minecraft:overworld] BlockPos{x=170, y=63, z=988}], 6c302021-7d3b-406b-9723-02183e2373df:BlockPos{x=179, y=63, z=992}:sleep=Optional[BlockPos{x=179, y=63, z=992}]:job=Optional[ResourceKey[minecraft:dimension / minecraft:overworld] BlockPos{x=178, y=63, z=990}]]",
+    "LOST_CHART271 DECLINING273_CONTROLLED_CLOCK phase=4 dayTime=48650 gameTime=1246 mob/rules/brain unchanged",
+    "LOST_CHART271 DECLINING273_RESIDENTS phase=4 actualTicks=30 data=[8e299653-695e-4bd9-b950-c7f28a1caff0:BlockPos{x=180, y=63, z=992}:sleep=Optional.empty:job=Optional[ResourceKey[minecraft:dimension / minecraft:overworld] BlockPos{x=170, y=63, z=988}], 6c302021-7d3b-406b-9723-02183e2373df:BlockPos{x=179, y=63, z=992}:sleep=Optional.empty:job=Optional[ResourceKey[minecraft:dimension / minecraft:overworld] BlockPos{x=178, y=63, z=990}]]",
+    "LOST_CHART271 DECLINING273_RESUME_PASS originalFreshResidents=true nativeDayNightDay=true noRouteOrMerchantReplay=true",
+    "LOST_CHART271 STOP_NOW"
+  ],
+  "dimensions": [
+    "minecraft:overworld",
+    "minecraft:the_end",
+    "minecraft:the_nether",
+    "riftstrata:far_rift"
+  ],
+  "exit": 0,
+  "eof": true,
+  "no_forceload": true,
+  "scope": "Fresh seed735 cold continuation, exact two persisted originals, native AI ticks with controlled clock phase starts; no route or merchant replay."
+}

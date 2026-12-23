@@ -1,0 +1,119 @@
+{
+  "original_residents": [
+    {
+      "uuid": "8e299653-695e-4bd9-b950-c7f28a1caff0",
+      "position": [
+        180.9734905654496,
+        63.5625,
+        992.5000058722704
+      ],
+      "health": 20.0,
+      "villager_data": {
+        "profession": "minecraft:fisherman",
+        "level": 1,
+        "type": "minecraft:plains"
+      },
+      "sleep": null,
+      "memories": {
+        "minecraft:meeting_point": {
+          "value": {
+            "pos": [
+              164,
+              63,
+              988
+            ],
+            "dimension": "minecraft:overworld"
+          }
+        },
+        "minecraft:home": {
+          "value": {
+            "pos": [
+              180,
+              63,
+              992
+            ],
+            "dimension": "minecraft:overworld"
+          }
+        },
+        "minecraft:last_slept": {
+          "value": 992
+        },
+        "minecraft:last_woken": {
+          "value": 1266
+        },
+        "minecraft:job_site": {
+          "value": {
+            "pos": [
+              170,
+              63,
+              988
+            ],
+            "dimension": "minecraft:overworld"
+          }
+        }
+      }
+    },
+    {
+      "uuid": "6c302021-7d3b-406b-9723-02183e2373df",
+      "position": [
+        179.30704863285573,
+        63.5625,
+        992.5
+      ],
+      "health": 20.0,
+      "villager_data": {
+        "profession": "minecraft:cartographer",
+        "level": 1,
+        "type": "minecraft:plains"
+      },
+      "sleep": null,
+      "memories": {
+        "minecraft:meeting_point": {
+          "value": {
+            "pos": [
+              164,
+              63,
+              988
+            ],
+            "dimension": "minecraft:overworld"
+          }
+        },
+        "minecraft:home": {
+          "value": {
+            "pos": [
+              179,
+              63,
+              992
+            ],
+            "dimension": "minecraft:overworld"
+          }
+        },
+        "minecraft:last_slept": {
+          "value": 1241
+        },
+        "minecraft:last_woken": {
+          "value": 1247
+        },
+        "minecraft:job_site": {
+          "value": {
+            "pos": [
+              178,
+              63,
+              990
+            ],
+            "dimension": "minecraft:overworld"
+          }
+        }
+      }
+    }
+  ],
+  "unopened_crypt_barrel": {
+    "LootTable": "riftstrata:chests/long_night/crypt",
+    "keepPacked": 0,
+    "x": 167,
+    "y": 59,
+    "z": 995,
+    "id": "minecraft:barrel",
+    "LootTableSeed": -7147484035237769695
+  }
+}
