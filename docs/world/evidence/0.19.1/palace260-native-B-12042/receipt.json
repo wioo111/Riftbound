@@ -1,0 +1,75 @@
+{
+  "mode": "palace-fresh-B",
+  "scope": "natural generated/saved geometry and controlled actual survival swim, no human/client claim",
+  "mods": {
+    "riftstrata-0.19.1-candidate-complete.jar": "12042c9763970c7010fe7d2fe923329f1ea45f0f7e8703c567d734a3ce7c749b",
+    "NEVER-SHIP-palace-loot260-v3.jar": "be937159b5e173484a28bfdc5d5911190b8ab69ad6f5bc9d72cd0dde820c0b27"
+  },
+  "rawSHA": "ed2a22eaaca13cc61d8ac6e4d951be07ad28dbf5ee6428c04ade7127ea89818e",
+  "terminalSHA": "871c8aef17a8f2a8137b8fb9243255ce553c05600fef9227069558b77e3aec0b",
+  "savedDimensions": [
+    "DIM-1",
+    "DIM1",
+    "Wild275Synthetic",
+    "far_rift"
+  ],
+  "actualSavedStructureChunk": [
+    -31,
+    -240
+  ],
+  "actualSavedBarrel": {
+    "keepPacked": 0,
+    "x": -498,
+    "y": 44,
+    "Items": [],
+    "z": -3851,
+    "id": "minecraft:barrel"
+  },
+  "actualPlayerUUID": "6b458fee-ded2-4a59-80be-c3617df4e275",
+  "actualPlayerNBT_SHA": "4241a0160dc264e82d863f32ab51579bbf57deda988eb4fe69b3fb05d2d3ac53",
+  "actualPlayerPosition": [
+    -500.5,
+    63.0,
+    -3829.5
+  ],
+  "actualPlayerHealth": 20.0,
+  "actualAir": 300,
+  "actualInventory": [
+    {
+      "Slot": 3,
+      "id": "minecraft:iron_nugget",
+      "Count": 16
+    },
+    {
+      "Slot": 4,
+      "id": "minecraft:emerald",
+      "Count": 3
+    },
+    {
+      "Slot": 5,
+      "id": "minecraft:gold_nugget",
+      "Count": 8
+    },
+    {
+      "Slot": 6,
+      "id": "minecraft:iron_ingot",
+      "Count": 12
+    },
+    {
+      "Slot": 7,
+      "id": "minecraft:gold_ingot",
+      "Count": 3
+    },
+    {
+      "Slot": 8,
+      "id": "minecraft:lapis_lazuli",
+      "Count": 4
+    }
+  ],
+  "actualHeart": false,
+  "minAir": 54,
+  "rawEnd": "WILD275_NATIVE PALACE_NATIVE_ROUTE_END run=0 completedLegs=5 minAir=54 hp=20.0 reason=nativeFullRoundTripNoDrownedHeartRandomResult mode=palace-fresh-B desiredDrownedHeart=false oldOpened=false maxStepError=1.819100425848319E-13 position=BlockPos{x=-501, y=63, z=-3830}",
+  "normalExit": true,
+  "passNativeRouteAndPersistence": true,
+  "nativeOriginalLootSeed": 2275831701486564805
+}
