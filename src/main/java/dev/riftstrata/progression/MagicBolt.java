@@ -94,13 +94,17 @@ public final class MagicBolt extends ThrowableItemProjectile {
             }
         }
         var pos = hit.getLocation();
+        var impactSound = SoundEvents.AMETHYST_BLOCK_HIT;
         if (hit instanceof BlockHitResult wall) {
             BoltSurfaceContact.emit(server, pos, wall.getDirection(), star());
+            var struck = wall.getBlockPos();
+            var surface = server.getBlockState(struck);
+            if (!surface.isAir()) impactSound = surface.getSoundType(server,struck,this).getHitSound();
         } else {
             server.sendParticles(star() ? ParticleTypes.END_ROD : ParticleTypes.WITCH, pos.x, pos.y, pos.z,
                 star() ? 22 : 10, .22, .22, .22, .05);
         }
-        server.playSound(null, pos.x, pos.y, pos.z, SoundEvents.AMETHYST_BLOCK_HIT, getSoundSource(), .7f, star() ? 1.55f : .95f);
+        server.playSound(null, pos.x, pos.y, pos.z, impactSound, getSoundSource(), .7f, star() ? 1.55f : .95f);
         discard();
     }
 
