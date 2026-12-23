@@ -1,0 +1,19 @@
+{
+  "current_sha256": "f77dca6f67d957d7c19041aa9b93053542ec7b6813b2ca32041a52e36b4425e9",
+  "prior_sha256": "7504f7fe19d8858cc70d8f6c0cad4f69af429774e8e202f1670cb16864a319fb",
+  "pure_B_native_sha256": "59f6661116cd7376ca70a3d6ab06a27265c1fe9ba9f30b0f5409be43380f2328",
+  "members": 2181,
+  "classes": 628,
+  "differences_from_prior": [
+    "dev/riftstrata/encounter/WorldEvents$1.class",
+    "dev/riftstrata/encounter/WorldEvents.class"
+  ],
+  "differences_from_B": [
+    "dev/riftstrata/encounter/WorldEvents$1.class"
+  ],
+  "synthetic_helper_bytecode_equal": true,
+  "verbose_difference": "LineNumberTable line68->70 only, plus file path and SHA",
+  "production_worldevents_sha256": "a535b32f078568305c6c6cbf82daf02c0f31fba51b0d5fec5f1da27a34ed04ef",
+  "private_rng_hook_absent": true,
+  "CRC": "all three pass"
+}

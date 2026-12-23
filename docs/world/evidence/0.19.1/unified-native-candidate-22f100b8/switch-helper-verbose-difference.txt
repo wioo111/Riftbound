@@ -1,0 +1,20 @@
+--- /tmp/rift-we-old-v.txt	2026-12-23 04:04:13.519221728 -0800
++++ /tmp/rift-we-new-v.txt	2026-12-23 04:04:13.027246217 -0800
+@@ -1,6 +1,6 @@
+-Classfile jar:file:///workspace/scratch/8b668d397669/qa-events-20261223/r2-7504-native/build/PRIVATE-R2-on-7504-complete.jar!/dev/riftstrata/encounter/WorldEvents$1.class
++Classfile jar:file:///workspace/scratch/8b668d397669/qa-integrated-20261223/offline-22f100b8-full/riftstrata-0.19.1-candidate-complete.jar!/dev/riftstrata/encounter/WorldEvents$1.class
+   Last modified Jan 1, 1980; size 1032 bytes
+-  SHA-256 checksum 59305b921eb6304cfd94490948911ce08cd2756dd4655636102b46a1a6f0f094
++  SHA-256 checksum 77c45547a8511c0c7eb139f6ee9d2ac6fe200ec82d4ddbf6bba02075d0852a35
+   Compiled from "WorldEvents.java"
+ class dev.riftstrata.encounter.WorldEvents$1
+   minor version: 0
+@@ -149,7 +149,7 @@
+           stack = [ class java/lang/NoSuchFieldError ]
+         frame_type = 0 /* same */
+       LineNumberTable:
+-        line 68: 0
++        line 70: 0
+ }
+ InnerClasses:
+   static final #12= #9 of #11;            // Route=class dev/riftstrata/encounter/WorldEventPolicy$Route of class dev/riftstrata/encounter/WorldEventPolicy

@@ -1,0 +1,62 @@
+Compiled from "WorldEvents.java"
+class dev.riftstrata.encounter.WorldEvents$1 {
+  static final int[] $SwitchMap$dev$riftstrata$encounter$WorldEventPolicy$Route;
+
+  static {};
+    Code:
+       0: invokestatic  #22                 // Method dev/riftstrata/encounter/WorldEventPolicy$Route.values:()[Ldev/riftstrata/encounter/WorldEventPolicy$Route;
+       3: arraylength
+       4: newarray       int
+       6: putstatic     #24                 // Field $SwitchMap$dev$riftstrata$encounter$WorldEventPolicy$Route:[I
+       9: getstatic     #24                 // Field $SwitchMap$dev$riftstrata$encounter$WorldEventPolicy$Route:[I
+      12: getstatic     #28                 // Field dev/riftstrata/encounter/WorldEventPolicy$Route.TIDE:Ldev/riftstrata/encounter/WorldEventPolicy$Route;
+      15: invokevirtual #32                 // Method dev/riftstrata/encounter/WorldEventPolicy$Route.ordinal:()I
+      18: iconst_1
+      19: iastore
+      20: goto          24
+      23: astore_0
+      24: getstatic     #24                 // Field $SwitchMap$dev$riftstrata$encounter$WorldEventPolicy$Route:[I
+      27: getstatic     #35                 // Field dev/riftstrata/encounter/WorldEventPolicy$Route.TREMOR:Ldev/riftstrata/encounter/WorldEventPolicy$Route;
+      30: invokevirtual #32                 // Method dev/riftstrata/encounter/WorldEventPolicy$Route.ordinal:()I
+      33: iconst_2
+      34: iastore
+      35: goto          39
+      38: astore_0
+      39: getstatic     #24                 // Field $SwitchMap$dev$riftstrata$encounter$WorldEventPolicy$Route:[I
+      42: getstatic     #38                 // Field dev/riftstrata/encounter/WorldEventPolicy$Route.COLD_FRONT:Ldev/riftstrata/encounter/WorldEventPolicy$Route;
+      45: invokevirtual #32                 // Method dev/riftstrata/encounter/WorldEventPolicy$Route.ordinal:()I
+      48: iconst_3
+      49: iastore
+      50: goto          54
+      53: astore_0
+      54: getstatic     #24                 // Field $SwitchMap$dev$riftstrata$encounter$WorldEventPolicy$Route:[I
+      57: getstatic     #41                 // Field dev/riftstrata/encounter/WorldEventPolicy$Route.BLOOD:Ldev/riftstrata/encounter/WorldEventPolicy$Route;
+      60: invokevirtual #32                 // Method dev/riftstrata/encounter/WorldEventPolicy$Route.ordinal:()I
+      63: iconst_4
+      64: iastore
+      65: goto          69
+      68: astore_0
+      69: getstatic     #24                 // Field $SwitchMap$dev$riftstrata$encounter$WorldEventPolicy$Route:[I
+      72: getstatic     #44                 // Field dev/riftstrata/encounter/WorldEventPolicy$Route.STARFALL:Ldev/riftstrata/encounter/WorldEventPolicy$Route;
+      75: invokevirtual #32                 // Method dev/riftstrata/encounter/WorldEventPolicy$Route.ordinal:()I
+      78: iconst_5
+      79: iastore
+      80: goto          84
+      83: astore_0
+      84: getstatic     #24                 // Field $SwitchMap$dev$riftstrata$encounter$WorldEventPolicy$Route:[I
+      87: getstatic     #47                 // Field dev/riftstrata/encounter/WorldEventPolicy$Route.NONE:Ldev/riftstrata/encounter/WorldEventPolicy$Route;
+      90: invokevirtual #32                 // Method dev/riftstrata/encounter/WorldEventPolicy$Route.ordinal:()I
+      93: bipush        6
+      95: iastore
+      96: goto          100
+      99: astore_0
+     100: return
+    Exception table:
+       from    to  target type
+           9    20    23   Class java/lang/NoSuchFieldError
+          24    35    38   Class java/lang/NoSuchFieldError
+          39    50    53   Class java/lang/NoSuchFieldError
+          54    65    68   Class java/lang/NoSuchFieldError
+          69    80    83   Class java/lang/NoSuchFieldError
+          84    96    99   Class java/lang/NoSuchFieldError
+}
