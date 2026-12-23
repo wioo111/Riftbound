@@ -47,9 +47,12 @@ import net.minecraftforge.registries.RegistryObject;
 public final class SuspendedVillageStructure extends Structure {
     static final ResourceLocation VILLAGE = id("far_rift/sites/suspended_village");
     private static final ResourceLocation DECK = id("far_rift/sites/village_split/deck");
+    private static final ResourceLocation COURTYARD = id("far_rift/sites/village_split/deck_courtyard");
     static final int SOURCE_OFFSET_Y = 1;
     private static final String AUTHORED =
         "c59986f05c25f9df7d7af4f3155d4d10bb1159ec4e00bb9da95a315f0e9bd959";
+    private static final String AUTHORED_COURTYARD =
+        "7ef664929481bdc06ad98f4c6720e4cff5032091de3ab53fc02979985becfc68";
     private static final ResourceKey<NoiseGeneratorSettings> FAR_RIFT =
         ResourceKey.create(Registries.NOISE_SETTINGS,id("far_rift"));
     private static final ResourceKey<StructureTemplatePool> POOL =
@@ -108,13 +111,16 @@ public final class SuspendedVillageStructure extends Structure {
         var encoded=SinglePoolElement.CODEC.encodeStart(RegistryOps.create(NbtOps.INSTANCE,c.registryAccess()),
             (SinglePoolElement)root.getElement()).result();
         if(encoded.isEmpty() || !(encoded.get() instanceof CompoundTag row)
-            || !row.getString("location").equals(DECK.toString())
             || !row.getString("processors").equals("minecraft:empty")
             || !row.getString("projection").equals("rigid"))return Optional.empty();
-        var template=c.structureTemplateManager().get(DECK);
+        String name=row.getString("location");
+        boolean courtyard=COURTYARD.toString().equals(name);
+        if(!courtyard&&!DECK.toString().equals(name))return Optional.empty();
+        var template=c.structureTemplateManager().get(courtyard?COURTYARD:DECK);
         if(template.isEmpty())return Optional.empty();
-        var blocks=authoredBlocks(template.get().save(new CompoundTag()));
+        var blocks=authoredBlocks(template.get().save(new CompoundTag()),courtyard);
         if(blocks.isEmpty())return Optional.empty();
+        var clearance=reservedClearance(blocks.get(),courtyard);
 
         // This performs no level read/write: fixed native rotation, one bounded height choice.
         var columns=new java.util.HashMap<Long,NoiseColumn>();
@@ -127,7 +133,7 @@ public final class SuspendedVillageStructure extends Structure {
                 QuartPos.fromBlock(at.getY()+rise),QuartPos.fromBlock(at.getZ()),c.randomState().sampler());
             if(shiftedBiome.unwrapKey().filter(k->BIOMES.contains(k.location())).isEmpty()
                 || !c.validBiome().test(shiftedBiome))continue;
-            var posts=plan(deck,root.getRotation(),blocks.get(),load);
+            var posts=plan(deck,root.getRotation(),clearance,load);
             if(posts.isEmpty())continue;
             var placed=new ArrayList<PoolElementStructurePiece>();
             for(var pier:posts.get()){
@@ -178,13 +184,17 @@ public final class SuspendedVillageStructure extends Structure {
     private record Row(BlockPos pos,String canonical) {}
     // A datapack cannot swap the known footprint, block states or two vanilla barrels under the same template ID.
     static Optional<Set<BlockPos>> authoredBlocks(CompoundTag source) {
+        return authoredBlocks(source,false);
+    }
+
+    static Optional<Set<BlockPos>> authoredBlocks(CompoundTag source,boolean courtyard) {
         if(source.contains("palettes") || !source.contains("entities",Tag.TAG_LIST)
             ||!source.getList("entities",Tag.TAG_COMPOUND).isEmpty())return Optional.empty();
         var size=source.getList("size",Tag.TAG_INT);
         if(size.size()!=3||size.getInt(0)!=17||size.getInt(1)!=14||size.getInt(2)!=19)return Optional.empty();
         var palette=source.getList("palette",Tag.TAG_COMPOUND);
         var blocks=source.getList("blocks",Tag.TAG_COMPOUND);
-        if(blocks.size()!=318)return Optional.empty();
+        if(blocks.size()!=(courtyard?299:318))return Optional.empty();
         var seen=new HashSet<BlockPos>();
         var rows=new ArrayList<Row>();
         for(int i=0;i<blocks.size();i++){
@@ -222,8 +232,23 @@ public final class SuspendedVillageStructure extends Structure {
         try {
             var hash=MessageDigest.getInstance("SHA-256");
             for(var row:rows)hash.update(row.canonical().getBytes(StandardCharsets.UTF_8));
-            return HexFormat.of().formatHex(hash.digest()).equals(AUTHORED)?Optional.of(Set.copyOf(seen)):Optional.empty();
+            return HexFormat.of().formatHex(hash.digest()).equals(courtyard?AUTHORED_COURTYARD:AUTHORED)
+                ?Optional.of(Set.copyOf(seen)):Optional.empty();
         } catch(NoSuchAlgorithmException e){throw new IllegalStateException(e);}
+    }
+
+    static Set<BlockPos> reservedClearance(Set<BlockPos> authored,boolean courtyard){
+        if(!courtyard)return authored;
+        var reserved=new HashSet<>(authored);
+        // The missing west roof exposes sky; it does not admit a hillside or
+        // change deck height, footing or overlap acceptance. No blocks are written here.
+        for(int z=2;z<=6;z++){
+            reserved.add(new BlockPos(3,5,z));
+            reserved.add(new BlockPos(4,6,z));
+            reserved.add(new BlockPos(5,5,z));
+        }
+        for(int x:new int[]{2,6})for(int z:new int[]{2,6})reserved.add(new BlockPos(x,5,z));
+        return Set.copyOf(reserved);
     }
 
     static record Pier(int x,int z,int depth) {}

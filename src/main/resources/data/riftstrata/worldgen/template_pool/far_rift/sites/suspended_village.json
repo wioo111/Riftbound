@@ -3,10 +3,19 @@
   "fallback": "minecraft:empty",
   "elements": [
     {
-      "weight": 1,
+      "weight": 2,
       "element": {
         "element_type": "minecraft:single_pool_element",
         "location": "riftstrata:far_rift/sites/village_split/deck",
+        "processors": "minecraft:empty",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "riftstrata:far_rift/sites/village_split/deck_courtyard",
         "processors": "minecraft:empty",
         "projection": "rigid"
       }
