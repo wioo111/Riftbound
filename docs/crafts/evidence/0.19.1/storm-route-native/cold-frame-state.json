@@ -1,0 +1,45 @@
+{
+  "worldTime": 4801,
+  "raining": 1,
+  "thundering": 1,
+  "slot": {
+    "Site": 19791210479684,
+    "Owner": [
+      -105261935,
+      1314931260,
+      -1777270784,
+      644
+    ],
+    "Active": [
+      1196432934,
+      476728954,
+      -1884011522,
+      1091866157
+    ],
+    "WorldEventDayTime": 27172,
+    "Due": 4200,
+    "Next": 5400,
+    "Manual": 0,
+    "Expires": 6601
+  },
+  "frames": [
+    {
+      "id": "minecraft:item_frame",
+      "UUID": [
+        1777138601,
+        -1698152164,
+        -1598420854,
+        1169149155
+      ],
+      "Pos": [
+        73.03125,
+        69.5,
+        288.5
+      ],
+      "Item": {
+        "id": "riftstrata:storm_compass",
+        "Count": 1
+      }
+    }
+  ]
+}
