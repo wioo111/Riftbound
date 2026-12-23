@@ -1,0 +1,54 @@
+WORLD_SOURCE /workspace/scratch/8b668d397669/qa-wildlife-20261223/wild257-multiseed/runtime-20261222-211239/Wild275Synthetic
+FOLDER /workspace/scratch/8b668d397669/qa-wildlife-20261223/acid-cold-and-village-job/runtime-20261223-014120
+PRODUCT_SHA 07a71bb5f3f1050e5a4b13d45b7ff35d4d509ad5ee8cc9c5f0f6d177459e8b56
+PRIVATE_FIXTURE_SHA 6ac9d2838a58deafbbbf115405ee664e364f3ae76a1bf43ed9bc208955895e44
+RUN ['/workspace/scratch/8b668d397669/qa-common/jdk/jdk-17.0.21.1+2/bin/java', '-Xms256m', '-Xmx1150m', '-XX:ActiveProcessorCount=1', '-Driftwild275qa=true', '-Driftwild275qa.suite=', '-Driftwild275qa.window=2400', '@libraries/net/minecraftforge/forge/1.20.1-47.3.0/unix_args.txt', 'nogui']
+PID 11
+[01:41:40] [Yggdrasil Key Fetcher/ERROR] [mojang/YggdrasilServicesKeyInfo]: Failed to request yggdrasil public key
+[01:42:04] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[01:42:04] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[01:42:04] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[01:42:04] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[01:42:04] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[01:42:04] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[01:42:04] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[01:42:04] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[01:42:04] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[01:42:04] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[01:42:04] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[01:42:04] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[01:42:04] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[01:42:04] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[01:42:04] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[01:42:04] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[01:42:04] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[01:42:04] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[01:42:05] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[01:42:05] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[01:42:06] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[01:42:06] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[01:42:07] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[01:42:08] [Server thread/INFO] [minecraft/DedicatedServer]: Done (20.494s)! For help, type "help"
+WILD275_NATIVE CRYPT_NATIVE_ROUTE_START ordinaryIron=true oneInitialPositioning=true noEffectsNoAirSet=true pos=BlockPos{x=-2050, y=94, z=-4554}
+WILD275_NATIVE CHAPEL_NATIVE_STRUCT [BoundingBox{minX=-2078, minY=75, minZ=-4572, maxX=-2020, maxY=116, maxZ=-4506}]
+WILD275_NATIVE CRYPT_NATIVE_STEP index=3 position=(-2049.9500000000003, 94.0, -4551.5) target=BlockPos{x=-2051, y=94, z=-4552} hp=20.0
+WILD275_NATIVE CRYPT_NATIVE_NATIVE_LADDER actualClimb=true y=91.85
+WILD275_NATIVE CRYPT_NATIVE_STEP index=17 position=(-2059.5, 89.24999999999997, -4550.5) target=BlockPos{x=-2060, y=89, z=-4551} hp=18.08
+WILD275_NATIVE CRYPT_NATIVE_NATIVE_LADDER actualClimb=true y=89.24999999999997
+WILD275_NATIVE CRYPT_NATIVE_LOOT name=chapel table=riftstrata:chests/wilderness/chapel taken=[1 bone, 1 bone, 1 bone, 1 hollow_mask, 1 bone, 1 candle, 1 candle] actualInventory=[16 bread, 1 iron_sword, 2 candle, 1 hollow_mask, 4 bone]
+WILD275_NATIVE CHAPEL_NATIVE_REOPEN_EMPTY pos=BlockPos{x=-2062, y=88, z=-4553} hollowMask=true
+WILD275_NATIVE CRYPT_NATIVE_STEP index=25 position=(-2059.5, 88.15, -4550.5) target=BlockPos{x=-2060, y=89, z=-4551} hp=19.413332
+WILD275_NATIVE CRYPT_NATIVE_NATIVE_LADDER actualClimb=true y=88.15
+WILD275_NATIVE CRYPT_NATIVE_NATIVE_LADDER actualClimb=true y=90.75000000000003
+WILD275_NATIVE CRYPT_NATIVE_STEP index=39 position=(-2051.0499999999997, 94.0, -4551.5) target=BlockPos{x=-2051, y=94, z=-4552} hp=18.493332
+WILD275_NATIVE CRYPT_NATIVE_ROUTE_END reason=nativeChapelRoundTrip loot=true hollowMask=true seed=735 hp=18.493332 pos=BlockPos{x=-2050, y=94, z=-4553} index=42 error=3.6379232959404817E-13
+WILD275_NATIVE COMPLETE_FOR_STOP
+[01:42:34] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[01:42:34] [Server thread/INFO] [minecraft/MinecraftServer]: Saving players
+[01:42:34] [Server thread/INFO] [minecraft/MinecraftServer]: Saving worlds
+[01:42:38] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Wild275Synthetic]'/minecraft:overworld
+[01:42:44] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Wild275Synthetic]'/minecraft:the_nether
+[01:42:44] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Wild275Synthetic]'/minecraft:the_end
+[01:42:44] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Wild275Synthetic]'/riftstrata:far_rift
+EXIT 0
+LOG_SHA b43a345cde0b33cec9be184ebdd39f4815f675236fabf4ef91b14742bc5c67f0

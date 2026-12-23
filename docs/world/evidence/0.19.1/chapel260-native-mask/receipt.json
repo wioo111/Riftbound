@@ -1,0 +1,63 @@
+{
+  "scope": "natural saved 735 settlement, controlled native survival walk; no blind human/client claim",
+  "mods": {
+    "NEVER-SHIP-chapel-loot260-v1.jar": "6ac9d2838a58deafbbbf115405ee664e364f3ae76a1bf43ed9bc208955895e44",
+    "riftstrata-0.19.1-candidate-complete.jar": "07a71bb5f3f1050e5a4b13d45b7ff35d4d509ad5ee8cc9c5f0f6d177459e8b56"
+  },
+  "rawSHA": "b43a345cde0b33cec9be184ebdd39f4815f675236fabf4ef91b14742bc5c67f0",
+  "terminalSHA": "396991b77d00c940740b53b82eae8c5fdc125db1d9c21c55392e4590202f7817",
+  "originalCache": {
+    "pos": [
+      -2062,
+      88,
+      -4553
+    ],
+    "LootTable": "riftstrata:chests/wilderness/chapel",
+    "LootTableSeed": 6113095031447151318
+  },
+  "actualSavedBox": {
+    "keepPacked": 0,
+    "x": -2062,
+    "y": 88,
+    "Items": [],
+    "z": -4553,
+    "id": "minecraft:barrel"
+  },
+  "actualSavedChunkStatus": "minecraft:full",
+  "actualPlayerPos": [
+    -2049.5,
+    94.0,
+    -4552.5
+  ],
+  "actualPlayerHP": 18.493331909179688,
+  "playerNBT_SHA": "edb6c603c84105decf0c7c0168b3a45ff2eaaf627fe667a11bca8a9f0cdf5e31",
+  "actualSavedMaskedInventory": [
+    {
+      "Slot": 7,
+      "id": "riftstrata:hollow_mask",
+      "Count": 1
+    }
+  ],
+  "movement": {
+    "warmSteps": 42,
+    "start": [
+      -2050,
+      94,
+      -4554
+    ],
+    "return": [
+      -2050,
+      94,
+      -4553
+    ],
+    "oneBlockFromOriginSafeStreet": true
+  },
+  "dims": [
+    "DIM-1",
+    "DIM1",
+    "Wild275Synthetic",
+    "far_rift"
+  ],
+  "exit0": true,
+  "noRefill": true
+}
