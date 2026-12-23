@@ -1,0 +1,2 @@
+{'tracked': 1546, 'regenerated': 1546, 'categories': Counter({'png_idat_encoding_only': 89, 'json_serialization_only': 12}), 'compared_to_pinned_complete_jar': 101}
+identical filtered PNG streams: 89

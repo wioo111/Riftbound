@@ -1,0 +1,5 @@
+PASS archaeology(raw) == raw
+PASS retarget_crypt(raw) == raw
+PASS both orders are raw-byte identical
+raw sha256 682a8d760f7cfeb2bba1891263f7ef50dd44c8630fe1ba34a3dacbaca09d7f66
+19 entire resources match pre-fix ecdead6e, full pipeline and exact12042 JAR, compressed bytes included.
