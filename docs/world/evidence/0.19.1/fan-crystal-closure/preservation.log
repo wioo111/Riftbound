@@ -1,0 +1,32 @@
+{
+  "policy_sequences": 243,
+  "target": {
+    "chunk": [
+      -5,
+      26
+    ],
+    "floorY": -28,
+    "rot": 3,
+    "attempt": 1,
+    "odd": true,
+    "light_states": [
+      "minecraft:air",
+      "minecraft:air"
+    ],
+    "stage7_note": "after-decoration only",
+    "floor_reject": 0,
+    "anchor_reject": 2,
+    "shell_reject": 0,
+    "fallback": true
+  },
+  "raw_cold_counts": {
+    "rng_eligible_full": 38,
+    "complete_post_decoration_mouth_candidates": 35,
+    "odd_post_decoration_mouth_candidates": 13,
+    "eligible_full_with_any_mouth": 19,
+    "cold_legacy_light_only_candidates": 1,
+    "cold_legacy_light_only_in_first_3_probes_clear_structure": 1,
+    "chunks_with_saved_structure_references": 3
+  },
+  "scope": "actual cold counterfactual and code invariants, not current candidate native generation"
+}

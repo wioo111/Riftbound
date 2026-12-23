@@ -1,0 +1,24 @@
+{
+  "exit": 0,
+  "eof": true,
+  "closed": [
+    [
+      -5,
+      26,
+      -5,
+      26
+    ]
+  ],
+  "snapshots": [
+    {
+      "outcome": "QA_FAN_ROUTE_PASS steps=108 trueMap=true return=true anchor=BlockPos{x=-69, y=-27, z=424}"
+    }
+  ],
+  "failure": null,
+  "index": [
+    "QA_FAN_ROUTE_PASS steps=108 trueMap=true return=true anchor=BlockPos{x=-69, y=-27, z=424}"
+  ],
+  "dims": 4,
+  "jar": "7a3d732455d097b1777ff84b9c3d4bff62d71a8b75e2f3feb8d14736e4b61189",
+  "raw_sha": "70b3dd63d134b3444e37945b9c2f2cce1c4439ecce7bf5280cd628d7683b627b"
+}

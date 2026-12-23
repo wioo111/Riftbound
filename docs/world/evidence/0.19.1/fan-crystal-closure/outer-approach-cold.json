@@ -1,0 +1,101 @@
+{
+  "rows": [
+    {
+      "world_feet": [
+        -68,
+        -27,
+        424
+      ],
+      "floor_feet_head": [
+        "minecraft:deepslate",
+        "minecraft:air",
+        "minecraft:air"
+      ]
+    },
+    {
+      "world_feet": [
+        -67,
+        -27,
+        424
+      ],
+      "floor_feet_head": [
+        "minecraft:deepslate",
+        "minecraft:air",
+        "minecraft:air"
+      ]
+    },
+    {
+      "world_feet": [
+        -66,
+        -27,
+        424
+      ],
+      "floor_feet_head": [
+        "minecraft:deepslate",
+        "minecraft:air",
+        "minecraft:air"
+      ]
+    },
+    {
+      "world_feet": [
+        -65,
+        -27,
+        424
+      ],
+      "floor_feet_head": [
+        "minecraft:air",
+        "minecraft:air",
+        "minecraft:air"
+      ]
+    },
+    {
+      "world_feet": [
+        -68,
+        -27,
+        423
+      ],
+      "floor_feet_head": [
+        "minecraft:deepslate",
+        "minecraft:air",
+        "minecraft:air"
+      ]
+    },
+    {
+      "world_feet": [
+        -67,
+        -27,
+        423
+      ],
+      "floor_feet_head": [
+        "minecraft:deepslate",
+        "minecraft:air",
+        "minecraft:air"
+      ]
+    },
+    {
+      "world_feet": [
+        -66,
+        -27,
+        423
+      ],
+      "floor_feet_head": [
+        "minecraft:deepslate",
+        "minecraft:air",
+        "minecraft:air"
+      ]
+    },
+    {
+      "world_feet": [
+        -65,
+        -27,
+        423
+      ],
+      "floor_feet_head": [
+        "minecraft:air",
+        "minecraft:air",
+        "minecraft:air"
+      ]
+    }
+  ],
+  "scope": "actual cold unmodified exterior beyond prior dry mouth, not generated fan"
+}

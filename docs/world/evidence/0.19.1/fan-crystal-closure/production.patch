@@ -1,0 +1,91 @@
+--- a/src/main/java/dev/riftstrata/world/landforms/CaveLandform.java
++++ b/src/main/java/dev/riftstrata/world/landforms/CaveLandform.java
+@@ -34,6 +34,7 @@
+ 
+     private static final int CRYSTAL_MIN_Y = -45, CRYSTAL_MAX_Y = 17;
+     private static final int MAX_FULL_MASK_TRIALS = 3;
++    private static final int MASK_REJECTED = 0, MASK_ORIGINAL = 1, MASK_LEGACY_LIGHT_AIR = 2;
+ 
+     @Override
+     public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> ctx) {
+@@ -55,6 +56,9 @@
+         int first = ctx.random().nextInt(4), height = hi - lo + 1, tried = 0;
+         // The normal placement stream provides a random starting Y, and only a
+         // bounded, local mouth probe searches the rest of its existing height band.
++        BlockPos fallbackBase = null;
++        int fallbackFacing = 0;
++        candidateSearch:
+         for (int dy = 0; dy < height; dy++) {
+             var base = new BlockPos(cx, lo + (originalY - lo + dy) % height, cz);
+             for (int i = 0; i < 4; i++) {
+@@ -62,11 +66,18 @@
+                 if (!hasMouth(level, base, facing)
+                         || !validHost(level, at(base, facing, 8, 2, 6))
+                         || !validHost(level, at(base, facing, 8, 1, 12))) continue;
+-                if (++tried > MAX_FULL_MASK_TRIALS) return false;
+-                if (maskFits(level, base, facing)) return build(level, base, facing);
++                if (++tried > MAX_FULL_MASK_TRIALS) break candidateSearch;
++                int gate = maskFit(level, base, facing);
++                if (gate == MASK_ORIGINAL) return build(level, base, facing);
++                if (gate == MASK_LEGACY_LIGHT_AIR && fallbackBase == null) {
++                    fallbackBase = base;
++                    fallbackFacing = facing;
++                }
+             }
+         }
+-        return false;
++        // The historical solid-center-light route retains precedence throughout the original
++        // three probes. Only after it fails may a fully guarded dry cavity use the side-rib lights.
++        return fallbackBase != null && build(level, fallbackBase, fallbackFacing);
+     }
+ 
+     private static BlockPos at(BlockPos base, int facing, int x, int y, int z) {
+@@ -104,13 +115,14 @@
+         return s.getFluidState().isEmpty() && (s.isAir() || s.is(BlockTags.BASE_STONE_OVERWORLD));
+     }
+ 
+-    private boolean maskFits(WorldGenLevel level, BlockPos base, int facing) {
++    private int maskFit(WorldGenLevel level, BlockPos base, int facing) {
+         // Protect the terrain actually changed and the direct fluid-facing boundary.
+         // Remote corners of the old rectangular envelope are no longer sampled.
++        boolean legacyLightAir = false;
+         for (int x = 1; x <= 14; x++) for (int z = 1; z <= 12; z++) {
+             boolean chamberFloor = x >= 2 && x <= 13 && z >= 2 && z <= 10;
+             boolean throatFloor = x >= 7 && x <= 8 && z == 11;
+-            if ((chamberFloor || throatFloor) && !rock(level, at(base, facing, x, 0, z))) return false;
++            if ((chamberFloor || throatFloor) && !rock(level, at(base, facing, x, 0, z))) return MASK_REJECTED;
+             for (int y = 1; y <= 6; y++) {
+                 boolean cut = cavity(x, y, z);
+                 if (!cut && !cavity(x - 1, y, z) && !cavity(x + 1, y, z)
+@@ -120,18 +132,27 @@
+                 // Keep supported crystal and light anchor positions safe to replace, not freestanding additions in a fissure.
+                 boolean crystal = (x == 3 || x == 12) && (z == 3 || z == 6 || z == 9) && y <= 2;
+                 boolean light = x == 8 && y == 4 && (z == 4 || z == 9);
+-                if (crystal || light ? !rock(level, p) : !dryStoneOrAir(level, p)) return false;
++                if (light) {
++                    // Modern crystal rooms clear these old light cells. The optional lake still
++                    // places its light here and continues to require original rock as before.
++                    var cell = level.getBlockState(p);
++                    if (!cell.getFluidState().isEmpty()) return MASK_REJECTED;
++                    if (!cell.is(BlockTags.BASE_STONE_OVERWORLD)) {
++                        if (lake || !cell.isAir()) return MASK_REJECTED;
++                        legacyLightAir = true;
++                    }
++                } else if (crystal ? !rock(level, p) : !dryStoneOrAir(level, p)) return MASK_REJECTED;
+             }
+         }
+-        if (!lake) return true;
++        if (!lake) return legacyLightAir ? MASK_LEGACY_LIGHT_AIR : MASK_ORIGINAL;
+         for (int x = 4; x <= 11; x++) for (int z = 3; z <= 9; z++) {
+             if (!basin(x, z) && !basin(x - 1, z) && !basin(x + 1, z)
+                     && !basin(x, z - 1) && !basin(x, z + 1)) continue;
+             // Lowered sources need an intact bottom and all horizontal retaining sides,
+             // including the cut beneath the walkable calcite exit step.
+-            for (int y = -3; y <= 0; y++) if (!rock(level, at(base, facing, x, y, z))) return false;
++            for (int y = -3; y <= 0; y++) if (!rock(level, at(base, facing, x, y, z))) return MASK_REJECTED;
+         }
+-        return true;
++        return MASK_ORIGINAL;
+     }
+ 
+     private static boolean hasMouth(WorldGenLevel level, BlockPos base, int facing) {

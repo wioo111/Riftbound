@@ -1,0 +1,45 @@
+{
+  "exit": 0,
+  "eof": true,
+  "closed": [
+    [
+      7,
+      23,
+      13,
+      29
+    ],
+    [
+      -10,
+      23,
+      -4,
+      29
+    ]
+  ],
+  "snapshots": [
+    {
+      "bounds": [
+        7,
+        23,
+        13,
+        29
+      ],
+      "new_full": 49
+    },
+    {
+      "bounds": [
+        -10,
+        23,
+        -4,
+        29
+      ],
+      "new_full": 49
+    }
+  ],
+  "failure": null,
+  "index": [
+    "QA_FAN_NATIVE_INDEX seed=2029 step=7 index=5"
+  ],
+  "dims": 4,
+  "jar": "1ee90ec5f548d75aacbd95d83f50d70f6eb7b1e8015a15704d5fd7518ba3cf86",
+  "raw_sha": "29b99496f53954dcad600136c807ba49eb22c4b1917105a0a6c1d683103cee1e"
+}
