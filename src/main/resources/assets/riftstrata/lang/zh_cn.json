@@ -611,7 +611,7 @@
   "item.riftstrata.silverlight_arrow.detail": "对敌对灵体加40%伤害，最多加3点。",
   "item.riftstrata.armor_piercing_arrow": "穿甲箭",
   "item.riftstrata.armor_piercing_arrow.hint": "在护甲上撕开一道缺口。",
-  "item.riftstrata.armor_piercing_arrow.detail": "抵消至多四分之一的护甲减伤，且不超过箭伤上限。",
+  "item.riftstrata.armor_piercing_arrow.detail": "最多补回护甲减免伤害的25%。\n护甲结算前，箭伤最多增加40%，上限4点。",
   "item.riftstrata.ringing_arrow": "鸣响箭",
   "item.riftstrata.ringing_arrow.hint": "箭落响铃，引开循声怪。",
   "item.riftstrata.ringing_arrow.detail": "每支箭只在首次击中时响铃，声源在落点。",
