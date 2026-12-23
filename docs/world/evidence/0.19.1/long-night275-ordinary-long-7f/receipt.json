@@ -1,0 +1,151 @@
+{
+  "product_sha": "7f941ac9f1a79910f5a7f04822ba8858ac601f226b0353c4cf74e17bd60aaa28",
+  "mapped_sha": "bab2aaec6fd3f3434bc05f0a57fd5615a48b1e1b80dcb3be746fe46a5f585322",
+  "fixture_sha": "5b69623bbc1660eb1ff7d70ca6d20bf03c313914ddb21d8b6d306d0bf6094bda",
+  "runtime": "qa-wildlife-20261223/pure-ordinary275/runtime-20261223-063223",
+  "raw_sha": "7df32e74cda78019f8bc8be15e78477e070be4429ea5add00e1b6392aadd4f5b",
+  "terminal_sha": "217de0c578100847a739323355ffde7379dacf1ee304713f565417f9374525ae",
+  "seed": 12001,
+  "proof": {
+    "actual_path_steps": 198,
+    "actual_path_end": "WILD275_NATIVE ORDINARY_PATH_WITNESS index=197 target=BlockPos{x=-3642, y=72, z=-1808} actual=(-3641.5, 72.0, -1807.5) biome=dark_forest health=12.813333",
+    "net_path_distance": 140.41723540933285,
+    "actual_accumulated_path_distance": 216.19897848798465,
+    "actual_defensive_hits": 19,
+    "actual_defensive_kills": 5,
+    "placement_callbacks": [
+      "WILD275_NATIVE PURE_PLACEMENT_RESULT type=wendigo nativeMutable=true pos=MutableBlockPos{x=-3748, y=79, z=-1732} pass=false habitat=true biome=dark_forest sky=true block=0",
+      "WILD275_NATIVE PURE_PLACEMENT_RESULT type=wraith nativeMutable=true pos=MutableBlockPos{x=-3738, y=83, z=-1776} pass=false habitat=true biome=dark_forest sky=true block=0"
+    ],
+    "strict_actual_new_target_uuids": 0,
+    "summary": "WILD275_NATIVE SUMMARY reason=synthetic player died phaseCount=1 naturalJoined={} attackTargets=[] hit=[] placementChecks={wendigo=1, wraith=1} predicatePassed={} finalize={} joins={} pathIndex=198 pathTotal=198 maxNet=140.41723540933285 defenseHits=19 defenseKills=5",
+    "progress": [
+      {
+        "elapsed": 100,
+        "cap": 23,
+        "raw": "WILD275_NATIVE PROGRESS phase=forest elapsed=100 nativeDayTime=12740 night=true connected=1 loaded=3391 mobcapState={MONSTER=>23, AXOLOTLS=>2, UNDERGROUND_WATER_CREATURE=>5, WATER_AMBIENT=>12, CREATURE=>85, AMBIENT=>16} seen=[] hits=[] placement={} positive={}"
+      },
+      {
+        "elapsed": 200,
+        "cap": 37,
+        "raw": "WILD275_NATIVE PROGRESS phase=forest elapsed=200 nativeDayTime=12840 night=true connected=1 loaded=3423 mobcapState={MONSTER=>37, AXOLOTLS=>5, UNDERGROUND_WATER_CREATURE=>5, WATER_AMBIENT=>21, CREATURE=>91, AMBIENT=>16} seen=[] hits=[] placement={wendigo=1} positive={}"
+      },
+      {
+        "elapsed": 300,
+        "cap": 60,
+        "raw": "WILD275_NATIVE PROGRESS phase=forest elapsed=300 nativeDayTime=12940 night=true connected=1 loaded=3503 mobcapState={MONSTER=>60, AXOLOTLS=>5, UNDERGROUND_WATER_CREATURE=>5, WATER_AMBIENT=>21, CREATURE=>106, AMBIENT=>16} seen=[] hits=[] placement={wendigo=1, wraith=1} positive={}"
+      },
+      {
+        "elapsed": 400,
+        "cap": 70,
+        "raw": "WILD275_NATIVE PROGRESS phase=forest elapsed=400 nativeDayTime=13040 night=true connected=1 loaded=3541 mobcapState={MONSTER=>70, AXOLOTLS=>5, UNDERGROUND_WATER_CREATURE=>5, WATER_AMBIENT=>19, CREATURE=>106, AMBIENT=>16} seen=[] hits=[] placement={wendigo=1, wraith=1} positive={}"
+      },
+      {
+        "elapsed": 500,
+        "cap": 70,
+        "raw": "WILD275_NATIVE PROGRESS phase=forest elapsed=500 nativeDayTime=13140 night=true connected=1 loaded=3578 mobcapState={MONSTER=>70, AXOLOTLS=>5, UNDERGROUND_WATER_CREATURE=>5, WATER_AMBIENT=>14, CREATURE=>111, AMBIENT=>15} seen=[] hits=[] placement={wendigo=1, wraith=1} positive={}"
+      },
+      {
+        "elapsed": 600,
+        "cap": 70,
+        "raw": "WILD275_NATIVE PROGRESS phase=forest elapsed=600 nativeDayTime=13240 night=true connected=1 loaded=3576 mobcapState={MONSTER=>70, AXOLOTLS=>5, UNDERGROUND_WATER_CREATURE=>5, WATER_AMBIENT=>10, CREATURE=>111, AMBIENT=>15} seen=[] hits=[] placement={wendigo=1, wraith=1} positive={}"
+      },
+      {
+        "elapsed": 700,
+        "cap": 70,
+        "raw": "WILD275_NATIVE PROGRESS phase=forest elapsed=700 nativeDayTime=13340 night=true connected=1 loaded=3578 mobcapState={AMBIENT=>15, AXOLOTLS=>5, UNDERGROUND_WATER_CREATURE=>5, CREATURE=>113, MONSTER=>70} seen=[] hits=[] placement={wendigo=1, wraith=1} positive={}"
+      },
+      {
+        "elapsed": 800,
+        "cap": 69,
+        "raw": "WILD275_NATIVE PROGRESS phase=forest elapsed=800 nativeDayTime=13440 night=true connected=1 loaded=3578 mobcapState={AMBIENT=>15, AXOLOTLS=>5, UNDERGROUND_WATER_CREATURE=>5, WATER_AMBIENT=>3, CREATURE=>113, MONSTER=>69} seen=[] hits=[] placement={wendigo=1, wraith=1} positive={}"
+      },
+      {
+        "elapsed": 900,
+        "cap": 71,
+        "raw": "WILD275_NATIVE PROGRESS phase=forest elapsed=900 nativeDayTime=13540 night=true connected=1 loaded=3578 mobcapState={MONSTER=>71, AXOLOTLS=>6, UNDERGROUND_WATER_CREATURE=>5, WATER_AMBIENT=>3, CREATURE=>109, AMBIENT=>18} seen=[] hits=[] placement={wendigo=1, wraith=1} positive={}"
+      },
+      {
+        "elapsed": 1000,
+        "cap": 70,
+        "raw": "WILD275_NATIVE PROGRESS phase=forest elapsed=1000 nativeDayTime=13640 night=true connected=1 loaded=3578 mobcapState={MONSTER=>70, AXOLOTLS=>6, WATER_CREATURE=>6, UNDERGROUND_WATER_CREATURE=>5, WATER_AMBIENT=>3, CREATURE=>109, AMBIENT=>17} seen=[] hits=[] placement={wendigo=1, wraith=1} positive={}"
+      },
+      {
+        "elapsed": 1100,
+        "cap": 70,
+        "raw": "WILD275_NATIVE PROGRESS phase=forest elapsed=1100 nativeDayTime=13740 night=true connected=1 loaded=3578 mobcapState={MONSTER=>70, AXOLOTLS=>6, WATER_CREATURE=>6, UNDERGROUND_WATER_CREATURE=>5, WATER_AMBIENT=>3, CREATURE=>109, AMBIENT=>16} seen=[] hits=[] placement={wendigo=1, wraith=1} positive={}"
+      },
+      {
+        "elapsed": 1200,
+        "cap": 73,
+        "raw": "WILD275_NATIVE PROGRESS phase=forest elapsed=1200 nativeDayTime=13840 night=true connected=1 loaded=3578 mobcapState={MONSTER=>73, AXOLOTLS=>5, WATER_CREATURE=>6, UNDERGROUND_WATER_CREATURE=>5, WATER_AMBIENT=>3, CREATURE=>111, AMBIENT=>16} seen=[] hits=[] placement={wendigo=1, wraith=1} positive={}"
+      },
+      {
+        "elapsed": 1300,
+        "cap": 69,
+        "raw": "WILD275_NATIVE PROGRESS phase=forest elapsed=1300 nativeDayTime=13940 night=true connected=1 loaded=3577 mobcapState={MONSTER=>69, AXOLOTLS=>5, WATER_CREATURE=>6, UNDERGROUND_WATER_CREATURE=>5, WATER_AMBIENT=>1, CREATURE=>108, AMBIENT=>15} seen=[] hits=[] placement={wendigo=1, wraith=1} positive={}"
+      },
+      {
+        "elapsed": 1400,
+        "cap": 72,
+        "raw": "WILD275_NATIVE PROGRESS phase=forest elapsed=1400 nativeDayTime=14040 night=true connected=1 loaded=3578 mobcapState={MONSTER=>72, AXOLOTLS=>5, WATER_AMBIENT=>1, UNDERGROUND_WATER_CREATURE=>5, WATER_CREATURE=>6, CREATURE=>108, AMBIENT=>16} seen=[] hits=[] placement={wendigo=1, wraith=1} positive={}"
+      },
+      {
+        "elapsed": 1500,
+        "cap": 70,
+        "raw": "WILD275_NATIVE PROGRESS phase=forest elapsed=1500 nativeDayTime=14140 night=true connected=1 loaded=3578 mobcapState={MONSTER=>70, AXOLOTLS=>5, UNDERGROUND_WATER_CREATURE=>5, WATER_CREATURE=>6, CREATURE=>112, AMBIENT=>16} seen=[] hits=[] placement={wendigo=1, wraith=1} positive={}"
+      },
+      {
+        "elapsed": 1600,
+        "cap": 70,
+        "raw": "WILD275_NATIVE PROGRESS phase=forest elapsed=1600 nativeDayTime=14240 night=true connected=1 loaded=3578 mobcapState={MONSTER=>70, AXOLOTLS=>5, WATER_AMBIENT=>6, UNDERGROUND_WATER_CREATURE=>5, WATER_CREATURE=>6, CREATURE=>112, AMBIENT=>15} seen=[] hits=[] placement={wendigo=1, wraith=1} positive={}"
+      },
+      {
+        "elapsed": 1700,
+        "cap": 71,
+        "raw": "WILD275_NATIVE PROGRESS phase=forest elapsed=1700 nativeDayTime=14340 night=true connected=1 loaded=3578 mobcapState={MONSTER=>71, AXOLOTLS=>5, WATER_AMBIENT=>15, UNDERGROUND_WATER_CREATURE=>5, WATER_CREATURE=>8, CREATURE=>108, AMBIENT=>16} seen=[] hits=[] placement={wendigo=1, wraith=1} positive={}"
+      },
+      {
+        "elapsed": 1800,
+        "cap": 70,
+        "raw": "WILD275_NATIVE PROGRESS phase=forest elapsed=1800 nativeDayTime=14440 night=true connected=1 loaded=3578 mobcapState={MONSTER=>70, AXOLOTLS=>5, WATER_AMBIENT=>20, UNDERGROUND_WATER_CREATURE=>5, WATER_CREATURE=>8, CREATURE=>108, AMBIENT=>16} seen=[] hits=[] placement={wendigo=1, wraith=1} positive={}"
+      },
+      {
+        "elapsed": 1900,
+        "cap": 71,
+        "raw": "WILD275_NATIVE PROGRESS phase=forest elapsed=1900 nativeDayTime=14540 night=true connected=1 loaded=3578 mobcapState={MONSTER=>71, AXOLOTLS=>5, WATER_AMBIENT=>20, UNDERGROUND_WATER_CREATURE=>5, WATER_CREATURE=>8, CREATURE=>108, AMBIENT=>16} seen=[] hits=[] placement={wendigo=1, wraith=1} positive={}"
+      },
+      {
+        "elapsed": 2000,
+        "cap": 70,
+        "raw": "WILD275_NATIVE PROGRESS phase=forest elapsed=2000 nativeDayTime=14640 night=true connected=1 loaded=3578 mobcapState={MONSTER=>70, AXOLOTLS=>5, WATER_AMBIENT=>20, UNDERGROUND_WATER_CREATURE=>5, WATER_CREATURE=>8, CREATURE=>108, AMBIENT=>16} seen=[] hits=[] placement={wendigo=1, wraith=1} positive={}"
+      }
+    ],
+    "death": "[06:35:32] [Server thread/INFO] [minecraft/MinecraftServer]: Wild275Observer was shot by Skeleton",
+    "death_elapsed_bounds": [
+      2000,
+      2064
+    ],
+    "final_cold_player_uuid": "5156830f-eba1-3ff3-8db8-692bd708b66e",
+    "cold_playerNBT_sha": "df3c13adc149e2b4f1e01f0b7bd1810a7dac699183abbf38d2daace6447ed8c1",
+    "cold_player_health": 0.0,
+    "cold_player_inventory": [],
+    "cold_player_pos": [
+      -3634.300000011921,
+      72.0,
+      -1813.7820201167744
+    ],
+    "cold_player_food": 17,
+    "cold_last_death": {
+      "pos": [
+        -3635,
+        72,
+        -1814
+      ],
+      "dimension": "minecraft:overworld"
+    },
+    "saved_daytime": 14704,
+    "actual_four_dims_exit0_and_original_tree_unchanged": true
+  },
+  "scope": "Original generated natural dark forest; one controlled initial player position and initial dusk; real vanilla time and cap thereafter. 198 actual native collision/path samples, no cap adjustments/mass clearing, defensive strikes only on actual autonomously targeting vanilla mobs. All placement callback shapes observed. Both real target habitat checks passed but full vanilla predicate rejected. Player death before 3000 maximum; no natural positive, no claim production defect. No retry or cold re-login."
+}
