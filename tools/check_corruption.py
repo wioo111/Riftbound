@@ -4,6 +4,9 @@ import argparse
 import zipfile
 import gzip
 import json
+import tempfile
+from pathlib import Path
+from crafts_stonework_veins import STONES, overlay
 from generate_corruption import ASSETS, DATA, CULT, CRIMSON, NEST_DEPTH, corruption, crimson, crimson_deep
 
 AIR = {"minecraft:air", "minecraft:ladder", "minecraft:redstone_torch",
@@ -50,6 +53,27 @@ def flood(layout, start):
 def near(reached, p):
     x, y, z = p
     return any(abs(x-a) + abs(z-c) <= 2 and abs(y-b) <= 1 for a,b,c in reached)
+
+
+def check_authored_template(path, layout):
+    """Recreate the precise upstream layout plus the approved bounded #283 vein layer.
+    Compare complete decompressed NBT bytes, not platform-dependent GZIP encodings.
+    All original bounds, palette, positions, entities and block data remain checked.
+    """
+    relative = path.relative_to(DATA / "structures").with_suffix("").as_posix()
+    overlays = [(stone, hosts, positions)
+                for (pattern, variants), (stone, hosts, positions) in STONES.items()
+                if relative in {pattern.format(variant) for variant in variants}]
+    assert len(overlays) <= 1, relative
+    with tempfile.TemporaryDirectory(prefix="riftstrata-corruption-check-") as tmp:
+        expected = Path(tmp) / path.name
+        expected.write_bytes(layout.encode())
+        if overlays:
+            stone, hosts, positions = overlays[0]
+            overlay(expected, stone, hosts, positions, False)
+            # The actual production template must already contain exactly those registered blocks.
+            overlay(path, stone, hosts, positions, True)
+        assert gzip.decompress(path.read_bytes()) == gzip.decompress(expected.read_bytes()), path
 
 
 def check_seal_models(vanilla_jar=None):
@@ -100,7 +124,7 @@ def checks():
         for variant in range(2):
             g = factory(variant)
             b=DATA/"structures/world/corruption"/f"{pool}_{variant}.nbt"
-            assert b.read_bytes() == g.encode()
+            check_authored_template(b, g)
             assert gzip.decompress(b.read_bytes())[:3] == b"\x0a\0\0"
             assert all(0<=n<lim for pos in g.blocks for n,lim in zip(pos,g.size))
             ids=[b[0] for b in g.blocks.values()]
@@ -125,7 +149,7 @@ def check_deep_nests():
     for variant in range(2):
         g=crimson_deep(variant)
         actual=DATA/"structures/world/corruption"/f"nest_deep_{variant}.nbt"
-        assert actual.read_bytes()==g.encode(), actual
+        check_authored_template(actual, g)
         assert len(g.blocks)<9500,len(g.blocks)
         for start in ((14,21+NEST_DEPTH,4),(20,21+NEST_DEPTH,25)):
             reachable=flood(g,start)
