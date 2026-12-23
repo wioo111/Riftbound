@@ -1,0 +1,26 @@
+PIN 7504f7fe19d8858cc70d8f6c0cad4f69af429774e8e202f1670cb16864a319fb 172d8649f7883b881d585b020da48408abeb4637846ea1158f0840c9edffa7d8
+WALLPORTAL_NATURAL_OVERWORLD_PLATFORM BlockPos{x=-1927, y=63, z=-281} no modified ground, starting inventory fixed 14 obsidian 6 removable cobble and flint
+WALLPORTAL_PLACED cobblestone BlockPos{x=-1926, y=63, z=-276} actualFrom=(-1924.5, 63.0, -275.5) before=6 after=5
+WALLPORTAL_PLACED cobblestone BlockPos{x=-1926, y=63, z=-277} actualFrom=(-1924.5, 63.0, -275.5) before=5 after=4
+WALLPORTAL_PLACED cobblestone BlockPos{x=-1926, y=63, z=-278} actualFrom=(-1924.5, 63.0, -276.46000000000015) before=4 after=3
+WALLPORTAL_PLACED cobblestone BlockPos{x=-1926, y=64, z=-277} actualFrom=(-1924.5, 63.0, -276.46000000000015) before=3 after=2
+WALLPORTAL_PLACED cobblestone BlockPos{x=-1926, y=64, z=-278} actualFrom=(-1924.5, 63.0, -276.46000000000015) before=2 after=1
+WALLPORTAL_PLACED cobblestone BlockPos{x=-1926, y=65, z=-278} actualFrom=(-1922.5807682579725, 64.02, -276.4998734515698) before=1 after=0
+WALLPORTAL_PLACED obsidian BlockPos{x=-1927, y=63, z=-281} actualFrom=(-1923.4625895666952, 63.0, -277.49837663609395) before=14 after=13
+WALLPORTAL_PLACED obsidian BlockPos{x=-1926, y=63, z=-281} actualFrom=(-1923.4625895666952, 63.0, -277.49837663609395) before=13 after=12
+WALLPORTAL_PLACED obsidian BlockPos{x=-1925, y=63, z=-281} actualFrom=(-1923.4625895666952, 63.0, -277.49837663609395) before=12 after=11
+WALLPORTAL_PLACED obsidian BlockPos{x=-1924, y=63, z=-281} actualFrom=(-1923.4625895666952, 63.0, -277.49837663609395) before=11 after=10
+WALLPORTAL_PLACED obsidian BlockPos{x=-1927, y=64, z=-281} actualFrom=(-1923.4625895666952, 63.0, -277.49837663609395) before=10 after=9
+WALLPORTAL_PLACED obsidian BlockPos{x=-1924, y=64, z=-281} actualFrom=(-1923.4625895666952, 63.0, -277.49837663609395) before=9 after=8
+WALLPORTAL_PLACED obsidian BlockPos{x=-1927, y=65, z=-281} actualFrom=(-1922.5392804989294, 64.02, -278.4983361103266) before=8 after=7
+WALLPORTAL_PLACED obsidian BlockPos{x=-1924, y=65, z=-281} actualFrom=(-1922.5392804989294, 64.02, -278.4983361103266) before=7 after=6
+WALLPORTAL_PLACED obsidian BlockPos{x=-1927, y=66, z=-281} actualFrom=(-1925.5, 65.02, -276.46000000000015) before=6 after=5
+WALLPORTAL_PLACED obsidian BlockPos{x=-1924, y=66, z=-281} actualFrom=(-1925.5, 65.02, -276.46000000000015) before=5 after=4
+WALLPORTAL_PLACED obsidian BlockPos{x=-1927, y=67, z=-281} actualFrom=(-1925.5, 66.02, -277.4200000000003) before=4 after=3
+WALLPORTAL_PLACED obsidian BlockPos{x=-1926, y=67, z=-281} actualFrom=(-1925.5, 66.02, -277.4200000000003) before=3 after=2
+WALLPORTAL_PLACED obsidian BlockPos{x=-1925, y=67, z=-281} actualFrom=(-1924.5001218514333, 63.0, -277.420830199215) before=2 after=1
+WALLPORTAL_PLACED obsidian BlockPos{x=-1924, y=67, z=-281} actualFrom=(-1923.5431156272346, 63.0, -277.4965869602649) before=1 after=0
+WALLPORTAL_IGNITED original vanilla Overworld door=BlockPos{x=-1926, y=64, z=-281} material 14/6 paid actual
+WALLPORTAL_NETHER_ARRIVAL same=79797900-0000-4000-8000-000000018961 actual=(-251.46474318508854, 66.02, -40.5) realPortal=BlockPos{x=-252, y=66, z=-41} predicted ideal was (-237,32,-32), no imposed destination
+WALLPORTAL_END HOLD java.lang.IllegalStateException: actual generated portal cannot reach exact natural shore via loaded dry route
+TERMINAL {'passed': False, 'rc': 0, 'eof': True, 'dimensions': ['minecraft:overworld', 'minecraft:the_end', 'minecraft:the_nether', 'riftstrata:far_rift']}

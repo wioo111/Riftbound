@@ -1,0 +1,6 @@
+PIN 7504f7fe19d8858cc70d8f6c0cad4f69af429774e8e202f1670cb16864a319fb 452efb28fdd4efda6af41ec83c1831aab3112a69059e5d0dd9912e079df8d6fc
+WALLPORTAL_NATURAL_OVERWORLD_PLATFORM BlockPos{x=-1927, y=63, z=-281} no modified ground, starting inventory fixed 14 obsidian 6 removable cobble and flint
+WALLPORTAL_PLACED cobblestone BlockPos{x=-1926, y=63, z=-276} actualFrom=(-1924.5, 63.0, -275.5) before=6 after=5
+WALLPORTAL_PLACED cobblestone BlockPos{x=-1926, y=63, z=-277} actualFrom=(-1924.5, 63.0, -275.5) before=5 after=4
+WALLPORTAL_END HOLD java.lang.IllegalStateException: bounding native placement line of sight missing at BlockPos{x=-1926, y=63, z=-278} actual (-1924.5, 63.0, -276.46000000000015)
+TERMINAL {'passed': False, 'rc': 0, 'eof': True, 'dimensions': ['minecraft:overworld', 'minecraft:the_end', 'minecraft:the_nether', 'riftstrata:far_rift']}
