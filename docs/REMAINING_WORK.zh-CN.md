@@ -49,7 +49,9 @@
 
 - [#278](https://github.com/wioo111/Riftstrata/issues/278)：自然新旧制图、流浪商人真实15绿宝石+指南针限售、无图/毁入口撤售、双人原版交易竞争、连续敲钟与原版袭击、村民安全集合及铁傀儡13格追击限制、天然地图可见走到入口均有实际证据。追加f973同UUID天然制图师真实血月整夜至次日WORK，原版24纸实扣换1绿宝石；48df原版空失落村0活居民，玩家真实原钟敲响统计+1、明确受控虚灵逃离40刻，冷存档原钟/零村民/统计仍在。两次正式服四维/零票/EOF/exit0。证据分包与适用边界完整列明，保留最终整体回归。[原文逐项闭环](world/evidence/0.19.1/village278-empty-bell/full-contract.zh-CN.md)；[R7复工实测](world/evidence/0.19.1/village278-native-work/README.zh-CN.md)。
 
-## 现有未完成验收 / 开发工单（32）
+- [#52](https://github.com/wioo111/Riftstrata/issues/52)：同距离原生武器33场、盾牌6对照，十Boss×五演员170断言；当前统一候选新角色真实主副手持杖蓝星、初始满蓝背包隐藏、四次5点耗蓝、实际空蓝差5点拒绝、晶体真实消耗与40上限、比率1/2与饥饿条不重叠，冷存档40、再进双蓝星、四维保存/正常退出及此前实际死亡重生。已验证当前出场动作/范围/时机/更强效果的因果闸门，历史五次原始记录缺失，不编造逐场原因。[原生武器对照](world/evidence/0.19.1/weapon52-equal-distance/paired-receipt.md)；[出场响应](world/evidence/0.19.1/arrival-response-native-52/README.zh-CN.md)；[真实HUD](world/evidence/0.19.1/gui-478aa3/README.zh-CN.md)。保留统一回归及 #65/#253 残余视觉、碰撞、性能。
+
+## 现有未完成验收 / 开发工单（31）
 
 逐项以原正文为验收合同。此表是仍须继续完成的工作。原 #283 完成结项，#19–21 的未验收要求归并入 #36/#35/#33。
 
@@ -63,7 +65,6 @@
 | [#49](https://github.com/wioo111/Riftstrata/issues/49) | v0.16.0 A｜地下生态 · 腐化与猩红四种普通生物 | 地下、海洋、遗迹相关生物的三种子行为及全路线，按原文逐条验收。 |
 | [#50](https://github.com/wioo111/Riftstrata/issues/50) | v0.16.0 B｜深海生态 · 发光水母、潜鲨与沉船寄居蟹 | 地下、海洋、遗迹相关生物的三种子行为及全路线，按原文逐条验收。 |
 | [#51](https://github.com/wioo111/Riftstrata/issues/51) | v0.16.0 C｜远古探险 · 三类铁路遗址与两种遗迹生物 | 地下、海洋、遗迹相关生物的三种子行为及全路线，按原文逐条验收。 |
-| [#52](https://github.com/wioo111/Riftstrata/issues/52) | v0.16.0 D｜战斗手感 · 现有武器、魔力显示与命中反馈 | 蓝星、武器、原版对照。 |
 | [#53](https://github.com/wioo111/Riftstrata/issues/53) | v0.16.0 E｜生存引导与发布验收 · 新手路线、旧档、性能和单包 | 同#34及全量真人引导。 |
 | [#59](https://github.com/wioo111/Riftstrata/issues/59) | v0.17｜异象降临 · 五种可跳过的世界事件 | 五事件普通触发、全生命周期。 |
 | [#60](https://github.com/wioo111/Riftstrata/issues/60) | v0.18｜失落地牢 · 六类可自由探索的大型建筑 | 六地牢跨种子及完整路线；沉没宫殿 seed2029 天然入口修复，原生铁装无药往返及实物奖励已验证。 |

@@ -26,3 +26,22 @@
 [22:35:49] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: RiftstrataQA lost connection: 连接中断
 [22:35:49] [Server thread/INFO] [minecraft/MinecraftServer]: RiftstrataQA退出了游戏
 [22:35:51] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+[22:37:07] [Server thread/INFO] [minecraft/PlayerList]: RiftstrataQA[local:E:f6322d16] logged in with entity id 1654 at (349.5, 64.0, -534.5)
+[22:37:07] [Server thread/INFO] [minecraft/MinecraftServer]: RiftstrataQA加入了游戏
+[22:37:07] [Render thread/WARN] [minecraft/ClientPacketListener]: Ignoring chat session from RiftstrataQA due to missing Services public key
+[22:38:47] [Server thread/INFO] [minecraft/IntegratedServer]: Saving and pausing game...
+[22:39:49] [Server thread/INFO] [minecraft/MinecraftServer]: RiftstrataQA取得了进度[手中的星光]
+[22:39:49] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] RiftstrataQA取得了进度[手中的星光]
+[22:39:52] [Server thread/INFO] [minecraft/IntegratedServer]: Saving and pausing game...
+[22:40:46] [Server thread/INFO] [minecraft/IntegratedServer]: Saving and pausing game...
+[22:41:06] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: RiftstrataQA lost connection: 连接中断
+[22:41:06] [Server thread/INFO] [minecraft/MinecraftServer]: RiftstrataQA退出了游戏
+[22:41:11] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+[22:42:04] [Server thread/INFO] [minecraft/PlayerList]: RiftstrataQA[local:E:123d8b33] logged in with entity id 2366 at (348.42724892248987, 64.0, -534.5)
+[22:42:04] [Server thread/INFO] [minecraft/MinecraftServer]: RiftstrataQA加入了游戏
+[22:42:05] [Render thread/WARN] [minecraft/ClientPacketListener]: Ignoring chat session from RiftstrataQA due to missing Services public key
+[22:42:24] [Server thread/INFO] [minecraft/IntegratedServer]: Saving and pausing game...
+[22:42:25] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: RiftstrataQA lost connection: 连接中断
+[22:42:25] [Server thread/INFO] [minecraft/MinecraftServer]: RiftstrataQA退出了游戏
+[22:42:26] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+[22:42:53] [Render thread/INFO] [minecraft/Minecraft]: Stopping!
