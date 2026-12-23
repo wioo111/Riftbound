@@ -1,0 +1,439 @@
+{
+  "expansion_prison": {
+    "old_ground_nodes": 301,
+    "new_ground_nodes": 289,
+    "room_floor_cells": 6,
+    "room_cells": [
+      [
+        3,
+        2
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        4,
+        2
+      ],
+      [
+        4,
+        3
+      ],
+      [
+        5,
+        2
+      ],
+      [
+        5,
+        3
+      ]
+    ],
+    "doors": [
+      [
+        2,
+        2
+      ],
+      [
+        6,
+        3
+      ]
+    ],
+    "protected_routes": [
+      [
+        3,
+        17
+      ],
+      [
+        4,
+        10
+      ],
+      [
+        9,
+        9
+      ],
+      [
+        9,
+        21
+      ]
+    ],
+    "no_old_passable_space_isolated": true,
+    "distinct_room_enclosure_cells": 58,
+    "sha256": "8eb5bb6c50b33fd19d0988fb960ea2c4898d89d51e3a13904f04e842a0818e7f",
+    "size": [
+      19,
+      10,
+      23
+    ],
+    "changed_cells": 58
+  },
+  "library_courtyard": {
+    "old_ground_nodes": 303,
+    "new_ground_nodes": 291,
+    "room_floor_cells": 6,
+    "room_cells": [
+      [
+        6,
+        2
+      ],
+      [
+        6,
+        3
+      ],
+      [
+        7,
+        2
+      ],
+      [
+        7,
+        3
+      ],
+      [
+        8,
+        2
+      ],
+      [
+        8,
+        3
+      ]
+    ],
+    "doors": [
+      [
+        5,
+        2
+      ],
+      [
+        9,
+        3
+      ]
+    ],
+    "protected_routes": [
+      [
+        3,
+        17
+      ],
+      [
+        4,
+        10
+      ],
+      [
+        9,
+        9
+      ],
+      [
+        10,
+        17
+      ],
+      [
+        16,
+        20
+      ]
+    ],
+    "no_old_passable_space_isolated": true,
+    "distinct_room_enclosure_cells": 58,
+    "sha256": "28c63c082ce975d5ad27c77cd914b45f7263436e719fc0fc68502e5d3d21adbf",
+    "size": [
+      19,
+      8,
+      23
+    ],
+    "changed_cells": 58
+  },
+  "expansion_mine": {
+    "old_ground_nodes": 341,
+    "new_ground_nodes": 327,
+    "room_floor_cells": 9,
+    "room_cells": [
+      [
+        3,
+        7
+      ],
+      [
+        3,
+        8
+      ],
+      [
+        3,
+        9
+      ],
+      [
+        4,
+        7
+      ],
+      [
+        4,
+        8
+      ],
+      [
+        4,
+        9
+      ],
+      [
+        5,
+        7
+      ],
+      [
+        5,
+        8
+      ],
+      [
+        5,
+        9
+      ]
+    ],
+    "doors": [
+      [
+        4,
+        6
+      ],
+      [
+        6,
+        8
+      ]
+    ],
+    "protected_routes": [
+      [
+        3,
+        16
+      ],
+      [
+        8,
+        21
+      ],
+      [
+        13,
+        5
+      ],
+      [
+        13,
+        17
+      ],
+      [
+        16,
+        8
+      ],
+      [
+        16,
+        12
+      ]
+    ],
+    "no_old_passable_space_isolated": true,
+    "distinct_room_enclosure_cells": 69,
+    "sha256": "f37c75e5ae33f815e1ccdd9b821ec93dcb301d0e3f72659ffa9eac3c324c1ac2",
+    "size": [
+      19,
+      12,
+      23
+    ],
+    "changed_cells": 69
+  },
+  "expansion_corrupt_altar": {
+    "old_ground_nodes": 340,
+    "new_ground_nodes": 326,
+    "room_floor_cells": 9,
+    "room_cells": [
+      [
+        3,
+        11
+      ],
+      [
+        3,
+        12
+      ],
+      [
+        3,
+        13
+      ],
+      [
+        4,
+        11
+      ],
+      [
+        4,
+        12
+      ],
+      [
+        4,
+        13
+      ],
+      [
+        5,
+        11
+      ],
+      [
+        5,
+        12
+      ],
+      [
+        5,
+        13
+      ]
+    ],
+    "doors": [
+      [
+        4,
+        10
+      ],
+      [
+        6,
+        12
+      ]
+    ],
+    "protected_routes": [
+      [
+        3,
+        17
+      ],
+      [
+        5,
+        6
+      ],
+      [
+        13,
+        15
+      ],
+      [
+        4,
+        15
+      ],
+      [
+        7,
+        19
+      ]
+    ],
+    "no_old_passable_space_isolated": true,
+    "distinct_room_enclosure_cells": 69,
+    "sha256": "35e5c17749980cb7819912638ae60c62d6401c01018d274d298cb674fcd0321d",
+    "size": [
+      19,
+      17,
+      23
+    ],
+    "changed_cells": 69
+  },
+  "expansion_sunken_palace": {
+    "old_swim_nodes": 2863,
+    "new_swim_nodes": 2751,
+    "room_two_high_cells": 36,
+    "room_floor_cells": 12,
+    "doors": [
+      [
+        4,
+        1,
+        10
+      ],
+      [
+        6,
+        1,
+        13
+      ]
+    ],
+    "protected_routes": [
+      [
+        13,
+        3,
+        0
+      ],
+      [
+        3,
+        4,
+        6
+      ],
+      [
+        14,
+        4,
+        13
+      ],
+      [
+        9,
+        6,
+        18
+      ],
+      [
+        3,
+        1,
+        17
+      ]
+    ],
+    "old_air_pockets_same": true,
+    "no_old_passable_space_isolated": true,
+    "sha256": "6533ce6c77ec02dab19b7e59b2c2885a4b399aed6a2d24e54b5509d22d6a8f29",
+    "size": [
+      19,
+      12,
+      23
+    ],
+    "changed_cells": 98
+  },
+  "micro_ice_temple": {
+    "old_ground_nodes": 14,
+    "new_ground_nodes": 14,
+    "room_floor_cells": 6,
+    "new_actual_walkable_floor": [
+      [
+        9,
+        2
+      ]
+    ],
+    "door": [
+      7,
+      3
+    ],
+    "protected_routes": [
+      [
+        8,
+        3
+      ],
+      [
+        7,
+        2
+      ],
+      [
+        7,
+        3
+      ],
+      [
+        9,
+        3
+      ],
+      [
+        9,
+        1
+      ]
+    ],
+    "room_cells": [
+      [
+        8,
+        3
+      ],
+      [
+        8,
+        4
+      ],
+      [
+        9,
+        1
+      ],
+      [
+        9,
+        2
+      ],
+      [
+        9,
+        3
+      ],
+      [
+        9,
+        4
+      ]
+    ],
+    "only_new_partition_cell_removed": true,
+    "sha256": "ce4f4a33172e26e18e403c5f06eb2a2be89626437b11e12e32be4abfca2e3509",
+    "size": [
+      11,
+      6,
+      6
+    ],
+    "changed_cells": 4
+  }
+}

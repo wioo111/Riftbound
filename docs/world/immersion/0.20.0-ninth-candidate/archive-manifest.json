@@ -1,0 +1,10 @@
+{
+  "exact-package-static.log": {
+    "original_sha256": "2a485c53e6dd61a8a57ee2fa962cfcce7e755409ef374b516b630617a6c9e51e",
+    "archived_sha256": "504be6bcb88ee0c44344eeab9efb62d07ca709d03d64fdbdad039721ffed06e1"
+  },
+  "moon-check.log": {
+    "original_sha256": "3a25a84be6434db60127bab7f4ad6d93dffff32fe37b4202a6cfcb41c6aab66d",
+    "archived_sha256": "3a25a84be6434db60127bab7f4ad6d93dffff32fe37b4202a6cfcb41c6aab66d"
+  }
+}

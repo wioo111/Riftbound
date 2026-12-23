@@ -1,0 +1,8 @@
+# Ninth private 0.20.0 candidate
+
+Exact clean production source caf7105a6e40a6e154425d055ad7ee61a5ca2fdbfd1463cf3ec617eb68d404d2, complete SHA ce374b504b803f0b6d2376bfd5453fa8c06104da65f141db2a0ffb7f6ea024f4, 9,111,736 bytes, 709 compiled classes and 1795 production resources. Full Java17 clean build and remapping. Exact eighth and ninth archive have all 2509 same entry names. 2495 entries byte-identical; only 8 wayfinding classes and 6 arm1 structure templates changed. Other models, animations, gameplay, loot tables and resources identical. New complete actual deterministic resource regeneration/offline check, progression, journal, all35 creature rigs, existing Far Rift, Wilderness/Long Night, rock and court pose, six-shell hermit and 201 Moon assertions/20 Moon resources exit0. No private QA mod in package.
+
+* #68 small genuinely distinct interior rooms added in six existing arm1 variants. Original arm0 exact bytes retained; extents, original rewards/BE/entity data, routes and existing IDs remain. Controlled path graph and vertical collision checks archived; actual native StructureTemplate placement and player-size openings pending.
+* #271 telescope can persist actual confirmed Far Rift structure area without loading distant chunks, separate from entrance/map trades; only actual valid root witness and same dimension, revalidate currently loaded roots and preserve unknown/unloaded, eight per target / 96 total with entrances prioritized. Real native directory post-reload tests pending; no claim of natural tower/target arrangement.
+
+Eighth exact GUI/controlled deer/whale/old-map/miner/taiga/aquatic evidence remains historical for unchanged pieces, not ninth exact runtime. The current candidate is not yet an official release.

@@ -1,0 +1,78 @@
+{
+  "eighth": "a2dec407cf5814a4e160afc833d331888b7ca33ca8be3eff2210774880e9aa7c",
+  "ninth": "ce374b504b803f0b6d2376bfd5453fa8c06104da65f141db2a0ffb7f6ea024f4",
+  "total_zip_entries": 2509,
+  "byte_equal_entries": 2495,
+  "changed": [
+    {
+      "name": "data/riftstrata/structures/ancient/expansion_corrupt_altar_1.nbt",
+      "old": "9aaccf382a8cd95d683afdcc8b989fcff46ad3a340aea4c56282910a16e1f6c5",
+      "new": "35e5c17749980cb7819912638ae60c62d6401c01018d274d298cb674fcd0321d"
+    },
+    {
+      "name": "data/riftstrata/structures/ancient/expansion_mine_1.nbt",
+      "old": "d1a1303681367fd0172007fc662b01e806412bc5ba651b33bd5c2d6ef8d485d0",
+      "new": "f37c75e5ae33f815e1ccdd9b821ec93dcb301d0e3f72659ffa9eac3c324c1ac2"
+    },
+    {
+      "name": "data/riftstrata/structures/ancient/expansion_prison_1.nbt",
+      "old": "ca9da2f62251e02031e8da15a91415a921c83c75f5bcb50a4bf4fe98acdc47ab",
+      "new": "8eb5bb6c50b33fd19d0988fb960ea2c4898d89d51e3a13904f04e842a0818e7f"
+    },
+    {
+      "name": "data/riftstrata/structures/ancient/expansion_sunken_palace_1.nbt",
+      "old": "4e6fdb15b8701328b118eee31c534e5f070c5fb5e44d6164e075501bd072eaf9",
+      "new": "6533ce6c77ec02dab19b7e59b2c2885a4b399aed6a2d24e54b5509d22d6a8f29"
+    },
+    {
+      "name": "data/riftstrata/structures/ancient/library_courtyard_1.nbt",
+      "old": "8b21c83d2f1cc421510bfeec2b56222e7b770402d0127d3ea38ed5ff71b0cb8a",
+      "new": "28c63c082ce975d5ad27c77cd914b45f7263436e719fc0fc68502e5d3d21adbf"
+    },
+    {
+      "name": "data/riftstrata/structures/ancient/micro_ice_temple_1.nbt",
+      "old": "f4431d2e289cc372273d41fd472454758364a08363e9d8df6d6a777916255aca",
+      "new": "ce4f4a33172e26e18e403c5f06eb2a2be89626437b11e12e32be4abfca2e3509"
+    },
+    {
+      "name": "dev/riftstrata/world/farrift/FarRiftWayfinding.class",
+      "old": "348b4cd64afc7ccb636ddac7257d9d78a616ac89339e031ae2c2ca34b9e582c5",
+      "new": "8a9a7888585c331fa3d8c3bc53570010b8ed329c91ea8b69c896be373d81759e"
+    },
+    {
+      "name": "dev/riftstrata/world/wayfinding/Wayfinding$1.class",
+      "old": "0ca49ccb8b9ec41a3f22044439784d30c407f6c6945b417a3b066b777d974d21",
+      "new": "946d5064b060d9ff85fe1caba161a9b4d4fbeb46431c4cbb91f7cbd8368317c1"
+    },
+    {
+      "name": "dev/riftstrata/world/wayfinding/Wayfinding.class",
+      "old": "ac37c28c03716e9220a5a623b7df142e568f6fb69ab029c4fcfae06250387ca8",
+      "new": "a711aa64629503dfaf364268ec3674ee4ccc4e92477f6d562bb0abe9fb6db4bd"
+    },
+    {
+      "name": "dev/riftstrata/world/wayfinding/WayfindingDirectory$Entry.class",
+      "old": "f48f481fd578e379835205b46650fd44f5a9d57799283e8761564e4bc0c6f2fe",
+      "new": "2f95fe7b218a861de7b2422840788e668fc46e6baec060c483d53758d0b1bb1a"
+    },
+    {
+      "name": "dev/riftstrata/world/wayfinding/WayfindingDirectory$RetiredAnchor.class",
+      "old": "237d36d07567812503aace353617eebed9da1fbed19c916bc8e86e8908cf7ce2",
+      "new": "5f3805c3a7fc151f221131d538e3e5026d90b71d5fab38939d2e52041af3f1dc"
+    },
+    {
+      "name": "dev/riftstrata/world/wayfinding/WayfindingDirectory.class",
+      "old": "7ee505f60c297719bf9d274a1bc7f910b2fbd559de6ce60ebc2315e1fd21297a",
+      "new": "459cf6335b217325f2cbedc4ca75d0294ab974a8df2ca8ae1addb4924510f430"
+    },
+    {
+      "name": "dev/riftstrata/world/wayfinding/WayfindingTargets$Journey.class",
+      "old": "f4bf18dcd02e9cb46cbc3a9a51fcc95c00f081c3cd7649034c51bfd51b7cd8c0",
+      "new": "9199f8b13b7e77e9bf80215e41ead7101b08728c9fa732d9a157bea16e2cfa1c"
+    },
+    {
+      "name": "dev/riftstrata/world/wayfinding/WayfindingTargets.class",
+      "old": "3dc2efc7215a29efd5007b360835dbc2419c51282b7fc23e966691ad14e2854e",
+      "new": "24aac43abcf88f292bcb3e75ffd4e6e6aec57c95d682954ca100186557bc7de4"
+    }
+  ]
+}
