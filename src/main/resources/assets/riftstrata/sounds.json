@@ -158,25 +158,37 @@
   "wild.silent_miner.hurt": {
     "subtitle": "subtitles.riftstrata.wild.silent_miner.hurt",
     "sounds": [
-      "riftstrata:wild/silent_miner/hurt"
+      {
+        "name": "riftstrata:wild/silent_miner/hurt",
+        "attenuation_distance": 16
+      }
     ]
   },
   "wild.silent_miner.death": {
     "subtitle": "subtitles.riftstrata.wild.silent_miner.death",
     "sounds": [
-      "riftstrata:wild/silent_miner/death"
+      {
+        "name": "riftstrata:wild/silent_miner/death",
+        "attenuation_distance": 16
+      }
     ]
   },
   "wild.silent_miner.alert": {
     "subtitle": "subtitles.riftstrata.wild.silent_miner.alert",
     "sounds": [
-      "riftstrata:wild/silent_miner/alert"
+      {
+        "name": "riftstrata:wild/silent_miner/alert",
+        "attenuation_distance": 16
+      }
     ]
   },
   "wild.silent_miner.action": {
     "subtitle": "subtitles.riftstrata.wild.silent_miner.action",
     "sounds": [
-      "riftstrata:wild/silent_miner/action"
+      {
+        "name": "riftstrata:wild/silent_miner/action",
+        "attenuation_distance": 16
+      }
     ]
   },
   "wild.bell_keeper.hurt": {

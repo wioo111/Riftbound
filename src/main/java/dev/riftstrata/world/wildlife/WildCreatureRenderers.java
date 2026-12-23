@@ -20,7 +20,7 @@ public final class WildCreatureRenderers {
     @SubscribeEvent public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
         LongNightCreatures.ALL.forEach((id, ref) ->
                 event.registerEntityRenderer(ref.get(), ctx -> new Renderer<>(ctx, id, .34F)));
-        event.registerEntityRenderer(WildCreatures.SILENT_MINER.get(), ctx -> new Renderer<>(ctx, "silent_miner", 0.31F));
+        event.registerEntityRenderer(WildCreatures.SILENT_MINER.get(), SilentMinerRenderer::new);
         event.registerEntityRenderer(WildCreatures.BELL_KEEPER.get(), ctx -> new Renderer<>(ctx, "bell_keeper", 0.35F));
         event.registerEntityRenderer(WildCreatures.IRON_MASK_PRISONER.get(), ctx -> new Renderer<>(ctx, "iron_mask_prisoner", 0.35F));
         event.registerEntityRenderer(WildCreatures.ASH_FEATHER_HUNTER.get(), ctx -> new Renderer<>(ctx, "ash_feather_hunter", 0.33F));

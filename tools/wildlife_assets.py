@@ -442,6 +442,9 @@ def generate(with_audio=False):
     from immersion_red_ghost import generate as red_ghost
     red_ghost.generate(); red_ghost.fragments()
     if with_audio: red_ghost.audio()
+    import immersion_silent_miner
+    immersion_silent_miner.miner()
+    if with_audio: immersion_silent_miner.sounds()
     dump(TOOLS / "en_us.json", en)
     dump(TOOLS / "zh_cn.json", zh)
     dump(TOOLS / "sounds.json", sounds)

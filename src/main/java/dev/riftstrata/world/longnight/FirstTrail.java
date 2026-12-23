@@ -32,7 +32,6 @@ import net.minecraftforge.fml.common.Mod;
 /** First useful vanilla contact. No tick listeners, spawn gifts, forced loads or block writes. */
 @Mod.EventBusSubscriber(modid=Riftstrata.ID)
 public final class FirstTrail {
-    private static final ResourceLocation MINER_TAP=site("wild.silent_miner.action");
     private static final String PREFIX="riftstrata.long_night.trail.";
     private static final ResourceLocation MINE=id("mine"), WOOD=id("wood");
     private static final Set<ResourceLocation> MINING_SITES=Set.of(
@@ -60,12 +59,11 @@ public final class FirstTrail {
                     || event.getState().is(BlockTags.IRON_ORES) || event.getState().is(BlockTags.COPPER_ORES))
                 && completeOnce(level,player,MINE)) {
             var miner=level.getEntitiesOfClass(SilentMiner.class,new AABB(p).inflate(20,8,20),
-                m -> m.isAlive() && m.blockPosition().distSqr(p)<=400.0).stream()
+                m -> m.isAlive() && m.workingWall().isPresent() && m.blockPosition().distSqr(p)<=400.0).stream()
                 .min(Comparator.comparingDouble(m -> m.blockPosition().distSqr(p)));
             if (miner.isPresent()) {
-                var tap=ForgeRegistries.SOUND_EVENTS.getValue(MINER_TAP);
-                DirectionCue.point(player,miner.get().blockPosition(),Component.translatable(PREFIX+"miner"),
-                    ParticleTypes.ASH,tap!=null?tap:SoundEvents.STONE_HIT);
+                DirectionCue.point(player,miner.get().workingWall().orElse(miner.get().blockPosition()),
+                    Component.translatable(PREFIX+"miner"),ParticleTypes.ASH);
             } else {
                 giveSiteCue(level,player,p,MINING_SITES,"mine_site","mine_local");
             }

@@ -35,7 +35,9 @@ def overlay_species(base, fragment, *, prefix):
 
 def wild_fragment(filename):
     prefix = "wild.red_clad_ghost." if filename == "sounds.json" else "subtitles.riftstrata.wild.red_clad_ghost."
-    return overlay_species(load(TOOLS/"wildlife"/filename), load(TOOLS/"immersion_red_ghost"/filename), prefix=prefix)
+    result=overlay_species(load(TOOLS/"wildlife"/filename), load(TOOLS/"immersion_red_ghost"/filename), prefix=prefix)
+    prefix="wild.silent_miner." if filename=="sounds.json" else "subtitles.riftstrata.wild.silent_miner."
+    return overlay_species(result,load(TOOLS/"immersion_silent_miner_fragments"/filename),prefix=prefix)
 
 def night_fragment(filename):
     result=load(TOOLS/"long_night_creatures"/filename)

@@ -26,8 +26,8 @@ def check():
     assert names == set(MODELS)
     locale = [load(TOOLS / f"{name}.json") for name in ("en_us", "zh_cn")]
     sounds = load(TOOLS / "sounds.json")
-    assert set(locale[0]) == set(locale[1]) and len(locale[0]) == 50
-    assert len(sounds) == 40
+    assert set(locale[0]) == set(locale[1]) and len(locale[0]) == 52
+    assert len(sounds) == 42
     hashes = set()
     bones_count = 0
     boxes_count = 0
@@ -62,18 +62,24 @@ def check():
                 for curve in bone.values():
                     assert max(map(float, curve)) <= clip["animation_length"]
                     assert all(len(point) == 3 for point in curve.values())
-        for cue in SUBS:
-            entry = sounds[f"wild.{mob}.{cue}"]
-            assert entry["subtitle"] in locale[0] and entry["subtitle"] in locale[1]
+        final_sounds=load(ASSET/"sounds.json")
+        final_locale=[load(ASSET/"lang"/f"{name}.json") for name in ("en_us","zh_cn")]
+        extra={"bell_keeper":{"ring","step"},"red_clad_ghost":{"cloth","appear"}}
+        known=set(SUBS)|extra.get(mob,set())
+        assert {key.rsplit(".",1)[1] for key in final_sounds if key.startswith(f"wild.{mob}.")} == known
+        for cue in known:
+            entry = final_sounds[f"wild.{mob}.{cue}"]
+            assert entry["subtitle"] in final_locale[0] and entry["subtitle"] in final_locale[1]
             path = ASSET / f"sounds/wild/{mob}/{cue}.ogg"
             audio = path.read_bytes()
             assert audio.startswith(b"OggS") and b"vorbis" in audio[:100]
-            assert entry["sounds"] == [f"riftstrata:wild/{mob}/{cue}"]
+            names=[v if isinstance(v,str) else v["name"] for v in entry["sounds"]]
+            assert names == [f"riftstrata:wild/{mob}/{cue}"]
             hashes.add(hashlib.sha256(audio).digest())
         loot = load(DATA / f"loot_tables/entities/{mob}.json")
         assert loot["pools"][0]["entries"][0]["name"].startswith("minecraft:")
         assert loot["pools"][0]["conditions"][0]["condition"] == "minecraft:killed_by_player"
-    assert len(hashes) == 40
+    assert len(hashes) == 44
 
     # Source is reproducible independently of the offline audio encoder version.
     files = sorted({p for mob in MODELS for p in (
@@ -87,14 +93,17 @@ def check():
         script = scratch / "tools" / "wildlife_assets.py"
         script.parent.mkdir()
         shutil.copyfile(ROOT / "tools" / script.name, script)
+        for dep in ("generate_far_rift_creatures.py","rig.py","immersion_silent_miner.py"):
+            shutil.copyfile(ROOT/"tools"/dep,scratch/"tools"/dep)
+        shutil.copytree(ROOT/"tools/immersion_red_ghost",scratch/"tools/immersion_red_ghost")
         for file in files:
             (scratch / file.relative_to(ROOT)).parent.mkdir(parents=True, exist_ok=True)
         subprocess.run([sys.executable, "-B", str(script)], cwd=scratch, check=True)
         for file in files:
             regenerated = scratch / file.relative_to(ROOT)
             assert generation_digest(file) == generation_digest(regenerated), file.relative_to(ROOT)
-    print(f"PASS: 10 entities, {bones_count} bones, {boxes_count} UV cubes, 40 unique Vorbis clips; "
-          "43 regenerated files match JSON bytes (newline-normalized) and decoded PNG pixels/metadata.")
+    print(f"PASS: 10 entities, {bones_count} bones, {boxes_count} UV cubes, 44 unique Vorbis clips; "
+          "43 base regenerated files match JSON bytes (newline-normalized) and decoded PNG pixels/metadata.")
 
 
 if __name__ == "__main__":
