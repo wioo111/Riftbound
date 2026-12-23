@@ -133,24 +133,35 @@ final class MineCaveApronPiece extends StructurePiece {
             trySide(region,supplied,writable);
             return;
         }
-        var removal=new ArrayList<BlockPos>(12);
+        // Trim only complete dry pointed tips inside a single lane; a longer
+        // formation stays entirely untouched. A one-block lane is traversable.
+        if(supplied.getClass()!=ProtoChunk.class || supplied.isOldNoiseGeneration()) return;
+        var removals=List.of(new ArrayList<BlockPos>(6),new ArrayList<BlockPos>(6));
+        int heldLanes=0;
         for(int lane=0;lane<2;lane++) {
+            boolean held=false;
             for(int step=0;step<=3;step++) {
                 var floor=apron.at(lane,step,-1);
                 if(!writable.isInside(floor) || !writable.isInside(floor.above(2))) return;
                 var bearing=region.getBlockState(floor);
                 if(step==0 ? !bearing.is(Blocks.DEEPSLATE_BRICKS) : !CaveMineStructure.naturalSupport(bearing)) return;
                 for(int u=0;u<2;u++) {
-                    var p=apron.at(lane,step,u);
-                    var current=region.getBlockState(p);
+                    var pos=apron.at(lane,step,u);
+                    var current=region.getBlockState(pos);
                     if(!current.getFluidState().isEmpty()) return;
                     if(current.isAir()) continue;
-                    if(step==0 || !current.is(Blocks.DRIPSTONE_BLOCK)) return;
-                    removal.add(p);
+                    if(step==0) return;
+                    if(current.is(Blocks.DRIPSTONE_BLOCK)||safePointTip(region,pos,current,u)) {
+                        removals.get(lane).add(pos);
+                    } else if(current.is(Blocks.POINTED_DRIPSTONE)) {
+                        held=true;
+                    } else return;
                 }
             }
+            if(held) { heldLanes++; removals.get(lane).clear(); }
         }
-        for(var p:List.copyOf(removal)) region.setBlock(p,Blocks.AIR.defaultBlockState(),2);
+        if(heldLanes==2) return;
+        for(var lane:removals) for(var pos:lane) region.setBlock(pos,Blocks.AIR.defaultBlockState(),2);
     }
 
     private void trySide(WorldGenRegion region,net.minecraft.world.level.chunk.ChunkAccess supplied,BoundingBox writable) {
@@ -185,6 +196,13 @@ final class MineCaveApronPiece extends StructurePiece {
         // Preflight all four owned wall cells and all dry route cells before the first write.
         // No changes to the lintel, sill, original routes, or any outside cell.
         for(var p:removable) region.setBlock(p,Blocks.AIR.defaultBlockState(),2);
+    }
+
+    private static boolean safePointTip(WorldGenRegion r,BlockPos p,
+            net.minecraft.world.level.block.state.BlockState state,int up) {
+        if(!state.is(Blocks.POINTED_DRIPSTONE)||!state.getFluidState().isEmpty()) return false;
+        // Do not cut a formation which extends outside the checked two-block slab.
+        return !r.getBlockState(up==0?p.below():p.above()).is(Blocks.POINTED_DRIPSTONE);
     }
 
     private static boolean brick(WorldGenRegion r,BlockPos p) {
