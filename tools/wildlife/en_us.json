@@ -48,5 +48,7 @@
   "subtitles.riftstrata.wild.corpse_dog.hurt": "Corpse Dog recoils",
   "subtitles.riftstrata.wild.corpse_dog.death": "Corpse Dog falls",
   "subtitles.riftstrata.wild.corpse_dog.alert": "Corpse Dog stirs",
-  "subtitles.riftstrata.wild.corpse_dog.action": "Corpse dog sniffs"
+  "subtitles.riftstrata.wild.corpse_dog.action": "Corpse dog sniffs",
+  "subtitles.riftstrata.wild.bell_keeper.step": "Brass lightly knocks",
+  "subtitles.riftstrata.wild.bell_keeper.ring": "Keeper’s warning bell rings"
 }

@@ -1397,5 +1397,7 @@
   "riftstrata.wyrm.focus.dismount": "Dismount before using the focus.",
   "riftstrata.wyrm.focus.submerge": "Put your head underwater first.",
   "riftstrata.wall.shore_face": "Use the tear on top of the lava shore block.",
-  "riftstrata.wild_weapons.deep_well_no_target": "Aim at a small enemy in the open."
+  "riftstrata.wild_weapons.deep_well_no_target": "Aim at a small enemy in the open.",
+  "subtitles.riftstrata.wild.bell_keeper.step": "Brass lightly knocks",
+  "subtitles.riftstrata.wild.bell_keeper.ring": "Keeper’s warning bell rings"
 }
