@@ -311,12 +311,12 @@ public final class CorpseDog extends WildMonster {
             if(level().getGameTime()<nextCheck)return false;
             nextCheck=level().getGameTime()+16;
             other=level().getEntitiesOfClass(BoneStitcher.class,getBoundingBox().inflate(4,2,4),
-                b->b.isAlive()&&distanceToSqr(b)<=16&&hasLineOfSight(b))
+                b->distanceToSqr(b)<=16&&b.threatensCorpseDog(CorpseDog.this)&&hasLineOfSight(b))
                 .stream().min(java.util.Comparator.comparingDouble(CorpseDog.this::distanceToSqr)).orElse(null);
             return other!=null;
         }
         @Override public void start(){until=level().getGameTime()+40;nextPath=0;entityData.set(POSE,FLEE);cue("growl",.65F);}
-        @Override public boolean canContinueToUse(){return other!=null&&other.isAlive()&&hasLineOfSight(other)
+        @Override public boolean canContinueToUse(){return other!=null&&other.threatensCorpseDog(CorpseDog.this)&&hasLineOfSight(other)
             &&distanceToSqr(other)<=36&&level().getGameTime()<until;}
         @Override public boolean requiresUpdateEveryTick(){return true;}
         @Override public void tick(){
