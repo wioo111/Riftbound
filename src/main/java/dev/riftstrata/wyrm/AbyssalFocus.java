@@ -16,13 +16,15 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 
 public final class AbyssalFocus extends Item {
+    public static final int BASE_MANA = 20, COOLDOWN_TICKS = 72;
     AbyssalFocus() { super(new Properties().durability(192).rarity(Rarity.EPIC)); }
 
     @Override public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         var stack=player.getItemInHand(hand);
         if (level.isClientSide) return InteractionResultHolder.success(stack);
-        if (!(player instanceof ServerPlayer user) || user.isPassenger() || !user.isUnderWater())
-            return fail(player,stack);
+        if (!(player instanceof ServerPlayer user)) return InteractionResultHolder.fail(stack);
+        if (user.isPassenger()) return fail(player,stack,"dismount");
+        if (!user.isUnderWater()) return fail(player,stack,"submerge");
         Vec3 dir=user.getLookAngle().normalize();
         // Check already-loaded water, clear blocks and world border before paying any mana.
         for (int i=1;i<=6;i++) {
@@ -30,9 +32,9 @@ public final class AbyssalFocus extends Item {
             var box=user.getBoundingBox().move(shift);
             if (!EidolonWyrm.loaded(level,box) || !level.getWorldBorder().isWithinBounds(box)
                 || !level.noCollision(user,box) || !EidolonWyrm.fullyWet(level,user.position().add(shift),.7))
-                return fail(player,stack);
+                return fail(player,stack,"water");
         }
-        if (!PlayerProgression.cast(user,stack,20,72)) return InteractionResultHolder.fail(stack);
+        if (!PlayerProgression.cast(user,stack,BASE_MANA,COOLDOWN_TICKS)) return InteractionResultHolder.fail(stack);
         user.setDeltaMovement(dir.scale(1.55).add(0,.04,0));
         user.hurtMarked=true;
         stack.hurtAndBreak(1,user,p->p.broadcastBreakEvent(hand));
@@ -43,8 +45,8 @@ public final class AbyssalFocus extends Item {
 
     public int getEnchantmentValue() { return 16; }
 
-    private static InteractionResultHolder<ItemStack> fail(Player player,ItemStack stack) {
-        player.displayClientMessage(Component.translatable("riftstrata.wyrm.focus.water"),true);
+    private static InteractionResultHolder<ItemStack> fail(Player player,ItemStack stack,String cause) {
+        player.displayClientMessage(Component.translatable("riftstrata.wyrm.focus."+cause),true);
         return InteractionResultHolder.fail(stack);
     }
 }

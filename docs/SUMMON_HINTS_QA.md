@@ -187,7 +187,7 @@
 | 键 | 简体中文 | English |
 | --- | --- | --- |
 | riftstrata.sky_whale.summon.busy | 巨鲸已被呼唤、正在战斗，或仍在冷却。 | A Sky Whale encounter is pending, active, or on cooldown. |
-| riftstrata.sky_whale.summon.floor | 站在 7×7 平地中央，地面用末地石或平滑玄武岩。 | Stand in the center of a flat 7×7 area of end stone or smooth basalt. |
+| riftstrata.sky_whale.summon.floor | 站在7×7平地中央：末地石、苔藓块、深板岩圆石或平滑玄武岩。 | Center of flat 7×7: end stone, moss, cobbled deepslate or smooth basalt. |
 | riftstrata.sky_whale.summon.headroom | 清空整个 7×7 平地上方的两格空间。 | Clear two blocks of headroom over the whole 7×7 platform. |
 | riftstrata.sky_whale.summon.interrupted | 巨鲸未能现身。留在原位置十八格内，保持平台和上空畅通。望远镜未消耗。 | The whale could not appear. Stay within eighteen blocks of the original spot and keep the platform and sky clear. Your spyglass was not consumed. |
 | riftstrata.sky_whale.summon.land | 落地站稳，再对着天空使用望远镜。 | Land first, then aim the spyglass at the sky. |

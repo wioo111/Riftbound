@@ -188,8 +188,8 @@
     "Part of the platform is still loading. Wait for the terrain."
   ],
   "riftstrata.sky_whale.summon.floor": [
-    "站在 7×7 平地中央，地面用末地石或平滑玄武岩。",
-    "Stand in the center of a flat 7×7 area of end stone or smooth basalt."
+    "站在7×7平地中央：末地石、苔藓块、深板岩圆石或平滑玄武岩。",
+    "Center of flat 7×7: end stone, moss, cobbled deepslate or smooth basalt."
   ],
   "riftstrata.sky_whale.summon.headroom": [
     "清空整个 7×7 平地上方的两格空间。",
@@ -1290,5 +1290,29 @@
   "riftstrata.abyss.sign.bell_under": [
     "潜至钟底再上浮",
     "Under bell, rise"
+  ],
+  "item.riftstrata.abyssal_focus.hint": [
+    "右键沿水路疾行。",
+    "Use to dash through water."
+  ],
+  "item.riftstrata.abyssal_focus.conditions": [
+    "头部没入水中，离开载具，朝向畅通水路。",
+    "Head underwater, off mounts, facing open water."
+  ],
+  "item.riftstrata.abyssal_focus.cost": [
+    "消耗%s点魔力 · 冷却%s秒",
+    "%s mana · %s s cooldown"
+  ],
+  "riftstrata.wyrm.focus.dismount": [
+    "先离开载具，再用法器。",
+    "Dismount before using the focus."
+  ],
+  "riftstrata.wyrm.focus.submerge": [
+    "把头没入水中，再用法器。",
+    "Put your head underwater first."
+  ],
+  "riftstrata.wyrm.focus.water": [
+    "前方水路不通，换个方向。",
+    "Waterway blocked. Face clear water."
   ]
 }

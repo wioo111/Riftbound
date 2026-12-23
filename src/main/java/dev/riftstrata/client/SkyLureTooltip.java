@@ -1,6 +1,8 @@
 package dev.riftstrata.client;
 
 import dev.riftstrata.Riftstrata;
+import dev.riftstrata.progression.PlayerProgression;
+import dev.riftstrata.wyrm.AbyssalFocus;
 import java.util.List;
 import java.util.Map;
 import net.minecraft.ChatFormatting;
@@ -67,6 +69,18 @@ public final class SkyLureTooltip {
         String item = stack.getItem().getDescriptionId(stack);
         boolean detail = Screen.hasShiftDown();
         var tooltip = event.getToolTip();
+        if (stack.getItem() instanceof AbyssalFocus) {
+            tooltip.add(Component.translatable("item.riftstrata.abyssal_focus.hint").withStyle(ChatFormatting.GRAY));
+            if (detail) {
+                tooltip.add(Component.translatable("item.riftstrata.abyssal_focus.conditions").withStyle(ChatFormatting.GRAY));
+                tooltip.add(Component.translatable("item.riftstrata.abyssal_focus.cost",
+                    PlayerProgression.castCost(stack, AbyssalFocus.BASE_MANA),
+                    Double.toString(AbyssalFocus.COOLDOWN_TICKS / 20.0)).withStyle(ChatFormatting.GRAY));
+            } else {
+                tooltip.add(Component.translatable("riftstrata.tooltip.shift_details").withStyle(ChatFormatting.DARK_GRAY));
+            }
+            return;
+        }
         String itemDetail = ITEM_DETAILS.get(item);
         if (itemDetail != null) {
             tooltip.add(Component.translatable(detail ? itemDetail : "riftstrata.tooltip.shift_details")

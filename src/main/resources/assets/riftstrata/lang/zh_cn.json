@@ -155,7 +155,7 @@
   "riftstrata.wyrm.call.depth": "带上螺号去主世界的深海，再往下潜一些。",
   "riftstrata.wyrm.call.near": "附近已经有一只成年幻海妖龙。",
   "riftstrata.wyrm.call.water": "游到更开阔的深水里，给妖龙留出出现的空间。",
-  "riftstrata.wyrm.focus.water": "需离开载具，面朝畅通的水下通道",
+  "riftstrata.wyrm.focus.water": "前方水路不通，换个方向。",
   "riftstrata.wyrm.kill": "沉寂深渊",
   "riftstrata.wyrm.desc": "在深海击败成年幻海妖龙",
   "item.riftstrata.life_crystal": "生命水晶",
@@ -373,7 +373,7 @@
   "riftstrata.sky_whale.summon.land": "落地站稳，再对着天空使用望远镜。",
   "riftstrata.sky_whale.summon.sky": "头顶要看得到天空。走出洞穴或建筑后重试。",
   "riftstrata.sky_whale.summon.unloaded": "平台还有地形没加载，等它出现再试。",
-  "riftstrata.sky_whale.summon.floor": "站在 7×7 平地中央，地面用末地石或平滑玄武岩。",
+  "riftstrata.sky_whale.summon.floor": "站在7×7平地中央：末地石、苔藓块、深板岩圆石或平滑玄武岩。",
   "riftstrata.sky_whale.summon.headroom": "清空整个 7×7 平地上方的两格空间。",
   "riftstrata.sky_whale.summon.busy": "巨鲸已被呼唤、正在战斗，或仍在冷却。",
   "riftstrata.sky_whale.summon.interrupted": "巨鲸未能现身。留在原位置十八格内，保持平台和上空畅通。望远镜未消耗。",
@@ -1388,5 +1388,10 @@
   "riftstrata.blood_ambience.old_boards": "旧木板在暗处轻响。",
   "subtitles.riftstrata.blood_ambience.empty_bell": "空钟回响",
   "subtitles.riftstrata.blood_ambience.old_boards": "旧木板吱响",
-  "subtitles.riftstrata.blood_ambience.blue_lantern": "蓝灯低鸣"
+  "subtitles.riftstrata.blood_ambience.blue_lantern": "蓝灯低鸣",
+  "item.riftstrata.abyssal_focus.hint": "右键沿水路疾行。",
+  "item.riftstrata.abyssal_focus.conditions": "头部没入水中，离开载具，朝向畅通水路。",
+  "item.riftstrata.abyssal_focus.cost": "消耗%s点魔力 · 冷却%s秒",
+  "riftstrata.wyrm.focus.dismount": "先离开载具，再用法器。",
+  "riftstrata.wyrm.focus.submerge": "把头没入水中，再用法器。"
 }
