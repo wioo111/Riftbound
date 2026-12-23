@@ -83,11 +83,15 @@ for f in sorted((A/'sounds/entity').glob('wreck_hermit_*.ogg')):
 assert len(assets)==7
 templates=[]
 for f in sorted((R/'data/riftstrata/structures/abyss').glob('*.nbt')):
+ if f.name=='trench_living_wreck_pocket.nbt':continue
  exact=subprocess.check_output(['git','show',BASE+':'+str(f)])
  assert exact==f.read_bytes()
  data=gzip.decompress(exact);idcount=data.count(b'riftstrata:wreck_hermit')
  templates.append(dict(name=f.name,sha=sha(f),authored_hermit_entities=idcount))
-assert sum(x['authored_hermit_entities']for x in templates)==2
+assert len(templates)==4 and sum(x['authored_hermit_entities']for x in templates)==2
+# Optional pocket is a replacement of one living layout, never an extra structure or resident.
+pocket=R/'data/riftstrata/structures/abyss/trench_living_wreck_pocket.nbt'
+assert gzip.decompress(pocket.read_bytes()).count(b'riftstrata:wreck_hermit')==1
 f=R/'data/riftstrata/loot_tables/entities/wreck_hermit.json'
 assert f.read_bytes()==subprocess.check_output(['git','show',BASE+':'+str(f)])
 f=Path('src/main/java/dev/riftstrata/world/abyss/AbyssEcology.java')
