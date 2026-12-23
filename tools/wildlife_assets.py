@@ -448,6 +448,10 @@ def generate(with_audio=False):
     import immersion_silent_miner
     immersion_silent_miner.miner()
     if with_audio: immersion_silent_miner.sounds()
+    from immersion_watchman import generate as watchman
+    watchman.generate();watchman.fragments()
+    if with_audio:watchman.audio()
+    import generate_ash_feather_hunter_immersion  # independent authored layer after base assets
     dump(TOOLS / "en_us.json", en)
     dump(TOOLS / "zh_cn.json", zh)
     dump(TOOLS / "sounds.json", sounds)

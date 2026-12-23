@@ -508,10 +508,10 @@
   "subtitles.riftstrata.wild.stele_bearer.alert": "Stele Bearer stirs",
   "subtitles.riftstrata.wild.stele_bearer.action": "Stone plate knocks",
   "entity.riftstrata.lampless_watchman": "Lampless Watchman",
-  "subtitles.riftstrata.wild.lampless_watchman.hurt": "Lampless Watchman recoils",
-  "subtitles.riftstrata.wild.lampless_watchman.death": "Lampless Watchman falls",
-  "subtitles.riftstrata.wild.lampless_watchman.alert": "Lampless Watchman stirs",
-  "subtitles.riftstrata.wild.lampless_watchman.action": "Empty lantern rattles",
+  "subtitles.riftstrata.wild.lampless_watchman.hurt": "Watchman recoils",
+  "subtitles.riftstrata.wild.lampless_watchman.death": "Lantern falls still",
+  "subtitles.riftstrata.wild.lampless_watchman.alert": "Watchman pauses",
+  "subtitles.riftstrata.wild.lampless_watchman.action": "Empty lantern swings",
   "entity.riftstrata.bone_stitcher": "Bone Stitcher",
   "subtitles.riftstrata.wild.bone_stitcher.hurt": "Bone Stitcher recoils",
   "subtitles.riftstrata.wild.bone_stitcher.death": "Bone Stitcher falls",
@@ -1487,5 +1487,10 @@
   "subtitles.riftstrata.crag_burrower_emerge": "Rock breaks through",
   "subtitles.riftstrata.crag_burrower_warn": "Crag burrower readies",
   "subtitles.riftstrata.crag_burrower_hurt": "Crag burrower hurts",
-  "subtitles.riftstrata.crag_burrower_death": "Crag burrower falls"
+  "subtitles.riftstrata.crag_burrower_death": "Crag burrower falls",
+  "subtitles.riftstrata.wild.lampless_watchman.clink": "Empty lantern clinks",
+  "subtitles.riftstrata.wild.lampless_watchman.failure": "Flint scrapes; no flame",
+  "subtitles.riftstrata.wild.ash_feather_hunter.feather": "Feathers rustle",
+  "subtitles.riftstrata.wild.ash_feather_hunter.draw": "Bowstring draws taut",
+  "subtitles.riftstrata.wild.ash_feather_hunter.release": "Bowstring snaps"
 }

@@ -121,6 +121,12 @@ public final class WildCreatureRenderers {
                 int variant = DrownerImmersion.variant(drowner);
                 if (variant > 0) return new ResourceLocation("riftstrata", "textures/entity/drowner_variant_" + variant + ".png");
             }
+            if (mob instanceof AshFeatherHunter) {
+                int v=Math.floorMod(mob.getUUID().hashCode(),3);
+                if(v>0)return new ResourceLocation("riftstrata","textures/entity/ash_feather_hunter_worn"+v+".png");
+            }
+            if (mob instanceof LamplessWatchman watchman && watchman.textureVariant()>0)
+                return new ResourceLocation("riftstrata","textures/entity/lampless_watchman_variant_"+watchman.textureVariant()+".png");
             if (mob instanceof SteleBearer && (mob.getUUID().getLeastSignificantBits()&1L)!=0)
                 return new ResourceLocation("riftstrata","textures/entity/stele_bearer_worn.png");
             if (mob instanceof LongNightBeast.Coffin && (mob.getUUID().getLeastSignificantBits()&1L)!=0)

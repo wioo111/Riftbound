@@ -314,25 +314,37 @@
   "wild.lampless_watchman.hurt": {
     "subtitle": "subtitles.riftstrata.wild.lampless_watchman.hurt",
     "sounds": [
-      "riftstrata:wild/lampless_watchman/hurt"
+      {
+        "name": "riftstrata:wild/lampless_watchman/hurt",
+        "attenuation_distance": 12
+      }
     ]
   },
   "wild.lampless_watchman.death": {
     "subtitle": "subtitles.riftstrata.wild.lampless_watchman.death",
     "sounds": [
-      "riftstrata:wild/lampless_watchman/death"
+      {
+        "name": "riftstrata:wild/lampless_watchman/death",
+        "attenuation_distance": 12
+      }
     ]
   },
   "wild.lampless_watchman.alert": {
     "subtitle": "subtitles.riftstrata.wild.lampless_watchman.alert",
     "sounds": [
-      "riftstrata:wild/lampless_watchman/alert"
+      {
+        "name": "riftstrata:wild/lampless_watchman/alert",
+        "attenuation_distance": 12
+      }
     ]
   },
   "wild.lampless_watchman.action": {
     "subtitle": "subtitles.riftstrata.wild.lampless_watchman.action",
     "sounds": [
-      "riftstrata:wild/lampless_watchman/action"
+      {
+        "name": "riftstrata:wild/lampless_watchman/action",
+        "attenuation_distance": 12
+      }
     ]
   },
   "wild.bone_stitcher.hurt": {
@@ -1383,6 +1395,42 @@
     "subtitle": "subtitles.riftstrata.crag_burrower_death",
     "sounds": [
       "riftstrata:entity/crag_burrower_death"
+    ]
+  },
+  "wild.lampless_watchman.clink": {
+    "subtitle": "subtitles.riftstrata.wild.lampless_watchman.clink",
+    "sounds": [
+      {
+        "name": "riftstrata:wild/lampless_watchman/clink",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "wild.lampless_watchman.failure": {
+    "subtitle": "subtitles.riftstrata.wild.lampless_watchman.failure",
+    "sounds": [
+      {
+        "name": "riftstrata:wild/lampless_watchman/failure",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "wild.ash_feather_hunter.feather": {
+    "subtitle": "subtitles.riftstrata.wild.ash_feather_hunter.feather",
+    "sounds": [
+      "riftstrata:wild/ash_feather_hunter/feather"
+    ]
+  },
+  "wild.ash_feather_hunter.draw": {
+    "subtitle": "subtitles.riftstrata.wild.ash_feather_hunter.draw",
+    "sounds": [
+      "riftstrata:wild/ash_feather_hunter/draw"
+    ]
+  },
+  "wild.ash_feather_hunter.release": {
+    "subtitle": "subtitles.riftstrata.wild.ash_feather_hunter.release",
+    "sounds": [
+      "riftstrata:wild/ash_feather_hunter/release"
     ]
   }
 }

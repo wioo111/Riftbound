@@ -38,6 +38,10 @@ def wild_fragment(filename):
     result=overlay_species(load(TOOLS/"wildlife"/filename), load(TOOLS/"immersion_red_ghost"/filename), prefix=prefix)
     prefix="wild.silent_miner." if filename=="sounds.json" else "subtitles.riftstrata.wild.silent_miner."
     overlay_species(result,load(TOOLS/"immersion_silent_miner_fragments"/filename),prefix=prefix)
+    prefix="wild.lampless_watchman." if filename=="sounds.json" else "subtitles.riftstrata.wild.lampless_watchman."
+    overlay_species(result,load(TOOLS/"immersion_watchman"/filename),prefix=prefix)
+    prefix="wild.ash_feather_hunter." if filename=="sounds.json" else "subtitles.riftstrata.wild.ash_feather_hunter."
+    overlay_species(result,load(ROOT/"art/immersion/ash_feather_hunter"/filename),prefix=prefix)
     for cue,pair in {"drag":("Stone scrapes the ground","石碑拖地"),"chain":("A chain strains","锁链绷紧"),"fall":("A heavy stele falls","巨碑砸地")}.items():
         sound=f"wild.stele_bearer.{cue}";key=f"subtitles.riftstrata.{sound}"
         if filename=="sounds.json":result[sound]={"subtitle":key,"sounds":[f"riftstrata:wild/stele_bearer/{cue}"]}
