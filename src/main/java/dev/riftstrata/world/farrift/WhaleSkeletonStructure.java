@@ -46,12 +46,14 @@ import net.minecraftforge.registries.RegistryObject;
 public final class WhaleSkeletonStructure extends Structure {
     private static final ResourceLocation FOSSIL=new ResourceLocation(Riftstrata.ID,"far_rift/sites/whale_skeleton");
     private static final ResourceLocation COMPACT=FOSSIL.withSuffix("_compact");
+    private static final ResourceLocation FRACTURED=FOSSIL.withSuffix("_fractured");
     private static final ResourceKey<NoiseGeneratorSettings> FAR_RIFT=ResourceKey.create(
         Registries.NOISE_SETTINGS,new ResourceLocation(Riftstrata.ID,"far_rift"));
     private static final ResourceKey<StructureTemplatePool> POOL=ResourceKey.create(Registries.TEMPLATE_POOL,FOSSIL);
     private static final Set<String> BIOMES=Set.of("riftstrata:far_rift_sky_isles","riftstrata:far_rift_void_wastes");
-    private static final Map<BlockPos,String> FIXTURES=outline();
-    private static Map<BlockPos,String> outline(){
+    private static final Map<BlockPos,String> FIXTURES=outline(false);
+    private static final Map<BlockPos,String> FRACTURED_FIXTURES=outline(true);
+    private static Map<BlockPos,String> outline(boolean fractured){
         var map=new java.util.HashMap<BlockPos,String>();
         map.put(new BlockPos(4,1,10),"barrel");
         map.put(new BlockPos(6,1,8),"sea_lantern");
@@ -60,6 +62,10 @@ public final class WhaleSkeletonStructure extends Structure {
             for(int x=5;x<=11;x++)map.put(new BlockPos(x,4,z),"bone_block:x");
         }
         for(int z=6;z<=12;z++)map.put(new BlockPos(8,5,z),"bone_block:z");
+        if(fractured){
+            for(int x=7;x<=9;x++)map.remove(new BlockPos(x,4,7));
+            for(int z=6;z<=8;z++)map.remove(new BlockPos(8,5,z));
+        }
         return Map.copyOf(map);
     }
     static final RandomSpreadStructurePlacement COURT=new RandomSpreadStructurePlacement(22,9,RandomSpreadType.LINEAR,116630107);
@@ -103,10 +109,13 @@ public final class WhaleSkeletonStructure extends Structure {
             return Optional.empty();
         var elem=(SinglePoolElement)root.getElement();
         var encoded=SinglePoolElement.CODEC.encodeStart(RegistryOps.create(NbtOps.INSTANCE,c.registryAccess()),elem).result();
-        if(encoded.isEmpty()||!(encoded.get() instanceof CompoundTag row)||!row.getString("location").equals(COMPACT.toString())
+        if(encoded.isEmpty()||!(encoded.get() instanceof CompoundTag row)
             ||!row.getString("processors").equals("minecraft:empty")||!row.getString("projection").equals("rigid"))return Optional.empty();
-        var template=c.structureTemplateManager().get(COMPACT);
-        if(template.isEmpty()||!authoredFootprint(template.get().save(new CompoundTag())))return Optional.empty();
+        String name=row.getString("location");
+        boolean fractured=FRACTURED.toString().equals(name);
+        if(!fractured&&!COMPACT.toString().equals(name))return Optional.empty();
+        var template=c.structureTemplateManager().get(fractured?FRACTURED:COMPACT);
+        if(template.isEmpty()||!authoredFootprint(template.get().save(new CompoundTag()),fractured))return Optional.empty();
         return Optional.of(new GenerationStub(stub.position(),Either.right(builder)));
     }
 
@@ -166,17 +175,22 @@ public final class WhaleSkeletonStructure extends Structure {
     }
 
     static boolean authoredFootprint(CompoundTag source){
+        return authoredFootprint(source,false);
+    }
+
+    static boolean authoredFootprint(CompoundTag source,boolean fractured){
+        var expectedLayout=fractured?FRACTURED_FIXTURES:FIXTURES;
         if(source.contains("palettes")||!source.getList("entities",Tag.TAG_COMPOUND).isEmpty())return false;
         var palette=source.getList("palette",Tag.TAG_COMPOUND);
         var blocks=source.getList("blocks",Tag.TAG_COMPOUND);
-        if(blocks.size()!=FIXTURES.size())return false;
+        if(blocks.size()!=expectedLayout.size())return false;
         var seen=new HashSet<BlockPos>();
         for(int i=0;i<blocks.size();i++){
             var block=blocks.getCompound(i);var pos=block.getList("pos",Tag.TAG_INT);int state=block.getInt("state");
             if(pos.size()!=3||state<0||state>=palette.size())return false;
             var p=new BlockPos(pos.getInt(0),pos.getInt(1),pos.getInt(2));
             if(!seen.add(p))return false;
-            String expected=FIXTURES.get(p);
+            String expected=expectedLayout.get(p);
             if(expected==null)return false;
             var stateTag=palette.getCompound(state);
             String[] fields=expected.split(":");
@@ -185,7 +199,7 @@ public final class WhaleSkeletonStructure extends Structure {
             if(expected.equals("barrel")){
                 var n=block.getCompound("nbt");
                 if(n.size()!=2||!n.getString("id").equals("minecraft:barrel")
-                    ||(!n.getString("LootTable").equals("minecraft:chests/shipwreck_supply")
+                    ||((fractured||!n.getString("LootTable").equals("minecraft:chests/shipwreck_supply"))
                         &&!n.getString("LootTable").equals("riftstrata:chests/wilderness/whale")))return false;
             }else if(block.contains("nbt"))return false;
         }
