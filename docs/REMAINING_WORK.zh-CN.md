@@ -29,7 +29,9 @@
 
 [补验日志、截图散列](crafts/evidence/0.19.1/closure-supplement/sha256.json)，[当前包真实GUI说明](crafts/evidence/0.19.1/supplement-journal/summary.json)。血肉墙真实冷重启带伤UUID保留已通过，但多种子和客户端完整战斗仍待补。
 
-## 现有未完成验收 / 开发工单（42）
+- [#274](https://github.com/wioo111/Riftstrata/issues/274)：历史C9真实双玩家12600刻自然整夜、峰值6，睡眠跳夜、原版袭击让位及冷重载既有实证。当前真实客户端修复红月透明遮罩，前兆实音RMS1642.798，黎明后0，六阶段日志与同相位图像保留；[客户端补验](world/evidence/0.19.1/gui-supplement-20261223/README.zh-CN.md)。最终统一包回归仍保留。
+
+## 现有未完成验收 / 开发工单（41）
 
 逐项以原正文为验收合同。此表是仍须继续完成的工作。原 #283 完成结项，#19–21 的未验收要求归并入 #36/#35/#33。
 
@@ -51,10 +53,10 @@
 | [#52](https://github.com/wioo111/Riftstrata/issues/52) | v0.16.0 D｜战斗手感 · 现有武器、魔力显示与命中反馈 | 蓝星、武器、原版对照。 |
 | [#53](https://github.com/wioo111/Riftstrata/issues/53) | v0.16.0 E｜生存引导与发布验收 · 新手路线、旧档、性能和单包 | 同#34及全量真人引导。 |
 | [#59](https://github.com/wioo111/Riftstrata/issues/59) | v0.17｜异象降临 · 五种可跳过的世界事件 | 五事件普通触发、全生命周期。 |
-| [#60](https://github.com/wioo111/Riftstrata/issues/60) | v0.18｜失落地牢 · 六类可自由探索的大型建筑 | 六地牢跨种子及完整路线。 |
+| [#60](https://github.com/wioo111/Riftstrata/issues/60) | v0.18｜失落地牢 · 六类可自由探索的大型建筑 | 六地牢跨种子及完整路线；沉没宫殿 seed2029 天然入口修复，原生铁装无药往返及实物奖励已验证。 |
 | [#61](https://github.com/wioo111/Riftstrata/issues/61) | v0.19｜荒野奇观 · 八种局部地貌 | 八地貌全频、流体。 |
 | [#62](https://github.com/wioo111/Riftstrata/issues/62) | v0.20｜裂隙彼岸 · 独立维度与安全双向入口 | 四群系、局部气流、完整往返。 |
-| [#63](https://github.com/wioo111/Riftstrata/issues/63) | v0.21｜星海遗民 · 八种异界生物与五类遗迹 | 八生物、五遗迹逐项。 |
+| [#63](https://github.com/wioo111/Riftstrata/issues/63) | v0.21｜星海遗民 · 八种异界生物与五类遗迹 | 八生物均有原生生成正例（五种普通刷怪，三种加速或新区块），五遗迹和普通浮空鲸生成频率等仍须补齐。 |
 | [#64](https://github.com/wioo111/Riftstrata/issues/64) | v0.22｜异界君王 · 三场原创大型 Boss 战 | 三Boss完整自然战及奖励。 |
 | [#65](https://github.com/wioo111/Riftstrata/issues/65) | v0.23｜战斗革新 · 近战、弹道、施法与大型生物反馈 | 动作及性能。 |
 | [#67](https://github.com/wioo111/Riftstrata/issues/67) | v0.25｜世界的回响 · 局部变化与终局探索 | 世界演化各前后对照。 |
@@ -72,7 +74,6 @@
 | [#271](https://github.com/wioo111/Riftstrata/issues/271) | P0 · 诸界寻踪｜制图师地图、召唤物感应、入口痕迹与跨维返程指引 | 无指令整旅程、所有定位目标。 |
 | [#272](https://github.com/wioo111/Riftstrata/issues/272) | [P0] 长夜无归 A｜原版生存融合 · 开局第一天与第一夜 | 旧档首日无手记、首夜。 |
 | [#273](https://github.com/wioo111/Riftstrata/issues/273) | [P0] 长夜无归 B｜失落村庄 · 三类村庄变体与探索路线 | 地图到村、墓室退出、昼夜居民重载。 |
-| [#274](https://github.com/wioo111/Riftstrata/issues/274) | [P0] 长夜无归 C｜血月重构 · 入夜预兆、围村、野猎与黎明 | 黎明残色残音客户端。 |
 | [#275](https://github.com/wioo111/Riftstrata/issues/275) | [P0] 长夜无归 D｜荒野异种 · 八种生物与原版反制 | 其余五种普通tick自然正例、逐种反制近景。 |
 | [#278](https://github.com/wioo111/Riftstrata/issues/278) | [P1] 长夜无归 G｜村民、村钟、铁傀儡与制图交易 | 流浪商人、多人、次日。 |
 | [#279](https://github.com/wioo111/Riftstrata/issues/279) | [P0] 长夜无归 H｜环境与声音 · 寻路反馈、血月与村庄异响 | 实屏字幕低设置、听辨、性能。 |
