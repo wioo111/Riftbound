@@ -1,0 +1,16 @@
+{
+  "id": "riftstrata:drowner",
+  "uuid": "653e0793-def9-40ec-a067-09590d5c77f0",
+  "position": [
+    -353.5,
+    63.0,
+    1372.5
+  ],
+  "health": 20.0,
+  "chunk": [
+    -23,
+    85
+  ],
+  "region_file": "qa-wildlife-20261223/drowner-shore-fix/runtime-20261223-080943/Wild275Synthetic/entities/r.-1.2.mca",
+  "region_sha": "b6a95d765a32110b3cd04c03950411f417a6e5fc84d892061b3610d9d5026304"
+}

@@ -1,0 +1,70 @@
+{
+  "candidate": "b24535f0ca65caaec3efab5f711bb0225237595ded2ab26d9a2513d015d012b0",
+  "fixture": "397aa116d8efa1d4a3efd6f619b46c921b09eb350f15efc247885257a271a1e9",
+  "runtime": "qa-wildlife-20261223/drowner-shore-fix/runtime-20261223-080943",
+  "raw_sha": "934640de320647942fc851a65fcdf1841ef8c1da5b6588f455e8af0559a08425",
+  "donor_tree": {
+    "files": 297,
+    "sha": "22388b3e7aed9a5e1bb21e2f8a8c33cec548a26124d7889b75d8062bf9b7fd50",
+    "unchanged": true
+  },
+  "world_seed": 948123,
+  "label": "controlled deterministic original random selector; never ordinary random frequency or unassisted natural encounter",
+  "rng": "net.minecraft.world.level.levelgen.LegacyRandomSource",
+  "actual_seed": 62826,
+  "same_class_independent_seed_search": {
+    "offset_matches": 1781,
+    "original_pool_target_matches": 5,
+    "full_monster_light_match": 1,
+    "max_independent_seeds": 1000000
+  },
+  "actual_weighted_pool_total": 617,
+  "target_weight": 2,
+  "direct_spawn_calls": 1,
+  "placement_pass": 1,
+  "native_finalize": 1,
+  "native_join": 1,
+  "matched_uuid": "653e0793-def9-40ec-a067-09590d5c77f0",
+  "position": [
+    -354,
+    63,
+    1372
+  ],
+  "biome": "minecraft:river",
+  "source": "NATURAL",
+  "event_tag": false,
+  "loaded_from_disk": false,
+  "actual_live_lookup": true,
+  "ordinary_no_target_window_reference": "v5-fe32-native-evidence/receipt.json",
+  "attack_target_observed": false,
+  "hit_observed": false,
+  "player_health": 20,
+  "separate_native_behavior_reference": "night275-avoidance-v1/native-117b-evidence/receipt.json",
+  "cold_anvil": {
+    "id": "riftstrata:drowner",
+    "uuid": "653e0793-def9-40ec-a067-09590d5c77f0",
+    "position": [
+      -353.5,
+      63.0,
+      1372.5
+    ],
+    "health": 20.0,
+    "chunk": [
+      -23,
+      85
+    ],
+    "region_file": "qa-wildlife-20261223/drowner-shore-fix/runtime-20261223-080943/Wild275Synthetic/entities/r.-1.2.mca",
+    "region_sha": "b6a95d765a32110b3cd04c03950411f417a6e5fc84d892061b3610d9d5026304"
+  },
+  "process_exit": 0,
+  "dimensions_saved": 4,
+  "files": {
+    "Wild275Observer.java": "a92ed399803affb194d769a1b67329798ee60412dfc05084bb18bd9689985b47",
+    "build-drowner-v6-b245.sh": "efaa944816b8515a965af51da2e380287e8930e4fd4a5df2fc67cff4d70eb0d3",
+    "chain948123-b245-terminal-080941.log": "8d6fdad6a3092a7c3cf32fb48fda9b3ce95680c3c085f076b48eaa6f10442cda",
+    "cold-entity.json": "388680983bd20ca3a4ef4d7ea32e4e2b6daff7afbd7b6634ed5cb0e792d4e9f4",
+    "index-new-shore-v5.json": "ad1b532401f91ecfb788dfbbeef80205e37c8e19f5a07d25421279ef85c39624",
+    "native.log": "934640de320647942fc851a65fcdf1841ef8c1da5b6588f455e8af0559a08425",
+    "run-drowner-v6-b245.py": "4ad00d59d822db8c65f3ab114f37da928401fe84e266b1d2038f570b81098db8"
+  }
+}
