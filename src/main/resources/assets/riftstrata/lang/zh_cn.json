@@ -1393,5 +1393,6 @@
   "item.riftstrata.abyssal_focus.conditions": "头部没入水中，离开载具，朝向畅通水路。",
   "item.riftstrata.abyssal_focus.cost": "消耗%s点魔力 · 冷却%s秒",
   "riftstrata.wyrm.focus.dismount": "先离开载具，再用法器。",
-  "riftstrata.wyrm.focus.submerge": "把头没入水中，再用法器。"
+  "riftstrata.wyrm.focus.submerge": "把头没入水中，再用法器。",
+  "riftstrata.wall.shore_face": "把恶魂之泪用在熔岩岸块的顶面。"
 }

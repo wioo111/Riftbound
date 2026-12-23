@@ -175,6 +175,7 @@
 | riftstrata.wall.shore_lava | 岸块的四个侧面中，至少一面要紧挨熔岩。 | The shore block must touch lava on one of its four sides. |
 | riftstrata.wall.shore_mode | 退出创造模式，再召唤血肉墙。 | Leave Creative mode before summoning the Wall of Flesh. |
 | riftstrata.wall.shore_peaceful | 和平难度下不能召唤血肉墙。 | The Wall of Flesh cannot be summoned on Peaceful. |
+| riftstrata.wall.shore_face | 把恶魂之泪用在熔岩岸块的顶面。 | Use the tear on top of the lava shore block. |
 | riftstrata.wall.shore_stance | 在岸块四格内站稳，再对着顶面使用。 | Stand on solid ground within four blocks and use the tear on top. |
 | riftstrata.wall.shore_unloaded | 岸边还没加载，等地形出现后重试。 | The shoreline is still loading. Wait for the terrain, then retry. |
 | riftstrata.wall.unavailable | 血肉墙未能现身。主手拿好恶魂之泪，站在原岸块四格内，保持熔岩通道畅通。泪未消耗。 | The Wall of Flesh could not appear. Keep the tear in your main hand, stay within four blocks of the original shore, and keep the lava passage clear. The tear was not consumed. |

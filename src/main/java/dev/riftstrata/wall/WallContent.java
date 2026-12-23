@@ -72,12 +72,17 @@ public final class WallContent {
     @SubscribeEvent public static void interact(PlayerInteractEvent.RightClickBlock e) {
         if(e.getHand()!=InteractionHand.MAIN_HAND || !(e.getLevel() instanceof ServerLevel level)
             || !level.dimension().equals(Level.NETHER) || !e.getEntity().isShiftKeyDown()
-            || !e.getItemStack().is(Items.GHAST_TEAR) || e.getFace()!=Direction.UP) return;
+            || !e.getItemStack().is(Items.GHAST_TEAR)) return;
         BlockPos lip=e.getPos();
         BlockState rock=loadedBlock(level,lip);
         Player player=e.getEntity();
+        if(e.getFace()!=Direction.UP) {
+            // Only a recognizable ritual click: crouched main-hand tear on an actual lava lip.
+            if(shoreStone(rock) && lavaSide(level,lip)!=null) hint(player,"shore_face");
+            return;
+        }
         if(rock==null) { hint(player,"shore_unloaded"); return; }
-        if(!(rock.is(Blocks.NETHERRACK) || rock.is(Blocks.BASALT) || rock.is(Blocks.BLACKSTONE))) {
+        if(!shoreStone(rock)) {
             // Magma bordering lava resembles a ritual shore; unrelated blocks stay quiet.
             if(rock.is(Blocks.MAGMA_BLOCK) && lavaSide(level,lip)!=null) hint(player,"shore_block");
             return;
@@ -99,6 +104,9 @@ public final class WallContent {
         var chunk=level.getChunkSource().getChunkNow(p.getX()>>4,p.getZ()>>4);
         return chunk==null ? null : chunk.getBlockState(p);
     }
+    private static boolean shoreStone(BlockState state) {
+        return state!=null && (state.is(Blocks.NETHERRACK) || state.is(Blocks.BASALT) || state.is(Blocks.BLACKSTONE));
+    }
     private static Direction lavaSide(ServerLevel level,BlockPos p) {
         for(Direction d:Direction.Plane.HORIZONTAL){
             BlockState s=loadedBlock(level,p.relative(d));
@@ -114,7 +122,7 @@ public final class WallContent {
     private record Plan(BlockPos spawn,Direction heading){}
     private static Plan plan(ServerLevel level,BlockPos lip) {
         BlockState stone=loadedBlock(level,lip);
-        if(stone==null || !(stone.is(Blocks.NETHERRACK) || stone.is(Blocks.BASALT) || stone.is(Blocks.BLACKSTONE)))return null;
+        if(!shoreStone(stone))return null;
         Direction lava=lavaSide(level,lip);
         if(lava==null)return null;
         Direction heading=lava.getOpposite();

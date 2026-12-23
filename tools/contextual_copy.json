@@ -1314,5 +1314,9 @@
   "riftstrata.wyrm.focus.water": [
     "前方水路不通，换个方向。",
     "Waterway blocked. Face clear water."
+  ],
+  "riftstrata.wall.shore_face": [
+    "把恶魂之泪用在熔岩岸块的顶面。",
+    "Use the tear on top of the lava shore block."
   ]
 }
