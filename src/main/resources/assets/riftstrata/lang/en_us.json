@@ -1479,5 +1479,13 @@
   "subtitles.riftstrata.ruin_scavenger.rattle": "Pottery clinks",
   "subtitles.riftstrata.ruin_scavenger.grip": "Scavenger startles",
   "subtitles.riftstrata.ruin_scavenger.hurt": "Scavenger squeaks",
-  "subtitles.riftstrata.ruin_scavenger.death": "Scavenger falls"
+  "subtitles.riftstrata.ruin_scavenger.death": "Scavenger falls",
+  "subtitles.riftstrata.wild.stele_bearer.drag": "Stone scrapes the ground",
+  "subtitles.riftstrata.wild.stele_bearer.chain": "A chain strains",
+  "subtitles.riftstrata.wild.stele_bearer.fall": "A heavy stele falls",
+  "subtitles.riftstrata.crag_burrower_dig": "Earth scrapes",
+  "subtitles.riftstrata.crag_burrower_emerge": "Rock breaks through",
+  "subtitles.riftstrata.crag_burrower_warn": "Crag burrower readies",
+  "subtitles.riftstrata.crag_burrower_hurt": "Crag burrower hurts",
+  "subtitles.riftstrata.crag_burrower_death": "Crag burrower falls"
 }

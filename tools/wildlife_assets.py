@@ -417,7 +417,10 @@ def generate(with_audio=False):
     en, zh, sounds = {}, {}, {}
     for name, (english, chinese, palette, base, style) in MODELS.items():
         rig = Rig(name, palette)
-        if style in {"acid", "sniff", "pounce"}:
+        if name=="stele_bearer":
+            from immersion import stele_bearer
+            stele_bearer.model()
+        elif style in {"acid", "sniff", "pounce"}:
             beast(rig, style)
             rig.save(1.5, 2.1)
         else:

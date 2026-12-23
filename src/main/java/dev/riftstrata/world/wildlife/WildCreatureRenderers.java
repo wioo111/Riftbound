@@ -96,6 +96,8 @@ public final class WildCreatureRenderers {
                     getBone("vapour_"+i).ifPresent(bone -> bone.setRotY(bone.getRotY()+add));
                 }
             }
+            if (mob instanceof SteleBearer)
+                getBone("chipped_corner").ifPresent(bone->bone.setHidden((mob.getUUID().getLeastSignificantBits()&2L)!=0));
             if (mob instanceof LongNightBeast.Coffin) {
                 long id=mob.getUUID().getLeastSignificantBits();
                 getBone("seal_tip").ifPresent(bone -> bone.setHidden((id&2L)!=0));
@@ -119,6 +121,8 @@ public final class WildCreatureRenderers {
                 int variant = DrownerImmersion.variant(drowner);
                 if (variant > 0) return new ResourceLocation("riftstrata", "textures/entity/drowner_variant_" + variant + ".png");
             }
+            if (mob instanceof SteleBearer && (mob.getUUID().getLeastSignificantBits()&1L)!=0)
+                return new ResourceLocation("riftstrata","textures/entity/stele_bearer_worn.png");
             if (mob instanceof LongNightBeast.Coffin && (mob.getUUID().getLeastSignificantBits()&1L)!=0)
                 return new ResourceLocation("riftstrata","textures/entity/coffin_revenant_ash.png");
             if (mob instanceof LongNightBeast.Shrieker shrieker && ShriekerImmersion.variant(shrieker)>0)

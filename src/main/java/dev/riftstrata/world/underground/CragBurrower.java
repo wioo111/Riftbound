@@ -190,7 +190,7 @@ public final class CragBurrower extends Monster implements GeoEntity {
     /** Real one-layer passage through loaded, dry, continuous soft terrain.
      * No noPhysics switch, no block edits, no wall pass and no damage while buried.
      */
-    static boolean diggable(net.minecraft.world.level.block.state.BlockState state){
+    public static boolean diggable(net.minecraft.world.level.block.state.BlockState state){
         return !state.hasBlockEntity()&&state.getFluidState().isEmpty()&&(state.is(Blocks.DIRT)||state.is(Blocks.COARSE_DIRT)
                 ||state.is(Blocks.ROOTED_DIRT)||state.is(Blocks.PODZOL)||state.is(Blocks.CLAY)
                 ||state.is(Blocks.GRAVEL)||state.is(Blocks.SAND)||state.is(Blocks.RED_SAND)

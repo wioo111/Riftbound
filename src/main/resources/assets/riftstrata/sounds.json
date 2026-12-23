@@ -1336,5 +1336,53 @@
     "sounds": [
       "riftstrata:entity/ruin_scavenger/death"
     ]
+  },
+  "wild.stele_bearer.drag": {
+    "subtitle": "subtitles.riftstrata.wild.stele_bearer.drag",
+    "sounds": [
+      "riftstrata:wild/stele_bearer/drag"
+    ]
+  },
+  "wild.stele_bearer.chain": {
+    "subtitle": "subtitles.riftstrata.wild.stele_bearer.chain",
+    "sounds": [
+      "riftstrata:wild/stele_bearer/chain"
+    ]
+  },
+  "wild.stele_bearer.fall": {
+    "subtitle": "subtitles.riftstrata.wild.stele_bearer.fall",
+    "sounds": [
+      "riftstrata:wild/stele_bearer/fall"
+    ]
+  },
+  "crag_burrower_dig": {
+    "subtitle": "subtitles.riftstrata.crag_burrower_dig",
+    "sounds": [
+      "riftstrata:entity/crag_burrower_dig"
+    ]
+  },
+  "crag_burrower_emerge": {
+    "subtitle": "subtitles.riftstrata.crag_burrower_emerge",
+    "sounds": [
+      "riftstrata:entity/crag_burrower_emerge"
+    ]
+  },
+  "crag_burrower_warn": {
+    "subtitle": "subtitles.riftstrata.crag_burrower_warn",
+    "sounds": [
+      "riftstrata:entity/crag_burrower_warn"
+    ]
+  },
+  "crag_burrower_hurt": {
+    "subtitle": "subtitles.riftstrata.crag_burrower_hurt",
+    "sounds": [
+      "riftstrata:entity/crag_burrower_hurt"
+    ]
+  },
+  "crag_burrower_death": {
+    "subtitle": "subtitles.riftstrata.crag_burrower_death",
+    "sounds": [
+      "riftstrata:entity/crag_burrower_death"
+    ]
   }
 }

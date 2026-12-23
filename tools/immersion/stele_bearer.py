@@ -26,7 +26,8 @@ def model():
  # stable UUID in the alternate silhouette; both variants keep one main slab.
  j("chipped_corner",(7,32,7),"kit");b("chipped_corner",(7,30,5),(2,3,4),1,(0,0,8))
  for x,y,ang in ((-4,27,-23),(0,17,41),(4,11,-26)):
-  b("kit",(x,y,12),(1,4,1),3,(0,0,ang))
+  b("kit",(x,y,11.85),(1,4,1),3,(0,0,ang))
+  g.bones["kit"]["cubes"][-1]["pivot"]=[x+.5,y+2,12.35]
  # Real chain strap over exposed shoulder and downward to mass, darker iron.
  for sign,side in ((-1,"l"),(1,"r")):
   x=sign*6;lx=sign*4

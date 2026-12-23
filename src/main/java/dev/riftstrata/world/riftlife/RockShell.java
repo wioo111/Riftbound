@@ -181,7 +181,10 @@ public final class RockShell extends PathfinderMob implements GeoEntity {
         // gaps/fluids/other height levels cut vibration, no block/world scan.
         for(int i=1;i<=3;i++){
             Vec3 p=position().add(delta.scale(i/4D));
-            if(!rock(level(),BlockPos.containing(p.x,p.y-.4,p.z)))return false;
+            BlockPos floor=BlockPos.containing(p.x,p.y-.4,p.z);
+            if(!level().hasChunkAt(floor))return false;
+            if(!rock(level(),floor) && !(CragBurrower.diggable(level().getBlockState(floor))
+                    && level().getBlockState(floor).isFaceSturdy(level(),floor,Direction.UP)))return false;
         }
         return true;
     }

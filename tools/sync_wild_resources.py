@@ -37,7 +37,12 @@ def wild_fragment(filename):
     prefix = "wild.red_clad_ghost." if filename == "sounds.json" else "subtitles.riftstrata.wild.red_clad_ghost."
     result=overlay_species(load(TOOLS/"wildlife"/filename), load(TOOLS/"immersion_red_ghost"/filename), prefix=prefix)
     prefix="wild.silent_miner." if filename=="sounds.json" else "subtitles.riftstrata.wild.silent_miner."
-    return overlay_species(result,load(TOOLS/"immersion_silent_miner_fragments"/filename),prefix=prefix)
+    overlay_species(result,load(TOOLS/"immersion_silent_miner_fragments"/filename),prefix=prefix)
+    for cue,pair in {"drag":("Stone scrapes the ground","石碑拖地"),"chain":("A chain strains","锁链绷紧"),"fall":("A heavy stele falls","巨碑砸地")}.items():
+        sound=f"wild.stele_bearer.{cue}";key=f"subtitles.riftstrata.{sound}"
+        if filename=="sounds.json":result[sound]={"subtitle":key,"sounds":[f"riftstrata:wild/stele_bearer/{cue}"]}
+        else:result[key]=pair[0 if filename=="en_us.json" else 1]
+    return result
 
 def night_fragment(filename):
     result=load(TOOLS/"long_night_creatures"/filename)
@@ -88,6 +93,14 @@ def rock_shell_fragment(filename):
         else:result[key]=pair[0 if filename=="en_us.json" else 1]
     return result
 
+def crag_fragment(filename):
+    result={}
+    for cue,pair in {"dig":("Earth scrapes","噬土闷响"),"emerge":("Rock breaks through","碎岩破土"),"warn":("Crag burrower readies","裂岩潜虫蓄势"),"hurt":("Crag burrower hurts","裂岩潜虫受伤"),"death":("Crag burrower falls","裂岩潜虫倒下")}.items():
+        sound=f"crag_burrower_{cue}";key=f"subtitles.riftstrata.{sound}"
+        if filename=="sounds.json":result[sound]={"subtitle":key,"sounds":[f"riftstrata:entity/{sound}"]}
+        else:result[key]=pair[0 if filename=="en_us.json" else 1]
+    return result
+
 def main():
     locales = read_locales(ASSETS)
     protected = load(TOOLS / "contextual_copy.json")
@@ -108,6 +121,7 @@ def main():
             whale_fragment(language + ".json"),
             butterfly_fragment(language + ".json"),
             rock_shell_fragment(language + ".json"),
+            crag_fragment(language + ".json"),
             load(ROOT/"art/immersion/copper_sentinel"/(language + ".json")),
             load(ROOT/"art/immersion/ruin_scavenger"/(language + ".json")),
             load(ROOT / "art/immersion/lost_sentinel" / (language + ".json")),
@@ -139,6 +153,7 @@ def main():
     append(sounds, whale_fragment("sounds.json"), soundkeys)
     append(sounds, butterfly_fragment("sounds.json"), soundkeys)
     append(sounds, rock_shell_fragment("sounds.json"), soundkeys)
+    append(sounds, crag_fragment("sounds.json"), soundkeys)
     append(sounds, load(ROOT/"art/immersion/copper_sentinel"/"sounds.json"), soundkeys)
     append(sounds, load(ROOT/"art/immersion/ruin_scavenger"/"sounds.json"), soundkeys)
     append(sounds, load(ROOT/"art/immersion/lost_sentinel"/"sounds.json"), soundkeys)
