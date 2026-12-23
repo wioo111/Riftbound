@@ -543,7 +543,7 @@
   "item.riftstrata.silent_copper_bell": "沉默铜铃",
   "item.riftstrata.silent_copper_bell.benefit": "副手：脚步更难被循声怪察觉",
   "item.riftstrata.silent_copper_bell.cost": "持铃时移动速度降低",
-  "item.riftstrata.silent_copper_bell.detail1": "步行与奔跑的寻声有效半径减半。",
+  "item.riftstrata.silent_copper_bell.detail1": "副手持铃时，脚步的寻声范围至多2格。",
   "item.riftstrata.silent_copper_bell.detail2": "移动速度降低15%；不掩盖挖掘、开箱等声响。",
   "item.riftstrata.drowned_heart": "溺者心脏",
   "item.riftstrata.drowned_heart.benefit": "副手：在水下慢慢回气",
