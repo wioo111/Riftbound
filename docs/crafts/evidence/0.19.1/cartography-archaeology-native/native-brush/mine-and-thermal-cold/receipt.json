@@ -1,0 +1,15 @@
+{
+  "package": "a0eb564ab5e5f2636f559e4c88e92bb7cf9761ab69c702d05767c543a42cf2e4",
+  "observer": "4c0c90c69379bdf3d013aef4851e5f8f9b6da2fa88507cf8fb65ae81d4a5417b",
+  "seed": 948123,
+  "warm_log_sha": "2fad7d3723cd4e9e887a7304562c33f5480f22e5094132b1d582bdcfdd45df6e",
+  "cold": {
+    "label": "cold",
+    "records": [
+      "BRUSH288_BREAK_COLD_PASS mine actual location minecraft:gravel no block entity after cold restart",
+      "BRUSH288_BREAK_COLD_PASS wreck actual location minecraft:water no block entity after cold restart"
+    ],
+    "exit": 0,
+    "log_sha": "4ff3ed0835a773cd483e151398141cc0825c54e692b17932aba9bfe3e18968ca"
+  }
+}

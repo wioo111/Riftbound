@@ -1,0 +1,242 @@
+{
+  "directorySha": "06eaf37b63f2436a4401182e73ec4fb584b5ef4db9ac51945cdc1071ac40b1be",
+  "entries": [
+    {
+      "Target": "riftstrata:corruption_ravine",
+      "Anchor": 37933150085218,
+      "Ruined": 0,
+      "Evidence": "verified_corruption",
+      "DecodedAnchor": [
+        137,
+        98,
+        -262
+      ]
+    },
+    {
+      "Target": "riftstrata:corruption_ravine",
+      "Anchor": 363388585287744,
+      "Ruined": 1,
+      "Evidence": "verified_corruption",
+      "Demolished": 1,
+      "DecodedAnchor": [
+        1321,
+        64,
+        -1878
+      ]
+    }
+  ],
+  "demolitions": [
+    {
+      "Target": "riftstrata:corruption_ravine",
+      "Anchor": 363388585287744,
+      "DecodedAnchor": [
+        1321,
+        64,
+        -1878
+      ]
+    }
+  ],
+  "rechart2": {
+    "id": "minecraft:filled_map",
+    "Count": 1,
+    "tag": {
+      "Decorations": [
+        {
+          "x": 137.0,
+          "z": -262.0,
+          "id": "+",
+          "type": 4,
+          "rot": 180.0
+        }
+      ],
+      "map": 3,
+      "display": {
+        "Name": "{\"translate\":\"riftstrata.wayfinding.map.corruption_ravine\"}"
+      },
+      "RiftstrataWayfinding": {
+        "dimension": "minecraft:overworld",
+        "anchor": 37933150085218,
+        "target": "riftstrata:corruption_ravine"
+      }
+    }
+  },
+  "mapData": {
+    "2": {
+      "sha": "a6ac7f87b950f2313a029e9be71822d1c6a6db9e00490d563ad9bbcd889a9898",
+      "keys": [
+        "zCenter",
+        "unlimitedTracking",
+        "trackingPosition",
+        "frames",
+        "scale",
+        "locked",
+        "dimension",
+        "banners",
+        "xCenter",
+        "colors"
+      ]
+    },
+    "3": {
+      "sha": "ea99c6817004f4334d339517a63d22a4bf0efbbd0f44cc3724abe7f81c31da08",
+      "keys": [
+        "zCenter",
+        "unlimitedTracking",
+        "trackingPosition",
+        "frames",
+        "scale",
+        "locked",
+        "dimension",
+        "banners",
+        "xCenter",
+        "colors"
+      ]
+    }
+  },
+  "structures": [
+    {
+      "chunk": [
+        83,
+        -118
+      ],
+      "status": "minecraft:full",
+      "id": "riftstrata:corruption_rift",
+      "children": [
+        {
+          "BB": [
+            1304,
+            38,
+            -1888,
+            1328,
+            65,
+            -1858
+          ],
+          "PosZ": -1888,
+          "PosX": 1328,
+          "pool_element": {
+            "location": "riftstrata:world/corruption/rift_0",
+            "processors": "riftstrata:world/corruption/preserve",
+            "projection": "rigid",
+            "element_type": "minecraft:single_pool_element"
+          },
+          "PosY": 38,
+          "rotation": "CLOCKWISE_90",
+          "id": "minecraft:jigsaw",
+          "GD": 0,
+          "O": -1,
+          "ground_level_delta": 1,
+          "junctions": []
+        }
+      ]
+    },
+    {
+      "chunk": [
+        9,
+        -17
+      ],
+      "status": "minecraft:full",
+      "id": "riftstrata:corruption_rift",
+      "children": [
+        {
+          "BB": [
+            120,
+            72,
+            -272,
+            144,
+            99,
+            -242
+          ],
+          "PosZ": -272,
+          "PosX": 144,
+          "pool_element": {
+            "location": "riftstrata:world/corruption/rift_0",
+            "processors": "riftstrata:world/corruption/preserve",
+            "projection": "rigid",
+            "element_type": "minecraft:single_pool_element"
+          },
+          "PosY": 72,
+          "rotation": "CLOCKWISE_90",
+          "id": "minecraft:jigsaw",
+          "GD": 0,
+          "O": -1,
+          "ground_level_delta": 1,
+          "junctions": []
+        }
+      ]
+    }
+  ],
+  "playerMapInventory": [
+    {
+      "syntheticId": "1fbe64d2-a544-4800-a361-8851953171cd",
+      "maps": [
+        {
+          "Slot": 0,
+          "id": "minecraft:filled_map",
+          "Count": 1,
+          "tag": {
+            "Decorations": [
+              {
+                "x": 137.0,
+                "z": -262.0,
+                "id": "+",
+                "type": 4,
+                "rot": 180.0
+              }
+            ],
+            "map": 3,
+            "display": {
+              "Name": "{\"translate\":\"riftstrata.wayfinding.map.corruption_ravine\"}"
+            },
+            "RiftstrataWayfinding": {
+              "dimension": "minecraft:overworld",
+              "anchor": 37933150085218,
+              "target": "riftstrata:corruption_ravine"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "syntheticId": "1fbe64d2-a544-4800-a361-8851953171cc",
+      "maps": [
+        {
+          "Slot": 0,
+          "id": "minecraft:filled_map",
+          "Count": 1,
+          "tag": {
+            "map": 2,
+            "RiftstrataWayfinding": {
+              "dimension": "minecraft:overworld",
+              "anchor": 363388585287744,
+              "target": "riftstrata:corruption_ravine"
+            }
+          }
+        },
+        {
+          "Slot": 1,
+          "id": "minecraft:filled_map",
+          "Count": 1,
+          "tag": {
+            "Decorations": [
+              {
+                "x": 137.0,
+                "z": -262.0,
+                "id": "+",
+                "type": 4,
+                "rot": 180.0
+              }
+            ],
+            "map": 3,
+            "display": {
+              "Name": "{\"translate\":\"riftstrata.wayfinding.map.corruption_ravine\"}"
+            },
+            "RiftstrataWayfinding": {
+              "dimension": "minecraft:overworld",
+              "anchor": 37933150085218,
+              "target": "riftstrata:corruption_ravine"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

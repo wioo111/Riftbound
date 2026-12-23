@@ -1,0 +1,12 @@
+{
+  "package": "c83a3629cfd7661c6037e61f02a44cae4ff98006034dd99fc2558db15b001566",
+  "observer": "13964c7687665db0b286426b3937c3efa6b7ac42076cd6a5882950fd4f1eef3c",
+  "cold": {
+    "mode": "cold",
+    "result": [
+      "NAT288_COLD_PASS old=2 replacement=3 second=BlockPos{x=137, y=98, z=-262} maxscale=true crossPlayerPickup=true"
+    ],
+    "exit": 0,
+    "log_sha": "1d2f9f83f827d61a28bbb130b8c4563e14f605cec35f4f814c06ac02dad4590f"
+  }
+}

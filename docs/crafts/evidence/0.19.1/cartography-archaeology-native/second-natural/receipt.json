@@ -1,0 +1,12 @@
+{
+  "package": "c83a3629cfd7661c6037e61f02a44cae4ff98006034dd99fc2558db15b001566",
+  "observer": "796dbd43438172ab67ded9974298f93b08858ee190e1fb99e3af1be8f9dceabc",
+  "warm": {
+    "mode": "warm",
+    "result": [
+      "NAT288_REAL_PASS old=2 new=3 first=BlockPos{x=1321, y=64, z=-1878} second=BlockPos{x=137, y=98, z=-262} actualProof=verified_corruption"
+    ],
+    "exit": 0,
+    "log_sha": "23731b303b0e521aa9ceaa6c78c64d2818506a9dc6c0eaa94744b39aa2809efa"
+  }
+}

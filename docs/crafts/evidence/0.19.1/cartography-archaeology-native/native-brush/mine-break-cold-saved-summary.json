@@ -1,0 +1,17 @@
+{
+  "site": [
+    -2328,
+    38,
+    -415
+  ],
+  "status": "minecraft:full",
+  "block_after": {
+    "Properties": {
+      "level": "8"
+    },
+    "Name": "minecraft:water"
+  },
+  "block_entity": [],
+  "nearby_reward_entities_25_chunks": [],
+  "saved_player_inventory_reward": []
+}

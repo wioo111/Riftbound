@@ -1,0 +1,653 @@
+2026-12-22 16:50:22,484 main WARN Advanced terminal features are not available in this environment
+[16:50:22] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeserver, --fml.forgeVersion, 47.3.0, --fml.mcVersion, 1.20.1, --fml.forgeGroup, net.minecraftforge, --fml.mcpVersion, 20230612.114412, nogui]
+[16:50:22] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher 10.0.9+10.0.9+main.dcd20f30 starting: java version 17.0.21.1 by Eclipse Adoptium; OS Linux arch amd64 version 6.18.64
+[16:50:22] [main/WARN] [ne.mi.fm.lo.FMLConfig/CORE]: Configuration file /workspace/scratch/8b668d397669/close-crafts/brush/run-ice-archaeology-records--50119/config/fml.toml is not correct. Correcting
+[16:50:22] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowSkipGLVersions] was corrected from null to []
+[16:50:22] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowSquir] was corrected from null to false
+[16:50:22] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowShowCPU] was corrected from null to false
+[16:50:22] [main/INFO] [ne.mi.fm.lo.ImmediateWindowHandler/]: ImmediateWindowProvider not loading because launch target is forgeserver
+[16:50:22] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.5 Source=union:/workspace/scratch/8b668d397669/close-crafts/brush/run-ice-archaeology-records--50119/libraries/org/spongepowered/mixin/0.8.5/mixin-0.8.5.jar%2365!/ Service=ModLauncher Env=SERVER
+[16:50:23] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /workspace/scratch/8b668d397669/close-crafts/brush/run-ice-archaeology-records--50119/libraries/net/minecraftforge/fmlcore/1.20.1-47.3.0/fmlcore-1.20.1-47.3.0.jar is missing mods.toml file
+[16:50:23] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /workspace/scratch/8b668d397669/close-crafts/brush/run-ice-archaeology-records--50119/libraries/net/minecraftforge/javafmllanguage/1.20.1-47.3.0/javafmllanguage-1.20.1-47.3.0.jar is missing mods.toml file
+[16:50:23] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /workspace/scratch/8b668d397669/close-crafts/brush/run-ice-archaeology-records--50119/libraries/net/minecraftforge/lowcodelanguage/1.20.1-47.3.0/lowcodelanguage-1.20.1-47.3.0.jar is missing mods.toml file
+[16:50:23] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /workspace/scratch/8b668d397669/close-crafts/brush/run-ice-archaeology-records--50119/libraries/net/minecraftforge/mclanguage/1.20.1-47.3.0/mclanguage-1.20.1-47.3.0.jar is missing mods.toml file
+[16:50:23] [main/INFO] [ne.mi.fm.lo.mo.JarInJarDependencyLocator/]: Found 2 dependencies adding them to mods collection
+[16:50:26] [main/INFO] [mixin/]: Compatibility level set to JAVA_17
+[16:50:26] [main/INFO] [cp.mo.mo.LaunchServiceHandler/MODLAUNCHER]: Launching target 'forgeserver' with arguments [nogui]
+[16:50:53] [modloading-worker-0/INFO] [ne.mi.co.ForgeMod/FORGEMOD]: Forge mod loading, version 47.3.0, for MC 1.20.1 with MCP 20230612.114412
+[16:50:53] [modloading-worker-0/INFO] [ne.mi.co.MinecraftForge/FORGE]: MinecraftForge v47.3.0 Initialized
+[16:51:00] [Forge Version Check/INFO] [ne.mi.fm.VersionChecker/]: [forge] Starting version check at https://files.minecraftforge.net/net/minecraftforge/forge/promotions_slim.json
+[16:51:00] [Forge Version Check/WARN] [ne.mi.fm.VersionChecker/]: Failed to process update information
+java.net.ConnectException: null
+	at jdk.internal.net.http.HttpClientImpl.send(HttpClientImpl.java:900) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientFacade.send(HttpClientFacade.java:133) ~[java.net.http:?] {}
+	at net.minecraftforge.fml.VersionChecker$1.openUrlString(VersionChecker.java:139) ~[fmlcore-1.20.1-47.3.0.jar%23108!/:?] {}
+	at net.minecraftforge.fml.VersionChecker$1.process(VersionChecker.java:177) ~[fmlcore-1.20.1-47.3.0.jar%23108!/:?] {}
+	at java.lang.Iterable.forEach(Iterable.java:75) ~[?:?] {}
+	at net.minecraftforge.fml.VersionChecker$1.run(VersionChecker.java:114) ~[fmlcore-1.20.1-47.3.0.jar%23108!/:?] {}
+Caused by: java.net.ConnectException
+	at jdk.internal.net.http.common.Utils.toConnectException(Utils.java:1107) ~[java.net.http:?] {}
+	at jdk.internal.net.http.PlainHttpConnection.connectAsync(PlainHttpConnection.java:203) ~[java.net.http:?] {}
+	at jdk.internal.net.http.AsyncSSLConnection.connectAsync(AsyncSSLConnection.java:56) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Http2Connection.createAsync(Http2Connection.java:450) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Http2ClientImpl.getConnectionFor(Http2ClientImpl.java:133) ~[java.net.http:?] {}
+	at jdk.internal.net.http.ExchangeImpl.get(ExchangeImpl.java:98) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.establishExchange(Exchange.java:374) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsyncImpl0(Exchange.java:567) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsyncImpl(Exchange.java:411) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsync(Exchange.java:403) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsyncImpl(MultiExchange.java:431) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.lambda$responseAsyncImpl$7(MultiExchange.java:473) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture.uniHandle(CompletableFuture.java:934) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.uniHandleStage(CompletableFuture.java:950) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.handle(CompletableFuture.java:2340) ~[?:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsyncImpl(MultiExchange.java:463) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.lambda$responseAsync0$2(MultiExchange.java:351) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture$UniCompose.tryFire(CompletableFuture.java:1150) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.postComplete(CompletableFuture.java:510) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1773) ~[?:?] {}
+	at jdk.internal.net.http.HttpClientImpl$DelegatingExecutor.execute(HttpClientImpl.java:174) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture.completeAsync(CompletableFuture.java:2673) ~[?:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsync(MultiExchange.java:304) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientImpl.sendAsync(HttpClientImpl.java:991) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientImpl.send(HttpClientImpl.java:878) ~[java.net.http:?] {}
+	... 5 more
+Caused by: java.nio.channels.UnresolvedAddressException
+	at sun.nio.ch.Net.checkAddress(Net.java:159) ~[?:?] {}
+	at sun.nio.ch.Net.checkAddress(Net.java:167) ~[?:?] {}
+	at sun.nio.ch.SocketChannelImpl.checkRemote(SocketChannelImpl.java:816) ~[?:?] {}
+	at sun.nio.ch.SocketChannelImpl.connect(SocketChannelImpl.java:839) ~[?:?] {}
+	at jdk.internal.net.http.PlainHttpConnection.lambda$connectAsync$0(PlainHttpConnection.java:187) ~[java.net.http:?] {}
+	at java.security.AccessController.doPrivileged(AccessController.java:569) ~[?:?] {}
+	at jdk.internal.net.http.PlainHttpConnection.connectAsync(PlainHttpConnection.java:189) ~[java.net.http:?] {}
+	at jdk.internal.net.http.AsyncSSLConnection.connectAsync(AsyncSSLConnection.java:56) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Http2Connection.createAsync(Http2Connection.java:450) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Http2ClientImpl.getConnectionFor(Http2ClientImpl.java:133) ~[java.net.http:?] {}
+	at jdk.internal.net.http.ExchangeImpl.get(ExchangeImpl.java:98) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.establishExchange(Exchange.java:374) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsyncImpl0(Exchange.java:567) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsyncImpl(Exchange.java:411) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsync(Exchange.java:403) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsyncImpl(MultiExchange.java:431) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.lambda$responseAsyncImpl$7(MultiExchange.java:473) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture.uniHandle(CompletableFuture.java:934) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.uniHandleStage(CompletableFuture.java:950) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.handle(CompletableFuture.java:2340) ~[?:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsyncImpl(MultiExchange.java:463) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.lambda$responseAsync0$2(MultiExchange.java:351) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture$UniCompose.tryFire(CompletableFuture.java:1150) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.postComplete(CompletableFuture.java:510) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1773) ~[?:?] {}
+	at jdk.internal.net.http.HttpClientImpl$DelegatingExecutor.execute(HttpClientImpl.java:174) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture.completeAsync(CompletableFuture.java:2673) ~[?:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsync(MultiExchange.java:304) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientImpl.sendAsync(HttpClientImpl.java:991) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientImpl.send(HttpClientImpl.java:878) ~[java.net.http:?] {}
+	... 5 more
+[16:51:01] [main/INFO] [mojang/YggdrasilAuthenticationService]: Environment: authHost='https://authserver.mojang.com', accountsHost='https://api.mojang.com', sessionHost='https://sessionserver.mojang.com', servicesHost='https://api.minecraftservices.com', name='PROD'
+[16:51:02] [Yggdrasil Key Fetcher/ERROR] [mojang/YggdrasilServicesKeyInfo]: Failed to request yggdrasil public key
+com.mojang.authlib.exceptions.AuthenticationUnavailableException: Cannot contact authentication server
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:119) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:91) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilServicesKeyInfo.fetch(YggdrasilServicesKeyInfo.java:94) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilServicesKeyInfo.lambda$get$1(YggdrasilServicesKeyInfo.java:81) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:539) ~[?:?] {}
+	at java.util.concurrent.FutureTask.runAndReset(FutureTask.java:305) ~[?:?] {}
+	at java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:305) ~[?:?] {}
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136) ~[?:?] {}
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635) ~[?:?] {}
+	at java.lang.Thread.run(Thread.java:840) ~[?:?] {}
+Caused by: java.net.UnknownHostException: api.minecraftservices.com
+	at sun.nio.ch.NioSocketImpl.connect(NioSocketImpl.java:572) ~[?:?] {}
+	at java.net.SocksSocketImpl.connect(SocksSocketImpl.java:351) ~[?:?] {}
+	at java.net.Socket.connect(Socket.java:633) ~[?:?] {}
+	at sun.security.ssl.SSLSocketImpl.connect(SSLSocketImpl.java:304) ~[?:?] {}
+	at sun.net.NetworkClient.doConnect(NetworkClient.java:178) ~[?:?] {}
+	at sun.net.www.http.HttpClient.openServer(HttpClient.java:541) ~[?:?] {}
+	at sun.net.www.http.HttpClient.openServer(HttpClient.java:646) ~[?:?] {}
+	at sun.net.www.protocol.https.HttpsClient.<init>(HttpsClient.java:267) ~[?:?] {}
+	at sun.net.www.protocol.https.HttpsClient.New(HttpsClient.java:381) ~[?:?] {}
+	at sun.net.www.protocol.https.AbstractDelegateHttpsURLConnection.getNewHttpClient(AbstractDelegateHttpsURLConnection.java:196) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.plainConnect0(HttpURLConnection.java:1310) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.plainConnect(HttpURLConnection.java:1151) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.connect(HttpURLConnection.java:1080) ~[?:?] {}
+	at sun.net.www.protocol.https.AbstractDelegateHttpsURLConnection.connect(AbstractDelegateHttpsURLConnection.java:181) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.getInputStream0(HttpURLConnection.java:1719) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.getInputStream(HttpURLConnection.java:1644) ~[?:?] {}
+	at sun.net.www.protocol.https.HttpsURLConnectionImpl.getInputStream(HttpsURLConnectionImpl.java:224) ~[?:?] {}
+	at com.mojang.authlib.HttpAuthenticationService.performGetRequest(HttpAuthenticationService.java:140) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:96) ~[authlib-4.0.43.jar%2375!/:?] {}
+	... 9 more
+[16:51:02] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/workspace/scratch/8b668d397669/close-crafts/brush/run-ice-archaeology-records--50119/libraries/net/minecraft/server/1.20.1-20230612.114412/server-1.20.1-20230612.114412-srg.jar%23107!/assets/.mcassetsroot' uses unexpected schema
+[16:51:02] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/workspace/scratch/8b668d397669/close-crafts/brush/run-ice-archaeology-records--50119/libraries/net/minecraft/server/1.20.1-20230612.114412/server-1.20.1-20230612.114412-srg.jar%23107!/data/.mcassetsroot' uses unexpected schema
+[16:51:02] [main/WARN] [minecraft/Pack]: Missing metadata in pack mod:crafts289naturalqa
+[16:51:02] [main/WARN] [minecraft/Pack]: Missing metadata in pack mod:brushclosureqa
+[16:51:02] [main/WARN] [minecraft/MinecraftServer]: Missing data pack mod:crafts289naturalqa
+[16:51:02] [main/WARN] [minecraft/MinecraftServer]: Missing data pack mod:brushclosureqa
+[16:51:06] [main/INFO] [minecraft/RecipeManager]: Loaded 7 recipes
+[16:51:07] [main/INFO] [minecraft/AdvancementList]: Loaded 1421 advancements
+[16:51:08] [Server thread/INFO] [minecraft/DedicatedServer]: Starting minecraft server version 1.20.1
+[16:51:08] [Server thread/INFO] [minecraft/DedicatedServer]: Loading properties
+[16:51:08] [Server thread/INFO] [minecraft/DedicatedServer]: Default game type: SURVIVAL
+[16:51:08] [Server thread/INFO] [minecraft/MinecraftServer]: Generating keypair
+[16:51:08] [Server thread/INFO] [minecraft/DedicatedServer]: Starting Minecraft server on 127.0.0.1:26586
+[16:51:08] [Server thread/INFO] [minecraft/ServerConnectionListener]: Using epoll channel type
+[16:51:08] [Server thread/WARN] [io.ne.ut.in.MacAddressUtil/]: Failed to find a usable hardware address from the network interfaces; using random bytes: a4:1d:61:20:6c:ed:36:3b
+[16:51:08] [Server thread/WARN] [minecraft/DedicatedServer]: **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[16:51:08] [Server thread/WARN] [minecraft/DedicatedServer]: The server will make no attempt to authenticate usernames. Beware.
+[16:51:08] [Server thread/WARN] [minecraft/DedicatedServer]: While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
+[16:51:08] [Server thread/WARN] [minecraft/DedicatedServer]: To change this, set "online-mode" to "true" in the server.properties file.
+[16:51:08] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Configuration file ./CloseBrushSynthetic/serverconfig/forge-server.toml is not correct. Correcting
+[16:51:08] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server was corrected from null to its default, SimpleCommentedConfig:{}. 
+[16:51:08] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.removeErroringBlockEntities was corrected from null to its default, false. 
+[16:51:08] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.removeErroringEntities was corrected from null to its default, false. 
+[16:51:08] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.fullBoundingBoxLadders was corrected from null to its default, false. 
+[16:51:08] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.zombieBaseSummonChance was corrected from null to its default, 0.1. 
+[16:51:08] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.zombieBabyChance was corrected from null to its default, 0.05. 
+[16:51:08] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.permissionHandler was corrected from null to its default, forge:default_handler. 
+[16:51:08] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.advertiseDedicatedServerToLan was corrected from null to its default, true. 
+[16:51:08] [Server thread/INFO] [de.ri.wo.LocalUndergroundBiomes/]: Riftstrata local underground biome scope attached to vanilla Overworld
+[16:51:08] [Server thread/INFO] [minecraft/DedicatedServer]: Preparing level "CloseBrushSynthetic"
+[16:51:25] [Server thread/INFO] [minecraft/MinecraftServer]: Preparing start region for dimension minecraft:overworld
+[16:51:29] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:51:29] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:51:29] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:51:29] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:51:29] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:51:29] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:51:29] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:51:29] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:51:29] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:51:30] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:51:30] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:51:31] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:51:31] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:51:32] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:51:32] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:51:33] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:51:33] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:51:34] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:51:34] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:51:35] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:51:35] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:51:36] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:51:36] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:51:37] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:51:37] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:51:38] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:51:38] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:51:39] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:51:39] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:51:40] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:51:40] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:51:41] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:51:41] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:51:42] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:51:42] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:51:43] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:51:43] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:51:44] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:51:44] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:51:45] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:51:45] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:51:46] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:51:46] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:51:47] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:51:47] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:51:48] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:51:48] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:51:49] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:51:49] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:51:50] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:51:50] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:51:51] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:51:51] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:51:52] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:51:52] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:51:53] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:51:53] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:51:54] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:51:54] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:51:55] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:51:55] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:51:56] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:51:56] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:51:57] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:51:57] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:51:58] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:51:58] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:51:59] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:51:59] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:52:00] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:52:00] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:52:01] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:52:01] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:52:02] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:52:02] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:52:03] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:52:03] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:52:04] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:52:04] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:52:05] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:52:05] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:52:06] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:52:06] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:52:07] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:52:07] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:52:08] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:52:08] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:52:09] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:52:09] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:52:10] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:52:10] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:52:11] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:52:11] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:52:12] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:52:12] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:52:13] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:52:13] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:52:14] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:52:14] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:52:15] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:52:15] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:52:16] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:52:16] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:52:17] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:52:17] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:52:18] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:52:18] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:52:19] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:52:19] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:52:20] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:52:20] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:52:21] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:52:21] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:52:22] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:52:22] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:52:23] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:52:23] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:52:24] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:52:24] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:52:25] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:52:25] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:52:26] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:52:26] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:52:27] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:52:27] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:52:28] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:52:28] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:52:29] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:52:29] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:52:30] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:52:30] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:52:31] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:52:31] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:52:32] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:52:32] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:52:33] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:52:33] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:52:34] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:52:34] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:52:35] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:52:35] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:52:36] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:52:36] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:52:37] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:52:37] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:52:38] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:52:38] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:52:39] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:52:39] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:52:40] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 7%
+[16:52:40] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 32%
+[16:52:41] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 63%
+[16:52:47] [Server thread/INFO] [minecraft/LoggerChunkProgressListener]: Time elapsed: 81842 ms
+[16:52:47] [Server thread/INFO] [minecraft/DedicatedServer]: Done (99.150s)! For help, type "help"
+QA> forceload add 5408 3600 5487 3679
+[16:52:47] [LanServerPinger #1/WARN] [minecraft/LanServerPinger]: LanServerPinger: Network is unreachable
+[16:52:47] [Server thread/INFO] [ne.mi.se.pe.PermissionAPI/]: Successfully initialized permission handler forge:default_handler
+[16:53:14] [Server thread/INFO] [minecraft/MinecraftServer]: Marked [338, 225] chunks in minecraft:overworld from [338, 225] to [342, 229] to be force loaded
+QA> execute if block 5435 94 3644 minecraft:suspicious_gravel
+[16:53:14] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 26962ms or 539 ticks behind
+[16:53:16] [Server thread/INFO] [minecraft/MinecraftServer]: Test passed
+QA> brushclosure ice 5435 94 3644 full
+BRUSH288_NATURAL_START riftstrata:shallow_ice_temple chunk=[340, 227]
+BRUSH288_ASSERT ice genuine original natural structureStart in 25 loaded chunks
+BRUSH288_ASSERT ice original natural unopened loot table
+BRUSH288_NBT {LootTable:"riftstrata:archaeology/ice",id:"minecraft:brushable_block",x:5435,y:94,z:3644}
+BRUSH288_ASSERT ice accessible adjacent native air/water
+[16:53:16] [Server thread/INFO] [minecraft/PlayerList]: BrushClosureSynthetic[embedded] logged in with entity id 70 at (-90.5, 73.0, -103.5)
+[16:53:17] [Server thread/INFO] [minecraft/MinecraftServer]: BrushClosureSynthetic joined the game
+BRUSH288_ASSERT ice native look ray intersects original target
+BRUSH288_ASSERT ice native brush in hand
+BRUSH288_ASSERT ice actual native use starts held brushing CONSUME
+[16:53:17] [Server thread/INFO] [minecraft/MinecraftServer]: BrushClosureSynthetic has made the advancement [Stone Age]
+BRUSH288_ASSERT ice original loot native brush unpack exactly one
+BRUSH288_UNPACK ice {Count:1b,id:"riftstrata:silverlight_arrow"}
+BRUSH288_ASSERT ice original suspicious block vanished into native gravel/sand
+BRUSH288_ASSERT ice native held brush durability consumed
+BRUSH288_ASSERT ice single expected loot recorded
+BRUSH288_ASSERT ice actual single reward conserved drop+inventory
+BRUSH288_ASSERT ice full bag no reward lost/dup
+BRUSH288_NATIVE_PASS ice mode=full loot={Count:1b,id:"riftstrata:silverlight_arrow"} drop=1 inventory=0 age=94
+QA> save-all flush
+[16:53:20] [Server thread/INFO] [minecraft/MinecraftServer]: Saving the game (this may take a moment!)
+[16:53:34] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (CloseBrushSynthetic): All chunks are saved
+[16:53:34] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[16:53:34] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (far_rift): All chunks are saved
+[16:53:34] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[16:53:34] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+[16:53:34] [Server thread/INFO] [minecraft/MinecraftServer]: Saved the game
+QA> forceload remove 5408 3600 5487 3679
+[16:53:34] [Server thread/INFO] [minecraft/MinecraftServer]: Unmarked [338, 225] chunks in minecraft:overworld from [338, 225] to [342, 229] for force loading
+QA> execute in minecraft:overworld run riftcraftsicecrossseek -50119 8 5 0
+DISC289_PREDICT_CONTROL world=-50119 chest=5437, 0, 3648 lootSeed=2351166111727656350 seq=37:4 prize=false
+DISC289_CROSS_DONE seed=-50119 next=1024 lootPositiveCold=3 predictedWinning=3 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 2066779 -21 17 0
+DISC289_PREDICT_CONTROL world=2066779 chest=-14048, 0, 11652 lootSeed=-2966314285399456073 seq=37:4 prize=false
+DISC289_CROSS_DONE seed=2066779 next=1024 lootPositiveCold=2 predictedWinning=2 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 120793123 -55 20 17282
+DISC289_CROSS_DONE seed=120793123 next=18306 lootPositiveCold=2 predictedWinning=2 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 120793123 -55 20 18306
+DISC289_CROSS_DONE seed=120793123 next=19330 lootPositiveCold=1 predictedWinning=1 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 120793123 -55 20 19330
+DISC289_CROSS_DONE seed=120793123 next=20354 lootPositiveCold=0 predictedWinning=0 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 120793123 -55 20 20354
+DISC289_CROSS_DONE seed=120793123 next=21378 lootPositiveCold=1 predictedWinning=1 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 120793123 -55 20 21378
+DISC289_CROSS_DONE seed=120793123 next=22402 lootPositiveCold=1 predictedWinning=1 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 120793123 -55 20 22402
+DISC289_CROSS_DONE seed=120793123 next=23426 lootPositiveCold=2 predictedWinning=2 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 120793123 -55 20 23426
+DISC289_CROSS_DONE seed=120793123 next=24450 lootPositiveCold=2 predictedWinning=2 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 120793123 -55 20 24450
+DISC289_CROSS_DONE seed=120793123 next=25474 lootPositiveCold=0 predictedWinning=0 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 120793123 -55 20 25474
+DISC289_CROSS_DONE seed=120793123 next=26498 lootPositiveCold=1 predictedWinning=1 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 120793123 -55 20 26498
+DISC289_CROSS_DONE seed=120793123 next=27522 lootPositiveCold=1 predictedWinning=1 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 120793123 -55 20 27522
+DISC289_CROSS_DONE seed=120793123 next=28546 lootPositiveCold=4 predictedWinning=4 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 120793123 -55 20 28546
+DISC289_CROSS_DONE seed=120793123 next=29570 lootPositiveCold=2 predictedWinning=2 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 120793123 -55 20 29570
+DISC289_CROSS_DONE seed=120793123 next=30594 lootPositiveCold=1 predictedWinning=1 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 120793123 -55 20 30594
+DISC289_CROSS_DONE seed=120793123 next=31618 lootPositiveCold=0 predictedWinning=0 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 120793123 -55 20 31618
+DISC289_CROSS_DONE seed=120793123 next=32642 lootPositiveCold=1 predictedWinning=1 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 120793123 -55 20 32642
+DISC289_CROSS_DONE seed=120793123 next=33666 lootPositiveCold=0 predictedWinning=0 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 120793123 -55 20 33666
+DISC289_CROSS_DONE seed=120793123 next=34690 lootPositiveCold=2 predictedWinning=2 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 120793123 -55 20 34690
+DISC289_CROSS_DONE seed=120793123 next=35714 lootPositiveCold=1 predictedWinning=1 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 120793123 -55 20 35714
+DISC289_CROSS_DONE seed=120793123 next=36738 lootPositiveCold=2 predictedWinning=2 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 120793123 -55 20 36738
+DISC289_CROSS_DONE seed=120793123 next=37335 lootPositiveCold=1 predictedWinning=1 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 120793123 -55 20 37335
+DISC289_CROSS_DONE seed=120793123 next=38359 lootPositiveCold=1 predictedWinning=1 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 120793123 -55 20 38359
+DISC289_CROSS_DONE seed=120793123 next=39383 lootPositiveCold=0 predictedWinning=0 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 120793123 -55 20 39383
+DISC289_CROSS_DONE seed=120793123 next=40407 lootPositiveCold=0 predictedWinning=0 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 120793123 -55 20 40407
+DISC289_CROSS_DONE seed=120793123 next=41431 lootPositiveCold=3 predictedWinning=3 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 120793123 -55 20 41431
+DISC289_CROSS_DONE seed=120793123 next=42455 lootPositiveCold=0 predictedWinning=0 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 120793123 -55 20 42455
+DISC289_CROSS_DONE seed=120793123 next=43479 lootPositiveCold=0 predictedWinning=0 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 120793123 -55 20 43479
+DISC289_CROSS_DONE seed=120793123 next=44503 lootPositiveCold=2 predictedWinning=2 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 120793123 -55 20 44503
+DISC289_CROSS_DONE seed=120793123 next=45527 lootPositiveCold=3 predictedWinning=3 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 120793123 -55 20 45527
+DISC289_CROSS_DONE seed=120793123 next=46551 lootPositiveCold=1 predictedWinning=1 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 120793123 -55 20 46551
+DISC289_CROSS_DONE seed=120793123 next=47575 lootPositiveCold=0 predictedWinning=0 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 120793123 -55 20 47575
+DISC289_CROSS_DONE seed=120793123 next=48599 lootPositiveCold=2 predictedWinning=2 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 120793123 -55 20 48599
+DISC289_CROSS_DONE seed=120793123 next=49623 lootPositiveCold=0 predictedWinning=0 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 120793123 -55 20 49623
+DISC289_CROSS_DONE seed=120793123 next=50647 lootPositiveCold=3 predictedWinning=3 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 120793123 -55 20 50647
+DISC289_CROSS_DONE seed=120793123 next=51671 lootPositiveCold=1 predictedWinning=1 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 120793123 -55 20 51671
+DISC289_CROSS_DONE seed=120793123 next=52695 lootPositiveCold=1 predictedWinning=1 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 120793123 -55 20 52695
+DISC289_CROSS_DONE seed=120793123 next=53719 lootPositiveCold=1 predictedWinning=1 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 120793123 -55 20 53719
+DISC289_CROSS_DONE seed=120793123 next=54743 lootPositiveCold=1 predictedWinning=1 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 120793123 -55 20 54743
+DISC289_CROSS_DONE seed=120793123 next=55767 lootPositiveCold=1 predictedWinning=1 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 120793123 -55 20 55767
+DISC289_CROSS_DONE seed=120793123 next=56791 lootPositiveCold=1 predictedWinning=1 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 120793123 -55 20 56791
+DISC289_CROSS_DONE seed=120793123 next=57815 lootPositiveCold=0 predictedWinning=0 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 120793123 -55 20 57815
+DISC289_CROSS_DONE seed=120793123 next=58839 lootPositiveCold=3 predictedWinning=3 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 120793123 -55 20 58839
+DISC289_CROSS_DONE seed=120793123 next=59863 lootPositiveCold=2 predictedWinning=2 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 120793123 -55 20 59863
+DISC289_CROSS_DONE seed=120793123 next=60887 lootPositiveCold=2 predictedWinning=2 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 120793123 -55 20 60887
+DISC289_CROSS_DONE seed=120793123 next=61911 lootPositiveCold=2 predictedWinning=2 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 120793123 -55 20 61911
+DISC289_CROSS_DONE seed=120793123 next=62935 lootPositiveCold=2 predictedWinning=2 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 120793123 -55 20 62935
+DISC289_CROSS_DONE seed=120793123 next=63959 lootPositiveCold=0 predictedWinning=0 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 120793123 -55 20 63959
+DISC289_CROSS_DONE seed=120793123 next=64983 lootPositiveCold=2 predictedWinning=2 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 120793123 -55 20 64983
+DISC289_CROSS_DONE seed=120793123 next=66007 lootPositiveCold=2 predictedWinning=2 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 120793123 -55 20 66007
+DISC289_CROSS_DONE seed=120793123 next=66049 lootPositiveCold=0 predictedWinning=0 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 12001 80 80 0
+DISC289_PREDICT_CONTROL world=12001 chest=53969, 0, 53968 lootSeed=-4567778559370149396 seq=37:4 prize=false
+DISC289_CROSS_DONE seed=12001 next=1024 lootPositiveCold=2 predictedWinning=2 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 12001 80 80 1024
+DISC289_CROSS_DONE seed=12001 next=2048 lootPositiveCold=0 predictedWinning=0 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 12001 80 80 2048
+DISC289_CROSS_DONE seed=12001 next=2641 lootPositiveCold=1 predictedWinning=1 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 12001 80 80 2641
+DISC289_CROSS_DONE seed=12001 next=3665 lootPositiveCold=2 predictedWinning=2 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 12001 80 80 3665
+DISC289_CROSS_DONE seed=12001 next=4689 lootPositiveCold=1 predictedWinning=1 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 12001 80 80 4689
+DISC289_CROSS_DONE seed=12001 next=5713 lootPositiveCold=0 predictedWinning=0 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 12001 80 80 5713
+DISC289_CROSS_DONE seed=12001 next=6737 lootPositiveCold=2 predictedWinning=2 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 12001 80 80 6737
+DISC289_CROSS_DONE seed=12001 next=7761 lootPositiveCold=1 predictedWinning=1 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 12001 80 80 7761
+DISC289_CROSS_DONE seed=12001 next=8785 lootPositiveCold=1 predictedWinning=1 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 12001 80 80 8785
+DISC289_CROSS_DONE seed=12001 next=9809 lootPositiveCold=2 predictedWinning=2 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 12001 80 80 9809
+DISC289_CROSS_DONE seed=12001 next=10833 lootPositiveCold=1 predictedWinning=1 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 12001 80 80 10833
+DISC289_CROSS_DONE seed=12001 next=11857 lootPositiveCold=0 predictedWinning=0 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 12001 80 80 11857
+DISC289_CROSS_DONE seed=12001 next=12881 lootPositiveCold=0 predictedWinning=0 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 12001 80 80 12881
+DISC289_CROSS_DONE seed=12001 next=13905 lootPositiveCold=1 predictedWinning=1 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 12001 80 80 13905
+DISC289_CROSS_DONE seed=12001 next=14929 lootPositiveCold=0 predictedWinning=0 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 12001 80 80 14929
+DISC289_CROSS_DONE seed=12001 next=15953 lootPositiveCold=0 predictedWinning=0 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 12001 80 80 15953
+DISC289_CROSS_DONE seed=12001 next=16977 lootPositiveCold=2 predictedWinning=2 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 12001 80 80 16977
+DISC289_CROSS_DONE seed=12001 next=18001 lootPositiveCold=1 predictedWinning=1 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 12001 80 80 18001
+DISC289_CROSS_DONE seed=12001 next=19025 lootPositiveCold=1 predictedWinning=1 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 12001 80 80 19025
+DISC289_CROSS_DONE seed=12001 next=20049 lootPositiveCold=2 predictedWinning=2 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 12001 80 80 20049
+DISC289_CROSS_DONE seed=12001 next=21073 lootPositiveCold=1 predictedWinning=1 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 12001 80 80 21073
+DISC289_CROSS_DONE seed=12001 next=22097 lootPositiveCold=0 predictedWinning=0 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 12001 80 80 22097
+DISC289_CROSS_DONE seed=12001 next=23121 lootPositiveCold=0 predictedWinning=0 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 12001 80 80 23121
+DISC289_CROSS_DONE seed=12001 next=24145 lootPositiveCold=1 predictedWinning=1 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 12001 80 80 24145
+DISC289_CROSS_DONE seed=12001 next=25169 lootPositiveCold=3 predictedWinning=3 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 12001 80 80 25169
+DISC289_CROSS_DONE seed=12001 next=26193 lootPositiveCold=1 predictedWinning=1 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 12001 80 80 26193
+DISC289_CROSS_DONE seed=12001 next=27217 lootPositiveCold=1 predictedWinning=1 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 12001 80 80 27217
+DISC289_CROSS_DONE seed=12001 next=28241 lootPositiveCold=1 predictedWinning=1 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 12001 80 80 28241
+DISC289_CROSS_DONE seed=12001 next=29265 lootPositiveCold=1 predictedWinning=1 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 12001 80 80 29265
+DISC289_CROSS_DONE seed=12001 next=30289 lootPositiveCold=0 predictedWinning=0 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 12001 80 80 30289
+DISC289_CROSS_DONE seed=12001 next=31313 lootPositiveCold=1 predictedWinning=1 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 12001 80 80 31313
+DISC289_CROSS_DONE seed=12001 next=32337 lootPositiveCold=1 predictedWinning=1 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 12001 80 80 32337
+DISC289_CROSS_DONE seed=12001 next=33361 lootPositiveCold=0 predictedWinning=0 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 12001 80 80 33361
+DISC289_CROSS_DONE seed=12001 next=34385 lootPositiveCold=0 predictedWinning=0 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 12001 80 80 34385
+DISC289_CROSS_DONE seed=12001 next=35409 lootPositiveCold=0 predictedWinning=0 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 12001 80 80 35409
+DISC289_CROSS_DONE seed=12001 next=36433 lootPositiveCold=2 predictedWinning=2 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 12001 80 80 36433
+DISC289_CROSS_DONE seed=12001 next=37457 lootPositiveCold=1 predictedWinning=1 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 12001 80 80 37457
+DISC289_CROSS_DONE seed=12001 next=38481 lootPositiveCold=1 predictedWinning=1 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 12001 80 80 38481
+DISC289_CROSS_DONE seed=12001 next=39505 lootPositiveCold=2 predictedWinning=2 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 12001 80 80 39505
+DISC289_CROSS_DONE seed=12001 next=40529 lootPositiveCold=0 predictedWinning=0 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 12001 80 80 40529
+DISC289_CROSS_DONE seed=12001 next=41553 lootPositiveCold=2 predictedWinning=2 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 12001 80 80 41553
+DISC289_CROSS_DONE seed=12001 next=42577 lootPositiveCold=0 predictedWinning=0 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 12001 80 80 42577
+DISC289_CROSS_DONE seed=12001 next=43601 lootPositiveCold=1 predictedWinning=1 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 12001 80 80 43601
+DISC289_CROSS_DONE seed=12001 next=44625 lootPositiveCold=2 predictedWinning=2 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 12001 80 80 44625
+DISC289_CROSS_DONE seed=12001 next=45649 lootPositiveCold=1 predictedWinning=1 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 12001 80 80 45649
+DISC289_CROSS_DONE seed=12001 next=46673 lootPositiveCold=0 predictedWinning=0 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 12001 80 80 46673
+DISC289_CROSS_DONE seed=12001 next=47697 lootPositiveCold=0 predictedWinning=0 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 12001 80 80 47697
+DISC289_CROSS_DONE seed=12001 next=48721 lootPositiveCold=0 predictedWinning=0 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 12001 80 80 48721
+DISC289_CROSS_DONE seed=12001 next=49745 lootPositiveCold=2 predictedWinning=2 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 12001 80 80 49745
+DISC289_CROSS_DONE seed=12001 next=50769 lootPositiveCold=1 predictedWinning=1 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 12001 80 80 50769
+DISC289_CROSS_DONE seed=12001 next=51793 lootPositiveCold=1 predictedWinning=1 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 12001 80 80 51793
+DISC289_CROSS_DONE seed=12001 next=52817 lootPositiveCold=1 predictedWinning=1 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 12001 80 80 52817
+DISC289_CROSS_DONE seed=12001 next=53841 lootPositiveCold=1 predictedWinning=1 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 12001 80 80 53841
+DISC289_CROSS_DONE seed=12001 next=54865 lootPositiveCold=2 predictedWinning=2 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 12001 80 80 54865
+DISC289_CROSS_DONE seed=12001 next=55889 lootPositiveCold=1 predictedWinning=1 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 12001 80 80 55889
+DISC289_CROSS_DONE seed=12001 next=56913 lootPositiveCold=1 predictedWinning=1 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 12001 80 80 56913
+DISC289_CROSS_DONE seed=12001 next=57937 lootPositiveCold=1 predictedWinning=1 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 12001 80 80 57937
+DISC289_CROSS_DONE seed=12001 next=58961 lootPositiveCold=0 predictedWinning=0 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 12001 80 80 58961
+DISC289_CROSS_DONE seed=12001 next=59985 lootPositiveCold=1 predictedWinning=1 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 12001 80 80 59985
+DISC289_CROSS_DONE seed=12001 next=61009 lootPositiveCold=3 predictedWinning=3 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 12001 80 80 61009
+DISC289_CROSS_DONE seed=12001 next=62033 lootPositiveCold=0 predictedWinning=0 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 12001 80 80 62033
+DISC289_CROSS_DONE seed=12001 next=63057 lootPositiveCold=0 predictedWinning=0 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 12001 80 80 63057
+DISC289_CROSS_DONE seed=12001 next=64081 lootPositiveCold=0 predictedWinning=0 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 12001 80 80 64081
+DISC289_CROSS_DONE seed=12001 next=65105 lootPositiveCold=1 predictedWinning=1 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 12001 80 80 65105
+DISC289_CROSS_DONE seed=12001 next=66049 lootPositiveCold=0 predictedWinning=0 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 735 -100 0 0
+DISC289_PREDICT_CONTROL world=735 chest=-66930, 0, 160 lootSeed=8930904326942221572 seq=37:4 prize=false
+DISC289_CROSS_DONE seed=735 next=1024 lootPositiveCold=0 predictedWinning=0 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 735 -100 0 1024
+DISC289_CROSS_DONE seed=735 next=2048 lootPositiveCold=2 predictedWinning=2 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 735 -100 0 2048
+DISC289_CROSS_DONE seed=735 next=3072 lootPositiveCold=2 predictedWinning=2 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 735 -100 0 3072
+DISC289_CROSS_DONE seed=735 next=4096 lootPositiveCold=1 predictedWinning=1 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 735 -100 0 4096
+DISC289_CROSS_DONE seed=735 next=5120 lootPositiveCold=1 predictedWinning=1 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 735 -100 0 5120
+DISC289_CROSS_DONE seed=735 next=6144 lootPositiveCold=1 predictedWinning=1 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 735 -100 0 6144
+DISC289_CROSS_DONE seed=735 next=7168 lootPositiveCold=1 predictedWinning=1 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 735 -100 0 7168
+DISC289_CROSS_DONE seed=735 next=8192 lootPositiveCold=0 predictedWinning=0 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 735 -100 0 8192
+DISC289_CROSS_DONE seed=735 next=9216 lootPositiveCold=3 predictedWinning=3 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 735 -100 0 9216
+DISC289_CROSS_DONE seed=735 next=10240 lootPositiveCold=1 predictedWinning=1 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 735 -100 0 10240
+DISC289_CROSS_DONE seed=735 next=11264 lootPositiveCold=1 predictedWinning=1 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 735 -100 0 11264
+DISC289_CROSS_DONE seed=735 next=12288 lootPositiveCold=2 predictedWinning=2 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 735 -100 0 12288
+DISC289_CROSS_DONE seed=735 next=13312 lootPositiveCold=0 predictedWinning=0 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 735 -100 0 13312
+DISC289_CROSS_DONE seed=735 next=14336 lootPositiveCold=2 predictedWinning=2 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 735 -100 0 14336
+DISC289_CROSS_DONE seed=735 next=15360 lootPositiveCold=0 predictedWinning=0 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 735 -100 0 15360
+DISC289_CROSS_DONE seed=735 next=16384 lootPositiveCold=0 predictedWinning=0 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 735 -100 0 16384
+DISC289_CROSS_DONE seed=735 next=17408 lootPositiveCold=0 predictedWinning=0 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 735 -100 0 17408
+DISC289_CROSS_DONE seed=735 next=18432 lootPositiveCold=0 predictedWinning=0 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 735 -100 0 18432
+DISC289_CROSS_DONE seed=735 next=19456 lootPositiveCold=3 predictedWinning=3 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 735 -100 0 19456
+DISC289_CROSS_DONE seed=735 next=20480 lootPositiveCold=1 predictedWinning=1 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 735 -100 0 20480
+DISC289_CROSS_DONE seed=735 next=21504 lootPositiveCold=1 predictedWinning=1 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 735 -100 0 21504
+DISC289_CROSS_DONE seed=735 next=22528 lootPositiveCold=2 predictedWinning=2 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 735 -100 0 22528
+DISC289_CROSS_DONE seed=735 next=23552 lootPositiveCold=2 predictedWinning=2 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 735 -100 0 23552
+DISC289_CROSS_DONE seed=735 next=24576 lootPositiveCold=0 predictedWinning=0 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 735 -100 0 24576
+DISC289_CROSS_DONE seed=735 next=25600 lootPositiveCold=1 predictedWinning=1 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 735 -100 0 25600
+DISC289_CROSS_DONE seed=735 next=26624 lootPositiveCold=0 predictedWinning=0 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 735 -100 0 26624
+DISC289_CROSS_DONE seed=735 next=27648 lootPositiveCold=2 predictedWinning=2 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 735 -100 0 27648
+DISC289_CROSS_DONE seed=735 next=28672 lootPositiveCold=0 predictedWinning=0 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 735 -100 0 28672
+DISC289_CROSS_DONE seed=735 next=29696 lootPositiveCold=2 predictedWinning=2 positive=0
+QA> execute in minecraft:overworld run riftcraftsicecrossseek 735 -100 0 29696
+DISC289_CROSS_CANDIDATE seed=735 index=30048 x=-125408 z=21712 box=BoundingBox{minX=-125403, minY=134, minZ=21714, maxX=-125393, maxY=139, maxZ=21719} predictedSeed=8155967325075832841 predictedChestXZ=-125395,21716 guaranteedLootTablePrediction=true
+DISC289_CROSS_DONE seed=735 next=30049 lootPositiveCold=2 predictedWinning=2 positive=1
+QA> stop
+[16:54:54] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping the server
+[16:54:54] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[16:54:54] [Server thread/INFO] [minecraft/MinecraftServer]: Saving players
+[16:54:54] [Server thread/INFO] [minecraft/MinecraftServer]: Saving worlds
+[16:54:57] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[CloseBrushSynthetic]'/minecraft:overworld
+[16:55:20] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[CloseBrushSynthetic]'/minecraft:the_nether
+[16:55:20] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[CloseBrushSynthetic]'/riftstrata:far_rift
+[16:55:20] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[CloseBrushSynthetic]'/minecraft:the_end
+[16:55:20] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (CloseBrushSynthetic): All chunks are saved
+[16:55:20] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[16:55:20] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (far_rift): All chunks are saved
+[16:55:20] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[16:55:20] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved

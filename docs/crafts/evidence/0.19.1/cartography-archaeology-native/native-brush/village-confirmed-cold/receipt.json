@@ -1,0 +1,14 @@
+{
+  "package": "a0eb564ab5e5f2636f559e4c88e92bb7cf9761ab69c702d05767c543a42cf2e4",
+  "observer": "d1f3ef330eb948c69337ee9bae90d9d7822a94136b86f7b02c41e6f049a85146",
+  "seed": 2029,
+  "warm_log_sha": "f22f17d13929052d313745856e827452f47c5d64ccf7035445d25eec5ee37c0d",
+  "cold": {
+    "label": "cold",
+    "records": [
+      "BRUSH288_NATIVE_PASS village mode=cold loot={Count:1b,id:\"minecraft:iron_nugget\"} drop=1 inventory=0 age=94"
+    ],
+    "exit": 0,
+    "log_sha": "f3a708c81b2435887409a2b4fdff1c22a6efb46922fd85981c367803c038fe09"
+  }
+}

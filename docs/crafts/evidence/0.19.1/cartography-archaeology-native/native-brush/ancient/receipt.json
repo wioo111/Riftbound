@@ -1,0 +1,15 @@
+{
+  "package": "a0eb564ab5e5f2636f559e4c88e92bb7cf9761ab69c702d05767c543a42cf2e4",
+  "observer": "d1f3ef330eb948c69337ee9bae90d9d7822a94136b86f7b02c41e6f049a85146",
+  "seed": 12001,
+  "pulse_observer": "86abc92b935a5d507b0353aceb6fc24b46c140c16dde7b0c443a1d454ebb200e",
+  "eco_observer": "66ad3f8889509e1c5bc8aff384bd9a388bd1a9895859c05caa2c30d956c0d94c",
+  "warm": {
+    "label": "warm",
+    "records": [
+      "BRUSH288_NATIVE_PASS ancient mode=normal loot={Count:1b,id:\"riftstrata:scrap_copper_parts\"} drop=0 inventory=1 age=94"
+    ],
+    "exit": 0,
+    "log_sha": "5c3eb8e2283912db2322547b013ad95ddd3641f8c22660f727a4aa278359d972"
+  }
+}

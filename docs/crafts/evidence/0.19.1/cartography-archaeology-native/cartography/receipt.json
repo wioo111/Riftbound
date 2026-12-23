@@ -1,0 +1,21 @@
+{
+  "package": "c83a3629cfd7661c6037e61f02a44cae4ff98006034dd99fc2558db15b001566",
+  "observer": "d538492cef8251b7a880ca6df58e46fb8e180a7012dbc09444faf955e36bc180",
+  "warm": {
+    "mode": "warm",
+    "result": [
+      "ARCH288_WEIGHTS_DONE 10240 native paired seeds, 20480 loot draws",
+      "CRAFTS288 DONE"
+    ],
+    "exit": 0,
+    "log_sha": "6892e2beed10789e485d5aeeebec7baf810e18654fa661d43f2e19f956611f7b"
+  },
+  "cold": {
+    "mode": "cold",
+    "result": [
+      "CRAFTS288 COLD_DONE old=799 replacement=800"
+    ],
+    "exit": 0,
+    "log_sha": "dff806a3a0e00cf976aaa83b78c206e858e7810e6bc642ce8332317dea3d6c87"
+  }
+}

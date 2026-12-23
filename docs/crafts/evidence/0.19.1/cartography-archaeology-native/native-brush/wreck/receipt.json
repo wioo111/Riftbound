@@ -1,0 +1,27 @@
+{
+  "package": "a0eb564ab5e5f2636f559e4c88e92bb7cf9761ab69c702d05767c543a42cf2e4",
+  "observer": "f41fab6eea46a2581ac652daf97ae1c3d2d4bc0de8bded588e536f8a98be97ff",
+  "seed": 12001,
+  "pulse_observer": "86abc92b935a5d507b0353aceb6fc24b46c140c16dde7b0c443a1d454ebb200e",
+  "eco_observer": "66ad3f8889509e1c5bc8aff384bd9a388bd1a9895859c05caa2c30d956c0d94c",
+  "warm": {
+    "label": "warm",
+    "records": [
+      "PULSE285_PASS 24 totalTicks=1225",
+      "ECO281_CONTROLLED_PASS 53 {cooked_shark:3=1, raw_eel:2=1, scrap_copper_parts:3=8, cooked_venison:2=1, cooked_eel:2=1, raw_venison:2=1, rock_shell_fragment:3=1, cooked_crab:2=1, rusted_iron_parts:1=1, rusted_iron_parts:2=8, raw_crab:2=1, raw_shark:2=1}",
+      "BRUSH288_FAIL ancient java.lang.AssertionError: actual native use starts held brushing CONSUME",
+      "ECO281_NATIVE_NEAR_PASS copper_sentinel 3",
+      "ECO281_NATIVE_NEAR_HOLD ruin_scavenger no alive template creature within authentic bounded start",
+      "BRUSH288_NATIVE_PASS wreck mode=normal loot={Count:1b,id:\"minecraft:prismarine_shard\"} drop=0 inventory=1 age=94",
+      "ECO281_NATIVE_NEAR_PASS wreck_hermit 3",
+      "ECO281_NATURAL_PASS abyss_stalker 3",
+      "ECO281_NATURAL_HOLD no original spawn for star_deer",
+      "ECO281_NATURAL_PASS rock_shell 3",
+      "ECO281_NATURAL_PASS void_eel 3",
+      "DISC289_PREDICT_CONTROL world=-50119 chest=5437, 0, 3648 lootSeed=2351166111727656350 seq=37:4 prize=false",
+      "DISC289_PREDICT_CONTROL world=2066779 chest=-14048, 0, 11652 lootSeed=-2966314285399456073 seq=37:4 prize=false"
+    ],
+    "exit": 0,
+    "log_sha": "e4891fcc3affc7b7432639657f2edc21330e49ad883123f4d5eddcbce67f1e0e"
+  }
+}
