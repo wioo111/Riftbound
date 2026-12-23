@@ -1,0 +1,22 @@
+2026-12-23 10:28:07,383 main WARN Advanced terminal features are not available in this environment
+WRECK_LEAD_REJECT seed=2029 chunk=-18,-17 biome=minecraft:dripstone_caves
+WRECK_LEAD_REJECT nativeRNG seed=735 chunk=-22,-24 pocket=1 pool=1
+WRECK_LEAD_REJECT nativeRNG seed=12001 chunk=11,-73 pocket=2 pool=0
+WRECK_LEAD_REJECT seed=-50119 chunk=98,-79 biome=minecraft:warm_ocean
+WRECK_LEAD_REJECT nativeRNG seed=12001 chunk=-26,1 pocket=2 pool=1
+WRECK_LEAD_REJECT nativeRNG seed=735 chunk=-39,42 pocket=1 pool=1
+WRECK_LEAD_REJECT nativeRNG seed=2029 chunk=-26,-59 pocket=3 pool=0
+WRECK_LEAD_REJECT nativeRNG seed=12001 chunk=86,-23 pocket=3 pool=0
+WRECK_LEAD_REJECT nativeRNG seed=735 chunk=63,52 pocket=1 pool=1
+WRECK_LEAD_REJECT nativeRNG seed=735 chunk=41,-67 pocket=1 pool=0
+WRECK_LEAD_REJECT nativeRNG seed=-50119 chunk=93,-185 pocket=1 pool=1
+WRECK_LEAD_REJECT nativeRNG seed=735 chunk=85,40 pocket=1 pool=1
+WRECK_LEAD_REJECT nativeRNG seed=-50119 chunk=-31,-113 pocket=2 pool=1
+WRECK_LEAD_REJECT nativeRNG seed=12001 chunk=11,-120 pocket=2 pool=0
+WRECK_LEAD_REJECT nativeRNG seed=12001 chunk=13,55 pocket=3 pool=0
+WRECK_LEAD_REJECT nativeRNG seed=2029 chunk=92,-23 pocket=1 pool=1
+WRECK_LEAD_REJECT nativeRNG seed=-50119 chunk=4,-20 pocket=1 pool=1
+WRECK_LEAD_REJECT seed=-50119 chunk=131,-199 biome=minecraft:lukewarm_ocean
+WRECK_LEAD_REJECT nativeRNG seed=735 chunk=-59,99 pocket=1 pool=0
+WRECK_LEAD_REJECT seed=948123 chunk=-227,60 biome=minecraft:dripstone_caves
+WRECK_LEAD_END finite=20 passes=0 noChunks=true noWorldWrites=true

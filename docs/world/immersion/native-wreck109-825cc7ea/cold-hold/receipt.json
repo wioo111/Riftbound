@@ -1,0 +1,98 @@
+{
+  "candidate": "a4ddaa1fce6d14e312987b7dc918bf2c952b7ee58cf22a4e1a9de374951faf53",
+  "rawSha": "83fb43ea2f21dd7ad40b48254d9e14c8a3ff39f7405277fe7e75cb99a55935da",
+  "fixtureSha": "9aa840b75988ca86197349da03331ff29e0b5b1acd136f2f69c68d732f4862c2",
+  "javaExit": 0,
+  "fourDimensionsSaved": true,
+  "warmSourceUnchanged": "4adf0bf7c68d14c1b54c02f4f4b162139e0a802f597af68a2aa0ce66e81d3283",
+  "actualColdSameUuid": true,
+  "actualAperture12WaterAndNoCollision": true,
+  "actualMoves": 301,
+  "actualWetTicks": 285,
+  "actualMinAir": 300,
+  "actualPlayerHealth": 20,
+  "HOLD": "private planned route used feet-only BFS; actual head prismarine_bricks at -1227,41,-1546; no production issue",
+  "retainedColdMotherTree": "2742e392131842db6afa063385464851ca306b7be96bbf16d3756df5e5e7fc83",
+  "actualCollisionHeadState": "minecraft:prismarine_bricks",
+  "player": {
+    "UUID": [
+      -829322790,
+      -1145418392,
+      -1534218964,
+      419664137
+    ],
+    "Pos": [
+      -1226.5,
+      40.0,
+      -1544.699999988079
+    ],
+    "Health": 20.0,
+    "Inventory": [
+      {
+        "Slot": 0,
+        "id": "minecraft:glass_bottle",
+        "Count": 1
+      },
+      {
+        "Slot": 100,
+        "id": "minecraft:iron_boots",
+        "Count": 1,
+        "tag": {
+          "Damage": 0
+        }
+      },
+      {
+        "Slot": 101,
+        "id": "minecraft:iron_leggings",
+        "Count": 1,
+        "tag": {
+          "Damage": 0
+        }
+      },
+      {
+        "Slot": 102,
+        "id": "minecraft:iron_chestplate",
+        "Count": 1,
+        "tag": {
+          "Damage": 0
+        }
+      },
+      {
+        "Slot": 103,
+        "id": "minecraft:turtle_helmet",
+        "Count": 1,
+        "tag": {
+          "Damage": 0
+        }
+      }
+    ],
+    "ActiveEffects": [
+      {
+        "forge:id": "minecraft:water_breathing",
+        "Ambient": 0,
+        "CurativeItems": [
+          {
+            "id": "minecraft:milk_bucket",
+            "Count": 1
+          }
+        ],
+        "ShowIcon": 1,
+        "ShowParticles": 0,
+        "Duration": 9215,
+        "Id": 13,
+        "Amplifier": 0
+      }
+    ],
+    "SelectedItemSlot": 1
+  },
+  "originalUnopenedBarrel": {
+    "LootTable": "riftstrata:chests/abyss/supply",
+    "keepPacked": 0,
+    "x": -1229,
+    "y": 41,
+    "z": -1557,
+    "id": "minecraft:barrel",
+    "LootTableSeed": -8055833554038229099
+  },
+  "resumeSourceSha": "e33418be15eb95ecc8420b959bffbb59c96d6c7e817262932056221160172f4f"
+}

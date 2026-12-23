@@ -1,0 +1,4 @@
+2026-12-23 10:27:34,764 main WARN Advanced terminal features are not available in this environment
+WRECK_LEAD_REJECT seed=2029 chunk=-18,-17 biome=minecraft:dripstone_caves
+Exception in thread "main" java.lang.IllegalStateException: offline shortlist disagrees with native RNG [735, -22, -24]
+	at WreckPocketLeads.main(WreckPocketLeads.java:53)

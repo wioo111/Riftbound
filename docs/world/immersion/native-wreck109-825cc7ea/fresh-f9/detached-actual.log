@@ -1,0 +1,17 @@
+2026-12-23 10:28:55,104 main WARN Advanced terminal features are not available in this environment
+WRECK_LEAD_REJECT seed=2029 chunk=-18,-17 biome=minecraft:dripstone_caves
+WRECK_LEAD_REJECT seed=735 chunk=6,-25 depths=[16, 16, 16, 23, 20, 15, 26, 22, 20]
+WRECK_LEAD_REJECT seed=2029 chunk=9,-34 biome=minecraft:savanna
+WRECK_LEAD_REJECT seed=-50119 chunk=19,-73 biome=minecraft:river
+WRECK_LEAD_REJECT seed=-50119 chunk=98,-79 biome=minecraft:warm_ocean
+WRECK_LEAD_REJECT seed=12001 chunk=47,22 biome=minecraft:sunflower_plains
+WRECK_LEAD_REJECT seed=2029 chunk=9,-67 biome=minecraft:dripstone_caves
+WRECK_LEAD_REJECT seed=2029 chunk=-68,-26 biome=minecraft:river
+WRECK_LEAD_REJECT seed=12001 chunk=90,-77 biome=minecraft:taiga
+WRECK_LEAD_REJECT seed=12001 chunk=-61,22 biome=minecraft:river
+WRECK_LEAD_REJECT seed=948123 chunk=-233,-80 biome=minecraft:snowy_taiga
+WRECK_LEAD_REJECT seed=-50119 chunk=131,-199 biome=minecraft:lukewarm_ocean
+WRECK_LEAD_PASS seed=12001 chunk=-77,-97 anchor=-1239,15,-1558 biome=minecraft:deep_ocean depth=[25, 26, 24, 27, 39, 26, 26, 24, 26] stockPoolRoll=1 pocketRoll=0 waterColumns=42/42 NO_GENERATION
+WRECK_LEAD_REJECT seed=948123 chunk=-227,60 biome=minecraft:dripstone_caves
+WRECK_LEAD_REJECT seed=2029 chunk=93,80 biome=minecraft:plains
+WRECK_LEAD_END finite=15 passes=1 noChunks=true noWorldWrites=true

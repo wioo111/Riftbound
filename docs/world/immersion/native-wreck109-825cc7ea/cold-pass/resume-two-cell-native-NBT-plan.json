@@ -1,0 +1,1657 @@
+{
+  "sourceWorld": "runtime-20261223-103516/Wild275Synthetic",
+  "seed": 12001,
+  "scope": "Cold NBT only; two-block player AABB center, actual collision not yet run; no block edits",
+  "paths": {
+    "RESUME_TO_A": {
+      "cells": [
+        {
+          "local": [
+            12,
+            25,
+            13
+          ],
+          "world": [
+            -1227,
+            40,
+            -1545
+          ],
+          "foot": "minecraft:water",
+          "head": "minecraft:water",
+          "FULL": true
+        },
+        {
+          "local": [
+            13,
+            25,
+            13
+          ],
+          "world": [
+            -1226,
+            40,
+            -1545
+          ],
+          "foot": "minecraft:water",
+          "head": "minecraft:water",
+          "FULL": true
+        },
+        {
+          "local": [
+            13,
+            24,
+            13
+          ],
+          "world": [
+            -1226,
+            39,
+            -1545
+          ],
+          "foot": "minecraft:water",
+          "head": "minecraft:water",
+          "FULL": true
+        },
+        {
+          "local": [
+            13,
+            24,
+            12
+          ],
+          "world": [
+            -1226,
+            39,
+            -1546
+          ],
+          "foot": "minecraft:water",
+          "head": "minecraft:water",
+          "FULL": true
+        },
+        {
+          "local": [
+            13,
+            24,
+            11
+          ],
+          "world": [
+            -1226,
+            39,
+            -1547
+          ],
+          "foot": "minecraft:water",
+          "head": "minecraft:water",
+          "FULL": true
+        },
+        {
+          "local": [
+            13,
+            24,
+            10
+          ],
+          "world": [
+            -1226,
+            39,
+            -1548
+          ],
+          "foot": "minecraft:water",
+          "head": "minecraft:water",
+          "FULL": true
+        },
+        {
+          "local": [
+            13,
+            25,
+            10
+          ],
+          "world": [
+            -1226,
+            40,
+            -1548
+          ],
+          "foot": "minecraft:water",
+          "head": "minecraft:water",
+          "FULL": true
+        },
+        {
+          "local": [
+            13,
+            25,
+            9
+          ],
+          "world": [
+            -1226,
+            40,
+            -1549
+          ],
+          "foot": "minecraft:water",
+          "head": "minecraft:water",
+          "FULL": true
+        },
+        {
+          "local": [
+            13,
+            25,
+            8
+          ],
+          "world": [
+            -1226,
+            40,
+            -1550
+          ],
+          "foot": "minecraft:water",
+          "head": "minecraft:water",
+          "FULL": true
+        },
+        {
+          "local": [
+            12,
+            25,
+            8
+          ],
+          "world": [
+            -1227,
+            40,
+            -1550
+          ],
+          "foot": "minecraft:water",
+          "head": "minecraft:water",
+          "FULL": true
+        },
+        {
+          "local": [
+            12,
+            25,
+            7
+          ],
+          "world": [
+            -1227,
+            40,
+            -1551
+          ],
+          "foot": "minecraft:water",
+          "head": "minecraft:water",
+          "FULL": true
+        },
+        {
+          "local": [
+            12,
+            25,
+            6
+          ],
+          "world": [
+            -1227,
+            40,
+            -1552
+          ],
+          "foot": "minecraft:water",
+          "head": "minecraft:water",
+          "FULL": true
+        },
+        {
+          "local": [
+            12,
+            25,
+            5
+          ],
+          "world": [
+            -1227,
+            40,
+            -1553
+          ],
+          "foot": "minecraft:tall_seagrass",
+          "head": "minecraft:water",
+          "FULL": true
+        },
+        {
+          "local": [
+            12,
+            26,
+            5
+          ],
+          "world": [
+            -1227,
+            41,
+            -1553
+          ],
+          "foot": "minecraft:water",
+          "head": "minecraft:water",
+          "FULL": true
+        },
+        {
+          "local": [
+            12,
+            27,
+            5
+          ],
+          "world": [
+            -1227,
+            42,
+            -1553
+          ],
+          "foot": "minecraft:water",
+          "head": "minecraft:water",
+          "FULL": true
+        }
+      ],
+      "count": 15
+    },
+    "HATCH_A": {
+      "cells": [
+        {
+          "local": [
+            12,
+            27,
+            5
+          ],
+          "world": [
+            -1227,
+            42,
+            -1553
+          ],
+          "foot": "minecraft:water",
+          "head": "minecraft:water",
+          "FULL": true
+        },
+        {
+          "local": [
+            12,
+            27,
+            4
+          ],
+          "world": [
+            -1227,
+            42,
+            -1554
+          ],
+          "foot": "minecraft:tall_seagrass",
+          "head": "minecraft:tall_seagrass",
+          "FULL": true
+        },
+        {
+          "local": [
+            12,
+            27,
+            3
+          ],
+          "world": [
+            -1227,
+            42,
+            -1555
+          ],
+          "foot": "minecraft:water",
+          "head": "minecraft:water",
+          "FULL": true
+        },
+        {
+          "local": [
+            12,
+            27,
+            2
+          ],
+          "world": [
+            -1227,
+            42,
+            -1556
+          ],
+          "foot": "minecraft:water",
+          "head": "minecraft:water",
+          "FULL": true
+        },
+        {
+          "local": [
+            11,
+            27,
+            2
+          ],
+          "world": [
+            -1228,
+            42,
+            -1556
+          ],
+          "foot": "minecraft:water",
+          "head": "minecraft:water",
+          "FULL": true
+        },
+        {
+          "local": [
+            10,
+            27,
+            2
+          ],
+          "world": [
+            -1229,
+            42,
+            -1556
+          ],
+          "foot": "minecraft:water",
+          "head": "minecraft:water",
+          "FULL": true
+        },
+        {
+          "local": [
+            10,
+            26,
+            2
+          ],
+          "world": [
+            -1229,
+            41,
+            -1556
+          ],
+          "foot": "minecraft:water",
+          "head": "minecraft:water",
+          "FULL": true
+        }
+      ],
+      "count": 7
+    },
+    "BARREL_TO_B": {
+      "cells": [
+        {
+          "local": [
+            10,
+            26,
+            2
+          ],
+          "world": [
+            -1229,
+            41,
+            -1556
+          ],
+          "foot": "minecraft:water",
+          "head": "minecraft:water",
+          "FULL": true
+        },
+        {
+          "local": [
+            11,
+            26,
+            2
+          ],
+          "world": [
+            -1228,
+            41,
+            -1556
+          ],
+          "foot": "minecraft:water",
+          "head": "minecraft:water",
+          "FULL": true
+        },
+        {
+          "local": [
+            12,
+            26,
+            2
+          ],
+          "world": [
+            -1227,
+            41,
+            -1556
+          ],
+          "foot": "minecraft:water",
+          "head": "minecraft:water",
+          "FULL": true
+        },
+        {
+          "local": [
+            13,
+            26,
+            2
+          ],
+          "world": [
+            -1226,
+            41,
+            -1556
+          ],
+          "foot": "minecraft:water",
+          "head": "minecraft:water",
+          "FULL": true
+        },
+        {
+          "local": [
+            14,
+            26,
+            2
+          ],
+          "world": [
+            -1225,
+            41,
+            -1556
+          ],
+          "foot": "minecraft:water",
+          "head": "minecraft:water",
+          "FULL": true
+        },
+        {
+          "local": [
+            15,
+            26,
+            2
+          ],
+          "world": [
+            -1224,
+            41,
+            -1556
+          ],
+          "foot": "minecraft:water",
+          "head": "minecraft:water",
+          "FULL": true
+        },
+        {
+          "local": [
+            15,
+            27,
+            2
+          ],
+          "world": [
+            -1224,
+            42,
+            -1556
+          ],
+          "foot": "minecraft:water",
+          "head": "minecraft:water",
+          "FULL": true
+        },
+        {
+          "local": [
+            15,
+            27,
+            3
+          ],
+          "world": [
+            -1224,
+            42,
+            -1555
+          ],
+          "foot": "minecraft:water",
+          "head": "minecraft:water",
+          "FULL": true
+        },
+        {
+          "local": [
+            15,
+            27,
+            4
+          ],
+          "world": [
+            -1224,
+            42,
+            -1554
+          ],
+          "foot": "minecraft:kelp_plant",
+          "head": "minecraft:kelp",
+          "FULL": true
+        },
+        {
+          "local": [
+            15,
+            27,
+            5
+          ],
+          "world": [
+            -1224,
+            42,
+            -1553
+          ],
+          "foot": "minecraft:water",
+          "head": "minecraft:water",
+          "FULL": true
+        }
+      ],
+      "count": 10
+    },
+    "B_TO_BELL2": {
+      "cells": [
+        {
+          "local": [
+            15,
+            27,
+            5
+          ],
+          "world": [
+            -1224,
+            42,
+            -1553
+          ],
+          "foot": "minecraft:water",
+          "head": "minecraft:water",
+          "FULL": true
+        },
+        {
+          "local": [
+            14,
+            27,
+            5
+          ],
+          "world": [
+            -1225,
+            42,
+            -1553
+          ],
+          "foot": "minecraft:kelp_plant",
+          "head": "minecraft:kelp_plant",
+          "FULL": true
+        },
+        {
+          "local": [
+            13,
+            27,
+            5
+          ],
+          "world": [
+            -1226,
+            42,
+            -1553
+          ],
+          "foot": "minecraft:water",
+          "head": "minecraft:water",
+          "FULL": true
+        },
+        {
+          "local": [
+            13,
+            27,
+            6
+          ],
+          "world": [
+            -1226,
+            42,
+            -1552
+          ],
+          "foot": "minecraft:water",
+          "head": "minecraft:water",
+          "FULL": true
+        },
+        {
+          "local": [
+            13,
+            27,
+            7
+          ],
+          "world": [
+            -1226,
+            42,
+            -1551
+          ],
+          "foot": "minecraft:water",
+          "head": "minecraft:water",
+          "FULL": true
+        },
+        {
+          "local": [
+            13,
+            27,
+            8
+          ],
+          "world": [
+            -1226,
+            42,
+            -1550
+          ],
+          "foot": "minecraft:water",
+          "head": "minecraft:water",
+          "FULL": true
+        },
+        {
+          "local": [
+            13,
+            27,
+            9
+          ],
+          "world": [
+            -1226,
+            42,
+            -1549
+          ],
+          "foot": "minecraft:water",
+          "head": "minecraft:water",
+          "FULL": true
+        },
+        {
+          "local": [
+            13,
+            27,
+            10
+          ],
+          "world": [
+            -1226,
+            42,
+            -1548
+          ],
+          "foot": "minecraft:water",
+          "head": "minecraft:water",
+          "FULL": true
+        },
+        {
+          "local": [
+            13,
+            26,
+            10
+          ],
+          "world": [
+            -1226,
+            41,
+            -1548
+          ],
+          "foot": "minecraft:water",
+          "head": "minecraft:water",
+          "FULL": true
+        },
+        {
+          "local": [
+            13,
+            25,
+            10
+          ],
+          "world": [
+            -1226,
+            40,
+            -1548
+          ],
+          "foot": "minecraft:water",
+          "head": "minecraft:water",
+          "FULL": true
+        },
+        {
+          "local": [
+            13,
+            24,
+            10
+          ],
+          "world": [
+            -1226,
+            39,
+            -1548
+          ],
+          "foot": "minecraft:water",
+          "head": "minecraft:water",
+          "FULL": true
+        },
+        {
+          "local": [
+            13,
+            24,
+            11
+          ],
+          "world": [
+            -1226,
+            39,
+            -1547
+          ],
+          "foot": "minecraft:water",
+          "head": "minecraft:water",
+          "FULL": true
+        },
+        {
+          "local": [
+            13,
+            24,
+            12
+          ],
+          "world": [
+            -1226,
+            39,
+            -1546
+          ],
+          "foot": "minecraft:water",
+          "head": "minecraft:water",
+          "FULL": true
+        },
+        {
+          "local": [
+            13,
+            24,
+            13
+          ],
+          "world": [
+            -1226,
+            39,
+            -1545
+          ],
+          "foot": "minecraft:water",
+          "head": "minecraft:water",
+          "FULL": true
+        },
+        {
+          "local": [
+            13,
+            24,
+            14
+          ],
+          "world": [
+            -1226,
+            39,
+            -1544
+          ],
+          "foot": "minecraft:water",
+          "head": "minecraft:water",
+          "FULL": true
+        },
+        {
+          "local": [
+            13,
+            25,
+            14
+          ],
+          "world": [
+            -1226,
+            40,
+            -1544
+          ],
+          "foot": "minecraft:water",
+          "head": "minecraft:water",
+          "FULL": true
+        },
+        {
+          "local": [
+            13,
+            26,
+            14
+          ],
+          "world": [
+            -1226,
+            41,
+            -1544
+          ],
+          "foot": "minecraft:water",
+          "head": "minecraft:water",
+          "FULL": true
+        },
+        {
+          "local": [
+            13,
+            27,
+            14
+          ],
+          "world": [
+            -1226,
+            42,
+            -1544
+          ],
+          "foot": "minecraft:water",
+          "head": "minecraft:air",
+          "FULL": true
+        },
+        {
+          "local": [
+            13,
+            28,
+            14
+          ],
+          "world": [
+            -1226,
+            43,
+            -1544
+          ],
+          "foot": "minecraft:air",
+          "head": "minecraft:air",
+          "FULL": true
+        },
+        {
+          "local": [
+            13,
+            28,
+            15
+          ],
+          "world": [
+            -1226,
+            43,
+            -1543
+          ],
+          "foot": "minecraft:air",
+          "head": "minecraft:air",
+          "FULL": true
+        }
+      ],
+      "count": 20
+    },
+    "BELL1_TO_BELL2": {
+      "cells": [
+        {
+          "local": [
+            5,
+            40,
+            15
+          ],
+          "world": [
+            -1234,
+            55,
+            -1543
+          ],
+          "foot": "minecraft:air",
+          "head": "minecraft:air",
+          "FULL": true
+        },
+        {
+          "local": [
+            5,
+            40,
+            14
+          ],
+          "world": [
+            -1234,
+            55,
+            -1544
+          ],
+          "foot": "minecraft:air",
+          "head": "minecraft:air",
+          "FULL": true
+        },
+        {
+          "local": [
+            5,
+            39,
+            14
+          ],
+          "world": [
+            -1234,
+            54,
+            -1544
+          ],
+          "foot": "minecraft:water",
+          "head": "minecraft:air",
+          "FULL": true
+        },
+        {
+          "local": [
+            5,
+            38,
+            14
+          ],
+          "world": [
+            -1234,
+            53,
+            -1544
+          ],
+          "foot": "minecraft:water",
+          "head": "minecraft:water",
+          "FULL": true
+        },
+        {
+          "local": [
+            5,
+            37,
+            14
+          ],
+          "world": [
+            -1234,
+            52,
+            -1544
+          ],
+          "foot": "minecraft:water",
+          "head": "minecraft:water",
+          "FULL": true
+        },
+        {
+          "local": [
+            5,
+            36,
+            14
+          ],
+          "world": [
+            -1234,
+            51,
+            -1544
+          ],
+          "foot": "minecraft:water",
+          "head": "minecraft:water",
+          "FULL": true
+        },
+        {
+          "local": [
+            6,
+            36,
+            14
+          ],
+          "world": [
+            -1233,
+            51,
+            -1544
+          ],
+          "foot": "minecraft:water",
+          "head": "minecraft:water",
+          "FULL": true
+        },
+        {
+          "local": [
+            7,
+            36,
+            14
+          ],
+          "world": [
+            -1232,
+            51,
+            -1544
+          ],
+          "foot": "minecraft:water",
+          "head": "minecraft:water",
+          "FULL": true
+        },
+        {
+          "local": [
+            8,
+            36,
+            14
+          ],
+          "world": [
+            -1231,
+            51,
+            -1544
+          ],
+          "foot": "minecraft:water",
+          "head": "minecraft:water",
+          "FULL": true
+        },
+        {
+          "local": [
+            8,
+            35,
+            14
+          ],
+          "world": [
+            -1231,
+            50,
+            -1544
+          ],
+          "foot": "minecraft:water",
+          "head": "minecraft:water",
+          "FULL": true
+        },
+        {
+          "local": [
+            8,
+            34,
+            14
+          ],
+          "world": [
+            -1231,
+            49,
+            -1544
+          ],
+          "foot": "minecraft:water",
+          "head": "minecraft:water",
+          "FULL": true
+        },
+        {
+          "local": [
+            8,
+            33,
+            14
+          ],
+          "world": [
+            -1231,
+            48,
+            -1544
+          ],
+          "foot": "minecraft:water",
+          "head": "minecraft:water",
+          "FULL": true
+        },
+        {
+          "local": [
+            8,
+            32,
+            14
+          ],
+          "world": [
+            -1231,
+            47,
+            -1544
+          ],
+          "foot": "minecraft:water",
+          "head": "minecraft:water",
+          "FULL": true
+        },
+        {
+          "local": [
+            8,
+            31,
+            14
+          ],
+          "world": [
+            -1231,
+            46,
+            -1544
+          ],
+          "foot": "minecraft:water",
+          "head": "minecraft:water",
+          "FULL": true
+        },
+        {
+          "local": [
+            8,
+            30,
+            14
+          ],
+          "world": [
+            -1231,
+            45,
+            -1544
+          ],
+          "foot": "minecraft:water",
+          "head": "minecraft:water",
+          "FULL": true
+        },
+        {
+          "local": [
+            8,
+            29,
+            14
+          ],
+          "world": [
+            -1231,
+            44,
+            -1544
+          ],
+          "foot": "minecraft:water",
+          "head": "minecraft:water",
+          "FULL": true
+        },
+        {
+          "local": [
+            8,
+            28,
+            14
+          ],
+          "world": [
+            -1231,
+            43,
+            -1544
+          ],
+          "foot": "minecraft:water",
+          "head": "minecraft:water",
+          "FULL": true
+        },
+        {
+          "local": [
+            8,
+            27,
+            14
+          ],
+          "world": [
+            -1231,
+            42,
+            -1544
+          ],
+          "foot": "minecraft:water",
+          "head": "minecraft:water",
+          "FULL": true
+        },
+        {
+          "local": [
+            8,
+            26,
+            14
+          ],
+          "world": [
+            -1231,
+            41,
+            -1544
+          ],
+          "foot": "minecraft:water",
+          "head": "minecraft:water",
+          "FULL": true
+        },
+        {
+          "local": [
+            8,
+            25,
+            14
+          ],
+          "world": [
+            -1231,
+            40,
+            -1544
+          ],
+          "foot": "minecraft:water",
+          "head": "minecraft:water",
+          "FULL": true
+        },
+        {
+          "local": [
+            8,
+            24,
+            14
+          ],
+          "world": [
+            -1231,
+            39,
+            -1544
+          ],
+          "foot": "minecraft:water",
+          "head": "minecraft:water",
+          "FULL": true
+        },
+        {
+          "local": [
+            9,
+            24,
+            14
+          ],
+          "world": [
+            -1230,
+            39,
+            -1544
+          ],
+          "foot": "minecraft:water",
+          "head": "minecraft:water",
+          "FULL": true
+        },
+        {
+          "local": [
+            10,
+            24,
+            14
+          ],
+          "world": [
+            -1229,
+            39,
+            -1544
+          ],
+          "foot": "minecraft:water",
+          "head": "minecraft:water",
+          "FULL": true
+        },
+        {
+          "local": [
+            11,
+            24,
+            14
+          ],
+          "world": [
+            -1228,
+            39,
+            -1544
+          ],
+          "foot": "minecraft:water",
+          "head": "minecraft:water",
+          "FULL": true
+        },
+        {
+          "local": [
+            12,
+            24,
+            14
+          ],
+          "world": [
+            -1227,
+            39,
+            -1544
+          ],
+          "foot": "minecraft:water",
+          "head": "minecraft:water",
+          "FULL": true
+        },
+        {
+          "local": [
+            13,
+            24,
+            14
+          ],
+          "world": [
+            -1226,
+            39,
+            -1544
+          ],
+          "foot": "minecraft:water",
+          "head": "minecraft:water",
+          "FULL": true
+        },
+        {
+          "local": [
+            13,
+            25,
+            14
+          ],
+          "world": [
+            -1226,
+            40,
+            -1544
+          ],
+          "foot": "minecraft:water",
+          "head": "minecraft:water",
+          "FULL": true
+        },
+        {
+          "local": [
+            13,
+            26,
+            14
+          ],
+          "world": [
+            -1226,
+            41,
+            -1544
+          ],
+          "foot": "minecraft:water",
+          "head": "minecraft:water",
+          "FULL": true
+        },
+        {
+          "local": [
+            13,
+            27,
+            14
+          ],
+          "world": [
+            -1226,
+            42,
+            -1544
+          ],
+          "foot": "minecraft:water",
+          "head": "minecraft:air",
+          "FULL": true
+        },
+        {
+          "local": [
+            13,
+            28,
+            14
+          ],
+          "world": [
+            -1226,
+            43,
+            -1544
+          ],
+          "foot": "minecraft:air",
+          "head": "minecraft:air",
+          "FULL": true
+        },
+        {
+          "local": [
+            13,
+            28,
+            15
+          ],
+          "world": [
+            -1226,
+            43,
+            -1543
+          ],
+          "foot": "minecraft:air",
+          "head": "minecraft:air",
+          "FULL": true
+        }
+      ],
+      "count": 31
+    },
+    "SURFACE_TO_BELL1": {
+      "cells": [
+        {
+          "local": [
+            4,
+            48,
+            14
+          ],
+          "world": [
+            -1235,
+            63,
+            -1544
+          ],
+          "foot": "minecraft:air",
+          "head": "minecraft:air",
+          "FULL": true
+        },
+        {
+          "local": [
+            4,
+            47,
+            14
+          ],
+          "world": [
+            -1235,
+            62,
+            -1544
+          ],
+          "foot": "minecraft:water",
+          "head": "minecraft:air",
+          "FULL": true
+        },
+        {
+          "local": [
+            4,
+            46,
+            14
+          ],
+          "world": [
+            -1235,
+            61,
+            -1544
+          ],
+          "foot": "minecraft:kelp",
+          "head": "minecraft:water",
+          "FULL": true
+        },
+        {
+          "local": [
+            5,
+            46,
+            14
+          ],
+          "world": [
+            -1234,
+            61,
+            -1544
+          ],
+          "foot": "minecraft:water",
+          "head": "minecraft:water",
+          "FULL": true
+        },
+        {
+          "local": [
+            6,
+            46,
+            14
+          ],
+          "world": [
+            -1233,
+            61,
+            -1544
+          ],
+          "foot": "minecraft:water",
+          "head": "minecraft:water",
+          "FULL": true
+        },
+        {
+          "local": [
+            7,
+            46,
+            14
+          ],
+          "world": [
+            -1232,
+            61,
+            -1544
+          ],
+          "foot": "minecraft:water",
+          "head": "minecraft:water",
+          "FULL": true
+        },
+        {
+          "local": [
+            8,
+            46,
+            14
+          ],
+          "world": [
+            -1231,
+            61,
+            -1544
+          ],
+          "foot": "minecraft:water",
+          "head": "minecraft:water",
+          "FULL": true
+        },
+        {
+          "local": [
+            8,
+            45,
+            14
+          ],
+          "world": [
+            -1231,
+            60,
+            -1544
+          ],
+          "foot": "minecraft:water",
+          "head": "minecraft:water",
+          "FULL": true
+        },
+        {
+          "local": [
+            8,
+            44,
+            14
+          ],
+          "world": [
+            -1231,
+            59,
+            -1544
+          ],
+          "foot": "minecraft:water",
+          "head": "minecraft:water",
+          "FULL": true
+        },
+        {
+          "local": [
+            8,
+            43,
+            14
+          ],
+          "world": [
+            -1231,
+            58,
+            -1544
+          ],
+          "foot": "minecraft:water",
+          "head": "minecraft:water",
+          "FULL": true
+        },
+        {
+          "local": [
+            8,
+            42,
+            14
+          ],
+          "world": [
+            -1231,
+            57,
+            -1544
+          ],
+          "foot": "minecraft:water",
+          "head": "minecraft:water",
+          "FULL": true
+        },
+        {
+          "local": [
+            8,
+            41,
+            14
+          ],
+          "world": [
+            -1231,
+            56,
+            -1544
+          ],
+          "foot": "minecraft:water",
+          "head": "minecraft:water",
+          "FULL": true
+        },
+        {
+          "local": [
+            8,
+            40,
+            14
+          ],
+          "world": [
+            -1231,
+            55,
+            -1544
+          ],
+          "foot": "minecraft:water",
+          "head": "minecraft:water",
+          "FULL": true
+        },
+        {
+          "local": [
+            8,
+            39,
+            14
+          ],
+          "world": [
+            -1231,
+            54,
+            -1544
+          ],
+          "foot": "minecraft:water",
+          "head": "minecraft:water",
+          "FULL": true
+        },
+        {
+          "local": [
+            8,
+            38,
+            14
+          ],
+          "world": [
+            -1231,
+            53,
+            -1544
+          ],
+          "foot": "minecraft:water",
+          "head": "minecraft:water",
+          "FULL": true
+        },
+        {
+          "local": [
+            8,
+            37,
+            14
+          ],
+          "world": [
+            -1231,
+            52,
+            -1544
+          ],
+          "foot": "minecraft:water",
+          "head": "minecraft:water",
+          "FULL": true
+        },
+        {
+          "local": [
+            8,
+            36,
+            14
+          ],
+          "world": [
+            -1231,
+            51,
+            -1544
+          ],
+          "foot": "minecraft:water",
+          "head": "minecraft:water",
+          "FULL": true
+        },
+        {
+          "local": [
+            7,
+            36,
+            14
+          ],
+          "world": [
+            -1232,
+            51,
+            -1544
+          ],
+          "foot": "minecraft:water",
+          "head": "minecraft:water",
+          "FULL": true
+        },
+        {
+          "local": [
+            6,
+            36,
+            14
+          ],
+          "world": [
+            -1233,
+            51,
+            -1544
+          ],
+          "foot": "minecraft:water",
+          "head": "minecraft:water",
+          "FULL": true
+        },
+        {
+          "local": [
+            5,
+            36,
+            14
+          ],
+          "world": [
+            -1234,
+            51,
+            -1544
+          ],
+          "foot": "minecraft:water",
+          "head": "minecraft:water",
+          "FULL": true
+        },
+        {
+          "local": [
+            5,
+            37,
+            14
+          ],
+          "world": [
+            -1234,
+            52,
+            -1544
+          ],
+          "foot": "minecraft:water",
+          "head": "minecraft:water",
+          "FULL": true
+        },
+        {
+          "local": [
+            5,
+            38,
+            14
+          ],
+          "world": [
+            -1234,
+            53,
+            -1544
+          ],
+          "foot": "minecraft:water",
+          "head": "minecraft:water",
+          "FULL": true
+        },
+        {
+          "local": [
+            5,
+            39,
+            14
+          ],
+          "world": [
+            -1234,
+            54,
+            -1544
+          ],
+          "foot": "minecraft:water",
+          "head": "minecraft:air",
+          "FULL": true
+        },
+        {
+          "local": [
+            5,
+            40,
+            14
+          ],
+          "world": [
+            -1234,
+            55,
+            -1544
+          ],
+          "foot": "minecraft:air",
+          "head": "minecraft:air",
+          "FULL": true
+        },
+        {
+          "local": [
+            5,
+            40,
+            15
+          ],
+          "world": [
+            -1234,
+            55,
+            -1543
+          ],
+          "foot": "minecraft:air",
+          "head": "minecraft:air",
+          "FULL": true
+        }
+      ],
+      "count": 25
+    }
+  }
+}

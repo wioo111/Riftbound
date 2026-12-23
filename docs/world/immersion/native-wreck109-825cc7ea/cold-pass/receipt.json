@@ -1,0 +1,425 @@
+{
+  "candidateSha": "a4ddaa1fce6d14e312987b7dc918bf2c952b7ee58cf22a4e1a9de374951faf53",
+  "fixtureSha": "486c067ff63be9ed7731351f64a2ce9645a31a8f3fa9f9617ee2cc4922cf1153",
+  "rawSha": "301ca4dd274e8ca536b1bf742aed53a596e02059bb48248ba942e5c74246d23a",
+  "javaExit": 0,
+  "fourDimensionsSaved": true,
+  "originalMotherTreeUnchanged": "2742e392131842db6afa063385464851ca306b7be96bbf16d3756df5e5e7fc83",
+  "actualColdSameUuid": "ce9189da-bbba-4d68-a48d-ad2c19039109",
+  "actualNativeStructureStart": [
+    -77,
+    -97
+  ],
+  "actualNativePiece": "riftstrata:abyss/trench_living_wreck_pocket",
+  "actualNativeBounds": [
+    -1239,
+    15,
+    -1558,
+    -1209,
+    67,
+    -1530
+  ],
+  "originalLootSeed": -8055833554038229099,
+  "actualFinalBarrelNBT": {
+    "keepPacked": 0,
+    "x": -1229,
+    "y": 41,
+    "Items": [],
+    "z": -1557,
+    "id": "minecraft:barrel"
+  },
+  "actualColdPlayer": {
+    "pos": [
+      -1234.5,
+      63.0,
+      -1543.5
+    ],
+    "health": 20.0,
+    "inventory": [
+      {
+        "Slot": 0,
+        "id": "minecraft:glass_bottle",
+        "Count": 1
+      },
+      {
+        "Slot": 7,
+        "id": "minecraft:cooked_cod",
+        "Count": 1
+      },
+      {
+        "Slot": 8,
+        "id": "minecraft:dried_kelp",
+        "Count": 4
+      },
+      {
+        "Slot": 100,
+        "id": "minecraft:iron_boots",
+        "Count": 1,
+        "tag": {
+          "Damage": 0
+        }
+      },
+      {
+        "Slot": 101,
+        "id": "minecraft:iron_leggings",
+        "Count": 1,
+        "tag": {
+          "Damage": 0
+        }
+      },
+      {
+        "Slot": 102,
+        "id": "minecraft:iron_chestplate",
+        "Count": 1,
+        "tag": {
+          "Damage": 0
+        }
+      },
+      {
+        "Slot": 103,
+        "id": "minecraft:turtle_helmet",
+        "Count": 1,
+        "tag": {
+          "Damage": 0
+        }
+      }
+    ],
+    "remainingEffects": [
+      {
+        "forge:id": "minecraft:water_breathing",
+        "Ambient": 0,
+        "CurativeItems": [
+          {
+            "id": "minecraft:milk_bucket",
+            "Count": 1
+          }
+        ],
+        "ShowIcon": 1,
+        "ShowParticles": 0,
+        "Duration": 8489,
+        "Id": 13,
+        "Amplifier": 0
+      }
+    ],
+    "air": 300
+  },
+  "actualAperturesRetained": [
+    {
+      "local": [
+        12,
+        27,
+        3
+      ],
+      "actual": "minecraft:water"
+    },
+    {
+      "local": [
+        12,
+        28,
+        3
+      ],
+      "actual": "minecraft:water"
+    },
+    {
+      "local": [
+        12,
+        27,
+        4
+      ],
+      "actual": "minecraft:tall_seagrass"
+    },
+    {
+      "local": [
+        12,
+        28,
+        4
+      ],
+      "actual": "minecraft:tall_seagrass"
+    },
+    {
+      "local": [
+        12,
+        27,
+        5
+      ],
+      "actual": "minecraft:water"
+    },
+    {
+      "local": [
+        12,
+        28,
+        5
+      ],
+      "actual": "minecraft:water"
+    },
+    {
+      "local": [
+        15,
+        27,
+        3
+      ],
+      "actual": "minecraft:water"
+    },
+    {
+      "local": [
+        15,
+        28,
+        3
+      ],
+      "actual": "minecraft:water"
+    },
+    {
+      "local": [
+        15,
+        27,
+        4
+      ],
+      "actual": "minecraft:kelp_plant"
+    },
+    {
+      "local": [
+        15,
+        28,
+        4
+      ],
+      "actual": "minecraft:kelp"
+    },
+    {
+      "local": [
+        15,
+        27,
+        5
+      ],
+      "actual": "minecraft:water"
+    },
+    {
+      "local": [
+        15,
+        28,
+        5
+      ],
+      "actual": "minecraft:water"
+    }
+  ],
+  "actualNativeMoves": 511,
+  "actualWetTicks": 544,
+  "priorTwoBellsMoves": 301,
+  "priorTwoBellsWetTicks": 285,
+  "actualMinAir": 300,
+  "forcedChunks": 0,
+  "result": "PASS actual natural seed12001 second local trench, visited A and B and original surface, exact native loot once with empty replay, no new potion/block/entity",
+  "finalWorldTree": "9c8b4f77fe6ee6dde145615a39fce4a82c187481fc37aa2ac13edc43e5766a12",
+  "finalWorldFiles": [
+    {
+      "file": "DIM-1/data/capabilities.dat",
+      "sha256": "9dad459b3f201df11aafab8f80ff8b27efcbd7332062fdccb74a9dc734c16b92",
+      "bytes": 48
+    },
+    {
+      "file": "DIM-1/data/raids.dat",
+      "sha256": "325768d8f85fb18caec0407c76bc96c524947fe1e1d0cc071e4fbc7eb7195718",
+      "bytes": 90
+    },
+    {
+      "file": "DIM1/data/capabilities.dat",
+      "sha256": "9dad459b3f201df11aafab8f80ff8b27efcbd7332062fdccb74a9dc734c16b92",
+      "bytes": 48
+    },
+    {
+      "file": "DIM1/data/raids_end.dat",
+      "sha256": "325768d8f85fb18caec0407c76bc96c524947fe1e1d0cc071e4fbc7eb7195718",
+      "bytes": 90
+    },
+    {
+      "file": "advancements/ce9189da-bbba-4d68-a48d-ad2c19039109.json",
+      "sha256": "572153c741af7ec977512faba1eab4c385e30c5f5fa7045fda8b56a7517078f9",
+      "bytes": 4192
+    },
+    {
+      "file": "data/capabilities.dat",
+      "sha256": "9dad459b3f201df11aafab8f80ff8b27efcbd7332062fdccb74a9dc734c16b92",
+      "bytes": 48
+    },
+    {
+      "file": "data/raids.dat",
+      "sha256": "325768d8f85fb18caec0407c76bc96c524947fe1e1d0cc071e4fbc7eb7195718",
+      "bytes": 90
+    },
+    {
+      "file": "data/random_sequences.dat",
+      "sha256": "03cb623cdb0cbccd89fad141c98f24b6dbe6e84ad765e61f8e1657acc9e3d523",
+      "bytes": 389
+    },
+    {
+      "file": "data/riftstrata_blood_night.dat",
+      "sha256": "44435d5fa5dab3f9e4e50c5f1d93e762e0a25620d09588561673411a02077a07",
+      "bytes": 88
+    },
+    {
+      "file": "dimensions/riftstrata/far_rift/data/capabilities.dat",
+      "sha256": "9dad459b3f201df11aafab8f80ff8b27efcbd7332062fdccb74a9dc734c16b92",
+      "bytes": 48
+    },
+    {
+      "file": "dimensions/riftstrata/far_rift/data/raids.dat",
+      "sha256": "325768d8f85fb18caec0407c76bc96c524947fe1e1d0cc071e4fbc7eb7195718",
+      "bytes": 90
+    },
+    {
+      "file": "entities/r.-1.0.mca",
+      "sha256": "7aab6d68b82b714f2fddfdd395bbc074bde9fa2fc4793c1acf6f891fdafc7d53",
+      "bytes": 36864
+    },
+    {
+      "file": "entities/r.-3.-3.mca",
+      "sha256": "2c5901bd93e08105e747953e28087cc70baa600e51a8e075c142d3c164c6380e",
+      "bytes": 94208
+    },
+    {
+      "file": "entities/r.-3.-4.mca",
+      "sha256": "344f129ac95f1e0d8c526cff2138700ae6153b29ae06584beacfd76d4176131b",
+      "bytes": 102400
+    },
+    {
+      "file": "entities/r.0.0.mca",
+      "sha256": "43406e1ebd9bb0deaf68e555665fe34e81c3a15862d7b32708c1fb6722bdbf6a",
+      "bytes": 200704
+    },
+    {
+      "file": "level.dat",
+      "sha256": "c3733978d9b558f9b0e2da4a03e39c1dd7b48f706de5bd71bc82214426047e42",
+      "bytes": 42322
+    },
+    {
+      "file": "level.dat_old",
+      "sha256": "534d6f0d43b608911b2dce8104fa058fd1da393ef6a93482da4c36dc7e3bd908",
+      "bytes": 42318
+    },
+    {
+      "file": "playerdata/ce9189da-bbba-4d68-a48d-ad2c19039109.dat",
+      "sha256": "934d0bc3cc60b52b879065006a79d510e910020982a4acee64f212433fdd4482",
+      "bytes": 1320
+    },
+    {
+      "file": "playerdata/ce9189da-bbba-4d68-a48d-ad2c19039109.dat_old",
+      "sha256": "934d0bc3cc60b52b879065006a79d510e910020982a4acee64f212433fdd4482",
+      "bytes": 1320
+    },
+    {
+      "file": "poi/r.-1.-1.mca",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "file": "poi/r.-1.0.mca",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "file": "poi/r.-1.1.mca",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "file": "poi/r.-2.-3.mca",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "file": "poi/r.-2.-4.mca",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "file": "poi/r.-3.-3.mca",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "file": "poi/r.-3.-4.mca",
+      "sha256": "fc8924b4d7ce2188ce8e632de14d7988fe319d3e42b662a8670f86b1de303978",
+      "bytes": 12288
+    },
+    {
+      "file": "poi/r.0.-1.mca",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "file": "poi/r.0.0.mca",
+      "sha256": "53ab8bd7330b4f5baf0f0f1a2094e438e552f84d635ab8e70261d476a1f0df72",
+      "bytes": 20480
+    },
+    {
+      "file": "poi/r.0.1.mca",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "file": "region/r.-1.-1.mca",
+      "sha256": "c8ec31f5ed70cab3690834e2bb5435f99577b94b7372dd0fc008461b3c91d65a",
+      "bytes": 638976
+    },
+    {
+      "file": "region/r.-1.0.mca",
+      "sha256": "9789b885d3c0eb75a1fe93fd428a6917e9d63a2885da74408531b5d0da6b1bf2",
+      "bytes": 3301376
+    },
+    {
+      "file": "region/r.-1.1.mca",
+      "sha256": "0cff21a500767f630c858b2a4927f0f73bc586436a5fd5ad64baa7fcf1087fca",
+      "bytes": 290816
+    },
+    {
+      "file": "region/r.-2.-3.mca",
+      "sha256": "54910c11935d577b67ad0da81d5a03bf45b2e431c82d467bd4fdd088f7f901ef",
+      "bytes": 360448
+    },
+    {
+      "file": "region/r.-2.-4.mca",
+      "sha256": "f39b5f486f33f13a3ef3482207c878c5a64fa96f914817d29a149548cde3d3fc",
+      "bytes": 380928
+    },
+    {
+      "file": "region/r.-3.-3.mca",
+      "sha256": "eab209ddb0f510bbd13a628e906029f25f2133815f8d25684b1fa9ef5f0f1034",
+      "bytes": 3190784
+    },
+    {
+      "file": "region/r.-3.-4.mca",
+      "sha256": "f4a1c1a28c8a84c239910b975f5e119cf3b76aebab4686a926ba7a44bb205c01",
+      "bytes": 3354624
+    },
+    {
+      "file": "region/r.0.-1.mca",
+      "sha256": "bbd0c786e66c7bd2912b5df5fcf872a437142c7441aa7248716e170734589e72",
+      "bytes": 1044480
+    },
+    {
+      "file": "region/r.0.0.mca",
+      "sha256": "4032a253c0c127c2e14a6011dda0a0cc07d8aba63aaac975a7d6ba45b196de20",
+      "bytes": 5820416
+    },
+    {
+      "file": "region/r.0.1.mca",
+      "sha256": "cab80da7c2a74419d287d4a12dab0557b5a0e3951bbda08bba2e6c2c286208a8",
+      "bytes": 471040
+    },
+    {
+      "file": "serverconfig/forge-server.toml",
+      "sha256": "03c9b7a3a401c3103f6ab046293e1c95c532cb435fd7b18e86acf3861a8e2b96",
+      "bytes": 1491
+    },
+    {
+      "file": "session.lock",
+      "sha256": "51643361c79ecaef25a8de802de24f570ba25d9c2df1d22d94fade11b4f466cc",
+      "bytes": 3
+    },
+    {
+      "file": "stats/ce9189da-bbba-4d68-a48d-ad2c19039109.json",
+      "sha256": "46acfbf07b996d130a27d4c37a72454516bb537c98d3faa2bff3f4d9e3154635",
+      "bytes": 345
+    }
+  ],
+  "onlyThisFinalCopyDeletedAfterProof": true
+}

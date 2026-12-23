@@ -1,0 +1,253 @@
+{
+  "candidateSha": "95825dc82de1642070fe1474433d2c1b7974b1457ba761d9ca359f115d3d2d46",
+  "rawSha": "d08653e77739dd57b0fd13ecf6fda01a216935e5e08eb8f41275fea68eeabd3f",
+  "javaExit": 0,
+  "fourDimensionsSaved": true,
+  "kind": "actual native world natural pocket selected; traversal HOLD due private literal water predicate versus generated aquatic plants; no production edit",
+  "naturalStructureStart": [
+    -77,
+    -97
+  ],
+  "anchor": [
+    -1239,
+    15,
+    -1558
+  ],
+  "actualApertureColdNBT": [
+    {
+      "local": [
+        12,
+        27,
+        3
+      ],
+      "world": [
+        -1227,
+        42,
+        -1555
+      ],
+      "state": "minecraft:water",
+      "chunkStatus": "minecraft:full"
+    },
+    {
+      "local": [
+        12,
+        28,
+        3
+      ],
+      "world": [
+        -1227,
+        43,
+        -1555
+      ],
+      "state": "minecraft:water",
+      "chunkStatus": "minecraft:full"
+    },
+    {
+      "local": [
+        12,
+        27,
+        4
+      ],
+      "world": [
+        -1227,
+        42,
+        -1554
+      ],
+      "state": "minecraft:tall_seagrass",
+      "chunkStatus": "minecraft:full"
+    },
+    {
+      "local": [
+        12,
+        28,
+        4
+      ],
+      "world": [
+        -1227,
+        43,
+        -1554
+      ],
+      "state": "minecraft:tall_seagrass",
+      "chunkStatus": "minecraft:full"
+    },
+    {
+      "local": [
+        12,
+        27,
+        5
+      ],
+      "world": [
+        -1227,
+        42,
+        -1553
+      ],
+      "state": "minecraft:water",
+      "chunkStatus": "minecraft:full"
+    },
+    {
+      "local": [
+        12,
+        28,
+        5
+      ],
+      "world": [
+        -1227,
+        43,
+        -1553
+      ],
+      "state": "minecraft:water",
+      "chunkStatus": "minecraft:full"
+    },
+    {
+      "local": [
+        15,
+        27,
+        3
+      ],
+      "world": [
+        -1224,
+        42,
+        -1555
+      ],
+      "state": "minecraft:water",
+      "chunkStatus": "minecraft:full"
+    },
+    {
+      "local": [
+        15,
+        28,
+        3
+      ],
+      "world": [
+        -1224,
+        43,
+        -1555
+      ],
+      "state": "minecraft:water",
+      "chunkStatus": "minecraft:full"
+    },
+    {
+      "local": [
+        15,
+        27,
+        4
+      ],
+      "world": [
+        -1224,
+        42,
+        -1554
+      ],
+      "state": "minecraft:kelp_plant",
+      "chunkStatus": "minecraft:full"
+    },
+    {
+      "local": [
+        15,
+        28,
+        4
+      ],
+      "world": [
+        -1224,
+        43,
+        -1554
+      ],
+      "state": "minecraft:kelp",
+      "chunkStatus": "minecraft:full"
+    },
+    {
+      "local": [
+        15,
+        27,
+        5
+      ],
+      "world": [
+        -1224,
+        42,
+        -1553
+      ],
+      "state": "minecraft:water",
+      "chunkStatus": "minecraft:full"
+    },
+    {
+      "local": [
+        15,
+        28,
+        5
+      ],
+      "world": [
+        -1224,
+        43,
+        -1553
+      ],
+      "state": "minecraft:water",
+      "chunkStatus": "minecraft:full"
+    }
+  ],
+  "unopenedBarrel": {
+    "LootTable": "riftstrata:chests/abyss/supply",
+    "keepPacked": 0,
+    "x": -1229,
+    "y": 41,
+    "z": -1557,
+    "id": "minecraft:barrel",
+    "LootTableSeed": -8055833554038229099
+  },
+  "originalPlayer": {
+    "UUID": [
+      -829322790,
+      -1145418392,
+      -1534218964,
+      419664137
+    ],
+    "Pos": [
+      -1234.5,
+      63.0,
+      -1543.5
+    ],
+    "Health": 20.0,
+    "Inventory": [
+      {
+        "Slot": 0,
+        "id": "minecraft:potion",
+        "Count": 1,
+        "tag": {
+          "Potion": "minecraft:long_water_breathing"
+        }
+      },
+      {
+        "Slot": 100,
+        "id": "minecraft:iron_boots",
+        "Count": 1,
+        "tag": {
+          "Damage": 0
+        }
+      },
+      {
+        "Slot": 101,
+        "id": "minecraft:iron_leggings",
+        "Count": 1,
+        "tag": {
+          "Damage": 0
+        }
+      },
+      {
+        "Slot": 102,
+        "id": "minecraft:iron_chestplate",
+        "Count": 1,
+        "tag": {
+          "Damage": 0
+        }
+      },
+      {
+        "Slot": 103,
+        "id": "minecraft:turtle_helmet",
+        "Count": 1,
+        "tag": {
+          "Damage": 0
+        }
+      }
+    ]
+  },
+  "savedNaturalMotherTree": "4adf0bf7c68d14c1b54c02f4f4b162139e0a802f597af68a2aa0ce66e81d3283",
+  "worldRetained": "/workspace/scratch/8b668d397669/qa-wreck-pocket109/runtime-20261223-102950/Wild275Synthetic"
+}
