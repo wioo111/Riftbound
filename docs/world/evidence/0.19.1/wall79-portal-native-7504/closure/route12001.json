@@ -1,0 +1,883 @@
+{
+  "scope": "saved FULL natural voxels only; actual movement pending",
+  "seed": 12001,
+  "dimension": "minecraft:the_nether",
+  "start": [
+    -251.49858446954053,
+    66.02,
+    -42.41970173919455
+  ],
+  "hp": 20.0,
+  "end": [
+    -229,
+    32,
+    -27
+  ],
+  "real_steps": 95,
+  "route": [
+    {
+      "feet": [
+        -252,
+        66,
+        -43
+      ],
+      "support": "minecraft:netherrack",
+      "status": "minecraft:full"
+    },
+    {
+      "feet": [
+        -253,
+        66,
+        -43
+      ],
+      "support": "minecraft:netherrack",
+      "status": "minecraft:full"
+    },
+    {
+      "feet": [
+        -254,
+        66,
+        -43
+      ],
+      "support": "minecraft:netherrack",
+      "status": "minecraft:full"
+    },
+    {
+      "feet": [
+        -255,
+        66,
+        -43
+      ],
+      "support": "minecraft:netherrack",
+      "status": "minecraft:full"
+    },
+    {
+      "feet": [
+        -256,
+        66,
+        -43
+      ],
+      "support": "minecraft:netherrack",
+      "status": "minecraft:full"
+    },
+    {
+      "feet": [
+        -257,
+        66,
+        -43
+      ],
+      "support": "minecraft:netherrack",
+      "status": "minecraft:full"
+    },
+    {
+      "feet": [
+        -258,
+        66,
+        -43
+      ],
+      "support": "minecraft:netherrack",
+      "status": "minecraft:full"
+    },
+    {
+      "feet": [
+        -259,
+        66,
+        -43
+      ],
+      "support": "minecraft:netherrack",
+      "status": "minecraft:full"
+    },
+    {
+      "feet": [
+        -260,
+        66,
+        -43
+      ],
+      "support": "minecraft:netherrack",
+      "status": "minecraft:full"
+    },
+    {
+      "feet": [
+        -261,
+        67,
+        -43
+      ],
+      "support": "minecraft:netherrack",
+      "status": "minecraft:full"
+    },
+    {
+      "feet": [
+        -262,
+        67,
+        -43
+      ],
+      "support": "minecraft:netherrack",
+      "status": "minecraft:full"
+    },
+    {
+      "feet": [
+        -263,
+        67,
+        -43
+      ],
+      "support": "minecraft:netherrack",
+      "status": "minecraft:full"
+    },
+    {
+      "feet": [
+        -264,
+        68,
+        -43
+      ],
+      "support": "minecraft:netherrack",
+      "status": "minecraft:full"
+    },
+    {
+      "feet": [
+        -265,
+        68,
+        -43
+      ],
+      "support": "minecraft:netherrack",
+      "status": "minecraft:full"
+    },
+    {
+      "feet": [
+        -266,
+        68,
+        -43
+      ],
+      "support": "minecraft:netherrack",
+      "status": "minecraft:full"
+    },
+    {
+      "feet": [
+        -267,
+        68,
+        -43
+      ],
+      "support": "minecraft:netherrack",
+      "status": "minecraft:full"
+    },
+    {
+      "feet": [
+        -268,
+        68,
+        -43
+      ],
+      "support": "minecraft:netherrack",
+      "status": "minecraft:full"
+    },
+    {
+      "feet": [
+        -269,
+        68,
+        -43
+      ],
+      "support": "minecraft:netherrack",
+      "status": "minecraft:full"
+    },
+    {
+      "feet": [
+        -270,
+        68,
+        -43
+      ],
+      "support": "minecraft:netherrack",
+      "status": "minecraft:full"
+    },
+    {
+      "feet": [
+        -271,
+        69,
+        -43
+      ],
+      "support": "minecraft:netherrack",
+      "status": "minecraft:full"
+    },
+    {
+      "feet": [
+        -272,
+        69,
+        -43
+      ],
+      "support": "minecraft:netherrack",
+      "status": "minecraft:full"
+    },
+    {
+      "feet": [
+        -273,
+        69,
+        -43
+      ],
+      "support": "minecraft:netherrack",
+      "status": "minecraft:full"
+    },
+    {
+      "feet": [
+        -273,
+        68,
+        -42
+      ],
+      "support": "minecraft:netherrack",
+      "status": "minecraft:full"
+    },
+    {
+      "feet": [
+        -273,
+        68,
+        -41
+      ],
+      "support": "minecraft:netherrack",
+      "status": "minecraft:full"
+    },
+    {
+      "feet": [
+        -273,
+        67,
+        -40
+      ],
+      "support": "minecraft:netherrack",
+      "status": "minecraft:full"
+    },
+    {
+      "feet": [
+        -273,
+        66,
+        -39
+      ],
+      "support": "minecraft:netherrack",
+      "status": "minecraft:full"
+    },
+    {
+      "feet": [
+        -273,
+        65,
+        -38
+      ],
+      "support": "minecraft:netherrack",
+      "status": "minecraft:full"
+    },
+    {
+      "feet": [
+        -273,
+        64,
+        -37
+      ],
+      "support": "minecraft:netherrack",
+      "status": "minecraft:full"
+    },
+    {
+      "feet": [
+        -273,
+        63,
+        -36
+      ],
+      "support": "minecraft:netherrack",
+      "status": "minecraft:full"
+    },
+    {
+      "feet": [
+        -273,
+        62,
+        -35
+      ],
+      "support": "minecraft:netherrack",
+      "status": "minecraft:full"
+    },
+    {
+      "feet": [
+        -273,
+        61,
+        -34
+      ],
+      "support": "minecraft:netherrack",
+      "status": "minecraft:full"
+    },
+    {
+      "feet": [
+        -273,
+        60,
+        -33
+      ],
+      "support": "minecraft:netherrack",
+      "status": "minecraft:full"
+    },
+    {
+      "feet": [
+        -273,
+        59,
+        -32
+      ],
+      "support": "minecraft:netherrack",
+      "status": "minecraft:full"
+    },
+    {
+      "feet": [
+        -273,
+        59,
+        -31
+      ],
+      "support": "minecraft:netherrack",
+      "status": "minecraft:full"
+    },
+    {
+      "feet": [
+        -273,
+        58,
+        -30
+      ],
+      "support": "minecraft:netherrack",
+      "status": "minecraft:full"
+    },
+    {
+      "feet": [
+        -273,
+        57,
+        -29
+      ],
+      "support": "minecraft:netherrack",
+      "status": "minecraft:full"
+    },
+    {
+      "feet": [
+        -273,
+        56,
+        -28
+      ],
+      "support": "minecraft:netherrack",
+      "status": "minecraft:full"
+    },
+    {
+      "feet": [
+        -274,
+        55,
+        -28
+      ],
+      "support": "minecraft:netherrack",
+      "status": "minecraft:full"
+    },
+    {
+      "feet": [
+        -275,
+        55,
+        -28
+      ],
+      "support": "minecraft:netherrack",
+      "status": "minecraft:full"
+    },
+    {
+      "feet": [
+        -275,
+        54,
+        -27
+      ],
+      "support": "minecraft:netherrack",
+      "status": "minecraft:full"
+    },
+    {
+      "feet": [
+        -274,
+        53,
+        -27
+      ],
+      "support": "minecraft:netherrack",
+      "status": "minecraft:full"
+    },
+    {
+      "feet": [
+        -273,
+        53,
+        -27
+      ],
+      "support": "minecraft:netherrack",
+      "status": "minecraft:full"
+    },
+    {
+      "feet": [
+        -273,
+        52,
+        -26
+      ],
+      "support": "minecraft:netherrack",
+      "status": "minecraft:full"
+    },
+    {
+      "feet": [
+        -272,
+        51,
+        -26
+      ],
+      "support": "minecraft:netherrack",
+      "status": "minecraft:full"
+    },
+    {
+      "feet": [
+        -271,
+        50,
+        -26
+      ],
+      "support": "minecraft:netherrack",
+      "status": "minecraft:full"
+    },
+    {
+      "feet": [
+        -270,
+        49,
+        -26
+      ],
+      "support": "minecraft:netherrack",
+      "status": "minecraft:full"
+    },
+    {
+      "feet": [
+        -269,
+        48,
+        -26
+      ],
+      "support": "minecraft:netherrack",
+      "status": "minecraft:full"
+    },
+    {
+      "feet": [
+        -268,
+        47,
+        -26
+      ],
+      "support": "minecraft:netherrack",
+      "status": "minecraft:full"
+    },
+    {
+      "feet": [
+        -267,
+        46,
+        -26
+      ],
+      "support": "minecraft:netherrack",
+      "status": "minecraft:full"
+    },
+    {
+      "feet": [
+        -266,
+        45,
+        -26
+      ],
+      "support": "minecraft:netherrack",
+      "status": "minecraft:full"
+    },
+    {
+      "feet": [
+        -265,
+        45,
+        -26
+      ],
+      "support": "minecraft:netherrack",
+      "status": "minecraft:full"
+    },
+    {
+      "feet": [
+        -264,
+        44,
+        -26
+      ],
+      "support": "minecraft:netherrack",
+      "status": "minecraft:full"
+    },
+    {
+      "feet": [
+        -263,
+        43,
+        -26
+      ],
+      "support": "minecraft:netherrack",
+      "status": "minecraft:full"
+    },
+    {
+      "feet": [
+        -262,
+        43,
+        -26
+      ],
+      "support": "minecraft:netherrack",
+      "status": "minecraft:full"
+    },
+    {
+      "feet": [
+        -261,
+        43,
+        -26
+      ],
+      "support": "minecraft:netherrack",
+      "status": "minecraft:full"
+    },
+    {
+      "feet": [
+        -260,
+        42,
+        -26
+      ],
+      "support": "minecraft:netherrack",
+      "status": "minecraft:full"
+    },
+    {
+      "feet": [
+        -259,
+        42,
+        -26
+      ],
+      "support": "minecraft:netherrack",
+      "status": "minecraft:full"
+    },
+    {
+      "feet": [
+        -258,
+        41,
+        -26
+      ],
+      "support": "minecraft:netherrack",
+      "status": "minecraft:full"
+    },
+    {
+      "feet": [
+        -257,
+        41,
+        -26
+      ],
+      "support": "minecraft:netherrack",
+      "status": "minecraft:full"
+    },
+    {
+      "feet": [
+        -256,
+        40,
+        -26
+      ],
+      "support": "minecraft:netherrack",
+      "status": "minecraft:full"
+    },
+    {
+      "feet": [
+        -255,
+        40,
+        -26
+      ],
+      "support": "minecraft:netherrack",
+      "status": "minecraft:full"
+    },
+    {
+      "feet": [
+        -254,
+        39,
+        -26
+      ],
+      "support": "minecraft:netherrack",
+      "status": "minecraft:full"
+    },
+    {
+      "feet": [
+        -253,
+        39,
+        -26
+      ],
+      "support": "minecraft:netherrack",
+      "status": "minecraft:full"
+    },
+    {
+      "feet": [
+        -252,
+        39,
+        -26
+      ],
+      "support": "minecraft:netherrack",
+      "status": "minecraft:full"
+    },
+    {
+      "feet": [
+        -251,
+        38,
+        -26
+      ],
+      "support": "minecraft:netherrack",
+      "status": "minecraft:full"
+    },
+    {
+      "feet": [
+        -250,
+        38,
+        -26
+      ],
+      "support": "minecraft:netherrack",
+      "status": "minecraft:full"
+    },
+    {
+      "feet": [
+        -249,
+        38,
+        -26
+      ],
+      "support": "minecraft:netherrack",
+      "status": "minecraft:full"
+    },
+    {
+      "feet": [
+        -248,
+        37,
+        -26
+      ],
+      "support": "minecraft:netherrack",
+      "status": "minecraft:full"
+    },
+    {
+      "feet": [
+        -247,
+        37,
+        -26
+      ],
+      "support": "minecraft:netherrack",
+      "status": "minecraft:full"
+    },
+    {
+      "feet": [
+        -247,
+        37,
+        -27
+      ],
+      "support": "minecraft:netherrack",
+      "status": "minecraft:full"
+    },
+    {
+      "feet": [
+        -246,
+        36,
+        -27
+      ],
+      "support": "minecraft:netherrack",
+      "status": "minecraft:full"
+    },
+    {
+      "feet": [
+        -245,
+        35,
+        -27
+      ],
+      "support": "minecraft:netherrack",
+      "status": "minecraft:full"
+    },
+    {
+      "feet": [
+        -244,
+        35,
+        -27
+      ],
+      "support": "minecraft:netherrack",
+      "status": "minecraft:full"
+    },
+    {
+      "feet": [
+        -243,
+        34,
+        -27
+      ],
+      "support": "minecraft:netherrack",
+      "status": "minecraft:full"
+    },
+    {
+      "feet": [
+        -242,
+        33,
+        -27
+      ],
+      "support": "minecraft:netherrack",
+      "status": "minecraft:full"
+    },
+    {
+      "feet": [
+        -242,
+        33,
+        -28
+      ],
+      "support": "minecraft:netherrack",
+      "status": "minecraft:full"
+    },
+    {
+      "feet": [
+        -242,
+        33,
+        -29
+      ],
+      "support": "minecraft:netherrack",
+      "status": "minecraft:full"
+    },
+    {
+      "feet": [
+        -241,
+        32,
+        -29
+      ],
+      "support": "minecraft:blackstone",
+      "status": "minecraft:full"
+    },
+    {
+      "feet": [
+        -240,
+        32,
+        -29
+      ],
+      "support": "minecraft:blackstone",
+      "status": "minecraft:full"
+    },
+    {
+      "feet": [
+        -239,
+        32,
+        -29
+      ],
+      "support": "minecraft:netherrack",
+      "status": "minecraft:full"
+    },
+    {
+      "feet": [
+        -238,
+        32,
+        -29
+      ],
+      "support": "minecraft:magma_block",
+      "status": "minecraft:full"
+    },
+    {
+      "feet": [
+        -237,
+        32,
+        -29
+      ],
+      "support": "minecraft:magma_block",
+      "status": "minecraft:full"
+    },
+    {
+      "feet": [
+        -237,
+        32,
+        -30
+      ],
+      "support": "minecraft:magma_block",
+      "status": "minecraft:full"
+    },
+    {
+      "feet": [
+        -237,
+        32,
+        -31
+      ],
+      "support": "minecraft:magma_block",
+      "status": "minecraft:full"
+    },
+    {
+      "feet": [
+        -236,
+        32,
+        -31
+      ],
+      "support": "minecraft:magma_block",
+      "status": "minecraft:full"
+    },
+    {
+      "feet": [
+        -235,
+        32,
+        -31
+      ],
+      "support": "minecraft:magma_block",
+      "status": "minecraft:full"
+    },
+    {
+      "feet": [
+        -234,
+        32,
+        -31
+      ],
+      "support": "minecraft:magma_block",
+      "status": "minecraft:full"
+    },
+    {
+      "feet": [
+        -233,
+        32,
+        -31
+      ],
+      "support": "minecraft:magma_block",
+      "status": "minecraft:full"
+    },
+    {
+      "feet": [
+        -232,
+        32,
+        -31
+      ],
+      "support": "minecraft:netherrack",
+      "status": "minecraft:full"
+    },
+    {
+      "feet": [
+        -231,
+        32,
+        -31
+      ],
+      "support": "minecraft:netherrack",
+      "status": "minecraft:full"
+    },
+    {
+      "feet": [
+        -231,
+        32,
+        -30
+      ],
+      "support": "minecraft:netherrack",
+      "status": "minecraft:full"
+    },
+    {
+      "feet": [
+        -231,
+        32,
+        -29
+      ],
+      "support": "minecraft:netherrack",
+      "status": "minecraft:full"
+    },
+    {
+      "feet": [
+        -231,
+        32,
+        -28
+      ],
+      "support": "minecraft:netherrack",
+      "status": "minecraft:full"
+    },
+    {
+      "feet": [
+        -231,
+        32,
+        -27
+      ],
+      "support": "minecraft:netherrack",
+      "status": "minecraft:full"
+    },
+    {
+      "feet": [
+        -230,
+        32,
+        -27
+      ],
+      "support": "minecraft:netherrack",
+      "status": "minecraft:full"
+    },
+    {
+      "feet": [
+        -229,
+        32,
+        -27
+      ],
+      "support": "minecraft:netherrack",
+      "status": "minecraft:full"
+    }
+  ]
+}

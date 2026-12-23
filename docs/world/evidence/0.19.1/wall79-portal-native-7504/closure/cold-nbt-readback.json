@@ -1,0 +1,108 @@
+{
+  "same_actor": "79797900-0000-4000-8000-000000018961",
+  "authoritative_seed": 12001,
+  "inspection": "independent read-only cold NBT plus donor hash recomputation matching real owner run output",
+  "runs": {
+    "R7": {
+      "dimension": "minecraft:the_nether",
+      "pos": [
+        -228.58076825797218,
+        32.0,
+        -26.50012654843023
+      ],
+      "health": 9.833333969116211,
+      "food": 17,
+      "saturation": 0.0,
+      "onGround": true,
+      "saved_player_sha256": "6f7b17da8e60015d39d1093d6d7972785635dacdc80f030a40ca4cd17f947c8c",
+      "saved_level_sha256": "0803d604b5c2f267cfa947a621355f710fece3e12d7c45704e157e5101c90285",
+      "input_full_manifest_unchanged_sha256": "344e8e46ff9e44336c3268a85ff5973cb524a05657751beebe00f6aaf9ffd509",
+      "raw_sha256": "0818057eb0c5b9d300ed0c1060e612c28de6132ac507b17a1b743ad1f3a83784",
+      "observed_natural_rock_east_north_feet_head": [
+        "minecraft:netherrack",
+        "minecraft:lava",
+        "minecraft:lava",
+        "minecraft:air",
+        "minecraft:air"
+      ]
+    },
+    "R8": {
+      "dimension": "minecraft:the_nether",
+      "pos": [
+        -228.58076825797218,
+        32.0,
+        -26.50012654843023
+      ],
+      "health": 9.833333969116211,
+      "food": 17,
+      "saturation": 0.0,
+      "onGround": true,
+      "saved_player_sha256": "1b8a4cc3fc81b0e04d4452bdb0735e78c3a9e5cc314775df5467224ff381f8ba",
+      "saved_level_sha256": "bcb4f9926cc5b457b3e9d3e74a6c7bd95e474f093684752745487924af194c21",
+      "input_full_manifest_unchanged_sha256": "30de1bd8c13a1de5da37df6d527d5e9d4d2d9e7b928e26ea7c5cb8c0aa0bd692",
+      "raw_sha256": "07fb7dd86e8ef3562b279572a6edd0960940a04c6f79d0f9666370c5b185a324",
+      "observed_natural_rock_east_north_feet_head": [
+        "minecraft:netherrack",
+        "minecraft:lava",
+        "minecraft:lava",
+        "minecraft:air",
+        "minecraft:air"
+      ]
+    },
+    "R9": {
+      "dimension": "minecraft:overworld",
+      "pos": [
+        -1925.5000001215935,
+        63.0,
+        -279.5400000000043
+      ],
+      "health": 9.833333969116211,
+      "food": 17,
+      "saturation": 0.0,
+      "onGround": true,
+      "saved_player_sha256": "cace8ee127b42547d7dcc35c07af746006617baa4c9fc2b56fd336a506047cec",
+      "saved_level_sha256": "02d20bd6676dc1073535ad85944da861cfeb5dea3a7f0f25dd0d3bd0f5d7dd7d",
+      "input_full_manifest_unchanged_sha256": "4260baba9ac6075f22a6fac0d20eb69ca0f752a8474904ef9857e3dc87419616",
+      "raw_sha256": "84217e95d8e9655a6565f75aa8dbe064a3a08133472bd2c2bf1cbec2fa1a6ae0",
+      "original_frame_root": [
+        -1927,
+        63,
+        -281
+      ],
+      "surviving_obsidian": 14,
+      "surviving_active_portal_blocks": 6,
+      "removed_scaffold_coordinates": [
+        [
+          -1926,
+          65,
+          -278
+        ],
+        [
+          -1926,
+          64,
+          -278
+        ],
+        [
+          -1926,
+          64,
+          -277
+        ],
+        [
+          -1926,
+          63,
+          -278
+        ],
+        [
+          -1926,
+          63,
+          -277
+        ],
+        [
+          -1926,
+          63,
+          -276
+        ]
+      ]
+    }
+  }
+}

@@ -1,0 +1,4 @@
+PIN 7504f7fe19d8858cc70d8f6c0cad4f69af429774e8e202f1670cb16864a319fb 6d4470f3e8ab268a9957488edbd47b2aa2be4462bfa864e93774469e7dd06f82
+WALLPORTAL_ACTUAL_PATH_FROM_GENERATED_DOOR restoredActor=79797900-0000-4000-8000-000000018961 pos=(-228.58076825797218, 32.0, -26.50012654843023) expectedReturnSteps=95
+WALLPORTAL_END HOLD java.lang.IllegalStateException: actual dry natural shore adjacent to lava remains intact
+TERMINAL {'passed': False, 'rc': 0, 'eof': True, 'dimensions': ['minecraft:overworld', 'minecraft:the_end', 'minecraft:the_nether', 'riftstrata:far_rift']}

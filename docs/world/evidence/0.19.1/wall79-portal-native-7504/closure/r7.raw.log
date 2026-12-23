@@ -1,0 +1,257 @@
+2026-12-23 03:40:05,414 main WARN Advanced terminal features are not available in this environment
+[03:40:05] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeserver, --fml.forgeVersion, 47.3.0, --fml.mcVersion, 1.20.1, --fml.forgeGroup, net.minecraftforge, --fml.mcpVersion, 20230612.114412, nogui]
+[03:40:05] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher 10.0.9+10.0.9+main.dcd20f30 starting: java version 17.0.21.1 by Eclipse Adoptium; OS Linux arch amd64 version 6.18.64
+[03:40:05] [main/WARN] [ne.mi.fm.lo.FMLConfig/CORE]: Configuration file /tmp/rift271-boss-worker/wall79-native-portal/native-wall79-portal-cold-r7-7504/config/fml.toml is not correct. Correcting
+[03:40:05] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowHeight] was corrected from null to 480
+[03:40:05] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowControl] was corrected from null to true
+[03:40:05] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowFBScale] was corrected from null to 1
+[03:40:05] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowProvider] was corrected from null to fmlearlywindow
+[03:40:05] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowWidth] was corrected from null to 854
+[03:40:05] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowMaximized] was corrected from null to false
+[03:40:05] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [defaultConfigPath] was corrected from null to defaultconfigs
+[03:40:05] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [disableOptimizedDFU] was corrected from null to true
+[03:40:05] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowSkipGLVersions] was corrected from null to []
+[03:40:05] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [maxThreads] was corrected from null to -1
+[03:40:05] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowSquir] was corrected from null to false
+[03:40:05] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowShowCPU] was corrected from null to false
+[03:40:06] [main/INFO] [ne.mi.fm.lo.ImmediateWindowHandler/]: ImmediateWindowProvider not loading because launch target is forgeserver
+[03:40:06] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.5 Source=union:/tmp/rift271-boss-worker/wall79-native-portal/native-wall79-portal-cold-r7-7504/libraries/org/spongepowered/mixin/0.8.5/mixin-0.8.5.jar%2365!/ Service=ModLauncher Env=SERVER
+[03:40:06] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /tmp/rift271-boss-worker/wall79-native-portal/native-wall79-portal-cold-r7-7504/libraries/net/minecraftforge/fmlcore/1.20.1-47.3.0/fmlcore-1.20.1-47.3.0.jar is missing mods.toml file
+[03:40:06] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /tmp/rift271-boss-worker/wall79-native-portal/native-wall79-portal-cold-r7-7504/libraries/net/minecraftforge/javafmllanguage/1.20.1-47.3.0/javafmllanguage-1.20.1-47.3.0.jar is missing mods.toml file
+[03:40:06] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /tmp/rift271-boss-worker/wall79-native-portal/native-wall79-portal-cold-r7-7504/libraries/net/minecraftforge/lowcodelanguage/1.20.1-47.3.0/lowcodelanguage-1.20.1-47.3.0.jar is missing mods.toml file
+[03:40:06] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /tmp/rift271-boss-worker/wall79-native-portal/native-wall79-portal-cold-r7-7504/libraries/net/minecraftforge/mclanguage/1.20.1-47.3.0/mclanguage-1.20.1-47.3.0.jar is missing mods.toml file
+[03:40:07] [main/INFO] [ne.mi.fm.lo.mo.JarInJarDependencyLocator/]: Found 2 dependencies adding them to mods collection
+[03:40:10] [main/INFO] [mixin/]: Compatibility level set to JAVA_17
+[03:40:10] [main/INFO] [cp.mo.mo.LaunchServiceHandler/MODLAUNCHER]: Launching target 'forgeserver' with arguments [nogui]
+[03:40:19] [modloading-worker-0/INFO] [ne.mi.co.ForgeMod/FORGEMOD]: Forge mod loading, version 47.3.0, for MC 1.20.1 with MCP 20230612.114412
+[03:40:19] [modloading-worker-0/INFO] [ne.mi.co.MinecraftForge/FORGE]: MinecraftForge v47.3.0 Initialized
+[03:40:21] [Forge Version Check/INFO] [ne.mi.fm.VersionChecker/]: Global Forge version check system disabled, no further processing.
+[03:40:23] [main/INFO] [mojang/YggdrasilAuthenticationService]: Environment: authHost='https://authserver.mojang.com', accountsHost='https://api.mojang.com', sessionHost='https://sessionserver.mojang.com', servicesHost='https://api.minecraftservices.com', name='PROD'
+[03:40:24] [Yggdrasil Key Fetcher/ERROR] [mojang/YggdrasilServicesKeyInfo]: Failed to request yggdrasil public key
+com.mojang.authlib.exceptions.AuthenticationUnavailableException: Cannot contact authentication server
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:119) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:91) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilServicesKeyInfo.fetch(YggdrasilServicesKeyInfo.java:94) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilServicesKeyInfo.lambda$get$1(YggdrasilServicesKeyInfo.java:81) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:539) ~[?:?] {}
+	at java.util.concurrent.FutureTask.runAndReset(FutureTask.java:305) ~[?:?] {}
+	at java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:305) ~[?:?] {}
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136) ~[?:?] {}
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635) ~[?:?] {}
+	at java.lang.Thread.run(Thread.java:840) ~[?:?] {}
+Caused by: java.net.UnknownHostException: api.minecraftservices.com
+	at sun.nio.ch.NioSocketImpl.connect(NioSocketImpl.java:572) ~[?:?] {}
+	at java.net.SocksSocketImpl.connect(SocksSocketImpl.java:351) ~[?:?] {}
+	at java.net.Socket.connect(Socket.java:633) ~[?:?] {}
+	at sun.security.ssl.SSLSocketImpl.connect(SSLSocketImpl.java:304) ~[?:?] {}
+	at sun.net.NetworkClient.doConnect(NetworkClient.java:178) ~[?:?] {}
+	at sun.net.www.http.HttpClient.openServer(HttpClient.java:541) ~[?:?] {}
+	at sun.net.www.http.HttpClient.openServer(HttpClient.java:646) ~[?:?] {}
+	at sun.net.www.protocol.https.HttpsClient.<init>(HttpsClient.java:267) ~[?:?] {}
+	at sun.net.www.protocol.https.HttpsClient.New(HttpsClient.java:381) ~[?:?] {}
+	at sun.net.www.protocol.https.AbstractDelegateHttpsURLConnection.getNewHttpClient(AbstractDelegateHttpsURLConnection.java:196) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.plainConnect0(HttpURLConnection.java:1310) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.plainConnect(HttpURLConnection.java:1151) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.connect(HttpURLConnection.java:1080) ~[?:?] {}
+	at sun.net.www.protocol.https.AbstractDelegateHttpsURLConnection.connect(AbstractDelegateHttpsURLConnection.java:181) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.getInputStream0(HttpURLConnection.java:1719) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.getInputStream(HttpURLConnection.java:1644) ~[?:?] {}
+	at sun.net.www.protocol.https.HttpsURLConnectionImpl.getInputStream(HttpsURLConnectionImpl.java:224) ~[?:?] {}
+	at com.mojang.authlib.HttpAuthenticationService.performGetRequest(HttpAuthenticationService.java:140) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:96) ~[authlib-4.0.43.jar%2375!/:?] {}
+	... 9 more
+[03:40:25] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/tmp/rift271-boss-worker/wall79-native-portal/native-wall79-portal-cold-r7-7504/libraries/net/minecraft/server/1.20.1-20230612.114412/server-1.20.1-20230612.114412-srg.jar%23105!/assets/.mcassetsroot' uses unexpected schema
+[03:40:25] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/tmp/rift271-boss-worker/wall79-native-portal/native-wall79-portal-cold-r7-7504/libraries/net/minecraft/server/1.20.1-20230612.114412/server-1.20.1-20230612.114412-srg.jar%23105!/data/.mcassetsroot' uses unexpected schema
+[03:40:25] [main/WARN] [minecraft/Pack]: Missing metadata in pack mod:privatemoonqa
+[03:40:25] [main/WARN] [minecraft/MinecraftServer]: Missing data pack mod:privatemoonqa
+[03:40:27] [main/INFO] [minecraft/RecipeManager]: Loaded 7 recipes
+[03:40:28] [main/INFO] [minecraft/AdvancementList]: Loaded 1421 advancements
+[03:40:29] [Server thread/INFO] [minecraft/DedicatedServer]: Starting minecraft server version 1.20.1
+[03:40:29] [Server thread/INFO] [minecraft/DedicatedServer]: Loading properties
+[03:40:29] [Server thread/INFO] [minecraft/DedicatedServer]: Default game type: SURVIVAL
+[03:40:29] [Server thread/INFO] [minecraft/MinecraftServer]: Generating keypair
+[03:40:29] [Server thread/INFO] [minecraft/DedicatedServer]: Starting Minecraft server on 127.0.0.1:25738
+[03:40:29] [Server thread/INFO] [minecraft/ServerConnectionListener]: Using epoll channel type
+[03:40:29] [Server thread/WARN] [io.ne.ut.in.MacAddressUtil/]: Failed to find a usable hardware address from the network interfaces; using random bytes: 51:01:25:a9:0e:30:c9:5c
+[03:40:29] [Server thread/WARN] [minecraft/DedicatedServer]: **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[03:40:29] [Server thread/WARN] [minecraft/DedicatedServer]: The server will make no attempt to authenticate usernames. Beware.
+[03:40:29] [Server thread/WARN] [minecraft/DedicatedServer]: While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
+[03:40:29] [Server thread/WARN] [minecraft/DedicatedServer]: To change this, set "online-mode" to "true" in the server.properties file.
+[03:40:30] [Server thread/INFO] [de.ri.wo.LocalUndergroundBiomes/]: Riftstrata local underground biome scope attached to vanilla Overworld
+[03:40:30] [Server thread/INFO] [minecraft/DedicatedServer]: Preparing level "Route271"
+[03:40:38] [Server thread/INFO] [minecraft/MinecraftServer]: Preparing start region for dimension minecraft:overworld
+[03:40:51] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[03:40:51] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[03:40:51] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[03:40:51] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[03:40:51] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[03:40:51] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[03:40:51] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[03:40:51] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[03:40:51] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[03:40:51] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[03:40:51] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[03:40:51] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[03:40:51] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[03:40:51] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[03:40:51] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[03:40:51] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[03:40:51] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[03:40:51] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[03:40:51] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[03:40:51] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[03:40:51] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[03:40:51] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[03:40:51] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[03:40:51] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[03:40:51] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[03:40:51] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[03:40:51] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[03:40:51] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[03:40:52] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[03:40:52] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[03:40:53] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[03:40:53] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[03:40:54] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[03:40:54] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[03:40:55] [Server thread/INFO] [minecraft/LoggerChunkProgressListener]: Time elapsed: 17210 ms
+[03:40:55] [Server thread/INFO] [minecraft/DedicatedServer]: Done (25.792s)! For help, type "help"
+[03:40:55] [LanServerPinger #1/WARN] [minecraft/LanServerPinger]: LanServerPinger: Network is unreachable
+[03:40:55] [Server thread/INFO] [ne.mi.se.pe.PermissionAPI/]: Successfully initialized permission handler forge:default_handler
+[03:40:56] [Server thread/INFO] [minecraft/PlayerList]: WallPortalSurvivor[embedded] logged in with entity id 82 at (-251.49858446954053, 66.02, -42.41970173919455)
+[03:40:56] [Server thread/INFO] [minecraft/MinecraftServer]: WallPortalSurvivor joined the game
+WALLPORTAL_ACTUAL_PATH_FROM_GENERATED_DOOR restoredActor=79797900-0000-4000-8000-000000018961 pos=(-251.49858446954053, 66.02, -42.41970173919455) expectedNaturalSteps=95
+[03:40:58] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 2816ms or 56 ticks behind
+WALLPORTAL_WALK_OUT index=0 feet=(-251.49858446954053, 66.02, -42.41970173919455) hp=20.0
+WALLPORTAL_WALK_OUT index=1 feet=(-252.45551306682725, 66.02, -42.496432826081) hp=20.0
+WALLPORTAL_WALK_OUT index=2 feet=(-253.41550746822017, 66.02, -42.499711437696206) hp=20.0
+WALLPORTAL_WALK_OUT index=3 feet=(-254.5, 66.02, -42.5) hp=20.0
+WALLPORTAL_WALK_OUT index=4 feet=(-255.45999999999998, 66.02, -42.5) hp=20.0
+WALLPORTAL_WALK_OUT index=5 feet=(-256.42, 66.02, -42.5) hp=20.0
+WALLPORTAL_WALK_OUT index=6 feet=(-257.5, 66.02, -42.5) hp=20.0
+WALLPORTAL_WALK_OUT index=7 feet=(-258.46000000000015, 66.02, -42.5) hp=20.0
+WALLPORTAL_WALK_OUT index=8 feet=(-259.4200000000003, 66.02, -42.5) hp=20.0
+WALLPORTAL_WALK_OUT index=9 feet=(-260.5, 67.02, -42.5) hp=20.0
+WALLPORTAL_WALK_OUT index=10 feet=(-261.46000000000015, 67.02, -42.5) hp=20.0
+WALLPORTAL_WALK_OUT index=11 feet=(-262.4200000000003, 67.02, -42.5) hp=20.0
+WALLPORTAL_WALK_OUT index=12 feet=(-263.5, 68.02, -42.5) hp=20.0
+WALLPORTAL_WALK_OUT index=13 feet=(-264.46000000000015, 68.02, -42.5) hp=20.0
+WALLPORTAL_WALK_OUT index=14 feet=(-265.4200000000003, 68.02, -42.5) hp=20.0
+WALLPORTAL_WALK_OUT index=15 feet=(-266.5, 68.02, -42.5) hp=20.0
+WALLPORTAL_WALK_OUT index=16 feet=(-267.46000000000015, 68.02, -42.5) hp=20.0
+WALLPORTAL_WALK_OUT index=17 feet=(-268.4200000000003, 68.02, -42.5) hp=20.0
+WALLPORTAL_WALK_OUT index=18 feet=(-269.5, 68.02, -42.5) hp=20.0
+WALLPORTAL_WALK_OUT index=19 feet=(-270.46000000000015, 69.02, -42.5) hp=20.0
+WALLPORTAL_WALK_OUT index=20 feet=(-271.4200000000003, 69.02, -42.5) hp=20.0
+WALLPORTAL_WALK_OUT index=21 feet=(-272.5, 69.02, -42.5) hp=20.0
+WALLPORTAL_WALK_OUT index=22 feet=(-272.5, 68.0, -41.54000000000002) hp=20.0
+WALLPORTAL_WALK_OUT index=23 feet=(-272.5, 68.0, -40.58000000000004) hp=20.0
+WALLPORTAL_WALK_OUT index=24 feet=(-272.5, 67.0, -39.5) hp=20.0
+WALLPORTAL_WALK_OUT index=25 feet=(-272.5, 66.0, -38.54000000000002) hp=20.0
+WALLPORTAL_WALK_OUT index=26 feet=(-272.5, 65.0, -37.58000000000004) hp=20.0
+WALLPORTAL_WALK_OUT index=27 feet=(-272.5, 64.0, -36.5) hp=20.0
+WALLPORTAL_WALK_OUT index=28 feet=(-272.5, 63.0, -35.54000000000002) hp=20.0
+WALLPORTAL_WALK_OUT index=29 feet=(-272.5, 62.0, -34.58000000000004) hp=20.0
+WALLPORTAL_WALK_OUT index=30 feet=(-272.5, 61.0, -33.5) hp=20.0
+WALLPORTAL_WALK_OUT index=31 feet=(-272.5, 60.0, -32.54000000000002) hp=20.0
+WALLPORTAL_WALK_OUT index=32 feet=(-272.5, 59.0, -31.58000000000003) hp=20.0
+WALLPORTAL_WALK_OUT index=33 feet=(-272.5, 59.0, -30.5) hp=13.0
+WALLPORTAL_WALK_OUT index=34 feet=(-272.5, 58.0, -29.54) hp=13.5
+WALLPORTAL_WALK_OUT index=35 feet=(-272.5, 57.0, -28.58) hp=13.833333
+WALLPORTAL_WALK_OUT index=36 feet=(-272.5, 56.0, -27.5) hp=14.333333
+WALLPORTAL_WALK_OUT index=37 feet=(-273.46000000000015, 55.0, -27.5) hp=14.5
+WALLPORTAL_WALK_OUT index=38 feet=(-274.4200000000003, 55.0, -27.5) hp=13.5
+WALLPORTAL_WALK_OUT index=39 feet=(-274.4965554133916, 54.0, -26.543057332605297) hp=13.833334
+WALLPORTAL_WALK_OUT index=40 feet=(-273.5374502114824, 53.0, -26.501618079828045) hp=13.833334
+WALLPORTAL_WALK_OUT index=41 feet=(-272.5774513791138, 53.0, -26.500120798581765) hp=13.833334
+WALLPORTAL_WALK_OUT index=42 feet=(-272.503328969549, 52.0, -25.542986602974747) hp=13.833334
+WALLPORTAL_WALK_OUT index=43 feet=(-271.5442088494415, 51.0, -25.501894082914564) hp=13.833334
+WALLPORTAL_WALK_OUT index=44 feet=(-270.58421042873704, 50.0, -25.500152748690443) hp=13.833334
+WALLPORTAL_WALK_OUT index=45 feet=(-269.5, 49.0, -25.5) hp=13.833334
+WALLPORTAL_WALK_OUT index=46 feet=(-268.53999999999985, 48.0, -25.5) hp=13.833334
+WALLPORTAL_WALK_OUT index=47 feet=(-267.5799999999997, 47.0, -25.5) hp=14.833334
+WALLPORTAL_WALK_OUT index=48 feet=(-266.5, 46.0, -25.5) hp=14.833334
+WALLPORTAL_WALK_OUT index=49 feet=(-265.53999999999985, 45.0, -25.5) hp=14.833334
+WALLPORTAL_WALK_OUT index=50 feet=(-264.5799999999997, 45.0, -25.5) hp=8.833334
+WALLPORTAL_WALK_OUT index=51 feet=(-263.5, 44.0, -25.5) hp=8.833334
+WALLPORTAL_WALK_OUT index=52 feet=(-262.53999999999985, 43.0, -25.5) hp=8.833334
+WALLPORTAL_WALK_OUT index=53 feet=(-261.5799999999997, 43.0, -25.5) hp=8.833334
+WALLPORTAL_WALK_OUT index=54 feet=(-260.5, 43.0, -25.5) hp=8.833334
+WALLPORTAL_WALK_OUT index=55 feet=(-259.53999999999985, 42.0, -25.5) hp=9.833334
+WALLPORTAL_WALK_OUT index=56 feet=(-258.5799999999997, 42.0, -25.5) hp=9.833334
+WALLPORTAL_WALK_OUT index=57 feet=(-257.5, 41.0, -25.5) hp=9.833334
+WALLPORTAL_WALK_OUT index=58 feet=(-256.53999999999985, 41.0, -25.5) hp=9.833334
+WALLPORTAL_WALK_OUT index=59 feet=(-255.57999999999979, 40.0, -25.5) hp=9.833334
+WALLPORTAL_WALK_OUT index=60 feet=(-254.5, 40.0, -25.5) hp=9.833334
+WALLPORTAL_WALK_OUT index=61 feet=(-253.54000000000002, 39.0, -25.5) hp=9.833334
+WALLPORTAL_WALK_OUT index=62 feet=(-252.58000000000004, 39.0, -25.5) hp=9.833334
+WALLPORTAL_WALK_OUT index=63 feet=(-251.5, 39.0, -25.5) hp=9.833334
+WALLPORTAL_WALK_OUT index=64 feet=(-250.54000000000002, 38.0, -25.5) hp=9.833334
+WALLPORTAL_WALK_OUT index=65 feet=(-249.58000000000004, 38.0, -25.5) hp=9.833334
+WALLPORTAL_WALK_OUT index=66 feet=(-248.5, 38.0, -25.5) hp=9.833334
+WALLPORTAL_WALK_OUT index=67 feet=(-247.54000000000002, 37.0, -25.5) hp=9.833334
+WALLPORTAL_WALK_OUT index=68 feet=(-246.58000000000004, 37.0, -25.5) hp=9.833334
+WALLPORTAL_WALK_OUT index=69 feet=(-246.50344458660842, 37.0, -26.456942667394678) hp=9.833334
+WALLPORTAL_WALK_OUT index=70 feet=(-245.54432715723968, 36.0, -26.498097942648563) hp=9.833334
+WALLPORTAL_WALK_OUT index=71 feet=(-244.58432874950066, 35.0, -26.499846410086327) hp=9.833334
+WALLPORTAL_WALK_OUT index=72 feet=(-243.5, 35.0, -26.5) hp=9.833334
+WALLPORTAL_WALK_OUT index=73 feet=(-242.54000000000002, 34.0, -26.5) hp=9.833334
+WALLPORTAL_WALK_OUT index=74 feet=(-241.58000000000004, 33.0, -26.5) hp=9.833334
+WALLPORTAL_WALK_OUT index=75 feet=(-241.50344458660842, 33.0, -27.456942667394678) hp=9.833334
+WALLPORTAL_WALK_OUT index=76 feet=(-241.50027430535044, 33.0, -28.41693743264954) hp=9.833334
+WALLPORTAL_WALK_OUT index=77 feet=(-240.54356717649955, 32.0, -28.49638219085214) hp=9.833334
+WALLPORTAL_WALK_OUT index=78 feet=(-239.58357294533045, 32.0, -28.499710271678776) hp=9.833334
+WALLPORTAL_WALK_OUT index=79 feet=(-238.5, 32.0, -28.5) hp=9.833334
+WALLPORTAL_NATIVE_MAGMA_CROUCH true current=BlockPos{x=-239, y=32, z=-29} target=BlockPos{x=-238, y=32, z=-29}
+WALLPORTAL_WALK_OUT index=80 feet=(-237.54000000000002, 32.0, -28.5) hp=9.833334
+WALLPORTAL_WALK_OUT index=81 feet=(-236.58000000000004, 32.0, -28.5) hp=9.833334
+WALLPORTAL_WALK_OUT index=82 feet=(-236.50344458660842, 32.0, -29.456942667394678) hp=9.833334
+WALLPORTAL_WALK_OUT index=83 feet=(-236.50027430535044, 32.0, -30.41693743264954) hp=9.833334
+WALLPORTAL_WALK_OUT index=84 feet=(-235.54356717649955, 32.0, -30.49638219085214) hp=9.833334
+WALLPORTAL_WALK_OUT index=85 feet=(-234.58357294533045, 32.0, -30.499710271678776) hp=9.833334
+WALLPORTAL_WALK_OUT index=86 feet=(-233.5, 32.0, -30.5) hp=9.833334
+WALLPORTAL_WALK_OUT index=87 feet=(-232.54000000000002, 32.0, -30.5) hp=9.833334
+WALLPORTAL_NATIVE_MAGMA_CROUCH false current=BlockPos{x=-232, y=32, z=-31} target=BlockPos{x=-232, y=32, z=-31}
+WALLPORTAL_WALK_OUT index=88 feet=(-231.58000000000004, 32.0, -30.5) hp=9.833334
+WALLPORTAL_WALK_OUT index=89 feet=(-230.5, 32.0, -30.5) hp=9.833334
+WALLPORTAL_WALK_OUT index=90 feet=(-230.5, 32.0, -29.54) hp=9.833334
+WALLPORTAL_WALK_OUT index=91 feet=(-230.5, 32.0, -28.58) hp=9.833334
+WALLPORTAL_WALK_OUT index=92 feet=(-230.5, 32.0, -27.5) hp=9.833334
+WALLPORTAL_WALK_OUT index=93 feet=(-230.5, 32.0, -26.54) hp=9.833334
+WALLPORTAL_WALK_OUT index=94 feet=(-229.54076707962702, 32.0, -26.50163068318508) hp=9.833334
+WALLPORTAL_WALK_OUT index=95 feet=(-228.58076825797218, 32.0, -26.50012654843023) hp=9.833334
+WALLPORTAL_END HOLD java.lang.IllegalStateException: arrived natural lip on ordinary foot
+java.lang.IllegalStateException: arrived natural lip on ordinary foot
+	at TRANSFORMER/privatemoonqa@1/privatemoonqa.MoonCombatNative.ck(MoonCombatNative.java:96)
+	at TRANSFORMER/privatemoonqa@1/privatemoonqa.MoonCombatNative.tick(MoonCombatNative.java:358)
+	at TRANSFORMER/privatemoonqa@1/privatemoonqa.__MoonCombatNative_tick_ServerTickEvent.invoke(.dynamic)
+	at MC-BOOTSTRAP/net.minecraftforge.eventbus/net.minecraftforge.eventbus.ASMEventHandler.invoke(ASMEventHandler.java:73)
+	at MC-BOOTSTRAP/net.minecraftforge.eventbus/net.minecraftforge.eventbus.EventBus.post(EventBus.java:315)
+	at MC-BOOTSTRAP/net.minecraftforge.eventbus/net.minecraftforge.eventbus.EventBus.post(EventBus.java:296)
+	at TRANSFORMER/forge@47.3.0/net.minecraftforge.event.ForgeEventFactory.onPostServerTick(ForgeEventFactory.java:950)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.server.MinecraftServer.m_5705_(MinecraftServer.java:835)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.server.MinecraftServer.m_130011_(MinecraftServer.java:661)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.server.MinecraftServer.m_206580_(MinecraftServer.java:251)
+	at java.base/java.lang.Thread.run(Thread.java:840)
+[03:41:41] [Server thread/INFO] [minecraft/MinecraftServer]: Saving the game (this may take a moment!)
+[03:41:41] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (Route271): All chunks are saved
+[03:41:41] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[03:41:41] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[03:41:41] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (far_rift): All chunks are saved
+[03:41:41] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+[03:41:41] [Server thread/INFO] [minecraft/MinecraftServer]: Saved the game
+[03:41:41] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping the server
+[03:41:41] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[03:41:41] [Server thread/INFO] [minecraft/MinecraftServer]: Saving players
+[03:41:41] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: WallPortalSurvivor lost connection: Server closed
+[03:41:41] [Server thread/INFO] [minecraft/MinecraftServer]: WallPortalSurvivor left the game
+[03:41:41] [Server thread/INFO] [minecraft/MinecraftServer]: Saving worlds
+[03:41:43] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[WallCold12001]'/minecraft:overworld
+[03:41:44] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[WallCold12001]'/minecraft:the_end
+[03:41:44] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[WallCold12001]'/minecraft:the_nether
+[03:41:44] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[WallCold12001]'/riftstrata:far_rift
+[03:41:44] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (Route271): All chunks are saved
+[03:41:44] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[03:41:44] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[03:41:44] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (far_rift): All chunks are saved
+[03:41:44] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
