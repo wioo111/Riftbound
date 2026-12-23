@@ -11,6 +11,7 @@ import net.minecraft.world.entity.animal.AbstractFish;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.pathfinder.Path;
+import net.minecraft.world.level.entity.EntityTypeTest;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.CollisionContext;
 
@@ -52,9 +53,10 @@ final class AbyssSharkEcology {
         if(now<nextFish)return;
         nextFish=now+45;
         if(fled.size()>=3)return;
-        var fish=level.getEntitiesOfClass(AbstractFish.class,shark.getBoundingBox().inflate(7,4,7),
+        var fish=new ArrayList<AbstractFish>(16);
+        level.getEntities(EntityTypeTest.forClass(AbstractFish.class),shark.getBoundingBox().inflate(7,4,7),
                 f->f.isAlive()&&!f.isNoAi()&&f.isInWater()&&!f.isLeashed()&&!f.hasCustomName()
-                    &&f.distanceToSqr(shark)<=49&&f.getTarget()==null&&f.hurtTime==0);
+                    &&f.distanceToSqr(shark)<=49&&f.getTarget()==null&&f.hurtTime==0,fish,16);
         fish.sort(Comparator.comparingDouble(shark::distanceToSqr));
         for(var f:fish){
             if(fled.stream().anyMatch(p->p.fish==f)||!waterLine(level,shark,f))continue;
