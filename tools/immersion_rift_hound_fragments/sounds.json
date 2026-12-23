@@ -1,0 +1,56 @@
+{
+  "rift.rift_hound.tear": {
+    "subtitle": "subtitles.riftstrata.rift.rift_hound.tear",
+    "sounds": [
+      {
+        "name": "riftstrata:riftlife/rift_hound/tear",
+        "attenuation_distance": 14
+      }
+    ]
+  },
+  "rift.rift_hound.close": {
+    "subtitle": "subtitles.riftstrata.rift.rift_hound.close",
+    "sounds": [
+      {
+        "name": "riftstrata:riftlife/rift_hound/close",
+        "attenuation_distance": 14
+      }
+    ]
+  },
+  "rift.rift_hound.claw": {
+    "subtitle": "subtitles.riftstrata.rift.rift_hound.claw",
+    "sounds": [
+      {
+        "name": "riftstrata:riftlife/rift_hound/claw",
+        "attenuation_distance": 14
+      }
+    ]
+  },
+  "rift.rift_hound.bite": {
+    "subtitle": "subtitles.riftstrata.rift.rift_hound.bite",
+    "sounds": [
+      {
+        "name": "riftstrata:riftlife/rift_hound/bite",
+        "attenuation_distance": 14
+      }
+    ]
+  },
+  "rift.rift_hound.hurt": {
+    "subtitle": "subtitles.riftstrata.rift.rift_hound.hurt",
+    "sounds": [
+      {
+        "name": "riftstrata:riftlife/rift_hound/hurt",
+        "attenuation_distance": 14
+      }
+    ]
+  },
+  "rift.rift_hound.death": {
+    "subtitle": "subtitles.riftstrata.rift.rift_hound.death",
+    "sounds": [
+      {
+        "name": "riftstrata:riftlife/rift_hound/death",
+        "attenuation_distance": 14
+      }
+    ]
+  }
+}
