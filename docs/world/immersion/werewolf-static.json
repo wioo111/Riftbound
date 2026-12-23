@@ -1,0 +1,24 @@
+{
+  "files": {
+    "geo/werewolf.geo.json": "7f0ea32009547fff1a662f12a748c182e9a85f3819a78251695482f0d638a844",
+    "animations/werewolf.animation.json": "3ad2942efb155e903e6c9b2961e373592b3f995e281272a96f161099fea3295a",
+    "textures/entity/werewolf.png": "9f0476e83d29068df5c29ab0cb605719f1c6e5bfb4d2354367c0781f24592c4c",
+    "textures/entity/werewolf_ash.png": "c2a6a283f7920bf760ced0b145c9bcf0f001a82241ec4a98afedf9fcdf4b21a2",
+    "sounds/wild/werewolf/howl.ogg": "4c4e16bca2c1a36e442f265cf87a89333a5bfb528f33e26a628bda0bf039c3a2",
+    "sounds/wild/werewolf/growl.ogg": "411cc04d660ab2a69cf9f24dbd110e54256577971c04785385b6de6951c4e27c",
+    "sounds/wild/werewolf/scrape.ogg": "6872c200f91482ad7f3702ecbb7ef083cc8b7a9a93ef50b8bc1ceab390a41a75"
+  },
+  "bones": 21,
+  "cuboids": 46,
+  "clips": [
+    "idle",
+    "walk",
+    "listen",
+    "action",
+    "attack",
+    "hurt",
+    "death"
+  ],
+  "sounds_decoded": 3,
+  "same_variant_alpha": true
+}
