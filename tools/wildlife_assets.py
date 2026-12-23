@@ -29,7 +29,7 @@ N = 128
 # Per-material palette: cloth hide, lit trim, deepest seam, kit, hot or spectral.
 MODELS = {
     "silent_miner": ("Silent Miner", "缄默矿工", "50504b a49060 2b2826 5b4634 82aab8", 137, "dig"),
-    "bell_keeper": ("Bell Keeper", "吊钟看守", "60402e ae9051 26232b 7b6531 d5ac55", 179, "bell"),
+    "bell_keeper": ("Bell Keeper", "吊钟看守", "60402e ae9051 26232b 7b6531 d5ac55 456e58", 179, "bell"),
     "iron_mask_prisoner": ("Iron-Masked Prisoner", "铁面囚徒", "51483d 79808a 272628 73513b a32927", 111, "guard"),
     "ash_feather_hunter": ("Ash-Feather Hunter", "灰羽猎手", "575862 a9a0a0 302e35 74533f ce8955", 218, "bow"),
     "acid_beetle": ("Acid Beetle", "腐囊巨虫", "66733a a9a444 323d2d 504431 c0d64b", 91, "acid"),
@@ -254,9 +254,12 @@ def bell_keeper_rig(rig: Rig):
     j("bell",[0,27,3],"frame")
     j("clapper",[0,25,3],"bell")
     j("rope",[0,23,-4],"body")
-    b("body",(-3,13,-3),(6,12,5),0)
-    b("head",(-3,24,-5),(6,7,5),2)
-    b("head",(-3,21,-5),(6,5,1),0)
+    b("body",(-2,13,-3),(4,12,5),0)
+    b("head",(-2,29,-4),(4,2,4),0)
+    b("head",(-3,25,-5),(6,4,5),0)
+    b("head",(-2,24,-5),(4,3,1),2)
+    b("head",(-3,21,-5),(1,5,2),0)
+    b("head",(2,22,-5),(1,4,2),0)
     for side, x in (("l",3),("r",-6)):
         b("arm_"+side,(x,16,-3),(3,8,3),0)
         b("arm_"+side,(x,14,-5),(3,3,3),1)
@@ -264,18 +267,26 @@ def bell_keeper_rig(rig: Rig):
         b("leg_"+side,(x,0,-2),(4,14,4),2)
         b("leg_"+side,(x,0,-3),(4,3,5),3)
     for x in (-6,4):
-        b("frame",(x,13,2),(2,18,2),3)
-    b("frame",(-6,30,2),(12,2,4),3)
-    b("bell",(-3,25,2),(6,3,4),1)
-    b("bell",(-4,19,1),(8,6,5),1)
-    b("bell",(-5,17,0),(10,2,6),1)
-    # Open skirt: four lips, not a solid cube hiding the striker.
-    for x in (-5,4):
-        b("bell",(x,15,0),(1,2,6),3)
+        b("frame",(x,23,2),(1,8,2),3)
+    b("frame",(-6,30,2),(12,2,3),3)
+    b("frame",(-2,27,2),(4,3,3),3)
+    # Stepped shoulder, widening descent and thick belled skirt, with visible cavity.
+    b("bell",(-2,25,2),(4,2,3),1)
+    b("bell",(-3,22,1),(6,3,5),1)
+    b("bell",(-4,17,0),(8,5,6),1)
+    b("bell",(-5,15,0),(10,2,6),1)
+    for x in (-6,4):
+        b("bell",(x,12,0),(2,3,6),1)
     for z in (0,5):
-        b("bell",(-4,15,z),(8,2,1),3)
-    b("clapper",(-1,18,2),(2,7,2),3)
-    b("clapper",(-1,14,2),(2,4,3),4)
+        b("bell",(-4,12,z),(8,3,1),1)
+    # Cast dark oxide band, patina patches and a raised pair of brass rivets.
+    b("bell",(-4,17,6),(8,1,1),3)
+    b("bell",(-3,20,6),(2,2,1),5)
+    b("bell",(2,16,6),(2,1,1),5)
+    b("bell",(-5,14,6),(1,1,1),4)
+    b("bell",(4,14,6),(1,1,1),4)
+    b("clapper",(-1,17,2),(2,8,2),3)
+    b("clapper",(-1,10,2),(2,3,3),4)
     b("rope",(-1,15,-5),(1,13,1),3)
     rig.clip("idle",64,(r("head",{0:[0,0,0],32:[0,9,2],64:ZERO}),r("bell",{0:ZERO,32:[0,0,1],64:ZERO}),r("arm_l",{0:[6,0,-24],64:[6,0,-24]}),r("arm_r",{0:[6,0,24],64:[6,0,24]})),True)
     rig.clip("walk",24,(r("leg_l",{0:[22,0,0],12:[-22,0,0],24:[22,0,0]}),
@@ -289,7 +300,7 @@ def bell_keeper_rig(rig: Rig):
     rig.clip("action",25,(
         r("arm_l",{0:[6,0,-24],6:[20,0,-34],12:[6,0,-25],25:[6,0,-24]}),
         r("arm_r",{0:[6,0,24],6:[20,0,34],12:[6,0,25],25:[6,0,24]}),
-        s("rope",{0:[1,1,1],6:[1,.82,1],12:[1,1.15,1],25:[1,1,1]}),
+        s("rope",{0:[1,1,1],6:[1,.72,1],12:[1,1.25,1],25:[1,1,1]}),p("rope",{0:ZERO,6:[0,1.4,0],12:[0,-1.8,0],25:ZERO}),
         r("body",{0:ZERO,6:[-5,0,0],12:[12,0,0],25:ZERO}),
         r("bell",{0:ZERO,6:[-4,0,0],12:[10,0,0],17:[-7,0,0],25:ZERO}),
         r("clapper",{0:ZERO,6:[-10,0,0],12:[38,0,0],17:[-27,0,0],25:ZERO})))
