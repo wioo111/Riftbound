@@ -1,0 +1,20 @@
+[
+  {
+    "LootTable": "minecraft:chests/village/village_plains_house",
+    "keepPacked": 0,
+    "x": -318,
+    "y": 78,
+    "z": 1693,
+    "id": "minecraft:barrel",
+    "LootTableSeed": 8481397485074035415
+  },
+  {
+    "LootTable": "minecraft:chests/village/village_plains_house",
+    "keepPacked": 0,
+    "x": -327,
+    "y": 78,
+    "z": 1700,
+    "id": "minecraft:barrel",
+    "LootTableSeed": 680998177721145523
+  }
+]

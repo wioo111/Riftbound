@@ -1,0 +1,126 @@
+{
+  "site": "lost_shipyard",
+  "prod_sha": "98d39e2041c4a04246d5f798509b02368908c4570f542639f077497a3e99ff19",
+  "fixture_sha": "91b6d2da6b2190887a868cada5867a6a5b496f45044e68d1508b9aac307b62af",
+  "raw_sha": "8ab8a8e87731964a21210f9490be237ab5bac0ed2c8c4ae3741679d1a3bdf71d",
+  "java_exit": 0,
+  "stop": [
+    "observer_terminal"
+  ],
+  "native_status": [
+    "FARRIFT63_NATIVE RESULT status=PASS reason=throughReverseAndColdPending caches=2 lootCount=57 vanillaJumps=0 expectedDirectionalJumps=0/0 observedDrops=0 hp=20.0 inventory=[1 iron_sword, 16 bread, 24 iron_nugget, 12 emerald, 9 lapis_lazuli, 6 carrot, 1 gunpowder, 5 rotten_flesh] end=(1424.5, 78.0, 2518.5) force=0 defenses=0\n",
+    "FARRIFT63_NATIVE COMPLETE_FOR_STOP\n"
+  ],
+  "donor_tree_unchanged": true,
+  "all_dimensions_saved": true,
+  "cold": {
+    "caches_empty_and_unrolled_marker_consumed": [
+      [
+        1420,
+        78,
+        2514
+      ],
+      [
+        1427,
+        78,
+        2510
+      ]
+    ],
+    "uuid": "cfad5af0-feae-3d22-bac3-20c5f80f3a9c",
+    "pos": [
+      1424.5,
+      78.0,
+      2518.5
+    ],
+    "dimension": "riftstrata:far_rift",
+    "hp": 20.0,
+    "inventory": [
+      {
+        "Slot": 0,
+        "id": "minecraft:iron_sword",
+        "Count": 1,
+        "tag": {
+          "Damage": 0
+        }
+      },
+      {
+        "Slot": 1,
+        "id": "minecraft:bread",
+        "Count": 16
+      },
+      {
+        "Slot": 3,
+        "id": "minecraft:iron_nugget",
+        "Count": 24
+      },
+      {
+        "Slot": 4,
+        "id": "minecraft:emerald",
+        "Count": 12
+      },
+      {
+        "Slot": 5,
+        "id": "minecraft:lapis_lazuli",
+        "Count": 9
+      },
+      {
+        "Slot": 6,
+        "id": "minecraft:carrot",
+        "Count": 6
+      },
+      {
+        "Slot": 7,
+        "id": "minecraft:gunpowder",
+        "Count": 1
+      },
+      {
+        "Slot": 8,
+        "id": "minecraft:rotten_flesh",
+        "Count": 5
+      },
+      {
+        "Slot": 100,
+        "id": "minecraft:iron_boots",
+        "Count": 1,
+        "tag": {
+          "Damage": 0
+        }
+      },
+      {
+        "Slot": 101,
+        "id": "minecraft:iron_leggings",
+        "Count": 1,
+        "tag": {
+          "Damage": 0
+        }
+      },
+      {
+        "Slot": 102,
+        "id": "minecraft:iron_chestplate",
+        "Count": 1,
+        "tag": {
+          "Damage": 0
+        }
+      },
+      {
+        "Slot": 103,
+        "id": "minecraft:iron_helmet",
+        "Count": 1,
+        "tag": {
+          "Damage": 0
+        }
+      },
+      {
+        "Slot": -106,
+        "id": "minecraft:shield",
+        "Count": 1,
+        "tag": {
+          "Damage": 0
+        }
+      }
+    ],
+    "structure_start_exact": true,
+    "forced_tickets": 0
+  },
+  "status": "PASS"
+}

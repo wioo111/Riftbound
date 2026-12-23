@@ -1,0 +1,18 @@
+{
+  "site": "lost_shipyard",
+  "prod_sha": "98d39e2041c4a04246d5f798509b02368908c4570f542639f077497a3e99ff19",
+  "fixture_sha": "b2a2b028d8b8fdff3996a4d8629f879cbeeed6a74466e05e069be211b3efe3bf",
+  "raw_sha": "fa07868408b233d6cf771c80a18c866243463df91421410cb860d0a1db875a44",
+  "java_exit": 0,
+  "stop": [
+    "observer_terminal"
+  ],
+  "native_status": [
+    "FARRIFT63_NATIVE RESULT status=HOLD reason=timeLimit caches=0 lootCount=0 vanillaJumps=0 expectedDirectionalJumps=0/0 observedDrops=0 hp=20.0 inventory=[1 iron_sword, 16 bread] end=(1423.5, 78.0, 2518.5) force=0 defenses=0\n",
+    "FARRIFT63_NATIVE COMPLETE_FOR_STOP\n"
+  ],
+  "donor_tree_unchanged": true,
+  "all_dimensions_saved": true,
+  "status": "HOLD",
+  "reason": "AssertionError()"
+}

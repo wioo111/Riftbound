@@ -1,0 +1,749 @@
+{
+  "collapsed_palace": {
+    "kind": "geometry",
+    "full": 4,
+    "root": [
+      1112,
+      73,
+      1784
+    ],
+    "seed": 12001,
+    "template": "riftstrata:far_rift/sites/collapsed_palace_gallery",
+    "donor": "qa-farrift68-native/variants-r1/FarRift68Synthetic",
+    "donor_level_sha": "db268f2619ddc533eb7d3bbee5657857132a11fa778ea544fdbdd915cdebc392",
+    "regions": {
+      "/workspace/scratch/8b668d397669/qa-farrift68-native/variants-r1/FarRift68Synthetic/dimensions/riftstrata/far_rift/region/r.2.3.mca": "e6454459655ebf84e4df97751b1d9a4016fcd643f69ed4985cb5fdf9216ae16b"
+    },
+    "legs": [
+      [
+        [
+          1119,
+          74,
+          1783
+        ],
+        [
+          1119,
+          74,
+          1784
+        ],
+        [
+          1118,
+          74,
+          1784
+        ],
+        [
+          1118,
+          74,
+          1785
+        ],
+        [
+          1117,
+          74,
+          1785
+        ],
+        [
+          1117,
+          74,
+          1786
+        ],
+        [
+          1117,
+          74,
+          1787
+        ],
+        [
+          1116,
+          74,
+          1787
+        ],
+        [
+          1116,
+          74,
+          1788
+        ],
+        [
+          1116,
+          74,
+          1789
+        ],
+        [
+          1116,
+          74,
+          1790
+        ],
+        [
+          1116,
+          74,
+          1791
+        ],
+        [
+          1117,
+          74,
+          1791
+        ],
+        [
+          1117,
+          74,
+          1792
+        ],
+        [
+          1117,
+          74,
+          1793
+        ],
+        [
+          1117,
+          74,
+          1794
+        ],
+        [
+          1117,
+          74,
+          1795
+        ]
+      ]
+    ],
+    "step_changes": [],
+    "barrels": [],
+    "raw_donor": "a587a704bbda6dd7856f4e2336345958dc12f57d655dbac6b043117f67b72df7"
+  },
+  "starlit_observatory": {
+    "kind": "geometry",
+    "full": 4,
+    "root": [
+      2072,
+      82,
+      -2696
+    ],
+    "seed": 12001,
+    "template": "riftstrata:far_rift/sites/starlit_observatory_screened",
+    "donor": "qa-farrift68-native/variants-r1/FarRift68Synthetic",
+    "donor_level_sha": "db268f2619ddc533eb7d3bbee5657857132a11fa778ea544fdbdd915cdebc392",
+    "regions": {
+      "/workspace/scratch/8b668d397669/qa-farrift68-native/variants-r1/FarRift68Synthetic/dimensions/riftstrata/far_rift/region/r.4.-6.mca": "d7bc808a0163c3344ba911db50e3652055f50b95da0003c5fa3409d916cadaf9"
+    },
+    "legs": [
+      [
+        [
+          2079,
+          83,
+          -2695
+        ],
+        [
+          2079,
+          83,
+          -2696
+        ],
+        [
+          2079,
+          83,
+          -2697
+        ],
+        [
+          2079,
+          83,
+          -2698
+        ],
+        [
+          2079,
+          83,
+          -2699
+        ],
+        [
+          2079,
+          83,
+          -2700
+        ],
+        [
+          2080,
+          83,
+          -2700
+        ],
+        [
+          2081,
+          83,
+          -2700
+        ],
+        [
+          2082,
+          83,
+          -2700
+        ],
+        [
+          2083,
+          83,
+          -2700
+        ]
+      ]
+    ],
+    "step_changes": [],
+    "barrels": [],
+    "raw_donor": "a587a704bbda6dd7856f4e2336345958dc12f57d655dbac6b043117f67b72df7"
+  },
+  "whale_skeleton": {
+    "kind": "geometry",
+    "full": 4,
+    "root": [
+      -232,
+      78,
+      3288
+    ],
+    "seed": 12001,
+    "template": "riftstrata:far_rift/sites/whale_skeleton_fractured",
+    "donor": "qa-farrift68-native/variants-r1/FarRift68Synthetic",
+    "donor_level_sha": "db268f2619ddc533eb7d3bbee5657857132a11fa778ea544fdbdd915cdebc392",
+    "regions": {
+      "/workspace/scratch/8b668d397669/qa-farrift68-native/variants-r1/FarRift68Synthetic/dimensions/riftstrata/far_rift/region/r.-1.6.mca": "ce41b4c44c00e4421117cd2458aeff2ce5e8db745c7e011ae9169f31fb770755"
+    },
+    "legs": [
+      [
+        [
+          -228,
+          79,
+          3287
+        ],
+        [
+          -228,
+          79,
+          3288
+        ],
+        [
+          -228,
+          79,
+          3289
+        ],
+        [
+          -228,
+          79,
+          3290
+        ],
+        [
+          -228,
+          79,
+          3291
+        ],
+        [
+          -228,
+          79,
+          3292
+        ],
+        [
+          -228,
+          79,
+          3293
+        ],
+        [
+          -228,
+          79,
+          3294
+        ],
+        [
+          -228,
+          79,
+          3295
+        ],
+        [
+          -228,
+          79,
+          3296
+        ],
+        [
+          -228,
+          79,
+          3297
+        ]
+      ]
+    ],
+    "step_changes": [],
+    "barrels": [],
+    "raw_donor": "a587a704bbda6dd7856f4e2336345958dc12f57d655dbac6b043117f67b72df7"
+  },
+  "lost_shipyard": {
+    "kind": "additive loot through-route",
+    "full": 4,
+    "root": [
+      1416,
+      77,
+      2504
+    ],
+    "seed": 12001,
+    "template": "riftstrata:far_rift/sites/lost_shipyard_ruptured",
+    "donor": "qa-farrift68-native/variants-r1/FarRift68Synthetic",
+    "donor_level_sha": "db268f2619ddc533eb7d3bbee5657857132a11fa778ea544fdbdd915cdebc392",
+    "regions": {
+      "/workspace/scratch/8b668d397669/qa-farrift68-native/variants-r1/FarRift68Synthetic/dimensions/riftstrata/far_rift/region/r.2.4.mca": "d0d651ca30c05b8baf1a206f8df08069de7f1153346a4ac19964e51c24fe2b7d"
+    },
+    "legs": [
+      [
+        [
+          1424,
+          78,
+          2518
+        ],
+        [
+          1423,
+          78,
+          2518
+        ],
+        [
+          1422,
+          78,
+          2518
+        ],
+        [
+          1421,
+          78,
+          2518
+        ],
+        [
+          1420,
+          78,
+          2518
+        ],
+        [
+          1419,
+          78,
+          2518
+        ],
+        [
+          1419,
+          78,
+          2517
+        ],
+        [
+          1419,
+          78,
+          2516
+        ],
+        [
+          1419,
+          78,
+          2515
+        ],
+        [
+          1419,
+          78,
+          2514
+        ],
+        [
+          1419,
+          78,
+          2513
+        ],
+        [
+          1420,
+          78,
+          2513
+        ]
+      ],
+      [
+        [
+          1420,
+          78,
+          2512
+        ],
+        [
+          1420,
+          78,
+          2511
+        ],
+        [
+          1420,
+          78,
+          2510
+        ],
+        [
+          1421,
+          78,
+          2510
+        ],
+        [
+          1422,
+          78,
+          2510
+        ],
+        [
+          1423,
+          78,
+          2510
+        ],
+        [
+          1424,
+          78,
+          2510
+        ],
+        [
+          1425,
+          78,
+          2510
+        ],
+        [
+          1426,
+          78,
+          2510
+        ]
+      ],
+      [
+        [
+          1425,
+          78,
+          2510
+        ],
+        [
+          1424,
+          78,
+          2510
+        ],
+        [
+          1423,
+          78,
+          2510
+        ],
+        [
+          1422,
+          78,
+          2510
+        ],
+        [
+          1421,
+          78,
+          2510
+        ],
+        [
+          1420,
+          78,
+          2510
+        ],
+        [
+          1420,
+          78,
+          2511
+        ],
+        [
+          1420,
+          78,
+          2512
+        ],
+        [
+          1419,
+          78,
+          2512
+        ],
+        [
+          1418,
+          78,
+          2512
+        ],
+        [
+          1417,
+          78,
+          2512
+        ],
+        [
+          1416,
+          78,
+          2512
+        ],
+        [
+          1415,
+          78,
+          2512
+        ],
+        [
+          1414,
+          78,
+          2512
+        ]
+      ]
+    ],
+    "step_changes": [],
+    "barrels": [
+      {
+        "barrel": [
+          1420,
+          78,
+          2514
+        ],
+        "table": "minecraft:chests/shipwreck_supply",
+        "loot_seed": -4243981402477426268,
+        "initial_unrolled": true
+      },
+      {
+        "barrel": [
+          1427,
+          78,
+          2510
+        ],
+        "table": "minecraft:chests/shipwreck_treasure",
+        "loot_seed": -2814422440894764767,
+        "initial_unrolled": true
+      }
+    ],
+    "raw_donor": "a587a704bbda6dd7856f4e2336345958dc12f57d655dbac6b043117f67b72df7"
+  },
+  "suspended_village": {
+    "kind": "additive loot through-route",
+    "full": 4,
+    "root": [
+      -312,
+      77,
+      1688
+    ],
+    "seed": -50119,
+    "template": "riftstrata:far_rift/sites/village_split/deck_courtyard",
+    "donor": "qa-farrift68-native/variants-r2/FarRift68Synthetic",
+    "donor_level_sha": "ca8d045447e5a48cc7209256c82b67da0b403d32fc23b458f9101bfaca99b170",
+    "regions": {
+      "/workspace/scratch/8b668d397669/qa-farrift68-native/variants-r2/FarRift68Synthetic/dimensions/riftstrata/far_rift/region/r.-1.3.mca": "b2ccbefbfa755f3704ebe50d04ea44068150166811750cd6b0921f5985751f78"
+    },
+    "legs": [
+      [
+        [
+          -310,
+          77,
+          1696
+        ],
+        [
+          -311,
+          77,
+          1696
+        ],
+        [
+          -312,
+          78,
+          1696
+        ],
+        [
+          -313,
+          78,
+          1696
+        ],
+        [
+          -314,
+          78,
+          1696
+        ],
+        [
+          -315,
+          78,
+          1696
+        ],
+        [
+          -316,
+          78,
+          1696
+        ],
+        [
+          -316,
+          78,
+          1695
+        ],
+        [
+          -316,
+          78,
+          1694
+        ],
+        [
+          -316,
+          78,
+          1693
+        ],
+        [
+          -317,
+          78,
+          1693
+        ]
+      ],
+      [
+        [
+          -316,
+          78,
+          1693
+        ],
+        [
+          -316,
+          78,
+          1694
+        ],
+        [
+          -316,
+          78,
+          1695
+        ],
+        [
+          -316,
+          78,
+          1696
+        ],
+        [
+          -317,
+          78,
+          1696
+        ],
+        [
+          -318,
+          78,
+          1696
+        ],
+        [
+          -319,
+          78,
+          1696
+        ],
+        [
+          -320,
+          78,
+          1696
+        ],
+        [
+          -320,
+          78,
+          1697
+        ],
+        [
+          -321,
+          78,
+          1697
+        ],
+        [
+          -322,
+          78,
+          1697
+        ],
+        [
+          -323,
+          78,
+          1697
+        ],
+        [
+          -324,
+          78,
+          1697
+        ],
+        [
+          -325,
+          78,
+          1697
+        ],
+        [
+          -326,
+          78,
+          1697
+        ],
+        [
+          -326,
+          78,
+          1698
+        ],
+        [
+          -326,
+          78,
+          1699
+        ],
+        [
+          -326,
+          78,
+          1700
+        ]
+      ],
+      [
+        [
+          -326,
+          78,
+          1699
+        ],
+        [
+          -326,
+          78,
+          1698
+        ],
+        [
+          -326,
+          78,
+          1697
+        ],
+        [
+          -326,
+          78,
+          1696
+        ],
+        [
+          -327,
+          78,
+          1696
+        ],
+        [
+          -328,
+          78,
+          1696
+        ],
+        [
+          -329,
+          78,
+          1696
+        ],
+        [
+          -330,
+          78,
+          1696
+        ],
+        [
+          -331,
+          77,
+          1696
+        ]
+      ]
+    ],
+    "step_changes": [
+      {
+        "from": [
+          -311,
+          77,
+          1696
+        ],
+        "to": [
+          -312,
+          78,
+          1696
+        ],
+        "mechanism": "jump"
+      },
+      {
+        "from": [
+          -330,
+          78,
+          1696
+        ],
+        "to": [
+          -331,
+          77,
+          1696
+        ],
+        "mechanism": "drop"
+      }
+    ],
+    "barrels": [
+      {
+        "barrel": [
+          -318,
+          78,
+          1693
+        ],
+        "table": "minecraft:chests/village/village_plains_house",
+        "loot_seed": 8481397485074035415,
+        "initial_unrolled": true
+      },
+      {
+        "barrel": [
+          -327,
+          78,
+          1700
+        ],
+        "table": "minecraft:chests/village/village_plains_house",
+        "loot_seed": 680998177721145523,
+        "initial_unrolled": true
+      }
+    ],
+    "raw_donor": "2c9a1d0504aefcf2a96777ac83f83d0adf91cc9048947c1ef64fe177bb4594ee"
+  }
+}
