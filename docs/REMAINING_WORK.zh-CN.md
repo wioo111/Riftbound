@@ -8,7 +8,7 @@
 
 ## 本轮已满足功能验收（等待远端确认关闭）
 
-- [#12](https://github.com/wioo111/Riftstrata/issues/12)：真实猩红地形困难生存控制场，脊椎正常扣1，20个真守卫均计入玩家击杀且不掉奖、本体148HP未绕过保护；735刻开核、761刻暴露、原生安全瞬移、六阶段及三个镜像位置无额外受击实体；真实弓51次释放/19次本体伤害，击杀后同玩家拾取全部3份神经组织，20HP，四维保存退出0。剩余法器与画面细审交由战斗/综合回归，不将本轮宣称真人或自然装备收集。[详细证据](world/evidence/0.19.1/boss-death-commit-closure/brain-stock/README.zh-CN.md)。
+- [#12](https://github.com/wioo111/Riftstrata/issues/12)：真实猩红地形困难生存控制场，脊椎正常扣1，20个真守卫均计入玩家击杀且不掉奖、本体148HP未绕过保护；735刻开核、761刻暴露、原生安全瞬移、六阶段及三个镜像位置无额外受击实体；真实弓51次释放/19次本体伤害，击杀后同玩家拾取全部3份神经组织，20HP，四维保存退出0。剩余法器与画面细审交由战斗/综合回归，不将本轮宣称真人或自然装备收集。[详细证据](world/evidence/0.19.1/boss-death-commit-closure/brain-stock/receipt.md)。
 
 - [#258](https://github.com/wioo111/Riftstrata/issues/258)：七武器五弹药剩余原版附魔、换手、穿透与音效功能实测；真实多箭旧重复触发8.1→修复6，普通首次仍8.1；深井原版铁砧节流III实测12→9；67项其余原生行为和46项破防/Boss及体节对照；真实两语正常与Shift共48屏，拉弓、弩装箭/烟花、发射、耐久；[原生闭环](world/evidence/0.19.1/wild-weapons-258-closure/receipt.json)与[实机补验](world/evidence/0.19.1/wild-weapons-258-native-gui/README.zh-CN.md)。苍白弓短文后继由#261最终包复验。未声明逐帧精确弦态或真人全程。
 
