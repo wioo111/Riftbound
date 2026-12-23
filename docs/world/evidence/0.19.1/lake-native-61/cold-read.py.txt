@@ -1,0 +1,24 @@
+from pathlib import Path
+import sys,json,gzip
+sys.path[:0]=[str(Path('qa-repo/tools/fixtures/far_rift_life').resolve())]
+from collect_saved_population import read_chunk, Terrain, palette,nbt_lite
+old=Path('/tmp/rift-crystal-witness-61223/fan/natural-scout-stale-light-b1/FanWorld')
+new=Path('qa-lake-61-20261223/runtime-20261222-194857/Wild275Synthetic')
+def local(x,y,z): return (-176+z,10+y,111-x)
+pts={local(x,y,z) for x in range(6,11) for z in range(5,8) for y in (0,-1)}
+pts|={local(x,0,z) for x in range(5,12) for z in range(4,9) if (6<=x<=10 and z in (4,8)) or (x in (5,11) and 5<=z<=7)}
+pts|={local(x,3,4) for x in (4,11)}|{local(x,0,11) for x in (7,8)}
+def inspect(world):
+ t=Terrain(read_chunk(world/'region',-11,6));assert t.full
+ def state(q):
+  x,y,z=q;assert (x//16,z//16)==(-11,6)
+  return palette(t.section[y//16]['block_states'],(y%16)*256+(z%16)*16+x%16,4)
+ assert all((s:=state(local(x,0,z)))['Name']=='minecraft:water' and s.get('Properties',{}).get('level','0')=='0' for x in range(6,11) for z in range(5,8))
+ return {str(q):state(q) for q in sorted(pts)}
+a,b=inspect(old),inspect(new);assert a==b
+pd=nbt_lite(gzip.decompress((new/'playerdata/810b42d6-6c48-4ef8-8d5d-18e883158f61.dat').read_bytes()))
+assert pd['Health']==20 and pd['playerGameType']==0 and not pd.get('Inventory')
+assert all(abs(x-y)<.1 for x,y in zip(pd['Pos'],[-161.5,11,102.5]))
+data=nbt_lite(gzip.decompress((new/'level.dat').read_bytes()))['Data'];assert data['WorldGenSettings']['seed']==2029
+f=new/'data/chunks.dat';forced=nbt_lite(gzip.decompress(f.read_bytes()))['data'].get('Forced',[]) if f.exists() else []
+print(json.dumps({'identical_pool_borders_lamps_sills':len(a),'actual_source_blocks':15,'player':{k:pd.get(k) for k in ('Pos','Health','playerGameType','Inventory')},'forced_chunks':forced,'seed':2029},indent=2))

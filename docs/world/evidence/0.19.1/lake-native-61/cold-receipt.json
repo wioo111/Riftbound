@@ -1,0 +1,16 @@
+{
+  "identical_pool_borders_lamps_sills": 50,
+  "actual_source_blocks": 15,
+  "player": {
+    "Pos": [
+      -161.5,
+      11.0,
+      102.5
+    ],
+    "Health": 20.0,
+    "playerGameType": 0,
+    "Inventory": []
+  },
+  "forced_chunks": [],
+  "seed": 2029
+}
