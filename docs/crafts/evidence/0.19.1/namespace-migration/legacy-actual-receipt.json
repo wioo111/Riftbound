@@ -1,0 +1,20 @@
+{
+  "source_historic_package_version": "0.16.1",
+  "source_historic_package_sha256": "8f51bd728ec65cf2a9a3d03db02a089173e8522c9101199f1f74e09c755e22a9",
+  "source_historic_gradle_properties_sha256": "e725e30d34d6efa7317c106f0ac55eadfaf5b5a6eb0f0d5b56632cda0c0a636e",
+  "source_historic_git_commit": null,
+  "source_scope": "Actual official pre-rename Forge synthetic world, exact input ZIP and manifest of 27 files; one disposable QA player, not personal data",
+  "source_world_sha256": "2f53a62a9fc00ff4a1091a5c2825fb1f0edfcc0e3abd0d90c957bf32eb54b379",
+  "converted": {"files":27,"changed":16,"identity_matches":332,"source_untouched":true,"decoded_retired_id_hits":0},
+  "production_package": "a0eb564ab5e5f2636f559e4c88e92bb7cf9761ab69c702d05767c543a42cf2e4",
+  "private_observer_sha256": "fc54b96dfab6c38d097e5d36dd169fd3fd7e00a6bbd132730e2d14496b9b0e45",
+  "native_assertions_passed": 18,
+  "native_exit": 0,
+  "native_four_dimensions_saved": true,
+  "old_numeric_registry_count": 4277,
+  "old_numeric_registry_preserved_count": 4277,
+  "renamed_keys": 130,
+  "original_mod_block_positions_preserved": 3,
+  "native_player_uuid": "fdaffec9-4aa7-3ca0-91e9-063bcc975695",
+  "boundary": "Authentic saved historic player loaded with original inventory, health, mana, earned advancements, original block positions and numeric registry IDs. Historic boss entity persistence test is independent; no original user save opened."
+}
