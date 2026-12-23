@@ -376,8 +376,16 @@
     "Place it on stone beside ice or snow in a snowy place."
   ],
   "riftstrata.sigil.hint_detail": [
-    "主世界会下雪的地点，非和平难度。右键点击主世界石材的结实顶面；冰或雪须贴着石材任一面。上方需无液体、无活物且足以容纳守卫；附近须没有守卫。",
-    "Overworld, cold enough for snow, non-Peaceful. Use on the sturdy top of Overworld base stone touching ice or snow on any side. Leave dry, unoccupied room above the stone, with no Guardian nearby."
+    "主世界会下雪的地方；非和平。",
+    "Overworld, cold enough for snow; non-Peaceful."
+  ],
+  "riftstrata.sigil.hint_detail_2": [
+    "冰或雪贴着主世界石材，右键石材的结实顶面。",
+    "Use atop solid base stone touching ice or snow."
+  ],
+  "riftstrata.sigil.hint_detail_3": [
+    "上方要干燥、空旷、没有活物；附近不能已有守卫。",
+    "Keep above dry, clear, empty. No Guardian nearby."
   ],
   "riftstrata.brain.dimension": [
     "脊骨只在主世界的猩红地下回应。",
@@ -420,8 +428,16 @@
     "Wake it in a spacious, dry chamber deep in the Crimson."
   ],
   "item.riftstrata.bloody_spine.hint_detail": [
-    "主世界猩红群系，Y≤35，非和平难度。站在干燥且看不见天空的洞室内，周围需能容下克苏鲁之脑及其护卫；48 格范围内不得已有活着的克苏鲁之脑。",
-    "Overworld Crimson at Y ≤ 35, non-Peaceful. Stand under cover, out of liquid, with room for the Brain and its guards. No living Brain may be within the nearby 48-block search area."
+    "主世界猩红群系，Y≤35；非和平。",
+    "Overworld Crimson at Y ≤ 35; non-Peaceful."
+  ],
+  "item.riftstrata.bloody_spine.hint_detail_2": [
+    "站在无液体、看不见天空的洞内。",
+    "Stand out of liquid and out of sight of the sky."
+  ],
+  "item.riftstrata.bloody_spine.hint_detail_3": [
+    "留够脑和护卫的空间；附近约 48 格不能已有活着的脑。",
+    "Room for Brain and guards. No live Brain within ~48."
   ],
   "item.riftstrata.sky_lure.conditions": [
     "主世界黄昏（11000–13999），非和平难度。",
@@ -444,16 +460,32 @@
     "Point the lens up at the open night sky."
   ],
   "item.riftstrata.suspicious_lens.hint_detail": [
-    "主世界夜间 13000–22999，非和平难度。露天抬头至少 30° 使用；方向前上方需留出干燥的飞行空间，附近无克苏鲁之眼。",
-    "Overworld, 13000–22999, non-Peaceful. Look up at least 30° under open sky. Keep the air ahead and above clear and dry, with no Eye nearby."
+    "主世界夜间 13000–22999；非和平。",
+    "Overworld, ticks 13000–22999; non-Peaceful."
+  ],
+  "item.riftstrata.suspicious_lens.hint_detail_2": [
+    "露天抬头至少 30°，再使用。",
+    "Under open sky, look up at least 30° and use."
+  ],
+  "item.riftstrata.suspicious_lens.hint_detail_3": [
+    "前上方须空旷、干燥；附近不能已有克苏鲁之眼。",
+    "Clear, dry air ahead and above; no Eye nearby."
   ],
   "item.riftstrata.worm_food.hint": [
     "站稳后，在腐化之地使用蠕虫诱饵。",
     "Stand on solid ground in the Corruption and use the bait."
   ],
   "item.riftstrata.worm_food.hint_detail": [
-    "主世界腐化群系，非和平难度。站稳使用，附近约 72 格内不得已有世界吞噬怪。腐化祭坛解除封印是另一条独立路线。",
-    "Stand on the ground in the Overworld Corruption biome, on non-Peaceful. No Eater may be in the nearby 72-block search area. Unsealing a Corruption altar is a separate route."
+    "主世界腐化群系；非和平。",
+    "Overworld Corruption biome; non-Peaceful."
+  ],
+  "item.riftstrata.worm_food.hint_detail_2": [
+    "站稳后使用；附近约 72 格须没有吞噬怪。",
+    "Stay grounded; no Eater in the 72-block search."
+  ],
+  "item.riftstrata.worm_food.hint_detail_3": [
+    "解开腐化祭坛封印也能挑战它。",
+    "Unsealing a Corruption altar is a separate route."
   ],
   "item.riftstrata.hostile_flare.hint": [
     "入夜后，在会下雪的开阔地使用信号弹。",
@@ -480,8 +512,16 @@
     "Set the crown on dry, level swamp ground at night."
   ],
   "riftstrata.king_slime.crown_hint_detail": [
-    "主世界普通或红树林沼泽，夜间 13000–22999，非和平难度。点击地块顶面，须有干燥可落脚的空间，附近无史莱姆王。",
-    "Overworld swamp or mangrove swamp, 13000–22999, non-Peaceful. Click the top of a block with dry, safe room for the King and no King already nearby."
+    "主世界沼泽或红树林沼泽，夜间 13000–22999。",
+    "Overworld swamp or mangroves, ticks 13000–22999."
+  ],
+  "riftstrata.king_slime.crown_hint_detail_2": [
+    "非和平；使用时点击方块顶面。",
+    "Non-Peaceful; use on the top of a block."
+  ],
+  "riftstrata.king_slime.crown_hint_detail_3": [
+    "留出干燥、安全的空地；附近不能已有史莱姆王。",
+    "Leave dry, safe room; no King Slime nearby."
   ],
   "item.riftstrata.mechanical_worm.hint": [
     "夜里站上露天通电的红石灯，再用蠕虫",
@@ -496,8 +536,16 @@
     "In the End, stand on the obsidian center of a purpur cross and raise the sigil."
   ],
   "riftstrata.moon.sigil_hint_detail": [
-    "末地，非和平难度。站在黑曜石上，东西南北同一高度各贴一块紫珀块；周围留出干燥开阔的场地，无其他月亮领主。",
-    "The End, non-Peaceful. Stand on obsidian touching one purpur block on each of its four horizontal faces. Leave a dry, open arena with no Moon Lord nearby."
+    "末地；非和平。",
+    "The End; non-Peaceful."
+  ],
+  "riftstrata.moon.sigil_hint_detail_2": [
+    "站稳在黑曜石上，四个侧面各贴一块紫珀。",
+    "Stand on obsidian with purpur on all four sides."
+  ],
+  "riftstrata.moon.sigil_hint_detail_3": [
+    "留出干燥、开阔的空地；附近不能已有月亮领主。",
+    "Leave a dry, open arena; no Moon Lord nearby."
   ],
   "riftstrata.progression.insufficient": [
     "魔力不足，还差 %s 点",

@@ -18,24 +18,36 @@ public final class SkyLureTooltip {
         private Text(String hint, String detail) { this(hint, detail, List.of()); }
     }
     private static final Map<String, Text> SUMMON_TEXT = Map.ofEntries(
-        Map.entry("item.riftstrata.suspicious_lens", new Text("item.riftstrata.suspicious_lens.hint", "item.riftstrata.suspicious_lens.hint_detail")),
-        Map.entry("item.riftstrata.worm_food", new Text("item.riftstrata.worm_food.hint", "item.riftstrata.worm_food.hint_detail")),
+        Map.entry("item.riftstrata.suspicious_lens", new Text("item.riftstrata.suspicious_lens.hint", "item.riftstrata.suspicious_lens.hint_detail", List.of(
+            "item.riftstrata.suspicious_lens.hint_detail_2",
+            "item.riftstrata.suspicious_lens.hint_detail_3"))),
+        Map.entry("item.riftstrata.worm_food", new Text("item.riftstrata.worm_food.hint", "item.riftstrata.worm_food.hint_detail", List.of(
+            "item.riftstrata.worm_food.hint_detail_2",
+            "item.riftstrata.worm_food.hint_detail_3"))),
         Map.entry("item.riftstrata.hostile_flare", new Text("item.riftstrata.hostile_flare.hint", "item.riftstrata.hostile_flare.hint_detail", List.of(
             "item.riftstrata.hostile_flare.hint_detail_stance",
             "item.riftstrata.hostile_flare.hint_detail_site",
             "item.riftstrata.hostile_flare.hint_detail_busy"))),
-        Map.entry("item.riftstrata.slime_crown", new Text("riftstrata.king_slime.crown_hint", "riftstrata.king_slime.crown_hint_detail")),
+        Map.entry("item.riftstrata.slime_crown", new Text("riftstrata.king_slime.crown_hint", "riftstrata.king_slime.crown_hint_detail", List.of(
+            "riftstrata.king_slime.crown_hint_detail_2",
+            "riftstrata.king_slime.crown_hint_detail_3"))),
         Map.entry("item.riftstrata.mechanical_worm", new Text("item.riftstrata.mechanical_worm.hint", "item.riftstrata.mechanical_worm.hint_detail", List.of(
             "item.riftstrata.mechanical_worm.hint_detail_2",
             "item.riftstrata.mechanical_worm.hint_detail_3",
             "item.riftstrata.mechanical_worm.hint_detail_4"))),
-        Map.entry("item.riftstrata.celestial_sigil", new Text("riftstrata.moon.sigil_hint", "riftstrata.moon.sigil_hint_detail")),
+        Map.entry("item.riftstrata.celestial_sigil", new Text("riftstrata.moon.sigil_hint", "riftstrata.moon.sigil_hint_detail", List.of(
+            "riftstrata.moon.sigil_hint_detail_2",
+            "riftstrata.moon.sigil_hint_detail_3"))),
         Map.entry("item.riftstrata.sky_lure", new Text("item.riftstrata.sky_lure.hint", "item.riftstrata.sky_lure.conditions", List.of(
             "item.riftstrata.sky_lure.conditions_position",
             "item.riftstrata.sky_lure.conditions_space",
             "item.riftstrata.sky_lure.conditions_nearby"))),
-        Map.entry("item.riftstrata.frost_sigil", new Text("riftstrata.sigil.hint", "riftstrata.sigil.hint_detail")),
-        Map.entry("item.riftstrata.bloody_spine", new Text("item.riftstrata.bloody_spine.hint", "item.riftstrata.bloody_spine.hint_detail")),
+        Map.entry("item.riftstrata.frost_sigil", new Text("riftstrata.sigil.hint", "riftstrata.sigil.hint_detail", List.of(
+            "riftstrata.sigil.hint_detail_2",
+            "riftstrata.sigil.hint_detail_3"))),
+        Map.entry("item.riftstrata.bloody_spine", new Text("item.riftstrata.bloody_spine.hint", "item.riftstrata.bloody_spine.hint_detail", List.of(
+            "item.riftstrata.bloody_spine.hint_detail_2",
+            "item.riftstrata.bloody_spine.hint_detail_3"))),
         Map.entry("item.riftstrata.abyssal_conch", new Text("item.riftstrata.abyssal_conch.hint", "item.riftstrata.abyssal_conch.hint_detail", List.of(
             "item.riftstrata.abyssal_conch.hint_detail_2",
             "item.riftstrata.abyssal_conch.hint_detail_3",
