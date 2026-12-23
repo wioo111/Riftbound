@@ -1,0 +1,32 @@
+[
+  {
+    "native_candidate": "92fdbe8b92496b83935fdebdc5664e667fb885499844f44369c82ce080f20dca",
+    "member": "dev/riftstrata/world/wildlife/AcidBeetle.class",
+    "shared_sha256": "4a227e00909e35cfd33a3bd1ca34dc52951b37dada47fec9408ca9db6e356174"
+  },
+  {
+    "native_candidate": "92b0f2b39c4e1d1e651a2ac7704dd4054ad9cee9fd937d43c7a6986c3f1c8438",
+    "member": "dev/riftstrata/world/underground/CragBurrower.class",
+    "shared_sha256": "15d1c4cd91e943743dc427610f0923f4cf3d9de6c7684da02724c5feb50316cf"
+  },
+  {
+    "native_candidate": "92b0f2b39c4e1d1e651a2ac7704dd4054ad9cee9fd937d43c7a6986c3f1c8438",
+    "member": "dev/riftstrata/world/underground/CragBurrower$AmbushGoal.class",
+    "shared_sha256": "209f0bed5f6a50e346fce9bafbbacd81737bba17a72272f8beef5b3c39487df6"
+  },
+  {
+    "native_candidate": "d63cad593d8b9786a5aec202b34e9d026d2e9c141a026b233b906deb1d294c77",
+    "member": "dev/riftstrata/world/wayfinding/SummonSensing.class",
+    "shared_sha256": "c7564b2269b1ffc6dff6fd050a75ae4179ba783f1ba11dc88945531316ec7574"
+  },
+  {
+    "native_candidate": "d51c424a8056191d8e68a8467542e0efccc95787a701b53761ea4fce3413a736",
+    "member": "data/riftstrata/structures/abyss/trench_living.nbt",
+    "shared_sha256": "14c48c46d39b5e5c1b745dd15456133eca033dd3fe0726459aa8ebd449093d88"
+  },
+  {
+    "native_candidate": "d51c424a8056191d8e68a8467542e0efccc95787a701b53761ea4fce3413a736",
+    "member": "data/riftstrata/structures/abyss/thermal_living.nbt",
+    "shared_sha256": "40e99d2ef9c29f9e208ac92ade81c60f035808c82b467b4a0d542bd654c73302"
+  }
+]

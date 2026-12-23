@@ -1,0 +1,41 @@
+{
+  "baseline": "47349088a63d734dccc898e2997b9b75b89063fe8211b29aab86adf63bf943ac",
+  "candidate": "a8959cc7185472396d597cf822f355a20c62c6a9300314cdb62ac28a08653b92",
+  "added": [
+    "data/riftstrata/structures/far_rift/sites/collapsed_palace_gallery.nbt",
+    "data/riftstrata/structures/far_rift/sites/lost_shipyard_ruptured.nbt",
+    "data/riftstrata/structures/far_rift/sites/starlit_observatory_screened.nbt",
+    "data/riftstrata/structures/far_rift/sites/village_split/deck_courtyard.nbt",
+    "data/riftstrata/structures/far_rift/sites/whale_skeleton_fractured.nbt"
+  ],
+  "removed": [],
+  "changed": [
+    "assets/riftstrata/lang/en_us.json",
+    "data/riftstrata/structures/ancient/expansion_mine_0.nbt",
+    "data/riftstrata/structures/ancient/expansion_mine_1.nbt",
+    "data/riftstrata/worldgen/template_pool/far_rift/sites/collapsed_palace.json",
+    "data/riftstrata/worldgen/template_pool/far_rift/sites/lost_shipyard.json",
+    "data/riftstrata/worldgen/template_pool/far_rift/sites/starlit_observatory.json",
+    "data/riftstrata/worldgen/template_pool/far_rift/sites/suspended_village.json",
+    "data/riftstrata/worldgen/template_pool/far_rift/sites/whale_skeleton.json",
+    "dev/riftstrata/encounter/ObservatoryReadout.class",
+    "dev/riftstrata/world/farrift/CollapsedPalaceStructure$Terrain.class",
+    "dev/riftstrata/world/farrift/CollapsedPalaceStructure.class",
+    "dev/riftstrata/world/farrift/CourtBypassClue.class",
+    "dev/riftstrata/world/farrift/LostShipyardStructure$Terrain.class",
+    "dev/riftstrata/world/farrift/LostShipyardStructure.class",
+    "dev/riftstrata/world/farrift/StarlitObservatoryStructure$Terrain.class",
+    "dev/riftstrata/world/farrift/StarlitObservatoryStructure.class",
+    "dev/riftstrata/world/farrift/SuspendedVillageStructure$Neighbor.class",
+    "dev/riftstrata/world/farrift/SuspendedVillageStructure$Pier.class",
+    "dev/riftstrata/world/farrift/SuspendedVillageStructure$Row.class",
+    "dev/riftstrata/world/farrift/SuspendedVillageStructure.class",
+    "dev/riftstrata/world/farrift/WhaleSkeletonStructure$Terrain.class",
+    "dev/riftstrata/world/farrift/WhaleSkeletonStructure.class",
+    "dev/riftstrata/world/underground/CragBurrower$AmbushGoal.class",
+    "dev/riftstrata/world/underground/CragBurrower.class",
+    "dev/riftstrata/world/wayfinding/SummonSensing.class",
+    "dev/riftstrata/world/wildlife/AcidBeetle$Spit.class",
+    "dev/riftstrata/world/wildlife/AcidBeetle.class"
+  ]
+}
