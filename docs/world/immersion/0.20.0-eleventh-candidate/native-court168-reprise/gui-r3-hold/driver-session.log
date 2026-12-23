@@ -1,0 +1,13 @@
+real Forge client pid 36
+shot /workspace/scratch/8b668d397669/qa-final-gui-prep/Run-Court168-Low-77c-R3/screenshots/starting.png
+shot /workspace/scratch/8b668d397669/qa-final-gui-prep/Run-Court168-Low-77c-R3/screenshots/window-first.png
+shot /workspace/scratch/8b668d397669/qa-final-gui-prep/Run-Court168-Low-77c-R3/screenshots/menu.png
+shot /workspace/scratch/8b668d397669/qa-final-gui-prep/Run-Court168-Low-77c-R3/screenshots/worlds.png
+shot /workspace/scratch/8b668d397669/qa-final-gui-prep/Run-Court168-Low-77c-R3/screenshots/warning.png
+shot /workspace/scratch/8b668d397669/qa-final-gui-prep/Run-Court168-Low-77c-R3/screenshots/join-first.png
+shot /workspace/scratch/8b668d397669/qa-final-gui-prep/Run-Court168-Low-77c-R3/screenshots/first-render.png
+shot /workspace/scratch/8b668d397669/qa-final-gui-prep/Run-Court168-Low-77c-R3/screenshots/center-entry.png
+shot /workspace/scratch/8b668d397669/qa-final-gui-prep/Run-Court168-Low-77c-R3/screenshots/pause.png
+shot /workspace/scratch/8b668d397669/qa-final-gui-prep/Run-Court168-Low-77c-R3/screenshots/after-save.png
+java exit 0
+isolated Xorg/test client terminated
