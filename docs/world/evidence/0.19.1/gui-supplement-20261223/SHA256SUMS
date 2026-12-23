@@ -1,4 +1,4 @@
-ac8b6ed0deca3e70db79bfc17a2d3a29cb846e63b9adf29bdd2ad962e0f30ee8  ./README.zh-CN.md
+150691df60b7c91fbd0b9ac730444553acd78d2b7129a27bd513c9ce3bc8eaf9  ./README.zh-CN.md
 1721a9c423735942faf96b0053e85e9f706f335e8fce8e353c1f87e2421a82c8  ./blood-moon-A/blood-moon-control.png
 6cd2918f1c9e1d5bacdf77d8ac9a4fd56e2764f9b00f8f1a0b94ff1634b6063e  ./blood-moon-A/blood-moon-red.png
 45bebdce54ab9e7dad047e9609f78e5d8f4ee9dc314f036dfda29b2dcf7d9dc0  ./record-A/raw3-away.png
@@ -25,6 +25,21 @@ ebbd43b8185d67066ec71faf5cace59db6d2f9bfea59e366d1da73f46e87be59  ./record-B-unl
 890fdc26d6dea8d3268f4df029db34745beb1177ea084ab49d7486c4cd89b0b7  ./record-B-unload-only/raw3-run.log
 8e4f0ef075c091421e3e44981589bfd3e2b891ad5ffb170c44d7398a75c246a6  ./record-B-unload-only/raw3-silence.pcm
 2e61cf0b341f279c723412aa3fa52cf167145ccb0ed031560793c8f28c6d4442  ./record-B-unload-only/raw3-summary.json
+cbe021a70447359e75a8cfaec0f2eed9c99c77510b2e97d4e07af18dd7a78d77  ./record-D-cache-expiry/RecordProbe.java
+cbc7105cdbce78415ab48948937692cf3c36347b4982c55acb1edeabfe036b4f  ./record-D-cache-expiry/native-record-events.log
+0640bcc20a9cf2bec406eaf8cd553aedfefc3f860a00d8a8b1488880b1c234d3  ./record-D-cache-expiry/production.patch
+7430d6155743b6375324364964d4956f397aa1be11e00abd6e17b839abf58cee  ./record-D-cache-expiry/raw3-away.png
+515b6ecc9bb1c6ae00ffdd478c0846aafc44b18aaa53048b1fca6c343310fc04  ./record-D-cache-expiry/raw3-ejected.pcm
+a1fea032dbf51074c3832353d8d002a6abc5ce5599b9fc1e0f3f07c6f2a880e8  ./record-D-cache-expiry/raw3-ejected.png
+77403f076422389b14aeaaddb87e37f0b79dde3d623c29f006432ccb96f026fb  ./record-D-cache-expiry/raw3-far.pcm
+0fa9c17f6d0d9ab8810f27963ab1ea218b6a78842ccf633deebac3ab458d6703  ./record-D-cache-expiry/raw3-inserted.png
+6a569372a5a3ae24c0bafa2e505a0c53d7b62335aab654d57c776d570a2f90c5  ./record-D-cache-expiry/raw3-near.pcm
+674a0e7aef756b2bd3db01bc5ed1e35a6950493213f39839d9f554e8935bf916  ./record-D-cache-expiry/raw3-preflight.png
+d11a49761e381561bebd2cbfe0298643ccd968f81c66888a586f44250bd0f7b8  ./record-D-cache-expiry/raw3-return.pcm
+3f859ac6d8b20e7d4aeca039bb78f6fee57dbe9089e0312ac8b7640ac80a4d70  ./record-D-cache-expiry/raw3-return.png
+bebedd1eadfb8dd9cb6ee0b1e865a2acaf91f9d801ceed5c3924eb4e1f6cf13f  ./record-D-cache-expiry/raw3-run.log
+d863a8541a079f859a66f1c87c262757a9cbeed7b121ee6ed2ee3eb3d7636de9  ./record-D-cache-expiry/raw3-silence.pcm
+9801a59a5b4fdfc80b7eb23289d408d9a8aabb54607c1b5dd1a23aa254b03227  ./record-D-cache-expiry/raw3-summary.json
 3024d4485e22e09619110a404bfd2e7f2b8b94109c01b704b29638969fa2866a  ./tooltip-en/lure-tooltip-en-normal.png
 027396bc92624dd58a60e704422e57858b821097550a11c606ab22f972214c78  ./tooltip-en/lure-tooltip-en-release.png
 628e03bfa5f4f48d9e8301f984de2306f60f5abb96313f8e13b4ff72ab57d81f  ./tooltip-en/lure-tooltip-en-shift.png

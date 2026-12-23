@@ -1,0 +1,11 @@
+{
+  "silence": 0.0,
+  "near": 1736.1529565299916,
+  "far": 0.0,
+  "return": 0.0,
+  "ejected": 0.0,
+  "duration_bound_s": 37.99517846107483,
+  "away_ack_s": 21.45230984687805,
+  "return_ack_s": 31.714985132217407,
+  "disc_length_s": 80
+}

@@ -1,0 +1,103 @@
+key slash
+wait .8
+paste setblock 8 200 7 minecraft:air
+key Return
+wait 1.0
+
+
+key slash
+wait .8
+paste setblock 8 200 7 minecraft:jukebox
+key Return
+wait 1.0
+
+
+key slash
+wait .8
+paste function guiseq:disc
+key Return
+wait 1.0
+
+
+focus True
+key 1
+wait 1
+key F3
+wait 1
+shot raw3-preflight
+key F3
+
+
+audio-start raw3-silence
+wait 2
+audio-stop
+
+
+click 640 360 3
+
+
+wait 1.2
+key F3
+wait .4
+shot raw3-inserted
+key F3
+
+
+audio-start raw3-near
+wait 4
+audio-stop
+
+
+actual baseline/near RMS 0.0 1736.1529565299916
+key slash
+wait .8
+paste function guiseq:disc_unload
+key Return
+wait 1.0
+
+
+key F3
+wait .6
+shot raw3-away
+key F3
+
+
+audio-start raw3-far
+wait 4
+audio-stop
+
+
+key slash
+wait .8
+paste function guiseq:disc_return
+key Return
+wait 1.0
+
+
+key F3
+wait .6
+shot raw3-return
+key F3
+
+
+audio-start raw3-return
+wait 4
+audio-stop
+
+
+click 640 360 3
+
+
+wait .8
+key F3
+wait .6
+shot raw3-ejected
+key F3
+
+
+audio-start raw3-ejected
+wait 3
+audio-stop
+
+
+{'silence': 0.0, 'near': 1736.1529565299916, 'far': 0.0, 'return': 0.0, 'ejected': 0.0, 'duration_bound_s': 37.99517846107483, 'away_ack_s': 21.45230984687805, 'return_ack_s': 31.714985132217407, 'disc_length_s': 80}
