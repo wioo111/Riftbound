@@ -210,6 +210,7 @@ def main():
     append(sounds, crag_fragment("sounds.json"), soundkeys)
     append(sounds, corrosion_wing_fragment("sounds.json"), soundkeys)
     append(sounds, blood_sac_fragment("sounds.json"), soundkeys)
+    append(sounds, hermit_fragment("sounds.json"), soundkeys)
     append(sounds,load(TOOLS/"immersion_crimson_hunter"/"sounds.json"),soundkeys)
     append(sounds,load(ROOT/"art/immersion/lantern_jelly"/"sounds.json"),soundkeys)
     append(sounds,load(TOOLS/"immersion_abyss_stalker"/"sounds.json"),soundkeys)

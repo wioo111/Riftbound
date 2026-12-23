@@ -1675,5 +1675,68 @@
         "attenuation_distance": 12
       }
     ]
+  },
+  "wreck_hermit_wood": {
+    "subtitle": "subtitles.riftstrata.wreck_hermit_wood",
+    "sounds": [
+      {
+        "name": "riftstrata:entity/wreck_hermit_wood",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "wreck_hermit_copper": {
+    "subtitle": "subtitles.riftstrata.wreck_hermit_copper",
+    "sounds": [
+      {
+        "name": "riftstrata:entity/wreck_hermit_copper",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "wreck_hermit_coral": {
+    "subtitle": "subtitles.riftstrata.wreck_hermit_coral",
+    "sounds": [
+      {
+        "name": "riftstrata:entity/wreck_hermit_coral",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "wreck_hermit_claw": {
+    "subtitle": "subtitles.riftstrata.wreck_hermit_claw",
+    "sounds": [
+      {
+        "name": "riftstrata:entity/wreck_hermit_claw",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "wreck_hermit_feet": {
+    "subtitle": "subtitles.riftstrata.wreck_hermit_feet",
+    "sounds": [
+      {
+        "name": "riftstrata:entity/wreck_hermit_feet",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "wreck_hermit_hurt": {
+    "subtitle": "subtitles.riftstrata.wreck_hermit_hurt",
+    "sounds": [
+      {
+        "name": "riftstrata:entity/wreck_hermit_hurt",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "wreck_hermit_death": {
+    "subtitle": "subtitles.riftstrata.wreck_hermit_death",
+    "sounds": [
+      {
+        "name": "riftstrata:entity/wreck_hermit_death",
+        "attenuation_distance": 12
+      }
+    ]
   }
 }
