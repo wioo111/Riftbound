@@ -1,0 +1,15 @@
+{
+  "package": "a0eb564ab5e5f2636f559e4c88e92bb7cf9761ab69c702d05767c543a42cf2e4",
+  "observer": "f41fab6eea46a2581ac652daf97ae1c3d2d4bc0de8bded588e536f8a98be97ff",
+  "seed": 12001,
+  "pulse_observer": "86abc92b935a5d507b0353aceb6fc24b46c140c16dde7b0c443a1d454ebb200e",
+  "eco_observer": "225e0e8ba15cf6971d52ebd08b1d37804a72d0c140a0d1e0bc4304920a06a862",
+  "warm": {
+    "label": "warm",
+    "records": [
+      "Original recovery world opened and saved; prior natural retained log separate"
+    ],
+    "exit": 0,
+    "log_sha": "5a7206c778fa64eb9918ddde278d8a9b753aae1c44c6bdd3dd7a0ac2df0bfd02"
+  }
+}
