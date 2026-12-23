@@ -7,7 +7,9 @@ import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
@@ -59,6 +61,61 @@ public final class AbyssStalker extends WaterAnimal implements Enemy, GeoEntity 
     private final AnimatableInstanceCache animationCache = GeckoLibUtil.createInstanceCache(this);
     private int readyAt;
     private Vec3 rushVelocity = Vec3.ZERO;
+    private final AbyssSharkEcology ecology=new AbyssSharkEcology();
+    private Vec3 lastDeep;
+    public int textureVariant(){return Math.floorMod(getUUID().hashCode(),3);}
+    @Override protected SoundEvent getHurtSound(DamageSource ignored){return AbyssStalkerSounds.HURT.get();}
+    @Override protected SoundEvent getDeathSound(){return AbyssStalkerSounds.DEATH.get();}
+    public boolean isEcologyThreat(){
+        return isAlive()&&!isNoAi()&&isInWater()&&level().getSeaLevel()-blockPosition().getY()>=14
+            && (entityData.get(PHASE)==CIRCLE||entityData.get(PHASE)==WARNING||entityData.get(PHASE)==RUSH
+                ||entityData.get(PHASE)==SWIM&&getDeltaMovement().lengthSqr()>.0001);
+    }
+    /** Read-only local relation for true Jelly and Hermit response goals. */
+    public static boolean threatNear(LivingEntity observer,double radius){
+        if(!(observer.level() instanceof ServerLevel level)||!observer.isAlive()||!observer.isInWater())return false;
+        double r=Math.max(0,Math.min(8,radius));
+        if(r<=0)return false;
+        for(var shark:level.getEntitiesOfClass(AbyssStalker.class,observer.getBoundingBox().inflate(r),AbyssStalker::isEcologyThreat))
+            if(shark.distanceToSqr(observer)<=r*r&&AbyssSharkEcology.waterLine(level,shark,observer))return true;
+        return false;
+    }
+    @Override protected void customServerAiStep(){
+        super.customServerAiStep();
+        if(tickCount%12==0 && isInWater() && openWater(position()))lastDeep=position();
+        ecology.tick(this);
+    }
+    private final class ShallowTurn extends Goal {
+        private Vec3 dest;
+        private long deadline,next;
+        ShallowTurn(){setFlags(EnumSet.of(Flag.MOVE,Flag.LOOK));}
+        @Override public boolean canUse(){
+            if(!(level() instanceof ServerLevel l)||!isInWater()||entityData.get(PHASE)!=SWIM
+                    ||l.getGameTime()<next||openWater(position()))return false;
+            next=l.getGameTime()+45;
+            if(lastDeep!=null&&position().distanceToSqr(lastDeep)<=81&&openWater(lastDeep)){dest=lastDeep;return true;}
+            for(int x:new int[]{0,-3,3})for(int z:new int[]{0,-3,3}){
+                Vec3 at=position().add(x,-3,z);
+                if(openWater(at)){dest=at;return true;}
+            }
+            return false;
+        }
+        @Override public void start(){
+            deadline=level().getGameTime()+65;
+            var path=getNavigation().createPath(BlockPos.containing(dest),0);
+            if(path==null||!path.canReach()||path.getNodeCount()>24){deadline=0;return;}
+            for(int i=0;i<path.getNodeCount();i++){
+                var n=path.getNode(i);if(!level().hasChunkAt(new BlockPos(n.x,n.y,n.z))){deadline=0;return;}
+            }
+            if(!getNavigation().moveTo(path,.85))deadline=0;
+            else playSound(AbyssStalkerSounds.TURN.get(),.38f,.97f);
+        }
+        @Override public boolean canContinueToUse(){
+            return isInWater()&&entityData.get(PHASE)==SWIM&&dest!=null&&level().getGameTime()<deadline
+                && !getNavigation().isDone()&&(tickCount%5!=0||!openWater(position()));
+        }
+        @Override public void stop(){dest=null;getNavigation().stop();}
+    }
 
     public AbyssStalker(EntityType<? extends WaterAnimal> type, Level level) {
         super(type, level);
@@ -85,7 +142,8 @@ public final class AbyssStalker extends WaterAnimal implements Enemy, GeoEntity 
 
     @Override protected void registerGoals() {
         goalSelector.addGoal(0, new Hunt());
-        goalSelector.addGoal(1, new RandomSwimmingGoal(this, .85, 75) {
+        goalSelector.addGoal(1,new ShallowTurn());
+        goalSelector.addGoal(2, new RandomSwimmingGoal(this, .85, 75) {
             @Override protected Vec3 getPosition() {
                 Vec3 candidate = super.getPosition();
                 return candidate != null && openWater(candidate) ? candidate : null;
@@ -230,7 +288,7 @@ public final class AbyssStalker extends WaterAnimal implements Enemy, GeoEntity 
                 elapsed = 0;
                 getNavigation().stop();
                 setDeltaMovement(Vec3.ZERO);
-                playSound(SoundEvents.NOTE_BLOCK_BASS.value(), 1.1F, .65F);
+                playSound(AbyssStalkerSounds.RUMBLE.get(), .8F, .92F);
                 if (level() instanceof ServerLevel server)
                     server.sendParticles(ParticleTypes.BUBBLE, getX(), getY() + .45, getZ(), 7, .45, .15, .45, .1);
             } else if (current == WARNING) {
@@ -249,6 +307,7 @@ public final class AbyssStalker extends WaterAnimal implements Enemy, GeoEntity 
                     setYRot((float) Math.toDegrees(Math.atan2(-aim.x, aim.z)));
                     yBodyRot = getYRot();
                     phase(RUSH);
+                    playSound(AbyssStalkerSounds.RUSH.get(),.73F,1.0F);
                     elapsed = 0;
                 }
             } else if (current == RUSH) {
@@ -256,6 +315,7 @@ public final class AbyssStalker extends WaterAnimal implements Enemy, GeoEntity 
                     retreat();
                 } else if (getBoundingBox().inflate(.26).intersects(prey.getBoundingBox()) &&
                            hasLineOfSight(prey) && openWater(prey.position())) {
+                    playSound(AbyssStalkerSounds.BITE.get(),.7F,.96F);
                     doHurtTarget(prey);
                     retreat();  // one attempt, including a blocked bite
                 }
@@ -266,6 +326,7 @@ public final class AbyssStalker extends WaterAnimal implements Enemy, GeoEntity 
             rushVelocity = Vec3.ZERO;
             setDeltaMovement(Vec3.ZERO);
             phase(RECOVER);
+            playSound(AbyssStalkerSounds.TURN.get(),.45F,.92F);
             elapsed = 0;
             if (origin != null && openWater(origin)) getNavigation().moveTo(origin.x, origin.y, origin.z, .95);
             else getNavigation().stop();
