@@ -1,0 +1,60 @@
+{
+  "roots_same_player": "33000000-0000-4000-8000-000000000001",
+  "original_actor_sha": "443287e13d809f4ef37efc6339d5188c361d0a199a83ca3c6bfa224051df96a6",
+  "world_origin_hash": "5f717b9954b1ee4b17cfeda0f899d118a46d9a437e0dca655fec27100495e64c",
+  "old_world_untouched": true,
+  "production_sha": "a8959cc7185472396d597cf822f355a20c62c6a9300314cdb62ac28a08653b92",
+  "observer_sha": "cce386b01d5f29f2de4d6784d0d22e463a2315403b4265c71e0b379682129f69",
+  "records": [
+    "SEAM_COLD_REJOIN actor=33000000-0000-4000-8000-000000000001 native_conduit_ticks=143 position=(349.5, 63.0, -535.5) no_added_items_or_effects=true",
+    "SEAM_PLAYER_VISIBLE_FULL north=22,-42 old_edge=22,-40 surface_water_60_62_contiguous=true",
+    "SEAM_REAL_DIVE (360.5, 60.5, -666.5) oxygen=295",
+    "SEAM_RETURN (349.5, 62.97999999999999, -535.5)",
+    "PASS SEAM same_surface=(349.5, 62.97999999999999, -535.5) distance=296.9201583318131 no_force=true",
+    "READY_FOR_CLEAN_STOP"
+  ],
+  "exit": 0,
+  "dimensions": [
+    "AbyssBreach21Synthetic",
+    "DIM-1",
+    "DIM1",
+    "far_rift"
+  ],
+  "hold": null,
+  "events_ok": true,
+  "raw_sha": "c3ea09cb0c48d9f76946b7c64dd45425107207220357722560e1f8ff831c8486",
+  "proof": {
+    "typed_old": {
+      "(22, -40)": [
+        "5c98e4a45d6c69ed52205dd9fb646ee01d957213f9073276afb29c0587a478d8",
+        "5c98e4a45d6c69ed52205dd9fb646ee01d957213f9073276afb29c0587a478d8"
+      ],
+      "(22, -28)": [
+        "3d83c72c1d8f9ae84eb44ffd0a408222e9f7c2799005dbfb745d62ac1d01658c",
+        "3d83c72c1d8f9ae84eb44ffd0a408222e9f7c2799005dbfb745d62ac1d01658c"
+      ]
+    },
+    "old_structures_equal": true,
+    "old_structure_reference_changes": {
+      "(22, -40)": {
+        "starts_same": true,
+        "removed": [],
+        "added": [],
+        "verified": true
+      },
+      "(22, -28)": {
+        "starts_same": true,
+        "removed": [],
+        "added": [],
+        "verified": true
+      }
+    },
+    "real_full_north": true,
+    "unvisited_south_unchanged": true,
+    "water_contiguous": true,
+    "cold_identity_inventory": true,
+    "cold_surface": false,
+    "cold_forced": [],
+    "cold_pass": false
+  }
+}
