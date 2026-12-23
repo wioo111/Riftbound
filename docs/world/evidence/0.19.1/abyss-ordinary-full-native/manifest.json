@@ -1,0 +1,18 @@
+{
+  "data/riftstrata/structures/abyss/trench_living.nbt": {
+    "typed_difference": 51,
+    "compressed_sha": "2c2206d146a838d615c06a638e5ae2a0d17717dcd0537d5ee5b6cf268af207e0",
+    "raw_sha": "35514e9db06ff66fe521fa5dee586826aec73fc647bc046f5434bb4896192f7f",
+    "before_raw_sha": "f329efeb7b89ce0ff82607b36ccbd6161c2cee4bd95d9f8d5be4525568ec74c2"
+  },
+  "data/riftstrata/structures/abyss/thermal_living.nbt": {
+    "typed_difference": 51,
+    "compressed_sha": "d5ec774d8d83e1eb2ddd3f283d8c2ecb0f630e0d141fc8df056edfe43cf9835f",
+    "raw_sha": "9b77ad28be452aaef3393071766c84cb881c07aa9251dd41d34d6742d7f0ede5",
+    "before_raw_sha": "4b71cef4389bd70be027b24e447321a3f1f56a75c54b5f1bb287589042c90ade"
+  },
+  "jar": "6d03da5b69c68c3a8d5f5ad4f9d9bc3c5fd4201f9ef2c58fa1a35e6f41d3f9b8",
+  "sign_base": "a04452cebb2eb71cd576d739cd060e0bd30f100b97df87ab9d51bb6fe7aa4e9b",
+  "source": "e5ec643d3c943c92bcbf947839ec1571c0d0046961c582004bbea94817a62a63",
+  "scope": "Reproducible full authoring chain twice: abyss generator, exact production stonework, exact production archaeology. Only 51 bone/calcite states per living template over verified sign base. No native gameplay yet."
+}

@@ -1,0 +1,104 @@
+{
+  "production": "d1955943804f2461ccd581ee76e70ba6b21b3ecf117b09254414c41569f514a0",
+  "raw": "2336a404bd5c6fd5d97b1767bff31d2f26e7068aa0a362edc3b9c0fc8d9c4aac",
+  "player_save": "6813c75126745bc1c0b40e0ca74711427880c374c449914fcc71f943d9a5842c",
+  "actual_saved_position": [
+    349.5,
+    63.0,
+    -535.5
+  ],
+  "health": 20.0,
+  "air": 300,
+  "active_effects": [],
+  "gear": {
+    "minecraft:iron_boots": 1,
+    "minecraft:iron_leggings": 1,
+    "minecraft:iron_chestplate": 1,
+    "minecraft:iron_helmet": 1
+  },
+  "real_recovered_items": {
+    "minecraft:prismarine": 1,
+    "minecraft:redstone": 4,
+    "minecraft:copper_ingot": 10,
+    "minecraft:prismarine_shard": 3,
+    "minecraft:iron_ingot": 3,
+    "minecraft:cooked_cod": 2
+  },
+  "chests_seen_empty_without_loot_table": {
+    "wreck": [
+      358,
+      43,
+      -534
+    ],
+    "city": [
+      369,
+      28,
+      -534
+    ]
+  },
+  "leg_metrics": [
+    {
+      "min_air": 182,
+      "elapsed_ticks": 314,
+      "cumulative_water_ticks": 118
+    },
+    {
+      "min_air": 152,
+      "elapsed_ticks": 201,
+      "cumulative_water_ticks": 266
+    },
+    {
+      "min_air": 231,
+      "elapsed_ticks": 86,
+      "cumulative_water_ticks": 334
+    },
+    {
+      "min_air": 168,
+      "elapsed_ticks": 95,
+      "cumulative_water_ticks": 398
+    },
+    {
+      "min_air": 134,
+      "elapsed_ticks": 224,
+      "cumulative_water_ticks": 564
+    },
+    {
+      "min_air": 122,
+      "elapsed_ticks": 239,
+      "cumulative_water_ticks": 742
+    },
+    {
+      "min_air": 300,
+      "elapsed_ticks": 14,
+      "cumulative_water_ticks": 742
+    },
+    {
+      "min_air": 300,
+      "elapsed_ticks": 14,
+      "cumulative_water_ticks": 742
+    },
+    {
+      "min_air": 122,
+      "elapsed_ticks": 239,
+      "cumulative_water_ticks": 920
+    },
+    {
+      "min_air": 146,
+      "elapsed_ticks": 221,
+      "cumulative_water_ticks": 1074
+    },
+    {
+      "min_air": 164,
+      "elapsed_ticks": 198,
+      "cumulative_water_ticks": 1210
+    },
+    {
+      "min_air": 182,
+      "elapsed_ticks": 164,
+      "cumulative_water_ticks": 1328
+    }
+  ],
+  "first_elapsed_includes_donor_readiness": true,
+  "no_forced_chunks": true,
+  "scope": "actual server controlled player, no GUI/relog/healing/temporary navigation effects; same surface return native seed12001"
+}

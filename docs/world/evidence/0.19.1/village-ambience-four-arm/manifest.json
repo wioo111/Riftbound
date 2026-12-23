@@ -1,0 +1,75 @@
+{
+  "issue": 279,
+  "observer_jar_sha256": "36a9087202ca2a3c1b7da95c202e97c69039d1ed029a7b01cfbf53c1cfe78a74",
+  "baseline_jar_sha256": "f4e0161d6b62f03e7d706b98927429ee90db4f0082511106667161d0ad0e0e94",
+  "candidate_jar_sha256": "f36f6733b458693f94c25c3f0b55d64c752952ff25e8d3f418fc172af3324f9b",
+  "runs": {
+    "lost_baseline": {
+      "file": "lost_baseline.log",
+      "sha256": "8db6fc874fc92752c0c0cffb09b0fbd04d616037bc8bdfec8930909c98660320",
+      "site": "AMBIENCE_NATIVE_SITE riftstrata:long_night/lost_village seed=2029 start=BlockPos{x=768, y=138, z=256} bounds=BoundingBox{minX=735, minY=138, minZ=233, maxX=768, maxY=155, maxZ=256}",
+      "cases": [
+        "AMBIENCE_NATIVE_CASE far lost pos=BlockPos{x=744, y=139, z=234} d=26.20867031875457 [Packet[event=minecraft:block.bell.resonate, x=764.5, y=153.5, z=245.5, volume=0.4, pitch=0.64], riftstrata.blood_ambience.empty_tower]",
+        "AMBIENCE_NATIVE_CASE only bell later pos=BlockPos{x=766, y=151, z=233} d=12.197311178764263 []",
+        "AMBIENCE_NATIVE_CASE only boards later pos=BlockPos{x=745, y=139, z=244} d=14.960427799814438 []",
+        "AMBIENCE_NATIVE_CASE repeat boards pos=BlockPos{x=745, y=139, z=244} d=14.960427799814438 []"
+      ],
+      "exit": 0,
+      "saved": true
+    },
+    "lost_candidate": {
+      "file": "lost_candidate.log",
+      "sha256": "1080ae8b8fdd399bc284aed5af5282b9e8e889d51cce90dcd3ee21de588c119c",
+      "site": "AMBIENCE_NATIVE_SITE riftstrata:long_night/lost_village seed=2029 start=BlockPos{x=768, y=138, z=256} bounds=BoundingBox{minX=735, minY=138, minZ=233, maxX=768, maxY=155, maxZ=256}",
+      "cases": [
+        "AMBIENCE_NATIVE_CASE far lost pos=BlockPos{x=744, y=139, z=234} d=26.20867031875457 []",
+        "AMBIENCE_NATIVE_CASE only bell later pos=BlockPos{x=766, y=151, z=233} d=12.197311178764263 [Packet[event=riftstrata:blood_ambience.empty_bell, x=764.5, y=153.5, z=245.5, volume=0.4, pitch=0.64], riftstrata.blood_ambience.empty_bell]",
+        "AMBIENCE_NATIVE_CASE only boards later pos=BlockPos{x=745, y=139, z=244} d=14.960427799814438 [Packet[event=riftstrata:blood_ambience.old_boards, x=759.5, y=145.5, z=246.5, volume=0.28, pitch=0.74], riftstrata.blood_ambience.old_boards]",
+        "AMBIENCE_NATIVE_CASE repeat boards pos=BlockPos{x=745, y=139, z=244} d=14.960427799814438 []",
+        "AMBIENCE_NATIVE_CASE second listener far, no consumption pos=BlockPos{x=744, y=139, z=234} d=26.20867031875457 []",
+        "AMBIENCE_NATIVE_CASE second listener near later, independent from first pos=BlockPos{x=766, y=151, z=233} d=12.197311178764263 [Packet[event=riftstrata:blood_ambience.empty_bell, x=764.5, y=153.5, z=245.5, volume=0.4, pitch=0.64], riftstrata.blood_ambience.empty_bell]",
+        "AMBIENCE_NATIVE_CASE second listener same-day repeat pos=BlockPos{x=766, y=151, z=233} d=12.197311178764263 []",
+        "AMBIENCE_NATIVE_CASE independent actual two-player recipients PASS"
+      ],
+      "exit": 0,
+      "saved": true
+    },
+    "cursed_baseline": {
+      "file": "cursed_baseline.log",
+      "sha256": "772076e6068186daee574f1e31c0469c96ba120e4fd9ab237e4b3e31ab8a0d43",
+      "site": "AMBIENCE_NATIVE_SITE riftstrata:long_night/cursed_village seed=12001 start=BlockPos{x=-576, y=57, z=1808} bounds=BoundingBox{minX=-576, minY=57, minZ=1775, maxX=-553, maxY=74, maxZ=1808}",
+      "cases": [
+        "AMBIENCE_NATIVE_CASE daytime at actual cursed lantern pos=BlockPos{x=-575, y=63, z=1785} d=5.937541579701245 []",
+        "AMBIENCE_NATIVE_CASE far lantern pos=BlockPos{x=-576, y=58, z=1775} d=14.834230683220396 [Packet[event=minecraft:block.respawn_anchor.ambient, x=-569.5, y=63.5, z=1788.5, volume=0.35, pitch=0.68], riftstrata.blood_ambience.cursed_lantern]",
+        "AMBIENCE_NATIVE_CASE near lantern later pos=BlockPos{x=-575, y=63, z=1785} d=5.937541579701245 []",
+        "AMBIENCE_NATIVE_CASE repeat lantern pos=BlockPos{x=-575, y=63, z=1785} d=5.937541579701245 []"
+      ],
+      "exit": 0,
+      "saved": true
+    },
+    "cursed_candidate": {
+      "file": "cursed_candidate.log",
+      "sha256": "286436d207aec25a52ed974972f918a8fae30f06604be97797d932ba825d098f",
+      "site": "AMBIENCE_NATIVE_SITE riftstrata:long_night/cursed_village seed=12001 start=BlockPos{x=-576, y=57, z=1808} bounds=BoundingBox{minX=-576, minY=57, minZ=1775, maxX=-553, maxY=74, maxZ=1808}",
+      "cases": [
+        "AMBIENCE_NATIVE_CASE daytime at actual cursed lantern pos=BlockPos{x=-575, y=63, z=1785} d=5.937541579701245 []",
+        "AMBIENCE_NATIVE_CASE far lantern pos=BlockPos{x=-576, y=58, z=1775} d=14.834230683220396 []",
+        "AMBIENCE_NATIVE_CASE near lantern later pos=BlockPos{x=-575, y=63, z=1785} d=5.937541579701245 [Packet[event=riftstrata:blood_ambience.blue_lantern, x=-569.5, y=63.5, z=1788.5, volume=0.35, pitch=0.68], riftstrata.blood_ambience.cursed_lantern]",
+        "AMBIENCE_NATIVE_CASE repeat lantern pos=BlockPos{x=-575, y=63, z=1785} d=5.937541579701245 []"
+      ],
+      "exit": 0,
+      "saved": true
+    }
+  },
+  "test_files": {
+    "AmbienceProbe.java": "242dbb3d07cb4572d75d2d22f7b9fa527e9022155bd6e00936cb9b2f0afcd796",
+    "run_native.py": "59274017079c52a5dcd0ddc02453659f8aa012365996542808590696fe349a2f",
+    "279-integration-current.patch": "492be63a163c30a027db692482ed83d5c8168596360d47ac40077800fcbbf907",
+    "locale-preservation-check.json": "fb025f5d407857cd773e85923db2108d279b5b077e1e196c6e8021db581ff55e"
+  },
+  "fixtures": {
+    "lost": "2029 native retained structure start chunk(48,16)",
+    "cursed": "12001 actual independent natural generation in both arms from a real seeded spawn scaffold without site preloaded, start chunk(-36,113)"
+  },
+  "limitations": "Controlled selected night and aligned package sampling on Forge with two native EmbeddedChannel player connections. No hardware output, localized visual subtitle and muted GUI, overnight soak, or FPS claim."
+}

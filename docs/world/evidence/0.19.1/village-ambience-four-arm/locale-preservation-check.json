@@ -1,0 +1,38 @@
+{
+  "expected": {
+    "src/main/resources/assets/riftstrata/lang/en_us.json": {
+      "riftstrata.blood_ambience.empty_bell": "A bell echoes in the empty tower.",
+      "riftstrata.blood_ambience.old_boards": "Old boards creak in the dark.",
+      "subtitles.riftstrata.blood_ambience.empty_bell": "Empty bell echoes",
+      "subtitles.riftstrata.blood_ambience.old_boards": "Old boards creak",
+      "subtitles.riftstrata.blood_ambience.blue_lantern": "Blue lantern hums"
+    },
+    "src/main/resources/assets/riftstrata/lang/zh_cn.json": {
+      "riftstrata.blood_ambience.empty_bell": "空钟楼传来一声回响。",
+      "riftstrata.blood_ambience.old_boards": "旧木板在暗处轻响。",
+      "subtitles.riftstrata.blood_ambience.empty_bell": "空钟回响",
+      "subtitles.riftstrata.blood_ambience.old_boards": "旧木板吱响",
+      "subtitles.riftstrata.blood_ambience.blue_lantern": "蓝灯低鸣"
+    }
+  },
+  "preserved": {
+    "src/main/resources/assets/riftstrata/lang/en_us.json": {
+      "riftstrata.observatory.sky": "Now: %s·Moon %s/8·Starfall%s·Blood%s",
+      "riftstrata.observatory.thunder": "Thunder",
+      "riftstrata.observatory.rain": "Rain",
+      "riftstrata.observatory.clear": "Clear",
+      "riftstrata.observatory.fitting": "✓",
+      "riftstrata.observatory.not_fitting": "×",
+      "riftstrata.abyss.sign.bell_under": "Under bell, rise"
+    },
+    "src/main/resources/assets/riftstrata/lang/zh_cn.json": {
+      "riftstrata.observatory.sky": "天象%s·月相%s/8·流星%s·血月%s（非预报）",
+      "riftstrata.observatory.thunder": "雷雨",
+      "riftstrata.observatory.rain": "有雨",
+      "riftstrata.observatory.clear": "晴",
+      "riftstrata.observatory.fitting": "✓",
+      "riftstrata.observatory.not_fitting": "×",
+      "riftstrata.abyss.sign.bell_under": "潜至钟底再上浮"
+    }
+  }
+}
