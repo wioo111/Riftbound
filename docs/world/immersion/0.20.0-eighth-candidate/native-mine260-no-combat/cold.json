@@ -1,0 +1,133 @@
+{
+  "preflight": {
+    "root": [
+      -68,
+      -251
+    ],
+    "barrel": {
+      "LootTable": "riftstrata:chests/wilderness/mine",
+      "keepPacked": 0,
+      "x": -1085,
+      "y": -12,
+      "z": -3999,
+      "id": "minecraft:barrel",
+      "LootTableSeed": 1155313135473610121
+    },
+    "originalActorAbsent": true
+  },
+  "cold": "PASS",
+  "root": [
+    -68,
+    -251
+  ],
+  "barrel": {
+    "keepPacked": 0,
+    "x": -1085,
+    "y": -12,
+    "Items": [],
+    "z": -3999,
+    "id": "minecraft:barrel"
+  },
+  "UUID": "b9193801-2a54-3f1d-9001-d6db8e808cad",
+  "health": 20.0,
+  "pos": [
+    -1080.5,
+    -12.0,
+    -3990.5000000000036
+  ],
+  "inventory": [
+    {
+      "Slot": 0,
+      "id": "minecraft:iron_pickaxe",
+      "Count": 1,
+      "tag": {
+        "Damage": 0
+      }
+    },
+    {
+      "Slot": 1,
+      "id": "minecraft:iron_sword",
+      "Count": 1,
+      "tag": {
+        "Damage": 0
+      }
+    },
+    {
+      "Slot": 2,
+      "id": "minecraft:bread",
+      "Count": 17
+    },
+    {
+      "Slot": 3,
+      "id": "minecraft:activator_rail",
+      "Count": 2
+    },
+    {
+      "Slot": 4,
+      "id": "riftstrata:corrosion_bottle",
+      "Count": 1
+    },
+    {
+      "Slot": 5,
+      "id": "minecraft:lapis_lazuli",
+      "Count": 6
+    },
+    {
+      "Slot": 6,
+      "id": "riftstrata:miners_lamp",
+      "Count": 1
+    },
+    {
+      "Slot": 7,
+      "id": "minecraft:torch",
+      "Count": 16
+    },
+    {
+      "Slot": 8,
+      "id": "minecraft:name_tag",
+      "Count": 1
+    },
+    {
+      "Slot": 100,
+      "id": "minecraft:iron_boots",
+      "Count": 1,
+      "tag": {
+        "Damage": 0
+      }
+    },
+    {
+      "Slot": 101,
+      "id": "minecraft:iron_leggings",
+      "Count": 1,
+      "tag": {
+        "Damage": 0
+      }
+    },
+    {
+      "Slot": 102,
+      "id": "minecraft:iron_chestplate",
+      "Count": 1,
+      "tag": {
+        "Damage": 0
+      }
+    },
+    {
+      "Slot": 103,
+      "id": "minecraft:iron_helmet",
+      "Count": 1,
+      "tag": {
+        "Damage": 0
+      }
+    },
+    {
+      "Slot": -106,
+      "id": "minecraft:shield",
+      "Count": 1,
+      "tag": {
+        "Damage": 0
+      }
+    }
+  ],
+  "nativeLogSha": "6061cb7907d380b3a9f3c229c30c4493bb05ace024e7bc61d790b1542666ac7d",
+  "scope": "controlled native survival actual no attack/incoming hurt/shield block, not unassisted independent discovery"
+}
