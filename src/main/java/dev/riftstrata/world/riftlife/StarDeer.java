@@ -149,13 +149,21 @@ public final class StarDeer extends PathfinderMob implements GeoEntity {
             BlockPos feet=blockPosition();
             if(!level().hasChunkAt(feet)||!level().getBlockState(feet.below()).is(Blocks.MOSS_BLOCK))return false;
             for(Direction d:Direction.Plane.HORIZONTAL){
-                BlockPos water=feet.relative(d), below=water.below();
-                if(level().hasChunkAt(water) && level().getFluidState(water).is(FluidTags.WATER)
-                        && level().getBlockState(below).isFaceSturdy(level(),below,Direction.UP)){
-                    bank=water;return true;
-                }
+                BlockPos adjacent=feet.relative(d);
+                if(drinkable(adjacent)){bank=adjacent;return true;}
+                // A natural source is contained below the dry moss bank, not spilling over it.
+                if(drinkable(adjacent.below())){bank=adjacent.below();return true;}
             }
             return false;
+        }
+        private boolean drinkable(BlockPos water){
+            var below=water.below();
+            var above=water.above();
+            return !level().isOutsideBuildHeight(below)&&!level().isOutsideBuildHeight(above)
+                    && level().hasChunkAt(water)&&level().hasChunkAt(below)&&level().hasChunkAt(above)
+                    && level().getFluidState(water).is(FluidTags.WATER)
+                    && level().getBlockState(below).isFaceSturdy(level(),below,Direction.UP)
+                    && level().getBlockState(above).getCollisionShape(level(),above).isEmpty();
         }
         @Override public void start(){
             started=level().getGameTime(); getNavigation().stop();
@@ -164,8 +172,11 @@ public final class StarDeer extends PathfinderMob implements GeoEntity {
             entityData.set(DRINK_START,started);
         }
         @Override public boolean canContinueToUse(){
-            return bank!=null && level().getGameTime()-started<40 && level().hasChunkAt(bank)
-                 && level().getFluidState(bank).is(FluidTags.WATER) && safe();
+            return bank!=null && level().getGameTime()-started<40 && drinkable(bank) && safe()
+                 && level().hasChunkAt(blockPosition().below())
+                 && level().getBlockState(blockPosition().below()).is(Blocks.MOSS_BLOCK)
+                 && Math.abs(bank.getY()-blockPosition().getY())<=1
+                 && Math.abs(bank.getX()-blockPosition().getX())+Math.abs(bank.getZ()-blockPosition().getZ())==1;
         }
         @Override public void tick(){
             if(!(level() instanceof ServerLevel server))return;

@@ -31,7 +31,9 @@
     [],
     [],
     [],
-    [],
+    [
+      "riftstrata:starlit_pool"
+    ],
     []
   ],
   "spawners": {},

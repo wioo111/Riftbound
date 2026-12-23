@@ -12,6 +12,7 @@ SPECS = {
 # Sparse local-only additions, using the vanilla inline SoundEvent codec.
 # Preserve cave mood; no loop, custom registration or server tick task.
 AIRSTONE = "riftstrata:far_rift_airstone"
+STARLIT_POOL = "riftstrata:starlit_pool"
 AIRSTONE_BIOMES = {"far_rift_sky_isles", "far_rift_shattered_court"}
 ADDITIONS = {
     "far_rift_sky_isles": ("ambient.far_rift.sky_isles", 0.0008),
@@ -60,6 +61,13 @@ def write_airstone():
         typed("biome")]})
 
 
+def write_starlit_pool():
+    write("worldgen/configured_feature/starlit_pool", {"type": STARLIT_POOL, "config": {}})
+    write("worldgen/placed_feature/starlit_pool", {"feature": STARLIT_POOL, "placement": [
+        typed("rarity_filter", chance=3), typed("in_square"),
+        typed("heightmap", heightmap="MOTION_BLOCKING_NO_LEAVES"), typed("biome")]})
+
+
 def make():
     biomes = []
     # Independently varying seeded horizontal climate fields, no per-player or per-chunk Java scan.
@@ -80,11 +88,14 @@ def make():
         if airstone:
             additions[9].append(AIRSTONE)  # VEGETAL_DECORATION
             effects["mood_sound"]["offset"] = 2  # Retain merged resource formatting.
+        if biome == "far_rift_starlit_woods":
+            additions[9].append(STARLIT_POOL)
         write("worldgen/biome/" + biome, {"temperature": heat, "downfall": 0 if airstone else 0.0, "has_precipitation": False,
             "effects": effects,
             "carvers": {}, "features": additions, "spawners": {}, "spawn_costs": {}})
         write("tags/worldgen/biome/has_structure/" + biome, {"replace": False, "values": [key]})
     write_airstone()
+    write_starlit_pool()
     write("tags/worldgen/biome/far_rift", {"replace": False, "values": [b["biome"] for b in biomes]})
     write("dimension/far_rift", {"type":"riftstrata:far_rift", "generator":{"type":"minecraft:noise",
         "biome_source":{"type": "minecraft:multi_noise", "biomes": biomes}, "settings":"riftstrata:far_rift"}})
