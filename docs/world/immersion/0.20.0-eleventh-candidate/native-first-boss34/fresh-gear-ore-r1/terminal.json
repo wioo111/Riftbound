@@ -1,0 +1,12 @@
+{
+  "runtime": "/tmp/rift34-gear/runtime-20261223-153227",
+  "exit": 0,
+  "rawSHA": "ff5aafc68706ba964fa91a5934e4d7d17bba5915e17c16b54fa09f09d80947e1",
+  "productionSHA": "bd5be8d14dc42110fe46610b27e9539c35746700405dd173495325a5c5a530d8",
+  "fixtureSHA": "3f16794b2848d298234b309392a3e199992dc6fd88df96d1701566e20f036675",
+  "originalMotherTree": [
+    31,
+    "bdec352219f711079b8219ddd750aa38b4d3b0bab660aaee63e9a525e7d827c2"
+  ],
+  "originalMotherUnchanged": true
+}

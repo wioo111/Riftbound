@@ -1,0 +1,425 @@
+{
+  "files": [
+    [
+      "DIM-1/data/capabilities.dat",
+      "9dad459b3f201df11aafab8f80ff8b27efcbd7332062fdccb74a9dc734c16b92"
+    ],
+    [
+      "DIM-1/data/raids.dat",
+      "d4d5945e0c58314887dd6bdd1aa23afaf2c135bb198ce5153059becdc2f4f122"
+    ],
+    [
+      "DIM1/data/capabilities.dat",
+      "9dad459b3f201df11aafab8f80ff8b27efcbd7332062fdccb74a9dc734c16b92"
+    ],
+    [
+      "DIM1/data/raids_end.dat",
+      "d4d5945e0c58314887dd6bdd1aa23afaf2c135bb198ce5153059becdc2f4f122"
+    ],
+    [
+      "advancements/bdc15b0c-f947-3675-8118-4e2000a91d66.json",
+      "118ab3e8b137b0bc2ed0531d3fe2f893439f27da3ce1a0fac96c7b193b0dc348"
+    ],
+    [
+      "data/capabilities.dat",
+      "9dad459b3f201df11aafab8f80ff8b27efcbd7332062fdccb74a9dc734c16b92"
+    ],
+    [
+      "data/raids.dat",
+      "d4d5945e0c58314887dd6bdd1aa23afaf2c135bb198ce5153059becdc2f4f122"
+    ],
+    [
+      "data/random_sequences.dat",
+      "37fe2647729e65371f17a8ac9a12bad6ce5d6938b9ef20a9ed259987c9be1e2a"
+    ],
+    [
+      "data/riftstrata_blood_night.dat",
+      "e9ca21e15b1be26530a8cd06fd32cbd59db064cb20b8574e00784260a41b479f"
+    ],
+    [
+      "data/riftstrata_world_events.dat",
+      "e17865bf5656a16cd5a7d6ccaf3c31ac771fbcf57a4d963d6ea32c63cd71be8f"
+    ],
+    [
+      "dimensions/riftstrata/far_rift/data/capabilities.dat",
+      "9dad459b3f201df11aafab8f80ff8b27efcbd7332062fdccb74a9dc734c16b92"
+    ],
+    [
+      "dimensions/riftstrata/far_rift/data/raids.dat",
+      "d4d5945e0c58314887dd6bdd1aa23afaf2c135bb198ce5153059becdc2f4f122"
+    ],
+    [
+      "entities/r.-1.-1.mca",
+      "e8bd705d9b496c2aebc6165e69f8731088826968b66ab3a6d92ae0dc1e1602b0"
+    ],
+    [
+      "entities/r.-1.0.mca",
+      "2ceeaa0be1936ed717121cbf8827b52523005570f276a2386782b06e9b76a686"
+    ],
+    [
+      "entities/r.0.-1.mca",
+      "896de46741099ab0cb4084505d2f80aa6846d5fe8a8d261a88e8aeb5998b6fc9"
+    ],
+    [
+      "entities/r.0.0.mca",
+      "e5e750271d81853de62d3b18e5cc4fd29f1ad631b32185f89ade38d3cd767434"
+    ],
+    [
+      "icon.png",
+      "d7526bca179183da74283c9fce789f29d05f66f720f9551748b6d47ec2512bfd"
+    ],
+    [
+      "level.dat",
+      "fad5ab6c5b12a7e33bb0e61537f1117462b36f0507a3a4e53087e3476f326c55"
+    ],
+    [
+      "level.dat_old",
+      "9ddf251fff93f5349a90809be5b78f512613cf387f1033896fcda15e08a43c3c"
+    ],
+    [
+      "playerdata/bdc15b0c-f947-3675-8118-4e2000a91d66.dat",
+      "b1b9972f197f9246356e26a59b64f116eae62cfb2f6d0b38775790ad225c686e"
+    ],
+    [
+      "playerdata/bdc15b0c-f947-3675-8118-4e2000a91d66.dat_old",
+      "b1b9972f197f9246356e26a59b64f116eae62cfb2f6d0b38775790ad225c686e"
+    ],
+    [
+      "poi/r.-1.-1.mca",
+      "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    ],
+    [
+      "poi/r.-1.0.mca",
+      "0677d3553e51bbbec97eb19fb815d8322c69d02d85608c196f74a2ba61520970"
+    ],
+    [
+      "poi/r.0.-1.mca",
+      "f245c182e4210f79072c9be2ab02c9b6608e44876f1dda26fd8db38180f702ff"
+    ],
+    [
+      "poi/r.0.0.mca",
+      "0f9c623111272f2edb275c5b7e929ea647cd10ff209b9fc5a4c8d2e2bc5a3950"
+    ],
+    [
+      "region/r.-1.-1.mca",
+      "560b4a03887a08665d7eb1f5d1be4106c15d739f9e4c01deb39aa2fc49cd518b"
+    ],
+    [
+      "region/r.-1.0.mca",
+      "1c3d691b0a43cde10b614c0840ff40228280844c730035d0755c6e80ef645286"
+    ],
+    [
+      "region/r.0.-1.mca",
+      "1d90a836faaa0e40e1c9bb4cfdf7a24ffe843fcf40c4065b3fce99f982d73bd9"
+    ],
+    [
+      "region/r.0.0.mca",
+      "9905934be138ac4b97a8e519668ebb78c82595499ec54114113a7fc97f07edce"
+    ],
+    [
+      "serverconfig/forge-server.toml",
+      "03c9b7a3a401c3103f6ab046293e1c95c532cb435fd7b18e86acf3861a8e2b96"
+    ],
+    [
+      "stats/bdc15b0c-f947-3675-8118-4e2000a91d66.json",
+      "8eda55ae698c3ef606b9be63a40766cd86010bd3194a9e817e21fcfc2fad2049"
+    ]
+  ],
+  "player": {
+    "Pos": [
+      76.5,
+      94.7445322787733,
+      142.5
+    ],
+    "Health": 20.0,
+    "Inventory": [
+      {
+        "Slot": 0,
+        "id": "minecraft:iron_pickaxe",
+        "Count": 1,
+        "tag": {
+          "Damage": 32
+        }
+      },
+      {
+        "Slot": 1,
+        "id": "minecraft:stone_sword",
+        "Count": 1,
+        "tag": {
+          "Damage": 13
+        }
+      },
+      {
+        "Slot": 2,
+        "id": "minecraft:shield",
+        "Count": 1,
+        "tag": {
+          "Damage": 0
+        }
+      },
+      {
+        "Slot": 3,
+        "id": "minecraft:oak_log",
+        "Count": 1
+      },
+      {
+        "Slot": 4,
+        "id": "minecraft:egg",
+        "Count": 1
+      },
+      {
+        "Slot": 5,
+        "id": "minecraft:dirt",
+        "Count": 5
+      },
+      {
+        "Slot": 6,
+        "id": "minecraft:bread",
+        "Count": 1
+      },
+      {
+        "Slot": 7,
+        "id": "minecraft:paper",
+        "Count": 1
+      },
+      {
+        "Slot": 8,
+        "id": "minecraft:wheat",
+        "Count": 24
+      },
+      {
+        "Slot": 9,
+        "id": "minecraft:cobblestone",
+        "Count": 25
+      },
+      {
+        "Slot": 10,
+        "id": "minecraft:diorite",
+        "Count": 1
+      },
+      {
+        "Slot": 11,
+        "id": "minecraft:raw_iron",
+        "Count": 4
+      }
+    ],
+    "recipeBook": {
+      "recipes": [
+        "minecraft:bread",
+        "minecraft:chest",
+        "minecraft:wooden_pickaxe",
+        "minecraft:torch",
+        "minecraft:charcoal",
+        "minecraft:baked_potato_from_campfire_cooking",
+        "minecraft:stone_hoe",
+        "minecraft:diorite_wall_from_diorite_stonecutting",
+        "minecraft:lever",
+        "minecraft:oak_stairs",
+        "minecraft:smoker",
+        "minecraft:stone_pickaxe",
+        "minecraft:wooden_axe",
+        "minecraft:iron_ingot_from_smelting_raw_iron",
+        "minecraft:oak_fence_gate",
+        "minecraft:iron_door",
+        "minecraft:diorite_wall",
+        "minecraft:shield",
+        "minecraft:iron_nugget",
+        "minecraft:cobblestone_stairs_from_cobblestone_stonecutting",
+        "minecraft:iron_shovel",
+        "minecraft:ladder",
+        "minecraft:diorite_stairs_from_diorite_stonecutting",
+        "minecraft:hopper",
+        "minecraft:chain",
+        "minecraft:crafting_table",
+        "minecraft:lantern",
+        "minecraft:cobblestone_wall",
+        "minecraft:iron_leggings",
+        "minecraft:target",
+        "minecraft:polished_diorite_slab_from_diorite_stonecutting",
+        "minecraft:oak_fence",
+        "minecraft:iron_bars",
+        "minecraft:iron_boots",
+        "minecraft:andesite",
+        "minecraft:coal_block",
+        "minecraft:iron_trapdoor",
+        "minecraft:cake",
+        "riftstrata:crafts/food/star_apple",
+        "minecraft:iron_helmet",
+        "minecraft:stick",
+        "minecraft:iron_nugget_from_smelting",
+        "minecraft:oak_sign",
+        "minecraft:furnace",
+        "minecraft:cartography_table",
+        "minecraft:iron_block",
+        "minecraft:polished_diorite",
+        "minecraft:diorite_stairs",
+        "minecraft:oak_trapdoor",
+        "minecraft:oak_door",
+        "minecraft:stone_axe",
+        "minecraft:oak_wood",
+        "minecraft:emerald_block",
+        "minecraft:barrel",
+        "minecraft:stone",
+        "minecraft:oak_planks",
+        "minecraft:wooden_sword",
+        "minecraft:iron_nugget_from_blasting",
+        "minecraft:diorite_slab",
+        "minecraft:polished_diorite_stairs_from_diorite_stonecutting",
+        "minecraft:baked_potato_from_smoking",
+        "minecraft:iron_sword",
+        "riftstrata:starlight_staff",
+        "minecraft:crossbow",
+        "minecraft:iron_chestplate",
+        "minecraft:book",
+        "riftstrata:crafts/food/campfire_cooking_baked_apple",
+        "minecraft:iron_pickaxe",
+        "minecraft:wooden_shovel",
+        "minecraft:baked_potato",
+        "minecraft:smithing_table",
+        "minecraft:polished_diorite_from_diorite_stonecutting",
+        "minecraft:sugar_from_sugar_cane",
+        "minecraft:heavy_weighted_pressure_plate",
+        "minecraft:stone_shovel",
+        "minecraft:cobblestone_stairs",
+        "minecraft:cobblestone_wall_from_cobblestone_stonecutting",
+        "minecraft:iron_ingot_from_blasting_raw_iron",
+        "minecraft:raw_iron_block",
+        "minecraft:oak_button",
+        "minecraft:wooden_hoe",
+        "minecraft:shears",
+        "minecraft:wheat",
+        "minecraft:oak_pressure_plate",
+        "minecraft:campfire",
+        "minecraft:stone_sword",
+        "minecraft:paper",
+        "minecraft:hay_block",
+        "minecraft:iron_axe",
+        "minecraft:cobblestone_slab",
+        "minecraft:diorite_slab_from_diorite_stonecutting",
+        "riftstrata:mana_crystal",
+        "minecraft:oak_slab",
+        "minecraft:iron_hoe",
+        "minecraft:minecart",
+        "minecraft:cobblestone_slab_from_cobblestone_stonecutting",
+        "minecraft:bucket",
+        "riftstrata:starlight_lamp"
+      ],
+      "isBlastingFurnaceFilteringCraftable": 0,
+      "isSmokerGuiOpen": 0,
+      "isFilteringCraftable": 0,
+      "toBeDisplayed": [
+        "minecraft:bread",
+        "minecraft:chest",
+        "minecraft:wooden_pickaxe",
+        "minecraft:torch",
+        "minecraft:charcoal",
+        "minecraft:baked_potato_from_campfire_cooking",
+        "minecraft:stone_hoe",
+        "minecraft:diorite_wall_from_diorite_stonecutting",
+        "minecraft:lever",
+        "minecraft:oak_stairs",
+        "minecraft:smoker",
+        "minecraft:stone_pickaxe",
+        "minecraft:wooden_axe",
+        "minecraft:iron_ingot_from_smelting_raw_iron",
+        "minecraft:oak_fence_gate",
+        "minecraft:iron_door",
+        "minecraft:diorite_wall",
+        "minecraft:shield",
+        "minecraft:iron_nugget",
+        "minecraft:cobblestone_stairs_from_cobblestone_stonecutting",
+        "minecraft:iron_shovel",
+        "minecraft:ladder",
+        "minecraft:diorite_stairs_from_diorite_stonecutting",
+        "minecraft:hopper",
+        "minecraft:chain",
+        "minecraft:crafting_table",
+        "minecraft:lantern",
+        "minecraft:cobblestone_wall",
+        "minecraft:iron_leggings",
+        "minecraft:target",
+        "minecraft:polished_diorite_slab_from_diorite_stonecutting",
+        "minecraft:oak_fence",
+        "minecraft:iron_bars",
+        "minecraft:iron_boots",
+        "minecraft:andesite",
+        "minecraft:coal_block",
+        "minecraft:iron_trapdoor",
+        "minecraft:cake",
+        "riftstrata:crafts/food/star_apple",
+        "minecraft:iron_helmet",
+        "minecraft:stick",
+        "minecraft:iron_nugget_from_smelting",
+        "minecraft:oak_sign",
+        "minecraft:furnace",
+        "minecraft:cartography_table",
+        "minecraft:iron_block",
+        "minecraft:polished_diorite",
+        "minecraft:diorite_stairs",
+        "minecraft:oak_trapdoor",
+        "minecraft:oak_door",
+        "minecraft:stone_axe",
+        "minecraft:oak_wood",
+        "minecraft:emerald_block",
+        "minecraft:barrel",
+        "minecraft:stone",
+        "minecraft:oak_planks",
+        "minecraft:wooden_sword",
+        "minecraft:iron_nugget_from_blasting",
+        "minecraft:diorite_slab",
+        "minecraft:polished_diorite_stairs_from_diorite_stonecutting",
+        "minecraft:baked_potato_from_smoking",
+        "minecraft:iron_sword",
+        "riftstrata:starlight_staff",
+        "minecraft:crossbow",
+        "minecraft:iron_chestplate",
+        "minecraft:book",
+        "riftstrata:crafts/food/campfire_cooking_baked_apple",
+        "minecraft:iron_pickaxe",
+        "minecraft:wooden_shovel",
+        "minecraft:baked_potato",
+        "minecraft:smithing_table",
+        "minecraft:polished_diorite_from_diorite_stonecutting",
+        "minecraft:sugar_from_sugar_cane",
+        "minecraft:heavy_weighted_pressure_plate",
+        "minecraft:stone_shovel",
+        "minecraft:cobblestone_stairs",
+        "minecraft:cobblestone_wall_from_cobblestone_stonecutting",
+        "minecraft:iron_ingot_from_blasting_raw_iron",
+        "minecraft:raw_iron_block",
+        "minecraft:oak_button",
+        "minecraft:wooden_hoe",
+        "minecraft:shears",
+        "minecraft:wheat",
+        "minecraft:oak_pressure_plate",
+        "minecraft:campfire",
+        "minecraft:stone_sword",
+        "minecraft:paper",
+        "minecraft:hay_block",
+        "minecraft:iron_axe",
+        "minecraft:cobblestone_slab",
+        "minecraft:diorite_slab_from_diorite_stonecutting",
+        "riftstrata:mana_crystal",
+        "minecraft:oak_slab",
+        "minecraft:iron_hoe",
+        "minecraft:minecart",
+        "minecraft:cobblestone_slab_from_cobblestone_stonecutting",
+        "minecraft:bucket",
+        "riftstrata:starlight_lamp"
+      ],
+      "isFurnaceGuiOpen": 0,
+      "isGuiOpen": 0,
+      "isFurnaceFilteringCraftable": 0,
+      "isBlastingFurnaceGuiOpen": 0,
+      "isSmokerFilteringCraftable": 0
+    },
+    "UUID": [
+      -1111401716,
+      -112773515,
+      -2129113568,
+      11083110
+    ],
+    "Dimension": "minecraft:overworld",
+    "foodLevel": 15
+  }
+}
