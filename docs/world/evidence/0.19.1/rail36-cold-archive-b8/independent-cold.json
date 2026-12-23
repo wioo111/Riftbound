@@ -1,0 +1,81 @@
+{
+  "actorUUID": [
+    905983488,
+    16384,
+    -2147483648,
+    54
+  ],
+  "actorPos": [
+    2.5,
+    90.0,
+    3062.5
+  ],
+  "actorHealth": 15.333333969116211,
+  "compasses": 1,
+  "actorDatSHA": "50bf7070b6ab603a7685a2e78829aadc4e677a290da6e71957759f29a057d5a2",
+  "originalMinecart": {
+    "id": "minecraft:minecart",
+    "Pos": [
+      2.490000009536743,
+      90.0625,
+      3063.5
+    ],
+    "Motion": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "region": "r.0.5.mca",
+    "region_slot": 992,
+    "uuid": "4dfbaca5-c2e1-4b85-969f-67d8e2a7e0ce"
+  },
+  "claimedBarrel": {
+    "keepPacked": 0,
+    "x": 22,
+    "y": 99,
+    "Items": [
+      {
+        "Slot": 1,
+        "id": "minecraft:iron_ingot",
+        "Count": 2
+      },
+      {
+        "Slot": 3,
+        "id": "minecraft:book",
+        "Count": 1
+      },
+      {
+        "Slot": 5,
+        "id": "minecraft:iron_ingot",
+        "Count": 1
+      },
+      {
+        "Slot": 13,
+        "id": "minecraft:iron_ingot",
+        "Count": 1
+      },
+      {
+        "Slot": 15,
+        "id": "minecraft:iron_ingot",
+        "Count": 1
+      },
+      {
+        "Slot": 18,
+        "id": "minecraft:book",
+        "Count": 1
+      },
+      {
+        "Slot": 19,
+        "id": "minecraft:map",
+        "Count": 1
+      },
+      {
+        "Slot": 26,
+        "id": "minecraft:iron_ingot",
+        "Count": 1
+      }
+    ],
+    "z": 3063,
+    "id": "minecraft:barrel"
+  }
+}

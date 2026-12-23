@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "rc": 0,
+  "eof": true,
+  "forced": false,
+  "dimensions": [
+    "minecraft:overworld",
+    "minecraft:the_end",
+    "minecraft:the_nether",
+    "riftstrata:far_rift"
+  ],
+  "donor": "b13a6b59d8ac28ffe6ec0dcd9358893c9bff9093186722659d73d56ecbf81915",
+  "production": "b8a8af496813d41cbafeb87b3e4330a74abb2bc1f49d2d9c9af87ffafbbedcbb",
+  "observer": "5bcb687ce084039fb9b7f182d9a8f73491b0543e39f08ed328fd81b38692f145"
+}
