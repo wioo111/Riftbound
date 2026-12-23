@@ -1,0 +1,37 @@
+{
+  "production": "b24535f0ca65caaec3efab5f711bb0225237595ded2ab26d9a2513d015d012b0",
+  "asset_sha": "4af63e12892146b156f3df29c25e49df28f2fae54bac88ffa2be1811c96cb206",
+  "results": [
+    {
+      "pitch": 0.75,
+      "correlation": 0.884688,
+      "seconds": 0.0133
+    },
+    {
+      "pitch": 0.8,
+      "correlation": 0.219638,
+      "seconds": 0.6867
+    },
+    {
+      "pitch": 1.0,
+      "correlation": 0.055568,
+      "seconds": 0.7058
+    },
+    {
+      "pitch": 1.25,
+      "correlation": 0.052418,
+      "seconds": 0.6813
+    },
+    {
+      "pitch": 1.5,
+      "correlation": 0.028255,
+      "seconds": 0.7518
+    },
+    {
+      "pitch": 1.65,
+      "correlation": 0.027218,
+      "seconds": 0.7527
+    }
+  ],
+  "identify_feint": true
+}

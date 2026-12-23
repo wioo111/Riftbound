@@ -1,0 +1,15 @@
+real Forge client pid 34
+shot /workspace/scratch/8b668d397669/qa-final-gui-prep/Run-CourtMat64-117b/screenshots/starting.png
+shot /workspace/scratch/8b668d397669/qa-final-gui-prep/Run-CourtMat64-117b/screenshots/window-first.png
+shot /workspace/scratch/8b668d397669/qa-final-gui-prep/Run-CourtMat64-117b/screenshots/gui-title-ready.png
+shot /workspace/scratch/8b668d397669/qa-final-gui-prep/Run-CourtMat64-117b/screenshots/gui-world-picker.png
+shot /workspace/scratch/8b668d397669/qa-final-gui-prep/Run-CourtMat64-117b/screenshots/court-load-check.png
+shot /workspace/scratch/8b668d397669/qa-final-gui-prep/Run-CourtMat64-117b/screenshots/court-battle-shield.png
+shot /workspace/scratch/8b668d397669/qa-final-gui-prep/Run-CourtMat64-117b/screenshots/court-battle-open.png
+shot /workspace/scratch/8b668d397669/qa-final-gui-prep/Run-CourtMat64-117b/screenshots/court-visible-lancer.png
+shot /workspace/scratch/8b668d397669/qa-final-gui-prep/Run-CourtMat64-117b/screenshots/court-pause.png
+shot /workspace/scratch/8b668d397669/qa-final-gui-prep/Run-CourtMat64-117b/screenshots/title-after-court.png
+shot /workspace/scratch/8b668d397669/qa-final-gui-prep/Run-CourtMat64-117b/screenshots/mat-load-check.png
+LOW_MEMORY 1559472 native WM_CLOSE delivered True
+java exit 0
+isolated Xorg/test client terminated

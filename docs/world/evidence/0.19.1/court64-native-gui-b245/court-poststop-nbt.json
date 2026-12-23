@@ -1,0 +1,18 @@
+{
+  "profile": "64646400-0000-4000-8000-000000000064",
+  "position": [
+    369.5380688000273,
+    84.0,
+    459.8364076369718
+  ],
+  "health": 20.0,
+  "dimension": "riftstrata:far_rift",
+  "old_loot": {
+    "minecraft:amethyst_shard": 2,
+    "minecraft:iron_ingot": 5,
+    "minecraft:emerald": 3
+  },
+  "actual_new_uuid_poststop": [],
+  "game_time": 13293,
+  "playerdata_sha256": "3f1d7e06cce2cb28e475f222c43172b9f8e5d3bba1a7fc5c480e77eca5c77918"
+}
