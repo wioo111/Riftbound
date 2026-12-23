@@ -24,7 +24,6 @@ import org.slf4j.Logger;
 /** Vanilla SignText caches shaped lines across language reloads. Only clear our translated clues. */
 @Mod.EventBusSubscriber(modid = Riftstrata.ID, value = Dist.CLIENT)
 public final class AbyssSignLanguage {
-    private static final String PREFIX = "riftstrata.abyss.sign.";
     private static final Logger LOG = LogUtils.getLogger();
     private static final Set<LevelChunk> LOADED = Collections.newSetFromMap(new WeakHashMap<>());
     private static Field visualOrder = findRenderCache();
@@ -37,7 +36,7 @@ public final class AbyssSignLanguage {
             // Forge maps this stable 1.20.1 SRG name in both development and production.
             return ObfuscationReflectionHelper.findField(SignText.class, "f_276467_");
         } catch (RuntimeException e) {
-            LOG.warn("Abyss sign render cache unavailable; reloading its chunk will refresh the text", e);
+            LOG.warn("Riftstrata clue sign render cache unavailable; reloading its chunk will refresh the text", e);
             return null;
         }
     }
@@ -80,7 +79,7 @@ public final class AbyssSignLanguage {
                 try {
                     visualOrder.set(text, null);
                 } catch (IllegalAccessException | RuntimeException e) {
-                    LOG.warn("Cannot reset Abyss sign render cache; reloading its chunk will refresh the text", e);
+                    LOG.warn("Cannot reset Riftstrata clue sign render cache; reloading its chunk will refresh the text", e);
                     visualOrder = null;
                 }
                 return;
@@ -89,6 +88,10 @@ public final class AbyssSignLanguage {
     }
 
     private static boolean owned(Object contents) {
-        return contents instanceof TranslatableContents translated && translated.getKey().startsWith(PREFIX);
+        if (!(contents instanceof TranslatableContents translated)) return false;
+        String key = translated.getKey();
+        return key.startsWith("riftstrata.abyss.sign.")
+            || key.startsWith("riftstrata.wayfinding.short.")
+            || key.startsWith("riftstrata.wayfinding.sign.");
     }
 }

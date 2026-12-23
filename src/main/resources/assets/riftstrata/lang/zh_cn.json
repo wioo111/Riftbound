@@ -596,7 +596,7 @@
   "item.riftstrata.funeral_bell_axe.detail": "蓄满的主击实际命中才震荡，范围2.7格。\n最多击退6个敌人；冷却3.5秒。",
   "item.riftstrata.pale_hunter_bow": "苍白猎弓",
   "item.riftstrata.pale_hunter_bow.hint": "射中上身，留下短暂轮廓。",
-  "item.riftstrata.pale_hunter_bow.detail": "射中至少0.9格高的普通敌人上三分之一，或命中已破防的敌人。\n显形3.25秒。",
+  "item.riftstrata.pale_hunter_bow.detail": "普通敌人满足一项即显形3.25秒：\n身高≥0.9格且中箭处在上1/3；\n或已破防且被箭命中。",
   "item.riftstrata.nameless_dagger": "无名者",
   "item.riftstrata.nameless_dagger.hint": "绕到背后下手，伤害更高。",
   "item.riftstrata.nameless_dagger.detail": "从背后命中加28%伤害，最多加2点。",

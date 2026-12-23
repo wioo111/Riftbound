@@ -177,7 +177,7 @@ public final class RoosterReturn {
         for(int i=0;i<destinations.size();i++){
             var b=destinations.get(i);
             long distance=Math.round(Math.hypot((double)b.pos().getX()-origin.pos().getX(),(double)b.pos().getZ()-origin.pos().getZ())/25)*25;
-            var line=Component.translatable("riftstrata.rooster.row",Component.translatable("item.minecraft."+b.color()+"_bed"),
+            var line=Component.translatable("riftstrata.rooster.row",Component.translatable("block.minecraft."+b.color()+"_bed"),
                 Component.translatable(b.biome()),distance,Component.literal(b.sign()));
             int n=i;line.withStyle(s->s.withClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND,"/riftstrata_rooster "+menu.token()+" "+n)));
             p.sendSystemMessage(line);
