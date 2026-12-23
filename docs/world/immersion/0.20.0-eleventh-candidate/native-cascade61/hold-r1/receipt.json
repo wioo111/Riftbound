@@ -1,0 +1,144 @@
+{
+  "seed": -50119,
+  "production_sha": "a1ff7a0eaf2906b98ae41c277d770f479d1e3767b1a73c3049c6ae6d9a89271a",
+  "fixture_sha": "c5201e1ee0de9b0d5a49d6b477ff7ba2a841f6739cb7a356160c3a5d876f13c6",
+  "raw_sha": "1adeef08f27c9e88143cce9421ea46da3ea806f843c3a8dad2c92a989d86a8fe",
+  "exit": 0,
+  "dimensions": [
+    "minecraft:overworld",
+    "minecraft:the_end",
+    "minecraft:the_nether",
+    "riftstrata:far_rift"
+  ],
+  "stop": [
+    "observer-terminal"
+  ],
+  "events": [
+    "ARM_READY seed=-50119 sites=1 cold_existing_world zero_force=true",
+    "START_SURVIVAL uuid=61000000-0000-4000-8000-000000006200 initial=(-152.5, 24.0, -136.5)",
+    "SURVIVAL_STEP index=0 pos=(-152.5, 24.0, -136.5) ground=true",
+    "HOLD java.lang.IllegalStateException: survival contract",
+    "READY_FOR_CLEAN_STOP"
+  ],
+  "new_full_windows": {
+    "cascade": false
+  },
+  "clean": false,
+  "donor_unchanged": true,
+  "forcing": false,
+  "eligible_denominator": "21 steps in prior real natural groove; no new generation claim",
+  "positive": {},
+  "cold": {},
+  "player_cold": {
+    "Brain": {
+      "memories": {}
+    },
+    "HurtByTimestamp": 0,
+    "ForgeData": {},
+    "SleepTimer": 0,
+    "Attributes": [
+      {
+        "Base": 20.0,
+        "Name": "minecraft:generic.max_health"
+      },
+      {
+        "Base": 0.10000000149011612,
+        "Name": "minecraft:generic.movement_speed"
+      },
+      {
+        "Base": 0.08,
+        "Name": "forge:entity_gravity"
+      },
+      {
+        "Base": 0.0,
+        "Name": "forge:step_height_addition"
+      }
+    ],
+    "Invulnerable": 0,
+    "FallFlying": 0,
+    "PortalCooldown": 0,
+    "AbsorptionAmount": 0.0,
+    "abilities": {
+      "invulnerable": 0,
+      "mayfly": 0,
+      "instabuild": 0,
+      "walkSpeed": 0.10000000149011612,
+      "mayBuild": 1,
+      "flying": 0,
+      "flySpeed": 0.05000000074505806
+    },
+    "FallDistance": 0.0,
+    "recipeBook": {
+      "recipes": [
+        "minecraft:crafting_table"
+      ],
+      "isBlastingFurnaceFilteringCraftable": 0,
+      "isSmokerGuiOpen": 0,
+      "isFilteringCraftable": 0,
+      "toBeDisplayed": [
+        "minecraft:crafting_table"
+      ],
+      "isFurnaceGuiOpen": 0,
+      "isFurnaceFilteringCraftable": 0,
+      "isGuiOpen": 0,
+      "isBlastingFurnaceGuiOpen": 0,
+      "isSmokerFilteringCraftable": 0
+    },
+    "CanUpdate": 1,
+    "DeathTime": 0,
+    "XpSeed": 0,
+    "ForgeCaps": {
+      "riftstrata:player_progression": {
+        "currentMana": 20.0,
+        "lifeCrystals": 0,
+        "manaCrystals": 0
+      }
+    },
+    "XpTotal": 0,
+    "UUID": [
+      1627389952,
+      16384,
+      -2147483648,
+      25088
+    ],
+    "playerGameType": 0,
+    "seenCredits": 0,
+    "Motion": [
+      0.0,
+      -0.0784000015258789,
+      0.0
+    ],
+    "Health": 20.0,
+    "foodSaturationLevel": 5.0,
+    "Air": 300,
+    "OnGround": 0,
+    "Dimension": "minecraft:overworld",
+    "Rotation": [
+      0.0,
+      0.0
+    ],
+    "XpLevel": 0,
+    "warden_spawn_tracker": {
+      "warning_level": 0,
+      "ticks_since_last_warning": 1200,
+      "cooldown_ticks": 0
+    },
+    "Score": 0,
+    "Pos": [
+      -152.5,
+      24.0,
+      -135.5
+    ],
+    "Fire": -20,
+    "XpP": 0.0,
+    "EnderItems": [],
+    "DataVersion": 3465,
+    "foodLevel": 20,
+    "foodExhaustionLevel": 0.0,
+    "HurtTime": 0,
+    "SelectedItemSlot": 0,
+    "Inventory": [],
+    "foodTickTimer": 0
+  },
+  "player_cold_pass": false
+}
