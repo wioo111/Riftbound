@@ -1,0 +1,68 @@
+{
+  "player_pos": [
+    12.5,
+    90.0,
+    3054.5
+  ],
+  "hp": 20.0,
+  "actual_cart": "6cd2a6cf-03c4-4ab6-9068-fb70e028835e",
+  "device": [
+    {
+      "Properties": {
+        "facing": "east",
+        "enabled": "true"
+      },
+      "Name": "minecraft:hopper"
+    },
+    {
+      "Properties": {
+        "facing": "north",
+        "open": "false"
+      },
+      "Name": "minecraft:barrel"
+    },
+    {
+      "Properties": {
+        "waterlogged": "false",
+        "shape": "north_south"
+      },
+      "Name": "minecraft:rail"
+    }
+  ],
+  "original_barrels_unchanged": [
+    [
+      14,
+      90,
+      3049
+    ],
+    [
+      13,
+      90,
+      3051
+    ],
+    [
+      14,
+      90,
+      3053
+    ]
+  ],
+  "original_track_unchanged": [
+    11,
+    90,
+    3051
+  ],
+  "totals": {
+    "cart": {
+      "minecraft:brick": 1627
+    },
+    "hopper": {
+      "minecraft:brick": 25
+    },
+    "barrel": {},
+    "player": {
+      "minecraft:brick": 76,
+      "minecraft:cobblestone": 1664
+    }
+  },
+  "forced": []
+}

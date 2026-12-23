@@ -1,0 +1,24 @@
+{
+  "passed": true,
+  "arm": "cold",
+  "prod": "fe32c660456681f7a7caaaa6a1324a0e20caf1e23f4adb8b7aa72ea62b387a46",
+  "observer": "3cdf263ebd112db60823430a46f1d2937f7aea612d3e431d21be7784560198f8",
+  "cart_uuid": "6cd2a6cf-03c4-4ab6-9068-fb70e028835e",
+  "exit": 0,
+  "eof": true,
+  "forced": false,
+  "dimensions": [
+    "minecraft:overworld",
+    "minecraft:the_end",
+    "minecraft:the_nether",
+    "riftstrata:far_rift"
+  ],
+  "marks": [
+    "WAREHOUSE51_SITE genuine original natural wing BoundingBox{minX=9, minY=89, minZ=3047, maxX=15, maxY=93, maxZ=3055} hopper=Block{minecraft:hopper}[enabled=true,facing=east] output=Block{minecraft:barrel}[facing=north,open=false]",
+    "WAREHOUSE51_COLD_BEGIN uuid=6cd2a6cf-03c4-4ab6-9068-fb70e028835e cart=1689 hopper=1 output=38",
+    "WAREHOUSE51_CAPACITY full receiver 1728 total, brick=64 filler=1664 cart=1654 hopper=10",
+    "WAREHOUSE51_PASS B cold uuid=6cd2a6cf-03c4-4ab6-9068-fb70e028835e releasedCapacity=1664 resumed=76 nativeInventory=76"
+  ],
+  "source_untouched": true,
+  "raw_sha": "69a5600894427d562cade199c64ef91f279f729be2215a62d79fc11346d8f248"
+}

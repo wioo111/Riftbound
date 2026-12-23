@@ -1,0 +1,31 @@
+{
+  "passed": true,
+  "arm": "B",
+  "prod": "fe32c660456681f7a7caaaa6a1324a0e20caf1e23f4adb8b7aa72ea62b387a46",
+  "observer": "3cdf263ebd112db60823430a46f1d2937f7aea612d3e431d21be7784560198f8",
+  "cart_uuid": "6cd2a6cf-03c4-4ab6-9068-fb70e028835e",
+  "exit": 0,
+  "eof": true,
+  "forced": false,
+  "dimensions": [
+    "minecraft:overworld",
+    "minecraft:the_end",
+    "minecraft:the_nether",
+    "riftstrata:far_rift"
+  ],
+  "marks": [
+    "WAREHOUSE51_SCOUT native player chunk residency",
+    "WAREHOUSE51_SITE genuine original natural wing BoundingBox{minX=9, minY=89, minZ=3047, maxX=15, maxY=93, maxZ=3055} hopper=Block{minecraft:air} output=Block{minecraft:air}",
+    "WAREHOUSE51_SCOUT_READY",
+    "WAREHOUSE51_SITE genuine original natural wing BoundingBox{minX=9, minY=89, minZ=3047, maxX=15, maxY=93, maxZ=3055} hopper=Block{minecraft:air} output=Block{minecraft:air}",
+    "WAREHOUSE51_TRAVERSE native packet 3-block aisle entry-to-dock pos=(12.5, 90.0, 3054.5)",
+    "WAREHOUSE51_PLAYER_PLACED item=barrel at=BlockPos{x=14, y=90, z=3054} realFace=up",
+    "WAREHOUSE51_PLAYER_PLACED item=hopper at=BlockPos{x=13, y=90, z=3054} realFace=west",
+    "WAREHOUSE51_PLAYER_PLACED item=rail at=BlockPos{x=13, y=91, z=3054} realFace=up",
+    "WAREHOUSE51_CART uuid=6cd2a6cf-03c4-4ab6-9068-fb70e028835e pos=(13.5, 91.0625, 3054.5)",
+    "WAREHOUSE51_FULL actual placed cart native menu 1728=1728",
+    "WAREHOUSE51_PASS B warm uuid=6cd2a6cf-03c4-4ab6-9068-fb70e028835e cart=1703 hopper=1 output=24 hp=20.0; stop clean and cold sample not yet claimed"
+  ],
+  "source_untouched": true,
+  "raw_sha": "eda32ff6336d0f711902a1a86b635761c0e60df0e50cb340c355c14d1efd4b64"
+}
