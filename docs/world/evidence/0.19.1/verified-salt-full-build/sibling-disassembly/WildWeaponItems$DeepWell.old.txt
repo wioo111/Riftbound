@@ -1,0 +1,270 @@
+Compiled from "WildWeaponItems.java"
+final class dev.riftstrata.world.wildweapons.WildWeaponItems$DeepWell extends dev.riftstrata.HintedItem {
+  static final int COST;
+    descriptor: I
+
+  static final int COOLDOWN;
+    descriptor: I
+
+  private static final int RANGE;
+    descriptor: I
+
+  dev.riftstrata.world.wildweapons.WildWeaponItems$DeepWell();
+    descriptor: ()V
+    Code:
+       0: aload_0
+       1: new           #1                  // class net/minecraft/world/item/Item$Properties
+       4: dup
+       5: invokespecial #3                  // Method net/minecraft/world/item/Item$Properties."<init>":()V
+       8: sipush        210
+      11: invokevirtual #7                  // Method net/minecraft/world/item/Item$Properties.durability:(I)Lnet/minecraft/world/item/Item$Properties;
+      14: invokespecial #11                 // Method dev/riftstrata/HintedItem."<init>":(Lnet/minecraft/world/item/Item$Properties;)V
+      17: return
+
+  public int getEnchantmentValue();
+    descriptor: ()I
+    Code:
+       0: bipush        14
+       2: ireturn
+
+  public boolean isEnchantable(net.minecraft.world.item.ItemStack);
+    descriptor: (Lnet/minecraft/world/item/ItemStack;)Z
+    Code:
+       0: iconst_1
+       1: ireturn
+
+  public net.minecraft.world.InteractionResultHolder<net.minecraft.world.item.ItemStack> use(net.minecraft.world.level.Level, net.minecraft.world.entity.player.Player, net.minecraft.world.InteractionHand);
+    descriptor: (Lnet/minecraft/world/level/Level;Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/InteractionHand;)Lnet/minecraft/world/InteractionResultHolder;
+    Code:
+       0: aload_2
+       1: aload_3
+       2: invokevirtual #16                 // Method net/minecraft/world/entity/player/Player.getItemInHand:(Lnet/minecraft/world/InteractionHand;)Lnet/minecraft/world/item/ItemStack;
+       5: astore        4
+       7: aload_2
+       8: instanceof    #22                 // class net/minecraft/server/level/ServerPlayer
+      11: ifeq          36
+      14: aload_2
+      15: checkcast     #22                 // class net/minecraft/server/level/ServerPlayer
+      18: astore        5
+      20: aload_1
+      21: instanceof    #24                 // class net/minecraft/server/level/ServerLevel
+      24: ifeq          36
+      27: aload_1
+      28: checkcast     #24                 // class net/minecraft/server/level/ServerLevel
+      31: astore        6
+      33: goto          46
+      36: aload         4
+      38: aload_1
+      39: invokevirtual #26                 // Method net/minecraft/world/level/Level.isClientSide:()Z
+      42: invokestatic  #32                 // Method net/minecraft/world/InteractionResultHolder.sidedSuccess:(Ljava/lang/Object;Z)Lnet/minecraft/world/InteractionResultHolder;
+      45: areturn
+      46: aload_2
+      47: invokevirtual #38                 // Method net/minecraft/world/entity/player/Player.getCooldowns:()Lnet/minecraft/world/item/ItemCooldowns;
+      50: aload_0
+      51: invokevirtual #42                 // Method net/minecraft/world/item/ItemCooldowns.isOnCooldown:(Lnet/minecraft/world/item/Item;)Z
+      54: ifeq          63
+      57: aload         4
+      59: invokestatic  #48                 // Method net/minecraft/world/InteractionResultHolder.fail:(Ljava/lang/Object;)Lnet/minecraft/world/InteractionResultHolder;
+      62: areturn
+      63: aload         5
+      65: invokevirtual #52                 // Method net/minecraft/server/level/ServerPlayer.getLookAngle:()Lnet/minecraft/world/phys/Vec3;
+      68: astore        7
+      70: aload         5
+      72: invokevirtual #56                 // Method net/minecraft/server/level/ServerPlayer.getEyePosition:()Lnet/minecraft/world/phys/Vec3;
+      75: astore        8
+      77: aload         6
+      79: ldc           #59                 // class net/minecraft/world/entity/Mob
+      81: aload         5
+      83: invokevirtual #61                 // Method net/minecraft/server/level/ServerPlayer.getBoundingBox:()Lnet/minecraft/world/phys/AABB;
+      86: ldc2_w        #67                 // double 7.0d
+      89: invokevirtual #69                 // Method net/minecraft/world/phys/AABB.inflate:(D)Lnet/minecraft/world/phys/AABB;
+      92: aload         8
+      94: aload         5
+      96: aload         7
+      98: invokedynamic #75,  0             // InvokeDynamic #0:test:(Lnet/minecraft/world/phys/Vec3;Lnet/minecraft/server/level/ServerPlayer;Lnet/minecraft/world/phys/Vec3;)Ljava/util/function/Predicate;
+     103: invokevirtual #79                 // Method net/minecraft/server/level/ServerLevel.getEntitiesOfClass:(Ljava/lang/Class;Lnet/minecraft/world/phys/AABB;Ljava/util/function/Predicate;)Ljava/util/List;
+     106: invokeinterface #83,  1           // InterfaceMethod java/util/List.stream:()Ljava/util/stream/Stream;
+     111: aload         5
+     113: dup
+     114: invokestatic  #89                 // Method java/util/Objects.requireNonNull:(Ljava/lang/Object;)Ljava/lang/Object;
+     117: pop
+     118: invokedynamic #95,  0             // InvokeDynamic #1:applyAsDouble:(Lnet/minecraft/server/level/ServerPlayer;)Ljava/util/function/ToDoubleFunction;
+     123: invokestatic  #99                 // InterfaceMethod java/util/Comparator.comparingDouble:(Ljava/util/function/ToDoubleFunction;)Ljava/util/Comparator;
+     126: invokeinterface #105,  2          // InterfaceMethod java/util/stream/Stream.sorted:(Ljava/util/Comparator;)Ljava/util/stream/Stream;
+     131: ldc2_w        #111                // long 4l
+     134: invokeinterface #113,  3          // InterfaceMethod java/util/stream/Stream.limit:(J)Ljava/util/stream/Stream;
+     139: invokeinterface #117,  1          // InterfaceMethod java/util/stream/Stream.toList:()Ljava/util/List;
+     144: astore        9
+     146: aload         9
+     148: invokeinterface #121,  1          // InterfaceMethod java/util/List.isEmpty:()Z
+     153: ifeq          173
+     156: aload         5
+     158: ldc           #124                // String riftstrata.wild_weapons.deep_well_no_target
+     160: invokestatic  #126                // InterfaceMethod net/minecraft/network/chat/Component.translatable:(Ljava/lang/String;)Lnet/minecraft/network/chat/MutableComponent;
+     163: iconst_1
+     164: invokevirtual #132                // Method net/minecraft/server/level/ServerPlayer.displayClientMessage:(Lnet/minecraft/network/chat/Component;Z)V
+     167: aload         4
+     169: invokestatic  #48                 // Method net/minecraft/world/InteractionResultHolder.fail:(Ljava/lang/Object;)Lnet/minecraft/world/InteractionResultHolder;
+     172: areturn
+     173: aload         5
+     175: aload         4
+     177: bipush        12
+     179: bipush        80
+     181: invokestatic  #136                // Method dev/riftstrata/progression/PlayerProgression.cast:(Lnet/minecraft/server/level/ServerPlayer;Lnet/minecraft/world/item/ItemStack;II)Z
+     184: ifne          193
+     187: aload         4
+     189: invokestatic  #48                 // Method net/minecraft/world/InteractionResultHolder.fail:(Ljava/lang/Object;)Lnet/minecraft/world/InteractionResultHolder;
+     192: areturn
+     193: aload         9
+     195: invokeinterface #142,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+     200: astore        10
+     202: aload         10
+     204: invokeinterface #146,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+     209: ifeq          348
+     212: aload         10
+     214: invokeinterface #151,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+     219: checkcast     #59                 // class net/minecraft/world/entity/Mob
+     222: astore        11
+     224: aload         5
+     226: invokevirtual #155                // Method net/minecraft/server/level/ServerPlayer.position:()Lnet/minecraft/world/phys/Vec3;
+     229: aload         11
+     231: invokevirtual #158                // Method net/minecraft/world/entity/Mob.position:()Lnet/minecraft/world/phys/Vec3;
+     234: invokevirtual #159                // Method net/minecraft/world/phys/Vec3.subtract:(Lnet/minecraft/world/phys/Vec3;)Lnet/minecraft/world/phys/Vec3;
+     237: dconst_1
+     238: dconst_0
+     239: dconst_1
+     240: invokevirtual #165                // Method net/minecraft/world/phys/Vec3.multiply:(DDD)Lnet/minecraft/world/phys/Vec3;
+     243: invokevirtual #169                // Method net/minecraft/world/phys/Vec3.normalize:()Lnet/minecraft/world/phys/Vec3;
+     246: astore        12
+     248: dconst_1
+     249: aload         11
+     251: getstatic     #172                // Field net/minecraft/world/entity/ai/attributes/Attributes.KNOCKBACK_RESISTANCE:Lnet/minecraft/world/entity/ai/attributes/Attribute;
+     254: invokevirtual #178                // Method net/minecraft/world/entity/Mob.getAttributeValue:(Lnet/minecraft/world/entity/ai/attributes/Attribute;)D
+     257: invokestatic  #182                // Method java/lang/Math.min:(DD)D
+     260: dstore        13
+     262: aload         11
+     264: aload         12
+     266: getfield      #188                // Field net/minecraft/world/phys/Vec3.x:D
+     269: ldc2_w        #192                // double 0.72d
+     272: dmul
+     273: dconst_1
+     274: dload         13
+     276: dsub
+     277: dmul
+     278: ldc2_w        #194                // double 0.12d
+     281: dconst_1
+     282: dload         13
+     284: dsub
+     285: dmul
+     286: aload         12
+     288: getfield      #196                // Field net/minecraft/world/phys/Vec3.z:D
+     291: ldc2_w        #192                // double 0.72d
+     294: dmul
+     295: dconst_1
+     296: dload         13
+     298: dsub
+     299: dmul
+     300: invokevirtual #199                // Method net/minecraft/world/entity/Mob.push:(DDD)V
+     303: aload         6
+     305: getstatic     #203                // Field net/minecraft/core/particles/ParticleTypes.PORTAL:Lnet/minecraft/core/particles/SimpleParticleType;
+     308: aload         11
+     310: invokevirtual #209                // Method net/minecraft/world/entity/Mob.getX:()D
+     313: aload         11
+     315: invokevirtual #213                // Method net/minecraft/world/entity/Mob.getY:()D
+     318: ldc2_w        #216                // double 0.6d
+     321: dadd
+     322: aload         11
+     324: invokevirtual #218                // Method net/minecraft/world/entity/Mob.getZ:()D
+     327: bipush        8
+     329: ldc2_w        #221                // double 0.2d
+     332: ldc2_w        #223                // double 0.25d
+     335: ldc2_w        #221                // double 0.2d
+     338: ldc2_w        #225                // double 0.15d
+     341: invokevirtual #227                // Method net/minecraft/server/level/ServerLevel.sendParticles:(Lnet/minecraft/core/particles/ParticleOptions;DDDIDDDD)I
+     344: pop
+     345: goto          202
+     348: aload         6
+     350: aconst_null
+     351: aload         5
+     353: invokevirtual #231                // Method net/minecraft/server/level/ServerPlayer.blockPosition:()Lnet/minecraft/core/BlockPos;
+     356: getstatic     #235                // Field net/minecraft/sounds/SoundEvents.AMETHYST_BLOCK_CHIME:Lnet/minecraft/sounds/SoundEvent;
+     359: getstatic     #241                // Field net/minecraft/sounds/SoundSource.PLAYERS:Lnet/minecraft/sounds/SoundSource;
+     362: ldc           #247                // float 0.8f
+     364: ldc           #248                // float 0.65f
+     366: invokevirtual #249                // Method net/minecraft/server/level/ServerLevel.playSound:(Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/core/BlockPos;Lnet/minecraft/sounds/SoundEvent;Lnet/minecraft/sounds/SoundSource;FF)V
+     369: aload         4
+     371: iconst_1
+     372: aload         5
+     374: aload_3
+     375: invokedynamic #253,  0            // InvokeDynamic #2:accept:(Lnet/minecraft/world/InteractionHand;)Ljava/util/function/Consumer;
+     380: invokevirtual #257                // Method net/minecraft/world/item/ItemStack.hurtAndBreak:(ILnet/minecraft/world/entity/LivingEntity;Ljava/util/function/Consumer;)V
+     383: aload         4
+     385: invokestatic  #263                // Method net/minecraft/world/InteractionResultHolder.consume:(Ljava/lang/Object;)Lnet/minecraft/world/InteractionResultHolder;
+     388: areturn
+
+  private static void lambda$use$1(net.minecraft.world.InteractionHand, net.minecraft.server.level.ServerPlayer);
+    descriptor: (Lnet/minecraft/world/InteractionHand;Lnet/minecraft/server/level/ServerPlayer;)V
+    Code:
+       0: aload_1
+       1: aload_0
+       2: invokevirtual #266                // Method net/minecraft/server/level/ServerPlayer.broadcastBreakEvent:(Lnet/minecraft/world/InteractionHand;)V
+       5: return
+
+  private static boolean lambda$use$0(net.minecraft.world.phys.Vec3, net.minecraft.server.level.ServerPlayer, net.minecraft.world.phys.Vec3, net.minecraft.world.entity.Mob);
+    descriptor: (Lnet/minecraft/world/phys/Vec3;Lnet/minecraft/server/level/ServerPlayer;Lnet/minecraft/world/phys/Vec3;Lnet/minecraft/world/entity/Mob;)Z
+    Code:
+       0: aload_3
+       1: invokevirtual #270                // Method net/minecraft/world/entity/Mob.getBoundingBox:()Lnet/minecraft/world/phys/AABB;
+       4: invokevirtual #271                // Method net/minecraft/world/phys/AABB.getCenter:()Lnet/minecraft/world/phys/Vec3;
+       7: aload_0
+       8: invokevirtual #159                // Method net/minecraft/world/phys/Vec3.subtract:(Lnet/minecraft/world/phys/Vec3;)Lnet/minecraft/world/phys/Vec3;
+      11: astore        4
+      13: aload_3
+      14: invokestatic  #274                // Method dev/riftstrata/world/wildweapons/WildWeaponCombat.eligible:(Lnet/minecraft/world/entity/LivingEntity;)Z
+      17: ifeq          116
+      20: aload_3
+      21: invokevirtual #280                // Method net/minecraft/world/entity/Mob.getBbWidth:()F
+      24: ldc_w         #284                // float 1.1f
+      27: fcmpg
+      28: ifgt          116
+      31: aload_3
+      32: invokevirtual #285                // Method net/minecraft/world/entity/Mob.getBbHeight:()F
+      35: ldc_w         #288                // float 2.2f
+      38: fcmpg
+      39: ifgt          116
+      42: aload_3
+      43: aload_1
+      44: invokevirtual #289                // Method net/minecraft/world/entity/Mob.isAlliedTo:(Lnet/minecraft/world/entity/Entity;)Z
+      47: ifne          116
+      50: aload_3
+      51: invokevirtual #293                // Method net/minecraft/world/entity/Mob.isPassenger:()Z
+      54: ifne          116
+      57: aload_3
+      58: invokevirtual #296                // Method net/minecraft/world/entity/Mob.isVehicle:()Z
+      61: ifne          116
+      64: aload         4
+      66: invokevirtual #299                // Method net/minecraft/world/phys/Vec3.lengthSqr:()D
+      69: ldc2_w        #302                // double 49.0d
+      72: dcmpg
+      73: ifgt          116
+      76: aload         4
+      78: invokevirtual #299                // Method net/minecraft/world/phys/Vec3.lengthSqr:()D
+      81: ldc2_w        #304                // double 2.25d
+      84: dcmpl
+      85: ifle          116
+      88: aload_2
+      89: aload         4
+      91: invokevirtual #169                // Method net/minecraft/world/phys/Vec3.normalize:()Lnet/minecraft/world/phys/Vec3;
+      94: invokevirtual #306                // Method net/minecraft/world/phys/Vec3.dot:(Lnet/minecraft/world/phys/Vec3;)D
+      97: ldc2_w        #310                // double 0.62d
+     100: dcmpl
+     101: iflt          116
+     104: aload_1
+     105: aload_3
+     106: invokevirtual #312                // Method net/minecraft/server/level/ServerPlayer.hasLineOfSight:(Lnet/minecraft/world/entity/Entity;)Z
+     109: ifeq          116
+     112: iconst_1
+     113: goto          117
+     116: iconst_0
+     117: ireturn
+}

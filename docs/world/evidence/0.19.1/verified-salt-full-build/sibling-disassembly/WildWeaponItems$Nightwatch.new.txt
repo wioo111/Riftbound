@@ -1,0 +1,71 @@
+Compiled from "WildWeaponItems.java"
+final class dev.riftstrata.world.wildweapons.WildWeaponItems$Nightwatch extends net.minecraft.world.item.CrossbowItem {
+  dev.riftstrata.world.wildweapons.WildWeaponItems$Nightwatch();
+    descriptor: ()V
+    Code:
+       0: aload_0
+       1: new           #1                  // class net/minecraft/world/item/Item$Properties
+       4: dup
+       5: invokespecial #3                  // Method net/minecraft/world/item/Item$Properties."<init>":()V
+       8: sipush        390
+      11: invokevirtual #7                  // Method net/minecraft/world/item/Item$Properties.durability:(I)Lnet/minecraft/world/item/Item$Properties;
+      14: invokespecial #11                 // Method net/minecraft/world/item/CrossbowItem."<init>":(Lnet/minecraft/world/item/Item$Properties;)V
+      17: return
+
+  public net.minecraft.world.InteractionResultHolder<net.minecraft.world.item.ItemStack> use(net.minecraft.world.level.Level, net.minecraft.world.entity.player.Player, net.minecraft.world.InteractionHand);
+    descriptor: (Lnet/minecraft/world/level/Level;Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/InteractionHand;)Lnet/minecraft/world/InteractionResultHolder;
+    Code:
+       0: aload_1
+       1: invokevirtual #16                 // Method net/minecraft/world/level/Level.isClientSide:()Z
+       4: ifne          18
+       7: aload_2
+       8: aload_3
+       9: invokevirtual #22                 // Method net/minecraft/world/entity/player/Player.getItemInHand:(Lnet/minecraft/world/InteractionHand;)Lnet/minecraft/world/item/ItemStack;
+      12: invokestatic  #28                 // Method isCharged:(Lnet/minecraft/world/item/ItemStack;)Z
+      15: ifne          26
+      18: aload_0
+      19: aload_1
+      20: aload_2
+      21: aload_3
+      22: invokespecial #34                 // Method net/minecraft/world/item/CrossbowItem.use:(Lnet/minecraft/world/level/Level;Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/InteractionHand;)Lnet/minecraft/world/InteractionResultHolder;
+      25: areturn
+      26: getstatic     #38                 // Field dev/riftstrata/world/wildweapons/WildWeaponCombat.NIGHTWATCH_SHOOTER:Ljava/lang/ThreadLocal;
+      29: invokevirtual #44                 // Method java/lang/ThreadLocal.get:()Ljava/lang/Object;
+      32: checkcast     #50                 // class dev/riftstrata/world/wildweapons/WildWeaponCombat$Volley
+      35: astore        4
+      37: getstatic     #38                 // Field dev/riftstrata/world/wildweapons/WildWeaponCombat.NIGHTWATCH_SHOOTER:Ljava/lang/ThreadLocal;
+      40: aload_2
+      41: invokestatic  #52                 // Method dev/riftstrata/world/wildweapons/WildWeaponCombat.beginVolley:(Lnet/minecraft/world/entity/player/Player;)Ldev/riftstrata/world/wildweapons/WildWeaponCombat$Volley;
+      44: invokevirtual #56                 // Method java/lang/ThreadLocal.set:(Ljava/lang/Object;)V
+      47: aload_0
+      48: aload_1
+      49: aload_2
+      50: aload_3
+      51: invokespecial #34                 // Method net/minecraft/world/item/CrossbowItem.use:(Lnet/minecraft/world/level/Level;Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/InteractionHand;)Lnet/minecraft/world/InteractionResultHolder;
+      54: astore        5
+      56: aload         4
+      58: ifnonnull     70
+      61: getstatic     #38                 // Field dev/riftstrata/world/wildweapons/WildWeaponCombat.NIGHTWATCH_SHOOTER:Ljava/lang/ThreadLocal;
+      64: invokevirtual #60                 // Method java/lang/ThreadLocal.remove:()V
+      67: goto          78
+      70: getstatic     #38                 // Field dev/riftstrata/world/wildweapons/WildWeaponCombat.NIGHTWATCH_SHOOTER:Ljava/lang/ThreadLocal;
+      73: aload         4
+      75: invokevirtual #56                 // Method java/lang/ThreadLocal.set:(Ljava/lang/Object;)V
+      78: aload         5
+      80: areturn
+      81: astore        6
+      83: aload         4
+      85: ifnonnull     97
+      88: getstatic     #38                 // Field dev/riftstrata/world/wildweapons/WildWeaponCombat.NIGHTWATCH_SHOOTER:Ljava/lang/ThreadLocal;
+      91: invokevirtual #60                 // Method java/lang/ThreadLocal.remove:()V
+      94: goto          105
+      97: getstatic     #38                 // Field dev/riftstrata/world/wildweapons/WildWeaponCombat.NIGHTWATCH_SHOOTER:Ljava/lang/ThreadLocal;
+     100: aload         4
+     102: invokevirtual #56                 // Method java/lang/ThreadLocal.set:(Ljava/lang/Object;)V
+     105: aload         6
+     107: athrow
+    Exception table:
+       from    to  target type
+          47    56    81   any
+          81    83    81   any
+}

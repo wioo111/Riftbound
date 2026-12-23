@@ -1,0 +1,9 @@
+Compiled from "WildWeaponItems.java"
+final class dev.riftstrata.world.wildweapons.WildWeaponItems {
+  private dev.riftstrata.world.wildweapons.WildWeaponItems();
+    descriptor: ()V
+    Code:
+       0: aload_0
+       1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+       4: return
+}

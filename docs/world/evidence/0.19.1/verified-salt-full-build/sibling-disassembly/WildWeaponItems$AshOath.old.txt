@@ -1,0 +1,15 @@
+Compiled from "WildWeaponItems.java"
+final class dev.riftstrata.world.wildweapons.WildWeaponItems$AshOath extends net.minecraft.world.item.SwordItem {
+  dev.riftstrata.world.wildweapons.WildWeaponItems$AshOath();
+    descriptor: ()V
+    Code:
+       0: aload_0
+       1: getstatic     #1                  // Field net/minecraft/world/item/Tiers.IRON:Lnet/minecraft/world/item/Tiers;
+       4: iconst_3
+       5: ldc           #7                  // float -2.4f
+       7: new           #8                  // class net/minecraft/world/item/Item$Properties
+      10: dup
+      11: invokespecial #10                 // Method net/minecraft/world/item/Item$Properties."<init>":()V
+      14: invokespecial #14                 // Method net/minecraft/world/item/SwordItem."<init>":(Lnet/minecraft/world/item/Tier;IFLnet/minecraft/world/item/Item$Properties;)V
+      17: return
+}

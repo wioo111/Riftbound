@@ -1,0 +1,36 @@
+Compiled from "WildWeaponItems.java"
+final class dev.riftstrata.world.wildweapons.WildWeaponItems$Ammunition extends net.minecraft.world.item.ArrowItem {
+  private final dev.riftstrata.world.wildweapons.WildArrow$Kind kind;
+    descriptor: Ldev/riftstrata/world/wildweapons/WildArrow$Kind;
+
+  dev.riftstrata.world.wildweapons.WildWeaponItems$Ammunition(dev.riftstrata.world.wildweapons.WildArrow$Kind);
+    descriptor: (Ldev/riftstrata/world/wildweapons/WildArrow$Kind;)V
+    Code:
+       0: aload_0
+       1: new           #1                  // class net/minecraft/world/item/Item$Properties
+       4: dup
+       5: invokespecial #3                  // Method net/minecraft/world/item/Item$Properties."<init>":()V
+       8: invokespecial #7                  // Method net/minecraft/world/item/ArrowItem."<init>":(Lnet/minecraft/world/item/Item$Properties;)V
+      11: aload_0
+      12: aload_1
+      13: putfield      #12                 // Field kind:Ldev/riftstrata/world/wildweapons/WildArrow$Kind;
+      16: return
+
+  public net.minecraft.world.entity.projectile.AbstractArrow createArrow(net.minecraft.world.level.Level, net.minecraft.world.item.ItemStack, net.minecraft.world.entity.LivingEntity);
+    descriptor: (Lnet/minecraft/world/level/Level;Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/entity/LivingEntity;)Lnet/minecraft/world/entity/projectile/AbstractArrow;
+    Code:
+       0: new           #18                 // class dev/riftstrata/world/wildweapons/WildArrow
+       3: dup
+       4: aload_1
+       5: aload_3
+       6: aload_0
+       7: getfield      #12                 // Field kind:Ldev/riftstrata/world/wildweapons/WildArrow$Kind;
+      10: invokespecial #20                 // Method dev/riftstrata/world/wildweapons/WildArrow."<init>":(Lnet/minecraft/world/level/Level;Lnet/minecraft/world/entity/LivingEntity;Ldev/riftstrata/world/wildweapons/WildArrow$Kind;)V
+      13: areturn
+
+  public boolean isInfinite(net.minecraft.world.item.ItemStack, net.minecraft.world.item.ItemStack, net.minecraft.world.entity.player.Player);
+    descriptor: (Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/entity/player/Player;)Z
+    Code:
+       0: iconst_0
+       1: ireturn
+}

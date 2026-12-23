@@ -1,0 +1,25 @@
+Compiled from "WildWeaponItems.java"
+final class dev.riftstrata.world.wildweapons.WildWeaponItems$PaleHunter extends net.minecraft.world.item.BowItem {
+  dev.riftstrata.world.wildweapons.WildWeaponItems$PaleHunter();
+    descriptor: ()V
+    Code:
+       0: aload_0
+       1: new           #1                  // class net/minecraft/world/item/Item$Properties
+       4: dup
+       5: invokespecial #3                  // Method net/minecraft/world/item/Item$Properties."<init>":()V
+       8: sipush        340
+      11: invokevirtual #7                  // Method net/minecraft/world/item/Item$Properties.durability:(I)Lnet/minecraft/world/item/Item$Properties;
+      14: invokespecial #11                 // Method net/minecraft/world/item/BowItem."<init>":(Lnet/minecraft/world/item/Item$Properties;)V
+      17: return
+
+  public net.minecraft.world.entity.projectile.AbstractArrow customArrow(net.minecraft.world.entity.projectile.AbstractArrow);
+    descriptor: (Lnet/minecraft/world/entity/projectile/AbstractArrow;)Lnet/minecraft/world/entity/projectile/AbstractArrow;
+    Code:
+       0: aload_1
+       1: invokevirtual #16                 // Method net/minecraft/world/entity/projectile/AbstractArrow.getPersistentData:()Lnet/minecraft/nbt/CompoundTag;
+       4: ldc           #24                 // String riftstrata:pale_hunter_shot
+       6: iconst_1
+       7: invokevirtual #26                 // Method net/minecraft/nbt/CompoundTag.putBoolean:(Ljava/lang/String;Z)V
+      10: aload_1
+      11: areturn
+}

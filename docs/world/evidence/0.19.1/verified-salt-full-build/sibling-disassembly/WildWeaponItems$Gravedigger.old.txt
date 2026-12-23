@@ -1,0 +1,15 @@
+Compiled from "WildWeaponItems.java"
+final class dev.riftstrata.world.wildweapons.WildWeaponItems$Gravedigger extends net.minecraft.world.item.ShovelItem {
+  dev.riftstrata.world.wildweapons.WildWeaponItems$Gravedigger();
+    descriptor: ()V
+    Code:
+       0: aload_0
+       1: getstatic     #1                  // Field net/minecraft/world/item/Tiers.IRON:Lnet/minecraft/world/item/Tiers;
+       4: ldc           #7                  // float 1.5f
+       6: ldc           #8                  // float -3.0f
+       8: new           #9                  // class net/minecraft/world/item/Item$Properties
+      11: dup
+      12: invokespecial #11                 // Method net/minecraft/world/item/Item$Properties."<init>":()V
+      15: invokespecial #15                 // Method net/minecraft/world/item/ShovelItem."<init>":(Lnet/minecraft/world/item/Tier;FFLnet/minecraft/world/item/Item$Properties;)V
+      18: return
+}
