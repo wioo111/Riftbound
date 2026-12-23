@@ -148,17 +148,28 @@ abstract class LongNightBeast extends WildMonster {
         private int active;
         private LivingEntity victim;
         private Vec3 direction;
+        private Vec3 lastChargePosition;
+        private double chargeMotion;
         Charger(EntityType<? extends Monster> type, Level level){super(type,level);}
         abstract int travelTicks();
         abstract double velocity();
         @Override protected boolean continuousSight(){return false;}
         @Override protected void release(LivingEntity target,Vec3 facing){
             victim=target; direction=facing; active=travelTicks();
+            lastChargePosition=position(); chargeMotion=0;
             setDeltaMovement(facing.scale(velocity()).add(0,this instanceof Werewolf?.25:.03,0));
             hasImpulse=true;
         }
         @Override protected void whileRecovering(){
             if(active<=0)return;
+            // Native position samples, never intended velocity. Reject a discontinuity
+            // (teleport) rather than treat it as a ground scrape.
+            if(lastChargePosition!=null) {
+                double delta=position().subtract(lastChargePosition).horizontalDistanceSqr();
+                if(delta>1.5*1.5) chargeMotion=0;
+                else chargeMotion+=Math.sqrt(delta);
+            }
+            lastChargePosition=position();
             // Target identity and ordinary-player validity still apply to a committed
             // charge; losing sight alone must not suppress a genuine wall impact.
             if(!isAlive() || victim==null || !victim.isAlive() || victim!=getTarget()
@@ -174,22 +185,27 @@ abstract class LongNightBeast extends WildMonster {
             active=0; victim=null;
             setDeltaMovement(0,getDeltaMovement().y,0);
             if(wallImpact) {triggerAnim("body","hurt"); onWallImpact();}
-            onChargeEnd();
+            onChargeEnd(chargeMotion>.10);
+            lastChargePosition=null; chargeMotion=0;
         }
         protected void onWallImpact(){}
-        protected void onChargeEnd(){}
+        protected void onChargeEnd(boolean actuallyMoved){}
     }
     static final class Wendigo extends Charger {
         private static final net.minecraft.network.syncher.EntityDataAccessor<java.util.Optional<BlockPos>> TREE =
                 net.minecraft.network.syncher.SynchedEntityData.defineId(Wendigo.class,net.minecraft.network.syncher.EntityDataSerializers.OPTIONAL_BLOCK_POS);
         private static final net.minecraft.network.syncher.EntityDataAccessor<java.util.Optional<BlockPos>> BONES =
                 net.minecraft.network.syncher.SynchedEntityData.defineId(Wendigo.class,net.minecraft.network.syncher.EntityDataSerializers.OPTIONAL_BLOCK_POS);
+        private static final net.minecraft.network.syncher.EntityDataAccessor<Byte> TREE_FACE =
+                net.minecraft.network.syncher.SynchedEntityData.defineId(Wendigo.class,net.minecraft.network.syncher.EntityDataSerializers.BYTE);
         private long traceUntil;
-        @Override protected void defineSynchedData(){super.defineSynchedData();entityData.define(TREE,java.util.Optional.empty());entityData.define(BONES,java.util.Optional.empty());}
+        @Override protected void defineSynchedData(){super.defineSynchedData();entityData.define(TREE,java.util.Optional.empty());entityData.define(BONES,java.util.Optional.empty());entityData.define(TREE_FACE,(byte)0);}
         java.util.Optional<BlockPos> treeTrace(){return entityData.get(TREE);}
         java.util.Optional<BlockPos> boneTrace(){return entityData.get(BONES);}
-        void markHuntTrace(BlockPos trunk, BlockPos ground){
+        net.minecraft.core.Direction treeFace(){return net.minecraft.core.Direction.from3DDataValue(entityData.get(TREE_FACE));}
+        void markHuntTrace(BlockPos trunk, net.minecraft.core.Direction face, BlockPos ground){
             if(level().isClientSide)return;
+            entityData.set(TREE_FACE,(byte)face.get3DDataValue());
             entityData.set(TREE,java.util.Optional.of(trunk.immutable()));
             entityData.set(BONES,ground==null?java.util.Optional.empty():java.util.Optional.of(ground.immutable()));
             traceUntil=level().getGameTime()+120;
@@ -209,7 +225,9 @@ abstract class LongNightBeast extends WildMonster {
             if (!recovering()) WendigoPresence.disturb(this);
             if (treeTrace().isPresent() && (level().getGameTime()>=traceUntil
                     || !treeTrace().filter(p->level().hasChunkAt(p) && p.closerToCenterThan(position(),12)
-                        && level().getBlockState(p).is(net.minecraft.tags.BlockTags.LOGS)).isPresent())){
+                        && level().getBlockState(p).is(net.minecraft.tags.BlockTags.LOGS)
+                        && level().hasChunkAt(p.relative(treeFace()))
+                        && level().getBlockState(p.relative(treeFace())).isAir()).isPresent())){
                 entityData.set(TREE,java.util.Optional.empty());entityData.set(BONES,java.util.Optional.empty());
             }
         }
@@ -232,9 +250,24 @@ abstract class LongNightBeast extends WildMonster {
         @Override protected void announce(LivingEntity target) {
             cue("growl",.72f); super.announce(target);
         }
-        @Override protected void onChargeEnd(){WerewolfPresence.scuff(this); cue("scrape",.58f);}
+        private int landingScuff;
+        private Vec3 landingAnchor;
+        @Override protected void onChargeEnd(boolean actuallyMoved){
+            landingScuff=actuallyMoved?12:0;
+            landingAnchor=actuallyMoved?position():null;
+            emitLandedScuff();
+        }
+        private void emitLandedScuff(){
+            if(landingScuff<=0)return;
+            if(!isAlive() || landingAnchor==null || landingAnchor.distanceToSqr(position())>2.5*2.5){landingScuff=0;landingAnchor=null;return;}
+            if(onGround()){
+                landingScuff=0;landingAnchor=null;
+                if(WerewolfPresence.scuff(this))cue("scrape",.58f);
+            }
+        }
         @Override protected void customServerAiStep(){
             super.customServerAiStep();
+            if(landingScuff>0){emitLandedScuff();if(landingScuff>0 && --landingScuff==0)landingAnchor=null;}
             if (level() instanceof net.minecraft.server.level.ServerLevel server && !preparing() && !recovering()
                     && WerewolfPresence.fullMoon(server) && Math.floorMod(tickCount+getId(),160)==0) {
                 var player=server.getNearestPlayer(this,28);

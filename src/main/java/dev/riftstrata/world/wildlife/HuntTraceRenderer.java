@@ -18,7 +18,7 @@ final class HuntTraceRenderer {
     static void render(WildMonster mob,PoseStack pose,MultiBufferSource buffers,float partial){
         if(mob.isDeadOrDying())return;
         if(mob instanceof LongNightBeast.Wendigo hunter){
-            hunter.treeTrace().ifPresent(p->bark(hunter,p,pose,buffers,partial));
+            hunter.treeTrace().ifPresent(p->bark(hunter,p,hunter.treeFace(),pose,buffers,partial));
             hunter.boneTrace().ifPresent(p->ground(hunter,p,pose,buffers,partial,true));
         }
         if(mob instanceof LongNightBeast.Werewolf wolf)
@@ -48,23 +48,21 @@ final class HuntTraceRenderer {
             piece(pose,buffers,Blocks.GRAY_WOOL.defaultBlockState(),x+.67,y+.008,z+.65,.10,.04,.08,light);
         }
     }
-    private static void bark(WildMonster mob,BlockPos trunk,PoseStack pose,MultiBufferSource buffers,float partial){
+    private static void bark(WildMonster mob,BlockPos trunk,Direction face,PoseStack pose,MultiBufferSource buffers,float partial){
         var level=mob.level();
-        if(!level.hasChunkAt(trunk)||!level.getBlockState(trunk).is(net.minecraft.tags.BlockTags.LOGS))return;
+        if(!level.hasChunkAt(trunk)||!level.getBlockState(trunk).is(net.minecraft.tags.BlockTags.LOGS)
+                || !face.getAxis().isHorizontal())return;
         Vec3 base=mob.getPosition(partial);
-        for(Direction face:Direction.Plane.HORIZONTAL){
-            BlockPos adjacent=trunk.relative(face);
-            if(!level.hasChunkAt(adjacent)||!level.getBlockState(adjacent).isAir())continue;
-            double x=trunk.getX()-base.x,y=trunk.getY()-base.y,z=trunk.getZ()-base.z;
-            int light=LevelRenderer.getLightColor(level,adjacent);
-            for(int i=0;i<3;i++){
-                double spacing=.26+i*.17;
-                boolean alongX=face.getAxis()==Direction.Axis.X;
-                double px=x+(alongX?(face==Direction.EAST?1.004:-.021):spacing);
-                double pz=z+(alongX?spacing:(face==Direction.SOUTH?1.004:-.021));
-                piece(pose,buffers,Blocks.STRIPPED_OAK_LOG.defaultBlockState(),px,y+.23+i*.07,pz,alongX?.014:.055,.36,alongX?.055:.014,light);
-            }
-            break;
+        BlockPos adjacent=trunk.relative(face);
+        if(!level.hasChunkAt(adjacent)||!level.getBlockState(adjacent).isAir())return;
+        double x=trunk.getX()-base.x,y=trunk.getY()-base.y,z=trunk.getZ()-base.z;
+        int light=LevelRenderer.getLightColor(level,adjacent);
+        for(int i=0;i<3;i++){
+            double spacing=.26+i*.17;
+            boolean alongX=face.getAxis()==Direction.Axis.X;
+            double px=x+(alongX?(face==Direction.EAST?1.004:-.021):spacing);
+            double pz=z+(alongX?spacing:(face==Direction.SOUTH?1.004:-.021));
+            piece(pose,buffers,Blocks.STRIPPED_OAK_LOG.defaultBlockState(),px,y+.23+i*.07,pz,alongX?.014:.055,.36,alongX?.055:.014,light);
         }
     }
     private static void piece(PoseStack pose,MultiBufferSource buffers,BlockState state,double x,double y,double z,double width,double height,double depth,int light){
