@@ -1,0 +1,1265 @@
+{
+  "expected_fixed_origin": [
+    505,
+    64,
+    -2010
+  ],
+  "actual_origin": [
+    502,
+    64,
+    -2010
+  ],
+  "actual_turn": 1,
+  "actual_15": {
+    "505,64,-2013": {
+      "Properties": {
+        "axis": "y"
+      },
+      "Name": "minecraft:oak_log"
+    },
+    "505,65,-2013": {
+      "Properties": {
+        "axis": "y"
+      },
+      "Name": "minecraft:oak_log"
+    },
+    "504,65,-2013": {
+      "Name": "minecraft:shroomlight"
+    },
+    "505,66,-2013": {
+      "Properties": {
+        "waterlogged": "false",
+        "distance": "7",
+        "persistent": "true"
+      },
+      "Name": "minecraft:azalea_leaves"
+    },
+    "504,66,-2013": {
+      "Properties": {
+        "waterlogged": "false",
+        "distance": "7",
+        "persistent": "true"
+      },
+      "Name": "minecraft:azalea_leaves"
+    },
+    "504,64,-2007": {
+      "Properties": {
+        "axis": "y"
+      },
+      "Name": "minecraft:oak_log"
+    },
+    "504,65,-2007": {
+      "Properties": {
+        "axis": "y"
+      },
+      "Name": "minecraft:oak_log"
+    },
+    "503,65,-2007": {
+      "Name": "minecraft:shroomlight"
+    },
+    "504,66,-2007": {
+      "Properties": {
+        "waterlogged": "false",
+        "distance": "7",
+        "persistent": "true"
+      },
+      "Name": "minecraft:azalea_leaves"
+    },
+    "503,66,-2007": {
+      "Properties": {
+        "waterlogged": "false",
+        "distance": "7",
+        "persistent": "true"
+      },
+      "Name": "minecraft:azalea_leaves"
+    },
+    "499,64,-2010": {
+      "Properties": {
+        "axis": "y"
+      },
+      "Name": "minecraft:oak_log"
+    },
+    "499,65,-2010": {
+      "Properties": {
+        "axis": "y"
+      },
+      "Name": "minecraft:oak_log"
+    },
+    "500,65,-2010": {
+      "Name": "minecraft:shroomlight"
+    },
+    "499,66,-2010": {
+      "Properties": {
+        "waterlogged": "false",
+        "distance": "7",
+        "persistent": "true"
+      },
+      "Name": "minecraft:azalea_leaves"
+    },
+    "500,66,-2010": {
+      "Properties": {
+        "waterlogged": "false",
+        "distance": "7",
+        "persistent": "true"
+      },
+      "Name": "minecraft:azalea_leaves"
+    }
+  },
+  "actual_hosts": [
+    "minecraft:old_growth_pine_taiga",
+    "minecraft:old_growth_pine_taiga",
+    "minecraft:old_growth_pine_taiga",
+    "minecraft:old_growth_pine_taiga",
+    "minecraft:old_growth_pine_taiga",
+    "minecraft:old_growth_pine_taiga"
+  ],
+  "strict_result": "HOLD",
+  "differences": {
+    "A": {
+      "all_15_air_before": true,
+      "external_count": 53,
+      "external_typed_delta": {
+        "496,65,-2008": [
+          {
+            "Name": "minecraft:air"
+          },
+          {
+            "Name": "minecraft:fern"
+          }
+        ],
+        "496,65,-2005": [
+          {
+            "Name": "minecraft:grass"
+          },
+          {
+            "Name": "minecraft:fern"
+          }
+        ],
+        "497,65,-2008": [
+          {
+            "Name": "minecraft:air"
+          },
+          {
+            "Name": "minecraft:fern"
+          }
+        ],
+        "498,64,-2016": [
+          {
+            "Name": "minecraft:air"
+          },
+          {
+            "Name": "minecraft:grass"
+          }
+        ],
+        "498,64,-2014": [
+          {
+            "Name": "minecraft:fern"
+          },
+          {
+            "Name": "minecraft:air"
+          }
+        ],
+        "498,65,-2007": [
+          {
+            "Name": "minecraft:air"
+          },
+          {
+            "Name": "minecraft:grass"
+          }
+        ],
+        "499,65,-2009": [
+          {
+            "Name": "minecraft:fern"
+          },
+          {
+            "Name": "minecraft:air"
+          }
+        ],
+        "500,65,-2004": [
+          {
+            "Name": "minecraft:fern"
+          },
+          {
+            "Name": "minecraft:air"
+          }
+        ],
+        "501,64,-2003": [
+          {
+            "Name": "minecraft:air"
+          },
+          {
+            "Name": "minecraft:fern"
+          }
+        ],
+        "503,64,-2014": [
+          {
+            "Name": "minecraft:fern"
+          },
+          {
+            "Name": "minecraft:air"
+          }
+        ],
+        "503,64,-2012": [
+          {
+            "Name": "minecraft:grass"
+          },
+          {
+            "Name": "minecraft:air"
+          }
+        ],
+        "503,64,-2011": [
+          {
+            "Name": "minecraft:fern"
+          },
+          {
+            "Name": "minecraft:air"
+          }
+        ],
+        "503,64,-2009": [
+          {
+            "Name": "minecraft:air"
+          },
+          {
+            "Name": "minecraft:fern"
+          }
+        ],
+        "504,64,-2014": [
+          {
+            "Name": "minecraft:air"
+          },
+          {
+            "Name": "minecraft:fern"
+          }
+        ],
+        "504,64,-2011": [
+          {
+            "Name": "minecraft:air"
+          },
+          {
+            "Name": "minecraft:fern"
+          }
+        ],
+        "504,64,-2008": [
+          {
+            "Name": "minecraft:air"
+          },
+          {
+            "Name": "minecraft:fern"
+          }
+        ],
+        "504,64,-2005": [
+          {
+            "Name": "minecraft:air"
+          },
+          {
+            "Name": "minecraft:fern"
+          }
+        ],
+        "504,64,-2004": [
+          {
+            "Name": "minecraft:air"
+          },
+          {
+            "Name": "minecraft:fern"
+          }
+        ],
+        "504,64,-2003": [
+          {
+            "Name": "minecraft:fern"
+          },
+          {
+            "Name": "minecraft:air"
+          }
+        ],
+        "504,64,-2001": [
+          {
+            "Name": "minecraft:air"
+          },
+          {
+            "Name": "minecraft:grass"
+          }
+        ],
+        "505,64,-2014": [
+          {
+            "Name": "minecraft:grass"
+          },
+          {
+            "Name": "minecraft:fern"
+          }
+        ],
+        "505,64,-2003": [
+          {
+            "Name": "minecraft:air"
+          },
+          {
+            "Name": "minecraft:grass"
+          }
+        ],
+        "506,64,-2010": [
+          {
+            "Name": "minecraft:fern"
+          },
+          {
+            "Name": "minecraft:grass"
+          }
+        ],
+        "506,64,-2008": [
+          {
+            "Name": "minecraft:air"
+          },
+          {
+            "Name": "minecraft:fern"
+          }
+        ],
+        "506,64,-2005": [
+          {
+            "Name": "minecraft:fern"
+          },
+          {
+            "Name": "minecraft:air"
+          }
+        ],
+        "506,64,-2004": [
+          {
+            "Name": "minecraft:air"
+          },
+          {
+            "Name": "minecraft:fern"
+          }
+        ],
+        "506,64,-2002": [
+          {
+            "Name": "minecraft:air"
+          },
+          {
+            "Name": "minecraft:grass"
+          }
+        ],
+        "507,73,-2016": [
+          {
+            "Properties": {
+              "waterlogged": "false",
+              "distance": "3",
+              "persistent": "false"
+            },
+            "Name": "minecraft:spruce_leaves"
+          },
+          {
+            "Name": "minecraft:air"
+          }
+        ],
+        "507,64,-2005": [
+          {
+            "Name": "minecraft:fern"
+          },
+          {
+            "Name": "minecraft:air"
+          }
+        ],
+        "507,64,-2003": [
+          {
+            "Name": "minecraft:fern"
+          },
+          {
+            "Name": "minecraft:air"
+          }
+        ],
+        "508,73,-2016": [
+          {
+            "Properties": {
+              "waterlogged": "false",
+              "distance": "2",
+              "persistent": "false"
+            },
+            "Name": "minecraft:spruce_leaves"
+          },
+          {
+            "Name": "minecraft:air"
+          }
+        ],
+        "508,73,-2015": [
+          {
+            "Properties": {
+              "waterlogged": "false",
+              "distance": "3",
+              "persistent": "false"
+            },
+            "Name": "minecraft:spruce_leaves"
+          },
+          {
+            "Name": "minecraft:air"
+          }
+        ],
+        "508,64,-2006": [
+          {
+            "Name": "minecraft:fern"
+          },
+          {
+            "Name": "minecraft:air"
+          }
+        ],
+        "508,64,-2004": [
+          {
+            "Name": "minecraft:air"
+          },
+          {
+            "Name": "minecraft:fern"
+          }
+        ],
+        "509,72,-2016": [
+          {
+            "Properties": {
+              "waterlogged": "false",
+              "distance": "1",
+              "persistent": "false"
+            },
+            "Name": "minecraft:spruce_leaves"
+          },
+          {
+            "Name": "minecraft:air"
+          }
+        ],
+        "509,73,-2016": [
+          {
+            "Properties": {
+              "waterlogged": "false",
+              "distance": "1",
+              "persistent": "false"
+            },
+            "Name": "minecraft:spruce_leaves"
+          },
+          {
+            "Name": "minecraft:air"
+          }
+        ],
+        "509,74,-2016": [
+          {
+            "Properties": {
+              "waterlogged": "false",
+              "distance": "2",
+              "persistent": "false"
+            },
+            "Name": "minecraft:spruce_leaves"
+          },
+          {
+            "Name": "minecraft:air"
+          }
+        ],
+        "509,73,-2015": [
+          {
+            "Properties": {
+              "waterlogged": "false",
+              "distance": "2",
+              "persistent": "false"
+            },
+            "Name": "minecraft:spruce_leaves"
+          },
+          {
+            "Name": "minecraft:air"
+          }
+        ],
+        "509,64,-2009": [
+          {
+            "Name": "minecraft:fern"
+          },
+          {
+            "Name": "minecraft:air"
+          }
+        ],
+        "509,64,-2008": [
+          {
+            "Name": "minecraft:air"
+          },
+          {
+            "Name": "minecraft:fern"
+          }
+        ],
+        "509,64,-2004": [
+          {
+            "Name": "minecraft:air"
+          },
+          {
+            "Name": "minecraft:fern"
+          }
+        ],
+        "509,64,-2002": [
+          {
+            "Name": "minecraft:air"
+          },
+          {
+            "Name": "minecraft:fern"
+          }
+        ],
+        "510,73,-2016": [
+          {
+            "Properties": {
+              "waterlogged": "false",
+              "distance": "2",
+              "persistent": "false"
+            },
+            "Name": "minecraft:spruce_leaves"
+          },
+          {
+            "Name": "minecraft:air"
+          }
+        ],
+        "510,73,-2015": [
+          {
+            "Properties": {
+              "waterlogged": "false",
+              "distance": "3",
+              "persistent": "false"
+            },
+            "Name": "minecraft:spruce_leaves"
+          },
+          {
+            "Name": "minecraft:air"
+          }
+        ],
+        "510,64,-2010": [
+          {
+            "Name": "minecraft:air"
+          },
+          {
+            "Name": "minecraft:fern"
+          }
+        ],
+        "510,64,-2009": [
+          {
+            "Name": "minecraft:air"
+          },
+          {
+            "Name": "minecraft:fern"
+          }
+        ],
+        "510,64,-2005": [
+          {
+            "Name": "minecraft:air"
+          },
+          {
+            "Name": "minecraft:fern"
+          }
+        ],
+        "510,64,-2004": [
+          {
+            "Name": "minecraft:air"
+          },
+          {
+            "Name": "minecraft:fern"
+          }
+        ],
+        "510,64,-2001": [
+          {
+            "Name": "minecraft:air"
+          },
+          {
+            "Name": "minecraft:grass"
+          }
+        ],
+        "511,73,-2016": [
+          {
+            "Properties": {
+              "waterlogged": "false",
+              "distance": "2",
+              "persistent": "false"
+            },
+            "Name": "minecraft:spruce_leaves"
+          },
+          {
+            "Name": "minecraft:air"
+          }
+        ],
+        "511,64,-2015": [
+          {
+            "Name": "minecraft:grass"
+          },
+          {
+            "Name": "minecraft:brown_mushroom"
+          }
+        ],
+        "511,64,-2006": [
+          {
+            "Name": "minecraft:air"
+          },
+          {
+            "Name": "minecraft:fern"
+          }
+        ],
+        "511,64,-2005": [
+          {
+            "Name": "minecraft:air"
+          },
+          {
+            "Name": "minecraft:fern"
+          }
+        ]
+      }
+    },
+    "B": {
+      "all_15_air_before": true,
+      "external_count": 70,
+      "external_typed_delta": {
+        "496,65,-2008": [
+          {
+            "Name": "minecraft:air"
+          },
+          {
+            "Name": "minecraft:fern"
+          }
+        ],
+        "496,65,-2005": [
+          {
+            "Name": "minecraft:grass"
+          },
+          {
+            "Name": "minecraft:fern"
+          }
+        ],
+        "496,65,-2004": [
+          {
+            "Name": "minecraft:air"
+          },
+          {
+            "Name": "minecraft:fern"
+          }
+        ],
+        "496,65,-2001": [
+          {
+            "Name": "minecraft:fern"
+          },
+          {
+            "Name": "minecraft:air"
+          }
+        ],
+        "497,65,-2008": [
+          {
+            "Name": "minecraft:air"
+          },
+          {
+            "Name": "minecraft:fern"
+          }
+        ],
+        "498,64,-2016": [
+          {
+            "Name": "minecraft:air"
+          },
+          {
+            "Name": "minecraft:grass"
+          }
+        ],
+        "498,64,-2014": [
+          {
+            "Name": "minecraft:fern"
+          },
+          {
+            "Name": "minecraft:air"
+          }
+        ],
+        "498,65,-2007": [
+          {
+            "Name": "minecraft:air"
+          },
+          {
+            "Name": "minecraft:grass"
+          }
+        ],
+        "499,65,-2009": [
+          {
+            "Name": "minecraft:fern"
+          },
+          {
+            "Name": "minecraft:air"
+          }
+        ],
+        "500,65,-2004": [
+          {
+            "Name": "minecraft:fern"
+          },
+          {
+            "Name": "minecraft:air"
+          }
+        ],
+        "501,64,-2003": [
+          {
+            "Name": "minecraft:air"
+          },
+          {
+            "Name": "minecraft:fern"
+          }
+        ],
+        "501,65,-2002": [
+          {
+            "Name": "minecraft:air"
+          },
+          {
+            "Name": "minecraft:fern"
+          }
+        ],
+        "503,64,-2014": [
+          {
+            "Name": "minecraft:fern"
+          },
+          {
+            "Name": "minecraft:air"
+          }
+        ],
+        "503,64,-2012": [
+          {
+            "Name": "minecraft:grass"
+          },
+          {
+            "Name": "minecraft:air"
+          }
+        ],
+        "503,64,-2011": [
+          {
+            "Name": "minecraft:fern"
+          },
+          {
+            "Name": "minecraft:air"
+          }
+        ],
+        "503,64,-2009": [
+          {
+            "Name": "minecraft:air"
+          },
+          {
+            "Name": "minecraft:fern"
+          }
+        ],
+        "504,64,-2014": [
+          {
+            "Name": "minecraft:air"
+          },
+          {
+            "Name": "minecraft:fern"
+          }
+        ],
+        "504,64,-2011": [
+          {
+            "Name": "minecraft:air"
+          },
+          {
+            "Name": "minecraft:fern"
+          }
+        ],
+        "504,64,-2008": [
+          {
+            "Name": "minecraft:air"
+          },
+          {
+            "Name": "minecraft:fern"
+          }
+        ],
+        "504,64,-2005": [
+          {
+            "Name": "minecraft:air"
+          },
+          {
+            "Name": "minecraft:fern"
+          }
+        ],
+        "504,64,-2004": [
+          {
+            "Name": "minecraft:air"
+          },
+          {
+            "Name": "minecraft:fern"
+          }
+        ],
+        "504,64,-2003": [
+          {
+            "Name": "minecraft:fern"
+          },
+          {
+            "Name": "minecraft:air"
+          }
+        ],
+        "504,64,-2001": [
+          {
+            "Name": "minecraft:air"
+          },
+          {
+            "Name": "minecraft:grass"
+          }
+        ],
+        "505,64,-2014": [
+          {
+            "Name": "minecraft:grass"
+          },
+          {
+            "Name": "minecraft:fern"
+          }
+        ],
+        "505,64,-2005": [
+          {
+            "Name": "minecraft:air"
+          },
+          {
+            "Name": "minecraft:fern"
+          }
+        ],
+        "505,64,-2003": [
+          {
+            "Name": "minecraft:air"
+          },
+          {
+            "Name": "minecraft:grass"
+          }
+        ],
+        "506,64,-2010": [
+          {
+            "Name": "minecraft:fern"
+          },
+          {
+            "Name": "minecraft:grass"
+          }
+        ],
+        "506,64,-2008": [
+          {
+            "Name": "minecraft:air"
+          },
+          {
+            "Name": "minecraft:fern"
+          }
+        ],
+        "506,64,-2005": [
+          {
+            "Name": "minecraft:fern"
+          },
+          {
+            "Name": "minecraft:air"
+          }
+        ],
+        "506,64,-2004": [
+          {
+            "Name": "minecraft:air"
+          },
+          {
+            "Name": "minecraft:fern"
+          }
+        ],
+        "506,64,-2002": [
+          {
+            "Name": "minecraft:air"
+          },
+          {
+            "Name": "minecraft:grass"
+          }
+        ],
+        "507,73,-2016": [
+          {
+            "Properties": {
+              "waterlogged": "false",
+              "distance": "3",
+              "persistent": "false"
+            },
+            "Name": "minecraft:spruce_leaves"
+          },
+          {
+            "Name": "minecraft:air"
+          }
+        ],
+        "507,64,-2005": [
+          {
+            "Name": "minecraft:fern"
+          },
+          {
+            "Name": "minecraft:air"
+          }
+        ],
+        "507,64,-2003": [
+          {
+            "Name": "minecraft:fern"
+          },
+          {
+            "Name": "minecraft:air"
+          }
+        ],
+        "507,64,-2001": [
+          {
+            "Name": "minecraft:air"
+          },
+          {
+            "Name": "minecraft:fern"
+          }
+        ],
+        "508,73,-2016": [
+          {
+            "Properties": {
+              "waterlogged": "false",
+              "distance": "2",
+              "persistent": "false"
+            },
+            "Name": "minecraft:spruce_leaves"
+          },
+          {
+            "Name": "minecraft:air"
+          }
+        ],
+        "508,73,-2015": [
+          {
+            "Properties": {
+              "waterlogged": "false",
+              "distance": "3",
+              "persistent": "false"
+            },
+            "Name": "minecraft:spruce_leaves"
+          },
+          {
+            "Name": "minecraft:air"
+          }
+        ],
+        "508,64,-2006": [
+          {
+            "Name": "minecraft:fern"
+          },
+          {
+            "Name": "minecraft:air"
+          }
+        ],
+        "508,64,-2004": [
+          {
+            "Name": "minecraft:air"
+          },
+          {
+            "Name": "minecraft:fern"
+          }
+        ],
+        "509,72,-2016": [
+          {
+            "Properties": {
+              "waterlogged": "false",
+              "distance": "1",
+              "persistent": "false"
+            },
+            "Name": "minecraft:spruce_leaves"
+          },
+          {
+            "Name": "minecraft:air"
+          }
+        ],
+        "509,73,-2016": [
+          {
+            "Properties": {
+              "waterlogged": "false",
+              "distance": "1",
+              "persistent": "false"
+            },
+            "Name": "minecraft:spruce_leaves"
+          },
+          {
+            "Name": "minecraft:air"
+          }
+        ],
+        "509,74,-2016": [
+          {
+            "Properties": {
+              "waterlogged": "false",
+              "distance": "2",
+              "persistent": "false"
+            },
+            "Name": "minecraft:spruce_leaves"
+          },
+          {
+            "Name": "minecraft:air"
+          }
+        ],
+        "509,73,-2015": [
+          {
+            "Properties": {
+              "waterlogged": "false",
+              "distance": "2",
+              "persistent": "false"
+            },
+            "Name": "minecraft:spruce_leaves"
+          },
+          {
+            "Name": "minecraft:air"
+          }
+        ],
+        "509,64,-2008": [
+          {
+            "Name": "minecraft:air"
+          },
+          {
+            "Name": "minecraft:fern"
+          }
+        ],
+        "509,64,-2004": [
+          {
+            "Name": "minecraft:air"
+          },
+          {
+            "Name": "minecraft:fern"
+          }
+        ],
+        "509,64,-2003": [
+          {
+            "Name": "minecraft:air"
+          },
+          {
+            "Name": "minecraft:fern"
+          }
+        ],
+        "509,64,-2002": [
+          {
+            "Name": "minecraft:air"
+          },
+          {
+            "Name": "minecraft:fern"
+          }
+        ],
+        "510,73,-2016": [
+          {
+            "Properties": {
+              "waterlogged": "false",
+              "distance": "2",
+              "persistent": "false"
+            },
+            "Name": "minecraft:spruce_leaves"
+          },
+          {
+            "Name": "minecraft:air"
+          }
+        ],
+        "510,73,-2015": [
+          {
+            "Properties": {
+              "waterlogged": "false",
+              "distance": "3",
+              "persistent": "false"
+            },
+            "Name": "minecraft:spruce_leaves"
+          },
+          {
+            "Name": "minecraft:air"
+          }
+        ],
+        "510,64,-2010": [
+          {
+            "Name": "minecraft:air"
+          },
+          {
+            "Name": "minecraft:fern"
+          }
+        ],
+        "510,64,-2009": [
+          {
+            "Name": "minecraft:air"
+          },
+          {
+            "Name": "minecraft:fern"
+          }
+        ],
+        "510,64,-2005": [
+          {
+            "Name": "minecraft:air"
+          },
+          {
+            "Name": "minecraft:fern"
+          }
+        ],
+        "510,64,-2004": [
+          {
+            "Name": "minecraft:air"
+          },
+          {
+            "Name": "minecraft:fern"
+          }
+        ],
+        "510,64,-2003": [
+          {
+            "Name": "minecraft:air"
+          },
+          {
+            "Name": "minecraft:fern"
+          }
+        ],
+        "510,64,-2001": [
+          {
+            "Name": "minecraft:air"
+          },
+          {
+            "Name": "minecraft:grass"
+          }
+        ],
+        "511,73,-2016": [
+          {
+            "Properties": {
+              "waterlogged": "false",
+              "distance": "2",
+              "persistent": "false"
+            },
+            "Name": "minecraft:spruce_leaves"
+          },
+          {
+            "Name": "minecraft:air"
+          }
+        ],
+        "511,64,-2015": [
+          {
+            "Name": "minecraft:grass"
+          },
+          {
+            "Name": "minecraft:brown_mushroom"
+          }
+        ],
+        "511,67,-2015": [
+          {
+            "Name": "minecraft:air"
+          },
+          {
+            "Properties": {
+              "waterlogged": "false",
+              "distance": "3",
+              "persistent": "false"
+            },
+            "Name": "minecraft:spruce_leaves"
+          }
+        ],
+        "511,67,-2014": [
+          {
+            "Name": "minecraft:air"
+          },
+          {
+            "Properties": {
+              "waterlogged": "false",
+              "distance": "2",
+              "persistent": "false"
+            },
+            "Name": "minecraft:spruce_leaves"
+          }
+        ],
+        "511,67,-2013": [
+          {
+            "Name": "minecraft:air"
+          },
+          {
+            "Properties": {
+              "waterlogged": "false",
+              "distance": "3",
+              "persistent": "false"
+            },
+            "Name": "minecraft:spruce_leaves"
+          }
+        ],
+        "511,66,-2007": [
+          {
+            "Properties": {
+              "waterlogged": "false",
+              "distance": "2",
+              "persistent": "false"
+            },
+            "Name": "minecraft:spruce_leaves"
+          },
+          {
+            "Name": "minecraft:air"
+          }
+        ],
+        "511,68,-2007": [
+          {
+            "Properties": {
+              "waterlogged": "false",
+              "distance": "2",
+              "persistent": "false"
+            },
+            "Name": "minecraft:spruce_leaves"
+          },
+          {
+            "Name": "minecraft:air"
+          }
+        ],
+        "511,64,-2006": [
+          {
+            "Name": "minecraft:air"
+          },
+          {
+            "Name": "minecraft:fern"
+          }
+        ],
+        "511,66,-2006": [
+          {
+            "Properties": {
+              "waterlogged": "false",
+              "distance": "3",
+              "persistent": "false"
+            },
+            "Name": "minecraft:spruce_leaves"
+          },
+          {
+            "Name": "minecraft:air"
+          }
+        ],
+        "511,68,-2006": [
+          {
+            "Properties": {
+              "waterlogged": "false",
+              "distance": "3",
+              "persistent": "false"
+            },
+            "Name": "minecraft:spruce_leaves"
+          },
+          {
+            "Name": "minecraft:air"
+          }
+        ],
+        "511,64,-2005": [
+          {
+            "Name": "minecraft:air"
+          },
+          {
+            "Name": "minecraft:fern"
+          }
+        ],
+        "511,64,-2004": [
+          {
+            "Name": "minecraft:fern"
+          },
+          {
+            "Name": "minecraft:air"
+          }
+        ],
+        "511,66,-2003": [
+          {
+            "Name": "minecraft:air"
+          },
+          {
+            "Properties": {
+              "waterlogged": "false",
+              "distance": "3",
+              "persistent": "false"
+            },
+            "Name": "minecraft:spruce_leaves"
+          }
+        ],
+        "511,66,-2002": [
+          {
+            "Name": "minecraft:air"
+          },
+          {
+            "Properties": {
+              "waterlogged": "false",
+              "distance": "2",
+              "persistent": "false"
+            },
+            "Name": "minecraft:spruce_leaves"
+          }
+        ],
+        "511,66,-2001": [
+          {
+            "Name": "minecraft:air"
+          },
+          {
+            "Properties": {
+              "waterlogged": "false",
+              "distance": "3",
+              "persistent": "false"
+            },
+            "Name": "minecraft:spruce_leaves"
+          }
+        ]
+      }
+    }
+  }
+}

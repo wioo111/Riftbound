@@ -1,0 +1,107 @@
+{
+  "results": {
+    "A": {
+      "full_30_candidates": [],
+      "low_15_candidates": [
+        [
+          505,
+          64,
+          -2010,
+          2,
+          {
+            "502,64,-2008": "minecraft:oak_log",
+            "502,65,-2008": "minecraft:oak_log",
+            "502,65,-2009": "minecraft:shroomlight",
+            "502,66,-2008": "minecraft:azalea_leaves",
+            "502,66,-2009": "minecraft:azalea_leaves",
+            "505,64,-2013": "minecraft:oak_log",
+            "505,65,-2012": "minecraft:shroomlight",
+            "505,65,-2013": "minecraft:oak_log",
+            "505,66,-2012": "minecraft:azalea_leaves",
+            "505,66,-2013": "minecraft:azalea_leaves",
+            "508,64,-2007": "minecraft:oak_log",
+            "508,65,-2007": "minecraft:oak_log",
+            "508,65,-2008": "minecraft:shroomlight",
+            "508,66,-2007": "minecraft:azalea_leaves",
+            "508,66,-2008": "minecraft:azalea_leaves"
+          }
+        ],
+        [
+          502,
+          64,
+          -2010,
+          1,
+          {
+            "499,64,-2010": "minecraft:oak_log",
+            "499,65,-2010": "minecraft:oak_log",
+            "499,66,-2010": "minecraft:azalea_leaves",
+            "500,65,-2010": "minecraft:shroomlight",
+            "500,66,-2010": "minecraft:azalea_leaves",
+            "503,65,-2007": "minecraft:shroomlight",
+            "503,66,-2007": "minecraft:azalea_leaves",
+            "504,64,-2007": "minecraft:oak_log",
+            "504,65,-2007": "minecraft:oak_log",
+            "504,65,-2013": "minecraft:shroomlight",
+            "504,66,-2007": "minecraft:azalea_leaves",
+            "504,66,-2013": "minecraft:azalea_leaves",
+            "505,64,-2013": "minecraft:oak_log",
+            "505,65,-2013": "minecraft:oak_log",
+            "505,66,-2013": "minecraft:azalea_leaves"
+          }
+        ]
+      ]
+    },
+    "B": {
+      "full_30_candidates": [],
+      "low_15_candidates": [
+        [
+          505,
+          64,
+          -2010,
+          2,
+          {
+            "502,64,-2008": "minecraft:oak_log",
+            "502,65,-2008": "minecraft:oak_log",
+            "502,65,-2009": "minecraft:shroomlight",
+            "502,66,-2008": "minecraft:azalea_leaves",
+            "502,66,-2009": "minecraft:azalea_leaves",
+            "505,64,-2013": "minecraft:oak_log",
+            "505,65,-2012": "minecraft:shroomlight",
+            "505,65,-2013": "minecraft:oak_log",
+            "505,66,-2012": "minecraft:azalea_leaves",
+            "505,66,-2013": "minecraft:azalea_leaves",
+            "508,64,-2007": "minecraft:oak_log",
+            "508,65,-2007": "minecraft:oak_log",
+            "508,65,-2008": "minecraft:shroomlight",
+            "508,66,-2007": "minecraft:azalea_leaves",
+            "508,66,-2008": "minecraft:azalea_leaves"
+          }
+        ],
+        [
+          502,
+          64,
+          -2010,
+          1,
+          {
+            "499,64,-2010": "minecraft:oak_log",
+            "499,65,-2010": "minecraft:oak_log",
+            "499,66,-2010": "minecraft:azalea_leaves",
+            "500,65,-2010": "minecraft:shroomlight",
+            "500,66,-2010": "minecraft:azalea_leaves",
+            "503,65,-2007": "minecraft:shroomlight",
+            "503,66,-2007": "minecraft:azalea_leaves",
+            "504,64,-2007": "minecraft:oak_log",
+            "504,65,-2007": "minecraft:oak_log",
+            "504,65,-2013": "minecraft:shroomlight",
+            "504,66,-2007": "minecraft:azalea_leaves",
+            "504,66,-2013": "minecraft:azalea_leaves",
+            "505,64,-2013": "minecraft:oak_log",
+            "505,65,-2013": "minecraft:oak_log",
+            "505,66,-2013": "minecraft:azalea_leaves"
+          }
+        ]
+      ]
+    }
+  },
+  "scope": "static and two authentic player-generated frozen FULL cold worlds; not new production runtime proof"
+}

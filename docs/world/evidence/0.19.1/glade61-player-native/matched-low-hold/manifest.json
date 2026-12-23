@@ -1,0 +1,19 @@
+{
+  "A": "/workspace/scratch/8b668d397669/qa-integrated-20261223/offline-58ef0b26-full/riftstrata-0.19.1-candidate-complete.jar",
+  "A_sha": "07a71bb5f3f1050e5a4b13d45b7ff35d4d509ad5ee8cc9c5f0f6d177459e8b56",
+  "B": "/workspace/scratch/8b668d397669/qa-glade61-player/PRIVATE-58ef-Glade-B.jar",
+  "B_sha": "f120f662bc5c7d6aeb437fb724b8a2b93738b0c442ba4e8e0e559120780c072f",
+  "stable_entries": 143,
+  "replaced": [
+    "dev/riftstrata/world/landforms/FluorescentGlade.class",
+    "dev/riftstrata/world/landforms/FluorescentGladePlan.class"
+  ],
+  "added": [
+    "dev/riftstrata/world/landforms/FluorescentGlade$Placement.class",
+    "dev/riftstrata/world/landforms/FluorescentGladePlan$Site.class"
+  ],
+  "source_patch_sha": "db6799c66d799662f6e68db631acd78f82ced9432ff9dbe536b9f9e7cb8270c5",
+  "C": "/workspace/scratch/8b668d397669/qa-glade61-player/low-profile/PRIVATE-58ef-Glade-Low.jar",
+  "C_sha": "08e333f7c214b904d34cfe349971e37ff5135a915a02b0aef48b2ae9070ee200",
+  "low_source_patch_sha": "4c234ffca3f43866b82c1ec756d677d7659b9b38a60522c39e099046f27e6903"
+}

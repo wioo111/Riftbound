@@ -1,0 +1,108 @@
+--- a/src/main/java/dev/riftstrata/world/landforms/FluorescentGlade.java
++++ b/src/main/java/dev/riftstrata/world/landforms/FluorescentGlade.java
+@@ -28,17 +28,12 @@
+         if(!FluorescentGladePlan.fresh(chunk.isUpgrading(),!chunk.getAllStarts().isEmpty(),
+                 !chunk.getAllReferences().isEmpty())) return false;
+         // The original heightmap/RNG position remains the first choice when admissible.
+-        // At most four rotations per site, up to five in-chunk sites. Never retry after a write.
+-        var chosen=FluorescentGladePlan.firstSite(p.getX(),p.getZ(),center.x,center.z,(x,z)->{
+-            var trial=x==p.getX() && z==p.getZ() ? p
+-                : new BlockPos(x,level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,x,z),z);
+-            if(trial.getY()-1 < level.getMinBuildHeight() || trial.getY()+4 >= level.getMaxBuildHeight()) return null;
+-            for(int turn=0;turn<4;turn++)
+-                if(ready(level,trial,turn)) return new Placement(trial,turn);
+-            return null;
+-        });
++        // At most four rotations per site, up to five in-chunk sites, for each of two fixed profiles.
++        // Preserve every full-height success, irrespective of which fallback centre it uses.
++        var full=pick(level,p,center.x,center.z,false);
++        final var chosen=full!=null?full:pick(level,p,center.x,center.z,true);
+         if(chosen==null) return false;
+-        return FluorescentGladePlan.visits((x,y,z,k)->{
++        return FluorescentGladePlan.visits(chosen.low(),(x,y,z,k)->{
+             var block=switch(k) {
+                 case LOG -> Blocks.OAK_LOG.defaultBlockState();
+                 case LIGHT -> Blocks.SHROOMLIGHT.defaultBlockState();
+@@ -47,21 +42,32 @@
+             return level.setBlock(at(chosen.origin(),x,y,z,chosen.turn()),block,2);
+         });
+     }
+-    private record Placement(BlockPos origin,int turn) {}
++    private record Placement(BlockPos origin,int turn,boolean low) {}
++
++    private static Placement pick(WorldGenRegion level,BlockPos p,int cx,int cz,boolean low) {
++        return FluorescentGladePlan.firstSite(p.getX(),p.getZ(),cx,cz,(x,z)->{
++            var trial=x==p.getX() && z==p.getZ() ? p
++                : new BlockPos(x,level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,x,z),z);
++            if(trial.getY()-1 < level.getMinBuildHeight() || trial.getY()+(low?2:4) >= level.getMaxBuildHeight()) return null;
++            for(int turn=0;turn<4;turn++)
++                if(ready(level,trial,turn,low)) return new Placement(trial,turn,low);
++            return null;
++        });
++    }
+ 
+     private static BlockPos at(BlockPos p,int x,int y,int z,int turn){
+         return p.offset(FluorescentGladePlan.rotX(x,z,turn),y,FluorescentGladePlan.rotZ(x,z,turn));
+     }
+ 
+-    private static boolean ready(WorldGenRegion level,BlockPos p,int turn){
++    private static boolean ready(WorldGenRegion level,BlockPos p,int turn,boolean low){
+         // Keep all six legacy habitat checks, the walk strip and every write in the same frame.
+         if (!habitat(level,p) || !habitat(level,at(p,-4,0,0,turn)) || !habitat(level,at(p,4,0,1,turn))
+                 || !habitat(level,at(p,-3,0,-3,turn)) || !habitat(level,at(p,3,0,-2,turn))
+                 || !habitat(level,at(p,0,0,3,turn))) return false;
+         if (!FluorescentGladePlan.ready((x,y,z)->soil(level,at(p,x,y,z,turn)),
+-                (x,y,z)->dry(level,at(p,x,y,z,turn)))) return false;
++                (x,y,z)->dry(level,at(p,x,y,z,turn)),low)) return false;
+         // Reject all unwritable destinations before writing a single decorative block.
+-        return FluorescentGladePlan.visits((x,y,z,k)->level.ensureCanWrite(at(p,x,y,z,turn)));
++        return FluorescentGladePlan.visits(low,(x,y,z,k)->level.ensureCanWrite(at(p,x,y,z,turn)));
+     }
+ 
+     private static boolean habitat(WorldGenRegion level,BlockPos p) {
+--- a/src/main/java/dev/riftstrata/world/landforms/FluorescentGladePlan.java
++++ b/src/main/java/dev/riftstrata/world/landforms/FluorescentGladePlan.java
+@@ -43,9 +43,16 @@
+     static boolean fresh(boolean upgrading,boolean starts,boolean references) {
+         return !upgrading && !starts && !references;
+     }
+-    static Part part(int x,int y,int z) {
++    static Part part(int x,int y,int z) { return part(x,y,z,false); }
++    private static Part part(int x,int y,int z,boolean low) {
+         for (int[] root:SHRUBS) {
+             int u=x-root[0], v=z-root[1], face=root[2];
++            if(low) {
++                if(u==0 && v==0 && y>=0 && y<=1) return Part.LOG;
++                if(u==0 && v==face && y==1) return Part.LIGHT;
++                if(u==0 && (v==0 || v==face) && y==2) return Part.LEAVES;
++                continue;
++            }
+             if(u==0 && v==0 && y>=0 && y<=2) return Part.LOG;
+             if(u==0 && v==face && y==1) return Part.LIGHT;
+             if(y==3 && Math.abs(u)+Math.abs(v)<=1
+@@ -53,7 +60,8 @@
+         }
+         return null;
+     }
+-    static boolean ready(Cell footing,Cell dryAir) {
++    static boolean ready(Cell footing,Cell dryAir) { return ready(footing,dryAir,false); }
++    static boolean ready(Cell footing,Cell dryAir,boolean low) {
+         // Walkable orthogonal connectivity in the original fixed 9x2 strip.
+         // Each row may switch sides only where both adjacent cells are safe.
+         int reached=3;
+@@ -67,11 +75,12 @@
+             if(safe==3)reached=3;
+         }
+         for(int[] p:SHRUBS) if(!footing.test(p[0],-1,p[1])) return false;
+-        return visits((x,y,z,k) -> dryAir.test(x,y,z));
++        return visits(low,(x,y,z,k) -> dryAir.test(x,y,z));
+     }
+-    static boolean visits(Write write) {
++    static boolean visits(Write write) { return visits(false,write); }
++    static boolean visits(boolean low,Write write) {
+         for(int x=-4; x<=4; x++) for(int z=-4; z<=4; z++) for(int y=0; y<=4; y++) {
+-            Part p=part(x,y,z);
++            Part p=part(x,y,z,low);
+             if(p!=null && !write.put(x,y,z,p)) return false;
+         }
+         return true;
