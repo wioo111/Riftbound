@@ -1,0 +1,264 @@
+2026-12-23 01:04:26,589 main WARN Advanced terminal features are not available in this environment
+[01:04:26] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeserver, --fml.forgeVersion, 47.3.0, --fml.mcVersion, 1.20.1, --fml.forgeGroup, net.minecraftforge, --fml.mcpVersion, 20230612.114412, nogui]
+[01:04:26] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher 10.0.9+10.0.9+main.dcd20f30 starting: java version 17.0.21.1 by Eclipse Adoptium; OS Linux arch amd64 version 6.18.64
+[01:04:26] [main/WARN] [ne.mi.fm.lo.FMLConfig/CORE]: Configuration file /workspace/scratch/8b668d397669/qa-wildlife-20261223/wild255-negative-v2/runtime-20261223-010422/config/fml.toml is not correct. Correcting
+[01:04:26] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowSkipGLVersions] was corrected from null to []
+[01:04:26] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowSquir] was corrected from null to false
+[01:04:26] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowShowCPU] was corrected from null to false
+[01:04:26] [main/INFO] [ne.mi.fm.lo.ImmediateWindowHandler/]: ImmediateWindowProvider not loading because launch target is forgeserver
+[01:04:27] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.5 Source=union:/workspace/scratch/8b668d397669/qa-wildlife-20261223/wild255-negative-v2/runtime-20261223-010422/libraries/org/spongepowered/mixin/0.8.5/mixin-0.8.5.jar%2365!/ Service=ModLauncher Env=SERVER
+[01:04:27] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /workspace/scratch/8b668d397669/qa-wildlife-20261223/wild255-negative-v2/runtime-20261223-010422/libraries/net/minecraftforge/fmlcore/1.20.1-47.3.0/fmlcore-1.20.1-47.3.0.jar is missing mods.toml file
+[01:04:27] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /workspace/scratch/8b668d397669/qa-wildlife-20261223/wild255-negative-v2/runtime-20261223-010422/libraries/net/minecraftforge/javafmllanguage/1.20.1-47.3.0/javafmllanguage-1.20.1-47.3.0.jar is missing mods.toml file
+[01:04:27] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /workspace/scratch/8b668d397669/qa-wildlife-20261223/wild255-negative-v2/runtime-20261223-010422/libraries/net/minecraftforge/lowcodelanguage/1.20.1-47.3.0/lowcodelanguage-1.20.1-47.3.0.jar is missing mods.toml file
+[01:04:27] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /workspace/scratch/8b668d397669/qa-wildlife-20261223/wild255-negative-v2/runtime-20261223-010422/libraries/net/minecraftforge/mclanguage/1.20.1-47.3.0/mclanguage-1.20.1-47.3.0.jar is missing mods.toml file
+[01:04:27] [main/INFO] [ne.mi.fm.lo.mo.JarInJarDependencyLocator/]: Found 2 dependencies adding them to mods collection
+[01:04:29] [main/INFO] [mixin/]: Compatibility level set to JAVA_17
+[01:04:29] [main/INFO] [cp.mo.mo.LaunchServiceHandler/MODLAUNCHER]: Launching target 'forgeserver' with arguments [nogui]
+[01:04:36] [modloading-worker-0/INFO] [ne.mi.co.ForgeMod/FORGEMOD]: Forge mod loading, version 47.3.0, for MC 1.20.1 with MCP 20230612.114412
+[01:04:36] [modloading-worker-0/INFO] [ne.mi.co.MinecraftForge/FORGE]: MinecraftForge v47.3.0 Initialized
+[01:04:38] [Forge Version Check/INFO] [ne.mi.fm.VersionChecker/]: [forge] Starting version check at https://files.minecraftforge.net/net/minecraftforge/forge/promotions_slim.json
+[01:04:38] [Forge Version Check/WARN] [ne.mi.fm.VersionChecker/]: Failed to process update information
+java.net.ConnectException: null
+	at jdk.internal.net.http.HttpClientImpl.send(HttpClientImpl.java:900) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientFacade.send(HttpClientFacade.java:133) ~[java.net.http:?] {}
+	at net.minecraftforge.fml.VersionChecker$1.openUrlString(VersionChecker.java:139) ~[fmlcore-1.20.1-47.3.0.jar%23106!/:?] {}
+	at net.minecraftforge.fml.VersionChecker$1.process(VersionChecker.java:177) ~[fmlcore-1.20.1-47.3.0.jar%23106!/:?] {}
+	at java.lang.Iterable.forEach(Iterable.java:75) ~[?:?] {}
+	at net.minecraftforge.fml.VersionChecker$1.run(VersionChecker.java:114) ~[fmlcore-1.20.1-47.3.0.jar%23106!/:?] {}
+Caused by: java.net.ConnectException
+	at jdk.internal.net.http.common.Utils.toConnectException(Utils.java:1107) ~[java.net.http:?] {}
+	at jdk.internal.net.http.PlainHttpConnection.connectAsync(PlainHttpConnection.java:203) ~[java.net.http:?] {}
+	at jdk.internal.net.http.AsyncSSLConnection.connectAsync(AsyncSSLConnection.java:56) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Http2Connection.createAsync(Http2Connection.java:450) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Http2ClientImpl.getConnectionFor(Http2ClientImpl.java:133) ~[java.net.http:?] {}
+	at jdk.internal.net.http.ExchangeImpl.get(ExchangeImpl.java:98) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.establishExchange(Exchange.java:374) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsyncImpl0(Exchange.java:567) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsyncImpl(Exchange.java:411) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsync(Exchange.java:403) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsyncImpl(MultiExchange.java:431) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.lambda$responseAsyncImpl$7(MultiExchange.java:473) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture.uniHandle(CompletableFuture.java:934) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.uniHandleStage(CompletableFuture.java:950) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.handle(CompletableFuture.java:2340) ~[?:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsyncImpl(MultiExchange.java:463) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.lambda$responseAsync0$2(MultiExchange.java:351) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture$UniCompose.tryFire(CompletableFuture.java:1150) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.postComplete(CompletableFuture.java:510) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1773) ~[?:?] {}
+	at jdk.internal.net.http.HttpClientImpl$DelegatingExecutor.execute(HttpClientImpl.java:174) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture.completeAsync(CompletableFuture.java:2673) ~[?:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsync(MultiExchange.java:304) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientImpl.sendAsync(HttpClientImpl.java:991) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientImpl.send(HttpClientImpl.java:878) ~[java.net.http:?] {}
+	... 5 more
+Caused by: java.nio.channels.UnresolvedAddressException
+	at sun.nio.ch.Net.checkAddress(Net.java:159) ~[?:?] {}
+	at sun.nio.ch.Net.checkAddress(Net.java:167) ~[?:?] {}
+	at sun.nio.ch.SocketChannelImpl.checkRemote(SocketChannelImpl.java:816) ~[?:?] {}
+	at sun.nio.ch.SocketChannelImpl.connect(SocketChannelImpl.java:839) ~[?:?] {}
+	at jdk.internal.net.http.PlainHttpConnection.lambda$connectAsync$0(PlainHttpConnection.java:187) ~[java.net.http:?] {}
+	at java.security.AccessController.doPrivileged(AccessController.java:569) ~[?:?] {}
+	at jdk.internal.net.http.PlainHttpConnection.connectAsync(PlainHttpConnection.java:189) ~[java.net.http:?] {}
+	at jdk.internal.net.http.AsyncSSLConnection.connectAsync(AsyncSSLConnection.java:56) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Http2Connection.createAsync(Http2Connection.java:450) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Http2ClientImpl.getConnectionFor(Http2ClientImpl.java:133) ~[java.net.http:?] {}
+	at jdk.internal.net.http.ExchangeImpl.get(ExchangeImpl.java:98) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.establishExchange(Exchange.java:374) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsyncImpl0(Exchange.java:567) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsyncImpl(Exchange.java:411) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsync(Exchange.java:403) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsyncImpl(MultiExchange.java:431) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.lambda$responseAsyncImpl$7(MultiExchange.java:473) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture.uniHandle(CompletableFuture.java:934) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.uniHandleStage(CompletableFuture.java:950) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.handle(CompletableFuture.java:2340) ~[?:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsyncImpl(MultiExchange.java:463) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.lambda$responseAsync0$2(MultiExchange.java:351) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture$UniCompose.tryFire(CompletableFuture.java:1150) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.postComplete(CompletableFuture.java:510) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1773) ~[?:?] {}
+	at jdk.internal.net.http.HttpClientImpl$DelegatingExecutor.execute(HttpClientImpl.java:174) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture.completeAsync(CompletableFuture.java:2673) ~[?:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsync(MultiExchange.java:304) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientImpl.sendAsync(HttpClientImpl.java:991) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientImpl.send(HttpClientImpl.java:878) ~[java.net.http:?] {}
+	... 5 more
+[01:04:39] [main/INFO] [mojang/YggdrasilAuthenticationService]: Environment: authHost='https://authserver.mojang.com', accountsHost='https://api.mojang.com', sessionHost='https://sessionserver.mojang.com', servicesHost='https://api.minecraftservices.com', name='PROD'
+[01:04:39] [Yggdrasil Key Fetcher/ERROR] [mojang/YggdrasilServicesKeyInfo]: Failed to request yggdrasil public key
+com.mojang.authlib.exceptions.AuthenticationUnavailableException: Cannot contact authentication server
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:119) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:91) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilServicesKeyInfo.fetch(YggdrasilServicesKeyInfo.java:94) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilServicesKeyInfo.lambda$get$1(YggdrasilServicesKeyInfo.java:81) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:539) ~[?:?] {}
+	at java.util.concurrent.FutureTask.runAndReset(FutureTask.java:305) ~[?:?] {}
+	at java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:305) ~[?:?] {}
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136) ~[?:?] {}
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635) ~[?:?] {}
+	at java.lang.Thread.run(Thread.java:840) ~[?:?] {}
+Caused by: java.net.UnknownHostException: api.minecraftservices.com
+	at sun.nio.ch.NioSocketImpl.connect(NioSocketImpl.java:572) ~[?:?] {}
+	at java.net.SocksSocketImpl.connect(SocksSocketImpl.java:351) ~[?:?] {}
+	at java.net.Socket.connect(Socket.java:633) ~[?:?] {}
+	at sun.security.ssl.SSLSocketImpl.connect(SSLSocketImpl.java:304) ~[?:?] {}
+	at sun.net.NetworkClient.doConnect(NetworkClient.java:178) ~[?:?] {}
+	at sun.net.www.http.HttpClient.openServer(HttpClient.java:541) ~[?:?] {}
+	at sun.net.www.http.HttpClient.openServer(HttpClient.java:646) ~[?:?] {}
+	at sun.net.www.protocol.https.HttpsClient.<init>(HttpsClient.java:267) ~[?:?] {}
+	at sun.net.www.protocol.https.HttpsClient.New(HttpsClient.java:381) ~[?:?] {}
+	at sun.net.www.protocol.https.AbstractDelegateHttpsURLConnection.getNewHttpClient(AbstractDelegateHttpsURLConnection.java:196) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.plainConnect0(HttpURLConnection.java:1310) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.plainConnect(HttpURLConnection.java:1151) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.connect(HttpURLConnection.java:1080) ~[?:?] {}
+	at sun.net.www.protocol.https.AbstractDelegateHttpsURLConnection.connect(AbstractDelegateHttpsURLConnection.java:181) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.getInputStream0(HttpURLConnection.java:1719) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.getInputStream(HttpURLConnection.java:1644) ~[?:?] {}
+	at sun.net.www.protocol.https.HttpsURLConnectionImpl.getInputStream(HttpsURLConnectionImpl.java:224) ~[?:?] {}
+	at com.mojang.authlib.HttpAuthenticationService.performGetRequest(HttpAuthenticationService.java:140) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:96) ~[authlib-4.0.43.jar%2375!/:?] {}
+	... 9 more
+[01:04:39] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/workspace/scratch/8b668d397669/qa-wildlife-20261223/wild255-negative-v2/runtime-20261223-010422/libraries/net/minecraft/server/1.20.1-20230612.114412/server-1.20.1-20230612.114412-srg.jar%23105!/assets/.mcassetsroot' uses unexpected schema
+[01:04:39] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/workspace/scratch/8b668d397669/qa-wildlife-20261223/wild255-negative-v2/runtime-20261223-010422/libraries/net/minecraft/server/1.20.1-20230612.114412/server-1.20.1-20230612.114412-srg.jar%23105!/data/.mcassetsroot' uses unexpected schema
+[01:04:39] [main/WARN] [minecraft/Pack]: Missing metadata in pack mod:riftwild275qa
+[01:04:39] [main/WARN] [minecraft/MinecraftServer]: Missing data pack mod:riftwild275qa
+[01:04:42] [main/INFO] [minecraft/RecipeManager]: Loaded 7 recipes
+[01:04:42] [main/INFO] [minecraft/AdvancementList]: Loaded 1421 advancements
+[01:04:43] [Server thread/INFO] [minecraft/DedicatedServer]: Starting minecraft server version 1.20.1
+[01:04:43] [Server thread/INFO] [minecraft/DedicatedServer]: Loading properties
+[01:04:43] [Server thread/INFO] [minecraft/DedicatedServer]: Default game type: SURVIVAL
+[01:04:43] [Server thread/INFO] [minecraft/MinecraftServer]: Generating keypair
+[01:04:43] [Server thread/INFO] [minecraft/DedicatedServer]: Starting Minecraft server on 127.0.0.1:25814
+[01:04:43] [Server thread/INFO] [minecraft/ServerConnectionListener]: Using epoll channel type
+[01:04:43] [Server thread/WARN] [io.ne.ut.in.MacAddressUtil/]: Failed to find a usable hardware address from the network interfaces; using random bytes: 0a:6c:0d:d3:d6:d6:b5:dc
+[01:04:44] [Server thread/WARN] [minecraft/DedicatedServer]: **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[01:04:44] [Server thread/WARN] [minecraft/DedicatedServer]: The server will make no attempt to authenticate usernames. Beware.
+[01:04:44] [Server thread/WARN] [minecraft/DedicatedServer]: While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
+[01:04:44] [Server thread/WARN] [minecraft/DedicatedServer]: To change this, set "online-mode" to "true" in the server.properties file.
+[01:04:44] [Server thread/INFO] [de.ri.wo.LocalUndergroundBiomes/]: Riftstrata local underground biome scope attached to vanilla Overworld
+[01:04:44] [Server thread/INFO] [minecraft/DedicatedServer]: Preparing level "Wild275Synthetic"
+[01:04:52] [Server thread/INFO] [minecraft/MinecraftServer]: Preparing start region for dimension minecraft:overworld
+[01:05:08] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[01:05:08] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[01:05:08] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[01:05:08] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[01:05:08] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[01:05:08] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[01:05:08] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[01:05:08] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[01:05:08] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[01:05:08] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[01:05:08] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[01:05:08] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[01:05:08] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[01:05:08] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[01:05:08] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[01:05:08] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[01:05:08] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[01:05:08] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[01:05:08] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[01:05:08] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[01:05:08] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[01:05:08] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[01:05:08] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[01:05:08] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[01:05:08] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[01:05:08] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[01:05:08] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[01:05:08] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[01:05:08] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[01:05:08] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[01:05:08] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[01:05:08] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[01:05:08] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[01:05:08] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[01:05:09] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[01:05:09] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[01:05:11] [Server thread/INFO] [minecraft/LoggerChunkProgressListener]: Time elapsed: 19253 ms
+[01:05:11] [Server thread/INFO] [minecraft/DedicatedServer]: Done (27.392s)! For help, type "help"
+[01:05:11] [LanServerPinger #1/WARN] [minecraft/LanServerPinger]: LanServerPinger: Network is unreachable
+[01:05:11] [Server thread/INFO] [ne.mi.se.pe.PermissionAPI/]: Successfully initialized permission handler forge:default_handler
+[01:05:12] [Server thread/INFO] [minecraft/PlayerList]: CorpseDogNative255[embedded] logged in with entity id 84 at (1.5, 95.0, -5.5)
+[01:05:12] [Server thread/INFO] [minecraft/MinecraftServer]: CorpseDogNative255 joined the game
+WILD275_NATIVE DOG255 START realConnectedPlayer=974e83a1-303c-4025-ad8c-caf5fb310256 difficulty=NORMAL hp=20.0 controlledNoNaturalSpawnsOrRegen=true keepInventory=false noDirectDamageTargetOrHealthWrites=true
+[01:05:13] [Server thread/INFO] [minecraft/MinecraftServer]: CorpseDogNative255 has made the advancement [Diamonds!]
+[01:05:15] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 2624ms or 52 ticks behind
+WILD275_NATIVE DOG255 CONTROLLED_INITIAL_POS=(0.5, 181.0, 0.5) noMidfightTransfer=true
+WILD275_NATIVE DOG255 CONTROLLED_DOG actualUuid=b9084c2a-292d-422e-b11f-b37bf062db7f pos=(-3.5, 181.0, 0.5) nativeAI=true attackTargetNotSet=true noAI=false dayTime=18000 speedAttr=0.29
+WILD275_NATIVE DOG255 PATH_DIAG arm=dog age=10 pos=(-3.5, 181.0, 0.5) initDistance=0.0 onGround=true noAI=false motion=(0.0, -0.0784000015258789, 0.0) horizontalCollision=false speedAttr=0.29 actualSpeed=0.0 mcWant=false mcXYZ=0.0,0.0,0.0 goal=[2:NearestAttackableTargetGoal] path=null ground=Block{minecraft:stone} feet=Block{minecraft:air} head=Block{minecraft:air} actualBoxEmpty=true aheadBoxFree=true pAttackable=true actualTarget=true LOS=true dogTick=10 pTick=130
+WILD275_NATIVE DOG255 PATH_DIAG arm=dog age=20 pos=(-3.5, 181.0, 0.5) initDistance=0.0 onGround=true noAI=false motion=(0.0, -0.0784000015258789, 0.0) horizontalCollision=false speedAttr=0.29 actualSpeed=0.0 mcWant=false mcXYZ=0.0,0.0,0.0 goal=[2:NearestAttackableTargetGoal] path=null ground=Block{minecraft:stone} feet=Block{minecraft:air} head=Block{minecraft:air} actualBoxEmpty=true aheadBoxFree=true pAttackable=true actualTarget=true LOS=true dogTick=20 pTick=140
+WILD275_NATIVE DOG255 NATIVE_TICK g=141 pHP=20.0 pTick=140 realPlayerTicks=140 dogTick=20 pPos=(0.5, 181.0, 0.5) dogPos=(-3.5, 181.0, 0.5) dist=4.0 target=974e83a1-303c-4025-ad8c-caf5fb310256 LOS=true targetPredicate=true pAttackable=true pInvuln=false pCreative=false pSpectator=false pNativeLookup=true pEntityTick=true dogEntityTick=true navigationDone=true hits=0
+WILD275_NATIVE DOG255 PATH_DIAG arm=dog age=30 pos=(-1.9024362149051357, 181.0, 0.5) initDistance=1.5975637850948643 onGround=true noAI=false motion=(0.09888606952436461, -0.0784000015258789, 0.0) horizontalCollision=false speedAttr=0.29 actualSpeed=0.29 mcWant=false mcXYZ=-1.5,181.0,0.5 goal=[2:MeleeAttackGoal, 2:NearestAttackableTargetGoal] path=next=BlockPos{x=-2, y=181, z=0} nextIndex=2 nodes=5 target=BlockPos{x=0, y=181, z=0} canReach=true ground=Block{minecraft:stone} feet=Block{minecraft:air} head=Block{minecraft:air} actualBoxEmpty=true aheadBoxFree=true pAttackable=true actualTarget=true LOS=true dogTick=30 pTick=150
+WILD275_NATIVE DOG255 ACTUAL_HURT arm=dog source=mob exactDog=true amount=3.0 beforeHP=20.0 g=155
+WILD275_NATIVE DOG255 PATH_DIAG arm=dog age=40 pos=(-0.08757454232957562, 181.0, 0.5) initDistance=3.4124254576704245 onGround=true noAI=false motion=(0.06079220582478597, -0.0784000015258789, 0.0) horizontalCollision=false speedAttr=0.29 actualSpeed=0.29 mcWant=false mcXYZ=0.5,181.0,0.5 goal=[2:MeleeAttackGoal, 2:NearestAttackableTargetGoal] path=next=BlockPos{x=0, y=181, z=0} nextIndex=4 nodes=5 target=BlockPos{x=0, y=181, z=0} canReach=true ground=Block{minecraft:stone} feet=Block{minecraft:air} head=Block{minecraft:air} actualBoxEmpty=true aheadBoxFree=true pAttackable=true actualTarget=true LOS=true dogTick=40 pTick=160
+WILD275_NATIVE DOG255 NATIVE_TICK g=161 pHP=17.0 pTick=160 realPlayerTicks=160 dogTick=40 pPos=(0.5, 181.0, 0.5) dogPos=(-0.08757454232957562, 181.0, 0.5) dist=0.58757454 target=974e83a1-303c-4025-ad8c-caf5fb310256 LOS=true targetPredicate=true pAttackable=true pInvuln=false pCreative=false pSpectator=false pNativeLookup=true pEntityTick=true dogEntityTick=true navigationDone=false hits=1
+WILD275_NATIVE DOG255 PATH_DIAG arm=dog age=50 pos=(0.7521845886746472, 181.0, 0.6488147431474811) initDistance=4.254787844762678 onGround=true noAI=false motion=(0.09885923318325712, -0.0784000015258789, 0.06760500665097781) horizontalCollision=false speedAttr=0.29 actualSpeed=0.29 mcWant=false mcXYZ=0.5,181.0,0.5 goal=[2:MeleeAttackGoal, 2:NearestAttackableTargetGoal] path=done ground=Block{minecraft:stone} feet=Block{minecraft:air} head=Block{minecraft:air} actualBoxEmpty=true aheadBoxFree=true pAttackable=true actualTarget=true LOS=true dogTick=50 pTick=170
+WILD275_NATIVE DOG255 ACTUAL_HURT arm=dog source=mob exactDog=true amount=3.0 beforeHP=17.0 g=172
+WILD275_NATIVE DOG255 PATH_DIAG arm=dog age=60 pos=(1.3759688817757583, 181.0, 1.0462037372394513) initDistance=4.906466249615897 onGround=true noAI=false motion=(0.0024619507918870707, -0.0784000015258789, 0.0) horizontalCollision=false speedAttr=0.29 actualSpeed=0.29 mcWant=false mcXYZ=0.5,181.0,0.5 goal=[2:NearestAttackableTargetGoal] path=null ground=Block{minecraft:stone} feet=Block{minecraft:air} head=Block{minecraft:air} actualBoxEmpty=true aheadBoxFree=true pAttackable=true actualTarget=true LOS=true dogTick=60 pTick=180
+WILD275_NATIVE DOG255 NATIVE_TICK g=181 pHP=14.0 pTick=180 realPlayerTicks=180 dogTick=60 pPos=(0.5, 181.0, 0.5) dogPos=(1.3759688817757583, 181.0, 1.0462037372394513) dist=1.0323081 target=974e83a1-303c-4025-ad8c-caf5fb310256 LOS=true targetPredicate=true pAttackable=true pInvuln=false pCreative=false pSpectator=false pNativeLookup=true pEntityTick=true dogEntityTick=true navigationDone=true hits=2
+WILD275_NATIVE DOG255 PATH_DIAG arm=dog age=70 pos=(1.3759688817757583, 181.0, 1.0462037372394513) initDistance=4.906466249615897 onGround=true noAI=false motion=(0.0, -0.0784000015258789, 0.0) horizontalCollision=false speedAttr=0.29 actualSpeed=0.29 mcWant=false mcXYZ=0.5,181.0,0.5 goal=[2:NearestAttackableTargetGoal] path=null ground=Block{minecraft:stone} feet=Block{minecraft:air} head=Block{minecraft:air} actualBoxEmpty=true aheadBoxFree=true pAttackable=true actualTarget=true LOS=true dogTick=70 pTick=190
+WILD275_NATIVE DOG255 ACTUAL_HURT arm=dog source=mob exactDog=true amount=3.0 beforeHP=14.0 g=192
+WILD275_NATIVE DOG255 PATH_DIAG arm=dog age=80 pos=(1.2860579503013996, 181.0, 1.1095523505674225) initDistance=4.824718102824818 onGround=true noAI=false motion=(0.0, -0.0784000015258789, 0.0) horizontalCollision=false speedAttr=0.29 actualSpeed=0.29 mcWant=false mcXYZ=0.5,181.0,0.5 goal=[2:NearestAttackableTargetGoal] path=null ground=Block{minecraft:stone} feet=Block{minecraft:air} head=Block{minecraft:air} actualBoxEmpty=true aheadBoxFree=true pAttackable=true actualTarget=true LOS=true dogTick=80 pTick=200
+WILD275_NATIVE DOG255 NATIVE_TICK g=201 pHP=11.0 pTick=200 realPlayerTicks=200 dogTick=80 pPos=(0.5, 181.0, 0.5) dogPos=(1.2860579503013996, 181.0, 1.1095523505674225) dist=0.9947066 target=974e83a1-303c-4025-ad8c-caf5fb310256 LOS=true targetPredicate=true pAttackable=true pInvuln=false pCreative=false pSpectator=false pNativeLookup=true pEntityTick=true dogEntityTick=true navigationDone=true hits=3
+WILD275_NATIVE DOG255 PATH_DIAG arm=dog age=90 pos=(1.2860579503013996, 181.0, 1.1095523505674225) initDistance=4.824718102824818 onGround=true noAI=false motion=(0.0, -0.0784000015258789, 0.0) horizontalCollision=false speedAttr=0.29 actualSpeed=0.29 mcWant=false mcXYZ=0.5,181.0,0.5 goal=[9:RandomLookAroundGoal, 2:NearestAttackableTargetGoal] path=null ground=Block{minecraft:stone} feet=Block{minecraft:air} head=Block{minecraft:air} actualBoxEmpty=true aheadBoxFree=true pAttackable=true actualTarget=true LOS=true dogTick=90 pTick=210
+WILD275_NATIVE DOG255 ACTUAL_HURT arm=dog source=mob exactDog=true amount=3.0 beforeHP=11.0 g=212
+WILD275_NATIVE DOG255 PATH_DIAG arm=dog age=100 pos=(1.325095785710363, 181.0, 1.1398447771313467) initDistance=4.867335069635351 onGround=true noAI=false motion=(0.0, -0.0784000015258789, 0.0) horizontalCollision=false speedAttr=0.29 actualSpeed=0.29 mcWant=false mcXYZ=0.5,181.0,0.5 goal=[2:NearestAttackableTargetGoal] path=null ground=Block{minecraft:stone} feet=Block{minecraft:air} head=Block{minecraft:air} actualBoxEmpty=true aheadBoxFree=true pAttackable=true actualTarget=true LOS=true dogTick=100 pTick=220
+WILD275_NATIVE DOG255 NATIVE_TICK g=221 pHP=8.0 pTick=220 realPlayerTicks=220 dogTick=100 pPos=(0.5, 181.0, 0.5) dogPos=(1.325095785710363, 181.0, 1.1398447771313467) dist=1.0441189 target=974e83a1-303c-4025-ad8c-caf5fb310256 LOS=true targetPredicate=true pAttackable=true pInvuln=false pCreative=false pSpectator=false pNativeLookup=true pEntityTick=true dogEntityTick=true navigationDone=true hits=4
+WILD275_NATIVE DOG255 PATH_DIAG arm=dog age=110 pos=(1.325095785710363, 181.0, 1.1398447771313467) initDistance=4.867335069635351 onGround=true noAI=false motion=(0.0, -0.0784000015258789, 0.0) horizontalCollision=false speedAttr=0.29 actualSpeed=0.29 mcWant=false mcXYZ=0.5,181.0,0.5 goal=[2:NearestAttackableTargetGoal] path=null ground=Block{minecraft:stone} feet=Block{minecraft:air} head=Block{minecraft:air} actualBoxEmpty=true aheadBoxFree=true pAttackable=true actualTarget=true LOS=true dogTick=110 pTick=230
+WILD275_NATIVE DOG255 ACTUAL_HURT arm=dog source=mob exactDog=true amount=3.0 beforeHP=8.0 g=232
+WILD275_NATIVE DOG255 PATH_DIAG arm=dog age=120 pos=(1.3646136571627576, 181.0, 1.1705156072041385) initDistance=4.910606603359584 onGround=true noAI=false motion=(0.0, -0.0784000015258789, 0.0) horizontalCollision=false speedAttr=0.29 actualSpeed=0.29 mcWant=false mcXYZ=0.5,181.0,0.5 goal=[2:NearestAttackableTargetGoal] path=null ground=Block{minecraft:stone} feet=Block{minecraft:air} head=Block{minecraft:air} actualBoxEmpty=true aheadBoxFree=true pAttackable=true actualTarget=true LOS=true dogTick=120 pTick=240
+WILD275_NATIVE DOG255 NATIVE_TICK g=241 pHP=5.0 pTick=240 realPlayerTicks=240 dogTick=120 pPos=(0.5, 181.0, 0.5) dogPos=(1.3646136571627576, 181.0, 1.1705156072041385) dist=1.0941426 target=974e83a1-303c-4025-ad8c-caf5fb310256 LOS=true targetPredicate=true pAttackable=true pInvuln=false pCreative=false pSpectator=false pNativeLookup=true pEntityTick=true dogEntityTick=true navigationDone=true hits=5
+WILD275_NATIVE DOG255 PATH_DIAG arm=dog age=130 pos=(1.3646136571627576, 181.0, 1.1705156072041385) initDistance=4.910606603359584 onGround=true noAI=false motion=(0.0, -0.0784000015258789, 0.0) horizontalCollision=false speedAttr=0.29 actualSpeed=0.29 mcWant=false mcXYZ=0.5,181.0,0.5 goal=[8:LookAtPlayerGoal, 2:NearestAttackableTargetGoal] path=null ground=Block{minecraft:stone} feet=Block{minecraft:air} head=Block{minecraft:air} actualBoxEmpty=true aheadBoxFree=true pAttackable=true actualTarget=true LOS=true dogTick=130 pTick=250
+WILD275_NATIVE DOG255 ACTUAL_HURT arm=dog source=mob exactDog=true amount=3.0 beforeHP=5.0 g=252
+WILD275_NATIVE DOG255 PATH_DIAG arm=dog age=140 pos=(1.309814533132129, 181.0, 1.1280224291512766) initDistance=4.850642020871682 onGround=true noAI=false motion=(0.0, -0.0784000015258789, 0.0) horizontalCollision=false speedAttr=0.29 actualSpeed=0.29 mcWant=false mcXYZ=0.5,181.0,0.5 goal=[2:NearestAttackableTargetGoal] path=null ground=Block{minecraft:stone} feet=Block{minecraft:air} head=Block{minecraft:air} actualBoxEmpty=true aheadBoxFree=true pAttackable=true actualTarget=true LOS=true dogTick=140 pTick=260
+WILD275_NATIVE DOG255 NATIVE_TICK g=261 pHP=2.0 pTick=260 realPlayerTicks=260 dogTick=140 pPos=(0.5, 181.0, 0.5) dogPos=(1.309814533132129, 181.0, 1.1280224291512766) dist=1.0247984 target=974e83a1-303c-4025-ad8c-caf5fb310256 LOS=true targetPredicate=true pAttackable=true pInvuln=false pCreative=false pSpectator=false pNativeLookup=true pEntityTick=true dogEntityTick=true navigationDone=true hits=6
+WILD275_NATIVE DOG255 PATH_DIAG arm=dog age=150 pos=(1.309814533132129, 181.0, 1.1280224291512766) initDistance=4.850642020871682 onGround=true noAI=false motion=(0.0, -0.0784000015258789, 0.0) horizontalCollision=false speedAttr=0.29 actualSpeed=0.29 mcWant=false mcXYZ=0.5,181.0,0.5 goal=[2:NearestAttackableTargetGoal] path=null ground=Block{minecraft:stone} feet=Block{minecraft:air} head=Block{minecraft:air} actualBoxEmpty=true aheadBoxFree=true pAttackable=true actualTarget=true LOS=true dogTick=150 pTick=270
+WILD275_NATIVE DOG255 ACTUAL_HURT arm=dog source=mob exactDog=true amount=3.0 beforeHP=2.0 g=272
+WILD275_NATIVE DOG255 ACTUAL_DEATH source=mob exactDog=true g=272
+[01:05:28] [Server thread/INFO] [minecraft/MinecraftServer]: CorpseDogNative255 was slain by Corpse Dog
+WILD275_NATIVE DOG255 ACTUAL_PLAYER_DEATH_DROP uuid=cd2eddd2-d664-4cc7-b672-de2fc9f8c4ad stack=3 diamond g=272
+WILD275_NATIVE DOG255 ACTUAL_PLAYER_DEATH_DROP uuid=35e4365d-488b-46b1-8fd0-6c58fd231781 stack=3 rotten_flesh g=272
+WILD275_NATIVE DOG255 ACTUAL_DROP_WORLD_JOIN uuid=cd2eddd2-d664-4cc7-b672-de2fc9f8c4ad at=(0.5, 182.31999999284744, 0.5)
+WILD275_NATIVE DOG255 ACTUAL_DROP_WORLD_JOIN uuid=35e4365d-488b-46b1-8fd0-6c58fd231781 at=(0.5, 182.31999999284744, 0.5)
+WILD275_NATIVE DOG255 ACTUAL_CARRION_GOAL running=true realTarget=(0.5096803428605199, 182.47999999582768, 0.5825891718268394) g=274 drops=[cd2eddd2-d664-4cc7-b672-de2fc9f8c4ad, 35e4365d-488b-46b1-8fd0-6c58fd231781]
+WILD275_NATIVE DOG255 PATH_DIAG arm=dog age=160 pos=(1.2343676769121645, 181.0, 1.0695220754923362) initDistance=4.768500046625121 onGround=true noAI=false motion=(0.046025856752450245, -0.0784000015258789, 0.035694302062923115) horizontalCollision=false speedAttr=0.29 actualSpeed=0.261 mcWant=false mcXYZ=0.5,181.0,0.5 goal=[] path=null ground=Block{minecraft:stone} feet=Block{minecraft:air} head=Block{minecraft:air} actualBoxEmpty=true aheadBoxFree=true pAttackable=true actualTarget=false LOS=true dogTick=160 pTick=280
+WILD275_NATIVE DOG255 NATIVE_TICK g=281 pHP=0.0 pTick=280 realPlayerTicks=280 dogTick=160 pPos=(0.5, 181.0, 0.5) dogPos=(1.2343676769121645, 181.0, 1.0695220754923362) dist=0.9293284 target=null LOS=true targetPredicate=false pAttackable=true pInvuln=false pCreative=false pSpectator=false pNativeLookup=true pEntityTick=true dogEntityTick=true navigationDone=true hits=7
+WILD275_NATIVE DOG255 PATH_DIAG arm=dog age=170 pos=(1.3308268594206205, 181.0, 1.1443287915458327) initDistance=4.873607261291641 onGround=true noAI=false motion=(0.0, -0.0784000015258789, 0.0) horizontalCollision=false speedAttr=0.29 actualSpeed=0.261 mcWant=false mcXYZ=0.5,181.0,0.5 goal=[] path=null ground=Block{minecraft:stone} feet=Block{minecraft:air} head=Block{minecraft:air} actualBoxEmpty=true aheadBoxFree=true pAttackable=true actualTarget=false LOS=true dogTick=170 pTick=290
+WILD275_NATIVE DOG255 PATH_DIAG arm=dog age=180 pos=(1.3308268594206205, 181.0, 1.1443287915458327) initDistance=4.873607261291641 onGround=true noAI=false motion=(0.0, -0.0784000015258789, 0.0) horizontalCollision=false speedAttr=0.29 actualSpeed=0.261 mcWant=false mcXYZ=0.5,181.0,0.5 goal=[] path=null ground=Block{minecraft:stone} feet=Block{minecraft:air} head=Block{minecraft:air} actualBoxEmpty=true aheadBoxFree=true pAttackable=true actualTarget=false LOS=true dogTick=180 pTick=300
+WILD275_NATIVE DOG255 NATIVE_TICK g=301 pHP=0.0 pTick=290 realPlayerTicks=300 dogTick=180 pPos=(0.5, 181.0, 0.5) dogPos=(1.3308268594206205, 181.0, 1.1443287915458327) dist=1.0513957 target=null LOS=true targetPredicate=false pAttackable=true pInvuln=false pCreative=false pSpectator=false pNativeLookup=false pEntityTick=true dogEntityTick=true navigationDone=true hits=7
+WILD275_NATIVE DOG255 PATH_DIAG arm=dog age=190 pos=(1.3308268594206205, 181.0, 1.1443287915458327) initDistance=4.873607261291641 onGround=true noAI=false motion=(0.0, -0.0784000015258789, 0.0) horizontalCollision=false speedAttr=0.29 actualSpeed=0.261 mcWant=false mcXYZ=0.5,181.0,0.5 goal=[] path=null ground=Block{minecraft:stone} feet=Block{minecraft:air} head=Block{minecraft:air} actualBoxEmpty=true aheadBoxFree=true pAttackable=true actualTarget=false LOS=true dogTick=190 pTick=310
+WILD275_NATIVE DOG255 PATH_DIAG arm=dog age=200 pos=(1.3308268594206205, 181.0, 1.1443287915458327) initDistance=4.873607261291641 onGround=true noAI=false motion=(0.0, -0.0784000015258789, 0.0) horizontalCollision=false speedAttr=0.29 actualSpeed=0.261 mcWant=false mcXYZ=0.5,181.0,0.5 goal=[] path=null ground=Block{minecraft:stone} feet=Block{minecraft:air} head=Block{minecraft:air} actualBoxEmpty=true aheadBoxFree=true pAttackable=true actualTarget=false LOS=true dogTick=200 pTick=320
+WILD275_NATIVE DOG255 NATIVE_TICK g=321 pHP=0.0 pTick=290 realPlayerTicks=320 dogTick=200 pPos=(0.5, 181.0, 0.5) dogPos=(1.3308268594206205, 181.0, 1.1443287915458327) dist=1.0513957 target=null LOS=true targetPredicate=false pAttackable=true pInvuln=false pCreative=false pSpectator=false pNativeLookup=false pEntityTick=true dogEntityTick=true navigationDone=true hits=7
+WILD275_NATIVE DOG255 PATH_DIAG arm=dog age=210 pos=(0.6856834022765482, 181.0, 1.4205132655468768) initDistance=4.285707668068501 onGround=true noAI=false motion=(-0.0655135573054575, -0.0784000015258789, 0.028046207651927533) horizontalCollision=false speedAttr=0.29 actualSpeed=0.261 mcWant=false mcXYZ=0.5,181.0,1.5 goal=[4:Carrion] path=next=BlockPos{x=0, y=181, z=1} nextIndex=0 nodes=1 target=BlockPos{x=0, y=181, z=1} canReach=true ground=Block{minecraft:stone} feet=Block{minecraft:air} head=Block{minecraft:air} actualBoxEmpty=true aheadBoxFree=true pAttackable=true actualTarget=false LOS=true dogTick=210 pTick=330
+WILD275_NATIVE DOG255 PATH_DIAG arm=dog age=220 pos=(0.5850898243512453, 181.0, 1.641007989377479) initDistance=4.241445284904819 onGround=true noAI=false motion=(0.0035905861145146246, -0.0784000015258789, 0.00719280180680327) horizontalCollision=false speedAttr=0.29 actualSpeed=0.261 mcWant=false mcXYZ=0.5,181.0,1.5 goal=[4:Carrion] path=done ground=Block{minecraft:stone} feet=Block{minecraft:air} head=Block{minecraft:air} actualBoxEmpty=true aheadBoxFree=true pAttackable=true actualTarget=false LOS=true dogTick=220 pTick=340
+WILD275_NATIVE DOG255 NATIVE_TICK g=341 pHP=0.0 pTick=290 realPlayerTicks=340 dogTick=220 pPos=(0.5, 181.0, 0.5) dogPos=(0.5850898243512453, 181.0, 1.641007989377479) dist=1.1441764 target=null LOS=true targetPredicate=false pAttackable=true pInvuln=false pCreative=false pSpectator=false pNativeLookup=false pEntityTick=true dogEntityTick=true navigationDone=true hits=7
+WILD275_NATIVE DOG255 PATH_DIAG arm=dog age=230 pos=(0.5886804104657599, 181.0, 1.6521280614269596) initDistance=4.247906139364887 onGround=true noAI=false motion=(0.0, -0.0784000015258789, 0.0) horizontalCollision=false speedAttr=0.29 actualSpeed=0.261 mcWant=false mcXYZ=0.5,181.0,1.5 goal=[] path=null ground=Block{minecraft:stone} feet=Block{minecraft:air} head=Block{minecraft:air} actualBoxEmpty=true aheadBoxFree=true pAttackable=true actualTarget=false LOS=true dogTick=230 pTick=350
+WILD275_NATIVE DOG255 PATH_DIAG arm=dog age=240 pos=(0.5886804104657599, 181.0, 1.6521280614269596) initDistance=4.247906139364887 onGround=true noAI=false motion=(0.0, -0.0784000015258789, 0.0) horizontalCollision=false speedAttr=0.29 actualSpeed=0.261 mcWant=false mcXYZ=0.5,181.0,1.5 goal=[] path=null ground=Block{minecraft:stone} feet=Block{minecraft:air} head=Block{minecraft:air} actualBoxEmpty=true aheadBoxFree=true pAttackable=true actualTarget=false LOS=true dogTick=240 pTick=360
+WILD275_NATIVE DOG255 NATIVE_TICK g=361 pHP=0.0 pTick=290 realPlayerTicks=360 dogTick=240 pPos=(0.5, 181.0, 0.5) dogPos=(0.5886804104657599, 181.0, 1.6521280614269596) dist=1.1555359 target=null LOS=true targetPredicate=false pAttackable=true pInvuln=false pCreative=false pSpectator=false pNativeLookup=false pEntityTick=true dogEntityTick=true navigationDone=true hits=7
+WILD275_NATIVE DOG255 PATH_DIAG arm=dog age=250 pos=(0.5886804104657599, 181.0, 1.6521280614269596) initDistance=4.247906139364887 onGround=true noAI=false motion=(0.0, -0.0784000015258789, 0.0) horizontalCollision=false speedAttr=0.29 actualSpeed=0.261 mcWant=false mcXYZ=0.5,181.0,1.5 goal=[] path=null ground=Block{minecraft:stone} feet=Block{minecraft:air} head=Block{minecraft:air} actualBoxEmpty=true aheadBoxFree=true pAttackable=true actualTarget=false LOS=true dogTick=250 pTick=370
+WILD275_NATIVE DOG255 PATH_DIAG arm=dog age=260 pos=(0.5886804104657599, 181.0, 1.6521280614269596) initDistance=4.247906139364887 onGround=true noAI=false motion=(0.0, -0.0784000015258789, 0.0) horizontalCollision=false speedAttr=0.29 actualSpeed=0.261 mcWant=false mcXYZ=0.5,181.0,1.5 goal=[] path=null ground=Block{minecraft:stone} feet=Block{minecraft:air} head=Block{minecraft:air} actualBoxEmpty=true aheadBoxFree=true pAttackable=true actualTarget=false LOS=true dogTick=260 pTick=380
+WILD275_NATIVE DOG255 NATIVE_TICK g=381 pHP=0.0 pTick=290 realPlayerTicks=380 dogTick=260 pPos=(0.5, 181.0, 0.5) dogPos=(0.5886804104657599, 181.0, 1.6521280614269596) dist=1.1555359 target=null LOS=true targetPredicate=false pAttackable=true pInvuln=false pCreative=false pSpectator=false pNativeLookup=false pEntityTick=true dogEntityTick=true navigationDone=true hits=7
+WILD275_NATIVE DOG255 PATH_DIAG arm=dog age=270 pos=(0.5886804104657599, 181.0, 1.6521280614269596) initDistance=4.247906139364887 onGround=true noAI=false motion=(0.0, -0.0784000015258789, 0.0) horizontalCollision=false speedAttr=0.29 actualSpeed=0.261 mcWant=false mcXYZ=0.5,181.0,1.5 goal=[4:Carrion] path=done ground=Block{minecraft:stone} feet=Block{minecraft:air} head=Block{minecraft:air} actualBoxEmpty=true aheadBoxFree=true pAttackable=true actualTarget=false LOS=true dogTick=270 pTick=390
+WILD275_NATIVE DOG255 PATH_DIAG arm=dog age=280 pos=(0.5886804104657599, 181.0, 1.6521280614269596) initDistance=4.247906139364887 onGround=true noAI=false motion=(0.0, -0.0784000015258789, 0.0) horizontalCollision=false speedAttr=0.29 actualSpeed=0.261 mcWant=false mcXYZ=0.5,181.0,1.5 goal=[] path=null ground=Block{minecraft:stone} feet=Block{minecraft:air} head=Block{minecraft:air} actualBoxEmpty=true aheadBoxFree=true pAttackable=true actualTarget=false LOS=true dogTick=280 pTick=400
+WILD275_NATIVE DOG255 NATIVE_TICK g=401 pHP=0.0 pTick=290 realPlayerTicks=400 dogTick=280 pPos=(0.5, 181.0, 0.5) dogPos=(0.5886804104657599, 181.0, 1.6521280614269596) dist=1.1555359 target=null LOS=true targetPredicate=false pAttackable=true pInvuln=false pCreative=false pSpectator=false pNativeLookup=false pEntityTick=true dogEntityTick=true navigationDone=true hits=7
+WILD275_NATIVE DOG255 PATH_DIAG arm=dog age=290 pos=(0.5886804104657599, 181.0, 1.6521280614269596) initDistance=4.247906139364887 onGround=true noAI=false motion=(0.0, -0.0784000015258789, 0.0) horizontalCollision=false speedAttr=0.29 actualSpeed=0.261 mcWant=false mcXYZ=0.5,181.0,1.5 goal=[] path=null ground=Block{minecraft:stone} feet=Block{minecraft:air} head=Block{minecraft:air} actualBoxEmpty=true aheadBoxFree=true pAttackable=true actualTarget=false LOS=true dogTick=290 pTick=410
+WILD275_NATIVE DOG255 PATH_DIAG arm=dog age=300 pos=(0.5886804104657599, 181.0, 1.6521280614269596) initDistance=4.247906139364887 onGround=true noAI=false motion=(0.0, -0.0784000015258789, 0.0) horizontalCollision=false speedAttr=0.29 actualSpeed=0.261 mcWant=false mcXYZ=0.5,181.0,1.5 goal=[] path=null ground=Block{minecraft:stone} feet=Block{minecraft:air} head=Block{minecraft:air} actualBoxEmpty=true aheadBoxFree=true pAttackable=true actualTarget=false LOS=true dogTick=300 pTick=420
+WILD275_NATIVE DOG255 NATIVE_TICK g=421 pHP=0.0 pTick=290 realPlayerTicks=420 dogTick=300 pPos=(0.5, 181.0, 0.5) dogPos=(0.5886804104657599, 181.0, 1.6521280614269596) dist=1.1555359 target=null LOS=true targetPredicate=false pAttackable=true pInvuln=false pCreative=false pSpectator=false pNativeLookup=false pEntityTick=true dogEntityTick=true navigationDone=true hits=7
+WILD275_NATIVE DOG255 PATH_DIAG arm=dog age=310 pos=(0.5886804104657599, 181.0, 1.6521280614269596) initDistance=4.247906139364887 onGround=true noAI=false motion=(0.0, -0.0784000015258789, 0.0) horizontalCollision=false speedAttr=0.29 actualSpeed=0.261 mcWant=false mcXYZ=0.5,181.0,1.5 goal=[] path=null ground=Block{minecraft:stone} feet=Block{minecraft:air} head=Block{minecraft:air} actualBoxEmpty=true aheadBoxFree=true pAttackable=true actualTarget=false LOS=true dogTick=310 pTick=430
+WILD275_NATIVE DOG255 END result=PASS nativeDogDamageDeathAndBothRealDropsNotEaten hits=7 deathEvents=1 nativePlayerTicks=431 dogTargetSeen=true nativeCarrionSeen=true actualJoinedDrops=[cd2eddd2-d664-4cc7-b672-de2fc9f8c4ad, 35e4365d-488b-46b1-8fd0-6c58fd231781] retainedDiamonds=3 retainedRottenFlesh=3
+WILD275_NATIVE COMPLETE_FOR_STOP
+[01:05:36] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: CorpseDogNative255 lost connection: Disconnected
+[01:05:36] [Server thread/INFO] [minecraft/MinecraftServer]: CorpseDogNative255 left the game
+[01:05:36] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping the server
+[01:05:36] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[01:05:36] [Server thread/INFO] [minecraft/MinecraftServer]: Saving players
+[01:05:36] [Server thread/INFO] [minecraft/MinecraftServer]: Saving worlds
+[01:05:40] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Wild275Synthetic]'/minecraft:overworld
+[01:05:43] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Wild275Synthetic]'/riftstrata:far_rift
+[01:05:43] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Wild275Synthetic]'/minecraft:the_end
+[01:05:43] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Wild275Synthetic]'/minecraft:the_nether
+[01:05:43] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (Wild275Synthetic): All chunks are saved
+[01:05:43] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (far_rift): All chunks are saved
+[01:05:43] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[01:05:43] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[01:05:43] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved

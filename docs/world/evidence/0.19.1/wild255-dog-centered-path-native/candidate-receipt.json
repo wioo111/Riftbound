@@ -1,0 +1,15 @@
+{
+  "sourceBase": "359395f7",
+  "exactA": "a8959cc7185472396d597cf822f355a20c62c6a9300314cdb62ac28a08653b92",
+  "exactB": "2c3671f959b45d382e1b76369df9aae1f1c470866762dfa642cb794e622ef37a",
+  "patchSha256": "58221b01856a53045712702fd47c9f9c9c8e4be88cbb3b8ea254a46fa51f0857",
+  "changed": [
+    "dev/riftstrata/world/wildlife/CorpseDog$Carrion.class",
+    "dev/riftstrata/world/wildlife/CorpseDog.class"
+  ],
+  "added": [
+    "dev/riftstrata/world/wildlife/CorpseDog$1.class"
+  ],
+  "deleted": [],
+  "scope": "Dog-only exact center fallback, no width, attribute, goal or combat change. Native B pending. Uses exact same path-control fixture as actual A."
+}

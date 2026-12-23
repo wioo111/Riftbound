@@ -1,0 +1,103 @@
+{
+  "status": "PASS actual minimal production defect repair: same controlled native geometry, dog advances initial path node and moves, seven native attacks by same dog cause true survival death, actual carrion goal active and both death stack UUIDs remain in world and saved Anvil at age161. No manual target/damage/health/speed/time manipulation.",
+  "processExitCode": 0,
+  "AControlReceiptSha256": "8f04f4f6f0e1657626d7a43f9c01380762cacfed1a6e652119776a95d86b0d2c",
+  "originalSeparateHoldReceiptSha256": "fabdbc353b688a5a3fb4969a21ff28bafa25c4b654d60ef7631142ab286aecac",
+  "nativeLogSha256": "76b16df97e73025bee5e741455dc4e530c1270bfad39d1c467637039ac9c09f2",
+  "candidateSha256": "2c3671f959b45d382e1b76369df9aae1f1c470866762dfa642cb794e622ef37a",
+  "fixtureSha256": "4944e7c15cebaae8da558ffcd1834e39e4d4edacdf1234fcdc504ecdf1194233",
+  "oldDogMovement": 0.0,
+  "oldDogHits": 0,
+  "newDogAge30Movement": 1.5975637850948643,
+  "newDogAge30PathNextIndex": 2,
+  "unchangedDogMovementSpeedAttribute": 0.29,
+  "newDogHits": [
+    {
+      "amount": 3.0,
+      "playerHealthBefore": 20.0,
+      "gameTime": 155
+    },
+    {
+      "amount": 3.0,
+      "playerHealthBefore": 17.0,
+      "gameTime": 172
+    },
+    {
+      "amount": 3.0,
+      "playerHealthBefore": 14.0,
+      "gameTime": 192
+    },
+    {
+      "amount": 3.0,
+      "playerHealthBefore": 11.0,
+      "gameTime": 212
+    },
+    {
+      "amount": 3.0,
+      "playerHealthBefore": 8.0,
+      "gameTime": 232
+    },
+    {
+      "amount": 3.0,
+      "playerHealthBefore": 5.0,
+      "gameTime": 252
+    },
+    {
+      "amount": 3.0,
+      "playerHealthBefore": 2.0,
+      "gameTime": 272
+    }
+  ],
+  "actualDeathGameTime": 272,
+  "actualSavedOriginalDrops": [
+    {
+      "uuid": "cd2eddd2-d664-4cc7-b672-de2fc9f8c4ad",
+      "type": "minecraft:item",
+      "item": {
+        "id": "minecraft:diamond",
+        "Count": 3
+      },
+      "pos": [
+        0.5183682446279265,
+        181.0,
+        0.3058749618143212
+      ],
+      "age": 161,
+      "health": 5,
+      "chunk": [
+        0,
+        0
+      ],
+      "entityRegionSha256": "fb519d8aef60a6ed25a58643c03abf1d9bbf619d0cd99a3fe616e89e11ee6cbf"
+    },
+    {
+      "uuid": "35e4365d-488b-46b1-8fd0-6c58fd231781",
+      "type": "minecraft:item",
+      "item": {
+        "id": "minecraft:rotten_flesh",
+        "Count": 3
+      },
+      "pos": [
+        0.6297768056842442,
+        181.0,
+        1.6072086038922357
+      ],
+      "age": 161,
+      "health": 5,
+      "chunk": [
+        0,
+        0
+      ],
+      "entityRegionSha256": "fb519d8aef60a6ed25a58643c03abf1d9bbf619d0cd99a3fe616e89e11ee6cbf"
+    }
+  ],
+  "files": {
+    "native.log": "76b16df97e73025bee5e741455dc4e530c1270bfad39d1c467637039ac9c09f2",
+    "candidate-receipt.json": "8e3f4ddfbbc233cc65327a44a895c39489da673b19b095064848797f4fa7ee99",
+    "actual-death-drops-post-stop-NBT.json": "c195371e4efc715c9d88fa9da00761f1cd1be84da57c4adb19969ef86dffc2a6",
+    "official-mapped-arithmetic.json": "d3bd001055b30e3f2b63b75d0fbb9c02ceba941effbc844babcd99fef6269fc9",
+    "CorpseDogObserver.java": "9ebeefaa0df04fa0ed71392d22c0d2290a1fb7c39e6476534ad2d4f360b8d0ab",
+    "run.py": "395d26de49dfeb8b48bddee5b5aa59e7a136827751dd135a06ef6e656a6f32c5",
+    "production.patch": "58221b01856a53045712702fd47c9f9c9c8e4be88cbb3b8ea254a46fa51f0857"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "source": "Forge 47.3.0 mapped official 1.20.1 classfile actual opcodes read by pure Python; PathNavigation.followThePath code tolerance offset5..45, distance x offset56..84, z106..134, compare139..172, advance204..208. Path.getEntityPosAtNode casts width+1 float to int at25 and52, desired center. Native MoveControl tick uses squared 2.500000277905201e-07 constant (.0005 dead-zone).",
+  "math": [
+    {
+      "type": "dog",
+      "widthFloat32": 0.9100000262260437,
+      "followWaypointOffset": 0.9550000429153442,
+      "moveControlWaypointOffset": 0.5,
+      "deltaAtMoveCenter": 0.45500004291534424,
+      "maxWaypointTolerance": 0.45500001311302185,
+      "wouldAdvanceAtMoveCenterByDistance": false,
+      "excess": 2.9802322387695312e-08
+    },
+    {
+      "type": "zombie",
+      "widthFloat32": 0.6000000238418579,
+      "followWaypointOffset": 0.800000011920929,
+      "moveControlWaypointOffset": 0.5,
+      "deltaAtMoveCenter": 0.30000001192092896,
+      "maxWaypointTolerance": 0.44999998807907104,
+      "wouldAdvanceAtMoveCenterByDistance": true,
+      "excess": -0.1499999761581421
+    },
+    {
+      "type": "bone_stitcher_theory_only",
+      "widthFloat32": 0.9300000071525574,
+      "followWaypointOffset": 0.9650000333786011,
+      "moveControlWaypointOffset": 0.5,
+      "deltaAtMoveCenter": 0.4650000333786011,
+      "maxWaypointTolerance": 0.4650000035762787,
+      "wouldAdvanceAtMoveCenterByDistance": false,
+      "excess": 2.9802322387695312e-08
+    },
+    {
+      "type": "acid_beetle_theory_only",
+      "widthFloat32": 0.9599999785423279,
+      "followWaypointOffset": 0.9800000190734863,
+      "moveControlWaypointOffset": 0.5,
+      "deltaAtMoveCenter": 0.48000001907348633,
+      "maxWaypointTolerance": 0.47999998927116394,
+      "wouldAdvanceAtMoveCenterByDistance": false,
+      "excess": 2.9802322387695312e-08
+    }
+  ]
+}
