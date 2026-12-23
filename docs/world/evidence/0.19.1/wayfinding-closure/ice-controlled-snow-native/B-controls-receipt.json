@@ -1,0 +1,31 @@
+{
+  "jar_sha": "0d93e7daa29863626ec0b3a38d1abeed168baba8dbf4d7670e8179b192d37226",
+  "observer_sha": "f302e3a5032e8aad9513b8dcd97458ec212ed8552cc9fb4d8d896073a94e4cd7",
+  "donor": "/workspace/scratch/8b668d397669/close-crafts/brush/run-ice-archaeology-records--50119/CloseBrushSynthetic",
+  "seed": -50119,
+  "target": "ice_temple",
+  "origin": [
+    5435,
+    99,
+    3649
+  ],
+  "donor_level_sha256": "a195b93ccdef810b7eefdcd4dced98eb7f89539ea67ab40a28395fe5d4a83a1a",
+  "probe_results": [
+    "[22:01:38] [Server thread/INFO] [de.ri.qa.wa.IceControlObserver/]: ICE_NATIVE_CONTROL natural-single state=Block{minecraft:snow}[layers=1] collisionEmpty=true result=Result[status=ENTRANCE, dimension=ResourceKey[minecraft:dimension / minecraft:overworld], position=BlockPos{x=5436, y=99, z=3649}, evidence=verified_ice] alternateStands=3 bypassesOuterCache=true noPlayer=true",
+    "[22:01:38] [Server thread/INFO] [de.ri.qa.wa.IceControlObserver/]: ICE_NATIVE_CONTROL controlled-two state=Block{minecraft:snow}[layers=2] collisionEmpty=false result=Result[status=AREA, dimension=ResourceKey[minecraft:dimension / minecraft:overworld], position=BlockPos{x=5437, y=96, z=3645}, evidence=generated_structure_area] alternateStands=3 bypassesOuterCache=true noPlayer=true",
+    "[22:01:38] [Server thread/INFO] [de.ri.qa.wa.IceControlObserver/]: ICE_NATIVE_CONTROL controlled-powder state=Block{minecraft:powder_snow} collisionEmpty=true result=Result[status=AREA, dimension=ResourceKey[minecraft:dimension / minecraft:overworld], position=BlockPos{x=5437, y=96, z=3645}, evidence=generated_structure_area] alternateStands=3 bypassesOuterCache=true noPlayer=true",
+    "[22:01:38] [Server thread/INFO] [de.ri.qa.wa.IceControlObserver/]: ICE_NATIVE_CONTROL restored-single state=Block{minecraft:snow}[layers=1] collisionEmpty=true result=Result[status=ENTRANCE, dimension=ResourceKey[minecraft:dimension / minecraft:overworld], position=BlockPos{x=5436, y=99, z=3649}, evidence=verified_ice] alternateStands=3 bypassesOuterCache=true noPlayer=true"
+  ],
+  "retickets": 0,
+  "controls_verdict": "PASS",
+  "stop_reason": "controls finished",
+  "forced_zero_readback": true,
+  "exit": 0,
+  "eof": true,
+  "dimensions": [
+    "minecraft:overworld",
+    "minecraft:the_end",
+    "minecraft:the_nether",
+    "riftstrata:far_rift"
+  ]
+}

@@ -1,0 +1,13 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="MIT"
+[[mods]]
+modId="rifticecontrolqa"
+version="1"
+displayName="Private Ice Entrance Control QA"
+[[dependencies.rifticecontrolqa]]
+modId="riftstrata"
+mandatory=true
+versionRange="[0.17,)"
+ordering="AFTER"
+side="SERVER"

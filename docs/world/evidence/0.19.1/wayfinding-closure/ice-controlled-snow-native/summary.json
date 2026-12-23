@@ -1,0 +1,43 @@
+{
+  "passed": true,
+  "current_ice_candidate_sha": "0d93e7daa29863626ec0b3a38d1abeed168baba8dbf4d7670e8179b192d37226",
+  "observer_sha": "f302e3a5032e8aad9513b8dcd97458ec212ed8552cc9fb4d8d896073a94e4cd7",
+  "original_same_donor_read_only": true,
+  "cold_final_foot": {
+    "(5435, 99, 3649)": {
+      "Properties": {
+        "layers": "1"
+      },
+      "Name": "minecraft:snow"
+    },
+    "(5436, 99, 3648)": {
+      "Properties": {
+        "layers": "1"
+      },
+      "Name": "minecraft:snow"
+    },
+    "(5436, 99, 3650)": {
+      "Properties": {
+        "layers": "1"
+      },
+      "Name": "minecraft:snow"
+    }
+  },
+  "controlled_changes": [
+    "replace all three valid test-copy exterior snow feet with minecraft:snow layers=2 then powder_snow, restore all original exact states in finally"
+  ],
+  "native_read": [
+    "ENTRANCE natural",
+    "AREA two layers",
+    "AREA powder",
+    "ENTRANCE restored"
+  ],
+  "no_cache_mask": true,
+  "clean": [
+    "zero temporary tickets",
+    "four dimensions",
+    "actual EOF",
+    "exit0"
+  ],
+  "caveat": "Native production structural resolver invoked directly on its server thread; cached trading, GUI, and movement not exercised."
+}
