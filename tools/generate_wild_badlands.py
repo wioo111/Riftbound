@@ -163,8 +163,10 @@ def author():
         room(b,x,10,6,5,wall=RUBBLE,door=(x+2,14))
         b.box((x+3,7,10),(x+4,8,10),"air")
     room(b,4,10,5,5,wall=TIMBER,door=(6,14))
-    for x in (5,7):
-        b.put(x,8,10,"air")
+    # Keep the western arrow slit, but the bell route marked by bootprints
+    # needs a full-height opening through the eastern timber wall.
+    b.put(5,8,10,"air")
+    b.box((7,7,10),(7,8,10),"air")
     loot(b,5,7,11,"hunter")
     # Wrecked wagon and defensible old battlefield sit at the edge of patrol lanes.
     b.box((30,7,8),(33,7,10),TIMBER)

@@ -14,7 +14,7 @@ CUES = {
     "graveyard": ("A displaced headstone and loose soil mark the side crypt", (17,6,27)),
     "inn": ("A fallen shutter points to the open back lane", (35,7,30)),
     "settlement": ("Boundary bollards leave lane gaps for alternate movement", (12,7,20)),
-    "hunter": ("A shelf below two empty arrow slits reveals their firing lane", (6,8,10)),
+    "hunter": ("A shelf by the arrow slit and an open gap reveal the way to the bell", (6,8,10)),
     "well": ("The ladder is visible directly under a broken well beam", (28,7,2)),
     "wagon": ("A broken axle points down the spill toward the cargo barrel", (34,7,9)),
     "field": ("Low ruined breastworks form a covered sweep to the cache", (24,7,27)),
@@ -51,13 +51,17 @@ def decorate(b):
 def verify(b):
     # Cues may mark an opening, but cannot take the player's actual foot/head
     # cell or replace a working prop/loot block.
-    for p in ((36,7,30),(37,7,30),(5,8,10),(7,8,10),(9,7,28),(28,8,2)):
+    for p in ((36,7,30),(37,7,30),(5,8,10),(7,7,10),(7,8,10),(9,7,28),(28,8,2)):
         assert state(b,p)=="air", p
     for p in ((28,7,2),(17,6,28)):
         assert state(b,p)=="ladder", p
     for p in ((8,13,8),(26,7,14),(21,1,3),(7,1,30),(15,2,30),
               (30,7,28),(5,7,11),(32,8,9),(25,7,28)):
         assert state(b,p)=="barrel",p
+    # Real two-block clearance through the marked hut wall, without changing
+    # its arrow slit or the tower supports/ladder.
+    assert state(b,(5,7,10))=="dark_oak_planks"
+    assert all(state(b,(7,y,z))=="air" for y in (7,8) for z in (9,10,11))
     assert state(b,(7,7,7))=="bell"
     for y,z in ((6,12),(5,10),(4,9),(3,8),(2,7),(1,6)):
         assert state(b,(24,y,z))=="red_sandstone_stairs"

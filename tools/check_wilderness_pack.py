@@ -39,6 +39,10 @@ def check(jar):
                         assert block != "minecraft:air"
                     for dy in (1,2,3):
                         assert layout.get((x,y+dy,zz),("minecraft:air",{}))[0] in residents.AIR
+            for yy in (7,8):
+                for zz in (9,10,11):
+                    assert layout[7,yy,zz][0] in residents.AIR,(path,7,yy,zz)
+            assert layout[5,7,10][0] == "minecraft:dark_oak_planks"
             # Omissions are not air: high natural terrain used to fill the
             # ladder head. Require authored air in all specific bypass cells.
             for x, zpos in ((6,6),(7,8)):
