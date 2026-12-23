@@ -36,6 +36,10 @@ for id,props in gen.MODELS.items():
     assert set(clips)=={"idle","walk","listen","action","attack","hurt","death"}
     assert clips["listen"]["animation_length"]==props[6]/20
     assert all(set(c["bones"])<=names for c in clips.values())
+    for clip, ticks in [("attack",13),("hurt",9),("death",19)]:
+        assert clips[clip]["animation_length"] == ticks/20
+        assert len(clips[clip]["bones"]) >= 4 and not clips[clip].get("loop")
+
     stats["bones"]+=len(names); stats["clips"]+=len(clips)
     files.extend([geo,skin,anim,spawn,loot])
     for cue in ("hurt","death","alert","action"):

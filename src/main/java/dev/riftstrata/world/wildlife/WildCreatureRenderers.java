@@ -36,6 +36,15 @@ public final class WildCreatureRenderers {
             shadowRadius = shadow;
         }
         @Override protected float getDeathMaxRotation(T mob) { return 0; }
+        @Override public boolean shouldRender(T mob, net.minecraft.client.renderer.culling.Frustum frustum,
+                                              double x, double y, double z) {
+            if (super.shouldRender(mob, frustum, x, y, z)) return true;
+            // Fallen articulated creatures can extend outside their upright hitboxes.
+            // Preserve ordinary distance and live-entity culling.
+            return mob.isDeadOrDying() && mob.shouldRender(x, y, z)
+                    && frustum.isVisible(mob.getBoundingBoxForCulling().inflate(2.5, 1.0, 2.5));
+        }
+
     }
 
     private static final class Model<T extends WildMonster> extends GeoModel<T> {

@@ -71,8 +71,17 @@ public final class RockShell extends PathfinderMob implements GeoEntity {
     }
 
     @Override public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
-        controllers.add(new AnimationController<>(this, "pose", 4, state ->
-                state.setAndContinue(entityData.get(TUCKED) ? GUARD : state.isMoving() ? WALK : IDLE)));
+        controllers.add(new AnimationController<>(this, "pose", 4, state -> {
+            // Death must immediately interrupt an ordinary or triggered clip. Vanilla removes
+            // the entity at death tick 20; zero blend gives the authored sixteen ticks room.
+            RawAnimation reaction = RiftLifeAnimation.lifecycle(this);
+            if (reaction != null) {
+                state.getController().transitionLength(0);
+                return state.setAndContinue(reaction);
+            }
+            state.getController().transitionLength(4);
+            return state.setAndContinue(entityData.get(TUCKED) ? GUARD : state.isMoving() ? WALK : IDLE);
+        }));
     }
     @Override public AnimatableInstanceCache getAnimatableInstanceCache() { return animations; }
 }

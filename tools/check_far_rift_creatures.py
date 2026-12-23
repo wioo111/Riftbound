@@ -35,6 +35,15 @@ for key in sorted(KEYS):
             occupied |= area
     anim = read(A / f'animations/{key}.animation.json')['animations']
     assert seen and occupied and anim
+    # Damage/death are distinct, non-looping full-body actions, not named placeholders.
+    for required, length in [('hurt',8/20),('death',16/20)]:
+        assert required in anim
+        clip = anim[required]
+        assert not clip.get('loop') and clip['animation_length'] == length
+        assert len(clip['bones']) >= 4
+        assert any(any(value != [0,0,0] for value in frames.values())
+                   for channels in clip['bones'].values() for frames in channels.values())
+
     for clip in anim.values():
         assert set(clip['bones']) <= seen
         for channels in clip['bones'].values():

@@ -34,6 +34,20 @@ public final class RiftLifeRenderer {
             shadowRadius = shadow;
             addRenderLayer(new AutoGlowingGeoLayer<>(this));
         }
+        // Every entity rendered here now has a rig-authored death pose.
+        // Suppress GeckoLib's generic corpse roll so it is not applied twice.
+        @Override protected float getDeathMaxRotation(T animatable) { return 0F; }
+        @Override public boolean shouldRender(T mob, net.minecraft.client.renderer.culling.Frustum frustum,
+                                              double x, double y, double z) {
+            if (super.shouldRender(mob, frustum, x, y, z)) return true;
+            // A lying large rig extends beyond its still-upright live hitbox. Keep only
+            // the existing death-animation tail visible near a frustum edge, not at longer range.
+            return mob instanceof net.minecraft.world.entity.LivingEntity living && living.isDeadOrDying()
+                    && mob.shouldRender(x, y, z)
+                    && frustum.isVisible(mob.getBoundingBoxForCulling().inflate(2.5, 1.0, 2.5));
+        }
+
+
     }
 
     private static final class Model<T extends Entity & GeoEntity> extends GeoModel<T> {

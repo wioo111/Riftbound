@@ -119,7 +119,17 @@ public final class CrystalButterfly extends PathfinderMob implements GeoEntity {
     }
 
     @Override public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
-        controllers.add(new AnimationController<>(this, "wings", 0, state -> state.setAndContinue(FLIGHT)));
+        controllers.add(new AnimationController<>(this, "wings", 0, state -> {
+            // Death must immediately interrupt an ordinary or triggered clip. Vanilla removes
+            // the entity at death tick 20; zero blend gives the authored sixteen ticks room.
+            RawAnimation reaction = RiftLifeAnimation.lifecycle(this);
+            if (reaction != null) {
+                state.getController().transitionLength(0);
+                return state.setAndContinue(reaction);
+            }
+            state.getController().transitionLength(0);
+            return state.setAndContinue(FLIGHT);
+        }));
     }
     @Override public AnimatableInstanceCache getAnimatableInstanceCache() { return animations; }
 }

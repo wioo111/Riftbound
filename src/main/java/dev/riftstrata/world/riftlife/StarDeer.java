@@ -99,8 +99,17 @@ public final class StarDeer extends PathfinderMob implements GeoEntity {
     }
 
     @Override public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
-        controllers.add(new AnimationController<>(this, "movement", 3, state ->
-                state.setAndContinue(entityData.get(GRAZING) ? GRAZE : !state.isMoving() ? IDLE : getDeltaMovement().horizontalDistanceSqr() > .071 ? FLEE : WALK)));
+        controllers.add(new AnimationController<>(this, "movement", 3, state -> {
+            // Death must immediately interrupt an ordinary or triggered clip. Vanilla removes
+            // the entity at death tick 20; zero blend gives the authored sixteen ticks room.
+            RawAnimation reaction = RiftLifeAnimation.lifecycle(this);
+            if (reaction != null) {
+                state.getController().transitionLength(0);
+                return state.setAndContinue(reaction);
+            }
+            state.getController().transitionLength(3);
+            return state.setAndContinue(entityData.get(GRAZING) ? GRAZE : !state.isMoving() ? IDLE : getDeltaMovement().horizontalDistanceSqr() > .071 ? FLEE : WALK);
+        }));
     }
     @Override public AnimatableInstanceCache getAnimatableInstanceCache() { return animations; }
 }

@@ -156,11 +156,21 @@ public final class VoidEel extends Monster implements GeoEntity {
     @Override public boolean causeFallDamage(float distance, float multiplier, DamageSource source) { return false; }
 
     @Override public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
-        controllers.add(new AnimationController<>(this,"motion", 2,state -> state.setAndContinue(switch(entityData.get(STATE)) {
-            case 1 -> DRAW;
-            case 2 -> SNAP;
-            default -> LURK;
-        })));
+        controllers.add(new AnimationController<>(this, "motion", 2, state -> {
+            // Death must immediately interrupt an ordinary or triggered clip. Vanilla removes
+            // the entity at death tick 20; zero blend gives the authored sixteen ticks room.
+            RawAnimation reaction = RiftLifeAnimation.lifecycle(this);
+            if (reaction != null) {
+                state.getController().transitionLength(0);
+                return state.setAndContinue(reaction);
+            }
+            state.getController().transitionLength(2);
+            return state.setAndContinue(switch (entityData.get(STATE)) {
+                case 1 -> DRAW;
+                case 2 -> SNAP;
+                default -> LURK;
+            });
+        }));
     }
     @Override public AnimatableInstanceCache getAnimatableInstanceCache() { return animations; }
 }

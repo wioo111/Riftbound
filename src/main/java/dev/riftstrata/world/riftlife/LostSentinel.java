@@ -101,8 +101,19 @@ public final class LostSentinel extends Monster implements GeoEntity {
     }
 
     @Override public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
-        controllers.add(new AnimationController<>(this,"body",3,state -> state.setAndContinue(state.isMoving() ? WALK : IDLE))
-                .triggerableAnim("hit", HIT));
+        controllers.add(new AnimationController<>(this, "body", 3, state -> {
+            // Death must immediately interrupt an ordinary or triggered clip. Vanilla removes
+            // the entity at death tick 20; zero blend gives the authored sixteen ticks room.
+            RawAnimation reaction = RiftLifeAnimation.lifecycle(this);
+            if (reaction != null) {
+                state.getController().transitionLength(0);
+                return state.setAndContinue(reaction);
+            }
+            state.getController().transitionLength(3);
+            if (state.getController().isPlayingTriggeredAnimation())
+                return software.bernie.geckolib.core.object.PlayState.CONTINUE;
+            return state.setAndContinue(state.isMoving() ? WALK : IDLE);
+        }).triggerableAnim("hit", HIT).receiveTriggeredAnimations());
     }
     @Override public AnimatableInstanceCache getAnimatableInstanceCache() { return animations; }
 }

@@ -77,9 +77,22 @@ abstract class WildMonster extends Monster implements GeoEntity {
     RawAnimation resting() { return IDLE; }
     RawAnimation movementAnimation(boolean moving) { return moving ? WALK : resting(); }
 
+    // Vanilla death removal is at tick 20. The authored 19-tick clip must
+    // start immediately even when a previous attack or investigation is still triggered.
+    RawAnimation deathAnimation() { return isDeadOrDying() ? DEATH : null; }
+
     @Override public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
-        AnimationController<WildMonster> controller = new AnimationController<>(this, "body", 3,
-                state -> state.setAndContinue(isDeadOrDying() ? DEATH : movementAnimation(state.isMoving())));
+        AnimationController<WildMonster> controller = new AnimationController<>(this, "body", 3, state -> {
+            RawAnimation death = deathAnimation();
+            if (death != null) {
+                state.getController().transitionLength(0);
+                return state.setAndContinue(death);
+            }
+            state.getController().transitionLength(3);
+            if (state.getController().isPlayingTriggeredAnimation())
+                return software.bernie.geckolib.core.object.PlayState.CONTINUE;
+            return state.setAndContinue(movementAnimation(state.isMoving()));
+        }).receiveTriggeredAnimations();
         for (String name : new String[]{"attack", "hurt", "listen", "action"}) {
             controller.triggerableAnim(name, RawAnimation.begin().thenPlay(name));
         }
