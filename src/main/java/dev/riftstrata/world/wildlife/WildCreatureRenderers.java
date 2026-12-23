@@ -47,6 +47,7 @@ public final class WildCreatureRenderers {
         }
         @Override public void render(T mob, float yaw, float partial, com.mojang.blaze3d.vertex.PoseStack pose,
                                       MultiBufferSource buffers, int light) {
+            HuntTraceRenderer.render(mob,pose,buffers,partial);
             if (mob instanceof RedCladGhost ghost) RedGhostTrace.render(ghost, pose, buffers, partial);
             if (mob instanceof LongNightBeast.Hag hag) NightHagTrace.render(hag, pose, buffers, partial);
             super.render(mob, yaw, partial, pose, buffers, light);
@@ -55,6 +56,7 @@ public final class WildCreatureRenderers {
         @Override public boolean shouldRender(T mob, net.minecraft.client.renderer.culling.Frustum frustum,
                                               double x, double y, double z) {
             if (super.shouldRender(mob, frustum, x, y, z)) return true;
+            if(mob.shouldRender(x,y,z) && HuntTraceRenderer.visible(mob,frustum))return true;
             if (mob instanceof RedCladGhost ghost && mob.shouldRender(x,y,z)
                     && ghost.clothTrace().filter(p -> ghost.level().hasChunkAt(p))
                             .map(p -> frustum.isVisible(new net.minecraft.world.phys.AABB(p).inflate(.6))).orElse(false)) return true;

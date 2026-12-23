@@ -39,6 +39,7 @@ final class WerewolfPresence {
         if (!world.hasChunkAt(ground)) return;
         var state=world.getBlockState(ground);
         if (state.isAir() || !state.getFluidState().isEmpty() || state.getCollisionShape(world,ground).isEmpty()) return;
+        wolf.markScuff(ground);
         Vec3 backwards=wolf.getLookAngle().multiply(-.52,0,-.52);
         var pos=wolf.position().add(backwards);
         world.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK,state),pos.x,pos.y+.05,pos.z,6,.25,.06,.22,.04);

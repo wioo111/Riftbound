@@ -49,6 +49,8 @@ final class WendigoPresence {
             if (!state.is(BlockTags.LOGS)) continue;
             world.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK,state),
                     bark.getX()+.5,bark.getY()+.35,bark.getZ()+.5,5,.3,.08,.3,.05);
+            BlockPos ground=at.below();
+            hunter.markHuntTrace(bark,world.hasChunkAt(ground)&&world.getBlockState(ground).isFaceSturdy(world,ground,net.minecraft.core.Direction.UP)?ground:null);
             // A few pale brittle fragments appear close to actual ground only.
             if (world.hasChunkAt(at.below()) && !world.getBlockState(at.below()).isAir())
                 world.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK,Blocks.BONE_BLOCK.defaultBlockState()),

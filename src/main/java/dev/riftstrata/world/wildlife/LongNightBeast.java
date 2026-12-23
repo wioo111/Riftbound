@@ -176,6 +176,20 @@ abstract class LongNightBeast extends WildMonster {
         protected void onChargeEnd(){}
     }
     static final class Wendigo extends Charger {
+        private static final net.minecraft.network.syncher.EntityDataAccessor<java.util.Optional<BlockPos>> TREE =
+                net.minecraft.network.syncher.SynchedEntityData.defineId(Wendigo.class,net.minecraft.network.syncher.EntityDataSerializers.OPTIONAL_BLOCK_POS);
+        private static final net.minecraft.network.syncher.EntityDataAccessor<java.util.Optional<BlockPos>> BONES =
+                net.minecraft.network.syncher.SynchedEntityData.defineId(Wendigo.class,net.minecraft.network.syncher.EntityDataSerializers.OPTIONAL_BLOCK_POS);
+        private long traceUntil;
+        @Override protected void defineSynchedData(){super.defineSynchedData();entityData.define(TREE,java.util.Optional.empty());entityData.define(BONES,java.util.Optional.empty());}
+        java.util.Optional<BlockPos> treeTrace(){return entityData.get(TREE);}
+        java.util.Optional<BlockPos> boneTrace(){return entityData.get(BONES);}
+        void markHuntTrace(BlockPos trunk, BlockPos ground){
+            if(level().isClientSide)return;
+            entityData.set(TREE,java.util.Optional.of(trunk.immutable()));
+            entityData.set(BONES,ground==null?java.util.Optional.empty():java.util.Optional.of(ground.immutable()));
+            traceUntil=level().getGameTime()+120;
+        }
         Wendigo(EntityType<? extends Monster> type,Level level){super(type,level);}
         @Override Profile profile(){return Profile.WENDIGO;}
         @Override int travelTicks(){return 11;}
@@ -189,6 +203,11 @@ abstract class LongNightBeast extends WildMonster {
             if (visible(getTarget(), 14) && Math.floorMod(tickCount + getId(),80)==0)
                 cue("breath", .48f);
             if (!recovering()) WendigoPresence.disturb(this);
+            if (treeTrace().isPresent() && (level().getGameTime()>=traceUntil
+                    || !treeTrace().filter(p->level().hasChunkAt(p) && p.closerToCenterThan(position(),12)
+                        && level().getBlockState(p).is(net.minecraft.tags.BlockTags.LOGS)).isPresent())){
+                entityData.set(TREE,java.util.Optional.empty());entityData.set(BONES,java.util.Optional.empty());
+            }
         }
         @Override protected void onWallImpact(){cue("impact", .75f);}
         @Override protected float getStandingEyeHeight(net.minecraft.world.entity.Pose pose, net.minecraft.world.entity.EntityDimensions dimensions){
@@ -196,6 +215,12 @@ abstract class LongNightBeast extends WildMonster {
         }
     }
     static final class Werewolf extends Charger {
+        private static final net.minecraft.network.syncher.EntityDataAccessor<java.util.Optional<BlockPos>> SCUFF =
+                net.minecraft.network.syncher.SynchedEntityData.defineId(Werewolf.class,net.minecraft.network.syncher.EntityDataSerializers.OPTIONAL_BLOCK_POS);
+        private long traceUntil;
+        @Override protected void defineSynchedData(){super.defineSynchedData();entityData.define(SCUFF,java.util.Optional.empty());}
+        java.util.Optional<BlockPos> scuffTrace(){return entityData.get(SCUFF);}
+        void markScuff(BlockPos ground){if(!level().isClientSide){entityData.set(SCUFF,java.util.Optional.of(ground.immutable()));traceUntil=level().getGameTime()+100;}}
         Werewolf(EntityType<? extends Monster> type,Level level){super(type,level);}
         @Override Profile profile(){return Profile.WOLF;}
         @Override int travelTicks(){return 8;}
@@ -212,6 +237,10 @@ abstract class LongNightBeast extends WildMonster {
                 if (player!=null && validPlayer(player) && distanceToSqr(player)>=196) cue("howl",1.1f);
             }
             if (!recovering()) WerewolfPresence.hunting(this);
+            if(scuffTrace().isPresent() && (level().getGameTime()>=traceUntil
+                    || !scuffTrace().filter(p->level().hasChunkAt(p) && p.closerToCenterThan(position(),12)
+                        && level().getBlockState(p).isFaceSturdy(level(),p,net.minecraft.core.Direction.UP)).isPresent()))
+                entityData.set(SCUFF,java.util.Optional.empty());
         }
     }
     static final class Wraith extends LongNightBeast {

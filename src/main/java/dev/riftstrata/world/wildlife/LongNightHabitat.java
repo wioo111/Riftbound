@@ -17,7 +17,7 @@ final class LongNightHabitat {
         boolean sky = level.canSeeSky(pos);
         return switch (id) {
             case "wendigo" -> sky && treeEdge(level,pos);
-            case "werewolf" -> sky && level.getMoonPhase() == 0;
+            case "werewolf" -> sky && level.getMoonPhase() == 0 && treeEdge(level,pos);
             case "wraith" -> sky || pos.getY() >= 25;
             case "coffin_revenant" -> village(level,pos);
             case "night_hag" -> village(level,pos) || NightHagImmersion.woodedRuin(level,pos);
