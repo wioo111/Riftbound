@@ -1463,5 +1463,11 @@
   "subtitles.riftstrata.copper_sentinel.step": "Heavy copper step",
   "subtitles.riftstrata.copper_sentinel.strike": "Copper arm strikes",
   "subtitles.riftstrata.copper_sentinel.hurt": "Copper shell rattles",
-  "subtitles.riftstrata.copper_sentinel.death": "Copper mechanism stalls"
+  "subtitles.riftstrata.copper_sentinel.death": "Copper mechanism stalls",
+  "subtitles.riftstrata.rift.void_eel.glide": "Void eel glides",
+  "subtitles.riftstrata.rift.void_eel.open": "Void eel opens jaws",
+  "subtitles.riftstrata.rift.void_eel.snap": "Void eel snaps",
+  "subtitles.riftstrata.rift.void_eel.rift": "Void eel fades into rift",
+  "subtitles.riftstrata.rift.void_eel.hurt": "Void eel hurt",
+  "subtitles.riftstrata.rift.void_eel.death": "Void eel dies"
 }

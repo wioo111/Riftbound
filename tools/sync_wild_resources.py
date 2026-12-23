@@ -106,6 +106,7 @@ def main():
             load(ROOT / "art/immersion/lost_sentinel" / (language + ".json")),
             load(TOOLS / "immersion_star_deer_fragments" / (language + ".json")),
             load(TOOLS / "immersion_rift_hound_fragments" / (language + ".json")),
+            load(TOOLS / "immersion_void_eel_fragments" / (language + ".json")),
             load(ROOT / "art/immersion/court_guard" / (language + ".json")),
             load(TOOLS / "long_night_trail_translations.json")[language],
             load(TOOLS / "long_night_e_locales.json")[language],
@@ -135,6 +136,7 @@ def main():
     append(sounds, load(ROOT/"art/immersion/lost_sentinel"/"sounds.json"), soundkeys)
     append(sounds, load(TOOLS/"immersion_star_deer_fragments"/"sounds.json"), soundkeys)
     append(sounds, load(TOOLS/"immersion_rift_hound_fragments"/"sounds.json"), soundkeys)
+    append(sounds, load(TOOLS/"immersion_void_eel_fragments"/"sounds.json"), soundkeys)
     append(sounds, load(ROOT/"art/immersion/court_guard"/"sounds.json"), soundkeys)
     append(sounds, load(TOOLS / "long_night_e_sounds.json"), soundkeys)
     append(sounds, story.get("sounds", {}), soundkeys)

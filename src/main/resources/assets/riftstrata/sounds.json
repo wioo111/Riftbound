@@ -1195,5 +1195,59 @@
     "sounds": [
       "riftstrata:entity/copper_sentinel/death"
     ]
+  },
+  "rift.void_eel.glide": {
+    "subtitle": "subtitles.riftstrata.rift.void_eel.glide",
+    "sounds": [
+      {
+        "name": "riftstrata:riftlife/void_eel/glide",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "rift.void_eel.open": {
+    "subtitle": "subtitles.riftstrata.rift.void_eel.open",
+    "sounds": [
+      {
+        "name": "riftstrata:riftlife/void_eel/open",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "rift.void_eel.snap": {
+    "subtitle": "subtitles.riftstrata.rift.void_eel.snap",
+    "sounds": [
+      {
+        "name": "riftstrata:riftlife/void_eel/snap",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "rift.void_eel.rift": {
+    "subtitle": "subtitles.riftstrata.rift.void_eel.rift",
+    "sounds": [
+      {
+        "name": "riftstrata:riftlife/void_eel/rift",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "rift.void_eel.hurt": {
+    "subtitle": "subtitles.riftstrata.rift.void_eel.hurt",
+    "sounds": [
+      {
+        "name": "riftstrata:riftlife/void_eel/hurt",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "rift.void_eel.death": {
+    "subtitle": "subtitles.riftstrata.rift.void_eel.death",
+    "sounds": [
+      {
+        "name": "riftstrata:riftlife/void_eel/death",
+        "attenuation_distance": 16
+      }
+    ]
   }
 }

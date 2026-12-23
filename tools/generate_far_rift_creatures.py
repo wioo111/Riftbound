@@ -680,3 +680,5 @@ if __name__ == '__main__':
     immersion_star_deer.deer()
     import immersion_rift_hound
     immersion_rift_hound.hound()
+    import immersion_void_eel
+    immersion_void_eel.eel()
