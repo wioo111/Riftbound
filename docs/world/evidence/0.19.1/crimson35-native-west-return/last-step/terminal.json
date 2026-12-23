@@ -1,0 +1,23 @@
+{
+  "passed": true,
+  "arm": "A",
+  "prod": "47349088a63d734dccc898e2997b9b75b89063fe8211b29aab86adf63bf943ac",
+  "observer": "e8ee62c850edc2a85c1f8e2ac711381fd7b98a99abe10057f07edb9796d7e67e",
+  "cart_uuid": null,
+  "exit": 0,
+  "eof": true,
+  "forced": false,
+  "dimensions": [
+    "minecraft:overworld",
+    "minecraft:the_end",
+    "minecraft:the_nether",
+    "riftstrata:far_rift"
+  ],
+  "marks": [
+    "CRIMSONWEST35_COLD_JOIN actual same saved actor=35000000-0000-4000-8000-000000000035 pos=(-273.5, 63.99716991135538, 1316.487500011921), no reposition/no item use",
+    "CRIMSONWEST35_TOP_LADDER original=BlockPos{x=-274, y=63, z=1316} actor=(-273.5, 64.125, 1316.487500011921)",
+    "CRIMSONWEST35_PASS same persisted actor stepped off natural ladder onto outdoors platform (-273.5, 64.0, 1315.5275000119204) hp=19.12 original root=a196ebca-4ce7-4bf2-95c4-a4bf66571878 no new joins and one original spine"
+  ],
+  "source_untouched": true,
+  "raw_sha": "5146769f40d95fe60cea165e4144ca1ba77dd4b1fb235693841fd54a620f454c"
+}

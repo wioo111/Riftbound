@@ -1,0 +1,33 @@
+{
+  "passed": false,
+  "arm": "A",
+  "prod": "47349088a63d734dccc898e2997b9b75b89063fe8211b29aab86adf63bf943ac",
+  "observer": "3f9c167e5837000cfd9ccc957b5d7bc82f235cb7bda761da2bc8e04148b6216c",
+  "cart_uuid": null,
+  "exit": 0,
+  "eof": true,
+  "forced": false,
+  "dimensions": [
+    "minecraft:overworld",
+    "minecraft:the_end",
+    "minecraft:the_nether",
+    "riftstrata:far_rift"
+  ],
+  "marks": [
+    "CRIMSONWEST35_COLD_JOIN actual same saved actor=35000000-0000-4000-8000-000000000035 pos=(-275.6200000000002, -41.0, 1323.5), no reposition/no item use",
+    "CRIMSONWEST35_COLD_ROOT existing=a196ebca-4ce7-4bf2-95c4-a4bf66571878 hp=148.0 no new root at rejoin",
+    "CRIMSONWEST35_CHECK phase=2 index=120 player=(-279.5, -35.0, 1322.5) hp=20.0",
+    "CRIMSONWEST35_CHECK phase=2 index=108 player=(-279.5, -23.0, 1322.5) hp=20.0",
+    "CRIMSONWEST35_CHECK phase=2 index=96 player=(-279.5, -11.0, 1322.5) hp=20.0",
+    "CRIMSONWEST35_CHECK phase=2 index=84 player=(-279.5, 1.0, 1322.5) hp=20.0",
+    "CRIMSONWEST35_CHECK phase=2 index=72 player=(-279.5, 13.0, 1322.5) hp=20.0",
+    "CRIMSONWEST35_CHECK phase=2 index=60 player=(-279.5, 25.0, 1322.5) hp=20.0",
+    "CRIMSONWEST35_CHECK phase=2 index=48 player=(-279.5, 37.0, 1322.5) hp=20.0",
+    "CRIMSONWEST35_CHECK phase=2 index=36 player=(-279.5, 47.0, 1324.5) hp=20.0",
+    "CRIMSONWEST35_CHECK phase=2 index=24 player=(-273.5, 47.0, 1322.5) hp=20.0",
+    "CRIMSONWEST35_CHECK phase=2 index=12 player=(-273.5, 53.0, 1316.5) hp=19.286667",
+    "CRIMSONWEST35_HOLD java.lang.IllegalStateException: blocked native route BlockPos{x=-274, y=64, z=1315} observed=(-273.5, 63.99716991135538, 1316.487500011921)"
+  ],
+  "source_untouched": true,
+  "raw_sha": "c36b1dcbf7ad5ee6f73e1e660aba411abe34bf4d9d7c8095748b08ab468ec4c5"
+}

@@ -1,0 +1,80 @@
+{
+  "arms": {
+    "descend": {
+      "raw_sha": "1e5a806b3574fb24f395ade207c8af223d29caea03508992b224087e9b84a1ac",
+      "strict_pass": false,
+      "observer": "56c9011f69d9df1ba0167a62f0fba00524afe59bca2d934f9e56b627b04c7a6a",
+      "player": {
+        "sha": "3437d72fafbba5f8d32656e3035ec03946f5e0ca24b55dfce5a5c7f376a8a1cf",
+        "xyz": [
+          -275.6200000000002,
+          -41.0,
+          1323.5
+        ],
+        "hp": 20.0,
+        "grounded": false,
+        "spines": 1
+      }
+    },
+    "cold-memory": {
+      "raw_sha": "3d885cfd79b415b264efa443e2048a130945005366273db8dd77f1230f47ed80",
+      "strict_pass": false,
+      "observer": "3f9c167e5837000cfd9ccc957b5d7bc82f235cb7bda761da2bc8e04148b6216c",
+      "player": {
+        "sha": "5d96fc21c753b740c21a0c32446184a9511c75ce4d5f08ed47b3676abd6658c9",
+        "xyz": [
+          -275.6200000000002,
+          -41.0,
+          1323.5
+        ],
+        "hp": 20.0,
+        "grounded": false,
+        "spines": 1
+      }
+    },
+    "cold-ascent": {
+      "raw_sha": "c36b1dcbf7ad5ee6f73e1e660aba411abe34bf4d9d7c8095748b08ab468ec4c5",
+      "strict_pass": false,
+      "observer": "3f9c167e5837000cfd9ccc957b5d7bc82f235cb7bda761da2bc8e04148b6216c",
+      "player": {
+        "sha": "86c4131369672edcc6cc22dcf0d070568e4a7cb8b626a5df28a3dcc7edc82374",
+        "xyz": [
+          -273.5,
+          63.99716991135538,
+          1316.487500011921
+        ],
+        "hp": 19.1200008392334,
+        "grounded": false,
+        "spines": 1
+      }
+    },
+    "last-step": {
+      "raw_sha": "5146769f40d95fe60cea165e4144ca1ba77dd4b1fb235693841fd54a620f454c",
+      "strict_pass": true,
+      "observer": "e8ee62c850edc2a85c1f8e2ac711381fd7b98a99abe10057f07edb9796d7e67e",
+      "player": {
+        "sha": "4876a0358d3e0bb4441ee396de3154dc39e46f41fe5ad200179d8354a22cc453",
+        "xyz": [
+          -273.5,
+          64.0,
+          1315.5275000119204
+        ],
+        "hp": 19.1200008392334,
+        "grounded": true,
+        "spines": 1
+      }
+    }
+  },
+  "production_sha": "47349088a63d734dccc898e2997b9b75b89063fe8211b29aab86adf63bf943ac",
+  "seed": 948123,
+  "stored_boss_uuid": "a196ebca-4ce7-4bf2-95c4-a4bf66571878",
+  "spawn_and_first_real_residency_cold_HP": 148,
+  "control_only": true,
+  "forced_chunks_after_every_observed_arm": 0,
+  "limitations": [
+    "Scripted native grounded and ladder-bounded protocol actor, not physical GUI input; initially provided ordinary iron kit and original spines",
+    "The four arms form one synthetic saved continuity, not a single continuous JVM",
+    "Only one route natural west shaft qualified; no result for wet east shaft",
+    "Final alive Boss not asserted at the surface; absence in bounded final entity read does not establish a despawn cause. No new root appeared."
+  ]
+}

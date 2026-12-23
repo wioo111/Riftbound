@@ -1,0 +1,21 @@
+{
+  "passed": false,
+  "arm": "A",
+  "prod": "47349088a63d734dccc898e2997b9b75b89063fe8211b29aab86adf63bf943ac",
+  "observer": "3f9c167e5837000cfd9ccc957b5d7bc82f235cb7bda761da2bc8e04148b6216c",
+  "cart_uuid": null,
+  "exit": 0,
+  "eof": true,
+  "forced": false,
+  "dimensions": [
+    "minecraft:overworld",
+    "minecraft:the_end",
+    "minecraft:the_nether",
+    "riftstrata:far_rift"
+  ],
+  "marks": [
+    "CRIMSONWEST35_COLD_JOIN actual same saved actor=35000000-0000-4000-8000-000000000035 pos=(-275.6200000000002, -41.0, 1323.5), no reposition/no item use"
+  ],
+  "source_untouched": true,
+  "raw_sha": "3d885cfd79b415b264efa443e2048a130945005366273db8dd77f1230f47ed80"
+}

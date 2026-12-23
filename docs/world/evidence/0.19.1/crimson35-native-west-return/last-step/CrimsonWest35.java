@@ -1,0 +1,91 @@
+package privateqa.crimson;
+import java.util.UUID;
+import com.mojang.authlib.GameProfile;
+import io.netty.channel.embedded.EmbeddedChannel;
+import io.netty.util.ReferenceCountUtil;
+import net.minecraft.commands.Commands;
+import net.minecraft.core.BlockPos;
+import net.minecraft.network.*;
+import net.minecraft.network.protocol.*;
+import net.minecraft.network.protocol.game.*;
+import net.minecraft.server.level.*;
+import net.minecraft.world.*;
+import net.minecraft.world.entity.vehicle.Minecart;
+import net.minecraft.world.level.*;
+import net.minecraft.world.level.block.*;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.storage.LevelResource;
+import net.minecraft.world.phys.*;
+import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.event.RegisterCommandsEvent;
+import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.fml.common.Mod;
+@Mod("crimsonwest35qa") public final class CrimsonWest35 {
+ static final int[][] ROUTE={{-274,64,1315},{-274,64,1316},{-274,63,1316},{-274,62,1316},{-274,61,1316},{-274,60,1316},{-274,59,1316},{-274,58,1316},{-274,57,1316},{-274,56,1316},{-274,55,1316},{-274,54,1316},{-274,53,1316},{-274,52,1316},{-274,51,1316},{-274,50,1316},{-274,49,1316},{-274,48,1316},{-274,47,1316},{-274,47,1317},{-274,47,1318},{-274,47,1319},{-274,47,1320},{-274,47,1321},{-274,47,1322},{-275,47,1322},{-276,47,1322},{-276,47,1323},{-276,47,1324},{-276,47,1325},{-276,47,1326},{-277,47,1326},{-278,47,1326},{-279,47,1326},{-280,47,1326},{-280,47,1325},{-280,47,1324},{-280,47,1323},{-280,47,1322},{-280,46,1322},{-280,45,1322},{-280,44,1322},{-280,43,1322},{-280,42,1322},{-280,41,1322},{-280,40,1322},{-280,39,1322},{-280,38,1322},{-280,37,1322},{-280,36,1322},{-280,35,1322},{-280,34,1322},{-280,33,1322},{-280,32,1322},{-280,31,1322},{-280,30,1322},{-280,29,1322},{-280,28,1322},{-280,27,1322},{-280,26,1322},{-280,25,1322},{-280,24,1322},{-280,23,1322},{-280,22,1322},{-280,21,1322},{-280,20,1322},{-280,19,1322},{-280,18,1322},{-280,17,1322},{-280,16,1322},{-280,15,1322},{-280,14,1322},{-280,13,1322},{-280,12,1322},{-280,11,1322},{-280,10,1322},{-280,9,1322},{-280,8,1322},{-280,7,1322},{-280,6,1322},{-280,5,1322},{-280,4,1322},{-280,3,1322},{-280,2,1322},{-280,1,1322},{-280,0,1322},{-280,-1,1322},{-280,-2,1322},{-280,-3,1322},{-280,-4,1322},{-280,-5,1322},{-280,-6,1322},{-280,-7,1322},{-280,-8,1322},{-280,-9,1322},{-280,-10,1322},{-280,-11,1322},{-280,-12,1322},{-280,-13,1322},{-280,-14,1322},{-280,-15,1322},{-280,-16,1322},{-280,-17,1322},{-280,-18,1322},{-280,-19,1322},{-280,-20,1322},{-280,-21,1322},{-280,-22,1322},{-280,-23,1322},{-280,-24,1322},{-280,-25,1322},{-280,-26,1322},{-280,-27,1322},{-280,-28,1322},{-280,-29,1322},{-280,-30,1322},{-280,-31,1322},{-280,-32,1322},{-280,-33,1322},{-280,-34,1322},{-280,-35,1322},{-280,-36,1322},{-280,-37,1322},{-280,-38,1322},{-280,-39,1322},{-280,-40,1322},{-280,-41,1322},{-280,-41,1323},{-279,-41,1323},{-278,-41,1323},{-277,-41,1323},{-276,-41,1323},{-275,-41,1323},{-274,-41,1323},{-273,-41,1323},{-273,-41,1324},{-273,-41,1325},{-273,-41,1326},{-273,-41,1327}};
+ static final UUID ACTOR=UUID.fromString("35000000-0000-4000-8000-000000000035");
+ static final net.minecraft.resources.ResourceLocation CRIMSON = new net.minecraft.resources.ResourceLocation("riftstrata","crimson");
+ ServerLevel w; ServerPlayer p; EmbeddedChannel wire;
+ long start,oldTick; int phase,index,stalled,newBoss;
+ final UUID expected=UUID.fromString("a196ebca-4ce7-4bf2-95c4-a4bf66571878"); UUID brain; float lowest=20F;
+ public CrimsonWest35(){if(Boolean.getBoolean("riftstrata.qa.crimsonwest35")){MinecraftForge.EVENT_BUS.addListener(this::command); MinecraftForge.EVENT_BUS.addListener(this::tick);MinecraftForge.EVENT_BUS.addListener(this::joined);}}
+ static void log(String x){System.out.println("CRIMSONWEST35_"+x);}
+ static void need(boolean t,String reason){if(!t)throw new IllegalStateException(reason);}
+ void command(RegisterCommandsEvent e){e.getDispatcher().register(Commands.literal("crimsonwest35").requires(c->c.getEntity()==null&&c.hasPermission(4)).executes(c->{
+   try{w=c.getSource().getServer().overworld();
+    need(phase==0&&w.getSeed()==948123&&w.getForcedChunks().isEmpty()&&w.players().isEmpty()&&w.getServer().getWorldPath(LevelResource.ROOT).normalize().getFileName().toString().equals("CrimsonWest35Synthetic"),"sealed synthetic clone only");
+    need(java.nio.file.Files.exists(w.getServer().getWorldPath(LevelResource.PLAYER_DATA_DIR).resolve(ACTOR+".dat")),"same real saved QA identity");
+    p=new ServerPlayer(w.getServer(),w,new GameProfile(ACTOR,"CrimsonWest35"));
+    var conn=new Connection(PacketFlow.SERVERBOUND);wire=new EmbeddedChannel(conn);conn.setProtocol(ConnectionProtocol.PLAY);wire.runPendingTasks();
+    w.getServer().getPlayerList().placeNewPlayer(conn,p);w.getServer().getConnection().getConnections().add(conn);
+    need(p.gameMode.getGameModeForPlayer()==GameType.SURVIVAL&&p.position().distanceTo(new Vec3(-273.5,63.99716991135538,1316.487500011921))<.003&&p.getHealth()>=18,"cold actor exactly native saved mid-return position and health: "+p.position());
+    need(p.getInventory().countItem(net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(new net.minecraft.resources.ResourceLocation("riftstrata","bloody_spine")))==1,"cold preserved original single spine");
+    start=w.getGameTime();phase=2;index=0;brain=expected;log("COLD_JOIN actual same saved actor="+ACTOR+" pos="+p.position()+", no reposition/no item use");
+   }catch(Throwable f){end("HOLD setup "+f);}return 1;}));}
+ void drain(){
+   wire.runPendingTasks();Object o;ClientboundPlayerPositionPacket t=null;
+   while((o=wire.readOutbound())!=null)try{if(o instanceof ClientboundPlayerPositionPacket x)t=x;if(o instanceof ClientboundKeepAlivePacket k)p.connection.handleKeepAlive(new ServerboundKeepAlivePacket(k.getId()));}finally{ReferenceCountUtil.release(o);}
+   if(t!=null)p.connection.handleAcceptTeleportPacket(new ServerboundAcceptTeleportationPacket(t.getId()));
+ }
+ static BlockPos pt(int i){var q=ROUTE[i];return new BlockPos(q[0],q[1],q[2]);}
+ boolean ladder(BlockPos q){return w.hasChunkAt(q)&&w.getBlockState(q).is(Blocks.LADDER)&&w.getFluidState(q).isEmpty();}
+ void tick(TickEvent.ServerTickEvent e){if(e.phase!=TickEvent.Phase.END||phase<=0||p==null)return;
+  try {drain();long now=w.getGameTime();if(now==oldTick)return;oldTick=now;
+   need(now-start<3100,"route time cap phase="+phase+" index="+index);
+   need(p.isAlive()&&p.level()==w&&p.getHealth()>=10&&p.getActiveEffects().isEmpty()&&w.getForcedChunks().isEmpty(),"safe living actor, no potion effects or tickets");
+   lowest=Math.min(lowest,p.getHealth());
+   if(!w.isPositionEntityTicking(p.blockPosition()))return;
+   p.setDeltaMovement(Vec3.ZERO);p.doTick();
+   if(now%20==0){p.connection.handleMovePlayer(new ServerboundMovePlayerPacket.Pos(p.getX(),p.getY(),p.getZ(),p.onGround()));w.getChunkSource().move(p);}
+   var exit=pt(0);var ladderTop=new BlockPos(-274,63,1316);
+   need(ladder(ladderTop)&&w.getBlockState(exit.below()).isFaceSturdy(w,exit.below(),net.minecraft.core.Direction.UP)
+       &&w.getBlockState(exit).isAir()&&w.getBlockState(exit.above()).isAir()&&w.canSeeSky(exit),
+       "same dry original two-high platform and safe exposed exit with full support");
+   if(index==0){
+    need(p.blockPosition().equals(ladderTop)&&p.onClimbable(),"feet remain on actual original top ladder");
+    double lift=(exit.getY()+.125)-p.getY();need(lift>0&&lift<=.15,"small actual top-ladder climb");
+    p.move(net.minecraft.world.entity.MoverType.PLAYER,new Vec3(0,lift,0));
+    need(p.getY()>exit.getY()+.08&&w.noCollision(p,p.getBoundingBox()),"actual collision-safe finishing ladder lift "+p.position());
+    index=1;log("TOP_LADDER original="+ladderTop+" actor="+p.position());return;
+   }
+   var at=Vec3.atBottomCenterOf(exit);var d=new Vec3(at.x-p.getX(),0,at.z-p.getZ());
+   if(d.length()>.045){
+    need(p.getY()>=64.0,"feet above actual platform lip before moving horizontally "+p.position());
+    Vec3 before=p.position();p.move(net.minecraft.world.entity.MoverType.PLAYER,d.scale(Math.min(1,.16/d.length())));
+    need(p.position().distanceTo(before)>.03&&w.noCollision(p,p.getBoundingBox()),"real final step through actual lip "+p.position());return;
+   }
+   p.move(net.minecraft.world.entity.MoverType.PLAYER,new Vec3(0,-.16,0));
+   need(p.blockPosition().equals(exit)&&p.onGround()&&Math.abs(p.getY()-64)<.001&&newBoss==0&&p.getInventory().countItem(net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(new net.minecraft.resources.ResourceLocation("riftstrata","bloody_spine")))==1,
+        "actual supported outside exit with no new root and one original spine "+p.position());
+   end("PASS same persisted actor stepped off natural ladder onto outdoors platform "+p.position()+" hp="+p.getHealth()+" original root="+brain+" no new joins and one original spine");
+  }catch(Throwable f){end("HOLD "+f);}
+ }
+ void joined(net.minecraftforge.event.entity.EntityJoinLevelEvent e){
+  if(e.getLevel()==w&&phase>0&&e.getEntity() instanceof dev.riftstrata.brain.CthulhuBrain&&!e.loadedFromDisk()){
+   newBoss++;log("UNEXPECTED_NEW_ROOT "+e.getEntity().getUUID());
+  }
+ }
+ void end(String s){phase=-1;log(s);if(p!=null&&wire!=null&&p.connection!=null){
+  w.getServer().getConnection().getConnections().remove(p.connection.connection);
+  w.getServer().getPlayerList().remove(p);wire.finishAndReleaseAll();p=null;
+ }}
+}
