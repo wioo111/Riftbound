@@ -1,0 +1,133 @@
+Compiled from "TidalEcho.java"
+final class dev.riftstrata.world.echoes.TidalEcho$Period extends java.lang.Record {
+  private final long expiry;
+    descriptor: J
+
+  private final boolean active;
+    descriptor: Z
+
+  private final net.minecraft.core.BlockPos gap;
+    descriptor: Lnet/minecraft/core/BlockPos;
+
+  private final long inactiveSince;
+    descriptor: J
+
+  private final java.lang.ref.WeakReference<net.minecraft.world.level.block.entity.ConduitBlockEntity> inactiveCore;
+    descriptor: Ljava/lang/ref/WeakReference;
+
+  dev.riftstrata.world.echoes.TidalEcho$Period(long, boolean, net.minecraft.core.BlockPos);
+    descriptor: (JZLnet/minecraft/core/BlockPos;)V
+    Code:
+       0: aload_0
+       1: lload_1
+       2: iload_3
+       3: aload         4
+       5: ldc2_w        #26                 // long -1l
+       8: aconst_null
+       9: invokespecial #30                 // Method "<init>":(JZLnet/minecraft/core/BlockPos;JLjava/lang/ref/WeakReference;)V
+      12: return
+
+  private dev.riftstrata.world.echoes.TidalEcho$Period(long, boolean, net.minecraft.core.BlockPos, long, java.lang.ref.WeakReference<net.minecraft.world.level.block.entity.ConduitBlockEntity>);
+    descriptor: (JZLnet/minecraft/core/BlockPos;JLjava/lang/ref/WeakReference;)V
+    Code:
+       0: aload_0
+       1: invokespecial #34                 // Method java/lang/Record."<init>":()V
+       4: aload_0
+       5: lload_1
+       6: putfield      #36                 // Field expiry:J
+       9: aload_0
+      10: iload_3
+      11: putfield      #38                 // Field active:Z
+      14: aload_0
+      15: aload         4
+      17: putfield      #40                 // Field gap:Lnet/minecraft/core/BlockPos;
+      20: aload_0
+      21: lload         5
+      23: putfield      #42                 // Field inactiveSince:J
+      26: aload_0
+      27: aload         7
+      29: putfield      #44                 // Field inactiveCore:Ljava/lang/ref/WeakReference;
+      32: return
+
+  dev.riftstrata.world.echoes.TidalEcho$Period withInactiveSince(long, net.minecraft.world.level.block.entity.ConduitBlockEntity);
+    descriptor: (JLnet/minecraft/world/level/block/entity/ConduitBlockEntity;)Ldev/riftstrata/world/echoes/TidalEcho$Period;
+    Code:
+       0: new           #2                  // class dev/riftstrata/world/echoes/TidalEcho$Period
+       3: dup
+       4: aload_0
+       5: getfield      #36                 // Field expiry:J
+       8: aload_0
+       9: getfield      #38                 // Field active:Z
+      12: aload_0
+      13: getfield      #40                 // Field gap:Lnet/minecraft/core/BlockPos;
+      16: lload_1
+      17: lload_1
+      18: ldc2_w        #26                 // long -1l
+      21: lcmp
+      22: ifne          29
+      25: aconst_null
+      26: goto          37
+      29: new           #52                 // class java/lang/ref/WeakReference
+      32: dup
+      33: aload_3
+      34: invokespecial #55                 // Method java/lang/ref/WeakReference."<init>":(Ljava/lang/Object;)V
+      37: invokespecial #30                 // Method "<init>":(JZLnet/minecraft/core/BlockPos;JLjava/lang/ref/WeakReference;)V
+      40: areturn
+
+  public final java.lang.String toString();
+    descriptor: ()Ljava/lang/String;
+    Code:
+       0: aload_0
+       1: invokedynamic #74,  0             // InvokeDynamic #0:toString:(Ldev/riftstrata/world/echoes/TidalEcho$Period;)Ljava/lang/String;
+       6: areturn
+
+  public final int hashCode();
+    descriptor: ()I
+    Code:
+       0: aload_0
+       1: invokedynamic #79,  0             // InvokeDynamic #0:hashCode:(Ldev/riftstrata/world/echoes/TidalEcho$Period;)I
+       6: ireturn
+
+  public final boolean equals(java.lang.Object);
+    descriptor: (Ljava/lang/Object;)Z
+    Code:
+       0: aload_0
+       1: aload_1
+       2: invokedynamic #84,  0             // InvokeDynamic #0:equals:(Ldev/riftstrata/world/echoes/TidalEcho$Period;Ljava/lang/Object;)Z
+       7: ireturn
+
+  public long expiry();
+    descriptor: ()J
+    Code:
+       0: aload_0
+       1: getfield      #36                 // Field expiry:J
+       4: lreturn
+
+  public boolean active();
+    descriptor: ()Z
+    Code:
+       0: aload_0
+       1: getfield      #38                 // Field active:Z
+       4: ireturn
+
+  public net.minecraft.core.BlockPos gap();
+    descriptor: ()Lnet/minecraft/core/BlockPos;
+    Code:
+       0: aload_0
+       1: getfield      #40                 // Field gap:Lnet/minecraft/core/BlockPos;
+       4: areturn
+
+  public long inactiveSince();
+    descriptor: ()J
+    Code:
+       0: aload_0
+       1: getfield      #42                 // Field inactiveSince:J
+       4: lreturn
+
+  public java.lang.ref.WeakReference<net.minecraft.world.level.block.entity.ConduitBlockEntity> inactiveCore();
+    descriptor: ()Ljava/lang/ref/WeakReference;
+    Code:
+       0: aload_0
+       1: getfield      #44                 // Field inactiveCore:Ljava/lang/ref/WeakReference;
+       4: areturn
+}

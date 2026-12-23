@@ -1,0 +1,80 @@
+Compiled from "TidalEcho.java"
+final class dev.riftstrata.world.echoes.TidalEcho$NaturalSite extends java.lang.Record {
+  private final net.minecraft.core.BlockPos core;
+    descriptor: Lnet/minecraft/core/BlockPos;
+
+  private final boolean unavailable;
+    descriptor: Z
+
+  static final dev.riftstrata.world.echoes.TidalEcho$NaturalSite UNAVAILABLE;
+    descriptor: Ldev/riftstrata/world/echoes/TidalEcho$NaturalSite;
+
+  static final dev.riftstrata.world.echoes.TidalEcho$NaturalSite MISMATCH;
+    descriptor: Ldev/riftstrata/world/echoes/TidalEcho$NaturalSite;
+
+  private dev.riftstrata.world.echoes.TidalEcho$NaturalSite(net.minecraft.core.BlockPos, boolean);
+    descriptor: (Lnet/minecraft/core/BlockPos;Z)V
+    Code:
+       0: aload_0
+       1: invokespecial #25                 // Method java/lang/Record."<init>":()V
+       4: aload_0
+       5: aload_1
+       6: putfield      #27                 // Field core:Lnet/minecraft/core/BlockPos;
+       9: aload_0
+      10: iload_2
+      11: putfield      #29                 // Field unavailable:Z
+      14: return
+
+  public final java.lang.String toString();
+    descriptor: ()Ljava/lang/String;
+    Code:
+       0: aload_0
+       1: invokedynamic #45,  0             // InvokeDynamic #0:toString:(Ldev/riftstrata/world/echoes/TidalEcho$NaturalSite;)Ljava/lang/String;
+       6: areturn
+
+  public final int hashCode();
+    descriptor: ()I
+    Code:
+       0: aload_0
+       1: invokedynamic #50,  0             // InvokeDynamic #0:hashCode:(Ldev/riftstrata/world/echoes/TidalEcho$NaturalSite;)I
+       6: ireturn
+
+  public final boolean equals(java.lang.Object);
+    descriptor: (Ljava/lang/Object;)Z
+    Code:
+       0: aload_0
+       1: aload_1
+       2: invokedynamic #55,  0             // InvokeDynamic #0:equals:(Ldev/riftstrata/world/echoes/TidalEcho$NaturalSite;Ljava/lang/Object;)Z
+       7: ireturn
+
+  public net.minecraft.core.BlockPos core();
+    descriptor: ()Lnet/minecraft/core/BlockPos;
+    Code:
+       0: aload_0
+       1: getfield      #27                 // Field core:Lnet/minecraft/core/BlockPos;
+       4: areturn
+
+  public boolean unavailable();
+    descriptor: ()Z
+    Code:
+       0: aload_0
+       1: getfield      #29                 // Field unavailable:Z
+       4: ireturn
+
+  static {};
+    descriptor: ()V
+    Code:
+       0: new           #2                  // class dev/riftstrata/world/echoes/TidalEcho$NaturalSite
+       3: dup
+       4: aconst_null
+       5: iconst_1
+       6: invokespecial #60                 // Method "<init>":(Lnet/minecraft/core/BlockPos;Z)V
+       9: putstatic     #62                 // Field UNAVAILABLE:Ldev/riftstrata/world/echoes/TidalEcho$NaturalSite;
+      12: new           #2                  // class dev/riftstrata/world/echoes/TidalEcho$NaturalSite
+      15: dup
+      16: aconst_null
+      17: iconst_0
+      18: invokespecial #60                 // Method "<init>":(Lnet/minecraft/core/BlockPos;Z)V
+      21: putstatic     #64                 // Field MISMATCH:Ldev/riftstrata/world/echoes/TidalEcho$NaturalSite;
+      24: return
+}
