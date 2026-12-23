@@ -1,0 +1,59 @@
+[
+  {
+    "seed": 12001,
+    "x": -526,
+    "z": 44,
+    "grade": 80,
+    "join": 75,
+    "native_basecolumn_r1_rejections": [
+      "top ring -526,82,45 Block{minecraft:stone}",
+      "top ring -525,82,45 Block{minecraft:stone}"
+    ],
+    "r2_projection_remaining": []
+  },
+  {
+    "seed": 12001,
+    "x": -532,
+    "z": 23,
+    "grade": 73,
+    "join": 75,
+    "native_basecolumn_r1_rejections": [
+      "rise=-1",
+      "no pre-decoration solid cap",
+      "apron step=71 z=26",
+      "top ring -532,75,24 Block{minecraft:stone}",
+      "top ring -531,75,24 Block{minecraft:stone}"
+    ],
+    "r2_projection_remaining": [
+      "rise=-1",
+      "no pre-decoration solid cap",
+      "apron step=71 z=26",
+      "top ring -532,75,24 Block{minecraft:stone}",
+      "top ring -531,75,24 Block{minecraft:stone}"
+    ]
+  },
+  {
+    "seed": -50119,
+    "x": -210,
+    "z": -492,
+    "grade": 77,
+    "join": 73,
+    "native_basecolumn_r1_rejections": [
+      "top ring -210,79,-493 Block{minecraft:stone}",
+      "top ring -209,79,-493 Block{minecraft:stone}",
+      "top ring -209,79,-492 Block{minecraft:stone}"
+    ],
+    "r2_projection_remaining": [
+      "top ring -209,79,-492 Block{minecraft:stone}"
+    ]
+  },
+  {
+    "seed": -50119,
+    "x": -204,
+    "z": -471,
+    "grade": 78,
+    "join": 73,
+    "native_basecolumn_r1_rejections": [],
+    "r2_projection_remaining": []
+  }
+]

@@ -1,0 +1,39 @@
+{
+  "seed": 12001,
+  "jar": "9f28d24e7b56edd64660b21bb96828ec485b138ea164f0614c273fb5dfa98fc2",
+  "raw": "76518ca5b797fa2987fba3114184cccf88967595807ac31c564089b34e314fc1",
+  "observer": "e96b2c2e652a58e36dd0877db9f301e8d78f66150000394ea2bdfc06f433c32c",
+  "start_equal": true,
+  "player_sha": "d8b4f44a1c10a00f87c707baf161c4d4fb8386b4c40d42943cf68e6e42976f7c",
+  "player_footin": [
+    -524.5016306831851,
+    81.0,
+    41.5407670796271
+  ],
+  "block": [
+    -525,
+    81,
+    41
+  ],
+  "hp": 20.0,
+  "on_ground": true,
+  "spines": 1,
+  "milk_unused": true,
+  "food_unused": true,
+  "forced": [],
+  "source_70_unchanged": true,
+  "older_hermit_untouched": true,
+  "entity_search_full_window": [
+    -34,
+    -32,
+    1,
+    3
+  ],
+  "saved_brain_rows": [],
+  "saves": [
+    "minecraft:overworld",
+    "minecraft:the_end",
+    "minecraft:the_nether",
+    "riftstrata:far_rift"
+  ]
+}

@@ -1,0 +1,369 @@
+{
+  "actual_post_decoration_old_shaft_profiles": [
+    {
+      "columns": [
+        {
+          "levels": {
+            "73": "minecraft:red_terracotta",
+            "74": "minecraft:red_terracotta",
+            "75": "minecraft:red_terracotta",
+            "76": "minecraft:red_terracotta",
+            "77": "minecraft:red_terracotta",
+            "78": "minecraft:red_terracotta",
+            "79": "minecraft:red_terracotta",
+            "80": "minecraft:red_terracotta",
+            "81": "minecraft:red_terracotta",
+            "82": "minecraft:red_terracotta",
+            "83": "minecraft:red_mushroom_block",
+            "84": "minecraft:air",
+            "85": "minecraft:air",
+            "86": "minecraft:air",
+            "87": "minecraft:air",
+            "88": "minecraft:air",
+            "89": "minecraft:air",
+            "90": "minecraft:air",
+            "91": "minecraft:air",
+            "92": "minecraft:air",
+            "93": "minecraft:air",
+            "94": "minecraft:air"
+          },
+          "x": -526,
+          "z": 45
+        },
+        {
+          "levels": {
+            "73": "minecraft:ladder",
+            "74": "minecraft:ladder",
+            "75": "minecraft:ladder",
+            "76": "minecraft:ladder",
+            "77": "minecraft:ladder",
+            "78": "minecraft:ladder",
+            "79": "minecraft:ladder",
+            "80": "minecraft:ladder",
+            "81": "minecraft:ladder",
+            "82": "minecraft:ladder",
+            "83": "minecraft:red_mushroom_block",
+            "84": "minecraft:air",
+            "85": "minecraft:air",
+            "86": "minecraft:air",
+            "87": "minecraft:air",
+            "88": "minecraft:air",
+            "89": "minecraft:air",
+            "90": "minecraft:air",
+            "91": "minecraft:air",
+            "92": "minecraft:air",
+            "93": "minecraft:air",
+            "94": "minecraft:air"
+          },
+          "x": -526,
+          "z": 44
+        },
+        {
+          "levels": {
+            "73": "minecraft:air",
+            "74": "minecraft:air",
+            "75": "minecraft:air",
+            "76": "minecraft:air",
+            "77": "minecraft:air",
+            "78": "minecraft:air",
+            "79": "minecraft:air",
+            "80": "minecraft:red_sandstone",
+            "81": "minecraft:air",
+            "82": "minecraft:air",
+            "83": "minecraft:air",
+            "84": "minecraft:air",
+            "85": "minecraft:air",
+            "86": "minecraft:air",
+            "87": "minecraft:air",
+            "88": "minecraft:air",
+            "89": "minecraft:air",
+            "90": "minecraft:air",
+            "91": "minecraft:air",
+            "92": "minecraft:air",
+            "93": "minecraft:air",
+            "94": "minecraft:air"
+          },
+          "x": -526,
+          "z": 43
+        },
+        {
+          "levels": {
+            "73": "minecraft:air",
+            "74": "minecraft:air",
+            "75": "minecraft:dirt",
+            "76": "minecraft:dirt",
+            "77": "minecraft:dirt",
+            "78": "minecraft:dirt",
+            "79": "minecraft:dirt",
+            "80": "minecraft:grass_block",
+            "81": "minecraft:fern",
+            "82": "minecraft:air",
+            "83": "minecraft:air",
+            "84": "minecraft:air",
+            "85": "minecraft:air",
+            "86": "minecraft:air",
+            "87": "minecraft:air",
+            "88": "minecraft:air",
+            "89": "minecraft:air",
+            "90": "minecraft:air",
+            "91": "minecraft:air",
+            "92": "minecraft:air",
+            "93": "minecraft:air",
+            "94": "minecraft:air"
+          },
+          "x": -526,
+          "z": 42
+        },
+        {
+          "levels": {
+            "73": "minecraft:dirt",
+            "74": "minecraft:dirt",
+            "75": "minecraft:dirt",
+            "76": "minecraft:dirt",
+            "77": "minecraft:dirt",
+            "78": "minecraft:dirt",
+            "79": "minecraft:grass_block",
+            "80": "minecraft:grass",
+            "81": "minecraft:air",
+            "82": "minecraft:air",
+            "83": "minecraft:air",
+            "84": "minecraft:air",
+            "85": "minecraft:air",
+            "86": "minecraft:air",
+            "87": "minecraft:air",
+            "88": "minecraft:air",
+            "89": "minecraft:air",
+            "90": "minecraft:air",
+            "91": "minecraft:air",
+            "92": "minecraft:air",
+            "93": "minecraft:air",
+            "94": "minecraft:air"
+          },
+          "x": -526,
+          "z": 41
+        }
+      ],
+      "label": "old_lane_A"
+    },
+    {
+      "columns": [
+        {
+          "levels": {
+            "73": "minecraft:red_terracotta",
+            "74": "minecraft:red_terracotta",
+            "75": "minecraft:air",
+            "76": "minecraft:oak_leaves",
+            "77": "minecraft:air",
+            "78": "minecraft:air",
+            "79": "minecraft:air",
+            "80": "minecraft:air",
+            "81": "minecraft:air",
+            "82": "minecraft:air",
+            "83": "minecraft:air",
+            "84": "minecraft:air",
+            "85": "minecraft:air",
+            "86": "minecraft:air",
+            "87": "minecraft:air",
+            "88": "minecraft:air",
+            "89": "minecraft:air",
+            "90": "minecraft:air",
+            "91": "minecraft:air",
+            "92": "minecraft:air",
+            "93": "minecraft:air",
+            "94": "minecraft:air"
+          },
+          "x": -532,
+          "z": 22
+        },
+        {
+          "levels": {
+            "73": "minecraft:ladder",
+            "74": "minecraft:ladder",
+            "75": "minecraft:air",
+            "76": "minecraft:oak_leaves",
+            "77": "minecraft:oak_leaves",
+            "78": "minecraft:air",
+            "79": "minecraft:air",
+            "80": "minecraft:air",
+            "81": "minecraft:air",
+            "82": "minecraft:air",
+            "83": "minecraft:air",
+            "84": "minecraft:air",
+            "85": "minecraft:air",
+            "86": "minecraft:air",
+            "87": "minecraft:air",
+            "88": "minecraft:air",
+            "89": "minecraft:air",
+            "90": "minecraft:air",
+            "91": "minecraft:air",
+            "92": "minecraft:air",
+            "93": "minecraft:air",
+            "94": "minecraft:air"
+          },
+          "x": -532,
+          "z": 23
+        },
+        {
+          "levels": {
+            "73": "minecraft:air",
+            "74": "minecraft:air",
+            "75": "minecraft:grass_block",
+            "76": "minecraft:oak_leaves",
+            "77": "minecraft:oak_leaves",
+            "78": "minecraft:air",
+            "79": "minecraft:air",
+            "80": "minecraft:air",
+            "81": "minecraft:air",
+            "82": "minecraft:air",
+            "83": "minecraft:air",
+            "84": "minecraft:air",
+            "85": "minecraft:air",
+            "86": "minecraft:air",
+            "87": "minecraft:air",
+            "88": "minecraft:air",
+            "89": "minecraft:air",
+            "90": "minecraft:air",
+            "91": "minecraft:air",
+            "92": "minecraft:air",
+            "93": "minecraft:air",
+            "94": "minecraft:air"
+          },
+          "x": -532,
+          "z": 24
+        },
+        {
+          "levels": {
+            "73": "minecraft:grass_block",
+            "74": "minecraft:air",
+            "75": "minecraft:air",
+            "76": "minecraft:oak_leaves",
+            "77": "minecraft:oak_leaves",
+            "78": "minecraft:air",
+            "79": "minecraft:air",
+            "80": "minecraft:air",
+            "81": "minecraft:air",
+            "82": "minecraft:air",
+            "83": "minecraft:air",
+            "84": "minecraft:air",
+            "85": "minecraft:air",
+            "86": "minecraft:air",
+            "87": "minecraft:air",
+            "88": "minecraft:air",
+            "89": "minecraft:air",
+            "90": "minecraft:air",
+            "91": "minecraft:air",
+            "92": "minecraft:air",
+            "93": "minecraft:air",
+            "94": "minecraft:air"
+          },
+          "x": -532,
+          "z": 25
+        },
+        {
+          "levels": {
+            "73": "minecraft:air",
+            "74": "minecraft:air",
+            "75": "minecraft:air",
+            "76": "minecraft:oak_leaves",
+            "77": "minecraft:air",
+            "78": "minecraft:air",
+            "79": "minecraft:air",
+            "80": "minecraft:air",
+            "81": "minecraft:air",
+            "82": "minecraft:air",
+            "83": "minecraft:air",
+            "84": "minecraft:air",
+            "85": "minecraft:air",
+            "86": "minecraft:air",
+            "87": "minecraft:air",
+            "88": "minecraft:air",
+            "89": "minecraft:air",
+            "90": "minecraft:air",
+            "91": "minecraft:air",
+            "92": "minecraft:air",
+            "93": "minecraft:air",
+            "94": "minecraft:air"
+          },
+          "x": -532,
+          "z": 26
+        }
+      ],
+      "label": "old_lane_B"
+    }
+  ],
+  "children": [
+    {
+      "bounds": [
+        -542,
+        -36,
+        18,
+        -512,
+        76,
+        48
+      ],
+      "location": "riftstrata:world/corruption/nest_deep_1",
+      "rotation": "CLOCKWISE_180"
+    },
+    {
+      "actual_palette": {
+        "minecraft:air": 10,
+        "minecraft:ladder": 8,
+        "minecraft:red_mushroom_block": 8,
+        "minecraft:red_sandstone": 1,
+        "minecraft:red_terracotta": 54
+      },
+      "bounds": [
+        -527,
+        75,
+        43,
+        -525,
+        83,
+        45
+      ],
+      "location": "riftstrata:world/corruption/mouth_6",
+      "rotation": "CLOCKWISE_180"
+    }
+  ],
+  "cold_actual": true,
+  "forced": [],
+  "full": [
+    [
+      -34,
+      1
+    ],
+    [
+      -33,
+      1
+    ],
+    [
+      -32,
+      1
+    ],
+    [
+      -34,
+      2
+    ],
+    [
+      -33,
+      2
+    ],
+    [
+      -32,
+      2
+    ],
+    [
+      -34,
+      3
+    ],
+    [
+      -33,
+      3
+    ],
+    [
+      -32,
+      3
+    ]
+  ],
+  "raw": "e2c859381a5241b7901d790148ff719c632c4af16549a1d880d0c4e724f20a60",
+  "seed": 12001
+}

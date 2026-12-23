@@ -1,0 +1,15 @@
+--- a/src/main/java/dev/riftstrata/world/CrimsonNestStructure.java
++++ b/src/main/java/dev/riftstrata/world/CrimsonNestStructure.java
+@@ -115,7 +115,11 @@
+         for(int dx=-1;dx<=1;dx++)for(int dz=-1;dz<=1;dz++){
+             var column=col(c,gen,at(root,x+dx,FIRST_JOIN,z+dz));
+             for(int y=join;y<=grade+2;y++)if(!cuttable(column.getBlock(y)))return 0;
+-            if(!column.getBlock(grade+2).isAir()||!column.getBlock(grade+3).isAir())return 0;
++            // Only the existing solid authored back-wall row may key into dry natural stone.
++            // The aperture, ladder clearance and hood layer above it keep their exact air guards.
++            var shoulder=column.getBlock(grade+2);
++            if(!shoulder.isAir() && (dz!=-dir || !ground(shoulder)))return 0;
++            if(!column.getBlock(grade+3).isAir())return 0;
+         }
+         return rise;
+     }

@@ -1,0 +1,76 @@
+{
+  "children": [
+    {
+      "bounds": [
+        -542,
+        -36,
+        18,
+        -512,
+        76,
+        48
+      ],
+      "location": "riftstrata:world/corruption/nest_deep_1",
+      "rotation": "CLOCKWISE_180"
+    },
+    {
+      "actual_palette": {
+        "minecraft:air": 10,
+        "minecraft:ladder": 8,
+        "minecraft:red_mushroom_block": 8,
+        "minecraft:red_sandstone": 1,
+        "minecraft:red_terracotta": 54
+      },
+      "bounds": [
+        -527,
+        75,
+        43,
+        -525,
+        83,
+        45
+      ],
+      "location": "riftstrata:world/corruption/mouth_6",
+      "rotation": "CLOCKWISE_180"
+    }
+  ],
+  "cold_actual": true,
+  "forced": [],
+  "full": [
+    [
+      -34,
+      1
+    ],
+    [
+      -33,
+      1
+    ],
+    [
+      -32,
+      1
+    ],
+    [
+      -34,
+      2
+    ],
+    [
+      -33,
+      2
+    ],
+    [
+      -32,
+      2
+    ],
+    [
+      -34,
+      3
+    ],
+    [
+      -33,
+      3
+    ],
+    [
+      -32,
+      3
+    ]
+  ],
+  "seed": 12001
+}

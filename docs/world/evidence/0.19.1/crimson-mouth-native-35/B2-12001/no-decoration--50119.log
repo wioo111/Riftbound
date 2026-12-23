@@ -1,0 +1,4 @@
+2026-12-23 00:54:28,068 main WARN Advanced terminal features are not available in this environment
+GLACIER_NATIVE_STATE_CACHE count=24135 source=net.minecraft.world.level.material.WaterFluid$Source@3240b2a4[falling=false] lava=net.minecraft.world.level.material.LavaFluid$Source@625dfff3[falling=false] stone=net.minecraft.world.level.material.EmptyFluid@44cffc25
+CRIMSON_R2_PLAN_NO_DECOR x=-210 z=-492 join=73 grade=77 rejects=[top ring -209,79,-492 Block{minecraft:stone}]
+CRIMSON_R2_PLAN_NO_DECOR x=-204 z=-471 join=73 grade=78 rejects=[]

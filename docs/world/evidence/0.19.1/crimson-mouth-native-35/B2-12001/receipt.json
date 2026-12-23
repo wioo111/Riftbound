@@ -1,0 +1,10 @@
+{
+  "a": "4c915771b22febfd9cce514f9e4bc3f5feb450c487e38895aba3e424b98ac0af",
+  "b": "9f28d24e7b56edd64660b21bb96828ec485b138ea164f0614c273fb5dfa98fc2",
+  "difference": [
+    "dev/riftstrata/world/CrimsonNestStructure.class"
+  ],
+  "java": "533903aad5da4d62e69b79ea9c752d3a6f231ea5cb54c61fcccea960f97f99f4",
+  "class_sha": "df5dc0c68b32d26ea08c7733653a1f019e0e5385e5de275db1518d17517a462f",
+  "bytes": 7310491
+}

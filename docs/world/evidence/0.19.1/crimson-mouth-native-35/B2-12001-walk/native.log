@@ -1,0 +1,147 @@
+2026-12-23 01:01:30,519 main WARN Advanced terminal features are not available in this environment
+[01:01:30] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeserver, --fml.forgeVersion, 47.3.0, --fml.mcVersion, 1.20.1, --fml.forgeGroup, net.minecraftforge, --fml.mcpVersion, 20230612.114412, nogui]
+[01:01:30] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher 10.0.9+10.0.9+main.dcd20f30 starting: java version 17.0.21.1 by Eclipse Adoptium; OS Linux arch amd64 version 6.18.64
+[01:01:31] [main/INFO] [ne.mi.fm.lo.ImmediateWindowHandler/]: ImmediateWindowProvider not loading because launch target is forgeserver
+[01:01:31] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.5 Source=union:/tmp/rift35-crimson-mouth/exact-a895/stages/B-12001-R2-walk/libraries/org/spongepowered/mixin/0.8.5/mixin-0.8.5.jar%2365!/ Service=ModLauncher Env=SERVER
+[01:01:31] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /tmp/rift35-crimson-mouth/exact-a895/stages/B-12001-R2-walk/libraries/net/minecraftforge/fmlcore/1.20.1-47.3.0/fmlcore-1.20.1-47.3.0.jar is missing mods.toml file
+[01:01:31] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /tmp/rift35-crimson-mouth/exact-a895/stages/B-12001-R2-walk/libraries/net/minecraftforge/javafmllanguage/1.20.1-47.3.0/javafmllanguage-1.20.1-47.3.0.jar is missing mods.toml file
+[01:01:31] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /tmp/rift35-crimson-mouth/exact-a895/stages/B-12001-R2-walk/libraries/net/minecraftforge/lowcodelanguage/1.20.1-47.3.0/lowcodelanguage-1.20.1-47.3.0.jar is missing mods.toml file
+[01:01:31] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /tmp/rift35-crimson-mouth/exact-a895/stages/B-12001-R2-walk/libraries/net/minecraftforge/mclanguage/1.20.1-47.3.0/mclanguage-1.20.1-47.3.0.jar is missing mods.toml file
+[01:01:31] [main/INFO] [ne.mi.fm.lo.mo.JarInJarDependencyLocator/]: Found 2 dependencies adding them to mods collection
+[01:01:34] [main/INFO] [mixin/]: Compatibility level set to JAVA_17
+[01:01:34] [main/INFO] [cp.mo.mo.LaunchServiceHandler/MODLAUNCHER]: Launching target 'forgeserver' with arguments [nogui]
+[01:01:42] [modloading-worker-0/INFO] [ne.mi.co.ForgeMod/FORGEMOD]: Forge mod loading, version 47.3.0, for MC 1.20.1 with MCP 20230612.114412
+[01:01:42] [modloading-worker-0/INFO] [ne.mi.co.MinecraftForge/FORGE]: MinecraftForge v47.3.0 Initialized
+[01:01:44] [Forge Version Check/INFO] [ne.mi.fm.VersionChecker/]: Global Forge version check system disabled, no further processing.
+[01:01:47] [main/INFO] [mojang/YggdrasilAuthenticationService]: Environment: authHost='https://authserver.mojang.com', accountsHost='https://api.mojang.com', sessionHost='https://sessionserver.mojang.com', servicesHost='https://api.minecraftservices.com', name='PROD'
+[01:01:47] [Yggdrasil Key Fetcher/ERROR] [mojang/YggdrasilServicesKeyInfo]: Failed to request yggdrasil public key
+com.mojang.authlib.exceptions.AuthenticationUnavailableException: Cannot contact authentication server
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:119) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:91) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilServicesKeyInfo.fetch(YggdrasilServicesKeyInfo.java:94) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilServicesKeyInfo.lambda$get$1(YggdrasilServicesKeyInfo.java:81) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:539) ~[?:?] {}
+	at java.util.concurrent.FutureTask.runAndReset(FutureTask.java:305) ~[?:?] {}
+	at java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:305) ~[?:?] {}
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136) ~[?:?] {}
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635) ~[?:?] {}
+	at java.lang.Thread.run(Thread.java:840) ~[?:?] {}
+Caused by: java.net.UnknownHostException: api.minecraftservices.com
+	at sun.nio.ch.NioSocketImpl.connect(NioSocketImpl.java:572) ~[?:?] {}
+	at java.net.SocksSocketImpl.connect(SocksSocketImpl.java:351) ~[?:?] {}
+	at java.net.Socket.connect(Socket.java:633) ~[?:?] {}
+	at sun.security.ssl.SSLSocketImpl.connect(SSLSocketImpl.java:304) ~[?:?] {}
+	at sun.net.NetworkClient.doConnect(NetworkClient.java:178) ~[?:?] {}
+	at sun.net.www.http.HttpClient.openServer(HttpClient.java:541) ~[?:?] {}
+	at sun.net.www.http.HttpClient.openServer(HttpClient.java:646) ~[?:?] {}
+	at sun.net.www.protocol.https.HttpsClient.<init>(HttpsClient.java:267) ~[?:?] {}
+	at sun.net.www.protocol.https.HttpsClient.New(HttpsClient.java:381) ~[?:?] {}
+	at sun.net.www.protocol.https.AbstractDelegateHttpsURLConnection.getNewHttpClient(AbstractDelegateHttpsURLConnection.java:196) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.plainConnect0(HttpURLConnection.java:1310) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.plainConnect(HttpURLConnection.java:1151) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.connect(HttpURLConnection.java:1080) ~[?:?] {}
+	at sun.net.www.protocol.https.AbstractDelegateHttpsURLConnection.connect(AbstractDelegateHttpsURLConnection.java:181) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.getInputStream0(HttpURLConnection.java:1719) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.getInputStream(HttpURLConnection.java:1644) ~[?:?] {}
+	at sun.net.www.protocol.https.HttpsURLConnectionImpl.getInputStream(HttpsURLConnectionImpl.java:224) ~[?:?] {}
+	at com.mojang.authlib.HttpAuthenticationService.performGetRequest(HttpAuthenticationService.java:140) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:96) ~[authlib-4.0.43.jar%2375!/:?] {}
+	... 9 more
+[01:01:48] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/tmp/rift35-crimson-mouth/exact-a895/stages/B-12001-R2-walk/libraries/net/minecraft/server/1.20.1-20230612.114412/server-1.20.1-20230612.114412-srg.jar%23105!/assets/.mcassetsroot' uses unexpected schema
+[01:01:48] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/tmp/rift35-crimson-mouth/exact-a895/stages/B-12001-R2-walk/libraries/net/minecraft/server/1.20.1-20230612.114412/server-1.20.1-20230612.114412-srg.jar%23105!/data/.mcassetsroot' uses unexpected schema
+[01:01:48] [main/WARN] [minecraft/Pack]: Missing metadata in pack mod:crimsonmouthwalk12001qa
+[01:01:48] [main/WARN] [minecraft/MinecraftServer]: Missing data pack mod:crimsonmouthwalk12001qa
+[01:01:54] [main/INFO] [minecraft/RecipeManager]: Loaded 7 recipes
+[01:01:54] [main/INFO] [minecraft/AdvancementList]: Loaded 1421 advancements
+[01:01:55] [Server thread/INFO] [minecraft/DedicatedServer]: Starting minecraft server version 1.20.1
+[01:01:55] [Server thread/INFO] [minecraft/DedicatedServer]: Loading properties
+[01:01:55] [Server thread/INFO] [minecraft/DedicatedServer]: Default game type: SURVIVAL
+[01:01:55] [Server thread/INFO] [minecraft/MinecraftServer]: Generating keypair
+[01:01:55] [Server thread/INFO] [minecraft/DedicatedServer]: Starting Minecraft server on 127.0.0.1:25951
+[01:01:55] [Server thread/INFO] [minecraft/ServerConnectionListener]: Using epoll channel type
+[01:01:56] [Server thread/WARN] [io.ne.ut.in.MacAddressUtil/]: Failed to find a usable hardware address from the network interfaces; using random bytes: 9f:7a:20:40:87:27:72:67
+[01:01:56] [Server thread/INFO] [de.ri.wo.LocalUndergroundBiomes/]: Riftstrata local underground biome scope attached to vanilla Overworld
+[01:01:56] [Server thread/INFO] [minecraft/DedicatedServer]: Preparing level "CrimsonMouth35Synthetic"
+[01:02:05] [Server thread/INFO] [minecraft/MinecraftServer]: Preparing start region for dimension minecraft:overworld
+[01:02:13] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[01:02:14] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[01:02:14] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[01:02:14] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[01:02:14] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[01:02:14] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[01:02:14] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[01:02:14] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[01:02:14] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[01:02:14] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[01:02:14] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[01:02:14] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[01:02:14] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[01:02:14] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[01:02:14] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[01:02:14] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[01:02:14] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[01:02:14] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[01:02:14] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[01:02:14] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[01:02:15] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[01:02:15] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[01:02:16] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[01:02:16] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[01:02:17] [Server thread/INFO] [minecraft/LoggerChunkProgressListener]: Time elapsed: 12013 ms
+[01:02:17] [Server thread/INFO] [minecraft/DedicatedServer]: Done (20.980s)! For help, type "help"
+[01:02:17] [LanServerPinger #1/WARN] [minecraft/LanServerPinger]: LanServerPinger: Network is unreachable
+[01:02:17] [Server thread/INFO] [ne.mi.se.pe.PermissionAPI/]: Successfully initialized permission handler forge:default_handler
+[01:02:17] [Server thread/INFO] [minecraft/PlayerList]: CrimsonMouth1201[embedded] logged in with entity id 90 at (-524.5, 81.0, 41.5)
+[01:02:17] [Server thread/INFO] [minecraft/MinecraftServer]: CrimsonMouth1201 joined the game
+CRIMSONMOUTH35_SETUP native safe exterior; once supplied ordinary iron armor/iron sword/shield/1 milk/3 cooked beef/2 normal spines; no subsequent supply, terrain, difficulty, AI or time alterations
+[01:02:19] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 2161ms or 43 ticks behind
+[01:02:19] [Server thread/INFO] [minecraft/MinecraftServer]: CrimsonMouth1201 has made the advancement [Suit Up]
+CRIMSONMOUTH35_CHECK phase=1 index=12 player=(-525.5, 73.0, 44.5) hp=20.0
+CRIMSONMOUTH35_CHECK phase=1 index=24 player=(-525.5, 61.0, 44.5) hp=20.0
+CRIMSONMOUTH35_CHECK phase=1 index=36 player=(-525.5, 58.0, 35.54000000000002) hp=20.0
+CRIMSONMOUTH35_CHECK phase=1 index=48 player=(-519.5000665286428, 57.04079801851985, 38.49833678393037) hp=20.0
+CRIMSONMOUTH35_CHECK phase=1 index=60 player=(-519.5, 45.04000000000002, 38.5) hp=20.0
+CRIMSONMOUTH35_CHECK phase=1 index=72 player=(-519.5, 33.04000000000002, 38.5) hp=20.0
+CRIMSONMOUTH35_CHECK phase=1 index=84 player=(-519.5, 21.04, 38.5) hp=20.0
+CRIMSONMOUTH35_CHECK phase=1 index=96 player=(-519.5, 9.04, 38.5) hp=20.0
+CRIMSONMOUTH35_CHECK phase=1 index=108 player=(-519.5, -2.960000000000001, 38.5) hp=20.0
+CRIMSONMOUTH35_CHECK phase=1 index=120 player=(-519.5, -14.96, 38.5) hp=20.0
+CRIMSONMOUTH35_CHECK phase=1 index=132 player=(-519.5, -26.96, 38.5) hp=20.0
+CRIMSONMOUTH35_CHECK phase=1 index=144 player=(-523.5, -30.0, 33.5) hp=20.0
+CRIMSONMOUTH35_SPINE use=CONSUME after=1 roots=[2d06cbe9-0da8-4418-9fba-7cfad64c103e]
+CRIMSONMOUTH35_CHECK phase=2 index=144 player=(-523.5, -30.0, 33.5) hp=20.0
+CRIMSONMOUTH35_CHECK phase=2 index=132 player=(-519.5, -27.04, 38.5) hp=20.0
+CRIMSONMOUTH35_CHECK phase=2 index=120 player=(-519.5, -15.04, 38.5) hp=20.0
+CRIMSONMOUTH35_CHECK phase=2 index=108 player=(-519.5, -3.039999999999999, 38.5) hp=20.0
+CRIMSONMOUTH35_CHECK phase=2 index=96 player=(-519.5, 8.96, 38.5) hp=20.0
+CRIMSONMOUTH35_CHECK phase=2 index=84 player=(-519.5, 20.96, 38.5) hp=20.0
+CRIMSONMOUTH35_CHECK phase=2 index=72 player=(-519.5, 32.95999999999998, 38.5) hp=20.0
+CRIMSONMOUTH35_CHECK phase=2 index=60 player=(-519.5, 44.95999999999998, 38.5) hp=20.0
+CRIMSONMOUTH35_CHECK phase=2 index=48 player=(-519.5, 56.95999999999998, 38.5) hp=20.0
+CRIMSONMOUTH35_LIP_LANDED point=BlockPos{x=-520, y=58, z=37} native=(-519.5, 58.0, 37.54000000000002) hp=20.0
+CRIMSONMOUTH35_CHECK phase=2 index=36 player=(-525.5, 58.0, 35.45999999999998) hp=20.0
+CRIMSONMOUTH35_CHECK phase=2 index=24 player=(-525.5, 60.95999999999998, 44.5) hp=20.0
+CRIMSONMOUTH35_CHECK phase=2 index=12 player=(-525.5, 72.95999999999998, 44.5) hp=20.0
+CRIMSONMOUTH35_LIP_LANDED point=BlockPos{x=-526, y=81, z=43} native=(-525.5, 81.0, 43.54000000000002) hp=20.0
+CRIMSONMOUTH35_CHECK phase=2 index=0 player=(-524.5016306831851, 81.0, 41.5407670796271) hp=20.0
+CRIMSONMOUTH35_PASS same survival actor dry native down / real Spine / same route up; boss=2d06cbe9-0da8-4418-9fba-7cfad64c103e minHP=20.0 actualSwordHits=0 nativeMilk=false shieldStarts=0 foodStarts=0
+[01:04:12] [Server thread/INFO] [minecraft/MinecraftServer]: Saving the game (this may take a moment!)
+[01:04:13] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (CrimsonMouth35Synthetic): All chunks are saved
+[01:04:13] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (far_rift): All chunks are saved
+[01:04:13] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[01:04:13] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[01:04:13] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+[01:04:13] [Server thread/INFO] [minecraft/MinecraftServer]: Saved the game
+[01:04:13] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping the server
+[01:04:13] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[01:04:13] [Server thread/INFO] [minecraft/MinecraftServer]: Saving players
+[01:04:13] [Server thread/INFO] [minecraft/MinecraftServer]: Saving worlds
+[01:04:16] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Wild275Synthetic]'/minecraft:overworld
+[01:04:16] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Wild275Synthetic]'/riftstrata:far_rift
+[01:04:16] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Wild275Synthetic]'/minecraft:the_end
+[01:04:16] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Wild275Synthetic]'/minecraft:the_nether
+[01:04:16] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (CrimsonMouth35Synthetic): All chunks are saved
+[01:04:16] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (far_rift): All chunks are saved
+[01:04:16] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[01:04:16] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[01:04:16] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
