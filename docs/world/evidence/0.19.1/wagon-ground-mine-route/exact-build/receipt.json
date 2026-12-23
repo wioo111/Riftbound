@@ -1,0 +1,15 @@
+{
+  "mode": "compiled from pinned offline inputs",
+  "source_commit": "d726db65bf7d60c7d1d77f7b2cddc4c05798ddc834b61a28ca9a776e062d4ebe",
+  "source_inventory_sha256": "960a706db25ea7624ebbc3ba7f1dec928dc1be897cbdbc55fcbfa03840f61f7e",
+  "class_count": 622,
+  "java": "[0.001s][warning][perf,memops] Cannot use file /tmp/hsperfdata_agent/8 because it is locked by another process (errno = 11)\nopenjdk version \"17.0.21.1\" 2026-11-17\nOpenJDK Runtime Environment Temurin-17.0.21.1+2 (build 17.0.21.1+2)\nOpenJDK 64-Bit Server VM Temurin-17.0.21.1+2 (build 17.0.21.1+2, mixed mode, sharing)",
+  "classpath_manifest_sha256": "3da3c68a1641ec1d4d1a09b982ff67105d0c527f65d8977180703189ad7d5e79",
+  "remapping_manifest_sha256": "30eaf6590407a54457f687a8cefc8271eb8029b5039c4c5f1cc169892ecf3043",
+  "remapped_sha256": "d2654d08c2338cdcceb7432d6a8252c4cd7e1cf2d8827e6e491f3b8c6be2e1e2",
+  "thin_sha256": "ddda910fe3daeb465bfee4192492ce8d818df91303a30b7636eedcae60eb7dc2",
+  "complete_sha256": "d1955943804f2461ccd581ee76e70ba6b21b3ecf117b09254414c41569f514a0",
+  "complete_bytes": 7286449,
+  "candidate_only": true,
+  "full_checks": true
+}

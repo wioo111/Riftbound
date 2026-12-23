@@ -1,0 +1,357 @@
+2026-12-22 20:49:03,742 main WARN Advanced terminal features are not available in this environment
+[20:49:04] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeserver, --fml.forgeVersion, 47.3.0, --fml.mcVersion, 1.20.1, --fml.forgeGroup, net.minecraftforge, --fml.mcpVersion, 20230612.114412, nogui]
+[20:49:04] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher 10.0.9+10.0.9+main.dcd20f30 starting: java version 17.0.21.1 by Eclipse Adoptium; OS Linux arch amd64 version 6.18.64
+[20:49:04] [main/WARN] [ne.mi.fm.lo.FMLConfig/CORE]: Configuration file /tmp/rift278-native/run-night-r5/config/fml.toml is not correct. Correcting
+[20:49:04] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowSkipGLVersions] was corrected from null to []
+[20:49:04] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowSquir] was corrected from null to false
+[20:49:04] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowShowCPU] was corrected from null to false
+[20:49:04] [main/INFO] [ne.mi.fm.lo.ImmediateWindowHandler/]: ImmediateWindowProvider not loading because launch target is forgeserver
+[20:49:04] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.5 Source=union:/tmp/rift278-native/run-night-r5/libraries/org/spongepowered/mixin/0.8.5/mixin-0.8.5.jar%2365!/ Service=ModLauncher Env=SERVER
+[20:49:05] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /tmp/rift278-native/run-night-r5/libraries/net/minecraftforge/fmlcore/1.20.1-47.3.0/fmlcore-1.20.1-47.3.0.jar is missing mods.toml file
+[20:49:05] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /tmp/rift278-native/run-night-r5/libraries/net/minecraftforge/javafmllanguage/1.20.1-47.3.0/javafmllanguage-1.20.1-47.3.0.jar is missing mods.toml file
+[20:49:05] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /tmp/rift278-native/run-night-r5/libraries/net/minecraftforge/lowcodelanguage/1.20.1-47.3.0/lowcodelanguage-1.20.1-47.3.0.jar is missing mods.toml file
+[20:49:05] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /tmp/rift278-native/run-night-r5/libraries/net/minecraftforge/mclanguage/1.20.1-47.3.0/mclanguage-1.20.1-47.3.0.jar is missing mods.toml file
+[20:49:06] [main/INFO] [ne.mi.fm.lo.mo.JarInJarDependencyLocator/]: Found 2 dependencies adding them to mods collection
+[20:49:10] [main/INFO] [mixin/]: Compatibility level set to JAVA_17
+[20:49:10] [main/INFO] [cp.mo.mo.LaunchServiceHandler/MODLAUNCHER]: Launching target 'forgeserver' with arguments [nogui]
+[20:49:21] [modloading-worker-0/INFO] [ne.mi.co.ForgeMod/FORGEMOD]: Forge mod loading, version 47.3.0, for MC 1.20.1 with MCP 20230612.114412
+[20:49:21] [modloading-worker-0/INFO] [ne.mi.co.MinecraftForge/FORGE]: MinecraftForge v47.3.0 Initialized
+[20:49:23] [Forge Version Check/INFO] [ne.mi.fm.VersionChecker/]: [forge] Starting version check at https://files.minecraftforge.net/net/minecraftforge/forge/promotions_slim.json
+[20:49:23] [Forge Version Check/WARN] [ne.mi.fm.VersionChecker/]: Failed to process update information
+java.net.ConnectException: null
+	at jdk.internal.net.http.HttpClientImpl.send(HttpClientImpl.java:900) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientFacade.send(HttpClientFacade.java:133) ~[java.net.http:?] {}
+	at net.minecraftforge.fml.VersionChecker$1.openUrlString(VersionChecker.java:139) ~[fmlcore-1.20.1-47.3.0.jar%23106!/:?] {}
+	at net.minecraftforge.fml.VersionChecker$1.process(VersionChecker.java:177) ~[fmlcore-1.20.1-47.3.0.jar%23106!/:?] {}
+	at java.lang.Iterable.forEach(Iterable.java:75) ~[?:?] {}
+	at net.minecraftforge.fml.VersionChecker$1.run(VersionChecker.java:114) ~[fmlcore-1.20.1-47.3.0.jar%23106!/:?] {}
+Caused by: java.net.ConnectException
+	at jdk.internal.net.http.common.Utils.toConnectException(Utils.java:1107) ~[java.net.http:?] {}
+	at jdk.internal.net.http.PlainHttpConnection.connectAsync(PlainHttpConnection.java:203) ~[java.net.http:?] {}
+	at jdk.internal.net.http.AsyncSSLConnection.connectAsync(AsyncSSLConnection.java:56) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Http2Connection.createAsync(Http2Connection.java:450) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Http2ClientImpl.getConnectionFor(Http2ClientImpl.java:133) ~[java.net.http:?] {}
+	at jdk.internal.net.http.ExchangeImpl.get(ExchangeImpl.java:98) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.establishExchange(Exchange.java:374) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsyncImpl0(Exchange.java:567) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsyncImpl(Exchange.java:411) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsync(Exchange.java:403) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsyncImpl(MultiExchange.java:431) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.lambda$responseAsyncImpl$7(MultiExchange.java:473) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture.uniHandle(CompletableFuture.java:934) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.uniHandleStage(CompletableFuture.java:950) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.handle(CompletableFuture.java:2340) ~[?:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsyncImpl(MultiExchange.java:463) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.lambda$responseAsync0$2(MultiExchange.java:351) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture$UniCompose.tryFire(CompletableFuture.java:1150) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.postComplete(CompletableFuture.java:510) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1773) ~[?:?] {}
+	at jdk.internal.net.http.HttpClientImpl$DelegatingExecutor.execute(HttpClientImpl.java:174) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture.completeAsync(CompletableFuture.java:2673) ~[?:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsync(MultiExchange.java:304) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientImpl.sendAsync(HttpClientImpl.java:991) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientImpl.send(HttpClientImpl.java:878) ~[java.net.http:?] {}
+	... 5 more
+Caused by: java.nio.channels.UnresolvedAddressException
+	at sun.nio.ch.Net.checkAddress(Net.java:159) ~[?:?] {}
+	at sun.nio.ch.Net.checkAddress(Net.java:167) ~[?:?] {}
+	at sun.nio.ch.SocketChannelImpl.checkRemote(SocketChannelImpl.java:816) ~[?:?] {}
+	at sun.nio.ch.SocketChannelImpl.connect(SocketChannelImpl.java:839) ~[?:?] {}
+	at jdk.internal.net.http.PlainHttpConnection.lambda$connectAsync$0(PlainHttpConnection.java:187) ~[java.net.http:?] {}
+	at java.security.AccessController.doPrivileged(AccessController.java:569) ~[?:?] {}
+	at jdk.internal.net.http.PlainHttpConnection.connectAsync(PlainHttpConnection.java:189) ~[java.net.http:?] {}
+	at jdk.internal.net.http.AsyncSSLConnection.connectAsync(AsyncSSLConnection.java:56) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Http2Connection.createAsync(Http2Connection.java:450) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Http2ClientImpl.getConnectionFor(Http2ClientImpl.java:133) ~[java.net.http:?] {}
+	at jdk.internal.net.http.ExchangeImpl.get(ExchangeImpl.java:98) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.establishExchange(Exchange.java:374) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsyncImpl0(Exchange.java:567) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsyncImpl(Exchange.java:411) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsync(Exchange.java:403) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsyncImpl(MultiExchange.java:431) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.lambda$responseAsyncImpl$7(MultiExchange.java:473) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture.uniHandle(CompletableFuture.java:934) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.uniHandleStage(CompletableFuture.java:950) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.handle(CompletableFuture.java:2340) ~[?:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsyncImpl(MultiExchange.java:463) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.lambda$responseAsync0$2(MultiExchange.java:351) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture$UniCompose.tryFire(CompletableFuture.java:1150) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.postComplete(CompletableFuture.java:510) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1773) ~[?:?] {}
+	at jdk.internal.net.http.HttpClientImpl$DelegatingExecutor.execute(HttpClientImpl.java:174) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture.completeAsync(CompletableFuture.java:2673) ~[?:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsync(MultiExchange.java:304) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientImpl.sendAsync(HttpClientImpl.java:991) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientImpl.send(HttpClientImpl.java:878) ~[java.net.http:?] {}
+	... 5 more
+[20:49:28] [main/INFO] [mojang/YggdrasilAuthenticationService]: Environment: authHost='https://authserver.mojang.com', accountsHost='https://api.mojang.com', sessionHost='https://sessionserver.mojang.com', servicesHost='https://api.minecraftservices.com', name='PROD'
+[20:49:28] [Yggdrasil Key Fetcher/ERROR] [mojang/YggdrasilServicesKeyInfo]: Failed to request yggdrasil public key
+com.mojang.authlib.exceptions.AuthenticationUnavailableException: Cannot contact authentication server
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:119) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:91) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilServicesKeyInfo.fetch(YggdrasilServicesKeyInfo.java:94) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilServicesKeyInfo.lambda$get$1(YggdrasilServicesKeyInfo.java:81) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:539) ~[?:?] {}
+	at java.util.concurrent.FutureTask.runAndReset(FutureTask.java:305) ~[?:?] {}
+	at java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:305) ~[?:?] {}
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136) ~[?:?] {}
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635) ~[?:?] {}
+	at java.lang.Thread.run(Thread.java:840) ~[?:?] {}
+Caused by: java.net.UnknownHostException: api.minecraftservices.com
+	at sun.nio.ch.NioSocketImpl.connect(NioSocketImpl.java:572) ~[?:?] {}
+	at java.net.SocksSocketImpl.connect(SocksSocketImpl.java:351) ~[?:?] {}
+	at java.net.Socket.connect(Socket.java:633) ~[?:?] {}
+	at sun.security.ssl.SSLSocketImpl.connect(SSLSocketImpl.java:304) ~[?:?] {}
+	at sun.net.NetworkClient.doConnect(NetworkClient.java:178) ~[?:?] {}
+	at sun.net.www.http.HttpClient.openServer(HttpClient.java:541) ~[?:?] {}
+	at sun.net.www.http.HttpClient.openServer(HttpClient.java:646) ~[?:?] {}
+	at sun.net.www.protocol.https.HttpsClient.<init>(HttpsClient.java:267) ~[?:?] {}
+	at sun.net.www.protocol.https.HttpsClient.New(HttpsClient.java:381) ~[?:?] {}
+	at sun.net.www.protocol.https.AbstractDelegateHttpsURLConnection.getNewHttpClient(AbstractDelegateHttpsURLConnection.java:196) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.plainConnect0(HttpURLConnection.java:1310) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.plainConnect(HttpURLConnection.java:1151) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.connect(HttpURLConnection.java:1080) ~[?:?] {}
+	at sun.net.www.protocol.https.AbstractDelegateHttpsURLConnection.connect(AbstractDelegateHttpsURLConnection.java:181) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.getInputStream0(HttpURLConnection.java:1719) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.getInputStream(HttpURLConnection.java:1644) ~[?:?] {}
+	at sun.net.www.protocol.https.HttpsURLConnectionImpl.getInputStream(HttpsURLConnectionImpl.java:224) ~[?:?] {}
+	at com.mojang.authlib.HttpAuthenticationService.performGetRequest(HttpAuthenticationService.java:140) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:96) ~[authlib-4.0.43.jar%2375!/:?] {}
+	... 9 more
+[20:49:29] [main/WARN] [ne.mi.co.ForgeHooks/WP]: The following mods have version differences that were not resolved:
+naturalmapqa (version 0 -> MISSING)
+Things may not work well.
+[20:49:32] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/tmp/rift278-native/run-night-r5/libraries/net/minecraft/server/1.20.1-20230612.114412/server-1.20.1-20230612.114412-srg.jar%23105!/assets/.mcassetsroot' uses unexpected schema
+[20:49:32] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/tmp/rift278-native/run-night-r5/libraries/net/minecraft/server/1.20.1-20230612.114412/server-1.20.1-20230612.114412-srg.jar%23105!/data/.mcassetsroot' uses unexpected schema
+[20:49:32] [main/WARN] [minecraft/Pack]: Missing metadata in pack mod:village278qa
+[20:49:32] [main/WARN] [minecraft/MinecraftServer]: Missing data pack mod:village278qa
+[20:49:40] [main/INFO] [minecraft/RecipeManager]: Loaded 7 recipes
+[20:49:40] [main/INFO] [minecraft/AdvancementList]: Loaded 1421 advancements
+[20:49:41] [Server thread/INFO] [minecraft/DedicatedServer]: Starting minecraft server version 1.20.1
+[20:49:41] [Server thread/INFO] [minecraft/DedicatedServer]: Loading properties
+[20:49:41] [Server thread/INFO] [minecraft/DedicatedServer]: Default game type: SURVIVAL
+[20:49:41] [Server thread/INFO] [minecraft/MinecraftServer]: Generating keypair
+[20:49:41] [Server thread/INFO] [minecraft/DedicatedServer]: Starting Minecraft server on 127.0.0.1:25880
+[20:49:41] [Server thread/INFO] [minecraft/ServerConnectionListener]: Using epoll channel type
+[20:49:41] [Server thread/WARN] [io.ne.ut.in.MacAddressUtil/]: Failed to find a usable hardware address from the network interfaces; using random bytes: 50:f5:21:5e:6e:18:b7:25
+[20:49:41] [Server thread/INFO] [de.ri.wo.LocalUndergroundBiomes/]: Riftstrata local underground biome scope attached to vanilla Overworld
+[20:49:41] [Server thread/INFO] [minecraft/DedicatedServer]: Preparing level "Village278Synthetic"
+[20:50:11] [Server thread/INFO] [minecraft/MinecraftServer]: Preparing start region for dimension minecraft:overworld
+[20:50:29] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:50:29] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:50:29] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:50:29] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:50:29] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:50:29] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:50:29] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:50:29] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:50:29] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:50:29] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:50:29] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:50:29] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:50:29] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:50:29] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:50:29] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:50:29] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:50:29] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:50:29] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:50:29] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:50:29] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:50:29] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:50:29] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:50:29] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:50:29] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:50:29] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:50:29] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:50:29] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:50:29] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:50:29] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:50:29] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:50:29] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:50:29] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:50:29] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:50:29] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:50:29] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:50:29] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:50:29] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:50:30] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:50:30] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:50:31] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:50:31] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:50:32] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:50:34] [Server thread/INFO] [minecraft/LoggerChunkProgressListener]: Time elapsed: 23008 ms
+[20:50:34] [Server thread/INFO] [minecraft/DedicatedServer]: Done (52.874s)! For help, type "help"
+[20:50:34] [LanServerPinger #1/WARN] [minecraft/LanServerPinger]: LanServerPinger: Network is unreachable
+[20:50:34] [Server thread/INFO] [ne.mi.se.pe.PermissionAPI/]: Successfully initialized permission handler forge:default_handler
+[20:50:39] [Server thread/INFO] [minecraft/MinecraftServer]: Marked [80, -117] chunks in minecraft:overworld from [80, -117] to [83, -115] to be force loaded
+[20:50:39] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 4754ms or 95 ticks behind
+QA278_STANDS_WAITING a=BlockPos{x=1315, y=68, z=-1849} b=BlockPos{x=1297, y=71, z=-1827}
+QA278_STANDS_TICKING a=false b=false tick=4120
+QA278_STANDS_TICKING a=true b=false tick=4160
+QA278_STANDS_READY a=BlockPos{x=1315, y=68, z=-1849} b=BlockPos{x=1297, y=71, z=-1827} aTicking=true bTicking=true aFloor=true bFloor=true tick=4165
+[20:50:44] [Server thread/INFO] [minecraft/PlayerList]: QA278A[embedded] logged in with entity id 189 at (1315.5, 68.0, -1848.5)
+[20:50:44] [Server thread/INFO] [minecraft/MinecraftServer]: QA278A joined the game
+[20:50:44] [Server thread/INFO] [minecraft/PlayerList]: QA278B[embedded] logged in with entity id 190 at (1297.5, 71.0, -1826.5)
+[20:50:44] [Server thread/INFO] [minecraft/MinecraftServer]: QA278B joined the game
+QA278_JOIN actual PlayerList
+QA278_NIGHT_RESIDENT UUID-bound uuid=7b38fd77-eac8-408a-a3e1-806ea083e837 pos=(1319.2801701201058, 68.0, -1851.5114372329808) job=Optional.empty
+[20:50:45] [Server thread/INFO] [minecraft/MinecraftServer]: Set the time to 60950
+QA278_NIGHT_ARMED
+QA278_NIGHT_TRACE clock=60982 pos=(1323.1972595596199, 67.0, -1852.1593189066148) entityTicking=true work=false job=Optional.empty Anear=73.63841958846753 Bnear=1334.7497956258321
+QA278_NIGHT actual RISING clock=61002 uuid=7b38fd77-eac8-408a-a3e1-806ea083e837
+QA278_NIGHT_TRACE clock=61182 pos=(1331.4139620920614, 69.0, -1837.5220718195806) entityTicking=true work=false job=Optional.empty Anear=374.7690966020149 Bnear=1275.6428919777702
+[20:50:58] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 2226ms or 44 ticks behind
+QA278_NIGHT_TRACE clock=61382 pos=(1335.3066854357485, 69.5625, -1822.5000293613512) entityTicking=true work=false job=Optional.empty Anear=1070.744667411293 Bnear=1447.411634997689
+[20:51:17] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 2072ms or 41 ticks behind
+QA278_NIGHT_TRACE clock=61582 pos=(1335.3066854357485, 69.5625, -1822.5000293613512) entityTicking=true work=false job=Optional.empty Anear=1070.744667411293 Bnear=1447.411634997689
+QA278_NIGHT_TRACE clock=61782 pos=(1335.3066854357485, 69.5625, -1822.5000293613512) entityTicking=true work=false job=Optional.empty Anear=1070.744667411293 Bnear=1447.411634997689
+[20:51:36] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 3391ms or 67 ticks behind
+QA278_NIGHT_TRACE clock=61982 pos=(1335.3066854357485, 69.5625, -1822.5000293613512) entityTicking=true work=false job=Optional.empty Anear=1070.744667411293 Bnear=1447.411634997689
+QA278_NIGHT_TRACE clock=62182 pos=(1335.3066854357485, 69.5625, -1822.5000293613512) entityTicking=true work=false job=Optional.empty Anear=1070.744667411293 Bnear=1447.411634997689
+[20:51:55] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 2948ms or 58 ticks behind
+QA278_NIGHT_TRACE clock=62382 pos=(1335.3066854357485, 69.5625, -1822.5000293613512) entityTicking=true work=false job=Optional.empty Anear=1070.744667411293 Bnear=1447.411634997689
+[20:52:15] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 5584ms or 111 ticks behind
+QA278_NIGHT_TRACE clock=62582 pos=(1335.3066854357485, 69.5625, -1822.5000293613512) entityTicking=true work=false job=Optional.empty Anear=1070.744667411293 Bnear=1447.411634997689
+QA278_NIGHT_TRACE clock=62782 pos=(1335.3066854357485, 69.5625, -1822.5000293613512) entityTicking=true work=false job=Optional.empty Anear=1070.744667411293 Bnear=1447.411634997689
+[20:52:33] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 2010ms or 40 ticks behind
+QA278_NIGHT_TRACE clock=62982 pos=(1335.3066854357485, 69.5625, -1822.5000293613512) entityTicking=true work=false job=Optional.empty Anear=1070.744667411293 Bnear=1447.411634997689
+QA278_NIGHT_TRACE clock=63182 pos=(1335.3066854357485, 69.5625, -1822.5000293613512) entityTicking=true work=false job=Optional.empty Anear=1070.744667411293 Bnear=1447.411634997689
+QA278_NIGHT_TRACE clock=63382 pos=(1335.3066854357485, 69.5625, -1822.5000293613512) entityTicking=true work=false job=Optional.empty Anear=1070.744667411293 Bnear=1447.411634997689
+[20:53:04] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 2061ms or 41 ticks behind
+QA278_NIGHT_TRACE clock=63582 pos=(1335.3066854357485, 69.5625, -1822.5000293613512) entityTicking=true work=false job=Optional.empty Anear=1070.744667411293 Bnear=1447.411634997689
+QA278_NIGHT_TRACE clock=63782 pos=(1335.3066854357485, 69.5625, -1822.5000293613512) entityTicking=true work=false job=Optional.empty Anear=1070.744667411293 Bnear=1447.411634997689
+[20:53:32] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 2019ms or 40 ticks behind
+QA278_NIGHT_TRACE clock=63982 pos=(1335.3066854357485, 69.5625, -1822.5000293613512) entityTicking=true work=false job=Optional.empty Anear=1070.744667411293 Bnear=1447.411634997689
+[20:53:37] [Server thread/INFO] [minecraft/MinecraftServer]: QA278A was killed by Night Hag using magic
+QA278_NIGHT_TRACE clock=64182 pos=(1335.3066854357485, 69.5625, -1822.5000293613512) entityTicking=true work=false job=Optional.empty Anear=1070.744667411293 Bnear=1447.411634997689
+QA278_NIGHT_TRACE clock=64382 pos=(1335.3066854357485, 69.5625, -1822.5000293613512) entityTicking=true work=false job=Optional.empty Anear=1070.744667411293 Bnear=1447.411634997689
+QA278_NIGHT_TRACE clock=64582 pos=(1335.3066854357485, 69.5625, -1822.5000293613512) entityTicking=true work=false job=Optional.empty Anear=1070.744667411293 Bnear=1447.411634997689
+QA278_NIGHT_TRACE clock=64782 pos=(1335.3066854357485, 69.5625, -1822.5000293613512) entityTicking=true work=false job=Optional.empty Anear=1070.744667411293 Bnear=1447.411634997689
+QA278_NIGHT_TRACE clock=64982 pos=(1335.3066854357485, 69.5625, -1822.5000293613512) entityTicking=true work=false job=Optional.empty Anear=1070.744667411293 Bnear=1447.411634997689
+[20:54:34] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 2069ms or 41 ticks behind
+QA278_NIGHT_TRACE clock=65182 pos=(1335.3066854357485, 69.5625, -1822.5000293613512) entityTicking=true work=false job=Optional.empty Anear=1070.744667411293 Bnear=1447.411634997689
+QA278_NIGHT_TRACE clock=65382 pos=(1335.3066854357485, 69.5625, -1822.5000293613512) entityTicking=true work=false job=Optional.empty Anear=1070.744667411293 Bnear=1447.411634997689
+[20:54:55] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 5743ms or 114 ticks behind
+QA278_NIGHT_TRACE clock=65582 pos=(1335.3066854357485, 69.5625, -1822.5000293613512) entityTicking=true work=false job=Optional.empty Anear=1070.744667411293 Bnear=1447.411634997689
+[20:55:22] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 11752ms or 235 ticks behind
+QA278_NIGHT_TRACE clock=65782 pos=(1335.3066854357485, 69.5625, -1822.5000293613512) entityTicking=true work=false job=Optional.empty Anear=1070.744667411293 Bnear=1447.411634997689
+QA278_NIGHT_TRACE clock=65982 pos=(1335.3066854357485, 69.5625, -1822.5000293613512) entityTicking=true work=false job=Optional.empty Anear=1070.744667411293 Bnear=1447.411634997689
+[20:55:40] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 3761ms or 75 ticks behind
+QA278_NIGHT_TRACE clock=66182 pos=(1335.3066854357485, 69.5625, -1822.5000293613512) entityTicking=true work=false job=Optional.empty Anear=1070.744667411293 Bnear=1447.411634997689
+[20:55:58] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 2701ms or 54 ticks behind
+QA278_NIGHT_TRACE clock=66382 pos=(1335.3066854357485, 69.5625, -1822.5000293613512) entityTicking=true work=false job=Optional.empty Anear=1070.744667411293 Bnear=1447.411634997689
+QA278_NIGHT_TRACE clock=66582 pos=(1335.3066854357485, 69.5625, -1822.5000293613512) entityTicking=true work=false job=Optional.empty Anear=1070.744667411293 Bnear=1447.411634997689
+[20:56:23] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 2049ms or 40 ticks behind
+QA278_NIGHT_TRACE clock=66782 pos=(1335.3066854357485, 69.5625, -1822.5000293613512) entityTicking=true work=false job=Optional.empty Anear=1070.744667411293 Bnear=1447.411634997689
+QA278_NIGHT_TRACE clock=66982 pos=(1335.3066854357485, 69.5625, -1822.5000293613512) entityTicking=true work=false job=Optional.empty Anear=1070.744667411293 Bnear=1447.411634997689
+QA278_NIGHT_TRACE clock=67182 pos=(1335.3066854357485, 69.5625, -1822.5000293613512) entityTicking=true work=false job=Optional.empty Anear=1070.744667411293 Bnear=1447.411634997689
+QA278_NIGHT_TRACE clock=67382 pos=(1335.3066854357485, 69.5625, -1822.5000293613512) entityTicking=true work=false job=Optional.empty Anear=1070.744667411293 Bnear=1447.411634997689
+[20:56:57] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 2072ms or 41 ticks behind
+QA278_NIGHT_TRACE clock=67582 pos=(1335.3066854357485, 69.5625, -1822.5000293613512) entityTicking=true work=false job=Optional.empty Anear=1070.744667411293 Bnear=1447.411634997689
+[20:57:21] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 9404ms or 188 ticks behind
+QA278_NIGHT_TRACE clock=67782 pos=(1335.3066854357485, 69.5625, -1822.5000293613512) entityTicking=true work=false job=Optional.empty Anear=1070.744667411293 Bnear=1447.411634997689
+QA278_NIGHT_TRACE clock=67982 pos=(1335.3066854357485, 69.5625, -1822.5000293613512) entityTicking=true work=false job=Optional.empty Anear=1070.744667411293 Bnear=1447.411634997689
+[20:57:47] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 10841ms or 216 ticks behind
+QA278_NIGHT_TRACE clock=68182 pos=(1335.3066854357485, 69.5625, -1822.5000293613512) entityTicking=true work=false job=Optional.empty Anear=1070.744667411293 Bnear=1447.411634997689
+[20:58:05] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 3035ms or 60 ticks behind
+QA278_NIGHT_TRACE clock=68382 pos=(1335.3066854357485, 69.5625, -1822.5000293613512) entityTicking=true work=false job=Optional.empty Anear=1070.744667411293 Bnear=1447.411634997689
+QA278_NIGHT_TRACE clock=68582 pos=(1335.3066854357485, 69.5625, -1822.5000293613512) entityTicking=true work=false job=Optional.empty Anear=1070.744667411293 Bnear=1447.411634997689
+QA278_NIGHT_TRACE clock=68782 pos=(1335.3066854357485, 69.5625, -1822.5000293613512) entityTicking=true work=false job=Optional.empty Anear=1070.744667411293 Bnear=1447.411634997689
+QA278_NIGHT_TRACE clock=68982 pos=(1335.3066854357485, 69.5625, -1822.5000293613512) entityTicking=true work=false job=Optional.empty Anear=1070.744667411293 Bnear=1447.411634997689
+QA278_NIGHT_TRACE clock=69182 pos=(1335.3066854357485, 69.5625, -1822.5000293613512) entityTicking=true work=false job=Optional.empty Anear=1070.744667411293 Bnear=1447.411634997689
+QA278_NIGHT_TRACE clock=69382 pos=(1335.3066854357485, 69.5625, -1822.5000293613512) entityTicking=true work=false job=Optional.empty Anear=1070.744667411293 Bnear=1447.411634997689
+QA278_NIGHT_TRACE clock=69582 pos=(1335.3066854357485, 69.5625, -1822.5000293613512) entityTicking=true work=false job=Optional.empty Anear=1070.744667411293 Bnear=1447.411634997689
+QA278_NIGHT_TRACE clock=69782 pos=(1335.3066854357485, 69.5625, -1822.5000293613512) entityTicking=true work=false job=Optional.empty Anear=1070.744667411293 Bnear=1447.411634997689
+[20:59:25] [Server thread/INFO] [minecraft/Villager]: Villager Villager['Villager'/248, l='ServerLevel[Route271]', x=1304.67, y=69.00, z=-1796.51] died, message: 'Villager was slain by Zombie'
+[20:59:29] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 2028ms or 40 ticks behind
+QA278_NIGHT_TRACE clock=69982 pos=(1335.3066854357485, 69.5625, -1822.5000293613512) entityTicking=true work=false job=Optional.empty Anear=1070.744667411293 Bnear=1447.411634997689
+QA278_NIGHT_TRACE clock=70182 pos=(1335.3066854357485, 69.5625, -1822.5000293613512) entityTicking=true work=false job=Optional.empty Anear=1070.744667411293 Bnear=1447.411634997689
+QA278_NIGHT_TRACE clock=70382 pos=(1335.3066854357485, 69.5625, -1822.5000293613512) entityTicking=true work=false job=Optional.empty Anear=1070.744667411293 Bnear=1447.411634997689
+[20:59:51] [Server thread/INFO] [minecraft/Villager]: Villager Villager['Villager'/241, l='ServerLevel[Route271]', x=1338.15, y=66.00, z=-1783.91] died, message: 'Villager was slain by Zombie'
+[20:59:55] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 2010ms or 40 ticks behind
+QA278_NIGHT_TRACE clock=70582 pos=(1335.3066854357485, 69.5625, -1822.5000293613512) entityTicking=true work=false job=Optional.empty Anear=1070.744667411293 Bnear=1447.411634997689
+[21:00:20] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 10206ms or 204 ticks behind
+QA278_NIGHT_TRACE clock=70782 pos=(1335.3066854357485, 69.5625, -1822.5000293613512) entityTicking=true work=false job=Optional.empty Anear=1070.744667411293 Bnear=1447.411634997689
+QA278_NIGHT_TRACE clock=70982 pos=(1335.3066854357485, 69.5625, -1822.5000293613512) entityTicking=true work=false job=Optional.empty Anear=1070.744667411293 Bnear=1447.411634997689
+[21:00:43] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 8302ms or 166 ticks behind
+QA278_NIGHT_TRACE clock=71182 pos=(1335.3066854357485, 69.5625, -1822.5000293613512) entityTicking=true work=false job=Optional.empty Anear=1070.744667411293 Bnear=1447.411634997689
+QA278_NIGHT_TRACE clock=71382 pos=(1335.3066854357485, 69.5625, -1822.5000293613512) entityTicking=true work=false job=Optional.empty Anear=1070.744667411293 Bnear=1447.411634997689
+QA278_NIGHT_TRACE clock=71582 pos=(1335.3066854357485, 69.5625, -1822.5000293613512) entityTicking=true work=false job=Optional.empty Anear=1070.744667411293 Bnear=1447.411634997689
+[21:01:21] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 2013ms or 40 ticks behind
+QA278_NIGHT_TRACE clock=71782 pos=(1335.3066854357485, 69.5625, -1822.5000293613512) entityTicking=true work=false job=Optional.empty Anear=1070.744667411293 Bnear=1447.411634997689
+QA278_NIGHT_TRACE clock=71982 pos=(1335.3066854357485, 69.5625, -1822.5000293613512) entityTicking=true work=false job=Optional.empty Anear=1070.744667411293 Bnear=1447.411634997689
+QA278_NIGHT_TRACE clock=72182 pos=(1332.712713193037, 69.0, -1826.4793743147598) entityTicking=true work=false job=Optional.empty Anear=782.1854510352111 Bnear=1243.9355958339709
+QA278_NIGHT_TRACE clock=72382 pos=(1336.4955423820654, 66.0, -1836.699999988079) entityTicking=true work=false job=Optional.empty Anear=584.0528001984394 Bnear=1649.6923254282738
+QA278_NIGHT_TRACE clock=72582 pos=(1336.15072050883, 68.0, -1840.8124285381025) entityTicking=true work=false job=Optional.empty Anear=485.55101251559665 Bnear=1707.7238065099898
+[21:02:09] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 2073ms or 41 ticks behind
+QA278_NIGHT_TRACE clock=72782 pos=(1336.9446169153007, 68.0, -1840.0538657622424) entityTicking=true work=false job=Optional.empty Anear=531.208778206222 Bnear=1748.5850806957108
+QA278_NIGHT_TRACE clock=72982 pos=(1331.3220428492523, 69.0, -1835.3224610501402) entityTicking=true work=false job=Optional.empty Anear=424.9845726986477 Bnear=1225.7664014778982
+QA278_NIGHT_TRACE clock=73182 pos=(1322.484349127033, 69.0, -1819.6991064146962) entityTicking=true work=false job=Optional.empty Anear=879.2726040402816 Bnear=674.469854860104
+QA278_NIGHT_TRACE clock=73382 pos=(1312.9991144368557, 68.0, -1815.496876293668) entityTicking=true work=false job=Optional.empty Anear=1095.460602975394 Bnear=370.2912796235943
+QA278_NIGHT_TRACE clock=73582 pos=(1302.6581983222704, 69.0, -1828.5175251715093) entityTicking=true work=false job=Optional.empty Anear=565.211170601402 Bnear=34.6774177495472
+QA278_NIGHT_TRACE clock=73782 pos=(1310.5549002054984, 68.0, -1833.5074028467272) entityTicking=true work=false job=Optional.empty Anear=249.23198137790234 Bnear=228.53411403184248
+QA278_NIGHT_TRACE clock=73982 pos=(1310.5549002054984, 68.0, -1833.5074028467272) entityTicking=true work=false job=Optional.empty Anear=249.23198137790234 Bnear=228.53411403184248
+QA278_NIGHT_TRACE clock=74182 pos=(1310.5549002054984, 68.0, -1833.5074028467272) entityTicking=true work=false job=Optional.empty Anear=249.23198137790234 Bnear=228.53411403184248
+QA278_NIGHT_TRACE clock=74382 pos=(1307.8321982504845, 68.0, -1832.8283184927411) entityTicking=true work=false job=Optional.empty Anear=304.3967849348337 Bnear=155.80193563288321
+QA278_NIGHT_TRACE clock=74582 pos=(1316.3345135611917, 69.0, -1835.5007655083407) entityTicking=true work=false job=Optional.empty Anear=170.67651025295783 Bnear=439.7526808228484
+QA278_NIGHT_TRACE clock=74782 pos=(1316.498225544538, 69.0, -1836.6865395563286) entityTicking=true work=false job=Optional.empty Anear=141.55430189195636 Bnear=468.6981619737819
+QA278_NIGHT_TRACE clock=74982 pos=(1313.6934905534017, 68.0, -1840.6931348331243) entityTicking=true work=false job=Optional.empty Anear=64.21062011442592 Bnear=472.67421269435715
+QA278_NIGHT_TRACE clock=75182 pos=(1302.5886300327975, 68.0, -1829.5357007977204) entityTicking=true work=false job=Optional.empty Anear=526.3481186635604 Bnear=44.109634943969
+[21:04:20] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 2186ms or 43 ticks behind
+QA278_NIGHT_TRACE clock=75382 pos=(1307.5250047155926, 68.0, -1834.9065664720615) entityTicking=true work=false job=Optional.empty Anear=248.38198486480312 Bnear=180.17107939684178
+QA278_NIGHT_TRACE clock=75582 pos=(1305.1616059622386, 68.0, -1839.9701355011343) entityTicking=true work=false job=Optional.empty Anear=179.64097964902962 Bnear=249.14475633952938
+QA278_NIGHT_TRACE clock=75782 pos=(1300.5000239906576, 68.0, -1832.198535168463) entityTicking=true work=false job=Optional.empty Anear=490.73703593468593 Bnear=50.473447010730474
+[21:04:57] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 2013ms or 40 ticks behind
+QA278_NIGHT_TRACE clock=75982 pos=(1308.8613403811207, 68.0, -1839.5332173294196) entityTicking=true work=false job=Optional.empty Anear=124.47499299675954 Bnear=307.9448092115674
+QA278_NIGHT_TRACE clock=76182 pos=(1315.528065777321, 69.0, -1826.966242175171) entityTicking=true work=false job=Optional.empty Anear=464.7035137462443 Bnear=329.22853743732037
+QA278_NIGHT_TRACE clock=76382 pos=(1323.137432343068, 70.0, -1830.137534094411) entityTicking=true work=false job=Optional.empty Anear=399.51052692886066 Bnear=671.5095914333906
+QA278_NIGHT_TRACE clock=76582 pos=(1331.5031533049132, 69.0, -1822.1036491696084) entityTicking=true work=false job=Optional.empty Anear=953.8682528616706 Bnear=1179.5423353013152
+QA278_NIGHT_TRACE clock=76782 pos=(1334.4928699161278, 69.0, -1829.9728049452608) entityTicking=true work=false job=Optional.empty Anear=704.986064247305 Bnear=1384.5327988193812
+QA278_NIGHT_TRACE clock=76982 pos=(1334.4928699161278, 69.0, -1829.9728049452608) entityTicking=true work=false job=Optional.empty Anear=704.986064247305 Bnear=1384.5327988193812
+[21:05:59] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 2021ms or 40 ticks behind
+QA278_NIGHT_TRACE clock=77182 pos=(1334.4928699161278, 69.0, -1829.9728049452608) entityTicking=true work=false job=Optional.empty Anear=704.986064247305 Bnear=1384.5327988193812
+QA278_NIGHT_TRACE clock=77382 pos=(1340.2221914969932, 69.0, -1828.5635692915425) entityTicking=true work=false job=Optional.empty Anear=1009.6480218071296 Bnear=1833.443964526757
+[21:06:20] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 5788ms or 115 ticks behind
+QA278_NIGHT_TRACE clock=77582 pos=(1347.6286123450766, 68.9375, -1830.497020407355) entityTicking=true work=false job=Optional.empty Anear=1357.2339116834014 Bnear=2533.107854029777
+[21:06:37] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 2202ms or 44 ticks behind
+QA278_NIGHT_TRACE clock=77782 pos=(1355.417260733888, 68.0, -1832.4989856213285) entityTicking=true work=false job=Optional.empty Anear=1849.4201656436512 Bnear=3399.396919402076
+QA278_NIGHT_TRACE clock=77982 pos=(1353.662576745839, 67.9375, -1829.5771937163652) entityTicking=true work=false job=Optional.empty Anear=1814.4587677800237 Bnear=3173.083054150297
+[21:06:57] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 4553ms or 91 ticks behind
+QA278_NIGHT_TRACE clock=78182 pos=(1348.0996255344037, 68.9375, -1830.4725982804853) entityTicking=true work=false job=Optional.empty Anear=1388.6017039901074 Bnear=2580.3575475699918
+QA278_NIGHT_TRACE clock=78382 pos=(1360.440121651229, 69.85909999847412, -1842.4417945498908) entityTicking=true work=false job=Optional.empty Anear=2059.77264010732 Bnear=4216.901379755915
+QA278_NIGHT_TRACE clock=78582 pos=(1365.5299815533274, 68.76636799395752, -1845.5268107870781) entityTicking=true work=false job=Optional.empty Anear=2512.426228224276 Bnear=4995.0870308117555
+QA278_NIGHT_TRACE clock=78782 pos=(1362.2891617388495, 69.0, -1845.292054372196) entityTicking=true work=false job=Optional.empty Anear=2200.516571375169 Bnear=4554.776786350374
+[21:07:39] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 2783ms or 55 ticks behind
+QA278_NIGHT_TRACE clock=78982 pos=(1361.1024051538463, 69.0, -1838.4028840266865) entityTicking=true work=false job=Optional.empty Anear=2182.531106794095 Bnear=4190.944589506768
+[21:08:06] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 12488ms or 249 ticks behind
+QA278_NIGHT_TRACE clock=79182 pos=(1361.5300345594405, 69.0, -1838.4266118492835) entityTicking=true work=false job=Optional.empty Anear=2221.2372303782854 Bnear=4246.08939588662
+QA278_NIGHT_TRACE clock=79382 pos=(1356.3762256720665, 68.0, -1835.358703707496) entityTicking=true work=false job=Optional.empty Anear=1843.5594934410901 Bnear=3553.886580765311
+[21:08:23] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 2172ms or 43 ticks behind
+QA278_NIGHT_TRACE clock=79582 pos=(1364.147997287446, 69.0, -1841.1480092067277) entityTicking=true work=false job=Optional.empty Anear=2421.6794087037197 Bnear=4660.519716147797
+[21:08:44] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 5817ms or 116 ticks behind
+QA278_NIGHT_TRACE clock=79782 pos=(1375.0199917813713, 66.0, -1844.4999164232586) entityTicking=true work=false job=Optional.empty Anear=3562.6300902754288 Bnear=6358.346117028175
+QA278_NIGHT_TRACE clock=79982 pos=(1369.6354161953986, 67.0, -1840.7481107157182) entityTicking=true work=false job=Optional.empty Anear=2991.7350741247933 Bnear=5422.5269286507455
+QA278_HOLD autonomous java.lang.AssertionError: until day3 WORK timeout; sawNight=true merchant=(1369.5325995892626, 67.0, -1840.5046865583947) work=false
+[21:09:00] [Server thread/INFO] [minecraft/MinecraftServer]: Unmarked [80, -117] chunks in minecraft:overworld from [80, -117] to [83, -115] for force loading
+[21:09:00] [Server thread/INFO] [minecraft/MinecraftServer]: Saving the game (this may take a moment!)
+[21:09:03] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (Village278Synthetic): All chunks are saved
+[21:09:03] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[21:09:03] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[21:09:03] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (far_rift): All chunks are saved
+[21:09:03] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+[21:09:03] [Server thread/INFO] [minecraft/MinecraftServer]: Saved the game
+[21:09:03] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping the server
+[21:09:03] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[21:09:03] [Server thread/INFO] [minecraft/MinecraftServer]: Saving players
+[21:09:03] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: QA278A lost connection: Server closed
+[21:09:03] [Server thread/INFO] [minecraft/MinecraftServer]: QA278A left the game
+[21:09:03] [Server thread/INFO] [minecraft/MinecraftServer]: Saving worlds
+[21:09:08] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Route271]'/minecraft:overworld
+[21:09:10] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Route271]'/minecraft:the_end
+[21:09:10] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Route271]'/minecraft:the_nether
+[21:09:10] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Route271]'/riftstrata:far_rift
+[21:09:10] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (Village278Synthetic): All chunks are saved
+[21:09:10] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[21:09:10] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[21:09:10] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (far_rift): All chunks are saved
+[21:09:10] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
