@@ -22,7 +22,7 @@ import net.minecraftforge.registries.ForgeRegistries;
 
 /** One bounded listener per opted-in mob. No level-wide collection, target UUID or save state. */
 public final class SoundMemory implements GameEventListener {
-    public enum Category { STEP, ACTION, IMPACT, LIGHT, FIGHT, BELL }
+    public enum Category { STEP, ACTION, IMPACT, LIGHT, FIGHT, BELL, VISUAL_LOSS }
     public record Cue(Category category, Vec3 origin, long time, double score, @Nullable UUID emitter) {}
     public static final int TTL = 76;
     private static final ResourceLocation QUIET_BELL = new ResourceLocation("riftstrata", "silent_copper_bell");

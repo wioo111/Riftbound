@@ -26,6 +26,13 @@ public final class InvestigateSoundGoal extends Goal {
     private long deadline, routeLimit;
     private int redirects;
     private Phase current = Phase.IDLE;
+    private LastSeen lastSeen;
+    private record LastSeen(Vec3 position, BlockPos home, long tick) {}
+
+    /** Only the server-side miner calls this, with a position observed while it had sight. */
+    public void rememberVisualLoss(Vec3 position, BlockPos home) {
+        lastSeen = new LastSeen(position, home.immutable(), mob.level().getGameTime());
+    }
 
     public InvestigateSoundGoal(Mob mob, SoundMemory memory, double speed, Consumer<Phase> phase) {
         this.mob = mob;
@@ -38,6 +45,10 @@ public final class InvestigateSoundGoal extends Goal {
     @Override public boolean canUse() {
         long now = mob.level().getGameTime();
         if (mob.getTarget() != null || now < nextStart) return false;
+        if (lastSeen != null) {
+            if (now - lastSeen.tick() <= 30) return true;
+            lastSeen = null;
+        }
         SoundMemory.Cue candidate = memory.current(now);
         if (candidate == null || (candidate.time() == handledTime && candidate.category() == handledCategory)) return false;
         if (candidate.category() == SoundMemory.Category.STEP && handledOrigin != null
@@ -50,9 +61,24 @@ public final class InvestigateSoundGoal extends Goal {
     @Override public boolean requiresUpdateEveryTick() { return true; }
 
     @Override public void start() {
+        long now = mob.level().getGameTime();
         home = mob.blockPosition();
         redirects = 0;
-        routeLimit = mob.level().getGameTime() + 165;
+        routeLimit = now + 165;
+        if (lastSeen != null) {
+            LastSeen visual = lastSeen;
+            lastSeen = null;
+            home = visual.home();
+            lead = new SoundMemory.Cue(SoundMemory.Category.VISUAL_LOSS, visual.position(), visual.tick(), 0, null);
+            remember(lead);
+            mob.getNavigation().stop();
+            look(lead.origin());
+            // A visual lead never emits a hearing/alert cue and never restores a combat target.
+            if (mob.position().distanceToSqr(lead.origin()) > 3
+                    && moveNear(BlockPos.containing(lead.origin()), speed, 2)) setPhase(Phase.APPROACH, 35);
+            else setPhase(Phase.SEARCH, 22);
+            return;
+        }
         remember(lead);
         mob.getNavigation().stop();
         setPhase(Phase.LISTEN, 10);
