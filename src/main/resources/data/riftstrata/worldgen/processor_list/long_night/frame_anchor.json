@@ -1,0 +1,7 @@
+{
+  "processors": [
+    {
+      "processor_type": "riftstrata:long_night_frame_anchor"
+    }
+  ]
+}

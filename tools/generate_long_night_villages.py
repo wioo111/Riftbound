@@ -184,6 +184,7 @@ def products():
     products={}
     entries=[]
     def j(path,body): products[path]=(json.dumps(body,ensure_ascii=False,indent=2)+"\n").encode()
+    j("worldgen/processor_list/long_night/frame_anchor.json",{"processors":[{"processor_type":NS+"long_night_frame_anchor"}]})
     def loot(table, vanilla):
         j("loot_tables/chests/long_night/"+table+".json",{"type":"minecraft:chest","pools":[
             {"rolls":1,"entries":[{"type":"minecraft:loot_table","name":vanilla}]}
@@ -204,7 +205,7 @@ def products():
             "max_distance_from_center":48,"use_expansion_hack":False})
         j("worldgen/template_pool/"+key+".json",{"name":NS+key,"fallback":"minecraft:empty","elements":[{
             "weight":1,"element":{"element_type":"minecraft:single_pool_element","location":NS+key,
-            "processors":"minecraft:empty","projection":"rigid"}}]})
+            "processors":NS+"long_night/frame_anchor","projection":"rigid"}}]})
         entries.append({"structure":NS+key,"weight":1})
     j("worldgen/structure_set/long_night_villages.json",{"structures":entries,"placement":{
         "type":"minecraft:random_spread","spacing":48,"separation":20,"salt":27320261,

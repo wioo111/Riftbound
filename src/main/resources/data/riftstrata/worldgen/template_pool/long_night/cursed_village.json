@@ -7,7 +7,7 @@
       "element": {
         "element_type": "minecraft:single_pool_element",
         "location": "riftstrata:long_night/cursed_village",
-        "processors": "minecraft:empty",
+        "processors": "riftstrata:long_night/frame_anchor",
         "projection": "rigid"
       }
     }
