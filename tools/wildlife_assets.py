@@ -143,6 +143,9 @@ ZERO = [0, 0, 0]
 
 
 def walker(rig: Rig, height: int, broad: int, style: str):
+    if style == "bell":
+        bell_keeper_rig(rig)
+        return
     j, b = rig.joint, rig.box
     hips = height // 2 - 2
     shoulder = height - 8
@@ -171,15 +174,6 @@ def walker(rig: Rig, height: int, broad: int, style: str):
         b("kit", (broad/2+1, shoulder-15, -2), (2, 14, 2), 3, (0, 0, 18))
         b("kit", (broad/2-1, shoulder-4, -3), (9, 2, 2), 1, (0, 0, -12))
         b("kit", (broad/2+6, shoulder-6, -3), (2, 4, 2), 1, (0, 0, 20))
-    elif style == "bell":
-        b("head", (-4, shoulder+3, -4), (8, 5, 8), 0)
-        b("head", (-3, shoulder+2, -5), (6, 2, 2), 1)
-        b("head", (-2, shoulder+2, -5.5), (1, 1, 1), 4)
-        b("body", (-4, hips-4, 2), (8, 15, 3), 0)
-        j("kit", [-broad/2-1, shoulder-8, 0], "arm_r")
-        b("kit", (-broad/2-4, shoulder-12, -2), (5, 5, 5), 3)
-        b("kit", (-broad/2-5, shoulder-14, -3), (7, 2, 7), 1)
-        b("kit", (-broad/2-2, shoulder-15, -1), (2, 3, 2), 4)
     elif style == "guard":
         b("head", (-3, shoulder, -5), (6, 6, 2), 1)
         b("head", (-2, shoulder+3, -6), (4, 1, 1), 2)
@@ -249,6 +243,62 @@ def walker(rig: Rig, height: int, broad: int, style: str):
                              p("root", {0:ZERO,9:[0,2,0],18:ZERO})), True)
 
 
+def bell_keeper_rig(rig: Rig):
+    """Compact timber yoke, copper shell and separately swinging striker."""
+    j,b = rig.joint,rig.box
+    j("root",[0,0,0]); j("body",[0,14,0],"root")
+    j("head",[0,25,-2],"body")
+    j("arm_l",[4,23,-1],"body"); j("arm_r",[-4,23,-1],"body")
+    j("leg_l",[2,14,0],"root"); j("leg_r",[-2,14,0],"root")
+    j("frame",[0,28,1],"body")
+    j("bell",[0,27,3],"frame")
+    j("clapper",[0,25,3],"bell")
+    j("rope",[0,23,-4],"body")
+    b("body",(-3,13,-3),(6,12,5),0)
+    b("head",(-3,24,-5),(6,7,5),2)
+    b("head",(-3,21,-5),(6,5,1),0)
+    for side, x in (("l",3),("r",-6)):
+        b("arm_"+side,(x,16,-3),(3,8,3),0)
+        b("arm_"+side,(x,14,-5),(3,3,3),1)
+    for side,x in (("l",0),("r",-4)):
+        b("leg_"+side,(x,0,-2),(4,14,4),2)
+        b("leg_"+side,(x,0,-3),(4,3,5),3)
+    for x in (-6,4):
+        b("frame",(x,13,2),(2,18,2),3)
+    b("frame",(-6,30,2),(12,2,4),3)
+    b("bell",(-3,25,2),(6,3,4),1)
+    b("bell",(-4,19,1),(8,6,5),1)
+    b("bell",(-5,17,0),(10,2,6),1)
+    # Open skirt: four lips, not a solid cube hiding the striker.
+    for x in (-5,4):
+        b("bell",(x,15,0),(1,2,6),3)
+    for z in (0,5):
+        b("bell",(-4,15,z),(8,2,1),3)
+    b("clapper",(-1,18,2),(2,7,2),3)
+    b("clapper",(-1,14,2),(2,4,3),4)
+    b("rope",(-1,15,-5),(1,13,1),3)
+    rig.clip("idle",64,(r("head",{0:[0,0,0],32:[0,9,2],64:ZERO}),r("bell",{0:ZERO,32:[0,0,1],64:ZERO}),r("arm_l",{0:[6,0,-24],64:[6,0,-24]}),r("arm_r",{0:[6,0,24],64:[6,0,24]})),True)
+    rig.clip("walk",24,(r("leg_l",{0:[22,0,0],12:[-22,0,0],24:[22,0,0]}),
+        r("leg_r",{0:[-22,0,0],12:[22,0,0],24:[-22,0,0]}),
+        r("body",{0:[7,0,-2],12:[7,0,2],24:[7,0,-2]}),
+        p("body",{0:ZERO,6:[0,.3,0],12:ZERO,18:[0,.3,0],24:ZERO}),
+        r("bell",{0:[3,0,4],6:[-3,0,3],12:[3,0,-4],18:[-3,0,-3],24:[3,0,4]}),
+        r("clapper",{0:[-7,0,-8],6:[9,0,-4],12:[-7,0,8],18:[9,0,4],24:[-7,0,-8]}),
+        r("arm_l",{0:[6,0,-24],12:[9,0,-25],24:[6,0,-24]}),r("arm_r",{0:[9,0,25],12:[6,0,24],24:[9,0,25]})),True)
+    rig.clip("listen",13,(r("head",{0:ZERO,4:[-8,20,0],13:ZERO}),))
+    rig.clip("action",25,(
+        r("arm_l",{0:[6,0,-24],6:[20,0,-34],12:[6,0,-25],25:[6,0,-24]}),
+        r("arm_r",{0:[6,0,24],6:[20,0,34],12:[6,0,25],25:[6,0,24]}),
+        s("rope",{0:[1,1,1],6:[1,.82,1],12:[1,1.15,1],25:[1,1,1]}),
+        r("body",{0:ZERO,6:[-5,0,0],12:[12,0,0],25:ZERO}),
+        r("bell",{0:ZERO,6:[-4,0,0],12:[10,0,0],17:[-7,0,0],25:ZERO}),
+        r("clapper",{0:ZERO,6:[-10,0,0],12:[38,0,0],17:[-27,0,0],25:ZERO})))
+    rig.clip("attack",16,(r("arm_l",{0:ZERO,5:[-60,0,-10],8:[-26,0,8],16:ZERO}),r("body",{0:ZERO,8:[7,-10,0],16:ZERO})))
+    rig.clip("hurt",9,(r("body",{0:ZERO,2:[-12,0,7],9:ZERO}),r("bell",{0:ZERO,3:[8,0,10],9:ZERO})))
+    rig.clip("death",19,(r("root",{0:ZERO,8:[10,0,12],19:[0,0,84]}),p("root",{0:ZERO,19:[0,-4,0]}),
+        r("bell",{0:ZERO,8:[12,0,0],19:[-9,0,0]})))
+
+
 def beast(rig: Rig, style: str):
     j, b = rig.joint, rig.box
     j("root", [0, 0, 0])
@@ -310,10 +360,12 @@ def beast(rig: Rig, style: str):
 def audio(name, cue, base, style):
     sr = 22050
     times = {"hurt": .23, "death": .59, "alert": .39, "action": .31}
+    if style == "bell" and cue in ("step", "ring"):
+        times.update(step=.28, ring=1.5)
     duration = times[cue]
     seed = random.Random(name + cue)
-    decay = {"hurt": 12, "death": 7, "alert": 7.2, "action": 16}[cue]
-    pitch = {"hurt": 1.25, "death": .7, "alert": 1, "action": 1.62}[cue]
+    decay = {"hurt": 12, "death": 7, "alert": 7.2, "action": 16, "step": 22, "ring": 3.2}[cue]
+    pitch = {"hurt": 1.25, "death": .7, "alert": 1, "action": 1.62, "step": 1.85, "ring": .82}[cue]
     if style in ("bell", "guard", "stele", "lamp"):
         partials, noise = (1, 2.41, 4.73, 6.01), .09
     elif style in ("dig", "bow", "pounce"):
@@ -357,9 +409,12 @@ def generate(with_audio=False):
             walker(rig, 34 if style in {"bell", "stele"} else 31, 10 if style == "stele" else 8, style)
             rig.save(2.8, 2.35)
         en[f"entity.riftstrata.{name}"], zh[f"entity.riftstrata.{name}"] = english, chinese
-        for cue, (en_line, zh_line) in SUBS.items():
+        cues = dict(SUBS)
+        if style == "bell":
+            cues.update(step=("Brass lightly knocks", "铜钟轻碰"), ring=("Keeper’s warning bell rings", "看守警钟轰鸣"))
+        for cue, (en_line, zh_line) in cues.items():
             key = f"subtitles.riftstrata.wild.{name}.{cue}"
-            en[key], zh[key] = ACTION_SUBS[name] if cue == "action" else (en_line % english, zh_line % chinese)
+            en[key], zh[key] = ACTION_SUBS[name] if cue == "action" else (en_line % english, zh_line % chinese) if "%s" in en_line else (en_line, zh_line)
             sounds[f"wild.{name}.{cue}"] = {"subtitle": key, "sounds": [f"riftstrata:wild/{name}/{cue}"]}
             if with_audio:
                 audio(name, cue, base, style)
