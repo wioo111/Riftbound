@@ -1,0 +1,153 @@
+{
+  "player": {
+    "file_sha": "1bd603a44a01198778048564a042e819faadaea1274355d8494945b4612437bb",
+    "pos": [
+      181.43151433498932,
+      63.0,
+      988.7827384014226
+    ],
+    "health": 20.0,
+    "inventory": [
+      {
+        "Slot": 1,
+        "id": "minecraft:paper",
+        "Count": 8
+      },
+      {
+        "Slot": 2,
+        "id": "minecraft:paper",
+        "Count": 64
+      },
+      {
+        "Slot": 3,
+        "id": "minecraft:emerald",
+        "Count": 21
+      },
+      {
+        "Slot": 4,
+        "id": "minecraft:compass",
+        "Count": 1
+      }
+    ]
+  },
+  "natural_resident": {
+    "uuid": "6c302021-7d3b-406b-9723-02183e2373df",
+    "xp": 10,
+    "health": 20.0,
+    "position": [
+      179.78340003504576,
+      63.0,
+      990.4938861036843
+    ],
+    "villager_data": {
+      "profession": "minecraft:cartographer",
+      "level": 2,
+      "type": "minecraft:plains"
+    },
+    "offers": {
+      "Recipes": [
+        {
+          "maxUses": 16,
+          "buyB": {
+            "id": "minecraft:air",
+            "Count": 0
+          },
+          "buy": {
+            "id": "minecraft:paper",
+            "Count": 24
+          },
+          "sell": {
+            "id": "minecraft:emerald",
+            "Count": 1
+          },
+          "xp": 2,
+          "uses": 1,
+          "priceMultiplier": 0.05000000074505806,
+          "specialPrice": 0,
+          "demand": -8,
+          "rewardExp": 1
+        },
+        {
+          "maxUses": 12,
+          "buyB": {
+            "id": "minecraft:air",
+            "Count": 0
+          },
+          "buy": {
+            "id": "minecraft:emerald",
+            "Count": 7
+          },
+          "sell": {
+            "id": "minecraft:map",
+            "Count": 1
+          },
+          "xp": 1,
+          "uses": 0,
+          "priceMultiplier": 0.05000000074505806,
+          "specialPrice": 0,
+          "demand": -12,
+          "rewardExp": 1
+        },
+        {
+          "maxUses": 16,
+          "buyB": {
+            "id": "minecraft:air",
+            "Count": 0
+          },
+          "buy": {
+            "id": "minecraft:glass_pane",
+            "Count": 11
+          },
+          "sell": {
+            "id": "minecraft:emerald",
+            "Count": 1
+          },
+          "xp": 10,
+          "uses": 0,
+          "priceMultiplier": 0.05000000074505806,
+          "specialPrice": 0,
+          "demand": 0,
+          "rewardExp": 1
+        },
+        {
+          "maxUses": 12,
+          "buyB": {
+            "id": "minecraft:compass",
+            "Count": 1
+          },
+          "buy": {
+            "id": "minecraft:emerald",
+            "Count": 13
+          },
+          "sell": {
+            "id": "minecraft:filled_map",
+            "Count": 1,
+            "tag": {
+              "Decorations": [
+                {
+                  "x": 176.0,
+                  "z": 208.0,
+                  "id": "+",
+                  "type": 9,
+                  "rot": 180.0
+                }
+              ],
+              "map": 1,
+              "display": {
+                "MapColor": 3830373,
+                "Name": "{\"translate\":\"filled_map.monument\"}"
+              }
+            }
+          },
+          "xp": 5,
+          "uses": 0,
+          "priceMultiplier": 0.20000000298023224,
+          "specialPrice": 0,
+          "demand": 0,
+          "rewardExp": 1
+        }
+      ]
+    }
+  },
+  "payment": "Same cold 96 paper,20 emerald,1 compass; actual fifth paper24\u21921 emerald; cold 72 paper,21 emerald,1 compass; no lost-village map or payment."
+}

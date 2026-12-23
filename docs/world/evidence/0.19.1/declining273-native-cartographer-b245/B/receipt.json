@@ -1,0 +1,49 @@
+{
+  "arm": "B",
+  "site": "declining",
+  "legacy": false,
+  "jar_sha": "b24535f0ca65caaec3efab5f711bb0225237595ded2ab26d9a2513d015d012b0",
+  "observer_sha": "4f0a215d465d893286113d57d87292843548082e6ba507140e594588f34f4fea",
+  "donor": "/workspace/scratch/8b668d397669/qa-route271-gui/lost-village-specific-candidate/declining273-native-cartographer-v4/run-native-declining-A/LostChart271Synthetic",
+  "donor_level_sha": "66119f2ec613ba8f1c7d60d76ac95531441182332a2c53ef19f962cc14631ca2",
+  "startup_KiB": [
+    3807716,
+    3813352
+  ],
+  "donor_manifest_sha": "65d4f0deafd64e6ae06460537adccf239175d20b4aa6303976d2298a413f4737",
+  "terminal_raw_sha": "5b6c72e126e43773d87380aceefa78bb9d389f4f79aa4e404806b5ec63ac2dae",
+  "experiments": [
+    "LOST_CHART271 START natural=riftstrata:long_night/declining_village candidate=true original native cartographer only; same cold saved 96paper/20emerald/1compass; no stock added; no test tickets",
+    "LOST_CHART271 RESUME_NATIVE_WALK index=0 actual=(179.26666605857415, 63.01837262803527, 987.4611110116939) target=BlockPos{x=179, y=63, z=987}",
+    "LOST_CHART271 RESUME_NATIVE_WALK index=1 actual=(180.24617924317712, 63.0, 987.4919966262887) target=BlockPos{x=180, y=63, z=987}",
+    "LOST_CHART271 RESUME_NATIVE_WALK index=2 actual=(181.22615927869302, 63.0, 987.4982520231715) target=BlockPos{x=181, y=63, z=987}",
+    "LOST_CHART271 RESUME_NATIVE_WALK index=3 actual=(181.43590380431627, 63.0, 986.7566830897113) target=BlockPos{x=181, y=63, z=986}",
+    "LOST_CHART271 RESUME_NATIVE_WALK index=4 actual=(181.4858230940155, 63.0, 985.7779553111556) target=BlockPos{x=181, y=63, z=985}",
+    "LOST_CHART271 RESUME_NATIVE_WALK index=5 actual=(180.72575590814358, 63.0, 985.6115865129865) target=BlockPos{x=180, y=63, z=985}",
+    "LOST_CHART271 RESUME_NATIVE_WALK index=6 actual=(179.68568029145365, 63.0, 985.5254070406895) target=BlockPos{x=179, y=63, z=985}",
+    "LOST_CHART271 RESUME_NATIVE_WALK index=7 actual=(178.70590520702038, 63.0, 985.504412185992) target=BlockPos{x=178, y=63, z=985}",
+    "LOST_CHART271 RESUME_NATIVE_WALK index=8 actual=(177.72591176655453, 63.0, 985.5008265697221) target=BlockPos{x=177, y=63, z=985}",
+    "LOST_CHART271 RESUME_NATIVE_WALK index=9 actual=(176.74591198931418, 63.0, 985.5001658059007) target=BlockPos{x=176, y=63, z=985}",
+    "LOST_CHART271 RESUME_NATIVE_WALK index=10 actual=(176.54535336408074, 63.0, 984.6844598307819) target=BlockPos{x=176, y=63, z=984}",
+    "LOST_CHART271 RESUME_NATIVE_WALK index=11 actual=(176.50785631355595, 63.0, 983.7051774551605) target=BlockPos{x=176, y=63, z=983}",
+    "LOST_CHART271 RESUME_NATIVE_WALK index=12 actual=(176.50146802304369, 63.0, 982.725198276941) target=BlockPos{x=176, y=63, z=982}",
+    "LOST_CHART271 RESUME_NATIVE_WALK index=13 actual=(176.50029379551074, 63.0, 981.7451989804161) target=BlockPos{x=176, y=63, z=981}",
+    "LOST_CHART271 RESUME_NATIVE_WALK index=14 actual=(176.50006257174886, 63.0, 980.7651990076942) target=BlockPos{x=176, y=63, z=980}",
+    "LOST_CHART271 RESUME_NATIVE_WALK index=15 actual=(176.50001410481724, 63.0, 979.7851990088927) target=BlockPos{x=176, y=63, z=979}",
+    "LOST_CHART271 NATIVE_ORIGINAL_CARTOGRAPHER uuid=6c302021-7d3b-406b-9723-02183e2373df pos=BlockPos{x=178, y=63, z=988} tier=1 xp=8 ordinaryReach=true",
+    "LOST_CHART271 REAL_NOVICE_TRADE serial=1 paperPaid=24 returned=1 emerald xpBefore=8 xpAfter=10",
+    "LOST_CHART271 NATIVE_APPRENTICE uuid=6c302021-7d3b-406b-9723-02183e2373df tier=2 xp=10 actualTrades=1",
+    "LOST_CHART271 B_TRUE_NEGATIVE variant=riftstrata:long_night/declining_village candidate=Result[status=AREA, dimension=ResourceKey[minecraft:dimension / minecraft:overworld], position=BlockPos{x=-344, y=69, z=1672}, evidence=placement_candidate] heldPreserved=false",
+    "LOST_CHART271 STOP_NOW"
+  ],
+  "dimensions": [
+    "minecraft:overworld",
+    "minecraft:the_end",
+    "minecraft:the_nether",
+    "riftstrata:far_rift"
+  ],
+  "exit": 0,
+  "eof": true,
+  "no_forceload": true,
+  "scope": "Original natural declining-village cartographer, real native tier-up by paper trades and original menu, actual cold-resumed four prior trades and remaining original stock, untouched original source; no GUI."
+}

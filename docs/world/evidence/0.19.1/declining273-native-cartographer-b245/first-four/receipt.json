@@ -1,0 +1,33 @@
+{
+  "arm": "A",
+  "site": "declining",
+  "legacy": false,
+  "jar_sha": "12042c9763970c7010fe7d2fe923329f1ea45f0f7e8703c567d734a3ce7c749b",
+  "observer_sha": "95dbe214338c66b661b90418e533c40025d271ec64ceba3192ebab4f822f8883",
+  "donor": "/workspace/scratch/8b668d397669/qa-route271-gui/lost-village-specific-candidate/declining273-r3/run-crypt273-resume/LostChart271Synthetic",
+  "donor_level_sha": "9c8c5ea0f769ac1e26d015dcd548271e00f39877e7a70aad76923bd28caf31e6",
+  "startup_KiB": [
+    3859496,
+    3855644
+  ],
+  "donor_manifest_sha": "2ce44ff4048ef3299e891e8dfe802cb6766dad1af0c4007b3f6730af6c77b76e",
+  "terminal_raw_sha": "16ebad6c77e1ee2403cb84c668ef29b6f1565d36b48783d6e4ed3df15750d568",
+  "experiments": [
+    "LOST_CHART271 START natural=riftstrata:long_night/declining_village candidate=false original native cartographer only; initial paper/emerald/compass supply; no test tickets",
+    "LOST_CHART271 NATIVE_ORIGINAL_CARTOGRAPHER uuid=6c302021-7d3b-406b-9723-02183e2373df pos=BlockPos{x=180, y=63, z=991} tier=1 xp=0 ordinaryReach=true",
+    "LOST_CHART271 REAL_NOVICE_TRADE serial=1 paperPaid=24 returned=1 emerald xpBefore=0 xpAfter=2",
+    "LOST_CHART271 REAL_NOVICE_TRADE serial=2 paperPaid=24 returned=1 emerald xpBefore=2 xpAfter=4",
+    "LOST_CHART271 REAL_NOVICE_TRADE serial=3 paperPaid=24 returned=1 emerald xpBefore=4 xpAfter=6",
+    "LOST_CHART271 REAL_NOVICE_TRADE serial=4 paperPaid=24 returned=1 emerald xpBefore=6 xpAfter=8"
+  ],
+  "dimensions": [
+    "minecraft:overworld",
+    "minecraft:the_end",
+    "minecraft:the_nether",
+    "riftstrata:far_rift"
+  ],
+  "exit": 0,
+  "eof": true,
+  "no_forceload": true,
+  "scope": "Original natural declining-village cartographer, real native tier-up by paper trades and original menu, controlled starting paper/emerald/compass, untouched original source; no GUI."
+}

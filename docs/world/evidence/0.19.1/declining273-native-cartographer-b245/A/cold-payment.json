@@ -1,0 +1,228 @@
+{
+  "player": {
+    "file_sha": "417ef943f06d9b96eaaadde565144cadeedbbf5e54f204aa3a643dd2dfbfe14b",
+    "pos": [
+      180.92236042881254,
+      63.0,
+      985.6999999880791
+    ],
+    "health": 20.0,
+    "inventory": [
+      {
+        "Slot": 0,
+        "id": "minecraft:filled_map",
+        "Count": 1,
+        "tag": {
+          "Decorations": [
+            {
+              "x": 192.0,
+              "z": 979.0,
+              "id": "+",
+              "type": 4,
+              "rot": 180.0
+            }
+          ],
+          "map": 2,
+          "display": {
+            "Name": "{\"translate\":\"riftstrata.wayfinding.map.lost_village\"}"
+          },
+          "RiftstrataWayfinding": {
+            "dimension": "minecraft:overworld",
+            "anchor": 52776562143295,
+            "target": "riftstrata:lost_village"
+          }
+        }
+      },
+      {
+        "Slot": 1,
+        "id": "minecraft:paper",
+        "Count": 8
+      },
+      {
+        "Slot": 2,
+        "id": "minecraft:paper",
+        "Count": 64
+      },
+      {
+        "Slot": 3,
+        "id": "minecraft:emerald",
+        "Count": 16
+      }
+    ]
+  },
+  "map": {
+    "file_sha": "7210403eaf41114f175a5bae549a175060548b8384d011c5d4e5196f18920539",
+    "data": {
+      "zCenter": 1216,
+      "unlimitedTracking": 1,
+      "trackingPosition": 1,
+      "frames": [],
+      "scale": 2,
+      "locked": 0,
+      "dimension": "minecraft:overworld",
+      "banners": [],
+      "xCenter": 192
+    }
+  },
+  "natural_resident": {
+    "uuid": "6c302021-7d3b-406b-9723-02183e2373df",
+    "xp": 15,
+    "health": 20.0,
+    "position": [
+      181.43191278566349,
+      63.0,
+      987.5692076184856
+    ],
+    "villager_data": {
+      "profession": "minecraft:cartographer",
+      "level": 2,
+      "type": "minecraft:plains"
+    },
+    "offers": {
+      "Recipes": [
+        {
+          "maxUses": 16,
+          "buyB": {
+            "id": "minecraft:air",
+            "Count": 0
+          },
+          "buy": {
+            "id": "minecraft:paper",
+            "Count": 24
+          },
+          "sell": {
+            "id": "minecraft:emerald",
+            "Count": 1
+          },
+          "xp": 2,
+          "uses": 1,
+          "priceMultiplier": 0.05000000074505806,
+          "specialPrice": 0,
+          "demand": -8,
+          "rewardExp": 1
+        },
+        {
+          "maxUses": 12,
+          "buyB": {
+            "id": "minecraft:air",
+            "Count": 0
+          },
+          "buy": {
+            "id": "minecraft:emerald",
+            "Count": 7
+          },
+          "sell": {
+            "id": "minecraft:map",
+            "Count": 1
+          },
+          "xp": 1,
+          "uses": 0,
+          "priceMultiplier": 0.05000000074505806,
+          "specialPrice": 0,
+          "demand": -12,
+          "rewardExp": 1
+        },
+        {
+          "maxUses": 16,
+          "buyB": {
+            "id": "minecraft:air",
+            "Count": 0
+          },
+          "buy": {
+            "id": "minecraft:glass_pane",
+            "Count": 11
+          },
+          "sell": {
+            "id": "minecraft:emerald",
+            "Count": 1
+          },
+          "xp": 10,
+          "uses": 0,
+          "priceMultiplier": 0.05000000074505806,
+          "specialPrice": 0,
+          "demand": 0,
+          "rewardExp": 1
+        },
+        {
+          "maxUses": 12,
+          "buyB": {
+            "id": "minecraft:compass",
+            "Count": 1
+          },
+          "buy": {
+            "id": "minecraft:emerald",
+            "Count": 13
+          },
+          "sell": {
+            "id": "minecraft:filled_map",
+            "Count": 1,
+            "tag": {
+              "Decorations": [
+                {
+                  "x": 176.0,
+                  "z": 208.0,
+                  "id": "+",
+                  "type": 9,
+                  "rot": 180.0
+                }
+              ],
+              "map": 1,
+              "display": {
+                "MapColor": 3830373,
+                "Name": "{\"translate\":\"filled_map.monument\"}"
+              }
+            }
+          },
+          "xp": 5,
+          "uses": 0,
+          "priceMultiplier": 0.20000000298023224,
+          "specialPrice": 0,
+          "demand": 0,
+          "rewardExp": 1
+        },
+        {
+          "maxUses": 4,
+          "buyB": {
+            "id": "minecraft:compass",
+            "Count": 1
+          },
+          "buy": {
+            "id": "minecraft:emerald",
+            "Count": 5
+          },
+          "sell": {
+            "id": "minecraft:filled_map",
+            "Count": 1,
+            "tag": {
+              "Decorations": [
+                {
+                  "x": 192.0,
+                  "z": 979.0,
+                  "id": "+",
+                  "type": 4,
+                  "rot": 180.0
+                }
+              ],
+              "map": 2,
+              "display": {
+                "Name": "{\"translate\":\"riftstrata.wayfinding.map.lost_village\"}"
+              },
+              "RiftstrataWayfinding": {
+                "dimension": "minecraft:overworld",
+                "anchor": 52776562143295,
+                "target": "riftstrata:lost_village"
+              }
+            }
+          },
+          "xp": 5,
+          "uses": 1,
+          "priceMultiplier": 0.05000000074505806,
+          "specialPrice": 0,
+          "demand": 0,
+          "rewardExp": 1
+        }
+      ]
+    }
+  },
+  "payment": "Initial original cold 96 paper,20 emerald,1 compass; fifth paper24\u21921 emerald; actual old lost village map5 emerald+1 compass; cold 72 paper,16 emerald,0 compass,filled map2 x192 z979."
+}
