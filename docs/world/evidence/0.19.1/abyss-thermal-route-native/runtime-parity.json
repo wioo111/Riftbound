@@ -1,0 +1,36 @@
+{
+  "thermal_source_sha": "d51c424a8056191d8e68a8467542e0efccc95787a701b53761ea4fce3413a736",
+  "combined_candidate_sha": "a8959cc7185472396d597cf822f355a20c62c6a9300314cdb62ac28a08653b92",
+  "matched_members": {
+    "data/riftstrata/loot_tables/chests/abyss/city.json": "bea63d3e23f8241e2dd19331d76d96e89c45eddab88d9efe441130188c2b3ff1",
+    "data/riftstrata/loot_tables/chests/abyss/city_v013.json": "f9ddb0f80b8ec31752be0f9357f915257ff7cfc71ee9dce59551c8697902e43c",
+    "data/riftstrata/loot_tables/chests/abyss/supply.json": "61fce606e2715f2c981016e5fa8ad4c897a3e7322ed3fbdcfd0bce4399f01eab",
+    "data/riftstrata/loot_tables/chests/abyss/thermal.json": "2f471f9660161623857c1a1024d90c2e00b95258320c93b6bf68dd204ec4434e",
+    "data/riftstrata/loot_tables/chests/abyss/wreck.json": "311aaeef55539707dcd7d64c13e32b335934176aa257f064bd6f3b323226488e",
+    "data/riftstrata/structures/abyss/thermal.nbt": "bb293dc988b0339b6bf251949377ece553b3eb2e5328f70bf31bc55dfa5c7ef4",
+    "data/riftstrata/structures/abyss/thermal_living.nbt": "40e99d2ef9c29f9e208ac92ade81c60f035808c82b467b4a0d542bd654c73302",
+    "data/riftstrata/structures/abyss/trench.nbt": "1e4d3bef6161a807fa9a766b76407512583aa1363f1badbfe605ce4fb60f13ad",
+    "data/riftstrata/structures/abyss/trench_living.nbt": "14c48c46d39b5e5c1b745dd15456133eca033dd3fe0726459aa8ebd449093d88",
+    "data/riftstrata/worldgen/template_pool/abyss/trench.json": "6e0d8b2e68f28584c9c360ec10b66bed614fe163f336e1b4244fe5ea293783e0",
+    "dev/riftstrata/client/AbyssSignLanguage.class": "8ed4d7d49665bdb3c8df742d1f37d649194cfbf1453b010e42281845db1b360a",
+    "dev/riftstrata/client/AbyssStalkerRenderer$StalkerModel.class": "4f38b34f94b0161b3c5a19a3df516d00cef036e938bebf1b99fdb9a9abdd4310",
+    "dev/riftstrata/client/AbyssStalkerRenderer.class": "d490587d11bc4f5f57e9990e3c6a791fbbf8e7fa3deec37d196048ee738e4cd6",
+    "dev/riftstrata/world/abyss/AbyssEcology.class": "03a8e462b236ed21d6760e39da409d333b33752cfcb03f255a79b7773f04e317",
+    "dev/riftstrata/world/abyss/AbyssStalker$1.class": "ad6624b2a131108f253b4ce6b73da74c67e2158f4ac34fb34588c7d2ebaedd15",
+    "dev/riftstrata/world/abyss/AbyssStalker$Hunt.class": "d56222d42926427b0c153980fa980fec325588827e00971c56534174e04f19f6",
+    "dev/riftstrata/world/abyss/AbyssStalker.class": "ae880ccb03d62ec14d90e6f439ffad221bd92d55dd9c99f8aa2fdc93fce46b12",
+    "dev/riftstrata/world/abyss/AbyssTrench.class": "833e5d036002ef49531bdadf0eed8b24eceb31703b53fc0add43dbb87cb6069d",
+    "dev/riftstrata/world/abyss/LanternJelly$RestWindow.class": "55a9bccb3f0aba9976aa4e5b27079660ba4abf30e12262341a2e40ebf0d648f7",
+    "dev/riftstrata/world/abyss/LanternJelly$ShelfRest.class": "b995d3234097a7aacbab0648287b2af99a7765eb7d77934f8a39712bc2aaa5b2",
+    "dev/riftstrata/world/abyss/LanternJelly.class": "4a86a34148220ad34031f35293c0b1cc361bd7a287ef5b1d26b1cb6329a917a1",
+    "dev/riftstrata/world/abyss/SchoolingCurrent.class": "3764e194363459347152d40ed8bd721588113eb54195c1b036fc57fb6f4e2a70",
+    "dev/riftstrata/world/abyss/WaterSweep$WaterCell.class": "0be773adb7f493da263f1309c9efaf1cf1e65c634708db637687dc20d34f1651",
+    "dev/riftstrata/world/abyss/WaterSweep.class": "ffc8b8f201ec65b6db30abdf5b47bf0bdc41554c34c9b2209fb19e0b7198686f",
+    "dev/riftstrata/world/abyss/WreckHermit.class": "dd9619558f208e2dd465a103e7dab104d12f239e603e1d426f700bd6766236ef",
+    "dev/riftstrata/wyrm/AbyssalConch.class": "0364b7718bb1e03138109a9c10ea3bfbdca317915951a2d3be535c493991bbdd"
+  },
+  "nonmatching_members": [
+    "dev/riftstrata/wyrm/AbyssalFocus.class"
+  ],
+  "scope": "Thermal run used vanilla turtle shell, potion, collision moves, and natural chest; no AbyssalFocus item or cast. Its isolated differing class is tested by the separate native copy-hints acceptance. This is member parity, not a replay of the thermal route on the combined jar."
+}
