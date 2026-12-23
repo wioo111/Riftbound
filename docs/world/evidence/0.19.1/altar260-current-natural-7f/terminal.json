@@ -1,0 +1,42 @@
+{
+  "arm": "loot-native-7f94-altar2029",
+  "seed": 2029,
+  "root": [
+    65,
+    609
+  ],
+  "jar": "7f941ac9f1a79910f5a7f04822ba8858ac601f226b0353c4cf74e17bd60aaa28",
+  "observer": "3568bdb2fb9ad775542fe65a179a4d80f3b8b6a24a6fa2135ed1063115cd0609",
+  "settings": {
+    "server-ip": "127.0.0.1",
+    "server-port": "25732",
+    "online-mode": "true",
+    "enable-rcon": "false",
+    "enable-query": "false",
+    "level-name": "Altar260Synthetic",
+    "level-seed": "2029",
+    "difficulty": "normal",
+    "view-distance": "3",
+    "simulation-distance": "3"
+  },
+  "manifest": {},
+  "fresh": true,
+  "startup_only_source_sealed": null,
+  "ready": true,
+  "added": false,
+  "removed": false,
+  "query_clear": false,
+  "exit": 0,
+  "eof": true,
+  "forced": false,
+  "four_saves": [
+    "minecraft:overworld",
+    "minecraft:the_end",
+    "minecraft:the_nether",
+    "riftstrata:far_rift"
+  ],
+  "raw_sha": "61c41fa4259c79ebc84aefda822512c0c9eebf06b9690815d4eefe6298e56d8e",
+  "walk": true,
+  "elapsed": 200.3789227189991,
+  "source_unchanged": true
+}

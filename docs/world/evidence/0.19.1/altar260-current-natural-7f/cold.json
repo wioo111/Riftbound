@@ -1,0 +1,160 @@
+{
+  "actual_seed": 2029,
+  "native_root": [
+    65,
+    609
+  ],
+  "piece": {
+    "BB": [
+      1035,
+      56,
+      9753,
+      1053,
+      72,
+      9775
+    ],
+    "PosZ": 9753,
+    "PosX": 1035,
+    "pool_element": {
+      "location": "riftstrata:ancient/expansion_corrupt_altar_1",
+      "processors": "minecraft:empty",
+      "projection": "rigid",
+      "element_type": "minecraft:single_pool_element"
+    },
+    "PosY": 56,
+    "rotation": "NONE",
+    "id": "minecraft:jigsaw",
+    "GD": 0,
+    "O": -1,
+    "ground_level_delta": 1,
+    "junctions": []
+  },
+  "raw": "61c41fa4259c79ebc84aefda822512c0c9eebf06b9690815d4eefe6298e56d8e",
+  "jar": "7f941ac9f1a79910f5a7f04822ba8858ac601f226b0353c4cf74e17bd60aaa28",
+  "actor_sha": "82c752dfd511e9fe5b90bc1529c073f565027554ec9803fd193ec66caf3e3ca3",
+  "position": [
+    1039.5,
+    57.0,
+    9772.5
+  ],
+  "health": 20.0,
+  "native_roll": "FOURCACHE260_LOOT altar pos=BlockPos{x=1038, y=57, z=9771} table=riftstrata:chests/wilderness/altar nativeItems=[{Count:1b,id:\"minecraft:iron_nugget\"}, {Count:1b,id:\"minecraft:iron_nugget\"}, {Count:1b,id:\"minecraft:iron_nugget\"}, {Count:2b,id:\"minecraft:iron_nugget\"}, {Count:3b,id:\"minecraft:iron_nugget\"}, {Count:1b,id:\"minecraft:obsidian\"}, {Count:1b,id:\"minecraft:clock\"}, {Count:1b,id:\"minecraft:flint_and_steel\",tag:{Damage:0}}, {Count:1b,id:\"minecraft:fire_charge\"}, {Count:1b,id:\"riftstrata:blood_rosary\"}, {Count:1b,id:\"minecraft:iron_nugget\"}, {Count:7b,id:\"minecraft:iron_nugget\"}, {Count:1b,id:\"minecraft:iron_nugget\"}, {Count:1b,id:\"minecraft:iron_nugget\"}, {Count:1b,id:\"minecraft:golden_chestplate\",tag:{Damage:0,Enchantments:[{id:\"minecraft:vanishing_curse\",lvl:1s}]}}, {Count:1b,id:\"minecraft:obsidian\"}, {Count:1b,id:\"minecraft:iron_nugget\"}] desired=blood_rosary found=true originalOpenOnce=true",
+  "empty_reopen": "FOURCACHE260_REOPEN_EMPTY altar pos=BlockPos{x=1038, y=57, z=9771}",
+  "cold_barrel": {
+    "keepPacked": 0,
+    "x": 1038,
+    "y": 57,
+    "Items": [],
+    "z": 9771,
+    "id": "minecraft:barrel"
+  },
+  "inventory": [
+    {
+      "Slot": 0,
+      "id": "minecraft:iron_sword",
+      "Count": 1,
+      "tag": {
+        "Damage": 0
+      }
+    },
+    {
+      "Slot": 1,
+      "id": "minecraft:bread",
+      "Count": 16
+    },
+    {
+      "Slot": 2,
+      "id": "minecraft:golden_chestplate",
+      "Count": 1,
+      "tag": {
+        "Damage": 0,
+        "Enchantments": [
+          {
+            "lvl": 1,
+            "id": "minecraft:vanishing_curse"
+          }
+        ]
+      }
+    },
+    {
+      "Slot": 3,
+      "id": "riftstrata:blood_rosary",
+      "Count": 1
+    },
+    {
+      "Slot": 4,
+      "id": "minecraft:fire_charge",
+      "Count": 1
+    },
+    {
+      "Slot": 5,
+      "id": "minecraft:flint_and_steel",
+      "Count": 1,
+      "tag": {
+        "Damage": 0
+      }
+    },
+    {
+      "Slot": 6,
+      "id": "minecraft:clock",
+      "Count": 1
+    },
+    {
+      "Slot": 7,
+      "id": "minecraft:obsidian",
+      "Count": 2
+    },
+    {
+      "Slot": 8,
+      "id": "minecraft:iron_nugget",
+      "Count": 19
+    },
+    {
+      "Slot": 100,
+      "id": "minecraft:iron_boots",
+      "Count": 1,
+      "tag": {
+        "Damage": 0
+      }
+    },
+    {
+      "Slot": 101,
+      "id": "minecraft:iron_leggings",
+      "Count": 1,
+      "tag": {
+        "Damage": 0
+      }
+    },
+    {
+      "Slot": 102,
+      "id": "minecraft:iron_chestplate",
+      "Count": 1,
+      "tag": {
+        "Damage": 0
+      }
+    },
+    {
+      "Slot": 103,
+      "id": "minecraft:iron_helmet",
+      "Count": 1,
+      "tag": {
+        "Damage": 0
+      }
+    },
+    {
+      "Slot": -106,
+      "id": "minecraft:shield",
+      "Count": 1,
+      "tag": {
+        "Damage": 0
+      }
+    }
+  ],
+  "four_saves": [
+    "minecraft:overworld",
+    "minecraft:the_end",
+    "minecraft:the_nether",
+    "riftstrata:far_rift"
+  ],
+  "forced": []
+}
