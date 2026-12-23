@@ -1,0 +1,86 @@
+{
+  "release": "0.19.1",
+  "package_sha256": "a0eb564ab5e5f2636f559e4c88e92bb7cf9761ab69c702d05767c543a42cf2e4",
+  "expected": 19,
+  "valid": 19,
+  "remaining": [],
+  "status_counts": {
+    "player_death": 15,
+    "policy_timeout": 4
+  },
+  "files": {
+    "instances/wind-12001/current-0191-combat.csv": {
+      "sha256": "1fe8c9ed02638603e041411e0cd287337f8d04733108fe27c730e9f20529c7e6",
+      "bytes": 1210
+    },
+    "instances/wind-12001/probe-console.log": {
+      "sha256": "2b8d3cd74825580c86986f2447acc9b57ded1f5879dfdb66679f840f5d89235d",
+      "bytes": 271938
+    },
+    "instances/wind-12001/probe-console.launch.json": {
+      "sha256": "c123cd966d920876b8f0a7be05440b24c2f82b5cbfc15606c87fa232dedf601f",
+      "bytes": 1666
+    },
+    "instances/wind-12001/current-0191-combat.attempts/identity.json": {
+      "sha256": "7b3c08b4dce459bf0277b2a23d7785c9b0de8a9d6c78a39446d706bbc2f0809e",
+      "bytes": 1526
+    },
+    "instances/948123/current-0191-combat.csv": {
+      "sha256": "33c96adc22b22287261f0d0310e6c00436d762732159ca3e2970c0512eb5a5a3",
+      "bytes": 1217
+    },
+    "instances/948123/probe-console.log": {
+      "sha256": "a07370f741fc228b53e4ddb6630ebcb06bb77a85f18132cab8c1abaae02df685",
+      "bytes": 184340
+    },
+    "instances/948123/probe-console.launch.json": {
+      "sha256": "8b1a16561799fa4f934cf4e946b81fd45362a80f9e5584e06c1e5c2eddcfec44",
+      "bytes": 1564
+    },
+    "instances/948123/current-0191-combat.attempts/identity.json": {
+      "sha256": "623629efb34b8451027e7eabc9c71723a6c700238abe02c457fd1825e949cf90",
+      "bytes": 1428
+    },
+    "instances/-50119/current-0191-combat.csv": {
+      "sha256": "79b98a1e991a64086b464785c42c6f9967c270a35615e5d8c966f09f8f8095e1",
+      "bytes": 716
+    },
+    "instances/-50119/probe-console.log": {
+      "sha256": "1c7e9221c1183f5e6f35a97210f7a9b2f3bfab726c1a34aafe0b41c75e59162e",
+      "bytes": 131464
+    },
+    "instances/-50119/probe-console.launch.json": {
+      "sha256": "c5dedc531aba5a32f24d292469061b61c2d9547c540077d67cdf8e0fe92041d6",
+      "bytes": 1564
+    },
+    "instances/-50119/current-0191-combat.attempts/identity.json": {
+      "sha256": "0be5fcb4bf08efbcce97ac2ed5716cf72d9b9f2a72b6d7dd38778bf361553499",
+      "bytes": 1428
+    },
+    "instances/-50119-resume/current-0191-combat.csv": {
+      "sha256": "6b256f5dfc4b2f0aeaa9ff8161d7061bb42de249de259b11e99272e720af93ac",
+      "bytes": 855
+    },
+    "instances/-50119-resume/probe-console.log": {
+      "sha256": "d358070cef40be2d0e1fb5b972ea8b2009e19bf23172e43b83a699ff7a78adc2",
+      "bytes": 139892
+    },
+    "instances/-50119-resume/probe-console.launch.json": {
+      "sha256": "817658131ebb16fdf2f5e9bba812ad7739984313cae504c2d236cbf5eca6d0a1",
+      "bytes": 1564
+    },
+    "instances/-50119-resume/current-0191-combat.attempts/identity.json": {
+      "sha256": "f6a87eed7dbf3b71e2ac788c0930ac79c069bed122c59595e2dea7ae5fe97647",
+      "bytes": 1428
+    },
+    "pregen/948123/pregen.log": {
+      "sha256": "0443ebdbd080c6e6c4e4c68d6bfda5c10a497974e78e19045fbf5006f21c2974",
+      "bytes": 37206
+    },
+    "pregen/-50119/pregen.log": {
+      "sha256": "94e134db37241dc7a60fa6c55c0e105d1c1652eb69b4a54bd513f285d4026f93",
+      "bytes": 38218
+    }
+  },
+  "methods": "Original survival-matrix-v5 on actual Forge GUI, namespace adapted; independent stats. Damage uses Minecraft native scoreboard raw unit. Death terminal HP/MP is respawn state. Controlled command arena and automatic key input, not human success probabilities."
+}
