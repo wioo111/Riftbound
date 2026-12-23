@@ -15,7 +15,9 @@ public final class RedGhostTrace {
     public static void render(RedCladGhost ghost, PoseStack pose, MultiBufferSource buffers, float partial) {
         if (ghost.isDeadOrDying() || ghost.clothTrace().isEmpty()) return;
         BlockPos p=ghost.clothTrace().get();
-        if (!ghost.level().hasChunkAt(p)) return;
+        if (!ghost.level().hasChunkAt(p)
+                || !ghost.level().getBlockState(p).is(net.minecraft.tags.BlockTags.LEAVES)
+                || !ghost.level().getBlockState(p.below()).isAir()) return;
         Vec3 o=ghost.getPosition(partial);
         pose.pushPose();
         pose.translate(p.getX()+.43-o.x,p.getY()-.43-o.y,p.getZ()+.48-o.z);

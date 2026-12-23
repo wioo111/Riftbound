@@ -10,7 +10,11 @@ public final class NightHagTrace {
     public static void render(LongNightBeast.Hag mob,PoseStack pose,MultiBufferSource buffers,float partial){
         if(mob.isDeadOrDying()||mob.immersionBasket().isEmpty())return;
         var p=mob.immersionBasket().get();
-        if(!mob.level().hasChunkAt(p))return;
+        var level=mob.level();
+        if(!level.hasChunkAt(p) || !level.getFluidState(p).isEmpty() || !level.getFluidState(p.above()).isEmpty()
+            || !level.getBlockState(p).getCollisionShape(level,p).isEmpty()
+            || !level.getBlockState(p.above()).getCollisionShape(level,p.above()).isEmpty()
+            || !level.getBlockState(p.below()).isFaceSturdy(level,p.below(),net.minecraft.core.Direction.UP))return;
         var o=mob.getPosition(partial);
         pose.pushPose();
         pose.translate(p.getX()+.27-o.x,p.getY()-o.y,p.getZ()+.27-o.z);

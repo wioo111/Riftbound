@@ -577,6 +577,14 @@ abstract class LongNightBeast extends WildMonster {
             return DrownerImmersion.movement(this, moving);
         }
         Drowner(EntityType<? extends Monster> type,Level level){super(type,level);}
+        @Override public void die(DamageSource source) {
+            if(!level().isClientSide && immersion!=null)immersion.clearFlee();
+            super.die(source);
+        }
+        @Override public void remove(Entity.RemovalReason reason) {
+            if(!level().isClientSide && immersion!=null)immersion.clearFlee();
+            super.remove(reason);
+        }
         @Override Profile profile(){return Profile.DROWNER;}
         @Override public MobType getMobType(){return MobType.UNDEAD;}
         @Override protected void release(LivingEntity victim,Vec3 facing){

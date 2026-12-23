@@ -40,7 +40,8 @@ public final class RedCladGhost extends WildMonster {
     private static final RawAnimation VEIL = RawAnimation.begin().thenLoop("veil");
     private long unveilAt, nextVeil;
     private boolean nightApparition;
-    private long nextShift, nextCloth, nextTrace, quietUntil, nextQuiet;
+    private long nextShift, nextCloth, nextTrace, traceUntil, quietUntil, nextQuiet;
+    private Vec3 lastObserved;
     private static final DustParticleOptions CLOTH = new DustParticleOptions(new Vector3f(.46F, .18F, .19F), .7F);
 
     public java.util.Optional<BlockPos> clothTrace() { return entityData.get(TRACE); }
@@ -103,12 +104,17 @@ public final class RedCladGhost extends WildMonster {
     }
     private boolean safeRoute(Path path, Player p) {
         if (path == null || !path.canReach() || path.getNodeCount() < 2 || path.getNodeCount() > 18) return false;
-        double min = Math.min(10, Math.sqrt(distanceToSqr(p)));
+        var observers=level().players().stream().filter(other->validPlayer(other)
+                && other.level()==level() && distanceToSqr(other)<=36*36).toList();
+        if(!observers.contains(p))return false;
         for (int i=0;i<path.getNodeCount();i++) {
             Node n=path.getNode(i);
             BlockPos pos=new BlockPos(n.x,n.y,n.z);
-            if (!level().hasChunkAt(pos) || p.distanceToSqr(n.x+.5,n.y,n.z+.5)<min*min
-                    || Math.abs(n.y-getY())>2) return false;
+            if (!level().hasChunkAt(pos) || Math.abs(n.y-getY())>2) return false;
+            for(Player other:observers) {
+                double minSq=Math.min(100,distanceToSqr(other));
+                if(other.distanceToSqr(n.x+.5,n.y,n.z+.5)<minSq)return false;
+            }
         }
         return true;
     }
@@ -119,22 +125,30 @@ public final class RedCladGhost extends WildMonster {
     }
     private final class UnwatchedShift extends Goal {
         private Player seen;
+        private boolean shifting;
         UnwatchedShift() { setFlags(EnumSet.of(Flag.MOVE)); }
         @Override public boolean canUse() {
             if (!nightApparition || deliberateCombat()) return false;
             return true; // own MOVE even when watching; ordinary idle wander cannot sneak forward
         }
         @Override public boolean canContinueToUse() {return canUse();}
-        @Override public void stop() {stopShift();}
+        @Override public void stop() {stopShift();shifting=false;}
         @Override public boolean requiresUpdateEveryTick() {return true;}
         @Override public void tick() {
             long now=level().getGameTime();
-            if (now%5==0 || seen==null || !validPlayer(seen) || distanceToSqr(seen)>36*36) seen=observer();
-            if (!activeNight() || seen==null || distanceToSqr(seen)<64 || anyWatching()) {
-                if (!getNavigation().isDone()) {stopShift();nextShift=now+80;}
+            if (now%5==0 || seen==null || !validPlayer(seen) || seen.level()!=level()
+                    || distanceToSqr(seen)>36*36) seen=observer();
+            Player close=level().getNearestPlayer(getX(),getY(),getZ(),8,e->e instanceof Player p&&validPlayer(p));
+            if (!activeNight() || seen==null || close!=null || anyWatching()) {
+                if (shifting || !getNavigation().isDone()) {
+                    // Cancel our own last-node inertia, never cancel unrelated external knockback.
+                    stopShift();shifting=false;nextShift=now+80;
+                }
                 return;
             }
-            if (!getNavigation().isDone() || now<nextShift) return;
+            if (!getNavigation().isDone()) return;
+            shifting=false;
+            if(now<nextShift)return;
             nextShift=now+120+random.nextInt(80);
             if (!(level() instanceof ServerLevel l))return;
             Vec3 radial=position().subtract(seen.position()).multiply(1,0,1).normalize();
@@ -145,6 +159,7 @@ public final class RedCladGhost extends WildMonster {
                 Path path=getNavigation().createPath(dst,0);
                 if (!safeRoute(path,seen)) continue;
                 if (getNavigation().moveTo(path,.65)) {
+                    shifting=true;
                     quietUntil=now+60;nextQuiet=now+200; cue("appear",.45F); break;
                 }
             }
@@ -180,6 +195,10 @@ public final class RedCladGhost extends WildMonster {
     @Override protected void customServerAiStep() {
         super.customServerAiStep();
         long now = level().getGameTime();
+        Vec3 current=position(), motion=lastObserved==null?Vec3.ZERO:current.subtract(lastObserved);
+        lastObserved=current;
+        double motionSq=motion.horizontalDistanceSqr();
+        boolean actualMovement=motionSq>.001 && motionSq<=1;
         LivingEntity target = getTarget();
         if (nightApparition) {
             if (target != null && !deliberateCombat()) {setTarget(null); target=null;}
@@ -188,20 +207,20 @@ public final class RedCladGhost extends WildMonster {
             if (nearby==null || getTarget()!=null) {
                 quietUntil=0;
                 entityData.set(TRACE,java.util.Optional.empty());
-            } else if (level() instanceof ServerLevel l && now>=nextTrace) {
+            } else if (actualMovement && level() instanceof ServerLevel l && now>=nextTrace) {
                 nextTrace=now+120;
                 BlockPos b=branch(l,blockPosition(),3);
-                entityData.set(TRACE,java.util.Optional.ofNullable(b));
+                entityData.set(TRACE,java.util.Optional.ofNullable(b));traceUntil=now+120;
                 if (b!=null) for(int i=0;i<5;i++) l.sendParticles(CLOTH,b.getX()+.5,b.getY()-.07-i*.13,b.getZ()+.5,1,.02,0,.025,0);
             }
             if (level() instanceof ServerLevel l && clothTrace().isPresent()) {
                 BlockPos b=clothTrace().get();
-                if (!l.hasChunkAt(b) || !l.getBlockState(b).is(BlockTags.LEAVES)
+                if (now>=traceUntil || !l.hasChunkAt(b) || !l.getBlockState(b).is(BlockTags.LEAVES)
                         || !l.getBlockState(b.below()).isAir() || !b.closerToCenterThan(position(),12))
                     entityData.set(TRACE,java.util.Optional.empty());
             }
         }
-        if (getDeltaMovement().horizontalDistanceSqr()>.001 && now>=nextCloth) {
+        if (actualMovement && now>=nextCloth) {
             nextCloth=now+24; cue("cloth",.38F);
         }
         if (entityData.get(VEILED) && (now >= unveilAt || target == null || !hasLineOfSight(target))) {

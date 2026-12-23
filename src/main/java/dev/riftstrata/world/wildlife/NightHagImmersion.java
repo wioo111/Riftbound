@@ -37,7 +37,7 @@ final class NightHagImmersion {
     private static boolean floor(ServerLevel level,BlockPos p) {
         return level.hasChunkAt(p) && level.getBlockState(p).getCollisionShape(level,p).isEmpty()
                 && level.getBlockState(p.above()).getCollisionShape(level,p.above()).isEmpty()
-                && level.getFluidState(p).isEmpty()
+                && level.getFluidState(p).isEmpty() && level.getFluidState(p.above()).isEmpty()
                 && level.getBlockState(p.below()).isFaceSturdy(level,p.below(),Direction.UP);
     }
     private static BlockPos nearbyTree(ServerLevel level, BlockPos pos){
@@ -103,7 +103,12 @@ final class NightHagImmersion {
                 return false;
             }
             @Override public boolean canContinueToUse(){
-                return mob.isAlive() && seat!=null && !mob.isInWater() && !mob.isOnFire();
+                if(!mob.isAlive() || seat==null || mob.isInWater() || mob.isOnFire()
+                        || !(mob.level() instanceof ServerLevel level) || !floor(level,seat))return false;
+                // A seat invalidated by a real fall, push or broken support cannot
+                // keep the body in the sitting pose for the old rest timer.
+                return mob.immersionPose()==0 || mob.onGround() &&
+                        mob.distanceToSqr(Vec3.atBottomCenterOf(seat))<=.8;
             }
             @Override public boolean requiresUpdateEveryTick(){return true;}
             @Override public void start(){
@@ -144,6 +149,9 @@ final class NightHagImmersion {
                     return;
                 }
                 if(mob.immersionPose()==1){
+                    if(!floor(level,seat)||!mob.onGround()||mob.distanceToSqr(Vec3.atBottomCenterOf(seat))>.8){
+                        mob.setImmersionPose(0);seat=null;mob.getNavigation().stop();return;
+                    }
                     if(now>=restUntil)rise(now);
                     else if(now>=nextHum){mob.cue("hum",.52f);nextHum=now+65+mob.getRandom().nextInt(50);}
                     return;

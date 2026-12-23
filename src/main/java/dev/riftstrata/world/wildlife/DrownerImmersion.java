@@ -74,7 +74,7 @@ final class DrownerImmersion {
     private int wetAfter;
     private long audioAt = Long.MIN_VALUE / 2;
     private long transitionAt = Long.MIN_VALUE / 2;
-    private Vec3 lastFoot;
+    private Vec3 lastFoot, lastObserved;
 
     static boolean waterSurface(LongNightBeast.Drowner mob) {
         if (!mob.isInWater()) return false;
@@ -100,12 +100,18 @@ final class DrownerImmersion {
     }
 
     void tick(LongNightBeast.Drowner mob) {
-        if (!(mob.level() instanceof ServerLevel level) || !mob.isAlive() || mob.isNoAi()) return;
+        if (!(mob.level() instanceof ServerLevel level)) return;
+        if(!mob.isAlive() || mob.isNoAi()){clearFlee();lastObserved=null;observed=false;wetAfter=0;return;}
         long now=level.getGameTime();
         boolean wet=mob.isInWater();
-        boolean moving=mob.getDeltaMovement().horizontalDistanceSqr()>.0025;
-        if (!observed) {
-            observed=true;wasWet=wet;lastFoot=mob.position();
+        Vec3 position=mob.position();
+        Vec3 motion=lastObserved==null?Vec3.ZERO:position.subtract(lastObserved);
+        lastObserved=position;
+        double motionSq=motion.horizontalDistanceSqr();
+        boolean moving=motionSq>.0025 && motionSq<=1.0;
+        if (!observed || motionSq>1.0) {
+            observed=true;wasWet=wet;lastFoot=position;
+            if(motionSq>1.0){wetAfter=0;clearFlee();}
         }
         if (wet!=wasWet) {
             if(now>=transitionAt && !mob.preparing() && !mob.recovering()) {
@@ -143,7 +149,7 @@ final class DrownerImmersion {
             if(surface!=null) {
                 var fluid=level.getFluidState(surface);
                 double y=surface.getY()+fluid.getHeight(level,surface)+.01;
-                Vec3 back=mob.getDeltaMovement().multiply(-1,0,-1);
+                Vec3 back=motion.multiply(-1,0,-1);
                 if(back.horizontalDistanceSqr()<.0001) back=mob.getLookAngle().multiply(-1,0,-1);
                 back=back.normalize();
                 // Each small ripple particle is emitted with a reverse horizontal
@@ -156,10 +162,10 @@ final class DrownerImmersion {
                 sound(mob,moving?"swim":"reverse",now,.34f,40);
             }
         }
-        if(!wet && wetAfter>0 && moving && mob.tickCount%8==0 && lastFoot.distanceToSqr(mob.position())>.12) {
+        if(!wet && mob.onGround() && wetAfter>0 && moving && mob.tickCount%8==0 && lastFoot.distanceToSqr(mob.position())>.12) {
             BlockPos floor=mob.blockPosition().below();
             if (level.hasChunkAt(floor) && level.getBlockState(floor).isFaceSturdy(level,floor,net.minecraft.core.Direction.UP)) {
-                Vec3 dir=mob.getDeltaMovement().multiply(1,0,1).normalize();
+                Vec3 dir=motion.multiply(1,0,1).normalize();
                 double side=(mob.tickCount%16==0?.17:-.17);
                 double x=mob.getX()-dir.x*.15+dir.z*side,z=mob.getZ()-dir.z*.15-dir.x*side;
                 level.sendParticles(ParticleTypes.SPLASH,x,mob.getY()+.04,z,2,.05,.015,.07,.02);
@@ -172,16 +178,27 @@ final class DrownerImmersion {
         // and maximum three owned native paths every 40 ticks, not each tick.
         if(wet && moving && (mob.tickCount+mob.getId())%40==0 && fled.isEmpty()) {
             var fish=level.getEntitiesOfClass(AbstractFish.class,mob.getBoundingBox().inflate(3.5,1.5,3.5),
-                    f->f.isAlive() && f.isInWater() && f.distanceToSqr(mob)<=12.25 && f.hasLineOfSight(mob));
+                    f->f.isAlive() && f.isInWater() && f.getNavigation().isDone()
+                        && f.distanceToSqr(mob)<=12.25 && f.hasLineOfSight(mob));
             fish.sort(Comparator.comparingDouble(f->f.distanceToSqr(mob)));
             for(var f:fish) {
+                BlockPos center=f.blockPosition();
+                if(!level.hasChunksAt(center.offset(-4,0,-4),center.offset(4,0,4)))continue;
                 Vec3 away=f.position().subtract(mob.position()).multiply(1,0,1);
                 if(away.horizontalDistanceSqr()<.04) continue;
                 away=away.normalize();
                 for(int dist=3;dist>=1;dist--) {
                     BlockPos dest=BlockPos.containing(f.position().add(away.scale(dist)));
                     if(!level.hasChunkAt(dest) || !level.getFluidState(dest).is(FluidTags.WATER))continue;
-                    if(f.getNavigation().moveTo(dest.getX()+.5,dest.getY()+.35,dest.getZ()+.5,1.15)) {
+                    Path candidate=f.getNavigation().createPath(dest,0);
+                    if(candidate==null || !candidate.canReach() || candidate.getNodeCount()>10)continue;
+                    boolean safe=true;
+                    for(int n=0;n<candidate.getNodeCount();n++){
+                        var node=candidate.getNode(n);BlockPos at=new BlockPos(node.x,node.y,node.z);
+                        if(!level.hasChunkAt(at) || !level.getFluidState(at).is(FluidTags.WATER)){safe=false;break;}
+                    }
+                    if(!safe)continue;
+                    if(f.getNavigation().moveTo(candidate,1.15)) {
                         Path path=f.getNavigation().getPath();
                         if(path!=null)fled.add(new Flee(f,path,now+30));
                         break;
@@ -196,7 +213,7 @@ final class DrownerImmersion {
         // Existing alert/action/hurt/death lanes own combat audio at the same ticks.
         mob.cue(cue,volume);audioAt=now+cooldown;
     }
-    private void clearFlee(){for(var f:fled)stopOwn(f);fled.clear();}
+    void clearFlee(){for(var f:fled)stopOwn(f);fled.clear();}
     private void stopOwn(Flee f){
         if(!f.fish().isRemoved() && f.fish().getNavigation().getPath()==f.path())
             f.fish().getNavigation().stop();
