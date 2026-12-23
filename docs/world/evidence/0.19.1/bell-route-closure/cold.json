@@ -1,0 +1,98 @@
+{
+  "inventory": [
+    {
+      "Slot": 5,
+      "id": "riftstrata:silent_copper_bell",
+      "Count": 1
+    },
+    {
+      "Slot": 6,
+      "id": "minecraft:bread",
+      "Count": 2
+    },
+    {
+      "Slot": 7,
+      "id": "riftstrata:funeral_bell_axe",
+      "Count": 1,
+      "tag": {
+        "Damage": 0
+      }
+    },
+    {
+      "Slot": 8,
+      "id": "minecraft:copper_ingot",
+      "Count": 4
+    },
+    {
+      "Slot": 100,
+      "id": "minecraft:iron_boots",
+      "Count": 1,
+      "tag": {
+        "Damage": 9
+      }
+    },
+    {
+      "Slot": 101,
+      "id": "minecraft:iron_leggings",
+      "Count": 1,
+      "tag": {
+        "Damage": 9
+      }
+    },
+    {
+      "Slot": 102,
+      "id": "minecraft:iron_chestplate",
+      "Count": 1,
+      "tag": {
+        "Damage": 9
+      }
+    },
+    {
+      "Slot": 103,
+      "id": "minecraft:iron_helmet",
+      "Count": 1,
+      "tag": {
+        "Damage": 9
+      }
+    }
+  ],
+  "pos": [
+    5610.5,
+    79.0,
+    782.5
+  ],
+  "Health": 10.133332252502441,
+  "start": {
+    "references": 0,
+    "ChunkZ": 50,
+    "id": "riftstrata:wild_badlands_settlement",
+    "Children": [
+      {
+        "BB": [
+          5574,
+          72,
+          766,
+          5616,
+          89,
+          800
+        ],
+        "PosZ": 800,
+        "PosX": 5616,
+        "pool_element": {
+          "location": "riftstrata:wild_badlands/settlement_a",
+          "processors": "minecraft:empty",
+          "projection": "rigid",
+          "element_type": "minecraft:single_pool_element"
+        },
+        "PosY": 72,
+        "rotation": "CLOCKWISE_180",
+        "id": "minecraft:jigsaw",
+        "GD": 0,
+        "O": -1,
+        "ground_level_delta": 1,
+        "junctions": []
+      }
+    ],
+    "ChunkX": 351
+  }
+}
