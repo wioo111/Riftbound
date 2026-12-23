@@ -1,0 +1,10 @@
+# Second natural Nether shore and cold Wall of Flesh combat
+Production complete candidate 478aa3c0695637aab07b146824f2432bc8c9b3db0d3154571e263b29c93210dd, source 65a1bc51. Private observer in separate test-only JAR; no modifications to production.
+
+Seed 948123 independent native chunks proved forecast site x764,y31,z313 is submerged in lava and is not an eligible natural shore. No invocation or combat there.
+
+Seed12001 natural site (-229,31,-27), planned (-229,32,-39), heading South, actual production plan and collision queries confirm 32 swept units and 8 dry. Initial offline heading was wrong; first real scan rejected fixture hard-coded direction. Second real attempt retained historical active UUID imported from original native donor; no debit, original entity normally ended, saved Next=6088 / world time=3824.
+
+Cold third run uses the exact same actor and natural donor, waits true game time from 3825 to 6088, emits true warning, creates original full-health managed Boss and debits one. 12 normal bow releases produce credited actual kill UUID 9f33341c-4e22-4419-bd59-3d09063d94aa; native loot emitted three tears with UUID eeed16a6-d0cf-4da1-bfa5-73a84e061c57. Kill was over native lava at end of dry spot: item no longer on disk after bounded pickup attempt, actor remains 20HP with only one original tear, so no pickup claim. The original input is not overwritten.
+
+All arms saved four dimensions, EOF, exit0; a probe HOLD is distinct from process failure.
