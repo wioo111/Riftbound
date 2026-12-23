@@ -1,0 +1,41 @@
+{
+  "seed": 12001,
+  "root_scope": "historical same-seed trigger reused",
+  "passed": true,
+  "position": [
+    -217.45999999999998,
+    72.0,
+    262.5
+  ],
+  "grounded": true,
+  "hp": 20.0,
+  "player_sha": "cf28d5d68fb15246f9454eab1732289039f5d0dc5a5e5cad9292d852c6382c26",
+  "same_outdoor_block": true,
+  "forced": [],
+  "seal": [
+    -211,
+    49,
+    257
+  ],
+  "spent": "false",
+  "runtime_marks": [
+    "CORRUPTIONTWO35_SETUP native safe exterior; ordinary iron armor only, empty hand, no terrain/AI/time changes",
+    "CORRUPTIONTWO35_CHECK phase=1 index=8 player=(-216.5, 65.04000000000002, 262.5) hp=20.0",
+    "CORRUPTIONTWO35_CHECK phase=1 index=16 player=(-216.5, 57.04000000000002, 262.5) hp=20.0",
+    "CORRUPTIONTWO35_CHECK phase=1 index=24 player=(-215.5, 56.0, 268.5) hp=20.0",
+    "CORRUPTIONTWO35_CHECK phase=1 index=32 player=(-216.5, 49.04000000000002, 268.5) hp=20.0",
+    "CORRUPTIONTWO35_CHECK phase=1 index=40 player=(-216.5, 49.0, 260.5) hp=20.0",
+    "CORRUPTIONTWO35_HISTORICAL_TRIGGER_REUSED currentSeal=BlockPos{x=-211, y=49, z=257} spent=false seed=12001 no current click",
+    "CORRUPTIONTWO35_CHECK phase=2 index=40 player=(-216.5, 49.0, 260.46000000000015) hp=20.0",
+    "CORRUPTIONTWO35_CHECK phase=2 index=32 player=(-216.5, 49.0, 268.46000000000015) hp=20.0",
+    "CORRUPTIONTWO35_LIP_LANDED point=BlockPos{x=-216, y=56, z=268} native=(-215.54000000000002, 56.0, 268.5) hp=20.0",
+    "CORRUPTIONTWO35_CHECK phase=2 index=16 player=(-216.49836931681492, 56.9592329203729, 262.5) hp=20.0",
+    "CORRUPTIONTWO35_CHECK phase=2 index=8 player=(-216.5, 64.95999999999998, 262.5) hp=20.0",
+    "CORRUPTIONTWO35_LIP_LANDED point=BlockPos{x=-218, y=72, z=262} native=(-217.45999999999998, 72.0, 262.5) hp=20.0",
+    "CORRUPTIONTWO35_PASS seed=12001 native exterior -> original seal -> returned same outdoor stand (-217.45999999999998, 72.0, 262.5) minHP=20.0 realNewTrigger=false boss=null"
+  ],
+  "raw": "e4168d68f0c8b46f311bab5f465a84fd4e87e1aab7287f605997412473f799e5",
+  "production": "07a71bb5f3f1050e5a4b13d45b7ff35d4d509ad5ee8cc9c5f0f6d177459e8b56",
+  "observer": "6904de8662199a353654e2c6aa60a535a0d4069c26feac76688465bfa5ab4eb6",
+  "original_source_untouched": true
+}
