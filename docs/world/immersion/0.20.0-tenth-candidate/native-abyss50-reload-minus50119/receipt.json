@@ -1,0 +1,334 @@
+{
+  "seed": -50119,
+  "exactProdSHA": "6a4d6180292e2488b880e57905faf63200a3ce0f9a9d5fdfb120fae257e64c66",
+  "observerSHA": "9caf9ede6c296a95b0382d99c664665ff975865a2a5fbde63c3a50dfbe94bbad",
+  "rawSHA": "a27fa2c1332add7a35c4d04d2a298a94a4863eb0767ef3a47435765e4000291a",
+  "exit": 0,
+  "savedFourDimensions": true,
+  "actualResult": "WILD275_NATIVE ABYSS50_RELOAD RESULT PASS actual cold/leave/return; individual natural despawn only when DISCARDED seed=-50119 ticks=312 initialDisk=[7ed28a85-a692-4e89-8f87-9e06cec86227, b8758c49-332f-4a0b-ae60-f73aaef62d77, 6e3ab078-a5ee-41a2-8278-96f3c7d44aa2] leave=[7ed28a85-a692-4e89-8f87-9e06cec86227, b8758c49-332f-4a0b-ae60-f73aaef62d77, 6e3ab078-a5ee-41a2-8278-96f3c7d44aa2] returnedDisk=[6e3ab078-a5ee-41a2-8278-96f3c7d44aa2] HP=20.0 forced=0",
+  "actualMarks": [
+    "WILD275_NATIVE ABYSS50_RELOAD COPY ordinary priorCycle=false gameTime=3764 dayTime=18000 initial and departure are disclosed ordinary player position changes solely to load/unload; no force or entity mutation",
+    "WILD275_NATIVE ABYSS50_RELOAD START seed=-50119 player=(886.5, 62.1, -1829.5) targets=[Expect[id=riftstrata:abyss_stalker, uuid=7ed28a85-a692-4e89-8f87-9e06cec86227], Expect[id=riftstrata:lantern_jelly, uuid=b8758c49-332f-4a0b-ae60-f73aaef62d77], Expect[id=riftstrata:wreck_hermit, uuid=6e3ab078-a5ee-41a2-8278-96f3c7d44aa2]]",
+    "WILD275_NATIVE ABYSS50_RELOAD JOIN stage=0 uuid=b8758c49-332f-4a0b-ae60-f73aaef62d77 disk=true canceled=false objectNew=false",
+    "WILD275_NATIVE ABYSS50_RELOAD JOIN stage=0 uuid=6e3ab078-a5ee-41a2-8278-96f3c7d44aa2 disk=true canceled=false objectNew=false",
+    "WILD275_NATIVE ABYSS50_RELOAD JOIN stage=0 uuid=7ed28a85-a692-4e89-8f87-9e06cec86227 disk=true canceled=false objectNew=false",
+    "WILD275_NATIVE ABYSS50_RELOAD INITIAL sameDisk uuid=7ed28a85-a692-4e89-8f87-9e06cec86227 type=riftstrata:abyss_stalker pos=(908.5, 44.0, -1889.5) nativeTicks=1 health=14.0",
+    "WILD275_NATIVE ABYSS50_RELOAD INITIAL sameDisk uuid=b8758c49-332f-4a0b-ae60-f73aaef62d77 type=riftstrata:lantern_jelly pos=(889.7960088754833, 48.63386990939582, -1856.9603489361762) nativeTicks=26 health=6.0",
+    "WILD275_NATIVE ABYSS50_RELOAD INITIAL sameDisk uuid=6e3ab078-a5ee-41a2-8278-96f3c7d44aa2 type=riftstrata:wreck_hermit pos=(887.8652595680389, 39.0, -1838.4194317393499) nativeTicks=79 health=10.0",
+    "WILD275_NATIVE ABYSS50_RELOAD CONTROLLED_VIEW_POSITION stage=1 pos=(-94.5, 74.1, -110.5) noForceTickets=true",
+    "WILD275_NATIVE ABYSS50_RELOAD LEAVE stage=1 uuid=b8758c49-332f-4a0b-ae60-f73aaef62d77 reasonAtEvent=DISCARDED",
+    "WILD275_NATIVE ABYSS50_RELOAD LEAVE stage=1 uuid=7ed28a85-a692-4e89-8f87-9e06cec86227 reasonAtEvent=DISCARDED",
+    "WILD275_NATIVE ABYSS50_RELOAD LEAVE stage=1 uuid=6e3ab078-a5ee-41a2-8278-96f3c7d44aa2 reasonAtEvent=null",
+    "WILD275_NATIVE ABYSS50_RELOAD UNLOADED uuid=7ed28a85-a692-4e89-8f87-9e06cec86227 oldReason=DISCARDED originalChunk=[56, -119] actualFullAbsent=true actualEntityTickAbsent=true actualWorldAbsent=true",
+    "WILD275_NATIVE ABYSS50_RELOAD UNLOADED uuid=b8758c49-332f-4a0b-ae60-f73aaef62d77 oldReason=DISCARDED originalChunk=[55, -117] actualFullAbsent=true actualEntityTickAbsent=true actualWorldAbsent=true",
+    "WILD275_NATIVE ABYSS50_RELOAD UNLOADED uuid=6e3ab078-a5ee-41a2-8278-96f3c7d44aa2 oldReason=UNLOADED_TO_CHUNK originalChunk=[55, -115] actualFullAbsent=true actualEntityTickAbsent=true actualWorldAbsent=true",
+    "WILD275_NATIVE ABYSS50_RELOAD CONTROLLED_VIEW_POSITION stage=2 pos=(886.5, 62.1, -1829.5) noForceTickets=true",
+    "WILD275_NATIVE ABYSS50_RELOAD JOIN stage=2 uuid=6e3ab078-a5ee-41a2-8278-96f3c7d44aa2 disk=true canceled=false objectNew=true",
+    "WILD275_NATIVE ABYSS50_RELOAD NATIVE_DESPAWN uuid=7ed28a85-a692-4e89-8f87-9e06cec86227 oldReason=DISCARDED fullAndTicking=true noClaimReload",
+    "WILD275_NATIVE ABYSS50_RELOAD NATIVE_DESPAWN uuid=b8758c49-332f-4a0b-ae60-f73aaef62d77 oldReason=DISCARDED fullAndTicking=true noClaimReload",
+    "WILD275_NATIVE ABYSS50_RELOAD RELOADED uuid=6e3ab078-a5ee-41a2-8278-96f3c7d44aa2 type=riftstrata:wreck_hermit actualDiskNewObject=true actualTicks=100 pos=(887.7314315479432, 39.0, -1838.568058996697)",
+    "WILD275_NATIVE ABYSS50_RELOAD RESULT PASS actual cold/leave/return; individual natural despawn only when DISCARDED seed=-50119 ticks=312 initialDisk=[7ed28a85-a692-4e89-8f87-9e06cec86227, b8758c49-332f-4a0b-ae60-f73aaef62d77, 6e3ab078-a5ee-41a2-8278-96f3c7d44aa2] leave=[7ed28a85-a692-4e89-8f87-9e06cec86227, b8758c49-332f-4a0b-ae60-f73aaef62d77, 6e3ab078-a5ee-41a2-8278-96f3c7d44aa2] returnedDisk=[6e3ab078-a5ee-41a2-8278-96f3c7d44aa2] HP=20.0 forced=0",
+    "WILD275_NATIVE ABYSS50_RELOAD COMPLETE_FOR_STOP"
+  ],
+  "originalDonorPath": "../qa-wildlife-20261223/runtime-20261222-165133/Wild275Synthetic",
+  "originalDonorTreeBeforeAfter": "1487d3c263f24b6ba84c165252deccc496f3f75d7011567c0c8fbf66ab14f25d",
+  "actualPlayerCold": {
+    "Pos": [
+      886.5,
+      62.049999997019775,
+      -1829.5
+    ],
+    "Health": 20.0,
+    "Air": 300,
+    "UUID": [
+      637534208,
+      16384,
+      -2147483648,
+      20560
+    ],
+    "playerGameType": 0,
+    "Dimension": "minecraft:overworld",
+    "foodLevel": 20
+  },
+  "originalUUIDsCold": [
+    {
+      "uuid": "6e3ab078-a5ee-41a2-8278-96f3c7d44aa2",
+      "id": "riftstrata:wreck_hermit",
+      "pos": [
+        887.7314315479432,
+        39.0,
+        -1838.568058996697
+      ],
+      "health": 10.0,
+      "persist": 1
+    }
+  ],
+  "recordedMissingInitialUUIDs": [
+    "7ed28a85-a692-4e89-8f87-9e06cec86227",
+    "b8758c49-332f-4a0b-ae60-f73aaef62d77"
+  ],
+  "boundary": "Old authentic natural-chain sharks/jellies and structure hermits, in-game actual cold load, disclosed survival-player relocation for controlled chunk unload/reload only, zero forced tickets. Native DISCARDED is ordinary nonpersistent despawn, never falsely called reloaded. Actual independent cold Anvil reread after EOF, not another client session. Only this completed private copy reclaimed.",
+  "privateCopyTree": "783b04690b068437c6c7833f9a6ae15b089b9a47d4da808e9bd69db1dcee4c20",
+  "privateCopyManifest": [
+    {
+      "path": "DIM-1/data/capabilities.dat",
+      "sha256": "9dad459b3f201df11aafab8f80ff8b27efcbd7332062fdccb74a9dc734c16b92",
+      "bytes": 48
+    },
+    {
+      "path": "DIM-1/data/raids.dat",
+      "sha256": "5f547510eeae15399582e25f36ca34ffd16f2042261052b8007d951a13b46626",
+      "bytes": 90
+    },
+    {
+      "path": "DIM1/data/capabilities.dat",
+      "sha256": "9dad459b3f201df11aafab8f80ff8b27efcbd7332062fdccb74a9dc734c16b92",
+      "bytes": 48
+    },
+    {
+      "path": "DIM1/data/raids_end.dat",
+      "sha256": "5f547510eeae15399582e25f36ca34ffd16f2042261052b8007d951a13b46626",
+      "bytes": 90
+    },
+    {
+      "path": "advancements/26000000-0000-4000-8000-000000005050.json",
+      "sha256": "ddf6168d27fff8b9c03d4a42151576449764ad587e95f1d5590684d0ba163f9f",
+      "bytes": 3812
+    },
+    {
+      "path": "advancements/6b458fee-ded2-4a59-80be-c3617df4e275.json",
+      "sha256": "2313f0a3f2a0ab1a8d3383f660b1d92b1f0ea500097cf57f6be00ceb013ede13",
+      "bytes": 3368
+    },
+    {
+      "path": "data/capabilities.dat",
+      "sha256": "9dad459b3f201df11aafab8f80ff8b27efcbd7332062fdccb74a9dc734c16b92",
+      "bytes": 48
+    },
+    {
+      "path": "data/raids.dat",
+      "sha256": "5f547510eeae15399582e25f36ca34ffd16f2042261052b8007d951a13b46626",
+      "bytes": 90
+    },
+    {
+      "path": "data/random_sequences.dat",
+      "sha256": "dace94a2311913acd25599e4d5c644c40da68634aa6eb553b08b3bcca08490fc",
+      "bytes": 527
+    },
+    {
+      "path": "data/riftstrata_blood_night.dat",
+      "sha256": "44435d5fa5dab3f9e4e50c5f1d93e762e0a25620d09588561673411a02077a07",
+      "bytes": 88
+    },
+    {
+      "path": "dimensions/riftstrata/far_rift/data/capabilities.dat",
+      "sha256": "9dad459b3f201df11aafab8f80ff8b27efcbd7332062fdccb74a9dc734c16b92",
+      "bytes": 48
+    },
+    {
+      "path": "dimensions/riftstrata/far_rift/data/raids.dat",
+      "sha256": "5f547510eeae15399582e25f36ca34ffd16f2042261052b8007d951a13b46626",
+      "bytes": 90
+    },
+    {
+      "path": "entities/r.-1.-1.mca",
+      "sha256": "2fbfb97f13dfd4702c7fc4e8f818b1553f9c60e475e5877f049b7a0c858ecfac",
+      "bytes": 221184
+    },
+    {
+      "path": "entities/r.-1.-2.mca",
+      "sha256": "57c8e59cce14197730376eabd99991a627ad1a0e1c6e9a2469d342473de429a4",
+      "bytes": 53248
+    },
+    {
+      "path": "entities/r.-1.0.mca",
+      "sha256": "291cc7e3f5a589eb03f81f3b413e328d4e0c03b1a7cdb00de083ea9501ad1b23",
+      "bytes": 49152
+    },
+    {
+      "path": "entities/r.-2.-1.mca",
+      "sha256": "675b0b14918492c898db96aed742acbcf3d017961a2cf03b1740458d8790a7ae",
+      "bytes": 12288
+    },
+    {
+      "path": "entities/r.-2.-2.mca",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "entities/r.0.-1.mca",
+      "sha256": "fbf6f1a06782422618cb0faf977e8512661e58a9010ac1d77f5290e9cfe8059c",
+      "bytes": 36864
+    },
+    {
+      "path": "entities/r.0.0.mca",
+      "sha256": "b1428a80bbf76d2ede3dbbb4fcef69c0b3ce513a6621b01da006de056fa62c64",
+      "bytes": 20480
+    },
+    {
+      "path": "entities/r.1.-4.mca",
+      "sha256": "172d8ef808cc365706f23bcf6e395801556bfb667ddc881666b759f50d8621cc",
+      "bytes": 221184
+    },
+    {
+      "path": "entities/r.2.-4.mca",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "level.dat",
+      "sha256": "57ac313b81be7b05c2ec334b3c71fb0d6fa671dc0b9ac7c6950faa01c08e4a48",
+      "bytes": 42323
+    },
+    {
+      "path": "level.dat_old",
+      "sha256": "b0e0341483de2d795797c66ecc8704741166fa613b797cc6e13a66d80b50ff5e",
+      "bytes": 42325
+    },
+    {
+      "path": "playerdata/26000000-0000-4000-8000-000000005050.dat",
+      "sha256": "ef8df6c90e921020450ee6a5e082cd5f729791d9ca7272248fc146ccbca5d059",
+      "bytes": 1123
+    },
+    {
+      "path": "playerdata/26000000-0000-4000-8000-000000005050.dat_old",
+      "sha256": "ef8df6c90e921020450ee6a5e082cd5f729791d9ca7272248fc146ccbca5d059",
+      "bytes": 1123
+    },
+    {
+      "path": "playerdata/6b458fee-ded2-4a59-80be-c3617df4e275.dat",
+      "sha256": "2087808cff875efd28108ad9ac08644f5d6fbd1b30a547e25e19c2afb6c117f4",
+      "bytes": 1003
+    },
+    {
+      "path": "poi/r.-1.-1.mca",
+      "sha256": "6d26bfdeb7fee3f0a6a68984a94127fc7c1b16f20db48326b75190cf0c0ef071",
+      "bytes": 16384
+    },
+    {
+      "path": "poi/r.-1.-2.mca",
+      "sha256": "88aefe5d314547ea94d5da238832c1006a0684fed2653d8c0ebf0d813518fa60",
+      "bytes": 12288
+    },
+    {
+      "path": "poi/r.-1.0.mca",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "poi/r.0.-1.mca",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "poi/r.0.0.mca",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "poi/r.1.-4.mca",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "poi/r.1.-5.mca",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "poi/r.2.-4.mca",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "poi/r.2.-5.mca",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "region/r.-1.-1.mca",
+      "sha256": "130a4096de4b46e9506b6f4a1b220c1c92130bf88f9d265e28b0a194746b57dc",
+      "bytes": 8302592
+    },
+    {
+      "path": "region/r.-1.-2.mca",
+      "sha256": "f3099d9b6227b4aa40cf9518213abb180fd9d532b6bcc34797a4df8281b713f0",
+      "bytes": 3104768
+    },
+    {
+      "path": "region/r.-1.0.mca",
+      "sha256": "c98e06ff2b40e95da074f3024607112a79bb56e8ac05374326be7491f3294212",
+      "bytes": 2752512
+    },
+    {
+      "path": "region/r.-2.-1.mca",
+      "sha256": "a426038bf1d16ed4e33215475609694a6d71e93b40506b3e653c6d06e13553bb",
+      "bytes": 1277952
+    },
+    {
+      "path": "region/r.-2.-2.mca",
+      "sha256": "b92c1351fed0538ed407cccb34d5f9b9283093282aee4df0eaf888a5c1dd5786",
+      "bytes": 663552
+    },
+    {
+      "path": "region/r.0.-1.mca",
+      "sha256": "3c9ff93e91e94a9ebb52ba83cdd75d0c065dfa98282797a981a67a3210596c6d",
+      "bytes": 3039232
+    },
+    {
+      "path": "region/r.0.-2.mca",
+      "sha256": "2cb3628c6a634bbb70eeee4b18f9e8e66307b8fea11c66f7fbae4cdfa8bc8856",
+      "bytes": 299008
+    },
+    {
+      "path": "region/r.0.0.mca",
+      "sha256": "e1b62093871c76fe2cae5efe9357e35a02e155ca5e45c7494446f80f7d9d8e6f",
+      "bytes": 1642496
+    },
+    {
+      "path": "region/r.1.-4.mca",
+      "sha256": "db901c7e4ec6a579197b53cb57eed67591183688bc7d3e54a76908603ba31457",
+      "bytes": 5623808
+    },
+    {
+      "path": "region/r.1.-5.mca",
+      "sha256": "896d80de18778156388d481fd3247373b093719e7737cab8fb77ab37a04b57ca",
+      "bytes": 675840
+    },
+    {
+      "path": "region/r.2.-4.mca",
+      "sha256": "5344aae3975e4ecf9ba4c5a2e5998aef5dbed4969aeac424964fbb94a609be5c",
+      "bytes": 2129920
+    },
+    {
+      "path": "region/r.2.-5.mca",
+      "sha256": "2d0d1c7631557b3b0ae19a8e4de071531b259037e69bb790c11663d968c3dde1",
+      "bytes": 307200
+    },
+    {
+      "path": "serverconfig/forge-server.toml",
+      "sha256": "03c9b7a3a401c3103f6ab046293e1c95c532cb435fd7b18e86acf3861a8e2b96",
+      "bytes": 1491
+    },
+    {
+      "path": "stats/26000000-0000-4000-8000-000000005050.json",
+      "sha256": "cbda5e85a104158411a1aa6128cbb22a218b082505eec94295e687d21f8cadd9",
+      "bytes": 200
+    },
+    {
+      "path": "stats/6b458fee-ded2-4a59-80be-c3617df4e275.json",
+      "sha256": "af00f09b3becacdf2da8eb7ccf29a3fade463124b4fac39fc5f17aeacf74220c",
+      "bytes": 356
+    }
+  ],
+  "evidenceSHAs": {
+    "WaterCold.java": "77778562d7d6ddf0dc2af6b67f5c6d53f757acdbae740d92005c70b2047317ec",
+    "build.sh": "63073bd7412eec7af7f90859b817a1f91bf166e6c1bb4656835660b157a2e12e",
+    "run.py": "4f63ab4b7af946466901d94c22d5822ea3932c7127804fc1d8d351ef298d672a",
+    "compile.log": "79dec2e1a8633d160a6cf8e553b934794a0607645169bc8d6a759d0c702d3058",
+    "remap.log": "29b068cba0b3ff249b6cb74c3faf7cd35e3ba08e7127374f4e122cd5f4ed9429",
+    "NEVER-SHIP-abyss50-reload.jar": "9caf9ede6c296a95b0382d99c664665ff975865a2a5fbde63c3a50dfbe94bbad",
+    "archive.py": "d8f033fc9b92b6ea35b5308774eca9582c5916c948d03f5f722174a282cdf91d",
+    "actual.raw.log": "a27fa2c1332add7a35c4d04d2a298a94a4863eb0767ef3a47435765e4000291a"
+  }
+}
