@@ -116,24 +116,30 @@ def update():
         changes = [(cond, item + suffix) for cond, suffix in drawer.get(item, [])]
         emit(ASSETS / "textures/item" / (item + ".png"), png(16, pixels(palette, rows)))
         model(item, item, parent, changes)
+        states = {bytes(pixels(palette, rows))}
         for number, (_, variant) in enumerate(changes):
             picture = pixels(palette, rows)
             # Draw string/bolt state over the base sprite, with their shared pivot and changing stock attachment.
             if item == "nightwatch_crossbow":
                 coords = [(12,4),(11,5),(10,6),(9,7),(8,8),(7,9)]
-                coords += [(10-number//2,1),(9-number//2,2),(8-number//2,3)]
+                draw = min(number, 2)
+                coords += [(10-draw,1),(9-draw,2),(8-draw,3)]
             else:
                 coords = [(11,2),(11-number,3),(10-number,4),(9-number,5),(8-number,6),
                           (7-number,7),(6-number,8),(5-number,9),(4,10),(4,11),(4,12),(4,13)]
             for x, y in coords:
                 i = (16*y+x) * 4
                 picture[i:i+4] = bytes.fromhex(palette.split()[1 if number < 2 else 2] + "ff")
-            if number >= 2 or item == "pale_hunter_bow":
+            # A drawn crossbow has no ammunition visible until the loaded state.
+            if (item == "nightwatch_crossbow" and number >= 3) or item == "pale_hunter_bow":
                 for x in range(5, 14):
                     y = 15 - x
                     i = (16*y+x)*4
                     colored = "dd855d" if variant.endswith("_rocket") else palette.split()[3]
                     picture[i:i+4] = bytes.fromhex(colored + "ff")
+            if item == "nightwatch_crossbow" and bytes(picture) in states:
+                raise ValueError(f"Indistinguishable crossbow draw/load state: {variant}")
+            states.add(bytes(picture))
             emit(ASSETS / "textures/item" / (variant + ".png"), png(16, picture))
             model(variant, variant, parent)
         if item.endswith("_arrow"):
