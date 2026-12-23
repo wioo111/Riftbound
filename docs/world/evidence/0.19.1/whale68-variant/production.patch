@@ -1,0 +1,156 @@
+--- a/src/main/java/dev/riftstrata/world/farrift/WhaleSkeletonStructure.java
++++ b/src/main/java/dev/riftstrata/world/farrift/WhaleSkeletonStructure.java
+@@ -46,12 +46,14 @@
+ public final class WhaleSkeletonStructure extends Structure {
+     private static final ResourceLocation FOSSIL=new ResourceLocation(Riftstrata.ID,"far_rift/sites/whale_skeleton");
+     private static final ResourceLocation COMPACT=FOSSIL.withSuffix("_compact");
++    private static final ResourceLocation FRACTURED=FOSSIL.withSuffix("_fractured");
+     private static final ResourceKey<NoiseGeneratorSettings> FAR_RIFT=ResourceKey.create(
+         Registries.NOISE_SETTINGS,new ResourceLocation(Riftstrata.ID,"far_rift"));
+     private static final ResourceKey<StructureTemplatePool> POOL=ResourceKey.create(Registries.TEMPLATE_POOL,FOSSIL);
+     private static final Set<String> BIOMES=Set.of("riftstrata:far_rift_sky_isles","riftstrata:far_rift_void_wastes");
+-    private static final Map<BlockPos,String> FIXTURES=outline();
+-    private static Map<BlockPos,String> outline(){
++    private static final Map<BlockPos,String> FIXTURES=outline(false);
++    private static final Map<BlockPos,String> FRACTURED_FIXTURES=outline(true);
++    private static Map<BlockPos,String> outline(boolean fractured){
+         var map=new java.util.HashMap<BlockPos,String>();
+         map.put(new BlockPos(4,1,10),"barrel");
+         map.put(new BlockPos(6,1,8),"sea_lantern");
+@@ -60,6 +62,10 @@
+             for(int x=5;x<=11;x++)map.put(new BlockPos(x,4,z),"bone_block:x");
+         }
+         for(int z=6;z<=12;z++)map.put(new BlockPos(8,5,z),"bone_block:z");
++        if(fractured){
++            for(int x=7;x<=9;x++)map.remove(new BlockPos(x,4,7));
++            for(int z=6;z<=8;z++)map.remove(new BlockPos(8,5,z));
++        }
+         return Map.copyOf(map);
+     }
+     static final RandomSpreadStructurePlacement COURT=new RandomSpreadStructurePlacement(22,9,RandomSpreadType.LINEAR,116630107);
+@@ -103,10 +109,13 @@
+             return Optional.empty();
+         var elem=(SinglePoolElement)root.getElement();
+         var encoded=SinglePoolElement.CODEC.encodeStart(RegistryOps.create(NbtOps.INSTANCE,c.registryAccess()),elem).result();
+-        if(encoded.isEmpty()||!(encoded.get() instanceof CompoundTag row)||!row.getString("location").equals(COMPACT.toString())
++        if(encoded.isEmpty()||!(encoded.get() instanceof CompoundTag row)
+             ||!row.getString("processors").equals("minecraft:empty")||!row.getString("projection").equals("rigid"))return Optional.empty();
+-        var template=c.structureTemplateManager().get(COMPACT);
+-        if(template.isEmpty()||!authoredFootprint(template.get().save(new CompoundTag())))return Optional.empty();
++        String name=row.getString("location");
++        boolean fractured=FRACTURED.toString().equals(name);
++        if(!fractured&&!COMPACT.toString().equals(name))return Optional.empty();
++        var template=c.structureTemplateManager().get(fractured?FRACTURED:COMPACT);
++        if(template.isEmpty()||!authoredFootprint(template.get().save(new CompoundTag()),fractured))return Optional.empty();
+         return Optional.of(new GenerationStub(stub.position(),Either.right(builder)));
+     }
+ 
+@@ -166,17 +175,22 @@
+     }
+ 
+     static boolean authoredFootprint(CompoundTag source){
++        return authoredFootprint(source,false);
++    }
++
++    static boolean authoredFootprint(CompoundTag source,boolean fractured){
++        var expectedLayout=fractured?FRACTURED_FIXTURES:FIXTURES;
+         if(source.contains("palettes")||!source.getList("entities",Tag.TAG_COMPOUND).isEmpty())return false;
+         var palette=source.getList("palette",Tag.TAG_COMPOUND);
+         var blocks=source.getList("blocks",Tag.TAG_COMPOUND);
+-        if(blocks.size()!=FIXTURES.size())return false;
++        if(blocks.size()!=expectedLayout.size())return false;
+         var seen=new HashSet<BlockPos>();
+         for(int i=0;i<blocks.size();i++){
+             var block=blocks.getCompound(i);var pos=block.getList("pos",Tag.TAG_INT);int state=block.getInt("state");
+             if(pos.size()!=3||state<0||state>=palette.size())return false;
+             var p=new BlockPos(pos.getInt(0),pos.getInt(1),pos.getInt(2));
+             if(!seen.add(p))return false;
+-            String expected=FIXTURES.get(p);
++            String expected=expectedLayout.get(p);
+             if(expected==null)return false;
+             var stateTag=palette.getCompound(state);
+             String[] fields=expected.split(":");
+@@ -185,7 +199,7 @@
+             if(expected.equals("barrel")){
+                 var n=block.getCompound("nbt");
+                 if(n.size()!=2||!n.getString("id").equals("minecraft:barrel")
+-                    ||(!n.getString("LootTable").equals("minecraft:chests/shipwreck_supply")
++                    ||((fractured||!n.getString("LootTable").equals("minecraft:chests/shipwreck_supply"))
+                         &&!n.getString("LootTable").equals("riftstrata:chests/wilderness/whale")))return false;
+             }else if(block.contains("nbt"))return false;
+         }
+--- a/src/main/resources/data/riftstrata/worldgen/template_pool/far_rift/sites/whale_skeleton.json
++++ b/src/main/resources/data/riftstrata/worldgen/template_pool/far_rift/sites/whale_skeleton.json
+@@ -3,13 +3,22 @@
+   "fallback": "minecraft:empty",
+   "elements": [
+     {
+-      "weight": 1,
++      "weight": 2,
+       "element": {
+         "element_type": "minecraft:single_pool_element",
+         "location": "riftstrata:far_rift/sites/whale_skeleton_compact",
+         "processors": "minecraft:empty",
+         "projection": "rigid"
+       }
++    },
++    {
++      "weight": 1,
++      "element": {
++        "element_type": "minecraft:single_pool_element",
++        "location": "riftstrata:far_rift/sites/whale_skeleton_fractured",
++        "processors": "minecraft:empty",
++        "projection": "rigid"
++      }
+     }
+   ]
+ }
+--- a/tools/generate_whale_skeleton.py
++++ b/tools/generate_whale_skeleton.py
+@@ -11,21 +11,26 @@
+   t,vs=v;return p('Bi',t,len(vs))+b''.join(payload(t,a) for a in vs)
+  if kind==10:return b''.join(p('B',t)+s(k)+payload(t,a) for k,(t,a) in v.items())+b'\0'
+  raise ValueError(kind)
+-def outline():
++def outline(fractured=False):
+  rows={(4,1,10):'barrel',(6,1,8):'sea_lantern'}
+  for z in (7,10):
+   for x in (5,11):
+    for y in (1,2,3):rows[x,y,z]='bone_block:y'
+   for x in range(5,12):rows[x,4,z]='bone_block:x'
+  for z in range(6,13):rows[8,5,z]='bone_block:z'
++ if fractured:
++  # The near rib is split at its crown; both grounded shoulders remain.
++  # The remaining spine still rests on the intact far rib.
++  for x in (7,8,9):del rows[x,4,7]
++  for z in (6,7,8):del rows[8,5,z]
+  return rows
+-def emit():
+- rows=outline()
++def emit(fractured=False):
++ rows=outline(fractured)
+  states=sorted(set(rows.values()))
+  blocks=[]
+  for pos,key in sorted(rows.items()):
+   node={'pos':(9,(3,pos)),'state':(3,states.index(key))}
+-  if key=='barrel':node['nbt']=(10,{'id':(8,'minecraft:barrel'),'LootTable':(8,'minecraft:chests/shipwreck_supply')})
++  if key=='barrel':node['nbt']=(10,{'id':(8,'minecraft:barrel'),'LootTable':(8,'riftstrata:chests/wilderness/whale')})
+   blocks.append(node)
+  palette=[]
+  for key in states:
+@@ -40,8 +45,10 @@
+  return out.getvalue()
+ if __name__=='__main__':
+  if len(sys.argv)!=2 or sys.argv[1] not in ('--check','--write'):raise SystemExit('choose --check or --write')
+- target=Path(__file__).resolve().parent.parent/'src/main/resources/data/riftstrata/structures/far_rift/sites/whale_skeleton_compact.nbt'
+- b=emit()
+- if sys.argv[1]=='--write':
+-  target.parent.mkdir(parents=True,exist_ok=True);target.write_bytes(b)
+- elif target.read_bytes()!=b:raise SystemExit('template differs')
++ folder=Path(__file__).resolve().parent.parent/'src/main/resources/data/riftstrata/structures/far_rift/sites'
++ for suffix,variant in (('compact',False),('fractured',True)):
++  target=folder/f'whale_skeleton_{suffix}.nbt'
++  b=emit(variant)
++  if sys.argv[1]=='--write':
++   target.parent.mkdir(parents=True,exist_ok=True);target.write_bytes(b)
++  elif target.read_bytes()!=b:raise SystemExit(f'template differs: {target.name}')
