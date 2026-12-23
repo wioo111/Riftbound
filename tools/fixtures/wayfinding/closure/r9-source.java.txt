@@ -1,0 +1,166 @@
+package qa.route271;
+import com.mojang.authlib.GameProfile;
+import io.netty.channel.embedded.EmbeddedChannel;
+import net.minecraft.commands.Commands;
+import net.minecraft.core.*;
+import net.minecraft.network.*;
+import net.minecraft.network.protocol.PacketFlow;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.*;
+import net.minecraft.server.network.ServerGamePacketListenerImpl;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.MoverType;
+import net.minecraft.world.entity.npc.*;
+import net.minecraft.world.inventory.*;
+import net.minecraft.world.item.*;
+import net.minecraft.world.phys.*;
+import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.event.RegisterCommandsEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
+import dev.riftstrata.world.wayfinding.VillageWayfinding;
+import java.util.*;
+
+@Mod("route271qa")
+public final class Route271 {
+ final BlockPos FARM=new BlockPos(1307,68,-1847), TARGET=new BlockPos(1321,64,-1878);
+ final UUID id=UUID.fromString("ed2743ad-a329-49ca-bdb4-7f8be9adc072");
+ ServerLevel level; ServerPlayer player; EmbeddedChannel channel; Villager merchant;
+ BlockPos start; List<BlockPos> steps; ItemStack chart; int phase, index, stalled, elapsed, tradeWait; boolean tried, force; final Set<net.minecraft.world.level.ChunkPos> walkTickets=new HashSet<>();
+ ServerPlayer receiver; EmbeddedChannel recipientChannel; net.minecraft.world.entity.item.ItemEntity dropped; long droppedAt;
+ record Joined(ServerPlayer player, EmbeddedChannel channel) {}
+ Joined join(UUID uuid,String name){
+ var server=level.getServer(); var p=new ServerPlayer(server,level,new GameProfile(uuid,name));
+ var wire=new Connection(PacketFlow.SERVERBOUND); var ch=new EmbeddedChannel(wire); wire.setProtocol(net.minecraft.network.ConnectionProtocol.PLAY); ch.runPendingTasks();
+ server.getPlayerList().placeNewPlayer(wire,p); p.setGameMode(net.minecraft.world.level.GameType.SURVIVAL); return new Joined(p,ch);
+ }
+ public Route271(){MinecraftForge.EVENT_BUS.register(this);}
+ private static void need(boolean b,String s){if(!b)throw new IllegalStateException(s);}
+ @SubscribeEvent public void commands(RegisterCommandsEvent e){
+  e.getDispatcher().register(Commands.literal("route271qa").requires(s->s.hasPermission(4)).executes(c->{
+   need(phase==0,"one run only");
+   level=c.getSource().getServer().overworld();
+   need(level.getSeed()==2029&&level.getForcedChunks().isEmpty(),"fixture baseline");
+   force=level.setChunkForced(FARM.getX()>>4,FARM.getZ()>>4,true);need(force,"temporary native village warmup");phase=1;
+   return 1;
+  }));
+ }
+ boolean safe(BlockPos p){
+  if(!level.hasChunkAt(p))return false;
+  var below=p.below();var f=level.getBlockState(below);
+  var support=f.getCollisionShape(level,below);
+  if(support.isEmpty())return false;
+  double top=support.max(Direction.Axis.Y);
+  if(top<.875||top>1.0||!level.getFluidState(below).isEmpty())return false;
+  return level.getFluidState(p).isEmpty() && level.getFluidState(p.above()).isEmpty()
+      && level.noCollision(player,new AABB(p.getX()+.20,p.getY()+top-1+.001,p.getZ()+.20,p.getX()+.80,p.getY()+top-1+1.801,p.getZ()+.80));
+ }
+ List<BlockPos> path(BlockPos from,BlockPos to){
+  var q=new ArrayDeque<BlockPos>();var back=new HashMap<BlockPos,BlockPos>();q.add(from);back.put(from,from);
+  while(!q.isEmpty()&&back.size()<12000){
+   var p=q.remove(); if(p.distSqr(to)<=2){var result=new ArrayList<BlockPos>();for(var a=p;!a.equals(from);a=back.get(a))result.add(a);Collections.reverse(result);return result;}
+   for(var d:Direction.Plane.HORIZONTAL)for(int y:new int[]{0,1,-1}){
+    var n=p.relative(d).offset(0,y,0);
+    if(back.containsKey(n)||Math.abs(n.getY()-from.getY())>12||n.distSqr(from)>80*80||!safe(n))continue;
+    if(y!=0&&(!level.getBlockState((y>0?p:n).above(2)).isAir()))continue;
+    q.add(n);back.put(n,p);
+   }
+  }
+  return List.of();
+ }
+ void clean(boolean ok,String result){
+  if(force){level.setChunkForced(FARM.getX()>>4,FARM.getZ()>>4,false);force=false;}
+  for(var cp:walkTickets)level.setChunkForced(cp.x,cp.z,false); walkTickets.clear(); if(player!=null){level.getServer().getPlayerList().remove(player);channel.finishAndReleaseAll();} if(receiver!=null){level.getServer().getPlayerList().remove(receiver);recipientChannel.finishAndReleaseAll();}
+  phase=-1;System.out.println("ROUTE271_END "+(ok?"PASS":"HOLD")+" forced="+level.getForcedChunks().size()+" "+result);
+ }
+ @SubscribeEvent public void tick(TickEvent.ServerTickEvent ev){
+  if(ev.phase!=TickEvent.Phase.END||phase<=0)return;
+  try{
+   need(++elapsed<3200,"bounded timeout phase="+phase); 
+   if(phase==1){
+    if(!level.isPositionEntityTicking(FARM)||!level.areEntitiesLoaded(new net.minecraft.world.level.ChunkPos(FARM).toLong()))return;
+    var list=level.getEntitiesOfClass(Villager.class,new AABB(FARM).inflate(14),v->v.isAlive()&&!v.isBaby()&&v.getUUID().equals(UUID.fromString("7b38fd77-eac8-408a-a3e1-806ea083e837")));if(list.isEmpty())return;
+    merchant=list.stream().min(Comparator.comparingDouble(v->v.distanceToSqr(Vec3.atBottomCenterOf(FARM)))).orElseThrow();
+    var donor=join(id,"Route271QADonor"); player=donor.player();channel=donor.channel();
+    var foot=merchant.blockPosition();
+    start=BlockPos.findClosestMatch(foot,2,1,p->safe(p)&&p.distSqr(foot)>=1&&p.distSqr(foot)<=6).orElseThrow();
+    player.teleportTo(level,start.getX()+.5,start.getY(),start.getZ()+.5,0,0);
+    merchant.setVillagerData(merchant.getVillagerData().setProfession(VillagerProfession.CARTOGRAPHER).setLevel(2));
+    player.getInventory().setItem(1,new ItemStack(Items.EMERALD,12));player.getInventory().setItem(2,new ItemStack(Items.COMPASS));
+    System.out.println("ROUTE271_MERCHANT naturalExisting="+merchant.getUUID()+" training=assisted_CartographerL2 start="+start);
+    phase=2;return;
+   }
+   if(phase==2){
+    if(elapsed%100==0)System.out.println("ROUTE271_DIAG age="+elapsed+" pos="+player.position()+" npc="+merchant.position()+" npcData="+merchant.getVillagerData()+" distance2="+player.distanceToSqr(merchant)+" state="+dev.riftstrata.world.wayfinding.Wayfinding.resolve(level,merchant.blockPosition(),VillageWayfinding.CORRUPTION)+" trading="+(merchant.getTradingPlayer()!=null)+" menu="+player.containerMenu.getClass().getSimpleName());
+    if(player.distanceToSqr(merchant)>9){
+     BlockPos goal=BlockPos.findClosestMatch(merchant.blockPosition(),2,1,p->safe(p)&&p.distSqr(merchant.blockPosition())<=3).orElse(null);
+     if(goal!=null&&(steps==null||index>=steps.size()||tradeWait++%30==0)){steps=path(player.blockPosition(),goal);index=0;}
+     if(steps!=null&&index<steps.size()&&advance(steps.get(index)))index++;
+     return;
+    }
+    steps=null;
+    if(++tradeWait%25!=1)return;
+    if(tried&&VillageWayfinding.chart(level,merchant.blockPosition(),VillageWayfinding.CORRUPTION).isEmpty())return;
+    need(merchant.getTradingPlayer()==null,"native previous trade remained open");
+    var interaction=player.interactOn(merchant,InteractionHand.MAIN_HAND);
+    tried=true;
+    System.out.println("ROUTE271_OPEN result="+interaction+" nativeMenu="+player.containerMenu.getClass().getSimpleName()+" offered="+merchant.getOffers().size());
+
+    if(!(player.containerMenu instanceof MerchantMenu menu))return;
+    int selected=-1;
+    for(int j=0;j<merchant.getOffers().size();j++)if(new ResourceLocation("riftstrata","corruption_ravine").equals(VillageWayfinding.mapTarget(merchant.getOffers().get(j).getResult())))selected=j;
+    if(selected<0){player.closeContainer();return;}
+    var offer=merchant.getOffers().get(selected);int prior=offer.getUses(), expected=offer.getCostA().getCount();
+    menu.setSelectionHint(selected);menu.tryMoveItems(selected);
+    menu.clicked(2,0,ClickType.PICKUP,player);
+    chart=menu.getCarried();
+    need(offer.getUses()==prior+1&&chart.is(Items.FILLED_MAP),"native MerchantMenu result click/debit");
+    chart=chart.copy();menu.setCarried(ItemStack.EMPTY);player.closeContainer();
+    player.setItemInHand(InteractionHand.MAIN_HAND,chart);
+    int paid=12-player.getInventory().countItem(Items.EMERALD);
+    System.out.println("ROUTE271_LEDGER expected="+expected+" paid="+paid+" compass="+player.getInventory().countItem(Items.COMPASS)+" inputA="+menu.getSlot(0).getItem()+" inputB="+menu.getSlot(1).getItem()+" items="+player.getInventory().items+" map="+chart.getTag());
+    need(paid==expected&&player.getInventory().countItem(Items.COMPASS)==0,"exact pay debit");
+    var tag=chart.getTag();
+    var proof=chart.getTagElement(VillageWayfinding.MAP_TAG);
+    need(tag!=null&&proof!=null&&proof.getString("target").equals("riftstrata:corruption_ravine")&&proof.getString("dimension").equals("minecraft:overworld")&&proof.getLong("anchor")==TARGET.asLong()&&tag.contains("map",99),"immutable exact native map anchor");
+    System.out.println("ROUTE271_TRADE paid="+paid+" map="+tag);
+    UUID receiverId=UUID.fromString("6bd97026-f09b-46a7-aee0-52d314853711");
+    Joined joined=join(receiverId,"Route271QARecv");receiver=joined.player();recipientChannel=joined.channel();
+    receiver.teleportTo(level,player.getX()+1,player.getY(),player.getZ(),0,0);
+    need(receiver.getInventory().countItem(Items.FILLED_MAP)==0,"empty receiver");
+    need(player.drop(true),"native drop action");
+    need(player.getInventory().countItem(Items.FILLED_MAP)==0,"giver has no duplicate");
+    var spawned=level.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class,new AABB(player.blockPosition()).inflate(4),q->ItemStack.isSameItemSameTags(q.getItem(),chart));
+    need(spawned.size()==1,"one real dropped map");
+    dropped=spawned.get(0);droppedAt=level.getGameTime();
+    System.out.println("ROUTE271_DROP map="+chart.getTag()+" entity="+dropped.getUUID());phase=5;return;
+   }
+   if(phase==5){
+    if(dropped.isAlive()){
+      need(level.getGameTime()-droppedAt<160,"native pickup bounded");
+      if(level.getGameTime()-droppedAt>45&&receiver.distanceToSqr(dropped)<16){receiver.teleportTo(level,dropped.getX(),dropped.getY(),dropped.getZ(),0,0);dropped.playerTouch(receiver);}
+      return;
+    }
+    var received=receiver.getInventory().items.stream().filter(x->ItemStack.isSameItemSameTags(x,chart)).count();
+    need(received==1&&player.getInventory().countItem(Items.FILLED_MAP)==0,"receiver only");
+    System.out.println("ROUTE271_PICKUP same=true receiver="+receiver.getUUID());
+    var roster=level.getServer().getPlayerList();
+    UUID who=receiver.getUUID();roster.remove(receiver);recipientChannel.finishAndReleaseAll(); receiver=null;
+    need(roster.getPlayer(who)==null,"removed before rejoin");
+    var joined=join(who,"Route271QARecv");receiver=joined.player();recipientChannel=joined.channel();
+    need(roster.getPlayer(who)==receiver&&receiver.getInventory().items.stream().filter(x->ItemStack.isSameItemSameTags(x,chart)).count()==1,"native rejoin retained exact map and one copy");
+    System.out.println("ROUTE271_RELOGIN uuid="+who+" map="+chart.getTag());
+    clean(true,"native registered synthetic player drop pickup disconnect/rejoin, independent new actor, no file injection");return;
+   }
+  }catch(Exception x){clean(false,x.toString());}
+ }
+ boolean advance(BlockPos point){
+   var dest=Vec3.atBottomCenterOf(point);var cur=player.position();
+   Vec3 h=new Vec3(dest.x-cur.x,0,dest.z-cur.z);
+   if(h.lengthSqr()<.07&&Math.abs(dest.y-cur.y)<.25)return true;
+   player.setMaxUpStep(1.01f);Vec3 v=h.normalize().scale(Math.min(.18,h.length()));
+   player.move(MoverType.SELF,new Vec3(v.x,-.08,v.z));
+   return false;
+ }
+}
