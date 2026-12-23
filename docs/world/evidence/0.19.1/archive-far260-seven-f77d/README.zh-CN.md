@@ -15,3 +15,5 @@
 实测共 304 段碰撞移动记录与 56 楼梯样本。新增 6 种自然获取的模组物品，累计 15/24。两库未抽到银光箭，星塔未抽到星石，均保留为真实随机结果。尚欠其余物品的自然获取、跨世界无提示完整探索及真人体验；这次由程序控制真实原版动作，不声称图形客户端、自然独立发现或真实重登（冷盘读回仅证明保存）。
 
 完整逐物品库存、生命、UUID、容器位置、原始日志 SHA 与源码见 `receipt.json`；所有私有角色 `*.player.dat` 为隔离测试数据。
+
+已有实际获取的 15/24 唯一注册 ID（含此前真实专服实测）：`armor_piercing_arrow`, `ash_pocket_watch`, `blind_eye`, `corrosion_bottle`, `drowned_heart`, `funeral_bell_axe`, `silent_copper_bell`, `hollow_mask`, `hunter_finger`, `iron_coffin_nail`, `miners_lamp`, `nameless_dagger`, `nightwatch_crossbow`, `old_king_seal`, `rift_featherbone`。剩余的九种自然获取验证按原版随机容器继续：`ash_oath_sword`, `blood_rosary`, `deep_well_staff`, `gravedigger_shovel`, `holy_salt_bottle`, `pale_hunter_bow`, `ringing_arrow`, `silverlight_arrow`, `star_fragment`。额外唱片不计入这 24 类。
