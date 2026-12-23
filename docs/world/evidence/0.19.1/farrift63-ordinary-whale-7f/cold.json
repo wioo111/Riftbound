@@ -1,0 +1,105 @@
+{
+  "classification": "PASS-observed-ordinary-whale",
+  "cadences": [
+    {
+      "tick": 13600,
+      "spawnable_chunks": 289,
+      "creature_count": 10,
+      "global_cap": 10
+    },
+    {
+      "tick": 14000,
+      "spawnable_chunks": 289,
+      "creature_count": 10,
+      "global_cap": 10
+    },
+    {
+      "tick": 14400,
+      "spawnable_chunks": 289,
+      "creature_count": 7,
+      "global_cap": 10
+    },
+    {
+      "tick": 14800,
+      "spawnable_chunks": 289,
+      "creature_count": 7,
+      "global_cap": 10
+    },
+    {
+      "tick": 15200,
+      "spawnable_chunks": 289,
+      "creature_count": 6,
+      "global_cap": 10
+    },
+    {
+      "tick": 15600,
+      "spawnable_chunks": 289,
+      "creature_count": 4,
+      "global_cap": 10
+    },
+    {
+      "tick": 16000,
+      "spawnable_chunks": 289,
+      "creature_count": 4,
+      "global_cap": 10
+    },
+    {
+      "tick": 16400,
+      "spawnable_chunks": 289,
+      "creature_count": 4,
+      "global_cap": 10
+    },
+    {
+      "tick": 16800,
+      "spawnable_chunks": 289,
+      "creature_count": 4,
+      "global_cap": 10
+    },
+    {
+      "tick": 17200,
+      "spawnable_chunks": 289,
+      "creature_count": 4,
+      "global_cap": 10
+    },
+    {
+      "tick": 17600,
+      "spawnable_chunks": 289,
+      "creature_count": 4,
+      "global_cap": 10
+    },
+    {
+      "tick": 18000,
+      "spawnable_chunks": 289,
+      "creature_count": 11,
+      "global_cap": 10
+    }
+  ],
+  "births": {
+    "3096f679-9546-4241-9a64-23dec3228986": [
+      371,
+      73,
+      -14
+    ]
+  },
+  "cold_found_in_bounded_chunks": {
+    "3096f679-9546-4241-9a64-23dec3228986": {
+      "pos": [
+        362.77560445443305,
+        77.78177469120071,
+        -12.161642584235123
+      ],
+      "anchor_long": 102254581325897,
+      "health": 24.0,
+      "raw_chunk": [
+        22,
+        -1
+      ],
+      "newly_observed": true
+    }
+  },
+  "cold_chunks_read": 338,
+  "cold_positive_uuid": [
+    "3096f679-9546-4241-9a64-23dec3228986"
+  ],
+  "natural_donor_unchanged": true
+}

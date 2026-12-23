@@ -1,0 +1,417 @@
+2026-12-23 06:39:23,311 main WARN Advanced terminal features are not available in this environment
+[06:39:23] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeserver, --fml.forgeVersion, 47.3.0, --fml.mcVersion, 1.20.1, --fml.forgeGroup, net.minecraftforge, --fml.mcpVersion, 20230612.114412, nogui]
+[06:39:23] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher 10.0.9+10.0.9+main.dcd20f30 starting: java version 17.0.21.1 by Eclipse Adoptium; OS Linux arch amd64 version 6.18.64
+[06:39:23] [main/WARN] [ne.mi.fm.lo.FMLConfig/CORE]: Configuration file /workspace/scratch/8b668d397669/qa-farrift63-spawn-worker/clean-r2/ordinary-7f941a-seed12001/config/fml.toml is not correct. Correcting
+[06:39:23] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowSkipGLVersions] was corrected from null to []
+[06:39:23] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowSquir] was corrected from null to false
+[06:39:23] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowShowCPU] was corrected from null to false
+[06:39:23] [main/INFO] [ne.mi.fm.lo.ImmediateWindowHandler/]: ImmediateWindowProvider not loading because launch target is forgeserver
+[06:39:23] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.5 Source=union:/workspace/scratch/8b668d397669/qa-farrift63-spawn-worker/clean-r2/ordinary-7f941a-seed12001/libraries/org/spongepowered/mixin/0.8.5/mixin-0.8.5.jar%2365!/ Service=ModLauncher Env=SERVER
+[06:39:23] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /workspace/scratch/8b668d397669/qa-farrift63-spawn-worker/clean-r2/ordinary-7f941a-seed12001/libraries/net/minecraftforge/fmlcore/1.20.1-47.3.0/fmlcore-1.20.1-47.3.0.jar is missing mods.toml file
+[06:39:24] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /workspace/scratch/8b668d397669/qa-farrift63-spawn-worker/clean-r2/ordinary-7f941a-seed12001/libraries/net/minecraftforge/javafmllanguage/1.20.1-47.3.0/javafmllanguage-1.20.1-47.3.0.jar is missing mods.toml file
+[06:39:24] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /workspace/scratch/8b668d397669/qa-farrift63-spawn-worker/clean-r2/ordinary-7f941a-seed12001/libraries/net/minecraftforge/lowcodelanguage/1.20.1-47.3.0/lowcodelanguage-1.20.1-47.3.0.jar is missing mods.toml file
+[06:39:24] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /workspace/scratch/8b668d397669/qa-farrift63-spawn-worker/clean-r2/ordinary-7f941a-seed12001/libraries/net/minecraftforge/mclanguage/1.20.1-47.3.0/mclanguage-1.20.1-47.3.0.jar is missing mods.toml file
+[06:39:24] [main/INFO] [ne.mi.fm.lo.mo.JarInJarDependencyLocator/]: Found 2 dependencies adding them to mods collection
+[06:39:25] [main/INFO] [mixin/]: Compatibility level set to JAVA_17
+[06:39:25] [main/INFO] [cp.mo.mo.LaunchServiceHandler/MODLAUNCHER]: Launching target 'forgeserver' with arguments [nogui]
+[06:39:36] [modloading-worker-0/INFO] [ne.mi.co.ForgeMod/FORGEMOD]: Forge mod loading, version 47.3.0, for MC 1.20.1 with MCP 20230612.114412
+[06:39:36] [modloading-worker-0/INFO] [ne.mi.co.MinecraftForge/FORGE]: MinecraftForge v47.3.0 Initialized
+[06:39:39] [Forge Version Check/INFO] [ne.mi.fm.VersionChecker/]: [forge] Starting version check at https://files.minecraftforge.net/net/minecraftforge/forge/promotions_slim.json
+[06:39:40] [Forge Version Check/WARN] [ne.mi.fm.VersionChecker/]: Failed to process update information
+java.net.ConnectException: null
+	at jdk.internal.net.http.HttpClientImpl.send(HttpClientImpl.java:900) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientFacade.send(HttpClientFacade.java:133) ~[java.net.http:?] {}
+	at net.minecraftforge.fml.VersionChecker$1.openUrlString(VersionChecker.java:139) ~[fmlcore-1.20.1-47.3.0.jar%23106!/:?] {}
+	at net.minecraftforge.fml.VersionChecker$1.process(VersionChecker.java:177) ~[fmlcore-1.20.1-47.3.0.jar%23106!/:?] {}
+	at java.lang.Iterable.forEach(Iterable.java:75) ~[?:?] {}
+	at net.minecraftforge.fml.VersionChecker$1.run(VersionChecker.java:114) ~[fmlcore-1.20.1-47.3.0.jar%23106!/:?] {}
+Caused by: java.net.ConnectException
+	at jdk.internal.net.http.common.Utils.toConnectException(Utils.java:1107) ~[java.net.http:?] {}
+	at jdk.internal.net.http.PlainHttpConnection.connectAsync(PlainHttpConnection.java:203) ~[java.net.http:?] {}
+	at jdk.internal.net.http.AsyncSSLConnection.connectAsync(AsyncSSLConnection.java:56) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Http2Connection.createAsync(Http2Connection.java:450) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Http2ClientImpl.getConnectionFor(Http2ClientImpl.java:133) ~[java.net.http:?] {}
+	at jdk.internal.net.http.ExchangeImpl.get(ExchangeImpl.java:98) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.establishExchange(Exchange.java:374) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsyncImpl0(Exchange.java:567) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsyncImpl(Exchange.java:411) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsync(Exchange.java:403) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsyncImpl(MultiExchange.java:431) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.lambda$responseAsyncImpl$7(MultiExchange.java:473) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture.uniHandle(CompletableFuture.java:934) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.uniHandleStage(CompletableFuture.java:950) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.handle(CompletableFuture.java:2340) ~[?:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsyncImpl(MultiExchange.java:463) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.lambda$responseAsync0$2(MultiExchange.java:351) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture$UniCompose.tryFire(CompletableFuture.java:1150) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.postComplete(CompletableFuture.java:510) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1773) ~[?:?] {}
+	at jdk.internal.net.http.HttpClientImpl$DelegatingExecutor.execute(HttpClientImpl.java:174) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture.completeAsync(CompletableFuture.java:2673) ~[?:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsync(MultiExchange.java:304) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientImpl.sendAsync(HttpClientImpl.java:991) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientImpl.send(HttpClientImpl.java:878) ~[java.net.http:?] {}
+	... 5 more
+Caused by: java.nio.channels.UnresolvedAddressException
+	at sun.nio.ch.Net.checkAddress(Net.java:159) ~[?:?] {}
+	at sun.nio.ch.Net.checkAddress(Net.java:167) ~[?:?] {}
+	at sun.nio.ch.SocketChannelImpl.checkRemote(SocketChannelImpl.java:816) ~[?:?] {}
+	at sun.nio.ch.SocketChannelImpl.connect(SocketChannelImpl.java:839) ~[?:?] {}
+	at jdk.internal.net.http.PlainHttpConnection.lambda$connectAsync$0(PlainHttpConnection.java:187) ~[java.net.http:?] {}
+	at java.security.AccessController.doPrivileged(AccessController.java:569) ~[?:?] {}
+	at jdk.internal.net.http.PlainHttpConnection.connectAsync(PlainHttpConnection.java:189) ~[java.net.http:?] {}
+	at jdk.internal.net.http.AsyncSSLConnection.connectAsync(AsyncSSLConnection.java:56) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Http2Connection.createAsync(Http2Connection.java:450) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Http2ClientImpl.getConnectionFor(Http2ClientImpl.java:133) ~[java.net.http:?] {}
+	at jdk.internal.net.http.ExchangeImpl.get(ExchangeImpl.java:98) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.establishExchange(Exchange.java:374) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsyncImpl0(Exchange.java:567) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsyncImpl(Exchange.java:411) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsync(Exchange.java:403) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsyncImpl(MultiExchange.java:431) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.lambda$responseAsyncImpl$7(MultiExchange.java:473) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture.uniHandle(CompletableFuture.java:934) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.uniHandleStage(CompletableFuture.java:950) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.handle(CompletableFuture.java:2340) ~[?:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsyncImpl(MultiExchange.java:463) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.lambda$responseAsync0$2(MultiExchange.java:351) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture$UniCompose.tryFire(CompletableFuture.java:1150) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.postComplete(CompletableFuture.java:510) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1773) ~[?:?] {}
+	at jdk.internal.net.http.HttpClientImpl$DelegatingExecutor.execute(HttpClientImpl.java:174) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture.completeAsync(CompletableFuture.java:2673) ~[?:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsync(MultiExchange.java:304) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientImpl.sendAsync(HttpClientImpl.java:991) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientImpl.send(HttpClientImpl.java:878) ~[java.net.http:?] {}
+	... 5 more
+[06:39:41] [main/INFO] [mojang/YggdrasilAuthenticationService]: Environment: authHost='https://authserver.mojang.com', accountsHost='https://api.mojang.com', sessionHost='https://sessionserver.mojang.com', servicesHost='https://api.minecraftservices.com', name='PROD'
+[06:39:41] [Yggdrasil Key Fetcher/ERROR] [mojang/YggdrasilServicesKeyInfo]: Failed to request yggdrasil public key
+com.mojang.authlib.exceptions.AuthenticationUnavailableException: Cannot contact authentication server
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:119) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:91) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilServicesKeyInfo.fetch(YggdrasilServicesKeyInfo.java:94) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilServicesKeyInfo.lambda$get$1(YggdrasilServicesKeyInfo.java:81) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:539) ~[?:?] {}
+	at java.util.concurrent.FutureTask.runAndReset(FutureTask.java:305) ~[?:?] {}
+	at java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:305) ~[?:?] {}
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136) ~[?:?] {}
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635) ~[?:?] {}
+	at java.lang.Thread.run(Thread.java:840) ~[?:?] {}
+Caused by: java.net.UnknownHostException: api.minecraftservices.com
+	at sun.nio.ch.NioSocketImpl.connect(NioSocketImpl.java:572) ~[?:?] {}
+	at java.net.SocksSocketImpl.connect(SocksSocketImpl.java:351) ~[?:?] {}
+	at java.net.Socket.connect(Socket.java:633) ~[?:?] {}
+	at sun.security.ssl.SSLSocketImpl.connect(SSLSocketImpl.java:304) ~[?:?] {}
+	at sun.net.NetworkClient.doConnect(NetworkClient.java:178) ~[?:?] {}
+	at sun.net.www.http.HttpClient.openServer(HttpClient.java:541) ~[?:?] {}
+	at sun.net.www.http.HttpClient.openServer(HttpClient.java:646) ~[?:?] {}
+	at sun.net.www.protocol.https.HttpsClient.<init>(HttpsClient.java:267) ~[?:?] {}
+	at sun.net.www.protocol.https.HttpsClient.New(HttpsClient.java:381) ~[?:?] {}
+	at sun.net.www.protocol.https.AbstractDelegateHttpsURLConnection.getNewHttpClient(AbstractDelegateHttpsURLConnection.java:196) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.plainConnect0(HttpURLConnection.java:1310) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.plainConnect(HttpURLConnection.java:1151) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.connect(HttpURLConnection.java:1080) ~[?:?] {}
+	at sun.net.www.protocol.https.AbstractDelegateHttpsURLConnection.connect(AbstractDelegateHttpsURLConnection.java:181) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.getInputStream0(HttpURLConnection.java:1719) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.getInputStream(HttpURLConnection.java:1644) ~[?:?] {}
+	at sun.net.www.protocol.https.HttpsURLConnectionImpl.getInputStream(HttpsURLConnectionImpl.java:224) ~[?:?] {}
+	at com.mojang.authlib.HttpAuthenticationService.performGetRequest(HttpAuthenticationService.java:140) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:96) ~[authlib-4.0.43.jar%2375!/:?] {}
+	... 9 more
+[06:39:41] [main/WARN] [ne.mi.co.ForgeHooks/WP]: The following mods have version differences that were not resolved:
+riftwild275qa (version 0.0.2 -> MISSING)
+Things may not work well.
+[06:39:42] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/workspace/scratch/8b668d397669/qa-farrift63-spawn-worker/clean-r2/ordinary-7f941a-seed12001/libraries/net/minecraft/server/1.20.1-20230612.114412/server-1.20.1-20230612.114412-srg.jar%23105!/assets/.mcassetsroot' uses unexpected schema
+[06:39:42] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/workspace/scratch/8b668d397669/qa-farrift63-spawn-worker/clean-r2/ordinary-7f941a-seed12001/libraries/net/minecraft/server/1.20.1-20230612.114412/server-1.20.1-20230612.114412-srg.jar%23105!/data/.mcassetsroot' uses unexpected schema
+[06:39:46] [main/INFO] [minecraft/RecipeManager]: Loaded 7 recipes
+[06:39:46] [main/INFO] [minecraft/AdvancementList]: Loaded 1421 advancements
+[06:39:48] [Server thread/INFO] [minecraft/DedicatedServer]: Starting minecraft server version 1.20.1
+[06:39:48] [Server thread/INFO] [minecraft/DedicatedServer]: Loading properties
+[06:39:48] [Server thread/INFO] [minecraft/DedicatedServer]: Default game type: SURVIVAL
+[06:39:48] [Server thread/INFO] [minecraft/MinecraftServer]: Generating keypair
+[06:39:48] [Server thread/INFO] [minecraft/DedicatedServer]: Starting Minecraft server on 127.0.0.1:26973
+[06:39:48] [Server thread/INFO] [minecraft/ServerConnectionListener]: Using epoll channel type
+[06:39:48] [Server thread/WARN] [io.ne.ut.in.MacAddressUtil/]: Failed to find a usable hardware address from the network interfaces; using random bytes: ad:cb:5a:35:e7:e8:06:fe
+[06:39:48] [Server thread/WARN] [minecraft/DedicatedServer]: **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[06:39:48] [Server thread/WARN] [minecraft/DedicatedServer]: The server will make no attempt to authenticate usernames. Beware.
+[06:39:48] [Server thread/WARN] [minecraft/DedicatedServer]: While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
+[06:39:48] [Server thread/WARN] [minecraft/DedicatedServer]: To change this, set "online-mode" to "true" in the server.properties file.
+[06:39:48] [Server thread/INFO] [de.ri.wo.LocalUndergroundBiomes/]: Riftstrata local underground biome scope attached to vanilla Overworld
+[06:39:48] [Server thread/INFO] [minecraft/DedicatedServer]: Preparing level "Whale63Synthetic"
+[06:39:56] [Server thread/INFO] [minecraft/MinecraftServer]: Preparing start region for dimension minecraft:overworld
+[06:40:12] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[06:40:12] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[06:40:12] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[06:40:12] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[06:40:12] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[06:40:12] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[06:40:12] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[06:40:12] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[06:40:12] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[06:40:13] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[06:40:13] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[06:40:13] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[06:40:13] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[06:40:13] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[06:40:13] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[06:40:13] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[06:40:13] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[06:40:13] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[06:40:13] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[06:40:13] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[06:40:13] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[06:40:13] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[06:40:13] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[06:40:13] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[06:40:13] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[06:40:13] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[06:40:13] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[06:40:13] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[06:40:13] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[06:40:13] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[06:40:13] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[06:40:13] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[06:40:13] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[06:40:13] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[06:40:13] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[06:40:14] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[06:40:14] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[06:40:15] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[06:40:15] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[06:40:16] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[06:40:16] [Server thread/INFO] [minecraft/LoggerChunkProgressListener]: Time elapsed: 20183 ms
+[06:40:16] [Server thread/INFO] [minecraft/DedicatedServer]: Done (28.533s)! For help, type "help"
+[06:40:16] [LanServerPinger #1/WARN] [minecraft/LanServerPinger]: LanServerPinger: Network is unreachable
+[06:40:16] [Server thread/INFO] [ne.mi.se.pe.PermissionAPI/]: Successfully initialized permission handler forge:default_handler
+[06:40:18] [Server thread/INFO] [minecraft/PlayerList]: Whale63QA[embedded] logged in with entity id 103 at (80.5, 69.0, 208.5)
+[06:40:18] [Server thread/INFO] [minecraft/MinecraftServer]: Whale63QA joined the game
+WHALE63_ORDINARY START oneControlledInitialPosition=(355.5, 79.0, -35.5) dimension=riftstrata:far_rift seed=12001 gameTime=13424 difficulty=NORMAL
+[06:40:22] [Server thread/INFO] [minecraft/MinecraftServer]: Whale63QA has made the advancement [Suit Up]
+WHALE63_ORDINARY LOADED_NOT_BIRTH id=riftstrata:star_deer uuid=21365708-59a9-405c-91a7-c9d8becfcb99 pos=BlockPos{x=306, y=73, z=-77}
+WHALE63_ORDINARY LOADED_NOT_BIRTH id=riftstrata:star_deer uuid=6caf6da2-bede-4bf3-b23b-d08e2c7302e6 pos=BlockPos{x=305, y=81, z=-2}
+WHALE63_ORDINARY LOADED_NOT_BIRTH id=riftstrata:rift_hound uuid=ffe6c985-9865-49cc-aac8-60da884b1e3d pos=BlockPos{x=307, y=81, z=-8}
+WHALE63_ORDINARY READY actualBiome=riftstrata:far_rift_sky_isles worldTime=13524 spawnable=289 actualForgeCreatureList=[riftstrata:floating_whale*(1-1):2, riftstrata:star_deer*(1-2):9] sharedPassiveCounts={MONSTER=>1, CREATURE=>4}
+WHALE63_ORDINARY LOADED_NOT_BIRTH id=riftstrata:star_deer uuid=0efda594-da0e-4a36-91f0-d99186422282 pos=BlockPos{x=298, y=80, z=-24}
+WHALE63_ORDINARY LOADED_NOT_BIRTH id=riftstrata:rock_shell uuid=0aec7b0b-5f20-4e05-b93a-1fff3ebb1f7b pos=BlockPos{x=296, y=75, z=2}
+WHALE63_ORDINARY LOADED_NOT_BIRTH id=riftstrata:rock_shell uuid=47538933-5442-4824-9fea-40b133915079 pos=BlockPos{x=290, y=69, z=3}
+WHALE63_ORDINARY LOADED_NOT_BIRTH id=riftstrata:crystal_butterfly uuid=5aa547ff-5e7a-4b8f-a89b-c2501c5ad188 pos=BlockPos{x=294, y=71, z=-105}
+WHALE63_ORDINARY LOADED_NOT_BIRTH id=riftstrata:crystal_butterfly uuid=168c3b9d-9e57-41a0-8b15-637324a7709f pos=BlockPos{x=259, y=74, z=-28}
+WHALE63_ORDINARY LOADED_NOT_BIRTH id=riftstrata:star_deer uuid=b53648b2-18b9-41d1-8338-115e05a8a472 pos=BlockPos{x=259, y=69, z=-88}
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:rift_hound reason=NATURAL uuid=69a17f46-6a6c-4a3d-9e29-c9112db5f623 initial=BlockPos{x=329, y=74, z=-108} current=(329.5, 74.0, -107.5) biome=riftstrata:far_rift_starlit_woods eventGameTime=13565 liveGameTime=13565 previousGenNotNatural=false
+WHALE63_ORDINARY LOADED_NOT_BIRTH id=riftstrata:rift_hound uuid=54c16e82-433b-41c9-bb93-a6ed604163b8 pos=BlockPos{x=262, y=79, z=-122}
+WHALE63_ORDINARY LOADED_NOT_BIRTH id=riftstrata:crystal_butterfly uuid=13e35dbe-5aa4-48ee-bd47-cda34192f1f9 pos=BlockPos{x=264, y=83, z=-116}
+WHALE63_ORDINARY LOADED_NOT_BIRTH id=riftstrata:star_deer uuid=9a4c142a-d0d1-4b6e-9d78-1379a4a160b6 pos=BlockPos{x=265, y=80, z=-134}
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:rift_hound reason=NATURAL uuid=11bc9e6d-1c20-4b78-bd22-bcf001b48827 initial=BlockPos{x=315, y=73, z=-108} current=(315.5, 73.0, -107.5) biome=riftstrata:far_rift_starlit_woods eventGameTime=13594 liveGameTime=13594 previousGenNotNatural=false
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:rift_hound reason=NATURAL uuid=ec7879a4-4020-4d5f-adde-f701a3da550d initial=BlockPos{x=318, y=74, z=-106} current=(318.5, 74.0, -105.5) biome=riftstrata:far_rift_starlit_woods eventGameTime=13599 liveGameTime=13599 previousGenNotNatural=false
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:rift_hound reason=NATURAL uuid=aa2c2d81-0900-4cca-be7a-14751a6dd70d initial=BlockPos{x=320, y=74, z=-107} current=(320.5, 74.0, -106.5) biome=riftstrata:far_rift_starlit_woods eventGameTime=13599 liveGameTime=13599 previousGenNotNatural=false
+WHALE63_ORDINARY CADENCE gameTime=13600 spawnable=289 globalCategoryCount=10 cap=10 globalBelowCap=false localApprovalNotInferred=true nearbyLoaded={riftstrata:rock_shell/persistent=false=2, riftstrata:star_deer/persistent=false=7} occupied={MONSTER=>6, CREATURE=>10, AMBIENT=>3}
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:crystal_butterfly reason=NATURAL uuid=e2e53460-5d71-4212-b7a3-0366ec4278cf initial=BlockPos{x=295, y=71, z=-101} current=(295.5, 71.0, -100.5) biome=riftstrata:far_rift_starlit_woods eventGameTime=13609 liveGameTime=13609 previousGenNotNatural=false
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:crystal_butterfly reason=NATURAL uuid=f5eb243c-5819-4b63-8eff-8900d179701c initial=BlockPos{x=292, y=71, z=-99} current=(292.5, 71.0, -98.5) biome=riftstrata:far_rift_starlit_woods eventGameTime=13609 liveGameTime=13609 previousGenNotNatural=false
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:crystal_butterfly reason=NATURAL uuid=b1dfce53-d4e4-4ac1-8911-ee1eae03b1c2 initial=BlockPos{x=298, y=71, z=-107} current=(298.5, 71.0, -106.5) biome=riftstrata:far_rift_starlit_woods eventGameTime=13609 liveGameTime=13609 previousGenNotNatural=false
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:crystal_butterfly reason=NATURAL uuid=9e7626de-ec22-47d7-9edd-3055c4ffd636 initial=BlockPos{x=319, y=73, z=-109} current=(319.5, 73.0, -108.5) biome=riftstrata:far_rift_starlit_woods eventGameTime=13690 liveGameTime=13690 previousGenNotNatural=false
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:crystal_butterfly reason=NATURAL uuid=167f9d03-e4f3-47b0-8ad0-752d143d97a9 initial=BlockPos{x=315, y=73, z=-106} current=(315.5, 73.0, -105.5) biome=riftstrata:far_rift_starlit_woods eventGameTime=13690 liveGameTime=13690 previousGenNotNatural=false
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:crystal_butterfly reason=NATURAL uuid=149f2c17-9a01-45cf-bc5e-ea65e836c942 initial=BlockPos{x=290, y=72, z=-99} current=(290.5, 72.0, -98.5) biome=riftstrata:far_rift_starlit_woods eventGameTime=13720 liveGameTime=13720 previousGenNotNatural=false
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:lost_sentinel reason=NATURAL uuid=e31ac83a-eb1e-45e9-845d-1670e53305d2 initial=BlockPos{x=308, y=77, z=8} current=(308.5, 77.0, 8.5) biome=riftstrata:far_rift_void_wastes eventGameTime=13756 liveGameTime=13756 previousGenNotNatural=false
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:crystal_butterfly reason=NATURAL uuid=973bf244-3a74-4ade-adbe-b0e8606effaa initial=BlockPos{x=295, y=73, z=-108} current=(295.5, 73.0, -107.5) biome=riftstrata:far_rift_starlit_woods eventGameTime=13759 liveGameTime=13759 previousGenNotNatural=false
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:crystal_butterfly reason=NATURAL uuid=99db6967-25b0-4393-b649-75566eafa16f initial=BlockPos{x=306, y=70, z=-103} current=(306.5, 70.0, -102.5) biome=riftstrata:far_rift_starlit_woods eventGameTime=13777 liveGameTime=13777 previousGenNotNatural=false
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:crystal_butterfly reason=NATURAL uuid=3c9a444c-ad94-41b3-9c9f-c3a7b75692ba initial=BlockPos{x=306, y=70, z=-102} current=(306.5, 70.0, -101.5) biome=riftstrata:far_rift_starlit_woods eventGameTime=13777 liveGameTime=13777 previousGenNotNatural=false
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:crystal_butterfly reason=NATURAL uuid=4a651e40-e49d-4a5d-bb05-9c3493bd6e95 initial=BlockPos{x=310, y=73, z=-105} current=(310.5, 73.0, -104.5) biome=riftstrata:far_rift_starlit_woods eventGameTime=13790 liveGameTime=13790 previousGenNotNatural=false
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:crystal_butterfly reason=NATURAL uuid=0d96a4cb-58dd-4745-9d68-cd92329107fb initial=BlockPos{x=317, y=73, z=-107} current=(317.5, 73.0, -106.5) biome=riftstrata:far_rift_starlit_woods eventGameTime=13790 liveGameTime=13790 previousGenNotNatural=false
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:crystal_butterfly reason=NATURAL uuid=2e7307ad-cf26-4027-81ad-ee0fc43a57bf initial=BlockPos{x=332, y=74, z=-112} current=(332.5, 74.0, -111.5) biome=riftstrata:far_rift_starlit_woods eventGameTime=13825 liveGameTime=13825 previousGenNotNatural=false
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:crystal_butterfly reason=NATURAL uuid=408e05b9-ee9c-46ae-b751-3a6fc8e01727 initial=BlockPos{x=328, y=74, z=-112} current=(328.5, 74.0, -111.5) biome=riftstrata:far_rift_starlit_woods eventGameTime=13825 liveGameTime=13825 previousGenNotNatural=false
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:crystal_butterfly reason=NATURAL uuid=476bf4e0-805d-43d6-91a4-a766e3b108f2 initial=BlockPos{x=331, y=74, z=-112} current=(331.5, 74.0, -111.5) biome=riftstrata:far_rift_starlit_woods eventGameTime=13825 liveGameTime=13825 previousGenNotNatural=false
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:lost_sentinel reason=NATURAL uuid=477ca83e-4a58-4a2d-9cee-a41dd6284bf5 initial=BlockPos{x=307, y=81, z=-7} current=(307.5, 81.0, -6.5) biome=riftstrata:far_rift_void_wastes eventGameTime=13854 liveGameTime=13854 previousGenNotNatural=false
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:lost_sentinel reason=NATURAL uuid=4dd90631-7768-44ac-95c3-10dd674e05e3 initial=BlockPos{x=318, y=73, z=6} current=(318.5, 73.0, 6.5) biome=riftstrata:far_rift_void_wastes eventGameTime=13859 liveGameTime=13859 previousGenNotNatural=false
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:rift_hound reason=NATURAL uuid=ba77bc34-fffa-485d-971e-18488b59fba2 initial=BlockPos{x=326, y=74, z=-108} current=(326.5, 74.0, -107.5) biome=riftstrata:far_rift_starlit_woods eventGameTime=13883 liveGameTime=13883 previousGenNotNatural=false
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:rift_hound reason=NATURAL uuid=4261cb1a-8456-4515-bd8a-6928761947eb initial=BlockPos{x=299, y=70, z=-100} current=(299.5, 70.0, -99.5) biome=riftstrata:far_rift_starlit_woods eventGameTime=13953 liveGameTime=13953 previousGenNotNatural=false
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:rift_hound reason=NATURAL uuid=d0cfbdcd-64a2-466c-ba81-9aa03088d930 initial=BlockPos{x=299, y=70, z=-102} current=(299.5, 70.0, -101.5) biome=riftstrata:far_rift_starlit_woods eventGameTime=13953 liveGameTime=13953 previousGenNotNatural=false
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:rift_hound reason=NATURAL uuid=86e7de60-5ccb-4c33-a67d-09fddf1edf8b initial=BlockPos{x=333, y=74, z=-112} current=(333.5, 74.0, -111.5) biome=riftstrata:far_rift_starlit_woods eventGameTime=13980 liveGameTime=13980 previousGenNotNatural=false
+WHALE63_ORDINARY CADENCE gameTime=14000 spawnable=289 globalCategoryCount=10 cap=10 globalBelowCap=false localApprovalNotInferred=true nearbyLoaded={riftstrata:rock_shell/persistent=false=2, riftstrata:star_deer/persistent=false=7} occupied={MONSTER=>13, CREATURE=>10, AMBIENT=>17}
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:lost_sentinel reason=NATURAL uuid=3f4e00a2-657f-496f-906f-df42bbea6ae9 initial=BlockPos{x=314, y=80, z=-11} current=(314.5, 80.0, -10.5) biome=riftstrata:far_rift_void_wastes eventGameTime=14052 liveGameTime=14052 previousGenNotNatural=false
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:rift_hound reason=NATURAL uuid=9873d3ce-916b-4f6f-a679-7d07adff9b74 initial=BlockPos{x=291, y=72, z=-107} current=(291.5, 72.0, -106.5) biome=riftstrata:far_rift_starlit_woods eventGameTime=14142 liveGameTime=14142 previousGenNotNatural=false
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:lost_sentinel reason=NATURAL uuid=3cde97b5-a7d4-4148-b043-4f7154cf631c initial=BlockPos{x=302, y=78, z=9} current=(302.5, 78.0, 9.5) biome=riftstrata:far_rift_void_wastes eventGameTime=14233 liveGameTime=14233 previousGenNotNatural=false
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:rift_hound reason=NATURAL uuid=d0452908-8370-4ec4-96dc-a5b9ed699758 initial=BlockPos{x=320, y=74, z=-108} current=(320.5, 74.0, -107.5) biome=riftstrata:far_rift_starlit_woods eventGameTime=14285 liveGameTime=14285 previousGenNotNatural=false
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:rift_hound reason=NATURAL uuid=9a278897-763e-4455-8fdf-3491cb4a9d5d initial=BlockPos{x=292, y=70, z=-103} current=(292.5, 70.0, -102.5) biome=riftstrata:far_rift_starlit_woods eventGameTime=14346 liveGameTime=14346 previousGenNotNatural=false
+WHALE63_ORDINARY CADENCE gameTime=14400 spawnable=289 globalCategoryCount=7 cap=10 globalBelowCap=true localApprovalNotInferred=true nearbyLoaded={riftstrata:star_deer/persistent=false=6} occupied={MONSTER=>18, CREATURE=>7, AMBIENT=>16}
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:rift_hound reason=NATURAL uuid=c0d752cc-2f67-494c-bba3-b59b41c89751 initial=BlockPos{x=324, y=74, z=-110} current=(324.5, 74.0, -109.5) biome=riftstrata:far_rift_starlit_woods eventGameTime=14411 liveGameTime=14411 previousGenNotNatural=false
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:rift_hound reason=NATURAL uuid=c3e5ba69-f31d-4b02-ab7e-cd3b9fa727cf initial=BlockPos{x=327, y=74, z=-111} current=(327.5, 74.0, -110.5) biome=riftstrata:far_rift_starlit_woods eventGameTime=14411 liveGameTime=14411 previousGenNotNatural=false
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:lost_sentinel reason=NATURAL uuid=69f4df1d-daf5-46ba-a027-2031ce68fca9 initial=BlockPos{x=307, y=80, z=-1} current=(307.5, 80.0, -0.5) biome=riftstrata:far_rift_void_wastes eventGameTime=14424 liveGameTime=14424 previousGenNotNatural=false
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:void_eel reason=NATURAL uuid=08d3e8c2-64da-479b-820d-a67f60757b5f initial=BlockPos{x=310, y=80, z=-3} current=(310.5, 80.0, -2.5) biome=riftstrata:far_rift_void_wastes eventGameTime=14426 liveGameTime=14426 previousGenNotNatural=false
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:rift_hound reason=NATURAL uuid=1cf6c7cc-7203-4868-8102-786d9595d495 initial=BlockPos{x=294, y=71, z=-102} current=(294.5, 71.0, -101.5) biome=riftstrata:far_rift_starlit_woods eventGameTime=14431 liveGameTime=14431 previousGenNotNatural=false
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:lost_sentinel reason=NATURAL uuid=db3de870-01c1-45be-970d-b9628ef967c8 initial=BlockPos{x=307, y=81, z=-7} current=(307.5, 81.0, -6.5) biome=riftstrata:far_rift_void_wastes eventGameTime=14507 liveGameTime=14507 previousGenNotNatural=false
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:lost_sentinel reason=NATURAL uuid=eeceaf1e-9977-47df-9267-dddef74bf6f1 initial=BlockPos{x=312, y=81, z=-8} current=(312.5, 81.0, -7.5) biome=riftstrata:far_rift_void_wastes eventGameTime=14507 liveGameTime=14507 previousGenNotNatural=false
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:lost_sentinel reason=NATURAL uuid=da4ee3c9-1980-499f-8194-94a5cd76dd09 initial=BlockPos{x=318, y=75, z=-3} current=(318.5, 75.0, -2.5) biome=riftstrata:far_rift_void_wastes eventGameTime=14578 liveGameTime=14578 previousGenNotNatural=false
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:lost_sentinel reason=NATURAL uuid=407d12b2-352c-49e8-b601-fbb9b0af4f73 initial=BlockPos{x=301, y=79, z=-7} current=(301.5, 79.0, -6.5) biome=riftstrata:far_rift_void_wastes eventGameTime=14586 liveGameTime=14586 previousGenNotNatural=false
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:rift_hound reason=NATURAL uuid=f4dfe46d-e302-4dc8-9633-af7933f6943c initial=BlockPos{x=330, y=74, z=-108} current=(330.5, 74.0, -107.5) biome=riftstrata:far_rift_starlit_woods eventGameTime=14587 liveGameTime=14587 previousGenNotNatural=false
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:rift_hound reason=NATURAL uuid=1c78ccf1-71b2-4fc0-93e4-77fc52adb1f5 initial=BlockPos{x=330, y=74, z=-110} current=(330.5, 74.0, -109.5) biome=riftstrata:far_rift_starlit_woods eventGameTime=14589 liveGameTime=14589 previousGenNotNatural=false
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:rift_hound reason=NATURAL uuid=e2540d2f-e4fb-404f-8e8e-ef8bd3d0a533 initial=BlockPos{x=328, y=74, z=-108} current=(328.5, 74.0, -107.5) biome=riftstrata:far_rift_starlit_woods eventGameTime=14589 liveGameTime=14589 previousGenNotNatural=false
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:rift_hound reason=NATURAL uuid=7dbc5cf6-56a7-4c6f-a6e3-cd3bbcb11729 initial=BlockPos{x=301, y=69, z=-101} current=(301.5, 69.0, -100.5) biome=riftstrata:far_rift_starlit_woods eventGameTime=14594 liveGameTime=14594 previousGenNotNatural=false
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:rift_hound reason=NATURAL uuid=e59030d3-d8f7-420c-a370-abbed7299802 initial=BlockPos{x=322, y=73, z=-112} current=(322.5, 73.0, -111.5) biome=riftstrata:far_rift_starlit_woods eventGameTime=14659 liveGameTime=14659 previousGenNotNatural=false
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:lost_sentinel reason=NATURAL uuid=fb533847-ba56-441d-8560-56d92668aa05 initial=BlockPos{x=327, y=69, z=-3} current=(327.5, 69.0, -2.5) biome=riftstrata:far_rift_void_wastes eventGameTime=14664 liveGameTime=14664 previousGenNotNatural=false
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:rift_hound reason=NATURAL uuid=651da807-a84e-4db2-96fe-fbcb66ef389c initial=BlockPos{x=329, y=69, z=-6} current=(329.5, 69.0, -5.5) biome=riftstrata:far_rift_void_wastes eventGameTime=14681 liveGameTime=14681 previousGenNotNatural=false
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:rift_hound reason=NATURAL uuid=e6515060-0f83-41e8-879b-4d016eef3fe0 initial=BlockPos{x=326, y=74, z=-109} current=(326.5, 74.0, -108.5) biome=riftstrata:far_rift_starlit_woods eventGameTime=14685 liveGameTime=14685 previousGenNotNatural=false
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:lost_sentinel reason=NATURAL uuid=9f3bf922-a3ef-44c7-b819-90030bbfc1ab initial=BlockPos{x=312, y=80, z=-7} current=(312.5, 80.0, -6.5) biome=riftstrata:far_rift_void_wastes eventGameTime=14731 liveGameTime=14731 previousGenNotNatural=false
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:rift_hound reason=NATURAL uuid=f2d44cb3-a212-48fa-9922-cf646d4e0a25 initial=BlockPos{x=327, y=74, z=-109} current=(327.5, 74.0, -108.5) biome=riftstrata:far_rift_starlit_woods eventGameTime=14752 liveGameTime=14752 previousGenNotNatural=false
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:rift_hound reason=NATURAL uuid=e284eb62-87a3-4e9e-a790-213fa72f1eee initial=BlockPos{x=318, y=74, z=-106} current=(318.5, 74.0, -105.5) biome=riftstrata:far_rift_starlit_woods eventGameTime=14775 liveGameTime=14775 previousGenNotNatural=false
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:rift_hound reason=NATURAL uuid=1146ea49-a2d8-48a8-943b-24d90130d55a initial=BlockPos{x=316, y=74, z=-106} current=(316.5, 74.0, -105.5) biome=riftstrata:far_rift_starlit_woods eventGameTime=14775 liveGameTime=14775 previousGenNotNatural=false
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:rift_hound reason=NATURAL uuid=e252901b-0e51-4d12-ac31-f124d43389f3 initial=BlockPos{x=332, y=74, z=-109} current=(332.5, 74.0, -108.5) biome=riftstrata:far_rift_starlit_woods eventGameTime=14791 liveGameTime=14791 previousGenNotNatural=false
+WHALE63_ORDINARY CADENCE gameTime=14800 spawnable=289 globalCategoryCount=7 cap=10 globalBelowCap=true localApprovalNotInferred=true nearbyLoaded={riftstrata:star_deer/persistent=false=6} occupied={AMBIENT=>15, CREATURE=>7, MONSTER=>35}
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:rift_hound reason=NATURAL uuid=49d3165d-8836-4dfc-abf9-b2efb8814723 initial=BlockPos{x=303, y=81, z=-5} current=(303.5, 81.0, -4.5) biome=riftstrata:far_rift_void_wastes eventGameTime=14803 liveGameTime=14803 previousGenNotNatural=false
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:crystal_butterfly reason=NATURAL uuid=936faa5c-ceaa-4df8-b97c-ab922370274d initial=BlockPos{x=292, y=74, z=-112} current=(292.5, 74.0, -111.5) biome=riftstrata:far_rift_starlit_woods eventGameTime=14834 liveGameTime=14834 previousGenNotNatural=false
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:crystal_butterfly reason=NATURAL uuid=78eb4ca2-9a54-42f2-bd78-b72ce2cdd843 initial=BlockPos{x=292, y=70, z=-103} current=(292.5, 70.0, -102.5) biome=riftstrata:far_rift_starlit_woods eventGameTime=14852 liveGameTime=14852 previousGenNotNatural=false
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:crystal_butterfly reason=NATURAL uuid=226ca0cf-9697-4317-8891-d0a00a954666 initial=BlockPos{x=320, y=74, z=-107} current=(320.5, 74.0, -106.5) biome=riftstrata:far_rift_starlit_woods eventGameTime=14881 liveGameTime=14881 previousGenNotNatural=false
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:lost_sentinel reason=NATURAL uuid=dfa12f1c-b88c-4865-abca-d461b1e464b8 initial=BlockPos{x=289, y=77, z=-16} current=(289.5, 77.0, -15.5) biome=riftstrata:far_rift_void_wastes eventGameTime=14937 liveGameTime=14937 previousGenNotNatural=false
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:lost_sentinel reason=NATURAL uuid=9a0e314b-b825-4831-8ff5-fe1ad015cad7 initial=BlockPos{x=330, y=66, z=-3} current=(330.5, 66.0, -2.5) biome=riftstrata:far_rift_void_wastes eventGameTime=14995 liveGameTime=14995 previousGenNotNatural=false
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:crystal_butterfly reason=NATURAL uuid=8466724e-28a4-43da-9895-77bc49ecf4f4 initial=BlockPos{x=297, y=73, z=-112} current=(297.5, 73.0, -111.5) biome=riftstrata:far_rift_starlit_woods eventGameTime=15007 liveGameTime=15007 previousGenNotNatural=false
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:crystal_butterfly reason=NATURAL uuid=793d989f-7c44-4ca7-a9aa-d7765c7ba3f7 initial=BlockPos{x=296, y=73, z=-111} current=(296.5, 73.0, -110.5) biome=riftstrata:far_rift_starlit_woods eventGameTime=15007 liveGameTime=15007 previousGenNotNatural=false
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:crystal_butterfly reason=NATURAL uuid=a39a2ce4-a95a-4500-b5c4-631a9b0b553b initial=BlockPos{x=296, y=73, z=-110} current=(296.5, 73.0, -109.5) biome=riftstrata:far_rift_starlit_woods eventGameTime=15007 liveGameTime=15007 previousGenNotNatural=false
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:lost_sentinel reason=NATURAL uuid=74160d58-0892-43b8-a992-5add40c5f197 initial=BlockPos{x=295, y=74, z=8} current=(295.5, 74.0, 8.5) biome=riftstrata:far_rift_void_wastes eventGameTime=15020 liveGameTime=15020 previousGenNotNatural=false
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:lost_sentinel reason=NATURAL uuid=def84843-7086-4731-8440-b54cacae0936 initial=BlockPos{x=294, y=74, z=8} current=(294.5, 74.0, 8.5) biome=riftstrata:far_rift_void_wastes eventGameTime=15020 liveGameTime=15020 previousGenNotNatural=false
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:rift_hound reason=NATURAL uuid=0b9e54cc-721e-4e79-9f18-86c61d1dd340 initial=BlockPos{x=305, y=81, z=-5} current=(305.5, 81.0, -4.5) biome=riftstrata:far_rift_void_wastes eventGameTime=15131 liveGameTime=15131 previousGenNotNatural=false
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:lost_sentinel reason=NATURAL uuid=0e18bda8-32d6-4c34-90cb-e2efd56ca61a initial=BlockPos{x=305, y=81, z=-2} current=(305.5, 81.0, -1.5) biome=riftstrata:far_rift_void_wastes eventGameTime=15131 liveGameTime=15131 previousGenNotNatural=false
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:lost_sentinel reason=NATURAL uuid=effeaf66-5cfd-4f5e-be95-bb153bfb100a initial=BlockPos{x=311, y=81, z=-11} current=(311.5, 81.0, -10.5) biome=riftstrata:far_rift_void_wastes eventGameTime=15194 liveGameTime=15194 previousGenNotNatural=false
+WHALE63_ORDINARY CADENCE gameTime=15200 spawnable=289 globalCategoryCount=6 cap=10 globalBelowCap=true localApprovalNotInferred=true nearbyLoaded={riftstrata:star_deer/persistent=false=5} occupied={AMBIENT=>15, CREATURE=>6, MONSTER=>38}
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:lost_sentinel reason=NATURAL uuid=b0d26cc6-8799-46d2-937f-ebbdf1466c80 initial=BlockPos{x=294, y=74, z=-2} current=(294.5, 74.0, -1.5) biome=riftstrata:far_rift_void_wastes eventGameTime=15225 liveGameTime=15225 previousGenNotNatural=false
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:rift_hound reason=NATURAL uuid=71a9a1be-3fae-43b9-83fa-bfcd8d64e133 initial=BlockPos{x=319, y=73, z=4} current=(319.5, 73.0, 4.5) biome=riftstrata:far_rift_void_wastes eventGameTime=15274 liveGameTime=15274 previousGenNotNatural=false
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:rift_hound reason=NATURAL uuid=114e4f91-a23a-4ea0-8559-76a1d4cbce9d initial=BlockPos{x=307, y=81, z=-6} current=(307.5, 81.0, -5.5) biome=riftstrata:far_rift_void_wastes eventGameTime=15278 liveGameTime=15278 previousGenNotNatural=false
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:lost_sentinel reason=NATURAL uuid=7065f82d-4cb5-42d6-a7e5-d37cda1addad initial=BlockPos{x=291, y=78, z=-19} current=(291.5, 78.0, -18.5) biome=riftstrata:far_rift_void_wastes eventGameTime=15298 liveGameTime=15298 previousGenNotNatural=false
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:lost_sentinel reason=NATURAL uuid=47cd7396-163c-42ce-859c-95fa34f94a16 initial=BlockPos{x=301, y=73, z=16} current=(301.5, 73.0, 16.5) biome=riftstrata:far_rift_void_wastes eventGameTime=15479 liveGameTime=15479 previousGenNotNatural=false
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:lost_sentinel reason=NATURAL uuid=24a66e8d-cf8a-45fc-97b9-7c6426ab2253 initial=BlockPos{x=305, y=79, z=7} current=(305.5, 79.0, 7.5) biome=riftstrata:far_rift_void_wastes eventGameTime=15513 liveGameTime=15513 previousGenNotNatural=false
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:rift_hound reason=NATURAL uuid=7626955c-c0ae-4b4d-b19d-e6bf8f794fa6 initial=BlockPos{x=299, y=70, z=-100} current=(299.5, 70.0, -99.5) biome=riftstrata:far_rift_starlit_woods eventGameTime=15528 liveGameTime=15528 previousGenNotNatural=false
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:void_eel reason=NATURAL uuid=3cded801-865e-4876-879b-826e24229d34 initial=BlockPos{x=309, y=79, z=2} current=(309.5, 79.0, 2.5) biome=riftstrata:far_rift_void_wastes eventGameTime=15577 liveGameTime=15577 previousGenNotNatural=false
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:lost_sentinel reason=NATURAL uuid=d3e1eca1-adea-497c-a4dd-716ef73ff941 initial=BlockPos{x=294, y=79, z=-16} current=(294.5, 79.0, -15.5) biome=riftstrata:far_rift_void_wastes eventGameTime=15586 liveGameTime=15586 previousGenNotNatural=false
+WHALE63_ORDINARY CADENCE gameTime=15600 spawnable=289 globalCategoryCount=4 cap=10 globalBelowCap=true localApprovalNotInferred=true nearbyLoaded={riftstrata:star_deer/persistent=false=3} occupied={AMBIENT=>15, CREATURE=>4, MONSTER=>39}
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:crystal_butterfly reason=NATURAL uuid=1abe75a3-1ed5-4e4c-a810-d1add7756709 initial=BlockPos{x=291, y=71, z=-100} current=(291.5, 71.0, -99.5) biome=riftstrata:far_rift_starlit_woods eventGameTime=15623 liveGameTime=15623 previousGenNotNatural=false
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:crystal_butterfly reason=NATURAL uuid=f8535aec-dd90-4c5f-ade1-ae0c676bca3e initial=BlockPos{x=296, y=71, z=-102} current=(296.5, 71.0, -101.5) biome=riftstrata:far_rift_starlit_woods eventGameTime=15623 liveGameTime=15623 previousGenNotNatural=false
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:rift_hound reason=NATURAL uuid=00ea00d7-e067-4080-b271-05458dea0544 initial=BlockPos{x=339, y=74, z=-110} current=(339.5, 74.0, -109.5) biome=riftstrata:far_rift_starlit_woods eventGameTime=15655 liveGameTime=15655 previousGenNotNatural=false
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:rift_hound reason=NATURAL uuid=0210285c-de02-4f13-902f-566744ea3d15 initial=BlockPos{x=303, y=81, z=-8} current=(303.5, 81.0, -7.5) biome=riftstrata:far_rift_void_wastes eventGameTime=15677 liveGameTime=15677 previousGenNotNatural=false
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:lost_sentinel reason=NATURAL uuid=b00848c0-665f-4b12-8a50-9ee092ab6080 initial=BlockPos{x=291, y=73, z=-8} current=(291.5, 73.0, -7.5) biome=riftstrata:far_rift_void_wastes eventGameTime=15699 liveGameTime=15699 previousGenNotNatural=false
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:lost_sentinel reason=NATURAL uuid=ad2cd896-5ac2-48cd-bd08-58094eba5e3e initial=BlockPos{x=291, y=74, z=-10} current=(291.5, 74.0, -9.5) biome=riftstrata:far_rift_void_wastes eventGameTime=15716 liveGameTime=15716 previousGenNotNatural=false
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:lost_sentinel reason=NATURAL uuid=3f29390f-37b2-4dcd-b926-204699b04bfa initial=BlockPos{x=302, y=73, z=16} current=(302.5, 73.0, 16.5) biome=riftstrata:far_rift_void_wastes eventGameTime=15722 liveGameTime=15722 previousGenNotNatural=false
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:rift_hound reason=NATURAL uuid=ee99afb7-5afd-4168-94c3-cfdbf6cfc44d initial=BlockPos{x=320, y=73, z=-110} current=(320.5, 73.0, -109.5) biome=riftstrata:far_rift_starlit_woods eventGameTime=15746 liveGameTime=15746 previousGenNotNatural=false
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:rift_hound reason=NATURAL uuid=36b5403d-c7cc-49a2-bbdc-6de48ecbf2d7 initial=BlockPos{x=320, y=75, z=-104} current=(320.5, 75.0, -103.5) biome=riftstrata:far_rift_starlit_woods eventGameTime=15793 liveGameTime=15793 previousGenNotNatural=false
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:rift_hound reason=NATURAL uuid=ab62e5cd-8083-48f7-bb42-aeeb03bb9d59 initial=BlockPos{x=326, y=74, z=-112} current=(326.5, 74.0, -111.5) biome=riftstrata:far_rift_starlit_woods eventGameTime=15834 liveGameTime=15834 previousGenNotNatural=false
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:rift_hound reason=NATURAL uuid=cdea439b-3af0-456a-9de0-dd34c93bbf96 initial=BlockPos{x=296, y=71, z=-102} current=(296.5, 71.0, -101.5) biome=riftstrata:far_rift_starlit_woods eventGameTime=15860 liveGameTime=15860 previousGenNotNatural=false
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:lost_sentinel reason=NATURAL uuid=b8bbc590-73cb-40ae-a68a-9a2d5c7863f6 initial=BlockPos{x=289, y=77, z=-18} current=(289.5, 77.0, -17.5) biome=riftstrata:far_rift_void_wastes eventGameTime=15862 liveGameTime=15862 previousGenNotNatural=false
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:rift_hound reason=NATURAL uuid=29d7c9d2-158d-4a8a-81b6-18916eb443a4 initial=BlockPos{x=292, y=73, z=-110} current=(292.5, 73.0, -109.5) biome=riftstrata:far_rift_starlit_woods eventGameTime=15879 liveGameTime=15879 previousGenNotNatural=false
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:lost_sentinel reason=NATURAL uuid=2d1ab21a-f96e-4902-b8f1-bdefd921c1df initial=BlockPos{x=313, y=79, z=-5} current=(313.5, 79.0, -4.5) biome=riftstrata:far_rift_void_wastes eventGameTime=15909 liveGameTime=15909 previousGenNotNatural=false
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:lost_sentinel reason=NATURAL uuid=d4a39151-4d6a-481e-ac9c-9c49a92446ba initial=BlockPos{x=305, y=81, z=-6} current=(305.5, 81.0, -5.5) biome=riftstrata:far_rift_void_wastes eventGameTime=15917 liveGameTime=15917 previousGenNotNatural=false
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:lost_sentinel reason=NATURAL uuid=23d7b5a6-b857-43d0-823b-ef9d0b7719a6 initial=BlockPos{x=303, y=81, z=-3} current=(303.5, 81.0, -2.5) biome=riftstrata:far_rift_void_wastes eventGameTime=15917 liveGameTime=15917 previousGenNotNatural=false
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:rift_hound reason=NATURAL uuid=274069a9-9c46-457b-bd7e-efd1bd777442 initial=BlockPos{x=304, y=81, z=-5} current=(304.5, 81.0, -4.5) biome=riftstrata:far_rift_void_wastes eventGameTime=15917 liveGameTime=15917 previousGenNotNatural=false
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:lost_sentinel reason=NATURAL uuid=e8e10f96-48e3-4df8-a5cd-94e51ee1e6d0 initial=BlockPos{x=305, y=82, z=-13} current=(305.5, 82.0, -12.5) biome=riftstrata:far_rift_void_wastes eventGameTime=15934 liveGameTime=15934 previousGenNotNatural=false
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:rift_hound reason=NATURAL uuid=f587c884-b80f-461c-a69d-e38f50ed43ce initial=BlockPos{x=334, y=73, z=-109} current=(334.5, 73.0, -108.5) biome=riftstrata:far_rift_starlit_woods eventGameTime=15970 liveGameTime=15970 previousGenNotNatural=false
+WHALE63_ORDINARY CADENCE gameTime=16000 spawnable=289 globalCategoryCount=4 cap=10 globalBelowCap=true localApprovalNotInferred=true nearbyLoaded={riftstrata:star_deer/persistent=false=3} occupied={AMBIENT=>15, CREATURE=>4, MONSTER=>47}
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:rift_hound reason=NATURAL uuid=12b6406b-033a-4062-a083-fb63007b2ef0 initial=BlockPos{x=332, y=74, z=-111} current=(332.5, 74.0, -110.5) biome=riftstrata:far_rift_starlit_woods eventGameTime=16036 liveGameTime=16036 previousGenNotNatural=false
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:lost_sentinel reason=NATURAL uuid=0d040713-bf62-4b94-b332-5b32b6fc09d6 initial=BlockPos{x=310, y=76, z=9} current=(310.5, 76.0, 9.5) biome=riftstrata:far_rift_void_wastes eventGameTime=16055 liveGameTime=16055 previousGenNotNatural=false
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:lost_sentinel reason=NATURAL uuid=74b018fd-ad79-4505-ae01-ae04de071c24 initial=BlockPos{x=304, y=81, z=-1} current=(304.5, 81.0, -0.5) biome=riftstrata:far_rift_void_wastes eventGameTime=16225 liveGameTime=16225 previousGenNotNatural=false
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:void_eel reason=NATURAL uuid=aae12dd7-9fc8-47fe-925e-413af401acc0 initial=BlockPos{x=293, y=74, z=-4} current=(293.5, 74.0, -3.5) biome=riftstrata:far_rift_void_wastes eventGameTime=16235 liveGameTime=16235 previousGenNotNatural=false
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:rift_hound reason=NATURAL uuid=d73f068e-f767-4b81-bc44-ded4cbeffbc2 initial=BlockPos{x=293, y=71, z=-101} current=(293.5, 71.0, -100.5) biome=riftstrata:far_rift_starlit_woods eventGameTime=16260 liveGameTime=16260 previousGenNotNatural=false
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:rift_hound reason=NATURAL uuid=62f591da-16f3-4ba3-a49e-841804746474 initial=BlockPos{x=330, y=74, z=-110} current=(330.5, 74.0, -109.5) biome=riftstrata:far_rift_starlit_woods eventGameTime=16356 liveGameTime=16356 previousGenNotNatural=false
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:rift_hound reason=NATURAL uuid=559644e4-6a70-47a8-ab8c-f73f67b805ad initial=BlockPos{x=292, y=71, z=-101} current=(292.5, 71.0, -100.5) biome=riftstrata:far_rift_starlit_woods eventGameTime=16377 liveGameTime=16377 previousGenNotNatural=false
+WHALE63_ORDINARY CADENCE gameTime=16400 spawnable=289 globalCategoryCount=4 cap=10 globalBelowCap=true localApprovalNotInferred=true nearbyLoaded={riftstrata:star_deer/persistent=false=3} occupied={AMBIENT=>15, CREATURE=>4, MONSTER=>47}
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:lost_sentinel reason=NATURAL uuid=fb7b64d0-11a0-4388-90a5-f8c3205238cf initial=BlockPos{x=302, y=81, z=-12} current=(302.5, 81.0, -11.5) biome=riftstrata:far_rift_void_wastes eventGameTime=16480 liveGameTime=16480 previousGenNotNatural=false
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:lost_sentinel reason=NATURAL uuid=1262875f-30f2-4d2f-948d-f1b6f8637e79 initial=BlockPos{x=304, y=81, z=-7} current=(304.5, 81.0, -6.5) biome=riftstrata:far_rift_void_wastes eventGameTime=16480 liveGameTime=16480 previousGenNotNatural=false
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:rift_hound reason=NATURAL uuid=2d9496ce-3af8-4427-b7bb-284403a326a2 initial=BlockPos{x=289, y=70, z=-102} current=(289.5, 70.0, -101.5) biome=riftstrata:far_rift_starlit_woods eventGameTime=16521 liveGameTime=16521 previousGenNotNatural=false
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:lost_sentinel reason=NATURAL uuid=95b90529-7076-4802-a7ce-8dc23a361875 initial=BlockPos{x=300, y=77, z=7} current=(300.5, 77.0, 7.5) biome=riftstrata:far_rift_void_wastes eventGameTime=16536 liveGameTime=16536 previousGenNotNatural=false
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:rift_hound reason=NATURAL uuid=efc55373-ec52-43db-aff7-eaeab3ceae34 initial=BlockPos{x=299, y=77, z=6} current=(299.5, 77.0, 6.5) biome=riftstrata:far_rift_void_wastes eventGameTime=16536 liveGameTime=16536 previousGenNotNatural=false
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:lost_sentinel reason=NATURAL uuid=b6a9b13f-83ea-43de-97dd-40b19045a37c initial=BlockPos{x=291, y=74, z=-9} current=(291.5, 74.0, -8.5) biome=riftstrata:far_rift_void_wastes eventGameTime=16596 liveGameTime=16596 previousGenNotNatural=false
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:lost_sentinel reason=NATURAL uuid=9f80750a-9b90-43a2-bf86-8a482f107494 initial=BlockPos{x=300, y=79, z=-9} current=(300.5, 79.0, -8.5) biome=riftstrata:far_rift_void_wastes eventGameTime=16622 liveGameTime=16622 previousGenNotNatural=false
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:lost_sentinel reason=NATURAL uuid=9cdab54f-6453-4bf9-9689-051bb9ad21e5 initial=BlockPos{x=301, y=79, z=-8} current=(301.5, 79.0, -7.5) biome=riftstrata:far_rift_void_wastes eventGameTime=16622 liveGameTime=16622 previousGenNotNatural=false
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:rift_hound reason=NATURAL uuid=77b62499-1496-43c0-b837-970400753eb1 initial=BlockPos{x=321, y=73, z=-110} current=(321.5, 73.0, -109.5) biome=riftstrata:far_rift_starlit_woods eventGameTime=16631 liveGameTime=16631 previousGenNotNatural=false
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:rift_hound reason=NATURAL uuid=e0b525fc-4e12-410f-81cc-227d3f6aa249 initial=BlockPos{x=294, y=71, z=-103} current=(294.5, 71.0, -102.5) biome=riftstrata:far_rift_starlit_woods eventGameTime=16686 liveGameTime=16686 previousGenNotNatural=false
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:rift_hound reason=NATURAL uuid=e15a10a6-f535-43e0-ac63-ce12aa5c9ae2 initial=BlockPos{x=298, y=70, z=-100} current=(298.5, 70.0, -99.5) biome=riftstrata:far_rift_starlit_woods eventGameTime=16688 liveGameTime=16688 previousGenNotNatural=false
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:void_eel reason=NATURAL uuid=6fbb34ba-1cac-4ab5-bb71-96b7e3c6d68e initial=BlockPos{x=316, y=79, z=-12} current=(316.5, 79.0, -11.5) biome=riftstrata:far_rift_void_wastes eventGameTime=16731 liveGameTime=16731 previousGenNotNatural=false
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:rift_hound reason=NATURAL uuid=0859c594-13c5-42c2-ac33-d259d4ebb217 initial=BlockPos{x=336, y=73, z=-110} current=(336.5, 73.0, -109.5) biome=riftstrata:far_rift_starlit_woods eventGameTime=16734 liveGameTime=16734 previousGenNotNatural=false
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:rift_hound reason=NATURAL uuid=b14b59f2-a97c-48d2-a0ef-3b8caa0035ff initial=BlockPos{x=288, y=77, z=-20} current=(288.5, 77.0, -19.5) biome=riftstrata:far_rift_void_wastes eventGameTime=16766 liveGameTime=16766 previousGenNotNatural=false
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:rift_hound reason=NATURAL uuid=979aafa7-6213-4e5b-a87f-ea5560215ef9 initial=BlockPos{x=302, y=69, z=-101} current=(302.5, 69.0, -100.5) biome=riftstrata:far_rift_starlit_woods eventGameTime=16777 liveGameTime=16777 previousGenNotNatural=false
+WHALE63_ORDINARY CADENCE gameTime=16800 spawnable=289 globalCategoryCount=4 cap=10 globalBelowCap=true localApprovalNotInferred=true nearbyLoaded={riftstrata:star_deer/persistent=false=3} occupied={AMBIENT=>15, CREATURE=>4, MONSTER=>46}
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:rift_hound reason=NATURAL uuid=6d99be28-e113-4920-9245-1131154e7ec0 initial=BlockPos{x=294, y=74, z=-112} current=(294.5, 74.0, -111.5) biome=riftstrata:far_rift_starlit_woods eventGameTime=16809 liveGameTime=16809 previousGenNotNatural=false
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:lost_sentinel reason=NATURAL uuid=4febf210-6ae6-41f6-b952-46bbe442cc9c initial=BlockPos{x=418, y=69, z=31} current=(418.5, 69.0, 31.5) biome=riftstrata:far_rift_void_wastes eventGameTime=16839 liveGameTime=16839 previousGenNotNatural=false
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:rift_hound reason=NATURAL uuid=8090a5eb-85b2-4832-9ff9-ac55e7b0b90f initial=BlockPos{x=308, y=80, z=0} current=(308.5, 80.0, 0.5) biome=riftstrata:far_rift_void_wastes eventGameTime=16862 liveGameTime=16862 previousGenNotNatural=false
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:lost_sentinel reason=NATURAL uuid=c6e9990e-cd0b-46c4-bb7c-4898f3ebd22c initial=BlockPos{x=306, y=80, z=1} current=(306.5, 80.0, 1.5) biome=riftstrata:far_rift_void_wastes eventGameTime=16862 liveGameTime=16862 previousGenNotNatural=false
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:rift_hound reason=NATURAL uuid=82f68480-332d-432e-9025-e95a448d779d initial=BlockPos{x=309, y=81, z=-6} current=(309.5, 81.0, -5.5) biome=riftstrata:far_rift_void_wastes eventGameTime=16867 liveGameTime=16867 previousGenNotNatural=false
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:lost_sentinel reason=NATURAL uuid=d4bcdca7-d110-4259-9672-16a06ab197ce initial=BlockPos{x=325, y=72, z=-6} current=(325.5, 72.0, -5.5) biome=riftstrata:far_rift_void_wastes eventGameTime=16879 liveGameTime=16879 previousGenNotNatural=false
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:lost_sentinel reason=NATURAL uuid=104fe51c-0730-4cec-bc99-d35e88d4374c initial=BlockPos{x=288, y=77, z=-18} current=(288.5, 77.0, -17.5) biome=riftstrata:far_rift_void_wastes eventGameTime=16886 liveGameTime=16886 previousGenNotNatural=false
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:lost_sentinel reason=NATURAL uuid=97c3f9ab-df84-4866-a4f5-8d97a9e72b0e initial=BlockPos{x=322, y=72, z=-1} current=(322.5, 72.0, -0.5) biome=riftstrata:far_rift_void_wastes eventGameTime=16973 liveGameTime=16973 previousGenNotNatural=false
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:rift_hound reason=NATURAL uuid=17fe0c90-5b6f-4ebc-818e-fedc11607c38 initial=BlockPos{x=296, y=71, z=-102} current=(296.5, 71.0, -101.5) biome=riftstrata:far_rift_starlit_woods eventGameTime=17048 liveGameTime=17048 previousGenNotNatural=false
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:lost_sentinel reason=NATURAL uuid=537faf09-6896-4a1f-ac11-f8d0fdc880dc initial=BlockPos{x=315, y=70, z=15} current=(315.5, 70.0, 15.5) biome=riftstrata:far_rift_void_wastes eventGameTime=17058 liveGameTime=17058 previousGenNotNatural=false
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:lost_sentinel reason=NATURAL uuid=76f66ca7-5761-4c73-9da9-753820054314 initial=BlockPos{x=314, y=70, z=16} current=(314.5, 70.0, 16.5) biome=riftstrata:far_rift_void_wastes eventGameTime=17058 liveGameTime=17058 previousGenNotNatural=false
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:lost_sentinel reason=NATURAL uuid=958c4aec-c945-4fcb-91b4-f41650e90324 initial=BlockPos{x=308, y=79, z=1} current=(308.5, 79.0, 1.5) biome=riftstrata:far_rift_void_wastes eventGameTime=17094 liveGameTime=17094 previousGenNotNatural=false
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:rift_hound reason=NATURAL uuid=9602aebb-02a0-481d-b9e5-7b0838160b4a initial=BlockPos{x=338, y=74, z=-110} current=(338.5, 74.0, -109.5) biome=riftstrata:far_rift_starlit_woods eventGameTime=17140 liveGameTime=17140 previousGenNotNatural=false
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:lost_sentinel reason=NATURAL uuid=094a1250-982b-4fef-943a-edac8822a667 initial=BlockPos{x=294, y=75, z=-8} current=(294.5, 75.0, -7.5) biome=riftstrata:far_rift_void_wastes eventGameTime=17159 liveGameTime=17159 previousGenNotNatural=false
+WHALE63_ORDINARY CADENCE gameTime=17200 spawnable=289 globalCategoryCount=4 cap=10 globalBelowCap=true localApprovalNotInferred=true nearbyLoaded={riftstrata:star_deer/persistent=false=3} occupied={AMBIENT=>15, CREATURE=>4, MONSTER=>55}
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:rift_hound reason=NATURAL uuid=03a0ed90-d570-416d-b0c4-875da34b7c6b initial=BlockPos{x=311, y=81, z=-9} current=(311.5, 81.0, -8.5) biome=riftstrata:far_rift_void_wastes eventGameTime=17213 liveGameTime=17213 previousGenNotNatural=false
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:lost_sentinel reason=NATURAL uuid=db841085-6334-4bdd-8200-75920b81f3b6 initial=BlockPos{x=298, y=78, z=-9} current=(298.5, 78.0, -8.5) biome=riftstrata:far_rift_void_wastes eventGameTime=17247 liveGameTime=17247 previousGenNotNatural=false
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:lost_sentinel reason=NATURAL uuid=180a0008-ab24-462d-a063-e691bd7cf3a4 initial=BlockPos{x=297, y=78, z=-10} current=(297.5, 78.0, -9.5) biome=riftstrata:far_rift_void_wastes eventGameTime=17247 liveGameTime=17247 previousGenNotNatural=false
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:crystal_butterfly reason=NATURAL uuid=7d357ce8-718b-431c-a001-91f781a0c0ee initial=BlockPos{x=307, y=71, z=-103} current=(307.5, 71.0, -102.5) biome=riftstrata:far_rift_starlit_woods eventGameTime=17291 liveGameTime=17291 previousGenNotNatural=false
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:lost_sentinel reason=NATURAL uuid=2ccfe1a1-bd8a-44fb-90b0-10160b9a82b6 initial=BlockPos{x=321, y=70, z=6} current=(321.5, 70.0, 6.5) biome=riftstrata:far_rift_void_wastes eventGameTime=17305 liveGameTime=17305 previousGenNotNatural=false
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:lost_sentinel reason=NATURAL uuid=00175981-a34d-4c5e-a029-55fa7bb64857 initial=BlockPos{x=303, y=75, z=13} current=(303.5, 75.0, 13.5) biome=riftstrata:far_rift_void_wastes eventGameTime=17335 liveGameTime=17335 previousGenNotNatural=false
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:lost_sentinel reason=NATURAL uuid=6536121e-4732-469c-b762-4fd43736a1e3 initial=BlockPos{x=331, y=69, z=-7} current=(331.5, 69.0, -6.5) biome=riftstrata:far_rift_void_wastes eventGameTime=17341 liveGameTime=17341 previousGenNotNatural=false
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:rift_hound reason=NATURAL uuid=0fa8a95a-a8f0-451d-8e44-549ffb1008e4 initial=BlockPos{x=329, y=69, z=-7} current=(329.5, 69.0, -6.5) biome=riftstrata:far_rift_void_wastes eventGameTime=17414 liveGameTime=17414 previousGenNotNatural=false
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:lost_sentinel reason=NATURAL uuid=aa182401-54d3-4045-b2fc-fdc620810549 initial=BlockPos{x=303, y=82, z=-12} current=(303.5, 82.0, -11.5) biome=riftstrata:far_rift_void_wastes eventGameTime=17421 liveGameTime=17421 previousGenNotNatural=false
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:lost_sentinel reason=NATURAL uuid=dc79d488-8bc9-403f-aa3e-f517c1446f2b initial=BlockPos{x=305, y=82, z=-13} current=(305.5, 82.0, -12.5) biome=riftstrata:far_rift_void_wastes eventGameTime=17421 liveGameTime=17421 previousGenNotNatural=false
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:lost_sentinel reason=NATURAL uuid=da3e027e-5efc-4193-81b4-fc471c33e240 initial=BlockPos{x=290, y=78, z=-17} current=(290.5, 78.0, -16.5) biome=riftstrata:far_rift_void_wastes eventGameTime=17446 liveGameTime=17446 previousGenNotNatural=false
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:lost_sentinel reason=NATURAL uuid=26184c52-c04f-412c-b9b8-b79d2ee28b59 initial=BlockPos{x=292, y=78, z=-15} current=(292.5, 78.0, -14.5) biome=riftstrata:far_rift_void_wastes eventGameTime=17446 liveGameTime=17446 previousGenNotNatural=false
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:rift_hound reason=NATURAL uuid=ce15b668-c34e-489b-97ad-d44a1a233a5e initial=BlockPos{x=318, y=73, z=-109} current=(318.5, 73.0, -108.5) biome=riftstrata:far_rift_starlit_woods eventGameTime=17535 liveGameTime=17535 previousGenNotNatural=false
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:rift_hound reason=NATURAL uuid=b4b263c1-53ac-45b3-be27-6388d0174bb8 initial=BlockPos{x=328, y=74, z=-109} current=(328.5, 74.0, -108.5) biome=riftstrata:far_rift_starlit_woods eventGameTime=17551 liveGameTime=17551 previousGenNotNatural=false
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:rift_hound reason=NATURAL uuid=93537779-02cd-43d9-b32a-3173e8a60819 initial=BlockPos{x=303, y=81, z=-4} current=(303.5, 81.0, -3.5) biome=riftstrata:far_rift_void_wastes eventGameTime=17559 liveGameTime=17559 previousGenNotNatural=false
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:rift_hound reason=NATURAL uuid=981ba697-e333-4091-8877-a40ab6951afb initial=BlockPos{x=307, y=81, z=-6} current=(307.5, 81.0, -5.5) biome=riftstrata:far_rift_void_wastes eventGameTime=17559 liveGameTime=17559 previousGenNotNatural=false
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:lost_sentinel reason=NATURAL uuid=21ce9d9d-ab47-4141-8418-1055653beae4 initial=BlockPos{x=307, y=78, z=6} current=(307.5, 78.0, 6.5) biome=riftstrata:far_rift_void_wastes eventGameTime=17562 liveGameTime=17562 previousGenNotNatural=false
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:lost_sentinel reason=NATURAL uuid=f54eb49a-e3f5-49d4-a033-cdf481c63d9f initial=BlockPos{x=298, y=79, z=-11} current=(298.5, 79.0, -10.5) biome=riftstrata:far_rift_void_wastes eventGameTime=17591 liveGameTime=17591 previousGenNotNatural=false
+WHALE63_ORDINARY CADENCE gameTime=17600 spawnable=289 globalCategoryCount=4 cap=10 globalBelowCap=true localApprovalNotInferred=true nearbyLoaded={riftstrata:star_deer/persistent=false=3} occupied={AMBIENT=>15, CREATURE=>4, MONSTER=>55}
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:lost_sentinel reason=NATURAL uuid=314118b1-32eb-4f31-98c6-692458946672 initial=BlockPos{x=301, y=75, z=12} current=(301.5, 75.0, 12.5) biome=riftstrata:far_rift_void_wastes eventGameTime=17613 liveGameTime=17613 previousGenNotNatural=false
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:lost_sentinel reason=NATURAL uuid=3a29fc24-816f-48c7-875c-608a18660c45 initial=BlockPos{x=301, y=77, z=9} current=(301.5, 77.0, 9.5) biome=riftstrata:far_rift_void_wastes eventGameTime=17620 liveGameTime=17620 previousGenNotNatural=false
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:rift_hound reason=NATURAL uuid=920c12de-db75-4ebd-8254-885f26413c27 initial=BlockPos{x=294, y=71, z=-102} current=(294.5, 71.0, -101.5) biome=riftstrata:far_rift_starlit_woods eventGameTime=17643 liveGameTime=17643 previousGenNotNatural=false
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:rift_hound reason=NATURAL uuid=1cf1c426-4013-43e8-8eb6-dfd3444883b9 initial=BlockPos{x=306, y=81, z=-6} current=(306.5, 81.0, -5.5) biome=riftstrata:far_rift_void_wastes eventGameTime=17645 liveGameTime=17645 previousGenNotNatural=false
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:void_eel reason=NATURAL uuid=cd8265a4-5aa6-490e-9ac8-d9b138f0433a initial=BlockPos{x=303, y=81, z=-6} current=(303.5, 81.0, -5.5) biome=riftstrata:far_rift_void_wastes eventGameTime=17645 liveGameTime=17645 previousGenNotNatural=false
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:lost_sentinel reason=NATURAL uuid=406c3f7d-9f39-4527-9cdd-aa6d6c58a2fc initial=BlockPos{x=303, y=79, z=5} current=(303.5, 79.0, 5.5) biome=riftstrata:far_rift_void_wastes eventGameTime=17708 liveGameTime=17708 previousGenNotNatural=false
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:rift_hound reason=NATURAL uuid=8e44385a-f192-4a76-b1b6-96b2185cb063 initial=BlockPos{x=297, y=71, z=-103} current=(297.5, 71.0, -102.5) biome=riftstrata:far_rift_starlit_woods eventGameTime=17736 liveGameTime=17736 previousGenNotNatural=false
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:rift_hound reason=NATURAL uuid=09d006e8-52f2-4cfa-ba7f-a9b00dabc288 initial=BlockPos{x=289, y=73, z=-98} current=(289.5, 73.0, -97.5) biome=riftstrata:far_rift_starlit_woods eventGameTime=17817 liveGameTime=17817 previousGenNotNatural=false
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:rift_hound reason=NATURAL uuid=59c89b7b-e809-42f5-86be-aca0809c606c initial=BlockPos{x=299, y=70, z=-100} current=(299.5, 70.0, -99.5) biome=riftstrata:far_rift_starlit_woods eventGameTime=17890 liveGameTime=17890 previousGenNotNatural=false
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:lost_sentinel reason=NATURAL uuid=13099d11-53ea-4e7d-ad12-9acdaa4ce217 initial=BlockPos{x=312, y=77, z=2} current=(312.5, 77.0, 2.5) biome=riftstrata:far_rift_void_wastes eventGameTime=17893 liveGameTime=17893 previousGenNotNatural=false
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:lost_sentinel reason=NATURAL uuid=f7ab09fa-08f5-4ee4-82c7-e7653caa1184 initial=BlockPos{x=288, y=74, z=-12} current=(288.5, 74.0, -11.5) biome=riftstrata:far_rift_void_wastes eventGameTime=17898 liveGameTime=17898 previousGenNotNatural=false
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:lost_sentinel reason=NATURAL uuid=06ce5d1d-e24b-4bab-8818-bdaa734b229e initial=BlockPos{x=299, y=81, z=-15} current=(299.5, 81.0, -14.5) biome=riftstrata:far_rift_void_wastes eventGameTime=17908 liveGameTime=17908 previousGenNotNatural=false
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:rift_hound reason=NATURAL uuid=771743dc-0042-44a4-aaac-776722182c50 initial=BlockPos{x=300, y=81, z=-13} current=(300.5, 81.0, -12.5) biome=riftstrata:far_rift_void_wastes eventGameTime=17908 liveGameTime=17908 previousGenNotNatural=false
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:rift_hound reason=NATURAL uuid=dc1cfa08-7ce5-42eb-b1bc-bd5517613c9d initial=BlockPos{x=320, y=74, z=-107} current=(320.5, 74.0, -106.5) biome=riftstrata:far_rift_starlit_woods eventGameTime=17916 liveGameTime=17916 previousGenNotNatural=false
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:rift_hound reason=NATURAL uuid=a488e556-b8ff-4a09-a0a2-2fe7d817a752 initial=BlockPos{x=304, y=83, z=-14} current=(304.5, 83.0, -13.5) biome=riftstrata:far_rift_void_wastes eventGameTime=17938 liveGameTime=17938 previousGenNotNatural=false
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:lost_sentinel reason=NATURAL uuid=1001b208-ea85-4aed-8c04-1ba231c74621 initial=BlockPos{x=309, y=76, z=10} current=(309.5, 76.0, 10.5) biome=riftstrata:far_rift_void_wastes eventGameTime=17973 liveGameTime=17973 previousGenNotNatural=false
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:lost_sentinel reason=NATURAL uuid=f4929db6-6321-4623-867a-c3b2183e4fff initial=BlockPos{x=305, y=81, z=-7} current=(305.5, 81.0, -6.5) biome=riftstrata:far_rift_void_wastes eventGameTime=17976 liveGameTime=17976 previousGenNotNatural=false
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:void_eel reason=NATURAL uuid=e55b1021-82db-4b03-9bc2-b893e05c4e99 initial=BlockPos{x=303, y=81, z=-2} current=(303.5, 81.0, -1.5) biome=riftstrata:far_rift_void_wastes eventGameTime=17976 liveGameTime=17976 previousGenNotNatural=false
+WHALE63_ORDINARY WHALE_PLACEMENT_CHECK gameTime=18000 pos=MutableBlockPos{x=371, y=73, z=-14} default=true result=DEFAULT
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:floating_whale reason=NATURAL uuid=3096f679-9546-4241-9a64-23dec3228986 initial=BlockPos{x=371, y=73, z=-14} current=(371.51438753463884, 73.01156458925362, -13.489987052261634) biome=riftstrata:far_rift_sky_isles eventGameTime=18000 liveGameTime=18000 previousGenNotNatural=false
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:star_deer reason=NATURAL uuid=f757ddd5-f77b-4800-9a37-a650613ba8f9 initial=BlockPos{x=372, y=73, z=-17} current=(372.5, 73.0, -16.5) biome=riftstrata:far_rift_sky_isles eventGameTime=18000 liveGameTime=18000 previousGenNotNatural=false
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:star_deer reason=NATURAL uuid=d9636f1c-5f8d-4f83-8d11-566becb48c3c initial=BlockPos{x=373, y=73, z=-13} current=(373.5, 73.0, -12.5) biome=riftstrata:far_rift_sky_isles eventGameTime=18000 liveGameTime=18000 previousGenNotNatural=false
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:star_deer reason=NATURAL uuid=a0180846-f371-4f3c-b120-af814121b4ad initial=BlockPos{x=317, y=76, z=-32} current=(317.5, 76.0, -31.5) biome=riftstrata:far_rift_sky_isles eventGameTime=18000 liveGameTime=18000 previousGenNotNatural=false
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:star_deer reason=NATURAL uuid=6bfdf850-6e19-4c17-add3-814862532670 initial=BlockPos{x=317, y=76, z=-30} current=(317.5, 76.0, -29.5) biome=riftstrata:far_rift_sky_isles eventGameTime=18000 liveGameTime=18000 previousGenNotNatural=false
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:star_deer reason=NATURAL uuid=b98af69d-b648-4b76-8cfc-66bbd0137bc1 initial=BlockPos{x=288, y=73, z=-67} current=(288.5, 73.0, -66.5) biome=riftstrata:far_rift_sky_isles eventGameTime=18000 liveGameTime=18000 previousGenNotNatural=false
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:star_deer reason=NATURAL uuid=7de66d01-4377-4d7e-9838-f4d2b688f9f8 initial=BlockPos{x=294, y=73, z=-69} current=(294.5, 73.0, -68.5) biome=riftstrata:far_rift_sky_isles eventGameTime=18000 liveGameTime=18000 previousGenNotNatural=false
+WHALE63_ORDINARY CADENCE gameTime=18000 spawnable=289 globalCategoryCount=11 cap=10 globalBelowCap=false localApprovalNotInferred=true nearbyLoaded={riftstrata:floating_whale/persistent=false=1, riftstrata:star_deer/persistent=false=9} occupied={AMBIENT=>15, CREATURE=>11, MONSTER=>63}
+WHALE63_ORDINARY CRUISE uuid=3096f679-9546-4241-9a64-23dec3228986 pos=(371.51438753463884, 73.01156458925362, -13.489987052261634) velocity=(0.013092656898673236, 0.01133329768912312, 0.009111782704513065) grounded=false hasTarget=false collides=false
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:rift_hound reason=NATURAL uuid=a7722821-5b17-42a2-88bc-694ed1b31b97 initial=BlockPos{x=318, y=74, z=-106} current=(318.5, 74.0, -105.5) biome=riftstrata:far_rift_starlit_woods eventGameTime=18028 liveGameTime=18028 previousGenNotNatural=false
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:rift_hound reason=NATURAL uuid=5e5e8956-60b0-4371-81dc-f7bc3a8914ee initial=BlockPos{x=294, y=71, z=-104} current=(294.5, 71.0, -103.5) biome=riftstrata:far_rift_starlit_woods eventGameTime=18046 liveGameTime=18046 previousGenNotNatural=false
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:lost_sentinel reason=NATURAL uuid=44d34b5c-f11e-4d22-aef4-1ca3a90be17f initial=BlockPos{x=297, y=76, z=-1} current=(297.5, 76.0, -0.5) biome=riftstrata:far_rift_void_wastes eventGameTime=18076 liveGameTime=18076 previousGenNotNatural=false
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:lost_sentinel reason=NATURAL uuid=8f904cb0-d39b-4d56-94aa-9779deedf51c initial=BlockPos{x=314, y=80, z=-11} current=(314.5, 80.0, -10.5) biome=riftstrata:far_rift_void_wastes eventGameTime=18081 liveGameTime=18081 previousGenNotNatural=false
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:rift_hound reason=NATURAL uuid=92484fdd-2503-455a-a3b3-dc2a679fdb87 initial=BlockPos{x=328, y=74, z=-108} current=(328.5, 74.0, -107.5) biome=riftstrata:far_rift_starlit_woods eventGameTime=18082 liveGameTime=18082 previousGenNotNatural=false
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:lost_sentinel reason=NATURAL uuid=3819da45-4688-424c-ae84-7f3e702804cb initial=BlockPos{x=306, y=70, z=19} current=(306.5, 70.0, 19.5) biome=riftstrata:far_rift_void_wastes eventGameTime=18104 liveGameTime=18104 previousGenNotNatural=false
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:lost_sentinel reason=NATURAL uuid=b143ada2-cc1d-46a1-8219-9ae4c1c89651 initial=BlockPos{x=297, y=73, z=13} current=(297.5, 73.0, 13.5) biome=riftstrata:far_rift_void_wastes eventGameTime=18112 liveGameTime=18112 previousGenNotNatural=false
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:lost_sentinel reason=NATURAL uuid=de0c2af3-6afb-43f2-8632-fbe4952ad5cd initial=BlockPos{x=297, y=73, z=14} current=(297.5, 73.0, 14.5) biome=riftstrata:far_rift_void_wastes eventGameTime=18112 liveGameTime=18112 previousGenNotNatural=false
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:lost_sentinel reason=NATURAL uuid=5ae40a13-b0a7-46ca-9a00-0f0bb2f75108 initial=BlockPos{x=317, y=76, z=-5} current=(317.5, 76.0, -4.5) biome=riftstrata:far_rift_void_wastes eventGameTime=18245 liveGameTime=18245 previousGenNotNatural=false
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:rift_hound reason=NATURAL uuid=8983edd2-5b42-4911-a4cc-f97918e573bc initial=BlockPos{x=291, y=70, z=-103} current=(291.5, 70.0, -102.5) biome=riftstrata:far_rift_starlit_woods eventGameTime=18258 liveGameTime=18258 previousGenNotNatural=false
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:lost_sentinel reason=NATURAL uuid=6d244d92-6243-4e10-a682-b5c046bcc507 initial=BlockPos{x=428, y=70, z=1} current=(428.5, 70.0, 1.5) biome=riftstrata:far_rift_void_wastes eventGameTime=18291 liveGameTime=18291 previousGenNotNatural=false
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:lost_sentinel reason=NATURAL uuid=bd1bbe0b-b5e7-4b0b-931e-000292c26e1c initial=BlockPos{x=298, y=72, z=15} current=(298.5, 72.0, 15.5) biome=riftstrata:far_rift_void_wastes eventGameTime=18313 liveGameTime=18313 previousGenNotNatural=false
+WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:lost_sentinel reason=NATURAL uuid=b4035ed6-f45c-4109-a0d6-159fc2b8df50 initial=BlockPos{x=311, y=80, z=-4} current=(311.5, 80.0, -3.5) biome=riftstrata:far_rift_void_wastes eventGameTime=18322 liveGameTime=18322 previousGenNotNatural=false
+WHALE63_ORDINARY SUMMARY reason=prespecified-window-complete observedTicks=4800 creatureCadences=12 globalCapAvailable=9 globalCapSaturated=3 checks={riftstrata:crystal_butterfly=23, riftstrata:floating_whale=1, riftstrata:lost_sentinel=77, riftstrata:rift_hound=274, riftstrata:star_deer=6, riftstrata:void_eel=52} finalized={riftstrata:crystal_butterfly/NATURAL=23, riftstrata:floating_whale/NATURAL=1, riftstrata:lost_sentinel/NATURAL=76, riftstrata:rift_hound/NATURAL=74, riftstrata:star_deer/NATURAL=6, riftstrata:void_eel/NATURAL=6} genuineNewJoins={riftstrata:crystal_butterfly/NATURAL=23, riftstrata:floating_whale/NATURAL=1, riftstrata:lost_sentinel/NATURAL=76, riftstrata:rift_hound/NATURAL=74, riftstrata:star_deer/NATURAL=6, riftstrata:void_eel/NATURAL=6} forced=0
+WHALE63_ORDINARY COMPLETE_FOR_STOP
+[06:44:27] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping the server
+[06:44:27] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[06:44:27] [Server thread/INFO] [minecraft/MinecraftServer]: Saving players
+[06:44:27] [Server thread/INFO] [minecraft/MinecraftServer]: Saving worlds
+[06:44:29] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Wild275Synthetic]'/minecraft:overworld
+[06:44:37] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Wild275Synthetic]'/riftstrata:far_rift
+[06:44:37] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Wild275Synthetic]'/minecraft:the_end
+[06:44:37] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Wild275Synthetic]'/minecraft:the_nether
+[06:44:37] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (Whale63Synthetic): All chunks are saved
+[06:44:37] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (far_rift): All chunks are saved
+[06:44:37] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[06:44:37] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[06:44:37] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved

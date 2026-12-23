@@ -1,0 +1,66 @@
+{
+  "files": {
+    "dimensions/riftstrata/far_rift/data/chunks.dat": {
+      "compressed_original_sha": "ead8a990cbc46af3156d1b64f62837a50991581e108a4da5562ba55b4881314f",
+      "compressed_only_copy_sha": "5a8af11bbb10aa8bc32b7e5983ce3da027393643eaa6ecfac1d9ee202a39a029",
+      "raw_original_sha": "c0b56ef3e2fd247f8497d181e5d031aa227f0fb27eb884f06eb036e8b2670c29",
+      "raw_only_copy_sha": "e69aba4e3cd6f64a0d3e891fc95519bf5cd3c72cdb84827e0adaabd80f094995",
+      "raw_lengths": [
+        331,
+        43
+      ]
+    },
+    "level.dat": {
+      "compressed_original_sha": "2a66de3f3bec9497d94ef8412aa88864970a01ff202fb8f9a1671ce04f462a57",
+      "compressed_only_copy_sha": "a964b9266fbdc5f4262d56ccde9b6c566d392228da642140cb795db50a42c84c",
+      "raw_original_sha": "4997ef94e6904d7eba414b8c45224055a2cd1cf7c5a0b9714acd157941ae17ea",
+      "raw_only_copy_sha": "79b83af85d5423026e548546ebbd4d03fee70fc7599b58188d73ba728fa294ae",
+      "raw_lengths": [
+        197337,
+        197336
+      ]
+    }
+  },
+  "unchanged_other_members": 91,
+  "historical_forced_ticket_longs": [
+    -34359738354,
+    -17179869170,
+    -34359738358,
+    -12884901874,
+    -30064771063,
+    -12884901879,
+    -21474836469,
+    -17179869172,
+    -30064771062,
+    -12884901877,
+    -21474836468,
+    -17179869171,
+    -30064771061,
+    -25769803764,
+    -34359738355,
+    -25769803763,
+    -34359738359,
+    -21474836466,
+    -25769803762,
+    -17179869175,
+    -30064771058,
+    -21474836470,
+    -25769803765,
+    -25769803767,
+    -25769803766,
+    -17179869174,
+    -30064771060,
+    -12884901878,
+    -34359738356,
+    -34359738357,
+    -12884901876,
+    -17179869173,
+    -21474836467,
+    -30064771059,
+    -12884901875,
+    -21474836471
+  ],
+  "forced_after": [],
+  "clock_rule": "doDaylightCycle false \u2192 true only; saved Time/DayTime untouched",
+  "existing_entities_and_terrain_unchanged": true
+}

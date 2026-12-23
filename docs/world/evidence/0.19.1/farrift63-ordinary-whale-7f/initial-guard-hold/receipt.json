@@ -1,0 +1,12 @@
+{
+  "prod_sha": "7f941ac9f1a79910f5a7f04822ba8858ac601f226b0353c4cf74e17bd60aaa28",
+  "fixture_sha": "817c1543216d0db3d73efa82ff72ae1fc676c82dda46c4d297a18820c818da51",
+  "raw_sha": "97f2d729908f2ebbbfa7c5e5ad2b4c19087bae331f3695b0feca42be58746cd0",
+  "source_unchanged": true,
+  "java_exit": 0,
+  "stop": [],
+  "all_dimensions_saved": true,
+  "summary": [],
+  "birth": [],
+  "classification": "HOLD-execution"
+}

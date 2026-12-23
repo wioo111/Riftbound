@@ -1,0 +1,14 @@
+{
+  "tag": "7f941a",
+  "jar": "/workspace/scratch/8b668d397669/qa-integrated-20261223/offline-f9425a10-full/riftstrata-0.19.1-candidate-complete.jar",
+  "sha": "7f941ac9f1a79910f5a7f04822ba8858ac601f226b0353c4cf74e17bd60aaa28",
+  "mapped": "bab2aaec6fd3f3434bc05f0a57fd5615a48b1e1b80dcb3be746fe46a5f585322",
+  "comparison": {
+    "reference_sha256": "b8a8af496813d41cbafeb87b3e4330a74abb2bc1f49d2d9c9af87ffafbbedcbb",
+    "changed_members": [
+      "dev/riftstrata/world/wayfinding/Wayfinding.class"
+    ],
+    "fauna_and_far_rift_scope_entries_identical": 121
+  },
+  "fauna_and_far_rift_scope_entries_identical": 121
+}

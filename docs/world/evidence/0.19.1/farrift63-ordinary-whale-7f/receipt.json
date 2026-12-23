@@ -1,0 +1,19 @@
+{
+  "prod_sha": "7f941ac9f1a79910f5a7f04822ba8858ac601f226b0353c4cf74e17bd60aaa28",
+  "fixture_sha": "817c1543216d0db3d73efa82ff72ae1fc676c82dda46c4d297a18820c818da51",
+  "raw_sha": "54d1f88c042e74889a87347210fa9582bc5fe89e15bbe1dc587e3bde08bdc3b2",
+  "source_unchanged": true,
+  "normalization_sha": "82068faad28045e62ce0daa2edb7e9555f2d998e7739036ef410f8383a102068",
+  "java_exit": 0,
+  "stop": [
+    "observed-terminal"
+  ],
+  "all_dimensions_saved": true,
+  "summary": [
+    "WHALE63_ORDINARY SUMMARY reason=prespecified-window-complete observedTicks=4800 creatureCadences=12 globalCapAvailable=9 globalCapSaturated=3 checks={riftstrata:crystal_butterfly=23, riftstrata:floating_whale=1, riftstrata:lost_sentinel=77, riftstrata:rift_hound=274, riftstrata:star_deer=6, riftstrata:void_eel=52} finalized={riftstrata:crystal_butterfly/NATURAL=23, riftstrata:floating_whale/NATURAL=1, riftstrata:lost_sentinel/NATURAL=76, riftstrata:rift_hound/NATURAL=74, riftstrata:star_deer/NATURAL=6, riftstrata:void_eel/NATURAL=6} genuineNewJoins={riftstrata:crystal_butterfly/NATURAL=23, riftstrata:floating_whale/NATURAL=1, riftstrata:lost_sentinel/NATURAL=76, riftstrata:rift_hound/NATURAL=74, riftstrata:star_deer/NATURAL=6, riftstrata:void_eel/NATURAL=6} forced=0\n"
+  ],
+  "birth": [
+    "WHALE63_ORDINARY MATCHED_NATIVE_JOIN id=riftstrata:floating_whale reason=NATURAL uuid=3096f679-9546-4241-9a64-23dec3228986 initial=BlockPos{x=371, y=73, z=-14} current=(371.51438753463884, 73.01156458925362, -13.489987052261634) biome=riftstrata:far_rift_sky_isles eventGameTime=18000 liveGameTime=18000 previousGenNotNatural=false\n"
+  ],
+  "classification": "PASS-observed-ordinary-whale"
+}

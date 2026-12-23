@@ -1,0 +1,352 @@
+{
+  "prod": "7f941ac9f1a79910f5a7f04822ba8858ac601f226b0353c4cf74e17bd60aaa28",
+  "mapped": "bab2aaec6fd3f3434bc05f0a57fd5615a48b1e1b80dcb3be746fe46a5f585322",
+  "scope_entries_identical": 121,
+  "ordinary_donor_tree": [
+    93,
+    "7510ae5adb75b7d1ddbb2bf0738bf976939f15da380da3885c26b7e1ba8cf731"
+  ],
+  "ordinary_donor_native_log_sha": "82509401f9e9b72a2757080780d9ddbf174a1004077e6eb9ee82ae2ba760e37e",
+  "cold_window": {
+    "full": 180,
+    "strict_dry_wide_ground": 155,
+    "eligible_chunks": 30,
+    "sample_sites": [
+      [
+        278,
+        71,
+        -82
+      ],
+      [
+        282,
+        72,
+        -86
+      ],
+      [
+        282,
+        71,
+        -82
+      ],
+      [
+        286,
+        71,
+        -86
+      ],
+      [
+        278,
+        72,
+        -58
+      ],
+      [
+        278,
+        73,
+        -54
+      ],
+      [
+        278,
+        74,
+        -50
+      ],
+      [
+        282,
+        74,
+        -54
+      ]
+    ],
+    "saved_near_passives": {
+      "riftstrata:star_deer": 4,
+      "riftstrata:rock_shell": 2
+    },
+    "saved_whale": []
+  },
+  "historical": {
+    "court_guard": {
+      "ordinary": [
+        "ced9d601-5191-45d0-892c-d5a46b6ef714",
+        "b2a3e3bd-c8b4-4b41-8afd-2980ec2486ba",
+        "ec0e7ccd-7c7a-4c2e-be57-59d321fcd67f",
+        "e110f7fe-c12a-417b-9432-f3aee8217bf9"
+      ],
+      "controlled": [],
+      "chunk_generation": [],
+      "weight": 3,
+      "count": [
+        1,
+        1
+      ],
+      "biomes": [
+        "riftstrata:far_rift_shattered_court"
+      ]
+    },
+    "crystal_butterfly": {
+      "ordinary": [
+        "de822517-d982-4f83-8035-f10b9295c16a",
+        "909d086d-5602-4106-82e1-d3f1b7739021",
+        "8e62ba65-2f00-4858-a504-2c42363890df",
+        "a09cc3ae-39fc-4ce9-aa3b-a87c584ff829",
+        "efdf01de-6068-4379-a6c7-19944c25b8a9",
+        "9ca07c47-fe81-441c-a3ae-e606a22965d3",
+        "3a8e3a1c-7349-46e5-92b6-7612aa0e3230",
+        "065f10fe-3233-4f2e-b57d-2e2181820a0a",
+        "aaf48b0d-5e86-4779-b39e-9422a446b68d",
+        "d053b22d-ca94-49a8-8844-cc3b2641a7f9",
+        "69e497fe-318f-4b4c-886b-e75e52cfedd1",
+        "5ee0b1e3-be3e-4160-94e8-e155c4f02c80",
+        "115e6d8d-23f9-4173-acd6-29ac3f1d7207",
+        "4c80d6e0-9bdd-43a8-9c30-277caa5e73ef",
+        "1741f83f-9bb1-4fe2-8fff-4a8a5cf94e87",
+        "13e35dbe-5aa4-48ee-bd47-cda34192f1f9",
+        "77dd29e4-a4ac-40a0-a3cc-b4f519f8cce8",
+        "bb726658-694d-450d-9b35-08deab48b388",
+        "f1260e8c-e8a3-416b-9e12-e0344c3e9674",
+        "c714d5c7-ee84-4478-a94f-57c873955fc0",
+        "751d02ae-780d-41cb-af23-5c3d5ce2127f",
+        "9c26bdf8-7337-4cc7-a0fb-5a61c880e009",
+        "03b353f6-7bb5-43ea-8bc4-5fae5f873da6",
+        "f6e0dd36-c302-4534-b21b-3d95fca307ff",
+        "b0e5ae9c-dedf-4710-aa02-e6ad41570043",
+        "21b3849b-7bce-42dc-b896-a47be719ab20",
+        "5a014d08-6648-4d65-b2dc-ee7fa9d0f8de",
+        "8b6fe427-b4d5-4409-a96a-026799951bd6",
+        "94199cfa-bd78-4b5c-8888-6d818bd63991",
+        "9080b9f0-7cb9-436b-9141-0441a0d5ff05",
+        "4bcd4e89-96b8-4c84-b871-7710a78ac03e",
+        "1aa94abb-b585-4c1b-a6f4-293864f7db5b",
+        "82103e6a-7e2f-4a54-bebb-4a7b31b922e3",
+        "f9607029-7638-4f98-970f-4347c5711a0f",
+        "ccfba3f2-68f7-40bc-84c7-31f979df0ebd",
+        "9eb00621-4a2d-4231-b1ee-32e8b37cbda7"
+      ],
+      "controlled": [],
+      "chunk_generation": [],
+      "weight": 7,
+      "count": [
+        1,
+        2
+      ],
+      "biomes": [
+        "riftstrata:far_rift_starlit_woods",
+        "riftstrata:far_rift_shattered_court"
+      ]
+    },
+    "floating_whale": {
+      "ordinary": [],
+      "controlled": [
+        "186fd4b3-1fa6-4fef-bc4b-ec4e6104ea0f",
+        "67e72e5a-e622-4555-9c1b-bc729af82869"
+      ],
+      "chunk_generation": [],
+      "weight": 2,
+      "count": [
+        1,
+        1
+      ],
+      "biomes": [
+        "riftstrata:far_rift_sky_isles"
+      ]
+    },
+    "lost_sentinel": {
+      "ordinary": [
+        "f37c0670-5662-43ef-b562-f0df8042fcb6",
+        "c1d20cf9-9e33-4bb9-90ee-5d74e75e40c5",
+        "fbc2416d-7ffe-4bd4-ab6e-4a6663e82cb5",
+        "45b52bbb-3c6e-4948-b0a0-2f9dbb7e9d65",
+        "b78508f6-eba3-451e-a1da-0457858d2d3f",
+        "a7dde043-f4aa-4cae-9525-df44adfc5409",
+        "7404288d-f45f-464b-8d91-f12f1b81a38f",
+        "2c8d6f66-6a5b-43ab-a413-de29896a73d8",
+        "a85b4429-0d01-4cc4-b0cf-16c81f956d04",
+        "739be463-5905-4ac1-9c4e-42f000682b8d",
+        "58c6cc07-77a8-48c3-bbbc-f80bd763b1fd",
+        "b2efd93c-c8f7-43c4-9529-adaa7fc68467",
+        "51114d5f-1669-4a14-8df6-3a7445f57af5",
+        "3eb1adcf-6e85-481b-97db-93ad07c1b38d"
+      ],
+      "controlled": [],
+      "chunk_generation": [],
+      "weight": 6,
+      "count": [
+        1,
+        1
+      ],
+      "biomes": [
+        "riftstrata:far_rift_shattered_court",
+        "riftstrata:far_rift_void_wastes"
+      ]
+    },
+    "rift_hound": {
+      "ordinary": [
+        "a5f4891f-306b-4fc4-b3a9-75b815c3787b",
+        "2f76c7bd-71ce-4dd4-b5dd-e3c69631d2a0",
+        "53172cd1-8353-47c3-90f9-98d88ed573a8",
+        "ef5e0be7-f49e-40be-9c14-50d95d051182",
+        "2c5d7538-e45a-402c-9248-976998633c92",
+        "f40fbd3c-51f4-4a62-888a-d83800ef5d90",
+        "0f300b6d-827e-4a39-8f76-056164644805",
+        "4515e23e-5afa-4571-a1dc-ba4ebb403a06",
+        "09cd373a-33eb-449a-a023-cb2d9f90e660",
+        "5e353e58-bed3-4705-a561-06c6328aefae",
+        "176a2523-f122-41fe-8dfe-138c943d616a",
+        "0e8adb43-8086-4dc1-ba1b-37e9a27226c2",
+        "e05caa3e-4697-4ca7-943b-f40b917fe9ff",
+        "5060e1c7-97c1-4f67-b8c9-5bffdb4988cf",
+        "b7513fff-a18e-438a-928a-b88c3ba458de",
+        "abb62d61-b9bf-4631-9b2d-6d0087b015dc",
+        "bf1fd70d-49b3-4d4c-90a8-4d510ad85f5f",
+        "9c85a227-8ac0-4268-a690-47e7af7113aa",
+        "5395d02d-eb2b-4101-be37-46faf3a7e48e",
+        "d3e63f48-1e25-4eb9-b67d-aa3bcc898dbe",
+        "568ae1e8-f665-44dc-9278-d0603808be61",
+        "522a3a0e-20a1-4f60-8a1d-271a8e26157d",
+        "05acac37-7b83-410e-babd-bd5a35bbf7bc",
+        "c2855aae-2ae6-423e-adf5-d1e123c4fdca",
+        "e586fa17-6d58-43b6-aa9c-9ed5b8afe799",
+        "443cf6e1-b126-4fbc-88a4-21a6d61f21a1",
+        "1378199a-d9bf-4dc8-85f5-3cb4f14cabdf",
+        "cfb6389f-48aa-4a4a-92b6-f59978f551b4",
+        "1a90e7f7-059d-490d-ad9a-2b75b1bea6d9",
+        "e70a61fd-02ed-4473-8801-1ff9058ca016",
+        "c48da08e-5614-4c36-91de-839dc694813d",
+        "815908c8-93d3-4061-a4f0-e2306b843646",
+        "814b20c5-d3f4-42c3-8ca1-dea7eef47dde",
+        "09009592-5c6e-4a3b-9cf5-02b3b123182c",
+        "853550ab-87d4-4e68-982f-4b6114d1f2ea",
+        "246893b7-43c5-4513-acde-f356c2235847",
+        "a849c12f-c34c-46c2-b145-21342a7017e4",
+        "8c364a0b-24de-4707-8768-fa21cd73f7d7",
+        "9a11681c-5817-47fe-86c4-1ef0a44de44d",
+        "9bf139c1-7290-4058-8c09-90594e768a52",
+        "aa8f3a34-45f7-412e-8d74-0f84365848fb",
+        "d222e238-dd7f-4914-9ce2-1bd6406a2fbe",
+        "83de4169-578d-4cf4-8d94-f61d9efbb3d1",
+        "75388d01-2e29-4e46-8bfc-4aa7d4f9ca02",
+        "17a9599f-9654-4481-96d3-50d47defa46b",
+        "726413a2-2047-4d37-808b-b96ecb1a461b",
+        "67854090-be0c-4c97-a6a3-2e7bbf574224",
+        "ac675981-044c-4ac2-a2d9-060db7540f7b",
+        "130cdbc0-442b-4c32-a07a-95fa7789ce7d",
+        "21141ce5-271d-46c3-bb33-9b199dd15547",
+        "85113f5d-c522-4d92-a079-af8a6340e560",
+        "b898f336-8efa-476e-a23a-c842bbb8b912",
+        "ac42bb77-9be4-4957-b3f5-76263cf21f07",
+        "da403504-5bf2-42aa-bf8d-f488e80ad597",
+        "54c16e82-433b-41c9-bb93-a6ed604163b8",
+        "be18bbc3-b3d2-4df8-8776-31d07f7ffe0e",
+        "424663a9-cc52-46b1-8213-75def81f2291",
+        "998c68bd-9175-4e50-a90b-9e86d4a935a1",
+        "ffe6c985-9865-49cc-aac8-60da884b1e3d",
+        "2188b48b-c9b9-4578-a50e-babcdc417ca9",
+        "1af1491e-c529-4bb0-a52c-56c97babccb3",
+        "178c42ae-9af8-4eef-a396-aeab6170e0f7",
+        "d9712f71-c03f-4492-96ac-2424e33963ca",
+        "6332064d-41d4-4388-8324-0b1afbf6a0ba",
+        "d3f97f83-86bc-45b0-90b4-d5a0d41099d8",
+        "d933566c-919d-44fe-8c1b-214ad763db26",
+        "51d0d754-12e8-4a29-8e4c-d687b5a6e39b",
+        "e2211974-c631-4090-907c-d4b312fef66a",
+        "09a193df-325c-483c-a513-1b5d4dfc6049",
+        "74204bdb-ce5e-4608-b4af-a1b3e44e3d7b"
+      ],
+      "controlled": [],
+      "chunk_generation": [],
+      "weight": 7,
+      "count": [
+        1,
+        2
+      ],
+      "biomes": [
+        "riftstrata:far_rift_void_wastes",
+        "riftstrata:far_rift_starlit_woods"
+      ]
+    },
+    "rock_shell": {
+      "ordinary": [],
+      "controlled": [
+        "268445c4-1eb1-4ecd-8031-38872639e518",
+        "ece1c781-7b21-405c-aa7e-8e3730f88344",
+        "5b09c2e0-a9bc-41aa-b877-426b03bc0af4",
+        "ccf65d23-b13c-4d2f-a999-53361212075a"
+      ],
+      "chunk_generation": [
+        "cc89f3a6-ae3d-47df-a4ce-734490f83edc",
+        "90df8191-5459-4ec3-b8c9-73ec1d615826",
+        "4f90d372-2d27-473e-8734-e0c0967797c2",
+        "ac3691d7-6fa7-4ded-af48-2bc576c5d23a",
+        "fa173e7a-ac85-4442-b02f-0833d98115a1",
+        "48590876-5dd4-4669-bd3f-7593e58ec53c",
+        "4b35e954-01fa-400d-8b7f-824623da179a",
+        "951486c7-7e1c-4222-8d52-d4a45ae35287",
+        "1144537d-4072-4ca4-b308-c3a874122946",
+        "0af01027-021a-466b-bf5f-f0eb48ecfd2b",
+        "5f235e1b-72c2-4671-b5de-0ed6ec99fa4a",
+        "b601c75c-f0c6-4070-9784-3bcd0159fff7",
+        "ec2c6f18-f2b8-42c3-8d16-2096ed2d2f20",
+        "cfc3882a-325c-487e-a07b-20a087f6a2db"
+      ],
+      "weight": 8,
+      "count": [
+        1,
+        2
+      ],
+      "biomes": [
+        "riftstrata:far_rift_void_wastes",
+        "riftstrata:far_rift_shattered_court"
+      ]
+    },
+    "star_deer": {
+      "ordinary": [],
+      "controlled": [
+        "84ddad34-053e-4494-9429-c733ac7f7426",
+        "c9c214e5-6c2d-4fc9-871e-41c0428764a3",
+        "8fb2f801-3d55-4c08-912f-d3099d9d8f7d",
+        "41b0d5c2-2442-41cb-bd61-a9df5d1f0a3f",
+        "69515c5a-4179-4253-beff-0b5f03b17d3b",
+        "b060f50a-df87-4049-b4a5-5b9c9c2d52f0",
+        "13f3b593-b877-4db2-8e89-a86b2f5181e1"
+      ],
+      "chunk_generation": [
+        "0e929133-3356-4240-a96d-20e24184d36f",
+        "5cefb829-3d68-4e9d-915d-a9425e99f776",
+        "9f3d348d-6e42-4f5f-bc14-ecab3bdf0c70",
+        "cc2957a2-0dda-43d7-9aa4-7d79b5e69a3e",
+        "e8a8dffa-0a12-48d8-8386-6eff2435ee9b",
+        "47a7d44a-f37c-4c86-9576-7f147affe48f"
+      ],
+      "weight": 9,
+      "count": [
+        1,
+        2
+      ],
+      "biomes": [
+        "riftstrata:far_rift_starlit_woods",
+        "riftstrata:far_rift_sky_isles"
+      ]
+    },
+    "void_eel": {
+      "ordinary": [
+        "d58be7f3-c27d-4f69-bcc1-91dcef06b6fa"
+      ],
+      "controlled": [],
+      "chunk_generation": [],
+      "weight": 5,
+      "count": [
+        1,
+        1
+      ],
+      "biomes": [
+        "riftstrata:far_rift_void_wastes"
+      ]
+    }
+  },
+  "prespecified_runtime": {
+    "site": [
+      355,
+      79,
+      -36
+    ],
+    "ticks": 4800,
+    "cadence_ticks": 400,
+    "min_planned_cadences": 12,
+    "remains_plain": true
+  }
+}
