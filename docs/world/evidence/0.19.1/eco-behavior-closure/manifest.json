@@ -1,0 +1,53 @@
+{
+  "productionJarSHA256": "a0eb564ab5e5f2636f559e4c88e92bb7cf9761ab69c702d05767c543a42cf2e4",
+  "files": {
+    "seed12001-native-ecology.log": {
+      "sha256": "523db3736cb1d74a7ebd76ce5fc45b7c15487db0ef9cad8f7ecddb482151b043",
+      "scope": "四种地下实体实际原版加速自然链和自主行为"
+    },
+    "seed948123-native-ecology-interrupted.log": {
+      "sha256": "a9ae4fcd5951fd8b7fe2b094f89b4df6ab7c5ec8da6bd98ee574c05974714e9e",
+      "scope": "四种地下实际行为成功；云断无最终比例/正常关服"
+    },
+    "seed-50119-native-ecology.log": {
+      "sha256": "ab7b3dde69a0c45d1011c2d358ba907e80e9e7c0eebf2348282285a206c046de",
+      "scope": "四种地下行为及完整普通/周转/加速分类入世计数，深海两种自然正例"
+    },
+    "ecology-controlled-warm.log": {
+      "sha256": "31b481794f59da21edd1d1cf08bd98fbd5b2ead71c6ef800ca901e4259d5efeb",
+      "scope": "四种区域外判定、石墙与撤离、真实掉落、Boss同场、和平移除和命名持久保存"
+    },
+    "ecology-controlled-cold.log": {
+      "sha256": "e3230d4f2a20de3e27781f2c0ba6d196e1092b173c6f3a8aa75ac4f367b23236",
+      "scope": "四种同UUID、实际世界读回、持久真及生命值，四维再次保存"
+    },
+    "abyss-ordinary-seed12001.log": {
+      "sha256": "a5d7c6f66367c8807745506a985734d6bc820cb444ed60a97cceca397ac49638",
+      "scope": "7潜鲨、45水母普通tick自然加入，含标记的无关原版周转阶段"
+    },
+    "abyss-stalker-real-attack.log": {
+      "sha256": "11c852453e6fd7224fa08551386aee6760d5e817ebcf17ca06430724bc0e9c83",
+      "scope": "天然水域同UUID实际水下自主冲刺20→16，14水母实际加入，受控原版链"
+    },
+    "wreck-hermit-natural-cold.log": {
+      "sha256": "d06bd2e77f60a9b1b1de025e9b36dbd793c0eabcf886f02e6e545e9cc8a83ae4",
+      "scope": "天然同UUID寄居蟹冷读，真实SHELL正面0.3/侧后1；四维正常保存"
+    },
+    "wreck-hermit-native-structure.log": {
+      "sha256": "fdb668105f83b882f75bf87be928e013895607a051712e4e0f104f4d4c684d78",
+      "scope": "自然结构居民及天然沉船寄居蟹实际NBT落盘"
+    },
+    "native-resident-nbt.jsonl": {
+      "sha256": "f736711b4470aa123474a0766cf09a9d2869093c2477ebffea44f5873cf9165e",
+      "scope": "read-only geometry or actual saved entity NBT; no live route inference"
+    },
+    "current-cave-route-geometry.json": {
+      "sha256": "67942d09e2c26cf7047553eef6ed606e1f3a1c60f24fc9654601f71b699b7e1d",
+      "scope": "read-only geometry or actual saved entity NBT; no live route inference"
+    },
+    "current-abyss-route-geometry.json": {
+      "sha256": "063b7b364ebdced5b655eccf06dcb3f121d307033cb77dc73b5c4a52f137b04c",
+      "scope": "read-only geometry or actual saved entity NBT; no live route inference"
+    }
+  }
+}

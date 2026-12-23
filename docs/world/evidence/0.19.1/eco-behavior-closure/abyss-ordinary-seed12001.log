@@ -1,0 +1,801 @@
+2026-12-22 15:56:32,022 main WARN Advanced terminal features are not available in this environment
+[15:56:32] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeserver, --fml.forgeVersion, 47.3.0, --fml.mcVersion, 1.20.1, --fml.forgeGroup, net.minecraftforge, --fml.mcpVersion, 20230612.114412, nogui]
+[15:56:32] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher 10.0.9+10.0.9+main.dcd20f30 starting: java version 17.0.21.1 by Eclipse Adoptium; OS Linux arch amd64 version 6.18.64
+[15:56:32] [main/WARN] [ne.mi.fm.lo.FMLConfig/CORE]: Configuration file /workspace/scratch/8b668d397669/qa-wildlife-20261223/runtime-20261222-155627/config/fml.toml is not correct. Correcting
+[15:56:32] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowSkipGLVersions] was corrected from null to []
+[15:56:32] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowSquir] was corrected from null to false
+[15:56:32] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowShowCPU] was corrected from null to false
+[15:56:32] [main/INFO] [ne.mi.fm.lo.ImmediateWindowHandler/]: ImmediateWindowProvider not loading because launch target is forgeserver
+[15:56:32] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.5 Source=union:/workspace/scratch/8b668d397669/qa-wildlife-20261223/runtime-20261222-155627/libraries/org/spongepowered/mixin/0.8.5/mixin-0.8.5.jar%2365!/ Service=ModLauncher Env=SERVER
+[15:56:32] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /workspace/scratch/8b668d397669/qa-wildlife-20261223/runtime-20261222-155627/libraries/net/minecraftforge/fmlcore/1.20.1-47.3.0/fmlcore-1.20.1-47.3.0.jar is missing mods.toml file
+[15:56:32] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /workspace/scratch/8b668d397669/qa-wildlife-20261223/runtime-20261222-155627/libraries/net/minecraftforge/javafmllanguage/1.20.1-47.3.0/javafmllanguage-1.20.1-47.3.0.jar is missing mods.toml file
+[15:56:32] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /workspace/scratch/8b668d397669/qa-wildlife-20261223/runtime-20261222-155627/libraries/net/minecraftforge/lowcodelanguage/1.20.1-47.3.0/lowcodelanguage-1.20.1-47.3.0.jar is missing mods.toml file
+[15:56:32] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /workspace/scratch/8b668d397669/qa-wildlife-20261223/runtime-20261222-155627/libraries/net/minecraftforge/mclanguage/1.20.1-47.3.0/mclanguage-1.20.1-47.3.0.jar is missing mods.toml file
+[15:56:33] [main/INFO] [ne.mi.fm.lo.mo.JarInJarDependencyLocator/]: Found 2 dependencies adding them to mods collection
+[15:56:34] [main/INFO] [mixin/]: Compatibility level set to JAVA_17
+[15:56:34] [main/INFO] [cp.mo.mo.LaunchServiceHandler/MODLAUNCHER]: Launching target 'forgeserver' with arguments [nogui]
+[15:57:00] [modloading-worker-0/INFO] [ne.mi.co.ForgeMod/FORGEMOD]: Forge mod loading, version 47.3.0, for MC 1.20.1 with MCP 20230612.114412
+[15:57:00] [modloading-worker-0/INFO] [ne.mi.co.MinecraftForge/FORGE]: MinecraftForge v47.3.0 Initialized
+[15:57:04] [Forge Version Check/INFO] [ne.mi.fm.VersionChecker/]: [forge] Starting version check at https://files.minecraftforge.net/net/minecraftforge/forge/promotions_slim.json
+[15:57:05] [Forge Version Check/WARN] [ne.mi.fm.VersionChecker/]: Failed to process update information
+java.net.ConnectException: null
+	at jdk.internal.net.http.HttpClientImpl.send(HttpClientImpl.java:900) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientFacade.send(HttpClientFacade.java:133) ~[java.net.http:?] {}
+	at net.minecraftforge.fml.VersionChecker$1.openUrlString(VersionChecker.java:139) ~[fmlcore-1.20.1-47.3.0.jar%23106!/:?] {}
+	at net.minecraftforge.fml.VersionChecker$1.process(VersionChecker.java:177) ~[fmlcore-1.20.1-47.3.0.jar%23106!/:?] {}
+	at java.lang.Iterable.forEach(Iterable.java:75) ~[?:?] {}
+	at net.minecraftforge.fml.VersionChecker$1.run(VersionChecker.java:114) ~[fmlcore-1.20.1-47.3.0.jar%23106!/:?] {}
+Caused by: java.net.ConnectException
+	at jdk.internal.net.http.common.Utils.toConnectException(Utils.java:1107) ~[java.net.http:?] {}
+	at jdk.internal.net.http.PlainHttpConnection.connectAsync(PlainHttpConnection.java:203) ~[java.net.http:?] {}
+	at jdk.internal.net.http.AsyncSSLConnection.connectAsync(AsyncSSLConnection.java:56) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Http2Connection.createAsync(Http2Connection.java:450) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Http2ClientImpl.getConnectionFor(Http2ClientImpl.java:133) ~[java.net.http:?] {}
+	at jdk.internal.net.http.ExchangeImpl.get(ExchangeImpl.java:98) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.establishExchange(Exchange.java:374) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsyncImpl0(Exchange.java:567) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsyncImpl(Exchange.java:411) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsync(Exchange.java:403) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsyncImpl(MultiExchange.java:431) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.lambda$responseAsyncImpl$7(MultiExchange.java:473) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture.uniHandle(CompletableFuture.java:934) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.uniHandleStage(CompletableFuture.java:950) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.handle(CompletableFuture.java:2340) ~[?:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsyncImpl(MultiExchange.java:463) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.lambda$responseAsync0$2(MultiExchange.java:351) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture$UniCompose.tryFire(CompletableFuture.java:1150) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.postComplete(CompletableFuture.java:510) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1773) ~[?:?] {}
+	at jdk.internal.net.http.HttpClientImpl$DelegatingExecutor.execute(HttpClientImpl.java:174) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture.completeAsync(CompletableFuture.java:2673) ~[?:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsync(MultiExchange.java:304) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientImpl.sendAsync(HttpClientImpl.java:991) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientImpl.send(HttpClientImpl.java:878) ~[java.net.http:?] {}
+	... 5 more
+Caused by: java.nio.channels.UnresolvedAddressException
+	at sun.nio.ch.Net.checkAddress(Net.java:159) ~[?:?] {}
+	at sun.nio.ch.Net.checkAddress(Net.java:167) ~[?:?] {}
+	at sun.nio.ch.SocketChannelImpl.checkRemote(SocketChannelImpl.java:816) ~[?:?] {}
+	at sun.nio.ch.SocketChannelImpl.connect(SocketChannelImpl.java:839) ~[?:?] {}
+	at jdk.internal.net.http.PlainHttpConnection.lambda$connectAsync$0(PlainHttpConnection.java:187) ~[java.net.http:?] {}
+	at java.security.AccessController.doPrivileged(AccessController.java:569) ~[?:?] {}
+	at jdk.internal.net.http.PlainHttpConnection.connectAsync(PlainHttpConnection.java:189) ~[java.net.http:?] {}
+	at jdk.internal.net.http.AsyncSSLConnection.connectAsync(AsyncSSLConnection.java:56) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Http2Connection.createAsync(Http2Connection.java:450) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Http2ClientImpl.getConnectionFor(Http2ClientImpl.java:133) ~[java.net.http:?] {}
+	at jdk.internal.net.http.ExchangeImpl.get(ExchangeImpl.java:98) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.establishExchange(Exchange.java:374) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsyncImpl0(Exchange.java:567) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsyncImpl(Exchange.java:411) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsync(Exchange.java:403) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsyncImpl(MultiExchange.java:431) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.lambda$responseAsyncImpl$7(MultiExchange.java:473) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture.uniHandle(CompletableFuture.java:934) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.uniHandleStage(CompletableFuture.java:950) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.handle(CompletableFuture.java:2340) ~[?:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsyncImpl(MultiExchange.java:463) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.lambda$responseAsync0$2(MultiExchange.java:351) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture$UniCompose.tryFire(CompletableFuture.java:1150) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.postComplete(CompletableFuture.java:510) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1773) ~[?:?] {}
+	at jdk.internal.net.http.HttpClientImpl$DelegatingExecutor.execute(HttpClientImpl.java:174) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture.completeAsync(CompletableFuture.java:2673) ~[?:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsync(MultiExchange.java:304) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientImpl.sendAsync(HttpClientImpl.java:991) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientImpl.send(HttpClientImpl.java:878) ~[java.net.http:?] {}
+	... 5 more
+[15:57:07] [main/INFO] [mojang/YggdrasilAuthenticationService]: Environment: authHost='https://authserver.mojang.com', accountsHost='https://api.mojang.com', sessionHost='https://sessionserver.mojang.com', servicesHost='https://api.minecraftservices.com', name='PROD'
+[15:57:07] [Yggdrasil Key Fetcher/ERROR] [mojang/YggdrasilServicesKeyInfo]: Failed to request yggdrasil public key
+com.mojang.authlib.exceptions.AuthenticationUnavailableException: Cannot contact authentication server
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:119) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:91) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilServicesKeyInfo.fetch(YggdrasilServicesKeyInfo.java:94) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilServicesKeyInfo.lambda$get$1(YggdrasilServicesKeyInfo.java:81) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:539) ~[?:?] {}
+	at java.util.concurrent.FutureTask.runAndReset(FutureTask.java:305) ~[?:?] {}
+	at java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:305) ~[?:?] {}
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136) ~[?:?] {}
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635) ~[?:?] {}
+	at java.lang.Thread.run(Thread.java:840) ~[?:?] {}
+Caused by: java.net.UnknownHostException: api.minecraftservices.com
+	at sun.nio.ch.NioSocketImpl.connect(NioSocketImpl.java:572) ~[?:?] {}
+	at java.net.SocksSocketImpl.connect(SocksSocketImpl.java:351) ~[?:?] {}
+	at java.net.Socket.connect(Socket.java:633) ~[?:?] {}
+	at sun.security.ssl.SSLSocketImpl.connect(SSLSocketImpl.java:304) ~[?:?] {}
+	at sun.net.NetworkClient.doConnect(NetworkClient.java:178) ~[?:?] {}
+	at sun.net.www.http.HttpClient.openServer(HttpClient.java:541) ~[?:?] {}
+	at sun.net.www.http.HttpClient.openServer(HttpClient.java:646) ~[?:?] {}
+	at sun.net.www.protocol.https.HttpsClient.<init>(HttpsClient.java:267) ~[?:?] {}
+	at sun.net.www.protocol.https.HttpsClient.New(HttpsClient.java:381) ~[?:?] {}
+	at sun.net.www.protocol.https.AbstractDelegateHttpsURLConnection.getNewHttpClient(AbstractDelegateHttpsURLConnection.java:196) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.plainConnect0(HttpURLConnection.java:1310) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.plainConnect(HttpURLConnection.java:1151) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.connect(HttpURLConnection.java:1080) ~[?:?] {}
+	at sun.net.www.protocol.https.AbstractDelegateHttpsURLConnection.connect(AbstractDelegateHttpsURLConnection.java:181) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.getInputStream0(HttpURLConnection.java:1719) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.getInputStream(HttpURLConnection.java:1644) ~[?:?] {}
+	at sun.net.www.protocol.https.HttpsURLConnectionImpl.getInputStream(HttpsURLConnectionImpl.java:224) ~[?:?] {}
+	at com.mojang.authlib.HttpAuthenticationService.performGetRequest(HttpAuthenticationService.java:140) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:96) ~[authlib-4.0.43.jar%2375!/:?] {}
+	... 9 more
+[15:57:08] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/workspace/scratch/8b668d397669/qa-wildlife-20261223/runtime-20261222-155627/libraries/net/minecraft/server/1.20.1-20230612.114412/server-1.20.1-20230612.114412-srg.jar%23105!/assets/.mcassetsroot' uses unexpected schema
+[15:57:08] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/workspace/scratch/8b668d397669/qa-wildlife-20261223/runtime-20261222-155627/libraries/net/minecraft/server/1.20.1-20230612.114412/server-1.20.1-20230612.114412-srg.jar%23105!/data/.mcassetsroot' uses unexpected schema
+[15:57:08] [main/WARN] [minecraft/Pack]: Missing metadata in pack mod:riftwild275qa
+[15:57:08] [main/WARN] [minecraft/MinecraftServer]: Missing data pack mod:riftwild275qa
+[15:57:12] [main/INFO] [minecraft/RecipeManager]: Loaded 7 recipes
+[15:57:12] [main/INFO] [minecraft/AdvancementList]: Loaded 1421 advancements
+[15:57:13] [Server thread/INFO] [minecraft/DedicatedServer]: Starting minecraft server version 1.20.1
+[15:57:13] [Server thread/INFO] [minecraft/DedicatedServer]: Loading properties
+[15:57:13] [Server thread/INFO] [minecraft/DedicatedServer]: Default game type: SURVIVAL
+[15:57:13] [Server thread/INFO] [minecraft/MinecraftServer]: Generating keypair
+[15:57:13] [Server thread/INFO] [minecraft/DedicatedServer]: Starting Minecraft server on 127.0.0.1:25785
+[15:57:14] [Server thread/INFO] [minecraft/ServerConnectionListener]: Using epoll channel type
+[15:57:14] [Server thread/WARN] [io.ne.ut.in.MacAddressUtil/]: Failed to find a usable hardware address from the network interfaces; using random bytes: ba:51:c8:83:80:b4:7d:20
+[15:57:14] [Server thread/WARN] [minecraft/DedicatedServer]: **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[15:57:14] [Server thread/WARN] [minecraft/DedicatedServer]: The server will make no attempt to authenticate usernames. Beware.
+[15:57:14] [Server thread/WARN] [minecraft/DedicatedServer]: While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
+[15:57:14] [Server thread/WARN] [minecraft/DedicatedServer]: To change this, set "online-mode" to "true" in the server.properties file.
+[15:57:14] [Server thread/INFO] [de.ri.wo.LocalUndergroundBiomes/]: Riftstrata local underground biome scope attached to vanilla Overworld
+[15:57:14] [Server thread/INFO] [minecraft/DedicatedServer]: Preparing level "Wild275Synthetic"
+[15:57:35] [Server thread/INFO] [minecraft/MinecraftServer]: Preparing start region for dimension minecraft:overworld
+[15:57:54] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[15:57:54] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[15:57:54] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[15:57:54] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[15:57:54] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[15:57:54] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[15:57:54] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[15:57:54] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[15:57:54] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[15:57:54] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[15:57:54] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[15:57:54] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[15:57:54] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[15:57:54] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[15:57:54] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[15:57:54] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[15:57:54] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[15:57:54] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[15:57:54] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[15:57:54] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[15:57:54] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[15:57:54] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[15:57:54] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[15:57:54] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[15:57:54] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[15:57:54] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[15:57:54] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[15:57:54] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[15:57:54] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[15:57:54] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[15:57:54] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[15:57:54] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[15:57:54] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[15:57:54] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[15:57:54] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[15:57:54] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[15:57:54] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[15:57:54] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[15:57:54] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[15:57:55] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[15:57:55] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[15:57:56] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[15:57:56] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[15:57:57] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[15:57:58] [Server thread/INFO] [minecraft/LoggerChunkProgressListener]: Time elapsed: 22988 ms
+[15:57:58] [Server thread/INFO] [minecraft/DedicatedServer]: Done (44.202s)! For help, type "help"
+[15:57:58] [LanServerPinger #1/WARN] [minecraft/LanServerPinger]: LanServerPinger: Network is unreachable
+[15:57:58] [Server thread/INFO] [ne.mi.se.pe.PermissionAPI/]: Successfully initialized permission handler forge:default_handler
+[15:57:59] [Server thread/INFO] [minecraft/PlayerList]: Wild275Observer[embedded] logged in with entity id 89 at (352.5, 64.0, -543.5)
+[15:58:02] [Server thread/INFO] [minecraft/MinecraftServer]: Wild275Observer joined the game
+WILD275_NATIVE START seed=12001 dayTime=18000 moon=0 spawn=true difficulty=NORMAL window=1500
+[15:58:06] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 4362ms or 87 ticks behind
+WILD275_NATIVE PLAYER_CHUNK_MOVE pos=BlockPos{x=-228, y=4, z=276} chunk=[-15, 17] entityTicks=false loaded=3661
+WILD275_NATIVE PHASE phase=corruption anchor=BlockPos{x=-228, y=4, z=276} biome=corruption sky=false isVillage=false moon=0 startedTick=1225 wanted=[crag_burrower, corrosion_wing]
+WILD275_NATIVE READINESS phase=corruption arrived=50 full=true entityTick=false spawnableChunks=289 player=BlockPos{x=-228, y=4, z=276} playerNear=true survival=true connected=true actualVillagers=0 village=false skyDarken=11 night=true loaded=3423
+WILD275_NATIVE READINESS phase=corruption arrived=100 full=true entityTick=false spawnableChunks=289 player=BlockPos{x=-228, y=4, z=276} playerNear=true survival=true connected=true actualVillagers=0 village=false skyDarken=11 night=true loaded=3413
+WILD275_NATIVE READINESS phase=corruption arrived=150 full=true entityTick=false spawnableChunks=289 player=BlockPos{x=-228, y=4, z=276} playerNear=true survival=true connected=true actualVillagers=0 village=false skyDarken=11 night=true loaded=3413
+WILD275_NATIVE READINESS phase=corruption arrived=200 full=true entityTick=false spawnableChunks=289 player=BlockPos{x=-228, y=4, z=276} playerNear=true survival=true connected=true actualVillagers=0 village=false skyDarken=11 night=true loaded=3413
+WILD275_NATIVE READINESS phase=corruption arrived=250 full=true entityTick=false spawnableChunks=289 player=BlockPos{x=-228, y=4, z=276} playerNear=true survival=true connected=true actualVillagers=0 village=false skyDarken=11 night=true loaded=3413
+[15:58:44] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 22540ms or 450 ticks behind
+WILD275_NATIVE READINESS phase=corruption arrived=300 full=true entityTick=false spawnableChunks=289 player=BlockPos{x=-228, y=4, z=276} playerNear=true survival=true connected=true actualVillagers=0 village=false skyDarken=11 night=true loaded=2577
+WILD275_NATIVE READY_NATIVE_NIGHT phase=corruption full=true entityTick=true spawnableChunks=289 pos=BlockPos{x=-228, y=4, z=276} villagers=0 village=false skyDarken=11 loaded=2579
+WILD275_NATIVE PROGRESS phase=corruption elapsed=100 connected=1 loaded=2638 mobcapState={MONSTER=>27, CREATURE=>85, AMBIENT=>15} seen=[] hits=[] placement={} positive={}
+WILD275_NATIVE PROGRESS phase=corruption elapsed=200 connected=1 loaded=2690 mobcapState={MONSTER=>73, CREATURE=>85, AMBIENT=>15} seen=[] hits=[] placement={} positive={}
+WILD275_NATIVE PROGRESS phase=corruption elapsed=300 connected=1 loaded=2755 mobcapState={MONSTER=>73, CREATURE=>93, WATER_CREATURE=>7, UNDERGROUND_WATER_CREATURE=>5, AMBIENT=>15} seen=[] hits=[] placement={} positive={}
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=corruption discardedVanillaHostiles=74 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=corruption discardedVanillaHostiles=24 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=corruption discardedVanillaHostiles=17 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=corruption discardedVanillaHostiles=23 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=corruption discardedVanillaHostiles=18 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=corruption discardedVanillaHostiles=9 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=corruption discardedVanillaHostiles=13 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=corruption discardedVanillaHostiles=9 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=corruption discardedVanillaHostiles=15 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=corruption discardedVanillaHostiles=22 noSpawnInjection=true
+WILD275_NATIVE PROGRESS phase=corruption elapsed=400 connected=1 loaded=2764 mobcapState={MONSTER=>20, CREATURE=>97, WATER_CREATURE=>7, UNDERGROUND_WATER_CREATURE=>5, AMBIENT=>15} seen=[] hits=[] placement={} positive={}
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=corruption discardedVanillaHostiles=20 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=corruption discardedVanillaHostiles=31 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=corruption discardedVanillaHostiles=25 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=corruption discardedVanillaHostiles=25 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=corruption discardedVanillaHostiles=16 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=corruption discardedVanillaHostiles=18 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=corruption discardedVanillaHostiles=18 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=corruption discardedVanillaHostiles=37 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=corruption discardedVanillaHostiles=35 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=corruption discardedVanillaHostiles=10 noSpawnInjection=true
+WILD275_NATIVE PROGRESS phase=corruption elapsed=500 connected=1 loaded=2764 mobcapState={MONSTER=>16, CREATURE=>97, WATER_CREATURE=>7, UNDERGROUND_WATER_CREATURE=>5, AMBIENT=>15} seen=[] hits=[] placement={} positive={}
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=corruption discardedVanillaHostiles=16 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=corruption discardedVanillaHostiles=24 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=corruption discardedVanillaHostiles=32 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=corruption discardedVanillaHostiles=14 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=corruption discardedVanillaHostiles=30 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=corruption discardedVanillaHostiles=24 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=corruption discardedVanillaHostiles=19 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=corruption discardedVanillaHostiles=18 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=corruption discardedVanillaHostiles=15 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=corruption discardedVanillaHostiles=23 noSpawnInjection=true
+WILD275_NATIVE PROGRESS phase=corruption elapsed=600 connected=1 loaded=2764 mobcapState={MONSTER=>22, CREATURE=>97, WATER_CREATURE=>7, UNDERGROUND_WATER_CREATURE=>5, AMBIENT=>15} seen=[] hits=[] placement={} positive={}
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=corruption discardedVanillaHostiles=22 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=corruption discardedVanillaHostiles=11 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=corruption discardedVanillaHostiles=16 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=corruption discardedVanillaHostiles=18 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=corruption discardedVanillaHostiles=10 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=corruption discardedVanillaHostiles=20 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=corruption discardedVanillaHostiles=12 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=corruption discardedVanillaHostiles=10 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=corruption discardedVanillaHostiles=23 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=corruption discardedVanillaHostiles=20 noSpawnInjection=true
+WILD275_NATIVE PROGRESS phase=corruption elapsed=700 connected=1 loaded=2764 mobcapState={MONSTER=>28, CREATURE=>97, WATER_CREATURE=>7, UNDERGROUND_WATER_CREATURE=>5, AMBIENT=>17} seen=[] hits=[] placement={} positive={}
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=corruption discardedVanillaHostiles=28 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=corruption discardedVanillaHostiles=18 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=corruption discardedVanillaHostiles=19 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=corruption discardedVanillaHostiles=16 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=corruption discardedVanillaHostiles=26 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=corruption discardedVanillaHostiles=24 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=corruption discardedVanillaHostiles=20 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=corruption discardedVanillaHostiles=12 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=corruption discardedVanillaHostiles=12 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=corruption discardedVanillaHostiles=15 noSpawnInjection=true
+WILD275_NATIVE PROGRESS phase=corruption elapsed=800 connected=1 loaded=2764 mobcapState={MONSTER=>16, CREATURE=>97, WATER_CREATURE=>7, UNDERGROUND_WATER_CREATURE=>7, AMBIENT=>15} seen=[] hits=[] placement={} positive={}
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=corruption discardedVanillaHostiles=16 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=corruption discardedVanillaHostiles=26 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=corruption discardedVanillaHostiles=23 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=corruption discardedVanillaHostiles=10 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=corruption discardedVanillaHostiles=13 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=corruption discardedVanillaHostiles=8 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=corruption discardedVanillaHostiles=27 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=corruption discardedVanillaHostiles=15 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=corruption discardedVanillaHostiles=15 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=corruption discardedVanillaHostiles=28 noSpawnInjection=true
+WILD275_NATIVE PROGRESS phase=corruption elapsed=900 connected=1 loaded=2764 mobcapState={MONSTER=>33, CREATURE=>97, WATER_CREATURE=>7, UNDERGROUND_WATER_CREATURE=>7, AMBIENT=>16} seen=[] hits=[] placement={} positive={}
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=corruption discardedVanillaHostiles=33 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=corruption discardedVanillaHostiles=28 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=corruption discardedVanillaHostiles=19 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=corruption discardedVanillaHostiles=15 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=corruption discardedVanillaHostiles=19 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=corruption discardedVanillaHostiles=18 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=corruption discardedVanillaHostiles=20 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=corruption discardedVanillaHostiles=18 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=corruption discardedVanillaHostiles=12 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=corruption discardedVanillaHostiles=28 noSpawnInjection=true
+WILD275_NATIVE PROGRESS phase=corruption elapsed=1000 connected=1 loaded=2764 mobcapState={MONSTER=>12, CREATURE=>97, WATER_CREATURE=>6, UNDERGROUND_WATER_CREATURE=>7, AMBIENT=>16} seen=[] hits=[] placement={} positive={}
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=corruption discardedVanillaHostiles=12 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=corruption discardedVanillaHostiles=23 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=corruption discardedVanillaHostiles=25 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=corruption discardedVanillaHostiles=29 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=corruption discardedVanillaHostiles=12 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=corruption discardedVanillaHostiles=17 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=corruption discardedVanillaHostiles=17 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=corruption discardedVanillaHostiles=25 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=corruption discardedVanillaHostiles=19 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=corruption discardedVanillaHostiles=13 noSpawnInjection=true
+WILD275_NATIVE PROGRESS phase=corruption elapsed=1100 connected=1 loaded=2764 mobcapState={MONSTER=>19, CREATURE=>97, WATER_CREATURE=>5, UNDERGROUND_WATER_CREATURE=>6, AMBIENT=>17} seen=[] hits=[] placement={} positive={}
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=corruption discardedVanillaHostiles=19 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=corruption discardedVanillaHostiles=29 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=corruption discardedVanillaHostiles=28 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=corruption discardedVanillaHostiles=22 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=corruption discardedVanillaHostiles=17 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=corruption discardedVanillaHostiles=20 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=corruption discardedVanillaHostiles=24 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=corruption discardedVanillaHostiles=35 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=corruption discardedVanillaHostiles=21 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=corruption discardedVanillaHostiles=16 noSpawnInjection=true
+WILD275_NATIVE PROGRESS phase=corruption elapsed=1200 connected=1 loaded=2764 mobcapState={MONSTER=>23, CREATURE=>97, WATER_CREATURE=>8, UNDERGROUND_WATER_CREATURE=>5, AMBIENT=>15} seen=[] hits=[] placement={} positive={}
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=corruption discardedVanillaHostiles=23 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=corruption discardedVanillaHostiles=12 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=corruption discardedVanillaHostiles=24 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=corruption discardedVanillaHostiles=17 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=corruption discardedVanillaHostiles=21 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=corruption discardedVanillaHostiles=9 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=corruption discardedVanillaHostiles=29 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=corruption discardedVanillaHostiles=26 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=corruption discardedVanillaHostiles=26 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=corruption discardedVanillaHostiles=13 noSpawnInjection=true
+WILD275_NATIVE PROGRESS phase=corruption elapsed=1300 connected=1 loaded=2764 mobcapState={MONSTER=>22, CREATURE=>97, WATER_CREATURE=>8, UNDERGROUND_WATER_CREATURE=>6, AMBIENT=>18} seen=[] hits=[] placement={crag_burrower=1} positive={crag_burrower=1}
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=corruption discardedVanillaHostiles=22 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=corruption discardedVanillaHostiles=10 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=corruption discardedVanillaHostiles=13 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=corruption discardedVanillaHostiles=19 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=corruption discardedVanillaHostiles=10 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=corruption discardedVanillaHostiles=28 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=corruption discardedVanillaHostiles=27 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=corruption discardedVanillaHostiles=16 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=corruption discardedVanillaHostiles=39 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=corruption discardedVanillaHostiles=15 noSpawnInjection=true
+WILD275_NATIVE PROGRESS phase=corruption elapsed=1400 connected=1 loaded=2764 mobcapState={MONSTER=>16, CREATURE=>97, WATER_CREATURE=>8, UNDERGROUND_WATER_CREATURE=>6, AMBIENT=>17} seen=[] hits=[] placement={crag_burrower=2} positive={crag_burrower=2}
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=corruption discardedVanillaHostiles=16 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=corruption discardedVanillaHostiles=24 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=corruption discardedVanillaHostiles=15 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=corruption discardedVanillaHostiles=37 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=corruption discardedVanillaHostiles=12 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=corruption discardedVanillaHostiles=17 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=corruption discardedVanillaHostiles=9 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=corruption discardedVanillaHostiles=32 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=corruption discardedVanillaHostiles=21 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=corruption discardedVanillaHostiles=10 noSpawnInjection=true
+WILD275_NATIVE PROGRESS phase=corruption elapsed=1500 connected=1 loaded=2764 mobcapState={MONSTER=>18, CREATURE=>97, WATER_CREATURE=>8, UNDERGROUND_WATER_CREATURE=>5, AMBIENT=>17} seen=[] hits=[] placement={crag_burrower=2} positive={crag_burrower=2}
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=corruption discardedVanillaHostiles=18 noSpawnInjection=true
+WILD275_NATIVE PLAYER_CHUNK_MOVE pos=BlockPos{x=-527, y=-30, z=33} chunk=[-33, 2] entityTicks=false loaded=3255
+WILD275_NATIVE PHASE phase=crimson anchor=BlockPos{x=-527, y=-30, z=33} biome=crimson sky=false isVillage=false moon=0 startedTick=3029 wanted=[blood_sac_crawler, crimson_hunter]
+[16:00:05] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 4694ms or 93 ticks behind
+WILD275_NATIVE READINESS phase=crimson arrived=50 full=true entityTick=false spawnableChunks=289 player=BlockPos{x=-527, y=-30, z=33} playerNear=true survival=true connected=true actualVillagers=0 village=false skyDarken=11 night=true loaded=3137
+WILD275_NATIVE READY_NATIVE_NIGHT phase=crimson full=true entityTick=true spawnableChunks=289 pos=BlockPos{x=-527, y=-30, z=33} villagers=0 village=false skyDarken=11 loaded=3138
+WILD275_NATIVE PROGRESS phase=crimson elapsed=100 connected=1 loaded=3300 mobcapState={MONSTER=>21, CREATURE=>84, AMBIENT=>16} seen=[] hits=[] placement={crag_burrower=2} positive={crag_burrower=2}
+WILD275_NATIVE PROGRESS phase=crimson elapsed=200 connected=1 loaded=3406 mobcapState={MONSTER=>71, CREATURE=>92, WATER_AMBIENT=>4, WATER_CREATURE=>3, UNDERGROUND_WATER_CREATURE=>2, AMBIENT=>16} seen=[] hits=[] placement={crag_burrower=2} positive={crag_burrower=2}
+WILD275_NATIVE PROGRESS phase=crimson elapsed=300 connected=1 loaded=3454 mobcapState={MONSTER=>71, CREATURE=>92, WATER_AMBIENT=>6, WATER_CREATURE=>6, AXOLOTLS=>7, UNDERGROUND_WATER_CREATURE=>6, AMBIENT=>16} seen=[] hits=[] placement={crag_burrower=2} positive={crag_burrower=2}
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=crimson discardedVanillaHostiles=71 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=crimson discardedVanillaHostiles=5 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=crimson discardedVanillaHostiles=10 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=crimson discardedVanillaHostiles=18 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=crimson discardedVanillaHostiles=7 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=crimson discardedVanillaHostiles=10 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=crimson discardedVanillaHostiles=16 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=crimson discardedVanillaHostiles=6 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=crimson discardedVanillaHostiles=18 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=crimson discardedVanillaHostiles=7 noSpawnInjection=true
+WILD275_NATIVE PROGRESS phase=crimson elapsed=400 connected=1 loaded=3454 mobcapState={MONSTER=>8, CREATURE=>92, WATER_AMBIENT=>7, WATER_CREATURE=>6, AXOLOTLS=>7, UNDERGROUND_WATER_CREATURE=>8, AMBIENT=>16} seen=[] hits=[] placement={crag_burrower=2} positive={crag_burrower=2}
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=crimson discardedVanillaHostiles=8 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=crimson discardedVanillaHostiles=10 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=crimson discardedVanillaHostiles=16 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=crimson discardedVanillaHostiles=3 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=crimson discardedVanillaHostiles=10 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=crimson discardedVanillaHostiles=8 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=crimson discardedVanillaHostiles=14 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=crimson discardedVanillaHostiles=10 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=crimson discardedVanillaHostiles=15 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=crimson discardedVanillaHostiles=11 noSpawnInjection=true
+WILD275_NATIVE PROGRESS phase=crimson elapsed=500 connected=1 loaded=3454 mobcapState={MONSTER=>18, CREATURE=>92, WATER_AMBIENT=>8, WATER_CREATURE=>6, AXOLOTLS=>7, UNDERGROUND_WATER_CREATURE=>8, AMBIENT=>16} seen=[] hits=[] placement={crag_burrower=2} positive={crag_burrower=2}
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=crimson discardedVanillaHostiles=18 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=crimson discardedVanillaHostiles=8 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=crimson discardedVanillaHostiles=7 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=crimson discardedVanillaHostiles=12 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=crimson discardedVanillaHostiles=17 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=crimson discardedVanillaHostiles=11 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=crimson discardedVanillaHostiles=17 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=crimson discardedVanillaHostiles=9 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=crimson discardedVanillaHostiles=15 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=crimson discardedVanillaHostiles=9 noSpawnInjection=true
+WILD275_NATIVE PROGRESS phase=crimson elapsed=600 connected=1 loaded=3454 mobcapState={MONSTER=>16, CREATURE=>92, WATER_AMBIENT=>14, WATER_CREATURE=>6, AXOLOTLS=>7, UNDERGROUND_WATER_CREATURE=>8, AMBIENT=>16} seen=[] hits=[] placement={crag_burrower=2} positive={crag_burrower=2}
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=crimson discardedVanillaHostiles=16 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=crimson discardedVanillaHostiles=16 noSpawnInjection=true
+WILD275_NATIVE FINALIZE type=blood_sac_crawler uuid=74c944c6-485b-4332-9f61-64169ff1d4a6 position=BlockPos{x=-543, y=-8, z=58} tick=3731 spawnReason=NATURAL biome=crimson
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=crimson discardedVanillaHostiles=11 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=crimson discardedVanillaHostiles=19 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=crimson discardedVanillaHostiles=19 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=crimson discardedVanillaHostiles=7 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=crimson discardedVanillaHostiles=8 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=crimson discardedVanillaHostiles=16 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=crimson discardedVanillaHostiles=19 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=crimson discardedVanillaHostiles=6 noSpawnInjection=true
+WILD275_NATIVE PROGRESS phase=crimson elapsed=700 connected=1 loaded=3454 mobcapState={MONSTER=>7, CREATURE=>92, WATER_AMBIENT=>18, WATER_CREATURE=>6, AXOLOTLS=>7, UNDERGROUND_WATER_CREATURE=>8, AMBIENT=>15} seen=[] hits=[] placement={blood_sac_crawler=1, crag_burrower=2} positive={blood_sac_crawler=1, crag_burrower=2}
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=crimson discardedVanillaHostiles=6 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=crimson discardedVanillaHostiles=6 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=crimson discardedVanillaHostiles=16 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=crimson discardedVanillaHostiles=9 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=crimson discardedVanillaHostiles=8 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=crimson discardedVanillaHostiles=11 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=crimson discardedVanillaHostiles=6 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=crimson discardedVanillaHostiles=10 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=crimson discardedVanillaHostiles=9 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=crimson discardedVanillaHostiles=15 noSpawnInjection=true
+WILD275_NATIVE PROGRESS phase=crimson elapsed=800 connected=1 loaded=3454 mobcapState={MONSTER=>14, CREATURE=>92, WATER_AMBIENT=>17, WATER_CREATURE=>6, AXOLOTLS=>7, UNDERGROUND_WATER_CREATURE=>8, AMBIENT=>15} seen=[] hits=[] placement={blood_sac_crawler=1, crag_burrower=2} positive={blood_sac_crawler=1, crag_burrower=2}
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=crimson discardedVanillaHostiles=13 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=crimson discardedVanillaHostiles=16 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=crimson discardedVanillaHostiles=13 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=crimson discardedVanillaHostiles=12 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=crimson discardedVanillaHostiles=8 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=crimson discardedVanillaHostiles=10 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=crimson discardedVanillaHostiles=5 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=crimson discardedVanillaHostiles=13 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=crimson discardedVanillaHostiles=13 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=crimson discardedVanillaHostiles=18 noSpawnInjection=true
+WILD275_NATIVE PROGRESS phase=crimson elapsed=900 connected=1 loaded=3454 mobcapState={MONSTER=>14, CREATURE=>92, WATER_AMBIENT=>16, WATER_CREATURE=>5, AXOLOTLS=>7, UNDERGROUND_WATER_CREATURE=>6, AMBIENT=>15} seen=[] hits=[] placement={blood_sac_crawler=1, crag_burrower=2} positive={blood_sac_crawler=1, crag_burrower=2}
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=crimson discardedVanillaHostiles=13 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=crimson discardedVanillaHostiles=7 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=crimson discardedVanillaHostiles=8 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=crimson discardedVanillaHostiles=7 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=crimson discardedVanillaHostiles=14 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=crimson discardedVanillaHostiles=11 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=crimson discardedVanillaHostiles=11 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=crimson discardedVanillaHostiles=14 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=crimson discardedVanillaHostiles=16 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=crimson discardedVanillaHostiles=11 noSpawnInjection=true
+WILD275_NATIVE PROGRESS phase=crimson elapsed=1000 connected=1 loaded=3454 mobcapState={MONSTER=>9, CREATURE=>92, WATER_AMBIENT=>17, WATER_CREATURE=>5, AXOLOTLS=>6, UNDERGROUND_WATER_CREATURE=>5, AMBIENT=>15} seen=[] hits=[] placement={blood_sac_crawler=1, crag_burrower=2} positive={blood_sac_crawler=1, crag_burrower=2}
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=crimson discardedVanillaHostiles=8 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=crimson discardedVanillaHostiles=9 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=crimson discardedVanillaHostiles=17 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=crimson discardedVanillaHostiles=13 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=crimson discardedVanillaHostiles=6 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=crimson discardedVanillaHostiles=15 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=crimson discardedVanillaHostiles=14 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=crimson discardedVanillaHostiles=12 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=crimson discardedVanillaHostiles=2 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=crimson discardedVanillaHostiles=14 noSpawnInjection=true
+WILD275_NATIVE PROGRESS phase=crimson elapsed=1100 connected=1 loaded=3454 mobcapState={MONSTER=>8, CREATURE=>92, WATER_AMBIENT=>19, WATER_CREATURE=>8, AXOLOTLS=>5, UNDERGROUND_WATER_CREATURE=>8, AMBIENT=>15} seen=[] hits=[] placement={blood_sac_crawler=1, crag_burrower=2} positive={blood_sac_crawler=1, crag_burrower=2}
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=crimson discardedVanillaHostiles=7 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=crimson discardedVanillaHostiles=9 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=crimson discardedVanillaHostiles=14 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=crimson discardedVanillaHostiles=5 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=crimson discardedVanillaHostiles=14 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=crimson discardedVanillaHostiles=8 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=crimson discardedVanillaHostiles=8 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=crimson discardedVanillaHostiles=14 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=crimson discardedVanillaHostiles=8 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=crimson discardedVanillaHostiles=2 noSpawnInjection=true
+WILD275_NATIVE PROGRESS phase=crimson elapsed=1200 connected=1 loaded=3454 mobcapState={MONSTER=>17, CREATURE=>92, WATER_AMBIENT=>18, WATER_CREATURE=>8, AXOLOTLS=>5, UNDERGROUND_WATER_CREATURE=>6, AMBIENT=>15} seen=[] hits=[] placement={blood_sac_crawler=1, crag_burrower=2} positive={blood_sac_crawler=1, crag_burrower=2}
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=crimson discardedVanillaHostiles=16 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=crimson discardedVanillaHostiles=20 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=crimson discardedVanillaHostiles=21 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=crimson discardedVanillaHostiles=13 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=crimson discardedVanillaHostiles=6 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=crimson discardedVanillaHostiles=18 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=crimson discardedVanillaHostiles=11 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=crimson discardedVanillaHostiles=7 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=crimson discardedVanillaHostiles=10 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=crimson discardedVanillaHostiles=5 noSpawnInjection=true
+WILD275_NATIVE PROGRESS phase=crimson elapsed=1300 connected=1 loaded=3454 mobcapState={MONSTER=>15, CREATURE=>92, WATER_AMBIENT=>20, WATER_CREATURE=>8, AXOLOTLS=>5, UNDERGROUND_WATER_CREATURE=>6, AMBIENT=>15} seen=[] hits=[] placement={blood_sac_crawler=1, crag_burrower=2} positive={blood_sac_crawler=1, crag_burrower=2}
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=crimson discardedVanillaHostiles=14 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=crimson discardedVanillaHostiles=11 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=crimson discardedVanillaHostiles=8 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=crimson discardedVanillaHostiles=14 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=crimson discardedVanillaHostiles=14 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=crimson discardedVanillaHostiles=11 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=crimson discardedVanillaHostiles=8 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=crimson discardedVanillaHostiles=8 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=crimson discardedVanillaHostiles=11 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=crimson discardedVanillaHostiles=17 noSpawnInjection=true
+WILD275_NATIVE PROGRESS phase=crimson elapsed=1400 connected=1 loaded=3454 mobcapState={MONSTER=>11, CREATURE=>92, WATER_AMBIENT=>19, WATER_CREATURE=>8, AXOLOTLS=>5, UNDERGROUND_WATER_CREATURE=>6, AMBIENT=>15} seen=[] hits=[] placement={blood_sac_crawler=1, crag_burrower=2} positive={blood_sac_crawler=1, crag_burrower=2}
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=crimson discardedVanillaHostiles=10 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=crimson discardedVanillaHostiles=9 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=crimson discardedVanillaHostiles=13 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=crimson discardedVanillaHostiles=10 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=crimson discardedVanillaHostiles=10 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=crimson discardedVanillaHostiles=11 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=crimson discardedVanillaHostiles=5 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=crimson discardedVanillaHostiles=7 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=crimson discardedVanillaHostiles=14 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=crimson discardedVanillaHostiles=9 noSpawnInjection=true
+WILD275_NATIVE PROGRESS phase=crimson elapsed=1500 connected=1 loaded=3454 mobcapState={MONSTER=>10, CREATURE=>93, WATER_AMBIENT=>19, WATER_CREATURE=>8, AXOLOTLS=>5, UNDERGROUND_WATER_CREATURE=>5, AMBIENT=>15} seen=[] hits=[] placement={blood_sac_crawler=1, crag_burrower=2} positive={blood_sac_crawler=1, crag_burrower=2}
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=crimson discardedVanillaHostiles=9 noSpawnInjection=true
+WILD275_NATIVE PLAYER_CHUNK_MOVE pos=BlockPos{x=356, y=31, z=-550} chunk=[22, -35] entityTicks=false loaded=4183
+WILD275_NATIVE PHASE phase=abyss anchor=BlockPos{x=356, y=31, z=-550} biome=deep_cold_ocean sky=false isVillage=false moon=0 startedTick=4619 wanted=[lantern_jelly, abyss_stalker]
+WILD275_NATIVE READY_NATIVE_NIGHT phase=abyss full=true entityTick=true spawnableChunks=289 pos=BlockPos{x=356, y=31, z=-550} villagers=0 village=false skyDarken=11 loaded=3264
+WILD275_NATIVE FINALIZE type=abyss_stalker uuid=81d4925e-f710-4a37-8f73-2df8cae8b4a8 position=BlockPos{x=331, y=44, z=-513} tick=4658 spawnReason=NATURAL biome=deep_cold_ocean
+WILD275_NATIVE JOIN type=abyss_stalker uuid=81d4925e-f710-4a37-8f73-2df8cae8b4a8 pos=BlockPos{x=331, y=44, z=-513} biome=deep_cold_ocean natural=NATURAL first=true eventTag=false loadedFromDisk=false actualLevelLookup=true tick=4658 phase=abyss
+WILD275_NATIVE PLAYER_CHUNK_MOVE pos=BlockPos{x=329, y=44, z=-513} chunk=[20, -33] entityTicks=true loaded=3265
+WILD275_NATIVE CONTROLLED_APPROACH type=abyss_stalker naturalUuid=81d4925e-f710-4a37-8f73-2df8cae8b4a8 mob=BlockPos{x=331, y=44, z=-513} player=BlockPos{x=329, y=44, z=-513} noTargetAssignment/noMobTeleport/noTerrainEdit
+WILD275_NATIVE PLAYER_CHUNK_MOVE pos=BlockPos{x=329, y=44, z=-513} chunk=[20, -33] entityTicks=true loaded=3395
+WILD275_NATIVE CONTROLLED_APPROACH type=abyss_stalker naturalUuid=81d4925e-f710-4a37-8f73-2df8cae8b4a8 mob=BlockPos{x=331, y=44, z=-513} player=BlockPos{x=329, y=44, z=-513} noTargetAssignment/noMobTeleport/noTerrainEdit
+WILD275_NATIVE PROGRESS phase=abyss elapsed=100 connected=1 loaded=3465 mobcapState={MONSTER=>21, CREATURE=>79, WATER_AMBIENT=>21, WATER_CREATURE=>5, AXOLOTLS=>1, UNDERGROUND_WATER_CREATURE=>5, AMBIENT=>15} seen=[abyss_stalker] hits=[] placement={abyss_stalker=3, blood_sac_crawler=1, crag_burrower=2} positive={abyss_stalker=1, blood_sac_crawler=1, crag_burrower=2}
+WILD275_NATIVE APPROACH_END type=abyss_stalker hit=false target=false live=true
+WILD275_NATIVE PLAYER_CHUNK_MOVE pos=BlockPos{x=356, y=31, z=-550} chunk=[22, -35] entityTicks=true loaded=3572
+WILD275_NATIVE PROGRESS phase=abyss elapsed=200 connected=1 loaded=3532 mobcapState={MONSTER=>56, CREATURE=>79, WATER_AMBIENT=>21, WATER_CREATURE=>5, AXOLOTLS=>4, UNDERGROUND_WATER_CREATURE=>5, AMBIENT=>15} seen=[abyss_stalker] hits=[] placement={abyss_stalker=3, blood_sac_crawler=1, crag_burrower=2} positive={abyss_stalker=1, blood_sac_crawler=1, crag_burrower=2}
+WILD275_NATIVE PROGRESS phase=abyss elapsed=300 connected=1 loaded=3578 mobcapState={MONSTER=>70, CREATURE=>79, WATER_AMBIENT=>21, WATER_CREATURE=>5, AXOLOTLS=>4, UNDERGROUND_WATER_CREATURE=>5, AMBIENT=>15} seen=[abyss_stalker] hits=[] placement={abyss_stalker=3, blood_sac_crawler=1, crag_burrower=2} positive={abyss_stalker=1, blood_sac_crawler=1, crag_burrower=2}
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=abyss discardedVanillaHostiles=24 noSpawnInjection=true
+WILD275_NATIVE FINALIZE type=abyss_stalker uuid=b6526f9f-494c-4d28-960e-c633f5c94506 position=BlockPos{x=330, y=45, z=-581} tick=4957 spawnReason=NATURAL biome=deep_cold_ocean
+WILD275_NATIVE FINALIZE type=lantern_jelly uuid=29777f1f-4a9c-4c59-9450-2b860f4aca0f position=BlockPos{x=332, y=49, z=-532} tick=4957 spawnReason=NATURAL biome=deep_cold_ocean
+WILD275_NATIVE FINALIZE type=lantern_jelly uuid=6854f0ff-f524-49a0-b1f9-5cc8916ef7b5 position=BlockPos{x=330, y=49, z=-530} tick=4957 spawnReason=NATURAL biome=deep_cold_ocean
+WILD275_NATIVE FINALIZE type=lantern_jelly uuid=5bb394fe-e5e1-4e71-b761-c3ebcf6abc74 position=BlockPos{x=411, y=47, z=-572} tick=4957 spawnReason=NATURAL biome=deep_cold_ocean
+WILD275_NATIVE JOIN type=abyss_stalker uuid=b6526f9f-494c-4d28-960e-c633f5c94506 pos=BlockPos{x=330, y=45, z=-581} biome=deep_cold_ocean natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=4957 phase=abyss
+WILD275_NATIVE PASSIVE_OBSERVATION type=lantern_jelly alive=true natural=true
+WILD275_NATIVE JOIN type=lantern_jelly uuid=29777f1f-4a9c-4c59-9450-2b860f4aca0f pos=BlockPos{x=332, y=49, z=-532} biome=deep_cold_ocean natural=NATURAL first=true eventTag=false loadedFromDisk=false actualLevelLookup=true tick=4957 phase=abyss
+WILD275_NATIVE PASSIVE_OBSERVATION type=lantern_jelly alive=true natural=true
+WILD275_NATIVE JOIN type=lantern_jelly uuid=6854f0ff-f524-49a0-b1f9-5cc8916ef7b5 pos=BlockPos{x=330, y=49, z=-530} biome=deep_cold_ocean natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=4957 phase=abyss
+WILD275_NATIVE PASSIVE_OBSERVATION type=lantern_jelly alive=true natural=true
+WILD275_NATIVE JOIN type=lantern_jelly uuid=5bb394fe-e5e1-4e71-b761-c3ebcf6abc74 pos=BlockPos{x=411, y=47, z=-572} biome=deep_cold_ocean natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=4957 phase=abyss
+WILD275_NATIVE PLAYER_CHUNK_MOVE pos=BlockPos{x=328, y=45, z=-581} chunk=[20, -37] entityTicks=true loaded=3578
+WILD275_NATIVE CONTROLLED_APPROACH type=abyss_stalker naturalUuid=b6526f9f-494c-4d28-960e-c633f5c94506 mob=BlockPos{x=330, y=45, z=-581} player=BlockPos{x=328, y=45, z=-581} noTargetAssignment/noMobTeleport/noTerrainEdit
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=abyss discardedVanillaHostiles=23 noSpawnInjection=true
+WILD275_NATIVE FINALIZE type=lantern_jelly uuid=8b45a921-345c-4f0e-a357-d63b628afceb position=BlockPos{x=351, y=38, z=-522} tick=4967 spawnReason=NATURAL biome=deep_cold_ocean
+WILD275_NATIVE PASSIVE_OBSERVATION type=lantern_jelly alive=true natural=true
+WILD275_NATIVE JOIN type=lantern_jelly uuid=8b45a921-345c-4f0e-a357-d63b628afceb pos=BlockPos{x=351, y=38, z=-522} biome=deep_cold_ocean natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=4967 phase=abyss
+WILD275_NATIVE FINALIZE type=lantern_jelly uuid=1fba0e6b-b126-455a-ae69-2f85d406b890 position=BlockPos{x=305, y=46, z=-613} tick=4968 spawnReason=NATURAL biome=deep_cold_ocean
+WILD275_NATIVE FINALIZE type=lantern_jelly uuid=299b1028-706d-4669-a5a7-0cd347579307 position=BlockPos{x=308, y=46, z=-611} tick=4968 spawnReason=NATURAL biome=deep_cold_ocean
+WILD275_NATIVE PASSIVE_OBSERVATION type=lantern_jelly alive=true natural=true
+WILD275_NATIVE JOIN type=lantern_jelly uuid=1fba0e6b-b126-455a-ae69-2f85d406b890 pos=BlockPos{x=305, y=46, z=-613} biome=deep_cold_ocean natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=4968 phase=abyss
+WILD275_NATIVE PASSIVE_OBSERVATION type=lantern_jelly alive=true natural=true
+WILD275_NATIVE JOIN type=lantern_jelly uuid=299b1028-706d-4669-a5a7-0cd347579307 pos=BlockPos{x=308, y=46, z=-611} biome=deep_cold_ocean natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=4968 phase=abyss
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=abyss discardedVanillaHostiles=20 noSpawnInjection=true
+WILD275_NATIVE FINALIZE type=lantern_jelly uuid=d3ca9fb4-e49a-4b7f-8b01-3efc05f12e1c position=BlockPos{x=365, y=47, z=-617} tick=4977 spawnReason=NATURAL biome=deep_cold_ocean
+WILD275_NATIVE FINALIZE type=lantern_jelly uuid=5e4502c3-4372-4afb-be9b-cccbbbf7bcbe position=BlockPos{x=365, y=47, z=-615} tick=4977 spawnReason=NATURAL biome=deep_cold_ocean
+WILD275_NATIVE FINALIZE type=abyss_stalker uuid=a9107464-4241-49dc-8946-8460ce348a1b position=BlockPos{x=313, y=41, z=-559} tick=4977 spawnReason=NATURAL biome=deep_cold_ocean
+WILD275_NATIVE PASSIVE_OBSERVATION type=lantern_jelly alive=true natural=true
+WILD275_NATIVE JOIN type=lantern_jelly uuid=d3ca9fb4-e49a-4b7f-8b01-3efc05f12e1c pos=BlockPos{x=365, y=47, z=-617} biome=deep_cold_ocean natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=4977 phase=abyss
+WILD275_NATIVE PASSIVE_OBSERVATION type=lantern_jelly alive=true natural=true
+WILD275_NATIVE JOIN type=lantern_jelly uuid=5e4502c3-4372-4afb-be9b-cccbbbf7bcbe pos=BlockPos{x=365, y=47, z=-615} biome=deep_cold_ocean natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=4977 phase=abyss
+WILD275_NATIVE JOIN type=abyss_stalker uuid=a9107464-4241-49dc-8946-8460ce348a1b pos=BlockPos{x=313, y=41, z=-559} biome=deep_cold_ocean natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=4977 phase=abyss
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=abyss discardedVanillaHostiles=20 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=abyss discardedVanillaHostiles=20 noSpawnInjection=true
+WILD275_NATIVE FINALIZE type=abyss_stalker uuid=0a13f662-d53f-4524-9256-af3348c4b703 position=BlockPos{x=331, y=41, z=-605} tick=4997 spawnReason=NATURAL biome=deep_cold_ocean
+WILD275_NATIVE JOIN type=abyss_stalker uuid=0a13f662-d53f-4524-9256-af3348c4b703 pos=BlockPos{x=331, y=41, z=-605} biome=deep_cold_ocean natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=4997 phase=abyss
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=abyss discardedVanillaHostiles=14 noSpawnInjection=true
+WILD275_NATIVE PLAYER_CHUNK_MOVE pos=BlockPos{x=328, y=45, z=-581} chunk=[20, -37] entityTicks=true loaded=3496
+WILD275_NATIVE CONTROLLED_APPROACH type=abyss_stalker naturalUuid=b6526f9f-494c-4d28-960e-c633f5c94506 mob=BlockPos{x=330, y=45, z=-581} player=BlockPos{x=328, y=45, z=-581} noTargetAssignment/noMobTeleport/noTerrainEdit
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=abyss discardedVanillaHostiles=17 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=abyss discardedVanillaHostiles=18 noSpawnInjection=true
+WILD275_NATIVE FINALIZE type=abyss_stalker uuid=966bf0c1-61b2-4cb8-986f-91aad15a03e1 position=BlockPos{x=295, y=43, z=-528} tick=5027 spawnReason=NATURAL biome=deep_cold_ocean
+WILD275_NATIVE JOIN type=abyss_stalker uuid=966bf0c1-61b2-4cb8-986f-91aad15a03e1 pos=BlockPos{x=295, y=43, z=-528} biome=deep_cold_ocean natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=5027 phase=abyss
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=abyss discardedVanillaHostiles=15 noSpawnInjection=true
+WILD275_NATIVE FINALIZE type=lantern_jelly uuid=71307c49-ff26-4538-94de-39580b0bdebc position=BlockPos{x=279, y=40, z=-558} tick=5037 spawnReason=NATURAL biome=deep_cold_ocean
+WILD275_NATIVE FINALIZE type=lantern_jelly uuid=816d2d9e-6565-4db7-a6ed-89d470d25fda position=BlockPos{x=279, y=40, z=-554} tick=5037 spawnReason=NATURAL biome=deep_cold_ocean
+WILD275_NATIVE FINALIZE type=lantern_jelly uuid=5c00ad67-fa52-4be1-b454-932aa4d3c7e4 position=BlockPos{x=312, y=39, z=-613} tick=5037 spawnReason=NATURAL biome=deep_cold_ocean
+WILD275_NATIVE PASSIVE_OBSERVATION type=lantern_jelly alive=true natural=true
+WILD275_NATIVE JOIN type=lantern_jelly uuid=71307c49-ff26-4538-94de-39580b0bdebc pos=BlockPos{x=279, y=40, z=-558} biome=deep_cold_ocean natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=5037 phase=abyss
+WILD275_NATIVE PASSIVE_OBSERVATION type=lantern_jelly alive=true natural=true
+WILD275_NATIVE JOIN type=lantern_jelly uuid=816d2d9e-6565-4db7-a6ed-89d470d25fda pos=BlockPos{x=279, y=40, z=-554} biome=deep_cold_ocean natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=5037 phase=abyss
+WILD275_NATIVE PASSIVE_OBSERVATION type=lantern_jelly alive=true natural=true
+WILD275_NATIVE JOIN type=lantern_jelly uuid=5c00ad67-fa52-4be1-b454-932aa4d3c7e4 pos=BlockPos{x=312, y=39, z=-613} biome=deep_cold_ocean natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=5037 phase=abyss
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=abyss discardedVanillaHostiles=9 noSpawnInjection=true
+WILD275_NATIVE FINALIZE type=lantern_jelly uuid=8bf9dbeb-8958-45d8-b5bf-89eb1c439d94 position=BlockPos{x=374, y=43, z=-597} tick=5047 spawnReason=NATURAL biome=deep_cold_ocean
+WILD275_NATIVE FINALIZE type=lantern_jelly uuid=b8fe54a6-67b1-4f25-83b2-7f0d7cfa7b85 position=BlockPos{x=376, y=43, z=-598} tick=5047 spawnReason=NATURAL biome=deep_cold_ocean
+WILD275_NATIVE PASSIVE_OBSERVATION type=lantern_jelly alive=true natural=true
+WILD275_NATIVE JOIN type=lantern_jelly uuid=8bf9dbeb-8958-45d8-b5bf-89eb1c439d94 pos=BlockPos{x=374, y=43, z=-597} biome=deep_cold_ocean natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=5047 phase=abyss
+WILD275_NATIVE PASSIVE_OBSERVATION type=lantern_jelly alive=true natural=true
+WILD275_NATIVE JOIN type=lantern_jelly uuid=b8fe54a6-67b1-4f25-83b2-7f0d7cfa7b85 pos=BlockPos{x=376, y=43, z=-598} biome=deep_cold_ocean natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=5047 phase=abyss
+WILD275_NATIVE PROGRESS phase=abyss elapsed=400 connected=1 loaded=3563 mobcapState={MONSTER=>70, CREATURE=>79, WATER_AMBIENT=>26, WATER_CREATURE=>5, AXOLOTLS=>4, UNDERGROUND_WATER_CREATURE=>5, AMBIENT=>15} seen=[abyss_stalker, lantern_jelly] hits=[lantern_jelly] placement={abyss_stalker=27, blood_sac_crawler=1, crag_burrower=2, lantern_jelly=19} positive={abyss_stalker=5, blood_sac_crawler=1, crag_burrower=2, lantern_jelly=13}
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=abyss discardedVanillaHostiles=13 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=abyss discardedVanillaHostiles=10 noSpawnInjection=true
+WILD275_NATIVE FINALIZE type=lantern_jelly uuid=699d6a5e-ebda-436e-9307-255559bbe289 position=BlockPos{x=372, y=50, z=-593} tick=5067 spawnReason=NATURAL biome=deep_cold_ocean
+WILD275_NATIVE PASSIVE_OBSERVATION type=lantern_jelly alive=true natural=true
+WILD275_NATIVE JOIN type=lantern_jelly uuid=699d6a5e-ebda-436e-9307-255559bbe289 pos=BlockPos{x=372, y=50, z=-593} biome=deep_cold_ocean natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=5067 phase=abyss
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=abyss discardedVanillaHostiles=11 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=abyss discardedVanillaHostiles=9 noSpawnInjection=true
+WILD275_NATIVE FINALIZE type=lantern_jelly uuid=8d31a33f-ec2c-4ee9-9e48-fe8603c9ad88 position=BlockPos{x=302, y=52, z=-599} tick=5087 spawnReason=NATURAL biome=deep_cold_ocean
+WILD275_NATIVE PASSIVE_OBSERVATION type=lantern_jelly alive=true natural=true
+WILD275_NATIVE JOIN type=lantern_jelly uuid=8d31a33f-ec2c-4ee9-9e48-fe8603c9ad88 pos=BlockPos{x=302, y=52, z=-599} biome=deep_cold_ocean natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=5087 phase=abyss
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=abyss discardedVanillaHostiles=7 noSpawnInjection=true
+WILD275_NATIVE APPROACH_END type=abyss_stalker hit=false target=false live=true
+WILD275_NATIVE PLAYER_CHUNK_MOVE pos=BlockPos{x=356, y=31, z=-550} chunk=[22, -35] entityTicks=true loaded=3569
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=abyss discardedVanillaHostiles=15 noSpawnInjection=true
+WILD275_NATIVE FINALIZE type=lantern_jelly uuid=63ec494e-4536-45ad-bf74-b69394ed4270 position=BlockPos{x=350, y=52, z=-513} tick=5107 spawnReason=NATURAL biome=deep_cold_ocean
+WILD275_NATIVE FINALIZE type=lantern_jelly uuid=2edf1bec-6a63-46f3-a4d6-27e09db0d65a position=BlockPos{x=378, y=39, z=-562} tick=5107 spawnReason=NATURAL biome=deep_cold_ocean
+WILD275_NATIVE FINALIZE type=lantern_jelly uuid=c2850730-ce8f-4909-bc9d-255542debf94 position=BlockPos{x=375, y=39, z=-563} tick=5107 spawnReason=NATURAL biome=deep_cold_ocean
+WILD275_NATIVE PASSIVE_OBSERVATION type=lantern_jelly alive=true natural=true
+WILD275_NATIVE JOIN type=lantern_jelly uuid=63ec494e-4536-45ad-bf74-b69394ed4270 pos=BlockPos{x=350, y=52, z=-513} biome=deep_cold_ocean natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=5107 phase=abyss
+WILD275_NATIVE PASSIVE_OBSERVATION type=lantern_jelly alive=true natural=true
+WILD275_NATIVE JOIN type=lantern_jelly uuid=2edf1bec-6a63-46f3-a4d6-27e09db0d65a pos=BlockPos{x=378, y=39, z=-562} biome=deep_cold_ocean natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=5107 phase=abyss
+WILD275_NATIVE PASSIVE_OBSERVATION type=lantern_jelly alive=true natural=true
+WILD275_NATIVE JOIN type=lantern_jelly uuid=c2850730-ce8f-4909-bc9d-255542debf94 pos=BlockPos{x=375, y=39, z=-563} biome=deep_cold_ocean natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=5107 phase=abyss
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=abyss discardedVanillaHostiles=15 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=abyss discardedVanillaHostiles=10 noSpawnInjection=true
+WILD275_NATIVE FINALIZE type=lantern_jelly uuid=687de7a4-cacc-4231-9781-868c7ee9bbc6 position=BlockPos{x=388, y=55, z=-556} tick=5127 spawnReason=NATURAL biome=deep_cold_ocean
+WILD275_NATIVE PASSIVE_OBSERVATION type=lantern_jelly alive=true natural=true
+WILD275_NATIVE JOIN type=lantern_jelly uuid=687de7a4-cacc-4231-9781-868c7ee9bbc6 pos=BlockPos{x=388, y=55, z=-556} biome=deep_cold_ocean natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=5127 phase=abyss
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=abyss discardedVanillaHostiles=12 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=abyss discardedVanillaHostiles=11 noSpawnInjection=true
+WILD275_NATIVE FINALIZE type=lantern_jelly uuid=da0b773a-ee2d-4041-a1d3-72dab9cd87b4 position=BlockPos{x=308, y=37, z=-515} tick=5147 spawnReason=NATURAL biome=deep_cold_ocean
+WILD275_NATIVE PASSIVE_OBSERVATION type=lantern_jelly alive=true natural=true
+WILD275_NATIVE JOIN type=lantern_jelly uuid=da0b773a-ee2d-4041-a1d3-72dab9cd87b4 pos=BlockPos{x=308, y=37, z=-515} biome=deep_cold_ocean natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=5147 phase=abyss
+WILD275_NATIVE PROGRESS phase=abyss elapsed=500 connected=1 loaded=3578 mobcapState={MONSTER=>73, CREATURE=>79, WATER_AMBIENT=>25, WATER_CREATURE=>5, AXOLOTLS=>4, UNDERGROUND_WATER_CREATURE=>5, AMBIENT=>15} seen=[abyss_stalker, lantern_jelly] hits=[lantern_jelly] placement={abyss_stalker=27, blood_sac_crawler=1, crag_burrower=2, lantern_jelly=28} positive={abyss_stalker=5, blood_sac_crawler=1, crag_burrower=2, lantern_jelly=20}
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=abyss discardedVanillaHostiles=13 noSpawnInjection=true
+WILD275_NATIVE FINALIZE type=lantern_jelly uuid=b6265972-543d-402f-91e1-2755d4dee34f position=BlockPos{x=351, y=51, z=-527} tick=5157 spawnReason=NATURAL biome=deep_cold_ocean
+WILD275_NATIVE PASSIVE_OBSERVATION type=lantern_jelly alive=true natural=true
+WILD275_NATIVE JOIN type=lantern_jelly uuid=b6265972-543d-402f-91e1-2755d4dee34f pos=BlockPos{x=351, y=51, z=-527} biome=deep_cold_ocean natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=5157 phase=abyss
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=abyss discardedVanillaHostiles=7 noSpawnInjection=true
+WILD275_NATIVE FINALIZE type=lantern_jelly uuid=44506112-002f-4924-8883-5a61491692c9 position=BlockPos{x=329, y=46, z=-567} tick=5167 spawnReason=NATURAL biome=deep_cold_ocean
+WILD275_NATIVE PASSIVE_OBSERVATION type=lantern_jelly alive=true natural=true
+WILD275_NATIVE JOIN type=lantern_jelly uuid=44506112-002f-4924-8883-5a61491692c9 pos=BlockPos{x=329, y=46, z=-567} biome=deep_cold_ocean natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=5167 phase=abyss
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=abyss discardedVanillaHostiles=6 noSpawnInjection=true
+WILD275_NATIVE FINALIZE type=lantern_jelly uuid=03382c41-2c7d-4903-ae03-32c9e8fc0955 position=BlockPos{x=372, y=54, z=-545} tick=5177 spawnReason=NATURAL biome=deep_cold_ocean
+WILD275_NATIVE FINALIZE type=lantern_jelly uuid=afbd5e91-7589-48bd-b684-40d0966ec585 position=BlockPos{x=374, y=54, z=-553} tick=5177 spawnReason=NATURAL biome=deep_cold_ocean
+WILD275_NATIVE PASSIVE_OBSERVATION type=lantern_jelly alive=true natural=true
+WILD275_NATIVE JOIN type=lantern_jelly uuid=03382c41-2c7d-4903-ae03-32c9e8fc0955 pos=BlockPos{x=372, y=54, z=-545} biome=deep_cold_ocean natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=5177 phase=abyss
+WILD275_NATIVE PASSIVE_OBSERVATION type=lantern_jelly alive=true natural=true
+WILD275_NATIVE JOIN type=lantern_jelly uuid=afbd5e91-7589-48bd-b684-40d0966ec585 pos=BlockPos{x=374, y=54, z=-553} biome=deep_cold_ocean natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=5177 phase=abyss
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=abyss discardedVanillaHostiles=6 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=abyss discardedVanillaHostiles=8 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=abyss discardedVanillaHostiles=8 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=abyss discardedVanillaHostiles=5 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=abyss discardedVanillaHostiles=5 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=abyss discardedVanillaHostiles=4 noSpawnInjection=true
+WILD275_NATIVE FINALIZE type=lantern_jelly uuid=632930b2-63d0-459f-8e63-37b8f69f3672 position=BlockPos{x=366, y=43, z=-596} tick=5237 spawnReason=NATURAL biome=deep_cold_ocean
+WILD275_NATIVE FINALIZE type=lantern_jelly uuid=ef855f74-1949-4239-96aa-537670745c89 position=BlockPos{x=365, y=43, z=-593} tick=5237 spawnReason=NATURAL biome=deep_cold_ocean
+WILD275_NATIVE PASSIVE_OBSERVATION type=lantern_jelly alive=true natural=true
+WILD275_NATIVE JOIN type=lantern_jelly uuid=632930b2-63d0-459f-8e63-37b8f69f3672 pos=BlockPos{x=366, y=43, z=-596} biome=deep_cold_ocean natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=5237 phase=abyss
+WILD275_NATIVE PASSIVE_OBSERVATION type=lantern_jelly alive=true natural=true
+WILD275_NATIVE JOIN type=lantern_jelly uuid=ef855f74-1949-4239-96aa-537670745c89 pos=BlockPos{x=365, y=43, z=-593} biome=deep_cold_ocean natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=5237 phase=abyss
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=abyss discardedVanillaHostiles=5 noSpawnInjection=true
+WILD275_NATIVE FINALIZE type=lantern_jelly uuid=1f6103de-03c9-4154-b1bc-194e2bbf85c0 position=BlockPos{x=318, y=57, z=-562} tick=5247 spawnReason=NATURAL biome=deep_cold_ocean
+WILD275_NATIVE PASSIVE_OBSERVATION type=lantern_jelly alive=true natural=true
+WILD275_NATIVE JOIN type=lantern_jelly uuid=1f6103de-03c9-4154-b1bc-194e2bbf85c0 pos=BlockPos{x=318, y=57, z=-562} biome=deep_cold_ocean natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=5247 phase=abyss
+WILD275_NATIVE PROGRESS phase=abyss elapsed=600 connected=1 loaded=3578 mobcapState={MONSTER=>73, CREATURE=>79, WATER_AMBIENT=>23, WATER_CREATURE=>5, AXOLOTLS=>7, UNDERGROUND_WATER_CREATURE=>5, AMBIENT=>15} seen=[abyss_stalker, lantern_jelly] hits=[lantern_jelly] placement={abyss_stalker=27, blood_sac_crawler=1, crag_burrower=2, lantern_jelly=38} positive={abyss_stalker=5, blood_sac_crawler=1, crag_burrower=2, lantern_jelly=27}
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=abyss discardedVanillaHostiles=4 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=abyss discardedVanillaHostiles=7 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=abyss discardedVanillaHostiles=7 noSpawnInjection=true
+WILD275_NATIVE FINALIZE type=lantern_jelly uuid=3e414896-b27c-4df8-8d43-7a341d70bb9c position=BlockPos{x=374, y=46, z=-597} tick=5277 spawnReason=NATURAL biome=deep_cold_ocean
+WILD275_NATIVE PASSIVE_OBSERVATION type=lantern_jelly alive=true natural=true
+WILD275_NATIVE JOIN type=lantern_jelly uuid=3e414896-b27c-4df8-8d43-7a341d70bb9c pos=BlockPos{x=374, y=46, z=-597} biome=deep_cold_ocean natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=5277 phase=abyss
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=abyss discardedVanillaHostiles=0 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=abyss discardedVanillaHostiles=0 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=abyss discardedVanillaHostiles=0 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=abyss discardedVanillaHostiles=0 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=abyss discardedVanillaHostiles=0 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=abyss discardedVanillaHostiles=0 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=abyss discardedVanillaHostiles=0 noSpawnInjection=true
+WILD275_NATIVE PROGRESS phase=abyss elapsed=700 connected=1 loaded=3578 mobcapState={MONSTER=>73, CREATURE=>79, WATER_AMBIENT=>20, WATER_CREATURE=>5, AXOLOTLS=>7, UNDERGROUND_WATER_CREATURE=>7, AMBIENT=>15} seen=[abyss_stalker, lantern_jelly] hits=[lantern_jelly] placement={abyss_stalker=27, blood_sac_crawler=1, crag_burrower=2, lantern_jelly=39} positive={abyss_stalker=5, blood_sac_crawler=1, crag_burrower=2, lantern_jelly=28}
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=abyss discardedVanillaHostiles=0 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=abyss discardedVanillaHostiles=0 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=abyss discardedVanillaHostiles=0 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=abyss discardedVanillaHostiles=0 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=abyss discardedVanillaHostiles=0 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=abyss discardedVanillaHostiles=0 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=abyss discardedVanillaHostiles=0 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=abyss discardedVanillaHostiles=0 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=abyss discardedVanillaHostiles=0 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=abyss discardedVanillaHostiles=0 noSpawnInjection=true
+WILD275_NATIVE PROGRESS phase=abyss elapsed=800 connected=1 loaded=3578 mobcapState={MONSTER=>70, CREATURE=>79, WATER_AMBIENT=>20, WATER_CREATURE=>5, AXOLOTLS=>7, UNDERGROUND_WATER_CREATURE=>7, AMBIENT=>15} seen=[abyss_stalker, lantern_jelly] hits=[lantern_jelly] placement={abyss_stalker=27, blood_sac_crawler=1, crag_burrower=2, lantern_jelly=39} positive={abyss_stalker=5, blood_sac_crawler=1, crag_burrower=2, lantern_jelly=28}
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=abyss discardedVanillaHostiles=0 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=abyss discardedVanillaHostiles=0 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=abyss discardedVanillaHostiles=0 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=abyss discardedVanillaHostiles=0 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=abyss discardedVanillaHostiles=0 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=abyss discardedVanillaHostiles=0 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=abyss discardedVanillaHostiles=0 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=abyss discardedVanillaHostiles=0 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=abyss discardedVanillaHostiles=0 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=abyss discardedVanillaHostiles=0 noSpawnInjection=true
+WILD275_NATIVE PROGRESS phase=abyss elapsed=900 connected=1 loaded=3578 mobcapState={MONSTER=>70, CREATURE=>79, WATER_AMBIENT=>20, WATER_CREATURE=>5, AXOLOTLS=>7, UNDERGROUND_WATER_CREATURE=>6, AMBIENT=>15} seen=[abyss_stalker, lantern_jelly] hits=[lantern_jelly] placement={abyss_stalker=27, blood_sac_crawler=1, crag_burrower=2, lantern_jelly=39} positive={abyss_stalker=5, blood_sac_crawler=1, crag_burrower=2, lantern_jelly=28}
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=abyss discardedVanillaHostiles=0 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=abyss discardedVanillaHostiles=0 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=abyss discardedVanillaHostiles=0 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=abyss discardedVanillaHostiles=5 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=abyss discardedVanillaHostiles=8 noSpawnInjection=true
+WILD275_NATIVE FINALIZE type=lantern_jelly uuid=0507805d-fc23-46f0-81e5-010ce4ed9515 position=BlockPos{x=353, y=47, z=-510} tick=5597 spawnReason=NATURAL biome=deep_cold_ocean
+WILD275_NATIVE FINALIZE type=lantern_jelly uuid=0c27040c-98d0-4556-9606-2e06cf77404f position=BlockPos{x=351, y=47, z=-510} tick=5597 spawnReason=NATURAL biome=deep_cold_ocean
+WILD275_NATIVE PASSIVE_OBSERVATION type=lantern_jelly alive=true natural=true
+WILD275_NATIVE JOIN type=lantern_jelly uuid=0507805d-fc23-46f0-81e5-010ce4ed9515 pos=BlockPos{x=353, y=47, z=-510} biome=deep_cold_ocean natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=5597 phase=abyss
+WILD275_NATIVE PASSIVE_OBSERVATION type=lantern_jelly alive=true natural=true
+WILD275_NATIVE JOIN type=lantern_jelly uuid=0c27040c-98d0-4556-9606-2e06cf77404f pos=BlockPos{x=351, y=47, z=-510} biome=deep_cold_ocean natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=5597 phase=abyss
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=abyss discardedVanillaHostiles=0 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=abyss discardedVanillaHostiles=0 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=abyss discardedVanillaHostiles=0 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=abyss discardedVanillaHostiles=0 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=abyss discardedVanillaHostiles=0 noSpawnInjection=true
+WILD275_NATIVE PROGRESS phase=abyss elapsed=1000 connected=1 loaded=3578 mobcapState={MONSTER=>72, CREATURE=>79, WATER_AMBIENT=>21, WATER_CREATURE=>5, AXOLOTLS=>7, UNDERGROUND_WATER_CREATURE=>6, AMBIENT=>15} seen=[abyss_stalker, lantern_jelly] hits=[lantern_jelly] placement={abyss_stalker=27, blood_sac_crawler=1, crag_burrower=2, lantern_jelly=41} positive={abyss_stalker=5, blood_sac_crawler=1, crag_burrower=2, lantern_jelly=30}
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=abyss discardedVanillaHostiles=0 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=abyss discardedVanillaHostiles=0 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=abyss discardedVanillaHostiles=0 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=abyss discardedVanillaHostiles=0 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=abyss discardedVanillaHostiles=0 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=abyss discardedVanillaHostiles=0 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=abyss discardedVanillaHostiles=0 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=abyss discardedVanillaHostiles=0 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=abyss discardedVanillaHostiles=0 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=abyss discardedVanillaHostiles=0 noSpawnInjection=true
+WILD275_NATIVE PROGRESS phase=abyss elapsed=1100 connected=1 loaded=3578 mobcapState={MONSTER=>72, CREATURE=>79, WATER_AMBIENT=>21, WATER_CREATURE=>5, AXOLOTLS=>7, UNDERGROUND_WATER_CREATURE=>6, AMBIENT=>15} seen=[abyss_stalker, lantern_jelly] hits=[lantern_jelly] placement={abyss_stalker=27, blood_sac_crawler=1, crag_burrower=2, lantern_jelly=41} positive={abyss_stalker=5, blood_sac_crawler=1, crag_burrower=2, lantern_jelly=30}
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=abyss discardedVanillaHostiles=0 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=abyss discardedVanillaHostiles=0 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=abyss discardedVanillaHostiles=0 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=abyss discardedVanillaHostiles=0 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=abyss discardedVanillaHostiles=0 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=abyss discardedVanillaHostiles=0 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=abyss discardedVanillaHostiles=0 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=abyss discardedVanillaHostiles=0 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=abyss discardedVanillaHostiles=0 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=abyss discardedVanillaHostiles=0 noSpawnInjection=true
+WILD275_NATIVE PROGRESS phase=abyss elapsed=1200 connected=1 loaded=3578 mobcapState={MONSTER=>70, CREATURE=>79, WATER_AMBIENT=>27, WATER_CREATURE=>5, AXOLOTLS=>7, UNDERGROUND_WATER_CREATURE=>8, AMBIENT=>15} seen=[abyss_stalker, lantern_jelly] hits=[lantern_jelly] placement={abyss_stalker=27, blood_sac_crawler=1, crag_burrower=2, lantern_jelly=41} positive={abyss_stalker=5, blood_sac_crawler=1, crag_burrower=2, lantern_jelly=30}
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=abyss discardedVanillaHostiles=8 noSpawnInjection=true
+WILD275_NATIVE FINALIZE type=lantern_jelly uuid=44a2f9c8-9b3c-4a54-93e1-d2ec04faa269 position=BlockPos{x=338, y=56, z=-531} tick=5857 spawnReason=NATURAL biome=deep_cold_ocean
+WILD275_NATIVE FINALIZE type=lantern_jelly uuid=13577add-536d-4947-a64b-c940fd909089 position=BlockPos{x=340, y=56, z=-528} tick=5857 spawnReason=NATURAL biome=deep_cold_ocean
+WILD275_NATIVE PASSIVE_OBSERVATION type=lantern_jelly alive=true natural=true
+WILD275_NATIVE JOIN type=lantern_jelly uuid=44a2f9c8-9b3c-4a54-93e1-d2ec04faa269 pos=BlockPos{x=338, y=56, z=-531} biome=deep_cold_ocean natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=5857 phase=abyss
+WILD275_NATIVE PASSIVE_OBSERVATION type=lantern_jelly alive=true natural=true
+WILD275_NATIVE JOIN type=lantern_jelly uuid=13577add-536d-4947-a64b-c940fd909089 pos=BlockPos{x=340, y=56, z=-528} biome=deep_cold_ocean natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=5857 phase=abyss
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=abyss discardedVanillaHostiles=0 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=abyss discardedVanillaHostiles=0 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=abyss discardedVanillaHostiles=0 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=abyss discardedVanillaHostiles=0 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=abyss discardedVanillaHostiles=0 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=abyss discardedVanillaHostiles=0 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=abyss discardedVanillaHostiles=0 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=abyss discardedVanillaHostiles=8 noSpawnInjection=true
+WILD275_NATIVE FINALIZE type=lantern_jelly uuid=40379b77-b5fb-4d3e-ab19-5a2e252aeff9 position=BlockPos{x=373, y=35, z=-568} tick=5937 spawnReason=NATURAL biome=deep_cold_ocean
+WILD275_NATIVE FINALIZE type=lantern_jelly uuid=acbbd2a0-b0ee-4b70-8821-16b048a5898e position=BlockPos{x=376, y=35, z=-570} tick=5937 spawnReason=NATURAL biome=deep_cold_ocean
+WILD275_NATIVE PASSIVE_OBSERVATION type=lantern_jelly alive=true natural=true
+WILD275_NATIVE JOIN type=lantern_jelly uuid=40379b77-b5fb-4d3e-ab19-5a2e252aeff9 pos=BlockPos{x=373, y=35, z=-568} biome=deep_cold_ocean natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=5937 phase=abyss
+WILD275_NATIVE PASSIVE_OBSERVATION type=lantern_jelly alive=true natural=true
+WILD275_NATIVE JOIN type=lantern_jelly uuid=acbbd2a0-b0ee-4b70-8821-16b048a5898e pos=BlockPos{x=376, y=35, z=-570} biome=deep_cold_ocean natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=5937 phase=abyss
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=abyss discardedVanillaHostiles=0 noSpawnInjection=true
+WILD275_NATIVE PROGRESS phase=abyss elapsed=1300 connected=1 loaded=3578 mobcapState={MONSTER=>70, CREATURE=>79, WATER_AMBIENT=>21, WATER_CREATURE=>5, AXOLOTLS=>6, UNDERGROUND_WATER_CREATURE=>8, AMBIENT=>16} seen=[abyss_stalker, lantern_jelly] hits=[lantern_jelly] placement={abyss_stalker=27, blood_sac_crawler=1, crag_burrower=2, lantern_jelly=45} positive={abyss_stalker=5, blood_sac_crawler=1, crag_burrower=2, lantern_jelly=34}
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=abyss discardedVanillaHostiles=0 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=abyss discardedVanillaHostiles=0 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=abyss discardedVanillaHostiles=0 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=abyss discardedVanillaHostiles=0 noSpawnInjection=true
+WILD275_NATIVE FINALIZE type=abyss_stalker uuid=c0a1cf12-c500-43db-8f4b-8990ac9713fd position=BlockPos{x=341, y=45, z=-609} tick=5995 spawnReason=NATURAL biome=deep_cold_ocean
+WILD275_NATIVE JOIN type=abyss_stalker uuid=c0a1cf12-c500-43db-8f4b-8990ac9713fd pos=BlockPos{x=341, y=45, z=-609} biome=deep_cold_ocean natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=5995 phase=abyss
+WILD275_NATIVE PLAYER_CHUNK_MOVE pos=BlockPos{x=339, y=45, z=-609} chunk=[21, -39] entityTicks=true loaded=3578
+WILD275_NATIVE CONTROLLED_APPROACH type=abyss_stalker naturalUuid=c0a1cf12-c500-43db-8f4b-8990ac9713fd mob=BlockPos{x=341, y=45, z=-609} player=BlockPos{x=339, y=45, z=-609} noTargetAssignment/noMobTeleport/noTerrainEdit
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=abyss discardedVanillaHostiles=0 noSpawnInjection=true
+WILD275_NATIVE FINALIZE type=lantern_jelly uuid=e323f4d3-b1b6-4151-af03-e6fab0c63261 position=BlockPos{x=338, y=53, z=-558} tick=5997 spawnReason=NATURAL biome=deep_cold_ocean
+WILD275_NATIVE PASSIVE_OBSERVATION type=lantern_jelly alive=true natural=true
+WILD275_NATIVE JOIN type=lantern_jelly uuid=e323f4d3-b1b6-4151-af03-e6fab0c63261 pos=BlockPos{x=338, y=53, z=-558} biome=deep_cold_ocean natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=5997 phase=abyss
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=abyss discardedVanillaHostiles=13 noSpawnInjection=true
+WILD275_NATIVE FINALIZE type=abyss_stalker uuid=9a502cbc-3f70-48ac-902b-dbd508065864 position=BlockPos{x=413, y=43, z=-574} tick=6007 spawnReason=NATURAL biome=deep_cold_ocean
+WILD275_NATIVE FINALIZE type=lantern_jelly uuid=a23f5ea1-a884-4b6b-aa2f-ab7865a81974 position=BlockPos{x=320, y=38, z=-572} tick=6007 spawnReason=NATURAL biome=deep_cold_ocean
+WILD275_NATIVE FINALIZE type=lantern_jelly uuid=9cbd1d81-e5de-4d88-a470-170cd4824097 position=BlockPos{x=319, y=38, z=-573} tick=6007 spawnReason=NATURAL biome=deep_cold_ocean
+WILD275_NATIVE JOIN type=abyss_stalker uuid=9a502cbc-3f70-48ac-902b-dbd508065864 pos=BlockPos{x=413, y=43, z=-574} biome=deep_cold_ocean natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=6007 phase=abyss
+WILD275_NATIVE PASSIVE_OBSERVATION type=lantern_jelly alive=true natural=true
+WILD275_NATIVE JOIN type=lantern_jelly uuid=a23f5ea1-a884-4b6b-aa2f-ab7865a81974 pos=BlockPos{x=320, y=38, z=-572} biome=deep_cold_ocean natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=6007 phase=abyss
+WILD275_NATIVE PASSIVE_OBSERVATION type=lantern_jelly alive=true natural=true
+WILD275_NATIVE JOIN type=lantern_jelly uuid=9cbd1d81-e5de-4d88-a470-170cd4824097 pos=BlockPos{x=319, y=38, z=-573} biome=deep_cold_ocean natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=6007 phase=abyss
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=abyss discardedVanillaHostiles=8 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=abyss discardedVanillaHostiles=10 noSpawnInjection=true
+WILD275_NATIVE FINALIZE type=lantern_jelly uuid=911e4fff-1d22-4a88-a038-7d5c6e751868 position=BlockPos{x=313, y=44, z=-577} tick=6027 spawnReason=NATURAL biome=deep_cold_ocean
+WILD275_NATIVE PASSIVE_OBSERVATION type=lantern_jelly alive=true natural=true
+WILD275_NATIVE JOIN type=lantern_jelly uuid=911e4fff-1d22-4a88-a038-7d5c6e751868 pos=BlockPos{x=313, y=44, z=-577} biome=deep_cold_ocean natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=6027 phase=abyss
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=abyss discardedVanillaHostiles=7 noSpawnInjection=true
+WILD275_NATIVE FINALIZE type=lantern_jelly uuid=aebd9bf9-38ed-4e18-8044-58767c4d4d2a position=BlockPos{x=315, y=44, z=-574} tick=6037 spawnReason=NATURAL biome=deep_cold_ocean
+WILD275_NATIVE FINALIZE type=lantern_jelly uuid=6207fb0d-5a45-4055-ab03-8af99c63ae3d position=BlockPos{x=311, y=44, z=-577} tick=6037 spawnReason=NATURAL biome=deep_cold_ocean
+WILD275_NATIVE PASSIVE_OBSERVATION type=lantern_jelly alive=true natural=true
+WILD275_NATIVE JOIN type=lantern_jelly uuid=aebd9bf9-38ed-4e18-8044-58767c4d4d2a pos=BlockPos{x=315, y=44, z=-574} biome=deep_cold_ocean natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=6037 phase=abyss
+WILD275_NATIVE PASSIVE_OBSERVATION type=lantern_jelly alive=true natural=true
+WILD275_NATIVE JOIN type=lantern_jelly uuid=6207fb0d-5a45-4055-ab03-8af99c63ae3d pos=BlockPos{x=311, y=44, z=-577} biome=deep_cold_ocean natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=6037 phase=abyss
+WILD275_NATIVE PLAYER_CHUNK_MOVE pos=BlockPos{x=339, y=45, z=-609} chunk=[21, -39] entityTicks=true loaded=3499
+WILD275_NATIVE CONTROLLED_APPROACH type=abyss_stalker naturalUuid=c0a1cf12-c500-43db-8f4b-8990ac9713fd mob=BlockPos{x=341, y=45, z=-609} player=BlockPos{x=339, y=45, z=-609} noTargetAssignment/noMobTeleport/noTerrainEdit
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=abyss discardedVanillaHostiles=9 noSpawnInjection=true
+WILD275_NATIVE FINALIZE type=lantern_jelly uuid=1c6bc446-cbaf-490a-9463-0454e4d45fd3 position=BlockPos{x=354, y=40, z=-557} tick=6047 spawnReason=NATURAL biome=deep_cold_ocean
+WILD275_NATIVE FINALIZE type=lantern_jelly uuid=ef983d73-691f-4eff-9a0b-99e658eccb7b position=BlockPos{x=358, y=40, z=-559} tick=6047 spawnReason=NATURAL biome=deep_cold_ocean
+WILD275_NATIVE PASSIVE_OBSERVATION type=lantern_jelly alive=true natural=true
+WILD275_NATIVE JOIN type=lantern_jelly uuid=1c6bc446-cbaf-490a-9463-0454e4d45fd3 pos=BlockPos{x=354, y=40, z=-557} biome=deep_cold_ocean natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=6047 phase=abyss
+WILD275_NATIVE PASSIVE_OBSERVATION type=lantern_jelly alive=true natural=true
+WILD275_NATIVE JOIN type=lantern_jelly uuid=ef983d73-691f-4eff-9a0b-99e658eccb7b pos=BlockPos{x=358, y=40, z=-559} biome=deep_cold_ocean natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=6047 phase=abyss
+WILD275_NATIVE PROGRESS phase=abyss elapsed=1400 connected=1 loaded=3499 mobcapState={MONSTER=>64, CREATURE=>79, WATER_AMBIENT=>24, WATER_CREATURE=>5, AXOLOTLS=>5, UNDERGROUND_WATER_CREATURE=>8, AMBIENT=>18} seen=[abyss_stalker, lantern_jelly] hits=[lantern_jelly] placement={abyss_stalker=31, blood_sac_crawler=1, crag_burrower=2, lantern_jelly=55} positive={abyss_stalker=7, blood_sac_crawler=1, crag_burrower=2, lantern_jelly=43}
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=abyss discardedVanillaHostiles=6 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=abyss discardedVanillaHostiles=2 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=abyss discardedVanillaHostiles=5 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=abyss discardedVanillaHostiles=6 noSpawnInjection=true
+WILD275_NATIVE FINALIZE type=lantern_jelly uuid=ee53405a-af58-4a41-8869-f63b058605d3 position=BlockPos{x=379, y=38, z=-572} tick=6087 spawnReason=NATURAL biome=deep_cold_ocean
+WILD275_NATIVE PASSIVE_OBSERVATION type=lantern_jelly alive=true natural=true
+WILD275_NATIVE JOIN type=lantern_jelly uuid=ee53405a-af58-4a41-8869-f63b058605d3 pos=BlockPos{x=379, y=38, z=-572} biome=deep_cold_ocean natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=6087 phase=abyss
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=abyss discardedVanillaHostiles=2 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=abyss discardedVanillaHostiles=6 noSpawnInjection=true
+WILD275_NATIVE FINALIZE type=lantern_jelly uuid=64842d78-eb8d-4460-8ae9-b26073c8f122 position=BlockPos{x=348, y=47, z=-556} tick=6107 spawnReason=NATURAL biome=deep_cold_ocean
+WILD275_NATIVE FINALIZE type=lantern_jelly uuid=5c4e2824-f213-40ba-975b-1d7c292470cd position=BlockPos{x=344, y=47, z=-558} tick=6107 spawnReason=NATURAL biome=deep_cold_ocean
+WILD275_NATIVE PASSIVE_OBSERVATION type=lantern_jelly alive=true natural=true
+WILD275_NATIVE JOIN type=lantern_jelly uuid=64842d78-eb8d-4460-8ae9-b26073c8f122 pos=BlockPos{x=348, y=47, z=-556} biome=deep_cold_ocean natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=6107 phase=abyss
+WILD275_NATIVE PASSIVE_OBSERVATION type=lantern_jelly alive=true natural=true
+WILD275_NATIVE JOIN type=lantern_jelly uuid=5c4e2824-f213-40ba-975b-1d7c292470cd pos=BlockPos{x=344, y=47, z=-558} biome=deep_cold_ocean natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=6107 phase=abyss
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=abyss discardedVanillaHostiles=0 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=abyss discardedVanillaHostiles=0 noSpawnInjection=true
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=abyss discardedVanillaHostiles=0 noSpawnInjection=true
+WILD275_NATIVE APPROACH_END type=abyss_stalker hit=false target=false live=true
+WILD275_NATIVE PLAYER_CHUNK_MOVE pos=BlockPos{x=356, y=31, z=-550} chunk=[22, -35] entityTicks=true loaded=3572
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=abyss discardedVanillaHostiles=0 noSpawnInjection=true
+WILD275_NATIVE PROGRESS phase=abyss elapsed=1500 connected=1 loaded=3572 mobcapState={MONSTER=>70, CREATURE=>79, WATER_AMBIENT=>20, WATER_CREATURE=>5, AXOLOTLS=>5, UNDERGROUND_WATER_CREATURE=>8, AMBIENT=>18} seen=[abyss_stalker, lantern_jelly] hits=[lantern_jelly] placement={abyss_stalker=31, blood_sac_crawler=1, crag_burrower=2, lantern_jelly=61} positive={abyss_stalker=7, blood_sac_crawler=1, crag_burrower=2, lantern_jelly=46}
+WILD275_NATIVE CONTROLLED_CAP_TURNOVER phase=abyss discardedVanillaHostiles=0 noSpawnInjection=true
+WILD275_NATIVE SUMMARY reason=phases exhausted phaseCount=3 naturalJoined={abyss_stalker=81d4925e-f710-4a37-8f73-2df8cae8b4a8, lantern_jelly=29777f1f-4a9c-4c59-9450-2b860f4aca0f} attackTargets=[] hit=[lantern_jelly] placementChecks={abyss_stalker=31, blood_sac_crawler=1, crag_burrower=2, lantern_jelly=61} predicatePassed={abyss_stalker=7, blood_sac_crawler=1, crag_burrower=2, lantern_jelly=46} finalize={abyss_stalker=7, blood_sac_crawler=1, lantern_jelly=45} joins={abyss_stalker=7, lantern_jelly=45}
+WILD275_NATIVE COMPLETE_FOR_STOP
+[16:02:41] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping the server
+[16:02:41] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[16:02:41] [Server thread/INFO] [minecraft/MinecraftServer]: Saving players
+[16:02:41] [Server thread/INFO] [minecraft/MinecraftServer]: Saving worlds
+[16:02:43] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Wild275Synthetic]'/minecraft:overworld
+[16:02:52] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Wild275Synthetic]'/riftstrata:far_rift
+[16:02:52] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Wild275Synthetic]'/minecraft:the_end
+[16:02:52] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Wild275Synthetic]'/minecraft:the_nether
+[16:02:52] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (Wild275Synthetic): All chunks are saved
+[16:02:52] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (far_rift): All chunks are saved
+[16:02:52] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[16:02:52] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[16:02:52] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
