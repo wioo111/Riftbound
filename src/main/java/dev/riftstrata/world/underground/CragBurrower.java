@@ -28,6 +28,7 @@ import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.AABB;
@@ -70,20 +71,20 @@ public final class CragBurrower extends Monster implements GeoEntity {
                                    MobSpawnType reason, BlockPos pos, RandomSource random) {
         if (reason == MobSpawnType.NATURAL || reason == MobSpawnType.CHUNK_GENERATION) {
             if (pos.getY() > 35 || !level.getBiome(pos).is(CORRUPTION) || level.canSeeSky(pos)) return false;
-            boolean rockFace = false;
-            for (Direction facing : Direction.Plane.HORIZONTAL) {
-                BlockPos side = pos.relative(facing);
-                if (!level.hasChunk(side.getX() >> 4, side.getZ() >> 4)) continue;
-                var sideState = level.getBlockState(side);
-                if ((sideState.is(BlockTags.BASE_STONE_OVERWORLD) || sideState.is(Blocks.BLACKSTONE))
-                    && sideState.isFaceSturdy(level, side, facing.getOpposite())) {
-                    rockFace = true;
-                    break;
-                }
-            }
-            if (!rockFace) return false;
+            if (!hasRockFace(level, pos)) return false;
         }
         return Monster.checkMonsterSpawnRules(type, level, reason, pos, random);
+    }
+
+    private static boolean hasRockFace(LevelReader level, BlockPos pos) {
+        for (Direction facing : Direction.Plane.HORIZONTAL) {
+            BlockPos side = pos.relative(facing);
+            if (!level.hasChunkAt(side)) continue;
+            var state = level.getBlockState(side);
+            if ((state.is(BlockTags.BASE_STONE_OVERWORLD) || state.is(Blocks.BLACKSTONE))
+                    && state.isFaceSturdy(level, side, facing.getOpposite())) return true;
+        }
+        return false;
     }
 
     @Override protected void defineSynchedData() {
@@ -126,7 +127,7 @@ public final class CragBurrower extends Monster implements GeoEntity {
         AmbushGoal() { setFlags(EnumSet.of(Flag.MOVE, Flag.LOOK)); }
 
         @Override public boolean canUse() {
-            return tickCount >= nextRush && onGround() && !isInWater()
+            return tickCount >= nextRush && onGround() && !isInWater() && hasRockFace(level(), blockPosition())
                 && targetIsReachable(getTarget(), 25);
         }
 
