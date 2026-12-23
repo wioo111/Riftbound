@@ -1,0 +1,13 @@
+{
+  "test": [
+    "QA_CRYSTAL_TRADE_PASS existingOtherMap=true opens=4 vanillaOfferPackets=4 cues=2 heldMapSuppressed=true cooldownSuppressed=true"
+  ],
+  "arm": "B",
+  "jar": "72f194c6d116f19cdc3ca6ff165525a64e071b6e6ffe870ec4f34bad2622109b",
+  "exit": 0,
+  "stop_eof": true,
+  "removed_tickets": true,
+  "failure": null,
+  "save_dimension_count": 4,
+  "sha": "7950ebd112dc12be1fb8108e7d92d9b35f8b20da5f83064a7159c3787a000d5d"
+}

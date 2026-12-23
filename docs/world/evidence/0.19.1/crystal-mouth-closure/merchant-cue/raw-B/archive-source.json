@@ -1,0 +1,25 @@
+{
+  "seed": 2029,
+  "full": true,
+  "base": [
+    144,
+    -33,
+    128
+  ],
+  "rotation": 1,
+  "anchor": [
+    148,
+    -32,
+    135
+  ],
+  "profile": "vault",
+  "actual_nbt": {
+    "sill": 2,
+    "original_cave_air": 6,
+    "dry_columns": 8,
+    "floors": 8,
+    "anchored_lamps": 2,
+    "crystal_columns": 6
+  },
+  "scope": "natural archived chunk physical witness only; no player sight or new production runtime"
+}
