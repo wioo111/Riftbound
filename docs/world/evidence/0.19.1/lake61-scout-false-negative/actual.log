@@ -1,0 +1,4 @@
+REAL seed2029 FULL: old misses; new matches {'x': -176, 'y': 10, 'z': 96, 'facing': 3, 'kind': 'underground_lake', 'variant': 'sealed_pool'}
+REAL 4 neighboring FULL controls: no sealed pool
+MODERN controls: water with one non-source, missing lamp, sill, dry exterior all reject
+HISTORIC synthetic fixture: retains legacy result; no historic natural positive claimed
