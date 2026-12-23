@@ -1,0 +1,67 @@
+{
+  "scope": "controlled actual Forge dedicated server, no natural spawn/no GUI claims",
+  "productExpected": "07a71bb5f3f1050e5a4b13d45b7ff35d4d509ad5ee8cc9c5f0f6d177459e8b56",
+  "fixtureExpected": "dc10f3e6b3a3d6d289f21ecae88f9d7d72581bb917e1a40cbf8c7c5c17de0cb3",
+  "actualMods": {
+    "riftstrata-0.19.1-candidate-complete.jar": "07a71bb5f3f1050e5a4b13d45b7ff35d4d509ad5ee8cc9c5f0f6d177459e8b56",
+    "NEVER-SHIP-night275-special-counters.jar": "dc10f3e6b3a3d6d289f21ecae88f9d7d72581bb917e1a40cbf8c7c5c17de0cb3"
+  },
+  "logSHA256": "63aeb6b33c4a14383ae5257ee310280258a79e0ffcb491060d60a3ec62fdf425",
+  "runnerTerminalSHA256": "9fa6fed4eb8d879d2d450052ba6ca07f767372ab6104c87777631e0eceab2593",
+  "rawNormalStop": true,
+  "normalExit": true,
+  "savedDimensionLines": [
+    "DIM-1",
+    "DIM1",
+    "Wild275Synthetic",
+    "far_rift"
+  ],
+  "cases": [
+    {
+      "case": "mimic_sound",
+      "status": "PASS",
+      "detail": "nativeMimicSoundPackets=2 actionbarPackets=0 actualLOS=false",
+      "playerTicks": 300,
+      "hp": 20.0,
+      "mobUUID": "ea14c2f8-df8e-4c4e-a027-631688194623",
+      "strictDetail": true
+    },
+    {
+      "case": "shrieker_call",
+      "status": "PASS",
+      "detail": "preTargets=0 recruited=3 newMonsters=0 woolBlocked=true blockedTargetNull=true unblockedEligible=4",
+      "playerTicks": 144,
+      "hp": 20.0,
+      "mobUUID": "80dcffea-ff69-4927-92f5-cca390b2017c",
+      "strictDetail": true
+    },
+    {
+      "case": "coffin_fire",
+      "status": "PASS",
+      "detail": "frontalNativeSwordRejected=true actualFlintFire=true nativeFireDamage=true recovery=44",
+      "playerTicks": 101,
+      "hp": 20.0,
+      "mobUUID": "6672de08-d293-4df2-847f-844251b719b9",
+      "strictDetail": true
+    },
+    {
+      "case": "wraith_silver",
+      "status": "PASS",
+      "detail": "actualSilverProjectileHit=true visibility=true fleeTicks=40 ammo=1 silverlight_arrow joinedProjectiles=[8eafd71c-e86c-4c2d-9e2e-7bd85546247d]",
+      "playerTicks": 124,
+      "hp": 20.0,
+      "mobUUID": "a74bc29c-ca8e-49f5-8132-9e1a97fa1a01",
+      "strictDetail": true
+    },
+    {
+      "case": "wraith_salt",
+      "status": "PASS",
+      "detail": "actualSaltImpact=true fleeTicks=40 actualSlow=true visible=true originalBottleCount=1 holy_salt_bottle",
+      "playerTicks": 113,
+      "hp": 20.0,
+      "mobUUID": "82a4aa02-1a9a-4a17-a811-f8a36f33083b",
+      "strictDetail": true
+    }
+  ],
+  "pass": true
+}
