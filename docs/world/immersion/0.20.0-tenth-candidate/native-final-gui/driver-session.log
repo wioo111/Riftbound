@@ -1,0 +1,21 @@
+real Forge client pid 25
+shot <DOT_CLOUD_WORKSPACE>/qa-final-gui-prep/Run-Immersion020-FinalSmoke10-PRIVATE/screenshots/starting.png
+shot <DOT_CLOUD_WORKSPACE>/qa-final-gui-prep/Run-Immersion020-FinalSmoke10-PRIVATE/screenshots/window-first.png
+shot <DOT_CLOUD_WORKSPACE>/qa-final-gui-prep/Run-Immersion020-FinalSmoke10-PRIVATE/screenshots/final-title.png
+shot <DOT_CLOUD_WORKSPACE>/qa-final-gui-prep/Run-Immersion020-FinalSmoke10-PRIVATE/screenshots/final-old-list.png
+shot <DOT_CLOUD_WORKSPACE>/qa-final-gui-prep/Run-Immersion020-FinalSmoke10-PRIVATE/screenshots/final-old-warning.png
+shot <DOT_CLOUD_WORKSPACE>/qa-final-gui-prep/Run-Immersion020-FinalSmoke10-PRIVATE/screenshots/final-old-loaded-real.png
+shot <DOT_CLOUD_WORKSPACE>/qa-final-gui-prep/Run-Immersion020-FinalSmoke10-PRIVATE/screenshots/final-old-pause.png
+shot <DOT_CLOUD_WORKSPACE>/qa-final-gui-prep/Run-Immersion020-FinalSmoke10-PRIVATE/screenshots/final-old-saved-title.png
+shot <DOT_CLOUD_WORKSPACE>/qa-final-gui-prep/Run-Immersion020-FinalSmoke10-PRIVATE/screenshots/fresh-create-menu.png
+shot <DOT_CLOUD_WORKSPACE>/qa-final-gui-prep/Run-Immersion020-FinalSmoke10-PRIVATE/screenshots/fresh-game-settings.png
+shot <DOT_CLOUD_WORKSPACE>/qa-final-gui-prep/Run-Immersion020-FinalSmoke10-PRIVATE/screenshots/fresh-world-settings.png
+shot <DOT_CLOUD_WORKSPACE>/qa-final-gui-prep/Run-Immersion020-FinalSmoke10-PRIVATE/screenshots/fresh-world-final-settings.png
+shot <DOT_CLOUD_WORKSPACE>/qa-final-gui-prep/Run-Immersion020-FinalSmoke10-PRIVATE/screenshots/fresh-warning.png
+shot <DOT_CLOUD_WORKSPACE>/qa-final-gui-prep/Run-Immersion020-FinalSmoke10-PRIVATE/screenshots/final-fresh-firstjoin.png
+shot <DOT_CLOUD_WORKSPACE>/qa-final-gui-prep/Run-Immersion020-FinalSmoke10-PRIVATE/screenshots/final-fresh-journal.png
+shot <DOT_CLOUD_WORKSPACE>/qa-final-gui-prep/Run-Immersion020-FinalSmoke10-PRIVATE/screenshots/final-fresh-pause.png
+shot <DOT_CLOUD_WORKSPACE>/qa-final-gui-prep/Run-Immersion020-FinalSmoke10-PRIVATE/screenshots/final-fresh-saved-title.png
+shot <DOT_CLOUD_WORKSPACE>/qa-final-gui-prep/Run-Immersion020-FinalSmoke10-PRIVATE/screenshots/final-fresh-title-confirmed.png
+java exit 0
+isolated Xorg/test client terminated

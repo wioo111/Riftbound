@@ -6,7 +6,9 @@
 
 归档前 main：`8ae004673ea820a49f01797dd1d79125085dd328b90c39b31ea5ae564f0195bf`。完整归档路径和校验：[`archive/pre-cleanup-20261223`](https://github.com/wioo111/Riftstrata/tree/archive/pre-cleanup-20261223) → `c0c72643514df73fc4ed27a77f744a315fa9b0cc652dec6b6b6206fb256e06ff`；[分支恢复映射](archive/20261223-branches.csv)；[工单索引](archive/20261223-work-items.json)。本地完整 Git bundle 314,152,052 字节，SHA256 `18d8dde8c87ed92428c02860b856f623e8fb5794fee36a02c94877668e076078`，独立完整恢复及 fsck 已通过，全部168远端头与186原始refs核对成功。完整119个工单正文、评论、审查及差异数据保存在私有 A 盘归档，原GitHub记录亦可查。所有原PR/Issue及原提交 SHA 永久保留，原始正文和历史评论保留。
 
-## 本轮已满足功能验收（等待远端确认关闭）
+## 本轮已满足功能验收（部分已远端完成关闭）
+
+2026-12-24 北京时间05:02复核：公开main与正式0.19.1生产包已确认验收的 #177、#251、#281、#282、#286 已实际远端关闭为完成；未正式合流的候选修复仍保留开放工单。
 
 - [#49](https://github.com/wioo111/Riftstrata/issues/49)：原合同三种子/两群系实际普通生态记录补齐，最新fe32健康天然角色300刻实际0模组/63原版真实原生Join，真实举盾、HP20、0伤0食物，四维EOF0及母本不变。首轮安全HOLD如实保留；三种子四类真实原版NATURAL链（有加速和普通的区别）、岩面伏击改动真实A/B、狭窄/深坑/封印/返退与实际冷重载、和平/掉落和Boss同场证据一并核对；保留低频观察局限与最终总控性能回归。[补齐实测](world/evidence/0.19.1/underground49-ordinary-ratio-fe32/README.zh-CN.md)。
 

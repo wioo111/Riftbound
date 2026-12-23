@@ -1,0 +1,56 @@
+[
+  {
+    "name": "final-smoke-receipt.json",
+    "originalSHA256": "e08a652360e972177aaa10c136c235ebbaacb83feb0fb10016ba2c36fdeaccdf",
+    "archiveSHA256": "f0b04bb8d688407812b29f6d587dde0a870caaad3690020267631d948d297c9f",
+    "workspacePathRedaction": true
+  },
+  {
+    "name": "client-console.log",
+    "originalSHA256": "e8166569e600bd682f5bb85719fc8a66fe7571991a4a319498cab4aacd936b68",
+    "archiveSHA256": "b6c049e26c8faa934cdda153ced77a3d6aa58e93d2e5cf8c8a384874aa9a1ff0",
+    "workspacePathRedaction": true
+  },
+  {
+    "name": "driver-session.log",
+    "originalSHA256": "3f97036f63b8c91e6ca191f5c995d23c8d8fdbe3d0f9cfdcb81e2658d7c47fc1",
+    "archiveSHA256": "ea7f996d508ab6f60824faf03233be3f9487db984b47a48b2266a38ee9e7a645",
+    "workspacePathRedaction": true
+  },
+  {
+    "name": "screenshots/final-title.png",
+    "originalSHA256": "2c3321eadec0ab957444a7e8e7637e87eef469104314d1be159f985caad6b218",
+    "archiveSHA256": "2c3321eadec0ab957444a7e8e7637e87eef469104314d1be159f985caad6b218",
+    "workspacePathRedaction": false
+  },
+  {
+    "name": "screenshots/final-old-loaded-real.png",
+    "originalSHA256": "505a22fb3b5d2cb95a7edaf47b9c9c03e4cf4b3e0cc97e70c2571980e3827e49",
+    "archiveSHA256": "505a22fb3b5d2cb95a7edaf47b9c9c03e4cf4b3e0cc97e70c2571980e3827e49",
+    "workspacePathRedaction": false
+  },
+  {
+    "name": "screenshots/final-fresh-firstjoin.png",
+    "originalSHA256": "b7e58f22feaa70af679ff113c52eb708a458021ee70f436289af43a1489d481c",
+    "archiveSHA256": "b7e58f22feaa70af679ff113c52eb708a458021ee70f436289af43a1489d481c",
+    "workspacePathRedaction": false
+  },
+  {
+    "name": "screenshots/final-fresh-journal.png",
+    "originalSHA256": "80b9bcf39fd2833cb72443c5c538322364a17670ff78602e8cc2979652ad2cdc",
+    "archiveSHA256": "80b9bcf39fd2833cb72443c5c538322364a17670ff78602e8cc2979652ad2cdc",
+    "workspacePathRedaction": false
+  },
+  {
+    "name": "screenshots/final-old-saved-title.png",
+    "originalSHA256": "7f5fa965560e6b59dc10738a3bb5f3075f920324eb96bfa1d598830919353c5b",
+    "archiveSHA256": "7f5fa965560e6b59dc10738a3bb5f3075f920324eb96bfa1d598830919353c5b",
+    "workspacePathRedaction": false
+  },
+  {
+    "name": "screenshots/final-fresh-title-confirmed.png",
+    "originalSHA256": "e886bfd4c67b793648b673ae70c05995fe9fca090cdc83c6f5b6c21da8e15682",
+    "archiveSHA256": "e886bfd4c67b793648b673ae70c05995fe9fca090cdc83c6f5b6c21da8e15682",
+    "workspacePathRedaction": false
+  }
+]
