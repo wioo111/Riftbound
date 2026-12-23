@@ -1,0 +1,14 @@
+{
+  "exact-package-static.log": {
+    "original_sha256": "3d7e72fcfe7e78285f2764c54560a37ed5d6c9edca7a97a66d67fddbd5c36bba",
+    "archived_sha256": "b1dbe863bdc2d5ee85e184ce9666b021c54014d5f6a062329a970ced009b02f8"
+  },
+  "moon-check.log": {
+    "original_sha256": "3a25a84be6434db60127bab7f4ad6d93dffff32fe37b4202a6cfcb41c6aab66d",
+    "archived_sha256": "3a25a84be6434db60127bab7f4ad6d93dffff32fe37b4202a6cfcb41c6aab66d"
+  },
+  "cold-geometry-evidence.json": {
+    "original_sha256": "2e4823880287efdb55498cbfe8e01b51d9fe57640b98ac3ced268d806738bf29",
+    "archived_sha256": "2e4823880287efdb55498cbfe8e01b51d9fe57640b98ac3ced268d806738bf29"
+  }
+}

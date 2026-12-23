@@ -1,0 +1,35 @@
+{
+  "ninth": "ce374b504b803f0b6d2376bfd5453fa8c06104da65f141db2a0ffb7f6ea024f4",
+  "tenth": "6a4d6180292e2488b880e57905faf63200a3ce0f9a9d5fdfb120fae257e64c66",
+  "unchanged": 2504,
+  "changed": [
+    {
+      "name": "dev/riftstrata/world/abyss/SchoolingCurrent.class",
+      "old": "3764e194363459347152d40ed8bd721588113eb54195c1b036fc57fb6f4e2a70",
+      "new": "2b4b604de3aa0d148d56e55a3d1b9feb26ca79e3a3ae40100d2097be55895937"
+    },
+    {
+      "name": "dev/riftstrata/world/echoes/TidalEcho$Data.class",
+      "old": "404ffdd4b3ba79b64e95b751a9e21b155c7e00ee9953f6494d4693b67d6b7439",
+      "new": "de1f7cdf781d79d48b9d855c02050442bac4624b9dc34da5ff65e3ffc51976ae"
+    },
+    {
+      "name": "dev/riftstrata/world/echoes/TidalEcho$NaturalSite.class",
+      "old": "97aed4e31f4a36b20eb1741a1205db9d30d25d4c541d18b6fce51f011fb56fd9",
+      "new": "a8e58d470b61de1e0b2e3d9a990b32f4ad1ad3ce192825f7aa1ae47197a4c4ab"
+    },
+    {
+      "name": "dev/riftstrata/world/echoes/TidalEcho$Period.class",
+      "old": "7f6b5f3ec73267c64796a74af1ec9f255aa6a3891162bf2f1186f0f4f5b8a3f7",
+      "new": "8c58dbfc09a7d8550c6bbbfc71b0e5d1407c90f22cb704d902286b8684d31c44"
+    },
+    {
+      "name": "dev/riftstrata/world/echoes/TidalEcho.class",
+      "old": "402675d21347a6383daa0ab0ad390180e09ae6e7a4e9c4808ef25cad0ed0043d",
+      "new": "eba20070765ec97308bfc74f5540e4e666a51a07bcdece489ecbe179604754d9"
+    }
+  ],
+  "added": [
+    "dev/riftstrata/world/abyss/SchoolingCurrent$Pulse.class"
+  ]
+}

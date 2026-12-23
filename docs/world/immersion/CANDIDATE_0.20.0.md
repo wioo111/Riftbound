@@ -1,9 +1,10 @@
 # 0.20.0 万物有灵 · 统一验收候选
 
-当前第九候选源码：`caf7105a6e40a6e154425d055ad7ee61a5ca2fdbfd1463cf3ec617eb68d404d2`；单一完整包 9,111,736 字节，SHA-256 `ce374b504b803f0b6d2376bfd5453fa8c06104da65f141db2a0ffb7f6ea024f4`。Minecraft 1.20.1 / Forge 47.3.0 / Java 17，内嵌必要的 GeckoLib 4.8.6；无额外前置模组。现有 0.19.1 正式历史包保持不变。本页尚不代表正式发布。
+当前第十候选源码：`2d1551f1d824bf5ab746d0e4d4e7bc81e0c5fa8ac7d367fff54f90a0846b3aa7`；单一完整包 9,113,174 字节，SHA-256 `6a4d6180292e2488b880e57905faf63200a3ce0f9a9d5fdfb120fae257e64c66`。Minecraft 1.20.1 / Forge 47.3.0 / Java 17，内嵌必要的 GeckoLib 4.8.6；无额外前置模组。现有 0.19.1 正式历史包保持不变。本页尚不代表正式发布。
 
 - [35种生物探索手记](../IMMERSION_0.20.zh-CN.md)；各自六大维度及525条细项以[完整需求矩阵](0.20.0-seventh-candidate/task-matrix.json)为基线。最新补验、以下记录与该基线并读，不将已经整合等同为每条自然过程已观察。
-- [第九完整编译、全量资源再生成、实际静态和月亮领主专项](0.20.0-ninth-candidate/README.md)：新增六地牢实际房间变体、异界已确认地标卸载后的记忆，其他2495包成员逐字节保持第八。正在补真实原生和精确第九图形验收。
+- [第十完整编译、全量资源再生成、实际静态和月亮领主专项](0.20.0-tenth-candidate/README.md)：已恢复潮涌原核心无鱼时，同一自然设施真实上层水路的水平微流，不增鱼，不扩大频率/预算。当前真实修复、原生鱼移动与到期补验运行。
+- [第九完整编译、全量资源再生成、实际静态和月亮领主专项](0.20.0-ninth-candidate/README.md)：新增六地牢实际房间变体、异界已确认地标卸载后的记忆，其他2495包成员逐字节保持第八。[六室受控原生实际通过](0.20.0-ninth-candidate/native-dungeon-room-variants/README.md)和[原天然地标冷持久实际通过](0.20.0-ninth-candidate/native-landmark-memory271/README.md)，实际自然塔近配对仍未确认；最终图形烟测使用第十。
 - [第八完整编译、静态资源和精确包测试](0.20.0-eighth-candidate/README.md)；第七与第八所有模型、贴图、声音、注册资源和其余类逐字节一致，只有鹿与鲸的四个编译类变化。
 - [实际35种图形客户端验收](35-native-client-71f81f79/README.md)；[第七四处模型修复与实际旧存档重登](0.20.0-seventh-client/README.md)；[第八精确包冷启动、实际旧合成存档加载及正常保存退出通过](0.20.0-eighth-candidate/final-client-smoke/README.md)。
 - [天然沉船结构、两个真实入口、取物及返程](native-wreck109-825cc7ea/README.md) 已通过。未使用专属探索装备或强制加载，该证据属于受控生存路线验证。
