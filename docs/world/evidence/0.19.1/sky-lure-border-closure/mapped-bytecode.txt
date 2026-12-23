@@ -1,0 +1,257 @@
+Compiled from "SkyLure.java"
+public final class dev.riftstrata.SkyLure extends dev.riftstrata.HintedItem {
+  dev.riftstrata.SkyLure();
+    Code:
+       0: aload_0
+       1: new           #7                  // class net/minecraft/world/item/Item$Properties
+       4: dup
+       5: invokespecial #19                 // Method net/minecraft/world/item/Item$Properties."<init>":()V
+       8: bipush        16
+      10: invokevirtual #23                 // Method net/minecraft/world/item/Item$Properties.m_41487_:(I)Lnet/minecraft/world/item/Item$Properties;
+      13: getstatic     #29                 // Field net/minecraft/world/item/Rarity.UNCOMMON:Lnet/minecraft/world/item/Rarity;
+      16: invokevirtual #33                 // Method net/minecraft/world/item/Item$Properties.m_41497_:(Lnet/minecraft/world/item/Rarity;)Lnet/minecraft/world/item/Item$Properties;
+      19: invokespecial #36                 // Method dev/riftstrata/HintedItem."<init>":(Lnet/minecraft/world/item/Item$Properties;)V
+      22: return
+
+  static boolean fullyInside(net.minecraft.world.level.border.WorldBorder, net.minecraft.world.phys.AABB);
+    Code:
+       0: aload_1
+       1: getfield      #44                 // Field net/minecraft/world/phys/AABB.f_82288_:D
+       4: aload_0
+       5: invokevirtual #50                 // Method net/minecraft/world/level/border/WorldBorder.m_61955_:()D
+       8: dcmpl
+       9: iflt          52
+      12: aload_1
+      13: getfield      #53                 // Field net/minecraft/world/phys/AABB.f_82291_:D
+      16: aload_0
+      17: invokevirtual #56                 // Method net/minecraft/world/level/border/WorldBorder.m_61957_:()D
+      20: dcmpg
+      21: ifgt          52
+      24: aload_1
+      25: getfield      #59                 // Field net/minecraft/world/phys/AABB.f_82290_:D
+      28: aload_0
+      29: invokevirtual #62                 // Method net/minecraft/world/level/border/WorldBorder.m_61956_:()D
+      32: dcmpl
+      33: iflt          52
+      36: aload_1
+      37: getfield      #65                 // Field net/minecraft/world/phys/AABB.f_82293_:D
+      40: aload_0
+      41: invokevirtual #68                 // Method net/minecraft/world/level/border/WorldBorder.m_61958_:()D
+      44: dcmpg
+      45: ifgt          52
+      48: iconst_1
+      49: goto          53
+      52: iconst_0
+      53: ireturn
+
+  public net.minecraft.world.InteractionResult m_6225_(net.minecraft.world.item.context.UseOnContext);
+    Code:
+       0: aload_1
+       1: invokevirtual #76                 // Method net/minecraft/world/item/context/UseOnContext.m_43723_:()Lnet/minecraft/world/entity/player/Player;
+       4: astore_2
+       5: aload_1
+       6: invokevirtual #80                 // Method net/minecraft/world/item/context/UseOnContext.m_43725_:()Lnet/minecraft/world/level/Level;
+       9: astore_3
+      10: aload_2
+      11: ifnonnull     18
+      14: getstatic     #86                 // Field net/minecraft/world/InteractionResult.FAIL:Lnet/minecraft/world/InteractionResult;
+      17: areturn
+      18: aload_3
+      19: getfield      #94                 // Field net/minecraft/world/level/Level.f_46443_:Z
+      22: ifeq          29
+      25: getstatic     #97                 // Field net/minecraft/world/InteractionResult.SUCCESS:Lnet/minecraft/world/InteractionResult;
+      28: areturn
+      29: aload_1
+      30: invokevirtual #101                // Method net/minecraft/world/item/context/UseOnContext.m_8083_:()Lnet/minecraft/core/BlockPos;
+      33: invokevirtual #106                // Method net/minecraft/core/BlockPos.m_7494_:()Lnet/minecraft/core/BlockPos;
+      36: astore        4
+      38: aload_3
+      39: invokevirtual #110                // Method net/minecraft/world/level/Level.m_46468_:()J
+      42: ldc2_w        #111                // long 24000l
+      45: invokestatic  #118                // Method java/lang/Math.floorMod:(JJ)J
+      48: lstore        5
+      50: aload_3
+      51: invokevirtual #122                // Method net/minecraft/world/level/Level.m_46472_:()Lnet/minecraft/resources/ResourceKey;
+      54: getstatic     #126                // Field net/minecraft/world/level/Level.f_46428_:Lnet/minecraft/resources/ResourceKey;
+      57: if_acmpeq     65
+      60: ldc           #128                // String riftstrata.lure.overworld
+      62: goto          104
+      65: aload         4
+      67: invokevirtual #132                // Method net/minecraft/core/BlockPos.m_123342_:()I
+      70: bipush        100
+      72: if_icmpge     80
+      75: ldc           #134                // String riftstrata.lure.altitude
+      77: goto          104
+      80: lload         5
+      82: ldc2_w        #135                // long 11000l
+      85: lcmp
+      86: iflt          98
+      89: lload         5
+      91: ldc2_w        #137                // long 14000l
+      94: lcmp
+      95: iflt          103
+      98: ldc           #140                // String riftstrata.lure.dusk
+     100: goto          104
+     103: aconst_null
+     104: astore        7
+     106: aload         7
+     108: ifnull        125
+     111: aload_2
+     112: aload         7
+     114: invokestatic  #148                // InterfaceMethod net/minecraft/network/chat/Component.m_237115_:(Ljava/lang/String;)Lnet/minecraft/network/chat/MutableComponent;
+     117: iconst_1
+     118: invokevirtual #152                // Method net/minecraft/world/entity/player/Player.m_5661_:(Lnet/minecraft/network/chat/Component;Z)V
+     121: getstatic     #86                 // Field net/minecraft/world/InteractionResult.FAIL:Lnet/minecraft/world/InteractionResult;
+     124: areturn
+     125: getstatic     #158                // Field dev/riftstrata/Riftstrata.RAY:Lnet/minecraftforge/registries/RegistryObject;
+     128: invokevirtual #164                // Method net/minecraftforge/registries/RegistryObject.get:()Ljava/lang/Object;
+     131: checkcast     #166                // class net/minecraft/world/entity/EntityType
+     134: aload_3
+     135: invokevirtual #170                // Method net/minecraft/world/entity/EntityType.m_20615_:(Lnet/minecraft/world/level/Level;)Lnet/minecraft/world/entity/Entity;
+     138: checkcast     #172                // class dev/riftstrata/RiftRay
+     141: astore        8
+     143: aload         8
+     145: ifnonnull     162
+     148: aload_2
+     149: ldc           #174                // String riftstrata.lure.failed
+     151: invokestatic  #148                // InterfaceMethod net/minecraft/network/chat/Component.m_237115_:(Ljava/lang/String;)Lnet/minecraft/network/chat/MutableComponent;
+     154: iconst_1
+     155: invokevirtual #152                // Method net/minecraft/world/entity/player/Player.m_5661_:(Lnet/minecraft/network/chat/Component;Z)V
+     158: getstatic     #86                 // Field net/minecraft/world/InteractionResult.FAIL:Lnet/minecraft/world/InteractionResult;
+     161: areturn
+     162: aload         8
+     164: aload         4
+     166: invokevirtual #177                // Method net/minecraft/core/BlockPos.m_123341_:()I
+     169: i2d
+     170: ldc2_w        #178                // double 0.5d
+     173: dadd
+     174: aload         4
+     176: invokevirtual #132                // Method net/minecraft/core/BlockPos.m_123342_:()I
+     179: bipush        6
+     181: iadd
+     182: i2d
+     183: aload         4
+     185: invokevirtual #182                // Method net/minecraft/core/BlockPos.m_123343_:()I
+     188: i2d
+     189: ldc2_w        #178                // double 0.5d
+     192: dadd
+     193: aload_2
+     194: invokevirtual #186                // Method net/minecraft/world/entity/player/Player.m_146908_:()F
+     197: ldc           #187                // float 180.0f
+     199: fadd
+     200: fconst_0
+     201: invokevirtual #191                // Method dev/riftstrata/RiftRay.m_7678_:(DDDFF)V
+     204: aload         8
+     206: invokevirtual #195                // Method dev/riftstrata/RiftRay.m_20191_:()Lnet/minecraft/world/phys/AABB;
+     209: ldc2_w        #196                // double 2.0d
+     212: dconst_1
+     213: ldc2_w        #196                // double 2.0d
+     216: invokevirtual #201                // Method net/minecraft/world/phys/AABB.m_82377_:(DDD)Lnet/minecraft/world/phys/AABB;
+     219: dconst_0
+     220: ldc2_w        #202                // double -5.0d
+     223: dconst_0
+     224: invokevirtual #206                // Method net/minecraft/world/phys/AABB.m_82363_:(DDD)Lnet/minecraft/world/phys/AABB;
+     227: astore        9
+     229: aconst_null
+     230: astore        10
+     232: aload_3
+     233: invokevirtual #210                // Method net/minecraft/world/level/Level.m_46791_:()Lnet/minecraft/world/Difficulty;
+     236: getstatic     #216                // Field net/minecraft/world/Difficulty.PEACEFUL:Lnet/minecraft/world/Difficulty;
+     239: if_acmpne     249
+     242: ldc           #218                // String peaceful
+     244: astore        10
+     246: goto          382
+     249: aload_3
+     250: ldc           #172                // class dev/riftstrata/RiftRay
+     252: aload         9
+     254: ldc2_w        #219                // double 40.0d
+     257: invokevirtual #224                // Method net/minecraft/world/phys/AABB.m_82400_:(D)Lnet/minecraft/world/phys/AABB;
+     260: invokedynamic #243,  0            // InvokeDynamic #0:test:()Ljava/util/function/Predicate;
+     265: invokevirtual #247                // Method net/minecraft/world/level/Level.m_6443_:(Ljava/lang/Class;Lnet/minecraft/world/phys/AABB;Ljava/util/function/Predicate;)Ljava/util/List;
+     268: invokeinterface #253,  1          // InterfaceMethod java/util/List.isEmpty:()Z
+     273: ifne          283
+     276: ldc           #255                // String near
+     278: astore        10
+     280: goto          382
+     283: aload_3
+     284: aload         4
+     286: invokevirtual #259                // Method net/minecraft/world/level/Level.m_45527_:(Lnet/minecraft/core/BlockPos;)Z
+     289: ifne          300
+     292: ldc_w         #261                // String sky
+     295: astore        10
+     297: goto          382
+     300: aload         9
+     302: getfield      #264                // Field net/minecraft/world/phys/AABB.f_82292_:D
+     305: aload_3
+     306: invokevirtual #267                // Method net/minecraft/world/level/Level.m_151558_:()I
+     309: i2d
+     310: dcmpl
+     311: iflt          322
+     314: ldc_w         #269                // String ceiling
+     317: astore        10
+     319: goto          382
+     322: aload_3
+     323: aload         9
+     325: invokevirtual #273                // Method net/minecraft/world/level/Level.m_45772_:(Lnet/minecraft/world/phys/AABB;)Z
+     328: ifeq          340
+     331: aload_3
+     332: aload         9
+     334: invokevirtual #276                // Method net/minecraft/world/level/Level.m_46855_:(Lnet/minecraft/world/phys/AABB;)Z
+     337: ifeq          348
+     340: ldc_w         #278                // String space
+     343: astore        10
+     345: goto          382
+     348: aload_3
+     349: invokevirtual #282                // Method net/minecraft/world/level/Level.m_6857_:()Lnet/minecraft/world/level/border/WorldBorder;
+     352: aload         9
+     354: invokestatic  #284                // Method fullyInside:(Lnet/minecraft/world/level/border/WorldBorder;Lnet/minecraft/world/phys/AABB;)Z
+     357: ifne          368
+     360: ldc_w         #286                // String border
+     363: astore        10
+     365: goto          382
+     368: aload_3
+     369: aload         8
+     371: invokevirtual #290                // Method net/minecraft/world/level/Level.m_7967_:(Lnet/minecraft/world/entity/Entity;)Z
+     374: ifne          382
+     377: ldc_w         #292                // String failed
+     380: astore        10
+     382: aload         10
+     384: ifnull        406
+     387: aload_2
+     388: aload         10
+     390: invokedynamic #304,  0            // InvokeDynamic #1:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+     395: invokestatic  #148                // InterfaceMethod net/minecraft/network/chat/Component.m_237115_:(Ljava/lang/String;)Lnet/minecraft/network/chat/MutableComponent;
+     398: iconst_1
+     399: invokevirtual #152                // Method net/minecraft/world/entity/player/Player.m_5661_:(Lnet/minecraft/network/chat/Component;Z)V
+     402: getstatic     #86                 // Field net/minecraft/world/InteractionResult.FAIL:Lnet/minecraft/world/InteractionResult;
+     405: areturn
+     406: aload_2
+     407: invokevirtual #308                // Method net/minecraft/world/entity/player/Player.m_150110_:()Lnet/minecraft/world/entity/player/Abilities;
+     410: getfield      #313                // Field net/minecraft/world/entity/player/Abilities.f_35937_:Z
+     413: ifne          424
+     416: aload_1
+     417: invokevirtual #317                // Method net/minecraft/world/item/context/UseOnContext.m_43722_:()Lnet/minecraft/world/item/ItemStack;
+     420: iconst_1
+     421: invokevirtual #323                // Method net/minecraft/world/item/ItemStack.m_41774_:(I)V
+     424: aload         8
+     426: invokevirtual #326                // Method dev/riftstrata/RiftRay.beginArrival:()V
+     429: aload         8
+     431: getstatic     #329                // Field dev/riftstrata/Riftstrata.CALL:Lnet/minecraftforge/registries/RegistryObject;
+     434: invokevirtual #164                // Method net/minecraftforge/registries/RegistryObject.get:()Ljava/lang/Object;
+     437: checkcast     #331                // class net/minecraft/sounds/SoundEvent
+     440: fconst_1
+     441: fconst_1
+     442: invokevirtual #335                // Method dev/riftstrata/RiftRay.m_5496_:(Lnet/minecraft/sounds/SoundEvent;FF)V
+     445: getstatic     #338                // Field net/minecraft/world/InteractionResult.CONSUME:Lnet/minecraft/world/InteractionResult;
+     448: areturn
+
+  private static boolean lambda$useOn$0(dev.riftstrata.RiftRay);
+    Code:
+       0: aload_0
+       1: instanceof    #340                // class dev/riftstrata/RayPup
+       4: ifne          11
+       7: iconst_1
+       8: goto          12
+      11: iconst_0
+      12: ireturn
+}

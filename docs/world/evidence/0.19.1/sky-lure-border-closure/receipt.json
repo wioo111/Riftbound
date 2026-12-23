@@ -1,0 +1,22 @@
+{
+  "originalSHA": "a0eb564ab5e5f2636f559e4c88e92bb7cf9761ab69c702d05767c543a42cf2e4",
+  "fixedSHA": "0c5503cca3ea35d44600c35eeb6ea5b95b968a9582e2ee8995ab0f27a1cfe4ee",
+  "fixtureSHA": "87eb0279412b18634e3ec1e284f881cc5f5f625377ce5ae3964aaa2627df92cc",
+  "realRejections": 7,
+  "uniqueBranches": 6,
+  "legalSuccesses": 1,
+  "actualForgeCancellationCount": 1,
+  "exitCode": 0,
+  "scope": "A 原生实际边界未完全包含错误。B1/B2 为独立单类映射夹具缺父类继承层，非生产错误；B3严格核原MC调用并只替换SkyLure类。",
+  "files": {
+    "A-original-native.log": "ebf57f64a7d525e2d6c7e617e6f580b77cc9dc234b3e43d0e350dc804ea2a7ad",
+    "B3-fixed-native.log": "1f2c87a4cd5f6941d83560dbcfaf175d691809ad8efec48c3837a900fff2134a",
+    "B1-mapping-HOLD.log": "11c7978e2d2982364956b3904cfd9785ccb982e7952bb9b07230f05277e95d48",
+    "B2-mapping-HOLD.log": "e77ef52a31c3d2d86d3d13711428de9c684ccf082acbd1832e62d800d4e522ab",
+    "fixed.patch": "27b70aef0747ce38363b53e1752c72bbd0c8e45f7a004274148161fdff94fefb",
+    "mapped-bytecode.txt": "ff85878df27c6e57df54d98284c683550bc70f5c828bf4bec1998bf56a6e1e93",
+    "SummonSuite.java": "8d1b25c09e82dd08554531365baa92f168d99117d0e9c222624ec4f8273dfe73",
+    "NativeSummonProbe.java": "f37964b540193e5708d5770252b9867fa80b89b8a818f55b13288654b998aa1a",
+    "run_native.py": "c6b12c21dacbfa9d10cdf2fbcde3bee48ab98d58391fce9200fce19894223b34"
+  }
+}

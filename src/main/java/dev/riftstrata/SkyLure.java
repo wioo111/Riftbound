@@ -8,6 +8,14 @@ import net.minecraft.world.item.context.UseOnContext;
 public final class SkyLure extends HintedItem {
     SkyLure() { super(new Properties().stacksTo(16).rarity(Rarity.UNCOMMON)); }
 
+    // Vanilla isWithinBounds(AABB) tests overlap, not containment. The entire
+    // summon volume must fit so a large ray cannot appear across the world border.
+    static boolean fullyInside(net.minecraft.world.level.border.WorldBorder border,
+                               net.minecraft.world.phys.AABB volume) {
+        return volume.minX >= border.getMinX() && volume.maxX <= border.getMaxX()
+            && volume.minZ >= border.getMinZ() && volume.maxZ <= border.getMaxZ();
+    }
+
     @Override public InteractionResult useOn(UseOnContext ctx) {
         var p=ctx.getPlayer();
         var w=ctx.getLevel();
@@ -35,7 +43,7 @@ public final class SkyLure extends HintedItem {
         else if (!w.canSeeSky(base)) problem="sky";
         else if (space.maxY>=w.getMaxBuildHeight()) problem="ceiling";
         else if (!w.noCollision(space) || w.containsAnyLiquid(space)) problem="space";
-        else if (!w.getWorldBorder().isWithinBounds(space)) problem="border";
+        else if (!fullyInside(w.getWorldBorder(), space)) problem="border";
         else if (!w.addFreshEntity(ray)) problem="failed";
         if (problem!=null) {
             p.displayClientMessage(Component.translatable("riftstrata.lure."+problem),true);
