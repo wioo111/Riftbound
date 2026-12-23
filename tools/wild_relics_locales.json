@@ -103,7 +103,7 @@
     "item.riftstrata.old_king_seal.detail1": "Deal 20% more damage to bosses.",
     "item.riftstrata.old_king_seal.detail2": "Deal 15% less to other hostile mobs.",
     "item.riftstrata.miners_lamp": "Miner's Lamp",
-    "item.riftstrata.miners_lamp.benefit": "Off hand: Gain night vision under cover; sparks point north",
+    "item.riftstrata.miners_lamp.benefit": "Off hand: In cover, see in the dark; sparks point north.",
     "item.riftstrata.miners_lamp.cost": "Light-sensitive foes notice you sooner",
     "item.riftstrata.miners_lamp.detail1": "Under cover: 13 s of night vision.\nThe brighter spark points north.",
     "item.riftstrata.miners_lamp.detail2": "Unalerted light-sensitive foes in sight within 9 blocks may attack.",

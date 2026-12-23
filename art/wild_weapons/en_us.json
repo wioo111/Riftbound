@@ -46,7 +46,7 @@
   "item.riftstrata.nameless_dagger.limit": "Shields can still block a backstab.",
   "item.riftstrata.ash_oath_sword.limit": "Only triggers at low health.",
   "item.riftstrata.silverlight_arrow.limit": "Infinity does not save these arrows.",
-  "item.riftstrata.armor_piercing_arrow.limit": "Shields still block it; no extra pierce against an exposed guard.",
+  "item.riftstrata.armor_piercing_arrow.limit": "Shields block it. No bonus against exposed guards.",
   "item.riftstrata.ringing_arrow.limit": "An Infinity bow still consumes this arrow.",
   "item.riftstrata.holy_salt_bottle.limit": "Only affects exposed hostile spirits.",
   "item.riftstrata.corrosion_bottle.limit": "Only affects exposed foes with armor."
