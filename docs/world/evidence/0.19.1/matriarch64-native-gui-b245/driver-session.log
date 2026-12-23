@@ -1,0 +1,17 @@
+real Forge client pid 31
+shot /workspace/scratch/8b668d397669/qa-final-gui-prep/Run-Matriarch64-Low-b245/screenshots/starting.png
+shot /workspace/scratch/8b668d397669/qa-final-gui-prep/Run-Matriarch64-Low-b245/screenshots/window-first.png
+shot /workspace/scratch/8b668d397669/qa-final-gui-prep/Run-Matriarch64-Low-b245/screenshots/status1.png
+shot /workspace/scratch/8b668d397669/qa-final-gui-prep/Run-Matriarch64-Low-b245/screenshots/title2.png
+shot /workspace/scratch/8b668d397669/qa-final-gui-prep/Run-Matriarch64-Low-b245/screenshots/worlds.png
+shot /workspace/scratch/8b668d397669/qa-final-gui-prep/Run-Matriarch64-Low-b245/screenshots/world-entry.png
+shot /workspace/scratch/8b668d397669/qa-final-gui-prep/Run-Matriarch64-Low-b245/screenshots/entry2.png
+shot /workspace/scratch/8b668d397669/qa-final-gui-prep/Run-Matriarch64-Low-b245/screenshots/accepted.png
+shot /workspace/scratch/8b668d397669/qa-final-gui-prep/Run-Matriarch64-Low-b245/screenshots/cave-status.png
+shot /workspace/scratch/8b668d397669/qa-final-gui-prep/Run-Matriarch64-Low-b245/screenshots/live-first.png
+shot /workspace/scratch/8b668d397669/qa-final-gui-prep/Run-Matriarch64-Low-b245/screenshots/live-bow.png
+shot /workspace/scratch/8b668d397669/qa-final-gui-prep/Run-Matriarch64-Low-b245/screenshots/pause.png
+shot /workspace/scratch/8b668d397669/qa-final-gui-prep/Run-Matriarch64-Low-b245/screenshots/saved-title.png
+shot /workspace/scratch/8b668d397669/qa-final-gui-prep/Run-Matriarch64-Low-b245/screenshots/world-saved.png
+java exit 0
+isolated Xorg/test client terminated

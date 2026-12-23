@@ -1,0 +1,50 @@
+{
+  "Matriarch64Playback": {
+    "source": "/tmp/rift271-boss-worker/matriarch64-stock/native-mat64-candidate2/Route271",
+    "copied_files": 61,
+    "source_manifest": "cc29aca56f88353d3b6b8ed5c35a9bd65c2bb2e756d7b1560deb8bd7ba609eff",
+    "level": "a1a94a7015bc878e230bf7b4d03f7df830c5f05271aa7f9493315e5da407ed9a",
+    "copied_changes": [
+      "advancements/64646400-0000-4000-8000-000000000064.json",
+      "advancements/64646401-0000-4000-8000-000000000064.json",
+      "level.dat",
+      "playerdata/64646400-0000-4000-8000-000000000064.dat",
+      "playerdata/64646401-0000-4000-8000-000000000064.dat",
+      "stats/64646400-0000-4000-8000-000000000064.json",
+      "stats/64646401-0000-4000-8000-000000000064.json"
+    ],
+    "original_actor": "64646401-0000-4000-8000-000000000064",
+    "playback_uuid": "64646400-0000-4000-8000-000000000064",
+    "original_actor_pos": [
+      154.5,
+      -32.0,
+      132.5
+    ],
+    "actor_health": 20.0,
+    "boss": {
+      "id": "riftstrata:crystal_matriarch",
+      "Health": 172.0,
+      "Pos": [
+        153.5,
+        -32.0,
+        136.5
+      ],
+      "Motion": [
+        0.0,
+        -0.0784000015258789,
+        0.0
+      ],
+      "MatriarchOpen": 0,
+      "MatriarchShellBroken": 0,
+      "DeathTime": 0,
+      "region": "r.0.0.mca",
+      "region_slot": 265,
+      "uuid": "6769967b-104e-4826-a1e8-821fa9c4d57e"
+    },
+    "notes": [
+      "level.dat/LevelName",
+      "remove unrelated synthetic embedded Player from copy to let genuine cave actor load",
+      "Mat QA actor UUID (copy only)"
+    ]
+  }
+}

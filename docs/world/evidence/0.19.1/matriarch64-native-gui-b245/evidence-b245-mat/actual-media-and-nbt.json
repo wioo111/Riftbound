@@ -1,0 +1,83 @@
+{
+  "production": "b24535f0ca65caaec3efab5f711bb0225237595ded2ab26d9a2513d015d012b0",
+  "paired_video": "6d8a801c3d9386e03910ad84034a9d630e3cf7a7f0438d96eb04cb5f0b733102",
+  "recorded_RMS": 0.05215253395245119,
+  "matches": [
+    {
+      "asset": "warning",
+      "asset_sha256": "d215ba233ff1107765950186fd9b337e73d932e0dff614a624292c9b984efbf8",
+      "exact_source_pitch": 0.61,
+      "tag": "REFLECT cue",
+      "correlation": 0.837715,
+      "seconds": 5.069
+    },
+    {
+      "asset": "warning",
+      "asset_sha256": "d215ba233ff1107765950186fd9b337e73d932e0dff614a624292c9b984efbf8",
+      "exact_source_pitch": 0.81,
+      "tag": "PULSE cue",
+      "correlation": 0.864338,
+      "seconds": 3.1925
+    },
+    {
+      "asset": "release",
+      "asset_sha256": "6feb9503ced71d44f121f8bb263be86c8cac92a1c8b48ba1afed21c8ed2ccfba",
+      "exact_source_pitch": 0.65,
+      "tag": "PULSE release",
+      "correlation": 0.94456,
+      "seconds": 11.3627
+    },
+    {
+      "asset": "release",
+      "asset_sha256": "6feb9503ced71d44f121f8bb263be86c8cac92a1c8b48ba1afed21c8ed2ccfba",
+      "exact_source_pitch": 0.96,
+      "tag": "REFLECT release",
+      "correlation": 0.916475,
+      "seconds": 7.225
+    },
+    {
+      "asset": "shatter",
+      "asset_sha256": "73396327abc5c710d510bb8fc3cd649529a65ac982a046e388f6069923d27699",
+      "exact_source_pitch": 0.57,
+      "tag": "shatter control",
+      "correlation": 0.065527,
+      "seconds": 8.427
+    }
+  ],
+  "player_sha": "13f4701b36cd0f1cbf65bc1dff20242ab4dd2c1034fcb3dea43e40710540ea49",
+  "player_uuid": "64646400-0000-4000-8000-000000000064",
+  "player_health": 12.502264976501465,
+  "pos": [
+    156.75193096099895,
+    -32.0,
+    132.30000001192093
+  ],
+  "arrows": [
+    [
+      "minecraft:arrow",
+      58
+    ]
+  ],
+  "boss": [
+    {
+      "id": "riftstrata:crystal_matriarch",
+      "Health": 172.0,
+      "Pos": [
+        153.5,
+        -32.0,
+        136.5
+      ],
+      "Motion": [
+        0.0,
+        -0.0784000015258789,
+        0.0
+      ],
+      "MatriarchOpen": 32,
+      "MatriarchShellBroken": 0,
+      "DeathTime": 0,
+      "region": "r.0.0.mca",
+      "region_slot": 265,
+      "uuid": "6769967b-104e-4826-a1e8-821fa9c4d57e"
+    }
+  ]
+}
