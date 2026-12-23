@@ -1,0 +1,67 @@
+{
+  "coffin_revenant": {
+    "idle": {
+      "worst_old_gap": 0.3362510045263303,
+      "worst_new_gap": -0.6637489954736706,
+      "old_floor": 0.0799737611460331,
+      "new_floor": 0.0799737611460331,
+      "foot_vertex_delta": 0.0
+    },
+    "walk": {
+      "worst_old_gap": 0.33625100452633117,
+      "worst_new_gap": -0.6637489954736688,
+      "old_floor": 0.07405406036258855,
+      "new_floor": 0.07405406036258855,
+      "foot_vertex_delta": 0.0
+    },
+    "listen": {
+      "worst_old_gap": 0.3362510045263303,
+      "worst_new_gap": -0.6637489954736706,
+      "old_floor": 0.07947402191535358,
+      "new_floor": 0.07947402191535358,
+      "foot_vertex_delta": 0.0
+    },
+    "action": {
+      "worst_old_gap": 0.3362510045263303,
+      "worst_new_gap": -0.6637489954736706,
+      "old_floor": 0.0772083046711507,
+      "new_floor": 0.0772083046711507,
+      "foot_vertex_delta": 0.0
+    },
+    "attack": {
+      "worst_old_gap": 0.3362510045263303,
+      "worst_new_gap": -0.6637489954736706,
+      "old_floor": 0.07790791389436258,
+      "new_floor": 0.07790791389436258,
+      "foot_vertex_delta": 0.0
+    },
+    "hurt": {
+      "worst_old_gap": 0.3362510045263303,
+      "worst_new_gap": -0.6637489954736706,
+      "old_floor": 0.06691287942033214,
+      "new_floor": 0.06691287942033214,
+      "foot_vertex_delta": 0.0
+    },
+    "death": {
+      "worst_old_gap": 0.3362510045263303,
+      "worst_new_gap": -0.6637489954736706,
+      "old_floor": 0.07282440698665438,
+      "new_floor": 0.07282440698665438,
+      "foot_vertex_delta": 0.0
+    },
+    "break_axe": {
+      "worst_old_gap": 0.3362510045263303,
+      "worst_new_gap": -0.6637489954736706,
+      "old_floor": 0.06647662874388127,
+      "new_floor": 0.06647662874388127,
+      "foot_vertex_delta": 0.0
+    },
+    "break_fire": {
+      "worst_old_gap": 0.3362510045263303,
+      "worst_new_gap": -0.6637489954736706,
+      "old_floor": 0.06647662874388127,
+      "new_floor": 0.06647662874388127,
+      "foot_vertex_delta": 0.0
+    }
+  }
+}

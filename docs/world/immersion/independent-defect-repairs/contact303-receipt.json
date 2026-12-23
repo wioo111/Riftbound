@@ -1,0 +1,18 @@
+{
+  "cruise": {
+    "before_worst_separation": 0.23772356286720253,
+    "after_worst_separation": -0.11807503540272535
+  },
+  "breathe": {
+    "before_worst_separation": 0.23772356286720076,
+    "after_worst_separation": -0.1339816793742159
+  },
+  "hurt": {
+    "before_worst_separation": 0.23772356286720076,
+    "after_worst_separation": -0.13803772200412112
+  },
+  "death": {
+    "before_worst_separation": 0.23772356286720076,
+    "after_worst_separation": -0.13803772200412112
+  }
+}

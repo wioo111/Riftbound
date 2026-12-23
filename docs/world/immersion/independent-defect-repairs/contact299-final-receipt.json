@@ -1,0 +1,74 @@
+{
+  "drowner": {
+    "idle": {
+      "worst_old_gap": 0.4964835887984336,
+      "worst_new_gap": -0.37126950680923443,
+      "old_floor": -0.3294444040782516,
+      "new_floor": -0.3294444040782516,
+      "foot_vertex_delta": 0.0
+    },
+    "walk": {
+      "worst_old_gap": 0.5608240346735096,
+      "worst_new_gap": -0.3069290609341593,
+      "old_floor": -0.610418096339731,
+      "new_floor": -0.610418096339731,
+      "foot_vertex_delta": 0.0
+    },
+    "listen": {
+      "worst_old_gap": 0.49648358879843313,
+      "worst_new_gap": -0.3712695068092371,
+      "old_floor": -0.18027597333536166,
+      "new_floor": -0.18027597333536166,
+      "foot_vertex_delta": 0.0
+    },
+    "action": {
+      "worst_old_gap": 0.49648358879843313,
+      "worst_new_gap": -0.3712695068092371,
+      "old_floor": -0.2469559802789904,
+      "new_floor": -0.2469559802789904,
+      "foot_vertex_delta": 0.0
+    },
+    "attack": {
+      "worst_old_gap": 0.496483588798431,
+      "worst_new_gap": -0.371269506809238,
+      "old_floor": -0.3935477352593999,
+      "new_floor": -0.3935477352593999,
+      "foot_vertex_delta": 0.0
+    },
+    "hurt": {
+      "worst_old_gap": 0.4964835887984336,
+      "worst_new_gap": -0.37126950680923443,
+      "old_floor": -2.5218217246763452,
+      "new_floor": -2.5218217246763452,
+      "foot_vertex_delta": 0.0
+    },
+    "death": {
+      "worst_old_gap": 0.6991754008912885,
+      "worst_new_gap": -0.1708860438155142,
+      "old_floor": -4.475170189190649,
+      "new_floor": -4.197912874389182,
+      "foot_vertex_delta": 0.0
+    },
+    "surface_peek": {
+      "worst_old_gap": 0.4964835887984318,
+      "worst_new_gap": -0.3712695068092371,
+      "old_floor": 1.74853122946051,
+      "new_floor": 2.5621136111179466,
+      "foot_vertex_delta": 0.0
+    },
+    "swim": {
+      "worst_old_gap": 0.4964835887984327,
+      "worst_new_gap": -0.3712695068092353,
+      "old_floor": -1.9827125287976326,
+      "new_floor": -0.9571408362848768,
+      "foot_vertex_delta": 0.0
+    },
+    "submerged_idle": {
+      "worst_old_gap": 0.4964835887984318,
+      "worst_new_gap": -0.3712695068092362,
+      "old_floor": -1.4099128692143603,
+      "new_floor": -0.3552237635626492,
+      "foot_vertex_delta": 0.0
+    }
+  }
+}

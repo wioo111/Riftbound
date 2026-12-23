@@ -1,0 +1,125 @@
+{
+  "drowner": {
+    "idle": {
+      "worst_old_gap": 0.4964835887984336,
+      "worst_new_gap": -0.45260884786069866,
+      "old_floor": -0.3294444040782516,
+      "new_floor": -0.3294444040782516,
+      "foot_vertex_delta": 0.0
+    },
+    "walk": {
+      "worst_old_gap": 0.5608240346735096,
+      "worst_new_gap": -0.38826840198562085,
+      "old_floor": -0.610418096339731,
+      "new_floor": -0.610418096339731,
+      "foot_vertex_delta": 0.0
+    },
+    "listen": {
+      "worst_old_gap": 0.49648358879843313,
+      "worst_new_gap": -0.45260884786070044,
+      "old_floor": -0.18027597333536166,
+      "new_floor": -0.18027597333536166,
+      "foot_vertex_delta": 0.0
+    },
+    "action": {
+      "worst_old_gap": 0.49648358879843313,
+      "worst_new_gap": -0.4526088478607008,
+      "old_floor": -0.2469559802789904,
+      "new_floor": -0.2469559802789904,
+      "foot_vertex_delta": 0.0
+    },
+    "attack": {
+      "worst_old_gap": 0.496483588798431,
+      "worst_new_gap": -0.45260884786070044,
+      "old_floor": -0.3935477352593999,
+      "new_floor": -0.3935477352593999,
+      "foot_vertex_delta": 0.0
+    },
+    "hurt": {
+      "worst_old_gap": 0.4964835887984336,
+      "worst_new_gap": -0.45260884786069866,
+      "old_floor": -2.5218217246763452,
+      "new_floor": -2.5218217246763452,
+      "foot_vertex_delta": 0.0
+    },
+    "death": {
+      "worst_old_gap": 0.6991754008912885,
+      "worst_new_gap": -0.24910745059473172,
+      "old_floor": -4.475170189190649,
+      "new_floor": -4.67448496313027,
+      "foot_vertex_delta": 0.0
+    },
+    "surface_peek": {
+      "worst_old_gap": 0.4964835887984318,
+      "worst_new_gap": -0.45260884786070044,
+      "old_floor": 1.74853122946051,
+      "new_floor": 2.7396317655085225,
+      "foot_vertex_delta": 0.0
+    },
+    "swim": {
+      "worst_old_gap": 0.4964835887984327,
+      "worst_new_gap": -0.45260884786069777,
+      "old_floor": -1.9827125287976326,
+      "new_floor": -1.3692908045865497,
+      "foot_vertex_delta": 0.0
+    },
+    "submerged_idle": {
+      "worst_old_gap": 0.4964835887984318,
+      "worst_new_gap": -0.45260884786070044,
+      "old_floor": -1.4099128692143603,
+      "new_floor": -0.7806883267082618,
+      "foot_vertex_delta": 0.0
+    }
+  },
+  "abyss_stalker": {
+    "swim": {
+      "worst_old_gap": 0.7423829615966326,
+      "worst_new_gap": -0.3893114291328681,
+      "old_floor": 1.2461285075664046,
+      "new_floor": 1.2461285075664046,
+      "foot_vertex_delta": null
+    },
+    "circle": {
+      "worst_old_gap": 0.7423829615966344,
+      "worst_new_gap": -0.3893114291328681,
+      "old_floor": 0.8250625337945099,
+      "new_floor": 0.8250625337945099,
+      "foot_vertex_delta": null
+    },
+    "warning": {
+      "worst_old_gap": 0.7423829615966326,
+      "worst_new_gap": -0.3893114291328681,
+      "old_floor": 1.2894716206745729,
+      "new_floor": 1.2894716206745729,
+      "foot_vertex_delta": null
+    },
+    "rush": {
+      "worst_old_gap": 0.7423829615966344,
+      "worst_new_gap": -0.3893114291328681,
+      "old_floor": 1.297665861979648,
+      "new_floor": 1.297665861979648,
+      "foot_vertex_delta": null
+    },
+    "recover": {
+      "worst_old_gap": 0.7423829615966344,
+      "worst_new_gap": -0.3893114291328681,
+      "old_floor": 0.2605814003673075,
+      "new_floor": 0.2605814003673075,
+      "foot_vertex_delta": null
+    },
+    "hurt": {
+      "worst_old_gap": 0.7423829615966326,
+      "worst_new_gap": -0.3893114291328681,
+      "old_floor": 0.4161735865171936,
+      "new_floor": 0.4161735865171936,
+      "foot_vertex_delta": null
+    },
+    "death": {
+      "worst_old_gap": 0.7423829615966326,
+      "worst_new_gap": -0.3893114291328681,
+      "old_floor": -12.355584609499397,
+      "new_floor": -12.355584609499397,
+      "foot_vertex_delta": null
+    }
+  }
+}
