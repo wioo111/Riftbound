@@ -1,0 +1,98 @@
+{
+  "pos": [
+    5610.5,
+    79.0,
+    782.5
+  ],
+  "hp": 13.486669540405273,
+  "inventory": [
+    {
+      "Slot": 0,
+      "id": "minecraft:iron_sword",
+      "Count": 1,
+      "tag": {
+        "Damage": 0
+      }
+    },
+    {
+      "Slot": 1,
+      "id": "minecraft:bread",
+      "Count": 16
+    },
+    {
+      "Slot": 2,
+      "id": "minecraft:coal",
+      "Count": 4
+    },
+    {
+      "Slot": 3,
+      "id": "minecraft:baked_potato",
+      "Count": 6
+    },
+    {
+      "Slot": 4,
+      "id": "minecraft:torch",
+      "Count": 4
+    },
+    {
+      "Slot": 5,
+      "id": "riftstrata:raw_venison",
+      "Count": 1
+    },
+    {
+      "Slot": 6,
+      "id": "riftstrata:hunter_finger",
+      "Count": 1
+    },
+    {
+      "Slot": 7,
+      "id": "minecraft:string",
+      "Count": 3
+    },
+    {
+      "Slot": 8,
+      "id": "minecraft:arrow",
+      "Count": 9
+    },
+    {
+      "Slot": 100,
+      "id": "minecraft:iron_boots",
+      "Count": 1,
+      "tag": {
+        "Damage": 14
+      }
+    },
+    {
+      "Slot": 101,
+      "id": "minecraft:iron_leggings",
+      "Count": 1,
+      "tag": {
+        "Damage": 14
+      }
+    },
+    {
+      "Slot": 102,
+      "id": "minecraft:iron_chestplate",
+      "Count": 1,
+      "tag": {
+        "Damage": 14
+      }
+    },
+    {
+      "Slot": 103,
+      "id": "minecraft:iron_helmet",
+      "Count": 1,
+      "tag": {
+        "Damage": 14
+      }
+    },
+    {
+      "Slot": -106,
+      "id": "minecraft:shield",
+      "Count": 1,
+      "tag": {
+        "Damage": 0
+      }
+    }
+  ]
+}
