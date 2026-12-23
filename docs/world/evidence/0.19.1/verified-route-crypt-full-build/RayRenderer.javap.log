@@ -1,0 +1,19 @@
+Compiled from "RayRenderer.java"
+public final class dev.riftstrata.client.RayRenderer extends dev.riftstrata.client.ArrivalRenderer<dev.riftstrata.RiftRay> {
+  static final java.util.Map<dev.riftstrata.RiftRay, net.minecraft.world.phys.Vec3[]> tips;
+  public static void register(net.minecraftforge.client.event.EntityRenderersEvent$RegisterRenderers);
+  private dev.riftstrata.client.RayRenderer(net.minecraft.client.renderer.entity.EntityRendererProvider$Context);
+  public void render(dev.riftstrata.RiftRay, float, float, com.mojang.blaze3d.vertex.PoseStack, net.minecraft.client.renderer.MultiBufferSource, int);
+  public boolean shouldRender(dev.riftstrata.RiftRay, net.minecraft.client.renderer.culling.Frustum, double, double, double);
+  protected float getDeathMaxRotation(dev.riftstrata.RiftRay);
+  protected void applyRotations(dev.riftstrata.RiftRay, com.mojang.blaze3d.vertex.PoseStack, float, float, float);
+  public void createVerticesOfQuad(software.bernie.geckolib.cache.object.GeoQuad, org.joml.Matrix4f, org.joml.Vector3f, com.mojang.blaze3d.vertex.VertexConsumer, int, int, float, float, float, float);
+  public void render(net.minecraft.world.entity.Mob, float, float, com.mojang.blaze3d.vertex.PoseStack, net.minecraft.client.renderer.MultiBufferSource, int);
+  protected float getDeathMaxRotation(net.minecraft.world.entity.Entity);
+  protected void applyRotations(net.minecraft.world.entity.Entity, com.mojang.blaze3d.vertex.PoseStack, float, float, float);
+  public void m_7392_(net.minecraft.world.entity.Entity, float, float, com.mojang.blaze3d.vertex.PoseStack, net.minecraft.client.renderer.MultiBufferSource, int);
+  public boolean m_5523_(net.minecraft.world.entity.Entity, net.minecraft.client.renderer.culling.Frustum, double, double, double);
+  private static net.minecraft.world.phys.Vec3[] lambda$render$1(dev.riftstrata.RiftRay);
+  private static net.minecraft.client.renderer.entity.EntityRenderer lambda$register$0(net.minecraft.client.renderer.entity.EntityRendererProvider$Context);
+  static {};
+}

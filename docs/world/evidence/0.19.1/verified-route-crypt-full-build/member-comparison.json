@@ -1,0 +1,48 @@
+{
+  "baseline": "f77dca6f67d957d7c19041aa9b93053542ec7b6813b2ca32041a52e36b4425e9",
+  "candidate": "470e92b6d3022f26f5fa2434c75452a47016d095d2f8474b7505ac6e282c7be5",
+  "members": 2181,
+  "crc": "PASS",
+  "changed": [
+    {
+      "path": "data/riftstrata/structures/long_night/cursed_village.nbt",
+      "old_sha": "e167a881a8531b4d80e8807c74fbdafe643127b5be30bfb6b24494b5a695fbbf",
+      "new_sha": "3a3d50c88c3d994014b20501120c7d2d61498974a47f30d1f6b041aee5a0c414"
+    },
+    {
+      "path": "data/riftstrata/structures/long_night/declining_village.nbt",
+      "old_sha": "3b44b49d69524fc0c08a295fd79ab14f9c5e6626f4a3d62d8d1bab1d3dfc4d97",
+      "new_sha": "0442b888aeabc09b534f62e2ae5ddcfbdf6b9aa686d5df17cf2cd2f190ecb27b"
+    },
+    {
+      "path": "data/riftstrata/structures/long_night/lost_village.nbt",
+      "old_sha": "6f6b81bd6f3b199c6b363d36575396f60086400c4d66e56180b033c5dae9fee4",
+      "new_sha": "b5b6cdba4a44feaaa1bc6760383bb7e57d0a9473bdb9a4493d3014a79708d3fe"
+    },
+    {
+      "path": "dev/riftstrata/world/wayfinding/Wayfinding$1.class",
+      "old_sha": "b3ca3eaaf5d0066a3a39276cf3abf919d208bc0923825036c82afae667444a5b",
+      "new_sha": "0ca49ccb8b9ec41a3f22044439784d30c407f6c6945b417a3b066b777d974d21"
+    },
+    {
+      "path": "dev/riftstrata/world/wayfinding/Wayfinding.class",
+      "old_sha": "149625cfe458c78ad113d7fb411e479fa04cbaa5e2766a20f8178e762dd5908c",
+      "new_sha": "011eba33294a9651f819d707a845de40eeb2d33b76d128494a25be7890d276ba"
+    },
+    {
+      "path": "dev/riftstrata/world/wayfinding/WayfindingDirectory$Entry.class",
+      "old_sha": "2f45a033412ae4cb99856423f2bf515aa6b95b81888d498c7ccf939716d8da99",
+      "new_sha": "f48f481fd578e379835205b46650fd44f5a9d57799283e8761564e4bc0c6f2fe"
+    },
+    {
+      "path": "dev/riftstrata/world/wayfinding/WayfindingDirectory$RetiredAnchor.class",
+      "old_sha": "f3cb2c795009f895a064dbd051e7592aab971b37122c4e323b2048528ccc94bc",
+      "new_sha": "237d36d07567812503aace353617eebed9da1fbed19c916bc8e86e8908cf7ce2"
+    },
+    {
+      "path": "dev/riftstrata/world/wayfinding/WayfindingDirectory.class",
+      "old_sha": "4a7d3b9e136524ce84ed390c8172e1580cf3adb0ad1a25424f10478b086718fc",
+      "new_sha": "7ee505f60c297719bf9d274a1bc7f910b2fbd559de6ce60ebc2315e1fd21297a"
+    }
+  ]
+}
