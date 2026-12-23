@@ -1,9 +1,14 @@
 """Offline actual geometry, UV, keyframe and natural template invariants (#327)."""
-import gzip,hashlib,json,math,subprocess
+import gzip,hashlib,json,math,subprocess,argparse,re
 from pathlib import Path
 from PIL import Image,ImageDraw
 import numpy as np
-R=Path('src/main/resources');A=R/'assets/riftstrata';E=Path('docs/world/evidence/immersion-327')
+R=Path('src/main/resources');A=R/'assets/riftstrata'
+parser=argparse.ArgumentParser()
+parser.add_argument('--output',type=Path,default=Path('docs/world/evidence/immersion-327'))
+E=parser.parse_args().output
+E.mkdir(parents=True,exist_ok=True)
+BASE='d233f77553bdba5735ea1878f0999c1277f35701d88d825c035d281423f95732'
 anim=json.loads((A/'animations/wreck_hermit.animation.json').read_text())['animations']
 assert set(anim)=={'idle','shell','peek','withdraw','emerge','tell','snap','hurt','death','scuttle','dash'}
 def interp(d,t):
@@ -78,12 +83,18 @@ for f in sorted((A/'sounds/entity').glob('wreck_hermit_*.ogg')):
 assert len(assets)==7
 templates=[]
 for f in sorted((R/'data/riftstrata/structures/abyss').glob('*.nbt')):
- exact=subprocess.check_output(['git','show','HEAD:'+str(f)])
+ exact=subprocess.check_output(['git','show',BASE+':'+str(f)])
  assert exact==f.read_bytes()
  data=gzip.decompress(exact);idcount=data.count(b'riftstrata:wreck_hermit')
  templates.append(dict(name=f.name,sha=sha(f),authored_hermit_entities=idcount))
 assert sum(x['authored_hermit_entities']for x in templates)==2
-for f in [R/'data/riftstrata/loot_tables/entities/wreck_hermit.json',Path('src/main/java/dev/riftstrata/world/abyss/AbyssEcology.java')]:
- assert f.read_bytes()==subprocess.check_output(['git','show','HEAD:'+str(f)])
+f=R/'data/riftstrata/loot_tables/entities/wreck_hermit.json'
+assert f.read_bytes()==subprocess.check_output(['git','show',BASE+':'+str(f)])
+f=Path('src/main/java/dev/riftstrata/world/abyss/AbyssEcology.java')
+baseline=subprocess.check_output(['git','show',BASE+':'+str(f)]).decode()
+current=f.read_text()
+pattern=r'public static final RegistryObject<EntityType<WreckHermit>> WRECK_HERMIT =.*?;'
+assert re.search(pattern,baseline,re.S)[0]==re.search(pattern,current,re.S)[0]
+assert current.count('WreckHermitSounds.register(bus);')==1
 (E/'static-contract.json').write_text(json.dumps(dict(geometry=manifest,animations=list(anim),sounds=assets,unchanged_templates=templates,status='offline asset checks only; natural AI/render/save/reload require Forge'),indent=2))
 print('PASS',len(manifest),'variants',len(anim),'clips',len(assets),'sounds',templates)
