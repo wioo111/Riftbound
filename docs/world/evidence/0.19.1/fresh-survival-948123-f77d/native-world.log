@@ -1,0 +1,145 @@
+[04:05:36] [Server thread/INFO] [minecraft/IntegratedServer]: Starting integrated minecraft server version 1.20.1
+[04:05:36] [Server thread/INFO] [minecraft/MinecraftServer]: Generating keypair
+[04:05:37] [Server thread/INFO] [de.ri.wo.LocalUndergroundBiomes/]: Riftstrata local underground biome scope attached to vanilla Overworld
+[04:05:45] [Server thread/INFO] [minecraft/MinecraftServer]: Preparing start region for dimension minecraft:overworld
+[04:05:52] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[04:05:52] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[04:05:52] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[04:05:52] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[04:05:52] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[04:05:52] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[04:05:52] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[04:05:52] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[04:05:52] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[04:05:52] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[04:05:53] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[04:05:53] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[04:05:53] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[04:05:53] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[04:05:53] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[04:05:53] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[04:05:53] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[04:05:54] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[04:05:54] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[04:05:55] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[04:05:55] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[04:05:56] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[04:05:58] [Server thread/INFO] [ne.mi.se.pe.PermissionAPI/]: Successfully initialized permission handler forge:default_handler
+[04:05:58] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Time elapsed: 12560 ms
+[04:05:58] [Server thread/INFO] [minecraft/IntegratedServer]: Changing view distance to 2, from 10
+[04:05:58] [Server thread/INFO] [minecraft/IntegratedServer]: Changing simulation distance to 5, from 0
+[04:05:58] [Render thread/WARN] [io.ne.ut.in.SystemPropertyUtil/]: Unable to parse the boolean system property 'java.net.preferIPv6Addresses':system - using the default value: false
+[04:05:58] [Render thread/WARN] [io.ne.ut.in.MacAddressUtil/]: Failed to find a usable hardware address from the network interfaces; using random bytes: c2:9a:51:e1:34:f3:7c:e4
+[04:05:59] [Netty Local Client IO #0/INFO] [ne.mi.ne.NetworkHooks/]: Connected to a modded server.
+[04:05:59] [Server thread/INFO] [minecraft/PlayerList]: RiftFreshQA[local:E:2247c2b3] logged in with entity id 268 at (85.30000001192093, 100.0, 119.32788009231491)
+[04:05:59] [Server thread/INFO] [minecraft/MinecraftServer]: RiftFreshQA joined the game
+[04:06:00] [Render thread/WARN] [minecraft/ClientPacketListener]: Ignoring chat session from RiftFreshQA due to missing Services public key
+[04:06:00] [Worker-Main-1/WARN] [mojang/YggdrasilMinecraftSessionService]: Couldn't look up profile properties for com.mojang.authlib.GameProfile@57ec93aa[id=bdc15b0c-f947-3675-8118-4e2000a91d66,name=RiftFreshQA,properties={},legacy=false]
+com.mojang.authlib.exceptions.AuthenticationUnavailableException: Cannot contact authentication server
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:119) ~[authlib-4.0.43.jar%2379!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:91) ~[authlib-4.0.43.jar%2379!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilMinecraftSessionService.fillGameProfile(YggdrasilMinecraftSessionService.java:175) ~[authlib-4.0.43.jar%2379!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilMinecraftSessionService$1.load(YggdrasilMinecraftSessionService.java:51) ~[authlib-4.0.43.jar%2379!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilMinecraftSessionService$1.load(YggdrasilMinecraftSessionService.java:48) ~[authlib-4.0.43.jar%2379!/:?] {}
+	at com.google.common.cache.LocalCache$LoadingValueReference.loadFuture(LocalCache.java:3533) ~[guava-31.1-jre.jar%2377!/:?] {}
+	at com.google.common.cache.LocalCache$Segment.loadSync(LocalCache.java:2282) ~[guava-31.1-jre.jar%2377!/:?] {}
+	at com.google.common.cache.LocalCache$Segment.lockedGetOrLoad(LocalCache.java:2159) ~[guava-31.1-jre.jar%2377!/:?] {}
+	at com.google.common.cache.LocalCache$Segment.get(LocalCache.java:2049) ~[guava-31.1-jre.jar%2377!/:?] {}
+	at com.google.common.cache.LocalCache.get(LocalCache.java:3966) ~[guava-31.1-jre.jar%2377!/:?] {}
+	at com.google.common.cache.LocalCache.getOrLoad(LocalCache.java:3989) ~[guava-31.1-jre.jar%2377!/:?] {}
+	at com.google.common.cache.LocalCache$LocalLoadingCache.get(LocalCache.java:4950) ~[guava-31.1-jre.jar%2377!/:?] {}
+	at com.google.common.cache.LocalCache$LocalLoadingCache.getUnchecked(LocalCache.java:4956) ~[guava-31.1-jre.jar%2377!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilMinecraftSessionService.fillProfileProperties(YggdrasilMinecraftSessionService.java:149) ~[authlib-4.0.43.jar%2379!/:?] {}
+	at net.minecraft.client.Minecraft.m_91095_(Minecraft.java:2438) ~[client-1.20.1-20230612.114412-srg.jar%23150!/:?] {re:classloading,pl:accesstransformer:B,pl:runtimedistcleaner:A}
+	at net.minecraft.client.resources.SkinManager.m_118821_(SkinManager.java:107) ~[client-1.20.1-20230612.114412-srg.jar%23150!/:?] {re:classloading}
+	at java.util.concurrent.ForkJoinTask$RunnableExecuteAction.exec(ForkJoinTask.java:1395) ~[?:?] {}
+	at java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:373) ~[?:?] {}
+	at java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1182) ~[?:?] {}
+	at java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1655) ~[?:?] {}
+	at java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1622) ~[?:?] {}
+	at java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:165) ~[?:?] {}
+Caused by: java.net.UnknownHostException: sessionserver.mojang.com
+	at sun.nio.ch.NioSocketImpl.connect(NioSocketImpl.java:572) ~[?:?] {}
+	at java.net.SocksSocketImpl.connect(SocksSocketImpl.java:351) ~[?:?] {}
+	at java.net.Socket.connect(Socket.java:633) ~[?:?] {}
+	at sun.security.ssl.SSLSocketImpl.connect(SSLSocketImpl.java:304) ~[?:?] {}
+	at sun.net.NetworkClient.doConnect(NetworkClient.java:178) ~[?:?] {}
+	at sun.net.www.http.HttpClient.openServer(HttpClient.java:541) ~[?:?] {}
+	at sun.net.www.http.HttpClient.openServer(HttpClient.java:646) ~[?:?] {}
+	at sun.net.www.protocol.https.HttpsClient.<init>(HttpsClient.java:267) ~[?:?] {}
+	at sun.net.www.protocol.https.HttpsClient.New(HttpsClient.java:381) ~[?:?] {}
+	at sun.net.www.protocol.https.AbstractDelegateHttpsURLConnection.getNewHttpClient(AbstractDelegateHttpsURLConnection.java:196) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.plainConnect0(HttpURLConnection.java:1310) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.plainConnect(HttpURLConnection.java:1151) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.connect(HttpURLConnection.java:1080) ~[?:?] {}
+	at sun.net.www.protocol.https.AbstractDelegateHttpsURLConnection.connect(AbstractDelegateHttpsURLConnection.java:181) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.getInputStream0(HttpURLConnection.java:1719) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.getInputStream(HttpURLConnection.java:1644) ~[?:?] {}
+	at sun.net.www.protocol.https.HttpsURLConnectionImpl.getInputStream(HttpsURLConnectionImpl.java:224) ~[?:?] {}
+	at com.mojang.authlib.HttpAuthenticationService.performGetRequest(HttpAuthenticationService.java:140) ~[authlib-4.0.43.jar%2379!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:96) ~[authlib-4.0.43.jar%2379!/:?] {}
+	... 21 more
+[04:06:01] [Render thread/INFO] [minecraft/AdvancementList]: Loaded 116 advancements
+[04:06:24] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 2026ms or 40 ticks behind
+[04:07:02] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 23095ms or 461 ticks behind
+[04:07:05] [Server thread/INFO] [minecraft/IntegratedServer]: Saving and pausing game...
+[04:07:05] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Bench948123]'/minecraft:overworld
+[04:07:06] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Bench948123]'/riftstrata:far_rift
+[04:07:06] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Bench948123]'/minecraft:the_end
+[04:07:06] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Bench948123]'/minecraft:the_nether
+[04:08:07] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 2034ms or 40 ticks behind
+[04:08:27] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 4738ms or 94 ticks behind
+[04:08:49] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 7013ms or 140 ticks behind
+[04:09:09] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 5022ms or 100 ticks behind
+[04:09:26] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 2400ms or 48 ticks behind
+[04:10:15] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 2036ms or 40 ticks behind
+[04:11:02] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 2007ms or 40 ticks behind
+[04:11:12] [Server thread/INFO] [minecraft/MinecraftServer]: RiftFreshQA was slain by Zombie
+[04:11:12] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] RiftFreshQA was slain by Zombie
+[04:11:36] [Server thread/INFO] [minecraft/Villager]: Villager Villager['Farmer'/65, l='ServerLevel[Bench948123]', x=76.51, y=76.00, z=133.94] died, message: 'Farmer was slain by Zombie'
+[04:13:30] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 2034ms or 40 ticks behind
+[04:14:08] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 2008ms or 40 ticks behind
+[04:14:26] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 2576ms or 51 ticks behind
+[04:14:43] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 2017ms or 40 ticks behind
+[04:15:23] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 2043ms or 40 ticks behind
+[04:15:46] [Render thread/INFO] [minecraft/AdvancementList]: Loaded 119 advancements
+[04:15:52] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 2035ms or 40 ticks behind
+[04:17:57] [Render thread/INFO] [minecraft/AdvancementList]: Loaded 120 advancements
+[04:23:38] [Render thread/INFO] [minecraft/AdvancementList]: Loaded 121 advancements
+[04:23:49] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 6008ms or 120 ticks behind
+[04:25:05] [Server thread/INFO] [minecraft/MinecraftServer]: RiftFreshQA has made the advancement [Acquire Hardware]
+[04:25:05] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] RiftFreshQA has made the advancement [Acquire Hardware]
+[04:25:05] [Render thread/INFO] [minecraft/AdvancementList]: Loaded 148 advancements
+[04:25:25] [Server thread/INFO] [minecraft/MinecraftServer]: RiftFreshQA has made the advancement [Isn't It Iron Pick]
+[04:25:25] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] RiftFreshQA has made the advancement [Isn't It Iron Pick]
+[04:25:25] [Render thread/INFO] [minecraft/AdvancementList]: Loaded 152 advancements
+[04:27:09] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 3272ms or 65 ticks behind
+[04:27:37] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 2459ms or 49 ticks behind
+[04:28:48] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 2015ms or 40 ticks behind
+[04:30:01] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 2008ms or 40 ticks behind
+[04:32:35] [Server thread/INFO] [minecraft/MinecraftServer]: RiftFreshQA was slain by Spider
+[04:32:35] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] RiftFreshQA was slain by Spider
+[04:34:11] [Server thread/INFO] [minecraft/MinecraftServer]: RiftFreshQA was slain by Spider
+[04:34:11] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] RiftFreshQA was slain by Spider
+[04:34:20] [Server thread/INFO] [minecraft/IntegratedServer]: Saving and pausing game...
+[04:34:20] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Bench948123]'/minecraft:overworld
+[04:34:20] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Bench948123]'/riftstrata:far_rift
+[04:34:20] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Bench948123]'/minecraft:the_end
+[04:34:20] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Bench948123]'/minecraft:the_nether
+[04:34:29] [Render thread/ERROR] [mojang/OpenAlUtil]: Stop: Invalid name parameter.
+[04:34:29] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: RiftFreshQA lost connection: Disconnected
+[04:34:29] [Server thread/INFO] [minecraft/MinecraftServer]: RiftFreshQA left the game
+[04:34:29] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: Stopping singleplayer server as player logged out
+[04:34:29] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[04:34:29] [Server thread/INFO] [minecraft/MinecraftServer]: Saving players
+[04:34:29] [Server thread/INFO] [minecraft/MinecraftServer]: Saving worlds
+[04:34:30] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Bench948123]'/minecraft:overworld
+[04:34:32] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Bench948123]'/riftstrata:far_rift
+[04:34:32] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Bench948123]'/minecraft:the_end
+[04:34:33] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Bench948123]'/minecraft:the_nether
+[04:34:33] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (NaturalFresh948123): All chunks are saved
+[04:34:33] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (far_rift): All chunks are saved
+[04:34:33] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[04:34:33] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[04:34:33] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+[04:34:59] [Render thread/INFO] [minecraft/Minecraft]: Stopping!

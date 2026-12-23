@@ -1,0 +1,31 @@
+{
+  "player_uuid": "bdc15b0c-f947-3675-8118-4e2000a91d66",
+  "seed": 948123,
+  "mother_files_rehashed": 32,
+  "mother_matches_original_manifest": true,
+  "world_day_time": [59753, 105910],
+  "allow_commands": [0, 0],
+  "game_mode": [0, 0],
+  "difficulty_normal": [2, 2],
+  "player_inventory_matches_level_dat": true,
+  "final_pos": [87.5, 100, 119.5],
+  "persisted_bed_spawn": [87, 100, 120],
+  "final_inventory": [],
+  "final_health_food": [20, 20],
+  "last_death": [81, 83, 132],
+  "stat_deltas": {"deaths":3,"zombie_deaths":1,"spider_deaths":2,"sleep_in_bed":2,"iron_ore_mined":4,"raw_iron_picked_up":4,"coal_ore_mined":1,"coal_picked_up":1,"stone_mined":3,"cobblestone_picked_up":8,"furnace_crafted":1,"furnace_opened":2,"iron_ingots_crafted_stat":4,"iron_pickaxe_crafted":1,"oak_log_mined":3,"oak_planks_crafted":12,"additional_crafting_table_crafted":1,"shield_crafted":1,"torch_picked_up":3,"torch_used":1},
+  "house_chest": {"pos":[85,100,117],"emerald":3,"fallen_star":1,"wooden_pickaxe_damage16":1,"poppy_unchanged":1},
+  "house_furnace": {"pos":[85,100,118],"inventory":[]},
+  "saved_ground_drop_examples": [
+    {"item":"iron_pickaxe","count":1,"damage":0,"pos":[85.229,83.938,137.586],"age_ticks":2113},
+    {"item":"shield","count":1,"damage":0,"pos":[85.769,84,135.811],"age_ticks":2113},
+    {"item":"crafting_table","count":1,"pos":[83.125,82,129.59],"age_ticks":2113},
+    {"item":"stone_pickaxe","count":1,"damage":20,"pos":[83.125,84,139.738],"age_ticks":2113},
+    {"item":"torch","count":2,"pos":[83.125,84,138.068],"age_ticks":2113},
+    {"item":"apple","count":8,"pos":[82.875,83,132.875],"age_ticks":197}
+  ],
+  "torch_ground_placed": [92,84,142],
+  "original_wall_torch_cells_now_air": [[90,86,139],[91,86,138],[91,86,140],[92,86,139]],
+  "boss_kill_or_reward_proven": false,
+  "java_exit": 0
+}
