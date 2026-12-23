@@ -1,0 +1,57 @@
+{
+  "files": {
+    "server-console-A-r1.log": {
+      "bytes": 25296,
+      "sha256": "c212edaae036d1cb2fbe44b7c2d93afe6cf65ae638b1d893a00bf5ffca3e6731"
+    },
+    "server-console-A-r2.log": {
+      "bytes": 25361,
+      "sha256": "b35cd21905461b4a56911e0510e20d769c6a56b2a12ea595f2b437d0fc6fb41f"
+    },
+    "server-console-A-r3.log": {
+      "bytes": 25636,
+      "sha256": "8fa2458caaca9a109fecd0f1515a8f35c15f561fcdb01b83b65563ef8640d048"
+    },
+    "server-console-B.log": {
+      "bytes": 24957,
+      "sha256": "a771e965e79c7dd56e1a2fd5e4fd8a157a96bf93bffe5e9bbee3fac8b2c29b23"
+    },
+    "NightTool2-source.java.txt": {
+      "bytes": 12040,
+      "sha256": "5efaada984fa0f08a1a44df7531fc316ea3bc01ebc7d60a3165aae4f5b198d2d"
+    },
+    "rally-danger.diff": {
+      "bytes": 1645,
+      "sha256": "1e46f68066d57921f2d0db66dea9b723eac2bb757770579c59338744fe7f54e7"
+    },
+    "native_runner.py.txt": {
+      "bytes": 2121,
+      "sha256": "131868a02bf87a5495aedabe08157a4f5ba886cef8502c38ac33179f8d2e6710"
+    },
+    "riftstrata-0.19.1-complete.jar": {
+      "bytes": 7276042,
+      "sha256": "a0eb564ab5e5f2636f559e4c88e92bb7cf9761ab69c702d05767c543a42cf2e4"
+    },
+    "PRIVATE-rally-danger-candidate.jar": {
+      "bytes": 7276049,
+      "sha256": "1bd499ad42928de35e3841c1876d15b2f71113b7f69cd2dff5373566142902d0"
+    },
+    "NEVER-SHIP-NightTool2QA.jar": {
+      "bytes": 12100,
+      "sha256": "3f0e8c167609e31818a57d79ffb0937d1f7dd7b045ce70d8bf77349ae5f875e3"
+    }
+  },
+  "seed": 2029,
+  "engine": "Minecraft 1.20.1 Forge 47.3.0 Java 17",
+  "stage": "controlled native Forge server A/B two individually detached real ServerPlayer actors; not two human/network GUI clients",
+  "target": [
+    1321,
+    64,
+    -1878
+  ],
+  "official_A": "23/23 including reproduced defect",
+  "candidate_B": "23/23 repaired same defect, zero unintended behavior differences asserted",
+  "first_attempt_HOLD": "CanSeeSky failed at tree-covered no-leaves height, viewpoint corrected",
+  "second_attempt_HOLD": "Detached player tickCount did not advance during native cooldown; fixed probe increments once per actual world END tick, no cooldown reset/production change",
+  "remaining": "Current proven natural grave gate positive and replay not yet retested; historical C9 remains prior-release evidence. No new claim of player-driven natural discovery."
+}

@@ -1,0 +1,145 @@
+package privateqa.nighttool2;
+import java.util.*;
+import com.mojang.authlib.GameProfile;
+import net.minecraft.commands.Commands;
+import net.minecraft.core.*;
+import net.minecraft.network.*;
+import net.minecraft.network.chat.*;
+import net.minecraft.network.protocol.*;
+import net.minecraft.server.level.*;
+import net.minecraft.server.network.ServerGamePacketListenerImpl;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.*;
+import net.minecraft.world.entity.monster.Zombie;
+import net.minecraft.world.entity.npc.Villager;
+import net.minecraft.world.entity.ai.memory.MemoryModuleType;
+import net.minecraft.world.entity.schedule.Activity;
+import net.minecraft.world.entity.ai.village.poi.PoiTypes;
+import net.minecraft.world.item.*;
+import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.block.*;
+import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.phys.*;
+import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.event.*;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.util.ObfuscationReflectionHelper;
+import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraft.resources.ResourceLocation;
+import dev.riftstrata.encounter.BloodNight;
+import dev.riftstrata.world.wayfinding.Wayfinding;
+@Mod("nighttool2qa") public class NightTool2 {
+ static ServerLevel w; static Actor a,b; static BlockPos origin,aim; static int checks,phase; static long begin;static boolean active;static final boolean FIXED=Boolean.getBoolean("qa.rally.fixed");static Villager residentA,residentB;static Zombie threat;
+ static final ResourceLocation TARGET=new ResourceLocation("riftstrata","corruption_ravine");
+ static class Actor extends ServerPlayer {
+ final List<String> messages=new ArrayList<>();
+ Actor(String n){super(w.getServer(),w,new GameProfile(UUID.randomUUID(),n));connection=new ServerGamePacketListenerImpl(w.getServer(),new Connection(PacketFlow.SERVERBOUND),this){
+ @Override public void send(Packet<?> p){}
+ @Override public void send(Packet<?> p,PacketSendListener s){}
+ @Override public boolean isAcceptingMessages(){return true;}
+ };gameMode.changeGameModeForPlayer(GameType.SURVIVAL);ObfuscationReflectionHelper.setPrivateValue(ServerPlayer.class,this,0,"f_8921_");}
+ @Override public void displayClientMessage(Component c,boolean overlay){if(messages!=null)messages.add(c.getContents() instanceof net.minecraft.network.chat.contents.TranslatableContents t?t.getKey():c.getString());}
+ @Override public boolean isInvulnerableTo(DamageSource s){return false;}
+ }
+ public NightTool2(){MinecraftForge.EVENT_BUS.register(this);}
+ static void ck(boolean v,String s){if(!v)throw new AssertionError(s);System.out.println("NIGHTTOOL2_ASSERT "+(++checks)+" "+s);}
+ static void pos(Actor p,BlockPos q){p.moveTo(q.getX()+.5,q.getY(),q.getZ()+.5,0,0);p.setOnGround(true);p.setDeltaMovement(Vec3.ZERO);}
+ static void equip(Actor p,Item i){p.stopUsingItem();p.getInventory().setItem(0,new ItemStack(i));p.getInventory().selected=0;}
+ static void air(Actor p){p.messages.clear();var result=p.gameMode.useItem(p,w,p.getMainHandItem(),InteractionHand.MAIN_HAND);System.out.println("NIGHTTOOL2_AIR "+p.getScoreboardName()+" "+p.getMainHandItem()+" "+result+" "+p.messages);}
+ static boolean msg(Actor p,String key){return p.messages.contains(key);}
+ static long selectedDay(long seed,long from){for(long day=from;day<from+1000;day++){long x=seed^(day*0x9E3779B97F4A7C15L)^0x24BB2E7186C91D37L;x=(x^(x>>>30))*0xBF58476D1CE4E5B9L;x=(x^(x>>>27))*0x94D049BB133111EBL;x^=x>>>31;if(Math.floorMod(x,6L)==0)return day;}throw new AssertionError("no selected day");}
+ static boolean dry(BlockPos p) {
+ var chunk=w.getChunkSource().getChunkNow(p.getX()>>4,p.getZ()>>4);
+ return chunk!=null && w.isVillage(p) && w.getBlockState(p).getCollisionShape(w,p).isEmpty()
+ && w.getBlockState(p.above()).getCollisionShape(w,p.above()).isEmpty() && w.getFluidState(p).isEmpty()
+ && w.getBlockState(p.below()).isFaceSturdy(w,p.below(),Direction.UP);
+ }
+ static BlockPos villageFeet() {
+ var farm=new BlockPos(1307,68,-1847); for(var p:BlockPos.betweenClosed(farm.offset(-7,-3,-7),farm.offset(7,3,7))){
+ if(!dry(p))continue; for(var dir:Direction.Plane.HORIZONTAL){if(dry(p.relative(dir,2))&&dry(p.relative(dir,3)))return p.immutable();}}
+ throw new AssertionError("no loaded genuine village dry tile");
+ }
+ static Villager resident(BlockPos q){
+ var v=EntityType.VILLAGER.create(w); v.moveTo(q.getX()+.5,q.getY(),q.getZ()+.5,0,0);v.setOnGround(true);v.setNoAi(true);
+ v.getBrain().setActiveActivityIfPossible(Activity.IDLE);v.getBrain().eraseMemory(MemoryModuleType.WALK_TARGET);w.addFreshEntity(v);return v;
+ }
+ static float yaw(BlockPos from,BlockPos to){return (float)Math.toDegrees(Math.atan2(from.getX()-to.getX(),to.getZ()-from.getZ()));}
+ static void start(){
+ a=new Actor("NightTool2-A");b=new Actor("NightTool2-B");
+ aim=origin.offset(-10,0,0);
+ var chunk=w.getChunkSource().getChunkNow(aim.getX()>>4,aim.getZ()>>4);
+ ck(chunk!=null,"existing generated sight view chunk");
+ aim=new BlockPos(aim.getX(),chunk.getHeight(Heightmap.Types.WORLD_SURFACE,aim.getX(),aim.getZ())+1,aim.getZ());
+ pos(a,aim);pos(b,aim);
+ ck(w.canSeeSky(aim),"natural open sky at sight viewpoint");
+ var r=Wayfinding.request(w,aim,TARGET);System.out.println("NIGHTTOOL2_REQUEST "+r);
+ long next=selectedDay(w.getSeed(),Math.floorDiv(w.getDayTime(),24000L)+1);
+ w.setDayTime(next*24000L+11510L);
+ begin=w.getGameTime();phase=1;active=true;
+ }
+ @SubscribeEvent public void reg(RegisterCommandsEvent e){e.getDispatcher().register(Commands.literal("nighttool2qa").requires(s->s.hasPermission(4)).executes(c->{try{w=c.getSource().getLevel();origin=BlockPos.containing(c.getSource().getPosition());ck(w.getServer().getWorldPath(net.minecraft.world.level.storage.LevelResource.ROOT).normalize().getFileName().toString().contains("NightTool2Synthetic"),"isolated copied world");start();}catch(Throwable t){System.out.println("NIGHTTOOL2_FAIL start");t.printStackTrace();}return 1;}));}
+ @SubscribeEvent public void tick(TickEvent.LevelTickEvent e){if(!active||e.phase!=TickEvent.Phase.END||e.level!=w)return;try{
+ // Detached controlled actors: ServerLevel normally increments tickCount once in tickNonPassenger.
+ a.tickCount++;b.tickCount++;a.doTick();b.doTick();long age=w.getGameTime()-begin;
+ if(phase==1&&age>=50){
+ ck(BloodNight.phase(w)==BloodNight.Phase.OMEN,"official scheduler actual selected-day OMEN after native ticks");
+ equip(a,Items.CLOCK);equip(b,Items.CLOCK);a.setShiftKeyDown(true);b.setShiftKeyDown(true);a.setXRot(-80);b.setXRot(-80);
+ air(a);ck(msg(a,"riftstrata.nighttool.omen")&&a.getCooldowns().isOnCooldown(Items.CLOCK),"clock A actual omen and cooldown");
+ air(a);ck(a.messages.isEmpty(),"clock cooldown repeated click suppressed");
+ air(b);ck(msg(b,"riftstrata.nighttool.omen")&&b.getCooldowns().isOnCooldown(Items.CLOCK),"clock B independent same-world omen");
+ phase=2;
+ }
+ if(phase==2&&age>=100){
+ w.setDayTime((Math.floorDiv(w.getDayTime(),24000L)+1)*24000L+500);
+ phase=3;
+ }
+ if(phase==3&&age>=150){
+ ck(BloodNight.phase(w)==BloodNight.Phase.NONE,"next morning scheduler quiet");
+ air(a);ck(msg(a,"riftstrata.nighttool.quiet_clock"),"clock A quiet after actual cooldown/next day");
+ a.getCooldowns().removeCooldown(Items.CLOCK);a.setShiftKeyDown(false);air(a);ck(a.messages.isEmpty()&&!a.getCooldowns().isOnCooldown(Items.CLOCK),"vanilla ordinary clock unaffected");
+ phase=4;
+ }
+ if(phase==4){
+ var r=Wayfinding.resolve(w,aim,TARGET);
+ if(r.status()!=Wayfinding.Status.ENTRANCE&&!(r.status()==Wayfinding.Status.AREA&&r.evidence().equals("generated_structure_area"))){if(age>1000)throw new AssertionError("actual existing structure cache unresolved: "+r);return;}
+ ck(r.position()!=null&&r.position().distSqr(origin)<128*128,"nearby actual generated cached target "+r);
+ equip(a,Items.SPYGLASS);equip(b,Items.SPYGLASS);a.setShiftKeyDown(true);b.setShiftKeyDown(true);a.setXRot(0);b.setXRot(0);a.setYRot(yaw(aim,r.position()));b.setYRot(a.getYRot());
+ air(a);ck(msg(a,"riftstrata.direction_cue.horizontal")&&a.isUsingItem(),"crouched actual spyglass aim emits genuine cached landmark direction and vanilla zoom");
+ air(b);ck(msg(b,"riftstrata.direction_cue.horizontal")&&b.isUsingItem(),"second actor independently receives true landmark and zoom");
+ a.stopUsingItem();air(a);ck(!msg(a,"riftstrata.direction_cue.horizontal")&&a.isUsingItem(),"same actor repeat remains vanilla zoom but no duplicated direction");
+ a.stopUsingItem();b.stopUsingItem();phase=5;begin=w.getGameTime();return;
+ }
+ if(phase==5&&age>=45){
+ System.out.println("NIGHTTOOL2_NATIVE_COOLDOWN elapsed="+age+" actorTick="+a.tickCount);var r=Wayfinding.resolve(w,aim,TARGET);a.setYRot(yaw(aim,r.position())+180);
+ air(a);ck(msg(a,"riftstrata.far_rift_wayfinding.view_open_land")&&a.isUsingItem(),"opposite horizontal native view is genuinely open land and vanilla zoom");
+ b.setShiftKeyDown(false);air(b);ck(b.messages.isEmpty()&&b.isUsingItem(),"uncrouched vanilla spyglass gets zoom without route message");
+ // Controlled threat and residents, grounded on a real generated village POI.
+ var feet=villageFeet();pos(a,feet);pos(b,feet);
+ var d=Arrays.stream(Direction.values()).filter(x->x.getAxis().isHorizontal()&&dry(feet.relative(x,2))&&dry(feet.relative(x,3))).findFirst().orElseThrow();
+ // Controlled fixture removes pre-existing nearby danger only in this copied test world.
+ for(var m:w.getEntitiesOfClass(Mob.class,new AABB(feet).inflate(12,5,12),q->q instanceof net.minecraft.world.entity.monster.Enemy))m.discard();
+ residentA=resident(feet.relative(d,2));
+ var flute=ForgeRegistries.ITEMS.getValue(new ResourceLocation("riftstrata","home_bone_flute"));
+ equip(a,flute);equip(b,flute);a.setShiftKeyDown(false);b.setShiftKeyDown(false);
+ air(a);ck(msg(a,"riftstrata.nighttool.rally")&&residentA.getBrain().hasMemoryValue(MemoryModuleType.WALK_TARGET),"real village POI and actual eligible resident respond to native flute");
+ air(a);ck(!msg(a,"riftstrata.nighttool.rally"),"repeat flute cooldown does not issue second call");
+ residentB=resident(feet.relative(d,3));air(b);
+ ck(msg(b,"riftstrata.nighttool.rally")&&residentB.getBrain().hasMemoryValue(MemoryModuleType.WALK_TARGET)&&residentA.getBrain().hasMemoryValue(MemoryModuleType.WALK_TARGET),"independent second actor rallies newly eligible resident without stripping first");
+ phase=6;begin=w.getGameTime();return;
+ }
+ if(phase==6&&age>=181){
+ residentA.getBrain().eraseMemory(MemoryModuleType.WALK_TARGET);residentB.getBrain().eraseMemory(MemoryModuleType.WALK_TARGET);
+ threat=EntityType.ZOMBIE.create(w);var here=a.blockPosition();threat.moveTo(here.getX()+1.5,here.getY(),here.getZ()+.5,0,0);threat.setNoAi(true);w.addFreshEntity(threat);
+ air(a);ck(!msg(a,"riftstrata.nighttool.rally")&&!residentA.getBrain().hasMemoryValue(MemoryModuleType.WALK_TARGET),"actual nearby living enemy blocks village rally without lost item");
+ ck(a.getMainHandItem().getCount()==1,"flute preserved through positive repeat and threat");
+ ck(msg(a,FIXED?"riftstrata.nighttool.rally_unsafe":"riftstrata.nighttool.rally_none"),"live actual danger message "+(FIXED?"repaired unsafe":"confirmed legacy none"));
+ threat.discard();residentA.discard();residentB.discard();
+ for(var v:w.getEntitiesOfClass(Villager.class,new AABB(a.blockPosition()).inflate(8,3,8),q->q.isAlive())){
+ v.getBrain().setMemory(MemoryModuleType.WALK_TARGET,new net.minecraft.world.entity.ai.memory.WalkTarget(v.blockPosition(),.4f,2));v.setNoAi(true);}
+ phase=7;begin=w.getGameTime();return;
+ }
+ if(phase==7&&age>=121){air(a);ck(msg(a,"riftstrata.nighttool.rally_none")&&a.getMainHandItem().getCount()==1,"no available villagers genuinely gives none and key preserved");active=false;System.out.println("NIGHTTOOL2_PASS total="+checks);}
+ }catch(Throwable t){active=false;System.out.println("NIGHTTOOL2_FAIL phase="+phase);t.printStackTrace();}}
+}

@@ -115,16 +115,17 @@ public final class VillageNightDefense {
     public static int rallyNearby(net.minecraft.server.level.ServerPlayer player) {
         ServerLevel level = player.serverLevel();
         BlockPos feet = player.blockPosition();
-        if (!player.isAlive() || player.isSpectator() || !player.onGround() || !level.isDay()
-            || BloodNight.phase(level) != BloodNight.Phase.NONE || !fullyLoaded(level, feet, 12)
-            || !level.isVillage(feet) || level.getRaidAt(feet) != null || !safeGatheringTile(level, feet)) return 0;
+        if (!player.isAlive() || player.isSpectator() || !player.onGround()
+            || !fullyLoaded(level, feet, 12) || !level.isVillage(feet) || !safeGatheringTile(level, feet)) return 0;
+        if (!level.isDay() || BloodNight.phase(level) != BloodNight.Phase.NONE
+            || level.getRaidAt(feet) != null) return -1;
         String key = "riftstrata:next_safe_village_rally";
         var data = player.getPersistentData();
         long now = level.getGameTime();
         if (data.getLong(key) > now) return 0;
         data.putLong(key, now + 120);
         if (!level.getEntitiesOfClass(net.minecraft.world.entity.Mob.class, new AABB(feet).inflate(12, 5, 12),
-                mob -> mob instanceof Enemy && mob.isAlive()).isEmpty()) return 0;
+                mob -> mob instanceof Enemy && mob.isAlive()).isEmpty()) return -1;
 
         int count = 0;
         var villagers = level.getEntitiesOfClass(Villager.class, new AABB(feet).inflate(7, 2, 7),
