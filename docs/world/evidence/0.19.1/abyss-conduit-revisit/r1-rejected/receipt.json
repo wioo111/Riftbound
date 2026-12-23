@@ -1,0 +1,28 @@
+{
+  "roots_same_player": "33000000-0000-4000-8000-000000000001",
+  "original_actor_sha": "6813c75126745bc1c0b40e0ca74711427880c374c449914fcc71f943d9a5842c",
+  "world_origin_hash": "cfbb89f0401ebffb9a3199f2c3e3f5d08d4d95e88907e644eb46a928f3133bbf",
+  "old_world_untouched": true,
+  "production_sha": "a8959cc7185472396d597cf822f355a20c62c6a9300314cdb62ac28a08653b92",
+  "observer_sha": "e045219f372cc94f42fa977f7a49b819e85b1bfb64af93ad19faec7c9bfba987",
+  "records": [],
+  "exit": 0,
+  "dimensions": [
+    "Conduit33Synthetic",
+    "DIM-1",
+    "DIM1",
+    "far_rift"
+  ],
+  "forced": [],
+  "hold": "unexpected EOF or interrupt",
+  "real_spent_only_prismarine": false,
+  "cold_frame_repaired": false,
+  "raw_sha": "b2ef6f2576b518ad2886c4a89ea1e76d92122af0999e301dc9fa312d94b35a01",
+  "cold_saved_pos": [
+    349.5,
+    63.0,
+    -535.5
+  ],
+  "cold_saved_hp": 20.0,
+  "cold_saved_air": 300
+}

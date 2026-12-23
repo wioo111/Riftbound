@@ -60,7 +60,7 @@
 | 原任务 | 原标题 | 主要剩余事项 |
 |---|---|---|
 | [#18](https://github.com/wioo111/Riftstrata/issues/18) | World Super｜三个区域并行开发、成长与装备减负、统一生存验收 | 跨三区无攻略。 |
-| [#33](https://github.com/wioo111/Riftstrata/issues/33) | D｜深海海沟、沉没城市与可往返潜水路线 | 普通无药海沟往返；旧#21的巨藻林深水街区、底部巨兽遗迹及潮涌沉城等归并要求。 |
+| [#33](https://github.com/wioo111/Riftstrata/issues/33) | D｜深海海沟、沉没城市与可往返潜水路线 | 已真通过普通铁装无药完整海沟往返、冷续同玩家用旧奖修潮涌（生效260刻、再游310格满血返海面），底部遗迹/双巨藻天然生成、强化热液支路亦通过。[回访](world/evidence/0.19.1/abyss-conduit-revisit/)；继承#21仍缺实际破损气室迷路撤离、跨边界长时水更新、真实新旧接缝/随机种子与客户端水下能见度和游泳帧时。 |
 | [#34](https://github.com/wioo111/Riftstrata/issues/34) | A｜十 Boss 生存引导、成长与装备平衡 | 19场缺失基准已真实补齐（历史总180组合键；新19为0.19.1，15死4超时）；仍须新角色无指令自然首杀、奖励使用和路线。 |
 | [#35](https://github.com/wioo111/Riftstrata/issues/35) | B｜腐化与猩红双群系、地下路线与旧档兼容 | 双群系实际两Boss进出重登；旧#20的独立自然群系完整区别、自然破封与猩红支巢探索压力。 |
 | [#36](https://github.com/wioo111/Riftstrata/issues/36) | C｜远古驿站、可修复矿车线与地下遗址 | 无提示连续铁路路线性能；旧#19原版声控机关多解、档案室及大王都、双向线路和重启。 |
@@ -82,12 +82,12 @@
 | [#255](https://github.com/wioo111/Riftstrata/issues/255) | 荒野遗咒 B｜十种原创普通怪物 · 动作预警与反制 | 十种自然行为、和平卸载。 |
 | [#259](https://github.com/wioo111/Riftstrata/issues/259) | 荒野遗咒 F｜环境叙事 · 从钟楼、矿镐声和遗留物读懂路线 | 十类真实线索夜间、静音、低粒子条件。 |
 | [#260](https://github.com/wioo111/Riftstrata/issues/260) | 荒野遗咒 G｜既有地牢融合 · 遗物去向、生态投放和生存收益 | 完整来源与三条路线。 |
-| [#261](https://github.com/wioo111/Riftstrata/issues/261) | 全模组中英文文案精修｜物品悬浮、工作台与配方书、战斗提示及荒野遗咒全量覆盖 | 全动态文案、21个实际场景。 |
+| [#261](https://github.com/wioo111/Riftstrata/issues/261) | 全模组中英文文案精修｜物品悬浮、工作台与配方书、战斗提示及荒野遗咒全量覆盖 | 1397双语键与331召唤文案全静态通过；现已实机两语遗物48图、原版工作台/交易/创造/手记、差5魔力。余六种长召唤物Shift、背包2×2/解锁与拾取、真实战斗预警字幕、石环真实双返及失败、安全回退、观星台同屏字幕、报晓床新逻辑客户端。历史未调用 entered 键不计动态通过。 |
 | [#271](https://github.com/wioo111/Riftstrata/issues/271) | P0 · 诸界寻踪｜制图师地图、召唤物感应、入口痕迹与跨维返程指引 | 无指令整旅程、所有定位目标。 |
 | [#272](https://github.com/wioo111/Riftstrata/issues/272) | [P0] 长夜无归 A｜原版生存融合 · 开局第一天与第一夜 | 旧档首日无手记、首夜。 |
 | [#273](https://github.com/wioo111/Riftstrata/issues/273) | [P0] 长夜无归 B｜失落村庄 · 三类村庄变体与探索路线 | 地图到村、墓室退出、昼夜居民重载。 |
 | [#275](https://github.com/wioo111/Riftstrata/issues/275) | [P0] 长夜无归 D｜荒野异种 · 八种生物与原版反制 | 其余五种普通tick自然正例、逐种反制近景。 |
-| [#279](https://github.com/wioo111/Riftstrata/issues/279) | [P0] 长夜无归 H｜环境与声音 · 寻路反馈、血月与村庄异响 | 实屏字幕低设置、听辨、性能。 |
+| [#279](https://github.com/wioo111/Riftstrata/issues/279) | [P0] 长夜无归 H｜环境与声音 · 寻路反馈、血月与村庄异响 | 自然低粒子低音量/静音、两玩家远近、白天、屋内外及实际同夜重登复播修复、真实跨维和冷读已通过（[三臂证据](world/evidence/0.19.1/village-ambience-lifecycle-279/README.zh-CN.md)）；最终同包仍需睡中抑制/黎明、F3+T、真实室内外雾及匹配客户端帧时。 |
 | [#280](https://github.com/wioo111/Riftstrata/issues/280) | 百工奇术 00｜开发总控 · 117 条配方、47 项交互与统一交付 | 百工奇术总控：所有子任务下述未验事项与统一完整验收。 |
 
 ## 历史 PR 归档与后继状态（63）

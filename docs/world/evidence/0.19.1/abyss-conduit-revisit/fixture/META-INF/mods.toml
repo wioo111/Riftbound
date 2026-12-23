@@ -1,0 +1,7 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="All Rights Reserved"
+[[mods]]
+modId="abyssrevisit33qa"
+version="0.0.1"
+displayName="Private Abyss 33 real rejoin and Conduit observer"

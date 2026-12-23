@@ -1,0 +1,45 @@
+{
+  "roots_same_player": "33000000-0000-4000-8000-000000000001",
+  "original_actor_sha": "6813c75126745bc1c0b40e0ca74711427880c374c449914fcc71f943d9a5842c",
+  "world_origin_hash": "cfbb89f0401ebffb9a3199f2c3e3f5d08d4d95e88907e644eb46a928f3133bbf",
+  "old_world_untouched": true,
+  "production_sha": "a8959cc7185472396d597cf822f355a20c62c6a9300314cdb62ac28a08653b92",
+  "observer_sha": "1cc202f0bb56a1dd3f3f9ed664524a6b66b50fa96200007e47d1c2254b3da83d",
+  "records": [
+    "GUARD private_copy_path=true actor_sha=6813c75126745bc1c0b40e0ca74711427880c374c449914fcc71f943d9a5842c",
+    "REJOIN exact_player=33000000-0000-4000-8000-000000000001 exact_saved_pos=(349.5, 63.0, -535.5) iron=true air=300 hp=20 original_prismarine=1 no_new_items=true teleports=0 effects=0",
+    "LEG 0 air_min=182 pos=BlockPos{x=350, y=55, z=-535} dry=true",
+    "LEG 1 air_min=152 pos=BlockPos{x=358, y=43, z=-535} dry=true",
+    "LEG 2 air_min=134 pos=BlockPos{x=365, y=35, z=-535} dry=true",
+    "LEG 3 air_min=122 pos=BlockPos{x=371, y=27, z=-535} dry=true",
+    "PLACED ordinary_use=CONSUME native_ray_top=MutableBlockPos{x=370, y=27, z=-542} block=BlockPos{x=370, y=28, z=-542} previous_loot_spent=1 no_world_setup=true",
+    "NATIVE_CONDUIT active=true effect_ticks=260 exact_core=BlockPos{x=370, y=28, z=-544} no_potion=true",
+    "LEG 4 air_min=106 pos=BlockPos{x=370, y=28, z=-541} underwater=true",
+    "LEG 5 air_min=106 pos=BlockPos{x=371, y=27, z=-535} dry=true",
+    "LEG 6 air_min=300 pos=BlockPos{x=365, y=35, z=-535} dry=true",
+    "LEG 7 air_min=300 pos=BlockPos{x=358, y=43, z=-535} dry=true",
+    "LEG 8 air_min=300 pos=BlockPos{x=350, y=55, z=-535} dry=true",
+    "LEG 9 air_min=300 pos=BlockPos{x=349, y=63, z=-536} dry=true",
+    "PASS dry_surface=(349.5, 63.0, -535.5) min_air=106 hp=20 wet_ticks=1567 moves=320 actual_distance=309.9999999999915 conduit_ticks=260 prismarine_left=0",
+    "READY_FOR_CLEAN_STOP"
+  ],
+  "exit": 0,
+  "dimensions": [
+    "Conduit33Synthetic",
+    "DIM-1",
+    "DIM1",
+    "far_rift"
+  ],
+  "forced": [],
+  "hold": null,
+  "real_spent_only_prismarine": true,
+  "cold_frame_repaired": true,
+  "raw_sha": "02d22e343544dd634fc0a7c421cc291e5c025defb1026524ffd0c40106b4a9e8",
+  "cold_saved_pos": [
+    349.5,
+    63.0,
+    -535.5
+  ],
+  "cold_saved_hp": 20.0,
+  "cold_saved_air": 300
+}

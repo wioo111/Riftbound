@@ -1,0 +1,25 @@
+{
+  "same_saved_uuid": "33000000-0000-4000-8000-000000000001",
+  "position": [
+    349.5,
+    63.0,
+    -535.5
+  ],
+  "health": 20.0,
+  "air": 300,
+  "spent_prismarine": 1,
+  "conduit_source": [
+    370,
+    28,
+    -544
+  ],
+  "typed_frame": [
+    370,
+    28,
+    -542
+  ],
+  "native_effect_ticks": 260,
+  "no_extra_inventory_changes": true,
+  "forced": [],
+  "frozen_input_unchanged": true
+}
