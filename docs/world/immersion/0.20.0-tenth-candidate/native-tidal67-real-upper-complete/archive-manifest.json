@@ -1,0 +1,62 @@
+[
+  {
+    "name": "TidalFish67.java",
+    "originalSHA256": "e593ce95e7d63c413eb18db4fe23e46614093a8b81ee20ead1deba685c444fb6",
+    "archiveSHA256": "e593ce95e7d63c413eb18db4fe23e46614093a8b81ee20ead1deba685c444fb6",
+    "workspacePathRedaction": false
+  },
+  {
+    "name": "actual.raw.log",
+    "originalSHA256": "1b2e065d6edd8091530863d15e7da13b6f4d812cc4cfa9ac5723a8864b678d90",
+    "archiveSHA256": "1de1d18e2cd33da038a056c3752c3b2818b98222f9c84047c73879f1649d65c2",
+    "workspacePathRedaction": true
+  },
+  {
+    "name": "receipt.json",
+    "originalSHA256": "9be521fbdf173fe6918ef8e0ec773781927d17a6886d2e4840fd00f73ec6c827",
+    "archiveSHA256": "9be521fbdf173fe6918ef8e0ec773781927d17a6886d2e4840fd00f73ec6c827",
+    "workspacePathRedaction": false
+  },
+  {
+    "name": "build.sh",
+    "originalSHA256": "25499cd6b7e1c0094b6f067f61b7009b5e20580f2c980ba3126196c4b339879a",
+    "archiveSHA256": "25499cd6b7e1c0094b6f067f61b7009b5e20580f2c980ba3126196c4b339879a",
+    "workspacePathRedaction": false
+  },
+  {
+    "name": "cold-geometry-evidence.json",
+    "originalSHA256": "2e4823880287efdb55498cbfe8e01b51d9fe57640b98ac3ced268d806738bf29",
+    "archiveSHA256": "2e4823880287efdb55498cbfe8e01b51d9fe57640b98ac3ced268d806738bf29",
+    "workspacePathRedaction": false
+  },
+  {
+    "name": "compile.log",
+    "originalSHA256": "79dec2e1a8633d160a6cf8e553b934794a0607645169bc8d6a759d0c702d3058",
+    "archiveSHA256": "79dec2e1a8633d160a6cf8e553b934794a0607645169bc8d6a759d0c702d3058",
+    "workspacePathRedaction": false
+  },
+  {
+    "name": "remap.log",
+    "originalSHA256": "3069be8f856b7b582e3be7f89bd1314bb923677edd8d300e8cbaeb7ebb70ee3d",
+    "archiveSHA256": "9c90759307ca489aa619addf2730fb1edad2d5bdc9bce84bdd413995e742159c",
+    "workspacePathRedaction": true
+  },
+  {
+    "name": "run.py",
+    "originalSHA256": "344018abc9a88b3b5e2d52646e63e144887d7e8b4a393766c01e7d3d1014d429",
+    "archiveSHA256": "344018abc9a88b3b5e2d52646e63e144887d7e8b4a393766c01e7d3d1014d429",
+    "workspacePathRedaction": false
+  },
+  {
+    "name": "saved-world-tree.sha256",
+    "originalSHA256": "67efc383896c8d4647be29fdc6c347640dbd2bc3b953bdf0451974e0e050eb5d",
+    "archiveSHA256": "67efc383896c8d4647be29fdc6c347640dbd2bc3b953bdf0451974e0e050eb5d",
+    "workspacePathRedaction": false
+  },
+  {
+    "name": "tidal-upper-natural.patch",
+    "originalSHA256": "2adbe23668034646883c0e2dcfb2ded2021ecb2e67a4eb7762e5b4d7419e9834",
+    "archiveSHA256": "2adbe23668034646883c0e2dcfb2ded2021ecb2e67a4eb7762e5b4d7419e9834",
+    "workspacePathRedaction": false
+  }
+]

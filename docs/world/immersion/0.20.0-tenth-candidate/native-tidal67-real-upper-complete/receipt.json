@@ -1,0 +1,118 @@
+{
+  "exactProdSHA": "6a4d6180292e2488b880e57905faf63200a3ce0f9a9d5fdfb120fae257e64c66",
+  "fixtureSHA": "d19fc270c9eb34f1386e60a2a7f317330be10d6b46c7f32431fa6709ee0e4e1f",
+  "rawSHA": "1b2e065d6edd8091530863d15e7da13b6f4d812cc4cfa9ac5723a8864b678d90",
+  "status": "PASS actual wild cold identities nudge and displacement, native expiration +200 ticks, independently verified saved cold state",
+  "exit": 0,
+  "savedFourDimensions": true,
+  "originalMotherTree": "da213dd9bdbf9f6c58a5f8abe8111f3ca4730ea8d044fe4d1b5c2f010ab0d76c",
+  "originalMotherCount": 38,
+  "originalMotherUnchanged": true,
+  "gateSamplesKiB": [
+    4287564,
+    4282616
+  ],
+  "actualMarks": [
+    "TIDALFISH67_SETUP seed=-50119 original fish only/new actual NATURAL, ordinary one potion and one repair block; no fish spawned or moved by QA",
+    "TIDALFISH67_ORIGINAL_DISK_JOIN uuid=f40217ca-3f0d-4de1-8d09-54c687b039d7 pos=(898.6137549558204, 61.57626932304029, -1844.3988448508262)",
+    "TIDALFISH67_ORIGINAL_DISK_JOIN uuid=a3818313-dfab-4917-b23e-9e6659dc73b4 pos=(896.4387306824616, 53.999364942196415, -1841.4605985957933)",
+    "TIDALFISH67_ORIGINAL_DISK_JOIN uuid=bf0a88e4-1ef6-4b63-8e6c-272ce4a326b7 pos=(900.880747232031, 57.99448416727788, -1835.3932573893337)",
+    "TIDALFISH67_ORIGINAL_DISK_JOIN uuid=3cfd4f25-536b-4cc2-896d-acb08b82c266 pos=(897.3752018148937, 61.88006637696205, -1835.8520199871152)",
+    "TIDALFISH67_PRE_REPAIR_ACTUAL_VELOCITY uuid=bf0a88e4-1ef6-4b63-8e6c-272ce4a326b7 pos=(901.0582342356154, 57.790906000573365, -1835.3932573893337) before=(0.009501588056954783, -0.01589835220806229, 0.0) after=(0.009501588056954783, -0.01589835220806229, 0.0) deepEligible=0 game=760",
+    "TIDALFISH67_PRE_REPAIR_ACTUAL_VELOCITY uuid=f40217ca-3f0d-4de1-8d09-54c687b039d7 pos=(898.6137549558204, 61.641269323040326, -1844.3988448508262) before=(0.0, -4.999999999999996E-4, 0.0) after=(0.0, -4.999999999999996E-4, 0.0) deepEligible=0 game=780",
+    "TIDALFISH67_PRE_REPAIR_ACTUAL_VELOCITY uuid=a3818313-dfab-4917-b23e-9e6659dc73b4 pos=(896.7084712415298, 53.99697260206009, -1841.4605985957933) before=(0.009193241819304017, -0.005081535240614562, 0.0) after=(0.009193241819304017, -0.005081535240614562, 0.0) deepEligible=0 game=780",
+    "TIDALFISH67_PRE_REPAIR_ACTUAL_VELOCITY uuid=bf0a88e4-1ef6-4b63-8e6c-272ce4a326b7 pos=(901.1234331260654, 57.695172330512804, -1835.3932573893337) before=(0.0, -0.006324985202005958, 0.0) after=(0.0, -0.006324985202005958, 0.0) deepEligible=0 game=780",
+    "TIDALFISH67_PRE_REPAIR_ACTUAL_VELOCITY uuid=3cfd4f25-536b-4cc2-896d-acb08b82c266 pos=(897.1183925690018, 60.78224533952791, -1835.3311142154078) before=(0.0, -0.03571146751712545, 0.0) after=(0.0, -0.03571146751712545, 0.0) deepEligible=0 game=780",
+    "TIDALFISH67_PRE_REPAIR_ACTUAL_VELOCITY uuid=f40217ca-3f0d-4de1-8d09-54c687b039d7 pos=(898.6131141531743, 61.64401911718981, -1844.3994146561797) before=(0.0, -0.005808313506973075, 0.0) after=(0.0, -0.005808313506973075, 0.0) deepEligible=0 game=800",
+    "TIDALFISH67_PRE_REPAIR_ACTUAL_VELOCITY uuid=a3818313-dfab-4917-b23e-9e6659dc73b4 pos=(896.7715542927696, 53.99641311587853, -1841.4605985957933) before=(0.0, -0.005009912781785155, 0.0) after=(0.0, -0.005009912781785155, 0.0) deepEligible=0 game=800",
+    "TIDALFISH67_PRE_REPAIR_ACTUAL_VELOCITY uuid=bf0a88e4-1ef6-4b63-8e6c-272ce4a326b7 pos=(901.1251153349552, 57.69553003370945, -1835.391592543035) before=(0.001214146366321947, 0.0022637367027384045, 7.872407396254687E-4) after=(0.001214146366321947, 0.0022637367027384045, 7.872407396254687E-4) deepEligible=0 game=800",
+    "TIDALFISH67_PRE_REPAIR_ACTUAL_VELOCITY uuid=3cfd4f25-536b-4cc2-896d-acb08b82c266 pos=(897.1183925690018, 60.51246863913966, -1835.3311142154078) before=(0.0, -0.008733797478299051, 0.0) after=(0.0, -0.008733797478299051, 0.0) deepEligible=0 game=800",
+    "TIDALFISH67_PLACEMENT face=up actualBlock=Block{minecraft:prismarine} game=800",
+    "TIDALFISH67_RESTORED firstTick=840 expiry=2040 beforeNaturalUnchanged=9",
+    "TIDALFISH67_EXACT_UPPER_NUDGE uuid=add91d46-0e5f-4c5f-b072-e549565c8f9b sourceNaturalOrKnownCold=false pos=(895.5005660054275, 60.96235618974381, -1836.403118707364) deltaBefore=(-0.04181990423916241, -0.00967399195947016, -0.04495602996454671) expected=(0.019754729587188494, -0.009190292361496651, -0.10412440497701009) deltaAfter=(0.019754729587188494, -0.009190292361496651, -0.10412440497701009) horizontalAdded=true loadedPlainWaterSweep=true game=840",
+    "TIDALFISH67_EXACT_UPPER_NUDGE uuid=f40217ca-3f0d-4de1-8d09-54c687b039d7 sourceNaturalOrKnownCold=true pos=(898.6131141531743, 61.639067554261445, -1844.3994146561797) deltaBefore=(0.0, -0.0050119475873265495, 0.0) expected=(-0.00197343648281696, -0.004761350207960222, 0.08547722239549134) deltaAfter=(-0.00197343648281696, -0.004761350207960222, 0.08547722239549134) horizontalAdded=true loadedPlainWaterSweep=true game=840",
+    "TIDALFISH67_EXACT_UPPER_NUDGE uuid=a3818313-dfab-4917-b23e-9e6659dc73b4 sourceNaturalOrKnownCold=true pos=(897.2441753251127, 58.483252605203525, -1841.4949868040462) deltaBefore=(0.04736910414319844, -0.19191841719660185, -1.005409527990987E-4) expected=(0.09054895944253213, -0.18232249633677175, 0.07226194189591253) deltaAfter=(0.09054895944253213, -0.18232249633677175, 0.07226194189591253) horizontalAdded=true loadedPlainWaterSweep=true game=840",
+    "TIDALFISH67_PULSE_EXACT upperChanged=3 actualDeepEligible=0 accurateUpperEligible=5 game=840",
+    "TIDALFISH67_PULSE_ACCOUNT game=840 deepEligible=0 upperEligible=5",
+    "TIDALFISH67_DISPLACEMENT uuid=f40217ca-3f0d-4de1-8d09-54c687b039d7 toward=0.08545445085896441 pos=(898.6131141531743, 61.63930620405348, -1844.3139374337843)",
+    "TIDALFISH67_DISPLACEMENT uuid=a3818313-dfab-4917-b23e-9e6659dc73b4 toward=0.11285837188017153 pos=(897.3414402428866, 58.245354032114456, -1841.4228568754602)",
+    "TIDALFISH67_EXACT_UPPER_NUDGE uuid=add91d46-0e5f-4c5f-b072-e549565c8f9b sourceNaturalOrKnownCold=false pos=(893.6202850619761, 61.08591223610166, -1838.857188714106) deltaBefore=(0.0, -0.004999875314380841, 0.0) expected=(0.08476767074061588, -0.004749881548661798, -0.011166557088491232) deltaAfter=(0.08476767074061588, -0.004749881548661798, -0.011166557088491232) horizontalAdded=true loadedPlainWaterSweep=true game=940",
+    "TIDALFISH67_EXACT_UPPER_NUDGE uuid=a3818313-dfab-4917-b23e-9e6659dc73b4 sourceNaturalOrKnownCold=true pos=(894.6517193477533, 53.29420494100604, -1838.521178967301) deltaBefore=(-0.04709007530927844, -0.0359166070738421, 0.039732513704212886) expected=(0.03812605130537548, -0.034120776720149994, 0.01666980064969689) deltaAfter=(0.03812605130537548, -0.034120776720149994, 0.01666980064969689) horizontalAdded=true loadedPlainWaterSweep=true game=940",
+    "TIDALFISH67_EXACT_UPPER_NUDGE uuid=f40217ca-3f0d-4de1-8d09-54c687b039d7 sourceNaturalOrKnownCold=true pos=(898.6131141531743, 61.64137210738886, -1843.5739926077788) deltaBefore=(0.0, -0.004999993661127679, 0.0) expected=(-0.002372987737948119, -0.004749993978071295, 0.0854670634174098) deltaAfter=(-0.002372987737948119, -0.004749993978071295, 0.0854670634174098) horizontalAdded=true loadedPlainWaterSweep=true game=940",
+    "TIDALFISH67_PULSE_EXACT upperChanged=3 actualDeepEligible=0 accurateUpperEligible=4 game=940",
+    "TIDALFISH67_PULSE_ACCOUNT game=940 deepEligible=0 upperEligible=4",
+    "TIDALFISH67_DISPLACEMENT uuid=a3818313-dfab-4917-b23e-9e6659dc73b4 toward=0.026744406968887136 pos=(894.6847129989129, 53.251942866432955, -1838.4999577285043)",
+    "TIDALFISH67_DISPLACEMENT uuid=f40217ca-3f0d-4de1-8d09-54c687b039d7 toward=0.08543413952269961 pos=(898.6131141531743, 61.64162211341079, -1843.4885255443614)",
+    "TIDALFISH67_EXACT_UPPER_NUDGE uuid=f40217ca-3f0d-4de1-8d09-54c687b039d7 sourceNaturalOrKnownCold=true pos=(898.6131141531743, 61.6437863234449, -1842.7486686608868) deltaBefore=(0.0, -0.004999993359490328, 0.0) expected=(-0.0029751889223510785, -0.004749993691515811, 0.08544821970571603) deltaAfter=(-0.0029751889223510785, -0.004749993691515811, 0.08544821970571603) horizontalAdded=true loadedPlainWaterSweep=true game=1040",
+    "TIDALFISH67_EXACT_UPPER_NUDGE uuid=8b9d0533-fb12-4ddd-b492-e8628c220aca sourceNaturalOrKnownCold=false pos=(902.7762594684291, 58.30305349425495, -1837.2391681387123) deltaBefore=(0.043150485683741434, -0.05977906189852983, 0.04410765602130851) expected=(-0.034593334281680606, -0.056790108803603336, 0.0019402674499002014) deltaAfter=(-0.034593334281680606, -0.056790108803603336, 0.0019402674499002014) horizontalAdded=true loadedPlainWaterSweep=true game=1040",
+    "TIDALFISH67_PULSE_EXACT upperChanged=2 actualDeepEligible=0 accurateUpperEligible=2 game=1040",
+    "TIDALFISH67_PULSE_ACCOUNT game=1040 deepEligible=0 upperEligible=2",
+    "TIDALFISH67_DISPLACEMENT uuid=f40217ca-3f0d-4de1-8d09-54c687b039d7 toward=0.08539647077053497 pos=(898.6131141531743, 61.64403632975338, -1842.663220441181)",
+    "TIDALFISH67_EXACT_UPPER_NUDGE uuid=f40217ca-3f0d-4de1-8d09-54c687b039d7 sourceNaturalOrKnownCold=true pos=(898.6131141531743, 61.646200542268105, -1841.9235266807773) deltaBefore=(0.0, -0.004999993359482716, 0.0) expected=(-0.003986233533048179, -0.00474999369150858, 0.08540702513388462) deltaAfter=(-0.003986233533048179, -0.00474999369150858, 0.08540702513388462) horizontalAdded=true loadedPlainWaterSweep=true game=1140",
+    "TIDALFISH67_PULSE_EXACT upperChanged=1 actualDeepEligible=0 accurateUpperEligible=1 game=1140",
+    "TIDALFISH67_PULSE_ACCOUNT game=1140 deepEligible=0 upperEligible=1",
+    "TIDALFISH67_DISPLACEMENT uuid=f40217ca-3f0d-4de1-8d09-54c687b039d7 toward=0.08550000000003373 pos=(898.6091279196412, 61.646450548576595, -1841.8381196556434)",
+    "TIDALFISH67_PULSE_EXACT upperChanged=0 actualDeepEligible=0 accurateUpperEligible=0 game=1240",
+    "TIDALFISH67_PULSE_ACCOUNT game=1240 deepEligible=0 upperEligible=0",
+    "TIDALFISH67_PULSE_EXACT upperChanged=0 actualDeepEligible=0 accurateUpperEligible=0 game=1340",
+    "TIDALFISH67_PULSE_ACCOUNT game=1340 deepEligible=0 upperEligible=0",
+    "TIDALFISH67_PULSE_EXACT upperChanged=0 actualDeepEligible=0 accurateUpperEligible=0 game=1440",
+    "TIDALFISH67_PULSE_ACCOUNT game=1440 deepEligible=0 upperEligible=0",
+    "TIDALFISH67_PULSE_EXACT upperChanged=0 actualDeepEligible=0 accurateUpperEligible=0 game=1540",
+    "TIDALFISH67_PULSE_ACCOUNT game=1540 deepEligible=0 upperEligible=0",
+    "TIDALFISH67_PULSE_EXACT upperChanged=0 actualDeepEligible=0 accurateUpperEligible=0 game=1640",
+    "TIDALFISH67_PULSE_ACCOUNT game=1640 deepEligible=0 upperEligible=0",
+    "TIDALFISH67_PULSE_EXACT upperChanged=0 actualDeepEligible=0 accurateUpperEligible=0 game=1740",
+    "TIDALFISH67_PULSE_ACCOUNT game=1740 deepEligible=0 upperEligible=0",
+    "TIDALFISH67_PULSE_EXACT upperChanged=0 actualDeepEligible=0 accurateUpperEligible=0 game=1840",
+    "TIDALFISH67_PULSE_ACCOUNT game=1840 deepEligible=0 upperEligible=0",
+    "TIDALFISH67_PULSE_EXACT upperChanged=0 actualDeepEligible=0 accurateUpperEligible=0 game=1940",
+    "TIDALFISH67_PULSE_ACCOUNT game=1940 deepEligible=0 upperEligible=0",
+    "TIDALFISH67_NATURAL_EXPIRE at=2040 original=2040 priorPulses=12",
+    "TIDALFISH67_WARM_RESULT naturalFinalizedAndJoined=0 oldColdNaturalIdentities=[3cfd4f25-536b-4cc2-896d-acb08b82c266, f40217ca-3f0d-4de1-8d09-54c687b039d7, a3818313-dfab-4917-b23e-9e6659dc73b4, bf0a88e4-1ef6-4b63-8e6c-272ce4a326b7] naturalEligiblePulses=7 exactNaturalNudges=6 actualTowardNextTicks=6 baselineSameTick=9 pulses=12 expiry=2040 postExpiryTicks=200",
+    "TIDALFISH67_PASS_ACTUAL_UPPER actual native expiry and no repeat, actorHP=20.0",
+    "TIDALFISH67_COMPLETE_FOR_STOP"
+  ],
+  "coldRead": {
+    "gameTime": 2241,
+    "seed": -50119,
+    "savedLedger": {
+      "data": {
+        "Cores": []
+      },
+      "DataVersion": 3465
+    },
+    "repairedGap": {
+      "Name": "minecraft:prismarine"
+    },
+    "savedConduit": [
+      {
+        "keepPacked": 0,
+        "x": 898,
+        "y": 28,
+        "z": -1840,
+        "id": "minecraft:conduit"
+      }
+    ],
+    "player": {
+      "Health": 20.0,
+      "Air": 268,
+      "foodLevel": 20,
+      "Pos": [
+        897.5,
+        28.0,
+        -1838.5
+      ],
+      "Inventory": [
+        {
+          "Slot": 0,
+          "id": "minecraft:glass_bottle",
+          "Count": 1
+        }
+      ]
+    },
+    "treeFileCount": 42,
+    "treeSHA": "67efc383896c8d4647be29fdc6c347640dbd2bc3b953bdf0451974e0e050eb5d"
+  },
+  "priorInterruptedEvidenceSHA": "a233c5c5ef467c3baedca928c8053d07a9ebabc4951745830c00e2891fe9a52e"
+}
