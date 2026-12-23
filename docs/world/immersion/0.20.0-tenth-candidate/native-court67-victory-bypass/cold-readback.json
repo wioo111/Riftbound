@@ -1,0 +1,53 @@
+{
+  "scope": "Independent cold Anvil/NBT read after actual EOF; no second JVM",
+  "winner": {
+    "uuid": "64646400-0000-4000-8000-000000000064",
+    "pos": [
+      367.5,
+      85.0,
+      464.5
+    ],
+    "health": 20.0,
+    "dimension": "riftstrata:far_rift",
+    "advancement": {
+      "criteria": {
+        "kill": "2026-12-22 22:03:33 -0800"
+      },
+      "done": true
+    },
+    "inventory_reward": [
+      [
+        "minecraft:iron_ingot",
+        5,
+        3
+      ],
+      [
+        "minecraft:emerald",
+        3,
+        4
+      ]
+    ],
+    "player_sha": "cc44bbb005da1c9ba35ce1c5287c963a435b4498289b5b958597f86916a0fda6",
+    "adv_sha": "50c2b2a430daa9752e98614ba30ee47ddddc384a4364d36f9189970bff770835"
+  },
+  "unvictorious": {
+    "uuid": "64646700-0000-4000-8000-000000000067",
+    "pos": [
+      367.5,
+      85.0,
+      464.5
+    ],
+    "health": 20.0,
+    "dimension": "riftstrata:far_rift",
+    "advancement": null,
+    "inventory_reward": [],
+    "player_sha": "db8611109e9dcc419e682ea6510f0b9ccf615c66817bbd07d4f4ab5cd06eba45",
+    "adv_sha": "c632a7ab2423cefb74067d618ec0fea4b3d3ef37431bf5311816f3b5b94760a6"
+  },
+  "blocked_then_restored": "minecraft:air",
+  "lamp": "minecraft:sea_lantern",
+  "lamp_support": "minecraft:smooth_basalt",
+  "mother_83_files_unchanged": true,
+  "terminal_sha": "4cbe679287a716fa9eb4872879fd5a89f2e380a4623906b2ce24a2267aea2e57",
+  "raw_sha": "161840ffe7851ed4fcac9a5c093fed7459f41b28868e9dd51d1a3807c7d2191e"
+}

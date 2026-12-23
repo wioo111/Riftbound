@@ -1,0 +1,21 @@
+{
+  "passed": true,
+  "rc": 0,
+  "eof": true,
+  "four_dimensions_saved": true,
+  "saved_dimension_ids": [
+    "minecraft:overworld",
+    "minecraft:the_nether",
+    "minecraft:the_end",
+    "riftstrata:far_rift"
+  ],
+  "stop": [
+    "native-result"
+  ],
+  "result": [
+    "COURT67 RESULT pass=true checks=619 reason=same natural palace before/after advancement plus actual blockage/recovery"
+  ],
+  "same_natural_palace": true,
+  "mother_before_after_sha": "971075e21aa9ce6cb518bc83bcdee35057efa5dd4e80045f40480d9f5a1e4cee",
+  "raw_sha": "161840ffe7851ed4fcac9a5c093fed7459f41b28868e9dd51d1a3807c7d2191e"
+}

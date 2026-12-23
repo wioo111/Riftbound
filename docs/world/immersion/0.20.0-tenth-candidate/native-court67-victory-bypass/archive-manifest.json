@@ -1,0 +1,62 @@
+[
+  {
+    "name": "CourtClueObserver.java",
+    "originalSHA256": "366cdec38cd5f39f71c8567435fcdad9bfed07eb111465af51ac0bef44c37fc2",
+    "archiveSHA256": "366cdec38cd5f39f71c8567435fcdad9bfed07eb111465af51ac0bef44c37fc2",
+    "workspacePathRedaction": false
+  },
+  {
+    "name": "build.sh",
+    "originalSHA256": "bda301de32ce181b0aa0b26b77c8486615a2bbfac15205859213dda7b7dbf65e",
+    "archiveSHA256": "bda301de32ce181b0aa0b26b77c8486615a2bbfac15205859213dda7b7dbf65e",
+    "workspacePathRedaction": false
+  },
+  {
+    "name": "run.py",
+    "originalSHA256": "bc62e602edfd1bf5f13371891b561012d9c11ca27f9bf6204f1af884885db7ee",
+    "archiveSHA256": "bc62e602edfd1bf5f13371891b561012d9c11ca27f9bf6204f1af884885db7ee",
+    "workspacePathRedaction": false
+  },
+  {
+    "name": "donor.json",
+    "originalSHA256": "9a323edb13b8359263936804ceec5a89950fea21044cc3afe4e2fa2886bc3580",
+    "archiveSHA256": "9f191b116048b4cc3393a4791c89c419c1a381450c3c145307f7b9782a9bfa9d",
+    "workspacePathRedaction": true
+  },
+  {
+    "name": "compile.log",
+    "originalSHA256": "79dec2e1a8633d160a6cf8e553b934794a0607645169bc8d6a759d0c702d3058",
+    "archiveSHA256": "79dec2e1a8633d160a6cf8e553b934794a0607645169bc8d6a759d0c702d3058",
+    "workspacePathRedaction": false
+  },
+  {
+    "name": "remap.log",
+    "originalSHA256": "05f08f7a7738fd2e062af6602bbb52e5979f086f4725cfa771d2b5fe82eb436b",
+    "archiveSHA256": "846d83fcfa6c59d56e69e47be42daab67e9af98c95385f1bfd93c3adf46693c5",
+    "workspacePathRedaction": true
+  },
+  {
+    "name": "native.log",
+    "originalSHA256": "161840ffe7851ed4fcac9a5c093fed7459f41b28868e9dd51d1a3807c7d2191e",
+    "archiveSHA256": "0efc4d255005edd39a928f914300c78a78b1833952f07c77d2f88adab640fc49",
+    "workspacePathRedaction": true
+  },
+  {
+    "name": "terminal.json",
+    "originalSHA256": "4cbe679287a716fa9eb4872879fd5a89f2e380a4623906b2ce24a2267aea2e57",
+    "archiveSHA256": "4cbe679287a716fa9eb4872879fd5a89f2e380a4623906b2ce24a2267aea2e57",
+    "workspacePathRedaction": false
+  },
+  {
+    "name": "cold-readback.json",
+    "originalSHA256": "c99d845e122620e32ac95ec4e9fd32a90ce58dd108bbd67de6a9a62211cb53b0",
+    "archiveSHA256": "c99d845e122620e32ac95ec4e9fd32a90ce58dd108bbd67de6a9a62211cb53b0",
+    "workspacePathRedaction": false
+  },
+  {
+    "name": "private-synthetic-clone-manifest.json",
+    "originalSHA256": "c2b18ee4b7016ad35941008b50751a197025039f2fd06f7f09ba08f103ac66de",
+    "archiveSHA256": "c2b18ee4b7016ad35941008b50751a197025039f2fd06f7f09ba08f103ac66de",
+    "workspacePathRedaction": false
+  }
+]
