@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "rc": 0,
+  "eof": true,
+  "four_dimensions_saved": true,
+  "saved_dimension_ids": [
+    "minecraft:overworld",
+    "minecraft:the_nether",
+    "minecraft:the_end",
+    "riftstrata:far_rift"
+  ],
+  "stop": [
+    "native-result"
+  ],
+  "result": [
+    "ROOM68 RESULT pass=true cases=6 reason=six distinct arm1 native routes"
+  ],
+  "fresh_controlled_flat": true,
+  "raw_sha": "49db8265a49d5d4131564908a61643cbd9c1c32e12cdcdd99c3b80b2c7b63ab4"
+}

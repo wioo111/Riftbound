@@ -1,0 +1,34 @@
+{
+  "native.log": {
+    "original_sha256": "49db8265a49d5d4131564908a61643cbd9c1c32e12cdcdd99c3b80b2c7b63ab4",
+    "archived_sha256": "587e5bb3321aab2c91e9461547bfbf555eeb6d78bb22234ba82e0d70046b23e9"
+  },
+  "terminal.json": {
+    "original_sha256": "2a85f7a12873d53e333c68a47dace415ca38201bd172ab18e86e82c1e04cf6eb",
+    "archived_sha256": "2a85f7a12873d53e333c68a47dace415ca38201bd172ab18e86e82c1e04cf6eb"
+  },
+  "souce-free-synthetic-world-manifest.json": {
+    "original_sha256": "9cf9c56375b2cdccd7d317588b1dbbb4a39a7c436f8a437101ec1423da67bdf9",
+    "archived_sha256": "9cf9c56375b2cdccd7d317588b1dbbb4a39a7c436f8a437101ec1423da67bdf9"
+  },
+  "DungeonRoomsObserver.java": {
+    "original_sha256": "7b19cb4286e68c27df9ad3d588fa34059061954c5c357ffac2155a4bb70dc702",
+    "archived_sha256": "7b19cb4286e68c27df9ad3d588fa34059061954c5c357ffac2155a4bb70dc702"
+  },
+  "build.sh": {
+    "original_sha256": "8c990fe4fae8ec450af97fb6e5b38c206595db0677f967c24920e38304f7345f",
+    "archived_sha256": "8c990fe4fae8ec450af97fb6e5b38c206595db0677f967c24920e38304f7345f"
+  },
+  "run.py": {
+    "original_sha256": "746dfc7798dca92cc0156e7c839ffe734e8a8f80acbc9b3541c439db93ea369e",
+    "archived_sha256": "746dfc7798dca92cc0156e7c839ffe734e8a8f80acbc9b3541c439db93ea369e"
+  },
+  "compile.log": {
+    "original_sha256": "79dec2e1a8633d160a6cf8e553b934794a0607645169bc8d6a759d0c702d3058",
+    "archived_sha256": "79dec2e1a8633d160a6cf8e553b934794a0607645169bc8d6a759d0c702d3058"
+  },
+  "remap.log": {
+    "original_sha256": "b6a92afbc89a6c5e8c7a82a3aad8f62f95d1ec911b8637592c17936d1bd8e349",
+    "archived_sha256": "ee24012420831f46936ddf10e818f5686cf89d3c4b5fe954fa95067710f7e55f"
+  }
+}

@@ -1,0 +1,117 @@
+[
+  {
+    "path": "DIM-1/data/capabilities.dat",
+    "bytes": 48,
+    "sha256": "9dad459b3f201df11aafab8f80ff8b27efcbd7332062fdccb74a9dc734c16b92"
+  },
+  {
+    "path": "DIM-1/data/raids.dat",
+    "bytes": 89,
+    "sha256": "9bd1dd7340083348607d1225fd185fa24d5172f4dbc35320c2c535e2ac516cf5"
+  },
+  {
+    "path": "DIM1/data/capabilities.dat",
+    "bytes": 48,
+    "sha256": "9dad459b3f201df11aafab8f80ff8b27efcbd7332062fdccb74a9dc734c16b92"
+  },
+  {
+    "path": "DIM1/data/raids_end.dat",
+    "bytes": 89,
+    "sha256": "9bd1dd7340083348607d1225fd185fa24d5172f4dbc35320c2c535e2ac516cf5"
+  },
+  {
+    "path": "data/capabilities.dat",
+    "bytes": 48,
+    "sha256": "9dad459b3f201df11aafab8f80ff8b27efcbd7332062fdccb74a9dc734c16b92"
+  },
+  {
+    "path": "data/raids.dat",
+    "bytes": 89,
+    "sha256": "9bd1dd7340083348607d1225fd185fa24d5172f4dbc35320c2c535e2ac516cf5"
+  },
+  {
+    "path": "data/riftstrata_blood_night.dat",
+    "bytes": 88,
+    "sha256": "44435d5fa5dab3f9e4e50c5f1d93e762e0a25620d09588561673411a02077a07"
+  },
+  {
+    "path": "dimensions/riftstrata/far_rift/data/capabilities.dat",
+    "bytes": 48,
+    "sha256": "9dad459b3f201df11aafab8f80ff8b27efcbd7332062fdccb74a9dc734c16b92"
+  },
+  {
+    "path": "dimensions/riftstrata/far_rift/data/raids.dat",
+    "bytes": 89,
+    "sha256": "9bd1dd7340083348607d1225fd185fa24d5172f4dbc35320c2c535e2ac516cf5"
+  },
+  {
+    "path": "entities/r.-1.-1.mca",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "entities/r.-1.0.mca",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "entities/r.0.-1.mca",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "entities/r.0.0.mca",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "level.dat",
+    "bytes": 42414,
+    "sha256": "f9cf8798ba281b28c49137d5bf6eccbcd501a75740f4ab702d0e8bb7dcef5661"
+  },
+  {
+    "path": "level.dat_old",
+    "bytes": 42312,
+    "sha256": "5f8b1736b9838096e3f5eeb3156ad2471d932b8ffde4546a48b50adc6d6484e4"
+  },
+  {
+    "path": "poi/r.-1.0.mca",
+    "bytes": 16384,
+    "sha256": "60e043212398fec721b4081f8f5ae570a5c5a1cca475f6f9ee6936d66f691cdf"
+  },
+  {
+    "path": "poi/r.0.0.mca",
+    "bytes": 24576,
+    "sha256": "49157d2e1f01ad4eee173ed4c0c289467a11ba1e15137b79e3b74439698fd396"
+  },
+  {
+    "path": "region/r.-1.-1.mca",
+    "bytes": 1990656,
+    "sha256": "c420dce1a59bc2f066892a8ecea97bec9666f097598c2634efa6b2d5d271bad4"
+  },
+  {
+    "path": "region/r.-1.0.mca",
+    "bytes": 2080768,
+    "sha256": "ab7bb1ff9fd4844ef2bd643fb072e13b4813e14272ac918045b2863fef1542bd"
+  },
+  {
+    "path": "region/r.0.-1.mca",
+    "bytes": 2080768,
+    "sha256": "bb6f8918228718ba9b27f0f6af75eca9aa07fe7da683b36a643cefe86c38ffd0"
+  },
+  {
+    "path": "region/r.0.0.mca",
+    "bytes": 2179072,
+    "sha256": "708de0416b7eb7a6befdb590975421e809edab4f6f716bd880ae9ccb6259e107"
+  },
+  {
+    "path": "serverconfig/forge-server.toml",
+    "bytes": 1491,
+    "sha256": "03c9b7a3a401c3103f6ab046293e1c95c532cb435fd7b18e86acf3861a8e2b96"
+  },
+  {
+    "path": "session.lock",
+    "bytes": 3,
+    "sha256": "51643361c79ecaef25a8de802de24f570ba25d9c2df1d22d94fade11b4f466cc"
+  }
+]
