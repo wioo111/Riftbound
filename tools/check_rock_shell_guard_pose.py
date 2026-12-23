@@ -4,7 +4,11 @@ import json,subprocess
 root=Path(__file__).resolve().parents[1]
 assets='src/main/resources/assets/riftstrata/'
 baseline='db7fe7bea28f3ccd403c1b5a2ddb69a3ae6d91f52d4a8adbe1d535ef5a99c5fa'
-def old(p): return subprocess.check_output(['git','show',f'{baseline}:{assets+p}'],cwd=root)
+historic_paths=subprocess.check_output(['git','ls-tree','-r','--name-only',baseline,'--','src/main/resources/assets'],cwd=root).decode().splitlines()
+def old(p):
+ matches=[path for path in historic_paths if path.endswith('/'+p)]
+ assert len(matches)==1, (p,matches)
+ return subprocess.check_output(['git','show',f'{baseline}:{matches[0]}'],cwd=root)
 def now(p):return (root/(assets+p)).read_bytes()
 for p in ('geo/rock_shell.geo.json','textures/entity/rock_shell.png','textures/entity/rock_shell_glowmask.png'):
  assert old(p)==now(p)

@@ -1,6 +1,7 @@
 """Check inventory-triggered unlocks, no new crafting IDs and preserved growth limits."""
 import json
 import re
+import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -61,7 +62,16 @@ def growth_contract():
     assert value("LIFE_LIMIT")==10 and value("MANA_LIMIT")==9 and value("UNIT")==20
     assert re.search(r"double amount\s*=\s*2\s*\*\s*lifeCrystals\s*;",s)
     assert re.search(r"baseMana\(int crystals\)\s*\{\s*return UNIT \* \(1 \+ crystals\);",s)
-    assert "if (!player.isCreative()) data.mana = getMana(player) - amount;" in s
+    spend=s.split("public static boolean tryConsumeMana(",1)[1].split("public static void restoreMana(",1)[0]
+    assert "boolean creative = player.isCreative();" in spend
+    assert "float available = creative ? 0 : getMana(player);" in spend
+    assert "if (!creative && available < amount)" in spend
+    assert spend.index("return false;",spend.index("available < amount")) < spend.index("if (!creative) data.mana = available - amount;")
+    assert "if (!creative) data.mana = available - amount;" in spend
+    assert "data.sync(player);" in spend
+    cast=s.split("public static boolean cast(",1)[1].split("static boolean wingReady",1)[0]
+    assert cast.index("!spendForCast") < cast.index("addCooldown")
+    assert "!tryConsumeMana(player, castCost(item, baseCost))" in s
 
 
 def main():
@@ -78,8 +88,14 @@ def main():
         "I": "minecraft:iron_ingot", "R": "minecraft:redstone", "S": "riftstrata:shadow_scale"}
     assert worm["result"]["item"] == "riftstrata:mechanical_worm"
     recipes = list((DATA / "recipes").glob("*.json"))
-    assert len(recipes) == 22
-    print(f"{sum(map(len, UNLOCK.values()))} material-to-recipe checks, {len(recipes)} existing recipes; "
+    # The original 22 recipe identities must remain. Later approved milestones
+    # intentionally add recipes: the full approved count has its own contract check.
+    baseline="a14132cb1fae198c98e6d1ab09a5bbe193e9adb139554be00915f3fabeeea9f1"
+    relative=(DATA/"recipes").relative_to(ROOT).as_posix()
+    archived=subprocess.check_output(["git","ls-tree","-r","--name-only",baseline,"--",relative],cwd=ROOT).decode().splitlines()
+    original={Path(n).name for n in archived if Path(n).parent.as_posix()==relative and n.endswith(".json")}
+    assert len(original)==22 and original<={p.name for p in recipes},original-{p.name for p in recipes}
+    print(f"{sum(map(len, UNLOCK.values()))} material-to-recipe checks, all 22 historical IDs retained among {len(recipes)} current root recipes; "
           "growth caps and four false-positive controls: static coverage only")
 
 if __name__ == "__main__":
