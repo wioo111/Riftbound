@@ -7,7 +7,7 @@ import json
 import tempfile
 from pathlib import Path
 from crafts_stonework_veins import STONES, overlay
-from generate_corruption import ASSETS, DATA, CULT, CRIMSON, NEST_DEPTH, corruption, crimson, crimson_deep
+from generate_corruption import ASSETS, DATA, CULT, CRIMSON, NEST_DEPTH, corruption, crimson, crimson_deep, crimson_mouth
 
 AIR = {"minecraft:air", "minecraft:ladder", "minecraft:redstone_torch",
        "minecraft:soul_lantern", "minecraft:stone_pressure_plate", "minecraft:cobweb"}
@@ -107,11 +107,14 @@ def checks():
     for name,pool,factory,placement,starts,destinations in spec:
         s = read(DATA / "worldgen/structure" / (name+".json"))
         ss = read(DATA / "worldgen/structure_set" / (name+".json"))
-        assert s["biomes"] == "#riftstrata:has_structure/"+name and s["type"] == "minecraft:jigsaw"
+        assert s["biomes"] == "#riftstrata:has_structure/"+name
+        assert s["type"] == ("minecraft:jigsaw" if pool == "rift" else "riftstrata:crimson_nest")
         assert ss["structures"] == [{"structure":"riftstrata:"+name,"weight":1}]
         p=ss["placement"]
         assert tuple(p[k] for k in ("salt","spacing","separation")) == placement
-        assert p["type"] == "minecraft:random_spread" and s["project_start_to_heightmap"] == "WORLD_SURFACE_WG"
+        assert p["type"] == "minecraft:random_spread"
+        if pool == "rift":
+            assert s["project_start_to_heightmap"] == "WORLD_SURFACE_WG"
         assert read(DATA / "tags/worldgen/biome/has_structure" / (name+".json"))["values"]
         rules=read(DATA / "worldgen/processor_list/world/corruption/preserve.json")["processors"]
         assert rules==[{"processor_type":"minecraft:protected_blocks","value":"#riftstrata:corruption_preserve"}]
@@ -139,11 +142,13 @@ def checks():
                     pool, variant, start, len(reach), [p for p in (*destinations,*starts) if not near(reach,p)])
             print(pool, variant, len(g.blocks), "template blocks, both exits reach the main route")
     check_deep_nests()
+    for rise in range(1,9):
+        check_authored_template(DATA/"structures/world/corruption"/f"mouth_{rise}.nbt", crimson_mouth(rise))
     print("PASS local templates, bounds, natural placement input and ladder/room connectivity; no live generation run")
 
 
 def check_deep_nests():
-    layer = read(DATA/"worldgen/structure/crimson_nest.json")["start_height"]["absolute"]
+    layer = read(DATA/"worldgen/structure/crimson_nest.json")["start_y_offset"]
     assert layer == -22-NEST_DEPTH
     assert layer+6+139 <= 35
     for variant in range(2):

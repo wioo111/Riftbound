@@ -298,7 +298,43 @@ def emit_templates(pool, fn):
         p.write_bytes(fn(i).encode())
 
 
+def crimson_mouth(n):
+    assert 1 <= n <= 8
+    b=Layout((3,n+3,3))
+    for y in range(n+2):
+        for x in range(3):
+            for z in range(3):
+                if (x,z)==(1,0):
+                    b.set(x,y,z,'red_terracotta')
+                elif (x,z)==(1,1):
+                    b.set(x,y,z,'ladder',{'facing':'south','waterlogged':'false'})
+                elif (x,z)==(1,2):
+                    b.set(x,y,z,'red_sandstone' if y==n-1 else 'air')
+                elif x in (0,2):
+                    b.set(x,y,z,'red_mushroom_block' if y==n+1 and z==0 else 'red_terracotta')
+    for x in range(3):
+        for z in (0,1):
+            b.set(x,n+2,z,'red_mushroom_block')
+    for x,y,z in ((1,n,2),(1,n+1,2)):
+        assert b.blocks[x,y,z][0]=='minecraft:air'
+    assert b.blocks[1,n-1,2][0]=='minecraft:red_sandstone'
+    assert b.blocks[1,n+2,1][0]=='minecraft:red_mushroom_block'
+    assert (1,n+2,2) not in b.blocks
+    assert len(b.blocks)==(n+2)*9+6
+    return b
+
+
 def emit_crimson_deep():
+    p = DATA / "worldgen/structure/crimson_nest.json"
+    obj = json.loads(p.read_bytes())
+    obj["type"] = "riftstrata:crimson_nest"
+    obj["start_y_offset"] = obj.pop("start_height")["absolute"]
+    for key in ("size", "project_start_to_heightmap", "max_distance_from_center", "use_expansion_hack"):
+        del obj[key]
+    json_file(p, obj)
+    for rise in range(1, 9):
+        mouth = DATA / "structures/world/corruption" / f"mouth_{rise}.nbt"
+        mouth.write_bytes(crimson_mouth(rise).encode())
     pool = DATA / "worldgen/template_pool/world/corruption/nest.json"
     obj = json.loads(pool.read_bytes())
     for entry in obj["elements"]:
