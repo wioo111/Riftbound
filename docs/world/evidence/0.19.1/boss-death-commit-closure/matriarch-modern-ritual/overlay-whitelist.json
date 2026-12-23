@@ -1,0 +1,18 @@
+{
+  "base": "f97308a819bd79840039d7ada2721fee7df114bf25a62efd8e366e65e703fcd4",
+  "candidate": "090e4f66160e9407155d8d42442de07bad042b12d862775334bbac316569d02d",
+  "only": {
+    "dev/riftstrata/matriarch/CavernRitualSite$Marker.class": [
+      "e49a5aeaa48448a6ed5ed7a1c62fb37474d55a6795ead5efb9011a89c4fbbeec",
+      "5e9589b402ba133342e6c39542907673538115a8d63ad78cf7145ad7fbd994ac"
+    ],
+    "dev/riftstrata/matriarch/CavernRitualSite.class": [
+      "f0598844c285212dfe7636a22e03ef0f97dbed5ee213608c7e69a9d4954f67c0",
+      "b718fc16862e5c240d8f4b8c25beed19f84bb543102bd85333a7e083fd6a24d7"
+    ],
+    "dev/riftstrata/matriarch/MatriarchContent.class": [
+      "00a3e47518bf83e0135c34adc636213808e74b32e434f245d77d2303eeca19bd",
+      "b40a9e42a6979079e5491a46fb6f828343f59be7765bdbc3df11851a44f5a18b"
+    ]
+  }
+}
