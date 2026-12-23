@@ -37,7 +37,7 @@ final class UndergroundLake extends Feature<NoneFeatureConfiguration> {
         var center=region.getCenter();
         if(center.x!=(origin.getX()>>4) || center.z!=(origin.getZ()>>4)) return false;
         var chunk=region.getChunk(center.x,center.z);
-        if(!(chunk instanceof ProtoChunk) || chunk instanceof ImposterProtoChunk || chunk.isUpgrading()
+        if(!(chunk instanceof ProtoChunk) || chunk instanceof ImposterProtoChunk || chunk.isUpgrading() || chunk.isOldNoiseGeneration()
             || !chunk.getAllStarts().isEmpty() || !chunk.getAllReferences().isEmpty()) return false;
         int first=ctx.random().nextInt(4), band=hi-lo+1, tried=0;
         for(int dy=0;dy<band;dy++) {

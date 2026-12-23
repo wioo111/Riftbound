@@ -30,7 +30,7 @@ final class CaveCascade extends Feature<NoneFeatureConfiguration> {
         var o=ctx.origin();
         if (center.x!=(o.getX()>>4) || center.z!=(o.getZ()>>4)) return false;
         var chunk=level.getChunk(center.x,center.z);
-        if (chunk.isUpgrading() || !chunk.getAllStarts().isEmpty() || !chunk.getAllReferences().isEmpty()) return false;
+        if (chunk.isUpgrading() || chunk.isOldNoiseGeneration() || !chunk.getAllStarts().isEmpty() || !chunk.getAllReferences().isEmpty()) return false;
         int low=Math.max(MIN_Y, level.getMinBuildHeight()+1);
         int high=Math.min(MAX_Y,level.getMaxBuildHeight()-4);
         if (low>high) return false;

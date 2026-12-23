@@ -23,7 +23,7 @@ final class GlacierCave extends Feature<NoneFeatureConfiguration> {
                 || y < -42 || y > 34 || y - 1 < level.getMinBuildHeight()
                 || y + 4 >= level.getMaxBuildHeight()) return false;
         var chunk = level.getChunk(center.x, center.z);
-        if (chunk.isUpgrading() || !chunk.getAllStarts().isEmpty() || !chunk.getAllReferences().isEmpty()) return false;
+        if (chunk.isUpgrading() || chunk.isOldNoiseGeneration() || !chunk.getAllStarts().isEmpty() || !chunk.getAllReferences().isEmpty()) return false;
         if (!cold(level, origin) || !cold(level, origin.offset(-5, 0, 0))
                 || !cold(level, origin.offset(5, 0, 0))) return false;
 

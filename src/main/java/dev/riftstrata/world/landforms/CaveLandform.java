@@ -50,7 +50,7 @@ final class CaveLandform extends Feature<NoneFeatureConfiguration> {
         var centerChunk = level.getChunk(decorationCenter.x, decorationCenter.z);
         // BelowZeroRetrogen can reject part of the mask's writes even when its reads fit.
         // Leave marked upgrades and any known center structure starts/references untouched.
-        if (centerChunk.isUpgrading() || !centerChunk.getAllStarts().isEmpty()
+        if (centerChunk.isUpgrading() || centerChunk.isOldNoiseGeneration() || !centerChunk.getAllStarts().isEmpty()
                 || !centerChunk.getAllReferences().isEmpty()) return false;
         int cx = (ctx.origin().getX() & ~15), cz = (ctx.origin().getZ() & ~15);
         int first = ctx.random().nextInt(4), height = hi - lo + 1, tried = 0;
