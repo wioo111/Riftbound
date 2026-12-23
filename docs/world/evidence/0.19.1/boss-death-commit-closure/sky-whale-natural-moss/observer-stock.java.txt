@@ -1,0 +1,222 @@
+package privatemoonqa;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.item.Item;
+import net.minecraft.core.Direction;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.NbtIo;
+import net.minecraft.world.level.storage.LevelResource;
+import java.io.IOException;
+import net.minecraft.network.Connection;
+import net.minecraft.network.ConnectionProtocol;
+import net.minecraft.network.protocol.game.ClientboundPlayerPositionPacket;
+import net.minecraft.network.protocol.game.ServerboundAcceptTeleportationPacket;
+import net.minecraft.network.protocol.game.ClientboundKeepAlivePacket;
+import net.minecraft.network.protocol.game.ServerboundKeepAlivePacket;
+import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
+import io.netty.util.ReferenceCountUtil;
+import java.util.HashMap;
+import java.util.Map;
+import io.netty.channel.embedded.EmbeddedChannel;
+import com.mojang.authlib.GameProfile;
+import java.util.UUID;
+import net.minecraft.network.protocol.PacketFlow;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.event.entity.player.PlayerInteractEvent;
+
+@Mod("privatemoonqa")
+@Mod.EventBusSubscriber(modid="privatemoonqa")
+public final class MoonCombatNative {
+    private record LocalClient(ServerPlayer player, EmbeddedChannel channel) {}
+    private static final Map<UUID,LocalClient> LOCAL_CLIENTS=new HashMap<>();
+    /** Consume actual outbound packets and acknowledge the real teleport packet on the owning server thread. */
+    @SubscribeEvent
+    public static void onTick(TickEvent.ServerTickEvent event) {
+        if(event.phase!=TickEvent.Phase.END)return;
+        for(var local:LOCAL_CLIENTS.values()) {
+            local.channel().runPendingTasks();
+            ClientboundPlayerPositionPacket teleport=null;
+            ClientboundKeepAlivePacket keepalive=null;
+            Object message;
+            while((message=local.channel().readOutbound())!=null) {
+                if(message instanceof ClientboundPlayerPositionPacket pos)teleport=pos;
+                if(message instanceof ClientboundKeepAlivePacket keep)keepalive=keep;
+                ReferenceCountUtil.release(message);
+            }
+            var connection=local.player().connection;
+            if(teleport!=null)connection.handleAcceptTeleportPacket(new ServerboundAcceptTeleportationPacket(teleport.getId()));
+            if(keepalive!=null)connection.handleKeepAlive(new ServerboundKeepAlivePacket(keepalive.getId()));
+        }
+    }
+    /** In-process server connection: no socket, client authentication or fake teleport implementation. */
+    private static ServerPlayer join(ServerLevel spawn, GameProfile profile, BlockPos physicalStand) {
+        var server=spawn.getServer();
+        var p=new ServerPlayer(server,spawn,profile);
+        p.moveTo(physicalStand.getX()+.5,physicalStand.getY(),physicalStand.getZ()+.5,0,0);
+        var wire=new Connection(PacketFlow.SERVERBOUND);
+        var ch=new EmbeddedChannel(wire);
+        wire.setProtocol(ConnectionProtocol.PLAY);
+        ch.runPendingTasks();
+        server.getPlayerList().placeNewPlayer(wire,p);
+        LOCAL_CLIENTS.put(profile.getId(),new LocalClient(p,ch));
+        server.getConnection().getConnections().add(wire); // native packet-listener and player tick scheduling
+        return p;
+    }
+
+
+
+
+
+ static final BlockPos SITE=new BlockPos(-17,77,3);
+ static final Vec3 HOME=Vec3.atBottomCenterOf(SITE);
+ static final java.lang.reflect.Field PHASE;
+ static {try{PHASE=dev.riftstrata.boss.skywhale.SkyWhale.class.getDeclaredField("PHASE");PHASE.setAccessible(true);}catch(Exception x){throw new RuntimeException(x);}}
+ static ServerLevel w;static ServerPlayer p;static dev.riftstrata.boss.skywhale.SkyWhale boss;
+ static UUID first;static int age,phase,since,shots,hits,rearHits,rearConfirmed,deaths,amet,mem,moves;
+ static float beforeRear;
+ static int rearAt;
+ static final java.util.Set<Integer> states=new java.util.TreeSet<>();
+ static final java.util.Set<UUID> loot=new java.util.HashSet<>();
+ static void ck(boolean b,String x){if(!b)throw new IllegalStateException(x);}
+ static void say(String s){System.out.println("SKY64_"+s);}
+ static void set(int n){phase=n;since=age;}
+ static int act()throws Exception{return boss.getEntityData().get((net.minecraft.network.syncher.EntityDataAccessor<Integer>)PHASE.get(null));}
+ @SubscribeEvent public static void cmd(net.minecraftforge.event.RegisterCommandsEvent e){
+   e.getDispatcher().register(net.minecraft.commands.Commands.literal("sky64qa").requires(q->q.hasPermission(4)).executes(c->{
+     var realm=net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.DIMENSION,new net.minecraft.resources.ResourceLocation("riftstrata:far_rift"));
+     w=c.getSource().getServer().getLevel(realm);ck(w!=null&&w.getSeed()==735&&w.getForcedChunks().isEmpty()&&phase==0,"native seed735 untouched moss site");
+     w.getGameRules().getRule(net.minecraft.world.level.GameRules.RULE_DOMOBSPAWNING).set(false,w.getServer());
+     p=join(w,new GameProfile(UUID.fromString("64646402-0000-4000-8000-000000000064"),"Sky64Stock"),SITE);
+     p.setGameMode(GameType.SURVIVAL);p.teleportTo(w,HOME.x,HOME.y,HOME.z,0,0);set(1);return 1;
+   }));
+ }
+ @SubscribeEvent public static void hit(net.minecraftforge.event.entity.living.LivingDamageEvent e){
+   if(e.getEntity()!=boss||e.getSource().getEntity()!=p||!(e.getSource().getDirectEntity() instanceof net.minecraft.world.entity.projectile.AbstractArrow a))return;
+   hits++;var from=a.position().subtract(boss.position());
+   double dot=from.multiply(1,0,1).normalize().dot(boss.getLookAngle().multiply(1,0,1).normalize());
+   if(boss.weakPointOpen()&&dot<-.36&&from.y>=.8){
+      rearHits++;rearAt=age;beforeRear=boss.getHealth();
+      say("REAR genuine="+a.getUUID()+" dot="+dot+" y="+from.y+" HPBefore="+beforeRear+" incoming="+e.getAmount());
+   }
+ }
+ @SubscribeEvent public static void death(net.minecraftforge.event.entity.living.LivingDeathEvent e){if(e.getEntity()==boss&&e.getSource().getEntity()==p)deaths++;}
+ @SubscribeEvent public static void drops(net.minecraftforge.event.entity.living.LivingDropsEvent e){
+   if(e.getEntity()!=boss)return;
+   for(var it:e.getDrops()){
+      if(it.getItem().is(Items.AMETHYST_SHARD)){amet+=it.getItem().getCount();loot.add(it.getUUID());}
+      if(it.getItem().is(Items.PHANTOM_MEMBRANE)){mem+=it.getItem().getCount();loot.add(it.getUUID());}
+   }
+ }
+ static java.util.List<dev.riftstrata.boss.skywhale.SkyWhale> active(){
+   return w.getEntitiesOfClass(dev.riftstrata.boss.skywhale.SkyWhale.class,p.getBoundingBox().inflate(54),x->x.isAlive());
+ }
+ static double walk(Vec3 dest,double speed){
+   var old=p.position();var dv=dest.subtract(old).multiply(1,0,1);
+   if(dv.lengthSqr()<.015)return dv.length();
+   var n=old.add(dv.normalize().scale(Math.min(dv.length(),speed)));
+   var under=BlockPos.containing(n.x,n.y-.12,n.z);
+   if(!w.hasChunkAt(under)||!w.getBlockState(under).isFaceSturdy(w,under,Direction.UP))return dv.length();
+   p.connection.handleMovePlayer(new net.minecraft.network.protocol.game.ServerboundMovePlayerPacket.Pos(n.x,n.y,n.z,true));
+   if(p.position().distanceToSqr(old)>.0001)moves++;
+   return dest.subtract(p.position()).horizontalDistance();
+ }
+ static void aim(Vec3 t){var a=t.subtract(p.getEyePosition());p.setYRot((float)Math.toDegrees(Math.atan2(-a.x,a.z)));p.setXRot((float)-Math.toDegrees(Math.atan2(a.y,a.horizontalDistance())));}
+ static void offer(){
+   p.stopUsingItem();p.getInventory().selected=0;p.setShiftKeyDown(false);p.setXRot(-65);
+   var x=p.gameMode.useItem(p,w,p.getMainHandItem(),InteractionHand.MAIN_HAND);
+   ck(x.consumesAction()&&p.getMainHandItem().is(Items.SPYGLASS)&&p.getMainHandItem().getCount()==1,"ordinary spyglass use preserves it");
+   p.stopUsingItem();
+ }
+ @SubscribeEvent public static void tick(TickEvent.ServerTickEvent e){
+   if(e.phase!=TickEvent.Phase.END||phase<=0)return;
+   try{
+    ck(++age<5500&&p.isAlive()&&p.getMaxHealth()==20&&p.level()==w,"bounded ordinary Survival");
+    ck(w.getForcedChunks().isEmpty()&&!p.isFallFlying(),"ambient native chunks, no elytra");
+    if(phase==1){
+      if(age-since<30||!w.isPositionEntityTicking(SITE)||!p.onGround())return;
+      ck(w.canSeeSky(SITE)&&active().isEmpty(),"native open sky, no imported boss");
+      int moss=0;for(BlockPos q:BlockPos.betweenClosed(SITE.offset(-3,-1,-3),SITE.offset(3,-1,3))){
+        if(w.getBlockState(q).is(Blocks.MOSS_BLOCK))moss++;
+        ck(w.getBlockState(q.above()).isAir()&&w.getBlockState(q.above(2)).isAir(),"actual native flat 7x7 headroom");
+      }ck(moss==49,"current-only natural moss terrain support");
+      for(var en:Map.of(net.minecraft.world.entity.EquipmentSlot.HEAD,Items.DIAMOND_HELMET,net.minecraft.world.entity.EquipmentSlot.CHEST,Items.DIAMOND_CHESTPLATE,
+          net.minecraft.world.entity.EquipmentSlot.LEGS,Items.DIAMOND_LEGGINGS,net.minecraft.world.entity.EquipmentSlot.FEET,Items.DIAMOND_BOOTS).entrySet()){
+         var gear=new ItemStack(en.getValue());gear.enchant(net.minecraft.world.item.enchantment.Enchantments.ALL_DAMAGE_PROTECTION,3);p.setItemSlot(en.getKey(),gear);
+      }
+      p.getInventory().setItem(0,new ItemStack(Items.SPYGLASS));
+      var bow=new ItemStack(Items.BOW);bow.enchant(net.minecraft.world.item.enchantment.Enchantments.POWER_ARROWS,4);
+      p.getInventory().setItem(1,bow);p.getInventory().setItem(2,new ItemStack(Items.ARROW,64));p.getInventory().setItem(3,new ItemStack(Items.GOLDEN_APPLE,12));
+      offer();set(2);return;
+    }
+    if(phase==2){
+      var a=active();if(a.isEmpty()){ck(age-since<240,"legit managed sky whale");return;}
+      ck(a.size()==1&&a.get(0).getHealth()==200,"one full native new Boss");
+      boss=a.get(0);first=boss.getUUID();say("SUMMON "+first+" delta="+(age-since)+" base=moss49");set(3);return;
+    }
+    if(phase==3&&boss.isAlive()){
+      if(rearAt>0&&age-rearAt<=2&&boss.getHealth()<beforeRear){rearConfirmed++;rearAt=0;}
+      var state=act();states.add(state);
+      var f=boss.getLookAngle().multiply(1,0,1).normalize();
+      var ideal=boss.position().add(-f.x*5.8,0,-f.z*5.8).subtract(HOME);
+      Vec3 floatStep=ideal.multiply(1,0,1);
+      if(floatStep.lengthSqr()>4.6*4.6)floatStep=floatStep.normalize().scale(4.6);
+      Vec3 goal=HOME.add(floatStep.x,0,floatStep.z);
+      if(!boss.weakPointOpen()){double ang=age*.033;goal=HOME.add(Math.cos(ang)*3.8,0,Math.sin(ang)*3.8);}
+      p.setShiftKeyDown(state==1);
+      walk(goal,state==1?.13:.26);
+      if(age%100==0)say("TRACE t="+age+" action="+state+" HP="+boss.getHealth()+" player="+p.getHealth()+" phases="+states+" rear="+rearConfirmed+" moves="+moves);
+      if(p.isUsingItem()&&p.getUseItem().is(Items.GOLDEN_APPLE))return;
+      if(p.getHealth()<=11&&!p.getInventory().getItem(3).isEmpty()){
+        p.stopUsingItem();p.getInventory().selected=3;p.gameMode.useItem(p,w,p.getMainHandItem(),InteractionHand.MAIN_HAND);return;
+      }
+      p.getInventory().selected=1;
+      if(p.distanceToSqr(boss)>24*24||!p.hasLineOfSight(boss))return;
+      if(!p.isUsingItem())p.gameMode.useItem(p,w,p.getMainHandItem(),InteractionHand.MAIN_HAND);
+      if(p.getTicksUsingItem()<20)return;
+      var relative=p.position().subtract(boss.position()).multiply(1,0,1).normalize();
+      var dot=relative.dot(f);
+      boolean rear=boss.weakPointOpen()&&dot<-.35;
+      if(!rear&&(rearConfirmed==0&&boss.getHealth()<115||boss.getHealth()<38&&(!states.contains(5)||!states.contains(4))))return;
+      aim(boss.getBoundingBox().getCenter().add(-f.x*.35,.25,-f.z*.35));
+      p.releaseUsingItem();shots++;return;
+    }
+    if(phase==3){
+      ck(deaths==1&&rearConfirmed>0&&states.containsAll(java.util.Set.of(1,2,3,4,5))&&moves>=20&&amet>0&&mem>0,"true rear/phase/legitimate full fight and reward");
+      p.stopUsingItem();p.setShiftKeyDown(false);say("DEATH first="+first+" raw="+amet+"/"+mem+" rearConfirmed="+rearConfirmed+" phases="+states+" hits="+hits);set(4);
+    }
+    if(phase==4){
+      ck(age-since<490,"native ground pickups");
+      if(p.getInventory().countItem(Items.AMETHYST_SHARD)==amet&&p.getInventory().countItem(Items.PHANTOM_MEMBRANE)==mem&&boss.isRemoved()){set(5);return;}
+      var ls=w.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class,p.getBoundingBox().inflate(20),x->loot.contains(x.getUUID()));
+      if(!ls.isEmpty())walk(ls.get(0).position(),.25);return;
+    }
+    if(phase==5){
+      if(walk(HOME,.23)>.20||!p.onGround())return;
+      ck(active().isEmpty(),"clean reward-free immediate check");offer();set(6);return;
+    }
+    if(phase==6){
+      ck(active().isEmpty(),"cooldown early attempt cannot create a new adult");
+      if(age-since<1330)return;
+      ck(walk(HOME,.20)<.25&&p.onGround(),"original valid island still supports");
+      offer();set(7);return;
+    }
+    if(phase==7){
+      var a=active();
+      if(a.isEmpty()){ck(age-since<230,"normal late ritual rearmed on same island");return;}
+      ck(a.size()==1&&!a.get(0).getUUID().equals(first)&&p.getInventory().countItem(Items.AMETHYST_SHARD)==amet&&p.getInventory().countItem(Items.PHANTOM_MEMBRANE)==mem,"genuine distinct replay and no extra loot");
+      phase=-1;say("END PASS naturalMoss=true rearApplied="+rearConfirmed+" ordinaryArrows="+shots+" reward="+amet+"/"+mem+" sameNaturalSiteRepeat="+a.get(0).getUUID());
+    }
+   }catch(Throwable x){phase=-1;say("END HOLD "+x);x.printStackTrace();}
+ }
+}
