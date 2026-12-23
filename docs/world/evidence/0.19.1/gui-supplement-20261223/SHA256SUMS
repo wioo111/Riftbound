@@ -1,6 +1,10 @@
-150691df60b7c91fbd0b9ac730444553acd78d2b7129a27bd513c9ce3bc8eaf9  ./README.zh-CN.md
+924bc296087abf41bdd596d1b7cdb02f1dd1aa458fc6b2a9f51f57d468441e8b  ./README.zh-CN.md
 1721a9c423735942faf96b0053e85e9f706f335e8fce8e353c1f87e2421a82c8  ./blood-moon-A/blood-moon-control.png
 6cd2918f1c9e1d5bacdf77d8ac9a4fd56e2764f9b00f8f1a0b94ff1634b6063e  ./blood-moon-A/blood-moon-red.png
+693619102824d54d584ceaaf1bb546ea17a8d2b43477ec9cf21dc37da656853d  ./blood-moon-B/actual-pixel-compare.json
+b49bda001abad558b1a9f9645e107d45fb07f8cd087c14041f93d2b3b2b50138  ./blood-moon-B/blood-moon-control.png
+ab50b3d16a92b9c31664d5da19a36b0cdf2f44803b69a4d78a753e3c79ccfeab  ./blood-moon-B/blood-moon-red.png
+4f0989945792b927a4e6bc80d35497387bf3463ef2a07734f17c4ca39169f555  ./blood-moon-B/production.patch
 45bebdce54ab9e7dad047e9609f78e5d8f4ee9dc314f036dfda29b2dcf7d9dc0  ./record-A/raw3-away.png
 ec683184432a86660f4ae6f9eafab9dd4251e622a9d2fbaed5eeae01396b837d  ./record-A/raw3-ejected.pcm
 112574d4314d89f0d7c8082f8429f37228140631d8290fea152e411e1c8931f6  ./record-A/raw3-ejected.png
