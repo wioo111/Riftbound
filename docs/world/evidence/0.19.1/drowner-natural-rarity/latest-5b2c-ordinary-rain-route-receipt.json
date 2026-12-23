@@ -1,0 +1,174 @@
+{
+  "candidate_source": "5b2c2453",
+  "candidate_sha256": "2ff2bb33ccecf638829d910c0e2f2de87eee0d08bc3b0b5576a92157f147f892",
+  "private_probe_sha256": "fc32c3b973e468913e58a22ac9ae4aa4f6fb584d495e0b6ffd98bdfd3599a3da",
+  "seed": 2029,
+  "actual_heap_max_mib": 1150,
+  "actual_active_processor_count": 1,
+  "exit_code": 0,
+  "all_four_dimensions_saved": true,
+  "six_attempted_valid_four": [
+    {
+      "phase": "rain_northeast_swamp",
+      "pre_survival_cap": "{CREATURE=>113}",
+      "position": "BlockPos{x=2108, y=75, z=-2948}",
+      "daytime": 18000,
+      "actual_rain": true,
+      "rain_level": 1.0,
+      "sky_darken": 11,
+      "spawn_placement_events": [
+        {
+          "position": [
+            2136,
+            64,
+            -2903
+          ],
+          "pass": false,
+          "habitat": false,
+          "actual_biome": "swamp",
+          "sky": true,
+          "block_light": 0
+        }
+      ],
+      "ordinary_ticks": 300,
+      "actual_walked_distance": 5.67999997615334
+    },
+    {
+      "phase": "clear_southwest_river",
+      "pre_survival_cap": "{CREATURE=>109}",
+      "position": "BlockPos{x=-3216, y=64, z=1836}",
+      "daytime": 18000,
+      "actual_rain": false,
+      "rain_level": 0.0,
+      "sky_darken": 11,
+      "spawn_placement_events": [],
+      "ordinary_ticks": 300,
+      "actual_walked_distance": 23.999999999995225
+    },
+    {
+      "phase": "clear_northwest_swamp",
+      "pre_survival_cap": "{CREATURE=>106}",
+      "position": "BlockPos{x=-2690, y=70, z=-3894}",
+      "daytime": 18000,
+      "actual_rain": false,
+      "rain_level": 0.0,
+      "sky_darken": 11,
+      "spawn_placement_events": [
+        {
+          "position": [
+            -2691,
+            64,
+            -3858
+          ],
+          "pass": false,
+          "habitat": false,
+          "actual_biome": "swamp",
+          "sky": true,
+          "block_light": 0
+        },
+        {
+          "position": [
+            -2688,
+            63,
+            -3860
+          ],
+          "pass": false,
+          "habitat": false,
+          "actual_biome": "swamp",
+          "sky": false,
+          "block_light": 0
+        }
+      ],
+      "ordinary_ticks": 300,
+      "actual_walked_distance": 20.31999999998152
+    },
+    {
+      "phase": "clear_far_east_river",
+      "pre_survival_cap": "{CREATURE=>94}",
+      "position": "BlockPos{x=3376, y=63, z=-504}",
+      "daytime": 18000,
+      "actual_rain": false,
+      "rain_level": 0.0,
+      "sky_darken": 11,
+      "spawn_placement_events": [],
+      "ordinary_ticks": 300,
+      "actual_walked_distance": 16.319999999997947
+    }
+  ],
+  "actual_eligible_sites": [
+    [
+      "rain_northeast_swamp",
+      "157",
+      "BlockPos{x=2108, y=75, z=-2948}",
+      "157"
+    ],
+    [
+      "clear_southwest_river",
+      "317",
+      "BlockPos{x=-3216, y=64, z=1836}",
+      "269"
+    ],
+    [
+      "rain_southeast_river",
+      "0",
+      "BlockPos{x=2630, y=88, z=1466}",
+      "0"
+    ],
+    [
+      "clear_northwest_swamp",
+      "210",
+      "BlockPos{x=-2690, y=70, z=-3894}",
+      "208"
+    ],
+    [
+      "clear_far_east_river",
+      "115",
+      "BlockPos{x=3376, y=63, z=-504}",
+      "106"
+    ]
+  ],
+  "native_light_distributions": [
+    [
+      "{15/0/4=157}",
+      "11",
+      "true",
+      "false",
+      "1.0"
+    ],
+    [
+      "{15/0/4=317}",
+      "11",
+      "false",
+      "false",
+      "0.0"
+    ],
+    [
+      "{15/0/4=210}",
+      "11",
+      "false",
+      "false",
+      "0.0"
+    ],
+    [
+      "{15/0/4=115}",
+      "11",
+      "false",
+      "false",
+      "0.0"
+    ]
+  ],
+  "skipped": [
+    "rain_southeast_river: no legitimate shoreline sites",
+    "rain_far_south_swamp: no matching biome in bounded locate"
+  ],
+  "ordinary_native_placement_events": 3,
+  "habitat_passes": 0,
+  "native_combined_rule_passes": 0,
+  "actual_new_drowner_joins": 0,
+  "scope": "Original natural tick and original survival player movement after spectator positioning, fixed midnight and standard rain/clear weather setup. No despawn/clear, native spawn-call acceleration, direct injection, weight/placement rule change, or preflight random predicate invocation. New ordinary selection chain proven reachable, actual naturally spawned entity not observed. HOLD.",
+  "files": {
+    "latest-5b2c-ordinary-rain-route.log": "f2456f8eda312df04c2c7256a8ffa79fa4a24daad021f562d74c4cc99c16fcc0",
+    "ordinary-rain-route.java": "4368f78c69dae6614d66f6952fa18b09aeb1c4ccf7f58cd3da5b2f2e386de0d9",
+    "runner-5b2c2453-rain-route.py": "306c5d78fc61ddadab11baa79f01d1e471d3fb7a4c36f7101f2a1201a68c645e"
+  }
+}

@@ -1,0 +1,345 @@
+2026-12-22 20:04:23,585 main WARN Advanced terminal features are not available in this environment
+[20:04:23] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeserver, --fml.forgeVersion, 47.3.0, --fml.mcVersion, 1.20.1, --fml.forgeGroup, net.minecraftforge, --fml.mcpVersion, 20230612.114412, nogui]
+[20:04:23] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher 10.0.9+10.0.9+main.dcd20f30 starting: java version 17.0.21.1 by Eclipse Adoptium; OS Linux arch amd64 version 6.18.64
+[20:04:23] [main/WARN] [ne.mi.fm.lo.FMLConfig/CORE]: Configuration file /workspace/scratch/8b668d397669/qa-wildlife-20261223/drowner-shore-fix/runtime-20261222-200416/config/fml.toml is not correct. Correcting
+[20:04:23] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowSkipGLVersions] was corrected from null to []
+[20:04:23] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowSquir] was corrected from null to false
+[20:04:23] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowShowCPU] was corrected from null to false
+[20:04:23] [main/INFO] [ne.mi.fm.lo.ImmediateWindowHandler/]: ImmediateWindowProvider not loading because launch target is forgeserver
+[20:04:23] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.5 Source=union:/workspace/scratch/8b668d397669/qa-wildlife-20261223/drowner-shore-fix/runtime-20261222-200416/libraries/org/spongepowered/mixin/0.8.5/mixin-0.8.5.jar%2365!/ Service=ModLauncher Env=SERVER
+[20:04:24] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /workspace/scratch/8b668d397669/qa-wildlife-20261223/drowner-shore-fix/runtime-20261222-200416/libraries/net/minecraftforge/fmlcore/1.20.1-47.3.0/fmlcore-1.20.1-47.3.0.jar is missing mods.toml file
+[20:04:24] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /workspace/scratch/8b668d397669/qa-wildlife-20261223/drowner-shore-fix/runtime-20261222-200416/libraries/net/minecraftforge/javafmllanguage/1.20.1-47.3.0/javafmllanguage-1.20.1-47.3.0.jar is missing mods.toml file
+[20:04:24] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /workspace/scratch/8b668d397669/qa-wildlife-20261223/drowner-shore-fix/runtime-20261222-200416/libraries/net/minecraftforge/lowcodelanguage/1.20.1-47.3.0/lowcodelanguage-1.20.1-47.3.0.jar is missing mods.toml file
+[20:04:24] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /workspace/scratch/8b668d397669/qa-wildlife-20261223/drowner-shore-fix/runtime-20261222-200416/libraries/net/minecraftforge/mclanguage/1.20.1-47.3.0/mclanguage-1.20.1-47.3.0.jar is missing mods.toml file
+[20:04:25] [main/INFO] [ne.mi.fm.lo.mo.JarInJarDependencyLocator/]: Found 2 dependencies adding them to mods collection
+[20:04:29] [main/INFO] [mixin/]: Compatibility level set to JAVA_17
+[20:04:29] [main/INFO] [cp.mo.mo.LaunchServiceHandler/MODLAUNCHER]: Launching target 'forgeserver' with arguments [nogui]
+[20:04:43] [modloading-worker-0/INFO] [ne.mi.co.ForgeMod/FORGEMOD]: Forge mod loading, version 47.3.0, for MC 1.20.1 with MCP 20230612.114412
+[20:04:43] [modloading-worker-0/INFO] [ne.mi.co.MinecraftForge/FORGE]: MinecraftForge v47.3.0 Initialized
+[20:04:47] [Forge Version Check/INFO] [ne.mi.fm.VersionChecker/]: [forge] Starting version check at https://files.minecraftforge.net/net/minecraftforge/forge/promotions_slim.json
+[20:04:47] [Forge Version Check/WARN] [ne.mi.fm.VersionChecker/]: Failed to process update information
+java.net.ConnectException: null
+	at jdk.internal.net.http.HttpClientImpl.send(HttpClientImpl.java:900) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientFacade.send(HttpClientFacade.java:133) ~[java.net.http:?] {}
+	at net.minecraftforge.fml.VersionChecker$1.openUrlString(VersionChecker.java:139) ~[fmlcore-1.20.1-47.3.0.jar%23106!/:?] {}
+	at net.minecraftforge.fml.VersionChecker$1.process(VersionChecker.java:177) ~[fmlcore-1.20.1-47.3.0.jar%23106!/:?] {}
+	at java.lang.Iterable.forEach(Iterable.java:75) ~[?:?] {}
+	at net.minecraftforge.fml.VersionChecker$1.run(VersionChecker.java:114) ~[fmlcore-1.20.1-47.3.0.jar%23106!/:?] {}
+Caused by: java.net.ConnectException
+	at jdk.internal.net.http.common.Utils.toConnectException(Utils.java:1107) ~[java.net.http:?] {}
+	at jdk.internal.net.http.PlainHttpConnection.connectAsync(PlainHttpConnection.java:203) ~[java.net.http:?] {}
+	at jdk.internal.net.http.AsyncSSLConnection.connectAsync(AsyncSSLConnection.java:56) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Http2Connection.createAsync(Http2Connection.java:450) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Http2ClientImpl.getConnectionFor(Http2ClientImpl.java:133) ~[java.net.http:?] {}
+	at jdk.internal.net.http.ExchangeImpl.get(ExchangeImpl.java:98) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.establishExchange(Exchange.java:374) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsyncImpl0(Exchange.java:567) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsyncImpl(Exchange.java:411) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsync(Exchange.java:403) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsyncImpl(MultiExchange.java:431) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.lambda$responseAsyncImpl$7(MultiExchange.java:473) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture.uniHandle(CompletableFuture.java:934) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.uniHandleStage(CompletableFuture.java:950) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.handle(CompletableFuture.java:2340) ~[?:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsyncImpl(MultiExchange.java:463) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.lambda$responseAsync0$2(MultiExchange.java:351) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture$UniCompose.tryFire(CompletableFuture.java:1150) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.postComplete(CompletableFuture.java:510) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1773) ~[?:?] {}
+	at jdk.internal.net.http.HttpClientImpl$DelegatingExecutor.execute(HttpClientImpl.java:174) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture.completeAsync(CompletableFuture.java:2673) ~[?:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsync(MultiExchange.java:304) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientImpl.sendAsync(HttpClientImpl.java:991) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientImpl.send(HttpClientImpl.java:878) ~[java.net.http:?] {}
+	... 5 more
+Caused by: java.nio.channels.UnresolvedAddressException
+	at sun.nio.ch.Net.checkAddress(Net.java:159) ~[?:?] {}
+	at sun.nio.ch.Net.checkAddress(Net.java:167) ~[?:?] {}
+	at sun.nio.ch.SocketChannelImpl.checkRemote(SocketChannelImpl.java:816) ~[?:?] {}
+	at sun.nio.ch.SocketChannelImpl.connect(SocketChannelImpl.java:839) ~[?:?] {}
+	at jdk.internal.net.http.PlainHttpConnection.lambda$connectAsync$0(PlainHttpConnection.java:187) ~[java.net.http:?] {}
+	at java.security.AccessController.doPrivileged(AccessController.java:569) ~[?:?] {}
+	at jdk.internal.net.http.PlainHttpConnection.connectAsync(PlainHttpConnection.java:189) ~[java.net.http:?] {}
+	at jdk.internal.net.http.AsyncSSLConnection.connectAsync(AsyncSSLConnection.java:56) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Http2Connection.createAsync(Http2Connection.java:450) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Http2ClientImpl.getConnectionFor(Http2ClientImpl.java:133) ~[java.net.http:?] {}
+	at jdk.internal.net.http.ExchangeImpl.get(ExchangeImpl.java:98) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.establishExchange(Exchange.java:374) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsyncImpl0(Exchange.java:567) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsyncImpl(Exchange.java:411) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsync(Exchange.java:403) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsyncImpl(MultiExchange.java:431) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.lambda$responseAsyncImpl$7(MultiExchange.java:473) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture.uniHandle(CompletableFuture.java:934) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.uniHandleStage(CompletableFuture.java:950) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.handle(CompletableFuture.java:2340) ~[?:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsyncImpl(MultiExchange.java:463) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.lambda$responseAsync0$2(MultiExchange.java:351) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture$UniCompose.tryFire(CompletableFuture.java:1150) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.postComplete(CompletableFuture.java:510) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1773) ~[?:?] {}
+	at jdk.internal.net.http.HttpClientImpl$DelegatingExecutor.execute(HttpClientImpl.java:174) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture.completeAsync(CompletableFuture.java:2673) ~[?:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsync(MultiExchange.java:304) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientImpl.sendAsync(HttpClientImpl.java:991) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientImpl.send(HttpClientImpl.java:878) ~[java.net.http:?] {}
+	... 5 more
+[20:04:49] [main/INFO] [mojang/YggdrasilAuthenticationService]: Environment: authHost='https://authserver.mojang.com', accountsHost='https://api.mojang.com', sessionHost='https://sessionserver.mojang.com', servicesHost='https://api.minecraftservices.com', name='PROD'
+[20:04:49] [Yggdrasil Key Fetcher/ERROR] [mojang/YggdrasilServicesKeyInfo]: Failed to request yggdrasil public key
+com.mojang.authlib.exceptions.AuthenticationUnavailableException: Cannot contact authentication server
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:119) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:91) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilServicesKeyInfo.fetch(YggdrasilServicesKeyInfo.java:94) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilServicesKeyInfo.lambda$get$1(YggdrasilServicesKeyInfo.java:81) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:539) ~[?:?] {}
+	at java.util.concurrent.FutureTask.runAndReset(FutureTask.java:305) ~[?:?] {}
+	at java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:305) ~[?:?] {}
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136) ~[?:?] {}
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635) ~[?:?] {}
+	at java.lang.Thread.run(Thread.java:840) ~[?:?] {}
+Caused by: java.net.UnknownHostException: api.minecraftservices.com
+	at sun.nio.ch.NioSocketImpl.connect(NioSocketImpl.java:572) ~[?:?] {}
+	at java.net.SocksSocketImpl.connect(SocksSocketImpl.java:351) ~[?:?] {}
+	at java.net.Socket.connect(Socket.java:633) ~[?:?] {}
+	at sun.security.ssl.SSLSocketImpl.connect(SSLSocketImpl.java:304) ~[?:?] {}
+	at sun.net.NetworkClient.doConnect(NetworkClient.java:178) ~[?:?] {}
+	at sun.net.www.http.HttpClient.openServer(HttpClient.java:541) ~[?:?] {}
+	at sun.net.www.http.HttpClient.openServer(HttpClient.java:646) ~[?:?] {}
+	at sun.net.www.protocol.https.HttpsClient.<init>(HttpsClient.java:267) ~[?:?] {}
+	at sun.net.www.protocol.https.HttpsClient.New(HttpsClient.java:381) ~[?:?] {}
+	at sun.net.www.protocol.https.AbstractDelegateHttpsURLConnection.getNewHttpClient(AbstractDelegateHttpsURLConnection.java:196) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.plainConnect0(HttpURLConnection.java:1310) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.plainConnect(HttpURLConnection.java:1151) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.connect(HttpURLConnection.java:1080) ~[?:?] {}
+	at sun.net.www.protocol.https.AbstractDelegateHttpsURLConnection.connect(AbstractDelegateHttpsURLConnection.java:181) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.getInputStream0(HttpURLConnection.java:1719) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.getInputStream(HttpURLConnection.java:1644) ~[?:?] {}
+	at sun.net.www.protocol.https.HttpsURLConnectionImpl.getInputStream(HttpsURLConnectionImpl.java:224) ~[?:?] {}
+	at com.mojang.authlib.HttpAuthenticationService.performGetRequest(HttpAuthenticationService.java:140) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:96) ~[authlib-4.0.43.jar%2375!/:?] {}
+	... 9 more
+[20:04:50] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/workspace/scratch/8b668d397669/qa-wildlife-20261223/drowner-shore-fix/runtime-20261222-200416/libraries/net/minecraft/server/1.20.1-20230612.114412/server-1.20.1-20230612.114412-srg.jar%23105!/assets/.mcassetsroot' uses unexpected schema
+[20:04:50] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/workspace/scratch/8b668d397669/qa-wildlife-20261223/drowner-shore-fix/runtime-20261222-200416/libraries/net/minecraft/server/1.20.1-20230612.114412/server-1.20.1-20230612.114412-srg.jar%23105!/data/.mcassetsroot' uses unexpected schema
+[20:04:50] [main/WARN] [minecraft/Pack]: Missing metadata in pack mod:riftwild275qa
+[20:04:50] [main/WARN] [minecraft/MinecraftServer]: Missing data pack mod:riftwild275qa
+[20:04:55] [main/INFO] [minecraft/RecipeManager]: Loaded 7 recipes
+[20:04:55] [main/INFO] [minecraft/AdvancementList]: Loaded 1421 advancements
+[20:04:57] [Server thread/INFO] [minecraft/DedicatedServer]: Starting minecraft server version 1.20.1
+[20:04:57] [Server thread/INFO] [minecraft/DedicatedServer]: Loading properties
+[20:04:57] [Server thread/INFO] [minecraft/DedicatedServer]: Default game type: SURVIVAL
+[20:04:57] [Server thread/INFO] [minecraft/MinecraftServer]: Generating keypair
+[20:04:57] [Server thread/INFO] [minecraft/DedicatedServer]: Starting Minecraft server on 127.0.0.1:25785
+[20:04:57] [Server thread/INFO] [minecraft/ServerConnectionListener]: Using epoll channel type
+[20:04:57] [Server thread/WARN] [io.ne.ut.in.MacAddressUtil/]: Failed to find a usable hardware address from the network interfaces; using random bytes: 5c:12:9c:0d:01:b4:12:db
+[20:04:57] [Server thread/WARN] [minecraft/DedicatedServer]: **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[20:04:57] [Server thread/WARN] [minecraft/DedicatedServer]: The server will make no attempt to authenticate usernames. Beware.
+[20:04:57] [Server thread/WARN] [minecraft/DedicatedServer]: While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
+[20:04:57] [Server thread/WARN] [minecraft/DedicatedServer]: To change this, set "online-mode" to "true" in the server.properties file.
+[20:04:57] [Server thread/INFO] [de.ri.wo.LocalUndergroundBiomes/]: Riftstrata local underground biome scope attached to vanilla Overworld
+[20:04:57] [Server thread/INFO] [minecraft/DedicatedServer]: Preparing level "Wild275Synthetic"
+[20:05:04] [Server thread/INFO] [minecraft/MinecraftServer]: Preparing start region for dimension minecraft:overworld
+[20:05:21] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:05:21] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:05:21] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:05:21] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:05:21] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:05:21] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:05:21] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:05:21] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:05:21] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:05:21] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:05:21] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:05:21] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:05:21] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:05:21] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:05:21] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:05:21] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:05:21] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:05:21] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:05:21] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:05:21] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:05:21] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:05:21] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:05:21] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:05:21] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:05:21] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:05:21] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:05:21] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:05:21] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:05:21] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:05:21] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:05:21] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:05:21] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:05:21] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:05:21] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:05:21] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:05:22] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:05:22] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:05:23] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:05:23] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:05:24] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:05:24] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:05:25] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:05:25] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:05:26] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:05:26] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:05:27] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:05:27] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 2%
+[20:05:28] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 11%
+[20:05:36] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 11%
+[20:05:36] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 11%
+[20:05:36] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 11%
+[20:05:36] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 11%
+[20:05:36] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 11%
+[20:05:36] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 11%
+[20:05:36] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 11%
+[20:05:36] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 11%
+[20:05:36] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 11%
+[20:05:36] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 11%
+[20:05:36] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 11%
+[20:05:36] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 11%
+[20:05:36] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 11%
+[20:05:36] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 11%
+[20:05:36] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 11%
+[20:05:36] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 11%
+[20:05:41] [Server thread/INFO] [minecraft/LoggerChunkProgressListener]: Time elapsed: 36568 ms
+[20:05:41] [Server thread/INFO] [minecraft/DedicatedServer]: Done (43.934s)! For help, type "help"
+[20:05:41] [LanServerPinger #1/WARN] [minecraft/LanServerPinger]: LanServerPinger: Network is unreachable
+[20:05:41] [Server thread/INFO] [ne.mi.se.pe.PermissionAPI/]: Successfully initialized permission handler forge:default_handler
+[20:05:43] [Server thread/INFO] [minecraft/PlayerList]: Wild275Observer[embedded] logged in with entity id 141 at (-287.5, 63.0, 200.5)
+[20:05:43] [Server thread/INFO] [minecraft/MinecraftServer]: Wild275Observer joined the game
+WILD275_NATIVE START seed=2029 dayTime=18000 moon=0 spawn=true difficulty=NORMAL window=300
+[20:05:48] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 4068ms or 81 ticks behind
+WILD275_NATIVE NEW_UNVISITED_BIOME phase=rain_northeast_swamp center=BlockPos{x=2060, y=65, z=-2972} biome=minecraft:swamp requestedVanillaRain=true weatherSetupOnly=true
+WILD275_NATIVE PLAYER_CHUNK_MOVE pos=BlockPos{x=2060, y=76, z=-2972} chunk=[128, -186] entityTicks=false loaded=3587
+WILD275_NATIVE PHASE phase=rain_northeast_swamp anchor=BlockPos{x=2060, y=76, z=-2972} biome=swamp sky=true isVillage=false moon=0 startedTick=3461 wanted=[drowner]
+WILD275_NATIVE FRESH_SPECTATOR_PREFLIGHT phase=rain_northeast_swamp ticks=50 full=true near=true loaded=3137 spectator=true
+WILD275_NATIVE FRESH_SPECTATOR_PREFLIGHT phase=rain_northeast_swamp ticks=100 full=true near=true loaded=3168 spectator=true
+WILD275_NATIVE FRESH_SPECTATOR_PREFLIGHT phase=rain_northeast_swamp ticks=150 full=true near=true loaded=3260 spectator=true
+WILD275_NATIVE FRESH_SPECTATOR_PREFLIGHT phase=rain_northeast_swamp ticks=200 full=true near=true loaded=3291 spectator=true
+WILD275_NATIVE NATIVE_SHORE_LIGHT_DISTRIBUTION sky_block_localRaw={15/0/4=157} skyDarken=11 rain=true thunder=false rainLevel=1.0 prefilterIncludesON_GROUND_true noRandomSpawnPredicateCall=true
+WILD275_NATIVE ACTUAL_NATIVE_WEIGHT_POOL pos=BlockPos{x=2050, y=63, z=-2926} biome=swamp drownerWeight=2 vanillaDrownedWeight=0 totalMonsterWeight=524 unchangedGroupSize=1
+WILD275_NATIVE NATIVE_SHORE_DENSITY biome=rain_northeast_swamp eligible=157 selected=BlockPos{x=2108, y=75, z=-2948} scoreRing=157 onlyProductionPredicate/noTerrainEdit/noSpawnerInjection
+WILD275_NATIVE PLAYER_CHUNK_MOVE pos=BlockPos{x=2108, y=75, z=-2948} chunk=[131, -185] entityTicks=true loaded=3420
+WILD275_NATIVE FRESH_SPECTATOR_PREFLIGHT phase=rain_northeast_swamp ticks=50 full=true near=true loaded=3387 spectator=true
+[20:06:45] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 41880ms or 837 ticks behind
+WILD275_NATIVE FRESH_SPECTATOR_PREFLIGHT phase=rain_northeast_swamp ticks=100 full=true near=true loaded=3389 spectator=true
+WILD275_NATIVE FRESH_SPECTATOR_PREFLIGHT phase=rain_northeast_swamp ticks=150 full=true near=true loaded=3454 spectator=true
+WILD275_NATIVE FRESH_SPECTATOR_PREFLIGHT phase=rain_northeast_swamp ticks=200 full=true near=true loaded=3458 spectator=true
+WILD275_NATIVE FRESH_SURVIVAL_START phase=rain_northeast_swamp beforeCap={CREATURE=>113} anchor=BlockPos{x=2108, y=75, z=-2948} actualNaturalDayTime=18000 actualRain=true rainLevel=1.0 skyDarken=11 noEntitiesCleared=true noSpawnRuleChange=true
+WILD275_NATIVE FRESH_SURVIVAL_NATIVE_TICKS phase=rain_northeast_swamp actualSurvival=true spawnRule=true
+WILD275_NATIVE DROWNER_PLACEMENT_RESULT pos=MutableBlockPos{x=2136, y=64, z=-2903} pass=false habitat=false biome=swamp sky=true block=0
+WILD275_NATIVE NORMAL_WALK_OBSERVATION phase=rain_northeast_swamp walkedTicks=12 actualDistance=1.679999976156978 survival=true
+WILD275_NATIVE PROGRESS phase=rain_northeast_swamp elapsed=100 connected=1 loaded=3569 mobcapState={MONSTER=>71, AMBIENT=>15, CREATURE=>113, UNDERGROUND_WATER_CREATURE=>8} seen=[] hits=[] placement={drowner=1} positive={}
+WILD275_NATIVE NORMAL_WALK_OBSERVATION phase=rain_northeast_swamp walkedTicks=24 actualDistance=3.5999999761552317 survival=true
+WILD275_NATIVE PROGRESS phase=rain_northeast_swamp elapsed=200 connected=1 loaded=3575 mobcapState={MONSTER=>70, AMBIENT=>15, CREATURE=>113, UNDERGROUND_WATER_CREATURE=>8} seen=[] hits=[] placement={drowner=1} positive={}
+WILD275_NATIVE NORMAL_WALK_OBSERVATION phase=rain_northeast_swamp walkedTicks=37 actualDistance=5.67999997615334 survival=true
+WILD275_NATIVE PROGRESS phase=rain_northeast_swamp elapsed=300 connected=1 loaded=3578 mobcapState={MONSTER=>70, AMBIENT=>15, CREATURE=>115, UNDERGROUND_WATER_CREATURE=>8} seen=[] hits=[] placement={drowner=1} positive={}
+WILD275_NATIVE BOUNDED_ORDINARY_WINDOW_END phase=rain_northeast_swamp elapsed=300 actualWalkedDistance=5.67999997615334 noCapManipulation=true
+WILD275_NATIVE NEW_UNVISITED_BIOME phase=clear_southwest_river center=BlockPos{x=-3152, y=65, z=1812} biome=minecraft:beach requestedVanillaRain=false weatherSetupOnly=true
+WILD275_NATIVE PLAYER_CHUNK_MOVE pos=BlockPos{x=-3160, y=63, z=1808} chunk=[-198, 113] entityTicks=false loaded=4307
+WILD275_NATIVE PHASE phase=clear_southwest_river anchor=BlockPos{x=-3160, y=63, z=1808} biome=beach sky=true isVillage=false moon=0 startedTick=4201 wanted=[drowner]
+[20:07:16] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 8483ms or 169 ticks behind
+WILD275_NATIVE FRESH_SPECTATOR_PREFLIGHT phase=clear_southwest_river ticks=50 full=true near=true loaded=3137 spectator=true
+WILD275_NATIVE FRESH_SPECTATOR_PREFLIGHT phase=clear_southwest_river ticks=100 full=true near=true loaded=3137 spectator=true
+WILD275_NATIVE FRESH_SPECTATOR_PREFLIGHT phase=clear_southwest_river ticks=150 full=true near=true loaded=3230 spectator=true
+WILD275_NATIVE FRESH_SPECTATOR_PREFLIGHT phase=clear_southwest_river ticks=200 full=true near=true loaded=3290 spectator=true
+WILD275_NATIVE NATIVE_SHORE_LIGHT_DISTRIBUTION sky_block_localRaw={15/0/4=317} skyDarken=11 rain=false thunder=false rainLevel=0.0 prefilterIncludesON_GROUND_true noRandomSpawnPredicateCall=true
+WILD275_NATIVE ACTUAL_NATIVE_WEIGHT_POOL pos=BlockPos{x=-3232, y=63, z=1772} biome=swamp drownerWeight=2 vanillaDrownedWeight=0 totalMonsterWeight=524 unchangedGroupSize=1
+WILD275_NATIVE NATIVE_SHORE_DENSITY biome=clear_southwest_river eligible=317 selected=BlockPos{x=-3216, y=64, z=1836} scoreRing=269 onlyProductionPredicate/noTerrainEdit/noSpawnerInjection
+WILD275_NATIVE PLAYER_CHUNK_MOVE pos=BlockPos{x=-3216, y=64, z=1836} chunk=[-201, 114] entityTicks=false loaded=3356
+WILD275_NATIVE FRESH_SPECTATOR_PREFLIGHT phase=clear_southwest_river ticks=50 full=true near=true loaded=3381 spectator=true
+[20:07:34] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 2812ms or 56 ticks behind
+WILD275_NATIVE FRESH_SPECTATOR_PREFLIGHT phase=clear_southwest_river ticks=100 full=true near=true loaded=3381 spectator=true
+WILD275_NATIVE FRESH_SPECTATOR_PREFLIGHT phase=clear_southwest_river ticks=150 full=true near=true loaded=3381 spectator=true
+WILD275_NATIVE FRESH_SPECTATOR_PREFLIGHT phase=clear_southwest_river ticks=200 full=true near=true loaded=3381 spectator=true
+WILD275_NATIVE FRESH_SURVIVAL_START phase=clear_southwest_river beforeCap={CREATURE=>109} anchor=BlockPos{x=-3216, y=64, z=1836} actualNaturalDayTime=18000 actualRain=false rainLevel=0.0 skyDarken=11 noEntitiesCleared=true noSpawnRuleChange=true
+WILD275_NATIVE FRESH_SURVIVAL_NATIVE_TICKS phase=clear_southwest_river actualSurvival=true spawnRule=true
+WILD275_NATIVE NORMAL_WALK_OBSERVATION phase=clear_southwest_river walkedTicks=50 actualDistance=7.999999999999318 survival=true
+WILD275_NATIVE PROGRESS phase=clear_southwest_river elapsed=100 connected=1 loaded=3564 mobcapState={MONSTER=>44, AMBIENT=>16, WATER_AMBIENT=>25, WATER_CREATURE=>5, CREATURE=>112, UNDERGROUND_WATER_CREATURE=>5} seen=[] hits=[] placement={drowner=1} positive={}
+[20:07:54] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 5432ms or 108 ticks behind
+WILD275_NATIVE NORMAL_WALK_OBSERVATION phase=clear_southwest_river walkedTicks=100 actualDistance=15.999999999997954 survival=true
+WILD275_NATIVE PROGRESS phase=clear_southwest_river elapsed=200 connected=1 loaded=3578 mobcapState={MONSTER=>70, AMBIENT=>16, WATER_AMBIENT=>25, WATER_CREATURE=>5, CREATURE=>112, UNDERGROUND_WATER_CREATURE=>5} seen=[] hits=[] placement={drowner=1} positive={}
+WILD275_NATIVE NORMAL_WALK_OBSERVATION phase=clear_southwest_river walkedTicks=150 actualDistance=23.999999999995225 survival=true
+WILD275_NATIVE PROGRESS phase=clear_southwest_river elapsed=300 connected=1 loaded=3578 mobcapState={MONSTER=>70, AMBIENT=>16, WATER_AMBIENT=>25, WATER_CREATURE=>5, CREATURE=>112, UNDERGROUND_WATER_CREATURE=>5} seen=[] hits=[] placement={drowner=1} positive={}
+WILD275_NATIVE BOUNDED_ORDINARY_WINDOW_END phase=clear_southwest_river elapsed=300 actualWalkedDistance=23.999999999995225 noCapManipulation=true
+WILD275_NATIVE NEW_UNVISITED_BIOME phase=rain_southeast_river center=BlockPos{x=2556, y=65, z=1440} biome=minecraft:river requestedVanillaRain=true weatherSetupOnly=true
+WILD275_NATIVE PLAYER_CHUNK_MOVE pos=BlockPos{x=2574, y=64, z=1458} chunk=[160, 91] entityTicks=false loaded=4307
+WILD275_NATIVE PHASE phase=rain_southeast_river anchor=BlockPos{x=2574, y=64, z=1458} biome=savanna sky=true isVillage=false moon=0 startedTick=4941 wanted=[drowner]
+WILD275_NATIVE FRESH_SPECTATOR_PREFLIGHT phase=rain_southeast_river ticks=50 full=true near=true loaded=3165 spectator=true
+WILD275_NATIVE FRESH_SPECTATOR_PREFLIGHT phase=rain_southeast_river ticks=100 full=true near=true loaded=3165 spectator=true
+WILD275_NATIVE FRESH_SPECTATOR_PREFLIGHT phase=rain_southeast_river ticks=150 full=true near=true loaded=3165 spectator=true
+[20:08:32] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 22411ms or 448 ticks behind
+WILD275_NATIVE FRESH_SPECTATOR_PREFLIGHT phase=rain_southeast_river ticks=200 full=true near=true loaded=3165 spectator=true
+WILD275_NATIVE NATIVE_SHORE_DENSITY biome=rain_southeast_river eligible=0 selected=BlockPos{x=2630, y=88, z=1466} scoreRing=0 onlyProductionPredicate/noTerrainEdit/noSpawnerInjection
+WILD275_NATIVE HOLD_LOW_NATIVE_SHORE_SITES phase=rain_southeast_river actualSites=0
+WILD275_NATIVE NEW_UNVISITED_BIOME phase=clear_northwest_swamp center=BlockPos{x=-2684, y=65, z=-3848} biome=minecraft:swamp requestedVanillaRain=false weatherSetupOnly=true
+WILD275_NATIVE PLAYER_CHUNK_MOVE pos=BlockPos{x=-2686, y=63, z=-3850} chunk=[-168, -241] entityTicks=false loaded=4304
+WILD275_NATIVE PHASE phase=clear_northwest_swamp anchor=BlockPos{x=-2686, y=63, z=-3850} biome=swamp sky=true isVillage=false moon=0 startedTick=5161 wanted=[drowner]
+WILD275_NATIVE FRESH_SPECTATOR_PREFLIGHT phase=clear_northwest_swamp ticks=50 full=true near=true loaded=3137 spectator=true
+WILD275_NATIVE FRESH_SPECTATOR_PREFLIGHT phase=clear_northwest_swamp ticks=100 full=true near=true loaded=3137 spectator=true
+WILD275_NATIVE FRESH_SPECTATOR_PREFLIGHT phase=clear_northwest_swamp ticks=150 full=true near=true loaded=3137 spectator=true
+WILD275_NATIVE FRESH_SPECTATOR_PREFLIGHT phase=clear_northwest_swamp ticks=200 full=true near=true loaded=3137 spectator=true
+WILD275_NATIVE NATIVE_SHORE_LIGHT_DISTRIBUTION sky_block_localRaw={15/0/4=210} skyDarken=11 rain=false thunder=false rainLevel=0.0 prefilterIncludesON_GROUND_true noRandomSpawnPredicateCall=true
+WILD275_NATIVE ACTUAL_NATIVE_WEIGHT_POOL pos=BlockPos{x=-2690, y=63, z=-3860} biome=swamp drownerWeight=2 vanillaDrownedWeight=0 totalMonsterWeight=524 unchangedGroupSize=1
+WILD275_NATIVE NATIVE_SHORE_DENSITY biome=clear_northwest_swamp eligible=210 selected=BlockPos{x=-2690, y=70, z=-3894} scoreRing=208 onlyProductionPredicate/noTerrainEdit/noSpawnerInjection
+WILD275_NATIVE PLAYER_CHUNK_MOVE pos=BlockPos{x=-2690, y=70, z=-3894} chunk=[-169, -244] entityTicks=false loaded=3356
+[20:09:45] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 58272ms or 1165 ticks behind
+WILD275_NATIVE FRESH_SPECTATOR_PREFLIGHT phase=clear_northwest_swamp ticks=50 full=true near=true loaded=3353 spectator=true
+WILD275_NATIVE FRESH_SPECTATOR_PREFLIGHT phase=clear_northwest_swamp ticks=100 full=true near=true loaded=3353 spectator=true
+WILD275_NATIVE FRESH_SPECTATOR_PREFLIGHT phase=clear_northwest_swamp ticks=150 full=true near=true loaded=3356 spectator=true
+WILD275_NATIVE FRESH_SPECTATOR_PREFLIGHT phase=clear_northwest_swamp ticks=200 full=true near=true loaded=3394 spectator=true
+WILD275_NATIVE FRESH_SURVIVAL_START phase=clear_northwest_swamp beforeCap={CREATURE=>106} anchor=BlockPos{x=-2690, y=70, z=-3894} actualNaturalDayTime=18000 actualRain=false rainLevel=0.0 skyDarken=11 noEntitiesCleared=true noSpawnRuleChange=true
+WILD275_NATIVE FRESH_SURVIVAL_NATIVE_TICKS phase=clear_northwest_swamp actualSurvival=true spawnRule=true
+WILD275_NATIVE DROWNER_PLACEMENT_RESULT pos=MutableBlockPos{x=-2691, y=64, z=-3858} pass=false habitat=false biome=swamp sky=true block=0
+WILD275_NATIVE DROWNER_PLACEMENT_RESULT pos=MutableBlockPos{x=-2688, y=63, z=-3860} pass=false habitat=false biome=swamp sky=false block=0
+WILD275_NATIVE NORMAL_WALK_OBSERVATION phase=clear_northwest_swamp walkedTicks=36 actualDistance=5.759999999994761 survival=true
+WILD275_NATIVE PROGRESS phase=clear_northwest_swamp elapsed=100 connected=1 loaded=3499 mobcapState={MONSTER=>70, AMBIENT=>15, CREATURE=>111, UNDERGROUND_WATER_CREATURE=>3} seen=[] hits=[] placement={drowner=3} positive={}
+[20:10:08] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 4903ms or 98 ticks behind
+WILD275_NATIVE NORMAL_WALK_OBSERVATION phase=clear_northwest_swamp walkedTicks=83 actualDistance=13.279999999987922 survival=true
+WILD275_NATIVE PROGRESS phase=clear_northwest_swamp elapsed=200 connected=1 loaded=3599 mobcapState={MONSTER=>70, AMBIENT=>15, CREATURE=>114, UNDERGROUND_WATER_CREATURE=>5} seen=[] hits=[] placement={drowner=3} positive={}
+WILD275_NATIVE NORMAL_WALK_OBSERVATION phase=clear_northwest_swamp walkedTicks=127 actualDistance=20.31999999998152 survival=true
+WILD275_NATIVE PROGRESS phase=clear_northwest_swamp elapsed=300 connected=1 loaded=3577 mobcapState={MONSTER=>70, AMBIENT=>15, CREATURE=>114, UNDERGROUND_WATER_CREATURE=>5} seen=[] hits=[] placement={drowner=3} positive={}
+WILD275_NATIVE BOUNDED_ORDINARY_WINDOW_END phase=clear_northwest_swamp elapsed=300 actualWalkedDistance=20.31999999998152 noCapManipulation=true
+WILD275_NATIVE NO_NEW_BIOME phase=rain_far_south_swamp
+WILD275_NATIVE NEW_UNVISITED_BIOME phase=clear_far_east_river center=BlockPos{x=3404, y=65, z=-496} biome=minecraft:beach requestedVanillaRain=false weatherSetupOnly=true
+WILD275_NATIVE PLAYER_CHUNK_MOVE pos=BlockPos{x=3404, y=63, z=-496} chunk=[212, -31] entityTicks=false loaded=4343
+WILD275_NATIVE PHASE phase=clear_far_east_river anchor=BlockPos{x=3404, y=63, z=-496} biome=beach sky=true isVillage=false moon=0 startedTick=5901 wanted=[drowner]
+WILD275_NATIVE FRESH_SPECTATOR_PREFLIGHT phase=clear_far_east_river ticks=50 full=true near=true loaded=3108 spectator=true
+WILD275_NATIVE FRESH_SPECTATOR_PREFLIGHT phase=clear_far_east_river ticks=100 full=true near=true loaded=3108 spectator=true
+WILD275_NATIVE FRESH_SPECTATOR_PREFLIGHT phase=clear_far_east_river ticks=150 full=true near=true loaded=3108 spectator=true
+[20:10:46] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 22667ms or 453 ticks behind
+WILD275_NATIVE FRESH_SPECTATOR_PREFLIGHT phase=clear_far_east_river ticks=200 full=true near=true loaded=3137 spectator=true
+WILD275_NATIVE NATIVE_SHORE_LIGHT_DISTRIBUTION sky_block_localRaw={15/0/4=115} skyDarken=11 rain=false thunder=false rainLevel=0.0 prefilterIncludesON_GROUND_true noRandomSpawnPredicateCall=true
+WILD275_NATIVE ACTUAL_NATIVE_WEIGHT_POOL pos=BlockPos{x=3360, y=63, z=-437} biome=beach drownerWeight=2 vanillaDrownedWeight=0 totalMonsterWeight=517 unchangedGroupSize=1
+WILD275_NATIVE NATIVE_SHORE_DENSITY biome=clear_far_east_river eligible=115 selected=BlockPos{x=3376, y=63, z=-504} scoreRing=106 onlyProductionPredicate/noTerrainEdit/noSpawnerInjection
+WILD275_NATIVE PLAYER_CHUNK_MOVE pos=BlockPos{x=3376, y=63, z=-504} chunk=[211, -32] entityTicks=true loaded=3357
+WILD275_NATIVE FRESH_SPECTATOR_PREFLIGHT phase=clear_far_east_river ticks=50 full=true near=true loaded=3358 spectator=true
+WILD275_NATIVE FRESH_SPECTATOR_PREFLIGHT phase=clear_far_east_river ticks=100 full=true near=true loaded=3358 spectator=true
+WILD275_NATIVE FRESH_SPECTATOR_PREFLIGHT phase=clear_far_east_river ticks=150 full=true near=true loaded=3358 spectator=true
+WILD275_NATIVE FRESH_SPECTATOR_PREFLIGHT phase=clear_far_east_river ticks=200 full=true near=true loaded=3358 spectator=true
+WILD275_NATIVE FRESH_SURVIVAL_START phase=clear_far_east_river beforeCap={CREATURE=>94} anchor=BlockPos{x=3376, y=63, z=-504} actualNaturalDayTime=18000 actualRain=false rainLevel=0.0 skyDarken=11 noEntitiesCleared=true noSpawnRuleChange=true
+WILD275_NATIVE FRESH_SURVIVAL_NATIVE_TICKS phase=clear_far_east_river actualSurvival=true spawnRule=true
+[20:11:19] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 17934ms or 358 ticks behind
+WILD275_NATIVE NORMAL_WALK_OBSERVATION phase=clear_far_east_river walkedTicks=38 actualDistance=6.079999999999416 survival=true
+WILD275_NATIVE PROGRESS phase=clear_far_east_river elapsed=100 connected=1 loaded=3453 mobcapState={MONSTER=>16, AMBIENT=>6, WATER_AMBIENT=>21, WATER_CREATURE=>7, CREATURE=>98, UNDERGROUND_WATER_CREATURE=>5} seen=[] hits=[] placement={drowner=3} positive={}
+WILD275_NATIVE NORMAL_WALK_OBSERVATION phase=clear_far_east_river walkedTicks=70 actualDistance=11.199999999999193 survival=true
+WILD275_NATIVE PROGRESS phase=clear_far_east_river elapsed=200 connected=1 loaded=3492 mobcapState={MONSTER=>49, AMBIENT=>15, WATER_AMBIENT=>24, WATER_CREATURE=>7, CREATURE=>100, UNDERGROUND_WATER_CREATURE=>5} seen=[] hits=[] placement={drowner=3} positive={}
+WILD275_NATIVE NORMAL_WALK_OBSERVATION phase=clear_far_east_river walkedTicks=102 actualDistance=16.319999999997947 survival=true
+WILD275_NATIVE PROGRESS phase=clear_far_east_river elapsed=300 connected=1 loaded=3505 mobcapState={MONSTER=>73, AMBIENT=>15, WATER_AMBIENT=>22, WATER_CREATURE=>7, CREATURE=>100, UNDERGROUND_WATER_CREATURE=>5} seen=[] hits=[] placement={drowner=3} positive={}
+WILD275_NATIVE BOUNDED_ORDINARY_WINDOW_END phase=clear_far_east_river elapsed=300 actualWalkedDistance=16.319999999997947 noCapManipulation=true
+WILD275_NATIVE SUMMARY reason=phases exhausted phaseCount=6 naturalJoined={} attackTargets=[] hit=[] placementChecks={drowner=3} predicatePassed={} finalize={} joins={}
+WILD275_NATIVE COMPLETE_FOR_STOP
+[20:11:33] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping the server
+[20:11:33] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[20:11:33] [Server thread/INFO] [minecraft/MinecraftServer]: Saving players
+[20:11:33] [Server thread/INFO] [minecraft/MinecraftServer]: Saving worlds
+[20:11:37] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Wild275Synthetic]'/minecraft:overworld
+[20:12:15] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Wild275Synthetic]'/minecraft:the_nether
+[20:12:15] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Wild275Synthetic]'/minecraft:the_end
+[20:12:15] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Wild275Synthetic]'/riftstrata:far_rift
+[20:12:15] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (Wild275Synthetic): All chunks are saved
+[20:12:15] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[20:12:15] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[20:12:15] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (far_rift): All chunks are saved
+[20:12:15] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
