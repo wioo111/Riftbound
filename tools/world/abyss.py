@@ -299,6 +299,34 @@ def deep_beast_relic(b):
         b.put(*pos,material,**props)
     return bones
 
+
+# At the side wall, leave the central blue/warm sight lines and all bell mouths open.
+# Trench: one descending ribbon on the south shelf. Thermal: a shallower fan and
+# separated lower pockets, with gaps and no kelp over the hot gallery or vent.
+KELP_SHELF = ((10,22,18,6), (11,21,18,8), (12,20,18,7), (14,18,18,9),
+              (15,17,18,7), (16,16,18,7), (17,15,18,8), (18,14,18,6))
+KELP_THERMAL = ((4,28,18,5), (5,27,18,7), (5,27,19,5), (6,26,18,8),
+                (7,25,18,7), (8,24,18,6), (10,22,19,6), (15,17,19,7), (18,14,18,8))
+
+def living_kelp_shelf(b, thermal):
+    stems = KELP_THERMAL if thermal else KELP_SHELF
+    anchor = {(state("deepslate_tiles"),None),(state("cobbled_deepslate"),None)}
+    water = (state(WATER),None)
+    if len(stems)>9 or len({(x,z) for x,y,z,h in stems})!=len(stems):
+        raise ValueError("only one bounded kelp strand per shelf column")
+    # Reject changes to the substrate or any non-water cell before touching the template.
+    for x,y,z,h in stems:
+        if not (5<=h<=9 and z in (18,19) and 4<=x<=25
+                and b.blocks.get((x,y-1,z)) in anchor
+                and all(b.blocks.get((x,y+q,z))==water for q in range(h+1))):
+            raise ValueError(("kelp shelf must stay on its authored wet stone terraces",x,y,z,h))
+    for x,y,z,h in stems:
+        for yy in range(y,y+h-1):
+            b.put(x,yy,z,"kelp_plant")
+        # Mature caps stop vanilla random-tick growth before it can change the descent sightlines.
+        b.put(x,y+h-1,z,"kelp",age="25")
+
+
 def generate(thermal=False, living=False):
     b=Build(localized_signs=living)
     geology(b)
@@ -313,6 +341,7 @@ def generate(thermal=False, living=False):
         if not thermal: wreck_salvage_screen(b)
         for x,y,z in HERMITS: b.crab(x,y,z)
         deep_beast_relic(b)
+        living_kelp_shelf(b,thermal)
     return b
 
 def loot(pool):
