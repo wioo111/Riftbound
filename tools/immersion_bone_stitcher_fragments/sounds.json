@@ -1,0 +1,38 @@
+{
+  "wild.bone_stitcher.action": {
+    "subtitle": "subtitles.riftstrata.wild.bone_stitcher.action",
+    "sounds": [
+      {
+        "name": "riftstrata:wild/bone_stitcher/action",
+        "attenuation_distance": 15
+      }
+    ]
+  },
+  "wild.bone_stitcher.alert": {
+    "subtitle": "subtitles.riftstrata.wild.bone_stitcher.alert",
+    "sounds": [
+      {
+        "name": "riftstrata:wild/bone_stitcher/alert",
+        "attenuation_distance": 15
+      }
+    ]
+  },
+  "wild.bone_stitcher.hurt": {
+    "subtitle": "subtitles.riftstrata.wild.bone_stitcher.hurt",
+    "sounds": [
+      {
+        "name": "riftstrata:wild/bone_stitcher/hurt",
+        "attenuation_distance": 15
+      }
+    ]
+  },
+  "wild.bone_stitcher.death": {
+    "subtitle": "subtitles.riftstrata.wild.bone_stitcher.death",
+    "sounds": [
+      {
+        "name": "riftstrata:wild/bone_stitcher/death",
+        "attenuation_distance": 15
+      }
+    ]
+  }
+}
