@@ -1,0 +1,97 @@
+package privateqa.farrift;
+import com.mojang.authlib.GameProfile;
+import io.netty.channel.embedded.EmbeddedChannel;
+import java.util.*;
+import net.minecraft.commands.Commands;
+import net.minecraft.core.*;
+import net.minecraft.network.*;
+import net.minecraft.network.protocol.*;
+import net.minecraft.network.protocol.game.*;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.*;
+import net.minecraft.server.network.ServerGamePacketListenerImpl;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.item.*;
+import net.minecraft.world.level.*;
+import net.minecraft.world.level.block.*;
+import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.phys.*;
+import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.event.RegisterCommandsEvent;
+import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
+import dev.riftstrata.world.farrift.FarRiftPortal;
+@Mod("farrift62coldqa") public class Rift62ColdQA{
+ static final UUID ID=UUID.fromString("788f03bf-0f1f-48de-a543-dadc6248434f");
+ static final String ROOT="riftstrata_far_rift";
+ static MinecraftServer server;static ServerLevel over,far;static ServerPlayer p;
+ static EmbeddedChannel wire;static BlockPos gate;static int age;static boolean cold,used,done,clicked;
+ static void need(boolean ok,String s){if(!ok)throw new AssertionError(s);}
+ static CompoundTag data(){return p.getPersistentData().getCompound(ROOT);}
+ static void put(ServerLevel l,BlockPos p,Block b){l.setBlockAndUpdate(p,b.defaultBlockState());}
+ static void click(BlockPos q){var eye=p.getEyePosition();var hit=p.serverLevel().clip(new ClipContext(eye,Vec3.atCenterOf(q).add(0,.49,0),ClipContext.Block.OUTLINE,ClipContext.Fluid.NONE,p));
+ need(hit.getType()==HitResult.Type.BLOCK&&hit.getBlockPos().equals(q)&&eye.distanceToSqr(hit.getLocation())<=20,"true reachable click "+hit);
+ p.gameMode.useItemOn(p,p.serverLevel(),p.getMainHandItem(),InteractionHand.MAIN_HAND,hit);}
+ static void join(){
+ p=new ServerPlayer(server,over,new GameProfile(ID,"Rift62ColdQA"));
+ if(!cold)p.moveTo(gate.getX()+.5,gate.getY(),gate.getZ()+3.5,180,0);
+ var c=new Connection(PacketFlow.SERVERBOUND);wire=new EmbeddedChannel(c);
+ c.setProtocol(ConnectionProtocol.PLAY);wire.runPendingTasks();
+ server.getPlayerList().placeNewPlayer(c,p);server.getConnection().getConnections().add(c);
+ need(server.getPlayerList().getPlayer(ID)==p,"native roster");
+ }
+ static void pump(){
+ wire.runPendingTasks();Object o;ClientboundPlayerPositionPacket tp=null;
+ while((o=wire.readOutbound())!=null)try{
+ if(o instanceof ClientboundPlayerPositionPacket x)tp=x;
+ if(o instanceof ClientboundKeepAlivePacket k)p.connection.handleKeepAlive(new ServerboundKeepAlivePacket(k.getId()));
+ }finally{io.netty.util.ReferenceCountUtil.release(o);}
+ if(tp!=null)p.connection.handleAcceptTeleportPacket(new ServerboundAcceptTeleportationPacket(tp.getId()));
+ }
+ public Rift62ColdQA(){MinecraftForge.EVENT_BUS.register(this);}
+ @SubscribeEvent public void command(RegisterCommandsEvent e){
+ for(String arm:List.of("warm","cold"))e.getDispatcher().register(Commands.literal("rift62"+arm)
+ .requires(c->c.hasPermission(4)&&c.getEntity()==null).executes(c->{
+ try{need(!used,"once");used=true;cold=arm.equals("cold");server=c.getSource().getServer();
+ over=server.overworld();far=server.getLevel(FarRiftPortal.DIMENSION);
+ need(far!=null&&over.getForcedChunks().isEmpty()&&far.getForcedChunks().isEmpty(),"no force");
+ var root=server.getWorldPath(net.minecraft.world.level.storage.LevelResource.ROOT).toAbsolutePath().normalize();
+ need(root.getFileName().toString().equals("Rift62Synthetic"),"isolated fixture only");
+ need(java.nio.file.Files.isRegularFile(root.resolve("playerdata/"+ID+".dat"))==cold,"native donor player file");
+ if(!cold){
+ need(far.getChunkSource().getChunkNow(0,0)!=null,"central native residency");
+ for(int x=-2;x<=2;x++)for(int z=-2;z<=2;z++){put(far,new BlockPos(x,123,z),Blocks.STONE);for(int y=124;y<128;y++)put(far,new BlockPos(x,y,z),Blocks.AIR);}
+ BlockPos spawn=over.getSharedSpawnPos();gate=new BlockPos(spawn.getX(),over.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,spawn.getX(),spawn.getZ())+4,spawn.getZ());
+ for(int x=-4;x<=4;x++)for(int z=-4;z<=4;z++){put(over,gate.offset(x,-1,z),Blocks.STONE);for(int y=0;y<=4;y++)put(over,gate.offset(x,y,z),Blocks.AIR);}
+ put(over,gate,Blocks.LODESTONE);put(over,gate.above(3),Blocks.AMETHYST_BLOCK);
+ for(int d:new int[]{-2,2}){put(over,gate.offset(d,1,0),Blocks.CUT_COPPER);put(over,gate.offset(d,2,0),Blocks.CRYING_OBSIDIAN);}
+ }
+ join();
+ if(!cold){need(p.gameMode.getGameModeForPlayer()==GameType.SURVIVAL,"survival");p.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(Items.AMETHYST_SHARD,2));}
+ else need(p.serverLevel()==far&&p.gameMode.getGameModeForPlayer()==GameType.SURVIVAL&&p.getMainHandItem().getCount()==2,"native playerdata restored");
+ }catch(Throwable t){done=true;System.out.println("RIFT62_COLD_HOLD "+t);t.printStackTrace();}
+ return 1;}));
+ }
+ @SubscribeEvent public void tick(TickEvent.ServerTickEvent e){
+ if(p==null||done||e.phase!=TickEvent.Phase.END)return;
+ try{pump();need(++age<600&&p.isAlive(),"bounded healthy native player");
+ if(!cold&&!clicked&&age>=20){click(gate);need(p.serverLevel()==far&&data().getBoolean("pending"),"native crossing");clicked=true;return;}
+ if(age<25||data().getBoolean("pending"))return;
+ if(!cold||!clicked){
+ need(p.serverLevel()==far&&data().getBoolean("pair")&&data().contains("gate",4)&&data().contains("rift_departure",4),"legitimate stored pairing");
+ var feet=BlockPos.of(data().getLong("rift_departure"));need(p.blockPosition().equals(feet)&&far.getBlockState(feet.below()).is(Blocks.STONE),"exact stone support");
+ need(p.getMainHandItem().is(Items.AMETHYST_SHARD)&&p.getMainHandItem().getCount()==2,"original two shards");
+ if(!cold){done=true;System.out.println("RIFT62_COLD_WARM_PASS uuid="+ID+" feet="+feet+" data="+data());return;}
+ // Empty offhand is the keyless gesture; swap original shards into inventory without changing their count.
+ need(p.getInventory().getItem(9).isEmpty(),"untouched parking slot");var shards=p.getMainHandItem();p.getInventory().setItem(9,shards);p.setItemInHand(InteractionHand.MAIN_HAND,ItemStack.EMPTY);
+ p.setShiftKeyDown(true);click(feet.below());need(p.serverLevel()==over&&data().getBoolean("pending"),"native keyless after process restart");
+ clicked=true;return;
+ }
+ need(p.serverLevel()==over&&p.getInventory().getItem(9).is(Items.AMETHYST_SHARD)&&p.getInventory().getItem(9).getCount()==2,"native return settled and both shards kept");
+ done=true;System.out.println("RIFT62_COLD_REOPEN_PASS uuid="+ID+" position="+p.blockPosition()+" data="+data());
+ }catch(Throwable t){done=true;System.out.println("RIFT62_COLD_HOLD "+t);t.printStackTrace();}
+ }
+}

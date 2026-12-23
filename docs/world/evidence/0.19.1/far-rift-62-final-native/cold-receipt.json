@@ -1,0 +1,72 @@
+{
+  "warm": {
+    "Dimension": "riftstrata:far_rift",
+    "Pos": [
+      0.5,
+      124.0,
+      0.5
+    ],
+    "Health": 20.0,
+    "UUID": [
+      2022638527,
+      253708510,
+      -1522279716,
+      1648902991
+    ],
+    "playerGameType": 0,
+    "shards": [
+      {
+        "Slot": 0,
+        "id": "minecraft:amethyst_shard",
+        "Count": 2
+      }
+    ],
+    "rift_pair": {
+      "phase": "enter",
+      "rift_departure": 124,
+      "source_safe": -4123168985008,
+      "source_dimension": "minecraft:overworld",
+      "gate": -4123168997296,
+      "safe_overworld": -4123168997292,
+      "stand": -4123168985008,
+      "wait_ticks": 5,
+      "pair": 1,
+      "target": 0
+    }
+  },
+  "cold": {
+    "Dimension": "minecraft:overworld",
+    "Pos": [
+      -15.5,
+      84.0,
+      -95.5
+    ],
+    "Health": 20.0,
+    "UUID": [
+      2022638527,
+      253708510,
+      -1522279716,
+      1648902991
+    ],
+    "playerGameType": 0,
+    "shards": [
+      {
+        "Slot": 9,
+        "id": "minecraft:amethyst_shard",
+        "Count": 2
+      }
+    ],
+    "rift_pair": {
+      "phase": "keyless_spawn",
+      "rift_departure": 124,
+      "source_safe": 124,
+      "source_dimension": "riftstrata:far_rift",
+      "gate": -4123168997296,
+      "safe_overworld": -4123168997292,
+      "stand": -4123168985008,
+      "wait_ticks": 5,
+      "pair": 1,
+      "target": -4123168997292
+    }
+  }
+}

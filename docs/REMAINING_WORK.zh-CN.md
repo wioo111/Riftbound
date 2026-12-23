@@ -8,6 +8,8 @@
 
 ## 本轮已满足功能验收（等待远端确认关闭）
 
+- [#62](https://github.com/wioo111/Riftstrata/issues/62)：四群系原生FULL、独立气流、双玩家配对/破门回退、实际末影珍珠同维位移保留返回、固定UUID独立两进程冷读与空手返程同样真实通过，2枚碎片与配对保留。[原生证据](world/evidence/0.19.1/far-rift-62-final-native/README.zh-CN.md)。最终统一包仍做增量回归。
+
 - [#177](https://github.com/wioo111/Riftstrata/issues/177)：真实更名前0.16.1官方单包与本地构建输入706文件匹配历史两生产等同提交；当前0.19.1原生Forge旧合成档28项、两个原有Boss UUID/HP、4277数字注册ID与三原方块位置、同一玩家跨维往返均通过，外部迁移工具及失败守卫测试通过；历史证据保持原字节，现行源码和完整JAR扫描零旧标识。
 - [#251](https://github.com/wioo111/Riftstrata/issues/251)：双语13节点、真实改键K、首入、GUI缩放及构造旧状态重登补九篇；历史旧版二进制档未重新加载（按用户此前要求停止旧档专项）。
 - [#276](https://github.com/wioo111/Riftstrata/issues/276)：C12真实远床冷重启17项、正常睡眠4项，并在正式0.19.1追加31项双玩家/换手/毁床/战斗/超时/重复/消耗；均完成。
@@ -31,7 +33,7 @@
 
 - [#274](https://github.com/wioo111/Riftstrata/issues/274)：历史C9真实双玩家12600刻自然整夜、峰值6，睡眠跳夜、原版袭击让位及冷重载既有实证。当前真实客户端修复红月透明遮罩，前兆实音RMS1642.798，黎明后0，六阶段日志与同相位图像保留；[客户端补验](world/evidence/0.19.1/gui-supplement-20261223/README.zh-CN.md)。最终统一包回归仍保留。
 
-## 现有未完成验收 / 开发工单（41）
+## 现有未完成验收 / 开发工单（40）
 
 逐项以原正文为验收合同。此表是仍须继续完成的工作。原 #283 完成结项，#19–21 的未验收要求归并入 #36/#35/#33。
 
@@ -55,7 +57,6 @@
 | [#59](https://github.com/wioo111/Riftstrata/issues/59) | v0.17｜异象降临 · 五种可跳过的世界事件 | 五事件普通触发、全生命周期。 |
 | [#60](https://github.com/wioo111/Riftstrata/issues/60) | v0.18｜失落地牢 · 六类可自由探索的大型建筑 | 六地牢跨种子及完整路线；沉没宫殿 seed2029 天然入口修复，原生铁装无药往返及实物奖励已验证。 |
 | [#61](https://github.com/wioo111/Riftstrata/issues/61) | v0.19｜荒野奇观 · 八种局部地貌 | 八地貌全频、流体。 |
-| [#62](https://github.com/wioo111/Riftstrata/issues/62) | v0.20｜裂隙彼岸 · 独立维度与安全双向入口 | 四群系、局部气流、完整往返。 |
 | [#63](https://github.com/wioo111/Riftstrata/issues/63) | v0.21｜星海遗民 · 八种异界生物与五类遗迹 | 八生物均有原生生成正例（五种普通刷怪，三种加速或新区块），五遗迹和普通浮空鲸生成频率等仍须补齐。 |
 | [#64](https://github.com/wioo111/Riftstrata/issues/64) | v0.22｜异界君王 · 三场原创大型 Boss 战 | 三Boss完整自然战及奖励。 |
 | [#65](https://github.com/wioo111/Riftstrata/issues/65) | v0.23｜战斗革新 · 近战、弹道、施法与大型生物反馈 | 动作及性能。 |

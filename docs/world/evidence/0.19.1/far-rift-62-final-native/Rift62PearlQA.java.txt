@@ -1,0 +1,77 @@
+package privateqa.farrift;
+import com.mojang.authlib.GameProfile;
+import io.netty.channel.embedded.EmbeddedChannel;
+import java.util.*;
+import net.minecraft.commands.Commands;
+import net.minecraft.core.*;
+import net.minecraft.network.*;
+import net.minecraft.network.protocol.*;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.*;
+import net.minecraft.server.network.ServerGamePacketListenerImpl;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.item.*;
+import net.minecraft.world.level.*;
+import net.minecraft.world.level.block.*;
+import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.phys.*;
+import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.event.RegisterCommandsEvent;
+import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
+import dev.riftstrata.world.farrift.FarRiftPortal;
+@Mod("farrift62pearlqa") public class Rift62PearlQA{
+ static MinecraftServer server;static ServerLevel over,far;static Actor a,b;static BlockPos g1,g2,at1,at2;static int phase,checks;static long start;static boolean active;
+ static int pearlHits;static Vec3 launch;static CompoundTag prePearl;
+ @SubscribeEvent(priority=net.minecraftforge.eventbus.api.EventPriority.LOWEST)
+ public void pearl(net.minecraftforge.event.entity.EntityTeleportEvent.EnderPearl e){
+   if(active&&phase==5&&e.getEntity()==a&&!e.isCanceled()){
+    pearlHits++;System.out.println("RIFT62_PEARL_IMPACT target="+e.getTargetX()+","+e.getTargetY()+","+e.getTargetZ());
+   }
+ }
+ static final String ROOT="riftstrata_far_rift";static final boolean FIXED=Boolean.getBoolean("qa.saved.floor.fixed");
+ static class Actor extends ServerPlayer{final List<String> msg=new ArrayList<>();final EmbeddedChannel open;Actor(String n){super(Rift62PearlQA.server,Rift62PearlQA.over,new GameProfile(UUID.randomUUID(),n));Connection wire=new Connection(PacketFlow.SERVERBOUND){@Override public void send(Packet<?> p){}@Override public void send(Packet<?> p,PacketSendListener s){}};open=new EmbeddedChannel(wire);connection=new ServerGamePacketListenerImpl(Rift62PearlQA.server,wire,this);gameMode.changeGameModeForPlayer(GameType.SURVIVAL);}
+ @Override public void displayClientMessage(Component c,boolean overlay){msg.add(c.getContents() instanceof net.minecraft.network.chat.contents.TranslatableContents t?t.getKey():c.getString());}}
+ public Rift62PearlQA(){MinecraftForge.EVENT_BUS.register(this);}
+ static void ck(boolean ok,String desc){if(!ok)throw new AssertionError(desc);System.out.println("RIFT62_ASSERT "+(++checks)+" "+desc);}
+ static CompoundTag data(Actor p){return p.getPersistentData().getCompound(ROOT);}
+ static boolean pending(Actor p){return data(p).getBoolean("pending");}
+ static BlockPos departure(Actor p){return BlockPos.of(data(p).getLong("rift_departure"));}
+ static void put(ServerLevel l,BlockPos p,Block b){l.setBlockAndUpdate(p,b.defaultBlockState());}
+ static void equip(Actor p,boolean shard){p.setItemInHand(InteractionHand.MAIN_HAND,shard?new ItemStack(Items.AMETHYST_SHARD):ItemStack.EMPTY);}
+ static void click(Actor p,BlockPos q,boolean shift){p.setShiftKeyDown(shift);p.msg.clear();var r=p.gameMode.useItemOn(p,p.serverLevel(),p.getMainHandItem(),InteractionHand.MAIN_HAND,new BlockHitResult(Vec3.atCenterOf(q),Direction.UP,q,false));System.out.println("RIFT62_CLICK "+p.getScoreboardName()+" "+q+" "+r+" "+p.msg+" "+p.serverLevel().dimension()+" "+data(p));}
+ static void ring(BlockPos g,boolean fixed){for(int x=-4;x<=4;x++)for(int z=-4;z<=4;z++){put(over,g.offset(x,-1,z),Blocks.STONE);for(int y=0;y<=4;y++)put(over,g.offset(x,y,z),Blocks.AIR);}put(over,g,Blocks.LODESTONE);put(over,g.above(3),Blocks.AMETHYST_BLOCK);for(int d:new int[]{-2,2}){put(over,g.offset(d,1,0),Blocks.CUT_COPPER);if(fixed)put(over,g.offset(d,2,0),Blocks.CRYING_OBSIDIAN);}}
+ static void startAt(Actor p,BlockPos g){p.moveTo(g.getX()+.5,g.getY(),g.getZ()+3.5,180,0);p.setOnGround(true);over.addNewPlayer(p);equip(p,true);}
+ @SubscribeEvent public void command(RegisterCommandsEvent e){e.getDispatcher().register(Commands.literal("farrift62pearlqa").requires(s->s.hasPermission(4)).executes(c->{try{server=c.getSource().getServer();over=server.overworld();far=server.getLevel(FarRiftPortal.DIMENSION);ck(server.getWorldPath(net.minecraft.world.level.storage.LevelResource.ROOT).normalize().getFileName().toString().contains("Rift62Synthetic"),"isolated world");ck(far!=null,"actual registered Far Rift dimension");
+ // Use a controlled, already-loaded, safe non-native landing floor. Production arrival chooses it.
+ ck(far.getChunkSource().getChunkNow(0,0)!=null,"native existing central chunk loaded");for(int x=-2;x<=2;x++)for(int z=-2;z<=2;z++){put(far,new BlockPos(x,123,z),Blocks.STONE);for(int y=124;y<128;y++)put(far,new BlockPos(x,y,z),Blocks.AIR);}
+ BlockPos p=over.getSharedSpawnPos();int y=over.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,p.getX(),p.getZ())+4;g1=new BlockPos(p.getX(),y,p.getZ());g2=g1.offset(12,0,0);ring(g1,false);ring(g2,true);a=new Actor("Rift62-A");b=new Actor("Rift62-B");startAt(a,g1);startAt(b,g2);click(a,g1,false);ck(a.serverLevel()==over&&!pending(a)&&a.getMainHandItem().getCount()==1,"unrepaired native frame rejected without shard cost");put(over,g1.offset(-2,2,0),Blocks.CRYING_OBSIDIAN);put(over,g1.offset(2,2,0),Blocks.CRYING_OBSIDIAN);click(a,g1,false);ck(a.serverLevel()==far&&pending(a),"A actual repaired ring begins native dimension crossing");start=over.getGameTime();active=true;phase=1;
+ }catch(Throwable t){System.out.println("RIFT62_FAIL setup");t.printStackTrace();}return 1;}));}
+ @SubscribeEvent public void tick(TickEvent.ServerTickEvent e){if(!active||e.phase!=TickEvent.Phase.END)return;try{a.doTick();b.doTick();long age=over.getGameTime()-start;ckTimeout(age);
+ if(phase==1&&!pending(a)){at1=departure(a);ck(a.serverLevel()==far&&at1.distSqr(a.blockPosition())<=1&&far.getBlockState(at1.below()).is(Blocks.STONE),"actual A arrival on non-native safe stone floor "+at1);ck(data(a).getLong("gate")==g1.asLong()&&a.getMainHandItem().getCount()==1,"A private gate and shard retained");prePearl=data(a).copy();launch=a.position();a.setYRot(0);a.setXRot(78);
+ a.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(Items.ENDER_PEARL,2));
+ phase=5;start=over.getGameTime();
+ var use=a.gameMode.useItem(a,far,a.getMainHandItem(),InteractionHand.MAIN_HAND);
+ ck(use.consumesAction()&&a.getMainHandItem().is(Items.ENDER_PEARL)&&a.getMainHandItem().getCount()==1,"native survival pearl use, count 2 to 1");
+ return;}
+ if(phase==5&&pearlHits>0){ck(pearlHits==1&&a.isAlive()&&a.serverLevel()==far&&a.position().distanceToSqr(launch)>.005,"actual pearl collision and same-dimensional displacement");ck(!pending(a)&&data(a).equals(prePearl),"pearl preserves same authenticated return record");equip(a,true);click(b,g2,false);ck(b.serverLevel()==far&&pending(b),"B different actual repaired ring crossing");phase=2;start=over.getGameTime();return;}
+ if(phase==2&&!pending(b)){at2=departure(b);ck(b.serverLevel()==far&&far.getBlockState(at2.below()).is(Blocks.STONE)&&data(b).getLong("gate")==g2.asLong()&&data(a).getLong("gate")==g1.asLong(),"two arrivals retain independent gate IDs");
+ // Serialize and read through native player NBT, preserving exact gate and arrival.
+ CompoundTag saved=a.saveWithoutId(new CompoundTag());var read=new ServerPlayer(server,far,new GameProfile(UUID.randomUUID(),"Readback62"));read.load(saved);ck(read.getPersistentData().getCompound(ROOT).equals(data(a)),"native player save/load preserves private pairing and arrival");
+ equip(a,false);click(a,at1.below().east(),true);ck(a.serverLevel()==far&&!pending(a)&&a.getMainHandItem().isEmpty(),"arbitrary adjacent stone does not become new escape input");
+ // Original product rejects this actual registered floor. Patched accepts and crosses without a key.
+ click(a,at1.below(),true);ck((a.serverLevel()==over)==FIXED,"actual saved stone keyless result matches "+(FIXED?"fixed success":"original rejection"));
+ if(!FIXED){put(far,at1.below(),Blocks.END_STONE);click(a,at1.below(),true);ck(a.serverLevel()==over&&pending(a),"original native endstone fallback positive control");put(far,at1.below(),Blocks.STONE);}
+ phase=3;start=over.getGameTime();return;}
+ if(phase==3&&!pending(a)){ck(a.serverLevel()==over&&a.getMainHandItem().isEmpty()&&data(a).getBoolean("pair"),"A native keyless returned to actual safe overworld without inventory edit");
+ // B still holds the original shard. Break only its own source ring and test recovery.
+ b.getCooldowns().removeCooldown(Items.AMETHYST_SHARD);put(over,g2.above(3),Blocks.AIR);click(b,at2.below(),false);ck((b.serverLevel()==over)==FIXED,"ordinary shard on exact saved support "+(FIXED?"crosses":"original denied"));
+ if(!FIXED){put(far,at2.below(),Blocks.END_STONE);click(b,at2.below(),false);ck(b.serverLevel()==over&&pending(b),"original native ordinary return positive control despite broken ring");}
+ phase=4;start=over.getGameTime();return;}
+ if(phase==4&&!pending(b)){ck(b.serverLevel()==over&&b.getMainHandItem().getCount()==1&&!data(b).getBoolean("pair"),"broken paired ring native timeout safe recovery with shard intact");ck(data(a).getLong("gate")==g1.asLong()&&data(b).getLong("gate")==g2.asLong(),"independent actor data retained after returns");active=false;System.out.println("RIFT62_PASS total="+checks+" fixed="+FIXED);}
+ }catch(Throwable t){active=false;System.out.println("RIFT62_FAIL phase="+phase);t.printStackTrace();}}
+ static void ckTimeout(long age){if(age>460)throw new AssertionError("time limit phase="+phase+" A="+data(a)+" B="+data(b));}
+}
