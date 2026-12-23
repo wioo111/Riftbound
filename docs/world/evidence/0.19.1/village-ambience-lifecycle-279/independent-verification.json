@@ -1,0 +1,29 @@
+{
+  "tested": {
+    "baseline-warm": {
+      "log_SHA256": "ec154e1f8b64bd0f8fd527404f03037c6ea1a90b20b177e32e27bc55bc9919d6",
+      "classlog_SHA256": "aabc11386f6f0014fce4355141ebe17381910274ab42cd2cb7bff166dac539e6",
+      "NBT_SHA256": "db15fadcf85b03b699da7b67eaa948f096366287d465fdd46eb60a470a43fec9",
+      "source_days": {}
+    },
+    "fixed-warm": {
+      "log_SHA256": "9ca21542f270104a07808298588918b8ae73abb8bba41ed893e7d5aaeac3a70e",
+      "classlog_SHA256": "5e3bac903fcc9dbe9a6d2fdc29c7a0e4dcd29dfb310531d02687cd423371d0ec",
+      "NBT_SHA256": "6c582708e7d474edcadf465eb36c68b33c3c993bb87a7371c3a5310efb114e72",
+      "source_days": {
+        "bellDay": 4,
+        "boardsDay": 2
+      }
+    },
+    "fixed-cold": {
+      "log_SHA256": "39e054ac3bb12472df44bd09caf1f54df4e777dac19c28ac73861e4679a63cb5",
+      "classlog_SHA256": "5871e81a56073c39963e9a4b17f3e5f84b99edb8027378389c7556f819b54702",
+      "NBT_SHA256": "651bbb47990dab82bd50917795747d23c37ad5ba3acacdc7cfb31833ee40acff",
+      "source_days": {
+        "bellDay": 4,
+        "boardsDay": 4
+      }
+    }
+  },
+  "no_live_process": true
+}

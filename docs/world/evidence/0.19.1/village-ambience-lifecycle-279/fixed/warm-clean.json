@@ -1,0 +1,9 @@
+{
+  "EOF": true,
+  "exit": 0,
+  "log_SHA256": "9ca21542f270104a07808298588918b8ae73abb8bba41ed893e7d5aaeac3a70e",
+  "classlog_SHA256": "5e3bac903fcc9dbe9a6d2fdc29c7a0e4dcd29dfb310531d02687cd423371d0ec",
+  "server_common_loaded": true,
+  "client_renderer_loaded": false,
+  "result": "AMBIENCE_LIFECYCLE_PASS warm saved-day=4 pos=BlockPos{x=766, y=151, z=233}"
+}

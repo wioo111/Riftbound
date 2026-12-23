@@ -1,0 +1,10 @@
+{
+  "native_production_SHA256": "2c0f8531485297a597d901e6bf9c579e285af3fe139b0e43cbd7df42935fa942",
+  "observer_SHA256": "b1cefaf6e8596e96b770349fa6e01fd9e6b6093e4d279f5b6ffc2bdd0de2f0ac",
+  "arm": "fixed",
+  "seed": 2029,
+  "natural_chunk": [
+    48,
+    16
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "base_sha256": "a8959cc7185472396d597cf822f355a20c62c6a9300314cdb62ac28a08653b92",
+  "candidate_sha256": "2c0f8531485297a597d901e6bf9c579e285af3fe139b0e43cbd7df42935fa942",
+  "observer_sha256": "d09911827494cb3ae201eb104bdfd143543f1b7e68fccd09f241468b17a2322e",
+  "changed": [
+    "dev/riftstrata/encounter/BloodNightAmbience.class"
+  ],
+  "removed": [
+    "dev/riftstrata/encounter/BloodNightAmbience$Played.class"
+  ]
+}

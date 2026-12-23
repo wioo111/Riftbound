@@ -2,10 +2,10 @@ package dev.riftstrata.encounter;
 
 import dev.riftstrata.Riftstrata;
 import dev.riftstrata.world.longnight.LongNightVillages;
-import java.util.Map;
-import java.util.WeakHashMap;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.game.ClientboundSoundPacket;
 import net.minecraft.server.level.ServerLevel;
@@ -15,6 +15,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.entity.npc.Villager;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.Vec3;
@@ -37,9 +38,22 @@ public final class BloodNightAmbience {
     private static final SoundEvent TOWER_CHIME = cue("empty_bell");
     private static final SoundEvent BOARDS_CREAK = cue("old_boards");
     private static final SoundEvent LANTERN_HUM = cue("blue_lantern");
-    private static final Map<ServerPlayer, Played> PLAYED = new WeakHashMap<>();
-    private record Played(long bellDay, long boardsDay, long quietDay, long cursedDay) {
-        private static final Played NEVER = new Played(Long.MIN_VALUE, Long.MIN_VALUE, Long.MIN_VALUE, Long.MIN_VALUE);
+    private static final String PLAYED = "riftstrataLongNightAmbience";
+    private static final String BELL_DAY = "bellDay";
+    private static final String BOARDS_DAY = "boardsDay";
+    private static final String QUIET_DAY = "quietDay";
+    private static final String CURSED_DAY = "cursedDay";
+
+    private static boolean played(CompoundTag days, String source, long day) {
+        return days.contains(source, Tag.TAG_LONG) && days.getLong(source) == day;
+    }
+
+    private static void remember(ServerPlayer player, CompoundTag read, long day, String source) {
+        read.putLong(source, day);
+        var root = player.getPersistentData();
+        var persisted = root.getCompound(Player.PERSISTED_NBT_TAG);
+        persisted.put(PLAYED, read);
+        root.put(Player.PERSISTED_NBT_TAG, persisted);
     }
 
     private BloodNightAmbience() {}
@@ -59,12 +73,12 @@ public final class BloodNightAmbience {
         boolean bloodActive = phase != BloodNight.Phase.NONE && phase != BloodNight.Phase.OMEN;
         if (!ordinaryNight && !bloodActive) return;
         long day = Math.floorDiv(dayTime, 24000L);
-        Played last = PLAYED.getOrDefault(player, Played.NEVER);
+        var days = player.getPersistentData().getCompound(Player.PERSISTED_NBT_TAG).getCompound(PLAYED);
         BlockPos feet = player.blockPosition();
         Vec3 listener = player.getEyePosition();
         var building = LongNightVillages.siteAt(level, feet);
         if (ordinaryNight && building.isPresent() && building.get().id().equals(LongNightVillages.CURSED)) {
-            if (last.cursedDay() != day) {
+            if (!played(days, CURSED_DAY, day)) {
                 var torch = building.get().anchor(CURSED_TORCH);
                 var lantern = building.get().anchor(CURSED_LANTERN);
                 var a = loaded(level, torch);
@@ -73,21 +87,21 @@ public final class BloodNightAmbience {
                         && inSoundRange(listener, lantern, ANCHOR_RADIUS)) {
                     sound(player, lantern, LANTERN_HUM, .35f, .68f);
                     player.displayClientMessage(Component.translatable("riftstrata.blood_ambience.cursed_lantern"), true);
-                    PLAYED.put(player, new Played(last.bellDay(), last.boardsDay(), last.quietDay(), day));
+                    remember(player, days, day, CURSED_DAY);
                 }
             }
             return;
         }
         if (!bloodActive) return;
         if (building.isPresent() && building.get().id().equals(LongNightVillages.LOST)) {
-            if (last.bellDay() == day && last.boardsDay() == day) return;
+            if (played(days, BELL_DAY, day) && played(days, BOARDS_DAY, day)) return;
             var tower = building.get().anchor(TOWER);
             var boards = building.get().anchor(BOARDS);
             var column = loaded(level, tower);
             var board = loaded(level, boards);
-            boolean bell = last.bellDay() != day && column != null && column.is(Blocks.MOSSY_COBBLESTONE)
+            boolean bell = !played(days, BELL_DAY, day) && column != null && column.is(Blocks.MOSSY_COBBLESTONE)
                     && inSoundRange(listener, tower, BELL_RADIUS);
-            boolean creak = last.boardsDay() != day && board != null && board.is(BlockTags.PLANKS)
+            boolean creak = !played(days, BOARDS_DAY, day) && board != null && board.is(BlockTags.PLANKS)
                     && inSoundRange(listener, boards, BOARDS_RADIUS);
             if (!bell && !creak) return;
             if (bell) sound(player, tower, TOWER_CHIME, .40f, .64f);
@@ -95,14 +109,14 @@ public final class BloodNightAmbience {
             player.displayClientMessage(Component.translatable(bell
                     ? (creak ? "riftstrata.blood_ambience.empty_tower" : "riftstrata.blood_ambience.empty_bell")
                     : "riftstrata.blood_ambience.old_boards"), true);
-            PLAYED.put(player, new Played(bell ? day : last.bellDay(), creak ? day : last.boardsDay(),
-                    last.quietDay(), last.cursedDay()));
-        } else if (phase == BloodNight.Phase.RISING && last.quietDay() != day && level.isVillage(feet)
+            if (bell) remember(player, days, day, BELL_DAY);
+            if (creak) remember(player, days, day, BOARDS_DAY);
+        } else if (phase == BloodNight.Phase.RISING && !played(days, QUIET_DAY, day) && level.isVillage(feet)
                 && !level.getEntitiesOfClass(Villager.class, player.getBoundingBox().inflate(14, 4, 14),
                     Villager::isSleeping).isEmpty()) {
             // Vanilla POI/brain owns their homes, doors and sleep. We report a real quieting, and leave it quiet.
             player.displayClientMessage(Component.translatable("riftstrata.blood_ambience.quiet_homes"), true);
-            PLAYED.put(player, new Played(last.bellDay(), last.boardsDay(), day, last.cursedDay()));
+            remember(player, days, day, QUIET_DAY);
         }
     }
 
