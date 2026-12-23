@@ -1,0 +1,17 @@
+--- a/src/main/java/dev/riftstrata/world/wayfinding/Wayfinding.java
++++ b/src/main/java/dev/riftstrata/world/wayfinding/Wayfinding.java
+@@ -182,11 +182,9 @@
+         var spec = WayfindingTargets.get(target);
+         if (!level.getWorldBorder().isWithinBounds(origin)) return unavailable(level, "outside_border");
+         var state = LEVELS.computeIfAbsent(level, State::new);
+-        if (state.active.size() >= MAX_JOBS) {
+-            var busy = unavailable(level, "queue_full");
+-            remember(state, Key.forOrigin(target, origin), busy, level.getGameTime() + 40);
+-            return busy;
+-        }
++        // Backpressure is not a new terrain result. Keep the existing AREA anchor
++        // and its chunk-load index intact until a search actually gets admitted.
++        if (state.active.size() >= MAX_JOBS) return unavailable(level, "queue_full");
+         var key = Key.forOrigin(target, origin);
+         var job = new Job(key, origin, spec);
+         state.active.put(key, job);

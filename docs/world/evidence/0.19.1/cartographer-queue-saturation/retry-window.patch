@@ -1,0 +1,43 @@
+--- a/src/main/java/dev/riftstrata/world/longnight/VillageWaypointTrades.java
++++ b/src/main/java/dev/riftstrata/world/longnight/VillageWaypointTrades.java
+@@ -34,7 +34,9 @@
+     private static final ResourceLocation CRYSTAL = id("crystal_cavern");
+     private static final String OFFER_FLAG = "riftstrata:wayfinding_offer_issued";
+     private static final int MAX_QUEUED = 24, WARM_EVERY = 40, REFRESH_DELAY = 4800;
+-    private static final int MAX_WARM_QUEUE_FULL = 3;
++    // Six N1 jobs may each use 121 loaded checks plus 26 placement steps.
++    // Retain a refused job long enough to outlast the real shared work budget.
++    private static final int WARM_RETRY_WINDOW = 2400;
+     private static final int MAX_WATCHES = 12, WATCH_TICKS = 1200, RETRY_INTERVAL = 100;
+     private static final Map<ServerLevel, WarmQueue> WARM = new WeakHashMap<>();
+ 
+@@ -42,7 +44,8 @@
+     private static final class WarmJob {
+         final BlockPos origin;
+         final java.util.Set<ResourceLocation> sent = new java.util.HashSet<>();
+-        int tier, queueFull;
++        int tier;
++        long firstQueueFull = -1;
+         WarmJob(BlockPos origin, int tier) { this.origin = origin.immutable(); this.tier = tier; }
+     }
+     private static final class PurchaseWatch {
+@@ -160,14 +163,16 @@
+                 : id.equals(local) ? 1 : 2)).toList();
+         if (!remaining.isEmpty()) {
+             ResourceLocation next = remaining.get(0);
+-            // Saturation (including its short cached result) did not submit this target.
++            // Transient saturation did not submit this target.
+             // Yield to other regions, and do not record the long completed-refresh cooldown.
+             var result = Wayfinding.request(level, job.origin, next);
+             if ("queue_full".equals(result.evidence())) {
+-                if (++job.queueFull < MAX_WARM_QUEUE_FULL) queue.pending.put(region, job);
++                long now = level.getGameTime();
++                if (job.firstQueueFull < 0) job.firstQueueFull = now;
++                if (now - job.firstQueueFull < WARM_RETRY_WINDOW) queue.pending.put(region, job);
+                 return;
+             }
+-            job.queueFull = 0;
++
+             job.sent.add(next);
+             if (remaining.size() > 1) { queue.pending.put(region, job); return; }
+         }

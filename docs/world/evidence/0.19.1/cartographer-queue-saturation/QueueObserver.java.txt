@@ -1,0 +1,83 @@
+package privateqa;
+import java.util.*;
+import net.minecraft.commands.Commands;
+import net.minecraft.core.BlockPos;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.npc.VillagerProfession;
+import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.event.RegisterCommandsEvent;
+import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.eventbus.api.*;
+import net.minecraftforge.fml.common.Mod;
+import dev.riftstrata.world.longnight.VillageWaypointTrades;
+import dev.riftstrata.world.wayfinding.*;
+@Mod("queueobserver")
+public final class QueueObserver {
+ ServerLevel world; BlockPos origin; long start=-1; boolean done; String arm;
+ public QueueObserver(){MinecraftForge.EVENT_BUS.register(this);}
+ ResourceLocation target(){return VillageWayfinding.CORRUPTION;}
+ static Object f(Object x,String name)throws Exception{
+  Class<?> c=x instanceof Class<?> k?k:x.getClass();
+  var field=c.getDeclaredField(name);field.setAccessible(true);return field.get(x instanceof Class<?>?null:x);
+ }
+ static void need(boolean p,String reason){if(!p)throw new IllegalStateException(reason);}
+ Map<?,?> map(Object x,String name)throws Exception{return (Map<?,?>)f(x,name);}
+ @SubscribeEvent public void commands(RegisterCommandsEvent e){
+  for(String allele:List.of("a","b"))e.getDispatcher().register(Commands.literal("queue271"+allele)
+   .requires(c->c.hasPermission(4)&&c.getEntity()==null).executes(c->{
+    if(world!=null)return 0;world=c.getSource().getLevel().getServer().overworld();
+    origin=world.getSharedSpawnPos(); arm=allele;return 1;
+   }));
+ }
+ long region(){return ((long)(origin.getX()>>8)<<32)^((origin.getZ()>>8)&0xffffffffL);}
+ @SubscribeEvent(priority=EventPriority.HIGHEST) public void arm(TickEvent.LevelTickEvent e){
+  if(done||e.level!=world||e.phase!=TickEvent.Phase.END||start>=0||world.getGameTime()%40!=0)return;
+  try {
+   start=world.getGameTime();need(world.hasChunkAt(origin),"spawn chunk not loaded");
+   var v=EntityType.VILLAGER.create(world);
+   need(v!=null,"villager factory");
+   v.setVillagerData(v.getVillagerData().setProfession(VillagerProfession.CARTOGRAPHER).setLevel(2));
+   v.moveTo(origin.getX()+.5,origin.getY(),origin.getZ()+.5,0,0);
+   need(world.addFreshEntity(v),"true villager add");
+   Object q=map(VillageWaypointTrades.class,"WARM").get(world);
+   need(q!=null&&map(q,"pending").containsKey(region()),"real join did not schedule");
+   need(Wayfinding.resolve(world,origin,target()).evidence().equals("not_requested"),"fresh target needed");
+   for(int i=0;i<6;i++){
+    var filler=origin.offset(8192*(i+1),0,8192);
+    need(Wayfinding.request(world,filler,target()).evidence().equals("pending"),"fill "+i);
+   }
+   var state=map(Wayfinding.class,"LEVELS").get(world);
+   need(map(state,"active").size()==6,"native active=6");
+   System.out.println("QA271_START "+start+" active=6 villager="+v.getUUID()+" region="+region());
+  }catch(Throwable ex){done=true;System.out.println("QA271_HOLD "+ex);}
+ }
+ @SubscribeEvent(priority=EventPriority.LOWEST) public void observe(TickEvent.LevelTickEvent e){
+  if(done||e.level!=world||e.phase!=TickEvent.Phase.END||start<0)return;
+  try {
+   long d=world.getGameTime()-start;
+   Object q=map(VillageWaypointTrades.class,"WARM").get(world);
+   var jobs=map(q,"pending");var job=jobs.get(region());boolean recent=map(q,"cooldown").containsKey(region());
+   var res=Wayfinding.resolve(world,origin,target());String ev=res.evidence();
+   if(d==0){
+    need(job!=null&&!recent,"pending/recent at first tick");
+    boolean sent=((Set<?>)f(job,"sent")).contains(target());
+    if(arm.equals("a"))need(sent&&ev.equals("queue_full"),"A failed to exhibit lost target");
+    else need(!sent&&(ev.equals("queue_full")||ev.equals("not_requested"))&&((Long)f(job,"firstQueueFull"))==start,"B failed to retain not-yet-sent exact target");
+    if(arm.equals("a")){done=true;System.out.println("QA271_PASS A lost-first-target "+ev);return;}
+   }
+   if(d%40==0){
+    var state=map(Wayfinding.class,"LEVELS").get(world);
+    var jobsN1=map(state,"active"); var progress=new TreeSet<Integer>();
+    for(var j:jobsN1.values())progress.add((Integer)f(j,"step"));
+    System.out.println("QA271_RETRY_WINDOW delta="+d+" active="+jobsN1.size()+" progress="+progress+" merchantPending="+(job!=null)+" recent="+recent+" evidence="+ev);
+    if(d>0&&arm.equals("b")&&jobsN1.size()==6&&d<2400)need(job!=null&&!recent,"merchant vanished while N1 remained saturated");
+   }
+   if(d>=40&&job!=null&&((Set<?>)f(job,"sent")).contains(target())){
+    need(!recent&&!ev.equals("queue_full")&&!ev.equals("not_requested"),"B target lost/not admitted");
+    done=true;System.out.println("QA271_PASS B retried delta="+d+" evidence="+ev);
+   }else if(d>=2440)throw new IllegalStateException("bounded retry witness absent; evidence="+ev);
+  }catch(Throwable ex){done=true;System.out.println("QA271_HOLD "+ex);}
+ }
+}
