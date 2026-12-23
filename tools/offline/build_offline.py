@@ -167,6 +167,11 @@ def main():
     require(not out.exists(),'Refusing to overwrite output directory');out.mkdir(parents=True)
     tree=out/'source';rev=git(repo,'rev-parse',opts.revision+'^{commit}');require(not audit or rev==opts.audit_source_revision,'Audit source commit mismatch')
     java_version=subprocess.check_output([str(jdk/'java'),'-version'],stderr=subprocess.STDOUT,text=True);require(re.search(r'version "17(?:\.|\")',java_version) is not None,'JDK 17 required')
+    # Official check_moon.py invokes javac/java through JAVA_HOME. Keep every
+    # nested validation on the explicitly selected Java 17, not an absent or
+    # unrelated system PATH installation.
+    os.environ["JAVA_HOME"]=str(jdk.parent)
+    os.environ["PATH"]=str(jdk)+os.pathsep+os.environ.get("PATH","")
     libs,ren,mapping=verify_toolchain(bundle);export_tree(repo,rev,tree);p=props(tree)
     require(p['minecraft_version']=='1.20.1' and p['forge_version']=='47.3.0' and p['mapping_channel']=='official' and p['mapping_version']=='1.20.1','Wrong pinned Minecraft/Forge/mapping profile')
     inventory,source_sha=source_inventory(tree);(out/'source-inventory.json').write_text(json.dumps(inventory,sort_keys=True,indent=2)+'\n')
