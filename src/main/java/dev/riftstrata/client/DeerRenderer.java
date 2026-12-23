@@ -2,6 +2,7 @@ package dev.riftstrata.client;
 
 import dev.riftstrata.*;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.culling.Frustum;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
@@ -20,6 +21,11 @@ public final class DeerRenderer extends ArrivalRenderer<Deerclops> {
         super(ctx,new Model());
         shadowRadius=1.35f;
         addRenderLayer(new software.bernie.geckolib.renderer.layer.AutoGlowingGeoLayer<>(this));
+    }
+    // The animated model can reach beyond the physical box; this bounds only frustum testing.
+    @Override public boolean shouldRender(Deerclops boss, Frustum frustum, double x, double y, double z) {
+        return super.shouldRender(boss, frustum, x, y, z)
+            || visibleRig(boss, frustum, x, y, z, 4.5, -1.5, 7.5);
     }
     @Override protected float getDeathMaxRotation(Deerclops e) { return 0; }
     private static final class Model extends ArrivalModel<Deerclops> {

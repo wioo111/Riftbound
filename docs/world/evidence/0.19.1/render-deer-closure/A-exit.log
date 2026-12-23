@@ -1,0 +1,4 @@
+[22Dec2026 17:08:15.179] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage: All dimensions are saved
+[22Dec2026 17:08:20.431] [Render thread/INFO] [net.minecraft.client.Minecraft/]: Stopping!
+java exit 0
+isolated Xorg/test client terminated
