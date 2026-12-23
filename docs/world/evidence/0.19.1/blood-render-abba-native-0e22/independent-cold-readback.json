@@ -1,0 +1,15 @@
+{
+  "mother_file_count": 51,
+  "mother_current_equals_staged_both": true,
+  "private_saved_files_match_manifest": true,
+  "support_coordinate": [
+    779,
+    309,
+    242
+  ],
+  "mother_support": "minecraft:air",
+  "private_after_removing_support": "minecraft:air",
+  "four_dimensions": true,
+  "normal_java_exit": 0,
+  "base_without_probe": "7504f7fe19d8858cc70d8f6c0cad4f69af429774e8e202f1670cb16864a319fb"
+}

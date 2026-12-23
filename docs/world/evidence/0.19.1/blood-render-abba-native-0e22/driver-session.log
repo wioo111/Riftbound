@@ -1,0 +1,25 @@
+real Forge client pid 27
+shot /workspace/scratch/8b668d397669/qa-final-gui-prep/Run-Blood279Causal-7504-0e22/screenshots/starting.png
+shot /workspace/scratch/8b668d397669/qa-final-gui-prep/Run-Blood279Causal-7504-0e22/screenshots/window-first.png
+shot /workspace/scratch/8b668d397669/qa-final-gui-prep/Run-Blood279Causal-7504-0e22/screenshots/abba-menu-live.png
+shot /workspace/scratch/8b668d397669/qa-final-gui-prep/Run-Blood279Causal-7504-0e22/screenshots/abba-menu-ready.png
+shot /workspace/scratch/8b668d397669/qa-final-gui-prep/Run-Blood279Causal-7504-0e22/screenshots/abba-title.png
+shot /workspace/scratch/8b668d397669/qa-final-gui-prep/Run-Blood279Causal-7504-0e22/screenshots/abba-world-loaded.png
+shot /workspace/scratch/8b668d397669/qa-final-gui-prep/Run-Blood279Causal-7504-0e22/screenshots/abba-world-ready.png
+shot /workspace/scratch/8b668d397669/qa-final-gui-prep/Run-Blood279Causal-7504-0e22/screenshots/abba-before-init.png
+shot /workspace/scratch/8b668d397669/qa-final-gui-prep/Run-Blood279Causal-7504-0e22/screenshots/abba-warmup-f3.png
+shot /workspace/scratch/8b668d397669/qa-final-gui-prep/Run-Blood279Causal-7504-0e22/screenshots/abba-flight-corrected.png
+shot /workspace/scratch/8b668d397669/qa-final-gui-prep/Run-Blood279Causal-7504-0e22/screenshots/abba-high-fixed.png
+shot /workspace/scratch/8b668d397669/qa-final-gui-prep/Run-Blood279Causal-7504-0e22/screenshots/abba-a1-before-f3.png
+shot /workspace/scratch/8b668d397669/qa-final-gui-prep/Run-Blood279Causal-7504-0e22/screenshots/abba-a1-after-f3.png
+shot /workspace/scratch/8b668d397669/qa-final-gui-prep/Run-Blood279Causal-7504-0e22/screenshots/abba-b2-before-f3.png
+shot /workspace/scratch/8b668d397669/qa-final-gui-prep/Run-Blood279Causal-7504-0e22/screenshots/abba-b2-after-f3.png
+shot /workspace/scratch/8b668d397669/qa-final-gui-prep/Run-Blood279Causal-7504-0e22/screenshots/abba-b3-before-f3.png
+shot /workspace/scratch/8b668d397669/qa-final-gui-prep/Run-Blood279Causal-7504-0e22/screenshots/abba-b3-after-f3.png
+shot /workspace/scratch/8b668d397669/qa-final-gui-prep/Run-Blood279Causal-7504-0e22/screenshots/abba-a4-before-f3.png
+shot /workspace/scratch/8b668d397669/qa-final-gui-prep/Run-Blood279Causal-7504-0e22/screenshots/abba-a4-after-f3.png
+shot /workspace/scratch/8b668d397669/qa-final-gui-prep/Run-Blood279Causal-7504-0e22/screenshots/abba-post-f3.png
+shot /workspace/scratch/8b668d397669/qa-final-gui-prep/Run-Blood279Causal-7504-0e22/screenshots/abba-save-menu.png
+shot /workspace/scratch/8b668d397669/qa-final-gui-prep/Run-Blood279Causal-7504-0e22/screenshots/abba-title-after-save.png
+java exit 0
+isolated Xorg/test client terminated

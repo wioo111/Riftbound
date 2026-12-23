@@ -1,0 +1,22 @@
+{
+  "private_only": true,
+  "base_sha256": "7504f7fe19d8858cc70d8f6c0cad4f69af429774e8e202f1670cb16864a319fb",
+  "private_sha256": "0e22bc5654e70f33391f345a28440259d5ab840499eeced7be304599089274e7",
+  "changed": [
+    "dev/riftstrata/client/BloodNightSky.class"
+  ],
+  "added": [
+    "dev/riftstrata/client/BloodNightPerfProbe$Buffer.class",
+    "dev/riftstrata/client/BloodNightPerfProbe.class"
+  ],
+  "reused_unmodified_sky_helper_sources": [
+    "dev/riftstrata/client/BloodNightSky$1.class"
+  ],
+  "changed_members_sha256": {
+    "dev/riftstrata/client/BloodNightSky.class": "5ae52e739d9326bd8d79276eb66e37e719a6175876c9db6716a171477b6cf8eb",
+    "dev/riftstrata/client/BloodNightPerfProbe$Buffer.class": "800fdc2dfc521b1cc2ff51435432ede468110d3dcc280f5cc037aff920b3a5a8",
+    "dev/riftstrata/client/BloodNightPerfProbe.class": "bd664b83719acf9443689beb5d320cbcad78de5056ae73a381f1065da582ada8"
+  },
+  "all_other_jar_members_byte_identical": true,
+  "CRC": true
+}
