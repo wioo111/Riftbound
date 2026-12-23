@@ -40,6 +40,7 @@ import net.minecraftforge.registries.RegistryObject;
 /** Only the original Court Palace ID; no other station, terrain writes or chunk access. */
 public final class CollapsedPalaceStructure extends Structure {
     private static final ResourceLocation PALACE=new ResourceLocation(Riftstrata.ID,"far_rift/sites/collapsed_palace");
+    private static final ResourceLocation GALLERY=PALACE.withSuffix("_gallery");
     private static final ResourceKey<NoiseGeneratorSettings> FAR_RIFT=ResourceKey.create(
         Registries.NOISE_SETTINGS,new ResourceLocation(Riftstrata.ID,"far_rift"));
     private static final ResourceKey<StructureTemplatePool> POOL=ResourceKey.create(Registries.TEMPLATE_POOL,PALACE);
@@ -80,13 +81,22 @@ public final class CollapsedPalaceStructure extends Structure {
             return Optional.empty();
         if(terrain(p,root.getRotation(),(x,z)->generator.getBaseColumn(x,z,c.heightAccessor(),c.randomState()))!=Terrain.CLEAR)
             return Optional.empty();
-        var elem=(SinglePoolElement)root.getElement();
-        var encoded=SinglePoolElement.CODEC.encodeStart(RegistryOps.create(NbtOps.INSTANCE,c.registryAccess()),elem).result();
-        if(encoded.isEmpty()||!(encoded.get() instanceof CompoundTag row)||!row.getString("location").equals(PALACE.toString())
-            ||!row.getString("processors").equals("minecraft:empty")||!row.getString("projection").equals("rigid"))return Optional.empty();
-        var template=c.structureTemplateManager().get(PALACE);
-        if(template.isEmpty()||!authoredFootprint(template.get().save(new CompoundTag())))return Optional.empty();
+        var id=canonicalTemplate(root,c.registryAccess());
+        if(id.isEmpty())return Optional.empty();
+        var template=c.structureTemplateManager().get(id.get());
+        if(template.isEmpty()||!authoredFootprint(template.get().save(new CompoundTag()),id.get().equals(GALLERY)))return Optional.empty();
         return Optional.of(new GenerationStub(stub.position(),Either.right(builder)));
+    }
+
+    static Optional<ResourceLocation> canonicalTemplate(PoolElementStructurePiece part,net.minecraft.core.RegistryAccess registry) {
+        if(part.getElement().getClass()!=SinglePoolElement.class)return Optional.empty();
+        var encoded=SinglePoolElement.CODEC.encodeStart(RegistryOps.create(NbtOps.INSTANCE,registry),(SinglePoolElement)part.getElement()).result();
+        if(encoded.isEmpty()||!(encoded.get() instanceof CompoundTag row)
+            ||!row.getString("processors").equals("minecraft:empty")||!row.getString("projection").equals("rigid"))return Optional.empty();
+        var name=row.getString("location");
+        if(name.equals(PALACE.toString()))return Optional.of(PALACE);
+        if(name.equals(GALLERY.toString()))return Optional.of(GALLERY);
+        return Optional.empty();
     }
 
     // Leaves the original 49-cell placement and natural south terrace untouched.
@@ -98,11 +108,15 @@ public final class CollapsedPalaceStructure extends Structure {
     // Also reject an overridden template that writes unsupported wings, blocks the
     // central arena, or injects entities. The resource ID alone is not a footprint.
     static boolean authoredFootprint(CompoundTag root) {
+        return authoredFootprint(root,false);
+    }
+
+    static boolean authoredFootprint(CompoundTag root,boolean gallery) {
         if(root.contains("palettes")||!root.getList("entities",Tag.TAG_COMPOUND).isEmpty())return false;
         var palette=root.getList("palette",Tag.TAG_COMPOUND);
         var blocks=root.getList("blocks",Tag.TAG_COMPOUND);
         if(palette.isEmpty()||blocks.size()<50||blocks.size()>80)return false;
-        int floors=0;boolean lamp=false,barrel=false;
+        int floors=0,pillars=0;boolean lamp=false,barrel=false;
         var seen=new HashSet<BlockPos>();
         for(int i=0;i<blocks.size();i++){
             var block=blocks.getCompound(i);var pos=block.getList("pos",Tag.TAG_INT);
@@ -124,11 +138,14 @@ public final class CollapsedPalaceStructure extends Structure {
                 if(!loot.equals("minecraft:chests/stronghold_corridor")
                     &&!loot.equals("riftstrata:chests/wilderness/court"))return false;
                 barrel=true;
+            } else if(z==6&&y==2&&(x==6||x==7||x==9||x==10)){
+                if(!gallery||!key.equals("minecraft:cracked_polished_blackstone_bricks")||block.contains("nbt"))return false;
+                pillars++;
             } else if(z!=6||!NORTH_RUBBLE.contains(key)){
                 return false;
             }
         }
-        return floors==49&&lamp&&barrel;
+        return floors==49&&lamp&&barrel&&(!gallery||pillars==4);
     }
 
     enum Terrain { CLEAR, PAD_UNSUPPORTED, PAD_BLOCKED, TERRACE_BLOCKED }

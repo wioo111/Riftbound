@@ -101,12 +101,7 @@ public final class CourtBypassClue {
                 ||!CollapsedPalaceStructure.matches(part.getBoundingBox(),part.getPosition(),part.getRotation())
                 ||!CollapsedPalaceStructure.world(part.getPosition(),part.getRotation(),LAMP.getX(),LAMP.getY(),LAMP.getZ()).equals(pos))
                 continue;
-            var coded=SinglePoolElement.CODEC.encodeStart(RegistryOps.create(NbtOps.INSTANCE,level.registryAccess()),
-                (SinglePoolElement)part.getElement()).result();
-            if(coded.isEmpty()||!(coded.get() instanceof CompoundTag tag)
-                ||!tag.getString("location").equals(PALACE.toString())
-                ||!tag.getString("processors").equals("minecraft:empty")
-                ||!tag.getString("projection").equals("rigid"))continue;
+            if(CollapsedPalaceStructure.canonicalTemplate(part,level.registryAccess()).isEmpty())continue;
             if(match!=null)return null;
             match=part;
         }
