@@ -64,6 +64,58 @@
     "native-abyss-roundtrip.log": {
       "sha256": "66e8c6e16321afd46b692ee6eea4b960313c2ab60b6a56edbea1f659c4430b45",
       "scope": "精确0.19.1，Normal=2、doMobSpawning=true（源与最终level.dat），真实天然潜水钟及沉船/沉城路线；无药6腿最低氧152，水肺药水10腿最低300，均20HP；无遭遇数监听，不宣称战斗；四维保存exit0"
+    },
+    "ordinary-seed12001.log": {
+      "sha256": "d115cd326ecb1d8ad3647a76c5bde012e21bb1dcd2a59d816caca2540eb5e267",
+      "scope": "纯原生自然生成每区299tick，非清怪/额外生成调用；正常保存"
+    },
+    "source-wild255-controlled-six-retry.java": {
+      "sha256": "8027d643fe5175e7de8c487f3016e585a84680acbdb268ebc8b57d0a7a657b20",
+      "scope": "私有夹具源码，仅QA，禁止打进正式JAR"
+    },
+    "source-native-cave-escape.java": {
+      "sha256": "27d3b5b7b5f1558218e8c01a07c4596acd9a85c0e8965f9941d76dcfbace824b",
+      "scope": "私有真实原生地形自动玩家移动夹具"
+    },
+    "source-native-abyss-route.java": {
+      "sha256": "094be5575bb49310988f79da3f56004d287ff8aae701f87f51679ddbd9021ee0",
+      "scope": "私有真实原生水体移动和药水夹具"
+    },
+    "source-ordinary-ratio.java": {
+      "sha256": "a2ace5e1026d3e3bb780fd17b3838a0414a0e868dfa7ceccaf5422b9b0a62ae8",
+      "scope": "私有原生自然比率观察夹具"
+    },
+    "source-abyss-conduit-pending.java": {
+      "sha256": "0382de224349e13919569fad28e0b50665375eae67fc7febca52f4a4f90168c5",
+      "scope": "已编译尚未运行，原生潮涌core补验夹具，不构成通过证据"
+    },
+    "source-abyss-conch-pending.java": {
+      "sha256": "b0706dd2f57b63f9a84c0a13e6bd25a9a05f625e5ca6e98a76a3ca963e4e732e",
+      "scope": "已编译尚未运行，原生螺号夹具，不构成通过证据"
+    },
+    "source-private-runner.py": {
+      "sha256": "d46f30cf768a04dbca50d2cfeafee3c937048feb483185d221d83ed29cdba622",
+      "scope": "隔离测试运行器，校验原生产JAR SHA，不含账号、不写远端"
+    },
+    "ordinary-seed948123-partial.log": {
+      "sha256": "096b52ee8883115027fd3aa2bae959b1ae7cef4cf98323005eabab1f5d0c5d3f",
+      "scope": "纯原生普通猩红299tick，原版75/模组0；腐化不满足实体tick资格HOLD，不计零；四维保存exit0"
+    },
+    "source-ordinary-948123-retry-pending.java": {
+      "sha256": "3be83b3b9b249f3d89136295607be655e74e908b7e3b778916f155d7690db926",
+      "scope": "尚未运行，真实单阶段纯原生比率，保持生成规则不变"
+    },
+    "source-private-initial-position-runner.py": {
+      "sha256": "03be96a66cefbdb4e3b7ceb6200b9e569fcb5de356938886b633843ea4b1e425",
+      "scope": "私有源世界副本只调整合成测试玩家登入Pos，避免远位置导致旧chunk票；不改生成概率"
+    },
+    "source-far-rift-behavior-pending.java": {
+      "sha256": "18f117eb7c285adfd6d8a8318c744add50e0d93a8031734f5282d51ca6b5950e",
+      "scope": "已编译未实测，八类异界生物行为"
+    },
+    "source-far-rift-natural-pending.java": {
+      "sha256": "66b6650634d022cb2baba36d05c9c76620eb7dbec8d98a5949f4883d386eafd3",
+      "scope": "已编译未实测，四个异界群系普通及原版生成链观察"
     }
   }
 }
