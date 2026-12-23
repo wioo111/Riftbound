@@ -1,0 +1,201 @@
+{
+  "world_tree": [
+    54,
+    "9b60964250ed08c8485b678d478ad4c7e35a91497eec70d584cc499b9dc4df4d"
+  ],
+  "mother_tree": [
+    49,
+    "a78537b770822a38a9e458f471e46398bcc4aead4539df6651e7e8a923deaac2"
+  ],
+  "water_state": {
+    "Properties": {
+      "level": "0"
+    },
+    "Name": "minecraft:water"
+  },
+  "exact_cold_legal_20": [
+    {
+      "pos": [
+        257,
+        78,
+        -128
+      ],
+      "sample": 281,
+      "id179_in_probe": false
+    },
+    {
+      "pos": [
+        257,
+        78,
+        -127
+      ],
+      "sample": 268,
+      "id179_in_probe": false
+    },
+    {
+      "pos": [
+        257,
+        78,
+        -126
+      ],
+      "sample": 255,
+      "id179_in_probe": false
+    },
+    {
+      "pos": [
+        257,
+        78,
+        -125
+      ],
+      "sample": 242,
+      "id179_in_probe": false
+    },
+    {
+      "pos": [
+        257,
+        78,
+        -124
+      ],
+      "sample": 229,
+      "id179_in_probe": false
+    },
+    {
+      "pos": [
+        258,
+        78,
+        -128
+      ],
+      "sample": 280,
+      "id179_in_probe": false
+    },
+    {
+      "pos": [
+        258,
+        78,
+        -127
+      ],
+      "sample": 267,
+      "id179_in_probe": false
+    },
+    {
+      "pos": [
+        258,
+        78,
+        -125
+      ],
+      "sample": 241,
+      "id179_in_probe": false
+    },
+    {
+      "pos": [
+        258,
+        78,
+        -124
+      ],
+      "sample": 228,
+      "id179_in_probe": false
+    },
+    {
+      "pos": [
+        259,
+        78,
+        -128
+      ],
+      "sample": 279,
+      "id179_in_probe": false
+    },
+    {
+      "pos": [
+        259,
+        78,
+        -124
+      ],
+      "sample": 227,
+      "id179_in_probe": false
+    },
+    {
+      "pos": [
+        260,
+        78,
+        -128
+      ],
+      "sample": 278,
+      "id179_in_probe": false
+    },
+    {
+      "pos": [
+        260,
+        78,
+        -127
+      ],
+      "sample": 265,
+      "id179_in_probe": false
+    },
+    {
+      "pos": [
+        260,
+        78,
+        -125
+      ],
+      "sample": 239,
+      "id179_in_probe": true
+    },
+    {
+      "pos": [
+        260,
+        78,
+        -124
+      ],
+      "sample": 226,
+      "id179_in_probe": false
+    },
+    {
+      "pos": [
+        261,
+        78,
+        -128
+      ],
+      "sample": 277,
+      "id179_in_probe": false
+    },
+    {
+      "pos": [
+        261,
+        78,
+        -127
+      ],
+      "sample": 264,
+      "id179_in_probe": false
+    },
+    {
+      "pos": [
+        261,
+        78,
+        -126
+      ],
+      "sample": 251,
+      "id179_in_probe": false
+    },
+    {
+      "pos": [
+        261,
+        78,
+        -125
+      ],
+      "sample": 238,
+      "id179_in_probe": false
+    },
+    {
+      "pos": [
+        261,
+        78,
+        -124
+      ],
+      "sample": 225,
+      "id179_in_probe": false
+    }
+  ],
+  "raw_sha": "6bd966e0de7a1343f3899c55ce36ab21022f81c1fad3b57ca8ebb0f6afb0a9f3",
+  "receipt_sha": "a16cb3cf9761f0377d0b04a72f79f6fe112192c8bd32a13fccb60729c6069872",
+  "classification": "HOLD-before-controlled-join, no AI verdict"
+}

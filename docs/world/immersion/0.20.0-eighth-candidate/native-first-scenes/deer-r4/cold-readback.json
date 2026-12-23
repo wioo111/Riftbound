@@ -1,0 +1,42 @@
+{
+  "world_tree": [
+    56,
+    "70dc87e2fed9ba256c5d0701f0d3dfa6d8c8d2b35a0bef181d57287b23abe404"
+  ],
+  "mother_tree": [
+    49,
+    "a78537b770822a38a9e458f471e46398bcc4aead4539df6651e7e8a923deaac2"
+  ],
+  "natural_source_state": {
+    "Properties": {
+      "level": "0"
+    },
+    "Name": "minecraft:water"
+  },
+  "controlled_source_state": {
+    "Properties": {
+      "level": "0"
+    },
+    "Name": "minecraft:water"
+  },
+  "controlled_deer": [
+    {
+      "uuid": "700cf519-3243-4582-86f9-39030bff9a75",
+      "pos": [
+        249.1140505741854,
+        112.0,
+        -146.78135981758712
+      ],
+      "health": 14.0
+    }
+  ],
+  "read_slots": 30,
+  "raw_sha": "f14c565a45c208997db624607d467fd1deb05afb8c8f6b6c614d07a493560033",
+  "receipt_sha": "d8e306d9e8e1cea81d3b32515a080b511f162a26db431dd80b6f18dfa501e4ba",
+  "path_tick": 4749,
+  "drink_start": 6838,
+  "drink_stop": 6879,
+  "drink_samples": 40,
+  "threat_negative": 30,
+  "classification": "PASS-controlled-platform-native-bank-mechanism; path and later same-source drink separated by 2089 ticks, no proven direct causality"
+}
