@@ -1,0 +1,97 @@
+{
+  "issue": 256,
+  "result": "PASS_native_aba",
+  "runtime": "Actual Minecraft 1.20.1 Forge 47.3.0 dedicated server controlled native player physics; not human or GUI",
+  "exactProductionSHA256": "a8959cc7185472396d597cf822f355a20c62c6a9300314cdb62ac28a08653b92",
+  "sourceCommit": "359395f7",
+  "privateFixtureSHA256": "531bc608faf011044bad21cd441ce7a00de074be2494bf69b99a2f4ae8ee1964",
+  "originalRawLogPath": "qa-wildlife-20261223/featherbone-jump-256/runtime-20261222-234410/native.log",
+  "sourceSave": "qa-wildlife-20261223/hag-transparent-window/runtime-20261222-230611/Wild275Synthetic",
+  "seed": 2029,
+  "playerUUID": "98ca706d-6a35-4ea7-83a8-002560000256",
+  "scope": "one initial controlled stone platform at shared spawn y180; same native survival ServerPlayer and UUID; empty\u2192Rift Featherbone\u2192shield; original Player.jumpFromGround, original doTick once per game tick (proved Forge PlayerTick END once and consecutive entity tickCount); no speed/health/effect/position modifications during trajectories. Connection deliberately not network-ticked to avoid vanilla resetting position to prior client packet.",
+  "actualPlayerTicks": 57,
+  "trajectorySamples": 41,
+  "cases": {
+    "A-empty": {
+      "gravity": 0.08,
+      "initialJumpVelocity": 0.41999998688697815,
+      "peakBlocks": 1.2522033402537147,
+      "flightTicks": 12,
+      "apexTick": 6,
+      "descentTicks": 6,
+      "firstAfterApexVelocity": -0.15233518685055708,
+      "thirdAfterApexVelocity": -0.30153472366278034,
+      "health": 20,
+      "jumpStatDelta": 1,
+      "gameTicks": [
+        108,
+        119
+      ],
+      "landedAtOriginalY": true
+    },
+    "B-featherbone": {
+      "gravity": 0.052,
+      "initialJumpVelocity": 0.41999998688697815,
+      "peakBlocks": 1.7627674795726875,
+      "flightTicks": 17,
+      "apexTick": 8,
+      "descentTicks": 9,
+      "firstAfterApexVelocity": -0.07343663170586429,
+      "thirdAfterApexVelocity": -0.1714293467714606,
+      "health": 20,
+      "jumpStatDelta": 1,
+      "gameTicks": [
+        125,
+        141
+      ],
+      "landedAtOriginalY": true
+    },
+    "A-shield": {
+      "gravity": 0.08,
+      "initialJumpVelocity": 0.41999998688697815,
+      "peakBlocks": 1.2522033402537147,
+      "flightTicks": 12,
+      "apexTick": 6,
+      "descentTicks": 6,
+      "firstAfterApexVelocity": -0.15233518685055708,
+      "thirdAfterApexVelocity": -0.30153472366278034,
+      "health": 20,
+      "jumpStatDelta": 1,
+      "gameTicks": [
+        147,
+        158
+      ],
+      "landedAtOriginalY": true
+    }
+  },
+  "independentChecks": {
+    "allThreeActualJumpStatsIncrementedOnce": true,
+    "AAndA2CompleteRelativeYVelocityGravityGroundHealthIdentical": true,
+    "everyCaseConsecutiveGameAndPlayerTicks": true,
+    "eachNonTerminalDisplacementEqualsPriorNativeVelocity": true,
+    "allHP20AndNoEffects": true,
+    "allNaturalLandingsAtY181": true
+  },
+  "derivedComparison": {
+    "peakIncreasePercent": 40.77326125128569,
+    "airborneDurationIncreasePercent": 41.66666666666667,
+    "descentDurationIncreasePercent": 50.0,
+    "thirdAfterApexSpeedReductionPercent": 43.14772617591544
+  },
+  "termination": {
+    "actualProcessExitCode": 0,
+    "verifiedByRootSession": 31997,
+    "allFourDimensionsSaved": true,
+    "logSHA256": "e557409a71a1df2979f6a7bf64563b7349fd064191a3ee4c0d4eeb24b3307e84"
+  },
+  "boundary": "Earlier GUI low FPS missed starting jump; this controlled server-engine evidence closes physical trajectory, not graphical human input. Knockback, gravity attributes, blind-eye moving target and tooltip evidence are separate. High-drop fall injury is not tested.",
+  "filesSHA256": {
+    "trajectory.csv": "c4f99f6778ff42ace81e4f4ea3c7cec673fece45b36b685f5693e288b4e05711",
+    "README.zh-CN.md": "fa30c82f9811811143ebe2b637680ce8eb4edcfb2815cbd8afff216dbc32634c",
+    "native.log": "e557409a71a1df2979f6a7bf64563b7349fd064191a3ee4c0d4eeb24b3307e84",
+    "vanilla-physics-excerpts.javap": "02ff152261c75eb90f67d382692d72473fb790d327340bdff856e6ba9c0cb5c5",
+    "FeatherboneJumpObserver.java": "1f0cdcfec2f1c471d583e1977b41bcfabd370d66d8558fcebb9a20f1363e18cf",
+    "run.py": "153d02543444b9743e591841f5878ab7a3a3ccae9e25420f979d3dfbb0971eaf"
+  }
+}
