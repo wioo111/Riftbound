@@ -1,0 +1,1 @@
+{"arm": "seed948123", "status": "NATIVE_ENTRY_AND_WITHDRAWAL", "clean_terminal": true, "raw_sha256": "1bcd351c3ed30764093eb208a290249a0224285e3b1f1f0c67374a8ec7b717bc", "terminal": {"passed": true, "rc": 0, "eof": true, "dimensions": ["minecraft:overworld", "minecraft:the_end", "minecraft:the_nether", "riftstrata:far_rift"]}}

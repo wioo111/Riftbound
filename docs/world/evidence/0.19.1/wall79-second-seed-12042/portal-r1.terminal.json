@@ -1,0 +1,1 @@
+{"arm": "portal", "status": "HOLD", "clean_terminal": true, "raw_sha256": "cdd311496624a666475e70077574d7215678091ba5c1a1b459fee8cec4282b46", "terminal": {"passed": false, "rc": 0, "eof": true, "dimensions": ["minecraft:overworld", "minecraft:the_end", "minecraft:the_nether", "riftstrata:far_rift"]}}

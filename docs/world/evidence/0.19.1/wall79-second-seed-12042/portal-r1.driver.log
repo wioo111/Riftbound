@@ -1,0 +1,3 @@
+PIN 12042c9763970c7010fe7d2fe923329f1ea45f0f7e8703c567d734a3ce7c749b b129311b164ae2fd67caed0572c2ef55be6d526ac1cdaf01a692cb6266acec40
+WALLPORTAL_END HOLD java.lang.IllegalStateException: bounded search did not find natural dry overhead; never build a floor
+TERMINAL {'passed': False, 'rc': 0, 'eof': True, 'dimensions': ['minecraft:overworld', 'minecraft:the_end', 'minecraft:the_nether', 'riftstrata:far_rift']}

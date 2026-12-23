@@ -1,0 +1,32 @@
+{
+  "seed": 948123,
+  "actor_uuid_bytes": "79797901000040008000000000009481",
+  "actor_position": [
+    689.5,
+    32.0,
+    275.5
+  ],
+  "actor_hp": 20.0,
+  "remaining_ghast_tears": 1,
+  "saved_encounter_data": {
+    "Due": 3353,
+    "Next": 5882,
+    "Manual": 1,
+    "Expires": 15371
+  },
+  "nether_near_spawn_entity_chunks": {
+    "dimension": "minecraft:the_nether",
+    "bounds": [
+      39,
+      46,
+      13,
+      21
+    ],
+    "other_entities": 46,
+    "wall_entities": 0
+  },
+  "actor_dat_sha": "9fd86ae56bd4d06058a4e6a1ca1d361d42e7e630b99b0b40d76e7d08d8694751",
+  "wall_encounter_dat_sha": "e340762dbbc95a6c2288c42cd0c1a06ec9770eb62a60725ec6c1341ecd6a8db0",
+  "level_dat_sha": "63f48cee35252366d3520a74f1380c19c2ef6e0dfbced8c722864a0df266acf9",
+  "scope": "read-only offline NBT after graceful native stop"
+}

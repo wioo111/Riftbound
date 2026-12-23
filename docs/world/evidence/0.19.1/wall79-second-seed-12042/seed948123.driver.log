@@ -1,0 +1,8 @@
+PIN 12042c9763970c7010fe7d2fe923329f1ea45f0f7e8703c567d734a3ce7c749b e821569192aa3c650595824c93826fc45a4b598b34f7c107fa34e847ffa51e63
+WALL79_STAGING initial synthetic actor positioning only; natural blocks unchanged
+WALL79_PLAN real BlockPos{x=689, y=31, z=275} nativeHeading=east nativeSpawn=BlockPos{x=677, y=32, z=275}
+WALL79_NATIVE_HINT riftstrata.wall.shore_face
+WALL79_NATIVE_HINT riftstrata.wall.warning
+WALL79_ENTRY 5eb5da6d-b2ef-443f-9327-ca5ad836986d consumed 1 actual natural seed948123
+WALL79_END PASS authentic seed948123 natural no-debit wrong-face followed by accepted top and one debit, same boss withdraw/discard without loot where owner left; not combat or passage-from-portal
+TERMINAL {'passed': True, 'rc': 0, 'eof': True, 'dimensions': ['minecraft:overworld', 'minecraft:the_end', 'minecraft:the_nether', 'riftstrata:far_rift']}
