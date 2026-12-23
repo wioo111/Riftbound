@@ -1,0 +1,165 @@
+{
+  "visible_bounds": {
+    "visible_bounds_width": 3.6,
+    "visible_bounds_height": 4.5,
+    "visible_bounds_offset": [
+      0,
+      1.935,
+      0
+    ]
+  },
+  "bind_box": [
+    [
+      -13.086,
+      0.0,
+      -13.0
+    ],
+    [
+      12.093,
+      46.4,
+      9.295
+    ]
+  ],
+  "idle": {
+    "height_floor_min_px_and_tick": [
+      0.06,
+      35.5
+    ],
+    "end_floor_px": 0.06,
+    "feet_min_px_and_tick": [
+      0.06,
+      35.5
+    ],
+    "both_feet_high_px_and_tick": [
+      0.06,
+      16.0
+    ],
+    "toe_separating_axis_gap_px_and_tick": [
+      8.083,
+      0.0
+    ],
+    "ground_pose_end_feet": [
+      0.06,
+      0.06
+    ]
+  },
+  "walk": {
+    "height_floor_min_px_and_tick": [
+      0.044,
+      21.5
+    ],
+    "end_floor_px": 0.06,
+    "feet_min_px_and_tick": [
+      0.044,
+      21.5
+    ],
+    "both_feet_high_px_and_tick": [
+      0.09,
+      14.5
+    ],
+    "toe_separating_axis_gap_px_and_tick": [
+      8.085,
+      5.5
+    ],
+    "ground_pose_end_feet": [
+      1.808,
+      0.06
+    ]
+  },
+  "listen": {
+    "height_floor_min_px_and_tick": [
+      0.048,
+      12.5
+    ],
+    "end_floor_px": 0.06,
+    "feet_min_px_and_tick": [
+      0.048,
+      12.5
+    ],
+    "both_feet_high_px_and_tick": [
+      0.122,
+      14.5
+    ],
+    "toe_separating_axis_gap_px_and_tick": [
+      5.872,
+      24.0
+    ],
+    "ground_pose_end_feet": [
+      0.06,
+      0.06
+    ]
+  },
+  "action": {
+    "height_floor_min_px_and_tick": [
+      -0.024,
+      4.5
+    ],
+    "end_floor_px": 0.06,
+    "feet_min_px_and_tick": [
+      0.03,
+      13.5
+    ],
+    "both_feet_high_px_and_tick": [
+      2.345,
+      3.0
+    ],
+    "toe_separating_axis_gap_px_and_tick": [
+      5.838,
+      5.0
+    ],
+    "ground_pose_end_feet": [
+      0.06,
+      0.06
+    ]
+  },
+  "hurt": {
+    "height_floor_min_px_and_tick": [
+      -0.014,
+      1.5
+    ],
+    "end_floor_px": 0.06,
+    "feet_min_px_and_tick": [
+      -0.014,
+      1.5
+    ],
+    "both_feet_high_px_and_tick": [
+      0.06,
+      2.0
+    ],
+    "toe_separating_axis_gap_px_and_tick": [
+      8.08,
+      0.0
+    ],
+    "ground_pose_end_feet": [
+      0.06,
+      0.06
+    ]
+  },
+  "death": {
+    "height_floor_min_px_and_tick": [
+      0.038,
+      8.5
+    ],
+    "end_floor_px": 0.06,
+    "feet_min_px_and_tick": [
+      0.038,
+      8.5
+    ],
+    "both_feet_high_px_and_tick": [
+      1.026,
+      19.0
+    ],
+    "toe_separating_axis_gap_px_and_tick": [
+      8.08,
+      0.0
+    ],
+    "ground_pose_end_feet": [
+      1.026,
+      14.177
+    ]
+  },
+  "intended_hitbox_pixels": [
+    13.12,
+    55.2
+  ]
+}

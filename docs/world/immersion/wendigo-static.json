@@ -2,7 +2,7 @@
   "status": "offline resource only",
   "files": {
     "geo/wendigo.geo.json": "273103835889c58c145e100cf7bdade11e8b45547bc0b1c103b978a6aebccd60",
-    "animations/wendigo.animation.json": "8abab34a22f81246d743d28a25f51bd8312b190424e1efb8fa0dcb67a570f31c",
+    "animations/wendigo.animation.json": "ea17c9385845e1f98c95ff6980430111fd20ee341ae099998f90a6cf48c49934",
     "textures/entity/wendigo.png": "2967b454d5fa83b55d5293f61fbf36aa750a287d18877268d0867d129efda430",
     "sounds/wild/wendigo/branch.ogg": "e2afbbfa545744b4adfba71023297cf2db3f880aa227bfab9f9c91e44d643867",
     "sounds/wild/wendigo/breath.ogg": "39ca7ec14a231c0c3fc3aaaa678bd6b61f93575e1fad1d7651f7029a85428bbd",
