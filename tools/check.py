@@ -96,6 +96,15 @@ for key,model in entrances.items():
         for track in bone.values():
             assert min(map(float,track))==0 and max(map(float,track))==move['animation_length']
 print('PASS ten entrance skeletons, server durations and sound IDs')
+# The three #279 original-game ambience aliases intentionally reuse fixed
+# vanilla sound events so their distinct subtitles match the actual source.
+# No arbitrary alias, recursion, external asset, or unvalidated local stream is allowed.
+vanilla_ambience_aliases = {
+    'blood_ambience.empty_bell': 'minecraft:block.bell.resonate',
+    'blood_ambience.old_boards': 'minecraft:block.wooden_door.close',
+    'blood_ambience.blue_lantern': 'minecraft:block.respawn_anchor.ambient',
+}
+assert set(vanilla_ambience_aliases) <= sounds.keys()
 for lang in ('zh_cn','en_us'):
     items=json.loads((assets/f'lang/{lang}.json').read_bytes())
     assert all('arrival.riftstrata.'+response.lower() in items for _,response in shapes)
@@ -104,6 +113,10 @@ for lang in ('zh_cn','en_us'):
     for event, sound in sounds.items():
         assert isinstance(items[sound['subtitle']], str) and items[sound['subtitle']].strip(), event
         assert sound['sounds'], event
+        if event in vanilla_ambience_aliases:
+            assert sound['subtitle'] == 'subtitles.riftstrata.'+event
+            assert sound['sounds'] == [{'name':vanilla_ambience_aliases[event], 'type':'event'}], (event,sound)
+            continue
         for value in sound['sounds']:
             if isinstance(value,dict):
                 assert set(value)=={'name','stream'} and value['stream'] is True, (event,value)
