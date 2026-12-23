@@ -130,12 +130,13 @@ public final class RockShell extends PathfinderMob implements GeoEntity {
             return;
         }
         ++phaseAge;
-        if(tickCount%12==Math.floorMod(getId(),12)){
-            var diggers=level().getEntitiesOfClass(CragBurrower.class,getBoundingBox().inflate(7,3,7),e->e.isAlive());
-            diggers.sort(java.util.Comparator.comparingDouble(d->distanceToSqr(d)));
-            for(int i=0;i<Math.min(4,diggers.size());i++){
-                var signal=diggers.get(i).diggingSignal();
-                if(signal.isPresent()&&groundVibration(signal.get())){
+        if(level() instanceof ServerLevel vibrationWorld && tickCount%12==Math.floorMod(getId(),12)){
+            var diggers=new java.util.ArrayList<CragBurrower>(4);
+            vibrationWorld.getEntities(net.minecraft.world.level.entity.EntityTypeTest.forClass(CragBurrower.class),
+                    getBoundingBox().inflate(7,3,7),CragBurrower::isAlive,diggers,4);
+            for(var bug:diggers){
+                var signal=bug.diggingSurfaceSignal();
+                if(signal.isPresent()&&dev.riftstrata.world.underground.GroundVibration.connected(vibrationWorld,position(),signal.get(),7)){
                     vibrationUntil=tickCount+20;break;
                 }
             }
@@ -173,20 +174,6 @@ public final class RockShell extends PathfinderMob implements GeoEntity {
             if(phaseAge>=12)setPosture(ACTIVE);
         }
         if(pose!=ACTIVE)getNavigation().stop();
-    }
-    private boolean groundVibration(Vec3 at){
-        Vec3 delta=at.subtract(position());
-        if(delta.horizontalDistanceSqr()>49||Math.abs(delta.y)>3)return false;
-        // Solid-footing transmission checks only three loaded interpolated cells;
-        // gaps/fluids/other height levels cut vibration, no block/world scan.
-        for(int i=1;i<=3;i++){
-            Vec3 p=position().add(delta.scale(i/4D));
-            BlockPos floor=BlockPos.containing(p.x,p.y-.4,p.z);
-            if(!level().hasChunkAt(floor))return false;
-            if(!rock(level(),floor) && !(CragBurrower.diggable(level().getBlockState(floor))
-                    && level().getBlockState(floor).isFaceSturdy(level(),floor,Direction.UP)))return false;
-        }
-        return true;
     }
     private void setPosture(byte value){
         if(entityData.get(POSTURE)!=value){entityData.set(POSTURE,value);phaseAge=0;}

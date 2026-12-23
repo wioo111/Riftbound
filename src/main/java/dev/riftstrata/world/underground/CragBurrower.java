@@ -69,7 +69,8 @@ public final class CragBurrower extends Monster implements GeoEntity {
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
     private int nextRush,nextBurrowProbe;
     private boolean burrowActive,priorNoGravity,burrowGoalRunning,retreating;
-    private int softY,walkIndex,retreatIndex;
+    private int softY,walkIndex;
+    private long nextRetreatProbe;
     private Vec3 entry,lastSafe,signalAt;
     private long signalUntil,lastBurrowMoveTick=Long.MIN_VALUE;
     private LivingEntity digTarget;
@@ -98,6 +99,10 @@ public final class CragBurrower extends Monster implements GeoEntity {
         return phase==DIG||phase==EMERGE?Optional.of(signalAt):Optional.empty();
     }
 
+    /** The actual excavated column's surface; consumers must verify intervening support. */
+    public Optional<Vec3> diggingSurfaceSignal(){
+        return diggingSignal().map(p->new Vec3(p.x,softY+1D,p.z));
+    }
     @Override public boolean isInWall(){
         // Only suppress suffocation inside the exact verified soft layer; dynamic
         // hard placement, lava or unloaded space keeps ordinary vanilla behavior.
@@ -297,26 +302,32 @@ public final class CragBurrower extends Monster implements GeoEntity {
         signalAt=null;retreating=true;
         entityData.set(PHASE,EMERGE);
         if(entry==null){finishBurrow();return;}
+        long now=world.getGameTime();
+        if(now<nextRetreatProbe)return;
         Vec3 vertical=new Vec3(getX(),entry.y,getZ());
-        if(safeExit(world,vertical)){
+        if(visited.size()<24 && safeExit(world,vertical)){
             Vec3 delta=vertical.subtract(position());
             if(delta.lengthSqr()<1e-7){finishBurrow();return;}
             Vec3 next=position().add(delta.scale(Math.min(1,.20/delta.length())));
-            if(advance(world,next)&&position().distanceToSqr(vertical)<1e-7)finishBurrow();
-            return;
+            if(advance(world,next)){
+                visited.add(next);
+                if(position().distanceToSqr(vertical)<1e-7)finishBurrow();
+                return;
+            }
         }
-        // Return through recorded actual waypoints only; no unvalidated teleport.
-        while(retreatIndex>=0&&position().distanceToSqr(visited.get(retreatIndex))<1e-7)retreatIndex--;
-        if(retreatIndex>=0){
-            Vec3 previous=visited.get(retreatIndex);
-            if(advance(world,previous))retreatIndex--;
-        }else if(safeExit(world,entry)){
+        // Reverse the actual historical path, including a partially completed
+        // vertical escape, one still-valid swept step at a time.
+        if(visited.size()>1 && position().distanceToSqr(visited.get(visited.size()-1))<1e-7){
+            Vec3 previous=visited.get(visited.size()-2);
+            if(advance(world,previous)){visited.remove(visited.size()-1);return;}
+        }else if(visited.size()<=1 && safeExit(world,entry)){
             Vec3 delta=entry.subtract(position());
-            if(delta.lengthSqr()<1e-7)finishBurrow();
-            else if(delta.lengthSqr()<=.27*.27&&advance(world,entry))finishBurrow();
+            if(delta.lengthSqr()<1e-7){finishBurrow();return;}
+            if(delta.lengthSqr()<=.27*.27&&advance(world,entry)){finishBurrow();return;}
         }
-        // Exceptional dynamic obstruction: wait in neutral no-offense state for
-        // a genuinely clear local exit; no moving through it and no distant rescue.
+        // All local routes currently blocked: neutral, no offense, probe every
+        // six ticks rather than repeatedly evaluating the same collision.
+        nextRetreatProbe=now+6;
     }
     private void particles(ServerLevel world,boolean emerging){
         BlockPos floor=new BlockPos(Mth.floor(getX()),softY,Mth.floor(getZ()));
@@ -340,20 +351,19 @@ public final class CragBurrower extends Monster implements GeoEntity {
             entry=position();lastSafe=entry;softY=Mth.floor(entry.y-.08);
             priorNoGravity=isNoGravity();setNoGravity(true);getNavigation().stop();
             digTarget=getTarget();burrowActive=true;burrowGoalRunning=true;retreating=false;
-            visited.clear();visited.add(entry);walkIndex=0;retreatIndex=0;signalAt=null;
+            visited.clear();visited.add(entry);walkIndex=0;nextRetreatProbe=0;signalAt=null;
             entityData.set(PHASE,DIG);
         }
         @Override public void tick(){
             if(!(level() instanceof ServerLevel world))return;
             if(retreating||hurtTime>0||isInWater()||!targetStillVisible(world)){
-                if(!retreating)retreatIndex=visited.size()-1;
                 retreat(world);return;
             }
             if(walkIndex>=planned.size()){finishBurrow();return;}
             Vec3 next=planned.get(walkIndex),surface=new Vec3(next.x,entry.y,next.z);
             if(!safeSurface(world,surface)||!allowedSweep(world,bodyAt(next).minmax(bodyAt(surface)),softY,true)
                     ||!advance(world,next)){
-                retreatIndex=visited.size()-1;retreat(world);return;
+                retreat(world);return;
             }
             visited.add(next);lastSafe=surface;walkIndex++;
             boolean emerging=walkIndex>14;
@@ -367,37 +377,55 @@ public final class CragBurrower extends Monster implements GeoEntity {
         @Override public void stop(){
             burrowGoalRunning=false;signalAt=null;
             if(burrowActive&&level() instanceof ServerLevel world){
-                if(!retreating)retreatIndex=visited.size()-1;
                 retreat(world);
             }
         }
     }
+    private static boolean finite(Vec3 p){
+        return Double.isFinite(p.x)&&Double.isFinite(p.y)&&Double.isFinite(p.z);
+    }
     @Override public void addAdditionalSaveData(CompoundTag tag){
         super.addAdditionalSaveData(tag);
-        if(burrowActive&&lastSafe!=null&&level() instanceof ServerLevel world){
-            // Save in the same verified chunk at the nearest previously proven
-            // surface exit. Never persist temporary no-gravity or active attack.
+        if(burrowActive&&entry!=null&&finite(entry)&&visited.size()<=24){
+            // Persist the actual authoritative position, not a synthetic safe
+            // exit. Only cold retreat may move it, after fresh live checks.
             tag.putBoolean("NoGravity",priorNoGravity);
-            if(safeExit(world,lastSafe)&&position().distanceToSqr(lastSafe)<=1.1)tag.put("Pos",newDoubleList(lastSafe.x,lastSafe.y,lastSafe.z));
-            else {
-                tag.put("CragBurrowReturn",newDoubleList(entry.x,entry.y,entry.z));
-                tag.putInt("CragBurrowLayer",softY);
-            }
+            tag.put("CragBurrowReturn",newDoubleList(entry.x,entry.y,entry.z));
+            tag.putInt("CragBurrowLayer",softY);
+            var trail=new net.minecraft.nbt.ListTag();
+            for(Vec3 point:visited)trail.add(newDoubleList(point.x,point.y,point.z));
+            tag.put("CragBurrowTrail",trail);
         }
     }
     @Override public void readAdditionalSaveData(CompoundTag tag){
         super.readAdditionalSaveData(tag);
-        if(tag.contains("CragBurrowReturn",Tag.TAG_LIST)){
-            var list=tag.getList("CragBurrowReturn",Tag.TAG_DOUBLE);
-            if(list.size()==3){
-                Vec3 saved=new Vec3(list.getDouble(0),list.getDouble(1),list.getDouble(2));
-                if(saved.distanceToSqr(position())<=16&&sameChunk(saved,position())){
-                    entry=saved;lastSafe=saved;softY=tag.getInt("CragBurrowLayer");
-                    priorNoGravity=isNoGravity();setNoGravity(true);burrowActive=true;retreating=true;
-                    retreatIndex=-1;entityData.set(PHASE,EMERGE);
-                }
+        if(!tag.contains("CragBurrowReturn",Tag.TAG_LIST))return;
+        var list=tag.getList("CragBurrowReturn",Tag.TAG_DOUBLE);
+        if(list.size()!=3)return;
+        Vec3 saved=new Vec3(list.getDouble(0),list.getDouble(1),list.getDouble(2));
+        int layer=tag.getInt("CragBurrowLayer");
+        if(!finite(saved)||!finite(position())||saved.distanceToSqr(position())>9
+                ||!sameChunk(saved,position())||Math.abs(saved.y-(layer+1D))>.06)return;
+        var route=tag.getList("CragBurrowTrail",Tag.TAG_LIST);
+        ArrayList<Vec3> restored=new ArrayList<>();
+        boolean valid=!route.isEmpty()&&route.size()<=24;
+        Vec3 prev=null;
+        for(int i=0;valid&&i<route.size();i++){
+            var point=route.getList(i);
+            if(point.size()!=3){valid=false;break;}
+            Vec3 at=new Vec3(point.getDouble(0),point.getDouble(1),point.getDouble(2));
+            if(!finite(at)||!sameChunk(saved,at)||at.subtract(saved).horizontalDistanceSqr()>6.25
+                    ||at.y<saved.y-.77||at.y>saved.y+.01
+                    ||(prev==null?at.distanceToSqr(saved)>1e-7:at.distanceToSqr(prev)>.27*.27)){
+                valid=false;break;
             }
+            restored.add(at);prev=at;
         }
+        valid=valid&&prev!=null&&prev.distanceToSqr(position())<=1e-7;
+        entry=saved;lastSafe=saved;softY=layer;priorNoGravity=isNoGravity();
+        visited.clear();if(valid)visited.addAll(restored);
+        setNoGravity(true);burrowActive=true;retreating=true;nextRetreatProbe=0;
+        entityData.set(PHASE,EMERGE);
     }
 
     private final class AmbushGoal extends Goal {

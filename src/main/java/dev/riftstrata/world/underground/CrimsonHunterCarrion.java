@@ -12,6 +12,7 @@ import net.minecraftforge.fml.common.Mod;
 /** Read the original vanilla drop event, never change the drops or grant items. */
 @Mod.EventBusSubscriber(modid="riftstrata")
 public final class CrimsonHunterCarrion {
+    private static final String PROOF="RiftstrataHunterCarrion";
     private CrimsonHunterCarrion(){}
     @SubscribeEvent(priority=EventPriority.LOWEST)
     public static void actualDrops(LivingDropsEvent event){
@@ -21,17 +22,28 @@ public final class CrimsonHunterCarrion {
                 ||event.getEntity().getType()!=net.minecraft.world.entity.EntityType.ZOMBIE)return;
         for(ItemEntity item:event.getDrops()){
             if(!item.getItem().is(Items.ROTTEN_FLESH)||!unowned(item))continue;
-            hunter.rememberActualCarrion(item,level.getGameTime());
-            // The actual drop event supplies the ItemEntity UUID; no fabricated claim.
+            // Store short-lived source identity on the original existing item,
+            // not on a second copied stack or a hunter that could leave the area.
+            CompoundTag proof=new CompoundTag();
+            proof.putUUID("Hunter",hunter.getUUID());proof.putUUID("Item",item.getUUID());
+            proof.putInt("Count",item.getItem().getCount());proof.putLong("Until",level.getGameTime()+200);
+            proof.putDouble("X",item.getX());proof.putDouble("Y",item.getY());proof.putDouble("Z",item.getZ());
+            item.getPersistentData().put(PROOF,proof);
             break;
         }
     }
-    @SubscribeEvent(priority=EventPriority.HIGHEST)
-    public static void pickup(net.minecraftforge.event.entity.player.EntityItemPickupEvent event){
-        ItemEntity item=event.getItem();
-        if(!(item.level() instanceof ServerLevel level))return;
-        for(var hunter:level.getEntitiesOfClass(CrimsonHunter.class,item.getBoundingBox().inflate(14,5,14),
-            CrimsonHunter::isAlive))hunter.invalidateCarrion(item.getUUID());
+    static boolean marked(ItemEntity item){return item.getPersistentData().contains(PROOF,net.minecraft.nbt.Tag.TAG_COMPOUND);}
+    static CompoundTag validProof(ItemEntity item,ServerLevel level){
+        if(!marked(item))return null;
+        CompoundTag proof=item.getPersistentData().getCompound(PROOF);
+        var origin=new net.minecraft.world.phys.Vec3(proof.getDouble("X"),proof.getDouble("Y"),proof.getDouble("Z"));
+        if(!proof.hasUUID("Hunter")||!proof.hasUUID("Item")||!proof.getUUID("Item").equals(item.getUUID())
+                ||!item.isAlive()||!item.getItem().is(Items.ROTTEN_FLESH)||!unowned(item)
+                ||item.getItem().getCount()!=proof.getInt("Count")||level.getGameTime()>=proof.getLong("Until")
+                ||proof.getLong("Until")>level.getGameTime()+200||item.position().distanceToSqr(origin)>9){
+            item.getPersistentData().remove(PROOF);return null;
+        }
+        return proof;
     }
     static boolean unowned(ItemEntity item){
         CompoundTag tag=item.saveWithoutId(new CompoundTag());

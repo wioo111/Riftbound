@@ -106,24 +106,25 @@ public final class CorpseDog extends WildMonster {
     public static void observeNaturalDrops(LivingDropsEvent e){
         var victim=e.getEntity();var cause=e.getSource().getEntity();
         if(e.isCanceled()||!(victim.level() instanceof ServerLevel server)||victim instanceof Player
-            ||victim instanceof OwnableEntity||e.isRecentlyHit()||cause instanceof Player||cause instanceof OwnableEntity
-            ||cause instanceof CrimsonHunter)return; // Shared hunter clue is observation-only, never generic food.
+            ||victim instanceof OwnableEntity||e.isRecentlyHit()||!(cause instanceof Mob)
+            ||cause instanceof Player||cause instanceof OwnableEntity||cause instanceof CrimsonHunter)return; // Shared hunter clue is observation-only, never generic food.
         if(server.getEntitiesOfClass(CorpseDog.class,victim.getBoundingBox().inflate(8,3,8),
             d->d.isAlive()&&d.distanceToSqr(victim)<=64).isEmpty())return;
         for(ItemEntity item:e.getDrops()){
             if(!cheap(item.getItem())||!unowned(item))continue;
             var proof=new CompoundTag();
             proof.putString("Id",ForgeRegistries.ITEMS.getKey(item.getItem().getItem()).toString());
-            proof.putInt("Count",item.getItem().getCount());proof.putLong("Until",server.getGameTime()+140);
+            proof.putUUID("Item",item.getUUID());proof.putInt("Count",item.getItem().getCount());proof.putLong("Until",server.getGameTime()+140);
             item.getPersistentData().put(NATURAL_MORSEL,proof);
         }
     }
     @SubscribeEvent(priority=EventPriority.HIGHEST)
-    public static void playerPickup(EntityItemPickupEvent e){e.getItem().getPersistentData().remove(NATURAL_MORSEL);}
+    public static void playerPickup(EntityItemPickupEvent e){if(!e.isCanceled())e.getItem().getPersistentData().remove(NATURAL_MORSEL);}
     private boolean admissible(ItemEntity item,ServerLevel world){
         if(!item.getPersistentData().contains(NATURAL_MORSEL,Tag.TAG_COMPOUND))return false;
         var tag=item.getPersistentData().getCompound(NATURAL_MORSEL);
         if(!item.isAlive()||!cheap(item.getItem())||!unowned(item)
+            ||!tag.hasUUID("Item")||!tag.getUUID("Item").equals(item.getUUID())
             ||tag.getInt("Count")!=item.getItem().getCount()||tag.getLong("Until")<world.getGameTime()
             ||!tag.getString("Id").equals(ForgeRegistries.ITEMS.getKey(item.getItem().getItem()).toString())){
             item.getPersistentData().remove(NATURAL_MORSEL);return false;
@@ -339,11 +340,11 @@ public final class CorpseDog extends WildMonster {
         private boolean reach(LivingEntity p){float w=getBbWidth()*2;return distanceToSqr(p)<=w*w+p.getBbWidth();}
         @Override public void tick(){
             var target=getTarget();
-            if(recovery>0){if(--recovery==0)entityData.set(POSE,NORMAL);return;}
+            if(recovery>0){if(--recovery>0)return;entityData.set(POSE,NORMAL);}
             if(windup>0){
                 if(--windup==0){
                     if(target==committed&&visiblePlayer(target)&&reach(target))doHurtTarget(target);
-                    cue("action",.58F);entityData.set(POSE,BITE);committed=null;recovery=20;
+                    cue("action",.58F);entityData.set(POSE,BITE);committed=null;recovery=12;
                 }return;
             }
             if(!visiblePlayer(target))return;

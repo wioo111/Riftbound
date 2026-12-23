@@ -140,7 +140,10 @@ public final class AshFeatherHunter extends WildMonster {
             if(!clear){
                 // Never follow a hidden player's current coordinates. Only brief, bounded
                 // approach to the already visible last point, with native navigation.
-                if(lastSeen!=null && now-lastSeenAt<=40 && now>=nextApproach){
+                if(target instanceof Player p && validPlayer(p) && distanceToSqr(p)<=256 && hasLineOfSight(p)){
+                    lastSeen=p.getEyePosition();lastSeenAt=now;
+                    if(now>=nextApproach){nextApproach=now+10;followLoaded(server,p.blockPosition(),.95,16);}
+                }else if(lastSeen!=null && now-lastSeenAt<=40 && now>=nextApproach){
                     nextApproach=now+10;
                     BlockPos p=BlockPos.containing(lastSeen.x,lastSeen.y-1.5,lastSeen.z);
                     followLoaded(server,p,.95,16);

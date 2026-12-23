@@ -158,6 +158,10 @@ final class WatchmanRoute extends Goal {
                 if(!path(level,chosen.stand,.79))chosen=null;
             }
         }else{
+            if(mob.distanceToSqr(Vec3.atBottomCenterOf(chosen.stand))>.90){
+                mob.routePose(0);mob.getNavigation().stop();
+                chosen=null;nextLamp=chosenIndex;attemptAt=0;return;
+            }
             lookAtLamp();
             if(phase==1 && now>=deadline){
                 phase=2;mob.routePose(2);deadline=now+58;attemptAt=now+7;
