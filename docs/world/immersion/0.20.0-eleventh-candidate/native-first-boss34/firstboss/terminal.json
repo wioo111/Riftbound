@@ -1,0 +1,12 @@
+{
+  "runtime": "/tmp/rift34-firstboss/runtime-20261223-141321",
+  "exit": 0,
+  "rawSHA": "2dab7be758c3a4ad805cfd4102520c660f2ac4ae63b652a4019a754a5e33a4c4",
+  "productionSHA": "a1ff7a0eaf2906b98ae41c277d770f479d1e3767b1a73c3049c6ae6d9a89271a",
+  "fixtureSHA": "e7e2a35b2f8227c62e8f3e698b7f0a33793114edb1ceff7c225b83705d41950d",
+  "originalMotherTree": [
+    287,
+    "7c7c6889c086001eafa10db38e58c74697a997093358286ec3235d4b1b00efd6"
+  ],
+  "originalMotherUnchanged": true
+}

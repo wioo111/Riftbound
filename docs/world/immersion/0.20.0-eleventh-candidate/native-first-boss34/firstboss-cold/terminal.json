@@ -1,0 +1,12 @@
+{
+  "runtime": "/tmp/rift34-firstboss-cold/runtime-20261223-141924",
+  "exit": 0,
+  "rawSHA": "e4677ad76d5552ca75f9a701fd2224366158fba01e51169a8f2ff2df58b527b8",
+  "productionSHA": "a1ff7a0eaf2906b98ae41c277d770f479d1e3767b1a73c3049c6ae6d9a89271a",
+  "fixtureSHA": "d5f6dd7e2930190941f3585e18412d8e4be8c0460a11e89f6075e5c4d74123ad",
+  "originalMotherTree": [
+    298,
+    "9d76bf1b53f5fd7732e3b651d31b3a2000ec38e0f2032ce65a69682251a6af82"
+  ],
+  "originalMotherUnchanged": true
+}

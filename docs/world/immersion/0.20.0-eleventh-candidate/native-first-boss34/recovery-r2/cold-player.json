@@ -1,0 +1,45 @@
+{
+  "Pos": [
+    87.5,
+    100.0,
+    119.5
+  ],
+  "UUID": [
+    -1111401716,
+    -112773515,
+    -2129113568,
+    11083110
+  ],
+  "Inventory": [
+    {
+      "Slot": 0,
+      "id": "minecraft:iron_pickaxe",
+      "Count": 1,
+      "tag": {
+        "Damage": 0
+      }
+    },
+    {
+      "Slot": 1,
+      "id": "minecraft:stone_sword",
+      "Count": 1,
+      "tag": {
+        "Damage": 0
+      }
+    },
+    {
+      "Slot": 2,
+      "id": "minecraft:shield",
+      "Count": 1,
+      "tag": {
+        "Damage": 0
+      }
+    }
+  ],
+  "Health": 20.0,
+  "foodLevel": 20,
+  "playerGameType": 0,
+  "XpTotal": 0,
+  "forward_stands": 91,
+  "return_stands": 92
+}

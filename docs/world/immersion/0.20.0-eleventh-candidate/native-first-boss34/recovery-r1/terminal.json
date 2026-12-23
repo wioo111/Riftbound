@@ -1,0 +1,12 @@
+{
+  "runtime": "/tmp/rift34-recovery/runtime-20261223-141152",
+  "exit": 0,
+  "rawSHA": "312c2ba0ebd89938d1bbb77fd7a482745c9ee1f77a1717ae11279a049fb7bed3",
+  "productionSHA": "a1ff7a0eaf2906b98ae41c277d770f479d1e3767b1a73c3049c6ae6d9a89271a",
+  "fixtureSHA": "81023b0e317c4b653d4f7d5d8fd949f9107d5653890711036944af2717bb7df7",
+  "originalMotherTree": [
+    31,
+    "ae3e30337148547fa921e0430cd8f5fb895dbe49f66df063cd2a44f768ded5ff"
+  ],
+  "originalMotherUnchanged": true
+}

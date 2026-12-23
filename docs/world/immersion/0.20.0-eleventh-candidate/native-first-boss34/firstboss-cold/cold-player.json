@@ -1,0 +1,133 @@
+{
+  "Pos": [
+    -277.5080367118119,
+    -41.0,
+    1321.5426563159208
+  ],
+  "UUID": [
+    873608192,
+    16384,
+    -2147483648,
+    83
+  ],
+  "Inventory": [
+    {
+      "Slot": 0,
+      "id": "riftstrata:pattern_veins",
+      "Count": 1
+    },
+    {
+      "Slot": 1,
+      "id": "minecraft:bow",
+      "Count": 1,
+      "tag": {
+        "Damage": 44
+      }
+    },
+    {
+      "Slot": 2,
+      "id": "minecraft:iron_sword",
+      "Count": 1,
+      "tag": {
+        "Damage": 0
+      }
+    },
+    {
+      "Slot": 3,
+      "id": "minecraft:golden_apple",
+      "Count": 8
+    },
+    {
+      "Slot": 4,
+      "id": "riftstrata:neural_tissue",
+      "Count": 2
+    },
+    {
+      "Slot": 7,
+      "id": "riftstrata:amethyst_staff",
+      "Count": 1,
+      "tag": {
+        "Damage": 1
+      }
+    },
+    {
+      "Slot": 8,
+      "id": "riftstrata:misdirection_focus",
+      "Count": 1,
+      "tag": {
+        "Damage": 1
+      }
+    },
+    {
+      "Slot": 9,
+      "id": "minecraft:arrow",
+      "Count": 24
+    },
+    {
+      "Slot": 10,
+      "id": "minecraft:arrow",
+      "Count": 64
+    },
+    {
+      "Slot": 11,
+      "id": "minecraft:arrow",
+      "Count": 64
+    },
+    {
+      "Slot": 12,
+      "id": "minecraft:arrow",
+      "Count": 64
+    },
+    {
+      "Slot": 100,
+      "id": "minecraft:iron_boots",
+      "Count": 1,
+      "tag": {
+        "Damage": 5
+      }
+    },
+    {
+      "Slot": 101,
+      "id": "minecraft:iron_leggings",
+      "Count": 1,
+      "tag": {
+        "Damage": 5
+      }
+    },
+    {
+      "Slot": 102,
+      "id": "minecraft:iron_chestplate",
+      "Count": 1,
+      "tag": {
+        "Damage": 5
+      }
+    },
+    {
+      "Slot": 103,
+      "id": "minecraft:iron_helmet",
+      "Count": 1,
+      "tag": {
+        "Damage": 5
+      }
+    },
+    {
+      "Slot": -106,
+      "id": "minecraft:shield",
+      "Count": 1,
+      "tag": {
+        "Damage": 0
+      }
+    }
+  ],
+  "Health": 14.760001182556152,
+  "foodLevel": 17,
+  "playerGameType": 0,
+  "XpTotal": 65,
+  "ForgeCaps": {
+    "riftstrata:player_progression": {
+      "currentMana": 12.0,
+      "lifeCrystals": 0,
+      "manaCrystals": 0
+    }
+  }
+}
