@@ -1,0 +1,41 @@
+{
+  "pos": [
+    5610.5,
+    79.0,
+    782.5
+  ],
+  "hp": 18.493331909179688,
+  "structure": {
+    "references": 0,
+    "ChunkZ": 50,
+    "id": "riftstrata:wild_badlands_settlement",
+    "Children": [
+      {
+        "BB": [
+          5574,
+          72,
+          766,
+          5616,
+          89,
+          800
+        ],
+        "PosZ": 800,
+        "PosX": 5616,
+        "pool_element": {
+          "location": "riftstrata:wild_badlands/settlement_a",
+          "processors": "minecraft:empty",
+          "projection": "rigid",
+          "element_type": "minecraft:single_pool_element"
+        },
+        "PosY": 72,
+        "rotation": "CLOCKWISE_180",
+        "id": "minecraft:jigsaw",
+        "GD": 0,
+        "O": -1,
+        "ground_level_delta": 1,
+        "junctions": []
+      }
+    ],
+    "ChunkX": 351
+  }
+}
