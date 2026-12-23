@@ -1,0 +1,303 @@
+2026-12-22 20:24:28,710 main WARN Advanced terminal features are not available in this environment
+[20:24:28] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeserver, --fml.forgeVersion, 47.3.0, --fml.mcVersion, 1.20.1, --fml.forgeGroup, net.minecraftforge, --fml.mcpVersion, 20230612.114412, nogui]
+[20:24:29] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher 10.0.9+10.0.9+main.dcd20f30 starting: java version 17.0.21.1 by Eclipse Adoptium; OS Linux arch amd64 version 6.18.64
+[20:24:29] [main/WARN] [ne.mi.fm.lo.FMLConfig/CORE]: Configuration file /workspace/scratch/8b668d397669/qa-wildlife-20261223/drowner-shore-fix/runtime-20261222-202422/config/fml.toml is not correct. Correcting
+[20:24:29] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowSkipGLVersions] was corrected from null to []
+[20:24:29] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowSquir] was corrected from null to false
+[20:24:29] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowShowCPU] was corrected from null to false
+[20:24:29] [main/INFO] [ne.mi.fm.lo.ImmediateWindowHandler/]: ImmediateWindowProvider not loading because launch target is forgeserver
+[20:24:29] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.5 Source=union:/workspace/scratch/8b668d397669/qa-wildlife-20261223/drowner-shore-fix/runtime-20261222-202422/libraries/org/spongepowered/mixin/0.8.5/mixin-0.8.5.jar%2365!/ Service=ModLauncher Env=SERVER
+[20:24:29] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /workspace/scratch/8b668d397669/qa-wildlife-20261223/drowner-shore-fix/runtime-20261222-202422/libraries/net/minecraftforge/fmlcore/1.20.1-47.3.0/fmlcore-1.20.1-47.3.0.jar is missing mods.toml file
+[20:24:29] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /workspace/scratch/8b668d397669/qa-wildlife-20261223/drowner-shore-fix/runtime-20261222-202422/libraries/net/minecraftforge/javafmllanguage/1.20.1-47.3.0/javafmllanguage-1.20.1-47.3.0.jar is missing mods.toml file
+[20:24:29] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /workspace/scratch/8b668d397669/qa-wildlife-20261223/drowner-shore-fix/runtime-20261222-202422/libraries/net/minecraftforge/lowcodelanguage/1.20.1-47.3.0/lowcodelanguage-1.20.1-47.3.0.jar is missing mods.toml file
+[20:24:29] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /workspace/scratch/8b668d397669/qa-wildlife-20261223/drowner-shore-fix/runtime-20261222-202422/libraries/net/minecraftforge/mclanguage/1.20.1-47.3.0/mclanguage-1.20.1-47.3.0.jar is missing mods.toml file
+[20:24:30] [main/INFO] [ne.mi.fm.lo.mo.JarInJarDependencyLocator/]: Found 2 dependencies adding them to mods collection
+[20:24:32] [main/INFO] [mixin/]: Compatibility level set to JAVA_17
+[20:24:32] [main/INFO] [cp.mo.mo.LaunchServiceHandler/MODLAUNCHER]: Launching target 'forgeserver' with arguments [nogui]
+[20:24:48] [modloading-worker-0/INFO] [ne.mi.co.ForgeMod/FORGEMOD]: Forge mod loading, version 47.3.0, for MC 1.20.1 with MCP 20230612.114412
+[20:24:48] [modloading-worker-0/INFO] [ne.mi.co.MinecraftForge/FORGE]: MinecraftForge v47.3.0 Initialized
+[20:24:52] [Forge Version Check/INFO] [ne.mi.fm.VersionChecker/]: [forge] Starting version check at https://files.minecraftforge.net/net/minecraftforge/forge/promotions_slim.json
+[20:24:52] [Forge Version Check/WARN] [ne.mi.fm.VersionChecker/]: Failed to process update information
+java.net.ConnectException: null
+	at jdk.internal.net.http.HttpClientImpl.send(HttpClientImpl.java:900) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientFacade.send(HttpClientFacade.java:133) ~[java.net.http:?] {}
+	at net.minecraftforge.fml.VersionChecker$1.openUrlString(VersionChecker.java:139) ~[fmlcore-1.20.1-47.3.0.jar%23106!/:?] {}
+	at net.minecraftforge.fml.VersionChecker$1.process(VersionChecker.java:177) ~[fmlcore-1.20.1-47.3.0.jar%23106!/:?] {}
+	at java.lang.Iterable.forEach(Iterable.java:75) ~[?:?] {}
+	at net.minecraftforge.fml.VersionChecker$1.run(VersionChecker.java:114) ~[fmlcore-1.20.1-47.3.0.jar%23106!/:?] {}
+Caused by: java.net.ConnectException
+	at jdk.internal.net.http.common.Utils.toConnectException(Utils.java:1107) ~[java.net.http:?] {}
+	at jdk.internal.net.http.PlainHttpConnection.connectAsync(PlainHttpConnection.java:203) ~[java.net.http:?] {}
+	at jdk.internal.net.http.AsyncSSLConnection.connectAsync(AsyncSSLConnection.java:56) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Http2Connection.createAsync(Http2Connection.java:450) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Http2ClientImpl.getConnectionFor(Http2ClientImpl.java:133) ~[java.net.http:?] {}
+	at jdk.internal.net.http.ExchangeImpl.get(ExchangeImpl.java:98) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.establishExchange(Exchange.java:374) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsyncImpl0(Exchange.java:567) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsyncImpl(Exchange.java:411) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsync(Exchange.java:403) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsyncImpl(MultiExchange.java:431) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.lambda$responseAsyncImpl$7(MultiExchange.java:473) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture.uniHandle(CompletableFuture.java:934) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.uniHandleStage(CompletableFuture.java:950) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.handle(CompletableFuture.java:2340) ~[?:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsyncImpl(MultiExchange.java:463) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.lambda$responseAsync0$2(MultiExchange.java:351) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture$UniCompose.tryFire(CompletableFuture.java:1150) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.postComplete(CompletableFuture.java:510) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1773) ~[?:?] {}
+	at jdk.internal.net.http.HttpClientImpl$DelegatingExecutor.execute(HttpClientImpl.java:174) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture.completeAsync(CompletableFuture.java:2673) ~[?:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsync(MultiExchange.java:304) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientImpl.sendAsync(HttpClientImpl.java:991) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientImpl.send(HttpClientImpl.java:878) ~[java.net.http:?] {}
+	... 5 more
+Caused by: java.nio.channels.UnresolvedAddressException
+	at sun.nio.ch.Net.checkAddress(Net.java:159) ~[?:?] {}
+	at sun.nio.ch.Net.checkAddress(Net.java:167) ~[?:?] {}
+	at sun.nio.ch.SocketChannelImpl.checkRemote(SocketChannelImpl.java:816) ~[?:?] {}
+	at sun.nio.ch.SocketChannelImpl.connect(SocketChannelImpl.java:839) ~[?:?] {}
+	at jdk.internal.net.http.PlainHttpConnection.lambda$connectAsync$0(PlainHttpConnection.java:187) ~[java.net.http:?] {}
+	at java.security.AccessController.doPrivileged(AccessController.java:569) ~[?:?] {}
+	at jdk.internal.net.http.PlainHttpConnection.connectAsync(PlainHttpConnection.java:189) ~[java.net.http:?] {}
+	at jdk.internal.net.http.AsyncSSLConnection.connectAsync(AsyncSSLConnection.java:56) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Http2Connection.createAsync(Http2Connection.java:450) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Http2ClientImpl.getConnectionFor(Http2ClientImpl.java:133) ~[java.net.http:?] {}
+	at jdk.internal.net.http.ExchangeImpl.get(ExchangeImpl.java:98) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.establishExchange(Exchange.java:374) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsyncImpl0(Exchange.java:567) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsyncImpl(Exchange.java:411) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsync(Exchange.java:403) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsyncImpl(MultiExchange.java:431) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.lambda$responseAsyncImpl$7(MultiExchange.java:473) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture.uniHandle(CompletableFuture.java:934) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.uniHandleStage(CompletableFuture.java:950) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.handle(CompletableFuture.java:2340) ~[?:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsyncImpl(MultiExchange.java:463) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.lambda$responseAsync0$2(MultiExchange.java:351) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture$UniCompose.tryFire(CompletableFuture.java:1150) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.postComplete(CompletableFuture.java:510) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1773) ~[?:?] {}
+	at jdk.internal.net.http.HttpClientImpl$DelegatingExecutor.execute(HttpClientImpl.java:174) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture.completeAsync(CompletableFuture.java:2673) ~[?:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsync(MultiExchange.java:304) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientImpl.sendAsync(HttpClientImpl.java:991) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientImpl.send(HttpClientImpl.java:878) ~[java.net.http:?] {}
+	... 5 more
+[20:25:00] [main/INFO] [mojang/YggdrasilAuthenticationService]: Environment: authHost='https://authserver.mojang.com', accountsHost='https://api.mojang.com', sessionHost='https://sessionserver.mojang.com', servicesHost='https://api.minecraftservices.com', name='PROD'
+[20:25:00] [Yggdrasil Key Fetcher/ERROR] [mojang/YggdrasilServicesKeyInfo]: Failed to request yggdrasil public key
+com.mojang.authlib.exceptions.AuthenticationUnavailableException: Cannot contact authentication server
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:119) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:91) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilServicesKeyInfo.fetch(YggdrasilServicesKeyInfo.java:94) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilServicesKeyInfo.lambda$get$1(YggdrasilServicesKeyInfo.java:81) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:539) ~[?:?] {}
+	at java.util.concurrent.FutureTask.runAndReset(FutureTask.java:305) ~[?:?] {}
+	at java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:305) ~[?:?] {}
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136) ~[?:?] {}
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635) ~[?:?] {}
+	at java.lang.Thread.run(Thread.java:840) ~[?:?] {}
+Caused by: java.net.UnknownHostException: api.minecraftservices.com
+	at sun.nio.ch.NioSocketImpl.connect(NioSocketImpl.java:572) ~[?:?] {}
+	at java.net.SocksSocketImpl.connect(SocksSocketImpl.java:351) ~[?:?] {}
+	at java.net.Socket.connect(Socket.java:633) ~[?:?] {}
+	at sun.security.ssl.SSLSocketImpl.connect(SSLSocketImpl.java:304) ~[?:?] {}
+	at sun.net.NetworkClient.doConnect(NetworkClient.java:178) ~[?:?] {}
+	at sun.net.www.http.HttpClient.openServer(HttpClient.java:541) ~[?:?] {}
+	at sun.net.www.http.HttpClient.openServer(HttpClient.java:646) ~[?:?] {}
+	at sun.net.www.protocol.https.HttpsClient.<init>(HttpsClient.java:267) ~[?:?] {}
+	at sun.net.www.protocol.https.HttpsClient.New(HttpsClient.java:381) ~[?:?] {}
+	at sun.net.www.protocol.https.AbstractDelegateHttpsURLConnection.getNewHttpClient(AbstractDelegateHttpsURLConnection.java:196) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.plainConnect0(HttpURLConnection.java:1310) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.plainConnect(HttpURLConnection.java:1151) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.connect(HttpURLConnection.java:1080) ~[?:?] {}
+	at sun.net.www.protocol.https.AbstractDelegateHttpsURLConnection.connect(AbstractDelegateHttpsURLConnection.java:181) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.getInputStream0(HttpURLConnection.java:1719) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.getInputStream(HttpURLConnection.java:1644) ~[?:?] {}
+	at sun.net.www.protocol.https.HttpsURLConnectionImpl.getInputStream(HttpsURLConnectionImpl.java:224) ~[?:?] {}
+	at com.mojang.authlib.HttpAuthenticationService.performGetRequest(HttpAuthenticationService.java:140) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:96) ~[authlib-4.0.43.jar%2375!/:?] {}
+	... 9 more
+[20:25:03] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/workspace/scratch/8b668d397669/qa-wildlife-20261223/drowner-shore-fix/runtime-20261222-202422/libraries/net/minecraft/server/1.20.1-20230612.114412/server-1.20.1-20230612.114412-srg.jar%23105!/assets/.mcassetsroot' uses unexpected schema
+[20:25:03] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/workspace/scratch/8b668d397669/qa-wildlife-20261223/drowner-shore-fix/runtime-20261222-202422/libraries/net/minecraft/server/1.20.1-20230612.114412/server-1.20.1-20230612.114412-srg.jar%23105!/data/.mcassetsroot' uses unexpected schema
+[20:25:03] [main/WARN] [minecraft/Pack]: Missing metadata in pack mod:riftwild275qa
+[20:25:03] [main/WARN] [minecraft/MinecraftServer]: Missing data pack mod:riftwild275qa
+[20:25:06] [main/INFO] [minecraft/RecipeManager]: Loaded 7 recipes
+[20:25:06] [main/INFO] [minecraft/AdvancementList]: Loaded 1421 advancements
+[20:25:06] [Server thread/INFO] [minecraft/DedicatedServer]: Starting minecraft server version 1.20.1
+[20:25:06] [Server thread/INFO] [minecraft/DedicatedServer]: Loading properties
+[20:25:06] [Server thread/INFO] [minecraft/DedicatedServer]: Default game type: SURVIVAL
+[20:25:06] [Server thread/INFO] [minecraft/MinecraftServer]: Generating keypair
+[20:25:07] [Server thread/INFO] [minecraft/DedicatedServer]: Starting Minecraft server on 127.0.0.1:25785
+[20:25:07] [Server thread/INFO] [minecraft/ServerConnectionListener]: Using epoll channel type
+[20:25:07] [Server thread/WARN] [io.ne.ut.in.MacAddressUtil/]: Failed to find a usable hardware address from the network interfaces; using random bytes: 1a:2e:d2:a7:e9:01:2d:5f
+[20:25:07] [Server thread/WARN] [minecraft/DedicatedServer]: **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[20:25:07] [Server thread/WARN] [minecraft/DedicatedServer]: The server will make no attempt to authenticate usernames. Beware.
+[20:25:07] [Server thread/WARN] [minecraft/DedicatedServer]: While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
+[20:25:07] [Server thread/WARN] [minecraft/DedicatedServer]: To change this, set "online-mode" to "true" in the server.properties file.
+[20:25:07] [Server thread/INFO] [de.ri.wo.LocalUndergroundBiomes/]: Riftstrata local underground biome scope attached to vanilla Overworld
+[20:25:07] [Server thread/INFO] [minecraft/DedicatedServer]: Preparing level "Wild275Synthetic"
+[20:25:22] [Server thread/INFO] [minecraft/MinecraftServer]: Preparing start region for dimension minecraft:overworld
+[20:25:37] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:25:37] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:25:37] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:25:37] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:25:37] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:25:37] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:25:37] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:25:37] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:25:37] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:25:37] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:25:37] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:25:37] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:25:37] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:25:37] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:25:37] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:25:37] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:25:37] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:25:37] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:25:37] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:25:37] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:25:37] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:25:37] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:25:37] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:25:37] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:25:37] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:25:37] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:25:37] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:25:37] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:25:37] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:25:37] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:25:37] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:25:38] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:25:38] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:25:39] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:25:39] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:25:44] [Server thread/INFO] [minecraft/LoggerChunkProgressListener]: Time elapsed: 21765 ms
+[20:25:44] [Server thread/INFO] [minecraft/DedicatedServer]: Done (37.254s)! For help, type "help"
+[20:25:44] [LanServerPinger #1/WARN] [minecraft/LanServerPinger]: LanServerPinger: Network is unreachable
+[20:25:45] [Server thread/INFO] [ne.mi.se.pe.PermissionAPI/]: Successfully initialized permission handler forge:default_handler
+[20:25:46] [Server thread/INFO] [minecraft/PlayerList]: DrownerTwoStepObserver[embedded] logged in with entity id 132 at (3376.9799999999996, 63.0, -505.5800000000003)
+[20:25:46] [Server thread/INFO] [minecraft/MinecraftServer]: DrownerTwoStepObserver joined the game
+[20:25:50] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 3788ms or 75 ticks behind
+WILD275_NATIVE TWO_STEP_NATURAL_TERRAIN_ROUTE clear_southwest_river anchor=BlockPos{x=-3216, y=64, z=1836}
+WILD275_NATIVE TWO_STEP_QUAL route=clear_southwest_river group=old_one_step pos=BlockPos{x=-3270, y=63, z=1797} biome=swamp poolWeight=2 originalGround=true actualHabitat=true strictAttackWater=BlockPos{x=-3270, y=62, z=1798} originalMonsterPass16=8 registeredPass16=8 collisionFree=true sky=true light=15/0/4 DIRECT_QUALIFICATION_NOT_NATURAL_SPAWN
+WILD275_NATIVE TWO_STEP_QUAL route=clear_southwest_river group=old_one_step pos=BlockPos{x=-3268, y=63, z=1793} biome=swamp poolWeight=2 originalGround=true actualHabitat=true strictAttackWater=BlockPos{x=-3268, y=62, z=1792} originalMonsterPass16=8 registeredPass16=8 collisionFree=true sky=true light=15/0/4 DIRECT_QUALIFICATION_NOT_NATURAL_SPAWN
+WILD275_NATIVE TWO_STEP_QUAL route=clear_southwest_river group=old_one_step pos=BlockPos{x=-3266, y=63, z=1793} biome=swamp poolWeight=2 originalGround=true actualHabitat=true strictAttackWater=BlockPos{x=-3265, y=62, z=1793} originalMonsterPass16=8 registeredPass16=8 collisionFree=true sky=true light=15/0/4 DIRECT_QUALIFICATION_NOT_NATURAL_SPAWN
+WILD275_NATIVE TWO_STEP_QUAL route=clear_southwest_river group=old_one_step pos=BlockPos{x=-3272, y=63, z=1812} biome=beach poolWeight=2 originalGround=true actualHabitat=true strictAttackWater=BlockPos{x=-3271, y=62, z=1812} originalMonsterPass16=8 registeredPass16=8 collisionFree=true sky=true light=15/0/4 DIRECT_QUALIFICATION_NOT_NATURAL_SPAWN
+WILD275_NATIVE TWO_STEP_QUAL route=clear_southwest_river group=old_one_step pos=BlockPos{x=-3272, y=63, z=1813} biome=beach poolWeight=2 originalGround=true actualHabitat=true strictAttackWater=BlockPos{x=-3271, y=62, z=1813} originalMonsterPass16=8 registeredPass16=8 collisionFree=true sky=true light=15/0/4 DIRECT_QUALIFICATION_NOT_NATURAL_SPAWN
+WILD275_NATIVE TWO_STEP_QUAL route=clear_southwest_river group=old_one_step pos=BlockPos{x=-3272, y=63, z=1814} biome=beach poolWeight=2 originalGround=true actualHabitat=true strictAttackWater=BlockPos{x=-3271, y=62, z=1814} originalMonsterPass16=8 registeredPass16=8 collisionFree=true sky=true light=15/0/4 DIRECT_QUALIFICATION_NOT_NATURAL_SPAWN
+WILD275_NATIVE TWO_STEP_QUAL route=clear_southwest_river group=old_one_step pos=BlockPos{x=-3259, y=63, z=1788} biome=swamp poolWeight=2 originalGround=true actualHabitat=true strictAttackWater=BlockPos{x=-3259, y=62, z=1787} originalMonsterPass16=8 registeredPass16=8 collisionFree=true sky=true light=15/0/4 DIRECT_QUALIFICATION_NOT_NATURAL_SPAWN
+WILD275_NATIVE TWO_STEP_QUAL route=clear_southwest_river group=old_one_step pos=BlockPos{x=-3258, y=63, z=1788} biome=swamp poolWeight=2 originalGround=true actualHabitat=true strictAttackWater=BlockPos{x=-3258, y=62, z=1787} originalMonsterPass16=8 registeredPass16=8 collisionFree=true sky=true light=15/0/4 DIRECT_QUALIFICATION_NOT_NATURAL_SPAWN
+WILD275_NATIVE TWO_STEP_QUAL route=clear_southwest_river group=old_one_step pos=BlockPos{x=-3257, y=63, z=1789} biome=swamp poolWeight=2 originalGround=true actualHabitat=true strictAttackWater=BlockPos{x=-3257, y=62, z=1788} originalMonsterPass16=8 registeredPass16=8 collisionFree=true sky=true light=15/0/4 DIRECT_QUALIFICATION_NOT_NATURAL_SPAWN
+WILD275_NATIVE TWO_STEP_QUAL route=clear_southwest_river group=old_one_step pos=BlockPos{x=-3255, y=63, z=1790} biome=swamp poolWeight=2 originalGround=true actualHabitat=true strictAttackWater=BlockPos{x=-3255, y=62, z=1789} originalMonsterPass16=8 registeredPass16=8 collisionFree=true sky=true light=15/0/4 DIRECT_QUALIFICATION_NOT_NATURAL_SPAWN
+WILD275_NATIVE TWO_STEP_QUAL route=clear_southwest_river group=new_two_step pos=BlockPos{x=-3270, y=63, z=1796} biome=swamp poolWeight=2 originalGround=true actualHabitat=true strictAttackWater=null originalMonsterPass16=8 registeredPass16=8 collisionFree=true sky=true light=15/0/4 DIRECT_QUALIFICATION_NOT_NATURAL_SPAWN
+WILD275_NATIVE TWO_STEP_QUAL route=clear_southwest_river group=new_two_step pos=BlockPos{x=-3269, y=63, z=1797} biome=swamp poolWeight=2 originalGround=true actualHabitat=true strictAttackWater=BlockPos{x=-3269, y=62, z=1798} originalMonsterPass16=8 registeredPass16=8 collisionFree=true sky=true light=15/0/4 DIRECT_QUALIFICATION_NOT_NATURAL_SPAWN
+WILD275_NATIVE TWO_STEP_QUAL route=clear_southwest_river group=new_two_step pos=BlockPos{x=-3268, y=63, z=1794} biome=swamp poolWeight=2 originalGround=true actualHabitat=true strictAttackWater=null originalMonsterPass16=8 registeredPass16=8 collisionFree=true sky=true light=15/0/4 DIRECT_QUALIFICATION_NOT_NATURAL_SPAWN
+WILD275_NATIVE TWO_STEP_QUAL route=clear_southwest_river group=new_two_step pos=BlockPos{x=-3267, y=63, z=1793} biome=swamp poolWeight=2 originalGround=true actualHabitat=true strictAttackWater=null originalMonsterPass16=8 registeredPass16=8 collisionFree=true sky=true light=15/0/4 DIRECT_QUALIFICATION_NOT_NATURAL_SPAWN
+WILD275_NATIVE TWO_STEP_QUAL route=clear_southwest_river group=new_two_step pos=BlockPos{x=-3266, y=63, z=1792} biome=swamp poolWeight=2 originalGround=true actualHabitat=true strictAttackWater=null originalMonsterPass16=8 registeredPass16=8 collisionFree=true sky=true light=15/0/4 DIRECT_QUALIFICATION_NOT_NATURAL_SPAWN
+WILD275_NATIVE TWO_STEP_QUAL route=clear_southwest_river group=new_two_step pos=BlockPos{x=-3266, y=63, z=1794} biome=swamp poolWeight=2 originalGround=true actualHabitat=true strictAttackWater=BlockPos{x=-3265, y=62, z=1794} originalMonsterPass16=8 registeredPass16=8 collisionFree=true sky=true light=15/0/4 DIRECT_QUALIFICATION_NOT_NATURAL_SPAWN
+WILD275_NATIVE TWO_STEP_QUAL route=clear_southwest_river group=new_two_step pos=BlockPos{x=-3259, y=63, z=1789} biome=swamp poolWeight=2 originalGround=true actualHabitat=true strictAttackWater=null originalMonsterPass16=8 registeredPass16=8 collisionFree=true sky=true light=15/0/4 DIRECT_QUALIFICATION_NOT_NATURAL_SPAWN
+WILD275_NATIVE TWO_STEP_QUAL route=clear_southwest_river group=new_two_step pos=BlockPos{x=-3258, y=63, z=1789} biome=swamp poolWeight=2 originalGround=true actualHabitat=true strictAttackWater=null originalMonsterPass16=8 registeredPass16=8 collisionFree=true sky=true light=15/0/4 DIRECT_QUALIFICATION_NOT_NATURAL_SPAWN
+WILD275_NATIVE TWO_STEP_QUAL route=clear_southwest_river group=new_two_step pos=BlockPos{x=-3258, y=63, z=1791} biome=swamp poolWeight=2 originalGround=true actualHabitat=true strictAttackWater=null originalMonsterPass16=8 registeredPass16=8 collisionFree=true sky=true light=15/0/4 DIRECT_QUALIFICATION_NOT_NATURAL_SPAWN
+WILD275_NATIVE TWO_STEP_QUAL route=clear_southwest_river group=new_two_step pos=BlockPos{x=-3257, y=63, z=1790} biome=swamp poolWeight=2 originalGround=true actualHabitat=true strictAttackWater=null originalMonsterPass16=8 registeredPass16=8 collisionFree=true sky=true light=15/0/4 DIRECT_QUALIFICATION_NOT_NATURAL_SPAWN
+WILD275_NATIVE TWO_STEP_QUAL route=clear_southwest_river group=new_two_step pos=BlockPos{x=-3256, y=63, z=1791} biome=swamp poolWeight=2 originalGround=true actualHabitat=true strictAttackWater=null originalMonsterPass16=8 registeredPass16=8 collisionFree=true sky=true light=15/0/4 DIRECT_QUALIFICATION_NOT_NATURAL_SPAWN
+WILD275_NATIVE TWO_STEP_QUAL route=clear_southwest_river group=new_two_step pos=BlockPos{x=-3255, y=63, z=1791} biome=swamp poolWeight=2 originalGround=true actualHabitat=true strictAttackWater=null originalMonsterPass16=8 registeredPass16=8 collisionFree=true sky=true light=15/0/4 DIRECT_QUALIFICATION_NOT_NATURAL_SPAWN
+WILD275_NATIVE TWO_STEP_QUAL route=clear_southwest_river group=new_two_step pos=BlockPos{x=-3250, y=63, z=1778} biome=swamp poolWeight=2 originalGround=true actualHabitat=true strictAttackWater=null originalMonsterPass16=8 registeredPass16=8 collisionFree=true sky=true light=15/0/4 DIRECT_QUALIFICATION_NOT_NATURAL_SPAWN
+WILD275_NATIVE TWO_STEP_QUAL route=clear_southwest_river group=new_two_step pos=BlockPos{x=-3249, y=63, z=1777} biome=swamp poolWeight=2 originalGround=true actualHabitat=true strictAttackWater=null originalMonsterPass16=8 registeredPass16=8 collisionFree=true sky=true light=15/0/4 DIRECT_QUALIFICATION_NOT_NATURAL_SPAWN
+WILD275_NATIVE TWO_STEP_QUAL route=clear_southwest_river group=new_two_step pos=BlockPos{x=-3249, y=63, z=1778} biome=swamp poolWeight=2 originalGround=true actualHabitat=true strictAttackWater=null originalMonsterPass16=8 registeredPass16=8 collisionFree=true sky=true light=15/0/4 DIRECT_QUALIFICATION_NOT_NATURAL_SPAWN
+WILD275_NATIVE TWO_STEP_QUAL route=clear_southwest_river group=new_two_step pos=BlockPos{x=-3257, y=63, z=1792} biome=swamp poolWeight=2 originalGround=true actualHabitat=true strictAttackWater=null originalMonsterPass16=8 registeredPass16=8 collisionFree=true sky=true light=15/0/4 DIRECT_QUALIFICATION_NOT_NATURAL_SPAWN
+WILD275_NATIVE TWO_STEP_QUAL route=clear_southwest_river group=new_two_step pos=BlockPos{x=-3255, y=63, z=1792} biome=swamp poolWeight=2 originalGround=true actualHabitat=true strictAttackWater=null originalMonsterPass16=8 registeredPass16=8 collisionFree=true sky=true light=15/0/4 DIRECT_QUALIFICATION_NOT_NATURAL_SPAWN
+WILD275_NATIVE TWO_STEP_QUAL route=clear_southwest_river group=new_two_step pos=BlockPos{x=-3249, y=63, z=1820} biome=swamp poolWeight=2 originalGround=true actualHabitat=true strictAttackWater=null originalMonsterPass16=8 registeredPass16=8 collisionFree=true sky=true light=15/0/4 DIRECT_QUALIFICATION_NOT_NATURAL_SPAWN
+WILD275_NATIVE TWO_STEP_QUAL route=clear_southwest_river group=new_two_step pos=BlockPos{x=-3251, y=63, z=1836} biome=beach poolWeight=2 originalGround=true actualHabitat=true strictAttackWater=null originalMonsterPass16=8 registeredPass16=8 collisionFree=true sky=true light=15/0/4 DIRECT_QUALIFICATION_NOT_NATURAL_SPAWN
+WILD275_NATIVE TWO_STEP_QUAL route=clear_southwest_river group=new_two_step pos=BlockPos{x=-3250, y=63, z=1835} biome=beach poolWeight=2 originalGround=true actualHabitat=true strictAttackWater=null originalMonsterPass16=8 registeredPass16=8 collisionFree=true sky=true light=15/0/4 DIRECT_QUALIFICATION_NOT_NATURAL_SPAWN
+WILD275_NATIVE TWO_STEP_NATURAL_TERRAIN_ROUTE clear_northwest_swamp anchor=BlockPos{x=-2690, y=70, z=-3894}
+[20:26:08] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 2017ms or 40 ticks behind
+WILD275_NATIVE TWO_STEP_QUAL route=clear_northwest_swamp group=old_one_step pos=BlockPos{x=-2683, y=63, z=-3863} biome=swamp poolWeight=2 originalGround=true actualHabitat=true strictAttackWater=BlockPos{x=-2683, y=62, z=-3864} originalMonsterPass16=8 registeredPass16=8 collisionFree=true sky=true light=15/0/4 DIRECT_QUALIFICATION_NOT_NATURAL_SPAWN
+WILD275_NATIVE TWO_STEP_QUAL route=clear_northwest_swamp group=old_one_step pos=BlockPos{x=-2681, y=63, z=-3867} biome=swamp poolWeight=2 originalGround=true actualHabitat=true strictAttackWater=BlockPos{x=-2681, y=62, z=-3866} originalMonsterPass16=8 registeredPass16=8 collisionFree=true sky=true light=15/0/4 DIRECT_QUALIFICATION_NOT_NATURAL_SPAWN
+WILD275_NATIVE TWO_STEP_QUAL route=clear_northwest_swamp group=old_one_step pos=BlockPos{x=-2680, y=63, z=-3865} biome=swamp poolWeight=2 originalGround=true actualHabitat=true strictAttackWater=BlockPos{x=-2681, y=62, z=-3865} originalMonsterPass16=8 registeredPass16=8 collisionFree=true sky=true light=15/0/4 DIRECT_QUALIFICATION_NOT_NATURAL_SPAWN
+WILD275_NATIVE TWO_STEP_QUAL route=clear_northwest_swamp group=old_one_step pos=BlockPos{x=-2677, y=63, z=-3868} biome=swamp poolWeight=2 originalGround=true actualHabitat=true strictAttackWater=BlockPos{x=-2676, y=62, z=-3868} originalMonsterPass16=8 registeredPass16=8 collisionFree=true sky=true light=15/0/4 DIRECT_QUALIFICATION_NOT_NATURAL_SPAWN
+WILD275_NATIVE TWO_STEP_QUAL route=clear_northwest_swamp group=old_one_step pos=BlockPos{x=-2677, y=63, z=-3866} biome=swamp poolWeight=2 originalGround=true actualHabitat=true strictAttackWater=BlockPos{x=-2676, y=62, z=-3866} originalMonsterPass16=8 registeredPass16=8 collisionFree=true sky=true light=15/0/4 DIRECT_QUALIFICATION_NOT_NATURAL_SPAWN
+WILD275_NATIVE TWO_STEP_QUAL route=clear_northwest_swamp group=old_one_step pos=BlockPos{x=-2677, y=63, z=-3865} biome=swamp poolWeight=2 originalGround=true actualHabitat=true strictAttackWater=BlockPos{x=-2676, y=62, z=-3865} originalMonsterPass16=8 registeredPass16=8 collisionFree=true sky=true light=15/0/4 DIRECT_QUALIFICATION_NOT_NATURAL_SPAWN
+WILD275_NATIVE TWO_STEP_QUAL route=clear_northwest_swamp group=old_one_step pos=BlockPos{x=-2676, y=63, z=-3860} biome=swamp poolWeight=2 originalGround=true actualHabitat=true strictAttackWater=BlockPos{x=-2676, y=62, z=-3861} originalMonsterPass16=8 registeredPass16=8 collisionFree=true sky=true light=15/0/4 DIRECT_QUALIFICATION_NOT_NATURAL_SPAWN
+WILD275_NATIVE TWO_STEP_QUAL route=clear_northwest_swamp group=old_one_step pos=BlockPos{x=-2675, y=63, z=-3861} biome=swamp poolWeight=2 originalGround=true actualHabitat=true strictAttackWater=BlockPos{x=-2675, y=62, z=-3862} originalMonsterPass16=8 registeredPass16=8 collisionFree=true sky=true light=15/0/4 DIRECT_QUALIFICATION_NOT_NATURAL_SPAWN
+WILD275_NATIVE TWO_STEP_QUAL route=clear_northwest_swamp group=old_one_step pos=BlockPos{x=-2674, y=63, z=-3867} biome=swamp poolWeight=2 originalGround=true actualHabitat=true strictAttackWater=BlockPos{x=-2674, y=62, z=-3868} originalMonsterPass16=8 registeredPass16=8 collisionFree=true sky=true light=15/0/4 DIRECT_QUALIFICATION_NOT_NATURAL_SPAWN
+WILD275_NATIVE TWO_STEP_QUAL route=clear_northwest_swamp group=old_one_step pos=BlockPos{x=-2674, y=63, z=-3866} biome=swamp poolWeight=2 originalGround=true actualHabitat=true strictAttackWater=BlockPos{x=-2674, y=62, z=-3865} originalMonsterPass16=8 registeredPass16=8 collisionFree=true sky=true light=15/0/4 DIRECT_QUALIFICATION_NOT_NATURAL_SPAWN
+WILD275_NATIVE TWO_STEP_QUAL route=clear_northwest_swamp group=new_two_step pos=BlockPos{x=-2690, y=63, z=-3859} biome=swamp poolWeight=2 originalGround=true actualHabitat=true strictAttackWater=null originalMonsterPass16=8 registeredPass16=8 collisionFree=true sky=true light=15/0/4 DIRECT_QUALIFICATION_NOT_NATURAL_SPAWN
+WILD275_NATIVE TWO_STEP_QUAL route=clear_northwest_swamp group=new_two_step pos=BlockPos{x=-2682, y=63, z=-3863} biome=swamp poolWeight=2 originalGround=true actualHabitat=true strictAttackWater=null originalMonsterPass16=8 registeredPass16=8 collisionFree=true sky=true light=15/0/4 DIRECT_QUALIFICATION_NOT_NATURAL_SPAWN
+WILD275_NATIVE TWO_STEP_QUAL route=clear_northwest_swamp group=new_two_step pos=BlockPos{x=-2680, y=63, z=-3867} biome=swamp poolWeight=2 originalGround=true actualHabitat=true strictAttackWater=null originalMonsterPass16=8 registeredPass16=8 collisionFree=true sky=true light=15/0/4 DIRECT_QUALIFICATION_NOT_NATURAL_SPAWN
+WILD275_NATIVE TWO_STEP_QUAL route=clear_northwest_swamp group=new_two_step pos=BlockPos{x=-2679, y=63, z=-3865} biome=swamp poolWeight=2 originalGround=true actualHabitat=true strictAttackWater=null originalMonsterPass16=8 registeredPass16=8 collisionFree=true sky=true light=15/0/4 DIRECT_QUALIFICATION_NOT_NATURAL_SPAWN
+WILD275_NATIVE TWO_STEP_QUAL route=clear_northwest_swamp group=new_two_step pos=BlockPos{x=-2679, y=63, z=-3859} biome=swamp poolWeight=2 originalGround=true actualHabitat=true strictAttackWater=null originalMonsterPass16=8 registeredPass16=8 collisionFree=true sky=true light=15/0/4 DIRECT_QUALIFICATION_NOT_NATURAL_SPAWN
+WILD275_NATIVE TWO_STEP_QUAL route=clear_northwest_swamp group=new_two_step pos=BlockPos{x=-2679, y=63, z=-3858} biome=swamp poolWeight=2 originalGround=true actualHabitat=true strictAttackWater=null originalMonsterPass16=8 registeredPass16=8 collisionFree=true sky=true light=15/0/4 DIRECT_QUALIFICATION_NOT_NATURAL_SPAWN
+WILD275_NATIVE TWO_STEP_QUAL route=clear_northwest_swamp group=new_two_step pos=BlockPos{x=-2678, y=63, z=-3868} biome=swamp poolWeight=2 originalGround=true actualHabitat=true strictAttackWater=null originalMonsterPass16=8 registeredPass16=8 collisionFree=true sky=true light=15/0/4 DIRECT_QUALIFICATION_NOT_NATURAL_SPAWN
+WILD275_NATIVE TWO_STEP_QUAL route=clear_northwest_swamp group=new_two_step pos=BlockPos{x=-2678, y=63, z=-3866} biome=swamp poolWeight=2 originalGround=true actualHabitat=true strictAttackWater=null originalMonsterPass16=8 registeredPass16=8 collisionFree=true sky=true light=15/0/4 DIRECT_QUALIFICATION_NOT_NATURAL_SPAWN
+WILD275_NATIVE TWO_STEP_QUAL route=clear_northwest_swamp group=new_two_step pos=BlockPos{x=-2678, y=63, z=-3865} biome=swamp poolWeight=2 originalGround=true actualHabitat=true strictAttackWater=null originalMonsterPass16=8 registeredPass16=8 collisionFree=true sky=true light=15/0/4 DIRECT_QUALIFICATION_NOT_NATURAL_SPAWN
+WILD275_NATIVE TWO_STEP_QUAL route=clear_northwest_swamp group=new_two_step pos=BlockPos{x=-2677, y=63, z=-3860} biome=swamp poolWeight=2 originalGround=true actualHabitat=true strictAttackWater=null originalMonsterPass16=8 registeredPass16=8 collisionFree=true sky=true light=15/0/4 DIRECT_QUALIFICATION_NOT_NATURAL_SPAWN
+WILD275_NATIVE TWO_STEP_QUAL route=clear_northwest_swamp group=new_two_step pos=BlockPos{x=-2676, y=63, z=-3859} biome=swamp poolWeight=2 originalGround=true actualHabitat=true strictAttackWater=null originalMonsterPass16=8 registeredPass16=8 collisionFree=true sky=true light=15/0/4 DIRECT_QUALIFICATION_NOT_NATURAL_SPAWN
+WILD275_NATIVE TWO_STEP_QUAL route=clear_northwest_swamp group=new_two_step pos=BlockPos{x=-2675, y=63, z=-3860} biome=swamp poolWeight=2 originalGround=true actualHabitat=true strictAttackWater=null originalMonsterPass16=8 registeredPass16=8 collisionFree=true sky=true light=15/0/4 DIRECT_QUALIFICATION_NOT_NATURAL_SPAWN
+WILD275_NATIVE TWO_STEP_QUAL route=clear_northwest_swamp group=new_two_step pos=BlockPos{x=-2674, y=63, z=-3861} biome=swamp poolWeight=2 originalGround=true actualHabitat=true strictAttackWater=null originalMonsterPass16=8 registeredPass16=8 collisionFree=true sky=true light=15/0/4 DIRECT_QUALIFICATION_NOT_NATURAL_SPAWN
+WILD275_NATIVE TWO_STEP_QUAL route=clear_northwest_swamp group=new_two_step pos=BlockPos{x=-2686, y=63, z=-3851} biome=swamp poolWeight=2 originalGround=true actualHabitat=true strictAttackWater=null originalMonsterPass16=8 registeredPass16=8 collisionFree=true sky=true light=15/0/4 DIRECT_QUALIFICATION_NOT_NATURAL_SPAWN
+WILD275_NATIVE TWO_STEP_QUAL route=clear_northwest_swamp group=new_two_step pos=BlockPos{x=-2686, y=63, z=-3848} biome=swamp poolWeight=2 originalGround=true actualHabitat=true strictAttackWater=null originalMonsterPass16=8 registeredPass16=8 collisionFree=true sky=true light=15/0/4 DIRECT_QUALIFICATION_NOT_NATURAL_SPAWN
+WILD275_NATIVE TWO_STEP_QUAL route=clear_northwest_swamp group=new_two_step pos=BlockPos{x=-2685, y=63, z=-3851} biome=swamp poolWeight=2 originalGround=true actualHabitat=true strictAttackWater=null originalMonsterPass16=8 registeredPass16=8 collisionFree=true sky=true light=15/0/4 DIRECT_QUALIFICATION_NOT_NATURAL_SPAWN
+WILD275_NATIVE TWO_STEP_QUAL route=clear_northwest_swamp group=new_two_step pos=BlockPos{x=-2685, y=63, z=-3850} biome=swamp poolWeight=2 originalGround=true actualHabitat=true strictAttackWater=null originalMonsterPass16=8 registeredPass16=8 collisionFree=true sky=true light=15/0/4 DIRECT_QUALIFICATION_NOT_NATURAL_SPAWN
+WILD275_NATIVE TWO_STEP_QUAL route=clear_northwest_swamp group=new_two_step pos=BlockPos{x=-2685, y=63, z=-3849} biome=swamp poolWeight=2 originalGround=true actualHabitat=true strictAttackWater=null originalMonsterPass16=8 registeredPass16=8 collisionFree=true sky=true light=15/0/4 DIRECT_QUALIFICATION_NOT_NATURAL_SPAWN
+WILD275_NATIVE TWO_STEP_QUAL route=clear_northwest_swamp group=new_two_step pos=BlockPos{x=-2685, y=63, z=-3847} biome=swamp poolWeight=2 originalGround=true actualHabitat=true strictAttackWater=null originalMonsterPass16=8 registeredPass16=8 collisionFree=true sky=true light=15/0/4 DIRECT_QUALIFICATION_NOT_NATURAL_SPAWN
+WILD275_NATIVE TWO_STEP_QUAL route=clear_northwest_swamp group=new_two_step pos=BlockPos{x=-2684, y=63, z=-3854} biome=swamp poolWeight=2 originalGround=true actualHabitat=true strictAttackWater=BlockPos{x=-2685, y=62, z=-3854} originalMonsterPass16=8 registeredPass16=8 collisionFree=true sky=true light=15/0/4 DIRECT_QUALIFICATION_NOT_NATURAL_SPAWN
+WILD275_NATIVE TWO_STEP_NATURAL_TERRAIN_ROUTE clear_far_east_beach anchor=BlockPos{x=3376, y=63, z=-504}
+WILD275_NATIVE TWO_STEP_QUAL route=clear_far_east_beach group=old_one_step pos=BlockPos{x=3352, y=63, z=-458} biome=beach poolWeight=2 originalGround=true actualHabitat=true strictAttackWater=BlockPos{x=3351, y=62, z=-458} originalMonsterPass16=8 registeredPass16=8 collisionFree=true sky=true light=15/0/4 DIRECT_QUALIFICATION_NOT_NATURAL_SPAWN
+WILD275_NATIVE TWO_STEP_QUAL route=clear_far_east_beach group=old_one_step pos=BlockPos{x=3352, y=63, z=-457} biome=beach poolWeight=2 originalGround=true actualHabitat=true strictAttackWater=BlockPos{x=3351, y=62, z=-457} originalMonsterPass16=8 registeredPass16=8 collisionFree=true sky=true light=15/0/4 DIRECT_QUALIFICATION_NOT_NATURAL_SPAWN
+WILD275_NATIVE TWO_STEP_QUAL route=clear_far_east_beach group=old_one_step pos=BlockPos{x=3352, y=63, z=-456} biome=beach poolWeight=2 originalGround=true actualHabitat=true strictAttackWater=BlockPos{x=3351, y=62, z=-456} originalMonsterPass16=8 registeredPass16=8 collisionFree=true sky=true light=15/0/4 DIRECT_QUALIFICATION_NOT_NATURAL_SPAWN
+WILD275_NATIVE TWO_STEP_QUAL route=clear_far_east_beach group=old_one_step pos=BlockPos{x=3352, y=63, z=-455} biome=beach poolWeight=2 originalGround=true actualHabitat=true strictAttackWater=BlockPos{x=3352, y=62, z=-454} originalMonsterPass16=8 registeredPass16=8 collisionFree=true sky=true light=15/0/4 DIRECT_QUALIFICATION_NOT_NATURAL_SPAWN
+WILD275_NATIVE TWO_STEP_QUAL route=clear_far_east_beach group=old_one_step pos=BlockPos{x=3353, y=63, z=-454} biome=beach poolWeight=2 originalGround=true actualHabitat=true strictAttackWater=BlockPos{x=3352, y=62, z=-454} originalMonsterPass16=8 registeredPass16=8 collisionFree=true sky=true light=15/0/4 DIRECT_QUALIFICATION_NOT_NATURAL_SPAWN
+WILD275_NATIVE TWO_STEP_QUAL route=clear_far_east_beach group=old_one_step pos=BlockPos{x=3353, y=63, z=-453} biome=beach poolWeight=2 originalGround=true actualHabitat=true strictAttackWater=BlockPos{x=3353, y=62, z=-452} originalMonsterPass16=8 registeredPass16=8 collisionFree=true sky=true light=15/0/4 DIRECT_QUALIFICATION_NOT_NATURAL_SPAWN
+WILD275_NATIVE TWO_STEP_QUAL route=clear_far_east_beach group=old_one_step pos=BlockPos{x=3354, y=63, z=-452} biome=beach poolWeight=2 originalGround=true actualHabitat=true strictAttackWater=BlockPos{x=3353, y=62, z=-452} originalMonsterPass16=8 registeredPass16=8 collisionFree=true sky=true light=15/0/4 DIRECT_QUALIFICATION_NOT_NATURAL_SPAWN
+WILD275_NATIVE TWO_STEP_QUAL route=clear_far_east_beach group=old_one_step pos=BlockPos{x=3354, y=63, z=-451} biome=beach poolWeight=2 originalGround=true actualHabitat=true strictAttackWater=BlockPos{x=3353, y=62, z=-451} originalMonsterPass16=8 registeredPass16=8 collisionFree=true sky=true light=15/0/4 DIRECT_QUALIFICATION_NOT_NATURAL_SPAWN
+WILD275_NATIVE TWO_STEP_QUAL route=clear_far_east_beach group=old_one_step pos=BlockPos{x=3354, y=63, z=-450} biome=beach poolWeight=2 originalGround=true actualHabitat=true strictAttackWater=BlockPos{x=3354, y=62, z=-449} originalMonsterPass16=8 registeredPass16=8 collisionFree=true sky=true light=15/0/4 DIRECT_QUALIFICATION_NOT_NATURAL_SPAWN
+WILD275_NATIVE TWO_STEP_QUAL route=clear_far_east_beach group=old_one_step pos=BlockPos{x=3355, y=63, z=-449} biome=beach poolWeight=2 originalGround=true actualHabitat=true strictAttackWater=BlockPos{x=3354, y=62, z=-449} originalMonsterPass16=8 registeredPass16=8 collisionFree=true sky=true light=15/0/4 DIRECT_QUALIFICATION_NOT_NATURAL_SPAWN
+WILD275_NATIVE TWO_STEP_QUAL route=clear_far_east_beach group=new_two_step pos=BlockPos{x=3353, y=63, z=-458} biome=beach poolWeight=2 originalGround=true actualHabitat=true strictAttackWater=null originalMonsterPass16=8 registeredPass16=8 collisionFree=true sky=true light=15/0/4 DIRECT_QUALIFICATION_NOT_NATURAL_SPAWN
+WILD275_NATIVE TWO_STEP_QUAL route=clear_far_east_beach group=new_two_step pos=BlockPos{x=3353, y=63, z=-457} biome=beach poolWeight=2 originalGround=true actualHabitat=true strictAttackWater=null originalMonsterPass16=8 registeredPass16=8 collisionFree=true sky=true light=15/0/4 DIRECT_QUALIFICATION_NOT_NATURAL_SPAWN
+WILD275_NATIVE TWO_STEP_QUAL route=clear_far_east_beach group=new_two_step pos=BlockPos{x=3353, y=63, z=-456} biome=beach poolWeight=2 originalGround=true actualHabitat=true strictAttackWater=null originalMonsterPass16=8 registeredPass16=8 collisionFree=true sky=true light=15/0/4 DIRECT_QUALIFICATION_NOT_NATURAL_SPAWN
+WILD275_NATIVE TWO_STEP_QUAL route=clear_far_east_beach group=new_two_step pos=BlockPos{x=3353, y=63, z=-455} biome=beach poolWeight=2 originalGround=true actualHabitat=true strictAttackWater=null originalMonsterPass16=8 registeredPass16=8 collisionFree=true sky=true light=15/0/4 DIRECT_QUALIFICATION_NOT_NATURAL_SPAWN
+WILD275_NATIVE TWO_STEP_QUAL route=clear_far_east_beach group=new_two_step pos=BlockPos{x=3354, y=63, z=-460} biome=beach poolWeight=2 originalGround=true actualHabitat=true strictAttackWater=null originalMonsterPass16=8 registeredPass16=8 collisionFree=true sky=true light=15/0/4 DIRECT_QUALIFICATION_NOT_NATURAL_SPAWN
+WILD275_NATIVE TWO_STEP_QUAL route=clear_far_east_beach group=new_two_step pos=BlockPos{x=3354, y=63, z=-454} biome=beach poolWeight=2 originalGround=true actualHabitat=true strictAttackWater=null originalMonsterPass16=8 registeredPass16=8 collisionFree=true sky=true light=15/0/4 DIRECT_QUALIFICATION_NOT_NATURAL_SPAWN
+WILD275_NATIVE TWO_STEP_QUAL route=clear_far_east_beach group=new_two_step pos=BlockPos{x=3354, y=63, z=-453} biome=beach poolWeight=2 originalGround=true actualHabitat=true strictAttackWater=null originalMonsterPass16=8 registeredPass16=8 collisionFree=true sky=true light=15/0/4 DIRECT_QUALIFICATION_NOT_NATURAL_SPAWN
+WILD275_NATIVE TWO_STEP_QUAL route=clear_far_east_beach group=new_two_step pos=BlockPos{x=3355, y=63, z=-452} biome=beach poolWeight=2 originalGround=true actualHabitat=true strictAttackWater=null originalMonsterPass16=8 registeredPass16=8 collisionFree=true sky=true light=15/0/4 DIRECT_QUALIFICATION_NOT_NATURAL_SPAWN
+WILD275_NATIVE TWO_STEP_QUAL route=clear_far_east_beach group=new_two_step pos=BlockPos{x=3355, y=63, z=-451} biome=beach poolWeight=2 originalGround=true actualHabitat=true strictAttackWater=null originalMonsterPass16=8 registeredPass16=8 collisionFree=true sky=true light=15/0/4 DIRECT_QUALIFICATION_NOT_NATURAL_SPAWN
+WILD275_NATIVE TWO_STEP_QUAL route=clear_far_east_beach group=new_two_step pos=BlockPos{x=3355, y=63, z=-450} biome=beach poolWeight=2 originalGround=true actualHabitat=true strictAttackWater=null originalMonsterPass16=8 registeredPass16=8 collisionFree=true sky=true light=15/0/4 DIRECT_QUALIFICATION_NOT_NATURAL_SPAWN
+WILD275_NATIVE TWO_STEP_QUAL route=clear_far_east_beach group=new_two_step pos=BlockPos{x=3356, y=63, z=-449} biome=beach poolWeight=2 originalGround=true actualHabitat=true strictAttackWater=null originalMonsterPass16=8 registeredPass16=8 collisionFree=true sky=true light=15/0/4 DIRECT_QUALIFICATION_NOT_NATURAL_SPAWN
+WILD275_NATIVE TWO_STEP_QUAL route=clear_far_east_beach group=new_two_step pos=BlockPos{x=3356, y=63, z=-448} biome=beach poolWeight=2 originalGround=true actualHabitat=true strictAttackWater=null originalMonsterPass16=8 registeredPass16=8 collisionFree=true sky=true light=15/0/4 DIRECT_QUALIFICATION_NOT_NATURAL_SPAWN
+WILD275_NATIVE TWO_STEP_QUAL route=clear_far_east_beach group=new_two_step pos=BlockPos{x=3356, y=63, z=-447} biome=beach poolWeight=2 originalGround=true actualHabitat=true strictAttackWater=null originalMonsterPass16=8 registeredPass16=8 collisionFree=true sky=true light=15/0/4 DIRECT_QUALIFICATION_NOT_NATURAL_SPAWN
+WILD275_NATIVE TWO_STEP_QUAL route=clear_far_east_beach group=new_two_step pos=BlockPos{x=3357, y=63, z=-446} biome=beach poolWeight=2 originalGround=true actualHabitat=true strictAttackWater=null originalMonsterPass16=8 registeredPass16=8 collisionFree=true sky=true light=15/0/4 DIRECT_QUALIFICATION_NOT_NATURAL_SPAWN
+WILD275_NATIVE TWO_STEP_QUAL route=clear_far_east_beach group=new_two_step pos=BlockPos{x=3357, y=63, z=-445} biome=beach poolWeight=2 originalGround=true actualHabitat=true strictAttackWater=null originalMonsterPass16=8 registeredPass16=8 collisionFree=true sky=true light=15/0/4 DIRECT_QUALIFICATION_NOT_NATURAL_SPAWN
+WILD275_NATIVE TWO_STEP_QUAL route=clear_far_east_beach group=new_two_step pos=BlockPos{x=3357, y=63, z=-444} biome=beach poolWeight=2 originalGround=true actualHabitat=true strictAttackWater=null originalMonsterPass16=8 registeredPass16=8 collisionFree=true sky=true light=15/0/4 DIRECT_QUALIFICATION_NOT_NATURAL_SPAWN
+WILD275_NATIVE TWO_STEP_QUAL route=clear_far_east_beach group=new_two_step pos=BlockPos{x=3357, y=63, z=-443} biome=beach poolWeight=2 originalGround=true actualHabitat=true strictAttackWater=null originalMonsterPass16=8 registeredPass16=8 collisionFree=true sky=true light=15/0/4 DIRECT_QUALIFICATION_NOT_NATURAL_SPAWN
+WILD275_NATIVE TWO_STEP_QUAL route=clear_far_east_beach group=new_two_step pos=BlockPos{x=3357, y=63, z=-442} biome=beach poolWeight=2 originalGround=true actualHabitat=true strictAttackWater=null originalMonsterPass16=8 registeredPass16=8 collisionFree=true sky=true light=15/0/4 DIRECT_QUALIFICATION_NOT_NATURAL_SPAWN
+WILD275_NATIVE TWO_STEP_QUAL route=clear_far_east_beach group=new_two_step pos=BlockPos{x=3357, y=63, z=-441} biome=beach poolWeight=2 originalGround=true actualHabitat=true strictAttackWater=null originalMonsterPass16=8 registeredPass16=8 collisionFree=true sky=true light=15/0/4 DIRECT_QUALIFICATION_NOT_NATURAL_SPAWN
+WILD275_NATIVE TWO_STEP_QUAL route=clear_far_east_beach group=new_two_step pos=BlockPos{x=3357, y=63, z=-440} biome=beach poolWeight=2 originalGround=true actualHabitat=true strictAttackWater=null originalMonsterPass16=8 registeredPass16=8 collisionFree=true sky=true light=15/0/4 DIRECT_QUALIFICATION_NOT_NATURAL_SPAWN
+[20:26:26] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 2831ms or 56 ticks behind
+WILD275_NATIVE TWO_STEP_QUAL route=controlled_geometry group=old_adjacent pos=BlockPos{x=0, y=181, z=0} biome=savanna poolWeight=0 originalGround=true actualHabitat=true strictAttackWater=BlockPos{x=1, y=180, z=0} originalMonsterPass16=8 registeredPass16=8 collisionFree=true sky=true light=15/0/4 DIRECT_QUALIFICATION_NOT_NATURAL_SPAWN
+WILD275_NATIVE TWO_STEP_ATTACK_CONTROL case=old_adjacent actualRelease=true hp=20.0->16.0 controlled_geometry_not_natural
+WILD275_NATIVE TWO_STEP_QUAL route=controlled_geometry group=straight_two_step pos=BlockPos{x=0, y=181, z=0} biome=savanna poolWeight=0 originalGround=true actualHabitat=true strictAttackWater=null originalMonsterPass16=8 registeredPass16=8 collisionFree=true sky=true light=15/0/4 DIRECT_QUALIFICATION_NOT_NATURAL_SPAWN
+WILD275_NATIVE TWO_STEP_ATTACK_CONTROL case=straight_two_step actualRelease=true hp=20.0->20.0 controlled_geometry_not_natural
+WILD275_NATIVE TWO_STEP_QUAL route=controlled_geometry group=diagonal_two_step pos=BlockPos{x=0, y=181, z=0} biome=savanna poolWeight=0 originalGround=true actualHabitat=true strictAttackWater=null originalMonsterPass16=8 registeredPass16=8 collisionFree=true sky=true light=15/0/4 DIRECT_QUALIFICATION_NOT_NATURAL_SPAWN
+WILD275_NATIVE TWO_STEP_QUAL route=controlled_geometry group=blocked_middle_wall pos=BlockPos{x=0, y=181, z=0} biome=savanna poolWeight=0 originalGround=true actualHabitat=false strictAttackWater=null originalMonsterPass16=8 registeredPass16=0 collisionFree=true sky=true light=15/0/4 DIRECT_QUALIFICATION_NOT_NATURAL_SPAWN
+WILD275_NATIVE TWO_STEP_QUAL route=controlled_geometry group=unsupported_middle pos=BlockPos{x=0, y=181, z=0} biome=savanna poolWeight=0 originalGround=true actualHabitat=false strictAttackWater=null originalMonsterPass16=8 registeredPass16=0 collisionFree=true sky=true light=15/0/4 DIRECT_QUALIFICATION_NOT_NATURAL_SPAWN
+WILD275_NATIVE TWO_STEP_QUAL route=controlled_geometry group=deep_target pos=BlockPos{x=0, y=181, z=0} biome=savanna poolWeight=0 originalGround=true actualHabitat=false strictAttackWater=null originalMonsterPass16=8 registeredPass16=0 collisionFree=true sky=true light=15/0/4 DIRECT_QUALIFICATION_NOT_NATURAL_SPAWN
+WILD275_NATIVE TWO_STEP_QUAL route=controlled_geometry group=three_step_too_far pos=BlockPos{x=0, y=181, z=0} biome=savanna poolWeight=0 originalGround=true actualHabitat=false strictAttackWater=null originalMonsterPass16=8 registeredPass16=0 collisionFree=true sky=true light=15/0/4 DIRECT_QUALIFICATION_NOT_NATURAL_SPAWN
+WILD275_NATIVE TWO_STEP_QUAL route=controlled_geometry group=waterlogged_stair pos=BlockPos{x=0, y=181, z=0} biome=savanna poolWeight=0 originalGround=true actualHabitat=false strictAttackWater=null originalMonsterPass16=8 registeredPass16=0 collisionFree=true sky=true light=15/0/4 DIRECT_QUALIFICATION_NOT_NATURAL_SPAWN
+WILD275_NATIVE TWO_STEP_QUAL route=controlled_geometry group=blocked_water_ceiling pos=BlockPos{x=0, y=181, z=0} biome=savanna poolWeight=0 originalGround=true actualHabitat=false strictAttackWater=null originalMonsterPass16=8 registeredPass16=0 collisionFree=true sky=true light=15/0/4 DIRECT_QUALIFICATION_NOT_NATURAL_SPAWN
+WILD275_NATIVE TWO_STEP_QUAL route=controlled_geometry group=dry_no_water pos=BlockPos{x=0, y=181, z=0} biome=savanna poolWeight=0 originalGround=true actualHabitat=false strictAttackWater=null originalMonsterPass16=8 registeredPass16=0 collisionFree=true sky=true light=15/0/4 DIRECT_QUALIFICATION_NOT_NATURAL_SPAWN
+WILD275_NATIVE COMPLETE_FOR_STOP
+[20:26:38] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping the server
+[20:26:38] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[20:26:38] [Server thread/INFO] [minecraft/MinecraftServer]: Saving players
+[20:26:38] [Server thread/INFO] [minecraft/MinecraftServer]: Saving worlds
+[20:26:39] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Wild275Synthetic]'/minecraft:overworld
+[20:26:49] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Wild275Synthetic]'/minecraft:the_nether
+[20:26:49] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Wild275Synthetic]'/riftstrata:far_rift
+[20:26:49] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Wild275Synthetic]'/minecraft:the_end
+[20:26:49] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (Wild275Synthetic): All chunks are saved
+[20:26:49] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[20:26:49] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (far_rift): All chunks are saved
+[20:26:49] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[20:26:49] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved

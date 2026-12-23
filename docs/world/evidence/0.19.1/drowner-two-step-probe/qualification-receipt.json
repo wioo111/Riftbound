@@ -1,0 +1,3834 @@
+{
+  "status": "120 real terrain qualification and 10 controlled geometry cases passed; actual natural spawn remains separate",
+  "baseline_sha": "2ff2bb33ccecf638829d910c0e2f2de87eee0d08bc3b0b5576a92157f147f892",
+  "private_candidate_sha": "80c714fd59cdc92c67ad9b7b7bbd4fb1c3c95d2f47ff05094a914c386f95a3a8",
+  "A_and_B_first_probe_sha": "9b838f73f1436541932784f4de0ac9799dc01ced34430bdad7f3a2e2b30603cf",
+  "B_retry_probe_sha": "0be650cbd2472539a6a162e43cbb5c03eb9c3e8f0ae11290014b0c071d9c2c0e",
+  "real_terrain_old_valid": 43,
+  "real_terrain_newly_valid": 77,
+  "original_ground_and_pool_unchanged": true,
+  "strict_attack_helper_identical_all_130": true,
+  "actual_attack_A_and_B": {
+    "old_adjacent": [
+      20.0,
+      16.0
+    ],
+    "straight_two_step": [
+      20.0,
+      20.0
+    ]
+  },
+  "runs": {
+    "A-native-qualification.log": {
+      "sha": "866edaee5d1ecb79e8e5c89cdb1443e409153b1e57428053ee37b8f916cff7d3",
+      "exit_code": 0,
+      "four_dimensions_saved": true,
+      "fixture_complete": true,
+      "hold_count": 0
+    },
+    "B-partial-graceful-low-memory.log": {
+      "sha": "1e97424091e58a3d0784b26f6b0d6620fc01e2fcfe8896b01a515f8dd730d78e",
+      "exit_code": 0,
+      "four_dimensions_saved": true,
+      "fixture_complete": false,
+      "hold_count": 0
+    },
+    "B-retry-remaining.log": {
+      "sha": "f6d45366976ab8b1f9c25661d421f6e88bfc16d079e112004654ee2f86438d54",
+      "exit_code": 0,
+      "four_dimensions_saved": true,
+      "fixture_complete": true,
+      "hold_count": 0
+    }
+  },
+  "paired_cases": [
+    {
+      "route": "rain_northeast_swamp",
+      "group": "old_one_step",
+      "position": "BlockPos{x=2058, y=63, z=-2948}",
+      "A": {
+        "biome": "swamp",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": true,
+        "strict_attack_water": "BlockPos{x=2058, y=62, z=-2949}",
+        "original_monster_pass16": 8,
+        "registered_pass16": 8,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      },
+      "B": {
+        "biome": "swamp",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": true,
+        "strict_attack_water": "BlockPos{x=2058, y=62, z=-2949}",
+        "original_monster_pass16": 8,
+        "registered_pass16": 8,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      }
+    },
+    {
+      "route": "rain_northeast_swamp",
+      "group": "old_one_step",
+      "position": "BlockPos{x=2059, y=63, z=-2948}",
+      "A": {
+        "biome": "swamp",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": true,
+        "strict_attack_water": "BlockPos{x=2059, y=62, z=-2949}",
+        "original_monster_pass16": 8,
+        "registered_pass16": 8,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      },
+      "B": {
+        "biome": "swamp",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": true,
+        "strict_attack_water": "BlockPos{x=2059, y=62, z=-2949}",
+        "original_monster_pass16": 8,
+        "registered_pass16": 8,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      }
+    },
+    {
+      "route": "rain_northeast_swamp",
+      "group": "old_one_step",
+      "position": "BlockPos{x=2060, y=63, z=-2947}",
+      "A": {
+        "biome": "swamp",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": true,
+        "strict_attack_water": "BlockPos{x=2060, y=62, z=-2948}",
+        "original_monster_pass16": 8,
+        "registered_pass16": 8,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      },
+      "B": {
+        "biome": "swamp",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": true,
+        "strict_attack_water": "BlockPos{x=2060, y=62, z=-2948}",
+        "original_monster_pass16": 8,
+        "registered_pass16": 8,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      }
+    },
+    {
+      "route": "rain_northeast_swamp",
+      "group": "old_one_step",
+      "position": "BlockPos{x=2060, y=63, z=-2946}",
+      "A": {
+        "biome": "swamp",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": true,
+        "strict_attack_water": "BlockPos{x=2061, y=62, z=-2946}",
+        "original_monster_pass16": 8,
+        "registered_pass16": 8,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      },
+      "B": {
+        "biome": "swamp",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": true,
+        "strict_attack_water": "BlockPos{x=2061, y=62, z=-2946}",
+        "original_monster_pass16": 8,
+        "registered_pass16": 8,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      }
+    },
+    {
+      "route": "rain_northeast_swamp",
+      "group": "old_one_step",
+      "position": "BlockPos{x=2061, y=63, z=-2945}",
+      "A": {
+        "biome": "swamp",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": true,
+        "strict_attack_water": "BlockPos{x=2061, y=62, z=-2946}",
+        "original_monster_pass16": 8,
+        "registered_pass16": 8,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      },
+      "B": {
+        "biome": "swamp",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": true,
+        "strict_attack_water": "BlockPos{x=2061, y=62, z=-2946}",
+        "original_monster_pass16": 8,
+        "registered_pass16": 8,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      }
+    },
+    {
+      "route": "rain_northeast_swamp",
+      "group": "old_one_step",
+      "position": "BlockPos{x=2062, y=63, z=-2945}",
+      "A": {
+        "biome": "swamp",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": true,
+        "strict_attack_water": "BlockPos{x=2062, y=62, z=-2946}",
+        "original_monster_pass16": 8,
+        "registered_pass16": 8,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      },
+      "B": {
+        "biome": "swamp",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": true,
+        "strict_attack_water": "BlockPos{x=2062, y=62, z=-2946}",
+        "original_monster_pass16": 8,
+        "registered_pass16": 8,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      }
+    },
+    {
+      "route": "rain_northeast_swamp",
+      "group": "old_one_step",
+      "position": "BlockPos{x=2063, y=63, z=-2947}",
+      "A": {
+        "biome": "swamp",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": true,
+        "strict_attack_water": "BlockPos{x=2063, y=62, z=-2948}",
+        "original_monster_pass16": 8,
+        "registered_pass16": 8,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      },
+      "B": {
+        "biome": "swamp",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": true,
+        "strict_attack_water": "BlockPos{x=2063, y=62, z=-2948}",
+        "original_monster_pass16": 8,
+        "registered_pass16": 8,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      }
+    },
+    {
+      "route": "rain_northeast_swamp",
+      "group": "old_one_step",
+      "position": "BlockPos{x=2063, y=63, z=-2946}",
+      "A": {
+        "biome": "swamp",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": true,
+        "strict_attack_water": "BlockPos{x=2064, y=62, z=-2946}",
+        "original_monster_pass16": 8,
+        "registered_pass16": 8,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      },
+      "B": {
+        "biome": "swamp",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": true,
+        "strict_attack_water": "BlockPos{x=2064, y=62, z=-2946}",
+        "original_monster_pass16": 8,
+        "registered_pass16": 8,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      }
+    },
+    {
+      "route": "rain_northeast_swamp",
+      "group": "old_one_step",
+      "position": "BlockPos{x=2057, y=63, z=-2930}",
+      "A": {
+        "biome": "swamp",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": true,
+        "strict_attack_water": "BlockPos{x=2056, y=62, z=-2930}",
+        "original_monster_pass16": 8,
+        "registered_pass16": 8,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      },
+      "B": {
+        "biome": "swamp",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": true,
+        "strict_attack_water": "BlockPos{x=2056, y=62, z=-2930}",
+        "original_monster_pass16": 8,
+        "registered_pass16": 8,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      }
+    },
+    {
+      "route": "rain_northeast_swamp",
+      "group": "old_one_step",
+      "position": "BlockPos{x=2057, y=63, z=-2929}",
+      "A": {
+        "biome": "swamp",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": true,
+        "strict_attack_water": "BlockPos{x=2056, y=62, z=-2929}",
+        "original_monster_pass16": 8,
+        "registered_pass16": 8,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      },
+      "B": {
+        "biome": "swamp",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": true,
+        "strict_attack_water": "BlockPos{x=2056, y=62, z=-2929}",
+        "original_monster_pass16": 8,
+        "registered_pass16": 8,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      }
+    },
+    {
+      "route": "rain_northeast_swamp",
+      "group": "new_two_step",
+      "position": "BlockPos{x=2058, y=63, z=-2947}",
+      "A": {
+        "biome": "swamp",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": false,
+        "strict_attack_water": "null",
+        "original_monster_pass16": 8,
+        "registered_pass16": 0,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      },
+      "B": {
+        "biome": "swamp",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": true,
+        "strict_attack_water": "null",
+        "original_monster_pass16": 8,
+        "registered_pass16": 8,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      }
+    },
+    {
+      "route": "rain_northeast_swamp",
+      "group": "new_two_step",
+      "position": "BlockPos{x=2059, y=63, z=-2947}",
+      "A": {
+        "biome": "swamp",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": false,
+        "strict_attack_water": "null",
+        "original_monster_pass16": 8,
+        "registered_pass16": 0,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      },
+      "B": {
+        "biome": "swamp",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": true,
+        "strict_attack_water": "null",
+        "original_monster_pass16": 8,
+        "registered_pass16": 8,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      }
+    },
+    {
+      "route": "rain_northeast_swamp",
+      "group": "new_two_step",
+      "position": "BlockPos{x=2059, y=63, z=-2946}",
+      "A": {
+        "biome": "swamp",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": false,
+        "strict_attack_water": "null",
+        "original_monster_pass16": 8,
+        "registered_pass16": 0,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      },
+      "B": {
+        "biome": "swamp",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": true,
+        "strict_attack_water": "null",
+        "original_monster_pass16": 8,
+        "registered_pass16": 8,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      }
+    },
+    {
+      "route": "rain_northeast_swamp",
+      "group": "new_two_step",
+      "position": "BlockPos{x=2060, y=63, z=-2945}",
+      "A": {
+        "biome": "swamp",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": false,
+        "strict_attack_water": "null",
+        "original_monster_pass16": 8,
+        "registered_pass16": 0,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      },
+      "B": {
+        "biome": "swamp",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": true,
+        "strict_attack_water": "null",
+        "original_monster_pass16": 8,
+        "registered_pass16": 8,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      }
+    },
+    {
+      "route": "rain_northeast_swamp",
+      "group": "new_two_step",
+      "position": "BlockPos{x=2058, y=63, z=-2943}",
+      "A": {
+        "biome": "swamp",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": false,
+        "strict_attack_water": "null",
+        "original_monster_pass16": 8,
+        "registered_pass16": 0,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      },
+      "B": {
+        "biome": "swamp",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": true,
+        "strict_attack_water": "null",
+        "original_monster_pass16": 8,
+        "registered_pass16": 8,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      }
+    },
+    {
+      "route": "rain_northeast_swamp",
+      "group": "new_two_step",
+      "position": "BlockPos{x=2058, y=63, z=-2931}",
+      "A": {
+        "biome": "swamp",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": false,
+        "strict_attack_water": "null",
+        "original_monster_pass16": 8,
+        "registered_pass16": 0,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      },
+      "B": {
+        "biome": "swamp",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": true,
+        "strict_attack_water": "null",
+        "original_monster_pass16": 8,
+        "registered_pass16": 8,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      }
+    },
+    {
+      "route": "rain_northeast_swamp",
+      "group": "new_two_step",
+      "position": "BlockPos{x=2059, y=63, z=-2943}",
+      "A": {
+        "biome": "swamp",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": false,
+        "strict_attack_water": "null",
+        "original_monster_pass16": 8,
+        "registered_pass16": 0,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      },
+      "B": {
+        "biome": "swamp",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": true,
+        "strict_attack_water": "null",
+        "original_monster_pass16": 8,
+        "registered_pass16": 8,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      }
+    },
+    {
+      "route": "rain_northeast_swamp",
+      "group": "new_two_step",
+      "position": "BlockPos{x=2060, y=63, z=-2942}",
+      "A": {
+        "biome": "swamp",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": false,
+        "strict_attack_water": "null",
+        "original_monster_pass16": 8,
+        "registered_pass16": 0,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      },
+      "B": {
+        "biome": "swamp",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": true,
+        "strict_attack_water": "null",
+        "original_monster_pass16": 8,
+        "registered_pass16": 8,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      }
+    },
+    {
+      "route": "rain_northeast_swamp",
+      "group": "new_two_step",
+      "position": "BlockPos{x=2061, y=63, z=-2944}",
+      "A": {
+        "biome": "swamp",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": false,
+        "strict_attack_water": "null",
+        "original_monster_pass16": 8,
+        "registered_pass16": 0,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      },
+      "B": {
+        "biome": "swamp",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": true,
+        "strict_attack_water": "null",
+        "original_monster_pass16": 8,
+        "registered_pass16": 8,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      }
+    },
+    {
+      "route": "rain_northeast_swamp",
+      "group": "new_two_step",
+      "position": "BlockPos{x=2061, y=63, z=-2942}",
+      "A": {
+        "biome": "swamp",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": false,
+        "strict_attack_water": "null",
+        "original_monster_pass16": 8,
+        "registered_pass16": 0,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      },
+      "B": {
+        "biome": "swamp",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": true,
+        "strict_attack_water": "null",
+        "original_monster_pass16": 8,
+        "registered_pass16": 8,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      }
+    },
+    {
+      "route": "rain_northeast_swamp",
+      "group": "new_two_step",
+      "position": "BlockPos{x=2062, y=63, z=-2943}",
+      "A": {
+        "biome": "swamp",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": false,
+        "strict_attack_water": "null",
+        "original_monster_pass16": 8,
+        "registered_pass16": 0,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      },
+      "B": {
+        "biome": "swamp",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": true,
+        "strict_attack_water": "null",
+        "original_monster_pass16": 8,
+        "registered_pass16": 8,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      }
+    },
+    {
+      "route": "rain_northeast_swamp",
+      "group": "new_two_step",
+      "position": "BlockPos{x=2062, y=63, z=-2941}",
+      "A": {
+        "biome": "swamp",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": false,
+        "strict_attack_water": "null",
+        "original_monster_pass16": 8,
+        "registered_pass16": 0,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      },
+      "B": {
+        "biome": "swamp",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": true,
+        "strict_attack_water": "null",
+        "original_monster_pass16": 8,
+        "registered_pass16": 8,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      }
+    },
+    {
+      "route": "rain_northeast_swamp",
+      "group": "new_two_step",
+      "position": "BlockPos{x=2062, y=63, z=-2937}",
+      "A": {
+        "biome": "swamp",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": false,
+        "strict_attack_water": "null",
+        "original_monster_pass16": 8,
+        "registered_pass16": 0,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      },
+      "B": {
+        "biome": "swamp",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": true,
+        "strict_attack_water": "null",
+        "original_monster_pass16": 8,
+        "registered_pass16": 8,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      }
+    },
+    {
+      "route": "rain_northeast_swamp",
+      "group": "new_two_step",
+      "position": "BlockPos{x=2063, y=63, z=-2942}",
+      "A": {
+        "biome": "swamp",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": false,
+        "strict_attack_water": "null",
+        "original_monster_pass16": 8,
+        "registered_pass16": 0,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      },
+      "B": {
+        "biome": "swamp",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": true,
+        "strict_attack_water": "null",
+        "original_monster_pass16": 8,
+        "registered_pass16": 8,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      }
+    },
+    {
+      "route": "rain_northeast_swamp",
+      "group": "new_two_step",
+      "position": "BlockPos{x=2051, y=63, z=-2926}",
+      "A": {
+        "biome": "swamp",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": false,
+        "strict_attack_water": "null",
+        "original_monster_pass16": 8,
+        "registered_pass16": 0,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      },
+      "B": {
+        "biome": "swamp",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": true,
+        "strict_attack_water": "null",
+        "original_monster_pass16": 8,
+        "registered_pass16": 8,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      }
+    },
+    {
+      "route": "rain_northeast_swamp",
+      "group": "new_two_step",
+      "position": "BlockPos{x=2052, y=63, z=-2926}",
+      "A": {
+        "biome": "swamp",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": false,
+        "strict_attack_water": "null",
+        "original_monster_pass16": 8,
+        "registered_pass16": 0,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      },
+      "B": {
+        "biome": "swamp",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": true,
+        "strict_attack_water": "null",
+        "original_monster_pass16": 8,
+        "registered_pass16": 8,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      }
+    },
+    {
+      "route": "rain_northeast_swamp",
+      "group": "new_two_step",
+      "position": "BlockPos{x=2057, y=63, z=-2922}",
+      "A": {
+        "biome": "swamp",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": false,
+        "strict_attack_water": "null",
+        "original_monster_pass16": 8,
+        "registered_pass16": 0,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      },
+      "B": {
+        "biome": "swamp",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": true,
+        "strict_attack_water": "null",
+        "original_monster_pass16": 8,
+        "registered_pass16": 8,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      }
+    },
+    {
+      "route": "rain_northeast_swamp",
+      "group": "new_two_step",
+      "position": "BlockPos{x=2058, y=63, z=-2928}",
+      "A": {
+        "biome": "swamp",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": false,
+        "strict_attack_water": "null",
+        "original_monster_pass16": 8,
+        "registered_pass16": 0,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      },
+      "B": {
+        "biome": "swamp",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": true,
+        "strict_attack_water": "null",
+        "original_monster_pass16": 8,
+        "registered_pass16": 8,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      }
+    },
+    {
+      "route": "rain_northeast_swamp",
+      "group": "new_two_step",
+      "position": "BlockPos{x=2058, y=63, z=-2922}",
+      "A": {
+        "biome": "swamp",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": false,
+        "strict_attack_water": "null",
+        "original_monster_pass16": 8,
+        "registered_pass16": 0,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      },
+      "B": {
+        "biome": "swamp",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": true,
+        "strict_attack_water": "null",
+        "original_monster_pass16": 8,
+        "registered_pass16": 8,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      }
+    },
+    {
+      "route": "rain_northeast_swamp",
+      "group": "new_two_step",
+      "position": "BlockPos{x=2060, y=63, z=-2923}",
+      "A": {
+        "biome": "swamp",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": false,
+        "strict_attack_water": "null",
+        "original_monster_pass16": 8,
+        "registered_pass16": 0,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      },
+      "B": {
+        "biome": "swamp",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": true,
+        "strict_attack_water": "null",
+        "original_monster_pass16": 8,
+        "registered_pass16": 8,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      }
+    },
+    {
+      "route": "clear_southwest_river",
+      "group": "old_one_step",
+      "position": "BlockPos{x=-3270, y=63, z=1797}",
+      "A": {
+        "biome": "swamp",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": true,
+        "strict_attack_water": "BlockPos{x=-3270, y=62, z=1798}",
+        "original_monster_pass16": 8,
+        "registered_pass16": 8,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      },
+      "B": {
+        "biome": "swamp",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": true,
+        "strict_attack_water": "BlockPos{x=-3270, y=62, z=1798}",
+        "original_monster_pass16": 8,
+        "registered_pass16": 8,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      }
+    },
+    {
+      "route": "clear_southwest_river",
+      "group": "old_one_step",
+      "position": "BlockPos{x=-3268, y=63, z=1793}",
+      "A": {
+        "biome": "swamp",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": true,
+        "strict_attack_water": "BlockPos{x=-3268, y=62, z=1792}",
+        "original_monster_pass16": 8,
+        "registered_pass16": 8,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      },
+      "B": {
+        "biome": "swamp",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": true,
+        "strict_attack_water": "BlockPos{x=-3268, y=62, z=1792}",
+        "original_monster_pass16": 8,
+        "registered_pass16": 8,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      }
+    },
+    {
+      "route": "clear_southwest_river",
+      "group": "old_one_step",
+      "position": "BlockPos{x=-3266, y=63, z=1793}",
+      "A": {
+        "biome": "swamp",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": true,
+        "strict_attack_water": "BlockPos{x=-3265, y=62, z=1793}",
+        "original_monster_pass16": 8,
+        "registered_pass16": 8,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      },
+      "B": {
+        "biome": "swamp",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": true,
+        "strict_attack_water": "BlockPos{x=-3265, y=62, z=1793}",
+        "original_monster_pass16": 8,
+        "registered_pass16": 8,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      }
+    },
+    {
+      "route": "clear_southwest_river",
+      "group": "old_one_step",
+      "position": "BlockPos{x=-3272, y=63, z=1812}",
+      "A": {
+        "biome": "beach",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": true,
+        "strict_attack_water": "BlockPos{x=-3271, y=62, z=1812}",
+        "original_monster_pass16": 8,
+        "registered_pass16": 8,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      },
+      "B": {
+        "biome": "beach",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": true,
+        "strict_attack_water": "BlockPos{x=-3271, y=62, z=1812}",
+        "original_monster_pass16": 8,
+        "registered_pass16": 8,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      }
+    },
+    {
+      "route": "clear_southwest_river",
+      "group": "old_one_step",
+      "position": "BlockPos{x=-3272, y=63, z=1813}",
+      "A": {
+        "biome": "beach",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": true,
+        "strict_attack_water": "BlockPos{x=-3271, y=62, z=1813}",
+        "original_monster_pass16": 8,
+        "registered_pass16": 8,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      },
+      "B": {
+        "biome": "beach",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": true,
+        "strict_attack_water": "BlockPos{x=-3271, y=62, z=1813}",
+        "original_monster_pass16": 8,
+        "registered_pass16": 8,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      }
+    },
+    {
+      "route": "clear_southwest_river",
+      "group": "old_one_step",
+      "position": "BlockPos{x=-3272, y=63, z=1814}",
+      "A": {
+        "biome": "beach",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": true,
+        "strict_attack_water": "BlockPos{x=-3271, y=62, z=1814}",
+        "original_monster_pass16": 8,
+        "registered_pass16": 8,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      },
+      "B": {
+        "biome": "beach",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": true,
+        "strict_attack_water": "BlockPos{x=-3271, y=62, z=1814}",
+        "original_monster_pass16": 8,
+        "registered_pass16": 8,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      }
+    },
+    {
+      "route": "clear_southwest_river",
+      "group": "old_one_step",
+      "position": "BlockPos{x=-3259, y=63, z=1788}",
+      "A": {
+        "biome": "swamp",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": true,
+        "strict_attack_water": "BlockPos{x=-3259, y=62, z=1787}",
+        "original_monster_pass16": 8,
+        "registered_pass16": 8,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      },
+      "B": {
+        "biome": "swamp",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": true,
+        "strict_attack_water": "BlockPos{x=-3259, y=62, z=1787}",
+        "original_monster_pass16": 8,
+        "registered_pass16": 8,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      }
+    },
+    {
+      "route": "clear_southwest_river",
+      "group": "old_one_step",
+      "position": "BlockPos{x=-3258, y=63, z=1788}",
+      "A": {
+        "biome": "swamp",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": true,
+        "strict_attack_water": "BlockPos{x=-3258, y=62, z=1787}",
+        "original_monster_pass16": 8,
+        "registered_pass16": 8,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      },
+      "B": {
+        "biome": "swamp",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": true,
+        "strict_attack_water": "BlockPos{x=-3258, y=62, z=1787}",
+        "original_monster_pass16": 8,
+        "registered_pass16": 8,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      }
+    },
+    {
+      "route": "clear_southwest_river",
+      "group": "old_one_step",
+      "position": "BlockPos{x=-3257, y=63, z=1789}",
+      "A": {
+        "biome": "swamp",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": true,
+        "strict_attack_water": "BlockPos{x=-3257, y=62, z=1788}",
+        "original_monster_pass16": 8,
+        "registered_pass16": 8,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      },
+      "B": {
+        "biome": "swamp",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": true,
+        "strict_attack_water": "BlockPos{x=-3257, y=62, z=1788}",
+        "original_monster_pass16": 8,
+        "registered_pass16": 8,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      }
+    },
+    {
+      "route": "clear_southwest_river",
+      "group": "old_one_step",
+      "position": "BlockPos{x=-3255, y=63, z=1790}",
+      "A": {
+        "biome": "swamp",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": true,
+        "strict_attack_water": "BlockPos{x=-3255, y=62, z=1789}",
+        "original_monster_pass16": 8,
+        "registered_pass16": 8,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      },
+      "B": {
+        "biome": "swamp",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": true,
+        "strict_attack_water": "BlockPos{x=-3255, y=62, z=1789}",
+        "original_monster_pass16": 8,
+        "registered_pass16": 8,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      }
+    },
+    {
+      "route": "clear_southwest_river",
+      "group": "new_two_step",
+      "position": "BlockPos{x=-3270, y=63, z=1796}",
+      "A": {
+        "biome": "swamp",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": false,
+        "strict_attack_water": "null",
+        "original_monster_pass16": 8,
+        "registered_pass16": 0,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      },
+      "B": {
+        "biome": "swamp",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": true,
+        "strict_attack_water": "null",
+        "original_monster_pass16": 8,
+        "registered_pass16": 8,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      }
+    },
+    {
+      "route": "clear_southwest_river",
+      "group": "new_two_step",
+      "position": "BlockPos{x=-3269, y=63, z=1797}",
+      "A": {
+        "biome": "swamp",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": true,
+        "strict_attack_water": "BlockPos{x=-3269, y=62, z=1798}",
+        "original_monster_pass16": 8,
+        "registered_pass16": 8,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      },
+      "B": {
+        "biome": "swamp",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": true,
+        "strict_attack_water": "BlockPos{x=-3269, y=62, z=1798}",
+        "original_monster_pass16": 8,
+        "registered_pass16": 8,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      }
+    },
+    {
+      "route": "clear_southwest_river",
+      "group": "new_two_step",
+      "position": "BlockPos{x=-3268, y=63, z=1794}",
+      "A": {
+        "biome": "swamp",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": false,
+        "strict_attack_water": "null",
+        "original_monster_pass16": 8,
+        "registered_pass16": 0,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      },
+      "B": {
+        "biome": "swamp",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": true,
+        "strict_attack_water": "null",
+        "original_monster_pass16": 8,
+        "registered_pass16": 8,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      }
+    },
+    {
+      "route": "clear_southwest_river",
+      "group": "new_two_step",
+      "position": "BlockPos{x=-3267, y=63, z=1793}",
+      "A": {
+        "biome": "swamp",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": false,
+        "strict_attack_water": "null",
+        "original_monster_pass16": 8,
+        "registered_pass16": 0,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      },
+      "B": {
+        "biome": "swamp",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": true,
+        "strict_attack_water": "null",
+        "original_monster_pass16": 8,
+        "registered_pass16": 8,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      }
+    },
+    {
+      "route": "clear_southwest_river",
+      "group": "new_two_step",
+      "position": "BlockPos{x=-3266, y=63, z=1792}",
+      "A": {
+        "biome": "swamp",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": false,
+        "strict_attack_water": "null",
+        "original_monster_pass16": 8,
+        "registered_pass16": 0,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      },
+      "B": {
+        "biome": "swamp",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": true,
+        "strict_attack_water": "null",
+        "original_monster_pass16": 8,
+        "registered_pass16": 8,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      }
+    },
+    {
+      "route": "clear_southwest_river",
+      "group": "new_two_step",
+      "position": "BlockPos{x=-3266, y=63, z=1794}",
+      "A": {
+        "biome": "swamp",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": true,
+        "strict_attack_water": "BlockPos{x=-3265, y=62, z=1794}",
+        "original_monster_pass16": 8,
+        "registered_pass16": 8,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      },
+      "B": {
+        "biome": "swamp",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": true,
+        "strict_attack_water": "BlockPos{x=-3265, y=62, z=1794}",
+        "original_monster_pass16": 8,
+        "registered_pass16": 8,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      }
+    },
+    {
+      "route": "clear_southwest_river",
+      "group": "new_two_step",
+      "position": "BlockPos{x=-3259, y=63, z=1789}",
+      "A": {
+        "biome": "swamp",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": false,
+        "strict_attack_water": "null",
+        "original_monster_pass16": 8,
+        "registered_pass16": 0,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      },
+      "B": {
+        "biome": "swamp",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": true,
+        "strict_attack_water": "null",
+        "original_monster_pass16": 8,
+        "registered_pass16": 8,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      }
+    },
+    {
+      "route": "clear_southwest_river",
+      "group": "new_two_step",
+      "position": "BlockPos{x=-3258, y=63, z=1789}",
+      "A": {
+        "biome": "swamp",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": false,
+        "strict_attack_water": "null",
+        "original_monster_pass16": 8,
+        "registered_pass16": 0,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      },
+      "B": {
+        "biome": "swamp",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": true,
+        "strict_attack_water": "null",
+        "original_monster_pass16": 8,
+        "registered_pass16": 8,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      }
+    },
+    {
+      "route": "clear_southwest_river",
+      "group": "new_two_step",
+      "position": "BlockPos{x=-3258, y=63, z=1791}",
+      "A": {
+        "biome": "swamp",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": false,
+        "strict_attack_water": "null",
+        "original_monster_pass16": 8,
+        "registered_pass16": 0,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      },
+      "B": {
+        "biome": "swamp",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": true,
+        "strict_attack_water": "null",
+        "original_monster_pass16": 8,
+        "registered_pass16": 8,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      }
+    },
+    {
+      "route": "clear_southwest_river",
+      "group": "new_two_step",
+      "position": "BlockPos{x=-3257, y=63, z=1790}",
+      "A": {
+        "biome": "swamp",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": false,
+        "strict_attack_water": "null",
+        "original_monster_pass16": 8,
+        "registered_pass16": 0,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      },
+      "B": {
+        "biome": "swamp",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": true,
+        "strict_attack_water": "null",
+        "original_monster_pass16": 8,
+        "registered_pass16": 8,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      }
+    },
+    {
+      "route": "clear_southwest_river",
+      "group": "new_two_step",
+      "position": "BlockPos{x=-3256, y=63, z=1791}",
+      "A": {
+        "biome": "swamp",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": false,
+        "strict_attack_water": "null",
+        "original_monster_pass16": 8,
+        "registered_pass16": 0,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      },
+      "B": {
+        "biome": "swamp",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": true,
+        "strict_attack_water": "null",
+        "original_monster_pass16": 8,
+        "registered_pass16": 8,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      }
+    },
+    {
+      "route": "clear_southwest_river",
+      "group": "new_two_step",
+      "position": "BlockPos{x=-3255, y=63, z=1791}",
+      "A": {
+        "biome": "swamp",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": false,
+        "strict_attack_water": "null",
+        "original_monster_pass16": 8,
+        "registered_pass16": 0,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      },
+      "B": {
+        "biome": "swamp",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": true,
+        "strict_attack_water": "null",
+        "original_monster_pass16": 8,
+        "registered_pass16": 8,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      }
+    },
+    {
+      "route": "clear_southwest_river",
+      "group": "new_two_step",
+      "position": "BlockPos{x=-3250, y=63, z=1778}",
+      "A": {
+        "biome": "swamp",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": false,
+        "strict_attack_water": "null",
+        "original_monster_pass16": 8,
+        "registered_pass16": 0,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      },
+      "B": {
+        "biome": "swamp",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": true,
+        "strict_attack_water": "null",
+        "original_monster_pass16": 8,
+        "registered_pass16": 8,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      }
+    },
+    {
+      "route": "clear_southwest_river",
+      "group": "new_two_step",
+      "position": "BlockPos{x=-3249, y=63, z=1777}",
+      "A": {
+        "biome": "swamp",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": false,
+        "strict_attack_water": "null",
+        "original_monster_pass16": 8,
+        "registered_pass16": 0,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      },
+      "B": {
+        "biome": "swamp",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": true,
+        "strict_attack_water": "null",
+        "original_monster_pass16": 8,
+        "registered_pass16": 8,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      }
+    },
+    {
+      "route": "clear_southwest_river",
+      "group": "new_two_step",
+      "position": "BlockPos{x=-3249, y=63, z=1778}",
+      "A": {
+        "biome": "swamp",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": false,
+        "strict_attack_water": "null",
+        "original_monster_pass16": 8,
+        "registered_pass16": 0,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      },
+      "B": {
+        "biome": "swamp",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": true,
+        "strict_attack_water": "null",
+        "original_monster_pass16": 8,
+        "registered_pass16": 8,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      }
+    },
+    {
+      "route": "clear_southwest_river",
+      "group": "new_two_step",
+      "position": "BlockPos{x=-3257, y=63, z=1792}",
+      "A": {
+        "biome": "swamp",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": false,
+        "strict_attack_water": "null",
+        "original_monster_pass16": 8,
+        "registered_pass16": 0,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      },
+      "B": {
+        "biome": "swamp",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": true,
+        "strict_attack_water": "null",
+        "original_monster_pass16": 8,
+        "registered_pass16": 8,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      }
+    },
+    {
+      "route": "clear_southwest_river",
+      "group": "new_two_step",
+      "position": "BlockPos{x=-3255, y=63, z=1792}",
+      "A": {
+        "biome": "swamp",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": false,
+        "strict_attack_water": "null",
+        "original_monster_pass16": 8,
+        "registered_pass16": 0,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      },
+      "B": {
+        "biome": "swamp",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": true,
+        "strict_attack_water": "null",
+        "original_monster_pass16": 8,
+        "registered_pass16": 8,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      }
+    },
+    {
+      "route": "clear_southwest_river",
+      "group": "new_two_step",
+      "position": "BlockPos{x=-3249, y=63, z=1820}",
+      "A": {
+        "biome": "swamp",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": false,
+        "strict_attack_water": "null",
+        "original_monster_pass16": 8,
+        "registered_pass16": 0,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      },
+      "B": {
+        "biome": "swamp",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": true,
+        "strict_attack_water": "null",
+        "original_monster_pass16": 8,
+        "registered_pass16": 8,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      }
+    },
+    {
+      "route": "clear_southwest_river",
+      "group": "new_two_step",
+      "position": "BlockPos{x=-3251, y=63, z=1836}",
+      "A": {
+        "biome": "beach",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": false,
+        "strict_attack_water": "null",
+        "original_monster_pass16": 8,
+        "registered_pass16": 0,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      },
+      "B": {
+        "biome": "beach",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": true,
+        "strict_attack_water": "null",
+        "original_monster_pass16": 8,
+        "registered_pass16": 8,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      }
+    },
+    {
+      "route": "clear_southwest_river",
+      "group": "new_two_step",
+      "position": "BlockPos{x=-3250, y=63, z=1835}",
+      "A": {
+        "biome": "beach",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": false,
+        "strict_attack_water": "null",
+        "original_monster_pass16": 8,
+        "registered_pass16": 0,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      },
+      "B": {
+        "biome": "beach",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": true,
+        "strict_attack_water": "null",
+        "original_monster_pass16": 8,
+        "registered_pass16": 8,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      }
+    },
+    {
+      "route": "clear_northwest_swamp",
+      "group": "old_one_step",
+      "position": "BlockPos{x=-2683, y=63, z=-3863}",
+      "A": {
+        "biome": "swamp",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": true,
+        "strict_attack_water": "BlockPos{x=-2683, y=62, z=-3864}",
+        "original_monster_pass16": 8,
+        "registered_pass16": 8,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      },
+      "B": {
+        "biome": "swamp",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": true,
+        "strict_attack_water": "BlockPos{x=-2683, y=62, z=-3864}",
+        "original_monster_pass16": 8,
+        "registered_pass16": 8,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      }
+    },
+    {
+      "route": "clear_northwest_swamp",
+      "group": "old_one_step",
+      "position": "BlockPos{x=-2681, y=63, z=-3867}",
+      "A": {
+        "biome": "swamp",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": true,
+        "strict_attack_water": "BlockPos{x=-2681, y=62, z=-3866}",
+        "original_monster_pass16": 8,
+        "registered_pass16": 8,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      },
+      "B": {
+        "biome": "swamp",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": true,
+        "strict_attack_water": "BlockPos{x=-2681, y=62, z=-3866}",
+        "original_monster_pass16": 8,
+        "registered_pass16": 8,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      }
+    },
+    {
+      "route": "clear_northwest_swamp",
+      "group": "old_one_step",
+      "position": "BlockPos{x=-2680, y=63, z=-3865}",
+      "A": {
+        "biome": "swamp",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": true,
+        "strict_attack_water": "BlockPos{x=-2681, y=62, z=-3865}",
+        "original_monster_pass16": 8,
+        "registered_pass16": 8,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      },
+      "B": {
+        "biome": "swamp",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": true,
+        "strict_attack_water": "BlockPos{x=-2681, y=62, z=-3865}",
+        "original_monster_pass16": 8,
+        "registered_pass16": 8,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      }
+    },
+    {
+      "route": "clear_northwest_swamp",
+      "group": "old_one_step",
+      "position": "BlockPos{x=-2677, y=63, z=-3868}",
+      "A": {
+        "biome": "swamp",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": true,
+        "strict_attack_water": "BlockPos{x=-2676, y=62, z=-3868}",
+        "original_monster_pass16": 8,
+        "registered_pass16": 8,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      },
+      "B": {
+        "biome": "swamp",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": true,
+        "strict_attack_water": "BlockPos{x=-2676, y=62, z=-3868}",
+        "original_monster_pass16": 8,
+        "registered_pass16": 8,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      }
+    },
+    {
+      "route": "clear_northwest_swamp",
+      "group": "old_one_step",
+      "position": "BlockPos{x=-2677, y=63, z=-3866}",
+      "A": {
+        "biome": "swamp",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": true,
+        "strict_attack_water": "BlockPos{x=-2676, y=62, z=-3866}",
+        "original_monster_pass16": 8,
+        "registered_pass16": 8,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      },
+      "B": {
+        "biome": "swamp",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": true,
+        "strict_attack_water": "BlockPos{x=-2676, y=62, z=-3866}",
+        "original_monster_pass16": 8,
+        "registered_pass16": 8,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      }
+    },
+    {
+      "route": "clear_northwest_swamp",
+      "group": "old_one_step",
+      "position": "BlockPos{x=-2677, y=63, z=-3865}",
+      "A": {
+        "biome": "swamp",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": true,
+        "strict_attack_water": "BlockPos{x=-2676, y=62, z=-3865}",
+        "original_monster_pass16": 8,
+        "registered_pass16": 8,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      },
+      "B": {
+        "biome": "swamp",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": true,
+        "strict_attack_water": "BlockPos{x=-2676, y=62, z=-3865}",
+        "original_monster_pass16": 8,
+        "registered_pass16": 8,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      }
+    },
+    {
+      "route": "clear_northwest_swamp",
+      "group": "old_one_step",
+      "position": "BlockPos{x=-2676, y=63, z=-3860}",
+      "A": {
+        "biome": "swamp",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": true,
+        "strict_attack_water": "BlockPos{x=-2676, y=62, z=-3861}",
+        "original_monster_pass16": 8,
+        "registered_pass16": 8,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      },
+      "B": {
+        "biome": "swamp",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": true,
+        "strict_attack_water": "BlockPos{x=-2676, y=62, z=-3861}",
+        "original_monster_pass16": 8,
+        "registered_pass16": 8,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      }
+    },
+    {
+      "route": "clear_northwest_swamp",
+      "group": "old_one_step",
+      "position": "BlockPos{x=-2675, y=63, z=-3861}",
+      "A": {
+        "biome": "swamp",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": true,
+        "strict_attack_water": "BlockPos{x=-2675, y=62, z=-3862}",
+        "original_monster_pass16": 8,
+        "registered_pass16": 8,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      },
+      "B": {
+        "biome": "swamp",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": true,
+        "strict_attack_water": "BlockPos{x=-2675, y=62, z=-3862}",
+        "original_monster_pass16": 8,
+        "registered_pass16": 8,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      }
+    },
+    {
+      "route": "clear_northwest_swamp",
+      "group": "old_one_step",
+      "position": "BlockPos{x=-2674, y=63, z=-3867}",
+      "A": {
+        "biome": "swamp",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": true,
+        "strict_attack_water": "BlockPos{x=-2674, y=62, z=-3868}",
+        "original_monster_pass16": 8,
+        "registered_pass16": 8,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      },
+      "B": {
+        "biome": "swamp",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": true,
+        "strict_attack_water": "BlockPos{x=-2674, y=62, z=-3868}",
+        "original_monster_pass16": 8,
+        "registered_pass16": 8,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      }
+    },
+    {
+      "route": "clear_northwest_swamp",
+      "group": "old_one_step",
+      "position": "BlockPos{x=-2674, y=63, z=-3866}",
+      "A": {
+        "biome": "swamp",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": true,
+        "strict_attack_water": "BlockPos{x=-2674, y=62, z=-3865}",
+        "original_monster_pass16": 8,
+        "registered_pass16": 8,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      },
+      "B": {
+        "biome": "swamp",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": true,
+        "strict_attack_water": "BlockPos{x=-2674, y=62, z=-3865}",
+        "original_monster_pass16": 8,
+        "registered_pass16": 8,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      }
+    },
+    {
+      "route": "clear_northwest_swamp",
+      "group": "new_two_step",
+      "position": "BlockPos{x=-2690, y=63, z=-3859}",
+      "A": {
+        "biome": "swamp",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": false,
+        "strict_attack_water": "null",
+        "original_monster_pass16": 8,
+        "registered_pass16": 0,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      },
+      "B": {
+        "biome": "swamp",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": true,
+        "strict_attack_water": "null",
+        "original_monster_pass16": 8,
+        "registered_pass16": 8,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      }
+    },
+    {
+      "route": "clear_northwest_swamp",
+      "group": "new_two_step",
+      "position": "BlockPos{x=-2682, y=63, z=-3863}",
+      "A": {
+        "biome": "swamp",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": false,
+        "strict_attack_water": "null",
+        "original_monster_pass16": 8,
+        "registered_pass16": 0,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      },
+      "B": {
+        "biome": "swamp",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": true,
+        "strict_attack_water": "null",
+        "original_monster_pass16": 8,
+        "registered_pass16": 8,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      }
+    },
+    {
+      "route": "clear_northwest_swamp",
+      "group": "new_two_step",
+      "position": "BlockPos{x=-2680, y=63, z=-3867}",
+      "A": {
+        "biome": "swamp",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": false,
+        "strict_attack_water": "null",
+        "original_monster_pass16": 8,
+        "registered_pass16": 0,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      },
+      "B": {
+        "biome": "swamp",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": true,
+        "strict_attack_water": "null",
+        "original_monster_pass16": 8,
+        "registered_pass16": 8,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      }
+    },
+    {
+      "route": "clear_northwest_swamp",
+      "group": "new_two_step",
+      "position": "BlockPos{x=-2679, y=63, z=-3865}",
+      "A": {
+        "biome": "swamp",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": false,
+        "strict_attack_water": "null",
+        "original_monster_pass16": 8,
+        "registered_pass16": 0,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      },
+      "B": {
+        "biome": "swamp",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": true,
+        "strict_attack_water": "null",
+        "original_monster_pass16": 8,
+        "registered_pass16": 8,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      }
+    },
+    {
+      "route": "clear_northwest_swamp",
+      "group": "new_two_step",
+      "position": "BlockPos{x=-2679, y=63, z=-3859}",
+      "A": {
+        "biome": "swamp",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": false,
+        "strict_attack_water": "null",
+        "original_monster_pass16": 8,
+        "registered_pass16": 0,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      },
+      "B": {
+        "biome": "swamp",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": true,
+        "strict_attack_water": "null",
+        "original_monster_pass16": 8,
+        "registered_pass16": 8,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      }
+    },
+    {
+      "route": "clear_northwest_swamp",
+      "group": "new_two_step",
+      "position": "BlockPos{x=-2679, y=63, z=-3858}",
+      "A": {
+        "biome": "swamp",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": false,
+        "strict_attack_water": "null",
+        "original_monster_pass16": 8,
+        "registered_pass16": 0,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      },
+      "B": {
+        "biome": "swamp",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": true,
+        "strict_attack_water": "null",
+        "original_monster_pass16": 8,
+        "registered_pass16": 8,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      }
+    },
+    {
+      "route": "clear_northwest_swamp",
+      "group": "new_two_step",
+      "position": "BlockPos{x=-2678, y=63, z=-3868}",
+      "A": {
+        "biome": "swamp",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": false,
+        "strict_attack_water": "null",
+        "original_monster_pass16": 8,
+        "registered_pass16": 0,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      },
+      "B": {
+        "biome": "swamp",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": true,
+        "strict_attack_water": "null",
+        "original_monster_pass16": 8,
+        "registered_pass16": 8,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      }
+    },
+    {
+      "route": "clear_northwest_swamp",
+      "group": "new_two_step",
+      "position": "BlockPos{x=-2678, y=63, z=-3866}",
+      "A": {
+        "biome": "swamp",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": false,
+        "strict_attack_water": "null",
+        "original_monster_pass16": 8,
+        "registered_pass16": 0,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      },
+      "B": {
+        "biome": "swamp",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": true,
+        "strict_attack_water": "null",
+        "original_monster_pass16": 8,
+        "registered_pass16": 8,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      }
+    },
+    {
+      "route": "clear_northwest_swamp",
+      "group": "new_two_step",
+      "position": "BlockPos{x=-2678, y=63, z=-3865}",
+      "A": {
+        "biome": "swamp",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": false,
+        "strict_attack_water": "null",
+        "original_monster_pass16": 8,
+        "registered_pass16": 0,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      },
+      "B": {
+        "biome": "swamp",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": true,
+        "strict_attack_water": "null",
+        "original_monster_pass16": 8,
+        "registered_pass16": 8,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      }
+    },
+    {
+      "route": "clear_northwest_swamp",
+      "group": "new_two_step",
+      "position": "BlockPos{x=-2677, y=63, z=-3860}",
+      "A": {
+        "biome": "swamp",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": false,
+        "strict_attack_water": "null",
+        "original_monster_pass16": 8,
+        "registered_pass16": 0,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      },
+      "B": {
+        "biome": "swamp",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": true,
+        "strict_attack_water": "null",
+        "original_monster_pass16": 8,
+        "registered_pass16": 8,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      }
+    },
+    {
+      "route": "clear_northwest_swamp",
+      "group": "new_two_step",
+      "position": "BlockPos{x=-2676, y=63, z=-3859}",
+      "A": {
+        "biome": "swamp",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": false,
+        "strict_attack_water": "null",
+        "original_monster_pass16": 8,
+        "registered_pass16": 0,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      },
+      "B": {
+        "biome": "swamp",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": true,
+        "strict_attack_water": "null",
+        "original_monster_pass16": 8,
+        "registered_pass16": 8,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      }
+    },
+    {
+      "route": "clear_northwest_swamp",
+      "group": "new_two_step",
+      "position": "BlockPos{x=-2675, y=63, z=-3860}",
+      "A": {
+        "biome": "swamp",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": false,
+        "strict_attack_water": "null",
+        "original_monster_pass16": 8,
+        "registered_pass16": 0,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      },
+      "B": {
+        "biome": "swamp",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": true,
+        "strict_attack_water": "null",
+        "original_monster_pass16": 8,
+        "registered_pass16": 8,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      }
+    },
+    {
+      "route": "clear_northwest_swamp",
+      "group": "new_two_step",
+      "position": "BlockPos{x=-2674, y=63, z=-3861}",
+      "A": {
+        "biome": "swamp",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": false,
+        "strict_attack_water": "null",
+        "original_monster_pass16": 8,
+        "registered_pass16": 0,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      },
+      "B": {
+        "biome": "swamp",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": true,
+        "strict_attack_water": "null",
+        "original_monster_pass16": 8,
+        "registered_pass16": 8,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      }
+    },
+    {
+      "route": "clear_northwest_swamp",
+      "group": "new_two_step",
+      "position": "BlockPos{x=-2686, y=63, z=-3851}",
+      "A": {
+        "biome": "swamp",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": false,
+        "strict_attack_water": "null",
+        "original_monster_pass16": 8,
+        "registered_pass16": 0,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      },
+      "B": {
+        "biome": "swamp",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": true,
+        "strict_attack_water": "null",
+        "original_monster_pass16": 8,
+        "registered_pass16": 8,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      }
+    },
+    {
+      "route": "clear_northwest_swamp",
+      "group": "new_two_step",
+      "position": "BlockPos{x=-2686, y=63, z=-3848}",
+      "A": {
+        "biome": "swamp",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": false,
+        "strict_attack_water": "null",
+        "original_monster_pass16": 8,
+        "registered_pass16": 0,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      },
+      "B": {
+        "biome": "swamp",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": true,
+        "strict_attack_water": "null",
+        "original_monster_pass16": 8,
+        "registered_pass16": 8,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      }
+    },
+    {
+      "route": "clear_northwest_swamp",
+      "group": "new_two_step",
+      "position": "BlockPos{x=-2685, y=63, z=-3851}",
+      "A": {
+        "biome": "swamp",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": false,
+        "strict_attack_water": "null",
+        "original_monster_pass16": 8,
+        "registered_pass16": 0,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      },
+      "B": {
+        "biome": "swamp",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": true,
+        "strict_attack_water": "null",
+        "original_monster_pass16": 8,
+        "registered_pass16": 8,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      }
+    },
+    {
+      "route": "clear_northwest_swamp",
+      "group": "new_two_step",
+      "position": "BlockPos{x=-2685, y=63, z=-3850}",
+      "A": {
+        "biome": "swamp",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": false,
+        "strict_attack_water": "null",
+        "original_monster_pass16": 8,
+        "registered_pass16": 0,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      },
+      "B": {
+        "biome": "swamp",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": true,
+        "strict_attack_water": "null",
+        "original_monster_pass16": 8,
+        "registered_pass16": 8,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      }
+    },
+    {
+      "route": "clear_northwest_swamp",
+      "group": "new_two_step",
+      "position": "BlockPos{x=-2685, y=63, z=-3849}",
+      "A": {
+        "biome": "swamp",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": false,
+        "strict_attack_water": "null",
+        "original_monster_pass16": 8,
+        "registered_pass16": 0,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      },
+      "B": {
+        "biome": "swamp",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": true,
+        "strict_attack_water": "null",
+        "original_monster_pass16": 8,
+        "registered_pass16": 8,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      }
+    },
+    {
+      "route": "clear_northwest_swamp",
+      "group": "new_two_step",
+      "position": "BlockPos{x=-2685, y=63, z=-3847}",
+      "A": {
+        "biome": "swamp",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": false,
+        "strict_attack_water": "null",
+        "original_monster_pass16": 8,
+        "registered_pass16": 0,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      },
+      "B": {
+        "biome": "swamp",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": true,
+        "strict_attack_water": "null",
+        "original_monster_pass16": 8,
+        "registered_pass16": 8,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      }
+    },
+    {
+      "route": "clear_northwest_swamp",
+      "group": "new_two_step",
+      "position": "BlockPos{x=-2684, y=63, z=-3854}",
+      "A": {
+        "biome": "swamp",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": true,
+        "strict_attack_water": "BlockPos{x=-2685, y=62, z=-3854}",
+        "original_monster_pass16": 8,
+        "registered_pass16": 8,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      },
+      "B": {
+        "biome": "swamp",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": true,
+        "strict_attack_water": "BlockPos{x=-2685, y=62, z=-3854}",
+        "original_monster_pass16": 8,
+        "registered_pass16": 8,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      }
+    },
+    {
+      "route": "clear_far_east_beach",
+      "group": "old_one_step",
+      "position": "BlockPos{x=3352, y=63, z=-458}",
+      "A": {
+        "biome": "beach",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": true,
+        "strict_attack_water": "BlockPos{x=3351, y=62, z=-458}",
+        "original_monster_pass16": 8,
+        "registered_pass16": 8,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      },
+      "B": {
+        "biome": "beach",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": true,
+        "strict_attack_water": "BlockPos{x=3351, y=62, z=-458}",
+        "original_monster_pass16": 8,
+        "registered_pass16": 8,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      }
+    },
+    {
+      "route": "clear_far_east_beach",
+      "group": "old_one_step",
+      "position": "BlockPos{x=3352, y=63, z=-457}",
+      "A": {
+        "biome": "beach",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": true,
+        "strict_attack_water": "BlockPos{x=3351, y=62, z=-457}",
+        "original_monster_pass16": 8,
+        "registered_pass16": 8,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      },
+      "B": {
+        "biome": "beach",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": true,
+        "strict_attack_water": "BlockPos{x=3351, y=62, z=-457}",
+        "original_monster_pass16": 8,
+        "registered_pass16": 8,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      }
+    },
+    {
+      "route": "clear_far_east_beach",
+      "group": "old_one_step",
+      "position": "BlockPos{x=3352, y=63, z=-456}",
+      "A": {
+        "biome": "beach",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": true,
+        "strict_attack_water": "BlockPos{x=3351, y=62, z=-456}",
+        "original_monster_pass16": 8,
+        "registered_pass16": 8,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      },
+      "B": {
+        "biome": "beach",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": true,
+        "strict_attack_water": "BlockPos{x=3351, y=62, z=-456}",
+        "original_monster_pass16": 8,
+        "registered_pass16": 8,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      }
+    },
+    {
+      "route": "clear_far_east_beach",
+      "group": "old_one_step",
+      "position": "BlockPos{x=3352, y=63, z=-455}",
+      "A": {
+        "biome": "beach",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": true,
+        "strict_attack_water": "BlockPos{x=3352, y=62, z=-454}",
+        "original_monster_pass16": 8,
+        "registered_pass16": 8,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      },
+      "B": {
+        "biome": "beach",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": true,
+        "strict_attack_water": "BlockPos{x=3352, y=62, z=-454}",
+        "original_monster_pass16": 8,
+        "registered_pass16": 8,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      }
+    },
+    {
+      "route": "clear_far_east_beach",
+      "group": "old_one_step",
+      "position": "BlockPos{x=3353, y=63, z=-454}",
+      "A": {
+        "biome": "beach",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": true,
+        "strict_attack_water": "BlockPos{x=3352, y=62, z=-454}",
+        "original_monster_pass16": 8,
+        "registered_pass16": 8,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      },
+      "B": {
+        "biome": "beach",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": true,
+        "strict_attack_water": "BlockPos{x=3352, y=62, z=-454}",
+        "original_monster_pass16": 8,
+        "registered_pass16": 8,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      }
+    },
+    {
+      "route": "clear_far_east_beach",
+      "group": "old_one_step",
+      "position": "BlockPos{x=3353, y=63, z=-453}",
+      "A": {
+        "biome": "beach",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": true,
+        "strict_attack_water": "BlockPos{x=3353, y=62, z=-452}",
+        "original_monster_pass16": 8,
+        "registered_pass16": 8,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      },
+      "B": {
+        "biome": "beach",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": true,
+        "strict_attack_water": "BlockPos{x=3353, y=62, z=-452}",
+        "original_monster_pass16": 8,
+        "registered_pass16": 8,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      }
+    },
+    {
+      "route": "clear_far_east_beach",
+      "group": "old_one_step",
+      "position": "BlockPos{x=3354, y=63, z=-452}",
+      "A": {
+        "biome": "beach",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": true,
+        "strict_attack_water": "BlockPos{x=3353, y=62, z=-452}",
+        "original_monster_pass16": 8,
+        "registered_pass16": 8,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      },
+      "B": {
+        "biome": "beach",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": true,
+        "strict_attack_water": "BlockPos{x=3353, y=62, z=-452}",
+        "original_monster_pass16": 8,
+        "registered_pass16": 8,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      }
+    },
+    {
+      "route": "clear_far_east_beach",
+      "group": "old_one_step",
+      "position": "BlockPos{x=3354, y=63, z=-451}",
+      "A": {
+        "biome": "beach",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": true,
+        "strict_attack_water": "BlockPos{x=3353, y=62, z=-451}",
+        "original_monster_pass16": 8,
+        "registered_pass16": 8,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      },
+      "B": {
+        "biome": "beach",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": true,
+        "strict_attack_water": "BlockPos{x=3353, y=62, z=-451}",
+        "original_monster_pass16": 8,
+        "registered_pass16": 8,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      }
+    },
+    {
+      "route": "clear_far_east_beach",
+      "group": "old_one_step",
+      "position": "BlockPos{x=3354, y=63, z=-450}",
+      "A": {
+        "biome": "beach",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": true,
+        "strict_attack_water": "BlockPos{x=3354, y=62, z=-449}",
+        "original_monster_pass16": 8,
+        "registered_pass16": 8,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      },
+      "B": {
+        "biome": "beach",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": true,
+        "strict_attack_water": "BlockPos{x=3354, y=62, z=-449}",
+        "original_monster_pass16": 8,
+        "registered_pass16": 8,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      }
+    },
+    {
+      "route": "clear_far_east_beach",
+      "group": "old_one_step",
+      "position": "BlockPos{x=3355, y=63, z=-449}",
+      "A": {
+        "biome": "beach",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": true,
+        "strict_attack_water": "BlockPos{x=3354, y=62, z=-449}",
+        "original_monster_pass16": 8,
+        "registered_pass16": 8,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      },
+      "B": {
+        "biome": "beach",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": true,
+        "strict_attack_water": "BlockPos{x=3354, y=62, z=-449}",
+        "original_monster_pass16": 8,
+        "registered_pass16": 8,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      }
+    },
+    {
+      "route": "clear_far_east_beach",
+      "group": "new_two_step",
+      "position": "BlockPos{x=3353, y=63, z=-458}",
+      "A": {
+        "biome": "beach",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": false,
+        "strict_attack_water": "null",
+        "original_monster_pass16": 8,
+        "registered_pass16": 0,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      },
+      "B": {
+        "biome": "beach",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": true,
+        "strict_attack_water": "null",
+        "original_monster_pass16": 8,
+        "registered_pass16": 8,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      }
+    },
+    {
+      "route": "clear_far_east_beach",
+      "group": "new_two_step",
+      "position": "BlockPos{x=3353, y=63, z=-457}",
+      "A": {
+        "biome": "beach",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": false,
+        "strict_attack_water": "null",
+        "original_monster_pass16": 8,
+        "registered_pass16": 0,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      },
+      "B": {
+        "biome": "beach",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": true,
+        "strict_attack_water": "null",
+        "original_monster_pass16": 8,
+        "registered_pass16": 8,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      }
+    },
+    {
+      "route": "clear_far_east_beach",
+      "group": "new_two_step",
+      "position": "BlockPos{x=3353, y=63, z=-456}",
+      "A": {
+        "biome": "beach",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": false,
+        "strict_attack_water": "null",
+        "original_monster_pass16": 8,
+        "registered_pass16": 0,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      },
+      "B": {
+        "biome": "beach",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": true,
+        "strict_attack_water": "null",
+        "original_monster_pass16": 8,
+        "registered_pass16": 8,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      }
+    },
+    {
+      "route": "clear_far_east_beach",
+      "group": "new_two_step",
+      "position": "BlockPos{x=3353, y=63, z=-455}",
+      "A": {
+        "biome": "beach",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": false,
+        "strict_attack_water": "null",
+        "original_monster_pass16": 8,
+        "registered_pass16": 0,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      },
+      "B": {
+        "biome": "beach",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": true,
+        "strict_attack_water": "null",
+        "original_monster_pass16": 8,
+        "registered_pass16": 8,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      }
+    },
+    {
+      "route": "clear_far_east_beach",
+      "group": "new_two_step",
+      "position": "BlockPos{x=3354, y=63, z=-460}",
+      "A": {
+        "biome": "beach",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": false,
+        "strict_attack_water": "null",
+        "original_monster_pass16": 8,
+        "registered_pass16": 0,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      },
+      "B": {
+        "biome": "beach",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": true,
+        "strict_attack_water": "null",
+        "original_monster_pass16": 8,
+        "registered_pass16": 8,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      }
+    },
+    {
+      "route": "clear_far_east_beach",
+      "group": "new_two_step",
+      "position": "BlockPos{x=3354, y=63, z=-454}",
+      "A": {
+        "biome": "beach",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": false,
+        "strict_attack_water": "null",
+        "original_monster_pass16": 8,
+        "registered_pass16": 0,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      },
+      "B": {
+        "biome": "beach",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": true,
+        "strict_attack_water": "null",
+        "original_monster_pass16": 8,
+        "registered_pass16": 8,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      }
+    },
+    {
+      "route": "clear_far_east_beach",
+      "group": "new_two_step",
+      "position": "BlockPos{x=3354, y=63, z=-453}",
+      "A": {
+        "biome": "beach",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": false,
+        "strict_attack_water": "null",
+        "original_monster_pass16": 8,
+        "registered_pass16": 0,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      },
+      "B": {
+        "biome": "beach",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": true,
+        "strict_attack_water": "null",
+        "original_monster_pass16": 8,
+        "registered_pass16": 8,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      }
+    },
+    {
+      "route": "clear_far_east_beach",
+      "group": "new_two_step",
+      "position": "BlockPos{x=3355, y=63, z=-452}",
+      "A": {
+        "biome": "beach",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": false,
+        "strict_attack_water": "null",
+        "original_monster_pass16": 8,
+        "registered_pass16": 0,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      },
+      "B": {
+        "biome": "beach",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": true,
+        "strict_attack_water": "null",
+        "original_monster_pass16": 8,
+        "registered_pass16": 8,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      }
+    },
+    {
+      "route": "clear_far_east_beach",
+      "group": "new_two_step",
+      "position": "BlockPos{x=3355, y=63, z=-451}",
+      "A": {
+        "biome": "beach",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": false,
+        "strict_attack_water": "null",
+        "original_monster_pass16": 8,
+        "registered_pass16": 0,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      },
+      "B": {
+        "biome": "beach",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": true,
+        "strict_attack_water": "null",
+        "original_monster_pass16": 8,
+        "registered_pass16": 8,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      }
+    },
+    {
+      "route": "clear_far_east_beach",
+      "group": "new_two_step",
+      "position": "BlockPos{x=3355, y=63, z=-450}",
+      "A": {
+        "biome": "beach",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": false,
+        "strict_attack_water": "null",
+        "original_monster_pass16": 8,
+        "registered_pass16": 0,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      },
+      "B": {
+        "biome": "beach",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": true,
+        "strict_attack_water": "null",
+        "original_monster_pass16": 8,
+        "registered_pass16": 8,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      }
+    },
+    {
+      "route": "clear_far_east_beach",
+      "group": "new_two_step",
+      "position": "BlockPos{x=3356, y=63, z=-449}",
+      "A": {
+        "biome": "beach",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": false,
+        "strict_attack_water": "null",
+        "original_monster_pass16": 8,
+        "registered_pass16": 0,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      },
+      "B": {
+        "biome": "beach",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": true,
+        "strict_attack_water": "null",
+        "original_monster_pass16": 8,
+        "registered_pass16": 8,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      }
+    },
+    {
+      "route": "clear_far_east_beach",
+      "group": "new_two_step",
+      "position": "BlockPos{x=3356, y=63, z=-448}",
+      "A": {
+        "biome": "beach",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": false,
+        "strict_attack_water": "null",
+        "original_monster_pass16": 8,
+        "registered_pass16": 0,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      },
+      "B": {
+        "biome": "beach",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": true,
+        "strict_attack_water": "null",
+        "original_monster_pass16": 8,
+        "registered_pass16": 8,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      }
+    },
+    {
+      "route": "clear_far_east_beach",
+      "group": "new_two_step",
+      "position": "BlockPos{x=3356, y=63, z=-447}",
+      "A": {
+        "biome": "beach",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": false,
+        "strict_attack_water": "null",
+        "original_monster_pass16": 8,
+        "registered_pass16": 0,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      },
+      "B": {
+        "biome": "beach",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": true,
+        "strict_attack_water": "null",
+        "original_monster_pass16": 8,
+        "registered_pass16": 8,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      }
+    },
+    {
+      "route": "clear_far_east_beach",
+      "group": "new_two_step",
+      "position": "BlockPos{x=3357, y=63, z=-446}",
+      "A": {
+        "biome": "beach",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": false,
+        "strict_attack_water": "null",
+        "original_monster_pass16": 8,
+        "registered_pass16": 0,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      },
+      "B": {
+        "biome": "beach",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": true,
+        "strict_attack_water": "null",
+        "original_monster_pass16": 8,
+        "registered_pass16": 8,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      }
+    },
+    {
+      "route": "clear_far_east_beach",
+      "group": "new_two_step",
+      "position": "BlockPos{x=3357, y=63, z=-445}",
+      "A": {
+        "biome": "beach",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": false,
+        "strict_attack_water": "null",
+        "original_monster_pass16": 8,
+        "registered_pass16": 0,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      },
+      "B": {
+        "biome": "beach",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": true,
+        "strict_attack_water": "null",
+        "original_monster_pass16": 8,
+        "registered_pass16": 8,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      }
+    },
+    {
+      "route": "clear_far_east_beach",
+      "group": "new_two_step",
+      "position": "BlockPos{x=3357, y=63, z=-444}",
+      "A": {
+        "biome": "beach",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": false,
+        "strict_attack_water": "null",
+        "original_monster_pass16": 8,
+        "registered_pass16": 0,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      },
+      "B": {
+        "biome": "beach",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": true,
+        "strict_attack_water": "null",
+        "original_monster_pass16": 8,
+        "registered_pass16": 8,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      }
+    },
+    {
+      "route": "clear_far_east_beach",
+      "group": "new_two_step",
+      "position": "BlockPos{x=3357, y=63, z=-443}",
+      "A": {
+        "biome": "beach",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": false,
+        "strict_attack_water": "null",
+        "original_monster_pass16": 8,
+        "registered_pass16": 0,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      },
+      "B": {
+        "biome": "beach",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": true,
+        "strict_attack_water": "null",
+        "original_monster_pass16": 8,
+        "registered_pass16": 8,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      }
+    },
+    {
+      "route": "clear_far_east_beach",
+      "group": "new_two_step",
+      "position": "BlockPos{x=3357, y=63, z=-442}",
+      "A": {
+        "biome": "beach",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": false,
+        "strict_attack_water": "null",
+        "original_monster_pass16": 8,
+        "registered_pass16": 0,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      },
+      "B": {
+        "biome": "beach",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": true,
+        "strict_attack_water": "null",
+        "original_monster_pass16": 8,
+        "registered_pass16": 8,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      }
+    },
+    {
+      "route": "clear_far_east_beach",
+      "group": "new_two_step",
+      "position": "BlockPos{x=3357, y=63, z=-441}",
+      "A": {
+        "biome": "beach",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": false,
+        "strict_attack_water": "null",
+        "original_monster_pass16": 8,
+        "registered_pass16": 0,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      },
+      "B": {
+        "biome": "beach",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": true,
+        "strict_attack_water": "null",
+        "original_monster_pass16": 8,
+        "registered_pass16": 8,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      }
+    },
+    {
+      "route": "clear_far_east_beach",
+      "group": "new_two_step",
+      "position": "BlockPos{x=3357, y=63, z=-440}",
+      "A": {
+        "biome": "beach",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": false,
+        "strict_attack_water": "null",
+        "original_monster_pass16": 8,
+        "registered_pass16": 0,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      },
+      "B": {
+        "biome": "beach",
+        "pool_weight": 2,
+        "original_ground": true,
+        "habitat": true,
+        "strict_attack_water": "null",
+        "original_monster_pass16": 8,
+        "registered_pass16": 8,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      }
+    },
+    {
+      "route": "controlled_geometry",
+      "group": "old_adjacent",
+      "position": "BlockPos{x=0, y=181, z=0}",
+      "A": {
+        "biome": "savanna",
+        "pool_weight": 0,
+        "original_ground": true,
+        "habitat": true,
+        "strict_attack_water": "BlockPos{x=1, y=180, z=0}",
+        "original_monster_pass16": 8,
+        "registered_pass16": 8,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      },
+      "B": {
+        "biome": "savanna",
+        "pool_weight": 0,
+        "original_ground": true,
+        "habitat": true,
+        "strict_attack_water": "BlockPos{x=1, y=180, z=0}",
+        "original_monster_pass16": 8,
+        "registered_pass16": 8,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      }
+    },
+    {
+      "route": "controlled_geometry",
+      "group": "straight_two_step",
+      "position": "BlockPos{x=0, y=181, z=0}",
+      "A": {
+        "biome": "savanna",
+        "pool_weight": 0,
+        "original_ground": true,
+        "habitat": false,
+        "strict_attack_water": "null",
+        "original_monster_pass16": 8,
+        "registered_pass16": 0,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      },
+      "B": {
+        "biome": "savanna",
+        "pool_weight": 0,
+        "original_ground": true,
+        "habitat": true,
+        "strict_attack_water": "null",
+        "original_monster_pass16": 8,
+        "registered_pass16": 8,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      }
+    },
+    {
+      "route": "controlled_geometry",
+      "group": "diagonal_two_step",
+      "position": "BlockPos{x=0, y=181, z=0}",
+      "A": {
+        "biome": "savanna",
+        "pool_weight": 0,
+        "original_ground": true,
+        "habitat": false,
+        "strict_attack_water": "null",
+        "original_monster_pass16": 8,
+        "registered_pass16": 0,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      },
+      "B": {
+        "biome": "savanna",
+        "pool_weight": 0,
+        "original_ground": true,
+        "habitat": true,
+        "strict_attack_water": "null",
+        "original_monster_pass16": 8,
+        "registered_pass16": 8,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      }
+    },
+    {
+      "route": "controlled_geometry",
+      "group": "blocked_middle_wall",
+      "position": "BlockPos{x=0, y=181, z=0}",
+      "A": {
+        "biome": "savanna",
+        "pool_weight": 0,
+        "original_ground": true,
+        "habitat": false,
+        "strict_attack_water": "null",
+        "original_monster_pass16": 8,
+        "registered_pass16": 0,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      },
+      "B": {
+        "biome": "savanna",
+        "pool_weight": 0,
+        "original_ground": true,
+        "habitat": false,
+        "strict_attack_water": "null",
+        "original_monster_pass16": 8,
+        "registered_pass16": 0,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      }
+    },
+    {
+      "route": "controlled_geometry",
+      "group": "unsupported_middle",
+      "position": "BlockPos{x=0, y=181, z=0}",
+      "A": {
+        "biome": "savanna",
+        "pool_weight": 0,
+        "original_ground": true,
+        "habitat": false,
+        "strict_attack_water": "null",
+        "original_monster_pass16": 8,
+        "registered_pass16": 0,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      },
+      "B": {
+        "biome": "savanna",
+        "pool_weight": 0,
+        "original_ground": true,
+        "habitat": false,
+        "strict_attack_water": "null",
+        "original_monster_pass16": 8,
+        "registered_pass16": 0,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      }
+    },
+    {
+      "route": "controlled_geometry",
+      "group": "deep_target",
+      "position": "BlockPos{x=0, y=181, z=0}",
+      "A": {
+        "biome": "savanna",
+        "pool_weight": 0,
+        "original_ground": true,
+        "habitat": false,
+        "strict_attack_water": "null",
+        "original_monster_pass16": 8,
+        "registered_pass16": 0,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      },
+      "B": {
+        "biome": "savanna",
+        "pool_weight": 0,
+        "original_ground": true,
+        "habitat": false,
+        "strict_attack_water": "null",
+        "original_monster_pass16": 8,
+        "registered_pass16": 0,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      }
+    },
+    {
+      "route": "controlled_geometry",
+      "group": "three_step_too_far",
+      "position": "BlockPos{x=0, y=181, z=0}",
+      "A": {
+        "biome": "savanna",
+        "pool_weight": 0,
+        "original_ground": true,
+        "habitat": false,
+        "strict_attack_water": "null",
+        "original_monster_pass16": 8,
+        "registered_pass16": 0,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      },
+      "B": {
+        "biome": "savanna",
+        "pool_weight": 0,
+        "original_ground": true,
+        "habitat": false,
+        "strict_attack_water": "null",
+        "original_monster_pass16": 8,
+        "registered_pass16": 0,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      }
+    },
+    {
+      "route": "controlled_geometry",
+      "group": "waterlogged_stair",
+      "position": "BlockPos{x=0, y=181, z=0}",
+      "A": {
+        "biome": "savanna",
+        "pool_weight": 0,
+        "original_ground": true,
+        "habitat": false,
+        "strict_attack_water": "null",
+        "original_monster_pass16": 8,
+        "registered_pass16": 0,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      },
+      "B": {
+        "biome": "savanna",
+        "pool_weight": 0,
+        "original_ground": true,
+        "habitat": false,
+        "strict_attack_water": "null",
+        "original_monster_pass16": 8,
+        "registered_pass16": 0,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      }
+    },
+    {
+      "route": "controlled_geometry",
+      "group": "blocked_water_ceiling",
+      "position": "BlockPos{x=0, y=181, z=0}",
+      "A": {
+        "biome": "savanna",
+        "pool_weight": 0,
+        "original_ground": true,
+        "habitat": false,
+        "strict_attack_water": "null",
+        "original_monster_pass16": 8,
+        "registered_pass16": 0,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      },
+      "B": {
+        "biome": "savanna",
+        "pool_weight": 0,
+        "original_ground": true,
+        "habitat": false,
+        "strict_attack_water": "null",
+        "original_monster_pass16": 8,
+        "registered_pass16": 0,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      }
+    },
+    {
+      "route": "controlled_geometry",
+      "group": "dry_no_water",
+      "position": "BlockPos{x=0, y=181, z=0}",
+      "A": {
+        "biome": "savanna",
+        "pool_weight": 0,
+        "original_ground": true,
+        "habitat": false,
+        "strict_attack_water": "null",
+        "original_monster_pass16": 8,
+        "registered_pass16": 0,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      },
+      "B": {
+        "biome": "savanna",
+        "pool_weight": 0,
+        "original_ground": true,
+        "habitat": false,
+        "strict_attack_water": "null",
+        "original_monster_pass16": 8,
+        "registered_pass16": 0,
+        "collision_free": true,
+        "sky": true,
+        "light": "15/0/4"
+      }
+    }
+  ],
+  "scope": "True registered spawn predicate tests at actual naturally generated FULL terrain and controlled geometry; not natural entity generation samples. B partial low-memory stop saved four dims; retry only missing routes. Direct production release damage control. No ordinary new natural UUID claimed.",
+  "files": {
+    "two-step-B-habitat.javap": "195aa0aa40c4ab03113228005b53ffcc9e8fb4a181ef9e4350b07d9400f8e655",
+    "runner-two-step-A.py": "306c5d78fc61ddadab11baa79f01d1e471d3fb7a4c36f7101f2a1201a68c645e",
+    "A-native-qualification.log": "866edaee5d1ecb79e8e5c89cdb1443e409153b1e57428053ee37b8f916cff7d3",
+    "B-retry-remaining.log": "f6d45366976ab8b1f9c25661d421f6e88bfc16d079e112004654ee2f86438d54",
+    "drowner-two-step-spawn-only.patch": "15968bc18b43b4b0a83f16eac079eeb99b6281b0ba146b29cbdb4e341e4ede01",
+    "ordinary-followup.java": "c30e4ecb85fdbc209561e85e46bf45d050d59dece5e279b0f623e8b0f860c5f0",
+    "runner-two-step-B.py": "2659989bc028b306f9cdba52e34395975b3f91d47ed8f50cf4fa19d3aca9aac4",
+    "two-step-private-build-receipt.json": "f55d923f69eeeca604ed5a060fafaf97245604460b92c0d9958eb51eac880a34",
+    "Wild275Observer.java": "f82c9b9de28c6c8f835a9fbb0675254af9ee143a2ba9f9470d874b98de00c7fc",
+    "B-retry-source.java": "31f3f1888cb2d3587591f1eee608d10ab7e00f301877f253eb49cc6ef2165319",
+    "two-step-shore-NBT-estimate.json": "817ef1508ed241910279b44e2769fc38900ff3354e887a1c0ba32f557da15a93",
+    "B-partial-graceful-low-memory.log": "1e97424091e58a3d0784b26f6b0d6620fc01e2fcfe8896b01a515f8dd730d78e",
+    "two-step-A-habitat.javap": "a6756ea589b6374898ca9d68a49ddba9c2f238e81ec8273563cfcb13ac15fdcc",
+    "preparation-receipt.json": "95e8d7c560752e4664a9bea42a581501f1e34406167d4cf64aacfe8a6e4cfae5",
+    "estimate-two-step-shore.py": "c8ab5ff78e691d486de1ead5c6a3a337fdca26e14eecfe9472aab312a09aa10c"
+  }
+}
