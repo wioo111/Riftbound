@@ -1,0 +1,11 @@
+{
+ "baseline_sha256":"a0eb564ab5e5f2636f559e4c88e92bb7cf9761ab69c702d05767c543a42cf2e4",
+ "private_candidate_sha256":"05636a6e383ce8a816b2edb9e2b2683b58ea116b1dc41077a26714558c773837",
+ "observer_sha256":"2714ee41b1bfe5fc5e4401e38706fd5bd3fd1692a2ded1560707fd789784b862",
+ "Destroyer":"A canceled an actual lethal hit and owned segments disappeared. B preserved same segment identities on cancellation, cleaned on the second actual lethal hit, emitted one loot transaction with 3 destroyer prisms and 1 charged prism.",
+ "BrainGuard":"A retired authoritative guard slot on canceled actual lethal hit. B preserved slot on cancellation and released only on second actual lethal hit; single drops event with no item.",
+ "Eater":"A and B both pass natural segment kill path plus canceled root and normal second death, 9 shadow scales once; no old defect reproduced on this route.",
+ "Deerclops":"Both first probes did not reliably observe actual revivable corpse by immediate local entity lookup. Real loot emitted, but corpse semantics HOLD pending native EntityJoinLevelEvent control.",
+ "other_cases":"Brain root, Eye, Ray/Pup, Wyrm, KingSlime, AcidBeetle not exercised in these arms.",
+ "terminal":"Each private Forge 47.3.0 instance normally saved Overworld, Nether, End, Far Rift and returned JVM exit 0, EOF. Baseline/aggregate expected failed assertions remain visible."
+}
