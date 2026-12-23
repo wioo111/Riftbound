@@ -1,0 +1,212 @@
+2026-12-23 04:56:07,698 main WARN Advanced terminal features are not available in this environment
+[04:56:07] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeserver, --fml.forgeVersion, 47.3.0, --fml.mcVersion, 1.20.1, --fml.forgeGroup, net.minecraftforge, --fml.mcpVersion, 20230612.114412, nogui]
+[04:56:07] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher 10.0.9+10.0.9+main.dcd20f30 starting: java version 17.0.21.1 by Eclipse Adoptium; OS Linux arch amd64 version 6.18.64
+[04:56:07] [main/WARN] [ne.mi.fm.lo.FMLConfig/CORE]: Configuration file /workspace/scratch/8b668d397669/qa-route271-gui/lost-village-specific-candidate/declining273-r2/run-crypt273-B/config/fml.toml is not correct. Correcting
+[04:56:07] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowHeight] was corrected from null to 480
+[04:56:07] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowControl] was corrected from null to true
+[04:56:07] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowFBScale] was corrected from null to 1
+[04:56:07] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowProvider] was corrected from null to fmlearlywindow
+[04:56:07] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowWidth] was corrected from null to 854
+[04:56:07] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowMaximized] was corrected from null to false
+[04:56:07] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [defaultConfigPath] was corrected from null to defaultconfigs
+[04:56:07] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [disableOptimizedDFU] was corrected from null to true
+[04:56:07] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowSkipGLVersions] was corrected from null to []
+[04:56:07] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [maxThreads] was corrected from null to -1
+[04:56:07] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowSquir] was corrected from null to false
+[04:56:07] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowShowCPU] was corrected from null to false
+[04:56:08] [main/INFO] [ne.mi.fm.lo.ImmediateWindowHandler/]: ImmediateWindowProvider not loading because launch target is forgeserver
+[04:56:08] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.5 Source=union:/workspace/scratch/8b668d397669/qa-route271-gui/lost-village-specific-candidate/declining273-r2/run-crypt273-B/libraries/org/spongepowered/mixin/0.8.5/mixin-0.8.5.jar%2365!/ Service=ModLauncher Env=SERVER
+[04:56:08] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /workspace/scratch/8b668d397669/qa-route271-gui/lost-village-specific-candidate/declining273-r2/run-crypt273-B/libraries/net/minecraftforge/fmlcore/1.20.1-47.3.0/fmlcore-1.20.1-47.3.0.jar is missing mods.toml file
+[04:56:08] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /workspace/scratch/8b668d397669/qa-route271-gui/lost-village-specific-candidate/declining273-r2/run-crypt273-B/libraries/net/minecraftforge/javafmllanguage/1.20.1-47.3.0/javafmllanguage-1.20.1-47.3.0.jar is missing mods.toml file
+[04:56:08] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /workspace/scratch/8b668d397669/qa-route271-gui/lost-village-specific-candidate/declining273-r2/run-crypt273-B/libraries/net/minecraftforge/lowcodelanguage/1.20.1-47.3.0/lowcodelanguage-1.20.1-47.3.0.jar is missing mods.toml file
+[04:56:08] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /workspace/scratch/8b668d397669/qa-route271-gui/lost-village-specific-candidate/declining273-r2/run-crypt273-B/libraries/net/minecraftforge/mclanguage/1.20.1-47.3.0/mclanguage-1.20.1-47.3.0.jar is missing mods.toml file
+[04:56:09] [main/INFO] [ne.mi.fm.lo.mo.JarInJarDependencyLocator/]: Found 2 dependencies adding them to mods collection
+[04:56:11] [main/INFO] [mixin/]: Compatibility level set to JAVA_17
+[04:56:11] [main/INFO] [cp.mo.mo.LaunchServiceHandler/MODLAUNCHER]: Launching target 'forgeserver' with arguments [nogui]
+[04:56:23] [modloading-worker-0/INFO] [ne.mi.co.ForgeMod/FORGEMOD]: Forge mod loading, version 47.3.0, for MC 1.20.1 with MCP 20230612.114412
+[04:56:23] [modloading-worker-0/INFO] [ne.mi.co.MinecraftForge/FORGE]: MinecraftForge v47.3.0 Initialized
+[04:56:26] [Forge Version Check/INFO] [ne.mi.fm.VersionChecker/]: Global Forge version check system disabled, no further processing.
+[04:56:28] [main/INFO] [mojang/YggdrasilAuthenticationService]: Environment: authHost='https://authserver.mojang.com', accountsHost='https://api.mojang.com', sessionHost='https://sessionserver.mojang.com', servicesHost='https://api.minecraftservices.com', name='PROD'
+[04:56:28] [main/WARN] [ne.mi.co.ForgeHooks/WP]: The following mods have version differences that were not resolved:
+nightgateqa (version 1 -> MISSING)
+Things may not work well.
+[04:56:28] [Yggdrasil Key Fetcher/ERROR] [mojang/YggdrasilServicesKeyInfo]: Failed to request yggdrasil public key
+com.mojang.authlib.exceptions.AuthenticationUnavailableException: Cannot contact authentication server
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:119) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:91) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilServicesKeyInfo.fetch(YggdrasilServicesKeyInfo.java:94) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilServicesKeyInfo.lambda$get$1(YggdrasilServicesKeyInfo.java:81) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:539) ~[?:?] {}
+	at java.util.concurrent.FutureTask.runAndReset(FutureTask.java:305) ~[?:?] {}
+	at java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:305) ~[?:?] {}
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136) ~[?:?] {}
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635) ~[?:?] {}
+	at java.lang.Thread.run(Thread.java:840) ~[?:?] {}
+Caused by: java.net.UnknownHostException: api.minecraftservices.com
+	at sun.nio.ch.NioSocketImpl.connect(NioSocketImpl.java:572) ~[?:?] {}
+	at java.net.SocksSocketImpl.connect(SocksSocketImpl.java:351) ~[?:?] {}
+	at java.net.Socket.connect(Socket.java:633) ~[?:?] {}
+	at sun.security.ssl.SSLSocketImpl.connect(SSLSocketImpl.java:304) ~[?:?] {}
+	at sun.net.NetworkClient.doConnect(NetworkClient.java:178) ~[?:?] {}
+	at sun.net.www.http.HttpClient.openServer(HttpClient.java:541) ~[?:?] {}
+	at sun.net.www.http.HttpClient.openServer(HttpClient.java:646) ~[?:?] {}
+	at sun.net.www.protocol.https.HttpsClient.<init>(HttpsClient.java:267) ~[?:?] {}
+	at sun.net.www.protocol.https.HttpsClient.New(HttpsClient.java:381) ~[?:?] {}
+	at sun.net.www.protocol.https.AbstractDelegateHttpsURLConnection.getNewHttpClient(AbstractDelegateHttpsURLConnection.java:196) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.plainConnect0(HttpURLConnection.java:1310) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.plainConnect(HttpURLConnection.java:1151) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.connect(HttpURLConnection.java:1080) ~[?:?] {}
+	at sun.net.www.protocol.https.AbstractDelegateHttpsURLConnection.connect(AbstractDelegateHttpsURLConnection.java:181) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.getInputStream0(HttpURLConnection.java:1719) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.getInputStream(HttpURLConnection.java:1644) ~[?:?] {}
+	at sun.net.www.protocol.https.HttpsURLConnectionImpl.getInputStream(HttpsURLConnectionImpl.java:224) ~[?:?] {}
+	at com.mojang.authlib.HttpAuthenticationService.performGetRequest(HttpAuthenticationService.java:140) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:96) ~[authlib-4.0.43.jar%2375!/:?] {}
+	... 9 more
+[04:56:29] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/workspace/scratch/8b668d397669/qa-route271-gui/lost-village-specific-candidate/declining273-r2/run-crypt273-B/libraries/net/minecraft/server/1.20.1-20230612.114412/server-1.20.1-20230612.114412-srg.jar%23105!/assets/.mcassetsroot' uses unexpected schema
+[04:56:29] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/workspace/scratch/8b668d397669/qa-route271-gui/lost-village-specific-candidate/declining273-r2/run-crypt273-B/libraries/net/minecraft/server/1.20.1-20230612.114412/server-1.20.1-20230612.114412-srg.jar%23105!/data/.mcassetsroot' uses unexpected schema
+[04:56:29] [main/WARN] [minecraft/Pack]: Missing metadata in pack mod:lostchart271qa
+[04:56:29] [main/WARN] [minecraft/MinecraftServer]: Missing data pack mod:lostchart271qa
+[04:56:32] [main/INFO] [minecraft/RecipeManager]: Loaded 7 recipes
+[04:56:32] [main/INFO] [minecraft/AdvancementList]: Loaded 1421 advancements
+[04:56:33] [Server thread/INFO] [minecraft/DedicatedServer]: Starting minecraft server version 1.20.1
+[04:56:33] [Server thread/INFO] [minecraft/DedicatedServer]: Loading properties
+[04:56:33] [Server thread/INFO] [minecraft/DedicatedServer]: Default game type: SURVIVAL
+[04:56:33] [Server thread/INFO] [minecraft/MinecraftServer]: Generating keypair
+[04:56:33] [Server thread/INFO] [minecraft/DedicatedServer]: Starting Minecraft server on 127.0.0.1:25980
+[04:56:33] [Server thread/INFO] [minecraft/ServerConnectionListener]: Using epoll channel type
+[04:56:33] [Server thread/WARN] [io.ne.ut.in.MacAddressUtil/]: Failed to find a usable hardware address from the network interfaces; using random bytes: 56:51:a2:13:69:e3:08:1d
+[04:56:33] [Server thread/INFO] [de.ri.wo.LocalUndergroundBiomes/]: Riftstrata local underground biome scope attached to vanilla Overworld
+[04:56:33] [Server thread/INFO] [minecraft/DedicatedServer]: Preparing level "LostChart271Synthetic"
+[04:56:41] [Server thread/INFO] [minecraft/MinecraftServer]: Preparing start region for dimension minecraft:overworld
+[04:56:59] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[04:56:59] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[04:56:59] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[04:56:59] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[04:56:59] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[04:56:59] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[04:56:59] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[04:56:59] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[04:56:59] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[04:56:59] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[04:56:59] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[04:56:59] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[04:56:59] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[04:56:59] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[04:56:59] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[04:56:59] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[04:56:59] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[04:56:59] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[04:56:59] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[04:56:59] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[04:56:59] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[04:56:59] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[04:56:59] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[04:56:59] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[04:56:59] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[04:56:59] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[04:56:59] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[04:56:59] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[04:56:59] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[04:56:59] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[04:56:59] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[04:56:59] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[04:56:59] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[04:56:59] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[04:56:59] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[04:56:59] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[04:56:59] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[04:56:59] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[04:57:00] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[04:57:00] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[04:57:01] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[04:57:01] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[04:57:02] [Server thread/INFO] [minecraft/LoggerChunkProgressListener]: Time elapsed: 21563 ms
+[04:57:02] [Server thread/INFO] [minecraft/DedicatedServer]: Done (28.947s)! For help, type "help"
+[04:57:02] [LanServerPinger #1/WARN] [minecraft/LanServerPinger]: LanServerPinger: Network is unreachable
+[04:57:02] [Server thread/INFO] [ne.mi.se.pe.PermissionAPI/]: Successfully initialized permission handler forge:default_handler
+[04:57:02] [Server thread/INFO] [minecraft/PlayerList]: LostChartProbe271[embedded] logged in with entity id 34 at (161.5, 63.0, 979.5)
+[04:57:02] [Server thread/INFO] [minecraft/MinecraftServer]: LostChartProbe271 joined the game
+LOST_CHART271 START natural=riftstrata:long_night/declining_village candidate=true synthetic vanilla merchant only; no test tickets
+[04:57:08] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 3629ms or 72 ticks behind
+LOST_CHART271 B_TRUE_NEGATIVE variant=riftstrata:long_night/declining_village candidate=Result[status=AREA, dimension=ResourceKey[minecraft:dimension / minecraft:overworld], position=BlockPos{x=-344, y=69, z=1672}, evidence=placement_candidate] heldPreserved=false
+LOST_CHART271 DECLINING273_B_CONTROLLED_ONE_BLOCK old=Block{minecraft:cobblestone} air=Block{minecraft:air} overhead=Block{minecraft:cobblestone} pos=BlockPos{x=166, y=61, z=991}
+LOST_CHART271 DECLINING273_GEOMETRY arm=B lip=Block{minecraft:air} overhead=Block{minecraft:cobblestone} lootSeed=-7147484035237769695
+LOST_CHART271 DECLINING273_MAIN_ROUTE_START stations=43 native survival, no interim teleport/door interaction
+LOST_CHART271 DECLINING273_WALK index=0 actor=(161.5, 63.0, 979.5) hp=20.0
+LOST_CHART271 DECLINING273_WALK index=1 actor=(162.5, 63.0, 979.5) hp=20.0
+LOST_CHART271 DECLINING273_WALK index=2 actor=(163.5, 63.0, 979.5) hp=20.0
+LOST_CHART271 DECLINING273_WALK index=3 actor=(164.5, 63.0, 979.5) hp=20.0
+LOST_CHART271 DECLINING273_WALK index=4 actor=(165.5, 63.0, 979.5) hp=20.0
+LOST_CHART271 DECLINING273_WALK index=5 actor=(165.5, 63.0, 980.5) hp=20.0
+LOST_CHART271 DECLINING273_WALK index=6 actor=(165.5, 63.0, 981.5) hp=20.0
+LOST_CHART271 DECLINING273_WALK index=7 actor=(165.5, 63.0, 982.5) hp=20.0
+LOST_CHART271 DECLINING273_WALK index=8 actor=(165.5, 63.0, 983.5) hp=20.0
+LOST_CHART271 DECLINING273_WALK index=9 actor=(165.5, 63.0, 984.5) hp=20.0
+LOST_CHART271 DECLINING273_WALK index=10 actor=(165.5, 63.0, 985.5) hp=20.0
+LOST_CHART271 DECLINING273_WALK index=11 actor=(165.5, 63.0, 986.5) hp=20.0
+LOST_CHART271 DECLINING273_WALK index=12 actor=(166.5, 63.0, 986.5) hp=20.0
+LOST_CHART271 DECLINING273_WALK index=13 actor=(166.5, 62.0, 987.5) hp=20.0
+LOST_CHART271 DECLINING273_WALK index=14 actor=(166.5, 61.0, 988.5) hp=20.0
+LOST_CHART271 DECLINING273_WALK index=15 actor=(166.5, 60.0, 989.5) hp=20.0
+LOST_CHART271 DECLINING273_WALK index=16 actor=(166.5, 60.0, 990.5) hp=20.0
+LOST_CHART271 DECLINING273_WALK index=17 actor=(166.5, 59.0, 991.5) hp=20.0
+LOST_CHART271 DECLINING273_WALK index=18 actor=(166.5, 59.0, 992.5) hp=20.0
+LOST_CHART271 DECLINING273_WALK index=19 actor=(166.5, 59.0, 993.5) hp=20.0
+LOST_CHART271 DECLINING273_WALK index=20 actor=(166.5, 59.0, 994.5) hp=20.0
+LOST_CHART271 DECLINING273_CRYPT_REAL visible=MutableBlockPos{x=167, y=59, z=995} actor=(166.5, 59.0, 995.5)
+LOST_CHART271 DECLINING273_WALK index=21 actor=(166.5, 59.0, 995.5) hp=20.0
+LOST_CHART271 DECLINING273_WALK index=22 actor=(166.5, 59.0, 994.5) hp=20.0
+LOST_CHART271 DECLINING273_WALK index=23 actor=(166.5, 59.0, 993.5) hp=20.0
+LOST_CHART271 DECLINING273_WALK index=24 actor=(166.5, 59.0, 992.5) hp=20.0
+LOST_CHART271 DECLINING273_WALK index=25 actor=(166.5, 59.0, 991.5) hp=20.0
+LOST_CHART271 DECLINING273_WALK index=26 actor=(166.5, 60.0, 990.520000011921) hp=20.0
+LOST_CHART271 DECLINING273_WALK index=27 actor=(166.5, 60.0, 989.5) hp=20.0
+LOST_CHART271 DECLINING273_WALK index=28 actor=(166.5, 61.0, 988.520000011921) hp=20.0
+LOST_CHART271 DECLINING273_WALK index=29 actor=(166.5, 62.0, 987.520000011921) hp=20.0
+LOST_CHART271 DECLINING273_WALK index=30 actor=(166.5, 63.0, 986.520000011921) hp=20.0
+LOST_CHART271 DECLINING273_WALK index=31 actor=(165.5, 63.0, 986.5) hp=20.0
+LOST_CHART271 DECLINING273_WALK index=32 actor=(165.5, 63.0, 985.5) hp=20.0
+LOST_CHART271 DECLINING273_WALK index=33 actor=(165.5, 63.0, 984.5) hp=20.0
+LOST_CHART271 DECLINING273_WALK index=34 actor=(165.5, 63.0, 983.5) hp=20.0
+LOST_CHART271 DECLINING273_WALK index=35 actor=(165.5, 63.0, 982.5) hp=20.0
+LOST_CHART271 DECLINING273_WALK index=36 actor=(165.5, 63.0, 981.5) hp=20.0
+LOST_CHART271 DECLINING273_WALK index=37 actor=(165.5, 63.0, 980.5) hp=20.0
+LOST_CHART271 DECLINING273_WALK index=38 actor=(165.5, 63.0, 979.5) hp=20.0
+LOST_CHART271 DECLINING273_WALK index=39 actor=(164.5, 63.0, 979.5) hp=20.0
+LOST_CHART271 DECLINING273_WALK index=40 actor=(163.5, 63.0, 979.5) hp=20.0
+LOST_CHART271 DECLINING273_WALK index=41 actor=(162.5, 63.0, 979.5) hp=20.0
+LOST_CHART271 DECLINING273_WALK index=42 actor=(161.5, 63.0, 979.5) hp=20.0
+LOST_CHART271 DECLINING273_MAIN_ROUNDTRIP pos=(161.5, 63.0, 979.5) HP=20.0 stations=43
+LOST_CHART271 DECLINING273_CONTROLLED_CLOCK phase=2 dayTime=26200 gameTime=2271 mob/rules/brain unchanged
+LOST_CHART271 DECLINING273_RESIDENTS phase=2 actualTicks=30 data=[22643575-06a2-4f07-8ccc-847ea0b39050:BlockPos{x=181, y=63, z=990}:sleep=Optional.empty:job=Optional[ResourceKey[minecraft:dimension / minecraft:overworld] BlockPos{x=170, y=63, z=988}], 645a364d-b5be-4b93-8562-e1589ee3ea92:BlockPos{x=178, y=64, z=991}:sleep=Optional.empty:job=Optional[ResourceKey[minecraft:dimension / minecraft:overworld] BlockPos{x=179, y=63, z=988}]]
+LOST_CHART271 DECLINING273_CONTROLLED_CLOCK phase=3 dayTime=36400 gameTime=2301 mob/rules/brain unchanged
+LOST_CHART271 DECLINING273_RESIDENTS phase=3 actualTicks=160 data=[645a364d-b5be-4b93-8562-e1589ee3ea92:BlockPos{x=179, y=63, z=992}:sleep=Optional[BlockPos{x=179, y=63, z=992}]:job=Optional[ResourceKey[minecraft:dimension / minecraft:overworld] BlockPos{x=179, y=63, z=988}], 22643575-06a2-4f07-8ccc-847ea0b39050:BlockPos{x=180, y=63, z=992}:sleep=Optional[BlockPos{x=180, y=63, z=992}]:job=Optional[ResourceKey[minecraft:dimension / minecraft:overworld] BlockPos{x=170, y=63, z=988}]]
+LOST_CHART271 DECLINING273_CONTROLLED_CLOCK phase=4 dayTime=48650 gameTime=2461 mob/rules/brain unchanged
+LOST_CHART271 DECLINING273_RESIDENTS phase=4 actualTicks=30 data=[645a364d-b5be-4b93-8562-e1589ee3ea92:BlockPos{x=179, y=63, z=992}:sleep=Optional.empty:job=Optional[ResourceKey[minecraft:dimension / minecraft:overworld] BlockPos{x=179, y=63, z=988}], 22643575-06a2-4f07-8ccc-847ea0b39050:BlockPos{x=180, y=63, z=992}:sleep=Optional.empty:job=Optional[ResourceKey[minecraft:dimension / minecraft:overworld] BlockPos{x=170, y=63, z=988}]]
+LOST_CHART271 DECLINING273_PASS actualDayNightDay=true twoOriginalResidents=true mainExit=true chamberStillDry=true normalTicks=620
+LOST_CHART271 STOP_NOW
+QA> forceload query; save-all flush; stop case ended
+[04:57:52] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: LostChartProbe271 lost connection: Disconnected
+[04:57:52] [Server thread/INFO] [minecraft/MinecraftServer]: LostChartProbe271 left the game
+[04:57:52] [Server thread/INFO] [minecraft/MinecraftServer]: No force loaded chunks were found in minecraft:overworld
+[04:57:52] [Server thread/INFO] [minecraft/MinecraftServer]: Saving the game (this may take a moment!)
+[04:57:53] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (LostChart271Synthetic): All chunks are saved
+[04:57:53] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (far_rift): All chunks are saved
+[04:57:53] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[04:57:53] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[04:57:53] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+[04:57:53] [Server thread/INFO] [minecraft/MinecraftServer]: Saved the game
+[04:57:53] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping the server
+[04:57:53] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[04:57:53] [Server thread/INFO] [minecraft/MinecraftServer]: Saving players
+[04:57:53] [Server thread/INFO] [minecraft/MinecraftServer]: Saving worlds
+[04:57:57] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Wild275Synthetic]'/minecraft:overworld
+[04:58:04] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Wild275Synthetic]'/riftstrata:far_rift
+[04:58:04] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Wild275Synthetic]'/minecraft:the_nether
+[04:58:04] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Wild275Synthetic]'/minecraft:the_end
+[04:58:05] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (LostChart271Synthetic): All chunks are saved
+[04:58:05] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (far_rift): All chunks are saved
+[04:58:05] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[04:58:05] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[04:58:05] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved

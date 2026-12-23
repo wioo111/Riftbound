@@ -136,6 +136,7 @@ def author(kind):
     b.box((5,2,15),(9,3,20),"air")
     # Own headspace above the last step, even at a rising terrain seam.
     b.box((6,2,15),(6,3,16),"air")
+    block(b,(6,4,15),"air")
     cache(b,(7,2,19),"crypt")
     # Full light block cannot hold the natural water a lantern would trap under sea level.
     block(b,(5,1,18),"sea_lantern")

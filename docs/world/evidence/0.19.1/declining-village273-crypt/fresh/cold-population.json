@@ -1,0 +1,32 @@
+[
+  {
+    "uuid": "8e299653-695e-4bd9-b950-c7f28a1caff0",
+    "position": [
+      184.20677269005725,
+      63.0,
+      977.0074736832222
+    ],
+    "health": 20.0,
+    "villager_data": {
+      "profession": "minecraft:fisherman",
+      "level": 1,
+      "type": "minecraft:plains"
+    },
+    "sleep": null
+  },
+  {
+    "uuid": "6c302021-7d3b-406b-9723-02183e2373df",
+    "position": [
+      202.581706844681,
+      65.00133597911214,
+      986.2951000218652
+    ],
+    "health": 20.0,
+    "villager_data": {
+      "profession": "minecraft:cartographer",
+      "level": 1,
+      "type": "minecraft:plains"
+    },
+    "sleep": null
+  }
+]

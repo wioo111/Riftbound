@@ -1,0 +1,58 @@
+{
+  "native_residents": [
+    {
+      "uuid": "645a364d-b5be-4b93-8562-e1589ee3ea92",
+      "raw_uuid": [
+        1683633741,
+        -1245820013,
+        -2057117352,
+        -1629230446
+      ],
+      "id": "minecraft:villager",
+      "position": [
+        179.30528662643982,
+        63.5625,
+        992.5
+      ],
+      "sleeping": null,
+      "villagerData": {
+        "profession": "minecraft:fisherman",
+        "level": 1,
+        "type": "minecraft:plains"
+      }
+    },
+    {
+      "uuid": "22643575-06a2-4f07-8ccc-847ea0b39050",
+      "raw_uuid": [
+        576992629,
+        111300359,
+        -1932753794,
+        -1598844848
+      ],
+      "id": "minecraft:villager",
+      "position": [
+        180.82953058654692,
+        63.5625,
+        992.5000058722704
+      ],
+      "sleeping": null,
+      "villagerData": {
+        "profession": "minecraft:fisherman",
+        "level": 1,
+        "type": "minecraft:plains"
+      }
+    }
+  ],
+  "crypt": [
+    {
+      "LootTable": "riftstrata:chests/long_night/crypt",
+      "keepPacked": 0,
+      "x": 167,
+      "y": 59,
+      "z": 995,
+      "id": "minecraft:barrel",
+      "LootTableSeed": -7147484035237769695
+    }
+  ],
+  "source": "cold saved world; no restart claimed"
+}

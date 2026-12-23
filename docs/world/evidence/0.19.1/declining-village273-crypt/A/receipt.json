@@ -1,0 +1,51 @@
+{
+  "geometry": "A",
+  "arm": "B",
+  "site": "declining",
+  "legacy": false,
+  "jar_sha": "f77dca6f67d957d7c19041aa9b93053542ec7b6813b2ca32041a52e36b4425e9",
+  "observer_sha": "26c813c4b33e81297b4d109d29a3a0183cfbd76c7a6de60f79be29c7ac14de9d",
+  "donor": "/workspace/scratch/8b668d397669/qa-nightgate/run/NightGateSynthetic",
+  "donor_level_sha": "767fad8c62a57accb80d27731d40604769a778cc3f8d0b4e79a1f67814d81740",
+  "startup_KiB": [
+    4689892,
+    4698676
+  ],
+  "donor_manifest_sha": "86a016d924efdec1a6c41442f279aeea32bb7bc7af9aa658a484eadebf87e439",
+  "terminal_raw_sha": "f33a29655478d46634e1488c4aa5dca7bdbcae354a5e60e0abf069d5d03b435b",
+  "experiments": [
+    "LOST_CHART271 START natural=riftstrata:long_night/declining_village candidate=true synthetic vanilla merchant only; no test tickets",
+    "LOST_CHART271 B_TRUE_NEGATIVE variant=riftstrata:long_night/declining_village candidate=Result[status=AREA, dimension=ResourceKey[minecraft:dimension / minecraft:overworld], position=BlockPos{x=-344, y=69, z=1672}, evidence=placement_candidate] heldPreserved=false",
+    "LOST_CHART271 DECLINING273_GEOMETRY arm=A lip=Block{minecraft:cobblestone} overhead=Block{minecraft:cobblestone} lootSeed=-7147484035237769695",
+    "LOST_CHART271 DECLINING273_MAIN_ROUTE_START stations=43 native survival, no interim teleport/door interaction",
+    "LOST_CHART271 DECLINING273_WALK index=0 actor=(161.5, 63.0, 979.5) hp=20.0",
+    "LOST_CHART271 DECLINING273_WALK index=1 actor=(162.5, 63.0, 979.5) hp=20.0",
+    "LOST_CHART271 DECLINING273_WALK index=2 actor=(163.5, 63.0, 979.5) hp=20.0",
+    "LOST_CHART271 DECLINING273_WALK index=3 actor=(164.5, 63.0, 979.5) hp=20.0",
+    "LOST_CHART271 DECLINING273_WALK index=4 actor=(165.5, 63.0, 979.5) hp=20.0",
+    "LOST_CHART271 DECLINING273_WALK index=5 actor=(165.5, 63.0, 980.5) hp=20.0",
+    "LOST_CHART271 DECLINING273_WALK index=6 actor=(165.5, 63.0, 981.5) hp=20.0",
+    "LOST_CHART271 DECLINING273_WALK index=7 actor=(165.5, 63.0, 982.5) hp=20.0",
+    "LOST_CHART271 DECLINING273_WALK index=8 actor=(165.5, 63.0, 983.5) hp=20.0",
+    "LOST_CHART271 DECLINING273_WALK index=9 actor=(165.5, 63.0, 984.5) hp=20.0",
+    "LOST_CHART271 DECLINING273_WALK index=10 actor=(165.5, 63.0, 985.5) hp=20.0",
+    "LOST_CHART271 DECLINING273_WALK index=11 actor=(165.5, 63.0, 986.5) hp=20.0",
+    "LOST_CHART271 DECLINING273_WALK index=12 actor=(166.5, 63.0, 986.5) hp=20.0",
+    "LOST_CHART271 DECLINING273_WALK index=13 actor=(166.5, 62.0, 987.5) hp=20.0",
+    "LOST_CHART271 DECLINING273_WALK index=14 actor=(166.5, 61.0, 988.5) hp=20.0",
+    "LOST_CHART271 DECLINING273_WALK index=15 actor=(166.5, 60.0, 989.5) hp=20.0",
+    "LOST_CHART271 DECLINING273_WALK index=16 actor=(166.5, 60.0, 990.5) hp=20.0",
+    "LOST_CHART271 DECLINING273_A_LIP_REPRO nativePos=(166.5, 60.0, 990.6999999880791) station=BlockPos{x=166, y=59, z=991} ticks=56 noCryptVisit=true",
+    "LOST_CHART271 STOP_NOW"
+  ],
+  "dimensions": [
+    "minecraft:overworld",
+    "minecraft:the_end",
+    "minecraft:the_nether",
+    "riftstrata:far_rift"
+  ],
+  "exit": 0,
+  "eof": true,
+  "no_forceload": true,
+  "scope": "Seed735 declining-only native merchant and collision route, bounded controlled clock and original residents; one initial staging; no GUI."
+}
