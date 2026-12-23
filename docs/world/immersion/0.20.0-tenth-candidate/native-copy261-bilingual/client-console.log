@@ -1,0 +1,295 @@
+2026-12-23 13:11:26,737 main WARN Advanced terminal features are not available in this environment
+[13:11:27] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher running: args [--username, Court64Stock, --uuid, 64646400000040008000000000000064, --accessToken, ❄❄❄❄❄❄❄❄, --userType, legacy, --version, 1.20.1-forge-47.3.0, --versionType, release, --gameDir, <DOT_CLOUD_WORKSPACE>/qa-final-gui-prep/Run-Copy261-Tenth-PRIVATE/instance, --assetsDir, <DOT_CLOUD_WORKSPACE>/gui-qa-new/assets, --assetIndex, 5, --width, 854, --height, 480, --launchTarget, forgeclient, --fml.forgeVersion, 47.3.0, --fml.mcVersion, 1.20.1, --fml.forgeGroup, net.minecraftforge, --fml.mcpVersion, 20230612.114412, --quickPlaySingleplayer, Immersion35VisualQA]
+[13:11:27] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher 10.0.9+10.0.9+main.dcd20f30 starting: java version 17.0.21.1 by Eclipse Adoptium; OS Linux arch amd64 version 6.18.64
+[13:11:27] [main/WARN] [ne.mi.fm.lo.FMLConfig/CORE]: Configuration file <DOT_CLOUD_WORKSPACE>/qa-final-gui-prep/Run-Copy261-Tenth-PRIVATE/instance/config/fml.toml is not correct. Correcting
+[13:11:27] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowHeight] was corrected from null to 480
+[13:11:27] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowControl] was corrected from null to true
+[13:11:27] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowFBScale] was corrected from null to 1
+[13:11:27] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowProvider] was corrected from null to fmlearlywindow
+[13:11:27] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowWidth] was corrected from null to 854
+[13:11:27] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowMaximized] was corrected from null to false
+[13:11:27] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [defaultConfigPath] was corrected from null to defaultconfigs
+[13:11:27] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [disableOptimizedDFU] was corrected from null to true
+[13:11:27] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowSkipGLVersions] was corrected from null to []
+[13:11:27] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [maxThreads] was corrected from null to -1
+[13:11:27] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowSquir] was corrected from null to false
+[13:11:27] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowShowCPU] was corrected from null to false
+[13:11:27] [main/INFO] [ne.mi.fm.lo.ImmediateWindowHandler/]: Loading ImmediateWindowProvider fmlearlywindow
+[13:11:27] [main/INFO] [EARLYDISPLAY/]: Trying GL version 4.6
+[13:11:27] [main/INFO] [EARLYDISPLAY/]: Trying GL version 4.5
+[13:11:27] [main/INFO] [EARLYDISPLAY/]: Requested GL version 4.5 got version 4.5
+[13:11:27] [pool-2-thread-1/INFO] [EARLYDISPLAY/]: GL info: llvmpipe (LLVM 19.1.7, 256 bits) GL version 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1, Mesa
+[13:11:27] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.5 Source=union:<DOT_CLOUD_WORKSPACE>/gui-qa-new/instance/libraries/org/spongepowered/mixin/0.8.5/mixin-0.8.5.jar%23141!/ Service=ModLauncher Env=CLIENT
+[13:11:28] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file <DOT_CLOUD_WORKSPACE>/gui-qa-new/instance/libraries/net/minecraftforge/fmlcore/1.20.1-47.3.0/fmlcore-1.20.1-47.3.0.jar is missing mods.toml file
+[13:11:28] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file <DOT_CLOUD_WORKSPACE>/gui-qa-new/instance/libraries/net/minecraftforge/javafmllanguage/1.20.1-47.3.0/javafmllanguage-1.20.1-47.3.0.jar is missing mods.toml file
+[13:11:28] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file <DOT_CLOUD_WORKSPACE>/gui-qa-new/instance/libraries/net/minecraftforge/lowcodelanguage/1.20.1-47.3.0/lowcodelanguage-1.20.1-47.3.0.jar is missing mods.toml file
+[13:11:28] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file <DOT_CLOUD_WORKSPACE>/gui-qa-new/instance/libraries/net/minecraftforge/mclanguage/1.20.1-47.3.0/mclanguage-1.20.1-47.3.0.jar is missing mods.toml file
+[13:11:29] [main/INFO] [ne.mi.fm.lo.mo.JarInJarDependencyLocator/]: Found 2 dependencies adding them to mods collection
+[13:11:31] [main/INFO] [mixin/]: Compatibility level set to JAVA_17
+[13:11:31] [main/INFO] [cp.mo.mo.LaunchServiceHandler/MODLAUNCHER]: Launching target 'forgeclient' with arguments [--version, 1.20.1-forge-47.3.0, --gameDir, <DOT_CLOUD_WORKSPACE>/qa-final-gui-prep/Run-Copy261-Tenth-PRIVATE/instance, --assetsDir, <DOT_CLOUD_WORKSPACE>/gui-qa-new/assets, --uuid, 64646400000040008000000000000064, --username, Court64Stock, --accessToken, ❄❄❄❄❄❄❄❄, --userType, legacy, --versionType, release, --assetIndex, 5, --width, 854, --height, 480, --quickPlaySingleplayer, Immersion35VisualQA]
+[13:11:42] [Datafixer Bootstrap/INFO] [mojang/DataFixerBuilder]: 188 Datafixer optimizations took 1341 milliseconds
+[13:11:45] [Render thread/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:<DOT_CLOUD_WORKSPACE>/gui-qa-new/instance/libraries/net/minecraft/client/1.20.1-20230612.114412/client-1.20.1-20230612.114412-srg.jar%23150!/assets/.mcassetsroot' uses unexpected schema
+[13:11:45] [Render thread/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:<DOT_CLOUD_WORKSPACE>/gui-qa-new/instance/libraries/net/minecraft/client/1.20.1-20230612.114412/client-1.20.1-20230612.114412-srg.jar%23150!/data/.mcassetsroot' uses unexpected schema
+[13:11:45] [Render thread/INFO] [mojang/YggdrasilAuthenticationService]: Environment: authHost='https://authserver.mojang.com', accountsHost='https://api.mojang.com', sessionHost='https://sessionserver.mojang.com', servicesHost='https://api.minecraftservices.com', name='PROD'
+[13:11:45] [Render thread/INFO] [minecraft/Minecraft]: Setting user: Court64Stock
+[13:11:45] [Render thread/ERROR] [minecraft/Options]: Error parsing option value 4 for option Simulation Distance: Value 4 outside of range [5:33]
+[13:11:45] [Render thread/INFO] [minecraft/Minecraft]: Backend library: LWJGL version 3.3.1 build 7
+[13:11:46] [Yggdrasil Key Fetcher/ERROR] [mojang/YggdrasilServicesKeyInfo]: Failed to request yggdrasil public key
+com.mojang.authlib.exceptions.AuthenticationUnavailableException: Cannot contact authentication server
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:119) ~[authlib-4.0.43.jar%2379!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:91) ~[authlib-4.0.43.jar%2379!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilServicesKeyInfo.fetch(YggdrasilServicesKeyInfo.java:94) ~[authlib-4.0.43.jar%2379!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilServicesKeyInfo.lambda$get$1(YggdrasilServicesKeyInfo.java:81) ~[authlib-4.0.43.jar%2379!/:?] {}
+	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:539) ~[?:?] {}
+	at java.util.concurrent.FutureTask.runAndReset(FutureTask.java:305) ~[?:?] {}
+	at java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:305) ~[?:?] {}
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136) ~[?:?] {}
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635) ~[?:?] {}
+	at java.lang.Thread.run(Thread.java:840) ~[?:?] {}
+Caused by: java.net.UnknownHostException: api.minecraftservices.com
+	at sun.nio.ch.NioSocketImpl.connect(NioSocketImpl.java:572) ~[?:?] {}
+	at java.net.SocksSocketImpl.connect(SocksSocketImpl.java:351) ~[?:?] {}
+	at java.net.Socket.connect(Socket.java:633) ~[?:?] {}
+	at sun.security.ssl.SSLSocketImpl.connect(SSLSocketImpl.java:304) ~[?:?] {}
+	at sun.net.NetworkClient.doConnect(NetworkClient.java:178) ~[?:?] {}
+	at sun.net.www.http.HttpClient.openServer(HttpClient.java:541) ~[?:?] {}
+	at sun.net.www.http.HttpClient.openServer(HttpClient.java:646) ~[?:?] {}
+	at sun.net.www.protocol.https.HttpsClient.<init>(HttpsClient.java:267) ~[?:?] {}
+	at sun.net.www.protocol.https.HttpsClient.New(HttpsClient.java:381) ~[?:?] {}
+	at sun.net.www.protocol.https.AbstractDelegateHttpsURLConnection.getNewHttpClient(AbstractDelegateHttpsURLConnection.java:196) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.plainConnect0(HttpURLConnection.java:1310) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.plainConnect(HttpURLConnection.java:1151) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.connect(HttpURLConnection.java:1080) ~[?:?] {}
+	at sun.net.www.protocol.https.AbstractDelegateHttpsURLConnection.connect(AbstractDelegateHttpsURLConnection.java:181) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.getInputStream0(HttpURLConnection.java:1719) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.getInputStream(HttpURLConnection.java:1644) ~[?:?] {}
+	at sun.net.www.protocol.https.HttpsURLConnectionImpl.getInputStream(HttpsURLConnectionImpl.java:224) ~[?:?] {}
+	at com.mojang.authlib.HttpAuthenticationService.performGetRequest(HttpAuthenticationService.java:140) ~[authlib-4.0.43.jar%2379!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:96) ~[authlib-4.0.43.jar%2379!/:?] {}
+	... 9 more
+[13:11:46] [modloading-worker-0/INFO] [ne.mi.co.ForgeMod/FORGEMOD]: Forge mod loading, version 47.3.0, for MC 1.20.1 with MCP 20230612.114412
+[13:11:46] [modloading-worker-0/INFO] [ne.mi.co.MinecraftForge/FORGE]: MinecraftForge v47.3.0 Initialized
+[13:11:52] [Render thread/INFO] [minecraft/ReloadableResourceManager]: Reloading ResourceManager: vanilla, mod_resources
+[13:11:52] [modloading-worker-0/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Configuration file <DOT_CLOUD_WORKSPACE>/qa-final-gui-prep/Run-Copy261-Tenth-PRIVATE/instance/config/forge-client.toml is not correct. Correcting
+[13:11:52] [modloading-worker-0/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key client was corrected from null to its default, SimpleCommentedConfig:{}. 
+[13:11:52] [modloading-worker-0/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key client.alwaysSetupTerrainOffThread was corrected from null to its default, false. 
+[13:11:52] [modloading-worker-0/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key client.experimentalForgeLightPipelineEnabled was corrected from null to its default, false. 
+[13:11:52] [modloading-worker-0/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key client.showLoadWarnings was corrected from null to its default, true. 
+[13:11:52] [modloading-worker-0/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key client.useCombinedDepthStencilAttachment was corrected from null to its default, false. 
+[13:11:52] [modloading-worker-0/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key client.compressLanIPv6Addresses was corrected from null to its default, true. 
+[13:11:52] [modloading-worker-0/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key client.calculateAllNormals was corrected from null to its default, false. 
+[13:11:52] [modloading-worker-0/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key client.stabilizeDirectionGetNearest was corrected from null to its default, true. 
+[13:11:54] [Worker-Main-1/INFO] [minecraft/UnihexProvider]: Found unifont_all_no_pua-15.0.06.hex, loading
+[13:12:04] [Forge Version Check/INFO] [ne.mi.fm.VersionChecker/]: Global Forge version check system disabled, no further processing.
+[13:12:10] [Render thread/WARN] [minecraft/SoundEngine]: Missing sound for event: minecraft:item.goat_horn.play
+[13:12:10] [Render thread/WARN] [minecraft/SoundEngine]: Missing sound for event: minecraft:entity.goat.screaming.horn_break
+[13:12:10] [Render thread/INFO] [mojang/Library]: OpenAL initialized on device Null Output
+[13:12:10] [Render thread/INFO] [minecraft/SoundEngine]: Sound engine started
+[13:12:10] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 1024x1024x0 minecraft:textures/atlas/blocks.png-atlas
+[13:12:11] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 256x256x0 minecraft:textures/atlas/signs.png-atlas
+[13:12:11] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 512x512x0 minecraft:textures/atlas/banner_patterns.png-atlas
+[13:12:11] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 512x512x0 minecraft:textures/atlas/shield_patterns.png-atlas
+[13:12:11] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 1024x1024x0 minecraft:textures/atlas/armor_trims.png-atlas
+[13:12:11] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 128x64x0 minecraft:textures/atlas/decorated_pot.png-atlas
+[13:12:11] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 256x256x0 minecraft:textures/atlas/chest.png-atlas
+[13:12:11] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 512x256x0 minecraft:textures/atlas/beds.png-atlas
+[13:12:11] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 512x256x0 minecraft:textures/atlas/shulker_boxes.png-atlas
+[13:12:11] [Render thread/WARN] [minecraft/ShaderInstance]: Shader rendertype_entity_translucent_emissive could not find sampler named Sampler2 in the specified shader program.
+[13:12:12] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 256x256x0 minecraft:textures/atlas/particles.png-atlas
+[13:12:12] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 256x256x0 minecraft:textures/atlas/paintings.png-atlas
+[13:12:12] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 256x128x0 minecraft:textures/atlas/mob_effects.png-atlas
+[13:12:12] [Render thread/WARN] [ne.mi.co.ForgeHooks/WP]: The following mods have version differences that were not resolved:
+riftstrata (version 0.19.1 -> 0.20.0)
+Things may not work well.
+[13:12:18] [Render thread/INFO] [minecraft/RecipeManager]: Loaded 7 recipes
+[13:12:18] [Render thread/INFO] [minecraft/AdvancementList]: Loaded 1421 advancements
+[13:12:39] [Render thread/WARN] [ne.mi.co.ForgeHooks/WP]: The following mods have version differences that were not resolved:
+riftstrata (version 0.19.1 -> 0.20.0)
+Things may not work well.
+[13:12:40] [Render thread/INFO] [minecraft/RecipeManager]: Loaded 7 recipes
+[13:12:40] [Render thread/INFO] [minecraft/AdvancementList]: Loaded 1421 advancements
+[13:12:40] [Server thread/INFO] [minecraft/IntegratedServer]: Starting integrated minecraft server version 1.20.1
+[13:12:40] [Server thread/INFO] [minecraft/MinecraftServer]: Generating keypair
+[13:12:42] [Server thread/INFO] [minecraft/MinecraftServer]: Preparing start region for dimension minecraft:overworld
+[13:12:51] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: 准备生成区域中：0%
+[13:12:51] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: 准备生成区域中：0%
+[13:12:51] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: 准备生成区域中：0%
+[13:12:51] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: 准备生成区域中：0%
+[13:12:51] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: 准备生成区域中：0%
+[13:12:51] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: 准备生成区域中：0%
+[13:12:51] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: 准备生成区域中：0%
+[13:12:51] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: 准备生成区域中：0%
+[13:12:51] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: 准备生成区域中：0%
+[13:12:51] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: 准备生成区域中：0%
+[13:12:51] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: 准备生成区域中：0%
+[13:12:51] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: 准备生成区域中：0%
+[13:12:51] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: 准备生成区域中：0%
+[13:12:51] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: 准备生成区域中：0%
+[13:12:51] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: 准备生成区域中：0%
+[13:12:51] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: 准备生成区域中：0%
+[13:12:51] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: 准备生成区域中：0%
+[13:12:51] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: 准备生成区域中：0%
+[13:12:51] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: 准备生成区域中：0%
+[13:12:52] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: 准备生成区域中：0%
+[13:12:52] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: 准备生成区域中：0%
+[13:12:53] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: 准备生成区域中：0%
+[13:12:53] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: 准备生成区域中：0%
+[13:12:54] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: 准备生成区域中：22%
+[13:12:54] [Server thread/INFO] [ne.mi.se.pe.PermissionAPI/]: Successfully initialized permission handler forge:default_handler
+[13:12:54] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Time elapsed: 11877 ms
+[13:12:54] [Server thread/INFO] [minecraft/IntegratedServer]: Changing view distance to 2, from 10
+[13:12:54] [Server thread/INFO] [minecraft/IntegratedServer]: Changing simulation distance to 12, from 0
+[13:12:55] [Render thread/WARN] [io.ne.ut.in.SystemPropertyUtil/]: Unable to parse the boolean system property 'java.net.preferIPv6Addresses':system - using the default value: false
+[13:12:55] [Render thread/WARN] [io.ne.ut.in.MacAddressUtil/]: Failed to find a usable hardware address from the network interfaces; using random bytes: 74:81:c2:31:de:50:cf:08
+[13:12:56] [Netty Local Client IO #0/INFO] [ne.mi.ne.NetworkHooks/]: Connected to a modded server.
+[13:12:56] [Server thread/INFO] [minecraft/PlayerList]: Court64Stock[local:E:569ad834] logged in with entity id 17 at (4.25, 81.0, -2.5)
+[13:12:56] [Server thread/INFO] [minecraft/MinecraftServer]: Court64Stock加入了游戏
+[13:12:57] [Render thread/WARN] [minecraft/ClientPacketListener]: Ignoring chat session from Court64Stock due to missing Services public key
+[13:12:57] [Render thread/INFO] [minecraft/AdvancementList]: Loaded 11 advancements
+[13:12:58] [Worker-Main-1/WARN] [mojang/YggdrasilMinecraftSessionService]: Couldn't look up profile properties for com.mojang.authlib.GameProfile@79172653[id=64646400-0000-4000-8000-000000000064,name=Court64Stock,properties={},legacy=false]
+com.mojang.authlib.exceptions.AuthenticationUnavailableException: Cannot contact authentication server
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:119) ~[authlib-4.0.43.jar%2379!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:91) ~[authlib-4.0.43.jar%2379!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilMinecraftSessionService.fillGameProfile(YggdrasilMinecraftSessionService.java:175) ~[authlib-4.0.43.jar%2379!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilMinecraftSessionService$1.load(YggdrasilMinecraftSessionService.java:51) ~[authlib-4.0.43.jar%2379!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilMinecraftSessionService$1.load(YggdrasilMinecraftSessionService.java:48) ~[authlib-4.0.43.jar%2379!/:?] {}
+	at com.google.common.cache.LocalCache$LoadingValueReference.loadFuture(LocalCache.java:3533) ~[guava-31.1-jre.jar%2377!/:?] {}
+	at com.google.common.cache.LocalCache$Segment.loadSync(LocalCache.java:2282) ~[guava-31.1-jre.jar%2377!/:?] {}
+	at com.google.common.cache.LocalCache$Segment.lockedGetOrLoad(LocalCache.java:2159) ~[guava-31.1-jre.jar%2377!/:?] {}
+	at com.google.common.cache.LocalCache$Segment.get(LocalCache.java:2049) ~[guava-31.1-jre.jar%2377!/:?] {}
+	at com.google.common.cache.LocalCache.get(LocalCache.java:3966) ~[guava-31.1-jre.jar%2377!/:?] {}
+	at com.google.common.cache.LocalCache.getOrLoad(LocalCache.java:3989) ~[guava-31.1-jre.jar%2377!/:?] {}
+	at com.google.common.cache.LocalCache$LocalLoadingCache.get(LocalCache.java:4950) ~[guava-31.1-jre.jar%2377!/:?] {}
+	at com.google.common.cache.LocalCache$LocalLoadingCache.getUnchecked(LocalCache.java:4956) ~[guava-31.1-jre.jar%2377!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilMinecraftSessionService.fillProfileProperties(YggdrasilMinecraftSessionService.java:149) ~[authlib-4.0.43.jar%2379!/:?] {}
+	at net.minecraft.client.Minecraft.m_91095_(Minecraft.java:2438) ~[client-1.20.1-20230612.114412-srg.jar%23150!/:?] {re:classloading,pl:accesstransformer:B,pl:runtimedistcleaner:A}
+	at net.minecraft.client.resources.SkinManager.m_118821_(SkinManager.java:107) ~[client-1.20.1-20230612.114412-srg.jar%23150!/:?] {re:classloading}
+	at java.util.concurrent.ForkJoinTask$RunnableExecuteAction.exec(ForkJoinTask.java:1395) ~[?:?] {}
+	at java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:373) ~[?:?] {}
+	at java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1182) ~[?:?] {}
+	at java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1655) ~[?:?] {}
+	at java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1622) ~[?:?] {}
+	at java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:165) ~[?:?] {}
+Caused by: java.net.UnknownHostException: sessionserver.mojang.com
+	at sun.nio.ch.NioSocketImpl.connect(NioSocketImpl.java:572) ~[?:?] {}
+	at java.net.SocksSocketImpl.connect(SocksSocketImpl.java:351) ~[?:?] {}
+	at java.net.Socket.connect(Socket.java:633) ~[?:?] {}
+	at sun.security.ssl.SSLSocketImpl.connect(SSLSocketImpl.java:304) ~[?:?] {}
+	at sun.net.NetworkClient.doConnect(NetworkClient.java:178) ~[?:?] {}
+	at sun.net.www.http.HttpClient.openServer(HttpClient.java:541) ~[?:?] {}
+	at sun.net.www.http.HttpClient.openServer(HttpClient.java:646) ~[?:?] {}
+	at sun.net.www.protocol.https.HttpsClient.<init>(HttpsClient.java:267) ~[?:?] {}
+	at sun.net.www.protocol.https.HttpsClient.New(HttpsClient.java:381) ~[?:?] {}
+	at sun.net.www.protocol.https.AbstractDelegateHttpsURLConnection.getNewHttpClient(AbstractDelegateHttpsURLConnection.java:196) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.plainConnect0(HttpURLConnection.java:1310) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.plainConnect(HttpURLConnection.java:1151) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.connect(HttpURLConnection.java:1080) ~[?:?] {}
+	at sun.net.www.protocol.https.AbstractDelegateHttpsURLConnection.connect(AbstractDelegateHttpsURLConnection.java:181) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.getInputStream0(HttpURLConnection.java:1719) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.getInputStream(HttpURLConnection.java:1644) ~[?:?] {}
+	at sun.net.www.protocol.https.HttpsURLConnectionImpl.getInputStream(HttpsURLConnectionImpl.java:224) ~[?:?] {}
+	at com.mojang.authlib.HttpAuthenticationService.performGetRequest(HttpAuthenticationService.java:140) ~[authlib-4.0.43.jar%2379!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:96) ~[authlib-4.0.43.jar%2379!/:?] {}
+	... 21 more
+[13:13:55] [Server thread/INFO] [minecraft/MinecraftServer]: [Court64Stock: 已将自己的游戏模式设置为生存模式]
+[13:13:55] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] 已将自己的游戏模式设置为生存模式
+[13:13:58] [Server thread/INFO] [minecraft/MinecraftServer]: [Court64Stock: 已将游戏规则doDaylightCycle设为false]
+[13:13:58] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] 已将游戏规则doDaylightCycle设为false
+[13:14:00] [Server thread/INFO] [minecraft/MinecraftServer]: [Court64Stock: 已将时间设为6000]
+[13:14:00] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] 已将时间设为6000
+[13:14:03] [Server thread/INFO] [minecraft/MinecraftServer]: [Court64Stock: 已用[机械蠕虫]替换Court64Stock的槽位]
+[13:14:03] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] 已用[机械蠕虫]替换Court64Stock的槽位
+[13:14:06] [Server thread/INFO] [minecraft/MinecraftServer]: [Court64Stock: 已用[盲者之眼]替换Court64Stock的槽位]
+[13:14:07] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] 已用[盲者之眼]替换Court64Stock的槽位
+[13:14:10] [Server thread/INFO] [minecraft/MinecraftServer]: [Court64Stock: 已用[可疑晶状体]替换Court64Stock的槽位]
+[13:14:10] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] 已用[可疑晶状体]替换Court64Stock的槽位
+[13:14:23] [Server thread/INFO] [minecraft/MinecraftServer]: Court64Stock淹死了
+[13:14:23] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Court64Stock淹死了
+[13:14:42] [Server thread/INFO] [minecraft/MinecraftServer]: [Court64Stock: 已将Court64Stock传送至0.500000, 100.000000, 0.500000]
+[13:14:42] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] 已将Court64Stock传送至0.500000, 100.000000, 0.500000
+[13:14:43] [Server thread/INFO] [minecraft/MinecraftServer]: [Court64Stock: 已更改位于0, 99, 0的方块]
+[13:14:43] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] 已更改位于0, 99, 0的方块
+[13:14:45] [Server thread/INFO] [minecraft/MinecraftServer]: [Court64Stock: 已将Court64Stock传送至0.500000, 100.000000, 0.500000]
+[13:14:45] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] 已将Court64Stock传送至0.500000, 100.000000, 0.500000
+[13:14:48] [Server thread/INFO] [minecraft/MinecraftServer]: [Court64Stock: 已用[可疑晶状体]替换Court64Stock的槽位]
+[13:14:48] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] 已用[可疑晶状体]替换Court64Stock的槽位
+[13:14:51] [Server thread/INFO] [minecraft/IntegratedServer]: Saving and pausing game...
+[13:14:51] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Immersion35VisualQA]'/minecraft:overworld
+[13:14:51] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Immersion35VisualQA]'/minecraft:the_end
+[13:14:51] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Immersion35VisualQA]'/minecraft:the_nether
+[13:14:51] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Immersion35VisualQA]'/riftstrata:far_rift
+[13:15:06] [Server thread/INFO] [minecraft/IntegratedServer]: Saving and pausing game...
+[13:15:06] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Immersion35VisualQA]'/minecraft:overworld
+[13:15:06] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Immersion35VisualQA]'/minecraft:the_end
+[13:15:06] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Immersion35VisualQA]'/minecraft:the_nether
+[13:15:06] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Immersion35VisualQA]'/riftstrata:far_rift
+[13:15:17] [Server thread/INFO] [minecraft/MinecraftServer]: [Court64Stock: 已将13项进度赋予Court64Stock]
+[13:15:17] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] 已将13项进度赋予Court64Stock
+[13:15:17] [Render thread/INFO] [minecraft/AdvancementList]: Loaded 24 advancements
+[13:15:18] [Server thread/INFO] [minecraft/IntegratedServer]: Saving and pausing game...
+[13:15:18] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Immersion35VisualQA]'/minecraft:overworld
+[13:15:18] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Immersion35VisualQA]'/minecraft:the_end
+[13:15:18] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Immersion35VisualQA]'/minecraft:the_nether
+[13:15:18] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Immersion35VisualQA]'/riftstrata:far_rift
+[13:15:28] [Server thread/INFO] [minecraft/IntegratedServer]: Saving and pausing game...
+[13:15:28] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Immersion35VisualQA]'/minecraft:overworld
+[13:15:28] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Immersion35VisualQA]'/minecraft:the_end
+[13:15:28] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Immersion35VisualQA]'/minecraft:the_nether
+[13:15:28] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Immersion35VisualQA]'/riftstrata:far_rift
+[13:15:51] [Render thread/INFO] [minecraft/ReloadableResourceManager]: Reloading ResourceManager: vanilla, mod_resources
+[13:15:53] [Worker-Main-7/INFO] [minecraft/UnihexProvider]: Found unifont_all_no_pua-15.0.06.hex, loading
+[13:16:03] [Render thread/WARN] [minecraft/SoundEngine]: Missing sound for event: minecraft:item.goat_horn.play
+[13:16:03] [Render thread/WARN] [minecraft/SoundEngine]: Missing sound for event: minecraft:entity.goat.screaming.horn_break
+[13:16:03] [Render thread/INFO] [mojang/Library]: OpenAL initialized on device Null Output
+[13:16:03] [Render thread/INFO] [minecraft/SoundEngine]: Sound engine started
+[13:16:03] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 1024x1024x0 minecraft:textures/atlas/blocks.png-atlas
+[13:16:03] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 256x256x0 minecraft:textures/atlas/signs.png-atlas
+[13:16:03] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 512x512x0 minecraft:textures/atlas/banner_patterns.png-atlas
+[13:16:03] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 512x512x0 minecraft:textures/atlas/shield_patterns.png-atlas
+[13:16:03] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 1024x1024x0 minecraft:textures/atlas/armor_trims.png-atlas
+[13:16:03] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 128x64x0 minecraft:textures/atlas/decorated_pot.png-atlas
+[13:16:03] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 256x256x0 minecraft:textures/atlas/chest.png-atlas
+[13:16:03] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 512x256x0 minecraft:textures/atlas/beds.png-atlas
+[13:16:03] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 512x256x0 minecraft:textures/atlas/shulker_boxes.png-atlas
+[13:16:03] [Render thread/WARN] [minecraft/ShaderInstance]: Shader rendertype_entity_translucent_emissive could not find sampler named Sampler2 in the specified shader program.
+[13:16:04] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 256x256x0 minecraft:textures/atlas/particles.png-atlas
+[13:16:04] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 256x256x0 minecraft:textures/atlas/paintings.png-atlas
+[13:16:04] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 256x128x0 minecraft:textures/atlas/mob_effects.png-atlas
+[13:16:29] [Server thread/INFO] [minecraft/MinecraftServer]: [Court64Stock: Replaced a slot on Court64Stock with [Mechanical Worm]]
+[13:16:29] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Replaced a slot on Court64Stock with [Mechanical Worm]
+[13:16:32] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] <Court64Stock> ory.17 with riftstrata:blind_eye
+[13:16:32] [Render thread/INFO] [minecraft/ChatComponent]: [CHAT] <Court64Stock> ory.17 with riftstrata:blind_eye
+[13:16:40] [Server thread/INFO] [minecraft/IntegratedServer]: Saving and pausing game...
+[13:16:40] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Immersion35VisualQA]'/minecraft:overworld
+[13:16:40] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Immersion35VisualQA]'/minecraft:the_end
+[13:16:40] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Immersion35VisualQA]'/minecraft:the_nether
+[13:16:40] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Immersion35VisualQA]'/riftstrata:far_rift
+[13:16:55] [Server thread/INFO] [minecraft/MinecraftServer]: [Court64Stock: Replaced a slot on Court64Stock with [Blind Seer's Eye]]
+[13:16:55] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Replaced a slot on Court64Stock with [Blind Seer's Eye]
+[13:17:16] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 3953ms or 79 ticks behind
+[13:17:16] [Server thread/INFO] [minecraft/IntegratedServer]: Saving and pausing game...
+[13:17:16] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Immersion35VisualQA]'/minecraft:overworld
+[13:17:16] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Immersion35VisualQA]'/minecraft:the_end
+[13:17:16] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Immersion35VisualQA]'/minecraft:the_nether
+[13:17:16] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Immersion35VisualQA]'/riftstrata:far_rift
+[13:17:24] [Server thread/INFO] [minecraft/IntegratedServer]: Saving and pausing game...
+[13:17:24] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Immersion35VisualQA]'/minecraft:overworld
+[13:17:24] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Immersion35VisualQA]'/minecraft:the_end
+[13:17:24] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Immersion35VisualQA]'/minecraft:the_nether
+[13:17:24] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Immersion35VisualQA]'/riftstrata:far_rift
+[13:17:25] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: Court64Stock lost connection: Disconnected
+[13:17:25] [Server thread/INFO] [minecraft/MinecraftServer]: Court64Stock left the game
+[13:17:25] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: Stopping singleplayer server as player logged out
+[13:17:25] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[13:17:25] [Server thread/INFO] [minecraft/MinecraftServer]: Saving players
+[13:17:25] [Server thread/INFO] [minecraft/MinecraftServer]: Saving worlds
+[13:17:27] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Immersion35VisualQA]'/minecraft:overworld
+[13:17:28] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Immersion35VisualQA]'/minecraft:the_end
+[13:17:28] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Immersion35VisualQA]'/minecraft:the_nether
+[13:17:28] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Immersion35VisualQA]'/riftstrata:far_rift
+[13:17:28] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (Immersion35VisualQA): All chunks are saved
+[13:17:28] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[13:17:28] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[13:17:28] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (far_rift): All chunks are saved
+[13:17:28] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+[13:17:42] [Render thread/INFO] [minecraft/Minecraft]: Stopping!

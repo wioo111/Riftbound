@@ -1,0 +1,33 @@
+{
+  "sha256": "6a4d6180292e2488b880e57905faf63200a3ce0f9a9d5fdfb120fae257e64c66",
+  "bytes": 9113174,
+  "source_donor_manifest": {
+    "icon.png": "a17c9e81cdd684d115a97e6ec858a3e49812e48bb6c0412dfd75238f754cae44",
+    "level.dat": "037c0bafe79c780db4b41ce4f678433149d4832de47630afd7a9a842bed203a9",
+    "level.dat_old": "5f1648085cc91c8d3ddab93bf7ebab9193dbaa6b7758bbcdd7cbb964fd0971ff",
+    "entities/r.0.-1.mca": "1c0684b716b7896da1a0637753ef02b356f27327a6d028d62f724b5c6798cfa5",
+    "entities/r.-1.0.mca": "a43544c71fe54bb7d984e10a4f3f266162b72cbe8563d40fed2928ee531f9da4",
+    "entities/r.0.0.mca": "2dfe9093591b7bbb58d592eee9f2997e16d33eb1dc89875d8651795eefd29d96",
+    "entities/r.-1.-1.mca": "d3e017a1f2d73d71be5af7f7cb77f2874ee9838de7c410a29f17aba28831b939",
+    "data/raids.dat": "003e18bf5cafe45581bd164b67abcceeabd4ee3c9e68f6aae07cee11fdcced00",
+    "data/capabilities.dat": "9dad459b3f201df11aafab8f80ff8b27efcbd7332062fdccb74a9dc734c16b92",
+    "data/riftstrata_blood_night.dat": "44435d5fa5dab3f9e4e50c5f1d93e762e0a25620d09588561673411a02077a07",
+    "playerdata/64646400-0000-4000-8000-000000000064.dat_old": "e03d8af33c7e03c3cc11c1638f10d6c8ada4ff6f9f1b94dd7035d0ba0453132d",
+    "playerdata/64646400-0000-4000-8000-000000000064.dat": "233a0c91510a1c21186a610a0650f519810467573924247ed220c62e6d024bc6",
+    "region/r.0.-1.mca": "f94c198965c320bc847da94cf1a6bb821d2207963830710c61b707a12222af1b",
+    "region/r.-1.0.mca": "c8b8f84b350ae690a1e07970c2a763ec19609bc86422543bb689a49c71536cf7",
+    "region/r.0.0.mca": "6c04fb8bcfe4c7cc632eabb4be3b558a26f3e4381a25716420aac8776c54d064",
+    "region/r.-1.-1.mca": "3ada576bad930630bbdf03aa57b4e30e8c03184e2d052a183395e657515052b0",
+    "advancements/64646400-0000-4000-8000-000000000064.json": "b878656ef718a822286c3f5cbded048c915f116593af038ddbf596e4fbb525c7",
+    "serverconfig/forge-server.toml": "03c9b7a3a401c3103f6ab046293e1c95c532cb435fd7b18e86acf3861a8e2b96",
+    "stats/64646400-0000-4000-8000-000000000064.json": "199a4a90457f609fff3cf6eab266be43bd2c28c099b9947fb36ab0f2c289a7fa",
+    "DIM1/data/raids_end.dat": "003e18bf5cafe45581bd164b67abcceeabd4ee3c9e68f6aae07cee11fdcced00",
+    "DIM1/data/capabilities.dat": "9dad459b3f201df11aafab8f80ff8b27efcbd7332062fdccb74a9dc734c16b92",
+    "DIM-1/data/raids.dat": "003e18bf5cafe45581bd164b67abcceeabd4ee3c9e68f6aae07cee11fdcced00",
+    "DIM-1/data/capabilities.dat": "9dad459b3f201df11aafab8f80ff8b27efcbd7332062fdccb74a9dc734c16b92",
+    "dimensions/riftstrata/far_rift/data/raids.dat": "003e18bf5cafe45581bd164b67abcceeabd4ee3c9e68f6aae07cee11fdcced00",
+    "dimensions/riftstrata/far_rift/data/capabilities.dat": "9dad459b3f201df11aafab8f80ff8b27efcbd7332062fdccb74a9dc734c16b92"
+  },
+  "gui": "854x480 scale2",
+  "private": true
+}

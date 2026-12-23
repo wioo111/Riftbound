@@ -1,0 +1,146 @@
+[
+  {
+    "name": "evidence/final-level.dat",
+    "originalSHA256": "e3f33b7424c3c4781ea4573c520dea115f38b180871271f5d8eee15af95828c3",
+    "archiveSHA256": null,
+    "privateSyntheticColdEvidence": true
+  },
+  {
+    "name": "evidence/final-options.txt",
+    "originalSHA256": "02ea4af11ff502d5e0a763e283b78a279a1170075da8be18abf0689088e4d611",
+    "archiveSHA256": null,
+    "privateSyntheticColdEvidence": true
+  },
+  {
+    "name": "evidence/final-player.dat",
+    "originalSHA256": "6c815e2c0658f50eecfa8226124737339a1c7fa9e8b2e1ecc580b83d359e776c",
+    "archiveSHA256": null,
+    "privateSyntheticColdEvidence": true
+  },
+  {
+    "name": "screenshots/cn-worm-normal.png",
+    "originalSHA256": "5dea69d4a63f15d009f0579d361f2f4f7f395990ef829dfc1aa0af8df9393ed4",
+    "archiveSHA256": "5dea69d4a63f15d009f0579d361f2f4f7f395990ef829dfc1aa0af8df9393ed4",
+    "workspacePathRedaction": false
+  },
+  {
+    "name": "screenshots/cn-worm-shift.png",
+    "originalSHA256": "4f437e615a7df00d048af0294223e2809278bca4c41d02d0879a923f29a114b5",
+    "archiveSHA256": "4f437e615a7df00d048af0294223e2809278bca4c41d02d0879a923f29a114b5",
+    "workspacePathRedaction": false
+  },
+  {
+    "name": "screenshots/cn-eye-normal.png",
+    "originalSHA256": "853892642228f57fbe23b08e619dbc8f4ae4725425ee4206fd67d86eadf55810",
+    "archiveSHA256": "853892642228f57fbe23b08e619dbc8f4ae4725425ee4206fd67d86eadf55810",
+    "workspacePathRedaction": false
+  },
+  {
+    "name": "screenshots/cn-eye-shift.png",
+    "originalSHA256": "538db0b88bc3411ec1894d6c7304008c331c67249ee7743e9a978a66b7019b0a",
+    "archiveSHA256": "538db0b88bc3411ec1894d6c7304008c331c67249ee7743e9a978a66b7019b0a",
+    "workspacePathRedaction": false
+  },
+  {
+    "name": "screenshots/cn-reject3.png",
+    "originalSHA256": "b28cf97bd7535ddbbff5d6f5b47af6f26d22afc5e179082c1529fe70409fb00c",
+    "archiveSHA256": "b28cf97bd7535ddbbff5d6f5b47af6f26d22afc5e179082c1529fe70409fb00c",
+    "workspacePathRedaction": false
+  },
+  {
+    "name": "screenshots/cn-chapter.png",
+    "originalSHA256": "192c540b4999acda35c514a0bb5ac4cddbb73acfa99c4c47168b08ae249fb5ec",
+    "archiveSHA256": "192c540b4999acda35c514a0bb5ac4cddbb73acfa99c4c47168b08ae249fb5ec",
+    "workspacePathRedaction": false
+  },
+  {
+    "name": "screenshots/en-worm-normal.png",
+    "originalSHA256": "682455b6ea5ec9d23cbb4211e590e2af8d1de93b1fad2d6f1971217f36358e7b",
+    "archiveSHA256": "682455b6ea5ec9d23cbb4211e590e2af8d1de93b1fad2d6f1971217f36358e7b",
+    "workspacePathRedaction": false
+  },
+  {
+    "name": "screenshots/en-worm-shift.png",
+    "originalSHA256": "24c02d530c6a278f60edad62e688679340887abd24d263aa56790c55347106b1",
+    "archiveSHA256": "24c02d530c6a278f60edad62e688679340887abd24d263aa56790c55347106b1",
+    "workspacePathRedaction": false
+  },
+  {
+    "name": "screenshots/en-eye-normal-retry.png",
+    "originalSHA256": "f105ff679ee23d6dbb12347612d4c3e845d3cce443cdfd58914e01ba19b06c5c",
+    "archiveSHA256": "f105ff679ee23d6dbb12347612d4c3e845d3cce443cdfd58914e01ba19b06c5c",
+    "workspacePathRedaction": false
+  },
+  {
+    "name": "screenshots/en-eye-shift-retry.png",
+    "originalSHA256": "583106ad84831d0ca520dce500ed038f0ba7c4838099adef3ad5649d48766860",
+    "archiveSHA256": "583106ad84831d0ca520dce500ed038f0ba7c4838099adef3ad5649d48766860",
+    "workspacePathRedaction": false
+  },
+  {
+    "name": "screenshots/en-reject.png",
+    "originalSHA256": "591b5cd7bc124751ddf105436f92b328ebb1c0809db07d20b468d3ebd3ad342b",
+    "archiveSHA256": "591b5cd7bc124751ddf105436f92b328ebb1c0809db07d20b468d3ebd3ad342b",
+    "workspacePathRedaction": false
+  },
+  {
+    "name": "screenshots/en-journal-panned.png",
+    "originalSHA256": "6349887a5640c3eae2c8d8c21e7827d3856a929c2d548a5807564972f9c2ac95",
+    "archiveSHA256": "6349887a5640c3eae2c8d8c21e7827d3856a929c2d548a5807564972f9c2ac95",
+    "workspacePathRedaction": false
+  },
+  {
+    "name": "screenshots/lang-seek.png",
+    "originalSHA256": "4c4ecac2bcfa6afbf5bfb326fd79bc6bb378a5c308d29284723b791bca7b960d",
+    "archiveSHA256": "4c4ecac2bcfa6afbf5bfb326fd79bc6bb378a5c308d29284723b791bca7b960d",
+    "workspacePathRedaction": false
+  },
+  {
+    "name": "screenshots/english-reload.png",
+    "originalSHA256": "7dfac78f134d8bc53bb95a7b3dd7d4813d024de7b58eedbe59a8cf00f6f6dc65",
+    "archiveSHA256": "7dfac78f134d8bc53bb95a7b3dd7d4813d024de7b58eedbe59a8cf00f6f6dc65",
+    "workspacePathRedaction": false
+  },
+  {
+    "name": "screenshots/en-options.png",
+    "originalSHA256": "ff51671c3b4e30859619cd699e0375ffb31775093a39d0aaa2e4edb18fa34d53",
+    "archiveSHA256": "ff51671c3b4e30859619cd699e0375ffb31775093a39d0aaa2e4edb18fa34d53",
+    "workspacePathRedaction": false
+  },
+  {
+    "name": "screenshots/en-save-menu.png",
+    "originalSHA256": "24bb0d447b4dbb454a3a316f80b605024fb72da7328a9bb9273f4c2b03ea4851",
+    "archiveSHA256": "24bb0d447b4dbb454a3a316f80b605024fb72da7328a9bb9273f4c2b03ea4851",
+    "workspacePathRedaction": false
+  },
+  {
+    "name": "screenshots/title.png",
+    "originalSHA256": "bc061deaad2364c7af82a116894a877857a28758ba4fbe4b0d17a1c65cd9698e",
+    "archiveSHA256": "bc061deaad2364c7af82a116894a877857a28758ba4fbe4b0d17a1c65cd9698e",
+    "workspacePathRedaction": false
+  },
+  {
+    "name": "client-console.log",
+    "originalSHA256": "88830ac3e74f6013edcac154a4ad0ad8a6b08b6a124b7e53f1713fd1f514378e",
+    "archiveSHA256": "2bc798b1e81b6979790533a446ec82b5d52c998d25b70a51f0dcaf10dacd8d72",
+    "workspacePathRedaction": true
+  },
+  {
+    "name": "driver-session.log",
+    "originalSHA256": "14bea026fca7e123413f33eb7e813d172094bf37e7014fc050d2573dcbb80c25",
+    "archiveSHA256": "c5981ed0752c4617c0449ea6bd300117d724c511fb67d90cd94fc134187ea791",
+    "workspacePathRedaction": true
+  },
+  {
+    "name": "inputs-receipt.json",
+    "originalSHA256": "2d103768f41e71e80e3ab2a934bfe9aa5c8957d4beb5065d633483915c62bc82",
+    "archiveSHA256": "2d103768f41e71e80e3ab2a934bfe9aa5c8957d4beb5065d633483915c62bc82",
+    "workspacePathRedaction": false
+  },
+  {
+    "name": "evidence/README.zh-CN.md",
+    "originalSHA256": "2b3e1c6f25e4f3a349fcab8752197518a3deec3badf41461c7db2ffc4945b639",
+    "archiveSHA256": "2b3e1c6f25e4f3a349fcab8752197518a3deec3badf41461c7db2ffc4945b639",
+    "workspacePathRedaction": false
+  }
+]

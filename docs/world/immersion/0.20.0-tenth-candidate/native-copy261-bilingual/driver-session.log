@@ -1,0 +1,40 @@
+real Forge client pid 20
+shot <DOT_CLOUD_WORKSPACE>/qa-final-gui-prep/Run-Copy261-Tenth-PRIVATE/screenshots/starting.png
+shot <DOT_CLOUD_WORKSPACE>/qa-final-gui-prep/Run-Copy261-Tenth-PRIVATE/screenshots/window-first.png
+shot <DOT_CLOUD_WORKSPACE>/qa-final-gui-prep/Run-Copy261-Tenth-PRIVATE/screenshots/entered.png
+shot <DOT_CLOUD_WORKSPACE>/qa-final-gui-prep/Run-Copy261-Tenth-PRIVATE/screenshots/loaded.png
+shot <DOT_CLOUD_WORKSPACE>/qa-final-gui-prep/Run-Copy261-Tenth-PRIVATE/screenshots/ready.png
+shot <DOT_CLOUD_WORKSPACE>/qa-final-gui-prep/Run-Copy261-Tenth-PRIVATE/screenshots/inventory-cn.png
+shot <DOT_CLOUD_WORKSPACE>/qa-final-gui-prep/Run-Copy261-Tenth-PRIVATE/screenshots/cn-layout.png
+shot <DOT_CLOUD_WORKSPACE>/qa-final-gui-prep/Run-Copy261-Tenth-PRIVATE/screenshots/cn-layout2.png
+shot <DOT_CLOUD_WORKSPACE>/qa-final-gui-prep/Run-Copy261-Tenth-PRIVATE/screenshots/cn-worm-normal.png
+shot <DOT_CLOUD_WORKSPACE>/qa-final-gui-prep/Run-Copy261-Tenth-PRIVATE/screenshots/cn-worm-shift.png
+shot <DOT_CLOUD_WORKSPACE>/qa-final-gui-prep/Run-Copy261-Tenth-PRIVATE/screenshots/cn-eye-normal.png
+shot <DOT_CLOUD_WORKSPACE>/qa-final-gui-prep/Run-Copy261-Tenth-PRIVATE/screenshots/cn-eye-shift.png
+shot <DOT_CLOUD_WORKSPACE>/qa-final-gui-prep/Run-Copy261-Tenth-PRIVATE/screenshots/cn-reject.png
+shot <DOT_CLOUD_WORKSPACE>/qa-final-gui-prep/Run-Copy261-Tenth-PRIVATE/screenshots/cn-journal.png
+shot <DOT_CLOUD_WORKSPACE>/qa-final-gui-prep/Run-Copy261-Tenth-PRIVATE/screenshots/cn-reject2.png
+shot <DOT_CLOUD_WORKSPACE>/qa-final-gui-prep/Run-Copy261-Tenth-PRIVATE/screenshots/cn-journal2.png
+shot <DOT_CLOUD_WORKSPACE>/qa-final-gui-prep/Run-Copy261-Tenth-PRIVATE/screenshots/cn-reject3.png
+shot <DOT_CLOUD_WORKSPACE>/qa-final-gui-prep/Run-Copy261-Tenth-PRIVATE/screenshots/pause-cn.png
+shot <DOT_CLOUD_WORKSPACE>/qa-final-gui-prep/Run-Copy261-Tenth-PRIVATE/screenshots/cn-journal-grant.png
+shot <DOT_CLOUD_WORKSPACE>/qa-final-gui-prep/Run-Copy261-Tenth-PRIVATE/screenshots/cn-chapter.png
+shot <DOT_CLOUD_WORKSPACE>/qa-final-gui-prep/Run-Copy261-Tenth-PRIVATE/screenshots/options-cn.png
+shot <DOT_CLOUD_WORKSPACE>/qa-final-gui-prep/Run-Copy261-Tenth-PRIVATE/screenshots/lang-cn.png
+shot <DOT_CLOUD_WORKSPACE>/qa-final-gui-prep/Run-Copy261-Tenth-PRIVATE/screenshots/lang-seek.png
+shot <DOT_CLOUD_WORKSPACE>/qa-final-gui-prep/Run-Copy261-Tenth-PRIVATE/screenshots/english-reload.png
+shot <DOT_CLOUD_WORKSPACE>/qa-final-gui-prep/Run-Copy261-Tenth-PRIVATE/screenshots/en-options.png
+shot <DOT_CLOUD_WORKSPACE>/qa-final-gui-prep/Run-Copy261-Tenth-PRIVATE/screenshots/en-reject.png
+shot <DOT_CLOUD_WORKSPACE>/qa-final-gui-prep/Run-Copy261-Tenth-PRIVATE/screenshots/en-worm-normal.png
+shot <DOT_CLOUD_WORKSPACE>/qa-final-gui-prep/Run-Copy261-Tenth-PRIVATE/screenshots/en-worm-shift.png
+shot <DOT_CLOUD_WORKSPACE>/qa-final-gui-prep/Run-Copy261-Tenth-PRIVATE/screenshots/en-eye-normal.png
+shot <DOT_CLOUD_WORKSPACE>/qa-final-gui-prep/Run-Copy261-Tenth-PRIVATE/screenshots/en-eye-shift.png
+shot <DOT_CLOUD_WORKSPACE>/qa-final-gui-prep/Run-Copy261-Tenth-PRIVATE/screenshots/en-chapter.png
+shot <DOT_CLOUD_WORKSPACE>/qa-final-gui-prep/Run-Copy261-Tenth-PRIVATE/screenshots/en-chapter-bottom.png
+shot <DOT_CLOUD_WORKSPACE>/qa-final-gui-prep/Run-Copy261-Tenth-PRIVATE/screenshots/en-eye-normal-retry.png
+shot <DOT_CLOUD_WORKSPACE>/qa-final-gui-prep/Run-Copy261-Tenth-PRIVATE/screenshots/en-eye-shift-retry.png
+shot <DOT_CLOUD_WORKSPACE>/qa-final-gui-prep/Run-Copy261-Tenth-PRIVATE/screenshots/en-journal-panned.png
+shot <DOT_CLOUD_WORKSPACE>/qa-final-gui-prep/Run-Copy261-Tenth-PRIVATE/screenshots/en-save-menu.png
+shot <DOT_CLOUD_WORKSPACE>/qa-final-gui-prep/Run-Copy261-Tenth-PRIVATE/screenshots/title.png
+java exit 0
+isolated Xorg/test client terminated
