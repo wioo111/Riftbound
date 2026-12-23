@@ -1,0 +1,12 @@
+{
+  "type": "forge:add_spawns",
+  "biomes": [
+    "riftstrata:corruption"
+  ],
+  "spawners": {
+    "type": "riftstrata:rock_shell",
+    "weight": 1,
+    "minCount": 1,
+    "maxCount": 1
+  }
+}
