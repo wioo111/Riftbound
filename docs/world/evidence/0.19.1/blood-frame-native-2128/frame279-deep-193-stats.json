@@ -1,0 +1,24 @@
+{
+  "source": "Mesa frametime raw ms (one sample per logged frame)",
+  "wall_interval_s": 32.714455127716064,
+  "start": {
+    "inode": 1074859,
+    "dev": 65040,
+    "offset": 166207,
+    "utc_unix_s": 1798023863.7557302
+  },
+  "end": {
+    "inode": 1074859,
+    "dev": 65040,
+    "offset": 168602,
+    "utc_unix_s": 1798023896.4701853
+  },
+  "stats": {
+    "count": 400,
+    "p50_ms": 72.655,
+    "p95_ms": 132.21999999999997,
+    "p99_ms": 281.42099999999994,
+    "mean_ms": 81.806575,
+    "max_ms": 339.3
+  }
+}
