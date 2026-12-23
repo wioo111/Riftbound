@@ -39,8 +39,6 @@ final class WayfindingTargets {
     private static final ResourceKey<Level> FAR_RIFT = ResourceKey.create(Registries.DIMENSION, id("far_rift"));
     private static final Map<ResourceLocation, Target> TARGETS = catalog();
     private static final int MAX_REFERENCES = 4;
-    private static final ResourceLocation[] VILLAGES = {id("long_night/lost_village"),
-        id("long_night/declining_village"),id("long_night/cursed_village")};
     private WayfindingTargets() {}
 
     private static ResourceLocation id(String s) { return new ResourceLocation("riftstrata", s); }
@@ -58,7 +56,7 @@ final class WayfindingTargets {
         put(m, "deep_sea_trench", "abyss_trench", "abyss_trench", 45, "buoy", Level.OVERWORLD);
         alias(m, "abyss_trench", "deep_sea_trench");
         put(m, "wild_badlands_settlement", "wild_badlands_settlement", "wild_badlands_settlement", 69, "badlands", Level.OVERWORLD);
-        put(m, "lost_village", "long_night/lost_village", "long_night_villages", 69, "village", Level.OVERWORLD);
+        put(m, "lost_village", "long_night/lost_village", "long_night_villages", 69, "lost_village", Level.OVERWORLD);
         put(m, "expansion_mine", "expansion_mine", "expansion_mine", 39, "mine", Level.OVERWORLD);
         put(m, "ancient_waystation", "ancient_waystation", "ancient_waystations", 43, "ancient", Level.OVERWORLD);
         put(m, "far_rift_ring", "far_rift_gate", "far_rift_gate", 68, "ring", Level.OVERWORLD);
@@ -106,11 +104,7 @@ final class WayfindingTargets {
         var chunks = level.getChunkSource();
         var local = chunks.getChunkNow(cx, cz);
         if (local == null) return null;
-        Wayfinding.Result result = null;
-        for (var id : "village".equals(t.recipe()) ? VILLAGES : new ResourceLocation[]{t.structure()}) {
-            result = better(result,loadedStructure(level, t, local,id,origin),origin);
-        }
-        return result;
+        return loadedStructure(level, t, local, t.structure(), origin);
     }
 
     @Nullable private static Wayfinding.Result loadedStructure(ServerLevel level, Target t, LevelChunk local,
@@ -147,7 +141,7 @@ final class WayfindingTargets {
                 case "ancient" -> ancient(level,piece,origin);
                 case "mine" -> mine(level,piece,origin);
                 case "ice" -> ice(level,piece,origin);
-                case "village" -> village(level,piece,origin);
+                case "lost_village" -> village(level,piece,origin);
                 default -> null;
             };
             if (entry != null) best = better(best, new Wayfinding.Result(ENTRANCE, level.dimension(), entry,
@@ -456,7 +450,7 @@ final class WayfindingTargets {
                 }
                 yield missing;
             }
-            case "buoy", "badlands", "ring", "ancient", "mine", "village" -> {
+            case "buoy", "badlands", "ring", "ancient", "mine", "lost_village" -> {
                 var floor=existing(level,at.below());
                 yield floor!=null && (floor.isAir() || floor.is(Blocks.WATER));
             }
@@ -520,7 +514,6 @@ final class WayfindingTargets {
             // A FULL chunk with no genuine start is negative evidence, not a viable first lead.
             var already = chunks.getChunkNow(candidate.x, candidate.z);
             if (already != null) {
-                if ("village".equals(t.recipe())) return loaded(level,t,candidate.x,candidate.z,origin);
                 var start = already.getStartForStructure(structure);
                 return start != null && start.isValid() && level.getWorldBorder().isWithinBounds(start.getBoundingBox().getCenter())
                         ? fromStart(level,t,start,origin) : null;
@@ -537,10 +530,6 @@ final class WayfindingTargets {
                 QuartPos.fromBlock(z), chunks.randomState().sampler());
         if (structure != null) {
             if (structure.biomes().contains(holder)) return lead(level,area,"placement_candidate");
-            if ("village".equals(t.recipe())) for (var id : VILLAGES) {
-                var type = structureRegistry.get(id);
-                if (type != null && type.biomes().contains(holder)) return lead(level,area,"placement_candidate");
-            }
             return null;
         }
         return holder.unwrapKey().filter(k -> k.location().getNamespace().equals("minecraft")

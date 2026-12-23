@@ -1,0 +1,64 @@
+{
+  "cursed-A": {
+    "held": {
+      "Slot": 3,
+      "id": "minecraft:filled_map",
+      "Count": 1,
+      "tag": {
+        "Decorations": [
+          {
+            "x": -573.0,
+            "z": 1807.0,
+            "id": "+",
+            "type": 4,
+            "rot": 180.0
+          }
+        ],
+        "map": 1,
+        "display": {
+          "Name": "{\"translate\":\"riftstrata.wayfinding.map.lost_village\"}"
+        },
+        "RiftstrataWayfinding": {
+          "dimension": "minecraft:overworld",
+          "anchor": -157505033277377,
+          "target": "riftstrata:lost_village"
+        }
+      }
+    },
+    "map_dat_sha": "7b0058bd1f8c756d47a942837998754a4d88f2588c80c44f7707a2a4633a82b2",
+    "directory": null,
+    "terminal": "184f0fbe84ea91ab319a446c1c75d9c261f8e5a4ac801c15551334487dc45feb"
+  },
+  "cursed-B-legacy": {
+    "held": {
+      "Slot": 3,
+      "id": "minecraft:filled_map",
+      "Count": 1,
+      "tag": {
+        "Decorations": [
+          {
+            "x": -573.0,
+            "z": 1807.0,
+            "id": "+",
+            "type": 4,
+            "rot": 180.0
+          }
+        ],
+        "map": 1,
+        "display": {
+          "Name": "{\"translate\":\"riftstrata.wayfinding.map.lost_village\"}"
+        },
+        "RiftstrataWayfinding": {
+          "dimension": "minecraft:overworld",
+          "anchor": -157505033277377,
+          "target": "riftstrata:lost_village"
+        }
+      }
+    },
+    "map_dat_sha": "7b0058bd1f8c756d47a942837998754a4d88f2588c80c44f7707a2a4633a82b2",
+    "directory": null,
+    "terminal": "0605344d19baabc498d886dc598abcda9ed9db722e87ee50f66e29c1439a97b1"
+  },
+  "exact_player_item_NBT_equal": true,
+  "map_file_equal": true
+}

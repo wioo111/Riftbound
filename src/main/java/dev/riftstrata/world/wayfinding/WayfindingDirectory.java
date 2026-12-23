@@ -54,12 +54,20 @@ final class WayfindingDirectory extends SavedData {
         Entry best = null;
         long dist = RANGE_SQUARED + 1;
         for (var item : entries.getOrDefault(target, List.of())) {
-            if (item.ruined() || demolished(target,item.at()) || !level.getWorldBorder().isWithinBounds(item.at())
+            if (item.ruined() || !matchesTargetEvidence(target,item.evidence())
+                    || demolished(target,item.at()) || !level.getWorldBorder().isWithinBounds(item.at())
                     || Wayfinding.horizontalDistance(item.at(),excludeCenter) <= excludeSquared) continue;
             long current = Wayfinding.horizontalDistance(origin,item.at());
             if (current < dist) { best = item; dist = current; }
         }
         return best == null ? null : new Wayfinding.Result(Wayfinding.Status.ENTRANCE,level.dimension(),best.at(),best.evidence());
+    }
+
+    // Legacy verified_village is preserved on disk for old offers and held maps, but
+    // is not precise enough to issue a new Lost Village chart before a live recheck.
+    static boolean matchesTargetEvidence(ResourceLocation target,String evidence) {
+        return !"riftstrata".equals(target.getNamespace()) || !"lost_village".equals(target.getPath())
+                || "verified_lost_village".equals(evidence);
     }
 
     boolean contains(ResourceLocation target, BlockPos at) {

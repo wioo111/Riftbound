@@ -1,0 +1,29 @@
+{
+  "item": {
+    "Slot": 3,
+    "id": "minecraft:filled_map",
+    "Count": 1,
+    "tag": {
+      "Decorations": [
+        {
+          "x": 735.0,
+          "z": 255.0,
+          "id": "+",
+          "type": 4,
+          "rot": 180.0
+        }
+      ],
+      "map": 1,
+      "display": {
+        "Name": "{\"translate\":\"riftstrata.wayfinding.map.lost_village\"}"
+      },
+      "RiftstrataWayfinding": {
+        "dimension": "minecraft:overworld",
+        "anchor": 202035262648459,
+        "target": "riftstrata:lost_village"
+      }
+    }
+  },
+  "terminal": "761a4a381a7dc090a6eb486a70c5e50dfe3608688b6727d0e9f6e93a721f1488",
+  "map_dat_sha": "dd2fbf2f91b45910d71984b84364dae6081c597a120e711ccb8e9cf2c9741306"
+}

@@ -167,7 +167,16 @@ public final class Wayfinding {
         }
         if (!WayfindingTargets.remainsCheckable(level, at)) return;
         var result = WayfindingTargets.loaded(level,t,at.getX() >> 4,at.getZ() >> 4,at);
-        if (result == null) return; // a missing reference/root stays inconclusive
+        if (result == null) {
+            // Compatibility: old "verified_village" covered three natural variants. Only
+            // a loaded, authored wrong variant at this anchor can invalidate the old offer.
+            if ("lost_village".equals(t.recipe())
+                    && dev.riftstrata.world.longnight.LongNightVillages.siteAt(level,at).stream().anyMatch(site ->
+                        site.id().equals(dev.riftstrata.world.longnight.LongNightVillages.CURSED)
+                        || site.id().equals(dev.riftstrata.world.longnight.LongNightVillages.DECLINING)))
+                state.directory.note(anchor.target(),at,"verified_wrong_village",true);
+            return; // missing references/roots are still inconclusive
+        }
         boolean ruined = result.status() != Status.ENTRANCE || !at.equals(result.position());
         state.directory.note(anchor.target(),at,"verified_" + t.recipe(),ruined,
                 ruined && WayfindingTargets.missingEntranceFabric(level,t,at));

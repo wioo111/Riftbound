@@ -83,9 +83,9 @@
 | [#259](https://github.com/wioo111/Riftstrata/issues/259) | 荒野遗咒 F｜环境叙事 · 从钟楼、矿镐声和遗留物读懂路线 | 十类真实线索夜间、静音、低粒子条件。 |
 | [#260](https://github.com/wioo111/Riftstrata/issues/260) | 荒野遗咒 G｜既有地牢融合 · 遗物去向、生态投放和生存收益 | 已真天然礼拜堂空面具及新宫殿A完整五段原版铁装无药往返、满血/最低余氧42、原生开桶24栈27件、再开空、冷盘同角色和库存通过；A及独立新宫殿B均真通过五段原版铁装无药往返（B满血、最低余氧54、实得46件、再开空及冷读同角色库存通过），两次天然随机未获溺亡之心，第三未开天然来源与矿井路线待实测。[宫殿A证据](world/evidence/0.19.1/palace260-native-A-12042/README.zh-CN.md)、[宫殿B证据](world/evidence/0.19.1/palace260-native-B-12042/README.zh-CN.md)。 |
 | [#261](https://github.com/wioo111/Riftstrata/issues/261) | 全模组中英文文案精修｜物品悬浮、工作台与配方书、战斗提示及荒野遗咒全量覆盖 | 1397双语键与331召唤文案全静态通过；现已实机两语遗物48图、原版工作台/交易/创造/手记、差5魔力。已在统一2767b1f8包新增48张八召唤物双语普通/Shift和小窗两档缩放实屏、原版拾取/配方书解锁/2×2合成/容器转入取回、真实差5点、魔眼日拒保留/夜召/警示/死亡重生；剩石环真实双返及失败、安全回退、观星台同屏字幕、报晓床新逻辑客户端。[实际截图](world/evidence/0.19.1/unified-client-2767b1f8/README.zh-CN.md)。历史未调用 entered 键不计动态通过。 |
-| [#271](https://github.com/wioo111/Riftstrata/issues/271) | P0 · 诸界寻踪｜制图师地图、召唤物感应、入口痕迹与跨维返程指引 | 无指令整旅程、所有定位目标。 |
+| [#271](https://github.com/wioo111/Riftstrata/issues/271) | P0 · 诸界寻踪｜制图师地图、召唤物感应、入口痕迹与跨维返程指引 | 失落村专名地图真实错售修复（受诅村实际错误成交→修复后撤报价、持有旧图NBT及map文件逐字保持；真正失落村原版制图师实际正常成交且唯一标记，三轮四维保存exit0），衰败村独立对照和无指令整旅程、所有定位目标仍须验收。[真实对照](world/evidence/0.19.1/lost-village-chart-specific-12042/README.zh-CN.md)。 |
 | [#272](https://github.com/wioo111/Riftstrata/issues/272) | [P0] 长夜无归 A｜原版生存融合 · 开局第一天与第一夜 | 旧档首日无手记、首夜。 |
-| [#273](https://github.com/wioo111/Riftstrata/issues/273) | [P0] 长夜无归 B｜失落村庄 · 三类村庄变体与探索路线 | 地图到村、墓室退出、昼夜居民重载。 |
+| [#273](https://github.com/wioo111/Riftstrata/issues/273) | [P0] 长夜无归 B｜失落村庄 · 三类村庄变体与探索路线 | 失落村地图专名错售的受诅负例/真失落正例与旧图保持已实测修复；仍需衰败村独立对照、地图到村、墓室退出、昼夜居民重载。 |
 | [#275](https://github.com/wioo111/Riftstrata/issues/275) | [P0] 长夜无归 D｜荒野异种 · 八种生物与原版反制 | 其余五种普通tick自然正例、逐种反制近景。 |
 | [#279](https://github.com/wioo111/Riftstrata/issues/279) | [P0] 长夜无归 H｜环境与声音 · 寻路反馈、血月与村庄异响 | 自然低粒子低音量/静音、两玩家远近、白天、屋内外及实际同夜重登复播修复、真实跨维和冷读已通过（[三臂证据](world/evidence/0.19.1/village-ambience-lifecycle-279/README.zh-CN.md)）；最新统一2767b1f8包已真睡572刻后原生次日、F3+T同夜不重复、自然次日再触发钟回响、同机位开闭屋檐血月差中差、天然内外两处及冷持久字段均有实际证据。当前天然音频捕获的原版阳性控制全零，声学须重采；匹配客户端帧时仍待。[实机日志与图像](world/evidence/0.19.1/unified-client-2767b1f8/README.zh-CN.md)。 |
 | [#280](https://github.com/wioo111/Riftstrata/issues/280) | 百工奇术 00｜开发总控 · 117 条配方、47 项交互与统一交付 | 百工奇术总控：所有子任务下述未验事项与统一完整验收。 |

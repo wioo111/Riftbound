@@ -1,0 +1,30 @@
+{
+  "arm": "B",
+  "site": "lost",
+  "legacy": false,
+  "jar_sha": "76a0c9424aa760b067d2e5328a20063a5826bb2a6b985b8fedbc136a859e05a3",
+  "observer_sha": "fab21377941110b3a5031c70f831a549a85219239b4ac52f3e9ab6ef547771b2",
+  "donor": "/workspace/scratch/8b668d397669/close-crafts/brush/run-brush-v4-cold-2029/CloseBrushSynthetic",
+  "donor_level_sha": "c407776c048f7fd324c403de0e47a2c7d05e658114b54ea4f9286c7ba53f7dc8",
+  "startup_KiB": [
+    5479808,
+    5481140
+  ],
+  "donor_manifest_sha": "c2a3f4a7cb41b41e16999d81019253238dc37de38e0a0a09e2b6aae5271541cc",
+  "terminal_raw_sha": "761a4a381a7dc090a6eb486a70c5e50dfe3608688b6727d0e9f6e93a721f1488",
+  "experiments": [
+    "LOST_CHART271 START natural=riftstrata:long_night/lost_village candidate=true synthetic vanilla merchant only; no test tickets",
+    "LOST_CHART271 POSITIVE_LOST variant=riftstrata:long_night/lost_village proof=Result[status=ENTRANCE, dimension=ResourceKey[minecraft:dimension / minecraft:overworld], position=BlockPos{x=735, y=139, z=255}, evidence=verified_lost_village] map=1",
+    "LOST_CHART271 STOP_NOW"
+  ],
+  "dimensions": [
+    "minecraft:overworld",
+    "minecraft:the_end",
+    "minecraft:the_nether",
+    "riftstrata:far_rift"
+  ],
+  "exit": 0,
+  "eof": true,
+  "no_forceload": true,
+  "scope": "Three real natural variants, controlled vanilla cartographer and native original merchant menu; no GUI."
+}

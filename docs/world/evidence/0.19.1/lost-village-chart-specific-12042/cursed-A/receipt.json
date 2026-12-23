@@ -1,0 +1,30 @@
+{
+  "arm": "A",
+  "site": "cursed",
+  "legacy": false,
+  "jar_sha": "12042c9763970c7010fe7d2fe923329f1ea45f0f7e8703c567d734a3ce7c749b",
+  "observer_sha": "fab21377941110b3a5031c70f831a549a85219239b4ac52f3e9ab6ef547771b2",
+  "donor": "/workspace/scratch/8b668d397669/qa-ambience279-rebase/runs/20261223-061842-668086-fixed/Ambience279Synthetic",
+  "donor_level_sha": "d4cb7cd3b59ecc958d524ead87e299cac27925b4b86ae9226b7a32a1ba0d54aa",
+  "startup_KiB": [
+    5668412,
+    5668620
+  ],
+  "donor_manifest_sha": "798f42c46b23d5fdbb2f3d94cea2d4a83873687c1dd9e98a2cda9cdc4a7f5187",
+  "terminal_raw_sha": "184f0fbe84ea91ab319a446c1c75d9c261f8e5a4ac801c15551334487dc45feb",
+  "experiments": [
+    "LOST_CHART271 START natural=riftstrata:long_night/cursed_village candidate=false synthetic vanilla merchant only; no test tickets",
+    "LOST_CHART271 A_FALSE_VARIANT_SOLD variant=riftstrata:long_night/cursed_village proof=Result[status=ENTRANCE, dimension=ResourceKey[minecraft:dimension / minecraft:overworld], position=BlockPos{x=-573, y=63, z=1807}, evidence=verified_village] map=1",
+    "LOST_CHART271 STOP_NOW"
+  ],
+  "dimensions": [
+    "minecraft:overworld",
+    "minecraft:the_end",
+    "minecraft:the_nether",
+    "riftstrata:far_rift"
+  ],
+  "exit": 0,
+  "eof": true,
+  "no_forceload": true,
+  "scope": "Three real natural variants, controlled vanilla cartographer and native original merchant menu; no GUI."
+}

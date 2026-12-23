@@ -1,0 +1,31 @@
+{
+  "arm": "B",
+  "site": "cursed",
+  "legacy": true,
+  "jar_sha": "76a0c9424aa760b067d2e5328a20063a5826bb2a6b985b8fedbc136a859e05a3",
+  "observer_sha": "fab21377941110b3a5031c70f831a549a85219239b4ac52f3e9ab6ef547771b2",
+  "donor": "/workspace/scratch/8b668d397669/qa-route271-gui/lost-village-specific-candidate/native-fixture/run-12042-cursed-A/LostChart271Synthetic",
+  "donor_level_sha": "6bf3cf0ae193826d1141556567f9f310a93baefbbaf18972dd5321b381f2a337",
+  "startup_KiB": [
+    5443844,
+    5452212
+  ],
+  "donor_manifest_sha": "5aba7c0fce7045378cd587b8c53c85ca4cac7fb7d4aab6963055f0000a9a5fa1",
+  "terminal_raw_sha": "0605344d19baabc498d886dc598abcda9ed9db722e87ee50f66e29c1439a97b1",
+  "experiments": [
+    "LOST_CHART271 LEGACY_UNLOADED_OK unchanged mapId=1 anchor=BlockPos{x=-573, y=63, z=1807}",
+    "LOST_CHART271 START natural=riftstrata:long_night/cursed_village candidate=true synthetic vanilla merchant only; no test tickets",
+    "LOST_CHART271 B_TRUE_NEGATIVE variant=riftstrata:long_night/cursed_village candidate=Result[status=AREA, dimension=ResourceKey[minecraft:dimension / minecraft:overworld], position=BlockPos{x=-616, y=69, z=2376}, evidence=placement_candidate] heldPreserved=true",
+    "LOST_CHART271 STOP_NOW"
+  ],
+  "dimensions": [
+    "minecraft:overworld",
+    "minecraft:the_end",
+    "minecraft:the_nether",
+    "riftstrata:far_rift"
+  ],
+  "exit": 0,
+  "eof": true,
+  "no_forceload": true,
+  "scope": "Three real natural variants, controlled vanilla cartographer and native original merchant menu; no GUI."
+}
