@@ -26,8 +26,9 @@ public final class LocalSound {
         level.gameEvent(LURE.get(), impact, GameEvent.Context.of(projectile));
     }
 
-    /** A keeper calls this only after a real BellBlock ring succeeds. */
+    /** A keeper calls this once after its genuine warning bell action; never for footsteps. */
     public static void emitKeeperBell(ServerLevel level, Vec3 bell, Entity keeper) {
         level.gameEvent(BELL.get(), bell, GameEvent.Context.of(keeper));
+        dev.riftstrata.world.riftlife.CourtBellResponse.dispatch(level, bell, keeper);
     }
 }
