@@ -22,7 +22,7 @@
   "renamed_keys": 130,
   "original_mod_block_positions_preserved": 3,
   "native_player_uuid": "fdaffec9-4aa7-3ca0-91e9-063bcc975695",
-  "boundary": "Authentic saved historic player loaded with original inventory, health, mana, earned advancements, original block positions and numeric registry IDs. Historic boss entity persistence test is independent; no original user save opened.",
+  "boundary": "Authentic historical save and two actually serialized Boss entities, registry IDs and natural blocks preserved. Current player inventory, health, growth, advancements, native dimension roundtrip and save all verified; command-assisted fixture, not a personal historical world. Old-source tree match is nonexclusive between same-input commits. Third-party unsupported formats safely stop.",
   "source_production_input_match": {
     "scope": "src/main + gradle directory + five root Gradle/build wrapper files",
     "files": 706,
@@ -31,5 +31,32 @@
       "ef0839dc9d1119e70d89ff1e24d23c8d7a2ff52f49f7188a56371a62777a14de"
     ],
     "comparison": "Exact Git SHA-256 blobs, zero additions, deletions or content differences across both candidates; 208 historical commits reviewed. Artifact does not embed checkout HEAD."
+  },
+  "historical_boss_test": {
+    "old_native_spawned": 2,
+    "old_native_exit": 0,
+    "current_native_assertions": 23,
+    "current_native_exit": 0,
+    "actual_saved_old_entities_preserved": 2,
+    "observer_sha256": "17eb29567ff6beb35ce9b28608bc96c1269c65e486240665360678608b02f39a",
+    "world_copy_scope": "actual historical native creation of two assisted Boss fixtures, not natural combat"
+  },
+  "migration_cross_dimension_test": {
+    "assertions": 28,
+    "native_exit": 0,
+    "four_dimensions_saved": true,
+    "observer_sha256": "2fbbe9d50e49d5774aeb027a73f97543b55f1bcbf7591a5959f8ef4412313f49",
+    "method": "actual player dimension transfer on migrated historical world; command-equivalent positioning separate from independently verified portal mechanics"
+  },
+  "logs": {
+    "legacy-boss-offline-verified.json": "9f7cf58eb14900348b631a1ae4478163cde23a35aa58303e6c033c76df9018de",
+    "legacy-boss-native-saved.json": "381e565faa6f4da28f1631f93c82465c2289a1ddffa0aec65e311a3c2ef9b19e",
+    "legacy-actual-native-registry.json": "6ee899d34fc01ee619663b8f3989b6b0778b3a3d54c2740856e395727097a962",
+    "legacy-actual-native.log": "6483fb554f3ac855a6ffd8071d1188a0fd376faa8514044d6a14e9bb81996d05",
+    "legacy-actual-offline-registry.json": "3fcc60c1209f7c98481d247a349c4d8cbf8bdd04e771b8353458ba4415c7cffb",
+    "legacy-crossdim-registry.json": "6ee899d34fc01ee619663b8f3989b6b0778b3a3d54c2740856e395727097a962",
+    "legacy-crossdim-native.log": "14837b49677ba365c8f0fc217b6e07db0e505045f2294b543c6c559714578f03",
+    "legacy-boss-native-registry.json": "6ee899d34fc01ee619663b8f3989b6b0778b3a3d54c2740856e395727097a962",
+    "legacy-boss-native.log": "b1692c23aaca43fff71f5259333cd209e6f054a853484438b8873d4e9553831d"
   }
 }

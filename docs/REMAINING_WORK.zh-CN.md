@@ -8,6 +8,7 @@
 
 ## 本轮已满足功能验收（等待远端确认关闭）
 
+- [#177](https://github.com/wioo111/Riftstrata/issues/177)：真实更名前0.16.1官方单包与本地构建输入706文件匹配历史两生产等同提交；当前0.19.1原生Forge旧合成档28项、两个原有Boss UUID/HP、4277数字注册ID与三原方块位置、同一玩家跨维往返均通过，外部迁移工具及失败守卫测试通过；历史证据保持原字节，现行源码和完整JAR扫描零旧标识。
 - [#251](https://github.com/wioo111/Riftstrata/issues/251)：双语13节点、真实改键K、首入、GUI缩放及构造旧状态重登补九篇；历史旧版二进制档未重新加载（按用户此前要求停止旧档专项）。
 - [#276](https://github.com/wioo111/Riftstrata/issues/276)：C12真实远床冷重启17项、正常睡眠4项，并在正式0.19.1追加31项双玩家/换手/毁床/战斗/超时/重复/消耗；均完成。
 - [#281](https://github.com/wioo111/Riftstrata/issues/281)：原C1高炉及手动回收54暖/3冷，原版配方和箱子去重，正式0.19.1真实受控掉落53项、七类天然生物入世及真实击杀/掉落全部取得证据，最终两类真实保存并正常冷启保存退出。
@@ -18,7 +19,7 @@
 
 [补验日志、截图散列](crafts/evidence/0.19.1/closure-supplement/sha256.json)，[当前包真实GUI说明](crafts/evidence/0.19.1/supplement-journal/summary.json)。血肉墙真实冷重启带伤UUID保留已通过，但多种子和客户端完整战斗仍待补；#277 还缺望远镜多角色及其他正例。
 
-## 现有未完成验收 / 开发工单（49）
+## 现有未完成验收 / 开发工单（48）
 
 逐项以原正文为验收合同。此表是仍须继续完成的工作。原 #283 完成结项，#19–21 的未验收要求归并入 #36/#35/#33。
 
@@ -50,7 +51,6 @@
 | [#67](https://github.com/wioo111/Riftstrata/issues/67) | v0.25｜世界的回响 · 局部变化与终局探索 | 世界演化各前后对照。 |
 | [#68](https://github.com/wioo111/Riftstrata/issues/68) | v0.25+｜第二批内容 · 房间变体、生物行为与环境细节 | 扩充变体其余未验证事项。 |
 | [#79](https://github.com/wioo111/Riftstrata/issues/79) | 世界扩展追加｜血肉墙独立 Boss、下界生存入口与建模 | seed12001真实自然召唤、带伤冷读同UUID/HP/owner/方向与后续命中已通过；另外种子、完整生存战、声画/性能仍待。 |
-| [#177](https://github.com/wioo111/Riftstrata/issues/177) | 全量更名｜Riftstrata · 诸界断层，迁移全部内部标识，现行源码与成品旧名零残留 | 最终全量零旧命名、旧档转换覆盖。 |
 | [#240](https://github.com/wioo111/Riftstrata/issues/240) | 全模组文案重构｜14 个 Boss 按召唤失败原因提示，Shift 查看精确条件 | 裂隙鳐真实0.19.1客户端多失败/成功、其他13项及完整边界仍待。 |
 | [#253](https://github.com/wioo111/Riftstrata/issues/253) | P0 · 全局修复 H｜14 位 Boss 体型、贴身消失、穿模与实体接触反馈 | 全14逐阶段近景、碰撞、多人。 |
 | [#254](https://github.com/wioo111/Riftstrata/issues/254) | 荒野遗咒 A｜声音、潜行与诱敌 · 雪球落地引开矿工 | 矿工失联恢复及密集性能。 |
