@@ -1,0 +1,46 @@
+{
+  "cartographer_uuid": "2516337d-3a79-4461-aece-be40dfcb5bd0",
+  "hp": 20.0,
+  "level": 1,
+  "job": {
+    "pos": [
+      1297,
+      71,
+      -1826
+    ],
+    "dimension": "minecraft:overworld"
+  },
+  "poi": {
+    "pos": [
+      1297,
+      71,
+      -1826
+    ],
+    "free_tickets": 0,
+    "type": "minecraft:cartographer"
+  },
+  "actual_paid_item": "paper",
+  "debit": 24,
+  "actual_use": [
+    0,
+    1
+  ],
+  "work_before": 12118,
+  "last_worked_after": 25795,
+  "paid_player": {
+    "file": "27800000-0000-4000-8000-000000000002.dat",
+    "Emerald": [
+      {
+        "Slot": 0,
+        "id": "minecraft:emerald",
+        "Count": 1
+      }
+    ],
+    "dimension": "minecraft:overworld",
+    "hp": 20.0
+  },
+  "observer_deaths": [
+    "[21:49:30] [Server thread/INFO] [minecraft/MinecraftServer]: QA278A was slain by Zombie"
+  ],
+  "natural_original_copy_only": true
+}

@@ -1,0 +1,7 @@
+modLoader="javafml"
+loaderVersion="[47,48)"
+license="Private QA only"
+[[mods]]
+modId="village278qa"
+version="1.0"
+displayName="Village 278 Private QA"

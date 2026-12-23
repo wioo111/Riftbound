@@ -1,0 +1,29 @@
+{
+  "jar_sha": "f97308a819bd79840039d7ada2721fee7df114bf25a62efd8e366e65e703fcd4",
+  "sidecar_sha": "c4e9cd750c4af82a5a2238fdfce3baf95f88cec7c8f161421b2229d70efbd1de",
+  "failure": null,
+  "receipts": [
+    "[21:46:16] [Server thread/INFO] [minecraft/MinecraftServer]: Marked [80, -116] chunks in minecraft:overworld from [80, -116] to [83, -114] to be force loaded",
+    "[21:46:16] [Server thread/INFO] [minecraft/MinecraftServer]: Gamerule doDaylightCycle is now set to: true",
+    "[21:46:17] [Server thread/INFO] [minecraft/MinecraftServer]: Set the time to 51000",
+    "QA278_STANDS_READY a=BlockPos{x=1310, y=68, z=-1824} b=BlockPos{x=1298, y=71, z=-1829} aTicking=true bTicking=true aFloor=true bFloor=true tick=11842",
+    "QA278_JOIN actual PlayerList",
+    "QA278_NIGHT_RESIDENT UUID-bound uuid=2516337d-3a79-4461-aece-be40dfcb5bd0 pos=(1307.3816740918037, 68.0, -1829.4999941277295) job=Optional[ResourceKey[minecraft:dimension / minecraft:overworld] BlockPos{x=1297, y=71, z=-1826}]",
+    "QA278_STATION_READY native JOB_SITE and WORK uuid=2516337d-3a79-4461-aece-be40dfcb5bd0 job=ResourceKey[minecraft:dimension / minecraft:overworld] BlockPos{x=1297, y=71, z=-1826} clock=51310 lastWorked=12118",
+    "[21:46:32] [Server thread/INFO] [minecraft/MinecraftServer]: Set the time to 60950",
+    "QA278_NIGHT actual RISING clock=61009 uuid=2516337d-3a79-4461-aece-be40dfcb5bd0",
+    "QA278_NATIVE_ORDINARY_DEBIT item=paper paid=24 uses=0->1 result=1xemerald",
+    "QA278_PASS nextday WORK paid uuid=2516337d-3a79-4461-aece-be40dfcb5bd0 clock=74629 workBefore=12118 lastWorked=25795 job=BlockPos{x=1297, y=71, z=-1826}"
+  ],
+  "exit": 0,
+  "eof": true,
+  "forced_zero": true,
+  "dimensions": [
+    "minecraft:overworld",
+    "minecraft:the_end",
+    "minecraft:the_nether",
+    "riftstrata:far_rift"
+  ],
+  "raw_sha256": "bab3b3e192f5c918e2b0c97c6c3a018c4291986494ff321909dbf7b201530963",
+  "prelaunch_sha256": "5f47c376453ee3e00fcf95f20cd053774e0b3f8d06d5bdc98bda394bd78d8937"
+}
