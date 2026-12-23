@@ -1,0 +1,123 @@
+ACTUAL_PREVIOUSLY_UNOPENED_A_COLD_DISK {'LootTable': 'riftstrata:chests/wilderness/mine', 'keepPacked': 0, 'x': 13073, 'y': -12, 'z': 23549, 'id': 'minecraft:barrel', 'LootTableSeed': -4176889077169816803} safeExteriorStart (13082, -12, 23543)
+ORIGINAL_DONOR_PRE_TREE (272, '878e7a9d78a886983a3b8403915d11662f64fd0929e156165f1c122d6c64da59')
+WORLD_SOURCE /workspace/scratch/8b668d397669/qa-wildlife-20261223/story260-latest/runtime-20261223-032549/Wild275Synthetic
+FOLDER /workspace/scratch/8b668d397669/qa-wildlife-20261223/story260-latest/runtime-20261223-033703
+PRODUCT_SHA 7504f7fe19d8858cc70d8f6c0cad4f69af429774e8e202f1670cb16864a319fb
+PRIVATE_FIXTURE_SHA c78788fc1a1f07460c5a71bad05dbd0f459c080e9cb1c10f7d4a657db4815a6a
+RUN ['/workspace/scratch/8b668d397669/qa-common/jdk/jdk-17.0.21.1+2/bin/java', '-Xms256m', '-Xmx1150m', '-XX:ActiveProcessorCount=1', '-Driftwild275qa=true', '-Driftwild275qa.suite=mineA:continue', '-Driftwild275qa.window=2400', '@libraries/net/minecraftforge/forge/1.20.1-47.3.0/unix_args.txt', 'nogui']
+PID 11
+[03:37:33] [Yggdrasil Key Fetcher/ERROR] [mojang/YggdrasilServicesKeyInfo]: Failed to request yggdrasil public key
+[03:38:13] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[03:38:13] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[03:38:13] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[03:38:13] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[03:38:13] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[03:38:13] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[03:38:13] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[03:38:13] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[03:38:13] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[03:38:13] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[03:38:13] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[03:38:13] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[03:38:13] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[03:38:13] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[03:38:13] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[03:38:13] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[03:38:13] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[03:38:13] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[03:38:13] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[03:38:13] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[03:38:14] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[03:38:14] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[03:38:14] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[03:38:14] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[03:38:14] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[03:38:14] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[03:38:14] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[03:38:14] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[03:38:14] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[03:38:14] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[03:38:14] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[03:38:14] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[03:38:14] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[03:38:14] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[03:38:14] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[03:38:14] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[03:38:14] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[03:38:14] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[03:38:14] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[03:38:14] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[03:38:15] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[03:38:15] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[03:38:16] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[03:38:16] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[03:38:17] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[03:38:17] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[03:38:18] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[03:38:18] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[03:38:19] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[03:38:19] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[03:38:20] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[03:38:20] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[03:38:21] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[03:38:21] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[03:38:23] [Server thread/INFO] [minecraft/DedicatedServer]: Done (41.544s)! For help, type "help"
+WILD275_NATIVE ACTUAL_SITE_LOOT260 START seed=948123 mode=mineA:continue cache=BlockPos{x=13073, y=-12, z=23549} batch=false actualInitialPosition=(13082.5, -12.0, 23543.5) originalUnopenedSeedExpected=-4176889077169816803 kit=ordinaryIronAndFood noLootInjected=true noAttackCommands=true coldNoPositioning=false actualPlayerUUID=14c9a797-ee9f-309d-9252-27ac6a9fb9a7
+WILD275_NATIVE ACTUAL_SITE_LOOT260 NATIVE_MINE_START chunk=[816, 1472] bbox=BoundingBox{minX=13056, minY=-13, minZ=23534, maxX=13081, maxY=-2, maxZ=23552} noForcedWorldGeneration=true
+WILD275_NATIVE ACTUAL_SITE_LOOT260 ACTUAL_FRESH_MINE_HANGER pos=BlockPos{x=13073, y=-10, z=23551} state=Block{minecraft:chain}[axis=z,waterlogged=false]
+WILD275_NATIVE ACTUAL_SITE_LOOT260 NATIVE_GEOMETRY siteIndex=0 cache=Block{minecraft:barrel}[facing=up,open=false] start=Block{minecraft:dripstone_block} stand=Block{minecraft:polished_andesite} hook=Block{minecraft:chain}[axis=z,waterlogged=false]
+WILD275_NATIVE ACTUAL_SITE_LOOT260 ACTUAL_ROUTE_STEP index=0 reverse=false nativePos=(13082.5, -12.0, 23543.5) hp=20.0 onGround=true
+WILD275_NATIVE ACTUAL_SITE_LOOT260 NATIVE_PICKAXE_START originalNaturalDripstone=MutableBlockPos{x=13081, y=-12, z=23543} face=east hp=20.0
+WILD275_NATIVE ACTUAL_SITE_LOOT260 NATIVE_PICKAXE_CLEARED originalNaturalDripstone=MutableBlockPos{x=13081, y=-12, z=23543} count=1 hp=20.0
+WILD275_NATIVE ACTUAL_SITE_LOOT260 ACTUAL_ROUTE_STEP index=1 reverse=false nativePos=(13081.5, -12.0, 23543.5) hp=20.0 onGround=true
+WILD275_NATIVE ACTUAL_SITE_LOOT260 NATIVE_PICKAXE_START originalNaturalDripstone=MutableBlockPos{x=13081, y=-12, z=23544} face=north hp=20.0
+WILD275_NATIVE ACTUAL_SITE_LOOT260 NATIVE_PICKAXE_CLEARED originalNaturalDripstone=MutableBlockPos{x=13081, y=-12, z=23544} count=2 hp=20.0
+WILD275_NATIVE ACTUAL_SITE_LOOT260 ACTUAL_ROUTE_STEP index=2 reverse=false nativePos=(13081.5, -12.0, 23544.499999999985) hp=20.0 onGround=true
+WILD275_NATIVE ACTUAL_SITE_LOOT260 ACTUAL_ROUTE_STEP index=3 reverse=false nativePos=(13080.5, -12.0, 23544.5) hp=20.0 onGround=true
+WILD275_NATIVE ACTUAL_SITE_LOOT260 NATIVE_PICKAXE_START originalNaturalDripstone=MutableBlockPos{x=13079, y=-12, z=23544} face=east hp=20.0
+WILD275_NATIVE ACTUAL_SITE_LOOT260 NATIVE_PICKAXE_CLEARED originalNaturalDripstone=MutableBlockPos{x=13079, y=-12, z=23544} count=3 hp=20.0
+WILD275_NATIVE ACTUAL_SITE_LOOT260 ACTUAL_ROUTE_STEP index=4 reverse=false nativePos=(13079.5, -12.0, 23544.5) hp=20.0 onGround=true
+WILD275_NATIVE ACTUAL_SITE_LOOT260 ACTUAL_ROUTE_STEP index=5 reverse=false nativePos=(13078.5, -12.0, 23544.5) hp=20.0 onGround=true
+WILD275_NATIVE ACTUAL_SITE_LOOT260 ACTUAL_ROUTE_STEP index=6 reverse=false nativePos=(13077.5, -12.0, 23544.5) hp=20.0 onGround=true
+WILD275_NATIVE ACTUAL_SITE_LOOT260 ACTUAL_ROUTE_STEP index=7 reverse=false nativePos=(13076.5, -12.0, 23544.5) hp=20.0 onGround=true
+WILD275_NATIVE ACTUAL_SITE_LOOT260 ACTUAL_ROUTE_STEP index=8 reverse=false nativePos=(13075.5, -12.0, 23544.5) hp=20.0 onGround=true
+WILD275_NATIVE ACTUAL_SITE_LOOT260 ACTUAL_ROUTE_STEP index=9 reverse=false nativePos=(13074.5, -12.0, 23544.5) hp=20.0 onGround=true
+WILD275_NATIVE ACTUAL_SITE_LOOT260 ACTUAL_ROUTE_STEP index=10 reverse=false nativePos=(13074.5, -12.0, 23545.499999999985) hp=20.0 onGround=true
+WILD275_NATIVE ACTUAL_SITE_LOOT260 ACTUAL_ROUTE_STEP index=11 reverse=false nativePos=(13074.5, -12.0, 23546.49999999997) hp=20.0 onGround=true
+WILD275_NATIVE ACTUAL_SITE_LOOT260 ACTUAL_ROUTE_STEP index=12 reverse=false nativePos=(13074.5, -12.0, 23547.499999999956) hp=20.0 onGround=true
+WILD275_NATIVE ACTUAL_SITE_LOOT260 ACTUAL_ROUTE_STEP index=13 reverse=false nativePos=(13074.5, -12.0, 23548.49999999994) hp=20.0 onGround=true
+WILD275_NATIVE ACTUAL_SITE_LOOT260 ACTUAL_ROUTE_STEP index=14 reverse=false nativePos=(13074.5, -12.0, 23549.499999999927) hp=20.0 onGround=true
+WILD275_NATIVE ACTUAL_SITE_LOOT260 ACTUAL_ROUTE_STEP index=15 reverse=false nativePos=(13074.5, -12.0, 23550.499999999913) hp=20.0 onGround=true
+WILD275_NATIVE ACTUAL_SITE_LOOT260 ACTUAL_ROUTE_STEP index=16 reverse=false nativePos=(13073.5, -12.0, 23550.5) hp=20.0 onGround=true
+WILD275_NATIVE ACTUAL_SITE_LOOT260 OPEN siteIndex=0 cache=BlockPos{x=13073, y=-12, z=23549} first=true table=riftstrata:chests/wilderness/mine seed=-4176889077169816803 moved=[1 torch, 1 torch, 1 activator_rail, 1 torch, 1 coal, 5 coal, 1 scrap_copper_parts, 1 torch, 1 enchanted_book, 1 melon_seeds, 1 scrap_copper_parts, 4 torch, 2 torch, 1 activator_rail, 1 activator_rail, 1 bread, 1 torch, 3 torch, 1 activator_rail, 1 torch, 1 melon_seeds, 1 bread, 1 melon_seeds, 1 bread] desiredRelic=false inventoryBefore=[1 iron_pickaxe, 1 iron_sword, 16 bread, 8 pointed_dripstone] after=[1 iron_pickaxe, 1 iron_sword, 19 bread, 8 pointed_dripstone, 1 enchanted_book, 2 scrap_copper_parts, 6 coal, 4 activator_rail, 15 torch, 3 melon_seeds] hp=20.0 nativeLootMenu=true
+WILD275_NATIVE ACTUAL_SITE_LOOT260 OPEN siteIndex=0 cache=BlockPos{x=13073, y=-12, z=23549} first=false table= seed=0 moved=[] desiredRelic=false inventoryBefore=[1 iron_pickaxe, 1 iron_sword, 19 bread, 8 pointed_dripstone, 1 enchanted_book, 2 scrap_copper_parts, 6 coal, 4 activator_rail, 15 torch, 3 melon_seeds] after=[1 iron_pickaxe, 1 iron_sword, 19 bread, 8 pointed_dripstone, 1 enchanted_book, 2 scrap_copper_parts, 6 coal, 4 activator_rail, 15 torch, 3 melon_seeds] hp=20.0 nativeLootMenu=true
+WILD275_NATIVE ACTUAL_SITE_LOOT260 ACTUAL_ROUTE_STEP index=16 reverse=true nativePos=(13073.5, -12.0, 23550.5) hp=20.0 onGround=true
+WILD275_NATIVE ACTUAL_SITE_LOOT260 ACTUAL_ROUTE_STEP index=15 reverse=true nativePos=(13074.5, -12.0, 23550.5) hp=20.0 onGround=true
+WILD275_NATIVE ACTUAL_SITE_LOOT260 ACTUAL_ROUTE_STEP index=14 reverse=true nativePos=(13074.5, -12.0, 23549.500000000015) hp=20.0 onGround=true
+WILD275_NATIVE ACTUAL_SITE_LOOT260 ACTUAL_ROUTE_STEP index=13 reverse=true nativePos=(13074.5, -12.0, 23548.50000000003) hp=20.0 onGround=true
+WILD275_NATIVE ACTUAL_SITE_LOOT260 ACTUAL_ROUTE_STEP index=12 reverse=true nativePos=(13074.5, -12.0, 23547.500000000044) hp=20.0 onGround=true
+WILD275_NATIVE ACTUAL_SITE_LOOT260 ACTUAL_ROUTE_STEP index=11 reverse=true nativePos=(13074.5, -12.0, 23546.50000000006) hp=20.0 onGround=true
+WILD275_NATIVE ACTUAL_SITE_LOOT260 ACTUAL_ROUTE_STEP index=10 reverse=true nativePos=(13074.5, -12.0, 23545.500000000073) hp=20.0 onGround=true
+WILD275_NATIVE ACTUAL_SITE_LOOT260 ACTUAL_ROUTE_STEP index=9 reverse=true nativePos=(13074.5, -12.0, 23544.500000000087) hp=20.0 onGround=true
+WILD275_NATIVE ACTUAL_SITE_LOOT260 ACTUAL_ROUTE_STEP index=8 reverse=true nativePos=(13075.5, -12.0, 23544.5) hp=20.0 onGround=true
+WILD275_NATIVE ACTUAL_SITE_LOOT260 ACTUAL_ROUTE_STEP index=7 reverse=true nativePos=(13076.5, -12.0, 23544.5) hp=20.0 onGround=true
+WILD275_NATIVE ACTUAL_SITE_LOOT260 ACTUAL_ROUTE_STEP index=6 reverse=true nativePos=(13077.5, -12.0, 23544.5) hp=20.0 onGround=true
+WILD275_NATIVE ACTUAL_SITE_LOOT260 ACTUAL_ROUTE_STEP index=5 reverse=true nativePos=(13078.5, -12.0, 23544.5) hp=20.0 onGround=true
+WILD275_NATIVE ACTUAL_SITE_LOOT260 ACTUAL_ROUTE_STEP index=4 reverse=true nativePos=(13079.5, -12.0, 23544.5) hp=20.0 onGround=true
+WILD275_NATIVE ACTUAL_SITE_LOOT260 ACTUAL_ROUTE_STEP index=3 reverse=true nativePos=(13080.5, -12.0, 23544.5) hp=20.0 onGround=true
+WILD275_NATIVE ACTUAL_SITE_LOOT260 ACTUAL_ROUTE_STEP index=2 reverse=true nativePos=(13081.5, -12.0, 23544.5) hp=20.0 onGround=true
+WILD275_NATIVE ACTUAL_SITE_LOOT260 ACTUAL_ROUTE_STEP index=1 reverse=true nativePos=(13081.5, -12.0, 23543.500000000015) hp=20.0 onGround=true
+WILD275_NATIVE ACTUAL_SITE_LOOT260 ACTUAL_ROUTE_STEP index=0 reverse=true nativePos=(13082.5, -12.0, 23543.5) hp=20.0 onGround=true
+WILD275_NATIVE ACTUAL_SITE_LOOT260 NATIVE_SITE_RETURN siteIndex=0 cache=BlockPos{x=13073, y=-12, z=23549} pos=(13082.5, -12.0, 23543.5) hp=20.0 realWalkSteps=34 actualOrdinaryBreaks=3 noCombatCommands=true
+WILD275_NATIVE ACTUAL_SITE_LOOT260 END reason=nativeReturn success mode=mineA:continue phase=3 hp=20.0 desiredRelic=false pos=(13082.5, -12.0, 23543.5) defenseHits=0 actualFoodUses=0 inventory=[1 iron_pickaxe, 1 iron_sword, 19 bread, 8 pointed_dripstone, 1 enchanted_book, 2 scrap_copper_parts, 6 coal, 4 activator_rail, 15 torch, 3 melon_seeds]
+WILD275_NATIVE ACTUAL_SITE_LOOT260 COMPLETE_FOR_STOP
+[03:39:18] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[03:39:18] [Server thread/INFO] [minecraft/MinecraftServer]: Saving players
+[03:39:18] [Server thread/INFO] [minecraft/MinecraftServer]: Saving worlds
+[03:39:22] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Wild275Synthetic]'/minecraft:overworld
+[03:39:29] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Wild275Synthetic]'/minecraft:the_nether
+[03:39:29] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Wild275Synthetic]'/riftstrata:far_rift
+[03:39:29] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Wild275Synthetic]'/minecraft:the_end
+EXIT 0
+LOG_SHA 55d9fb993043de7bfe87baf742688d83ca4163d8e42259a3bab7c99a9bab7117
+ORIGINAL_DONOR_POST_TREE_UNCHANGED (272, '878e7a9d78a886983a3b8403915d11662f64fd0929e156165f1c122d6c64da59')
