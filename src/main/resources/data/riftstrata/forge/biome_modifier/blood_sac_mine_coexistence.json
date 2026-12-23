@@ -1,0 +1,10 @@
+{
+  "type": "forge:add_spawns",
+  "biomes": "#riftstrata:has_structure/expansion_dungeons",
+  "spawners": {
+    "type": "riftstrata:blood_sac_crawler",
+    "weight": 1,
+    "minCount": 1,
+    "maxCount": 1
+  }
+}

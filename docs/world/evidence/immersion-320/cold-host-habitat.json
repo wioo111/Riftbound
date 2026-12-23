@@ -1,0 +1,124 @@
+{
+  "seed": 948123,
+  "host_present": {
+    "level_sha": "efbb42ef382702b4aed59f37c5aa03c826c305cf2b6275485c9565c32c9c8bd4",
+    "region_sha": "e8a5803c90c3151527e66cf6ce538418a4f897cdc5f8a244f0f4f9ea4a690aa8",
+    "entities": [
+      {
+        "pos": [
+          -1074.5,
+          -12.0,
+          -4005.5
+        ],
+        "health": 15.0,
+        "uuid": [
+          1056154806,
+          1926185167,
+          -1752638821,
+          -2101597450
+        ]
+      }
+    ]
+  },
+  "host_absent": {
+    "level_sha": "d4d8ece00b7427ded423aa41d0a9c82c923f2dd5fadff917112eb8868b0b864f",
+    "same_mine_structure_start": true,
+    "entities_3x3": []
+  },
+  "native_mine_piece_boxes": [
+    [
+      -1088,
+      -13,
+      -4016,
+      -1070,
+      -2,
+      -3994
+    ],
+    [
+      -1081,
+      -13,
+      -3994,
+      -1080,
+      -11,
+      -3991
+    ]
+  ],
+  "template": "riftstrata:ancient/expansion_mine_1",
+  "candidate_positive_cold": [
+    {
+      "pos": [
+        -1074.5,
+        -12,
+        -4008.5
+      ],
+      "biome": "minecraft:dripstone_caves",
+      "floor_feet_head": [
+        "minecraft:deepslate_bricks",
+        "minecraft:air",
+        "minecraft:air"
+      ],
+      "stored_light": [
+        null,
+        5
+      ],
+      "dist2_to_host": 9.0
+    },
+    {
+      "pos": [
+        -1074.5,
+        -12,
+        -4002.5
+      ],
+      "biome": "minecraft:dripstone_caves",
+      "floor_feet_head": [
+        "minecraft:deepslate_bricks",
+        "minecraft:air",
+        "minecraft:air"
+      ],
+      "stored_light": [
+        null,
+        6
+      ],
+      "dist2_to_host": 9.0
+    }
+  ],
+  "negative_above_light": {
+    "pos": [
+      -1077.5,
+      -12,
+      -4005.5
+    ],
+    "biome": "minecraft:dripstone_caves",
+    "floor_feet_head": [
+      "minecraft:polished_deepslate",
+      "minecraft:air",
+      "minecraft:air"
+    ],
+    "stored_light": [
+      null,
+      10
+    ],
+    "dist2_to_host": 9.0
+  },
+  "negative_outside_real_structure": {
+    "pos": [
+      -1068.5,
+      -9,
+      -4002.5
+    ],
+    "biome": "minecraft:dripstone_caves",
+    "floor_feet_head": [
+      "minecraft:deepslate",
+      "minecraft:air",
+      "minecraft:air"
+    ],
+    "stored_light": [
+      null,
+      0
+    ],
+    "dist2_to_host": 54.0
+  },
+  "zero_light_candidates_in_original_host_area": 0,
+  "loaded_runtime_state": "NOT_RUN",
+  "natural_new_crawler_spawn": "NOT_RUN"
+}

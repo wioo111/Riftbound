@@ -1,0 +1,30 @@
+{
+  "bones": 17,
+  "cubes": 50,
+  "clips": 8,
+  "min": [
+    -10.056713327481622,
+    0.0,
+    -9.0
+  ],
+  "max": [
+    10.056713327481622,
+    11.0,
+    14.0
+  ],
+  "uv_nonoverlap": true,
+  "tripod_alternation": true,
+  "outer_membrane_box_volume_ratio_excluding_nested_core": 0.6876456876456877,
+  "sac_bottom_model_units": 2,
+  "per_pigment_alpha": {
+    "base": {
+      "opaque": 906,
+      "translucent": 1328
+    },
+    "_violet": {
+      "opaque": 906,
+      "translucent": 1328
+    }
+  },
+  "kind": "actual offline mesh and authored animation pose samples, not native render"
+}
