@@ -1,0 +1,25 @@
+{
+  "passed": true,
+  "arm": "B",
+  "prod": "92b0f2b39c4e1d1e651a2ac7704dd4054ad9cee9fd937d43c7a6986c3f1c8438",
+  "observer": "a7d06195bd038a8b9fda36bb84e4f9f699b67af024e22ac67ac5c661595ce148",
+  "cart_uuid": null,
+  "exit": 0,
+  "eof": true,
+  "forced": false,
+  "dimensions": [
+    "minecraft:overworld",
+    "minecraft:the_end",
+    "minecraft:the_nether",
+    "riftstrata:far_rift"
+  ],
+  "marks": [
+    "CRAGFACE49_SETUP mode=open UUID=44ca3d33-288f-48fb-8e39-672566b87dc9 artificial plank floor; only rock arm has side wall; no target/AI mutation",
+    "CRAGFACE49_PASS patched open-ground no attack windows=65",
+    "CRAGFACE49_SETUP mode=rock UUID=ec18181e-932d-4252-baf1-e75d760852c4 artificial plank floor; only rock arm has side wall; no target/AI mutation",
+    "CRAGFACE49_WINDUP wall=true rock=true actorHp=20.0 game=76 mob=ec18181e-932d-4252-baf1-e75d760852c4 eligible=1",
+    "CRAGFACE49_PASS actual windup/dash wall=true delay=12 HP=20.0"
+  ],
+  "source_untouched": true,
+  "raw_sha": "64f7d2e8f2e5164028e35915eb50831d160f11bbe64230a2af6894a298cff725"
+}

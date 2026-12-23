@@ -1,0 +1,108 @@
+{
+  "old": "478aa3c0695637aab07b146824f2432bc8c9b3db0d3154571e263b29c93210dd",
+  "new": "47349088a63d734dccc898e2997b9b75b89063fe8211b29aab86adf63bf943ac",
+  "added": [],
+  "removed": [],
+  "changed": [
+    {
+      "name": "assets/riftstrata/lang/en_us.json",
+      "before": "980b3ef89f3ac356612d44b1dbdc04a2f3d9ac0d2a2f47998965e9b2599e9774",
+      "after": "6e2c2c99ac0fed44963227f59e1660637107b2a8f98f81d6d84e267eed6af473"
+    },
+    {
+      "name": "assets/riftstrata/lang/zh_cn.json",
+      "before": "1247a7ae570cb97f2651dc1633efc7c1bbd01d6d9364445c3ea853c28472c21c",
+      "after": "d6082711513206dd1469566c3602a69607b056282e76750c734038f5f80f5313"
+    },
+    {
+      "name": "data/riftstrata/structures/abyss/thermal_living.nbt",
+      "before": "d5ec774d8d83e1eb2ddd3f283d8c2ecb0f630e0d141fc8df056edfe43cf9835f",
+      "after": "40e99d2ef9c29f9e208ac92ade81c60f035808c82b467b4a0d542bd654c73302"
+    },
+    {
+      "name": "data/riftstrata/structures/abyss/trench_living.nbt",
+      "before": "2c2206d146a838d615c06a638e5ae2a0d17717dcd0537d5ee5b6cf268af207e0",
+      "after": "14c48c46d39b5e5c1b745dd15456133eca033dd3fe0726459aa8ebd449093d88"
+    },
+    {
+      "name": "dev/riftstrata/client/SkyLureTooltip$Text.class",
+      "before": "2b96d8778d7c92ea5019063e36351f5e39077c387d0075cedd1bff598f268b26",
+      "after": "e10f30350b9a42b6b0431c7a6d9c3dfc88cc38292204913e97e664ed9b90fc99"
+    },
+    {
+      "name": "dev/riftstrata/client/SkyLureTooltip.class",
+      "before": "0ac6b65f3a0e0e94e1ed398558daa5bff2802d3426d5ded1e2eb4866d77ff343",
+      "after": "7f23a3645d655f2a5126d54b6c73320f33213fdd2c25b38899f8605416343cff"
+    },
+    {
+      "name": "dev/riftstrata/wall/WallContent$Plan.class",
+      "before": "78cbc2563a9a6cbe2f6ed5d419248bce667b9d638aac07c597cac86f6b738d65",
+      "after": "0d4e488f61bf7bd166afbe54f744ef717a4a104a18f3f04edc0c5e41769e3956"
+    },
+    {
+      "name": "dev/riftstrata/wall/WallContent$Rules.class",
+      "before": "62c25ee383abdb8030003c257d96ebb8b9da741a27b1c582e9b05411ae0d1e60",
+      "after": "0c09963c56c209fbe700dbce6b120c2a7a6946fe3f0a7cfcf070bfd6620f6b6a"
+    },
+    {
+      "name": "dev/riftstrata/wall/WallContent.class",
+      "before": "e1cf4d088d62c326a112bb6161f05f910e19661b112954e642e9371e85e8b7de",
+      "after": "3f64e38d4f619c98e3c7831073c2ba731ad902e85058a76265f5c4c096f9575b"
+    },
+    {
+      "name": "dev/riftstrata/world/wildweapons/WildWeaponItems$Ammunition.class",
+      "before": "e59b31b5679d2b0abd66735fedfa354cebdcfdf202721f96a7a1e6dd52d5e7b8",
+      "after": "8c44512ff4e4e425fc4ab501fcd88d88a6c66df2cd0f7ebb87fd1972a4e84b1a"
+    },
+    {
+      "name": "dev/riftstrata/world/wildweapons/WildWeaponItems$AshOath.class",
+      "before": "75e20fcd7a8f82a42f10d9d66cf5a3cae2bfb21228359deeeb0b474d25bbf98c",
+      "after": "73f9f35e53fd6707e8ca143911e9cd315e366a7d4a47ee4d29d2774e85f7bef2"
+    },
+    {
+      "name": "dev/riftstrata/world/wildweapons/WildWeaponItems$Bottle.class",
+      "before": "b0aa295bef3f4f19db09f55220676f9d91d460771fe556c672a3fb40ef3f3f2a",
+      "after": "7c361302320e7bef5ec33d4e369ff73d7cdff5b31de6ca866e7f5edefd2c464d"
+    },
+    {
+      "name": "dev/riftstrata/world/wildweapons/WildWeaponItems$DeepWell.class",
+      "before": "49609af2153a08a18d829ac26fd1ef1996a7e14e5562fd85f5e8b22707b4b7e7",
+      "after": "46cca7845f8f1b1c4f2508c896598cd512a07d6b090aed216ea5e54dfa4616c6"
+    },
+    {
+      "name": "dev/riftstrata/world/wildweapons/WildWeaponItems$FuneralBell.class",
+      "before": "72ebe8533f02b29e80f8c41e0a329467a8ac9f0689d704d7b7c178af1d7741cd",
+      "after": "100d19354241f0055c84bca32f5cb3259863ed737991e68569d8c478853b4e38"
+    },
+    {
+      "name": "dev/riftstrata/world/wildweapons/WildWeaponItems$Gravedigger.class",
+      "before": "f689454866c1e9079e5ba31e9acabf6ad87ca6cfd64234013adfc2b4ad88f934",
+      "after": "72d527489d26f77f3f4a7dabd19a9c1e5e9474b7c586e3621b3e60f6f3374557"
+    },
+    {
+      "name": "dev/riftstrata/world/wildweapons/WildWeaponItems$Nameless.class",
+      "before": "eee19f6e62ea10676635d49c4487eee0377420a6194948a1eb29442869de5537",
+      "after": "0e2357c37d458da1c8d7d5c572e1e98df3620ef980618fd07e42906e0b8b47ac"
+    },
+    {
+      "name": "dev/riftstrata/world/wildweapons/WildWeaponItems$Nightwatch.class",
+      "before": "34dce5f73f2ba01382177d9c04ebf96e472888b3e29f2743bd65470090fff5d1",
+      "after": "a0b2ac186c5574d6ffe56c9b65db795a0b95647b8bd416bccbd0ea47c0fc3f45"
+    },
+    {
+      "name": "dev/riftstrata/world/wildweapons/WildWeaponItems$PaleHunter.class",
+      "before": "c9e981463d0ba99c13a496612c9e5c4f3a9bf287a9fc6c489472a2a9fd3ead0b",
+      "after": "41487954936057f4e5f8a454b2802906d3e8cbda46f712cb798af407d148d009"
+    },
+    {
+      "name": "dev/riftstrata/world/wildweapons/WildWeaponItems.class",
+      "before": "da7a1a87ab10f68f2c00f291eb00d429e344690b502c2d084d2d1342f8b2f07f",
+      "after": "a9269fee6475e7b3e3a4ca11ad4dea79ee71581e34cefd9d761bdf15c4781e49"
+    },
+    {
+      "name": "dev/riftstrata/wyrm/AbyssalFocus.class",
+      "before": "0b09d64fdf124c746126eef5f0b183969ea3454a307c13932b49331a74e3534a",
+      "after": "e735f328d2c30f5204215d53f3d1e6b4891042ae53e771ac14a8f20cd2a3c52e"
+    }
+  ]
+}
