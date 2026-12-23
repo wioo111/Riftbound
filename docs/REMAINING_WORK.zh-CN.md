@@ -51,7 +51,9 @@
 
 - [#52](https://github.com/wioo111/Riftstrata/issues/52)：同距离原生武器33场、盾牌6对照，十Boss×五演员170断言；当前统一候选新角色真实主副手持杖蓝星、初始满蓝背包隐藏、四次5点耗蓝、实际空蓝差5点拒绝、晶体真实消耗与40上限、比率1/2与饥饿条不重叠，冷存档40、再进双蓝星、四维保存/正常退出及此前实际死亡重生。已验证当前出场动作/范围/时机/更强效果的因果闸门，历史五次原始记录缺失，不编造逐场原因。[原生武器对照](world/evidence/0.19.1/weapon52-equal-distance/paired-receipt.md)；[出场响应](world/evidence/0.19.1/arrival-response-native-52/README.zh-CN.md)；[真实HUD](world/evidence/0.19.1/gui-478aa3/README.zh-CN.md)。保留统一回归及 #65/#253 残余视觉、碰撞、性能。
 
-## 现有未完成验收 / 开发工单（31）
+- [#256](https://github.com/wioo111/Riftstrata/issues/256)：十二副手遗物收益、代价、切手、盾牌/图腾、真实药水和夜视归属对照；新增候选 a895 实机中英48张有效Tooltip、实际星辰残片死亡/重生跨维以及羽骨原版物理A/B/A。灰烬怀表真实冷暖同一UUID、死亡与原物拾回、完整1200刻冷却仅在g1290再次触发且无叠加，四维保存exit0；独立冷盘回读仍唯一原表，均有生产源码和真实日志证据。自然获取完整路线继续由#260追踪；最终统一JAR再复验，不声称真人全程或自然传送门对照。[图形与药水](world/evidence/0.19.1/relic261-final-gui-a895/README.zh-CN.md)、[羽骨](world/evidence/0.19.1/rel256-feather-native-jump/README.zh-CN.md)、[怀表暖冷生命周期](world/evidence/0.19.1/rel256-watch-native-cold/README.zh-CN.md)。
+
+## 现有未完成验收 / 开发工单（30）
 
 逐项以原正文为验收合同。此表是仍须继续完成的工作。原 #283 完成结项，#19–21 的未验收要求归并入 #36/#35/#33。
 
@@ -78,7 +80,6 @@
 | [#253](https://github.com/wioo111/Riftstrata/issues/253) | P0 · 全局修复 H｜14 位 Boss 体型、贴身消失、穿模与实体接触反馈 | 全14逐阶段近景、碰撞、多人。 |
 | [#254](https://github.com/wioo111/Riftstrata/issues/254) | 荒野遗咒 A｜声音、潜行与诱敌 · 雪球落地引开矿工 | 矿工失联恢复及密集性能。 |
 | [#255](https://github.com/wioo111/Riftstrata/issues/255) | 荒野遗咒 B｜十种原创普通怪物 · 动作预警与反制 | 十种自然行为、和平卸载。 |
-| [#256](https://github.com/wioo111/Riftstrata/issues/256) | 荒野遗咒 C｜十二件副手遗物 · 可取舍的能力与代价 | 切手药水、GUI、旧档。 |
 | [#259](https://github.com/wioo111/Riftstrata/issues/259) | 荒野遗咒 F｜环境叙事 · 从钟楼、矿镐声和遗留物读懂路线 | 十类真实线索夜间、静音、低粒子条件。 |
 | [#260](https://github.com/wioo111/Riftstrata/issues/260) | 荒野遗咒 G｜既有地牢融合 · 遗物去向、生态投放和生存收益 | 完整来源与三条路线。 |
 | [#261](https://github.com/wioo111/Riftstrata/issues/261) | 全模组中英文文案精修｜物品悬浮、工作台与配方书、战斗提示及荒野遗咒全量覆盖 | 全动态文案、21个实际场景。 |

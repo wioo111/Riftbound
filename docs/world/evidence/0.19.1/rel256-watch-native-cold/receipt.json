@@ -1,0 +1,40 @@
+{
+  "classification": "actual dedicated Forge native controlled survival lifecycle, not GUI or portal route",
+  "product_sha256": "a8959cc7185472396d597cf822f355a20c62c6a9300314cdb62ac28a08653b92",
+  "source_base": "359395f7",
+  "current_source_equivalence_checked": "63b9c0f6, all four relic source files unchanged",
+  "probe_sha256": "a9feda8a056bdbc1fc169b025b7448bbd9d69f314c01d3a5dfb3fc2f5280b0ed",
+  "uuid": "9f65ca25-e437-4a8f-87fb-002560001201",
+  "original_drop_uuid": "e6c70b05-d31f-453b-a9dc-b6640d0df3ef",
+  "warm_exit_code": 0,
+  "cold_exit_code": 0,
+  "first_trigger_gametime": 90,
+  "original_deadline": 1290,
+  "warm_real_player_ticks": 201,
+  "cold_real_player_ticks": 1099,
+  "cold_origin_world": "runtime-20261222-235744",
+  "warm_log_sha256": "09bc01acecded2a05882f2dcabca1747a8cff6ea33d8b5533afef5da8679c1f5",
+  "cold_log_sha256": "4b0433d1af34d23394536ad2f006c6ed8cf0a4a1f34030e654900a163309e296",
+  "warm_final": {
+    "g": 202,
+    "hp": 5.5,
+    "atk": 0.75
+  },
+  "cold_final": {
+    "g": 1302,
+    "deadline": 2490,
+    "hp": 5.5,
+    "speed": 0.132
+  },
+  "boundary": {
+    "g1289": "remaining1 neutral native cooldown",
+    "g1290": "single new deadline2490, haste active"
+  },
+  "files_sha256": {
+    "cold-native.log": "4b0433d1af34d23394536ad2f006c6ed8cf0a4a1f34030e654900a163309e296",
+    "warm-native.log": "09bc01acecded2a05882f2dcabca1747a8cff6ea33d8b5533afef5da8679c1f5",
+    "WatchColdObserver.java": "f390ddbdc9d6216d5e5c2ab855a7db7a86afe5955a30a47e2fdfe02bf7551b32",
+    "disk-state-readback.json": "9e98c9b8ccb8db661f00988e4f4fe63d8d0dcc09a546ff186635798e66851f4e",
+    "run.py": "153d02543444b9743e591841f5878ab7a3a3ccae9e25420f979d3dfbb0971eaf"
+  }
+}

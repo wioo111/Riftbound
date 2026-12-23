@@ -36,7 +36,7 @@
 - 独立 Java 17 规则测试：溺者心脏在四种计时相位均可净回气；低饱食、移动、怀表阈值、持续时间和换手时间边界已覆盖。执行方式见下。
 - 现行完整基底的隔离真实 Forge 专服已通过本模块原生加成、快速装卸和真实掉落/效果测试。最初正式包遗灯自有夜视会随冷存档泄漏；修复后同一角色冷登录清除自有视觉效果，普通外部药水效果与显示属性保留。真实A/B暖冷四次退出0；另含外部效果暖冷控制。[冷存档证据](world/evidence/0.19.1/relic-cold-ownership-256/native-ab-cold-receipt.zh-CN.md)。
 - 实际武器伤害、属性、回魔、饱食和空气值等60个原生检查在第一轮中59个成功，唯一灯光目标夹具误将观察玩家设为不可攻击，独立更正为普通可攻击玩家后12项灯/盲眼复测全部通过。追加真实Wither普通伤6→7.2，空洞面具真实僵尸4→4.6，血色念珠原版食物回复1→0.5，溺者心脏陆地原生饥饿消耗增加0.3，共17项全部通过并正常保存四维，退出0。[原始日志和精确哈希](world/evidence/0.19.1/relic-cold-ownership-256/live-behavior/manifest.json)；[追加实际验证](world/evidence/0.19.1/relic-cold-ownership-256/additional-native-perks/manifest.json)。
-- 当前仍须实际图形画面、跳跃落地可见表现、普通喝药操作、死亡重生及维度往返后遗物冷却和临时状态不重复验证；遗物自然获取全覆盖由#260追踪。上述证据采用隔离测试角色和受控场地，未称真人或用户旧档，未宣称最终统一包通过。
+- 后续同一完整候选 a895 已完成真实中英48张Tooltip、遗灯原版饮药与切盾、星辰残片实际死亡重生和跨维无叠加；羽骨原版物理三臂实际跳高40.77%、空中刻数12→17、盾牌原值恢复。怀表同UUID真实冷暖、死亡实际掉落及拾回、恰在1200游戏刻首次再触发，全部4维正常保存退出，源码相关目录保持相同。详见[图形与药水](world/evidence/0.19.1/relic261-final-gui-a895/README.zh-CN.md)、[羽骨](world/evidence/0.19.1/rel256-feather-native-jump/README.zh-CN.md)、[怀表](world/evidence/0.19.1/rel256-watch-native-cold/README.zh-CN.md)。本轮为指令辅助图形和受控真实专服；非真人无指令全程。遗物自然获取由#260继续验收，最终统一包仍增量复验。
 
 ```sh
 javac --release 17 -d build/wild-relic-rules src/main/java/dev/riftstrata/world/relics/RelicRules.java tools/tests/WildRelicRulesCheck.java

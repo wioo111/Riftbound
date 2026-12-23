@@ -1,0 +1,54 @@
+{
+  "warm": {
+    "playerdata_sha256": "3095aa00966a5c4bf002ae64ec375506ca84c0773934f4363f8e41166d5f6f2b",
+    "Health": 5.5,
+    "ForgeData": {
+      "PlayerPersisted": {
+        "riftstrataRelicWatchReady": 1290
+      }
+    },
+    "Inventory": [
+      {
+        "Slot": -106,
+        "id": "riftstrata:ash_pocket_watch",
+        "Count": 1
+      }
+    ],
+    "Pos": [
+      0.5,
+      181.0,
+      0.5
+    ],
+    "Dimension": "minecraft:overworld",
+    "SpawnX": 0,
+    "SpawnY": 181,
+    "SpawnZ": 0,
+    "SpawnDimension": "minecraft:overworld"
+  },
+  "cold": {
+    "playerdata_sha256": "98366b183ec2ac73196fc354966e58f86b2423d7d4ce1f80987fc3b8f0a2c97f",
+    "Health": 5.5,
+    "ForgeData": {
+      "PlayerPersisted": {
+        "riftstrataRelicWatchReady": 2490
+      }
+    },
+    "Inventory": [
+      {
+        "Slot": -106,
+        "id": "riftstrata:ash_pocket_watch",
+        "Count": 1
+      }
+    ],
+    "Pos": [
+      0.6735722756277357,
+      181.1,
+      0.21933531548588212
+    ],
+    "Dimension": "minecraft:overworld",
+    "SpawnX": 0,
+    "SpawnY": 181,
+    "SpawnZ": 0,
+    "SpawnDimension": "minecraft:overworld"
+  }
+}

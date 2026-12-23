@@ -1,0 +1,245 @@
+2026-12-23 00:02:19,335 main WARN Advanced terminal features are not available in this environment
+[00:02:19] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeserver, --fml.forgeVersion, 47.3.0, --fml.mcVersion, 1.20.1, --fml.forgeGroup, net.minecraftforge, --fml.mcpVersion, 20230612.114412, nogui]
+[00:02:19] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher 10.0.9+10.0.9+main.dcd20f30 starting: java version 17.0.21.1 by Eclipse Adoptium; OS Linux arch amd64 version 6.18.64
+[00:02:19] [main/WARN] [ne.mi.fm.lo.FMLConfig/CORE]: Configuration file /workspace/scratch/8b668d397669/qa-wildlife-20261223/watch-cold-lifecycle-256/runtime-20261223-000216/config/fml.toml is not correct. Correcting
+[00:02:19] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowSkipGLVersions] was corrected from null to []
+[00:02:19] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowSquir] was corrected from null to false
+[00:02:19] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowShowCPU] was corrected from null to false
+[00:02:19] [main/INFO] [ne.mi.fm.lo.ImmediateWindowHandler/]: ImmediateWindowProvider not loading because launch target is forgeserver
+[00:02:19] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.5 Source=union:/workspace/scratch/8b668d397669/qa-wildlife-20261223/watch-cold-lifecycle-256/runtime-20261223-000216/libraries/org/spongepowered/mixin/0.8.5/mixin-0.8.5.jar%2365!/ Service=ModLauncher Env=SERVER
+[00:02:19] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /workspace/scratch/8b668d397669/qa-wildlife-20261223/watch-cold-lifecycle-256/runtime-20261223-000216/libraries/net/minecraftforge/fmlcore/1.20.1-47.3.0/fmlcore-1.20.1-47.3.0.jar is missing mods.toml file
+[00:02:19] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /workspace/scratch/8b668d397669/qa-wildlife-20261223/watch-cold-lifecycle-256/runtime-20261223-000216/libraries/net/minecraftforge/javafmllanguage/1.20.1-47.3.0/javafmllanguage-1.20.1-47.3.0.jar is missing mods.toml file
+[00:02:19] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /workspace/scratch/8b668d397669/qa-wildlife-20261223/watch-cold-lifecycle-256/runtime-20261223-000216/libraries/net/minecraftforge/lowcodelanguage/1.20.1-47.3.0/lowcodelanguage-1.20.1-47.3.0.jar is missing mods.toml file
+[00:02:19] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /workspace/scratch/8b668d397669/qa-wildlife-20261223/watch-cold-lifecycle-256/runtime-20261223-000216/libraries/net/minecraftforge/mclanguage/1.20.1-47.3.0/mclanguage-1.20.1-47.3.0.jar is missing mods.toml file
+[00:02:20] [main/INFO] [ne.mi.fm.lo.mo.JarInJarDependencyLocator/]: Found 2 dependencies adding them to mods collection
+[00:02:21] [main/INFO] [mixin/]: Compatibility level set to JAVA_17
+[00:02:21] [main/INFO] [cp.mo.mo.LaunchServiceHandler/MODLAUNCHER]: Launching target 'forgeserver' with arguments [nogui]
+[00:02:29] [modloading-worker-0/INFO] [ne.mi.co.ForgeMod/FORGEMOD]: Forge mod loading, version 47.3.0, for MC 1.20.1 with MCP 20230612.114412
+[00:02:29] [modloading-worker-0/INFO] [ne.mi.co.MinecraftForge/FORGE]: MinecraftForge v47.3.0 Initialized
+[00:02:32] [Forge Version Check/INFO] [ne.mi.fm.VersionChecker/]: [forge] Starting version check at https://files.minecraftforge.net/net/minecraftforge/forge/promotions_slim.json
+[00:02:32] [Forge Version Check/WARN] [ne.mi.fm.VersionChecker/]: Failed to process update information
+java.net.ConnectException: null
+	at jdk.internal.net.http.HttpClientImpl.send(HttpClientImpl.java:900) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientFacade.send(HttpClientFacade.java:133) ~[java.net.http:?] {}
+	at net.minecraftforge.fml.VersionChecker$1.openUrlString(VersionChecker.java:139) ~[fmlcore-1.20.1-47.3.0.jar%23106!/:?] {}
+	at net.minecraftforge.fml.VersionChecker$1.process(VersionChecker.java:177) ~[fmlcore-1.20.1-47.3.0.jar%23106!/:?] {}
+	at java.lang.Iterable.forEach(Iterable.java:75) ~[?:?] {}
+	at net.minecraftforge.fml.VersionChecker$1.run(VersionChecker.java:114) ~[fmlcore-1.20.1-47.3.0.jar%23106!/:?] {}
+Caused by: java.net.ConnectException
+	at jdk.internal.net.http.common.Utils.toConnectException(Utils.java:1107) ~[java.net.http:?] {}
+	at jdk.internal.net.http.PlainHttpConnection.connectAsync(PlainHttpConnection.java:203) ~[java.net.http:?] {}
+	at jdk.internal.net.http.AsyncSSLConnection.connectAsync(AsyncSSLConnection.java:56) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Http2Connection.createAsync(Http2Connection.java:450) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Http2ClientImpl.getConnectionFor(Http2ClientImpl.java:133) ~[java.net.http:?] {}
+	at jdk.internal.net.http.ExchangeImpl.get(ExchangeImpl.java:98) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.establishExchange(Exchange.java:374) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsyncImpl0(Exchange.java:567) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsyncImpl(Exchange.java:411) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsync(Exchange.java:403) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsyncImpl(MultiExchange.java:431) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.lambda$responseAsyncImpl$7(MultiExchange.java:473) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture.uniHandle(CompletableFuture.java:934) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.uniHandleStage(CompletableFuture.java:950) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.handle(CompletableFuture.java:2340) ~[?:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsyncImpl(MultiExchange.java:463) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.lambda$responseAsync0$2(MultiExchange.java:351) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture$UniCompose.tryFire(CompletableFuture.java:1150) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.postComplete(CompletableFuture.java:510) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1773) ~[?:?] {}
+	at jdk.internal.net.http.HttpClientImpl$DelegatingExecutor.execute(HttpClientImpl.java:174) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture.completeAsync(CompletableFuture.java:2673) ~[?:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsync(MultiExchange.java:304) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientImpl.sendAsync(HttpClientImpl.java:991) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientImpl.send(HttpClientImpl.java:878) ~[java.net.http:?] {}
+	... 5 more
+Caused by: java.nio.channels.UnresolvedAddressException
+	at sun.nio.ch.Net.checkAddress(Net.java:159) ~[?:?] {}
+	at sun.nio.ch.Net.checkAddress(Net.java:167) ~[?:?] {}
+	at sun.nio.ch.SocketChannelImpl.checkRemote(SocketChannelImpl.java:816) ~[?:?] {}
+	at sun.nio.ch.SocketChannelImpl.connect(SocketChannelImpl.java:839) ~[?:?] {}
+	at jdk.internal.net.http.PlainHttpConnection.lambda$connectAsync$0(PlainHttpConnection.java:187) ~[java.net.http:?] {}
+	at java.security.AccessController.doPrivileged(AccessController.java:569) ~[?:?] {}
+	at jdk.internal.net.http.PlainHttpConnection.connectAsync(PlainHttpConnection.java:189) ~[java.net.http:?] {}
+	at jdk.internal.net.http.AsyncSSLConnection.connectAsync(AsyncSSLConnection.java:56) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Http2Connection.createAsync(Http2Connection.java:450) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Http2ClientImpl.getConnectionFor(Http2ClientImpl.java:133) ~[java.net.http:?] {}
+	at jdk.internal.net.http.ExchangeImpl.get(ExchangeImpl.java:98) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.establishExchange(Exchange.java:374) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsyncImpl0(Exchange.java:567) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsyncImpl(Exchange.java:411) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsync(Exchange.java:403) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsyncImpl(MultiExchange.java:431) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.lambda$responseAsyncImpl$7(MultiExchange.java:473) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture.uniHandle(CompletableFuture.java:934) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.uniHandleStage(CompletableFuture.java:950) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.handle(CompletableFuture.java:2340) ~[?:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsyncImpl(MultiExchange.java:463) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.lambda$responseAsync0$2(MultiExchange.java:351) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture$UniCompose.tryFire(CompletableFuture.java:1150) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.postComplete(CompletableFuture.java:510) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1773) ~[?:?] {}
+	at jdk.internal.net.http.HttpClientImpl$DelegatingExecutor.execute(HttpClientImpl.java:174) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture.completeAsync(CompletableFuture.java:2673) ~[?:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsync(MultiExchange.java:304) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientImpl.sendAsync(HttpClientImpl.java:991) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientImpl.send(HttpClientImpl.java:878) ~[java.net.http:?] {}
+	... 5 more
+[00:02:33] [main/INFO] [mojang/YggdrasilAuthenticationService]: Environment: authHost='https://authserver.mojang.com', accountsHost='https://api.mojang.com', sessionHost='https://sessionserver.mojang.com', servicesHost='https://api.minecraftservices.com', name='PROD'
+[00:02:33] [Yggdrasil Key Fetcher/ERROR] [mojang/YggdrasilServicesKeyInfo]: Failed to request yggdrasil public key
+com.mojang.authlib.exceptions.AuthenticationUnavailableException: Cannot contact authentication server
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:119) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:91) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilServicesKeyInfo.fetch(YggdrasilServicesKeyInfo.java:94) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilServicesKeyInfo.lambda$get$1(YggdrasilServicesKeyInfo.java:81) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:539) ~[?:?] {}
+	at java.util.concurrent.FutureTask.runAndReset(FutureTask.java:305) ~[?:?] {}
+	at java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:305) ~[?:?] {}
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136) ~[?:?] {}
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635) ~[?:?] {}
+	at java.lang.Thread.run(Thread.java:840) ~[?:?] {}
+Caused by: java.net.UnknownHostException: api.minecraftservices.com
+	at sun.nio.ch.NioSocketImpl.connect(NioSocketImpl.java:572) ~[?:?] {}
+	at java.net.SocksSocketImpl.connect(SocksSocketImpl.java:351) ~[?:?] {}
+	at java.net.Socket.connect(Socket.java:633) ~[?:?] {}
+	at sun.security.ssl.SSLSocketImpl.connect(SSLSocketImpl.java:304) ~[?:?] {}
+	at sun.net.NetworkClient.doConnect(NetworkClient.java:178) ~[?:?] {}
+	at sun.net.www.http.HttpClient.openServer(HttpClient.java:541) ~[?:?] {}
+	at sun.net.www.http.HttpClient.openServer(HttpClient.java:646) ~[?:?] {}
+	at sun.net.www.protocol.https.HttpsClient.<init>(HttpsClient.java:267) ~[?:?] {}
+	at sun.net.www.protocol.https.HttpsClient.New(HttpsClient.java:381) ~[?:?] {}
+	at sun.net.www.protocol.https.AbstractDelegateHttpsURLConnection.getNewHttpClient(AbstractDelegateHttpsURLConnection.java:196) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.plainConnect0(HttpURLConnection.java:1310) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.plainConnect(HttpURLConnection.java:1151) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.connect(HttpURLConnection.java:1080) ~[?:?] {}
+	at sun.net.www.protocol.https.AbstractDelegateHttpsURLConnection.connect(AbstractDelegateHttpsURLConnection.java:181) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.getInputStream0(HttpURLConnection.java:1719) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.getInputStream(HttpURLConnection.java:1644) ~[?:?] {}
+	at sun.net.www.protocol.https.HttpsURLConnectionImpl.getInputStream(HttpsURLConnectionImpl.java:224) ~[?:?] {}
+	at com.mojang.authlib.HttpAuthenticationService.performGetRequest(HttpAuthenticationService.java:140) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:96) ~[authlib-4.0.43.jar%2375!/:?] {}
+	... 9 more
+[00:02:33] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/workspace/scratch/8b668d397669/qa-wildlife-20261223/watch-cold-lifecycle-256/runtime-20261223-000216/libraries/net/minecraft/server/1.20.1-20230612.114412/server-1.20.1-20230612.114412-srg.jar%23105!/assets/.mcassetsroot' uses unexpected schema
+[00:02:33] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/workspace/scratch/8b668d397669/qa-wildlife-20261223/watch-cold-lifecycle-256/runtime-20261223-000216/libraries/net/minecraft/server/1.20.1-20230612.114412/server-1.20.1-20230612.114412-srg.jar%23105!/data/.mcassetsroot' uses unexpected schema
+[00:02:33] [main/WARN] [minecraft/Pack]: Missing metadata in pack mod:riftwild275qa
+[00:02:33] [main/WARN] [minecraft/MinecraftServer]: Missing data pack mod:riftwild275qa
+[00:02:35] [main/INFO] [minecraft/RecipeManager]: Loaded 7 recipes
+[00:02:35] [main/INFO] [minecraft/AdvancementList]: Loaded 1421 advancements
+[00:02:36] [Server thread/INFO] [minecraft/DedicatedServer]: Starting minecraft server version 1.20.1
+[00:02:36] [Server thread/INFO] [minecraft/DedicatedServer]: Loading properties
+[00:02:36] [Server thread/INFO] [minecraft/DedicatedServer]: Default game type: SURVIVAL
+[00:02:36] [Server thread/INFO] [minecraft/MinecraftServer]: Generating keypair
+[00:02:36] [Server thread/INFO] [minecraft/DedicatedServer]: Starting Minecraft server on 127.0.0.1:25813
+[00:02:36] [Server thread/INFO] [minecraft/ServerConnectionListener]: Using epoll channel type
+[00:02:36] [Server thread/WARN] [io.ne.ut.in.MacAddressUtil/]: Failed to find a usable hardware address from the network interfaces; using random bytes: 71:39:de:88:d7:b1:08:e5
+[00:02:36] [Server thread/WARN] [minecraft/DedicatedServer]: **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[00:02:36] [Server thread/WARN] [minecraft/DedicatedServer]: The server will make no attempt to authenticate usernames. Beware.
+[00:02:36] [Server thread/WARN] [minecraft/DedicatedServer]: While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
+[00:02:36] [Server thread/WARN] [minecraft/DedicatedServer]: To change this, set "online-mode" to "true" in the server.properties file.
+[00:02:37] [Server thread/INFO] [de.ri.wo.LocalUndergroundBiomes/]: Riftstrata local underground biome scope attached to vanilla Overworld
+[00:02:37] [Server thread/INFO] [minecraft/DedicatedServer]: Preparing level "Wild275Synthetic"
+[00:02:43] [Server thread/INFO] [minecraft/MinecraftServer]: Preparing start region for dimension minecraft:overworld
+[00:03:01] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[00:03:01] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[00:03:01] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[00:03:01] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[00:03:01] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[00:03:01] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[00:03:01] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[00:03:01] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[00:03:01] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[00:03:01] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[00:03:01] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[00:03:01] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[00:03:01] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[00:03:01] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[00:03:01] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[00:03:01] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[00:03:01] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[00:03:01] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[00:03:01] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[00:03:01] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[00:03:01] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[00:03:01] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[00:03:01] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[00:03:01] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[00:03:01] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[00:03:01] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[00:03:01] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[00:03:01] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[00:03:01] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[00:03:01] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[00:03:01] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[00:03:01] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[00:03:01] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[00:03:01] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[00:03:01] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[00:03:01] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[00:03:01] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[00:03:02] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[00:03:02] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[00:03:03] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 16%
+[00:03:05] [Server thread/INFO] [minecraft/LoggerChunkProgressListener]: Time elapsed: 21851 ms
+[00:03:05] [Server thread/INFO] [minecraft/DedicatedServer]: Done (28.634s)! For help, type "help"
+[00:03:05] [LanServerPinger #1/WARN] [minecraft/LanServerPinger]: LanServerPinger: Network is unreachable
+[00:03:05] [Server thread/INFO] [ne.mi.se.pe.PermissionAPI/]: Successfully initialized permission handler forge:default_handler
+[00:03:06] [Server thread/INFO] [minecraft/PlayerList]: NativeWatch256[embedded] logged in with entity id 145 at (0.5, 181.0, 0.5)
+[00:03:06] [Server thread/INFO] [minecraft/MinecraftServer]: NativeWatch256 joined the game
+WILD275_NATIVE WATCH256 COLD_SAME_UUID item=1 ash_pocket_watch count=1 deadline=1290 nativeTime=203 hp=5.5 remaining=1087
+WILD275_NATIVE WATCH256 START mode=cold uuid=9f65ca25-e437-4a8f-87fb-002560001201 gameTime=203 survival=true controlledArena=true noTimeOrNbtWrites=true naturalRegenDisabledForReadinessOnly=true keepInventoryFalse=true
+WILD275_NATIVE WATCH256 COLD_REHYDRATED realGameTime=208 deadline=1290 remaining=1082 hp=5.5 speed=0.10000000149011612 attack=0.75 haste=false weakness=true cooldown=true fraction=0.99631673 offhand=1 ash_pocket_watch count=1 dimension=minecraft:overworld uuid=9f65ca25-e437-4a8f-87fb-002560001201 playerTicks=5
+WILD275_NATIVE WATCH256 PROGRESS phase=1 realGameTime=243 deadline=1290 remaining=1047 hp=5.5 speed=0.10000000149011612 attack=0.75 haste=false weakness=true cooldown=true fraction=0.9640884 offhand=1 ash_pocket_watch count=1 dimension=minecraft:overworld uuid=9f65ca25-e437-4a8f-87fb-002560001201 playerTicks=40
+WILD275_NATIVE WATCH256 PROGRESS phase=1 realGameTime=283 deadline=1290 remaining=1007 hp=5.5 speed=0.10000000149011612 attack=0.75 haste=false weakness=true cooldown=true fraction=0.927256 offhand=1 ash_pocket_watch count=1 dimension=minecraft:overworld uuid=9f65ca25-e437-4a8f-87fb-002560001201 playerTicks=80
+[00:03:10] [Server thread/INFO] [minecraft/MinecraftServer]: NativeWatch256 fell out of the world
+WILD275_NATIVE WATCH256 ACTUAL_WATCH_DEATH_DROP uuid=e6c70b05-d31f-453b-a9dc-b6640d0df3ef item=1 ash_pocket_watch pos=(0.5, 182.31999999284744, 0.5) owner=9f65ca25-e437-4a8f-87fb-002560001201
+WILD275_NATIVE WATCH256 ACTUAL_WATCH_DROP_JOIN uuid=e6c70b05-d31f-453b-a9dc-b6640d0df3ef item=1 ash_pocket_watch pos=(0.5, 182.31999999284744, 0.5)
+WILD275_NATIVE WATCH256 COLD_ACTUAL_DEATH realGameTime=288 deadline=1290 remaining=1002 hp=0.0 speed=0.10000000149011612 attack=1.0 haste=false weakness=false cooldown=true fraction=0.92265195 offhand=0 air count=0 dimension=minecraft:overworld uuid=9f65ca25-e437-4a8f-87fb-002560001201 playerTicks=85
+WILD275_NATIVE WATCH256 ACTUAL_FORGE_CLONE death=true newObject=true uuid=9f65ca25-e437-4a8f-87fb-002560001201 originalDeadline=1290 newDeadline=1290
+WILD275_NATIVE WATCH256 ACTUAL_FORGE_RESPAWN uuid=9f65ca25-e437-4a8f-87fb-002560001201 hp=20.0 deadline=1290 newObject=true
+WILD275_NATIVE WATCH256 COLD_AFTER_NATIVE_RESPAWN realGameTime=313 deadline=1290 remaining=977 hp=20.0 speed=0.10000000149011612 attack=1.0 haste=false weakness=false cooldown=false fraction=0.0 offhand=0 air count=0 dimension=minecraft:overworld uuid=9f65ca25-e437-4a8f-87fb-002560001201 playerTicks=110
+WILD275_NATIVE WATCH256 PROGRESS phase=3 realGameTime=323 deadline=1290 remaining=967 hp=20.0 speed=0.10000000149011612 attack=1.0 haste=false weakness=false cooldown=false fraction=0.0 offhand=0 air count=0 dimension=minecraft:overworld uuid=9f65ca25-e437-4a8f-87fb-002560001201 playerTicks=120
+WILD275_NATIVE WATCH256 ACTUAL_ORIGINAL_DROP_RECOVERED dropUuid=e6c70b05-d31f-453b-a9dc-b6640d0df3ef item=1 ash_pocket_watch noNewItem=true
+WILD275_NATIVE WATCH256 PROGRESS phase=4 realGameTime=363 deadline=1290 remaining=927 hp=20.0 speed=0.10000000149011612 attack=1.0 haste=false weakness=false cooldown=true fraction=0.9646202 offhand=1 ash_pocket_watch count=1 dimension=minecraft:overworld uuid=9f65ca25-e437-4a8f-87fb-002560001201 playerTicks=160
+WILD275_NATIVE WATCH256 PROGRESS phase=4 realGameTime=403 deadline=1290 remaining=887 hp=20.0 speed=0.10000000149011612 attack=1.0 haste=false weakness=false cooldown=true fraction=0.9229969 offhand=1 ash_pocket_watch count=1 dimension=minecraft:overworld uuid=9f65ca25-e437-4a8f-87fb-002560001201 playerTicks=200
+WILD275_NATIVE WATCH256 COLD_LOW_HEALTH_STILL_COOLDOWN realGameTime=403 deadline=1290 remaining=887 hp=5.5 speed=0.10000000149011612 attack=1.0 haste=false weakness=false cooldown=true fraction=0.9229969 offhand=1 ash_pocket_watch count=1 dimension=minecraft:overworld uuid=9f65ca25-e437-4a8f-87fb-002560001201 playerTicks=200
+WILD275_NATIVE WATCH256 PROGRESS phase=5 realGameTime=443 deadline=1290 remaining=847 hp=5.5 speed=0.10000000149011612 attack=1.0 haste=false weakness=false cooldown=true fraction=0.8813736 offhand=1 ash_pocket_watch count=1 dimension=minecraft:overworld uuid=9f65ca25-e437-4a8f-87fb-002560001201 playerTicks=240
+WILD275_NATIVE WATCH256 PROGRESS phase=5 realGameTime=483 deadline=1290 remaining=807 hp=5.5 speed=0.10000000149011612 attack=1.0 haste=false weakness=false cooldown=true fraction=0.8397503 offhand=1 ash_pocket_watch count=1 dimension=minecraft:overworld uuid=9f65ca25-e437-4a8f-87fb-002560001201 playerTicks=280
+WILD275_NATIVE WATCH256 PROGRESS phase=5 realGameTime=523 deadline=1290 remaining=767 hp=5.5 speed=0.10000000149011612 attack=1.0 haste=false weakness=false cooldown=true fraction=0.79812694 offhand=1 ash_pocket_watch count=1 dimension=minecraft:overworld uuid=9f65ca25-e437-4a8f-87fb-002560001201 playerTicks=320
+WILD275_NATIVE WATCH256 PROGRESS phase=5 realGameTime=563 deadline=1290 remaining=727 hp=5.5 speed=0.10000000149011612 attack=1.0 haste=false weakness=false cooldown=true fraction=0.75650364 offhand=1 ash_pocket_watch count=1 dimension=minecraft:overworld uuid=9f65ca25-e437-4a8f-87fb-002560001201 playerTicks=360
+WILD275_NATIVE WATCH256 PROGRESS phase=5 realGameTime=603 deadline=1290 remaining=687 hp=5.5 speed=0.10000000149011612 attack=1.0 haste=false weakness=false cooldown=true fraction=0.71488035 offhand=1 ash_pocket_watch count=1 dimension=minecraft:overworld uuid=9f65ca25-e437-4a8f-87fb-002560001201 playerTicks=400
+WILD275_NATIVE WATCH256 PROGRESS phase=5 realGameTime=643 deadline=1290 remaining=647 hp=5.5 speed=0.10000000149011612 attack=1.0 haste=false weakness=false cooldown=true fraction=0.67325705 offhand=1 ash_pocket_watch count=1 dimension=minecraft:overworld uuid=9f65ca25-e437-4a8f-87fb-002560001201 playerTicks=440
+WILD275_NATIVE WATCH256 PROGRESS phase=5 realGameTime=683 deadline=1290 remaining=607 hp=5.5 speed=0.10000000149011612 attack=1.0 haste=false weakness=false cooldown=true fraction=0.6316337 offhand=1 ash_pocket_watch count=1 dimension=minecraft:overworld uuid=9f65ca25-e437-4a8f-87fb-002560001201 playerTicks=480
+WILD275_NATIVE WATCH256 PROGRESS phase=5 realGameTime=723 deadline=1290 remaining=567 hp=5.5 speed=0.10000000149011612 attack=1.0 haste=false weakness=false cooldown=true fraction=0.5900104 offhand=1 ash_pocket_watch count=1 dimension=minecraft:overworld uuid=9f65ca25-e437-4a8f-87fb-002560001201 playerTicks=520
+WILD275_NATIVE WATCH256 PROGRESS phase=5 realGameTime=763 deadline=1290 remaining=527 hp=5.5 speed=0.10000000149011612 attack=1.0 haste=false weakness=false cooldown=true fraction=0.5483871 offhand=1 ash_pocket_watch count=1 dimension=minecraft:overworld uuid=9f65ca25-e437-4a8f-87fb-002560001201 playerTicks=560
+WILD275_NATIVE WATCH256 PROGRESS phase=5 realGameTime=803 deadline=1290 remaining=487 hp=5.5 speed=0.10000000149011612 attack=1.0 haste=false weakness=false cooldown=true fraction=0.5067638 offhand=1 ash_pocket_watch count=1 dimension=minecraft:overworld uuid=9f65ca25-e437-4a8f-87fb-002560001201 playerTicks=600
+WILD275_NATIVE WATCH256 PROGRESS phase=5 realGameTime=843 deadline=1290 remaining=447 hp=5.5 speed=0.10000000149011612 attack=1.0 haste=false weakness=false cooldown=true fraction=0.4651405 offhand=1 ash_pocket_watch count=1 dimension=minecraft:overworld uuid=9f65ca25-e437-4a8f-87fb-002560001201 playerTicks=640
+WILD275_NATIVE WATCH256 PROGRESS phase=5 realGameTime=883 deadline=1290 remaining=407 hp=5.5 speed=0.10000000149011612 attack=1.0 haste=false weakness=false cooldown=true fraction=0.42351717 offhand=1 ash_pocket_watch count=1 dimension=minecraft:overworld uuid=9f65ca25-e437-4a8f-87fb-002560001201 playerTicks=680
+WILD275_NATIVE WATCH256 PROGRESS phase=5 realGameTime=923 deadline=1290 remaining=367 hp=5.5 speed=0.10000000149011612 attack=1.0 haste=false weakness=false cooldown=true fraction=0.38189387 offhand=1 ash_pocket_watch count=1 dimension=minecraft:overworld uuid=9f65ca25-e437-4a8f-87fb-002560001201 playerTicks=720
+WILD275_NATIVE WATCH256 PROGRESS phase=5 realGameTime=963 deadline=1290 remaining=327 hp=5.5 speed=0.10000000149011612 attack=1.0 haste=false weakness=false cooldown=true fraction=0.34027055 offhand=1 ash_pocket_watch count=1 dimension=minecraft:overworld uuid=9f65ca25-e437-4a8f-87fb-002560001201 playerTicks=760
+WILD275_NATIVE WATCH256 PROGRESS phase=5 realGameTime=1003 deadline=1290 remaining=287 hp=5.5 speed=0.10000000149011612 attack=1.0 haste=false weakness=false cooldown=true fraction=0.29864725 offhand=1 ash_pocket_watch count=1 dimension=minecraft:overworld uuid=9f65ca25-e437-4a8f-87fb-002560001201 playerTicks=800
+WILD275_NATIVE WATCH256 PROGRESS phase=5 realGameTime=1043 deadline=1290 remaining=247 hp=5.5 speed=0.10000000149011612 attack=1.0 haste=false weakness=false cooldown=true fraction=0.25702393 offhand=1 ash_pocket_watch count=1 dimension=minecraft:overworld uuid=9f65ca25-e437-4a8f-87fb-002560001201 playerTicks=840
+WILD275_NATIVE WATCH256 PROGRESS phase=5 realGameTime=1083 deadline=1290 remaining=207 hp=5.5 speed=0.10000000149011612 attack=1.0 haste=false weakness=false cooldown=true fraction=0.21540062 offhand=1 ash_pocket_watch count=1 dimension=minecraft:overworld uuid=9f65ca25-e437-4a8f-87fb-002560001201 playerTicks=880
+WILD275_NATIVE WATCH256 PROGRESS phase=5 realGameTime=1123 deadline=1290 remaining=167 hp=5.5 speed=0.10000000149011612 attack=1.0 haste=false weakness=false cooldown=true fraction=0.17377731 offhand=1 ash_pocket_watch count=1 dimension=minecraft:overworld uuid=9f65ca25-e437-4a8f-87fb-002560001201 playerTicks=920
+WILD275_NATIVE WATCH256 PROGRESS phase=5 realGameTime=1163 deadline=1290 remaining=127 hp=5.5 speed=0.10000000149011612 attack=1.0 haste=false weakness=false cooldown=true fraction=0.132154 offhand=1 ash_pocket_watch count=1 dimension=minecraft:overworld uuid=9f65ca25-e437-4a8f-87fb-002560001201 playerTicks=960
+WILD275_NATIVE WATCH256 PROGRESS phase=5 realGameTime=1203 deadline=1290 remaining=87 hp=5.5 speed=0.10000000149011612 attack=1.0 haste=false weakness=false cooldown=true fraction=0.09053069 offhand=1 ash_pocket_watch count=1 dimension=minecraft:overworld uuid=9f65ca25-e437-4a8f-87fb-002560001201 playerTicks=1000
+WILD275_NATIVE WATCH256 PROGRESS phase=5 realGameTime=1243 deadline=1290 remaining=47 hp=5.5 speed=0.10000000149011612 attack=1.0 haste=false weakness=false cooldown=true fraction=0.048907388 offhand=1 ash_pocket_watch count=1 dimension=minecraft:overworld uuid=9f65ca25-e437-4a8f-87fb-002560001201 playerTicks=1040
+WILD275_NATIVE WATCH256 PROGRESS phase=5 realGameTime=1283 deadline=1290 remaining=7 hp=5.5 speed=0.10000000149011612 attack=1.0 haste=false weakness=false cooldown=true fraction=0.007284079 offhand=1 ash_pocket_watch count=1 dimension=minecraft:overworld uuid=9f65ca25-e437-4a8f-87fb-002560001201 playerTicks=1080
+WILD275_NATIVE WATCH256 ACTUAL_TICK_BEFORE_60SEC realGameTime=1289 deadline=1290 remaining=1 hp=5.5 speed=0.10000000149011612 attack=1.0 haste=false weakness=false cooldown=true fraction=0.0010405828 offhand=1 ash_pocket_watch count=1 dimension=minecraft:overworld uuid=9f65ca25-e437-4a8f-87fb-002560001201 playerTicks=1086
+WILD275_NATIVE WATCH256 ACTUAL_TICK_EXACT_60SEC_NEW_DEADLINE realGameTime=1290 deadline=2490 remaining=1200 hp=5.5 speed=0.13200000196695327 attack=1.0 haste=true weakness=false cooldown=true fraction=1.0 offhand=1 ash_pocket_watch count=1 dimension=minecraft:overworld uuid=9f65ca25-e437-4a8f-87fb-002560001201 playerTicks=1087
+WILD275_NATIVE WATCH256 FINAL realGameTime=1302 deadline=2490 remaining=1188 hp=5.5 speed=0.13200000196695327 attack=1.0 haste=true weakness=false cooldown=true fraction=0.99 offhand=1 ash_pocket_watch count=1 dimension=minecraft:overworld uuid=9f65ca25-e437-4a8f-87fb-002560001201 playerTicks=1099
+WILD275_NATIVE WATCH256 END reason=PASS_COLD_DEATH_60SEC_REAL_COOLDOWN mode=cold originalDeadline=1290 triggerAt=90 dimensionEvents=0 deathEvents=1 cloneEvents=1 respawnEvents=1 dropUuid=e6c70b05-d31f-453b-a9dc-b6640d0df3ef dropJoin=true deadlineMinusOne=true
+WILD275_NATIVE WATCH256 COMPLETE_FOR_STOP
+[00:04:01] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: NativeWatch256 lost connection: Disconnected
+[00:04:01] [Server thread/INFO] [minecraft/MinecraftServer]: NativeWatch256 left the game
+[00:04:01] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping the server
+[00:04:01] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[00:04:01] [Server thread/INFO] [minecraft/MinecraftServer]: Saving players
+[00:04:01] [Server thread/INFO] [minecraft/MinecraftServer]: Saving worlds
+[00:04:06] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Wild275Synthetic]'/minecraft:overworld
+[00:04:12] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Wild275Synthetic]'/minecraft:the_end
+[00:04:12] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Wild275Synthetic]'/riftstrata:far_rift
+[00:04:12] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Wild275Synthetic]'/minecraft:the_nether
+[00:04:12] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (Wild275Synthetic): All chunks are saved
+[00:04:12] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[00:04:12] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (far_rift): All chunks are saved
+[00:04:12] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[00:04:12] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
