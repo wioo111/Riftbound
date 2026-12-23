@@ -1,0 +1,4 @@
+# Controlled natural taiga evidence — source 5e81c0b9
+Private candidate SHA256 d886963cb550926e2ce3981bbb9feee9c69df458e4fc2e7922dc4322347dc501.
+Forge 47.3.0, seed 2029, original cold donor preserved. Synthetic survival player joined an existing fully generated taiga; controlled initial location/time and turnover of unrelated vanilla hostiles after tick 300. No target placement, summon, forced chunks or target injection. This is a controlled native natural-spawn test, not unassisted survival or an ordinary spawn-rate measurement.
+Two actual natural Mimics and one Wendigo finalized and joined; Wendigo independently attacked the synthetic survival player for 6 damage (20 to 14). Wraith and Werewolf did not show a positive join. No claim of mimic attack/echo, GUI, real human exploration or all 35 species. Forge normal four-dimension save and exit 0. Exact raw log, observer code and donor tree consumed are attached.
