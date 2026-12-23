@@ -1,0 +1,996 @@
+{
+  "scope": "Static byte continuity, not new Forge or client validation",
+  "source_old": "46b0d0dc5cd793104f0a1b7c69eadfa3c8f47513c0bd5a14952ecbdb6983c714",
+  "source_new": "62407f22142d43bdd677d026a1da79b3306f3bd614d55787a9d3fac694c2546f",
+  "production_sha256": "b24535f0ca65caaec3efab5f711bb0225237595ded2ab26d9a2513d015d012b0",
+  "old_native_recipe_metadata_proof": "470e92b6d3022f26f5fa2434c75452a47016d095d2f8474b7505ac6e282c7be5",
+  "rows": [
+    {
+      "number": "1",
+      "resource": "data/riftstrata/recipes/frost_sigil.json",
+      "sha256": "361051318f41b54c2ef3b0307dfa1ca13000184477a35e7bc02a0bdc8bd62790",
+      "type": "minecraft:crafting_shaped",
+      "output": "riftstrata:frost_sigil",
+      "count": 1,
+      "unchanged": true
+    },
+    {
+      "number": "2",
+      "resource": "data/riftstrata/recipes/slime_crown.json",
+      "sha256": "3e0d1960cda436a695e79b1b3f78a550a20e4c2c3c2876892ab89f58185ebee3",
+      "type": "minecraft:crafting_shaped",
+      "output": "riftstrata:slime_crown",
+      "count": 1,
+      "unchanged": true
+    },
+    {
+      "number": "3",
+      "resource": "data/riftstrata/recipes/suspicious_lens.json",
+      "sha256": "36c66cf714185859d320d2f75f93e06220573c92cf25ad6a9e213a44353851fd",
+      "type": "minecraft:crafting_shaped",
+      "output": "riftstrata:suspicious_lens",
+      "count": 1,
+      "unchanged": true
+    },
+    {
+      "number": "4",
+      "resource": "data/riftstrata/recipes/sky_lure.json",
+      "sha256": "4b875d17cb199ea9a448a225cce0deac342b6d73848078fc7482de804443e91c",
+      "type": "minecraft:crafting_shaped",
+      "output": "riftstrata:sky_lure",
+      "count": 1,
+      "unchanged": true
+    },
+    {
+      "number": "5",
+      "resource": "data/riftstrata/recipes/hostile_flare.json",
+      "sha256": "502607b584fc5dcf75f7c35930c22dc82dee1c51d50a00ca4376b3f0e9a3ad76",
+      "type": "minecraft:crafting_shaped",
+      "output": "riftstrata:hostile_flare",
+      "count": 1,
+      "unchanged": true
+    },
+    {
+      "number": "6",
+      "resource": "data/riftstrata/recipes/worm_food.json",
+      "sha256": "26255669175e6f5b2398016383e48b4f1a59e919cc8787e4ad112bb873d9f825",
+      "type": "minecraft:crafting_shaped",
+      "output": "riftstrata:worm_food",
+      "count": 1,
+      "unchanged": true
+    },
+    {
+      "number": "7",
+      "resource": "data/riftstrata/recipes/bloody_spine.json",
+      "sha256": "e637f252c31bf5386f4e81be7bbb9f7dee28e502b816afc1bd3b3695af4c5d7e",
+      "type": "minecraft:crafting_shaped",
+      "output": "riftstrata:bloody_spine",
+      "count": 1,
+      "unchanged": true
+    },
+    {
+      "number": "8",
+      "resource": "data/riftstrata/recipes/mechanical_worm.json",
+      "sha256": "e802022ad08f7437b01091b21d43e6e333ba47ca31cdb49a228514458305e21a",
+      "type": "minecraft:crafting_shaped",
+      "output": "riftstrata:mechanical_worm",
+      "count": 1,
+      "unchanged": true
+    },
+    {
+      "number": "9",
+      "resource": "data/riftstrata/recipes/abyssal_conch.json",
+      "sha256": "c409a31c5f800410314b41da5e2c605ab3ca0c09a734135db86f8df041707496",
+      "type": "minecraft:crafting_shaped",
+      "output": "riftstrata:abyssal_conch",
+      "count": 1,
+      "unchanged": true
+    },
+    {
+      "number": "10",
+      "resource": "data/riftstrata/recipes/celestial_sigil.json",
+      "sha256": "48700b700b70a4d731676e2d3292d7bdb85c9102752dc14502b7201962fb17a6",
+      "type": "minecraft:crafting_shaped",
+      "output": "riftstrata:celestial_sigil",
+      "count": 1,
+      "unchanged": true
+    },
+    {
+      "number": "11",
+      "resource": "data/riftstrata/recipes/rimeblade.json",
+      "sha256": "4786639d42d4bb44dc3db548849d928ea946439bd11fc626ff07594c7ef72b38",
+      "type": "minecraft:crafting_shaped",
+      "output": "riftstrata:rimeblade",
+      "count": 1,
+      "unchanged": true
+    },
+    {
+      "number": "12",
+      "resource": "data/riftstrata/recipes/eyebrella.json",
+      "sha256": "d9360b647ad8a74b0aa79d78c0cb7ff981c097fc9f4347d55c453266762e4115",
+      "type": "minecraft:crafting_shaped",
+      "output": "riftstrata:eyebrella",
+      "count": 1,
+      "unchanged": true
+    },
+    {
+      "number": "13",
+      "resource": "data/riftstrata/recipes/scale_diamond.json",
+      "sha256": "96415d3e090aaacfee8aff8ccb918a324c27cf24fbb0165c60576ddc36d68768",
+      "type": "minecraft:crafting_shaped",
+      "output": "minecraft:diamond",
+      "count": 1,
+      "unchanged": true
+    },
+    {
+      "number": "14",
+      "resource": "data/riftstrata/recipes/misdirection_focus.json",
+      "sha256": "b520984fc1d1a3201ce575b61f6e2b7a96277924d1f12041cf6a0a60aa043844",
+      "type": "minecraft:crafting_shaped",
+      "output": "riftstrata:misdirection_focus",
+      "count": 1,
+      "unchanged": true
+    },
+    {
+      "number": "15",
+      "resource": "data/riftstrata/recipes/lunar_ward.json",
+      "sha256": "ed2c0bfea8f56a9f2155a1708e5deee21be3f3cc168e673dbc33a8481e9aa483",
+      "type": "minecraft:crafting_shaped",
+      "output": "riftstrata:lunar_ward",
+      "count": 1,
+      "unchanged": true
+    },
+    {
+      "number": "16",
+      "resource": "data/riftstrata/recipes/prism_lance.json",
+      "sha256": "28b9a531ab4cbece65d9de438297aece8e1af2cce2dbbfd5eb54757fcbf56384",
+      "type": "minecraft:crafting_shaped",
+      "output": "riftstrata:prism_lance",
+      "count": 1,
+      "unchanged": true
+    },
+    {
+      "number": "17",
+      "resource": "data/riftstrata/recipes/abyssal_focus.json",
+      "sha256": "8d15a4b44cad7a2835f80730d112adc3b2b6b8142e7330373293257cc3fc5e40",
+      "type": "minecraft:crafting_shaped",
+      "output": "riftstrata:abyssal_focus",
+      "count": 1,
+      "unchanged": true
+    },
+    {
+      "number": "18",
+      "resource": "data/riftstrata/recipes/mana_crystal.json",
+      "sha256": "7fa785bf6759067ebb9a091597a0d2db677807f2776d986c87c7bd5c7e2c1c44",
+      "type": "minecraft:crafting_shapeless",
+      "output": "riftstrata:mana_crystal",
+      "count": 1,
+      "unchanged": true
+    },
+    {
+      "number": "19",
+      "resource": "data/riftstrata/recipes/amethyst_staff.json",
+      "sha256": "98b05589f39c800b0741176acb060799e07ec5cb8793dff87b4c5c9ce59b9447",
+      "type": "minecraft:crafting_shaped",
+      "output": "riftstrata:amethyst_staff",
+      "count": 1,
+      "unchanged": true
+    },
+    {
+      "number": "20",
+      "resource": "data/riftstrata/recipes/starlight_staff.json",
+      "sha256": "b0f0892b534e3b21b76a43529a95563ab632588351ee7ec00db5453183d93921",
+      "type": "minecraft:crafting_shapeless",
+      "output": "riftstrata:starlight_staff",
+      "count": 1,
+      "unchanged": true
+    },
+    {
+      "number": "21",
+      "resource": "data/riftstrata/recipes/rift_wing.json",
+      "sha256": "df79138dfb01668fde526dd4492d40fce6b545489e94261623a46f7c0e5fb04f",
+      "type": "minecraft:crafting_shapeless",
+      "output": "riftstrata:rift_wing",
+      "count": 1,
+      "unchanged": true
+    },
+    {
+      "number": "22",
+      "resource": "data/riftstrata/recipes/iris_focus.json",
+      "sha256": "dae9c5edea60dc57d4fb9074e0bd0536931ec8a5dc6ea5e4abd5616e03023c8e",
+      "type": "minecraft:crafting_shapeless",
+      "output": "riftstrata:iris_focus",
+      "count": 1,
+      "unchanged": true
+    },
+    {
+      "number": "23",
+      "resource": "data/riftstrata/recipes/silverlight_arrow.json",
+      "sha256": "ed8b7153e848f93b2e373c6168cf34eba4eb0ce018e7135328172770ef126246",
+      "type": "minecraft:crafting_shapeless",
+      "output": "riftstrata:silverlight_arrow",
+      "count": 1,
+      "unchanged": true
+    },
+    {
+      "number": "24",
+      "resource": "data/riftstrata/recipes/armor_piercing_arrow.json",
+      "sha256": "6d612a063e70a91decc32b1650f1c462afadbfb5641879446467979707e6832e",
+      "type": "minecraft:crafting_shapeless",
+      "output": "riftstrata:armor_piercing_arrow",
+      "count": 1,
+      "unchanged": true
+    },
+    {
+      "number": "25",
+      "resource": "data/riftstrata/recipes/ringing_arrow.json",
+      "sha256": "2da247f8726743d2b5ba33f7d9870e1240470559fc0618586074e1b6c5d04537",
+      "type": "minecraft:crafting_shapeless",
+      "output": "riftstrata:ringing_arrow",
+      "count": 1,
+      "unchanged": true
+    },
+    {
+      "number": "26",
+      "resource": "data/riftstrata/recipes/holy_salt_bottle.json",
+      "sha256": "e5e842809d76d505e68d01742974475860737266256ffc05264ae85c2dbc27f6",
+      "type": "minecraft:crafting_shapeless",
+      "output": "riftstrata:holy_salt_bottle",
+      "count": 1,
+      "unchanged": true
+    },
+    {
+      "number": "27",
+      "resource": "data/riftstrata/recipes/corrosion_bottle.json",
+      "sha256": "d2cb8fa8934813ef7a97f231ab5467ae23dda01fa93503fdf5cb95ce2f1ed60a",
+      "type": "minecraft:crafting_shapeless",
+      "output": "riftstrata:corrosion_bottle",
+      "count": 1,
+      "unchanged": true
+    },
+    {
+      "number": "28",
+      "resource": "data/riftstrata/recipes/crafts/food/star_apple.json",
+      "sha256": "52d66b783b2720a6526d75567ba9130d41039cb28e6bdb09e3efbae317feccd5",
+      "type": "minecraft:crafting_shapeless",
+      "output": "riftstrata:star_apple",
+      "count": 2,
+      "unchanged": true
+    },
+    {
+      "number": "29",
+      "resource": "data/riftstrata/recipes/crafts/food/gel_pudding.json",
+      "sha256": "1008e18af1790be760ef0d4f8797aa7875c40142c6967c5e84d69dbff6468053",
+      "type": "minecraft:crafting_shapeless",
+      "output": "riftstrata:gel_pudding",
+      "count": 2,
+      "unchanged": true
+    },
+    {
+      "number": "30",
+      "resource": "data/riftstrata/recipes/crafts/food/hunter_stew.json",
+      "sha256": "be69a567327ce821a6d89981eb761bcc6a42515cab3aca7e8b029ca5569e2173",
+      "type": "minecraft:crafting_shapeless",
+      "output": "riftstrata:hunter_stew",
+      "count": 1,
+      "unchanged": true
+    },
+    {
+      "number": "31",
+      "resource": "data/riftstrata/recipes/crafts/food/abyss_fish_soup.json",
+      "sha256": "b6a911b5ae433fd7daac34b4f540180b783f4a177c5bb03b295dbf5d628066ab",
+      "type": "minecraft:crafting_shapeless",
+      "output": "riftstrata:abyss_fish_soup",
+      "count": 1,
+      "unchanged": true
+    },
+    {
+      "number": "32",
+      "resource": "data/riftstrata/recipes/crafts/food/crab_chowder.json",
+      "sha256": "ef2b588eca616ee07827e9a3db0827b4572ebc6abdf4bf5c4bb8579fd39ed2d0",
+      "type": "minecraft:crafting_shapeless",
+      "output": "riftstrata:crab_chowder",
+      "count": 1,
+      "unchanged": true
+    },
+    {
+      "number": "33",
+      "resource": "data/riftstrata/recipes/crafts/food/honey_venison.json",
+      "sha256": "5b6fa136d6b285d5f7e9dbc5bb35a6a3a3a33c1ce43cf0b535e230068d5de63f",
+      "type": "minecraft:crafting_shapeless",
+      "output": "riftstrata:honey_venison",
+      "count": 2,
+      "unchanged": true
+    },
+    {
+      "number": "34",
+      "resource": "data/riftstrata/recipes/crafts/food/glowberry_jam.json",
+      "sha256": "264daebaaa14de5edbc2e94bfa720696c143ddb086ebd83e708d9351fd9b0db4",
+      "type": "minecraft:crafting_shapeless",
+      "output": "riftstrata:glowberry_jam",
+      "count": 2,
+      "unchanged": true
+    },
+    {
+      "number": "35",
+      "resource": "data/riftstrata/recipes/crafts/food/eel_sushi.json",
+      "sha256": "f0c9b54eaa1f9b1b6e04f425614456453d629c2f7efb27017947c9ae9ae5248b",
+      "type": "minecraft:crafting_shapeless",
+      "output": "riftstrata:eel_sushi",
+      "count": 4,
+      "unchanged": true
+    },
+    {
+      "number": "36",
+      "resource": "data/riftstrata/recipes/blood_moon_sensor.json",
+      "sha256": "f2c7f59ff500bc14733fc8b1f91f359621ca1178963d8094027ac277a7d59a51",
+      "type": "minecraft:crafting_shapeless",
+      "output": "riftstrata:blood_moon_sensor",
+      "count": 1,
+      "unchanged": true
+    },
+    {
+      "number": "37",
+      "resource": "data/riftstrata/recipes/anomaly_detector.json",
+      "sha256": "c2a0dd5d845a9d2415a80a32973b64f4f7ae6ddd204032628e29d3e2af0ae2dc",
+      "type": "minecraft:crafting_shapeless",
+      "output": "riftstrata:anomaly_detector",
+      "count": 1,
+      "unchanged": true
+    },
+    {
+      "number": "38",
+      "resource": "data/riftstrata/recipes/starlight_lamp.json",
+      "sha256": "c03c7d692f2d859394d09e088d0bec1b65a2be8fd62776bbac845b70d9c8f6cc",
+      "type": "minecraft:crafting_shapeless",
+      "output": "riftstrata:starlight_lamp",
+      "count": 2,
+      "unchanged": true
+    },
+    {
+      "number": "39",
+      "resource": "data/riftstrata/recipes/spirit_bell.json",
+      "sha256": "1a60b178cb3fe5e2c7c1bb5a2f9a3bcbe586700e0bf09c5b850bc08ca595e83c",
+      "type": "minecraft:crafting_shapeless",
+      "output": "riftstrata:spirit_bell",
+      "count": 1,
+      "unchanged": true
+    },
+    {
+      "number": "40",
+      "resource": "data/riftstrata/recipes/rift_sensor.json",
+      "sha256": "1b1e6f248a537e6a83265450d8379b446a9c948c428f40efe05a82f924b835eb",
+      "type": "minecraft:crafting_shapeless",
+      "output": "riftstrata:rift_sensor",
+      "count": 1,
+      "unchanged": true
+    },
+    {
+      "number": "41",
+      "resource": "data/riftstrata/recipes/miner_beacon_lamp.json",
+      "sha256": "d940e445acd28647937e668645bfc6a8c5b95c166e63973569cd131871555324",
+      "type": "minecraft:crafting_shapeless",
+      "output": "riftstrata:miner_beacon_lamp",
+      "count": 4,
+      "unchanged": true
+    },
+    {
+      "number": "42",
+      "resource": "data/riftstrata/recipes/crafts/stonework/042_frost_rock.json",
+      "sha256": "d6459aa7e86d5a97c8382c6f4cc6ba5dbb6dc0033994e5337014fe718dc6278b",
+      "type": "minecraft:crafting_shapeless",
+      "output": "riftstrata:frost_rock",
+      "count": 8,
+      "unchanged": true
+    },
+    {
+      "number": "43",
+      "resource": "data/riftstrata/recipes/crafts/stonework/043_corruption_rock.json",
+      "sha256": "79b1e1b36552f30382852a6be9d233f7002b1295fdd159bb286ad8955c5ca3b5",
+      "type": "minecraft:crafting_shapeless",
+      "output": "riftstrata:corruption_rock",
+      "count": 8,
+      "unchanged": true
+    },
+    {
+      "number": "44",
+      "resource": "data/riftstrata/recipes/crafts/stonework/044_crimson_rock.json",
+      "sha256": "4b2ec6a6b5a81d23a6309e663f6f3429dc6c66cb20b26e53c33fb0a2e656fab1",
+      "type": "minecraft:crafting_shapeless",
+      "output": "riftstrata:crimson_rock",
+      "count": 8,
+      "unchanged": true
+    },
+    {
+      "number": "45",
+      "resource": "data/riftstrata/recipes/crafts/stonework/045_abyss_rock.json",
+      "sha256": "863e946723fe5dfb45708985ab8da4594df959ece52f2a4fa5c4d5fc80ebb78f",
+      "type": "minecraft:crafting_shapeless",
+      "output": "riftstrata:abyss_rock",
+      "count": 8,
+      "unchanged": true
+    },
+    {
+      "number": "46",
+      "resource": "data/riftstrata/recipes/crafts/food/smelting_cooked_venison.json",
+      "sha256": "83fa65ae3c568bc5814f6bc7b8719c2f87a8cc6afc1c63a1ab907013e0c9a3e8",
+      "type": "minecraft:smelting",
+      "output": "riftstrata:cooked_venison",
+      "count": 1,
+      "unchanged": true
+    },
+    {
+      "number": "47",
+      "resource": "data/riftstrata/recipes/crafts/food/smelting_cooked_shark.json",
+      "sha256": "89456ae35c276ab72fbffe427843c0035236f5b167b5660a6a00a10154d11ffb",
+      "type": "minecraft:smelting",
+      "output": "riftstrata:cooked_shark",
+      "count": 1,
+      "unchanged": true
+    },
+    {
+      "number": "48",
+      "resource": "data/riftstrata/recipes/crafts/food/smelting_cooked_eel.json",
+      "sha256": "716a16ca4405331e8c05c9f3b0d29980cacb409e8d6049111cf984e77f52de88",
+      "type": "minecraft:smelting",
+      "output": "riftstrata:cooked_eel",
+      "count": 1,
+      "unchanged": true
+    },
+    {
+      "number": "49",
+      "resource": "data/riftstrata/recipes/crafts/food/smelting_cooked_crab.json",
+      "sha256": "5da37aaa01adb354d56eacd3747f6d1cf088d4886a5ff10053fd95a215a36d80",
+      "type": "minecraft:smelting",
+      "output": "riftstrata:cooked_crab",
+      "count": 1,
+      "unchanged": true
+    },
+    {
+      "number": "50",
+      "resource": "data/riftstrata/recipes/crafts/stonework/050_polished_frost_rock.json",
+      "sha256": "e1e87e835c25b8aa5c6aa5d2dad836ae6964af26d8b980fc97d7c48177a0004f",
+      "type": "minecraft:smelting",
+      "output": "riftstrata:polished_frost_rock",
+      "count": 1,
+      "unchanged": true
+    },
+    {
+      "number": "51",
+      "resource": "data/riftstrata/recipes/crafts/stonework/051_polished_corruption_rock.json",
+      "sha256": "dd9ee17aa20581e75cd326f04b5c4c5b2fcfa5ea97ee7095980cfba8ca7c5a0b",
+      "type": "minecraft:smelting",
+      "output": "riftstrata:polished_corruption_rock",
+      "count": 1,
+      "unchanged": true
+    },
+    {
+      "number": "52",
+      "resource": "data/riftstrata/recipes/crafts/stonework/052_polished_crimson_rock.json",
+      "sha256": "02eff9c1ac028a1021db756db11f8e62e130c55ed7cb0ca1b8fd002788650859",
+      "type": "minecraft:smelting",
+      "output": "riftstrata:polished_crimson_rock",
+      "count": 1,
+      "unchanged": true
+    },
+    {
+      "number": "53",
+      "resource": "data/riftstrata/recipes/crafts/stonework/053_polished_abyss_rock.json",
+      "sha256": "4f9ee4771bf73e901965bdd37a624a70d5c1152c8cafff21845df9625ed84f70",
+      "type": "minecraft:smelting",
+      "output": "riftstrata:polished_abyss_rock",
+      "count": 1,
+      "unchanged": true
+    },
+    {
+      "number": "54",
+      "resource": "data/riftstrata/recipes/crafts_1/blast_54.json",
+      "sha256": "3628bb1cc2689463a937e3e73629170e87e72553be2d0b6db2294b039c714154",
+      "type": "riftstrata:blast_stack",
+      "output": "minecraft:iron_nugget",
+      "count": 2,
+      "unchanged": true
+    },
+    {
+      "number": "55",
+      "resource": "data/riftstrata/recipes/crafts_1/blast_55.json",
+      "sha256": "7d4dd28d6bca6b0ec2f183856bb9367ec9f9f8022816fff69fefc112dd5753e0",
+      "type": "minecraft:blasting",
+      "output": "minecraft:copper_ingot",
+      "count": 1,
+      "unchanged": true
+    },
+    {
+      "number": "56",
+      "resource": "data/riftstrata/recipes/crafts_1/blast_56.json",
+      "sha256": "f5ab4449bf31d8d9a27e1ccde549a9710f80144310a242b43761f32e485b3fb9",
+      "type": "minecraft:blasting",
+      "output": "minecraft:iron_nugget",
+      "count": 1,
+      "unchanged": true
+    },
+    {
+      "number": "57",
+      "resource": "data/riftstrata/recipes/crafts_1/blast_57.json",
+      "sha256": "0ead6f0c91d5f59030243bcdce6a04a59700e43f6dfb0e3aebd5fdf78bb040bc",
+      "type": "minecraft:blasting",
+      "output": "minecraft:copper_ingot",
+      "count": 1,
+      "unchanged": true
+    },
+    {
+      "number": "60",
+      "resource": "data/riftstrata/recipes/crafts/food/smoking_cooked_venison.json",
+      "sha256": "3e02c0ebc5fc9f535a5a9ac17609242c9d5932926bb565cdca9042bd77f8f6cf",
+      "type": "minecraft:smoking",
+      "output": "riftstrata:cooked_venison",
+      "count": 1,
+      "unchanged": true
+    },
+    {
+      "number": "61",
+      "resource": "data/riftstrata/recipes/crafts/food/smoking_cooked_shark.json",
+      "sha256": "200e0a5a998d5b2c78fb0a1d7578cdcb44e1166c2466f649bd320a48e77a4aad",
+      "type": "minecraft:smoking",
+      "output": "riftstrata:cooked_shark",
+      "count": 1,
+      "unchanged": true
+    },
+    {
+      "number": "62",
+      "resource": "data/riftstrata/recipes/crafts/food/smoking_cooked_eel.json",
+      "sha256": "6188a446ea0b6b061476fc08c7dec7589788b1910beb0bdf45e046e6b432f309",
+      "type": "minecraft:smoking",
+      "output": "riftstrata:cooked_eel",
+      "count": 1,
+      "unchanged": true
+    },
+    {
+      "number": "63",
+      "resource": "data/riftstrata/recipes/crafts/food/smoking_cooked_crab.json",
+      "sha256": "31b449cab5ecf0d44d82514702f75643429a6810589f0309977846938f4df031",
+      "type": "minecraft:smoking",
+      "output": "riftstrata:cooked_crab",
+      "count": 1,
+      "unchanged": true
+    },
+    {
+      "number": "64",
+      "resource": "data/riftstrata/recipes/crafts/food/smoking_smoked_rabbit.json",
+      "sha256": "d151139c8d4eab8f89f69aabac313c153c28a98b941fba92a28adb3d1c48624f",
+      "type": "minecraft:smoking",
+      "output": "riftstrata:smoked_rabbit",
+      "count": 1,
+      "unchanged": true
+    },
+    {
+      "number": "65",
+      "resource": "data/riftstrata/recipes/crafts/food/smoking_smoked_cod.json",
+      "sha256": "6fcea915864ea8b7fba26c9951a7eabe49bddc83eb93df9535cbecec9b5972de",
+      "type": "minecraft:smoking",
+      "output": "riftstrata:smoked_cod",
+      "count": 1,
+      "unchanged": true
+    },
+    {
+      "number": "66",
+      "resource": "data/riftstrata/recipes/crafts/food/smoking_smoked_salmon.json",
+      "sha256": "60f7a03ab084e51121d943eaefaabd8c40b13affe9c93a79d3b32142d24564c4",
+      "type": "minecraft:smoking",
+      "output": "riftstrata:smoked_salmon",
+      "count": 1,
+      "unchanged": true
+    },
+    {
+      "number": "67",
+      "resource": "data/riftstrata/recipes/crafts/food/smoking_dried_mutton.json",
+      "sha256": "b0eb9cfd0bfc9aa450b87cfe15f66345af431314e3a5bf7756be4dd136d88140",
+      "type": "minecraft:smoking",
+      "output": "riftstrata:dried_mutton",
+      "count": 1,
+      "unchanged": true
+    },
+    {
+      "number": "68",
+      "resource": "data/riftstrata/recipes/crafts/food/campfire_cooking_cooked_venison.json",
+      "sha256": "dc02480f88406001974f2b381be97e8af818f9355bea94735820d73f826e63b6",
+      "type": "minecraft:campfire_cooking",
+      "output": "riftstrata:cooked_venison",
+      "count": 1,
+      "unchanged": true
+    },
+    {
+      "number": "69",
+      "resource": "data/riftstrata/recipes/crafts/food/campfire_cooking_cooked_shark.json",
+      "sha256": "cadf4eb5a4257ec620ec04a07068cd5c63d3f01e644e0f464908a57554a64e81",
+      "type": "minecraft:campfire_cooking",
+      "output": "riftstrata:cooked_shark",
+      "count": 1,
+      "unchanged": true
+    },
+    {
+      "number": "70",
+      "resource": "data/riftstrata/recipes/crafts/food/campfire_cooking_cooked_eel.json",
+      "sha256": "f64facf3f25c8a321e0cb7178ee75e605150e9bbc6dabaaf58a8b3d9e19e78c6",
+      "type": "minecraft:campfire_cooking",
+      "output": "riftstrata:cooked_eel",
+      "count": 1,
+      "unchanged": true
+    },
+    {
+      "number": "71",
+      "resource": "data/riftstrata/recipes/crafts/food/campfire_cooking_cooked_crab.json",
+      "sha256": "b0f309de27df29e1fdff7b5f3576a1239b5eda00d7217b3fd25c05b9b32e882e",
+      "type": "minecraft:campfire_cooking",
+      "output": "riftstrata:cooked_crab",
+      "count": 1,
+      "unchanged": true
+    },
+    {
+      "number": "72",
+      "resource": "data/riftstrata/recipes/crafts/food/campfire_cooking_baked_apple.json",
+      "sha256": "c394cb33b8c6c8a16045c94c0e91412734cf080e268d665fb3526541691c15d5",
+      "type": "minecraft:campfire_cooking",
+      "output": "riftstrata:baked_apple",
+      "count": 1,
+      "unchanged": true
+    },
+    {
+      "number": "73",
+      "resource": "data/riftstrata/recipes/crafts/food/campfire_cooking_baked_sweet_berries.json",
+      "sha256": "175da82d4eabfb0e6128ec8897f3aee6033fe440990d8e839820d91c601c7cab",
+      "type": "minecraft:campfire_cooking",
+      "output": "riftstrata:baked_sweet_berries",
+      "count": 1,
+      "unchanged": true
+    },
+    {
+      "number": "74",
+      "resource": "data/riftstrata/recipes/crafts/food/campfire_cooking_baked_glow_berries.json",
+      "sha256": "4ef1ff42d3cda59211bd91ee11120ee8215b341e5a186271faaf78b98f6aecbf",
+      "type": "minecraft:campfire_cooking",
+      "output": "riftstrata:baked_glow_berries",
+      "count": 1,
+      "unchanged": true
+    },
+    {
+      "number": "75",
+      "resource": "data/riftstrata/recipes/crafts/food/campfire_cooking_baked_carrot.json",
+      "sha256": "795afa4f67a1329cf07dd736dc1a0540140fec18fe87430b9761ae32a1e16736",
+      "type": "minecraft:campfire_cooking",
+      "output": "riftstrata:baked_carrot",
+      "count": 1,
+      "unchanged": true
+    },
+    {
+      "number": "76",
+      "resource": "data/riftstrata/recipes/crafts/76.json",
+      "sha256": "65f196f0337812f1aa3d6e393edd97094f9aaf17b8eddcc54928fa97202b2011",
+      "type": "riftstrata:crafts_imbue",
+      "output": "minecraft:diamond_chestplate",
+      "count": 1,
+      "unchanged": true
+    },
+    {
+      "number": "77",
+      "resource": "data/riftstrata/recipes/crafts/77.json",
+      "sha256": "113a0bee70a8deda18c1a23317686ef23b357c0538db6846c1877508d475b4a3",
+      "type": "riftstrata:crafts_imbue",
+      "output": "minecraft:diamond_pickaxe",
+      "count": 1,
+      "unchanged": true
+    },
+    {
+      "number": "78",
+      "resource": "data/riftstrata/recipes/crafts/78.json",
+      "sha256": "01ccac1b347c55d50317fc3d24e896b9dca4585ff4dfe413b9d7e6b1bd715005",
+      "type": "riftstrata:crafts_imbue",
+      "output": "minecraft:bow",
+      "count": 1,
+      "unchanged": true
+    },
+    {
+      "number": "79",
+      "resource": "data/riftstrata/recipes/crafts/79.json",
+      "sha256": "9ee14d29561b5cbf8669d12456e759401ebd84f7b91b6f3c1429142bd3f0e913",
+      "type": "riftstrata:crafts_imbue",
+      "output": "minecraft:diamond_boots",
+      "count": 1,
+      "unchanged": true
+    },
+    {
+      "number": "80",
+      "resource": "data/riftstrata/recipes/crafts/80.json",
+      "sha256": "c30548a134f10c3c4d108fed89499ee4d82315162dbd627e5b72a6c87dc06fe7",
+      "type": "riftstrata:crafts_imbue",
+      "output": "minecraft:diamond_helmet",
+      "count": 1,
+      "unchanged": true
+    },
+    {
+      "number": "81",
+      "resource": "data/riftstrata/recipes/crafts/81.json",
+      "sha256": "3e498669204e5deff31c2aa8f6512000af7aeada648e61765c478f864bddde88",
+      "type": "riftstrata:crafts_imbue",
+      "output": "minecraft:diamond_leggings",
+      "count": 1,
+      "unchanged": true
+    },
+    {
+      "number": "82",
+      "resource": "data/riftstrata/recipes/crafts/82.json",
+      "sha256": "97575c7463967c565f895f79f836db746929831a8c624d1029ca4bd6408fd21d",
+      "type": "riftstrata:crafts_imbue",
+      "output": "minecraft:diamond_sword",
+      "count": 1,
+      "unchanged": true
+    },
+    {
+      "number": "83",
+      "resource": "data/riftstrata/recipes/crafts/83.json",
+      "sha256": "6c3cd09065a1ecc87ddb01a38018d031c17c304123a0effd5ca89f6091830410",
+      "type": "riftstrata:crafts_imbue",
+      "output": "minecraft:shield",
+      "count": 1,
+      "unchanged": true
+    },
+    {
+      "number": "84",
+      "resource": "data/riftstrata/recipes/crafts/84.json",
+      "sha256": "c4b31bf27025eb3aa987fd44bda5cdac92a726a84d04d5ad309b3de37447038b",
+      "type": "riftstrata:crafts_imbue",
+      "output": "minecraft:crossbow",
+      "count": 1,
+      "unchanged": true
+    },
+    {
+      "number": "85",
+      "resource": "data/riftstrata/recipes/crafts/85.json",
+      "sha256": "e43747b6be171e54e4668da1fdc58e00799203e8753c22fa52183331d6930375",
+      "type": "riftstrata:crafts_imbue",
+      "output": "minecraft:trident",
+      "count": 1,
+      "unchanged": true
+    },
+    {
+      "number": "86",
+      "resource": "data/riftstrata/recipes/crafts/86.json",
+      "sha256": "83ecf502b4e549e713064a09c4aeedaa8bddbb58f1242905b35164e2bf77074a",
+      "type": "riftstrata:crafts_imbue",
+      "output": "minecraft:diamond_chestplate",
+      "count": 1,
+      "unchanged": true
+    },
+    {
+      "number": "87",
+      "resource": "data/riftstrata/recipes/crafts/87.json",
+      "sha256": "de57e23bdfa8ba11b8047ee213a40a26f9e5bba93d7116a3ffdf6438749ae714",
+      "type": "riftstrata:crafts_imbue",
+      "output": "minecraft:netherite_sword",
+      "count": 1,
+      "unchanged": true
+    },
+    {
+      "number": "88",
+      "resource": "data/riftstrata/recipes/crafts/stonework/088_frost_rock_bricks.json",
+      "sha256": "c7b61d98e3a9e1e6c98692a3a5dde6aa4bfc50be1a2eb4e9ba80fd1a2114bbfa",
+      "type": "minecraft:stonecutting",
+      "output": "riftstrata:frost_rock_bricks",
+      "count": 1,
+      "unchanged": true
+    },
+    {
+      "number": "89",
+      "resource": "data/riftstrata/recipes/crafts/stonework/089_frost_rock_brick_stairs.json",
+      "sha256": "7230a70942432367a348ca89aa51870af4c87305415ae4f448ea19ddd8468aab",
+      "type": "minecraft:stonecutting",
+      "output": "riftstrata:frost_rock_brick_stairs",
+      "count": 1,
+      "unchanged": true
+    },
+    {
+      "number": "90",
+      "resource": "data/riftstrata/recipes/crafts/stonework/090_frost_rock_brick_slab.json",
+      "sha256": "c9045c24cc6137d65b5e65784fd09643ac97c174e41368178d7d7b64c2f665d3",
+      "type": "minecraft:stonecutting",
+      "output": "riftstrata:frost_rock_brick_slab",
+      "count": 2,
+      "unchanged": true
+    },
+    {
+      "number": "91",
+      "resource": "data/riftstrata/recipes/crafts/stonework/091_frost_rock_brick_wall.json",
+      "sha256": "e4ad09edc590afd9f93e211f93ef0fc84abac7a26a7f2fb8f4a7cae91a8457da",
+      "type": "minecraft:stonecutting",
+      "output": "riftstrata:frost_rock_brick_wall",
+      "count": 1,
+      "unchanged": true
+    },
+    {
+      "number": "92",
+      "resource": "data/riftstrata/recipes/crafts/stonework/092_chiseled_frost_rock.json",
+      "sha256": "9fd30eff0c67bdfbfd2afd6e27b4b6456054e9bc626dddc4e90aa31260a112fe",
+      "type": "minecraft:stonecutting",
+      "output": "riftstrata:chiseled_frost_rock",
+      "count": 1,
+      "unchanged": true
+    },
+    {
+      "number": "93",
+      "resource": "data/riftstrata/recipes/crafts/stonework/093_corruption_rock_bricks.json",
+      "sha256": "d9bb30064b9f2c9c946e8c2c57ccef5da11e17475772ddfbd370db2d7060b4af",
+      "type": "minecraft:stonecutting",
+      "output": "riftstrata:corruption_rock_bricks",
+      "count": 1,
+      "unchanged": true
+    },
+    {
+      "number": "94",
+      "resource": "data/riftstrata/recipes/crafts/stonework/094_corruption_rock_brick_stairs.json",
+      "sha256": "340ccd59aff64fff6c47c32fe98a6e8abaf4a9805d8a3f9064dd13b8dc1592b1",
+      "type": "minecraft:stonecutting",
+      "output": "riftstrata:corruption_rock_brick_stairs",
+      "count": 1,
+      "unchanged": true
+    },
+    {
+      "number": "95",
+      "resource": "data/riftstrata/recipes/crafts/stonework/095_corruption_rock_brick_slab.json",
+      "sha256": "f12ccd89e6b4d6b7757552aa46b34fddb23a699a42693554ca07cbdd2b3c18a9",
+      "type": "minecraft:stonecutting",
+      "output": "riftstrata:corruption_rock_brick_slab",
+      "count": 2,
+      "unchanged": true
+    },
+    {
+      "number": "96",
+      "resource": "data/riftstrata/recipes/crafts/stonework/096_corruption_rock_brick_wall.json",
+      "sha256": "c27571712c012e23c5a56bea62d1bcfb012a06a5cec02d4087be9333eeedd7f9",
+      "type": "minecraft:stonecutting",
+      "output": "riftstrata:corruption_rock_brick_wall",
+      "count": 1,
+      "unchanged": true
+    },
+    {
+      "number": "97",
+      "resource": "data/riftstrata/recipes/crafts/stonework/097_chiseled_corruption_rock.json",
+      "sha256": "7e543f989277b8d90101d5c7bebd7da7f56c6a612530025d1913686600cadc9b",
+      "type": "minecraft:stonecutting",
+      "output": "riftstrata:chiseled_corruption_rock",
+      "count": 1,
+      "unchanged": true
+    },
+    {
+      "number": "98",
+      "resource": "data/riftstrata/recipes/crafts/stonework/098_crimson_rock_bricks.json",
+      "sha256": "d5380244e1aa293caf18cca87b9724010d1dc8040ca1c16858ac4b3e20693c9b",
+      "type": "minecraft:stonecutting",
+      "output": "riftstrata:crimson_rock_bricks",
+      "count": 1,
+      "unchanged": true
+    },
+    {
+      "number": "99",
+      "resource": "data/riftstrata/recipes/crafts/stonework/099_crimson_rock_brick_stairs.json",
+      "sha256": "b502c60529331d9c99d555c6cc9d9d8a6fc50e26bde911670911c69a4acef72b",
+      "type": "minecraft:stonecutting",
+      "output": "riftstrata:crimson_rock_brick_stairs",
+      "count": 1,
+      "unchanged": true
+    },
+    {
+      "number": "100",
+      "resource": "data/riftstrata/recipes/crafts/stonework/100_crimson_rock_brick_slab.json",
+      "sha256": "64f31a40b2e455eabe2aeff7b4c8332ba4798b3826444c9a04d1ecba53011524",
+      "type": "minecraft:stonecutting",
+      "output": "riftstrata:crimson_rock_brick_slab",
+      "count": 2,
+      "unchanged": true
+    },
+    {
+      "number": "101",
+      "resource": "data/riftstrata/recipes/crafts/stonework/101_crimson_rock_brick_wall.json",
+      "sha256": "ac87d539575bdb4f158d0993e39849222682a431a4238b30fa7e70f65f99ca58",
+      "type": "minecraft:stonecutting",
+      "output": "riftstrata:crimson_rock_brick_wall",
+      "count": 1,
+      "unchanged": true
+    },
+    {
+      "number": "102",
+      "resource": "data/riftstrata/recipes/crafts/stonework/102_chiseled_crimson_rock.json",
+      "sha256": "6a1a5837d5c4dca8fcf584e7c62a534286f3eaa02b070295219e025dcecac7e9",
+      "type": "minecraft:stonecutting",
+      "output": "riftstrata:chiseled_crimson_rock",
+      "count": 1,
+      "unchanged": true
+    },
+    {
+      "number": "103",
+      "resource": "data/riftstrata/recipes/crafts/stonework/103_abyss_rock_bricks.json",
+      "sha256": "e569fb9da13407a260c3a299a8501177fa36a1366202e5f201498ad589858568",
+      "type": "minecraft:stonecutting",
+      "output": "riftstrata:abyss_rock_bricks",
+      "count": 1,
+      "unchanged": true
+    },
+    {
+      "number": "104",
+      "resource": "data/riftstrata/recipes/crafts/stonework/104_abyss_rock_brick_stairs.json",
+      "sha256": "538c3af5b9ab26b1e3da9a6b847f28ddef90d73aa2b1b6794ca325dd4923d691",
+      "type": "minecraft:stonecutting",
+      "output": "riftstrata:abyss_rock_brick_stairs",
+      "count": 1,
+      "unchanged": true
+    },
+    {
+      "number": "105",
+      "resource": "data/riftstrata/recipes/crafts/stonework/105_abyss_rock_brick_slab.json",
+      "sha256": "07b1dc77e5ec78b1cb1a0582ebaf05106a76e5cfb9b017509481f2ee1da9fa52",
+      "type": "minecraft:stonecutting",
+      "output": "riftstrata:abyss_rock_brick_slab",
+      "count": 2,
+      "unchanged": true
+    },
+    {
+      "number": "106",
+      "resource": "data/riftstrata/recipes/crafts/stonework/106_abyss_rock_brick_wall.json",
+      "sha256": "e128c15679b0d1f0bf4e1cd582de984732f35f97db53011b88e071b9782a7319",
+      "type": "minecraft:stonecutting",
+      "output": "riftstrata:abyss_rock_brick_wall",
+      "count": 1,
+      "unchanged": true
+    },
+    {
+      "number": "107",
+      "resource": "data/riftstrata/recipes/crafts/stonework/107_chiseled_abyss_rock.json",
+      "sha256": "daf41b2b00a5ad6e9de655cdd574264f72617a7181592c0233d997a1838bf749",
+      "type": "minecraft:stonecutting",
+      "output": "riftstrata:chiseled_abyss_rock",
+      "count": 1,
+      "unchanged": true
+    }
+  ],
+  "matrices": {
+    "recipe-matrix": {
+      "count": 117,
+      "status": {
+        "BASELINE_VERIFIED": 30,
+        "NATIVE_VERIFIED": 87
+      }
+    },
+    "interaction-matrix": {
+      "count": 47,
+      "status": {
+        "NATIVE_VERIFIED": 47
+      }
+    }
+  },
+  "source_diff": [
+    "src/main/java/dev/riftstrata/Rimeblade.java",
+    "src/main/java/dev/riftstrata/boss/skywhale/SkyWhale.java",
+    "src/main/java/dev/riftstrata/client/BrainRenderer.java",
+    "src/main/java/dev/riftstrata/world/crafts/rites/SoulFireRites.java",
+    "src/main/java/dev/riftstrata/world/echoes/TidalEcho.java",
+    "src/main/java/dev/riftstrata/world/landforms/CaveCascade.java",
+    "src/main/java/dev/riftstrata/world/landforms/CaveLandform.java",
+    "src/main/java/dev/riftstrata/world/landforms/GlacierCave.java",
+    "src/main/java/dev/riftstrata/world/landforms/UndergroundLake.java",
+    "src/main/java/dev/riftstrata/world/wayfinding/Wayfinding.java",
+    "src/main/java/dev/riftstrata/world/wildlife/WildCreatureRenderers.java",
+    "src/main/java/dev/riftstrata/world/wildweapons/WildWeaponItems.java",
+    "src/main/resources/assets/riftstrata/animations/shriek_wraith.animation.json",
+    "src/main/resources/assets/riftstrata/animations/wendigo.animation.json",
+    "src/main/resources/assets/riftstrata/animations/wraith.animation.json",
+    "src/main/resources/assets/riftstrata/geo/coffin_revenant.geo.json",
+    "src/main/resources/assets/riftstrata/geo/drowner.geo.json",
+    "src/main/resources/assets/riftstrata/geo/shriek_wraith.geo.json",
+    "src/main/resources/assets/riftstrata/geo/wendigo.geo.json",
+    "src/main/resources/assets/riftstrata/geo/wraith.geo.json",
+    "src/main/resources/assets/riftstrata/textures/entity/coffin_revenant.png",
+    "src/main/resources/assets/riftstrata/textures/entity/drowner.png",
+    "src/main/resources/assets/riftstrata/textures/entity/shriek_wraith.png",
+    "src/main/resources/assets/riftstrata/textures/entity/wendigo.png",
+    "src/main/resources/assets/riftstrata/textures/entity/wraith.png"
+  ]
+}
