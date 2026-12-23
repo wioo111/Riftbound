@@ -500,10 +500,12 @@ public final class Destroyer extends Monster implements GeoEntity, dev.riftstrat
         if(bossBar!=null) bossBar.removeAllPlayers();
     }
     @Override public void die(DamageSource source) {
+        boolean firstDeath = !dead;
+        super.die(source);
+        if (!firstDeath || !dead) return;
         if(root()) clearOwned();
         else if(role()==PROBE && level() instanceof ServerLevel world)
             world.sendParticles(ParticleTypes.ELECTRIC_SPARK,getX(),getY()+.4,getZ(),12,.3,.3,.3,.05);
-        super.die(source);
     }
     @Override public void remove(Entity.RemovalReason reason) {
         if(root()) {

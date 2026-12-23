@@ -107,11 +107,12 @@ public final class BrainGuard extends Monster implements GeoEntity {
         }
     }
     @Override public void die(DamageSource source) {
-        if (level() instanceof ServerLevel w) {
+        boolean firstDeath = !dead;
+        super.die(source);
+        if (firstDeath && dead && level() instanceof ServerLevel w) {
             var b=parent(w);
             if(b!=null) b.defeated(this,source);
         }
-        super.die(source);
     }
     @Override public void addAdditionalSaveData(CompoundTag tag) {
         super.addAdditionalSaveData(tag);
