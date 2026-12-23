@@ -1,0 +1,79 @@
+package privateqa.facilities;
+import java.util.*;
+import net.minecraft.commands.Commands;
+import net.minecraft.core.*;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.Container;
+import net.minecraft.world.item.*;
+import net.minecraft.world.level.block.*;
+import net.minecraft.world.level.block.entity.*;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.levelgen.structure.templatesystem.*;
+import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.event.RegisterCommandsEvent;
+import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
+@Mod("facilities66qa") public class FacilityQA {
+ static ServerLevel w; static BlockPos lift,warehouse,farm,light; static long start; static int phase,checks;static boolean active; static ItemStack bucket;
+ public FacilityQA(){MinecraftForge.EVENT_BUS.register(this);}
+ static void check(boolean v,String s){if(!v)throw new AssertionError(s);System.out.println("FACILITY66_ASSERT "+(++checks)+" "+s);}
+ static BlockPos at(BlockPos p,int x,int y,int z){return p.offset(x,y,z);}
+ static void put(BlockPos p,Block b){w.setBlockAndUpdate(p,b.defaultBlockState());}
+ static BlockState state(BlockPos p){return w.getBlockState(p);}
+ static boolean block(BlockPos p,Block b){return state(p).is(b);}
+ static Container container(BlockPos p){return (Container)w.getBlockEntity(p);}
+ static boolean lamp(BlockPos p){return block(p,Blocks.REDSTONE_LAMP)&&state(p).getValue(RedstoneLampBlock.LIT);}
+ static int count(Container c,Item i){int n=0;for(int s=0;s<c.getContainerSize();s++)if(c.getItem(s).is(i))n+=c.getItem(s).getCount();return n;}
+ static boolean source(BlockPos p){return w.getFluidState(p).isSource()&&block(p,Blocks.WATER);}
+ static void template(String key,BlockPos p){var t=w.getStructureManager().get(new ResourceLocation("riftstrata",key)).orElseThrow();check(t.placeInWorld(w,p,p,new StructurePlaceSettings().setIgnoreEntities(true),w.random,3),"native controlled exact template "+key+" at "+p);}
+ static void setup(BlockPos p){
+ // All sites are controlled test-only template placements, not a natural-world generation claim.
+ lift=p; warehouse=p.offset(32,0,0);farm=p.offset(0,0,32);light=p.offset(32,0,32);
+ for(BlockPos pos:List.of(lift,warehouse,farm,light))for(int x=-1;x<=22;x++)for(int z=-1;z<=24;z++)put(pos.offset(x,-1,z),Blocks.STONE);
+ template("ancient/facility/water_lift_station",lift);template("ancient/facility_warehouse_works",warehouse);template("facility/abandoned_farm",farm);template("facility/coastal_lighthouse_narrow",light);
+ for(int y=2;y<=9;y++)check(source(at(lift,8,y,15)),"water lift source y="+y);
+ check(block(at(lift,8,1,15),Blocks.CRACKED_STONE_BRICKS)||block(at(lift,8,1,15),Blocks.CRACKED_DEEPSLATE_BRICKS),"original cracked water lift repair socket");
+ check(container(at(lift,6,1,10)).getItem(0).is(Items.SOUL_SAND),"actual starter container soul sand");
+ container(at(lift,6,1,10)).removeItem(0,1);put(at(lift,8,1,15),Blocks.SOUL_SAND);
+ var input=container(at(warehouse,2,2,5));var output=container(at(warehouse,5,1,5));check(count(input,Items.COBBLESTONE)==0&&count(output,Items.COBBLESTONE)==0&&!lamp(at(warehouse,7,1,5)),"empty warehouse no light");
+ input.setItem(0,new ItemStack(Items.COBBLESTONE,8));input.setChanged();
+ for(int x=11;x<=13;x++)check(source(at(farm,x,1,3)),"actual well source x="+x);
+ var b=at(farm,12,1,3);bucket=((BucketPickup)state(b).getBlock()).pickupBlock(w,b,state(b));check(bucket.is(Items.WATER_BUCKET),"native well center bucket pickup");
+ check(!lamp(at(light,2,16,3))&&!lamp(at(light,3,16,2))&&!lamp(at(light,4,16,3)),"three lighthouse lamps start off");put(at(light,3,16,3),Blocks.REDSTONE_BLOCK);
+ start=w.getGameTime();phase=1;active=true;
+ }
+ @SubscribeEvent public void cmd(RegisterCommandsEvent e){e.getDispatcher().register(Commands.literal("facility66qa").requires(s->s.hasPermission(4)).executes(c->{try{w=c.getSource().getLevel();check(w.getServer().getWorldPath(net.minecraft.world.level.storage.LevelResource.ROOT).normalize().getFileName().toString().contains("Facility66Synthetic"),"isolated world only");setup(BlockPos.containing(c.getSource().getPosition()));}catch(Throwable t){System.out.println("FACILITY66_FAIL setup");t.printStackTrace();}return 1;}));}
+ @SubscribeEvent public void tick(TickEvent.LevelTickEvent e){if(!active||e.phase!=TickEvent.Phase.END||e.level!=w)return;try{
+ long age=w.getGameTime()-start;
+ if(phase==1&&age>=100){
+  for(int y=2;y<=9;y++)check(block(at(lift,8,y,15),Blocks.BUBBLE_COLUMN)&&!state(at(lift,8,y,15)).getValue(BubbleColumnBlock.DRAG_DOWN),"native upward bubble y="+y);
+  check(count(container(at(warehouse,5,1,5)),Items.COBBLESTONE)==0&&!lamp(at(warehouse,7,1,5)),"unrepaired blocked warehouse remains empty");
+  var hp=at(warehouse,4,1,5);w.setBlockAndUpdate(hp,Blocks.HOPPER.defaultBlockState().setValue(HopperBlock.FACING,Direction.EAST));
+  check(source(at(farm,12,1,3)),"actual native flow regenerated well center");
+  check(((BucketPickup)state(at(farm,12,1,3)).getBlock()).pickupBlock(w,at(farm,12,1,3),state(at(farm,12,1,3))).is(Items.WATER_BUCKET),"second actual refill bucket succeeds");
+  put(at(farm,4,1,9),Blocks.WATER);put(at(farm,12,1,9),Blocks.WATER);
+  check(lamp(at(light,2,16,3))&&lamp(at(light,3,16,2))&&lamp(at(light,4,16,3)),"redstone repair lights all three real lamps");put(at(light,3,16,3),Blocks.AIR);
+  phase=2;start=w.getGameTime();return;
+ }
+ if(phase==2&&age>=130){
+  var output=container(at(warehouse,5,1,5));check(count(output,Items.COBBLESTONE)==8&&lamp(at(warehouse,7,1,5)),"real hopper line transfers eight items and comparator lights output");
+  for(int i=0;i<output.getContainerSize();i++)output.setItem(i,new ItemStack(Items.COBBLESTONE,64));output.setChanged();
+  container(at(warehouse,2,2,5)).setItem(0,new ItemStack(Items.IRON_INGOT,2));
+  check(source(at(farm,12,1,3)),"native well second regenerated");
+  var crop1=at(farm,6,1,8);var crop2=at(farm,13,1,8);for(BlockPos f:List.of(crop1,crop2)){
+   // Explicit invocation of native random-tick implementation, not natural elapsed growth claim.
+   check(block(f,Blocks.FARMLAND),"real initial farmland "+f);state(f).randomTick(w,f,w.random);check(state(f).getValue(FarmBlock.MOISTURE)==7,"native farmland rule detects restored plot water "+f);
+  }
+  check(!lamp(at(light,2,16,3))&&!lamp(at(light,3,16,2))&&!lamp(at(light,4,16,3)),"removed socket power turns all three lights off");
+  put(at(lift,8,1,15),Blocks.STONE);phase=3;start=w.getGameTime();return;
+ }
+ if(phase==3&&age>=50){
+  var output=container(at(warehouse,5,1,5));check(count(output,Items.IRON_INGOT)==0&&count(output,Items.COBBLESTONE)==27*64,"full output never destroys or overwrites cargo");
+  int remaining=0;for(BlockPos p:List.of(at(warehouse,2,2,5),at(warehouse,2,1,5),at(warehouse,3,1,5),at(warehouse,4,1,5)))remaining+=count(container(p),Items.IRON_INGOT);check(remaining==2,"two blocked cargo items conserved");
+  output.clearContent();output.setChanged();check(!block(at(lift,8,9,15),Blocks.BUBBLE_COLUMN),"removing repair base stops upward bubble chain");put(at(lift,8,1,15),Blocks.SOUL_SAND);phase=4;start=w.getGameTime();return;
+ }
+ if(phase==4&&age>=80){check(count(container(at(warehouse,5,1,5)),Items.IRON_INGOT)==2,"clearing full barrel resumes native delivery without duplication");check(block(at(lift,8,9,15),Blocks.BUBBLE_COLUMN),"reinstall base restores eight-cell lift");active=false;System.out.println("FACILITY66_PASS total="+checks);}
+ }catch(Throwable t){active=false;System.out.println("FACILITY66_FAIL phase="+phase);t.printStackTrace();}}
+}

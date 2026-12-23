@@ -1,0 +1,8 @@
+PASS exact raw module, all rotated supports, double dry egresses, connected wet and dry routes and deterministic host links.
+PASS abandoned farm: 3×19 open main path, both entrances reach both empty basins and well, sealed renewable 3-water well and two empty plot sites, >=80 irrigable blocks, connector-free positive-depth root, deterministic NBT/data.
+Warehouse authoring PASS: exact hosted NBT and works pool
+PASS static: all 3 inactive lamps adjacent to one accessible socket; 14 ladder cells intact; sign only, two readable sides
+template SHA256 efc469661ebe46212af4fceae2c8c33452c16d2b3b067eb7e0be7402e08c0747
+PASS: 8 level-0 sources, 37 protected neighbors, replaceable sealed base, dry ladder and upper path.
+PASS both entry and return ports independently reach sealed dry shelf, optional repair preserves access, exact pool NBT resolves.
+Relay authored structure, symmetry, clear lanes, missing repair part, registration and deterministic generation: PASS

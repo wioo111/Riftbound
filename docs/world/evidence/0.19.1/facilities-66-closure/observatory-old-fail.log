@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/8b668d397669/qa-facilities66/old/tools/check_starlit_observatory.py", line 108, in <module>
+    main()
+  File "/workspace/scratch/8b668d397669/qa-facilities66/old/tools/check_starlit_observatory.py", line 89, in main
+    require(b==emit()==emit(), "tracked template differs from repeated generation")
+  File "/workspace/scratch/8b668d397669/qa-facilities66/old/tools/check_starlit_observatory.py", line 64, in require
+    raise ValueError(message)
+ValueError: tracked template differs from repeated generation
+exit=1

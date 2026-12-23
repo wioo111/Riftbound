@@ -1,0 +1,17 @@
+{
+  "production_jar_sha256": "a0eb564ab5e5f2636f559e4c88e92bb7cf9761ab69c702d05767c543a42cf2e4",
+  "probe_sha256": "b94c6a498ca7e4e0a4c60dfa51ca8c29bf2ed0c2b82063c4e13fc04c2d0d8f7b",
+  "checks": 45,
+  "exit": 0,
+  "all_four_dimensions_saved": true,
+  "method": "Native Forge controlled exact mod template placement; physical block and tick mechanics, no natural generation claim; farm randomTick explicitly invoked on native farmland, not time passage claim. No real graphical player or actual swimming/ride. Historical natural positive samples documented separately.",
+  "sha256": {
+    "native-four-facilities.log": "dc16d145553f6bac2c0210afda4b2faa588558f604cf5e5c14cdc5f824fc7e6c",
+    "FacilityQA-source.java.txt": "568b6698c1cc6e6fcbe7fd2cddfee21213efdf84f3f1f5b7482a0adceb8d392c",
+    "runner.py.txt": "71bab7cc569797bfed62f9a4d2aa616a6d10e16e09f8f8add2ce9a52f28e1bf5",
+    "static-7.log": "779d118298d34686bd01d43a594a5b25ae9b80483a240b662f0900af738e333b",
+    "observatory-old-fail.log": "83e4fef2a2dcfeab70ceb37d03c0481210904b793c07d2fb27fd4c1af7bad50e",
+    "observatory-fixed.log": "401c874fb87e92918d8ffa6678db56cfc224e434c5ca6f3db8f0803199b92dda",
+    "observatory-generator-closure.diff": "cff88b3bbb6fe67110db84804771a1adf74cacb05ca3e587e5189cdc0bee8e0f"
+  }
+}
