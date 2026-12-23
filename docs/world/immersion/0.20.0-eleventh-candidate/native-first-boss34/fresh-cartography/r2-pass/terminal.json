@@ -1,0 +1,12 @@
+{
+  "runtime": "/tmp/rift34-trade-cold/runtime-20261223-150447",
+  "exit": 0,
+  "rawSHA": "1dd82658516c80c553a86fbb5445aacdbe7d0dd0f7ed66f60540229a9e384778",
+  "productionSHA": "a1ff7a0eaf2906b98ae41c277d770f479d1e3767b1a73c3049c6ae6d9a89271a",
+  "fixtureSHA": "747bec69588c11340e3f06ad650173684fa954d427f196077dea66ff0c08c422",
+  "originalMotherTree": [
+    31,
+    "08beb60091ee8874e0ef72121a523491f680a2ab2ee1784608e2e3941b07d308"
+  ],
+  "originalMotherUnchanged": true
+}

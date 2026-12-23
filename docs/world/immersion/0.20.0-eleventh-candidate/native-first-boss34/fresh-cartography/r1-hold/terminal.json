@@ -1,0 +1,12 @@
+{
+  "runtime": "/tmp/rift34-trade/runtime-20261223-150104",
+  "exit": 0,
+  "rawSHA": "061bae5ea56936f80203d8ab3c366d49a0319179bbbbb723ef229765e7729043",
+  "productionSHA": "a1ff7a0eaf2906b98ae41c277d770f479d1e3767b1a73c3049c6ae6d9a89271a",
+  "fixtureSHA": "74bf2ca941370022eb74bc1d8bb1892550c1feb1bdbddbd0499078196a0cd34c",
+  "originalMotherTree": [
+    31,
+    "f779d23685ce53944cae3e9b4cbd5df640c1a04e83f529bf048fd8de7b44a385"
+  ],
+  "originalMotherUnchanged": true
+}

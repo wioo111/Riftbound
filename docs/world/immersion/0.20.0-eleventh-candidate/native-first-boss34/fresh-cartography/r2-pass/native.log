@@ -1,0 +1,323 @@
+2026-12-23 15:04:50,245 main WARN Advanced terminal features are not available in this environment
+[15:04:50] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeserver, --fml.forgeVersion, 47.3.0, --fml.mcVersion, 1.20.1, --fml.forgeGroup, net.minecraftforge, --fml.mcpVersion, 20230612.114412, nogui]
+[15:04:50] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher 10.0.9+10.0.9+main.dcd20f30 starting: java version 17.0.21.1 by Eclipse Adoptium; OS Linux arch amd64 version 6.18.64
+[15:04:50] [main/WARN] [ne.mi.fm.lo.FMLConfig/CORE]: Configuration file /tmp/rift34-trade-cold/runtime-20261223-150447/config/fml.toml is not correct. Correcting
+[15:04:50] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowSkipGLVersions] was corrected from null to []
+[15:04:50] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowSquir] was corrected from null to false
+[15:04:50] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowShowCPU] was corrected from null to false
+[15:04:50] [main/INFO] [ne.mi.fm.lo.ImmediateWindowHandler/]: ImmediateWindowProvider not loading because launch target is forgeserver
+[15:04:50] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.5 Source=union:/tmp/rift34-trade-cold/runtime-20261223-150447/libraries/org/spongepowered/mixin/0.8.5/mixin-0.8.5.jar%2365!/ Service=ModLauncher Env=SERVER
+[15:04:51] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /tmp/rift34-trade-cold/runtime-20261223-150447/libraries/net/minecraftforge/fmlcore/1.20.1-47.3.0/fmlcore-1.20.1-47.3.0.jar is missing mods.toml file
+[15:04:51] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /tmp/rift34-trade-cold/runtime-20261223-150447/libraries/net/minecraftforge/javafmllanguage/1.20.1-47.3.0/javafmllanguage-1.20.1-47.3.0.jar is missing mods.toml file
+[15:04:51] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /tmp/rift34-trade-cold/runtime-20261223-150447/libraries/net/minecraftforge/lowcodelanguage/1.20.1-47.3.0/lowcodelanguage-1.20.1-47.3.0.jar is missing mods.toml file
+[15:04:51] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /tmp/rift34-trade-cold/runtime-20261223-150447/libraries/net/minecraftforge/mclanguage/1.20.1-47.3.0/mclanguage-1.20.1-47.3.0.jar is missing mods.toml file
+[15:04:51] [main/INFO] [ne.mi.fm.lo.mo.JarInJarDependencyLocator/]: Found 2 dependencies adding them to mods collection
+[15:04:53] [main/INFO] [mixin/]: Compatibility level set to JAVA_17
+[15:04:54] [main/INFO] [cp.mo.mo.LaunchServiceHandler/MODLAUNCHER]: Launching target 'forgeserver' with arguments [nogui]
+[15:05:01] [modloading-worker-0/INFO] [ne.mi.co.ForgeMod/FORGEMOD]: Forge mod loading, version 47.3.0, for MC 1.20.1 with MCP 20230612.114412
+[15:05:02] [modloading-worker-0/INFO] [ne.mi.co.MinecraftForge/FORGE]: MinecraftForge v47.3.0 Initialized
+[15:05:05] [Forge Version Check/INFO] [ne.mi.fm.VersionChecker/]: [forge] Starting version check at https://files.minecraftforge.net/net/minecraftforge/forge/promotions_slim.json
+[15:05:05] [Forge Version Check/WARN] [ne.mi.fm.VersionChecker/]: Failed to process update information
+java.net.ConnectException: null
+	at jdk.internal.net.http.HttpClientImpl.send(HttpClientImpl.java:900) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientFacade.send(HttpClientFacade.java:133) ~[java.net.http:?] {}
+	at net.minecraftforge.fml.VersionChecker$1.openUrlString(VersionChecker.java:139) ~[fmlcore-1.20.1-47.3.0.jar%23106!/:?] {}
+	at net.minecraftforge.fml.VersionChecker$1.process(VersionChecker.java:177) ~[fmlcore-1.20.1-47.3.0.jar%23106!/:?] {}
+	at java.lang.Iterable.forEach(Iterable.java:75) ~[?:?] {}
+	at net.minecraftforge.fml.VersionChecker$1.run(VersionChecker.java:114) ~[fmlcore-1.20.1-47.3.0.jar%23106!/:?] {}
+Caused by: java.net.ConnectException
+	at jdk.internal.net.http.common.Utils.toConnectException(Utils.java:1107) ~[java.net.http:?] {}
+	at jdk.internal.net.http.PlainHttpConnection.connectAsync(PlainHttpConnection.java:203) ~[java.net.http:?] {}
+	at jdk.internal.net.http.AsyncSSLConnection.connectAsync(AsyncSSLConnection.java:56) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Http2Connection.createAsync(Http2Connection.java:450) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Http2ClientImpl.getConnectionFor(Http2ClientImpl.java:133) ~[java.net.http:?] {}
+	at jdk.internal.net.http.ExchangeImpl.get(ExchangeImpl.java:98) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.establishExchange(Exchange.java:374) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsyncImpl0(Exchange.java:567) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsyncImpl(Exchange.java:411) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsync(Exchange.java:403) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsyncImpl(MultiExchange.java:431) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.lambda$responseAsyncImpl$7(MultiExchange.java:473) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture.uniHandle(CompletableFuture.java:934) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.uniHandleStage(CompletableFuture.java:950) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.handle(CompletableFuture.java:2340) ~[?:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsyncImpl(MultiExchange.java:463) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.lambda$responseAsync0$2(MultiExchange.java:351) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture$UniCompose.tryFire(CompletableFuture.java:1150) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.postComplete(CompletableFuture.java:510) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1773) ~[?:?] {}
+	at jdk.internal.net.http.HttpClientImpl$DelegatingExecutor.execute(HttpClientImpl.java:174) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture.completeAsync(CompletableFuture.java:2673) ~[?:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsync(MultiExchange.java:304) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientImpl.sendAsync(HttpClientImpl.java:991) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientImpl.send(HttpClientImpl.java:878) ~[java.net.http:?] {}
+	... 5 more
+Caused by: java.nio.channels.UnresolvedAddressException
+	at sun.nio.ch.Net.checkAddress(Net.java:159) ~[?:?] {}
+	at sun.nio.ch.Net.checkAddress(Net.java:167) ~[?:?] {}
+	at sun.nio.ch.SocketChannelImpl.checkRemote(SocketChannelImpl.java:816) ~[?:?] {}
+	at sun.nio.ch.SocketChannelImpl.connect(SocketChannelImpl.java:839) ~[?:?] {}
+	at jdk.internal.net.http.PlainHttpConnection.lambda$connectAsync$0(PlainHttpConnection.java:187) ~[java.net.http:?] {}
+	at java.security.AccessController.doPrivileged(AccessController.java:569) ~[?:?] {}
+	at jdk.internal.net.http.PlainHttpConnection.connectAsync(PlainHttpConnection.java:189) ~[java.net.http:?] {}
+	at jdk.internal.net.http.AsyncSSLConnection.connectAsync(AsyncSSLConnection.java:56) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Http2Connection.createAsync(Http2Connection.java:450) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Http2ClientImpl.getConnectionFor(Http2ClientImpl.java:133) ~[java.net.http:?] {}
+	at jdk.internal.net.http.ExchangeImpl.get(ExchangeImpl.java:98) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.establishExchange(Exchange.java:374) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsyncImpl0(Exchange.java:567) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsyncImpl(Exchange.java:411) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsync(Exchange.java:403) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsyncImpl(MultiExchange.java:431) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.lambda$responseAsyncImpl$7(MultiExchange.java:473) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture.uniHandle(CompletableFuture.java:934) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.uniHandleStage(CompletableFuture.java:950) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.handle(CompletableFuture.java:2340) ~[?:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsyncImpl(MultiExchange.java:463) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.lambda$responseAsync0$2(MultiExchange.java:351) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture$UniCompose.tryFire(CompletableFuture.java:1150) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.postComplete(CompletableFuture.java:510) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1773) ~[?:?] {}
+	at jdk.internal.net.http.HttpClientImpl$DelegatingExecutor.execute(HttpClientImpl.java:174) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture.completeAsync(CompletableFuture.java:2673) ~[?:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsync(MultiExchange.java:304) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientImpl.sendAsync(HttpClientImpl.java:991) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientImpl.send(HttpClientImpl.java:878) ~[java.net.http:?] {}
+	... 5 more
+[15:05:06] [main/INFO] [mojang/YggdrasilAuthenticationService]: Environment: authHost='https://authserver.mojang.com', accountsHost='https://api.mojang.com', sessionHost='https://sessionserver.mojang.com', servicesHost='https://api.minecraftservices.com', name='PROD'
+[15:05:07] [Yggdrasil Key Fetcher/ERROR] [mojang/YggdrasilServicesKeyInfo]: Failed to request yggdrasil public key
+com.mojang.authlib.exceptions.AuthenticationUnavailableException: Cannot contact authentication server
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:119) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:91) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilServicesKeyInfo.fetch(YggdrasilServicesKeyInfo.java:94) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilServicesKeyInfo.lambda$get$1(YggdrasilServicesKeyInfo.java:81) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:539) ~[?:?] {}
+	at java.util.concurrent.FutureTask.runAndReset(FutureTask.java:305) ~[?:?] {}
+	at java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:305) ~[?:?] {}
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136) ~[?:?] {}
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635) ~[?:?] {}
+	at java.lang.Thread.run(Thread.java:840) ~[?:?] {}
+Caused by: java.net.UnknownHostException: api.minecraftservices.com
+	at sun.nio.ch.NioSocketImpl.connect(NioSocketImpl.java:572) ~[?:?] {}
+	at java.net.SocksSocketImpl.connect(SocksSocketImpl.java:351) ~[?:?] {}
+	at java.net.Socket.connect(Socket.java:633) ~[?:?] {}
+	at sun.security.ssl.SSLSocketImpl.connect(SSLSocketImpl.java:304) ~[?:?] {}
+	at sun.net.NetworkClient.doConnect(NetworkClient.java:178) ~[?:?] {}
+	at sun.net.www.http.HttpClient.openServer(HttpClient.java:541) ~[?:?] {}
+	at sun.net.www.http.HttpClient.openServer(HttpClient.java:646) ~[?:?] {}
+	at sun.net.www.protocol.https.HttpsClient.<init>(HttpsClient.java:267) ~[?:?] {}
+	at sun.net.www.protocol.https.HttpsClient.New(HttpsClient.java:381) ~[?:?] {}
+	at sun.net.www.protocol.https.AbstractDelegateHttpsURLConnection.getNewHttpClient(AbstractDelegateHttpsURLConnection.java:196) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.plainConnect0(HttpURLConnection.java:1310) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.plainConnect(HttpURLConnection.java:1151) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.connect(HttpURLConnection.java:1080) ~[?:?] {}
+	at sun.net.www.protocol.https.AbstractDelegateHttpsURLConnection.connect(AbstractDelegateHttpsURLConnection.java:181) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.getInputStream0(HttpURLConnection.java:1719) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.getInputStream(HttpURLConnection.java:1644) ~[?:?] {}
+	at sun.net.www.protocol.https.HttpsURLConnectionImpl.getInputStream(HttpsURLConnectionImpl.java:224) ~[?:?] {}
+	at com.mojang.authlib.HttpAuthenticationService.performGetRequest(HttpAuthenticationService.java:140) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:96) ~[authlib-4.0.43.jar%2375!/:?] {}
+	... 9 more
+[15:05:08] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/tmp/rift34-trade-cold/runtime-20261223-150447/libraries/net/minecraft/server/1.20.1-20230612.114412/server-1.20.1-20230612.114412-srg.jar%23105!/assets/.mcassetsroot' uses unexpected schema
+[15:05:08] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/tmp/rift34-trade-cold/runtime-20261223-150447/libraries/net/minecraft/server/1.20.1-20230612.114412/server-1.20.1-20230612.114412-srg.jar%23105!/data/.mcassetsroot' uses unexpected schema
+[15:05:08] [main/WARN] [minecraft/Pack]: Missing metadata in pack mod:riftwild275qa
+[15:05:08] [main/WARN] [minecraft/MinecraftServer]: Missing data pack mod:riftwild275qa
+[15:05:11] [main/INFO] [minecraft/RecipeManager]: Loaded 7 recipes
+[15:05:11] [main/INFO] [minecraft/AdvancementList]: Loaded 1421 advancements
+[15:05:12] [Server thread/INFO] [minecraft/DedicatedServer]: Starting minecraft server version 1.20.1
+[15:05:12] [Server thread/INFO] [minecraft/DedicatedServer]: Loading properties
+[15:05:12] [Server thread/INFO] [minecraft/DedicatedServer]: Default game type: SURVIVAL
+[15:05:12] [Server thread/INFO] [minecraft/MinecraftServer]: Generating keypair
+[15:05:12] [Server thread/INFO] [minecraft/DedicatedServer]: Starting Minecraft server on 127.0.0.1:25731
+[15:05:12] [Server thread/INFO] [minecraft/ServerConnectionListener]: Using epoll channel type
+[15:05:13] [Server thread/WARN] [io.ne.ut.in.MacAddressUtil/]: Failed to find a usable hardware address from the network interfaces; using random bytes: c8:8b:ba:af:6a:59:69:21
+[15:05:13] [Server thread/WARN] [minecraft/DedicatedServer]: **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[15:05:13] [Server thread/WARN] [minecraft/DedicatedServer]: The server will make no attempt to authenticate usernames. Beware.
+[15:05:13] [Server thread/WARN] [minecraft/DedicatedServer]: While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
+[15:05:13] [Server thread/WARN] [minecraft/DedicatedServer]: To change this, set "online-mode" to "true" in the server.properties file.
+[15:05:13] [Server thread/INFO] [de.ri.wo.LocalUndergroundBiomes/]: Riftstrata local underground biome scope attached to vanilla Overworld
+[15:05:13] [Server thread/INFO] [minecraft/DedicatedServer]: Preparing level "Trade34Synthetic"
+[15:05:21] [Server thread/INFO] [minecraft/MinecraftServer]: Preparing start region for dimension minecraft:overworld
+[15:05:40] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[15:05:40] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[15:05:40] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[15:05:40] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[15:05:40] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[15:05:40] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[15:05:40] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[15:05:40] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[15:05:40] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[15:05:40] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[15:05:40] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[15:05:40] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[15:05:40] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[15:05:40] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[15:05:40] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[15:05:40] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[15:05:40] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[15:05:40] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[15:05:40] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[15:05:40] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[15:05:40] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[15:05:40] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[15:05:40] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[15:05:40] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[15:05:40] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[15:05:40] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[15:05:40] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[15:05:40] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[15:05:40] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[15:05:40] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[15:05:40] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[15:05:40] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[15:05:40] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[15:05:40] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[15:05:40] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[15:05:40] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[15:05:40] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[15:05:40] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[15:05:40] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[15:05:41] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[15:05:41] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[15:05:42] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[15:05:44] [Server thread/INFO] [minecraft/LoggerChunkProgressListener]: Time elapsed: 23175 ms
+[15:05:44] [Server thread/INFO] [minecraft/DedicatedServer]: Done (31.359s)! For help, type "help"
+[15:05:44] [LanServerPinger #1/WARN] [minecraft/LanServerPinger]: LanServerPinger: Network is unreachable
+[15:05:44] [Server thread/INFO] [ne.mi.se.pe.PermissionAPI/]: Successfully initialized permission handler forge:default_handler
+[15:05:45] [Server thread/INFO] [minecraft/PlayerList]: RiftFreshQA[embedded] logged in with entity id 233 at (78.5, 84.17675919899814, 125.5)
+[15:05:45] [Server thread/INFO] [minecraft/MinecraftServer]: RiftFreshQA joined the game
+TRADE34_COLD originalUuid=bdc15b0c-f947-3675-8118-4e2000a91d66 originalClock=124966 position=(78.5, 84.17675919899814, 125.5) noTeleportNoItems=true unlearnedMechanicalWorm=true
+[15:05:48] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 2121ms or 42 ticks behind
+TRADE34_LOCAL_TRADE_WINDOW wheatRemain=24 emerald=0 no suitable farmer does not gate the existing materials
+TRADE34_STAND phase=5 index=0 actual=(78.5, 84.17675919899814, 125.5)
+TRADE34_STAND phase=5 index=1 actual=(79.5, 83.22531328000001, 125.5)
+TRADE34_STAND phase=5 index=2 actual=(80.40000000000003, 83.0, 125.5)
+TRADE34_STAND phase=5 index=3 actual=(81.48000000000008, 83.0, 125.5)
+TRADE34_STAND phase=5 index=4 actual=(82.38000000000011, 83.0, 125.5)
+TRADE34_STAND phase=5 index=5 actual=(83.5, 82.22531328000001, 125.5)
+TRADE34_STAND phase=5 index=6 actual=(84.40000000000003, 82.0, 125.5)
+TRADE34_STAND phase=5 index=7 actual=(85.5, 83.17675919899814, 125.5)
+TRADE34_STAND phase=5 index=8 actual=(86.40000000000003, 83.0, 125.5)
+TRADE34_STAND phase=5 index=9 actual=(87.48000000000008, 83.0, 125.5)
+TRADE34_STAND phase=5 index=10 actual=(88.38000000000011, 83.0, 125.5)
+TRADE34_STAND phase=5 index=11 actual=(89.46000000000015, 83.0, 125.5)
+TRADE34_STAND phase=5 index=12 actual=(90.5, 83.0, 125.5)
+TRADE34_STAND phase=5 index=13 actual=(91.40000000000003, 83.0, 125.5)
+TRADE34_STAND phase=5 index=14 actual=(92.48000000000008, 83.0, 125.5)
+TRADE34_STAND phase=5 index=15 actual=(92.49799640107965, 83.0, 126.39982005398198)
+TRADE34_STAND phase=5 index=16 actual=(92.49996324591575, 83.0, 127.47981826301819)
+TRADE34_STAND phase=5 index=17 actual=(92.5, 83.0, 128.5)
+TRADE34_STAND phase=5 index=18 actual=(92.5, 83.0, 129.40000000000003)
+TRADE34_STAND phase=5 index=19 actual=(92.5, 82.9375, 130.48000000000008)
+TRADE34_STAND phase=5 index=20 actual=(93.39982005398198, 83.0, 130.49799640107966)
+TRADE34_STAND phase=5 index=21 actual=(93.48935533693505, 83.0, 131.3935316785012)
+TRADE34_STAND phase=5 index=22 actual=(93.49974488349848, 83.0, 132.4734817038831)
+TRADE34_STAND phase=5 index=23 actual=(94.3994287625186, 83.0, 132.49733370236015)
+TRADE34_STAND phase=5 index=24 actual=(95.4794255931497, 83.0, 132.49995015543695)
+TRADE34_STAND phase=5 index=25 actual=(95.49793771904693, 83.0, 133.39975974706994)
+TRADE34_STAND phase=5 index=26 actual=(95.5, 84.17675919899814, 134.5)
+TRADE34_STAND phase=5 index=27 actual=(95.5, 84.0, 135.40000000000003)
+TRADE34_STAND phase=5 index=28 actual=(95.5, 83.9375, 136.48000000000008)
+TRADE34_STAND phase=5 index=29 actual=(95.5, 84.0, 137.3800000000001)
+TRADE34_STAND phase=5 index=30 actual=(95.5, 84.0, 138.46000000000015)
+TRADE34_STAND phase=5 index=31 actual=(95.5, 83.9375, 139.5)
+TRADE34_STAND phase=5 index=32 actual=(95.5, 84.0, 140.40000000000003)
+TRADE34_STAND phase=5 index=33 actual=(95.5, 83.9375, 141.48000000000008)
+TRADE34_STAND phase=5 index=34 actual=(95.5, 83.9375, 142.3800000000001)
+TRADE34_STAND phase=5 index=35 actual=(95.5, 84.0, 143.46000000000015)
+TRADE34_STAND phase=5 index=36 actual=(95.5, 84.0, 144.5)
+TRADE34_STAND phase=5 index=37 actual=(95.5, 84.0, 145.40000000000003)
+TRADE34_STAND phase=5 index=38 actual=(95.5, 84.0, 146.48000000000008)
+TRADE34_STAND phase=5 index=39 actual=(95.5, 85.17675919899814, 147.5)
+TRADE34_STAND phase=5 index=40 actual=(95.5, 86.13993552186706, 148.5)
+TRADE34_STAND phase=5 index=41 actual=(95.5, 87.0, 149.40000000000003)
+TRADE34_STAND phase=5 index=42 actual=(95.5, 88.17675919899814, 150.5)
+TRADE34_STAND phase=5 index=43 actual=(95.5, 89.13993552186706, 151.5)
+TRADE34_STAND phase=5 index=44 actual=(94.59999999999997, 90.0, 151.5)
+TRADE34_STAND phase=5 index=45 actual=(93.5, 91.17675919899814, 151.5)
+TRADE34_STAND phase=5 index=46 actual=(92.5, 92.13993552186706, 151.5)
+TRADE34_STAND phase=5 index=47 actual=(91.59999999999997, 92.0, 151.5)
+TRADE34_STAND phase=5 index=48 actual=(90.5, 93.17675919899814, 151.5)
+TRADE34_STAND phase=5 index=49 actual=(89.59999999999997, 93.0, 151.5)
+TRADE34_STAND phase=5 index=50 actual=(88.51999999999992, 93.0, 151.5)
+TRADE34_STAND phase=5 index=51 actual=(87.61999999999989, 93.0, 151.5)
+TRADE34_STAND phase=5 index=52 actual=(86.53999999999985, 93.0, 151.5)
+TRADE34_STAND phase=5 index=53 actual=(85.5, 93.0, 151.5)
+TRADE34_STAND phase=5 index=54 actual=(84.59999999999997, 93.0, 151.5)
+TRADE34_STAND phase=5 index=55 actual=(83.51999999999992, 93.0, 151.5)
+TRADE34_STAND phase=5 index=56 actual=(82.61999999999989, 93.0, 151.5)
+TRADE34_STAND phase=5 index=57 actual=(81.53999999999985, 93.0, 151.5)
+TRADE34_STAND phase=5 index=58 actual=(80.5, 93.0, 151.5)
+TRADE34_STAND phase=5 index=59 actual=(79.5, 94.17675919899814, 151.5)
+TRADE34_STAND phase=5 index=60 actual=(78.59999999999997, 94.0, 151.5)
+TRADE34_STAND phase=5 index=61 actual=(77.5, 95.17675919899814, 151.5)
+TRADE34_STAND phase=5 index=62 actual=(76.5, 96.13993552186706, 151.5)
+TRADE34_STAND phase=5 index=63 actual=(75.59999999999997, 96.0, 151.5)
+TRADE34_STAND phase=5 index=64 actual=(75.5104466528811, 96.0, 150.60446652881106)
+TRADE34_STAND phase=5 index=65 actual=(75.5, 97.17675919899814, 149.5)
+TRADE34_STAND phase=5 index=66 actual=(75.5, 97.0, 148.59999999999997)
+TRADE34_STAND phase=5 index=67 actual=(75.5, 97.0, 147.51999999999992)
+TRADE34_STAND phase=5 index=68 actual=(75.5, 97.0, 146.6199999999999)
+TRADE34_STAND phase=5 index=69 actual=(75.5, 97.0, 145.53999999999985)
+TRADE34_STAND phase=5 index=70 actual=(75.5, 98.17675919899814, 144.5)
+TRADE34_STAND phase=5 index=71 actual=(75.5, 98.0, 143.59999999999997)
+TRADE34_STAND phase=5 index=72 actual=(75.5, 98.0, 142.51999999999992)
+TRADE34_STAND phase=5 index=73 actual=(75.5, 98.0, 141.6199999999999)
+TRADE34_STAND phase=5 index=74 actual=(75.5, 98.0, 140.53999999999985)
+TRADE34_STAND phase=5 index=75 actual=(75.5, 97.9375, 139.5)
+TRADE34_STAND phase=5 index=76 actual=(75.5, 97.9375, 138.59999999999997)
+TRADE34_STAND phase=5 index=77 actual=(75.5, 97.9375, 137.51999999999992)
+TRADE34_STAND phase=5 index=78 actual=(75.5, 98.0, 136.6199999999999)
+TRADE34_STAND phase=5 index=79 actual=(75.5, 98.0, 135.53999999999985)
+TRADE34_STAND phase=5 index=80 actual=(76.39928086284964, 98.0, 135.504028765486)
+TRADE34_STAND phase=5 index=81 actual=(76.48911348946238, 98.0, 134.6085232662311)
+TRADE34_STAND phase=5 index=82 actual=(77.5, 97.22531328000001, 134.5)
+TRADE34_STAND phase=5 index=83 actual=(77.5, 98.0, 133.59999999999997)
+TRADE34_STAND phase=5 index=84 actual=(77.5, 98.0, 132.51999999999992)
+TRADE34_STAND phase=5 index=85 actual=(78.5, 97.22531328000001, 132.5)
+TRADE34_STAND phase=5 index=86 actual=(78.5, 98.0, 131.59999999999997)
+TRADE34_STAND phase=5 index=87 actual=(78.5, 98.0, 130.51999999999992)
+TRADE34_STAND phase=5 index=88 actual=(78.5, 99.17675919899814, 129.5)
+TRADE34_STAND phase=5 index=89 actual=(78.5, 99.0, 128.59999999999997)
+TRADE34_STAND phase=5 index=90 actual=(79.5, 98.22531328000001, 128.5)
+TRADE34_STAND phase=5 index=91 actual=(80.5, 97.22531328000001, 128.5)
+TRADE34_STAND phase=5 index=92 actual=(80.5, 98.0, 127.59999999999997)
+TRADE34_STAND phase=5 index=93 actual=(81.39553347118901, 98.0, 127.5104466528811)
+TRADE34_STAND phase=5 index=94 actual=(82.47548516377036, 98.0, 127.50023187482631)
+TRADE34_STAND phase=5 index=95 actual=(83.5, 97.22531328000001, 127.5)
+TRADE34_STAND phase=5 index=96 actual=(84.40000000000003, 97.0, 127.5)
+TRADE34_STAND phase=5 index=97 actual=(85.48000000000008, 97.0, 127.5)
+TRADE34_STAND phase=5 index=98 actual=(86.38000000000011, 97.0, 127.5)
+TRADE34_STAND phase=5 index=99 actual=(87.46000000000015, 97.0, 127.5)
+TRADE34_STAND phase=5 index=100 actual=(88.5, 97.0, 127.5)
+TRADE34_STAND phase=5 index=101 actual=(89.40000000000003, 97.0, 127.5)
+TRADE34_STAND phase=5 index=102 actual=(90.5, 98.17675919899814, 127.5)
+TRADE34_STAND phase=5 index=103 actual=(90.5, 97.9375, 126.59999999999997)
+TRADE34_STAND phase=5 index=104 actual=(90.5, 97.9375, 125.51999999999992)
+TRADE34_STAND phase=5 index=105 actual=(90.5, 97.9375, 124.61999999999989)
+TRADE34_STAND phase=5 index=106 actual=(90.5, 97.9375, 123.53999999999985)
+TRADE34_STAND phase=5 index=107 actual=(90.5, 97.9375, 122.5)
+TRADE34_STAND phase=5 index=108 actual=(90.5, 98.0, 121.59999999999997)
+TRADE34_STAND phase=5 index=109 actual=(90.5, 99.17675919899814, 120.5)
+TRADE34_STAND phase=5 index=110 actual=(90.5, 99.0, 119.59999999999997)
+TRADE34_STAND phase=5 index=111 actual=(89.60446652881099, 100.24918703140558, 119.5104466528811)
+TRADE34_STAND phase=5 index=112 actual=(88.52451483622964, 100.0, 119.50023187482631)
+TRADE34_STAND phase=5 index=113 actual=(87.5, 100.0, 119.5)
+TRADE34_HOME actual original house (87.5, 100.0, 119.5)
+TRADE34_NATIVE_CRAFT oak_planks inv=[1 iron_pickaxe, 1 stone_sword, 1 shield, 1 oak_log, 0 air, 4 oak_planks, 1 bread, 3 paper, 24 wheat, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air]
+TRADE34_NATIVE_CRAFT cartography_table inv=[1 iron_pickaxe, 1 stone_sword, 1 shield, 1 oak_log, 0 air, 1 cartography_table, 1 bread, 1 paper, 24 wheat, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air]
+TRADE34_END PASS true earned wood and paper actual cartography table, independently record trade if available uuid=bdc15b0c-f947-3675-8118-4e2000a91d66 inv=[1 iron_pickaxe, 1 stone_sword, 1 shield, 1 oak_log, 0 air, 1 cartography_table, 1 bread, 1 paper, 24 wheat, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air] hp=20.0 naturalClock=125800
+TRADE34_COMPLETE_FOR_STOP
+[15:06:29] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping the server
+[15:06:29] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[15:06:29] [Server thread/INFO] [minecraft/MinecraftServer]: Saving players
+[15:06:29] [Server thread/INFO] [minecraft/MinecraftServer]: Saving worlds
+[15:06:30] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Bench948123]'/minecraft:overworld
+[15:06:31] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Bench948123]'/minecraft:the_end
+[15:06:31] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Bench948123]'/minecraft:the_nether
+[15:06:31] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Bench948123]'/riftstrata:far_rift
+[15:06:31] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (Trade34Synthetic): All chunks are saved
+[15:06:31] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[15:06:31] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[15:06:31] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (far_rift): All chunks are saved
+[15:06:31] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
