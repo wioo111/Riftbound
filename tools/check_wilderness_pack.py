@@ -43,6 +43,12 @@ def check(jar):
                 for zz in (9,10,11):
                     assert layout[7,yy,zz][0] in residents.AIR,(path,7,yy,zz)
             assert layout[5,7,10][0] == "minecraft:dark_oak_planks"
+            for zz in range(3,16):
+                assert layout[28,6,zz][0] == "minecraft:dark_oak_planks"
+            for yy in (7,8):
+                for zz in range(3,19):
+                    assert layout[28,yy,zz][0] in residents.AIR,(path,28,yy,zz)
+            assert layout[29,7,13][0] == "minecraft:lantern"
             for yy in (7,8):
                 for zz in (13,14,15):
                     assert layout[6,yy,zz][0] in residents.AIR,(path,6,yy,zz)
