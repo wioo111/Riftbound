@@ -1536,5 +1536,8 @@
   "riftstrata.wayfinding.sign.watchtower_waystation": "山间古站",
   "riftstrata.wayfinding.sign.watchtower_copper": "铜纹为记",
   "riftstrata.wayfinding.sign.watchtower_quiet": "羊毛静行",
-  "riftstrata.wayfinding.sign.watchtower_return": "记住来路"
+  "riftstrata.wayfinding.sign.watchtower_return": "记住来路",
+  "riftstrata.wayfinding.sign.mechanical_yard_switch": "推杆点灯",
+  "riftstrata.wayfinding.sign.mechanical_yard_night": "夜立灯上",
+  "riftstrata.wayfinding.sign.mechanical_yard_outward": "背井向野"
 }

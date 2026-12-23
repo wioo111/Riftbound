@@ -1536,5 +1536,8 @@
   "riftstrata.wayfinding.sign.watchtower_waystation": "Old waystation",
   "riftstrata.wayfinding.sign.watchtower_copper": "Copper marks",
   "riftstrata.wayfinding.sign.watchtower_quiet": "Wool is quiet",
-  "riftstrata.wayfinding.sign.watchtower_return": "Know the way"
+  "riftstrata.wayfinding.sign.watchtower_return": "Know the way",
+  "riftstrata.wayfinding.sign.mechanical_yard_switch": "Light the lamp",
+  "riftstrata.wayfinding.sign.mechanical_yard_night": "Night: on lamp",
+  "riftstrata.wayfinding.sign.mechanical_yard_outward": "Face open land"
 }

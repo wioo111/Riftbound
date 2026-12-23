@@ -1354,5 +1354,17 @@
   "riftstrata.wayfinding.sign.watchtower_return": [
     "记住来路",
     "Know the way"
+  ],
+  "riftstrata.wayfinding.sign.mechanical_yard_switch": [
+    "推杆点灯",
+    "Light the lamp"
+  ],
+  "riftstrata.wayfinding.sign.mechanical_yard_night": [
+    "夜立灯上",
+    "Night: on lamp"
+  ],
+  "riftstrata.wayfinding.sign.mechanical_yard_outward": [
+    "背井向野",
+    "Face open land"
   ]
 }

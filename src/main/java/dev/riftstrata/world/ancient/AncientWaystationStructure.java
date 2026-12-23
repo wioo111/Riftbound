@@ -5,6 +5,19 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import dev.riftstrata.Riftstrata;
 import java.util.List;
+import java.util.Map;
+import java.util.HashMap;
+import java.util.ArrayDeque;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.level.EmptyBlockGetter;
+import net.minecraft.core.Direction;
+import net.minecraft.world.level.block.FallingBlock;
+import net.minecraft.world.level.levelgen.structure.StructureSet;
+import net.minecraft.world.level.levelgen.structure.pools.SinglePoolElement;
+import net.minecraft.world.level.levelgen.structure.pieces.StructurePiecesBuilder;
+import net.minecraft.world.level.levelgen.structure.placement.RandomSpreadStructurePlacement;
+import net.minecraft.util.RandomSource;
 import java.util.Optional;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
@@ -77,6 +90,8 @@ public final class AncientWaystationStructure extends Structure {
                 || !suitableLivingRooms(context, root)) {
             return Optional.empty();
         }
+
+        appendOptionalYard(context,root,builder,pieces,center);
 
         // The original stub could rebuild the piece list and advance RNG again.
         return Optional.of(new GenerationStub(center, Either.right(builder)));
@@ -182,6 +197,126 @@ public final class AncientWaystationStructure extends Structure {
             && column.getBlock(feetY).isAir() && column.getBlock(feetY + 1).isAir();
     }
 
+
+    private static final ResourceKey<StructureTemplatePool> YARD_POOL=ResourceKey.create(Registries.TEMPLATE_POOL,new ResourceLocation(Riftstrata.ID,"ancient/mechanical_yard"));
+    private static final int[] YARD_X={9,8,10}, YARD_LEVEL={0,1,-1}, YARD_FIELD_LEVEL={0,-1,1,-2,2,-3,3};
+    private static final int[][] YARD_STEPS={{1,0},{-1,0},{0,1},{0,-1}};
+
+    /** Optional surface repair area; the accepted original railway is always retained. */
+    private static void appendOptionalYard(GenerationContext c,PoolElementStructurePiece root,StructurePiecesBuilder builder,List<? extends StructurePiece> pieces,BlockPos center){
+        var held=c.registryAccess().registryOrThrow(Registries.TEMPLATE_POOL).getHolder(YARD_POOL);
+        if(held.isEmpty()||held.get().value().size()!=1||!yardAvoids(c))return;
+        var element=held.get().value().getRandomTemplate(RandomSource.create(0L));
+        if(!(element instanceof SinglePoolElement)||element.getProjection()!=StructureTemplatePool.Projection.RIGID)return;
+        var cache=new HashMap<Long,NoiseColumn>();
+        for(int side:new int[]{1,-1}){
+            int apron=side>0?17+SUBFLOOR:22+SUBFLOOR, near=side>0?15:-1, far=side>0?16:-2, z0=side>0?17:-7;
+            if(!approach(c,root,near,far,apron))continue;
+            for(int x0:YARD_X)for(int delta:YARD_LEVEL){
+                int localFoot=apron+delta;
+                BlockPos origin=world(root,x0,localFoot-2,z0);int foot=origin.getY()+2;
+                if(foot<=c.chunkGenerator().getSeaLevel()||foot-4<c.heightAccessor().getMinBuildHeight()||foot+7>=c.heightAccessor().getMaxBuildHeight())continue;
+                var bounds=element.getBoundingBox(c.structureTemplateManager(),origin,root.getRotation());
+                if(bounds.getXSpan()!=5||bounds.getYSpan()!=3||bounds.getZSpan()!=5
+                        ||Math.max(Math.abs(bounds.minX()-center.getX()),Math.abs(bounds.maxX()-center.getX()))>MAX_FROM_CENTER
+                        ||Math.max(Math.abs(bounds.minZ()-center.getZ()),Math.abs(bounds.maxZ()-center.getZ()))>MAX_FROM_CENTER
+                        ||pieces.stream().anyMatch(piece->piece.getBoundingBox().intersects(bounds)))continue;
+                if(!yardGround(c,root,localFoot,x0,z0,cache)
+                        ||!yardApproach(c,root,apron,localFoot,x0,near,far,cache)
+                        ||!yardOpenField(c,root,localFoot,x0,z0,side,cache))continue;
+                builder.addPiece(new PoolElementStructurePiece(c.structureTemplateManager(),element,origin,element.getGroundLevelDelta(),root.getRotation(),bounds));
+                return;
+            }
+        }
+    }
+    private static NoiseColumn yardColumn(GenerationContext c,PoolElementStructurePiece root,int x,int z,Map<Long,NoiseColumn> cache){
+        var p=world(root,x,0,z);long key=((long)p.getX()<<32)|Integer.toUnsignedLong(p.getZ());
+        return cache.computeIfAbsent(key,ignored->naturalColumn(c,p));
+    }
+    private static boolean yardStable(net.minecraft.world.level.block.state.BlockState s,BlockPos p){
+        return !(s.getBlock() instanceof FallingBlock)&&!s.is(Blocks.POWDER_SNOW)&&!s.is(Blocks.BEDROCK)
+                &&!s.is(Blocks.REINFORCED_DEEPSLATE)&&s.getFluidState().isEmpty()
+                &&s.isFaceSturdy(EmptyBlockGetter.INSTANCE,p,Direction.UP)&&s.isCollisionShapeFullBlock(EmptyBlockGetter.INSTANCE,p);
+    }
+    private static boolean yardGround(GenerationContext c,PoolElementStructurePiece root,int localFoot,int x0,int z0,Map<Long,NoiseColumn> cache){
+        int foot=root.getPosition().getY()+localFoot;
+        for(int x=x0;x<x0+5;x++)for(int z=z0;z<z0+5;z++){
+            var p=world(root,x,0,z);var q=yardColumn(c,root,x,z,cache);
+            if(!yardStable(q.getBlock(foot-3),p.atY(foot-3)))return false;
+            for(int y=foot-2;y<foot;y++)if(!q.getBlock(y).isAir()&&!yardStable(q.getBlock(y),p.atY(y)))return false;
+            for(int y=foot;y<foot+4;y++)if(!q.getBlock(y).isAir())return false;
+        }
+        return true;
+    }
+    private static boolean yardStand(NoiseColumn q,BlockPos p,int foot){
+        if(!yardStable(q.getBlock(foot-1),p.atY(foot-1)))return false;
+        for(int i=0;i<4;i++)if(!q.getBlock(foot+i).isAir())return false;
+        return true;
+    }
+    private static boolean yardApproach(GenerationContext c,PoolElementStructurePiece root,int apron,int localFoot,int x0,int near,int far,Map<Long,NoiseColumn> cache){
+        int start=root.getPosition().getY()+apron,foot=root.getPosition().getY()+localFoot;
+        for(int x=11;x<=12;x++)if(x>=x0&&x<x0+5){
+            var p=world(root,x,0,near);var q=world(root,x,0,far);var a=yardColumn(c,root,x,near,cache);var b=yardColumn(c,root,x,far,cache);
+            for(int n=start-1;n<=start+1;n++)if(yardStand(a,p,n))for(int f=n-1;f<=n+1;f++)
+                if(Math.abs(f-foot)<=1&&yardStand(b,q,f)
+                    &&(n==f||(n<f?a:b).getBlock(Math.max(n,f)+1).isAir())
+                    &&(n>=start||a.getBlock(start+1).isAir())&&(f>=foot||b.getBlock(foot+1).isAir()))return true;
+        }
+        return false;
+    }
+    private static boolean yardOpenField(GenerationContext c,PoolElementStructurePiece root,int localFoot,int x0,int z0,int side,Map<Long,NoiseColumn> cache){
+        int foot=root.getPosition().getY()+localFoot,mid=x0+2,first=side>0?z0+5:z0-1;
+        int[][] h=new int[9][8];
+        for(int i=0;i<9;i++)for(int j=0;j<8;j++){
+            int x=mid-4+i,z=first+side*j;var p=world(root,x,0,z);var q=yardColumn(c,root,x,z,cache);h[i][j]=Integer.MIN_VALUE;
+            for(int d:YARD_FIELD_LEVEL)if(yardStand(q,p,foot+d)){h[i][j]=foot+d;break;}
+        }
+        // The original worm summons seven blocks out from the lamp center.
+        if(h[4][4]==Integer.MIN_VALUE)return false;
+        boolean[][] seen=new boolean[9][8];var queue=new ArrayDeque<int[]>();queue.add(new int[]{4,4});seen[4][4]=true;
+        int count=0,minI=8,maxI=0,minJ=7,maxJ=0,padLinks=0;boolean left=false,right=false,outward=false;
+        while(!queue.isEmpty()){
+            var at=queue.removeFirst();int i=at[0],j=at[1],y=h[i][j],x=mid-4+i,z=first+side*j;
+            count++;minI=Math.min(minI,i);maxI=Math.max(maxI,i);minJ=Math.min(minJ,j);maxJ=Math.max(maxJ,j);
+            if(j==0&&i>=2&&i<=6&&Math.abs(y-foot)<=1){
+                var q=yardColumn(c,root,x,z,cache);if(y>=foot||q.getBlock(foot+1).isAir())padLinks++;
+            }
+            if(i==0&&!left)left=yardEscape(c,root,x-1,z,y,cache);
+            if(i==8&&!right)right=yardEscape(c,root,x+1,z,y,cache);
+            if(j==7&&!outward)outward=yardEscape(c,root,x,z+side,y,cache);
+            for(int[] d:YARD_STEPS){
+                int a=i+d[0],b=j+d[1];
+                if(a<0||a>=9||b<0||b>=8||seen[a][b]||h[a][b]==Integer.MIN_VALUE||Math.abs(h[a][b]-y)>1)continue;
+                seen[a][b]=true;queue.addLast(new int[]{a,b});
+            }
+        }
+        int escapes=(left?1:0)+(right?1:0)+(outward?1:0);
+        return count>=56&&maxI-minI>=6&&maxJ-minJ>=6&&padLinks>=2&&escapes>=2;
+    }
+    private static boolean yardEscape(GenerationContext c,PoolElementStructurePiece root,int x,int z,int y,Map<Long,NoiseColumn> cache){
+        var p=world(root,x,0,z);var q=yardColumn(c,root,x,z,cache);
+        for(int d:YARD_LEVEL)if(yardStand(q,p,y+d))return true;
+        return false;
+    }
+    private static boolean yardAvoids(GenerationContext c){
+        var reg=c.registryAccess().registryOrThrow(Registries.STRUCTURE_SET);
+        return yardAvoids(c,reg,"minecraft",Map.of("ancient_cities",8,"villages",4,"pillager_outposts",3),false)
+                &&yardAvoids(c,reg,"riftstrata",Map.of("ancient_watchtowers",2,"abandoned_farm",2,"shallow_supply",2,"far_rift_gate",2,"long_night_villages",4,"shallow_library",3),true);
+    }
+    private static boolean yardAvoids(GenerationContext c,net.minecraft.core.Registry<StructureSet> reg,String ns,Map<String,Integer> keys,boolean optional){
+        int x=c.chunkPos().x,z=c.chunkPos().z; // conservatively include the adjacent child
+        for(var e:keys.entrySet()){
+            var held=reg.getHolder(ResourceKey.create(Registries.STRUCTURE_SET,new ResourceLocation(ns,e.getKey())));
+            if(held.isEmpty()&&optional)continue;
+            if(held.isEmpty()||!(held.get().value().placement() instanceof RandomSpreadStructurePlacement p))return false;
+            int d=e.getValue()+2;
+            for(int gx=Math.floorDiv(x-d,p.spacing());gx<=Math.floorDiv(x+d,p.spacing());gx++)for(int gz=Math.floorDiv(z-d,p.spacing());gz<=Math.floorDiv(z+d,p.spacing());gz++){
+                var q=p.getPotentialStructureChunk(c.seed(),gx*p.spacing(),gz*p.spacing());
+                if(Math.abs(q.x-x)<=d&&Math.abs(q.z-z)<=d)return false;
+            }
+        }
+        return true;
+    }
     @Override
     public StructureType<?> type() {
         return TYPE.get();
