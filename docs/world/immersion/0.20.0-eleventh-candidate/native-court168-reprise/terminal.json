@@ -1,0 +1,21 @@
+{
+  "passed": true,
+  "rc": 0,
+  "eof": true,
+  "four_dimensions_saved": true,
+  "saved_dimension_ids": [
+    "minecraft:overworld",
+    "minecraft:the_nether",
+    "minecraft:the_end",
+    "riftstrata:far_rift"
+  ],
+  "stop": [
+    "native-result"
+  ],
+  "result": [
+    "COURT168_END PASS two actual server packet recipients, 7/29 distinct pitch/sparks; 19/41 native ages, ordinary sword hits=11 actual shield blocks=3 live boss=0721efa8-f692-4107-bc60-0d3d1fb8c960"
+  ],
+  "same_natural_palace": true,
+  "mother_before_after_sha": "368e20530383c6144dabaf31ed3079194a0585df6f4c7a77ec24df4935ae8ecc",
+  "raw_sha": "a05a02b21f73218a0587bc3cd143c73a46d5a85b54f1effb788009e6e3a92e57"
+}
