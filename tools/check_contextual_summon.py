@@ -52,7 +52,13 @@ if len(sys.argv)>1:
             assert jar.namelist().count(resource)==1, f'missing/duplicate {resource}'
             packed=json.loads(jar.read(resource))
             assert packed==texts[lang], f'{resource} differs from tracked translations'
-ordered(sky,'dimension()','getY()<100','time<11000 || time>=14000','Riftstrata.RAY.get().create','Difficulty.PEACEFUL','instanceof RayPup','canSeeSky(base)','space.maxY','noCollision(space)','isWithinBounds(space)','addFreshEntity(ray)','shrink(1)')
+# The native A/B regression proved the vanilla AABB predicate only checks overlap.
+# Require containment of all four sides; an exact border contact remains legal.
+assert all(term in sky for term in (
+    "volume.minX >= border.getMinX()", "volume.maxX <= border.getMaxX()",
+    "volume.minZ >= border.getMinZ()", "volume.maxZ <= border.getMaxZ()"))
+assert "isWithinBounds(space)" not in sky
+ordered(sky,'dimension()','getY()<100','time<11000 || time>=14000','Riftstrata.RAY.get().create','Difficulty.PEACEFUL','instanceof RayPup','canSeeSky(base)','space.maxY','noCollision(space)','fullyInside(w.getWorldBorder(), space)','addFreshEntity(ray)','shrink(1)')
 assert sky.count('shrink(1)')==1 and sky.count(' time<11000')==1
 guard=raw('FrostSigil.java')
 ordered(guard,'!=Direction.UP','Difficulty.PEACEFUL','isFaceSturdy','world.isClientSide','dimension()','coldEnoughToSnow','!frozen','BASE_STONE_OVERWORLD','boss == null','noCollision','containsAnyLiquid','world.getEntities','getEntitiesOfClass','addFreshEntity','shrink(1)')
