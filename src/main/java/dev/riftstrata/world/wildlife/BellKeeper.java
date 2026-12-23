@@ -22,8 +22,9 @@ import net.minecraft.world.level.pathfinder.Path;
 import net.minecraft.world.phys.Vec3;
 
 public final class BellKeeper extends WildMonster {
-    private long nextWarning, lastStep;
+    private long nextWarning, lastStep, nextMelee;
     private BellRun run;
+    private BellMelee melee;
     @Override protected void playStepSound(BlockPos pos, BlockState state) {
         super.playStepSound(pos, state);
         if (!level().isClientSide && level().getGameTime() >= lastStep) {
@@ -34,7 +35,10 @@ public final class BellKeeper extends WildMonster {
 
     @Override public boolean hurt(DamageSource source, float amount) {
         boolean applied = super.hurt(source, amount);
-        if (applied && run != null && !level().isClientSide) run.interrupt();
+        if (applied && !level().isClientSide) {
+            if (run != null) run.interrupt();
+            if (melee != null) melee.interrupt();
+        }
         return applied;
     }
 
@@ -56,7 +60,60 @@ public final class BellKeeper extends WildMonster {
         commonGoals(true);
         visibleTargets();
         goalSelector.addGoal(1, run = new BellRun());
-        addMelee();
+        goalSelector.addGoal(2, melee = new BellMelee());
+    }
+
+    /** Preserve vanilla reach/damage/knockback/shield handling; only timing is authored. */
+    private final class BellMelee extends Goal {
+        private Player committed;
+        private int windup, nextPath;
+        BellMelee() { setFlags(EnumSet.of(Flag.MOVE, Flag.LOOK)); }
+        private boolean valid(Player p) {
+            return p != null && validPlayer(p) && distanceToSqr(p) <= 144 && hasLineOfSight(p);
+        }
+        private boolean inReach(Player p) {
+            float width = getBbWidth() * 2F;
+            return distanceToSqr(p) <= width * width + p.getBbWidth();
+        }
+        @Override public boolean canUse() { return getTarget() instanceof Player p && valid(p); }
+        @Override public boolean canContinueToUse() { return canUse(); }
+        @Override public boolean requiresUpdateEveryTick() { return true; }
+        @Override public void tick() {
+            if (!(getTarget() instanceof Player p) || !valid(p)) { interrupt(); return; }
+            getLookControl().setLookAt(p);
+            long now=level().getGameTime();
+            if (windup > 0) {
+                getNavigation().stop();
+                if (--windup != 0) return;
+                // Vanilla damage pipeline handles ordinary shield, invulnerability and knockback.
+                // No extra attack on whiff or target exchange.
+                if (p == committed && valid(p) && inReach(p)) {
+                    if (!doHurtTarget(p)) triggerAnim("body", "attack");
+                } else triggerAnim("body", "attack");
+                cue("action", .45F);
+                committed = null;
+                nextMelee = now + 20;
+                return;
+            }
+            if (now < nextMelee) { getNavigation().stop(); return; }
+            if (inReach(p)) {
+                getNavigation().stop();
+                committed = p;
+                windup = 8;
+                triggerAnim("body", "listen");
+            } else if (--nextPath <= 0) {
+                nextPath = 10;
+                getNavigation().moveTo(p,1);
+            }
+        }
+        private void interrupt() {
+            if (windup == 0) return;
+            windup = 0;
+            committed = null;
+            nextMelee = level().getGameTime() + 20;
+            stopTriggeredAnimation("body", "listen");
+        }
+        @Override public void stop() { interrupt(); nextPath = 0; getNavigation().stop(); }
     }
 
     private final class BellRun extends Goal {
@@ -71,7 +128,7 @@ public final class BellKeeper extends WildMonster {
 
         @Override public boolean canUse() {
             if (!(level() instanceof ServerLevel server) || !(getTarget() instanceof Player p)
-                    || !validPlayer(p) || !hasLineOfSight(p) || server.getGameTime() < nextScan || server.getGameTime() < nextWarning) return false;
+                    || !validPlayer(p) || !hasLineOfSight(p) || server.getGameTime() < nextScan || server.getGameTime() < nextWarning || server.getGameTime() < nextMelee) return false;
             nextScan = server.getGameTime() + 45 + random.nextInt(20);
             committed = p;
             atBack = false;
