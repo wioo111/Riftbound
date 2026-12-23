@@ -1,0 +1,8 @@
+{
+  "baseline_source": "5b2c2453",
+  "baseline_sha": "2ff2bb33ccecf638829d910c0e2f2de87eee0d08bc3b0b5576a92157f147f892",
+  "private_candidate_sha": "80c714fd59cdc92c67ad9b7b7bbd4fb1c3c95d2f47ff05094a914c386f95a3a8",
+  "patch_sha": "15968bc18b43b4b0a83f16eac079eeb99b6281b0ba146b29cbdb4e341e4ede01",
+  "changed_entry": "dev/riftstrata/world/wildlife/LongNightHabitat.class",
+  "attack_class_and_weight_byte_identical": true
+}

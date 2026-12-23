@@ -1,0 +1,19 @@
+{
+  "status": "prepared; real Forge A/B not yet run",
+  "issue_requirement": "#275 sparse normal night spawn by habitat; Drowner attacks in shallow water shield/distance counter. Spawn-only ≤2-step accessible shallows with safe dry supported intermediate; attack remains previous strict one-step helper byte-identical.",
+  "same_saved_geometry_estimate_old": 968,
+  "same_saved_geometry_estimate_new": 1610,
+  "relative_area_increase": 0.6632231404958677,
+  "note": "Conservative saved block/biome subset, not measured spawn probability. Controlled true generation predicate and natural positive newUUID remain separate. No new production code committed by worker.",
+  "files": {
+    "two-step-B-habitat.javap": "195aa0aa40c4ab03113228005b53ffcc9e8fb4a181ef9e4350b07d9400f8e655",
+    "runner-two-step-A.py": "306c5d78fc61ddadab11baa79f01d1e471d3fb7a4c36f7101f2a1201a68c645e",
+    "drowner-two-step-spawn-only.patch": "15968bc18b43b4b0a83f16eac079eeb99b6281b0ba146b29cbdb4e341e4ede01",
+    "runner-two-step-B.py": "2659989bc028b306f9cdba52e34395975b3f91d47ed8f50cf4fa19d3aca9aac4",
+    "two-step-private-build-receipt.json": "f55d923f69eeeca604ed5a060fafaf97245604460b92c0d9958eb51eac880a34",
+    "Wild275Observer.java": "f82c9b9de28c6c8f835a9fbb0675254af9ee143a2ba9f9470d874b98de00c7fc",
+    "two-step-shore-NBT-estimate.json": "817ef1508ed241910279b44e2769fc38900ff3354e887a1c0ba32f557da15a93",
+    "two-step-A-habitat.javap": "a6756ea589b6374898ca9d68a49ddba9c2f238e81ec8273563cfcb13ac15fdcc",
+    "estimate-two-step-shore.py": "c8ab5ff78e691d486de1ead5c6a3a337fdca26e14eecfe9472aab312a09aa10c"
+  }
+}

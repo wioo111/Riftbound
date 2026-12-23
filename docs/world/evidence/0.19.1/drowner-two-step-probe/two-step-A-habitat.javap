@@ -1,0 +1,527 @@
+Compiled from "LongNightHabitat.java"
+final class dev.riftstrata.world.wildlife.LongNightHabitat {
+  private static final int[][] AROUND;
+
+  private dev.riftstrata.world.wildlife.LongNightHabitat();
+    Code:
+       0: aload_0
+       1: invokespecial #21                 // Method java/lang/Object."<init>":()V
+       4: return
+
+  static boolean matches(java.lang.String, net.minecraft.server.level.ServerLevel, net.minecraft.core.BlockPos);
+    Code:
+       0: aload_1
+       1: aload_2
+       2: invokevirtual #29                 // Method net/minecraft/server/level/ServerLevel.m_46805_:(Lnet/minecraft/core/BlockPos;)Z
+       5: ifne          10
+       8: iconst_0
+       9: ireturn
+      10: aload_1
+      11: aload_2
+      12: invokevirtual #32                 // Method net/minecraft/server/level/ServerLevel.m_45527_:(Lnet/minecraft/core/BlockPos;)Z
+      15: istore_3
+      16: aload_0
+      17: astore        4
+      19: iconst_m1
+      20: istore        5
+      22: aload         4
+      24: invokevirtual #38                 // Method java/lang/String.hashCode:()I
+      27: lookupswitch  { // 8
+            -956558839: 148
+            -779822601: 132
+            -254754989: 116
+             103899947: 164
+             571506148: 213
+            1234970509: 100
+            1366055399: 180
+            1925943013: 196
+               default: 227
+          }
+     100: aload         4
+     102: ldc           #40                 // String wendigo
+     104: invokevirtual #44                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     107: ifeq          227
+     110: iconst_0
+     111: istore        5
+     113: goto          227
+     116: aload         4
+     118: ldc           #46                 // String werewolf
+     120: invokevirtual #44                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     123: ifeq          227
+     126: iconst_1
+     127: istore        5
+     129: goto          227
+     132: aload         4
+     134: ldc           #48                 // String wraith
+     136: invokevirtual #44                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     139: ifeq          227
+     142: iconst_2
+     143: istore        5
+     145: goto          227
+     148: aload         4
+     150: ldc           #50                 // String coffin_revenant
+     152: invokevirtual #44                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     155: ifeq          227
+     158: iconst_3
+     159: istore        5
+     161: goto          227
+     164: aload         4
+     166: ldc           #52                 // String mimic
+     168: invokevirtual #44                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     171: ifeq          227
+     174: iconst_4
+     175: istore        5
+     177: goto          227
+     180: aload         4
+     182: ldc           #54                 // String night_hag
+     184: invokevirtual #44                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     187: ifeq          227
+     190: iconst_5
+     191: istore        5
+     193: goto          227
+     196: aload         4
+     198: ldc           #56                 // String drowner
+     200: invokevirtual #44                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     203: ifeq          227
+     206: bipush        6
+     208: istore        5
+     210: goto          227
+     213: aload         4
+     215: ldc           #58                 // String shriek_wraith
+     217: invokevirtual #44                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     220: ifeq          227
+     223: bipush        7
+     225: istore        5
+     227: iload         5
+     229: tableswitch   { // 0 to 7
+                     0: 276
+                     1: 296
+                     2: 315
+                     3: 336
+                     4: 336
+                     5: 336
+                     6: 344
+                     7: 364
+               default: 385
+          }
+     276: iload_3
+     277: ifeq          292
+     280: aload_1
+     281: aload_2
+     282: invokestatic  #62                 // Method treeEdge:(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/core/BlockPos;)Z
+     285: ifeq          292
+     288: iconst_1
+     289: goto          386
+     292: iconst_0
+     293: goto          386
+     296: iload_3
+     297: ifeq          311
+     300: aload_1
+     301: invokevirtual #65                 // Method net/minecraft/server/level/ServerLevel.m_46941_:()I
+     304: ifne          311
+     307: iconst_1
+     308: goto          386
+     311: iconst_0
+     312: goto          386
+     315: iload_3
+     316: ifne          328
+     319: aload_2
+     320: invokevirtual #70                 // Method net/minecraft/core/BlockPos.m_123342_:()I
+     323: bipush        25
+     325: if_icmplt     332
+     328: iconst_1
+     329: goto          386
+     332: iconst_0
+     333: goto          386
+     336: aload_1
+     337: aload_2
+     338: invokestatic  #73                 // Method village:(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/core/BlockPos;)Z
+     341: goto          386
+     344: iload_3
+     345: ifeq          360
+     348: aload_1
+     349: aload_2
+     350: invokestatic  #76                 // Method shore:(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/core/BlockPos;)Z
+     353: ifeq          360
+     356: iconst_1
+     357: goto          386
+     360: iconst_0
+     361: goto          386
+     364: iload_3
+     365: ifne          381
+     368: aload_2
+     369: invokevirtual #70                 // Method net/minecraft/core/BlockPos.m_123342_:()I
+     372: bipush        42
+     374: if_icmpge     381
+     377: iconst_1
+     378: goto          386
+     381: iconst_0
+     382: goto          386
+     385: iconst_0
+     386: ireturn
+
+  private static boolean treeEdge(net.minecraft.server.level.ServerLevel, net.minecraft.core.BlockPos);
+    Code:
+       0: getstatic     #78                 // Field AROUND:[[I
+       3: astore_2
+       4: aload_2
+       5: arraylength
+       6: istore_3
+       7: iconst_0
+       8: istore        4
+      10: iload         4
+      12: iload_3
+      13: if_icmpge     115
+      16: aload_2
+      17: iload         4
+      19: aaload
+      20: astore        5
+      22: aload_1
+      23: aload         5
+      25: iconst_0
+      26: iaload
+      27: iconst_0
+      28: aload         5
+      30: iconst_1
+      31: iaload
+      32: invokevirtual #83                 // Method net/minecraft/core/BlockPos.m_7918_:(III)Lnet/minecraft/core/BlockPos;
+      35: astore        6
+      37: aload_0
+      38: aload         6
+      40: invokevirtual #29                 // Method net/minecraft/server/level/ServerLevel.m_46805_:(Lnet/minecraft/core/BlockPos;)Z
+      43: ifne          49
+      46: goto          109
+      49: aload_0
+      50: getstatic     #89                 // Field net/minecraft/world/level/levelgen/Heightmap$Types.WORLD_SURFACE:Lnet/minecraft/world/level/levelgen/Heightmap$Types;
+      53: aload         6
+      55: invokevirtual #93                 // Method net/minecraft/server/level/ServerLevel.m_5452_:(Lnet/minecraft/world/level/levelgen/Heightmap$Types;Lnet/minecraft/core/BlockPos;)Lnet/minecraft/core/BlockPos;
+      58: invokevirtual #97                 // Method net/minecraft/core/BlockPos.m_7495_:()Lnet/minecraft/core/BlockPos;
+      61: astore        7
+      63: aload         7
+      65: invokevirtual #70                 // Method net/minecraft/core/BlockPos.m_123342_:()I
+      68: aload_1
+      69: invokevirtual #70                 // Method net/minecraft/core/BlockPos.m_123342_:()I
+      72: iconst_2
+      73: iadd
+      74: if_icmplt     109
+      77: aload         7
+      79: invokevirtual #70                 // Method net/minecraft/core/BlockPos.m_123342_:()I
+      82: aload_1
+      83: invokevirtual #70                 // Method net/minecraft/core/BlockPos.m_123342_:()I
+      86: bipush        22
+      88: iadd
+      89: if_icmpgt     109
+      92: aload_0
+      93: aload         7
+      95: invokevirtual #101                // Method net/minecraft/server/level/ServerLevel.m_8055_:(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/block/state/BlockState;
+      98: getstatic     #107                // Field net/minecraft/tags/BlockTags.f_13035_:Lnet/minecraft/tags/TagKey;
+     101: invokevirtual #113                // Method net/minecraft/world/level/block/state/BlockState.m_204336_:(Lnet/minecraft/tags/TagKey;)Z
+     104: ifeq          109
+     107: iconst_1
+     108: ireturn
+     109: iinc          4, 1
+     112: goto          10
+     115: iconst_0
+     116: ireturn
+
+  private static boolean village(net.minecraft.server.level.ServerLevel, net.minecraft.core.BlockPos);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: invokevirtual #116                // Method net/minecraft/server/level/ServerLevel.m_8802_:(Lnet/minecraft/core/BlockPos;)Z
+       5: ifne          16
+       8: aload_0
+       9: aload_1
+      10: invokestatic  #121                // Method dev/riftstrata/world/longnight/LongNightVillages.isLongNightVillage:(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/core/BlockPos;)Z
+      13: ifeq          18
+      16: iconst_1
+      17: ireturn
+      18: iconst_0
+      19: istore_2
+      20: iconst_0
+      21: istore_3
+      22: getstatic     #78                 // Field AROUND:[[I
+      25: astore        4
+      27: aload         4
+      29: arraylength
+      30: istore        5
+      32: iconst_0
+      33: istore        6
+      35: iload         6
+      37: iload         5
+      39: if_icmpge     139
+      42: aload         4
+      44: iload         6
+      46: aaload
+      47: astore        7
+      49: aload_1
+      50: aload         7
+      52: iconst_0
+      53: iaload
+      54: iconst_0
+      55: aload         7
+      57: iconst_1
+      58: iaload
+      59: invokevirtual #83                 // Method net/minecraft/core/BlockPos.m_7918_:(III)Lnet/minecraft/core/BlockPos;
+      62: astore        8
+      64: aload_0
+      65: aload         8
+      67: invokevirtual #29                 // Method net/minecraft/server/level/ServerLevel.m_46805_:(Lnet/minecraft/core/BlockPos;)Z
+      70: ifne          76
+      73: goto          133
+      76: aload_0
+      77: aload         8
+      79: invokevirtual #97                 // Method net/minecraft/core/BlockPos.m_7495_:()Lnet/minecraft/core/BlockPos;
+      82: invokevirtual #101                // Method net/minecraft/server/level/ServerLevel.m_8055_:(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/block/state/BlockState;
+      85: getstatic     #127                // Field net/minecraft/world/level/block/Blocks.f_152481_:Lnet/minecraft/world/level/block/Block;
+      88: invokevirtual #131                // Method net/minecraft/world/level/block/state/BlockState.m_60713_:(Lnet/minecraft/world/level/block/Block;)Z
+      91: ifeq          97
+      94: iinc          2, 1
+      97: aload_0
+      98: aload         8
+     100: invokevirtual #101                // Method net/minecraft/server/level/ServerLevel.m_8055_:(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/block/state/BlockState;
+     103: getstatic     #134                // Field net/minecraft/tags/BlockTags.f_13103_:Lnet/minecraft/tags/TagKey;
+     106: invokevirtual #113                // Method net/minecraft/world/level/block/state/BlockState.m_204336_:(Lnet/minecraft/tags/TagKey;)Z
+     109: ifne          130
+     112: aload_0
+     113: aload         8
+     115: invokevirtual #97                 // Method net/minecraft/core/BlockPos.m_7495_:()Lnet/minecraft/core/BlockPos;
+     118: invokevirtual #101                // Method net/minecraft/server/level/ServerLevel.m_8055_:(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/block/state/BlockState;
+     121: getstatic     #137                // Field net/minecraft/tags/BlockTags.f_13090_:Lnet/minecraft/tags/TagKey;
+     124: invokevirtual #113                // Method net/minecraft/world/level/block/state/BlockState.m_204336_:(Lnet/minecraft/tags/TagKey;)Z
+     127: ifeq          133
+     130: iinc          3, 1
+     133: iinc          6, 1
+     136: goto          35
+     139: iload_2
+     140: iconst_2
+     141: if_icmplt     153
+     144: iload_3
+     145: iconst_1
+     146: if_icmplt     153
+     149: iconst_1
+     150: goto          154
+     153: iconst_0
+     154: ireturn
+
+  private static boolean shore(net.minecraft.server.level.ServerLevel, net.minecraft.core.BlockPos);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: invokestatic  #141                // Method nearbyShallowWater:(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/core/BlockPos;)Lnet/minecraft/core/BlockPos;
+       5: ifnull        12
+       8: iconst_1
+       9: goto          13
+      12: iconst_0
+      13: ireturn
+
+  static net.minecraft.core.BlockPos nearbyShallowWater(net.minecraft.server.level.ServerLevel, net.minecraft.core.BlockPos);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: invokestatic  #144                // Method isShallowWater:(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/core/BlockPos;)Z
+       5: ifeq          10
+       8: aload_1
+       9: areturn
+      10: getstatic     #148                // Field net/minecraft/core/Direction$Plane.HORIZONTAL:Lnet/minecraft/core/Direction$Plane;
+      13: invokevirtual #152                // Method net/minecraft/core/Direction$Plane.iterator:()Ljava/util/Iterator;
+      16: astore_2
+      17: aload_2
+      18: invokeinterface #158,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+      23: ifeq          76
+      26: aload_2
+      27: invokeinterface #162,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      32: checkcast     #14                 // class net/minecraft/core/Direction
+      35: astore_3
+      36: aload_1
+      37: aload_3
+      38: invokevirtual #166                // Method net/minecraft/core/BlockPos.m_121945_:(Lnet/minecraft/core/Direction;)Lnet/minecraft/core/BlockPos;
+      41: astore        4
+      43: aload_0
+      44: aload         4
+      46: invokestatic  #144                // Method isShallowWater:(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/core/BlockPos;)Z
+      49: ifeq          55
+      52: aload         4
+      54: areturn
+      55: aload_0
+      56: aload         4
+      58: invokevirtual #97                 // Method net/minecraft/core/BlockPos.m_7495_:()Lnet/minecraft/core/BlockPos;
+      61: invokestatic  #144                // Method isShallowWater:(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/core/BlockPos;)Z
+      64: ifeq          73
+      67: aload         4
+      69: invokevirtual #97                 // Method net/minecraft/core/BlockPos.m_7495_:()Lnet/minecraft/core/BlockPos;
+      72: areturn
+      73: goto          17
+      76: aconst_null
+      77: areturn
+
+  private static boolean isShallowWater(net.minecraft.server.level.ServerLevel, net.minecraft.core.BlockPos);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: invokevirtual #29                 // Method net/minecraft/server/level/ServerLevel.m_46805_:(Lnet/minecraft/core/BlockPos;)Z
+       5: ifeq          120
+       8: aload_0
+       9: aload_1
+      10: invokevirtual #170                // Method net/minecraft/server/level/ServerLevel.m_6425_:(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/material/FluidState;
+      13: getstatic     #175                // Field net/minecraft/tags/FluidTags.f_13131_:Lnet/minecraft/tags/TagKey;
+      16: invokevirtual #180                // Method net/minecraft/world/level/material/FluidState.m_205070_:(Lnet/minecraft/tags/TagKey;)Z
+      19: ifeq          120
+      22: aload_0
+      23: aload_1
+      24: invokevirtual #97                 // Method net/minecraft/core/BlockPos.m_7495_:()Lnet/minecraft/core/BlockPos;
+      27: invokevirtual #170                // Method net/minecraft/server/level/ServerLevel.m_6425_:(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/material/FluidState;
+      30: getstatic     #175                // Field net/minecraft/tags/FluidTags.f_13131_:Lnet/minecraft/tags/TagKey;
+      33: invokevirtual #180                // Method net/minecraft/world/level/material/FluidState.m_205070_:(Lnet/minecraft/tags/TagKey;)Z
+      36: ifne          120
+      39: aload_0
+      40: aload_1
+      41: invokevirtual #183                // Method net/minecraft/core/BlockPos.m_7494_:()Lnet/minecraft/core/BlockPos;
+      44: invokevirtual #170                // Method net/minecraft/server/level/ServerLevel.m_6425_:(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/material/FluidState;
+      47: getstatic     #175                // Field net/minecraft/tags/FluidTags.f_13131_:Lnet/minecraft/tags/TagKey;
+      50: invokevirtual #180                // Method net/minecraft/world/level/material/FluidState.m_205070_:(Lnet/minecraft/tags/TagKey;)Z
+      53: ifne          120
+      56: aload_0
+      57: aload_1
+      58: invokevirtual #101                // Method net/minecraft/server/level/ServerLevel.m_8055_:(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/block/state/BlockState;
+      61: aload_0
+      62: aload_1
+      63: invokevirtual #187                // Method net/minecraft/world/level/block/state/BlockState.m_60812_:(Lnet/minecraft/world/level/BlockGetter;Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/phys/shapes/VoxelShape;
+      66: invokevirtual #192                // Method net/minecraft/world/phys/shapes/VoxelShape.m_83281_:()Z
+      69: ifeq          120
+      72: aload_0
+      73: aload_1
+      74: invokevirtual #183                // Method net/minecraft/core/BlockPos.m_7494_:()Lnet/minecraft/core/BlockPos;
+      77: invokevirtual #101                // Method net/minecraft/server/level/ServerLevel.m_8055_:(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/block/state/BlockState;
+      80: aload_0
+      81: aload_1
+      82: invokevirtual #183                // Method net/minecraft/core/BlockPos.m_7494_:()Lnet/minecraft/core/BlockPos;
+      85: invokevirtual #187                // Method net/minecraft/world/level/block/state/BlockState.m_60812_:(Lnet/minecraft/world/level/BlockGetter;Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/phys/shapes/VoxelShape;
+      88: invokevirtual #192                // Method net/minecraft/world/phys/shapes/VoxelShape.m_83281_:()Z
+      91: ifeq          120
+      94: aload_0
+      95: aload_1
+      96: invokevirtual #97                 // Method net/minecraft/core/BlockPos.m_7495_:()Lnet/minecraft/core/BlockPos;
+      99: invokevirtual #101                // Method net/minecraft/server/level/ServerLevel.m_8055_:(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/block/state/BlockState;
+     102: aload_0
+     103: aload_1
+     104: invokevirtual #97                 // Method net/minecraft/core/BlockPos.m_7495_:()Lnet/minecraft/core/BlockPos;
+     107: getstatic     #196                // Field net/minecraft/core/Direction.UP:Lnet/minecraft/core/Direction;
+     110: invokevirtual #200                // Method net/minecraft/world/level/block/state/BlockState.m_60783_:(Lnet/minecraft/world/level/BlockGetter;Lnet/minecraft/core/BlockPos;Lnet/minecraft/core/Direction;)Z
+     113: ifeq          120
+     116: iconst_1
+     117: goto          121
+     120: iconst_0
+     121: ireturn
+
+  static {};
+    Code:
+       0: bipush        8
+       2: anewarray     #85                 // class "[I"
+       5: dup
+       6: iconst_0
+       7: iconst_2
+       8: newarray       int
+      10: dup
+      11: iconst_0
+      12: iconst_4
+      13: iastore
+      14: dup
+      15: iconst_1
+      16: iconst_0
+      17: iastore
+      18: aastore
+      19: dup
+      20: iconst_1
+      21: iconst_2
+      22: newarray       int
+      24: dup
+      25: iconst_0
+      26: bipush        -4
+      28: iastore
+      29: dup
+      30: iconst_1
+      31: iconst_0
+      32: iastore
+      33: aastore
+      34: dup
+      35: iconst_2
+      36: iconst_2
+      37: newarray       int
+      39: dup
+      40: iconst_0
+      41: iconst_0
+      42: iastore
+      43: dup
+      44: iconst_1
+      45: iconst_4
+      46: iastore
+      47: aastore
+      48: dup
+      49: iconst_3
+      50: iconst_2
+      51: newarray       int
+      53: dup
+      54: iconst_0
+      55: iconst_0
+      56: iastore
+      57: dup
+      58: iconst_1
+      59: bipush        -4
+      61: iastore
+      62: aastore
+      63: dup
+      64: iconst_4
+      65: iconst_2
+      66: newarray       int
+      68: dup
+      69: iconst_0
+      70: iconst_3
+      71: iastore
+      72: dup
+      73: iconst_1
+      74: iconst_3
+      75: iastore
+      76: aastore
+      77: dup
+      78: iconst_5
+      79: iconst_2
+      80: newarray       int
+      82: dup
+      83: iconst_0
+      84: bipush        -3
+      86: iastore
+      87: dup
+      88: iconst_1
+      89: iconst_3
+      90: iastore
+      91: aastore
+      92: dup
+      93: bipush        6
+      95: iconst_2
+      96: newarray       int
+      98: dup
+      99: iconst_0
+     100: iconst_3
+     101: iastore
+     102: dup
+     103: iconst_1
+     104: bipush        -3
+     106: iastore
+     107: aastore
+     108: dup
+     109: bipush        7
+     111: iconst_2
+     112: newarray       int
+     114: dup
+     115: iconst_0
+     116: bipush        -3
+     118: iastore
+     119: dup
+     120: iconst_1
+     121: bipush        -3
+     123: iastore
+     124: aastore
+     125: putstatic     #78                 // Field AROUND:[[I
+     128: return
+}

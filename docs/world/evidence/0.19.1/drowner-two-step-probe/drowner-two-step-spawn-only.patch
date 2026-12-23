@@ -1,0 +1,33 @@
+--- a/src/main/java/dev/riftstrata/world/wildlife/LongNightHabitat.java
++++ b/src/main/java/dev/riftstrata/world/wildlife/LongNightHabitat.java
+@@ -48,7 +48,29 @@
+         return paths >= 2 && lumber >= 1;
+     }
+     private static boolean shore(ServerLevel level, BlockPos pos) {
+-        return nearbyShallowWater(level, pos) != null;
++        // A shoreline creature may appear up to two horizontal steps from its habitat,
++        // but the extra step must be dry, supported and physically traversable.
++        // Attacks continue to use nearbyShallowWater, with its original one-step limit.
++        if (nearbyShallowWater(level,pos) != null) return true;
++        for (var first : net.minecraft.core.Direction.Plane.HORIZONTAL) {
++            BlockPos step = pos.relative(first);
++            if (!isDrySupportedShoreStep(level,step)) continue;
++            for (var second : net.minecraft.core.Direction.Plane.HORIZONTAL) {
++                if (second == first.getOpposite()) continue;
++                BlockPos water = step.relative(second);
++                if (isShallowWater(level,water) || isShallowWater(level,water.below())) return true;
++            }
++        }
++        return false;
++    }
++
++    private static boolean isDrySupportedShoreStep(ServerLevel level, BlockPos pos) {
++        return level.hasChunkAt(pos)
++            && level.getFluidState(pos).isEmpty()
++            && level.getFluidState(pos.above()).isEmpty()
++            && level.getBlockState(pos).getCollisionShape(level,pos).isEmpty()
++            && level.getBlockState(pos.above()).getCollisionShape(level,pos.above()).isEmpty()
++            && level.getBlockState(pos.below()).isFaceSturdy(level,pos.below(),net.minecraft.core.Direction.UP);
+     }
+ 
+     /** At most nine same-column or adjoining loaded samples; never request a chunk. */
