@@ -1,0 +1,342 @@
+{
+  "seed": 12001,
+  "route": [
+    {
+      "waypoint": [
+        -229,
+        32,
+        -27
+      ],
+      "solid": "minecraft:netherrack"
+    },
+    {
+      "waypoint": [
+        -230,
+        32,
+        -27
+      ],
+      "solid": "minecraft:netherrack"
+    },
+    {
+      "waypoint": [
+        -231,
+        32,
+        -27
+      ],
+      "solid": "minecraft:netherrack"
+    },
+    {
+      "waypoint": [
+        -232,
+        32,
+        -27
+      ],
+      "solid": "minecraft:netherrack"
+    },
+    {
+      "waypoint": [
+        -233,
+        32,
+        -27
+      ],
+      "solid": "minecraft:netherrack"
+    },
+    {
+      "waypoint": [
+        -234,
+        32,
+        -27
+      ],
+      "solid": "minecraft:netherrack"
+    },
+    {
+      "waypoint": [
+        -234,
+        32,
+        -28
+      ],
+      "solid": "minecraft:netherrack"
+    },
+    {
+      "waypoint": [
+        -234,
+        32,
+        -29
+      ],
+      "solid": "minecraft:magma_block"
+    },
+    {
+      "waypoint": [
+        -235,
+        32,
+        -29
+      ],
+      "solid": "minecraft:magma_block"
+    },
+    {
+      "waypoint": [
+        -235,
+        32,
+        -30
+      ],
+      "solid": "minecraft:magma_block"
+    },
+    {
+      "waypoint": [
+        -235,
+        32,
+        -31
+      ],
+      "solid": "minecraft:magma_block"
+    },
+    {
+      "waypoint": [
+        -236,
+        32,
+        -31
+      ],
+      "solid": "minecraft:magma_block"
+    },
+    {
+      "waypoint": [
+        -237,
+        32,
+        -31
+      ],
+      "solid": "minecraft:magma_block"
+    },
+    {
+      "waypoint": [
+        -238,
+        32,
+        -31
+      ],
+      "solid": "minecraft:magma_block"
+    },
+    {
+      "waypoint": [
+        -239,
+        32,
+        -31
+      ],
+      "solid": "minecraft:magma_block"
+    },
+    {
+      "waypoint": [
+        -240,
+        32,
+        -31
+      ],
+      "solid": "minecraft:blackstone"
+    },
+    {
+      "waypoint": [
+        -240,
+        32,
+        -30
+      ],
+      "solid": "minecraft:blackstone"
+    },
+    {
+      "waypoint": [
+        -241,
+        32,
+        -30
+      ],
+      "solid": "minecraft:blackstone"
+    },
+    {
+      "waypoint": [
+        -242,
+        33,
+        -30
+      ],
+      "solid": "minecraft:blackstone"
+    },
+    {
+      "waypoint": [
+        -243,
+        34,
+        -30
+      ],
+      "solid": "minecraft:netherrack"
+    },
+    {
+      "waypoint": [
+        -244,
+        35,
+        -30
+      ],
+      "solid": "minecraft:netherrack"
+    },
+    {
+      "waypoint": [
+        -245,
+        35,
+        -30
+      ],
+      "solid": "minecraft:netherrack"
+    },
+    {
+      "waypoint": [
+        -246,
+        35,
+        -30
+      ],
+      "solid": "minecraft:netherrack"
+    },
+    {
+      "waypoint": [
+        -247,
+        36,
+        -30
+      ],
+      "solid": "minecraft:netherrack"
+    },
+    {
+      "waypoint": [
+        -248,
+        36,
+        -30
+      ],
+      "solid": "minecraft:netherrack"
+    },
+    {
+      "waypoint": [
+        -249,
+        36,
+        -30
+      ],
+      "solid": "minecraft:netherrack"
+    },
+    {
+      "waypoint": [
+        -250,
+        37,
+        -30
+      ],
+      "solid": "minecraft:netherrack"
+    },
+    {
+      "waypoint": [
+        -251,
+        37,
+        -30
+      ],
+      "solid": "minecraft:netherrack"
+    },
+    {
+      "waypoint": [
+        -252,
+        38,
+        -30
+      ],
+      "solid": "minecraft:netherrack"
+    },
+    {
+      "waypoint": [
+        -253,
+        38,
+        -30
+      ],
+      "solid": "minecraft:netherrack"
+    },
+    {
+      "waypoint": [
+        -254,
+        38,
+        -30
+      ],
+      "solid": "minecraft:netherrack"
+    },
+    {
+      "waypoint": [
+        -255,
+        39,
+        -30
+      ],
+      "solid": "minecraft:netherrack"
+    },
+    {
+      "waypoint": [
+        -256,
+        39,
+        -30
+      ],
+      "solid": "minecraft:netherrack"
+    },
+    {
+      "waypoint": [
+        -257,
+        40,
+        -30
+      ],
+      "solid": "minecraft:netherrack"
+    },
+    {
+      "waypoint": [
+        -258,
+        40,
+        -30
+      ],
+      "solid": "minecraft:netherrack"
+    },
+    {
+      "waypoint": [
+        -259,
+        40,
+        -30
+      ],
+      "solid": "minecraft:netherrack"
+    },
+    {
+      "waypoint": [
+        -260,
+        41,
+        -30
+      ],
+      "solid": "minecraft:netherrack"
+    },
+    {
+      "waypoint": [
+        -261,
+        41,
+        -30
+      ],
+      "solid": "minecraft:netherrack"
+    },
+    {
+      "waypoint": [
+        -262,
+        42,
+        -30
+      ],
+      "solid": "minecraft:netherrack"
+    },
+    {
+      "waypoint": [
+        -263,
+        43,
+        -30
+      ],
+      "solid": "minecraft:netherrack"
+    },
+    {
+      "waypoint": [
+        -264,
+        43,
+        -30
+      ],
+      "solid": "minecraft:netherrack"
+    },
+    {
+      "waypoint": [
+        -265,
+        44,
+        -30
+      ],
+      "solid": "minecraft:netherrack"
+    }
+  ],
+  "note": "FULL exact cold donor; candidate route geometry only. No player movement proven."
+}

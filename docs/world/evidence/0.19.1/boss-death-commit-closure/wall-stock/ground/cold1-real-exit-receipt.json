@@ -1,0 +1,60 @@
+{
+  "javaExit0": true,
+  "eof": true,
+  "savedFourDimensions": true,
+  "rootResult": "partial accepted outbound; actual HOLD after the first reverse descent",
+  "prod_sha": "478aa3c0695637aab07b146824f2432bc8c9b3db0d3154571e263b29c93210dd",
+  "observer_sha": "874f66b0dd2d8769eb6c29ae1ed8d8fda2da24f8aad69ab54f737f93d063a77a",
+  "rawSha256": "4dbe84c6e0f495314732b81f39cdc9ba336da7b69aff27fc19bb180ba72a180c",
+  "seed": 12001,
+  "initial_native_entity": {
+    "id": "04876a2a-4638-4c94-88c4-f290ce1abf86",
+    "originalOwner": "79797900-0000-4000-8000-000000000079",
+    "HP": 220,
+    "heading": "south"
+  },
+  "observedActualMovementPackets": 260,
+  "nativeManagement": {
+    "retreat_blocked_ticks": 35,
+    "retreat_absent_ticks": 90,
+    "disposed_at_tick": 422,
+    "actual_remove_reason": "DISCARDED",
+    "after_saved_active_record": null
+  },
+  "actualPersonalSyntheticState": {
+    "actor": "79797900-0000-4000-8000-000000000079",
+    "Health": 20.0,
+    "Pos": [
+      -264.5,
+      44.03,
+      -29.5
+    ],
+    "savedPowder": 7
+  },
+  "worldTime": 9957,
+  "nextNativeCooldown": 12355,
+  "sealed_sha256": {
+    "level.dat": "b13187608f1bfa013adcea9619d8ce05f86fb757f85b1f6cb7c109b447dac22f",
+    "playerdata/79797900-0000-4000-8000-000000000079.dat": "e0709a40b61fd5378e2b2f6b1f90e922147588ed97ae34294f410a563aef2aab",
+    "DIM-1/data/wall_of_flesh.dat": "9d535c98844610b547e5171415ecfb9a66fd64febd4b3769610ac84ed556f7c5",
+    "DIM-1/entities/r.-1.-1.mca": "212691a16bd8a7e8d6aefd9d583de882a28ab8cce56e71314dba516e78934383",
+    "DIM-1/entities/r.-1.0.mca": "5233a045370492fc6123ec24d077b4ea244664f133003becf36c3e2f4cfa34cd"
+  },
+  "first_reverse_step_actual_substrate": {
+    "higher_old_netherrack": [
+      -265,
+      43,
+      -30
+    ],
+    "new_lower_floor_netherrack": [
+      -264,
+      42,
+      -30
+    ],
+    "destination_empty_two_level_feet": [
+      -264,
+      43,
+      -30
+    ]
+  }
+}
