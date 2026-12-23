@@ -1,0 +1,9 @@
+{
+  "base": "117b5eeb34689d492e7f57b8396a5c366e93b054daf5484b5d23a917dc12f372",
+  "candidate": "1e67b28c22f9554129829ce56aae5d5f78b19b84cac4c3242f64f03dd6a7b536",
+  "observer": "c7628d6abd4fe0ab6f996a0fc98b95cf5439dc6bdba1924d5d8d6d407d2e2b8b",
+  "changes": [
+    "dev/riftstrata/world/echoes/TidalEcho.class"
+  ],
+  "patch": "2fccbd906aafa4a43cecd2e942ad994d779ed0fd73e8a27ad6947b01a1dda93f"
+}

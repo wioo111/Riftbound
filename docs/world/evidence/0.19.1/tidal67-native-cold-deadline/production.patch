@@ -1,0 +1,17 @@
+--- a/src/main/java/dev/riftstrata/world/echoes/TidalEcho.java
++++ b/src/main/java/dev/riftstrata/world/echoes/TidalEcho.java
+@@ -88,9 +88,11 @@
+                 }
+                 boolean validFrame = chunk.getBlockState(pos).is(Blocks.CONDUIT) && frame(gapChunk.getBlockState(gap));
+                 var conduit = validFrame && chunk.getBlockEntity(pos) instanceof ConduitBlockEntity be ? be : null;
+-                var core = !validFrame || (conduit == null && period.active())
+-                    ? TidalEchoClock.Core.ABSENT
+-                    : conduit != null && conduit.isActive() ? TidalEchoClock.Core.ACTIVE : TidalEchoClock.Core.INACTIVE;
++                var core = !validFrame ? TidalEchoClock.Core.ABSENT
++                    : conduit != null && conduit.isActive() ? TidalEchoClock.Core.ACTIVE
++                    // An inactive persisted conduit has not necessarily ticked yet, even if its chunk is FULL.
++                    : period.active() && !level.isPositionEntityTicking(pos) ? TidalEchoClock.Core.UNLOADED
++                    : conduit == null && period.active() ? TidalEchoClock.Core.ABSENT : TidalEchoClock.Core.INACTIVE;
+                 long prior = period.inactiveCore() != null && period.inactiveCore().get() == conduit
+                     ? period.inactiveSince() : TidalEchoClock.UNOBSERVED;
+                 long inactiveSince = TidalEchoClock.observeInactive(now, period.active(), core, prior);

@@ -1,0 +1,19 @@
+{
+  "base": "qa-integrated-20261223/offline-0f85153e-full/riftstrata-0.19.1-candidate-complete.jar",
+  "base_sha": "117b5eeb34689d492e7f57b8396a5c366e93b054daf5484b5d23a917dc12f372",
+  "parent_a": "0a8a6c0b003cc45023a2745eccf3b8085cfa247bab735d641da30bc3e1dcf729",
+  "source": "b81c214fc2bb1b08c5c3188b7c630a56ed444b197b34d65af5df00c68abc37f9",
+  "identical_entries": {
+    "dev/riftstrata/world/abyss/SchoolingCurrent.class": "3764e194363459347152d40ed8bd721588113eb54195c1b036fc57fb6f4e2a70",
+    "dev/riftstrata/world/echoes/LoadedTemplateAnchor.class": "ab19b0b9b99d29b7c8cb9a2472294aab673965ffa37a318b66002e135d14dcb9",
+    "dev/riftstrata/world/echoes/TidalEcho$Data.class": "602627c0011cf0d864889715333a2fa632b60fb50dac3bdb7b2635fc7c8f81b7",
+    "dev/riftstrata/world/echoes/TidalEcho$NaturalSite.class": "ee87750627b0478e11437b669096714b61b5ff1511c4d3d7b99032214603c537",
+    "dev/riftstrata/world/echoes/TidalEcho$Period.class": "b9294c7a4d7620ea0f22f8d62794e5ca7284fd60506c8a48864ae44454af50bb",
+    "dev/riftstrata/world/echoes/TidalEcho.class": "9a8f47045664d9b455c3afea46620fa86490119dcfc8436d605ce863993f6cbd",
+    "dev/riftstrata/world/echoes/TidalEchoClock$1.class": "1224e36102c65a7eb10e3d57eeb1ec00895513b2239e8b5ada79269b75d46973",
+    "dev/riftstrata/world/echoes/TidalEchoClock$Core.class": "418e5dd865991b9d28b6bfe6b3946b55186e8e3d189df6875148e674f47e0dcf",
+    "dev/riftstrata/world/echoes/TidalEchoClock$Effect.class": "348e192cf18819d0cf24f29313f6be0a11e8092049b28191203f9f6f87a4a62a",
+    "dev/riftstrata/world/echoes/TidalEchoClock$Step.class": "de287de7e3a886ce426477229732541e43c7a7e7841281b3304aef36ed5c6c2e",
+    "dev/riftstrata/world/echoes/TidalEchoClock.class": "d002f76e4b4e3bfd1053665e870142fe8c56a05664d1cdfd27dac596e16789e4"
+  }
+}
