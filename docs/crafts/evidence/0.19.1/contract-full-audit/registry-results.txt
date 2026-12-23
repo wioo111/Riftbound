@@ -1,0 +1,3 @@
+all recipe unique item inputs 112 outputs 86 missing []
+mod inputs no recipe output or direct loot table ['riftstrata:fallen_star', 'riftstrata:raw_crab', 'riftstrata:raw_eel', 'riftstrata:raw_shark', 'riftstrata:raw_venison', 'riftstrata:rock_shell_fragment', 'riftstrata:rusted_iron_parts', 'riftstrata:scrap_copper_parts']
+base potion IDs present True

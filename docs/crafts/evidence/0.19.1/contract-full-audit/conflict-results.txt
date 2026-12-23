@@ -1,0 +1,2 @@
+actual shipped registry recipes 108 all actual data recipes 1282 finite examined pairs 41840
+overlaps 0 stonecutting intentionally multiple choices, excluded

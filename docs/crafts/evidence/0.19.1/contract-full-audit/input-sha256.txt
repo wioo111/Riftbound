@@ -1,0 +1,4 @@
+a0eb564ab5e5f2636f559e4c88e92bb7cf9761ab69c702d05767c543a42cf2e4  qa-repo/artifacts/riftstrata-0.19.1-complete.jar
+16c690f52a92ef272f3e3a5a841cbb24dadff19da5a895885b9520c5a108be38  qa-common/forge-server/libraries/net/minecraft/server/1.20.1-20230612.114412/server-1.20.1-20230612.114412-extra.jar
+729f188c185e1915b4f70c80676ebdd9b4f24c5de6acc2dede21dd0136cbc287  qa-common/forge-server/libraries/net/minecraftforge/forge/1.20.1-47.3.0/forge-1.20.1-47.3.0-server.jar
+37bd7c0d665a96eb5cc151494432b5a7ff63508d367dc7887662201bb21b596e  close-crafts/brush/run-natural-winning-ice-v2-735/CloseBrushSynthetic/level.dat
