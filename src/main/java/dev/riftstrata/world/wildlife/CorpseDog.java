@@ -11,6 +11,8 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.goal.Goal;
+import net.minecraft.world.entity.ai.navigation.GroundPathNavigation;
+import net.minecraft.world.entity.ai.navigation.PathNavigation;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
@@ -31,6 +33,27 @@ public final class CorpseDog extends WildMonster {
     @Override public net.minecraft.world.entity.MobType getMobType() { return net.minecraft.world.entity.MobType.UNDEAD; }
     static AttributeSupplier.Builder attributes() { return basic(14, .29, 3, 10); }
     @Override protected void registerGoals() { commonGoals(true); visibleTargets(); addMelee(); }
+    @Override protected PathNavigation createNavigation(Level level) {
+        return new GroundPathNavigation(this, level) {
+            @Override protected void followThePath() {
+                var route = getPath();
+                int index = route == null ? -1 : route.getNextNodeIndex();
+                super.followThePath();
+                // Forge 1.20.1 uses a fractional width offset to judge waypoint arrival,
+                // while vanilla MoveControl targets the integer-rounded entity center.
+                // For this 0.91F-wide mob the former can miss by float rounding even
+                // when the original movement controller has reached the exact center.
+                // Let normal navigation (including stuck detection) run first. Correct
+                // only an unchanged, genuinely reached waypoint in its native dead zone.
+                if (route == null || getPath() != route || route.isDone()
+                        || route.getNextNodeIndex() != index || !CorpseDog.this.onGround()) return;
+                Vec3 waypoint = route.getNextEntityPos(CorpseDog.this);
+                if (CorpseDog.this.position().distanceToSqr(waypoint) > 1.0e-6
+                        || !level.noCollision(CorpseDog.this, CorpseDog.this.getBoundingBox())) return;
+                route.advance(); // At the final node this is vanilla Path.isDone().
+            }
+        };
+    }
     @Override public void updateDynamicGameEventListener(BiConsumer<DynamicGameEventListener<?>, ServerLevel> change) {
         if (ears != null && level() instanceof ServerLevel server) change.accept(ears, server);
     }
