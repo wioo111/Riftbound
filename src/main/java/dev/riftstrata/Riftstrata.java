@@ -183,6 +183,7 @@ public final class Riftstrata {
         dev.riftstrata.wyrm.WyrmContent.register(bus);
         dev.riftstrata.moon.MoonContent.register(bus);
         dev.riftstrata.world.ancient.AncientWaystationStructure.register(bus);
+        dev.riftstrata.world.ancient.AncientWatchtowerStructure.register(bus);
         dev.riftstrata.world.ancient.AncientMobContent.register(bus);
         dev.riftstrata.world.CorruptionSeal.register(bus);
         dev.riftstrata.world.CrimsonLairCue.register();
