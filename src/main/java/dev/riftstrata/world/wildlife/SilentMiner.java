@@ -1,6 +1,17 @@
 package dev.riftstrata.world.wildlife;
 
 import java.util.EnumSet;
+import java.util.Optional;
+import dev.riftstrata.world.underground.CragBurrower;
+import net.minecraft.core.Direction;
+import net.minecraft.core.particles.BlockParticleOption;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.world.level.ClipContext;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.HitResult;
 import java.util.function.BiConsumer;
 import dev.riftstrata.world.stealth.InvestigateSoundGoal;
 import dev.riftstrata.world.stealth.SoundMemory;
@@ -27,6 +38,11 @@ public final class SilentMiner extends WildMonster {
     private int visibleTarget = Integer.MIN_VALUE;
     private Vec3 lastVisiblePosition;
     private BlockPos pursuitOrigin;
+    private BlockPos workStand, activeWall;
+    private Direction workFacing;
+    private Vec3 vibration;
+    private long disturbedUntil;
+    private int nextProbe;
     private static final net.minecraft.network.syncher.EntityDataAccessor<Boolean> DIGGING =
             net.minecraft.network.syncher.SynchedEntityData.defineId(SilentMiner.class,
                     net.minecraft.network.syncher.EntityDataSerializers.BOOLEAN);
@@ -37,6 +53,57 @@ public final class SilentMiner extends WildMonster {
 
     @Override protected void defineSynchedData() { super.defineSynchedData(); entityData.define(DIGGING, false); }
     boolean digging() { return entityData.get(DIGGING); }
+
+    /** The first-trail cue may describe only a genuine loaded working wall, never replay a pick sound. */
+    public Optional<BlockPos> workingWall(){
+        return !level().isClientSide && digging() && activeWall!=null && wallReachable(activeWall,workFacing)
+                ?Optional.of(activeWall):Optional.empty();
+    }
+
+    private boolean solidBarren(BlockPos pos,Direction side){
+        if(!(level() instanceof ServerLevel server)||!server.hasChunkAt(pos))return false;
+        BlockState rock=server.getBlockState(pos);
+        return (rock.is(BlockTags.BASE_STONE_OVERWORLD)||rock.is(Blocks.COBBLESTONE)||rock.is(Blocks.COBBLED_DEEPSLATE)
+                ||rock.is(Blocks.STONE_BRICKS)||rock.is(Blocks.CRACKED_STONE_BRICKS)||rock.is(Blocks.MOSSY_STONE_BRICKS)
+                ||rock.is(Blocks.DEEPSLATE_BRICKS)||rock.is(Blocks.CRACKED_DEEPSLATE_BRICKS))
+                && rock.isFaceSturdy(server,pos,side);
+    }
+
+    private Vec3 impactPoint(BlockPos wall,Direction facing){
+        return Vec3.atCenterOf(wall).subtract(Vec3.atLowerCornerOf(facing.getNormal()).scale(.501));
+    }
+
+    private boolean wallReachable(BlockPos wall,Direction facing){
+        if(wall==null||facing==null||!solidBarren(wall,facing.getOpposite()))return false;
+        Vec3 impact=impactPoint(wall,facing);
+        double distance=impact.subtract(position()).horizontalDistanceSqr();
+        if(getEyePosition().distanceToSqr(impact)>3.25 || distance<.10 || distance>.64)return false;
+        BlockHitResult hit=level().clip(new ClipContext(getEyePosition(),
+                Vec3.atCenterOf(wall),ClipContext.Block.COLLIDER,ClipContext.Fluid.NONE,this));
+        return hit.getType()==HitResult.Type.BLOCK&&hit.getBlockPos().equals(wall)&&hit.getDirection()==facing.getOpposite();
+    }
+
+    private boolean chooseWall(){
+        for(Direction facing:Direction.Plane.HORIZONTAL){
+            BlockPos wall=blockPosition().relative(facing).above();
+            if(wallReachable(wall,facing)){
+                workStand=blockPosition();activeWall=wall;workFacing=facing;return true;
+            }
+        }
+        return false;
+    }
+
+    private Player nearbyObserver(){
+        return level().getNearestPlayer(getX(),getY(),getZ(),5,
+                e->e instanceof Player p&&validPlayer(p)&&hasLineOfSight(p));
+    }
+
+    private void holdFacing(){
+        if(workFacing==null)return;
+        Vec3 toward=impactPoint(activeWall,workFacing).subtract(position());
+        float yaw=(float)Math.toDegrees(Math.atan2(toward.z,toward.x))-90;
+        setYRot(yaw);setYBodyRot(yaw);setYHeadRot(yaw);
+    }
     @Override RawAnimation resting() { return digging() ? DIG : WAIT; }
 
     @Override public void updateDynamicGameEventListener(BiConsumer<DynamicGameEventListener<?>, ServerLevel> change) {
@@ -64,6 +131,15 @@ public final class SilentMiner extends WildMonster {
     @Override protected void customServerAiStep() {
         super.customServerAiStep();
         if ((tickCount + getId()) % 5 != 0) return;
+        if(level() instanceof ServerLevel server && (tickCount+getId())%10==0){
+            vibration=null;
+            for(CragBurrower bug:server.getEntitiesOfClass(CragBurrower.class,getBoundingBox().inflate(8,4,8),LivingEntity::isAlive)){
+                Optional<Vec3> source=bug.diggingSignal();
+                if(source.isPresent()&&source.get().distanceToSqr(position())<=64){
+                    vibration=source.get();disturbedUntil=server.getGameTime()+20;break;
+                }
+            }
+        }
         LivingEntity target = getTarget();
         if (target != null) {
             if (!target.isAlive() || distanceToSqr(target) > 100 || !hasLineOfSight(target)) {
@@ -104,12 +180,86 @@ public final class SilentMiner extends WildMonster {
     }
 
     private final class MiningGoal extends Goal {
-        private int swing;
-        MiningGoal() { setFlags(EnumSet.of(Flag.MOVE)); }
-        @Override public boolean canUse() { return getTarget() == null && onGround(); }
+        private long started;
+        private boolean returning;
+        MiningGoal() { setFlags(EnumSet.of(Flag.MOVE,Flag.LOOK)); }
+        private boolean calm(){return getTarget()==null&&onGround()&&!isInWaterOrBubble()
+                && hurtTime==0&&level().getGameTime()>=disturbedUntil&&nearbyObserver()==null;}
+        @Override public boolean canUse() {
+            if(tickCount<nextProbe||!calm())return false;
+            nextProbe=tickCount+14;
+            if(workStand!=null&&workFacing!=null && workStand.distSqr(blockPosition())>1.5
+                    && workStand.distSqr(blockPosition())<=64 && level().hasChunkAt(workStand)
+                    && solidBarren(workStand.relative(workFacing).above(),workFacing.getOpposite())){
+                returning=true;return true;
+            }
+            returning=false;
+            if(chooseWall())return true;
+            // Only inspect a cardinal six-block local ray around the current mine floor.
+            BlockPos feet=blockPosition();
+            for(int step=1;step<=6;step++)for(Direction facing:Direction.Plane.HORIZONTAL){
+                BlockPos stand=feet.relative(facing,step),wall=stand.relative(facing).above();
+                if(!level().hasChunkAt(stand)||!level().getBlockState(stand).isAir()
+                        ||!level().getBlockState(stand.above()).isAir()
+                        ||!level().getBlockState(stand.below()).isFaceSturdy(level(),stand.below(),Direction.UP)
+                        ||!solidBarren(wall,facing.getOpposite()))continue;
+                var route=getNavigation().createPath(stand,0);
+                if(route==null||!route.canReach())continue;
+                workStand=stand;workFacing=facing;returning=true;return true;
+            }
+            nextProbe=tickCount+80;return false;
+        }
+        @Override public boolean canContinueToUse(){
+            return calm()&&(returning?workStand!=null&&!getNavigation().isDone()
+                    :digging()&&wallReachable(activeWall,workFacing));
+        }
         @Override public boolean requiresUpdateEveryTick() { return true; }
-        @Override public void start() { swing = 12; entityData.set(DIGGING, true); }
-        @Override public void tick() { if (--swing <= 0) { cue("action", .48F); swing = 28; } }
-        @Override public void stop() { entityData.set(DIGGING, false); }
+        @Override public void start() {
+            if(returning){
+                getNavigation().moveTo(workStand.getX()+.5,workStand.getY(),workStand.getZ()+.5,.72);
+                return;
+            }
+            getNavigation().stop();holdFacing();started=level().getGameTime();
+            entityData.set(DIGGING,true);
+        }
+        @Override public void tick() {
+            if(returning)return;
+            if(!calm() || !wallReachable(activeWall,workFacing)){
+                stop();return;
+            }
+            holdFacing();
+            if((level().getGameTime()-started)%28!=12 || !(level() instanceof ServerLevel server))return;
+            Vec3 point=impactPoint(activeWall,workFacing);
+            // Only one real accepted contact creates the spatial sound and short ash/stone particles.
+            server.playSound(null,point.x,point.y,point.z,creatureSound("action"),getSoundSource(),.48F,.93F+getRandom().nextFloat()*.14F);
+            server.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK,server.getBlockState(activeWall)),
+                    point.x,point.y,point.z,3,.055,.1,.055,.015);
+            server.sendParticles(ParticleTypes.ASH,point.x,point.y-.12,point.z,1,.02,.035,.02,.001);
+        }
+        @Override public void stop() {
+            entityData.set(DIGGING,false);activeWall=null;
+            if(returning)getNavigation().stop();
+            returning=false;
+            Player p=nearbyObserver();
+            if(p!=null)getLookControl().setLookAt(p,35,30);
+            else if(vibration!=null)getLookControl().setLookAt(vibration.x,vibration.y,vibration.z,35,25);
+        }
+    }
+
+    @Override public void registerControllers(software.bernie.geckolib.core.animation.AnimatableManager.ControllerRegistrar c){
+        var controller=new software.bernie.geckolib.core.animation.AnimationController<WildMonster>(this,"body",3,state->{
+            RawAnimation death=deathAnimation();
+            if(death!=null){state.getController().transitionLength(0);return state.setAndContinue(death);}
+            if(digging()){
+                state.getController().transitionLength(0);
+                return state.setAndContinue(DIG);
+            }
+            state.getController().transitionLength(3);
+            if(state.getController().isPlayingTriggeredAnimation())return software.bernie.geckolib.core.object.PlayState.CONTINUE;
+            return state.setAndContinue(movementAnimation(state.isMoving()));
+        }).receiveTriggeredAnimations();
+        for(String name:new String[]{"attack","hurt","listen","action"})
+            controller.triggerableAnim(name,RawAnimation.begin().thenPlay(name));
+        c.add(controller);
     }
 }
