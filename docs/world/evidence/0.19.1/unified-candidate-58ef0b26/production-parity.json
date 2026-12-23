@@ -1,0 +1,73 @@
+{
+  "complete_sha256": "07a71bb5f3f1050e5a4b13d45b7ff35d4d509ad5ee8cc9c5f0f6d177459e8b56",
+  "crc": "PASS",
+  "no_private_observer": true,
+  "proven_member_byte_parity": [
+    {
+      "member": "data/riftstrata/structures/world/corruption/mouth_1.nbt",
+      "sha256": "6b045d361da2f5ec45d40f292458c9e4a9c81a8edd60c2d2070f2b518ccacb41",
+      "proven_candidate_sha256": "9f28d24e7b56edd64660b21bb96828ec485b138ea164f0614c273fb5dfa98fc2"
+    },
+    {
+      "member": "data/riftstrata/structures/world/corruption/mouth_2.nbt",
+      "sha256": "38254c30ff06de6e3cdae118775864381d63b85ee89ad7e4998f17b7c334109b",
+      "proven_candidate_sha256": "9f28d24e7b56edd64660b21bb96828ec485b138ea164f0614c273fb5dfa98fc2"
+    },
+    {
+      "member": "data/riftstrata/structures/world/corruption/mouth_3.nbt",
+      "sha256": "eae50006483f50b587aaccc469f2bebc37d291f82a6b07fbcc1f019733ef37e8",
+      "proven_candidate_sha256": "9f28d24e7b56edd64660b21bb96828ec485b138ea164f0614c273fb5dfa98fc2"
+    },
+    {
+      "member": "data/riftstrata/structures/world/corruption/mouth_4.nbt",
+      "sha256": "713cd2cfa9e1a594d53f6116d668312ed58d5e22ead34d44a2d523bce11c2a49",
+      "proven_candidate_sha256": "9f28d24e7b56edd64660b21bb96828ec485b138ea164f0614c273fb5dfa98fc2"
+    },
+    {
+      "member": "data/riftstrata/structures/world/corruption/mouth_5.nbt",
+      "sha256": "785a2436b0482848135132306638362f2ed0e3aeec8aceedb0aaa6d4469d024b",
+      "proven_candidate_sha256": "9f28d24e7b56edd64660b21bb96828ec485b138ea164f0614c273fb5dfa98fc2"
+    },
+    {
+      "member": "data/riftstrata/structures/world/corruption/mouth_6.nbt",
+      "sha256": "347e486dcc96e42965bc86ab0127bb677e2065176b738e7e37aec89dda57a715",
+      "proven_candidate_sha256": "9f28d24e7b56edd64660b21bb96828ec485b138ea164f0614c273fb5dfa98fc2"
+    },
+    {
+      "member": "data/riftstrata/structures/world/corruption/mouth_7.nbt",
+      "sha256": "c90be96361363ea6328ba1259ca4cc7a1f80f65e780aaabb52a7df231b341eb5",
+      "proven_candidate_sha256": "9f28d24e7b56edd64660b21bb96828ec485b138ea164f0614c273fb5dfa98fc2"
+    },
+    {
+      "member": "data/riftstrata/structures/world/corruption/mouth_8.nbt",
+      "sha256": "e625ecb4f119f604c03e3a5458a25d4a4d06f7ae013776593e037ea9efd043df",
+      "proven_candidate_sha256": "9f28d24e7b56edd64660b21bb96828ec485b138ea164f0614c273fb5dfa98fc2"
+    },
+    {
+      "member": "dev/riftstrata/world/CrimsonNestStructure.class",
+      "sha256": "df5dc0c68b32d26ea08c7733653a1f019e0e5385e5de275db1518d17517a462f",
+      "proven_candidate_sha256": "9f28d24e7b56edd64660b21bb96828ec485b138ea164f0614c273fb5dfa98fc2"
+    },
+    {
+      "member": "dev/riftstrata/world/wildlife/CorpseDog$Carrion.class",
+      "sha256": "0b0d0c2b0aa85075f97b1854930b029faaa998d2dcb3846bb8abe2f80fe9d0a6",
+      "proven_candidate_sha256": "2c3671f959b45d382e1b76369df9aae1f1c470866762dfa642cb794e622ef37a"
+    },
+    {
+      "member": "dev/riftstrata/world/wildlife/CorpseDog.class",
+      "sha256": "c3a4d91ad9fb6498bb22175c1463407814ef80f5f903a946f55f07962b0d14bf",
+      "proven_candidate_sha256": "2c3671f959b45d382e1b76369df9aae1f1c470866762dfa642cb794e622ef37a"
+    },
+    {
+      "member": "dev/riftstrata/world/wildlife/CorpseDog$1.class",
+      "sha256": "aac6e562f963d65722bb24722db435bb27b0356b7db8898044c1be2c877e1cf6",
+      "proven_candidate_sha256": "2c3671f959b45d382e1b76369df9aae1f1c470866762dfa642cb794e622ef37a"
+    },
+    {
+      "member": "dev/riftstrata/encounter/BloodNightAmbience.class",
+      "sha256": "6f849d141c4cbc5af197d9eb31dc9381e067fb113331cbdc1a5c58f56dee4cac",
+      "proven_candidate_sha256": "2c0f8531485297a597d901e6bf9c579e285af3fe139b0e43cbd7df42935fa942"
+    }
+  ],
+  "release": false
+}
