@@ -8,3 +8,5 @@ Seed12001 natural site (-229,31,-27), planned (-229,32,-39), heading South, actu
 Cold third run uses the exact same actor and natural donor, waits true game time from 3825 to 6088, emits true warning, creates original full-health managed Boss and debits one. 12 normal bow releases produce credited actual kill UUID 9f33341c-4e22-4419-bd59-3d09063d94aa; native loot emitted three tears with UUID eeed16a6-d0cf-4da1-bfa5-73a84e061c57. Kill was over native lava at end of dry spot: item no longer on disk after bounded pickup attempt, actor remains 20HP with only one original tear, so no pickup claim. The original input is not overwritten.
 
 All arms saved four dimensions, EOF, exit0; a probe HOLD is distinct from process failure.
+
+Bridge attempts ground5 and ground6 both hit fixed low-memory safety after actor rejoined and before any placement or combat. Both saved four dimensions and exited cleanly. The bridge observer is compiled but actual placement remains unverified.
