@@ -45,7 +45,7 @@ public final class RiftLife {
             () -> EntityType.Builder.of(CourtGuard::new, MobCategory.MONSTER).sized(1.45F, 3.0F).clientTrackingRange(8)
                     .build("riftstrata:court_guard"));
 
-    public static void register(IEventBus bus) { TYPES.register(bus); WhaleSounds.register(bus); CourtGuardSounds.register(bus); ButterflySounds.register(bus); CourtAndDeerSounds.register(bus); }
+    public static void register(IEventBus bus) { TYPES.register(bus); WhaleSounds.register(bus); RockShellSounds.register(bus); CourtGuardSounds.register(bus); ButterflySounds.register(bus); CourtAndDeerSounds.register(bus); }
 
     @SubscribeEvent public static void attributes(EntityAttributeCreationEvent event) {
         event.put(FLOATING_WHALE.get(), FloatingWhale.attributes().build());

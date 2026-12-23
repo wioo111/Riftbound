@@ -36,6 +36,12 @@ public final class RiftResonance {
         if (status == FarRiftPortal.ResonanceFrame.DAMAGED) { clear(event); return false; }
         return status == FarRiftPortal.ResonanceFrame.REPAIRED;
     }
+    /** Exact gate identity for a real paired arrival; nearby gates cannot stand in for it. */
+    public static boolean activeGate(ServerLevel level, BlockPos gate) {
+        if (!Level.OVERWORLD.equals(level.dimension())) return false;
+        var event=EncounterSavedData.peek(level,KEY);
+        return event!=null && gate.equals(event.site) && active(level,event);
+    }
     public static int signalAt(ServerLevel level, BlockPos pos) {
         if (!Level.OVERWORLD.equals(level.dimension())) return 0;
         var event = EncounterSavedData.peek(level,KEY);

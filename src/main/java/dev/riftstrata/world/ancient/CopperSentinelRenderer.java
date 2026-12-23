@@ -37,7 +37,10 @@ public final class CopperSentinelRenderer extends GeoEntityRenderer<CopperSentin
         }
 
         @Override public ResourceLocation getModelResource(CopperSentinel entity) { return MODEL; }
-        @Override public ResourceLocation getTextureResource(CopperSentinel entity) { return TEXTURE; }
+        @Override public ResourceLocation getTextureResource(CopperSentinel entity) {
+            int variant=Math.floorMod(entity.getUUID().hashCode(),3);
+            return variant==0?TEXTURE:resource("textures/entity/copper_sentinel_worn"+variant+".png");
+        }
         @Override public ResourceLocation getAnimationResource(CopperSentinel entity) { return ANIMATION; }
     }
 }

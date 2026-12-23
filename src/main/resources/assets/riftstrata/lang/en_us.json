@@ -1453,5 +1453,15 @@
   "subtitles.riftstrata.rift.rift_hound.claw": "Rift hound claws",
   "subtitles.riftstrata.rift.rift_hound.bite": "Rift hound bites",
   "subtitles.riftstrata.rift.rift_hound.hurt": "Rift hound hurt",
-  "subtitles.riftstrata.rift.rift_hound.death": "Rift hound dies"
+  "subtitles.riftstrata.rift.rift_hound.death": "Rift hound dies",
+  "subtitles.riftstrata.rock_shell_scrape": "Stone plates scrape",
+  "subtitles.riftstrata.rock_shell_pebbles": "Pebbles tumble",
+  "subtitles.riftstrata.rock_shell_hurt": "Rock shell hurts",
+  "subtitles.riftstrata.rock_shell_death": "Carapace settles",
+  "subtitles.riftstrata.copper_sentinel.ratchet": "Copper ratchet clicks",
+  "subtitles.riftstrata.copper_sentinel.lock": "Copper eye locks",
+  "subtitles.riftstrata.copper_sentinel.step": "Heavy copper step",
+  "subtitles.riftstrata.copper_sentinel.strike": "Copper arm strikes",
+  "subtitles.riftstrata.copper_sentinel.hurt": "Copper shell rattles",
+  "subtitles.riftstrata.copper_sentinel.death": "Copper mechanism stalls"
 }

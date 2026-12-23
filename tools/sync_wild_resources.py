@@ -74,6 +74,14 @@ def butterfly_fragment(filename):
         else:result[key]=pair[0 if filename=="en_us.json" else 1]
     return result
 
+def rock_shell_fragment(filename):
+    result={}
+    for cue,pair in {"scrape":("Stone plates scrape","岩甲摩擦"),"pebbles":("Pebbles tumble","碎砾滚落"),"hurt":("Rock shell hurts","岩壳兽受伤"),"death":("Carapace settles","岩甲沉落")}.items():
+        sound=f"rock_shell_{cue}";key=f"subtitles.riftstrata.{sound}"
+        if filename=="sounds.json":result[sound]={"subtitle":key,"sounds":[f"riftstrata:entity/{sound}"]}
+        else:result[key]=pair[0 if filename=="en_us.json" else 1]
+    return result
+
 def main():
     locales = read_locales(ASSETS)
     protected = load(TOOLS / "contextual_copy.json")
@@ -93,6 +101,8 @@ def main():
             night_fragment(language + ".json"),
             whale_fragment(language + ".json"),
             butterfly_fragment(language + ".json"),
+            rock_shell_fragment(language + ".json"),
+            load(ROOT/"art/immersion/copper_sentinel"/(language + ".json")),
             load(ROOT / "art/immersion/lost_sentinel" / (language + ".json")),
             load(TOOLS / "immersion_star_deer_fragments" / (language + ".json")),
             load(TOOLS / "immersion_rift_hound_fragments" / (language + ".json")),
@@ -120,6 +130,8 @@ def main():
     append(sounds, night_fragment("sounds.json"), soundkeys)
     append(sounds, whale_fragment("sounds.json"), soundkeys)
     append(sounds, butterfly_fragment("sounds.json"), soundkeys)
+    append(sounds, rock_shell_fragment("sounds.json"), soundkeys)
+    append(sounds, load(ROOT/"art/immersion/copper_sentinel"/"sounds.json"), soundkeys)
     append(sounds, load(ROOT/"art/immersion/lost_sentinel"/"sounds.json"), soundkeys)
     append(sounds, load(TOOLS/"immersion_star_deer_fragments"/"sounds.json"), soundkeys)
     append(sounds, load(TOOLS/"immersion_rift_hound_fragments"/"sounds.json"), soundkeys)

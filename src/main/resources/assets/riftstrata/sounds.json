@@ -1135,5 +1135,65 @@
         "attenuation_distance": 14
       }
     ]
+  },
+  "rock_shell_scrape": {
+    "subtitle": "subtitles.riftstrata.rock_shell_scrape",
+    "sounds": [
+      "riftstrata:entity/rock_shell_scrape"
+    ]
+  },
+  "rock_shell_pebbles": {
+    "subtitle": "subtitles.riftstrata.rock_shell_pebbles",
+    "sounds": [
+      "riftstrata:entity/rock_shell_pebbles"
+    ]
+  },
+  "rock_shell_hurt": {
+    "subtitle": "subtitles.riftstrata.rock_shell_hurt",
+    "sounds": [
+      "riftstrata:entity/rock_shell_hurt"
+    ]
+  },
+  "rock_shell_death": {
+    "subtitle": "subtitles.riftstrata.rock_shell_death",
+    "sounds": [
+      "riftstrata:entity/rock_shell_death"
+    ]
+  },
+  "copper_sentinel.ratchet": {
+    "subtitle": "subtitles.riftstrata.copper_sentinel.ratchet",
+    "sounds": [
+      "riftstrata:entity/copper_sentinel/ratchet"
+    ]
+  },
+  "copper_sentinel.lock": {
+    "subtitle": "subtitles.riftstrata.copper_sentinel.lock",
+    "sounds": [
+      "riftstrata:entity/copper_sentinel/lock"
+    ]
+  },
+  "copper_sentinel.step": {
+    "subtitle": "subtitles.riftstrata.copper_sentinel.step",
+    "sounds": [
+      "riftstrata:entity/copper_sentinel/step"
+    ]
+  },
+  "copper_sentinel.strike": {
+    "subtitle": "subtitles.riftstrata.copper_sentinel.strike",
+    "sounds": [
+      "riftstrata:entity/copper_sentinel/strike"
+    ]
+  },
+  "copper_sentinel.hurt": {
+    "subtitle": "subtitles.riftstrata.copper_sentinel.hurt",
+    "sounds": [
+      "riftstrata:entity/copper_sentinel/hurt"
+    ]
+  },
+  "copper_sentinel.death": {
+    "subtitle": "subtitles.riftstrata.copper_sentinel.death",
+    "sounds": [
+      "riftstrata:entity/copper_sentinel/death"
+    ]
   }
 }

@@ -1,0 +1,21 @@
+{
+  "candidate": "683a60e2ad184743094a6fd6ec813624eb0c934c58ae467aa7fe9f373fb5746a",
+  "source": "8dc19e0fd60c300297036057fb1268168bf351663ed093f566361ff278ed731f",
+  "fresh_seed": 12001,
+  "native_done": true,
+  "exit": 0,
+  "eof": true,
+  "forced": false,
+  "dimensions": [
+    "minecraft:overworld",
+    "minecraft:the_end",
+    "minecraft:the_nether",
+    "riftstrata:far_rift"
+  ],
+  "errors": [
+    "[09:14:58] [Yggdrasil Key Fetcher/ERROR] [mojang/YggdrasilServicesKeyInfo]: Failed to request yggdrasil public key",
+    "com.mojang.authlib.exceptions.AuthenticationUnavailableException: Cannot contact authentication server",
+    "Caused by: java.net.UnknownHostException: api.minecraftservices.com"
+  ],
+  "raw_sha": "9fc312bfd9fcf7706560c161e5c192d88e44f89d5af915c90d4d1f882b2411f3"
+}

@@ -204,7 +204,7 @@ public final class LostSentinel extends Monster implements GeoEntity, CourtBellR
         Vec3 heading=Vec3.atBottomCenterOf(destination).subtract(position()).multiply(1,0,1);
         if (heading.lengthSqr()<1) return;
         for (CopperSentinel other:server.getEntitiesOfClass(CopperSentinel.class,getBoundingBox().inflate(2.5,1,2.5),
-                x->x.isAlive() && x.getTarget()==null && !x.getNavigation().isDone())) {
+                x->x.isAlive() && x.isPatrolling() && !x.getNavigation().isDone())) {
             Vec3 toward=other.position().subtract(position()).multiply(1,0,1);
             if (toward.lengthSqr()>6.25 || toward.lengthSqr()<.01 || !hasLineOfSight(other)
                     || heading.normalize().dot(toward.normalize())<.55

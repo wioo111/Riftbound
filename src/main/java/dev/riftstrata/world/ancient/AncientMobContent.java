@@ -25,6 +25,7 @@ public final class AncientMobContent {
 
     public static void register(IEventBus bus) {
         ENTITIES.register(bus);
+        AncientImmersionSounds.register(bus);
         bus.addListener(AncientMobContent::attributes);
     }
 

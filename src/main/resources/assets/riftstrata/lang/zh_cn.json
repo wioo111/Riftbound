@@ -1453,5 +1453,15 @@
   "subtitles.riftstrata.rift.rift_hound.claw": "猎犬爪响",
   "subtitles.riftstrata.rift.rift_hound.bite": "猎犬撕咬",
   "subtitles.riftstrata.rift.rift_hound.hurt": "猎犬受伤",
-  "subtitles.riftstrata.rift.rift_hound.death": "猎犬死亡"
+  "subtitles.riftstrata.rift.rift_hound.death": "猎犬死亡",
+  "subtitles.riftstrata.rock_shell_scrape": "岩甲摩擦",
+  "subtitles.riftstrata.rock_shell_pebbles": "碎砾滚落",
+  "subtitles.riftstrata.rock_shell_hurt": "岩壳兽受伤",
+  "subtitles.riftstrata.rock_shell_death": "岩甲沉落",
+  "subtitles.riftstrata.copper_sentinel.ratchet": "铜机棘轮转动",
+  "subtitles.riftstrata.copper_sentinel.lock": "铜眼锁定咔哒",
+  "subtitles.riftstrata.copper_sentinel.step": "铜靴踏响",
+  "subtitles.riftstrata.copper_sentinel.strike": "铜臂砸响",
+  "subtitles.riftstrata.copper_sentinel.hurt": "铜壳震响",
+  "subtitles.riftstrata.copper_sentinel.death": "铜机停摆"
 }

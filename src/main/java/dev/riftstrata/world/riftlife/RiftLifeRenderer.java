@@ -19,7 +19,7 @@ public final class RiftLifeRenderer {
 
     @SubscribeEvent public static void renderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerEntityRenderer(RiftLife.FLOATING_WHALE.get(), FloatingWhaleRenderer::new);
-        event.registerEntityRenderer(RiftLife.ROCK_SHELL.get(), ctx -> new Renderer<>(ctx, "rock_shell", .46F));
+        event.registerEntityRenderer(RiftLife.ROCK_SHELL.get(), RockShellRenderer::new);
         event.registerEntityRenderer(RiftLife.RIFT_HOUND.get(), ctx -> new Renderer<>(ctx, "rift_hound", .48F));
         event.registerEntityRenderer(RiftLife.VOID_EEL.get(), ctx -> new Renderer<>(ctx, "void_eel", .27F));
         event.registerEntityRenderer(RiftLife.LOST_SENTINEL.get(), ctx -> new Renderer<>(ctx, "lost_sentinel", .45F));
