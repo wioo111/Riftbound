@@ -1,0 +1,168 @@
+{
+  "blood_sac_crawler": {
+    "blood_sac_crawler.idle": {
+      "before_max_SAT_separation": 0.6960614130749994,
+      "after_max_SAT_separation": -0.2765899452363252,
+      "old_floor_min": -0.12310480070365348,
+      "new_floor_min": 0.0,
+      "old_height_max": 11.0,
+      "new_height_max": 11.0,
+      "max_original_contact_vertex_displacement": 0.0
+    },
+    "blood_sac_crawler.walk": {
+      "before_max_SAT_separation": 0.696061413075002,
+      "after_max_SAT_separation": -0.2765899452363243,
+      "old_floor_min": -1.3995623303580382,
+      "new_floor_min": -1.3995623303580382,
+      "old_height_max": 11.923064183399177,
+      "new_height_max": 11.923064183399177,
+      "max_original_contact_vertex_displacement": 0.0
+    },
+    "blood_sac_crawler.climb": {
+      "before_max_SAT_separation": 0.696061413075002,
+      "after_max_SAT_separation": -0.2765899452363243,
+      "old_floor_min": -4.476373245133633,
+      "new_floor_min": -4.476373245133633,
+      "old_height_max": 8.908894240935448,
+      "new_height_max": 8.908894240935448,
+      "max_original_contact_vertex_displacement": 0.0
+    },
+    "blood_sac_crawler.flee": {
+      "before_max_SAT_separation": 0.6960614130750002,
+      "after_max_SAT_separation": -0.2765899452363243,
+      "old_floor_min": -1.4208883601142142,
+      "new_floor_min": -1.4208883601142142,
+      "old_height_max": 11.923064183399177,
+      "new_height_max": 11.923064183399177,
+      "max_original_contact_vertex_displacement": 0.0
+    },
+    "blood_sac_crawler.tense": {
+      "before_max_SAT_separation": 0.6960614130750002,
+      "after_max_SAT_separation": -0.2765899452363252,
+      "old_floor_min": -1.4638021098442437,
+      "new_floor_min": -1.4638021098442437,
+      "old_height_max": 11.0,
+      "new_height_max": 11.0,
+      "max_original_contact_vertex_displacement": 0.0
+    },
+    "blood_sac_crawler.forage": {
+      "before_max_SAT_separation": 0.6960614130750002,
+      "after_max_SAT_separation": -0.2765899452363243,
+      "old_floor_min": -0.4161739351873157,
+      "new_floor_min": -0.4161739351873157,
+      "old_height_max": 11.0,
+      "new_height_max": 11.0,
+      "max_original_contact_vertex_displacement": 0.0
+    },
+    "blood_sac_crawler.hurt": {
+      "before_max_SAT_separation": 0.696061413075002,
+      "after_max_SAT_separation": -0.2765899452363243,
+      "old_floor_min": -4.835887094684181,
+      "new_floor_min": -4.835887094684181,
+      "old_height_max": 11.0,
+      "new_height_max": 11.0,
+      "max_original_contact_vertex_displacement": 0.0
+    },
+    "blood_sac_crawler.death": {
+      "before_max_SAT_separation": 0.696061413075002,
+      "after_max_SAT_separation": -0.2765899452363243,
+      "old_floor_min": -7.690783763226435,
+      "new_floor_min": -7.690783763226435,
+      "old_height_max": 11.69786859203869,
+      "new_height_max": 11.69786859203869,
+      "max_original_contact_vertex_displacement": 0.0
+    }
+  },
+  "corrosion_wing": {
+    "corrosion_wing.fly": {
+      "before_max_SAT_separation": 0.6580751451100845,
+      "after_max_SAT_separation": -0.17096242744495815,
+      "old_floor_min": -1.7019766342439873,
+      "new_floor_min": -1.7019766342439873,
+      "old_height_max": 11.470235798849833,
+      "new_height_max": 11.470235798849833,
+      "max_original_contact_vertex_displacement": 0.0
+    },
+    "corrosion_wing.warn_left": {
+      "before_max_SAT_separation": 0.6580751451100856,
+      "after_max_SAT_separation": -0.17096242744495627,
+      "old_floor_min": -0.06889761346775168,
+      "new_floor_min": -0.06889761346775168,
+      "old_height_max": 16.191649749850214,
+      "new_height_max": 16.191649749850214,
+      "max_original_contact_vertex_displacement": 0.0
+    },
+    "corrosion_wing.dive_left": {
+      "before_max_SAT_separation": 0.6580751451100857,
+      "after_max_SAT_separation": -0.17096242744495538,
+      "old_floor_min": -0.9529294481124282,
+      "new_floor_min": -0.9529294481124282,
+      "old_height_max": 16.191649749850214,
+      "new_height_max": 16.191649749850214,
+      "max_original_contact_vertex_displacement": 0.0
+    },
+    "corrosion_wing.warn_right": {
+      "before_max_SAT_separation": 0.6580751451100856,
+      "after_max_SAT_separation": -0.17096242744495638,
+      "old_floor_min": -0.06889761346775168,
+      "new_floor_min": -0.06889761346775168,
+      "old_height_max": 16.404243118277734,
+      "new_height_max": 16.404243118277734,
+      "max_original_contact_vertex_displacement": 0.0
+    },
+    "corrosion_wing.dive_right": {
+      "before_max_SAT_separation": 0.6580751451100856,
+      "after_max_SAT_separation": -0.17096242744495582,
+      "old_floor_min": -0.9529294481124282,
+      "new_floor_min": -0.9529294481124282,
+      "old_height_max": 16.404243118277734,
+      "new_height_max": 16.404243118277734,
+      "max_original_contact_vertex_displacement": 0.0
+    },
+    "corrosion_wing.recover": {
+      "before_max_SAT_separation": 0.6580751451100859,
+      "after_max_SAT_separation": -0.17096242744495632,
+      "old_floor_min": -2.888651913505811,
+      "new_floor_min": -2.888651913505811,
+      "old_height_max": 13.265882227352527,
+      "new_height_max": 13.265882227352527,
+      "max_original_contact_vertex_displacement": 0.0
+    },
+    "corrosion_wing.hurt": {
+      "before_max_SAT_separation": 0.6580751451100852,
+      "after_max_SAT_separation": -0.17096242744495685,
+      "old_floor_min": -1.6808792016231013,
+      "new_floor_min": -1.4799069953111021,
+      "old_height_max": 15.794721845838755,
+      "new_height_max": 15.794721845838755,
+      "max_original_contact_vertex_displacement": 0.0
+    },
+    "corrosion_wing.death": {
+      "before_max_SAT_separation": 0.6580751451100865,
+      "after_max_SAT_separation": -0.17096242744495604,
+      "old_floor_min": -3.633679908279262,
+      "new_floor_min": -3.633679908279262,
+      "old_height_max": 16.04573110714903,
+      "new_height_max": 16.04573110714903,
+      "max_original_contact_vertex_displacement": 0.0
+    },
+    "corrosion_wing.perched": {
+      "before_max_SAT_separation": 0.6580751451100859,
+      "after_max_SAT_separation": -0.1709624274449535,
+      "old_floor_min": -0.5593045293984256,
+      "new_floor_min": -0.5593045293984256,
+      "old_height_max": 9.75,
+      "new_height_max": 9.75,
+      "max_original_contact_vertex_displacement": 0.0
+    },
+    "corrosion_wing.unfold": {
+      "before_max_SAT_separation": 0.658075145110085,
+      "after_max_SAT_separation": -0.17096242744495632,
+      "old_floor_min": -8.453358594131307,
+      "new_floor_min": -8.453358594131307,
+      "old_height_max": 19.575758611113653,
+      "new_height_max": 19.575758611113653,
+      "max_original_contact_vertex_displacement": 0.0
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "status": "offline resource only",
+  "files": {
+    "geo/wendigo.geo.json": "ce7f6d1b6bb1981e72a2e389f23805a75d304ba772f6accafc912991889140c7",
+    "animations/wendigo.animation.json": "ea17c9385845e1f98c95ff6980430111fd20ee341ae099998f90a6cf48c49934",
+    "textures/entity/wendigo.png": "2967b454d5fa83b55d5293f61fbf36aa750a287d18877268d0867d129efda430",
+    "textures/entity/wendigo_ashen.png": "4b64f886f49f9db72f3fcf8af47ed2eb98c6d7037a2b24c73987ee7ea8f5086c",
+    "textures/entity/wendigo_ochre.png": "98e6c2ae3dbd6b462fa0a720f7a80ff83f26f3797f96f9e99e1099d9858f06c4",
+    "sounds/wild/wendigo/branch.ogg": "e2afbbfa545744b4adfba71023297cf2db3f880aa227bfab9f9c91e44d643867",
+    "sounds/wild/wendigo/breath.ogg": "39ca7ec14a231c0c3fc3aaaa678bd6b61f93575e1fad1d7651f7029a85428bbd",
+    "sounds/wild/wendigo/impact.ogg": "36fbe0c7b3a9ffefe98ff49a4ed5298e497b426c3ab90b71e06ec5f92893531f"
+  },
+  "bone_count": 15,
+  "cuboids": 61,
+  "lengths_preserved": true,
+  "cues_decoded": 3,
+  "variant_bones": [
+    "antler_variant",
+    "antler_left_tip"
+  ],
+  "pigments": [
+    {
+      "file": "wendigo_ashen.png",
+      "pixels_changed": 962,
+      "sha": "4b64f886f49f9db72f3fcf8af47ed2eb98c6d7037a2b24c73987ee7ea8f5086c"
+    },
+    {
+      "file": "wendigo_ochre.png",
+      "pixels_changed": 962,
+      "sha": "98e6c2ae3dbd6b462fa0a720f7a80ff83f26f3797f96f9e99e1099d9858f06c4"
+    }
+  ],
+  "uuid_roundtrip": 323,
+  "variant_combinations": 12
+}
