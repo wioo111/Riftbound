@@ -1,0 +1,16 @@
+INHERITS TallGrassBlock net/minecraft/world/level/block/BushBlock 758d043487df6a4d5e6dae65787812e2de27b68ded1f3844b627737b26e18d8a no override
+INHERITS BushBlock net/minecraft/world/level/block/Block 0ae1a83d735d3120c5bdb31f3ff112ac87e42a95e5bfbb9fb0dd71546e5c5fe9 no override
+INHERITS Block net/minecraft/world/level/block/state/BlockBehaviour dfcada9417d1307d35df8dd905cf0db262207cdeaaf94cd2a1a64a226254c091 no override
+Blocks c016a8740140b711b10e93b64ec46cd19d8cf481f365c3ed89adf0831ee7b64b
+GRASS_REGISTER 4438 net/minecraft/world/level/block/state/BlockBehaviour$Properties.of()Lnet/minecraft/world/level/block/state/BlockBehaviour$Properties;
+GRASS_REGISTER 4447 net/minecraft/world/level/block/state/BlockBehaviour$Properties.replaceable()Lnet/minecraft/world/level/block/state/BlockBehaviour$Properties;
+GRASS_REGISTER 4450 net/minecraft/world/level/block/state/BlockBehaviour$Properties.noCollission()Lnet/minecraft/world/level/block/state/BlockBehaviour$Properties;
+GRASS_REGISTER 4477 net/minecraft/world/level/block/TallGrassBlock.<init>(Lnet/minecraft/world/level/block/state/BlockBehaviour$Properties;)V
+GRASS_REGISTER 4480 net/minecraft/world/level/block/Blocks.register(Ljava/lang/String;Lnet/minecraft/world/level/block/Block;)Lnet/minecraft/world/level/block/Block;
+GRASS_REGISTER 4483 net/minecraft/world/level/block/Blocks.GRASSLnet/minecraft/world/level/block/Block;
+Properties 7b379ccb00fa99762c6961f9e94d2258c994c12c59a46aa4789ee5851ed3eb52 2a03b5006e2a03b5008c2ab0
+NO_COLLISION sets hasCollision=false
+BlockBehaviour 33a73cccc684a0d41bb0f075c13b2cad5721b3d9e6402c85f3e965d83890a288 2ab4004799000c2b2c2db601b7a70006b801ceb0
+FALSE branch returns Shapes.empty()
+BlockStateBase ec49ba5e67c5272060397ed4fccf512ab7e2cf965da8295db850321540ebaa70 2ab600ff2ab600712b2c2db601f0b0
+PASS: exact mapped minecraft:grass collision is empty; static bytecode proof, not new player traversal
