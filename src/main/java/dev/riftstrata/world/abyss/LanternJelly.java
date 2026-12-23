@@ -79,10 +79,7 @@ public final class LanternJelly extends WaterAnimal implements GeoEntity {
         }
         // Bounded, discontinuous local queries; no global herd or state map.
         if(Math.floorMod(now+pulseOffset(),12)==0){
-            var sharks=new java.util.ArrayList<AbyssStalker>(4);
-            world.getEntities(EntityTypeTest.forClass(AbyssStalker.class),getBoundingBox().inflate(5,2,5),
-                x->x.isAlive()&&x.isInWater()&&distanceToSqr(x)<=25&&hasLineOfSight(x),sharks,4);
-            if(!sharks.isEmpty())condenseUntil=now+24;
+            if(AbyssStalker.threatNear(this,5))condenseUntil=now+24;
         }
         entityData.set(CONDENSED,now<condenseUntil);
         if(Math.floorMod(now+pulseOffset(),20)==0){

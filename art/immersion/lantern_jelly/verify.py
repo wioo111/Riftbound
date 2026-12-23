@@ -83,6 +83,6 @@ renderer=(R/'src/main/java/dev/riftstrata/client/LanternJellyRenderer.java').rea
 assert 'pulseOffset()' in java and 'pulseContraction(partial)' in renderer
 assert 'y=phase<10?Math.max(.025,y):Math.min(-.012,y)' in java
 assert 'wetBox(world,getBoundingBox().move(v))' in java and 'nearby(world,6,16)' in java
-assert 'now-peer.lastPulseSound<20' in java and 'condenseUntil=now+24' in java
+assert 'now-peer.lastPulseSound<20' in java and 'condenseUntil=now+24' in java and 'AbyssStalker.threatNear(this,5)' in java
 assert 'RenderType.entityTranslucent(texture)' in renderer and 'setBlock(' not in java
 print('PASS',len(boxes),'cubes',len(bones),'bones, 9 actual RGBA/glow pairs, 8+8 strands, monotone phases, shared-physics source, alpha-only no illumination')
