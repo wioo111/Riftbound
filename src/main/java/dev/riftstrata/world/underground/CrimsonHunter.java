@@ -191,7 +191,7 @@ public final class CrimsonHunter extends Monster implements GeoEntity {
 
     private final class Hunt extends Goal {
         private LivingEntity victim;
-        
+
         private Vec3 locked=Vec3.ZERO, exit=Vec3.ZERO;
         private int left, routeDelay;
         private boolean hit, preyHunt;

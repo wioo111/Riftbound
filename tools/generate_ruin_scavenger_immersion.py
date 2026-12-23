@@ -80,7 +80,7 @@ for variant in (1,2):
  bones=copy.deepcopy(list(rig.bones.values()))
  for bone in bones:
   if bone['name']=='shard' and variant==1:
-   
+
    for c0 in bone['cubes']:c0['origin'][1]-=1
   if bone['name']=='copper' and variant==2:
    for c0 in bone['cubes']:c0['origin'][1]-=1
