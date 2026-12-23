@@ -1167,6 +1167,14 @@
     "空钟楼传来回响，旧木板轻响。",
     "An echo in the empty tower; old boards creak."
   ],
+  "riftstrata.blood_ambience.empty_bell": [
+    "空钟楼传来一声回响。",
+    "A bell echoes in the empty tower."
+  ],
+  "riftstrata.blood_ambience.old_boards": [
+    "旧木板在暗处轻响。",
+    "Old boards creak in the dark."
+  ],
   "riftstrata.blood_ambience.quiet_homes": [
     "村人已歇，门内静了下来。",
     "The villagers are abed. The houses fall quiet."

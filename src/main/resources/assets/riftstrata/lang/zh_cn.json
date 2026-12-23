@@ -1383,5 +1383,10 @@
   "riftstrata.abyss.sign.blue_down": "循蓝灯下潜",
   "riftstrata.abyss.sign.bubbles": "沿气泡升至水面",
   "riftstrata.abyss.sign.salvage": "钟内取补给",
-  "riftstrata.abyss.sign.bell_under": "潜至钟底再上浮"
+  "riftstrata.abyss.sign.bell_under": "潜至钟底再上浮",
+  "riftstrata.blood_ambience.empty_bell": "空钟楼传来一声回响。",
+  "riftstrata.blood_ambience.old_boards": "旧木板在暗处轻响。",
+  "subtitles.riftstrata.blood_ambience.empty_bell": "空钟回响",
+  "subtitles.riftstrata.blood_ambience.old_boards": "旧木板吱响",
+  "subtitles.riftstrata.blood_ambience.blue_lantern": "蓝灯低鸣"
 }

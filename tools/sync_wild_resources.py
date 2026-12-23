@@ -33,6 +33,7 @@ def main():
     wildlife = TOOLS / "wildlife"
     story_path = TOOLS / "wild_story_sound_fragment.json"
     story = load(story_path) if story_path.is_file() else {}
+    ambience = load(TOOLS / "long_night_h_ambience.json")
     magic = ROOT / "art/magic_cast_presentation"
     all_keys = []
     for language in LANGUAGES:
@@ -47,6 +48,7 @@ def main():
             relic[language],
             load(ROOT / "art/wild_weapons" / (language + ".json")),
             story.get(language, {}),
+            ambience[language],
         ]
         if (magic / (language + ".json")).is_file():
             fragments.append(load(magic / (language + ".json")))
@@ -62,6 +64,7 @@ def main():
     append(sounds, load(TOOLS / "long_night_creatures" / "sounds.json"), soundkeys)
     append(sounds, load(TOOLS / "long_night_e_sounds.json"), soundkeys)
     append(sounds, story.get("sounds", {}), soundkeys)
+    append(sounds, ambience["sounds"], soundkeys)
     missing = {sounds[key].get("subtitle") for key in soundkeys} - all_keys[0]
     if missing:
         raise ValueError(f"untranslated wilderness sound subtitles: {sorted(missing)}")

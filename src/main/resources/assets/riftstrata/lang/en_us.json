@@ -1383,5 +1383,10 @@
   "riftstrata.abyss.sign.blue_down": "Blue lamps: down",
   "riftstrata.abyss.sign.bubbles": "Bubbles: surface",
   "riftstrata.abyss.sign.salvage": "Supplies inside",
-  "riftstrata.abyss.sign.bell_under": "Under bell, rise"
+  "riftstrata.abyss.sign.bell_under": "Under bell, rise",
+  "riftstrata.blood_ambience.empty_bell": "A bell echoes in the empty tower.",
+  "riftstrata.blood_ambience.old_boards": "Old boards creak in the dark.",
+  "subtitles.riftstrata.blood_ambience.empty_bell": "Empty bell echoes",
+  "subtitles.riftstrata.blood_ambience.old_boards": "Old boards creak",
+  "subtitles.riftstrata.blood_ambience.blue_lantern": "Blue lantern hums"
 }

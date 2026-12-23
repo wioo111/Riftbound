@@ -1,0 +1,41 @@
+{
+  "en_us": {
+    "subtitles.riftstrata.blood_ambience.empty_bell": "Empty bell echoes",
+    "subtitles.riftstrata.blood_ambience.old_boards": "Old boards creak",
+    "subtitles.riftstrata.blood_ambience.blue_lantern": "Blue lantern hums"
+  },
+  "zh_cn": {
+    "subtitles.riftstrata.blood_ambience.empty_bell": "空钟回响",
+    "subtitles.riftstrata.blood_ambience.old_boards": "旧木板吱响",
+    "subtitles.riftstrata.blood_ambience.blue_lantern": "蓝灯低鸣"
+  },
+  "sounds": {
+    "blood_ambience.empty_bell": {
+      "subtitle": "subtitles.riftstrata.blood_ambience.empty_bell",
+      "sounds": [
+        {
+          "name": "minecraft:block.bell.resonate",
+          "type": "event"
+        }
+      ]
+    },
+    "blood_ambience.old_boards": {
+      "subtitle": "subtitles.riftstrata.blood_ambience.old_boards",
+      "sounds": [
+        {
+          "name": "minecraft:block.wooden_door.close",
+          "type": "event"
+        }
+      ]
+    },
+    "blood_ambience.blue_lantern": {
+      "subtitle": "subtitles.riftstrata.blood_ambience.blue_lantern",
+      "sounds": [
+        {
+          "name": "minecraft:block.respawn_anchor.ambient",
+          "type": "event"
+        }
+      ]
+    }
+  }
+}
