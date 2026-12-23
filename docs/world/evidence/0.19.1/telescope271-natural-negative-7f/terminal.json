@@ -1,0 +1,12 @@
+{
+  "raw_sha256": "dbf4886e5fc22ed1756ebf271d4c1a4ce2251f51966129b2f3c4de8e2b0e1572",
+  "candidate": "7f941ac9f1a79910f5a7f04822ba8858ac601f226b0353c4cf74e17bd60aaa28",
+  "java_exit": 0,
+  "driver_result": "java exit 0; isolated Xorg/test client terminated",
+  "exact_native_death": [
+    "[06:48:31] [Server thread/INFO] [minecraft/MinecraftServer]: RiftstrataQA被裂隙猎犬杀死了",
+    "[06:48:31] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] RiftstrataQA被裂隙猎犬杀死了"
+  ],
+  "visible_scope_report": "two real native no-landmark cues at original tower; natural walk out with scope but no visible outside hint before natural death",
+  "cold": "100 permitted roots all not FULL before and after, no forced tickets, donor unchanged"
+}
