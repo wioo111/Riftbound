@@ -133,7 +133,7 @@ public final class DestroyerContent {
                     () -> PlayerProgression.cast(caster, stack, COST, COOLDOWN));
                 if (cast == PrismCastGate.Outcome.WAIT_FOR_TERRAIN)
                     caster.displayClientMessage(Component.translatableWithFallback("riftstrata.prism.wait_for_terrain",
-                        "The prism's path is not ready. Move closer and try again."), true);
+                        "Terrain ahead is still loading. Move closer and try again."), true);
                 if (cast != PrismCastGate.Outcome.FIRED) return InteractionResultHolder.fail(stack);
                 end=server.clip(new ClipContext(start,end,ClipContext.Block.COLLIDER,ClipContext.Fluid.NONE,caster)).getLocation();
                 var target=ProjectileUtil.getEntityHitResult(server,caster,start,end,new AABB(start,end).inflate(.55),

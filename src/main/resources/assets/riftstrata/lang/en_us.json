@@ -626,7 +626,7 @@
   "entity.riftstrata.wild_arrow": "Wild Arrow",
   "entity.riftstrata.wild_bottle": "Wild Bottle",
   "subtitles.riftstrata.wild_cache_latch": "Old wooden latch clicks",
-  "riftstrata.prism.wait_for_terrain": "The prism's path is not ready. Move closer and try again.",
+  "riftstrata.prism.wait_for_terrain": "Terrain ahead is still loading. Move closer and try again.",
   "item.riftstrata.nightwatch_crossbow.limit": "Only works on foes without a target.",
   "item.riftstrata.gravedigger_shovel.limit": "The extra force only affects hostile undead.",
   "item.riftstrata.funeral_bell_axe.limit": "The bell attracts sound hunters.",

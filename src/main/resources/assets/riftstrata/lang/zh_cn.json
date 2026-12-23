@@ -626,7 +626,7 @@
   "entity.riftstrata.wild_arrow": "荒野箭矢",
   "entity.riftstrata.wild_bottle": "荒野投瓶",
   "subtitles.riftstrata.wild_cache_latch": "旧木箱扣轻响",
-  "riftstrata.prism.wait_for_terrain": "棱镜照不远。走近些，再试一次。",
+  "riftstrata.prism.wait_for_terrain": "前方地形尚未载入，走近些再试。",
   "item.riftstrata.nightwatch_crossbow.limit": "只伏击尚未锁定目标的敌人。",
   "item.riftstrata.gravedigger_shovel.limit": "重击只对敌对亡灵生效。",
   "item.riftstrata.funeral_bell_axe.limit": "钟声会惊动循声怪。",
