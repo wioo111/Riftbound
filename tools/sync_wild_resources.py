@@ -7,6 +7,24 @@ ROOT = Path(__file__).resolve().parents[1]
 TOOLS = ROOT / "tools"
 ASSETS = ROOT / "src/main/resources/assets/riftstrata"
 
+HERMITS = {
+    "wood": ("木壳咔哒", "Wooden shell clacks"),
+    "copper": ("铜壳轻响", "Copper shell rings"),
+    "coral": ("珊瑚壳轻碰", "Coral shell clicks"),
+    "claw": ("蟹钳碰响", "Crab claws snap"),
+    "feet": ("蟹足沙响", "Crab feet scrape"),
+    "hurt": ("寄居蟹受伤", "Hermit crab hurts"),
+    "death": ("寄居蟹倒下", "Hermit crab falls"),
+}
+def hermit_fragment(filename):
+    prefix="wreck_hermit_"
+    if filename=="sounds.json":
+        return {prefix+key:{"subtitle":"subtitles.riftstrata."+prefix+key,
+            "sounds":[{"name":"riftstrata:entity/"+prefix+key,"attenuation_distance":12}]}
+            for key in HERMITS}
+    return {"subtitles.riftstrata."+prefix+key:copy[0 if filename=="zh_cn.json" else 1]
+            for key,copy in HERMITS.items()}
+
 def load(path):
     def unique(pairs):
         result = {}
@@ -154,6 +172,7 @@ def main():
             crag_fragment(language + ".json"),
             corrosion_wing_fragment(language + ".json"),
             blood_sac_fragment(language + ".json"),
+            hermit_fragment(language + ".json"),
             load(TOOLS/"immersion_crimson_hunter"/(language + ".json")),
             load(ROOT/"art/immersion/lantern_jelly"/(language + ".json")),
             load(TOOLS/"immersion_abyss_stalker"/(language + ".json")),

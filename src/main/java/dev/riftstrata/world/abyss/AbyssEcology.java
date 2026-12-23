@@ -34,6 +34,7 @@ public final class AbyssEcology {
         TYPES.register(bus);
         LanternJellySounds.register(bus);
         AbyssStalkerSounds.register(bus);
+        WreckHermitSounds.register(bus);
         bus.addListener(AbyssEcology::attributes);
         bus.addListener(AbyssEcology::spawnPlacements);
     }

@@ -7,6 +7,7 @@ import subprocess,sys
 from immersion import corrosion_wing
 import generate_crag_burrower
 import generate_blood_sac_crawler
+import generate_wreck_hermit
 from immersion_crimson_hunter import generate as crimson_hunter
 from immersion_abyss_stalker import generate as abyss_stalker
 TOOLS=Path(__file__).resolve().parent
@@ -28,4 +29,5 @@ def main():
     corrosion_wing.model()
     crimson_hunter.generate();crimson_hunter.fragments()
     abyss_stalker.generate();abyss_stalker.fragments()
+    for variant in range(6): generate_wreck_hermit.make(variant)
 if __name__=="__main__":main()

@@ -119,7 +119,10 @@ for lang in ('zh_cn','en_us'):
             continue
         for value in sound['sounds']:
             if isinstance(value,dict):
-                assert set(value)=={'name','stream'} and value['stream'] is True, (event,value)
+                assert ((set(value)=={'name','stream'} and value['stream'] is True)
+                        or (set(value)=={'name','attenuation_distance'}
+                            and type(value['attenuation_distance']) is int
+                            and 1<=value['attenuation_distance']<=64)), (event,value)
                 name=value['name']
             else:
                 assert isinstance(value,str), (event,value)

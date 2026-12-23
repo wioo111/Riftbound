@@ -1521,5 +1521,12 @@
   "subtitles.riftstrata.abyss_stalker.bite": "Jaws crack shut",
   "subtitles.riftstrata.abyss_stalker.turn": "Tail sweeps water",
   "subtitles.riftstrata.abyss_stalker.hurt": "Shark recoils",
-  "subtitles.riftstrata.abyss_stalker.death": "Abyssal shark sinks"
+  "subtitles.riftstrata.abyss_stalker.death": "Abyssal shark sinks",
+  "subtitles.riftstrata.wreck_hermit_wood": "Wooden shell clacks",
+  "subtitles.riftstrata.wreck_hermit_copper": "Copper shell rings",
+  "subtitles.riftstrata.wreck_hermit_coral": "Coral shell clicks",
+  "subtitles.riftstrata.wreck_hermit_claw": "Crab claws snap",
+  "subtitles.riftstrata.wreck_hermit_feet": "Crab feet scrape",
+  "subtitles.riftstrata.wreck_hermit_hurt": "Hermit crab hurts",
+  "subtitles.riftstrata.wreck_hermit_death": "Hermit crab falls"
 }

@@ -1521,5 +1521,12 @@
   "subtitles.riftstrata.abyss_stalker.bite": "鲨颚咬合",
   "subtitles.riftstrata.abyss_stalker.turn": "尾鳍扫水",
   "subtitles.riftstrata.abyss_stalker.hurt": "潜鲨受击",
-  "subtitles.riftstrata.abyss_stalker.death": "潜鲨沉落"
+  "subtitles.riftstrata.abyss_stalker.death": "潜鲨沉落",
+  "subtitles.riftstrata.wreck_hermit_wood": "木壳咔哒",
+  "subtitles.riftstrata.wreck_hermit_copper": "铜壳轻响",
+  "subtitles.riftstrata.wreck_hermit_coral": "珊瑚壳轻碰",
+  "subtitles.riftstrata.wreck_hermit_claw": "蟹钳碰响",
+  "subtitles.riftstrata.wreck_hermit_feet": "蟹足沙响",
+  "subtitles.riftstrata.wreck_hermit_hurt": "寄居蟹受伤",
+  "subtitles.riftstrata.wreck_hermit_death": "寄居蟹倒下"
 }
