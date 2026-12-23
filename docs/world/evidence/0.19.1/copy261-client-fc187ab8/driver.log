@@ -1,0 +1,44 @@
+real Forge client pid 21
+shot /workspace/scratch/8b668d397669/qa-gui-sequence/Full-well-zh/screenshots/starting.png
+shot /workspace/scratch/8b668d397669/qa-gui-sequence/Full-well-zh/screenshots/window-first.png
+shot /workspace/scratch/8b668d397669/qa-gui-sequence/Full-well-zh/screenshots/current-zh-start.png
+shot /workspace/scratch/8b668d397669/qa-gui-sequence/Full-well-zh/screenshots/latest-zh-ready.png
+shot /workspace/scratch/8b668d397669/qa-gui-sequence/Full-well-zh/screenshots/latest-mana-40-zh.png
+shot /workspace/scratch/8b668d397669/qa-gui-sequence/Full-well-zh/screenshots/latest-mana-15-20-zh.png
+shot /workspace/scratch/8b668d397669/qa-gui-sequence/Full-well-zh/screenshots/latest-mana-retry-pre.png
+shot /workspace/scratch/8b668d397669/qa-gui-sequence/Full-well-zh/screenshots/latest-mana-15-20-zh-retry.png
+shot /workspace/scratch/8b668d397669/qa-gui-sequence/Full-well-zh/screenshots/latest-creative-zh.png
+shot /workspace/scratch/8b668d397669/qa-gui-sequence/Full-well-zh/screenshots/latest-creative-search-layout.png
+shot /workspace/scratch/8b668d397669/qa-gui-sequence/Full-well-zh/screenshots/latest-creative-fin-search.png
+shot /workspace/scratch/8b668d397669/qa-gui-sequence/Full-well-zh/screenshots/latest-creative-fin-detail.png
+shot /workspace/scratch/8b668d397669/qa-gui-sequence/Full-well-zh/screenshots/latest-barrel-preflight.png
+shot /workspace/scratch/8b668d397669/qa-gui-sequence/Full-well-zh/screenshots/latest-barrel-open.png
+shot /workspace/scratch/8b668d397669/qa-gui-sequence/Full-well-zh/screenshots/latest-barrel-fin-normal.png
+shot /workspace/scratch/8b668d397669/qa-gui-sequence/Full-well-zh/screenshots/latest-barrel-fin-shift.png
+shot /workspace/scratch/8b668d397669/qa-gui-sequence/Full-well-zh/screenshots/latest-barrel-fin-transfer.png
+shot /workspace/scratch/8b668d397669/qa-gui-sequence/Full-well-zh/screenshots/latest-journal-zh.png
+shot /workspace/scratch/8b668d397669/qa-gui-sequence/Full-well-zh/screenshots/latest-journal-zh-k.png
+shot /workspace/scratch/8b668d397669/qa-gui-sequence/Full-well-zh/screenshots/latest-journal-overview.png
+shot /workspace/scratch/8b668d397669/qa-gui-sequence/Full-well-zh/screenshots/latest-journal-start-detail.png
+shot /workspace/scratch/8b668d397669/qa-gui-sequence/Full-well-zh/screenshots/latest-journal-chapter1.png
+shot /workspace/scratch/8b668d397669/qa-gui-sequence/Full-well-zh/screenshots/latest-journal-kings-detail.png
+shot /workspace/scratch/8b668d397669/qa-gui-sequence/Full-well-zh/screenshots/latest-merchant-preflight.png
+shot /workspace/scratch/8b668d397669/qa-gui-sequence/Full-well-zh/screenshots/latest-merchant-zh.png
+shot /workspace/scratch/8b668d397669/qa-gui-sequence/Full-well-zh/screenshots/latest-merchant-zh-retry.png
+shot /workspace/scratch/8b668d397669/qa-gui-sequence/Full-well-zh/screenshots/latest-merchant-map-tooltip.png
+shot /workspace/scratch/8b668d397669/qa-gui-sequence/Full-well-zh/screenshots/latest-merchant-fin-shift.png
+shot /workspace/scratch/8b668d397669/qa-gui-sequence/Full-well-zh/screenshots/latest-merchant-return.png
+shot /workspace/scratch/8b668d397669/qa-gui-sequence/Full-well-zh/screenshots/latest-language-start.png
+shot /workspace/scratch/8b668d397669/qa-gui-sequence/Full-well-zh/screenshots/latest-language-en-select.png
+shot /workspace/scratch/8b668d397669/qa-gui-sequence/Full-well-zh/screenshots/latest-en-loaded.png
+shot /workspace/scratch/8b668d397669/qa-gui-sequence/Full-well-zh/screenshots/latest-en-inventory.png
+shot /workspace/scratch/8b668d397669/qa-gui-sequence/Full-well-zh/screenshots/latest-en-actual-after-reload.png
+shot /workspace/scratch/8b668d397669/qa-gui-sequence/Full-well-zh/screenshots/latest-en-fin-normal.png
+shot /workspace/scratch/8b668d397669/qa-gui-sequence/Full-well-zh/screenshots/latest-en-fin-shift.png
+shot /workspace/scratch/8b668d397669/qa-gui-sequence/Full-well-zh/screenshots/latest-en-wing-normal.png
+shot /workspace/scratch/8b668d397669/qa-gui-sequence/Full-well-zh/screenshots/latest-en-wing-shift.png
+shot /workspace/scratch/8b668d397669/qa-gui-sequence/Full-well-zh/screenshots/latest-exit-menu.png
+shot /workspace/scratch/8b668d397669/qa-gui-sequence/Full-well-zh/screenshots/latest-title.png
+shot /workspace/scratch/8b668d397669/qa-gui-sequence/Full-well-zh/screenshots/latest-title-ready.png
+java exit 0
+isolated Xorg/test client terminated
