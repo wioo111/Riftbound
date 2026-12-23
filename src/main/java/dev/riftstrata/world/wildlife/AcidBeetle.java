@@ -22,14 +22,51 @@ public final class AcidBeetle extends WildMonster {
     private static final int RUPTURE_TICKS = 14;
     private static final String RUPTURE_TAG = "WildAcidRupture";
     private int rupture;
+    private Vec3 lastImmersionPosition;
+    private int slitherTicks;
     public AcidBeetle(EntityType<? extends Monster> type, Level level) { super(type, level); }
     static AttributeSupplier.Builder attributes() { return basic(15, .245, 2, 11); }
     @Override protected void registerGoals() { commonGoals(true); visibleTargets(); goalSelector.addGoal(2, new Spit()); }
+    @Override public void aiStep() {
+        super.aiStep();
+        if (!(level() instanceof ServerLevel server)) return;
+        Vec3 current = position();
+        double travel = lastImmersionPosition == null ? 0 : current.subtract(lastImmersionPosition).horizontalDistanceSqr();
+        lastImmersionPosition = current;
+        if (!isAlive() || !onGround() || isInWaterOrBubble() || travel < .0004 || travel > .3) {
+            slitherTicks = 0;
+            return;
+        }
+        if (++slitherTicks < 22) return;
+        slitherTicks = 0;
+        // Actual local contact only, never leaves persistent pollution or a collectible.
+        if (!level().hasChunkAt(blockPosition().below()) || !level().getBlockState(blockPosition().below())
+                .isFaceSturdy(level(), blockPosition().below(), net.minecraft.core.Direction.UP)) return;
+        cue("slither", .48F);
+        if (inCorruption() && (tickCount + getId()) % 3 == 0) {
+            server.sendParticles(net.minecraft.core.particles.ParticleTypes.ASH, getX(), getY()+.12, getZ(),
+                    3, .21, .08, .21, .015);
+            // Non-item scale/dust flecks represent sloughed skin; no persistent world data.
+            server.sendParticles(new net.minecraft.core.particles.BlockParticleOption(net.minecraft.core.particles.ParticleTypes.FALLING_DUST,
+                    level().getBlockState(blockPosition().below())), getX(), getY()+.08,
+                    getZ(), 1, .12, .04, .12, .0);
+        }
+    }
+    private boolean inCorruption() {
+        return level().getBiome(blockPosition()).unwrapKey().map(key -> key.location().equals(
+                new net.minecraft.resources.ResourceLocation("riftstrata", "corruption"))).orElse(false);
+    }
+    private void ventWarning() {
+        if (!(level() instanceof ServerLevel server)) return;
+        cue("vent", .52F);
+        server.sendParticles(net.minecraft.core.particles.ParticleTypes.SNEEZE, getX(),getY()+.47,getZ(),
+                5,.21,.12,.21,.016);
+    }
     @Override public void die(DamageSource source) {
         boolean firstDeath = !dead;
         super.die(source);
         if (!firstDeath || !dead) return;
-        if (!level().isClientSide && deathTime == 0 && rupture == 0) { rupture = RUPTURE_TICKS; cue("alert", .75F); }
+        if (!level().isClientSide && deathTime == 0 && rupture == 0) { rupture = RUPTURE_TICKS; cue("alert", .75F); ventWarning(); }
     }
     @Override protected void tickDeath() {
         if (!level().isClientSide && rupture > 0 && --rupture == 0) acid(position(), 2.05, 2);
@@ -63,7 +100,7 @@ public final class AcidBeetle extends WildMonster {
                 p.hurt(damageSources().mobAttack(this), damage);
     }
     private final class Spit extends Goal {
-        private long ready, spitAt;
+        private long ready, spitAt, detourAt;
         private Vec3 predicted;
         Spit() { setFlags(EnumSet.of(Flag.MOVE, Flag.LOOK)); }
         @Override public boolean canUse() { return getTarget() != null && getTarget().isAlive(); }
@@ -92,13 +129,43 @@ public final class AcidBeetle extends WildMonster {
                 return;
             }
             if (distanceToSqr(t) > 7 * 7 || !hasLineOfSight(t)) {
-                if ((tickCount + getId()) % 9 == 0) getNavigation().moveTo(t, 1);
+                if ((tickCount + getId()) % 9 == 0) {
+                    double speed = inCorruption() ? .88 : 1;
+                    if (!getNavigation().moveTo(t, speed) && getNavigation().isDone() && now >= detourAt) {
+                        detourAt = now + 40;
+                        tryDetour(t, speed);
+                    }
+                }
             } else if (now >= ready) {
                 getNavigation().stop();
                 Vec3 lead = t.getDeltaMovement().multiply(1, 0, 1).scale(7);
                 if (lead.lengthSqr() > 2.25) lead = lead.normalize().scale(1.5);
                 predicted = t.position().add(lead).add(0, .55, 0);
-                spitAt = now + 16; cue("alert", .7F); triggerAnim("body", "attack");
+                spitAt = now + 16; cue("alert", .7F); ventWarning(); triggerAnim("body", "attack");
+            }
+        }
+        private void tryDetour(LivingEntity target, double speed) {
+            // A failed direct path gets at most two short, normally navigated side steps.
+            // Do not shrink the hitbox, enter unloaded space or force a stuck body forward.
+            var origin = blockPosition();
+            Vec3 to = target.position().subtract(position());
+            int dx = Math.abs(to.x) > Math.abs(to.z) ? 0 : 1;
+            int dz = dx == 0 ? 1 : 0;
+            for (int sign : new int[]{1,-1}) {
+                var next = origin.offset(dx*sign*2, 0, dz*sign*2);
+                if (!level().hasChunkAt(next) || !level().hasChunkAt(next.below())
+                        || !level().getBlockState(next.below()).isFaceSturdy(level(), next.below(),
+                            net.minecraft.core.Direction.UP)) continue;
+                var clearance = getBoundingBox().move(Vec3.atBottomCenterOf(next).subtract(position()));
+                if (!level().hasChunksAt(net.minecraft.core.BlockPos.containing(clearance.minX,clearance.minY,clearance.minZ),
+                        net.minecraft.core.BlockPos.containing(clearance.maxX,clearance.maxY,clearance.maxZ))
+                        || !level().noCollision(AcidBeetle.this, clearance)
+                        || level().containsAnyLiquid(clearance)) continue;
+                var path = getNavigation().createPath(next, 0);
+                if (path != null && path.canReach() && path.getNodeCount() <= 8) {
+                    getNavigation().moveTo(path, speed);
+                    return;
+                }
             }
         }
         @Override public void stop() { predicted = null; getNavigation().stop(); }

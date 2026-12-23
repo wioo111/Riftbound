@@ -1,0 +1,81 @@
+{
+  "hashes": {
+    "geo/acid_beetle.geo.json": "b0e0607d9eefa19c43e9e057d2a535f7a7a2a5e991367612e77be447f62e568b",
+    "animations/acid_beetle.animation.json": "4db23c44b5d83f103f4fd9493389070dc3e4cd8cb4748362b5a47a7c8b46c94d",
+    "textures/entity/acid_beetle.png": "729b78d417fb50dc68496bd94cae095f95f709ac407817690844533ea32a6af1",
+    "textures/entity/acid_beetle_ochre.png": "ac172dbb6936db89ab8353dd92ba03bfac1a8f250bd64163ffbfbb3dd67971d3",
+    "sounds/wild/acid_beetle/slither.ogg": "3ed8b7ddc357bd3166e09217e729f1c28f60970e56728d6271bd8ab21f397d57",
+    "sounds/wild/acid_beetle/vent.ogg": "72c631ab14f886104c198c41fe8ecf7fdbb49d8d300f7117558ec838d1ad4065"
+  },
+  "bones": 23,
+  "cuboids": 39,
+  "clips": {
+    "idle": 48,
+    "walk": 20,
+    "hurt": 8,
+    "death": 19,
+    "attack": 20,
+    "listen": 13,
+    "action": 17
+  },
+  "walk_lobe_peak_seconds": [
+    "0.25",
+    "0.45",
+    "0.65",
+    "0.85",
+    "0.05"
+  ],
+  "pose_sampling": {
+    "idle": {
+      "floor_min": 0.03200000000000003,
+      "height_max": 9.761299999999999,
+      "width_max": 12.0,
+      "length_max": 14.544885149696832,
+      "worst_lobe_gap": -0.8899999999999997
+    },
+    "walk": {
+      "floor_min": 0.17600000000000016,
+      "height_max": 10.59216509601132,
+      "width_max": 12.249599521458373,
+      "length_max": 14.795116155196386,
+      "worst_lobe_gap": -0.5989710219335698
+    },
+    "hurt": {
+      "floor_min": 0.03200000000000047,
+      "height_max": 9.694879999999998,
+      "width_max": 12.120000000000001,
+      "length_max": 14.914344301826048,
+      "worst_lobe_gap": -0.8899999999999997
+    },
+    "death": {
+      "floor_min": 0.08000000000000007,
+      "height_max": 10.1984,
+      "width_max": 12.216000000000001,
+      "length_max": 14.240000000000002,
+      "worst_lobe_gap": -0.8899999999999997
+    },
+    "attack": {
+      "floor_min": 0.03200000000000047,
+      "height_max": 10.271720000000002,
+      "width_max": 12.120000000000001,
+      "length_max": 14.240000000000002,
+      "worst_lobe_gap": -0.8899999999999997
+    },
+    "listen": {
+      "floor_min": 0.03200000000000003,
+      "height_max": 9.69488,
+      "width_max": 12.120000000000001,
+      "length_max": 15.041796103747885,
+      "worst_lobe_gap": -0.8899999999999997
+    },
+    "action": {
+      "floor_min": 0.03200000000000003,
+      "height_max": 9.694879999999998,
+      "width_max": 12.120000000000001,
+      "length_max": 14.240000000000002,
+      "worst_lobe_gap": -0.8899999999999997
+    }
+  },
+  "variant_alpha_same": true,
+  "audio_decoded": 2
+}
