@@ -1,0 +1,27 @@
+{
+  "jar_sha": "38fbe1f85092621d0f5a3e6a5fc75c95a983752a49d403f0948631a926bcea10",
+  "observer_sha": "dbff2aa2a4a889b2e2f96c551591b0fee813707061bfbf13ff31ac609ae771ad",
+  "donor": "/workspace/scratch/8b668d397669/qa-railcurrent/run/RailCurrentSynthetic",
+  "seed": 12001,
+  "target": "ancient_waystation",
+  "origin": [
+    11,
+    117,
+    3062
+  ],
+  "donor_level_sha256": "ac9713821103773ccd1225f7b3f9e841df7318ecd7780d02992d70d0feb0ed9f",
+  "probe_results": [
+    "[21:34:01] [Server thread/INFO] [de.ri.qa.wa.WayfindingObserver/]: N1 RESULT origin=BlockPos{x=11, y=117, z=3062} target=riftstrata:ancient_waystation phase=ENTRANCE evidence=verified_ancient anchor=BlockPos{x=11, y=115, z=3070} dimension=minecraft:overworld ticks=1 loaded_first=3298 loaded_max=3298 passive_p95_ns=3606 passive_max_ns=5488172 end_listener_p95_ns=81479047 end_listener_max_ns=81479047"
+  ],
+  "retickets": 0,
+  "stop_reason": "probe finished",
+  "forced_zero_readback": true,
+  "exit": 0,
+  "eof": true,
+  "dimensions": [
+    "minecraft:overworld",
+    "minecraft:the_end",
+    "minecraft:the_nether",
+    "riftstrata:far_rift"
+  ]
+}

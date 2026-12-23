@@ -1,0 +1,30 @@
+--- a/src/main/java/dev/riftstrata/world/wayfinding/WayfindingTargets.java
++++ b/src/main/java/dev/riftstrata/world/wayfinding/WayfindingTargets.java
+@@ -201,9 +201,25 @@
+         var ladder = rotate(p,new BlockPos(11,30,6));
+         if (!is(level,ladder,Blocks.LADDER) || !is(level,ladder.below(),Blocks.LADDER)
+                 || !is(level,ladder.below(2),Blocks.LADDER)) return null;
+-        var a = verifiedApproach(level,p,new BlockPos(11,27,14),new BlockPos(11,27,15));
+-        var b = verifiedApproach(level,p,new BlockPos(11,32,0),new BlockPos(11,32,-1));
++        var a = ancientApproach(level,p,new BlockPos(11,27,14),new BlockPos(11,27,15));
++        var b = ancientApproach(level,p,new BlockPos(11,32,0),new BlockPos(11,32,-1));
+         return nearest(origin,a,b);
++    }
++
++    @Nullable private static BlockPos ancientApproach(ServerLevel l, PoolElementStructurePiece p, BlockPos mouth, BlockPos next) {
++        var at = rotate(p,mouth);
++        if (!ancientWalkable(l,at)) return null;
++        var out = rotate(p,next);
++        return ancientWalkable(l,out) || ancientWalkable(l,out.above()) || ancientWalkable(l,out.below()) ? at : null;
++    }
++
++    private static boolean ancientWalkable(ServerLevel l, BlockPos feet) {
++        var s = existing(l,feet);
++        return s != null && s.getFluidState().isEmpty()
++            && (s.isAir() || s.is(Blocks.SNOW)
++                && s.getValue(net.minecraft.world.level.block.SnowLayerBlock.LAYERS) == 1
++                && s.getCollisionShape(EmptyBlockGetter.INSTANCE,BlockPos.ZERO).isEmpty())
++            && air(l,feet.above()) && footing(l,feet.below());
+     }
+ 
+     @Nullable private static BlockPos mine(ServerLevel level, PoolElementStructurePiece p, BlockPos origin) {

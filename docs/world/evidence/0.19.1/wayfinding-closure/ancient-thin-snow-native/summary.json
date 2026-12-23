@@ -1,0 +1,18 @@
+{
+  "passed": true,
+  "base_sha": "484a53f67e8b4683f1c38e4edcf009b20076ef97980c702d6876d48a763aefc2",
+  "private_one_class_sha": "38fbe1f85092621d0f5a3e6a5fc75c95a983752a49d403f0948631a926bcea10",
+  "observer_sha": "dbff2aa2a4a889b2e2f96c551591b0fee813707061bfbf13ff31ac609ae771ad",
+  "affected": "ancient feet on exactly one layer of vanilla snow, empty collision and fluid; never head; existing depth and adjacent stand checks retained",
+  "result": [
+    "A: AREA \u00d74",
+    "B: verified_ancient (11,115,3070)"
+  ],
+  "clean": [
+    "zero temporary tickets",
+    "four dimensions",
+    "actual EOF",
+    "exit0"
+  ],
+  "caveat": "Same native snow donor, no GUI/route/trading in locator probes; initial structure natural; historical private save railway repairs not attributed to current QA."
+}

@@ -1,0 +1,245 @@
+{
+  "target": "ancient_waystation",
+  "donor": "/workspace/scratch/8b668d397669/qa-railcurrent/run/RailCurrentSynthetic",
+  "seed": 12001,
+  "origin": [
+    11,
+    117,
+    3062
+  ],
+  "level_sha256": "ac9713821103773ccd1225f7b3f9e841df7318ecd7780d02992d70d0feb0ed9f",
+  "start_chunk": [
+    0,
+    191
+  ],
+  "start_structure": "riftstrata:ancient_waystation",
+  "earliest_prediction": null,
+  "parts": [
+    {
+      "BB": [
+        0,
+        88,
+        3056,
+        24,
+        122,
+        3070
+      ],
+      "PosZ": 3056,
+      "PosX": 0,
+      "pool_element": {
+        "location": "riftstrata:ancient/waystation_living_railway",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "element_type": "minecraft:single_pool_element"
+      },
+      "PosY": 88,
+      "rotation": "NONE",
+      "id": "minecraft:jigsaw",
+      "GD": 0,
+      "O": -1,
+      "ground_level_delta": 1,
+      "junctions": [
+        {
+          "source_z": 3055,
+          "source_x": 5,
+          "delta_y": 1,
+          "source_ground_y": 89,
+          "dest_proj": "rigid"
+        },
+        {
+          "source_z": 3055,
+          "source_x": 19,
+          "delta_y": 1,
+          "source_ground_y": 89,
+          "dest_proj": "rigid"
+        },
+        {
+          "source_z": 3055,
+          "source_x": 12,
+          "delta_y": 1,
+          "source_ground_y": 89,
+          "dest_proj": "rigid"
+        },
+        {
+          "source_z": 3055,
+          "source_x": 3,
+          "delta_y": 10,
+          "source_ground_y": 89,
+          "dest_proj": "rigid"
+        },
+        {
+          "source_z": 3071,
+          "source_x": 21,
+          "delta_y": 10,
+          "source_ground_y": 89,
+          "dest_proj": "rigid"
+        }
+      ]
+    },
+    {
+      "BB": [
+        2,
+        89,
+        3047,
+        8,
+        93,
+        3055
+      ],
+      "PosZ": 3047,
+      "PosX": 2,
+      "pool_element": {
+        "location": "riftstrata:ancient/living_power",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "element_type": "minecraft:single_pool_element"
+      },
+      "PosY": 89,
+      "rotation": "NONE",
+      "id": "minecraft:jigsaw",
+      "GD": 0,
+      "O": -1,
+      "ground_level_delta": 0,
+      "junctions": [
+        {
+          "source_z": 3056,
+          "source_x": 5,
+          "delta_y": -1,
+          "source_ground_y": 89,
+          "dest_proj": "rigid"
+        }
+      ]
+    },
+    {
+      "BB": [
+        16,
+        89,
+        3047,
+        22,
+        93,
+        3055
+      ],
+      "PosZ": 3047,
+      "PosX": 16,
+      "pool_element": {
+        "location": "riftstrata:ancient/living_quarters",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "element_type": "minecraft:single_pool_element"
+      },
+      "PosY": 89,
+      "rotation": "NONE",
+      "id": "minecraft:jigsaw",
+      "GD": 0,
+      "O": -1,
+      "ground_level_delta": 0,
+      "junctions": [
+        {
+          "source_z": 3056,
+          "source_x": 19,
+          "delta_y": -1,
+          "source_ground_y": 89,
+          "dest_proj": "rigid"
+        }
+      ]
+    },
+    {
+      "BB": [
+        9,
+        89,
+        3047,
+        15,
+        93,
+        3055
+      ],
+      "PosZ": 3047,
+      "PosX": 9,
+      "pool_element": {
+        "location": "riftstrata:ancient/living_storage",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "element_type": "minecraft:single_pool_element"
+      },
+      "PosY": 89,
+      "rotation": "NONE",
+      "id": "minecraft:jigsaw",
+      "GD": 0,
+      "O": -1,
+      "ground_level_delta": 0,
+      "junctions": [
+        {
+          "source_z": 3056,
+          "source_x": 12,
+          "delta_y": -1,
+          "source_ground_y": 89,
+          "dest_proj": "rigid"
+        }
+      ]
+    },
+    {
+      "BB": [
+        -1,
+        98,
+        3045,
+        7,
+        104,
+        3055
+      ],
+      "PosZ": 3045,
+      "PosX": -1,
+      "pool_element": {
+        "location": "riftstrata:ancient/rail_station",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "element_type": "minecraft:single_pool_element"
+      },
+      "PosY": 98,
+      "rotation": "NONE",
+      "id": "minecraft:jigsaw",
+      "GD": 0,
+      "O": -1,
+      "ground_level_delta": -9,
+      "junctions": [
+        {
+          "source_z": 3056,
+          "source_x": 3,
+          "delta_y": -10,
+          "source_ground_y": 89,
+          "dest_proj": "rigid"
+        }
+      ]
+    },
+    {
+      "BB": [
+        17,
+        98,
+        3071,
+        25,
+        104,
+        3081
+      ],
+      "PosZ": 3071,
+      "PosX": 17,
+      "pool_element": {
+        "location": "riftstrata:ancient/tomb",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "element_type": "minecraft:single_pool_element"
+      },
+      "PosY": 98,
+      "rotation": "NONE",
+      "id": "minecraft:jigsaw",
+      "GD": 0,
+      "O": -1,
+      "ground_level_delta": -9,
+      "junctions": [
+        {
+          "source_z": 3070,
+          "source_x": 21,
+          "delta_y": -10,
+          "source_ground_y": 89,
+          "dest_proj": "rigid"
+        }
+      ]
+    }
+  ]
+}
