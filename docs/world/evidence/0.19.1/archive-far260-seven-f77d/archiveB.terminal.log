@@ -1,0 +1,169 @@
+ACTUAL_ORIGINAL_FULL_UNOPENED library (-3156, 65, -1328) 2856605304502864688 nativeStructureRoot (-197, -82)
+ACTUAL_ORIGINAL_FULL_UNOPENED iron_cells (-7405, 77, -9835) 1481762711330404172 nativeStructureRoot (-464, -614)
+ORIGINAL_DONOR_PRE_TREE (98, '0bb61fdec017e3a2ee7a36b87543eb52753310212d5da2a1afc5fad4729529f6')
+GATE 3957536 3958268
+FOLDER /workspace/scratch/8b668d397669/qa-wildlife-20261223/story260-latest/runtime-20261223-043830
+PRODUCT_SHA f77dca6f67d957d7c19041aa9b93053542ec7b6813b2ca32041a52e36b4425e9
+PRIVATE_FIXTURE_SHA 6bfad39812cb8c858309e533489c6b0bd16f2371f139d63888c1822eb785f5a5
+RUN ['/workspace/scratch/8b668d397669/qa-common/jdk/jdk-17.0.21.1+2/bin/java', '-Xms256m', '-Xmx1150m', '-XX:ActiveProcessorCount=1', '-Driftwild275qa=true', '-Driftwild275qa.suite=archive-second', '@libraries/net/minecraftforge/forge/1.20.1-47.3.0/unix_args.txt', 'nogui']
+[04:38:56] [Yggdrasil Key Fetcher/ERROR] [mojang/YggdrasilServicesKeyInfo]: Failed to request yggdrasil public key
+[04:39:42] [Server thread/INFO] [minecraft/DedicatedServer]: Done (36.761s)! For help, type "help"
+WILD275_NATIVE ARCHIVE260 SITE_START name=libraryB uuid=4d4fcd56-8f9d-3e21-82bc-094cfe53337b pos=(-3166.5, 72.0, -1308.5) independentOneInitialPositioning=true ordinaryIron=true rawNativeTableSeed=2856605304502864688
+WILD275_NATIVE ARCHIVE260 NATIVE_FULL_STRUCTURE name=libraryB actualRoot=[-197, -82] box=BoundingBox{minX=-3171, minY=64, minZ=-1332, maxX=-3153, maxY=71, maxZ=-1310}
+WILD275_NATIVE ARCHIVE260 ACTUAL_STEP name=libraryB phase=1 index=0 pos=(-3166.5, 72.0, -1308.5) target=BlockPos{x=-3167, y=72, z=-1309} nativeStair=false onGround=false hp=20.0
+WILD275_NATIVE ARCHIVE260 ACTUAL_STEP name=libraryB phase=1 index=1 pos=(-3166.5, 72.0, -1309.5) target=BlockPos{x=-3167, y=72, z=-1310} nativeStair=false onGround=false hp=20.0
+WILD275_NATIVE ARCHIVE260 ACTUAL_STEP name=libraryB phase=1 index=2 pos=(-3166.5, 72.0, -1310.5) target=BlockPos{x=-3167, y=72, z=-1311} nativeStair=true onGround=false hp=20.0
+WILD275_NATIVE ARCHIVE260 ACTUAL_STEP name=libraryB phase=1 index=3 pos=(-3166.5, 71.52000000000001, -1311.5) target=BlockPos{x=-3167, y=71, z=-1312} nativeStair=true onGround=false hp=20.0
+WILD275_NATIVE ARCHIVE260 ACTUAL_STEP name=libraryB phase=1 index=4 pos=(-3166.5, 70.56000000000003, -1312.5) target=BlockPos{x=-3167, y=70, z=-1313} nativeStair=true onGround=false hp=20.0
+WILD275_NATIVE ARCHIVE260 ACTUAL_STEP name=libraryB phase=1 index=5 pos=(-3166.5, 69.52000000000005, -1313.5) target=BlockPos{x=-3167, y=69, z=-1314} nativeStair=true onGround=false hp=20.0
+WILD275_NATIVE ARCHIVE260 ACTUAL_STEP name=libraryB phase=1 index=6 pos=(-3166.5, 68.56000000000007, -1314.5) target=BlockPos{x=-3167, y=68, z=-1315} nativeStair=true onGround=false hp=20.0
+WILD275_NATIVE ARCHIVE260 REAL_DEFENSE ba769a7a-8675-4535-a74a-189b53f769e4 24.0->22.68
+WILD275_NATIVE ARCHIVE260 ACTUAL_STEP name=libraryB phase=1 index=7 pos=(-3166.5, 67.5200000000001, -1315.5) target=BlockPos{x=-3167, y=67, z=-1316} nativeStair=true onGround=false hp=20.0
+WILD275_NATIVE ARCHIVE260 REAL_DEFENSE ba769a7a-8675-4535-a74a-189b53f769e4 22.68->16.68
+WILD275_NATIVE ARCHIVE260 ACTUAL_STEP name=libraryB phase=1 index=8 pos=(-3166.5, 66.56000000000012, -1316.5) target=BlockPos{x=-3167, y=66, z=-1317} nativeStair=true onGround=false hp=18.08
+WILD275_NATIVE ARCHIVE260 REAL_DEFENSE ba769a7a-8675-4535-a74a-189b53f769e4 16.68->15.360001
+WILD275_NATIVE ARCHIVE260 ACTUAL_STEP name=libraryB phase=1 index=9 pos=(-3166.5, 65.12000000000015, -1317.5) target=BlockPos{x=-3167, y=65, z=-1318} nativeStair=false onGround=false hp=18.913334
+WILD275_NATIVE ARCHIVE260 REAL_DEFENSE ba769a7a-8675-4535-a74a-189b53f769e4 15.360001->9.360002
+WILD275_NATIVE ARCHIVE260 ACTUAL_STEP name=libraryB phase=1 index=10 pos=(-3165.5, 65.0, -1317.5) target=BlockPos{x=-3166, y=65, z=-1318} nativeStair=false onGround=false hp=17.66
+WILD275_NATIVE ARCHIVE260 REAL_DEFENSE ba769a7a-8675-4535-a74a-189b53f769e4 9.360002->8.040002
+WILD275_NATIVE ARCHIVE260 ACTUAL_STEP name=libraryB phase=1 index=11 pos=(-3164.5, 65.0, -1317.5) target=BlockPos{x=-3165, y=65, z=-1318} nativeStair=false onGround=false hp=18.16
+WILD275_NATIVE ARCHIVE260 REAL_DEFENSE ba769a7a-8675-4535-a74a-189b53f769e4 8.040002->2.0400028
+WILD275_NATIVE ARCHIVE260 ACTUAL_STEP name=libraryB phase=1 index=12 pos=(-3163.5, 65.0, -1317.5) target=BlockPos{x=-3164, y=65, z=-1318} nativeStair=false onGround=false hp=16.573334
+WILD275_NATIVE ARCHIVE260 ACTUAL_STEP name=libraryB phase=1 index=13 pos=(-3162.5, 65.0, -1317.5) target=BlockPos{x=-3163, y=65, z=-1318} nativeStair=false onGround=false hp=16.906668
+WILD275_NATIVE ARCHIVE260 REAL_DEFENSE ba769a7a-8675-4535-a74a-189b53f769e4 2.0400028->0.0
+WILD275_NATIVE ARCHIVE260 ACTUAL_STEP name=libraryB phase=1 index=14 pos=(-3161.5, 65.0, -1317.5) target=BlockPos{x=-3162, y=65, z=-1318} nativeStair=false onGround=false hp=17.073334
+WILD275_NATIVE ARCHIVE260 ACTUAL_STEP name=libraryB phase=1 index=15 pos=(-3160.5, 65.0, -1317.5) target=BlockPos{x=-3161, y=65, z=-1318} nativeStair=false onGround=false hp=17.24
+WILD275_NATIVE ARCHIVE260 ACTUAL_STEP name=libraryB phase=1 index=16 pos=(-3159.5, 65.0, -1317.5) target=BlockPos{x=-3160, y=65, z=-1318} nativeStair=false onGround=false hp=17.406666
+WILD275_NATIVE ARCHIVE260 ACTUAL_STEP name=libraryB phase=1 index=17 pos=(-3158.5, 65.0, -1317.5) target=BlockPos{x=-3159, y=65, z=-1318} nativeStair=false onGround=false hp=17.573332
+WILD275_NATIVE ARCHIVE260 ACTUAL_STEP name=libraryB phase=1 index=18 pos=(-3157.5, 65.0, -1317.5) target=BlockPos{x=-3158, y=65, z=-1318} nativeStair=false onGround=false hp=17.573332
+WILD275_NATIVE ARCHIVE260 ACTUAL_STEP name=libraryB phase=1 index=19 pos=(-3156.5, 65.0, -1317.5) target=BlockPos{x=-3157, y=65, z=-1318} nativeStair=false onGround=false hp=17.573332
+WILD275_NATIVE ARCHIVE260 ACTUAL_STEP name=libraryB phase=1 index=20 pos=(-3156.5, 65.0, -1318.5) target=BlockPos{x=-3157, y=65, z=-1319} nativeStair=false onGround=false hp=17.573332
+WILD275_NATIVE ARCHIVE260 ACTUAL_STEP name=libraryB phase=1 index=21 pos=(-3156.5, 65.0, -1319.5) target=BlockPos{x=-3157, y=65, z=-1320} nativeStair=false onGround=false hp=17.573332
+WILD275_NATIVE ARCHIVE260 ACTUAL_STEP name=libraryB phase=1 index=22 pos=(-3156.5, 65.0, -1320.5) target=BlockPos{x=-3157, y=65, z=-1321} nativeStair=false onGround=false hp=17.573332
+WILD275_NATIVE ARCHIVE260 ACTUAL_STEP name=libraryB phase=1 index=23 pos=(-3157.5, 65.0, -1320.5) target=BlockPos{x=-3158, y=65, z=-1321} nativeStair=false onGround=false hp=17.573332
+WILD275_NATIVE ARCHIVE260 ACTUAL_STEP name=libraryB phase=1 index=24 pos=(-3157.5, 65.0, -1321.5) target=BlockPos{x=-3158, y=65, z=-1322} nativeStair=false onGround=false hp=17.573332
+WILD275_NATIVE ARCHIVE260 ACTUAL_STEP name=libraryB phase=1 index=25 pos=(-3157.5, 65.0, -1322.5) target=BlockPos{x=-3158, y=65, z=-1323} nativeStair=false onGround=false hp=17.573332
+WILD275_NATIVE ARCHIVE260 ACTUAL_STEP name=libraryB phase=1 index=26 pos=(-3157.5, 65.0, -1323.5) target=BlockPos{x=-3158, y=65, z=-1324} nativeStair=false onGround=false hp=18.573332
+WILD275_NATIVE ARCHIVE260 ACTUAL_STEP name=libraryB phase=1 index=27 pos=(-3157.5, 65.0, -1324.5) target=BlockPos{x=-3158, y=65, z=-1325} nativeStair=false onGround=false hp=18.573332
+WILD275_NATIVE ARCHIVE260 ACTUAL_STEP name=libraryB phase=1 index=28 pos=(-3157.5, 65.0, -1325.5) target=BlockPos{x=-3158, y=65, z=-1326} nativeStair=false onGround=false hp=18.573332
+WILD275_NATIVE ARCHIVE260 ACTUAL_STEP name=libraryB phase=1 index=29 pos=(-3157.5, 65.0, -1326.5) target=BlockPos{x=-3158, y=65, z=-1327} nativeStair=false onGround=false hp=18.573332
+WILD275_NATIVE ARCHIVE260 ACTUAL_STEP name=libraryB phase=1 index=30 pos=(-3156.5, 65.0, -1326.5) target=BlockPos{x=-3157, y=65, z=-1327} nativeStair=false onGround=false hp=18.573332
+WILD275_NATIVE ARCHIVE260 ACTUAL_STEP name=libraryB phase=1 index=31 pos=(-3155.5, 65.0, -1326.5) target=BlockPos{x=-3156, y=65, z=-1327} nativeStair=false onGround=false hp=18.573332
+WILD275_NATIVE ARCHIVE260 ACTUAL_NATIVE_CACHE name=libraryB first=true use=CONSUME table=riftstrata:chests/wilderness/library originalSeed=2856605304502864688 taken=[1 enchanted_book, 1 book, 5 paper, 1 blind_eye, 1 book, 1 book, 1 book, 1 book, 1 book, 1 paper, 1 book, 2 paper, 2 paper, 1 paper, 1 eye_armor_trim_smithing_template, 1 paper, 1 enchanted_book, 2 paper, 1 book, 2 book, 1 book, 1 book] exactIds=[minecraft:enchanted_book=1, minecraft:book=1, minecraft:paper=5, riftstrata:blind_eye=1, minecraft:book=1, minecraft:book=1, minecraft:book=1, minecraft:book=1, minecraft:book=1, minecraft:paper=1, minecraft:book=1, minecraft:paper=2, minecraft:paper=2, minecraft:paper=1, minecraft:eye_armor_trim_smithing_template=1, minecraft:paper=1, minecraft:enchanted_book=1, minecraft:paper=2, minecraft:book=1, minecraft:book=2, minecraft:book=1, minecraft:book=1] emptyAfter=true
+WILD275_NATIVE ARCHIVE260 ACTUAL_NATIVE_CACHE name=libraryB first=false use=CONSUME table= originalSeed=0 taken=[] exactIds=[] emptyAfter=true
+WILD275_NATIVE ARCHIVE260 ACTUAL_STEP name=libraryB phase=3 index=31 pos=(-3155.5, 65.0, -1326.5) target=BlockPos{x=-3156, y=65, z=-1327} nativeStair=false onGround=false hp=18.573332
+WILD275_NATIVE ARCHIVE260 ACTUAL_STEP name=libraryB phase=3 index=30 pos=(-3156.5, 65.0, -1326.5) target=BlockPos{x=-3157, y=65, z=-1327} nativeStair=false onGround=false hp=18.573332
+WILD275_NATIVE ARCHIVE260 ACTUAL_STEP name=libraryB phase=3 index=29 pos=(-3157.5, 65.0, -1326.5) target=BlockPos{x=-3158, y=65, z=-1327} nativeStair=false onGround=false hp=18.573332
+WILD275_NATIVE ARCHIVE260 ACTUAL_STEP name=libraryB phase=3 index=28 pos=(-3157.5, 65.0, -1325.5) target=BlockPos{x=-3158, y=65, z=-1326} nativeStair=false onGround=false hp=18.573332
+WILD275_NATIVE ARCHIVE260 ACTUAL_STEP name=libraryB phase=3 index=27 pos=(-3157.5, 65.0, -1324.5) target=BlockPos{x=-3158, y=65, z=-1325} nativeStair=false onGround=false hp=19.573332
+WILD275_NATIVE ARCHIVE260 ACTUAL_STEP name=libraryB phase=3 index=26 pos=(-3157.5, 65.0, -1323.5) target=BlockPos{x=-3158, y=65, z=-1324} nativeStair=false onGround=false hp=19.573332
+WILD275_NATIVE ARCHIVE260 ACTUAL_STEP name=libraryB phase=3 index=25 pos=(-3157.5, 65.0, -1322.5) target=BlockPos{x=-3158, y=65, z=-1323} nativeStair=false onGround=false hp=19.573332
+WILD275_NATIVE ARCHIVE260 ACTUAL_STEP name=libraryB phase=3 index=24 pos=(-3157.5, 65.0, -1321.5) target=BlockPos{x=-3158, y=65, z=-1322} nativeStair=false onGround=false hp=19.573332
+WILD275_NATIVE ARCHIVE260 ACTUAL_STEP name=libraryB phase=3 index=23 pos=(-3157.5, 65.0, -1320.5) target=BlockPos{x=-3158, y=65, z=-1321} nativeStair=false onGround=false hp=19.573332
+WILD275_NATIVE ARCHIVE260 ACTUAL_STEP name=libraryB phase=3 index=22 pos=(-3156.5, 65.0, -1320.5) target=BlockPos{x=-3157, y=65, z=-1321} nativeStair=false onGround=false hp=19.573332
+WILD275_NATIVE ARCHIVE260 ACTUAL_STEP name=libraryB phase=3 index=21 pos=(-3156.5, 65.0, -1319.5) target=BlockPos{x=-3157, y=65, z=-1320} nativeStair=false onGround=false hp=19.573332
+WILD275_NATIVE ARCHIVE260 ACTUAL_STEP name=libraryB phase=3 index=20 pos=(-3156.5, 65.0, -1318.5) target=BlockPos{x=-3157, y=65, z=-1319} nativeStair=false onGround=false hp=19.573332
+WILD275_NATIVE ARCHIVE260 ACTUAL_STEP name=libraryB phase=3 index=19 pos=(-3156.5, 65.0, -1317.5) target=BlockPos{x=-3157, y=65, z=-1318} nativeStair=false onGround=false hp=19.573332
+WILD275_NATIVE ARCHIVE260 ACTUAL_STEP name=libraryB phase=3 index=18 pos=(-3157.5, 65.0, -1317.5) target=BlockPos{x=-3158, y=65, z=-1318} nativeStair=false onGround=false hp=19.573332
+WILD275_NATIVE ARCHIVE260 ACTUAL_STEP name=libraryB phase=3 index=17 pos=(-3158.5, 65.0, -1317.5) target=BlockPos{x=-3159, y=65, z=-1318} nativeStair=false onGround=false hp=19.573332
+WILD275_NATIVE ARCHIVE260 ACTUAL_STEP name=libraryB phase=3 index=16 pos=(-3159.5, 65.0, -1317.5) target=BlockPos{x=-3160, y=65, z=-1318} nativeStair=false onGround=false hp=19.573332
+WILD275_NATIVE ARCHIVE260 ACTUAL_STEP name=libraryB phase=3 index=15 pos=(-3160.5, 65.0, -1317.5) target=BlockPos{x=-3161, y=65, z=-1318} nativeStair=false onGround=false hp=19.573332
+WILD275_NATIVE ARCHIVE260 ACTUAL_STEP name=libraryB phase=3 index=14 pos=(-3161.5, 65.0, -1317.5) target=BlockPos{x=-3162, y=65, z=-1318} nativeStair=false onGround=false hp=19.573332
+WILD275_NATIVE ARCHIVE260 ACTUAL_STEP name=libraryB phase=3 index=13 pos=(-3162.5, 65.0, -1317.5) target=BlockPos{x=-3163, y=65, z=-1318} nativeStair=false onGround=false hp=19.573332
+WILD275_NATIVE ARCHIVE260 ACTUAL_STEP name=libraryB phase=3 index=12 pos=(-3163.5, 65.0, -1317.5) target=BlockPos{x=-3164, y=65, z=-1318} nativeStair=false onGround=false hp=19.573332
+WILD275_NATIVE ARCHIVE260 ACTUAL_STEP name=libraryB phase=3 index=11 pos=(-3164.5, 65.0, -1317.5) target=BlockPos{x=-3165, y=65, z=-1318} nativeStair=false onGround=false hp=19.573332
+WILD275_NATIVE ARCHIVE260 ACTUAL_STEP name=libraryB phase=3 index=10 pos=(-3165.5, 65.0, -1317.5) target=BlockPos{x=-3166, y=65, z=-1318} nativeStair=false onGround=false hp=19.573332
+WILD275_NATIVE ARCHIVE260 ACTUAL_STEP name=libraryB phase=3 index=9 pos=(-3166.5, 65.0, -1317.5) target=BlockPos{x=-3167, y=65, z=-1318} nativeStair=false onGround=false hp=19.573332
+WILD275_NATIVE ARCHIVE260 ACTUAL_STEP name=libraryB phase=3 index=8 pos=(-3166.5, 66.0, -1316.5) target=BlockPos{x=-3167, y=66, z=-1317} nativeStair=true onGround=false hp=19.573332
+WILD275_NATIVE ARCHIVE260 ACTUAL_STEP name=libraryB phase=3 index=7 pos=(-3166.5, 67.0, -1315.5) target=BlockPos{x=-3167, y=67, z=-1316} nativeStair=true onGround=false hp=19.573332
+WILD275_NATIVE ARCHIVE260 ACTUAL_STEP name=libraryB phase=3 index=6 pos=(-3166.5, 68.0, -1314.5) target=BlockPos{x=-3167, y=68, z=-1315} nativeStair=true onGround=false hp=19.573332
+WILD275_NATIVE ARCHIVE260 ACTUAL_STEP name=libraryB phase=3 index=5 pos=(-3166.5, 69.0, -1313.5) target=BlockPos{x=-3167, y=69, z=-1314} nativeStair=true onGround=false hp=19.573332
+WILD275_NATIVE ARCHIVE260 ACTUAL_STEP name=libraryB phase=3 index=4 pos=(-3166.5, 70.0, -1312.5) target=BlockPos{x=-3167, y=70, z=-1313} nativeStair=true onGround=false hp=19.573332
+WILD275_NATIVE ARCHIVE260 ACTUAL_STEP name=libraryB phase=3 index=3 pos=(-3166.5, 71.0, -1311.5) target=BlockPos{x=-3167, y=71, z=-1312} nativeStair=true onGround=false hp=19.573332
+WILD275_NATIVE ARCHIVE260 ACTUAL_STEP name=libraryB phase=3 index=2 pos=(-3166.5, 72.0, -1310.5) target=BlockPos{x=-3167, y=72, z=-1311} nativeStair=true onGround=false hp=19.573332
+WILD275_NATIVE ARCHIVE260 ACTUAL_STEP name=libraryB phase=3 index=1 pos=(-3166.5, 72.0, -1309.5) target=BlockPos{x=-3167, y=72, z=-1310} nativeStair=false onGround=false hp=19.573332
+WILD275_NATIVE ARCHIVE260 ACTUAL_STEP name=libraryB phase=3 index=0 pos=(-3166.5, 72.0, -1308.5) target=BlockPos{x=-3167, y=72, z=-1309} nativeStair=false onGround=false hp=19.573332
+WILD275_NATIVE ARCHIVE260 CASE_RESULT name=libraryB status=PASS reason=actualNativeStairsAndReturn actualSteps=64 actualStairSamples=14 defenseHits=7 hp=19.573332 pos=(-3166.5, 72.0, -1308.5) inventory=[1 iron_sword, 16 bread, 1 enchanted_book, 1 eye_armor_trim_smithing_template, 1 blind_eye, 14 paper, 12 book, 1 enchanted_book] actualMoved=[1 enchanted_book, 1 book, 5 paper, 1 blind_eye, 1 book, 1 book, 1 book, 1 book, 1 book, 1 paper, 1 book, 2 paper, 2 paper, 1 paper, 1 eye_armor_trim_smithing_template, 1 paper, 1 enchanted_book, 2 paper, 1 book, 2 book, 1 book, 1 book]
+WILD275_NATIVE ARCHIVE260 SITE_START name=prisonB uuid=1f95e368-f5ad-34f3-aa4f-3e5fe713eca0 pos=(-7415.5, 84.0, -9816.5) independentOneInitialPositioning=true ordinaryIron=true rawNativeTableSeed=1481762711330404172
+WILD275_NATIVE ARCHIVE260 NATIVE_FULL_STRUCTURE name=prisonB actualRoot=[-464, -614] box=BoundingBox{minX=-7420, minY=76, minZ=-9839, maxX=-7402, maxY=85, maxZ=-9817}
+WILD275_NATIVE ARCHIVE260 ACTUAL_STEP name=prisonB phase=1 index=0 pos=(-7415.5, 84.0, -9816.5) target=BlockPos{x=-7416, y=84, z=-9817} nativeStair=false onGround=false hp=20.0
+WILD275_NATIVE ARCHIVE260 ACTUAL_STEP name=prisonB phase=1 index=1 pos=(-7415.5, 84.0, -9817.5) target=BlockPos{x=-7416, y=84, z=-9818} nativeStair=true onGround=false hp=20.0
+WILD275_NATIVE ARCHIVE260 ACTUAL_STEP name=prisonB phase=1 index=2 pos=(-7415.5, 83.52000000000001, -9818.5) target=BlockPos{x=-7416, y=83, z=-9819} nativeStair=true onGround=false hp=20.0
+WILD275_NATIVE ARCHIVE260 ACTUAL_STEP name=prisonB phase=1 index=3 pos=(-7415.5, 82.56000000000003, -9819.5) target=BlockPos{x=-7416, y=82, z=-9820} nativeStair=true onGround=false hp=20.0
+WILD275_NATIVE ARCHIVE260 ACTUAL_STEP name=prisonB phase=1 index=4 pos=(-7415.5, 81.52000000000005, -9820.5) target=BlockPos{x=-7416, y=81, z=-9821} nativeStair=true onGround=false hp=20.0
+WILD275_NATIVE ARCHIVE260 ACTUAL_STEP name=prisonB phase=1 index=5 pos=(-7415.5, 80.56000000000007, -9821.5) target=BlockPos{x=-7416, y=80, z=-9822} nativeStair=true onGround=false hp=20.0
+WILD275_NATIVE ARCHIVE260 ACTUAL_STEP name=prisonB phase=1 index=6 pos=(-7415.5, 79.5200000000001, -9822.5) target=BlockPos{x=-7416, y=79, z=-9823} nativeStair=true onGround=false hp=20.0
+WILD275_NATIVE ARCHIVE260 ACTUAL_STEP name=prisonB phase=1 index=7 pos=(-7415.5, 78.56000000000012, -9823.5) target=BlockPos{x=-7416, y=78, z=-9824} nativeStair=true onGround=false hp=20.0
+WILD275_NATIVE ARCHIVE260 ACTUAL_STEP name=prisonB phase=1 index=8 pos=(-7415.5, 77.12000000000015, -9824.5) target=BlockPos{x=-7416, y=77, z=-9825} nativeStair=false onGround=false hp=20.0
+WILD275_NATIVE ARCHIVE260 ACTUAL_STEP name=prisonB phase=1 index=9 pos=(-7414.5, 77.0, -9824.5) target=BlockPos{x=-7415, y=77, z=-9825} nativeStair=false onGround=false hp=20.0
+WILD275_NATIVE ARCHIVE260 ACTUAL_STEP name=prisonB phase=1 index=10 pos=(-7413.5, 77.0, -9824.5) target=BlockPos{x=-7414, y=77, z=-9825} nativeStair=false onGround=false hp=20.0
+WILD275_NATIVE ARCHIVE260 ACTUAL_STEP name=prisonB phase=1 index=11 pos=(-7412.5, 77.0, -9824.5) target=BlockPos{x=-7413, y=77, z=-9825} nativeStair=false onGround=false hp=20.0
+WILD275_NATIVE ARCHIVE260 ACTUAL_STEP name=prisonB phase=1 index=12 pos=(-7411.5, 77.0, -9824.5) target=BlockPos{x=-7412, y=77, z=-9825} nativeStair=false onGround=false hp=20.0
+WILD275_NATIVE ARCHIVE260 ACTUAL_STEP name=prisonB phase=1 index=13 pos=(-7410.5, 77.0, -9824.5) target=BlockPos{x=-7411, y=77, z=-9825} nativeStair=false onGround=false hp=20.0
+WILD275_NATIVE ARCHIVE260 ACTUAL_STEP name=prisonB phase=1 index=14 pos=(-7409.5, 77.0, -9824.5) target=BlockPos{x=-7410, y=77, z=-9825} nativeStair=false onGround=false hp=20.0
+WILD275_NATIVE ARCHIVE260 ACTUAL_STEP name=prisonB phase=1 index=15 pos=(-7408.5, 77.0, -9824.5) target=BlockPos{x=-7409, y=77, z=-9825} nativeStair=false onGround=false hp=20.0
+WILD275_NATIVE ARCHIVE260 ACTUAL_STEP name=prisonB phase=1 index=16 pos=(-7407.5, 77.0, -9824.5) target=BlockPos{x=-7408, y=77, z=-9825} nativeStair=false onGround=false hp=20.0
+WILD275_NATIVE ARCHIVE260 ACTUAL_STEP name=prisonB phase=1 index=17 pos=(-7406.5, 77.0, -9824.5) target=BlockPos{x=-7407, y=77, z=-9825} nativeStair=false onGround=false hp=20.0
+WILD275_NATIVE ARCHIVE260 ACTUAL_STEP name=prisonB phase=1 index=18 pos=(-7405.5, 77.0, -9824.5) target=BlockPos{x=-7406, y=77, z=-9825} nativeStair=false onGround=false hp=20.0
+WILD275_NATIVE ARCHIVE260 ACTUAL_STEP name=prisonB phase=1 index=19 pos=(-7405.5, 77.0, -9825.5) target=BlockPos{x=-7406, y=77, z=-9826} nativeStair=false onGround=false hp=20.0
+WILD275_NATIVE ARCHIVE260 ACTUAL_STEP name=prisonB phase=1 index=20 pos=(-7405.5, 77.0, -9826.5) target=BlockPos{x=-7406, y=77, z=-9827} nativeStair=false onGround=false hp=20.0
+WILD275_NATIVE ARCHIVE260 ACTUAL_STEP name=prisonB phase=1 index=21 pos=(-7405.5, 77.0, -9827.5) target=BlockPos{x=-7406, y=77, z=-9828} nativeStair=false onGround=false hp=20.0
+WILD275_NATIVE ARCHIVE260 ACTUAL_STEP name=prisonB phase=1 index=22 pos=(-7406.5, 77.0, -9827.5) target=BlockPos{x=-7407, y=77, z=-9828} nativeStair=false onGround=false hp=20.0
+WILD275_NATIVE ARCHIVE260 ACTUAL_STEP name=prisonB phase=1 index=23 pos=(-7406.5, 77.0, -9828.5) target=BlockPos{x=-7407, y=77, z=-9829} nativeStair=false onGround=false hp=20.0
+WILD275_NATIVE ARCHIVE260 ACTUAL_STEP name=prisonB phase=1 index=24 pos=(-7406.5, 77.0, -9829.5) target=BlockPos{x=-7407, y=77, z=-9830} nativeStair=false onGround=false hp=20.0
+WILD275_NATIVE ARCHIVE260 ACTUAL_STEP name=prisonB phase=1 index=25 pos=(-7406.5, 77.0, -9830.5) target=BlockPos{x=-7407, y=77, z=-9831} nativeStair=false onGround=false hp=20.0
+WILD275_NATIVE ARCHIVE260 ACTUAL_STEP name=prisonB phase=1 index=26 pos=(-7406.5, 77.0, -9831.5) target=BlockPos{x=-7407, y=77, z=-9832} nativeStair=false onGround=false hp=20.0
+WILD275_NATIVE ARCHIVE260 ACTUAL_STEP name=prisonB phase=1 index=27 pos=(-7406.5, 77.0, -9832.5) target=BlockPos{x=-7407, y=77, z=-9833} nativeStair=false onGround=false hp=20.0
+WILD275_NATIVE ARCHIVE260 ACTUAL_STEP name=prisonB phase=1 index=28 pos=(-7406.5, 77.0, -9833.5) target=BlockPos{x=-7407, y=77, z=-9834} nativeStair=false onGround=false hp=20.0
+WILD275_NATIVE ARCHIVE260 ACTUAL_STEP name=prisonB phase=1 index=29 pos=(-7405.5, 77.0, -9833.5) target=BlockPos{x=-7406, y=77, z=-9834} nativeStair=false onGround=false hp=20.0
+WILD275_NATIVE ARCHIVE260 ACTUAL_STEP name=prisonB phase=1 index=30 pos=(-7404.5, 77.0, -9833.5) target=BlockPos{x=-7405, y=77, z=-9834} nativeStair=false onGround=false hp=20.0
+WILD275_NATIVE ARCHIVE260 ACTUAL_NATIVE_CACHE name=prisonB first=true use=CONSUME table=riftstrata:chests/wilderness/iron_cells originalSeed=1481762711330404172 taken=[3 armor_piercing_arrow, 2 iron_ingot, 1 iron_ingot, 1 armor_piercing_arrow, 1 bread, 1 bread] exactIds=[riftstrata:armor_piercing_arrow=3, minecraft:iron_ingot=2, minecraft:iron_ingot=1, riftstrata:armor_piercing_arrow=1, minecraft:bread=1, minecraft:bread=1] emptyAfter=true
+WILD275_NATIVE ARCHIVE260 ACTUAL_NATIVE_CACHE name=prisonB first=false use=CONSUME table= originalSeed=0 taken=[] exactIds=[] emptyAfter=true
+WILD275_NATIVE ARCHIVE260 ACTUAL_STEP name=prisonB phase=3 index=30 pos=(-7404.5, 77.0, -9833.5) target=BlockPos{x=-7405, y=77, z=-9834} nativeStair=false onGround=false hp=20.0
+WILD275_NATIVE ARCHIVE260 ACTUAL_STEP name=prisonB phase=3 index=29 pos=(-7405.5, 77.0, -9833.5) target=BlockPos{x=-7406, y=77, z=-9834} nativeStair=false onGround=false hp=20.0
+WILD275_NATIVE ARCHIVE260 REAL_DEFENSE 3e1ee709-7989-49e6-aec3-a839b64a5e46 23.0->17.0
+WILD275_NATIVE ARCHIVE260 ACTUAL_STEP name=prisonB phase=3 index=28 pos=(-7406.5, 77.0, -9833.5) target=BlockPos{x=-7407, y=77, z=-9834} nativeStair=false onGround=false hp=20.0
+WILD275_NATIVE ARCHIVE260 ACTUAL_STEP name=prisonB phase=3 index=27 pos=(-7406.5, 77.0, -9832.5) target=BlockPos{x=-7407, y=77, z=-9833} nativeStair=false onGround=false hp=20.0
+WILD275_NATIVE ARCHIVE260 REAL_DEFENSE 3e1ee709-7989-49e6-aec3-a839b64a5e46 17.0->11.000001
+WILD275_NATIVE ARCHIVE260 ACTUAL_STEP name=prisonB phase=3 index=26 pos=(-7406.5, 77.0, -9831.5) target=BlockPos{x=-7407, y=77, z=-9832} nativeStair=false onGround=false hp=20.0
+WILD275_NATIVE ARCHIVE260 REAL_DEFENSE 3e1ee709-7989-49e6-aec3-a839b64a5e46 11.000001->5.000001
+WILD275_NATIVE ARCHIVE260 ACTUAL_STEP name=prisonB phase=3 index=25 pos=(-7406.5, 77.0, -9830.5) target=BlockPos{x=-7407, y=77, z=-9831} nativeStair=false onGround=false hp=20.0
+WILD275_NATIVE ARCHIVE260 ACTUAL_STEP name=prisonB phase=3 index=24 pos=(-7406.5, 77.0, -9829.5) target=BlockPos{x=-7407, y=77, z=-9830} nativeStair=false onGround=false hp=20.0
+WILD275_NATIVE ARCHIVE260 REAL_DEFENSE 3e1ee709-7989-49e6-aec3-a839b64a5e46 5.000001->0.0
+WILD275_NATIVE ARCHIVE260 ACTUAL_STEP name=prisonB phase=3 index=23 pos=(-7406.5, 77.0, -9828.5) target=BlockPos{x=-7407, y=77, z=-9829} nativeStair=false onGround=false hp=20.0
+WILD275_NATIVE ARCHIVE260 ACTUAL_STEP name=prisonB phase=3 index=22 pos=(-7406.5, 77.0, -9827.5) target=BlockPos{x=-7407, y=77, z=-9828} nativeStair=false onGround=false hp=20.0
+WILD275_NATIVE ARCHIVE260 ACTUAL_STEP name=prisonB phase=3 index=21 pos=(-7405.5, 77.0, -9827.5) target=BlockPos{x=-7406, y=77, z=-9828} nativeStair=false onGround=false hp=20.0
+WILD275_NATIVE ARCHIVE260 ACTUAL_STEP name=prisonB phase=3 index=20 pos=(-7405.5, 77.0, -9826.5) target=BlockPos{x=-7406, y=77, z=-9827} nativeStair=false onGround=false hp=20.0
+WILD275_NATIVE ARCHIVE260 ACTUAL_STEP name=prisonB phase=3 index=19 pos=(-7405.5, 77.0, -9825.5) target=BlockPos{x=-7406, y=77, z=-9826} nativeStair=false onGround=false hp=20.0
+WILD275_NATIVE ARCHIVE260 ACTUAL_STEP name=prisonB phase=3 index=18 pos=(-7405.5, 77.0, -9824.5) target=BlockPos{x=-7406, y=77, z=-9825} nativeStair=false onGround=false hp=20.0
+WILD275_NATIVE ARCHIVE260 ACTUAL_STEP name=prisonB phase=3 index=17 pos=(-7406.5, 77.0, -9824.5) target=BlockPos{x=-7407, y=77, z=-9825} nativeStair=false onGround=false hp=20.0
+WILD275_NATIVE ARCHIVE260 ACTUAL_STEP name=prisonB phase=3 index=16 pos=(-7407.5, 77.0, -9824.5) target=BlockPos{x=-7408, y=77, z=-9825} nativeStair=false onGround=false hp=20.0
+WILD275_NATIVE ARCHIVE260 ACTUAL_STEP name=prisonB phase=3 index=15 pos=(-7408.5, 77.0, -9824.5) target=BlockPos{x=-7409, y=77, z=-9825} nativeStair=false onGround=false hp=20.0
+WILD275_NATIVE ARCHIVE260 ACTUAL_STEP name=prisonB phase=3 index=14 pos=(-7409.5, 77.0, -9824.5) target=BlockPos{x=-7410, y=77, z=-9825} nativeStair=false onGround=false hp=20.0
+WILD275_NATIVE ARCHIVE260 ACTUAL_STEP name=prisonB phase=3 index=13 pos=(-7410.5, 77.0, -9824.5) target=BlockPos{x=-7411, y=77, z=-9825} nativeStair=false onGround=false hp=20.0
+WILD275_NATIVE ARCHIVE260 ACTUAL_STEP name=prisonB phase=3 index=12 pos=(-7411.5, 77.0, -9824.5) target=BlockPos{x=-7412, y=77, z=-9825} nativeStair=false onGround=false hp=20.0
+WILD275_NATIVE ARCHIVE260 ACTUAL_STEP name=prisonB phase=3 index=11 pos=(-7412.5, 77.0, -9824.5) target=BlockPos{x=-7413, y=77, z=-9825} nativeStair=false onGround=false hp=20.0
+WILD275_NATIVE ARCHIVE260 ACTUAL_STEP name=prisonB phase=3 index=10 pos=(-7413.5, 77.0, -9824.5) target=BlockPos{x=-7414, y=77, z=-9825} nativeStair=false onGround=false hp=20.0
+WILD275_NATIVE ARCHIVE260 ACTUAL_STEP name=prisonB phase=3 index=9 pos=(-7414.5, 77.0, -9824.5) target=BlockPos{x=-7415, y=77, z=-9825} nativeStair=false onGround=false hp=20.0
+WILD275_NATIVE ARCHIVE260 ACTUAL_STEP name=prisonB phase=3 index=8 pos=(-7415.5, 77.0, -9824.5) target=BlockPos{x=-7416, y=77, z=-9825} nativeStair=false onGround=false hp=20.0
+WILD275_NATIVE ARCHIVE260 ACTUAL_STEP name=prisonB phase=3 index=7 pos=(-7415.5, 78.0, -9823.5) target=BlockPos{x=-7416, y=78, z=-9824} nativeStair=true onGround=false hp=20.0
+WILD275_NATIVE ARCHIVE260 ACTUAL_STEP name=prisonB phase=3 index=6 pos=(-7415.5, 79.0, -9822.5) target=BlockPos{x=-7416, y=79, z=-9823} nativeStair=true onGround=false hp=20.0
+WILD275_NATIVE ARCHIVE260 ACTUAL_STEP name=prisonB phase=3 index=5 pos=(-7415.5, 80.0, -9821.5) target=BlockPos{x=-7416, y=80, z=-9822} nativeStair=true onGround=false hp=20.0
+WILD275_NATIVE ARCHIVE260 ACTUAL_STEP name=prisonB phase=3 index=4 pos=(-7415.5, 81.0, -9820.5) target=BlockPos{x=-7416, y=81, z=-9821} nativeStair=true onGround=false hp=20.0
+WILD275_NATIVE ARCHIVE260 ACTUAL_STEP name=prisonB phase=3 index=3 pos=(-7415.5, 82.0, -9819.5) target=BlockPos{x=-7416, y=82, z=-9820} nativeStair=true onGround=false hp=20.0
+WILD275_NATIVE ARCHIVE260 ACTUAL_STEP name=prisonB phase=3 index=2 pos=(-7415.5, 83.0, -9818.5) target=BlockPos{x=-7416, y=83, z=-9819} nativeStair=true onGround=false hp=20.0
+WILD275_NATIVE ARCHIVE260 ACTUAL_STEP name=prisonB phase=3 index=1 pos=(-7415.5, 84.0, -9817.5) target=BlockPos{x=-7416, y=84, z=-9818} nativeStair=true onGround=false hp=20.0
+WILD275_NATIVE ARCHIVE260 ACTUAL_STEP name=prisonB phase=3 index=0 pos=(-7415.5, 84.0, -9816.5) target=BlockPos{x=-7416, y=84, z=-9817} nativeStair=false onGround=false hp=20.0
+WILD275_NATIVE ARCHIVE260 CASE_RESULT name=prisonB status=PASS reason=actualNativeStairsAndReturn actualSteps=62 actualStairSamples=14 defenseHits=4 hp=20.0 pos=(-7415.5, 84.0, -9816.5) inventory=[1 iron_sword, 18 bread, 3 iron_ingot, 4 armor_piercing_arrow] actualMoved=[3 armor_piercing_arrow, 2 iron_ingot, 1 iron_ingot, 1 armor_piercing_arrow, 1 bread, 1 bread]
+WILD275_NATIVE ARCHIVE260 SUMMARY completeSites=2 total=2 independentInitialPositionings=true
+WILD275_NATIVE ARCHIVE260 COMPLETE_FOR_STOP
+[04:40:54] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[04:40:54] [Server thread/INFO] [minecraft/MinecraftServer]: Saving players
+[04:40:54] [Server thread/INFO] [minecraft/MinecraftServer]: Saving worlds
+[04:40:56] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Wild275Synthetic]'/minecraft:overworld
+[04:41:05] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Wild275Synthetic]'/minecraft:the_nether
+[04:41:05] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Wild275Synthetic]'/riftstrata:far_rift
+[04:41:05] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Wild275Synthetic]'/minecraft:the_end
+EXIT 0
+LOG_SHA 9cd1b7a6af40bd49524a5ebd74897197e68ab8e98d0ca1ff87c1e3c89e604147
+ORIGINAL_DONOR_POST_TREE_UNCHANGED (98, '0bb61fdec017e3a2ee7a36b87543eb52753310212d5da2a1afc5fad4729529f6')

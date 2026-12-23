@@ -1,0 +1,869 @@
+{
+  "product_sha256": "f77dca6f67d957d7c19041aa9b93053542ec7b6813b2ca32041a52e36b4425e9",
+  "production_difference_7504": [
+    "WorldEvents.class",
+    "WorldEvents$1.class"
+  ],
+  "archive_fixture_sha256": "6bfad39812cb8c858309e533489c6b0bd16f2371f139d63888c1822eb785f5a5",
+  "far_fixture_sha256": "f48cc6aaada3b1127b64bb0c744259e6b7062ece725606bc0d977185deb225a7",
+  "results": {
+    "archiveA": {
+      "runtime": "qa-wildlife-20261223/story260-latest/runtime-20261223-043559",
+      "raw_sha256": "df2950f8f231c7d420c3a37642b96f856ca3742d9c524cb5c8d48686fe59fee2",
+      "terminal_sha256": "750955d21594dd0c91cd6518336f4f61d29ef11be0b51286d7e0ef091babf5c6",
+      "actual_four_dimension_save_exit0": true,
+      "readback": [
+        {
+          "name": "libraryA",
+          "uuid": "4d6ba4ee-878a-3b50-b287-b63b9acf026a",
+          "player_dat_sha256": "b4f705fe408d88488d1036be2380e9b14742387315cbc6eae879eb0e4c70e69b",
+          "actual_full_item_inventory": [
+            {
+              "Slot": 0,
+              "id": "minecraft:iron_sword",
+              "Count": 1,
+              "tag": {
+                "Damage": 4
+              }
+            },
+            {
+              "Slot": 1,
+              "id": "minecraft:bread",
+              "Count": 16
+            },
+            {
+              "Slot": 2,
+              "id": "riftstrata:blind_eye",
+              "Count": 1
+            },
+            {
+              "Slot": 3,
+              "id": "minecraft:enchanted_book",
+              "Count": 1,
+              "tag": {
+                "StoredEnchantments": [
+                  {
+                    "lvl": 3,
+                    "id": "minecraft:protection"
+                  },
+                  {
+                    "lvl": 3,
+                    "id": "minecraft:power"
+                  }
+                ]
+              }
+            },
+            {
+              "Slot": 4,
+              "id": "minecraft:book",
+              "Count": 3
+            },
+            {
+              "Slot": 5,
+              "id": "minecraft:enchanted_book",
+              "Count": 1,
+              "tag": {
+                "StoredEnchantments": [
+                  {
+                    "lvl": 3,
+                    "id": "minecraft:piercing"
+                  }
+                ]
+              }
+            },
+            {
+              "Slot": 6,
+              "id": "minecraft:enchanted_book",
+              "Count": 1,
+              "tag": {
+                "StoredEnchantments": [
+                  {
+                    "lvl": 2,
+                    "id": "minecraft:quick_charge"
+                  },
+                  {
+                    "lvl": 4,
+                    "id": "minecraft:efficiency"
+                  }
+                ]
+              }
+            },
+            {
+              "Slot": 7,
+              "id": "minecraft:paper",
+              "Count": 15
+            },
+            {
+              "Slot": 8,
+              "id": "minecraft:eye_armor_trim_smithing_template",
+              "Count": 1
+            },
+            {
+              "Slot": 100,
+              "id": "minecraft:iron_boots",
+              "Count": 1,
+              "tag": {
+                "Damage": 0
+              }
+            },
+            {
+              "Slot": 101,
+              "id": "minecraft:iron_leggings",
+              "Count": 1,
+              "tag": {
+                "Damage": 0
+              }
+            },
+            {
+              "Slot": 102,
+              "id": "minecraft:iron_chestplate",
+              "Count": 1,
+              "tag": {
+                "Damage": 0
+              }
+            },
+            {
+              "Slot": 103,
+              "id": "minecraft:iron_helmet",
+              "Count": 1,
+              "tag": {
+                "Damage": 0
+              }
+            },
+            {
+              "Slot": -106,
+              "id": "minecraft:shield",
+              "Count": 1,
+              "tag": {
+                "Damage": 0
+              }
+            }
+          ],
+          "health": 20.0,
+          "dimension": "minecraft:overworld",
+          "position": [
+            -1719.5,
+            64.0,
+            -1086.5
+          ],
+          "bucket": {
+            "keepPacked": 0,
+            "x": -1726,
+            "y": 57,
+            "Items": [],
+            "z": -1068,
+            "id": "minecraft:barrel"
+          },
+          "actual_mod_items": [
+            [
+              "riftstrata:blind_eye",
+              1
+            ]
+          ],
+          "native_result": "WILD275_NATIVE ARCHIVE260 CASE_RESULT name=libraryA status=PASS reason=actualNativeStairsAndReturn actualSteps=54 actualStairSamples=14 defenseHits=4 hp=20.0 pos=(-1719.5, 64.0, -1086.5) inventory=[1 iron_sword, 16 bread, 1 blind_eye, 1 enchanted_book, 3 book, 1 enchanted_book, 1 enchanted_book, 15 paper, 1 eye_armor_trim_smithing_template] actualMoved=[1 eye_armor_trim_smithing_template, 1 paper, 1 paper, 1 enchanted_book, 1 paper, 1 enchanted_book, 1 paper, 1 book, 1 paper, 1 enchanted_book, 1 paper, 2 paper, 1 book, 1 paper, 1 paper, 1 paper, 1 blind_eye, 1 paper, 1 paper, 1 book, 1 paper, 1 paper]"
+        },
+        {
+          "name": "prisonA",
+          "uuid": "826ea6c9-d89e-3a88-9b68-8c1d8885b865",
+          "player_dat_sha256": "6a0f5e8f2408d42bf9a4e91b5fe3f146126a2378aa3707e56bf2f054ac792d26",
+          "actual_full_item_inventory": [
+            {
+              "Slot": 0,
+              "id": "minecraft:iron_sword",
+              "Count": 1,
+              "tag": {
+                "Damage": 4
+              }
+            },
+            {
+              "Slot": 1,
+              "id": "minecraft:bread",
+              "Count": 16
+            },
+            {
+              "Slot": 3,
+              "id": "minecraft:iron_leggings",
+              "Count": 1,
+              "tag": {
+                "Damage": 0
+              }
+            },
+            {
+              "Slot": 4,
+              "id": "minecraft:eye_armor_trim_smithing_template",
+              "Count": 1
+            },
+            {
+              "Slot": 5,
+              "id": "riftstrata:nightwatch_crossbow",
+              "Count": 1,
+              "tag": {
+                "Damage": 0
+              }
+            },
+            {
+              "Slot": 6,
+              "id": "minecraft:iron_sword",
+              "Count": 1,
+              "tag": {
+                "Damage": 0
+              }
+            },
+            {
+              "Slot": 7,
+              "id": "minecraft:apple",
+              "Count": 1
+            },
+            {
+              "Slot": 8,
+              "id": "riftstrata:iron_coffin_nail",
+              "Count": 1
+            },
+            {
+              "Slot": 100,
+              "id": "minecraft:iron_boots",
+              "Count": 1,
+              "tag": {
+                "Damage": 0
+              }
+            },
+            {
+              "Slot": 101,
+              "id": "minecraft:iron_leggings",
+              "Count": 1,
+              "tag": {
+                "Damage": 0
+              }
+            },
+            {
+              "Slot": 102,
+              "id": "minecraft:iron_chestplate",
+              "Count": 1,
+              "tag": {
+                "Damage": 0
+              }
+            },
+            {
+              "Slot": 103,
+              "id": "minecraft:iron_helmet",
+              "Count": 1,
+              "tag": {
+                "Damage": 0
+              }
+            },
+            {
+              "Slot": -106,
+              "id": "minecraft:shield",
+              "Count": 1,
+              "tag": {
+                "Damage": 0
+              }
+            }
+          ],
+          "health": 20.0,
+          "dimension": "minecraft:overworld",
+          "position": [
+            1080.5,
+            80.0,
+            2472.5
+          ],
+          "bucket": {
+            "keepPacked": 0,
+            "x": 1074,
+            "y": 73,
+            "Items": [],
+            "z": 2491,
+            "id": "minecraft:barrel"
+          },
+          "actual_mod_items": [
+            [
+              "riftstrata:iron_coffin_nail",
+              1
+            ],
+            [
+              "riftstrata:nightwatch_crossbow",
+              1
+            ]
+          ],
+          "native_result": "WILD275_NATIVE ARCHIVE260 CASE_RESULT name=prisonA status=PASS reason=actualNativeStairsAndReturn actualSteps=54 actualStairSamples=14 defenseHits=4 hp=20.0 pos=(1080.5, 80.0, 2472.5) inventory=[1 iron_sword, 16 bread, 1 iron_leggings, 1 eye_armor_trim_smithing_template, 1 nightwatch_crossbow, 1 iron_sword, 1 apple, 1 iron_coffin_nail] actualMoved=[1 iron_coffin_nail, 1 apple, 1 iron_sword, 1 nightwatch_crossbow, 1 eye_armor_trim_smithing_template, 1 iron_leggings]"
+        }
+      ]
+    },
+    "archiveB": {
+      "runtime": "qa-wildlife-20261223/story260-latest/runtime-20261223-043830",
+      "raw_sha256": "9cd1b7a6af40bd49524a5ebd74897197e68ab8e98d0ca1ff87c1e3c89e604147",
+      "terminal_sha256": "879c401e56b55c28169eba968d40282c4551273e0fd861a696da5d82904f388a",
+      "actual_four_dimension_save_exit0": true,
+      "readback": [
+        {
+          "name": "libraryB",
+          "uuid": "4d4fcd56-8f9d-3e21-82bc-094cfe53337b",
+          "player_dat_sha256": "22d43bfdfbb8718ccc472cdad8bea5194d8a8045b7d8463eca9892bc7d6a97d4",
+          "actual_full_item_inventory": [
+            {
+              "Slot": 0,
+              "id": "minecraft:iron_sword",
+              "Count": 1,
+              "tag": {
+                "Damage": 7
+              }
+            },
+            {
+              "Slot": 1,
+              "id": "minecraft:bread",
+              "Count": 16
+            },
+            {
+              "Slot": 3,
+              "id": "minecraft:enchanted_book",
+              "Count": 1,
+              "tag": {
+                "StoredEnchantments": [
+                  {
+                    "lvl": 3,
+                    "id": "riftstrata:mana_leech"
+                  }
+                ]
+              }
+            },
+            {
+              "Slot": 4,
+              "id": "minecraft:eye_armor_trim_smithing_template",
+              "Count": 1
+            },
+            {
+              "Slot": 5,
+              "id": "riftstrata:blind_eye",
+              "Count": 1
+            },
+            {
+              "Slot": 6,
+              "id": "minecraft:paper",
+              "Count": 14
+            },
+            {
+              "Slot": 7,
+              "id": "minecraft:book",
+              "Count": 12
+            },
+            {
+              "Slot": 8,
+              "id": "minecraft:enchanted_book",
+              "Count": 1,
+              "tag": {
+                "StoredEnchantments": [
+                  {
+                    "lvl": 3,
+                    "id": "riftstrata:mana_capacity"
+                  },
+                  {
+                    "lvl": 2,
+                    "id": "minecraft:punch"
+                  }
+                ]
+              }
+            },
+            {
+              "Slot": 100,
+              "id": "minecraft:iron_boots",
+              "Count": 1,
+              "tag": {
+                "Damage": 3
+              }
+            },
+            {
+              "Slot": 101,
+              "id": "minecraft:iron_leggings",
+              "Count": 1,
+              "tag": {
+                "Damage": 3
+              }
+            },
+            {
+              "Slot": 102,
+              "id": "minecraft:iron_chestplate",
+              "Count": 1,
+              "tag": {
+                "Damage": 3
+              }
+            },
+            {
+              "Slot": 103,
+              "id": "minecraft:iron_helmet",
+              "Count": 1,
+              "tag": {
+                "Damage": 3
+              }
+            },
+            {
+              "Slot": -106,
+              "id": "minecraft:shield",
+              "Count": 1,
+              "tag": {
+                "Damage": 0
+              }
+            }
+          ],
+          "health": 19.573331832885742,
+          "dimension": "minecraft:overworld",
+          "position": [
+            -3166.5,
+            72.0,
+            -1308.5
+          ],
+          "bucket": {
+            "keepPacked": 0,
+            "x": -3156,
+            "y": 65,
+            "Items": [],
+            "z": -1328,
+            "id": "minecraft:barrel"
+          },
+          "actual_mod_items": [
+            [
+              "riftstrata:blind_eye",
+              1
+            ]
+          ],
+          "native_result": "WILD275_NATIVE ARCHIVE260 CASE_RESULT name=libraryB status=PASS reason=actualNativeStairsAndReturn actualSteps=64 actualStairSamples=14 defenseHits=7 hp=19.573332 pos=(-3166.5, 72.0, -1308.5) inventory=[1 iron_sword, 16 bread, 1 enchanted_book, 1 eye_armor_trim_smithing_template, 1 blind_eye, 14 paper, 12 book, 1 enchanted_book] actualMoved=[1 enchanted_book, 1 book, 5 paper, 1 blind_eye, 1 book, 1 book, 1 book, 1 book, 1 book, 1 paper, 1 book, 2 paper, 2 paper, 1 paper, 1 eye_armor_trim_smithing_template, 1 paper, 1 enchanted_book, 2 paper, 1 book, 2 book, 1 book, 1 book]"
+        },
+        {
+          "name": "prisonB",
+          "uuid": "1f95e368-f5ad-34f3-aa4f-3e5fe713eca0",
+          "player_dat_sha256": "ed96a4c1c929cabd24fc5cd21745c59ff3012ebf1c495101a2ed2c389d9c7d2d",
+          "actual_full_item_inventory": [
+            {
+              "Slot": 0,
+              "id": "minecraft:iron_sword",
+              "Count": 1,
+              "tag": {
+                "Damage": 4
+              }
+            },
+            {
+              "Slot": 1,
+              "id": "minecraft:bread",
+              "Count": 18
+            },
+            {
+              "Slot": 7,
+              "id": "minecraft:iron_ingot",
+              "Count": 3
+            },
+            {
+              "Slot": 8,
+              "id": "riftstrata:armor_piercing_arrow",
+              "Count": 4
+            },
+            {
+              "Slot": 100,
+              "id": "minecraft:iron_boots",
+              "Count": 1,
+              "tag": {
+                "Damage": 0
+              }
+            },
+            {
+              "Slot": 101,
+              "id": "minecraft:iron_leggings",
+              "Count": 1,
+              "tag": {
+                "Damage": 0
+              }
+            },
+            {
+              "Slot": 102,
+              "id": "minecraft:iron_chestplate",
+              "Count": 1,
+              "tag": {
+                "Damage": 0
+              }
+            },
+            {
+              "Slot": 103,
+              "id": "minecraft:iron_helmet",
+              "Count": 1,
+              "tag": {
+                "Damage": 0
+              }
+            },
+            {
+              "Slot": -106,
+              "id": "minecraft:shield",
+              "Count": 1,
+              "tag": {
+                "Damage": 0
+              }
+            }
+          ],
+          "health": 20.0,
+          "dimension": "minecraft:overworld",
+          "position": [
+            -7415.5,
+            84.0,
+            -9816.5
+          ],
+          "bucket": {
+            "keepPacked": 0,
+            "x": -7405,
+            "y": 77,
+            "Items": [],
+            "z": -9835,
+            "id": "minecraft:barrel"
+          },
+          "actual_mod_items": [
+            [
+              "riftstrata:armor_piercing_arrow",
+              4
+            ]
+          ],
+          "native_result": "WILD275_NATIVE ARCHIVE260 CASE_RESULT name=prisonB status=PASS reason=actualNativeStairsAndReturn actualSteps=62 actualStairSamples=14 defenseHits=4 hp=20.0 pos=(-7415.5, 84.0, -9816.5) inventory=[1 iron_sword, 18 bread, 3 iron_ingot, 4 armor_piercing_arrow] actualMoved=[3 armor_piercing_arrow, 2 iron_ingot, 1 iron_ingot, 1 armor_piercing_arrow, 1 bread, 1 bread]"
+        }
+      ]
+    },
+    "far": {
+      "runtime": "qa-wildlife-20261223/story260-latest/runtime-20261223-044153",
+      "raw_sha256": "d8a81bb92a8e2ac1185004315fa71b2d228696873ceb2bb99aedd114b8dd7f04",
+      "terminal_sha256": "cddbd2a206c04738c62de1c6bc4cb78eb67f0bca55818de32eb7ccfd155f185d",
+      "actual_four_dimension_save_exit0": true,
+      "readback": [
+        {
+          "name": "court",
+          "uuid": "b2b028a2-4916-3ce8-8799-cbb2ab1d60c3",
+          "player_dat_sha256": "7975f1f17ce001afb50fb9a24d1702421cebb4358e29200954c27501bce949ca",
+          "actual_full_item_inventory": [
+            {
+              "Slot": 0,
+              "id": "minecraft:iron_sword",
+              "Count": 1,
+              "tag": {
+                "Damage": 0
+              }
+            },
+            {
+              "Slot": 1,
+              "id": "minecraft:bread",
+              "Count": 16
+            },
+            {
+              "Slot": 5,
+              "id": "riftstrata:old_king_seal",
+              "Count": 1
+            },
+            {
+              "Slot": 6,
+              "id": "minecraft:iron_horse_armor",
+              "Count": 1
+            },
+            {
+              "Slot": 7,
+              "id": "minecraft:iron_sword",
+              "Count": 1,
+              "tag": {
+                "Damage": 0
+              }
+            },
+            {
+              "Slot": 8,
+              "id": "minecraft:iron_helmet",
+              "Count": 1,
+              "tag": {
+                "Damage": 0
+              }
+            },
+            {
+              "Slot": 100,
+              "id": "minecraft:iron_boots",
+              "Count": 1,
+              "tag": {
+                "Damage": 0
+              }
+            },
+            {
+              "Slot": 101,
+              "id": "minecraft:iron_leggings",
+              "Count": 1,
+              "tag": {
+                "Damage": 0
+              }
+            },
+            {
+              "Slot": 102,
+              "id": "minecraft:iron_chestplate",
+              "Count": 1,
+              "tag": {
+                "Damage": 0
+              }
+            },
+            {
+              "Slot": 103,
+              "id": "minecraft:iron_helmet",
+              "Count": 1,
+              "tag": {
+                "Damage": 0
+              }
+            },
+            {
+              "Slot": -106,
+              "id": "minecraft:shield",
+              "Count": 1,
+              "tag": {
+                "Damage": 0
+              }
+            }
+          ],
+          "health": 20.0,
+          "dimension": "riftstrata:far_rift",
+          "position": [
+            1119.5,
+            74.0,
+            1784.5
+          ],
+          "bucket": {
+            "keepPacked": 0,
+            "x": 1117,
+            "y": 74,
+            "Items": [],
+            "z": 1796,
+            "id": "minecraft:barrel"
+          },
+          "actual_mod_items": [
+            [
+              "riftstrata:old_king_seal",
+              1
+            ]
+          ],
+          "native_result": "WILD275_NATIVE FAR_LOOT260 CASE_RESULT name=court status=PASS reason=actualNativeSurfaceWalkAndReturn actualSteps=32 actualStairSamples=0 defenseHits=0 hp=20.0 pos=(1119.5, 74.0, 1784.5) inventory=[1 iron_sword, 16 bread, 1 old_king_seal, 1 iron_horse_armor, 1 iron_sword, 1 iron_helmet] actualMoved=[1 iron_helmet, 1 iron_sword, 1 iron_horse_armor, 1 old_king_seal]"
+        },
+        {
+          "name": "star_compact",
+          "uuid": "a984fd79-4002-3788-add1-76ec1110dc67",
+          "player_dat_sha256": "6d9d552b6e103ff812a3f1eb8f8b414cad06a9c0c64767580ac17caa6d100bab",
+          "actual_full_item_inventory": [
+            {
+              "Slot": 0,
+              "id": "minecraft:iron_sword",
+              "Count": 1,
+              "tag": {
+                "Damage": 0
+              }
+            },
+            {
+              "Slot": 1,
+              "id": "minecraft:bread",
+              "Count": 16
+            },
+            {
+              "Slot": 7,
+              "id": "minecraft:spyglass",
+              "Count": 1
+            },
+            {
+              "Slot": 8,
+              "id": "minecraft:compass",
+              "Count": 1
+            },
+            {
+              "Slot": 100,
+              "id": "minecraft:iron_boots",
+              "Count": 1,
+              "tag": {
+                "Damage": 0
+              }
+            },
+            {
+              "Slot": 101,
+              "id": "minecraft:iron_leggings",
+              "Count": 1,
+              "tag": {
+                "Damage": 0
+              }
+            },
+            {
+              "Slot": 102,
+              "id": "minecraft:iron_chestplate",
+              "Count": 1,
+              "tag": {
+                "Damage": 0
+              }
+            },
+            {
+              "Slot": 103,
+              "id": "minecraft:iron_helmet",
+              "Count": 1,
+              "tag": {
+                "Damage": 0
+              }
+            },
+            {
+              "Slot": -106,
+              "id": "minecraft:shield",
+              "Count": 1,
+              "tag": {
+                "Damage": 0
+              }
+            }
+          ],
+          "health": 20.0,
+          "dimension": "riftstrata:far_rift",
+          "position": [
+            2079.5,
+            83.0,
+            -2695.5
+          ],
+          "bucket": {
+            "keepPacked": 0,
+            "x": 2084,
+            "y": 83,
+            "Items": [],
+            "z": -2700,
+            "id": "minecraft:barrel"
+          },
+          "actual_mod_items": [],
+          "native_result": "WILD275_NATIVE FAR_LOOT260 CASE_RESULT name=star_compact status=PASS reason=actualNativeSurfaceWalkAndReturn actualSteps=18 actualStairSamples=0 defenseHits=0 hp=20.0 pos=(2079.5, 83.0, -2695.5) inventory=[1 iron_sword, 16 bread, 1 spyglass, 1 compass] actualMoved=[1 compass, 1 spyglass]"
+        },
+        {
+          "name": "whale",
+          "uuid": "fc2aba86-bcf5-30da-b205-e4973bbf06d3",
+          "player_dat_sha256": "5b923e36720a929ca4f036d73464d81a06d3e13c9398cbbd20b98d1026f40e62",
+          "actual_full_item_inventory": [
+            {
+              "Slot": 0,
+              "id": "minecraft:iron_sword",
+              "Count": 1,
+              "tag": {
+                "Damage": 0
+              }
+            },
+            {
+              "Slot": 1,
+              "id": "minecraft:bread",
+              "Count": 16
+            },
+            {
+              "Slot": 2,
+              "id": "riftstrata:rift_featherbone",
+              "Count": 1
+            },
+            {
+              "Slot": 3,
+              "id": "minecraft:poisonous_potato",
+              "Count": 2
+            },
+            {
+              "Slot": 4,
+              "id": "minecraft:suspicious_stew",
+              "Count": 1,
+              "tag": {
+                "Effects": [
+                  {
+                    "EffectDuration": 200,
+                    "forge:effect_id": "minecraft:jump_boost",
+                    "EffectId": 8
+                  }
+                ]
+              }
+            },
+            {
+              "Slot": 5,
+              "id": "minecraft:gunpowder",
+              "Count": 4
+            },
+            {
+              "Slot": 6,
+              "id": "minecraft:coal",
+              "Count": 6
+            },
+            {
+              "Slot": 7,
+              "id": "minecraft:paper",
+              "Count": 14
+            },
+            {
+              "Slot": 8,
+              "id": "minecraft:wheat",
+              "Count": 10
+            },
+            {
+              "Slot": 100,
+              "id": "minecraft:iron_boots",
+              "Count": 1,
+              "tag": {
+                "Damage": 0
+              }
+            },
+            {
+              "Slot": 101,
+              "id": "minecraft:iron_leggings",
+              "Count": 1,
+              "tag": {
+                "Damage": 0
+              }
+            },
+            {
+              "Slot": 102,
+              "id": "minecraft:iron_chestplate",
+              "Count": 1,
+              "tag": {
+                "Damage": 0
+              }
+            },
+            {
+              "Slot": 103,
+              "id": "minecraft:iron_helmet",
+              "Count": 1,
+              "tag": {
+                "Damage": 0
+              }
+            },
+            {
+              "Slot": -106,
+              "id": "minecraft:shield",
+              "Count": 1,
+              "tag": {
+                "Damage": 0
+              }
+            }
+          ],
+          "health": 20.0,
+          "dimension": "riftstrata:far_rift",
+          "position": [
+            -227.5,
+            79.0,
+            3288.5
+          ],
+          "bucket": {
+            "keepPacked": 0,
+            "x": -228,
+            "y": 79,
+            "Items": [],
+            "z": 3298,
+            "id": "minecraft:barrel"
+          },
+          "actual_mod_items": [
+            [
+              "riftstrata:rift_featherbone",
+              1
+            ]
+          ],
+          "native_result": "WILD275_NATIVE FAR_LOOT260 CASE_RESULT name=whale status=PASS reason=actualNativeSurfaceWalkAndReturn actualSteps=20 actualStairSamples=0 defenseHits=0 hp=20.0 pos=(-227.5, 79.0, 3288.5) inventory=[1 iron_sword, 16 bread, 1 rift_featherbone, 2 poisonous_potato, 1 suspicious_stew, 4 gunpowder, 6 coal, 14 paper, 10 wheat] actualMoved=[1 wheat, 2 paper, 1 coal, 1 coal, 3 gunpowder, 2 paper, 3 wheat, 2 coal, 3 wheat, 1 paper, 1 coal, 3 wheat, 1 suspicious_stew, 1 poisonous_potato, 1 coal, 3 paper, 1 poisonous_potato, 1 gunpowder, 6 paper, 1 rift_featherbone]"
+        }
+      ]
+    }
+  },
+  "native_steps_total": 304,
+  "new_natural_items": [
+    "blind_eye",
+    "iron_coffin_nail",
+    "nightwatch_crossbow",
+    "armor_piercing_arrow",
+    "old_king_seal",
+    "rift_featherbone"
+  ],
+  "restrictions": [
+    "Controlled initial natural structure boundary; no unassisted discovery or cross-world route.",
+    "Physical p.move collision and stair rise, not GUI or onGround-true sampling.",
+    "Native open and inventory quickMove, same barrel empty on immediate reopen and separate on-disk read after genuine server EOF; not a cold re-login.",
+    "Star naturally did not roll a mod item. Library twice did not roll silver arrow. No rerolls."
+  ]
+}

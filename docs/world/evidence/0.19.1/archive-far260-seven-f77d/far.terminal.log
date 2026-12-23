@@ -1,0 +1,108 @@
+ACTUAL_ORIGINAL_FULL_UNOPENED court (1117, 74, 1796) -8072710565805676465 nativeStructureRoot (69, 111)
+ACTUAL_ORIGINAL_FULL_UNOPENED star_compact (2084, 83, -2700) -3664967654727286563 nativeStructureRoot (129, -169)
+ACTUAL_ORIGINAL_FULL_UNOPENED whale (-228, 79, 3298) -1526180441905080434 nativeStructureRoot (-15, 205)
+ORIGINAL_DONOR_PRE_TREE (43, 'c8a2a93b86585314926078eed938e18c3ad96467da199fc2192855f1a70fa169')
+GATE 4073144 4072732
+FOLDER /workspace/scratch/8b668d397669/qa-wildlife-20261223/story260-latest/runtime-20261223-044153
+PRODUCT_SHA f77dca6f67d957d7c19041aa9b93053542ec7b6813b2ca32041a52e36b4425e9
+PRIVATE_FIXTURE_SHA f48cc6aaada3b1127b64bb0c744259e6b7062ece725606bc0d977185deb225a7
+RUN ['/workspace/scratch/8b668d397669/qa-common/jdk/jdk-17.0.21.1+2/bin/java', '-Xms256m', '-Xmx1150m', '-XX:ActiveProcessorCount=1', '-Driftwild275qa=true', '-Driftwild275qa.suite=far-loot-three', '@libraries/net/minecraftforge/forge/1.20.1-47.3.0/unix_args.txt', 'nogui']
+[04:42:18] [Yggdrasil Key Fetcher/ERROR] [mojang/YggdrasilServicesKeyInfo]: Failed to request yggdrasil public key
+[04:42:57] [Server thread/INFO] [minecraft/DedicatedServer]: Done (32.369s)! For help, type "help"
+WILD275_NATIVE FAR_LOOT260 SITE_START name=court uuid=b2b028a2-4916-3ce8-8799-cbb2ab1d60c3 pos=(1119.5, 74.0, 1784.5) independentOneInitialPositioning=true actualDimension=riftstrata:far_rift ordinaryIron=true rawNativeTableSeed=-8072710565805676465
+WILD275_NATIVE FAR_LOOT260 NATIVE_FULL_STRUCTURE name=court actualRoot=[69, 111] box=BoundingBox{minX=1112, minY=73, minZ=1784, maxX=1128, maxY=86, maxZ=1802}
+WILD275_NATIVE FAR_LOOT260 ACTUAL_STEP name=court phase=1 index=0 pos=(1119.5, 74.0, 1784.5) target=BlockPos{x=1119, y=74, z=1784} nativeStair=false onGround=false hp=20.0
+WILD275_NATIVE FAR_LOOT260 ACTUAL_STEP name=court phase=1 index=1 pos=(1118.5, 74.0, 1784.5) target=BlockPos{x=1118, y=74, z=1784} nativeStair=false onGround=false hp=20.0
+WILD275_NATIVE FAR_LOOT260 ACTUAL_STEP name=court phase=1 index=2 pos=(1118.5, 74.0, 1785.5) target=BlockPos{x=1118, y=74, z=1785} nativeStair=false onGround=false hp=20.0
+WILD275_NATIVE FAR_LOOT260 ACTUAL_STEP name=court phase=1 index=3 pos=(1117.5, 74.0, 1785.5) target=BlockPos{x=1117, y=74, z=1785} nativeStair=false onGround=false hp=20.0
+WILD275_NATIVE FAR_LOOT260 ACTUAL_STEP name=court phase=1 index=4 pos=(1117.5, 74.0, 1786.5) target=BlockPos{x=1117, y=74, z=1786} nativeStair=false onGround=false hp=20.0
+WILD275_NATIVE FAR_LOOT260 ACTUAL_STEP name=court phase=1 index=5 pos=(1117.5, 74.0, 1787.5) target=BlockPos{x=1117, y=74, z=1787} nativeStair=false onGround=false hp=20.0
+WILD275_NATIVE FAR_LOOT260 ACTUAL_STEP name=court phase=1 index=6 pos=(1116.5, 74.0, 1787.5) target=BlockPos{x=1116, y=74, z=1787} nativeStair=false onGround=false hp=20.0
+WILD275_NATIVE FAR_LOOT260 ACTUAL_STEP name=court phase=1 index=7 pos=(1116.5, 74.0, 1788.5) target=BlockPos{x=1116, y=74, z=1788} nativeStair=false onGround=false hp=20.0
+WILD275_NATIVE FAR_LOOT260 ACTUAL_STEP name=court phase=1 index=8 pos=(1116.5, 74.0, 1789.5) target=BlockPos{x=1116, y=74, z=1789} nativeStair=false onGround=false hp=20.0
+WILD275_NATIVE FAR_LOOT260 ACTUAL_STEP name=court phase=1 index=9 pos=(1116.5, 74.0, 1790.5) target=BlockPos{x=1116, y=74, z=1790} nativeStair=false onGround=false hp=20.0
+WILD275_NATIVE FAR_LOOT260 ACTUAL_STEP name=court phase=1 index=10 pos=(1116.5, 74.0, 1791.5) target=BlockPos{x=1116, y=74, z=1791} nativeStair=false onGround=false hp=20.0
+WILD275_NATIVE FAR_LOOT260 ACTUAL_STEP name=court phase=1 index=11 pos=(1117.5, 74.0, 1791.5) target=BlockPos{x=1117, y=74, z=1791} nativeStair=false onGround=false hp=20.0
+WILD275_NATIVE FAR_LOOT260 ACTUAL_STEP name=court phase=1 index=12 pos=(1117.5, 74.0, 1792.5) target=BlockPos{x=1117, y=74, z=1792} nativeStair=false onGround=false hp=20.0
+WILD275_NATIVE FAR_LOOT260 ACTUAL_STEP name=court phase=1 index=13 pos=(1117.5, 74.0, 1793.5) target=BlockPos{x=1117, y=74, z=1793} nativeStair=false onGround=false hp=20.0
+WILD275_NATIVE FAR_LOOT260 ACTUAL_STEP name=court phase=1 index=14 pos=(1117.5, 74.0, 1794.5) target=BlockPos{x=1117, y=74, z=1794} nativeStair=false onGround=false hp=20.0
+WILD275_NATIVE FAR_LOOT260 ACTUAL_STEP name=court phase=1 index=15 pos=(1117.5, 74.0, 1795.5) target=BlockPos{x=1117, y=74, z=1795} nativeStair=false onGround=false hp=20.0
+WILD275_NATIVE FAR_LOOT260 ACTUAL_NATIVE_CACHE name=court first=true use=CONSUME table=riftstrata:chests/wilderness/court originalSeed=-8072710565805676465 taken=[1 iron_helmet, 1 iron_sword, 1 iron_horse_armor, 1 old_king_seal] exactIds=[minecraft:iron_helmet=1, minecraft:iron_sword=1, minecraft:iron_horse_armor=1, riftstrata:old_king_seal=1] emptyAfter=true
+WILD275_NATIVE FAR_LOOT260 ACTUAL_NATIVE_CACHE name=court first=false use=CONSUME table= originalSeed=0 taken=[] exactIds=[] emptyAfter=true
+WILD275_NATIVE FAR_LOOT260 ACTUAL_STEP name=court phase=3 index=15 pos=(1117.5, 74.0, 1795.5) target=BlockPos{x=1117, y=74, z=1795} nativeStair=false onGround=false hp=20.0
+WILD275_NATIVE FAR_LOOT260 ACTUAL_STEP name=court phase=3 index=14 pos=(1117.5, 74.0, 1794.5) target=BlockPos{x=1117, y=74, z=1794} nativeStair=false onGround=false hp=20.0
+WILD275_NATIVE FAR_LOOT260 ACTUAL_STEP name=court phase=3 index=13 pos=(1117.5, 74.0, 1793.5) target=BlockPos{x=1117, y=74, z=1793} nativeStair=false onGround=false hp=20.0
+WILD275_NATIVE FAR_LOOT260 ACTUAL_STEP name=court phase=3 index=12 pos=(1117.5, 74.0, 1792.5) target=BlockPos{x=1117, y=74, z=1792} nativeStair=false onGround=false hp=20.0
+WILD275_NATIVE FAR_LOOT260 ACTUAL_STEP name=court phase=3 index=11 pos=(1117.5, 74.0, 1791.5) target=BlockPos{x=1117, y=74, z=1791} nativeStair=false onGround=false hp=20.0
+WILD275_NATIVE FAR_LOOT260 ACTUAL_STEP name=court phase=3 index=10 pos=(1116.5, 74.0, 1791.5) target=BlockPos{x=1116, y=74, z=1791} nativeStair=false onGround=false hp=20.0
+WILD275_NATIVE FAR_LOOT260 ACTUAL_STEP name=court phase=3 index=9 pos=(1116.5, 74.0, 1790.5) target=BlockPos{x=1116, y=74, z=1790} nativeStair=false onGround=false hp=20.0
+WILD275_NATIVE FAR_LOOT260 ACTUAL_STEP name=court phase=3 index=8 pos=(1116.5, 74.0, 1789.5) target=BlockPos{x=1116, y=74, z=1789} nativeStair=false onGround=false hp=20.0
+WILD275_NATIVE FAR_LOOT260 ACTUAL_STEP name=court phase=3 index=7 pos=(1116.5, 74.0, 1788.5) target=BlockPos{x=1116, y=74, z=1788} nativeStair=false onGround=false hp=20.0
+WILD275_NATIVE FAR_LOOT260 ACTUAL_STEP name=court phase=3 index=6 pos=(1116.5, 74.0, 1787.5) target=BlockPos{x=1116, y=74, z=1787} nativeStair=false onGround=false hp=20.0
+WILD275_NATIVE FAR_LOOT260 ACTUAL_STEP name=court phase=3 index=5 pos=(1117.5, 74.0, 1787.5) target=BlockPos{x=1117, y=74, z=1787} nativeStair=false onGround=false hp=20.0
+WILD275_NATIVE FAR_LOOT260 ACTUAL_STEP name=court phase=3 index=4 pos=(1117.5, 74.0, 1786.5) target=BlockPos{x=1117, y=74, z=1786} nativeStair=false onGround=false hp=20.0
+WILD275_NATIVE FAR_LOOT260 ACTUAL_STEP name=court phase=3 index=3 pos=(1117.5, 74.0, 1785.5) target=BlockPos{x=1117, y=74, z=1785} nativeStair=false onGround=false hp=20.0
+WILD275_NATIVE FAR_LOOT260 ACTUAL_STEP name=court phase=3 index=2 pos=(1118.5, 74.0, 1785.5) target=BlockPos{x=1118, y=74, z=1785} nativeStair=false onGround=false hp=20.0
+WILD275_NATIVE FAR_LOOT260 ACTUAL_STEP name=court phase=3 index=1 pos=(1118.5, 74.0, 1784.5) target=BlockPos{x=1118, y=74, z=1784} nativeStair=false onGround=false hp=20.0
+WILD275_NATIVE FAR_LOOT260 ACTUAL_STEP name=court phase=3 index=0 pos=(1119.5, 74.0, 1784.5) target=BlockPos{x=1119, y=74, z=1784} nativeStair=false onGround=false hp=20.0
+WILD275_NATIVE FAR_LOOT260 CASE_RESULT name=court status=PASS reason=actualNativeSurfaceWalkAndReturn actualSteps=32 actualStairSamples=0 defenseHits=0 hp=20.0 pos=(1119.5, 74.0, 1784.5) inventory=[1 iron_sword, 16 bread, 1 old_king_seal, 1 iron_horse_armor, 1 iron_sword, 1 iron_helmet] actualMoved=[1 iron_helmet, 1 iron_sword, 1 iron_horse_armor, 1 old_king_seal]
+WILD275_NATIVE FAR_LOOT260 SITE_START name=star_compact uuid=a984fd79-4002-3788-add1-76ec1110dc67 pos=(2079.5, 83.0, -2695.5) independentOneInitialPositioning=true actualDimension=riftstrata:far_rift ordinaryIron=true rawNativeTableSeed=-3664967654727286563
+WILD275_NATIVE FAR_LOOT260 NATIVE_FULL_STRUCTURE name=star_compact actualRoot=[129, -169] box=BoundingBox{minX=2072, minY=82, minZ=-2712, maxX=2090, maxY=95, maxZ=-2696}
+WILD275_NATIVE FAR_LOOT260 ACTUAL_STEP name=star_compact phase=1 index=0 pos=(2079.5, 83.0, -2695.5) target=BlockPos{x=2079, y=83, z=-2696} nativeStair=false onGround=false hp=20.0
+WILD275_NATIVE FAR_LOOT260 ACTUAL_STEP name=star_compact phase=1 index=1 pos=(2079.5, 83.0, -2696.5) target=BlockPos{x=2079, y=83, z=-2697} nativeStair=false onGround=false hp=20.0
+WILD275_NATIVE FAR_LOOT260 ACTUAL_STEP name=star_compact phase=1 index=2 pos=(2079.5, 83.0, -2697.5) target=BlockPos{x=2079, y=83, z=-2698} nativeStair=false onGround=false hp=20.0
+WILD275_NATIVE FAR_LOOT260 ACTUAL_STEP name=star_compact phase=1 index=3 pos=(2079.5, 83.0, -2698.5) target=BlockPos{x=2079, y=83, z=-2699} nativeStair=false onGround=false hp=20.0
+WILD275_NATIVE FAR_LOOT260 ACTUAL_STEP name=star_compact phase=1 index=4 pos=(2079.5, 83.0, -2699.5) target=BlockPos{x=2079, y=83, z=-2700} nativeStair=false onGround=false hp=20.0
+WILD275_NATIVE FAR_LOOT260 ACTUAL_STEP name=star_compact phase=1 index=5 pos=(2080.5, 83.0, -2699.5) target=BlockPos{x=2080, y=83, z=-2700} nativeStair=false onGround=false hp=20.0
+WILD275_NATIVE FAR_LOOT260 ACTUAL_STEP name=star_compact phase=1 index=6 pos=(2081.5, 83.0, -2699.5) target=BlockPos{x=2081, y=83, z=-2700} nativeStair=false onGround=false hp=20.0
+WILD275_NATIVE FAR_LOOT260 ACTUAL_STEP name=star_compact phase=1 index=7 pos=(2082.5, 83.0, -2699.5) target=BlockPos{x=2082, y=83, z=-2700} nativeStair=false onGround=false hp=20.0
+WILD275_NATIVE FAR_LOOT260 ACTUAL_STEP name=star_compact phase=1 index=8 pos=(2083.5, 83.0, -2699.5) target=BlockPos{x=2083, y=83, z=-2700} nativeStair=false onGround=false hp=20.0
+WILD275_NATIVE FAR_LOOT260 ACTUAL_NATIVE_CACHE name=star_compact first=true use=CONSUME table=riftstrata:chests/wilderness/star_compact originalSeed=-3664967654727286563 taken=[1 compass, 1 spyglass] exactIds=[minecraft:compass=1, minecraft:spyglass=1] emptyAfter=true
+WILD275_NATIVE FAR_LOOT260 ACTUAL_NATIVE_CACHE name=star_compact first=false use=CONSUME table= originalSeed=0 taken=[] exactIds=[] emptyAfter=true
+WILD275_NATIVE FAR_LOOT260 ACTUAL_STEP name=star_compact phase=3 index=8 pos=(2083.5, 83.0, -2699.5) target=BlockPos{x=2083, y=83, z=-2700} nativeStair=false onGround=false hp=20.0
+WILD275_NATIVE FAR_LOOT260 ACTUAL_STEP name=star_compact phase=3 index=7 pos=(2082.5, 83.0, -2699.5) target=BlockPos{x=2082, y=83, z=-2700} nativeStair=false onGround=false hp=20.0
+WILD275_NATIVE FAR_LOOT260 ACTUAL_STEP name=star_compact phase=3 index=6 pos=(2081.5, 83.0, -2699.5) target=BlockPos{x=2081, y=83, z=-2700} nativeStair=false onGround=false hp=20.0
+WILD275_NATIVE FAR_LOOT260 ACTUAL_STEP name=star_compact phase=3 index=5 pos=(2080.5, 83.0, -2699.5) target=BlockPos{x=2080, y=83, z=-2700} nativeStair=false onGround=false hp=20.0
+WILD275_NATIVE FAR_LOOT260 ACTUAL_STEP name=star_compact phase=3 index=4 pos=(2079.5, 83.0, -2699.5) target=BlockPos{x=2079, y=83, z=-2700} nativeStair=false onGround=false hp=20.0
+WILD275_NATIVE FAR_LOOT260 ACTUAL_STEP name=star_compact phase=3 index=3 pos=(2079.5, 83.0, -2698.5) target=BlockPos{x=2079, y=83, z=-2699} nativeStair=false onGround=false hp=20.0
+WILD275_NATIVE FAR_LOOT260 ACTUAL_STEP name=star_compact phase=3 index=2 pos=(2079.5, 83.0, -2697.5) target=BlockPos{x=2079, y=83, z=-2698} nativeStair=false onGround=false hp=20.0
+WILD275_NATIVE FAR_LOOT260 ACTUAL_STEP name=star_compact phase=3 index=1 pos=(2079.5, 83.0, -2696.5) target=BlockPos{x=2079, y=83, z=-2697} nativeStair=false onGround=false hp=20.0
+WILD275_NATIVE FAR_LOOT260 ACTUAL_STEP name=star_compact phase=3 index=0 pos=(2079.5, 83.0, -2695.5) target=BlockPos{x=2079, y=83, z=-2696} nativeStair=false onGround=false hp=20.0
+WILD275_NATIVE FAR_LOOT260 CASE_RESULT name=star_compact status=PASS reason=actualNativeSurfaceWalkAndReturn actualSteps=18 actualStairSamples=0 defenseHits=0 hp=20.0 pos=(2079.5, 83.0, -2695.5) inventory=[1 iron_sword, 16 bread, 1 spyglass, 1 compass] actualMoved=[1 compass, 1 spyglass]
+WILD275_NATIVE FAR_LOOT260 SITE_START name=whale uuid=fc2aba86-bcf5-30da-b205-e4973bbf06d3 pos=(-227.5, 79.0, 3288.5) independentOneInitialPositioning=true actualDimension=riftstrata:far_rift ordinaryIron=true rawNativeTableSeed=-1526180441905080434
+WILD275_NATIVE FAR_LOOT260 NATIVE_FULL_STRUCTURE name=whale actualRoot=[-15, 205] box=BoundingBox{minX=-232, minY=78, minZ=3288, maxX=-216, maxY=91, maxZ=3306}
+WILD275_NATIVE FAR_LOOT260 ACTUAL_STEP name=whale phase=1 index=0 pos=(-227.5, 79.0, 3288.5) target=BlockPos{x=-228, y=79, z=3288} nativeStair=false onGround=false hp=20.0
+WILD275_NATIVE FAR_LOOT260 ACTUAL_STEP name=whale phase=1 index=1 pos=(-227.5, 79.0, 3289.5) target=BlockPos{x=-228, y=79, z=3289} nativeStair=false onGround=false hp=20.0
+WILD275_NATIVE FAR_LOOT260 ACTUAL_STEP name=whale phase=1 index=2 pos=(-227.5, 79.0, 3290.5) target=BlockPos{x=-228, y=79, z=3290} nativeStair=false onGround=false hp=20.0
+WILD275_NATIVE FAR_LOOT260 ACTUAL_STEP name=whale phase=1 index=3 pos=(-227.5, 79.0, 3291.5) target=BlockPos{x=-228, y=79, z=3291} nativeStair=false onGround=false hp=20.0
+WILD275_NATIVE FAR_LOOT260 ACTUAL_STEP name=whale phase=1 index=4 pos=(-227.5, 79.0, 3292.5) target=BlockPos{x=-228, y=79, z=3292} nativeStair=false onGround=false hp=20.0
+WILD275_NATIVE FAR_LOOT260 ACTUAL_STEP name=whale phase=1 index=5 pos=(-227.5, 79.0, 3293.5) target=BlockPos{x=-228, y=79, z=3293} nativeStair=false onGround=false hp=20.0
+WILD275_NATIVE FAR_LOOT260 ACTUAL_STEP name=whale phase=1 index=6 pos=(-227.5, 79.0, 3294.5) target=BlockPos{x=-228, y=79, z=3294} nativeStair=false onGround=false hp=20.0
+WILD275_NATIVE FAR_LOOT260 ACTUAL_STEP name=whale phase=1 index=7 pos=(-227.5, 79.0, 3295.5) target=BlockPos{x=-228, y=79, z=3295} nativeStair=false onGround=false hp=20.0
+WILD275_NATIVE FAR_LOOT260 ACTUAL_STEP name=whale phase=1 index=8 pos=(-227.5, 79.0, 3296.5) target=BlockPos{x=-228, y=79, z=3296} nativeStair=false onGround=false hp=20.0
+WILD275_NATIVE FAR_LOOT260 ACTUAL_STEP name=whale phase=1 index=9 pos=(-227.5, 79.0, 3297.5) target=BlockPos{x=-228, y=79, z=3297} nativeStair=false onGround=false hp=20.0
+WILD275_NATIVE FAR_LOOT260 ACTUAL_NATIVE_CACHE name=whale first=true use=CONSUME table=riftstrata:chests/wilderness/whale originalSeed=-1526180441905080434 taken=[1 wheat, 2 paper, 1 coal, 1 coal, 3 gunpowder, 2 paper, 3 wheat, 2 coal, 3 wheat, 1 paper, 1 coal, 3 wheat, 1 suspicious_stew, 1 poisonous_potato, 1 coal, 3 paper, 1 poisonous_potato, 1 gunpowder, 6 paper, 1 rift_featherbone] exactIds=[minecraft:wheat=1, minecraft:paper=2, minecraft:coal=1, minecraft:coal=1, minecraft:gunpowder=3, minecraft:paper=2, minecraft:wheat=3, minecraft:coal=2, minecraft:wheat=3, minecraft:paper=1, minecraft:coal=1, minecraft:wheat=3, minecraft:suspicious_stew=1, minecraft:poisonous_potato=1, minecraft:coal=1, minecraft:paper=3, minecraft:poisonous_potato=1, minecraft:gunpowder=1, minecraft:paper=6, riftstrata:rift_featherbone=1] emptyAfter=true
+WILD275_NATIVE FAR_LOOT260 ACTUAL_NATIVE_CACHE name=whale first=false use=CONSUME table= originalSeed=0 taken=[] exactIds=[] emptyAfter=true
+WILD275_NATIVE FAR_LOOT260 ACTUAL_STEP name=whale phase=3 index=9 pos=(-227.5, 79.0, 3297.5) target=BlockPos{x=-228, y=79, z=3297} nativeStair=false onGround=false hp=20.0
+WILD275_NATIVE FAR_LOOT260 ACTUAL_STEP name=whale phase=3 index=8 pos=(-227.5, 79.0, 3296.5) target=BlockPos{x=-228, y=79, z=3296} nativeStair=false onGround=false hp=20.0
+WILD275_NATIVE FAR_LOOT260 ACTUAL_STEP name=whale phase=3 index=7 pos=(-227.5, 79.0, 3295.5) target=BlockPos{x=-228, y=79, z=3295} nativeStair=false onGround=false hp=20.0
+WILD275_NATIVE FAR_LOOT260 ACTUAL_STEP name=whale phase=3 index=6 pos=(-227.5, 79.0, 3294.5) target=BlockPos{x=-228, y=79, z=3294} nativeStair=false onGround=false hp=20.0
+WILD275_NATIVE FAR_LOOT260 ACTUAL_STEP name=whale phase=3 index=5 pos=(-227.5, 79.0, 3293.5) target=BlockPos{x=-228, y=79, z=3293} nativeStair=false onGround=false hp=20.0
+WILD275_NATIVE FAR_LOOT260 ACTUAL_STEP name=whale phase=3 index=4 pos=(-227.5, 79.0, 3292.5) target=BlockPos{x=-228, y=79, z=3292} nativeStair=false onGround=false hp=20.0
+WILD275_NATIVE FAR_LOOT260 ACTUAL_STEP name=whale phase=3 index=3 pos=(-227.5, 79.0, 3291.5) target=BlockPos{x=-228, y=79, z=3291} nativeStair=false onGround=false hp=20.0
+WILD275_NATIVE FAR_LOOT260 ACTUAL_STEP name=whale phase=3 index=2 pos=(-227.5, 79.0, 3290.5) target=BlockPos{x=-228, y=79, z=3290} nativeStair=false onGround=false hp=20.0
+WILD275_NATIVE FAR_LOOT260 ACTUAL_STEP name=whale phase=3 index=1 pos=(-227.5, 79.0, 3289.5) target=BlockPos{x=-228, y=79, z=3289} nativeStair=false onGround=false hp=20.0
+WILD275_NATIVE FAR_LOOT260 ACTUAL_STEP name=whale phase=3 index=0 pos=(-227.5, 79.0, 3288.5) target=BlockPos{x=-228, y=79, z=3288} nativeStair=false onGround=false hp=20.0
+WILD275_NATIVE FAR_LOOT260 CASE_RESULT name=whale status=PASS reason=actualNativeSurfaceWalkAndReturn actualSteps=20 actualStairSamples=0 defenseHits=0 hp=20.0 pos=(-227.5, 79.0, 3288.5) inventory=[1 iron_sword, 16 bread, 1 rift_featherbone, 2 poisonous_potato, 1 suspicious_stew, 4 gunpowder, 6 coal, 14 paper, 10 wheat] actualMoved=[1 wheat, 2 paper, 1 coal, 1 coal, 3 gunpowder, 2 paper, 3 wheat, 2 coal, 3 wheat, 1 paper, 1 coal, 3 wheat, 1 suspicious_stew, 1 poisonous_potato, 1 coal, 3 paper, 1 poisonous_potato, 1 gunpowder, 6 paper, 1 rift_featherbone]
+WILD275_NATIVE FAR_LOOT260 SUMMARY completeSites=3 total=3 independentInitialPositionings=true
+WILD275_NATIVE FAR_LOOT260 COMPLETE_FOR_STOP
+[04:43:49] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[04:43:49] [Server thread/INFO] [minecraft/MinecraftServer]: Saving players
+[04:43:49] [Server thread/INFO] [minecraft/MinecraftServer]: Saving worlds
+[04:43:55] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[FarRift68Synthetic]'/minecraft:overworld
+[04:44:00] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[FarRift68Synthetic]'/riftstrata:far_rift
+[04:44:03] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[FarRift68Synthetic]'/minecraft:the_nether
+[04:44:03] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[FarRift68Synthetic]'/minecraft:the_end
+EXIT 0
+LOG_SHA d8a81bb92a8e2ac1185004315fa71b2d228696873ceb2bb99aedd114b8dd7f04
+ORIGINAL_DONOR_POST_TREE_UNCHANGED (43, 'c8a2a93b86585314926078eed938e18c3ad96467da199fc2192855f1a70fa169')
