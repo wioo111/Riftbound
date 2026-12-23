@@ -1,0 +1,178 @@
+Abyss template: 7940 blocks, 45 block states, 23312 compressed bytes
+Abyss template: 8263 blocks, 47 block states, 24310 compressed bytes
+{
+  "trench": {
+    "changed_water_to_native_kelp": 58,
+    "roots_added": 8,
+    "max_height": 9,
+    "stems": [
+      [
+        10,
+        22,
+        18,
+        6
+      ],
+      [
+        11,
+        21,
+        18,
+        8
+      ],
+      [
+        12,
+        20,
+        18,
+        7
+      ],
+      [
+        14,
+        18,
+        18,
+        9
+      ],
+      [
+        15,
+        17,
+        18,
+        7
+      ],
+      [
+        16,
+        16,
+        18,
+        7
+      ],
+      [
+        17,
+        15,
+        18,
+        8
+      ],
+      [
+        18,
+        14,
+        18,
+        6
+      ]
+    ],
+    "before": "2c2206d146a838d615c06a638e5ae2a0d17717dcd0537d5ee5b6cf268af207e0",
+    "after": "14c48c46d39b5e5c1b745dd15456133eca033dd3fe0726459aa8ebd449093d88",
+    "trace_swept_segments": 904,
+    "trace_overlap": 0,
+    "identical_bell_and_branch_lengths": [
+      21,
+      21,
+      26,
+      26,
+      21,
+      21,
+      30,
+      30,
+      12,
+      12,
+      7,
+      7
+    ],
+    "lights_preserved": 84,
+    "relic_preserved": 51,
+    "block_entities_preserved": 10,
+    "archaeology": [
+      15,
+      23,
+      7
+    ],
+    "stonework_veins_preserved": 6,
+    "scope": "NBT and archived-route geometry, not a new game execution"
+  },
+  "thermal": {
+    "changed_water_to_native_kelp": 59,
+    "roots_added": 9,
+    "max_height": 8,
+    "stems": [
+      [
+        4,
+        28,
+        18,
+        5
+      ],
+      [
+        5,
+        27,
+        18,
+        7
+      ],
+      [
+        5,
+        27,
+        19,
+        5
+      ],
+      [
+        6,
+        26,
+        18,
+        8
+      ],
+      [
+        7,
+        25,
+        18,
+        7
+      ],
+      [
+        8,
+        24,
+        18,
+        6
+      ],
+      [
+        10,
+        22,
+        19,
+        6
+      ],
+      [
+        15,
+        17,
+        19,
+        7
+      ],
+      [
+        18,
+        14,
+        18,
+        8
+      ]
+    ],
+    "before": "d5ec774d8d83e1eb2ddd3f283d8c2ecb0f630e0d141fc8df056edfe43cf9835f",
+    "after": "40e99d2ef9c29f9e208ac92ade81c60f035808c82b467b4a0d542bd654c73302",
+    "trace_swept_segments": 904,
+    "trace_overlap": 0,
+    "identical_bell_and_branch_lengths": [
+      21,
+      21,
+      26,
+      26,
+      21,
+      21,
+      30,
+      30,
+      12,
+      12,
+      7,
+      7,
+      9,
+      9
+    ],
+    "lights_preserved": 91,
+    "relic_preserved": 51,
+    "block_entities_preserved": 11,
+    "archaeology": [
+      15,
+      23,
+      7
+    ],
+    "stonework_veins_preserved": 6,
+    "scope": "NBT and archived-route geometry, not a new game execution"
+  }
+}

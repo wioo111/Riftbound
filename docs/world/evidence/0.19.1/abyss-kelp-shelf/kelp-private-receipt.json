@@ -1,0 +1,10 @@
+{
+  "base": "478aa3c0695637aab07b146824f2432bc8c9b3db0d3154571e263b29c93210dd",
+  "private": "d51c424a8056191d8e68a8467542e0efccc95787a701b53761ea4fce3413a736",
+  "exact_delta": [
+    "data/riftstrata/structures/abyss/thermal_living.nbt",
+    "data/riftstrata/structures/abyss/trench_living.nbt"
+  ],
+  "bytes": 7292382,
+  "scope": "isolated candidate for kelp native A/B; not final"
+}
