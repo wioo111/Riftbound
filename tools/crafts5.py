@@ -11,7 +11,7 @@ AS = RES / "assets/riftstrata"
 DATA = RES / "data/riftstrata"
 SET = {
     "blood_moon_sensor": ("血月感应器", "Blood Moon Sensor",
-        "预兆输出7，血月输出15。", "Outputs 7 at the omen and 15 during the Blood Moon.",
+        "预兆7，升起与深夜15，退潮归零。", "Omen: 7. Rising and peak: 15. Ebb: 0.",
         (87,36,52),(206,76,99),(255,162,146),["daylight_detector","redstone","redstone","spider_eye","copper_ingot","copper_ingot"],1),
     "anomaly_detector": ("异种探测器", "Anomaly Detector",
         "12格内有敌对异种时输出15。", "Outputs 15 when a hostile aberration is within 12 blocks.",
@@ -20,10 +20,10 @@ SET = {
         "亮度跟随红石信号。", "Light follows the strength of the redstone signal.",
         (30,43,70),(105,155,204),(215,242,255),["redstone_lamp","redstone_lamp","riftstrata:fallen_star","amethyst_shard","amethyst_shard"],2),
     "spirit_bell": ("驱灵钟", "Spirit Bell",
-        "信号初起，震退近处可见的灵体。", "A rising signal repels nearby spirits in sight.",
+        "信号初起震退近处可见灵体，冷却30秒。", "On power-up, repels visible spirits. Cooldown: 30 s.",
         (72,60,49),(163,128,83),(233,221,173),["bell","riftstrata:holy_salt_bottle","iron_ingot","iron_ingot"],1),
     "rift_sensor": ("裂隙感应器", "Rift Sensor",
-        "32格内裂隙共鸣时输出15。", "Outputs 15 during a rift resonance within 32 blocks.",
+        "主世界32格内裂隙门共鸣时输出15。", "Overworld: a resonating gate within 32 blocks gives 15.",
         (37,34,52),(110,77,165),(219,175,255),["comparator","ender_eye","amethyst_shard","amethyst_shard","obsidian","obsidian"],1),
     "miner_beacon_lamp": ("矿工信标灯", "Miner's Beacon",
         "蓝白灯火，可挂可立。", "Blue-white light; hangs or stands like a lantern.",
