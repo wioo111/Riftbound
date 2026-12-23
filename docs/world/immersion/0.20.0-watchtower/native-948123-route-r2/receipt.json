@@ -1,0 +1,296 @@
+{
+  "prior_actual_steps": 33,
+  "current_actual_steps": 12,
+  "prior_vertical_steps": 16,
+  "current_vertical_steps": 0,
+  "seed": 948123,
+  "production_sha": "bd5be8d14dc42110fe46610b27e9539c35746700405dd173495325a5c5a530d8",
+  "fixture_sha": "979894d777ca37102950a55afdfb799cc4a5367f82ad5c054699d1dcb19ac446",
+  "raw_sha": "7ddf6bc980c8b724ae09bc421c5d0a92e48322c923ca8bf2764aee862a9fc431",
+  "exit": 0,
+  "dimensions": [
+    "minecraft:overworld",
+    "minecraft:the_end",
+    "minecraft:the_nether",
+    "riftstrata:far_rift"
+  ],
+  "stop": [
+    "observer-terminal"
+  ],
+  "events": [
+    "ARM_READY seed=948123 sites=1 existing_cold_start=true zero_force=true",
+    "TOWER_COLD_RESUME same=19000000-0000-4000-8000-000000001901 pos=(726.5, 80.04875000000004, 213.5) priorRecordedSteps=33",
+    "TOWER_STEP index=33 pos=(726.5, 80.0, 213.5) ladder=false hp=20.0",
+    "TOWER_STEP index=34 pos=(725.5, 80.0, 213.5) ladder=false hp=20.0",
+    "TOWER_STEP index=35 pos=(725.5, 80.0, 212.5) ladder=false hp=20.0",
+    "TOWER_STEP index=36 pos=(724.5, 80.0, 212.5) ladder=false hp=20.0",
+    "TOWER_LOOT first=false moved=[] inventory=[1 compass, 2 book, 8 lapis_lazuli, 1 map]",
+    "TOWER_STEP index=37 pos=(725.5, 80.0, 212.5) ladder=false hp=20.0",
+    "TOWER_STEP index=38 pos=(725.5, 80.0, 213.5) ladder=false hp=20.0",
+    "TOWER_STEP index=39 pos=(725.5, 80.0, 214.5) ladder=false hp=20.0",
+    "TOWER_STEP index=40 pos=(726.5, 80.0, 214.5) ladder=false hp=20.0",
+    "TOWER_STEP index=41 pos=(726.5, 80.0, 215.5) ladder=false hp=20.0",
+    "TOWER_STEP index=42 pos=(726.5, 80.0, 216.5) ladder=false hp=20.0",
+    "TOWER_STEP index=43 pos=(726.5, 80.0, 217.5) ladder=false hp=20.0",
+    "TOWER_STEP index=44 pos=(726.5, 80.0, 218.5) ladder=false hp=20.0",
+    "PASS_TOWER_SURVIVAL_RESUME actualNewSteps=12 priorSteps=33 climbs=0 hp=20.0 pos=(726.5, 80.0, 218.5)",
+    "READY_FOR_CLEAN_STOP"
+  ],
+  "real_route": {
+    "tower": true
+  },
+  "clean": true,
+  "donor_unchanged": true,
+  "forcing": false,
+  "eligible_denominator": "12 new actual collision stations after original 33, same cold actor; no teleport or grants on this arm",
+  "positive": {
+    "tower": true
+  },
+  "cold": {
+    "tower": {
+      "qualified": true,
+      "origin": [
+        728,
+        78,
+        216
+      ],
+      "rotation": "CLOCKWISE_180",
+      "child": {
+        "BB": [
+          722,
+          78,
+          210,
+          728,
+          90,
+          216
+        ],
+        "PosZ": 216,
+        "PosX": 728,
+        "pool_element": {
+          "location": "riftstrata:ancient/watchtower",
+          "processors": "minecraft:empty",
+          "projection": "rigid",
+          "element_type": "minecraft:single_pool_element"
+        },
+        "PosY": 78,
+        "rotation": "CLOCKWISE_180",
+        "id": "minecraft:jigsaw",
+        "GD": 0,
+        "O": -1,
+        "ground_level_delta": 1,
+        "junctions": []
+      },
+      "authored": 296,
+      "mismatches": [],
+      "footing": true,
+      "doors": true,
+      "lanes": [
+        [
+          [
+            726,
+            80,
+            217
+          ],
+          [
+            726,
+            80,
+            218
+          ]
+        ],
+        [
+          [
+            725,
+            80,
+            217
+          ],
+          [
+            725,
+            80,
+            218
+          ]
+        ],
+        [
+          [
+            726,
+            79,
+            209
+          ],
+          [
+            726,
+            79,
+            208
+          ]
+        ],
+        [
+          [
+            725,
+            79,
+            209
+          ],
+          [
+            725,
+            79,
+            208
+          ]
+        ]
+      ],
+      "archive": [
+        {
+          "keepPacked": 0,
+          "x": 723,
+          "y": 80,
+          "Items": [],
+          "z": 212,
+          "id": "minecraft:barrel"
+        }
+      ]
+    }
+  },
+  "player_cold": {
+    "Brain": {
+      "memories": {}
+    },
+    "HurtByTimestamp": 0,
+    "ForgeData": {},
+    "SleepTimer": 0,
+    "Attributes": [
+      {
+        "Base": 0.08,
+        "Name": "forge:entity_gravity"
+      },
+      {
+        "Base": 0.10000000149011612,
+        "Name": "minecraft:generic.movement_speed"
+      },
+      {
+        "Base": 0.0,
+        "Name": "forge:step_height_addition"
+      },
+      {
+        "Base": 20.0,
+        "Name": "minecraft:generic.max_health"
+      }
+    ],
+    "Invulnerable": 0,
+    "FallFlying": 0,
+    "PortalCooldown": 0,
+    "AbsorptionAmount": 0.0,
+    "abilities": {
+      "invulnerable": 0,
+      "mayfly": 0,
+      "instabuild": 0,
+      "walkSpeed": 0.10000000149011612,
+      "mayBuild": 1,
+      "flying": 0,
+      "flySpeed": 0.05000000074505806
+    },
+    "FallDistance": 0.0,
+    "recipeBook": {
+      "recipes": [
+        "minecraft:bookshelf",
+        "minecraft:chiseled_bookshelf",
+        "minecraft:crafting_table",
+        "minecraft:writable_book",
+        "minecraft:blue_dye",
+        "minecraft:lapis_block",
+        "minecraft:map",
+        "minecraft:lectern"
+      ],
+      "isBlastingFurnaceFilteringCraftable": 0,
+      "isSmokerGuiOpen": 0,
+      "isFilteringCraftable": 0,
+      "toBeDisplayed": [
+        "minecraft:bookshelf",
+        "minecraft:chiseled_bookshelf",
+        "minecraft:crafting_table",
+        "minecraft:writable_book",
+        "minecraft:blue_dye",
+        "minecraft:lapis_block",
+        "minecraft:map",
+        "minecraft:lectern"
+      ],
+      "isFurnaceGuiOpen": 0,
+      "isGuiOpen": 0,
+      "isFurnaceFilteringCraftable": 0,
+      "isBlastingFurnaceGuiOpen": 0,
+      "isSmokerFilteringCraftable": 0
+    },
+    "CanUpdate": 1,
+    "DeathTime": 0,
+    "XpSeed": -1875377218,
+    "ForgeCaps": {
+      "riftstrata:player_progression": {
+        "currentMana": 20.0,
+        "lifeCrystals": 0,
+        "manaCrystals": 0
+      }
+    },
+    "XpTotal": 0,
+    "UUID": [
+      419430400,
+      16384,
+      -2147483648,
+      6401
+    ],
+    "playerGameType": 0,
+    "seenCredits": 0,
+    "Motion": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "Health": 20.0,
+    "foodSaturationLevel": 5.0,
+    "Air": 300,
+    "OnGround": 1,
+    "Dimension": "minecraft:overworld",
+    "Rotation": [
+      0.0,
+      0.0
+    ],
+    "XpLevel": 0,
+    "warden_spawn_tracker": {
+      "warning_level": 0,
+      "ticks_since_last_warning": 499,
+      "cooldown_ticks": 0
+    },
+    "Score": 0,
+    "Pos": [
+      726.5,
+      80.0,
+      218.5
+    ],
+    "Fire": -20,
+    "XpP": 0.0,
+    "EnderItems": [],
+    "DataVersion": 3465,
+    "foodLevel": 20,
+    "foodExhaustionLevel": 0.0,
+    "HurtTime": 0,
+    "SelectedItemSlot": 0,
+    "Inventory": [
+      {
+        "Slot": 5,
+        "id": "minecraft:compass",
+        "Count": 1
+      },
+      {
+        "Slot": 6,
+        "id": "minecraft:book",
+        "Count": 2
+      },
+      {
+        "Slot": 7,
+        "id": "minecraft:lapis_lazuli",
+        "Count": 8
+      },
+      {
+        "Slot": 8,
+        "id": "minecraft:map",
+        "Count": 1
+      }
+    ],
+    "foodTickTimer": 0
+  },
+  "player_cold_pass": true
+}
