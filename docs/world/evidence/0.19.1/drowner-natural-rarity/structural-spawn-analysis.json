@@ -1,0 +1,348 @@
+{
+  "structural_precondition": "NaturalSpawner bytecode chooses weighted entry and validates distance, actual biome and placement type via isSpawnPositionOk, THEN invokes SpawnPlacements.checkSpawnRules on MutableBlockPos; event from original spawner proves these earlier gates passed. Subsequent noCollision/finalize remain separate. The private preflight uses immutable BlockPos; exclude those from native-event counts.",
+  "results": [
+    {
+      "weight": 2,
+      "position": [
+        200,
+        63,
+        -2031
+      ],
+      "default_rule_passed": false,
+      "custom_habitat_passed": false,
+      "biome": "swamp",
+      "sky_visible": true,
+      "block_light": 0,
+      "saved_floor_feet_head": [
+        "minecraft:grass_block",
+        "minecraft:air",
+        "minecraft:air"
+      ],
+      "saved_cardinal_neighbors": [
+        {
+          "offset": [
+            1,
+            0
+          ],
+          "below_feet": "minecraft:grass_block",
+          "feet": "minecraft:air",
+          "below_below": "minecraft:dirt"
+        },
+        {
+          "offset": [
+            -1,
+            0
+          ],
+          "below_feet": "minecraft:grass_block",
+          "feet": "minecraft:air",
+          "below_below": "minecraft:dirt"
+        },
+        {
+          "offset": [
+            0,
+            1
+          ],
+          "below_feet": "minecraft:grass_block",
+          "feet": "minecraft:air",
+          "below_below": "minecraft:dirt"
+        },
+        {
+          "offset": [
+            0,
+            -1
+          ],
+          "below_feet": "minecraft:grass_block",
+          "feet": "minecraft:air",
+          "below_below": "minecraft:dirt"
+        }
+      ]
+    },
+    {
+      "weight": 2,
+      "position": [
+        200,
+        63,
+        -2032
+      ],
+      "default_rule_passed": false,
+      "custom_habitat_passed": false,
+      "biome": "swamp",
+      "sky_visible": true,
+      "block_light": 0,
+      "saved_floor_feet_head": [
+        "minecraft:grass_block",
+        "minecraft:air",
+        "minecraft:air"
+      ],
+      "saved_cardinal_neighbors": [
+        {
+          "offset": [
+            1,
+            0
+          ],
+          "below_feet": "minecraft:grass_block",
+          "feet": "minecraft:air",
+          "below_below": "minecraft:dirt"
+        },
+        {
+          "offset": [
+            -1,
+            0
+          ],
+          "below_feet": "minecraft:grass_block",
+          "feet": "minecraft:air",
+          "below_below": "minecraft:dirt"
+        },
+        {
+          "offset": [
+            0,
+            1
+          ],
+          "below_feet": "minecraft:grass_block",
+          "feet": "minecraft:air",
+          "below_below": "minecraft:dirt"
+        },
+        {
+          "offset": [
+            0,
+            -1
+          ],
+          "below_feet": "minecraft:grass_block",
+          "feet": "minecraft:air",
+          "below_below": "minecraft:dirt"
+        }
+      ]
+    },
+    {
+      "weight": 2,
+      "position": [
+        241,
+        63,
+        -2008
+      ],
+      "default_rule_passed": false,
+      "custom_habitat_passed": true,
+      "biome": "swamp",
+      "sky_visible": true,
+      "block_light": 0,
+      "saved_floor_feet_head": [
+        "minecraft:grass_block",
+        "minecraft:air",
+        "minecraft:air"
+      ],
+      "saved_cardinal_neighbors": [
+        {
+          "offset": [
+            1,
+            0
+          ],
+          "below_feet": "minecraft:water",
+          "feet": "minecraft:air",
+          "below_below": "minecraft:dirt"
+        },
+        {
+          "offset": [
+            -1,
+            0
+          ],
+          "below_feet": "minecraft:grass_block",
+          "feet": "minecraft:air",
+          "below_below": "minecraft:dirt"
+        },
+        {
+          "offset": [
+            0,
+            1
+          ],
+          "below_feet": "minecraft:grass_block",
+          "feet": "minecraft:air",
+          "below_below": "minecraft:dirt"
+        },
+        {
+          "offset": [
+            0,
+            -1
+          ],
+          "below_feet": "minecraft:grass_block",
+          "feet": "minecraft:grass",
+          "below_below": "minecraft:dirt"
+        }
+      ]
+    },
+    {
+      "weight": 8,
+      "position": [
+        260,
+        63,
+        -2014
+      ],
+      "default_rule_passed": false,
+      "custom_habitat_passed": false,
+      "biome": "swamp",
+      "sky_visible": true,
+      "block_light": 0,
+      "saved_floor_feet_head": [
+        "minecraft:grass_block",
+        "minecraft:air",
+        "minecraft:air"
+      ],
+      "saved_cardinal_neighbors": [
+        {
+          "offset": [
+            1,
+            0
+          ],
+          "below_feet": "minecraft:grass_block",
+          "feet": "minecraft:sugar_cane",
+          "below_below": "minecraft:dirt"
+        },
+        {
+          "offset": [
+            -1,
+            0
+          ],
+          "below_feet": "minecraft:grass_block",
+          "feet": "minecraft:air",
+          "below_below": "minecraft:dirt"
+        },
+        {
+          "offset": [
+            0,
+            1
+          ],
+          "below_feet": "minecraft:grass_block",
+          "feet": "minecraft:grass",
+          "below_below": "minecraft:dirt"
+        },
+        {
+          "offset": [
+            0,
+            -1
+          ],
+          "below_feet": "minecraft:grass_block",
+          "feet": "minecraft:sugar_cane",
+          "below_below": "minecraft:dirt"
+        }
+      ]
+    },
+    {
+      "weight": 8,
+      "position": [
+        258,
+        63,
+        -2006
+      ],
+      "default_rule_passed": false,
+      "custom_habitat_passed": true,
+      "biome": "swamp",
+      "sky_visible": true,
+      "block_light": 0,
+      "saved_floor_feet_head": [
+        "minecraft:grass_block",
+        "minecraft:air",
+        "minecraft:air"
+      ],
+      "saved_cardinal_neighbors": [
+        {
+          "offset": [
+            1,
+            0
+          ],
+          "below_feet": "minecraft:grass_block",
+          "feet": "minecraft:air",
+          "below_below": "minecraft:dirt"
+        },
+        {
+          "offset": [
+            -1,
+            0
+          ],
+          "below_feet": "minecraft:grass_block",
+          "feet": "minecraft:air",
+          "below_below": "minecraft:dirt"
+        },
+        {
+          "offset": [
+            0,
+            1
+          ],
+          "below_feet": "minecraft:water",
+          "feet": "minecraft:air",
+          "below_below": "minecraft:dirt"
+        },
+        {
+          "offset": [
+            0,
+            -1
+          ],
+          "below_feet": "minecraft:grass_block",
+          "feet": "minecraft:air",
+          "below_below": "minecraft:dirt"
+        }
+      ]
+    },
+    {
+      "weight": 8,
+      "position": [
+        258,
+        63,
+        -2006
+      ],
+      "default_rule_passed": false,
+      "custom_habitat_passed": true,
+      "biome": "swamp",
+      "sky_visible": true,
+      "block_light": 0,
+      "saved_floor_feet_head": [
+        "minecraft:grass_block",
+        "minecraft:air",
+        "minecraft:air"
+      ],
+      "saved_cardinal_neighbors": [
+        {
+          "offset": [
+            1,
+            0
+          ],
+          "below_feet": "minecraft:grass_block",
+          "feet": "minecraft:air",
+          "below_below": "minecraft:dirt"
+        },
+        {
+          "offset": [
+            -1,
+            0
+          ],
+          "below_feet": "minecraft:grass_block",
+          "feet": "minecraft:air",
+          "below_below": "minecraft:dirt"
+        },
+        {
+          "offset": [
+            0,
+            1
+          ],
+          "below_feet": "minecraft:water",
+          "feet": "minecraft:air",
+          "below_below": "minecraft:dirt"
+        },
+        {
+          "offset": [
+            0,
+            -1
+          ],
+          "below_feet": "minecraft:grass_block",
+          "feet": "minecraft:air",
+          "below_below": "minecraft:dirt"
+        }
+      ]
+    }
+  ],
+  "interpretation": "A/B each 3 actual natural-chain predicate candidates (not ordinary tick), custom shore predicate true 1/2. All default rules false. Saved true habitat positions have grass_block below, air at feet/head, adjacent shallow water. Forge default ground check delegates the same BlockState.isValidSpawn as Monster.checkMobSpawnRules. No production SpawnPlacementCheck listener found. Monster.checkMonsterSpawnRules also tests non-Peaceful and randomized sky/raw darkness; at clear night sky visibility and blocklight0 do not make random checks always pass. No exact random draws were recorded, so darkness is a plausible explanation, not unique proof. Ordinary tick attempts remain zero. No evidence of universal structural impossibility, no additional code change recommended.",
+  "bytecode_files": {
+    "vanilla-Monster.javap": "6511c8c4db50252b2a432a05ed57d2d4fa252c131fe062e5e3f2cd35cfaede0c",
+    "vanilla-NaturalSpawner.javap": "5cf5345fb470dcd2970923142ac809b0e593b84a6e22524ecc8a75404b311c49",
+    "vanilla-DimensionTypes.javap": "bec99b6430107dcd75ee57a7debbc1c6b273a00f6a5d6574b0ad94c7c798024f",
+    "vanilla-Mob.javap": "ec6f2d24d5f6ed8991b6856815af7883ae0c9162bbb6f1915f5d78f12c3bdeea"
+  }
+}

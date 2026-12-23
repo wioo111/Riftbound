@@ -1,5 +1,5 @@
 {
-  "decision": "DO NOT MERGE WEIGHT8. Ordinary A/B both zero; directed native-chain A/B both zero. Weight8 changes selection-pool share but did not show any real new drowner join. Keep verified shallow-water bug fix, retain issue #275 ordinary natural evidence HOLD. Original earlier pre-fix native-chain positive must not become current-candidate ordinary proof. Zero samples do not establish zero true spawn probability.",
+  "decision": "DO NOT MERGE WEIGHT8. Ordinary A/B both zero placement and new joins; directed original-chain A/B each 3 genuine MutableBlockPos placement events, custom habitat accepted 1/2 respectively, default combined predicate accepted 0/0, no new joins. Immutable BlockPos probe preflight events excluded from true native attempt counts. Weight8 changes pool-selection share without observed new Drowner join. Keep verified shallow-water repair; #275 ordinary natural evidence remains HOLD. Previous pre-fix native chain positives do not imply current ordinary positives.",
   "exact_probe_sha": "764f51d3630037f4721b2d78496130093f146dd2e1adb251af107edbab1447de",
   "A_weight2_candidate_sha": "0f20c3460d80de0fa6553e423fb56cc2ce7d9197167fea13b7063aa0c8d9627d",
   "B_weight8_candidate_sha": "4f03dab21c57d8f5c0ae40fec60d852bd72b40d588263b0505f859d76ba39d5f",
@@ -16,7 +16,12 @@
       "finalize_events": 0,
       "new_joins": 0,
       "exit_code": 0,
-      "all_four_dimensions_saved": true
+      "all_four_dimensions_saved": true,
+      "actual_native_spawner_placement_events": 3,
+      "actual_native_spawner_custom_habitat_passed": 1,
+      "actual_native_spawner_default_predicate_passed": 0,
+      "private_immutable_position_preflight_events": 2319,
+      "private_preflight_predicate_passed": 99
     },
     "8": {
       "log_sha256": "98b0e31f0d53f341dfac984db38dce39515ad76f8cbc26e34b818779c0bb66b8",
@@ -28,7 +33,12 @@
       "finalize_events": 0,
       "new_joins": 0,
       "exit_code": 0,
-      "all_four_dimensions_saved": true
+      "all_four_dimensions_saved": true,
+      "actual_native_spawner_placement_events": 3,
+      "actual_native_spawner_custom_habitat_passed": 2,
+      "actual_native_spawner_default_predicate_passed": 0,
+      "private_immutable_position_preflight_events": 1777,
+      "private_preflight_predicate_passed": 69
     }
   },
   "all_evidence_files": {
@@ -38,6 +48,7 @@
     "native-chain.java": "a8b6c52c106bd60a83376b212ed5fcd5d84aac7234d7d8c47a6e1a90ff302212",
     "fresh-ordinary-weight2.log": "48e90f8d88a6d0b318e3cb1464328ab14fb8e86fe8df6227e112b5bf356bf2fd",
     "fresh-ordinary.java": "f41348f17b7898be49c43b7a74e4a404a89b7dfc1cc374f3f714f2c702821f84",
+    "structural-spawn-analysis.json": "b98132e014cc365b444666d0eb0ef6ecf7649b33f0c05a7252b013a013ee0d7a",
     "runner-weight8.py": "1a646a6738a706867395ce8ee9da00280498907367a0b8da7e103523ce7cfe3d",
     "runner-b-ordinary.py": "5bdc66b36b7a1b65adf6fe0738cbff241a1983da2a51532d12fd82adf6582ebc",
     "ordinary-weight-ab-receipt.json": "f1e7aa71b11fff80bd2030bb801976bba6a7265958c7fbe497ce481a3c931175",
@@ -46,6 +57,10 @@
     "native-chain-weight2.log": "904baa7f7776b1e4469b0f27bbf04e280ea74ae20c5d36dece93d4244ac33eb6",
     "weight8-private-build.json": "f155b1443ae8d2bfe6b2cc3746f38eb797a33fd6acf0eb8e697e9fbef79e863a",
     "weight-ab.java": "18a9e9ad631ea89126bc01d851582ae0de0737ffb6f0b45808972906503cc1c5",
-    "baseline-receipt.json": "42594b5aa2ce1bc59b0157e53f01659df33e64ec61dd8a67734c991210bc7b60"
+    "vanilla-Monster.javap": "6511c8c4db50252b2a432a05ed57d2d4fa252c131fe062e5e3f2cd35cfaede0c",
+    "vanilla-NaturalSpawner.javap": "5cf5345fb470dcd2970923142ac809b0e593b84a6e22524ecc8a75404b311c49",
+    "baseline-receipt.json": "42594b5aa2ce1bc59b0157e53f01659df33e64ec61dd8a67734c991210bc7b60",
+    "vanilla-DimensionTypes.javap": "bec99b6430107dcd75ee57a7debbc1c6b273a00f6a5d6574b0ad94c7c798024f",
+    "vanilla-Mob.javap": "ec6f2d24d5f6ed8991b6856815af7883ae0c9162bbb6f1915f5d78f12c3bdeea"
   }
 }

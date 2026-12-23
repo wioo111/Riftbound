@@ -1,0 +1,133 @@
+Compiled from "DimensionTypes.java"
+public class net.minecraft.data.worldgen.DimensionTypes {
+  public net.minecraft.data.worldgen.DimensionTypes();
+    Code:
+       0: aload_0
+       1: invokespecial #19                 // Method java/lang/Object."<init>":()V
+       4: return
+
+  public static void bootstrap(net.minecraft.data.worldgen.BootstapContext<net.minecraft.world.level.dimension.DimensionType>);
+    Code:
+       0: aload_0
+       1: getstatic     #30                 // Field net/minecraft/world/level/dimension/BuiltinDimensionTypes.OVERWORLD:Lnet/minecraft/resources/ResourceKey;
+       4: new           #9                  // class net/minecraft/world/level/dimension/DimensionType
+       7: dup
+       8: invokestatic  #36                 // Method java/util/OptionalLong.empty:()Ljava/util/OptionalLong;
+      11: iconst_1
+      12: iconst_0
+      13: iconst_0
+      14: iconst_1
+      15: dconst_1
+      16: iconst_1
+      17: iconst_0
+      18: bipush        -64
+      20: sipush        384
+      23: sipush        384
+      26: getstatic     #42                 // Field net/minecraft/tags/BlockTags.INFINIBURN_OVERWORLD:Lnet/minecraft/tags/TagKey;
+      29: getstatic     #46                 // Field net/minecraft/world/level/dimension/BuiltinDimensionTypes.OVERWORLD_EFFECTS:Lnet/minecraft/resources/ResourceLocation;
+      32: fconst_0
+      33: new           #7                  // class net/minecraft/world/level/dimension/DimensionType$MonsterSettings
+      36: dup
+      37: iconst_0
+      38: iconst_1
+      39: iconst_0
+      40: bipush        7
+      42: invokestatic  #52                 // Method net/minecraft/util/valueproviders/UniformInt.of:(II)Lnet/minecraft/util/valueproviders/UniformInt;
+      45: iconst_0
+      46: invokespecial #55                 // Method net/minecraft/world/level/dimension/DimensionType$MonsterSettings."<init>":(ZZLnet/minecraft/util/valueproviders/IntProvider;I)V
+      49: invokespecial #58                 // Method net/minecraft/world/level/dimension/DimensionType."<init>":(Ljava/util/OptionalLong;ZZZZDZZIIILnet/minecraft/tags/TagKey;Lnet/minecraft/resources/ResourceLocation;FLnet/minecraft/world/level/dimension/DimensionType$MonsterSettings;)V
+      52: invokeinterface #64,  3           // InterfaceMethod net/minecraft/data/worldgen/BootstapContext.register:(Lnet/minecraft/resources/ResourceKey;Ljava/lang/Object;)Lnet/minecraft/core/Holder$Reference;
+      57: pop
+      58: aload_0
+      59: getstatic     #67                 // Field net/minecraft/world/level/dimension/BuiltinDimensionTypes.NETHER:Lnet/minecraft/resources/ResourceKey;
+      62: new           #9                  // class net/minecraft/world/level/dimension/DimensionType
+      65: dup
+      66: ldc2_w        #68                 // long 18000l
+      69: invokestatic  #72                 // Method java/util/OptionalLong.of:(J)Ljava/util/OptionalLong;
+      72: iconst_0
+      73: iconst_1
+      74: iconst_1
+      75: iconst_0
+      76: ldc2_w        #73                 // double 8.0d
+      79: iconst_0
+      80: iconst_1
+      81: iconst_0
+      82: sipush        256
+      85: sipush        128
+      88: getstatic     #77                 // Field net/minecraft/tags/BlockTags.INFINIBURN_NETHER:Lnet/minecraft/tags/TagKey;
+      91: getstatic     #80                 // Field net/minecraft/world/level/dimension/BuiltinDimensionTypes.NETHER_EFFECTS:Lnet/minecraft/resources/ResourceLocation;
+      94: ldc           #81                 // float 0.1f
+      96: new           #7                  // class net/minecraft/world/level/dimension/DimensionType$MonsterSettings
+      99: dup
+     100: iconst_1
+     101: iconst_0
+     102: bipush        7
+     104: invokestatic  #86                 // Method net/minecraft/util/valueproviders/ConstantInt.of:(I)Lnet/minecraft/util/valueproviders/ConstantInt;
+     107: bipush        15
+     109: invokespecial #55                 // Method net/minecraft/world/level/dimension/DimensionType$MonsterSettings."<init>":(ZZLnet/minecraft/util/valueproviders/IntProvider;I)V
+     112: invokespecial #58                 // Method net/minecraft/world/level/dimension/DimensionType."<init>":(Ljava/util/OptionalLong;ZZZZDZZIIILnet/minecraft/tags/TagKey;Lnet/minecraft/resources/ResourceLocation;FLnet/minecraft/world/level/dimension/DimensionType$MonsterSettings;)V
+     115: invokeinterface #64,  3           // InterfaceMethod net/minecraft/data/worldgen/BootstapContext.register:(Lnet/minecraft/resources/ResourceKey;Ljava/lang/Object;)Lnet/minecraft/core/Holder$Reference;
+     120: pop
+     121: aload_0
+     122: getstatic     #89                 // Field net/minecraft/world/level/dimension/BuiltinDimensionTypes.END:Lnet/minecraft/resources/ResourceKey;
+     125: new           #9                  // class net/minecraft/world/level/dimension/DimensionType
+     128: dup
+     129: ldc2_w        #90                 // long 6000l
+     132: invokestatic  #72                 // Method java/util/OptionalLong.of:(J)Ljava/util/OptionalLong;
+     135: iconst_0
+     136: iconst_0
+     137: iconst_0
+     138: iconst_0
+     139: dconst_1
+     140: iconst_0
+     141: iconst_0
+     142: iconst_0
+     143: sipush        256
+     146: sipush        256
+     149: getstatic     #94                 // Field net/minecraft/tags/BlockTags.INFINIBURN_END:Lnet/minecraft/tags/TagKey;
+     152: getstatic     #97                 // Field net/minecraft/world/level/dimension/BuiltinDimensionTypes.END_EFFECTS:Lnet/minecraft/resources/ResourceLocation;
+     155: fconst_0
+     156: new           #7                  // class net/minecraft/world/level/dimension/DimensionType$MonsterSettings
+     159: dup
+     160: iconst_0
+     161: iconst_1
+     162: iconst_0
+     163: bipush        7
+     165: invokestatic  #52                 // Method net/minecraft/util/valueproviders/UniformInt.of:(II)Lnet/minecraft/util/valueproviders/UniformInt;
+     168: iconst_0
+     169: invokespecial #55                 // Method net/minecraft/world/level/dimension/DimensionType$MonsterSettings."<init>":(ZZLnet/minecraft/util/valueproviders/IntProvider;I)V
+     172: invokespecial #58                 // Method net/minecraft/world/level/dimension/DimensionType."<init>":(Ljava/util/OptionalLong;ZZZZDZZIIILnet/minecraft/tags/TagKey;Lnet/minecraft/resources/ResourceLocation;FLnet/minecraft/world/level/dimension/DimensionType$MonsterSettings;)V
+     175: invokeinterface #64,  3           // InterfaceMethod net/minecraft/data/worldgen/BootstapContext.register:(Lnet/minecraft/resources/ResourceKey;Ljava/lang/Object;)Lnet/minecraft/core/Holder$Reference;
+     180: pop
+     181: aload_0
+     182: getstatic     #100                // Field net/minecraft/world/level/dimension/BuiltinDimensionTypes.OVERWORLD_CAVES:Lnet/minecraft/resources/ResourceKey;
+     185: new           #9                  // class net/minecraft/world/level/dimension/DimensionType
+     188: dup
+     189: invokestatic  #36                 // Method java/util/OptionalLong.empty:()Ljava/util/OptionalLong;
+     192: iconst_1
+     193: iconst_1
+     194: iconst_0
+     195: iconst_1
+     196: dconst_1
+     197: iconst_1
+     198: iconst_0
+     199: bipush        -64
+     201: sipush        384
+     204: sipush        384
+     207: getstatic     #42                 // Field net/minecraft/tags/BlockTags.INFINIBURN_OVERWORLD:Lnet/minecraft/tags/TagKey;
+     210: getstatic     #46                 // Field net/minecraft/world/level/dimension/BuiltinDimensionTypes.OVERWORLD_EFFECTS:Lnet/minecraft/resources/ResourceLocation;
+     213: fconst_0
+     214: new           #7                  // class net/minecraft/world/level/dimension/DimensionType$MonsterSettings
+     217: dup
+     218: iconst_0
+     219: iconst_1
+     220: iconst_0
+     221: bipush        7
+     223: invokestatic  #52                 // Method net/minecraft/util/valueproviders/UniformInt.of:(II)Lnet/minecraft/util/valueproviders/UniformInt;
+     226: iconst_0
+     227: invokespecial #55                 // Method net/minecraft/world/level/dimension/DimensionType$MonsterSettings."<init>":(ZZLnet/minecraft/util/valueproviders/IntProvider;I)V
+     230: invokespecial #58                 // Method net/minecraft/world/level/dimension/DimensionType."<init>":(Ljava/util/OptionalLong;ZZZZDZZIIILnet/minecraft/tags/TagKey;Lnet/minecraft/resources/ResourceLocation;FLnet/minecraft/world/level/dimension/DimensionType$MonsterSettings;)V
+     233: invokeinterface #64,  3           // InterfaceMethod net/minecraft/data/worldgen/BootstapContext.register:(Lnet/minecraft/resources/ResourceKey;Ljava/lang/Object;)Lnet/minecraft/core/Holder$Reference;
+     238: pop
+     239: return
+}
