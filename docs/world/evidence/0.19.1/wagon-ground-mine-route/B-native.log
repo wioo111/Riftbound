@@ -1,0 +1,247 @@
+[0.005s][warning][perf,memops] Cannot use file /tmp/hsperfdata_agent/8 because it is locked by another process (errno = 11)
+2026-12-22 21:01:54,023 main WARN Advanced terminal features are not available in this environment
+[21:01:54] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeserver, --fml.forgeVersion, 47.3.0, --fml.mcVersion, 1.20.1, --fml.forgeGroup, net.minecraftforge, --fml.mcpVersion, 20230612.114412, nogui]
+[21:01:54] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher 10.0.9+10.0.9+main.dcd20f30 starting: java version 17.0.21.1 by Eclipse Adoptium; OS Linux arch amd64 version 6.18.64
+[21:01:54] [main/WARN] [ne.mi.fm.lo.FMLConfig/CORE]: Configuration file /workspace/scratch/8b668d397669/qa-wildlife-20261223/wagon-mine-257/runtime-20261222-210148/config/fml.toml is not correct. Correcting
+[21:01:54] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowSkipGLVersions] was corrected from null to []
+[21:01:54] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowSquir] was corrected from null to false
+[21:01:54] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowShowCPU] was corrected from null to false
+[21:01:54] [main/INFO] [ne.mi.fm.lo.ImmediateWindowHandler/]: ImmediateWindowProvider not loading because launch target is forgeserver
+[21:01:54] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.5 Source=union:/workspace/scratch/8b668d397669/qa-wildlife-20261223/wagon-mine-257/runtime-20261222-210148/libraries/org/spongepowered/mixin/0.8.5/mixin-0.8.5.jar%2365!/ Service=ModLauncher Env=SERVER
+[21:01:54] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /workspace/scratch/8b668d397669/qa-wildlife-20261223/wagon-mine-257/runtime-20261222-210148/libraries/net/minecraftforge/fmlcore/1.20.1-47.3.0/fmlcore-1.20.1-47.3.0.jar is missing mods.toml file
+[21:01:54] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /workspace/scratch/8b668d397669/qa-wildlife-20261223/wagon-mine-257/runtime-20261222-210148/libraries/net/minecraftforge/javafmllanguage/1.20.1-47.3.0/javafmllanguage-1.20.1-47.3.0.jar is missing mods.toml file
+[21:01:54] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /workspace/scratch/8b668d397669/qa-wildlife-20261223/wagon-mine-257/runtime-20261222-210148/libraries/net/minecraftforge/lowcodelanguage/1.20.1-47.3.0/lowcodelanguage-1.20.1-47.3.0.jar is missing mods.toml file
+[21:01:54] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /workspace/scratch/8b668d397669/qa-wildlife-20261223/wagon-mine-257/runtime-20261222-210148/libraries/net/minecraftforge/mclanguage/1.20.1-47.3.0/mclanguage-1.20.1-47.3.0.jar is missing mods.toml file
+[21:01:55] [main/INFO] [ne.mi.fm.lo.mo.JarInJarDependencyLocator/]: Found 2 dependencies adding them to mods collection
+[21:01:57] [main/INFO] [mixin/]: Compatibility level set to JAVA_17
+[21:01:57] [main/INFO] [cp.mo.mo.LaunchServiceHandler/MODLAUNCHER]: Launching target 'forgeserver' with arguments [nogui]
+[21:02:11] [modloading-worker-0/INFO] [ne.mi.co.ForgeMod/FORGEMOD]: Forge mod loading, version 47.3.0, for MC 1.20.1 with MCP 20230612.114412
+[21:02:11] [modloading-worker-0/INFO] [ne.mi.co.MinecraftForge/FORGE]: MinecraftForge v47.3.0 Initialized
+[21:02:14] [Forge Version Check/INFO] [ne.mi.fm.VersionChecker/]: [forge] Starting version check at https://files.minecraftforge.net/net/minecraftforge/forge/promotions_slim.json
+[21:02:14] [Forge Version Check/WARN] [ne.mi.fm.VersionChecker/]: Failed to process update information
+java.net.ConnectException: null
+	at jdk.internal.net.http.HttpClientImpl.send(HttpClientImpl.java:900) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientFacade.send(HttpClientFacade.java:133) ~[java.net.http:?] {}
+	at net.minecraftforge.fml.VersionChecker$1.openUrlString(VersionChecker.java:139) ~[fmlcore-1.20.1-47.3.0.jar%23106!/:?] {}
+	at net.minecraftforge.fml.VersionChecker$1.process(VersionChecker.java:177) ~[fmlcore-1.20.1-47.3.0.jar%23106!/:?] {}
+	at java.lang.Iterable.forEach(Iterable.java:75) ~[?:?] {}
+	at net.minecraftforge.fml.VersionChecker$1.run(VersionChecker.java:114) ~[fmlcore-1.20.1-47.3.0.jar%23106!/:?] {}
+Caused by: java.net.ConnectException
+	at jdk.internal.net.http.common.Utils.toConnectException(Utils.java:1107) ~[java.net.http:?] {}
+	at jdk.internal.net.http.PlainHttpConnection.connectAsync(PlainHttpConnection.java:203) ~[java.net.http:?] {}
+	at jdk.internal.net.http.AsyncSSLConnection.connectAsync(AsyncSSLConnection.java:56) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Http2Connection.createAsync(Http2Connection.java:450) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Http2ClientImpl.getConnectionFor(Http2ClientImpl.java:133) ~[java.net.http:?] {}
+	at jdk.internal.net.http.ExchangeImpl.get(ExchangeImpl.java:98) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.establishExchange(Exchange.java:374) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsyncImpl0(Exchange.java:567) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsyncImpl(Exchange.java:411) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsync(Exchange.java:403) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsyncImpl(MultiExchange.java:431) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.lambda$responseAsyncImpl$7(MultiExchange.java:473) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture.uniHandle(CompletableFuture.java:934) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.uniHandleStage(CompletableFuture.java:950) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.handle(CompletableFuture.java:2340) ~[?:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsyncImpl(MultiExchange.java:463) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.lambda$responseAsync0$2(MultiExchange.java:351) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture$UniCompose.tryFire(CompletableFuture.java:1150) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.postComplete(CompletableFuture.java:510) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1773) ~[?:?] {}
+	at jdk.internal.net.http.HttpClientImpl$DelegatingExecutor.execute(HttpClientImpl.java:174) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture.completeAsync(CompletableFuture.java:2673) ~[?:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsync(MultiExchange.java:304) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientImpl.sendAsync(HttpClientImpl.java:991) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientImpl.send(HttpClientImpl.java:878) ~[java.net.http:?] {}
+	... 5 more
+Caused by: java.nio.channels.UnresolvedAddressException
+	at sun.nio.ch.Net.checkAddress(Net.java:159) ~[?:?] {}
+	at sun.nio.ch.Net.checkAddress(Net.java:167) ~[?:?] {}
+	at sun.nio.ch.SocketChannelImpl.checkRemote(SocketChannelImpl.java:816) ~[?:?] {}
+	at sun.nio.ch.SocketChannelImpl.connect(SocketChannelImpl.java:839) ~[?:?] {}
+	at jdk.internal.net.http.PlainHttpConnection.lambda$connectAsync$0(PlainHttpConnection.java:187) ~[java.net.http:?] {}
+	at java.security.AccessController.doPrivileged(AccessController.java:569) ~[?:?] {}
+	at jdk.internal.net.http.PlainHttpConnection.connectAsync(PlainHttpConnection.java:189) ~[java.net.http:?] {}
+	at jdk.internal.net.http.AsyncSSLConnection.connectAsync(AsyncSSLConnection.java:56) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Http2Connection.createAsync(Http2Connection.java:450) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Http2ClientImpl.getConnectionFor(Http2ClientImpl.java:133) ~[java.net.http:?] {}
+	at jdk.internal.net.http.ExchangeImpl.get(ExchangeImpl.java:98) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.establishExchange(Exchange.java:374) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsyncImpl0(Exchange.java:567) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsyncImpl(Exchange.java:411) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsync(Exchange.java:403) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsyncImpl(MultiExchange.java:431) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.lambda$responseAsyncImpl$7(MultiExchange.java:473) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture.uniHandle(CompletableFuture.java:934) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.uniHandleStage(CompletableFuture.java:950) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.handle(CompletableFuture.java:2340) ~[?:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsyncImpl(MultiExchange.java:463) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.lambda$responseAsync0$2(MultiExchange.java:351) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture$UniCompose.tryFire(CompletableFuture.java:1150) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.postComplete(CompletableFuture.java:510) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1773) ~[?:?] {}
+	at jdk.internal.net.http.HttpClientImpl$DelegatingExecutor.execute(HttpClientImpl.java:174) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture.completeAsync(CompletableFuture.java:2673) ~[?:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsync(MultiExchange.java:304) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientImpl.sendAsync(HttpClientImpl.java:991) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientImpl.send(HttpClientImpl.java:878) ~[java.net.http:?] {}
+	... 5 more
+[21:02:16] [main/INFO] [mojang/YggdrasilAuthenticationService]: Environment: authHost='https://authserver.mojang.com', accountsHost='https://api.mojang.com', sessionHost='https://sessionserver.mojang.com', servicesHost='https://api.minecraftservices.com', name='PROD'
+[21:02:16] [Yggdrasil Key Fetcher/ERROR] [mojang/YggdrasilServicesKeyInfo]: Failed to request yggdrasil public key
+com.mojang.authlib.exceptions.AuthenticationUnavailableException: Cannot contact authentication server
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:119) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:91) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilServicesKeyInfo.fetch(YggdrasilServicesKeyInfo.java:94) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilServicesKeyInfo.lambda$get$1(YggdrasilServicesKeyInfo.java:81) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:539) ~[?:?] {}
+	at java.util.concurrent.FutureTask.runAndReset(FutureTask.java:305) ~[?:?] {}
+	at java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:305) ~[?:?] {}
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136) ~[?:?] {}
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635) ~[?:?] {}
+	at java.lang.Thread.run(Thread.java:840) ~[?:?] {}
+Caused by: java.net.UnknownHostException: api.minecraftservices.com
+	at sun.nio.ch.NioSocketImpl.connect(NioSocketImpl.java:572) ~[?:?] {}
+	at java.net.SocksSocketImpl.connect(SocksSocketImpl.java:351) ~[?:?] {}
+	at java.net.Socket.connect(Socket.java:633) ~[?:?] {}
+	at sun.security.ssl.SSLSocketImpl.connect(SSLSocketImpl.java:304) ~[?:?] {}
+	at sun.net.NetworkClient.doConnect(NetworkClient.java:178) ~[?:?] {}
+	at sun.net.www.http.HttpClient.openServer(HttpClient.java:541) ~[?:?] {}
+	at sun.net.www.http.HttpClient.openServer(HttpClient.java:646) ~[?:?] {}
+	at sun.net.www.protocol.https.HttpsClient.<init>(HttpsClient.java:267) ~[?:?] {}
+	at sun.net.www.protocol.https.HttpsClient.New(HttpsClient.java:381) ~[?:?] {}
+	at sun.net.www.protocol.https.AbstractDelegateHttpsURLConnection.getNewHttpClient(AbstractDelegateHttpsURLConnection.java:196) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.plainConnect0(HttpURLConnection.java:1310) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.plainConnect(HttpURLConnection.java:1151) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.connect(HttpURLConnection.java:1080) ~[?:?] {}
+	at sun.net.www.protocol.https.AbstractDelegateHttpsURLConnection.connect(AbstractDelegateHttpsURLConnection.java:181) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.getInputStream0(HttpURLConnection.java:1719) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.getInputStream(HttpURLConnection.java:1644) ~[?:?] {}
+	at sun.net.www.protocol.https.HttpsURLConnectionImpl.getInputStream(HttpsURLConnectionImpl.java:224) ~[?:?] {}
+	at com.mojang.authlib.HttpAuthenticationService.performGetRequest(HttpAuthenticationService.java:140) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:96) ~[authlib-4.0.43.jar%2375!/:?] {}
+	... 9 more
+[21:02:17] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/workspace/scratch/8b668d397669/qa-wildlife-20261223/wagon-mine-257/runtime-20261222-210148/libraries/net/minecraft/server/1.20.1-20230612.114412/server-1.20.1-20230612.114412-srg.jar%23105!/assets/.mcassetsroot' uses unexpected schema
+[21:02:17] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/workspace/scratch/8b668d397669/qa-wildlife-20261223/wagon-mine-257/runtime-20261222-210148/libraries/net/minecraft/server/1.20.1-20230612.114412/server-1.20.1-20230612.114412-srg.jar%23105!/data/.mcassetsroot' uses unexpected schema
+[21:02:17] [main/WARN] [minecraft/Pack]: Missing metadata in pack mod:riftwild275qa
+[21:02:17] [main/WARN] [minecraft/MinecraftServer]: Missing data pack mod:riftwild275qa
+[21:02:20] [main/INFO] [minecraft/RecipeManager]: Loaded 7 recipes
+[21:02:21] [main/INFO] [minecraft/AdvancementList]: Loaded 1421 advancements
+[21:02:22] [Server thread/INFO] [minecraft/DedicatedServer]: Starting minecraft server version 1.20.1
+[21:02:22] [Server thread/INFO] [minecraft/DedicatedServer]: Loading properties
+[21:02:22] [Server thread/INFO] [minecraft/DedicatedServer]: Default game type: SURVIVAL
+[21:02:22] [Server thread/INFO] [minecraft/MinecraftServer]: Generating keypair
+[21:02:22] [Server thread/INFO] [minecraft/DedicatedServer]: Starting Minecraft server on 127.0.0.1:25813
+[21:02:23] [Server thread/INFO] [minecraft/ServerConnectionListener]: Using epoll channel type
+[21:02:23] [Server thread/WARN] [io.ne.ut.in.MacAddressUtil/]: Failed to find a usable hardware address from the network interfaces; using random bytes: 31:f8:00:f2:c5:b5:f1:aa
+[21:02:23] [Server thread/WARN] [minecraft/DedicatedServer]: **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[21:02:23] [Server thread/WARN] [minecraft/DedicatedServer]: The server will make no attempt to authenticate usernames. Beware.
+[21:02:23] [Server thread/WARN] [minecraft/DedicatedServer]: While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
+[21:02:23] [Server thread/WARN] [minecraft/DedicatedServer]: To change this, set "online-mode" to "true" in the server.properties file.
+[21:02:24] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Configuration file ./Wild275Synthetic/serverconfig/forge-server.toml is not correct. Correcting
+[21:02:24] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server was corrected from null to its default, SimpleCommentedConfig:{}. 
+[21:02:24] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.removeErroringBlockEntities was corrected from null to its default, false. 
+[21:02:24] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.removeErroringEntities was corrected from null to its default, false. 
+[21:02:24] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.fullBoundingBoxLadders was corrected from null to its default, false. 
+[21:02:24] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.zombieBaseSummonChance was corrected from null to its default, 0.1. 
+[21:02:24] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.zombieBabyChance was corrected from null to its default, 0.05. 
+[21:02:24] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.permissionHandler was corrected from null to its default, forge:default_handler. 
+[21:02:24] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.advertiseDedicatedServerToLan was corrected from null to its default, true. 
+[21:02:24] [Server thread/INFO] [de.ri.wo.LocalUndergroundBiomes/]: Riftstrata local underground biome scope attached to vanilla Overworld
+[21:02:24] [Server thread/INFO] [minecraft/DedicatedServer]: Preparing level "Wild275Synthetic"
+[21:02:33] [Server thread/INFO] [minecraft/MinecraftServer]: Preparing start region for dimension minecraft:overworld
+[21:02:40] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:02:40] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:02:40] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:02:40] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:02:40] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:02:40] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:02:40] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:02:41] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:02:41] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:02:41] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:02:41] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:02:41] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:02:41] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:02:41] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:02:41] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:02:41] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:02:41] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:02:42] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:02:42] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:02:43] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:02:43] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:02:44] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:02:46] [Server thread/INFO] [minecraft/LoggerChunkProgressListener]: Time elapsed: 13089 ms
+[21:02:46] [Server thread/INFO] [minecraft/DedicatedServer]: Done (22.769s)! For help, type "help"
+[21:02:46] [LanServerPinger #1/WARN] [minecraft/LanServerPinger]: LanServerPinger: Network is unreachable
+[21:02:46] [Server thread/INFO] [ne.mi.se.pe.PermissionAPI/]: Successfully initialized permission handler forge:default_handler
+[21:02:47] [Server thread/INFO] [minecraft/PlayerList]: MineWagonObserver[embedded] logged in with entity id 82 at (74.5, 79.0, 209.5)
+[21:02:47] [Server thread/INFO] [minecraft/MinecraftServer]: MineWagonObserver joined the game
+WILD275_NATIVE MINE_WAGON_NATIVE_START ordinaryIron=true oneInitialPositioning=true noEffectsNoAirSet=true pos=BlockPos{x=5610, y=79, z=782} routeLength=105
+[21:02:57] [Server thread/INFO] [minecraft/MinecraftServer]: MineWagonObserver has made the advancement [Suit Up]
+WILD275_NATIVE MINE_WAGON_NATIVE_STRUCTURE [true BoundingBox{minX=5562, minY=60, minZ=754, maxX=5628, maxY=101, maxZ=812}]
+WILD275_NATIVE MINE_NATIVE_TREAD BlockPos{x=5592, y=78, z=788} Block{minecraft:red_sandstone_stairs}[facing=north,half=bottom,shape=straight,waterlogged=false] clearance=Block{minecraft:air}/Block{minecraft:air}
+WILD275_NATIVE MINE_NATIVE_TREAD BlockPos{x=5592, y=78, z=789} Block{minecraft:red_sandstone_stairs}[facing=north,half=bottom,shape=straight,waterlogged=false] clearance=Block{minecraft:air}/Block{minecraft:air}
+WILD275_NATIVE MINE_NATIVE_TREAD BlockPos{x=5592, y=77, z=790} Block{minecraft:red_sandstone_stairs}[facing=north,half=bottom,shape=straight,waterlogged=false] clearance=Block{minecraft:air}/Block{minecraft:air}
+WILD275_NATIVE MINE_NATIVE_TREAD BlockPos{x=5592, y=76, z=791} Block{minecraft:red_sandstone_stairs}[facing=north,half=bottom,shape=straight,waterlogged=false] clearance=Block{minecraft:air}/Block{minecraft:air}
+WILD275_NATIVE MINE_NATIVE_TREAD BlockPos{x=5592, y=75, z=792} Block{minecraft:red_sandstone_stairs}[facing=north,half=bottom,shape=straight,waterlogged=false] clearance=Block{minecraft:air}/Block{minecraft:air}
+WILD275_NATIVE MINE_NATIVE_TREAD BlockPos{x=5592, y=74, z=793} Block{minecraft:red_sandstone_stairs}[facing=north,half=bottom,shape=straight,waterlogged=false] clearance=Block{minecraft:air}/Block{minecraft:air}
+WILD275_NATIVE MINE_NATIVE_TREAD BlockPos{x=5592, y=73, z=794} Block{minecraft:red_sandstone_stairs}[facing=north,half=bottom,shape=straight,waterlogged=false] clearance=Block{minecraft:air}/Block{minecraft:air}
+WILD275_NATIVE WAGON_NATIVE_SUPPORT wheelOrBed=BlockPos{x=5583, y=79, z=789} block=Block{minecraft:stripped_dark_oak_log}[axis=z] contiguousGroundBelow=7 holesAboveNativeBase=0 cells=[78:Block{minecraft:coarse_dirt}:true, 77:Block{minecraft:red_sandstone}:true, 76:Block{minecraft:terracotta}:true, 75:Block{minecraft:terracotta}:true, 74:Block{minecraft:terracotta}:true, 73:Block{minecraft:terracotta}:true, 72:Block{minecraft:terracotta}:true]
+WILD275_NATIVE WAGON_NATIVE_SUPPORT wheelOrBed=BlockPos{x=5586, y=79, z=789} block=Block{minecraft:stripped_dark_oak_log}[axis=z] contiguousGroundBelow=7 holesAboveNativeBase=0 cells=[78:Block{minecraft:red_sandstone}:true, 77:Block{minecraft:red_sandstone}:true, 76:Block{minecraft:terracotta}:true, 75:Block{minecraft:terracotta}:true, 74:Block{minecraft:terracotta}:true, 73:Block{minecraft:terracotta}:true, 72:Block{minecraft:terracotta}:true]
+WILD275_NATIVE WAGON_NATIVE_SUPPORT wheelOrBed=BlockPos{x=5583, y=79, z=793} block=Block{minecraft:stripped_dark_oak_log}[axis=z] contiguousGroundBelow=7 holesAboveNativeBase=0 cells=[78:Block{minecraft:coarse_dirt}:true, 77:Block{minecraft:red_sandstone}:true, 76:Block{minecraft:terracotta}:true, 75:Block{minecraft:terracotta}:true, 74:Block{minecraft:terracotta}:true, 73:Block{minecraft:terracotta}:true, 72:Block{minecraft:terracotta}:true]
+WILD275_NATIVE WAGON_NATIVE_SUPPORT wheelOrBed=BlockPos{x=5586, y=79, z=793} block=Block{minecraft:stripped_dark_oak_log}[axis=z] contiguousGroundBelow=7 holesAboveNativeBase=0 cells=[78:Block{minecraft:red_sandstone}:true, 77:Block{minecraft:red_sandstone}:true, 76:Block{minecraft:terracotta}:true, 75:Block{minecraft:terracotta}:true, 74:Block{minecraft:terracotta}:true, 73:Block{minecraft:terracotta}:true, 72:Block{minecraft:terracotta}:true]
+WILD275_NATIVE WAGON_NATIVE_SUPPORT wheelOrBed=BlockPos{x=5584, y=79, z=791} block=Block{minecraft:dark_oak_planks} contiguousGroundBelow=7 holesAboveNativeBase=0 cells=[78:Block{minecraft:red_sandstone}:true, 77:Block{minecraft:red_sandstone}:true, 76:Block{minecraft:terracotta}:true, 75:Block{minecraft:terracotta}:true, 74:Block{minecraft:terracotta}:true, 73:Block{minecraft:terracotta}:true, 72:Block{minecraft:terracotta}:true]
+WILD275_NATIVE MINE_WAGON_NATIVE_UNOPENED mine pos=BlockPos{x=5595, y=73, z=797} loot=riftstrata:chests/wild_badlands/mine
+WILD275_NATIVE MINE_WAGON_NATIVE_UNOPENED wagon pos=BlockPos{x=5584, y=80, z=791} loot=riftstrata:chests/wild_badlands/wagon
+WILD275_NATIVE MINE_WAGON_NATIVE_STEP index=2 pos=(5608.5, 79.0, 782.5) target=(5608.5, 79.0, 782.5) grounded=false horizCollision=false hp=20.0
+WILD275_NATIVE MINE_WAGON_NATIVE_STEP index=9 pos=(5601.849999999999, 79.0, 782.5) target=(5601.5, 79.0, 782.5) grounded=false horizCollision=false hp=20.0
+WILD275_NATIVE MINE_WAGON_NATIVE_STEP index=17 pos=(5593.98, 79.0, 782.5) target=(5593.5, 79.0, 782.5) grounded=false horizCollision=false hp=20.0
+WILD275_NATIVE MINE_WAGON_NATIVE_STEP index=24 pos=(5592.5, 79.0, 787.63) target=(5592.5, 79.0, 788.5) grounded=false horizCollision=false hp=20.0
+WILD275_NATIVE MINE_NATIVE_STAIR_REACHED index=24 target=(5592.5, 79.0, 788.5) actual=(5592.5, 79.0, 788.5) grounded=false
+WILD275_NATIVE MINE_NATIVE_STAIR_REACHED index=25 target=(5592.5, 79.0, 789.5) actual=(5592.5, 79.0, 789.5) grounded=false
+WILD275_NATIVE MINE_NATIVE_STAIR_REACHED index=26 target=(5592.5, 78.0, 790.5) actual=(5592.5, 78.52000000000001, 790.5) grounded=false
+WILD275_NATIVE MINE_NATIVE_STAIR_REACHED index=27 target=(5592.5, 77.0, 791.5) actual=(5592.5, 77.48000000000003, 791.5) grounded=false
+WILD275_NATIVE MINE_NATIVE_STAIR_REACHED index=28 target=(5592.5, 76.0, 792.5) actual=(5592.5, 76.52000000000005, 792.5) grounded=false
+WILD275_NATIVE MINE_WAGON_NATIVE_STEP index=29 pos=(5592.5, 76.04000000000006, 793.0899999880791) target=(5592.5, 75.0, 793.5) grounded=false horizCollision=false hp=20.0
+WILD275_NATIVE MINE_NATIVE_STAIR_REACHED index=29 target=(5592.5, 75.0, 793.5) actual=(5592.5, 75.48000000000008, 793.5) grounded=false
+[21:03:35] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 2012ms or 40 ticks behind
+WILD275_NATIVE MINE_NATIVE_STAIR_REACHED index=30 target=(5592.5, 74.0, 794.5) actual=(5592.5, 74.5200000000001, 794.5) grounded=false
+WILD275_NATIVE MINE_WAGON_NATIVE_STEP index=34 pos=(5594.76, 73.00000000000013, 795.5) target=(5595.5, 73.0, 795.5) grounded=false horizCollision=false hp=20.0
+WILD275_NATIVE MINE_WAGON_NATIVE_REACH name=mine eye=(5595.5, 74.6200000047685, 796.5) distance=1.230650238971833 ray=BLOCK hit=MutableBlockPos{x=5595, y=73, z=797} expected=BlockPos{x=5595, y=73, z=797}
+WILD275_NATIVE MINE_WAGON_NATIVE_LOOT name=mine table=riftstrata:chests/wild_badlands/mine useResult=CONSUME taken=[1 iron_ingot, 2 scrap_copper_parts, 3 iron_ingot, 2 iron_ingot, 1 iron_ingot, 1 scrap_copper_parts, 1 iron_ingot] inventory=[1 iron_sword, 16 bread, 3 scrap_copper_parts, 8 iron_ingot]
+[21:03:41] [Server thread/INFO] [minecraft/MinecraftServer]: MineWagonObserver has made the advancement [Acquire Hardware]
+WILD275_NATIVE MINE_WAGON_NATIVE_STEP index=40 pos=(5592.5, 74.0, 794.5) target=(5592.5, 74.0, 794.5) grounded=false horizCollision=false hp=20.0
+WILD275_NATIVE MINE_NATIVE_STAIR_REACHED index=40 target=(5592.5, 74.0, 794.5) actual=(5592.5, 74.0, 794.5) grounded=false
+WILD275_NATIVE MINE_NATIVE_STAIR_REACHED index=41 target=(5592.5, 75.0, 793.5) actual=(5592.5, 75.0, 793.5) grounded=false
+WILD275_NATIVE MINE_NATIVE_STAIR_REACHED index=42 target=(5592.5, 76.0, 792.5) actual=(5592.5, 76.0, 792.5) grounded=false
+WILD275_NATIVE MINE_NATIVE_STAIR_REACHED index=43 target=(5592.5, 77.0, 791.5) actual=(5592.5, 77.0, 791.5) grounded=false
+WILD275_NATIVE MINE_NATIVE_STAIR_REACHED index=44 target=(5592.5, 78.0, 790.5) actual=(5592.5, 78.0, 790.5) grounded=false
+WILD275_NATIVE MINE_NATIVE_STAIR_REACHED index=45 target=(5592.5, 79.0, 789.5) actual=(5592.5, 79.0, 789.5) grounded=false
+WILD275_NATIVE MINE_NATIVE_STAIR_REACHED index=46 target=(5592.5, 79.0, 788.5) actual=(5592.5, 79.0, 788.5) grounded=false
+WILD275_NATIVE MINE_WAGON_NATIVE_STEP index=47 pos=(5592.5, 79.0, 787.85) target=(5592.5, 79.0, 787.5) grounded=false horizCollision=false hp=20.0
+WILD275_NATIVE MINE_WAGON_NATIVE_STEP index=54 pos=(5591.24, 79.0, 782.5) target=(5590.5, 79.0, 782.5) grounded=false horizCollision=false hp=20.0
+WILD275_NATIVE MINE_WAGON_NATIVE_STEP index=60 pos=(5584.5, 79.0, 782.5) target=(5584.5, 79.0, 782.5) grounded=false horizCollision=false hp=20.0
+[21:04:01] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 11200ms or 224 ticks behind
+WILD275_NATIVE MINE_WAGON_NATIVE_STEP index=67 pos=(5582.5, 79.0, 787.15) target=(5582.5, 79.0, 787.5) grounded=false horizCollision=false hp=20.0
+WILD275_NATIVE MINE_WAGON_NATIVE_REACH name=wagon eye=(5582.5, 80.62000000476837, 789.5) distance=2.508884214375998 ray=BLOCK hit=MutableBlockPos{x=5584, y=80, z=791} expected=BlockPos{x=5584, y=80, z=791}
+WILD275_NATIVE MINE_WAGON_NATIVE_LOOT name=wagon table=riftstrata:chests/wild_badlands/wagon useResult=CONSUME taken=[1 wheat, 1 wheat, 2 wheat, 1 wheat, 1 wheat, 1 wheat, 1 wheat] inventory=[1 iron_sword, 16 bread, 8 wheat, 3 scrap_copper_parts, 8 iron_ingot]
+WILD275_NATIVE MINE_WAGON_NATIVE_STEP index=74 pos=(5582.5, 79.0, 785.24) target=(5582.5, 79.0, 784.5) grounded=false horizCollision=false hp=19.58
+WILD275_NATIVE MINE_WAGON_NATIVE_STEP index=80 pos=(5586.5, 79.0, 782.5) target=(5586.5, 79.0, 782.5) grounded=false horizCollision=false hp=18.746668
+WILD275_NATIVE MINE_WAGON_NATIVE_STEP index=87 pos=(5593.150000000001, 79.0, 782.5) target=(5593.5, 79.0, 782.5) grounded=false horizCollision=false hp=17.493332
+WILD275_NATIVE MINE_WAGON_NATIVE_STEP index=94 pos=(5599.76, 79.0, 782.5) target=(5600.5, 79.0, 782.5) grounded=false horizCollision=false hp=16.573332
+WILD275_NATIVE MINE_WAGON_NATIVE_STEP index=100 pos=(5606.5, 79.0, 782.5) target=(5606.5, 79.0, 782.5) grounded=false horizCollision=false hp=14.653332
+WILD275_NATIVE MINE_WAGON_NATIVE_END reason=mineAndWagonRoundTrip rewards=2 hp=15.653332 startHP=20.0 pos=BlockPos{x=5610, y=79, z=782} index=105 walked=112.01275739287891 stairPoints=14
+WILD275_NATIVE COMPLETE_FOR_STOP
+[21:04:21] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping the server
+[21:04:21] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[21:04:21] [Server thread/INFO] [minecraft/MinecraftServer]: Saving players
+[21:04:21] [Server thread/INFO] [minecraft/MinecraftServer]: Saving worlds
+[21:04:28] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Wild275Synthetic]'/minecraft:overworld
+[21:04:40] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Wild275Synthetic]'/minecraft:the_nether
+[21:04:40] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Wild275Synthetic]'/riftstrata:far_rift
+[21:04:40] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Wild275Synthetic]'/minecraft:the_end
+[21:04:40] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (Wild275Synthetic): All chunks are saved
+[21:04:40] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[21:04:40] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (far_rift): All chunks are saved
+[21:04:40] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[21:04:40] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved

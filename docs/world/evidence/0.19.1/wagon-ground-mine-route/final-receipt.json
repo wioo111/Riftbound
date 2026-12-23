@@ -1,0 +1,92 @@
+{
+  "issue": 257,
+  "status": "Native baseline A and exact 3-template repair B passed complete actual server survival round trip; natural new terrain defect resolved on seed12001. Other seed variants semantic-only for this specific wagon repair; real human/GUI not part of this harness. No broad issue closure claim.",
+  "source_repair_commit": "28eddd825020a977c2019f5d819ebc38d11e9cbfa88de4c78922a4b0ae35a740",
+  "baseline_product_sha": "484a53f67e8b4683f1c38e4edcf009b20076ef97980c702d6876d48a763aefc2",
+  "B_product_sha": "d1955943804f2461ccd581ee76e70ba6b21b3ecf117b09254414c41569f514a0",
+  "private_probe_sha": "1ddf23327666dc7a5a7ea49174a65537e16de3b7b7bf6a41ffa638dbafe0e129",
+  "seed": 12001,
+  "target_chunk": [
+    351,
+    50
+  ],
+  "B_source_fresh_target_absent": true,
+  "A_saved_source": "qa-bell-route-20261223/runtime-20261222-192302/Wild275Synthetic",
+  "B_scaffold": "qa-bell-route-20261223/seed-scaffold/BellSeedScaffoldSynthetic",
+  "A": {
+    "wheel_deck_contiguous": [
+      1,
+      0,
+      1,
+      0,
+      0
+    ],
+    "holes": [
+      5,
+      6,
+      5,
+      6,
+      6
+    ],
+    "route_points": 105,
+    "walked_m": 112.01275739287891,
+    "stair_crossings": 14,
+    "both_loot_tables": true,
+    "finalHP": 13.293332,
+    "exit": 0
+  },
+  "B": {
+    "wheel_deck_contiguous": [
+      7,
+      7,
+      7,
+      7,
+      7
+    ],
+    "holes": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "route_points": 105,
+    "walked_m": 112.01275739287891,
+    "stair_crossings": 14,
+    "both_loot_tables": true,
+    "finalHP": 15.653332,
+    "exit": 0
+  },
+  "loot_both_runs": {
+    "mine": {
+      "iron_ingot": 8,
+      "scrap_copper_parts": 3
+    },
+    "wagon": {
+      "wheat": 8
+    }
+  },
+  "max_interaction_distance_m": 2.508884214375998,
+  "one_initial_position_only": true,
+  "actual_native_movement_collision_and_container_quickmove": true,
+  "native_structure_generation_B": true,
+  "unchanged_existing_NBT_authored_cells_and_block_entities_all_variants": true,
+  "runtime_A": "qa-wildlife-20261223/wagon-mine-257/runtime-20261222-204915",
+  "runtime_B": "qa-wildlife-20261223/wagon-mine-257/runtime-20261222-210148",
+  "files": {
+    "B-native.log": "6fb6c9dc0d900a693f2407fc7a274e35231c59d9616deafb174b8c4caa421244",
+    "A-native.log": "4f26cfd987f4ef775104a025181ed32106b259efa0639bac2ac88f306a2526c3",
+    "wagon-private-build-receipt.json": "acf72dfb5b7c04a184cd1cebd9e01d30c5f629c861586fbbf8c6fd987ce93de7",
+    "regenerate-final.log": "955ea1f05b5e6ee8be94c59cdb15584b4e09ffbbfc64d00d5dc72c0542bd8e97",
+    "package-check.log": "3defd849a3b37efad267304341346193cd9de9db8c5e66bb85987fd08cbe4301",
+    "wagon-terrace-semantic-diff.json": "365d4252705b1a7d661397a0da7bd87c99fdf12dfe3fbeccf0da96bf632d0a02",
+    "wagon-ground-terrace.patch": "e4fb1e9d39cb1eeddceb7ce52ce7290500671c2eea9a0dae8be176f873386db4",
+    "A-runtime-receipt.json": "2ae4a25b885598370fd7beed27913f917f7dbd22dfc270d6e3dec7af736eaa0a",
+    "NativeObserver.java": "21b86bfa33ccc6ff72eb95766dc4bc634c547aa0bd50a70605e357ea3e4152da",
+    "planned-native-route.json": "7eac7d65c9b22bb14b52b15851bdc18ce53399448e6f4c1d4be86242f3a6367b",
+    "base-sha": "eead058b4450b0db397bfba7e2bab5ec679f24110d4ff527aab5deb6a4b2489c",
+    "preparation-receipt.json": "7ae55686178b09a12d0badab16f3dcc6896784044c72c07d360d56ffddc625ac",
+    "baseline-terrain-readback.json": "fb009b062241bf3f1bbe57fd4e4f685cab0060541b90bcd1a89a78d6c578e289",
+    "run.py": "395d26de49dfeb8b48bddee5b5aa59e7a136827751dd135a06ef6e656a6f32c5"
+  }
+}
