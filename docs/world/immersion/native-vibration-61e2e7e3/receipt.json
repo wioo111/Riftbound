@@ -1,0 +1,161 @@
+{
+  "product": "34f04dff1e49527eea5cf2709049fe876128f8087112779892e9e3047dff6bf0",
+  "observer": "3a28f59bbb7c98c5d60cafd4bb5150df525a47bba96b8be3070a00c79d68cfef",
+  "sourceSha256": "b995b2b89ec06061c0f84d1efdecf40eefaa574bf89e498ebd9b10b9ee50ee12",
+  "seed": -50119,
+  "donorSource": "qa-wildlife-20261223/runtime-20261222-165133/Wild275Synthetic",
+  "donorTree": "1487d3c263f24b6ba84c165252deccc496f3f75d7011567c0c8fbf66ab14f25d",
+  "actualNaturalTerrainSource": {
+    "introducedMobUuid": "32e7a0f4-00d0-4eb5-bd46-b5ba3b54e2f5",
+    "unmodifiedTerrain": true,
+    "naturalSpawn": false,
+    "biome": "minecraft:forest",
+    "initial": [
+      -305.5,
+      7,
+      -517.5
+    ],
+    "end": [
+      -305.5,
+      7,
+      -515.5
+    ],
+    "directLiveSignal": true,
+    "signalGoneSurface": true
+  },
+  "controlledMechanism": {
+    "sameLayer": true,
+    "otherLayer": false,
+    "range9WithBound7": false,
+    "actualHole": false,
+    "minerSignalTicks": 13,
+    "minerWorkingWallTicks": 66,
+    "rockShellSignalTicks": 6,
+    "rockShellCombatGuard": 0,
+    "nativeReceiverResponses": true,
+    "note": "actual miner disturbedUntil and actual working wall observed, no independent per-tick assertion of mining cessation; posture not directly read"
+  },
+  "nativeCold": {
+    "reverseActualSteps": 4,
+    "sameUuid": true,
+    "loadedFromDisk": true,
+    "finalSameLayer": true,
+    "signalAbsent": true,
+    "playerHp": 20
+  },
+  "records": {
+    "warm": {
+      "raw": "qa-vibration-immersion/runtime-20261223-095525/native.log",
+      "rawSha256": "aeaaad6d6af497ffa1bb1e92e33e6594ccf1ad6d8dbeb455ca5f11ecb732f29c",
+      "world": "qa-vibration-immersion/runtime-20261223-095525/Wild275Synthetic",
+      "treeSha256": "3a65f6124d8cd862ff2cf799106397353c3f15a1665e8a2305273f615782c174",
+      "fileCount": 52,
+      "roof": "minecraft:stone",
+      "actualEntityNBT": {
+        "uuid": "8fa7a6b0-0c1c-4102-a481-ced4ff889f1e",
+        "Pos": [
+          -305.5,
+          24.24,
+          -516.7
+        ],
+        "Health": 14.0,
+        "NoGravity": 0,
+        "CragBurrowReturn": [
+          -305.5,
+          25.0,
+          -517.5
+        ],
+        "CragBurrowLayer": 24,
+        "CragBurrowTrail": [
+          [
+            -305.5,
+            25.0,
+            -517.5
+          ],
+          [
+            -305.5,
+            24.81,
+            -517.5
+          ],
+          [
+            -305.5,
+            24.619999999999997,
+            -517.5
+          ],
+          [
+            -305.5,
+            24.43,
+            -517.5
+          ],
+          [
+            -305.5,
+            24.24,
+            -517.5
+          ],
+          [
+            -305.5,
+            24.24,
+            -517.3
+          ],
+          [
+            -305.5,
+            24.24,
+            -517.1
+          ],
+          [
+            -305.5,
+            24.24,
+            -516.9
+          ],
+          [
+            -305.5,
+            24.24,
+            -516.7
+          ]
+        ]
+      },
+      "javaExit": 0,
+      "fourDimensionsNormalSave": true
+    },
+    "cold": {
+      "raw": "qa-vibration-immersion/runtime-20261223-095723/native.log",
+      "rawSha256": "03c959ca48ead4d098ea9427adc39cba74357331c8b5719eaa84c5433ac6ebaa",
+      "world": "qa-vibration-immersion/runtime-20261223-095723/Wild275Synthetic",
+      "treeSha256": "b2cb1556e89c552675f76a9d2b82e8136d9a61808117a98aaeb3b777c127c65c",
+      "fileCount": 52,
+      "roof": "minecraft:stone",
+      "actualEntityNBT": {
+        "uuid": "8fa7a6b0-0c1c-4102-a481-ced4ff889f1e",
+        "Pos": [
+          -305.5,
+          25.0,
+          -517.5
+        ],
+        "Health": 14.0,
+        "NoGravity": null,
+        "CragBurrowReturn": null,
+        "CragBurrowLayer": null,
+        "CragBurrowTrail": null
+      },
+      "javaExit": 0,
+      "fourDimensionsNormalSave": true
+    }
+  },
+  "testLimits": [
+    "Controlled entity introduction in genuine original natural dirt cave: not ordinary natural spawn",
+    "Following receiver arm explicitly controlled arena with actual hole and placed roof",
+    "No rendered-client audio/animation proof"
+  ],
+  "evidenceFiles": {
+    "Observer.java": "b995b2b89ec06061c0f84d1efdecf40eefaa574bf89e498ebd9b10b9ee50ee12",
+    "closed-failure-private-worlds-receipt.json": "5258dc326232bec65caee6744bd6423100c86098fb1d9243d575c94c5282e5f1",
+    "warm.raw.log": "aeaaad6d6af497ffa1bb1e92e33e6594ccf1ad6d8dbeb455ca5f11ecb732f29c",
+    "build.sh": "29cbcebb408c8af8dca7bf12968c182a988eee3037043754159d8cc75f8a92c8",
+    "NEVER-SHIP-vibration-v4.jar": "3a28f59bbb7c98c5d60cafd4bb5150df525a47bba96b8be3070a00c79d68cfef",
+    "compile.log": "5f1c65463424b5c042263e85f1a1fc4c41fca1b995925525fb4d54b3f7d15e9f",
+    "remap.log": "2483c3e8bc6ea6b2319c98673337eed3a2b24d0ff0096866bba3924102fce135",
+    "run.py": "3413a4501376b45ad370e751bcb5422e2c7b148701ef16a4202812f95d5de752",
+    "cold.raw.log": "03c959ca48ead4d098ea9427adc39cba74357331c8b5719eaa84c5433ac6ebaa"
+  },
+  "originalPrivateReceiptSha256": "1b977223cbb0d07349c4cc5f6182559556db8d4fe699269b4ab4f44bf08b8f85"
+}
