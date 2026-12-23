@@ -1,3 +1,5 @@
 # Native second seed 12001 — genuine negative
 
 The final b7952dce production candidate generated all nine target FULL chunks normally at (66,-23), with no forced loading, original donor unchanged and all four dimensions cleanly saved. The cold region contains no tower start. This preselected location came from the earlier pre-review detached run; the final integrated overlap gates were added afterwards. This result does not establish which gate rejected the site. Preserve it as a true negative and use only an independently eligible alternate, without weakening structure protection.
+
+Reproducible final production avoidance replay: exact Java random-spread arithmetic of final JAR and vanilla structure sets identifies a protected nearby abandoned farm candidate (65,-22), radius1, sufficient to exclude (66,-23). Bounded alternate (-87,-24) clears all implemented avoidance checks and has 25 absent old chunks. This is an exact static placement gate check, not a terrain/world-generation claim.

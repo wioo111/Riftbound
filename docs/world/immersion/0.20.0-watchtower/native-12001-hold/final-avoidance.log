@@ -1,0 +1,18 @@
+INPUT data/riftstrata/worldgen/structure_set/ancient_waystations.json 6eee8a6bcd220cabc930cd3b12b623402f601f9ce68556f6698bbf9b994f26cc
+INPUT data/riftstrata/worldgen/structure_set/abandoned_farm.json 1bb6e6b4d04f54f6f34cb5df3826149e1b717e34ab453ab052aa5b57f2e66338
+INPUT data/riftstrata/worldgen/structure_set/shallow_supply.json 7bf3611269efa894b3834727466d9f821860ffd77080772ec5c65917a2a52707
+INPUT data/riftstrata/worldgen/structure_set/far_rift_gate.json 2191f9df74c3412b8247b9cc83c96b2d46c1c0998823793fae07f63c7f423072
+INPUT data/riftstrata/worldgen/structure_set/long_night_villages.json ff112ada47bbbec142565aa24e627249152238045c58f984c8458af111fa30d6
+INPUT data/riftstrata/worldgen/structure_set/shallow_library.json 2229d67f9d197654884b977250fcbd2557c28fad7f588a0d784be8c6349f0bce
+INPUT data/minecraft/worldgen/structure_set/villages.json b09b2e0e4c9e9c4aa9d9e91a58a3f154f9dba4199a328906adf121cc42f5e5b2
+INPUT data/minecraft/worldgen/structure_set/pillager_outposts.json ef50ffd8d1b6fbe6c48bb15e9d4793ac9630560b354a35b0150b9966439ed53c
+INPUT data/riftstrata/worldgen/structure_set/ancient_watchtowers.json 4ebe22bcb013eeba5f4265bdbcedb02e3f6fd5349a8a0ee2b04b551c7e3871c6
+(-239, 0) [] existing 0
+(-193, 40) [] existing 0
+(-168, 214) [] existing 0
+(-84, -169) [] existing 0
+(-87, -24) [] existing 0
+(66, -23) [('abandoned_farm', (65, -22), 1)] existing 0
+(95, -235) [('long_night_villages', (99, -236), 4)] existing 0
+(127, -170) [] existing 0
+(226, -116) [] existing 0
