@@ -1,7 +1,7 @@
 """Original loom motifs, five composed ambient records, and source-specific loot pools (#289)."""
 from pathlib import Path
 import gzip, json, math, subprocess, tempfile, wave, sys, hashlib
-from wild_dungeon_loot import parse_spans, string_tag
+from generate_long_night_villages import SHARED_CRYPT_LOOT, retarget_lost_crypt
 import numpy as np
 from PIL import Image,ImageDraw
 ROOT=Path(__file__).resolve().parents[1]/'src/main/resources'
@@ -100,8 +100,7 @@ crypt_orig=D/'loot_tables/chests/long_night/crypt.json'
 crypt_lost=D/'loot_tables/chests/crafts/lost_village_crypt.json'
 star=D/'loot_tables/chests/wilderness/star.json'
 star_compact=D/'loot_tables/chests/wilderness/star_compact.json'
-original_crypt_id='riftstrata:chests/long_night/crypt'
-lost_crypt_id='riftstrata:chests/crafts/lost_village_crypt'
+original_crypt_id=SHARED_CRYPT_LOOT
 if not crypt_lost.exists():
  write(crypt_lost,{'type':'minecraft:chest','pools':[{'rolls':1,'entries':[{'type':'minecraft:loot_table','name':original_crypt_id}]}]})
 # Regenerating an earlier revision may have appended the record to the template's shared
@@ -118,18 +117,8 @@ for tables,(id,*_) in zip([(ice,),(crypt_lost,),(D/'loot_tables/chests/corruptio
 # after the village and archaeology generators run; preserve other NBT bytes.
 lost=D/'structures/long_night/lost_village.nbt'
 raw=gzip.decompress(lost.read_bytes())
-doc=parse_spans(raw)
-def is_crypt(block):
- return tuple(int.from_bytes(i,'big',signed=True) for i in block['pos'][1])==(7,2,19)
-crypt=[b for b in doc['blocks'][1] if is_crypt(b)]
-assert len(crypt)==1 and crypt[0]['nbt'][1]['id'][1]=='minecraft:barrel'
-_,loot,start,end=crypt[0]['nbt'][1]['LootTable']
-assert loot in (original_crypt_id,lost_crypt_id),loot
-if loot==original_crypt_id:
- raw=raw[:start]+string_tag('LootTable',lost_crypt_id)+raw[end:]
- checked=[b for b in parse_spans(raw)['blocks'][1] if is_crypt(b)]
- assert len(checked)==1 and checked[0]['nbt'][1]['LootTable'][1]==lost_crypt_id
- lost.write_bytes(gzip.compress(raw,mtime=0))
+patched=retarget_lost_crypt(raw)
+if patched!=raw: lost.write_bytes(gzip.compress(patched,mtime=0))
 # Audio generator writes only when requested; retain Ogg masters on normal deterministic resource regeneration.
 rate=22050
 def synth(track,j):

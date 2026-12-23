@@ -1,9 +1,12 @@
 """Build three rare long-night villages using vanilla blocks and Jigsaw."""
 from pathlib import Path
 from hashlib import sha256
+import gzip
 import json
 import sys
 import generate_ancient as n
+from generate_crafts_archaeology import SITES as BRUSH_SITES, overlay as brush_overlay
+from wild_dungeon_loot import parse_spans, string_tag
 
 ROOT = Path(__file__).resolve().parents[1] / "src/main/resources/data/riftstrata"
 VARIANTS = {
@@ -17,6 +20,23 @@ NS = "riftstrata:"
 PREFIX = "long_night/"
 SIZE = (34,18,24)
 PLATFORM = 5
+SHARED_CRYPT_LOOT = NS+"chests/long_night/crypt"
+LOST_CRYPT_LOOT = NS+"chests/crafts/lost_village_crypt"
+
+def retarget_lost_crypt(raw):
+    """Set only the uninhabited village's authored crypt barrel loot reference."""
+    def is_crypt(block):
+        return tuple(int.from_bytes(i,"big",signed=True) for i in block["pos"][1])==CAPS["crypt"]
+    crypt=[b for b in parse_spans(raw)["blocks"][1] if is_crypt(b)]
+    if len(crypt)!=1 or crypt[0]["nbt"][1]["id"][1]!="minecraft:barrel":
+        raise ValueError("unexpected lost village crypt barrel")
+    _,loot,start,end=crypt[0]["nbt"][1]["LootTable"]
+    if loot==LOST_CRYPT_LOOT: return raw
+    if loot!=SHARED_CRYPT_LOOT: raise ValueError(f"unexpected lost village crypt loot: {loot}")
+    result=raw[:start]+string_tag("LootTable",LOST_CRYPT_LOOT)+raw[end:]
+    replaced=[b for b in parse_spans(result)["blocks"][1] if is_crypt(b)]
+    assert len(replaced)==1 and replaced[0]["nbt"][1]["LootTable"][1]==LOST_CRYPT_LOOT
+    return result
 
 def block(b,p,name,props=None,nbt=None):
     b.put(*p,name,props,nbt)
@@ -196,7 +216,12 @@ def products():
     for kind,(_,__,*biomes) in VARIANTS.items():
         key=PREFIX+kind
         b,e=author(kind)
-        products["structures/"+key+".nbt"]=encode(b,e)
+        structure=encode(b,e)
+        if kind=="lost_village":
+            # Apply the same bounded archaeology and music deltas used for the shipped template.
+            raw=brush_overlay(gzip.decompress(structure),key,BRUSH_SITES[key])
+            structure=gzip.compress(retarget_lost_crypt(raw),mtime=0)
+        products["structures/"+key+".nbt"]=structure
         j("tags/worldgen/biome/has_structure/"+key+".json",{"replace":False,"values":["minecraft:"+v for v in biomes]})
         j("worldgen/structure/"+key+".json",{
             "type":"minecraft:jigsaw","biomes":"#"+NS+"has_structure/"+key,"step":"surface_structures",

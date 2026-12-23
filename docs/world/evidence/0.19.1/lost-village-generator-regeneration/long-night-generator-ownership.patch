@@ -1,0 +1,95 @@
+--- a/tools/generate_long_night_villages.py
++++ b/tools/generate_long_night_villages.py
+@@ -1,9 +1,12 @@
+ """Build three rare long-night villages using vanilla blocks and Jigsaw."""
+ from pathlib import Path
+ from hashlib import sha256
++import gzip
+ import json
+ import sys
+ import generate_ancient as n
++from generate_crafts_archaeology import SITES as BRUSH_SITES, overlay as brush_overlay
++from wild_dungeon_loot import parse_spans, string_tag
+ 
+ ROOT = Path(__file__).resolve().parents[1] / "src/main/resources/data/riftstrata"
+ VARIANTS = {
+@@ -17,6 +20,23 @@
+ PREFIX = "long_night/"
+ SIZE = (34,18,24)
+ PLATFORM = 5
++SHARED_CRYPT_LOOT = NS+"chests/long_night/crypt"
++LOST_CRYPT_LOOT = NS+"chests/crafts/lost_village_crypt"
++
++def retarget_lost_crypt(raw):
++    """Set only the uninhabited village's authored crypt barrel loot reference."""
++    def is_crypt(block):
++        return tuple(int.from_bytes(i,"big",signed=True) for i in block["pos"][1])==CAPS["crypt"]
++    crypt=[b for b in parse_spans(raw)["blocks"][1] if is_crypt(b)]
++    if len(crypt)!=1 or crypt[0]["nbt"][1]["id"][1]!="minecraft:barrel":
++        raise ValueError("unexpected lost village crypt barrel")
++    _,loot,start,end=crypt[0]["nbt"][1]["LootTable"]
++    if loot==LOST_CRYPT_LOOT: return raw
++    if loot!=SHARED_CRYPT_LOOT: raise ValueError(f"unexpected lost village crypt loot: {loot}")
++    result=raw[:start]+string_tag("LootTable",LOST_CRYPT_LOOT)+raw[end:]
++    replaced=[b for b in parse_spans(result)["blocks"][1] if is_crypt(b)]
++    assert len(replaced)==1 and replaced[0]["nbt"][1]["LootTable"][1]==LOST_CRYPT_LOOT
++    return result
+ 
+ def block(b,p,name,props=None,nbt=None):
+     b.put(*p,name,props,nbt)
+@@ -196,7 +216,12 @@
+     for kind,(_,__,*biomes) in VARIANTS.items():
+         key=PREFIX+kind
+         b,e=author(kind)
+-        products["structures/"+key+".nbt"]=encode(b,e)
++        structure=encode(b,e)
++        if kind=="lost_village":
++            # Apply the same bounded archaeology and music deltas used for the shipped template.
++            raw=brush_overlay(gzip.decompress(structure),key,BRUSH_SITES[key])
++            structure=gzip.compress(retarget_lost_crypt(raw),mtime=0)
++        products["structures/"+key+".nbt"]=structure
+         j("tags/worldgen/biome/has_structure/"+key+".json",{"replace":False,"values":["minecraft:"+v for v in biomes]})
+         j("worldgen/structure/"+key+".json",{
+             "type":"minecraft:jigsaw","biomes":"#"+NS+"has_structure/"+key,"step":"surface_structures",
+--- a/tools/crafts_9.py
++++ b/tools/crafts_9.py
+@@ -1,7 +1,7 @@
+ """Original loom motifs, five composed ambient records, and source-specific loot pools (#289)."""
+ from pathlib import Path
+ import gzip, json, math, subprocess, tempfile, wave, sys, hashlib
+-from wild_dungeon_loot import parse_spans, string_tag
++from generate_long_night_villages import SHARED_CRYPT_LOOT, retarget_lost_crypt
+ import numpy as np
+ from PIL import Image,ImageDraw
+ ROOT=Path(__file__).resolve().parents[1]/'src/main/resources'
+@@ -100,8 +100,7 @@
+ crypt_lost=D/'loot_tables/chests/crafts/lost_village_crypt.json'
+ star=D/'loot_tables/chests/wilderness/star.json'
+ star_compact=D/'loot_tables/chests/wilderness/star_compact.json'
+-original_crypt_id='riftstrata:chests/long_night/crypt'
+-lost_crypt_id='riftstrata:chests/crafts/lost_village_crypt'
++original_crypt_id=SHARED_CRYPT_LOOT
+ if not crypt_lost.exists():
+  write(crypt_lost,{'type':'minecraft:chest','pools':[{'rolls':1,'entries':[{'type':'minecraft:loot_table','name':original_crypt_id}]}]})
+ # Regenerating an earlier revision may have appended the record to the template's shared
+@@ -118,18 +117,8 @@
+ # after the village and archaeology generators run; preserve other NBT bytes.
+ lost=D/'structures/long_night/lost_village.nbt'
+ raw=gzip.decompress(lost.read_bytes())
+-doc=parse_spans(raw)
+-def is_crypt(block):
+- return tuple(int.from_bytes(i,'big',signed=True) for i in block['pos'][1])==(7,2,19)
+-crypt=[b for b in doc['blocks'][1] if is_crypt(b)]
+-assert len(crypt)==1 and crypt[0]['nbt'][1]['id'][1]=='minecraft:barrel'
+-_,loot,start,end=crypt[0]['nbt'][1]['LootTable']
+-assert loot in (original_crypt_id,lost_crypt_id),loot
+-if loot==original_crypt_id:
+- raw=raw[:start]+string_tag('LootTable',lost_crypt_id)+raw[end:]
+- checked=[b for b in parse_spans(raw)['blocks'][1] if is_crypt(b)]
+- assert len(checked)==1 and checked[0]['nbt'][1]['LootTable'][1]==lost_crypt_id
+- lost.write_bytes(gzip.compress(raw,mtime=0))
++patched=retarget_lost_crypt(raw)
++if patched!=raw: lost.write_bytes(gzip.compress(patched,mtime=0))
+ # Audio generator writes only when requested; retain Ogg masters on normal deterministic resource regeneration.
+ rate=22050
+ def synth(track,j):
