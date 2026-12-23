@@ -83,6 +83,11 @@ public final class WildCreatureRenderers {
             }
             if (mob instanceof LongNightBeast.Wendigo)
                 getBone("antler_variant").ifPresent(bone -> bone.setHidden((mob.getUUID().getLeastSignificantBits() & 1L) != 0));
+            if (mob instanceof LongNightBeast.Werewolf) {
+                long id=mob.getUUID().getLeastSignificantBits();
+                getBone("ear_tip").ifPresent(bone -> bone.setHidden((id & 2L)!=0));
+                getBone("rag_r").ifPresent(bone -> bone.setHidden((id & 4L)!=0));
+            }
             if (mob instanceof SilentMiner miner && !miner.digging() && !mob.isDeadOrDying()) {
                 getBone("head").ifPresent(head -> {
                     head.setRotY(Mth.clamp(Mth.wrapDegrees(mob.yHeadRot - mob.yBodyRot), -70, 70) * Mth.DEG_TO_RAD);
@@ -96,6 +101,8 @@ public final class WildCreatureRenderers {
                 int variant = DrownerImmersion.variant(drowner);
                 if (variant > 0) return new ResourceLocation("riftstrata", "textures/entity/drowner_variant_" + variant + ".png");
             }
+            if (mob instanceof LongNightBeast.Werewolf && (mob.getUUID().getLeastSignificantBits()&1L)!=0)
+                return new ResourceLocation("riftstrata","textures/entity/werewolf_ash.png");
             if (mob instanceof RedCladGhost ghost && ghost.textureVariant() > 0)
                 return new ResourceLocation("riftstrata", "textures/entity/red_clad_ghost_variant_" + ghost.textureVariant() + ".png");
             return texture;

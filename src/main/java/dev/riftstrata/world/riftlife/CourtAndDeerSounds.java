@@ -1,0 +1,17 @@
+package dev.riftstrata.world.riftlife;
+import dev.riftstrata.Riftstrata;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.registries.DeferredRegister;
+import net.minecraftforge.registries.ForgeRegistries;
+final class CourtAndDeerSounds {
+    private static final DeferredRegister<SoundEvent> SOUNDS=DeferredRegister.create(ForgeRegistries.SOUND_EVENTS,Riftstrata.ID);
+    static {
+        for(String key:new String[]{"lost_sentinel.plate","lost_sentinel.cloth","lost_sentinel.alert","lost_sentinel.strike","lost_sentinel.hurt","lost_sentinel.death",
+                "rift.star_deer.hoof","rift.star_deer.drink","rift.star_deer.antler","rift.star_deer.hurt","rift.star_deer.death"})
+            SOUNDS.register(key,()->SoundEvent.createVariableRangeEvent(new ResourceLocation(Riftstrata.ID,key)));
+    }
+    static void register(IEventBus bus){SOUNDS.register(bus);}
+    private CourtAndDeerSounds(){}
+}

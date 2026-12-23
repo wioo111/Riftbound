@@ -907,5 +907,128 @@
     "sounds": [
       "riftstrata:entity/court_guard/death"
     ]
+  },
+  "night.werewolf.howl": {
+    "subtitle": "subtitles.riftstrata.night.werewolf.howl",
+    "sounds": [
+      "riftstrata:wild/werewolf/howl"
+    ]
+  },
+  "night.werewolf.growl": {
+    "subtitle": "subtitles.riftstrata.night.werewolf.growl",
+    "sounds": [
+      "riftstrata:wild/werewolf/growl"
+    ]
+  },
+  "night.werewolf.scrape": {
+    "subtitle": "subtitles.riftstrata.night.werewolf.scrape",
+    "sounds": [
+      "riftstrata:wild/werewolf/scrape"
+    ]
+  },
+  "crystal_butterfly_wings": {
+    "subtitle": "subtitles.riftstrata.crystal_butterfly_wings",
+    "sounds": [
+      "riftstrata:entity/crystal_butterfly_wings"
+    ]
+  },
+  "crystal_butterfly_perch": {
+    "subtitle": "subtitles.riftstrata.crystal_butterfly_perch",
+    "sounds": [
+      "riftstrata:entity/crystal_butterfly_perch"
+    ]
+  },
+  "crystal_butterfly_hurt": {
+    "subtitle": "subtitles.riftstrata.crystal_butterfly_hurt",
+    "sounds": [
+      "riftstrata:entity/crystal_butterfly_hurt"
+    ]
+  },
+  "crystal_butterfly_death": {
+    "subtitle": "subtitles.riftstrata.crystal_butterfly_death",
+    "sounds": [
+      "riftstrata:entity/crystal_butterfly_death"
+    ]
+  },
+  "lost_sentinel.plate": {
+    "subtitle": "subtitles.riftstrata.lost_sentinel.plate",
+    "sounds": [
+      "riftstrata:entity/lost_sentinel/plate"
+    ]
+  },
+  "lost_sentinel.cloth": {
+    "subtitle": "subtitles.riftstrata.lost_sentinel.cloth",
+    "sounds": [
+      "riftstrata:entity/lost_sentinel/cloth"
+    ]
+  },
+  "lost_sentinel.alert": {
+    "subtitle": "subtitles.riftstrata.lost_sentinel.alert",
+    "sounds": [
+      "riftstrata:entity/lost_sentinel/alert"
+    ]
+  },
+  "lost_sentinel.strike": {
+    "subtitle": "subtitles.riftstrata.lost_sentinel.strike",
+    "sounds": [
+      "riftstrata:entity/lost_sentinel/strike"
+    ]
+  },
+  "lost_sentinel.hurt": {
+    "subtitle": "subtitles.riftstrata.lost_sentinel.hurt",
+    "sounds": [
+      "riftstrata:entity/lost_sentinel/hurt"
+    ]
+  },
+  "lost_sentinel.death": {
+    "subtitle": "subtitles.riftstrata.lost_sentinel.death",
+    "sounds": [
+      "riftstrata:entity/lost_sentinel/death"
+    ]
+  },
+  "rift.star_deer.hoof": {
+    "subtitle": "subtitles.riftstrata.rift.star_deer.hoof",
+    "sounds": [
+      {
+        "name": "riftstrata:riftlife/star_deer/hoof",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "rift.star_deer.drink": {
+    "subtitle": "subtitles.riftstrata.rift.star_deer.drink",
+    "sounds": [
+      {
+        "name": "riftstrata:riftlife/star_deer/drink",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "rift.star_deer.antler": {
+    "subtitle": "subtitles.riftstrata.rift.star_deer.antler",
+    "sounds": [
+      {
+        "name": "riftstrata:riftlife/star_deer/antler",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "rift.star_deer.hurt": {
+    "subtitle": "subtitles.riftstrata.rift.star_deer.hurt",
+    "sounds": [
+      {
+        "name": "riftstrata:riftlife/star_deer/hurt",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "rift.star_deer.death": {
+    "subtitle": "subtitles.riftstrata.rift.star_deer.death",
+    "sounds": [
+      {
+        "name": "riftstrata:riftlife/star_deer/death",
+        "attenuation_distance": 12
+      }
+    ]
   }
 }

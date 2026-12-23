@@ -610,3 +610,6 @@ if __name__ == '__main__':
     guard()
     spawns()
     import generate_court_guard_immersion  # independent, authored layer after base guard
+    import generate_lost_sentinel_immersion  # independent authored layer after base sentinel
+    import immersion_star_deer
+    immersion_star_deer.deer()

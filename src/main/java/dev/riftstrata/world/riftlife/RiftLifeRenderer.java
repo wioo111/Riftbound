@@ -25,7 +25,7 @@ public final class RiftLifeRenderer {
         event.registerEntityRenderer(RiftLife.LOST_SENTINEL.get(), ctx -> new Renderer<>(ctx, "lost_sentinel", .45F));
         event.registerEntityRenderer(RiftLife.COURT_GUARD.get(), ctx -> new Renderer<>(ctx, "court_guard", .54F));
         event.registerEntityRenderer(RiftLife.STAR_DEER.get(), ctx -> new Renderer<>(ctx, "star_deer", .43F));
-        event.registerEntityRenderer(RiftLife.CRYSTAL_BUTTERFLY.get(), ctx -> new Renderer<>(ctx, "crystal_butterfly", .17F));
+        event.registerEntityRenderer(RiftLife.CRYSTAL_BUTTERFLY.get(), CrystalButterflyRenderer::new);
     }
 
     private static final class Renderer<T extends Entity & GeoEntity> extends GeoEntityRenderer<T> {
@@ -57,12 +57,22 @@ public final class RiftLifeRenderer {
             skin = new ResourceLocation(Riftstrata.ID, "textures/entity/" + id + ".png");
             clips = new ResourceLocation(Riftstrata.ID, "animations/" + id + ".animation.json");
         }
-        @Override public ResourceLocation getModelResource(T mob) { return geometry; }
+        @Override public ResourceLocation getModelResource(T mob) {
+            if (mob instanceof StarDeer && (mob.getUUID().getLeastSignificantBits()&1L)!=0)
+                return new ResourceLocation(Riftstrata.ID,"geo/star_deer_alt.geo.json");
+            return geometry;
+        }
         @Override public ResourceLocation getTextureResource(T mob) {
             if (mob instanceof CourtGuard) {
                 int variant = Math.floorMod(mob.getUUID().hashCode(),3);
                 if (variant > 0) return new ResourceLocation(Riftstrata.ID, "textures/entity/court_guard_worn" + variant + ".png");
             }
+            if (mob instanceof LostSentinel) {
+                int variant = Math.floorMod(mob.getUUID().hashCode(),3);
+                if (variant>0) return new ResourceLocation(Riftstrata.ID,"textures/entity/lost_sentinel_worn"+variant+".png");
+            }
+            if (mob instanceof StarDeer && (mob.getUUID().getLeastSignificantBits()&1L)!=0)
+                return new ResourceLocation(Riftstrata.ID,"textures/entity/star_deer_alt.png");
             return skin;
         }
         @Override public ResourceLocation getAnimationResource(T mob) { return clips; }

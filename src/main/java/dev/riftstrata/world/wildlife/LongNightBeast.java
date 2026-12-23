@@ -170,8 +170,10 @@ abstract class LongNightBeast extends WildMonster {
             active=0; victim=null;
             setDeltaMovement(0,getDeltaMovement().y,0);
             if(wallImpact) {triggerAnim("body","hurt"); onWallImpact();}
+            onChargeEnd();
         }
         protected void onWallImpact(){}
+        protected void onChargeEnd(){}
     }
     static final class Wendigo extends Charger {
         Wendigo(EntityType<? extends Monster> type,Level level){super(type,level);}
@@ -198,6 +200,19 @@ abstract class LongNightBeast extends WildMonster {
         @Override Profile profile(){return Profile.WOLF;}
         @Override int travelTicks(){return 8;}
         @Override double velocity(){return .60;}
+        @Override protected void announce(LivingEntity target) {
+            cue("growl",.72f); super.announce(target);
+        }
+        @Override protected void onChargeEnd(){WerewolfPresence.scuff(this); cue("scrape",.58f);}
+        @Override protected void customServerAiStep(){
+            super.customServerAiStep();
+            if (level() instanceof net.minecraft.server.level.ServerLevel server && !preparing() && !recovering()
+                    && WerewolfPresence.fullMoon(server) && Math.floorMod(tickCount+getId(),160)==0) {
+                var player=server.getNearestPlayer(this,28);
+                if (player!=null && validPlayer(player) && distanceToSqr(player)>=196) cue("howl",1.1f);
+            }
+            if (!recovering()) WerewolfPresence.hunting(this);
+        }
     }
     static final class Wraith extends LongNightBeast {
         private Vec3 fleeFrom;

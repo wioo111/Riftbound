@@ -260,6 +260,10 @@ def distinctive_rig(g, species, h):
 
 
 def rig_for(identifier,palette,h,windup):
+    if identifier=="werewolf":
+        from immersion import werewolf
+        werewolf.model()
+        return
     if identifier=="mimic":
         mimic_immersion.model()
         return

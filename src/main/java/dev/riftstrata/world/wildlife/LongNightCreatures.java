@@ -44,6 +44,7 @@ public final class LongNightCreatures {
         ALL.put(id, TYPES.register(id, () -> EntityType.Builder.of(factory, MobCategory.MONSTER)
                 .sized(width, height).clientTrackingRange(8).build("riftstrata:" + id)));
         String[] cues = switch (id) {
+            case "werewolf" -> new String[]{"hurt","death","alert","action","howl","growl","scrape"};
             case "wendigo" -> new String[]{"hurt", "death", "alert", "action", "branch", "breath", "impact"};
             case "mimic" -> new String[]{"hurt", "death", "alert", "action", "echo_sheep", "echo_villager",
                     "echo_animal_hurt", "echo_door", "echo_step", "voice_crack"};
@@ -78,7 +79,8 @@ public final class LongNightCreatures {
         var level = world.getLevel();
         if (!level.dimension().equals(Level.OVERWORLD) || level.getDifficulty() == Difficulty.PEACEFUL
                 || !level.isNight()) return false;
-        return LongNightHabitat.matches(id, level, pos);
+        return (!id.equals("werewolf") || WerewolfPresence.fullMoon(level))
+                && LongNightHabitat.matches(id, level, pos);
     }
     public static EntityType<?> type(String id) { return ALL.containsKey(id) ? ALL.get(id).get() : null; }
     static SoundEvent sound(EntityType<?> type, String cue) {
