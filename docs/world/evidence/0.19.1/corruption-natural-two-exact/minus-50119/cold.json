@@ -1,0 +1,59 @@
+{
+  "seed": -50119,
+  "root_scope": "actual new trigger required",
+  "passed": true,
+  "position": [
+    -409.46000000000015,
+    130.0,
+    -457.5
+  ],
+  "grounded": true,
+  "hp": 20.0,
+  "player_sha": "c303b5e4f8892e62a58f1c5262adc0b9c81caf1898c60f10712ee64f84db694b",
+  "same_outdoor_block": true,
+  "forced": [],
+  "seal": [
+    -403,
+    107,
+    -463
+  ],
+  "spent": "true",
+  "runtime_marks": [
+    "CORRUPTIONTWO35_SETUP native safe exterior; ordinary iron armor only, empty hand, no terrain/AI/time changes",
+    "CORRUPTIONTWO35_CHECK phase=1 index=8 player=(-408.5, 123.04000000000002, -457.5) hp=20.0",
+    "CORRUPTIONTWO35_CHECK phase=1 index=16 player=(-408.5, 115.04000000000002, -457.5) hp=20.0",
+    "CORRUPTIONTWO35_CHECK phase=1 index=24 player=(-407.5, 114.0, -451.5) hp=20.0",
+    "CORRUPTIONTWO35_CHECK phase=1 index=32 player=(-408.5, 107.04000000000002, -451.5) hp=20.0",
+    "CORRUPTIONTWO35_CHECK phase=1 index=40 player=(-408.5, 107.0, -459.5) hp=20.0",
+    "CORRUPTIONTWO35_CLICK real=west spent=false game=4154",
+    "CORRUPTIONTWO35_HINT riftstrata.corruption.warning",
+    "CORRUPTIONTWO35_NATIVE_SPAWN uuid=c606a0ec-2a22-4b8c-865e-d13184431a69 wait=102 hp=12.0 sealSpent=true",
+    "CORRUPTIONTWO35_CHECK phase=2 index=40 player=(-408.5, 107.0, -459.53999999999985) hp=20.0",
+    "CORRUPTIONTWO35_CHECK phase=2 index=32 player=(-408.5, 107.0, -451.53999999999985) hp=20.0",
+    "CORRUPTIONTWO35_LIP_LANDED point=BlockPos{x=-408, y=114, z=-452} native=(-407.53999999999985, 114.0, -451.5) hp=20.0",
+    "CORRUPTIONTWO35_CHECK phase=2 index=16 player=(-408.49836931681494, 114.9592329203729, -457.5) hp=20.0",
+    "CORRUPTIONTWO35_CHECK phase=2 index=8 player=(-408.5, 122.95999999999998, -457.5) hp=20.0",
+    "CORRUPTIONTWO35_LIP_LANDED point=BlockPos{x=-410, y=130, z=-458} native=(-409.46000000000015, 130.0, -457.5) hp=20.0",
+    "CORRUPTIONTWO35_PASS seed=-50119 native exterior -> original seal -> returned same outdoor stand (-409.46000000000015, 130.0, -457.5) minHP=16.880001 realNewTrigger=true boss=c606a0ec-2a22-4b8c-865e-d13184431a69"
+  ],
+  "raw": "eb8cb1ee78475ff5cb99e026388de34c9395a37deb4281b23610bade0625c5e3",
+  "production": "07a71bb5f3f1050e5a4b13d45b7ff35d4d509ad5ee8cc9c5f0f6d177459e8b56",
+  "observer": "6904de8662199a353654e2c6aa60a535a0d4069c26feac76688465bfa5ab4eb6",
+  "original_source_untouched": true,
+  "actual_warm_root": "c606a0ec-2a22-4b8c-865e-d13184431a69",
+  "warm_wait": 102,
+  "warm_health": 12.0,
+  "cold_active": "c606a0ec-2a22-4b8c-865e-d13184431a69",
+  "cold_frozen_roots_in_bounded_5x5": [
+    {
+      "id": "c606a0ec-2a22-4b8c-865e-d13184431a69",
+      "health": 12.0,
+      "position": [
+        -409.46000000000015,
+        130.5,
+        -457.5
+      ]
+    }
+  ],
+  "cold_exact_root_seen": true
+}
