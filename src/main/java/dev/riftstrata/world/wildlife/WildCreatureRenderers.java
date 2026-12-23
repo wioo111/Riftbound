@@ -66,6 +66,13 @@ public final class WildCreatureRenderers {
         }
         @Override public void setCustomAnimations(T mob, long instance, AnimationState<T> state) {
             super.setCustomAnimations(mob, instance, state);
+            if (mob instanceof LongNightBeast.Drowner drowner && !state.isMoving()
+                    && !drowner.isDeadOrDying() && !state.getController().isPlayingTriggeredAnimation()
+                    && DrownerImmersion.waterSurface(drowner)) {
+                // The authored peek animation resets the root track every frame.
+                // This is a client-only visual correction to the actual local water height.
+                getBone("root").ifPresent(root -> root.setPosY(DrownerImmersion.peekOffset(drowner)));
+            }
             if (mob instanceof SilentMiner miner && !miner.digging() && !mob.isDeadOrDying()) {
                 getBone("head").ifPresent(head -> {
                     head.setRotY(Mth.clamp(Mth.wrapDegrees(mob.yHeadRot - mob.yBodyRot), -70, 70) * Mth.DEG_TO_RAD);
@@ -74,7 +81,13 @@ public final class WildCreatureRenderers {
             }
         }
         @Override public ResourceLocation getModelResource(T mob) { return model; }
-        @Override public ResourceLocation getTextureResource(T mob) { return texture; }
+        @Override public ResourceLocation getTextureResource(T mob) {
+            if (mob instanceof LongNightBeast.Drowner drowner) {
+                int variant = DrownerImmersion.variant(drowner);
+                if (variant > 0) return new ResourceLocation("riftstrata", "textures/entity/drowner_variant_" + variant + ".png");
+            }
+            return texture;
+        }
         @Override public ResourceLocation getAnimationResource(T mob) { return animation; }
     }
 }
