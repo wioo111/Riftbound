@@ -1,0 +1,67 @@
+{
+  "scope": "resource and actual model projection only; no JVM/client/server test",
+  "bones": 23,
+  "cubes": 36,
+  "uv_no_overlap": true,
+  "variants": 3,
+  "no_leg_foot_geometry": true,
+  "all_idle_glide_veil_root_body_tracks_zero": true,
+  "animations": {
+    "idle": 4.0,
+    "walk": 2.4,
+    "veil": 0.9,
+    "listen": 0.65,
+    "attack": 0.8,
+    "action": 0.95,
+    "hurt": 0.45,
+    "death": 0.95
+  },
+  "audio": {
+    "hurt": {
+      "codec_name": "vorbis",
+      "sample_rate": "24000",
+      "channels": 1,
+      "duration": "0.240000",
+      "sha256": "f8d99960916c2b5bb6cdba35c7b489ecc2142cb68de78512d8883707f5fe7d8e"
+    },
+    "death": {
+      "codec_name": "vorbis",
+      "sample_rate": "24000",
+      "channels": 1,
+      "duration": "0.720000",
+      "sha256": "2b63fb66e1a855251440d9b0ee71e5a0b7009877e07ed29315b49d65b136d27f"
+    },
+    "alert": {
+      "codec_name": "vorbis",
+      "sample_rate": "24000",
+      "channels": 1,
+      "duration": "0.400000",
+      "sha256": "a8ffffcd9dd32cec343774173ae5cbf929c77021f8f3936e0ab6bc1bdcfaabed"
+    },
+    "action": {
+      "codec_name": "vorbis",
+      "sample_rate": "24000",
+      "channels": 1,
+      "duration": "0.300000",
+      "sha256": "d60e718a319c8300b339d4c71c19ee26f92d51089b3b74f2ccd5ad776e3323b3"
+    },
+    "cloth": {
+      "codec_name": "vorbis",
+      "sample_rate": "24000",
+      "channels": 1,
+      "duration": "0.460000",
+      "sha256": "2940eb8805d7ac5238a0652968e8a5d7bd1c0aa2714212d5223d17153f6c62d1"
+    },
+    "appear": {
+      "codec_name": "vorbis",
+      "sample_rate": "24000",
+      "channels": 1,
+      "duration": "0.520000",
+      "sha256": "991d364525091227dd3324ba05a28a538158c99121f89ee782eb23a2aeaf16a3"
+    }
+  },
+  "preview_hashes": {
+    "offline-silhouettes.png": "452305b2605374f73faca375e27c658d59926fcc899818f1520cd1c377c26d7b",
+    "offline-model-keyframes.png": "305c713bd30de4cabd8ff3e551e67f9484c0d9092fea9e453eabe1d0036532f9"
+  }
+}
