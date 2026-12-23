@@ -1,0 +1,3 @@
+Exception in thread "main" java.lang.AssertionError: temporary revisit erased demolition without confirmed restoration
+	at dev.riftstrata.world.wayfinding.DemolitionTransition.check(DemolitionTransition.java:6)
+	at dev.riftstrata.world.wayfinding.DemolitionTransition.main(DemolitionTransition.java:19)

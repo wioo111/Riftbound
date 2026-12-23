@@ -1,0 +1,21 @@
+{
+  "seed": 2029,
+  "native_anchor": [
+    1321,
+    64,
+    -1878
+  ],
+  "A": "Original production failure observed after actual ladder destruction, replacement and remaining head obstruction; NO false pass; saved all four dimensions, exit 0, no forced tickets.",
+  "B": "All nine actual native predicates and terminal PASS, same source world, restored entrance clears confirmed state only after actual obstruction removal; saved four dimensions, exit 0, no forced tickets.",
+  "A_sha": "968d41a352ce250574961ca1e8ab1ae605a71f501a1260827b5dfe4438d7999e",
+  "B_sha": "41ea49a611942d8a9f72079311189ad919eefb56b5abbfbf614c9d46443981b3",
+  "old_jar_sha": "a0eb564ab5e5f2636f559e4c88e92bb7cf9761ab69c702d05767c543a42cf2e4",
+  "candidate_sha": "c83a3629cfd7661c6037e61f02a44cae4ff98006034dd99fc2558db15b001566",
+  "code_delta": [
+    "dev/riftstrata/world/wayfinding/WayfindingDirectory$Entry.class",
+    "dev/riftstrata/world/wayfinding/WayfindingDirectory.class",
+    "dev/riftstrata/world/wayfinding/WayfindingDirectory$RetiredAnchor.class"
+  ],
+  "pure_JVM_NBT": "Legacy migration, capacity 4096, 8 history eviction, isolated targets/dimensions, restore and overflow path passed independently again on root compiled production class.",
+  "remaining": "I19 actual map replacement and inventory full trade remain separate; no new claim of natural user journey."
+}

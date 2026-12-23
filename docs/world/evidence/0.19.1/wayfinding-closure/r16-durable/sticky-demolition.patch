@@ -1,0 +1,14 @@
+--- a/src/main/java/dev/riftstrata/world/wayfinding/WayfindingDirectory.java
++++ b/src/main/java/dev/riftstrata/world/wayfinding/WayfindingDirectory.java
+@@ -75,7 +75,10 @@
+ 
+     void note(ResourceLocation target, BlockPos at, String evidence, boolean ruined, boolean demolished) {
+         var records = entries.computeIfAbsent(target,key -> new ArrayList<>());
+-        var next = new Entry(target,at.immutable(),evidence,ruined,ruined && demolished);
++        // An inconclusive/temporarily blocked revisit must not erase a witnessed demolition.
++        // A positive revalidation of the same entrance can still clear the retired state.
++        boolean recordedDemolition = records.stream().anyMatch(e -> e.at().equals(at) && e.demolished());
++        var next = new Entry(target,at.immutable(),evidence,ruined,ruined && (demolished || recordedDemolition));
+         if (records.contains(next)) return;
+         records.removeIf(e -> e.at().equals(at));
+         if (records.size() == PER_TARGET) records.remove(0);

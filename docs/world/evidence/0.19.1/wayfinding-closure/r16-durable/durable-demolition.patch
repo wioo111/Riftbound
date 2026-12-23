@@ -1,0 +1,91 @@
+--- a/src/main/java/dev/riftstrata/world/wayfinding/WayfindingDirectory.java
++++ b/src/main/java/dev/riftstrata/world/wayfinding/WayfindingDirectory.java
+@@ -19,11 +19,16 @@
+ final class WayfindingDirectory extends SavedData {
+     private static final int PER_TARGET = 8, OVERALL = 96;
+     private static final int MAX_RECHARTS = 4096;
++    private static final int MAX_DEMOLITIONS = 4096;
+     private static final long RANGE_SQUARED = 3072L * 3072;
+     private record Entry(ResourceLocation target, BlockPos at, String evidence, boolean ruined, boolean demolished) {}
+     private final Map<ResourceLocation, List<Entry>> entries = new LinkedHashMap<>();
+ 
+     // Part of the original dimension directory; no extra saved data or ticking system.
++    // Permanent evidence has its own hard cap and does not compete with route search history.
++    private record RetiredAnchor(ResourceLocation target, long at) {}
++    private final java.util.Set<RetiredAnchor> demolitions = new java.util.LinkedHashSet<>();
++
+     private final Map<Integer,ItemStack> replacements = new LinkedHashMap<>();
+ 
+     ItemStack replacement(int oldId) { return replacements.getOrDefault(oldId,ItemStack.EMPTY).copy(); }
+@@ -49,7 +54,7 @@
+         Entry best = null;
+         long dist = RANGE_SQUARED + 1;
+         for (var item : entries.getOrDefault(target, List.of())) {
+-            if (item.ruined() || !level.getWorldBorder().isWithinBounds(item.at())
++            if (item.ruined() || demolished(target,item.at()) || !level.getWorldBorder().isWithinBounds(item.at())
+                     || Wayfinding.horizontalDistance(item.at(),excludeCenter) <= excludeSquared) continue;
+             long current = Wayfinding.horizontalDistance(origin,item.at());
+             if (current < dist) { best = item; dist = current; }
+@@ -58,15 +63,15 @@
+     }
+ 
+     boolean contains(ResourceLocation target, BlockPos at) {
+-        return entries.getOrDefault(target,List.of()).stream().anyMatch(e -> e.at().equals(at));
++        return demolished(target,at) || entries.getOrDefault(target,List.of()).stream().anyMatch(e -> e.at().equals(at));
+     }
+ 
+     boolean invalid(ResourceLocation target, BlockPos at) {
+-        return entries.getOrDefault(target,List.of()).stream().anyMatch(e -> e.at().equals(at) && e.ruined());
++        return demolished(target,at) || entries.getOrDefault(target,List.of()).stream().anyMatch(e -> e.at().equals(at) && e.ruined());
+     }
+ 
+     boolean demolished(ResourceLocation target,BlockPos at) {
+-        return entries.getOrDefault(target,List.of()).stream().anyMatch(e -> e.at().equals(at) && e.demolished());
++        return demolitions.contains(new RetiredAnchor(target,at.asLong()));
+     }
+ 
+     void note(ResourceLocation target, BlockPos at, String evidence, boolean ruined) {
+@@ -75,7 +80,12 @@
+ 
+     void note(ResourceLocation target, BlockPos at, String evidence, boolean ruined, boolean demolished) {
+         var records = entries.computeIfAbsent(target,key -> new ArrayList<>());
+-        var next = new Entry(target,at.immutable(),evidence,ruined,ruined && demolished);
++        var key = new RetiredAnchor(target,at.asLong());
++        boolean changed = !ruined
++                ? demolitions.remove(key)
++                : demolished && demolitions.size() < MAX_DEMOLITIONS && demolitions.add(key);
++        if (changed) setDirty();
++        var next = new Entry(target,at.immutable(),evidence,ruined,demolitions.contains(key));
+         if (records.contains(next)) return;
+         records.removeIf(e -> e.at().equals(at));
+         if (records.size() == PER_TARGET) records.remove(0);
+@@ -105,6 +115,14 @@
+             if (!evidence.startsWith("verified_") || evidence.length() > 32) continue;
+             d.note(target,BlockPos.of(row.getLong("Anchor")),evidence,row.getBoolean("Ruined"),row.getBoolean("Demolished"));
+         }
++        var retired = value.getList("Demolitions",Tag.TAG_COMPOUND);
++        for (int i = 0; i < Math.min(retired.size(), MAX_DEMOLITIONS); i++) {
++            var row = retired.getCompound(i);
++            var t = ResourceLocation.tryParse(row.getString("Target"));
++            if (t != null && WayfindingTargets.get(t) != null && row.contains("Anchor",Tag.TAG_LONG)
++                    && d.demolitions.size() < MAX_DEMOLITIONS)
++                d.demolitions.add(new RetiredAnchor(t,row.getLong("Anchor")));
++        }
+         var replacements=value.getCompound("Recharts");
+         for (var key:replacements.getAllKeys()) {
+             if (!d.canRememberRechart()) break;
+@@ -120,6 +138,14 @@
+     }
+ 
+     @Override public CompoundTag save(CompoundTag value) {
++        var retired = new ListTag();
++        for (var key : demolitions) {
++            var row = new CompoundTag();
++            row.putString("Target",key.target().toString());
++            row.putLong("Anchor",key.at());
++            retired.add(row);
++        }
++        value.put("Demolitions",retired);
+         var list = new ListTag();
+         entries.values().forEach(rows -> rows.forEach(row -> {
+             var data = new CompoundTag();
