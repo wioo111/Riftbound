@@ -1,0 +1,146 @@
+--- a/src/main/java/dev/riftstrata/world/farrift/SuspendedVillageStructure.java
++++ b/src/main/java/dev/riftstrata/world/farrift/SuspendedVillageStructure.java
+@@ -47,9 +47,12 @@
+ public final class SuspendedVillageStructure extends Structure {
+     static final ResourceLocation VILLAGE = id("far_rift/sites/suspended_village");
+     private static final ResourceLocation DECK = id("far_rift/sites/village_split/deck");
++    private static final ResourceLocation COURTYARD = id("far_rift/sites/village_split/deck_courtyard");
+     static final int SOURCE_OFFSET_Y = 1;
+     private static final String AUTHORED =
+         "c59986f05c25f9df7d7af4f3155d4d10bb1159ec4e00bb9da95a315f0e9bd959";
++    private static final String AUTHORED_COURTYARD =
++        "7ef664929481bdc06ad98f4c6720e4cff5032091de3ab53fc02979985becfc68";
+     private static final ResourceKey<NoiseGeneratorSettings> FAR_RIFT =
+         ResourceKey.create(Registries.NOISE_SETTINGS,id("far_rift"));
+     private static final ResourceKey<StructureTemplatePool> POOL =
+@@ -108,13 +111,16 @@
+         var encoded=SinglePoolElement.CODEC.encodeStart(RegistryOps.create(NbtOps.INSTANCE,c.registryAccess()),
+             (SinglePoolElement)root.getElement()).result();
+         if(encoded.isEmpty() || !(encoded.get() instanceof CompoundTag row)
+-            || !row.getString("location").equals(DECK.toString())
+             || !row.getString("processors").equals("minecraft:empty")
+             || !row.getString("projection").equals("rigid"))return Optional.empty();
+-        var template=c.structureTemplateManager().get(DECK);
++        String name=row.getString("location");
++        boolean courtyard=COURTYARD.toString().equals(name);
++        if(!courtyard&&!DECK.toString().equals(name))return Optional.empty();
++        var template=c.structureTemplateManager().get(courtyard?COURTYARD:DECK);
+         if(template.isEmpty())return Optional.empty();
+-        var blocks=authoredBlocks(template.get().save(new CompoundTag()));
++        var blocks=authoredBlocks(template.get().save(new CompoundTag()),courtyard);
+         if(blocks.isEmpty())return Optional.empty();
++        var clearance=reservedClearance(blocks.get(),courtyard);
+ 
+         // This performs no level read/write: fixed native rotation, one bounded height choice.
+         var columns=new java.util.HashMap<Long,NoiseColumn>();
+@@ -127,7 +133,7 @@
+                 QuartPos.fromBlock(at.getY()+rise),QuartPos.fromBlock(at.getZ()),c.randomState().sampler());
+             if(shiftedBiome.unwrapKey().filter(k->BIOMES.contains(k.location())).isEmpty()
+                 || !c.validBiome().test(shiftedBiome))continue;
+-            var posts=plan(deck,root.getRotation(),blocks.get(),load);
++            var posts=plan(deck,root.getRotation(),clearance,load);
+             if(posts.isEmpty())continue;
+             var placed=new ArrayList<PoolElementStructurePiece>();
+             for(var pier:posts.get()){
+@@ -178,13 +184,17 @@
+     private record Row(BlockPos pos,String canonical) {}
+     // A datapack cannot swap the known footprint, block states or two vanilla barrels under the same template ID.
+     static Optional<Set<BlockPos>> authoredBlocks(CompoundTag source) {
++        return authoredBlocks(source,false);
++    }
++
++    static Optional<Set<BlockPos>> authoredBlocks(CompoundTag source,boolean courtyard) {
+         if(source.contains("palettes") || !source.contains("entities",Tag.TAG_LIST)
+             ||!source.getList("entities",Tag.TAG_COMPOUND).isEmpty())return Optional.empty();
+         var size=source.getList("size",Tag.TAG_INT);
+         if(size.size()!=3||size.getInt(0)!=17||size.getInt(1)!=14||size.getInt(2)!=19)return Optional.empty();
+         var palette=source.getList("palette",Tag.TAG_COMPOUND);
+         var blocks=source.getList("blocks",Tag.TAG_COMPOUND);
+-        if(blocks.size()!=318)return Optional.empty();
++        if(blocks.size()!=(courtyard?299:318))return Optional.empty();
+         var seen=new HashSet<BlockPos>();
+         var rows=new ArrayList<Row>();
+         for(int i=0;i<blocks.size();i++){
+@@ -222,10 +232,25 @@
+         try {
+             var hash=MessageDigest.getInstance("SHA-256");
+             for(var row:rows)hash.update(row.canonical().getBytes(StandardCharsets.UTF_8));
+-            return HexFormat.of().formatHex(hash.digest()).equals(AUTHORED)?Optional.of(Set.copyOf(seen)):Optional.empty();
++            return HexFormat.of().formatHex(hash.digest()).equals(courtyard?AUTHORED_COURTYARD:AUTHORED)
++                ?Optional.of(Set.copyOf(seen)):Optional.empty();
+         } catch(NoSuchAlgorithmException e){throw new IllegalStateException(e);}
+     }
+ 
++    static Set<BlockPos> reservedClearance(Set<BlockPos> authored,boolean courtyard){
++        if(!courtyard)return authored;
++        var reserved=new HashSet<>(authored);
++        // The missing west roof exposes sky; it does not admit a hillside or
++        // change deck height, footing or overlap acceptance. No blocks are written here.
++        for(int z=2;z<=6;z++){
++            reserved.add(new BlockPos(3,5,z));
++            reserved.add(new BlockPos(4,6,z));
++            reserved.add(new BlockPos(5,5,z));
++        }
++        for(int x:new int[]{2,6})for(int z:new int[]{2,6})reserved.add(new BlockPos(x,5,z));
++        return Set.copyOf(reserved);
++    }
++
+     static record Pier(int x,int z,int depth) {}
+     private static final int[][] BEARINGS={{3,3},{3,6},{8,0},{8,6},{8,12},{8,18},{13,12},{13,15}};
+ 
+--- a/src/main/resources/data/riftstrata/worldgen/template_pool/far_rift/sites/suspended_village.json
++++ b/src/main/resources/data/riftstrata/worldgen/template_pool/far_rift/sites/suspended_village.json
+@@ -3,13 +3,22 @@
+   "fallback": "minecraft:empty",
+   "elements": [
+     {
+-      "weight": 1,
++      "weight": 2,
+       "element": {
+         "element_type": "minecraft:single_pool_element",
+         "location": "riftstrata:far_rift/sites/village_split/deck",
+         "processors": "minecraft:empty",
+         "projection": "rigid"
+       }
++    },
++    {
++      "weight": 1,
++      "element": {
++        "element_type": "minecraft:single_pool_element",
++        "location": "riftstrata:far_rift/sites/village_split/deck_courtyard",
++        "processors": "minecraft:empty",
++        "projection": "rigid"
++      }
+     }
+   ]
+ }
+--- /dev/null
++++ b/tools/BuildVillageCourtyard.java
+@@ -0,0 +1,27 @@
++import java.io.File;
++import net.minecraft.nbt.*;
++class BuildVillageCourtyard {
++    public static void main(String[] args)throws Exception{
++        var source=new File(args[0]);var output=new File(args[1]);
++        if(output.exists()||source.getCanonicalFile().equals(output.getCanonicalFile()))throw new IllegalArgumentException("new output only");
++        var root=NbtIo.readCompressed(source);
++        var size=root.getList("size",Tag.TAG_INT);
++        if(size.size()!=3||size.getInt(0)!=17||size.getInt(1)!=14||size.getInt(2)!=19||root.contains("palettes")
++           ||!root.getList("entities",Tag.TAG_COMPOUND).isEmpty())throw new IllegalArgumentException("wrong deck");
++        var palette=root.getList("palette",Tag.TAG_COMPOUND);
++        var rows=root.getList("blocks",Tag.TAG_COMPOUND);
++        if(rows.size()!=318)throw new IllegalArgumentException("wrong deck footprint");
++        int removed=0;
++        for(int i=rows.size()-1;i>=0;i--){
++            var row=rows.getCompound(i);var pos=row.getList("pos",Tag.TAG_INT);
++            int x=pos.getInt(0),y=pos.getInt(1),z=pos.getInt(2);
++            if(z<2||z>6||!(y==6&&x==4||y==5&&(x==3||x==5||(x==2||x==6)&&(z==2||z==6))))continue;
++            String name=palette.getCompound(row.getInt("state")).getString("Name");
++            if(row.contains("nbt")||!name.equals("minecraft:spruce_planks")&&!name.equals("minecraft:stripped_spruce_log"))
++                throw new IllegalArgumentException("not a stock west roof");
++            rows.remove(i);removed++;
++        }
++        if(removed!=19)throw new IllegalArgumentException("not precisely the west roof");
++        NbtIo.writeCompressed(root,output);
++    }
++}
