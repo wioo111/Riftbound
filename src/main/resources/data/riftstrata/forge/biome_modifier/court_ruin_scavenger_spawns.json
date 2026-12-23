@@ -1,0 +1,12 @@
+{
+  "type": "forge:add_spawns",
+  "biomes": [
+    "riftstrata:far_rift_shattered_court"
+  ],
+  "spawners": {
+    "type": "riftstrata:ruin_scavenger",
+    "weight": 1,
+    "minCount": 1,
+    "maxCount": 1
+  }
+}

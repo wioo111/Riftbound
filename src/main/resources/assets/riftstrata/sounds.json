@@ -1288,5 +1288,41 @@
     "sounds": [
       "riftstrata:wild/coffin_revenant/splinter"
     ]
+  },
+  "ruin_scavenger.sniff": {
+    "subtitle": "subtitles.riftstrata.ruin_scavenger.sniff",
+    "sounds": [
+      "riftstrata:entity/ruin_scavenger/sniff"
+    ]
+  },
+  "ruin_scavenger.rootle": {
+    "subtitle": "subtitles.riftstrata.ruin_scavenger.rootle",
+    "sounds": [
+      "riftstrata:entity/ruin_scavenger/rootle"
+    ]
+  },
+  "ruin_scavenger.rattle": {
+    "subtitle": "subtitles.riftstrata.ruin_scavenger.rattle",
+    "sounds": [
+      "riftstrata:entity/ruin_scavenger/rattle"
+    ]
+  },
+  "ruin_scavenger.grip": {
+    "subtitle": "subtitles.riftstrata.ruin_scavenger.grip",
+    "sounds": [
+      "riftstrata:entity/ruin_scavenger/grip"
+    ]
+  },
+  "ruin_scavenger.hurt": {
+    "subtitle": "subtitles.riftstrata.ruin_scavenger.hurt",
+    "sounds": [
+      "riftstrata:entity/ruin_scavenger/hurt"
+    ]
+  },
+  "ruin_scavenger.death": {
+    "subtitle": "subtitles.riftstrata.ruin_scavenger.death",
+    "sounds": [
+      "riftstrata:entity/ruin_scavenger/death"
+    ]
   }
 }

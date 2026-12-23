@@ -107,6 +107,7 @@ def main():
             butterfly_fragment(language + ".json"),
             rock_shell_fragment(language + ".json"),
             load(ROOT/"art/immersion/copper_sentinel"/(language + ".json")),
+            load(ROOT/"art/immersion/ruin_scavenger"/(language + ".json")),
             load(ROOT / "art/immersion/lost_sentinel" / (language + ".json")),
             load(TOOLS / "immersion_star_deer_fragments" / (language + ".json")),
             load(TOOLS / "immersion_rift_hound_fragments" / (language + ".json")),
@@ -137,6 +138,7 @@ def main():
     append(sounds, butterfly_fragment("sounds.json"), soundkeys)
     append(sounds, rock_shell_fragment("sounds.json"), soundkeys)
     append(sounds, load(ROOT/"art/immersion/copper_sentinel"/"sounds.json"), soundkeys)
+    append(sounds, load(ROOT/"art/immersion/ruin_scavenger"/"sounds.json"), soundkeys)
     append(sounds, load(ROOT/"art/immersion/lost_sentinel"/"sounds.json"), soundkeys)
     append(sounds, load(TOOLS/"immersion_star_deer_fragments"/"sounds.json"), soundkeys)
     append(sounds, load(TOOLS/"immersion_rift_hound_fragments"/"sounds.json"), soundkeys)

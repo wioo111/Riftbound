@@ -33,24 +33,42 @@ for id,props in gen.MODELS.items():
             assert min(w,h,d)>0 and x+2*(w+d)<=128 and y+h+d<=128 and im.getpixel((x+d,y+d))[3]
             stats["cuboids"]+=1
     clips=load(anim)["animations"]
-    assert set(clips)=={"idle","walk","listen","action","attack","hurt","death"}
+    base={"idle","walk","listen","action","attack","hurt","death"}
+    authored={
+        "coffin_revenant":{"break_axe","break_fire"},
+        "mimic":{"idle_left","walk_left","lure","turn_left","turn_right","exposed_idle","crawl","death_exposed"},
+        "night_hag":{"sit","rise"},
+        "drowner":{"surface_peek","swim","submerged_idle"},
+    }
+    assert set(clips)==base | authored.get(id,set())
+    assert all(not clips[k].get("loop") and clips[k]["animation_length"]==2.2
+               for k in authored.get(id,set()) if k.startswith("break_"))
     assert clips["listen"]["animation_length"]==props[6]/20
     assert all(set(c["bones"])<=names for c in clips.values())
-    for clip, ticks in [("attack",13),("hurt",9),("death",19)]:
+    for clip, ticks in [("attack",18 if id=="mimic" else 13),("hurt",9),("death",19)]:
         assert clips[clip]["animation_length"] == ticks/20
         assert len(clips[clip]["bones"]) >= 4 and not clips[clip].get("loop")
 
     stats["bones"]+=len(names); stats["clips"]+=len(clips)
     files.extend([geo,skin,anim,spawn,loot])
-    for cue in ("hurt","death","alert","action"):
-        event=sounds[f"night.{id}.{cue}"]
-        assert event["subtitle"] in en
-        f=gen.ASSET/"sounds"/(event["sounds"][0].split(":")[1]+".ogg")
+    final_sounds=load(gen.ASSET/"sounds.json")
+    final_en=load(gen.ASSET/"lang/en_us.json");final_zh=load(gen.ASSET/"lang/zh_cn.json")
+    extra={"wendigo":{"branch","breath","impact"},"wraith":{"drift","manifest"},
+        "coffin_revenant":{"knock","creak","splinter"},"werewolf":{"howl","growl","scrape"},
+        "mimic":{"echo_sheep","echo_villager","echo_animal_hurt","echo_door","echo_step","voice_crack"},
+        "night_hag":{"hum","basket","curse"},"drowner":{"reverse","swim","shore","enter","leave"},"shriek_wraith":{"inhale"}}
+    expected={"hurt","death","alert","action"}|extra[id]
+    assert {k.rsplit(".",1)[1] for k in final_sounds if k.startswith(f"night.{id}.")}==expected
+    for cue in sorted(expected):
+        event=final_sounds[f"night.{id}.{cue}"]
+        assert event["subtitle"] in final_en and event["subtitle"] in final_zh
+        name=event["sounds"][0];name=name if isinstance(name,str) else name["name"]
+        f=gen.ASSET/"sounds"/(name.split(":")[1]+".ogg")
         assert b"vorbis" in f.read_bytes()[:96]
         if "--decode" in sys.argv:
             subprocess.run(["ffmpeg","-v","error","-i",str(f),"-f","null","-"],check=True)
         files.append(f); stats["audio"]+=1
-assert len({hashlib.sha256(f.read_bytes()).digest() for f in files if f.suffix==".ogg"})==32
+assert len({hashlib.sha256(f.read_bytes()).digest() for f in files if f.suffix==".ogg"})==stats["audio"]
 before={p:p.read_bytes() for p in files}
 gen.generate()
 assert all(p.read_bytes()==data for p,data in before.items())

@@ -34,6 +34,9 @@ public final class AncientMobContent {
         event.register(COPPER_SENTINEL.get(), net.minecraft.world.entity.SpawnPlacements.Type.ON_GROUND,
                 net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                 CopperRuinHabitat::canSpawn,net.minecraftforge.event.entity.SpawnPlacementRegisterEvent.Operation.REPLACE);
+        event.register(RUIN_SCAVENGER.get(), net.minecraft.world.entity.SpawnPlacements.Type.ON_GROUND,
+                net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                CopperRuinHabitat::canScavengerSpawn,net.minecraftforge.event.entity.SpawnPlacementRegisterEvent.Operation.REPLACE);
     }
     private static void attributes(EntityAttributeCreationEvent event) {
         event.put(COPPER_SENTINEL.get(), CopperSentinel.attributes().build());

@@ -1473,5 +1473,11 @@
   "subtitles.riftstrata.night.shriek_wraith.inhale": "Breath gathers",
   "subtitles.riftstrata.night.coffin_revenant.knock": "Coffin knocks from within",
   "subtitles.riftstrata.night.coffin_revenant.creak": "Wooden hinge creaks",
-  "subtitles.riftstrata.night.coffin_revenant.splinter": "Wood splinters"
+  "subtitles.riftstrata.night.coffin_revenant.splinter": "Wood splinters",
+  "subtitles.riftstrata.ruin_scavenger.sniff": "Scavenger snuffles",
+  "subtitles.riftstrata.ruin_scavenger.rootle": "Rubble rustles",
+  "subtitles.riftstrata.ruin_scavenger.rattle": "Pottery clinks",
+  "subtitles.riftstrata.ruin_scavenger.grip": "Scavenger startles",
+  "subtitles.riftstrata.ruin_scavenger.hurt": "Scavenger squeaks",
+  "subtitles.riftstrata.ruin_scavenger.death": "Scavenger falls"
 }

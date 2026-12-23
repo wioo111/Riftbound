@@ -46,6 +46,26 @@ final class CopperRuinHabitat {
                 CopperSentinel::isAlive,others,1);
         return others.isEmpty();
     }
+    static boolean canScavengerSpawn(EntityType<RuinScavenger> type,ServerLevelAccessor world,MobSpawnType reason,BlockPos feet,RandomSource random){
+        if(reason!=MobSpawnType.NATURAL && reason!=MobSpawnType.CHUNK_GENERATION)return true;
+        if(reason==MobSpawnType.CHUNK_GENERATION)return false;
+        ServerLevel level=world.getLevel();
+        if(!level.dimension().location().equals(FAR_RIFT) || !CourtBellHabitat.isInsidePalaceWing(level,feet))return false;
+        // Real rubble within two blocks, no artificial debris or structure changes.
+        boolean rubble=false;
+        for(int dx=-2;dx<=2;dx+=2)for(int dz=-2;dz<=2;dz+=2){
+            BlockPos p=feet.offset(dx,-1,dz);
+            if(!level.hasChunkAt(p))continue;
+            var below=level.getBlockState(p);
+            if(below.is(Blocks.MOSS_BLOCK)||below.is(Blocks.GRAVEL)||below.is(Blocks.TUFF)
+                    ||below.is(Blocks.CRACKED_DEEPSLATE_BRICKS)||below.is(Blocks.CRACKED_POLISHED_BLACKSTONE_BRICKS))rubble=true;
+        }
+        if(!rubble)return false;
+        var others=new ArrayList<RuinScavenger>(1);
+        level.getEntities(EntityTypeTest.forClass(RuinScavenger.class),new AABB(feet).inflate(14),
+                RuinScavenger::isAlive,others,1);
+        return others.isEmpty();
+    }
     private static boolean insideLocalRuin(ServerLevel level,BlockPos feet){
         var chunks=level.getChunkSource();
         var local=chunks.getChunkNow(feet.getX()>>4,feet.getZ()>>4);

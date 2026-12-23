@@ -34,8 +34,12 @@ public final class RuinScavengerRenderer extends GeoEntityRenderer<RuinScavenger
             return new ResourceLocation(Riftstrata.ID, path);
         }
 
-        @Override public ResourceLocation getModelResource(RuinScavenger entity) { return MODEL; }
-        @Override public ResourceLocation getTextureResource(RuinScavenger entity) { return TEXTURE; }
+        @Override public ResourceLocation getModelResource(RuinScavenger entity) {
+            int v=Math.floorMod(entity.getUUID().hashCode(),3);return v==0?MODEL:resource("geo/ruin_scavenger_worn"+v+".geo.json");
+        }
+        @Override public ResourceLocation getTextureResource(RuinScavenger entity) {
+            int v=Math.floorMod(entity.getUUID().hashCode(),3);return v==0?TEXTURE:resource("textures/entity/ruin_scavenger_worn"+v+".png");
+        }
         @Override public ResourceLocation getAnimationResource(RuinScavenger entity) { return ANIMATION; }
     }
 }
