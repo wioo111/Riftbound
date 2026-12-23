@@ -1,0 +1,18 @@
+{
+  "fixture": "private, isolated Minecraft Java 1.20.1/Forge 47.3.0, Java 17; synthetic registered Survival player, controlled boss introduction at (4,120,4), actual vulnerable parts and credited native player damage; no account, no ordinary survival arena claim",
+  "production_sha256": "a0eb564ab5e5f2636f559e4c88e92bb7cf9761ab69c702d05767c543a42cf2e4",
+  "candidate_sha256": "f0e02c8546edc4e661323fdf289fd2337f94ff5cdb4fcc62e34ceac0de7310ca",
+  "candidate_only_replacement": "dev/riftstrata/moon/MoonLord.class",
+  "private_observer_sha256": "0ede82a64d6c052f2001f0647e5b9a14dc673870ed4b9609fc66b25466bdefbc",
+  "arms": {
+    "A": "Three vulnerable eyes destroyed during genuine fight; first lethal core hit triggers Forge cancellation restoring 5 HP, but vanilla-version mod loses a living eye prematurely. Expected old defect reproduced; saves and JVM normal.",
+    "B": "First lethal core hit canceled and health restored to 5; exact same three active eye UUIDs and no loot after cancellation. Second credited hit on actually exposed core accepted once, kills attached eyes, gives exactly four luminite shards. Three raw genuine NBT snapshots held privately. Saves and JVM normal.",
+    "C": "Independent cold process reads the same actual saved corpse entity, no explicit import needed. Reads all three raw snapshots and legacy no-marker control, retains corpse death pose, natural removal, zero new death events, no additional luminite shards (4 before and after). Saves and JVM normal."
+  },
+  "disk_NBT_readback": [
+    {"state":"cancelled before restorative effect","Health":0.0,"DeathTime":0,"MoonDeathCommitted":null,"sha256":"562c0b2b1bd09936a1b692d42a91f09eb6fb297f15a2d59b8bac1a46d6c8e458"},
+    {"state":"immediate accepted death","Health":0.0,"DeathTime":0,"MoonDeathCommitted":1,"sha256":"cb129a1c20cc4a78f78ea8b4178e56507745b0c834339287b53d6ab87880211a"},
+    {"state":"accepted death progressing at tick 6","Health":0.0,"DeathTime":6,"MoonDeathCommitted":1,"sha256":"418ef6ffdef1c8d8e900537877543d2f8eb47eb8018ba839cc366c97e8821ad0"}
+  ],
+  "terminal": "A and B and C all native STOP, Overworld/End/Nether/Far Rift saves, EOF, Java exit 0. A observer full result expected negative."
+}
