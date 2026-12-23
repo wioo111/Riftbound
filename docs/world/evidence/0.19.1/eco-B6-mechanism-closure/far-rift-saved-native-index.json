@@ -1,0 +1,2361 @@
+{
+  "close-crafts/brush/run-eco-recovery-12001/CloseBrushSynthetic": [
+    {
+      "id": "riftstrata:star_deer",
+      "uuid": [
+        -955852985,
+        600066295,
+        -1935153546,
+        -504024168
+      ],
+      "pos": [
+        264.0,
+        85.0,
+        -145.0
+      ],
+      "persistent": 0,
+      "sourceRegion": "r.0.-1.mca"
+    },
+    {
+      "id": "riftstrata:star_deer",
+      "uuid": [
+        -1991937959,
+        2102283344,
+        -2082750021,
+        294088707
+      ],
+      "pos": [
+        263.0,
+        85.0,
+        -145.0
+      ],
+      "persistent": 0,
+      "sourceRegion": "r.0.-1.mca"
+    },
+    {
+      "id": "riftstrata:star_deer",
+      "uuid": [
+        -2056467690,
+        -1858580914,
+        -1711121413,
+        -207465168
+      ],
+      "pos": [
+        262.0,
+        85.0,
+        -156.0
+      ],
+      "persistent": 0,
+      "sourceRegion": "r.0.-1.mca"
+    },
+    {
+      "id": "riftstrata:star_deer",
+      "uuid": [
+        1568427559,
+        -1064547126,
+        -1630729406,
+        -1003043843
+      ],
+      "pos": [
+        261.0,
+        85.0,
+        -158.0
+      ],
+      "persistent": 0,
+      "sourceRegion": "r.0.-1.mca"
+    },
+    {
+      "id": "riftstrata:star_deer",
+      "uuid": [
+        -1706290134,
+        -791590034,
+        -1653075079,
+        -1532927818
+      ],
+      "pos": [
+        265.0,
+        80.0,
+        -134.0
+      ],
+      "persistent": 0,
+      "sourceRegion": "r.0.-1.mca"
+    },
+    {
+      "id": "riftstrata:star_deer",
+      "uuid": [
+        -339517357,
+        -1918614904,
+        -1996604171,
+        1075812175
+      ],
+      "pos": [
+        185.71715728331068,
+        77.0,
+        -84.7171572833107
+      ],
+      "persistent": 0,
+      "sourceRegion": "r.0.-1.mca"
+    },
+    {
+      "id": "riftstrata:star_deer",
+      "uuid": [
+        -1844155055,
+        213599958,
+        -1253164288,
+        -1797056907
+      ],
+      "pos": [
+        188.0,
+        76.0,
+        -82.0
+      ],
+      "persistent": 0,
+      "sourceRegion": "r.0.-1.mca"
+    },
+    {
+      "id": "riftstrata:star_deer",
+      "uuid": [
+        -1254733646,
+        414794193,
+        -2093477538,
+        94938226
+      ],
+      "pos": [
+        261.0,
+        69.0,
+        -86.0
+      ],
+      "persistent": 0,
+      "sourceRegion": "r.0.-1.mca"
+    },
+    {
+      "id": "riftstrata:star_deer",
+      "uuid": [
+        1522444188,
+        1111181851,
+        -1577532792,
+        1403991138
+      ],
+      "pos": [
+        186.0,
+        73.0,
+        -44.0
+      ],
+      "persistent": 0,
+      "sourceRegion": "r.0.-1.mca"
+    },
+    {
+      "id": "riftstrata:star_deer",
+      "uuid": [
+        -186887389,
+        872892727,
+        -1471097893,
+        -1107930356
+      ],
+      "pos": [
+        185.0,
+        73.0,
+        -43.0
+      ],
+      "persistent": 0,
+      "sourceRegion": "r.0.-1.mca"
+    },
+    {
+      "id": "riftstrata:rock_shell",
+      "uuid": [
+        903055450,
+        -1160690016,
+        -1780556205,
+        -2134367271
+      ],
+      "pos": [
+        32.939999997615814,
+        69.0,
+        -2.0
+      ],
+      "persistent": 0,
+      "sourceRegion": "r.0.-1.mca"
+    },
+    {
+      "id": "riftstrata:rock_shell",
+      "uuid": [
+        952809066,
+        904023222,
+        -1686668263,
+        1337590065
+      ],
+      "pos": [
+        2.0,
+        72.0,
+        13.0
+      ],
+      "persistent": 0,
+      "sourceRegion": "r.0.0.mca"
+    },
+    {
+      "id": "riftstrata:rock_shell",
+      "uuid": [
+        -1001592004,
+        -718584948,
+        -1550609657,
+        -1774103990
+      ],
+      "pos": [
+        108.0,
+        72.0,
+        21.0
+      ],
+      "persistent": 0,
+      "sourceRegion": "r.0.0.mca"
+    },
+    {
+      "id": "riftstrata:rock_shell",
+      "uuid": [
+        -820141895,
+        -933867583,
+        -1500129045,
+        399080179
+      ],
+      "pos": [
+        108.0,
+        73.0,
+        22.0
+      ],
+      "persistent": 0,
+      "sourceRegion": "r.0.0.mca"
+    },
+    {
+      "id": "riftstrata:rock_shell",
+      "uuid": [
+        -1625104156,
+        1118195597,
+        -1567865316,
+        -1085125909
+      ],
+      "pos": [
+        251.0,
+        77.0,
+        112.93999999761581
+      ],
+      "persistent": 0,
+      "sourceRegion": "r.0.0.mca"
+    },
+    {
+      "id": "riftstrata:rock_shell",
+      "uuid": [
+        1499863556,
+        -1088470606,
+        -1388282269,
+        225616809
+      ],
+      "pos": [
+        250.0,
+        78.0,
+        118.0
+      ],
+      "persistent": 0,
+      "sourceRegion": "r.0.0.mca"
+    },
+    {
+      "id": "riftstrata:rock_shell",
+      "uuid": [
+        -558110655,
+        1736918994,
+        -1441306559,
+        -317923229
+      ],
+      "pos": [
+        286.0,
+        77.0,
+        117.0
+      ],
+      "persistent": 0,
+      "sourceRegion": "r.0.0.mca"
+    },
+    {
+      "id": "riftstrata:rock_shell",
+      "uuid": [
+        -1141785551,
+        -144553694,
+        -1478040509,
+        1960408311
+      ],
+      "pos": [
+        245.0,
+        80.0,
+        136.0
+      ],
+      "persistent": 0,
+      "sourceRegion": "r.0.0.mca"
+    },
+    {
+      "id": "riftstrata:rock_shell",
+      "uuid": [
+        -641744352,
+        -1820310207,
+        -1624251934,
+        1463230413
+      ],
+      "pos": [
+        244.0,
+        80.0,
+        136.0
+      ],
+      "persistent": 0,
+      "sourceRegion": "r.0.0.mca"
+    },
+    {
+      "id": "riftstrata:rock_shell",
+      "uuid": [
+        -1488438813,
+        -749059833,
+        -1777715708,
+        873845795
+      ],
+      "pos": [
+        276.0,
+        75.0,
+        142.0
+      ],
+      "persistent": 0,
+      "sourceRegion": "r.0.0.mca"
+    },
+    {
+      "id": "riftstrata:lost_sentinel",
+      "uuid": [
+        -1888335693,
+        -82231203,
+        -1648007483,
+        1931273715
+      ],
+      "pos": [
+        209.50000116740208,
+        76.0,
+        155.64577136280232
+      ],
+      "persistent": 0,
+      "sourceRegion": "r.0.0.mca"
+    },
+    {
+      "id": "riftstrata:rift_hound",
+      "uuid": [
+        479725575,
+        -2010627070,
+        -1313152140,
+        426058342
+      ],
+      "pos": [
+        208.5,
+        76.0,
+        153.5
+      ],
+      "persistent": 0,
+      "sourceRegion": "r.0.0.mca"
+    },
+    {
+      "id": "riftstrata:lost_sentinel",
+      "uuid": [
+        -2019831727,
+        977355734,
+        -1125254112,
+        1770353371
+      ],
+      "pos": [
+        219.5,
+        78.0,
+        147.5
+      ],
+      "persistent": 0,
+      "sourceRegion": "r.0.0.mca"
+    },
+    {
+      "id": "riftstrata:lost_sentinel",
+      "uuid": [
+        673463064,
+        -1987753803,
+        -1908408878,
+        -663707653
+      ],
+      "pos": [
+        220.5,
+        78.0,
+        144.5
+      ],
+      "persistent": 0,
+      "sourceRegion": "r.0.0.mca"
+    },
+    {
+      "id": "riftstrata:lost_sentinel",
+      "uuid": [
+        1200686473,
+        1792821026,
+        -2131131154,
+        -148778745
+      ],
+      "pos": [
+        211.5,
+        77.0,
+        156.5
+      ],
+      "persistent": 0,
+      "sourceRegion": "r.0.0.mca"
+    },
+    {
+      "id": "riftstrata:void_eel",
+      "uuid": [
+        1193456943,
+        -269398091,
+        -1618609869,
+        2043942841
+      ],
+      "pos": [
+        217.5,
+        78.0,
+        154.5
+      ],
+      "persistent": 0,
+      "sourceRegion": "r.0.0.mca"
+    },
+    {
+      "id": "riftstrata:lost_sentinel",
+      "uuid": [
+        -1485324638,
+        -1060879552,
+        -1323191970,
+        708401814
+      ],
+      "pos": [
+        218.5,
+        78.0,
+        155.5
+      ],
+      "persistent": 0,
+      "sourceRegion": "r.0.0.mca"
+    },
+    {
+      "id": "riftstrata:lost_sentinel",
+      "uuid": [
+        563935572,
+        56773944,
+        -1254245629,
+        301051393
+      ],
+      "pos": [
+        237.5,
+        77.0,
+        159.81735020539637
+      ],
+      "persistent": 0,
+      "sourceRegion": "r.0.0.mca"
+    },
+    {
+      "id": "riftstrata:lost_sentinel",
+      "uuid": [
+        -1667559524,
+        -905556223,
+        -2062109545,
+        -947961687
+      ],
+      "pos": [
+        233.5,
+        79.0,
+        148.60722877772443
+      ],
+      "persistent": 0,
+      "sourceRegion": "r.0.0.mca"
+    },
+    {
+      "id": "riftstrata:rift_hound",
+      "uuid": [
+        492972854,
+        -193311361,
+        -1894794467,
+        1971768860
+      ],
+      "pos": [
+        226.96682378154023,
+        78.0,
+        154.34439107559982
+      ],
+      "persistent": 0,
+      "sourceRegion": "r.0.0.mca"
+    },
+    {
+      "id": "riftstrata:rift_hound",
+      "uuid": [
+        -210153746,
+        999116703,
+        -1717249085,
+        -1859848450
+      ],
+      "pos": [
+        255.5,
+        77.0,
+        151.5
+      ],
+      "persistent": 0,
+      "sourceRegion": "r.0.0.mca"
+    },
+    {
+      "id": "riftstrata:rift_hound",
+      "uuid": [
+        976059859,
+        -571128155,
+        -1539369818,
+        -1597718685
+      ],
+      "pos": [
+        240.5,
+        77.0,
+        158.5
+      ],
+      "persistent": 0,
+      "sourceRegion": "r.0.0.mca"
+    },
+    {
+      "id": "riftstrata:rift_hound",
+      "uuid": [
+        1527848076,
+        -636205391,
+        -1789478784,
+        1262538949
+      ],
+      "pos": [
+        207.5,
+        77.0,
+        170.5
+      ],
+      "persistent": 0,
+      "sourceRegion": "r.0.0.mca"
+    },
+    {
+      "id": "riftstrata:rift_hound",
+      "uuid": [
+        -1450918031,
+        2069645595,
+        -1707618921,
+        1578917225
+      ],
+      "pos": [
+        219.37840412972253,
+        78.0,
+        167.37840412972253
+      ],
+      "persistent": 0,
+      "sourceRegion": "r.0.0.mca"
+    },
+    {
+      "id": "riftstrata:lost_sentinel",
+      "uuid": [
+        -1795053574,
+        -2107751531,
+        -1612488021,
+        -2039589176
+      ],
+      "pos": [
+        208.51001838632268,
+        77.0,
+        169.53715638964866
+      ],
+      "persistent": 0,
+      "sourceRegion": "r.0.0.mca"
+    },
+    {
+      "id": "riftstrata:lost_sentinel",
+      "uuid": [
+        817498518,
+        -1296612150,
+        -1925372379,
+        -1134175617
+      ],
+      "pos": [
+        208.5,
+        77.0,
+        165.55866050611968
+      ],
+      "persistent": 0,
+      "sourceRegion": "r.0.0.mca"
+    },
+    {
+      "id": "riftstrata:rift_hound",
+      "uuid": [
+        1486378578,
+        313806139,
+        -2057368507,
+        -1615983907
+      ],
+      "pos": [
+        217.5,
+        78.0,
+        164.5
+      ],
+      "persistent": 0,
+      "sourceRegion": "r.0.0.mca"
+    },
+    {
+      "id": "riftstrata:rift_hound",
+      "uuid": [
+        286745409,
+        881610642,
+        -1507970077,
+        -3093650
+      ],
+      "pos": [
+        218.300889131805,
+        78.0,
+        166.300889131805
+      ],
+      "persistent": 0,
+      "sourceRegion": "r.0.0.mca"
+    },
+    {
+      "id": "riftstrata:rift_hound",
+      "uuid": [
+        -1258367663,
+        -1961014851,
+        -1770408325,
+        -993489330
+      ],
+      "pos": [
+        210.5,
+        77.0,
+        162.5
+      ],
+      "persistent": 0,
+      "sourceRegion": "r.0.0.mca"
+    },
+    {
+      "id": "riftstrata:rift_hound",
+      "uuid": [
+        2032512104,
+        -2049031846,
+        -1440700387,
+        436257364
+      ],
+      "pos": [
+        222.5,
+        78.0,
+        168.5
+      ],
+      "persistent": 0,
+      "sourceRegion": "r.0.0.mca"
+    },
+    {
+      "id": "riftstrata:rift_hound",
+      "uuid": [
+        -983961183,
+        58673761,
+        -1835654575,
+        1668781153
+      ],
+      "pos": [
+        227.50999999046326,
+        77.0,
+        170.09629883309546
+      ],
+      "persistent": 0,
+      "sourceRegion": "r.0.0.mca"
+    },
+    {
+      "id": "riftstrata:lost_sentinel",
+      "uuid": [
+        -1660191622,
+        1367428061,
+        -1629637539,
+        -944694722
+      ],
+      "pos": [
+        228.5,
+        77.0,
+        173.48145806860356
+      ],
+      "persistent": 0,
+      "sourceRegion": "r.0.0.mca"
+    },
+    {
+      "id": "riftstrata:rift_hound",
+      "uuid": [
+        -299813537,
+        1334856282,
+        -1559318938,
+        -2128339952
+      ],
+      "pos": [
+        224.5,
+        78.0,
+        171.5
+      ],
+      "persistent": 0,
+      "sourceRegion": "r.0.0.mca"
+    },
+    {
+      "id": "riftstrata:lost_sentinel",
+      "uuid": [
+        -600739910,
+        -1293791233,
+        -1333180373,
+        1557487814
+      ],
+      "pos": [
+        230.5,
+        77.0,
+        167.07299988498147
+      ],
+      "persistent": 0,
+      "sourceRegion": "r.0.0.mca"
+    },
+    {
+      "id": "riftstrata:rift_hound",
+      "uuid": [
+        -869026038,
+        -1934144439,
+        -1301907981,
+        -529327203
+      ],
+      "pos": [
+        232.5,
+        77.0,
+        165.5
+      ],
+      "persistent": 0,
+      "sourceRegion": "r.0.0.mca"
+    },
+    {
+      "id": "riftstrata:lost_sentinel",
+      "uuid": [
+        73680194,
+        1934378944,
+        -2101340485,
+        450766732
+      ],
+      "pos": [
+        232.5,
+        77.0,
+        164.5
+      ],
+      "persistent": 0,
+      "sourceRegion": "r.0.0.mca"
+    },
+    {
+      "id": "riftstrata:rift_hound",
+      "uuid": [
+        2023917796,
+        976373471,
+        -2072973452,
+        108731661
+      ],
+      "pos": [
+        231.03956669060986,
+        77.0,
+        165.98029075495324
+      ],
+      "persistent": 0,
+      "sourceRegion": "r.0.0.mca"
+    },
+    {
+      "id": "riftstrata:lost_sentinel",
+      "uuid": [
+        -398760218,
+        1011565513,
+        -1106198853,
+        1864549614
+      ],
+      "pos": [
+        236.5,
+        77.0,
+        160.81735020539637
+      ],
+      "persistent": 0,
+      "sourceRegion": "r.0.0.mca"
+    },
+    {
+      "id": "riftstrata:rift_hound",
+      "uuid": [
+        208429825,
+        -1026012703,
+        -2037983727,
+        -43279101
+      ],
+      "pos": [
+        233.5,
+        77.0,
+        161.5
+      ],
+      "persistent": 0,
+      "sourceRegion": "r.0.0.mca"
+    },
+    {
+      "id": "riftstrata:rift_hound",
+      "uuid": [
+        720160163,
+        335366743,
+        -1771622397,
+        -729041937
+      ],
+      "pos": [
+        235.5,
+        77.0,
+        163.5
+      ],
+      "persistent": 0,
+      "sourceRegion": "r.0.0.mca"
+    },
+    {
+      "id": "riftstrata:lost_sentinel",
+      "uuid": [
+        -655316046,
+        -897302483,
+        -2117399227,
+        -198866515
+      ],
+      "pos": [
+        230.5,
+        77.0,
+        171.5
+      ],
+      "persistent": 0,
+      "sourceRegion": "r.0.0.mca"
+    },
+    {
+      "id": "riftstrata:lost_sentinel",
+      "uuid": [
+        2042364351,
+        -50968329,
+        -1179779866,
+        1008114437
+      ],
+      "pos": [
+        225.5,
+        78.0,
+        167.5
+      ],
+      "persistent": 0,
+      "sourceRegion": "r.0.0.mca"
+    },
+    {
+      "id": "riftstrata:lost_sentinel",
+      "uuid": [
+        -1449311996,
+        -1565765977,
+        -1640293620,
+        470415599
+      ],
+      "pos": [
+        224.5,
+        78.0,
+        162.5
+      ],
+      "persistent": 0,
+      "sourceRegion": "r.0.0.mca"
+    },
+    {
+      "id": "riftstrata:lost_sentinel",
+      "uuid": [
+        -371528338,
+        1523991715,
+        -1654515812,
+        -2035433500
+      ],
+      "pos": [
+        234.5,
+        77.0,
+        167.5
+      ],
+      "persistent": 0,
+      "sourceRegion": "r.0.0.mca"
+    },
+    {
+      "id": "riftstrata:lost_sentinel",
+      "uuid": [
+        -766919644,
+        775703723,
+        -1256494945,
+        -1718640452
+      ],
+      "pos": [
+        247.50032208145527,
+        76.0,
+        160.80551770567394
+      ],
+      "persistent": 0,
+      "sourceRegion": "r.0.0.mca"
+    },
+    {
+      "id": "riftstrata:lost_sentinel",
+      "uuid": [
+        1897678455,
+        -453557600,
+        -1471599844,
+        602408020
+      ],
+      "pos": [
+        244.5,
+        76.0,
+        163.5
+      ],
+      "persistent": 0,
+      "sourceRegion": "r.0.0.mca"
+    },
+    {
+      "id": "riftstrata:lost_sentinel",
+      "uuid": [
+        355227733,
+        587353854,
+        -1409022903,
+        1680475481
+      ],
+      "pos": [
+        239.5,
+        77.0,
+        191.07299988498147
+      ],
+      "persistent": 0,
+      "sourceRegion": "r.0.0.mca"
+    },
+    {
+      "id": "riftstrata:rift_hound",
+      "uuid": [
+        1109095138,
+        935283157,
+        -1402642936,
+        1667017201
+      ],
+      "pos": [
+        237.5,
+        77.0,
+        190.5
+      ],
+      "persistent": 0,
+      "sourceRegion": "r.0.0.mca"
+    },
+    {
+      "id": "riftstrata:lost_sentinel",
+      "uuid": [
+        945457865,
+        1196639631,
+        -1725930850,
+        1635273280
+      ],
+      "pos": [
+        238.50042700325417,
+        77.0,
+        189.55613265964553
+      ],
+      "persistent": 0,
+      "sourceRegion": "r.0.0.mca"
+    },
+    {
+      "id": "riftstrata:rift_hound",
+      "uuid": [
+        556141547,
+        862406103,
+        -1157428568,
+        2113877385
+      ],
+      "pos": [
+        234.5,
+        77.0,
+        191.5
+      ],
+      "persistent": 0,
+      "sourceRegion": "r.0.0.mca"
+    },
+    {
+      "id": "riftstrata:lost_sentinel",
+      "uuid": [
+        1545440056,
+        -841199792,
+        -1624847573,
+        -2018830783
+      ],
+      "pos": [
+        254.5,
+        75.0,
+        189.5013922748733
+      ],
+      "persistent": 0,
+      "sourceRegion": "r.0.0.mca"
+    },
+    {
+      "id": "riftstrata:lost_sentinel",
+      "uuid": [
+        605006912,
+        335562231,
+        -1283312719,
+        -1496465301
+      ],
+      "pos": [
+        255.5,
+        75.0,
+        190.5013922748733
+      ],
+      "persistent": 0,
+      "sourceRegion": "r.0.0.mca"
+    },
+    {
+      "id": "riftstrata:lost_sentinel",
+      "uuid": [
+        1578447083,
+        2005157874,
+        -1439057524,
+        618899642
+      ],
+      "pos": [
+        236.5,
+        75.0,
+        203.5
+      ],
+      "persistent": 0,
+      "sourceRegion": "r.0.0.mca"
+    },
+    {
+      "id": "riftstrata:lost_sentinel",
+      "uuid": [
+        1995593141,
+        859325154,
+        -1182471369,
+        1010079410
+      ],
+      "pos": [
+        249.5,
+        77.0,
+        198.5
+      ],
+      "persistent": 0,
+      "sourceRegion": "r.0.0.mca"
+    },
+    {
+      "id": "riftstrata:lost_sentinel",
+      "uuid": [
+        -1049399912,
+        2145927190,
+        -1117353109,
+        -1352589772
+      ],
+      "pos": [
+        246.5,
+        77.0,
+        197.5
+      ],
+      "persistent": 0,
+      "sourceRegion": "r.0.0.mca"
+    },
+    {
+      "id": "riftstrata:rock_shell",
+      "uuid": [
+        -2144813621,
+        1710377297,
+        -1714474534,
+        -2023701290
+      ],
+      "pos": [
+        244.5,
+        77.0,
+        194.5
+      ],
+      "persistent": 0,
+      "sourceRegion": "r.0.0.mca"
+    },
+    {
+      "id": "riftstrata:rock_shell",
+      "uuid": [
+        411864273,
+        -1289075587,
+        -1543211685,
+        616224920
+      ],
+      "pos": [
+        240.5,
+        77.0,
+        194.5
+      ],
+      "persistent": 0,
+      "sourceRegion": "r.0.0.mca"
+    },
+    {
+      "id": "riftstrata:rock_shell",
+      "uuid": [
+        -768800535,
+        -356036782,
+        -2145380802,
+        -825931423
+      ],
+      "pos": [
+        244.5,
+        77.0,
+        198.5
+      ],
+      "persistent": 0,
+      "sourceRegion": "r.0.0.mca"
+    },
+    {
+      "id": "riftstrata:rock_shell",
+      "uuid": [
+        301318403,
+        -151305730,
+        -2045314780,
+        -1552468629
+      ],
+      "pos": [
+        245.5,
+        77.0,
+        198.5
+      ],
+      "persistent": 0,
+      "sourceRegion": "r.0.0.mca"
+    },
+    {
+      "id": "riftstrata:rift_hound",
+      "uuid": [
+        -1912921653,
+        -972209462,
+        -1243907560,
+        737030434
+      ],
+      "pos": [
+        252.5,
+        77.0,
+        198.5
+      ],
+      "persistent": 0,
+      "sourceRegion": "r.0.0.mca"
+    },
+    {
+      "id": "riftstrata:rift_hound",
+      "uuid": [
+        -1539504759,
+        540229640,
+        -1509646130,
+        -1303721432
+      ],
+      "pos": [
+        232.5,
+        79.0,
+        212.5
+      ],
+      "persistent": 0,
+      "sourceRegion": "r.0.0.mca"
+    },
+    {
+      "id": "riftstrata:rock_shell",
+      "uuid": [
+        395261566,
+        -5618130,
+        -1730723883,
+        -252895
+      ],
+      "pos": [
+        281.0,
+        77.0,
+        281.0
+      ],
+      "persistent": 0,
+      "sourceRegion": "r.0.0.mca"
+    },
+    {
+      "id": "riftstrata:rock_shell",
+      "uuid": [
+        -148138077,
+        87442893,
+        -1367482985,
+        1021550084
+      ],
+      "pos": [
+        284.0,
+        77.0,
+        281.0
+      ],
+      "persistent": 0,
+      "sourceRegion": "r.0.0.mca"
+    }
+  ],
+  "qa-legacy177-real/crossdim/run/Legacy177Synthetic": [],
+  "qa-summon-261/court-end/run/world": [
+    {
+      "id": "riftstrata:rock_shell",
+      "uuid": [
+        -1909057994,
+        -1860614077,
+        -1656528909,
+        251344655
+      ],
+      "pos": [
+        360.0,
+        86.0,
+        485.0
+      ],
+      "persistent": 0,
+      "sourceRegion": "r.0.0.mca"
+    }
+  ],
+  "qa-events-20261223/r4/run/StarfallNativeSynthetic": [
+    {
+      "id": "riftstrata:star_deer",
+      "uuid": [
+        -955852985,
+        600066295,
+        -1935153546,
+        -504024168
+      ],
+      "pos": [
+        264.0,
+        85.0,
+        -145.0
+      ],
+      "persistent": 0,
+      "sourceRegion": "r.0.-1.mca"
+    },
+    {
+      "id": "riftstrata:star_deer",
+      "uuid": [
+        -1991937959,
+        2102283344,
+        -2082750021,
+        294088707
+      ],
+      "pos": [
+        263.0,
+        85.0,
+        -145.0
+      ],
+      "persistent": 0,
+      "sourceRegion": "r.0.-1.mca"
+    },
+    {
+      "id": "riftstrata:star_deer",
+      "uuid": [
+        -2056467690,
+        -1858580914,
+        -1711121413,
+        -207465168
+      ],
+      "pos": [
+        262.0,
+        85.0,
+        -156.0
+      ],
+      "persistent": 0,
+      "sourceRegion": "r.0.-1.mca"
+    },
+    {
+      "id": "riftstrata:star_deer",
+      "uuid": [
+        1568427559,
+        -1064547126,
+        -1630729406,
+        -1003043843
+      ],
+      "pos": [
+        261.0,
+        85.0,
+        -158.0
+      ],
+      "persistent": 0,
+      "sourceRegion": "r.0.-1.mca"
+    },
+    {
+      "id": "riftstrata:star_deer",
+      "uuid": [
+        -1706290134,
+        -791590034,
+        -1653075079,
+        -1532927818
+      ],
+      "pos": [
+        265.0,
+        80.0,
+        -134.0
+      ],
+      "persistent": 0,
+      "sourceRegion": "r.0.-1.mca"
+    },
+    {
+      "id": "riftstrata:star_deer",
+      "uuid": [
+        -339517357,
+        -1918614904,
+        -1996604171,
+        1075812175
+      ],
+      "pos": [
+        185.71715728331068,
+        77.0,
+        -84.7171572833107
+      ],
+      "persistent": 0,
+      "sourceRegion": "r.0.-1.mca"
+    },
+    {
+      "id": "riftstrata:star_deer",
+      "uuid": [
+        -1844155055,
+        213599958,
+        -1253164288,
+        -1797056907
+      ],
+      "pos": [
+        188.0,
+        76.0,
+        -82.0
+      ],
+      "persistent": 0,
+      "sourceRegion": "r.0.-1.mca"
+    },
+    {
+      "id": "riftstrata:star_deer",
+      "uuid": [
+        -1254733646,
+        414794193,
+        -2093477538,
+        94938226
+      ],
+      "pos": [
+        261.0,
+        69.0,
+        -86.0
+      ],
+      "persistent": 0,
+      "sourceRegion": "r.0.-1.mca"
+    },
+    {
+      "id": "riftstrata:star_deer",
+      "uuid": [
+        1522444188,
+        1111181851,
+        -1577532792,
+        1403991138
+      ],
+      "pos": [
+        186.0,
+        73.0,
+        -44.0
+      ],
+      "persistent": 0,
+      "sourceRegion": "r.0.-1.mca"
+    },
+    {
+      "id": "riftstrata:star_deer",
+      "uuid": [
+        -186887389,
+        872892727,
+        -1471097893,
+        -1107930356
+      ],
+      "pos": [
+        185.0,
+        73.0,
+        -43.0
+      ],
+      "persistent": 0,
+      "sourceRegion": "r.0.-1.mca"
+    },
+    {
+      "id": "riftstrata:rock_shell",
+      "uuid": [
+        903055450,
+        -1160690016,
+        -1780556205,
+        -2134367271
+      ],
+      "pos": [
+        32.939999997615814,
+        69.0,
+        -2.0
+      ],
+      "persistent": 0,
+      "sourceRegion": "r.0.-1.mca"
+    },
+    {
+      "id": "riftstrata:rock_shell",
+      "uuid": [
+        952809066,
+        904023222,
+        -1686668263,
+        1337590065
+      ],
+      "pos": [
+        2.0,
+        72.0,
+        13.0
+      ],
+      "persistent": 0,
+      "sourceRegion": "r.0.0.mca"
+    },
+    {
+      "id": "riftstrata:rock_shell",
+      "uuid": [
+        -1001592004,
+        -718584948,
+        -1550609657,
+        -1774103990
+      ],
+      "pos": [
+        108.0,
+        72.0,
+        21.0
+      ],
+      "persistent": 0,
+      "sourceRegion": "r.0.0.mca"
+    },
+    {
+      "id": "riftstrata:rock_shell",
+      "uuid": [
+        -820141895,
+        -933867583,
+        -1500129045,
+        399080179
+      ],
+      "pos": [
+        108.0,
+        73.0,
+        22.0
+      ],
+      "persistent": 0,
+      "sourceRegion": "r.0.0.mca"
+    },
+    {
+      "id": "riftstrata:rock_shell",
+      "uuid": [
+        -1625104156,
+        1118195597,
+        -1567865316,
+        -1085125909
+      ],
+      "pos": [
+        251.0,
+        77.0,
+        112.93999999761581
+      ],
+      "persistent": 0,
+      "sourceRegion": "r.0.0.mca"
+    },
+    {
+      "id": "riftstrata:rock_shell",
+      "uuid": [
+        1499863556,
+        -1088470606,
+        -1388282269,
+        225616809
+      ],
+      "pos": [
+        250.0,
+        78.0,
+        118.0
+      ],
+      "persistent": 0,
+      "sourceRegion": "r.0.0.mca"
+    },
+    {
+      "id": "riftstrata:rock_shell",
+      "uuid": [
+        -558110655,
+        1736918994,
+        -1441306559,
+        -317923229
+      ],
+      "pos": [
+        286.0,
+        77.0,
+        117.0
+      ],
+      "persistent": 0,
+      "sourceRegion": "r.0.0.mca"
+    },
+    {
+      "id": "riftstrata:rock_shell",
+      "uuid": [
+        -1141785551,
+        -144553694,
+        -1478040509,
+        1960408311
+      ],
+      "pos": [
+        245.0,
+        80.0,
+        136.0
+      ],
+      "persistent": 0,
+      "sourceRegion": "r.0.0.mca"
+    },
+    {
+      "id": "riftstrata:rock_shell",
+      "uuid": [
+        -641744352,
+        -1820310207,
+        -1624251934,
+        1463230413
+      ],
+      "pos": [
+        244.0,
+        80.0,
+        136.0
+      ],
+      "persistent": 0,
+      "sourceRegion": "r.0.0.mca"
+    },
+    {
+      "id": "riftstrata:rock_shell",
+      "uuid": [
+        -1488438813,
+        -749059833,
+        -1777715708,
+        873845795
+      ],
+      "pos": [
+        276.0,
+        75.0,
+        142.0
+      ],
+      "persistent": 0,
+      "sourceRegion": "r.0.0.mca"
+    },
+    {
+      "id": "riftstrata:lost_sentinel",
+      "uuid": [
+        -1888335693,
+        -82231203,
+        -1648007483,
+        1931273715
+      ],
+      "pos": [
+        209.50000116740208,
+        76.0,
+        155.64577136280232
+      ],
+      "persistent": 0,
+      "sourceRegion": "r.0.0.mca"
+    },
+    {
+      "id": "riftstrata:rift_hound",
+      "uuid": [
+        479725575,
+        -2010627070,
+        -1313152140,
+        426058342
+      ],
+      "pos": [
+        208.5,
+        76.0,
+        153.5
+      ],
+      "persistent": 0,
+      "sourceRegion": "r.0.0.mca"
+    },
+    {
+      "id": "riftstrata:lost_sentinel",
+      "uuid": [
+        -2019831727,
+        977355734,
+        -1125254112,
+        1770353371
+      ],
+      "pos": [
+        219.5,
+        78.0,
+        147.5
+      ],
+      "persistent": 0,
+      "sourceRegion": "r.0.0.mca"
+    },
+    {
+      "id": "riftstrata:lost_sentinel",
+      "uuid": [
+        673463064,
+        -1987753803,
+        -1908408878,
+        -663707653
+      ],
+      "pos": [
+        220.5,
+        78.0,
+        144.5
+      ],
+      "persistent": 0,
+      "sourceRegion": "r.0.0.mca"
+    },
+    {
+      "id": "riftstrata:lost_sentinel",
+      "uuid": [
+        1200686473,
+        1792821026,
+        -2131131154,
+        -148778745
+      ],
+      "pos": [
+        211.5,
+        77.0,
+        156.5
+      ],
+      "persistent": 0,
+      "sourceRegion": "r.0.0.mca"
+    },
+    {
+      "id": "riftstrata:void_eel",
+      "uuid": [
+        1193456943,
+        -269398091,
+        -1618609869,
+        2043942841
+      ],
+      "pos": [
+        217.5,
+        78.0,
+        154.5
+      ],
+      "persistent": 0,
+      "sourceRegion": "r.0.0.mca"
+    },
+    {
+      "id": "riftstrata:lost_sentinel",
+      "uuid": [
+        -1485324638,
+        -1060879552,
+        -1323191970,
+        708401814
+      ],
+      "pos": [
+        218.5,
+        78.0,
+        155.5
+      ],
+      "persistent": 0,
+      "sourceRegion": "r.0.0.mca"
+    },
+    {
+      "id": "riftstrata:lost_sentinel",
+      "uuid": [
+        563935572,
+        56773944,
+        -1254245629,
+        301051393
+      ],
+      "pos": [
+        237.5,
+        77.0,
+        159.81735020539637
+      ],
+      "persistent": 0,
+      "sourceRegion": "r.0.0.mca"
+    },
+    {
+      "id": "riftstrata:lost_sentinel",
+      "uuid": [
+        -1667559524,
+        -905556223,
+        -2062109545,
+        -947961687
+      ],
+      "pos": [
+        233.5,
+        79.0,
+        148.60722877772443
+      ],
+      "persistent": 0,
+      "sourceRegion": "r.0.0.mca"
+    },
+    {
+      "id": "riftstrata:rift_hound",
+      "uuid": [
+        492972854,
+        -193311361,
+        -1894794467,
+        1971768860
+      ],
+      "pos": [
+        226.96682378154023,
+        78.0,
+        154.34439107559982
+      ],
+      "persistent": 0,
+      "sourceRegion": "r.0.0.mca"
+    },
+    {
+      "id": "riftstrata:rift_hound",
+      "uuid": [
+        -210153746,
+        999116703,
+        -1717249085,
+        -1859848450
+      ],
+      "pos": [
+        255.5,
+        77.0,
+        151.5
+      ],
+      "persistent": 0,
+      "sourceRegion": "r.0.0.mca"
+    },
+    {
+      "id": "riftstrata:rift_hound",
+      "uuid": [
+        976059859,
+        -571128155,
+        -1539369818,
+        -1597718685
+      ],
+      "pos": [
+        240.5,
+        77.0,
+        158.5
+      ],
+      "persistent": 0,
+      "sourceRegion": "r.0.0.mca"
+    },
+    {
+      "id": "riftstrata:rift_hound",
+      "uuid": [
+        1527848076,
+        -636205391,
+        -1789478784,
+        1262538949
+      ],
+      "pos": [
+        207.5,
+        77.0,
+        170.5
+      ],
+      "persistent": 0,
+      "sourceRegion": "r.0.0.mca"
+    },
+    {
+      "id": "riftstrata:rift_hound",
+      "uuid": [
+        -1450918031,
+        2069645595,
+        -1707618921,
+        1578917225
+      ],
+      "pos": [
+        219.37840412972253,
+        78.0,
+        167.37840412972253
+      ],
+      "persistent": 0,
+      "sourceRegion": "r.0.0.mca"
+    },
+    {
+      "id": "riftstrata:lost_sentinel",
+      "uuid": [
+        -1795053574,
+        -2107751531,
+        -1612488021,
+        -2039589176
+      ],
+      "pos": [
+        208.51001838632268,
+        77.0,
+        169.53715638964866
+      ],
+      "persistent": 0,
+      "sourceRegion": "r.0.0.mca"
+    },
+    {
+      "id": "riftstrata:lost_sentinel",
+      "uuid": [
+        817498518,
+        -1296612150,
+        -1925372379,
+        -1134175617
+      ],
+      "pos": [
+        208.5,
+        77.0,
+        165.55866050611968
+      ],
+      "persistent": 0,
+      "sourceRegion": "r.0.0.mca"
+    },
+    {
+      "id": "riftstrata:rift_hound",
+      "uuid": [
+        1486378578,
+        313806139,
+        -2057368507,
+        -1615983907
+      ],
+      "pos": [
+        217.5,
+        78.0,
+        164.5
+      ],
+      "persistent": 0,
+      "sourceRegion": "r.0.0.mca"
+    },
+    {
+      "id": "riftstrata:rift_hound",
+      "uuid": [
+        286745409,
+        881610642,
+        -1507970077,
+        -3093650
+      ],
+      "pos": [
+        218.300889131805,
+        78.0,
+        166.300889131805
+      ],
+      "persistent": 0,
+      "sourceRegion": "r.0.0.mca"
+    },
+    {
+      "id": "riftstrata:rift_hound",
+      "uuid": [
+        -1258367663,
+        -1961014851,
+        -1770408325,
+        -993489330
+      ],
+      "pos": [
+        210.5,
+        77.0,
+        162.5
+      ],
+      "persistent": 0,
+      "sourceRegion": "r.0.0.mca"
+    },
+    {
+      "id": "riftstrata:rift_hound",
+      "uuid": [
+        2032512104,
+        -2049031846,
+        -1440700387,
+        436257364
+      ],
+      "pos": [
+        222.5,
+        78.0,
+        168.5
+      ],
+      "persistent": 0,
+      "sourceRegion": "r.0.0.mca"
+    },
+    {
+      "id": "riftstrata:rift_hound",
+      "uuid": [
+        -983961183,
+        58673761,
+        -1835654575,
+        1668781153
+      ],
+      "pos": [
+        227.50999999046326,
+        77.0,
+        170.09629883309546
+      ],
+      "persistent": 0,
+      "sourceRegion": "r.0.0.mca"
+    },
+    {
+      "id": "riftstrata:lost_sentinel",
+      "uuid": [
+        -1660191622,
+        1367428061,
+        -1629637539,
+        -944694722
+      ],
+      "pos": [
+        228.5,
+        77.0,
+        173.48145806860356
+      ],
+      "persistent": 0,
+      "sourceRegion": "r.0.0.mca"
+    },
+    {
+      "id": "riftstrata:rift_hound",
+      "uuid": [
+        -299813537,
+        1334856282,
+        -1559318938,
+        -2128339952
+      ],
+      "pos": [
+        224.5,
+        78.0,
+        171.5
+      ],
+      "persistent": 0,
+      "sourceRegion": "r.0.0.mca"
+    },
+    {
+      "id": "riftstrata:lost_sentinel",
+      "uuid": [
+        -600739910,
+        -1293791233,
+        -1333180373,
+        1557487814
+      ],
+      "pos": [
+        230.5,
+        77.0,
+        167.07299988498147
+      ],
+      "persistent": 0,
+      "sourceRegion": "r.0.0.mca"
+    },
+    {
+      "id": "riftstrata:rift_hound",
+      "uuid": [
+        -869026038,
+        -1934144439,
+        -1301907981,
+        -529327203
+      ],
+      "pos": [
+        232.5,
+        77.0,
+        165.5
+      ],
+      "persistent": 0,
+      "sourceRegion": "r.0.0.mca"
+    },
+    {
+      "id": "riftstrata:lost_sentinel",
+      "uuid": [
+        73680194,
+        1934378944,
+        -2101340485,
+        450766732
+      ],
+      "pos": [
+        232.5,
+        77.0,
+        164.5
+      ],
+      "persistent": 0,
+      "sourceRegion": "r.0.0.mca"
+    },
+    {
+      "id": "riftstrata:rift_hound",
+      "uuid": [
+        2023917796,
+        976373471,
+        -2072973452,
+        108731661
+      ],
+      "pos": [
+        231.03956669060986,
+        77.0,
+        165.98029075495324
+      ],
+      "persistent": 0,
+      "sourceRegion": "r.0.0.mca"
+    },
+    {
+      "id": "riftstrata:lost_sentinel",
+      "uuid": [
+        -398760218,
+        1011565513,
+        -1106198853,
+        1864549614
+      ],
+      "pos": [
+        236.5,
+        77.0,
+        160.81735020539637
+      ],
+      "persistent": 0,
+      "sourceRegion": "r.0.0.mca"
+    },
+    {
+      "id": "riftstrata:rift_hound",
+      "uuid": [
+        208429825,
+        -1026012703,
+        -2037983727,
+        -43279101
+      ],
+      "pos": [
+        233.5,
+        77.0,
+        161.5
+      ],
+      "persistent": 0,
+      "sourceRegion": "r.0.0.mca"
+    },
+    {
+      "id": "riftstrata:rift_hound",
+      "uuid": [
+        720160163,
+        335366743,
+        -1771622397,
+        -729041937
+      ],
+      "pos": [
+        235.5,
+        77.0,
+        163.5
+      ],
+      "persistent": 0,
+      "sourceRegion": "r.0.0.mca"
+    },
+    {
+      "id": "riftstrata:lost_sentinel",
+      "uuid": [
+        -655316046,
+        -897302483,
+        -2117399227,
+        -198866515
+      ],
+      "pos": [
+        230.5,
+        77.0,
+        171.5
+      ],
+      "persistent": 0,
+      "sourceRegion": "r.0.0.mca"
+    },
+    {
+      "id": "riftstrata:lost_sentinel",
+      "uuid": [
+        2042364351,
+        -50968329,
+        -1179779866,
+        1008114437
+      ],
+      "pos": [
+        225.5,
+        78.0,
+        167.5
+      ],
+      "persistent": 0,
+      "sourceRegion": "r.0.0.mca"
+    },
+    {
+      "id": "riftstrata:lost_sentinel",
+      "uuid": [
+        -1449311996,
+        -1565765977,
+        -1640293620,
+        470415599
+      ],
+      "pos": [
+        224.5,
+        78.0,
+        162.5
+      ],
+      "persistent": 0,
+      "sourceRegion": "r.0.0.mca"
+    },
+    {
+      "id": "riftstrata:lost_sentinel",
+      "uuid": [
+        -371528338,
+        1523991715,
+        -1654515812,
+        -2035433500
+      ],
+      "pos": [
+        234.5,
+        77.0,
+        167.5
+      ],
+      "persistent": 0,
+      "sourceRegion": "r.0.0.mca"
+    },
+    {
+      "id": "riftstrata:lost_sentinel",
+      "uuid": [
+        -766919644,
+        775703723,
+        -1256494945,
+        -1718640452
+      ],
+      "pos": [
+        247.50032208145527,
+        76.0,
+        160.80551770567394
+      ],
+      "persistent": 0,
+      "sourceRegion": "r.0.0.mca"
+    },
+    {
+      "id": "riftstrata:lost_sentinel",
+      "uuid": [
+        1897678455,
+        -453557600,
+        -1471599844,
+        602408020
+      ],
+      "pos": [
+        244.5,
+        76.0,
+        163.5
+      ],
+      "persistent": 0,
+      "sourceRegion": "r.0.0.mca"
+    },
+    {
+      "id": "riftstrata:lost_sentinel",
+      "uuid": [
+        355227733,
+        587353854,
+        -1409022903,
+        1680475481
+      ],
+      "pos": [
+        239.5,
+        77.0,
+        191.07299988498147
+      ],
+      "persistent": 0,
+      "sourceRegion": "r.0.0.mca"
+    },
+    {
+      "id": "riftstrata:rift_hound",
+      "uuid": [
+        1109095138,
+        935283157,
+        -1402642936,
+        1667017201
+      ],
+      "pos": [
+        237.5,
+        77.0,
+        190.5
+      ],
+      "persistent": 0,
+      "sourceRegion": "r.0.0.mca"
+    },
+    {
+      "id": "riftstrata:lost_sentinel",
+      "uuid": [
+        945457865,
+        1196639631,
+        -1725930850,
+        1635273280
+      ],
+      "pos": [
+        238.50042700325417,
+        77.0,
+        189.55613265964553
+      ],
+      "persistent": 0,
+      "sourceRegion": "r.0.0.mca"
+    },
+    {
+      "id": "riftstrata:rift_hound",
+      "uuid": [
+        556141547,
+        862406103,
+        -1157428568,
+        2113877385
+      ],
+      "pos": [
+        234.5,
+        77.0,
+        191.5
+      ],
+      "persistent": 0,
+      "sourceRegion": "r.0.0.mca"
+    },
+    {
+      "id": "riftstrata:lost_sentinel",
+      "uuid": [
+        1545440056,
+        -841199792,
+        -1624847573,
+        -2018830783
+      ],
+      "pos": [
+        254.5,
+        75.0,
+        189.5013922748733
+      ],
+      "persistent": 0,
+      "sourceRegion": "r.0.0.mca"
+    },
+    {
+      "id": "riftstrata:lost_sentinel",
+      "uuid": [
+        605006912,
+        335562231,
+        -1283312719,
+        -1496465301
+      ],
+      "pos": [
+        255.5,
+        75.0,
+        190.5013922748733
+      ],
+      "persistent": 0,
+      "sourceRegion": "r.0.0.mca"
+    },
+    {
+      "id": "riftstrata:lost_sentinel",
+      "uuid": [
+        1578447083,
+        2005157874,
+        -1439057524,
+        618899642
+      ],
+      "pos": [
+        236.5,
+        75.0,
+        203.5
+      ],
+      "persistent": 0,
+      "sourceRegion": "r.0.0.mca"
+    },
+    {
+      "id": "riftstrata:lost_sentinel",
+      "uuid": [
+        1995593141,
+        859325154,
+        -1182471369,
+        1010079410
+      ],
+      "pos": [
+        249.5,
+        77.0,
+        198.5
+      ],
+      "persistent": 0,
+      "sourceRegion": "r.0.0.mca"
+    },
+    {
+      "id": "riftstrata:lost_sentinel",
+      "uuid": [
+        -1049399912,
+        2145927190,
+        -1117353109,
+        -1352589772
+      ],
+      "pos": [
+        246.5,
+        77.0,
+        197.5
+      ],
+      "persistent": 0,
+      "sourceRegion": "r.0.0.mca"
+    },
+    {
+      "id": "riftstrata:rock_shell",
+      "uuid": [
+        -2144813621,
+        1710377297,
+        -1714474534,
+        -2023701290
+      ],
+      "pos": [
+        244.5,
+        77.0,
+        194.5
+      ],
+      "persistent": 0,
+      "sourceRegion": "r.0.0.mca"
+    },
+    {
+      "id": "riftstrata:rock_shell",
+      "uuid": [
+        411864273,
+        -1289075587,
+        -1543211685,
+        616224920
+      ],
+      "pos": [
+        240.5,
+        77.0,
+        194.5
+      ],
+      "persistent": 0,
+      "sourceRegion": "r.0.0.mca"
+    },
+    {
+      "id": "riftstrata:rock_shell",
+      "uuid": [
+        -768800535,
+        -356036782,
+        -2145380802,
+        -825931423
+      ],
+      "pos": [
+        244.5,
+        77.0,
+        198.5
+      ],
+      "persistent": 0,
+      "sourceRegion": "r.0.0.mca"
+    },
+    {
+      "id": "riftstrata:rock_shell",
+      "uuid": [
+        301318403,
+        -151305730,
+        -2045314780,
+        -1552468629
+      ],
+      "pos": [
+        245.5,
+        77.0,
+        198.5
+      ],
+      "persistent": 0,
+      "sourceRegion": "r.0.0.mca"
+    },
+    {
+      "id": "riftstrata:rift_hound",
+      "uuid": [
+        -1912921653,
+        -972209462,
+        -1243907560,
+        737030434
+      ],
+      "pos": [
+        252.5,
+        77.0,
+        198.5
+      ],
+      "persistent": 0,
+      "sourceRegion": "r.0.0.mca"
+    },
+    {
+      "id": "riftstrata:rift_hound",
+      "uuid": [
+        -1539504759,
+        540229640,
+        -1509646130,
+        -1303721432
+      ],
+      "pos": [
+        232.5,
+        79.0,
+        212.5
+      ],
+      "persistent": 0,
+      "sourceRegion": "r.0.0.mca"
+    },
+    {
+      "id": "riftstrata:rock_shell",
+      "uuid": [
+        395261566,
+        -5618130,
+        -1730723883,
+        -252895
+      ],
+      "pos": [
+        281.0,
+        77.0,
+        281.0
+      ],
+      "persistent": 0,
+      "sourceRegion": "r.0.0.mca"
+    },
+    {
+      "id": "riftstrata:rock_shell",
+      "uuid": [
+        -148138077,
+        87442893,
+        -1367482985,
+        1021550084
+      ],
+      "pos": [
+        284.0,
+        77.0,
+        281.0
+      ],
+      "persistent": 0,
+      "sourceRegion": "r.0.0.mca"
+    }
+  ]
+}

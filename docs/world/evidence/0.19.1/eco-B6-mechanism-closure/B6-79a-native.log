@@ -1,0 +1,986 @@
+2026-12-22 18:36:38,821 main WARN Advanced terminal features are not available in this environment
+[18:36:39] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeserver, --fml.forgeVersion, 47.3.0, --fml.mcVersion, 1.20.1, --fml.forgeGroup, net.minecraftforge, --fml.mcpVersion, 20230612.114412, nogui]
+[18:36:40] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher 10.0.9+10.0.9+main.dcd20f30 starting: java version 17.0.21.1 by Eclipse Adoptium; OS Linux arch amd64 version 6.18.64
+[18:36:42] [main/WARN] [ne.mi.fm.lo.FMLConfig/CORE]: Configuration file /workspace/scratch/8b668d397669/qa-wildlife-20261223/runtime-20261222-183627/config/fml.toml is not correct. Correcting
+[18:36:42] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowSkipGLVersions] was corrected from null to []
+[18:36:42] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowSquir] was corrected from null to false
+[18:36:42] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowShowCPU] was corrected from null to false
+[18:36:42] [main/INFO] [ne.mi.fm.lo.ImmediateWindowHandler/]: ImmediateWindowProvider not loading because launch target is forgeserver
+[18:36:43] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.5 Source=union:/workspace/scratch/8b668d397669/qa-wildlife-20261223/runtime-20261222-183627/libraries/org/spongepowered/mixin/0.8.5/mixin-0.8.5.jar%2365!/ Service=ModLauncher Env=SERVER
+[18:36:47] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /workspace/scratch/8b668d397669/qa-wildlife-20261223/runtime-20261222-183627/libraries/net/minecraftforge/fmlcore/1.20.1-47.3.0/fmlcore-1.20.1-47.3.0.jar is missing mods.toml file
+[18:36:47] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /workspace/scratch/8b668d397669/qa-wildlife-20261223/runtime-20261222-183627/libraries/net/minecraftforge/javafmllanguage/1.20.1-47.3.0/javafmllanguage-1.20.1-47.3.0.jar is missing mods.toml file
+[18:36:48] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /workspace/scratch/8b668d397669/qa-wildlife-20261223/runtime-20261222-183627/libraries/net/minecraftforge/lowcodelanguage/1.20.1-47.3.0/lowcodelanguage-1.20.1-47.3.0.jar is missing mods.toml file
+[18:36:48] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /workspace/scratch/8b668d397669/qa-wildlife-20261223/runtime-20261222-183627/libraries/net/minecraftforge/mclanguage/1.20.1-47.3.0/mclanguage-1.20.1-47.3.0.jar is missing mods.toml file
+[18:36:50] [main/INFO] [ne.mi.fm.lo.mo.JarInJarDependencyLocator/]: Found 2 dependencies adding them to mods collection
+[18:36:58] [main/INFO] [mixin/]: Compatibility level set to JAVA_17
+[18:36:58] [main/INFO] [cp.mo.mo.LaunchServiceHandler/MODLAUNCHER]: Launching target 'forgeserver' with arguments [nogui]
+[18:37:12] [modloading-worker-0/INFO] [ne.mi.co.ForgeMod/FORGEMOD]: Forge mod loading, version 47.3.0, for MC 1.20.1 with MCP 20230612.114412
+[18:37:12] [modloading-worker-0/INFO] [ne.mi.co.MinecraftForge/FORGE]: MinecraftForge v47.3.0 Initialized
+[18:37:18] [Forge Version Check/INFO] [ne.mi.fm.VersionChecker/]: [forge] Starting version check at https://files.minecraftforge.net/net/minecraftforge/forge/promotions_slim.json
+[18:37:18] [Forge Version Check/WARN] [ne.mi.fm.VersionChecker/]: Failed to process update information
+java.net.ConnectException: null
+	at jdk.internal.net.http.HttpClientImpl.send(HttpClientImpl.java:900) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientFacade.send(HttpClientFacade.java:133) ~[java.net.http:?] {}
+	at net.minecraftforge.fml.VersionChecker$1.openUrlString(VersionChecker.java:139) ~[fmlcore-1.20.1-47.3.0.jar%23106!/:?] {}
+	at net.minecraftforge.fml.VersionChecker$1.process(VersionChecker.java:177) ~[fmlcore-1.20.1-47.3.0.jar%23106!/:?] {}
+	at java.lang.Iterable.forEach(Iterable.java:75) ~[?:?] {}
+	at net.minecraftforge.fml.VersionChecker$1.run(VersionChecker.java:114) ~[fmlcore-1.20.1-47.3.0.jar%23106!/:?] {}
+Caused by: java.net.ConnectException
+	at jdk.internal.net.http.common.Utils.toConnectException(Utils.java:1107) ~[java.net.http:?] {}
+	at jdk.internal.net.http.PlainHttpConnection.connectAsync(PlainHttpConnection.java:203) ~[java.net.http:?] {}
+	at jdk.internal.net.http.AsyncSSLConnection.connectAsync(AsyncSSLConnection.java:56) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Http2Connection.createAsync(Http2Connection.java:450) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Http2ClientImpl.getConnectionFor(Http2ClientImpl.java:133) ~[java.net.http:?] {}
+	at jdk.internal.net.http.ExchangeImpl.get(ExchangeImpl.java:98) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.establishExchange(Exchange.java:374) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsyncImpl0(Exchange.java:567) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsyncImpl(Exchange.java:411) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsync(Exchange.java:403) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsyncImpl(MultiExchange.java:431) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.lambda$responseAsyncImpl$7(MultiExchange.java:473) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture.uniHandle(CompletableFuture.java:934) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.uniHandleStage(CompletableFuture.java:950) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.handle(CompletableFuture.java:2340) ~[?:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsyncImpl(MultiExchange.java:463) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.lambda$responseAsync0$2(MultiExchange.java:351) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture$UniCompose.tryFire(CompletableFuture.java:1150) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.postComplete(CompletableFuture.java:510) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1773) ~[?:?] {}
+	at jdk.internal.net.http.HttpClientImpl$DelegatingExecutor.execute(HttpClientImpl.java:174) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture.completeAsync(CompletableFuture.java:2673) ~[?:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsync(MultiExchange.java:304) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientImpl.sendAsync(HttpClientImpl.java:991) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientImpl.send(HttpClientImpl.java:878) ~[java.net.http:?] {}
+	... 5 more
+Caused by: java.nio.channels.UnresolvedAddressException
+	at sun.nio.ch.Net.checkAddress(Net.java:159) ~[?:?] {}
+	at sun.nio.ch.Net.checkAddress(Net.java:167) ~[?:?] {}
+	at sun.nio.ch.SocketChannelImpl.checkRemote(SocketChannelImpl.java:816) ~[?:?] {}
+	at sun.nio.ch.SocketChannelImpl.connect(SocketChannelImpl.java:839) ~[?:?] {}
+	at jdk.internal.net.http.PlainHttpConnection.lambda$connectAsync$0(PlainHttpConnection.java:187) ~[java.net.http:?] {}
+	at java.security.AccessController.doPrivileged(AccessController.java:569) ~[?:?] {}
+	at jdk.internal.net.http.PlainHttpConnection.connectAsync(PlainHttpConnection.java:189) ~[java.net.http:?] {}
+	at jdk.internal.net.http.AsyncSSLConnection.connectAsync(AsyncSSLConnection.java:56) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Http2Connection.createAsync(Http2Connection.java:450) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Http2ClientImpl.getConnectionFor(Http2ClientImpl.java:133) ~[java.net.http:?] {}
+	at jdk.internal.net.http.ExchangeImpl.get(ExchangeImpl.java:98) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.establishExchange(Exchange.java:374) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsyncImpl0(Exchange.java:567) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsyncImpl(Exchange.java:411) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsync(Exchange.java:403) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsyncImpl(MultiExchange.java:431) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.lambda$responseAsyncImpl$7(MultiExchange.java:473) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture.uniHandle(CompletableFuture.java:934) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.uniHandleStage(CompletableFuture.java:950) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.handle(CompletableFuture.java:2340) ~[?:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsyncImpl(MultiExchange.java:463) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.lambda$responseAsync0$2(MultiExchange.java:351) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture$UniCompose.tryFire(CompletableFuture.java:1150) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.postComplete(CompletableFuture.java:510) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1773) ~[?:?] {}
+	at jdk.internal.net.http.HttpClientImpl$DelegatingExecutor.execute(HttpClientImpl.java:174) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture.completeAsync(CompletableFuture.java:2673) ~[?:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsync(MultiExchange.java:304) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientImpl.sendAsync(HttpClientImpl.java:991) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientImpl.send(HttpClientImpl.java:878) ~[java.net.http:?] {}
+	... 5 more
+[18:37:20] [main/INFO] [mojang/YggdrasilAuthenticationService]: Environment: authHost='https://authserver.mojang.com', accountsHost='https://api.mojang.com', sessionHost='https://sessionserver.mojang.com', servicesHost='https://api.minecraftservices.com', name='PROD'
+[18:37:20] [Yggdrasil Key Fetcher/ERROR] [mojang/YggdrasilServicesKeyInfo]: Failed to request yggdrasil public key
+com.mojang.authlib.exceptions.AuthenticationUnavailableException: Cannot contact authentication server
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:119) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:91) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilServicesKeyInfo.fetch(YggdrasilServicesKeyInfo.java:94) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilServicesKeyInfo.lambda$get$1(YggdrasilServicesKeyInfo.java:81) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:539) ~[?:?] {}
+	at java.util.concurrent.FutureTask.runAndReset(FutureTask.java:305) ~[?:?] {}
+	at java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:305) ~[?:?] {}
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136) ~[?:?] {}
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635) ~[?:?] {}
+	at java.lang.Thread.run(Thread.java:840) ~[?:?] {}
+Caused by: java.net.UnknownHostException: api.minecraftservices.com
+	at sun.nio.ch.NioSocketImpl.connect(NioSocketImpl.java:572) ~[?:?] {}
+	at java.net.SocksSocketImpl.connect(SocksSocketImpl.java:351) ~[?:?] {}
+	at java.net.Socket.connect(Socket.java:633) ~[?:?] {}
+	at sun.security.ssl.SSLSocketImpl.connect(SSLSocketImpl.java:304) ~[?:?] {}
+	at sun.net.NetworkClient.doConnect(NetworkClient.java:178) ~[?:?] {}
+	at sun.net.www.http.HttpClient.openServer(HttpClient.java:541) ~[?:?] {}
+	at sun.net.www.http.HttpClient.openServer(HttpClient.java:646) ~[?:?] {}
+	at sun.net.www.protocol.https.HttpsClient.<init>(HttpsClient.java:267) ~[?:?] {}
+	at sun.net.www.protocol.https.HttpsClient.New(HttpsClient.java:381) ~[?:?] {}
+	at sun.net.www.protocol.https.AbstractDelegateHttpsURLConnection.getNewHttpClient(AbstractDelegateHttpsURLConnection.java:196) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.plainConnect0(HttpURLConnection.java:1310) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.plainConnect(HttpURLConnection.java:1151) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.connect(HttpURLConnection.java:1080) ~[?:?] {}
+	at sun.net.www.protocol.https.AbstractDelegateHttpsURLConnection.connect(AbstractDelegateHttpsURLConnection.java:181) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.getInputStream0(HttpURLConnection.java:1719) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.getInputStream(HttpURLConnection.java:1644) ~[?:?] {}
+	at sun.net.www.protocol.https.HttpsURLConnectionImpl.getInputStream(HttpsURLConnectionImpl.java:224) ~[?:?] {}
+	at com.mojang.authlib.HttpAuthenticationService.performGetRequest(HttpAuthenticationService.java:140) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:96) ~[authlib-4.0.43.jar%2375!/:?] {}
+	... 9 more
+[18:37:23] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/workspace/scratch/8b668d397669/qa-wildlife-20261223/runtime-20261222-183627/libraries/net/minecraft/server/1.20.1-20230612.114412/server-1.20.1-20230612.114412-srg.jar%23105!/assets/.mcassetsroot' uses unexpected schema
+[18:37:23] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/workspace/scratch/8b668d397669/qa-wildlife-20261223/runtime-20261222-183627/libraries/net/minecraft/server/1.20.1-20230612.114412/server-1.20.1-20230612.114412-srg.jar%23105!/data/.mcassetsroot' uses unexpected schema
+[18:37:23] [main/WARN] [minecraft/Pack]: Missing metadata in pack mod:riftwild275qa
+[18:37:23] [main/WARN] [minecraft/MinecraftServer]: Missing data pack mod:riftwild275qa
+[18:37:32] [main/INFO] [minecraft/RecipeManager]: Loaded 7 recipes
+[18:37:32] [main/INFO] [minecraft/AdvancementList]: Loaded 1421 advancements
+[18:37:33] [Server thread/INFO] [minecraft/DedicatedServer]: Starting minecraft server version 1.20.1
+[18:37:33] [Server thread/INFO] [minecraft/DedicatedServer]: Loading properties
+[18:37:33] [Server thread/INFO] [minecraft/DedicatedServer]: Default game type: SURVIVAL
+[18:37:33] [Server thread/INFO] [minecraft/MinecraftServer]: Generating keypair
+[18:37:33] [Server thread/INFO] [minecraft/DedicatedServer]: Starting Minecraft server on 127.0.0.1:25785
+[18:37:33] [Server thread/INFO] [minecraft/ServerConnectionListener]: Using epoll channel type
+[18:37:33] [Server thread/WARN] [io.ne.ut.in.MacAddressUtil/]: Failed to find a usable hardware address from the network interfaces; using random bytes: bb:be:ba:d4:ce:01:0f:14
+[18:37:35] [Server thread/WARN] [minecraft/DedicatedServer]: **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[18:37:35] [Server thread/WARN] [minecraft/DedicatedServer]: The server will make no attempt to authenticate usernames. Beware.
+[18:37:35] [Server thread/WARN] [minecraft/DedicatedServer]: While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
+[18:37:35] [Server thread/WARN] [minecraft/DedicatedServer]: To change this, set "online-mode" to "true" in the server.properties file.
+[18:37:35] [Server thread/INFO] [de.ri.wo.LocalUndergroundBiomes/]: Riftstrata local underground biome scope attached to vanilla Overworld
+[18:37:35] [Server thread/INFO] [minecraft/DedicatedServer]: Preparing level "Wild275Synthetic"
+[18:37:46] [Server thread/INFO] [minecraft/MinecraftServer]: Preparing start region for dimension minecraft:overworld
+[18:37:59] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[18:37:59] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[18:37:59] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[18:37:59] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[18:37:59] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[18:37:59] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[18:37:59] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[18:37:59] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[18:37:59] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[18:37:59] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[18:37:59] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[18:37:59] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[18:37:59] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[18:37:59] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[18:37:59] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[18:37:59] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[18:37:59] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[18:37:59] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[18:37:59] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[18:37:59] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[18:37:59] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[18:37:59] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[18:37:59] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[18:37:59] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[18:37:59] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[18:37:59] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[18:37:59] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[18:37:59] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[18:38:01] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[18:38:01] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[18:38:01] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[18:38:01] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[18:38:02] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[18:38:02] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[18:38:03] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[18:38:03] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[18:38:04] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[18:38:04] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[18:38:05] [Server thread/INFO] [minecraft/LoggerChunkProgressListener]: Time elapsed: 19260 ms
+[18:38:05] [Server thread/INFO] [minecraft/DedicatedServer]: Done (30.400s)! For help, type "help"
+[18:38:05] [LanServerPinger #1/WARN] [minecraft/LanServerPinger]: LanServerPinger: Network is unreachable
+[18:38:05] [Server thread/INFO] [ne.mi.se.pe.PermissionAPI/]: Successfully initialized permission handler forge:default_handler
+WILD275_NATIVE SUITE_START [EcoOrdinary, AncientNative, FarOrdinary, EcoCounter, AbyssCounter, ConduitNative, ConchNative, FarCounter]
+WILD275_NATIVE SUITE_STAGE_START EcoOrdinary
+[18:38:10] [Server thread/INFO] [minecraft/PlayerList]: EcoOrdinary[embedded] logged in with entity id 92 at (-227.5, 4.0, 276.5)
+[18:38:11] [Server thread/INFO] [minecraft/MinecraftServer]: EcoOrdinary joined the game
+WILD275_NATIVE START seed=12001 dayTime=18000 moon=0 spawn=true difficulty=NORMAL window=2000
+[18:38:11] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 5033ms or 100 ticks behind
+WILD275_NATIVE PLAYER_CHUNK_MOVE pos=BlockPos{x=-228, y=4, z=276} chunk=[-15, 17] entityTicks=true loaded=2764
+WILD275_NATIVE PHASE phase=corruption anchor=BlockPos{x=-228, y=4, z=276} biome=corruption sky=false isVillage=false moon=0 startedTick=6196 wanted=[corrosion_wing, crag_burrower]
+WILD275_NATIVE READY_NATIVE_NIGHT phase=corruption full=true entityTick=true spawnableChunks=289 pos=BlockPos{x=-228, y=4, z=276} villagers=0 village=false skyDarken=11 loaded=2764
+WILD275_NATIVE ORDINARY_ONLY_PROGRESS phase=corruption elapsed=100 mobcap={CREATURE=>97, AMBIENT=>18, UNDERGROUND_WATER_CREATURE=>8, MONSTER=>70, WATER_CREATURE=>8}
+WILD275_NATIVE ORDINARY_ONLY_PROGRESS phase=corruption elapsed=200 mobcap={CREATURE=>97, AMBIENT=>17, UNDERGROUND_WATER_CREATURE=>8, MONSTER=>70, WATER_CREATURE=>8}
+[18:38:40] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 14146ms or 282 ticks behind
+WILD275_NATIVE ORDINARY_ONLY_PROGRESS phase=corruption elapsed=300 mobcap={CREATURE=>97, AMBIENT=>17, UNDERGROUND_WATER_CREATURE=>8, MONSTER=>71, WATER_CREATURE=>8}
+WILD275_NATIVE ORDINARY_ONLY_PROGRESS phase=corruption elapsed=400 mobcap={CREATURE=>97, AMBIENT=>17, UNDERGROUND_WATER_CREATURE=>8, MONSTER=>71, WATER_CREATURE=>8}
+WILD275_NATIVE SAVED_OR_PRESENT_NATIVE_CENSUS phase=corruption candidates=[] NOT_NEW_NATURAL_JOIN
+WILD275_NATIVE PLAYER_CHUNK_MOVE pos=BlockPos{x=-527, y=-30, z=33} chunk=[-33, 2] entityTicks=false loaded=3255
+WILD275_NATIVE PHASE phase=crimson anchor=BlockPos{x=-527, y=-30, z=33} biome=crimson sky=false isVillage=false moon=0 startedTick=6647 wanted=[crimson_hunter, blood_sac_crawler]
+WILD275_NATIVE READY_NATIVE_NIGHT phase=crimson full=true entityTick=true spawnableChunks=289 pos=BlockPos{x=-527, y=-30, z=33} villagers=0 village=false skyDarken=11 loaded=3141
+WILD275_NATIVE ORDINARY_ONLY_PROGRESS phase=crimson elapsed=100 mobcap={CREATURE=>94, AMBIENT=>15, UNDERGROUND_WATER_CREATURE=>5, MONSTER=>37, WATER_CREATURE=>5}
+WILD275_NATIVE ORDINARY_ONLY_PROGRESS phase=crimson elapsed=200 mobcap={CREATURE=>94, AMBIENT=>15, AXOLOTLS=>5, UNDERGROUND_WATER_CREATURE=>5, MONSTER=>70, WATER_CREATURE=>5}
+WILD275_NATIVE ORDINARY_ONLY_PROGRESS phase=crimson elapsed=300 mobcap={CREATURE=>94, WATER_AMBIENT=>2, AMBIENT=>15, AXOLOTLS=>5, UNDERGROUND_WATER_CREATURE=>4, MONSTER=>70, WATER_CREATURE=>5}
+WILD275_NATIVE ORDINARY_ONLY_PROGRESS phase=crimson elapsed=400 mobcap={CREATURE=>94, WATER_AMBIENT=>3, AMBIENT=>15, AXOLOTLS=>5, UNDERGROUND_WATER_CREATURE=>6, MONSTER=>70, WATER_CREATURE=>5}
+WILD275_NATIVE SAVED_OR_PRESENT_NATIVE_CENSUS phase=crimson candidates=[] NOT_NEW_NATURAL_JOIN
+WILD275_NATIVE PLAYER_CHUNK_MOVE pos=BlockPos{x=356, y=31, z=-550} chunk=[22, -35] entityTicks=false loaded=4183
+WILD275_NATIVE PHASE phase=abyss anchor=BlockPos{x=356, y=31, z=-550} biome=deep_cold_ocean sky=false isVillage=false moon=0 startedTick=7139 wanted=[lantern_jelly, abyss_stalker, wreck_hermit]
+[18:39:15] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 2030ms or 40 ticks behind
+WILD275_NATIVE READY_NATIVE_NIGHT phase=abyss full=true entityTick=true spawnableChunks=289 pos=BlockPos{x=356, y=30, z=-550} villagers=0 village=false skyDarken=11 loaded=3138
+WILD275_NATIVE FINALIZE type=abyss_stalker uuid=4a879c39-f00a-4063-b76b-e7d901727151 position=BlockPos{x=381, y=43, z=-554} tick=7185 spawnReason=NATURAL biome=deep_cold_ocean
+WILD275_NATIVE JOIN_EVENT type=abyss_stalker uuid=4a879c39-f00a-4063-b76b-e7d901727151 actualSpawnType=NATURAL naturalFinalize=true accelerated=false
+WILD275_NATIVE FINALIZE type=lantern_jelly uuid=5966bfa5-f62c-4e4e-a3aa-3239db4fe62c position=BlockPos{x=367, y=56, z=-548} tick=7185 spawnReason=NATURAL biome=deep_cold_ocean
+WILD275_NATIVE JOIN_EVENT type=lantern_jelly uuid=5966bfa5-f62c-4e4e-a3aa-3239db4fe62c actualSpawnType=NATURAL naturalFinalize=true accelerated=false
+WILD275_NATIVE JOIN type=abyss_stalker uuid=4a879c39-f00a-4063-b76b-e7d901727151 pos=BlockPos{x=381, y=43, z=-554} biome=deep_cold_ocean natural=NATURAL first=true eventTag=false loadedFromDisk=false actualLevelLookup=true tick=7185 phase=abyss
+WILD275_NATIVE PASSIVE_OBSERVATION type=lantern_jelly alive=true natural=true
+WILD275_NATIVE JOIN type=lantern_jelly uuid=5966bfa5-f62c-4e4e-a3aa-3239db4fe62c pos=BlockPos{x=367, y=56, z=-548} biome=deep_cold_ocean natural=NATURAL first=true eventTag=false loadedFromDisk=false actualLevelLookup=true tick=7185 phase=abyss
+WILD275_NATIVE FINALIZE type=abyss_stalker uuid=d69fde8c-96ec-47d3-8441-7d11e3f516be position=BlockPos{x=375, y=42, z=-569} tick=7188 spawnReason=NATURAL biome=deep_cold_ocean
+WILD275_NATIVE JOIN_EVENT type=abyss_stalker uuid=d69fde8c-96ec-47d3-8441-7d11e3f516be actualSpawnType=NATURAL naturalFinalize=true accelerated=false
+WILD275_NATIVE JOIN type=abyss_stalker uuid=d69fde8c-96ec-47d3-8441-7d11e3f516be pos=BlockPos{x=375, y=42, z=-569} biome=deep_cold_ocean natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=7188 phase=abyss
+WILD275_NATIVE ORDINARY_ONLY_PROGRESS phase=abyss elapsed=100 mobcap={CREATURE=>79, WATER_AMBIENT=>32, AMBIENT=>22, AXOLOTLS=>5, UNDERGROUND_WATER_CREATURE=>13, MONSTER=>86, WATER_CREATURE=>11}
+WILD275_NATIVE ORDINARY_ONLY_PROGRESS phase=abyss elapsed=200 mobcap={CREATURE=>79, WATER_AMBIENT=>32, AMBIENT=>22, AXOLOTLS=>5, UNDERGROUND_WATER_CREATURE=>13, MONSTER=>86, WATER_CREATURE=>11}
+WILD275_NATIVE ORDINARY_ONLY_PROGRESS phase=abyss elapsed=300 mobcap={CREATURE=>79, WATER_AMBIENT=>32, AMBIENT=>22, AXOLOTLS=>5, UNDERGROUND_WATER_CREATURE=>13, MONSTER=>85, WATER_CREATURE=>11}
+WILD275_NATIVE ORDINARY_ONLY_PROGRESS phase=abyss elapsed=400 mobcap={CREATURE=>79, WATER_AMBIENT=>32, AMBIENT=>21, AXOLOTLS=>5, UNDERGROUND_WATER_CREATURE=>13, MONSTER=>85, WATER_CREATURE=>11}
+WILD275_NATIVE SAVED_OR_PRESENT_NATIVE_CENSUS phase=abyss candidates=[abyss_stalker:966bf0c1-61b2-4cb8-986f-91aad15a03e1@BlockPos{x=302, y=39, z=-530}:spawn=NATURAL, lantern_jelly:6207fb0d-5a45-4055-ab03-8af99c63ae3d@BlockPos{x=317, y=44, z=-579}:spawn=NATURAL, lantern_jelly:aebd9bf9-38ed-4e18-8044-58767c4d4d2a@BlockPos{x=314, y=44, z=-573}:spawn=NATURAL, lantern_jelly:911e4fff-1d22-4a88-a038-7d5c6e751868@BlockPos{x=316, y=46, z=-572}:spawn=NATURAL, abyss_stalker:0a13f662-d53f-4524-9256-af3348c4b703@BlockPos{x=331, y=42, z=-604}:spawn=NATURAL, lantern_jelly:9cbd1d81-e5de-4d88-a470-170cd4824097@BlockPos{x=322, y=38, z=-579}:spawn=NATURAL, lantern_jelly:a23f5ea1-a884-4b6b-aa2f-ab7865a81974@BlockPos{x=320, y=40, z=-562}:spawn=NATURAL, abyss_stalker:a9107464-4241-49dc-8946-8460ce348a1b@BlockPos{x=324, y=45, z=-556}:spawn=NATURAL, abyss_stalker:c0a1cf12-c500-43db-8f4b-8990ac9713fd@BlockPos{x=347, y=44, z=-603}:spawn=NATURAL, lantern_jelly:ef855f74-1949-4239-96aa-537670745c89@BlockPos{x=347, y=36, z=-588}:spawn=NATURAL, lantern_jelly:64842d78-eb8d-4460-8ae9-b26073c8f122@BlockPos{x=350, y=42, z=-562}:spawn=NATURAL, lantern_jelly:e323f4d3-b1b6-4151-af03-e6fab0c63261@BlockPos{x=340, y=54, z=-559}:spawn=NATURAL, abyss_stalker:81d4925e-f710-4a37-8f73-2df8cae8b4a8@BlockPos{x=347, y=40, z=-512}:spawn=NATURAL, lantern_jelly:5c4e2824-f213-40ba-975b-1d7c292470cd@BlockPos{x=353, y=46, z=-567}:spawn=NATURAL, lantern_jelly:1c6bc446-cbaf-490a-9463-0454e4d45fd3@BlockPos{x=363, y=38, z=-551}:spawn=NATURAL, lantern_jelly:ef983d73-691f-4eff-9a0b-99e658eccb7b@BlockPos{x=367, y=47, z=-554}:spawn=NATURAL, lantern_jelly:5966bfa5-f62c-4e4e-a3aa-3239db4fe62c@BlockPos{x=361, y=56, z=-550}:spawn=NATURAL, wreck_hermit:cda9c15c-0daa-4d1d-b64a-7a7f61fa6a6b@BlockPos{x=360, y=39, z=-543}:spawn=STRUCTURE, lantern_jelly:8bf9dbeb-8958-45d8-b5bf-89eb1c439d94@BlockPos{x=376, y=39, z=-601}:spawn=NATURAL, lantern_jelly:3e414896-b27c-4df8-8d43-7a341d70bb9c@BlockPos{x=378, y=40, z=-593}:spawn=NATURAL, lantern_jelly:699d6a5e-ebda-436e-9307-255559bbe289@BlockPos{x=371, y=57, z=-595}:spawn=NATURAL, lantern_jelly:632930b2-63d0-459f-8e63-37b8f69f3672@BlockPos{x=369, y=40, z=-588}:spawn=NATURAL, lantern_jelly:acbbd2a0-b0ee-4b70-8821-16b048a5898e@BlockPos{x=369, y=39, z=-579}:spawn=NATURAL, lantern_jelly:ee53405a-af58-4a41-8869-f63b058605d3@BlockPos{x=382, y=38, z=-580}:spawn=NATURAL, lantern_jelly:b8fe54a6-67b1-4f25-83b2-7f0d7cfa7b85@BlockPos{x=381, y=51, z=-583}:spawn=NATURAL, lantern_jelly:40379b77-b5fb-4d3e-ab19-5a2e252aeff9@BlockPos{x=377, y=35, z=-572}:spawn=NATURAL, abyss_stalker:d69fde8c-96ec-47d3-8441-7d11e3f516be@BlockPos{x=384, y=42, z=-569}:spawn=NATURAL, lantern_jelly:c2850730-ce8f-4909-bc9d-255542debf94@BlockPos{x=385, y=48, z=-572}:spawn=NATURAL, abyss_stalker:4a879c39-f00a-4063-b76b-e7d901727151@BlockPos{x=385, y=48, z=-559}:spawn=NATURAL, abyss_stalker:9a502cbc-3f70-48ac-902b-dbd508065864@BlockPos{x=426, y=43, z=-583}:spawn=NATURAL] NOT_NEW_NATURAL_JOIN
+WILD275_NATIVE NATURAL_JOIN_COUNTS stage=abyss|ordinary total=30 mod=3 vanilla=27 species={minecraft:bat=2, minecraft:cod=7, minecraft:glow_squid=5, minecraft:salmon=4, minecraft:skeleton=2, minecraft:squid=3, minecraft:zombie=4, riftstrata:abyss_stalker=2, riftstrata:lantern_jelly=1}
+WILD275_NATIVE NATURAL_JOIN_COUNTS stage=corruption|ordinary total=59 mod=0 vanilla=59 species={minecraft:creeper=19, minecraft:enderman=3, minecraft:glow_squid=4, minecraft:skeleton=9, minecraft:spider=6, minecraft:witch=2, minecraft:zombie=16}
+WILD275_NATIVE NATURAL_JOIN_COUNTS stage=crimson|ordinary total=105 mod=0 vanilla=105 species={minecraft:axolotl=5, minecraft:bat=15, minecraft:creeper=21, minecraft:enderman=1, minecraft:glow_squid=7, minecraft:ocelot=1, minecraft:skeleton=19, minecraft:spider=1, minecraft:squid=2, minecraft:tropical_fish=5, minecraft:zombie=28}
+WILD275_NATIVE SUMMARY reason=phases exhausted phaseCount=3 naturalJoined={abyss_stalker=4a879c39-f00a-4063-b76b-e7d901727151, lantern_jelly=5966bfa5-f62c-4e4e-a3aa-3239db4fe62c} attackTargets=[] hit=[lantern_jelly] placementChecks={abyss_stalker=5, lantern_jelly=1} predicatePassed={abyss_stalker=2, lantern_jelly=1} finalize={abyss_stalker=2, lantern_jelly=1} joins={abyss_stalker=2, lantern_jelly=1}
+WILD275_NATIVE SUITE_STAGE_END EcoOrdinary completionSignalNotPass=true
+WILD275_NATIVE SUITE_STAGE_START AncientNative
+[18:39:41] [Server thread/INFO] [minecraft/PlayerList]: AncientResidentObserver[embedded] logged in with entity id 635 at (356.5, 30.0, -549.5)
+[18:39:41] [Server thread/INFO] [minecraft/MinecraftServer]: AncientResidentObserver (formerly known as EcoOrdinary) joined the game
+[18:39:45] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 4540ms or 90 ticks behind
+WILD275_NATIVE ANCIENT_NATIVE_COPPER loadedUuid=19996b9e-cd61-49d4-9791-b7c804d69858 fromSavedWorld=true initialPose=4 crouched=true pos=BlockPos{x=3, y=90, z=3051}
+WILD275_NATIVE ANCIENT_NATIVE_COPPER_POSE phase=4 age=10 hp=20.0 dist=3.1498573
+WILD275_NATIVE ANCIENT_NATIVE_COPPER_POSE phase=4 age=20 hp=20.0 dist=3.0
+WILD275_NATIVE ANCIENT_NATIVE_COPPER_POSE phase=1 age=40 hp=20.0 dist=3.0
+WILD275_NATIVE ANCIENT_NATIVE_COPPER_POSE phase=1 age=50 hp=20.0 dist=3.0594118
+WILD275_NATIVE ANCIENT_NATIVE_COPPER_CHASE actualWarning=true actualChase=true hp=20.0->20.0 maxDistance=0.0 home=BlockPos{x=3, y=90, z=3051}
+WILD275_NATIVE ANCIENT_NATIVE_COPPER_RETURN asleepAgain=true displacementFromHome=0.12207737061387869 actualUuid=19996b9e-cd61-49d4-9791-b7c804d69858
+WILD275_NATIVE ANCIENT_NATIVE_RUIN loadedUuid=2736bb69-c6ae-4d3b-b3a8-1224d1603b9e fromSavedWorld=true moss=Block{minecraft:moss_block}
+WILD275_NATIVE ANCIENT_NATIVE_RUIN_FORAGE actualForage=false canPickUpLoot=false mossUnchanged=true
+WILD275_NATIVE ANCIENT_NATIVE_RUIN_FLEE actualFlee=true displacement=4.335610699330839 playerDropRetained=true alive=true
+WILD275_NATIVE ANCIENT_NATIVE_END natural residents checked with actual movement and item drop
+WILD275_NATIVE SUITE_STAGE_END AncientNative completionSignalNotPass=true
+WILD275_NATIVE SUITE_STAGE_START FarOrdinary
+[18:40:11] [Server thread/INFO] [minecraft/PlayerList]: FarOrdinary[embedded] logged in with entity id 782 at (19.5, 90.0, 3057.5)
+[18:40:11] [Server thread/INFO] [minecraft/MinecraftServer]: FarOrdinary (formerly known as AncientResidentObserver) joined the game
+WILD275_NATIVE START seed=12001 dayTime=18000 moon=0 spawn=true difficulty=NORMAL window=2000
+WILD275_NATIVE PLAYER_CHUNK_MOVE pos=BlockPos{x=186, y=77, z=-85} chunk=[11, -6] entityTicks=true loaded=1156
+WILD275_NATIVE PHASE phase=starlit anchor=BlockPos{x=186, y=77, z=-85} biome=far_rift_starlit_woods sky=true isVillage=false moon=0 startedTick=8177 wanted=[crystal_butterfly, star_deer, rift_hound]
+WILD275_NATIVE READY_NATIVE_NIGHT phase=starlit full=true entityTick=true spawnableChunks=289 pos=BlockPos{x=186, y=77, z=-85} villagers=0 village=false skyDarken=6 loaded=1850
+[18:40:14] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 2408ms or 48 ticks behind
+WILD275_NATIVE FINALIZE type=rift_hound uuid=a5f4891f-306b-4fc4-b3a9-75b815c3787b position=BlockPos{x=227, y=75, z=-116} tick=8181 spawnReason=NATURAL biome=far_rift_starlit_woods
+WILD275_NATIVE JOIN_EVENT type=rift_hound uuid=a5f4891f-306b-4fc4-b3a9-75b815c3787b actualSpawnType=NATURAL naturalFinalize=true accelerated=false
+WILD275_NATIVE FARRIFT_OBSERVED_LIVE type=rift_hound sameUUID=a5f4891f-306b-4fc4-b3a9-75b815c3787b actualWorld=true noBehaviorClaim=true
+WILD275_NATIVE JOIN type=rift_hound uuid=a5f4891f-306b-4fc4-b3a9-75b815c3787b pos=BlockPos{x=227, y=75, z=-116} biome=far_rift_starlit_woods natural=NATURAL first=true eventTag=false loadedFromDisk=false actualLevelLookup=true tick=8181 phase=starlit
+WILD275_NATIVE FINALIZE type=crystal_butterfly uuid=de822517-d982-4f83-8035-f10b9295c16a position=BlockPos{x=211, y=75, z=-97} tick=8182 spawnReason=NATURAL biome=far_rift_starlit_woods
+WILD275_NATIVE JOIN_EVENT type=crystal_butterfly uuid=de822517-d982-4f83-8035-f10b9295c16a actualSpawnType=NATURAL naturalFinalize=true accelerated=false
+WILD275_NATIVE FARRIFT_OBSERVED_LIVE type=crystal_butterfly sameUUID=de822517-d982-4f83-8035-f10b9295c16a actualWorld=true noBehaviorClaim=true
+WILD275_NATIVE JOIN type=crystal_butterfly uuid=de822517-d982-4f83-8035-f10b9295c16a pos=BlockPos{x=211, y=75, z=-97} biome=far_rift_starlit_woods natural=NATURAL first=true eventTag=false loadedFromDisk=false actualLevelLookup=true tick=8182 phase=starlit
+WILD275_NATIVE FINALIZE type=crystal_butterfly uuid=909d086d-5602-4106-82e1-d3f1b7739021 position=BlockPos{x=186, y=71, z=-55} tick=8194 spawnReason=NATURAL biome=far_rift_starlit_woods
+WILD275_NATIVE JOIN_EVENT type=crystal_butterfly uuid=909d086d-5602-4106-82e1-d3f1b7739021 actualSpawnType=NATURAL naturalFinalize=true accelerated=false
+WILD275_NATIVE FINALIZE type=crystal_butterfly uuid=8e62ba65-2f00-4858-a504-2c42363890df position=BlockPos{x=186, y=71, z=-51} tick=8194 spawnReason=NATURAL biome=far_rift_starlit_woods
+WILD275_NATIVE JOIN_EVENT type=crystal_butterfly uuid=8e62ba65-2f00-4858-a504-2c42363890df actualSpawnType=NATURAL naturalFinalize=true accelerated=false
+WILD275_NATIVE FARRIFT_OBSERVED_LIVE type=crystal_butterfly sameUUID=909d086d-5602-4106-82e1-d3f1b7739021 actualWorld=true noBehaviorClaim=true
+WILD275_NATIVE JOIN type=crystal_butterfly uuid=909d086d-5602-4106-82e1-d3f1b7739021 pos=BlockPos{x=186, y=71, z=-55} biome=far_rift_starlit_woods natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=8194 phase=starlit
+WILD275_NATIVE FARRIFT_OBSERVED_LIVE type=crystal_butterfly sameUUID=8e62ba65-2f00-4858-a504-2c42363890df actualWorld=true noBehaviorClaim=true
+WILD275_NATIVE JOIN type=crystal_butterfly uuid=8e62ba65-2f00-4858-a504-2c42363890df pos=BlockPos{x=186, y=71, z=-51} biome=far_rift_starlit_woods natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=8194 phase=starlit
+WILD275_NATIVE FINALIZE type=crystal_butterfly uuid=a09cc3ae-39fc-4ce9-aa3b-a87c584ff829 position=BlockPos{x=184, y=70, z=-48} tick=8195 spawnReason=NATURAL biome=far_rift_starlit_woods
+WILD275_NATIVE JOIN_EVENT type=crystal_butterfly uuid=a09cc3ae-39fc-4ce9-aa3b-a87c584ff829 actualSpawnType=NATURAL naturalFinalize=true accelerated=false
+WILD275_NATIVE FARRIFT_OBSERVED_LIVE type=crystal_butterfly sameUUID=a09cc3ae-39fc-4ce9-aa3b-a87c584ff829 actualWorld=true noBehaviorClaim=true
+WILD275_NATIVE JOIN type=crystal_butterfly uuid=a09cc3ae-39fc-4ce9-aa3b-a87c584ff829 pos=BlockPos{x=184, y=70, z=-48} biome=far_rift_starlit_woods natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=8195 phase=starlit
+WILD275_NATIVE FINALIZE type=crystal_butterfly uuid=efdf01de-6068-4379-a6c7-19944c25b8a9 position=BlockPos{x=204, y=75, z=-34} tick=8198 spawnReason=NATURAL biome=far_rift_shattered_court
+WILD275_NATIVE JOIN_EVENT type=crystal_butterfly uuid=efdf01de-6068-4379-a6c7-19944c25b8a9 actualSpawnType=NATURAL naturalFinalize=true accelerated=false
+WILD275_NATIVE FARRIFT_OBSERVED_LIVE type=crystal_butterfly sameUUID=efdf01de-6068-4379-a6c7-19944c25b8a9 actualWorld=true noBehaviorClaim=true
+WILD275_NATIVE JOIN type=crystal_butterfly uuid=efdf01de-6068-4379-a6c7-19944c25b8a9 pos=BlockPos{x=204, y=75, z=-34} biome=far_rift_shattered_court natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=8198 phase=starlit
+WILD275_NATIVE FINALIZE type=crystal_butterfly uuid=9ca07c47-fe81-441c-a3ae-e606a22965d3 position=BlockPos{x=197, y=75, z=-40} tick=8204 spawnReason=NATURAL biome=far_rift_shattered_court
+WILD275_NATIVE JOIN_EVENT type=crystal_butterfly uuid=9ca07c47-fe81-441c-a3ae-e606a22965d3 actualSpawnType=NATURAL naturalFinalize=true accelerated=false
+WILD275_NATIVE FINALIZE type=crystal_butterfly uuid=3a8e3a1c-7349-46e5-92b6-7612aa0e3230 position=BlockPos{x=196, y=75, z=-38} tick=8204 spawnReason=NATURAL biome=far_rift_shattered_court
+WILD275_NATIVE JOIN_EVENT type=crystal_butterfly uuid=3a8e3a1c-7349-46e5-92b6-7612aa0e3230 actualSpawnType=NATURAL naturalFinalize=true accelerated=false
+WILD275_NATIVE FINALIZE type=crystal_butterfly uuid=065f10fe-3233-4f2e-b57d-2e2181820a0a position=BlockPos{x=195, y=75, z=-41} tick=8204 spawnReason=NATURAL biome=far_rift_shattered_court
+WILD275_NATIVE JOIN_EVENT type=crystal_butterfly uuid=065f10fe-3233-4f2e-b57d-2e2181820a0a actualSpawnType=NATURAL naturalFinalize=true accelerated=false
+WILD275_NATIVE FARRIFT_OBSERVED_LIVE type=crystal_butterfly sameUUID=9ca07c47-fe81-441c-a3ae-e606a22965d3 actualWorld=true noBehaviorClaim=true
+WILD275_NATIVE JOIN type=crystal_butterfly uuid=9ca07c47-fe81-441c-a3ae-e606a22965d3 pos=BlockPos{x=197, y=75, z=-40} biome=far_rift_shattered_court natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=8204 phase=starlit
+WILD275_NATIVE FARRIFT_OBSERVED_LIVE type=crystal_butterfly sameUUID=3a8e3a1c-7349-46e5-92b6-7612aa0e3230 actualWorld=true noBehaviorClaim=true
+WILD275_NATIVE JOIN type=crystal_butterfly uuid=3a8e3a1c-7349-46e5-92b6-7612aa0e3230 pos=BlockPos{x=196, y=75, z=-38} biome=far_rift_shattered_court natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=8204 phase=starlit
+WILD275_NATIVE FARRIFT_OBSERVED_LIVE type=crystal_butterfly sameUUID=065f10fe-3233-4f2e-b57d-2e2181820a0a actualWorld=true noBehaviorClaim=true
+WILD275_NATIVE JOIN type=crystal_butterfly uuid=065f10fe-3233-4f2e-b57d-2e2181820a0a pos=BlockPos{x=195, y=75, z=-41} biome=far_rift_shattered_court natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=8204 phase=starlit
+WILD275_NATIVE FINALIZE type=crystal_butterfly uuid=aaf48b0d-5e86-4779-b39e-9422a446b68d position=BlockPos{x=232, y=73, z=-127} tick=8207 spawnReason=NATURAL biome=far_rift_starlit_woods
+WILD275_NATIVE JOIN_EVENT type=crystal_butterfly uuid=aaf48b0d-5e86-4779-b39e-9422a446b68d actualSpawnType=NATURAL naturalFinalize=true accelerated=false
+WILD275_NATIVE FARRIFT_OBSERVED_LIVE type=crystal_butterfly sameUUID=aaf48b0d-5e86-4779-b39e-9422a446b68d actualWorld=true noBehaviorClaim=true
+WILD275_NATIVE JOIN type=crystal_butterfly uuid=aaf48b0d-5e86-4779-b39e-9422a446b68d pos=BlockPos{x=232, y=73, z=-127} biome=far_rift_starlit_woods natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=8207 phase=starlit
+WILD275_NATIVE FINALIZE type=crystal_butterfly uuid=d053b22d-ca94-49a8-8844-cc3b2641a7f9 position=BlockPos{x=200, y=75, z=-55} tick=8210 spawnReason=NATURAL biome=far_rift_starlit_woods
+WILD275_NATIVE JOIN_EVENT type=crystal_butterfly uuid=d053b22d-ca94-49a8-8844-cc3b2641a7f9 actualSpawnType=NATURAL naturalFinalize=true accelerated=false
+WILD275_NATIVE FARRIFT_OBSERVED_LIVE type=crystal_butterfly sameUUID=d053b22d-ca94-49a8-8844-cc3b2641a7f9 actualWorld=true noBehaviorClaim=true
+WILD275_NATIVE JOIN type=crystal_butterfly uuid=d053b22d-ca94-49a8-8844-cc3b2641a7f9 pos=BlockPos{x=200, y=75, z=-55} biome=far_rift_starlit_woods natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=8210 phase=starlit
+WILD275_NATIVE FINALIZE type=crystal_butterfly uuid=69e497fe-318f-4b4c-886b-e75e52cfedd1 position=BlockPos{x=233, y=74, z=-110} tick=8220 spawnReason=NATURAL biome=far_rift_starlit_woods
+WILD275_NATIVE JOIN_EVENT type=crystal_butterfly uuid=69e497fe-318f-4b4c-886b-e75e52cfedd1 actualSpawnType=NATURAL naturalFinalize=true accelerated=false
+WILD275_NATIVE FINALIZE type=crystal_butterfly uuid=5ee0b1e3-be3e-4160-94e8-e155c4f02c80 position=BlockPos{x=235, y=74, z=-110} tick=8220 spawnReason=NATURAL biome=far_rift_starlit_woods
+WILD275_NATIVE JOIN_EVENT type=crystal_butterfly uuid=5ee0b1e3-be3e-4160-94e8-e155c4f02c80 actualSpawnType=NATURAL naturalFinalize=true accelerated=false
+WILD275_NATIVE FARRIFT_OBSERVED_LIVE type=crystal_butterfly sameUUID=69e497fe-318f-4b4c-886b-e75e52cfedd1 actualWorld=true noBehaviorClaim=true
+WILD275_NATIVE JOIN type=crystal_butterfly uuid=69e497fe-318f-4b4c-886b-e75e52cfedd1 pos=BlockPos{x=233, y=74, z=-110} biome=far_rift_starlit_woods natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=8220 phase=starlit
+WILD275_NATIVE FARRIFT_OBSERVED_LIVE type=crystal_butterfly sameUUID=5ee0b1e3-be3e-4160-94e8-e155c4f02c80 actualWorld=true noBehaviorClaim=true
+WILD275_NATIVE JOIN type=crystal_butterfly uuid=5ee0b1e3-be3e-4160-94e8-e155c4f02c80 pos=BlockPos{x=235, y=74, z=-110} biome=far_rift_starlit_woods natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=8220 phase=starlit
+WILD275_NATIVE FINALIZE type=rift_hound uuid=2f76c7bd-71ce-4dd4-b5dd-e3c69631d2a0 position=BlockPos{x=217, y=73, z=-105} tick=8224 spawnReason=NATURAL biome=far_rift_starlit_woods
+WILD275_NATIVE JOIN_EVENT type=rift_hound uuid=2f76c7bd-71ce-4dd4-b5dd-e3c69631d2a0 actualSpawnType=NATURAL naturalFinalize=true accelerated=false
+WILD275_NATIVE FINALIZE type=rift_hound uuid=53172cd1-8353-47c3-90f9-98d88ed573a8 position=BlockPos{x=217, y=73, z=-107} tick=8224 spawnReason=NATURAL biome=far_rift_starlit_woods
+WILD275_NATIVE JOIN_EVENT type=rift_hound uuid=53172cd1-8353-47c3-90f9-98d88ed573a8 actualSpawnType=NATURAL naturalFinalize=true accelerated=false
+WILD275_NATIVE FINALIZE type=rift_hound uuid=ef5e0be7-f49e-40be-9c14-50d95d051182 position=BlockPos{x=219, y=73, z=-102} tick=8224 spawnReason=NATURAL biome=far_rift_starlit_woods
+WILD275_NATIVE JOIN_EVENT type=rift_hound uuid=ef5e0be7-f49e-40be-9c14-50d95d051182 actualSpawnType=NATURAL naturalFinalize=true accelerated=false
+WILD275_NATIVE FARRIFT_OBSERVED_LIVE type=rift_hound sameUUID=2f76c7bd-71ce-4dd4-b5dd-e3c69631d2a0 actualWorld=true noBehaviorClaim=true
+WILD275_NATIVE JOIN type=rift_hound uuid=2f76c7bd-71ce-4dd4-b5dd-e3c69631d2a0 pos=BlockPos{x=217, y=73, z=-105} biome=far_rift_starlit_woods natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=8224 phase=starlit
+WILD275_NATIVE FARRIFT_OBSERVED_LIVE type=rift_hound sameUUID=53172cd1-8353-47c3-90f9-98d88ed573a8 actualWorld=true noBehaviorClaim=true
+WILD275_NATIVE JOIN type=rift_hound uuid=53172cd1-8353-47c3-90f9-98d88ed573a8 pos=BlockPos{x=217, y=73, z=-107} biome=far_rift_starlit_woods natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=8224 phase=starlit
+WILD275_NATIVE FARRIFT_OBSERVED_LIVE type=rift_hound sameUUID=ef5e0be7-f49e-40be-9c14-50d95d051182 actualWorld=true noBehaviorClaim=true
+WILD275_NATIVE JOIN type=rift_hound uuid=ef5e0be7-f49e-40be-9c14-50d95d051182 pos=BlockPos{x=219, y=73, z=-102} biome=far_rift_starlit_woods natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=8224 phase=starlit
+WILD275_NATIVE FINALIZE type=crystal_butterfly uuid=115e6d8d-23f9-4173-acd6-29ac3f1d7207 position=BlockPos{x=189, y=72, z=-57} tick=8226 spawnReason=NATURAL biome=far_rift_starlit_woods
+WILD275_NATIVE JOIN_EVENT type=crystal_butterfly uuid=115e6d8d-23f9-4173-acd6-29ac3f1d7207 actualSpawnType=NATURAL naturalFinalize=true accelerated=false
+WILD275_NATIVE FARRIFT_OBSERVED_LIVE type=crystal_butterfly sameUUID=115e6d8d-23f9-4173-acd6-29ac3f1d7207 actualWorld=true noBehaviorClaim=true
+WILD275_NATIVE JOIN type=crystal_butterfly uuid=115e6d8d-23f9-4173-acd6-29ac3f1d7207 pos=BlockPos{x=189, y=72, z=-57} biome=far_rift_starlit_woods natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=8226 phase=starlit
+WILD275_NATIVE FINALIZE type=lost_sentinel uuid=f37c0670-5662-43ef-b562-f0df8042fcb6 position=BlockPos{x=195, y=74, z=-35} tick=8228 spawnReason=NATURAL biome=far_rift_shattered_court
+WILD275_NATIVE JOIN_EVENT type=lost_sentinel uuid=f37c0670-5662-43ef-b562-f0df8042fcb6 actualSpawnType=NATURAL naturalFinalize=true accelerated=false
+WILD275_NATIVE FINALIZE type=lost_sentinel uuid=c1d20cf9-9e33-4bb9-90ee-5d74e75e40c5 position=BlockPos{x=202, y=74, z=-33} tick=8228 spawnReason=NATURAL biome=far_rift_shattered_court
+WILD275_NATIVE JOIN_EVENT type=lost_sentinel uuid=c1d20cf9-9e33-4bb9-90ee-5d74e75e40c5 actualSpawnType=NATURAL naturalFinalize=true accelerated=false
+WILD275_NATIVE FARRIFT_OBSERVED_LIVE type=lost_sentinel sameUUID=f37c0670-5662-43ef-b562-f0df8042fcb6 actualWorld=true noBehaviorClaim=true
+WILD275_NATIVE JOIN type=lost_sentinel uuid=f37c0670-5662-43ef-b562-f0df8042fcb6 pos=BlockPos{x=195, y=74, z=-35} biome=far_rift_shattered_court natural=NATURAL first=true eventTag=false loadedFromDisk=false actualLevelLookup=true tick=8228 phase=starlit
+WILD275_NATIVE FARRIFT_OBSERVED_LIVE type=lost_sentinel sameUUID=c1d20cf9-9e33-4bb9-90ee-5d74e75e40c5 actualWorld=true noBehaviorClaim=true
+WILD275_NATIVE JOIN type=lost_sentinel uuid=c1d20cf9-9e33-4bb9-90ee-5d74e75e40c5 pos=BlockPos{x=202, y=74, z=-33} biome=far_rift_shattered_court natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=8228 phase=starlit
+WILD275_NATIVE FINALIZE type=court_guard uuid=ced9d601-5191-45d0-892c-d5a46b6ef714 position=BlockPos{x=196, y=75, z=-38} tick=8234 spawnReason=NATURAL biome=far_rift_shattered_court
+WILD275_NATIVE JOIN_EVENT type=court_guard uuid=ced9d601-5191-45d0-892c-d5a46b6ef714 actualSpawnType=NATURAL naturalFinalize=true accelerated=false
+WILD275_NATIVE FINALIZE type=court_guard uuid=b2a3e3bd-c8b4-4b41-8afd-2980ec2486ba position=BlockPos{x=199, y=75, z=-37} tick=8234 spawnReason=NATURAL biome=far_rift_shattered_court
+WILD275_NATIVE JOIN_EVENT type=court_guard uuid=b2a3e3bd-c8b4-4b41-8afd-2980ec2486ba actualSpawnType=NATURAL naturalFinalize=true accelerated=false
+WILD275_NATIVE FINALIZE type=lost_sentinel uuid=fbc2416d-7ffe-4bd4-ab6e-4a6663e82cb5 position=BlockPos{x=194, y=75, z=-37} tick=8234 spawnReason=NATURAL biome=far_rift_shattered_court
+WILD275_NATIVE JOIN_EVENT type=lost_sentinel uuid=fbc2416d-7ffe-4bd4-ab6e-4a6663e82cb5 actualSpawnType=NATURAL naturalFinalize=true accelerated=false
+WILD275_NATIVE FARRIFT_OBSERVED_LIVE type=court_guard sameUUID=ced9d601-5191-45d0-892c-d5a46b6ef714 actualWorld=true noBehaviorClaim=true
+WILD275_NATIVE JOIN type=court_guard uuid=ced9d601-5191-45d0-892c-d5a46b6ef714 pos=BlockPos{x=196, y=75, z=-38} biome=far_rift_shattered_court natural=NATURAL first=true eventTag=false loadedFromDisk=false actualLevelLookup=true tick=8234 phase=starlit
+WILD275_NATIVE FARRIFT_OBSERVED_LIVE type=court_guard sameUUID=b2a3e3bd-c8b4-4b41-8afd-2980ec2486ba actualWorld=true noBehaviorClaim=true
+WILD275_NATIVE JOIN type=court_guard uuid=b2a3e3bd-c8b4-4b41-8afd-2980ec2486ba pos=BlockPos{x=199, y=75, z=-37} biome=far_rift_shattered_court natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=8234 phase=starlit
+WILD275_NATIVE FARRIFT_OBSERVED_LIVE type=lost_sentinel sameUUID=fbc2416d-7ffe-4bd4-ab6e-4a6663e82cb5 actualWorld=true noBehaviorClaim=true
+WILD275_NATIVE JOIN type=lost_sentinel uuid=fbc2416d-7ffe-4bd4-ab6e-4a6663e82cb5 pos=BlockPos{x=194, y=75, z=-37} biome=far_rift_shattered_court natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=8234 phase=starlit
+WILD275_NATIVE FINALIZE type=rift_hound uuid=2c5d7538-e45a-402c-9248-976998633c92 position=BlockPos{x=218, y=71, z=-93} tick=8238 spawnReason=NATURAL biome=far_rift_starlit_woods
+WILD275_NATIVE JOIN_EVENT type=rift_hound uuid=2c5d7538-e45a-402c-9248-976998633c92 actualSpawnType=NATURAL naturalFinalize=true accelerated=false
+WILD275_NATIVE FARRIFT_OBSERVED_LIVE type=rift_hound sameUUID=2c5d7538-e45a-402c-9248-976998633c92 actualWorld=true noBehaviorClaim=true
+WILD275_NATIVE JOIN type=rift_hound uuid=2c5d7538-e45a-402c-9248-976998633c92 pos=BlockPos{x=218, y=71, z=-93} biome=far_rift_starlit_woods natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=8238 phase=starlit
+WILD275_NATIVE FINALIZE type=rift_hound uuid=f40fbd3c-51f4-4a62-888a-d83800ef5d90 position=BlockPos{x=184, y=73, z=-41} tick=8242 spawnReason=NATURAL biome=far_rift_starlit_woods
+WILD275_NATIVE JOIN_EVENT type=rift_hound uuid=f40fbd3c-51f4-4a62-888a-d83800ef5d90 actualSpawnType=NATURAL naturalFinalize=true accelerated=false
+WILD275_NATIVE FARRIFT_OBSERVED_LIVE type=rift_hound sameUUID=f40fbd3c-51f4-4a62-888a-d83800ef5d90 actualWorld=true noBehaviorClaim=true
+WILD275_NATIVE JOIN type=rift_hound uuid=f40fbd3c-51f4-4a62-888a-d83800ef5d90 pos=BlockPos{x=184, y=73, z=-41} biome=far_rift_starlit_woods natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=8242 phase=starlit
+WILD275_NATIVE FINALIZE type=crystal_butterfly uuid=4c80d6e0-9bdd-43a8-9c30-277caa5e73ef position=BlockPos{x=196, y=73, z=-58} tick=8250 spawnReason=NATURAL biome=far_rift_starlit_woods
+WILD275_NATIVE JOIN_EVENT type=crystal_butterfly uuid=4c80d6e0-9bdd-43a8-9c30-277caa5e73ef actualSpawnType=NATURAL naturalFinalize=true accelerated=false
+WILD275_NATIVE FINALIZE type=crystal_butterfly uuid=1741f83f-9bb1-4fe2-8fff-4a8a5cf94e87 position=BlockPos{x=194, y=73, z=-61} tick=8250 spawnReason=NATURAL biome=far_rift_starlit_woods
+WILD275_NATIVE JOIN_EVENT type=crystal_butterfly uuid=1741f83f-9bb1-4fe2-8fff-4a8a5cf94e87 actualSpawnType=NATURAL naturalFinalize=true accelerated=false
+WILD275_NATIVE FARRIFT_OBSERVED_LIVE type=crystal_butterfly sameUUID=4c80d6e0-9bdd-43a8-9c30-277caa5e73ef actualWorld=true noBehaviorClaim=true
+WILD275_NATIVE JOIN type=crystal_butterfly uuid=4c80d6e0-9bdd-43a8-9c30-277caa5e73ef pos=BlockPos{x=196, y=73, z=-58} biome=far_rift_starlit_woods natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=8250 phase=starlit
+WILD275_NATIVE FARRIFT_OBSERVED_LIVE type=crystal_butterfly sameUUID=1741f83f-9bb1-4fe2-8fff-4a8a5cf94e87 actualWorld=true noBehaviorClaim=true
+WILD275_NATIVE JOIN type=crystal_butterfly uuid=1741f83f-9bb1-4fe2-8fff-4a8a5cf94e87 pos=BlockPos{x=194, y=73, z=-61} biome=far_rift_starlit_woods natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=8250 phase=starlit
+WILD275_NATIVE FINALIZE type=rift_hound uuid=0f300b6d-827e-4a39-8f76-056164644805 position=BlockPos{x=208, y=73, z=-109} tick=8258 spawnReason=NATURAL biome=far_rift_starlit_woods
+WILD275_NATIVE JOIN_EVENT type=rift_hound uuid=0f300b6d-827e-4a39-8f76-056164644805 actualSpawnType=NATURAL naturalFinalize=true accelerated=false
+WILD275_NATIVE FARRIFT_OBSERVED_LIVE type=rift_hound sameUUID=0f300b6d-827e-4a39-8f76-056164644805 actualWorld=true noBehaviorClaim=true
+WILD275_NATIVE JOIN type=rift_hound uuid=0f300b6d-827e-4a39-8f76-056164644805 pos=BlockPos{x=208, y=73, z=-109} biome=far_rift_starlit_woods natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=8258 phase=starlit
+WILD275_NATIVE FARRIFT_PURE_ORDINARY phase=starlit elapsed=100 actualNative=[rift_hound, crystal_butterfly, lost_sentinel, court_guard] placement={court_guard=2, crystal_butterfly=15, lost_sentinel=3, rift_hound=15}
+WILD275_NATIVE FINALIZE type=rift_hound uuid=4515e23e-5afa-4571-a1dc-ba4ebb403a06 position=BlockPos{x=206, y=77, z=-42} tick=8282 spawnReason=NATURAL biome=far_rift_starlit_woods
+WILD275_NATIVE JOIN_EVENT type=rift_hound uuid=4515e23e-5afa-4571-a1dc-ba4ebb403a06 actualSpawnType=NATURAL naturalFinalize=true accelerated=false
+WILD275_NATIVE FARRIFT_OBSERVED_LIVE type=rift_hound sameUUID=4515e23e-5afa-4571-a1dc-ba4ebb403a06 actualWorld=true noBehaviorClaim=true
+WILD275_NATIVE JOIN type=rift_hound uuid=4515e23e-5afa-4571-a1dc-ba4ebb403a06 pos=BlockPos{x=206, y=77, z=-42} biome=far_rift_starlit_woods natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=8282 phase=starlit
+WILD275_NATIVE FINALIZE type=rift_hound uuid=09cd373a-33eb-449a-a023-cb2d9f90e660 position=BlockPos{x=203, y=75, z=-139} tick=8304 spawnReason=NATURAL biome=far_rift_starlit_woods
+WILD275_NATIVE JOIN_EVENT type=rift_hound uuid=09cd373a-33eb-449a-a023-cb2d9f90e660 actualSpawnType=NATURAL naturalFinalize=true accelerated=false
+WILD275_NATIVE FINALIZE type=rift_hound uuid=5e353e58-bed3-4705-a561-06c6328aefae position=BlockPos{x=201, y=75, z=-139} tick=8304 spawnReason=NATURAL biome=far_rift_starlit_woods
+WILD275_NATIVE JOIN_EVENT type=rift_hound uuid=5e353e58-bed3-4705-a561-06c6328aefae actualSpawnType=NATURAL naturalFinalize=true accelerated=false
+WILD275_NATIVE FARRIFT_OBSERVED_LIVE type=rift_hound sameUUID=09cd373a-33eb-449a-a023-cb2d9f90e660 actualWorld=true noBehaviorClaim=true
+WILD275_NATIVE JOIN type=rift_hound uuid=09cd373a-33eb-449a-a023-cb2d9f90e660 pos=BlockPos{x=203, y=75, z=-139} biome=far_rift_starlit_woods natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=8304 phase=starlit
+WILD275_NATIVE FARRIFT_OBSERVED_LIVE type=rift_hound sameUUID=5e353e58-bed3-4705-a561-06c6328aefae actualWorld=true noBehaviorClaim=true
+WILD275_NATIVE JOIN type=rift_hound uuid=5e353e58-bed3-4705-a561-06c6328aefae pos=BlockPos{x=201, y=75, z=-139} biome=far_rift_starlit_woods natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=8304 phase=starlit
+WILD275_NATIVE FINALIZE type=rift_hound uuid=176a2523-f122-41fe-8dfe-138c943d616a position=BlockPos{x=234, y=75, z=-122} tick=8310 spawnReason=NATURAL biome=far_rift_starlit_woods
+WILD275_NATIVE JOIN_EVENT type=rift_hound uuid=176a2523-f122-41fe-8dfe-138c943d616a actualSpawnType=NATURAL naturalFinalize=true accelerated=false
+WILD275_NATIVE FINALIZE type=rift_hound uuid=0e8adb43-8086-4dc1-ba1b-37e9a27226c2 position=BlockPos{x=236, y=75, z=-123} tick=8310 spawnReason=NATURAL biome=far_rift_starlit_woods
+WILD275_NATIVE JOIN_EVENT type=rift_hound uuid=0e8adb43-8086-4dc1-ba1b-37e9a27226c2 actualSpawnType=NATURAL naturalFinalize=true accelerated=false
+WILD275_NATIVE FINALIZE type=rift_hound uuid=e05caa3e-4697-4ca7-943b-f40b917fe9ff position=BlockPos{x=238, y=75, z=-121} tick=8310 spawnReason=NATURAL biome=far_rift_starlit_woods
+WILD275_NATIVE JOIN_EVENT type=rift_hound uuid=e05caa3e-4697-4ca7-943b-f40b917fe9ff actualSpawnType=NATURAL naturalFinalize=true accelerated=false
+WILD275_NATIVE FINALIZE type=rift_hound uuid=5060e1c7-97c1-4f67-b8c9-5bffdb4988cf position=BlockPos{x=236, y=75, z=-121} tick=8310 spawnReason=NATURAL biome=far_rift_starlit_woods
+WILD275_NATIVE JOIN_EVENT type=rift_hound uuid=5060e1c7-97c1-4f67-b8c9-5bffdb4988cf actualSpawnType=NATURAL naturalFinalize=true accelerated=false
+WILD275_NATIVE FARRIFT_OBSERVED_LIVE type=rift_hound sameUUID=176a2523-f122-41fe-8dfe-138c943d616a actualWorld=true noBehaviorClaim=true
+WILD275_NATIVE JOIN type=rift_hound uuid=176a2523-f122-41fe-8dfe-138c943d616a pos=BlockPos{x=234, y=75, z=-122} biome=far_rift_starlit_woods natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=8310 phase=starlit
+WILD275_NATIVE FARRIFT_OBSERVED_LIVE type=rift_hound sameUUID=0e8adb43-8086-4dc1-ba1b-37e9a27226c2 actualWorld=true noBehaviorClaim=true
+WILD275_NATIVE JOIN type=rift_hound uuid=0e8adb43-8086-4dc1-ba1b-37e9a27226c2 pos=BlockPos{x=236, y=75, z=-123} biome=far_rift_starlit_woods natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=8310 phase=starlit
+WILD275_NATIVE FARRIFT_OBSERVED_LIVE type=rift_hound sameUUID=e05caa3e-4697-4ca7-943b-f40b917fe9ff actualWorld=true noBehaviorClaim=true
+WILD275_NATIVE JOIN type=rift_hound uuid=e05caa3e-4697-4ca7-943b-f40b917fe9ff pos=BlockPos{x=238, y=75, z=-121} biome=far_rift_starlit_woods natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=8310 phase=starlit
+WILD275_NATIVE FARRIFT_OBSERVED_LIVE type=rift_hound sameUUID=5060e1c7-97c1-4f67-b8c9-5bffdb4988cf actualWorld=true noBehaviorClaim=true
+WILD275_NATIVE JOIN type=rift_hound uuid=5060e1c7-97c1-4f67-b8c9-5bffdb4988cf pos=BlockPos{x=236, y=75, z=-121} biome=far_rift_starlit_woods natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=8310 phase=starlit
+WILD275_NATIVE FINALIZE type=rift_hound uuid=b7513fff-a18e-438a-928a-b88c3ba458de position=BlockPos{x=217, y=73, z=-111} tick=8315 spawnReason=NATURAL biome=far_rift_starlit_woods
+WILD275_NATIVE JOIN_EVENT type=rift_hound uuid=b7513fff-a18e-438a-928a-b88c3ba458de actualSpawnType=NATURAL naturalFinalize=true accelerated=false
+WILD275_NATIVE FARRIFT_OBSERVED_LIVE type=rift_hound sameUUID=b7513fff-a18e-438a-928a-b88c3ba458de actualWorld=true noBehaviorClaim=true
+WILD275_NATIVE JOIN type=rift_hound uuid=b7513fff-a18e-438a-928a-b88c3ba458de pos=BlockPos{x=217, y=73, z=-111} biome=far_rift_starlit_woods natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=8315 phase=starlit
+WILD275_NATIVE FINALIZE type=lost_sentinel uuid=45b52bbb-3c6e-4948-b0a0-2f9dbb7e9d65 position=BlockPos{x=196, y=74, z=-33} tick=8318 spawnReason=NATURAL biome=far_rift_shattered_court
+WILD275_NATIVE JOIN_EVENT type=lost_sentinel uuid=45b52bbb-3c6e-4948-b0a0-2f9dbb7e9d65 actualSpawnType=NATURAL naturalFinalize=true accelerated=false
+WILD275_NATIVE FINALIZE type=lost_sentinel uuid=b78508f6-eba3-451e-a1da-0457858d2d3f position=BlockPos{x=189, y=74, z=-36} tick=8318 spawnReason=NATURAL biome=far_rift_shattered_court
+WILD275_NATIVE JOIN_EVENT type=lost_sentinel uuid=b78508f6-eba3-451e-a1da-0457858d2d3f actualSpawnType=NATURAL naturalFinalize=true accelerated=false
+WILD275_NATIVE FARRIFT_OBSERVED_LIVE type=lost_sentinel sameUUID=45b52bbb-3c6e-4948-b0a0-2f9dbb7e9d65 actualWorld=true noBehaviorClaim=true
+WILD275_NATIVE JOIN type=lost_sentinel uuid=45b52bbb-3c6e-4948-b0a0-2f9dbb7e9d65 pos=BlockPos{x=196, y=74, z=-33} biome=far_rift_shattered_court natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=8318 phase=starlit
+WILD275_NATIVE FARRIFT_OBSERVED_LIVE type=lost_sentinel sameUUID=b78508f6-eba3-451e-a1da-0457858d2d3f actualWorld=true noBehaviorClaim=true
+WILD275_NATIVE JOIN type=lost_sentinel uuid=b78508f6-eba3-451e-a1da-0457858d2d3f pos=BlockPos{x=189, y=74, z=-36} biome=far_rift_shattered_court natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=8318 phase=starlit
+WILD275_NATIVE FINALIZE type=rift_hound uuid=abb62d61-b9bf-4631-9b2d-6d0087b015dc position=BlockPos{x=219, y=73, z=-140} tick=8319 spawnReason=NATURAL biome=far_rift_starlit_woods
+WILD275_NATIVE JOIN_EVENT type=rift_hound uuid=abb62d61-b9bf-4631-9b2d-6d0087b015dc actualSpawnType=NATURAL naturalFinalize=true accelerated=false
+WILD275_NATIVE FINALIZE type=rift_hound uuid=bf1fd70d-49b3-4d4c-90a8-4d510ad85f5f position=BlockPos{x=223, y=73, z=-140} tick=8319 spawnReason=NATURAL biome=far_rift_starlit_woods
+WILD275_NATIVE JOIN_EVENT type=rift_hound uuid=bf1fd70d-49b3-4d4c-90a8-4d510ad85f5f actualSpawnType=NATURAL naturalFinalize=true accelerated=false
+WILD275_NATIVE FARRIFT_OBSERVED_LIVE type=rift_hound sameUUID=abb62d61-b9bf-4631-9b2d-6d0087b015dc actualWorld=true noBehaviorClaim=true
+WILD275_NATIVE JOIN type=rift_hound uuid=abb62d61-b9bf-4631-9b2d-6d0087b015dc pos=BlockPos{x=219, y=73, z=-140} biome=far_rift_starlit_woods natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=8319 phase=starlit
+WILD275_NATIVE FARRIFT_OBSERVED_LIVE type=rift_hound sameUUID=bf1fd70d-49b3-4d4c-90a8-4d510ad85f5f actualWorld=true noBehaviorClaim=true
+WILD275_NATIVE JOIN type=rift_hound uuid=bf1fd70d-49b3-4d4c-90a8-4d510ad85f5f pos=BlockPos{x=223, y=73, z=-140} biome=far_rift_starlit_woods natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=8319 phase=starlit
+WILD275_NATIVE FINALIZE type=rift_hound uuid=9c85a227-8ac0-4268-a690-47e7af7113aa position=BlockPos{x=198, y=73, z=-135} tick=8320 spawnReason=NATURAL biome=far_rift_starlit_woods
+WILD275_NATIVE JOIN_EVENT type=rift_hound uuid=9c85a227-8ac0-4268-a690-47e7af7113aa actualSpawnType=NATURAL naturalFinalize=true accelerated=false
+WILD275_NATIVE FARRIFT_OBSERVED_LIVE type=rift_hound sameUUID=9c85a227-8ac0-4268-a690-47e7af7113aa actualWorld=true noBehaviorClaim=true
+WILD275_NATIVE JOIN type=rift_hound uuid=9c85a227-8ac0-4268-a690-47e7af7113aa pos=BlockPos{x=198, y=73, z=-135} biome=far_rift_starlit_woods natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=8320 phase=starlit
+WILD275_NATIVE FINALIZE type=rift_hound uuid=5395d02d-eb2b-4101-be37-46faf3a7e48e position=BlockPos{x=232, y=75, z=-116} tick=8323 spawnReason=NATURAL biome=far_rift_starlit_woods
+WILD275_NATIVE JOIN_EVENT type=rift_hound uuid=5395d02d-eb2b-4101-be37-46faf3a7e48e actualSpawnType=NATURAL naturalFinalize=true accelerated=false
+WILD275_NATIVE FINALIZE type=rift_hound uuid=d3e63f48-1e25-4eb9-b67d-aa3bcc898dbe position=BlockPos{x=232, y=75, z=-114} tick=8323 spawnReason=NATURAL biome=far_rift_starlit_woods
+WILD275_NATIVE JOIN_EVENT type=rift_hound uuid=d3e63f48-1e25-4eb9-b67d-aa3bcc898dbe actualSpawnType=NATURAL naturalFinalize=true accelerated=false
+WILD275_NATIVE FINALIZE type=rift_hound uuid=568ae1e8-f665-44dc-9278-d0603808be61 position=BlockPos{x=228, y=75, z=-119} tick=8323 spawnReason=NATURAL biome=far_rift_starlit_woods
+WILD275_NATIVE JOIN_EVENT type=rift_hound uuid=568ae1e8-f665-44dc-9278-d0603808be61 actualSpawnType=NATURAL naturalFinalize=true accelerated=false
+WILD275_NATIVE FARRIFT_OBSERVED_LIVE type=rift_hound sameUUID=5395d02d-eb2b-4101-be37-46faf3a7e48e actualWorld=true noBehaviorClaim=true
+WILD275_NATIVE JOIN type=rift_hound uuid=5395d02d-eb2b-4101-be37-46faf3a7e48e pos=BlockPos{x=232, y=75, z=-116} biome=far_rift_starlit_woods natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=8323 phase=starlit
+WILD275_NATIVE FARRIFT_OBSERVED_LIVE type=rift_hound sameUUID=d3e63f48-1e25-4eb9-b67d-aa3bcc898dbe actualWorld=true noBehaviorClaim=true
+WILD275_NATIVE JOIN type=rift_hound uuid=d3e63f48-1e25-4eb9-b67d-aa3bcc898dbe pos=BlockPos{x=232, y=75, z=-114} biome=far_rift_starlit_woods natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=8323 phase=starlit
+WILD275_NATIVE FARRIFT_OBSERVED_LIVE type=rift_hound sameUUID=568ae1e8-f665-44dc-9278-d0603808be61 actualWorld=true noBehaviorClaim=true
+WILD275_NATIVE JOIN type=rift_hound uuid=568ae1e8-f665-44dc-9278-d0603808be61 pos=BlockPos{x=228, y=75, z=-119} biome=far_rift_starlit_woods natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=8323 phase=starlit
+WILD275_NATIVE FINALIZE type=rift_hound uuid=522a3a0e-20a1-4f60-8a1d-271a8e26157d position=BlockPos{x=193, y=75, z=-42} tick=8328 spawnReason=NATURAL biome=far_rift_starlit_woods
+WILD275_NATIVE JOIN_EVENT type=rift_hound uuid=522a3a0e-20a1-4f60-8a1d-271a8e26157d actualSpawnType=NATURAL naturalFinalize=true accelerated=false
+WILD275_NATIVE FARRIFT_OBSERVED_LIVE type=rift_hound sameUUID=522a3a0e-20a1-4f60-8a1d-271a8e26157d actualWorld=true noBehaviorClaim=true
+WILD275_NATIVE JOIN type=rift_hound uuid=522a3a0e-20a1-4f60-8a1d-271a8e26157d pos=BlockPos{x=193, y=75, z=-42} biome=far_rift_starlit_woods natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=8328 phase=starlit
+WILD275_NATIVE FINALIZE type=lost_sentinel uuid=a7dde043-f4aa-4cae-9525-df44adfc5409 position=BlockPos{x=206, y=75, z=-33} tick=8337 spawnReason=NATURAL biome=far_rift_shattered_court
+WILD275_NATIVE JOIN_EVENT type=lost_sentinel uuid=a7dde043-f4aa-4cae-9525-df44adfc5409 actualSpawnType=NATURAL naturalFinalize=true accelerated=false
+WILD275_NATIVE FARRIFT_OBSERVED_LIVE type=lost_sentinel sameUUID=a7dde043-f4aa-4cae-9525-df44adfc5409 actualWorld=true noBehaviorClaim=true
+WILD275_NATIVE JOIN type=lost_sentinel uuid=a7dde043-f4aa-4cae-9525-df44adfc5409 pos=BlockPos{x=206, y=75, z=-33} biome=far_rift_shattered_court natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=8337 phase=starlit
+WILD275_NATIVE FINALIZE type=rift_hound uuid=05acac37-7b83-410e-babd-bd5a35bbf7bc position=BlockPos{x=200, y=72, z=-132} tick=8339 spawnReason=NATURAL biome=far_rift_starlit_woods
+WILD275_NATIVE JOIN_EVENT type=rift_hound uuid=05acac37-7b83-410e-babd-bd5a35bbf7bc actualSpawnType=NATURAL naturalFinalize=true accelerated=false
+WILD275_NATIVE FARRIFT_OBSERVED_LIVE type=rift_hound sameUUID=05acac37-7b83-410e-babd-bd5a35bbf7bc actualWorld=true noBehaviorClaim=true
+WILD275_NATIVE JOIN type=rift_hound uuid=05acac37-7b83-410e-babd-bd5a35bbf7bc pos=BlockPos{x=200, y=72, z=-132} biome=far_rift_starlit_woods natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=8339 phase=starlit
+WILD275_NATIVE FINALIZE type=rift_hound uuid=c2855aae-2ae6-423e-adf5-d1e123c4fdca position=BlockPos{x=237, y=75, z=-134} tick=8349 spawnReason=NATURAL biome=far_rift_starlit_woods
+WILD275_NATIVE JOIN_EVENT type=rift_hound uuid=c2855aae-2ae6-423e-adf5-d1e123c4fdca actualSpawnType=NATURAL naturalFinalize=true accelerated=false
+WILD275_NATIVE FINALIZE type=rift_hound uuid=e586fa17-6d58-43b6-aa9c-9ed5b8afe799 position=BlockPos{x=235, y=75, z=-132} tick=8349 spawnReason=NATURAL biome=far_rift_starlit_woods
+WILD275_NATIVE JOIN_EVENT type=rift_hound uuid=e586fa17-6d58-43b6-aa9c-9ed5b8afe799 actualSpawnType=NATURAL naturalFinalize=true accelerated=false
+WILD275_NATIVE FARRIFT_OBSERVED_LIVE type=rift_hound sameUUID=c2855aae-2ae6-423e-adf5-d1e123c4fdca actualWorld=true noBehaviorClaim=true
+WILD275_NATIVE JOIN type=rift_hound uuid=c2855aae-2ae6-423e-adf5-d1e123c4fdca pos=BlockPos{x=237, y=75, z=-134} biome=far_rift_starlit_woods natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=8349 phase=starlit
+WILD275_NATIVE FARRIFT_OBSERVED_LIVE type=rift_hound sameUUID=e586fa17-6d58-43b6-aa9c-9ed5b8afe799 actualWorld=true noBehaviorClaim=true
+WILD275_NATIVE JOIN type=rift_hound uuid=e586fa17-6d58-43b6-aa9c-9ed5b8afe799 pos=BlockPos{x=235, y=75, z=-132} biome=far_rift_starlit_woods natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=8349 phase=starlit
+WILD275_NATIVE FINALIZE type=rift_hound uuid=443cf6e1-b126-4fbc-88a4-21a6d61f21a1 position=BlockPos{x=222, y=72, z=-100} tick=8352 spawnReason=NATURAL biome=far_rift_starlit_woods
+WILD275_NATIVE JOIN_EVENT type=rift_hound uuid=443cf6e1-b126-4fbc-88a4-21a6d61f21a1 actualSpawnType=NATURAL naturalFinalize=true accelerated=false
+WILD275_NATIVE FARRIFT_OBSERVED_LIVE type=rift_hound sameUUID=443cf6e1-b126-4fbc-88a4-21a6d61f21a1 actualWorld=true noBehaviorClaim=true
+WILD275_NATIVE JOIN type=rift_hound uuid=443cf6e1-b126-4fbc-88a4-21a6d61f21a1 pos=BlockPos{x=222, y=72, z=-100} biome=far_rift_starlit_woods natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=8352 phase=starlit
+WILD275_NATIVE FINALIZE type=rift_hound uuid=1378199a-d9bf-4dc8-85f5-3cb4f14cabdf position=BlockPos{x=187, y=74, z=-41} tick=8353 spawnReason=NATURAL biome=far_rift_starlit_woods
+WILD275_NATIVE JOIN_EVENT type=rift_hound uuid=1378199a-d9bf-4dc8-85f5-3cb4f14cabdf actualSpawnType=NATURAL naturalFinalize=true accelerated=false
+WILD275_NATIVE FARRIFT_OBSERVED_LIVE type=rift_hound sameUUID=1378199a-d9bf-4dc8-85f5-3cb4f14cabdf actualWorld=true noBehaviorClaim=true
+WILD275_NATIVE JOIN type=rift_hound uuid=1378199a-d9bf-4dc8-85f5-3cb4f14cabdf pos=BlockPos{x=187, y=74, z=-41} biome=far_rift_starlit_woods natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=8353 phase=starlit
+WILD275_NATIVE FINALIZE type=rift_hound uuid=cfb6389f-48aa-4a4a-92b6-f59978f551b4 position=BlockPos{x=220, y=74, z=-108} tick=8355 spawnReason=NATURAL biome=far_rift_starlit_woods
+WILD275_NATIVE JOIN_EVENT type=rift_hound uuid=cfb6389f-48aa-4a4a-92b6-f59978f551b4 actualSpawnType=NATURAL naturalFinalize=true accelerated=false
+WILD275_NATIVE FARRIFT_OBSERVED_LIVE type=rift_hound sameUUID=cfb6389f-48aa-4a4a-92b6-f59978f551b4 actualWorld=true noBehaviorClaim=true
+WILD275_NATIVE JOIN type=rift_hound uuid=cfb6389f-48aa-4a4a-92b6-f59978f551b4 pos=BlockPos{x=220, y=74, z=-108} biome=far_rift_starlit_woods natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=8355 phase=starlit
+WILD275_NATIVE FARRIFT_PURE_ORDINARY phase=starlit elapsed=200 actualNative=[rift_hound, crystal_butterfly, lost_sentinel, court_guard] placement={court_guard=3, crystal_butterfly=15, lost_sentinel=6, rift_hound=48}
+WILD275_NATIVE FINALIZE type=rift_hound uuid=1a90e7f7-059d-490d-ad9a-2b75b1bea6d9 position=BlockPos{x=238, y=75, z=-134} tick=8430 spawnReason=NATURAL biome=far_rift_starlit_woods
+WILD275_NATIVE JOIN_EVENT type=rift_hound uuid=1a90e7f7-059d-490d-ad9a-2b75b1bea6d9 actualSpawnType=NATURAL naturalFinalize=true accelerated=false
+WILD275_NATIVE FINALIZE type=rift_hound uuid=e70a61fd-02ed-4473-8801-1ff9058ca016 position=BlockPos{x=189, y=74, z=-42} tick=8430 spawnReason=NATURAL biome=far_rift_starlit_woods
+WILD275_NATIVE JOIN_EVENT type=rift_hound uuid=e70a61fd-02ed-4473-8801-1ff9058ca016 actualSpawnType=NATURAL naturalFinalize=true accelerated=false
+WILD275_NATIVE FARRIFT_OBSERVED_LIVE type=rift_hound sameUUID=1a90e7f7-059d-490d-ad9a-2b75b1bea6d9 actualWorld=true noBehaviorClaim=true
+WILD275_NATIVE JOIN type=rift_hound uuid=1a90e7f7-059d-490d-ad9a-2b75b1bea6d9 pos=BlockPos{x=238, y=75, z=-134} biome=far_rift_starlit_woods natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=8430 phase=starlit
+WILD275_NATIVE FARRIFT_OBSERVED_LIVE type=rift_hound sameUUID=e70a61fd-02ed-4473-8801-1ff9058ca016 actualWorld=true noBehaviorClaim=true
+WILD275_NATIVE JOIN type=rift_hound uuid=e70a61fd-02ed-4473-8801-1ff9058ca016 pos=BlockPos{x=189, y=74, z=-42} biome=far_rift_starlit_woods natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=8430 phase=starlit
+WILD275_NATIVE FINALIZE type=rift_hound uuid=c48da08e-5614-4c36-91de-839dc694813d position=BlockPos{x=229, y=73, z=-127} tick=8444 spawnReason=NATURAL biome=far_rift_starlit_woods
+WILD275_NATIVE JOIN_EVENT type=rift_hound uuid=c48da08e-5614-4c36-91de-839dc694813d actualSpawnType=NATURAL naturalFinalize=true accelerated=false
+WILD275_NATIVE FINALIZE type=rift_hound uuid=815908c8-93d3-4061-a4f0-e2306b843646 position=BlockPos{x=226, y=73, z=-130} tick=8444 spawnReason=NATURAL biome=far_rift_starlit_woods
+WILD275_NATIVE JOIN_EVENT type=rift_hound uuid=815908c8-93d3-4061-a4f0-e2306b843646 actualSpawnType=NATURAL naturalFinalize=true accelerated=false
+WILD275_NATIVE FINALIZE type=rift_hound uuid=814b20c5-d3f4-42c3-8ca1-dea7eef47dde position=BlockPos{x=229, y=73, z=-129} tick=8444 spawnReason=NATURAL biome=far_rift_starlit_woods
+WILD275_NATIVE JOIN_EVENT type=rift_hound uuid=814b20c5-d3f4-42c3-8ca1-dea7eef47dde actualSpawnType=NATURAL naturalFinalize=true accelerated=false
+WILD275_NATIVE FARRIFT_OBSERVED_LIVE type=rift_hound sameUUID=c48da08e-5614-4c36-91de-839dc694813d actualWorld=true noBehaviorClaim=true
+WILD275_NATIVE JOIN type=rift_hound uuid=c48da08e-5614-4c36-91de-839dc694813d pos=BlockPos{x=229, y=73, z=-127} biome=far_rift_starlit_woods natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=8444 phase=starlit
+WILD275_NATIVE FARRIFT_OBSERVED_LIVE type=rift_hound sameUUID=815908c8-93d3-4061-a4f0-e2306b843646 actualWorld=true noBehaviorClaim=true
+WILD275_NATIVE JOIN type=rift_hound uuid=815908c8-93d3-4061-a4f0-e2306b843646 pos=BlockPos{x=226, y=73, z=-130} biome=far_rift_starlit_woods natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=8444 phase=starlit
+WILD275_NATIVE FARRIFT_OBSERVED_LIVE type=rift_hound sameUUID=814b20c5-d3f4-42c3-8ca1-dea7eef47dde actualWorld=true noBehaviorClaim=true
+WILD275_NATIVE JOIN type=rift_hound uuid=814b20c5-d3f4-42c3-8ca1-dea7eef47dde pos=BlockPos{x=229, y=73, z=-129} biome=far_rift_starlit_woods natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=8444 phase=starlit
+WILD275_NATIVE FINALIZE type=rift_hound uuid=09009592-5c6e-4a3b-9cf5-02b3b123182c position=BlockPos{x=221, y=71, z=-130} tick=8459 spawnReason=NATURAL biome=far_rift_starlit_woods
+WILD275_NATIVE JOIN_EVENT type=rift_hound uuid=09009592-5c6e-4a3b-9cf5-02b3b123182c actualSpawnType=NATURAL naturalFinalize=true accelerated=false
+WILD275_NATIVE FARRIFT_OBSERVED_LIVE type=rift_hound sameUUID=09009592-5c6e-4a3b-9cf5-02b3b123182c actualWorld=true noBehaviorClaim=true
+WILD275_NATIVE JOIN type=rift_hound uuid=09009592-5c6e-4a3b-9cf5-02b3b123182c pos=BlockPos{x=221, y=71, z=-130} biome=far_rift_starlit_woods natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=8459 phase=starlit
+WILD275_NATIVE FINALIZE type=rift_hound uuid=853550ab-87d4-4e68-982f-4b6114d1f2ea position=BlockPos{x=200, y=75, z=-139} tick=8470 spawnReason=NATURAL biome=far_rift_starlit_woods
+WILD275_NATIVE JOIN_EVENT type=rift_hound uuid=853550ab-87d4-4e68-982f-4b6114d1f2ea actualSpawnType=NATURAL naturalFinalize=true accelerated=false
+WILD275_NATIVE FARRIFT_OBSERVED_LIVE type=rift_hound sameUUID=853550ab-87d4-4e68-982f-4b6114d1f2ea actualWorld=true noBehaviorClaim=true
+WILD275_NATIVE JOIN type=rift_hound uuid=853550ab-87d4-4e68-982f-4b6114d1f2ea pos=BlockPos{x=200, y=75, z=-139} biome=far_rift_starlit_woods natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=8470 phase=starlit
+WILD275_NATIVE FINALIZE type=rift_hound uuid=246893b7-43c5-4513-acde-f356c2235847 position=BlockPos{x=201, y=73, z=-134} tick=8478 spawnReason=NATURAL biome=far_rift_starlit_woods
+WILD275_NATIVE JOIN_EVENT type=rift_hound uuid=246893b7-43c5-4513-acde-f356c2235847 actualSpawnType=NATURAL naturalFinalize=true accelerated=false
+WILD275_NATIVE FARRIFT_OBSERVED_LIVE type=rift_hound sameUUID=246893b7-43c5-4513-acde-f356c2235847 actualWorld=true noBehaviorClaim=true
+WILD275_NATIVE JOIN type=rift_hound uuid=246893b7-43c5-4513-acde-f356c2235847 pos=BlockPos{x=201, y=73, z=-134} biome=far_rift_starlit_woods natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=8478 phase=starlit
+WILD275_NATIVE FARRIFT_PURE_ORDINARY phase=starlit elapsed=300 actualNative=[rift_hound, crystal_butterfly, lost_sentinel, court_guard] placement={court_guard=3, crystal_butterfly=15, lost_sentinel=7, rift_hound=63}
+WILD275_NATIVE FINALIZE type=rift_hound uuid=a849c12f-c34c-46c2-b145-21342a7017e4 position=BlockPos{x=211, y=74, z=-90} tick=8483 spawnReason=NATURAL biome=far_rift_starlit_woods
+WILD275_NATIVE JOIN_EVENT type=rift_hound uuid=a849c12f-c34c-46c2-b145-21342a7017e4 actualSpawnType=NATURAL naturalFinalize=true accelerated=false
+WILD275_NATIVE FARRIFT_OBSERVED_LIVE type=rift_hound sameUUID=a849c12f-c34c-46c2-b145-21342a7017e4 actualWorld=true noBehaviorClaim=true
+WILD275_NATIVE JOIN type=rift_hound uuid=a849c12f-c34c-46c2-b145-21342a7017e4 pos=BlockPos{x=211, y=74, z=-90} biome=far_rift_starlit_woods natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=8483 phase=starlit
+WILD275_NATIVE FINALIZE type=rift_hound uuid=8c364a0b-24de-4707-8768-fa21cd73f7d7 position=BlockPos{x=228, y=75, z=-117} tick=8488 spawnReason=NATURAL biome=far_rift_starlit_woods
+WILD275_NATIVE JOIN_EVENT type=rift_hound uuid=8c364a0b-24de-4707-8768-fa21cd73f7d7 actualSpawnType=NATURAL naturalFinalize=true accelerated=false
+WILD275_NATIVE FINALIZE type=rift_hound uuid=9a11681c-5817-47fe-86c4-1ef0a44de44d position=BlockPos{x=226, y=75, z=-119} tick=8488 spawnReason=NATURAL biome=far_rift_starlit_woods
+WILD275_NATIVE JOIN_EVENT type=rift_hound uuid=9a11681c-5817-47fe-86c4-1ef0a44de44d actualSpawnType=NATURAL naturalFinalize=true accelerated=false
+WILD275_NATIVE FARRIFT_OBSERVED_LIVE type=rift_hound sameUUID=8c364a0b-24de-4707-8768-fa21cd73f7d7 actualWorld=true noBehaviorClaim=true
+WILD275_NATIVE JOIN type=rift_hound uuid=8c364a0b-24de-4707-8768-fa21cd73f7d7 pos=BlockPos{x=228, y=75, z=-117} biome=far_rift_starlit_woods natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=8488 phase=starlit
+WILD275_NATIVE FARRIFT_OBSERVED_LIVE type=rift_hound sameUUID=9a11681c-5817-47fe-86c4-1ef0a44de44d actualWorld=true noBehaviorClaim=true
+WILD275_NATIVE JOIN type=rift_hound uuid=9a11681c-5817-47fe-86c4-1ef0a44de44d pos=BlockPos{x=226, y=75, z=-119} biome=far_rift_starlit_woods natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=8488 phase=starlit
+WILD275_NATIVE FINALIZE type=rift_hound uuid=9bf139c1-7290-4058-8c09-90594e768a52 position=BlockPos{x=236, y=76, z=-136} tick=8491 spawnReason=NATURAL biome=far_rift_starlit_woods
+WILD275_NATIVE JOIN_EVENT type=rift_hound uuid=9bf139c1-7290-4058-8c09-90594e768a52 actualSpawnType=NATURAL naturalFinalize=true accelerated=false
+WILD275_NATIVE FARRIFT_OBSERVED_LIVE type=rift_hound sameUUID=9bf139c1-7290-4058-8c09-90594e768a52 actualWorld=true noBehaviorClaim=true
+WILD275_NATIVE JOIN type=rift_hound uuid=9bf139c1-7290-4058-8c09-90594e768a52 pos=BlockPos{x=236, y=76, z=-136} biome=far_rift_starlit_woods natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=8491 phase=starlit
+WILD275_NATIVE FINALIZE type=rift_hound uuid=aa8f3a34-45f7-412e-8d74-0f84365848fb position=BlockPos{x=232, y=77, z=-141} tick=8496 spawnReason=NATURAL biome=far_rift_starlit_woods
+WILD275_NATIVE JOIN_EVENT type=rift_hound uuid=aa8f3a34-45f7-412e-8d74-0f84365848fb actualSpawnType=NATURAL naturalFinalize=true accelerated=false
+WILD275_NATIVE FINALIZE type=rift_hound uuid=d222e238-dd7f-4914-9ce2-1bd6406a2fbe position=BlockPos{x=236, y=77, z=-141} tick=8496 spawnReason=NATURAL biome=far_rift_starlit_woods
+WILD275_NATIVE JOIN_EVENT type=rift_hound uuid=d222e238-dd7f-4914-9ce2-1bd6406a2fbe actualSpawnType=NATURAL naturalFinalize=true accelerated=false
+WILD275_NATIVE FINALIZE type=rift_hound uuid=83de4169-578d-4cf4-8d94-f61d9efbb3d1 position=BlockPos{x=232, y=77, z=-137} tick=8496 spawnReason=NATURAL biome=far_rift_starlit_woods
+WILD275_NATIVE JOIN_EVENT type=rift_hound uuid=83de4169-578d-4cf4-8d94-f61d9efbb3d1 actualSpawnType=NATURAL naturalFinalize=true accelerated=false
+WILD275_NATIVE FARRIFT_OBSERVED_LIVE type=rift_hound sameUUID=aa8f3a34-45f7-412e-8d74-0f84365848fb actualWorld=true noBehaviorClaim=true
+WILD275_NATIVE JOIN type=rift_hound uuid=aa8f3a34-45f7-412e-8d74-0f84365848fb pos=BlockPos{x=232, y=77, z=-141} biome=far_rift_starlit_woods natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=8496 phase=starlit
+WILD275_NATIVE FARRIFT_OBSERVED_LIVE type=rift_hound sameUUID=d222e238-dd7f-4914-9ce2-1bd6406a2fbe actualWorld=true noBehaviorClaim=true
+WILD275_NATIVE JOIN type=rift_hound uuid=d222e238-dd7f-4914-9ce2-1bd6406a2fbe pos=BlockPos{x=236, y=77, z=-141} biome=far_rift_starlit_woods natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=8496 phase=starlit
+WILD275_NATIVE FARRIFT_OBSERVED_LIVE type=rift_hound sameUUID=83de4169-578d-4cf4-8d94-f61d9efbb3d1 actualWorld=true noBehaviorClaim=true
+WILD275_NATIVE JOIN type=rift_hound uuid=83de4169-578d-4cf4-8d94-f61d9efbb3d1 pos=BlockPos{x=232, y=77, z=-137} biome=far_rift_starlit_woods natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=8496 phase=starlit
+WILD275_NATIVE FINALIZE type=rift_hound uuid=75388d01-2e29-4e46-8bfc-4aa7d4f9ca02 position=BlockPos{x=215, y=75, z=-36} tick=8504 spawnReason=NATURAL biome=far_rift_starlit_woods
+WILD275_NATIVE JOIN_EVENT type=rift_hound uuid=75388d01-2e29-4e46-8bfc-4aa7d4f9ca02 actualSpawnType=NATURAL naturalFinalize=true accelerated=false
+WILD275_NATIVE FINALIZE type=lost_sentinel uuid=7404288d-f45f-464b-8d91-f12f1b81a38f position=BlockPos{x=217, y=75, z=-34} tick=8504 spawnReason=NATURAL biome=far_rift_shattered_court
+WILD275_NATIVE JOIN_EVENT type=lost_sentinel uuid=7404288d-f45f-464b-8d91-f12f1b81a38f actualSpawnType=NATURAL naturalFinalize=true accelerated=false
+WILD275_NATIVE FARRIFT_OBSERVED_LIVE type=rift_hound sameUUID=75388d01-2e29-4e46-8bfc-4aa7d4f9ca02 actualWorld=true noBehaviorClaim=true
+WILD275_NATIVE JOIN type=rift_hound uuid=75388d01-2e29-4e46-8bfc-4aa7d4f9ca02 pos=BlockPos{x=215, y=75, z=-36} biome=far_rift_starlit_woods natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=8504 phase=starlit
+WILD275_NATIVE FARRIFT_OBSERVED_LIVE type=lost_sentinel sameUUID=7404288d-f45f-464b-8d91-f12f1b81a38f actualWorld=true noBehaviorClaim=true
+WILD275_NATIVE JOIN type=lost_sentinel uuid=7404288d-f45f-464b-8d91-f12f1b81a38f pos=BlockPos{x=217, y=75, z=-34} biome=far_rift_shattered_court natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=8504 phase=starlit
+WILD275_NATIVE FINALIZE type=rift_hound uuid=17a9599f-9654-4481-96d3-50d47defa46b position=BlockPos{x=215, y=74, z=-47} tick=8518 spawnReason=NATURAL biome=far_rift_starlit_woods
+WILD275_NATIVE JOIN_EVENT type=rift_hound uuid=17a9599f-9654-4481-96d3-50d47defa46b actualSpawnType=NATURAL naturalFinalize=true accelerated=false
+WILD275_NATIVE FARRIFT_OBSERVED_LIVE type=rift_hound sameUUID=17a9599f-9654-4481-96d3-50d47defa46b actualWorld=true noBehaviorClaim=true
+WILD275_NATIVE JOIN type=rift_hound uuid=17a9599f-9654-4481-96d3-50d47defa46b pos=BlockPos{x=215, y=74, z=-47} biome=far_rift_starlit_woods natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=8518 phase=starlit
+WILD275_NATIVE FINALIZE type=rift_hound uuid=726413a2-2047-4d37-808b-b96ecb1a461b position=BlockPos{x=215, y=73, z=-51} tick=8521 spawnReason=NATURAL biome=far_rift_starlit_woods
+WILD275_NATIVE JOIN_EVENT type=rift_hound uuid=726413a2-2047-4d37-808b-b96ecb1a461b actualSpawnType=NATURAL naturalFinalize=true accelerated=false
+WILD275_NATIVE FARRIFT_OBSERVED_LIVE type=rift_hound sameUUID=726413a2-2047-4d37-808b-b96ecb1a461b actualWorld=true noBehaviorClaim=true
+WILD275_NATIVE JOIN type=rift_hound uuid=726413a2-2047-4d37-808b-b96ecb1a461b pos=BlockPos{x=215, y=73, z=-51} biome=far_rift_starlit_woods natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=8521 phase=starlit
+WILD275_NATIVE FINALIZE type=lost_sentinel uuid=2c8d6f66-6a5b-43ab-a413-de29896a73d8 position=BlockPos{x=247, y=72, z=-24} tick=8532 spawnReason=NATURAL biome=far_rift_shattered_court
+WILD275_NATIVE JOIN_EVENT type=lost_sentinel uuid=2c8d6f66-6a5b-43ab-a413-de29896a73d8 actualSpawnType=NATURAL naturalFinalize=true accelerated=false
+WILD275_NATIVE FINALIZE type=lost_sentinel uuid=a85b4429-0d01-4cc4-b0cf-16c81f956d04 position=BlockPos{x=247, y=72, z=-25} tick=8532 spawnReason=NATURAL biome=far_rift_shattered_court
+WILD275_NATIVE JOIN_EVENT type=lost_sentinel uuid=a85b4429-0d01-4cc4-b0cf-16c81f956d04 actualSpawnType=NATURAL naturalFinalize=true accelerated=false
+WILD275_NATIVE FINALIZE type=lost_sentinel uuid=739be463-5905-4ac1-9c4e-42f000682b8d position=BlockPos{x=243, y=72, z=-28} tick=8532 spawnReason=NATURAL biome=far_rift_shattered_court
+WILD275_NATIVE JOIN_EVENT type=lost_sentinel uuid=739be463-5905-4ac1-9c4e-42f000682b8d actualSpawnType=NATURAL naturalFinalize=true accelerated=false
+WILD275_NATIVE FARRIFT_OBSERVED_LIVE type=lost_sentinel sameUUID=2c8d6f66-6a5b-43ab-a413-de29896a73d8 actualWorld=true noBehaviorClaim=true
+WILD275_NATIVE JOIN type=lost_sentinel uuid=2c8d6f66-6a5b-43ab-a413-de29896a73d8 pos=BlockPos{x=247, y=72, z=-24} biome=far_rift_shattered_court natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=8532 phase=starlit
+WILD275_NATIVE FARRIFT_OBSERVED_LIVE type=lost_sentinel sameUUID=a85b4429-0d01-4cc4-b0cf-16c81f956d04 actualWorld=true noBehaviorClaim=true
+WILD275_NATIVE JOIN type=lost_sentinel uuid=a85b4429-0d01-4cc4-b0cf-16c81f956d04 pos=BlockPos{x=247, y=72, z=-25} biome=far_rift_shattered_court natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=8532 phase=starlit
+WILD275_NATIVE FARRIFT_OBSERVED_LIVE type=lost_sentinel sameUUID=739be463-5905-4ac1-9c4e-42f000682b8d actualWorld=true noBehaviorClaim=true
+WILD275_NATIVE JOIN type=lost_sentinel uuid=739be463-5905-4ac1-9c4e-42f000682b8d pos=BlockPos{x=243, y=72, z=-28} biome=far_rift_shattered_court natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=8532 phase=starlit
+WILD275_NATIVE FINALIZE type=rift_hound uuid=67854090-be0c-4c97-a6a3-2e7bbf574224 position=BlockPos{x=234, y=77, z=-140} tick=8560 spawnReason=NATURAL biome=far_rift_starlit_woods
+WILD275_NATIVE JOIN_EVENT type=rift_hound uuid=67854090-be0c-4c97-a6a3-2e7bbf574224 actualSpawnType=NATURAL naturalFinalize=true accelerated=false
+WILD275_NATIVE FARRIFT_OBSERVED_LIVE type=rift_hound sameUUID=67854090-be0c-4c97-a6a3-2e7bbf574224 actualWorld=true noBehaviorClaim=true
+WILD275_NATIVE JOIN type=rift_hound uuid=67854090-be0c-4c97-a6a3-2e7bbf574224 pos=BlockPos{x=234, y=77, z=-140} biome=far_rift_starlit_woods natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=8560 phase=starlit
+WILD275_NATIVE FINALIZE type=rift_hound uuid=ac675981-044c-4ac2-a2d9-060db7540f7b position=BlockPos{x=199, y=78, z=-46} tick=8567 spawnReason=NATURAL biome=far_rift_starlit_woods
+WILD275_NATIVE JOIN_EVENT type=rift_hound uuid=ac675981-044c-4ac2-a2d9-060db7540f7b actualSpawnType=NATURAL naturalFinalize=true accelerated=false
+WILD275_NATIVE FARRIFT_OBSERVED_LIVE type=rift_hound sameUUID=ac675981-044c-4ac2-a2d9-060db7540f7b actualWorld=true noBehaviorClaim=true
+WILD275_NATIVE JOIN type=rift_hound uuid=ac675981-044c-4ac2-a2d9-060db7540f7b pos=BlockPos{x=199, y=78, z=-46} biome=far_rift_starlit_woods natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=8567 phase=starlit
+WILD275_NATIVE FINALIZE type=rift_hound uuid=130cdbc0-442b-4c32-a07a-95fa7789ce7d position=BlockPos{x=189, y=74, z=-42} tick=8569 spawnReason=NATURAL biome=far_rift_starlit_woods
+WILD275_NATIVE JOIN_EVENT type=rift_hound uuid=130cdbc0-442b-4c32-a07a-95fa7789ce7d actualSpawnType=NATURAL naturalFinalize=true accelerated=false
+WILD275_NATIVE FINALIZE type=rift_hound uuid=21141ce5-271d-46c3-bb33-9b199dd15547 position=BlockPos{x=189, y=74, z=-46} tick=8569 spawnReason=NATURAL biome=far_rift_starlit_woods
+WILD275_NATIVE JOIN_EVENT type=rift_hound uuid=21141ce5-271d-46c3-bb33-9b199dd15547 actualSpawnType=NATURAL naturalFinalize=true accelerated=false
+WILD275_NATIVE FINALIZE type=court_guard uuid=ec0e7ccd-7c7a-4c2e-be57-59d321fcd67f position=BlockPos{x=188, y=74, z=-39} tick=8569 spawnReason=NATURAL biome=far_rift_shattered_court
+WILD275_NATIVE JOIN_EVENT type=court_guard uuid=ec0e7ccd-7c7a-4c2e-be57-59d321fcd67f actualSpawnType=NATURAL naturalFinalize=true accelerated=false
+WILD275_NATIVE FARRIFT_OBSERVED_LIVE type=rift_hound sameUUID=130cdbc0-442b-4c32-a07a-95fa7789ce7d actualWorld=true noBehaviorClaim=true
+WILD275_NATIVE JOIN type=rift_hound uuid=130cdbc0-442b-4c32-a07a-95fa7789ce7d pos=BlockPos{x=189, y=74, z=-42} biome=far_rift_starlit_woods natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=8569 phase=starlit
+WILD275_NATIVE FARRIFT_OBSERVED_LIVE type=rift_hound sameUUID=21141ce5-271d-46c3-bb33-9b199dd15547 actualWorld=true noBehaviorClaim=true
+WILD275_NATIVE JOIN type=rift_hound uuid=21141ce5-271d-46c3-bb33-9b199dd15547 pos=BlockPos{x=189, y=74, z=-46} biome=far_rift_starlit_woods natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=8569 phase=starlit
+WILD275_NATIVE FARRIFT_OBSERVED_LIVE type=court_guard sameUUID=ec0e7ccd-7c7a-4c2e-be57-59d321fcd67f actualWorld=true noBehaviorClaim=true
+WILD275_NATIVE JOIN type=court_guard uuid=ec0e7ccd-7c7a-4c2e-be57-59d321fcd67f pos=BlockPos{x=188, y=74, z=-39} biome=far_rift_shattered_court natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=8569 phase=starlit
+WILD275_NATIVE FINALIZE type=rift_hound uuid=85113f5d-c522-4d92-a079-af8a6340e560 position=BlockPos{x=231, y=75, z=-122} tick=8573 spawnReason=NATURAL biome=far_rift_starlit_woods
+WILD275_NATIVE JOIN_EVENT type=rift_hound uuid=85113f5d-c522-4d92-a079-af8a6340e560 actualSpawnType=NATURAL naturalFinalize=true accelerated=false
+WILD275_NATIVE FARRIFT_OBSERVED_LIVE type=rift_hound sameUUID=85113f5d-c522-4d92-a079-af8a6340e560 actualWorld=true noBehaviorClaim=true
+WILD275_NATIVE JOIN type=rift_hound uuid=85113f5d-c522-4d92-a079-af8a6340e560 pos=BlockPos{x=231, y=75, z=-122} biome=far_rift_starlit_woods natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=8573 phase=starlit
+WILD275_NATIVE FINALIZE type=rift_hound uuid=b898f336-8efa-476e-a23a-c842bbb8b912 position=BlockPos{x=235, y=80, z=-159} tick=8578 spawnReason=NATURAL biome=far_rift_starlit_woods
+WILD275_NATIVE JOIN_EVENT type=rift_hound uuid=b898f336-8efa-476e-a23a-c842bbb8b912 actualSpawnType=NATURAL naturalFinalize=true accelerated=false
+WILD275_NATIVE FINALIZE type=rift_hound uuid=ac42bb77-9be4-4957-b3f5-76263cf21f07 position=BlockPos{x=212, y=75, z=-39} tick=8578 spawnReason=NATURAL biome=far_rift_starlit_woods
+WILD275_NATIVE JOIN_EVENT type=rift_hound uuid=ac42bb77-9be4-4957-b3f5-76263cf21f07 actualSpawnType=NATURAL naturalFinalize=true accelerated=false
+WILD275_NATIVE FARRIFT_OBSERVED_LIVE type=rift_hound sameUUID=b898f336-8efa-476e-a23a-c842bbb8b912 actualWorld=true noBehaviorClaim=true
+WILD275_NATIVE JOIN type=rift_hound uuid=b898f336-8efa-476e-a23a-c842bbb8b912 pos=BlockPos{x=235, y=80, z=-159} biome=far_rift_starlit_woods natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=8578 phase=starlit
+WILD275_NATIVE FARRIFT_OBSERVED_LIVE type=rift_hound sameUUID=ac42bb77-9be4-4957-b3f5-76263cf21f07 actualWorld=true noBehaviorClaim=true
+WILD275_NATIVE JOIN type=rift_hound uuid=ac42bb77-9be4-4957-b3f5-76263cf21f07 pos=BlockPos{x=212, y=75, z=-39} biome=far_rift_starlit_woods natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=8578 phase=starlit
+WILD275_NATIVE FARRIFT_PURE_ORDINARY phase=starlit elapsed=400 actualNative=[rift_hound, crystal_butterfly, lost_sentinel, court_guard] placement={court_guard=4, crystal_butterfly=15, lost_sentinel=11, rift_hound=103}
+WILD275_NATIVE FINALIZE type=rift_hound uuid=b422a63d-016d-49eb-964e-dd1f122cbf6e position=BlockPos{x=228, y=70, z=-89} tick=8591 spawnReason=NATURAL biome=far_rift_starlit_woods
+WILD275_NATIVE JOIN_EVENT type=rift_hound uuid=b422a63d-016d-49eb-964e-dd1f122cbf6e actualSpawnType=NATURAL naturalFinalize=true accelerated=true
+WILD275_NATIVE FARRIFT_OBSERVED_LIVE type=rift_hound sameUUID=b422a63d-016d-49eb-964e-dd1f122cbf6e actualWorld=true noBehaviorClaim=true
+WILD275_NATIVE JOIN type=rift_hound uuid=b422a63d-016d-49eb-964e-dd1f122cbf6e pos=BlockPos{x=228, y=70, z=-89} biome=far_rift_starlit_woods natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=8591 phase=starlit
+WILD275_NATIVE FINALIZE type=rift_hound uuid=f7c2af05-ea8e-4fe0-9a25-e7e36f1ed1ad position=BlockPos{x=251, y=71, z=-35} tick=8592 spawnReason=NATURAL biome=far_rift_starlit_woods
+WILD275_NATIVE JOIN_EVENT type=rift_hound uuid=f7c2af05-ea8e-4fe0-9a25-e7e36f1ed1ad actualSpawnType=NATURAL naturalFinalize=true accelerated=true
+WILD275_NATIVE FINALIZE type=rift_hound uuid=2e81eb0a-c797-49ca-abfe-982c27a533a6 position=BlockPos{x=250, y=71, z=-39} tick=8592 spawnReason=NATURAL biome=far_rift_starlit_woods
+WILD275_NATIVE JOIN_EVENT type=rift_hound uuid=2e81eb0a-c797-49ca-abfe-982c27a533a6 actualSpawnType=NATURAL naturalFinalize=true accelerated=true
+WILD275_NATIVE FARRIFT_OBSERVED_LIVE type=rift_hound sameUUID=f7c2af05-ea8e-4fe0-9a25-e7e36f1ed1ad actualWorld=true noBehaviorClaim=true
+WILD275_NATIVE JOIN type=rift_hound uuid=f7c2af05-ea8e-4fe0-9a25-e7e36f1ed1ad pos=BlockPos{x=251, y=71, z=-35} biome=far_rift_starlit_woods natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=8592 phase=starlit
+WILD275_NATIVE FARRIFT_OBSERVED_LIVE type=rift_hound sameUUID=2e81eb0a-c797-49ca-abfe-982c27a533a6 actualWorld=true noBehaviorClaim=true
+WILD275_NATIVE JOIN type=rift_hound uuid=2e81eb0a-c797-49ca-abfe-982c27a533a6 pos=BlockPos{x=250, y=71, z=-39} biome=far_rift_starlit_woods natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=8592 phase=starlit
+WILD275_NATIVE FINALIZE type=rift_hound uuid=43ada9b0-34e0-434d-b697-c17004d6a6a2 position=BlockPos{x=239, y=75, z=-136} tick=8611 spawnReason=NATURAL biome=far_rift_starlit_woods
+WILD275_NATIVE JOIN_EVENT type=rift_hound uuid=43ada9b0-34e0-434d-b697-c17004d6a6a2 actualSpawnType=NATURAL naturalFinalize=true accelerated=true
+WILD275_NATIVE FARRIFT_OBSERVED_LIVE type=rift_hound sameUUID=43ada9b0-34e0-434d-b697-c17004d6a6a2 actualWorld=true noBehaviorClaim=true
+WILD275_NATIVE JOIN type=rift_hound uuid=43ada9b0-34e0-434d-b697-c17004d6a6a2 pos=BlockPos{x=239, y=75, z=-136} biome=far_rift_starlit_woods natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=8611 phase=starlit
+WILD275_NATIVE FINALIZE type=rift_hound uuid=d11e4d59-96f4-42d6-857c-449c73cd3608 position=BlockPos{x=203, y=74, z=-102} tick=8676 spawnReason=NATURAL biome=far_rift_starlit_woods
+WILD275_NATIVE JOIN_EVENT type=rift_hound uuid=d11e4d59-96f4-42d6-857c-449c73cd3608 actualSpawnType=NATURAL naturalFinalize=true accelerated=true
+WILD275_NATIVE FARRIFT_OBSERVED_LIVE type=rift_hound sameUUID=d11e4d59-96f4-42d6-857c-449c73cd3608 actualWorld=true noBehaviorClaim=true
+WILD275_NATIVE JOIN type=rift_hound uuid=d11e4d59-96f4-42d6-857c-449c73cd3608 pos=BlockPos{x=203, y=74, z=-102} biome=far_rift_starlit_woods natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=8676 phase=starlit
+WILD275_NATIVE FARRIFT_PURE_ORDINARY phase=starlit elapsed=500 actualNative=[rift_hound, crystal_butterfly, lost_sentinel, court_guard] placement={court_guard=4, crystal_butterfly=15, lost_sentinel=11, rift_hound=112}
+WILD275_NATIVE SAVED_OR_PRESENT_NATIVE_CENSUS phase=starlit candidates=[star_deer:92146d51-0cbb-46d6-b54e-3b0094e31675@BlockPos{x=177, y=73, z=-70}:spawn=CHUNK_GENERATION, crystal_butterfly:909d086d-5602-4106-82e1-d3f1b7739021@BlockPos{x=186, y=74, z=-54}:spawn=NATURAL, rift_hound:e70a61fd-02ed-4473-8801-1ff9058ca016@BlockPos{x=189, y=73, z=-49}:spawn=NATURAL, crystal_butterfly:8e62ba65-2f00-4858-a504-2c42363890df@BlockPos{x=180, y=70, z=-49}:spawn=NATURAL, crystal_butterfly:1741f83f-9bb1-4fe2-8fff-4a8a5cf94e87@BlockPos{x=189, y=75, z=-60}:spawn=NATURAL, lost_sentinel:b78508f6-eba3-451e-a1da-0457858d2d3f@BlockPos{x=186, y=73, z=-36}:spawn=NATURAL, rift_hound:1378199a-d9bf-4dc8-85f5-3cb4f14cabdf@BlockPos{x=187, y=73, z=-33}:spawn=NATURAL, rift_hound:130cdbc0-442b-4c32-a07a-95fa7789ce7d@BlockPos{x=186, y=73, z=-37}:spawn=NATURAL, court_guard:ec0e7ccd-7c7a-4c2e-be57-59d321fcd67f@BlockPos{x=188, y=74, z=-39}:spawn=NATURAL, crystal_butterfly:a09cc3ae-39fc-4ce9-aa3b-a87c584ff829@BlockPos{x=177, y=72, z=-46}:spawn=NATURAL, rift_hound:09cd373a-33eb-449a-a023-cb2d9f90e660@BlockPos{x=201, y=78, z=-146}:spawn=NATURAL, rift_hound:5e353e58-bed3-4705-a561-06c6328aefae@BlockPos{x=201, y=72, z=-133}:spawn=NATURAL, rift_hound:9c85a227-8ac0-4268-a690-47e7af7113aa@BlockPos{x=205, y=75, z=-139}:spawn=NATURAL, rift_hound:853550ab-87d4-4e68-982f-4b6114d1f2ea@BlockPos{x=207, y=78, z=-144}:spawn=NATURAL, rift_hound:246893b7-43c5-4513-acde-f356c2235847@BlockPos{x=201, y=73, z=-134}:spawn=NATURAL, crystal_butterfly:2341f9ae-32ab-4195-8b57-640c7c09d216@BlockPos{x=200, y=71, z=-120}:spawn=NATURAL, rift_hound:d11e4d59-96f4-42d6-857c-449c73cd3608@BlockPos{x=203, y=74, z=-102}:spawn=NATURAL, crystal_butterfly:d053b22d-ca94-49a8-8844-cc3b2641a7f9@BlockPos{x=207, y=76, z=-58}:spawn=NATURAL, crystal_butterfly:4c80d6e0-9bdd-43a8-9c30-277caa5e73ef@BlockPos{x=198, y=74, z=-58}:spawn=NATURAL, crystal_butterfly:115e6d8d-23f9-4173-acd6-29ac3f1d7207@BlockPos{x=194, y=75, z=-58}:spawn=NATURAL, court_guard:ced9d601-5191-45d0-892c-d5a46b6ef714@BlockPos{x=194, y=75, z=-39}:spawn=NATURAL, court_guard:b2a3e3bd-c8b4-4b41-8afd-2980ec2486ba@BlockPos{x=202, y=75, z=-37}:spawn=NATURAL, rift_hound:4515e23e-5afa-4571-a1dc-ba4ebb403a06@BlockPos{x=206, y=77, z=-42}:spawn=NATURAL, rift_hound:522a3a0e-20a1-4f60-8a1d-271a8e26157d@BlockPos{x=193, y=75, z=-42}:spawn=NATURAL, lost_sentinel:fbc2416d-7ffe-4bd4-ab6e-4a6663e82cb5@BlockPos{x=195, y=75, z=-40}:spawn=NATURAL, crystal_butterfly:065f10fe-3233-4f2e-b57d-2e2181820a0a@BlockPos{x=199, y=78, z=-41}:spawn=NATURAL, rift_hound:ac675981-044c-4ac2-a2d9-060db7540f7b@BlockPos{x=199, y=78, z=-46}:spawn=NATURAL, crystal_butterfly:9ca07c47-fe81-441c-a3ae-e606a22965d3@BlockPos{x=194, y=78, z=-38}:spawn=NATURAL, rift_hound:21141ce5-271d-46c3-bb33-9b199dd15547@BlockPos{x=192, y=75, z=-42}:spawn=NATURAL, crystal_butterfly:3a8e3a1c-7349-46e5-92b6-7612aa0e3230@BlockPos{x=201, y=80, z=-41}:spawn=NATURAL, lost_sentinel:c1d20cf9-9e33-4bb9-90ee-5d74e75e40c5@BlockPos{x=200, y=74, z=-32}:spawn=NATURAL, lost_sentinel:f37c0670-5662-43ef-b562-f0df8042fcb6@BlockPos{x=193, y=74, z=-32}:spawn=NATURAL, lost_sentinel:45b52bbb-3c6e-4948-b0a0-2f9dbb7e9d65@BlockPos{x=194, y=73, z=-30}:spawn=NATURAL, lost_sentinel:a7dde043-f4aa-4cae-9525-df44adfc5409@BlockPos{x=205, y=74, z=-28}:spawn=NATURAL, rift_hound:abb62d61-b9bf-4631-9b2d-6d0087b015dc@BlockPos{x=219, y=73, z=-140}:spawn=NATURAL, rift_hound:bf1fd70d-49b3-4d4c-90a8-4d510ad85f5f@BlockPos{x=223, y=73, z=-136}:spawn=NATURAL, rift_hound:09009592-5c6e-4a3b-9cf5-02b3b123182c@BlockPos{x=223, y=72, z=-130}:spawn=NATURAL, rift_hound:05acac37-7b83-410e-babd-bd5a35bbf7bc@BlockPos{x=209, y=73, z=-136}:spawn=NATURAL, rift_hound:a5f4891f-306b-4fc4-b3a9-75b815c3787b@BlockPos{x=219, y=74, z=-117}:spawn=NATURAL, rift_hound:0f300b6d-827e-4a39-8f76-056164644805@BlockPos{x=211, y=73, z=-113}:spawn=NATURAL, rift_hound:53172cd1-8353-47c3-90f9-98d88ed573a8@BlockPos{x=222, y=75, z=-113}:spawn=NATURAL, rift_hound:815908c8-93d3-4061-a4f0-e2306b843646@BlockPos{x=222, y=74, z=-122}:spawn=NATURAL, crystal_butterfly:de822517-d982-4f83-8035-f10b9295c16a@BlockPos{x=213, y=76, z=-97}:spawn=NATURAL, rift_hound:2f76c7bd-71ce-4dd4-b5dd-e3c69631d2a0@BlockPos{x=217, y=73, z=-105}:spawn=NATURAL, rift_hound:ef5e0be7-f49e-40be-9c14-50d95d051182@BlockPos{x=219, y=73, z=-102}:spawn=NATURAL, rift_hound:443cf6e1-b126-4fbc-88a4-21a6d61f21a1@BlockPos{x=222, y=72, z=-100}:spawn=NATURAL, rift_hound:2c5d7538-e45a-402c-9248-976998633c92@BlockPos{x=218, y=71, z=-93}:spawn=NATURAL, rift_hound:a849c12f-c34c-46c2-b145-21342a7017e4@BlockPos{x=210, y=73, z=-86}:spawn=NATURAL, rift_hound:726413a2-2047-4d37-808b-b96ecb1a461b@BlockPos{x=215, y=73, z=-51}:spawn=NATURAL, rift_hound:75388d01-2e29-4e46-8bfc-4aa7d4f9ca02@BlockPos{x=215, y=75, z=-36}:spawn=NATURAL, rift_hound:17a9599f-9654-4481-96d3-50d47defa46b@BlockPos{x=212, y=75, z=-40}:spawn=NATURAL, rift_hound:ac42bb77-9be4-4957-b3f5-76263cf21f07@BlockPos{x=221, y=73, z=-38}:spawn=NATURAL, crystal_butterfly:efdf01de-6068-4379-a6c7-19944c25b8a9@BlockPos{x=212, y=75, z=-36}:spawn=NATURAL, lost_sentinel:7404288d-f45f-464b-8d91-f12f1b81a38f@BlockPos{x=216, y=75, z=-31}:spawn=NATURAL, rift_hound:b898f336-8efa-476e-a23a-c842bbb8b912@BlockPos{x=228, y=81, z=-160}:spawn=NATURAL, rift_hound:1a90e7f7-059d-490d-ad9a-2b75b1bea6d9@BlockPos{x=238, y=75, z=-134}:spawn=NATURAL, rift_hound:9bf139c1-7290-4058-8c09-90594e768a52@BlockPos{x=232, y=76, z=-144}:spawn=NATURAL, rift_hound:aa8f3a34-45f7-412e-8d74-0f84365848fb@BlockPos{x=230, y=76, z=-142}:spawn=NATURAL, rift_hound:d222e238-dd7f-4914-9ce2-1bd6406a2fbe@BlockPos{x=236, y=77, z=-141}:spawn=NATURAL, rift_hound:83de4169-578d-4cf4-8d94-f61d9efbb3d1@BlockPos{x=231, y=76, z=-137}:spawn=NATURAL, rift_hound:67854090-be0c-4c97-a6a3-2e7bbf574224@BlockPos{x=234, y=77, z=-140}:spawn=NATURAL, rift_hound:43ada9b0-34e0-434d-b697-c17004d6a6a2@BlockPos{x=239, y=75, z=-136}:spawn=NATURAL, crystal_butterfly:aaf48b0d-5e86-4779-b39e-9422a446b68d@BlockPos{x=230, y=76, z=-129}:spawn=NATURAL, rift_hound:176a2523-f122-41fe-8dfe-138c943d616a@BlockPos{x=226, y=74, z=-121}:spawn=NATURAL, rift_hound:e05caa3e-4697-4ca7-943b-f40b917fe9ff@BlockPos{x=238, y=74, z=-113}:spawn=NATURAL, rift_hound:5060e1c7-97c1-4f67-b8c9-5bffdb4988cf@BlockPos{x=227, y=75, z=-121}:spawn=NATURAL, rift_hound:5395d02d-eb2b-4101-be37-46faf3a7e48e@BlockPos{x=232, y=74, z=-124}:spawn=NATURAL, rift_hound:d3e63f48-1e25-4eb9-b67d-aa3bcc898dbe@BlockPos{x=233, y=75, z=-120}:spawn=NATURAL, rift_hound:568ae1e8-f665-44dc-9278-d0603808be61@BlockPos{x=228, y=75, z=-119}:spawn=NATURAL, rift_hound:c48da08e-5614-4c36-91de-839dc694813d@BlockPos{x=224, y=74, z=-121}:spawn=NATURAL, rift_hound:8c364a0b-24de-4707-8768-fa21cd73f7d7@BlockPos{x=230, y=75, z=-120}:spawn=NATURAL, rift_hound:9a11681c-5817-47fe-86c4-1ef0a44de44d@BlockPos{x=226, y=75, z=-119}:spawn=NATURAL, rift_hound:814b20c5-d3f4-42c3-8ca1-dea7eef47dde@BlockPos{x=229, y=73, z=-127}:spawn=NATURAL, rift_hound:85113f5d-c522-4d92-a079-af8a6340e560@BlockPos{x=235, y=75, z=-122}:spawn=NATURAL, rift_hound:cfb6389f-48aa-4a4a-92b6-f59978f551b4@BlockPos{x=227, y=71, z=-103}:spawn=NATURAL, rift_hound:b7513fff-a18e-438a-928a-b88c3ba458de@BlockPos{x=224, y=75, z=-110}:spawn=NATURAL, crystal_butterfly:5ee0b1e3-be3e-4160-94e8-e155c4f02c80@BlockPos{x=233, y=77, z=-112}:spawn=NATURAL, crystal_butterfly:69e497fe-318f-4b4c-886b-e75e52cfedd1@BlockPos{x=228, y=81, z=-106}:spawn=NATURAL, rift_hound:b422a63d-016d-49eb-964e-dd1f122cbf6e@BlockPos{x=228, y=69, z=-95}:spawn=NATURAL, rift_hound:c2855aae-2ae6-423e-adf5-d1e123c4fdca@BlockPos{x=241, y=76, z=-136}:spawn=NATURAL, rift_hound:0e8adb43-8086-4dc1-ba1b-37e9a27226c2@BlockPos{x=242, y=75, z=-120}:spawn=NATURAL, rift_hound:e586fa17-6d58-43b6-aa9c-9ed5b8afe799@BlockPos{x=242, y=74, z=-125}:spawn=NATURAL, rift_hound:2e81eb0a-c797-49ca-abfe-982c27a533a6@BlockPos{x=250, y=71, z=-39}:spawn=NATURAL, lost_sentinel:2c8d6f66-6a5b-43ab-a413-de29896a73d8@BlockPos{x=245, y=73, z=-22}:spawn=NATURAL, lost_sentinel:a85b4429-0d01-4cc4-b0cf-16c81f956d04@BlockPos{x=245, y=73, z=-23}:spawn=NATURAL, lost_sentinel:739be463-5905-4ac1-9c4e-42f000682b8d@BlockPos{x=242, y=73, z=-24}:spawn=NATURAL, rift_hound:f7c2af05-ea8e-4fe0-9a25-e7e36f1ed1ad@BlockPos{x=254, y=71, z=-32}:spawn=NATURAL, star_deer:c706d747-23c4-48f7-8ca7-e676e1f53398@BlockPos{x=264, y=85, z=-145}:spawn=CHUNK_GENERATION, star_deer:89457059-7d4e-4c50-83db-c1bb11877003@BlockPos{x=263, y=85, z=-145}:spawn=CHUNK_GENERATION, star_deer:856ccb16-9138-4e4e-9a02-5bfbf3a25530@BlockPos{x=262, y=85, z=-156}:spawn=CHUNK_GENERATION, star_deer:5d7c4e27-c08c-4cca-9ecd-0b42c436c3fd@BlockPos{x=261, y=85, z=-158}:spawn=CHUNK_GENERATION, star_deer:9a4c142a-d0d1-4b6e-9d78-1379a4a160b6@BlockPos{x=265, y=80, z=-134}:spawn=CHUNK_GENERATION, star_deer:b53648b2-18b9-41d1-8338-115e05a8a472@BlockPos{x=261, y=69, z=-86}:spawn=CHUNK_GENERATION] NOT_NEW_NATURAL_JOIN
+WILD275_NATIVE PLAYER_CHUNK_MOVE pos=BlockPos{x=270, y=70, z=-50} chunk=[16, -4] entityTicks=false loaded=1369
+WILD275_NATIVE PHASE phase=sky anchor=BlockPos{x=270, y=70, z=-50} biome=far_rift_sky_isles sky=true isVillage=false moon=0 startedTick=8728 wanted=[floating_whale]
+WILD275_NATIVE READY_NATIVE_NIGHT phase=sky full=true entityTick=true spawnableChunks=289 pos=BlockPos{x=270, y=70, z=-50} villagers=0 village=false skyDarken=6 loaded=1283
+WILD275_NATIVE JOIN_EVENT type=star_deer uuid=6caf6da2-bede-4bf3-b23b-d08e2c7302e6 actualSpawnType=CHUNK_GENERATION naturalFinalize=false accelerated=false
+WILD275_NATIVE JOIN_EVENT type=star_deer uuid=21365708-59a9-405c-91a7-c9d8becfcb99 actualSpawnType=CHUNK_GENERATION naturalFinalize=false accelerated=false
+WILD275_NATIVE JOIN_EVENT type=star_deer uuid=25822fe3-18f0-4f6f-8aef-94d8f0debacd actualSpawnType=CHUNK_GENERATION naturalFinalize=false accelerated=false
+WILD275_NATIVE JOIN_EVENT type=rock_shell uuid=0aec7b0b-5f20-4e05-b93a-1fff3ebb1f7b actualSpawnType=CHUNK_GENERATION naturalFinalize=false accelerated=false
+WILD275_NATIVE JOIN_EVENT type=rock_shell uuid=47538933-5442-4824-9fea-40b133915079 actualSpawnType=CHUNK_GENERATION naturalFinalize=false accelerated=false
+WILD275_NATIVE FINALIZE type=lost_sentinel uuid=58c6cc07-77a8-48c3-bbbc-f80bd763b1fd position=BlockPos{x=197, y=74, z=-33} tick=8811 spawnReason=NATURAL biome=far_rift_shattered_court
+WILD275_NATIVE JOIN_EVENT type=lost_sentinel uuid=58c6cc07-77a8-48c3-bbbc-f80bd763b1fd actualSpawnType=NATURAL naturalFinalize=true accelerated=false
+WILD275_NATIVE FARRIFT_OBSERVED_LIVE type=lost_sentinel sameUUID=58c6cc07-77a8-48c3-bbbc-f80bd763b1fd actualWorld=true noBehaviorClaim=true
+WILD275_NATIVE JOIN type=lost_sentinel uuid=58c6cc07-77a8-48c3-bbbc-f80bd763b1fd pos=BlockPos{x=197, y=74, z=-33} biome=far_rift_shattered_court natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=8811 phase=sky
+WILD275_NATIVE FARRIFT_PURE_ORDINARY phase=sky elapsed=100 actualNative=[rift_hound, crystal_butterfly, lost_sentinel, court_guard] placement={court_guard=4, crystal_butterfly=15, lost_sentinel=12, rift_hound=112}
+WILD275_NATIVE FINALIZE type=rift_hound uuid=da403504-5bf2-42aa-bf8d-f488e80ad597 position=BlockPos{x=191, y=76, z=-90} tick=8933 spawnReason=NATURAL biome=far_rift_starlit_woods
+WILD275_NATIVE JOIN_EVENT type=rift_hound uuid=da403504-5bf2-42aa-bf8d-f488e80ad597 actualSpawnType=NATURAL naturalFinalize=true accelerated=false
+WILD275_NATIVE FARRIFT_OBSERVED_LIVE type=rift_hound sameUUID=da403504-5bf2-42aa-bf8d-f488e80ad597 actualWorld=true noBehaviorClaim=true
+WILD275_NATIVE JOIN type=rift_hound uuid=da403504-5bf2-42aa-bf8d-f488e80ad597 pos=BlockPos{x=191, y=76, z=-90} biome=far_rift_starlit_woods natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=8933 phase=sky
+WILD275_NATIVE FARRIFT_PURE_ORDINARY phase=sky elapsed=200 actualNative=[rift_hound, crystal_butterfly, lost_sentinel, court_guard] placement={court_guard=4, crystal_butterfly=15, lost_sentinel=12, rift_hound=116}
+WILD275_NATIVE FINALIZE type=rift_hound uuid=54c16e82-433b-41c9-bb93-a6ed604163b8 position=BlockPos{x=257, y=78, z=-127} tick=8959 spawnReason=NATURAL biome=far_rift_starlit_woods
+WILD275_NATIVE JOIN_EVENT type=rift_hound uuid=54c16e82-433b-41c9-bb93-a6ed604163b8 actualSpawnType=NATURAL naturalFinalize=true accelerated=false
+WILD275_NATIVE FINALIZE type=rift_hound uuid=be18bbc3-b3d2-4df8-8776-31d07f7ffe0e position=BlockPos{x=257, y=78, z=-124} tick=8959 spawnReason=NATURAL biome=far_rift_starlit_woods
+WILD275_NATIVE JOIN_EVENT type=rift_hound uuid=be18bbc3-b3d2-4df8-8776-31d07f7ffe0e actualSpawnType=NATURAL naturalFinalize=true accelerated=false
+WILD275_NATIVE FARRIFT_OBSERVED_LIVE type=rift_hound sameUUID=54c16e82-433b-41c9-bb93-a6ed604163b8 actualWorld=true noBehaviorClaim=true
+WILD275_NATIVE JOIN type=rift_hound uuid=54c16e82-433b-41c9-bb93-a6ed604163b8 pos=BlockPos{x=257, y=78, z=-127} biome=far_rift_starlit_woods natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=8959 phase=sky
+WILD275_NATIVE FARRIFT_OBSERVED_LIVE type=rift_hound sameUUID=be18bbc3-b3d2-4df8-8776-31d07f7ffe0e actualWorld=true noBehaviorClaim=true
+WILD275_NATIVE JOIN type=rift_hound uuid=be18bbc3-b3d2-4df8-8776-31d07f7ffe0e pos=BlockPos{x=257, y=78, z=-124} biome=far_rift_starlit_woods natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=8959 phase=sky
+WILD275_NATIVE FINALIZE type=lost_sentinel uuid=b2efd93c-c8f7-43c4-9529-adaa7fc68467 position=BlockPos{x=245, y=72, z=-29} tick=9011 spawnReason=NATURAL biome=far_rift_shattered_court
+WILD275_NATIVE JOIN_EVENT type=lost_sentinel uuid=b2efd93c-c8f7-43c4-9529-adaa7fc68467 actualSpawnType=NATURAL naturalFinalize=true accelerated=false
+WILD275_NATIVE FINALIZE type=court_guard uuid=e110f7fe-c12a-417b-9432-f3aee8217bf9 position=BlockPos{x=242, y=72, z=-30} tick=9011 spawnReason=NATURAL biome=far_rift_shattered_court
+WILD275_NATIVE JOIN_EVENT type=court_guard uuid=e110f7fe-c12a-417b-9432-f3aee8217bf9 actualSpawnType=NATURAL naturalFinalize=true accelerated=false
+WILD275_NATIVE FARRIFT_OBSERVED_LIVE type=lost_sentinel sameUUID=b2efd93c-c8f7-43c4-9529-adaa7fc68467 actualWorld=true noBehaviorClaim=true
+WILD275_NATIVE JOIN type=lost_sentinel uuid=b2efd93c-c8f7-43c4-9529-adaa7fc68467 pos=BlockPos{x=245, y=72, z=-29} biome=far_rift_shattered_court natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=9011 phase=sky
+WILD275_NATIVE FARRIFT_OBSERVED_LIVE type=court_guard sameUUID=e110f7fe-c12a-417b-9432-f3aee8217bf9 actualWorld=true noBehaviorClaim=true
+WILD275_NATIVE JOIN type=court_guard uuid=e110f7fe-c12a-417b-9432-f3aee8217bf9 pos=BlockPos{x=242, y=72, z=-30} biome=far_rift_shattered_court natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=9011 phase=sky
+WILD275_NATIVE FARRIFT_PURE_ORDINARY phase=sky elapsed=300 actualNative=[rift_hound, crystal_butterfly, lost_sentinel, court_guard] placement={court_guard=6, crystal_butterfly=15, lost_sentinel=13, rift_hound=125}
+WILD275_NATIVE FINALIZE type=rift_hound uuid=424663a9-cc52-46b1-8213-75def81f2291 position=BlockPos{x=189, y=72, z=-68} tick=9073 spawnReason=NATURAL biome=far_rift_starlit_woods
+WILD275_NATIVE JOIN_EVENT type=rift_hound uuid=424663a9-cc52-46b1-8213-75def81f2291 actualSpawnType=NATURAL naturalFinalize=true accelerated=false
+WILD275_NATIVE FARRIFT_OBSERVED_LIVE type=rift_hound sameUUID=424663a9-cc52-46b1-8213-75def81f2291 actualWorld=true noBehaviorClaim=true
+WILD275_NATIVE JOIN type=rift_hound uuid=424663a9-cc52-46b1-8213-75def81f2291 pos=BlockPos{x=189, y=72, z=-68} biome=far_rift_starlit_woods natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=9073 phase=sky
+WILD275_NATIVE FINALIZE type=crystal_butterfly uuid=13e35dbe-5aa4-48ee-bd47-cda34192f1f9 position=BlockPos{x=268, y=79, z=-115} tick=9108 spawnReason=NATURAL biome=far_rift_starlit_woods
+WILD275_NATIVE JOIN_EVENT type=crystal_butterfly uuid=13e35dbe-5aa4-48ee-bd47-cda34192f1f9 actualSpawnType=NATURAL naturalFinalize=true accelerated=false
+WILD275_NATIVE FARRIFT_OBSERVED_LIVE type=crystal_butterfly sameUUID=13e35dbe-5aa4-48ee-bd47-cda34192f1f9 actualWorld=true noBehaviorClaim=true
+WILD275_NATIVE JOIN type=crystal_butterfly uuid=13e35dbe-5aa4-48ee-bd47-cda34192f1f9 pos=BlockPos{x=268, y=79, z=-115} biome=far_rift_starlit_woods natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=9108 phase=sky
+WILD275_NATIVE FINALIZE type=crystal_butterfly uuid=77dd29e4-a4ac-40a0-a3cc-b4f519f8cce8 position=BlockPos{x=229, y=73, z=-33} tick=9122 spawnReason=NATURAL biome=far_rift_shattered_court
+WILD275_NATIVE JOIN_EVENT type=crystal_butterfly uuid=77dd29e4-a4ac-40a0-a3cc-b4f519f8cce8 actualSpawnType=NATURAL naturalFinalize=true accelerated=false
+WILD275_NATIVE FINALIZE type=crystal_butterfly uuid=bb726658-694d-450d-9b35-08deab48b388 position=BlockPos{x=230, y=73, z=-33} tick=9122 spawnReason=NATURAL biome=far_rift_shattered_court
+WILD275_NATIVE JOIN_EVENT type=crystal_butterfly uuid=bb726658-694d-450d-9b35-08deab48b388 actualSpawnType=NATURAL naturalFinalize=true accelerated=false
+WILD275_NATIVE FARRIFT_OBSERVED_LIVE type=crystal_butterfly sameUUID=77dd29e4-a4ac-40a0-a3cc-b4f519f8cce8 actualWorld=true noBehaviorClaim=true
+WILD275_NATIVE JOIN type=crystal_butterfly uuid=77dd29e4-a4ac-40a0-a3cc-b4f519f8cce8 pos=BlockPos{x=229, y=73, z=-33} biome=far_rift_shattered_court natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=9122 phase=sky
+WILD275_NATIVE FARRIFT_OBSERVED_LIVE type=crystal_butterfly sameUUID=bb726658-694d-450d-9b35-08deab48b388 actualWorld=true noBehaviorClaim=true
+WILD275_NATIVE JOIN type=crystal_butterfly uuid=bb726658-694d-450d-9b35-08deab48b388 pos=BlockPos{x=230, y=73, z=-33} biome=far_rift_shattered_court natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=9122 phase=sky
+WILD275_NATIVE FINALIZE type=rift_hound uuid=998c68bd-9175-4e50-a90b-9e86d4a935a1 position=BlockPos{x=220, y=73, z=-123} tick=9125 spawnReason=NATURAL biome=far_rift_starlit_woods
+WILD275_NATIVE JOIN_EVENT type=rift_hound uuid=998c68bd-9175-4e50-a90b-9e86d4a935a1 actualSpawnType=NATURAL naturalFinalize=true accelerated=false
+WILD275_NATIVE FARRIFT_OBSERVED_LIVE type=rift_hound sameUUID=998c68bd-9175-4e50-a90b-9e86d4a935a1 actualWorld=true noBehaviorClaim=true
+WILD275_NATIVE JOIN type=rift_hound uuid=998c68bd-9175-4e50-a90b-9e86d4a935a1 pos=BlockPos{x=220, y=73, z=-123} biome=far_rift_starlit_woods natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=9125 phase=sky
+WILD275_NATIVE FINALIZE type=rift_hound uuid=ffe6c985-9865-49cc-aac8-60da884b1e3d position=BlockPos{x=308, y=81, z=-7} tick=9145 spawnReason=NATURAL biome=far_rift_void_wastes
+WILD275_NATIVE JOIN_EVENT type=rift_hound uuid=ffe6c985-9865-49cc-aac8-60da884b1e3d actualSpawnType=NATURAL naturalFinalize=true accelerated=false
+WILD275_NATIVE FARRIFT_OBSERVED_LIVE type=rift_hound sameUUID=ffe6c985-9865-49cc-aac8-60da884b1e3d actualWorld=true noBehaviorClaim=true
+WILD275_NATIVE JOIN type=rift_hound uuid=ffe6c985-9865-49cc-aac8-60da884b1e3d pos=BlockPos{x=308, y=81, z=-7} biome=far_rift_void_wastes natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=9145 phase=sky
+WILD275_NATIVE FARRIFT_PURE_ORDINARY phase=sky elapsed=400 actualNative=[rift_hound, crystal_butterfly, lost_sentinel, court_guard] placement={court_guard=6, crystal_butterfly=18, lost_sentinel=13, rift_hound=130, void_eel=1}
+WILD275_NATIVE FINALIZE type=rift_hound uuid=a856b83c-1099-45ed-bf33-39c19013c74d position=BlockPos{x=187, y=76, z=-80} tick=9159 spawnReason=NATURAL biome=far_rift_starlit_woods
+WILD275_NATIVE JOIN_EVENT type=rift_hound uuid=a856b83c-1099-45ed-bf33-39c19013c74d actualSpawnType=NATURAL naturalFinalize=true accelerated=true
+WILD275_NATIVE FINALIZE type=rift_hound uuid=bb648e13-c3dd-435a-8404-8a8ea2c70e1f position=BlockPos{x=190, y=76, z=-80} tick=9159 spawnReason=NATURAL biome=far_rift_starlit_woods
+WILD275_NATIVE JOIN_EVENT type=rift_hound uuid=bb648e13-c3dd-435a-8404-8a8ea2c70e1f actualSpawnType=NATURAL naturalFinalize=true accelerated=true
+WILD275_NATIVE FARRIFT_OBSERVED_LIVE type=rift_hound sameUUID=a856b83c-1099-45ed-bf33-39c19013c74d actualWorld=true noBehaviorClaim=true
+WILD275_NATIVE JOIN type=rift_hound uuid=a856b83c-1099-45ed-bf33-39c19013c74d pos=BlockPos{x=187, y=76, z=-80} biome=far_rift_starlit_woods natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=9159 phase=sky
+WILD275_NATIVE FARRIFT_OBSERVED_LIVE type=rift_hound sameUUID=bb648e13-c3dd-435a-8404-8a8ea2c70e1f actualWorld=true noBehaviorClaim=true
+WILD275_NATIVE JOIN type=rift_hound uuid=bb648e13-c3dd-435a-8404-8a8ea2c70e1f pos=BlockPos{x=190, y=76, z=-80} biome=far_rift_starlit_woods natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=9159 phase=sky
+WILD275_NATIVE FINALIZE type=lost_sentinel uuid=a79ddba9-ba22-4ce6-a6ee-1613c7be579c position=BlockPos{x=247, y=72, z=-30} tick=9196 spawnReason=NATURAL biome=far_rift_shattered_court
+WILD275_NATIVE JOIN_EVENT type=lost_sentinel uuid=a79ddba9-ba22-4ce6-a6ee-1613c7be579c actualSpawnType=NATURAL naturalFinalize=true accelerated=true
+WILD275_NATIVE FINALIZE type=court_guard uuid=0a5af962-790f-44c4-a439-d0a6b0fa9e5f position=BlockPos{x=245, y=72, z=-29} tick=9196 spawnReason=NATURAL biome=far_rift_shattered_court
+WILD275_NATIVE JOIN_EVENT type=court_guard uuid=0a5af962-790f-44c4-a439-d0a6b0fa9e5f actualSpawnType=NATURAL naturalFinalize=true accelerated=true
+WILD275_NATIVE FINALIZE type=lost_sentinel uuid=571961a0-95ea-4f90-b41f-9bfa0f4ecec6 position=BlockPos{x=244, y=72, z=-32} tick=9196 spawnReason=NATURAL biome=far_rift_shattered_court
+WILD275_NATIVE JOIN_EVENT type=lost_sentinel uuid=571961a0-95ea-4f90-b41f-9bfa0f4ecec6 actualSpawnType=NATURAL naturalFinalize=true accelerated=true
+WILD275_NATIVE FARRIFT_OBSERVED_LIVE type=lost_sentinel sameUUID=a79ddba9-ba22-4ce6-a6ee-1613c7be579c actualWorld=true noBehaviorClaim=true
+WILD275_NATIVE JOIN type=lost_sentinel uuid=a79ddba9-ba22-4ce6-a6ee-1613c7be579c pos=BlockPos{x=247, y=72, z=-30} biome=far_rift_shattered_court natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=9196 phase=sky
+WILD275_NATIVE FARRIFT_OBSERVED_LIVE type=court_guard sameUUID=0a5af962-790f-44c4-a439-d0a6b0fa9e5f actualWorld=true noBehaviorClaim=true
+WILD275_NATIVE JOIN type=court_guard uuid=0a5af962-790f-44c4-a439-d0a6b0fa9e5f pos=BlockPos{x=245, y=72, z=-29} biome=far_rift_shattered_court natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=9196 phase=sky
+WILD275_NATIVE FARRIFT_OBSERVED_LIVE type=lost_sentinel sameUUID=571961a0-95ea-4f90-b41f-9bfa0f4ecec6 actualWorld=true noBehaviorClaim=true
+WILD275_NATIVE JOIN type=lost_sentinel uuid=571961a0-95ea-4f90-b41f-9bfa0f4ecec6 pos=BlockPos{x=244, y=72, z=-32} biome=far_rift_shattered_court natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=9196 phase=sky
+WILD275_NATIVE FARRIFT_PURE_ORDINARY phase=sky elapsed=500 actualNative=[rift_hound, crystal_butterfly, lost_sentinel, court_guard] placement={court_guard=7, crystal_butterfly=18, lost_sentinel=15, rift_hound=132, void_eel=1}
+WILD275_NATIVE FINALIZE type=crystal_butterfly uuid=168c3b9d-9e57-41a0-8b15-637324a7709f position=BlockPos{x=259, y=74, z=-28} tick=9287 spawnReason=NATURAL biome=far_rift_shattered_court
+WILD275_NATIVE JOIN_EVENT type=crystal_butterfly uuid=168c3b9d-9e57-41a0-8b15-637324a7709f actualSpawnType=NATURAL naturalFinalize=true accelerated=true
+WILD275_NATIVE FARRIFT_OBSERVED_LIVE type=crystal_butterfly sameUUID=168c3b9d-9e57-41a0-8b15-637324a7709f actualWorld=true noBehaviorClaim=true
+WILD275_NATIVE JOIN type=crystal_butterfly uuid=168c3b9d-9e57-41a0-8b15-637324a7709f pos=BlockPos{x=259, y=74, z=-28} biome=far_rift_shattered_court natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=9287 phase=sky
+WILD275_NATIVE FINALIZE type=crystal_butterfly uuid=5aa547ff-5e7a-4b8f-a89b-c2501c5ad188 position=BlockPos{x=294, y=71, z=-105} tick=9288 spawnReason=NATURAL biome=far_rift_starlit_woods
+WILD275_NATIVE JOIN_EVENT type=crystal_butterfly uuid=5aa547ff-5e7a-4b8f-a89b-c2501c5ad188 actualSpawnType=NATURAL naturalFinalize=true accelerated=true
+WILD275_NATIVE FINALIZE type=crystal_butterfly uuid=dbe46b6e-f271-46e9-8026-995e522ba73a position=BlockPos{x=295, y=71, z=-105} tick=9288 spawnReason=NATURAL biome=far_rift_starlit_woods
+WILD275_NATIVE JOIN_EVENT type=crystal_butterfly uuid=dbe46b6e-f271-46e9-8026-995e522ba73a actualSpawnType=NATURAL naturalFinalize=true accelerated=true
+WILD275_NATIVE FARRIFT_OBSERVED_LIVE type=crystal_butterfly sameUUID=5aa547ff-5e7a-4b8f-a89b-c2501c5ad188 actualWorld=true noBehaviorClaim=true
+WILD275_NATIVE JOIN type=crystal_butterfly uuid=5aa547ff-5e7a-4b8f-a89b-c2501c5ad188 pos=BlockPos{x=294, y=71, z=-105} biome=far_rift_starlit_woods natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=9288 phase=sky
+WILD275_NATIVE FARRIFT_OBSERVED_LIVE type=crystal_butterfly sameUUID=dbe46b6e-f271-46e9-8026-995e522ba73a actualWorld=true noBehaviorClaim=true
+WILD275_NATIVE JOIN type=crystal_butterfly uuid=dbe46b6e-f271-46e9-8026-995e522ba73a pos=BlockPos{x=295, y=71, z=-105} biome=far_rift_starlit_woods natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=9288 phase=sky
+WILD275_NATIVE SAVED_OR_PRESENT_NATIVE_CENSUS phase=sky candidates=[rift_hound:da403504-5bf2-42aa-bf8d-f488e80ad597@BlockPos{x=191, y=76, z=-90}:spawn=NATURAL, rift_hound:424663a9-cc52-46b1-8213-75def81f2291@BlockPos{x=189, y=72, z=-68}:spawn=NATURAL, rift_hound:bb648e13-c3dd-435a-8404-8a8ea2c70e1f@BlockPos{x=186, y=76, z=-80}:spawn=NATURAL, crystal_butterfly:909d086d-5602-4106-82e1-d3f1b7739021@BlockPos{x=187, y=72, z=-62}:spawn=NATURAL, rift_hound:e70a61fd-02ed-4473-8801-1ff9058ca016@BlockPos{x=189, y=73, z=-49}:spawn=NATURAL, crystal_butterfly:1741f83f-9bb1-4fe2-8fff-4a8a5cf94e87@BlockPos{x=191, y=75, z=-55}:spawn=NATURAL, rift_hound:130cdbc0-442b-4c32-a07a-95fa7789ce7d@BlockPos{x=184, y=72, z=-34}:spawn=NATURAL, court_guard:ec0e7ccd-7c7a-4c2e-be57-59d321fcd67f@BlockPos{x=189, y=74, z=-41}:spawn=NATURAL, crystal_butterfly:9ca07c47-fe81-441c-a3ae-e606a22965d3@BlockPos{x=191, y=78, z=-34}:spawn=NATURAL, lost_sentinel:b78508f6-eba3-451e-a1da-0457858d2d3f@BlockPos{x=189, y=74, z=-32}:spawn=NATURAL, rift_hound:5e353e58-bed3-4705-a561-06c6328aefae@BlockPos{x=201, y=72, z=-133}:spawn=NATURAL, rift_hound:9c85a227-8ac0-4268-a690-47e7af7113aa@BlockPos{x=205, y=75, z=-139}:spawn=NATURAL, rift_hound:246893b7-43c5-4513-acde-f356c2235847@BlockPos{x=201, y=73, z=-134}:spawn=NATURAL, rift_hound:d11e4d59-96f4-42d6-857c-449c73cd3608@BlockPos{x=197, y=75, z=-99}:spawn=NATURAL, rift_hound:a856b83c-1099-45ed-bf33-39c19013c74d@BlockPos{x=194, y=76, z=-85}:spawn=NATURAL, crystal_butterfly:4c80d6e0-9bdd-43a8-9c30-277caa5e73ef@BlockPos{x=201, y=75, z=-66}:spawn=NATURAL, crystal_butterfly:d053b22d-ca94-49a8-8844-cc3b2641a7f9@BlockPos{x=205, y=74, z=-62}:spawn=NATURAL, crystal_butterfly:115e6d8d-23f9-4173-acd6-29ac3f1d7207@BlockPos{x=192, y=74, z=-52}:spawn=NATURAL, court_guard:ced9d601-5191-45d0-892c-d5a46b6ef714@BlockPos{x=197, y=75, z=-40}:spawn=NATURAL, court_guard:b2a3e3bd-c8b4-4b41-8afd-2980ec2486ba@BlockPos{x=202, y=75, z=-38}:spawn=NATURAL, rift_hound:ac675981-044c-4ac2-a2d9-060db7540f7b@BlockPos{x=199, y=78, z=-46}:spawn=NATURAL, rift_hound:21141ce5-271d-46c3-bb33-9b199dd15547@BlockPos{x=198, y=75, z=-38}:spawn=NATURAL, lost_sentinel:f37c0670-5662-43ef-b562-f0df8042fcb6@BlockPos{x=197, y=74, z=-33}:spawn=NATURAL, lost_sentinel:fbc2416d-7ffe-4bd4-ab6e-4a6663e82cb5@BlockPos{x=196, y=75, z=-39}:spawn=NATURAL, lost_sentinel:58c6cc07-77a8-48c3-bbbc-f80bd763b1fd@BlockPos{x=198, y=75, z=-36}:spawn=NATURAL, lost_sentinel:c1d20cf9-9e33-4bb9-90ee-5d74e75e40c5@BlockPos{x=200, y=74, z=-33}:spawn=NATURAL, crystal_butterfly:065f10fe-3233-4f2e-b57d-2e2181820a0a@BlockPos{x=204, y=81, z=-42}:spawn=NATURAL, lost_sentinel:45b52bbb-3c6e-4948-b0a0-2f9dbb7e9d65@BlockPos{x=195, y=73, z=-29}:spawn=NATURAL, lost_sentinel:a7dde043-f4aa-4cae-9525-df44adfc5409@BlockPos{x=206, y=75, z=-28}:spawn=NATURAL, rift_hound:abb62d61-b9bf-4631-9b2d-6d0087b015dc@BlockPos{x=219, y=73, z=-140}:spawn=NATURAL, rift_hound:bf1fd70d-49b3-4d4c-90a8-4d510ad85f5f@BlockPos{x=223, y=73, z=-136}:spawn=NATURAL, rift_hound:09009592-5c6e-4a3b-9cf5-02b3b123182c@BlockPos{x=223, y=72, z=-130}:spawn=NATURAL, rift_hound:05acac37-7b83-410e-babd-bd5a35bbf7bc@BlockPos{x=209, y=73, z=-136}:spawn=NATURAL, rift_hound:a5f4891f-306b-4fc4-b3a9-75b815c3787b@BlockPos{x=219, y=74, z=-117}:spawn=NATURAL, rift_hound:0f300b6d-827e-4a39-8f76-056164644805@BlockPos{x=211, y=73, z=-113}:spawn=NATURAL, rift_hound:998c68bd-9175-4e50-a90b-9e86d4a935a1@BlockPos{x=220, y=73, z=-123}:spawn=NATURAL, rift_hound:ef5e0be7-f49e-40be-9c14-50d95d051182@BlockPos{x=219, y=73, z=-102}:spawn=NATURAL, rift_hound:443cf6e1-b126-4fbc-88a4-21a6d61f21a1@BlockPos{x=222, y=72, z=-100}:spawn=NATURAL, crystal_butterfly:de822517-d982-4f83-8035-f10b9295c16a@BlockPos{x=217, y=80, z=-98}:spawn=NATURAL, rift_hound:a849c12f-c34c-46c2-b145-21342a7017e4@BlockPos{x=210, y=73, z=-86}:spawn=NATURAL, rift_hound:726413a2-2047-4d37-808b-b96ecb1a461b@BlockPos{x=215, y=73, z=-51}:spawn=NATURAL, rift_hound:75388d01-2e29-4e46-8bfc-4aa7d4f9ca02@BlockPos{x=215, y=75, z=-36}:spawn=NATURAL, rift_hound:17a9599f-9654-4481-96d3-50d47defa46b@BlockPos{x=212, y=75, z=-40}:spawn=NATURAL, rift_hound:ac42bb77-9be4-4957-b3f5-76263cf21f07@BlockPos{x=221, y=73, z=-38}:spawn=NATURAL, lost_sentinel:7404288d-f45f-464b-8d91-f12f1b81a38f@BlockPos{x=214, y=76, z=-32}:spawn=NATURAL, rift_hound:1a90e7f7-059d-490d-ad9a-2b75b1bea6d9@BlockPos{x=238, y=75, z=-134}:spawn=NATURAL, rift_hound:d222e238-dd7f-4914-9ce2-1bd6406a2fbe@BlockPos{x=236, y=77, z=-141}:spawn=NATURAL, rift_hound:83de4169-578d-4cf4-8d94-f61d9efbb3d1@BlockPos{x=231, y=76, z=-137}:spawn=NATURAL, rift_hound:67854090-be0c-4c97-a6a3-2e7bbf574224@BlockPos{x=234, y=77, z=-140}:spawn=NATURAL, rift_hound:43ada9b0-34e0-434d-b697-c17004d6a6a2@BlockPos{x=239, y=75, z=-136}:spawn=NATURAL, crystal_butterfly:aaf48b0d-5e86-4779-b39e-9422a446b68d@BlockPos{x=230, y=76, z=-129}:spawn=NATURAL, rift_hound:176a2523-f122-41fe-8dfe-138c943d616a@BlockPos{x=226, y=74, z=-121}:spawn=NATURAL, rift_hound:5060e1c7-97c1-4f67-b8c9-5bffdb4988cf@BlockPos{x=227, y=75, z=-121}:spawn=NATURAL, rift_hound:5395d02d-eb2b-4101-be37-46faf3a7e48e@BlockPos{x=232, y=74, z=-124}:spawn=NATURAL, rift_hound:8c364a0b-24de-4707-8768-fa21cd73f7d7@BlockPos{x=230, y=75, z=-120}:spawn=NATURAL, rift_hound:9a11681c-5817-47fe-86c4-1ef0a44de44d@BlockPos{x=226, y=75, z=-119}:spawn=NATURAL, rift_hound:814b20c5-d3f4-42c3-8ca1-dea7eef47dde@BlockPos{x=229, y=73, z=-127}:spawn=NATURAL, rift_hound:85113f5d-c522-4d92-a079-af8a6340e560@BlockPos{x=235, y=75, z=-122}:spawn=NATURAL, rift_hound:cfb6389f-48aa-4a4a-92b6-f59978f551b4@BlockPos{x=227, y=71, z=-103}:spawn=NATURAL, rift_hound:b7513fff-a18e-438a-928a-b88c3ba458de@BlockPos{x=224, y=75, z=-110}:spawn=NATURAL, crystal_butterfly:bb726658-694d-450d-9b35-08deab48b388@BlockPos{x=225, y=72, z=-39}:spawn=NATURAL, crystal_butterfly:77dd29e4-a4ac-40a0-a3cc-b4f519f8cce8@BlockPos{x=231, y=74, z=-38}:spawn=NATURAL, rift_hound:c2855aae-2ae6-423e-adf5-d1e123c4fdca@BlockPos{x=241, y=76, z=-136}:spawn=NATURAL, rift_hound:be18bbc3-b3d2-4df8-8776-31d07f7ffe0e@BlockPos{x=253, y=76, z=-124}:spawn=NATURAL, rift_hound:2e81eb0a-c797-49ca-abfe-982c27a533a6@BlockPos{x=254, y=70, z=-34}:spawn=NATURAL, lost_sentinel:2c8d6f66-6a5b-43ab-a413-de29896a73d8@BlockPos{x=250, y=73, z=-23}:spawn=NATURAL, lost_sentinel:a85b4429-0d01-4cc4-b0cf-16c81f956d04@BlockPos{x=247, y=73, z=-21}:spawn=NATURAL, lost_sentinel:739be463-5905-4ac1-9c4e-42f000682b8d@BlockPos{x=243, y=73, z=-24}:spawn=NATURAL, rift_hound:f7c2af05-ea8e-4fe0-9a25-e7e36f1ed1ad@BlockPos{x=252, y=74, z=-20}:spawn=NATURAL, lost_sentinel:b2efd93c-c8f7-43c4-9529-adaa7fc68467@BlockPos{x=243, y=72, z=-29}:spawn=NATURAL, court_guard:e110f7fe-c12a-417b-9432-f3aee8217bf9@BlockPos{x=242, y=72, z=-30}:spawn=NATURAL, lost_sentinel:a79ddba9-ba22-4ce6-a6ee-1613c7be579c@BlockPos{x=247, y=72, z=-27}:spawn=NATURAL, court_guard:0a5af962-790f-44c4-a439-d0a6b0fa9e5f@BlockPos{x=245, y=72, z=-29}:spawn=NATURAL, lost_sentinel:571961a0-95ea-4f90-b41f-9bfa0f4ecec6@BlockPos{x=244, y=72, z=-29}:spawn=NATURAL, star_deer:9a4c142a-d0d1-4b6e-9d78-1379a4a160b6@BlockPos{x=265, y=80, z=-134}:spawn=CHUNK_GENERATION, rift_hound:54c16e82-433b-41c9-bb93-a6ed604163b8@BlockPos{x=262, y=79, z=-122}:spawn=NATURAL, crystal_butterfly:13e35dbe-5aa4-48ee-bd47-cda34192f1f9@BlockPos{x=264, y=83, z=-116}:spawn=NATURAL, star_deer:b53648b2-18b9-41d1-8338-115e05a8a472@BlockPos{x=259, y=69, z=-88}:spawn=CHUNK_GENERATION, crystal_butterfly:168c3b9d-9e57-41a0-8b15-637324a7709f@BlockPos{x=259, y=74, z=-28}:spawn=NATURAL, rock_shell:0aec7b0b-5f20-4e05-b93a-1fff3ebb1f7b@BlockPos{x=296, y=75, z=2}:spawn=CHUNK_GENERATION, rock_shell:47538933-5442-4824-9fea-40b133915079@BlockPos{x=290, y=69, z=3}:spawn=CHUNK_GENERATION, crystal_butterfly:5aa547ff-5e7a-4b8f-a89b-c2501c5ad188@BlockPos{x=294, y=71, z=-105}:spawn=NATURAL, crystal_butterfly:dbe46b6e-f271-46e9-8026-995e522ba73a@BlockPos{x=295, y=71, z=-105}:spawn=NATURAL, star_deer:0efda594-da0e-4a36-91f0-d99186422282@BlockPos{x=298, y=80, z=-24}:spawn=CHUNK_GENERATION, star_deer:21365708-59a9-405c-91a7-c9d8becfcb99@BlockPos{x=306, y=73, z=-77}:spawn=CHUNK_GENERATION, star_deer:25822fe3-18f0-4f6f-8aef-94d8f0debacd@BlockPos{x=307, y=73, z=-79}:spawn=CHUNK_GENERATION, star_deer:6caf6da2-bede-4bf3-b23b-d08e2c7302e6@BlockPos{x=305, y=81, z=-2}:spawn=CHUNK_GENERATION, rift_hound:ffe6c985-9865-49cc-aac8-60da884b1e3d@BlockPos{x=307, y=81, z=-8}:spawn=NATURAL] NOT_NEW_NATURAL_JOIN
+WILD275_NATIVE PLAYER_CHUNK_MOVE pos=BlockPos{x=184, y=73, z=-40} chunk=[11, -3] entityTicks=true loaded=1471
+WILD275_NATIVE PHASE phase=court anchor=BlockPos{x=184, y=73, z=-40} biome=far_rift_shattered_court sky=true isVillage=false moon=0 startedTick=9296 wanted=[rock_shell, lost_sentinel, court_guard]
+WILD275_NATIVE READY_NATIVE_NIGHT phase=court full=true entityTick=true spawnableChunks=289 pos=BlockPos{x=184, y=73, z=-40} villagers=0 village=false skyDarken=6 loaded=1471
+WILD275_NATIVE FINALIZE type=crystal_butterfly uuid=f1260e8c-e8a3-416b-9e12-e0344c3e9674 position=BlockPos{x=235, y=74, z=-110} tick=9303 spawnReason=NATURAL biome=far_rift_starlit_woods
+WILD275_NATIVE JOIN_EVENT type=crystal_butterfly uuid=f1260e8c-e8a3-416b-9e12-e0344c3e9674 actualSpawnType=NATURAL naturalFinalize=true accelerated=false
+WILD275_NATIVE FARRIFT_OBSERVED_LIVE type=crystal_butterfly sameUUID=f1260e8c-e8a3-416b-9e12-e0344c3e9674 actualWorld=true noBehaviorClaim=true
+WILD275_NATIVE JOIN type=crystal_butterfly uuid=f1260e8c-e8a3-416b-9e12-e0344c3e9674 pos=BlockPos{x=235, y=74, z=-110} biome=far_rift_starlit_woods natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=9303 phase=court
+WILD275_NATIVE FINALIZE type=rift_hound uuid=2188b48b-c9b9-4578-a50e-babcdc417ca9 position=BlockPos{x=186, y=75, z=-98} tick=9311 spawnReason=NATURAL biome=far_rift_starlit_woods
+WILD275_NATIVE JOIN_EVENT type=rift_hound uuid=2188b48b-c9b9-4578-a50e-babcdc417ca9 actualSpawnType=NATURAL naturalFinalize=true accelerated=false
+WILD275_NATIVE FARRIFT_OBSERVED_LIVE type=rift_hound sameUUID=2188b48b-c9b9-4578-a50e-babcdc417ca9 actualWorld=true noBehaviorClaim=true
+WILD275_NATIVE JOIN type=rift_hound uuid=2188b48b-c9b9-4578-a50e-babcdc417ca9 pos=BlockPos{x=186, y=75, z=-98} biome=far_rift_starlit_woods natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=9311 phase=court
+WILD275_NATIVE FINALIZE type=rift_hound uuid=1af1491e-c529-4bb0-a52c-56c97babccb3 position=BlockPos{x=184, y=77, z=-86} tick=9362 spawnReason=NATURAL biome=far_rift_starlit_woods
+WILD275_NATIVE JOIN_EVENT type=rift_hound uuid=1af1491e-c529-4bb0-a52c-56c97babccb3 actualSpawnType=NATURAL naturalFinalize=true accelerated=false
+WILD275_NATIVE FINALIZE type=rift_hound uuid=178c42ae-9af8-4eef-a396-aeab6170e0f7 position=BlockPos{x=181, y=77, z=-91} tick=9362 spawnReason=NATURAL biome=far_rift_starlit_woods
+WILD275_NATIVE JOIN_EVENT type=rift_hound uuid=178c42ae-9af8-4eef-a396-aeab6170e0f7 actualSpawnType=NATURAL naturalFinalize=true accelerated=false
+WILD275_NATIVE FINALIZE type=rift_hound uuid=d9712f71-c03f-4492-96ac-2424e33963ca position=BlockPos{x=179, y=77, z=-90} tick=9362 spawnReason=NATURAL biome=far_rift_starlit_woods
+WILD275_NATIVE JOIN_EVENT type=rift_hound uuid=d9712f71-c03f-4492-96ac-2424e33963ca actualSpawnType=NATURAL naturalFinalize=true accelerated=false
+WILD275_NATIVE FARRIFT_OBSERVED_LIVE type=rift_hound sameUUID=1af1491e-c529-4bb0-a52c-56c97babccb3 actualWorld=true noBehaviorClaim=true
+WILD275_NATIVE JOIN type=rift_hound uuid=1af1491e-c529-4bb0-a52c-56c97babccb3 pos=BlockPos{x=184, y=77, z=-86} biome=far_rift_starlit_woods natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=9362 phase=court
+WILD275_NATIVE FARRIFT_OBSERVED_LIVE type=rift_hound sameUUID=178c42ae-9af8-4eef-a396-aeab6170e0f7 actualWorld=true noBehaviorClaim=true
+WILD275_NATIVE JOIN type=rift_hound uuid=178c42ae-9af8-4eef-a396-aeab6170e0f7 pos=BlockPos{x=181, y=77, z=-91} biome=far_rift_starlit_woods natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=9362 phase=court
+WILD275_NATIVE FARRIFT_OBSERVED_LIVE type=rift_hound sameUUID=d9712f71-c03f-4492-96ac-2424e33963ca actualWorld=true noBehaviorClaim=true
+WILD275_NATIVE JOIN type=rift_hound uuid=d9712f71-c03f-4492-96ac-2424e33963ca pos=BlockPos{x=179, y=77, z=-90} biome=far_rift_starlit_woods natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=9362 phase=court
+WILD275_NATIVE FARRIFT_PURE_ORDINARY phase=court elapsed=100 actualNative=[rift_hound, crystal_butterfly, lost_sentinel, court_guard] placement={court_guard=7, crystal_butterfly=22, lost_sentinel=15, rift_hound=136, void_eel=1}
+WILD275_NATIVE FINALIZE type=rift_hound uuid=6332064d-41d4-4388-8324-0b1afbf6a0ba position=BlockPos{x=251, y=71, z=-39} tick=9450 spawnReason=NATURAL biome=far_rift_starlit_woods
+WILD275_NATIVE JOIN_EVENT type=rift_hound uuid=6332064d-41d4-4388-8324-0b1afbf6a0ba actualSpawnType=NATURAL naturalFinalize=true accelerated=false
+WILD275_NATIVE FARRIFT_OBSERVED_LIVE type=rift_hound sameUUID=6332064d-41d4-4388-8324-0b1afbf6a0ba actualWorld=true noBehaviorClaim=true
+WILD275_NATIVE JOIN type=rift_hound uuid=6332064d-41d4-4388-8324-0b1afbf6a0ba pos=BlockPos{x=251, y=71, z=-39} biome=far_rift_starlit_woods natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=9450 phase=court
+WILD275_NATIVE FINALIZE type=crystal_butterfly uuid=c714d5c7-ee84-4478-a94f-57c873955fc0 position=BlockPos{x=198, y=72, z=-105} tick=9472 spawnReason=NATURAL biome=far_rift_starlit_woods
+WILD275_NATIVE JOIN_EVENT type=crystal_butterfly uuid=c714d5c7-ee84-4478-a94f-57c873955fc0 actualSpawnType=NATURAL naturalFinalize=true accelerated=false
+WILD275_NATIVE FINALIZE type=crystal_butterfly uuid=751d02ae-780d-41cb-af23-5c3d5ce2127f position=BlockPos{x=200, y=72, z=-105} tick=9472 spawnReason=NATURAL biome=far_rift_starlit_woods
+WILD275_NATIVE JOIN_EVENT type=crystal_butterfly uuid=751d02ae-780d-41cb-af23-5c3d5ce2127f actualSpawnType=NATURAL naturalFinalize=true accelerated=false
+WILD275_NATIVE FARRIFT_OBSERVED_LIVE type=crystal_butterfly sameUUID=c714d5c7-ee84-4478-a94f-57c873955fc0 actualWorld=true noBehaviorClaim=true
+WILD275_NATIVE JOIN type=crystal_butterfly uuid=c714d5c7-ee84-4478-a94f-57c873955fc0 pos=BlockPos{x=198, y=72, z=-105} biome=far_rift_starlit_woods natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=9472 phase=court
+WILD275_NATIVE FARRIFT_OBSERVED_LIVE type=crystal_butterfly sameUUID=751d02ae-780d-41cb-af23-5c3d5ce2127f actualWorld=true noBehaviorClaim=true
+WILD275_NATIVE JOIN type=crystal_butterfly uuid=751d02ae-780d-41cb-af23-5c3d5ce2127f pos=BlockPos{x=200, y=72, z=-105} biome=far_rift_starlit_woods natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=9472 phase=court
+WILD275_NATIVE FINALIZE type=rift_hound uuid=d3f97f83-86bc-45b0-90b4-d5a0d41099d8 position=BlockPos{x=196, y=77, z=-88} tick=9473 spawnReason=NATURAL biome=far_rift_starlit_woods
+WILD275_NATIVE JOIN_EVENT type=rift_hound uuid=d3f97f83-86bc-45b0-90b4-d5a0d41099d8 actualSpawnType=NATURAL naturalFinalize=true accelerated=false
+WILD275_NATIVE FINALIZE type=rift_hound uuid=d933566c-919d-44fe-8c1b-214ad763db26 position=BlockPos{x=199, y=77, z=-86} tick=9473 spawnReason=NATURAL biome=far_rift_starlit_woods
+WILD275_NATIVE JOIN_EVENT type=rift_hound uuid=d933566c-919d-44fe-8c1b-214ad763db26 actualSpawnType=NATURAL naturalFinalize=true accelerated=false
+WILD275_NATIVE FARRIFT_OBSERVED_LIVE type=rift_hound sameUUID=d3f97f83-86bc-45b0-90b4-d5a0d41099d8 actualWorld=true noBehaviorClaim=true
+WILD275_NATIVE JOIN type=rift_hound uuid=d3f97f83-86bc-45b0-90b4-d5a0d41099d8 pos=BlockPos{x=196, y=77, z=-88} biome=far_rift_starlit_woods natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=9473 phase=court
+WILD275_NATIVE FARRIFT_OBSERVED_LIVE type=rift_hound sameUUID=d933566c-919d-44fe-8c1b-214ad763db26 actualWorld=true noBehaviorClaim=true
+WILD275_NATIVE JOIN type=rift_hound uuid=d933566c-919d-44fe-8c1b-214ad763db26 pos=BlockPos{x=199, y=77, z=-86} biome=far_rift_starlit_woods natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=9473 phase=court
+WILD275_NATIVE FINALIZE type=rift_hound uuid=51d0d754-12e8-4a29-8e4c-d687b5a6e39b position=BlockPos{x=191, y=76, z=-83} tick=9474 spawnReason=NATURAL biome=far_rift_starlit_woods
+WILD275_NATIVE JOIN_EVENT type=rift_hound uuid=51d0d754-12e8-4a29-8e4c-d687b5a6e39b actualSpawnType=NATURAL naturalFinalize=true accelerated=false
+WILD275_NATIVE FINALIZE type=rift_hound uuid=e2211974-c631-4090-907c-d4b312fef66a position=BlockPos{x=190, y=76, z=-79} tick=9474 spawnReason=NATURAL biome=far_rift_starlit_woods
+WILD275_NATIVE JOIN_EVENT type=rift_hound uuid=e2211974-c631-4090-907c-d4b312fef66a actualSpawnType=NATURAL naturalFinalize=true accelerated=false
+WILD275_NATIVE FARRIFT_OBSERVED_LIVE type=rift_hound sameUUID=51d0d754-12e8-4a29-8e4c-d687b5a6e39b actualWorld=true noBehaviorClaim=true
+WILD275_NATIVE JOIN type=rift_hound uuid=51d0d754-12e8-4a29-8e4c-d687b5a6e39b pos=BlockPos{x=191, y=76, z=-83} biome=far_rift_starlit_woods natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=9474 phase=court
+WILD275_NATIVE FARRIFT_OBSERVED_LIVE type=rift_hound sameUUID=e2211974-c631-4090-907c-d4b312fef66a actualWorld=true noBehaviorClaim=true
+WILD275_NATIVE JOIN type=rift_hound uuid=e2211974-c631-4090-907c-d4b312fef66a pos=BlockPos{x=190, y=76, z=-79} biome=far_rift_starlit_woods natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=9474 phase=court
+WILD275_NATIVE FINALIZE type=crystal_butterfly uuid=9c26bdf8-7337-4cc7-a0fb-5a61c880e009 position=BlockPos{x=224, y=70, z=-23} tick=9479 spawnReason=NATURAL biome=far_rift_shattered_court
+WILD275_NATIVE JOIN_EVENT type=crystal_butterfly uuid=9c26bdf8-7337-4cc7-a0fb-5a61c880e009 actualSpawnType=NATURAL naturalFinalize=true accelerated=false
+WILD275_NATIVE FINALIZE type=crystal_butterfly uuid=03b353f6-7bb5-43ea-8bc4-5fae5f873da6 position=BlockPos{x=227, y=70, z=-22} tick=9479 spawnReason=NATURAL biome=far_rift_shattered_court
+WILD275_NATIVE JOIN_EVENT type=crystal_butterfly uuid=03b353f6-7bb5-43ea-8bc4-5fae5f873da6 actualSpawnType=NATURAL naturalFinalize=true accelerated=false
+WILD275_NATIVE FARRIFT_OBSERVED_LIVE type=crystal_butterfly sameUUID=9c26bdf8-7337-4cc7-a0fb-5a61c880e009 actualWorld=true noBehaviorClaim=true
+WILD275_NATIVE JOIN type=crystal_butterfly uuid=9c26bdf8-7337-4cc7-a0fb-5a61c880e009 pos=BlockPos{x=224, y=70, z=-23} biome=far_rift_shattered_court natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=9479 phase=court
+WILD275_NATIVE FARRIFT_OBSERVED_LIVE type=crystal_butterfly sameUUID=03b353f6-7bb5-43ea-8bc4-5fae5f873da6 actualWorld=true noBehaviorClaim=true
+WILD275_NATIVE JOIN type=crystal_butterfly uuid=03b353f6-7bb5-43ea-8bc4-5fae5f873da6 pos=BlockPos{x=227, y=70, z=-22} biome=far_rift_shattered_court natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=9479 phase=court
+WILD275_NATIVE FARRIFT_PURE_ORDINARY phase=court elapsed=200 actualNative=[rift_hound, crystal_butterfly, lost_sentinel, court_guard] placement={court_guard=7, crystal_butterfly=26, lost_sentinel=15, rift_hound=148, void_eel=1}
+WILD275_NATIVE FARRIFT_PURE_ORDINARY phase=court elapsed=300 actualNative=[rift_hound, crystal_butterfly, lost_sentinel, court_guard] placement={court_guard=7, crystal_butterfly=26, lost_sentinel=15, rift_hound=148, void_eel=1}
+WILD275_NATIVE FARRIFT_PURE_ORDINARY phase=court elapsed=400 actualNative=[rift_hound, crystal_butterfly, lost_sentinel, court_guard] placement={court_guard=7, crystal_butterfly=26, lost_sentinel=15, rift_hound=148, void_eel=1}
+WILD275_NATIVE FARRIFT_PURE_ORDINARY phase=court elapsed=500 actualNative=[rift_hound, crystal_butterfly, lost_sentinel, court_guard] placement={court_guard=7, crystal_butterfly=26, lost_sentinel=15, rift_hound=148, void_eel=1}
+WILD275_NATIVE SAVED_OR_PRESENT_NATIVE_CENSUS phase=court candidates=[rock_shell:c44ceb3c-d52b-438c-a393-93079641524a@BlockPos{x=108, y=72, z=21}:spawn=CHUNK_GENERATION, rock_shell:cf1da0b9-c856-4fc1-a695-d8eb17c97af3@BlockPos{x=108, y=73, z=22}:spawn=CHUNK_GENERATION, rift_hound:09009592-5c6e-4a3b-9cf5-02b3b123182c@BlockPos{x=223, y=72, z=-130}:spawn=NATURAL, crystal_butterfly:aaf48b0d-5e86-4779-b39e-9422a446b68d@BlockPos{x=230, y=76, z=-129}:spawn=NATURAL, rift_hound:be18bbc3-b3d2-4df8-8776-31d07f7ffe0e@BlockPos{x=253, y=76, z=-124}:spawn=NATURAL, rift_hound:54c16e82-433b-41c9-bb93-a6ed604163b8@BlockPos{x=262, y=79, z=-122}:spawn=NATURAL, crystal_butterfly:13e35dbe-5aa4-48ee-bd47-cda34192f1f9@BlockPos{x=264, y=83, z=-116}:spawn=NATURAL, star_deer:b53648b2-18b9-41d1-8338-115e05a8a472@BlockPos{x=259, y=69, z=-88}:spawn=CHUNK_GENERATION, crystal_butterfly:168c3b9d-9e57-41a0-8b15-637324a7709f@BlockPos{x=259, y=74, z=-28}:spawn=NATURAL] NOT_NEW_NATURAL_JOIN
+WILD275_NATIVE PLAYER_CHUNK_MOVE pos=BlockPos{x=218, y=78, z=154} chunk=[13, 9] entityTicks=false loaded=1592
+WILD275_NATIVE PHASE phase=void anchor=BlockPos{x=218, y=78, z=154} biome=far_rift_void_wastes sky=true isVillage=false moon=0 startedTick=9847 wanted=[void_eel]
+WILD275_NATIVE READY_NATIVE_NIGHT phase=void full=true entityTick=true spawnableChunks=289 pos=BlockPos{x=218, y=78, z=154} villagers=0 village=false skyDarken=6 loaded=1656
+WILD275_NATIVE FINALIZE type=lost_sentinel uuid=51114d5f-1669-4a14-8df6-3a7445f57af5 position=BlockPos{x=249, y=74, z=180} tick=9879 spawnReason=NATURAL biome=far_rift_void_wastes
+WILD275_NATIVE JOIN_EVENT type=lost_sentinel uuid=51114d5f-1669-4a14-8df6-3a7445f57af5 actualSpawnType=NATURAL naturalFinalize=true accelerated=false
+WILD275_NATIVE FINALIZE type=rift_hound uuid=09a193df-325c-483c-a513-1b5d4dfc6049 position=BlockPos{x=253, y=74, z=179} tick=9879 spawnReason=NATURAL biome=far_rift_void_wastes
+WILD275_NATIVE JOIN_EVENT type=rift_hound uuid=09a193df-325c-483c-a513-1b5d4dfc6049 actualSpawnType=NATURAL naturalFinalize=true accelerated=false
+WILD275_NATIVE FARRIFT_OBSERVED_LIVE type=lost_sentinel sameUUID=51114d5f-1669-4a14-8df6-3a7445f57af5 actualWorld=true noBehaviorClaim=true
+WILD275_NATIVE JOIN type=lost_sentinel uuid=51114d5f-1669-4a14-8df6-3a7445f57af5 pos=BlockPos{x=249, y=74, z=180} biome=far_rift_void_wastes natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=9879 phase=void
+WILD275_NATIVE FARRIFT_OBSERVED_LIVE type=rift_hound sameUUID=09a193df-325c-483c-a513-1b5d4dfc6049 actualWorld=true noBehaviorClaim=true
+WILD275_NATIVE JOIN type=rift_hound uuid=09a193df-325c-483c-a513-1b5d4dfc6049 pos=BlockPos{x=253, y=74, z=179} biome=far_rift_void_wastes natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=9879 phase=void
+WILD275_NATIVE FINALIZE type=lost_sentinel uuid=3eb1adcf-6e85-481b-97db-93ad07c1b38d position=BlockPos{x=247, y=78, z=148} tick=9881 spawnReason=NATURAL biome=far_rift_void_wastes
+WILD275_NATIVE JOIN_EVENT type=lost_sentinel uuid=3eb1adcf-6e85-481b-97db-93ad07c1b38d actualSpawnType=NATURAL naturalFinalize=true accelerated=false
+WILD275_NATIVE FINALIZE type=rift_hound uuid=74204bdb-ce5e-4608-b4af-a1b3e44e3d7b position=BlockPos{x=254, y=78, z=140} tick=9881 spawnReason=NATURAL biome=far_rift_void_wastes
+WILD275_NATIVE JOIN_EVENT type=rift_hound uuid=74204bdb-ce5e-4608-b4af-a1b3e44e3d7b actualSpawnType=NATURAL naturalFinalize=true accelerated=false
+WILD275_NATIVE FARRIFT_OBSERVED_LIVE type=lost_sentinel sameUUID=3eb1adcf-6e85-481b-97db-93ad07c1b38d actualWorld=true noBehaviorClaim=true
+WILD275_NATIVE JOIN type=lost_sentinel uuid=3eb1adcf-6e85-481b-97db-93ad07c1b38d pos=BlockPos{x=247, y=78, z=148} biome=far_rift_void_wastes natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=9881 phase=void
+WILD275_NATIVE FARRIFT_OBSERVED_LIVE type=rift_hound sameUUID=74204bdb-ce5e-4608-b4af-a1b3e44e3d7b actualWorld=true noBehaviorClaim=true
+WILD275_NATIVE JOIN type=rift_hound uuid=74204bdb-ce5e-4608-b4af-a1b3e44e3d7b pos=BlockPos{x=254, y=78, z=140} biome=far_rift_void_wastes natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=9881 phase=void
+WILD275_NATIVE JOIN_EVENT type=rock_shell uuid=d667da9a-91b2-4ea3-8051-857b57f8b908 actualSpawnType=CHUNK_GENERATION naturalFinalize=false accelerated=false
+WILD275_NATIVE JOIN_EVENT type=rock_shell uuid=2461af3b-770d-43ea-84de-2dbe06e3e60d actualSpawnType=CHUNK_GENERATION naturalFinalize=false accelerated=false
+WILD275_NATIVE JOIN_EVENT type=rock_shell uuid=ef09b693-9655-4e4b-b88a-b58212bcb35f actualSpawnType=CHUNK_GENERATION naturalFinalize=false accelerated=false
+WILD275_NATIVE JOIN_EVENT type=rock_shell uuid=f1764869-5ab6-4f9e-ae2e-b7b00e0c4b8a actualSpawnType=CHUNK_GENERATION naturalFinalize=false accelerated=false
+WILD275_NATIVE FINALIZE type=crystal_butterfly uuid=f6e0dd36-c302-4534-b21b-3d95fca307ff position=BlockPos{x=225, y=73, z=88} tick=9889 spawnReason=NATURAL biome=far_rift_shattered_court
+WILD275_NATIVE JOIN_EVENT type=crystal_butterfly uuid=f6e0dd36-c302-4534-b21b-3d95fca307ff actualSpawnType=NATURAL naturalFinalize=true accelerated=false
+WILD275_NATIVE FARRIFT_OBSERVED_LIVE type=crystal_butterfly sameUUID=f6e0dd36-c302-4534-b21b-3d95fca307ff actualWorld=true noBehaviorClaim=true
+WILD275_NATIVE JOIN type=crystal_butterfly uuid=f6e0dd36-c302-4534-b21b-3d95fca307ff pos=BlockPos{x=225, y=73, z=88} biome=far_rift_shattered_court natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=9889 phase=void
+WILD275_NATIVE FINALIZE type=crystal_butterfly uuid=b0e5ae9c-dedf-4710-aa02-e6ad41570043 position=BlockPos{x=221, y=72, z=81} tick=9893 spawnReason=NATURAL biome=far_rift_shattered_court
+WILD275_NATIVE JOIN_EVENT type=crystal_butterfly uuid=b0e5ae9c-dedf-4710-aa02-e6ad41570043 actualSpawnType=NATURAL naturalFinalize=true accelerated=false
+WILD275_NATIVE FINALIZE type=crystal_butterfly uuid=21b3849b-7bce-42dc-b896-a47be719ab20 position=BlockPos{x=222, y=72, z=82} tick=9893 spawnReason=NATURAL biome=far_rift_shattered_court
+WILD275_NATIVE JOIN_EVENT type=crystal_butterfly uuid=21b3849b-7bce-42dc-b896-a47be719ab20 actualSpawnType=NATURAL naturalFinalize=true accelerated=false
+WILD275_NATIVE FARRIFT_OBSERVED_LIVE type=crystal_butterfly sameUUID=b0e5ae9c-dedf-4710-aa02-e6ad41570043 actualWorld=true noBehaviorClaim=true
+WILD275_NATIVE JOIN type=crystal_butterfly uuid=b0e5ae9c-dedf-4710-aa02-e6ad41570043 pos=BlockPos{x=221, y=72, z=81} biome=far_rift_shattered_court natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=9893 phase=void
+WILD275_NATIVE FARRIFT_OBSERVED_LIVE type=crystal_butterfly sameUUID=21b3849b-7bce-42dc-b896-a47be719ab20 actualWorld=true noBehaviorClaim=true
+WILD275_NATIVE JOIN type=crystal_butterfly uuid=21b3849b-7bce-42dc-b896-a47be719ab20 pos=BlockPos{x=222, y=72, z=82} biome=far_rift_shattered_court natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=9893 phase=void
+WILD275_NATIVE FARRIFT_PURE_ORDINARY phase=void elapsed=100 actualNative=[rift_hound, crystal_butterfly, lost_sentinel, court_guard] placement={court_guard=7, crystal_butterfly=29, lost_sentinel=17, rift_hound=150, void_eel=1}
+WILD275_NATIVE FINALIZE type=crystal_butterfly uuid=5a014d08-6648-4d65-b2dc-ee7fa9d0f8de position=BlockPos{x=231, y=69, z=87} tick=10019 spawnReason=NATURAL biome=far_rift_shattered_court
+WILD275_NATIVE JOIN_EVENT type=crystal_butterfly uuid=5a014d08-6648-4d65-b2dc-ee7fa9d0f8de actualSpawnType=NATURAL naturalFinalize=true accelerated=false
+WILD275_NATIVE FINALIZE type=crystal_butterfly uuid=8b6fe427-b4d5-4409-a96a-026799951bd6 position=BlockPos{x=232, y=69, z=86} tick=10019 spawnReason=NATURAL biome=far_rift_shattered_court
+WILD275_NATIVE JOIN_EVENT type=crystal_butterfly uuid=8b6fe427-b4d5-4409-a96a-026799951bd6 actualSpawnType=NATURAL naturalFinalize=true accelerated=false
+WILD275_NATIVE FARRIFT_OBSERVED_LIVE type=crystal_butterfly sameUUID=5a014d08-6648-4d65-b2dc-ee7fa9d0f8de actualWorld=true noBehaviorClaim=true
+WILD275_NATIVE JOIN type=crystal_butterfly uuid=5a014d08-6648-4d65-b2dc-ee7fa9d0f8de pos=BlockPos{x=231, y=69, z=87} biome=far_rift_shattered_court natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=10019 phase=void
+WILD275_NATIVE FARRIFT_OBSERVED_LIVE type=crystal_butterfly sameUUID=8b6fe427-b4d5-4409-a96a-026799951bd6 actualWorld=true noBehaviorClaim=true
+WILD275_NATIVE JOIN type=crystal_butterfly uuid=8b6fe427-b4d5-4409-a96a-026799951bd6 pos=BlockPos{x=232, y=69, z=86} biome=far_rift_shattered_court natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=10019 phase=void
+WILD275_NATIVE FARRIFT_PURE_ORDINARY phase=void elapsed=200 actualNative=[rift_hound, crystal_butterfly, lost_sentinel, court_guard] placement={court_guard=7, crystal_butterfly=31, lost_sentinel=17, rift_hound=150, void_eel=1}
+WILD275_NATIVE FINALIZE type=crystal_butterfly uuid=94199cfa-bd78-4b5c-8888-6d818bd63991 position=BlockPos{x=228, y=71, z=82} tick=10093 spawnReason=NATURAL biome=far_rift_shattered_court
+WILD275_NATIVE JOIN_EVENT type=crystal_butterfly uuid=94199cfa-bd78-4b5c-8888-6d818bd63991 actualSpawnType=NATURAL naturalFinalize=true accelerated=false
+WILD275_NATIVE FARRIFT_OBSERVED_LIVE type=crystal_butterfly sameUUID=94199cfa-bd78-4b5c-8888-6d818bd63991 actualWorld=true noBehaviorClaim=true
+WILD275_NATIVE JOIN type=crystal_butterfly uuid=94199cfa-bd78-4b5c-8888-6d818bd63991 pos=BlockPos{x=228, y=71, z=82} biome=far_rift_shattered_court natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=10093 phase=void
+WILD275_NATIVE FINALIZE type=crystal_butterfly uuid=9080b9f0-7cb9-436b-9141-0441a0d5ff05 position=BlockPos{x=129, y=74, z=127} tick=10148 spawnReason=NATURAL biome=far_rift_shattered_court
+WILD275_NATIVE JOIN_EVENT type=crystal_butterfly uuid=9080b9f0-7cb9-436b-9141-0441a0d5ff05 actualSpawnType=NATURAL naturalFinalize=true accelerated=false
+WILD275_NATIVE FINALIZE type=crystal_butterfly uuid=4bcd4e89-96b8-4c84-b871-7710a78ac03e position=BlockPos{x=129, y=74, z=126} tick=10148 spawnReason=NATURAL biome=far_rift_shattered_court
+WILD275_NATIVE JOIN_EVENT type=crystal_butterfly uuid=4bcd4e89-96b8-4c84-b871-7710a78ac03e actualSpawnType=NATURAL naturalFinalize=true accelerated=false
+WILD275_NATIVE FINALIZE type=crystal_butterfly uuid=1aa94abb-b585-4c1b-a6f4-293864f7db5b position=BlockPos{x=130, y=74, z=127} tick=10148 spawnReason=NATURAL biome=far_rift_shattered_court
+WILD275_NATIVE JOIN_EVENT type=crystal_butterfly uuid=1aa94abb-b585-4c1b-a6f4-293864f7db5b actualSpawnType=NATURAL naturalFinalize=true accelerated=false
+WILD275_NATIVE FARRIFT_OBSERVED_LIVE type=crystal_butterfly sameUUID=9080b9f0-7cb9-436b-9141-0441a0d5ff05 actualWorld=true noBehaviorClaim=true
+WILD275_NATIVE JOIN type=crystal_butterfly uuid=9080b9f0-7cb9-436b-9141-0441a0d5ff05 pos=BlockPos{x=129, y=74, z=127} biome=far_rift_shattered_court natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=10148 phase=void
+WILD275_NATIVE FARRIFT_OBSERVED_LIVE type=crystal_butterfly sameUUID=4bcd4e89-96b8-4c84-b871-7710a78ac03e actualWorld=true noBehaviorClaim=true
+WILD275_NATIVE JOIN type=crystal_butterfly uuid=4bcd4e89-96b8-4c84-b871-7710a78ac03e pos=BlockPos{x=129, y=74, z=126} biome=far_rift_shattered_court natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=10148 phase=void
+WILD275_NATIVE FARRIFT_OBSERVED_LIVE type=crystal_butterfly sameUUID=1aa94abb-b585-4c1b-a6f4-293864f7db5b actualWorld=true noBehaviorClaim=true
+WILD275_NATIVE JOIN type=crystal_butterfly uuid=1aa94abb-b585-4c1b-a6f4-293864f7db5b pos=BlockPos{x=130, y=74, z=127} biome=far_rift_shattered_court natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=10148 phase=void
+WILD275_NATIVE FINALIZE type=crystal_butterfly uuid=82103e6a-7e2f-4a54-bebb-4a7b31b922e3 position=BlockPos{x=130, y=74, z=126} tick=10168 spawnReason=NATURAL biome=far_rift_shattered_court
+WILD275_NATIVE JOIN_EVENT type=crystal_butterfly uuid=82103e6a-7e2f-4a54-bebb-4a7b31b922e3 actualSpawnType=NATURAL naturalFinalize=true accelerated=false
+WILD275_NATIVE FINALIZE type=crystal_butterfly uuid=f9607029-7638-4f98-970f-4347c5711a0f position=BlockPos{x=133, y=74, z=122} tick=10168 spawnReason=NATURAL biome=far_rift_shattered_court
+WILD275_NATIVE JOIN_EVENT type=crystal_butterfly uuid=f9607029-7638-4f98-970f-4347c5711a0f actualSpawnType=NATURAL naturalFinalize=true accelerated=false
+WILD275_NATIVE FARRIFT_OBSERVED_LIVE type=crystal_butterfly sameUUID=82103e6a-7e2f-4a54-bebb-4a7b31b922e3 actualWorld=true noBehaviorClaim=true
+WILD275_NATIVE JOIN type=crystal_butterfly uuid=82103e6a-7e2f-4a54-bebb-4a7b31b922e3 pos=BlockPos{x=130, y=74, z=126} biome=far_rift_shattered_court natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=10168 phase=void
+WILD275_NATIVE FARRIFT_OBSERVED_LIVE type=crystal_butterfly sameUUID=f9607029-7638-4f98-970f-4347c5711a0f actualWorld=true noBehaviorClaim=true
+WILD275_NATIVE JOIN type=crystal_butterfly uuid=f9607029-7638-4f98-970f-4347c5711a0f pos=BlockPos{x=133, y=74, z=122} biome=far_rift_shattered_court natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=10168 phase=void
+WILD275_NATIVE FARRIFT_PURE_ORDINARY phase=void elapsed=300 actualNative=[rift_hound, crystal_butterfly, lost_sentinel, court_guard] placement={court_guard=7, crystal_butterfly=38, lost_sentinel=17, rift_hound=150, void_eel=1}
+WILD275_NATIVE FINALIZE type=crystal_butterfly uuid=ccfba3f2-68f7-40bc-84c7-31f979df0ebd position=BlockPos{x=226, y=72, z=86} tick=10173 spawnReason=NATURAL biome=far_rift_shattered_court
+WILD275_NATIVE JOIN_EVENT type=crystal_butterfly uuid=ccfba3f2-68f7-40bc-84c7-31f979df0ebd actualSpawnType=NATURAL naturalFinalize=true accelerated=false
+WILD275_NATIVE FINALIZE type=crystal_butterfly uuid=9eb00621-4a2d-4231-b1ee-32e8b37cbda7 position=BlockPos{x=223, y=72, z=85} tick=10173 spawnReason=NATURAL biome=far_rift_shattered_court
+WILD275_NATIVE JOIN_EVENT type=crystal_butterfly uuid=9eb00621-4a2d-4231-b1ee-32e8b37cbda7 actualSpawnType=NATURAL naturalFinalize=true accelerated=false
+WILD275_NATIVE FARRIFT_OBSERVED_LIVE type=crystal_butterfly sameUUID=ccfba3f2-68f7-40bc-84c7-31f979df0ebd actualWorld=true noBehaviorClaim=true
+WILD275_NATIVE JOIN type=crystal_butterfly uuid=ccfba3f2-68f7-40bc-84c7-31f979df0ebd pos=BlockPos{x=226, y=72, z=86} biome=far_rift_shattered_court natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=10173 phase=void
+WILD275_NATIVE FARRIFT_OBSERVED_LIVE type=crystal_butterfly sameUUID=9eb00621-4a2d-4231-b1ee-32e8b37cbda7 actualWorld=true noBehaviorClaim=true
+WILD275_NATIVE JOIN type=crystal_butterfly uuid=9eb00621-4a2d-4231-b1ee-32e8b37cbda7 pos=BlockPos{x=223, y=72, z=85} biome=far_rift_shattered_court natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=10173 phase=void
+WILD275_NATIVE FARRIFT_PURE_ORDINARY phase=void elapsed=400 actualNative=[rift_hound, crystal_butterfly, lost_sentinel, court_guard] placement={court_guard=7, crystal_butterfly=40, lost_sentinel=17, rift_hound=150, void_eel=1}
+WILD275_NATIVE FARRIFT_PURE_ORDINARY phase=void elapsed=500 actualNative=[rift_hound, crystal_butterfly, lost_sentinel, court_guard] placement={court_guard=7, crystal_butterfly=40, lost_sentinel=17, rift_hound=150, void_eel=1}
+WILD275_NATIVE SAVED_OR_PRESENT_NATIVE_CENSUS phase=void candidates=[crystal_butterfly:f9607029-7638-4f98-970f-4347c5711a0f@BlockPos{x=127, y=76, z=120}:spawn=NATURAL, crystal_butterfly:4bcd4e89-96b8-4c84-b871-7710a78ac03e@BlockPos{x=127, y=75, z=128}:spawn=NATURAL, crystal_butterfly:1aa94abb-b585-4c1b-a6f4-293864f7db5b@BlockPos{x=127, y=75, z=130}:spawn=NATURAL, crystal_butterfly:9080b9f0-7cb9-436b-9141-0441a0d5ff05@BlockPos{x=127, y=74, z=130}:spawn=NATURAL, crystal_butterfly:82103e6a-7e2f-4a54-bebb-4a7b31b922e3@BlockPos{x=130, y=71, z=136}:spawn=NATURAL, rift_hound:5b111c8c-da14-46b1-9556-b8804b40d0c5@BlockPos{x=206, y=77, z=169}:spawn=NATURAL, crystal_butterfly:b0e5ae9c-dedf-4710-aa02-e6ad41570043@BlockPos{x=220, y=72, z=79}:spawn=NATURAL, crystal_butterfly:21b3849b-7bce-42dc-b896-a47be719ab20@BlockPos{x=219, y=74, z=79}:spawn=NATURAL, crystal_butterfly:9eb00621-4a2d-4231-b1ee-32e8b37cbda7@BlockPos{x=216, y=74, z=81}:spawn=NATURAL, lost_sentinel:28243b18-8985-48b5-8e3f-fdd2d8709ffb@BlockPos{x=222, y=79, z=142}:spawn=NATURAL, lost_sentinel:8f7248b3-fb19-405d-9dc5-66c5731ce5f3@BlockPos{x=209, y=76, z=156}:spawn=NATURAL, rift_hound:1c980807-8828-4402-b1ba-e37419652266@BlockPos{x=210, y=69, z=149}:spawn=NATURAL, lost_sentinel:879bd051-3a41-43d6-bced-fc20698572db@BlockPos{x=219, y=78, z=146}:spawn=NATURAL, lost_sentinel:47910589-6adc-4722-80f9-84eef721d107@BlockPos{x=212, y=75, z=150}:spawn=NATURAL, lost_sentinel:a777bea2-c0c4-4340-b121-b15e2a395a96@BlockPos{x=215, y=77, z=156}:spawn=NATURAL, rift_hound:b4fed551-8b1d-49bd-9679-b67bc4c88e4e@BlockPos{x=212, y=73, z=149}:spawn=NATURAL, rift_hound:58985652-12b4-4d3b-855f-0c459fae0add@BlockPos{x=212, y=77, z=152}:spawn=NATURAL, rift_hound:7925ac68-85de-415a-aa20-a81d1a00c254@BlockPos{x=215, y=78, z=155}:spawn=NATURAL, rift_hound:a984bf71-7b5c-491b-9a37-cd975e1c5d69@BlockPos{x=211, y=77, z=170}:spawn=NATURAL, lost_sentinel:30ba0996-b2b7-44ca-8d3d-2625bc65da7f@BlockPos{x=209, y=77, z=161}:spawn=NATURAL, rift_hound:11176341-348c-4f92-a61e-33e3ffd0cb6e@BlockPos{x=211, y=77, z=168}:spawn=NATURAL, rift_hound:0c6c6301-c2d8-49e1-8686-d611fd6b9d03@BlockPos{x=222, y=78, z=160}:spawn=NATURAL, lost_sentinel:9501a7fa-825e-4395-9fe3-62ab866e56c8@BlockPos{x=211, y=77, z=167}:spawn=NATURAL, crystal_butterfly:94199cfa-bd78-4b5c-8888-6d818bd63991@BlockPos{x=230, y=73, z=79}:spawn=NATURAL, crystal_butterfly:8b6fe427-b4d5-4409-a96a-026799951bd6@BlockPos{x=235, y=72, z=79}:spawn=NATURAL, crystal_butterfly:f6e0dd36-c302-4534-b21b-3d95fca307ff@BlockPos{x=226, y=78, z=87}:spawn=NATURAL, crystal_butterfly:ccfba3f2-68f7-40bc-84c7-31f979df0ebd@BlockPos{x=229, y=71, z=86}:spawn=NATURAL, rift_hound:78a288e4-3a32-46df-8470-ef74067b1d0d@BlockPos{x=227, y=78, z=153}:spawn=NATURAL, lost_sentinel:9c9b0f9c-ca06-4f01-8516-b497c77f40a9@BlockPos{x=233, y=78, z=152}:spawn=NATURAL, rift_hound:1d622b36-f47a-4d7f-8f0f-bb1d7586ce1c@BlockPos{x=225, y=79, z=151}:spawn=NATURAL, lost_sentinel:e83b66e6-3c4b-43c9-be10-bebb6f22c4ee@BlockPos{x=238, y=77, z=159}:spawn=NATURAL, lost_sentinel:219cf954-0362-4d38-b53d-bb0311f1ae01@BlockPos{x=239, y=77, z=158}:spawn=NATURAL, rift_hound:c559f1a1-037f-4a61-9296-225163779461@BlockPos{x=227, y=77, z=169}:spawn=NATURAL, rift_hound:ee21355f-4f90-4a5a-a30e-ae6681241c10@BlockPos{x=232, y=77, z=164}:spawn=NATURAL, lost_sentinel:dc316fba-b2e2-4fff-b089-482b5cd560c6@BlockPos{x=231, y=77, z=169}:spawn=NATURAL, rift_hound:cc33b70a-8cb7-4c49-b266-75f3e0731b9d@BlockPos{x=231, y=77, z=166}:spawn=NATURAL, lost_sentinel:04644542-734c-47c0-82c0-16bb1ade278c@BlockPos{x=231, y=77, z=161}:spawn=NATURAL, rift_hound:2aecc5a3-13fd-4a57-9667-3003d48bb3ef@BlockPos{x=226, y=78, z=161}:spawn=NATURAL, lost_sentinel:d8f0abb2-ca84-402d-81cb-0d45f42589ad@BlockPos{x=230, y=77, z=169}:spawn=NATURAL, lost_sentinel:e9daed6e-5ad6-44a3-9d62-179c86adbfe4@BlockPos{x=237, y=76, z=167}:spawn=NATURAL, rift_hound:3a2d7dd3-ddf5-46a5-a43f-14a6a0c4bf63@BlockPos{x=238, y=77, z=164}:spawn=NATURAL, lost_sentinel:9d0b7c7a-5181-4bdd-9edd-b45dc7b11a3e@BlockPos{x=232, y=77, z=172}:spawn=NATURAL, lost_sentinel:79bc01bf-fcf6-48f7-b9ad-fce63c169b05@BlockPos{x=228, y=78, z=166}:spawn=NATURAL, lost_sentinel:a99d4104-a2ac-4ea7-9e3b-1b0c1c09f8ef@BlockPos{x=228, y=78, z=162}:spawn=NATURAL, rift_hound:421b72e2-37bf-49d5-ac65-5e08635ca9f1@BlockPos{x=237, y=77, z=188}:spawn=NATURAL, rift_hound:21260beb-3367-45d7-bb03-0aa87dff3589@BlockPos{x=234, y=77, z=191}:spawn=NATURAL, lost_sentinel:5e1530eb-7784-47f2-aa39-b98c24e3a8ba@BlockPos{x=231, y=76, z=203}:spawn=NATURAL, lost_sentinel:385a8ac9-4753-458f-9920-629e61784a40@BlockPos{x=239, y=77, z=193}:spawn=NATURAL, rift_hound:a43d0589-2033-4008-a604-a0ceb24aca28@BlockPos{x=233, y=77, z=213}:spawn=NATURAL, crystal_butterfly:5a014d08-6648-4d65-b2dc-ee7fa9d0f8de@BlockPos{x=240, y=72, z=86}:spawn=NATURAL, rock_shell:9f22e0e4-42a6-4f8d-a28c-461cbf524aeb@BlockPos{x=251, y=77, z=112}:spawn=CHUNK_GENERATION, rock_shell:59661a04-bf1f-41b2-ad40-7e630d72a3a9@BlockPos{x=243, y=78, z=121}:spawn=CHUNK_GENERATION, rift_hound:74204bdb-ce5e-4608-b4af-a1b3e44e3d7b@BlockPos{x=251, y=79, z=132}:spawn=NATURAL, rock_shell:d9bfc220-9380-4541-9f2f-e1e257371fcd@BlockPos{x=244, y=80, z=136}:spawn=CHUNK_GENERATION, rift_hound:f3794eee-3b8d-4f9f-99a4-dbc39124f6fe@BlockPos{x=255, y=77, z=151}:spawn=NATURAL, lost_sentinel:3eb1adcf-6e85-481b-97db-93ad07c1b38d@BlockPos{x=249, y=79, z=146}:spawn=NATURAL, rock_shell:bbf1bc31-f762-4922-a7e6-e44374d974f7@BlockPos{x=250, y=78, z=147}:spawn=CHUNK_GENERATION, lost_sentinel:d249bc24-2e3c-4cab-b51b-689f998fa0bc@BlockPos{x=250, y=76, z=160}:spawn=NATURAL, lost_sentinel:711c4677-e4f7-42a0-a849-2b1c23e80454@BlockPos{x=246, y=76, z=160}:spawn=NATURAL, lost_sentinel:51114d5f-1669-4a14-8df6-3a7445f57af5@BlockPos{x=251, y=74, z=182}:spawn=NATURAL, lost_sentinel:5c1d8b38-cddc-4f50-9f26-cb2b87ab1641@BlockPos{x=255, y=75, z=190}:spawn=NATURAL, lost_sentinel:76f255b5-3338-42e2-b984-eb373c3496b2@BlockPos{x=248, y=77, z=197}:spawn=NATURAL, lost_sentinel:c1736d98-7fe8-4016-bd66-8b6baf611e34@BlockPos{x=246, y=77, z=197}:spawn=NATURAL, rock_shell:8028bdcb-65f2-4951-99cf-31da8760c4d6@BlockPos{x=244, y=77, z=194}:spawn=NATURAL, rock_shell:188c8cd1-b32a-447d-a404-755b24bad898@BlockPos{x=240, y=77, z=194}:spawn=NATURAL, rock_shell:d22d08e9-eac7-4f52-8020-163ecec54961@BlockPos{x=244, y=77, z=198}:spawn=NATURAL, rock_shell:11f5c103-f6fb-41fe-8616-f924a377356b@BlockPos{x=245, y=77, z=198}:spawn=NATURAL, lost_sentinel:152c5855-2302-4efe-ac04-0449642a0559@BlockPos{x=241, y=77, z=193}:spawn=NATURAL, rift_hound:09a193df-325c-483c-a513-1b5d4dfc6049@BlockPos{x=261, y=75, z=186}:spawn=NATURAL, lost_sentinel:240fac40-1400-45f7-b382-33b1a6cdc06b@BlockPos{x=256, y=75, z=190}:spawn=NATURAL, rift_hound:8dfb21cb-c60d-42ca-b5db-7a182bee3122@BlockPos{x=261, y=77, z=206}:spawn=NATURAL, rock_shell:debbe841-6787-47d2-aa17-6841ed0ce063@BlockPos{x=286, y=77, z=117}:spawn=CHUNK_GENERATION, rock_shell:a74839e3-d35a-4107-960a-36043415d423@BlockPos{x=276, y=75, z=142}:spawn=CHUNK_GENERATION] NOT_NEW_NATURAL_JOIN
+WILD275_NATIVE NATURAL_JOIN_COUNTS stage=court|ordinary total=14 mod=14 vanilla=0 species={riftstrata:crystal_butterfly=5, riftstrata:rift_hound=9}
+WILD275_NATIVE NATURAL_JOIN_COUNTS stage=sky|ordinary total=20 mod=20 vanilla=0 species={riftstrata:court_guard=2, riftstrata:crystal_butterfly=6, riftstrata:lost_sentinel=4, riftstrata:rift_hound=8}
+WILD275_NATIVE NATURAL_JOIN_COUNTS stage=starlit|ordinary total=86 mod=86 vanilla=0 species={riftstrata:court_guard=3, riftstrata:crystal_butterfly=15, riftstrata:lost_sentinel=10, riftstrata:rift_hound=58}
+WILD275_NATIVE NATURAL_JOIN_COUNTS stage=void|ordinary total=17 mod=17 vanilla=0 species={riftstrata:crystal_butterfly=13, riftstrata:lost_sentinel=2, riftstrata:rift_hound=2}
+WILD275_NATIVE SUMMARY reason=phases exhausted phaseCount=4 naturalJoined={rift_hound=a5f4891f-306b-4fc4-b3a9-75b815c3787b, crystal_butterfly=de822517-d982-4f83-8035-f10b9295c16a, lost_sentinel=f37c0670-5662-43ef-b562-f0df8042fcb6, court_guard=ced9d601-5191-45d0-892c-d5a46b6ef714} attackTargets=[] hit=[rift_hound, lost_sentinel, court_guard, crystal_butterfly] placementChecks={court_guard=7, crystal_butterfly=40, lost_sentinel=17, rift_hound=150, void_eel=1} predicatePassed={court_guard=7, crystal_butterfly=40, lost_sentinel=17, rift_hound=150} finalize={court_guard=5, crystal_butterfly=39, lost_sentinel=16, rift_hound=77} joins={court_guard=5, crystal_butterfly=39, lost_sentinel=16, rift_hound=77}
+WILD275_NATIVE SUITE_STAGE_END FarOrdinary completionSignalNotPass=true
+WILD275_NATIVE SUITE_STAGE_START EcoCounter
+[18:42:08] [Server thread/INFO] [minecraft/PlayerList]: EcologyCounterObserver[embedded] logged in with entity id 1155 at (207.35774652770175, 70.0, 151.48225728929506)
+[18:42:09] [Server thread/INFO] [minecraft/MinecraftServer]: EcologyCounterObserver (formerly known as FarOrdinary) joined the game
+[18:42:09] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 2058ms or 41 ticks behind
+WILD275_NATIVE ECO_OUTSIDE_NATIVE_CAVE id=crag_burrower pos=BlockPos{x=64, y=-21, z=192} biome=minecraft:old_growth_birch_forest productionPredicate=false
+WILD275_NATIVE ECO_OUTSIDE_RULE id=crag_burrower biome=minecraft:old_growth_birch_forest y=180 allowed=false actualProductionPredicate=true
+WILD275_NATIVE ECO_WALL_START id=crag_burrower uuid=1be75d38-97e1-4b8b-977c-9b39466b6e31 controlledEntity=true narrowThreeBlockCorridor=true
+WILD275_NATIVE ECO_WALL_RESULT id=crag_burrower hp=20.0->20.0 wallIntact=true blocked=true live=true pos=BlockPos{x=76, y=181, z=208}
+WILD275_NATIVE ECO_RETREAT_RESULT id=crag_burrower actualPlayerMove=true end=BlockPos{x=87, y=181, z=208} hp=20.0
+WILD275_NATIVE ECO_REAL_DROPS id=crag_burrower uuid=1be75d38-97e1-4b8b-977c-9b39466b6e31 playerKill=true items=[]
+WILD275_NATIVE ECO_KILL_RESULT id=crag_burrower actualDeath=true lootEvent=true
+WILD275_NATIVE ECO_OUTSIDE_NATIVE_CAVE id=corrosion_wing pos=BlockPos{x=64, y=-21, z=192} biome=minecraft:old_growth_birch_forest productionPredicate=false
+WILD275_NATIVE ECO_OUTSIDE_RULE id=corrosion_wing biome=minecraft:old_growth_birch_forest y=180 allowed=false actualProductionPredicate=true
+WILD275_NATIVE ECO_WALL_START id=corrosion_wing uuid=0d91e9d8-b5c5-4ef9-9c04-8f5edf318375 controlledEntity=true narrowThreeBlockCorridor=true
+WILD275_NATIVE ECO_WALL_RESULT id=corrosion_wing hp=20.0->20.0 wallIntact=true blocked=true live=true pos=BlockPos{x=78, y=187, z=209}
+WILD275_NATIVE ECO_RETREAT_RESULT id=corrosion_wing actualPlayerMove=true end=BlockPos{x=87, y=181, z=208} hp=20.0
+WILD275_NATIVE ECO_REAL_DROPS id=corrosion_wing uuid=0d91e9d8-b5c5-4ef9-9c04-8f5edf318375 playerKill=true items=[]
+WILD275_NATIVE ECO_KILL_RESULT id=corrosion_wing actualDeath=true lootEvent=true
+WILD275_NATIVE ECO_OUTSIDE_NATIVE_CAVE id=blood_sac_crawler pos=BlockPos{x=64, y=-21, z=192} biome=minecraft:old_growth_birch_forest productionPredicate=false
+WILD275_NATIVE ECO_OUTSIDE_RULE id=blood_sac_crawler biome=minecraft:old_growth_birch_forest y=180 allowed=false actualProductionPredicate=true
+WILD275_NATIVE ECO_WALL_START id=blood_sac_crawler uuid=c5b0502f-8afa-4094-8f9e-fbfa2956cecc controlledEntity=true narrowThreeBlockCorridor=true
+WILD275_NATIVE ECO_WALL_RESULT id=blood_sac_crawler hp=20.0->20.0 wallIntact=true blocked=true live=true pos=BlockPos{x=76, y=181, z=208}
+WILD275_NATIVE ECO_RETREAT_RESULT id=blood_sac_crawler actualPlayerMove=true end=BlockPos{x=87, y=181, z=208} hp=20.0
+WILD275_NATIVE ECO_REAL_DROPS id=blood_sac_crawler uuid=c5b0502f-8afa-4094-8f9e-fbfa2956cecc playerKill=true items=[]
+WILD275_NATIVE ECO_KILL_RESULT id=blood_sac_crawler actualDeath=true lootEvent=true
+WILD275_NATIVE ECO_OUTSIDE_NATIVE_CAVE id=crimson_hunter pos=BlockPos{x=64, y=-21, z=192} biome=minecraft:old_growth_birch_forest productionPredicate=false
+WILD275_NATIVE ECO_OUTSIDE_RULE id=crimson_hunter biome=minecraft:old_growth_birch_forest y=180 allowed=false actualProductionPredicate=true
+WILD275_NATIVE ECO_WALL_START id=crimson_hunter uuid=f9c62164-5967-461f-926c-f911018b16db controlledEntity=true narrowThreeBlockCorridor=true
+WILD275_NATIVE ECO_WALL_RESULT id=crimson_hunter hp=20.0->20.0 wallIntact=true blocked=true live=true pos=BlockPos{x=76, y=181, z=208}
+WILD275_NATIVE ECO_RETREAT_RESULT id=crimson_hunter actualPlayerMove=true end=BlockPos{x=87, y=181, z=208} hp=20.0
+WILD275_NATIVE ECO_REAL_DROPS id=crimson_hunter uuid=f9c62164-5967-461f-926c-f911018b16db playerKill=true items=[]
+WILD275_NATIVE ECO_KILL_RESULT id=crimson_hunter actualDeath=true lootEvent=true
+WILD275_NATIVE ECO_BOSS_START activeBoss=true bossUuid=6965ba7e-57d7-45f9-927d-180c40592098 normalEcology=[04207821-ac81-491b-a821-d3ae7fdddbee, a46e0e74-c2f0-476d-85a0-3f0e62c044c8, c426bd8e-67db-4392-9b63-7faf960695d1, ac58a4b5-6904-49c5-a012-a95afda8d4c7]
+WILD275_NATIVE ECO_BOSS_RESULT sameWorld=true bossAlive=true bossTicks=100 ecologyAlive=4 ecologyTicks=[100, 100, 100, 100] noTargetAssignments=true
+WILD275_NATIVE ECO_PEACEFUL_START count=4
+WILD275_NATIVE ECO_PEACEFUL_RESULT live=0 difficulty=PEACEFUL removed=true
+WILD275_NATIVE ECO_COLD_SAVE namedControlledUUIDs={crag_burrower=feb499a6-d0c5-4782-bc44-8026a1fcd436, corrosion_wing=5a475ff8-0150-49d4-a953-c54d52b0a975, blood_sac_crawler=3712a387-1d1d-4474-afa2-01f5bd06a512, crimson_hunter=837fd3ab-57f0-4e15-bda5-f69eecac3c69} notNaturalSpawnRate=true
+WILD275_NATIVE SUITE_STAGE_END EcoCounter completionSignalNotPass=true
+WILD275_NATIVE SUITE_STAGE_START AbyssCounter
+[18:42:48] [Server thread/INFO] [minecraft/PlayerList]: AbyssCounterObserver[embedded] logged in with entity id 1180 at (86.91960438912989, 181.0, 208.5)
+[18:42:48] [Server thread/INFO] [minecraft/MinecraftServer]: AbyssCounterObserver (formerly known as EcologyCounterObserver) joined the game
+WILD275_NATIVE ABYSS_COUNTER_TEST_SUPPLY actualRealPotionUse=CONSUME controlled health recovery allowed for separate attack observations
+WILD275_NATIVE ABYSS_COUNTER_FLOODED_REFUGE start actualUnderwater=true normal=NORMAL realNativeBlock=Block{minecraft:air} allowed=false controlledSpawn=78045d32-20e2-4859-86a4-0d076b1e2b87
+[18:42:57] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 4161ms or 83 ticks behind
+WILD275_NATIVE ABYSS_COUNTER_REFUGE_RESULT underwater=true hp=20.0->20.0 actualPhases=[0] minDistance=9.433980941772461 alive=true
+WILD275_NATIVE ABYSS_COUNTER_BOSS_COEXIST start=4971fb7e-8e2f-4793-8a08-2152adc98187 ecology=[ca7a8f72-2d10-4fed-af86-e1c4987ad5c0, 6aa3aac7-0716-4b79-a12f-0e623e7e2a6f, 41d055ab-0e1f-4698-b763-805b2b1aab79] blockLightBefore=[0, 0, 0, 0, 0]
+WILD275_NATIVE ABYSS_COUNTER_BOSS_RESULT actualBossAlive=true actualBossTicks=100 ecologyAlive=[true, true, true] ecologyTicks=[100, 100, 100] nativeLightAfter=[0, 0, 0, 0, 0] sameBlockLight=true
+WILD275_NATIVE ABYSS_COUNTER_REAL_LOOT id=abyss_stalker uuid=41d055ab-0e1f-4698-b763-805b2b1aab79 items=[2 raw_shark]
+WILD275_NATIVE ABYSS_COUNTER_KILL id=abyss_stalker dead=true actualLootEvent=true
+WILD275_NATIVE ABYSS_COUNTER_REAL_LOOT id=lantern_jelly uuid=ca7a8f72-2d10-4fed-af86-e1c4987ad5c0 items=[]
+WILD275_NATIVE ABYSS_COUNTER_KILL id=lantern_jelly dead=true actualLootEvent=true
+WILD275_NATIVE ABYSS_COUNTER_REAL_LOOT id=wreck_hermit uuid=6aa3aac7-0716-4b79-a12f-0e623e7e2a6f items=[1 raw_crab]
+WILD275_NATIVE ABYSS_COUNTER_KILL id=wreck_hermit dead=true actualLootEvent=true
+WILD275_NATIVE ABYSS_COUNTER_PEACE actualDifficulty=PEACEFUL hostileAlive=false passiveJelly=true passiveHermit=true
+WILD275_NATIVE ABYSS_COUNTER_END completed controlled refuge, light, coexist, drops and Peaceful observations
+WILD275_NATIVE SUITE_STAGE_END AbyssCounter completionSignalNotPass=true
+WILD275_NATIVE SUITE_STAGE_START ConduitNative
+[18:43:21] [Server thread/INFO] [minecraft/PlayerList]: AbyssConduitObserver[embedded] logged in with entity id 1453 at (319.5, 38.0, -559.5)
+[18:43:21] [Server thread/INFO] [minecraft/MinecraftServer]: AbyssConduitObserver (formerly known as AbyssCounterObserver) joined the game
+WILD275_NATIVE ABYSS_CONDUIT_NATIVE state=Block{minecraft:conduit}[waterlogged=true] gap=Block{minecraft:water}[level=0] chest=Block{minecraft:chest}[facing=north,type=single,waterlogged=false] active=false normal=NORMAL initialPrismarine=0
+WILD275_NATIVE ABYSS_CONDUIT_ACTUAL_CHEST use=CONSUME menu=ChestMenu actualTransferredSlots=2 prismarine=0
+WILD275_NATIVE ABYSS_CONDUIT_END wrong fixture or transfer
+WILD275_NATIVE SUITE_STAGE_END ConduitNative completionSignalNotPass=true
+WILD275_NATIVE SUITE_STAGE_START ConchNative
+[18:43:25] [Server thread/INFO] [minecraft/PlayerList]: AbyssConchObserver[embedded] logged in with entity id 1589 at (368.5, 28.0, -533.5)
+[18:43:25] [Server thread/INFO] [minecraft/MinecraftServer]: AbyssConchObserver (formerly known as AbyssConduitObserver) joined the game
+[18:43:30] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 4153ms or 83 ticks behind
+WILD275_NATIVE ABYSS_CONCH_SITE stage=0 pos=BlockPos{x=346, y=40, z=-538} actualUnderwater=true biome=Optional[ResourceKey[minecraft:worldgen/biome / minecraft:deep_cold_ocean]] gaps=[13:Block{minecraft:prismarine_bricks}, 14:Block{minecraft:prismarine_bricks}, 15:Block{minecraft:prismarine_bricks}] nearbyAdult=0
+WILD275_NATIVE ABYSS_CONCH_REAL_HINT translation{key='riftstrata.wyrm.call.column', args=[]}
+WILD275_NATIVE ABYSS_CONCH_REAL_USE stage=0 actualResult=FAIL count=2->2 adult=0->0 entities=[]
+WILD275_NATIVE ABYSS_CONCH_SITE stage=1 pos=BlockPos{x=320, y=40, z=-560} actualUnderwater=true biome=Optional[ResourceKey[minecraft:worldgen/biome / minecraft:deep_cold_ocean]] gaps=[] nearbyAdult=0
+WILD275_NATIVE ABYSS_CONCH_REAL_USE stage=1 actualResult=CONSUME count=2->1 adult=0->1 entities=[f88472a2-3238-44ee-8914-55253028b14c@BlockPos{x=330, y=38, z=-560}]
+WILD275_NATIVE ABYSS_CONCH_REAL_HINT translation{key='arrival.riftstrata.dive', args=[translation{key='effect.minecraft.dolphins_grace', args=[]}, 10]}
+WILD275_NATIVE ABYSS_CONCH_REAL_HINT translation{key='arrival.riftstrata.success', args=[translation{key='effect.minecraft.dolphins_grace', args=[]}, 10]}
+WILD275_NATIVE ABYSS_CONCH_SITE stage=2 pos=BlockPos{x=320, y=40, z=-560} actualUnderwater=true biome=Optional[ResourceKey[minecraft:worldgen/biome / minecraft:deep_cold_ocean]] gaps=[] nearbyAdult=1
+WILD275_NATIVE ABYSS_CONCH_REAL_HINT translation{key='riftstrata.wyrm.call.near', args=[]}
+WILD275_NATIVE ABYSS_CONCH_REAL_USE stage=2 actualResult=FAIL count=1->1 adult=1->1 entities=[f88472a2-3238-44ee-8914-55253028b14c@BlockPos{x=330, y=36, z=-555}]
+WILD275_NATIVE ABYSS_CONCH_END actual roof/open/duplicate passed
+WILD275_NATIVE SUITE_STAGE_END ConchNative completionSignalNotPass=true
+WILD275_NATIVE SUITE_STAGE_START FarCounter
+[18:43:41] [Server thread/INFO] [minecraft/PlayerList]: FarRiftFaunaObserver[embedded] logged in with entity id 1852 at (320.5, 40.0, -559.5)
+[18:43:41] [Server thread/INFO] [minecraft/MinecraftServer]: FarRiftFaunaObserver (formerly known as AbyssConchObserver) joined the game
+WILD275_NATIVE FARRIFT_BEHAVIOR_STAGE id=star_deer uuid=e2fd07e2-7641-4261-ae9b-6659a0a4b62c controlledSpawn=true dimension=riftstrata:far_rift
+WILD275_NATIVE FARRIFT_DEER crouchingDistance=9.0 mobMove=9510.23771403428
+WILD275_NATIVE FARRIFT_BEHAVIOR_RESULT id=star_deer standingFleeDistance=9.0 mobMove=1720.553261379358
+WILD275_NATIVE FARRIFT_BEHAVIOR_STAGE id=floating_whale uuid=1ba08358-5414-47f7-91d7-6cd140066445 controlledSpawn=true dimension=riftstrata:far_rift
+WILD275_NATIVE FARRIFT_WHALE pos=(-2.5, 213.0, 0.5) anchor=BlockPos{x=-3, y=213, z=0} speed=(0.0, 0.0, 0.0) breathTicks=0
+WILD275_NATIVE FARRIFT_WHALE pos=(-2.5, 213.0, 0.5) anchor=BlockPos{x=-3, y=213, z=0} speed=(0.0, 0.0, 0.0) breathTicks=0
+WILD275_NATIVE FARRIFT_WHALE pos=(-2.5, 213.0, 0.5) anchor=BlockPos{x=-3, y=213, z=0} speed=(0.0, 0.0, 0.0) breathTicks=0
+WILD275_NATIVE FARRIFT_WHALE pos=(-2.5, 213.0, 0.5) anchor=BlockPos{x=-3, y=213, z=0} speed=(0.0, 0.0, 0.0) breathTicks=0
+WILD275_NATIVE FARRIFT_WHALE pos=(-2.5, 213.0, 0.5) anchor=BlockPos{x=-3, y=213, z=0} speed=(0.0, 0.0, 0.0) breathTicks=0
+WILD275_NATIVE FARRIFT_BEHAVIOR_RESULT id=floating_whale cruiseDistanceSq=0.0 anchor=BlockPos{x=-3, y=213, z=0}
+WILD275_NATIVE FARRIFT_BEHAVIOR_STAGE id=crystal_butterfly uuid=31f0e3c1-19f6-4b7e-bf5f-098eb82caa88 controlledSpawn=true dimension=riftstrata:far_rift
+WILD275_NATIVE FARRIFT_BUTTERFLY waypoint=null pos=(-2.5, 213.0, 0.5) anchor=BlockPos{x=-3, y=213, z=0}
+WILD275_NATIVE FARRIFT_BUTTERFLY waypoint=null pos=(-2.5, 213.0, 0.5) anchor=BlockPos{x=-3, y=213, z=0}
+WILD275_NATIVE FARRIFT_BUTTERFLY waypoint=null pos=(-2.5, 213.0, 0.5) anchor=BlockPos{x=-3, y=213, z=0}
+WILD275_NATIVE FARRIFT_BUTTERFLY waypoint=null pos=(-2.5, 213.0, 0.5) anchor=BlockPos{x=-3, y=213, z=0}
+WILD275_NATIVE FARRIFT_BUTTERFLY waypoint=null pos=(-2.5, 213.0, 0.5) anchor=BlockPos{x=-3, y=213, z=0}
+WILD275_NATIVE FARRIFT_BUTTERFLY waypoint=null pos=(-2.5, 213.0, 0.5) anchor=BlockPos{x=-3, y=213, z=0}
+WILD275_NATIVE FARRIFT_BEHAVIOR_RESULT id=crystal_butterfly movementDistanceSq=0.0 waypoint=null glowstoneIntact=false
+WILD275_NATIVE FARRIFT_BEHAVIOR_STAGE id=rock_shell uuid=4fe22e77-b0e3-44ab-a3c3-cae68bbae57f controlledSpawn=true dimension=riftstrata:far_rift
+WILD275_NATIVE FARRIFT_ROCK initialDamage=1.0 guardTicks=35
+WILD275_NATIVE FARRIFT_ROCK guardDamage=0.54999924 guardTicks=12
+WILD275_NATIVE FARRIFT_BEHAVIOR_RESULT id=rock_shell initialDamage=1.0 guardDamage=0.54999924 recovery=55
+WILD275_NATIVE FARRIFT_BEHAVIOR_STAGE id=rift_hound uuid=23f6614b-3628-4a33-b848-e3c0b5fea44e controlledSpawn=true dimension=riftstrata:far_rift
+WILD275_NATIVE FARRIFT_HOUND immediateAlliesAlerted=2 allies=4 primary=true
+WILD275_NATIVE FARRIFT_BEHAVIOR_RESULT id=rift_hound afterWallTargetNull=true alertedRemaining=0
+WILD275_NATIVE FARRIFT_BEHAVIOR_STAGE id=void_eel uuid=3bfdb40f-d1c7-4932-ad8b-994a2099a167 controlledSpawn=true dimension=riftstrata:far_rift
+WILD275_NATIVE FARRIFT_EEL windup=15 actualTargeting=true
+WILD275_NATIVE FARRIFT_BEHAVIOR_RESULT id=void_eel windup=true strike=false playerHP=20.0->20.0 anchor=BlockPos{x=-3, y=213, z=0}
+WILD275_NATIVE FARRIFT_BEHAVIOR_STAGE id=lost_sentinel uuid=d13a701b-f6cd-4f37-8a31-e1b91651f21f controlledSpawn=true dimension=riftstrata:far_rift
+WILD275_NATIVE FARRIFT_SENTINEL pos=(-2.5, 162.84270956326677, 0.5) post=BlockPos{x=-3, y=211, z=0} phase=0
+WILD275_NATIVE FARRIFT_SENTINEL pos=(-2.5, 72.0, 0.5) post=BlockPos{x=-3, y=211, z=0} phase=0
+WILD275_NATIVE FARRIFT_SENTINEL pos=(-2.5, 72.0, 0.5) post=BlockPos{x=-3, y=211, z=0} phase=0
+WILD275_NATIVE FARRIFT_SENTINEL pos=(-2.5, 72.0, 0.5) post=BlockPos{x=-3, y=211, z=0} phase=0
+WILD275_NATIVE FARRIFT_SENTINEL pos=(-2.5, 72.0, 0.5) post=BlockPos{x=-3, y=211, z=0} phase=0
+WILD275_NATIVE FARRIFT_SENTINEL pos=(-2.5, 72.0, 0.5) post=BlockPos{x=-3, y=211, z=0} phase=0
+WILD275_NATIVE FARRIFT_BEHAVIOR_RESULT id=lost_sentinel patrolDistanceSq=19321.0 post=BlockPos{x=-3, y=211, z=0} targetNull=true
+WILD275_NATIVE FARRIFT_BEHAVIOR_STAGE id=court_guard uuid=07c9784e-d8f1-436b-bf47-17f687cbf3d0 controlledSpawn=true dimension=riftstrata:far_rift
+WILD275_NATIVE FARRIFT_COURT actualWindup=22 dodged=true
+WILD275_NATIVE FARRIFT_BEHAVIOR_RESULT id=court_guard observedWindup=true hp=20.0->20.0
+WILD275_NATIVE SUITE_STAGE_END FarCounter completionSignalNotPass=true
+WILD275_NATIVE SUITE_FINISH stages=[EcoOrdinary, AncientNative, FarOrdinary, EcoCounter, AbyssCounter, ConduitNative, ConchNative, FarCounter] actualPassRequiresIndividualEvidence=true
+WILD275_NATIVE COMPLETE_FOR_STOP
+[18:44:47] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping the server
+[18:44:47] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[18:44:47] [Server thread/INFO] [minecraft/MinecraftServer]: Saving players
+[18:44:47] [Server thread/INFO] [minecraft/MinecraftServer]: Saving worlds
+[18:44:51] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Wild275Synthetic]'/minecraft:overworld
+[18:45:19] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Wild275Synthetic]'/riftstrata:far_rift
+[18:45:19] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Wild275Synthetic]'/minecraft:the_nether
+[18:45:19] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Wild275Synthetic]'/minecraft:the_end
+[18:45:19] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (Wild275Synthetic): All chunks are saved
+[18:45:19] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (far_rift): All chunks are saved
+[18:45:19] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[18:45:19] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[18:45:19] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved

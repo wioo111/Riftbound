@@ -1,0 +1,55 @@
+{
+  "B6_source": "79a68d974691cac2ea129d788805f52ee4216177831f3f1834d4dbe796b56984",
+  "B6_candidateSHA256": "96f17168d7b76ca6e47c04fd81a0e10f3cc64850c223c74d3fe4430e426fe38c",
+  "B6_fixtureSHA256": "626a302460f73200c6bee65bb9c360176454c59e3af319fc7e46a56124cf7b09",
+  "a70d_source": "a70d958e9584c55028582b1248fd1f598b34a82c05ba093eddfd49aab27138cb",
+  "a70d_candidateSHA256": "bf810938fcf2902d8e4247207268007364be35f14106a868bae7f4b45002bca4",
+  "a70d_fixtureSHA256": "775e7286e78b0798028af281f9e1adad342e8e006f448cda0af52f99005b8bd3",
+  "exits": [
+    0,
+    0
+  ],
+  "scope": "真实原生普通自然、存档原始UUID与受控行为分列；B6是生命周期/引空哨修复前，a70d仅针对先前的Ancient/Conduit/FarCounter夹具HOLD做真实复测。未称视觉/所有自然生成通过。",
+  "files": {
+    "B6-79a-native.log": "82509401f9e9b72a2757080780d9ddbf174a1004077e6eb9ee82ae2ba760e37e",
+    "a70d-retry-native.log": "be01a368a379098644cac30c48bf801d4cdf1663d2a81c5a0aec5eaf7019ad45",
+    "B6-runner.py": "4f67ba84adeb9cb951036715adb146b7c0c5de56d061197ede63b78746161df3",
+    "retry-runner.py": "89e3403db2b1854dfd1d5a686db881a18c26fd2c906c43e4ceec3dbfc7a6518e",
+    "suite-generator.py": "ba73ebf5bfe671995c143997322fe0f319aa35db5ff71c7b66fcef6e85ae0fe1",
+    "far-rift-saved-native-index.json": "2f536e16f36e77735b650da4dd90bd053bfbe275ce47d10b4ef44fd1c7ca7052",
+    "far-rift-full-anchors.json": "1771ae9b004dc56d818c4335d41ea43f44e936da9ab21bc9b310ec85bff45667",
+    "retry-AbyssCounter.java": "1e5f8c6c8fd2d3747a131f08b4caedb53858ecf7b790f878cf2b7755ddd3c6d5",
+    "retry-EcoCounter.java": "9cea02b7abdde83d9e578b432c87af618549b8c8fe78bcefdadc32df6b33a316",
+    "retry-ConchNative.java": "03185b80fb050b3e6728532589928786bfd45bf53c4ea79e9dba3174a23b1385",
+    "retry-SuiteCoordinator.java": "c96b90ca5d910966b069821c384051f14e1b197390b895e835cec2f23042868b",
+    "retry-AncientNative.java": "597b6b7b317e474fab0ff53dac603248391001d1b687052ac62ac8d6d7baeed6",
+    "retry-FarCounter.java": "351e4c40bb7d29ca8239d26a987d724e583cbb315909c5060cafd840182ba691",
+    "retry-FarOrdinary.java": "7b3a53a63ebec80d75f81b04f6eca84382a3f84a946655e3fcd42dc7236ffa2d",
+    "retry-ConduitNative.java": "beaafc602c10b7f4170525e18c631d918ce878e50b64d4188d480b72477c6391",
+    "retry-EcoOrdinary.java": "f5150aa07f8c42fbd6fba76887c97ea9de2215a9bfca263138d5307568271e28"
+  },
+  "actual_results": {
+    "ordinary_abys": {
+      "mod": 3,
+      "vanilla": 27
+    },
+    "ordinary_corruption": {
+      "mod": 0,
+      "vanilla": 59
+    },
+    "ordinary_crimson": {
+      "mod": 0,
+      "vanilla": 105
+    },
+    "ordinary_farrift_new": [
+      "rift_hound",
+      "crystal_butterfly",
+      "lost_sentinel",
+      "court_guard"
+    ],
+    "ancient": "天然守卫真预警攻击、回睡/拾荒真觅食逃避且掉物保留",
+    "conduit": "真箱获得原版海晶石1、消耗1、真实核心活跃及效果、拆除360tick失效",
+    "far_behaviors": "正确维度y105场地8独立核心行为，鳗/守卫实际躲闪，不冒称命中",
+    "remaining": "Far Rift鲸/鹿/岩/鳗新普通刷怪不足；#49比例还需948123有效腐化；GUI未验。"
+  }
+}
