@@ -1,0 +1,10 @@
+{
+ "production_sha256":"a0eb564ab5e5f2636f559e4c88e92bb7cf9761ab69c702d05767c543a42cf2e4",
+ "candidate_sha256":"3166b0b5edfc5b7e475f9fa1122e29e28489a7a6588653cd8f2d8cbc8b43b061",
+ "observer_sha256":"eae8224775227fb99919db87d7166fc0e0c08dcd648976be32211dbc34767151",
+ "old_failures":"On actual Forge-canceled player lethal strikes, the Eye deletes live servants, Slime King removes tracked player from BossBar, Acid Beetle prematurely arms rupture. All three observed native faults, not assumed.",
+ "candidate_eye":"Retains exact live servant UUIDs in first canceled death; second genuine death clears brood and produces one Night Iris batch.",
+ "candidate_king":"Retains tracked Survival player in native BossBar during canceled death; one Gel Hopper drop on second committed death.",
+ "candidate_beetle":"Canceled death never arms rupture; second accepted death arms the actual 14-tick rupture and emits one empty loot transaction. No burst damage playback measured in this fixture.",
+ "terminal":"A/B independently save four dimensions, EOF, JVM exit 0. The observer's baseline assertions fail as expected and B 3/3 succeeds; synthetic internal Survivor, not a GUI run."
+}

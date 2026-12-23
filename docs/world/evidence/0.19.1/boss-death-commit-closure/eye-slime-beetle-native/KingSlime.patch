@@ -1,0 +1,15 @@
+--- a/src/main/java/dev/riftstrata/kingslime/KingSlime.java
++++ b/src/main/java/dev/riftstrata/kingslime/KingSlime.java
+@@ -302,9 +302,11 @@
+     }
+ 
+     @Override public void die(DamageSource source) {
++        boolean firstDeath = !dead;
++        super.die(source);
++        if (!firstDeath || !dead) return;
+         state(DEATH);
+         healthBar.removeAllPlayers();
+-        super.die(source);
+     }
+ 
+     @Override public void addAdditionalSaveData(CompoundTag tag) {
