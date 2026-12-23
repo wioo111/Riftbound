@@ -1,0 +1,219 @@
+{
+  "production": "b24535f0ca65caaec3efab5f711bb0225237595ded2ab26d9a2513d015d012b0",
+  "origin": "9a2ec949b1f1fa010bbd1f3ed7fa24ed5716d49157a288a053bb93433110d1b2",
+  "copied_parent": "58e576cfb52e48afb39d05c11f4b7a301ce714a5a62f38a91e25b2f7e88c780d",
+  "source_unchanged": true,
+  "image_samples": [
+    {
+      "position": [
+        622,
+        410
+      ],
+      "rgb": {
+        "alpha-base": [
+          38,
+          40,
+          43
+        ],
+        "wraith": [
+          41,
+          51,
+          67
+        ],
+        "wraith-light": [
+          80,
+          87,
+          110
+        ],
+        "alpha-white-base": [
+          193,
+          193,
+          193
+        ]
+      }
+    },
+    {
+      "position": [
+        630,
+        410
+      ],
+      "rgb": {
+        "alpha-base": [
+          38,
+          40,
+          43
+        ],
+        "wraith": [
+          41,
+          51,
+          68
+        ],
+        "wraith-light": [
+          72,
+          80,
+          103
+        ],
+        "alpha-white-base": [
+          147,
+          151,
+          152
+        ]
+      }
+    },
+    {
+      "position": [
+        620,
+        427
+      ],
+      "rgb": {
+        "alpha-base": [
+          34,
+          36,
+          38
+        ],
+        "wraith": [
+          45,
+          53,
+          70
+        ],
+        "wraith-light": [
+          65,
+          73,
+          94
+        ],
+        "alpha-white-base": [
+          221,
+          221,
+          221
+        ]
+      }
+    },
+    {
+      "position": [
+        624,
+        427
+      ],
+      "rgb": {
+        "alpha-base": [
+          33,
+          35,
+          37
+        ],
+        "wraith": [
+          39,
+          49,
+          65
+        ],
+        "wraith-light": [
+          63,
+          70,
+          93
+        ],
+        "alpha-white-base": [
+          233,
+          233,
+          233
+        ]
+      }
+    },
+    {
+      "position": [
+        630,
+        441
+      ],
+      "rgb": {
+        "alpha-base": [
+          28,
+          30,
+          32
+        ],
+        "wraith": [
+          58,
+          66,
+          88
+        ],
+        "wraith-light": [
+          75,
+          83,
+          105
+        ],
+        "alpha-white-base": [
+          228,
+          228,
+          228
+        ]
+      }
+    },
+    {
+      "position": [
+        620,
+        451
+      ],
+      "rgb": {
+        "alpha-base": [
+          25,
+          27,
+          29
+        ],
+        "wraith": [
+          79,
+          86,
+          104
+        ],
+        "wraith-light": [
+          101,
+          107,
+          125
+        ],
+        "alpha-white-base": [
+          212,
+          212,
+          212
+        ]
+      }
+    },
+    {
+      "position": [
+        624,
+        455
+      ],
+      "rgb": {
+        "alpha-base": [
+          77,
+          77,
+          77
+        ],
+        "wraith": [
+          92,
+          99,
+          124
+        ],
+        "wraith-light": [
+          109,
+          117,
+          144
+        ],
+        "alpha-white-base": [
+          221,
+          221,
+          221
+        ]
+      }
+    }
+  ],
+  "frames": [
+    "alpha-base",
+    "wraith",
+    "wraith-light",
+    "alpha-white-base"
+  ],
+  "registered_and_cleanup": [
+    "温迪戈",
+    "棺甲亡灵",
+    "水鬼",
+    "尖啸亡灵",
+    "虚灵"
+  ],
+  "actual_four_dimensions": true,
+  "java_exit": 0
+}
