@@ -1,0 +1,414 @@
+2026-12-23 05:48:43,864 main WARN Advanced terminal features are not available in this environment
+[05:48:44] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher running: args [--username, RiftstrataQA, --uuid, 29553319af1c3b7ebdd836de7bfa00a1, --accessToken, ❄❄❄❄❄❄❄❄, --userType, legacy, --version, 1.20.1-forge-47.3.0, --versionType, release, --gameDir, /workspace/scratch/8b668d397669/qa-final-gui-prep/Run-Brain253-B-470e/instance, --assetsDir, /workspace/scratch/8b668d397669/gui-qa-new/assets, --assetIndex, 5, --width, 854, --height, 480, --launchTarget, forgeclient, --fml.forgeVersion, 47.3.0, --fml.mcVersion, 1.20.1, --fml.forgeGroup, net.minecraftforge, --fml.mcpVersion, 20230612.114412, --quickPlaySingleplayer, gui-sequence-synthetic]
+[05:48:44] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher 10.0.9+10.0.9+main.dcd20f30 starting: java version 17.0.21.1 by Eclipse Adoptium; OS Linux arch amd64 version 6.18.64
+[05:48:44] [main/INFO] [ne.mi.fm.lo.ImmediateWindowHandler/]: Loading ImmediateWindowProvider fmlearlywindow
+[05:48:45] [main/INFO] [EARLYDISPLAY/]: Trying GL version 4.6
+[05:48:46] [main/INFO] [EARLYDISPLAY/]: Trying GL version 4.5
+[05:48:46] [main/INFO] [EARLYDISPLAY/]: Requested GL version 4.5 got version 4.5
+[05:48:46] [pool-2-thread-1/INFO] [EARLYDISPLAY/]: GL info: llvmpipe (LLVM 19.1.7, 256 bits) GL version 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1, Mesa
+[05:48:46] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.5 Source=union:/workspace/scratch/8b668d397669/gui-qa-new/instance/libraries/org/spongepowered/mixin/0.8.5/mixin-0.8.5.jar%23141!/ Service=ModLauncher Env=CLIENT
+[05:48:49] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /workspace/scratch/8b668d397669/gui-qa-new/instance/libraries/net/minecraftforge/fmlcore/1.20.1-47.3.0/fmlcore-1.20.1-47.3.0.jar is missing mods.toml file
+[05:48:49] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /workspace/scratch/8b668d397669/gui-qa-new/instance/libraries/net/minecraftforge/javafmllanguage/1.20.1-47.3.0/javafmllanguage-1.20.1-47.3.0.jar is missing mods.toml file
+[05:48:49] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /workspace/scratch/8b668d397669/gui-qa-new/instance/libraries/net/minecraftforge/lowcodelanguage/1.20.1-47.3.0/lowcodelanguage-1.20.1-47.3.0.jar is missing mods.toml file
+[05:48:49] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /workspace/scratch/8b668d397669/gui-qa-new/instance/libraries/net/minecraftforge/mclanguage/1.20.1-47.3.0/mclanguage-1.20.1-47.3.0.jar is missing mods.toml file
+[05:48:49] [main/INFO] [ne.mi.fm.lo.mo.JarInJarDependencyLocator/]: Found 2 dependencies adding them to mods collection
+[05:48:57] [main/INFO] [mixin/]: Compatibility level set to JAVA_17
+[05:48:57] [main/INFO] [cp.mo.mo.LaunchServiceHandler/MODLAUNCHER]: Launching target 'forgeclient' with arguments [--version, 1.20.1-forge-47.3.0, --gameDir, /workspace/scratch/8b668d397669/qa-final-gui-prep/Run-Brain253-B-470e/instance, --assetsDir, /workspace/scratch/8b668d397669/gui-qa-new/assets, --uuid, 29553319af1c3b7ebdd836de7bfa00a1, --username, RiftstrataQA, --accessToken, ❄❄❄❄❄❄❄❄, --userType, legacy, --versionType, release, --assetIndex, 5, --width, 854, --height, 480, --quickPlaySingleplayer, gui-sequence-synthetic]
+[05:49:06] [Datafixer Bootstrap/INFO] [mojang/DataFixerBuilder]: 188 Datafixer optimizations took 1162 milliseconds
+[05:49:09] [Render thread/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/workspace/scratch/8b668d397669/gui-qa-new/instance/libraries/net/minecraft/client/1.20.1-20230612.114412/client-1.20.1-20230612.114412-srg.jar%23152!/assets/.mcassetsroot' uses unexpected schema
+[05:49:09] [Render thread/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/workspace/scratch/8b668d397669/gui-qa-new/instance/libraries/net/minecraft/client/1.20.1-20230612.114412/client-1.20.1-20230612.114412-srg.jar%23152!/data/.mcassetsroot' uses unexpected schema
+[05:49:09] [Render thread/INFO] [mojang/YggdrasilAuthenticationService]: Environment: authHost='https://authserver.mojang.com', accountsHost='https://api.mojang.com', sessionHost='https://sessionserver.mojang.com', servicesHost='https://api.minecraftservices.com', name='PROD'
+[05:49:09] [Render thread/INFO] [minecraft/Minecraft]: Setting user: RiftstrataQA
+[05:49:09] [Render thread/INFO] [minecraft/Minecraft]: Backend library: LWJGL version 3.3.1 build 7
+[05:49:09] [Yggdrasil Key Fetcher/ERROR] [mojang/YggdrasilServicesKeyInfo]: Failed to request yggdrasil public key
+com.mojang.authlib.exceptions.AuthenticationUnavailableException: Cannot contact authentication server
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:119) ~[authlib-4.0.43.jar%2379!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:91) ~[authlib-4.0.43.jar%2379!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilServicesKeyInfo.fetch(YggdrasilServicesKeyInfo.java:94) ~[authlib-4.0.43.jar%2379!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilServicesKeyInfo.lambda$get$1(YggdrasilServicesKeyInfo.java:81) ~[authlib-4.0.43.jar%2379!/:?] {}
+	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:539) ~[?:?] {}
+	at java.util.concurrent.FutureTask.runAndReset(FutureTask.java:305) ~[?:?] {}
+	at java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:305) ~[?:?] {}
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136) ~[?:?] {}
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635) ~[?:?] {}
+	at java.lang.Thread.run(Thread.java:840) ~[?:?] {}
+Caused by: java.net.UnknownHostException: api.minecraftservices.com
+	at sun.nio.ch.NioSocketImpl.connect(NioSocketImpl.java:572) ~[?:?] {}
+	at java.net.SocksSocketImpl.connect(SocksSocketImpl.java:351) ~[?:?] {}
+	at java.net.Socket.connect(Socket.java:633) ~[?:?] {}
+	at sun.security.ssl.SSLSocketImpl.connect(SSLSocketImpl.java:304) ~[?:?] {}
+	at sun.net.NetworkClient.doConnect(NetworkClient.java:178) ~[?:?] {}
+	at sun.net.www.http.HttpClient.openServer(HttpClient.java:541) ~[?:?] {}
+	at sun.net.www.http.HttpClient.openServer(HttpClient.java:646) ~[?:?] {}
+	at sun.net.www.protocol.https.HttpsClient.<init>(HttpsClient.java:267) ~[?:?] {}
+	at sun.net.www.protocol.https.HttpsClient.New(HttpsClient.java:381) ~[?:?] {}
+	at sun.net.www.protocol.https.AbstractDelegateHttpsURLConnection.getNewHttpClient(AbstractDelegateHttpsURLConnection.java:196) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.plainConnect0(HttpURLConnection.java:1310) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.plainConnect(HttpURLConnection.java:1151) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.connect(HttpURLConnection.java:1080) ~[?:?] {}
+	at sun.net.www.protocol.https.AbstractDelegateHttpsURLConnection.connect(AbstractDelegateHttpsURLConnection.java:181) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.getInputStream0(HttpURLConnection.java:1719) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.getInputStream(HttpURLConnection.java:1644) ~[?:?] {}
+	at sun.net.www.protocol.https.HttpsURLConnectionImpl.getInputStream(HttpsURLConnectionImpl.java:224) ~[?:?] {}
+	at com.mojang.authlib.HttpAuthenticationService.performGetRequest(HttpAuthenticationService.java:140) ~[authlib-4.0.43.jar%2379!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:96) ~[authlib-4.0.43.jar%2379!/:?] {}
+	... 9 more
+[05:49:10] [modloading-worker-0/INFO] [ne.mi.co.ForgeMod/FORGEMOD]: Forge mod loading, version 47.3.0, for MC 1.20.1 with MCP 20230612.114412
+[05:49:10] [modloading-worker-0/INFO] [ne.mi.co.MinecraftForge/FORGE]: MinecraftForge v47.3.0 Initialized
+[05:49:13] [Render thread/WARN] [minecraft/Pack]: Missing metadata in pack mod:privatebrain253
+[05:49:15] [Render thread/INFO] [minecraft/ReloadableResourceManager]: Reloading ResourceManager: vanilla, mod_resources
+[05:49:17] [Forge Version Check/INFO] [ne.mi.fm.VersionChecker/]: [forge] Starting version check at https://files.minecraftforge.net/net/minecraftforge/forge/promotions_slim.json
+[05:49:17] [Forge Version Check/WARN] [ne.mi.fm.VersionChecker/]: Failed to process update information
+java.net.ConnectException: null
+	at jdk.internal.net.http.HttpClientImpl.send(HttpClientImpl.java:900) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientFacade.send(HttpClientFacade.java:133) ~[java.net.http:?] {}
+	at net.minecraftforge.fml.VersionChecker$1.openUrlString(VersionChecker.java:139) ~[fmlcore-1.20.1-47.3.0.jar%23153!/:?] {}
+	at net.minecraftforge.fml.VersionChecker$1.process(VersionChecker.java:177) ~[fmlcore-1.20.1-47.3.0.jar%23153!/:?] {}
+	at java.lang.Iterable.forEach(Iterable.java:75) ~[?:?] {}
+	at net.minecraftforge.fml.VersionChecker$1.run(VersionChecker.java:114) ~[fmlcore-1.20.1-47.3.0.jar%23153!/:?] {}
+Caused by: java.net.ConnectException
+	at jdk.internal.net.http.common.Utils.toConnectException(Utils.java:1107) ~[java.net.http:?] {}
+	at jdk.internal.net.http.PlainHttpConnection.connectAsync(PlainHttpConnection.java:203) ~[java.net.http:?] {}
+	at jdk.internal.net.http.AsyncSSLConnection.connectAsync(AsyncSSLConnection.java:56) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Http2Connection.createAsync(Http2Connection.java:450) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Http2ClientImpl.getConnectionFor(Http2ClientImpl.java:133) ~[java.net.http:?] {}
+	at jdk.internal.net.http.ExchangeImpl.get(ExchangeImpl.java:98) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.establishExchange(Exchange.java:374) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsyncImpl0(Exchange.java:567) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsyncImpl(Exchange.java:411) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsync(Exchange.java:403) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsyncImpl(MultiExchange.java:431) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.lambda$responseAsyncImpl$7(MultiExchange.java:473) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture.uniHandle(CompletableFuture.java:934) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.uniHandleStage(CompletableFuture.java:950) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.handle(CompletableFuture.java:2340) ~[?:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsyncImpl(MultiExchange.java:463) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.lambda$responseAsync0$2(MultiExchange.java:351) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture$UniCompose.tryFire(CompletableFuture.java:1150) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.postComplete(CompletableFuture.java:510) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1773) ~[?:?] {}
+	at jdk.internal.net.http.HttpClientImpl$DelegatingExecutor.execute(HttpClientImpl.java:174) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture.completeAsync(CompletableFuture.java:2673) ~[?:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsync(MultiExchange.java:304) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientImpl.sendAsync(HttpClientImpl.java:991) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientImpl.send(HttpClientImpl.java:878) ~[java.net.http:?] {}
+	... 5 more
+Caused by: java.nio.channels.UnresolvedAddressException
+	at sun.nio.ch.Net.checkAddress(Net.java:159) ~[?:?] {}
+	at sun.nio.ch.Net.checkAddress(Net.java:167) ~[?:?] {}
+	at sun.nio.ch.SocketChannelImpl.checkRemote(SocketChannelImpl.java:816) ~[?:?] {}
+	at sun.nio.ch.SocketChannelImpl.connect(SocketChannelImpl.java:839) ~[?:?] {}
+	at jdk.internal.net.http.PlainHttpConnection.lambda$connectAsync$0(PlainHttpConnection.java:187) ~[java.net.http:?] {}
+	at java.security.AccessController.doPrivileged(AccessController.java:569) ~[?:?] {}
+	at jdk.internal.net.http.PlainHttpConnection.connectAsync(PlainHttpConnection.java:189) ~[java.net.http:?] {}
+	at jdk.internal.net.http.AsyncSSLConnection.connectAsync(AsyncSSLConnection.java:56) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Http2Connection.createAsync(Http2Connection.java:450) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Http2ClientImpl.getConnectionFor(Http2ClientImpl.java:133) ~[java.net.http:?] {}
+	at jdk.internal.net.http.ExchangeImpl.get(ExchangeImpl.java:98) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.establishExchange(Exchange.java:374) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsyncImpl0(Exchange.java:567) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsyncImpl(Exchange.java:411) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsync(Exchange.java:403) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsyncImpl(MultiExchange.java:431) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.lambda$responseAsyncImpl$7(MultiExchange.java:473) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture.uniHandle(CompletableFuture.java:934) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.uniHandleStage(CompletableFuture.java:950) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.handle(CompletableFuture.java:2340) ~[?:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsyncImpl(MultiExchange.java:463) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.lambda$responseAsync0$2(MultiExchange.java:351) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture$UniCompose.tryFire(CompletableFuture.java:1150) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.postComplete(CompletableFuture.java:510) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1773) ~[?:?] {}
+	at jdk.internal.net.http.HttpClientImpl$DelegatingExecutor.execute(HttpClientImpl.java:174) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture.completeAsync(CompletableFuture.java:2673) ~[?:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsync(MultiExchange.java:304) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientImpl.sendAsync(HttpClientImpl.java:991) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientImpl.send(HttpClientImpl.java:878) ~[java.net.http:?] {}
+	... 5 more
+[05:49:19] [Worker-Main-1/INFO] [minecraft/UnihexProvider]: Found unifont_all_no_pua-15.0.06.hex, loading
+[05:49:36] [Render thread/WARN] [minecraft/SoundEngine]: Missing sound for event: minecraft:item.goat_horn.play
+[05:49:36] [Render thread/WARN] [minecraft/SoundEngine]: Missing sound for event: minecraft:entity.goat.screaming.horn_break
+[05:49:36] [Render thread/INFO] [mojang/Library]: OpenAL initialized on device Null Output
+[05:49:36] [Render thread/INFO] [minecraft/SoundEngine]: Sound engine started
+[05:49:36] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 1024x1024x4 minecraft:textures/atlas/blocks.png-atlas
+[05:49:36] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 256x256x4 minecraft:textures/atlas/signs.png-atlas
+[05:49:36] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 512x512x4 minecraft:textures/atlas/shield_patterns.png-atlas
+[05:49:36] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 512x512x4 minecraft:textures/atlas/banner_patterns.png-atlas
+[05:49:36] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 1024x1024x4 minecraft:textures/atlas/armor_trims.png-atlas
+[05:49:36] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 128x64x4 minecraft:textures/atlas/decorated_pot.png-atlas
+[05:49:36] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 256x256x4 minecraft:textures/atlas/chest.png-atlas
+[05:49:36] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 512x256x4 minecraft:textures/atlas/shulker_boxes.png-atlas
+[05:49:36] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 512x256x4 minecraft:textures/atlas/beds.png-atlas
+[05:49:37] [Render thread/WARN] [minecraft/ShaderInstance]: Shader rendertype_entity_translucent_emissive could not find sampler named Sampler2 in the specified shader program.
+[05:49:37] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 256x256x0 minecraft:textures/atlas/particles.png-atlas
+[05:49:37] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 256x256x0 minecraft:textures/atlas/paintings.png-atlas
+[05:49:37] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 256x128x0 minecraft:textures/atlas/mob_effects.png-atlas
+[05:49:46] [Render thread/WARN] [minecraft/Pack]: Missing metadata in pack mod:privatebrain253
+[05:49:46] [Render thread/WARN] [minecraft/MinecraftServer]: Missing data pack mod:privatebrain253
+[05:50:00] [Render thread/INFO] [minecraft/RecipeManager]: Loaded 7 recipes
+[05:50:01] [Render thread/INFO] [minecraft/AdvancementList]: Loaded 1421 advancements
+[05:50:01] [Server thread/INFO] [minecraft/IntegratedServer]: Starting integrated minecraft server version 1.20.1
+[05:50:01] [Server thread/INFO] [minecraft/MinecraftServer]: Generating keypair
+[05:50:02] [Server thread/INFO] [de.ri.wo.LocalUndergroundBiomes/]: Riftstrata local underground biome scope attached to vanilla Overworld
+[05:50:26] [Server thread/INFO] [minecraft/MinecraftServer]: Preparing start region for dimension minecraft:overworld
+[05:50:37] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: 准备生成区域中：0%
+[05:50:37] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: 准备生成区域中：0%
+[05:50:37] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: 准备生成区域中：0%
+[05:50:37] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: 准备生成区域中：0%
+[05:50:38] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: 准备生成区域中：0%
+[05:50:38] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: 准备生成区域中：0%
+[05:50:38] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: 准备生成区域中：0%
+[05:50:38] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: 准备生成区域中：0%
+[05:50:38] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: 准备生成区域中：0%
+[05:50:38] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: 准备生成区域中：0%
+[05:50:38] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: 准备生成区域中：0%
+[05:50:38] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: 准备生成区域中：0%
+[05:50:38] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: 准备生成区域中：0%
+[05:50:38] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: 准备生成区域中：0%
+[05:50:38] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: 准备生成区域中：0%
+[05:50:38] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: 准备生成区域中：0%
+[05:50:38] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: 准备生成区域中：0%
+[05:50:38] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: 准备生成区域中：0%
+[05:50:38] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: 准备生成区域中：0%
+[05:50:38] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: 准备生成区域中：0%
+[05:50:38] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: 准备生成区域中：0%
+[05:50:38] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: 准备生成区域中：0%
+[05:50:38] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: 准备生成区域中：0%
+[05:50:38] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: 准备生成区域中：0%
+[05:50:38] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: 准备生成区域中：0%
+[05:50:38] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: 准备生成区域中：0%
+[05:50:39] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: 准备生成区域中：0%
+[05:50:39] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: 准备生成区域中：0%
+[05:50:40] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: 准备生成区域中：0%
+[05:50:41] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: 准备生成区域中：25%
+[05:50:41] [Server thread/INFO] [ne.mi.se.pe.PermissionAPI/]: Successfully initialized permission handler forge:default_handler
+[05:50:41] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Time elapsed: 15156 ms
+[05:50:41] [Server thread/INFO] [minecraft/IntegratedServer]: Changing view distance to 6, from 10
+[05:50:41] [Server thread/INFO] [minecraft/IntegratedServer]: Changing simulation distance to 5, from 0
+[05:50:41] [Render thread/WARN] [io.ne.ut.in.SystemPropertyUtil/]: Unable to parse the boolean system property 'java.net.preferIPv6Addresses':system - using the default value: false
+[05:50:41] [Render thread/WARN] [io.ne.ut.in.MacAddressUtil/]: Failed to find a usable hardware address from the network interfaces; using random bytes: de:19:fe:a1:86:42:d6:fc
+[05:50:44] [Netty Local Client IO #0/INFO] [ne.mi.ne.NetworkHooks/]: Connected to a modded server.
+[05:50:44] [Server thread/INFO] [minecraft/PlayerList]: RiftstrataQA[local:E:82aa65fc] logged in with entity id 154 at (40.5, 200.0, 6.5)
+[05:50:44] [Server thread/INFO] [minecraft/MinecraftServer]: RiftstrataQA加入了游戏
+[05:50:46] [Render thread/WARN] [minecraft/ClientPacketListener]: Ignoring chat session from RiftstrataQA due to missing Services public key
+[05:50:46] [Render thread/INFO] [minecraft/AdvancementList]: Loaded 121 advancements
+[05:50:46] [Worker-Main-1/WARN] [mojang/YggdrasilMinecraftSessionService]: Couldn't look up profile properties for com.mojang.authlib.GameProfile@1023425b[id=29553319-af1c-3b7e-bdd8-36de7bfa00a1,name=RiftstrataQA,properties={},legacy=false]
+com.mojang.authlib.exceptions.AuthenticationUnavailableException: Cannot contact authentication server
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:119) ~[authlib-4.0.43.jar%2379!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:91) ~[authlib-4.0.43.jar%2379!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilMinecraftSessionService.fillGameProfile(YggdrasilMinecraftSessionService.java:175) ~[authlib-4.0.43.jar%2379!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilMinecraftSessionService$1.load(YggdrasilMinecraftSessionService.java:51) ~[authlib-4.0.43.jar%2379!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilMinecraftSessionService$1.load(YggdrasilMinecraftSessionService.java:48) ~[authlib-4.0.43.jar%2379!/:?] {}
+	at com.google.common.cache.LocalCache$LoadingValueReference.loadFuture(LocalCache.java:3533) ~[guava-31.1-jre.jar%2377!/:?] {}
+	at com.google.common.cache.LocalCache$Segment.loadSync(LocalCache.java:2282) ~[guava-31.1-jre.jar%2377!/:?] {}
+	at com.google.common.cache.LocalCache$Segment.lockedGetOrLoad(LocalCache.java:2159) ~[guava-31.1-jre.jar%2377!/:?] {}
+	at com.google.common.cache.LocalCache$Segment.get(LocalCache.java:2049) ~[guava-31.1-jre.jar%2377!/:?] {}
+	at com.google.common.cache.LocalCache.get(LocalCache.java:3966) ~[guava-31.1-jre.jar%2377!/:?] {}
+	at com.google.common.cache.LocalCache.getOrLoad(LocalCache.java:3989) ~[guava-31.1-jre.jar%2377!/:?] {}
+	at com.google.common.cache.LocalCache$LocalLoadingCache.get(LocalCache.java:4950) ~[guava-31.1-jre.jar%2377!/:?] {}
+	at com.google.common.cache.LocalCache$LocalLoadingCache.getUnchecked(LocalCache.java:4956) ~[guava-31.1-jre.jar%2377!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilMinecraftSessionService.fillProfileProperties(YggdrasilMinecraftSessionService.java:149) ~[authlib-4.0.43.jar%2379!/:?] {}
+	at net.minecraft.client.Minecraft.m_91095_(Minecraft.java:2438) ~[client-1.20.1-20230612.114412-srg.jar%23152!/:?] {re:classloading,pl:accesstransformer:B,pl:runtimedistcleaner:A}
+	at net.minecraft.client.resources.SkinManager.m_118821_(SkinManager.java:107) ~[client-1.20.1-20230612.114412-srg.jar%23152!/:?] {re:classloading}
+	at java.util.concurrent.ForkJoinTask$RunnableExecuteAction.exec(ForkJoinTask.java:1395) ~[?:?] {}
+	at java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:373) ~[?:?] {}
+	at java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1182) ~[?:?] {}
+	at java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1655) ~[?:?] {}
+	at java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1622) ~[?:?] {}
+	at java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:165) ~[?:?] {}
+Caused by: java.net.UnknownHostException: sessionserver.mojang.com
+	at sun.nio.ch.NioSocketImpl.connect(NioSocketImpl.java:572) ~[?:?] {}
+	at java.net.SocksSocketImpl.connect(SocksSocketImpl.java:351) ~[?:?] {}
+	at java.net.Socket.connect(Socket.java:633) ~[?:?] {}
+	at sun.security.ssl.SSLSocketImpl.connect(SSLSocketImpl.java:304) ~[?:?] {}
+	at sun.net.NetworkClient.doConnect(NetworkClient.java:178) ~[?:?] {}
+	at sun.net.www.http.HttpClient.openServer(HttpClient.java:541) ~[?:?] {}
+	at sun.net.www.http.HttpClient.openServer(HttpClient.java:646) ~[?:?] {}
+	at sun.net.www.protocol.https.HttpsClient.<init>(HttpsClient.java:267) ~[?:?] {}
+	at sun.net.www.protocol.https.HttpsClient.New(HttpsClient.java:381) ~[?:?] {}
+	at sun.net.www.protocol.https.AbstractDelegateHttpsURLConnection.getNewHttpClient(AbstractDelegateHttpsURLConnection.java:196) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.plainConnect0(HttpURLConnection.java:1310) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.plainConnect(HttpURLConnection.java:1151) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.connect(HttpURLConnection.java:1080) ~[?:?] {}
+	at sun.net.www.protocol.https.AbstractDelegateHttpsURLConnection.connect(AbstractDelegateHttpsURLConnection.java:181) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.getInputStream0(HttpURLConnection.java:1719) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.getInputStream(HttpURLConnection.java:1644) ~[?:?] {}
+	at sun.net.www.protocol.https.HttpsURLConnectionImpl.getInputStream(HttpsURLConnectionImpl.java:224) ~[?:?] {}
+	at com.mojang.authlib.HttpAuthenticationService.performGetRequest(HttpAuthenticationService.java:140) ~[authlib-4.0.43.jar%2379!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:96) ~[authlib-4.0.43.jar%2379!/:?] {}
+	... 21 more
+[05:50:49] [Server thread/INFO] [minecraft/MinecraftServer]: [RiftstrataQA: 难度已被设置为困难]
+[05:50:49] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] 难度已被设置为困难
+[05:50:51] [Server thread/INFO] [minecraft/MinecraftServer]: [RiftstrataQA: 已将游戏规则doMobSpawning设为false]
+[05:50:51] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] 已将游戏规则doMobSpawning设为false
+[05:50:54] [Server thread/INFO] [minecraft/MinecraftServer]: [RiftstrataQA: 已将RiftstrataQA传送至16.500000, 200.000000, 13.500000]
+[05:50:54] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] 已将RiftstrataQA传送至16.500000, 200.000000, 13.500000
+[05:50:57] [Server thread/INFO] [minecraft/MinecraftServer]: [RiftstrataQA: 召唤了新的克苏鲁之脑]
+[05:50:57] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] 召唤了新的克苏鲁之脑
+BRAIN253_VIEW wall=2026-12-23T13:50:57.781618759Z id=25300000-0000-4000-8000-000000000253 tick=2 phase=2 root=false echo_mask=0 geom_mask=0 loaded_mask=0 blocked_mask=0 eligible_phase=false render=false dist=true camera=(16.5, 201.61999988555908, 13.5) brain=(8.5, 200.5, 13.5) echo=(0.0, 0.0, 0.0) difficulty=HARD box=AABB[7.460000038146973, 200.5, 12.460000038146973] -> [9.539999961853027, 202.29999995231628, 14.539999961853027]
+BRAIN253_VIEW wall=2026-12-23T13:51:00.029513087Z id=25300000-0000-4000-8000-000000000253 tick=44 phase=3 root=false echo_mask=2 geom_mask=2 loaded_mask=7 blocked_mask=0 eligible_phase=true render=true dist=true camera=(16.5, 201.61999988555908, 13.5) brain=(12.911376953125, 200.224365234375, 13.5) echo=(3.5886075496673584, 0.0, 0.0) difficulty=HARD box=AABB[11.871376991271973, 200.224365234375, 12.460000038146973] -> [13.951376914978027, 202.02436518669128, 14.539999961853027]
+BRAIN253_VIEW wall=2026-12-23T13:51:00.844325766Z id=25300000-0000-4000-8000-000000000253 tick=63 phase=4 root=true echo_mask=0 geom_mask=0 loaded_mask=0 blocked_mask=0 eligible_phase=false render=true dist=true camera=(16.503485850560043, 201.61999988555908, 13.5) brain=(18.570458984374998, 200.34145507812502, 13.5) echo=(3.5886075496673584, 0.0, 0.0) difficulty=HARD box=AABB[17.53045902252197, 200.34145507812502, 12.460000038146973] -> [19.610458946228025, 202.1414550304413, 14.539999961853027]
+BRAIN253_VIEW wall=2026-12-23T13:51:01.672315061Z id=25300000-0000-4000-8000-000000000253 tick=79 phase=5 root=true echo_mask=0 geom_mask=0 loaded_mask=0 blocked_mask=0 eligible_phase=false render=true dist=true camera=(15.670291568540657, 201.98821154282064, 13.5) brain=(16.902587890625, 200.03076171875, 13.5) echo=(3.5886075496673584, 0.0, 0.0) difficulty=HARD box=AABB[15.862587928771973, 200.03076171875, 12.460000038146973] -> [17.942587852478027, 201.83076167106628, 14.539999961853027]
+BRAIN253_VIEW wall=2026-12-23T13:51:02.722402514Z id=25300000-0000-4000-8000-000000000253 tick=99 phase=2 root=true echo_mask=0 geom_mask=0 loaded_mask=0 blocked_mask=0 eligible_phase=false render=true dist=true camera=(14.946317488096671, 201.61999988555908, 13.5) brain=(16.992919921875, 200.03076171875, 13.5) echo=(3.5886075496673584, 0.0, 0.0) difficulty=HARD box=AABB[15.952919960021973, 200.03076171875, 12.460000038146973] -> [18.032919883728027, 201.83076167106628, 14.539999961853027]
+BRAIN253_VIEW wall=2026-12-23T13:51:04.418210458Z id=25300000-0000-4000-8000-000000000253 tick=134 phase=3 root=true echo_mask=5 geom_mask=5 loaded_mask=7 blocked_mask=0 eligible_phase=true render=true dist=true camera=(14.946317488096671, 201.61999988555908, 13.5) brain=(16.992919921875, 200.03076171875, 13.5) echo=(-2.046527147293091, 0.0, 0.0) difficulty=HARD box=AABB[15.952919960021973, 200.03076171875, 12.460000038146973] -> [18.032919883728027, 201.83076167106628, 14.539999961853027]
+BRAIN253_VIEW wall=2026-12-23T13:51:05.662058824Z id=25300000-0000-4000-8000-000000000253 tick=159 phase=4 root=true echo_mask=0 geom_mask=0 loaded_mask=0 blocked_mask=0 eligible_phase=false render=true dist=true camera=(14.946317488096671, 201.61999988555908, 13.5) brain=(17.938395182291664, 200.27685546875, 15.809895833333332) echo=(-2.046527147293091, 0.0, 0.0) difficulty=HARD box=AABB[16.898395220438637, 200.27685546875, 14.769895871480305] -> [18.97839514414469, 202.07685542106628, 16.84989579518636]
+BRAIN253_VIEW wall=2026-12-23T13:51:06.252677971Z id=25300000-0000-4000-8000-000000000253 tick=171 phase=5 root=true echo_mask=0 geom_mask=0 loaded_mask=0 blocked_mask=0 eligible_phase=false render=true dist=true camera=(14.338300039415715, 201.73074226902514, 12.891982014154541) brain=(15.589111328125, 200.06857638888889, 14.142822265625) echo=(-2.046527147293091, 0.0, 0.0) difficulty=HARD box=AABB[14.549111366271973, 200.06857638888889, 13.102822303771973] -> [16.629111289978027, 201.86857634120517, 15.182822227478027]
+BRAIN253_VIEW wall=2026-12-23T13:51:07.493927944Z id=25300000-0000-4000-8000-000000000253 tick=196 phase=2 root=true echo_mask=0 geom_mask=0 loaded_mask=0 blocked_mask=0 eligible_phase=false render=true dist=true camera=(13.987512123489266, 201.61999988555908, 12.541188975526529) brain=(15.39697265625, 200.03857421875, 13.95068359375) echo=(-2.046527147293091, 0.0, 0.0) difficulty=HARD box=AABB[14.356972694396973, 200.03857421875, 12.910683631896973] -> [16.436972618103027, 201.83857417106628, 14.990683555603027]
+BRAIN253_VIEW wall=2026-12-23T13:51:09.861305185Z id=25300000-0000-4000-8000-000000000253 tick=236 phase=3 root=true echo_mask=7 geom_mask=7 loaded_mask=7 blocked_mask=0 eligible_phase=true render=true dist=true camera=(13.987512123489266, 201.61999988555908, 12.541188975526529) brain=(15.39697265625, 200.03857421875, 13.95068359375) echo=(-1.4093952178955078, 0.0, -1.4094009399414062) difficulty=HARD box=AABB[14.356972694396973, 200.03857421875, 12.910683631896973] -> [16.436972618103027, 201.83857417106628, 14.990683555603027]
+BRAIN253_VIEW wall=2026-12-23T13:51:10.852355069Z id=25300000-0000-4000-8000-000000000253 tick=256 phase=4 root=false echo_mask=0 geom_mask=0 loaded_mask=0 blocked_mask=0 eligible_phase=false render=false dist=true camera=(13.987512123489266, 201.61999988555908, 12.541188975526529) brain=(13.987548828125, 200.39990234375, 17.441162109375) echo=(-1.4093952178955078, 0.0, -1.4094009399414062) difficulty=HARD box=AABB[12.947548866271973, 200.39990234375, 16.401162147521973] -> [15.027548789978027, 202.19990229606628, 18.481162071228027]
+BRAIN253_VIEW wall=2026-12-23T13:51:11.396193099Z id=25300000-0000-4000-8000-000000000253 tick=266 phase=4 root=true echo_mask=0 geom_mask=0 loaded_mask=0 blocked_mask=0 eligible_phase=false render=true dist=true camera=(13.987512123489266, 201.61999988555908, 11.151235166505248) brain=(13.987548828125, 200.059814453125, 13.275146484375) echo=(-1.4093952178955078, 0.0, -1.4094009399414062) difficulty=HARD box=AABB[12.947548866271973, 200.059814453125, 12.235146522521973] -> [15.027548789978027, 201.85981440544128, 14.315146446228027]
+BRAIN253_VIEW wall=2026-12-23T13:51:12.349092Z id=25300000-0000-4000-8000-000000000253 tick=276 phase=5 root=true echo_mask=0 geom_mask=0 loaded_mask=0 blocked_mask=0 eligible_phase=false render=true dist=true camera=(13.987512123489266, 201.61999988555908, 11.023245497108869) brain=(13.987548828125, 200.031005859375, 13.039306640625) echo=(-1.4093952178955078, 0.0, -1.4094009399414062) difficulty=HARD box=AABB[12.947548866271973, 200.031005859375, 11.999306678771973] -> [15.027548789978027, 201.83100581169128, 14.079306602478027]
+BRAIN253_VIEW wall=2026-12-23T13:51:12.841309511Z id=25300000-0000-4000-8000-000000000253 tick=286 phase=2 root=true echo_mask=0 geom_mask=0 loaded_mask=0 blocked_mask=0 eligible_phase=false render=true dist=true camera=(13.987512123489266, 201.61999988555908, 11.023245497108869) brain=(13.987548828125, 200.031005859375, 13.039306640625) echo=(-1.4093952178955078, 0.0, -1.4094009399414062) difficulty=HARD box=AABB[12.947548866271973, 200.031005859375, 11.999306678771973] -> [15.027548789978027, 201.83100581169128, 14.079306602478027]
+BRAIN253_VIEW wall=2026-12-23T13:51:14.741447825Z id=25300000-0000-4000-8000-000000000253 tick=315 phase=3 root=true echo_mask=3 geom_mask=3 loaded_mask=7 blocked_mask=0 eligible_phase=true render=true dist=true camera=(13.987512123489266, 201.61999988555908, 11.023245497108869) brain=(13.987548828125, 200.031005859375, 13.039306640625) echo=(0.0, 0.0, -2.016019105911255) difficulty=HARD box=AABB[12.947548866271973, 200.031005859375, 11.999306678771973] -> [15.027548789978027, 201.83100581169128, 14.079306602478027]
+BRAIN253_VIEW wall=2026-12-23T13:51:15.665005306Z id=25300000-0000-4000-8000-000000000253 tick=334 phase=4 root=false echo_mask=0 geom_mask=0 loaded_mask=0 blocked_mask=0 eligible_phase=false render=false dist=true camera=(13.987512123489266, 201.61999988555908, 11.023245497108869) brain=(11.058349609375, 200.338134765625, 13.952392578125) echo=(0.0, 0.0, -2.016019105911255) difficulty=HARD box=AABB[10.018349647521973, 200.338134765625, 12.912392616271973] -> [12.098349571228027, 202.13813471794128, 14.992392539978027]
+BRAIN253_VIEW wall=2026-12-23T13:51:16.595708331Z id=25300000-0000-4000-8000-000000000253 tick=353 phase=5 root=false echo_mask=0 geom_mask=0 loaded_mask=0 blocked_mask=0 eligible_phase=false render=false dist=true camera=(15.424041292954936, 201.61999988555908, 9.58672779203639) brain=(13.4423828125, 200.03857421875, 11.568359375) echo=(0.0, 0.0, -2.016019105911255) difficulty=HARD box=AABB[12.402382850646973, 200.03857421875, 10.528359413146973] -> [14.482382774353027, 201.83857417106628, 12.608359336853027]
+BRAIN253_VIEW wall=2026-12-23T13:51:17.426305694Z id=25300000-0000-4000-8000-000000000253 tick=369 phase=2 root=false echo_mask=0 geom_mask=0 loaded_mask=0 blocked_mask=0 eligible_phase=false render=false dist=true camera=(15.424041292954936, 201.61999988555908, 9.58672779203639) brain=(13.4423828125, 200.03857421875, 11.568359375) echo=(0.0, 0.0, -2.016019105911255) difficulty=HARD box=AABB[12.402382850646973, 200.03857421875, 10.528359413146973] -> [14.482382774353027, 201.83857417106628, 12.608359336853027]
+BRAIN253_VIEW wall=2026-12-23T13:51:18.842585097Z id=25300000-0000-4000-8000-000000000253 tick=403 phase=3 root=false echo_mask=3 geom_mask=3 loaded_mask=7 blocked_mask=0 eligible_phase=true render=true dist=true camera=(15.424041292954936, 201.61999988555908, 9.58672779203639) brain=(13.4423828125, 200.03857421875, 11.568359375) echo=(1.9816690683364868, 0.0, -1.9816575050354004) difficulty=HARD box=AABB[12.402382850646973, 200.03857421875, 10.528359413146973] -> [14.482382774353027, 201.83857417106628, 12.608359336853027]
+BRAIN253_VIEW wall=2026-12-23T13:51:20.021940107Z id=25300000-0000-4000-8000-000000000253 tick=427 phase=4 root=false echo_mask=0 geom_mask=0 loaded_mask=0 blocked_mask=0 eligible_phase=false render=false dist=true camera=(15.424041292954936, 201.61999988555908, 9.58672779203639) brain=(12.469563802083334, 200.15901692708334, 10.907796223958334) echo=(1.9816690683364868, 0.0, -1.9816575050354004) difficulty=HARD box=AABB[11.429563840230307, 200.15901692708334, 9.867796262105307] -> [13.509563763936361, 201.95901687939963, 11.947796185811361]
+BRAIN253_VIEW wall=2026-12-23T13:51:20.623527402Z id=25300000-0000-4000-8000-000000000253 tick=439 phase=5 root=true echo_mask=0 geom_mask=0 loaded_mask=0 blocked_mask=0 eligible_phase=false render=true dist=true camera=(15.666265452508748, 201.93337356699791, 9.58672779203639) brain=(14.294813368055555, 200.09144422743057, 9.586669921875) echo=(1.9816690683364868, 0.0, -1.9816575050354004) difficulty=HARD box=AABB[13.254813406202528, 200.09144422743057, 8.546669960021973] -> [15.334813329908583, 201.89144417974686, 10.626669883728027]
+BRAIN253_VIEW wall=2026-12-23T13:51:20.973406275Z id=25300000-0000-4000-8000-000000000253 tick=446 phase=5 root=false echo_mask=0 geom_mask=0 loaded_mask=0 blocked_mask=0 eligible_phase=false render=false dist=true camera=(16.482135704000644, 201.61999988555908, 9.58672779203639) brain=(14.8759765625, 200.031005859375, 9.586669921875) echo=(1.9816690683364868, 0.0, -1.9816575050354004) difficulty=HARD box=AABB[13.835976600646973, 200.031005859375, 8.546669960021973] -> [15.915976524353027, 201.83100581169128, 10.626669883728027]
+BRAIN253_VIEW wall=2026-12-23T13:51:21.837101439Z id=25300000-0000-4000-8000-000000000253 tick=463 phase=2 root=false echo_mask=0 geom_mask=0 loaded_mask=0 blocked_mask=0 eligible_phase=false render=false dist=true camera=(16.662841003646317, 201.61999988555908, 9.58672779203639) brain=(14.8759765625, 200.031005859375, 9.586669921875) echo=(1.9816690683364868, 0.0, -1.9816575050354004) difficulty=HARD box=AABB[13.835976600646973, 200.031005859375, 8.546669960021973] -> [15.915976524353027, 201.83100581169128, 10.626669883728027]
+BRAIN253_VIEW wall=2026-12-23T13:51:23.647783477Z id=25300000-0000-4000-8000-000000000253 tick=499 phase=3 root=false echo_mask=7 geom_mask=7 loaded_mask=7 blocked_mask=0 eligible_phase=true render=true dist=true camera=(16.662841003646317, 201.61999988555908, 9.58672779203639) brain=(14.8759765625, 200.031005859375, 9.586669921875) echo=(1.7868754863739014, 0.0, 0.0) difficulty=HARD box=AABB[13.835976600646973, 200.031005859375, 8.546669960021973] -> [15.915976524353027, 201.83100581169128, 10.626669883728027]
+BRAIN253_VIEW wall=2026-12-23T13:51:24.814242383Z id=25300000-0000-4000-8000-000000000253 tick=523 phase=4 root=false echo_mask=0 geom_mask=0 loaded_mask=0 blocked_mask=0 eligible_phase=false render=false dist=true camera=(16.662841003646317, 201.61999988555908, 9.58672779203639) brain=(14.316650390625, 200.15397135416666, 8.431722005208334) echo=(1.7868754863739014, 0.0, 0.0) difficulty=HARD box=AABB[13.276650428771973, 200.15397135416666, 7.391722043355307] -> [15.356650352478027, 201.95397130648294, 9.471721967061361]
+BRAIN253_VIEW wall=2026-12-23T13:51:25.367945477Z id=25300000-0000-4000-8000-000000000253 tick=534 phase=4 root=true echo_mask=0 geom_mask=0 loaded_mask=0 blocked_mask=0 eligible_phase=false render=true dist=true camera=(16.986584969924564, 202.19875622300825, 9.910471758314637) brain=(15.570043353659408, 200.12247591116065, 8.498229022288427) echo=(1.7868754863739014, 0.0, 0.0) difficulty=HARD box=AABB[14.53004339180638, 200.12247591116065, 7.4582290604354] -> [16.610043315512435, 201.92247586347693, 9.538228984141455]
+BRAIN253_VIEW wall=2026-12-23T13:51:25.420737867Z id=25300000-0000-4000-8000-000000000253 tick=535 phase=5 root=true echo_mask=0 geom_mask=0 loaded_mask=0 blocked_mask=0 eligible_phase=false render=true dist=true camera=(17.05563052719176, 202.21769642922806, 9.979517315581834) brain=(15.800764579522939, 200.0945086803571, 8.727497733608951) echo=(1.7868754863739014, 0.0, 0.0) difficulty=HARD box=AABB[14.760764617669912, 200.0945086803571, 7.687497771755924] -> [16.840764541375968, 201.8945086326734, 9.767497695461978]
+BRAIN253_VIEW wall=2026-12-23T13:51:25.666382299Z id=25300000-0000-4000-8000-000000000253 tick=540 phase=5 root=false echo_mask=0 geom_mask=0 loaded_mask=0 blocked_mask=0 eligible_phase=false render=false dist=true camera=(17.634211335245535, 201.61999988555908, 10.557486706777164) brain=(16.012715030135194, 200.06343397946426, 8.937888532645646) echo=(1.7868754863739014, 0.0, 0.0) difficulty=HARD box=AABB[14.972715068282167, 200.06343397946426, 7.8978885707926185] -> [17.05271499198822, 201.86343393178055, 9.977888494498673]
+BRAIN253_VIEW wall=2026-12-23T13:51:26.637053558Z id=25300000-0000-4000-8000-000000000253 tick=559 phase=2 root=false echo_mask=0 geom_mask=0 loaded_mask=0 blocked_mask=0 eligible_phase=false render=false dist=true camera=(17.768420543223193, 201.61999988555908, 10.691533253693) brain=(16.012715030135194, 200.06343397946426, 8.937888532645646) echo=(1.7868754863739014, 0.0, 0.0) difficulty=HARD box=AABB[14.972715068282167, 200.06343397946426, 7.8978885707926185] -> [17.05271499198822, 201.86343393178055, 9.977888494498673]
+BRAIN253_VIEW wall=2026-12-23T13:51:28.429467763Z id=25300000-0000-4000-8000-000000000253 tick=595 phase=3 root=false echo_mask=6 geom_mask=6 loaded_mask=7 blocked_mask=0 eligible_phase=true render=true dist=true camera=(17.768420543223193, 201.61999988555908, 10.691533253693) brain=(16.162353515625, 200.03857421875, 9.086181640625) echo=(1.60616934299469, 0.0, 1.6053953170776367) difficulty=HARD box=AABB[15.122353553771973, 200.03857421875, 8.046181678771973] -> [17.202353477478027, 201.83857417106628, 10.126181602478027]
+BRAIN253_VIEW wall=2026-12-23T13:51:29.621915149Z id=25300000-0000-4000-8000-000000000253 tick=619 phase=4 root=false echo_mask=0 geom_mask=0 loaded_mask=0 blocked_mask=0 eligible_phase=false render=false dist=true camera=(17.768420543223193, 201.61999988555908, 10.691533253693) brain=(17.232991536458336, 200.27945963541669, 6.889729817708334) echo=(1.60616934299469, 0.0, 1.6053953170776367) difficulty=HARD box=AABB[16.19299157460531, 200.27945963541669, 5.849729855855307] -> [18.272991498311363, 202.07945958773297, 7.929729779561361]
+BRAIN253_VIEW wall=2026-12-23T13:51:29.926378298Z id=25300000-0000-4000-8000-000000000253 tick=625 phase=4 root=true echo_mask=0 geom_mask=0 loaded_mask=0 blocked_mask=0 eligible_phase=false render=true dist=true camera=(17.768420543223193, 201.61999988555908, 10.691533253693) brain=(17.768310546875, 200.2740794994213, 7.334508825231481) echo=(1.60616934299469, 0.0, 1.6053953170776367) difficulty=HARD box=AABB[16.728310585021973, 200.2740794994213, 6.294508863378454] -> [18.808310508728027, 202.0740794517376, 8.374508787084508]
+BRAIN253_VIEW wall=2026-12-23T13:51:30.229500786Z id=25300000-0000-4000-8000-000000000253 tick=631 phase=5 root=true echo_mask=0 geom_mask=0 loaded_mask=0 blocked_mask=0 eligible_phase=false render=true dist=true camera=(17.768420543223193, 201.960144509624, 10.950449870557184) brain=(17.768310546875, 200.09144422743057, 9.562391493055555) echo=(1.60616934299469, 0.0, 1.6053953170776367) difficulty=HARD box=AABB[16.728310585021973, 200.09144422743057, 8.522391531202528] -> [18.808310508728027, 201.89144417974686, 10.602391454908583]
+BRAIN253_VIEW wall=2026-12-23T13:51:31.457268507Z id=25300000-0000-4000-8000-000000000253 tick=655 phase=2 root=true echo_mask=0 geom_mask=0 loaded_mask=0 blocked_mask=0 eligible_phase=false render=true dist=true camera=(17.768420543223193, 201.61999988555908, 11.930332964384382) brain=(17.768310546875, 200.031005859375, 10.1435546875) echo=(1.60616934299469, 0.0, 1.6053953170776367) difficulty=HARD box=AABB[16.728310585021973, 200.031005859375, 9.103554725646973] -> [18.808310508728027, 201.83100581169128, 11.183554649353027]
+[05:51:31] [Server thread/INFO] [minecraft/MinecraftServer]: [RiftstrataQA: 难度已被设置为和平]
+[05:51:31] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] 难度已被设置为和平
+[05:51:35] [Server thread/INFO] [minecraft/MinecraftServer]: [RiftstrataQA: 已将RiftstrataQA传送至16.500000, 200.000000, 13.500000]
+[05:51:35] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] 已将RiftstrataQA传送至16.500000, 200.000000, 13.500000
+[05:51:37] [Server thread/INFO] [minecraft/MinecraftServer]: [RiftstrataQA: 难度已被设置为困难]
+[05:51:37] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] 难度已被设置为困难
+[05:51:38] [Server thread/INFO] [minecraft/MinecraftServer]: [RiftstrataQA: 召唤了新的克苏鲁之脑]
+[05:51:38] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] 召唤了新的克苏鲁之脑
+BRAIN253_VIEW wall=2026-12-23T13:51:38.808925854Z id=25300000-0000-4000-8000-000000000253 tick=1 phase=2 root=false echo_mask=0 geom_mask=0 loaded_mask=0 blocked_mask=0 eligible_phase=false render=false dist=true camera=(16.5, 201.61999988555908, 13.5) brain=(8.5, 200.5, 13.5) echo=(0.0, 0.0, 0.0) difficulty=HARD box=AABB[7.460000038146973, 200.5, 12.460000038146973] -> [9.539999961853027, 202.29999995231628, 14.539999961853027]
+[05:51:39] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] 已将截图保存为2026-12-23_05.51.38.png
+[05:51:39] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] 已将截图保存为2026-12-23_05.51.39.png
+[05:51:39] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] 已将截图保存为2026-12-23_05.51.39_2.png
+[05:51:39] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] 已将截图保存为2026-12-23_05.51.39_3.png
+[05:51:39] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] 已将截图保存为2026-12-23_05.51.39_4.png
+[05:51:39] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] 已将截图保存为2026-12-23_05.51.39_5.png
+[05:51:39] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] 已将截图保存为2026-12-23_05.51.39_6.png
+[05:51:40] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] 已将截图保存为2026-12-23_05.51.40.png
+[05:51:40] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] 已将截图保存为2026-12-23_05.51.40_2.png
+[05:51:40] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] 已将截图保存为2026-12-23_05.51.40_3.png
+[05:51:40] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] 已将截图保存为2026-12-23_05.51.40_4.png
+[05:51:40] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] 已将截图保存为2026-12-23_05.51.40_5.png
+[05:51:40] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] 已将截图保存为2026-12-23_05.51.40_6.png
+[05:51:41] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] 已将截图保存为2026-12-23_05.51.41.png
+[05:51:41] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] 已将截图保存为2026-12-23_05.51.41_2.png
+[05:51:41] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] 已将截图保存为2026-12-23_05.51.41_3.png
+BRAIN253_VIEW wall=2026-12-23T13:51:41.486524883Z id=25300000-0000-4000-8000-000000000253 tick=55 phase=3 root=false echo_mask=2 geom_mask=2 loaded_mask=7 blocked_mask=0 eligible_phase=true render=true dist=true camera=(16.5, 201.61999988555908, 13.5) brain=(12.911376953125, 200.224365234375, 13.5) echo=(3.5886075496673584, 0.0, 0.0) difficulty=HARD box=AABB[11.871376991271973, 200.224365234375, 12.460000038146973] -> [13.951376914978027, 202.02436518669128, 14.539999961853027]
+[05:51:41] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] 已将截图保存为2026-12-23_05.51.41_4.png
+[05:51:41] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] 已将截图保存为2026-12-23_05.51.41_5.png
+[05:51:41] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] 已将截图保存为2026-12-23_05.51.41_6.png
+[05:51:42] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] 已将截图保存为2026-12-23_05.51.42.png
+[05:51:42] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] 已将截图保存为2026-12-23_05.51.42_2.png
+[05:51:42] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] 已将截图保存为2026-12-23_05.51.42_3.png
+[05:51:42] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] 已将截图保存为2026-12-23_05.51.42_4.png
+[05:51:42] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] 已将截图保存为2026-12-23_05.51.42_5.png
+[05:51:42] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] 已将截图保存为2026-12-23_05.51.42_6.png
+BRAIN253_VIEW wall=2026-12-23T13:51:42.928204371Z id=25300000-0000-4000-8000-000000000253 tick=84 phase=4 root=true echo_mask=0 geom_mask=0 loaded_mask=0 blocked_mask=0 eligible_phase=false render=true dist=true camera=(16.5, 201.61999988555908, 13.5) brain=(15.740917968749999, 200.28291015625, 13.5) echo=(3.5886075496673584, 0.0, 0.0) difficulty=HARD box=AABB[14.700918006896972, 200.28291015625, 12.460000038146973] -> [16.780917930603025, 202.0829101085663, 14.539999961853027]
+[05:51:43] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] 已将截图保存为2026-12-23_05.51.43.png
+[05:51:43] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] 已将截图保存为2026-12-23_05.51.43_2.png
+BRAIN253_VIEW wall=2026-12-23T13:51:43.578285245Z id=25300000-0000-4000-8000-000000000253 tick=97 phase=5 root=true echo_mask=0 geom_mask=0 loaded_mask=0 blocked_mask=0 eligible_phase=false render=true dist=true camera=(16.525780303733747, 201.7025425544381, 13.5) brain=(18.48455584490741, 200.1578414351852, 13.5) echo=(3.5886075496673584, 0.0, 0.0) difficulty=HARD box=AABB[17.44455588305438, 200.1578414351852, 12.460000038146973] -> [19.524555806760436, 201.95784138750147, 14.539999961853027]
+BRAIN253_VIEW wall=2026-12-23T13:51:43.744099177Z id=25300000-0000-4000-8000-000000000253 tick=100 phase=2 root=true echo_mask=0 geom_mask=0 loaded_mask=0 blocked_mask=0 eligible_phase=false render=true dist=true camera=(16.08791821085903, 202.21182847335783, 13.5) brain=(17.324462890625, 200.03076171875, 13.5) echo=(3.5886075496673584, 0.0, 0.0) difficulty=HARD box=AABB[16.284462928771973, 200.03076171875, 12.460000038146973] -> [18.364462852478027, 201.83076167106628, 14.539999961853027]
+BRAIN253_VIEW wall=2026-12-23T13:51:45.410622362Z id=25300000-0000-4000-8000-000000000253 tick=133 phase=3 root=true echo_mask=5 geom_mask=5 loaded_mask=7 blocked_mask=0 eligible_phase=true render=true dist=true camera=(15.352497195737353, 201.61999988555908, 13.5) brain=(17.324462890625, 200.03076171875, 13.5) echo=(-1.9719078540802002, 0.0, 0.0) difficulty=HARD box=AABB[16.284462928771973, 200.03076171875, 12.460000038146973] -> [18.364462852478027, 201.83076167106628, 14.539999961853027]
+BRAIN253_VIEW wall=2026-12-23T13:51:46.546572864Z id=25300000-0000-4000-8000-000000000253 tick=156 phase=4 root=true echo_mask=0 geom_mask=0 loaded_mask=0 blocked_mask=0 eligible_phase=false render=true dist=true camera=(15.352497195737353, 201.61999988555908, 13.5) brain=(17.822102864583332, 200.15380859375, 14.654947916666666) echo=(-1.9719078540802002, 0.0, 0.0) difficulty=HARD box=AABB[16.782102902730305, 200.15380859375, 13.614947954813639] -> [18.86210282643636, 201.95380854606628, 15.694947878519693]
+BRAIN253_VIEW wall=2026-12-23T13:51:47.140789593Z id=25300000-0000-4000-8000-000000000253 tick=168 phase=5 root=true echo_mask=0 geom_mask=0 loaded_mask=0 blocked_mask=0 eligible_phase=false render=true dist=true camera=(14.894677659513805, 202.19141037536266, 13.042181523896733) brain=(16.071810498649693, 200.07707007137347, 14.219271436149691) echo=(-1.9719078540802002, 0.0, 0.0) difficulty=HARD box=AABB[15.031810536796666, 200.07707007137347, 13.179271474296664] -> [17.11181046050272, 201.87707002368975, 15.259271398002719]
+BRAIN253_VIEW wall=2026-12-23T13:51:48.321699328Z id=25300000-0000-4000-8000-000000000253 tick=192 phase=2 root=true echo_mask=0 geom_mask=0 loaded_mask=0 blocked_mask=0 eligible_phase=false render=true dist=true camera=(13.99790850865641, 201.61999988555908, 12.145422377961214) brain=(15.85302734375, 200.03857421875, 14.00048828125) echo=(-1.9719078540802002, 0.0, 0.0) difficulty=HARD box=AABB[14.813027381896973, 200.03857421875, 12.960488319396973] -> [16.893027305603027, 201.83857417106628, 15.040488243103027]
+BRAIN253_VIEW wall=2026-12-23T13:51:50.142015929Z id=25300000-0000-4000-8000-000000000253 tick=228 phase=3 root=true echo_mask=1 geom_mask=1 loaded_mask=7 blocked_mask=0 eligible_phase=true render=true dist=true camera=(13.99790850865641, 201.61999988555908, 12.145422377961214) brain=(15.85302734375, 200.03857421875, 14.00048828125) echo=(-1.8551785945892334, 0.0, -1.8551675081253052) difficulty=HARD box=AABB[14.813027381896973, 200.03857421875, 12.960488319396973] -> [16.893027305603027, 201.83857417106628, 15.040488243103027]
+BRAIN253_VIEW wall=2026-12-23T13:51:51.387957048Z id=25300000-0000-4000-8000-000000000253 tick=253 phase=4 root=false echo_mask=0 geom_mask=0 loaded_mask=0 blocked_mask=0 eligible_phase=false render=false dist=true camera=(13.99790850865641, 201.61999988555908, 12.145422377961214) brain=(13.997802734375, 200.39990234375, 17.04541015625) echo=(-1.8551785945892334, 0.0, -1.8551675081253052) difficulty=HARD box=AABB[12.957802772521973, 200.39990234375, 16.005410194396973] -> [15.037802696228027, 202.19990229606628, 18.085410118103027]
+BRAIN253_VIEW wall=2026-12-23T13:51:51.652517778Z id=25300000-0000-4000-8000-000000000253 tick=258 phase=4 root=true echo_mask=0 geom_mask=0 loaded_mask=0 blocked_mask=0 eligible_phase=false render=true dist=true camera=(13.99790850865641, 201.61999988555908, 12.145422377961214) brain=(13.997802734375, 200.25349030671296, 15.249882450810187) echo=(-1.8551785945892334, 0.0, -1.8551675081253052) difficulty=HARD box=AABB[12.957802772521973, 200.25349030671296, 14.20988248895716] -> [15.037802696228027, 202.05349025902925, 16.289882412663214]
+BRAIN253_VIEW wall=2026-12-23T13:51:51.908572950Z id=25300000-0000-4000-8000-000000000253 tick=263 phase=5 root=true echo_mask=0 geom_mask=0 loaded_mask=0 blocked_mask=0 eligible_phase=false render=true dist=true camera=(13.99790850865641, 202.071053250852, 11.817350951938723) brain=(13.997802734375, 200.071533203125, 13.038655598958332) echo=(-1.8551785945892334, 0.0, -1.8551675081253052) difficulty=HARD box=AABB[12.957802772521973, 200.071533203125, 11.998655637105305] -> [15.037802696228027, 201.87153315544128, 14.07865556081136]
+BRAIN253_VIEW wall=2026-12-23T13:51:53.251296862Z id=25300000-0000-4000-8000-000000000253 tick=288 phase=2 root=true echo_mask=0 geom_mask=0 loaded_mask=0 blocked_mask=0 eligible_phase=false render=true dist=true camera=(13.99790850865641, 201.61999988555908, 10.325770270193196) brain=(13.997802734375, 200.031005859375, 12.689208984375) echo=(-1.8551785945892334, 0.0, -1.8551675081253052) difficulty=HARD box=AABB[12.957802772521973, 200.031005859375, 11.649209022521973] -> [15.037802696228027, 201.83100581169128, 13.729208946228027]
+BRAIN253_VIEW wall=2026-12-23T13:51:54.978512388Z id=25300000-0000-4000-8000-000000000253 tick=325 phase=3 root=true echo_mask=3 geom_mask=3 loaded_mask=7 blocked_mask=0 eligible_phase=true render=true dist=true camera=(13.99790850865641, 201.61999988555908, 10.325770270193196) brain=(13.997802734375, 200.031005859375, 12.689208984375) echo=(0.0, 0.0, -2.363354206085205) difficulty=HARD box=AABB[12.957802772521973, 200.031005859375, 11.649209022521973] -> [15.037802696228027, 201.83100581169128, 13.729208946228027]
+BRAIN253_VIEW wall=2026-12-23T13:51:56.169556462Z id=25300000-0000-4000-8000-000000000253 tick=349 phase=4 root=false echo_mask=0 geom_mask=0 loaded_mask=0 blocked_mask=0 eligible_phase=false render=false dist=true camera=(13.99790850865641, 201.61999988555908, 10.325770270193196) brain=(11.688069661458332, 200.27693684895831, 13.423421223958332) echo=(0.0, 0.0, -2.363354206085205) difficulty=HARD box=AABB[10.648069699605305, 200.27693684895831, 12.383421262105305] -> [12.72806962331136, 202.0769368012746, 14.46342118581136]
+BRAIN253_VIEW wall=2026-12-23T13:51:56.640313453Z id=25300000-0000-4000-8000-000000000253 tick=358 phase=4 root=true echo_mask=0 geom_mask=0 loaded_mask=0 blocked_mask=0 eligible_phase=false render=true dist=true camera=(14.28106131599623, 202.14956830629652, 10.042617462853377) brain=(12.797806351273147, 200.1371708622685, 11.525906032986112) echo=(0.0, 0.0, -2.363354206085205) difficulty=HARD box=AABB[11.75780638942012, 200.1371708622685, 10.485906071133085] -> [13.837806313126174, 201.9371708145848, 12.56590599483914]
+BRAIN253_VIEW wall=2026-12-23T13:51:56.779789559Z id=25300000-0000-4000-8000-000000000253 tick=361 phase=5 root=true echo_mask=0 geom_mask=0 loaded_mask=0 blocked_mask=0 eligible_phase=false render=true dist=true camera=(14.483246496885265, 202.12971152377258, 9.840432423905368) brain=(13.362104753407921, 200.06336001800412, 10.961594569830247) echo=(0.0, 0.0, -2.363354206085205) difficulty=HARD box=AABB[12.322104791554894, 200.06336001800412, 9.92159460797722] -> [14.402104715260949, 201.8633599703204, 12.001594531683274]
+BRAIN253_VIEW wall=2026-12-23T13:51:56.987695754Z id=25300000-0000-4000-8000-000000000253 tick=365 phase=5 root=false echo_mask=0 geom_mask=0 loaded_mask=0 blocked_mask=0 eligible_phase=false render=false dist=true camera=(15.104973953991657, 201.61999988555908, 9.218701253810895) brain=(13.497314453125, 200.03857421875, 10.826416015625) echo=(0.0, 0.0, -2.363354206085205) difficulty=HARD box=AABB[12.457314491271973, 200.03857421875, 9.786416053771973] -> [14.537314414978027, 201.83857417106628, 11.866415977478027]
+BRAIN253_VIEW wall=2026-12-23T13:51:57.926997441Z id=25300000-0000-4000-8000-000000000253 tick=384 phase=2 root=false echo_mask=0 geom_mask=0 loaded_mask=0 blocked_mask=0 eligible_phase=false render=false dist=true camera=(15.252251857170874, 201.61999988555908, 9.07142206099087) brain=(13.497314453125, 200.03857421875, 10.826416015625) echo=(0.0, 0.0, -2.363354206085205) difficulty=HARD box=AABB[12.457314491271973, 200.03857421875, 9.786416053771973] -> [14.537314414978027, 201.83857417106628, 11.866415977478027]
+BRAIN253_VIEW wall=2026-12-23T13:51:59.749352668Z id=25300000-0000-4000-8000-000000000253 tick=420 phase=3 root=false echo_mask=3 geom_mask=3 loaded_mask=7 blocked_mask=0 eligible_phase=true render=true dist=true camera=(15.252251857170874, 201.61999988555908, 9.07142206099087) brain=(13.497314453125, 200.03857421875, 10.826416015625) echo=(1.75493323802948, 0.0, -1.7549381256103516) difficulty=HARD box=AABB[12.457314491271973, 200.03857421875, 9.786416053771973] -> [14.537314414978027, 201.83857417106628, 11.866415977478027]
+BRAIN253_VIEW wall=2026-12-23T13:52:00.987974166Z id=25300000-0000-4000-8000-000000000253 tick=445 phase=4 root=false echo_mask=0 geom_mask=0 loaded_mask=0 blocked_mask=0 eligible_phase=false render=false dist=true camera=(15.252251857170874, 201.61999988555908, 9.07142206099087) brain=(11.400634765625, 200.27945963541669, 9.656494140625) echo=(1.75493323802948, 0.0, -1.7549381256103516) difficulty=HARD box=AABB[10.360634803771973, 200.27945963541669, 8.616494178771973] -> [12.440634727478027, 202.07945958773297, 10.696494102478027]
+BRAIN253_VIEW wall=2026-12-23T13:52:01.548320656Z id=25300000-0000-4000-8000-000000000253 tick=456 phase=5 root=true echo_mask=0 geom_mask=0 loaded_mask=0 blocked_mask=0 eligible_phase=false render=true dist=true camera=(15.769453600976705, 202.2158069825663, 9.07142206099087) brain=(14.285063818158436, 200.0782385304141, 9.071533203125) echo=(1.75493323802948, 0.0, -1.7549381256103516) difficulty=HARD box=AABB[13.245063856305409, 200.0782385304141, 8.031533241271973] -> [15.325063780011464, 201.87823848273038, 10.111533164978027]
+BRAIN253_VIEW wall=2026-12-23T13:52:01.927517093Z id=25300000-0000-4000-8000-000000000253 tick=464 phase=5 root=false echo_mask=0 geom_mask=0 loaded_mask=0 blocked_mask=0 eligible_phase=false render=false dist=true camera=(16.359055973458744, 201.61999988555908, 9.07142206099087) brain=(14.747314453125, 200.031005859375, 9.071533203125) echo=(1.75493323802948, 0.0, -1.7549381256103516) difficulty=HARD box=AABB[13.707314491271973, 200.031005859375, 8.031533241271973] -> [15.787314414978027, 201.83100581169128, 10.111533164978027]
+BRAIN253_VIEW wall=2026-12-23T13:52:02.746010328Z id=25300000-0000-4000-8000-000000000253 tick=480 phase=2 root=false echo_mask=0 geom_mask=0 loaded_mask=0 blocked_mask=0 eligible_phase=false render=false dist=true camera=(16.39051084654683, 201.61999988555908, 9.07142206099087) brain=(14.747314453125, 200.031005859375, 9.071533203125) echo=(1.75493323802948, 0.0, -1.7549381256103516) difficulty=HARD box=AABB[13.707314491271973, 200.031005859375, 8.031533241271973] -> [15.787314414978027, 201.83100581169128, 10.111533164978027]
+BRAIN253_VIEW wall=2026-12-23T13:52:04.554995274Z id=25300000-0000-4000-8000-000000000253 tick=516 phase=3 root=false echo_mask=7 geom_mask=7 loaded_mask=7 blocked_mask=0 eligible_phase=true render=true dist=true camera=(16.39051084654683, 201.61999988555908, 9.07142206099087) brain=(14.747314453125, 200.031005859375, 9.071533203125) echo=(1.6432222127914429, 0.0, 0.0) difficulty=HARD box=AABB[13.707314491271973, 200.031005859375, 8.031533241271973] -> [15.787314414978027, 201.83100581169128, 10.111533164978027]
+BRAIN253_VIEW wall=2026-12-23T13:52:05.748750129Z id=25300000-0000-4000-8000-000000000253 tick=540 phase=4 root=false echo_mask=0 geom_mask=0 loaded_mask=0 blocked_mask=0 eligible_phase=false render=false dist=true camera=(16.39051084654683, 201.61999988555908, 9.07142206099087) brain=(14.14013671875, 200.15397135416666, 7.916585286458333) echo=(1.6432222127914429, 0.0, 0.0) difficulty=HARD box=AABB[13.100136756896973, 200.15397135416666, 6.876585324605306] -> [15.180136680603027, 201.95397130648294, 8.95658524831136]
+BRAIN253_VIEW wall=2026-12-23T13:52:06.271594105Z id=25300000-0000-4000-8000-000000000253 tick=551 phase=4 root=true echo_mask=0 geom_mask=0 loaded_mask=0 blocked_mask=0 eligible_phase=false render=true dist=true camera=(16.719838503316186, 202.2010295600502, 9.400749717760222) brain=(15.47655345775463, 200.100384998714, 8.15746166087963) echo=(1.6432222127914429, 0.0, 0.0) difficulty=HARD box=AABB[14.436553495901602, 200.100384998714, 7.117461699026602] -> [16.516553419607657, 201.90038495103028, 9.197461622732657]
+BRAIN253_VIEW wall=2026-12-23T13:52:06.341870394Z id=25300000-0000-4000-8000-000000000253 tick=552 phase=5 root=true echo_mask=0 geom_mask=0 loaded_mask=0 blocked_mask=0 eligible_phase=false render=true dist=true camera=(16.84151901065406, 202.19444350302624, 9.52243029232087) brain=(15.64769904996142, 200.07978140539265, 8.32860725308642) echo=(1.6432222127914429, 0.0, 0.0) difficulty=HARD box=AABB[14.607699088108392, 200.07978140539265, 7.288607291233392] -> [16.687699011814445, 201.87978135770894, 9.368607214939447]
+BRAIN253_VIEW wall=2026-12-23T13:52:06.548015727Z id=25300000-0000-4000-8000-000000000253 tick=556 phase=5 root=false echo_mask=0 geom_mask=0 loaded_mask=0 blocked_mask=0 eligible_phase=false render=false dist=true camera=(17.517437820635656, 201.61999988555908, 10.198350230454304) brain=(15.889892578125, 200.03857421875, 8.57080078125) echo=(1.6432222127914429, 0.0, 0.0) difficulty=HARD box=AABB[14.849892616271973, 200.03857421875, 7.530800819396973] -> [16.929892539978027, 201.83857417106628, 9.610800743103027]
+BRAIN253_VIEW wall=2026-12-23T13:52:07.570534453Z id=25300000-0000-4000-8000-000000000253 tick=577 phase=2 root=false echo_mask=0 geom_mask=0 loaded_mask=0 blocked_mask=0 eligible_phase=false render=false dist=true camera=(17.7451029307434, 201.61999988555908, 10.426015747084119) brain=(15.889892578125, 200.03857421875, 8.57080078125) echo=(1.6432222127914429, 0.0, 0.0) difficulty=HARD box=AABB[14.849892616271973, 200.03857421875, 7.530800819396973] -> [16.929892539978027, 201.83857417106628, 9.610800743103027]
+BRAIN253_VIEW wall=2026-12-23T13:52:09.395607528Z id=25300000-0000-4000-8000-000000000253 tick=612 phase=3 root=false echo_mask=6 geom_mask=6 loaded_mask=7 blocked_mask=0 eligible_phase=true render=true dist=true camera=(17.7451029307434, 201.61999988555908, 10.426015747084119) brain=(15.889892578125, 200.03857421875, 8.57080078125) echo=(1.8551819324493408, 0.0, 1.8551836013793945) difficulty=HARD box=AABB[14.849892616271973, 200.03857421875, 7.530800819396973] -> [16.929892539978027, 201.83857417106628, 9.610800743103027]
+[05:52:09] [Server thread/INFO] [minecraft/MinecraftServer]: [RiftstrataQA: 难度已被设置为和平]
+[05:52:09] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] 难度已被设置为和平
+BRAIN253_VIEW wall=2026-12-23T13:52:10.000999203Z id=25300000-0000-4000-8000-000000000253 tick=624 phase=3 root=false echo_mask=0 geom_mask=0 loaded_mask=0 blocked_mask=0 eligible_phase=false render=false dist=true camera=(17.7451029307434, 201.61999988555908, 10.426015747084119) brain=(15.889892578125, 200.03857421875, 8.57080078125) echo=(1.8551819324493408, 0.0, 1.8551836013793945) difficulty=PEACEFUL box=AABB[14.849892616271973, 200.03857421875, 7.530800819396973] -> [16.929892539978027, 201.83857417106628, 9.610800743103027]
+[05:52:12] [Server thread/INFO] [minecraft/MinecraftServer]: [RiftstrataQA: 已将RiftstrataQA传送至16.500000, 200.000000, 13.500000]
+[05:52:12] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] 已将RiftstrataQA传送至16.500000, 200.000000, 13.500000
+[05:52:13] [Server thread/INFO] [minecraft/MinecraftServer]: [RiftstrataQA: 已更改位于20, 200, 13的方块]
+[05:52:13] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] 已更改位于20, 200, 13的方块
+[05:52:15] [Server thread/INFO] [minecraft/MinecraftServer]: [RiftstrataQA: 难度已被设置为困难]
+[05:52:15] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] 难度已被设置为困难
+[05:52:17] [Server thread/INFO] [minecraft/MinecraftServer]: [RiftstrataQA: 召唤了新的克苏鲁之脑]
+[05:52:17] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] 召唤了新的克苏鲁之脑
+BRAIN253_VIEW wall=2026-12-23T13:52:18.040880110Z id=25300000-0000-4000-8000-000000000253 tick=6 phase=2 root=false echo_mask=0 geom_mask=0 loaded_mask=0 blocked_mask=0 eligible_phase=false render=false dist=true camera=(16.5, 201.61999988555908, 13.5) brain=(8.5, 200.5, 13.5) echo=(0.0, 0.0, 0.0) difficulty=HARD box=AABB[7.460000038146973, 200.5, 12.460000038146973] -> [9.539999961853027, 202.29999995231628, 14.539999961853027]
+[05:52:18] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] 已将截图保存为2026-12-23_05.52.18.png
+[05:52:18] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] 已将截图保存为2026-12-23_05.52.18_2.png
+[05:52:18] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] 已将截图保存为2026-12-23_05.52.18_4.png
+[05:52:18] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] 已将截图保存为2026-12-23_05.52.18_5.png
+[05:52:18] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] 已将截图保存为2026-12-23_05.52.18_3.png
+[05:52:19] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] 已将截图保存为2026-12-23_05.52.19.png
+[05:52:19] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] 已将截图保存为2026-12-23_05.52.19_2.png
+[05:52:19] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] 已将截图保存为2026-12-23_05.52.18_6.png
+[05:52:19] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] 已将截图保存为2026-12-23_05.52.19_4.png
+[05:52:19] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] 已将截图保存为2026-12-23_05.52.19_3.png
+BRAIN253_VIEW wall=2026-12-23T13:52:19.881399698Z id=25300000-0000-4000-8000-000000000253 tick=43 phase=3 root=false echo_mask=0 geom_mask=2 loaded_mask=7 blocked_mask=2 eligible_phase=true render=false dist=true camera=(16.5, 201.61999988555908, 13.5) brain=(12.911376953125, 200.224365234375, 13.5) echo=(3.5886075496673584, 0.0, 0.0) difficulty=HARD box=AABB[11.871376991271973, 200.224365234375, 12.460000038146973] -> [13.951376914978027, 202.02436518669128, 14.539999961853027]
+[05:52:19] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] 已将截图保存为2026-12-23_05.52.19_6.png
+[05:52:19] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] 已将截图保存为2026-12-23_05.52.19_5.png
+[05:52:20] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] 已将截图保存为2026-12-23_05.52.20.png
+[05:52:20] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] 已将截图保存为2026-12-23_05.52.19_7.png
+[05:52:20] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] 已将截图保存为2026-12-23_05.52.20_3.png
+[05:52:20] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] 已将截图保存为2026-12-23_05.52.20_2.png
+[05:52:20] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] 已将截图保存为2026-12-23_05.52.20_5.png
+[05:52:20] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] 已将截图保存为2026-12-23_05.52.20_4.png
+BRAIN253_VIEW wall=2026-12-23T13:52:21.095246472Z id=25300000-0000-4000-8000-000000000253 tick=67 phase=4 root=true echo_mask=0 geom_mask=0 loaded_mask=0 blocked_mask=0 eligible_phase=false render=true dist=true camera=(16.5678675877045, 201.61999988555908, 13.5) brain=(21.4, 201.1, 13.5) echo=(3.5886075496673584, 0.0, 0.0) difficulty=HARD box=AABB[20.36000003814697, 201.1, 12.460000038146973] -> [22.439999961853026, 202.89999995231628, 14.539999961853027]
+[05:52:21] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] 已将截图保存为2026-12-23_05.52.20_6.png
+[05:52:21] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] 已将截图保存为2026-12-23_05.52.21.png
+[05:52:21] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] 已将截图保存为2026-12-23_05.52.21_2.png
+[05:52:21] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] 已将截图保存为2026-12-23_05.52.21_3.png
+BRAIN253_VIEW wall=2026-12-23T13:52:21.631063503Z id=25300000-0000-4000-8000-000000000253 tick=79 phase=5 root=true echo_mask=0 geom_mask=0 loaded_mask=0 blocked_mask=0 eligible_phase=false render=true dist=true camera=(16.591296906428735, 201.61999988555908, 13.5) brain=(20.95458984375, 201.0, 13.5) echo=(3.5886075496673584, 0.0, 0.0) difficulty=HARD box=AABB[19.914589881896973, 201.0, 12.460000038146973] -> [21.994589805603027, 202.79999995231628, 14.539999961853027]
+[05:52:21] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] 已将截图保存为2026-12-23_05.52.21_4.png
+[05:52:21] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] 已将截图保存为2026-12-23_05.52.21_5.png
+[05:52:22] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] 已将截图保存为2026-12-23_05.52.21_6.png
+[05:52:22] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] 已将截图保存为2026-12-23_05.52.22.png
+[05:52:22] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] 已将截图保存为2026-12-23_05.52.22_2.png
+[05:52:22] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] 已将截图保存为2026-12-23_05.52.22_3.png
+[05:52:22] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] 已将截图保存为2026-12-23_05.52.22_4.png
+[05:52:23] [Server thread/INFO] [minecraft/IntegratedServer]: Saving and pausing game...
+BRAIN253_VIEW wall=2026-12-23T13:52:23.280882684Z id=25300000-0000-4000-8000-000000000253 tick=105 phase=2 root=true echo_mask=0 geom_mask=0 loaded_mask=0 blocked_mask=0 eligible_phase=false render=true dist=true camera=(16.591296906428735, 201.61999988555908, 13.5) brain=(20.95458984375, 201.0, 13.5) echo=(3.5886075496673584, 0.0, 0.0) difficulty=HARD box=AABB[19.914589881896973, 201.0, 12.460000038146973] -> [21.994589805603027, 202.79999995231628, 14.539999961853027]
+[05:52:23] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[GUI sequence synthetic]'/minecraft:overworld
+[05:52:23] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[GUI sequence synthetic]'/minecraft:the_nether
+[05:52:23] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[GUI sequence synthetic]'/riftstrata:far_rift
+[05:52:23] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[GUI sequence synthetic]'/minecraft:the_end
+[05:53:04] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: RiftstrataQA lost connection: 连接中断
+[05:53:04] [Server thread/INFO] [minecraft/MinecraftServer]: RiftstrataQA退出了游戏
+[05:53:04] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: Stopping singleplayer server as player logged out
+[05:53:04] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[05:53:04] [Server thread/INFO] [minecraft/MinecraftServer]: Saving players
+[05:53:04] [Server thread/INFO] [minecraft/MinecraftServer]: Saving worlds
+[05:53:06] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[GUI sequence synthetic]'/minecraft:overworld
+[05:53:06] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[GUI sequence synthetic]'/minecraft:the_nether
+[05:53:06] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[GUI sequence synthetic]'/riftstrata:far_rift
+[05:53:06] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[GUI sequence synthetic]'/minecraft:the_end
+[05:53:07] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (gui-sequence-synthetic): All chunks are saved
+[05:53:07] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[05:53:07] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (far_rift): All chunks are saved
+[05:53:07] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[05:53:07] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+[05:53:09] [Render thread/INFO] [minecraft/Minecraft]: Stopping!

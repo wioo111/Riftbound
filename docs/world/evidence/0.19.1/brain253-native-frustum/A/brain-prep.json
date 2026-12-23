@@ -1,0 +1,9 @@
+{
+  "arm": "A",
+  "base_sha": "470e92b6d3022f26f5fa2434c75452a47016d095d2f8474b7505ac6e282c7be5",
+  "selected_jar": "470e92b6d3022f26f5fa2434c75452a47016d095d2f8474b7505ac6e282c7be5",
+  "observer_sha": "d0a0a0dd02d3f21928cb1a3440203e0df9fb2e4251b4addf146b01caa4f76e8e",
+  "donor_tree": "93c838c5bf27e78ab7a7671dcfa9c1aab185094784a20daf8a94f106d330edaa",
+  "options_sha": "b779d4d7265f9d5372f635504298409fc1532280738c659cf5a169fdae715944",
+  "gui_started": false
+}

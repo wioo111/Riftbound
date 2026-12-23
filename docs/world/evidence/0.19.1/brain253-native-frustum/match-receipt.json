@@ -1,0 +1,38 @@
+{
+  "A": {
+    "prep": {
+      "arm": "A",
+      "base_sha": "470e92b6d3022f26f5fa2434c75452a47016d095d2f8474b7505ac6e282c7be5",
+      "selected_jar": "470e92b6d3022f26f5fa2434c75452a47016d095d2f8474b7505ac6e282c7be5",
+      "observer_sha": "d0a0a0dd02d3f21928cb1a3440203e0df9fb2e4251b4addf146b01caa4f76e8e",
+      "donor_tree": "93c838c5bf27e78ab7a7671dcfa9c1aab185094784a20daf8a94f106d330edaa",
+      "options_sha": "b779d4d7265f9d5372f635504298409fc1532280738c659cf5a169fdae715944",
+      "gui_started": false
+    },
+    "raw_sha": "7f21715002371647a7105f929f49e085fbdf27c5fdbd2e265d2ba6a88d105115",
+    "legal": [
+      "BRAIN253_VIEW wall=2026-12-23T13:47:12.975367310Z id=25300000-0000-4000-8000-000000000253 tick=35 phase=3 root=false echo_mask=2 geom_mask=2 loaded_mask=7 blocked_mask=0 eligible_phase=true render=false dist=true camera=(16.5, 201.61999988555908, 13.5) brain=(12.911376953125, 200.224365234375, 13.5) echo=(3.5886075496673584, 0.0, 0.0) difficulty=HARD box=AABB[11.871376991271973, 200.224365234375, 12.460000038146973] -> [13.951376914978027, 202.02436518669128, 14.539999961853027]"
+    ],
+    "obstruction": []
+  },
+  "B": {
+    "prep": {
+      "arm": "B",
+      "base_sha": "470e92b6d3022f26f5fa2434c75452a47016d095d2f8474b7505ac6e282c7be5",
+      "selected_jar": "d601294eb4d90e8586b0010e6bd900ff399d792adf21aef030d0d4abef549e60",
+      "observer_sha": "d0a0a0dd02d3f21928cb1a3440203e0df9fb2e4251b4addf146b01caa4f76e8e",
+      "donor_tree": "93c838c5bf27e78ab7a7671dcfa9c1aab185094784a20daf8a94f106d330edaa",
+      "options_sha": "b779d4d7265f9d5372f635504298409fc1532280738c659cf5a169fdae715944",
+      "gui_started": false
+    },
+    "raw_sha": "e5b9e9f186b59b89c457a9d4f38b5dd3cfba793feaae92acc11783257afe146f",
+    "legal": [
+      "BRAIN253_VIEW wall=2026-12-23T13:51:00.029513087Z id=25300000-0000-4000-8000-000000000253 tick=44 phase=3 root=false echo_mask=2 geom_mask=2 loaded_mask=7 blocked_mask=0 eligible_phase=true render=true dist=true camera=(16.5, 201.61999988555908, 13.5) brain=(12.911376953125, 200.224365234375, 13.5) echo=(3.5886075496673584, 0.0, 0.0) difficulty=HARD box=AABB[11.871376991271973, 200.224365234375, 12.460000038146973] -> [13.951376914978027, 202.02436518669128, 14.539999961853027]",
+      "BRAIN253_VIEW wall=2026-12-23T13:51:41.486524883Z id=25300000-0000-4000-8000-000000000253 tick=55 phase=3 root=false echo_mask=2 geom_mask=2 loaded_mask=7 blocked_mask=0 eligible_phase=true render=true dist=true camera=(16.5, 201.61999988555908, 13.5) brain=(12.911376953125, 200.224365234375, 13.5) echo=(3.5886075496673584, 0.0, 0.0) difficulty=HARD box=AABB[11.871376991271973, 200.224365234375, 12.460000038146973] -> [13.951376914978027, 202.02436518669128, 14.539999961853027]"
+    ],
+    "obstruction": [
+      "BRAIN253_VIEW wall=2026-12-23T13:52:19.881399698Z id=25300000-0000-4000-8000-000000000253 tick=43 phase=3 root=false echo_mask=0 geom_mask=2 loaded_mask=7 blocked_mask=2 eligible_phase=true render=false dist=true camera=(16.5, 201.61999988555908, 13.5) brain=(12.911376953125, 200.224365234375, 13.5) echo=(3.5886075496673584, 0.0, 0.0) difficulty=HARD box=AABB[11.871376991271973, 200.224365234375, 12.460000038146973] -> [13.951376914978027, 202.02436518669128, 14.539999961853027]"
+    ],
+    "actual_f2_sha": "0ab891757dbbac1b762cd8f49c2bb4878f1385713c6dccfc5e9af10be8f99537"
+  }
+}
