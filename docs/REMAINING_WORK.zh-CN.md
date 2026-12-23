@@ -19,9 +19,11 @@
 - [#288](https://github.com/wioo111/Riftstrata/issues/288)：永久失效地图修复 c923b142 合入；两个真实天然入口旧图 id2→新图 id3、同副本替代目标不漂移、原版两玩家复制拾取、锁定/满包/最大缩放拒绝，五处天然考古刷取、半刷破坏与冷重启、20,480 次实际战利品表调用均有证据。[完整实测](crafts/evidence/0.19.1/cartography-archaeology-native/RESULTS.md)。
 - [#277](https://github.com/wioo111/Riftstrata/issues/277)：七法器真实正负对照；骨笛危险提示生产修复 2f1eea55、双角色 23 项；天然衰败村墓门与真实虚灵蜡烛驱散 24 项，本地完成。保留最终统一包回归。[证据](world/evidence/0.19.1/night-tools-closure/INTEGRATION.md)。
 
+- [#284](https://github.com/wioo111/Riftstrata/issues/284)：自然雷暴首遇、原版搭针和框、冷重登双玩家共享、实际维修84点、正常天气变化和172格步行后一场新事件自动重锁、实际第7600刻双框同刻真实雷及调度只出1份，均真实验证；[完整日志及夹具](crafts/evidence/0.19.1/storm-route-native/README.zh-CN.md)。
+
 [补验日志、截图散列](crafts/evidence/0.19.1/closure-supplement/sha256.json)，[当前包真实GUI说明](crafts/evidence/0.19.1/supplement-journal/summary.json)。血肉墙真实冷重启带伤UUID保留已通过，但多种子和客户端完整战斗仍待补。
 
-## 现有未完成验收 / 开发工单（46）
+## 现有未完成验收 / 开发工单（45）
 
 逐项以原正文为验收合同。此表是仍须继续完成的工作。原 #283 完成结项，#19–21 的未验收要求归并入 #36/#35/#33。
 
@@ -71,7 +73,6 @@
 | [#278](https://github.com/wioo111/Riftstrata/issues/278) | [P1] 长夜无归 G｜村民、村钟、铁傀儡与制图交易 | 流浪商人、多人、次日。 |
 | [#279](https://github.com/wioo111/Riftstrata/issues/279) | [P0] 长夜无归 H｜环境与声音 · 寻路反馈、血月与村庄异响 | 实屏字幕低设置、听辨、性能。 |
 | [#280](https://github.com/wioo111/Riftstrata/issues/280) | 百工奇术 00｜开发总控 · 117 条配方、47 项交互与统一交付 | 百工奇术总控：所有子任务下述未验事项与统一完整验收。 |
-| [#284](https://github.com/wioo111/Riftstrata/issues/284) | 百工奇术 04｜局地雷暴、雷暴指南针与充能棱晶 · I37–I38 | 首次自然雷暴到下一处完整路线、多方争用、重登。 |
 | [#289](https://github.com/wioo111/Riftstrata/issues/289) | 百工奇术 09｜织布机八面战旗与五张可播放唱片 · I20–I27、I39–I43 | 五张唱片天然获取已全部实测（冰寺原生木桶中奖、冷重启不重抽及真实生存背包保存）；已补齐八旗141项真实原版织机和世界放置、六Boss双贡献者每人各1且冷读持久、100次原生重复随机5中（单次至多1）、五曲完整真实播放自然结束；仍须客户端实际旗纹渲染及听感/卸载声音停止。 |
 
 ## 历史 PR 归档与后继状态（63）
