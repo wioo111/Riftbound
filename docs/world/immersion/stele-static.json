@@ -1,0 +1,24 @@
+{
+  "hashes": {
+    "geo/stele_bearer.geo.json": "29fea96105fa01fa6ee0f2da5dcf9b87ef656a007f9aefbba5a8b19262469817",
+    "animations/stele_bearer.animation.json": "7d3df4ac45baabee4d4eb97260d11fc94e1d064340e40de11bacdcc4b97e0e75",
+    "textures/entity/stele_bearer.png": "df9bafeace0e5032b22aba8cd2498f271e76b6ba70381724a59247377bcd1bd5",
+    "textures/entity/stele_bearer_worn.png": "50ae4345dc6d6096959dcdefb19034c4fb9c75d47cc4c91d86acdf7ec6e1303e",
+    "sounds/wild/stele_bearer/drag.ogg": "90294d3de17e618898901ed7c059d9d58a7ea59fa7adf6faa69f4cda8956867c",
+    "sounds/wild/stele_bearer/chain.ogg": "38335be0e9ef2324f13e4637c7499894dbb9748822c61a99686bc09fe186830d",
+    "sounds/wild/stele_bearer/fall.ogg": "2cdf7c42f26b3560b15e26284c2dc183dc35d6c57fe8bc50e35b58ae6eb2a3cf"
+  },
+  "bones": 15,
+  "cuboids": 44,
+  "clips": {
+    "idle": 50,
+    "walk": 22,
+    "listen": 13,
+    "hurt": 9,
+    "attack": 16,
+    "action": 19,
+    "death": 19
+  },
+  "audio_decoded": 3,
+  "variant_alpha_same": true
+}

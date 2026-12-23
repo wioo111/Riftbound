@@ -1,0 +1,165 @@
+{
+  "idle": {
+    "min_floor_px": 0.0799,
+    "max_height_px": 36.8824,
+    "end_floor_px": 0.08,
+    "stone_body": []
+  },
+  "walk": {
+    "min_floor_px": 0.0669,
+    "max_height_px": 37.8528,
+    "end_floor_px": 0.08,
+    "stone_body": []
+  },
+  "listen": {
+    "min_floor_px": 0.08,
+    "max_height_px": 36.6563,
+    "end_floor_px": 0.08,
+    "stone_body": []
+  },
+  "hurt": {
+    "min_floor_px": 0.08,
+    "max_height_px": 36.5664,
+    "end_floor_px": 0.08,
+    "stone_body": []
+  },
+  "attack": {
+    "min_floor_px": 0.08,
+    "max_height_px": 38.0643,
+    "end_floor_px": 0.08,
+    "stone_body": []
+  },
+  "action": {
+    "min_floor_px": 0.08,
+    "max_height_px": 38.554,
+    "end_floor_px": 0.08,
+    "stone_body": []
+  },
+  "death": {
+    "min_floor_px": 0.0529,
+    "max_height_px": 38.106,
+    "end_floor_px": 0.08,
+    "stone_body": [
+      {
+        "tick": 0.0,
+        "body_min": 0.08,
+        "body_top": 23.364,
+        "stone_min": 5.5076
+      },
+      {
+        "tick": 1.0,
+        "body_min": 0.08,
+        "body_top": 24.1655,
+        "stone_min": 6.1854
+      },
+      {
+        "tick": 2.0,
+        "body_min": 0.08,
+        "body_top": 24.8604,
+        "stone_min": 6.771
+      },
+      {
+        "tick": 3.0,
+        "body_min": 0.08,
+        "body_top": 25.7352,
+        "stone_min": 6.9779
+      },
+      {
+        "tick": 4.0,
+        "body_min": 0.08,
+        "body_top": 26.4655,
+        "stone_min": 6.8587
+      },
+      {
+        "tick": 5.0,
+        "body_min": 0.08,
+        "body_top": 26.9842,
+        "stone_min": 6.648
+      },
+      {
+        "tick": 6.0,
+        "body_min": 0.08,
+        "body_top": 27.2897,
+        "stone_min": 4.7
+      },
+      {
+        "tick": 7.0,
+        "body_min": 0.08,
+        "body_top": 26.6189,
+        "stone_min": 4.425
+      },
+      {
+        "tick": 8.0,
+        "body_min": 0.08,
+        "body_top": 25.0255,
+        "stone_min": 4.15
+      },
+      {
+        "tick": 9.0,
+        "body_min": 0.08,
+        "body_top": 22.5983,
+        "stone_min": 3.875
+      },
+      {
+        "tick": 10.0,
+        "body_min": 0.08,
+        "body_top": 19.7409,
+        "stone_min": 3.6
+      },
+      {
+        "tick": 11.0,
+        "body_min": 0.08,
+        "body_top": 19.0283,
+        "stone_min": 3.2
+      },
+      {
+        "tick": 12.0,
+        "body_min": 0.08,
+        "body_top": 18.2845,
+        "stone_min": 2.8
+      },
+      {
+        "tick": 13.0,
+        "body_min": 0.08,
+        "body_top": 18.1793,
+        "stone_min": 2.25
+      },
+      {
+        "tick": 14.0,
+        "body_min": 0.08,
+        "body_top": 18.0827,
+        "stone_min": 1.7
+      },
+      {
+        "tick": 15.0,
+        "body_min": 0.08,
+        "body_top": 17.9861,
+        "stone_min": 0.6
+      },
+      {
+        "tick": 16.0,
+        "body_min": 0.08,
+        "body_top": 17.9035,
+        "stone_min": 0.08
+      },
+      {
+        "tick": 17.0,
+        "body_min": 0.08,
+        "body_top": 17.8349,
+        "stone_min": 0.08
+      },
+      {
+        "tick": 18.0,
+        "body_min": 0.08,
+        "body_top": 17.7659,
+        "stone_min": 0.08
+      },
+      {
+        "tick": 19.0,
+        "body_min": 0.08,
+        "body_top": 17.6964,
+        "stone_min": 0.08
+      }
+    ]
+  }
+}
