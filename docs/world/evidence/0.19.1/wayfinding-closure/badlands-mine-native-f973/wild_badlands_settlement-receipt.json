@@ -1,0 +1,27 @@
+{
+  "jar_sha": "f97308a819bd79840039d7ada2721fee7df114bf25a62efd8e366e65e703fcd4",
+  "observer_sha": "dbff2aa2a4a889b2e2f96c551591b0fee813707061bfbf13ff31ac609ae771ad",
+  "donor": "/workspace/scratch/8b668d397669/qa-bell-route-20261223/runtime-20261222-192657/Wild275Synthetic",
+  "seed": 12001,
+  "target": "wild_badlands_settlement",
+  "origin": [
+    5617,
+    73,
+    782
+  ],
+  "donor_level_sha256": "0b731581fb8904918d5d7607b3f064513a6387109229d6c6359bd79a1f5822a8",
+  "probe_results": [
+    "[22:03:56] [Server thread/INFO] [de.ri.qa.wa.WayfindingObserver/]: N1 RESULT origin=BlockPos{x=5617, y=73, z=782} target=riftstrata:wild_badlands_settlement phase=ENTRANCE evidence=verified_badlands anchor=BlockPos{x=5616, y=73, z=782} dimension=minecraft:overworld ticks=1 loaded_first=3298 loaded_max=3298 passive_p95_ns=4750 passive_max_ns=3689774 end_listener_p95_ns=34817099 end_listener_max_ns=34817099"
+  ],
+  "retickets": 0,
+  "stop_reason": "probe finished",
+  "forced_zero_readback": true,
+  "exit": 0,
+  "eof": true,
+  "dimensions": [
+    "minecraft:overworld",
+    "minecraft:the_end",
+    "minecraft:the_nether",
+    "riftstrata:far_rift"
+  ]
+}

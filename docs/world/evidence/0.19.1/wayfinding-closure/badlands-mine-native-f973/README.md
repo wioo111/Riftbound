@@ -1,0 +1,1 @@
+f973 real Forge target locator only, two distinct untouched natural donors. Badlands seed12001 east stair (5616,73,782); expansion mine seed948123 true east opening (13078,-12,23545). Both exit0, EOF, four dimensions, zero residual temporary ticket. Previous real traversal of both routes is separate; these probes did not travel or transact.

@@ -1,0 +1,48 @@
+{
+  "target": "wild_badlands_settlement",
+  "donor": "/workspace/scratch/8b668d397669/qa-bell-route-20261223/runtime-20261222-192657/Wild275Synthetic",
+  "seed": 12001,
+  "origin": [
+    5617,
+    73,
+    782
+  ],
+  "level_sha256": "0b731581fb8904918d5d7607b3f064513a6387109229d6c6359bd79a1f5822a8",
+  "start_chunk": [
+    351,
+    50
+  ],
+  "start_structure": "riftstrata:wild_badlands_settlement",
+  "earliest_prediction": [
+    5616,
+    73,
+    782
+  ],
+  "parts": [
+    {
+      "BB": [
+        5574,
+        72,
+        766,
+        5616,
+        89,
+        800
+      ],
+      "PosZ": 800,
+      "PosX": 5616,
+      "pool_element": {
+        "location": "riftstrata:wild_badlands/settlement_a",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "element_type": "minecraft:single_pool_element"
+      },
+      "PosY": 72,
+      "rotation": "CLOCKWISE_180",
+      "id": "minecraft:jigsaw",
+      "GD": 0,
+      "O": -1,
+      "ground_level_delta": 1,
+      "junctions": []
+    }
+  ]
+}

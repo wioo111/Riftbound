@@ -1,0 +1,96 @@
+{
+  "target": "expansion_mine",
+  "donor": "/workspace/scratch/8b668d397669/qa-mine-tip-20261223/runtime-20261222-191537/Wild275Synthetic",
+  "seed": 948123,
+  "origin": [
+    13079,
+    -11,
+    23545
+  ],
+  "level_sha256": "7c8133554c8a40d97455288819038f6c94e9fa48c07f88fb68b4ba2af0b14ac1",
+  "start_chunk": [
+    816,
+    1472
+  ],
+  "start_structure": "riftstrata:expansion_mine",
+  "earliest_prediction": [
+    13078,
+    -12,
+    23545
+  ],
+  "parts": [
+    {
+      "BB": [
+        13056,
+        -13,
+        23534,
+        13078,
+        -2,
+        23552
+      ],
+      "PosZ": 23552,
+      "PosX": 13056,
+      "pool_element": {
+        "location": "riftstrata:ancient/expansion_mine_0",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "element_type": "minecraft:single_pool_element"
+      },
+      "PosY": -13,
+      "rotation": "COUNTERCLOCKWISE_90",
+      "id": "minecraft:jigsaw",
+      "GD": 0,
+      "O": -1,
+      "ground_level_delta": 1,
+      "junctions": []
+    },
+    {
+      "BB": [
+        13078,
+        -13,
+        23543,
+        13081,
+        -11,
+        23544
+      ],
+      "Format": 1,
+      "id": "riftstrata:mine_cave_apron",
+      "Across": "north",
+      "GD": 0,
+      "O": -1,
+      "Threshold": 3594853363453940,
+      "Out": "east"
+    },
+    {
+      "BB": [
+        13070,
+        -13,
+        23534,
+        13071,
+        -10,
+        23534
+      ],
+      "Format": 2,
+      "Root": 3588806049533939,
+      "id": "riftstrata:mine_cave_apron",
+      "GD": 0,
+      "Rotation": "COUNTERCLOCKWISE_90",
+      "O": -1,
+      "Template": "riftstrata:ancient/expansion_mine_0"
+    }
+  ],
+  "physical_witness": {
+    "rim": [
+      13078,
+      -13,
+      23545
+    ],
+    "outside_supported_stand": [
+      13079,
+      -11,
+      23545
+    ],
+    "opposite_tread_at_13079_minus12_23544": "pointed dripstone; do not assume available",
+    "center_side_x18": "solid deepslate bricks; not valid"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "jar_sha": "f97308a819bd79840039d7ada2721fee7df114bf25a62efd8e366e65e703fcd4",
+  "observer_sha": "dbff2aa2a4a889b2e2f96c551591b0fee813707061bfbf13ff31ac609ae771ad",
+  "donor": "/workspace/scratch/8b668d397669/qa-mine-tip-20261223/runtime-20261222-191537/Wild275Synthetic",
+  "seed": 948123,
+  "target": "expansion_mine",
+  "origin": [
+    13079,
+    -11,
+    23545
+  ],
+  "donor_level_sha256": "7c8133554c8a40d97455288819038f6c94e9fa48c07f88fb68b4ba2af0b14ac1",
+  "probe_results": [
+    "[22:05:32] [Server thread/INFO] [de.ri.qa.wa.WayfindingObserver/]: N1 RESULT origin=BlockPos{x=13079, y=-11, z=23545} target=riftstrata:expansion_mine phase=ENTRANCE evidence=verified_mine anchor=BlockPos{x=13078, y=-12, z=23545} dimension=minecraft:overworld ticks=1 loaded_first=3298 loaded_max=3298 passive_p95_ns=2530 passive_max_ns=4115867 end_listener_p95_ns=56756423 end_listener_max_ns=56756423"
+  ],
+  "retickets": 0,
+  "stop_reason": "probe finished",
+  "forced_zero_readback": true,
+  "exit": 0,
+  "eof": true,
+  "dimensions": [
+    "minecraft:overworld",
+    "minecraft:the_end",
+    "minecraft:the_nether",
+    "riftstrata:far_rift"
+  ]
+}
