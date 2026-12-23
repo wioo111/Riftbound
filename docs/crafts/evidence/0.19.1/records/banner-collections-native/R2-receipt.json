@@ -1,0 +1,13 @@
+{
+  "package": "a0eb564ab5e5f2636f559e4c88e92bb7cf9761ab69c702d05767c543a42cf2e4",
+  "observer": "adaf035329e47e8c37841db5c9bcd3a0cde60caf180fed23dc02b8fe9f693ae9",
+  "warm": {
+    "mode": "warm",
+    "result": [
+      "CRAFTS9_NATIVE_PASS 141",
+      "BANNER289_FAIL java.lang.AssertionError: first actual final death pays both true contributors gear"
+    ],
+    "exit": 0,
+    "log_sha": "aa91f21327e0165ffae230e00152010da6c7503fb741cbf4e31d4428cc51cc98"
+  }
+}

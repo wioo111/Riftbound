@@ -1,0 +1,20 @@
+{
+  "package": "a0eb564ab5e5f2636f559e4c88e92bb7cf9761ab69c702d05767c543a42cf2e4",
+  "observer": "a24950d7946228808ee76bc980897e2118ff2311a8056effa1f3d44c81b26f59",
+  "warm": {
+    "mode": "warm",
+    "result": [
+      "BANNER289_ALL_FIRST_PASS 8"
+    ],
+    "exit": 0,
+    "log_sha": "432b8f2f79bc4569fd7497efd3aa0f1e099f1c2fd919d10ea418b33e6f980358"
+  },
+  "cold": {
+    "mode": "cold",
+    "result": [
+      "BANNER289_COLD_PASS"
+    ],
+    "exit": 0,
+    "log_sha": "665f98f4ff5801e3575e54f28e0695eb6f611cd9336aae0271e1b98b69a6d6b3"
+  }
+}

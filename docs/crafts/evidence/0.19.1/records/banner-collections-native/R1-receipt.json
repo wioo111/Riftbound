@@ -1,0 +1,15 @@
+{
+  "package": "a0eb564ab5e5f2636f559e4c88e92bb7cf9761ab69c702d05767c543a42cf2e4",
+  "observer": "f9e080c7eb137d6679a9cf6c40b56b58fc5a22a0eef15db243b73db24ec12b74",
+  "warm": {
+    "mode": "warm",
+    "result": [
+      "CRAFTS9_NATIVE_FAIL java.lang.AssertionError: native seventh layer rejected crown",
+      "COLL289_ALL_DURATIONS_PASS",
+      "java.lang.AssertionError: native seventh layer rejected crown",
+      "BANNER289_FAIL java.lang.NoSuchMethodError: 'boolean dev.riftstrata.Eater.isAlive()'"
+    ],
+    "exit": 0,
+    "log_sha": "fa6d3d15db9c36182dc57126fa7df131f0c38716044d41deab918a6e255cb736"
+  }
+}
