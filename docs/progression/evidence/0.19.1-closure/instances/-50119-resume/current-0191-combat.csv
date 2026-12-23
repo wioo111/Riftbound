@@ -1,0 +1,5 @@
+boss,kit,seed,status,arena,elapsed_wall_s,sample_id,start_tick,end_tick,elapsed_server_ticks,limit_ticks,start_hp,start_max_hp,start_mp,start_max_mp,start_cooldowns,attempt,note,log_file,log_start_bytes,log_end_bytes
+eater_of_worlds,netherite,-50119,player_death,cave,29.848,eater_of_worlds_netherite_n50119,304,887,583,900,20.0,20.0,20.0,20.0,0,1,,probe-console.log,33154,58314
+eater_of_worlds,mod_melee,-50119,player_death,cave,22.242,eater_of_worlds_mod_melee_n50119,1070,1524,454,900,20.0,20.0,20.0,20.0,0,2,,probe-console.log,58314,77970
+eater_of_worlds,mod_magic,-50119,player_death,cave,27.82,eater_of_worlds_mod_magic_n50119,1687,2199,512,900,20.0,20.0,20.0,20.0,0,3,,probe-console.log,77970,98452
+moon_lord,iron,-50119,player_death,end,43.683,moon_lord_iron_n50119,2534,3417,883,3600,20.0,20.0,20.0,20.0,0,4,,probe-console.log,100054,138044

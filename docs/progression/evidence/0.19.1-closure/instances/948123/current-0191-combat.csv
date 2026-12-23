@@ -1,0 +1,7 @@
+boss,kit,seed,status,arena,elapsed_wall_s,sample_id,start_tick,end_tick,elapsed_server_ticks,limit_ticks,start_hp,start_max_hp,start_mp,start_max_mp,start_cooldowns,attempt,note,log_file,log_start_bytes,log_end_bytes
+eater_of_worlds,iron,948123,player_death,cave,24.521,eater_of_worlds_iron_948123,230,728,498,900,20.0,20.0,20.0,20.0,0,1,,probe-console.log,29881,54279
+eater_of_worlds,diamond,948123,player_death,cave,39.35,eater_of_worlds_diamond_948123,859,1656,797,900,20.0,20.0,20.0,20.0,0,2,,probe-console.log,54279,79885
+eater_of_worlds,enchanted_diamond,948123,policy_timeout,cave,45.936,eater_of_worlds_enchanted_diamond_948123,1794,2721,927,900,20.0,20.0,20.0,20.0,0,3,,probe-console.log,79885,107131
+eater_of_worlds,netherite,948123,policy_timeout,cave,46.504,eater_of_worlds_netherite_948123,2859,3798,939,900,20.0,20.0,20.0,20.0,0,4,,probe-console.log,107131,134684
+eater_of_worlds,mod_melee,948123,player_death,cave,37.225,eater_of_worlds_mod_melee_948123,3929,4683,754,900,20.0,20.0,20.0,20.0,0,5,,probe-console.log,134684,158852
+eater_of_worlds,mod_magic,948123,player_death,cave,33.778,eater_of_worlds_mod_magic_948123,4814,5498,684,900,20.0,20.0,20.0,20.0,0,6,,probe-console.log,158852,182492

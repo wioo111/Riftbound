@@ -1,0 +1,4 @@
+boss,kit,seed,status,arena,elapsed_wall_s,sample_id,start_tick,end_tick,elapsed_server_ticks,limit_ticks,start_hp,start_max_hp,start_mp,start_max_mp,start_cooldowns,attempt,note,log_file,log_start_bytes,log_end_bytes
+eater_of_worlds,iron,-50119,player_death,cave,32.371,eater_of_worlds_iron_n50119,155,861,706,900,20.0,20.0,20.0,20.0,0,1,,probe-console.log,30520,56885
+eater_of_worlds,diamond,-50119,player_death,cave,32.227,eater_of_worlds_diamond_n50119,1059,1712,653,900,20.0,20.0,20.0,20.0,0,2,,probe-console.log,56885,80476
+eater_of_worlds,enchanted_diamond,-50119,policy_timeout,cave,46.839,eater_of_worlds_enchanted_diamond_n50119,1852,2798,946,900,20.0,20.0,20.0,20.0,0,3,,probe-console.log,80476,108271
