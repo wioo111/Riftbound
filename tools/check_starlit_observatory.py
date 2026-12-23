@@ -6,6 +6,7 @@ interaction standing cell. External island footing remains a native test.
 from collections import deque
 import gzip
 import io
+import json
 from pathlib import Path
 import struct
 
@@ -88,9 +89,15 @@ def main():
     b=TEMPLATE.read_bytes()
     require(b==emit()==emit(), "tracked template differs from repeated generation")
     blocks=read_blueprint(b)
-    require(blocks[(4,1,12)]==("minecraft:barrel",{"id":"minecraft:barrel","Items":[{"Slot":0,"id":"minecraft:compass","Count":1},{"Slot":1,"id":"minecraft:spyglass","Count":1}]}),"barrel contract changed; review")
+    require(blocks[(4,1,12)]==("minecraft:barrel",{"id":"minecraft:barrel","LootTable":"riftstrata:chests/wilderness/star_compact"}),"integrated barrel loot contract changed; review")
+    table=Path(__file__).resolve().parents[1]/"src/main/resources/data/riftstrata/loot_tables/chests/wilderness/star_compact.json"
+    pools=json.loads(table.read_bytes())["pools"]
+    fixed=[p["entries"][0]["name"] for p in pools if p["rolls"]==1 and not p.get("conditions") and len(p["entries"])==1 and p["entries"][0]["type"]=="minecraft:item" and "functions" not in p["entries"][0]]
+    require(sorted(fixed)==["minecraft:compass","minecraft:spyglass"],"barrel no longer guarantees compass and spyglass")
+    require(any(any(e.get("name")=="riftstrata:star_fragment" for e in p["entries"]) for p in pools),"integrated star-fragment reward missing")
     require(blocks[(9,1,6)][0]=="minecraft:lodestone","lodestone fixture missing")
     require(blocks[(8,4,6)][0]=="minecraft:tinted_glass","lens contract changed")
+    require(any(p.get("name")=="riftstrata_crafts_record_stars_fall" and any(c.get("condition")=="minecraft:random_chance" and c.get("chance")==0.15 for c in p.get("conditions",[])) and any(e.get("name")=="riftstrata:record_stars_fall" for e in p["entries"]) for p in pools),"integrated stars-fall record reward missing")
     for r in range(4):
         count=check_route(blocks,r)
         bad=blocks|{(7,2,12):("minecraft:stone",None)}

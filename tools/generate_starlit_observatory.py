@@ -21,8 +21,8 @@ def emit():
  blocks=[]
  for pos,key in sorted(rows.items()):
   node={'pos':(9,(3,pos)),'state':(3,states.index(key))}
-  if key=='barrel':node['nbt']=(10,{'id':(8,'minecraft:barrel'),'Items':(9,(10,[{'Slot':(1,0),'id':(8,'minecraft:compass'),'Count':(1,1)},
-       {'Slot':(1,1),'id':(8,'minecraft:spyglass'),'Count':(1,1)}]))})
+  if key=='barrel':node['nbt']=(10,{'id':(8,'minecraft:barrel'),
+       'LootTable':(8,'riftstrata:chests/wilderness/star_compact')})
   blocks.append(node)
  palette=[]
  for key in states:
