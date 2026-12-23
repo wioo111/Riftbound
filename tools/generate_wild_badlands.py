@@ -169,6 +169,18 @@ def author():
     b.box((7,7,10),(7,8,10),"air")
     loot(b,5,7,11,"hunter")
     # Wrecked wagon and defensible old battlefield sit at the edge of patrol lanes.
+    # Local Badlands cap rock beneath all four wheels and the wagon bed.
+    # Broader lower terraces tie the fixed-height settlement deck into its
+    # existing terrain-adapted bottom without overwriting neighboring rooms,
+    # tunnels, the mine or any above-ground route/loot state.
+    b.box((29,0,6),(34,2,12),"terracotta")
+    b.box((30,3,6),(33,4,12),"terracotta")
+    for x in range(30,34):
+        for y in (5,6):
+            for z in range(7,12):
+                # Preserve the authored road's existing full-height footing.
+                if b.blocks.get((x,y,z),("air",))[0] == "air":
+                    b.put(x,y,z,RUBBLE)
     b.box((30,7,8),(33,7,10),TIMBER)
     for x in (30,33):
         for z in (7,11):
