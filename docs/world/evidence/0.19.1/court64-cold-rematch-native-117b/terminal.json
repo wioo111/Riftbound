@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "rc": 0,
+  "eof": true,
+  "forced": false,
+  "dimensions": [
+    "minecraft:overworld",
+    "minecraft:the_end",
+    "minecraft:the_nether",
+    "riftstrata:far_rift"
+  ],
+  "cases": [
+    "uuid=0721efa8-f692-4107-bc60-0d3d1fb8c960 sameActor=64646400-0000-4000-8000-000000000064 swordHits=1 shieldBlocks=1 actualMoves=92 oldReward=3emerald/5iron retained; newLoot=0"
+  ],
+  "arm": "cold1",
+  "donor_sha256": "74451968971a0cadd06367a98cb5825efeace100b2846cff477a6251f9a64ba7",
+  "production_sha256": "117b5eeb34689d492e7f57b8396a5c366e93b054daf5484b5d23a917dc12f372",
+  "observer_sha256": "9228a9a60672974e1291dbf28847b0d57d0a501a13f7f156a6400f592a922402"
+}

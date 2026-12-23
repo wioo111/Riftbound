@@ -1,0 +1,6 @@
+PIN 117b5eeb34689d492e7f57b8396a5c366e93b054daf5484b5d23a917dc12f372 9228a9a60672974e1291dbf28847b0d57d0a501a13f7f156a6400f592a922402
+COURT64_SUMMON_DISTINCT first=3fbbd0d9-6c67-46a9-b117-eb86d236859c second=0721efa8-f692-4107-bc60-0d3d1fb8c960 gameTime=12011 busy=1
+COURT64_SWORD_NATIVE actual=0.72592205
+COURT64_SHIELD_NATIVE actual=8.0
+COURT64_END PASS uuid=0721efa8-f692-4107-bc60-0d3d1fb8c960 sameActor=64646400-0000-4000-8000-000000000064 swordHits=1 shieldBlocks=1 actualMoves=92 oldReward=3emerald/5iron retained; newLoot=0
+TERMINAL {'passed': True, 'rc': 0, 'eof': True, 'forced': False, 'dimensions': ['minecraft:overworld', 'minecraft:the_end', 'minecraft:the_nether', 'riftstrata:far_rift'], 'cases': ['uuid=0721efa8-f692-4107-bc60-0d3d1fb8c960 sameActor=64646400-0000-4000-8000-000000000064 swordHits=1 shieldBlocks=1 actualMoves=92 oldReward=3emerald/5iron retained; newLoot=0'], 'arm': 'cold1', 'donor_sha256': '74451968971a0cadd06367a98cb5825efeace100b2846cff477a6251f9a64ba7', 'production_sha256': '117b5eeb34689d492e7f57b8396a5c366e93b054daf5484b5d23a917dc12f372', 'observer_sha256': '9228a9a60672974e1291dbf28847b0d57d0a501a13f7f156a6400f592a922402'}

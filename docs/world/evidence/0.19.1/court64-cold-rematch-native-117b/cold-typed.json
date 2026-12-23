@@ -1,0 +1,46 @@
+{
+  "actor_uuid": "64646400-0000-4000-8000-000000000064",
+  "actor_data_sha256": "e039a115297a2d37bb8ebcb3d6c5b1779d938625e63933867f0da106ca6750b8",
+  "actor_pos": [
+    367.68711236183856,
+    85.0,
+    462.72986187995195
+  ],
+  "actor_health": 20.0,
+  "original_victory_uuid_absent": "3fbbd0d9-6c67-46a9-b117-eb86d236859c",
+  "new_court": {
+    "id": "riftstrata:court_lord",
+    "Health": 169.27407836914062,
+    "Pos": [
+      367.1997918130985,
+      85.0,
+      463.1874413669954
+    ],
+    "Motion": [
+      0.0,
+      -0.0784000015258789,
+      0.0
+    ],
+    "DeathTime": 0,
+    "region": "r.0.0.mca",
+    "region_slot": 918,
+    "uuid": "0721efa8-f692-4107-bc60-0d3d1fb8c960"
+  },
+  "bank": {
+    "minecraft:amethyst_shard": 2,
+    "minecraft:iron_ingot": 5,
+    "minecraft:emerald": 3
+  },
+  "scheduler": {
+    "Active": [
+      119664552,
+      -158187257,
+      -1134555843,
+      532203872
+    ],
+    "Due": 12011,
+    "Next": 11911,
+    "Manual": 1,
+    "Expires": 24011
+  }
+}
