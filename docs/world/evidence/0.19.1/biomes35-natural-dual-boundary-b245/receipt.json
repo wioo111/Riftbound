@@ -1,0 +1,957 @@
+{
+  "prod": "b24535f0ca65caaec3efab5f711bb0225237595ded2ab26d9a2513d015d012b0",
+  "fixture": "4a30542e246d38e3a9f7a918212257097106b321b4b46403b8866ca5b9f87afd",
+  "raw": "8cafada2daaf587e694e22b4d12ad8889f5a31391525d070328a8df87ced815a",
+  "java_exit": 0,
+  "dimensions": [
+    "minecraft:overworld",
+    "minecraft:the_end",
+    "minecraft:the_nether",
+    "riftstrata:far_rift"
+  ],
+  "events": [
+    "READY seed=-50119 no_force=true",
+    "BEGIN site=corruption initial=(-398.5, -18.0, -458.5) one_diagnostic_position=true",
+    "NODE site=corruption entry=true n=0 biome=riftstrata:corruption block=BlockPos{x=-399, y=-18, z=-459} actual=(-398.5, -18.0, -458.5) hp=20.0",
+    "NODE site=corruption entry=true n=1 biome=riftstrata:corruption block=BlockPos{x=-398, y=-18, z=-459} actual=(-397.5, -18.0, -458.5) hp=20.0",
+    "NODE site=corruption entry=true n=2 biome=riftstrata:corruption block=BlockPos{x=-397, y=-18, z=-459} actual=(-396.5, -18.0, -458.5) hp=20.0",
+    "NODE site=corruption entry=true n=3 biome=riftstrata:corruption block=BlockPos{x=-396, y=-18, z=-459} actual=(-395.5, -18.0, -458.5) hp=20.0",
+    "NODE site=corruption entry=true n=4 biome=riftstrata:corruption block=BlockPos{x=-395, y=-18, z=-459} actual=(-394.5, -18.0, -458.5) hp=20.0",
+    "NODE site=corruption entry=true n=5 biome=riftstrata:corruption block=BlockPos{x=-394, y=-18, z=-459} actual=(-393.5, -18.0, -458.5) hp=20.0",
+    "NODE site=corruption entry=true n=6 biome=minecraft:forest block=BlockPos{x=-393, y=-18, z=-459} actual=(-392.5, -18.0, -458.5) hp=20.0",
+    "NODE site=corruption entry=true n=7 biome=minecraft:forest block=BlockPos{x=-392, y=-18, z=-459} actual=(-391.5, -18.0, -458.5) hp=20.0",
+    "NODE site=corruption entry=true n=8 biome=minecraft:forest block=BlockPos{x=-391, y=-18, z=-459} actual=(-390.5, -18.0, -458.5) hp=20.0",
+    "NODE site=corruption entry=true n=9 biome=minecraft:forest block=BlockPos{x=-390, y=-18, z=-459} actual=(-389.5, -18.0, -458.5) hp=20.0",
+    "NODE site=corruption entry=true n=10 biome=minecraft:forest block=BlockPos{x=-389, y=-18, z=-459} actual=(-388.5, -18.0, -458.5) hp=20.0",
+    "NODE site=corruption entry=true n=11 biome=minecraft:forest block=BlockPos{x=-388, y=-18, z=-459} actual=(-387.5, -18.0, -458.5) hp=20.0",
+    "NODE site=corruption entry=true n=12 biome=minecraft:forest block=BlockPos{x=-387, y=-18, z=-459} actual=(-386.5, -18.0, -458.5) hp=20.0",
+    "NODE site=corruption entry=false n=11 biome=minecraft:forest block=BlockPos{x=-388, y=-18, z=-459} actual=(-387.5, -18.0, -458.5) hp=20.0",
+    "NODE site=corruption entry=false n=10 biome=minecraft:forest block=BlockPos{x=-389, y=-18, z=-459} actual=(-388.5, -18.0, -458.5) hp=20.0",
+    "NODE site=corruption entry=false n=9 biome=minecraft:forest block=BlockPos{x=-390, y=-18, z=-459} actual=(-389.5, -18.0, -458.5) hp=20.0",
+    "NODE site=corruption entry=false n=8 biome=minecraft:forest block=BlockPos{x=-391, y=-18, z=-459} actual=(-390.5, -18.0, -458.5) hp=20.0",
+    "NODE site=corruption entry=false n=7 biome=minecraft:forest block=BlockPos{x=-392, y=-18, z=-459} actual=(-391.5, -18.0, -458.5) hp=20.0",
+    "NODE site=corruption entry=false n=6 biome=minecraft:forest block=BlockPos{x=-393, y=-18, z=-459} actual=(-392.5, -18.0, -458.5) hp=20.0",
+    "NODE site=corruption entry=false n=5 biome=riftstrata:corruption block=BlockPos{x=-394, y=-18, z=-459} actual=(-393.5, -18.0, -458.5) hp=20.0",
+    "NODE site=corruption entry=false n=4 biome=riftstrata:corruption block=BlockPos{x=-395, y=-18, z=-459} actual=(-394.5, -18.0, -458.5) hp=20.0",
+    "NODE site=corruption entry=false n=3 biome=riftstrata:corruption block=BlockPos{x=-396, y=-18, z=-459} actual=(-395.5, -18.0, -458.5) hp=20.0",
+    "NODE site=corruption entry=false n=2 biome=riftstrata:corruption block=BlockPos{x=-397, y=-18, z=-459} actual=(-396.5, -18.0, -458.5) hp=20.0",
+    "NODE site=corruption entry=false n=1 biome=riftstrata:corruption block=BlockPos{x=-398, y=-18, z=-459} actual=(-397.5, -18.0, -458.5) hp=20.0",
+    "NODE site=corruption entry=false n=0 biome=riftstrata:corruption block=BlockPos{x=-399, y=-18, z=-459} actual=(-398.5, -18.0, -458.5) hp=20.0",
+    "PASS site=corruption hp=20.0 distance=24.0 no_force=true same_return=true",
+    "BEGIN site=crimson initial=(-201.5, 20.0, -475.5) one_diagnostic_position=true",
+    "NODE site=crimson entry=true n=0 biome=minecraft:sparse_jungle block=BlockPos{x=-202, y=20, z=-476} actual=(-201.5, 20.0, -475.5) hp=20.0",
+    "NODE site=crimson entry=true n=1 biome=minecraft:sparse_jungle block=BlockPos{x=-202, y=19, z=-476} actual=(-201.5, 19.0, -475.5) hp=20.0",
+    "NODE site=crimson entry=true n=2 biome=riftstrata:crimson block=BlockPos{x=-202, y=18, z=-476} actual=(-201.5, 18.0, -475.5) hp=20.0",
+    "NODE site=crimson entry=true n=3 biome=riftstrata:crimson block=BlockPos{x=-202, y=17, z=-476} actual=(-201.5, 17.0, -475.5) hp=20.0",
+    "NODE site=crimson entry=true n=4 biome=riftstrata:crimson block=BlockPos{x=-202, y=16, z=-476} actual=(-201.5, 16.0, -475.5) hp=20.0",
+    "NODE site=crimson entry=true n=5 biome=minecraft:sparse_jungle block=BlockPos{x=-202, y=15, z=-476} actual=(-201.5, 15.0, -475.5) hp=20.0",
+    "NODE site=crimson entry=true n=6 biome=minecraft:sparse_jungle block=BlockPos{x=-202, y=14, z=-476} actual=(-201.5, 14.0, -475.5) hp=20.0",
+    "NODE site=crimson entry=true n=7 biome=minecraft:sparse_jungle block=BlockPos{x=-202, y=13, z=-476} actual=(-201.5, 13.0, -475.5) hp=20.0",
+    "NODE site=crimson entry=true n=8 biome=minecraft:sparse_jungle block=BlockPos{x=-202, y=12, z=-476} actual=(-201.5, 12.0, -475.5) hp=20.0",
+    "NODE site=crimson entry=true n=9 biome=riftstrata:crimson block=BlockPos{x=-202, y=11, z=-476} actual=(-201.5, 11.0, -475.5) hp=20.0",
+    "NODE site=crimson entry=true n=10 biome=riftstrata:crimson block=BlockPos{x=-202, y=10, z=-476} actual=(-201.5, 10.0, -475.5) hp=20.0",
+    "NODE site=crimson entry=true n=11 biome=riftstrata:crimson block=BlockPos{x=-202, y=9, z=-476} actual=(-201.5, 9.0, -475.5) hp=20.0",
+    "NODE site=crimson entry=true n=12 biome=riftstrata:crimson block=BlockPos{x=-202, y=8, z=-476} actual=(-201.5, 8.0, -475.5) hp=20.0",
+    "NODE site=crimson entry=true n=13 biome=riftstrata:crimson block=BlockPos{x=-202, y=7, z=-476} actual=(-201.5, 7.0, -475.5) hp=20.0",
+    "NODE site=crimson entry=true n=14 biome=riftstrata:crimson block=BlockPos{x=-202, y=6, z=-476} actual=(-201.5, 6.0, -475.5) hp=20.0",
+    "NODE site=crimson entry=true n=15 biome=riftstrata:crimson block=BlockPos{x=-202, y=5, z=-476} actual=(-201.5, 5.0, -475.5) hp=20.0",
+    "NODE site=crimson entry=false n=14 biome=riftstrata:crimson block=BlockPos{x=-202, y=6, z=-476} actual=(-201.5, 6.0, -475.5) hp=20.0",
+    "NODE site=crimson entry=false n=13 biome=riftstrata:crimson block=BlockPos{x=-202, y=7, z=-476} actual=(-201.5, 7.0, -475.5) hp=20.0",
+    "NODE site=crimson entry=false n=12 biome=riftstrata:crimson block=BlockPos{x=-202, y=8, z=-476} actual=(-201.5, 8.0, -475.5) hp=20.0",
+    "NODE site=crimson entry=false n=11 biome=riftstrata:crimson block=BlockPos{x=-202, y=9, z=-476} actual=(-201.5, 9.0, -475.5) hp=20.0",
+    "NODE site=crimson entry=false n=10 biome=riftstrata:crimson block=BlockPos{x=-202, y=10, z=-476} actual=(-201.5, 10.0, -475.5) hp=20.0",
+    "NODE site=crimson entry=false n=9 biome=riftstrata:crimson block=BlockPos{x=-202, y=11, z=-476} actual=(-201.5, 11.0, -475.5) hp=20.0",
+    "NODE site=crimson entry=false n=8 biome=minecraft:sparse_jungle block=BlockPos{x=-202, y=12, z=-476} actual=(-201.5, 12.0, -475.5) hp=20.0",
+    "NODE site=crimson entry=false n=7 biome=minecraft:sparse_jungle block=BlockPos{x=-202, y=13, z=-476} actual=(-201.5, 13.0, -475.5) hp=20.0",
+    "NODE site=crimson entry=false n=6 biome=minecraft:sparse_jungle block=BlockPos{x=-202, y=14, z=-476} actual=(-201.5, 14.0, -475.5) hp=20.0",
+    "NODE site=crimson entry=false n=5 biome=minecraft:sparse_jungle block=BlockPos{x=-202, y=15, z=-476} actual=(-201.5, 15.0, -475.5) hp=20.0",
+    "NODE site=crimson entry=false n=4 biome=riftstrata:crimson block=BlockPos{x=-202, y=16, z=-476} actual=(-201.5, 16.0, -475.5) hp=20.0",
+    "NODE site=crimson entry=false n=3 biome=riftstrata:crimson block=BlockPos{x=-202, y=17, z=-476} actual=(-201.5, 17.0, -475.5) hp=20.0",
+    "NODE site=crimson entry=false n=2 biome=riftstrata:crimson block=BlockPos{x=-202, y=18, z=-476} actual=(-201.5, 18.0, -475.5) hp=20.0",
+    "NODE site=crimson entry=false n=1 biome=minecraft:sparse_jungle block=BlockPos{x=-202, y=19, z=-476} actual=(-201.5, 19.0, -475.5) hp=20.0",
+    "NODE site=crimson entry=false n=0 biome=minecraft:sparse_jungle block=BlockPos{x=-202, y=20, z=-476} actual=(-201.5, 20.0, -475.5) hp=20.0",
+    "PASS site=crimson hp=20.0 distance=30.00000000000007 no_force=true same_return=true",
+    "STOP_READY"
+  ],
+  "stop": [
+    "observer-terminal"
+  ],
+  "live_boundary_arms": {
+    "corruption": true,
+    "crimson": true
+  },
+  "cold_actor": {
+    "corruption": {
+      "pos": [
+        -398.5,
+        -18.0,
+        -458.5
+      ],
+      "hp": 20.0,
+      "at_return": true
+    },
+    "crimson": {
+      "pos": [
+        -201.5,
+        20.0,
+        -475.5
+      ],
+      "hp": 20.0,
+      "at_return": true
+    }
+  },
+  "typed_dry_route_and_structures_unchanged": true,
+  "donor_unchanged": true,
+  "initial_typed": {
+    "corruption": [
+      {
+        "pos": [
+          -399,
+          -18,
+          -459
+        ],
+        "four_block_quart": "riftstrata:corruption",
+        "states": [
+          {
+            "Name": "minecraft:air"
+          },
+          {
+            "Name": "minecraft:air"
+          },
+          {
+            "Name": "minecraft:dripstone_block"
+          }
+        ]
+      },
+      {
+        "pos": [
+          -398,
+          -18,
+          -459
+        ],
+        "four_block_quart": "riftstrata:corruption",
+        "states": [
+          {
+            "Name": "minecraft:air"
+          },
+          {
+            "Name": "minecraft:air"
+          },
+          {
+            "Name": "minecraft:dripstone_block"
+          }
+        ]
+      },
+      {
+        "pos": [
+          -397,
+          -18,
+          -459
+        ],
+        "four_block_quart": "riftstrata:corruption",
+        "states": [
+          {
+            "Name": "minecraft:air"
+          },
+          {
+            "Name": "minecraft:air"
+          },
+          {
+            "Name": "minecraft:dripstone_block"
+          }
+        ]
+      },
+      {
+        "pos": [
+          -396,
+          -18,
+          -459
+        ],
+        "four_block_quart": "riftstrata:corruption",
+        "states": [
+          {
+            "Name": "minecraft:air"
+          },
+          {
+            "Name": "minecraft:air"
+          },
+          {
+            "Name": "minecraft:dripstone_block"
+          }
+        ]
+      },
+      {
+        "pos": [
+          -395,
+          -18,
+          -459
+        ],
+        "four_block_quart": "riftstrata:corruption",
+        "states": [
+          {
+            "Name": "minecraft:air"
+          },
+          {
+            "Name": "minecraft:air"
+          },
+          {
+            "Name": "minecraft:dripstone_block"
+          }
+        ]
+      },
+      {
+        "pos": [
+          -394,
+          -18,
+          -459
+        ],
+        "four_block_quart": "riftstrata:corruption",
+        "states": [
+          {
+            "Name": "minecraft:air"
+          },
+          {
+            "Name": "minecraft:air"
+          },
+          {
+            "Name": "minecraft:dripstone_block"
+          }
+        ]
+      },
+      {
+        "pos": [
+          -393,
+          -18,
+          -459
+        ],
+        "four_block_quart": "riftstrata:corruption",
+        "states": [
+          {
+            "Name": "minecraft:air"
+          },
+          {
+            "Name": "minecraft:air"
+          },
+          {
+            "Name": "minecraft:dripstone_block"
+          }
+        ]
+      },
+      {
+        "pos": [
+          -392,
+          -18,
+          -459
+        ],
+        "four_block_quart": "minecraft:forest",
+        "states": [
+          {
+            "Name": "minecraft:air"
+          },
+          {
+            "Name": "minecraft:air"
+          },
+          {
+            "Name": "minecraft:dripstone_block"
+          }
+        ]
+      },
+      {
+        "pos": [
+          -391,
+          -18,
+          -459
+        ],
+        "four_block_quart": "minecraft:forest",
+        "states": [
+          {
+            "Name": "minecraft:air"
+          },
+          {
+            "Name": "minecraft:air"
+          },
+          {
+            "Name": "minecraft:dripstone_block"
+          }
+        ]
+      },
+      {
+        "pos": [
+          -390,
+          -18,
+          -459
+        ],
+        "four_block_quart": "minecraft:forest",
+        "states": [
+          {
+            "Name": "minecraft:air"
+          },
+          {
+            "Name": "minecraft:air"
+          },
+          {
+            "Name": "minecraft:dripstone_block"
+          }
+        ]
+      },
+      {
+        "pos": [
+          -389,
+          -18,
+          -459
+        ],
+        "four_block_quart": "minecraft:forest",
+        "states": [
+          {
+            "Name": "minecraft:air"
+          },
+          {
+            "Name": "minecraft:air"
+          },
+          {
+            "Name": "minecraft:dripstone_block"
+          }
+        ]
+      },
+      {
+        "pos": [
+          -388,
+          -18,
+          -459
+        ],
+        "four_block_quart": "minecraft:forest",
+        "states": [
+          {
+            "Name": "minecraft:air"
+          },
+          {
+            "Name": "minecraft:air"
+          },
+          {
+            "Name": "minecraft:tuff"
+          }
+        ]
+      },
+      {
+        "pos": [
+          -387,
+          -18,
+          -459
+        ],
+        "four_block_quart": "minecraft:forest",
+        "states": [
+          {
+            "Name": "minecraft:air"
+          },
+          {
+            "Name": "minecraft:air"
+          },
+          {
+            "Name": "minecraft:tuff"
+          }
+        ]
+      }
+    ],
+    "crimson": [
+      {
+        "pos": [
+          -202,
+          20,
+          -476
+        ],
+        "four_block_quart": "minecraft:sparse_jungle",
+        "states": [
+          {
+            "Properties": {
+              "waterlogged": "false",
+              "facing": "south"
+            },
+            "Name": "minecraft:ladder"
+          },
+          {
+            "Properties": {
+              "waterlogged": "false",
+              "facing": "south"
+            },
+            "Name": "minecraft:ladder"
+          },
+          {
+            "Properties": {
+              "waterlogged": "false",
+              "facing": "south"
+            },
+            "Name": "minecraft:ladder"
+          }
+        ]
+      },
+      {
+        "pos": [
+          -202,
+          19,
+          -476
+        ],
+        "four_block_quart": "minecraft:sparse_jungle",
+        "states": [
+          {
+            "Properties": {
+              "waterlogged": "false",
+              "facing": "south"
+            },
+            "Name": "minecraft:ladder"
+          },
+          {
+            "Properties": {
+              "waterlogged": "false",
+              "facing": "south"
+            },
+            "Name": "minecraft:ladder"
+          },
+          {
+            "Properties": {
+              "waterlogged": "false",
+              "facing": "south"
+            },
+            "Name": "minecraft:ladder"
+          }
+        ]
+      },
+      {
+        "pos": [
+          -202,
+          18,
+          -476
+        ],
+        "four_block_quart": "minecraft:sparse_jungle",
+        "states": [
+          {
+            "Properties": {
+              "waterlogged": "false",
+              "facing": "south"
+            },
+            "Name": "minecraft:ladder"
+          },
+          {
+            "Properties": {
+              "waterlogged": "false",
+              "facing": "south"
+            },
+            "Name": "minecraft:ladder"
+          },
+          {
+            "Properties": {
+              "waterlogged": "false",
+              "facing": "south"
+            },
+            "Name": "minecraft:ladder"
+          }
+        ]
+      },
+      {
+        "pos": [
+          -202,
+          17,
+          -476
+        ],
+        "four_block_quart": "minecraft:sparse_jungle",
+        "states": [
+          {
+            "Properties": {
+              "waterlogged": "false",
+              "facing": "south"
+            },
+            "Name": "minecraft:ladder"
+          },
+          {
+            "Properties": {
+              "waterlogged": "false",
+              "facing": "south"
+            },
+            "Name": "minecraft:ladder"
+          },
+          {
+            "Properties": {
+              "waterlogged": "false",
+              "facing": "south"
+            },
+            "Name": "minecraft:ladder"
+          }
+        ]
+      },
+      {
+        "pos": [
+          -202,
+          16,
+          -476
+        ],
+        "four_block_quart": "minecraft:sparse_jungle",
+        "states": [
+          {
+            "Properties": {
+              "waterlogged": "false",
+              "facing": "south"
+            },
+            "Name": "minecraft:ladder"
+          },
+          {
+            "Properties": {
+              "waterlogged": "false",
+              "facing": "south"
+            },
+            "Name": "minecraft:ladder"
+          },
+          {
+            "Properties": {
+              "waterlogged": "false",
+              "facing": "south"
+            },
+            "Name": "minecraft:ladder"
+          }
+        ]
+      },
+      {
+        "pos": [
+          -202,
+          15,
+          -476
+        ],
+        "four_block_quart": "minecraft:sparse_jungle",
+        "states": [
+          {
+            "Properties": {
+              "waterlogged": "false",
+              "facing": "south"
+            },
+            "Name": "minecraft:ladder"
+          },
+          {
+            "Properties": {
+              "waterlogged": "false",
+              "facing": "south"
+            },
+            "Name": "minecraft:ladder"
+          },
+          {
+            "Properties": {
+              "waterlogged": "false",
+              "facing": "south"
+            },
+            "Name": "minecraft:ladder"
+          }
+        ]
+      },
+      {
+        "pos": [
+          -202,
+          14,
+          -476
+        ],
+        "four_block_quart": "minecraft:sparse_jungle",
+        "states": [
+          {
+            "Properties": {
+              "waterlogged": "false",
+              "facing": "south"
+            },
+            "Name": "minecraft:ladder"
+          },
+          {
+            "Properties": {
+              "waterlogged": "false",
+              "facing": "south"
+            },
+            "Name": "minecraft:ladder"
+          },
+          {
+            "Properties": {
+              "waterlogged": "false",
+              "facing": "south"
+            },
+            "Name": "minecraft:ladder"
+          }
+        ]
+      },
+      {
+        "pos": [
+          -202,
+          13,
+          -476
+        ],
+        "four_block_quart": "minecraft:sparse_jungle",
+        "states": [
+          {
+            "Properties": {
+              "waterlogged": "false",
+              "facing": "south"
+            },
+            "Name": "minecraft:ladder"
+          },
+          {
+            "Properties": {
+              "waterlogged": "false",
+              "facing": "south"
+            },
+            "Name": "minecraft:ladder"
+          },
+          {
+            "Properties": {
+              "waterlogged": "false",
+              "facing": "south"
+            },
+            "Name": "minecraft:ladder"
+          }
+        ]
+      },
+      {
+        "pos": [
+          -202,
+          12,
+          -476
+        ],
+        "four_block_quart": "minecraft:sparse_jungle",
+        "states": [
+          {
+            "Properties": {
+              "waterlogged": "false",
+              "facing": "south"
+            },
+            "Name": "minecraft:ladder"
+          },
+          {
+            "Properties": {
+              "waterlogged": "false",
+              "facing": "south"
+            },
+            "Name": "minecraft:ladder"
+          },
+          {
+            "Properties": {
+              "waterlogged": "false",
+              "facing": "south"
+            },
+            "Name": "minecraft:ladder"
+          }
+        ]
+      },
+      {
+        "pos": [
+          -202,
+          11,
+          -476
+        ],
+        "four_block_quart": "riftstrata:crimson",
+        "states": [
+          {
+            "Properties": {
+              "waterlogged": "false",
+              "facing": "south"
+            },
+            "Name": "minecraft:ladder"
+          },
+          {
+            "Properties": {
+              "waterlogged": "false",
+              "facing": "south"
+            },
+            "Name": "minecraft:ladder"
+          },
+          {
+            "Properties": {
+              "waterlogged": "false",
+              "facing": "south"
+            },
+            "Name": "minecraft:ladder"
+          }
+        ]
+      },
+      {
+        "pos": [
+          -202,
+          10,
+          -476
+        ],
+        "four_block_quart": "riftstrata:crimson",
+        "states": [
+          {
+            "Properties": {
+              "waterlogged": "false",
+              "facing": "south"
+            },
+            "Name": "minecraft:ladder"
+          },
+          {
+            "Properties": {
+              "waterlogged": "false",
+              "facing": "south"
+            },
+            "Name": "minecraft:ladder"
+          },
+          {
+            "Properties": {
+              "waterlogged": "false",
+              "facing": "south"
+            },
+            "Name": "minecraft:ladder"
+          }
+        ]
+      },
+      {
+        "pos": [
+          -202,
+          9,
+          -476
+        ],
+        "four_block_quart": "riftstrata:crimson",
+        "states": [
+          {
+            "Properties": {
+              "waterlogged": "false",
+              "facing": "south"
+            },
+            "Name": "minecraft:ladder"
+          },
+          {
+            "Properties": {
+              "waterlogged": "false",
+              "facing": "south"
+            },
+            "Name": "minecraft:ladder"
+          },
+          {
+            "Properties": {
+              "waterlogged": "false",
+              "facing": "south"
+            },
+            "Name": "minecraft:ladder"
+          }
+        ]
+      },
+      {
+        "pos": [
+          -202,
+          8,
+          -476
+        ],
+        "four_block_quart": "riftstrata:crimson",
+        "states": [
+          {
+            "Properties": {
+              "waterlogged": "false",
+              "facing": "south"
+            },
+            "Name": "minecraft:ladder"
+          },
+          {
+            "Properties": {
+              "waterlogged": "false",
+              "facing": "south"
+            },
+            "Name": "minecraft:ladder"
+          },
+          {
+            "Properties": {
+              "waterlogged": "false",
+              "facing": "south"
+            },
+            "Name": "minecraft:ladder"
+          }
+        ]
+      },
+      {
+        "pos": [
+          -202,
+          7,
+          -476
+        ],
+        "four_block_quart": "riftstrata:crimson",
+        "states": [
+          {
+            "Properties": {
+              "waterlogged": "false",
+              "facing": "south"
+            },
+            "Name": "minecraft:ladder"
+          },
+          {
+            "Properties": {
+              "waterlogged": "false",
+              "facing": "south"
+            },
+            "Name": "minecraft:ladder"
+          },
+          {
+            "Properties": {
+              "waterlogged": "false",
+              "facing": "south"
+            },
+            "Name": "minecraft:ladder"
+          }
+        ]
+      },
+      {
+        "pos": [
+          -202,
+          6,
+          -476
+        ],
+        "four_block_quart": "riftstrata:crimson",
+        "states": [
+          {
+            "Properties": {
+              "waterlogged": "false",
+              "facing": "south"
+            },
+            "Name": "minecraft:ladder"
+          },
+          {
+            "Properties": {
+              "waterlogged": "false",
+              "facing": "south"
+            },
+            "Name": "minecraft:ladder"
+          },
+          {
+            "Properties": {
+              "waterlogged": "false",
+              "facing": "south"
+            },
+            "Name": "minecraft:ladder"
+          }
+        ]
+      },
+      {
+        "pos": [
+          -202,
+          5,
+          -476
+        ],
+        "four_block_quart": "riftstrata:crimson",
+        "states": [
+          {
+            "Properties": {
+              "waterlogged": "false",
+              "facing": "south"
+            },
+            "Name": "minecraft:ladder"
+          },
+          {
+            "Properties": {
+              "waterlogged": "false",
+              "facing": "south"
+            },
+            "Name": "minecraft:ladder"
+          },
+          {
+            "Properties": {
+              "waterlogged": "false",
+              "facing": "south"
+            },
+            "Name": "minecraft:ladder"
+          }
+        ]
+      }
+    ],
+    "structures": {
+      "-14,-31": {
+        "References": {
+          "riftstrata:crimson_nest": [
+            -128849018894
+          ]
+        },
+        "starts": {
+          "riftstrata:crimson_nest": {
+            "references": 0,
+            "ChunkZ": -31,
+            "id": "riftstrata:crimson_nest",
+            "Children": [
+              {
+                "BB": [
+                  -224,
+                  -38,
+                  -496,
+                  -194,
+                  74,
+                  -466
+                ],
+                "PosZ": -496,
+                "PosX": -224,
+                "pool_element": {
+                  "location": "riftstrata:world/corruption/nest_deep_1",
+                  "processors": "riftstrata:world/corruption/preserve",
+                  "projection": "rigid",
+                  "element_type": "minecraft:single_pool_element"
+                },
+                "PosY": -38,
+                "rotation": "NONE",
+                "id": "minecraft:jigsaw",
+                "GD": 0,
+                "O": -1,
+                "ground_level_delta": 1,
+                "junctions": []
+              }
+            ],
+            "ChunkX": -14
+          }
+        }
+      },
+      "-26,-28": {
+        "References": {
+          "riftstrata:corruption_rift": [
+            -115964117018
+          ]
+        },
+        "starts": {
+          "riftstrata:corruption_rift": {
+            "references": 0,
+            "ChunkZ": -28,
+            "id": "riftstrata:corruption_rift",
+            "Children": [
+              {
+                "BB": [
+                  -416,
+                  105,
+                  -478,
+                  -392,
+                  132,
+                  -448
+                ],
+                "PosZ": -448,
+                "PosX": -416,
+                "pool_element": {
+                  "location": "riftstrata:world/corruption/rift_1",
+                  "processors": "riftstrata:world/corruption/preserve",
+                  "projection": "rigid",
+                  "element_type": "minecraft:single_pool_element"
+                },
+                "PosY": 105,
+                "rotation": "COUNTERCLOCKWISE_90",
+                "id": "minecraft:jigsaw",
+                "GD": 0,
+                "O": -1,
+                "ground_level_delta": 1,
+                "junctions": []
+              }
+            ],
+            "ChunkX": -26
+          }
+        }
+      },
+      "-25,-29": {
+        "References": {
+          "riftstrata:corruption_rift": [
+            -115964117018
+          ]
+        },
+        "starts": {}
+      },
+      "-13,-30": {
+        "References": {
+          "riftstrata:crimson_nest": [
+            -128849018894
+          ]
+        },
+        "starts": {}
+      }
+    }
+  },
+  "pass": true
+}

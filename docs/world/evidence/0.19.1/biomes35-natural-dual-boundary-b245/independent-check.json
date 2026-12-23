@@ -1,0 +1,109 @@
+{
+  "test": "short existing natural boundary routes, no regenerated terrain or boss action",
+  "prod": "b24535f0ca65caaec3efab5f711bb0225237595ded2ab26d9a2513d015d012b0",
+  "fixture": "4a30542e246d38e3a9f7a918212257097106b321b4b46403b8866ca5b9f87afd",
+  "raw": "8cafada2daaf587e694e22b4d12ad8889f5a31391525d070328a8df87ced815a",
+  "dimensions": [
+    "minecraft:overworld",
+    "minecraft:the_end",
+    "minecraft:the_nether",
+    "riftstrata:far_rift"
+  ],
+  "java_exit": 0,
+  "donor_unchanged": true,
+  "typed_dry_route_and_structures_unchanged": true,
+  "seed": -50119,
+  "force_tickets": 0,
+  "sites": {
+    "corruption": {
+      "actual_axes_transitions": [
+        [
+          [
+            -399,
+            -18,
+            -459
+          ],
+          "riftstrata:corruption",
+          20.0
+        ],
+        [
+          [
+            -393,
+            -18,
+            -459
+          ],
+          "minecraft:forest",
+          20.0
+        ]
+      ],
+      "matched_reverse_Nodes": 12,
+      "actual_node_count": 25,
+      "warm": [
+        "PASS site=corruption hp=20.0 distance=24.0 no_force=true same_return=true"
+      ],
+      "cold_actor": {
+        "pos": [
+          -398.5,
+          -18.0,
+          -458.5
+        ],
+        "hp": 20.0,
+        "at_return": true
+      }
+    },
+    "crimson": {
+      "actual_axes_transitions": [
+        [
+          [
+            -202,
+            20,
+            -476
+          ],
+          "minecraft:sparse_jungle",
+          20.0
+        ],
+        [
+          [
+            -202,
+            18,
+            -476
+          ],
+          "riftstrata:crimson",
+          20.0
+        ],
+        [
+          [
+            -202,
+            15,
+            -476
+          ],
+          "minecraft:sparse_jungle",
+          20.0
+        ],
+        [
+          [
+            -202,
+            11,
+            -476
+          ],
+          "riftstrata:crimson",
+          20.0
+        ]
+      ],
+      "matched_reverse_Nodes": 15,
+      "actual_node_count": 31,
+      "warm": [
+        "PASS site=crimson hp=20.0 distance=30.00000000000007 no_force=true same_return=true"
+      ],
+      "cold_actor": {
+        "pos": [
+          -201.5,
+          20.0,
+          -475.5
+        ],
+        "hp": 20.0,
+        "at_return": true
+      }
+    }
+  }
+}
