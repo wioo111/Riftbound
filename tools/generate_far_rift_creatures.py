@@ -85,11 +85,15 @@ class Rig:
             'crystal_butterfly': (
                 {'root':hurt([-9,0,16],[7,0,-7]),'left':hurt([0,0,-53],[0,0,19]),
                  'right':hurt([0,0,26],[0,0,-22]),'left_tip':hurt([0,0,32],[0,0,-10]),
-                 'right_tip':hurt([0,0,-17],[0,0,9]),'head':hurt([10,0,0],[-4,0,0])},
+                 'right_tip':hurt([0,0,-17],[0,0,9]),'head':hurt([10,0,0],[-4,0,0]),
+                 'left_hind':hurt([0,0,34],[0,0,-17]),'right_hind':hurt([0,0,-40],[0,0,12]),
+                 'left_hind_tip':hurt([0,0,-20],[0,0,8]),'right_hind_tip':hurt([0,0,24],[0,0,-6])},
                 {'root':fall([6,0,12],[16,0,46],[35,0,68]),'root.position':fall([0,-1,0],[0,-.1,0],[0,-.5,0]),
                  'left':fall([0,0,40],[0,0,70],[0,0,83]),'right':fall([0,0,-17],[0,0,-65],[0,0,-81]),
                  'left_tip':fall([0,0,-22],[0,0,-45],[0,0,-58]),'right_tip':fall([0,0,8],[0,0,35],[0,0,48]),
-                 'abdomen':fall([10,0,0],[21,0,0],[33,0,0])}),
+                 'abdomen':fall([10,0,0],[21,0,0],[33,0,0]),
+                 'left_hind':fall([0,0,15],[0,0,38],[0,0,62]),'right_hind':fall([0,0,-9],[0,0,-35],[0,0,-72]),
+                 'left_hind_tip':fall([0,0,-10],[0,0,-19],[0,0,-33]),'right_hind_tip':fall([0,0,8],[0,0,26],[0,0,35])}),
             'rock_shell': (
                 {'carapace':hurt([-7,0,7],[3,0,-2]),'beak.position':hurt([0,0,2],[0,0,.7]),
                  'left_front':hurt([-20,0,0],[8,0,0]),'right_front':hurt([-20,0,0],[8,0,0]),
@@ -206,28 +210,77 @@ def deer():
 
 
 def butterfly():
-    r = Rig('crystal_butterfly',2,1.6)
+    r = Rig('crystal_butterfly',2.4,1.8,256)
     r.bone('root',[0,3,0])
-    r.box('root',[-1,2,-3],[2,2,6],'chitin')
+    r.box('root',[-1,2,-3],[2,2,5],'chitin')
     r.bone('head',[0,3,-3],'root')
-    r.box('head',[-1,2,-5],[2,2,2],'tip')
-    r.bone('abdomen',[0,3,2],'root')
-    r.box('abdomen',[-1,2,2],[2,2,5],'blue')
-    tracks = {'root.position':loop(10,[0,0,0],[0,1,0]), 'abdomen':loop(10,[0,0,0],[9,0,0])}
-    for s,n in [(-1,'left'),(1,'right')]:
-        r.box('head',[s*.7-.35,3,-6],[1,1,2],'vein',[14,0,-s*27],[s*.7,3,-4])
-        r.bone(n,[s,3,0],'root')
-        r.box(n,[min(s,s*8),3,-4],[7,1,6],'crystal',[0,s*20,0])
-        r.box(n,[min(s*4,s*9),3,-1],[5,1,5],'blue',[0,-s*10,0])
-        r.box(n,[min(s*2,s*7),3,2],[5,1,4],'vein',[0,-s*23,0])
-        r.bone(n+'_tip',[s*6,3,-1],n)
-        r.box(n+'_tip',[min(s*6,s*10),3,-4],[4,1,4],'tip',[0,s*22,0])
-        r.box(n+'_tip',[min(s*7,s*10),3,0],[3,1,2],'crystal',[0,-s*18,0])
-        tracks[n] = loop(10,[0,0,s*12],[0,0,s*67],[0,0,-s*49])
-        tracks[n+'_tip'] = loop(10,[0,0,0],[0,0,s*16],[0,0,-s*13])
-    r.clip('fly',10,tracks)
+    r.box('head',[-1,2,-5],[2,2,2],'crystal')
+    r.bone('abdomen',[0,3,1],'root')
+    r.box('abdomen',[-1,2,1],[2,2,6],'blue')
+    r.box('abdomen',[-.5,2,7],[1,1,1],'tip')
+    tracks={'root.position':loop(12,[0,0,0],[0,.65,0]),'abdomen':loop(12,[0,0,0],[5,0,0])}
+    perch={'abdomen':loop(40,[0,0,0],[2,0,0]),'head':loop(40,[0,0,0],[3,0,0])}
+    unfold={}
+    for side,n in [(-1,'left'),(1,'right')]:
+        r.bone(n+'_antenna',[side*.6,4,-4],'head')
+        r.box(n+'_antenna',[side*.6-.5,4,-8],[1,1,4],'vein',[18,side*22,side*14])
+        r.box(n+'_antenna',[side*.6-.5,4,-9],[1,1,1],'tip',[18,side*22,side*14])
+        tracks[n+'_antenna']=loop(12,[0,0,0],[2,0,side*7],[0,0,-side*5])
+        perch[n+'_antenna']=loop(40,[0,0,0],[0,0,side*4])
+        # Fine bent legs are visible in profile; no extra body or joint bulk.
+        for j,z in enumerate([-2,0,2]):
+            r.box('root',[min(side,side*3),1,z],[2,1,1],'joint',[0,0,-side*(27+j*5)],[side,2,z])
+        def wing(bone,x0,y,z,w,h,d,pigment,angle=0):
+            r.box(bone,[min(side*x0,side*(x0+w)),y,z],[w,h,d],pigment,[0,side*angle,0])
+            u,v=r.bones[bone]['cubes'][-1]['uv']
+            for xx in range(2*(w+d)):
+                for yy in range(h+d):
+                    q=(u+xx,v+yy);pix=r.texture.getpixel(q)
+                    if not pix[3]:continue
+                    # Gradient from denser dark root to luminous fractured rim.
+                    glow=max(0,min(1,(x0+xx%max(1,w))/15))
+                    rib=abs(((xx+yy*2)%11)-5)<1
+                    tint=(round(18*glow),round(35*glow),round(39*glow))
+                    alpha=205 if rib else round(116+62*glow)
+                    r.texture.putpixel(q,tuple(min(255,c+t) for c,t in zip(pix[:3],tint))+(alpha,))
+                    if rib and glow>.55:r.glow.putpixel(q,(130,190,245,120))
+        # Four primary independent lobes: large forward, long slender hindwings,
+        # each with separate trailing tip and irregular crystalline facets.
+        r.bone(n,[side,3,-1],'root')
+        wing(n,1,3,-8,8,1,10,'crystal',-14)
+        wing(n,7,3,-9,6,1,8,'blue',-24)
+        r.bone(n+'_tip',[side*9,3,-4],n)
+        wing(n+'_tip',9,3,-8,5,1,6,'tip',-27)
+        wing(n+'_tip',12,3,-6,3,2,2,'vein',-40)
+        wing(n+'_tip',10,3,-10,2,2,2,'crystal',-36)
+        r.bone(n+'_hind',[side,3,2],'root')
+        wing(n+'_hind',1,3,2,6,1,8,'blue',23)
+        wing(n+'_hind',6,3,5,5,1,8,'crystal',30)
+        r.bone(n+'_hind_tip',[side*7,3,7],n+'_hind')
+        wing(n+'_hind_tip',7,3,8,4,1,7,'tip',37)
+        wing(n+'_hind_tip',9,3,12,2,2,4,'vein',45)
+        tracks[n]=loop(12,[0,0,side*7],[0,0,-side*58],[0,0,side*45])
+        tracks[n+'_tip']=loop(12,[0,0,0],[0,0,-side*14],[0,0,side*11])
+        tracks[n+'_hind']={0:[0,0,-side*8],3:[0,0,-side*40],6:[0,0,-side*22],9:[0,0,side*34],12:[0,0,-side*8]}
+        tracks[n+'_hind_tip']=loop(12,[0,0,side*6],[0,0,-side*11],[0,0,side*15])
+        for bone,angle in [(n,82),(n+'_hind',75),(n+'_tip',6),(n+'_hind_tip',9)]:
+            perch[bone]=loop(40,[0,0,side*angle],[0,0,side*(angle-2)])
+            delay=0 if bone==n else 3 if bone==n+'_hind' else 2
+            unfold[bone]={0:[0,0,side*angle],4+delay:[0,0,side*35 if bone==n or bone==n+'_hind' else 0],10:[0,0,side*7 if bone==n else 0],12:[0,0,side*7 if bone==n else 0]}
+    r.clip('fly',12,tracks)
+    r.clip('perch',40,perch)
+    r.clip('unfold',12,unfold,False)
     r.output()
-
+    # Stable alternative translucent wing pigment only; body, highlights, geometry,
+    # and UV layout remain identical. All variants get matching glow resources.
+    for suffix,mix in [('violet',(1.14,.83,1.00)),('teal',(.78,1.18,1.05))]:
+        other=r.texture.copy()
+        for yy in range(r.atlas_size):
+            for xx in range(r.atlas_size):
+                p=other.getpixel((xx,yy))
+                if 0<p[3]<255:other.putpixel((xx,yy),tuple(min(255,round(c*f)) for c,f in zip(p[:3],mix))+(p[3],))
+        other.save(ASSETS/f'textures/entity/crystal_butterfly_{suffix}.png')
+        r.glow.save(ASSETS/f'textures/entity/crystal_butterfly_{suffix}_glowmask.png')
 
 def whale():
     r = Rig('floating_whale',5.4,3.2,256)

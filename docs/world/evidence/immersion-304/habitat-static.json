@@ -1,0 +1,17 @@
+{
+  "data_static_checks": "PASS",
+  "existing_biome_bytes_unchanged": 4,
+  "existing_step9_airstone": true,
+  "existing_step10_empty": true,
+  "new_step10_only_starlit_woods": true,
+  "spawn_definition_byte_equal": true,
+  "native_sorter_codec": "NOT_RUN",
+  "old_cold_reference": {
+    "seed": 12001,
+    "FULL": 121,
+    "saved_butterflies": 13,
+    "with_natural_footings": 12,
+    "source_sha256": "d883a664332c4425f6a0f1c4a9295191d82404aeca923b3e4b2fb9e2f26a5f37"
+  },
+  "new_data_generation": "NOT_RUN"
+}
