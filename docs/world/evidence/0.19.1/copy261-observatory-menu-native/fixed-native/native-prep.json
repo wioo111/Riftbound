@@ -1,0 +1,21 @@
+{
+  "source": "/workspace/scratch/8b668d397669/qa-facility-rest66/run-observatory/FacilityRest66Synthetic",
+  "only_changed": [
+    "level.dat"
+  ],
+  "file_count": 47,
+  "source_sha": "aba1ccb098288c6441658118733bd2d5952a9457d78bbadf338d72063e24452f",
+  "prepared_sha": "180e7bf7db539cc0d7e67151655a921f0aab0a5d6756e7e5698b3bc751acc617",
+  "position": [
+    962.5,
+    76,
+    -1857.5
+  ],
+  "pitch": -32.005383208083494,
+  "starting_gear": "ordinary iron armor, empty main and offhand; controlled UI only",
+  "lens": [
+    962,
+    78,
+    -1856
+  ]
+}

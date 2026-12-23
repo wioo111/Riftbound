@@ -1,0 +1,31 @@
+real Forge client pid 22
+shot /workspace/scratch/8b668d397669/qa-gui-sequence/Full-observatory-copy-ab-20261223/screenshots/starting.png
+shot /workspace/scratch/8b668d397669/qa-gui-sequence/Full-observatory-copy-ab-20261223/screenshots/window-first.png
+shot /workspace/scratch/8b668d397669/qa-gui-sequence/Full-observatory-copy-ab-20261223/screenshots/fixed-observatory-load.png
+shot /workspace/scratch/8b668d397669/qa-gui-sequence/Full-observatory-copy-ab-20261223/screenshots/fixed-proceed.png
+shot /workspace/scratch/8b668d397669/qa-gui-sequence/Full-observatory-copy-ab-20261223/screenshots/fixed-observatory-before.png
+shot /workspace/scratch/8b668d397669/qa-gui-sequence/Full-observatory-copy-ab-20261223/screenshots/fixed-readout-en.png
+shot /workspace/scratch/8b668d397669/qa-gui-sequence/Full-observatory-copy-ab-20261223/screenshots/fixed-pause.png
+shot /workspace/scratch/8b668d397669/qa-gui-sequence/Full-observatory-copy-ab-20261223/screenshots/fixed-readout-en-subtitles.png
+shot /workspace/scratch/8b668d397669/qa-gui-sequence/Full-observatory-copy-ab-20261223/screenshots/fixed-readout-en-moving.png
+shot /workspace/scratch/8b668d397669/qa-gui-sequence/Full-observatory-copy-ab-20261223/screenshots/fixed-readout-en-ambient.png
+shot /workspace/scratch/8b668d397669/qa-gui-sequence/Full-observatory-copy-ab-20261223/screenshots/fixed-en-real-cue.png
+shot /workspace/scratch/8b668d397669/qa-gui-sequence/Full-observatory-copy-ab-20261223/screenshots/fixed-lang-menu.png
+shot /workspace/scratch/8b668d397669/qa-gui-sequence/Full-observatory-copy-ab-20261223/screenshots/fixed-cn-bottom.png
+shot /workspace/scratch/8b668d397669/qa-gui-sequence/Full-observatory-copy-ab-20261223/screenshots/fixed-cn-reload.png
+shot /workspace/scratch/8b668d397669/qa-gui-sequence/Full-observatory-copy-ab-20261223/screenshots/fixed-cn-options.png
+shot /workspace/scratch/8b668d397669/qa-gui-sequence/Full-observatory-copy-ab-20261223/screenshots/fixed-readout-zh.png
+shot /workspace/scratch/8b668d397669/qa-gui-sequence/Full-observatory-copy-ab-20261223/screenshots/fixed-readout-zh-native-ambient.png
+shot /workspace/scratch/8b668d397669/qa-gui-sequence/Full-observatory-copy-ab-20261223/screenshots/fixed-readout-zh-footstep.png
+shot /workspace/scratch/8b668d397669/qa-gui-sequence/Full-observatory-copy-ab-20261223/screenshots/fixed-aim-zh.png
+shot /workspace/scratch/8b668d397669/qa-gui-sequence/Full-observatory-copy-ab-20261223/screenshots/fixed-zh-overlay-cue.png
+shot /workspace/scratch/8b668d397669/qa-gui-sequence/Full-observatory-copy-ab-20261223/screenshots/fixed-aim-up-again.png
+shot /workspace/scratch/8b668d397669/qa-gui-sequence/Full-observatory-copy-ab-20261223/screenshots/fixed-zh-aim-up-readout.png
+shot /workspace/scratch/8b668d397669/qa-gui-sequence/Full-observatory-copy-ab-20261223/screenshots/fixed-zh-real-final.png
+shot /workspace/scratch/8b668d397669/qa-gui-sequence/Full-observatory-copy-ab-20261223/screenshots/fixed-lens-alignment.png
+shot /workspace/scratch/8b668d397669/qa-gui-sequence/Full-observatory-copy-ab-20261223/screenshots/fixed-zh-last.png
+shot /workspace/scratch/8b668d397669/qa-gui-sequence/Full-observatory-copy-ab-20261223/screenshots/fixed-save-menu.png
+shot /workspace/scratch/8b668d397669/qa-gui-sequence/Full-observatory-copy-ab-20261223/screenshots/fixed-saving.png
+shot /workspace/scratch/8b668d397669/qa-gui-sequence/Full-observatory-copy-ab-20261223/screenshots/fixed-title-ready.png
+java exit 0
+isolated Xorg/test client terminated
