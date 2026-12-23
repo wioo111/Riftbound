@@ -1,0 +1,83 @@
+{
+  "night.drowner.reverse": {
+    "subtitle": "subtitles.riftstrata.night.drowner.reverse",
+    "sounds": [
+      {
+        "name": "riftstrata:wild/drowner/reverse",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "night.drowner.swim": {
+    "subtitle": "subtitles.riftstrata.night.drowner.swim",
+    "sounds": [
+      {
+        "name": "riftstrata:wild/drowner/swim",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "night.drowner.shore": {
+    "subtitle": "subtitles.riftstrata.night.drowner.shore",
+    "sounds": [
+      {
+        "name": "riftstrata:wild/drowner/shore",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "night.drowner.enter": {
+    "subtitle": "subtitles.riftstrata.night.drowner.enter",
+    "sounds": [
+      {
+        "name": "riftstrata:wild/drowner/enter",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "night.drowner.leave": {
+    "subtitle": "subtitles.riftstrata.night.drowner.leave",
+    "sounds": [
+      {
+        "name": "riftstrata:wild/drowner/leave",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "night.drowner.alert": {
+    "subtitle": "subtitles.riftstrata.night.drowner.alert",
+    "sounds": [
+      {
+        "name": "riftstrata:wild/drowner/alert",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "night.drowner.action": {
+    "subtitle": "subtitles.riftstrata.night.drowner.action",
+    "sounds": [
+      {
+        "name": "riftstrata:wild/drowner/action",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "night.drowner.hurt": {
+    "subtitle": "subtitles.riftstrata.night.drowner.hurt",
+    "sounds": [
+      {
+        "name": "riftstrata:wild/drowner/hurt",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "night.drowner.death": {
+    "subtitle": "subtitles.riftstrata.night.drowner.death",
+    "sounds": [
+      {
+        "name": "riftstrata:wild/drowner/death",
+        "attenuation_distance": 12
+      }
+    ]
+  }
+}
