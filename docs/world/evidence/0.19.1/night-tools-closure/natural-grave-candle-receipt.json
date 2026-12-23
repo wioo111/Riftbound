@@ -1,0 +1,32 @@
+{
+  "production_jar_sha256": "a0eb564ab5e5f2636f559e4c88e92bb7cf9761ab69c702d05767c543a42cf2e4",
+  "probe_jar_sha256": "b2110531cfd4c0061aa84e08b404ff4e9256c132ab5e3e181b3a50c6bcc24998",
+  "java": "17.0.21.1",
+  "forge": "47.3.0",
+  "seed": 735,
+  "native_structure": "riftstrata:long_night/declining_village",
+  "rotation": "NONE",
+  "gate": [
+    167,
+    59,
+    993
+  ],
+  "checks": 24,
+  "process_exit": 0,
+  "all_dimensions_saved": true,
+  "evidence": {
+    "natural-grave-candle.log": {
+      "size": 32782,
+      "sha256": "949bb6847c7409c7b8aee24d4eb786bbf6b854ec3a4c113091899ba6468be755"
+    },
+    "NightGateQA-source.java.txt": {
+      "size": 10993,
+      "sha256": "041bd57feecd07ca37d591e3eeeec8ede46d8272b9dc243e2aa5705d75d10b6b"
+    },
+    "natural-grave-candle-runner.py.txt": {
+      "size": 2112,
+      "sha256": "65681373dd303c23bc0666aa96f5383dab3bd616c7a5e8d5103e4d2a73feb7e4"
+    }
+  },
+  "scope": "Native dedicated Forge. Naturally generated StructureStart and marker. Two controlled detached native ServerPlayer identities, real gameMode.useItemOn, controlled marker and gate restoration and artificial candle platform. Actual Wraith AI flee and positive navigation difference 0.935707115520584 blocks. Actual extinguish, cooldown and timed expiry. No graphical or human two-player claim."
+}

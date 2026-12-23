@@ -17,10 +17,11 @@
 - [#286](https://github.com/wioo111/Riftstrata/issues/286)：既有C3/C5锻造、铁砧、砂轮主流程；正式0.19.1原生追加25项及真实客户端30样本精确15%空中转向。
 - [#287](https://github.com/wioo111/Riftstrata/issues/287)：十药、九特殊交互在既有C5实测基础上补齐正式0.19.1全变体、效果、旧药、失败及重载。
 - [#288](https://github.com/wioo111/Riftstrata/issues/288)：永久失效地图修复 c923b142 合入；两个真实天然入口旧图 id2→新图 id3、同副本替代目标不漂移、原版两玩家复制拾取、锁定/满包/最大缩放拒绝，五处天然考古刷取、半刷破坏与冷重启、20,480 次实际战利品表调用均有证据。[完整实测](crafts/evidence/0.19.1/cartography-archaeology-native/RESULTS.md)。
+- [#277](https://github.com/wioo111/Riftstrata/issues/277)：七法器真实正负对照；骨笛危险提示生产修复 2f1eea55、双角色 23 项；天然衰败村墓门与真实虚灵蜡烛驱散 24 项，本地完成。保留最终统一包回归。[证据](world/evidence/0.19.1/night-tools-closure/INTEGRATION.md)。
 
-[补验日志、截图散列](crafts/evidence/0.19.1/closure-supplement/sha256.json)，[当前包真实GUI说明](crafts/evidence/0.19.1/supplement-journal/summary.json)。血肉墙真实冷重启带伤UUID保留已通过，但多种子和客户端完整战斗仍待补；#277 还缺望远镜多角色及其他正例。
+[补验日志、截图散列](crafts/evidence/0.19.1/closure-supplement/sha256.json)，[当前包真实GUI说明](crafts/evidence/0.19.1/supplement-journal/summary.json)。血肉墙真实冷重启带伤UUID保留已通过，但多种子和客户端完整战斗仍待补。
 
-## 现有未完成验收 / 开发工单（47）
+## 现有未完成验收 / 开发工单（46）
 
 逐项以原正文为验收合同。此表是仍须继续完成的工作。原 #283 完成结项，#19–21 的未验收要求归并入 #36/#35/#33。
 
@@ -67,7 +68,6 @@
 | [#273](https://github.com/wioo111/Riftstrata/issues/273) | [P0] 长夜无归 B｜失落村庄 · 三类村庄变体与探索路线 | 地图到村、墓室退出、昼夜居民重载。 |
 | [#274](https://github.com/wioo111/Riftstrata/issues/274) | [P0] 长夜无归 C｜血月重构 · 入夜预兆、围村、野猎与黎明 | 黎明残色残音客户端。 |
 | [#275](https://github.com/wioo111/Riftstrata/issues/275) | [P0] 长夜无归 D｜荒野异种 · 八种生物与原版反制 | 其余五种普通tick自然正例、逐种反制近景。 |
-| [#277](https://github.com/wioo111/Riftstrata/issues/277) | [P1] 长夜无归 F｜诡异法器 · 七种原版场景交互 | 各负分支多人重复。 |
 | [#278](https://github.com/wioo111/Riftstrata/issues/278) | [P1] 长夜无归 G｜村民、村钟、铁傀儡与制图交易 | 流浪商人、多人、次日。 |
 | [#279](https://github.com/wioo111/Riftstrata/issues/279) | [P0] 长夜无归 H｜环境与声音 · 寻路反馈、血月与村庄异响 | 实屏字幕低设置、听辨、性能。 |
 | [#280](https://github.com/wioo111/Riftstrata/issues/280) | 百工奇术 00｜开发总控 · 117 条配方、47 项交互与统一交付 | 百工奇术总控：所有子任务下述未验事项与统一完整验收。 |

@@ -1,0 +1,120 @@
+package privateqa.nightgate;
+import java.util.*;
+import com.mojang.authlib.GameProfile;
+import net.minecraft.commands.Commands;
+import net.minecraft.core.*;
+import net.minecraft.network.*;
+import net.minecraft.network.chat.*;
+import net.minecraft.network.protocol.*;
+import net.minecraft.server.level.*;
+import net.minecraft.server.network.ServerGamePacketListenerImpl;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.*;
+import net.minecraft.world.entity.monster.Monster;
+import net.minecraft.world.item.*;
+import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.block.*;
+import net.minecraft.world.phys.*;
+import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.event.*;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.util.ObfuscationReflectionHelper;
+import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraft.resources.ResourceLocation;
+import dev.riftstrata.world.longnight.NightImplements;
+import dev.riftstrata.world.longnight.LongNightVillages;
+@Mod("nightgateqa") public class NightGateQA {
+ static ServerLevel w; static Actor a,b;static BlockPos door,pad,candle;static Item key;static long begin,litAt;static int checks,phase;static boolean active;
+ static Mob spirit;static double initialDist;static net.minecraft.world.level.block.state.BlockState marker;
+ static class Actor extends ServerPlayer{
+  final List<String> messages=new ArrayList<>();
+  Actor(String n){super(w.getServer(),w,new GameProfile(UUID.randomUUID(),n));connection=new ServerGamePacketListenerImpl(w.getServer(),new Connection(PacketFlow.SERVERBOUND),this){@Override public void send(Packet<?> p){}@Override public void send(Packet<?> p,PacketSendListener s){}@Override public boolean isAcceptingMessages(){return true;}};gameMode.changeGameModeForPlayer(GameType.SURVIVAL);ObfuscationReflectionHelper.setPrivateValue(ServerPlayer.class,this,0,"f_8921_");}
+  @Override public void displayClientMessage(Component c,boolean overlay){if(messages!=null)messages.add(c.getContents() instanceof net.minecraft.network.chat.contents.TranslatableContents t?t.getKey():c.getString());}
+  @Override public boolean isInvulnerableTo(DamageSource s){return false;}
+ }
+ public NightGateQA(){MinecraftForge.EVENT_BUS.register(this);}
+ static void ck(boolean v,String text){if(!v)throw new AssertionError(text);System.out.println("NIGHTGATE_ASSERT "+(++checks)+" "+text);}
+ static void pos(Actor p,BlockPos at){p.moveTo(at.getX()+.5,at.getY(),at.getZ()+.5,0,0);p.setOnGround(true);p.setDeltaMovement(Vec3.ZERO);}
+ static void equip(Actor p,Item item){p.getInventory().setItem(0,item==null?ItemStack.EMPTY:new ItemStack(item,1));p.getInventory().selected=0;}
+ static void click(Actor p,BlockPos q){p.messages.clear();var result=p.gameMode.useItemOn(p,w,p.getMainHandItem(),InteractionHand.MAIN_HAND,new BlockHitResult(Vec3.atCenterOf(q),Direction.UP,q,false));System.out.println("NIGHTGATE_BLOCK "+p.getScoreboardName()+" "+q+" "+result+" "+p.messages+" held="+p.getMainHandItem());}
+ static boolean msg(Actor p,String k){return p.messages.contains("riftstrata.nighttool."+k);}
+ static boolean isOpen(){return w.getBlockState(door).getValue(DoorBlock.OPEN)&&w.getBlockState(door.above()).getValue(DoorBlock.OPEN);}
+ static void close(){((DoorBlock)w.getBlockState(door).getBlock()).setOpen(a,w,w.getBlockState(door),door,false);}
+ static void spawnSpirit(){var mob=ForgeRegistries.ENTITY_TYPES.getValue(new ResourceLocation("riftstrata","wraith")).create(w);spirit=(Mob)mob;spirit.moveTo(candle.getX()+2.5,candle.getY(),candle.getZ()+.5,0,0);spirit.setPersistenceRequired();w.addFreshEntity(spirit);spirit.setTarget(a);initialDist=spirit.position().distanceTo(Vec3.atCenterOf(candle));}
+ static int flee()throws Exception{var f=spirit.getClass().getDeclaredField("fleeTicks");f.setAccessible(true);return f.getInt(spirit);}
+ static void setup() throws Exception{
+  var selected=LongNightVillages.siteAt(w,door);
+  if(selected.isEmpty()){
+   // Test-only bounded lookup of real already-generated local structures; no artificial place or production scan.
+   var reg=w.registryAccess().registryOrThrow(net.minecraft.core.registries.Registries.STRUCTURE);
+   for(int cx=door.getX()/16-1;cx<=door.getX()/16+1&&selected.isEmpty();cx++)for(int cz=door.getZ()/16-2;cz<=door.getZ()/16+1&&selected.isEmpty();cz++){
+    var ch=w.getChunkSource().getChunkNow(cx,cz);if(ch==null)continue;
+    for(var id:List.of(LongNightVillages.DECLINING,LongNightVillages.LOST,LongNightVillages.CURSED)){
+     var type=reg.get(id);if(type==null)continue;
+     var start=ch.getStartForStructure(type);
+     if(start!=null&&start.isValid()&&start.getPieces().size()==1&&start.getPieces().get(0) instanceof net.minecraft.world.level.levelgen.structure.PoolElementStructurePiece piece){
+      var candidate=new LongNightVillages.Site(id,piece).anchor(LongNightVillages.GRAVE_GATE);var actual=LongNightVillages.siteAt(w,candidate);
+      if(actual.isPresent()){selected=actual;door=candidate;break;}
+     }
+    }
+   }
+  }
+  if(selected.isEmpty())throw new AssertionError("cannot verify actual natural village StructureStart "+door);
+  var site=selected.get();ck(door.equals(site.anchor(LongNightVillages.GRAVE_GATE)),"native naturally generated marked gate "+site.id()+" rotation="+site.piece().getRotation());
+  ck(w.getBlockState(door).is(Blocks.IRON_DOOR)&&w.getBlockState(door.above()).is(Blocks.IRON_DOOR)&&!isOpen(),"closed actual gate both halves");
+  marker=w.getBlockState(door.below());ck(marker.is(Blocks.CHISELED_STONE_BRICKS),"actual engraved marker below gate");
+  a=new Actor("Grave-QA-A");b=new Actor("Grave-QA-B");key=ForgeRegistries.ITEMS.getValue(new ResourceLocation("riftstrata","grave_key"));
+  pos(a,door.east());pos(b,door.west());equip(a,key);equip(b,key);
+  click(a,door);ck(msg(a,"door_open")&&isOpen()&&a.getMainHandItem().getCount()==1,"actual lower grave door opened by A, key preserved");
+  click(b,door.above());ck(msg(b,"door_plain")&&isOpen()&&b.getMainHandItem().getCount()==1,"second actor repeated open gate cannot re-open or consume");
+  close();ck(!isOpen(),"controlled native door close, independent upper-half test");
+  click(a,door);ck(!isOpen()&&!msg(a,"door_open"),"A exact active replay cooldown cannot reopen");
+  click(b,door.above());ck(msg(b,"door_open")&&isOpen()&&b.getMainHandItem().getCount()==1,"B independent upper-half native positive, key preserved");
+  // Native world remains intact except controlled reset of this isolated copy's gate.
+  close();begin=w.getGameTime();phase=1;active=true;
+ }
+ @SubscribeEvent public void reg(RegisterCommandsEvent e){e.getDispatcher().register(Commands.literal("nightgateqa").requires(s->s.hasPermission(4)).executes(c->{try{w=c.getSource().getLevel();door=BlockPos.containing(c.getSource().getPosition());ck(w.getServer().getWorldPath(net.minecraft.world.level.storage.LevelResource.ROOT).normalize().getFileName().toString().contains("NightGateSynthetic"),"isolated seed735 native world");ck(w.getSeed()==735,"exact seed from historical natural gate evidence");setup();}catch(Throwable t){System.out.println("NIGHTGATE_FAIL start");t.printStackTrace();}return 1;}));}
+ @SubscribeEvent public void tick(TickEvent.LevelTickEvent e){
+ if(!active||e.phase!=TickEvent.Phase.END||e.level!=w)return;
+ try{
+ // detached controlled actors receive actual server ticks, same lifecycle without external accounts
+ a.tickCount++;b.tickCount++;a.doTick();b.doTick();long age=w.getGameTime()-begin;
+ if(phase==1&&age>=35){
+   pos(a,door.east(8));click(a,door);ck(!isOpen()&&!msg(a,"door_open"),"real too-far gate rejected");
+   pos(a,door.east());w.setBlockAndUpdate(door.below(),Blocks.STONE.defaultBlockState());click(a,door);ck(!isOpen()&&msg(a,"door_plain")&&a.getMainHandItem().getCount()==1,"controlled missing engraved marker rejects without key cost");w.setBlockAndUpdate(door.below(),marker);
+   click(a,door);ck(isOpen()&&msg(a,"door_open"),"restored marker actual native gate works again");
+   // Isolated controlled pad far above terrain; no native village fabric modified.
+   pad=new BlockPos(door.getX(),200,door.getZ());
+   for(int x=-7;x<=7;x++)for(int z=-7;z<=7;z++){w.setBlockAndUpdate(pad.offset(x,-1,z),Blocks.STONE.defaultBlockState());for(int y=0;y<3;y++)w.setBlockAndUpdate(pad.offset(x,y,z),Blocks.AIR.defaultBlockState());}
+   candle=pad;w.setBlockAndUpdate(candle,Blocks.CANDLE.defaultBlockState());pos(a,candle.west(2));pos(b,candle.west(3));spawnSpirit();
+   ck(!NightImplements.hasNormalWardNearby(w,candle)&&flee()==0,"actual unlit native candle negative baseline");
+   w.setDayTime(13000L+Math.max(0L,Math.floorDiv(w.getDayTime(),24000L))*24000L);phase=2;begin=w.getGameTime();return;
+ }
+ if(phase==2&&age>=12){
+   ck(flee()==0&&!NightImplements.hasNormalWardNearby(w,candle),"unlit native candle after actual ticks does not repel");
+   equip(a,Items.FLINT_AND_STEEL);click(a,candle);ck(w.getBlockState(candle).getValue(AbstractCandleBlock.LIT),"actual native flint lights real candle");
+   litAt=w.getGameTime();phase=3;begin=litAt;return;
+ }
+ if(phase==3&&age>=20){
+   ck(NightImplements.hasNormalWardNearby(w,candle)&&flee()>0,"actual active candle enters production wraith retreat (fleeTicks="+flee()+")");
+   ck(spirit.position().distanceTo(Vec3.atCenterOf(candle))>initialDist+.15,"actual navigation increases spirit distance by "+(spirit.position().distanceTo(Vec3.atCenterOf(candle))-initialDist));
+   equip(a,null);click(a,candle);ck(!w.getBlockState(candle).getValue(AbstractCandleBlock.LIT)&&!NightImplements.hasNormalWardNearby(w,candle),"actual empty-hand extinguish immediately stops effective ward");
+   spirit.discard();spawnSpirit();
+   phase=4;begin=w.getGameTime();return;
+ }
+ if(phase==4&&age>=50){
+   ck(flee()==0&&!NightImplements.hasNormalWardNearby(w,candle),"fresh real spirit no ongoing retreat after extinguish");
+   spirit.discard();
+   phase=5;
+ }
+ if(phase==5&&w.getGameTime()-litAt>=301){
+   equip(a,Items.FLINT_AND_STEEL);click(a,candle);ck(NightImplements.hasNormalWardNearby(w,candle),"native later relight after 300 ticks renews ward");
+   spawnSpirit();phase=6;begin=w.getGameTime();return;
+ }
+ if(phase==6&&age>=20){ck(flee()>0,"renewed actual ward triggers fresh spirit");spirit.discard();phase=7;}
+ if(phase==7&&age>=105){ck(w.getBlockState(candle).getValue(AbstractCandleBlock.LIT)&&!NightImplements.hasNormalWardNearby(w,candle),"lit candle has lost timed special ward after 100 actual game ticks");spawnSpirit();phase=8;begin=w.getGameTime();return;}
+ if(phase==8&&age>=30){ck(flee()==0&&!NightImplements.hasNormalWardNearby(w,candle),"fresh actual spirit after expiry not repelled by mere light");spirit.discard();active=false;System.out.println("NIGHTGATE_PASS total="+checks);}
+ }catch(Throwable t){active=false;System.out.println("NIGHTGATE_FAIL phase="+phase);t.printStackTrace();}}
+}
