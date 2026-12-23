@@ -1,0 +1,320 @@
+2026-12-23 06:09:14,488 main WARN Advanced terminal features are not available in this environment
+[06:09:14] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeserver, --fml.forgeVersion, 47.3.0, --fml.mcVersion, 1.20.1, --fml.forgeGroup, net.minecraftforge, --fml.mcpVersion, 20230612.114412, nogui]
+[06:09:14] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher 10.0.9+10.0.9+main.dcd20f30 starting: java version 17.0.21.1 by Eclipse Adoptium; OS Linux arch amd64 version 6.18.64
+[06:09:14] [main/WARN] [ne.mi.fm.lo.FMLConfig/CORE]: Configuration file /tmp/rift260-natural-loot-audit/r98d/loot-native-98d/config/fml.toml is not correct. Correcting
+[06:09:14] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowHeight] was corrected from null to 480
+[06:09:14] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowControl] was corrected from null to true
+[06:09:14] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowFBScale] was corrected from null to 1
+[06:09:14] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowProvider] was corrected from null to fmlearlywindow
+[06:09:14] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowWidth] was corrected from null to 854
+[06:09:14] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowMaximized] was corrected from null to false
+[06:09:14] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [defaultConfigPath] was corrected from null to defaultconfigs
+[06:09:14] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [disableOptimizedDFU] was corrected from null to true
+[06:09:14] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowSkipGLVersions] was corrected from null to []
+[06:09:14] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [maxThreads] was corrected from null to -1
+[06:09:14] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowSquir] was corrected from null to false
+[06:09:14] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowShowCPU] was corrected from null to false
+[06:09:14] [main/INFO] [ne.mi.fm.lo.ImmediateWindowHandler/]: ImmediateWindowProvider not loading because launch target is forgeserver
+[06:09:14] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.5 Source=union:/tmp/rift260-natural-loot-audit/r98d/loot-native-98d/libraries/org/spongepowered/mixin/0.8.5/mixin-0.8.5.jar%2365!/ Service=ModLauncher Env=SERVER
+[06:09:15] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /tmp/rift260-natural-loot-audit/r98d/loot-native-98d/libraries/net/minecraftforge/fmlcore/1.20.1-47.3.0/fmlcore-1.20.1-47.3.0.jar is missing mods.toml file
+[06:09:15] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /tmp/rift260-natural-loot-audit/r98d/loot-native-98d/libraries/net/minecraftforge/javafmllanguage/1.20.1-47.3.0/javafmllanguage-1.20.1-47.3.0.jar is missing mods.toml file
+[06:09:15] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /tmp/rift260-natural-loot-audit/r98d/loot-native-98d/libraries/net/minecraftforge/lowcodelanguage/1.20.1-47.3.0/lowcodelanguage-1.20.1-47.3.0.jar is missing mods.toml file
+[06:09:15] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /tmp/rift260-natural-loot-audit/r98d/loot-native-98d/libraries/net/minecraftforge/mclanguage/1.20.1-47.3.0/mclanguage-1.20.1-47.3.0.jar is missing mods.toml file
+[06:09:15] [main/INFO] [ne.mi.fm.lo.mo.JarInJarDependencyLocator/]: Found 2 dependencies adding them to mods collection
+[06:09:17] [main/INFO] [mixin/]: Compatibility level set to JAVA_17
+[06:09:17] [main/INFO] [cp.mo.mo.LaunchServiceHandler/MODLAUNCHER]: Launching target 'forgeserver' with arguments [nogui]
+[06:09:26] [modloading-worker-0/INFO] [ne.mi.co.ForgeMod/FORGEMOD]: Forge mod loading, version 47.3.0, for MC 1.20.1 with MCP 20230612.114412
+[06:09:26] [modloading-worker-0/INFO] [ne.mi.co.MinecraftForge/FORGE]: MinecraftForge v47.3.0 Initialized
+[06:09:28] [Forge Version Check/INFO] [ne.mi.fm.VersionChecker/]: Global Forge version check system disabled, no further processing.
+[06:09:31] [main/INFO] [mojang/YggdrasilAuthenticationService]: Environment: authHost='https://authserver.mojang.com', accountsHost='https://api.mojang.com', sessionHost='https://sessionserver.mojang.com', servicesHost='https://api.minecraftservices.com', name='PROD'
+[06:09:31] [main/WARN] [ne.mi.co.ForgeHooks/WP]: The following mods have version differences that were not resolved:
+riftwild275qa (version 0.0.2 -> MISSING)
+Things may not work well.
+[06:09:31] [Yggdrasil Key Fetcher/ERROR] [mojang/YggdrasilServicesKeyInfo]: Failed to request yggdrasil public key
+com.mojang.authlib.exceptions.AuthenticationUnavailableException: Cannot contact authentication server
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:119) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:91) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilServicesKeyInfo.fetch(YggdrasilServicesKeyInfo.java:94) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilServicesKeyInfo.lambda$get$1(YggdrasilServicesKeyInfo.java:81) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:539) ~[?:?] {}
+	at java.util.concurrent.FutureTask.runAndReset(FutureTask.java:305) ~[?:?] {}
+	at java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:305) ~[?:?] {}
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136) ~[?:?] {}
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635) ~[?:?] {}
+	at java.lang.Thread.run(Thread.java:840) ~[?:?] {}
+Caused by: java.net.UnknownHostException: api.minecraftservices.com
+	at sun.nio.ch.NioSocketImpl.connect(NioSocketImpl.java:572) ~[?:?] {}
+	at java.net.SocksSocketImpl.connect(SocksSocketImpl.java:351) ~[?:?] {}
+	at java.net.Socket.connect(Socket.java:633) ~[?:?] {}
+	at sun.security.ssl.SSLSocketImpl.connect(SSLSocketImpl.java:304) ~[?:?] {}
+	at sun.net.NetworkClient.doConnect(NetworkClient.java:178) ~[?:?] {}
+	at sun.net.www.http.HttpClient.openServer(HttpClient.java:541) ~[?:?] {}
+	at sun.net.www.http.HttpClient.openServer(HttpClient.java:646) ~[?:?] {}
+	at sun.net.www.protocol.https.HttpsClient.<init>(HttpsClient.java:267) ~[?:?] {}
+	at sun.net.www.protocol.https.HttpsClient.New(HttpsClient.java:381) ~[?:?] {}
+	at sun.net.www.protocol.https.AbstractDelegateHttpsURLConnection.getNewHttpClient(AbstractDelegateHttpsURLConnection.java:196) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.plainConnect0(HttpURLConnection.java:1310) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.plainConnect(HttpURLConnection.java:1151) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.connect(HttpURLConnection.java:1080) ~[?:?] {}
+	at sun.net.www.protocol.https.AbstractDelegateHttpsURLConnection.connect(AbstractDelegateHttpsURLConnection.java:181) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.getInputStream0(HttpURLConnection.java:1719) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.getInputStream(HttpURLConnection.java:1644) ~[?:?] {}
+	at sun.net.www.protocol.https.HttpsURLConnectionImpl.getInputStream(HttpsURLConnectionImpl.java:224) ~[?:?] {}
+	at com.mojang.authlib.HttpAuthenticationService.performGetRequest(HttpAuthenticationService.java:140) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:96) ~[authlib-4.0.43.jar%2375!/:?] {}
+	... 9 more
+[06:09:32] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/tmp/rift260-natural-loot-audit/r98d/loot-native-98d/libraries/net/minecraft/server/1.20.1-20230612.114412/server-1.20.1-20230612.114412-srg.jar%23105!/assets/.mcassetsroot' uses unexpected schema
+[06:09:32] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/tmp/rift260-natural-loot-audit/r98d/loot-native-98d/libraries/net/minecraft/server/1.20.1-20230612.114412/server-1.20.1-20230612.114412-srg.jar%23105!/data/.mcassetsroot' uses unexpected schema
+[06:09:32] [main/WARN] [minecraft/Pack]: Missing metadata in pack mod:fourcache260qa
+[06:09:32] [main/WARN] [minecraft/MinecraftServer]: Missing data pack mod:fourcache260qa
+[06:09:35] [main/INFO] [minecraft/RecipeManager]: Loaded 7 recipes
+[06:09:36] [main/INFO] [minecraft/AdvancementList]: Loaded 1421 advancements
+[06:09:36] [Server thread/INFO] [minecraft/DedicatedServer]: Starting minecraft server version 1.20.1
+[06:09:36] [Server thread/INFO] [minecraft/DedicatedServer]: Loading properties
+[06:09:36] [Server thread/INFO] [minecraft/DedicatedServer]: Default game type: SURVIVAL
+[06:09:36] [Server thread/INFO] [minecraft/MinecraftServer]: Generating keypair
+[06:09:37] [Server thread/INFO] [minecraft/DedicatedServer]: Starting Minecraft server on 127.0.0.1:25732
+[06:09:37] [Server thread/INFO] [minecraft/ServerConnectionListener]: Using epoll channel type
+[06:09:37] [Server thread/WARN] [io.ne.ut.in.MacAddressUtil/]: Failed to find a usable hardware address from the network interfaces; using random bytes: 16:44:6c:e5:cd:d2:18:8b
+[06:09:38] [Server thread/INFO] [de.ri.wo.LocalUndergroundBiomes/]: Riftstrata local underground biome scope attached to vanilla Overworld
+[06:09:38] [Server thread/INFO] [minecraft/DedicatedServer]: Preparing level "FourCache260Synthetic"
+[06:09:48] [Server thread/INFO] [minecraft/MinecraftServer]: Preparing start region for dimension minecraft:overworld
+[06:10:07] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[06:10:07] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[06:10:07] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[06:10:07] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[06:10:07] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[06:10:07] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[06:10:07] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[06:10:07] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[06:10:07] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[06:10:07] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[06:10:07] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[06:10:07] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[06:10:07] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[06:10:07] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[06:10:07] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[06:10:07] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[06:10:07] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[06:10:07] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[06:10:07] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[06:10:07] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[06:10:07] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[06:10:07] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[06:10:07] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[06:10:07] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[06:10:07] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[06:10:07] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[06:10:07] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[06:10:07] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[06:10:07] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[06:10:07] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[06:10:07] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[06:10:07] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[06:10:07] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[06:10:07] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[06:10:07] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[06:10:07] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[06:10:07] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[06:10:07] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[06:10:08] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[06:10:08] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[06:10:09] [Server thread/INFO] [minecraft/LoggerChunkProgressListener]: Time elapsed: 20211 ms
+[06:10:09] [Server thread/INFO] [minecraft/DedicatedServer]: Done (31.384s)! For help, type "help"
+[06:10:09] [LanServerPinger #1/WARN] [minecraft/LanServerPinger]: LanServerPinger: Network is unreachable
+[06:10:09] [Server thread/INFO] [ne.mi.se.pe.PermissionAPI/]: Successfully initialized permission handler forge:default_handler
+[06:10:09] [Server thread/INFO] [minecraft/PlayerList]: FourCache260[embedded] logged in with entity id 36 at (-2049.5, 94.0, -4553.5)
+[06:10:09] [Server thread/INFO] [minecraft/MinecraftServer]: FourCache260 joined the game
+FOURCACHE260_START private exact 735 natural settlement, ordinary gear, no terrain edits no force no loot overrides
+[06:10:09] [Server thread/INFO] [minecraft/MinecraftServer]: FourCache260 has made the advancement [Suit Up]
+[06:10:11] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 2025ms or 40 ticks behind
+FOURCACHE260_STEP hunter goal=BlockPos{x=-2050, y=94, z=-4554} actual=(-2049.5, 94.0, -4553.5) direction=1 hp=20.0
+FOURCACHE260_STEP hunter goal=BlockPos{x=-2049, y=94, z=-4554} actual=(-2048.5, 94.0, -4553.5) direction=1 hp=20.0
+FOURCACHE260_STEP hunter goal=BlockPos{x=-2048, y=94, z=-4554} actual=(-2047.5, 94.0, -4553.5) direction=1 hp=20.0
+FOURCACHE260_STEP hunter goal=BlockPos{x=-2047, y=94, z=-4554} actual=(-2046.5, 94.0, -4553.5) direction=1 hp=20.0
+FOURCACHE260_STEP hunter goal=BlockPos{x=-2046, y=94, z=-4554} actual=(-2045.5, 94.0, -4553.5) direction=1 hp=20.0
+FOURCACHE260_STEP hunter goal=BlockPos{x=-2045, y=94, z=-4554} actual=(-2044.5, 94.0, -4553.5) direction=1 hp=20.0
+FOURCACHE260_STEP hunter goal=BlockPos{x=-2045, y=94, z=-4555} actual=(-2044.5, 94.0, -4554.5) direction=1 hp=20.0
+FOURCACHE260_STEP hunter goal=BlockPos{x=-2044, y=94, z=-4555} actual=(-2043.5, 94.0, -4554.5) direction=1 hp=20.0
+FOURCACHE260_LOOT hunter pos=BlockPos{x=-2043, y=94, z=-4555} table=riftstrata:chests/wilderness/hunter nativeItems=[{Count:1b,id:"minecraft:string"}, {Count:1b,id:"riftstrata:hunter_finger"}, {Count:1b,id:"minecraft:string"}, {Count:1b,id:"riftstrata:raw_venison"}, {Count:1b,id:"minecraft:string"}, {Count:1b,id:"minecraft:string"}, {Count:1b,id:"riftstrata:pale_hunter_bow",tag:{Damage:0}}, {Count:1b,id:"minecraft:string"}, {Count:1b,id:"minecraft:string"}, {Count:1b,id:"riftstrata:raw_venison"}] desired=pale_hunter_bow found=true originalOpenOnce=true
+FOURCACHE260_STEP hunter goal=BlockPos{x=-2045, y=94, z=-4555} actual=(-2044.5, 94.0, -4554.5) direction=-1 hp=20.0
+FOURCACHE260_STEP hunter goal=BlockPos{x=-2045, y=94, z=-4554} actual=(-2044.5, 94.0, -4553.5) direction=-1 hp=20.0
+FOURCACHE260_STEP hunter goal=BlockPos{x=-2046, y=94, z=-4554} actual=(-2045.5, 94.0, -4553.5) direction=-1 hp=20.0
+FOURCACHE260_STEP hunter goal=BlockPos{x=-2047, y=94, z=-4554} actual=(-2046.5, 94.0, -4553.5) direction=-1 hp=20.0
+FOURCACHE260_STEP hunter goal=BlockPos{x=-2048, y=94, z=-4554} actual=(-2047.5, 94.0, -4553.5) direction=-1 hp=20.0
+FOURCACHE260_STEP hunter goal=BlockPos{x=-2049, y=94, z=-4554} actual=(-2048.5, 94.0, -4553.5) direction=-1 hp=20.0
+FOURCACHE260_STEP hunter goal=BlockPos{x=-2050, y=94, z=-4554} actual=(-2049.5, 94.0, -4553.5) direction=-1 hp=20.0
+FOURCACHE260_STEP tower goal=BlockPos{x=-2050, y=94, z=-4554} actual=(-2049.5, 94.0, -4553.5) direction=1 hp=20.0
+FOURCACHE260_STEP tower goal=BlockPos{x=-2049, y=94, z=-4554} actual=(-2048.5, 94.0, -4553.5) direction=1 hp=20.0
+FOURCACHE260_STEP tower goal=BlockPos{x=-2048, y=94, z=-4554} actual=(-2047.5, 94.0, -4553.5) direction=1 hp=20.0
+FOURCACHE260_STEP tower goal=BlockPos{x=-2047, y=94, z=-4554} actual=(-2046.5, 94.0, -4553.5) direction=1 hp=20.0
+FOURCACHE260_STEP tower goal=BlockPos{x=-2046, y=94, z=-4554} actual=(-2045.5, 94.0, -4553.5) direction=1 hp=20.0
+FOURCACHE260_STEP tower goal=BlockPos{x=-2045, y=94, z=-4554} actual=(-2044.5, 94.0, -4553.5) direction=1 hp=20.0
+FOURCACHE260_STEP tower goal=BlockPos{x=-2045, y=94, z=-4553} actual=(-2044.5, 94.0, -4552.5) direction=1 hp=20.0
+FOURCACHE260_STEP tower goal=BlockPos{x=-2044, y=94, z=-4553} actual=(-2043.5, 94.0, -4552.5) direction=1 hp=20.0
+FOURCACHE260_STEP tower goal=BlockPos{x=-2043, y=94, z=-4553} actual=(-2042.5, 94.0, -4552.5) direction=1 hp=20.0
+FOURCACHE260_STEP tower goal=BlockPos{x=-2042, y=94, z=-4553} actual=(-2041.5, 94.0, -4552.5) direction=1 hp=18.62
+FOURCACHE260_STEP tower goal=BlockPos{x=-2041, y=94, z=-4553} actual=(-2040.5, 94.0, -4552.5) direction=1 hp=20.0
+FOURCACHE260_STEP tower goal=BlockPos{x=-2040, y=94, z=-4553} actual=(-2039.5, 94.0, -4552.5) direction=1 hp=20.0
+FOURCACHE260_STEP tower goal=BlockPos{x=-2040, y=94, z=-4554} actual=(-2039.5, 94.0, -4553.5) direction=1 hp=19.12
+FOURCACHE260_STEP tower goal=BlockPos{x=-2039, y=94, z=-4554} actual=(-2038.5, 94.0, -4553.5) direction=1 hp=19.786669
+FOURCACHE260_STEP tower goal=BlockPos{x=-2038, y=94, z=-4554} actual=(-2037.5, 94.0, -4553.5) direction=1 hp=19.953335
+FOURCACHE260_STEP tower goal=BlockPos{x=-2038, y=95, z=-4554} actual=(-2037.5, 95.0, -4553.5) direction=1 hp=20.0
+FOURCACHE260_STEP tower goal=BlockPos{x=-2038, y=96, z=-4554} actual=(-2037.5, 96.0, -4553.5) direction=1 hp=18.786667
+FOURCACHE260_STEP tower goal=BlockPos{x=-2038, y=97, z=-4554} actual=(-2037.5, 97.0, -4553.5) direction=1 hp=18.953333
+FOURCACHE260_STEP tower goal=BlockPos{x=-2038, y=98, z=-4554} actual=(-2037.5, 98.0, -4553.5) direction=1 hp=18.953333
+FOURCACHE260_STEP tower goal=BlockPos{x=-2038, y=99, z=-4554} actual=(-2037.5, 99.0, -4553.5) direction=1 hp=18.953333
+FOURCACHE260_STEP tower goal=BlockPos{x=-2038, y=100, z=-4554} actual=(-2037.5, 100.0, -4553.5) direction=1 hp=18.953333
+FOURCACHE260_STEP tower goal=BlockPos{x=-2038, y=100, z=-4553} actual=(-2037.5, 100.0, -4552.5) direction=1 hp=18.953333
+FOURCACHE260_STEP tower goal=BlockPos{x=-2039, y=100, z=-4553} actual=(-2038.5, 100.0, -4552.5) direction=1 hp=19.953333
+FOURCACHE260_STEP tower goal=BlockPos{x=-2040, y=100, z=-4553} actual=(-2039.5, 100.0, -4552.5) direction=1 hp=19.953333
+FOURCACHE260_LOOT tower pos=BlockPos{x=-2040, y=100, z=-4552} table=riftstrata:chests/wilderness/tower nativeItems=[{Count:1b,id:"riftstrata:silent_copper_bell"}, {Count:1b,id:"riftstrata:funeral_bell_axe",tag:{Damage:0}}, {Count:1b,id:"minecraft:bread"}, {Count:1b,id:"minecraft:bread"}, {Count:1b,id:"minecraft:bread"}, {Count:1b,id:"minecraft:bread"}] desired=ringing_arrow found=false originalOpenOnce=true
+FOURCACHE260_STEP tower goal=BlockPos{x=-2039, y=100, z=-4553} actual=(-2038.5, 100.0, -4552.5) direction=-1 hp=19.953333
+FOURCACHE260_STEP tower goal=BlockPos{x=-2038, y=100, z=-4553} actual=(-2037.5, 100.0, -4552.5) direction=-1 hp=19.953333
+FOURCACHE260_STEP tower goal=BlockPos{x=-2038, y=100, z=-4554} actual=(-2037.5, 100.0, -4553.5) direction=-1 hp=19.953333
+FOURCACHE260_STEP tower goal=BlockPos{x=-2038, y=99, z=-4554} actual=(-2037.5, 99.0, -4553.5) direction=-1 hp=20.0
+FOURCACHE260_STEP tower goal=BlockPos{x=-2038, y=98, z=-4554} actual=(-2037.5, 98.0, -4553.5) direction=-1 hp=20.0
+FOURCACHE260_STEP tower goal=BlockPos{x=-2038, y=97, z=-4554} actual=(-2037.5, 97.0, -4553.5) direction=-1 hp=20.0
+FOURCACHE260_STEP tower goal=BlockPos{x=-2038, y=96, z=-4554} actual=(-2037.5, 96.0, -4553.5) direction=-1 hp=20.0
+FOURCACHE260_STEP tower goal=BlockPos{x=-2038, y=95, z=-4554} actual=(-2037.5, 95.0, -4553.5) direction=-1 hp=18.62
+FOURCACHE260_STEP tower goal=BlockPos{x=-2038, y=94, z=-4554} actual=(-2037.5, 94.0, -4553.5) direction=-1 hp=18.62
+FOURCACHE260_STEP tower goal=BlockPos{x=-2039, y=94, z=-4554} actual=(-2038.5, 94.0, -4553.5) direction=-1 hp=17.240002
+FOURCACHE260_STEP tower goal=BlockPos{x=-2040, y=94, z=-4554} actual=(-2039.5, 94.0, -4553.5) direction=-1 hp=17.240002
+[06:10:39] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 3113ms or 62 ticks behind
+FOURCACHE260_STEP tower goal=BlockPos{x=-2040, y=94, z=-4553} actual=(-2039.5, 94.0, -4552.5) direction=-1 hp=17.240002
+FOURCACHE260_STEP tower goal=BlockPos{x=-2041, y=94, z=-4553} actual=(-2040.5, 94.0, -4552.5) direction=-1 hp=15.860002
+FOURCACHE260_STEP tower goal=BlockPos{x=-2042, y=94, z=-4553} actual=(-2041.5, 94.0, -4552.5) direction=-1 hp=15.860002
+FOURCACHE260_STEP tower goal=BlockPos{x=-2043, y=94, z=-4553} actual=(-2042.5, 94.0, -4552.5) direction=-1 hp=14.480001
+FOURCACHE260_STEP tower goal=BlockPos{x=-2044, y=94, z=-4553} actual=(-2043.5, 94.0, -4552.5) direction=-1 hp=16.313335
+FOURCACHE260_STEP tower goal=BlockPos{x=-2045, y=94, z=-4553} actual=(-2044.5, 94.0, -4552.5) direction=-1 hp=16.980001
+FOURCACHE260_STEP tower goal=BlockPos{x=-2045, y=94, z=-4554} actual=(-2044.5, 94.0, -4553.5) direction=-1 hp=17.813335
+FOURCACHE260_STEP tower goal=BlockPos{x=-2046, y=94, z=-4554} actual=(-2045.5, 94.0, -4553.5) direction=-1 hp=18.146667
+FOURCACHE260_STEP tower goal=BlockPos{x=-2047, y=94, z=-4554} actual=(-2046.5, 94.0, -4553.5) direction=-1 hp=18.313334
+FOURCACHE260_STEP tower goal=BlockPos{x=-2048, y=94, z=-4554} actual=(-2047.5, 94.0, -4553.5) direction=-1 hp=18.48
+FOURCACHE260_STEP tower goal=BlockPos{x=-2049, y=94, z=-4554} actual=(-2048.5, 94.0, -4553.5) direction=-1 hp=18.48
+FOURCACHE260_STEP tower goal=BlockPos{x=-2050, y=94, z=-4554} actual=(-2049.5, 94.0, -4553.5) direction=-1 hp=18.48
+FOURCACHE260_STEP chapel goal=BlockPos{x=-2050, y=94, z=-4554} actual=(-2049.5, 94.0, -4553.5) direction=1 hp=18.48
+FOURCACHE260_STEP chapel goal=BlockPos{x=-2050, y=94, z=-4553} actual=(-2049.5, 94.0, -4552.5) direction=1 hp=18.48
+FOURCACHE260_STEP chapel goal=BlockPos{x=-2050, y=94, z=-4552} actual=(-2049.5, 94.0, -4551.5) direction=1 hp=18.48
+FOURCACHE260_STEP chapel goal=BlockPos{x=-2051, y=94, z=-4552} actual=(-2050.5, 94.0, -4551.5) direction=1 hp=19.48
+FOURCACHE260_STEP chapel goal=BlockPos{x=-2052, y=94, z=-4552} actual=(-2051.5, 94.0, -4551.5) direction=1 hp=19.48
+FOURCACHE260_STEP chapel goal=BlockPos{x=-2053, y=94, z=-4552} actual=(-2052.5, 94.0, -4551.5) direction=1 hp=19.48
+FOURCACHE260_STEP chapel goal=BlockPos{x=-2054, y=94, z=-4552} actual=(-2053.5, 94.0, -4551.5) direction=1 hp=19.48
+FOURCACHE260_STEP chapel goal=BlockPos{x=-2055, y=94, z=-4552} actual=(-2054.5, 94.0, -4551.5) direction=1 hp=19.48
+FOURCACHE260_STEP chapel goal=BlockPos{x=-2056, y=94, z=-4552} actual=(-2055.5, 94.0, -4551.5) direction=1 hp=20.0
+FOURCACHE260_STEP chapel goal=BlockPos{x=-2056, y=94, z=-4551} actual=(-2055.5, 94.0, -4550.5) direction=1 hp=20.0
+FOURCACHE260_STEP chapel goal=BlockPos{x=-2057, y=94, z=-4551} actual=(-2056.5, 94.0, -4550.5) direction=1 hp=20.0
+FOURCACHE260_STEP chapel goal=BlockPos{x=-2058, y=94, z=-4551} actual=(-2057.5, 94.0, -4550.5) direction=1 hp=20.0
+FOURCACHE260_STEP chapel goal=BlockPos{x=-2059, y=94, z=-4551} actual=(-2058.5, 94.0, -4550.5) direction=1 hp=20.0
+FOURCACHE260_STEP chapel goal=BlockPos{x=-2060, y=93, z=-4551} actual=(-2059.5, 93.0, -4550.5) direction=1 hp=20.0
+FOURCACHE260_STEP chapel goal=BlockPos{x=-2060, y=92, z=-4551} actual=(-2059.5, 92.0, -4550.5) direction=1 hp=20.0
+FOURCACHE260_STEP chapel goal=BlockPos{x=-2060, y=91, z=-4551} actual=(-2059.5, 91.0, -4550.5) direction=1 hp=20.0
+FOURCACHE260_STEP chapel goal=BlockPos{x=-2060, y=90, z=-4551} actual=(-2059.5, 90.0, -4550.5) direction=1 hp=18.08
+FOURCACHE260_STEP chapel goal=BlockPos{x=-2060, y=89, z=-4551} actual=(-2059.5, 89.0, -4550.5) direction=1 hp=18.08
+FOURCACHE260_STEP chapel goal=BlockPos{x=-2060, y=88, z=-4551} actual=(-2059.5, 88.0, -4550.5) direction=1 hp=18.08
+FOURCACHE260_STEP chapel goal=BlockPos{x=-2061, y=88, z=-4551} actual=(-2060.5, 88.0, -4550.5) direction=1 hp=18.08
+FOURCACHE260_STEP chapel goal=BlockPos{x=-2061, y=88, z=-4552} actual=(-2060.5, 88.0, -4551.5) direction=1 hp=18.08
+FOURCACHE260_STEP chapel goal=BlockPos{x=-2061, y=88, z=-4553} actual=(-2060.5, 88.0, -4552.5) direction=1 hp=18.08
+FOURCACHE260_LOOT chapel pos=BlockPos{x=-2062, y=88, z=-4553} table=riftstrata:chests/wilderness/chapel nativeItems=[{Count:1b,id:"minecraft:bone"}, {Count:1b,id:"minecraft:bone"}, {Count:1b,id:"minecraft:bone"}, {Count:1b,id:"riftstrata:hollow_mask"}, {Count:1b,id:"minecraft:bone"}, {Count:1b,id:"minecraft:candle"}, {Count:1b,id:"minecraft:candle"}] desired=holy_salt_bottle found=false originalOpenOnce=true
+FOURCACHE260_STEP chapel goal=BlockPos{x=-2061, y=88, z=-4552} actual=(-2060.5, 88.0, -4551.5) direction=-1 hp=18.08
+FOURCACHE260_STEP chapel goal=BlockPos{x=-2061, y=88, z=-4551} actual=(-2060.5, 88.0, -4550.5) direction=-1 hp=18.08
+FOURCACHE260_STEP chapel goal=BlockPos{x=-2060, y=88, z=-4551} actual=(-2059.5, 88.0, -4550.5) direction=-1 hp=18.08
+FOURCACHE260_STEP chapel goal=BlockPos{x=-2060, y=89, z=-4551} actual=(-2059.5, 89.0, -4550.5) direction=-1 hp=18.08
+FOURCACHE260_STEP chapel goal=BlockPos{x=-2060, y=90, z=-4551} actual=(-2059.5, 90.0, -4550.5) direction=-1 hp=16.16
+FOURCACHE260_STEP chapel goal=BlockPos{x=-2060, y=91, z=-4551} actual=(-2059.5, 91.0, -4550.5) direction=-1 hp=16.16
+FOURCACHE260_STEP chapel goal=BlockPos{x=-2060, y=92, z=-4551} actual=(-2059.5, 92.0, -4550.5) direction=-1 hp=16.16
+FOURCACHE260_STEP chapel goal=BlockPos{x=-2060, y=93, z=-4551} actual=(-2059.5, 93.0, -4550.5) direction=-1 hp=16.16
+FOURCACHE260_STEP chapel goal=BlockPos{x=-2059, y=94, z=-4551} actual=(-2058.5, 94.0, -4550.5) direction=-1 hp=16.16
+FOURCACHE260_STEP chapel goal=BlockPos{x=-2058, y=94, z=-4551} actual=(-2057.5, 94.0, -4550.5) direction=-1 hp=16.16
+FOURCACHE260_STEP chapel goal=BlockPos{x=-2057, y=94, z=-4551} actual=(-2056.5, 94.0, -4550.5) direction=-1 hp=16.16
+FOURCACHE260_STEP chapel goal=BlockPos{x=-2056, y=94, z=-4551} actual=(-2055.5, 94.0, -4550.5) direction=-1 hp=16.16
+FOURCACHE260_STEP chapel goal=BlockPos{x=-2056, y=94, z=-4552} actual=(-2055.5, 94.0, -4551.5) direction=-1 hp=16.16
+FOURCACHE260_STEP chapel goal=BlockPos{x=-2055, y=94, z=-4552} actual=(-2054.5, 94.0, -4551.5) direction=-1 hp=16.16
+FOURCACHE260_STEP chapel goal=BlockPos{x=-2054, y=94, z=-4552} actual=(-2053.5, 94.0, -4551.5) direction=-1 hp=16.16
+FOURCACHE260_STEP chapel goal=BlockPos{x=-2053, y=94, z=-4552} actual=(-2052.5, 94.0, -4551.5) direction=-1 hp=16.16
+FOURCACHE260_STEP chapel goal=BlockPos{x=-2052, y=94, z=-4552} actual=(-2051.5, 94.0, -4551.5) direction=-1 hp=16.16
+FOURCACHE260_STEP chapel goal=BlockPos{x=-2051, y=94, z=-4552} actual=(-2050.5, 94.0, -4551.5) direction=-1 hp=16.16
+FOURCACHE260_STEP chapel goal=BlockPos{x=-2050, y=94, z=-4552} actual=(-2049.5, 94.0, -4551.5) direction=-1 hp=16.16
+FOURCACHE260_STEP chapel goal=BlockPos{x=-2050, y=94, z=-4553} actual=(-2049.5, 94.0, -4552.5) direction=-1 hp=16.16
+FOURCACHE260_STEP chapel goal=BlockPos{x=-2050, y=94, z=-4554} actual=(-2049.5, 94.0, -4553.5) direction=-1 hp=16.16
+FOURCACHE260_STEP grave goal=BlockPos{x=-2050, y=94, z=-4554} actual=(-2049.5, 94.0, -4553.5) direction=1 hp=16.16
+FOURCACHE260_STEP grave goal=BlockPos{x=-2050, y=94, z=-4554} actual=(-2049.5, 94.0, -4553.5) direction=1 hp=16.16
+FOURCACHE260_STEP grave goal=BlockPos{x=-2050, y=94, z=-4553} actual=(-2049.5, 94.0, -4552.5) direction=1 hp=16.16
+FOURCACHE260_STEP grave goal=BlockPos{x=-2050, y=94, z=-4552} actual=(-2049.5, 94.0, -4551.5) direction=1 hp=16.16
+FOURCACHE260_STEP grave goal=BlockPos{x=-2050, y=94, z=-4551} actual=(-2049.5, 94.0, -4550.5) direction=1 hp=16.16
+FOURCACHE260_STEP grave goal=BlockPos{x=-2050, y=94, z=-4550} actual=(-2049.5, 94.0, -4549.5) direction=1 hp=16.16
+FOURCACHE260_STEP grave goal=BlockPos{x=-2050, y=94, z=-4549} actual=(-2049.5, 94.0, -4548.5) direction=1 hp=16.16
+FOURCACHE260_STEP grave goal=BlockPos{x=-2050, y=94, z=-4548} actual=(-2049.5, 94.0, -4547.5) direction=1 hp=16.16
+FOURCACHE260_STEP grave goal=BlockPos{x=-2050, y=94, z=-4547} actual=(-2049.5, 94.0, -4546.5) direction=1 hp=16.16
+FOURCACHE260_STEP grave goal=BlockPos{x=-2050, y=94, z=-4546} actual=(-2049.5, 94.0, -4545.5) direction=1 hp=16.16
+FOURCACHE260_STEP grave goal=BlockPos{x=-2051, y=94, z=-4546} actual=(-2050.5, 94.0, -4545.5) direction=1 hp=16.16
+FOURCACHE260_STEP grave goal=BlockPos{x=-2052, y=94, z=-4546} actual=(-2051.5, 94.0, -4545.5) direction=1 hp=16.16
+FOURCACHE260_STEP grave goal=BlockPos{x=-2053, y=94, z=-4546} actual=(-2052.5, 94.0, -4545.5) direction=1 hp=16.16
+FOURCACHE260_STEP grave goal=BlockPos{x=-2054, y=94, z=-4546} actual=(-2053.5, 94.0, -4545.5) direction=1 hp=16.16
+FOURCACHE260_STEP grave goal=BlockPos{x=-2055, y=94, z=-4546} actual=(-2054.5, 94.0, -4545.5) direction=1 hp=16.16
+FOURCACHE260_STEP grave goal=BlockPos{x=-2056, y=94, z=-4546} actual=(-2055.5, 94.0, -4545.5) direction=1 hp=16.16
+FOURCACHE260_STEP grave goal=BlockPos{x=-2057, y=94, z=-4546} actual=(-2056.5, 94.0, -4545.5) direction=1 hp=16.16
+FOURCACHE260_STEP grave goal=BlockPos{x=-2058, y=94, z=-4546} actual=(-2057.5, 94.0, -4545.5) direction=1 hp=16.16
+FOURCACHE260_STEP grave goal=BlockPos{x=-2059, y=94, z=-4546} actual=(-2058.5, 94.0, -4545.5) direction=1 hp=16.16
+FOURCACHE260_STEP grave goal=BlockPos{x=-2059, y=94, z=-4545} actual=(-2058.5, 94.0, -4544.5) direction=1 hp=16.16
+FOURCACHE260_STEP grave goal=BlockPos{x=-2060, y=94, z=-4545} actual=(-2059.5, 94.0, -4544.5) direction=1 hp=16.16
+FOURCACHE260_STEP grave goal=BlockPos{x=-2060, y=94, z=-4544} actual=(-2059.5, 94.0, -4543.5) direction=1 hp=16.16
+FOURCACHE260_STEP grave goal=BlockPos{x=-2060, y=93, z=-4543} actual=(-2059.5, 93.0, -4542.5) direction=1 hp=16.16
+FOURCACHE260_STEP grave goal=BlockPos{x=-2060, y=92, z=-4543} actual=(-2059.5, 92.0, -4542.5) direction=1 hp=16.16
+FOURCACHE260_STEP grave goal=BlockPos{x=-2060, y=91, z=-4543} actual=(-2059.5, 91.0, -4542.5) direction=1 hp=16.16
+FOURCACHE260_STEP grave goal=BlockPos{x=-2060, y=90, z=-4543} actual=(-2059.5, 90.0, -4542.5) direction=1 hp=16.16
+FOURCACHE260_STEP grave goal=BlockPos{x=-2060, y=89, z=-4543} actual=(-2059.5, 89.0, -4542.5) direction=1 hp=16.16
+FOURCACHE260_STEP grave goal=BlockPos{x=-2060, y=89, z=-4544} actual=(-2059.5, 89.0, -4543.5) direction=1 hp=16.16
+FOURCACHE260_STEP grave goal=BlockPos{x=-2060, y=89, z=-4545} actual=(-2059.5, 89.0, -4544.5) direction=1 hp=16.16
+FOURCACHE260_STEP grave goal=BlockPos{x=-2061, y=89, z=-4545} actual=(-2060.5, 89.0, -4544.5) direction=1 hp=16.16
+FOURCACHE260_LOOT grave pos=BlockPos{x=-2062, y=89, z=-4545} table=riftstrata:chests/wilderness/grave nativeItems=[{Count:2b,id:"minecraft:candle"}, {Count:1b,id:"minecraft:iron_nugget"}, {Count:1b,id:"minecraft:candle"}, {Count:1b,id:"riftstrata:ash_pocket_watch"}, {Count:1b,id:"minecraft:iron_nugget"}] desired=gravedigger_shovel found=false originalOpenOnce=true
+FOURCACHE260_STEP grave goal=BlockPos{x=-2060, y=89, z=-4545} actual=(-2059.5, 89.0, -4544.5) direction=-1 hp=16.16
+FOURCACHE260_STEP grave goal=BlockPos{x=-2060, y=89, z=-4544} actual=(-2059.5, 89.0, -4543.5) direction=-1 hp=16.16
+FOURCACHE260_STEP grave goal=BlockPos{x=-2060, y=89, z=-4543} actual=(-2059.5, 89.0, -4542.5) direction=-1 hp=16.16
+FOURCACHE260_STEP grave goal=BlockPos{x=-2060, y=90, z=-4543} actual=(-2059.5, 90.0, -4542.5) direction=-1 hp=16.16
+FOURCACHE260_STEP grave goal=BlockPos{x=-2060, y=91, z=-4543} actual=(-2059.5, 91.0, -4542.5) direction=-1 hp=16.16
+FOURCACHE260_STEP grave goal=BlockPos{x=-2060, y=92, z=-4543} actual=(-2059.5, 92.0, -4542.5) direction=-1 hp=16.16
+FOURCACHE260_STEP grave goal=BlockPos{x=-2060, y=93, z=-4543} actual=(-2059.5, 93.0, -4542.5) direction=-1 hp=16.16
+FOURCACHE260_STEP grave goal=BlockPos{x=-2060, y=94, z=-4544} actual=(-2059.5, 94.0, -4543.5) direction=-1 hp=16.16
+FOURCACHE260_STEP grave goal=BlockPos{x=-2060, y=94, z=-4545} actual=(-2059.5, 94.0, -4544.5) direction=-1 hp=16.16
+FOURCACHE260_STEP grave goal=BlockPos{x=-2059, y=94, z=-4545} actual=(-2058.5, 94.0, -4544.5) direction=-1 hp=16.16
+FOURCACHE260_STEP grave goal=BlockPos{x=-2059, y=94, z=-4546} actual=(-2058.5, 94.0, -4545.5) direction=-1 hp=16.16
+FOURCACHE260_STEP grave goal=BlockPos{x=-2058, y=94, z=-4546} actual=(-2057.5, 94.0, -4545.5) direction=-1 hp=16.16
+FOURCACHE260_STEP grave goal=BlockPos{x=-2057, y=94, z=-4546} actual=(-2056.5, 94.0, -4545.5) direction=-1 hp=16.16
+FOURCACHE260_STEP grave goal=BlockPos{x=-2056, y=94, z=-4546} actual=(-2055.5, 94.0, -4545.5) direction=-1 hp=16.16
+FOURCACHE260_STEP grave goal=BlockPos{x=-2055, y=94, z=-4546} actual=(-2054.5, 94.0, -4545.5) direction=-1 hp=16.16
+FOURCACHE260_STEP grave goal=BlockPos{x=-2054, y=94, z=-4546} actual=(-2053.5, 94.0, -4545.5) direction=-1 hp=16.16
+FOURCACHE260_STEP grave goal=BlockPos{x=-2053, y=94, z=-4546} actual=(-2052.5, 94.0, -4545.5) direction=-1 hp=16.16
+FOURCACHE260_STEP grave goal=BlockPos{x=-2052, y=94, z=-4546} actual=(-2051.5, 94.0, -4545.5) direction=-1 hp=16.16
+FOURCACHE260_STEP grave goal=BlockPos{x=-2051, y=94, z=-4546} actual=(-2050.5, 94.0, -4545.5) direction=-1 hp=16.16
+FOURCACHE260_STEP grave goal=BlockPos{x=-2050, y=94, z=-4546} actual=(-2049.5, 94.0, -4545.5) direction=-1 hp=16.16
+FOURCACHE260_STEP grave goal=BlockPos{x=-2050, y=94, z=-4547} actual=(-2049.5, 94.0, -4546.5) direction=-1 hp=16.16
+FOURCACHE260_STEP grave goal=BlockPos{x=-2050, y=94, z=-4548} actual=(-2049.5, 94.0, -4547.5) direction=-1 hp=16.16
+FOURCACHE260_STEP grave goal=BlockPos{x=-2050, y=94, z=-4549} actual=(-2049.5, 94.0, -4548.5) direction=-1 hp=16.16
+FOURCACHE260_STEP grave goal=BlockPos{x=-2050, y=94, z=-4550} actual=(-2049.5, 94.0, -4549.5) direction=-1 hp=16.16
+FOURCACHE260_STEP grave goal=BlockPos{x=-2050, y=94, z=-4551} actual=(-2049.5, 94.0, -4550.5) direction=-1 hp=16.16
+FOURCACHE260_STEP grave goal=BlockPos{x=-2050, y=94, z=-4552} actual=(-2049.5, 94.0, -4551.5) direction=-1 hp=16.16
+FOURCACHE260_STEP grave goal=BlockPos{x=-2050, y=94, z=-4553} actual=(-2049.5, 94.0, -4552.5) direction=-1 hp=16.16
+FOURCACHE260_STEP grave goal=BlockPos{x=-2050, y=94, z=-4554} actual=(-2049.5, 94.0, -4553.5) direction=-1 hp=16.16
+FOURCACHE260_STEP grave goal=BlockPos{x=-2050, y=94, z=-4554} actual=(-2049.5, 94.0, -4553.5) direction=-1 hp=16.16
+FOURCACHE260_PASS all routes and native one-shot menus opened=[hunter, tower, chapel, grave] collected=[riftstrata:hunter_finger, riftstrata:raw_venison, riftstrata:pale_hunter_bow, riftstrata:silent_copper_bell, riftstrata:funeral_bell_axe, riftstrata:hollow_mask, riftstrata:ash_pocket_watch] minHP=14.480001449584961 actualMoveTicks=1132 ladderTicks=256 finalPos=(-2049.5, 94.0, -4553.5) hp=16.16 inventoryNBT=[{Count:1b,Slot:0b,id:"minecraft:iron_sword",tag:{Damage:0}},{Count:19b,Slot:1b,id:"minecraft:bread"},{Count:4b,Slot:2b,id:"minecraft:bone"},{Count:1b,Slot:3b,id:"riftstrata:funeral_bell_axe",tag:{Damage:0}},{Count:1b,Slot:4b,id:"riftstrata:silent_copper_bell"},{Count:1b,Slot:5b,id:"riftstrata:pale_hunter_bow",tag:{Damage:0}},{Count:2b,Slot:6b,id:"riftstrata:raw_venison"},{Count:1b,Slot:7b,id:"riftstrata:hunter_finger"},{Count:6b,Slot:8b,id:"minecraft:string"},{Count:1b,Slot:32b,id:"riftstrata:ash_pocket_watch"},{Count:2b,Slot:33b,id:"minecraft:iron_nugget"},{Count:5b,Slot:34b,id:"minecraft:candle"},{Count:1b,Slot:35b,id:"riftstrata:hollow_mask"},{Count:1b,Slot:100b,id:"minecraft:iron_boots",tag:{Damage:9}},{Count:1b,Slot:101b,id:"minecraft:iron_leggings",tag:{Damage:9}},{Count:1b,Slot:102b,id:"minecraft:iron_chestplate",tag:{Damage:9}},{Count:1b,Slot:103b,id:"minecraft:iron_helmet",tag:{Damage:9}},{Count:1b,Slot:-106b,id:"minecraft:shield",tag:{Damage:0}}]
+[06:11:25] [Server thread/INFO] [minecraft/MinecraftServer]: Saving the game (this may take a moment!)
+[06:11:25] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (FourCache260Synthetic): All chunks are saved
+[06:11:25] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[06:11:25] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[06:11:25] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (far_rift): All chunks are saved
+[06:11:25] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+[06:11:25] [Server thread/INFO] [minecraft/MinecraftServer]: Saved the game
+[06:11:25] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping the server
+[06:11:25] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[06:11:25] [Server thread/INFO] [minecraft/MinecraftServer]: Saving players
+[06:11:25] [Server thread/INFO] [minecraft/MinecraftServer]: Saving worlds
+[06:11:27] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Wild275Synthetic]'/minecraft:overworld
+[06:11:27] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Wild275Synthetic]'/minecraft:the_nether
+[06:11:27] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Wild275Synthetic]'/minecraft:the_end
+[06:11:27] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Wild275Synthetic]'/riftstrata:far_rift
+[06:11:27] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (FourCache260Synthetic): All chunks are saved
+[06:11:27] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[06:11:27] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[06:11:27] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (far_rift): All chunks are saved
+[06:11:27] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved

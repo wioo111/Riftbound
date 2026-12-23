@@ -1,0 +1,198 @@
+{
+  "seed": 735,
+  "jar": "98d39e2041c4a04246d5f798509b02368908c4570f542639f077497a3e99ff19",
+  "observer": "c47669244ba8e22b422df8619bfe923b11903a04a015b2ee97cfaaffe5d9fb3e",
+  "same_original_files": 38,
+  "raw": "51b5d9a0700668fff92a110fd4625a425ac82907d0d5b8b3ec4c2fedcff4b344",
+  "native_actor": "26000000-0000-4000-8000-000000000735",
+  "actor_sha": "037bbcb6a5d2c5e12049c7ea118f4356a297b0539c4f5f90768c44093c9c5f98",
+  "position": [
+    -2049.5,
+    94.0,
+    -4553.5
+  ],
+  "health": 16.15999984741211,
+  "inventory": [
+    {
+      "Slot": 0,
+      "id": "minecraft:iron_sword",
+      "Count": 1,
+      "tag": {
+        "Damage": 0
+      }
+    },
+    {
+      "Slot": 1,
+      "id": "minecraft:bread",
+      "Count": 19
+    },
+    {
+      "Slot": 2,
+      "id": "minecraft:bone",
+      "Count": 4
+    },
+    {
+      "Slot": 3,
+      "id": "riftstrata:funeral_bell_axe",
+      "Count": 1,
+      "tag": {
+        "Damage": 0
+      }
+    },
+    {
+      "Slot": 4,
+      "id": "riftstrata:silent_copper_bell",
+      "Count": 1
+    },
+    {
+      "Slot": 5,
+      "id": "riftstrata:pale_hunter_bow",
+      "Count": 1,
+      "tag": {
+        "Damage": 0
+      }
+    },
+    {
+      "Slot": 6,
+      "id": "riftstrata:raw_venison",
+      "Count": 2
+    },
+    {
+      "Slot": 7,
+      "id": "riftstrata:hunter_finger",
+      "Count": 1
+    },
+    {
+      "Slot": 8,
+      "id": "minecraft:string",
+      "Count": 6
+    },
+    {
+      "Slot": 32,
+      "id": "riftstrata:ash_pocket_watch",
+      "Count": 1
+    },
+    {
+      "Slot": 33,
+      "id": "minecraft:iron_nugget",
+      "Count": 2
+    },
+    {
+      "Slot": 34,
+      "id": "minecraft:candle",
+      "Count": 5
+    },
+    {
+      "Slot": 35,
+      "id": "riftstrata:hollow_mask",
+      "Count": 1
+    },
+    {
+      "Slot": 100,
+      "id": "minecraft:iron_boots",
+      "Count": 1,
+      "tag": {
+        "Damage": 9
+      }
+    },
+    {
+      "Slot": 101,
+      "id": "minecraft:iron_leggings",
+      "Count": 1,
+      "tag": {
+        "Damage": 9
+      }
+    },
+    {
+      "Slot": 102,
+      "id": "minecraft:iron_chestplate",
+      "Count": 1,
+      "tag": {
+        "Damage": 9
+      }
+    },
+    {
+      "Slot": 103,
+      "id": "minecraft:iron_helmet",
+      "Count": 1,
+      "tag": {
+        "Damage": 9
+      }
+    },
+    {
+      "Slot": -106,
+      "id": "minecraft:shield",
+      "Count": 1,
+      "tag": {
+        "Damage": 0
+      }
+    }
+  ],
+  "caches": {
+    "hunter": {
+      "at": [
+        -2043,
+        94,
+        -4555
+      ],
+      "full_empty_no_loot_table": true,
+      "actual_native_rolls": {
+        "minecraft:string": 6,
+        "riftstrata:hunter_finger": 1,
+        "riftstrata:raw_venison": 2,
+        "riftstrata:pale_hunter_bow": 1
+      },
+      "target_found": true
+    },
+    "tower": {
+      "at": [
+        -2040,
+        100,
+        -4552
+      ],
+      "full_empty_no_loot_table": true,
+      "actual_native_rolls": {
+        "riftstrata:silent_copper_bell": 1,
+        "riftstrata:funeral_bell_axe": 1,
+        "minecraft:bread": 4
+      },
+      "target_found": false
+    },
+    "chapel": {
+      "at": [
+        -2062,
+        88,
+        -4553
+      ],
+      "full_empty_no_loot_table": true,
+      "actual_native_rolls": {
+        "minecraft:bone": 4,
+        "riftstrata:hollow_mask": 1,
+        "minecraft:candle": 2
+      },
+      "target_found": false
+    },
+    "grave": {
+      "at": [
+        -2062,
+        89,
+        -4545
+      ],
+      "full_empty_no_loot_table": true,
+      "actual_native_rolls": {
+        "minecraft:candle": 3,
+        "minecraft:iron_nugget": 2,
+        "riftstrata:ash_pocket_watch": 1
+      },
+      "target_found": false
+    }
+  },
+  "four_saves": [
+    "minecraft:overworld",
+    "minecraft:the_end",
+    "minecraft:the_nether",
+    "riftstrata:far_rift"
+  ],
+  "forced": [],
+  "native_pass": "FOURCACHE260_PASS all routes and native one-shot menus opened=[hunter, tower, chapel, grave] collected=[riftstrata:hunter_finger, riftstrata:raw_venison, riftstrata:pale_hunter_bow, riftstrata:silent_copper_bell, riftstrata:funeral_bell_axe, riftstrata:hollow_mask, riftstrata:ash_pocket_watch] minHP=14.480001449584961 actualMoveTicks=1132 ladderTicks=256 finalPos=(-2049.5, 94.0, -4553.5) hp=16.16 inventoryNBT=[{Count:1b,Slot:0b,id:\"minecraft:iron_sword\",tag:{Damage:0}},{Count:19b,Slot:1b,id:\"minecraft:bread\"},{Count:4b,Slot:2b,id:\"minecraft:bone\"},{Count:1b,Slot:3b,id:\"riftstrata:funeral_bell_axe\",tag:{Damage:0}},{Count:1b,Slot:4b,id:\"riftstrata:silent_copper_bell\"},{Count:1b,Slot:5b,id:\"riftstrata:pale_hunter_bow\",tag:{Damage:0}},{Count:2b,Slot:6b,id:\"riftstrata:raw_venison\"},{Count:1b,Slot:7b,id:\"riftstrata:hunter_finger\"},{Count:6b,Slot:8b,id:\"minecraft:string\"},{Count:1b,Slot:32b,id:\"riftstrata:ash_pocket_watch\"},{Count:2b,Slot:33b,id:\"minecraft:iron_nugget\"},{Count:5b,Slot:34b,id:\"minecraft:candle\"},{Count:1b,Slot:35b,id:\"riftstrata:hollow_mask\"},{Count:1b,Slot:100b,id:\"minecraft:iron_boots\",tag:{Damage:9}},{Count:1b,Slot:101b,id:\"minecraft:iron_leggings\",tag:{Damage:9}},{Count:1b,Slot:102b,id:\"minecraft:iron_chestplate\",tag:{Damage:9}},{Count:1b,Slot:103b,id:\"minecraft:iron_helmet\",tag:{Damage:9}},{Count:1b,Slot:-106b,id:\"minecraft:shield\",tag:{Damage:0}}]"
+}
