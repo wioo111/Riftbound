@@ -132,10 +132,12 @@ public final class CthulhuEye extends Monster implements GeoEntity, dev.riftstra
     @Override public boolean causeFallDamage(float distance,float scale,DamageSource source) { return false; }
     @Override public void travel(Vec3 input) { setDeltaMovement(Vec3.ZERO); }
     @Override public void die(DamageSource source) {
+        boolean firstDeath = !dead;
+        super.die(source);
+        if (!firstDeath || !dead) return;
         stopAttack();
         clearBrood();
         pose("death",0);
-        super.die(source);
     }
     private void face(Vec3 v) {
         float yaw=(float)Math.toDegrees(Math.atan2(-v.x,v.z));

@@ -24,9 +24,10 @@ public final class AcidBeetle extends WildMonster {
     static AttributeSupplier.Builder attributes() { return basic(15, .245, 2, 11); }
     @Override protected void registerGoals() { commonGoals(true); visibleTargets(); goalSelector.addGoal(2, new Spit()); }
     @Override public void die(DamageSource source) {
-        // A lethal blow sets health to zero before die(), so use vanilla's death time as the once-only guard.
-        if (!level().isClientSide && deathTime == 0 && rupture == 0) { rupture = 14; cue("alert", .75F); }
+        boolean firstDeath = !dead;
         super.die(source);
+        if (!firstDeath || !dead) return;
+        if (!level().isClientSide && deathTime == 0 && rupture == 0) { rupture = 14; cue("alert", .75F); }
     }
     @Override protected void tickDeath() {
         if (!level().isClientSide && rupture > 0 && --rupture == 0) acid(position(), 2.05, 2);

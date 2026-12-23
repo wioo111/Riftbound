@@ -302,9 +302,11 @@ public final class KingSlime extends Monster implements GeoEntity, dev.riftstrat
     }
 
     @Override public void die(DamageSource source) {
+        boolean firstDeath = !dead;
+        super.die(source);
+        if (!firstDeath || !dead) return;
         state(DEATH);
         healthBar.removeAllPlayers();
-        super.die(source);
     }
 
     @Override public void addAdditionalSaveData(CompoundTag tag) {
