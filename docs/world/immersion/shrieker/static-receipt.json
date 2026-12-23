@@ -1,0 +1,79 @@
+{
+  "scope": "resource and actual model projection only; no JVM/client/server test",
+  "bones": 22,
+  "cubes": 46,
+  "uv_no_overlap": true,
+  "variants": 3,
+  "original_combat_timing_and_listen_action_continuity": true,
+  "chest_peak_scale": [
+    1.38,
+    1.07,
+    1.48
+  ],
+  "scale_matched_shrieker_xyz": [
+    12.995,
+    33.0,
+    9.127
+  ],
+  "scale_matched_drowner_xyz": [
+    19.922,
+    22.418,
+    20.738
+  ],
+  "standing_cast_death_min_model_y": {
+    "idle": 0.0,
+    "listen": 0.0,
+    "action": 0.0,
+    "death": 0.0
+  },
+  "animations": {
+    "idle": 3.5,
+    "walk": 1.8,
+    "listen": 1.5,
+    "action": 0.9,
+    "attack": 0.65,
+    "hurt": 0.45,
+    "death": 0.95
+  },
+  "audio": {
+    "hurt": {
+      "codec_name": "vorbis",
+      "sample_rate": "24000",
+      "channels": 1,
+      "duration": "0.240000",
+      "sha256": "a48400036e272f239a85b1c3eb04234d5c1cdd496f9605d7422842eded576bf1"
+    },
+    "death": {
+      "codec_name": "vorbis",
+      "sample_rate": "24000",
+      "channels": 1,
+      "duration": "0.710000",
+      "sha256": "fdcc4a5bfbaddfc8cfe43b90288076ffdf4385a8a2fc5e17d6a41f785665e018"
+    },
+    "alert": {
+      "codec_name": "vorbis",
+      "sample_rate": "24000",
+      "channels": 1,
+      "duration": "0.140000",
+      "sha256": "a51cf5be2f0dc020fa01b0b72f10591936eba24bfb8b0099c3b86a8e3517340d"
+    },
+    "action": {
+      "codec_name": "vorbis",
+      "sample_rate": "24000",
+      "channels": 1,
+      "duration": "0.860000",
+      "sha256": "e0bd728b3f8744b665466bd4ac34d78e3da9ffd73407e46243fb7b59fa59d35d"
+    },
+    "inhale": {
+      "codec_name": "vorbis",
+      "sample_rate": "24000",
+      "channels": 1,
+      "duration": "0.140000",
+      "sha256": "46948eb3c7a20a33438035a52fe1e821ec3a23b973d2df73d3f1f14a9ccdefcf"
+    }
+  },
+  "preview_hashes": {
+    "offline-silhouettes.png": "858607c383f8e6612ab8282df752181eee609a097be462c0505a30314a37854a",
+    "offline-model-keyframes.png": "b6ab6415e626c443320a6eacdb843d1f5233b2e6d9dca7ccfcc3be4c467229a3"
+  }
+}
