@@ -34,7 +34,9 @@
 - 模块和现有回魔类使用本地实际 Forge 47.3.0 / Minecraft 1.20.1 映射依赖执行 `javac --release 17`，通过。此项只确认编译/API，不是实机验收。
 - `python tools/wild_relics.py --check` 通过。贴图均独立原创。
 - 独立 Java 17 规则测试：溺者心脏在四种计时相位均可净回气；低饱食、移动、怀表阈值、持续时间和换手时间边界已覆盖。执行方式见下。
-- 真实遗迹、种子/坐标、#254 的跨模块效果、快速切手与药水对照、GUI、旧存档与最终完整 JAR 尚未实机验证。待 Integration 接入后在云电脑运行；没有单独发布物。
+- 现行完整基底的隔离真实 Forge 专服已通过本模块原生加成、快速装卸和真实掉落/效果测试。最初正式包遗灯自有夜视会随冷存档泄漏；修复后同一角色冷登录清除自有视觉效果，普通外部药水效果与显示属性保留。真实A/B暖冷四次退出0；另含外部效果暖冷控制。[冷存档证据](world/evidence/0.19.1/relic-cold-ownership-256/native-ab-cold-receipt.zh-CN.md)。
+- 实际武器伤害、属性、回魔、饱食和空气值等60个原生检查在第一轮中59个成功，唯一灯光目标夹具误将观察玩家设为不可攻击，独立更正为普通可攻击玩家后12项灯/盲眼复测全部通过。追加真实Wither普通伤6→7.2，空洞面具真实僵尸4→4.6，血色念珠原版食物回复1→0.5，溺者心脏陆地原生饥饿消耗增加0.3，共17项全部通过并正常保存四维，退出0。[原始日志和精确哈希](world/evidence/0.19.1/relic-cold-ownership-256/live-behavior/manifest.json)；[追加实际验证](world/evidence/0.19.1/relic-cold-ownership-256/additional-native-perks/manifest.json)。
+- 当前仍须实际图形画面、跳跃落地可见表现、普通喝药操作、死亡重生及维度往返后遗物冷却和临时状态不重复验证；遗物自然获取全覆盖由#260追踪。上述证据采用隔离测试角色和受控场地，未称真人或用户旧档，未宣称最终统一包通过。
 
 ```sh
 javac --release 17 -d build/wild-relic-rules src/main/java/dev/riftstrata/world/relics/RelicRules.java tools/tests/WildRelicRulesCheck.java
