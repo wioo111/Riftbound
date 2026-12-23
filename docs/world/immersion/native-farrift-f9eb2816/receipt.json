@@ -1,0 +1,828 @@
+{
+  "exactProductSha": "95825dc82de1642070fe1474433d2c1b7974b1457ba761d9ca359f115d3d2d46",
+  "fixtureSha": "ce0dd5936cce9ff23cba6e1db556cbbdaedabc415de7e236f6843dd63c425264",
+  "rawSha": "013858eb332fc2fdfe57a2927f75afce36bbff3ecb87d78d6082d3e34ec5fda1",
+  "javaExit": 0,
+  "savedFourDimensions": true,
+  "naturalMotherTreeBeforeAfter": "de8b2cfc2d08786b267fc9c424564bcdfb49d9d3810c5ec57648720c5d61ded8",
+  "result": "WILD275_NATIVE IMMERSION_SCENE RESULT reason=ordinary-window-complete ticks=899 playerTicks=899 ordinaryObservingTicks=800 actualKinds=[crystal_butterfly, floating_whale, star_deer] facts={crystal_butterfly.acceptedSound.riftstrata:crystal_butterfly_perch=9, crystal_butterfly.acceptedSound.riftstrata:rift.rift_hound.claw=3, crystal_butterfly.actualRelation=16, crystal_butterfly.perched=34, floating_whale.acceptedSound.riftstrata:floating_whale_call=2, floating_whale.adultScale=1, floating_whale.breathActive=3, floating_whale.verifiedFlightSignal=3, star_deer.acceptedSound.riftstrata:rift.star_deer.hoof=78, star_deer.drinking=8, star_deer.flightDelayActive=8, star_deer.grazing=8, star_deer.validAntlerSignal=169} actualMovement={476bf4e0-805d-43d6-91a4-a766e3b108f2=10.290691719035927, d9636f1c-5f8d-4f83-8d11-566becb48c3c=8.251496835129274, 1abe75a3-1ed5-4e4c-a810-d1add7756709=9.979745363764696, 973bf244-3a74-4ade-adbe-b0e8606effaa=6.698041883009147, 149f2c17-9a01-45cf-bc5e-ea65e836c942=7.452119599177079, a39a2ce4-a95a-4500-b5c4-631a9b0b553b=9.82268912800547, d674a44f-5c19-44a1-8f88-2f0e25190f57=0.0, 0e41e0bd-cfbb-4c95-b21a-3eeb6c64a30a=7.060478219634006, 793d989f-7c44-4ca7-a9aa-d7765c7ba3f7=8.75785214577635, 0d96a4cb-58dd-4745-9d68-cd92329107fb=6.250257587238635, 167f9d03-e4f3-47b0-8ad0-752d143d97a9=7.9410006880076764, 6bfdf850-6e19-4c17-add3-814862532670=17.288837399165864, f757ddd5-f77b-4800-9a37-a650613ba8f9=0.0, 9549a814-4ecd-45f2-a858-bd908913825b=20.890501627968888, 8466724e-28a4-43da-9895-77bc49ecf4f4=9.985931046732105, faef4528-6c34-4418-a06a-7a419d61c60b=5.0849329533421885, 7d357ce8-718b-431c-a001-91f781a0c0ee=9.179244555641745, 7de66d01-4377-4d7e-9838-f4d2b688f9f8=6.084045088126811, 78eb4ca2-9a54-42f2-bd78-b72ce2cdd843=5.806919541537463, 3096f679-9546-4241-9a64-23dec3228986=10.178004929341546, 2e7307ad-cf26-4027-81ad-ee0fc43a57bf=9.19918313903752, cceffdcb-a51c-44e5-8b56-2026d35cfa8a=3.6178808433856404, 408e05b9-ee9c-46ae-b751-3a6fc8e01727=9.270380577361173, b98af69d-b648-4b76-8cfc-66bbd0137bc1=7.813384581214356, a0180846-f371-4f3c-b120-af814121b4ad=21.830926130076243} actualSampleCounts={476bf4e0-805d-43d6-91a4-a766e3b108f2=93, d9636f1c-5f8d-4f83-8d11-566becb48c3c=100, 1abe75a3-1ed5-4e4c-a810-d1add7756709=93, 973bf244-3a74-4ade-adbe-b0e8606effaa=93, 149f2c17-9a01-45cf-bc5e-ea65e836c942=93, a39a2ce4-a95a-4500-b5c4-631a9b0b553b=76, d674a44f-5c19-44a1-8f88-2f0e25190f57=100, 0e41e0bd-cfbb-4c95-b21a-3eeb6c64a30a=20, 793d989f-7c44-4ca7-a9aa-d7765c7ba3f7=93, 0d96a4cb-58dd-4745-9d68-cd92329107fb=93, 167f9d03-e4f3-47b0-8ad0-752d143d97a9=76, 6bfdf850-6e19-4c17-add3-814862532670=100, f757ddd5-f77b-4800-9a37-a650613ba8f9=100, 9549a814-4ecd-45f2-a858-bd908913825b=100, 8466724e-28a4-43da-9895-77bc49ecf4f4=93, faef4528-6c34-4418-a06a-7a419d61c60b=17, 7d357ce8-718b-431c-a001-91f781a0c0ee=77, 7de66d01-4377-4d7e-9838-f4d2b688f9f8=93, 78eb4ca2-9a54-42f2-bd78-b72ce2cdd843=93, 3096f679-9546-4241-9a64-23dec3228986=100, 2e7307ad-cf26-4027-81ad-ee0fc43a57bf=93, cceffdcb-a51c-44e5-8b56-2026d35cfa8a=11, 408e05b9-ee9c-46ae-b751-3a6fc8e01727=93, b98af69d-b648-4b76-8cfc-66bbd0137bc1=100, a0180846-f371-4f3c-b120-af814121b4ad=100} steps=0 HP=20.0 finalPos=(345.5, 69.0, -54.5) forced=0",
+  "trueNewNaturalJoin": [
+    "WILD275_NATIVE IMMERSION_SCENE ACTUAL_JOIN source=NATURAL id=crystal_butterfly uuid=0e41e0bd-cfbb-4c95-b21a-3eeb6c64a30a pos=(296.5, 69.0, -119.5) priorHistoricalNative=false",
+    "WILD275_NATIVE IMMERSION_SCENE ACTUAL_JOIN source=NATURAL id=crystal_butterfly uuid=faef4528-6c34-4418-a06a-7a419d61c60b pos=(279.5, 79.0, -115.5) priorHistoricalNative=false",
+    "WILD275_NATIVE IMMERSION_SCENE ACTUAL_JOIN source=NATURAL id=crystal_butterfly uuid=cceffdcb-a51c-44e5-8b56-2026d35cfa8a pos=(274.5, 72.0, -99.5) priorHistoricalNative=false"
+  ],
+  "actualTicking": [
+    "WILD275_NATIVE IMMERSION_SCENE ACTUAL_TICKING star_deer uuid=b98af69d-b648-4b76-8cfc-66bbd0137bc1 origin=DISK historicalNative=false pos=(288.5, 73.0, -66.5) noAI=false entityTick=true tickCount=47 actualBiome=Optional[ResourceKey[minecraft:worldgen/biome / riftstrata:far_rift_sky_isles]]",
+    "WILD275_NATIVE IMMERSION_SCENE ACTUAL_TICKING crystal_butterfly uuid=7d357ce8-718b-431c-a001-91f781a0c0ee origin=DISK historicalNative=true pos=(307.60146864338316, 71.3808195306354, -106.6305462315597) noAI=false entityTick=true tickCount=46 actualBiome=Optional[ResourceKey[minecraft:worldgen/biome / riftstrata:far_rift_starlit_woods]]",
+    "WILD275_NATIVE IMMERSION_SCENE ACTUAL_TICKING star_deer uuid=a0180846-f371-4f3c-b120-af814121b4ad origin=DISK historicalNative=true pos=(320.5509726372303, 76.0, -38.7299840399245) noAI=false entityTick=true tickCount=52 actualBiome=Optional[ResourceKey[minecraft:worldgen/biome / riftstrata:far_rift_sky_isles]]",
+    "WILD275_NATIVE IMMERSION_SCENE ACTUAL_TICKING star_deer uuid=6bfdf850-6e19-4c17-add3-814862532670 origin=DISK historicalNative=true pos=(326.5403144183885, 73.0, -27.57060742661576) noAI=false entityTick=true tickCount=52 actualBiome=Optional[ResourceKey[minecraft:worldgen/biome / riftstrata:far_rift_sky_isles]]",
+    "WILD275_NATIVE IMMERSION_SCENE ACTUAL_TICKING floating_whale uuid=3096f679-9546-4241-9a64-23dec3228986 origin=DISK historicalNative=true pos=(364.3769660798082, 78.46796592143907, -12.202376643045811) noAI=false entityTick=true tickCount=50 actualBiome=Optional[ResourceKey[minecraft:worldgen/biome / riftstrata:far_rift_sky_isles]]",
+    "WILD275_NATIVE IMMERSION_SCENE ACTUAL_TICKING star_deer uuid=d674a44f-5c19-44a1-8f88-2f0e25190f57 origin=DISK historicalNative=true pos=(377.851441037389, 78.0, -40.148736896270556) noAI=false entityTick=true tickCount=50 actualBiome=Optional[ResourceKey[minecraft:worldgen/biome / riftstrata:far_rift_sky_isles]]",
+    "WILD275_NATIVE IMMERSION_SCENE ACTUAL_TICKING star_deer uuid=9549a814-4ecd-45f2-a858-bd908913825b origin=DISK historicalNative=true pos=(368.82773816171425, 80.0, -41.10285916412078) noAI=false entityTick=true tickCount=50 actualBiome=Optional[ResourceKey[minecraft:worldgen/biome / riftstrata:far_rift_sky_isles]]",
+    "WILD275_NATIVE IMMERSION_SCENE ACTUAL_TICKING star_deer uuid=f757ddd5-f77b-4800-9a37-a650613ba8f9 origin=DISK historicalNative=true pos=(370.5342475941453, 74.0, -18.395909220557954) noAI=false entityTick=true tickCount=50 actualBiome=Optional[ResourceKey[minecraft:worldgen/biome / riftstrata:far_rift_sky_isles]]",
+    "WILD275_NATIVE IMMERSION_SCENE ACTUAL_TICKING star_deer uuid=d9636f1c-5f8d-4f83-8d11-566becb48c3c origin=DISK historicalNative=true pos=(371.5492247452692, 73.0, -17.386857597827436) noAI=false entityTick=true tickCount=50 actualBiome=Optional[ResourceKey[minecraft:worldgen/biome / riftstrata:far_rift_sky_isles]]",
+    "WILD275_NATIVE IMMERSION_SCENE ACTUAL_TICKING crystal_butterfly uuid=149f2c17-9a01-45cf-bc5e-ea65e836c942 origin=DISK historicalNative=false pos=(287.84961117083583, 71.84926862333596, -101.44421672285655) noAI=false entityTick=true tickCount=5 actualBiome=Optional[ResourceKey[minecraft:worldgen/biome / riftstrata:far_rift_starlit_woods]]",
+    "WILD275_NATIVE IMMERSION_SCENE ACTUAL_TICKING crystal_butterfly uuid=973bf244-3a74-4ade-adbe-b0e8606effaa origin=DISK historicalNative=false pos=(287.7080917429742, 73.82993203254621, -103.42395242772099) noAI=false entityTick=true tickCount=5 actualBiome=Optional[ResourceKey[minecraft:worldgen/biome / riftstrata:far_rift_starlit_woods]]",
+    "WILD275_NATIVE IMMERSION_SCENE ACTUAL_TICKING crystal_butterfly uuid=78eb4ca2-9a54-42f2-bd78-b72ce2cdd843 origin=DISK historicalNative=false pos=(287.84292916846084, 74.2747253021043, -102.98465029589632) noAI=false entityTick=true tickCount=5 actualBiome=Optional[ResourceKey[minecraft:worldgen/biome / riftstrata:far_rift_starlit_woods]]",
+    "WILD275_NATIVE IMMERSION_SCENE ACTUAL_TICKING crystal_butterfly uuid=1abe75a3-1ed5-4e4c-a810-d1add7756709 origin=DISK historicalNative=false pos=(287.8485655067958, 76.86475379041484, -104.40457401104638) noAI=false entityTick=true tickCount=5 actualBiome=Optional[ResourceKey[minecraft:worldgen/biome / riftstrata:far_rift_starlit_woods]]",
+    "WILD275_NATIVE IMMERSION_SCENE ACTUAL_TICKING star_deer uuid=7de66d01-4377-4d7e-9838-f4d2b688f9f8 origin=DISK historicalNative=false pos=(287.9473954648932, 75.0, -60.946867019793345) noAI=false entityTick=true tickCount=5 actualBiome=Optional[ResourceKey[minecraft:worldgen/biome / riftstrata:far_rift_sky_isles]]",
+    "WILD275_NATIVE IMMERSION_SCENE ACTUAL_TICKING crystal_butterfly uuid=8466724e-28a4-43da-9895-77bc49ecf4f4 origin=DISK historicalNative=false pos=(298.60272968969485, 73.45259933773255, -112.05136484484737) noAI=false entityTick=true tickCount=4 actualBiome=Optional[ResourceKey[minecraft:worldgen/biome / riftstrata:far_rift_starlit_woods]]",
+    "WILD275_NATIVE IMMERSION_SCENE ACTUAL_TICKING crystal_butterfly uuid=a39a2ce4-a95a-4500-b5c4-631a9b0b553b origin=DISK historicalNative=false pos=(300.43433211284173, 74.85769320870155, -112.12502885950775) noAI=false entityTick=true tickCount=4 actualBiome=Optional[ResourceKey[minecraft:worldgen/biome / riftstrata:far_rift_starlit_woods]]",
+    "WILD275_NATIVE IMMERSION_SCENE ACTUAL_TICKING crystal_butterfly uuid=793d989f-7c44-4ca7-a9aa-d7765c7ba3f7 origin=DISK historicalNative=false pos=(294.3389190560323, 75.43098693436234, -112.15041146020397) noAI=false entityTick=true tickCount=4 actualBiome=Optional[ResourceKey[minecraft:worldgen/biome / riftstrata:far_rift_starlit_woods]]",
+    "WILD275_NATIVE IMMERSION_SCENE ACTUAL_TICKING crystal_butterfly uuid=167f9d03-e4f3-47b0-8ad0-752d143d97a9 origin=DISK historicalNative=true pos=(318.582652198162, 76.67659517825771, -112.16038909759135) noAI=false entityTick=true tickCount=5 actualBiome=Optional[ResourceKey[minecraft:worldgen/biome / riftstrata:far_rift_starlit_woods]]",
+    "WILD275_NATIVE IMMERSION_SCENE ACTUAL_TICKING crystal_butterfly uuid=408e05b9-ee9c-46ae-b751-3a6fc8e01727 origin=DISK historicalNative=true pos=(326.70016391245497, 75.39058873452663, -112.13004873820118) noAI=false entityTick=true tickCount=5 actualBiome=Optional[ResourceKey[minecraft:worldgen/biome / riftstrata:far_rift_starlit_woods]]",
+    "WILD275_NATIVE IMMERSION_SCENE ACTUAL_TICKING crystal_butterfly uuid=476bf4e0-805d-43d6-91a4-a766e3b108f2 origin=DISK historicalNative=true pos=(329.71331146748753, 75.78868245701791, -112.15814785852491) noAI=false entityTick=true tickCount=5 actualBiome=Optional[ResourceKey[minecraft:worldgen/biome / riftstrata:far_rift_starlit_woods]]",
+    "WILD275_NATIVE IMMERSION_SCENE ACTUAL_TICKING crystal_butterfly uuid=0d96a4cb-58dd-4745-9d68-cd92329107fb origin=DISK historicalNative=true pos=(320.5621799403802, 74.10517261934332, -112.10960285890674) noAI=false entityTick=true tickCount=5 actualBiome=Optional[ResourceKey[minecraft:worldgen/biome / riftstrata:far_rift_starlit_woods]]",
+    "WILD275_NATIVE IMMERSION_SCENE ACTUAL_TICKING crystal_butterfly uuid=2e7307ad-cf26-4027-81ad-ee0fc43a57bf origin=DISK historicalNative=true pos=(335.38207633472047, 78.83022287197794, -112.10016404548365) noAI=false entityTick=true tickCount=5 actualBiome=Optional[ResourceKey[minecraft:worldgen/biome / riftstrata:far_rift_starlit_woods]]",
+    "WILD275_NATIVE IMMERSION_SCENE ACTUAL_TICKING crystal_butterfly uuid=0e41e0bd-cfbb-4c95-b21a-3eeb6c64a30a origin=NATURAL historicalNative=false pos=(296.5, 69.0, -119.5) noAI=false entityTick=true tickCount=5 actualBiome=Optional[ResourceKey[minecraft:worldgen/biome / riftstrata:far_rift_starlit_woods]]",
+    "WILD275_NATIVE IMMERSION_SCENE ACTUAL_TICKING crystal_butterfly uuid=faef4528-6c34-4418-a06a-7a419d61c60b origin=NATURAL historicalNative=false pos=(279.5, 79.0, -115.5) noAI=false entityTick=true tickCount=6 actualBiome=Optional[ResourceKey[minecraft:worldgen/biome / riftstrata:far_rift_starlit_woods]]",
+    "WILD275_NATIVE IMMERSION_SCENE ACTUAL_TICKING crystal_butterfly uuid=cceffdcb-a51c-44e5-8b56-2026d35cfa8a origin=NATURAL historicalNative=false pos=(274.5, 72.0, -99.5) noAI=false entityTick=true tickCount=8 actualBiome=Optional[ResourceKey[minecraft:worldgen/biome / riftstrata:far_rift_starlit_woods]]"
+  ],
+  "coldActualNBTSamples": [
+    {
+      "uuid": "faef4528-6c34-4418-a06a-7a419d61c60b",
+      "id": "riftstrata:crystal_butterfly",
+      "pos": [
+        283.5558012086701,
+        82.05496065187704,
+        -115.22753878951612
+      ],
+      "health": 4.0,
+      "cruiseAnchor": null,
+      "persistence": 0
+    },
+    {
+      "uuid": "1abe75a3-1ed5-4e4c-a810-d1add7756709",
+      "id": "riftstrata:crystal_butterfly",
+      "pos": [
+        283.9048420111182,
+        74.60584655644281,
+        -103.61201046932901
+      ],
+      "health": 4.0,
+      "cruiseAnchor": null,
+      "persistence": 0
+    },
+    {
+      "uuid": "cceffdcb-a51c-44e5-8b56-2026d35cfa8a",
+      "id": "riftstrata:crystal_butterfly",
+      "pos": [
+        272.72123760118376,
+        74.2191379591782,
+        -100.315058380286
+      ],
+      "health": 4.0,
+      "cruiseAnchor": null,
+      "persistence": 0
+    },
+    {
+      "uuid": "78eb4ca2-9a54-42f2-bd78-b72ce2cdd843",
+      "id": "riftstrata:crystal_butterfly",
+      "pos": [
+        286.1869038239964,
+        74.98365457364145,
+        -108.50509537834563
+      ],
+      "health": 4.0,
+      "cruiseAnchor": null,
+      "persistence": 0
+    },
+    {
+      "uuid": "8466724e-28a4-43da-9895-77bc49ecf4f4",
+      "id": "riftstrata:crystal_butterfly",
+      "pos": [
+        301.26620816440027,
+        74.53069837121953,
+        -119.32177366254557
+      ],
+      "health": 4.0,
+      "cruiseAnchor": null,
+      "persistence": 0
+    },
+    {
+      "uuid": "0e41e0bd-cfbb-4c95-b21a-3eeb6c64a30a",
+      "id": "riftstrata:crystal_butterfly",
+      "pos": [
+        298.74128855736967,
+        72.68641247006695,
+        -113.9109623911567
+      ],
+      "health": 4.0,
+      "cruiseAnchor": null,
+      "persistence": 0
+    },
+    {
+      "uuid": "973bf244-3a74-4ade-adbe-b0e8606effaa",
+      "id": "riftstrata:crystal_butterfly",
+      "pos": [
+        292.0476732995815,
+        72.821162899123,
+        -105.25622080517411
+      ],
+      "health": 4.0,
+      "cruiseAnchor": null,
+      "persistence": 0
+    },
+    {
+      "uuid": "149f2c17-9a01-45cf-bc5e-ea65e836c942",
+      "id": "riftstrata:crystal_butterfly",
+      "pos": [
+        290.29769425480134,
+        73.51165260957717,
+        -103.82583092562832
+      ],
+      "health": 4.0,
+      "cruiseAnchor": null,
+      "persistence": 0
+    },
+    {
+      "uuid": "793d989f-7c44-4ca7-a9aa-d7765c7ba3f7",
+      "id": "riftstrata:crystal_butterfly",
+      "pos": [
+        288.139668144608,
+        74.05838027372435,
+        -108.45459567610258
+      ],
+      "health": 4.0,
+      "cruiseAnchor": null,
+      "persistence": 0
+    },
+    {
+      "uuid": "b98af69d-b648-4b76-8cfc-66bbd0137bc1",
+      "id": "riftstrata:star_deer",
+      "pos": [
+        295.5974267261411,
+        72.0,
+        -69.61054858200542
+      ],
+      "health": 14.0,
+      "cruiseAnchor": null,
+      "persistence": 0
+    },
+    {
+      "uuid": "7de66d01-4377-4d7e-9838-f4d2b688f9f8",
+      "id": "riftstrata:star_deer",
+      "pos": [
+        288.46440901542184,
+        73.0,
+        -66.66948020110569
+      ],
+      "health": 14.0,
+      "cruiseAnchor": null,
+      "persistence": 0
+    },
+    {
+      "uuid": "408e05b9-ee9c-46ae-b751-3a6fc8e01727",
+      "id": "riftstrata:crystal_butterfly",
+      "pos": [
+        319.60742072681876,
+        74.95446735009163,
+        -109.76234470894086
+      ],
+      "health": 4.0,
+      "cruiseAnchor": null,
+      "persistence": 0
+    },
+    {
+      "uuid": "6bfdf850-6e19-4c17-add3-814862532670",
+      "id": "riftstrata:star_deer",
+      "pos": [
+        319.17948781947297,
+        77.0,
+        -42.69416952010067
+      ],
+      "health": 14.0,
+      "cruiseAnchor": null,
+      "persistence": 0
+    },
+    {
+      "uuid": "0d96a4cb-58dd-4745-9d68-cd92329107fb",
+      "id": "riftstrata:crystal_butterfly",
+      "pos": [
+        323.31587763962074,
+        76.67239248692653,
+        -113.61738078246584
+      ],
+      "health": 4.0,
+      "cruiseAnchor": null,
+      "persistence": 0
+    },
+    {
+      "uuid": "476bf4e0-805d-43d6-91a4-a766e3b108f2",
+      "id": "riftstrata:crystal_butterfly",
+      "pos": [
+        334.9275177041131,
+        76.34682853174158,
+        -110.08061556425643
+      ],
+      "health": 4.0,
+      "cruiseAnchor": null,
+      "persistence": 0
+    },
+    {
+      "uuid": "2e7307ad-cf26-4027-81ad-ee0fc43a57bf",
+      "id": "riftstrata:crystal_butterfly",
+      "pos": [
+        335.8030229779046,
+        77.32957296534859,
+        -106.97712566190768
+      ],
+      "health": 4.0,
+      "cruiseAnchor": null,
+      "persistence": 0
+    },
+    {
+      "uuid": "a0180846-f371-4f3c-b120-af814121b4ad",
+      "id": "riftstrata:star_deer",
+      "pos": [
+        335.5649999976158,
+        73.0,
+        -23.168225844963338
+      ],
+      "health": 14.0,
+      "cruiseAnchor": null,
+      "persistence": 0
+    },
+    {
+      "uuid": "9549a814-4ecd-45f2-a858-bd908913825b",
+      "id": "riftstrata:star_deer",
+      "pos": [
+        363.5448209446993,
+        78.0,
+        -49.43946151829648
+      ],
+      "health": 14.0,
+      "cruiseAnchor": null,
+      "persistence": 0
+    },
+    {
+      "uuid": "3096f679-9546-4241-9a64-23dec3228986",
+      "id": "riftstrata:floating_whale",
+      "pos": [
+        366.02853360796126,
+        84.79802115569584,
+        -19.999460057561123
+      ],
+      "health": 24.0,
+      "cruiseAnchor": 102254581325897,
+      "persistence": 0
+    },
+    {
+      "uuid": "d674a44f-5c19-44a1-8f88-2f0e25190f57",
+      "id": "riftstrata:star_deer",
+      "pos": [
+        377.851441037389,
+        78.0,
+        -40.148736896270556
+      ],
+      "health": 14.0,
+      "cruiseAnchor": null,
+      "persistence": 0
+    },
+    {
+      "uuid": "f757ddd5-f77b-4800-9a37-a650613ba8f9",
+      "id": "riftstrata:star_deer",
+      "pos": [
+        370.5342475941453,
+        74.0,
+        -18.395909220557954
+      ],
+      "health": 14.0,
+      "cruiseAnchor": null,
+      "persistence": 0
+    },
+    {
+      "uuid": "d9636f1c-5f8d-4f83-8d11-566becb48c3c",
+      "id": "riftstrata:star_deer",
+      "pos": [
+        369.56470426272097,
+        72.0,
+        -9.448375935662364
+      ],
+      "health": 14.0,
+      "cruiseAnchor": null,
+      "persistence": 0
+    }
+  ],
+  "temporaryWorldTree": "15a898e6919bc0c71393647653b5c5ba70b204ad2be6bb6611093492eac038dd",
+  "worldFiles": [
+    {
+      "file": "DIM-1/data/capabilities.dat",
+      "sha": "9dad459b3f201df11aafab8f80ff8b27efcbd7332062fdccb74a9dc734c16b92",
+      "bytes": 48
+    },
+    {
+      "file": "DIM-1/data/raids.dat",
+      "sha": "4cc6c6ad1e95aee86a6fe0f1871e94a3e5e8f7e172bcc6c6d09d0692eedfa6b7",
+      "bytes": 90
+    },
+    {
+      "file": "DIM1/data/capabilities.dat",
+      "sha": "9dad459b3f201df11aafab8f80ff8b27efcbd7332062fdccb74a9dc734c16b92",
+      "bytes": 48
+    },
+    {
+      "file": "DIM1/data/raids_end.dat",
+      "sha": "4cc6c6ad1e95aee86a6fe0f1871e94a3e5e8f7e172bcc6c6d09d0692eedfa6b7",
+      "bytes": 90
+    },
+    {
+      "file": "advancements/6b458fee-ded2-4a59-80be-c3617df4e275.json",
+      "sha": "f291ffd768b68156f45fad5f1f7a5a3ef7ff7436278917c559bbe85375c96f09",
+      "bytes": 5077
+    },
+    {
+      "file": "advancements/ce9189da-bbba-4d68-a48d-ad2c19039321.json",
+      "sha": "45018bfa3ddca19d2680677687ec09ba2b705a775ec7442f507ed3d9b41dd4f0",
+      "bytes": 2286
+    },
+    {
+      "file": "advancements/f6331200-1000-4000-8000-000000000001.json",
+      "sha": "01d17caf8319f41c45b3cabf18d8b881f0b4524501bd9dc4c68133b3669823dc",
+      "bytes": 2286
+    },
+    {
+      "file": "data/capabilities.dat",
+      "sha": "9dad459b3f201df11aafab8f80ff8b27efcbd7332062fdccb74a9dc734c16b92",
+      "bytes": 48
+    },
+    {
+      "file": "data/raids.dat",
+      "sha": "4cc6c6ad1e95aee86a6fe0f1871e94a3e5e8f7e172bcc6c6d09d0692eedfa6b7",
+      "bytes": 90
+    },
+    {
+      "file": "data/random_sequences.dat",
+      "sha": "650cab0fe2ceca22975df653af3b62fc2c7d27ceb2eb1ef261ca53d635624186",
+      "bytes": 704
+    },
+    {
+      "file": "data/riftstrata_blood_night.dat",
+      "sha": "44435d5fa5dab3f9e4e50c5f1d93e762e0a25620d09588561673411a02077a07",
+      "bytes": 88
+    },
+    {
+      "file": "dimensions/riftstrata/far_rift/data/capabilities.dat",
+      "sha": "9dad459b3f201df11aafab8f80ff8b27efcbd7332062fdccb74a9dc734c16b92",
+      "bytes": 48
+    },
+    {
+      "file": "dimensions/riftstrata/far_rift/data/chunks.dat",
+      "sha": "5a8af11bbb10aa8bc32b7e5983ce3da027393643eaa6ecfac1d9ee202a39a029",
+      "bytes": 59
+    },
+    {
+      "file": "dimensions/riftstrata/far_rift/data/raids.dat",
+      "sha": "f1e53b700232f9626671b0167d248287345917c1d725a7c5c03784e5a92834b9",
+      "bytes": 90
+    },
+    {
+      "file": "dimensions/riftstrata/far_rift/entities/r.-1.-1.mca",
+      "sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "file": "dimensions/riftstrata/far_rift/entities/r.-1.0.mca",
+      "sha": "2106f8dbc3e27a6a41f34791dce4d1baa04ef6da17489886234a4f1cbf275206",
+      "bytes": 16384
+    },
+    {
+      "file": "dimensions/riftstrata/far_rift/entities/r.0.-1.mca",
+      "sha": "cb1c2ec22ff09db4d6d17ea628df3532d22df1f83eb75d752eeefdd15aa0f6f6",
+      "bytes": 176128
+    },
+    {
+      "file": "dimensions/riftstrata/far_rift/entities/r.0.0.mca",
+      "sha": "577a4c4f1cf363ac7b0cd0b031dd8c14040689d0e6edf3f5dac423351a5ff96d",
+      "bytes": 167936
+    },
+    {
+      "file": "dimensions/riftstrata/far_rift/entities/r.0.5.mca",
+      "sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "file": "dimensions/riftstrata/far_rift/poi/r.-1.-1.mca",
+      "sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "file": "dimensions/riftstrata/far_rift/poi/r.-1.0.mca",
+      "sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "file": "dimensions/riftstrata/far_rift/poi/r.0.-1.mca",
+      "sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "file": "dimensions/riftstrata/far_rift/poi/r.0.0.mca",
+      "sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "file": "dimensions/riftstrata/far_rift/poi/r.1.-1.mca",
+      "sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "file": "dimensions/riftstrata/far_rift/poi/r.1.0.mca",
+      "sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "file": "dimensions/riftstrata/far_rift/region/r.-1.-1.mca",
+      "sha": "e7587e444827739a2921046fd409c65bf8cca3111190aa51036d260f10cb940e",
+      "bytes": 1478656
+    },
+    {
+      "file": "dimensions/riftstrata/far_rift/region/r.-1.0.mca",
+      "sha": "502c59ec7c45235ffaf940875ba6be286b0e8196d586a6d5c280ba6cc7044eb8",
+      "bytes": 1613824
+    },
+    {
+      "file": "dimensions/riftstrata/far_rift/region/r.-1.5.mca",
+      "sha": "0ea82c1bfbdab1d1416dd0dcb4b915340a95655288088ccd2c1549d6d30be7c7",
+      "bytes": 499712
+    },
+    {
+      "file": "dimensions/riftstrata/far_rift/region/r.-1.6.mca",
+      "sha": "5a40066d41fedc50ff67b97f8d719324ea8bfad3de787f53863ddd562d6b1997",
+      "bytes": 458752
+    },
+    {
+      "file": "dimensions/riftstrata/far_rift/region/r.0.-1.mca",
+      "sha": "f9325205b00111dfa7753ca5f164153892a4c0e9850e29b6d5ca6245090d0635",
+      "bytes": 3002368
+    },
+    {
+      "file": "dimensions/riftstrata/far_rift/region/r.0.0.mca",
+      "sha": "eae821a51a568452ec978182e59ae898f48718cf30370bd6fe1111aca8930a97",
+      "bytes": 3739648
+    },
+    {
+      "file": "dimensions/riftstrata/far_rift/region/r.0.5.mca",
+      "sha": "a80c6462cfd2baf6eb09bf92b24c7ff76a40d37940c473299b9cf8757980c216",
+      "bytes": 647168
+    },
+    {
+      "file": "dimensions/riftstrata/far_rift/region/r.0.6.mca",
+      "sha": "c9c47e1dee9ec6752b213d52ef2b4f41219e1a10f2f7becca1c6abcf6c61055c",
+      "bytes": 593920
+    },
+    {
+      "file": "dimensions/riftstrata/far_rift/region/r.1.-1.mca",
+      "sha": "c2d6b4f1ae6d304b7d1858de06c4d1da76c2899ca0557c59aaa97177d2577439",
+      "bytes": 696320
+    },
+    {
+      "file": "dimensions/riftstrata/far_rift/region/r.1.0.mca",
+      "sha": "fbc495d591e1f07b820fa4588881ab57cb0577a301f619530c30abe97eb3d144",
+      "bytes": 503808
+    },
+    {
+      "file": "entities/r.-1.-1.mca",
+      "sha": "e911955d5741ee2ca345d52f38f8253443a43b045d2a3959557ed227d6e99c7e",
+      "bytes": 16384
+    },
+    {
+      "file": "entities/r.-1.0.mca",
+      "sha": "2d7dd1f6322b5bb2faa7034f92947ea049e29c715b9552adc96c45b3eb36b147",
+      "bytes": 176128
+    },
+    {
+      "file": "entities/r.-1.5.mca",
+      "sha": "c80556bdf833f7878a6da3318ea3c882fbdc350a622fedfbfc86b8ebb5c1c10d",
+      "bytes": 65536
+    },
+    {
+      "file": "entities/r.-1.6.mca",
+      "sha": "ae3e8a8b14e55fe0825ef497e073bf116468486f38a9f750f662b0d3dec8fac7",
+      "bytes": 36864
+    },
+    {
+      "file": "entities/r.-2.-1.mca",
+      "sha": "cb0a97c450244752e1c75a347036a006991ab759ddbbb6203fdbe8b5a57d5128",
+      "bytes": 32768
+    },
+    {
+      "file": "entities/r.-2.0.mca",
+      "sha": "81455cc4fe250686f2bfd03bae549249f29d759971863c58dc69ed201128bd24",
+      "bytes": 45056
+    },
+    {
+      "file": "entities/r.0.-1.mca",
+      "sha": "5cc05d4714d58d31e407aa42733c72977b797660048a7f87a9ee6e356682748a",
+      "bytes": 77824
+    },
+    {
+      "file": "entities/r.0.-2.mca",
+      "sha": "ed80210c0575658b6c4596cc03b7ab0ac6fcf40b0ec344f41476b6f5acaf40e4",
+      "bytes": 245760
+    },
+    {
+      "file": "entities/r.0.0.mca",
+      "sha": "0cd74b7bc8c0d372d49354fbc97403923dcaf53bafd9f8a7d3e84ef08ad29ad5",
+      "bytes": 188416
+    },
+    {
+      "file": "entities/r.0.5.mca",
+      "sha": "81a3d90d26b7ba7c58bdc9ef9b96c918bdab507ac14544bd192cc5e748687fd7",
+      "bytes": 98304
+    },
+    {
+      "file": "entities/r.0.6.mca",
+      "sha": "57ab0dc09834371fcfc77979b0bea23387ab545787c6344e02cae73ce5880173",
+      "bytes": 40960
+    },
+    {
+      "file": "entities/r.10.1.mca",
+      "sha": "e6e5c9fa5596009004183984d2891032cc817d6551b6c2ddccaa213e06c8f921",
+      "bytes": 16384
+    },
+    {
+      "file": "entities/r.11.1.mca",
+      "sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "file": "entities/r.5.-2.mca",
+      "sha": "ccc2b08209d973fe5e5446a0490e2c44cd48686ddb619d4b90632184cc5af90e",
+      "bytes": 12288
+    },
+    {
+      "file": "entities/r.6.-2.mca",
+      "sha": "bd4087425b10280e19f9c6b3c97eb62f8bf8fc15174c873986f18358932e584d",
+      "bytes": 36864
+    },
+    {
+      "file": "level.dat",
+      "sha": "67704e1a068602fb36724a264f4c71ee0ca7e8ccf514a08b7a472e1527d8a2b4",
+      "bytes": 42325
+    },
+    {
+      "file": "level.dat_old",
+      "sha": "02166aaca3f0ce4c355d7ec4ba68e9d331f0b92d2d76bcd8557f6233366714f2",
+      "bytes": 42324
+    },
+    {
+      "file": "playerdata/6b458fee-ded2-4a59-80be-c3617df4e275.dat",
+      "sha": "41b4cf4eb1a826851afb55c0ab9aa80cab700e76aa6b2b8cf9d4fabfb9d21023",
+      "bytes": 1139
+    },
+    {
+      "file": "playerdata/6b458fee-ded2-4a59-80be-c3617df4e275.dat_old",
+      "sha": "475d34944722d55efc8b583d51bf26e04347bd8841fe086a8e26335b6beffc61",
+      "bytes": 1278
+    },
+    {
+      "file": "playerdata/ce9189da-bbba-4d68-a48d-ad2c19039321.dat",
+      "sha": "6bc4fdfc71c519affb7ade26bd7a1bc725d73d60a3bd352d1795ea22aea85528",
+      "bytes": 1041
+    },
+    {
+      "file": "playerdata/ce9189da-bbba-4d68-a48d-ad2c19039321.dat_old",
+      "sha": "6bc4fdfc71c519affb7ade26bd7a1bc725d73d60a3bd352d1795ea22aea85528",
+      "bytes": 1041
+    },
+    {
+      "file": "playerdata/f6331200-1000-4000-8000-000000000001.dat",
+      "sha": "bbdf9df9f320de8272eef68c0c5553877c8bc83047d980071facf063befd97bf",
+      "bytes": 1011
+    },
+    {
+      "file": "poi/r.-1.-1.mca",
+      "sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "file": "poi/r.-1.0.mca",
+      "sha": "ccff1d762c3d6f73235f174794e945499bbd1fffa1d47dfdd559661591e4cda2",
+      "bytes": 16384
+    },
+    {
+      "file": "poi/r.-1.1.mca",
+      "sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "file": "poi/r.-1.5.mca",
+      "sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "file": "poi/r.-1.6.mca",
+      "sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "file": "poi/r.-2.-1.mca",
+      "sha": "e62034000ba6035d2ee2129d5eb8b05e441acbc9220299eff45760aaaf615cbe",
+      "bytes": 12288
+    },
+    {
+      "file": "poi/r.-2.0.mca",
+      "sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "file": "poi/r.0.-1.mca",
+      "sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "file": "poi/r.0.-2.mca",
+      "sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "file": "poi/r.0.0.mca",
+      "sha": "adc46d5fbd87df83c3bc1e4dcd097277a918eb58dc5dab2bdeac519df6045041",
+      "bytes": 20480
+    },
+    {
+      "file": "poi/r.0.1.mca",
+      "sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "file": "poi/r.0.5.mca",
+      "sha": "04dd4694c56195c31332b500314567be62a02c02a3ee611712f22dcdbafaa20d",
+      "bytes": 20480
+    },
+    {
+      "file": "poi/r.0.6.mca",
+      "sha": "6c1da3807892c941398253ae22e44fda84c7c54647c863da7b62dbcec89ee791",
+      "bytes": 12288
+    },
+    {
+      "file": "poi/r.1.-1.mca",
+      "sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "file": "poi/r.1.-2.mca",
+      "sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "file": "poi/r.10.1.mca",
+      "sha": "fa132f915b821b59b716774970742ed103ffc64467c803e6d18162b16bfe2b83",
+      "bytes": 24576
+    },
+    {
+      "file": "poi/r.6.-1.mca",
+      "sha": "f30250bcc84e59f2d73c93dc3fefe70c24d3750512bc0479efc0a7e4d88e3ca8",
+      "bytes": 12288
+    },
+    {
+      "file": "poi/r.6.-2.mca",
+      "sha": "ab7b61142f2c21661b6c5886c4e5dae6778132d1d13328038995210cfcf3c918",
+      "bytes": 20480
+    },
+    {
+      "file": "region/r.-1.-1.mca",
+      "sha": "bcd3609d584b759dc4d952672b16f5dd8fd11b83c6827033dc4c804500b8d9c9",
+      "bytes": 1937408
+    },
+    {
+      "file": "region/r.-1.0.mca",
+      "sha": "1375c6b12caf1c32de04e51a238c4f5763e524280474b5be5515b6feee3ce3bb",
+      "bytes": 7229440
+    },
+    {
+      "file": "region/r.-1.1.mca",
+      "sha": "e9b54d6d538e5751317798ced663168beba70ee956830844dc146312a2bd8c9a",
+      "bytes": 475136
+    },
+    {
+      "file": "region/r.-1.5.mca",
+      "sha": "b4ec0b0354f9f8c0ea3f25e56b3f2e169813bac41a466653d0edd36f586fac6e",
+      "bytes": 1753088
+    },
+    {
+      "file": "region/r.-1.6.mca",
+      "sha": "eef770d3bd95583c4ada237242e65d8adf59785f3469486f6f9d8bb943ca7f1e",
+      "bytes": 1466368
+    },
+    {
+      "file": "region/r.-2.-1.mca",
+      "sha": "663774986593e5adfab4ab64194ff84615be59f4a693bb44ccfd0b9c1c2fbcac",
+      "bytes": 1388544
+    },
+    {
+      "file": "region/r.-2.0.mca",
+      "sha": "10b591ed2c2320d6a523ddf9f022de4faada19b18bea585bce687b51004e9ee9",
+      "bytes": 2396160
+    },
+    {
+      "file": "region/r.0.-1.mca",
+      "sha": "747d2b5df40e7436f1be9a570a3da911520a1b752b9cab119a449ac371b0c14c",
+      "bytes": 4182016
+    },
+    {
+      "file": "region/r.0.-2.mca",
+      "sha": "ef3c38b3bf4551dc0beef97971bcfa3674324ba95e51cc2d22e0bfcdd985cd77",
+      "bytes": 4792320
+    },
+    {
+      "file": "region/r.0.0.mca",
+      "sha": "67d8ccbab01faea0b605d53400515aa2498c24636f0a75b683f0c34bf8c2bc8b",
+      "bytes": 5734400
+    },
+    {
+      "file": "region/r.0.1.mca",
+      "sha": "8d088721d0c87269d4634b03b3cd389b4b53e710b5cc750f8f7752f2a6967e9a",
+      "bytes": 471040
+    },
+    {
+      "file": "region/r.0.5.mca",
+      "sha": "06210f9d2d1ae21a949c7a25cad4cff02942d2cdf0cdc1f0efea5959998e531a",
+      "bytes": 2035712
+    },
+    {
+      "file": "region/r.0.6.mca",
+      "sha": "7a486814135b6c4bcf6528344e7917736bb8bdac3af83e0df6da34c9cd2de7e3",
+      "bytes": 1851392
+    },
+    {
+      "file": "region/r.1.-1.mca",
+      "sha": "681c700b3ff4abdc8bf90869ad6381300cd5c6bc040d902c476ce91f4a47ded7",
+      "bytes": 626688
+    },
+    {
+      "file": "region/r.1.-2.mca",
+      "sha": "fc12705c2e0a5fdb513bacea05a15404809db492d7f65ee86e0362fb9deee01b",
+      "bytes": 860160
+    },
+    {
+      "file": "region/r.10.1.mca",
+      "sha": "a8135551165ae6f9ea02898a828e3f3fd4f6b87a2c01488fafdcf19121ae8f25",
+      "bytes": 2641920
+    },
+    {
+      "file": "region/r.10.2.mca",
+      "sha": "ab46c66d4f1b26f018897f42d60ba65beaeedb3e7c02b8c6f8ee993c0bf5f5fc",
+      "bytes": 282624
+    },
+    {
+      "file": "region/r.11.1.mca",
+      "sha": "b51badf918d64434a8a8f13a2d624fc695e960c9ce880d2bb84cd7258bb01173",
+      "bytes": 2502656
+    },
+    {
+      "file": "region/r.11.2.mca",
+      "sha": "0da16732e65ef9d79301933c6624d4305e524bc575864a94dd84fd75f144958a",
+      "bytes": 262144
+    },
+    {
+      "file": "region/r.5.-1.mca",
+      "sha": "7a38236ad7054fb0df975345a42b79425354d1220b479dba79d794df0597c7d6",
+      "bytes": 798720
+    },
+    {
+      "file": "region/r.5.-2.mca",
+      "sha": "8ba8b9adfebd15a9a3bf527c000db69a888b0c34a97bc5f304e5be016b78bf57",
+      "bytes": 1671168
+    },
+    {
+      "file": "region/r.6.-1.mca",
+      "sha": "55ea9899a77b873dfb0ea8c03e195ef84bd6453e4428b202cd06968eb4f79b4c",
+      "bytes": 1118208
+    },
+    {
+      "file": "region/r.6.-2.mca",
+      "sha": "c4cf62dc3a18f98276db9995b92111a2fe145fe2991fe4e1f53c2ff7fd3a1c49",
+      "bytes": 2793472
+    },
+    {
+      "file": "serverconfig/forge-server.toml",
+      "sha": "03c9b7a3a401c3103f6ab046293e1c95c532cb435fd7b18e86acf3861a8e2b96",
+      "bytes": 1491
+    },
+    {
+      "file": "session.lock",
+      "sha": "51643361c79ecaef25a8de802de24f570ba25d9c2df1d22d94fade11b4f466cc",
+      "bytes": 3
+    },
+    {
+      "file": "stats/6b458fee-ded2-4a59-80be-c3617df4e275.json",
+      "sha": "c357e4e4f027e9ce524c50d00dd0c8c6b6c10a2844b2c212e60e750abac668af",
+      "bytes": 804
+    },
+    {
+      "file": "stats/ce9189da-bbba-4d68-a48d-ad2c19039321.json",
+      "sha": "ace0ce5def88d4c8219c5b2e5032d03c6a80b6d0b1c68463e710f125e7d4c9d0",
+      "bytes": 227
+    },
+    {
+      "file": "stats/f6331200-1000-4000-8000-000000000001.json",
+      "sha": "fa06cb5013a8318fb8f0f681c423ac002482f99d57d6dc2d27616668910f07c7",
+      "bytes": 204
+    }
+  ],
+  "scope": "800 actual ticks on natural original map, one initial placement of survival actor; no entity/terrain/sound/rule/time modification, forced=0. Server sound events not client audio. Actual whale breath and recovery, butterfly perch and release, deer valid antler signals and hoof sound. No actual butterfly partner relation, no deer grazing/drinking seen during observed window. Some incidental positional sounds attributed by nearby entity only; species-specific matching keys are evidence, unrelated sounds excluded.",
+  "temporaryWorldDeletedAfterEvidence": true,
+  "originalPrivateReceiptSha256": "9e85a42f64b05195a57c7daf304909c89921ffd1e7afff2c19387b69befc268c"
+}

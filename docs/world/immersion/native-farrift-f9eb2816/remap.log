@@ -1,0 +1,225 @@
+Forge Renamer v2.0.4
+lib: /workspace/scratch/8b668d397669/immersion-spec-20261224/qa-f9eb2816/mapped.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0001-geckolib-forge-1.20.1-4.8.6_mapped_official_1.20.1.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0002-forge-1.20.1-47.3.0_mapped_official_1.20.1.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0003-client-extra.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0004-fmlloader-1.20.1-47.3.0.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0005-JarJarSelector-0.3.19.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0006-JarJarMetadata-0.3.19.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0007-guava-31.1-jre.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0008-jsr305-3.0.2.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0009-java-objc-bridge-1.1.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0010-forgespi-7.0.1.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0011-mergetool-1.1.5-api.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0012-annotations-24.0.1.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0013-securejarhandler-2.1.10.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0014-coremods-5.1.6.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0015-modlauncher-10.0.9.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0016-nashorn-core-15.3.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0017-asm-commons-9.7.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0018-asm-util-9.7.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0019-asm-analysis-9.7.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0020-asm-tree-9.7.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0021-asm-9.7.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0022-accesstransformers-8.0.4.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0023-antlr4-4.9.1.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0024-antlr4-runtime-4.9.1.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0025-fmlcore-1.20.1-47.3.0.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0026-eventbus-6.0.5.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0027-unsafe-0.2.0.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0028-toml-3.6.4.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0029-core-3.6.4.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0030-maven-artifact-3.8.5.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0031-typetools-0.6.3.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0032-terminalconsoleappender-1.2.0.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0033-jline-reader-3.12.1.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0034-jline-terminal-3.12.1.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0035-mixin-0.8.5.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0036-bootstraplauncher-1.1.2.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0037-JarJarFileSystems-0.3.19.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0038-fmlearlydisplay-1.20.1-47.3.0.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0039-javafmllanguage-1.20.1-47.3.0.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0040-lowcodelanguage-1.20.1-47.3.0.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0041-mclanguage-1.20.1-47.3.0.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0042-oshi-core-6.2.2.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0043-gson-2.10.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0044-failureaccess-1.0.1.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0045-icu4j-71.1.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0046-authlib-4.0.43.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0047-blocklist-1.0.10.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0048-brigadier-1.1.8.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0049-datafixerupper-6.0.8.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0050-logging-1.1.1.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0051-patchy-2.2.10.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0052-text2speech-1.17.9.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0053-httpclient-4.5.13.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0054-commons-codec-1.15.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0055-commons-io-2.11.0.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0056-commons-logging-1.2.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0057-netty-handler-4.1.82.Final.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0058-netty-codec-4.1.82.Final.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0059-netty-transport-classes-epoll-4.1.82.Final.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0060-netty-transport-native-unix-common-4.1.82.Final.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0061-netty-transport-4.1.82.Final.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0062-netty-buffer-4.1.82.Final.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0063-netty-resolver-4.1.82.Final.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0064-netty-common-4.1.82.Final.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0065-fastutil-8.5.9.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0066-jna-platform-5.12.1.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0067-jna-5.12.1.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0068-jopt-simple-5.0.4.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0069-commons-compress-1.21.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0070-commons-lang3-3.12.0.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0071-httpcore-4.4.15.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0072-log4j-core-2.19.0.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0073-log4j-slf4j2-impl-2.19.0.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0074-log4j-api-2.19.0.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0075-joml-1.10.5.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0076-lwjgl-glfw-3.3.1.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0077-lwjgl-glfw-3.3.1-natives-windows.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0078-lwjgl-glfw-3.3.1-natives-windows-arm64.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0079-lwjgl-glfw-3.3.1-natives-windows-x86.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0080-lwjgl-jemalloc-3.3.1.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0081-lwjgl-jemalloc-3.3.1-natives-windows.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0082-lwjgl-jemalloc-3.3.1-natives-windows-arm64.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0083-lwjgl-jemalloc-3.3.1-natives-windows-x86.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0084-lwjgl-openal-3.3.1.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0085-lwjgl-openal-3.3.1-natives-windows.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0086-lwjgl-openal-3.3.1-natives-windows-arm64.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0087-lwjgl-openal-3.3.1-natives-windows-x86.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0088-lwjgl-opengl-3.3.1.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0089-lwjgl-opengl-3.3.1-natives-windows.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0090-lwjgl-opengl-3.3.1-natives-windows-arm64.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0091-lwjgl-opengl-3.3.1-natives-windows-x86.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0092-lwjgl-stb-3.3.1.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0093-lwjgl-stb-3.3.1-natives-windows.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0094-lwjgl-stb-3.3.1-natives-windows-arm64.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0095-lwjgl-stb-3.3.1-natives-windows-x86.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0096-lwjgl-tinyfd-3.3.1.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0097-lwjgl-tinyfd-3.3.1-natives-windows.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0098-lwjgl-tinyfd-3.3.1-natives-windows-arm64.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0099-lwjgl-tinyfd-3.3.1-natives-windows-x86.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0100-lwjgl-3.3.1.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0101-lwjgl-3.3.1-natives-windows.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0102-lwjgl-3.3.1-natives-windows-arm64.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0103-lwjgl-3.3.1-natives-windows-x86.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0104-noexception-1.7.1.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0105-slf4j-api-2.0.1.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0106-plexus-utils-3.3.0.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0107-listenablefuture-9999.0-empty-to-avoid-conflict-with-guava.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0108-checker-qual-3.12.0.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0109-error_prone_annotations-2.11.0.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0110-j2objc-annotations-1.3.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0111-ST4-4.3.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0112-antlr-runtime-3.5.2.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0113-org.abego.treelayout.core-1.0.3.jar
+lib: /workspace/scratch/8b668d397669/qa-common/compile/cp/0114-javax.json-1.0.4.jar
+log: null
+input: /workspace/scratch/8b668d397669/qa-immersion-scenes/mapped.jar
+output: /workspace/scratch/8b668d397669/qa-immersion-scenes/remapped.jar
+threads: 1
+Names: /workspace/scratch/8b668d397669/qa-common/compile/tools/mappings.tsrg(reversed: false)
+Fix Annotations: false
+Fix Records: false
+Fix Identifiers: false
+Fix SourceFile: false
+Fix Line Numbers: false
+Strip codesigning signatures: false
+Adding Libraries to Inheritance
+Reading Input: /workspace/scratch/8b668d397669/qa-immersion-scenes/mapped.jar
+Adding input to inheritance map
+Processing entries
+Conflicting propagated mapping for net/minecraft/world/entity/LivingEntity/lambda$addAdditionalSaveData$3(Lnet/minecraft/nbt/CompoundTag;Lnet/minecraft/nbt/Tag;)V from net/minecraft/world/entity/player/Player/lambda$addAdditionalSaveData$3(Lnet/minecraft/nbt/CompoundTag;Lnet/minecraft/nbt/Tag;)V: lambda$addAdditionalSaveData$3 -> m_219754_
+Conflicting propagated mapping for dev/riftstrata/world/riftlife/FloatingWhale/getHurtSound(Lnet/minecraft/world/damagesource/DamageSource;)Lnet/minecraft/sounds/SoundEvent; from net/minecraft/world/entity/LivingEntity/getHurtSound(Lnet/minecraft/world/damagesource/DamageSource;)Lnet/minecraft/sounds/SoundEvent;: getHurtSound -> m_7975_
+Conflicting propagated mapping for dev/riftstrata/world/riftlife/FloatingWhale/getDimensions(Lnet/minecraft/world/entity/Pose;)Lnet/minecraft/world/entity/EntityDimensions; from net/minecraft/world/entity/LivingEntity/getDimensions(Lnet/minecraft/world/entity/Pose;)Lnet/minecraft/world/entity/EntityDimensions;: getDimensions -> m_6972_
+Conflicting propagated mapping for dev/riftstrata/world/riftlife/FloatingWhale/readAdditionalSaveData(Lnet/minecraft/nbt/CompoundTag;)V from net/minecraft/world/entity/Mob/readAdditionalSaveData(Lnet/minecraft/nbt/CompoundTag;)V: readAdditionalSaveData -> m_7378_
+Conflicting propagated mapping for dev/riftstrata/world/riftlife/FloatingWhale/onSyncedDataUpdated(Lnet/minecraft/network/syncher/EntityDataAccessor;)V from net/minecraft/world/entity/LivingEntity/onSyncedDataUpdated(Lnet/minecraft/network/syncher/EntityDataAccessor;)V: onSyncedDataUpdated -> m_7350_
+Conflicting propagated mapping for dev/riftstrata/world/riftlife/FloatingWhale/customServerAiStep()V from net/minecraft/world/entity/Mob/customServerAiStep()V: customServerAiStep -> m_8024_
+Conflicting propagated mapping for dev/riftstrata/world/riftlife/FloatingWhale/defineSynchedData()V from net/minecraft/world/entity/Mob/defineSynchedData()V: defineSynchedData -> m_8097_
+Conflicting propagated mapping for dev/riftstrata/world/riftlife/FloatingWhale/getDeathSound()Lnet/minecraft/sounds/SoundEvent; from net/minecraft/world/entity/LivingEntity/getDeathSound()Lnet/minecraft/sounds/SoundEvent;: getDeathSound -> m_5592_
+Conflicting propagated mapping for dev/riftstrata/world/riftlife/FloatingWhale/addAdditionalSaveData(Lnet/minecraft/nbt/CompoundTag;)V from net/minecraft/world/entity/Mob/addAdditionalSaveData(Lnet/minecraft/nbt/CompoundTag;)V: addAdditionalSaveData -> m_7380_
+Conflicting propagated mapping for dev/riftstrata/world/riftlife/FloatingWhale/getAmbientSound()Lnet/minecraft/sounds/SoundEvent; from net/minecraft/world/entity/Mob/getAmbientSound()Lnet/minecraft/sounds/SoundEvent;: getAmbientSound -> m_7515_
+Conflicting propagated mapping for dev/riftstrata/world/riftlife/FloatingWhale/causeFallDamage(FFLnet/minecraft/world/damagesource/DamageSource;)Z from net/minecraft/world/entity/LivingEntity/causeFallDamage(FFLnet/minecraft/world/damagesource/DamageSource;)Z: causeFallDamage -> m_142535_
+Conflicting propagated mapping for dev/riftstrata/world/riftlife/FloatingWhale/getBoundingBoxForCulling()Lnet/minecraft/world/phys/AABB; from net/minecraft/world/entity/LivingEntity/getBoundingBoxForCulling()Lnet/minecraft/world/phys/AABB;: getBoundingBoxForCulling -> m_6921_
+Conflicting propagated mapping for dev/riftstrata/world/riftlife/StarDeer/getHurtSound(Lnet/minecraft/world/damagesource/DamageSource;)Lnet/minecraft/sounds/SoundEvent; from net/minecraft/world/entity/LivingEntity/getHurtSound(Lnet/minecraft/world/damagesource/DamageSource;)Lnet/minecraft/sounds/SoundEvent;: getHurtSound -> m_7975_
+Conflicting propagated mapping for dev/riftstrata/world/riftlife/StarDeer/customServerAiStep()V from net/minecraft/world/entity/Mob/customServerAiStep()V: customServerAiStep -> m_8024_
+Conflicting propagated mapping for dev/riftstrata/world/riftlife/StarDeer/defineSynchedData()V from net/minecraft/world/entity/Mob/defineSynchedData()V: defineSynchedData -> m_8097_
+Conflicting propagated mapping for dev/riftstrata/world/riftlife/StarDeer/getDeathSound()Lnet/minecraft/sounds/SoundEvent; from net/minecraft/world/entity/LivingEntity/getDeathSound()Lnet/minecraft/sounds/SoundEvent;: getDeathSound -> m_5592_
+Conflicting propagated mapping for dev/riftstrata/world/riftlife/StarDeer/playStepSound(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;)V from net/minecraft/world/entity/Entity/playStepSound(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;)V: playStepSound -> m_7355_
+Conflicting propagated mapping for dev/riftstrata/world/riftlife/StarDeer/registerGoals()V from net/minecraft/world/entity/Mob/registerGoals()V: registerGoals -> m_8099_
+Conflicting propagated mapping for dev/riftstrata/world/riftlife/CrystalButterfly/getHurtSound(Lnet/minecraft/world/damagesource/DamageSource;)Lnet/minecraft/sounds/SoundEvent; from net/minecraft/world/entity/LivingEntity/getHurtSound(Lnet/minecraft/world/damagesource/DamageSource;)Lnet/minecraft/sounds/SoundEvent;: getHurtSound -> m_7975_
+Conflicting propagated mapping for dev/riftstrata/world/riftlife/CrystalButterfly/getDimensions(Lnet/minecraft/world/entity/Pose;)Lnet/minecraft/world/entity/EntityDimensions; from net/minecraft/world/entity/LivingEntity/getDimensions(Lnet/minecraft/world/entity/Pose;)Lnet/minecraft/world/entity/EntityDimensions;: getDimensions -> m_6972_
+Conflicting propagated mapping for dev/riftstrata/world/riftlife/CrystalButterfly/readAdditionalSaveData(Lnet/minecraft/nbt/CompoundTag;)V from net/minecraft/world/entity/Mob/readAdditionalSaveData(Lnet/minecraft/nbt/CompoundTag;)V: readAdditionalSaveData -> m_7378_
+Conflicting propagated mapping for dev/riftstrata/world/riftlife/CrystalButterfly/onSyncedDataUpdated(Lnet/minecraft/network/syncher/EntityDataAccessor;)V from net/minecraft/world/entity/LivingEntity/onSyncedDataUpdated(Lnet/minecraft/network/syncher/EntityDataAccessor;)V: onSyncedDataUpdated -> m_7350_
+Conflicting propagated mapping for dev/riftstrata/world/riftlife/CrystalButterfly/customServerAiStep()V from net/minecraft/world/entity/Mob/customServerAiStep()V: customServerAiStep -> m_8024_
+Conflicting propagated mapping for dev/riftstrata/world/riftlife/CrystalButterfly/defineSynchedData()V from net/minecraft/world/entity/Mob/defineSynchedData()V: defineSynchedData -> m_8097_
+Conflicting propagated mapping for dev/riftstrata/world/riftlife/CrystalButterfly/getDeathSound()Lnet/minecraft/sounds/SoundEvent; from net/minecraft/world/entity/LivingEntity/getDeathSound()Lnet/minecraft/sounds/SoundEvent;: getDeathSound -> m_5592_
+Conflicting propagated mapping for dev/riftstrata/world/riftlife/CrystalButterfly/addAdditionalSaveData(Lnet/minecraft/nbt/CompoundTag;)V from net/minecraft/world/entity/Mob/addAdditionalSaveData(Lnet/minecraft/nbt/CompoundTag;)V: addAdditionalSaveData -> m_7380_
+Conflicting propagated mapping for dev/riftstrata/world/riftlife/CrystalButterfly/getAmbientSound()Lnet/minecraft/sounds/SoundEvent; from net/minecraft/world/entity/Mob/getAmbientSound()Lnet/minecraft/sounds/SoundEvent;: getAmbientSound -> m_7515_
+Conflicting propagated mapping for dev/riftstrata/world/riftlife/CrystalButterfly/causeFallDamage(FFLnet/minecraft/world/damagesource/DamageSource;)Z from net/minecraft/world/entity/LivingEntity/causeFallDamage(FFLnet/minecraft/world/damagesource/DamageSource;)Z: causeFallDamage -> m_142535_
+Conflicting propagated mapping for dev/riftstrata/world/riftlife/CrystalButterfly/getBoundingBoxForCulling()Lnet/minecraft/world/phys/AABB; from net/minecraft/world/entity/LivingEntity/getBoundingBoxForCulling()Lnet/minecraft/world/phys/AABB;: getBoundingBoxForCulling -> m_6921_
+Conflicting propagated mapping for dev/riftstrata/world/wildlife/WildMonster/getHurtSound(Lnet/minecraft/world/damagesource/DamageSource;)Lnet/minecraft/sounds/SoundEvent; from net/minecraft/world/entity/monster/Monster/getHurtSound(Lnet/minecraft/world/damagesource/DamageSource;)Lnet/minecraft/sounds/SoundEvent;: getHurtSound -> m_7975_
+Conflicting propagated mapping for dev/riftstrata/world/wildlife/WildMonster/getDeathSound()Lnet/minecraft/sounds/SoundEvent; from net/minecraft/world/entity/monster/Monster/getDeathSound()Lnet/minecraft/sounds/SoundEvent;: getDeathSound -> m_5592_
+Conflicting propagated mapping for dev/riftstrata/world/wildlife/WildMonster/hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z from net/minecraft/world/entity/LivingEntity/hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z: hurt -> m_6469_
+Conflicting propagated mapping for dev/riftstrata/world/wildlife/WildMonster/doHurtTarget(Lnet/minecraft/world/entity/Entity;)Z from net/minecraft/world/entity/Mob/doHurtTarget(Lnet/minecraft/world/entity/Entity;)Z: doHurtTarget -> m_7327_
+Conflicting propagated mapping for dev/riftstrata/world/wildlife/BellKeeper/readAdditionalSaveData(Lnet/minecraft/nbt/CompoundTag;)V from net/minecraft/world/entity/Mob/readAdditionalSaveData(Lnet/minecraft/nbt/CompoundTag;)V: readAdditionalSaveData -> m_7378_
+Conflicting propagated mapping for dev/riftstrata/world/wildlife/BellKeeper/addAdditionalSaveData(Lnet/minecraft/nbt/CompoundTag;)V from net/minecraft/world/entity/Mob/addAdditionalSaveData(Lnet/minecraft/nbt/CompoundTag;)V: addAdditionalSaveData -> m_7380_
+Conflicting propagated mapping for dev/riftstrata/world/wildlife/BellKeeper/hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z from dev/riftstrata/world/wildlife/WildMonster/hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z: hurt -> m_6469_
+Conflicting propagated mapping for dev/riftstrata/world/wildlife/BellKeeper/getMobType()Lnet/minecraft/world/entity/MobType; from net/minecraft/world/entity/LivingEntity/getMobType()Lnet/minecraft/world/entity/MobType;: getMobType -> m_6336_
+Conflicting propagated mapping for dev/riftstrata/world/wildlife/BellKeeper/doHurtTarget(Lnet/minecraft/world/entity/Entity;)Z from dev/riftstrata/world/wildlife/WildMonster/doHurtTarget(Lnet/minecraft/world/entity/Entity;)Z: doHurtTarget -> m_7327_
+Conflicting propagated mapping for dev/riftstrata/world/wildlife/BellKeeper/playStepSound(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;)V from net/minecraft/world/entity/Entity/playStepSound(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;)V: playStepSound -> m_7355_
+Conflicting propagated mapping for dev/riftstrata/world/wildlife/BellKeeper/registerGoals()V from net/minecraft/world/entity/Mob/registerGoals()V: registerGoals -> m_8099_
+Conflicting propagated mapping for dev/riftstrata/world/riftlife/CourtGuard/getHurtSound(Lnet/minecraft/world/damagesource/DamageSource;)Lnet/minecraft/sounds/SoundEvent; from net/minecraft/world/entity/monster/Monster/getHurtSound(Lnet/minecraft/world/damagesource/DamageSource;)Lnet/minecraft/sounds/SoundEvent;: getHurtSound -> m_7975_
+Conflicting propagated mapping for dev/riftstrata/world/riftlife/CourtGuard/readAdditionalSaveData(Lnet/minecraft/nbt/CompoundTag;)V from net/minecraft/world/entity/Mob/readAdditionalSaveData(Lnet/minecraft/nbt/CompoundTag;)V: readAdditionalSaveData -> m_7378_
+Conflicting propagated mapping for dev/riftstrata/world/riftlife/CourtGuard/customServerAiStep()V from net/minecraft/world/entity/Mob/customServerAiStep()V: customServerAiStep -> m_8024_
+Conflicting propagated mapping for dev/riftstrata/world/riftlife/CourtGuard/defineSynchedData()V from net/minecraft/world/entity/Mob/defineSynchedData()V: defineSynchedData -> m_8097_
+Conflicting propagated mapping for dev/riftstrata/world/riftlife/CourtGuard/getDeathSound()Lnet/minecraft/sounds/SoundEvent; from net/minecraft/world/entity/monster/Monster/getDeathSound()Lnet/minecraft/sounds/SoundEvent;: getDeathSound -> m_5592_
+Conflicting propagated mapping for dev/riftstrata/world/riftlife/CourtGuard/addAdditionalSaveData(Lnet/minecraft/nbt/CompoundTag;)V from net/minecraft/world/entity/Mob/addAdditionalSaveData(Lnet/minecraft/nbt/CompoundTag;)V: addAdditionalSaveData -> m_7380_
+Conflicting propagated mapping for dev/riftstrata/world/riftlife/CourtGuard/hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z from net/minecraft/world/entity/LivingEntity/hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z: hurt -> m_6469_
+Conflicting propagated mapping for dev/riftstrata/world/riftlife/CourtGuard/playStepSound(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;)V from net/minecraft/world/entity/Entity/playStepSound(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;)V: playStepSound -> m_7355_
+Conflicting propagated mapping for dev/riftstrata/world/riftlife/CourtGuard/registerGoals()V from net/minecraft/world/entity/Mob/registerGoals()V: registerGoals -> m_8099_
+Conflicting propagated mapping for dev/riftstrata/world/riftlife/CourtGuard/getStandingEyeHeight(Lnet/minecraft/world/entity/Pose;Lnet/minecraft/world/entity/EntityDimensions;)F from net/minecraft/world/entity/LivingEntity/getStandingEyeHeight(Lnet/minecraft/world/entity/Pose;Lnet/minecraft/world/entity/EntityDimensions;)F: getStandingEyeHeight -> m_6431_
+Conflicting propagated mapping for dev/riftstrata/world/riftlife/LostSentinel/getHurtSound(Lnet/minecraft/world/damagesource/DamageSource;)Lnet/minecraft/sounds/SoundEvent; from net/minecraft/world/entity/monster/Monster/getHurtSound(Lnet/minecraft/world/damagesource/DamageSource;)Lnet/minecraft/sounds/SoundEvent;: getHurtSound -> m_7975_
+Conflicting propagated mapping for dev/riftstrata/world/riftlife/LostSentinel/readAdditionalSaveData(Lnet/minecraft/nbt/CompoundTag;)V from net/minecraft/world/entity/Mob/readAdditionalSaveData(Lnet/minecraft/nbt/CompoundTag;)V: readAdditionalSaveData -> m_7378_
+Conflicting propagated mapping for dev/riftstrata/world/riftlife/LostSentinel/customServerAiStep()V from net/minecraft/world/entity/Mob/customServerAiStep()V: customServerAiStep -> m_8024_
+Conflicting propagated mapping for dev/riftstrata/world/riftlife/LostSentinel/defineSynchedData()V from net/minecraft/world/entity/Mob/defineSynchedData()V: defineSynchedData -> m_8097_
+Conflicting propagated mapping for dev/riftstrata/world/riftlife/LostSentinel/getDeathSound()Lnet/minecraft/sounds/SoundEvent; from net/minecraft/world/entity/monster/Monster/getDeathSound()Lnet/minecraft/sounds/SoundEvent;: getDeathSound -> m_5592_
+Conflicting propagated mapping for dev/riftstrata/world/riftlife/LostSentinel/addAdditionalSaveData(Lnet/minecraft/nbt/CompoundTag;)V from net/minecraft/world/entity/Mob/addAdditionalSaveData(Lnet/minecraft/nbt/CompoundTag;)V: addAdditionalSaveData -> m_7380_
+Conflicting propagated mapping for dev/riftstrata/world/riftlife/LostSentinel/hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z from net/minecraft/world/entity/LivingEntity/hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z: hurt -> m_6469_
+Conflicting propagated mapping for dev/riftstrata/world/riftlife/LostSentinel/playStepSound(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;)V from net/minecraft/world/entity/Entity/playStepSound(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;)V: playStepSound -> m_7355_
+Conflicting propagated mapping for dev/riftstrata/world/riftlife/LostSentinel/registerGoals()V from net/minecraft/world/entity/Mob/registerGoals()V: registerGoals -> m_8099_
+Conflicting propagated mapping for dev/riftstrata/world/wildlife/LamplessWatchman/customServerAiStep()V from net/minecraft/world/entity/Mob/customServerAiStep()V: customServerAiStep -> m_8024_
+Conflicting propagated mapping for dev/riftstrata/world/wildlife/LamplessWatchman/defineSynchedData()V from net/minecraft/world/entity/Mob/defineSynchedData()V: defineSynchedData -> m_8097_
+Conflicting propagated mapping for dev/riftstrata/world/wildlife/LamplessWatchman/hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z from dev/riftstrata/world/wildlife/WildMonster/hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z: hurt -> m_6469_
+Conflicting propagated mapping for dev/riftstrata/world/wildlife/LamplessWatchman/getMobType()Lnet/minecraft/world/entity/MobType; from net/minecraft/world/entity/LivingEntity/getMobType()Lnet/minecraft/world/entity/MobType;: getMobType -> m_6336_
+Conflicting propagated mapping for dev/riftstrata/world/wildlife/LamplessWatchman/doHurtTarget(Lnet/minecraft/world/entity/Entity;)Z from dev/riftstrata/world/wildlife/WildMonster/doHurtTarget(Lnet/minecraft/world/entity/Entity;)Z: doHurtTarget -> m_7327_
+Conflicting propagated mapping for dev/riftstrata/world/wildlife/LamplessWatchman/registerGoals()V from net/minecraft/world/entity/Mob/registerGoals()V: registerGoals -> m_8099_
+Conflicting propagated mapping for dev/riftstrata/world/wildlife/LamplessWatchman/updateDynamicGameEventListener(Ljava/util/function/BiConsumer;)V from net/minecraft/world/entity/Entity/updateDynamicGameEventListener(Ljava/util/function/BiConsumer;)V: updateDynamicGameEventListener -> m_213651_
+Conflicting propagated mapping for dev/riftstrata/world/wildlife/SilentMiner/customServerAiStep()V from net/minecraft/world/entity/Mob/customServerAiStep()V: customServerAiStep -> m_8024_
+Conflicting propagated mapping for dev/riftstrata/world/wildlife/SilentMiner/defineSynchedData()V from net/minecraft/world/entity/Mob/defineSynchedData()V: defineSynchedData -> m_8097_
+Conflicting propagated mapping for dev/riftstrata/world/wildlife/SilentMiner/hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z from dev/riftstrata/world/wildlife/WildMonster/hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z: hurt -> m_6469_
+Conflicting propagated mapping for dev/riftstrata/world/wildlife/SilentMiner/getMobType()Lnet/minecraft/world/entity/MobType; from net/minecraft/world/entity/LivingEntity/getMobType()Lnet/minecraft/world/entity/MobType;: getMobType -> m_6336_
+Conflicting propagated mapping for dev/riftstrata/world/wildlife/SilentMiner/doHurtTarget(Lnet/minecraft/world/entity/Entity;)Z from dev/riftstrata/world/wildlife/WildMonster/doHurtTarget(Lnet/minecraft/world/entity/Entity;)Z: doHurtTarget -> m_7327_
+Conflicting propagated mapping for dev/riftstrata/world/wildlife/SilentMiner/registerGoals()V from net/minecraft/world/entity/Mob/registerGoals()V: registerGoals -> m_8099_
+Conflicting propagated mapping for dev/riftstrata/world/wildlife/SilentMiner/updateDynamicGameEventListener(Ljava/util/function/BiConsumer;)V from net/minecraft/world/entity/Entity/updateDynamicGameEventListener(Ljava/util/function/BiConsumer;)V: updateDynamicGameEventListener -> m_213651_
+Conflicting propagated mapping for dev/riftstrata/world/ancient/RuinScavenger/getHurtSound(Lnet/minecraft/world/damagesource/DamageSource;)Lnet/minecraft/sounds/SoundEvent; from net/minecraft/world/entity/LivingEntity/getHurtSound(Lnet/minecraft/world/damagesource/DamageSource;)Lnet/minecraft/sounds/SoundEvent;: getHurtSound -> m_7975_
+Conflicting propagated mapping for dev/riftstrata/world/ancient/RuinScavenger/readAdditionalSaveData(Lnet/minecraft/nbt/CompoundTag;)V from net/minecraft/world/entity/Mob/readAdditionalSaveData(Lnet/minecraft/nbt/CompoundTag;)V: readAdditionalSaveData -> m_7378_
+Conflicting propagated mapping for dev/riftstrata/world/ancient/RuinScavenger/die(Lnet/minecraft/world/damagesource/DamageSource;)V from net/minecraft/world/entity/LivingEntity/die(Lnet/minecraft/world/damagesource/DamageSource;)V: die -> m_6667_
+Conflicting propagated mapping for dev/riftstrata/world/ancient/RuinScavenger/tick()V from net/minecraft/world/entity/Mob/tick()V: tick -> m_8119_
+Conflicting propagated mapping for dev/riftstrata/world/ancient/RuinScavenger/defineSynchedData()V from net/minecraft/world/entity/Mob/defineSynchedData()V: defineSynchedData -> m_8097_
+Conflicting propagated mapping for dev/riftstrata/world/ancient/RuinScavenger/getDeathSound()Lnet/minecraft/sounds/SoundEvent; from net/minecraft/world/entity/LivingEntity/getDeathSound()Lnet/minecraft/sounds/SoundEvent;: getDeathSound -> m_5592_
+Conflicting propagated mapping for dev/riftstrata/world/ancient/RuinScavenger/addAdditionalSaveData(Lnet/minecraft/nbt/CompoundTag;)V from net/minecraft/world/entity/Mob/addAdditionalSaveData(Lnet/minecraft/nbt/CompoundTag;)V: addAdditionalSaveData -> m_7380_
+Conflicting propagated mapping for dev/riftstrata/world/ancient/RuinScavenger/hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z from net/minecraft/world/entity/LivingEntity/hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z: hurt -> m_6469_
+Conflicting propagated mapping for dev/riftstrata/world/ancient/RuinScavenger/shouldDropLoot()Z from net/minecraft/world/entity/LivingEntity/shouldDropLoot()Z: shouldDropLoot -> m_6125_
+Conflicting propagated mapping for dev/riftstrata/world/ancient/RuinScavenger/playStepSound(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;)V from net/minecraft/world/entity/Entity/playStepSound(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;)V: playStepSound -> m_7355_
+Conflicting propagated mapping for dev/riftstrata/world/ancient/RuinScavenger/canPickUpLoot()Z from net/minecraft/world/entity/Mob/canPickUpLoot()Z: canPickUpLoot -> m_21531_
+Conflicting propagated mapping for dev/riftstrata/world/ancient/RuinScavenger/registerGoals()V from net/minecraft/world/entity/Mob/registerGoals()V: registerGoals -> m_8099_
+Conflicting propagated mapping for dev/riftstrata/world/ancient/RuinScavenger/positionRider(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/entity/Entity$MoveFunction;)V from net/minecraft/world/entity/Entity/positionRider(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/entity/Entity$MoveFunction;)V: positionRider -> m_19956_
+Adding extras
+Sorting
+Writing Output: /workspace/scratch/8b668d397669/qa-immersion-scenes/remapped.jar
+  META-INF/
+  META-INF/MANIFEST.MF
+  privateqa/
+  privateqa/wild275/
+  privateqa/wild275/SceneObserver.class
