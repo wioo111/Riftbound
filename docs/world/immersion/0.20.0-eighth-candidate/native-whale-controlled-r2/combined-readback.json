@@ -1,0 +1,76 @@
+{
+  "scope": "exact eighth natural whale + explicitly one COMMAND-born butterfly; creative synthetic observer; no natural butterfly-coexistence claim",
+  "exact_product_sha": "a2dec407cf5814a4e160afc833d331888b7ca33ca8be3eff2210774880e9aa7c",
+  "original_r1": {
+    "passed": false,
+    "rc": 0,
+    "eof": true,
+    "four_dimensions_saved": true,
+    "saved_dimension_ids": [
+      "minecraft:overworld",
+      "minecraft:the_nether",
+      "minecraft:the_end",
+      "riftstrata:far_rift"
+    ],
+    "stop": [
+      "native-result"
+    ],
+    "result": [
+      "WHALE_FOLLOW8 RESULT pass=false reason=HOLD historic whale missing/tick unavailable ticks=959 observing=900 playerTicks=959 adultTicks=596 signalTicksOutside=561 signalAbsent=35 historicalWhaleDisk=true historicalButterflyDisk=false entered=0 followedTicks=0 actualFollowingDistance=0.0 actualWhaleDisplacement=10.406221070079816 relationExited=0 followedUUID=null controlledPlacement=false placedUUID=null forced=0 HP=20.0"
+    ],
+    "source_before_after": [
+      98,
+      "de8b2cfc2d08786b267fc9c424564bcdfb49d9d3810c5ec57648720c5d61ded8"
+    ],
+    "raw_sha": "45fdb3ee96dca6074ff40b43208924f5cfecbf527c7065ad6a5fe9f0a15970d2",
+    "controlled_initial_placement_requested": true
+  },
+  "controlled_r2": {
+    "passed": false,
+    "rc": 0,
+    "eof": true,
+    "four_dimensions_saved": true,
+    "saved_dimension_ids": [
+      "minecraft:overworld",
+      "minecraft:the_nether",
+      "minecraft:the_end",
+      "riftstrata:far_rift"
+    ],
+    "stop": [
+      "native-result"
+    ],
+    "result": [
+      "WHALE_FOLLOW8 RESULT pass=false reason=completed ticks=311 observing=252 playerTicks=311 adultTicks=141 signalTicksOutside=141 signalAbsent=0 historicalWhaleDisk=true historicalButterflyDisk=false actualControlledButterfly=true commandOrigin=true entered=1 followedTicks=100 actualFollowingDistance=7.9528705261391 actualWhaleDisplacement=6.795853488199397 relationExited=1 followedUUID=828b77df-aa13-442b-9879-a047136e1f9b controlledPlacement=true placedUUID=828b77df-aa13-442b-9879-a047136e1f9b forced=0 HP=20.0"
+    ],
+    "source_before_after": [
+      98,
+      "de8b2cfc2d08786b267fc9c424564bcdfb49d9d3810c5ec57648720c5d61ded8"
+    ],
+    "raw_sha": "6b61e84389a528c610b0dc5b880950976368f7779f11499410de19c88600a075",
+    "controlled_initial_placement_requested": true
+  },
+  "combined_observed_acceptance": {
+    "native_signal_below_adult_core": true,
+    "native_signal_absence": 35,
+    "natural_historical_whale_uuid": "3096f679-9546-4241-9a64-23dec3228986",
+    "controlled_native_butterfly_uuid": "828b77df-aa13-442b-9879-a047136e1f9b",
+    "controlled_command_spawn_count": 1,
+    "native_relation_follow_ticks": 100,
+    "native_actual_movement": 7.9528705261391,
+    "native_relation_exit": true,
+    "raw_r2_predicate": false,
+    "reason_raw_r2_false": "requirement same-run signalAbsent >0 not reached before successful normal 100-tick relation expiry; independent exact R1 observed 35 absent; original R2 raw retained unchanged",
+    "forced_chunks": 0,
+    "normal_four_dim_saves_both": true
+  },
+  "files": {
+    "whale-flight-eighth/runtime-20261223-111219/native.log": "45fdb3ee96dca6074ff40b43208924f5cfecbf527c7065ad6a5fe9f0a15970d2",
+    "whale-flight-eighth/runtime-20261223-111219/terminal.json": "dbf2baba5a687ff87695cb8c56c199e3f24062218f2a761c22748a4a29a86b68",
+    "whale-flight-eighth-r2/runtime-20261223-111924/native.log": "6b61e84389a528c610b0dc5b880950976368f7779f11499410de19c88600a075",
+    "whale-flight-eighth-r2/runtime-20261223-111924/terminal.json": "575bc726a4cb965562653d1b0e7edd77dae37e8b83d32e136b44097c9e09ecc2",
+    "whale-flight-eighth-r2/WhaleFollowObserver.java": "b37d352ea39863e844374c32d3fe66e2e221b207228990da3d77e5f6cdbb8be8",
+    "whale-flight-eighth-r2/build.sh": "35b0a64e81ef1f84092005d314679e6917d4323a71fc5c44b915f4fe85ed8456",
+    "whale-flight-eighth-r2/run.py": "fb219b0899cb98d36a039ea61874da6fab56de88dd298ed7e362b092864c2009",
+    "whale-flight-eighth-r2/NEVER-SHIP-whale-follow8-r2.jar": "609b2a4ef78c69c34962974c9157f7f61a453f003ef48021cb620db4a6255b8b"
+  }
+}

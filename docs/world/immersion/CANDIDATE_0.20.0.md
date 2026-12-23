@@ -7,7 +7,7 @@
 - [实际35种图形客户端验收](35-native-client-71f81f79/README.md)；[第七四处模型修复与实际旧存档重登](0.20.0-seventh-client/README.md)；第八精确包短图形验收另记。
 - [天然沉船结构、两个真实入口、取物及返程](native-wreck109-825cc7ea/README.md) 已通过。未使用专属探索装备或强制加载，该证据属于受控生存路线验证。
 - [天然浅池与三只自然鹿](native-deer-pool-825cc7ea/README.md) 已确认自然生成，首次观察未见饮水。第八增加短距离寻水；实际饮水尚待有效对照。
-- [第八实际成年鲸飞行信号、鹿首次短验证](0.20.0-eighth-candidate/native-first-scenes/README.md)：561个有效信号在成人实际碰撞体外，35个自然缺席采样。既有远处蝶群保持原生栖息点，本轮未见跟随；不冒称联动完成。
+- [第八实际成年鲸飞行信号、鹿首次短验证](0.20.0-eighth-candidate/native-first-scenes/README.md)：561个有效信号在成人实际碰撞体外，35个自然缺席采样。既有远处蝶群保持原生栖息点。随后[受控单蝶实际跟随](0.20.0-eighth-candidate/native-whale-controlled-r2/README.md)：同一自然成年鲸，实际连续100刻跟随、移动7.953格、期限解除关系且无核心相交。已验证实际机制，不将受控生成冒称自然共同栖息。
 - [当前生态联动证据表](0.20.0-seventh-candidate/ecology-evidence.md)：独立区分真实角色参与、命令辅助、代码核查和暂缺证据。
 - [历史PR逐项复核](remote-pr-reconciliation/README.md)：旧开发任务不得仅凭源码相似、合并或工单状态认定完成。
 

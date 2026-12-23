@@ -1,0 +1,26 @@
+{
+  "native.log": {
+    "original_sha256": "6b61e84389a528c610b0dc5b880950976368f7779f11499410de19c88600a075",
+    "archived_sha256": "066a7b292f0344293f3d68b199370dfca914196e0b60f39f49845e269130e535"
+  },
+  "terminal.json": {
+    "original_sha256": "575bc726a4cb965562653d1b0e7edd77dae37e8b83d32e136b44097c9e09ecc2",
+    "archived_sha256": "575bc726a4cb965562653d1b0e7edd77dae37e8b83d32e136b44097c9e09ecc2"
+  },
+  "combined-readback.json": {
+    "original_sha256": "7fbec5170e92448a24f1a7b5c87524dc8a7e931d6c049dc3b08e6f52cfca9f65",
+    "archived_sha256": "7fbec5170e92448a24f1a7b5c87524dc8a7e931d6c049dc3b08e6f52cfca9f65"
+  },
+  "WhaleFollowObserver.java": {
+    "original_sha256": "b37d352ea39863e844374c32d3fe66e2e221b207228990da3d77e5f6cdbb8be8",
+    "archived_sha256": "b37d352ea39863e844374c32d3fe66e2e221b207228990da3d77e5f6cdbb8be8"
+  },
+  "build.sh": {
+    "original_sha256": "35b0a64e81ef1f84092005d314679e6917d4323a71fc5c44b915f4fe85ed8456",
+    "archived_sha256": "35b0a64e81ef1f84092005d314679e6917d4323a71fc5c44b915f4fe85ed8456"
+  },
+  "run.py": {
+    "original_sha256": "fb219b0899cb98d36a039ea61874da6fab56de88dd298ed7e362b092864c2009",
+    "archived_sha256": "fb219b0899cb98d36a039ea61874da6fab56de88dd298ed7e362b092864c2009"
+  }
+}

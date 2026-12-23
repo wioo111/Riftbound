@@ -1,0 +1,24 @@
+{
+  "passed": false,
+  "rc": 0,
+  "eof": true,
+  "four_dimensions_saved": true,
+  "saved_dimension_ids": [
+    "minecraft:overworld",
+    "minecraft:the_nether",
+    "minecraft:the_end",
+    "riftstrata:far_rift"
+  ],
+  "stop": [
+    "native-result"
+  ],
+  "result": [
+    "WHALE_FOLLOW8 RESULT pass=false reason=completed ticks=311 observing=252 playerTicks=311 adultTicks=141 signalTicksOutside=141 signalAbsent=0 historicalWhaleDisk=true historicalButterflyDisk=false actualControlledButterfly=true commandOrigin=true entered=1 followedTicks=100 actualFollowingDistance=7.9528705261391 actualWhaleDisplacement=6.795853488199397 relationExited=1 followedUUID=828b77df-aa13-442b-9879-a047136e1f9b controlledPlacement=true placedUUID=828b77df-aa13-442b-9879-a047136e1f9b forced=0 HP=20.0"
+  ],
+  "source_before_after": [
+    98,
+    "de8b2cfc2d08786b267fc9c424564bcdfb49d9d3810c5ec57648720c5d61ded8"
+  ],
+  "raw_sha": "6b61e84389a528c610b0dc5b880950976368f7779f11499410de19c88600a075",
+  "controlled_initial_placement_requested": true
+}
