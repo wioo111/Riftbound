@@ -61,6 +61,11 @@ def generate(target=ASSET):
         box(n,[x-1,5,-10],[2,1,2],'web')
         box(n,[x-2,5,-11],[1,1,2],'skin')
         box(n,[x+2,5,-10],[1,1,2],'skin')
+        # A short proximal wrist seat keeps the complete hand attached under all original clips.
+        for cube in bones[n]['cubes']:
+            cube['origin'][1]+=.75;cube['origin'][2]+=.75
+            if 'pivot' in cube:
+                cube['pivot'][1]+=.75;cube['pivot'][2]+=.75
     # One shoulder has a small organic debris load; other remains unobstructed.
     joint('weed_root',[-5,17,3],'body')
     box('weed_root',[-7,15,3],[4,2,3],'silt',[0,0,-12])

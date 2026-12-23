@@ -55,7 +55,7 @@ def _generate(target):
     b('fluke',[-1,3,15],[2,3,2],0,[-12,0,0]);b('fluke',[-1,2,16],[2,2,2],3,[-17,0,0])
     j('dorsal',[0,10,0],'trunk');b('dorsal',[-1,10,-2],[2,5,4],0,[22,0,0])
     b('dorsal',[-1,13,0],[2,2,2],0,[22,0,0])
-    b('dorsal',[-1,11,3],[2,2,1],3,[15,0,0]) # rear edge notch
+    b('dorsal',[-1,11,1.5],[2,2,1],3,[15,0,0]) # rear edge notch
     for side,sgn in [('l',-1),('r',1)]:
         n='fin_'+side;j(n,[sgn*3,5,-2],'trunk')
         b(n,[sgn*3-5 if sgn==-1 else sgn*3,4,-2],[5,1,4],0,[0,sgn*17,sgn*9])

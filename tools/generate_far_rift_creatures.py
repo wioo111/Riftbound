@@ -391,6 +391,16 @@ def whale():
             r.bone(end,[x,joint,z],name)
             r.box(end,[x-1,tip+1,z-1],[2,joint-tip-1,2],'vein',[13+i*3,0,side*(12+i)])
             r.box(end,[x-1,tip,z-1],[2,2,2],'tip')
+            # Seat the two distal staggered barbels into the angled parent rod.
+            if i in (1,2):
+                distal=r.bones[end]
+                distal['pivot']=[x,joint,z+.5]
+                for cube in distal['cubes']:
+                    cube['origin'][2]+=.5
+                    if 'pivot' in cube:
+                        old=cube['pivot']
+                        cube['pivot']=[old[0],old[1],old[2]+.5]
+                if i==1:distal['cubes'][1]['origin'][2]+=.5
             tracks[name]=loop(156,[0,0,side*(4+i)],[11+i,0,-side*4],[-7-i,0,side*8])
             tracks[end]=loop(156,[-7,0,0],[8+i,0,side*8],[4+i,0,-side*8])
             breath[name]=loop(32,[0,0,0],[4+i,0,side*3])
