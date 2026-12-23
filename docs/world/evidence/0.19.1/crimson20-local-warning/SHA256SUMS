@@ -1,0 +1,13 @@
+1fed5a31605d7db505ad3217ffab587a1e5825e8585d1a4f0f7e3da9916a8925  ./A-old-full/input.json
+42f6b1a80d86d17a2b877f70963d683ca6ef1c96ff0ce47200c7cf878468bbc4  ./A-old-full/native.log
+8f3c22a6de6aba33af1dc65d702a3609988e7cd6a540838a2604ca153d82cd83  ./A-old-full/terminal.json
+e799099a5a2c043ec9ce97619856ab15f8de301c3a9c48c1a767e06366f461c5  ./B-new-mouth/input.json
+af986f896d7e85236e955da5c58e860f22045cf87753449f8ae0d4abd71aabb4  ./B-new-mouth/native.log
+a6dbaf36e5d538e532c8fe190c71cbe1ed6c93bef94a8a715fa253701985c0d6  ./B-new-mouth/terminal.json
+73abf7606bf23d8d6f0b9d1bc52ec40c29e0062fc9f9511e1cfb7404f0633d49  ./CrimsonCueNative20.java
+294d5fe95c74a4a9573f4c0903288821082baa80d03d7cab30e8617bb2c56204  ./README.zh-CN.md
+92f1ae035eb201ec5361103400240655f1a25fae91162849f34cb74cd9bbab23  ./build-private-cue.sh
+1f8e6d5d2cef233cb28e9af807f4e547ce8b8b9543a1ef3fefb3e313995c8146  ./crimson-lair-cue.patch
+bc7cf47b3df9338194f697be9ae0f4973d0ad0793b8f76bbba9d764fc2df2730  ./native-cue.py
+f0846f9c9f5c6106e723b67b83bea629c0e05a2477d918240ecd58aace622c67  ./receipt.json
+a621d7094a74af057f5a9ae3c2c68fa416decb0101012513c37f9a64afeb6b6b  ./stage-cue.py

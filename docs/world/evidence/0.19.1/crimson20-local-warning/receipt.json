@@ -1,0 +1,9 @@
+{
+  "a": "07a71bb5f3f1050e5a4b13d45b7ff35d4d509ad5ee8cc9c5f0f6d177459e8b56",
+  "b": "a4359403fc2955870067f447f1b1deaf82c25cad525978d22ccb6d978b24c1fd",
+  "observer": "f2a9793133825123da330656411bea2c83ac812becf11bea87a89b38d6c23a87",
+  "production_delta": [
+    "dev/riftstrata/Riftstrata.class",
+    "dev/riftstrata/world/CrimsonLairCue.class"
+  ]
+}
