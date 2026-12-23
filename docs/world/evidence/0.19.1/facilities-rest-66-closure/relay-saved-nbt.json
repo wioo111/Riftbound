@@ -1,0 +1,71 @@
+{
+  "seed": 3069,
+  "native_starts": [
+    [
+      -72,
+      7
+    ],
+    [
+      -205,
+      79
+    ]
+  ],
+  "actual_saved_relay_states": {
+    "(-1141, 69, 123)": {
+      "Name": "minecraft:chiseled_deepslate"
+    },
+    "(-1141, 70, 123)": {
+      "Name": "minecraft:lodestone"
+    },
+    "(-1141, 71, 123)": {
+      "Properties": {
+        "lit": "true"
+      },
+      "Name": "minecraft:redstone_lamp"
+    },
+    "(-1141, 72, 123)": {
+      "Properties": {
+        "face": "floor",
+        "powered": "true",
+        "facing": "south"
+      },
+      "Name": "minecraft:lever"
+    },
+    "(-3275, 72, 1269)": {
+      "Name": "minecraft:chiseled_deepslate"
+    },
+    "(-3275, 73, 1269)": {
+      "Name": "minecraft:lodestone"
+    },
+    "(-3275, 74, 1269)": {
+      "Properties": {
+        "lit": "true"
+      },
+      "Name": "minecraft:redstone_lamp"
+    },
+    "(-3275, 75, 1269)": {
+      "Properties": {
+        "face": "floor",
+        "powered": "true",
+        "facing": "south"
+      },
+      "Name": "minecraft:lever"
+    }
+  },
+  "actual_saved_overworld_gates": {
+    "(0, -56, 0)": {
+      "Name": "minecraft:lodestone"
+    },
+    "(0, -53, 0)": {
+      "Name": "minecraft:amethyst_block"
+    },
+    "(12, -56, 0)": {
+      "Name": "minecraft:lodestone"
+    },
+    "(12, -53, 0)": {
+      "Name": "minecraft:air"
+    }
+  },
+  "actual_playerdata_files": [],
+  "scope": "Cold Anvil read actual natural relay repairs and controlled Overworld rings. Embedded native actors had no PlayerList save; no claim of disk player pair roundtrip, see actual warm assertions and #62 explicit native NBT save/load."
+}

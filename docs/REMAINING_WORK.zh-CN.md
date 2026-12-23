@@ -25,9 +25,11 @@
 
 - [#240](https://github.com/wioo111/Riftstrata/issues/240)：14 Boss实际原生反馈55项，SkyLure四失败两成功实机精确时间/高度边界，加8项原生正负/取消及四边界真实修复。双语普通和Shift实屏、潜行真实操作保留1件、301文案源对照及完整资源再生中英1370逐字节相同；[原生证据](world/evidence/0.19.1/sky-lure-border-closure/receipt.json)，[完整再生](world/evidence/0.19.1/contextual-copy-regeneration/README.zh-CN.md)。最终统一包保留增量回归。
 
+- [#66](https://github.com/wioo111/Riftstrata/issues/66)：八类设施159项真实功能断言，补给流水安全、观测塔真实冷OMEN与黎明、双自然中继安全返回/破门、矿车真实双向跨区及原版4铁轨存取、四设施45项均有原生证据，各轮正常退出及冷读；[验收详情及限制](world/evidence/0.19.1/facilities-rest-66-closure/README.zh-CN.md)。全局性能及统一包回归由总控保留。
+
 [补验日志、截图散列](crafts/evidence/0.19.1/closure-supplement/sha256.json)，[当前包真实GUI说明](crafts/evidence/0.19.1/supplement-journal/summary.json)。血肉墙真实冷重启带伤UUID保留已通过，但多种子和客户端完整战斗仍待补。
 
-## 现有未完成验收 / 开发工单（43）
+## 现有未完成验收 / 开发工单（42）
 
 逐项以原正文为验收合同。此表是仍须继续完成的工作。原 #283 完成结项，#19–21 的未验收要求归并入 #36/#35/#33。
 
@@ -55,7 +57,6 @@
 | [#63](https://github.com/wioo111/Riftstrata/issues/63) | v0.21｜星海遗民 · 八种异界生物与五类遗迹 | 八生物、五遗迹逐项。 |
 | [#64](https://github.com/wioo111/Riftstrata/issues/64) | v0.22｜异界君王 · 三场原创大型 Boss 战 | 三Boss完整自然战及奖励。 |
 | [#65](https://github.com/wioo111/Riftstrata/issues/65) | v0.23｜战斗革新 · 近战、弹道、施法与大型生物反馈 | 动作及性能。 |
-| [#66](https://github.com/wioo111/Riftstrata/issues/66) | v0.24｜遗迹复苏 · 八类可修复设施 | 八设施全流程。 |
 | [#67](https://github.com/wioo111/Riftstrata/issues/67) | v0.25｜世界的回响 · 局部变化与终局探索 | 世界演化各前后对照。 |
 | [#68](https://github.com/wioo111/Riftstrata/issues/68) | v0.25+｜第二批内容 · 房间变体、生物行为与环境细节 | 扩充变体其余未验证事项。 |
 | [#79](https://github.com/wioo111/Riftstrata/issues/79) | 世界扩展追加｜血肉墙独立 Boss、下界生存入口与建模 | seed12001真实自然召唤、带伤冷读同UUID/HP/owner/方向与后续命中已通过；另外种子、完整生存战、声画/性能仍待。 |

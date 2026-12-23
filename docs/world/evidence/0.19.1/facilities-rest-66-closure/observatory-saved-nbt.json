@@ -1,0 +1,57 @@
+{
+  "seed": 2066779,
+  "native_start": [
+    60,
+    -117
+  ],
+  "origin": [
+    968,
+    74,
+    -1864
+  ],
+  "rotation": "CLOCKWISE_90",
+  "actual_saved_lens": {
+    "(8, 4, 6)": {
+      "Name": "minecraft:tinted_glass"
+    },
+    "(8, 3, 6)": {
+      "Name": "minecraft:waxed_oxidized_copper"
+    },
+    "(8, 2, 6)": {
+      "Name": "minecraft:copper_block"
+    },
+    "(8, 1, 6)": {
+      "Properties": {
+        "axis": "y"
+      },
+      "Name": "minecraft:polished_basalt"
+    }
+  },
+  "actual_saved_barrel": [
+    {
+      "keepPacked": 0,
+      "x": 956,
+      "y": 75,
+      "Items": [
+        {
+          "Slot": 5,
+          "id": "minecraft:compass",
+          "Count": 1
+        },
+        {
+          "Slot": 14,
+          "id": "minecraft:spyglass",
+          "Count": 1
+        },
+        {
+          "Slot": 22,
+          "id": "riftstrata:star_fragment",
+          "Count": 1
+        }
+      ],
+      "z": -1860,
+      "id": "minecraft:barrel"
+    }
+  ],
+  "scope": "Read-only actual Anvil after normal server exit, not new client login."
+}

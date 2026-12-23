@@ -1,0 +1,82 @@
+{
+  "seed": 948123,
+  "origin": [
+    -1720,
+    47,
+    -312
+  ],
+  "native_jigsaw_start_chunk": [
+    -108,
+    -20
+  ],
+  "repair_and_hatch_actual_saved": {
+    "(3, 4, 7)": {
+      "Name": "minecraft:cobblestone"
+    },
+    "(3, 5, 7)": {
+      "Properties": {
+        "level": "1"
+      },
+      "Name": "minecraft:water"
+    },
+    "(3, 6, 7)": {
+      "Name": "minecraft:air"
+    },
+    "(4, 4, 4)": {
+      "Name": "minecraft:air"
+    },
+    "(4, 4, 5)": {
+      "Name": "minecraft:air"
+    },
+    "(4, 4, 6)": {
+      "Properties": {
+        "level": "8"
+      },
+      "Name": "minecraft:water"
+    },
+    "(5, 4, 4)": {
+      "Properties": {
+        "level": "8"
+      },
+      "Name": "minecraft:water"
+    },
+    "(5, 4, 5)": {
+      "Name": "minecraft:air"
+    },
+    "(5, 4, 6)": {
+      "Name": "minecraft:air"
+    }
+  },
+  "barrel": [
+    {
+      "keepPacked": 0,
+      "x": -1713,
+      "y": 52,
+      "Items": [
+        {
+          "Slot": 11,
+          "id": "minecraft:dried_kelp",
+          "Count": 1
+        },
+        {
+          "Slot": 14,
+          "id": "minecraft:glass_bottle",
+          "Count": 1
+        },
+        {
+          "Slot": 15,
+          "id": "minecraft:dried_kelp",
+          "Count": 1
+        },
+        {
+          "Slot": 16,
+          "id": "minecraft:dried_kelp",
+          "Count": 2
+        }
+      ],
+      "z": -306,
+      "id": "minecraft:barrel"
+    }
+  ],
+  "note": "Read-only actual saved Anvil after process exit 0. Not a cold client reopen."
+}

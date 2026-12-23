@@ -1,0 +1,55 @@
+from pathlib import Path
+import os,sys,subprocess,threading,queue,time,re
+root=Path(__file__).resolve().parent
+mode=sys.argv[1];assert mode in ('observatory','supply','relay');run=root/('run-'+mode)
+java=root.parent/'qa-common/jdk/jdk-17.0.21.1+2/bin/java'
+cmd=[str(java),'-Xms256m','-Xmx1250m','-XX:ActiveProcessorCount=1','-Dqa.facility.mode='+mode,'@libraries/net/minecraftforge/forge/1.20.1-47.3.0/unix_args.txt','nogui']
+p=subprocess.Popen(cmd,cwd=run,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,bufsize=1)
+q=queue.Queue()
+with_log=root/os.environ.get('QA_LOG','native-'+mode+'.log')
+def pump():
+ with with_log.open('w',encoding='utf-8') as o:
+  for line in p.stdout:o.write(line);o.flush();q.put(line)
+threading.Thread(target=pump,daemon=True).start()
+def send(c):
+ print('QA>',c,flush=True);p.stdin.write(c+'\n');p.stdin.flush()
+def available():return int(next(x.split()[1] for x in Path('/proc/meminfo').read_text().splitlines() if x.startswith('MemAvailable:')))//1024
+def warm(seconds):
+ end=time.monotonic()+seconds
+ while time.monotonic()<end:
+  if p.poll() is not None or available()<1536:return False
+  time.sleep(1)
+ return True
+def region(dim,cx,cz,r):
+ send(f'execute in {dim} run forceload add {(cx-r)*16} {(cz-r)*16} {(cx+r+1)*16-1} {(cz+r+1)*16-1}')
+result='HOLD no complete result';phase=0;deadline=time.monotonic()+720
+try:
+ while p.poll() is None and time.monotonic()<deadline:
+  if available()<1536:result='HOLD low host memory';break
+  try:l=q.get(timeout=.5)
+  except queue.Empty:continue
+  if phase==0 and 'Done (' in l:
+   if mode=='observatory':region('riftstrata:far_rift',60,-117,2)
+   elif mode=='supply':region('minecraft:overworld',-108,-20,2)
+   else:
+    region('riftstrata:far_rift',-72,7,1);region('riftstrata:far_rift',0,0,1)
+   phase=1
+  elif phase==1 and ('force load' in l.lower() or 'forceload' in l.lower()) and 'chunk' in l.lower():
+   if not warm(45):result='HOLD during natural chunk loading';break
+   if mode=='relay':send('rest66seek 0');phase=2
+   else:send('rest66qa');phase=4
+  elif phase==2 and 'REST66_RELAY_MORE' in l:
+   i=int(re.search(r'REST66_RELAY_MORE (\d+)',l).group(1));send(f'rest66seek {i}')
+  elif phase==2 and 'REST66_RELAY_NONE' in l:result='HOLD no second real candidate in bounded cells';break
+  elif phase==2 and 'REST66_RELAY_CANDIDATE' in l:
+   m=re.search(r'REST66_RELAY_CANDIDATE (-?\d+) (-?\d+)',l);region('riftstrata:far_rift',int(m[1]),int(m[2]),1);phase=3
+  elif phase==3 and 'Marked ' in l and 'riftstrata:far_rift' in l:
+   if not warm(45):result='HOLD second real relay loading';break
+   send('rest66qa');phase=4
+  if 'REST66_PASS' in l or 'REST66_FAIL' in l:result=l.strip();print(result,flush=True);break
+finally:
+ if p.poll() is None:
+  send('execute in riftstrata:far_rift run forceload remove all');send('execute in minecraft:overworld run forceload remove all');send('save-all flush');send('stop')
+ try:p.wait(timeout=80)
+ except subprocess.TimeoutExpired:p.terminate();p.wait(timeout=15)
+print('EXIT',p.returncode,result)

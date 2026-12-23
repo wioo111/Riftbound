@@ -1,0 +1,53 @@
+{
+  "seed": 12001,
+  "source_commit": "a70d958e",
+  "actual_saved_cart": [
+    {
+      "pos": [
+        2.490000009536743,
+        90.0625,
+        3063.5
+      ],
+      "uuid": [
+        1308339365,
+        -1025422459,
+        -1767938088,
+        -492314418
+      ],
+      "type": "minecraft:minecart"
+    }
+  ],
+  "actual_saved_cargo_containers": [
+    {
+      "TransferCooldown": 0,
+      "keepPacked": 0,
+      "x": 22,
+      "y": 91,
+      "Items": [],
+      "z": 3061,
+      "id": "minecraft:hopper"
+    },
+    {
+      "keepPacked": 0,
+      "x": 22,
+      "y": 90,
+      "Items": [],
+      "z": 3061,
+      "id": "minecraft:barrel"
+    }
+  ],
+  "playerdata_files": [
+    "33f9a1cb-858a-4aa7-b679-abc86b642b1e.dat",
+    "bff383c8-20a9-4c5f-b0d3-2aa3677a0b34.dat",
+    "9b7ea0f3-4019-4534-b0ae-fb27f0c7bdda.dat",
+    "acf04c56-8f7b-4ef0-96a9-c3d4a2a24778.dat",
+    "6e91f55d-4c2f-47ad-a877-000000000288.dat",
+    "8e2a45b9-d6f1-4538-8afd-ae17b0a98b57.dat",
+    "81d7f023-0a4b-4993-a458-54131b80efc0.dat",
+    "d9ee3c18-c527-4584-b711-b9b25a17fda9.dat",
+    "34ee3ef1-d882-4f7f-b5a3-877a5ff71138.dat",
+    "c5af8920-5827-453f-a0e8-b558e5d02221.dat",
+    "f1bfd8c2-ffab-44e7-b417-43905fabbe3e.dat"
+  ],
+  "scope": "Read-only original Anvil after exit. Warm test observed actor inventory 4 returned rails; embedded actor not in PlayerList, no saved actor inventory claimed."
+}

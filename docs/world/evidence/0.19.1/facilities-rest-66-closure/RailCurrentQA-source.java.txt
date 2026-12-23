@@ -1,0 +1,42 @@
+package privateqa.railcurrent;
+import java.util.*;
+import com.mojang.authlib.GameProfile;
+import io.netty.channel.embedded.EmbeddedChannel;
+import net.minecraft.commands.Commands;
+import net.minecraft.core.*;
+import net.minecraft.network.*;
+import net.minecraft.network.protocol.*;
+import net.minecraft.server.level.*;
+import net.minecraft.server.network.ServerGamePacketListenerImpl;
+import net.minecraft.world.*;
+import net.minecraft.world.entity.vehicle.Minecart;
+import net.minecraft.world.inventory.ClickType;
+import net.minecraft.world.item.*;
+import net.minecraft.world.level.*;
+import net.minecraft.world.level.block.*;
+import net.minecraft.world.level.block.entity.*;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.phys.*;
+import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.event.RegisterCommandsEvent;
+import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
+@Mod("railcurrentqa") public class RailCurrentQA {
+ static ServerLevel w;static ServerPlayer a;static EmbeddedChannel wire;static Minecart cart;static int checks,phase;static long start;static boolean active,eastCross,westCross;
+ static final BlockPos WEST=new BlockPos(2,90,3063),EAST=new BlockPos(22,90,3063),GAP=new BlockPos(11,90,3063),HOPPER=new BlockPos(22,91,3061),BARREL=HOPPER.below();
+ public RailCurrentQA(){MinecraftForge.EVENT_BUS.register(this);}
+ static void ck(boolean v,String m){if(!v)throw new AssertionError(m);System.out.println("RAILCURRENT_ASSERT "+(++checks)+" "+m);}
+ static void equip(Item item,int n){a.setItemInHand(InteractionHand.MAIN_HAND,item==null?ItemStack.EMPTY:new ItemStack(item,n));}
+ static void click(BlockPos p,Direction dir){var r=a.gameMode.useItemOn(a,w,a.getMainHandItem(),InteractionHand.MAIN_HAND,new BlockHitResult(Vec3.atCenterOf(p).add(dir.getStepX()*.49,dir.getStepY()*.49,dir.getStepZ()*.49),dir,p,false));System.out.println("RAILCURRENT_CLICK "+p+" "+r+" held="+a.getMainHandItem());}
+ static boolean powered(BlockPos p){return w.getBlockState(p).is(Blocks.POWERED_RAIL)&&w.getBlockState(p).getValue(BlockStateProperties.POWERED);}
+ static int count(Container c,Item x){int n=0;for(int i=0;i<c.getContainerSize();i++)if(c.getItem(i).is(x))n+=c.getItem(i).getCount();return n;}
+ @SubscribeEvent public void cmd(RegisterCommandsEvent e){e.getDispatcher().register(Commands.literal("railcurrentqa").requires(s->s.hasPermission(4)).executes(c->{try{w=c.getSource().getLevel();ck(w.getSeed()==12001&&w.getServer().getWorldPath(net.minecraft.world.level.storage.LevelResource.ROOT).normalize().getFileName().toString().contains("RailCurrentSynthetic"),"isolated cold existing natural repaired world");ck(powered(GAP)&&w.getBlockState(GAP.north().above()).getValue(BlockStateProperties.LIT),"cold previous genuine repaired rail and lamp persisted");for(int x=2;x<=22;x++)ck(w.getBlockState(new BlockPos(x,90,3063)).is(Blocks.RAIL)||w.getBlockState(new BlockPos(x,90,3063)).is(Blocks.POWERED_RAIL),"continuous stock track x="+x);
+ a=new ServerPlayer(w.getServer(),w,new GameProfile(UUID.randomUUID(),"RailCurrent"));Connection conn=new Connection(PacketFlow.SERVERBOUND){@Override public void send(Packet<?> p){}@Override public void send(Packet<?> p,PacketSendListener l){}};wire=new EmbeddedChannel(conn);a.connection=new ServerGamePacketListenerImpl(w.getServer(),conn,a);a.gameMode.changeGameModeForPlayer(GameType.SURVIVAL);a.moveTo(2.5,90,3062.5,0,0);w.addNewPlayer(a);equip(Items.MINECART,1);click(WEST,Direction.UP);ck(a.getMainHandItem().isEmpty(),"actual native minecart item consumes on original rail");var carts=w.getEntitiesOfClass(Minecart.class,new AABB(WEST).inflate(2));ck(carts.size()==1,"exactly one real vanilla cart spawned");cart=carts.get(0);ck(a.interactOn(cart,InteractionHand.MAIN_HAND).consumesAction()&&a.getVehicle()==cart,"native entity interaction rides real cart");click(WEST.south(),Direction.UP);ck(powered(WEST),"actual west button powers launch rail");phase=1;start=w.getGameTime();active=true;}catch(Throwable t){fail(t);}return 1;}));}
+ @SubscribeEvent public void tick(TickEvent.LevelTickEvent e){if(!active||e.phase!=TickEvent.Phase.END||e.level!=w)return;try{long age=w.getGameTime()-start;if(age>360)throw new AssertionError("timeout phase="+phase+" cart="+cart.position()+" vel="+cart.getDeltaMovement()+" player="+a.position());
+ if(phase==1){if(cart.getX()>=16&&a.getVehicle()==cart)eastCross=true;if(cart.getX()>22&&Math.abs(cart.getDeltaMovement().x)<.01){ck(eastCross&&a.getVehicle()==cart,"real occupied vanilla cart crossed chunk boundary east and stopped "+cart.position());a.stopRiding();ck(a.getVehicle()==null,"native dismount at unloading terminal");equip(Items.RAIL,4);click(HOPPER,Direction.UP);ck(a.containerMenu!=a.inventoryMenu,"native hopper container actual open");a.containerMenu.clicked(32,0,ClickType.QUICK_MOVE,a);ck(a.getMainHandItem().isEmpty()&&count((HopperBlockEntity)w.getBlockEntity(HOPPER),Items.RAIL)==4,"actual vanilla hopper menu deposited four cargo rails");a.closeContainer();phase=2;start=w.getGameTime();return;}}
+ if(phase==2&&age>=55){var out=(BarrelBlockEntity)w.getBlockEntity(BARREL);ck(count(out,Items.RAIL)==4&&count((HopperBlockEntity)w.getBlockEntity(HOPPER),Items.RAIL)==0,"native hopper delivered exactly four across ticks");click(BARREL,Direction.NORTH);ck(a.containerMenu!=a.inventoryMenu,"actual output barrel menu opened");int slot=-1;for(int i=0;i<out.getContainerSize();i++)if(out.getItem(i).is(Items.RAIL)){slot=i;break;}ck(slot>=0,"actual output cargo slot accessible");a.containerMenu.clicked(slot,0,ClickType.QUICK_MOVE,a);ck(count(out,Items.RAIL)==0&&count(a.getInventory(),Items.RAIL)==4,"retrieve same four cargo once");a.closeContainer();equip(null,0);ck(a.interactOn(cart,InteractionHand.MAIN_HAND).consumesAction()&&a.getVehicle()==cart,"native remount same cart");click(EAST.south(),Direction.UP);ck(powered(EAST),"actual east button powers reverse launch rail");phase=3;start=w.getGameTime();return;}
+ if(phase==3){if(cart.getX()<16&&a.getVehicle()==cart)westCross=true;if(cart.getX()<3&&Math.abs(cart.getDeltaMovement().x)<.01){ck(westCross&&a.getVehicle()==cart,"same native occupied cart crossed west boundary back and stopped "+cart.position());a.stopRiding();ck(a.getVehicle()==null&&count(a.getInventory(),Items.RAIL)==4,"actual alighting and cargo retained");active=false;System.out.println("RAILCURRENT_PASS total="+checks);}}
+ }catch(Throwable t){fail(t);}}
+ static void fail(Throwable t){active=false;System.out.println("RAILCURRENT_FAIL phase="+phase);t.printStackTrace();}
+}

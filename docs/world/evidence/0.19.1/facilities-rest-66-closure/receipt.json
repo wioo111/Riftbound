@@ -1,0 +1,42 @@
+{
+  "production_candidate_sha256": "bf810938fcf2902d8e4247207268007364be35f14106a868bae7f4b45002bca4",
+  "source_commit_short": "a70d958e",
+  "warm_probe_sha256": "8c5f09063e06dc629b581f753adc4ac2e4e002bc9023a959800659630cf3ee33",
+  "cold_probe_sha256": "7435337316be67e3b6ea2cf4d1de194ce69bd03009ff177eb4698adb9034303f",
+  "initial_old_fixture_sha256": "db84ddfd10cf8e6332a1a3aba576a51836e2bec619196a486de58b97b748a404",
+  "checks": {
+    "supply": 16,
+    "observatory": 24,
+    "observatory_cold_omen": 13,
+    "relay": 22,
+    "railway_current": 39
+  },
+  "exit_codes": {
+    "supply": 0,
+    "observatory": 0,
+    "observatory_cold_omen": 0,
+    "relay": 0,
+    "railway_current": 0
+  },
+  "all_four_dimensions_saved_each": true,
+  "scope": "Actual original vanilla ServerPlayer and GameMode interactions in authentic natural structures; controlled initial position, source gate fixture and calendar setting (no teleport-command substitute for the actual portal). Supply repair gap occupied by replaceable falling water; actual shelf supports player with breathable air at head though shallow flowing water at feet. Actual vanilla hopper/barrel deposit and retrieval in supply (barrel direct menu). Observatory true cold restart, restored lens, native scheduler OMEN and dawn negative; relay two naturally generated authentic roots, independent paired returns including broken gate and no unauthorized return; relay player objects not PlayerList saved, world blocks/lever/gates independently cold-read, no claim remote network multiplayer or cold private pairing. Earlier fixture air-only assertion is preserved as failure.",
+  "sha256": {
+    "FacilityColdQA-source.java.txt": "385181b149f0a6c9558f8c0fba59acd2b6828da02c6a735fb20dcd55e166a231",
+    "FacilityRestQA-source.java.txt": "020d6241f835c06ed7106b5e582b5da1055a3537d49906a85612fc81b364a54b",
+    "RailCurrentQA-source.java.txt": "b7f251eafcdde5f0b99a9f7c12c0393471eb6018321a0c73a9216b1f978b5a3f",
+    "native-observatory-a70d958e.log": "1a9aae37a41f58047335b2a752d58dceb311c3fbd079637669e9a88881f63e9f",
+    "native-observatory-cold-omen.log": "1db406c686d5c93d7ed0f73669a21badeca68c268f114939af4f399cdedd98bd",
+    "native-relay-a70d958e.log": "66386545d9a3d3cece4b456e35b9a456b9abc30c7cd6bf11620a1dd4862a5392",
+    "native-supply-79a68d97.log": "116ba0d79059c7f33905f1a2c06b186266b3af3913a980cf32cba50c9f94002a",
+    "native-supply-a70d958e-v2.log": "a850de5357ce81f5b80ad4436a58be156525aece049aebdb6ed4894bd1d092e6",
+    "observatory-saved-nbt.json": "82ca22e307674838a3ab7e062351ae0c7ae5ce2c753a4a815fda9e2b217adde0",
+    "railway-current-native.log": "e82203a117ed27d2974ae2a597194be5f21de9d273b5eca2897875445c6977c5",
+    "railway-current-runner.py.txt": "671deb7a55dde1b07966e160290abe39b174112457951a4de7c6213b848db0dd",
+    "railway-current-saved-nbt.json": "e302a8b2c2425371532151269205ebb38a8744055a40707507f4245a20a42164",
+    "relay-saved-nbt.json": "93d9ad0d6eed5aacbe29f28620e52fdbad82d539d8ac1148831ff362dea6654d",
+    "runner.py.txt": "347607b9ecd4f595dda75cba7642c8559cf363dddc27ed36f4596637f98e168e",
+    "supply-saved-nbt.json": "c0e91dfc3cd4b76b4d614ef82045ad754fc62c4fefbf90901ec8147798f53272"
+  },
+  "railway_current_probe_sha256": "48a1d9c0ef090cfe5a1e35c5527f79f5bf56e98cb22a5daf8f4ac61760011768",
+  "railway_current_scope": "Same original rail A/B tested genuine B repaired seed12001 saved copy, current exact candidate; actual survival actor native minecart item, physical riding and two endpoint buttons crossing chunk boundary in both directions, real hopper deposit and original barrel retrieval of exactly four rails, no commands for movement/power/cargo. Warm actor inventory retained four; persisted cart and empty original cargo containers read after stop; actor not PlayerList saved."
+}
