@@ -1,0 +1,21 @@
+{
+  "jar_sha": "0d93e7daa29863626ec0b3a38d1abeed168baba8dbf4d7670e8179b192d37226",
+  "observer_sha": "dbff2aa2a4a889b2e2f96c551591b0fee813707061bfbf13ff31ac609ae771ad",
+  "donor": "/workspace/scratch/8b668d397669/close-crafts/brush/run-ice-archaeology-records--50119/CloseBrushSynthetic",
+  "seed": -50119,
+  "target": "ice_temple",
+  "probe_results": [
+    "[21:19:12] [Server thread/INFO] [de.ri.qa.wa.WayfindingObserver/]: N1 RESULT origin=BlockPos{x=5435, y=99, z=3649} target=riftstrata:ice_temple phase=ENTRANCE evidence=verified_ice anchor=BlockPos{x=5436, y=99, z=3649} dimension=minecraft:overworld ticks=1 loaded_first=3298 loaded_max=3298 passive_p95_ns=4559 passive_max_ns=699178 end_listener_p95_ns=6004953 end_listener_max_ns=6004953"
+  ],
+  "retickets": 0,
+  "stop_reason": "probe finished",
+  "forced_zero_readback": true,
+  "exit": 0,
+  "eof": true,
+  "dimensions": [
+    "minecraft:overworld",
+    "minecraft:the_end",
+    "minecraft:the_nether",
+    "riftstrata:far_rift"
+  ]
+}

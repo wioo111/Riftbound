@@ -1,0 +1,42 @@
+--- a/src/main/java/dev/riftstrata/world/wayfinding/WayfindingTargets.java
++++ b/src/main/java/dev/riftstrata/world/wayfinding/WayfindingTargets.java
+@@ -230,9 +230,36 @@
+     }
+ 
+     @Nullable private static BlockPos ice(ServerLevel level,PoolElementStructurePiece p,BlockPos origin) {
+-        var top = bestLadder(level,p,origin,new BlockPos(2,5,3),new BlockPos(9,5,3));
+-        if (top != null) return top;
+-        return bestLadder(level,p,origin,new BlockPos(2,4,3),new BlockPos(9,4,3));
++        // Thin surface snow on a genuinely walkable cold mouth is not an obstruction.
++        // Keep the general ladder rule unchanged: only an ice entrance gets this exception.
++        BlockPos best = null;
++        for (int y : new int[]{5,4}) {
++            for (int x : new int[]{2,9}) {
++                var top = rotate(p,new BlockPos(x,y,3));
++                if (!is(level,top,Blocks.LADDER) || !is(level,top.below(),Blocks.LADDER)
++                        || !is(level,top.below(2),Blocks.LADDER) || !air(level,top.above())
++                        || !air(level,top.above(2))) continue;
++                for (var dir : net.minecraft.core.Direction.Plane.HORIZONTAL) {
++                    var stand = top.above().relative(dir);
++                    if (iceExteriorClear(level,stand) && air(level,stand.above()) && footing(level,stand.below())
++                            || iceExteriorClear(level,stand.below()) && air(level,stand) && footing(level,stand.below(2))) {
++                        best = nearest(origin,best,top.above());
++                        break;
++                    }
++                }
++            }
++            // Preserve the previous higher-ladder priority when both template elevations exist.
++            if (best != null) return best;
++        }
++        return best;
++    }
++
++    private static boolean iceExteriorClear(ServerLevel level, BlockPos at) {
++        var state = existing(level,at);
++        return state != null && state.getFluidState().isEmpty()
++            && (state.isAir() || state.is(Blocks.SNOW)
++                && state.getValue(net.minecraft.world.level.block.SnowLayerBlock.LAYERS) == 1
++                && state.getCollisionShape(EmptyBlockGetter.INSTANCE,BlockPos.ZERO).isEmpty());
+     }
+ 
+     @Nullable private static BlockPos village(ServerLevel level,PoolElementStructurePiece p,BlockPos origin) {
