@@ -59,11 +59,24 @@ public final class WildCreatures {
         TYPES.register(bus);
         SOUNDS.register(bus);
         bus.addListener(WildCreatures::attributes);
+        bus.addListener(WildCreatures::placement);
     }
 
     static SoundEvent sound(EntityType<?> type, String cue) {
         ResourceLocation key = ForgeRegistries.ENTITY_TYPES.getKey(type);
         return CUES.get("wild." + key.getPath() + "." + cue).get();
+    }
+
+    private static void placement(net.minecraftforge.event.entity.SpawnPlacementRegisterEvent event) {
+        event.register(BELL_KEEPER.get(), net.minecraft.world.entity.SpawnPlacements.Type.ON_GROUND,
+                net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                (type, world, reason, pos, random) -> {
+                    if (reason != net.minecraft.world.entity.MobSpawnType.NATURAL
+                            && reason != net.minecraft.world.entity.MobSpawnType.CHUNK_GENERATION) return true;
+                    var level = world.getLevel();
+                    return CourtBellHabitat.isFarRift(level) ? CourtBellHabitat.matches(level, pos)
+                            : Monster.checkMonsterSpawnRules(type, world, reason, pos, random);
+                }, net.minecraftforge.event.entity.SpawnPlacementRegisterEvent.Operation.REPLACE);
     }
 
     private static void attributes(EntityAttributeCreationEvent event) {
