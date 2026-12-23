@@ -1,0 +1,148 @@
+{
+  "scope": "natural old/new mine full chunks and controlled actual native survival movement/loot; no human/GUI claim",
+  "mode": "mineB",
+  "mods": {
+    "riftstrata-0.19.1-candidate-complete.jar": "7504f7fe19d8858cc70d8f6c0cad4f69af429774e8e202f1670cb16864a319fb",
+    "NEVER-SHIP-mine-loot260-v4.jar": "219d0044cdf4df6d0b5ff589b0a1f1be70fea4914be7097c226b84f1bebe211d"
+  },
+  "rawSHA": "9437292d1cb55f052dde7172fd511123ac963ceddd48c60b8394f1feb6dbfa75",
+  "terminalSHA": "07fe760da7800ccfd960b37ff83b3fe42b2d0cb23d2ed9f142cdb52a11ac80a8",
+  "dims": [
+    "DIM-1",
+    "DIM1",
+    "Wild275Synthetic",
+    "far_rift"
+  ],
+  "actualSavedMineStart": [
+    -68,
+    -251
+  ],
+  "actualBox": {
+    "keepPacked": 0,
+    "x": -1085,
+    "y": -12,
+    "Items": [],
+    "z": -3999,
+    "id": "minecraft:barrel"
+  },
+  "actualPlayerUUID": "b9193801-2a54-3f1d-9001-d6db8e808cad",
+  "actualPlayerNBT_SHA": "6fe724fe7b7cbb0f9f3ca30a1975f0823361f7909336c84950f1502040bfcf50",
+  "actualPosition": [
+    -1080.5,
+    -12.0,
+    -3990.5000000000036
+  ],
+  "actualHP": 20.0,
+  "actualInventory": [
+    {
+      "Slot": 0,
+      "id": "minecraft:iron_pickaxe",
+      "Count": 1,
+      "tag": {
+        "Damage": 0
+      }
+    },
+    {
+      "Slot": 1,
+      "id": "minecraft:iron_sword",
+      "Count": 1,
+      "tag": {
+        "Damage": 6
+      }
+    },
+    {
+      "Slot": 2,
+      "id": "minecraft:bread",
+      "Count": 17
+    },
+    {
+      "Slot": 3,
+      "id": "minecraft:activator_rail",
+      "Count": 2
+    },
+    {
+      "Slot": 4,
+      "id": "riftstrata:corrosion_bottle",
+      "Count": 1
+    },
+    {
+      "Slot": 5,
+      "id": "minecraft:lapis_lazuli",
+      "Count": 6
+    },
+    {
+      "Slot": 6,
+      "id": "riftstrata:miners_lamp",
+      "Count": 1
+    },
+    {
+      "Slot": 7,
+      "id": "minecraft:torch",
+      "Count": 16
+    },
+    {
+      "Slot": 8,
+      "id": "minecraft:name_tag",
+      "Count": 1
+    },
+    {
+      "Slot": 9,
+      "id": "minecraft:rotten_flesh",
+      "Count": 1
+    },
+    {
+      "Slot": 100,
+      "id": "minecraft:iron_boots",
+      "Count": 1,
+      "tag": {
+        "Damage": 0
+      }
+    },
+    {
+      "Slot": 101,
+      "id": "minecraft:iron_leggings",
+      "Count": 1,
+      "tag": {
+        "Damage": 0
+      }
+    },
+    {
+      "Slot": 102,
+      "id": "minecraft:iron_chestplate",
+      "Count": 1,
+      "tag": {
+        "Damage": 0
+      }
+    },
+    {
+      "Slot": 103,
+      "id": "minecraft:iron_helmet",
+      "Count": 1,
+      "tag": {
+        "Damage": 0
+      }
+    },
+    {
+      "Slot": -106,
+      "id": "minecraft:shield",
+      "Count": 1,
+      "tag": {
+        "Damage": 0
+      }
+    }
+  ],
+  "actualLamp": 1,
+  "actualCorrosionBottle": 1,
+  "actualGroundedSteps": 28,
+  "normalExit": true,
+  "nativeOriginalLootSeed": 1155313135473610121,
+  "actualMoved": {
+    "name_tag": 1,
+    "torch": 16,
+    "miners_lamp": 1,
+    "lapis_lazuli": 6,
+    "corrosion_bottle": 1,
+    "activator_rail": 2,
+    "bread": 1
+  }
+}
