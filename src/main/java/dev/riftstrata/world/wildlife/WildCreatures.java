@@ -44,7 +44,10 @@ public final class WildCreatures {
 
     private static <T extends Monster> RegistryObject<EntityType<T>> type(
             String id, EntityType.EntityFactory<T> factory, float width, float height) {
-        for (String cue : new String[]{"hurt", "death", "alert", "action"}) {
+        String[] cues = id.equals("bell_keeper")
+                ? new String[]{"hurt", "death", "alert", "action", "ring", "step"}
+                : new String[]{"hurt", "death", "alert", "action"};
+        for (String cue : cues) {
             String key = "wild." + id + "." + cue;
             CUES.put(key, SOUNDS.register(key, () -> SoundEvent.createVariableRangeEvent(new ResourceLocation(MOD, key))));
         }

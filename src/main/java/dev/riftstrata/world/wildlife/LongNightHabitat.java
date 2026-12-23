@@ -19,7 +19,9 @@ final class LongNightHabitat {
             case "wendigo" -> sky && treeEdge(level,pos);
             case "werewolf" -> sky && level.getMoonPhase() == 0;
             case "wraith" -> sky || pos.getY() >= 25;
-            case "coffin_revenant", "mimic", "night_hag" -> village(level,pos);
+            case "coffin_revenant", "night_hag" -> village(level,pos);
+            // The mimic retains its village habitat and can also naturally appear at loaded wooded clearings.
+            case "mimic" -> village(level,pos) || sky && treeEdge(level,pos);
             case "drowner" -> sky && shore(level,pos);
             case "shriek_wraith" -> !sky && pos.getY() < 42;
             default -> false;
