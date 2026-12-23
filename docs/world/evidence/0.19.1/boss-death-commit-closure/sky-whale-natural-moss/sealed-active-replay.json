@@ -1,0 +1,40 @@
+{
+  "saved_seed": 735,
+  "copy_only": true,
+  "bosses": [
+    {
+      "uuid": "624d47da-5c18-41fd-8828-6b893e177678",
+      "health": 83.83999633789062,
+      "pos": [
+        -16.5,
+        85.525,
+        3.5
+      ],
+      "deathTime": 0,
+      "bossKeys": {
+        "Retreat": 0,
+        "Low": 1,
+        "Managed": 1
+      }
+    }
+  ],
+  "actor_uuid": "64646402-0000-4000-8000-000000000064",
+  "actor_pos": [
+    -15.802312767099162,
+    77.0,
+    7.235402592097293
+  ],
+  "native_stack_counts": {
+    "minecraft:phantom_membrane": 2,
+    "minecraft:amethyst_shard": 7
+  },
+  "private_donor_dirname": "native-sky64-cold3/Route271",
+  "exact_donor_files": {
+    "level.dat": "6651b397a70531f2c5a3bfab5534e7f6c752b45ea2766ab32509b3e4a531143e",
+    "playerdata/64646402-0000-4000-8000-000000000064.dat": "3487a2635c0f8ee9d2b8483f0b7e0a28485f3f931ced713b2b5cd0a568eeb973",
+    "dimensions/riftstrata/far_rift/entities/r.-1.-1.mca": "c75c9234a00eef271fc12c312b3119e7f866195afe68f62239cbc43d83ebea38",
+    "dimensions/riftstrata/far_rift/entities/r.-1.0.mca": "956b50073616f2e024d30a16f1b676bea91d34cdec341127bb6facad52ff932f",
+    "dimensions/riftstrata/far_rift/entities/r.0.-1.mca": "7e2aac5bfceb12322738eb54e9ca0619f2fed5b0ae05393f8df8dd1b4d3757b5",
+    "dimensions/riftstrata/far_rift/entities/r.0.0.mca": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}
