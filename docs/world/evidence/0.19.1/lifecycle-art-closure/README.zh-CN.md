@@ -1,0 +1,1 @@
+精确候选4cf5…5ec3c，真实Forge专服18/18生命周期通过，进程exit0且四维保存；不代表客户端视觉已验。源原0.19.1 SHA a0eb…e4。实际启动：WILD_QA_SEED=12001 WILD_QA_FAR_RIFT_SOURCE=<同WorldGen已保存私有世界> python run-lifecycle-candidate.py <4cf5候选> 1800 <e587私有探针> <已正常保存的12001私有世界>。内存上限1200MB，1CPU。三patch已合入398f9d64；仍须最终整合客户端截图。

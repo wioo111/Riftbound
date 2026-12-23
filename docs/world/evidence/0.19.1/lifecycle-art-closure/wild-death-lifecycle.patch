@@ -1,0 +1,45 @@
+--- a/src/main/java/dev/riftstrata/world/wildlife/WildCreatureRenderers.java
++++ b/src/main/java/dev/riftstrata/world/wildlife/WildCreatureRenderers.java
+@@ -36,6 +36,15 @@
+             shadowRadius = shadow;
+         }
+         @Override protected float getDeathMaxRotation(T mob) { return 0; }
++        @Override public boolean shouldRender(T mob, net.minecraft.client.renderer.culling.Frustum frustum,
++                                              double x, double y, double z) {
++            if (super.shouldRender(mob, frustum, x, y, z)) return true;
++            // Fallen articulated creatures can extend outside their upright hitboxes.
++            // Preserve ordinary distance and live-entity culling.
++            return mob.isDeadOrDying() && mob.shouldRender(x, y, z)
++                    && frustum.isVisible(mob.getBoundingBoxForCulling().inflate(2.5, 1.0, 2.5));
++        }
++
+     }
+ 
+     private static final class Model<T extends WildMonster> extends GeoModel<T> {
+--- a/src/main/java/dev/riftstrata/world/wildlife/WildMonster.java
++++ b/src/main/java/dev/riftstrata/world/wildlife/WildMonster.java
+@@ -77,9 +77,22 @@
+     RawAnimation resting() { return IDLE; }
+     RawAnimation movementAnimation(boolean moving) { return moving ? WALK : resting(); }
+ 
++    // Vanilla death removal is at tick 20. The authored 19-tick clip must
++    // start immediately even when a previous attack or investigation is still triggered.
++    RawAnimation deathAnimation() { return isDeadOrDying() ? DEATH : null; }
++
+     @Override public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
+-        AnimationController<WildMonster> controller = new AnimationController<>(this, "body", 3,
+-                state -> state.setAndContinue(isDeadOrDying() ? DEATH : movementAnimation(state.isMoving())));
++        AnimationController<WildMonster> controller = new AnimationController<>(this, "body", 3, state -> {
++            RawAnimation death = deathAnimation();
++            if (death != null) {
++                state.getController().transitionLength(0);
++                return state.setAndContinue(death);
++            }
++            state.getController().transitionLength(3);
++            if (state.getController().isPlayingTriggeredAnimation())
++                return software.bernie.geckolib.core.object.PlayState.CONTINUE;
++            return state.setAndContinue(movementAnimation(state.isMoving()));
++        }).receiveTriggeredAnimations();
+         for (String name : new String[]{"attack", "hurt", "listen", "action"}) {
+             controller.triggerableAnim(name, RawAnimation.begin().thenPlay(name));
+         }

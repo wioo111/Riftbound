@@ -1,0 +1,3137 @@
+--- a/tools/generate_far_rift_creatures.py
++++ b/tools/generate_far_rift_creatures.py
+@@ -58,7 +58,87 @@
+             result.setdefault(bone,{})[channel or 'rotation'] = {str(k/20):v for k,v in frames.items()}
+         self.animations[name] = dict(loop=repeat, animation_length=ticks/20,bones=result)
+ 
++    def lifecycle(self):
++        """Eight individually authored, non-looping reactions; final death pose holds
++        before vanilla's 20-tick removal. Values remain in the original rig's model units."""
++        zero = [0,0,0]
++        def hurt(*poses): return dict(zip((0,2,5,8), (zero,*poses,zero)))
++        def fall(*poses): return dict(zip((0,4,10,16), (zero,*poses)))
++        # hurt has two intermediate poses; death has three intermediate/final poses.
++        # Every entry retains its own motion chain: never substitute a generic spin.
++        authored = {
++            'star_deer': (
++                {'torso':hurt([-8,0,9],[3,0,-3]), 'neck':hurt([17,0,-8],[-4,0,2]),
++                 'left_ear':hurt([0,0,-25],[0,0,-8]), 'right_ear':hurt([0,0,25],[0,0,8]),
++                 'left_front':hurt([-20,0,0],[8,0,0]), 'right_back':hurt([16,0,0],[-5,0,0])},
++                {'root':fall([4,0,13],[9,0,50],[5,0,78]), 'root.position':fall([0,.6,0],[1,1.9,0],[0,3,0]),
++                 'neck':fall([21,0,0],[33,0,-10],[40,0,-8]), 'left_front':fall([-15,0,0],[-52,0,0],[-67,0,0]),
++                 'right_front':fall([-12,0,0],[-42,0,0],[-58,0,5]), 'left_back':fall([10,0,0],[40,0,0],[53,0,0]),
++                 'right_back':fall([8,0,0],[38,0,0],[48,0,-5]), 'tail':fall([0,0,10],[12,0,20],[21,0,20])}),
++            'floating_whale': (
++                {'mantle':hurt([6,0,8],[-3,0,-3]),'peduncle':hurt([-7,14,0],[2,-7,0]),
++                 'left_flipper':hurt([0,0,-28],[0,0,12]),'right_flipper':hurt([0,0,19],[0,0,-8]),
++                 'fluke':hurt([17,0,0],[-8,0,0])},
++                {'root':fall([3,0,5],[5,0,9],[6,0,12]), 'root.position':fall([0,0,0],[0,1,0],[0,3,0]),
++                 'peduncle':fall([-4,3,0],[4,2,0],[8,0,0]), 'left_flipper':fall([0,0,10],[4,0,18],[8,0,30]),
++                 'right_flipper':fall([0,0,-10],[4,0,-18],[8,0,-30]),'fluke':fall([4,0,0],[8,0,0],[10,0,0])}),
++            'crystal_butterfly': (
++                {'root':hurt([-9,0,16],[7,0,-7]),'left':hurt([0,0,-53],[0,0,19]),
++                 'right':hurt([0,0,26],[0,0,-22]),'left_tip':hurt([0,0,32],[0,0,-10]),
++                 'right_tip':hurt([0,0,-17],[0,0,9]),'head':hurt([10,0,0],[-4,0,0])},
++                {'root':fall([6,0,12],[16,0,46],[35,0,68]),'root.position':fall([0,-1,0],[0,-.1,0],[0,-.5,0]),
++                 'left':fall([0,0,40],[0,0,70],[0,0,83]),'right':fall([0,0,-17],[0,0,-65],[0,0,-81]),
++                 'left_tip':fall([0,0,-22],[0,0,-45],[0,0,-58]),'right_tip':fall([0,0,8],[0,0,35],[0,0,48]),
++                 'abdomen':fall([10,0,0],[21,0,0],[33,0,0])}),
++            'rock_shell': (
++                {'carapace':hurt([-7,0,7],[3,0,-2]),'beak.position':hurt([0,0,2],[0,0,.7]),
++                 'left_front':hurt([-20,0,0],[8,0,0]),'right_front':hurt([-20,0,0],[8,0,0]),
++                 'tail':hurt([0,18,0],[0,-7,0])},
++                {'root':fall([3,0,4],[6,0,14],[7,0,26]),'root.position':fall([0,.3,0],[0,1.7,0],[0,3.1,0]),
++                 'carapace':fall([4,0,0],[8,0,-7],[14,0,-12]),'beak.position':fall([0,0,1],[0,0,2],[0,0,2.6]),
++                 'left_front':fall([-15,0,0],[-32,0,0],[-55,0,5]),'right_front':fall([-15,0,0],[-30,0,0],[-50,0,-4]),
++                 'left_back':fall([12,0,0],[34,0,0],[48,0,-5]),'right_back':fall([12,0,0],[33,0,0],[47,0,5])}),
++            'rift_hound': (
++                {'shoulder':hurt([-8,0,10],[4,0,-4]),'head':hurt([12,-10,0],[-3,6,0]),
++                 'jaw':hurt([19,0,0],[5,0,0]),'haunch':hurt([5,0,-9],[-3,0,4]),
++                 'left_fore':hurt([-24,0,0],[8,0,0]),'right_hind':hurt([18,0,0],[-6,0,0])},
++                {'root':fall([5,0,-12],[12,0,-49],[6,0,-76]),'root.position':fall([0,1.4,0],[-1,3.3,0],[0,3.8,0]),
++                 'left_fore':fall([-14,0,0],[-47,0,0],[-60,0,0]),'right_fore':fall([-14,0,0],[-36,0,0],[-52,0,0]),
++                 'left_hind':fall([11,0,0],[44,0,0],[58,0,0]),'right_hind':fall([11,0,0],[37,0,0],[49,0,0]),
++                 'head':fall([8,0,0],[26,0,-7],[32,0,-12]),'tail':fall([0,8,0],[20,12,0],[32,5,0])}),
++            'void_eel': (
++                {'head':hurt([-9,0,13],[5,0,-5]),'jaw':hurt([19,0,0],[4,0,0]),'coil_0':hurt([0,16,0],[0,-6,0]),
++                 'coil_2':hurt([0,-22,0],[0,9,0]),'coil_4':hurt([0,19,0],[0,-8,0]),'tail_fin':hurt([0,-25,0],[0,12,0])},
++                {'root':fall([2,0,4],[4,0,9],[6,0,13]),'root.position':fall([0,.3,0],[0,2,0],[0,3.2,0]),
++                 'head':fall([4,0,0],[8,0,0],[12,0,0]),'jaw':fall([6,0,0],[12,0,0],[15,0,0]),
++                 'coil_0':fall([0,9,0],[0,22,0],[0,28,0]),'coil_1':fall([0,-7,0],[0,16,0],[0,32,0]),
++                 'coil_2':fall([0,3,0],[0,23,0],[0,37,0]),'coil_3':fall([0,13,0],[0,20,0],[0,36,0]),
++                 'coil_4':fall([0,-8,0],[0,14,0],[0,25,0]),'tail_fin':fall([0,12,0],[0,24,0],[0,31,0])}),
++            'lost_sentinel': (
++                {'frame':hurt([-8,12,5],[3,-4,-2]),'lens':hurt([12,-15,0],[4,3,0]),
++                 'left_arm':hurt([-18,0,-11],[6,0,4]),'right_arm':hurt([21,0,13],[-5,0,-4]),
++                 'left_leg':hurt([10,0,0],[-4,0,0])},
++                {'root':fall([2,0,5],[6,0,22],[9,0,48]),'root.position':fall([0,0,0],[0,1.1,0],[0,2.2,0]),
++                 'left_leg':fall([-8,0,0],[-42,0,0],[-58,0,0]),'left_shin':fall([12,0,0],[68,0,0],[82,0,0]),
++                 'right_leg':fall([-10,0,0],[-32,0,0],[-45,0,0]),'right_shin':fall([10,0,0],[55,0,0],[70,0,0]),
++                 'frame':fall([8,0,0],[26,0,-6],[42,0,-9]),'left_arm':fall([0,0,-10],[30,0,-20],[55,0,-28]),
++                 'right_arm':fall([0,0,8],[26,0,18],[49,0,25]),'lens':fall([9,0,0],[19,0,0],[30,0,0])}),
++            'court_guard': (
++                {'core':hurt([-8,-12,6],[4,4,-3]),'helm':hurt([14,8,0],[-4,-3,0]),
++                 'right_arm':hurt([-21,0,9],[7,0,-3]),'maul':hurt([15,0,0],[-6,0,0]),
++                 'left_arm':hurt([9,0,-13],[-4,0,4])},
++                {'root':fall([4,0,3],[11,0,14],[24,0,24]),'root.position':fall([0,2.5,0],[0,2.9,0],[0,.6,0]),
++                 'left_leg':fall([-15,0,0],[-42,0,0],[-62,0,0]),'right_leg':fall([13,0,0],[27,0,0],[38,0,0]),
++                 'core':fall([8,0,0],[24,0,-8],[37,0,-12]),'helm':fall([7,0,0],[18,0,0],[30,0,0]),
++                 'left_arm':fall([7,0,-5],[28,0,-13],[42,0,-19]),'right_arm':fall([15,0,10],[39,0,17],[55,0,23]),
++                 'maul':fall([16,0,0],[44,0,0],[64,0,0])}),
++        }
++        reactions, death = authored[self.name]
++        self.clip('hurt',8,reactions,False)
++        self.clip('death',16,death,False)
++
+     def output(self):
++        self.lifecycle()
+         save(f'geo/{self.name}.geo.json', {'format_version':'1.12.0','minecraft:geometry':[{
+             'description':{'identifier':f'geometry.{self.name}','texture_width':self.atlas_size,'texture_height':self.atlas_size,
+                            'visible_bounds_width':self.width,'visible_bounds_height':self.height,
+--- a/tools/check_far_rift_creatures.py
++++ b/tools/check_far_rift_creatures.py
+@@ -35,6 +35,15 @@
+             occupied |= area
+     anim = read(A / f'animations/{key}.animation.json')['animations']
+     assert seen and occupied and anim
++    # Damage/death are distinct, non-looping full-body actions, not named placeholders.
++    for required, length in [('hurt',8/20),('death',16/20)]:
++        assert required in anim
++        clip = anim[required]
++        assert not clip.get('loop') and clip['animation_length'] == length
++        assert len(clip['bones']) >= 4
++        assert any(any(value != [0,0,0] for value in frames.values())
++                   for channels in clip['bones'].values() for frames in channels.values())
++
+     for clip in anim.values():
+         assert set(clip['bones']) <= seen
+         for channels in clip['bones'].values():
+--- a/src/main/java/dev/riftstrata/world/riftlife/CourtGuard.java
++++ b/src/main/java/dev/riftstrata/world/riftlife/CourtGuard.java
+@@ -117,11 +117,21 @@
+     }
+ 
+     @Override public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
+-        controllers.add(new AnimationController<>(this,"body",2,state -> state.setAndContinue(switch(entityData.get(STATE)) {
+-            case 1 -> LIFT;
+-            case 2 -> SLAM;
+-            default -> state.isMoving() ? WALK : IDLE;
+-        })));
++        controllers.add(new AnimationController<>(this, "body", 2, state -> {
++            // Death must immediately interrupt an ordinary or triggered clip. Vanilla removes
++            // the entity at death tick 20; zero blend gives the authored sixteen ticks room.
++            RawAnimation reaction = RiftLifeAnimation.lifecycle(this);
++            if (reaction != null) {
++                state.getController().transitionLength(0);
++                return state.setAndContinue(reaction);
++            }
++            state.getController().transitionLength(2);
++            return state.setAndContinue(switch (entityData.get(STATE)) {
++                case 1 -> LIFT;
++                case 2 -> SLAM;
++                default -> state.isMoving() ? WALK : IDLE;
++            });
++        }));
+     }
+     @Override public AnimatableInstanceCache getAnimatableInstanceCache() { return animations; }
+ }
+--- a/src/main/java/dev/riftstrata/world/riftlife/CrystalButterfly.java
++++ b/src/main/java/dev/riftstrata/world/riftlife/CrystalButterfly.java
+@@ -119,7 +119,17 @@
+     }
+ 
+     @Override public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
+-        controllers.add(new AnimationController<>(this, "wings", 0, state -> state.setAndContinue(FLIGHT)));
++        controllers.add(new AnimationController<>(this, "wings", 0, state -> {
++            // Death must immediately interrupt an ordinary or triggered clip. Vanilla removes
++            // the entity at death tick 20; zero blend gives the authored sixteen ticks room.
++            RawAnimation reaction = RiftLifeAnimation.lifecycle(this);
++            if (reaction != null) {
++                state.getController().transitionLength(0);
++                return state.setAndContinue(reaction);
++            }
++            state.getController().transitionLength(0);
++            return state.setAndContinue(FLIGHT);
++        }));
+     }
+     @Override public AnimatableInstanceCache getAnimatableInstanceCache() { return animations; }
+ }
+--- a/src/main/java/dev/riftstrata/world/riftlife/FloatingWhale.java
++++ b/src/main/java/dev/riftstrata/world/riftlife/FloatingWhale.java
+@@ -127,8 +127,17 @@
+     }
+ 
+     @Override public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
+-        controllers.add(new AnimationController<>(this, "cruise", 5, state ->
+-                state.setAndContinue(entityData.get(BREATHING) ? BREATHE : CRUISE)));
++        controllers.add(new AnimationController<>(this, "cruise", 5, state -> {
++            // Death must immediately interrupt an ordinary or triggered clip. Vanilla removes
++            // the entity at death tick 20; zero blend gives the authored sixteen ticks room.
++            RawAnimation reaction = RiftLifeAnimation.lifecycle(this);
++            if (reaction != null) {
++                state.getController().transitionLength(0);
++                return state.setAndContinue(reaction);
++            }
++            state.getController().transitionLength(5);
++            return state.setAndContinue(entityData.get(BREATHING) ? BREATHE : CRUISE);
++        }));
+     }
+     @Override public AnimatableInstanceCache getAnimatableInstanceCache() { return animations; }
+ }
+--- a/src/main/java/dev/riftstrata/world/riftlife/LostSentinel.java
++++ b/src/main/java/dev/riftstrata/world/riftlife/LostSentinel.java
+@@ -101,8 +101,19 @@
+     }
+ 
+     @Override public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
+-        controllers.add(new AnimationController<>(this,"body",3,state -> state.setAndContinue(state.isMoving() ? WALK : IDLE))
+-                .triggerableAnim("hit", HIT));
++        controllers.add(new AnimationController<>(this, "body", 3, state -> {
++            // Death must immediately interrupt an ordinary or triggered clip. Vanilla removes
++            // the entity at death tick 20; zero blend gives the authored sixteen ticks room.
++            RawAnimation reaction = RiftLifeAnimation.lifecycle(this);
++            if (reaction != null) {
++                state.getController().transitionLength(0);
++                return state.setAndContinue(reaction);
++            }
++            state.getController().transitionLength(3);
++            if (state.getController().isPlayingTriggeredAnimation())
++                return software.bernie.geckolib.core.object.PlayState.CONTINUE;
++            return state.setAndContinue(state.isMoving() ? WALK : IDLE);
++        }).triggerableAnim("hit", HIT).receiveTriggeredAnimations());
+     }
+     @Override public AnimatableInstanceCache getAnimatableInstanceCache() { return animations; }
+ }
+--- a/src/main/java/dev/riftstrata/world/riftlife/RiftHound.java
++++ b/src/main/java/dev/riftstrata/world/riftlife/RiftHound.java
+@@ -80,8 +80,19 @@
+     }
+ 
+     @Override public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
+-        controllers.add(new AnimationController<>(this, "body", 2, state -> state.setAndContinue(state.isMoving() ? BOUND : IDLE))
+-                .triggerableAnim("bite", BITE));
++        controllers.add(new AnimationController<>(this, "body", 2, state -> {
++            // Death must immediately interrupt an ordinary or triggered clip. Vanilla removes
++            // the entity at death tick 20; zero blend gives the authored sixteen ticks room.
++            RawAnimation reaction = RiftLifeAnimation.lifecycle(this);
++            if (reaction != null) {
++                state.getController().transitionLength(0);
++                return state.setAndContinue(reaction);
++            }
++            state.getController().transitionLength(2);
++            if (state.getController().isPlayingTriggeredAnimation())
++                return software.bernie.geckolib.core.object.PlayState.CONTINUE;
++            return state.setAndContinue(state.isMoving() ? BOUND : IDLE);
++        }).triggerableAnim("bite", BITE).receiveTriggeredAnimations());
+     }
+     @Override public AnimatableInstanceCache getAnimatableInstanceCache() { return animations; }
+ }
+--- /dev/null
++++ b/src/main/java/dev/riftstrata/world/riftlife/RiftLifeAnimation.java
+@@ -0,0 +1,18 @@
++package dev.riftstrata.world.riftlife;
++
++import net.minecraft.world.entity.LivingEntity;
++import software.bernie.geckolib.core.animation.RawAnimation;
++
++/** Common lifecycle selection for the eight authored, rig-specific Far Rift death clips. */
++final class RiftLifeAnimation {
++    private static final RawAnimation HURT = RawAnimation.begin().thenPlayAndHold("hurt");
++    private static final RawAnimation DEATH = RawAnimation.begin().thenPlayAndHold("death");
++
++    private RiftLifeAnimation() {}
++
++    static RawAnimation lifecycle(LivingEntity entity) {
++        // Both keys exist independently in each model. Death always preempts hurt/attack.
++        if (entity.isDeadOrDying()) return DEATH;
++        return entity.hurtTime > 0 ? HURT : null;
++    }
++}
+--- a/src/main/java/dev/riftstrata/world/riftlife/RiftLifeRenderer.java
++++ b/src/main/java/dev/riftstrata/world/riftlife/RiftLifeRenderer.java
+@@ -34,6 +34,20 @@
+             shadowRadius = shadow;
+             addRenderLayer(new AutoGlowingGeoLayer<>(this));
+         }
++        // Every entity rendered here now has a rig-authored death pose.
++        // Suppress GeckoLib's generic corpse roll so it is not applied twice.
++        @Override protected float getDeathMaxRotation(T animatable) { return 0F; }
++        @Override public boolean shouldRender(T mob, net.minecraft.client.renderer.culling.Frustum frustum,
++                                              double x, double y, double z) {
++            if (super.shouldRender(mob, frustum, x, y, z)) return true;
++            // A lying large rig extends beyond its still-upright live hitbox. Keep only
++            // the existing death-animation tail visible near a frustum edge, not at longer range.
++            return mob instanceof net.minecraft.world.entity.LivingEntity living && living.isDeadOrDying()
++                    && mob.shouldRender(x, y, z)
++                    && frustum.isVisible(mob.getBoundingBoxForCulling().inflate(2.5, 1.0, 2.5));
++        }
++
++
+     }
+ 
+     private static final class Model<T extends Entity & GeoEntity> extends GeoModel<T> {
+--- a/src/main/java/dev/riftstrata/world/riftlife/RockShell.java
++++ b/src/main/java/dev/riftstrata/world/riftlife/RockShell.java
+@@ -71,8 +71,17 @@
+     }
+ 
+     @Override public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
+-        controllers.add(new AnimationController<>(this, "pose", 4, state ->
+-                state.setAndContinue(entityData.get(TUCKED) ? GUARD : state.isMoving() ? WALK : IDLE)));
++        controllers.add(new AnimationController<>(this, "pose", 4, state -> {
++            // Death must immediately interrupt an ordinary or triggered clip. Vanilla removes
++            // the entity at death tick 20; zero blend gives the authored sixteen ticks room.
++            RawAnimation reaction = RiftLifeAnimation.lifecycle(this);
++            if (reaction != null) {
++                state.getController().transitionLength(0);
++                return state.setAndContinue(reaction);
++            }
++            state.getController().transitionLength(4);
++            return state.setAndContinue(entityData.get(TUCKED) ? GUARD : state.isMoving() ? WALK : IDLE);
++        }));
+     }
+     @Override public AnimatableInstanceCache getAnimatableInstanceCache() { return animations; }
+ }
+--- a/src/main/java/dev/riftstrata/world/riftlife/StarDeer.java
++++ b/src/main/java/dev/riftstrata/world/riftlife/StarDeer.java
+@@ -99,8 +99,17 @@
+     }
+ 
+     @Override public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
+-        controllers.add(new AnimationController<>(this, "movement", 3, state ->
+-                state.setAndContinue(entityData.get(GRAZING) ? GRAZE : !state.isMoving() ? IDLE : getDeltaMovement().horizontalDistanceSqr() > .071 ? FLEE : WALK)));
++        controllers.add(new AnimationController<>(this, "movement", 3, state -> {
++            // Death must immediately interrupt an ordinary or triggered clip. Vanilla removes
++            // the entity at death tick 20; zero blend gives the authored sixteen ticks room.
++            RawAnimation reaction = RiftLifeAnimation.lifecycle(this);
++            if (reaction != null) {
++                state.getController().transitionLength(0);
++                return state.setAndContinue(reaction);
++            }
++            state.getController().transitionLength(3);
++            return state.setAndContinue(entityData.get(GRAZING) ? GRAZE : !state.isMoving() ? IDLE : getDeltaMovement().horizontalDistanceSqr() > .071 ? FLEE : WALK);
++        }));
+     }
+     @Override public AnimatableInstanceCache getAnimatableInstanceCache() { return animations; }
+ }
+--- a/src/main/java/dev/riftstrata/world/riftlife/VoidEel.java
++++ b/src/main/java/dev/riftstrata/world/riftlife/VoidEel.java
+@@ -156,11 +156,21 @@
+     @Override public boolean causeFallDamage(float distance, float multiplier, DamageSource source) { return false; }
+ 
+     @Override public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
+-        controllers.add(new AnimationController<>(this,"motion", 2,state -> state.setAndContinue(switch(entityData.get(STATE)) {
+-            case 1 -> DRAW;
+-            case 2 -> SNAP;
+-            default -> LURK;
+-        })));
++        controllers.add(new AnimationController<>(this, "motion", 2, state -> {
++            // Death must immediately interrupt an ordinary or triggered clip. Vanilla removes
++            // the entity at death tick 20; zero blend gives the authored sixteen ticks room.
++            RawAnimation reaction = RiftLifeAnimation.lifecycle(this);
++            if (reaction != null) {
++                state.getController().transitionLength(0);
++                return state.setAndContinue(reaction);
++            }
++            state.getController().transitionLength(2);
++            return state.setAndContinue(switch (entityData.get(STATE)) {
++                case 1 -> DRAW;
++                case 2 -> SNAP;
++                default -> LURK;
++            });
++        }));
+     }
+     @Override public AnimatableInstanceCache getAnimatableInstanceCache() { return animations; }
+ }
+--- a/src/main/resources/assets/riftstrata/animations/court_guard.animation.json
++++ b/src/main/resources/assets/riftstrata/animations/court_guard.animation.json
+@@ -254,6 +254,352 @@
+           }
+         }
+       }
++    },
++    "hurt": {
++      "loop": false,
++      "animation_length": 0.4,
++      "bones": {
++        "core": {
++          "rotation": {
++            "0.0": [
++              0,
++              0,
++              0
++            ],
++            "0.1": [
++              -8,
++              -12,
++              6
++            ],
++            "0.25": [
++              4,
++              4,
++              -3
++            ],
++            "0.4": [
++              0,
++              0,
++              0
++            ]
++          }
++        },
++        "helm": {
++          "rotation": {
++            "0.0": [
++              0,
++              0,
++              0
++            ],
++            "0.1": [
++              14,
++              8,
++              0
++            ],
++            "0.25": [
++              -4,
++              -3,
++              0
++            ],
++            "0.4": [
++              0,
++              0,
++              0
++            ]
++          }
++        },
++        "right_arm": {
++          "rotation": {
++            "0.0": [
++              0,
++              0,
++              0
++            ],
++            "0.1": [
++              -21,
++              0,
++              9
++            ],
++            "0.25": [
++              7,
++              0,
++              -3
++            ],
++            "0.4": [
++              0,
++              0,
++              0
++            ]
++          }
++        },
++        "maul": {
++          "rotation": {
++            "0.0": [
++              0,
++              0,
++              0
++            ],
++            "0.1": [
++              15,
++              0,
++              0
++            ],
++            "0.25": [
++              -6,
++              0,
++              0
++            ],
++            "0.4": [
++              0,
++              0,
++              0
++            ]
++          }
++        },
++        "left_arm": {
++          "rotation": {
++            "0.0": [
++              0,
++              0,
++              0
++            ],
++            "0.1": [
++              9,
++              0,
++              -13
++            ],
++            "0.25": [
++              -4,
++              0,
++              4
++            ],
++            "0.4": [
++              0,
++              0,
++              0
++            ]
++          }
++        }
++      }
++    },
++    "death": {
++      "loop": false,
++      "animation_length": 0.8,
++      "bones": {
++        "root": {
++          "rotation": {
++            "0.0": [
++              0,
++              0,
++              0
++            ],
++            "0.2": [
++              4,
++              0,
++              3
++            ],
++            "0.5": [
++              11,
++              0,
++              14
++            ],
++            "0.8": [
++              24,
++              0,
++              24
++            ]
++          },
++          "position": {
++            "0.0": [
++              0,
++              0,
++              0
++            ],
++            "0.2": [
++              0,
++              2.5,
++              0
++            ],
++            "0.5": [
++              0,
++              2.9,
++              0
++            ],
++            "0.8": [
++              0,
++              0.6,
++              0
++            ]
++          }
++        },
++        "left_leg": {
++          "rotation": {
++            "0.0": [
++              0,
++              0,
++              0
++            ],
++            "0.2": [
++              -15,
++              0,
++              0
++            ],
++            "0.5": [
++              -42,
++              0,
++              0
++            ],
++            "0.8": [
++              -62,
++              0,
++              0
++            ]
++          }
++        },
++        "right_leg": {
++          "rotation": {
++            "0.0": [
++              0,
++              0,
++              0
++            ],
++            "0.2": [
++              13,
++              0,
++              0
++            ],
++            "0.5": [
++              27,
++              0,
++              0
++            ],
++            "0.8": [
++              38,
++              0,
++              0
++            ]
++          }
++        },
++        "core": {
++          "rotation": {
++            "0.0": [
++              0,
++              0,
++              0
++            ],
++            "0.2": [
++              8,
++              0,
++              0
++            ],
++            "0.5": [
++              24,
++              0,
++              -8
++            ],
++            "0.8": [
++              37,
++              0,
++              -12
++            ]
++          }
++        },
++        "helm": {
++          "rotation": {
++            "0.0": [
++              0,
++              0,
++              0
++            ],
++            "0.2": [
++              7,
++              0,
++              0
++            ],
++            "0.5": [
++              18,
++              0,
++              0
++            ],
++            "0.8": [
++              30,
++              0,
++              0
++            ]
++          }
++        },
++        "left_arm": {
++          "rotation": {
++            "0.0": [
++              0,
++              0,
++              0
++            ],
++            "0.2": [
++              7,
++              0,
++              -5
++            ],
++            "0.5": [
++              28,
++              0,
++              -13
++            ],
++            "0.8": [
++              42,
++              0,
++              -19
++            ]
++          }
++        },
++        "right_arm": {
++          "rotation": {
++            "0.0": [
++              0,
++              0,
++              0
++            ],
++            "0.2": [
++              15,
++              0,
++              10
++            ],
++            "0.5": [
++              39,
++              0,
++              17
++            ],
++            "0.8": [
++              55,
++              0,
++              23
++            ]
++          }
++        },
++        "maul": {
++          "rotation": {
++            "0.0": [
++              0,
++              0,
++              0
++            ],
++            "0.2": [
++              16,
++              0,
++              0
++            ],
++            "0.5": [
++              44,
++              0,
++              0
++            ],
++            "0.8": [
++              64,
++              0,
++              0
++            ]
++          }
++        }
++      }
+     }
+   }
+ }
+--- a/src/main/resources/assets/riftstrata/animations/crystal_butterfly.animation.json
++++ b/src/main/resources/assets/riftstrata/animations/crystal_butterfly.animation.json
+@@ -160,6 +160,328 @@
+           }
+         }
+       }
++    },
++    "hurt": {
++      "loop": false,
++      "animation_length": 0.4,
++      "bones": {
++        "root": {
++          "rotation": {
++            "0.0": [
++              0,
++              0,
++              0
++            ],
++            "0.1": [
++              -9,
++              0,
++              16
++            ],
++            "0.25": [
++              7,
++              0,
++              -7
++            ],
++            "0.4": [
++              0,
++              0,
++              0
++            ]
++          }
++        },
++        "left": {
++          "rotation": {
++            "0.0": [
++              0,
++              0,
++              0
++            ],
++            "0.1": [
++              0,
++              0,
++              -53
++            ],
++            "0.25": [
++              0,
++              0,
++              19
++            ],
++            "0.4": [
++              0,
++              0,
++              0
++            ]
++          }
++        },
++        "right": {
++          "rotation": {
++            "0.0": [
++              0,
++              0,
++              0
++            ],
++            "0.1": [
++              0,
++              0,
++              26
++            ],
++            "0.25": [
++              0,
++              0,
++              -22
++            ],
++            "0.4": [
++              0,
++              0,
++              0
++            ]
++          }
++        },
++        "left_tip": {
++          "rotation": {
++            "0.0": [
++              0,
++              0,
++              0
++            ],
++            "0.1": [
++              0,
++              0,
++              32
++            ],
++            "0.25": [
++              0,
++              0,
++              -10
++            ],
++            "0.4": [
++              0,
++              0,
++              0
++            ]
++          }
++        },
++        "right_tip": {
++          "rotation": {
++            "0.0": [
++              0,
++              0,
++              0
++            ],
++            "0.1": [
++              0,
++              0,
++              -17
++            ],
++            "0.25": [
++              0,
++              0,
++              9
++            ],
++            "0.4": [
++              0,
++              0,
++              0
++            ]
++          }
++        },
++        "head": {
++          "rotation": {
++            "0.0": [
++              0,
++              0,
++              0
++            ],
++            "0.1": [
++              10,
++              0,
++              0
++            ],
++            "0.25": [
++              -4,
++              0,
++              0
++            ],
++            "0.4": [
++              0,
++              0,
++              0
++            ]
++          }
++        }
++      }
++    },
++    "death": {
++      "loop": false,
++      "animation_length": 0.8,
++      "bones": {
++        "root": {
++          "rotation": {
++            "0.0": [
++              0,
++              0,
++              0
++            ],
++            "0.2": [
++              6,
++              0,
++              12
++            ],
++            "0.5": [
++              16,
++              0,
++              46
++            ],
++            "0.8": [
++              35,
++              0,
++              68
++            ]
++          },
++          "position": {
++            "0.0": [
++              0,
++              0,
++              0
++            ],
++            "0.2": [
++              0,
++              -1,
++              0
++            ],
++            "0.5": [
++              0,
++              -0.1,
++              0
++            ],
++            "0.8": [
++              0,
++              -0.5,
++              0
++            ]
++          }
++        },
++        "left": {
++          "rotation": {
++            "0.0": [
++              0,
++              0,
++              0
++            ],
++            "0.2": [
++              0,
++              0,
++              40
++            ],
++            "0.5": [
++              0,
++              0,
++              70
++            ],
++            "0.8": [
++              0,
++              0,
++              83
++            ]
++          }
++        },
++        "right": {
++          "rotation": {
++            "0.0": [
++              0,
++              0,
++              0
++            ],
++            "0.2": [
++              0,
++              0,
++              -17
++            ],
++            "0.5": [
++              0,
++              0,
++              -65
++            ],
++            "0.8": [
++              0,
++              0,
++              -81
++            ]
++          }
++        },
++        "left_tip": {
++          "rotation": {
++            "0.0": [
++              0,
++              0,
++              0
++            ],
++            "0.2": [
++              0,
++              0,
++              -22
++            ],
++            "0.5": [
++              0,
++              0,
++              -45
++            ],
++            "0.8": [
++              0,
++              0,
++              -58
++            ]
++          }
++        },
++        "right_tip": {
++          "rotation": {
++            "0.0": [
++              0,
++              0,
++              0
++            ],
++            "0.2": [
++              0,
++              0,
++              8
++            ],
++            "0.5": [
++              0,
++              0,
++              35
++            ],
++            "0.8": [
++              0,
++              0,
++              48
++            ]
++          }
++        },
++        "abdomen": {
++          "rotation": {
++            "0.0": [
++              0,
++              0,
++              0
++            ],
++            "0.2": [
++              10,
++              0,
++              0
++            ],
++            "0.5": [
++              21,
++              0,
++              0
++            ],
++            "0.8": [
++              33,
++              0,
++              0
++            ]
++          }
++        }
++      }
+     }
+   }
+ }
+--- a/src/main/resources/assets/riftstrata/animations/floating_whale.animation.json
++++ b/src/main/resources/assets/riftstrata/animations/floating_whale.animation.json
+@@ -349,6 +349,280 @@
+           }
+         }
+       }
++    },
++    "hurt": {
++      "loop": false,
++      "animation_length": 0.4,
++      "bones": {
++        "mantle": {
++          "rotation": {
++            "0.0": [
++              0,
++              0,
++              0
++            ],
++            "0.1": [
++              6,
++              0,
++              8
++            ],
++            "0.25": [
++              -3,
++              0,
++              -3
++            ],
++            "0.4": [
++              0,
++              0,
++              0
++            ]
++          }
++        },
++        "peduncle": {
++          "rotation": {
++            "0.0": [
++              0,
++              0,
++              0
++            ],
++            "0.1": [
++              -7,
++              14,
++              0
++            ],
++            "0.25": [
++              2,
++              -7,
++              0
++            ],
++            "0.4": [
++              0,
++              0,
++              0
++            ]
++          }
++        },
++        "left_flipper": {
++          "rotation": {
++            "0.0": [
++              0,
++              0,
++              0
++            ],
++            "0.1": [
++              0,
++              0,
++              -28
++            ],
++            "0.25": [
++              0,
++              0,
++              12
++            ],
++            "0.4": [
++              0,
++              0,
++              0
++            ]
++          }
++        },
++        "right_flipper": {
++          "rotation": {
++            "0.0": [
++              0,
++              0,
++              0
++            ],
++            "0.1": [
++              0,
++              0,
++              19
++            ],
++            "0.25": [
++              0,
++              0,
++              -8
++            ],
++            "0.4": [
++              0,
++              0,
++              0
++            ]
++          }
++        },
++        "fluke": {
++          "rotation": {
++            "0.0": [
++              0,
++              0,
++              0
++            ],
++            "0.1": [
++              17,
++              0,
++              0
++            ],
++            "0.25": [
++              -8,
++              0,
++              0
++            ],
++            "0.4": [
++              0,
++              0,
++              0
++            ]
++          }
++        }
++      }
++    },
++    "death": {
++      "loop": false,
++      "animation_length": 0.8,
++      "bones": {
++        "root": {
++          "rotation": {
++            "0.0": [
++              0,
++              0,
++              0
++            ],
++            "0.2": [
++              3,
++              0,
++              5
++            ],
++            "0.5": [
++              5,
++              0,
++              9
++            ],
++            "0.8": [
++              6,
++              0,
++              12
++            ]
++          },
++          "position": {
++            "0.0": [
++              0,
++              0,
++              0
++            ],
++            "0.2": [
++              0,
++              0,
++              0
++            ],
++            "0.5": [
++              0,
++              1,
++              0
++            ],
++            "0.8": [
++              0,
++              3,
++              0
++            ]
++          }
++        },
++        "peduncle": {
++          "rotation": {
++            "0.0": [
++              0,
++              0,
++              0
++            ],
++            "0.2": [
++              -4,
++              3,
++              0
++            ],
++            "0.5": [
++              4,
++              2,
++              0
++            ],
++            "0.8": [
++              8,
++              0,
++              0
++            ]
++          }
++        },
++        "left_flipper": {
++          "rotation": {
++            "0.0": [
++              0,
++              0,
++              0
++            ],
++            "0.2": [
++              0,
++              0,
++              10
++            ],
++            "0.5": [
++              4,
++              0,
++              18
++            ],
++            "0.8": [
++              8,
++              0,
++              30
++            ]
++          }
++        },
++        "right_flipper": {
++          "rotation": {
++            "0.0": [
++              0,
++              0,
++              0
++            ],
++            "0.2": [
++              0,
++              0,
++              -10
++            ],
++            "0.5": [
++              4,
++              0,
++              -18
++            ],
++            "0.8": [
++              8,
++              0,
++              -30
++            ]
++          }
++        },
++        "fluke": {
++          "rotation": {
++            "0.0": [
++              0,
++              0,
++              0
++            ],
++            "0.2": [
++              4,
++              0,
++              0
++            ],
++            "0.5": [
++              8,
++              0,
++              0
++            ],
++            "0.8": [
++              10,
++              0,
++              0
++            ]
++          }
++        }
++      }
+     }
+   }
+ }
+--- a/src/main/resources/assets/riftstrata/animations/lost_sentinel.animation.json
++++ b/src/main/resources/assets/riftstrata/animations/lost_sentinel.animation.json
+@@ -268,6 +268,376 @@
+           }
+         }
+       }
++    },
++    "hurt": {
++      "loop": false,
++      "animation_length": 0.4,
++      "bones": {
++        "frame": {
++          "rotation": {
++            "0.0": [
++              0,
++              0,
++              0
++            ],
++            "0.1": [
++              -8,
++              12,
++              5
++            ],
++            "0.25": [
++              3,
++              -4,
++              -2
++            ],
++            "0.4": [
++              0,
++              0,
++              0
++            ]
++          }
++        },
++        "lens": {
++          "rotation": {
++            "0.0": [
++              0,
++              0,
++              0
++            ],
++            "0.1": [
++              12,
++              -15,
++              0
++            ],
++            "0.25": [
++              4,
++              3,
++              0
++            ],
++            "0.4": [
++              0,
++              0,
++              0
++            ]
++          }
++        },
++        "left_arm": {
++          "rotation": {
++            "0.0": [
++              0,
++              0,
++              0
++            ],
++            "0.1": [
++              -18,
++              0,
++              -11
++            ],
++            "0.25": [
++              6,
++              0,
++              4
++            ],
++            "0.4": [
++              0,
++              0,
++              0
++            ]
++          }
++        },
++        "right_arm": {
++          "rotation": {
++            "0.0": [
++              0,
++              0,
++              0
++            ],
++            "0.1": [
++              21,
++              0,
++              13
++            ],
++            "0.25": [
++              -5,
++              0,
++              -4
++            ],
++            "0.4": [
++              0,
++              0,
++              0
++            ]
++          }
++        },
++        "left_leg": {
++          "rotation": {
++            "0.0": [
++              0,
++              0,
++              0
++            ],
++            "0.1": [
++              10,
++              0,
++              0
++            ],
++            "0.25": [
++              -4,
++              0,
++              0
++            ],
++            "0.4": [
++              0,
++              0,
++              0
++            ]
++          }
++        }
++      }
++    },
++    "death": {
++      "loop": false,
++      "animation_length": 0.8,
++      "bones": {
++        "root": {
++          "rotation": {
++            "0.0": [
++              0,
++              0,
++              0
++            ],
++            "0.2": [
++              2,
++              0,
++              5
++            ],
++            "0.5": [
++              6,
++              0,
++              22
++            ],
++            "0.8": [
++              9,
++              0,
++              48
++            ]
++          },
++          "position": {
++            "0.0": [
++              0,
++              0,
++              0
++            ],
++            "0.2": [
++              0,
++              0,
++              0
++            ],
++            "0.5": [
++              0,
++              1.1,
++              0
++            ],
++            "0.8": [
++              0,
++              2.2,
++              0
++            ]
++          }
++        },
++        "left_leg": {
++          "rotation": {
++            "0.0": [
++              0,
++              0,
++              0
++            ],
++            "0.2": [
++              -8,
++              0,
++              0
++            ],
++            "0.5": [
++              -42,
++              0,
++              0
++            ],
++            "0.8": [
++              -58,
++              0,
++              0
++            ]
++          }
++        },
++        "left_shin": {
++          "rotation": {
++            "0.0": [
++              0,
++              0,
++              0
++            ],
++            "0.2": [
++              12,
++              0,
++              0
++            ],
++            "0.5": [
++              68,
++              0,
++              0
++            ],
++            "0.8": [
++              82,
++              0,
++              0
++            ]
++          }
++        },
++        "right_leg": {
++          "rotation": {
++            "0.0": [
++              0,
++              0,
++              0
++            ],
++            "0.2": [
++              -10,
++              0,
++              0
++            ],
++            "0.5": [
++              -32,
++              0,
++              0
++            ],
++            "0.8": [
++              -45,
++              0,
++              0
++            ]
++          }
++        },
++        "right_shin": {
++          "rotation": {
++            "0.0": [
++              0,
++              0,
++              0
++            ],
++            "0.2": [
++              10,
++              0,
++              0
++            ],
++            "0.5": [
++              55,
++              0,
++              0
++            ],
++            "0.8": [
++              70,
++              0,
++              0
++            ]
++          }
++        },
++        "frame": {
++          "rotation": {
++            "0.0": [
++              0,
++              0,
++              0
++            ],
++            "0.2": [
++              8,
++              0,
++              0
++            ],
++            "0.5": [
++              26,
++              0,
++              -6
++            ],
++            "0.8": [
++              42,
++              0,
++              -9
++            ]
++          }
++        },
++        "left_arm": {
++          "rotation": {
++            "0.0": [
++              0,
++              0,
++              0
++            ],
++            "0.2": [
++              0,
++              0,
++              -10
++            ],
++            "0.5": [
++              30,
++              0,
++              -20
++            ],
++            "0.8": [
++              55,
++              0,
++              -28
++            ]
++          }
++        },
++        "right_arm": {
++          "rotation": {
++            "0.0": [
++              0,
++              0,
++              0
++            ],
++            "0.2": [
++              0,
++              0,
++              8
++            ],
++            "0.5": [
++              26,
++              0,
++              18
++            ],
++            "0.8": [
++              49,
++              0,
++              25
++            ]
++          }
++        },
++        "lens": {
++          "rotation": {
++            "0.0": [
++              0,
++              0,
++              0
++            ],
++            "0.2": [
++              9,
++              0,
++              0
++            ],
++            "0.5": [
++              19,
++              0,
++              0
++            ],
++            "0.8": [
++              30,
++              0,
++              0
++            ]
++          }
++        }
++      }
+     }
+   }
+ }
+--- a/src/main/resources/assets/riftstrata/animations/rift_hound.animation.json
++++ b/src/main/resources/assets/riftstrata/animations/rift_hound.animation.json
+@@ -384,6 +384,352 @@
+           }
+         }
+       }
++    },
++    "hurt": {
++      "loop": false,
++      "animation_length": 0.4,
++      "bones": {
++        "shoulder": {
++          "rotation": {
++            "0.0": [
++              0,
++              0,
++              0
++            ],
++            "0.1": [
++              -8,
++              0,
++              10
++            ],
++            "0.25": [
++              4,
++              0,
++              -4
++            ],
++            "0.4": [
++              0,
++              0,
++              0
++            ]
++          }
++        },
++        "head": {
++          "rotation": {
++            "0.0": [
++              0,
++              0,
++              0
++            ],
++            "0.1": [
++              12,
++              -10,
++              0
++            ],
++            "0.25": [
++              -3,
++              6,
++              0
++            ],
++            "0.4": [
++              0,
++              0,
++              0
++            ]
++          }
++        },
++        "jaw": {
++          "rotation": {
++            "0.0": [
++              0,
++              0,
++              0
++            ],
++            "0.1": [
++              19,
++              0,
++              0
++            ],
++            "0.25": [
++              5,
++              0,
++              0
++            ],
++            "0.4": [
++              0,
++              0,
++              0
++            ]
++          }
++        },
++        "haunch": {
++          "rotation": {
++            "0.0": [
++              0,
++              0,
++              0
++            ],
++            "0.1": [
++              5,
++              0,
++              -9
++            ],
++            "0.25": [
++              -3,
++              0,
++              4
++            ],
++            "0.4": [
++              0,
++              0,
++              0
++            ]
++          }
++        },
++        "left_fore": {
++          "rotation": {
++            "0.0": [
++              0,
++              0,
++              0
++            ],
++            "0.1": [
++              -24,
++              0,
++              0
++            ],
++            "0.25": [
++              8,
++              0,
++              0
++            ],
++            "0.4": [
++              0,
++              0,
++              0
++            ]
++          }
++        },
++        "right_hind": {
++          "rotation": {
++            "0.0": [
++              0,
++              0,
++              0
++            ],
++            "0.1": [
++              18,
++              0,
++              0
++            ],
++            "0.25": [
++              -6,
++              0,
++              0
++            ],
++            "0.4": [
++              0,
++              0,
++              0
++            ]
++          }
++        }
++      }
++    },
++    "death": {
++      "loop": false,
++      "animation_length": 0.8,
++      "bones": {
++        "root": {
++          "rotation": {
++            "0.0": [
++              0,
++              0,
++              0
++            ],
++            "0.2": [
++              5,
++              0,
++              -12
++            ],
++            "0.5": [
++              12,
++              0,
++              -49
++            ],
++            "0.8": [
++              6,
++              0,
++              -76
++            ]
++          },
++          "position": {
++            "0.0": [
++              0,
++              0,
++              0
++            ],
++            "0.2": [
++              0,
++              1.4,
++              0
++            ],
++            "0.5": [
++              -1,
++              3.3,
++              0
++            ],
++            "0.8": [
++              0,
++              3.8,
++              0
++            ]
++          }
++        },
++        "left_fore": {
++          "rotation": {
++            "0.0": [
++              0,
++              0,
++              0
++            ],
++            "0.2": [
++              -14,
++              0,
++              0
++            ],
++            "0.5": [
++              -47,
++              0,
++              0
++            ],
++            "0.8": [
++              -60,
++              0,
++              0
++            ]
++          }
++        },
++        "right_fore": {
++          "rotation": {
++            "0.0": [
++              0,
++              0,
++              0
++            ],
++            "0.2": [
++              -14,
++              0,
++              0
++            ],
++            "0.5": [
++              -36,
++              0,
++              0
++            ],
++            "0.8": [
++              -52,
++              0,
++              0
++            ]
++          }
++        },
++        "left_hind": {
++          "rotation": {
++            "0.0": [
++              0,
++              0,
++              0
++            ],
++            "0.2": [
++              11,
++              0,
++              0
++            ],
++            "0.5": [
++              44,
++              0,
++              0
++            ],
++            "0.8": [
++              58,
++              0,
++              0
++            ]
++          }
++        },
++        "right_hind": {
++          "rotation": {
++            "0.0": [
++              0,
++              0,
++              0
++            ],
++            "0.2": [
++              11,
++              0,
++              0
++            ],
++            "0.5": [
++              37,
++              0,
++              0
++            ],
++            "0.8": [
++              49,
++              0,
++              0
++            ]
++          }
++        },
++        "head": {
++          "rotation": {
++            "0.0": [
++              0,
++              0,
++              0
++            ],
++            "0.2": [
++              8,
++              0,
++              0
++            ],
++            "0.5": [
++              26,
++              0,
++              -7
++            ],
++            "0.8": [
++              32,
++              0,
++              -12
++            ]
++          }
++        },
++        "tail": {
++          "rotation": {
++            "0.0": [
++              0,
++              0,
++              0
++            ],
++            "0.2": [
++              0,
++              8,
++              0
++            ],
++            "0.5": [
++              20,
++              12,
++              0
++            ],
++            "0.8": [
++              32,
++              5,
++              0
++            ]
++          }
++        }
++      }
+     }
+   }
+ }
+--- a/src/main/resources/assets/riftstrata/animations/rock_shell.animation.json
++++ b/src/main/resources/assets/riftstrata/animations/rock_shell.animation.json
+@@ -353,6 +353,328 @@
+           }
+         }
+       }
++    },
++    "hurt": {
++      "loop": false,
++      "animation_length": 0.4,
++      "bones": {
++        "carapace": {
++          "rotation": {
++            "0.0": [
++              0,
++              0,
++              0
++            ],
++            "0.1": [
++              -7,
++              0,
++              7
++            ],
++            "0.25": [
++              3,
++              0,
++              -2
++            ],
++            "0.4": [
++              0,
++              0,
++              0
++            ]
++          }
++        },
++        "beak": {
++          "position": {
++            "0.0": [
++              0,
++              0,
++              0
++            ],
++            "0.1": [
++              0,
++              0,
++              2
++            ],
++            "0.25": [
++              0,
++              0,
++              0.7
++            ],
++            "0.4": [
++              0,
++              0,
++              0
++            ]
++          }
++        },
++        "left_front": {
++          "rotation": {
++            "0.0": [
++              0,
++              0,
++              0
++            ],
++            "0.1": [
++              -20,
++              0,
++              0
++            ],
++            "0.25": [
++              8,
++              0,
++              0
++            ],
++            "0.4": [
++              0,
++              0,
++              0
++            ]
++          }
++        },
++        "right_front": {
++          "rotation": {
++            "0.0": [
++              0,
++              0,
++              0
++            ],
++            "0.1": [
++              -20,
++              0,
++              0
++            ],
++            "0.25": [
++              8,
++              0,
++              0
++            ],
++            "0.4": [
++              0,
++              0,
++              0
++            ]
++          }
++        },
++        "tail": {
++          "rotation": {
++            "0.0": [
++              0,
++              0,
++              0
++            ],
++            "0.1": [
++              0,
++              18,
++              0
++            ],
++            "0.25": [
++              0,
++              -7,
++              0
++            ],
++            "0.4": [
++              0,
++              0,
++              0
++            ]
++          }
++        }
++      }
++    },
++    "death": {
++      "loop": false,
++      "animation_length": 0.8,
++      "bones": {
++        "root": {
++          "rotation": {
++            "0.0": [
++              0,
++              0,
++              0
++            ],
++            "0.2": [
++              3,
++              0,
++              4
++            ],
++            "0.5": [
++              6,
++              0,
++              14
++            ],
++            "0.8": [
++              7,
++              0,
++              26
++            ]
++          },
++          "position": {
++            "0.0": [
++              0,
++              0,
++              0
++            ],
++            "0.2": [
++              0,
++              0.3,
++              0
++            ],
++            "0.5": [
++              0,
++              1.7,
++              0
++            ],
++            "0.8": [
++              0,
++              3.1,
++              0
++            ]
++          }
++        },
++        "carapace": {
++          "rotation": {
++            "0.0": [
++              0,
++              0,
++              0
++            ],
++            "0.2": [
++              4,
++              0,
++              0
++            ],
++            "0.5": [
++              8,
++              0,
++              -7
++            ],
++            "0.8": [
++              14,
++              0,
++              -12
++            ]
++          }
++        },
++        "beak": {
++          "position": {
++            "0.0": [
++              0,
++              0,
++              0
++            ],
++            "0.2": [
++              0,
++              0,
++              1
++            ],
++            "0.5": [
++              0,
++              0,
++              2
++            ],
++            "0.8": [
++              0,
++              0,
++              2.6
++            ]
++          }
++        },
++        "left_front": {
++          "rotation": {
++            "0.0": [
++              0,
++              0,
++              0
++            ],
++            "0.2": [
++              -15,
++              0,
++              0
++            ],
++            "0.5": [
++              -32,
++              0,
++              0
++            ],
++            "0.8": [
++              -55,
++              0,
++              5
++            ]
++          }
++        },
++        "right_front": {
++          "rotation": {
++            "0.0": [
++              0,
++              0,
++              0
++            ],
++            "0.2": [
++              -15,
++              0,
++              0
++            ],
++            "0.5": [
++              -30,
++              0,
++              0
++            ],
++            "0.8": [
++              -50,
++              0,
++              -4
++            ]
++          }
++        },
++        "left_back": {
++          "rotation": {
++            "0.0": [
++              0,
++              0,
++              0
++            ],
++            "0.2": [
++              12,
++              0,
++              0
++            ],
++            "0.5": [
++              34,
++              0,
++              0
++            ],
++            "0.8": [
++              48,
++              0,
++              -5
++            ]
++          }
++        },
++        "right_back": {
++          "rotation": {
++            "0.0": [
++              0,
++              0,
++              0
++            ],
++            "0.2": [
++              12,
++              0,
++              0
++            ],
++            "0.5": [
++              33,
++              0,
++              0
++            ],
++            "0.8": [
++              47,
++              0,
++              5
++            ]
++          }
++        }
++      }
+     }
+   }
+ }
+--- a/src/main/resources/assets/riftstrata/animations/star_deer.animation.json
++++ b/src/main/resources/assets/riftstrata/animations/star_deer.animation.json
+@@ -747,6 +747,352 @@
+           }
+         }
+       }
++    },
++    "hurt": {
++      "loop": false,
++      "animation_length": 0.4,
++      "bones": {
++        "torso": {
++          "rotation": {
++            "0.0": [
++              0,
++              0,
++              0
++            ],
++            "0.1": [
++              -8,
++              0,
++              9
++            ],
++            "0.25": [
++              3,
++              0,
++              -3
++            ],
++            "0.4": [
++              0,
++              0,
++              0
++            ]
++          }
++        },
++        "neck": {
++          "rotation": {
++            "0.0": [
++              0,
++              0,
++              0
++            ],
++            "0.1": [
++              17,
++              0,
++              -8
++            ],
++            "0.25": [
++              -4,
++              0,
++              2
++            ],
++            "0.4": [
++              0,
++              0,
++              0
++            ]
++          }
++        },
++        "left_ear": {
++          "rotation": {
++            "0.0": [
++              0,
++              0,
++              0
++            ],
++            "0.1": [
++              0,
++              0,
++              -25
++            ],
++            "0.25": [
++              0,
++              0,
++              -8
++            ],
++            "0.4": [
++              0,
++              0,
++              0
++            ]
++          }
++        },
++        "right_ear": {
++          "rotation": {
++            "0.0": [
++              0,
++              0,
++              0
++            ],
++            "0.1": [
++              0,
++              0,
++              25
++            ],
++            "0.25": [
++              0,
++              0,
++              8
++            ],
++            "0.4": [
++              0,
++              0,
++              0
++            ]
++          }
++        },
++        "left_front": {
++          "rotation": {
++            "0.0": [
++              0,
++              0,
++              0
++            ],
++            "0.1": [
++              -20,
++              0,
++              0
++            ],
++            "0.25": [
++              8,
++              0,
++              0
++            ],
++            "0.4": [
++              0,
++              0,
++              0
++            ]
++          }
++        },
++        "right_back": {
++          "rotation": {
++            "0.0": [
++              0,
++              0,
++              0
++            ],
++            "0.1": [
++              16,
++              0,
++              0
++            ],
++            "0.25": [
++              -5,
++              0,
++              0
++            ],
++            "0.4": [
++              0,
++              0,
++              0
++            ]
++          }
++        }
++      }
++    },
++    "death": {
++      "loop": false,
++      "animation_length": 0.8,
++      "bones": {
++        "root": {
++          "rotation": {
++            "0.0": [
++              0,
++              0,
++              0
++            ],
++            "0.2": [
++              4,
++              0,
++              13
++            ],
++            "0.5": [
++              9,
++              0,
++              50
++            ],
++            "0.8": [
++              5,
++              0,
++              78
++            ]
++          },
++          "position": {
++            "0.0": [
++              0,
++              0,
++              0
++            ],
++            "0.2": [
++              0,
++              0.6,
++              0
++            ],
++            "0.5": [
++              1,
++              1.9,
++              0
++            ],
++            "0.8": [
++              0,
++              3,
++              0
++            ]
++          }
++        },
++        "neck": {
++          "rotation": {
++            "0.0": [
++              0,
++              0,
++              0
++            ],
++            "0.2": [
++              21,
++              0,
++              0
++            ],
++            "0.5": [
++              33,
++              0,
++              -10
++            ],
++            "0.8": [
++              40,
++              0,
++              -8
++            ]
++          }
++        },
++        "left_front": {
++          "rotation": {
++            "0.0": [
++              0,
++              0,
++              0
++            ],
++            "0.2": [
++              -15,
++              0,
++              0
++            ],
++            "0.5": [
++              -52,
++              0,
++              0
++            ],
++            "0.8": [
++              -67,
++              0,
++              0
++            ]
++          }
++        },
++        "right_front": {
++          "rotation": {
++            "0.0": [
++              0,
++              0,
++              0
++            ],
++            "0.2": [
++              -12,
++              0,
++              0
++            ],
++            "0.5": [
++              -42,
++              0,
++              0
++            ],
++            "0.8": [
++              -58,
++              0,
++              5
++            ]
++          }
++        },
++        "left_back": {
++          "rotation": {
++            "0.0": [
++              0,
++              0,
++              0
++            ],
++            "0.2": [
++              10,
++              0,
++              0
++            ],
++            "0.5": [
++              40,
++              0,
++              0
++            ],
++            "0.8": [
++              53,
++              0,
++              0
++            ]
++          }
++        },
++        "right_back": {
++          "rotation": {
++            "0.0": [
++              0,
++              0,
++              0
++            ],
++            "0.2": [
++              8,
++              0,
++              0
++            ],
++            "0.5": [
++              38,
++              0,
++              0
++            ],
++            "0.8": [
++              48,
++              0,
++              -5
++            ]
++          }
++        },
++        "tail": {
++          "rotation": {
++            "0.0": [
++              0,
++              0,
++              0
++            ],
++            "0.2": [
++              0,
++              0,
++              10
++            ],
++            "0.5": [
++              12,
++              0,
++              20
++            ],
++            "0.8": [
++              21,
++              0,
++              20
++            ]
++          }
++        }
++      }
+     }
+   }
+ }
+--- a/src/main/resources/assets/riftstrata/animations/void_eel.animation.json
++++ b/src/main/resources/assets/riftstrata/animations/void_eel.animation.json
+@@ -458,6 +458,400 @@
+           }
+         }
+       }
++    },
++    "hurt": {
++      "loop": false,
++      "animation_length": 0.4,
++      "bones": {
++        "head": {
++          "rotation": {
++            "0.0": [
++              0,
++              0,
++              0
++            ],
++            "0.1": [
++              -9,
++              0,
++              13
++            ],
++            "0.25": [
++              5,
++              0,
++              -5
++            ],
++            "0.4": [
++              0,
++              0,
++              0
++            ]
++          }
++        },
++        "jaw": {
++          "rotation": {
++            "0.0": [
++              0,
++              0,
++              0
++            ],
++            "0.1": [
++              19,
++              0,
++              0
++            ],
++            "0.25": [
++              4,
++              0,
++              0
++            ],
++            "0.4": [
++              0,
++              0,
++              0
++            ]
++          }
++        },
++        "coil_0": {
++          "rotation": {
++            "0.0": [
++              0,
++              0,
++              0
++            ],
++            "0.1": [
++              0,
++              16,
++              0
++            ],
++            "0.25": [
++              0,
++              -6,
++              0
++            ],
++            "0.4": [
++              0,
++              0,
++              0
++            ]
++          }
++        },
++        "coil_2": {
++          "rotation": {
++            "0.0": [
++              0,
++              0,
++              0
++            ],
++            "0.1": [
++              0,
++              -22,
++              0
++            ],
++            "0.25": [
++              0,
++              9,
++              0
++            ],
++            "0.4": [
++              0,
++              0,
++              0
++            ]
++          }
++        },
++        "coil_4": {
++          "rotation": {
++            "0.0": [
++              0,
++              0,
++              0
++            ],
++            "0.1": [
++              0,
++              19,
++              0
++            ],
++            "0.25": [
++              0,
++              -8,
++              0
++            ],
++            "0.4": [
++              0,
++              0,
++              0
++            ]
++          }
++        },
++        "tail_fin": {
++          "rotation": {
++            "0.0": [
++              0,
++              0,
++              0
++            ],
++            "0.1": [
++              0,
++              -25,
++              0
++            ],
++            "0.25": [
++              0,
++              12,
++              0
++            ],
++            "0.4": [
++              0,
++              0,
++              0
++            ]
++          }
++        }
++      }
++    },
++    "death": {
++      "loop": false,
++      "animation_length": 0.8,
++      "bones": {
++        "root": {
++          "rotation": {
++            "0.0": [
++              0,
++              0,
++              0
++            ],
++            "0.2": [
++              2,
++              0,
++              4
++            ],
++            "0.5": [
++              4,
++              0,
++              9
++            ],
++            "0.8": [
++              6,
++              0,
++              13
++            ]
++          },
++          "position": {
++            "0.0": [
++              0,
++              0,
++              0
++            ],
++            "0.2": [
++              0,
++              0.3,
++              0
++            ],
++            "0.5": [
++              0,
++              2,
++              0
++            ],
++            "0.8": [
++              0,
++              3.2,
++              0
++            ]
++          }
++        },
++        "head": {
++          "rotation": {
++            "0.0": [
++              0,
++              0,
++              0
++            ],
++            "0.2": [
++              4,
++              0,
++              0
++            ],
++            "0.5": [
++              8,
++              0,
++              0
++            ],
++            "0.8": [
++              12,
++              0,
++              0
++            ]
++          }
++        },
++        "jaw": {
++          "rotation": {
++            "0.0": [
++              0,
++              0,
++              0
++            ],
++            "0.2": [
++              6,
++              0,
++              0
++            ],
++            "0.5": [
++              12,
++              0,
++              0
++            ],
++            "0.8": [
++              15,
++              0,
++              0
++            ]
++          }
++        },
++        "coil_0": {
++          "rotation": {
++            "0.0": [
++              0,
++              0,
++              0
++            ],
++            "0.2": [
++              0,
++              9,
++              0
++            ],
++            "0.5": [
++              0,
++              22,
++              0
++            ],
++            "0.8": [
++              0,
++              28,
++              0
++            ]
++          }
++        },
++        "coil_1": {
++          "rotation": {
++            "0.0": [
++              0,
++              0,
++              0
++            ],
++            "0.2": [
++              0,
++              -7,
++              0
++            ],
++            "0.5": [
++              0,
++              16,
++              0
++            ],
++            "0.8": [
++              0,
++              32,
++              0
++            ]
++          }
++        },
++        "coil_2": {
++          "rotation": {
++            "0.0": [
++              0,
++              0,
++              0
++            ],
++            "0.2": [
++              0,
++              3,
++              0
++            ],
++            "0.5": [
++              0,
++              23,
++              0
++            ],
++            "0.8": [
++              0,
++              37,
++              0
++            ]
++          }
++        },
++        "coil_3": {
++          "rotation": {
++            "0.0": [
++              0,
++              0,
++              0
++            ],
++            "0.2": [
++              0,
++              13,
++              0
++            ],
++            "0.5": [
++              0,
++              20,
++              0
++            ],
++            "0.8": [
++              0,
++              36,
++              0
++            ]
++          }
++        },
++        "coil_4": {
++          "rotation": {
++            "0.0": [
++              0,
++              0,
++              0
++            ],
++            "0.2": [
++              0,
++              -8,
++              0
++            ],
++            "0.5": [
++              0,
++              14,
++              0
++            ],
++            "0.8": [
++              0,
++              25,
++              0
++            ]
++          }
++        },
++        "tail_fin": {
++          "rotation": {
++            "0.0": [
++              0,
++              0,
++              0
++            ],
++            "0.2": [
++              0,
++              12,
++              0
++            ],
++            "0.5": [
++              0,
++              24,
++              0
++            ],
++            "0.8": [
++              0,
++              31,
++              0
++            ]
++          }
++        }
++      }
+     }
+   }
+ }
