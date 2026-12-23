@@ -43,7 +43,7 @@ def chunks(world):
                     yield doc
 
 
-def decode(doc, wanted):
+def decode(doc, wanted, water_sources=None):
     blocks = {}
     for section in doc.get("sections", []):
         section_y = int(section["Y"]) * 16
@@ -52,6 +52,10 @@ def decode(doc, wanted):
             continue
         palette = [str(p["Name"]) for p in state["palette"]]
         selected = {i for i,p in enumerate(palette) if p in wanted or p in AIR}
+        source_indices = {
+            i for i, entry in enumerate(state["palette"])
+            if palette[i] == WATER and str(entry.get("Properties", {}).get("level", "")) == "0"
+        } if water_sources is not None else set()
         if not selected:
             continue
         data = state.get("data", [])
@@ -61,7 +65,10 @@ def decode(doc, wanted):
         for i in range(4096):
             pi = 0 if len(palette) == 1 else (int(data[i//per_word]) >> ((i%per_word)*bits)) & mask
             if pi in selected:
-                blocks[i & 15, section_y + (i >> 8), (i >> 4) & 15] = palette[pi]
+                pos = i & 15, section_y + (i >> 8), (i >> 4) & 15
+                blocks[pos] = palette[pi]
+                if pi in source_indices:
+                    water_sources.add(pos)
     return blocks
 
 
@@ -74,9 +81,19 @@ CALCITE = "minecraft:calcite"
 TUFF = "minecraft:tuff"
 
 
-def classify(get, y):
+def classify(get, y, source=None):
     if not all(get(x,y+h,11) in AIR for x in (7,8) for h in (1,2)):
         return None
+
+    # Current UndergroundLakeMask has a distinct 5x3 pool on the sill plane.
+    # Require explicit saved source levels; plain WATER and flowing water do not qualify.
+    if (-40 <= y <= 12 and source is not None
+            and all(get(x,y,11) == CALCITE for x in (7,8))
+            and all(get(x,y+3,4) == LAMP for x in (4,11))
+            and all(get(x,y+h,z) in AIR
+                    for x in (7,8) for z in (12,13) for h in (1,2))
+            and all(source(x,y,z) for x in range(6,11) for z in range(5,8))):
+        return ("underground_lake", "sealed_pool")
 
     def crystal(x, z, height):
         return all(get(x,y+h,z)==AMETHYST for h in range(1,height+1)) and get(x,y+height+1,z)==CLUSTER
@@ -101,13 +118,20 @@ def classify(get, y):
 
 
 def sample(doc):
-    b = decode(doc, {AMETHYST, CLUSTER, LAMP, WATER, CALCITE, TUFF})
+    sources = set()
+    b = decode(doc, {AMETHYST, CLUSTER, LAMP, WATER, CALCITE, TUFF}, sources)
     for turn in range(4):
-        def get(x, y, z):
+        def rotate(x, y, z):
             x,z = ((x,z),(15-z,x),(15-x,15-z),(z,15-x))[turn]
-            return b.get((x,y,z))
+            return (x,y,z)
+
+        def get(x, y, z):
+            return b.get(rotate(x,y,z))
+
+        def source(x, y, z):
+            return rotate(x,y,z) in sources
         for y in range(-45,24):
-            signature = classify(get,y)
+            signature = classify(get,y,source)
             if signature is not None:
                 kind, variant = signature
                 yield {
