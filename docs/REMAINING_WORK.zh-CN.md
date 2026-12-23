@@ -8,6 +8,8 @@
 
 ## 本轮已满足功能验收（等待远端确认关闭）
 
+- [#49](https://github.com/wioo111/Riftstrata/issues/49)：原合同三种子/两群系实际普通生态记录补齐，最新fe32健康天然角色300刻实际0模组/63原版真实原生Join，真实举盾、HP20、0伤0食物，四维EOF0及母本不变。首轮安全HOLD如实保留；三种子四类真实原版NATURAL链（有加速和普通的区别）、岩面伏击改动真实A/B、狭窄/深坑/封印/返退与实际冷重载、和平/掉落和Boss同场证据一并核对；保留低频观察局限与最终总控性能回归。[补齐实测](world/evidence/0.19.1/underground49-ordinary-ratio-fe32/README.zh-CN.md)。
+
 - [#63](https://github.com/wioo111/Riftstrata/issues/63)：按原Issue自然生成、真实路线/实景、八生物动作、多角度、边缘、脱战、和平及重登范围独立评审结项（待统一远端确认关闭）。八个物种均有真实原版自然生成来源，其中七个普通NATURAL、岩壳为真实CHUNK_GENERATION；精确7f原版4800刻鲸自然新UUID、真实离地浮游及满血冷存，另六鹿自然新生。五类遗迹真实天然空间与原版生存路线/原箱开取，造船厂和悬空村落还跨另一端并返回，共71件原生奖励。八种标志行为有独立真实原生机制验证，各有客户端 idle/side/hurt/death 四图。最新7f真冷重登原鲸+哨兵锚点，实际追击/损伤/16站退至范围外并清目标、巡逻选承托北点避空岛边缘（其后真因无关天然猎犬死亡，原样保留）；另一冷臂真实和平60刻移除13哨兵+5猎犬，原鲸+5鹿存活，恢复NORMAL，原母本及原角色HP20冷验。未实际加载的鳗/王庭守卫沿原Monster，岩壳/蝶沿PathfinderMob，均无和平覆盖方法；群体机制抽验不冒充逐种和平实测。所有参与新原生运行四维EOF0，无强加载，实际受控定位与自然玩法区分，不要求人为增加每种遗迹另外出口、全种子频率或真人盲找。[普通自然鲸](world/evidence/0.19.1/farrift63-ordinary-whale-7f/RESULT.md)、[五遗迹路线](world/evidence/0.19.1/farrift63-natural-routes-98d/RESULT.md)、[冷重登与边缘](world/evidence/0.19.1/farrift63-relog-edge-peace-7f/normal/RESULT.md)、[真和平](world/evidence/0.19.1/farrift63-relog-edge-peace-7f/peaceful/RESULT.md)、[标志行为](world/evidence/0.19.1/eco-B6-mechanism-closure/)、[鹿鲸蝶岩壳实机](world/evidence/0.19.1/lifecycle-render-6c7/frames/)、[犬鳗哨兵守卫及其余实机](world/evidence/0.19.1/lifecycle-render-5fb/frames/)。
 
 - [#15](https://github.com/wioo111/Riftstrata/issues/15)：在既有六种破眼顺序、部位独立状态、死亡与冷读专项证据上，追加真实末地祭坛召唤（消耗一枚）、普通钻石防护IV生存角色原版力量IV弓23次充能释放，三真眼先后释放、核心170HP保持封锁直到三眼均破坏，实际击杀、拾得原生4夜明碎片，原版合成菜单消耗3制作月华护符，再实际施展12魔力、耐久1、冷却与抵抗生效。独立冷进同UUID、同末地位置、护符耐久和1剩余碎片一致，九实际区块无原Boss/真眼/重复掉落。两次真服零强加载、四维保存exit0；晚期装备与场地系受控前置，非真人完整游程，图形和综合性能仍由统一回归覆盖。[完整闭环](world/evidence/0.19.1/moon-death-closure/survival-ritual-reward/receipt.md)。
@@ -55,7 +57,7 @@
 
 - [#256](https://github.com/wioo111/Riftstrata/issues/256)：十二副手遗物收益、代价、切手、盾牌/图腾、真实药水和夜视归属对照；新增候选 a895 实机中英48张有效Tooltip、实际星辰残片死亡/重生跨维以及羽骨原版物理A/B/A。灰烬怀表真实冷暖同一UUID、死亡与原物拾回、完整1200刻冷却仅在g1290再次触发且无叠加，四维保存exit0；独立冷盘回读仍唯一原表，均有生产源码和真实日志证据。自然获取完整路线继续由#260追踪；最终统一JAR再复验，不声称真人全程或自然传送门对照。[图形与药水](world/evidence/0.19.1/relic261-final-gui-a895/README.zh-CN.md)、[羽骨](world/evidence/0.19.1/rel256-feather-native-jump/README.zh-CN.md)、[怀表暖冷生命周期](world/evidence/0.19.1/rel256-watch-native-cold/README.zh-CN.md)。
 
-## 现有未完成验收 / 开发工单（29）
+## 现有未完成验收 / 开发工单（28）
 
 逐项以原正文为验收合同。此表是仍须继续完成的工作。原 #283 完成结项，#19–21 的未验收要求归并入 #36/#35/#33。
 
@@ -66,7 +68,6 @@
 | [#34](https://github.com/wioo111/Riftstrata/issues/34) | A｜十 Boss 生存引导、成长与装备平衡 | 19场缺失基准已真实补齐（历史总180组合键；新19为0.19.1，15死4超时）；统一f77d独立单JAR实际续档、原版采4粗铁1煤、制炉冶炼4铁锭、铁镐及盾、副手装备、睡眠与原床重生、四维保存退出0；回程两次蜘蛛死亡，冷存档保留掉落物，尚未回收并首杀及使用奖励。[实际进度](world/evidence/0.19.1/fresh-survival-948123-f77d/README.zh-CN.md)。 |
 | [#35](https://github.com/wioo111/Riftstrata/issues/35) | B｜腐化与猩红双群系、地下路线与旧档兼容 | 双群系真实旧seed948123进出重登曾通过；发现猩红另两种子井口覆土。最小生产候选在−50119产生真新增短梯，普通剑盾奶生存147点下井、真召唤再原路返岸；旧已生成巢现场加载与4FULL完整状态不变。独立12001实际初版无新井，最小背墙修复后新井真生成、148点实际普通生存召唤往返始终满血；生产合入10bd9067（生成资源一致性通过）。旧#20东笼实际铁镐拆除、采掘统计与耐久各变1、原路退回中心后340刻东笼增援0，原生西北笼及70母本文件保留；[实机和冷盘](world/evidence/0.19.1/crimson20-native-cage-r4/README.zh-CN.md)。仍补其他腐化/群系边界与最终同包回归；[完整真实源/负例/兼容证据](world/evidence/0.19.1/crimson-mouth-native-35/README.zh-CN.md)。 |
 | [#36](https://github.com/wioo111/Riftstrata/issues/36) | C｜远古驿站、可修复矿车线与地下遗址 | 精确b8新实测旧档同一原矿车真实按钮轮廓、带人双向跨区块，阶梯24段往返355有效移动，原未开档案桶原版菜单取1指南针，15.33HP；旧矿车归西、同角色冷盘实际1指南针且原桶其他铁/书/图仍在，母本95文件不变，零强加载、四维EOF0。R1按钮瞄准中心夹具HOLD，R2真实轮廓纠正通过，不修改生产/地形；仍待无提示路线、性能、旧#19原版声控机关多解与大王都完整。[真实证据](world/evidence/0.19.1/rail36-cold-archive-b8/README.md)。 |
-| [#49](https://github.com/wioo111/Riftstrata/issues/49) | v0.16.0 A｜地下生态 · 腐化与猩红四种普通生物 | 地下、海洋、遗迹相关生物的三种子行为及全路线，按原文逐条验收。 |
 | [#50](https://github.com/wioo111/Riftstrata/issues/50) | v0.16.0 B｜深海生态 · 发光水母、潜鲨与沉船寄居蟹 | 地下、海洋、遗迹相关生物的三种子行为及全路线，按原文逐条验收。 |
 | [#51](https://github.com/wioo111/Riftstrata/issues/51) | v0.16.0 C｜远古探险 · 三类铁路遗址与两种遗迹生物 | 地下、海洋、遗迹相关生物的三种子行为及全路线，按原文逐条验收。 |
 | [#53](https://github.com/wioo111/Riftstrata/issues/53) | v0.16.0 E｜生存引导与发布验收 · 新手路线、旧档、性能和单包 | 同#34及全量真人引导。 |
