@@ -624,8 +624,8 @@
     "The Blood Moon rises. Strange hunters roam; sleep to pass the night."
   ],
   "riftstrata.far_rift.repair": [
-    "门环还缺两块哭泣的黑曜石，补好再回来。",
-    "Fill the two missing spots in the ring with crying obsidian."
+    "在两块铜座顶上各放一块哭泣的黑曜石。",
+    "Put one crying obsidian on each copper bracket."
   ],
   "riftstrata.far_rift.waiting": [
     "两处落脚点都不安全，先留在原地。裂隙会再找安全的落点。",
@@ -1100,20 +1100,20 @@
     "Your arrival is marked. Sneak empty-handed to find your way back"
   ],
   "riftstrata.far_rift_wayfinding.return_close": [
-    "返程口就在附近。用碎片点地；空手须潜行",
-    "Return nearby. Use a shard on the ground, or sneak and use an empty hand"
+    "松开潜行，碎片点地回原门；空手潜行点地回出生点",
+    "Use a shard standing: gate. Crouch empty for spawn."
   ],
   "riftstrata.far_rift_wayfinding.return_far": [
     "原落脚处在这边。沿相连陆地走，勿横跨虚空",
     "Original footing this way. Follow connected land; do not cross the void"
   ],
   "riftstrata.far_rift_wayfinding.return_obstructed": [
-    "原落脚处已变。可试着持碎片潜行点彼岸地面",
-    "The footing changed. Try sneak-using a shard on Far Rift ground"
+    "原落脚处已变。持碎片潜行点地，可回安全出生点。",
+    "Footing changed. Sneak-use shard on ground: spawn."
   ],
   "riftstrata.far_rift_wayfinding.border": [
-    "旧落脚处已越界。持碎片潜行点彼岸地面可求退路",
-    "The old footing is past the border. Sneak-use a shard on Far Rift ground"
+    "旧落脚处已越界。持碎片潜行点地，可回安全出生点。",
+    "Past the border. Crouch-use a shard on ground for spawn."
   ],
   "riftstrata.far_rift_wayfinding.no_tower": [
     "此处无塔镜校准。沿石柱和断桥找路，勿跨虚空。",
@@ -1284,8 +1284,8 @@
     "×"
   ],
   "riftstrata.far_rift.entered": [
-    "已到裂隙彼岸。用碎片返回；若丢了，回到这里，空主手潜行右键地面。",
-    "Return with a shard. Lost it? Here, sneak-use ground with empty main hand."
+    "记住这里。松开潜行，持碎片点地回原门；空手潜行点地回安全出生点。",
+    "At this spot, stand and use a shard for the old gate. Sneak-use empty for spawn."
   ],
   "riftstrata.abyss.sign.bell_under": [
     "潜至钟底再上浮",
