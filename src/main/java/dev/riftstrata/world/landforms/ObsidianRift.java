@@ -6,6 +6,8 @@ import net.minecraft.server.level.WorldGenRegion;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.chunk.ChunkStatus;
+import net.minecraft.world.level.chunk.ProtoChunk;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
 import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
@@ -23,6 +25,8 @@ final class ObsidianRift extends Feature<NoneFeatureConfiguration> {
                 || !ObsidianRiftShape.fits(x & 15, z & 15)
                 || y-2 < level.getMinBuildHeight() || y+3 >= level.getMaxBuildHeight()) return false;
         var chunk=level.getChunk(center.x, center.z);
+        if(chunk.getClass()!=ProtoChunk.class || chunk.isOldNoiseGeneration()
+                || chunk.getStatus().isOrAfter(ChunkStatus.FULL)) return false;
         // While the retrogen mark is present, this center is governed by
         // a different generation height range. Skip it before any decoration.
         if (!ObsidianRiftShape.eligibleCenter(chunk.isUpgrading(),
@@ -35,6 +39,11 @@ final class ObsidianRift extends Feature<NoneFeatureConfiguration> {
                 (dx,dy,dz)->supported(level,origin.offset(dx,dy,dz)),
                 (dx,dy,dz)->dryAir(level,origin.offset(dx,dy,dz)))) return false;
 
+        // Refuse every unwritable destination before touching any part of the ribs.
+        for (int dx=-3; dx<=3; dx++) for (int dz=-3; dz<=3; dz++) for (int dy=0; dy<=3; dy++) {
+            if (ObsidianRiftShape.material(dx,dy,dz)!=null
+                    && !level.ensureCanWrite(origin.offset(dx,dy,dz))) return false;
+        }
         for (int dx=-3; dx<=3; dx++) for (int dz=-3; dz<=3; dz++) for (int dy=0; dy<=3; dy++) {
             var material=ObsidianRiftShape.material(dx,dy,dz);
             if (material == null) continue;

@@ -5,6 +5,8 @@ import net.minecraft.core.Direction;
 import net.minecraft.server.level.WorldGenRegion;
 import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.chunk.ChunkStatus;
+import net.minecraft.world.level.chunk.ProtoChunk;
 import net.minecraft.world.level.block.LeavesBlock;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
@@ -21,6 +23,8 @@ final class FluorescentGlade extends Feature<NoneFeatureConfiguration> {
         if (!FluorescentGladePlan.inCenter(p.getX(),p.getZ(),center.x,center.z)
                 || p.getY()-1 < level.getMinBuildHeight() || p.getY()+4 >= level.getMaxBuildHeight()) return false;
         var chunk=level.getChunk(center.x,center.z);
+        if(chunk.getClass()!=ProtoChunk.class || chunk.isOldNoiseGeneration()
+                || chunk.getStatus().isOrAfter(ChunkStatus.FULL)) return false;
         if(!FluorescentGladePlan.fresh(chunk.isUpgrading(),!chunk.getAllStarts().isEmpty(),
                 !chunk.getAllReferences().isEmpty())) return false;
         // Guard both visible ends and each cluster against biome boundary bleed.
