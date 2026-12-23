@@ -12,6 +12,12 @@
       "tick_delay": 6000,
       "block_search_extent": 8,
       "offset": 2.0
+    },
+    "additions_sound": {
+      "sound": {
+        "sound_id": "riftstrata:ambient.far_rift.starlit_woods"
+      },
+      "tick_chance": 0.00065
     }
   },
   "carvers": {},

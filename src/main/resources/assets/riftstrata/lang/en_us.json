@@ -257,6 +257,8 @@
   "riftstrata.far_rift.returned": "You returned to the Overworld.",
   "entity.riftstrata.sky_whale": "Sky Whale",
   "subtitles.riftstrata.ambient.far_rift.sky_isles": "Wind sweeps across the islands",
+  "subtitles.riftstrata.ambient.far_rift.starlit_woods": "Crystals chime in the woods",
+  "subtitles.riftstrata.ambient.far_rift.shattered_court": "Stone echoes through the court",
   "subtitles.riftstrata.ambient.far_rift.void_wastes": "Low wind stirs in the wastes",
   "subtitles.riftstrata.sky_whale.call": "Sky Whale calls",
   "entity.riftstrata.court_lord": "Court Lord",

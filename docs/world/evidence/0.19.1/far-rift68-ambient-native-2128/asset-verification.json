@@ -1,0 +1,29 @@
+{
+  "decoded": {
+    "starlit_woods": {
+      "sha256": "fec939a03d82405be642db2070d88069ed8926f28e7bde0afafc5a3ed1c25e68",
+      "bytes": 18607,
+      "samples": 76800,
+      "duration": 3.2,
+      "rms": 0.018853,
+      "peak": 0.12149,
+      "event": "riftstrata:ambient.far_rift.starlit_woods",
+      "placement_chance": 0.00065,
+      "registry": "vanilla biome inline SoundEvent + client sounds.json"
+    },
+    "shattered_court": {
+      "sha256": "60d6c8eb89cfc3c9e2d59795885cd46df9f713116ed2c1ec650b0c1724885fc8",
+      "bytes": 20381,
+      "samples": 88800,
+      "duration": 3.7,
+      "rms": 0.019683,
+      "peak": 0.132294,
+      "event": "riftstrata:ambient.far_rift.shattered_court",
+      "placement_chance": 0.00055,
+      "registry": "vanilla biome inline SoundEvent + client sounds.json"
+    }
+  },
+  "changed_only_expected": true,
+  "old_resources_bit_identical": true,
+  "scope": "No runtime or audible/subtitles acceptance claimed"
+}

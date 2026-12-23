@@ -1,0 +1,27 @@
+{
+  "scope": "private resource and previously independent tested class overlay only; not official package",
+  "base_sha": "12042c9763970c7010fe7d2fe923329f1ea45f0f7e8703c567d734a3ce7c749b",
+  "map_sha": "76a0c9424aa760b067d2e5328a20063a5826bb2a6b985b8fedbc136a859e05a3",
+  "ambience_sha": "9d43a30fca7de8dc74e9b7e227e0fe0c068f1321177145ab2690bfbfc41990bc",
+  "sha256": "2128b533e91768918fa590d74ff2ec23d9f9769450291afa8d299ae7d4adf4bc",
+  "all_members_crc": true,
+  "map_changed": [
+    "dev/riftstrata/world/wayfinding/Wayfinding$1.class",
+    "dev/riftstrata/world/wayfinding/Wayfinding.class",
+    "dev/riftstrata/world/wayfinding/WayfindingDirectory.class",
+    "dev/riftstrata/world/wayfinding/WayfindingTargets$Journey.class",
+    "dev/riftstrata/world/wayfinding/WayfindingTargets.class"
+  ],
+  "ambience_changed": [
+    "assets/riftstrata/lang/en_us.json",
+    "assets/riftstrata/lang/zh_cn.json",
+    "assets/riftstrata/sounds.json",
+    "data/riftstrata/worldgen/biome/far_rift_shattered_court.json",
+    "data/riftstrata/worldgen/biome/far_rift_starlit_woods.json"
+  ],
+  "new": [
+    "assets/riftstrata/sounds/ambient/far_rift/shattered_court.ogg",
+    "assets/riftstrata/sounds/ambient/far_rift/starlit_woods.ogg"
+  ],
+  "all_other_members_equal": true
+}

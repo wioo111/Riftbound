@@ -1,4 +1,4 @@
-"""Originate two Far Rift ambience Oggs with quiet shaped noise, no input recordings."""
+"""Create original Far Rift ambience Oggs; no input recordings or third-party assets."""
 import argparse
 import hashlib
 import io
@@ -13,9 +13,11 @@ ROOT=Path(__file__).resolve().parents[1]/'src/main/resources/assets/riftstrata/s
 SPECS={
  'sky_isles': (68_208,3.6,[(420,1190,.75),(930,2010,.20)],.027),
  'void_wastes': (68_309,4.2,[(105,310,.74),(210,485,.22)],.023),
+ 'starlit_woods': (68_412,3.2,[(540,1070,.24),(1350,1960,.08)],.018,'chime'),
+ 'shattered_court': (68_506,3.7,[(90,290,.30),(360,700,.09)],.021,'stone'),
 }
 
-def write_pcm(seed,seconds,bands,target):
+def write_pcm(seed,seconds,bands,target,signature=None):
     # 32-bit xorshift is used solely as repeatable band-limited audio noise.
     r=seed; samples=round(RATE*seconds)
     coeff=[(math.exp(-math.tau*low/RATE),math.exp(-math.tau*high/RATE),weight) for low,high,weight in bands]
@@ -34,6 +36,21 @@ def write_pcm(seed,seconds,bands,target):
             acc[l]=[f1,f2,g1,g2]
             swell=.85+.15*math.sin(math.tau*((1.08+l*.47)*t+.12*l))
             total+=w*swell*q
+        age=i/RATE
+        if signature=='chime':
+            # Three glassy attacks, gently detuned as the tone decays in the forest.
+            for start,hz,loud in ((.29,611.,.055),(.97,774.,.042),(1.58,940.,.038)):
+                v=age-start
+                if v>=0:
+                    attack=min(v/.035,1.);decay=math.exp(-5.4*v)
+                    total+=loud*attack*decay*(math.sin(math.tau*(hz*v+1.5*v*v))+.24*math.sin(math.tau*hz*1.72*v))
+        elif signature=='stone':
+            # Two low masonry taps with an asymmetric, decaying late reflection.
+            for start,hz,loud in ((.45,143.,.076),(.81,126.,.029),(1.30,166.,.058),(1.82,131.,.018)):
+                v=age-start
+                if v>=0:
+                    attack=min(v/.019,1.);decay=math.exp(-11.7*v)
+                    total+=loud*attack*decay*(math.sin(math.tau*hz*v)+.34*math.sin(math.tau*hz*2.28*v))
         envelope=math.sin(math.pi*t)**2
         data.append(total*envelope)
     gain=target/math.sqrt(sum(a*a for a in data)/samples)

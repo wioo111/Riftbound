@@ -1,0 +1,11 @@
+{
+  "source_pcm_name": "ambience68-court-native.pcm",
+  "source_pcm_sha": "9e27e98daae6a0443932db7a8d713812f0f69655cd25b767ed209a474f1d4b0c",
+  "clip_frames": [
+    2670189,
+    2833359
+  ],
+  "clip_pcm_sample_sha": "a2ac6a397ae6bb379f0acfaa6d8ab1b3865654643a09cee6475a8b9ac355c798",
+  "subtitle": "石庭传来回声",
+  "status": "verified matching natural event and live subtitle; original client root log appended after local save"
+}

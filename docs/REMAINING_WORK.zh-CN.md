@@ -75,7 +75,7 @@
 | [#64](https://github.com/wioo111/Riftstrata/issues/64) | v0.22｜异界君王 · 三场原创大型 Boss 战 | 三Boss完整自然战及奖励。 |
 | [#65](https://github.com/wioo111/Riftstrata/issues/65) | v0.23｜战斗革新 · 近战、弹道、施法与大型生物反馈 | 动作及性能。 |
 | [#67](https://github.com/wioo111/Riftstrata/issues/67) | v0.25｜世界的回响 · 局部变化与终局探索 | 世界演化各前后对照。 |
-| [#68](https://github.com/wioo111/Riftstrata/issues/68) | v0.25+｜第二批内容 · 房间变体、生物行为与环境细节 | 扩充变体其余未验证事项。 |
+| [#68](https://github.com/wioo111/Riftstrata/issues/68) | v0.25+｜第二批内容 · 房间变体、生物行为与环境细节 | 星辉林、破碎王庭原创环境声已有真实客户端随机播放、录音匹配及中文字幕证据；其余变体与行为仍需验收。 |
 | [#79](https://github.com/wioo111/Riftstrata/issues/79) | 两次原岸开启、普通实际击杀与奖励拾取、同角色冷读撤退和42实际路径点原路返岸（20HP、7烈焰粉、无Boss重现）通过；仍缺普通自建下界门寻岸、另两种子有效场地/负例、独立弱点倍率、阶段音画和匹配帧时。 |
 | [#253](https://github.com/wioo111/Riftstrata/issues/253) | P0 · 全局修复 H｜14 位 Boss 体型、贴身消失、穿模与实体接触反馈 | 全14逐阶段近景、碰撞、多人。 |
 | [#254](https://github.com/wioo111/Riftstrata/issues/254) | 荒野遗咒 A｜声音、潜行与诱敌 · 雪球落地引开矿工 | 矿工失联恢复及密集性能。 |

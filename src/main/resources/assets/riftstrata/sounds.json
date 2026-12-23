@@ -137,6 +137,18 @@
       "riftstrata:ambient/far_rift/sky_isles"
     ]
   },
+  "ambient.far_rift.starlit_woods": {
+    "subtitle": "subtitles.riftstrata.ambient.far_rift.starlit_woods",
+    "sounds": [
+      "riftstrata:ambient/far_rift/starlit_woods"
+    ]
+  },
+  "ambient.far_rift.shattered_court": {
+    "subtitle": "subtitles.riftstrata.ambient.far_rift.shattered_court",
+    "sounds": [
+      "riftstrata:ambient/far_rift/shattered_court"
+    ]
+  },
   "ambient.far_rift.void_wastes": {
     "subtitle": "subtitles.riftstrata.ambient.far_rift.void_wastes",
     "sounds": [

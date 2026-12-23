@@ -16,6 +16,8 @@ AIRSTONE_BIOMES = {"far_rift_sky_isles", "far_rift_shattered_court"}
 ADDITIONS = {
     "far_rift_sky_isles": ("ambient.far_rift.sky_isles", 0.0008),
     "far_rift_void_wastes": ("ambient.far_rift.void_wastes", 0.0005),
+    "far_rift_starlit_woods": ("ambient.far_rift.starlit_woods", 0.00065),
+    "far_rift_shattered_court": ("ambient.far_rift.shattered_court", 0.00055),
 }
 
 

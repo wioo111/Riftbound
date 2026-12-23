@@ -1,0 +1,11 @@
+{
+  "source_pcm_name": "ambience68-woods-native.pcm",
+  "source_pcm_sha": "834bfb89e083a13ed8b950823f8bf7da17819159719997ea2e00b7c51eeed56d",
+  "clip_frames": [
+    2000104,
+    2141224
+  ],
+  "clip_pcm_sample_sha": "a0cf2b1cf509bbb78c1f188766dc578ce91db6149003332c7ed8898c64cd02f2",
+  "subtitle": "星辉林传来清响",
+  "status": "verified matching natural event and live subtitle"
+}

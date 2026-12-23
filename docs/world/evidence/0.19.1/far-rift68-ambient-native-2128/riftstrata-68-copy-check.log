@@ -1,0 +1,5 @@
+1399 bilingual pairs; 215 literal in-mod Java, advancement/data and sound references
+Census: {'advancement': 24, 'biome name': 2, 'block name': 294, 'effect name': 12, 'enchantment name': 5, 'entity name': 63, 'item hint': 72, 'item name': 246, 'journal': 27, 'other feedback/UI': 545, 'subtitle': 91, 'world event': 18}
+Java Component.literal call sites: 3
+54 approved journal strings; material tooltip registration and recipe wiring; all passed
+Programmatically formed keys and real rendering remain separate QA checks.
