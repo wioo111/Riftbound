@@ -194,6 +194,27 @@ public final class Wayfinding {
                 ruined && WayfindingTargets.missingEntranceFabric(level,t,at));
     }
 
+    /** Telescope-only horizontal memory of already generated, witnessed structure roots. */
+    public static Result requestLandmark(ServerLevel level, BlockPos origin, ResourceLocation target) {
+        var spec=WayfindingTargets.get(target);
+        if (!level.getServer().isSameThread() || !WayfindingTargets.telescopeLandmark(target) || spec==null
+                || !spec.dimension().equals(level.dimension()) || !level.getWorldBorder().isWithinBounds(origin))
+            return unavailable(level,"landmark_context");
+        var current=resolve(level,origin,target);
+        if (current.status()==Status.ENTRANCE) return current;
+        var state=LEVELS.computeIfAbsent(level,State::new);
+        // A cached generated AREA can only be used after witnessing its genuine loaded root.
+        // In particular, stale short-cache areas from an invalidated root never bypass the directory.
+        if (current.status()==Status.AREA && confirmedStructure(current)) {
+            var root=WayfindingTargets.loadedLandmarkRoot(level,target,current.position());
+            if (root!=null) state.directory.observeLandmarkRoot(target,root.getPos().toLong(),current.position());
+            else unindex(state,Key.forOrigin(target,origin));
+        }
+        var remembered=state.directory.closestLandmark(level,target,origin);
+        if (remembered!=null) return remembered;
+        return request(level,origin,target);
+    }
+
     /** Queue one player-initiated request. Repeated requests in the same region coalesce. */
     public static Result request(ServerLevel level, BlockPos origin, ResourceLocation target) {
         var present = resolve(level, origin, target);
@@ -244,8 +265,15 @@ public final class Wayfinding {
         if (!(event.getLevel() instanceof ServerLevel level) || !(event.getChunk() instanceof LevelChunk chunk)
                 || !level.getServer().isSameThread()) return;
         var state = LEVELS.get(level);
-        if (state == null || state.areaByChunk.isEmpty()) return;
         var pos=chunk.getPos();
+        // Only genuine server-side FULL root arrivals, bounded to the four registered Far Rift landmarks.
+        if (level.dimension().location().equals(new ResourceLocation(Riftstrata.ID,"far_rift"))) {
+            state = LEVELS.computeIfAbsent(level,State::new);
+            for (var target : WayfindingTargets.TELESCOPE_LANDMARKS)
+                state.directory.observeLandmarkRoot(target,pos.toLong(),
+                        WayfindingTargets.witnessedLandmarkCenter(level,target,chunk));
+        }
+        if (state == null || state.areaByChunk.isEmpty()) return;
         long now=level.getGameTime();
         // This only drops confidence in stale coarse results. It does not request, inspect or generate any chunk.
         for (int x=pos.x-1; x<=pos.x+1; x++)
@@ -287,6 +315,9 @@ public final class Wayfinding {
                 };
                 if (answer.status() == Status.ENTRANCE) {
                     state.directory.note(job.key.target(),answer.position(),answer.evidence(),false);
+                } else if (isTelescopeLandmark(job) && answer.status()==Status.AREA && confirmedStructure(answer)) {
+                    var root=WayfindingTargets.loadedLandmarkRoot(level,job.key.target(),answer.position());
+                    if (root!=null) state.directory.observeLandmarkRoot(job.key.target(),root.getPos().toLong(),answer.position());
                 }
                 // A placement candidate may become FULL during the same distributed lookup, before its
                 // ChunkEvent can invalidate the not-yet-indexed answer. Publish just the recheck signal.
@@ -463,10 +494,7 @@ public final class Wayfinding {
     }
 
     private static boolean isTelescopeLandmark(Job job) {
-        return switch (job.key.target().getPath()) {
-            case "far_rift_palace", "far_rift_village", "far_rift_whale", "far_rift_shipyard" -> true;
-            default -> false;
-        };
+        return WayfindingTargets.telescopeLandmark(job.key.target());
     }
 
     private static boolean confirmedStructure(Result result) {

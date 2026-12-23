@@ -87,6 +87,44 @@ final class WayfindingTargets {
         return Map.copyOf(m);
     }
 
+    // Exact four telescope-only landmarks; the observatory is the viewpoint, not a target.
+    static final List<ResourceLocation> TELESCOPE_LANDMARKS = List.of(id("far_rift_palace"), id("far_rift_village"),
+            id("far_rift_whale"), id("far_rift_shipyard"));
+
+    static boolean telescopeLandmark(ResourceLocation key) { return TELESCOPE_LANDMARKS.contains(key); }
+
+    @Nullable static BlockPos witnessedLandmarkCenter(ServerLevel level, ResourceLocation target, LevelChunk chunk) {
+        var spec = get(target);
+        if (!telescopeLandmark(target) || spec == null || !spec.dimension().equals(level.dimension())) return null;
+        var type = level.registryAccess().registryOrThrow(Registries.STRUCTURE).get(spec.structure());
+        if (type == null) return null;
+        var start = chunk.getStartForStructure(type);
+        // This is a LevelChunk Load's actual stored root, never a reference or a candidate.
+        if (start == null || !start.isValid() || !start.getChunkPos().equals(chunk.getPos())
+                || start.getPieces().size() > 8) return null;
+        return start.getBoundingBox().getCenter();
+    }
+
+    // Explicit telescope query only. A previously cached AREA may have been witnessed before
+    // the directory existed. Recover it only from an actually loaded root, never from its prediction.
+    @Nullable static LevelChunk loadedLandmarkRoot(ServerLevel level,ResourceLocation target,BlockPos center) {
+        var spec=get(target);
+        if (spec==null || !telescopeLandmark(target) || !spec.dimension().equals(level.dimension())) return null;
+        var type=level.registryAccess().registryOrThrow(Registries.STRUCTURE).get(spec.structure());
+        var chunks=level.getChunkSource();
+        var local=chunks.getChunkNow(center.getX()>>4,center.getZ()>>4);
+        if (type==null || local==null) return null;
+        if (center.equals(witnessedLandmarkCenter(level,target,local))) return local;
+        var refs=local.getReferencesForStructure(type);
+        if (refs.size()>MAX_REFERENCES) return null;
+        for (var it=refs.iterator();it.hasNext();) {
+            long root=it.nextLong();
+            var loaded=chunks.getChunkNow(ChunkPos.getX(root),ChunkPos.getZ(root));
+            if (loaded!=null && center.equals(witnessedLandmarkCenter(level,target,loaded))) return loaded;
+        }
+        return null;
+    }
+
     static boolean crystal(@Nullable Target t) { return t != null && t.feature() && "crystal_cavern".equals(t.recipe()); }
 
     private static void alias(Map<ResourceLocation, Target> m, String alias, String canonical) {

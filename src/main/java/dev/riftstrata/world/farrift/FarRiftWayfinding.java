@@ -130,7 +130,7 @@ public final class FarRiftWayfinding {
         double bestAlignment = .82; // within roughly 35 degrees
         var origin = player.blockPosition();
         for (Landmark site : SITES) {
-            var result = Wayfinding.request(level, origin, new ResourceLocation(Riftstrata.ID, site.id()));
+            var result = Wayfinding.requestLandmark(level, origin, new ResourceLocation(Riftstrata.ID, site.id()));
             BlockPos at = result.position();
             boolean generated = result.status() == Wayfinding.Status.ENTRANCE
                 || (result.status() == Wayfinding.Status.AREA && result.evidence().equals("generated_structure_area"));
