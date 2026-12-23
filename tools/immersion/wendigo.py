@@ -1,0 +1,109 @@
+"""#293 Wendigo: independent editable art, seven legacy clips and dedicated cues.
+
+When the common generator invokes enhance(rig, windup) before saving the Wendigo,
+the identical output can also be regenerated independently by this module.
+"""
+from pathlib import Path
+import sys, math, random, wave, struct, subprocess, tempfile
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+import long_night_creatures as old
+from wildlife_assets import Rig
+Z=[0,0,0]
+def pose(clip,bone,channel,frames):
+ clip["bones"].setdefault(bone,{})[channel]={str(t/20):v for t,v in frames.items()}
+def enhance(g,windup):
+ assert g.id=="wendigo" and windup==24
+ # Keep original approved main torso, splayed legs, linked branches.
+ # Permanent asymmetric chipped left branch; a second tip is independent
+ # so the renderer can hide that distal branch by stable entity UUID.
+ left=g.bones["antler_0"]["cubes"]
+ right=g.bones["antler_1"]["cubes"]
+ left.pop(5)
+ # The omitted terminal also owns the far-right twig; remove its final
+ # disconnected ends while preserving the trunk and main inner branch.
+ del left[11:]
+ g.joint("antler_variant",(7.7,42,-2.9),"antler_1")
+ g.bones["antler_variant"]["cubes"]=[right.pop(-1),right.pop(-1)]
+ # Dense vertical shoulder fringe and visible exposed vertebrae are real
+ # separately articulated cuboids. Their material is the existing carbon/ash palette.
+ g.joint("mane",(0,26,3),"body")
+ for side in (-1,1):
+  for i in range(3):
+   g.box("mane",(side*(5+i)-.5,21-i,4),(1,5,2),2,(-7,0,side*(7+i*5)))
+ for i in range(3):
+  g.box("mark",(-.5,24+i*2,7-i*.25),(1,1,2),1)
+ # The unlit orbital recesses overlap the face, with no glowing highlights.
+ for c in g.bones["head"]["cubes"][-4:]:
+  if c["size"] in ([2,2,1],[1,1,1]):
+   u,v=c["uv"];w,h,d=c["size"]
+   for y in range(v,v+h+d):
+    for x in range(u,u+2*(w+d)):
+     pix=g.skin.getpixel((x,y))
+     if pix[3]:g.skin.putpixel((x,y),(4,5,6,255))
+ # The proportions are scaled by the actual root in ALL clips rather than
+ # changing box dimensions and invalidating the original packed UV atlas.
+ # At 44.5px old maximum, height is now 54.7px (3.42m).
+ for clip in g.clips.values():
+  pose(clip,"root","scale",{0:[1.08,1.23,1.08]})
+ # Root is spatially constrained; during ordinary stalk motion preserve
+ # erect spine and splayed hocks while the shoulder breathes and head leads.
+ idle=g.clips["idle"]
+ pose(idle,"body","rotation",{0:[9,0,0],12:[10,0,1],24:[9,0,0],36:[8,0,-1],48:[9,0,0]})
+ pose(idle,"head","rotation",{0:[-9,0,0],12:[-10,-13,-2],24:[-9,-13,-2],36:[-8,0,0],48:[-9,0,0]})
+ pose(idle,"mane","rotation",{0:Z,12:[3,0,0],24:Z,36:[-3,0,0],48:Z})
+ walk=g.clips["walk"]
+ pose(walk,"body","rotation",{0:[11,0,-3],11:[11,0,3],22:[11,0,-3]})
+ pose(walk,"head","rotation",{0:[-11,0,2],11:[-11,0,-2],22:[-11,0,2]})
+ pose(walk,"mane","rotation",{0:[5,0,2],5:[-7,0,0],11:[5,0,-2],16:[-7,0,0],22:[5,0,2]})
+ # Original server's 24-tick commitment. First look, then lift antlers,
+ # plant forelimbs and drive into a low four-limb pounce at release.
+ listen=g.clips["listen"]
+ pose(listen,"body","rotation",{0:[10,0,0],5:[10,0,0],12:[-9,0,0],17:[20,0,0],23:[48,0,0],24:[48,0,0]})
+ pose(listen,"head","rotation",{0:[-10,0,0],5:[-15,0,0],12:[9,0,0],17:[-20,0,0],24:[-41,0,0]})
+ pose(listen,"arm_l","rotation",{0:Z,12:[-8,0,-10],17:[-50,0,-14],24:[-64,0,-14]})
+ pose(listen,"arm_r","rotation",{0:Z,12:[-8,0,10],17:[-50,0,14],24:[-64,0,14]})
+ pose(listen,"leg_l","rotation",{0:Z,12:Z,17:[-12,0,0],24:[-27,0,-4]})
+ pose(listen,"leg_r","rotation",{0:Z,12:Z,17:[-12,0,0],24:[-27,0,4]})
+ action=g.clips["action"]
+ pose(action,"body","rotation",{0:[48,0,0],3:[55,0,0],5:[51,0,1],11:[47,0,0],14:[23,0,0],18:Z})
+ pose(action,"head","rotation",{0:[-41,0,0],3:[-45,0,0],11:[-38,0,0],18:Z})
+ for sign,side in ((1,"l"),(-1,"r")):
+  pose(action,"arm_"+side,"rotation",{0:[-64,0,-sign*14],3:[-63-sign*15,0,-sign*9],7:[-63+sign*13,0,-sign*9],11:[-63,0,-sign*9],18:Z})
+  pose(action,"leg_"+side,"rotation",{0:[-27,0,-sign*4],3:[-18+sign*18,0,-sign*4],7:[-18-sign*18,0,-sign*4],11:[-16,0,0],18:Z})
+  pose(action,"mane","rotation",{0:[13,0,0],5:[-13,0,0],11:[4,0,0],18:Z})
+ # Lower and rock the shoulders in the wall-impact/hurt clip; on the server
+ # the already existing Charger.brake(true) triggers this same hurt clip.
+ pose(g.clips["hurt"],"mane","rotation",{0:Z,2:[-17,0,13],5:[9,0,-6],9:Z})
+def generate_visual():
+ saved=Rig.save
+ def save(g,height,width):
+  enhance(g,24)
+  saved(g,4.5,max(width,3.6))
+ Rig.save=save
+ try:old.rig_for("wendigo",old.MODELS["wendigo"][2],39,24)
+ finally:Rig.save=saved
+def generate_audio():
+ dest=old.ASSET/"sounds/wild/wendigo"
+ # Deterministic synthesized dry branch crack, growl, and a damped wall thud.
+ # No external samples.
+ sr=24000
+ for cue,duration,seed in (("branch",.62,29301),("breath",1.18,29302),("impact",.48,29303)):
+  rng=random.Random(seed); y=0; values=[]
+  for i in range(int(sr*duration)):
+   t=i/sr; white=rng.uniform(-1,1); y=.88*y+.12*white
+   if cue=="branch":
+    signal=sum(math.exp(-max(0,t-a)*58)*(white-y)*(.9-j*.14) for j,a in enumerate((.028,.13,.278)) if t>=a)
+   elif cue=="breath":
+    signal=(.32+.35*math.sin(math.pi*t/duration)**2)*math.sin(2*math.pi*(59*t-8*t*t))+.62*y
+    signal*=math.sin(math.pi*t/duration)**1.2
+   else:
+    signal=(math.sin(2*math.pi*(77*t-14*t*t))*.8+.6*y)*math.exp(-t*13)+.4*(white-y)*math.exp(-t*58)
+   v=int(max(-1,min(1,signal*.64))*32767);values.append(v)
+  with tempfile.TemporaryDirectory() as tmp:
+   wav=Path(tmp)/"source.wav"
+   with wave.open(str(wav),"wb") as f:f.setparams((1,2,sr,0,"NONE","not compressed"));f.writeframes(struct.pack("<"+"h"*len(values),*values))
+   out=dest/(cue+".ogg")
+   subprocess.run(["ffmpeg","-nostdin","-loglevel","error","-y","-threads","1","-i",str(wav),"-c:a","libvorbis","-q:a","4",str(out)],check=True)
+if __name__=="__main__":
+ generate_visual()
+ if "--audio" in sys.argv:generate_audio()
