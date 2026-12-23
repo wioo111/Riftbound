@@ -1,0 +1,572 @@
+[
+  {
+    "file": "lost-approach.pcm",
+    "sha256": "e271280fe6b956f2c6541d0c211814f9ee68da3d86f142b31c4416ef17453660",
+    "rate": 44100,
+    "channels": 2,
+    "format": "s16le",
+    "seconds": 12.093129251700681,
+    "one_second_bins": [
+      {
+        "second": 0,
+        "peak": 0,
+        "rms": 0.0
+      },
+      {
+        "second": 1,
+        "peak": 0,
+        "rms": 0.0
+      },
+      {
+        "second": 2,
+        "peak": 363,
+        "rms": 24.569
+      },
+      {
+        "second": 3,
+        "peak": 121,
+        "rms": 9.046
+      },
+      {
+        "second": 4,
+        "peak": 0,
+        "rms": 0.0
+      },
+      {
+        "second": 5,
+        "peak": 0,
+        "rms": 0.0
+      },
+      {
+        "second": 6,
+        "peak": 0,
+        "rms": 0.0
+      },
+      {
+        "second": 7,
+        "peak": 0,
+        "rms": 0.0
+      },
+      {
+        "second": 8,
+        "peak": 0,
+        "rms": 0.0
+      },
+      {
+        "second": 9,
+        "peak": 0,
+        "rms": 0.0
+      },
+      {
+        "second": 10,
+        "peak": 0,
+        "rms": 0.0
+      },
+      {
+        "second": 11,
+        "peak": 0,
+        "rms": 0.0
+      },
+      {
+        "second": 12,
+        "peak": 0,
+        "rms": 0.0
+      }
+    ]
+  },
+  {
+    "file": "lost-bell-final.pcm",
+    "sha256": "f2a1b471bb0fdadebf4b3837051461f0b5b1dcb0655300d5dc71b287360b3e4d",
+    "rate": 44100,
+    "channels": 2,
+    "format": "s16le",
+    "seconds": 12.641428571428571,
+    "one_second_bins": [
+      {
+        "second": 0,
+        "peak": 11150,
+        "rms": 466.896
+      },
+      {
+        "second": 1,
+        "peak": 10711,
+        "rms": 455.833
+      },
+      {
+        "second": 2,
+        "peak": 10340,
+        "rms": 457.053
+      },
+      {
+        "second": 3,
+        "peak": 4,
+        "rms": 0.214
+      },
+      {
+        "second": 4,
+        "peak": 10307,
+        "rms": 564.635
+      },
+      {
+        "second": 5,
+        "peak": 10307,
+        "rms": 457.348
+      },
+      {
+        "second": 6,
+        "peak": 10307,
+        "rms": 571.156
+      },
+      {
+        "second": 7,
+        "peak": 10307,
+        "rms": 479.775
+      },
+      {
+        "second": 8,
+        "peak": 10307,
+        "rms": 505.056
+      },
+      {
+        "second": 9,
+        "peak": 10307,
+        "rms": 490.498
+      },
+      {
+        "second": 10,
+        "peak": 0,
+        "rms": 0.0
+      },
+      {
+        "second": 11,
+        "peak": 11,
+        "rms": 0.562
+      },
+      {
+        "second": 12,
+        "peak": 7,
+        "rms": 0.257
+      }
+    ]
+  },
+  {
+    "file": "lost-bell-near.pcm",
+    "sha256": "7fc75f6dc43ca53623640a7f8c1004adc22a90126875cb99faf42fd493d86157",
+    "rate": 44100,
+    "channels": 2,
+    "format": "s16le",
+    "seconds": 11.621043083900227,
+    "one_second_bins": [
+      {
+        "second": 0,
+        "peak": 216,
+        "rms": 13.413
+      },
+      {
+        "second": 1,
+        "peak": 11,
+        "rms": 0.544
+      },
+      {
+        "second": 2,
+        "peak": 0,
+        "rms": 0.0
+      },
+      {
+        "second": 3,
+        "peak": 0,
+        "rms": 0.0
+      },
+      {
+        "second": 4,
+        "peak": 0,
+        "rms": 0.0
+      },
+      {
+        "second": 5,
+        "peak": 19,
+        "rms": 1.057
+      },
+      {
+        "second": 6,
+        "peak": 0,
+        "rms": 0.0
+      },
+      {
+        "second": 7,
+        "peak": 10307,
+        "rms": 529.258
+      },
+      {
+        "second": 8,
+        "peak": 136,
+        "rms": 8.939
+      },
+      {
+        "second": 9,
+        "peak": 24,
+        "rms": 1.739
+      },
+      {
+        "second": 10,
+        "peak": 0,
+        "rms": 0.0
+      },
+      {
+        "second": 11,
+        "peak": 0,
+        "rms": 0.0
+      }
+    ]
+  },
+  {
+    "file": "lost-natural.pcm",
+    "sha256": "bd458b782cf6b4400d52c61d5b395a2abfcd68ace30a61e0f0455ce0b1caa36d",
+    "rate": 44100,
+    "channels": 2,
+    "format": "s16le",
+    "seconds": 67.13079365079365,
+    "one_second_bins": [
+      {
+        "second": 0,
+        "peak": 5734,
+        "rms": 146.612
+      },
+      {
+        "second": 1,
+        "peak": 0,
+        "rms": 0.0
+      },
+      {
+        "second": 2,
+        "peak": 0,
+        "rms": 0.0
+      },
+      {
+        "second": 3,
+        "peak": 0,
+        "rms": 0.0
+      },
+      {
+        "second": 4,
+        "peak": 0,
+        "rms": 0.0
+      },
+      {
+        "second": 5,
+        "peak": 0,
+        "rms": 0.0
+      },
+      {
+        "second": 6,
+        "peak": 0,
+        "rms": 0.0
+      },
+      {
+        "second": 7,
+        "peak": 0,
+        "rms": 0.0
+      },
+      {
+        "second": 8,
+        "peak": 0,
+        "rms": 0.0
+      },
+      {
+        "second": 9,
+        "peak": 0,
+        "rms": 0.0
+      },
+      {
+        "second": 10,
+        "peak": 0,
+        "rms": 0.0
+      },
+      {
+        "second": 11,
+        "peak": 0,
+        "rms": 0.0
+      },
+      {
+        "second": 12,
+        "peak": 0,
+        "rms": 0.0
+      },
+      {
+        "second": 13,
+        "peak": 0,
+        "rms": 0.0
+      },
+      {
+        "second": 14,
+        "peak": 0,
+        "rms": 0.0
+      },
+      {
+        "second": 15,
+        "peak": 0,
+        "rms": 0.0
+      },
+      {
+        "second": 16,
+        "peak": 0,
+        "rms": 0.0
+      },
+      {
+        "second": 17,
+        "peak": 0,
+        "rms": 0.0
+      },
+      {
+        "second": 18,
+        "peak": 0,
+        "rms": 0.0
+      },
+      {
+        "second": 19,
+        "peak": 0,
+        "rms": 0.0
+      },
+      {
+        "second": 20,
+        "peak": 0,
+        "rms": 0.0
+      },
+      {
+        "second": 21,
+        "peak": 0,
+        "rms": 0.0
+      },
+      {
+        "second": 22,
+        "peak": 0,
+        "rms": 0.0
+      },
+      {
+        "second": 23,
+        "peak": 10087,
+        "rms": 437.215
+      },
+      {
+        "second": 24,
+        "peak": 0,
+        "rms": 0.0
+      },
+      {
+        "second": 25,
+        "peak": 0,
+        "rms": 0.0
+      },
+      {
+        "second": 26,
+        "peak": 1,
+        "rms": 0.158
+      },
+      {
+        "second": 27,
+        "peak": 62,
+        "rms": 9.245
+      },
+      {
+        "second": 28,
+        "peak": 465,
+        "rms": 93.329
+      },
+      {
+        "second": 29,
+        "peak": 62,
+        "rms": 11.551
+      },
+      {
+        "second": 30,
+        "peak": 3,
+        "rms": 0.78
+      },
+      {
+        "second": 31,
+        "peak": 0,
+        "rms": 0.0
+      },
+      {
+        "second": 32,
+        "peak": 0,
+        "rms": 0.0
+      },
+      {
+        "second": 33,
+        "peak": 0,
+        "rms": 0.0
+      },
+      {
+        "second": 34,
+        "peak": 0,
+        "rms": 0.0
+      },
+      {
+        "second": 35,
+        "peak": 0,
+        "rms": 0.0
+      },
+      {
+        "second": 36,
+        "peak": 0,
+        "rms": 0.0
+      },
+      {
+        "second": 37,
+        "peak": 0,
+        "rms": 0.0
+      },
+      {
+        "second": 38,
+        "peak": 0,
+        "rms": 0.0
+      },
+      {
+        "second": 39,
+        "peak": 0,
+        "rms": 0.0
+      },
+      {
+        "second": 40,
+        "peak": 0,
+        "rms": 0.0
+      },
+      {
+        "second": 41,
+        "peak": 0,
+        "rms": 0.0
+      },
+      {
+        "second": 42,
+        "peak": 0,
+        "rms": 0.0
+      },
+      {
+        "second": 43,
+        "peak": 3504,
+        "rms": 260.098
+      },
+      {
+        "second": 44,
+        "peak": 223,
+        "rms": 25.763
+      },
+      {
+        "second": 45,
+        "peak": 1275,
+        "rms": 102.946
+      },
+      {
+        "second": 46,
+        "peak": 1,
+        "rms": 0.176
+      },
+      {
+        "second": 47,
+        "peak": 0,
+        "rms": 0.0
+      },
+      {
+        "second": 48,
+        "peak": 0,
+        "rms": 0.0
+      },
+      {
+        "second": 49,
+        "peak": 0,
+        "rms": 0.0
+      },
+      {
+        "second": 50,
+        "peak": 0,
+        "rms": 0.0
+      },
+      {
+        "second": 51,
+        "peak": 0,
+        "rms": 0.0
+      },
+      {
+        "second": 52,
+        "peak": 0,
+        "rms": 0.0
+      },
+      {
+        "second": 53,
+        "peak": 0,
+        "rms": 0.0
+      },
+      {
+        "second": 54,
+        "peak": 0,
+        "rms": 0.0
+      },
+      {
+        "second": 55,
+        "peak": 0,
+        "rms": 0.0
+      },
+      {
+        "second": 56,
+        "peak": 0,
+        "rms": 0.0
+      },
+      {
+        "second": 57,
+        "peak": 0,
+        "rms": 0.0
+      },
+      {
+        "second": 58,
+        "peak": 0,
+        "rms": 0.0
+      },
+      {
+        "second": 59,
+        "peak": 0,
+        "rms": 0.0
+      },
+      {
+        "second": 60,
+        "peak": 0,
+        "rms": 0.0
+      },
+      {
+        "second": 61,
+        "peak": 0,
+        "rms": 0.0
+      },
+      {
+        "second": 62,
+        "peak": 0,
+        "rms": 0.0
+      },
+      {
+        "second": 63,
+        "peak": 0,
+        "rms": 0.0
+      },
+      {
+        "second": 64,
+        "peak": 0,
+        "rms": 0.0
+      },
+      {
+        "second": 65,
+        "peak": 0,
+        "rms": 0.0
+      },
+      {
+        "second": 66,
+        "peak": 0,
+        "rms": 0.0
+      },
+      {
+        "second": 67,
+        "peak": 0,
+        "rms": 0.0
+      }
+    ]
+  }
+]

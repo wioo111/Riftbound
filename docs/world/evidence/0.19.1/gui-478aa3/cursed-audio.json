@@ -1,0 +1,75 @@
+{
+  "sha256": "7cfacf4c302c2b92625a91cc8531ece386dd18c633ee1a2e8c0da7197ac9f8c9",
+  "samples": 1140104,
+  "rate": 44100,
+  "channels": 2,
+  "format": "s16le",
+  "seconds": 12.926349206349206,
+  "one_second_bins": [
+    {
+      "second": 0,
+      "peak": 10088,
+      "rms": 436.301
+    },
+    {
+      "second": 1,
+      "peak": 501,
+      "rms": 21.308
+    },
+    {
+      "second": 2,
+      "peak": 402,
+      "rms": 23.796
+    },
+    {
+      "second": 3,
+      "peak": 1705,
+      "rms": 131.745
+    },
+    {
+      "second": 4,
+      "peak": 146,
+      "rms": 19.683
+    },
+    {
+      "second": 5,
+      "peak": 381,
+      "rms": 21.348
+    },
+    {
+      "second": 6,
+      "peak": 568,
+      "rms": 51.441
+    },
+    {
+      "second": 7,
+      "peak": 501,
+      "rms": 23.29
+    },
+    {
+      "second": 8,
+      "peak": 729,
+      "rms": 47.477
+    },
+    {
+      "second": 9,
+      "peak": 1263,
+      "rms": 144.27
+    },
+    {
+      "second": 10,
+      "peak": 0,
+      "rms": 0.0
+    },
+    {
+      "second": 11,
+      "peak": 0,
+      "rms": 0.0
+    },
+    {
+      "second": 12,
+      "peak": 0,
+      "rms": 0.0
+    }
+  ]
+}

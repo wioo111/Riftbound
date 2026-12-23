@@ -1,0 +1,28 @@
+[22:26:21] [Render thread/INFO] [minecraft/Minecraft]: Setting user: RiftstrataQA
+[22:27:48] [Server thread/INFO] [minecraft/PlayerList]: RiftstrataQA[local:E:58b7fa8a] logged in with entity id 104 at (349.5, 64.0, -534.5)
+[22:27:48] [Server thread/INFO] [minecraft/MinecraftServer]: RiftstrataQA加入了游戏
+[22:27:50] [Render thread/WARN] [minecraft/ClientPacketListener]: Ignoring chat session from RiftstrataQA due to missing Services public key
+[22:28:57] [Server thread/INFO] [minecraft/MinecraftServer]: RiftstrataQA淹死了
+[22:28:57] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] RiftstrataQA淹死了
+[22:29:15] [Server thread/INFO] [minecraft/IntegratedServer]: Saving and pausing game...
+[22:29:24] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: RiftstrataQA lost connection: 连接中断
+[22:29:24] [Server thread/INFO] [minecraft/MinecraftServer]: RiftstrataQA退出了游戏
+[22:29:26] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+[22:31:06] [Server thread/INFO] [minecraft/PlayerList]: RiftstrataQA[local:E:a6780ade] logged in with entity id 717 at (-574.5, 63.0, 1785.5)
+[22:31:06] [Server thread/INFO] [minecraft/MinecraftServer]: RiftstrataQA加入了游戏
+[22:31:06] [Render thread/WARN] [minecraft/ClientPacketListener]: Ignoring chat session from RiftstrataQA due to missing Services public key
+[22:31:36] [Server thread/INFO] [minecraft/IntegratedServer]: Saving and pausing game...
+[22:31:56] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: RiftstrataQA lost connection: 连接中断
+[22:31:56] [Server thread/INFO] [minecraft/MinecraftServer]: RiftstrataQA退出了游戏
+[22:32:04] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+[22:33:35] [Server thread/INFO] [minecraft/PlayerList]: RiftstrataQA[local:E:70263dda] logged in with entity id 1169 at (766.5, 151.0, 233.5)
+[22:33:35] [Server thread/INFO] [minecraft/MinecraftServer]: RiftstrataQA加入了游戏
+[22:33:35] [Render thread/WARN] [minecraft/ClientPacketListener]: Ignoring chat session from RiftstrataQA due to missing Services public key
+[22:34:20] [Server thread/INFO] [minecraft/IntegratedServer]: Saving and pausing game...
+[22:34:39] [Server thread/INFO] [minecraft/IntegratedServer]: Saving and pausing game...
+[22:35:00] [Server thread/INFO] [minecraft/IntegratedServer]: Saving and pausing game...
+[22:35:11] [Server thread/INFO] [minecraft/IntegratedServer]: Saving and pausing game...
+[22:35:36] [Server thread/INFO] [minecraft/IntegratedServer]: Saving and pausing game...
+[22:35:49] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: RiftstrataQA lost connection: 连接中断
+[22:35:49] [Server thread/INFO] [minecraft/MinecraftServer]: RiftstrataQA退出了游戏
+[22:35:51] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
