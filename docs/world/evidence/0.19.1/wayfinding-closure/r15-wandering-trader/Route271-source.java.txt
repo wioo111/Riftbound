@@ -1,0 +1,82 @@
+package qa.route271;
+import com.mojang.authlib.GameProfile;
+import io.netty.channel.embedded.EmbeddedChannel;
+import net.minecraft.commands.Commands;
+import net.minecraft.core.*;
+import net.minecraft.network.*;
+import net.minecraft.network.protocol.PacketFlow;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.*;
+import net.minecraft.server.network.ServerGamePacketListenerImpl;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.MoverType;
+import net.minecraft.world.entity.npc.*;
+import net.minecraft.world.inventory.*;
+import net.minecraft.world.item.*;
+import net.minecraft.world.phys.*;
+import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.event.RegisterCommandsEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
+import dev.riftstrata.world.wayfinding.VillageWayfinding;
+import java.util.*;
+
+@Mod("route271qa")
+public final class Route271 {
+ final BlockPos spawn=new BlockPos(80,68,208);
+ ServerLevel level;ServerPlayer actor;EmbeddedChannel channel;int stage,tries,age;
+ net.minecraft.world.level.storage.ServerLevelData data;
+ int priorDelay,priorChance;
+ record Joined(ServerPlayer player, EmbeddedChannel channel) {}
+ Joined join(UUID uuid,String name){
+ var server=level.getServer(); var p=new ServerPlayer(server,level,new GameProfile(uuid,name));
+ var wire=new Connection(PacketFlow.SERVERBOUND); var ch=new EmbeddedChannel(wire); wire.setProtocol(net.minecraft.network.ConnectionProtocol.PLAY); ch.runPendingTasks();
+ server.getPlayerList().placeNewPlayer(wire,p); p.setGameMode(net.minecraft.world.level.GameType.SURVIVAL); return new Joined(p,ch);
+ }
+
+ public Route271(){MinecraftForge.EVENT_BUS.register(this);}
+ static void need(boolean b,String why){if(!b)throw new IllegalStateException(why);}
+ @SubscribeEvent public void commands(RegisterCommandsEvent e){e.getDispatcher().register(Commands.literal("route271qa").requires(q->q.hasPermission(4)).executes(c->{
+ level=c.getSource().getServer().overworld();need(level.getSeed()==12001L&&level.getSharedSpawnPos().equals(spawn),"sealed no-village seed/spawn");
+ data=level.getServer().getWorldData().overworldData();
+ priorDelay=data.getWanderingTraderSpawnDelay();priorChance=data.getWanderingTraderSpawnChance();
+ stage=1;return 1;}));}
+ void finish(boolean ok,String why){
+ data.setWanderingTraderSpawnDelay(priorDelay);data.setWanderingTraderSpawnChance(priorChance);
+ if(actor!=null){level.getServer().getPlayerList().remove(actor);channel.finishAndReleaseAll();}
+ stage=-1;System.out.println("ROUTE271_END "+(ok?"PASS":"HOLD")+" forced="+level.getForcedChunks().size()+" "+why);}
+ @SubscribeEvent public void tick(TickEvent.ServerTickEvent e){
+ if(e.phase!=TickEvent.Phase.END||stage<=0)return;
+ try{need(++age<500,"bounded merchant probe");
+ if(stage==1){
+ var j=join(UUID.fromString("777626d1-655f-41d5-805d-117983758fcd"),"Route271WanderQA");actor=j.player();channel=j.channel();
+ actor.teleportTo(level,spawn.getX()+.5,spawn.getY(),spawn.getZ()+.5,0,0);stage=2;return;}
+ if(stage==2){
+ if(age<60||age%5!=0)return;
+ need(++tries<=48,"48 bounded vanilla spawn rolls no qualifying merchant");
+ data.setWanderingTraderSpawnDelay(1200);data.setWanderingTraderSpawnChance(75);
+ var spawner=new net.minecraft.world.entity.npc.WanderingTraderSpawner(data);
+ int ready=0;for(int i=0;i<1200;i++)ready+=spawner.tick(level,true,true);
+ if(ready==0)return;need(ready==1&&data.getWanderingTraderId()!=null,"one vanilla trader with real UUID");
+ System.out.println("ROUTE271_WANDER_SPAWN nativeUuid="+data.getWanderingTraderId()+" attempt="+tries+" origin="+spawn);stage=3;return;}
+ if(stage==3){
+ var found=level.getEntity(data.getWanderingTraderId());if(found==null)return;
+ need(found instanceof net.minecraft.world.entity.npc.WanderingTrader&&found.isAlive(),"vanilla selected live trader");
+ var trader=(net.minecraft.world.entity.npc.WanderingTrader)found;
+ var initial=trader.getOffers().stream().map(x->x.createTag().toString()).toList();
+ need(!initial.isEmpty(),"vanilla standard offers initialized");
+ actor.teleportTo(level,trader.getX()+1,trader.getY(),trader.getZ(),0,0);
+ var opened=actor.interactOn(trader,InteractionHand.MAIN_HAND);
+ need(actor.containerMenu instanceof MerchantMenu,"native trader menu: "+opened);
+ var after=trader.getOffers().stream().map(x->x.createTag().toString()).toList();
+ need(after.containsAll(initial),"original trade entries conserved");
+ long charts=trader.getOffers().stream().filter(x->VillageWayfinding.mapTarget(x.getResult())!=null).count();
+ var eligible=VillageWayfinding.routes().stream().filter(r->VillageWayfinding.chart(level,trader.blockPosition(),r.target()).isPresent()).toList();
+ need(charts==(eligible.isEmpty()?0:1),"only validated entrance gets one custom map");
+ System.out.println("ROUTE271_WANDER_TRADE offersBefore="+initial.size()+" offersAfter="+after.size()+" eligible="+eligible.stream().map(r->r.target().toString()).toList()+" charts="+charts+" at="+trader.blockPosition());
+ actor.closeContainer();
+ finish(true,"native vanilla spawn boolean and menu at verified no-village area; test compressed cooldown and selected valid cap, no artificial trader entity");return;}
+ }catch(Exception x){finish(false,x.toString());}
+ }
+}

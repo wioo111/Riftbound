@@ -1,0 +1,21 @@
+{
+  "seed": 12001,
+  "natural_no_village_scope": "121 complete generated chunks around original spawn, verified separately in R11/R14. Not the entire world.",
+  "native_trader_uuid": "dea93477-9d78-4405-b56d-60ce5e2122d7",
+  "native_trader_position": [
+    43,
+    69,
+    243
+  ],
+  "production_jar_sha256": "a0eb564ab5e5f2636f559e4c88e92bb7cf9761ab69c702d05767c543a42cf2e4",
+  "observer_jar_sha256": "1ae22117593b641b2cafa4c7a566c1e4fcbfde11b5279b7e7745d4907c28617c",
+  "native_log_sha256": "68719566014c5bcf4090aa33dbbc93d7486114f4eab5b5664f751023922b7769",
+  "actual_menu_original_offers": 6,
+  "actual_menu_after": 6,
+  "unconfirmed_charts": 0,
+  "native_attempts": 3,
+  "controlled": "Compressed original wandering-trader waiting only, vanilla valid maximum chance, actual native spawn placement and merchant menu, no artificial trader.",
+  "exit": 0,
+  "forced_tickets": 0,
+  "remaining": "Positive merchant map purchase when same-seed natural anchor is confirmed; not an ordinary full waiting cycle."
+}
