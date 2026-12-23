@@ -1,0 +1,68 @@
+move 648 377
+wait .5
+shot c261-en_us-s2-frost_sigil-normal
+down Shift_L
+wait 1.5
+shot c261-en_us-s2-frost_sigil-shift
+up Shift_L
+wait .15
+move 684 377
+wait .5
+shot c261-en_us-s2-suspicious_lens-normal
+down Shift_L
+wait 1.5
+shot c261-en_us-s2-suspicious_lens-shift
+up Shift_L
+wait .15
+
+move 720 377
+wait .5
+shot c261-en_us-s2-worm_food-normal
+down Shift_L
+wait 1.5
+shot c261-en_us-s2-worm_food-shift
+up Shift_L
+wait .15
+move 756 377
+wait .5
+shot c261-en_us-s2-bloody_spine-normal
+down Shift_L
+wait 1.5
+shot c261-en_us-s2-bloody_spine-shift
+up Shift_L
+wait .15
+
+move 792 377
+wait .5
+shot c261-en_us-s2-slime_crown-normal
+down Shift_L
+wait 1.5
+shot c261-en_us-s2-slime_crown-shift
+up Shift_L
+wait .15
+move 828 377
+wait .5
+shot c261-en_us-s2-celestial_sigil-normal
+down Shift_L
+wait 1.5
+shot c261-en_us-s2-celestial_sigil-shift
+up Shift_L
+wait .15
+
+move 864 377
+wait .5
+shot c261-en_us-s2-mechanical_worm-normal
+down Shift_L
+wait 1.5
+shot c261-en_us-s2-mechanical_worm-shift
+up Shift_L
+wait .15
+move 900 377
+wait .5
+shot c261-en_us-s2-abyssal_conch-normal
+down Shift_L
+wait 1.5
+shot c261-en_us-s2-abyssal_conch-shift
+up Shift_L
+wait .15
+

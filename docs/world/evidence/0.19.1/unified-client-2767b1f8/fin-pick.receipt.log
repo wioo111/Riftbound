@@ -1,0 +1,22 @@
+key Escape
+wait .5
+key slash
+wait .25
+paste summon minecraft:item ~ ~ ~1.2 {Item:{id:"riftstrata:rift_fin",Count:1b},PickupDelay:0s,Motion:[0.0d,0.0d,0.0d]}
+key Return
+wait .36
+key w .32
+shot c261-zh_cn-s1-pickup-and-unlock-0
+wait 0.19
+shot c261-zh_cn-s1-pickup-and-unlock-1
+wait 0.19
+shot c261-zh_cn-s1-pickup-and-unlock-2
+wait 0.19
+shot c261-zh_cn-s1-pickup-and-unlock-3
+wait 0.19
+shot c261-zh_cn-s1-pickup-and-unlock-4
+wait 0.19
+key e
+wait .4
+shot c261-zh_cn-s1-recipe-unlocked-layout
+

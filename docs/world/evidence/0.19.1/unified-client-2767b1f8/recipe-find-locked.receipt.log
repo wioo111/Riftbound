@@ -1,0 +1,9 @@
+click 548 296
+wait .32
+down Control_L
+key a
+up Control_L
+paste 流风之翼
+wait .5
+shot c261-zh_cn-s1-recipe-book-search
+

@@ -1,0 +1,59 @@
+key slash
+wait .25
+paste gamemode survival @s
+key Return
+wait .36
+key slash
+wait .25
+paste clear @s
+key Return
+wait .36
+key slash
+wait .25
+paste effect clear @s
+key Return
+wait .36
+key slash
+wait .25
+paste fill 45 199 45 55 199 57 minecraft:smooth_stone
+key Return
+wait .36
+key slash
+wait .25
+paste setblock 50 200 53 minecraft:barrel[facing=north]
+key Return
+wait .36
+key slash
+wait .25
+paste tp @s 50.5 200 50.5 0 0
+key Return
+wait .36
+key slash
+wait .25
+paste advancement revoke @s only riftstrata:recipes/rift_wing
+key Return
+wait .36
+key slash
+wait .25
+paste recipe take @s riftstrata:rift_wing
+key Return
+wait .36
+key slash
+wait .25
+paste give @s minecraft:phantom_membrane
+key Return
+wait .36
+key slash
+wait .25
+paste give @s minecraft:amethyst_shard
+key Return
+wait .36
+key slash
+wait .25
+paste give @s minecraft:copper_ingot
+key Return
+wait .36
+key e
+wait .5
+shot c261-zh_cn-s1-recipe-locked-layout
+

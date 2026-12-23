@@ -1,0 +1,68 @@
+key slash
+wait .45
+paste difficulty normal
+key Return
+wait .55
+key slash
+wait .45
+paste gamerule doDaylightCycle true
+key Return
+wait .55
+key slash
+wait .45
+paste gamerule doMobSpawning true
+key Return
+wait .55
+key slash
+wait .45
+paste gamerule playersSleepingPercentage 101
+key Return
+wait .55
+key slash
+wait .45
+paste weather clear 1200
+key Return
+wait .55
+key slash
+wait .45
+paste fill 765 150 228 767 150 233 minecraft:glass keep
+key Return
+wait .55
+key slash
+wait .45
+paste setblock 766 151 232 minecraft:red_bed[facing=south,part=foot,occupied=false]
+key Return
+wait .55
+key slash
+wait .45
+paste setblock 766 151 233 minecraft:red_bed[facing=south,part=head,occupied=false]
+key Return
+wait .55
+key slash
+wait .45
+paste gamemode survival @s
+key Return
+wait .55
+key slash
+wait .45
+paste effect give @s minecraft:resistance 100 4 true
+key Return
+wait .55
+key slash
+wait .45
+paste tp @s 766.5 151 228.55 0 15
+key Return
+wait .55
+key slash
+wait .45
+paste time set 2178600
+key Return
+wait .55
+key slash
+wait .45
+paste time query daytime
+key Return
+wait .55
+wait 2.0
+shot final27965-natural-sleep-crosshair-bed-outside-audibility
+

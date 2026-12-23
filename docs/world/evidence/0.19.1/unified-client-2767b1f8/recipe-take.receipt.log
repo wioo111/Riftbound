@@ -1,0 +1,17 @@
+click 503 320
+wait .32
+move 790 313
+wait .5
+shot c261-zh_cn-s1-pack-2x2-result-normal
+down Shift_L
+wait 1.5
+shot c261-zh_cn-s1-pack-2x2-result-shift
+up Shift_L
+click 790 313
+wait .32
+click 717 427
+wait .32
+move 717 427
+wait .5
+shot c261-zh_cn-s1-pack-2x2-taken
+

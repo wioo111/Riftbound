@@ -1,0 +1,13 @@
+key slash
+wait .45
+paste time query daytime
+key Return
+wait .55
+key slash
+wait .45
+paste time query day
+key Return
+wait .55
+wait 1.2
+shot final27965-native-sleep-r3-dawn-after-native-sleep
+

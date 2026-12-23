@@ -1,0 +1,13 @@
+key slash
+wait .45
+paste fill 49 200 73 51 202 73 minecraft:air
+key Return
+wait .55
+key slash
+wait .45
+paste kill @e[tag=qa65_target,distance=..40]
+key Return
+wait .55
+wait .7
+shot final27965-bolt-current-bolt-air-armed
+

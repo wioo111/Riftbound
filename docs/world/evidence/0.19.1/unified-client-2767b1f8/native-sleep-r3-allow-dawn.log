@@ -1,0 +1,11 @@
+down Control_L
+key a
+up Control_L
+wait .2
+paste /gamerule playersSleepingPercentage 100
+key Return
+wait .65
+wait 3.0
+shot final27965-native-sleep-r3-vanilla-wake
+audio-stop
+

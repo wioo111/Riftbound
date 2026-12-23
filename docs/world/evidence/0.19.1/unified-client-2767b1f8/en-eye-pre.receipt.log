@@ -1,0 +1,53 @@
+key slash
+wait .25
+paste gamemode survival @s
+key Return
+wait .36
+key slash
+wait .25
+paste clear @s
+key Return
+wait .36
+key slash
+wait .25
+paste effect clear @s
+key Return
+wait .36
+key slash
+wait .25
+paste difficulty normal
+key Return
+wait .36
+key slash
+wait .25
+paste gamerule doMobSpawning false
+key Return
+wait .36
+key slash
+wait .25
+paste gamerule doDaylightCycle false
+key Return
+wait .36
+key slash
+wait .25
+paste setblock 45 199 48 minecraft:smooth_stone
+key Return
+wait .36
+key slash
+wait .25
+paste tp @s 45.5 200 48.5 180 -45
+key Return
+wait .36
+key slash
+wait .25
+paste item replace entity @s hotbar.0 with riftstrata:suspicious_lens 2
+key Return
+wait .36
+key slash
+wait .25
+paste time set 6000
+key Return
+wait .36
+key 1
+shot c261-en_us-s2-eye-pre
+

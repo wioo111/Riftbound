@@ -1,0 +1,33 @@
+{
+  "crop": [
+    822,
+    377,
+    1050,
+    411
+  ],
+  "inputs": {
+    "final27965-fog-control108-fog-open.png": "b4b0166f6c5fc20b2c8e516821b6413d364eff66d0b54f5047d000f907056c21",
+    "final27965-fog-control108-fog-closed.png": "8b38b06b46fe7143eebbcc6a541f5e56475ef4b81db9efe560c09214cb22add1",
+    "final27965-fog-blood116-fog-open.png": "9d9dc44e11caac4e1e40a348eda3c06e7b38b1d2c6849ab8291a97f93a7de07c",
+    "final27965-fog-blood116-fog-closed.png": "17963d54412740265b0ffea954f7ef114efaeb56f4a5d065e158d8f541e36c41"
+  },
+  "matched_open_blood_minus_control": {
+    "median": 8.5,
+    "mean": 8.196981424148607,
+    "p05": 8.0,
+    "p95": 8.5
+  },
+  "matched_roof_blood_minus_control": {
+    "median": 0.0,
+    "mean": 0.17034313725490197,
+    "p05": -0.5,
+    "p95": 1.0
+  },
+  "difference_in_differences": {
+    "median": 8.5,
+    "mean": 8.026638286893705,
+    "p05": 7.0,
+    "p95": 9.0
+  },
+  "note": "Require same-camera stable paired images; exposure, geometry or weather invalidates inference; no automatic visual pass."
+}

@@ -1,0 +1,12 @@
+click 640 426
+wait .32
+click 568 301
+wait .32
+move 568 301
+wait .5
+shot c261-zh_cn-s1-barrel-wing-normal
+down Shift_L
+wait 1.5
+shot c261-zh_cn-s1-barrel-wing-shift
+up Shift_L
+

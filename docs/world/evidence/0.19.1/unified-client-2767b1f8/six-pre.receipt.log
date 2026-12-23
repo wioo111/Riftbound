@@ -1,0 +1,59 @@
+key slash
+wait .25
+paste gamemode survival @s
+key Return
+wait .36
+key slash
+wait .25
+paste clear @s
+key Return
+wait .36
+key slash
+wait .25
+paste effect clear @s
+key Return
+wait .36
+key slash
+wait .25
+paste item replace entity @s inventory.0 with riftstrata:frost_sigil
+key Return
+wait .36
+key slash
+wait .25
+paste item replace entity @s inventory.1 with riftstrata:suspicious_lens
+key Return
+wait .36
+key slash
+wait .25
+paste item replace entity @s inventory.2 with riftstrata:worm_food
+key Return
+wait .36
+key slash
+wait .25
+paste item replace entity @s inventory.3 with riftstrata:bloody_spine
+key Return
+wait .36
+key slash
+wait .25
+paste item replace entity @s inventory.4 with riftstrata:slime_crown
+key Return
+wait .36
+key slash
+wait .25
+paste item replace entity @s inventory.5 with riftstrata:celestial_sigil
+key Return
+wait .36
+key slash
+wait .25
+paste item replace entity @s inventory.6 with riftstrata:mechanical_worm
+key Return
+wait .36
+key slash
+wait .25
+paste item replace entity @s inventory.7 with riftstrata:abyssal_conch
+key Return
+wait .36
+key e
+wait .55
+shot c261-zh_cn-s1-check-inventory-layout
+

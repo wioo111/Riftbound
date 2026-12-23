@@ -1,0 +1,17 @@
+key slash
+wait .25
+paste time set 14000
+key Return
+wait .36
+key r .12
+shot c261-en_us-s2-eye-real-arrival-0
+wait 0.19
+shot c261-en_us-s2-eye-real-arrival-1
+wait 0.19
+shot c261-en_us-s2-eye-real-arrival-2
+wait 0.19
+shot c261-en_us-s2-eye-real-arrival-3
+wait 0.19
+shot c261-en_us-s2-eye-real-arrival-4
+wait 0.19
+

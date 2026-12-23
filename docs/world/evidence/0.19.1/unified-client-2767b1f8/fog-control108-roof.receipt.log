@@ -1,0 +1,8 @@
+key slash
+wait .45
+paste setblock 779 189 242 minecraft:smooth_stone
+key Return
+wait .55
+wait 2
+shot final27965-fog-control108-fog-closed
+

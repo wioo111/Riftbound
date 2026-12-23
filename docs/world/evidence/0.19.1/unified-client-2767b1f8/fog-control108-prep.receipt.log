@@ -1,0 +1,33 @@
+key slash
+wait .45
+paste weather clear 1200
+key Return
+wait .55
+key slash
+wait .45
+paste gamerule doDaylightCycle true
+key Return
+wait .55
+key slash
+wait .45
+paste gamerule doMobSpawning true
+key Return
+wait .55
+key slash
+wait .45
+paste setblock 779 155 242 minecraft:glass keep
+key Return
+wait .55
+key slash
+wait .45
+paste tp @s 779.5 156 242.5 47 0
+key Return
+wait .55
+key slash
+wait .45
+paste time set 2610000
+key Return
+wait .55
+wait 8
+shot final27965-fog-control108-fog-prep-position
+

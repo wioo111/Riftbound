@@ -1,0 +1,15 @@
+audio-start final27965-bolt-current-bolt-air
+wait .7
+key r .18
+wait .18
+shot final27965-bolt-current-bolt-air-1
+wait .18
+shot final27965-bolt-current-bolt-air-2
+wait .18
+shot final27965-bolt-current-bolt-air-3
+wait .18
+shot final27965-bolt-current-bolt-air-4
+wait 1.3
+audio-stop
+shot final27965-bolt-current-bolt-air-end
+

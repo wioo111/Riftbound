@@ -1,0 +1,11 @@
+key Escape
+wait .45
+key slash
+wait .25
+paste tp @s 50.5 200 51.2 0 26
+key Return
+wait .36
+key r .12
+wait .55
+shot c261-zh_cn-s1-barrel-real-layout
+

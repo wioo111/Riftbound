@@ -1,0 +1,72 @@
+{
+  "final27965-native-sleep-sleep.pcm": {
+    "bytes": 7774496,
+    "seconds": 44.07310657596372,
+    "nonzero_samples": 0,
+    "peak": 0,
+    "sha256": "f19e2a3f71c2743d6a6dacce2a261e6fd12b71d9e2a4020694a5144b8af0b7e9"
+  },
+  "final27965-native-sleep-r2-sleep.pcm": {
+    "bytes": 7238456,
+    "seconds": 41.03433106575964,
+    "nonzero_samples": 0,
+    "peak": 0,
+    "sha256": "2cb6e57dc03d157cb06c17aa0e33b8d798a4f544a64eeb9fe0e388a93a7612bc"
+  },
+  "final27965-native-reload-pre-reload.pcm": {
+    "bytes": 2202644,
+    "seconds": 12.486643990929705,
+    "nonzero_samples": 0,
+    "peak": 0,
+    "sha256": "244a87429d4b51c885b5d05509054e9219ffaa1955265e024fc8489914606e5c"
+  },
+  "final27965-native-bell116.pcm": {
+    "bytes": 4685380,
+    "seconds": 26.56111111111111,
+    "nonzero_samples": 0,
+    "peak": 0,
+    "sha256": "253deed04f681ebd40fa2445a0953babd992b9dc35e2f270bd4d1898c26346c8"
+  },
+  "final27965-bolt-current-bolt-air.pcm": {
+    "bytes": 642096,
+    "seconds": 3.64,
+    "nonzero_samples": 221018,
+    "peak": 64,
+    "sha256": "5f296343de2ede7da8c04e55ca4fe8a0ad0a4b05294a02ea437bb2ca99b2b828"
+  },
+  "final27965-positive-control.pcm": {
+    "bytes": 1027968,
+    "seconds": 5.827482993197279,
+    "nonzero_samples": 0,
+    "peak": 0,
+    "sha256": "1280be914290b0bbaeb45c9b4a6da64cfca54957fe32db4456b16ae53978c635"
+  },
+  "final27965-native-sleep-r3-sleep.pcm": {
+    "bytes": 9946136,
+    "seconds": 56.38399092970521,
+    "nonzero_samples": 0,
+    "peak": 0,
+    "sha256": "77fc6bb00f59e0016cd568881e4518b75752561196f2f060061f4511cf51b089"
+  },
+  "final27965-bolt-all-stone.pcm": {
+    "bytes": 1466156,
+    "seconds": 8.311541950113378,
+    "nonzero_samples": 245468,
+    "peak": 1130,
+    "sha256": "8ba8ecd0abceb54316139e9f09f04a7efe16b014af897c9af985907edaa89fc0"
+  },
+  "final27965-bolt-current-bolt-stone.pcm": {
+    "bytes": 665340,
+    "seconds": 3.7717687074829933,
+    "nonzero_samples": 223050,
+    "peak": 1628,
+    "sha256": "d5f1f48bb325e2f99373f570e7fbefe7de988f4900ec92713ce3d13a9bdcbdba"
+  },
+  "final27965-native-reload-post-reload.pcm": {
+    "bytes": 1995028,
+    "seconds": 11.30968253968254,
+    "nonzero_samples": 0,
+    "peak": 0,
+    "sha256": "79751bfcb2d0e626d2a35fd3769a89877ffb449078b7f823a1770595c48f2aa4"
+  }
+}

@@ -1,0 +1,34 @@
+key slash
+wait .45
+paste gamemode survival @s
+key Return
+wait .55
+key slash
+wait .45
+paste effect give @s minecraft:resistance 100 4 true
+key Return
+wait .55
+key slash
+wait .45
+paste fill 46 199 64 54 199 85 minecraft:smooth_stone
+key Return
+wait .55
+key slash
+wait .45
+paste fill 46 200 64 54 204 85 minecraft:air
+key Return
+wait .55
+key slash
+wait .45
+paste tp @s 50.5 200 82.5 180 0
+key Return
+wait .55
+key slash
+wait .45
+paste item replace entity @s hotbar.0 with riftstrata:starlight_staff
+key Return
+wait .55
+key 1
+wait 1
+shot final27965-bolt-current-bolt-prepared
+
