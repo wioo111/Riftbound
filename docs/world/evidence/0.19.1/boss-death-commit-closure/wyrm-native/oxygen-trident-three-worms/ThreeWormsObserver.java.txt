@@ -1,0 +1,170 @@
+package privatemoonqa;
+
+import net.minecraft.core.BlockPos;
+import dev.riftstrata.wall.*;
+import net.minecraft.core.Direction;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.NbtIo;
+import net.minecraft.world.level.storage.LevelResource;
+import java.io.IOException;
+import net.minecraft.network.Connection;
+import net.minecraft.network.ConnectionProtocol;
+import net.minecraft.network.protocol.game.ClientboundPlayerPositionPacket;
+import net.minecraft.network.protocol.game.ServerboundAcceptTeleportationPacket;
+import net.minecraft.network.protocol.game.ClientboundKeepAlivePacket;
+import net.minecraft.network.protocol.game.ServerboundKeepAlivePacket;
+import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
+import io.netty.util.ReferenceCountUtil;
+import java.util.HashMap;
+import java.util.Map;
+import io.netty.channel.embedded.EmbeddedChannel;
+import com.mojang.authlib.GameProfile;
+import java.util.UUID;
+import net.minecraft.network.protocol.PacketFlow;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.event.entity.player.PlayerInteractEvent;
+
+@Mod("privatemoonqa")
+@Mod.EventBusSubscriber(modid="privatemoonqa")
+public final class MoonCombatNative {
+    private record LocalClient(ServerPlayer player, EmbeddedChannel channel) {}
+    private static final Map<UUID,LocalClient> LOCAL_CLIENTS=new HashMap<>();
+    /** Consume actual outbound packets and acknowledge the real teleport packet on the owning server thread. */
+    @SubscribeEvent
+    public static void onTick(TickEvent.ServerTickEvent event) {
+        if(event.phase!=TickEvent.Phase.END)return;
+        for(var local:LOCAL_CLIENTS.values()) {
+            local.channel().runPendingTasks();
+            ClientboundPlayerPositionPacket teleport=null;
+            ClientboundKeepAlivePacket keepalive=null;
+            Object message;
+            while((message=local.channel().readOutbound())!=null) {
+                if(message instanceof ClientboundPlayerPositionPacket pos)teleport=pos;
+                if(message instanceof ClientboundKeepAlivePacket keep)keepalive=keep;
+                ReferenceCountUtil.release(message);
+            }
+            var connection=local.player().connection;
+            if(teleport!=null)connection.handleAcceptTeleportPacket(new ServerboundAcceptTeleportationPacket(teleport.getId()));
+            if(keepalive!=null)connection.handleKeepAlive(new ServerboundKeepAlivePacket(keepalive.getId()));
+        }
+    }
+    /** In-process server connection: no socket, client authentication or fake teleport implementation. */
+    private static ServerPlayer join(ServerLevel spawn, GameProfile profile, BlockPos physicalStand) {
+        var server=spawn.getServer();
+        var p=new ServerPlayer(server,spawn,profile);
+        p.moveTo(physicalStand.getX()+.5,physicalStand.getY(),physicalStand.getZ()+.5,0,0);
+        var wire=new Connection(PacketFlow.SERVERBOUND);
+        var ch=new EmbeddedChannel(wire);
+        wire.setProtocol(ConnectionProtocol.PLAY);
+        ch.runPendingTasks();
+        server.getPlayerList().placeNewPlayer(wire,p);
+        LOCAL_CLIENTS.put(profile.getId(),new LocalClient(p,ch));
+        server.getConnection().getConnections().add(wire); // native packet-listener and player tick scheduling
+        return p;
+    }
+
+
+
+
+
+ static ServerLevel w; static ServerPlayer p,q;
+ static net.minecraft.world.entity.LivingEntity adult,eater,destroyer;
+ static final BlockPos SITE=new BlockPos(363,48,-550);
+ static final java.util.Set<net.minecraft.world.level.ChunkPos> forced=new java.util.HashSet<>();
+ static final long[] durations=new long[200];
+ static int stage,age,window,index,actorsEver;
+ static long begin,heap;
+ static int minLoaded,maxLoaded,minEater,minDestroyer;
+ static float wy,ea,de;
+ static void check(boolean b,String why){if(!b)throw new IllegalStateException(why);}
+ static void next(int n){stage=n;window=index=0;heap=0;minEater=minDestroyer=minLoaded=Integer.MAX_VALUE;maxLoaded=0;}
+ @SubscribeEvent public static void commands(net.minecraftforge.event.RegisterCommandsEvent e){
+   e.getDispatcher().register(net.minecraft.commands.Commands.literal("bosscommitqa").requires(x->x.hasPermission(4)).executes(c->{
+    w=c.getSource().getServer().overworld();check(w.getSeed()==12001&&w.getForcedChunks().isEmpty(),"fresh clone seed and no unrelated tickets");w.setDayTime(14000);
+    for(var pt:java.util.List.of(SITE,SITE.offset(-8,0,-8),SITE.offset(8,0,-8),SITE.offset(12,0,0))){
+      var pos=new net.minecraft.world.level.ChunkPos(pt);if(w.setChunkForced(pos.x,pos.z,true))forced.add(pos);
+    }
+    next(1);return 1;
+   }));
+ }
+ @SubscribeEvent(priority=net.minecraftforge.eventbus.api.EventPriority.HIGHEST)
+ public static void begin(TickEvent.ServerTickEvent e){if(e.phase==TickEvent.Phase.START)begin=System.nanoTime();}
+ static void finish(boolean pass,String why){
+   for(var c:forced)w.setChunkForced(c.x,c.z,false);
+   stage=-1;System.out.println("BOSSCOMMIT_END "+(pass?"PASS":"HOLD")+" forced="+w.getForcedChunks().size()+" "+why);
+ }
+ static ServerPlayer setup(String id,String name,BlockPos loc){
+   var a=join(w,new GameProfile(UUID.fromString(id),name),loc);a.setGameMode(GameType.SURVIVAL);a.setNoGravity(true);
+   a.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.WATER_BREATHING,2350));
+   a.teleportTo(w,loc.getX()+.5,loc.getY(),loc.getZ()+.5,0,0);return a;
+ }
+ static void swim(ServerPlayer a,BlockPos home){
+   a.setHealth(a.getMaxHealth());
+   var v=Vec3.atBottomCenterOf(home).subtract(a.position());
+   if(v.lengthSqr()>.15)a.move(net.minecraft.world.entity.MoverType.SELF,v.normalize().scale(Math.min(.18,v.length())));
+ }
+ static net.minecraft.world.entity.LivingEntity summon(String key,BlockPos place){
+    var type=net.minecraftforge.registries.ForgeRegistries.ENTITY_TYPES.getValue(new net.minecraft.resources.ResourceLocation("riftstrata",key));
+    var e=(net.minecraft.world.entity.LivingEntity)type.create(w);check(e!=null,"actual native registered "+key);
+    e.moveTo(place.getX()+.5,place.getY(),place.getZ()+.5,0,0);
+    check(w.addFreshEntity(e),"native creation "+key);return e;
+ }
+ static int count(String name){
+    return w.getEntities((net.minecraft.world.entity.Entity)null,new net.minecraft.world.phys.AABB(SITE).inflate(75),
+     e->e.isAlive()&&net.minecraftforge.registries.ForgeRegistries.ENTITY_TYPES.getKey(e.getType()).getPath().equals(name)).size();
+ }
+ static void report(String label){
+  var ms=durations.clone();java.util.Arrays.sort(ms);
+  double total=0;for(long ns:ms)total+=ns;
+  System.out.printf(java.util.Locale.ROOT,"BOSSCOMMIT_WYRM_PERF %s n=%d msMean=%.3f msP50=%.3f msP95=%.3f msMax=%.3f usedHeapPeakMiB=%.1f loadedChunks=%d..%d minEaterParts=%d minDestroyerParts=%d%n",
+    label,index,total/index/1e6,ms[index/2]/1e6,ms[(int)Math.ceil(index*.95)-1]/1e6,ms[index-1]/1e6,heap/1048576.0,minLoaded,maxLoaded,
+    minEater==Integer.MAX_VALUE?0:minEater,minDestroyer==Integer.MAX_VALUE?0:minDestroyer);
+ }
+ @SubscribeEvent(priority=net.minecraftforge.eventbus.api.EventPriority.LOWEST)
+ public static void trial(TickEvent.ServerTickEvent e){
+   if(e.phase!=TickEvent.Phase.END||stage<=0)return;
+   var duration=System.nanoTime()-begin;
+   try{
+    check(++age<1800,"bounded phase "+stage);
+    if(stage==1){
+      if(!w.isPositionEntityTicking(SITE)||forced.stream().anyMatch(c->w.getChunkSource().getChunkNow(c.x,c.z)==null))return;
+      p=setup("b551d398-e328-4715-b339-4d74073f0927","WyrmLoadA",SITE);
+      q=setup("8e038402-9b94-4517-90e0-5398f733ef10","WyrmLoadB",SITE.offset(2,0,2));
+      next(2);return;
+    }
+    check(p.isAlive()&&q.isAlive()&&w.getPlayerByUUID(p.getUUID())==p&&w.getPlayerByUUID(q.getUUID())==q,"two actual Survival actors same level");
+    swim(p,SITE);swim(q,SITE.offset(2,0,2));
+    if(++window<=100)return;
+    if(stage==3)check(adult!=null&&adult.isAlive()&&adult.isInWater()&&p.isUnderWater()&&q.isUnderWater(),"actual active deep-water adult two-player window");
+    if(stage==4)check(adult.isAlive()&&eater.isAlive()&&destroyer.isAlive(),"three independent native living roots at same time");
+    durations[index++]=duration;
+    if(index%20==0){
+       var rt=Runtime.getRuntime();heap=Math.max(heap,rt.totalMemory()-rt.freeMemory());int loaded=w.getChunkSource().getLoadedChunksCount();
+       minLoaded=Math.min(loaded,minLoaded);maxLoaded=Math.max(loaded,maxLoaded);
+       if(stage==4){minEater=Math.min(minEater,count("eater_segment"));minDestroyer=Math.min(minDestroyer,count("destroyer_segment"));}
+    }
+    if(index<durations.length)return;
+    if(stage==2){report("two_survivors_baseline");adult=summon("eidolon_wyrm",SITE.offset(-3,0,-2));next(3);return;}
+    if(stage==3){
+      report("two_survivors_adult_wyrm");check(adult instanceof dev.riftstrata.wyrm.EidolonWyrm mob&&mob.parts()==16,"adult actual render path sixteen segments");
+      eater=summon("eater_of_worlds",SITE.offset(0,1,6));destroyer=summon("the_destroyer",SITE.offset(8,1,-4));next(4);return;
+    }
+    if(stage==4){
+      report("two_survivors_three_worms");check(minEater>0&&minDestroyer>0,"live multipart chains actually present throughout sample");
+      adult.discard();eater.discard();destroyer.discard();next(5);return;
+    }
+    report("two_survivors_post_cleanup");finish(true,"four matched native 200-tick samples; individual root concurrency and real multipart state");
+   }catch(Exception x){finish(false,x.toString());}
+ }
+}

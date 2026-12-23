@@ -1,0 +1,180 @@
+package privatemoonqa;
+
+import net.minecraft.core.BlockPos;
+import dev.riftstrata.wall.*;
+import net.minecraft.core.Direction;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.NbtIo;
+import net.minecraft.world.level.storage.LevelResource;
+import java.io.IOException;
+import net.minecraft.network.Connection;
+import net.minecraft.network.ConnectionProtocol;
+import net.minecraft.network.protocol.game.ClientboundPlayerPositionPacket;
+import net.minecraft.network.protocol.game.ServerboundAcceptTeleportationPacket;
+import net.minecraft.network.protocol.game.ClientboundKeepAlivePacket;
+import net.minecraft.network.protocol.game.ServerboundKeepAlivePacket;
+import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
+import io.netty.util.ReferenceCountUtil;
+import java.util.HashMap;
+import java.util.Map;
+import io.netty.channel.embedded.EmbeddedChannel;
+import com.mojang.authlib.GameProfile;
+import java.util.UUID;
+import net.minecraft.network.protocol.PacketFlow;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.event.entity.player.PlayerInteractEvent;
+
+@Mod("privatemoonqa")
+@Mod.EventBusSubscriber(modid="privatemoonqa")
+public final class MoonCombatNative {
+    private record LocalClient(ServerPlayer player, EmbeddedChannel channel) {}
+    private static final Map<UUID,LocalClient> LOCAL_CLIENTS=new HashMap<>();
+    /** Consume actual outbound packets and acknowledge the real teleport packet on the owning server thread. */
+    @SubscribeEvent
+    public static void onTick(TickEvent.ServerTickEvent event) {
+        if(event.phase!=TickEvent.Phase.END)return;
+        for(var local:LOCAL_CLIENTS.values()) {
+            local.channel().runPendingTasks();
+            ClientboundPlayerPositionPacket teleport=null;
+            ClientboundKeepAlivePacket keepalive=null;
+            Object message;
+            while((message=local.channel().readOutbound())!=null) {
+                if(message instanceof ClientboundPlayerPositionPacket pos)teleport=pos;
+                if(message instanceof ClientboundKeepAlivePacket keep)keepalive=keep;
+                ReferenceCountUtil.release(message);
+            }
+            var connection=local.player().connection;
+            if(teleport!=null)connection.handleAcceptTeleportPacket(new ServerboundAcceptTeleportationPacket(teleport.getId()));
+            if(keepalive!=null)connection.handleKeepAlive(new ServerboundKeepAlivePacket(keepalive.getId()));
+        }
+    }
+    /** In-process server connection: no socket, client authentication or fake teleport implementation. */
+    private static ServerPlayer join(ServerLevel spawn, GameProfile profile, BlockPos physicalStand) {
+        var server=spawn.getServer();
+        var p=new ServerPlayer(server,spawn,profile);
+        p.moveTo(physicalStand.getX()+.5,physicalStand.getY(),physicalStand.getZ()+.5,0,0);
+        var wire=new Connection(PacketFlow.SERVERBOUND);
+        var ch=new EmbeddedChannel(wire);
+        wire.setProtocol(ConnectionProtocol.PLAY);
+        ch.runPendingTasks();
+        server.getPlayerList().placeNewPlayer(wire,p);
+        LOCAL_CLIENTS.put(profile.getId(),new LocalClient(p,ch));
+        server.getConnection().getConnections().add(wire); // native packet-listener and player tick scheduling
+        return p;
+    }
+
+
+
+
+
+ static ServerLevel w; static ServerPlayer p;static dev.riftstrata.wyrm.EidolonWyrm boss;
+ static net.minecraft.world.entity.projectile.ThrownTrident spear;
+ static final BlockPos DEEP=new BlockPos(360,48,-550), SWIMMER=new BlockPos(363,48,-550);
+ static final java.util.Set<net.minecraft.world.level.ChunkPos> held=new java.util.HashSet<>();
+ static int stage,age,since,airInitial,minAir=300,drownCount,throwsCount,actualTridentHits;
+ static float healthBeforeDrown,tridentAmount,wBefore;
+ static boolean armed;
+ static void ck(boolean ok,String m){if(!ok)throw new IllegalStateException(m);}
+ static void phase(int n){stage=n;since=age;}
+ @SubscribeEvent public static void commands(net.minecraftforge.event.RegisterCommandsEvent e){
+   e.getDispatcher().register(net.minecraft.commands.Commands.literal("bosscommitqa").requires(x->x.hasPermission(4)).executes(c->{
+    w=c.getSource().getServer().overworld();ck(w.getSeed()==12001&&!w.getForcedChunks().iterator().hasNext(),"known generated seed without others' tickets");
+    for(var pt:java.util.List.of(DEEP,SWIMMER,DEEP.north(5),DEEP.west(8),DEEP.north(14),DEEP.east(16))){
+      var pos=new net.minecraft.world.level.ChunkPos(pt);if(w.setChunkForced(pos.x,pos.z,true))held.add(pos);
+    }
+    phase(1);return 1;
+   }));
+ }
+ @SubscribeEvent public static void spawn(net.minecraftforge.event.entity.EntityJoinLevelEvent e){
+   if(e.getLevel()==w&&p!=null&&e.getEntity() instanceof net.minecraft.world.entity.projectile.ThrownTrident t&&t.getOwner()==p){
+     spear=t;throwsCount++;System.out.println("BOSSCOMMIT_TRIDENT_THROW native="+t.getUUID()+" owner="+p.getUUID());
+   }
+ }
+ @SubscribeEvent public static void hurt(net.minecraftforge.event.entity.living.LivingHurtEvent e){
+   if(e.getEntity()==p&&e.getSource().is(net.minecraft.world.damagesource.DamageTypes.DROWN)){
+     drownCount++;System.out.println("BOSSCOMMIT_DROWN nativeAir="+p.getAirSupply()+" hpBefore="+p.getHealth()+" amount="+e.getAmount());
+   }
+   if(e.getEntity()==boss&&spear!=null&&e.getSource().getEntity()==p&&e.getSource().getDirectEntity()==spear){
+     actualTridentHits++;tridentAmount=e.getAmount();
+     System.out.println("BOSSCOMMIT_TRIDENT_HIT direct="+spear.getUUID()+" amount="+tridentAmount+" act="+boss.action());
+   }
+ }
+ static void end(boolean pass,String label){
+   for(var c:held)w.setChunkForced(c.x,c.z,false);
+   stage=-1;System.out.println("BOSSCOMMIT_END "+(pass?"PASS":"HOLD")+" forced="+w.getForcedChunks().size()+" "+label);
+ }
+ static void holdPosition(){
+   var to=Vec3.atBottomCenterOf(SWIMMER).subtract(p.position());if(to.lengthSqr()>.10)p.move(net.minecraft.world.entity.MoverType.SELF,to.normalize().scale(Math.min(.16,to.length())));
+ }
+ static void face(){p.lookAt(net.minecraft.commands.arguments.EntityAnchorArgument.Anchor.EYES,boss.getBoundingBox().getCenter());}
+ @SubscribeEvent public static void trial(TickEvent.ServerTickEvent e){
+   if(e.phase!=TickEvent.Phase.END||stage<=0)return;
+   try{
+    ck(++age<1500,"bounded stage="+stage);
+    if(stage==1){
+      if(!w.isPositionEntityTicking(DEEP)||held.stream().anyMatch(c->w.getChunkSource().getChunkNow(c.x,c.z)==null))return;
+      ck(w.getFluidState(SWIMMER).is(net.minecraft.tags.FluidTags.WATER)&&w.getFluidState(SWIMMER.above()).is(net.minecraft.tags.FluidTags.WATER),"real deep water");
+      p=join(w,new GameProfile(UUID.fromString("2930bbbc-bf57-4d17-9f75-a8e3b6ff45c1"),"WyrmOxygenQA"),SWIMMER);
+      p.setGameMode(GameType.SURVIVAL);p.setNoGravity(true);
+      p.teleportTo(w,SWIMMER.getX()+.5,SWIMMER.getY(),SWIMMER.getZ()+.5,0,0);
+      airInitial=p.getAirSupply();healthBeforeDrown=p.getHealth();phase(2);return;
+    }
+    holdPosition();
+    if(stage==2){
+      minAir=Math.min(minAir,p.getAirSupply());
+      ck(!p.hasEffect(net.minecraft.world.effect.MobEffects.WATER_BREATHING)&&p.isAlive(),"no oxygen assist on true DROWN probe");
+      if(drownCount==0)return;
+      ck(minAir<=0&&p.getHealth()<healthBeforeDrown,"native oxygen depleted and actually cost HP");
+      var pot=net.minecraft.world.item.alchemy.PotionUtils.setPotion(new ItemStack(Items.POTION),net.minecraft.world.item.alchemy.Potions.WATER_BREATHING);
+      p.setItemInHand(InteractionHand.MAIN_HAND,pot);pot.use(w,p,InteractionHand.MAIN_HAND);
+      ck(p.isUsingItem(),"real original potion drinking");phase(3);return;
+    }
+    if(stage==3){
+      if(p.isUsingItem())return;
+      ck(p.hasEffect(net.minecraft.world.effect.MobEffects.WATER_BREATHING)&&p.getMainHandItem().is(Items.GLASS_BOTTLE),"original potion finish gives legal breathing and empty bottle");
+      int old=drownCount;p.getPersistentData().putInt("PrivateWyrmDrownBaseline",old);
+      boss=dev.riftstrata.wyrm.WyrmContent.ADULT.get().create(w);ck(boss!=null,"entity");
+      boss.moveTo(DEEP.getX()+.5,DEEP.getY(),DEEP.getZ()+.5,0,0);ck(w.addFreshEntity(boss),"controlled placement single native adult");
+      phase(4);return;
+    }
+    ck(drownCount==p.getPersistentData().getInt("PrivateWyrmDrownBaseline"),"no drowning after genuine water breathing");
+    ck(p.isAlive()&&p.isUnderWater(),"same genuine submerged Survivor");
+    p.setHealth(p.getMaxHealth());
+    if(stage==4){
+      if(age-since<12||!boss.isAlive())return;
+      var target=boss.getBoundingBox().getCenter();
+      var ray=w.clip(new net.minecraft.world.level.ClipContext(p.getEyePosition(),target,net.minecraft.world.level.ClipContext.Block.COLLIDER,net.minecraft.world.level.ClipContext.Fluid.NONE,p));
+      if(ray.getType()!=net.minecraft.world.phys.HitResult.Type.MISS||p.distanceToSqr(boss)>100)return;
+      p.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(Items.TRIDENT));
+      face();p.getMainHandItem().use(w,p,InteractionHand.MAIN_HAND);ck(p.isUsingItem(),"normal trident starts charge");
+      phase(5);return;
+    }
+    if(stage==5){
+      face();
+      if(age-since<13)return;
+      wBefore=boss.getHealth();p.releaseUsingItem();phase(6);return;
+    }
+    if(stage==6){
+      if(actualTridentHits>0){
+        ck(throwsCount>=1&&tridentAmount>0&&boss.getHealth()<wBefore,"real thrown trident caused native health loss");
+        System.out.println("BOSSCOMMIT_WYRM_OXYGEN_TRIDENT initialAir="+airInitial+" minimumAir="+minAir+" drowned="+drownCount+" before="+wBefore+" after="+boss.getHealth());
+        end(true,"native oxygen deficit, native potion consumption, actual charged thrown trident damage in natural water");return;
+      }
+      if(age-since>100){
+        ck(throwsCount<3,"three real throws had no native trident damage");phase(4);
+      }
+    }
+   }catch(Exception x){end(false,x.toString());}
+ }
+}
