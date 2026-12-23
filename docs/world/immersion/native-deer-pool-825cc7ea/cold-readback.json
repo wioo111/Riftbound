@@ -1,0 +1,266 @@
+{
+  "world_files": 49,
+  "world_tree": "a78537b770822a38a9e458f471e46398bcc4aead4539df6651e7e8a923deaac2",
+  "bounded_entity_chunks": 30,
+  "tracked_deer": [
+    {
+      "uuid": "a42978ba-882e-446e-8ac5-795f25d3e21c",
+      "tracked": true,
+      "pos": [
+        223.95445219066747,
+        79.0,
+        -155.3515658662178
+      ],
+      "health": 14.0,
+      "distance": 46.44192022010594
+    },
+    {
+      "uuid": "76edbf62-29d1-4f5b-8646-c29e221c97d8",
+      "tracked": true,
+      "pos": [
+        223.8929014081768,
+        79.0,
+        -156.14103306452014
+      ],
+      "health": 14.0,
+      "distance": 46.99987635503772
+    },
+    {
+      "uuid": "7efd8b74-bcce-49b1-ac6b-5e71aa58d6e7",
+      "tracked": false,
+      "pos": [
+        285.52000707764347,
+        78.0,
+        -127.40854615587475
+      ],
+      "health": 11.0,
+      "distance": 26.094699016269963
+    },
+    {
+      "uuid": "3038d2d4-e983-4375-aec9-17be92c0f31f",
+      "tracked": true,
+      "pos": [
+        225.46040403458602,
+        87.0,
+        -173.42990105016708
+      ],
+      "health": 11.0,
+      "distance": 59.55014280560068
+    }
+  ],
+  "pool": [
+    {
+      "x": 257,
+      "z": -128,
+      "below": "minecraft:end_stone",
+      "surface": "minecraft:moss_block",
+      "above": "minecraft:air",
+      "top": "minecraft:air"
+    },
+    {
+      "x": 257,
+      "z": -127,
+      "below": "minecraft:end_stone",
+      "surface": "minecraft:moss_block",
+      "above": "minecraft:air",
+      "top": "minecraft:air"
+    },
+    {
+      "x": 257,
+      "z": -126,
+      "below": "minecraft:end_stone",
+      "surface": "minecraft:moss_block",
+      "above": "minecraft:air",
+      "top": "minecraft:air"
+    },
+    {
+      "x": 257,
+      "z": -125,
+      "below": "minecraft:end_stone",
+      "surface": "minecraft:moss_block",
+      "above": "minecraft:air",
+      "top": "minecraft:air"
+    },
+    {
+      "x": 257,
+      "z": -124,
+      "below": "minecraft:end_stone",
+      "surface": "minecraft:moss_block",
+      "above": "minecraft:air",
+      "top": "minecraft:air"
+    },
+    {
+      "x": 258,
+      "z": -128,
+      "below": "minecraft:end_stone",
+      "surface": "minecraft:moss_block",
+      "above": "minecraft:air",
+      "top": "minecraft:air"
+    },
+    {
+      "x": 258,
+      "z": -127,
+      "below": "minecraft:end_stone",
+      "surface": "minecraft:moss_block",
+      "above": "minecraft:air",
+      "top": "minecraft:air"
+    },
+    {
+      "x": 258,
+      "z": -126,
+      "below": "minecraft:end_stone",
+      "surface": "minecraft:moss_block",
+      "above": "minecraft:air",
+      "top": "minecraft:air"
+    },
+    {
+      "x": 258,
+      "z": -125,
+      "below": "minecraft:end_stone",
+      "surface": "minecraft:moss_block",
+      "above": "minecraft:air",
+      "top": "minecraft:air"
+    },
+    {
+      "x": 258,
+      "z": -124,
+      "below": "minecraft:end_stone",
+      "surface": "minecraft:moss_block",
+      "above": "minecraft:air",
+      "top": "minecraft:air"
+    },
+    {
+      "x": 259,
+      "z": -128,
+      "below": "minecraft:end_stone",
+      "surface": "minecraft:moss_block",
+      "above": "minecraft:air",
+      "top": "minecraft:air"
+    },
+    {
+      "x": 259,
+      "z": -127,
+      "below": "minecraft:end_stone",
+      "surface": "minecraft:moss_block",
+      "above": "minecraft:air",
+      "top": "minecraft:air"
+    },
+    {
+      "x": 259,
+      "z": -126,
+      "below": "minecraft:end_stone",
+      "surface": "minecraft:water",
+      "above": "minecraft:air",
+      "top": "minecraft:air"
+    },
+    {
+      "x": 259,
+      "z": -125,
+      "below": "minecraft:end_stone",
+      "surface": "minecraft:moss_block",
+      "above": "minecraft:air",
+      "top": "minecraft:air"
+    },
+    {
+      "x": 259,
+      "z": -124,
+      "below": "minecraft:end_stone",
+      "surface": "minecraft:moss_block",
+      "above": "minecraft:air",
+      "top": "minecraft:air"
+    },
+    {
+      "x": 260,
+      "z": -128,
+      "below": "minecraft:end_stone",
+      "surface": "minecraft:moss_block",
+      "above": "minecraft:air",
+      "top": "minecraft:air"
+    },
+    {
+      "x": 260,
+      "z": -127,
+      "below": "minecraft:end_stone",
+      "surface": "minecraft:moss_block",
+      "above": "minecraft:air",
+      "top": "minecraft:air"
+    },
+    {
+      "x": 260,
+      "z": -126,
+      "below": "minecraft:end_stone",
+      "surface": "minecraft:moss_block",
+      "above": "minecraft:air",
+      "top": "minecraft:air"
+    },
+    {
+      "x": 260,
+      "z": -125,
+      "below": "minecraft:end_stone",
+      "surface": "minecraft:moss_block",
+      "above": "minecraft:air",
+      "top": "minecraft:air"
+    },
+    {
+      "x": 260,
+      "z": -124,
+      "below": "minecraft:end_stone",
+      "surface": "minecraft:moss_block",
+      "above": "minecraft:air",
+      "top": "minecraft:air"
+    },
+    {
+      "x": 261,
+      "z": -128,
+      "below": "minecraft:end_stone",
+      "surface": "minecraft:moss_block",
+      "above": "minecraft:air",
+      "top": "minecraft:air"
+    },
+    {
+      "x": 261,
+      "z": -127,
+      "below": "minecraft:end_stone",
+      "surface": "minecraft:moss_block",
+      "above": "minecraft:air",
+      "top": "minecraft:air"
+    },
+    {
+      "x": 261,
+      "z": -126,
+      "below": "minecraft:end_stone",
+      "surface": "minecraft:moss_block",
+      "above": "minecraft:air",
+      "top": "minecraft:air"
+    },
+    {
+      "x": 261,
+      "z": -125,
+      "below": "minecraft:end_stone",
+      "surface": "minecraft:moss_block",
+      "above": "minecraft:air",
+      "top": "minecraft:air"
+    },
+    {
+      "x": 261,
+      "z": -124,
+      "below": "minecraft:end_stone",
+      "surface": "minecraft:moss_block",
+      "above": "minecraft:air",
+      "top": "minecraft:air"
+    }
+  ],
+  "raw_sha": "cc24e5fa3982d07e75f238bf3ac1104da8a5795f5065ae4a93ed9873c19057b4",
+  "receipt_sha": "93779420ca72a5b8bb134869c56ee234584b3a1aca62addbca949ec5799807ba",
+  "water_state": {
+    "Properties": {
+      "level": "0"
+    },
+    "Name": "minecraft:water"
+  },
+  "actor_death_log": "[10:44:08] [Server thread/INFO] [minecraft/MinecraftServer]: Deer302QA was slain by Rift Hound",
+  "rechecked_mother_tree": [
+    33,
+    "4adf0bf7c68d14c1b54c02f4f4b162139e0a802f597af68a2aa0ce66e81d3283"
+  ]
+}

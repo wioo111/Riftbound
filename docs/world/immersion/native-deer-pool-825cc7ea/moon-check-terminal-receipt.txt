@@ -1,0 +1,6 @@
+Actual terminal session 51903, exit 0; captured output transcribed verbatim. Exact production SHA256 a4ddaa1fce6d14e312987b7dc918bf2c952b7ee58cf22a4e1a9de374951faf53. JAVA_HOME QA Java17.
+Picked up JAVA_TOOL_OPTIONS: -Xmx384m -XX:ActiveProcessorCount=1
+Picked up JAVA_TOOL_OPTIONS: -Xmx384m -XX:ActiveProcessorCount=1
+PASS Moon anatomy: 201 assertions, all six break orders and orphan grace
+PASS production Moon classes and exact resource bytes
+PASS 20 Moon resources: anatomy art/UVs, animation timing, loot, crafting, localization and regeneration
