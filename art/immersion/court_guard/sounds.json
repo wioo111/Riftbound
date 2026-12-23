@@ -1,0 +1,38 @@
+{
+  "court_guard.armor_rise": {
+    "subtitle": "subtitles.riftstrata.court_guard.armor_rise",
+    "sounds": [
+      "riftstrata:entity/court_guard/armor_rise"
+    ]
+  },
+  "court_guard.shield_set": {
+    "subtitle": "subtitles.riftstrata.court_guard.shield_set",
+    "sounds": [
+      "riftstrata:entity/court_guard/shield_set"
+    ]
+  },
+  "court_guard.step": {
+    "subtitle": "subtitles.riftstrata.court_guard.step",
+    "sounds": [
+      "riftstrata:entity/court_guard/step"
+    ]
+  },
+  "court_guard.strike": {
+    "subtitle": "subtitles.riftstrata.court_guard.strike",
+    "sounds": [
+      "riftstrata:entity/court_guard/strike"
+    ]
+  },
+  "court_guard.hurt": {
+    "subtitle": "subtitles.riftstrata.court_guard.hurt",
+    "sounds": [
+      "riftstrata:entity/court_guard/hurt"
+    ]
+  },
+  "court_guard.death": {
+    "subtitle": "subtitles.riftstrata.court_guard.death",
+    "sounds": [
+      "riftstrata:entity/court_guard/death"
+    ]
+  }
+}
