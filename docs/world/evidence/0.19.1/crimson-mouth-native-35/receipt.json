@@ -1,0 +1,34 @@
+{
+  "a": "a8959cc7185472396d597cf822f355a20c62c6a9300314cdb62ac28a08653b92",
+  "b": "4c915771b22febfd9cce514f9e4bc3f5feb450c487e38895aba3e424b98ac0af",
+  "modified": [
+    "data/riftstrata/worldgen/structure/crimson_nest.json",
+    "dev/riftstrata/Riftstrata.class"
+  ],
+  "added": [
+    "data/riftstrata/structures/world/corruption/mouth_1.nbt",
+    "data/riftstrata/structures/world/corruption/mouth_2.nbt",
+    "data/riftstrata/structures/world/corruption/mouth_3.nbt",
+    "data/riftstrata/structures/world/corruption/mouth_4.nbt",
+    "data/riftstrata/structures/world/corruption/mouth_5.nbt",
+    "data/riftstrata/structures/world/corruption/mouth_6.nbt",
+    "data/riftstrata/structures/world/corruption/mouth_7.nbt",
+    "data/riftstrata/structures/world/corruption/mouth_8.nbt",
+    "dev/riftstrata/world/CrimsonNestStructure.class"
+  ],
+  "changed_entry_sha256": {
+    "dev/riftstrata/Riftstrata.class": "3c38132378d24f7e2100d51d1919cde9964010428a52f27996ca149844d17732",
+    "dev/riftstrata/world/CrimsonNestStructure.class": "65249ff1e932a4f663c6c1c48087b048c83f21e898fb396a7fc4ad7fdad249aa",
+    "data/riftstrata/worldgen/structure/crimson_nest.json": "751e6e1c7420dc1b3107564445f11505df9367e3827e93591bc4b3e57e2e2aac",
+    "data/riftstrata/structures/world/corruption/mouth_1.nbt": "6b045d361da2f5ec45d40f292458c9e4a9c81a8edd60c2d2070f2b518ccacb41",
+    "data/riftstrata/structures/world/corruption/mouth_2.nbt": "38254c30ff06de6e3cdae118775864381d63b85ee89ad7e4998f17b7c334109b",
+    "data/riftstrata/structures/world/corruption/mouth_3.nbt": "eae50006483f50b587aaccc469f2bebc37d291f82a6b07fbcc1f019733ef37e8",
+    "data/riftstrata/structures/world/corruption/mouth_4.nbt": "713cd2cfa9e1a594d53f6116d668312ed58d5e22ead34d44a2d523bce11c2a49",
+    "data/riftstrata/structures/world/corruption/mouth_5.nbt": "785a2436b0482848135132306638362f2ed0e3aeec8aceedb0aaa6d4469d024b",
+    "data/riftstrata/structures/world/corruption/mouth_6.nbt": "347e486dcc96e42965bc86ab0127bb677e2065176b738e7e37aec89dda57a715",
+    "data/riftstrata/structures/world/corruption/mouth_7.nbt": "c90be96361363ea6328ba1259ca4cc7a1f80f65e780aaabb52a7df231b341eb5",
+    "data/riftstrata/structures/world/corruption/mouth_8.nbt": "e625ecb4f119f604c03e3a5458a25d4a4d06f7ae013776593e037ea9efd043df"
+  },
+  "b_bytes": 7310442,
+  "no_qa_classes": true
+}

@@ -1,0 +1,259 @@
+--- a/src/main/java/dev/riftstrata/Riftstrata.java
++++ b/src/main/java/dev/riftstrata/Riftstrata.java
+@@ -160,6 +160,7 @@
+         dev.riftstrata.world.dungeon.SunkenPalaceStructure.register(bus);
+         dev.riftstrata.world.dungeon.CaveMineStructure.register(bus);
+         dev.riftstrata.world.dungeon.ShallowPrisonStructure.register(bus);
++        dev.riftstrata.world.CrimsonNestStructure.register(bus);
+         dev.riftstrata.world.dungeon.SurfaceCorruptAltarStructure.register(bus);
+         dev.riftstrata.world.dungeon.ShallowLibraryStructure.register(bus);
+         dev.riftstrata.world.facilities.CoastalLighthouseStructure.register(bus);
+--- a/src/main/resources/data/riftstrata/worldgen/structure/crimson_nest.json
++++ b/src/main/resources/data/riftstrata/worldgen/structure/crimson_nest.json
+@@ -1,15 +1,9 @@
+ {
+-  "type": "minecraft:jigsaw",
++  "type": "riftstrata:crimson_nest",
+   "biomes": "#riftstrata:has_structure/crimson_nest",
+   "step": "surface_structures",
+   "terrain_adaptation": "none",
+   "spawn_overrides": {},
+   "start_pool": "riftstrata:world/corruption/nest",
+-  "size": 1,
+-  "start_height": {
+-    "absolute": -110
+-  },
+-  "project_start_to_heightmap": "WORLD_SURFACE_WG",
+-  "max_distance_from_center": 48,
+-  "use_expansion_hack": false
++  "start_y_offset": -110
+ }
+--- /dev/null
++++ b/src/main/java/dev/riftstrata/world/CrimsonNestStructure.java
+@@ -0,0 +1,137 @@
++package dev.riftstrata.world;
++
++import com.mojang.datafixers.util.Either;
++import com.mojang.serialization.Codec;
++import com.mojang.serialization.codecs.RecordCodecBuilder;
++import dev.riftstrata.Riftstrata;
++import java.util.Optional;
++import net.minecraft.core.BlockPos;
++import net.minecraft.core.Holder;
++import net.minecraft.core.registries.Registries;
++import net.minecraft.nbt.CompoundTag;
++import net.minecraft.nbt.NbtOps;
++import net.minecraft.resources.RegistryOps;
++import net.minecraft.resources.ResourceLocation;
++import net.minecraft.world.level.NoiseColumn;
++import net.minecraft.world.level.block.Blocks;
++import net.minecraft.world.level.block.Rotation;
++import net.minecraft.world.level.block.state.BlockState;
++import net.minecraft.world.level.levelgen.Heightmap;
++import net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator;
++import net.minecraft.world.level.levelgen.structure.PoolElementStructurePiece;
++import net.minecraft.world.level.levelgen.structure.Structure;
++import net.minecraft.world.level.levelgen.structure.StructureType;
++import net.minecraft.world.level.levelgen.structure.pools.JigsawPlacement;
++import net.minecraft.world.level.levelgen.structure.pools.SinglePoolElement;
++import net.minecraft.world.level.levelgen.structure.pools.StructureTemplatePool;
++import net.minecraftforge.eventbus.api.IEventBus;
++import net.minecraftforge.registries.DeferredRegister;
++import net.minecraftforge.registries.RegistryObject;
++
++/** Extend a buried authored ladder by at most eight blocks to a dry natural apron.
++ * Existing starts still reference their old vanilla pieces and never execute this planner. */
++public final class CrimsonNestStructure extends Structure {
++    private static final int FIRST_JOIN=111, MAX_RISE=8;
++    private static final String PATH="world/corruption/";
++    private static final String PRESERVE="riftstrata:"+PATH+"preserve";
++    private static final Codec<CrimsonNestStructure> CODEC=RecordCodecBuilder.create(i->i.group(
++        settingsCodec(i),StructureTemplatePool.CODEC.fieldOf("start_pool").forGetter(x->x.pool),
++        Codec.intRange(-110,-110).fieldOf("start_y_offset").forGetter(x->x.startY)
++    ).apply(i,CrimsonNestStructure::new));
++    private static final DeferredRegister<StructureType<?>> TYPES=
++        DeferredRegister.create(Registries.STRUCTURE_TYPE,Riftstrata.ID);
++    private static final RegistryObject<StructureType<CrimsonNestStructure>> TYPE=
++        TYPES.register("crimson_nest",()->()->CODEC);
++    private final Holder<StructureTemplatePool> pool;
++    private final int startY;
++    private CrimsonNestStructure(StructureSettings s,Holder<StructureTemplatePool> p,int y){super(s);pool=p;startY=y;}
++    public static void register(IEventBus bus){TYPES.register(bus);}
++    @Override public StructureType<?> type(){return TYPE.get();}
++
++    @Override protected Optional<GenerationStub> findGenerationPoint(GenerationContext c) {
++        // Match stock JigsawStructure's minimum-corner datum, height, RNG and pool.
++        var layout=JigsawPlacement.addPieces(c,pool,Optional.empty(),1,
++            new BlockPos(c.chunkPos().getMinBlockX(),startY,c.chunkPos().getMinBlockZ()),false,
++            Optional.of(Heightmap.Types.WORLD_SURFACE_WG),48);
++        if(layout.isEmpty() || !(c.chunkGenerator() instanceof NoiseBasedChunkGenerator gen))return layout;
++        var stub=layout.get();
++        var builder=stub.getPiecesBuilder();
++        var pieces=builder.build().pieces();
++        var result=new GenerationStub(stub.position(),Either.right(builder));
++        if(pieces.size()!=1 || !(pieces.get(0) instanceof PoolElementStructurePiece root)
++            ||root.getElement().getClass()!=SinglePoolElement.class)return Optional.of(result);
++        var ops=RegistryOps.create(NbtOps.INSTANCE,c.registryAccess());
++        var encoding=SinglePoolElement.CODEC.encodeStart(ops,(SinglePoolElement)root.getElement()).result();
++        if(encoding.isEmpty()||!(encoding.get() instanceof CompoundTag row)
++            || !PRESERVE.equals(row.getString("processors"))
++            || !"rigid".equals(row.getString("projection")))return Optional.of(result);
++        String id=row.getString("location");
++        if(!id.equals("riftstrata:"+PATH+"nest_deep_0")&&!id.equals("riftstrata:"+PATH+"nest_deep_1"))
++            return Optional.of(result);
++        for(int[] shaft:new int[][]{{14,4,1},{20,25,-1}}){
++            int x=shaft[0],z=shaft[1],dir=shaft[2];
++            int rise=plan(c,gen,root,x,z,dir);
++            if(rise==0)continue;
++            var location=new ResourceLocation(Riftstrata.ID,PATH+"mouth_"+rise);
++            if(c.structureTemplateManager().get(location).isEmpty())continue;
++            var tag=new CompoundTag();
++            tag.putString("location",location.toString());
++            tag.putString("processors",PRESERVE);
++            tag.putString("projection","rigid");
++            var element=SinglePoolElement.CODEC.parse(ops,tag).result();
++            if(element.isEmpty())continue;
++            var origin=at(root,x-dir,FIRST_JOIN,z-dir);
++            var rotation=dir==1?root.getRotation():root.getRotation().getRotated(Rotation.CLOCKWISE_180);
++            var box=element.get().getBoundingBox(c.structureTemplateManager(),origin,rotation);
++            if(box.getXSpan()!=3||box.getZSpan()!=3||box.getYSpan()!=rise+3
++                || (box.minX()>>4)!=(box.maxX()>>4) || (box.minZ()>>4)!=(box.maxZ()>>4))continue;
++            builder.addPiece(new PoolElementStructurePiece(c.structureTemplateManager(),element.get(),
++                origin,element.get().getGroundLevelDelta(),rotation,box));
++        }
++        return Optional.of(result);
++    }
++    private static int plan(GenerationContext c,NoiseBasedChunkGenerator gen,
++                            PoolElementStructurePiece root,int x,int z,int dir){
++        var apron=at(root,x,FIRST_JOIN,z+2*dir);
++        int grade=gen.getBaseHeight(apron.getX(),apron.getZ(),Heightmap.Types.WORLD_SURFACE_WG,
++            c.heightAccessor(),c.randomState())-1;
++        int join=apron.getY();
++        int rise=grade-join+1; // standing top = grade+1
++        if(rise<1||rise>MAX_RISE||grade+4>=c.heightAccessor().getMaxBuildHeight())return 0;
++        var entrance=col(c,gen,at(root,x,FIRST_JOIN,z));
++        if(!cuttable(entrance.getBlock(join)))return 0;
++        boolean buried=false;
++        for(int y=join;y<=grade;y++)buried|=ground(entrance.getBlock(y));
++        if(!buried)return 0;
++        for(int along=2;along<=3;along++){
++            var sample=at(root,x,FIRST_JOIN,z+along*dir);
++            int step=gen.getBaseHeight(sample.getX(),sample.getZ(),Heightmap.Types.WORLD_SURFACE_WG,
++                c.heightAccessor(),c.randomState())-1;
++            if(Math.abs(step-grade)>1)return 0;
++            var bank=col(c,gen,sample);
++            if(!ground(bank.getBlock(step)))return 0;
++            for(int y=step+1;y<=Math.max(step,grade)+3;y++)if(!bank.getBlock(y).isAir())return 0;
++        }
++        for(int dx=-1;dx<=1;dx++)for(int dz=-1;dz<=1;dz++){
++            var column=col(c,gen,at(root,x+dx,FIRST_JOIN,z+dz));
++            for(int y=join;y<=grade+2;y++)if(!cuttable(column.getBlock(y)))return 0;
++            if(!column.getBlock(grade+2).isAir()||!column.getBlock(grade+3).isAir())return 0;
++        }
++        return rise;
++    }
++    private static boolean cuttable(BlockState s){return s.isAir()||ground(s);}
++    private static boolean ground(BlockState s){
++        return s.getFluidState().isEmpty()&&(s.is(Blocks.STONE)||s.is(Blocks.DEEPSLATE)||
++            s.is(Blocks.ANDESITE)||s.is(Blocks.DIORITE)||s.is(Blocks.GRANITE)||s.is(Blocks.TUFF)||
++            s.is(Blocks.DIRT)||s.is(Blocks.GRASS_BLOCK)||s.is(Blocks.COARSE_DIRT)||
++            s.is(Blocks.TERRACOTTA)||s.is(Blocks.RED_TERRACOTTA)||s.is(Blocks.ORANGE_TERRACOTTA)||
++            s.is(Blocks.YELLOW_TERRACOTTA)||s.is(Blocks.WHITE_TERRACOTTA)||s.is(Blocks.BROWN_TERRACOTTA)||
++            s.is(Blocks.LIGHT_GRAY_TERRACOTTA));
++    }
++    private static NoiseColumn col(GenerationContext c,NoiseBasedChunkGenerator gen,BlockPos p){
++        return gen.getBaseColumn(p.getX(),p.getZ(),c.heightAccessor(),c.randomState());
++    }
++    private static BlockPos at(PoolElementStructurePiece root,int x,int y,int z){
++        return new BlockPos(x,y,z).rotate(root.getRotation()).offset(root.getPosition());
++    }
++}
+--- a/tools/generate_corruption.py
++++ b/tools/generate_corruption.py
+@@ -298,7 +298,43 @@
+         p.write_bytes(fn(i).encode())
+ 
+ 
++def crimson_mouth(n):
++    assert 1 <= n <= 8
++    b=Layout((3,n+3,3))
++    for y in range(n+2):
++        for x in range(3):
++            for z in range(3):
++                if (x,z)==(1,0):
++                    b.set(x,y,z,'red_terracotta')
++                elif (x,z)==(1,1):
++                    b.set(x,y,z,'ladder',{'facing':'south','waterlogged':'false'})
++                elif (x,z)==(1,2):
++                    b.set(x,y,z,'red_sandstone' if y==n-1 else 'air')
++                elif x in (0,2):
++                    b.set(x,y,z,'red_mushroom_block' if y==n+1 and z==0 else 'red_terracotta')
++    for x in range(3):
++        for z in (0,1):
++            b.set(x,n+2,z,'red_mushroom_block')
++    for x,y,z in ((1,n,2),(1,n+1,2)):
++        assert b.blocks[x,y,z][0]=='minecraft:air'
++    assert b.blocks[1,n-1,2][0]=='minecraft:red_sandstone'
++    assert b.blocks[1,n+2,1][0]=='minecraft:red_mushroom_block'
++    assert (1,n+2,2) not in b.blocks
++    assert len(b.blocks)==(n+2)*9+6
++    return b
++
++
+ def emit_crimson_deep():
++    p = DATA / "worldgen/structure/crimson_nest.json"
++    obj = json.loads(p.read_bytes())
++    obj["type"] = "riftstrata:crimson_nest"
++    obj["start_y_offset"] = obj.pop("start_height")["absolute"]
++    for key in ("size", "project_start_to_heightmap", "max_distance_from_center", "use_expansion_hack"):
++        del obj[key]
++    json_file(p, obj)
++    for rise in range(1, 9):
++        mouth = DATA / "structures/world/corruption" / f"mouth_{rise}.nbt"
++        mouth.write_bytes(crimson_mouth(rise).encode())
+     pool = DATA / "worldgen/template_pool/world/corruption/nest.json"
+     obj = json.loads(pool.read_bytes())
+     for entry in obj["elements"]:
+--- a/tools/check_corruption.py
++++ b/tools/check_corruption.py
+@@ -7,7 +7,7 @@
+ import tempfile
+ from pathlib import Path
+ from crafts_stonework_veins import STONES, overlay
+-from generate_corruption import ASSETS, DATA, CULT, CRIMSON, NEST_DEPTH, corruption, crimson, crimson_deep
++from generate_corruption import ASSETS, DATA, CULT, CRIMSON, NEST_DEPTH, corruption, crimson, crimson_deep, crimson_mouth
+ 
+ AIR = {"minecraft:air", "minecraft:ladder", "minecraft:redstone_torch",
+        "minecraft:soul_lantern", "minecraft:stone_pressure_plate", "minecraft:cobweb"}
+@@ -107,11 +107,14 @@
+     for name,pool,factory,placement,starts,destinations in spec:
+         s = read(DATA / "worldgen/structure" / (name+".json"))
+         ss = read(DATA / "worldgen/structure_set" / (name+".json"))
+-        assert s["biomes"] == "#riftstrata:has_structure/"+name and s["type"] == "minecraft:jigsaw"
++        assert s["biomes"] == "#riftstrata:has_structure/"+name
++        assert s["type"] == ("minecraft:jigsaw" if pool == "rift" else "riftstrata:crimson_nest")
+         assert ss["structures"] == [{"structure":"riftstrata:"+name,"weight":1}]
+         p=ss["placement"]
+         assert tuple(p[k] for k in ("salt","spacing","separation")) == placement
+-        assert p["type"] == "minecraft:random_spread" and s["project_start_to_heightmap"] == "WORLD_SURFACE_WG"
++        assert p["type"] == "minecraft:random_spread"
++        if pool == "rift":
++            assert s["project_start_to_heightmap"] == "WORLD_SURFACE_WG"
+         assert read(DATA / "tags/worldgen/biome/has_structure" / (name+".json"))["values"]
+         rules=read(DATA / "worldgen/processor_list/world/corruption/preserve.json")["processors"]
+         assert rules==[{"processor_type":"minecraft:protected_blocks","value":"#riftstrata:corruption_preserve"}]
+@@ -139,11 +142,13 @@
+                     pool, variant, start, len(reach), [p for p in (*destinations,*starts) if not near(reach,p)])
+             print(pool, variant, len(g.blocks), "template blocks, both exits reach the main route")
+     check_deep_nests()
++    for rise in range(1,9):
++        check_authored_template(DATA/"structures/world/corruption"/f"mouth_{rise}.nbt", crimson_mouth(rise))
+     print("PASS local templates, bounds, natural placement input and ladder/room connectivity; no live generation run")
+ 
+ 
+ def check_deep_nests():
+-    layer = read(DATA/"worldgen/structure/crimson_nest.json")["start_height"]["absolute"]
++    layer = read(DATA/"worldgen/structure/crimson_nest.json")["start_y_offset"]
+     assert layer == -22-NEST_DEPTH
+     assert layer+6+139 <= 35
+     for variant in range(2):

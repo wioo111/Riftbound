@@ -1,0 +1,38 @@
+{
+  "arm": "B",
+  "jar": "4c915771b22febfd9cce514f9e4bc3f5feb450c487e38895aba3e424b98ac0af",
+  "seed": -50119,
+  "root": [
+    -14,
+    -31
+  ],
+  "settings": {
+    "server-ip": "127.0.0.1",
+    "server-port": "25943",
+    "online-mode": "true",
+    "enable-rcon": "false",
+    "enable-query": "false",
+    "level-name": "CrimsonMouth35Synthetic",
+    "level-seed": "-50119",
+    "difficulty": "normal",
+    "view-distance": "3",
+    "simulation-distance": "3"
+  },
+  "fresh": true,
+  "sidecars": [],
+  "ready": true,
+  "added": false,
+  "removed": false,
+  "query_clear": false,
+  "exit": 0,
+  "eof": true,
+  "forced": false,
+  "four_saves": [
+    "minecraft:overworld",
+    "minecraft:the_end",
+    "minecraft:the_nether",
+    "riftstrata:far_rift"
+  ],
+  "raw_sha": "78967d7856abca6da00446d93ca6a52a6e93be9e1d890176fd299844880dd5b0",
+  "elapsed": 194.26927647999764
+}

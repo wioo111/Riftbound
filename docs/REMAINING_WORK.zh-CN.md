@@ -62,7 +62,7 @@
 | [#18](https://github.com/wioo111/Riftstrata/issues/18) | World Super｜三个区域并行开发、成长与装备减负、统一生存验收 | 跨三区无攻略。 |
 | [#33](https://github.com/wioo111/Riftstrata/issues/33) | D｜深海海沟、沉没城市与可往返潜水路线 | 已真通过普通铁装无药完整海沟往返、冷续同玩家用旧奖修潮涌（生效260刻、再游310格满血返海面），底部遗迹/双巨藻天然生成、强化热液支路亦通过。[回访](world/evidence/0.19.1/abyss-conduit-revisit/)；继承#21仍缺实际破损气室迷路撤离、跨边界长时水更新、真实新旧接缝/随机种子与客户端水下能见度和游泳帧时。 |
 | [#34](https://github.com/wioo111/Riftstrata/issues/34) | A｜十 Boss 生存引导、成长与装备平衡 | 19场缺失基准已真实补齐（历史总180组合键；新19为0.19.1，15死4超时）；仍须新角色无指令自然首杀、奖励使用和路线。 |
-| [#35](https://github.com/wioo111/Riftstrata/issues/35) | B｜腐化与猩红双群系、地下路线与旧档兼容 | 双群系实际两Boss进出重登；旧#20的独立自然群系完整区别、自然破封与猩红支巢探索压力。 |
+| [#35](https://github.com/wioo111/Riftstrata/issues/35) | B｜腐化与猩红双群系、地下路线与旧档兼容 | 双群系真实旧seed948123进出重登曾通过；发现猩红另两种子井口覆土。最小生产候选在−50119产生真新增短梯，普通剑盾奶生存147点下井、真召唤再原路返岸；旧已生成巢现场加载与4FULL完整状态不变。候选尚未合入，12001及更多边界仍待；[完整真实源/负例/兼容证据](world/evidence/0.19.1/crimson-mouth-native-35/README.zh-CN.md)。 |
 | [#36](https://github.com/wioo111/Riftstrata/issues/36) | C｜远古驿站、可修复矿车线与地下遗址 | 无提示连续铁路路线性能；旧#19原版声控机关多解、档案室及大王都、双向线路和重启。 |
 | [#49](https://github.com/wioo111/Riftstrata/issues/49) | v0.16.0 A｜地下生态 · 腐化与猩红四种普通生物 | 地下、海洋、遗迹相关生物的三种子行为及全路线，按原文逐条验收。 |
 | [#50](https://github.com/wioo111/Riftstrata/issues/50) | v0.16.0 B｜深海生态 · 发光水母、潜鲨与沉船寄居蟹 | 地下、海洋、遗迹相关生物的三种子行为及全路线，按原文逐条验收。 |

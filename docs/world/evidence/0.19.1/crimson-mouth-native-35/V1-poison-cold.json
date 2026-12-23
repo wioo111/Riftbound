@@ -1,0 +1,67 @@
+{
+  "player_sha": "b4af0df9254a879f655b0dc20ef4525756d80e02b66acd25b28d0d74cd02b6bd",
+  "Forced": [],
+  "Pos": [
+    -207.5,
+    56.0,
+    -472.5
+  ],
+  "Health": 19.1200008392334,
+  "ActiveEffects": [
+    {
+      "forge:id": "minecraft:poison",
+      "Ambient": 0,
+      "CurativeItems": [
+        {
+          "id": "minecraft:milk_bucket",
+          "Count": 1
+        }
+      ],
+      "ShowIcon": 1,
+      "ShowParticles": 1,
+      "Duration": 139,
+      "Id": 19,
+      "Amplifier": 0
+    }
+  ],
+  "OnGround": 1,
+  "Inventory": [
+    {
+      "Slot": 0,
+      "id": "riftstrata:bloody_spine",
+      "Count": 2
+    },
+    {
+      "Slot": 100,
+      "id": "minecraft:iron_boots",
+      "Count": 1,
+      "tag": {
+        "Damage": 1
+      }
+    },
+    {
+      "Slot": 101,
+      "id": "minecraft:iron_leggings",
+      "Count": 1,
+      "tag": {
+        "Damage": 1
+      }
+    },
+    {
+      "Slot": 102,
+      "id": "minecraft:iron_chestplate",
+      "Count": 1,
+      "tag": {
+        "Damage": 1
+      }
+    },
+    {
+      "Slot": 103,
+      "id": "minecraft:iron_helmet",
+      "Count": 1,
+      "tag": {
+        "Damage": 1
+      }
+    }
+  ]
+}

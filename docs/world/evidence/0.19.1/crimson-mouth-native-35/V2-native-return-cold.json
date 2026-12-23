@@ -1,0 +1,27 @@
+{
+  "raw": "09be658357d4da707a4c6500a0739199a123ffa89ce95bfd8ce8075119eafe9f",
+  "observer": "a22fc6f2c218850f78da543ed138710c6215394efebb449a57ec8149d717b9dc",
+  "player_sha": "bb09117554df0f8b075e684e941f0423b59dd533f44cd2d29f4c571a1eec9b37",
+  "position": [
+    -203.5,
+    79.0,
+    -472.5
+  ],
+  "onGround": 1,
+  "remaining_spines": 1,
+  "bucket": "minecraft:bucket",
+  "meal": 3,
+  "health": 10.486663818359375,
+  "status_effects": [],
+  "forced": [],
+  "start_and_pieces_unchanged": true,
+  "saved_boss": [],
+  "other_brain_rows": [],
+  "saves": [
+    "minecraft:overworld",
+    "minecraft:the_end",
+    "minecraft:the_nether",
+    "riftstrata:far_rift"
+  ],
+  "original_unchanged": true
+}
