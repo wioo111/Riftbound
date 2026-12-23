@@ -1,0 +1,28 @@
+{
+  "donor": "/workspace/scratch/8b668d397669/qa-facility-rest66/run-observatory/FacilityRest66Synthetic",
+  "files": 47,
+  "difference": [
+    "level.dat"
+  ],
+  "old": "aba1ccb098288c6441658118733bd2d5952a9457d78bbadf338d72063e24452f",
+  "new": "d8e455bf838c30e533bc5f825ec109bdae958714a280ba9bea0db1753ee1ea3e",
+  "initial": {
+    "pos": [
+      962.5,
+      76,
+      -1857.5
+    ],
+    "yaw_pitch": [
+      0,
+      -23.749494492866763
+    ],
+    "no_items": true,
+    "dimension": "riftstrata:far_rift"
+  },
+  "lens": [
+    962,
+    78,
+    -1856
+  ],
+  "controlled_initial_position_only": true
+}

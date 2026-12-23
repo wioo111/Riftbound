@@ -1,0 +1,65 @@
+--- a/tools/contextual_copy.json
++++ b/tools/contextual_copy.json
+@@ -1260,20 +1260,20 @@
+     "Supplies inside"
+   ],
+   "riftstrata.observatory.sky": [
+-    "主世界%s·月相%s/8｜流星%s·血月%s（非预报）",
+-    "Overworld %s · Moon %s/8 · Starfall %s · Blood Moon %s (not a forecast)"
++    "天象%s·月相%s/8·流星%s·血月%s（非预报）",
++    "Now: %s·Moon %s/8·Starfall%s·Blood%s"
+   ],
+   "riftstrata.observatory.thunder": [
+     "雷雨",
+     "Thunder"
+   ],
+   "riftstrata.observatory.fitting": [
+-    "吻合",
+-    "fit"
++    "✓",
++    "✓"
+   ],
+   "riftstrata.observatory.not_fitting": [
+-    "未合",
+-    "unfit"
++    "×",
++    "×"
+   ],
+   "riftstrata.far_rift.entered": [
+     "已到裂隙彼岸。用碎片返回；若丢了，回到这里，空主手潜行右键地面。",
+--- a/src/main/resources/assets/riftstrata/lang/zh_cn.json
++++ b/src/main/resources/assets/riftstrata/lang/zh_cn.json
+@@ -310,12 +310,12 @@
+   "entity.riftstrata.wreck_hermit": "沉船寄居蟹",
+   "entity.riftstrata.copper_sentinel": "铜制巡守者",
+   "entity.riftstrata.ruin_scavenger": "遗迹拾荒兽",
+-  "riftstrata.observatory.sky": "主世界%s·月相%s/8｜流星%s·血月%s（非预报）",
++  "riftstrata.observatory.sky": "天象%s·月相%s/8·流星%s·血月%s（非预报）",
+   "riftstrata.observatory.thunder": "雷雨",
+   "riftstrata.observatory.rain": "有雨",
+   "riftstrata.observatory.clear": "晴",
+-  "riftstrata.observatory.fitting": "吻合",
+-  "riftstrata.observatory.not_fitting": "未合",
++  "riftstrata.observatory.fitting": "✓",
++  "riftstrata.observatory.not_fitting": "×",
+   "riftstrata.court_bypass.revealed": "王庭外侧的绕行路线亮起。沿光点可以走到王庭南缘。",
+   "riftstrata.court_bypass.victory_title": "王冠坠地",
+   "riftstrata.court_bypass.victory_hint": "空手蹲下查看王庭海晶灯。若侧道可通行，光点会指路。",
+--- a/src/main/resources/assets/riftstrata/lang/en_us.json
++++ b/src/main/resources/assets/riftstrata/lang/en_us.json
+@@ -310,12 +310,12 @@
+   "entity.riftstrata.wreck_hermit": "Wreck Hermit",
+   "entity.riftstrata.copper_sentinel": "Copper Sentinel",
+   "entity.riftstrata.ruin_scavenger": "Ruin Scavenger",
+-  "riftstrata.observatory.sky": "Overworld %s · Moon %s/8 · Starfall %s · Blood Moon %s (not a forecast)",
++  "riftstrata.observatory.sky": "Now: %s·Moon %s/8·Starfall%s·Blood%s",
+   "riftstrata.observatory.thunder": "Thunder",
+   "riftstrata.observatory.rain": "Rain",
+   "riftstrata.observatory.clear": "Clear",
+-  "riftstrata.observatory.fitting": "fit",
+-  "riftstrata.observatory.not_fitting": "unfit",
++  "riftstrata.observatory.fitting": "✓",
++  "riftstrata.observatory.not_fitting": "×",
+   "riftstrata.court_bypass.revealed": "A side path lights up toward the southern edge of the court.",
+   "riftstrata.court_bypass.victory_title": "Crownfall",
+   "riftstrata.court_bypass.victory_hint": "Crouch and inspect the court lantern with an empty hand. If the side path is walkable, lights will reveal it.",

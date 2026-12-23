@@ -1260,20 +1260,20 @@
     "Supplies inside"
   ],
   "riftstrata.observatory.sky": [
-    "主世界%s·月相%s/8｜流星%s·血月%s（非预报）",
-    "Overworld %s · Moon %s/8 · Starfall %s · Blood Moon %s (not a forecast)"
+    "天象%s·月相%s/8·流星%s·血月%s（非预报）",
+    "Now: %s·Moon %s/8·Starfall%s·Blood%s"
   ],
   "riftstrata.observatory.thunder": [
     "雷雨",
     "Thunder"
   ],
   "riftstrata.observatory.fitting": [
-    "吻合",
-    "fit"
+    "✓",
+    "✓"
   ],
   "riftstrata.observatory.not_fitting": [
-    "未合",
-    "unfit"
+    "×",
+    "×"
   ],
   "riftstrata.far_rift.entered": [
     "已到裂隙彼岸。用碎片返回；若丢了，回到这里，空主手潜行右键地面。",

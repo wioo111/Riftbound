@@ -1,0 +1,32 @@
+{
+  "base": "/workspace/scratch/8b668d397669/qa-integrated-20261223/offline-d726db65-full/riftstrata-0.19.1-candidate-complete.jar",
+  "base_sha256": "d1955943804f2461ccd581ee76e70ba6b21b3ecf117b09254414c41569f514a0",
+  "candidate_sha256": "f4e0161d6b62f03e7d706b98927429ee90db4f0082511106667161d0ad0e0e94",
+  "candidate_bytes": 7286453,
+  "exact_content_entries_changed": [
+    "assets/riftstrata/lang/en_us.json",
+    "assets/riftstrata/lang/zh_cn.json"
+  ],
+  "translated_keys_changed": [
+    "riftstrata.observatory.sky",
+    "riftstrata.observatory.fitting",
+    "riftstrata.observatory.not_fitting"
+  ],
+  "locale_sha256_after_full_regeneration": {
+    "src/main/resources/assets/riftstrata/lang/zh_cn.json": "b4800ff4da97867cbb51493a1d00007ad71405649e3d866f3e07adf9633fdd1b",
+    "src/main/resources/assets/riftstrata/lang/en_us.json": "d7eeaeb5145576fa884175a457aad55f7133924ef8f668840fad4ecb8396d840"
+  },
+  "glyph_width": {
+    "zh_cn": {
+      "worst_width_logical_px": 173,
+      "worst_case": "天象雷雨·月相1/8·流星✓·血月✓（非预报）",
+      "tested_combinations": 96
+    },
+    "en_us": {
+      "worst_width_logical_px": 198,
+      "worst_case": "Now: Thunder·Moon 1/8·Starfall✓·Blood✓",
+      "tested_combinations": 96
+    }
+  },
+  "gui_started": false
+}
