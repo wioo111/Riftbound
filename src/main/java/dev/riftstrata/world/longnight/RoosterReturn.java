@@ -169,6 +169,11 @@ public final class RoosterReturn {
         if(!available(p)||PENDING.containsKey(p.getUUID())){msg(p,"busy");return;}
         var origin=bed(p.serverLevel(),e.getPos(),false);
         if(origin==null){msg(p,"unsafe");return;}
+        // Holding Use can deliver the same bed interaction more than once. Keep the already
+        // published links and their original expiry while their source and bound stack are valid.
+        var existing=MENUS.get(p.getUUID());
+        if(existing!=null && existing.origin().equals(origin)
+            && clock(p)<=existing.expires() && stillThere(p,existing))return;
         var destinations=beds(p).stream().filter(b->!b.pos().equals(origin.pos())).toList();
         if(destinations.isEmpty()){msg(p,"no_bed");return;}
         var menu=new Menu(UUID.randomUUID(),p.serverLevel(),origin,destinations,e.getHand(),e.getItemStack(),p.getInventory().selected,clock(p)+CHOOSING);
