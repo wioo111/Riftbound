@@ -1,0 +1,19 @@
+{
+  "status": "Actual baseline production defect confirmed by same-geometry vanilla control. Not full corpse death/drop behavior pass.",
+  "processExitCode": 0,
+  "nativeLogSha256": "616fb36396eade7309bf453a974809095293e33346ceda76705a82acfae2678a",
+  "candidateSha256": "a8959cc7185472396d597cf822f355a20c62c6a9300314cdb62ac28a08653b92",
+  "fixtureSha256": "4944e7c15cebaae8da558ffcd1834e39e4d4edacdf1234fcdc504ecdf1194233",
+  "dogTravel": 0.0,
+  "dogHits": 0,
+  "zombieTravel": 2.7174071678921212,
+  "zombieHits": 1,
+  "dogNativeObservedPathSamples": 13,
+  "vanillaZombieObservedPathSamples": 4,
+  "files": {
+    "native.log": "616fb36396eade7309bf453a974809095293e33346ceda76705a82acfae2678a",
+    "official-mapped-arithmetic.json": "d3bd001055b30e3f2b63b75d0fbb9c02ceba941effbc844babcd99fef6269fc9",
+    "CorpseDogObserver.java": "9ebeefaa0df04fa0ed71392d22c0d2290a1fb7c39e6476534ad2d4f360b8d0ab",
+    "run.py": "395d26de49dfeb8b48bddee5b5aa59e7a136827751dd135a06ef6e656a6f32c5"
+  }
+}
