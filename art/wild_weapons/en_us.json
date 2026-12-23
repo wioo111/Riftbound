@@ -10,7 +10,7 @@
   "item.riftstrata.funeral_bell_axe.detail": "A fully charged hit releases a 2.7-block pulse.\nPushes up to 6 foes. Cooldown: 3.5 s.",
   "item.riftstrata.pale_hunter_bow": "Pale Hunter",
   "item.riftstrata.pale_hunter_bow.hint": "Hit high to outline a foe.",
-  "item.riftstrata.pale_hunter_bow.detail": "An upper-third hit or exposed guard outlines a foe\nfor 3.25 s.",
+  "item.riftstrata.pale_hunter_bow.detail": "Hit the upper third of a common foe at least 0.9 blocks tall,\nor hit a foe with its guard down. Outlines for 3.25 s.",
   "item.riftstrata.nameless_dagger": "Nameless",
   "item.riftstrata.nameless_dagger.hint": "Strike from behind for bonus damage.",
   "item.riftstrata.nameless_dagger.detail": "Backstabs add 28% damage, up to 2 points.",
@@ -46,8 +46,8 @@
   "item.riftstrata.nameless_dagger.limit": "Shields can still block a backstab.",
   "item.riftstrata.ash_oath_sword.limit": "Only triggers at low health.",
   "item.riftstrata.silverlight_arrow.limit": "Infinity does not save these arrows.",
-  "item.riftstrata.armor_piercing_arrow.limit": "Does not bypass shields.",
-  "item.riftstrata.ringing_arrow.limit": "Each arrow rings once.",
+  "item.riftstrata.armor_piercing_arrow.limit": "Shields still block it; no extra pierce against an exposed guard.",
+  "item.riftstrata.ringing_arrow.limit": "An Infinity bow still consumes this arrow.",
   "item.riftstrata.holy_salt_bottle.limit": "Only affects exposed hostile spirits.",
   "item.riftstrata.corrosion_bottle.limit": "Only affects exposed foes with armor."
 }
