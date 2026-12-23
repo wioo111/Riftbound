@@ -64,7 +64,7 @@ def check():
                     assert all(len(point) == 3 for point in curve.values())
         final_sounds=load(ASSET/"sounds.json")
         final_locale=[load(ASSET/"lang"/f"{name}.json") for name in ("en_us","zh_cn")]
-        extra={"bell_keeper":{"ring","step"},"red_clad_ghost":{"cloth","appear"},"stele_bearer":{"drag","chain","fall"},"lampless_watchman":{"clink","failure"},"ash_feather_hunter":{"feather","draw","release"},"iron_mask_prisoner":{"drag"}}
+        extra={"bell_keeper":{"ring","step"},"red_clad_ghost":{"cloth","appear"},"stele_bearer":{"drag","chain","fall"},"lampless_watchman":{"clink","failure"},"ash_feather_hunter":{"feather","draw","release"},"iron_mask_prisoner":{"drag"},"corpse_dog":{"pant","growl","gnaw"}}
         known=set(SUBS)|extra.get(mob,set())
         assert {key.rsplit(".",1)[1] for key in final_sounds if key.startswith(f"wild.{mob}.")} == known
         for cue in known:
@@ -79,7 +79,7 @@ def check():
         loot = load(DATA / f"loot_tables/entities/{mob}.json")
         assert loot["pools"][0]["entries"][0]["name"].startswith("minecraft:")
         assert loot["pools"][0]["conditions"][0]["condition"] == "minecraft:killed_by_player"
-    assert len(hashes) == 53
+    assert len(hashes) == 56
 
     # Source is reproducible independently of the offline audio encoder version.
     files = sorted({p for mob in MODELS for p in (
@@ -98,6 +98,7 @@ def check():
         shutil.copytree(ROOT/"tools/immersion_red_ghost",scratch/"tools/immersion_red_ghost")
         shutil.copytree(ROOT/"tools/immersion_watchman",scratch/"tools/immersion_watchman")
         shutil.copyfile(ROOT/"tools/generate_ash_feather_hunter_immersion.py",scratch/"tools/generate_ash_feather_hunter_immersion.py")
+        shutil.copyfile(ROOT/"tools/generate_corpse_dog_immersion.py",scratch/"tools/generate_corpse_dog_immersion.py")
         (scratch/"tools/immersion").mkdir()
         shutil.copyfile(ROOT/"tools/immersion/stele_bearer.py",scratch/"tools/immersion/stele_bearer.py")
         for file in files:
@@ -106,7 +107,7 @@ def check():
         for file in files:
             regenerated = scratch / file.relative_to(ROOT)
             assert generation_digest(file) == generation_digest(regenerated), file.relative_to(ROOT)
-    print(f"PASS: 10 entities, {bones_count} bones, {boxes_count} UV cubes, 53 unique Vorbis clips; "
+    print(f"PASS: 10 entities, {bones_count} bones, {boxes_count} UV cubes, 56 unique Vorbis clips; "
           "43 base regenerated files match JSON bytes (newline-normalized) and decoded PNG pixels/metadata.")
 
 

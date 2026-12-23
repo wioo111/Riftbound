@@ -1465,5 +1465,23 @@
     "sounds": [
       "riftstrata:wild/corrosion_wing/drip"
     ]
+  },
+  "wild.corpse_dog.pant": {
+    "subtitle": "subtitles.riftstrata.wild.corpse_dog.pant",
+    "sounds": [
+      "riftstrata:wild/corpse_dog/pant"
+    ]
+  },
+  "wild.corpse_dog.growl": {
+    "subtitle": "subtitles.riftstrata.wild.corpse_dog.growl",
+    "sounds": [
+      "riftstrata:wild/corpse_dog/growl"
+    ]
+  },
+  "wild.corpse_dog.gnaw": {
+    "subtitle": "subtitles.riftstrata.wild.corpse_dog.gnaw",
+    "sounds": [
+      "riftstrata:wild/corpse_dog/gnaw"
+    ]
   }
 }

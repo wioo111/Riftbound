@@ -10,7 +10,7 @@ import wild_dungeon_loot as loot
 
 D = "wild_badlands/settlement"
 VILLAGES = (
-    (("bell_keeper",(7,7,9)),("ash_feather_hunter",(6,7,12)),("corpse_dog",(24,7,29))),
+    (("bell_keeper",(7,7,9)),("ash_feather_hunter",(6,7,12)),("corpse_dog",(24,7,29)),("bone_stitcher",(24,7,25))),
     (("bell_keeper",(7,7,9)),("bone_stitcher",(10,1,29)),("red_clad_ghost",(34,7,27))),
 )
 DUNGEONS = {
@@ -35,7 +35,7 @@ def insert(data, slots):
         if ids==wanted and [tuple(int.from_bytes(v,"big") for v in e["blockPos"][1]) for e in existing]==[p for _,p in slots]:
             return data
         raise ValueError(f"Refusing to overwrite existing structure entities: {ids}")
-    if t!=9 or not (1<=len(slots)<=3): raise ValueError("Invalid residents")
+    if t!=9 or not (1<=len(slots)<=4): raise ValueError("Invalid residents")
     size=tuple(int.from_bytes(v,"big") for v in root["size"][1])
     palette=[p["Name"][1] for p in root["palette"][1]]
     blocks={tuple(int.from_bytes(v,"big") for v in b["pos"][1]):palette[int.from_bytes(b["state"][1],"big")] for b in root["blocks"][1]}

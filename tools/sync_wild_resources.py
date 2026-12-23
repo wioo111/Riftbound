@@ -42,6 +42,8 @@ def wild_fragment(filename):
     overlay_species(result,load(TOOLS/"immersion_watchman"/filename),prefix=prefix)
     prefix="wild.iron_mask_prisoner." if filename=="sounds.json" else "subtitles.riftstrata.wild.iron_mask_prisoner."
     overlay_species(result,load(TOOLS/"immersion_iron_prisoner_fragments"/filename),prefix=prefix)
+    prefix="wild.corpse_dog." if filename=="sounds.json" else "subtitles.riftstrata.wild.corpse_dog."
+    overlay_species(result,load(ROOT/"art/immersion/corpse_dog"/filename),prefix=prefix)
     prefix="wild.ash_feather_hunter." if filename=="sounds.json" else "subtitles.riftstrata.wild.ash_feather_hunter."
     overlay_species(result,load(ROOT/"art/immersion/ash_feather_hunter"/filename),prefix=prefix)
     for cue,pair in {"drag":("Stone scrapes the ground","石碑拖地"),"chain":("A chain strains","锁链绷紧"),"fall":("A heavy stele falls","巨碑砸地")}.items():

@@ -123,6 +123,10 @@ public final class WildCreatureRenderers {
             }
             if (mob instanceof IronMaskPrisoner && (mob.getUUID().getLeastSignificantBits()&1L)!=0)
                 return new ResourceLocation("riftstrata","textures/entity/iron_mask_prisoner_alt.png");
+            if (mob instanceof CorpseDog) {
+                int v=Math.floorMod(mob.getUUID().hashCode(),3);
+                if(v>0)return new ResourceLocation("riftstrata","textures/entity/corpse_dog_worn"+v+".png");
+            }
             if (mob instanceof AshFeatherHunter) {
                 int v=Math.floorMod(mob.getUUID().hashCode(),3);
                 if(v>0)return new ResourceLocation("riftstrata","textures/entity/ash_feather_hunter_worn"+v+".png");

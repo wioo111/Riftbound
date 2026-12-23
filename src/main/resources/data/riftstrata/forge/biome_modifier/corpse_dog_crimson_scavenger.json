@@ -1,0 +1,12 @@
+{
+  "type": "forge:add_spawns",
+  "biomes": [
+    "riftstrata:crimson"
+  ],
+  "spawners": {
+    "type": "riftstrata:corpse_dog",
+    "weight": 1,
+    "minCount": 1,
+    "maxCount": 1
+  }
+}
