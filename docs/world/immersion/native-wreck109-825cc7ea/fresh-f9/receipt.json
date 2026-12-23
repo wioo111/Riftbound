@@ -249,5 +249,5 @@
     ]
   },
   "savedNaturalMotherTree": "4adf0bf7c68d14c1b54c02f4f4b162139e0a802f597af68a2aa0ce66e81d3283",
-  "worldRetained": "/workspace/scratch/8b668d397669/qa-wreck-pocket109/runtime-20261223-102950/Wild275Synthetic"
+  "worldRetained": "${QA_WORKSPACE}/qa-wreck-pocket109/runtime-20261223-102950/Wild275Synthetic"
 }

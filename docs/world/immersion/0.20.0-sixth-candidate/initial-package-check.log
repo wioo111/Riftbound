@@ -91,16 +91,16 @@ PASS ten entrance skeletons, server durations and sound IDs
 PASS ray skeleton, UV, phase skins, glow masks, actions, sound bindings, recipe, loot, advancement
 PASS Eye skeleton, UV, animation targets, three skins and masks, loot and advancement
 PASS Eater models, plates, joints, animations, UV, glow, localization and survival data
-PASS production archive /workspace/scratch/8b668d397669/immersion-spec-20261224/qa-f9eb2816/PRIVATE-IMMERSION-f9eb2816-complete.jar
+PASS production archive ${QA_WORKSPACE}/immersion-spec-20261224/qa-f9eb2816/PRIVATE-IMMERSION-f9eb2816-complete.jar
 ==== check_progression.py exact jar
 PASS progression recipes, unlocks, loot, biome wiring, and production archive
 ==== check_wayfarer_journal.py exact jar
 Wayfarer Journal: 54 translations, 13 icons, four linked rows, legacy IDs and silent rewards verified (resources).
 ==== check_moon.py exact jar
 Traceback (most recent call last):
-  File "/workspace/scratch/8b668d397669/immersion-worktrees/integration/tools/check_moon.py", line 110, in <module>
+  File "${QA_WORKSPACE}/immersion-worktrees/integration/tools/check_moon.py", line 110, in <module>
     geometry_logic()
-  File "/workspace/scratch/8b668d397669/immersion-worktrees/integration/tools/check_moon.py", line 96, in geometry_logic
+  File "${QA_WORKSPACE}/immersion-worktrees/integration/tools/check_moon.py", line 96, in geometry_logic
     subprocess.run([javac,"--release","17","-d",tmp,str(moon/"MoonAnatomy.java"),str(fixture)],check=True)
   File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 548, in run
     with Popen(*popenargs, **kwargs) as process:

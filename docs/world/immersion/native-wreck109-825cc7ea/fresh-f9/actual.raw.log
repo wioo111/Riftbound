@@ -1,16 +1,16 @@
 2026-12-23 10:29:58,140 main WARN Advanced terminal features are not available in this environment
 [10:29:58] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeserver, --fml.forgeVersion, 47.3.0, --fml.mcVersion, 1.20.1, --fml.forgeGroup, net.minecraftforge, --fml.mcpVersion, 20230612.114412, nogui]
 [10:29:58] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher 10.0.9+10.0.9+main.dcd20f30 starting: java version 17.0.21.1 by Eclipse Adoptium; OS Linux arch amd64 version 6.18.64
-[10:29:58] [main/WARN] [ne.mi.fm.lo.FMLConfig/CORE]: Configuration file /workspace/scratch/8b668d397669/qa-wreck-pocket109/runtime-20261223-102950/config/fml.toml is not correct. Correcting
+[10:29:58] [main/WARN] [ne.mi.fm.lo.FMLConfig/CORE]: Configuration file ${QA_WORKSPACE}/qa-wreck-pocket109/runtime-20261223-102950/config/fml.toml is not correct. Correcting
 [10:29:58] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowSkipGLVersions] was corrected from null to []
 [10:29:58] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowSquir] was corrected from null to false
 [10:29:58] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowShowCPU] was corrected from null to false
 [10:29:58] [main/INFO] [ne.mi.fm.lo.ImmediateWindowHandler/]: ImmediateWindowProvider not loading because launch target is forgeserver
-[10:29:58] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.5 Source=union:/workspace/scratch/8b668d397669/qa-wreck-pocket109/runtime-20261223-102950/libraries/org/spongepowered/mixin/0.8.5/mixin-0.8.5.jar%2365!/ Service=ModLauncher Env=SERVER
-[10:29:58] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /workspace/scratch/8b668d397669/qa-wreck-pocket109/runtime-20261223-102950/libraries/net/minecraftforge/fmlcore/1.20.1-47.3.0/fmlcore-1.20.1-47.3.0.jar is missing mods.toml file
-[10:29:58] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /workspace/scratch/8b668d397669/qa-wreck-pocket109/runtime-20261223-102950/libraries/net/minecraftforge/javafmllanguage/1.20.1-47.3.0/javafmllanguage-1.20.1-47.3.0.jar is missing mods.toml file
-[10:29:58] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /workspace/scratch/8b668d397669/qa-wreck-pocket109/runtime-20261223-102950/libraries/net/minecraftforge/lowcodelanguage/1.20.1-47.3.0/lowcodelanguage-1.20.1-47.3.0.jar is missing mods.toml file
-[10:29:58] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /workspace/scratch/8b668d397669/qa-wreck-pocket109/runtime-20261223-102950/libraries/net/minecraftforge/mclanguage/1.20.1-47.3.0/mclanguage-1.20.1-47.3.0.jar is missing mods.toml file
+[10:29:58] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.5 Source=union:${QA_WORKSPACE}/qa-wreck-pocket109/runtime-20261223-102950/libraries/org/spongepowered/mixin/0.8.5/mixin-0.8.5.jar%2365!/ Service=ModLauncher Env=SERVER
+[10:29:58] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file ${QA_WORKSPACE}/qa-wreck-pocket109/runtime-20261223-102950/libraries/net/minecraftforge/fmlcore/1.20.1-47.3.0/fmlcore-1.20.1-47.3.0.jar is missing mods.toml file
+[10:29:58] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file ${QA_WORKSPACE}/qa-wreck-pocket109/runtime-20261223-102950/libraries/net/minecraftforge/javafmllanguage/1.20.1-47.3.0/javafmllanguage-1.20.1-47.3.0.jar is missing mods.toml file
+[10:29:58] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file ${QA_WORKSPACE}/qa-wreck-pocket109/runtime-20261223-102950/libraries/net/minecraftforge/lowcodelanguage/1.20.1-47.3.0/lowcodelanguage-1.20.1-47.3.0.jar is missing mods.toml file
+[10:29:58] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file ${QA_WORKSPACE}/qa-wreck-pocket109/runtime-20261223-102950/libraries/net/minecraftforge/mclanguage/1.20.1-47.3.0/mclanguage-1.20.1-47.3.0.jar is missing mods.toml file
 [10:29:59] [main/INFO] [ne.mi.fm.lo.mo.JarInJarDependencyLocator/]: Found 2 dependencies adding them to mods collection
 [10:30:00] [main/INFO] [mixin/]: Compatibility level set to JAVA_17
 [10:30:00] [main/INFO] [cp.mo.mo.LaunchServiceHandler/MODLAUNCHER]: Launching target 'forgeserver' with arguments [nogui]
@@ -118,8 +118,8 @@ Caused by: java.net.UnknownHostException: api.minecraftservices.com
 	at com.mojang.authlib.HttpAuthenticationService.performGetRequest(HttpAuthenticationService.java:140) ~[authlib-4.0.43.jar%2375!/:?] {}
 	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:96) ~[authlib-4.0.43.jar%2375!/:?] {}
 	... 9 more
-[10:30:17] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/workspace/scratch/8b668d397669/qa-wreck-pocket109/runtime-20261223-102950/libraries/net/minecraft/server/1.20.1-20230612.114412/server-1.20.1-20230612.114412-srg.jar%23105!/assets/.mcassetsroot' uses unexpected schema
-[10:30:17] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/workspace/scratch/8b668d397669/qa-wreck-pocket109/runtime-20261223-102950/libraries/net/minecraft/server/1.20.1-20230612.114412/server-1.20.1-20230612.114412-srg.jar%23105!/data/.mcassetsroot' uses unexpected schema
+[10:30:17] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:${QA_WORKSPACE}/qa-wreck-pocket109/runtime-20261223-102950/libraries/net/minecraft/server/1.20.1-20230612.114412/server-1.20.1-20230612.114412-srg.jar%23105!/assets/.mcassetsroot' uses unexpected schema
+[10:30:17] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:${QA_WORKSPACE}/qa-wreck-pocket109/runtime-20261223-102950/libraries/net/minecraft/server/1.20.1-20230612.114412/server-1.20.1-20230612.114412-srg.jar%23105!/data/.mcassetsroot' uses unexpected schema
 [10:30:17] [main/WARN] [minecraft/Pack]: Missing metadata in pack mod:riftwild275qa
 [10:30:17] [main/WARN] [minecraft/MinecraftServer]: Missing data pack mod:riftwild275qa
 [10:30:20] [main/INFO] [minecraft/RecipeManager]: Loaded 7 recipes

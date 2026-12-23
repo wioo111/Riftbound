@@ -1,0 +1,112 @@
+{
+  "docs/world/immersion/0.20.0-seventh-candidate/exact-package-static.log": {
+    "original_sha256": "25b0476a5fb2d3b6d7b472509d6ae41964ce99baed71044c2cfdec0e395cdb7d",
+    "archived_sha256": "145f8e76b733cd8b8b32f1b6afec21c6382daea01ff292ce47475d6105a97e6a",
+    "replacements": 1
+  },
+  "docs/world/immersion/0.20.0-sixth-candidate/initial-package-check.log": {
+    "original_sha256": "4a0b0971f6e9ef3c98cf0942d8cce4e1ac0da91c9122f5618921e1ca0665119c",
+    "archived_sha256": "b2ab5c075e2c41b5402c2741eb43becd507096779d3b16cba8655e386238ff8e",
+    "replacements": 3
+  },
+  "docs/world/immersion/35-native-client-71f81f79/client-console.log": {
+    "original_sha256": "d0377cfac1a5a39812acdd0e527d132313b79a3a4b87231af276d6df7a37c9db",
+    "archived_sha256": "d840c49370d9e0050f27c9a0092c82d9482e7932a94bd6e7cc3472ea15fb5ec0",
+    "replacements": 14
+  },
+  "docs/world/immersion/35-native-client-71f81f79/driver-session.log": {
+    "original_sha256": "87a73f6415e5f639f427360a3f3e84d7bee4f137c0b101fd67a3e18898557b1d",
+    "archived_sha256": "43261a8e84aed51427e2fdb30670358b7f6c4e35f3622b08e4c12b9fc4f2e326",
+    "replacements": 84
+  },
+  "docs/world/immersion/35-native-client-71f81f79/inputs-receipt.json": {
+    "original_sha256": "36668d715cbd0d1047e9e26df2f6ce128a1b77883fdd70760b7fb03963f0942e",
+    "archived_sha256": "d3db4460974da9d433669619f7023080c13b76ea79619215905f41a8df369691",
+    "replacements": 1
+  },
+  "docs/world/immersion/first-native-8dc19e0f/native.log": {
+    "original_sha256": "9fc312bfd9fcf7706560c161e5c192d88e44f89d5af915c90d4d1f882b2411f3",
+    "archived_sha256": "199586893e1f88faa4ee4e8d2531c6b7d7549011925703be6b0bd02229e7c97b",
+    "replacements": 8
+  },
+  "docs/world/immersion/native-deer-pool-825cc7ea/raw.log": {
+    "original_sha256": "cc24e5fa3982d07e75f238bf3ac1104da8a5795f5065ae4a93ed9873c19057b4",
+    "archived_sha256": "c93e0e574716545ce2776c322f31fb9b4bb44b52f4e67665890b8bcf8508d454",
+    "replacements": 8
+  },
+  "docs/world/immersion/native-farrift-f9eb2816/actual.raw.log": {
+    "original_sha256": "013858eb332fc2fdfe57a2927f75afce36bbff3ecb87d78d6082d3e34ec5fda1",
+    "archived_sha256": "c875dcf7cef92031e2e1156a99949fdc09a7935db5d5a81f49b1db928dbd2cdd",
+    "replacements": 8
+  },
+  "docs/world/immersion/native-farrift-f9eb2816/remap.log": {
+    "original_sha256": "eb39b696af18ce225dcf2885840d910c13be92f6c375cf67b40587d629011101",
+    "archived_sha256": "8faf31f430cf3b78ca0d7b9ce4a85e8786e25666c951e166952c1ce204e65407",
+    "replacements": 120
+  },
+  "docs/world/immersion/native-forest-negative-8dc19e0f/console.log": {
+    "original_sha256": "020970e8d30a4cdb848c787a126693ac6088d318320cc260bf7cf6d2cc7fde7e",
+    "archived_sha256": "2701543b6e3eba727c9450b78d67654fb7c097a65dfb356228ca3452963f2f63",
+    "replacements": 2
+  },
+  "docs/world/immersion/native-forest-negative-8dc19e0f/native.log": {
+    "original_sha256": "c51f3982f68e9ed3606b0b3fbb25950e8b4b62ba61bd33617a649e08e3545731",
+    "archived_sha256": "5396da688bc2f86f57a6c67a1a0427b98009e99f16366bad8249ce887b9714dc",
+    "replacements": 8
+  },
+  "docs/world/immersion/native-taiga-controlled-5e81c0b9/native.log": {
+    "original_sha256": "dc0b0ca6602daaa92613668426f02e4c01274c452fa460c3737a2e5bf3061c1e",
+    "archived_sha256": "98d02b9e2617d8405fb3cf2983705e3b0c57e4846314981395674295ea1717a6",
+    "replacements": 8
+  },
+  "docs/world/immersion/native-vibration-61e2e7e3/cold.raw.log": {
+    "original_sha256": "03c959ca48ead4d098ea9427adc39cba74357331c8b5719eaa84c5433ac6ebaa",
+    "archived_sha256": "91409088d1afa46b3650d8d6ed960cffd8c9d5413b47138ebbdddecc797db2be",
+    "replacements": 8
+  },
+  "docs/world/immersion/native-vibration-61e2e7e3/remap.log": {
+    "original_sha256": "2483c3e8bc6ea6b2319c98673337eed3a2b24d0ff0096866bba3924102fce135",
+    "archived_sha256": "fa53090ca8c222b9b629ad5711a816eb6a01705c9b4cd89788322f966500c584",
+    "replacements": 120
+  },
+  "docs/world/immersion/native-vibration-61e2e7e3/warm.raw.log": {
+    "original_sha256": "aeaaad6d6af497ffa1bb1e92e33e6594ccf1ad6d8dbeb455ca5f11ecb732f29c",
+    "archived_sha256": "ba5266b9dc2e23f9fe27f3de34a740806ad2a288e229f5c2ffeb617dd498b699",
+    "replacements": 8
+  },
+  "docs/world/immersion/native-wreck109-825cc7ea/cold-hold/actual.raw.log": {
+    "original_sha256": "83fb43ea2f21dd7ad40b48254d9e14c8a3ff39f7405277fe7e75cb99a55935da",
+    "archived_sha256": "7d88d29e4882b69b8129a1f0906898838b05d54d2fa2e7c92dcf2b71c061ed80",
+    "replacements": 8
+  },
+  "docs/world/immersion/native-wreck109-825cc7ea/cold-hold/remap.log": {
+    "original_sha256": "b3dd1029128ef7cfe3d9264d9d69c790efb8e4259964f06d9e99f014a6829280",
+    "archived_sha256": "8390f80fb1f24cdd88fc5f74d756149afe677d11a2765087288cea82576deea5",
+    "replacements": 120
+  },
+  "docs/world/immersion/native-wreck109-825cc7ea/cold-pass/actual.raw.log": {
+    "original_sha256": "301ca4dd274e8ca536b1bf742aed53a596e02059bb48248ba942e5c74246d23a",
+    "archived_sha256": "3a1712f46c535b82c07824faf2cc3eaf3f10ee83fb21dc1c98a7f0037f9e0dfd",
+    "replacements": 8
+  },
+  "docs/world/immersion/native-wreck109-825cc7ea/cold-pass/remap.log": {
+    "original_sha256": "b3dd1029128ef7cfe3d9264d9d69c790efb8e4259964f06d9e99f014a6829280",
+    "archived_sha256": "8390f80fb1f24cdd88fc5f74d756149afe677d11a2765087288cea82576deea5",
+    "replacements": 120
+  },
+  "docs/world/immersion/native-wreck109-825cc7ea/fresh-f9/actual.raw.log": {
+    "original_sha256": "d08653e77739dd57b0fd13ecf6fda01a216935e5e08eb8f41275fea68eeabd3f",
+    "archived_sha256": "b3aac801a323287283173fb5381c0ed7fa25fc35b180d0d3349cf6ee62ec6032",
+    "replacements": 8
+  },
+  "docs/world/immersion/native-wreck109-825cc7ea/fresh-f9/receipt.json": {
+    "original_sha256": "88400bde720467e7fac49b4227e26dce43f79749becc337b496882b26313e321",
+    "archived_sha256": "f972357c3a2f93d815eb409b3b2cbb2fcf10d6b96ba0116cb31201cd6b5aa6fc",
+    "replacements": 1
+  },
+  "docs/world/immersion/native-wreck109-825cc7ea/fresh-f9/remap.log": {
+    "original_sha256": "9bc90b299405cd3ac0eef410bfc9881ac960f605dbb0e850392305ca85ad62f5",
+    "archived_sha256": "fe220be92964ac315e31514b5b6460485d061c33a783d4383a6c6d7a2ce3ca3a",
+    "replacements": 120
+  }
+}

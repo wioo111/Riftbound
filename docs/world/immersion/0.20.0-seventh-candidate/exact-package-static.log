@@ -91,7 +91,7 @@ PASS ten entrance skeletons, server durations and sound IDs
 PASS ray skeleton, UV, phase skins, glow masks, actions, sound bindings, recipe, loot, advancement
 PASS Eye skeleton, UV, animation targets, three skins and masks, loot and advancement
 PASS Eater models, plates, joints, animations, UV, glow, localization and survival data
-PASS production archive /workspace/scratch/8b668d397669/immersion-spec-20261224/qa-825cc7ea/PRIVATE-IMMERSION-825cc7ea-complete.jar
+PASS production archive ${QA_WORKSPACE}/immersion-spec-20261224/qa-825cc7ea/PRIVATE-IMMERSION-825cc7ea-complete.jar
 ==== check_progression.py exact jar
 PASS progression recipes, unlocks, loot, biome wiring, and production archive
 ==== check_wayfarer_journal.py exact jar
