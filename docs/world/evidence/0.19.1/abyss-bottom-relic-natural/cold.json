@@ -1,0 +1,40 @@
+{
+  "seed": 12001,
+  "start": [
+    22,
+    -34
+  ],
+  "origin": [
+    345,
+    15,
+    -550
+  ],
+  "box": [
+    345,
+    15,
+    -550,
+    375,
+    67,
+    -522
+  ],
+  "sampled_FULL": [
+    [
+      21,
+      -34
+    ],
+    [
+      22,
+      -34
+    ]
+  ],
+  "both_sign_faces": [
+    349,
+    64,
+    -537
+  ],
+  "third_key": "riftstrata.abyss.sign.bell_under",
+  "verified_landmark_blocks": 51,
+  "two_high_water_checks": 14,
+  "forced": [],
+  "scope": "actual closed saved native sample only; no GUI visibility or real input inferred"
+}

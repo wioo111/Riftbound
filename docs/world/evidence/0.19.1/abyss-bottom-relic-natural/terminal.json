@@ -1,0 +1,22 @@
+{
+  "passed": true,
+  "arm": "A",
+  "prod": "6d03da5b69c68c3a8d5f5ad4f9d9bc3c5fd4201f9ef2c58fa1a35e6f41d3f9b8",
+  "observer": "221ae5150ce41e15df0f8c2eb8c1193ff3eda5a407e8fb49180aa418e23566c5",
+  "cart_uuid": null,
+  "exit": 0,
+  "eof": true,
+  "forced": false,
+  "dimensions": [
+    "minecraft:overworld",
+    "minecraft:the_end",
+    "minecraft:the_nether",
+    "riftstrata:far_rift"
+  ],
+  "marks": [
+    "ABYSS33_JOINT START native ordinary player residency one setup at surface; no terrain edits and no /place /forceload",
+    "ABYSS33_JOINT PASS natural full start root=BlockPos{x=345, y=15, z=-550} sign=BlockPos{x=349, y=64, z=-537} third=riftstrata.abyss.sign.bell_under bothFaces=true relicBone=34 relicCalcite=17 twoHighWater=7 forced=0; no movement or GUI asserted"
+  ],
+  "source_untouched": true,
+  "raw_sha": "1d0262a7fcd6495b40c523eb20066008523894db542e560baeb38a4dbb06b99a"
+}

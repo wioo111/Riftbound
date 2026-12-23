@@ -266,6 +266,39 @@ def wreck_salvage_screen(b):
     b.sign(x,floor+2,z+1,[clue("wreck"),clue("city_lights"),clue("salvage")],"8")
 
 
+def deep_beast_relic(b):
+    """Original submerged vertebrae, ribs and hollow jaw in an off-route basin."""
+    bones = {}
+    def bone(x, y, z, axis="y"):
+        bones[(x,y,z)] = ("bone_block", {"axis":axis})
+    # A two-cell-thick broken spine follows the natural eastward drop.
+    for x in range(13,22):
+        floor = 31-x
+        bone(x,floor+2,18,"x")
+        bone(x,floor+3,18,"x")
+    # Three distinct ribs rise from the sloped floor; their undersides stay open.
+    for x in (13,15,18):
+        floor = 31-x
+        for y,z,axis in ((1,15,"y"),(2,15,"y"),(2,16,"z"),(3,16,"y"),(3,17,"z"),(4,17,"y"),(3,18,"z")):
+            bone(x,floor+y,z,axis)
+    # Broad pale brow, lower jaw and cheeks, leaving a flooded two-wide gap.
+    for z in range(15,19):
+        bones[(21,11,z)] = ("calcite", {})
+        bones[(21,15,z)] = ("calcite", {})
+    for z in (15,18):
+        for y in range(12,15):
+            bones[(21,y,z)] = ("calcite", {})
+    for z in range(16,19):
+        bones[(20,15,z)] = ("calcite", {})
+    # Keep the sculpture on the opposite off-route shelf in authored space;
+    # reflect across the trench spine to leave the original bell corridor clear.
+    bones={(x,y,28-z):value for (x,y,z),value in bones.items()}
+    for pos,(material,props) in sorted(bones.items()):
+        if b.blocks.get(pos) != (state(WATER),None):
+            raise ValueError(("relic can replace only authored source water",pos,b.blocks.get(pos)))
+        b.put(*pos,material,**props)
+    return bones
+
 def generate(thermal=False, living=False):
     b=Build(localized_signs=living)
     geology(b)
@@ -279,6 +312,7 @@ def generate(thermal=False, living=False):
     if living:
         if not thermal: wreck_salvage_screen(b)
         for x,y,z in HERMITS: b.crab(x,y,z)
+        deep_beast_relic(b)
     return b
 
 def loot(pool):
