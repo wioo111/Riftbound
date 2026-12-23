@@ -1,0 +1,15 @@
+{
+  "mode": "compiled from pinned offline inputs",
+  "source_commit": "68d82f01049a680f5d22272e8e148b1c56a6ee8b01aa024cf93b7f26ec49e858",
+  "source_inventory_sha256": "0118c61a58dc65b6b684be3a68e41eae4f30997887b7cbb6bb1e6082c9a9eb8f",
+  "class_count": 622,
+  "java": "openjdk version \"17.0.21.1\" 2026-11-17\nOpenJDK Runtime Environment Temurin-17.0.21.1+2 (build 17.0.21.1+2)\nOpenJDK 64-Bit Server VM Temurin-17.0.21.1+2 (build 17.0.21.1+2, mixed mode, sharing)",
+  "classpath_manifest_sha256": "3da3c68a1641ec1d4d1a09b982ff67105d0c527f65d8977180703189ad7d5e79",
+  "remapping_manifest_sha256": "30eaf6590407a54457f687a8cefc8271eb8029b5039c4c5f1cc169892ecf3043",
+  "remapped_sha256": "f4ec5acdcababa513b573516130eafac34be8e15019cd34f10418ed47eb52829",
+  "thin_sha256": "d8b8cefaf30987968a3e4044463552c58e3cba0936dfa06f2305786f67b94f97",
+  "complete_sha256": "f97308a819bd79840039d7ada2721fee7df114bf25a62efd8e366e65e703fcd4",
+  "complete_bytes": 7286991,
+  "candidate_only": true,
+  "full_checks": true
+}

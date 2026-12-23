@@ -1,0 +1,13 @@
+{
+  "base_sha": "d1955943804f2461ccd581ee76e70ba6b21b3ecf117b09254414c41569f514a0",
+  "new_sha": "f97308a819bd79840039d7ada2721fee7df114bf25a62efd8e366e65e703fcd4",
+  "exact_members_changed": [
+    "assets/riftstrata/lang/en_us.json",
+    "assets/riftstrata/lang/zh_cn.json",
+    "dev/riftstrata/world/wayfinding/WayfindingTargets$Journey.class",
+    "dev/riftstrata/world/wayfinding/WayfindingTargets.class"
+  ],
+  "locale_bytes_match_private_copy_candidate": true,
+  "Journey_disassembly_equal": true,
+  "Journey_disassembly_sha": "c2ddb2e55d92d80a980fdc0923743090b06f7e5f9716d78735856eaf277e74e7"
+}
