@@ -1,0 +1,71 @@
+{
+  "source": "/workspace/scratch/8b668d397669/qa-gui-sequence/Full-5fb-Lifecycle/instance/saves/gui-sequence-synthetic",
+  "source_entries": 268,
+  "source_sha": "9a2ec949b1f1fa010bbd1f3ed7fa24ed5716d49157a288a053bb93433110d1b2",
+  "playback_copy": "/workspace/scratch/8b668d397669/qa-final-gui-prep/Run-CourtMat64-117b/instance/saves/ExistingLongNightVisualQA",
+  "playback_sha": "58e576cfb52e48afb39d05c11f4b7a301ce714a5a62f38a91e25b2f7e88c780d",
+  "copied_change": "level.dat only: synthetic menu name & synthetic profile UUID",
+  "exact_production": "b24535f0ca65caaec3efab5f711bb0225237595ded2ab26d9a2513d015d012b0",
+  "actor_pos": [
+    0.5,
+    121.0,
+    0.5
+  ],
+  "native_prior_geometry": [
+    [
+      [
+        0,
+        120,
+        0
+      ],
+      "minecraft:stone"
+    ],
+    [
+      [
+        0,
+        120,
+        3
+      ],
+      "minecraft:stone"
+    ],
+    [
+      [
+        0,
+        120,
+        6
+      ],
+      "minecraft:stone"
+    ],
+    [
+      [
+        0,
+        121,
+        3
+      ],
+      "minecraft:air"
+    ],
+    [
+      [
+        0,
+        122,
+        3
+      ],
+      "minecraft:air"
+    ],
+    [
+      [
+        1,
+        121,
+        3
+      ],
+      "minecraft:air"
+    ]
+  ],
+  "new_immutable_initial_copy_sha": "58e576cfb52e48afb39d05c11f4b7a301ce714a5a62f38a91e25b2f7e88c780d",
+  "original_and_adapted_untouched": true,
+  "exact_jar": "/workspace/scratch/8b668d397669/qa-integrated-20261223/offline-62407f22-full/riftstrata-0.19.1-candidate-complete.jar",
+  "synthetic_uuid": "64646400-0000-4000-8000-000000000064",
+  "allow_commands": 1,
+  "level_dat_gameType": 0,
+  "world_seed": 2029
+}

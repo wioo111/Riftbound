@@ -1,0 +1,31 @@
+real Forge client pid 31
+shot /workspace/scratch/8b668d397669/qa-final-gui-prep/Run-LongNight275-Low-b245/screenshots/starting.png
+shot /workspace/scratch/8b668d397669/qa-final-gui-prep/Run-LongNight275-Low-b245/screenshots/window-first.png
+shot /workspace/scratch/8b668d397669/qa-final-gui-prep/Run-LongNight275-Low-b245/screenshots/title.png
+shot /workspace/scratch/8b668d397669/qa-final-gui-prep/Run-LongNight275-Low-b245/screenshots/title2.png
+shot /workspace/scratch/8b668d397669/qa-final-gui-prep/Run-LongNight275-Low-b245/screenshots/worlds.png
+shot /workspace/scratch/8b668d397669/qa-final-gui-prep/Run-LongNight275-Low-b245/screenshots/entry.png
+shot /workspace/scratch/8b668d397669/qa-final-gui-prep/Run-LongNight275-Low-b245/screenshots/entry2.png
+shot /workspace/scratch/8b668d397669/qa-final-gui-prep/Run-LongNight275-Low-b245/screenshots/initial.png
+shot /workspace/scratch/8b668d397669/qa-final-gui-prep/Run-LongNight275-Low-b245/screenshots/native-position.png
+shot /workspace/scratch/8b668d397669/qa-final-gui-prep/Run-LongNight275-Low-b245/screenshots/cmd-warden.png
+shot /workspace/scratch/8b668d397669/qa-final-gui-prep/Run-LongNight275-Low-b245/screenshots/summon-ready.png
+shot /workspace/scratch/8b668d397669/qa-final-gui-prep/Run-LongNight275-Low-b245/screenshots/actual-cmd.png
+shot /workspace/scratch/8b668d397669/qa-final-gui-prep/Run-LongNight275-Low-b245/screenshots/wendigo.png
+shot /workspace/scratch/8b668d397669/qa-final-gui-prep/Run-LongNight275-Low-b245/screenshots/wendigo-idle.png
+shot /workspace/scratch/8b668d397669/qa-final-gui-prep/Run-LongNight275-Low-b245/screenshots/wendigo-near.png
+shot /workspace/scratch/8b668d397669/qa-final-gui-prep/Run-LongNight275-Low-b245/screenshots/coffin.png
+shot /workspace/scratch/8b668d397669/qa-final-gui-prep/Run-LongNight275-Low-b245/screenshots/drowner.png
+shot /workspace/scratch/8b668d397669/qa-final-gui-prep/Run-LongNight275-Low-b245/screenshots/drowner-idle.png
+shot /workspace/scratch/8b668d397669/qa-final-gui-prep/Run-LongNight275-Low-b245/screenshots/shriek.png
+shot /workspace/scratch/8b668d397669/qa-final-gui-prep/Run-LongNight275-Low-b245/screenshots/shriek-idle.png
+shot /workspace/scratch/8b668d397669/qa-final-gui-prep/Run-LongNight275-Low-b245/screenshots/alpha-base.png
+shot /workspace/scratch/8b668d397669/qa-final-gui-prep/Run-LongNight275-Low-b245/screenshots/wraith.png
+shot /workspace/scratch/8b668d397669/qa-final-gui-prep/Run-LongNight275-Low-b245/screenshots/wraith-idle.png
+shot /workspace/scratch/8b668d397669/qa-final-gui-prep/Run-LongNight275-Low-b245/screenshots/wraith-light.png
+shot /workspace/scratch/8b668d397669/qa-final-gui-prep/Run-LongNight275-Low-b245/screenshots/wraith-light2.png
+shot /workspace/scratch/8b668d397669/qa-final-gui-prep/Run-LongNight275-Low-b245/screenshots/alpha-white-base.png
+shot /workspace/scratch/8b668d397669/qa-final-gui-prep/Run-LongNight275-Low-b245/screenshots/pause.png
+shot /workspace/scratch/8b668d397669/qa-final-gui-prep/Run-LongNight275-Low-b245/screenshots/saved.png
+java exit 0
+isolated Xorg/test client terminated
