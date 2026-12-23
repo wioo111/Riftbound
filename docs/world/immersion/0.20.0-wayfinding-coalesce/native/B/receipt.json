@@ -1,0 +1,41 @@
+{
+  "arm": "B",
+  "package": "70b475e00ccff93595251a919812ced95c543f30264831e12ede10b2edbbd940",
+  "baseline": "bd5be8d14dc42110fe46610b27e9539c35746700405dd173495325a5c5a530d8",
+  "byte_changes": [
+    "dev/riftstrata/world/wayfinding/Wayfinding$1.class",
+    "dev/riftstrata/world/wayfinding/Wayfinding.class"
+  ],
+  "observer": "095ebebf50506eed605187aa2f03ae9ea2b27fbe9fca02570ec419cc9a235866",
+  "donor": "/workspace/scratch/8b668d397669/qa-farrift68-native/variants-r1/FarRift68Synthetic",
+  "donor_unchanged": true,
+  "donor_manifest": "5551fef83647c24ce51b908311895ce3dc85d0b19983ac9c3e2315864c6851e7",
+  "startup": [
+    3742116,
+    3741512
+  ],
+  "raw": "0aca5263c742680effd909c2a2580e23f35f97a1c0421e446189d5d8cdb8e0e5",
+  "proof": [
+    "NATIVE_COALESCE271 START controlled Creative witness; no production storage injection; root=69,111 origin=BlockPos{x=1118, y=75, z=1792} target=riftstrata:far_rift_palace",
+    "NATIVE_COALESCE271 REAL_FULL root=[69, 111] structure=riftstrata:far_rift/sites/collapsed_palace pieceCount=1 priorArea=Result[status=AREA, dimension=ResourceKey[minecraft:dimension / riftstrata:far_rift], position=BlockPos{x=1112, y=85, z=1784}, evidence=placement_candidate] seed=12001 no_force=true",
+    "NATIVE_COALESCE271 REPEATED fifty real calls active=1 queue=1 orphan=0",
+    "NATIVE_COALESCE271 ADMISSION active=6 queue=6 orphan=0 seventh=queue_full coarse_retained=true",
+    "NATIVE_COALESCE271 PROGRESS tick=40 active=5 queue=5 orphan=0",
+    "NATIVE_COALESCE271 PROGRESS tick=80 active=5 queue=5 orphan=0",
+    "NATIVE_COALESCE271 PROGRESS tick=120 active=5 queue=5 orphan=0",
+    "NATIVE_COALESCE271 PROGRESS tick=160 active=4 queue=4 orphan=0",
+    "NATIVE_COALESCE271 B_PASS native all six drained with no orphan; largestActive=6 largestQueue=6 peakOrphan=0 result=Result[status=AREA, dimension=ResourceKey[minecraft:dimension / riftstrata:far_rift], position=BlockPos{x=1120, y=80, z=1793}, evidence=generated_structure_area] elapsed=173",
+    "NATIVE_COALESCE271 STOP_NOW"
+  ],
+  "dimensions": [
+    "minecraft:overworld",
+    "minecraft:the_end",
+    "minecraft:the_nether",
+    "riftstrata:far_rift"
+  ],
+  "four_dimensions": true,
+  "exit": 0,
+  "eof": true,
+  "no_forceload": true,
+  "passed_expected_arm": true
+}

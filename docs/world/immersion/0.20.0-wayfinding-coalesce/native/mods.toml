@@ -1,0 +1,13 @@
+modLoader="javafml"
+loaderVersion="[47,48)"
+license="Private QA only"
+[[mods]]
+modId="coalesce271qa"
+version="1.0"
+displayName="Coalesce 271 private native observer"
+[[dependencies.coalesce271qa]]
+modId="riftstrata"
+mandatory=true
+versionRange="[0,)"
+ordering="AFTER"
+side="BOTH"
