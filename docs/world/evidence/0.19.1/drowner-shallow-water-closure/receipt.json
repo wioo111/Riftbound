@@ -1,0 +1,229 @@
+{
+  "baseline_source": "1df3d6d76a6bdf8c526e13133f06b36995cdcbca392ae484d660a4faf2408924",
+  "baseline_sha": "ef53192377a1c3f8f222b703f1003ef7fbeac91771a02263a1449248d3df1c82",
+  "candidate_sha": "0f20c3460d80de0fa6553e423fb56cc2ce7d9197167fea13b7063aa0c8d9627d",
+  "private_probe_sha": "ae63853c55005050df8361df5c1c08028992ec616e2d5b303255725b9f283d4a",
+  "seed": 2029,
+  "both_exit_code": 0,
+  "both_saved_four_dimensions": true,
+  "A_controlled": {
+    "existing_below_shallow": {
+      "habitat": true,
+      "spawn_placement_success_of16": 8,
+      "hp_before": 20.0,
+      "hp_after": 16.0,
+      "actual_push": "(0.0, 0.43000000000000005, 0.020000005960464473)"
+    },
+    "same_height_shallow": {
+      "habitat": false,
+      "spawn_placement_success_of16": 0,
+      "hp_before": 20.0,
+      "hp_after": 20.0,
+      "actual_push": "(0.0, 0.0, 0.0)"
+    },
+    "first_deep_second_shallow": {
+      "habitat": true,
+      "spawn_placement_success_of16": 8,
+      "hp_before": 20.0,
+      "hp_after": 20.0,
+      "actual_push": "(0.0, 0.0, 0.0)"
+    },
+    "deep_only": {
+      "habitat": false,
+      "spawn_placement_success_of16": 0,
+      "hp_before": 20.0,
+      "hp_after": 20.0,
+      "actual_push": "(0.0, 0.0, 0.0)"
+    },
+    "bottom_of_two_deep_water": {
+      "habitat": false,
+      "spawn_placement_success_of16": 0,
+      "hp_before": 20.0,
+      "hp_after": 20.0,
+      "actual_push": "(0.0, 0.0, 0.0)"
+    },
+    "dry": {
+      "habitat": false,
+      "spawn_placement_success_of16": 0,
+      "hp_before": 20.0,
+      "hp_after": 20.0,
+      "actual_push": "(0.0, 0.0, 0.0)"
+    },
+    "waterlogged_stair": {
+      "habitat": true,
+      "spawn_placement_success_of16": 8,
+      "hp_before": 20.0,
+      "hp_after": 16.0,
+      "actual_push": "(0.0, 0.43000000000000005, 0.020000005960464473)"
+    },
+    "low_solid_ceiling": {
+      "habitat": true,
+      "spawn_placement_success_of16": 8,
+      "hp_before": 20.0,
+      "hp_after": 16.0,
+      "actual_push": "(0.0, 0.43000000000000005, 0.020000005960464473)"
+    },
+    "unsupported_falling_water": {
+      "habitat": true,
+      "spawn_placement_success_of16": 8,
+      "hp_before": 20.0,
+      "hp_after": 16.0,
+      "actual_push": "(0.0, 0.43000000000000005, 0.020000005960464473)"
+    }
+  },
+  "B_controlled": {
+    "existing_below_shallow": {
+      "habitat": true,
+      "spawn_placement_success_of16": 8,
+      "hp_before": 20.0,
+      "hp_after": 16.0,
+      "actual_push": "(0.0, 0.43000000000000005, 0.020000005960464473)"
+    },
+    "same_height_shallow": {
+      "habitat": true,
+      "spawn_placement_success_of16": 8,
+      "hp_before": 20.0,
+      "hp_after": 16.0,
+      "actual_push": "(0.0, 0.43000000000000005, 0.020000005960464473)"
+    },
+    "first_deep_second_shallow": {
+      "habitat": true,
+      "spawn_placement_success_of16": 8,
+      "hp_before": 20.0,
+      "hp_after": 16.0,
+      "actual_push": "(0.169941166289984, 0.43000000000000005, 0.06011767338049645)"
+    },
+    "deep_only": {
+      "habitat": false,
+      "spawn_placement_success_of16": 0,
+      "hp_before": 20.0,
+      "hp_after": 20.0,
+      "actual_push": "(0.0, 0.0, 0.0)"
+    },
+    "bottom_of_two_deep_water": {
+      "habitat": false,
+      "spawn_placement_success_of16": 0,
+      "hp_before": 20.0,
+      "hp_after": 20.0,
+      "actual_push": "(0.0, 0.0, 0.0)"
+    },
+    "dry": {
+      "habitat": false,
+      "spawn_placement_success_of16": 0,
+      "hp_before": 20.0,
+      "hp_after": 20.0,
+      "actual_push": "(0.0, 0.0, 0.0)"
+    },
+    "waterlogged_stair": {
+      "habitat": false,
+      "spawn_placement_success_of16": 0,
+      "hp_before": 20.0,
+      "hp_after": 20.0,
+      "actual_push": "(0.0, 0.0, 0.0)"
+    },
+    "low_solid_ceiling": {
+      "habitat": false,
+      "spawn_placement_success_of16": 0,
+      "hp_before": 20.0,
+      "hp_after": 20.0,
+      "actual_push": "(0.0, 0.0, 0.0)"
+    },
+    "unsupported_falling_water": {
+      "habitat": false,
+      "spawn_placement_success_of16": 0,
+      "hp_before": 20.0,
+      "hp_after": 20.0,
+      "actual_push": "(0.0, 0.0, 0.0)"
+    }
+  },
+  "A_autonomous": {
+    "same_height_shallow": {
+      "warning": true,
+      "recovery": true,
+      "hp_before": 20.0,
+      "hp_after": 20.0,
+      "shield": false,
+      "autonomous_ai": true,
+      "actual_player_target": true
+    },
+    "first_deep_second_shallow": {
+      "warning": true,
+      "recovery": true,
+      "hp_before": 20.0,
+      "hp_after": 20.0,
+      "shield": false,
+      "autonomous_ai": true,
+      "actual_player_target": true
+    },
+    "deep_only": {
+      "warning": true,
+      "recovery": true,
+      "hp_before": 20.0,
+      "hp_after": 20.0,
+      "shield": false,
+      "autonomous_ai": true,
+      "actual_player_target": true
+    },
+    "shield_same_height": {
+      "warning": true,
+      "recovery": true,
+      "hp_before": 20.0,
+      "hp_after": 20.0,
+      "shield": true,
+      "autonomous_ai": true,
+      "actual_player_target": true
+    }
+  },
+  "B_autonomous": {
+    "same_height_shallow": {
+      "warning": true,
+      "recovery": true,
+      "hp_before": 20.0,
+      "hp_after": 16.0,
+      "shield": false,
+      "autonomous_ai": true,
+      "actual_player_target": true
+    },
+    "first_deep_second_shallow": {
+      "warning": true,
+      "recovery": true,
+      "hp_before": 20.0,
+      "hp_after": 16.0,
+      "shield": false,
+      "autonomous_ai": true,
+      "actual_player_target": true
+    },
+    "deep_only": {
+      "warning": true,
+      "recovery": true,
+      "hp_before": 20.0,
+      "hp_after": 20.0,
+      "shield": false,
+      "autonomous_ai": true,
+      "actual_player_target": true
+    },
+    "shield_same_height": {
+      "warning": true,
+      "recovery": true,
+      "hp_before": 20.0,
+      "hp_after": 20.0,
+      "shield": true,
+      "autonomous_ai": true,
+      "actual_player_target": true
+    }
+  },
+  "scope": "Real Forge dedicated server, nine controlled geometry actual registered placement+production release cases; four real autonomous AI target/warning/release cases. No naturally spawned mobs in this QA fixture and no graphical client claim. Weight and damage unchanged.",
+  "files": {
+    "old-drowner.javap": "3a4ca5525793ba89755a5c2b29fc39a4111b01adb0a06bee91a896658d4292b1",
+    "B-patched.log": "bac3f065cb7113239fbcc06e42b9ce0723c4d434f93a9fa241fde11aeb6a20d3",
+    "new-drowner.javap": "e33a37477b19cbc8478cc536f43416fbc7f1b8aef7242be4939fd8f48256262f",
+    "private-build-receipt.json": "0a73291c7d3c02bdfbc28af780acda0359cb54f2aaf9f66b00e24b1a2744c08f",
+    "runner-b-patched.py": "78ed93b2ff31a3c80cac0cef00f35b616d059712c290462e3a6f9edfdd16828a",
+    "runner-a-current.py": "0106f1522afde21d0820dbabee9b0855457a0a96f6059210693c8e2acfbb7e5a",
+    "build-pinned.sh": "c088ff01e4141bc4d333368888e9611fd272810e33d65dbb19fcd4235d5e29fe",
+    "Wild275Observer.java": "b1ec1797d4f1a5735e46729fce722ed3824d3e0e56069bbe6b6cd70f5c52f3a1",
+    "drowner-shallow-water.patch": "e53ef5bc1e27084350430d0ee8c5db6be36c05df2b866d9a2957dfb3f440fc63",
+    "new-habitat.javap": "a6756ea589b6374898ca9d68a49ddba9c2f238e81ec8273563cfcb13ac15fdcc",
+    "A-baseline.log": "5b49eb2895f1bdf768f6c42042b366ec348cd766b2709e7c42841a7938ee1e22"
+  }
+}

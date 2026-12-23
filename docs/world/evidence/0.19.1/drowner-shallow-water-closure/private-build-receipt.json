@@ -1,0 +1,11 @@
+{
+  "baseline_source": "1df3d6d76a6bdf8c526e13133f06b36995cdcbca392ae484d660a4faf2408924",
+  "baseline_sha": "ef53192377a1c3f8f222b703f1003ef7fbeac91771a02263a1449248d3df1c82",
+  "private_candidate_sha": "0f20c3460d80de0fa6553e423fb56cc2ce7d9197167fea13b7063aa0c8d9627d",
+  "patch_sha": "e53ef5bc1e27084350430d0ee8c5db6be36c05df2b866d9a2957dfb3f440fc63",
+  "two_changed_class_entries": [
+    "dev/riftstrata/world/wildlife/LongNightBeast$Drowner.class",
+    "dev/riftstrata/world/wildlife/LongNightHabitat.class"
+  ],
+  "private_candidate": true
+}

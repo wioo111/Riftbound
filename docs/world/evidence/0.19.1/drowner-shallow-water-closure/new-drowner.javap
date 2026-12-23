@@ -1,0 +1,82 @@
+Compiled from "LongNightBeast.java"
+final class dev.riftstrata.world.wildlife.LongNightBeast$Drowner extends dev.riftstrata.world.wildlife.LongNightBeast {
+  dev.riftstrata.world.wildlife.LongNightBeast$Drowner(net.minecraft.world.entity.EntityType<? extends net.minecraft.world.entity.monster.Monster>, net.minecraft.world.level.Level);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: aload_2
+       3: invokespecial #14                 // Method dev/riftstrata/world/wildlife/LongNightBeast."<init>":(Lnet/minecraft/world/entity/EntityType;Lnet/minecraft/world/level/Level;)V
+       6: return
+
+  dev.riftstrata.world.wildlife.LongNightBeast$Profile profile();
+    Code:
+       0: getstatic     #20                 // Field dev/riftstrata/world/wildlife/LongNightBeast$Profile.DROWNER:Ldev/riftstrata/world/wildlife/LongNightBeast$Profile;
+       3: areturn
+
+  public net.minecraft.world.entity.MobType m_6336_();
+    Code:
+       0: getstatic     #28                 // Field net/minecraft/world/entity/MobType.f_21641_:Lnet/minecraft/world/entity/MobType;
+       3: areturn
+
+  protected void release(net.minecraft.world.entity.LivingEntity, net.minecraft.world.phys.Vec3);
+    Code:
+       0: aload_1
+       1: ifnull        22
+       4: aload_1
+       5: invokevirtual #36                 // Method net/minecraft/world/entity/LivingEntity.m_21254_:()Z
+       8: ifne          22
+      11: aload_0
+      12: aload_1
+      13: ldc2_w        #37                 // double 2.8d
+      16: invokevirtual #42                 // Method visible:(Lnet/minecraft/world/entity/LivingEntity;D)Z
+      19: ifne          23
+      22: return
+      23: aload_0
+      24: invokevirtual #46                 // Method m_9236_:()Lnet/minecraft/world/level/Level;
+      27: astore        4
+      29: aload         4
+      31: instanceof    #48                 // class net/minecraft/server/level/ServerLevel
+      34: ifeq          46
+      37: aload         4
+      39: checkcast     #48                 // class net/minecraft/server/level/ServerLevel
+      42: astore_3
+      43: goto          47
+      46: return
+      47: aload_3
+      48: aload_0
+      49: invokevirtual #52                 // Method m_20183_:()Lnet/minecraft/core/BlockPos;
+      52: invokestatic  #58                 // Method dev/riftstrata/world/wildlife/LongNightHabitat.nearbyShallowWater:(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/core/BlockPos;)Lnet/minecraft/core/BlockPos;
+      55: astore        4
+      57: aload         4
+      59: ifnonnull     63
+      62: return
+      63: aload         4
+      65: invokestatic  #66                 // Method net/minecraft/world/phys/Vec3.m_82512_:(Lnet/minecraft/core/Vec3i;)Lnet/minecraft/world/phys/Vec3;
+      68: aload_1
+      69: invokevirtual #70                 // Method net/minecraft/world/entity/LivingEntity.m_20182_:()Lnet/minecraft/world/phys/Vec3;
+      72: invokevirtual #74                 // Method net/minecraft/world/phys/Vec3.m_82546_:(Lnet/minecraft/world/phys/Vec3;)Lnet/minecraft/world/phys/Vec3;
+      75: dconst_1
+      76: dconst_0
+      77: dconst_1
+      78: invokevirtual #78                 // Method net/minecraft/world/phys/Vec3.m_82542_:(DDD)Lnet/minecraft/world/phys/Vec3;
+      81: invokevirtual #81                 // Method net/minecraft/world/phys/Vec3.m_82541_:()Lnet/minecraft/world/phys/Vec3;
+      84: ldc2_w        #82                 // double 0.38d
+      87: invokevirtual #87                 // Method net/minecraft/world/phys/Vec3.m_82490_:(D)Lnet/minecraft/world/phys/Vec3;
+      90: astore        5
+      92: aload_0
+      93: aload_1
+      94: ldc2_w        #37                 // double 2.8d
+      97: invokevirtual #90                 // Method hitNear:(Lnet/minecraft/world/entity/LivingEntity;D)Z
+     100: ifeq          125
+     103: aload_1
+     104: aload         5
+     106: getfield      #94                 // Field net/minecraft/world/phys/Vec3.f_82479_:D
+     109: ldc2_w        #95                 // double 0.03d
+     112: aload         5
+     114: getfield      #99                 // Field net/minecraft/world/phys/Vec3.f_82481_:D
+     117: invokevirtual #103                // Method net/minecraft/world/entity/LivingEntity.m_5997_:(DDD)V
+     120: aload_1
+     121: iconst_1
+     122: putfield      #107                // Field net/minecraft/world/entity/LivingEntity.f_19864_:Z
+     125: return
+}
