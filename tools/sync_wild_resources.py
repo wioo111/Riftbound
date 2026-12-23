@@ -42,6 +42,12 @@ def wild_fragment(filename):
     overlay_species(result,load(TOOLS/"immersion_watchman"/filename),prefix=prefix)
     prefix="wild.iron_mask_prisoner." if filename=="sounds.json" else "subtitles.riftstrata.wild.iron_mask_prisoner."
     overlay_species(result,load(TOOLS/"immersion_iron_prisoner_fragments"/filename),prefix=prefix)
+    prefix="wild.bone_stitcher." if filename=="sounds.json" else "subtitles.riftstrata.wild.bone_stitcher."
+    overlay_species(result,load(TOOLS/"immersion_bone_stitcher_fragments"/filename),prefix=prefix)
+    for cue,pair in {"slither":("Wet writhing","沉湿蠕动"),"vent":("Sacs vent","腐囊泄压")}.items():
+        sound=f"wild.acid_beetle.{cue}";key=f"subtitles.riftstrata.{sound}"
+        if filename=="sounds.json":result[sound]={"subtitle":key,"sounds":[{"name":f"riftstrata:wild/acid_beetle/{cue}","attenuation_distance":16}]}
+        else:result[key]=pair[0 if filename=="en_us.json" else 1]
     prefix="wild.corpse_dog." if filename=="sounds.json" else "subtitles.riftstrata.wild.corpse_dog."
     overlay_species(result,load(ROOT/"art/immersion/corpse_dog"/filename),prefix=prefix)
     prefix="wild.ash_feather_hunter." if filename=="sounds.json" else "subtitles.riftstrata.wild.ash_feather_hunter."
@@ -117,6 +123,14 @@ def corrosion_wing_fragment(filename):
         else:result[key]=pair[0 if filename=="en_us.json" else 1]
     return result
 
+def blood_sac_fragment(filename):
+    result={}
+    for cue,pair in {"pulse":("Sac pulses","囊体搏动"),"feet":("Small feet scrape","细足擦地"),"tense":("Sac contracts","血囊紧缩"),"forage":("Crawler forages","爬虫觅食"),"hurt":("Blood sac crawler hurts","血囊爬虫受伤"),"death":("Blood sac collapses","血囊破落")}.items():
+        sound=f"blood_sac_crawler_{cue}";key=f"subtitles.riftstrata.{sound}"
+        if filename=="sounds.json":result[sound]={"subtitle":key,"sounds":[f"riftstrata:entity/{sound}"]}
+        else:result[key]=pair[0 if filename=="en_us.json" else 1]
+    return result
+
 def main():
     locales = read_locales(ASSETS)
     protected = load(TOOLS / "contextual_copy.json")
@@ -139,6 +153,8 @@ def main():
             rock_shell_fragment(language + ".json"),
             crag_fragment(language + ".json"),
             corrosion_wing_fragment(language + ".json"),
+            blood_sac_fragment(language + ".json"),
+            load(TOOLS/"immersion_crimson_hunter"/(language + ".json")),
             load(ROOT/"art/immersion/copper_sentinel"/(language + ".json")),
             load(ROOT/"art/immersion/ruin_scavenger"/(language + ".json")),
             load(ROOT / "art/immersion/lost_sentinel" / (language + ".json")),
@@ -172,6 +188,8 @@ def main():
     append(sounds, rock_shell_fragment("sounds.json"), soundkeys)
     append(sounds, crag_fragment("sounds.json"), soundkeys)
     append(sounds, corrosion_wing_fragment("sounds.json"), soundkeys)
+    append(sounds, blood_sac_fragment("sounds.json"), soundkeys)
+    append(sounds,load(TOOLS/"immersion_crimson_hunter"/"sounds.json"),soundkeys)
     append(sounds, load(ROOT/"art/immersion/copper_sentinel"/"sounds.json"), soundkeys)
     append(sounds, load(ROOT/"art/immersion/ruin_scavenger"/"sounds.json"), soundkeys)
     append(sounds, load(ROOT/"art/immersion/lost_sentinel"/"sounds.json"), soundkeys)

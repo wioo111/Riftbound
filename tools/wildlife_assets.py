@@ -417,7 +417,11 @@ def generate(with_audio=False):
     en, zh, sounds = {}, {}, {}
     for name, (english, chinese, palette, base, style) in MODELS.items():
         rig = Rig(name, palette)
-        if name=="stele_bearer":
+        if name=="acid_beetle":
+            from immersion import acid_beetle
+            acid_beetle.model()
+            if with_audio:acid_beetle.audio()
+        elif name=="stele_bearer":
             from immersion import stele_bearer
             stele_bearer.model()
         elif style in {"acid", "sniff", "pounce"}:
@@ -454,6 +458,9 @@ def generate(with_audio=False):
     import immersion_iron_prisoner
     immersion_iron_prisoner.prisoner()
     if with_audio: immersion_iron_prisoner.sounds()
+    import immersion_bone_stitcher
+    immersion_bone_stitcher.stitcher()
+    if with_audio:immersion_bone_stitcher.sounds()
     import generate_corpse_dog_immersion
     import generate_ash_feather_hunter_immersion  # independent authored layer after base assets
     dump(TOOLS / "en_us.json", en)

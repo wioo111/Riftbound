@@ -45,6 +45,7 @@ public final class WildCreatures {
     private static <T extends Monster> RegistryObject<EntityType<T>> type(
             String id, EntityType.EntityFactory<T> factory, float width, float height) {
         String[] cues = switch (id) {
+            case "acid_beetle" -> new String[]{"hurt","death","alert","action","slither","vent"};
             case "corpse_dog" -> new String[]{"hurt","death","alert","action","pant","growl","gnaw"};
             case "iron_mask_prisoner" -> new String[]{"hurt","death","alert","action","drag"};
             case "ash_feather_hunter" -> new String[]{"hurt","death","alert","action","feather","draw","release"};

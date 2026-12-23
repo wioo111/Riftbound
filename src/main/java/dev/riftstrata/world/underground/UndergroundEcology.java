@@ -36,6 +36,8 @@ public final class UndergroundEcology {
         ENTITIES.register(bus);
         CragBurrowerSounds.register(bus);
         CorrosionWingSounds.register(bus);
+        BloodSacCrawlerSounds.register(bus);
+        CrimsonHunterSounds.register(bus);
         bus.addListener(UndergroundEcology::attributes);
         bus.addListener(UndergroundEcology::placements);
     }

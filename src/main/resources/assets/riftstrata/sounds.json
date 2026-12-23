@@ -362,25 +362,37 @@
   "wild.bone_stitcher.hurt": {
     "subtitle": "subtitles.riftstrata.wild.bone_stitcher.hurt",
     "sounds": [
-      "riftstrata:wild/bone_stitcher/hurt"
+      {
+        "name": "riftstrata:wild/bone_stitcher/hurt",
+        "attenuation_distance": 15
+      }
     ]
   },
   "wild.bone_stitcher.death": {
     "subtitle": "subtitles.riftstrata.wild.bone_stitcher.death",
     "sounds": [
-      "riftstrata:wild/bone_stitcher/death"
+      {
+        "name": "riftstrata:wild/bone_stitcher/death",
+        "attenuation_distance": 15
+      }
     ]
   },
   "wild.bone_stitcher.alert": {
     "subtitle": "subtitles.riftstrata.wild.bone_stitcher.alert",
     "sounds": [
-      "riftstrata:wild/bone_stitcher/alert"
+      {
+        "name": "riftstrata:wild/bone_stitcher/alert",
+        "attenuation_distance": 15
+      }
     ]
   },
   "wild.bone_stitcher.action": {
     "subtitle": "subtitles.riftstrata.wild.bone_stitcher.action",
     "sounds": [
-      "riftstrata:wild/bone_stitcher/action"
+      {
+        "name": "riftstrata:wild/bone_stitcher/action",
+        "attenuation_distance": 15
+      }
     ]
   },
   "wild.red_clad_ghost.hurt": {
@@ -1482,6 +1494,114 @@
     "subtitle": "subtitles.riftstrata.wild.corpse_dog.gnaw",
     "sounds": [
       "riftstrata:wild/corpse_dog/gnaw"
+    ]
+  },
+  "wild.acid_beetle.slither": {
+    "subtitle": "subtitles.riftstrata.wild.acid_beetle.slither",
+    "sounds": [
+      {
+        "name": "riftstrata:wild/acid_beetle/slither",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "wild.acid_beetle.vent": {
+    "subtitle": "subtitles.riftstrata.wild.acid_beetle.vent",
+    "sounds": [
+      {
+        "name": "riftstrata:wild/acid_beetle/vent",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "blood_sac_crawler_pulse": {
+    "subtitle": "subtitles.riftstrata.blood_sac_crawler_pulse",
+    "sounds": [
+      "riftstrata:entity/blood_sac_crawler_pulse"
+    ]
+  },
+  "blood_sac_crawler_feet": {
+    "subtitle": "subtitles.riftstrata.blood_sac_crawler_feet",
+    "sounds": [
+      "riftstrata:entity/blood_sac_crawler_feet"
+    ]
+  },
+  "blood_sac_crawler_tense": {
+    "subtitle": "subtitles.riftstrata.blood_sac_crawler_tense",
+    "sounds": [
+      "riftstrata:entity/blood_sac_crawler_tense"
+    ]
+  },
+  "blood_sac_crawler_forage": {
+    "subtitle": "subtitles.riftstrata.blood_sac_crawler_forage",
+    "sounds": [
+      "riftstrata:entity/blood_sac_crawler_forage"
+    ]
+  },
+  "blood_sac_crawler_hurt": {
+    "subtitle": "subtitles.riftstrata.blood_sac_crawler_hurt",
+    "sounds": [
+      "riftstrata:entity/blood_sac_crawler_hurt"
+    ]
+  },
+  "blood_sac_crawler_death": {
+    "subtitle": "subtitles.riftstrata.blood_sac_crawler_death",
+    "sounds": [
+      "riftstrata:entity/blood_sac_crawler_death"
+    ]
+  },
+  "crimson_hunter.scrape": {
+    "subtitle": "subtitles.riftstrata.crimson_hunter.scrape",
+    "sounds": [
+      {
+        "name": "riftstrata:wild/crimson_hunter/scrape",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "crimson_hunter.push": {
+    "subtitle": "subtitles.riftstrata.crimson_hunter.push",
+    "sounds": [
+      {
+        "name": "riftstrata:wild/crimson_hunter/push",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "crimson_hunter.recover": {
+    "subtitle": "subtitles.riftstrata.crimson_hunter.recover",
+    "sounds": [
+      {
+        "name": "riftstrata:wild/crimson_hunter/recover",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "crimson_hunter.hurt": {
+    "subtitle": "subtitles.riftstrata.crimson_hunter.hurt",
+    "sounds": [
+      {
+        "name": "riftstrata:wild/crimson_hunter/hurt",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "crimson_hunter.death": {
+    "subtitle": "subtitles.riftstrata.crimson_hunter.death",
+    "sounds": [
+      {
+        "name": "riftstrata:wild/crimson_hunter/death",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "crimson_hunter.step": {
+    "subtitle": "subtitles.riftstrata.crimson_hunter.step",
+    "sounds": [
+      {
+        "name": "riftstrata:wild/crimson_hunter/step",
+        "attenuation_distance": 12
+      }
     ]
   }
 }

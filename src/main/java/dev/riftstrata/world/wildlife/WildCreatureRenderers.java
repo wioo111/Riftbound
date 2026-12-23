@@ -115,7 +115,11 @@ public final class WildCreatureRenderers {
                 });
             }
         }
-        @Override public ResourceLocation getModelResource(T mob) { return model; }
+        @Override public ResourceLocation getModelResource(T mob) {
+            if (mob instanceof BoneStitcher && (mob.getUUID().getLeastSignificantBits()&1L)!=0)
+                return new ResourceLocation("riftstrata","geo/bone_stitcher_alt.geo.json");
+            return model;
+        }
         @Override public ResourceLocation getTextureResource(T mob) {
             if (mob instanceof LongNightBeast.Drowner drowner) {
                 int variant = DrownerImmersion.variant(drowner);
@@ -123,6 +127,10 @@ public final class WildCreatureRenderers {
             }
             if (mob instanceof IronMaskPrisoner && (mob.getUUID().getLeastSignificantBits()&1L)!=0)
                 return new ResourceLocation("riftstrata","textures/entity/iron_mask_prisoner_alt.png");
+            if (mob instanceof BoneStitcher && (mob.getUUID().getLeastSignificantBits()&1L)!=0)
+                return new ResourceLocation("riftstrata","textures/entity/bone_stitcher_alt.png");
+            if (mob instanceof AcidBeetle && (mob.getUUID().getLeastSignificantBits()&1L)!=0)
+                return new ResourceLocation("riftstrata","textures/entity/acid_beetle_ochre.png");
             if (mob instanceof CorpseDog) {
                 int v=Math.floorMod(mob.getUUID().hashCode(),3);
                 if(v>0)return new ResourceLocation("riftstrata","textures/entity/corpse_dog_worn"+v+".png");
