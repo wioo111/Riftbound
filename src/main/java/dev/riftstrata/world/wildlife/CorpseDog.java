@@ -226,8 +226,8 @@ public final class CorpseDog extends WildMonster {
         @Override public boolean canContinueToUse(){
             if(!(level() instanceof ServerLevel world)||getTarget()!=null||carrion==null||world.getGameTime()>=until)return false;
             if(hunterNear(world,carrion))return false;
-            if(hunterClue)return CrimsonHunter.findCarrion(CorpseDog.this).filter(c->!c.waitForHunter()
-                && c.item()==carrion && linkedEligible(c.item())).isPresent();
+            if(hunterClue)return carrion instanceof ItemEntity item&&linkedEligible(item)
+                && CrimsonHunter.inspectCarrion(CorpseDog.this,item).filter(c->!c.waitForHunter()).isPresent();
             return carrion instanceof ItemEntity item?admissible(item,world):corpse(carrion);
         }
         @Override public boolean requiresUpdateEveryTick(){return true;}

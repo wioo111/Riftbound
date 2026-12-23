@@ -52,6 +52,20 @@ public final class CrimsonHunter extends Monster implements GeoEntity {
     public record CarrionClue(CrimsonHunter hunter,ItemEntity item,boolean waitForHunter){}
     UUID currentPrey(){return activePrey;}
     public int textureVariant(){return Math.floorMod(getUUID().hashCode(),3);}
+    /** Validate the exact original, currently loaded residue without choosing another item or scanning the area. */
+    public static Optional<CarrionClue> inspectCarrion(Mob seeker,ItemEntity item){
+        if(!(seeker.level() instanceof ServerLevel level)||seeker.getTarget()!=null
+                ||item==null||item.level()!=level||!item.isAlive()||item.isRemoved()
+                ||seeker.distanceToSqr(item)>144||!level.hasChunkAt(item.blockPosition())
+                ||level.getEntity(item.getUUID())!=item)return Optional.empty();
+        var proof=CrimsonHunterCarrion.validProof(item,level);
+        if(proof==null)return Optional.empty();
+        CrimsonHunter hunter=level.getEntity(proof.getUUID("Hunter")) instanceof CrimsonHunter h && h.isAlive()?h:null;
+        boolean waiting=hunter!=null && (hunter.distanceToSqr(item)<=16
+                || hunter.getTarget()!=null&&hunter.distanceToSqr(item)<=144);
+        return Optional.of(new CarrionClue(hunter,item,waiting));
+    }
+
     public static Optional<CarrionClue> findCarrion(Mob seeker){
         if(!(seeker.level() instanceof ServerLevel level)||seeker.getTarget()!=null)return Optional.empty();
         CarrionClue best=null;double bestDistance=144;
@@ -59,13 +73,10 @@ public final class CrimsonHunter extends Monster implements GeoEntity {
         level.getEntities(net.minecraft.world.level.entity.EntityTypeTest.forClass(ItemEntity.class),
                 seeker.getBoundingBox().inflate(12,4,12),CrimsonHunterCarrion::marked,items,8);
         for(ItemEntity item:items){
-            var proof=CrimsonHunterCarrion.validProof(item,level);
-            if(proof==null)continue;
             double distance=seeker.distanceToSqr(item);if(distance>bestDistance)continue;
-            CrimsonHunter hunter=level.getEntity(proof.getUUID("Hunter")) instanceof CrimsonHunter h && h.isAlive()?h:null;
-            boolean waiting=hunter!=null && (hunter.distanceToSqr(item)<=16
-                    || hunter.getTarget()!=null&&hunter.distanceToSqr(item)<=144);
-            bestDistance=distance;best=new CarrionClue(hunter,item,waiting);
+            var clue=inspectCarrion(seeker,item);
+            if(clue.isEmpty())continue;
+            bestDistance=distance;best=clue.get();
         }
         return Optional.ofNullable(best);
     }
