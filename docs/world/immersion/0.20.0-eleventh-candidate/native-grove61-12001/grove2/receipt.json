@@ -1,0 +1,120 @@
+{
+  "seed": 12001,
+  "production_sha": "a1ff7a0eaf2906b98ae41c277d770f479d1e3767b1a73c3049c6ae6d9a89271a",
+  "fixture_sha": "00051be4901d78cee9f7102cad3199d58f034fcb257b76035f4c8aac454910a4",
+  "raw_sha": "385831d890d2298e4c445d6a906f063c630c71d5a98f702cd7e5310e5941f59b",
+  "exit": 0,
+  "dimensions": [
+    "minecraft:overworld",
+    "minecraft:the_end",
+    "minecraft:the_nether",
+    "riftstrata:far_rift"
+  ],
+  "stop": [
+    "observer-terminal"
+  ],
+  "events": [
+    "ARM_READY seed=12001 sites=1 initial_full=0 zero_force=true",
+    "BEGIN site=grove center=-230,-98 initial=(-3767.5, 240.0, -1559.5) far=true",
+    "LOAD site=grove x=-231 z=-99 new=true",
+    "LOAD site=grove x=-231 z=-98 new=true",
+    "LOAD site=grove x=-231 z=-97 new=true",
+    "LOAD site=grove x=-230 z=-99 new=true",
+    "LOAD site=grove x=-230 z=-98 new=true",
+    "LOAD site=grove x=-230 z=-97 new=true",
+    "LOAD site=grove x=-229 z=-99 new=true",
+    "LOAD site=grove x=-229 z=-98 new=true",
+    "LOAD site=grove x=-229 z=-97 new=true",
+    "WINDOW site=grove ticks=399 full=9 new=9 distance=96.0 force=0 creative=true",
+    "PASS_PLAYER_WINDOWS seed=12001 sites=1",
+    "READY_FOR_CLEAN_STOP"
+  ],
+  "new_full_windows": {
+    "grove": true
+  },
+  "clean": true,
+  "donor_unchanged": true,
+  "forcing": false,
+  "eligible_denominator": "9 FULL each selected window; no general frequency or chunk-generation CPU-time claim",
+  "positive": {
+    "grove": true
+  },
+  "cold": {
+    "grove": {
+      "qualified": true,
+      "hits": [
+        {
+          "origin": [
+            -3674,
+            68,
+            -1561
+          ],
+          "rot": 0,
+          "signature": 55,
+          "floor": true,
+          "dry_lanes": [
+            [
+              [
+                -3679,
+                68,
+                -1557
+              ],
+              [
+                -3678,
+                68,
+                -1557
+              ],
+              [
+                -3677,
+                68,
+                -1557
+              ],
+              [
+                -3676,
+                68,
+                -1557
+              ],
+              [
+                -3675,
+                68,
+                -1557
+              ],
+              [
+                -3674,
+                68,
+                -1557
+              ],
+              [
+                -3673,
+                68,
+                -1557
+              ],
+              [
+                -3672,
+                68,
+                -1557
+              ],
+              [
+                -3671,
+                68,
+                -1557
+              ],
+              [
+                -3670,
+                68,
+                -1557
+              ],
+              [
+                -3669,
+                68,
+                -1557
+              ]
+            ]
+          ]
+        }
+      ],
+      "actual_cold_FULL": true,
+      "boundary": "cold typed continuity only, not actual survival travel"
+    }
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "seed": 12001,
+  "production_sha": "a1ff7a0eaf2906b98ae41c277d770f479d1e3767b1a73c3049c6ae6d9a89271a",
+  "fixture_sha": "25a81ab13de5df8327cc95ea6d1000c5413749b9f23f97cfe9797aac162b23f0",
+  "raw_sha": "dcc9a33da2cf1313d9befa869f4006af1b12a6f1fa7f07039259286aeb877ec9",
+  "exit": 0,
+  "dimensions": [
+    "minecraft:overworld",
+    "minecraft:the_end",
+    "minecraft:the_nether",
+    "riftstrata:far_rift"
+  ],
+  "stop": [
+    "observer-terminal"
+  ],
+  "events": [
+    "ARM_READY seed=12001 sites=1 initial_full=0 zero_force=true",
+    "BEGIN site=grove center=-243,-123 initial=(-3975.5, 240.0, -1959.5) far=true",
+    "LOAD site=grove x=-244 z=-124 new=true",
+    "LOAD site=grove x=-244 z=-123 new=true",
+    "LOAD site=grove x=-244 z=-122 new=true",
+    "LOAD site=grove x=-243 z=-124 new=true",
+    "LOAD site=grove x=-243 z=-123 new=true",
+    "LOAD site=grove x=-243 z=-122 new=true",
+    "LOAD site=grove x=-242 z=-124 new=true",
+    "LOAD site=grove x=-242 z=-123 new=true",
+    "LOAD site=grove x=-242 z=-122 new=true",
+    "WINDOW site=grove ticks=428 full=9 new=9 distance=96.0 force=0 creative=true",
+    "PASS_PLAYER_WINDOWS seed=12001 sites=1",
+    "READY_FOR_CLEAN_STOP"
+  ],
+  "new_full_windows": {
+    "grove": true
+  },
+  "clean": true,
+  "donor_unchanged": true,
+  "forcing": false,
+  "eligible_denominator": "9 FULL each selected window; no general frequency or chunk-generation CPU-time claim",
+  "positive": {
+    "grove": false
+  },
+  "cold": {
+    "grove": {
+      "qualified": false,
+      "hits": [],
+      "actual_cold_FULL": true,
+      "boundary": "cold typed continuity only, not actual survival travel"
+    }
+  }
+}

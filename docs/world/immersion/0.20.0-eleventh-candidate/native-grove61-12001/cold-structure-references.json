@@ -1,0 +1,26 @@
+{
+  "1": {
+    "site": [
+      -243,
+      -123
+    ],
+    "structures": {
+      "References": {
+        "minecraft:mineshaft": [
+          -515396075761
+        ]
+      },
+      "starts": {}
+    }
+  },
+  "2": {
+    "site": [
+      -230,
+      -98
+    ],
+    "structures": {
+      "References": {},
+      "starts": {}
+    }
+  }
+}
