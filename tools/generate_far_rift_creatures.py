@@ -613,3 +613,5 @@ if __name__ == '__main__':
     import generate_lost_sentinel_immersion  # independent authored layer after base sentinel
     import immersion_star_deer
     immersion_star_deer.deer()
+    import immersion_rift_hound
+    immersion_rift_hound.hound()

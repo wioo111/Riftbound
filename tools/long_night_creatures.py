@@ -360,7 +360,12 @@ def rig_for(identifier,palette,h,windup):
         for clip,frames in (("listen",{0:ZERO,windup//2:[16,0,0],windup:[29,0,0]}),
                             ("action",{0:[29,0,0],5:[37,0,0],18:ZERO})):
             g.clips[clip]["bones"]["jaw"]={"rotation":{str(t/20):v for t,v in frames.items()}}
-    if identifier=="wendigo":
+    if identifier=="wraith":
+        from immersion import wraith
+        wraith.enhance(g,windup)
+        g.save(2.7,3.6)
+        wraith.save_variant(g)
+    elif identifier=="wendigo":
         from immersion import wendigo
         wendigo.enhance(g,windup)
         g.save(4.5, 3.6)
@@ -405,6 +410,9 @@ def generate(with_audio=False):
     from immersion_drowner import generate as drowner
     drowner.generate(); drowner.fragments()
     if with_audio: drowner.audio()
+    from immersion_night_hag import generate as hag
+    hag.generate(); hag.habitat(); hag.fragments()
+    if with_audio: hag.audio()
     dump(TOOLS / "en_us.json",en); dump(TOOLS / "zh_cn.json",zh); dump(TOOLS / "sounds.json",sounds)
 
 if __name__=="__main__":

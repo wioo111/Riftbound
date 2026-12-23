@@ -60,6 +60,8 @@ public final class RiftLifeRenderer {
         @Override public ResourceLocation getModelResource(T mob) {
             if (mob instanceof StarDeer && (mob.getUUID().getLeastSignificantBits()&1L)!=0)
                 return new ResourceLocation(Riftstrata.ID,"geo/star_deer_alt.geo.json");
+            if (mob instanceof RiftHound && (mob.getUUID().getLeastSignificantBits()&1L)!=0)
+                return new ResourceLocation(Riftstrata.ID,"geo/rift_hound_alt.geo.json");
             return geometry;
         }
         @Override public ResourceLocation getTextureResource(T mob) {
@@ -73,6 +75,8 @@ public final class RiftLifeRenderer {
             }
             if (mob instanceof StarDeer && (mob.getUUID().getLeastSignificantBits()&1L)!=0)
                 return new ResourceLocation(Riftstrata.ID,"textures/entity/star_deer_alt.png");
+            if (mob instanceof RiftHound && (mob.getUUID().getLeastSignificantBits()&1L)!=0)
+                return new ResourceLocation(Riftstrata.ID,"textures/entity/rift_hound_alt.png");
             return skin;
         }
         @Override public ResourceLocation getAnimationResource(T mob) { return clips; }

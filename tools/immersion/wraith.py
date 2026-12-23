@@ -65,14 +65,7 @@ def save_variant(g):
    if a:variant.putpixel((x,y),(min(255,r+9),min(255,gc+4),max(0,b-5),a))
  variant.save(old.ASSET/"textures/entity/wraith_mist.png",optimize=False)
 def generate():
- saved=Rig.save
- def save(g,h,w):
-  enhance(g,22)
-  saved(g,h,max(w,3.6))
-  save_variant(g)
- Rig.save=save
- try:old.rig_for("wraith",old.MODELS["wraith"][2],30,22)
- finally:Rig.save=saved
+ old.rig_for("wraith",old.MODELS["wraith"][2],30,22)
 def audio():
  dest=old.ASSET/"sounds/wild/wraith";sr=24000
  for cue,duration,seed in (("drift",1.2,29401),("manifest",.43,29402)):

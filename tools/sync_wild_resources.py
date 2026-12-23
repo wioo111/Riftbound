@@ -39,12 +39,16 @@ def wild_fragment(filename):
 
 def night_fragment(filename):
     result=load(TOOLS/"long_night_creatures"/filename)
-    for species, folder in (("mimic","living_mimic"),("drowner","immersion_drowner")):
+    for species, folder in (("mimic","living_mimic"),("drowner","immersion_drowner"),("night_hag","immersion_night_hag")):
         prefix = f"night.{species}." if filename == "sounds.json" else f"subtitles.riftstrata.night.{species}."
         overlay_species(result,load(TOOLS/folder/filename),prefix=prefix)
     for cue,pair in {"howl":("A distant howl","远处狼嗥"),"growl":("Werewolf snarls","狼人低吼"),"scrape":("Claws scrape the ground","狼爪刨土")}.items():
         sound=f"night.werewolf.{cue}"; key=f"subtitles.riftstrata.{sound}"
         if filename=="sounds.json":result[sound]={"subtitle":key,"sounds":[f"riftstrata:wild/werewolf/{cue}"]}
+        else:result[key]=pair[0 if filename=="en_us.json" else 1]
+    for cue,pair in {"drift":("A faint spectral hum","幽风低鸣"),"manifest":("A wraith takes shape","虚灵现形")}.items():
+        sound=f"night.wraith.{cue}";key=f"subtitles.riftstrata.{sound}"
+        if filename=="sounds.json":result[sound]={"subtitle":key,"sounds":[f"riftstrata:wild/wraith/{cue}"]}
         else:result[key]=pair[0 if filename=="en_us.json" else 1]
     cues={"branch":("A branch snaps","枯枝折裂"),"breath":("Wendigo pants","温迪戈粗喘"),"impact":("Heavy impact","沉重撞响")}
     for cue, pair in cues.items():
@@ -91,6 +95,7 @@ def main():
             butterfly_fragment(language + ".json"),
             load(ROOT / "art/immersion/lost_sentinel" / (language + ".json")),
             load(TOOLS / "immersion_star_deer_fragments" / (language + ".json")),
+            load(TOOLS / "immersion_rift_hound_fragments" / (language + ".json")),
             load(ROOT / "art/immersion/court_guard" / (language + ".json")),
             load(TOOLS / "long_night_trail_translations.json")[language],
             load(TOOLS / "long_night_e_locales.json")[language],
@@ -117,6 +122,7 @@ def main():
     append(sounds, butterfly_fragment("sounds.json"), soundkeys)
     append(sounds, load(ROOT/"art/immersion/lost_sentinel"/"sounds.json"), soundkeys)
     append(sounds, load(TOOLS/"immersion_star_deer_fragments"/"sounds.json"), soundkeys)
+    append(sounds, load(TOOLS/"immersion_rift_hound_fragments"/"sounds.json"), soundkeys)
     append(sounds, load(ROOT/"art/immersion/court_guard"/"sounds.json"), soundkeys)
     append(sounds, load(TOOLS / "long_night_e_sounds.json"), soundkeys)
     append(sounds, story.get("sounds", {}), soundkeys)

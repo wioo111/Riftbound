@@ -48,6 +48,7 @@ public final class WildCreatureRenderers {
         @Override public void render(T mob, float yaw, float partial, com.mojang.blaze3d.vertex.PoseStack pose,
                                       MultiBufferSource buffers, int light) {
             if (mob instanceof RedCladGhost ghost) RedGhostTrace.render(ghost, pose, buffers, partial);
+            if (mob instanceof LongNightBeast.Hag hag) NightHagTrace.render(hag, pose, buffers, partial);
             super.render(mob, yaw, partial, pose, buffers, light);
         }
         @Override protected float getDeathMaxRotation(T mob) { return 0; }
@@ -57,6 +58,9 @@ public final class WildCreatureRenderers {
             if (mob instanceof RedCladGhost ghost && mob.shouldRender(x,y,z)
                     && ghost.clothTrace().filter(p -> ghost.level().hasChunkAt(p))
                             .map(p -> frustum.isVisible(new net.minecraft.world.phys.AABB(p).inflate(.6))).orElse(false)) return true;
+            if (mob instanceof LongNightBeast.Hag hag && mob.shouldRender(x,y,z)
+                    && hag.immersionBasket().filter(p -> hag.level().hasChunkAt(p))
+                        .map(p -> frustum.isVisible(new net.minecraft.world.phys.AABB(p).inflate(.6))).orElse(false)) return true;
             // Fallen articulated creatures can extend outside their upright hitboxes.
             // Preserve ordinary distance and live-entity culling.
             return mob.isDeadOrDying() && mob.shouldRender(x, y, z)
@@ -83,6 +87,13 @@ public final class WildCreatureRenderers {
             }
             if (mob instanceof LongNightBeast.Wendigo)
                 getBone("antler_variant").ifPresent(bone -> bone.setHidden((mob.getUUID().getLeastSignificantBits() & 1L) != 0));
+            if (mob instanceof LongNightBeast.Wraith ghost) {
+                float lag = WraithMotionVisual.lag(ghost);
+                for (int i=0;i<5;i++) {
+                    final float add=lag*(i+1)/5;
+                    getBone("vapour_"+i).ifPresent(bone -> bone.setRotY(bone.getRotY()+add));
+                }
+            }
             if (mob instanceof LongNightBeast.Werewolf) {
                 long id=mob.getUUID().getLeastSignificantBits();
                 getBone("ear_tip").ifPresent(bone -> bone.setHidden((id & 2L)!=0));
@@ -101,6 +112,10 @@ public final class WildCreatureRenderers {
                 int variant = DrownerImmersion.variant(drowner);
                 if (variant > 0) return new ResourceLocation("riftstrata", "textures/entity/drowner_variant_" + variant + ".png");
             }
+            if (mob instanceof LongNightBeast.Wraith ghost && WraithMotionVisual.neutralMist(ghost))
+                return new ResourceLocation("riftstrata","textures/entity/wraith_mist.png");
+            if (mob instanceof LongNightBeast.Hag hag && NightHagImmersion.variant(hag)>0)
+                return new ResourceLocation("riftstrata","textures/entity/night_hag_variant_"+NightHagImmersion.variant(hag)+".png");
             if (mob instanceof LongNightBeast.Werewolf && (mob.getUUID().getLeastSignificantBits()&1L)!=0)
                 return new ResourceLocation("riftstrata","textures/entity/werewolf_ash.png");
             if (mob instanceof RedCladGhost ghost && ghost.textureVariant() > 0)

@@ -221,7 +221,7 @@ abstract class LongNightBeast extends WildMonster {
         @Override Profile profile(){return Profile.WRAITH;}
         @Override public MobType getMobType(){return MobType.UNDEAD;}
         @Override protected void announce(LivingEntity t){
-            setInvisible(false); super.announce(t);
+            setInvisible(false); WraithPresence.manifested(this); super.announce(t);
         }
         @Override public boolean hurt(DamageSource source,float value){
             if(source.getDirectEntity() instanceof dev.riftstrata.world.wildweapons.WildArrow arrow
@@ -234,6 +234,7 @@ abstract class LongNightBeast extends WildMonster {
         void revealAndRetreat(Vec3 at){fleeFrom=at; fleeTicks=40; setInvisible(false); interrupt(60); setTarget(null); cue("alert",.7f);}
         @Override protected void customServerAiStep(){
             super.customServerAiStep();
+            WraithPresence.tick(this);
             if(fleeTicks>0){
                 if(--fleeTicks%9==0){
                     Vec3 offset=position().subtract(fleeFrom).multiply(1,0,1).normalize().scale(5);
@@ -457,6 +458,21 @@ abstract class LongNightBeast extends WildMonster {
         }
     }
     static final class Hag extends LongNightBeast {
+        private NightHagImmersion immersion;
+        private NightHagImmersion immersion(){if(immersion==null)immersion=new NightHagImmersion();return immersion;}
+        private static final net.minecraft.network.syncher.EntityDataAccessor<Integer> POSE =
+                net.minecraft.network.syncher.SynchedEntityData.defineId(Hag.class,net.minecraft.network.syncher.EntityDataSerializers.INT);
+        private static final net.minecraft.network.syncher.EntityDataAccessor<java.util.Optional<BlockPos>> BASKET =
+                net.minecraft.network.syncher.SynchedEntityData.defineId(Hag.class,net.minecraft.network.syncher.EntityDataSerializers.OPTIONAL_BLOCK_POS);
+        @Override protected void defineSynchedData(){super.defineSynchedData();entityData.define(POSE,0);entityData.define(BASKET,java.util.Optional.empty());}
+        int immersionPose(){return entityData.get(POSE);}
+        void setImmersionPose(int value){entityData.set(POSE,value);}
+        java.util.Optional<BlockPos> immersionBasket(){return entityData.get(BASKET);}
+        void setImmersionBasket(java.util.Optional<BlockPos> value){entityData.set(BASKET,value);}
+        @Override protected void customServerAiStep(){super.customServerAiStep();immersion().tick(this);}
+        @Override software.bernie.geckolib.core.animation.RawAnimation movementAnimation(boolean moving){return NightHagImmersion.movement(this,moving);}
+        @Override protected void announce(LivingEntity target){super.announce(target);immersion().beginWindup();}
+        @Override protected void duringWindup(LivingEntity target){immersion().windup(this);}
         Hag(EntityType<? extends Monster> type,Level level){super(type,level);}
         @Override Profile profile(){return Profile.HAG;}
         @Override protected boolean toleratesGlass(){return true;}
@@ -472,6 +488,7 @@ abstract class LongNightBeast extends WildMonster {
                         return super.canContinueToUse() && visibleForHag(getTarget());
                     }
                 });
+            goalSelector.addGoal(1,immersion().sitGoal(this));
         }
         private boolean visibleForHag(LivingEntity p){ return visibleForAction(p,profile().reach); }
         @Override protected void release(LivingEntity t,Vec3 direction){

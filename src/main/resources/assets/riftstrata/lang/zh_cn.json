@@ -718,8 +718,8 @@
   "entity.riftstrata.night_hag": "夜婆",
   "subtitles.riftstrata.night.night_hag.hurt": "夜婆受击",
   "subtitles.riftstrata.night.night_hag.death": "夜婆倒下",
-  "subtitles.riftstrata.night.night_hag.alert": "夜婆惊动",
-  "subtitles.riftstrata.night.night_hag.action": "夜婆低咒",
+  "subtitles.riftstrata.night.night_hag.alert": "夜婆起咒",
+  "subtitles.riftstrata.night.night_hag.action": "夜婆施咒",
   "entity.riftstrata.drowner": "水鬼",
   "subtitles.riftstrata.night.drowner.hurt": "水鬼呛颤",
   "subtitles.riftstrata.night.drowner.death": "残水泄落",
@@ -1442,5 +1442,16 @@
   "subtitles.riftstrata.rift.star_deer.drink": "星鹿饮水",
   "subtitles.riftstrata.rift.star_deer.antler": "晶角轻碰",
   "subtitles.riftstrata.rift.star_deer.hurt": "星鹿受伤",
-  "subtitles.riftstrata.rift.star_deer.death": "星鹿死亡"
+  "subtitles.riftstrata.rift.star_deer.death": "星鹿死亡",
+  "subtitles.riftstrata.night.night_hag.hum": "林间低哼",
+  "subtitles.riftstrata.night.night_hag.basket": "藤篓轻响",
+  "subtitles.riftstrata.night.night_hag.curse": "夜婆低咒",
+  "subtitles.riftstrata.night.wraith.drift": "幽风低鸣",
+  "subtitles.riftstrata.night.wraith.manifest": "虚灵现形",
+  "subtitles.riftstrata.rift.rift_hound.tear": "裂隙撕响",
+  "subtitles.riftstrata.rift.rift_hound.close": "猎犬合拢",
+  "subtitles.riftstrata.rift.rift_hound.claw": "猎犬爪响",
+  "subtitles.riftstrata.rift.rift_hound.bite": "猎犬撕咬",
+  "subtitles.riftstrata.rift.rift_hound.hurt": "猎犬受伤",
+  "subtitles.riftstrata.rift.rift_hound.death": "猎犬死亡"
 }
