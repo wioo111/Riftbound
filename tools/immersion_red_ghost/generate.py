@@ -56,6 +56,13 @@ def generate(target=ASSET):
                    ro('train_tip',{0:Z,t//3:[-13 if motion else -2,0,4],2*t//3:[-5,0,-4],t:Z})]
         rig.clip(name,t,tracks,True)
     loop('idle',80,False);loop('walk',48,True);loop('veil',18,False)
+    # Existing melee spell immunity remains visibly distinct: close sleeves into a guard
+    # and shift the two veil pieces inward; no body shrinking or levitation.
+    guard=rig.clips['veil']['bones']
+    for side,sign in [('l',1),('r',-1)]:
+        guard['arm_'+side]['rotation']={str(t/20):v for t,v in {0:[-17,0,-sign*22],9:[-24,0,-sign*30],18:[-17,0,-sign*22]}.items()}
+        guard['sleeve_'+side]['rotation']={str(t/20):v for t,v in {0:[-5,0,-sign*9],9:[-11,0,-sign*14],18:[-5,0,-sign*9]}.items()}
+        guard['veil_'+side]={'rotation':{str(t/20):v for t,v in {0:[3,0,sign*4],9:[7,0,sign*8],18:[3,0,sign*4]}.items()}}
     rig.clip('listen',13,[ro('head',{0:Z,4:[-2,13,0],9:[0,7,0],13:Z}),ro('veil_l',{0:Z,6:[-5,0,0],13:Z})])
     rig.clip('attack',16,[ro('arm_l',{0:Z,5:[-49,0,-14],8:[-28,0,12],16:Z}),ro('body',{0:Z,5:[-10,15,0],8:[13,-19,0],16:Z}),ro('sleeve_l',{0:Z,7:[15,0,-8],12:[-8,0,2],16:Z})])
     rig.clip('action',19,[ro('arm_r',{0:Z,8:[-78,0,15],12:[-30,0,0],19:Z}),ro('body',{0:Z,8:[-8,17,0],19:Z}),ro('train_tip',{0:Z,8:[0,0,9],19:Z})])
