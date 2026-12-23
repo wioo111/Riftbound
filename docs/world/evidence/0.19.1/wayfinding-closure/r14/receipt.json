@@ -1,0 +1,20 @@
+{
+  "seed":12001,
+  "production_sha256":"a0eb564ab5e5f2636f559e4c88e92bb7cf9761ab69c702d05767c543a42cf2e4",
+  "private_observer_sha256":"9fc1df1ca8c95e170c16652529d5c317c4b6107a23cdfa7c32a2036260fcf117",
+  "forge":"47.3.0",
+  "variant":"isolated synthetic Survival player, actual ServerLevel collision-based motion along preread native route; one actual doTick per server END tick without native link registration, no air injection",
+  "initial_start":"natural buoy at (349,64,-535), controlled initial placement only",
+  "natural_dry_bell":"(350,55,-535)",
+  "water_sample_ticks":127,
+  "minimum_air_supply":173,
+  "air_supply_at_dry_bell":221,
+  "returned_to_original_buoy":true,
+  "normal_stop":true,
+  "stdout_eof":true,
+  "java_exit_code":0,
+  "saved_dimensions":["minecraft:overworld","minecraft:the_nether","minecraft:the_end","riftstrata:far_rift"],
+  "forced_chunks_remaining":0,
+  "limitations":"No GUI, human or authenticated client; no blind map reading; no teleport after initial placement; no bubble column claimed; R13 omitting the player's network-driven native tick failed with water=0 and air=300, despite reaching the bell.",
+  "separate_no_village_disk_check":"spawn (80,68,208), 121 FULL chunks over chunk X=0..10,Z=8..18, no vanilla village starts or refs, scope limited to surveyed footprint"
+}
