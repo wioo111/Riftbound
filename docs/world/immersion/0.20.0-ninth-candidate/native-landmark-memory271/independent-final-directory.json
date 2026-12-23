@@ -1,0 +1,16 @@
+[
+  {
+    "Target": "riftstrata:far_rift_palace",
+    "Anchor": 307863263121488,
+    "LandmarkRoot": 476741369925,
+    "Ruined": 0,
+    "Evidence": "verified_landmark_area"
+  },
+  {
+    "Target": "riftstrata:far_rift_shipyard",
+    "Anchor": 391426149781588,
+    "LandmarkRoot": 670014898264,
+    "Ruined": 0,
+    "Evidence": "verified_landmark_area"
+  }
+]

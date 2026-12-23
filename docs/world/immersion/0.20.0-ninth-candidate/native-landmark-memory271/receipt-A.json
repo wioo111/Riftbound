@@ -1,0 +1,41 @@
+{
+  "arm": "A",
+  "row": {
+    "Target": "riftstrata:far_rift_palace",
+    "Anchor": 307863263121488,
+    "LandmarkRoot": 476741369925,
+    "Ruined": 0,
+    "Evidence": "verified_landmark_area"
+  },
+  "anchor": [
+    1120,
+    80,
+    1793
+  ],
+  "directorySha": "ae2cded8579e6c82f49e8b7a95b64e8bafc564dee328992e02775b46142f8cd7",
+  "directoryRows": 1,
+  "actor": "f2719000-0000-4000-8000-000000000001",
+  "actualPos": [
+    1112.5,
+    73.0,
+    1784.5
+  ],
+  "health": 20.0,
+  "actorSha": "ab3f34e91893a4754483712473db4f06afa5208dbf4fff8207c98a95f7601a7c",
+  "forceZero": true,
+  "trueRootsUnchanged": true,
+  "rawSha": "bafe722c2e565a2bc41d5c12fda27e9dbbad670d4547b51f63603982dfca3ff7",
+  "javaExit": 0,
+  "dimensions": [
+    "minecraft:overworld",
+    "minecraft:the_nether",
+    "minecraft:the_end",
+    "riftstrata:far_rift"
+  ],
+  "originalTree": [
+    43,
+    "c8a2a93b86585314926078eed938e18c3ad96467da199fc2192855f1a70fa169"
+  ],
+  "prod": "ce374b504b803f0b6d2376bfd5453fa8c06104da65f141db2a0ffb7f6ea024f4",
+  "fixture": "f85f6dcaf05bd412ccadbf5a74771732af75e5c507a694d3eabf1ad6013b8d4a"
+}

@@ -1,0 +1,102 @@
+{
+  "original_all_hashes": {
+    "LandmarkDirectoryContract.java": "dc0cfab356e986da2246ee6ace45e542185547e7e86a927e3495bb22e405b872",
+    "LandmarkMemoryNative.java": "f7725af076dcccc0426d3884528dd1ef333186bca0d411a07b6e482301abb35b",
+    "run-native.py": "0aba5b47ddbb7e0866ce1246b638745b449b20c5c8d3c6f84d8431f493b12a85",
+    "build-native.sh": "2b0133e9b57e090ff4d87c8b13dc0903b19e0120c73f3360ee53cc1022cd9143",
+    "landmark-memory-v3.patch": "de541a9d5662c75f977d4d3203ddaac3a9b019a2aea5137299ceb1684b85f566",
+    "Observer.jar": "f85f6dcaf05bd412ccadbf5a74771732af75e5c507a694d3eabf1ad6013b8d4a",
+    "art.log": "21b198bd7948660164a889e825431641c48489073235692b752b5d336f401eda",
+    "contract-javac.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "contract.log": "230a48b7d16c227eda0ed5cfc7aa96c41086a82f014f391218c207ca4601c834",
+    "first-unbootstrapped-contract-stdout.log": "c444766725ece058b6fb5782a934df78888189016e3d5c4f4167b3239e7d9a74",
+    "javac.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "native-A.log": "bafe722c2e565a2bc41d5c12fda27e9dbbad670d4547b51f63603982dfca3ff7",
+    "native-B.log": "75c0c5fa49203684fae6c768ff3b426b621c3e2beb9bca125811c2ffe685b702",
+    "independent-final-directory.json": "3fd3f92e94c81294154496e90e9c0ddd3a5312c7c259f79dc6351241a70d0403",
+    "receipt-A.json": "526c61b4324ca44c1999d06999f586c2459edf4c72826cfb76a0c4cbd5caf97a",
+    "receipt-B.json": "a2fcde98f21356f26780259ac11fc6231d0a5b3b809a23c776e7bc0212847687",
+    "f2719000-0000-4000-8000-000000000001.dat": "ab3f34e91893a4754483712473db4f06afa5208dbf4fff8207c98a95f7601a7c",
+    "f2719000-0000-4000-8000-000000000002.dat": "74d4c9f691d94e8cff938c76cdea2c1897fced4bdfc0c988aaab1ff987fc338e",
+    "riftstrata_wayfinding_directory.dat": "48e3cce5b0aa26ec84aa56c8ca189746c6129bd43782836a1e8fca97c49b9e83",
+    "README.md": "f24830b647220d514ba3c2867d2ce76d994246df776b99159351b5c372ffee0e"
+  },
+  "archived_without_observer_jar": {
+    "LandmarkDirectoryContract.java": {
+      "original_sha256": "dc0cfab356e986da2246ee6ace45e542185547e7e86a927e3495bb22e405b872",
+      "archived_sha256": "dc0cfab356e986da2246ee6ace45e542185547e7e86a927e3495bb22e405b872"
+    },
+    "LandmarkMemoryNative.java": {
+      "original_sha256": "f7725af076dcccc0426d3884528dd1ef333186bca0d411a07b6e482301abb35b",
+      "archived_sha256": "f7725af076dcccc0426d3884528dd1ef333186bca0d411a07b6e482301abb35b"
+    },
+    "run-native.py": {
+      "original_sha256": "0aba5b47ddbb7e0866ce1246b638745b449b20c5c8d3c6f84d8431f493b12a85",
+      "archived_sha256": "53c34467a87056cfa2504c1b76bd3f402ce65262756e999a9169e9e71507d272"
+    },
+    "build-native.sh": {
+      "original_sha256": "2b0133e9b57e090ff4d87c8b13dc0903b19e0120c73f3360ee53cc1022cd9143",
+      "archived_sha256": "a449275a39ff1a4e57e94b67fdd9579eddd07248596b1f678e384c0bd28fcaea"
+    },
+    "landmark-memory-v3.patch": {
+      "original_sha256": "de541a9d5662c75f977d4d3203ddaac3a9b019a2aea5137299ceb1684b85f566",
+      "archived_sha256": "de541a9d5662c75f977d4d3203ddaac3a9b019a2aea5137299ceb1684b85f566"
+    },
+    "art.log": {
+      "original_sha256": "21b198bd7948660164a889e825431641c48489073235692b752b5d336f401eda",
+      "archived_sha256": "77cfbbdc3537589054951fe4bd11612686261f5aebd4a725473e40904575f413"
+    },
+    "contract-javac.log": {
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "archived_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "contract.log": {
+      "original_sha256": "230a48b7d16c227eda0ed5cfc7aa96c41086a82f014f391218c207ca4601c834",
+      "archived_sha256": "230a48b7d16c227eda0ed5cfc7aa96c41086a82f014f391218c207ca4601c834"
+    },
+    "first-unbootstrapped-contract-stdout.log": {
+      "original_sha256": "c444766725ece058b6fb5782a934df78888189016e3d5c4f4167b3239e7d9a74",
+      "archived_sha256": "c444766725ece058b6fb5782a934df78888189016e3d5c4f4167b3239e7d9a74"
+    },
+    "javac.log": {
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "archived_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "native-A.log": {
+      "original_sha256": "bafe722c2e565a2bc41d5c12fda27e9dbbad670d4547b51f63603982dfca3ff7",
+      "archived_sha256": "241fed39344664c7f92807dc102325a59f201531ca74c944923ad56bb3ba85b9"
+    },
+    "native-B.log": {
+      "original_sha256": "75c0c5fa49203684fae6c768ff3b426b621c3e2beb9bca125811c2ffe685b702",
+      "archived_sha256": "c105834d5719ee2674345b56a70ac31b13a07ba26dcf12d502d99645d1613966"
+    },
+    "independent-final-directory.json": {
+      "original_sha256": "3fd3f92e94c81294154496e90e9c0ddd3a5312c7c259f79dc6351241a70d0403",
+      "archived_sha256": "3fd3f92e94c81294154496e90e9c0ddd3a5312c7c259f79dc6351241a70d0403"
+    },
+    "receipt-A.json": {
+      "original_sha256": "526c61b4324ca44c1999d06999f586c2459edf4c72826cfb76a0c4cbd5caf97a",
+      "archived_sha256": "526c61b4324ca44c1999d06999f586c2459edf4c72826cfb76a0c4cbd5caf97a"
+    },
+    "receipt-B.json": {
+      "original_sha256": "a2fcde98f21356f26780259ac11fc6231d0a5b3b809a23c776e7bc0212847687",
+      "archived_sha256": "a2fcde98f21356f26780259ac11fc6231d0a5b3b809a23c776e7bc0212847687"
+    },
+    "f2719000-0000-4000-8000-000000000001.dat": {
+      "original_sha256": "ab3f34e91893a4754483712473db4f06afa5208dbf4fff8207c98a95f7601a7c",
+      "archived_sha256": "ab3f34e91893a4754483712473db4f06afa5208dbf4fff8207c98a95f7601a7c"
+    },
+    "f2719000-0000-4000-8000-000000000002.dat": {
+      "original_sha256": "74d4c9f691d94e8cff938c76cdea2c1897fced4bdfc0c988aaab1ff987fc338e",
+      "archived_sha256": "74d4c9f691d94e8cff938c76cdea2c1897fced4bdfc0c988aaab1ff987fc338e"
+    },
+    "riftstrata_wayfinding_directory.dat": {
+      "original_sha256": "48e3cce5b0aa26ec84aa56c8ca189746c6129bd43782836a1e8fca97c49b9e83",
+      "archived_sha256": "48e3cce5b0aa26ec84aa56c8ca189746c6129bd43782836a1e8fca97c49b9e83"
+    },
+    "README.md": {
+      "original_sha256": "f24830b647220d514ba3c2867d2ce76d994246df776b99159351b5c372ffee0e",
+      "archived_sha256": "f24830b647220d514ba3c2867d2ce76d994246df776b99159351b5c372ffee0e"
+    }
+  }
+}

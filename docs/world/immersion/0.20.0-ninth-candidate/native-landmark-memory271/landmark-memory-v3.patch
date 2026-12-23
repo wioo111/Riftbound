@@ -1,0 +1,304 @@
+--- a/src/main/java/dev/riftstrata/world/wayfinding/WayfindingTargets.java
++++ b/src/main/java/dev/riftstrata/world/wayfinding/WayfindingTargets.java
+@@ -87,6 +87,44 @@
+         return Map.copyOf(m);
+     }
+ 
++    // Exact four telescope-only landmarks; the observatory is the viewpoint, not a target.
++    static final List<ResourceLocation> TELESCOPE_LANDMARKS = List.of(id("far_rift_palace"), id("far_rift_village"),
++            id("far_rift_whale"), id("far_rift_shipyard"));
++
++    static boolean telescopeLandmark(ResourceLocation key) { return TELESCOPE_LANDMARKS.contains(key); }
++
++    @Nullable static BlockPos witnessedLandmarkCenter(ServerLevel level, ResourceLocation target, LevelChunk chunk) {
++        var spec = get(target);
++        if (!telescopeLandmark(target) || spec == null || !spec.dimension().equals(level.dimension())) return null;
++        var type = level.registryAccess().registryOrThrow(Registries.STRUCTURE).get(spec.structure());
++        if (type == null) return null;
++        var start = chunk.getStartForStructure(type);
++        // This is a LevelChunk Load's actual stored root, never a reference or a candidate.
++        if (start == null || !start.isValid() || !start.getChunkPos().equals(chunk.getPos())
++                || start.getPieces().size() > 8) return null;
++        return start.getBoundingBox().getCenter();
++    }
++
++    // Explicit telescope query only. A previously cached AREA may have been witnessed before
++    // the directory existed. Recover it only from an actually loaded root, never from its prediction.
++    @Nullable static LevelChunk loadedLandmarkRoot(ServerLevel level,ResourceLocation target,BlockPos center) {
++        var spec=get(target);
++        if (spec==null || !telescopeLandmark(target) || !spec.dimension().equals(level.dimension())) return null;
++        var type=level.registryAccess().registryOrThrow(Registries.STRUCTURE).get(spec.structure());
++        var chunks=level.getChunkSource();
++        var local=chunks.getChunkNow(center.getX()>>4,center.getZ()>>4);
++        if (type==null || local==null) return null;
++        if (center.equals(witnessedLandmarkCenter(level,target,local))) return local;
++        var refs=local.getReferencesForStructure(type);
++        if (refs.size()>MAX_REFERENCES) return null;
++        for (var it=refs.iterator();it.hasNext();) {
++            long root=it.nextLong();
++            var loaded=chunks.getChunkNow(ChunkPos.getX(root),ChunkPos.getZ(root));
++            if (loaded!=null && center.equals(witnessedLandmarkCenter(level,target,loaded))) return loaded;
++        }
++        return null;
++    }
++
+     static boolean crystal(@Nullable Target t) { return t != null && t.feature() && "crystal_cavern".equals(t.recipe()); }
+ 
+     private static void alias(Map<ResourceLocation, Target> m, String alias, String canonical) {
+--- a/src/main/java/dev/riftstrata/world/wayfinding/WayfindingDirectory.java
++++ b/src/main/java/dev/riftstrata/world/wayfinding/WayfindingDirectory.java
+@@ -14,6 +14,7 @@
+ import net.minecraft.world.item.ItemStack;
+ import net.minecraft.world.item.MapItem;
+ import net.minecraft.world.level.saveddata.SavedData;
++import net.minecraft.world.level.ChunkPos;
+ 
+ /** Records only witnessed access points. A missing or unloaded chunk is never a negative observation. */
+ final class WayfindingDirectory extends SavedData {
+@@ -22,7 +23,9 @@
+     private static final int MAX_RECHARTS = 4096;
+     private static final int MAX_DEMOLITIONS = 4096;
+     private static final long RANGE_SQUARED = 3072L * 3072;
+-    private record Entry(ResourceLocation target, BlockPos at, String evidence, boolean ruined, boolean demolished) {}
++    private static final String LANDMARK_EVIDENCE = "verified_landmark_area";
++    private record Entry(ResourceLocation target, BlockPos at, String evidence, boolean ruined, boolean demolished,
++                         @Nullable Long landmarkRoot) {}
+     private final Map<ResourceLocation, List<Entry>> entries = new LinkedHashMap<>();
+ 
+     // Part of the original dimension directory; no extra saved data or ticking system.
+@@ -55,7 +58,7 @@
+         Entry best = null;
+         long dist = RANGE_SQUARED + 1;
+         for (var item : entries.getOrDefault(target, List.of())) {
+-            if (item.ruined() || !matchesTargetEvidence(target,item.evidence())
++            if (item.landmarkRoot() != null || item.ruined() || !matchesTargetEvidence(target,item.evidence())
+                     || demolished(target,item.at()) || !level.getWorldBorder().isWithinBounds(item.at())
+                     || Wayfinding.horizontalDistance(item.at(),excludeCenter) <= excludeSquared) continue;
+             long current = Wayfinding.horizontalDistance(origin,item.at());
+@@ -64,19 +67,61 @@
+         return best == null ? null : new Wayfinding.Result(Wayfinding.Status.ENTRANCE,level.dimension(),best.at(),best.evidence());
+     }
+ 
++    /** Horizontal bearing only; never exposed by the entrance directory's closest() query. */
++    @Nullable Wayfinding.Result closestLandmark(ServerLevel level, ResourceLocation target, BlockPos origin) {
++        var spec=WayfindingTargets.get(target);
++        if (!WayfindingTargets.telescopeLandmark(target) || spec == null
++                || !spec.dimension().equals(level.dimension())) return null;
++        // Only the remembered root itself may refute its presence; missing/unloaded is UNKNOWN.
++        // Recheck at most the existing eight rows, and never request a chunk.
++        for (var item : List.copyOf(entries.getOrDefault(target,List.of()))) {
++            if (item.landmarkRoot()==null) continue;
++            long root=item.landmarkRoot();
++            var chunk=level.getChunkSource().getChunkNow(ChunkPos.getX(root),ChunkPos.getZ(root));
++            if (chunk!=null) observeLandmarkRoot(target,root,
++                    WayfindingTargets.witnessedLandmarkCenter(level,target,chunk));
++        }
++        Entry best = null;
++        long distance = RANGE_SQUARED + 1;
++        for (var item : entries.getOrDefault(target,List.of())) {
++            if (item.landmarkRoot() == null || !LANDMARK_EVIDENCE.equals(item.evidence()) || item.ruined()
++                    || item.demolished() || !level.getWorldBorder().isWithinBounds(item.at())) continue;
++            long candidate = Wayfinding.horizontalDistance(origin,item.at());
++            if (candidate < distance) { distance=candidate;best=item; }
++        }
++        return best == null ? null : new Wayfinding.Result(Wayfinding.Status.AREA,level.dimension(),best.at(),
++                "generated_structure_area");
++    }
++
++    /** Only called from a genuine loaded root. Unloading or player block edits are not negative evidence. */
++    void observeLandmarkRoot(ResourceLocation target,long root,@Nullable BlockPos center) {
++        if (!WayfindingTargets.telescopeLandmark(target)) return;
++        var rows=entries.get(target);
++        if (rows != null && rows.removeIf(e -> e.landmarkRoot()!=null && e.landmarkRoot()==root
++                && (center==null || !center.equals(e.at())))) {
++            if (rows.isEmpty()) entries.remove(target);
++            setDirty();
++        }
++        if (center==null) return;
++        // Keep any pre-existing true entrance at the same location, rather than replacing it with an AREA.
++        rows=entries.get(target);
++        if (rows!=null && rows.stream().anyMatch(e -> e.landmarkRoot()==null && e.at().equals(center) && !e.ruined())) return;
++        addEntry(new Entry(target,center.immutable(),LANDMARK_EVIDENCE,false,false,root));
++    }
++
+     // Legacy verified_village is preserved on disk for old offers and held maps, but
+     // is not precise enough to issue a new Lost Village chart before a live recheck.
+     static boolean matchesTargetEvidence(ResourceLocation target,String evidence) {
+-        return !"riftstrata".equals(target.getNamespace()) || !"lost_village".equals(target.getPath())
+-                || "verified_lost_village".equals(evidence);
++        return !LANDMARK_EVIDENCE.equals(evidence) && (!"riftstrata".equals(target.getNamespace()) || !"lost_village".equals(target.getPath())
++                || "verified_lost_village".equals(evidence));
+     }
+ 
+     boolean contains(ResourceLocation target, BlockPos at) {
+-        return demolished(target,at) || entries.getOrDefault(target,List.of()).stream().anyMatch(e -> e.at().equals(at));
++        return demolished(target,at) || entries.getOrDefault(target,List.of()).stream().anyMatch(e -> e.landmarkRoot()==null && e.at().equals(at));
+     }
+ 
+     boolean invalid(ResourceLocation target, BlockPos at) {
+-        return demolished(target,at) || entries.getOrDefault(target,List.of()).stream().anyMatch(e -> e.at().equals(at) && e.ruined());
++        return demolished(target,at) || entries.getOrDefault(target,List.of()).stream().anyMatch(e -> e.landmarkRoot()==null && e.at().equals(at) && e.ruined());
+     }
+ 
+     boolean demolished(ResourceLocation target,BlockPos at) {
+@@ -88,27 +133,49 @@
+     }
+ 
+     void note(ResourceLocation target, BlockPos at, String evidence, boolean ruined, boolean demolished) {
+-        var records = entries.computeIfAbsent(target,key -> new ArrayList<>());
++        if (LANDMARK_EVIDENCE.equals(evidence)) return; // use observeLandmarkRoot() instead.
+         var key = new RetiredAnchor(target,at.asLong());
+         boolean changed = !ruined
+                 ? demolitions.remove(key)
+                 : demolished && demolitions.size() < MAX_DEMOLITIONS && demolitions.add(key);
+         if (changed) setDirty();
+-        var next = new Entry(target,at.immutable(),evidence,ruined,demolitions.contains(key));
++        addEntry(new Entry(target,at.immutable(),evidence,ruined,demolitions.contains(key),null));
++    }
++
++    private void addEntry(Entry next) {
++        var records=entries.computeIfAbsent(next.target(),key -> new ArrayList<>());
+         if (records.contains(next)) return;
+-        records.removeIf(e -> e.at().equals(at));
+-        if (records.size() == PER_TARGET) records.remove(0);
++        records.removeIf(e -> e.at().equals(next.at()) && (next.landmarkRoot()==null || e.landmarkRoot()!=null));
++        if (records.size() == PER_TARGET) {
++            int candidate = -1;
++            for (int i=0;i<records.size();i++) if (records.get(i).landmarkRoot()!=null) { candidate=i;break; }
++            if (candidate<0 && next.landmarkRoot()!=null) return; // bearings never evict eight genuine entrances
++            records.remove(candidate<0?0:candidate);
++        }
+         records.add(next);
+         while (entries.values().stream().mapToInt(List::size).sum() > OVERALL) {
+-            var oldest = entries.entrySet().iterator().next();
+-            oldest.getValue().remove(0);
+-            if (oldest.getValue().isEmpty()) entries.remove(oldest.getKey());
++            // The shared cap stays 96. Prefer evicting a bearing; an actual entrance always outranks it.
++            var iterator=entries.entrySet().iterator();
++            boolean removed=false;
++            while (iterator.hasNext() && !removed) {
++                var row=iterator.next();
++                for (int i=0;i<row.getValue().size();i++) if (row.getValue().get(i).landmarkRoot()!=null) {
++                    row.getValue().remove(i);
++                    if (row.getValue().isEmpty()) iterator.remove();
++                    removed=true;break;
++                }
++            }
++            if (!removed) {
++                var oldest=entries.entrySet().iterator().next();
++                oldest.getValue().remove(0);
++                if (oldest.getValue().isEmpty()) entries.remove(oldest.getKey());
++            }
+         }
+         setDirty();
+     }
+ 
+     List<BlockPos> near(ResourceLocation target, BlockPos pos) {
+-        return entries.getOrDefault(target,List.of()).stream().filter(e -> e.at().distSqr(pos) <= 100)
++        return entries.getOrDefault(target,List.of()).stream().filter(e -> e.landmarkRoot()==null && e.at().distSqr(pos) <= 100)
+                 .map(Entry::at).toList();
+     }
+ 
+@@ -122,7 +189,13 @@
+                     !row.contains("Anchor",Tag.TAG_LONG)) continue;
+             String evidence = row.getString("Evidence");
+             if (!evidence.startsWith("verified_") || evidence.length() > 32) continue;
+-            d.note(target,BlockPos.of(row.getLong("Anchor")),evidence,row.getBoolean("Ruined"),row.getBoolean("Demolished"));
++            if (LANDMARK_EVIDENCE.equals(evidence)) {
++                if (WayfindingTargets.telescopeLandmark(target) && row.contains("LandmarkRoot",Tag.TAG_LONG)
++                        && !row.getBoolean("Ruined") && !row.getBoolean("Demolished"))
++                    d.observeLandmarkRoot(target,row.getLong("LandmarkRoot"),BlockPos.of(row.getLong("Anchor")));
++            } else {
++                d.note(target,BlockPos.of(row.getLong("Anchor")),evidence,row.getBoolean("Ruined"),row.getBoolean("Demolished"));
++            }
+         }
+         var retired = value.getList("Demolitions",Tag.TAG_COMPOUND);
+         for (int i = 0; i < Math.min(retired.size(), MAX_DEMOLITIONS); i++) {
+@@ -162,6 +235,7 @@
+             data.putLong("Anchor",row.at().asLong());
+             data.putString("Evidence",row.evidence());
+             data.putBoolean("Ruined",row.ruined());
++            if (row.landmarkRoot()!=null) data.putLong("LandmarkRoot",row.landmarkRoot());
+             if (row.demolished()) data.putBoolean("Demolished",true);
+             list.add(data);
+         }));
+--- a/src/main/java/dev/riftstrata/world/wayfinding/Wayfinding.java
++++ b/src/main/java/dev/riftstrata/world/wayfinding/Wayfinding.java
+@@ -194,6 +194,27 @@
+                 ruined && WayfindingTargets.missingEntranceFabric(level,t,at));
+     }
+ 
++    /** Telescope-only horizontal memory of already generated, witnessed structure roots. */
++    public static Result requestLandmark(ServerLevel level, BlockPos origin, ResourceLocation target) {
++        var spec=WayfindingTargets.get(target);
++        if (!level.getServer().isSameThread() || !WayfindingTargets.telescopeLandmark(target) || spec==null
++                || !spec.dimension().equals(level.dimension()) || !level.getWorldBorder().isWithinBounds(origin))
++            return unavailable(level,"landmark_context");
++        var current=resolve(level,origin,target);
++        if (current.status()==Status.ENTRANCE) return current;
++        var state=LEVELS.computeIfAbsent(level,State::new);
++        // A cached generated AREA can only be used after witnessing its genuine loaded root.
++        // In particular, stale short-cache areas from an invalidated root never bypass the directory.
++        if (current.status()==Status.AREA && confirmedStructure(current)) {
++            var root=WayfindingTargets.loadedLandmarkRoot(level,target,current.position());
++            if (root!=null) state.directory.observeLandmarkRoot(target,root.getPos().toLong(),current.position());
++            else unindex(state,Key.forOrigin(target,origin));
++        }
++        var remembered=state.directory.closestLandmark(level,target,origin);
++        if (remembered!=null) return remembered;
++        return request(level,origin,target);
++    }
++
+     /** Queue one player-initiated request. Repeated requests in the same region coalesce. */
+     public static Result request(ServerLevel level, BlockPos origin, ResourceLocation target) {
+         var present = resolve(level, origin, target);
+@@ -244,8 +265,15 @@
+         if (!(event.getLevel() instanceof ServerLevel level) || !(event.getChunk() instanceof LevelChunk chunk)
+                 || !level.getServer().isSameThread()) return;
+         var state = LEVELS.get(level);
++        var pos=chunk.getPos();
++        // Only genuine server-side FULL root arrivals, bounded to the four registered Far Rift landmarks.
++        if (level.dimension().location().equals(new ResourceLocation(Riftstrata.ID,"far_rift"))) {
++            state = LEVELS.computeIfAbsent(level,State::new);
++            for (var target : WayfindingTargets.TELESCOPE_LANDMARKS)
++                state.directory.observeLandmarkRoot(target,pos.toLong(),
++                        WayfindingTargets.witnessedLandmarkCenter(level,target,chunk));
++        }
+         if (state == null || state.areaByChunk.isEmpty()) return;
+-        var pos=chunk.getPos();
+         long now=level.getGameTime();
+         // This only drops confidence in stale coarse results. It does not request, inspect or generate any chunk.
+         for (int x=pos.x-1; x<=pos.x+1; x++)
+@@ -287,6 +315,9 @@
+                 };
+                 if (answer.status() == Status.ENTRANCE) {
+                     state.directory.note(job.key.target(),answer.position(),answer.evidence(),false);
++                } else if (isTelescopeLandmark(job) && answer.status()==Status.AREA && confirmedStructure(answer)) {
++                    var root=WayfindingTargets.loadedLandmarkRoot(level,job.key.target(),answer.position());
++                    if (root!=null) state.directory.observeLandmarkRoot(job.key.target(),root.getPos().toLong(),answer.position());
+                 }
+                 // A placement candidate may become FULL during the same distributed lookup, before its
+                 // ChunkEvent can invalidate the not-yet-indexed answer. Publish just the recheck signal.
+@@ -463,10 +494,7 @@
+     }
+ 
+     private static boolean isTelescopeLandmark(Job job) {
+-        return switch (job.key.target().getPath()) {
+-            case "far_rift_palace", "far_rift_village", "far_rift_whale", "far_rift_shipyard" -> true;
+-            default -> false;
+-        };
++        return WayfindingTargets.telescopeLandmark(job.key.target());
+     }
+ 
+     private static boolean confirmedStructure(Result result) {
+--- a/src/main/java/dev/riftstrata/world/farrift/FarRiftWayfinding.java
++++ b/src/main/java/dev/riftstrata/world/farrift/FarRiftWayfinding.java
+@@ -130,7 +130,7 @@
+         double bestAlignment = .82; // within roughly 35 degrees
+         var origin = player.blockPosition();
+         for (Landmark site : SITES) {
+-            var result = Wayfinding.request(level, origin, new ResourceLocation(Riftstrata.ID, site.id()));
++            var result = Wayfinding.requestLandmark(level, origin, new ResourceLocation(Riftstrata.ID, site.id()));
+             BlockPos at = result.position();
+             boolean generated = result.status() == Wayfinding.Status.ENTRANCE
+                 || (result.status() == Wayfinding.Status.AREA && result.evidence().equals("generated_structure_area"));
