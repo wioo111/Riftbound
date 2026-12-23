@@ -1,0 +1,18 @@
+{
+  "min_units": [
+    -85.22796302719547,
+    3.0,
+    -100.0
+  ],
+  "max_units": [
+    85.22796302719547,
+    91.0,
+    138.2916963839873
+  ],
+  "length_blocks": 14.893231023999206,
+  "stable_size_range": [
+    0.9,
+    1.1
+  ],
+  "kind": "offline actual resource bind pose, keyframe bone rotations; not runtime"
+}
