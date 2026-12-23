@@ -1,6 +1,16 @@
 package dev.riftstrata.world.underground;
 
 import java.util.EnumSet;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.Tag;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.world.entity.EntityDimensions;
+import net.minecraft.world.entity.Pose;
+import net.minecraft.world.level.ClipContext;
+import net.minecraft.world.phys.HitResult;
 import dev.riftstrata.Riftstrata;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -44,7 +54,10 @@ import software.bernie.geckolib.util.GeckoLibUtil;
 public final class CragBurrower extends Monster implements GeoEntity {
     private static final ResourceLocation CORRUPTION = new ResourceLocation(Riftstrata.ID, "corruption");
     private static final EntityDataAccessor<Integer> PHASE = SynchedEntityData.defineId(CragBurrower.class, EntityDataSerializers.INT);
-    private static final int REST = 0, WINDUP = 1, DASH = 2, RECOVER = 3;
+    private static final int REST=0,WINDUP=1,DASH=2,RECOVER=3,DIG=4,EMERGE=5;
+    private static final EntityDataAccessor<Float> SIZE=SynchedEntityData.defineId(CragBurrower.class,EntityDataSerializers.FLOAT);
+    private static final RawAnimation DIG_ANIM=RawAnimation.begin().thenLoop("burrower.dig");
+    private static final RawAnimation EMERGE_ANIM=RawAnimation.begin().thenPlayAndHold("burrower.emerge");
     private static final int WARNING_TICKS = 12, DASH_TICKS = 5, RECOVERY_TICKS = 18;
     private static final RawAnimation IDLE = RawAnimation.begin().thenLoop("burrower.idle");
     private static final RawAnimation MOVE = RawAnimation.begin().thenLoop("burrower.move");
@@ -54,7 +67,61 @@ public final class CragBurrower extends Monster implements GeoEntity {
     private static final RawAnimation HURT = RawAnimation.begin().thenPlayAndHold("burrower.hurt");
     private static final RawAnimation DEATH = RawAnimation.begin().thenPlayAndHold("burrower.death");
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
-    private int nextRush;
+    private int nextRush,nextBurrowProbe;
+    private boolean burrowActive,priorNoGravity,burrowGoalRunning,retreating;
+    private int softY,walkIndex,retreatIndex;
+    private Vec3 entry,lastSafe,signalAt;
+    private long signalUntil,lastBurrowMoveTick=Long.MIN_VALUE;
+    private LivingEntity digTarget;
+    private List<Vec3> planned=List.of();
+    private final ArrayList<Vec3> visited=new ArrayList<>();
+    static float stableSize(long id){return .9F+.2F*Math.floorMod(id,1001)/1000F;}
+    public float bodyScale(){return entityData==null||!entityData.hasItem(SIZE)?1F:entityData.get(SIZE);}
+    public boolean ochre(){return (getUUID().getMostSignificantBits()&1)!=0;}
+    @Override public EntityDimensions getDimensions(Pose pose){return EntityDimensions.scalable(.90F*bodyScale(),.58F*bodyScale());}
+    @Override public void onSyncedDataUpdated(EntityDataAccessor<?> key){super.onSyncedDataUpdated(key);if(SIZE.equals(key))refreshDimensions();}
+    @Override public AABB getBoundingBoxForCulling(){return getBoundingBox().inflate(1.1*bodyScale(),.5,1.1*bodyScale());}
+    @Override protected SoundEvent getAmbientSound(){return null;}
+    @Override protected SoundEvent getHurtSound(net.minecraft.world.damagesource.DamageSource source){return CragBurrowerSounds.HURT.get();}
+    @Override protected SoundEvent getDeathSound(){return CragBurrowerSounds.DEATH.get();}
+
+    /** Server-side, current actual excavation point, never an inferred or persistent event. */
+    public Optional<Vec3> diggingSignal(){
+        if(level().isClientSide||!burrowActive||retreating||!isAlive()||isRemoved()||hurtTime>0
+                ||digTarget==null||digTarget!=getTarget()||!digTarget.isAlive()
+                ||signalAt==null||level().getGameTime()>signalUntil||!level().hasChunkAt(blockPosition())
+                ||digTarget.level()!=level()||!(digTarget instanceof Player p)||p.isCreative()||p.isSpectator()
+                ||distanceToSqr(digTarget)>100) return Optional.empty();
+        int phase=entityData.get(PHASE);
+        if(!(level() instanceof ServerLevel world)||!allowedSweep(world,getBoundingBox(),softY,false)
+                ||position().distanceToSqr(signalAt)>1e-7||!targetStillVisible(world))return Optional.empty();
+        return phase==DIG||phase==EMERGE?Optional.of(signalAt):Optional.empty();
+    }
+
+    @Override public boolean isInWall(){
+        // Only suppress suffocation inside the exact verified soft layer; dynamic
+        // hard placement, lava or unloaded space keeps ordinary vanilla behavior.
+        if(burrowActive&&level() instanceof ServerLevel world&&allowedSweep(world,getBoundingBox(),softY,false))return false;
+        return super.isInWall();
+    }
+    @Override public boolean isPushable(){return !burrowActive&&super.isPushable();}
+    @Override public boolean doHurtTarget(net.minecraft.world.entity.Entity target){
+        return !burrowActive&&super.doHurtTarget(target);
+    }
+    @Override public void travel(Vec3 movement){
+        if(burrowActive){setDeltaMovement(Vec3.ZERO);return;}
+        super.travel(movement);
+    }
+    @Override protected void customServerAiStep(){
+        super.customServerAiStep();
+        if(tickCount==1)entityData.set(SIZE,stableSize(getUUID().getLeastSignificantBits()));
+        // Float/target goal interruption or a reopened emergency save must never
+        // strand an active buried entity with an offensive AI or gravity disabled.
+        if(burrowActive&&!burrowGoalRunning&&level() instanceof ServerLevel world){
+            retreating=true;signalAt=null;retreat(world);
+        }
+    }
+
 
     public CragBurrower(EntityType<? extends CragBurrower> type, Level level) {
         super(type, level);
@@ -90,10 +157,12 @@ public final class CragBurrower extends Monster implements GeoEntity {
     @Override protected void defineSynchedData() {
         super.defineSynchedData();
         entityData.define(PHASE, REST);
+        entityData.define(SIZE,1F);
     }
 
     @Override protected void registerGoals() {
         goalSelector.addGoal(0, new FloatGoal(this));
+        goalSelector.addGoal(1,new BurrowGoal());
         goalSelector.addGoal(2, new AmbushGoal());
         goalSelector.addGoal(6, new WaterAvoidingRandomStrollGoal(this, .82));
         goalSelector.addGoal(7, new RandomLookAroundGoal(this));
@@ -118,6 +187,219 @@ public final class CragBurrower extends Monster implements GeoEntity {
         return world.getBlockCollisions(this, underFeet).iterator().hasNext();
     }
 
+    /** Real one-layer passage through loaded, dry, continuous soft terrain.
+     * No noPhysics switch, no block edits, no wall pass and no damage while buried.
+     */
+    static boolean diggable(net.minecraft.world.level.block.state.BlockState state){
+        return !state.hasBlockEntity()&&state.getFluidState().isEmpty()&&(state.is(Blocks.DIRT)||state.is(Blocks.COARSE_DIRT)
+                ||state.is(Blocks.ROOTED_DIRT)||state.is(Blocks.PODZOL)||state.is(Blocks.CLAY)
+                ||state.is(Blocks.GRAVEL)||state.is(Blocks.SAND)||state.is(Blocks.RED_SAND)
+                ||state.is(Blocks.MUD)||state.is(Blocks.MOSS_BLOCK));
+    }
+    private static int floorMax(double n){return Mth.floor(n-1e-6);}
+    private boolean loaded(ServerLevel world,AABB box){
+        return box.minY>=world.getMinBuildHeight()&&box.maxY<world.getMaxBuildHeight()
+                &&world.getWorldBorder().isWithinBounds(box)
+                &&world.hasChunksAt(BlockPos.containing(box.minX,box.minY,box.minZ),
+                        BlockPos.containing(box.maxX,box.maxY,box.maxZ));
+    }
+    private boolean allowedSweep(ServerLevel world,AABB box,int layer,boolean entities){
+        if(!loaded(world,box))return false;
+        int minX=Mth.floor(box.minX),maxX=floorMax(box.maxX),minZ=Mth.floor(box.minZ),maxZ=floorMax(box.maxZ);
+        int minY=Mth.floor(box.minY),maxY=floorMax(box.maxY);
+        if(minY<layer||maxY>layer+2||maxX-minX>3||maxZ-minZ>3)return false;
+        // All intersected columns of the one underlying stratum must remain soft.
+        // Any hard block above it rejects the entire sweep, even if a corner is soft.
+        for(int x=minX;x<=maxX;x++)for(int z=minZ;z<=maxZ;z++){
+            BlockPos floor=new BlockPos(x,layer,z);
+            if(!world.hasChunkAt(floor)||!diggable(world.getBlockState(floor)))return false;
+            for(int y=minY;y<=maxY;y++){
+                BlockPos cell=new BlockPos(x,y,z);
+                var state=world.getBlockState(cell);
+                if(!state.isAir()&&(y!=layer||!diggable(state)))return false;
+                if(!state.getFluidState().isEmpty()||state.hasBlockEntity())return false;
+            }
+        }
+        return !entities||world.getEntities(this,box,e->e.isAlive()&&!e.isSpectator()
+                &&(e instanceof LivingEntity||e.isPickable())).isEmpty();
+    }
+    private AABB bodyAt(Vec3 point){return getDimensions(Pose.STANDING).makeBoundingBox(point);}
+    private boolean safeSurface(ServerLevel world,Vec3 point){
+        AABB box=bodyAt(point);
+        return loaded(world,box.inflate(0,.12,0))&&world.noCollision(this,box)
+                &&!world.containsAnyLiquid(box)&&hasDrySupport(world,box)
+                &&world.getEntities(this,box,e->e.isAlive()&&!e.isSpectator()&&(e instanceof LivingEntity||e.isPickable())).isEmpty();
+    }
+    private boolean sameChunk(Vec3 a,Vec3 b){
+        return Math.floorDiv(Mth.floor(a.x),16)==Math.floorDiv(Mth.floor(b.x),16)
+                &&Math.floorDiv(Mth.floor(a.z),16)==Math.floorDiv(Mth.floor(b.z),16);
+    }
+    private List<Vec3> plan(ServerLevel world,LivingEntity target){
+        Vec3 start=position();int layer=Mth.floor(start.y-.08);
+        if(Math.abs(start.y-(layer+1D))>.06||!safeSurface(world,start))return List.of();
+        Vec3 delta=target.position().subtract(start);
+        Vec3 heading=new Vec3(delta.x,0,delta.z).normalize();
+        if(heading.horizontalDistanceSqr()<.9)return List.of();
+        final double depth=.76,length=2.0;
+        Vec3 submerged=start.add(0,-depth,0),destination=start.add(heading.scale(length));
+        ArrayList<Vec3> route=new ArrayList<>(18);
+        for(int i=1;i<=4;i++)route.add(start.lerp(submerged,i/4D));
+        for(int i=1;i<=10;i++)route.add(submerged.add(heading.scale(length*i/10D)));
+        for(int i=1;i<=4;i++)route.add(destination.add(0,-depth*(1-i/4D),0));
+        Vec3 prior=start;
+        for(Vec3 next:route){
+            // Entry and exit must stay in one loaded chunk; each projected
+            // vertical escape is independently checked before going underground.
+            Vec3 exit=new Vec3(next.x,start.y,next.z);
+            AABB swept=bodyAt(prior).minmax(bodyAt(next));
+            if(!sameChunk(start,next)||!allowedSweep(world,swept,layer,true)
+                    ||!safeSurface(world,exit)||!allowedSweep(world,bodyAt(next).minmax(bodyAt(exit)),layer,true))
+                return List.of();
+            prior=next;
+        }
+        return List.copyOf(route);
+    }
+    private boolean targetStillVisible(ServerLevel world){
+        if(!(digTarget instanceof Player p)||p!=getTarget()||!p.isAlive()||p.isCreative()||p.isSpectator()
+                ||p.level()!=world||distanceToSqr(p)>100||Math.abs(entry.y-p.getY())>2.0)return false;
+        // A real visibility ray from the surface (not the underground eye)
+        // prevents pursuit through newly placed blocks or departure behind a wall.
+        Vec3 surface=new Vec3(getX(),entry.y+.35,getZ()),eye=p.getEyePosition();
+        AABB line=new AABB(surface,eye).inflate(.04);
+        return loaded(world,line)&&world.clip(new ClipContext(surface,eye,ClipContext.Block.COLLIDER,
+                ClipContext.Fluid.NONE,this)).getType()==HitResult.Type.MISS;
+    }
+    private boolean advance(ServerLevel world,Vec3 next){
+        Vec3 from=position(),delta=next.subtract(from);
+        if(world.getGameTime()==lastBurrowMoveTick||delta.lengthSqr()>.27*.27||!sameChunk(entry,next))return false;
+        AABB swept=getBoundingBox().minmax(bodyAt(next));
+        if(!allowedSweep(world,swept,softY,true))return false;
+        // Only this bounded, fully swept move bypasses vanilla soft-floor collision.
+        // Position/real AABB are server-authoritative; normal travel is paused,
+        // noPhysics is never set. Every hard cell or intervening player rejects.
+        setDeltaMovement(Vec3.ZERO);
+        setPos(next.x,next.y,next.z);
+        boolean arrived=position().distanceToSqr(next)<1e-7;
+        if(arrived)lastBurrowMoveTick=world.getGameTime();
+        return arrived;
+    }
+    private boolean safeExit(ServerLevel world,Vec3 at){
+        return sameChunk(entry,at)&&safeSurface(world,at)
+                &&allowedSweep(world,getBoundingBox().minmax(bodyAt(at)),softY,true);
+    }
+    private void finishBurrow(){
+        burrowActive=false;burrowGoalRunning=false;retreating=false;
+        setNoGravity(priorNoGravity);setDeltaMovement(Vec3.ZERO);signalAt=null;
+        entityData.set(PHASE,REST);planned=List.of();visited.clear();
+        entry=null;lastSafe=null;digTarget=null;nextBurrowProbe=tickCount+100;
+    }
+    private void retreat(ServerLevel world){
+        signalAt=null;retreating=true;
+        entityData.set(PHASE,EMERGE);
+        if(entry==null){finishBurrow();return;}
+        Vec3 vertical=new Vec3(getX(),entry.y,getZ());
+        if(safeExit(world,vertical)){
+            Vec3 delta=vertical.subtract(position());
+            if(delta.lengthSqr()<1e-7){finishBurrow();return;}
+            Vec3 next=position().add(delta.scale(Math.min(1,.20/delta.length())));
+            if(advance(world,next)&&position().distanceToSqr(vertical)<1e-7)finishBurrow();
+            return;
+        }
+        // Return through recorded actual waypoints only; no unvalidated teleport.
+        while(retreatIndex>=0&&position().distanceToSqr(visited.get(retreatIndex))<1e-7)retreatIndex--;
+        if(retreatIndex>=0){
+            Vec3 previous=visited.get(retreatIndex);
+            if(advance(world,previous))retreatIndex--;
+        }else if(safeExit(world,entry)){
+            Vec3 delta=entry.subtract(position());
+            if(delta.lengthSqr()<1e-7)finishBurrow();
+            else if(delta.lengthSqr()<=.27*.27&&advance(world,entry))finishBurrow();
+        }
+        // Exceptional dynamic obstruction: wait in neutral no-offense state for
+        // a genuinely clear local exit; no moving through it and no distant rescue.
+    }
+    private void particles(ServerLevel world,boolean emerging){
+        BlockPos floor=new BlockPos(Mth.floor(getX()),softY,Mth.floor(getZ()));
+        if(!world.hasChunkAt(floor)||!diggable(world.getBlockState(floor)))return;
+        world.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK,world.getBlockState(floor)),getX(),softY+1.04,getZ(),
+                emerging?7:4,.22,.08,.22,emerging?.10:.035);
+    }
+    private final class BurrowGoal extends Goal{
+        BurrowGoal(){setFlags(EnumSet.of(Flag.MOVE,Flag.LOOK,Flag.JUMP));}
+        @Override public boolean canUse(){
+            if(burrowActive||tickCount<nextBurrowProbe||!onGround()||isInWater()||hurtTime>0
+                    ||!(level() instanceof ServerLevel world))return false;
+            nextBurrowProbe=tickCount+40;
+            LivingEntity target=getTarget();
+            if(!targetIsReachable(target,100)||distanceToSqr(target)<=25)return false;
+            planned=plan(world,target);return !planned.isEmpty();
+        }
+        @Override public boolean canContinueToUse(){return burrowActive&&isAlive();}
+        @Override public boolean requiresUpdateEveryTick(){return true;}
+        @Override public void start(){
+            entry=position();lastSafe=entry;softY=Mth.floor(entry.y-.08);
+            priorNoGravity=isNoGravity();setNoGravity(true);getNavigation().stop();
+            digTarget=getTarget();burrowActive=true;burrowGoalRunning=true;retreating=false;
+            visited.clear();visited.add(entry);walkIndex=0;retreatIndex=0;signalAt=null;
+            entityData.set(PHASE,DIG);
+        }
+        @Override public void tick(){
+            if(!(level() instanceof ServerLevel world))return;
+            if(retreating||hurtTime>0||isInWater()||!targetStillVisible(world)){
+                if(!retreating)retreatIndex=visited.size()-1;
+                retreat(world);return;
+            }
+            if(walkIndex>=planned.size()){finishBurrow();return;}
+            Vec3 next=planned.get(walkIndex),surface=new Vec3(next.x,entry.y,next.z);
+            if(!safeSurface(world,surface)||!allowedSweep(world,bodyAt(next).minmax(bodyAt(surface)),softY,true)
+                    ||!advance(world,next)){
+                retreatIndex=visited.size()-1;retreat(world);return;
+            }
+            visited.add(next);lastSafe=surface;walkIndex++;
+            boolean emerging=walkIndex>14;
+            entityData.set(PHASE,emerging?EMERGE:DIG);
+            signalAt=position();signalUntil=world.getGameTime()+1;
+            if(walkIndex==1||walkIndex==11)playSound(CragBurrowerSounds.DIG.get(),.58F,.85F);
+            if(walkIndex==15)playSound(CragBurrowerSounds.EMERGE.get(),.8F,.9F);
+            if(walkIndex%4==1||walkIndex==15)particles(world,emerging);
+            if(walkIndex>=planned.size())finishBurrow();
+        }
+        @Override public void stop(){
+            burrowGoalRunning=false;signalAt=null;
+            if(burrowActive&&level() instanceof ServerLevel world){
+                if(!retreating)retreatIndex=visited.size()-1;
+                retreat(world);
+            }
+        }
+    }
+    @Override public void addAdditionalSaveData(CompoundTag tag){
+        super.addAdditionalSaveData(tag);
+        if(burrowActive&&lastSafe!=null&&level() instanceof ServerLevel world){
+            // Save in the same verified chunk at the nearest previously proven
+            // surface exit. Never persist temporary no-gravity or active attack.
+            tag.putBoolean("NoGravity",priorNoGravity);
+            if(safeExit(world,lastSafe)&&position().distanceToSqr(lastSafe)<=1.1)tag.put("Pos",newDoubleList(lastSafe.x,lastSafe.y,lastSafe.z));
+            else {
+                tag.put("CragBurrowReturn",newDoubleList(entry.x,entry.y,entry.z));
+                tag.putInt("CragBurrowLayer",softY);
+            }
+        }
+    }
+    @Override public void readAdditionalSaveData(CompoundTag tag){
+        super.readAdditionalSaveData(tag);
+        if(tag.contains("CragBurrowReturn",Tag.TAG_LIST)){
+            var list=tag.getList("CragBurrowReturn",Tag.TAG_DOUBLE);
+            if(list.size()==3){
+                Vec3 saved=new Vec3(list.getDouble(0),list.getDouble(1),list.getDouble(2));
+                if(saved.distanceToSqr(position())<=16&&sameChunk(saved,position())){
+                    entry=saved;lastSafe=saved;softY=tag.getInt("CragBurrowLayer");
+                    priorNoGravity=isNoGravity();setNoGravity(true);burrowActive=true;retreating=true;
+                    retreatIndex=-1;entityData.set(PHASE,EMERGE);
+                }
+            }
+        }
+    }
+
     private final class AmbushGoal extends Goal {
         private LivingEntity victim;
         private Vec3 heading = Vec3.ZERO;
@@ -127,7 +409,7 @@ public final class CragBurrower extends Monster implements GeoEntity {
         AmbushGoal() { setFlags(EnumSet.of(Flag.MOVE, Flag.LOOK)); }
 
         @Override public boolean canUse() {
-            return tickCount >= nextRush && onGround() && !isInWater() && hasRockFace(level(), blockPosition())
+            return !burrowActive && tickCount >= nextRush && onGround() && !isInWater() && hasRockFace(level(), blockPosition())
                 && targetIsReachable(getTarget(), 25);
         }
 
@@ -153,7 +435,7 @@ public final class CragBurrower extends Monster implements GeoEntity {
                 setYBodyRot(yaw);
                 setYHeadRot(yaw);
             }
-            playSound(SoundEvents.GRAVEL_BREAK, .52f, .63f);
+            playSound(CragBurrowerSounds.WARN.get(), .52f, .83f);
         }
 
         @Override public void tick() {
@@ -220,6 +502,8 @@ public final class CragBurrower extends Monster implements GeoEntity {
         controllers.add(new AnimationController<>(this, "burrower", 0, state -> state.setAndContinue(
             isDeadOrDying() ? DEATH : hurtTime > 0 ? HURT : switch (entityData.get(PHASE)) {
                 case WINDUP -> WARN;
+                case DIG -> DIG_ANIM;
+                case EMERGE -> EMERGE_ANIM;
                 case DASH -> RUSH;
                 case RECOVER -> RESET;
                 default -> state.isMoving() ? MOVE : IDLE;

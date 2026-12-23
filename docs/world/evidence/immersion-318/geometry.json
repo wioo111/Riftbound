@@ -1,0 +1,19 @@
+{
+  "bones": 20,
+  "cubes": 50,
+  "clips": 9,
+  "min": [
+    -9.91088717882799,
+    0.0,
+    -19.0
+  ],
+  "max": [
+    9.91088717882799,
+    10.0,
+    24.0
+  ],
+  "uv_containment_and_box_nonoverlap": true,
+  "opposite_dig_strokes_at_3_and9_ticks": true,
+  "five_rear_body_segments": true,
+  "kind": "actual offline mesh and animation transforms, no native render"
+}

@@ -1,0 +1,11 @@
+{
+  "original_attack_timings_and_damage_source_preserved": true,
+  "old_spawn_loot_registry_byte_equal": {
+    "src/main/resources/data/riftstrata/forge/biome_modifier/crag_burrower.json": "77b054dd5e48eb64833c7fec9e970933ce5e5e49425667decac61346e3d62004",
+    "src/main/resources/data/riftstrata/loot_tables/entities/crag_burrower.json": "62b49bf676d917f49b662bf3e980a61925535c8de00477655216a756a1acf29b",
+    "src/main/java/dev/riftstrata/world/underground/UndergroundEcology.java": "36f1af72533bb277bf2d8cb9c358e378a55fa7648b9974ec0008c4464d12f623"
+  },
+  "no_world_block_writes_no_chunk_load_no_global_noPhysics": true,
+  "bounded_step_source_only": true,
+  "actual_runtime": "NOT_RUN"
+}

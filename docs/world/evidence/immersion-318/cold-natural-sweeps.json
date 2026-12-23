@@ -1,0 +1,106 @@
+{
+  "12001": {
+    "entry": [
+      -225.5,
+      34,
+      274.5
+    ],
+    "target": [
+      -225.5,
+      34,
+      268.5
+    ],
+    "shell_stand": [
+      -223.5,
+      34,
+      271.5
+    ],
+    "exit": [
+      -225.5,
+      34.0,
+      272.5
+    ],
+    "floor_biome": "riftstrata:corruption",
+    "floor_states": [
+      "minecraft:gravel",
+      "minecraft:gravel",
+      "minecraft:gravel"
+    ],
+    "offline_actual_sweeps_per_scale": 18,
+    "scales": [
+      0.9,
+      1,
+      1.1
+    ],
+    "all_intersected_voxels_pass": true,
+    "all_projected_vertical_exits_pass": true,
+    "minimum_body_top_relative_to_surface": -0.122,
+    "actual_level_sha256": "dd6266dc2c00c888e83d319e57fdb87a8875013739f244a9ea2de149de6b21e1",
+    "region_sha256": {
+      "(-1, 0)": "5d31e87355335839ed4ec1f54d215c98f8afda8ea2350478cf9c72f553da2827"
+    },
+    "native_entity_and_player_collision": "NOT_RUN",
+    "donor_read_only": true
+  },
+  "948123": {
+    "entry": [
+      -330.5,
+      -2,
+      -490.5
+    ],
+    "target": [
+      -330.5,
+      -2,
+      -484.5
+    ],
+    "shell_stand": [
+      -329.5,
+      -2,
+      -495.5
+    ],
+    "exit": [
+      -330.5,
+      -2.0,
+      -488.5
+    ],
+    "floor_biome": "riftstrata:corruption",
+    "floor_states": [
+      "minecraft:gravel",
+      "minecraft:gravel",
+      "minecraft:gravel"
+    ],
+    "offline_actual_sweeps_per_scale": 18,
+    "scales": [
+      0.9,
+      1,
+      1.1
+    ],
+    "all_intersected_voxels_pass": true,
+    "all_projected_vertical_exits_pass": true,
+    "minimum_body_top_relative_to_surface": -0.122,
+    "actual_level_sha256": "402fe4abc35a62b50604288f1bf77af6526bf93350e6d7b2557d25b5c21c777d",
+    "region_sha256": {
+      "(-1, -1)": "c1e3bf8bcd4ef53deaa61e80fd8f52fd0b39d626f63077a9379dcfba03eab7d8"
+    },
+    "native_entity_and_player_collision": "NOT_RUN",
+    "donor_read_only": true
+  },
+  "bounded_screen": {
+    "FULL_per_seed": 81,
+    "12001": {
+      "soft_open": 25,
+      "three_soft": 44,
+      "full_air_target": 1
+    },
+    "948123": {
+      "soft_open": 29,
+      "three_soft": 51,
+      "full_air_target": 1
+    },
+    "-50119": {
+      "soft_open": 27,
+      "three_soft": 27,
+      "full_air_target": 0
+    }
+  }
+}
