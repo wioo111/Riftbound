@@ -1,0 +1,8656 @@
+{
+  "riftstrata:far_rift_starlit_woods": [
+    {
+      "chunk": [
+        4,
+        -13
+      ],
+      "status": "minecraft:biomes",
+      "center": [
+        72,
+        -200
+      ]
+    },
+    {
+      "chunk": [
+        5,
+        -13
+      ],
+      "status": "minecraft:biomes",
+      "center": [
+        88,
+        -200
+      ]
+    },
+    {
+      "chunk": [
+        6,
+        -13
+      ],
+      "status": "minecraft:biomes",
+      "center": [
+        104,
+        -200
+      ]
+    },
+    {
+      "chunk": [
+        7,
+        -13
+      ],
+      "status": "minecraft:biomes",
+      "center": [
+        120,
+        -200
+      ]
+    },
+    {
+      "chunk": [
+        8,
+        -13
+      ],
+      "status": "minecraft:biomes",
+      "center": [
+        136,
+        -200
+      ]
+    },
+    {
+      "chunk": [
+        9,
+        -13
+      ],
+      "status": "minecraft:biomes",
+      "center": [
+        152,
+        -200
+      ]
+    },
+    {
+      "chunk": [
+        10,
+        -13
+      ],
+      "status": "minecraft:biomes",
+      "center": [
+        168,
+        -200
+      ]
+    },
+    {
+      "chunk": [
+        11,
+        -13
+      ],
+      "status": "minecraft:biomes",
+      "center": [
+        184,
+        -200
+      ]
+    },
+    {
+      "chunk": [
+        12,
+        -13
+      ],
+      "status": "minecraft:biomes",
+      "center": [
+        200,
+        -200
+      ]
+    },
+    {
+      "chunk": [
+        13,
+        -13
+      ],
+      "status": "minecraft:biomes",
+      "center": [
+        216,
+        -200
+      ]
+    },
+    {
+      "chunk": [
+        14,
+        -13
+      ],
+      "status": "minecraft:biomes",
+      "center": [
+        232,
+        -200
+      ]
+    },
+    {
+      "chunk": [
+        15,
+        -13
+      ],
+      "status": "minecraft:biomes",
+      "center": [
+        248,
+        -200
+      ]
+    },
+    {
+      "chunk": [
+        16,
+        -13
+      ],
+      "status": "minecraft:biomes",
+      "center": [
+        264,
+        -200
+      ]
+    },
+    {
+      "chunk": [
+        17,
+        -13
+      ],
+      "status": "minecraft:biomes",
+      "center": [
+        280,
+        -200
+      ]
+    },
+    {
+      "chunk": [
+        18,
+        -13
+      ],
+      "status": "minecraft:biomes",
+      "center": [
+        296,
+        -200
+      ]
+    },
+    {
+      "chunk": [
+        19,
+        -13
+      ],
+      "status": "minecraft:biomes",
+      "center": [
+        312,
+        -200
+      ]
+    },
+    {
+      "chunk": [
+        4,
+        -12
+      ],
+      "status": "minecraft:biomes",
+      "center": [
+        72,
+        -184
+      ]
+    },
+    {
+      "chunk": [
+        5,
+        -12
+      ],
+      "status": "minecraft:carvers",
+      "center": [
+        88,
+        -184
+      ]
+    },
+    {
+      "chunk": [
+        6,
+        -12
+      ],
+      "status": "minecraft:carvers",
+      "center": [
+        104,
+        -184
+      ]
+    },
+    {
+      "chunk": [
+        7,
+        -12
+      ],
+      "status": "minecraft:carvers",
+      "center": [
+        120,
+        -184
+      ]
+    },
+    {
+      "chunk": [
+        8,
+        -12
+      ],
+      "status": "minecraft:carvers",
+      "center": [
+        136,
+        -184
+      ]
+    },
+    {
+      "chunk": [
+        9,
+        -12
+      ],
+      "status": "minecraft:carvers",
+      "center": [
+        152,
+        -184
+      ]
+    },
+    {
+      "chunk": [
+        10,
+        -12
+      ],
+      "status": "minecraft:carvers",
+      "center": [
+        168,
+        -184
+      ]
+    },
+    {
+      "chunk": [
+        11,
+        -12
+      ],
+      "status": "minecraft:carvers",
+      "center": [
+        184,
+        -184
+      ]
+    },
+    {
+      "chunk": [
+        12,
+        -12
+      ],
+      "status": "minecraft:carvers",
+      "center": [
+        200,
+        -184
+      ]
+    },
+    {
+      "chunk": [
+        13,
+        -12
+      ],
+      "status": "minecraft:carvers",
+      "center": [
+        216,
+        -184
+      ]
+    },
+    {
+      "chunk": [
+        14,
+        -12
+      ],
+      "status": "minecraft:carvers",
+      "center": [
+        232,
+        -184
+      ]
+    },
+    {
+      "chunk": [
+        15,
+        -12
+      ],
+      "status": "minecraft:carvers",
+      "center": [
+        248,
+        -184
+      ]
+    },
+    {
+      "chunk": [
+        16,
+        -12
+      ],
+      "status": "minecraft:carvers",
+      "center": [
+        264,
+        -184
+      ]
+    },
+    {
+      "chunk": [
+        17,
+        -12
+      ],
+      "status": "minecraft:carvers",
+      "center": [
+        280,
+        -184
+      ]
+    },
+    {
+      "chunk": [
+        18,
+        -12
+      ],
+      "status": "minecraft:carvers",
+      "center": [
+        296,
+        -184
+      ]
+    },
+    {
+      "chunk": [
+        19,
+        -12
+      ],
+      "status": "minecraft:biomes",
+      "center": [
+        312,
+        -184
+      ]
+    },
+    {
+      "chunk": [
+        0,
+        -11
+      ],
+      "status": "minecraft:biomes",
+      "center": [
+        8,
+        -168
+      ]
+    },
+    {
+      "chunk": [
+        1,
+        -11
+      ],
+      "status": "minecraft:biomes",
+      "center": [
+        24,
+        -168
+      ]
+    },
+    {
+      "chunk": [
+        2,
+        -11
+      ],
+      "status": "minecraft:biomes",
+      "center": [
+        40,
+        -168
+      ]
+    },
+    {
+      "chunk": [
+        3,
+        -11
+      ],
+      "status": "minecraft:biomes",
+      "center": [
+        56,
+        -168
+      ]
+    },
+    {
+      "chunk": [
+        4,
+        -11
+      ],
+      "status": "minecraft:biomes",
+      "center": [
+        72,
+        -168
+      ]
+    },
+    {
+      "chunk": [
+        5,
+        -11
+      ],
+      "status": "minecraft:carvers",
+      "center": [
+        88,
+        -168
+      ]
+    },
+    {
+      "chunk": [
+        6,
+        -11
+      ],
+      "status": "minecraft:initialize_light",
+      "center": [
+        104,
+        -168
+      ]
+    },
+    {
+      "chunk": [
+        7,
+        -11
+      ],
+      "status": "minecraft:initialize_light",
+      "center": [
+        120,
+        -168
+      ]
+    },
+    {
+      "chunk": [
+        8,
+        -11
+      ],
+      "status": "minecraft:initialize_light",
+      "center": [
+        136,
+        -168
+      ]
+    },
+    {
+      "chunk": [
+        9,
+        -11
+      ],
+      "status": "minecraft:initialize_light",
+      "center": [
+        152,
+        -168
+      ]
+    },
+    {
+      "chunk": [
+        10,
+        -11
+      ],
+      "status": "minecraft:initialize_light",
+      "center": [
+        168,
+        -168
+      ]
+    },
+    {
+      "chunk": [
+        11,
+        -11
+      ],
+      "status": "minecraft:initialize_light",
+      "center": [
+        184,
+        -168
+      ]
+    },
+    {
+      "chunk": [
+        12,
+        -11
+      ],
+      "status": "minecraft:initialize_light",
+      "center": [
+        200,
+        -168
+      ]
+    },
+    {
+      "chunk": [
+        13,
+        -11
+      ],
+      "status": "minecraft:initialize_light",
+      "center": [
+        216,
+        -168
+      ]
+    },
+    {
+      "chunk": [
+        14,
+        -11
+      ],
+      "status": "minecraft:initialize_light",
+      "center": [
+        232,
+        -168
+      ]
+    },
+    {
+      "chunk": [
+        15,
+        -11
+      ],
+      "status": "minecraft:initialize_light",
+      "center": [
+        248,
+        -168
+      ]
+    },
+    {
+      "chunk": [
+        16,
+        -11
+      ],
+      "status": "minecraft:initialize_light",
+      "center": [
+        264,
+        -168
+      ]
+    },
+    {
+      "chunk": [
+        17,
+        -11
+      ],
+      "status": "minecraft:initialize_light",
+      "center": [
+        280,
+        -168
+      ]
+    },
+    {
+      "chunk": [
+        18,
+        -11
+      ],
+      "status": "minecraft:carvers",
+      "center": [
+        296,
+        -168
+      ]
+    },
+    {
+      "chunk": [
+        19,
+        -11
+      ],
+      "status": "minecraft:biomes",
+      "center": [
+        312,
+        -168
+      ]
+    },
+    {
+      "chunk": [
+        0,
+        -10
+      ],
+      "status": "minecraft:carvers",
+      "center": [
+        8,
+        -152
+      ]
+    },
+    {
+      "chunk": [
+        1,
+        -10
+      ],
+      "status": "minecraft:carvers",
+      "center": [
+        24,
+        -152
+      ]
+    },
+    {
+      "chunk": [
+        2,
+        -10
+      ],
+      "status": "minecraft:carvers",
+      "center": [
+        40,
+        -152
+      ]
+    },
+    {
+      "chunk": [
+        3,
+        -10
+      ],
+      "status": "minecraft:carvers",
+      "center": [
+        56,
+        -152
+      ]
+    },
+    {
+      "chunk": [
+        4,
+        -10
+      ],
+      "status": "minecraft:carvers",
+      "center": [
+        72,
+        -152
+      ]
+    },
+    {
+      "chunk": [
+        5,
+        -10
+      ],
+      "status": "minecraft:carvers",
+      "center": [
+        88,
+        -152
+      ]
+    },
+    {
+      "chunk": [
+        6,
+        -10
+      ],
+      "status": "minecraft:initialize_light",
+      "center": [
+        104,
+        -152
+      ]
+    },
+    {
+      "chunk": [
+        7,
+        -10
+      ],
+      "status": "minecraft:full",
+      "center": [
+        120,
+        -152
+      ]
+    },
+    {
+      "chunk": [
+        8,
+        -10
+      ],
+      "status": "minecraft:full",
+      "center": [
+        136,
+        -152
+      ]
+    },
+    {
+      "chunk": [
+        9,
+        -10
+      ],
+      "status": "minecraft:full",
+      "center": [
+        152,
+        -152
+      ]
+    },
+    {
+      "chunk": [
+        10,
+        -10
+      ],
+      "status": "minecraft:full",
+      "center": [
+        168,
+        -152
+      ]
+    },
+    {
+      "chunk": [
+        11,
+        -10
+      ],
+      "status": "minecraft:full",
+      "center": [
+        184,
+        -152
+      ]
+    },
+    {
+      "chunk": [
+        12,
+        -10
+      ],
+      "status": "minecraft:full",
+      "center": [
+        200,
+        -152
+      ]
+    },
+    {
+      "chunk": [
+        13,
+        -10
+      ],
+      "status": "minecraft:full",
+      "center": [
+        216,
+        -152
+      ]
+    },
+    {
+      "chunk": [
+        14,
+        -10
+      ],
+      "status": "minecraft:full",
+      "center": [
+        232,
+        -152
+      ]
+    },
+    {
+      "chunk": [
+        15,
+        -10
+      ],
+      "status": "minecraft:full",
+      "center": [
+        248,
+        -152
+      ]
+    },
+    {
+      "chunk": [
+        16,
+        -10
+      ],
+      "status": "minecraft:full",
+      "center": [
+        264,
+        -152
+      ]
+    },
+    {
+      "chunk": [
+        17,
+        -10
+      ],
+      "status": "minecraft:initialize_light",
+      "center": [
+        280,
+        -152
+      ]
+    },
+    {
+      "chunk": [
+        18,
+        -10
+      ],
+      "status": "minecraft:carvers",
+      "center": [
+        296,
+        -152
+      ]
+    },
+    {
+      "chunk": [
+        19,
+        -10
+      ],
+      "status": "minecraft:biomes",
+      "center": [
+        312,
+        -152
+      ]
+    },
+    {
+      "chunk": [
+        0,
+        -9
+      ],
+      "status": "minecraft:initialize_light",
+      "center": [
+        8,
+        -136
+      ]
+    },
+    {
+      "chunk": [
+        1,
+        -9
+      ],
+      "status": "minecraft:initialize_light",
+      "center": [
+        24,
+        -136
+      ]
+    },
+    {
+      "chunk": [
+        2,
+        -9
+      ],
+      "status": "minecraft:initialize_light",
+      "center": [
+        40,
+        -136
+      ]
+    },
+    {
+      "chunk": [
+        3,
+        -9
+      ],
+      "status": "minecraft:initialize_light",
+      "center": [
+        56,
+        -136
+      ]
+    },
+    {
+      "chunk": [
+        4,
+        -9
+      ],
+      "status": "minecraft:initialize_light",
+      "center": [
+        72,
+        -136
+      ]
+    },
+    {
+      "chunk": [
+        5,
+        -9
+      ],
+      "status": "minecraft:initialize_light",
+      "center": [
+        88,
+        -136
+      ]
+    },
+    {
+      "chunk": [
+        6,
+        -9
+      ],
+      "status": "minecraft:initialize_light",
+      "center": [
+        104,
+        -136
+      ]
+    },
+    {
+      "chunk": [
+        7,
+        -9
+      ],
+      "status": "minecraft:full",
+      "center": [
+        120,
+        -136
+      ]
+    },
+    {
+      "chunk": [
+        8,
+        -9
+      ],
+      "status": "minecraft:full",
+      "center": [
+        136,
+        -136
+      ]
+    },
+    {
+      "chunk": [
+        9,
+        -9
+      ],
+      "status": "minecraft:full",
+      "center": [
+        152,
+        -136
+      ]
+    },
+    {
+      "chunk": [
+        10,
+        -9
+      ],
+      "status": "minecraft:full",
+      "center": [
+        168,
+        -136
+      ]
+    },
+    {
+      "chunk": [
+        11,
+        -9
+      ],
+      "status": "minecraft:full",
+      "center": [
+        184,
+        -136
+      ]
+    },
+    {
+      "chunk": [
+        12,
+        -9
+      ],
+      "status": "minecraft:full",
+      "center": [
+        200,
+        -136
+      ]
+    },
+    {
+      "chunk": [
+        13,
+        -9
+      ],
+      "status": "minecraft:full",
+      "center": [
+        216,
+        -136
+      ]
+    },
+    {
+      "chunk": [
+        14,
+        -9
+      ],
+      "status": "minecraft:full",
+      "center": [
+        232,
+        -136
+      ]
+    },
+    {
+      "chunk": [
+        15,
+        -9
+      ],
+      "status": "minecraft:full",
+      "center": [
+        248,
+        -136
+      ]
+    },
+    {
+      "chunk": [
+        16,
+        -9
+      ],
+      "status": "minecraft:full",
+      "center": [
+        264,
+        -136
+      ]
+    },
+    {
+      "chunk": [
+        17,
+        -9
+      ],
+      "status": "minecraft:initialize_light",
+      "center": [
+        280,
+        -136
+      ]
+    },
+    {
+      "chunk": [
+        18,
+        -9
+      ],
+      "status": "minecraft:carvers",
+      "center": [
+        296,
+        -136
+      ]
+    },
+    {
+      "chunk": [
+        19,
+        -9
+      ],
+      "status": "minecraft:biomes",
+      "center": [
+        312,
+        -136
+      ]
+    },
+    {
+      "chunk": [
+        0,
+        -8
+      ],
+      "status": "minecraft:initialize_light",
+      "center": [
+        8,
+        -120
+      ]
+    },
+    {
+      "chunk": [
+        1,
+        -8
+      ],
+      "status": "minecraft:full",
+      "center": [
+        24,
+        -120
+      ]
+    },
+    {
+      "chunk": [
+        2,
+        -8
+      ],
+      "status": "minecraft:full",
+      "center": [
+        40,
+        -120
+      ]
+    },
+    {
+      "chunk": [
+        3,
+        -8
+      ],
+      "status": "minecraft:full",
+      "center": [
+        56,
+        -120
+      ]
+    },
+    {
+      "chunk": [
+        4,
+        -8
+      ],
+      "status": "minecraft:full",
+      "center": [
+        72,
+        -120
+      ]
+    },
+    {
+      "chunk": [
+        5,
+        -8
+      ],
+      "status": "minecraft:full",
+      "center": [
+        88,
+        -120
+      ]
+    },
+    {
+      "chunk": [
+        6,
+        -8
+      ],
+      "status": "minecraft:full",
+      "center": [
+        104,
+        -120
+      ]
+    },
+    {
+      "chunk": [
+        7,
+        -8
+      ],
+      "status": "minecraft:full",
+      "center": [
+        120,
+        -120
+      ]
+    },
+    {
+      "chunk": [
+        8,
+        -8
+      ],
+      "status": "minecraft:full",
+      "center": [
+        136,
+        -120
+      ]
+    },
+    {
+      "chunk": [
+        9,
+        -8
+      ],
+      "status": "minecraft:full",
+      "center": [
+        152,
+        -120
+      ]
+    },
+    {
+      "chunk": [
+        10,
+        -8
+      ],
+      "status": "minecraft:full",
+      "center": [
+        168,
+        -120
+      ]
+    },
+    {
+      "chunk": [
+        11,
+        -8
+      ],
+      "status": "minecraft:full",
+      "center": [
+        184,
+        -120
+      ]
+    },
+    {
+      "chunk": [
+        12,
+        -8
+      ],
+      "status": "minecraft:full",
+      "center": [
+        200,
+        -120
+      ]
+    },
+    {
+      "chunk": [
+        13,
+        -8
+      ],
+      "status": "minecraft:full",
+      "center": [
+        216,
+        -120
+      ]
+    },
+    {
+      "chunk": [
+        14,
+        -8
+      ],
+      "status": "minecraft:full",
+      "center": [
+        232,
+        -120
+      ]
+    },
+    {
+      "chunk": [
+        15,
+        -8
+      ],
+      "status": "minecraft:full",
+      "center": [
+        248,
+        -120
+      ]
+    },
+    {
+      "chunk": [
+        16,
+        -8
+      ],
+      "status": "minecraft:full",
+      "center": [
+        264,
+        -120
+      ]
+    },
+    {
+      "chunk": [
+        17,
+        -8
+      ],
+      "status": "minecraft:initialize_light",
+      "center": [
+        280,
+        -120
+      ]
+    },
+    {
+      "chunk": [
+        18,
+        -8
+      ],
+      "status": "minecraft:carvers",
+      "center": [
+        296,
+        -120
+      ]
+    },
+    {
+      "chunk": [
+        19,
+        -8
+      ],
+      "status": "minecraft:biomes",
+      "center": [
+        312,
+        -120
+      ]
+    },
+    {
+      "chunk": [
+        0,
+        -7
+      ],
+      "status": "minecraft:initialize_light",
+      "center": [
+        8,
+        -104
+      ]
+    },
+    {
+      "chunk": [
+        1,
+        -7
+      ],
+      "status": "minecraft:full",
+      "center": [
+        24,
+        -104
+      ]
+    },
+    {
+      "chunk": [
+        2,
+        -7
+      ],
+      "status": "minecraft:full",
+      "center": [
+        40,
+        -104
+      ]
+    },
+    {
+      "chunk": [
+        3,
+        -7
+      ],
+      "status": "minecraft:full",
+      "center": [
+        56,
+        -104
+      ]
+    },
+    {
+      "chunk": [
+        4,
+        -7
+      ],
+      "status": "minecraft:full",
+      "center": [
+        72,
+        -104
+      ]
+    },
+    {
+      "chunk": [
+        5,
+        -7
+      ],
+      "status": "minecraft:full",
+      "center": [
+        88,
+        -104
+      ]
+    },
+    {
+      "chunk": [
+        6,
+        -7
+      ],
+      "status": "minecraft:full",
+      "center": [
+        104,
+        -104
+      ]
+    },
+    {
+      "chunk": [
+        7,
+        -7
+      ],
+      "status": "minecraft:full",
+      "center": [
+        120,
+        -104
+      ]
+    },
+    {
+      "chunk": [
+        8,
+        -7
+      ],
+      "status": "minecraft:full",
+      "center": [
+        136,
+        -104
+      ]
+    },
+    {
+      "chunk": [
+        9,
+        -7
+      ],
+      "status": "minecraft:full",
+      "center": [
+        152,
+        -104
+      ]
+    },
+    {
+      "chunk": [
+        10,
+        -7
+      ],
+      "status": "minecraft:full",
+      "center": [
+        168,
+        -104
+      ]
+    },
+    {
+      "chunk": [
+        11,
+        -7
+      ],
+      "status": "minecraft:full",
+      "center": [
+        184,
+        -104
+      ]
+    },
+    {
+      "chunk": [
+        12,
+        -7
+      ],
+      "status": "minecraft:full",
+      "center": [
+        200,
+        -104
+      ]
+    },
+    {
+      "chunk": [
+        13,
+        -7
+      ],
+      "status": "minecraft:full",
+      "center": [
+        216,
+        -104
+      ]
+    },
+    {
+      "chunk": [
+        14,
+        -7
+      ],
+      "status": "minecraft:full",
+      "center": [
+        232,
+        -104
+      ]
+    },
+    {
+      "chunk": [
+        15,
+        -7
+      ],
+      "status": "minecraft:full",
+      "center": [
+        248,
+        -104
+      ]
+    },
+    {
+      "chunk": [
+        16,
+        -7
+      ],
+      "status": "minecraft:full",
+      "center": [
+        264,
+        -104
+      ]
+    },
+    {
+      "chunk": [
+        17,
+        -7
+      ],
+      "status": "minecraft:initialize_light",
+      "center": [
+        280,
+        -104
+      ]
+    },
+    {
+      "chunk": [
+        18,
+        -7
+      ],
+      "status": "minecraft:carvers",
+      "center": [
+        296,
+        -104
+      ]
+    },
+    {
+      "chunk": [
+        19,
+        -7
+      ],
+      "status": "minecraft:biomes",
+      "center": [
+        312,
+        -104
+      ]
+    },
+    {
+      "chunk": [
+        0,
+        -6
+      ],
+      "status": "minecraft:initialize_light",
+      "center": [
+        8,
+        -88
+      ]
+    },
+    {
+      "chunk": [
+        1,
+        -6
+      ],
+      "status": "minecraft:full",
+      "center": [
+        24,
+        -88
+      ]
+    },
+    {
+      "chunk": [
+        2,
+        -6
+      ],
+      "status": "minecraft:full",
+      "center": [
+        40,
+        -88
+      ]
+    },
+    {
+      "chunk": [
+        3,
+        -6
+      ],
+      "status": "minecraft:full",
+      "center": [
+        56,
+        -88
+      ]
+    },
+    {
+      "chunk": [
+        4,
+        -6
+      ],
+      "status": "minecraft:full",
+      "center": [
+        72,
+        -88
+      ]
+    },
+    {
+      "chunk": [
+        5,
+        -6
+      ],
+      "status": "minecraft:full",
+      "center": [
+        88,
+        -88
+      ]
+    },
+    {
+      "chunk": [
+        6,
+        -6
+      ],
+      "status": "minecraft:full",
+      "center": [
+        104,
+        -88
+      ]
+    },
+    {
+      "chunk": [
+        7,
+        -6
+      ],
+      "status": "minecraft:full",
+      "center": [
+        120,
+        -88
+      ]
+    },
+    {
+      "chunk": [
+        8,
+        -6
+      ],
+      "status": "minecraft:full",
+      "center": [
+        136,
+        -88
+      ]
+    },
+    {
+      "chunk": [
+        9,
+        -6
+      ],
+      "status": "minecraft:full",
+      "center": [
+        152,
+        -88
+      ]
+    },
+    {
+      "chunk": [
+        10,
+        -6
+      ],
+      "status": "minecraft:full",
+      "center": [
+        168,
+        -88
+      ]
+    },
+    {
+      "chunk": [
+        11,
+        -6
+      ],
+      "status": "minecraft:full",
+      "center": [
+        184,
+        -88
+      ]
+    },
+    {
+      "chunk": [
+        12,
+        -6
+      ],
+      "status": "minecraft:full",
+      "center": [
+        200,
+        -88
+      ]
+    },
+    {
+      "chunk": [
+        13,
+        -6
+      ],
+      "status": "minecraft:full",
+      "center": [
+        216,
+        -88
+      ]
+    },
+    {
+      "chunk": [
+        14,
+        -6
+      ],
+      "status": "minecraft:full",
+      "center": [
+        232,
+        -88
+      ]
+    },
+    {
+      "chunk": [
+        15,
+        -6
+      ],
+      "status": "minecraft:full",
+      "center": [
+        248,
+        -88
+      ]
+    },
+    {
+      "chunk": [
+        16,
+        -6
+      ],
+      "status": "minecraft:full",
+      "center": [
+        264,
+        -88
+      ]
+    },
+    {
+      "chunk": [
+        17,
+        -6
+      ],
+      "status": "minecraft:initialize_light",
+      "center": [
+        280,
+        -88
+      ]
+    },
+    {
+      "chunk": [
+        0,
+        -5
+      ],
+      "status": "minecraft:initialize_light",
+      "center": [
+        8,
+        -72
+      ]
+    },
+    {
+      "chunk": [
+        1,
+        -5
+      ],
+      "status": "minecraft:full",
+      "center": [
+        24,
+        -72
+      ]
+    },
+    {
+      "chunk": [
+        2,
+        -5
+      ],
+      "status": "minecraft:full",
+      "center": [
+        40,
+        -72
+      ]
+    },
+    {
+      "chunk": [
+        3,
+        -5
+      ],
+      "status": "minecraft:full",
+      "center": [
+        56,
+        -72
+      ]
+    },
+    {
+      "chunk": [
+        4,
+        -5
+      ],
+      "status": "minecraft:full",
+      "center": [
+        72,
+        -72
+      ]
+    },
+    {
+      "chunk": [
+        5,
+        -5
+      ],
+      "status": "minecraft:full",
+      "center": [
+        88,
+        -72
+      ]
+    },
+    {
+      "chunk": [
+        6,
+        -5
+      ],
+      "status": "minecraft:full",
+      "center": [
+        104,
+        -72
+      ]
+    },
+    {
+      "chunk": [
+        7,
+        -5
+      ],
+      "status": "minecraft:full",
+      "center": [
+        120,
+        -72
+      ]
+    },
+    {
+      "chunk": [
+        8,
+        -5
+      ],
+      "status": "minecraft:full",
+      "center": [
+        136,
+        -72
+      ]
+    },
+    {
+      "chunk": [
+        9,
+        -5
+      ],
+      "status": "minecraft:full",
+      "center": [
+        152,
+        -72
+      ]
+    },
+    {
+      "chunk": [
+        10,
+        -5
+      ],
+      "status": "minecraft:full",
+      "center": [
+        168,
+        -72
+      ]
+    },
+    {
+      "chunk": [
+        11,
+        -5
+      ],
+      "status": "minecraft:full",
+      "center": [
+        184,
+        -72
+      ]
+    },
+    {
+      "chunk": [
+        12,
+        -5
+      ],
+      "status": "minecraft:full",
+      "center": [
+        200,
+        -72
+      ]
+    },
+    {
+      "chunk": [
+        13,
+        -5
+      ],
+      "status": "minecraft:full",
+      "center": [
+        216,
+        -72
+      ]
+    },
+    {
+      "chunk": [
+        14,
+        -5
+      ],
+      "status": "minecraft:full",
+      "center": [
+        232,
+        -72
+      ]
+    },
+    {
+      "chunk": [
+        15,
+        -5
+      ],
+      "status": "minecraft:full",
+      "center": [
+        248,
+        -72
+      ]
+    },
+    {
+      "chunk": [
+        16,
+        -5
+      ],
+      "status": "minecraft:full",
+      "center": [
+        264,
+        -72
+      ]
+    },
+    {
+      "chunk": [
+        2,
+        -4
+      ],
+      "status": "minecraft:full",
+      "center": [
+        40,
+        -56
+      ]
+    },
+    {
+      "chunk": [
+        3,
+        -4
+      ],
+      "status": "minecraft:full",
+      "center": [
+        56,
+        -56
+      ]
+    },
+    {
+      "chunk": [
+        4,
+        -4
+      ],
+      "status": "minecraft:full",
+      "center": [
+        72,
+        -56
+      ]
+    },
+    {
+      "chunk": [
+        5,
+        -4
+      ],
+      "status": "minecraft:full",
+      "center": [
+        88,
+        -56
+      ]
+    },
+    {
+      "chunk": [
+        6,
+        -4
+      ],
+      "status": "minecraft:full",
+      "center": [
+        104,
+        -56
+      ]
+    },
+    {
+      "chunk": [
+        7,
+        -4
+      ],
+      "status": "minecraft:full",
+      "center": [
+        120,
+        -56
+      ]
+    },
+    {
+      "chunk": [
+        8,
+        -4
+      ],
+      "status": "minecraft:full",
+      "center": [
+        136,
+        -56
+      ]
+    },
+    {
+      "chunk": [
+        9,
+        -4
+      ],
+      "status": "minecraft:full",
+      "center": [
+        152,
+        -56
+      ]
+    },
+    {
+      "chunk": [
+        10,
+        -4
+      ],
+      "status": "minecraft:full",
+      "center": [
+        168,
+        -56
+      ]
+    },
+    {
+      "chunk": [
+        11,
+        -4
+      ],
+      "status": "minecraft:full",
+      "center": [
+        184,
+        -56
+      ]
+    },
+    {
+      "chunk": [
+        12,
+        -4
+      ],
+      "status": "minecraft:full",
+      "center": [
+        200,
+        -56
+      ]
+    },
+    {
+      "chunk": [
+        13,
+        -4
+      ],
+      "status": "minecraft:full",
+      "center": [
+        216,
+        -56
+      ]
+    },
+    {
+      "chunk": [
+        14,
+        -4
+      ],
+      "status": "minecraft:full",
+      "center": [
+        232,
+        -56
+      ]
+    },
+    {
+      "chunk": [
+        15,
+        -4
+      ],
+      "status": "minecraft:full",
+      "center": [
+        248,
+        -56
+      ]
+    },
+    {
+      "chunk": [
+        16,
+        -4
+      ],
+      "status": "minecraft:full",
+      "center": [
+        264,
+        -56
+      ]
+    },
+    {
+      "chunk": [
+        5,
+        -3
+      ],
+      "status": "minecraft:full",
+      "center": [
+        88,
+        -40
+      ]
+    },
+    {
+      "chunk": [
+        6,
+        -3
+      ],
+      "status": "minecraft:full",
+      "center": [
+        104,
+        -40
+      ]
+    },
+    {
+      "chunk": [
+        7,
+        -3
+      ],
+      "status": "minecraft:full",
+      "center": [
+        120,
+        -40
+      ]
+    },
+    {
+      "chunk": [
+        8,
+        -3
+      ],
+      "status": "minecraft:full",
+      "center": [
+        136,
+        -40
+      ]
+    },
+    {
+      "chunk": [
+        9,
+        -3
+      ],
+      "status": "minecraft:full",
+      "center": [
+        152,
+        -40
+      ]
+    },
+    {
+      "chunk": [
+        10,
+        -3
+      ],
+      "status": "minecraft:full",
+      "center": [
+        168,
+        -40
+      ]
+    },
+    {
+      "chunk": [
+        11,
+        -3
+      ],
+      "status": "minecraft:full",
+      "center": [
+        184,
+        -40
+      ]
+    },
+    {
+      "chunk": [
+        12,
+        -3
+      ],
+      "status": "minecraft:full",
+      "center": [
+        200,
+        -40
+      ]
+    },
+    {
+      "chunk": [
+        13,
+        -3
+      ],
+      "status": "minecraft:full",
+      "center": [
+        216,
+        -40
+      ]
+    },
+    {
+      "chunk": [
+        14,
+        -3
+      ],
+      "status": "minecraft:full",
+      "center": [
+        232,
+        -40
+      ]
+    },
+    {
+      "chunk": [
+        15,
+        -3
+      ],
+      "status": "minecraft:full",
+      "center": [
+        248,
+        -40
+      ]
+    },
+    {
+      "chunk": [
+        16,
+        -3
+      ],
+      "status": "minecraft:full",
+      "center": [
+        264,
+        -40
+      ]
+    },
+    {
+      "chunk": [
+        16,
+        -2
+      ],
+      "status": "minecraft:full",
+      "center": [
+        264,
+        -24
+      ]
+    },
+    {
+      "chunk": [
+        -2,
+        -11
+      ],
+      "status": "minecraft:biomes",
+      "center": [
+        -24,
+        -168
+      ]
+    },
+    {
+      "chunk": [
+        -1,
+        -11
+      ],
+      "status": "minecraft:biomes",
+      "center": [
+        -8,
+        -168
+      ]
+    },
+    {
+      "chunk": [
+        -2,
+        -10
+      ],
+      "status": "minecraft:biomes",
+      "center": [
+        -24,
+        -152
+      ]
+    },
+    {
+      "chunk": [
+        -1,
+        -10
+      ],
+      "status": "minecraft:carvers",
+      "center": [
+        -8,
+        -152
+      ]
+    },
+    {
+      "chunk": [
+        -2,
+        -9
+      ],
+      "status": "minecraft:biomes",
+      "center": [
+        -24,
+        -136
+      ]
+    },
+    {
+      "chunk": [
+        -1,
+        -9
+      ],
+      "status": "minecraft:carvers",
+      "center": [
+        -8,
+        -136
+      ]
+    },
+    {
+      "chunk": [
+        -2,
+        -8
+      ],
+      "status": "minecraft:biomes",
+      "center": [
+        -24,
+        -120
+      ]
+    },
+    {
+      "chunk": [
+        -1,
+        -8
+      ],
+      "status": "minecraft:carvers",
+      "center": [
+        -8,
+        -120
+      ]
+    },
+    {
+      "chunk": [
+        -2,
+        -7
+      ],
+      "status": "minecraft:biomes",
+      "center": [
+        -24,
+        -104
+      ]
+    },
+    {
+      "chunk": [
+        -1,
+        -7
+      ],
+      "status": "minecraft:carvers",
+      "center": [
+        -8,
+        -104
+      ]
+    },
+    {
+      "chunk": [
+        -2,
+        -6
+      ],
+      "status": "minecraft:biomes",
+      "center": [
+        -24,
+        -88
+      ]
+    },
+    {
+      "chunk": [
+        -1,
+        -6
+      ],
+      "status": "minecraft:carvers",
+      "center": [
+        -8,
+        -88
+      ]
+    }
+  ],
+  "riftstrata:far_rift_sky_isles": [
+    {
+      "chunk": [
+        18,
+        -7
+      ],
+      "status": "minecraft:carvers",
+      "center": [
+        296,
+        -104
+      ]
+    },
+    {
+      "chunk": [
+        19,
+        -7
+      ],
+      "status": "minecraft:biomes",
+      "center": [
+        312,
+        -104
+      ]
+    },
+    {
+      "chunk": [
+        17,
+        -6
+      ],
+      "status": "minecraft:initialize_light",
+      "center": [
+        280,
+        -88
+      ]
+    },
+    {
+      "chunk": [
+        18,
+        -6
+      ],
+      "status": "minecraft:carvers",
+      "center": [
+        296,
+        -88
+      ]
+    },
+    {
+      "chunk": [
+        19,
+        -6
+      ],
+      "status": "minecraft:biomes",
+      "center": [
+        312,
+        -88
+      ]
+    },
+    {
+      "chunk": [
+        16,
+        -5
+      ],
+      "status": "minecraft:full",
+      "center": [
+        264,
+        -72
+      ]
+    },
+    {
+      "chunk": [
+        17,
+        -5
+      ],
+      "status": "minecraft:initialize_light",
+      "center": [
+        280,
+        -72
+      ]
+    },
+    {
+      "chunk": [
+        18,
+        -5
+      ],
+      "status": "minecraft:carvers",
+      "center": [
+        296,
+        -72
+      ]
+    },
+    {
+      "chunk": [
+        19,
+        -5
+      ],
+      "status": "minecraft:biomes",
+      "center": [
+        312,
+        -72
+      ]
+    },
+    {
+      "chunk": [
+        16,
+        -4
+      ],
+      "status": "minecraft:full",
+      "center": [
+        264,
+        -56
+      ]
+    },
+    {
+      "chunk": [
+        17,
+        -4
+      ],
+      "status": "minecraft:initialize_light",
+      "center": [
+        280,
+        -56
+      ]
+    },
+    {
+      "chunk": [
+        18,
+        -4
+      ],
+      "status": "minecraft:carvers",
+      "center": [
+        296,
+        -56
+      ]
+    },
+    {
+      "chunk": [
+        19,
+        -4
+      ],
+      "status": "minecraft:biomes",
+      "center": [
+        312,
+        -56
+      ]
+    },
+    {
+      "chunk": [
+        16,
+        -3
+      ],
+      "status": "minecraft:full",
+      "center": [
+        264,
+        -40
+      ]
+    },
+    {
+      "chunk": [
+        17,
+        -3
+      ],
+      "status": "minecraft:initialize_light",
+      "center": [
+        280,
+        -40
+      ]
+    },
+    {
+      "chunk": [
+        18,
+        -3
+      ],
+      "status": "minecraft:carvers",
+      "center": [
+        296,
+        -40
+      ]
+    },
+    {
+      "chunk": [
+        19,
+        -3
+      ],
+      "status": "minecraft:biomes",
+      "center": [
+        312,
+        -40
+      ]
+    },
+    {
+      "chunk": [
+        16,
+        -2
+      ],
+      "status": "minecraft:full",
+      "center": [
+        264,
+        -24
+      ]
+    },
+    {
+      "chunk": [
+        17,
+        -2
+      ],
+      "status": "minecraft:initialize_light",
+      "center": [
+        280,
+        -24
+      ]
+    },
+    {
+      "chunk": [
+        18,
+        -2
+      ],
+      "status": "minecraft:carvers",
+      "center": [
+        296,
+        -24
+      ]
+    },
+    {
+      "chunk": [
+        19,
+        -2
+      ],
+      "status": "minecraft:biomes",
+      "center": [
+        312,
+        -24
+      ]
+    },
+    {
+      "chunk": [
+        19,
+        -1
+      ],
+      "status": "minecraft:biomes",
+      "center": [
+        312,
+        -8
+      ]
+    }
+  ],
+  "riftstrata:far_rift_shattered_court": [
+    {
+      "chunk": [
+        0,
+        -5
+      ],
+      "status": "minecraft:initialize_light",
+      "center": [
+        8,
+        -72
+      ]
+    },
+    {
+      "chunk": [
+        1,
+        -5
+      ],
+      "status": "minecraft:full",
+      "center": [
+        24,
+        -72
+      ]
+    },
+    {
+      "chunk": [
+        0,
+        -4
+      ],
+      "status": "minecraft:initialize_light",
+      "center": [
+        8,
+        -56
+      ]
+    },
+    {
+      "chunk": [
+        1,
+        -4
+      ],
+      "status": "minecraft:full",
+      "center": [
+        24,
+        -56
+      ]
+    },
+    {
+      "chunk": [
+        2,
+        -4
+      ],
+      "status": "minecraft:full",
+      "center": [
+        40,
+        -56
+      ]
+    },
+    {
+      "chunk": [
+        3,
+        -4
+      ],
+      "status": "minecraft:full",
+      "center": [
+        56,
+        -56
+      ]
+    },
+    {
+      "chunk": [
+        4,
+        -4
+      ],
+      "status": "minecraft:full",
+      "center": [
+        72,
+        -56
+      ]
+    },
+    {
+      "chunk": [
+        0,
+        -3
+      ],
+      "status": "minecraft:initialize_light",
+      "center": [
+        8,
+        -40
+      ]
+    },
+    {
+      "chunk": [
+        1,
+        -3
+      ],
+      "status": "minecraft:full",
+      "center": [
+        24,
+        -40
+      ]
+    },
+    {
+      "chunk": [
+        2,
+        -3
+      ],
+      "status": "minecraft:full",
+      "center": [
+        40,
+        -40
+      ]
+    },
+    {
+      "chunk": [
+        3,
+        -3
+      ],
+      "status": "minecraft:full",
+      "center": [
+        56,
+        -40
+      ]
+    },
+    {
+      "chunk": [
+        4,
+        -3
+      ],
+      "status": "minecraft:full",
+      "center": [
+        72,
+        -40
+      ]
+    },
+    {
+      "chunk": [
+        5,
+        -3
+      ],
+      "status": "minecraft:full",
+      "center": [
+        88,
+        -40
+      ]
+    },
+    {
+      "chunk": [
+        6,
+        -3
+      ],
+      "status": "minecraft:full",
+      "center": [
+        104,
+        -40
+      ]
+    },
+    {
+      "chunk": [
+        7,
+        -3
+      ],
+      "status": "minecraft:full",
+      "center": [
+        120,
+        -40
+      ]
+    },
+    {
+      "chunk": [
+        8,
+        -3
+      ],
+      "status": "minecraft:full",
+      "center": [
+        136,
+        -40
+      ]
+    },
+    {
+      "chunk": [
+        9,
+        -3
+      ],
+      "status": "minecraft:full",
+      "center": [
+        152,
+        -40
+      ]
+    },
+    {
+      "chunk": [
+        10,
+        -3
+      ],
+      "status": "minecraft:full",
+      "center": [
+        168,
+        -40
+      ]
+    },
+    {
+      "chunk": [
+        11,
+        -3
+      ],
+      "status": "minecraft:full",
+      "center": [
+        184,
+        -40
+      ]
+    },
+    {
+      "chunk": [
+        12,
+        -3
+      ],
+      "status": "minecraft:full",
+      "center": [
+        200,
+        -40
+      ]
+    },
+    {
+      "chunk": [
+        13,
+        -3
+      ],
+      "status": "minecraft:full",
+      "center": [
+        216,
+        -40
+      ]
+    },
+    {
+      "chunk": [
+        14,
+        -3
+      ],
+      "status": "minecraft:full",
+      "center": [
+        232,
+        -40
+      ]
+    },
+    {
+      "chunk": [
+        15,
+        -3
+      ],
+      "status": "minecraft:full",
+      "center": [
+        248,
+        -40
+      ]
+    },
+    {
+      "chunk": [
+        0,
+        -2
+      ],
+      "status": "minecraft:spawn",
+      "center": [
+        8,
+        -24
+      ]
+    },
+    {
+      "chunk": [
+        1,
+        -2
+      ],
+      "status": "minecraft:full",
+      "center": [
+        24,
+        -24
+      ]
+    },
+    {
+      "chunk": [
+        2,
+        -2
+      ],
+      "status": "minecraft:full",
+      "center": [
+        40,
+        -24
+      ]
+    },
+    {
+      "chunk": [
+        3,
+        -2
+      ],
+      "status": "minecraft:full",
+      "center": [
+        56,
+        -24
+      ]
+    },
+    {
+      "chunk": [
+        4,
+        -2
+      ],
+      "status": "minecraft:full",
+      "center": [
+        72,
+        -24
+      ]
+    },
+    {
+      "chunk": [
+        5,
+        -2
+      ],
+      "status": "minecraft:full",
+      "center": [
+        88,
+        -24
+      ]
+    },
+    {
+      "chunk": [
+        6,
+        -2
+      ],
+      "status": "minecraft:full",
+      "center": [
+        104,
+        -24
+      ]
+    },
+    {
+      "chunk": [
+        7,
+        -2
+      ],
+      "status": "minecraft:full",
+      "center": [
+        120,
+        -24
+      ]
+    },
+    {
+      "chunk": [
+        8,
+        -2
+      ],
+      "status": "minecraft:full",
+      "center": [
+        136,
+        -24
+      ]
+    },
+    {
+      "chunk": [
+        9,
+        -2
+      ],
+      "status": "minecraft:full",
+      "center": [
+        152,
+        -24
+      ]
+    },
+    {
+      "chunk": [
+        10,
+        -2
+      ],
+      "status": "minecraft:full",
+      "center": [
+        168,
+        -24
+      ]
+    },
+    {
+      "chunk": [
+        11,
+        -2
+      ],
+      "status": "minecraft:full",
+      "center": [
+        184,
+        -24
+      ]
+    },
+    {
+      "chunk": [
+        12,
+        -2
+      ],
+      "status": "minecraft:full",
+      "center": [
+        200,
+        -24
+      ]
+    },
+    {
+      "chunk": [
+        13,
+        -2
+      ],
+      "status": "minecraft:full",
+      "center": [
+        216,
+        -24
+      ]
+    },
+    {
+      "chunk": [
+        14,
+        -2
+      ],
+      "status": "minecraft:full",
+      "center": [
+        232,
+        -24
+      ]
+    },
+    {
+      "chunk": [
+        15,
+        -2
+      ],
+      "status": "minecraft:full",
+      "center": [
+        248,
+        -24
+      ]
+    },
+    {
+      "chunk": [
+        16,
+        -2
+      ],
+      "status": "minecraft:full",
+      "center": [
+        264,
+        -24
+      ]
+    },
+    {
+      "chunk": [
+        0,
+        -1
+      ],
+      "status": "minecraft:full",
+      "center": [
+        8,
+        -8
+      ]
+    },
+    {
+      "chunk": [
+        1,
+        -1
+      ],
+      "status": "minecraft:full",
+      "center": [
+        24,
+        -8
+      ]
+    },
+    {
+      "chunk": [
+        2,
+        -1
+      ],
+      "status": "minecraft:full",
+      "center": [
+        40,
+        -8
+      ]
+    },
+    {
+      "chunk": [
+        3,
+        -1
+      ],
+      "status": "minecraft:full",
+      "center": [
+        56,
+        -8
+      ]
+    },
+    {
+      "chunk": [
+        4,
+        -1
+      ],
+      "status": "minecraft:full",
+      "center": [
+        72,
+        -8
+      ]
+    },
+    {
+      "chunk": [
+        5,
+        -1
+      ],
+      "status": "minecraft:full",
+      "center": [
+        88,
+        -8
+      ]
+    },
+    {
+      "chunk": [
+        6,
+        -1
+      ],
+      "status": "minecraft:full",
+      "center": [
+        104,
+        -8
+      ]
+    },
+    {
+      "chunk": [
+        7,
+        -1
+      ],
+      "status": "minecraft:full",
+      "center": [
+        120,
+        -8
+      ]
+    },
+    {
+      "chunk": [
+        8,
+        -1
+      ],
+      "status": "minecraft:full",
+      "center": [
+        136,
+        -8
+      ]
+    },
+    {
+      "chunk": [
+        9,
+        -1
+      ],
+      "status": "minecraft:full",
+      "center": [
+        152,
+        -8
+      ]
+    },
+    {
+      "chunk": [
+        10,
+        -1
+      ],
+      "status": "minecraft:full",
+      "center": [
+        168,
+        -8
+      ]
+    },
+    {
+      "chunk": [
+        11,
+        -1
+      ],
+      "status": "minecraft:full",
+      "center": [
+        184,
+        -8
+      ]
+    },
+    {
+      "chunk": [
+        12,
+        -1
+      ],
+      "status": "minecraft:full",
+      "center": [
+        200,
+        -8
+      ]
+    },
+    {
+      "chunk": [
+        13,
+        -1
+      ],
+      "status": "minecraft:full",
+      "center": [
+        216,
+        -8
+      ]
+    },
+    {
+      "chunk": [
+        14,
+        -1
+      ],
+      "status": "minecraft:full",
+      "center": [
+        232,
+        -8
+      ]
+    },
+    {
+      "chunk": [
+        15,
+        -1
+      ],
+      "status": "minecraft:full",
+      "center": [
+        248,
+        -8
+      ]
+    },
+    {
+      "chunk": [
+        16,
+        -1
+      ],
+      "status": "minecraft:full",
+      "center": [
+        264,
+        -8
+      ]
+    },
+    {
+      "chunk": [
+        -6,
+        0
+      ],
+      "status": "minecraft:biomes",
+      "center": [
+        -88,
+        8
+      ]
+    },
+    {
+      "chunk": [
+        -5,
+        0
+      ],
+      "status": "minecraft:carvers",
+      "center": [
+        -72,
+        8
+      ]
+    },
+    {
+      "chunk": [
+        -4,
+        0
+      ],
+      "status": "minecraft:initialize_light",
+      "center": [
+        -56,
+        8
+      ]
+    },
+    {
+      "chunk": [
+        -3,
+        0
+      ],
+      "status": "minecraft:spawn",
+      "center": [
+        -40,
+        8
+      ]
+    },
+    {
+      "chunk": [
+        -2,
+        0
+      ],
+      "status": "minecraft:spawn",
+      "center": [
+        -24,
+        8
+      ]
+    },
+    {
+      "chunk": [
+        -1,
+        0
+      ],
+      "status": "minecraft:full",
+      "center": [
+        -8,
+        8
+      ]
+    },
+    {
+      "chunk": [
+        -6,
+        1
+      ],
+      "status": "minecraft:biomes",
+      "center": [
+        -88,
+        24
+      ]
+    },
+    {
+      "chunk": [
+        -5,
+        1
+      ],
+      "status": "minecraft:carvers",
+      "center": [
+        -72,
+        24
+      ]
+    },
+    {
+      "chunk": [
+        -4,
+        1
+      ],
+      "status": "minecraft:initialize_light",
+      "center": [
+        -56,
+        24
+      ]
+    },
+    {
+      "chunk": [
+        -3,
+        1
+      ],
+      "status": "minecraft:spawn",
+      "center": [
+        -40,
+        24
+      ]
+    },
+    {
+      "chunk": [
+        -2,
+        1
+      ],
+      "status": "minecraft:spawn",
+      "center": [
+        -24,
+        24
+      ]
+    },
+    {
+      "chunk": [
+        -1,
+        1
+      ],
+      "status": "minecraft:full",
+      "center": [
+        -8,
+        24
+      ]
+    },
+    {
+      "chunk": [
+        -6,
+        2
+      ],
+      "status": "minecraft:biomes",
+      "center": [
+        -88,
+        40
+      ]
+    },
+    {
+      "chunk": [
+        -5,
+        2
+      ],
+      "status": "minecraft:carvers",
+      "center": [
+        -72,
+        40
+      ]
+    },
+    {
+      "chunk": [
+        -4,
+        2
+      ],
+      "status": "minecraft:initialize_light",
+      "center": [
+        -56,
+        40
+      ]
+    },
+    {
+      "chunk": [
+        -3,
+        2
+      ],
+      "status": "minecraft:spawn",
+      "center": [
+        -40,
+        40
+      ]
+    },
+    {
+      "chunk": [
+        -2,
+        2
+      ],
+      "status": "minecraft:spawn",
+      "center": [
+        -24,
+        40
+      ]
+    },
+    {
+      "chunk": [
+        -1,
+        2
+      ],
+      "status": "minecraft:spawn",
+      "center": [
+        -8,
+        40
+      ]
+    },
+    {
+      "chunk": [
+        -6,
+        3
+      ],
+      "status": "minecraft:biomes",
+      "center": [
+        -88,
+        56
+      ]
+    },
+    {
+      "chunk": [
+        -5,
+        3
+      ],
+      "status": "minecraft:carvers",
+      "center": [
+        -72,
+        56
+      ]
+    },
+    {
+      "chunk": [
+        -4,
+        3
+      ],
+      "status": "minecraft:initialize_light",
+      "center": [
+        -56,
+        56
+      ]
+    },
+    {
+      "chunk": [
+        -3,
+        3
+      ],
+      "status": "minecraft:spawn",
+      "center": [
+        -40,
+        56
+      ]
+    },
+    {
+      "chunk": [
+        -2,
+        3
+      ],
+      "status": "minecraft:spawn",
+      "center": [
+        -24,
+        56
+      ]
+    },
+    {
+      "chunk": [
+        -1,
+        3
+      ],
+      "status": "minecraft:spawn",
+      "center": [
+        -8,
+        56
+      ]
+    },
+    {
+      "chunk": [
+        -6,
+        4
+      ],
+      "status": "minecraft:biomes",
+      "center": [
+        -88,
+        72
+      ]
+    },
+    {
+      "chunk": [
+        -5,
+        4
+      ],
+      "status": "minecraft:carvers",
+      "center": [
+        -72,
+        72
+      ]
+    },
+    {
+      "chunk": [
+        -4,
+        4
+      ],
+      "status": "minecraft:initialize_light",
+      "center": [
+        -56,
+        72
+      ]
+    },
+    {
+      "chunk": [
+        -3,
+        4
+      ],
+      "status": "minecraft:initialize_light",
+      "center": [
+        -40,
+        72
+      ]
+    },
+    {
+      "chunk": [
+        -2,
+        4
+      ],
+      "status": "minecraft:initialize_light",
+      "center": [
+        -24,
+        72
+      ]
+    },
+    {
+      "chunk": [
+        -1,
+        4
+      ],
+      "status": "minecraft:initialize_light",
+      "center": [
+        -8,
+        72
+      ]
+    },
+    {
+      "chunk": [
+        -6,
+        5
+      ],
+      "status": "minecraft:biomes",
+      "center": [
+        -88,
+        88
+      ]
+    },
+    {
+      "chunk": [
+        -5,
+        5
+      ],
+      "status": "minecraft:carvers",
+      "center": [
+        -72,
+        88
+      ]
+    },
+    {
+      "chunk": [
+        -4,
+        5
+      ],
+      "status": "minecraft:carvers",
+      "center": [
+        -56,
+        88
+      ]
+    },
+    {
+      "chunk": [
+        -3,
+        5
+      ],
+      "status": "minecraft:carvers",
+      "center": [
+        -40,
+        88
+      ]
+    },
+    {
+      "chunk": [
+        -2,
+        5
+      ],
+      "status": "minecraft:carvers",
+      "center": [
+        -24,
+        88
+      ]
+    },
+    {
+      "chunk": [
+        -1,
+        5
+      ],
+      "status": "minecraft:carvers",
+      "center": [
+        -8,
+        88
+      ]
+    },
+    {
+      "chunk": [
+        -6,
+        6
+      ],
+      "status": "minecraft:biomes",
+      "center": [
+        -88,
+        104
+      ]
+    },
+    {
+      "chunk": [
+        -5,
+        6
+      ],
+      "status": "minecraft:biomes",
+      "center": [
+        -72,
+        104
+      ]
+    },
+    {
+      "chunk": [
+        -4,
+        6
+      ],
+      "status": "minecraft:biomes",
+      "center": [
+        -56,
+        104
+      ]
+    },
+    {
+      "chunk": [
+        -3,
+        6
+      ],
+      "status": "minecraft:biomes",
+      "center": [
+        -40,
+        104
+      ]
+    },
+    {
+      "chunk": [
+        -2,
+        6
+      ],
+      "status": "minecraft:biomes",
+      "center": [
+        -24,
+        104
+      ]
+    },
+    {
+      "chunk": [
+        -1,
+        6
+      ],
+      "status": "minecraft:biomes",
+      "center": [
+        -8,
+        104
+      ]
+    },
+    {
+      "chunk": [
+        0,
+        0
+      ],
+      "status": "minecraft:full",
+      "center": [
+        8,
+        8
+      ]
+    },
+    {
+      "chunk": [
+        1,
+        0
+      ],
+      "status": "minecraft:full",
+      "center": [
+        24,
+        8
+      ]
+    },
+    {
+      "chunk": [
+        2,
+        0
+      ],
+      "status": "minecraft:full",
+      "center": [
+        40,
+        8
+      ]
+    },
+    {
+      "chunk": [
+        3,
+        0
+      ],
+      "status": "minecraft:full",
+      "center": [
+        56,
+        8
+      ]
+    },
+    {
+      "chunk": [
+        4,
+        0
+      ],
+      "status": "minecraft:full",
+      "center": [
+        72,
+        8
+      ]
+    },
+    {
+      "chunk": [
+        5,
+        0
+      ],
+      "status": "minecraft:full",
+      "center": [
+        88,
+        8
+      ]
+    },
+    {
+      "chunk": [
+        6,
+        0
+      ],
+      "status": "minecraft:full",
+      "center": [
+        104,
+        8
+      ]
+    },
+    {
+      "chunk": [
+        7,
+        0
+      ],
+      "status": "minecraft:full",
+      "center": [
+        120,
+        8
+      ]
+    },
+    {
+      "chunk": [
+        8,
+        0
+      ],
+      "status": "minecraft:full",
+      "center": [
+        136,
+        8
+      ]
+    },
+    {
+      "chunk": [
+        9,
+        0
+      ],
+      "status": "minecraft:full",
+      "center": [
+        152,
+        8
+      ]
+    },
+    {
+      "chunk": [
+        10,
+        0
+      ],
+      "status": "minecraft:full",
+      "center": [
+        168,
+        8
+      ]
+    },
+    {
+      "chunk": [
+        11,
+        0
+      ],
+      "status": "minecraft:full",
+      "center": [
+        184,
+        8
+      ]
+    },
+    {
+      "chunk": [
+        12,
+        0
+      ],
+      "status": "minecraft:initialize_light",
+      "center": [
+        200,
+        8
+      ]
+    },
+    {
+      "chunk": [
+        13,
+        0
+      ],
+      "status": "minecraft:initialize_light",
+      "center": [
+        216,
+        8
+      ]
+    },
+    {
+      "chunk": [
+        14,
+        0
+      ],
+      "status": "minecraft:initialize_light",
+      "center": [
+        232,
+        8
+      ]
+    },
+    {
+      "chunk": [
+        15,
+        0
+      ],
+      "status": "minecraft:initialize_light",
+      "center": [
+        248,
+        8
+      ]
+    },
+    {
+      "chunk": [
+        16,
+        0
+      ],
+      "status": "minecraft:initialize_light",
+      "center": [
+        264,
+        8
+      ]
+    },
+    {
+      "chunk": [
+        0,
+        1
+      ],
+      "status": "minecraft:full",
+      "center": [
+        8,
+        24
+      ]
+    },
+    {
+      "chunk": [
+        1,
+        1
+      ],
+      "status": "minecraft:full",
+      "center": [
+        24,
+        24
+      ]
+    },
+    {
+      "chunk": [
+        2,
+        1
+      ],
+      "status": "minecraft:full",
+      "center": [
+        40,
+        24
+      ]
+    },
+    {
+      "chunk": [
+        3,
+        1
+      ],
+      "status": "minecraft:full",
+      "center": [
+        56,
+        24
+      ]
+    },
+    {
+      "chunk": [
+        4,
+        1
+      ],
+      "status": "minecraft:full",
+      "center": [
+        72,
+        24
+      ]
+    },
+    {
+      "chunk": [
+        5,
+        1
+      ],
+      "status": "minecraft:full",
+      "center": [
+        88,
+        24
+      ]
+    },
+    {
+      "chunk": [
+        6,
+        1
+      ],
+      "status": "minecraft:full",
+      "center": [
+        104,
+        24
+      ]
+    },
+    {
+      "chunk": [
+        7,
+        1
+      ],
+      "status": "minecraft:full",
+      "center": [
+        120,
+        24
+      ]
+    },
+    {
+      "chunk": [
+        8,
+        1
+      ],
+      "status": "minecraft:full",
+      "center": [
+        136,
+        24
+      ]
+    },
+    {
+      "chunk": [
+        9,
+        1
+      ],
+      "status": "minecraft:full",
+      "center": [
+        152,
+        24
+      ]
+    },
+    {
+      "chunk": [
+        10,
+        1
+      ],
+      "status": "minecraft:full",
+      "center": [
+        168,
+        24
+      ]
+    },
+    {
+      "chunk": [
+        11,
+        1
+      ],
+      "status": "minecraft:full",
+      "center": [
+        184,
+        24
+      ]
+    },
+    {
+      "chunk": [
+        12,
+        1
+      ],
+      "status": "minecraft:initialize_light",
+      "center": [
+        200,
+        24
+      ]
+    },
+    {
+      "chunk": [
+        13,
+        1
+      ],
+      "status": "minecraft:carvers",
+      "center": [
+        216,
+        24
+      ]
+    },
+    {
+      "chunk": [
+        14,
+        1
+      ],
+      "status": "minecraft:carvers",
+      "center": [
+        232,
+        24
+      ]
+    },
+    {
+      "chunk": [
+        15,
+        1
+      ],
+      "status": "minecraft:carvers",
+      "center": [
+        248,
+        24
+      ]
+    },
+    {
+      "chunk": [
+        16,
+        1
+      ],
+      "status": "minecraft:carvers",
+      "center": [
+        264,
+        24
+      ]
+    },
+    {
+      "chunk": [
+        0,
+        2
+      ],
+      "status": "minecraft:spawn",
+      "center": [
+        8,
+        40
+      ]
+    },
+    {
+      "chunk": [
+        1,
+        2
+      ],
+      "status": "minecraft:full",
+      "center": [
+        24,
+        40
+      ]
+    },
+    {
+      "chunk": [
+        2,
+        2
+      ],
+      "status": "minecraft:full",
+      "center": [
+        40,
+        40
+      ]
+    },
+    {
+      "chunk": [
+        3,
+        2
+      ],
+      "status": "minecraft:full",
+      "center": [
+        56,
+        40
+      ]
+    },
+    {
+      "chunk": [
+        4,
+        2
+      ],
+      "status": "minecraft:full",
+      "center": [
+        72,
+        40
+      ]
+    },
+    {
+      "chunk": [
+        5,
+        2
+      ],
+      "status": "minecraft:full",
+      "center": [
+        88,
+        40
+      ]
+    },
+    {
+      "chunk": [
+        6,
+        2
+      ],
+      "status": "minecraft:full",
+      "center": [
+        104,
+        40
+      ]
+    },
+    {
+      "chunk": [
+        7,
+        2
+      ],
+      "status": "minecraft:full",
+      "center": [
+        120,
+        40
+      ]
+    },
+    {
+      "chunk": [
+        8,
+        2
+      ],
+      "status": "minecraft:full",
+      "center": [
+        136,
+        40
+      ]
+    },
+    {
+      "chunk": [
+        9,
+        2
+      ],
+      "status": "minecraft:full",
+      "center": [
+        152,
+        40
+      ]
+    },
+    {
+      "chunk": [
+        10,
+        2
+      ],
+      "status": "minecraft:full",
+      "center": [
+        168,
+        40
+      ]
+    },
+    {
+      "chunk": [
+        11,
+        2
+      ],
+      "status": "minecraft:full",
+      "center": [
+        184,
+        40
+      ]
+    },
+    {
+      "chunk": [
+        12,
+        2
+      ],
+      "status": "minecraft:initialize_light",
+      "center": [
+        200,
+        40
+      ]
+    },
+    {
+      "chunk": [
+        13,
+        2
+      ],
+      "status": "minecraft:carvers",
+      "center": [
+        216,
+        40
+      ]
+    },
+    {
+      "chunk": [
+        14,
+        2
+      ],
+      "status": "minecraft:biomes",
+      "center": [
+        232,
+        40
+      ]
+    },
+    {
+      "chunk": [
+        15,
+        2
+      ],
+      "status": "minecraft:biomes",
+      "center": [
+        248,
+        40
+      ]
+    },
+    {
+      "chunk": [
+        16,
+        2
+      ],
+      "status": "minecraft:biomes",
+      "center": [
+        264,
+        40
+      ]
+    },
+    {
+      "chunk": [
+        0,
+        3
+      ],
+      "status": "minecraft:spawn",
+      "center": [
+        8,
+        56
+      ]
+    },
+    {
+      "chunk": [
+        1,
+        3
+      ],
+      "status": "minecraft:spawn",
+      "center": [
+        24,
+        56
+      ]
+    },
+    {
+      "chunk": [
+        2,
+        3
+      ],
+      "status": "minecraft:spawn",
+      "center": [
+        40,
+        56
+      ]
+    },
+    {
+      "chunk": [
+        3,
+        3
+      ],
+      "status": "minecraft:spawn",
+      "center": [
+        56,
+        56
+      ]
+    },
+    {
+      "chunk": [
+        4,
+        3
+      ],
+      "status": "minecraft:initialize_light",
+      "center": [
+        72,
+        56
+      ]
+    },
+    {
+      "chunk": [
+        5,
+        3
+      ],
+      "status": "minecraft:initialize_light",
+      "center": [
+        88,
+        56
+      ]
+    },
+    {
+      "chunk": [
+        6,
+        3
+      ],
+      "status": "minecraft:initialize_light",
+      "center": [
+        104,
+        56
+      ]
+    },
+    {
+      "chunk": [
+        7,
+        3
+      ],
+      "status": "minecraft:initialize_light",
+      "center": [
+        120,
+        56
+      ]
+    },
+    {
+      "chunk": [
+        8,
+        3
+      ],
+      "status": "minecraft:initialize_light",
+      "center": [
+        136,
+        56
+      ]
+    },
+    {
+      "chunk": [
+        9,
+        3
+      ],
+      "status": "minecraft:initialize_light",
+      "center": [
+        152,
+        56
+      ]
+    },
+    {
+      "chunk": [
+        10,
+        3
+      ],
+      "status": "minecraft:initialize_light",
+      "center": [
+        168,
+        56
+      ]
+    },
+    {
+      "chunk": [
+        11,
+        3
+      ],
+      "status": "minecraft:initialize_light",
+      "center": [
+        184,
+        56
+      ]
+    },
+    {
+      "chunk": [
+        12,
+        3
+      ],
+      "status": "minecraft:initialize_light",
+      "center": [
+        200,
+        56
+      ]
+    },
+    {
+      "chunk": [
+        13,
+        3
+      ],
+      "status": "minecraft:carvers",
+      "center": [
+        216,
+        56
+      ]
+    },
+    {
+      "chunk": [
+        14,
+        3
+      ],
+      "status": "minecraft:biomes",
+      "center": [
+        232,
+        56
+      ]
+    },
+    {
+      "chunk": [
+        0,
+        4
+      ],
+      "status": "minecraft:initialize_light",
+      "center": [
+        8,
+        72
+      ]
+    },
+    {
+      "chunk": [
+        1,
+        4
+      ],
+      "status": "minecraft:initialize_light",
+      "center": [
+        24,
+        72
+      ]
+    },
+    {
+      "chunk": [
+        2,
+        4
+      ],
+      "status": "minecraft:initialize_light",
+      "center": [
+        40,
+        72
+      ]
+    },
+    {
+      "chunk": [
+        3,
+        4
+      ],
+      "status": "minecraft:initialize_light",
+      "center": [
+        56,
+        72
+      ]
+    },
+    {
+      "chunk": [
+        4,
+        4
+      ],
+      "status": "minecraft:initialize_light",
+      "center": [
+        72,
+        72
+      ]
+    },
+    {
+      "chunk": [
+        5,
+        4
+      ],
+      "status": "minecraft:carvers",
+      "center": [
+        88,
+        72
+      ]
+    },
+    {
+      "chunk": [
+        6,
+        4
+      ],
+      "status": "minecraft:carvers",
+      "center": [
+        104,
+        72
+      ]
+    },
+    {
+      "chunk": [
+        7,
+        4
+      ],
+      "status": "minecraft:carvers",
+      "center": [
+        120,
+        72
+      ]
+    },
+    {
+      "chunk": [
+        8,
+        4
+      ],
+      "status": "minecraft:carvers",
+      "center": [
+        136,
+        72
+      ]
+    },
+    {
+      "chunk": [
+        9,
+        4
+      ],
+      "status": "minecraft:carvers",
+      "center": [
+        152,
+        72
+      ]
+    },
+    {
+      "chunk": [
+        10,
+        4
+      ],
+      "status": "minecraft:carvers",
+      "center": [
+        168,
+        72
+      ]
+    },
+    {
+      "chunk": [
+        11,
+        4
+      ],
+      "status": "minecraft:carvers",
+      "center": [
+        184,
+        72
+      ]
+    },
+    {
+      "chunk": [
+        12,
+        4
+      ],
+      "status": "minecraft:carvers",
+      "center": [
+        200,
+        72
+      ]
+    },
+    {
+      "chunk": [
+        13,
+        4
+      ],
+      "status": "minecraft:carvers",
+      "center": [
+        216,
+        72
+      ]
+    },
+    {
+      "chunk": [
+        14,
+        4
+      ],
+      "status": "minecraft:biomes",
+      "center": [
+        232,
+        72
+      ]
+    },
+    {
+      "chunk": [
+        15,
+        4
+      ],
+      "status": "minecraft:biomes",
+      "center": [
+        248,
+        72
+      ]
+    },
+    {
+      "chunk": [
+        0,
+        5
+      ],
+      "status": "minecraft:carvers",
+      "center": [
+        8,
+        88
+      ]
+    },
+    {
+      "chunk": [
+        1,
+        5
+      ],
+      "status": "minecraft:carvers",
+      "center": [
+        24,
+        88
+      ]
+    },
+    {
+      "chunk": [
+        2,
+        5
+      ],
+      "status": "minecraft:carvers",
+      "center": [
+        40,
+        88
+      ]
+    },
+    {
+      "chunk": [
+        3,
+        5
+      ],
+      "status": "minecraft:carvers",
+      "center": [
+        56,
+        88
+      ]
+    },
+    {
+      "chunk": [
+        4,
+        5
+      ],
+      "status": "minecraft:carvers",
+      "center": [
+        72,
+        88
+      ]
+    },
+    {
+      "chunk": [
+        5,
+        5
+      ],
+      "status": "minecraft:carvers",
+      "center": [
+        88,
+        88
+      ]
+    },
+    {
+      "chunk": [
+        6,
+        5
+      ],
+      "status": "minecraft:carvers",
+      "center": [
+        104,
+        88
+      ]
+    },
+    {
+      "chunk": [
+        7,
+        5
+      ],
+      "status": "minecraft:carvers",
+      "center": [
+        120,
+        88
+      ]
+    },
+    {
+      "chunk": [
+        8,
+        5
+      ],
+      "status": "minecraft:carvers",
+      "center": [
+        136,
+        88
+      ]
+    },
+    {
+      "chunk": [
+        9,
+        5
+      ],
+      "status": "minecraft:carvers",
+      "center": [
+        152,
+        88
+      ]
+    },
+    {
+      "chunk": [
+        10,
+        5
+      ],
+      "status": "minecraft:carvers",
+      "center": [
+        168,
+        88
+      ]
+    },
+    {
+      "chunk": [
+        11,
+        5
+      ],
+      "status": "minecraft:carvers",
+      "center": [
+        184,
+        88
+      ]
+    },
+    {
+      "chunk": [
+        12,
+        5
+      ],
+      "status": "minecraft:carvers",
+      "center": [
+        200,
+        88
+      ]
+    },
+    {
+      "chunk": [
+        13,
+        5
+      ],
+      "status": "minecraft:carvers",
+      "center": [
+        216,
+        88
+      ]
+    },
+    {
+      "chunk": [
+        14,
+        5
+      ],
+      "status": "minecraft:carvers",
+      "center": [
+        232,
+        88
+      ]
+    },
+    {
+      "chunk": [
+        0,
+        6
+      ],
+      "status": "minecraft:biomes",
+      "center": [
+        8,
+        104
+      ]
+    },
+    {
+      "chunk": [
+        1,
+        6
+      ],
+      "status": "minecraft:biomes",
+      "center": [
+        24,
+        104
+      ]
+    },
+    {
+      "chunk": [
+        2,
+        6
+      ],
+      "status": "minecraft:biomes",
+      "center": [
+        40,
+        104
+      ]
+    },
+    {
+      "chunk": [
+        3,
+        6
+      ],
+      "status": "minecraft:biomes",
+      "center": [
+        56,
+        104
+      ]
+    },
+    {
+      "chunk": [
+        4,
+        6
+      ],
+      "status": "minecraft:biomes",
+      "center": [
+        72,
+        104
+      ]
+    },
+    {
+      "chunk": [
+        5,
+        6
+      ],
+      "status": "minecraft:carvers",
+      "center": [
+        88,
+        104
+      ]
+    },
+    {
+      "chunk": [
+        6,
+        6
+      ],
+      "status": "minecraft:initialize_light",
+      "center": [
+        104,
+        104
+      ]
+    },
+    {
+      "chunk": [
+        7,
+        6
+      ],
+      "status": "minecraft:initialize_light",
+      "center": [
+        120,
+        104
+      ]
+    },
+    {
+      "chunk": [
+        8,
+        6
+      ],
+      "status": "minecraft:initialize_light",
+      "center": [
+        136,
+        104
+      ]
+    },
+    {
+      "chunk": [
+        9,
+        6
+      ],
+      "status": "minecraft:initialize_light",
+      "center": [
+        152,
+        104
+      ]
+    },
+    {
+      "chunk": [
+        10,
+        6
+      ],
+      "status": "minecraft:initialize_light",
+      "center": [
+        168,
+        104
+      ]
+    },
+    {
+      "chunk": [
+        11,
+        6
+      ],
+      "status": "minecraft:initialize_light",
+      "center": [
+        184,
+        104
+      ]
+    },
+    {
+      "chunk": [
+        12,
+        6
+      ],
+      "status": "minecraft:initialize_light",
+      "center": [
+        200,
+        104
+      ]
+    },
+    {
+      "chunk": [
+        13,
+        6
+      ],
+      "status": "minecraft:initialize_light",
+      "center": [
+        216,
+        104
+      ]
+    },
+    {
+      "chunk": [
+        14,
+        6
+      ],
+      "status": "minecraft:initialize_light",
+      "center": [
+        232,
+        104
+      ]
+    },
+    {
+      "chunk": [
+        4,
+        7
+      ],
+      "status": "minecraft:biomes",
+      "center": [
+        72,
+        120
+      ]
+    },
+    {
+      "chunk": [
+        5,
+        7
+      ],
+      "status": "minecraft:carvers",
+      "center": [
+        88,
+        120
+      ]
+    },
+    {
+      "chunk": [
+        6,
+        7
+      ],
+      "status": "minecraft:initialize_light",
+      "center": [
+        104,
+        120
+      ]
+    },
+    {
+      "chunk": [
+        7,
+        7
+      ],
+      "status": "minecraft:full",
+      "center": [
+        120,
+        120
+      ]
+    },
+    {
+      "chunk": [
+        8,
+        7
+      ],
+      "status": "minecraft:full",
+      "center": [
+        136,
+        120
+      ]
+    },
+    {
+      "chunk": [
+        9,
+        7
+      ],
+      "status": "minecraft:full",
+      "center": [
+        152,
+        120
+      ]
+    },
+    {
+      "chunk": [
+        10,
+        7
+      ],
+      "status": "minecraft:full",
+      "center": [
+        168,
+        120
+      ]
+    },
+    {
+      "chunk": [
+        11,
+        7
+      ],
+      "status": "minecraft:full",
+      "center": [
+        184,
+        120
+      ]
+    },
+    {
+      "chunk": [
+        12,
+        7
+      ],
+      "status": "minecraft:full",
+      "center": [
+        200,
+        120
+      ]
+    },
+    {
+      "chunk": [
+        13,
+        7
+      ],
+      "status": "minecraft:full",
+      "center": [
+        216,
+        120
+      ]
+    },
+    {
+      "chunk": [
+        4,
+        8
+      ],
+      "status": "minecraft:biomes",
+      "center": [
+        72,
+        136
+      ]
+    },
+    {
+      "chunk": [
+        5,
+        8
+      ],
+      "status": "minecraft:carvers",
+      "center": [
+        88,
+        136
+      ]
+    },
+    {
+      "chunk": [
+        6,
+        8
+      ],
+      "status": "minecraft:initialize_light",
+      "center": [
+        104,
+        136
+      ]
+    },
+    {
+      "chunk": [
+        7,
+        8
+      ],
+      "status": "minecraft:full",
+      "center": [
+        120,
+        136
+      ]
+    },
+    {
+      "chunk": [
+        8,
+        8
+      ],
+      "status": "minecraft:full",
+      "center": [
+        136,
+        136
+      ]
+    },
+    {
+      "chunk": [
+        9,
+        8
+      ],
+      "status": "minecraft:full",
+      "center": [
+        152,
+        136
+      ]
+    },
+    {
+      "chunk": [
+        10,
+        8
+      ],
+      "status": "minecraft:full",
+      "center": [
+        168,
+        136
+      ]
+    },
+    {
+      "chunk": [
+        11,
+        8
+      ],
+      "status": "minecraft:full",
+      "center": [
+        184,
+        136
+      ]
+    },
+    {
+      "chunk": [
+        12,
+        8
+      ],
+      "status": "minecraft:full",
+      "center": [
+        200,
+        136
+      ]
+    },
+    {
+      "chunk": [
+        13,
+        8
+      ],
+      "status": "minecraft:full",
+      "center": [
+        216,
+        136
+      ]
+    },
+    {
+      "chunk": [
+        1,
+        9
+      ],
+      "status": "minecraft:biomes",
+      "center": [
+        24,
+        152
+      ]
+    },
+    {
+      "chunk": [
+        2,
+        9
+      ],
+      "status": "minecraft:biomes",
+      "center": [
+        40,
+        152
+      ]
+    },
+    {
+      "chunk": [
+        3,
+        9
+      ],
+      "status": "minecraft:biomes",
+      "center": [
+        56,
+        152
+      ]
+    },
+    {
+      "chunk": [
+        4,
+        9
+      ],
+      "status": "minecraft:biomes",
+      "center": [
+        72,
+        152
+      ]
+    },
+    {
+      "chunk": [
+        5,
+        9
+      ],
+      "status": "minecraft:carvers",
+      "center": [
+        88,
+        152
+      ]
+    },
+    {
+      "chunk": [
+        6,
+        9
+      ],
+      "status": "minecraft:initialize_light",
+      "center": [
+        104,
+        152
+      ]
+    },
+    {
+      "chunk": [
+        7,
+        9
+      ],
+      "status": "minecraft:full",
+      "center": [
+        120,
+        152
+      ]
+    },
+    {
+      "chunk": [
+        8,
+        9
+      ],
+      "status": "minecraft:full",
+      "center": [
+        136,
+        152
+      ]
+    },
+    {
+      "chunk": [
+        9,
+        9
+      ],
+      "status": "minecraft:full",
+      "center": [
+        152,
+        152
+      ]
+    },
+    {
+      "chunk": [
+        10,
+        9
+      ],
+      "status": "minecraft:full",
+      "center": [
+        168,
+        152
+      ]
+    },
+    {
+      "chunk": [
+        11,
+        9
+      ],
+      "status": "minecraft:full",
+      "center": [
+        184,
+        152
+      ]
+    },
+    {
+      "chunk": [
+        12,
+        9
+      ],
+      "status": "minecraft:full",
+      "center": [
+        200,
+        152
+      ]
+    },
+    {
+      "chunk": [
+        1,
+        10
+      ],
+      "status": "minecraft:biomes",
+      "center": [
+        24,
+        168
+      ]
+    },
+    {
+      "chunk": [
+        2,
+        10
+      ],
+      "status": "minecraft:carvers",
+      "center": [
+        40,
+        168
+      ]
+    },
+    {
+      "chunk": [
+        3,
+        10
+      ],
+      "status": "minecraft:carvers",
+      "center": [
+        56,
+        168
+      ]
+    },
+    {
+      "chunk": [
+        4,
+        10
+      ],
+      "status": "minecraft:carvers",
+      "center": [
+        72,
+        168
+      ]
+    },
+    {
+      "chunk": [
+        5,
+        10
+      ],
+      "status": "minecraft:carvers",
+      "center": [
+        88,
+        168
+      ]
+    },
+    {
+      "chunk": [
+        6,
+        10
+      ],
+      "status": "minecraft:initialize_light",
+      "center": [
+        104,
+        168
+      ]
+    },
+    {
+      "chunk": [
+        7,
+        10
+      ],
+      "status": "minecraft:full",
+      "center": [
+        120,
+        168
+      ]
+    },
+    {
+      "chunk": [
+        8,
+        10
+      ],
+      "status": "minecraft:full",
+      "center": [
+        136,
+        168
+      ]
+    },
+    {
+      "chunk": [
+        9,
+        10
+      ],
+      "status": "minecraft:full",
+      "center": [
+        152,
+        168
+      ]
+    },
+    {
+      "chunk": [
+        10,
+        10
+      ],
+      "status": "minecraft:full",
+      "center": [
+        168,
+        168
+      ]
+    },
+    {
+      "chunk": [
+        11,
+        10
+      ],
+      "status": "minecraft:full",
+      "center": [
+        184,
+        168
+      ]
+    },
+    {
+      "chunk": [
+        1,
+        11
+      ],
+      "status": "minecraft:biomes",
+      "center": [
+        24,
+        184
+      ]
+    },
+    {
+      "chunk": [
+        2,
+        11
+      ],
+      "status": "minecraft:carvers",
+      "center": [
+        40,
+        184
+      ]
+    },
+    {
+      "chunk": [
+        3,
+        11
+      ],
+      "status": "minecraft:initialize_light",
+      "center": [
+        56,
+        184
+      ]
+    },
+    {
+      "chunk": [
+        4,
+        11
+      ],
+      "status": "minecraft:initialize_light",
+      "center": [
+        72,
+        184
+      ]
+    },
+    {
+      "chunk": [
+        5,
+        11
+      ],
+      "status": "minecraft:initialize_light",
+      "center": [
+        88,
+        184
+      ]
+    },
+    {
+      "chunk": [
+        6,
+        11
+      ],
+      "status": "minecraft:initialize_light",
+      "center": [
+        104,
+        184
+      ]
+    },
+    {
+      "chunk": [
+        7,
+        11
+      ],
+      "status": "minecraft:full",
+      "center": [
+        120,
+        184
+      ]
+    },
+    {
+      "chunk": [
+        8,
+        11
+      ],
+      "status": "minecraft:full",
+      "center": [
+        136,
+        184
+      ]
+    },
+    {
+      "chunk": [
+        9,
+        11
+      ],
+      "status": "minecraft:full",
+      "center": [
+        152,
+        184
+      ]
+    },
+    {
+      "chunk": [
+        10,
+        11
+      ],
+      "status": "minecraft:full",
+      "center": [
+        168,
+        184
+      ]
+    },
+    {
+      "chunk": [
+        11,
+        11
+      ],
+      "status": "minecraft:full",
+      "center": [
+        184,
+        184
+      ]
+    },
+    {
+      "chunk": [
+        1,
+        12
+      ],
+      "status": "minecraft:biomes",
+      "center": [
+        24,
+        200
+      ]
+    },
+    {
+      "chunk": [
+        2,
+        12
+      ],
+      "status": "minecraft:carvers",
+      "center": [
+        40,
+        200
+      ]
+    },
+    {
+      "chunk": [
+        3,
+        12
+      ],
+      "status": "minecraft:initialize_light",
+      "center": [
+        56,
+        200
+      ]
+    },
+    {
+      "chunk": [
+        4,
+        12
+      ],
+      "status": "minecraft:full",
+      "center": [
+        72,
+        200
+      ]
+    },
+    {
+      "chunk": [
+        5,
+        12
+      ],
+      "status": "minecraft:full",
+      "center": [
+        88,
+        200
+      ]
+    },
+    {
+      "chunk": [
+        6,
+        12
+      ],
+      "status": "minecraft:initialize_light",
+      "center": [
+        104,
+        200
+      ]
+    },
+    {
+      "chunk": [
+        7,
+        12
+      ],
+      "status": "minecraft:full",
+      "center": [
+        120,
+        200
+      ]
+    },
+    {
+      "chunk": [
+        8,
+        12
+      ],
+      "status": "minecraft:full",
+      "center": [
+        136,
+        200
+      ]
+    },
+    {
+      "chunk": [
+        9,
+        12
+      ],
+      "status": "minecraft:full",
+      "center": [
+        152,
+        200
+      ]
+    },
+    {
+      "chunk": [
+        10,
+        12
+      ],
+      "status": "minecraft:full",
+      "center": [
+        168,
+        200
+      ]
+    },
+    {
+      "chunk": [
+        11,
+        12
+      ],
+      "status": "minecraft:full",
+      "center": [
+        184,
+        200
+      ]
+    },
+    {
+      "chunk": [
+        1,
+        13
+      ],
+      "status": "minecraft:biomes",
+      "center": [
+        24,
+        216
+      ]
+    },
+    {
+      "chunk": [
+        2,
+        13
+      ],
+      "status": "minecraft:carvers",
+      "center": [
+        40,
+        216
+      ]
+    },
+    {
+      "chunk": [
+        3,
+        13
+      ],
+      "status": "minecraft:initialize_light",
+      "center": [
+        56,
+        216
+      ]
+    },
+    {
+      "chunk": [
+        4,
+        13
+      ],
+      "status": "minecraft:full",
+      "center": [
+        72,
+        216
+      ]
+    },
+    {
+      "chunk": [
+        5,
+        13
+      ],
+      "status": "minecraft:full",
+      "center": [
+        88,
+        216
+      ]
+    },
+    {
+      "chunk": [
+        6,
+        13
+      ],
+      "status": "minecraft:initialize_light",
+      "center": [
+        104,
+        216
+      ]
+    },
+    {
+      "chunk": [
+        7,
+        13
+      ],
+      "status": "minecraft:full",
+      "center": [
+        120,
+        216
+      ]
+    },
+    {
+      "chunk": [
+        8,
+        13
+      ],
+      "status": "minecraft:full",
+      "center": [
+        136,
+        216
+      ]
+    },
+    {
+      "chunk": [
+        9,
+        13
+      ],
+      "status": "minecraft:full",
+      "center": [
+        152,
+        216
+      ]
+    },
+    {
+      "chunk": [
+        10,
+        13
+      ],
+      "status": "minecraft:full",
+      "center": [
+        168,
+        216
+      ]
+    },
+    {
+      "chunk": [
+        1,
+        14
+      ],
+      "status": "minecraft:biomes",
+      "center": [
+        24,
+        232
+      ]
+    },
+    {
+      "chunk": [
+        2,
+        14
+      ],
+      "status": "minecraft:carvers",
+      "center": [
+        40,
+        232
+      ]
+    },
+    {
+      "chunk": [
+        3,
+        14
+      ],
+      "status": "minecraft:initialize_light",
+      "center": [
+        56,
+        232
+      ]
+    },
+    {
+      "chunk": [
+        4,
+        14
+      ],
+      "status": "minecraft:initialize_light",
+      "center": [
+        72,
+        232
+      ]
+    },
+    {
+      "chunk": [
+        5,
+        14
+      ],
+      "status": "minecraft:initialize_light",
+      "center": [
+        88,
+        232
+      ]
+    },
+    {
+      "chunk": [
+        6,
+        14
+      ],
+      "status": "minecraft:initialize_light",
+      "center": [
+        104,
+        232
+      ]
+    },
+    {
+      "chunk": [
+        7,
+        14
+      ],
+      "status": "minecraft:full",
+      "center": [
+        120,
+        232
+      ]
+    },
+    {
+      "chunk": [
+        8,
+        14
+      ],
+      "status": "minecraft:full",
+      "center": [
+        136,
+        232
+      ]
+    },
+    {
+      "chunk": [
+        9,
+        14
+      ],
+      "status": "minecraft:full",
+      "center": [
+        152,
+        232
+      ]
+    },
+    {
+      "chunk": [
+        10,
+        14
+      ],
+      "status": "minecraft:full",
+      "center": [
+        168,
+        232
+      ]
+    },
+    {
+      "chunk": [
+        11,
+        14
+      ],
+      "status": "minecraft:full",
+      "center": [
+        184,
+        232
+      ]
+    },
+    {
+      "chunk": [
+        1,
+        15
+      ],
+      "status": "minecraft:biomes",
+      "center": [
+        24,
+        248
+      ]
+    },
+    {
+      "chunk": [
+        2,
+        15
+      ],
+      "status": "minecraft:carvers",
+      "center": [
+        40,
+        248
+      ]
+    },
+    {
+      "chunk": [
+        3,
+        15
+      ],
+      "status": "minecraft:carvers",
+      "center": [
+        56,
+        248
+      ]
+    },
+    {
+      "chunk": [
+        4,
+        15
+      ],
+      "status": "minecraft:carvers",
+      "center": [
+        72,
+        248
+      ]
+    },
+    {
+      "chunk": [
+        5,
+        15
+      ],
+      "status": "minecraft:carvers",
+      "center": [
+        88,
+        248
+      ]
+    },
+    {
+      "chunk": [
+        6,
+        15
+      ],
+      "status": "minecraft:initialize_light",
+      "center": [
+        104,
+        248
+      ]
+    },
+    {
+      "chunk": [
+        7,
+        15
+      ],
+      "status": "minecraft:full",
+      "center": [
+        120,
+        248
+      ]
+    },
+    {
+      "chunk": [
+        8,
+        15
+      ],
+      "status": "minecraft:full",
+      "center": [
+        136,
+        248
+      ]
+    },
+    {
+      "chunk": [
+        9,
+        15
+      ],
+      "status": "minecraft:full",
+      "center": [
+        152,
+        248
+      ]
+    },
+    {
+      "chunk": [
+        10,
+        15
+      ],
+      "status": "minecraft:full",
+      "center": [
+        168,
+        248
+      ]
+    },
+    {
+      "chunk": [
+        11,
+        15
+      ],
+      "status": "minecraft:full",
+      "center": [
+        184,
+        248
+      ]
+    },
+    {
+      "chunk": [
+        1,
+        16
+      ],
+      "status": "minecraft:biomes",
+      "center": [
+        24,
+        264
+      ]
+    },
+    {
+      "chunk": [
+        2,
+        16
+      ],
+      "status": "minecraft:biomes",
+      "center": [
+        40,
+        264
+      ]
+    },
+    {
+      "chunk": [
+        3,
+        16
+      ],
+      "status": "minecraft:biomes",
+      "center": [
+        56,
+        264
+      ]
+    },
+    {
+      "chunk": [
+        4,
+        16
+      ],
+      "status": "minecraft:biomes",
+      "center": [
+        72,
+        264
+      ]
+    },
+    {
+      "chunk": [
+        5,
+        16
+      ],
+      "status": "minecraft:carvers",
+      "center": [
+        88,
+        264
+      ]
+    },
+    {
+      "chunk": [
+        6,
+        16
+      ],
+      "status": "minecraft:initialize_light",
+      "center": [
+        104,
+        264
+      ]
+    },
+    {
+      "chunk": [
+        7,
+        16
+      ],
+      "status": "minecraft:full",
+      "center": [
+        120,
+        264
+      ]
+    },
+    {
+      "chunk": [
+        8,
+        16
+      ],
+      "status": "minecraft:full",
+      "center": [
+        136,
+        264
+      ]
+    },
+    {
+      "chunk": [
+        9,
+        16
+      ],
+      "status": "minecraft:full",
+      "center": [
+        152,
+        264
+      ]
+    },
+    {
+      "chunk": [
+        10,
+        16
+      ],
+      "status": "minecraft:full",
+      "center": [
+        168,
+        264
+      ]
+    },
+    {
+      "chunk": [
+        11,
+        16
+      ],
+      "status": "minecraft:full",
+      "center": [
+        184,
+        264
+      ]
+    },
+    {
+      "chunk": [
+        4,
+        17
+      ],
+      "status": "minecraft:biomes",
+      "center": [
+        72,
+        280
+      ]
+    },
+    {
+      "chunk": [
+        5,
+        17
+      ],
+      "status": "minecraft:carvers",
+      "center": [
+        88,
+        280
+      ]
+    },
+    {
+      "chunk": [
+        6,
+        17
+      ],
+      "status": "minecraft:initialize_light",
+      "center": [
+        104,
+        280
+      ]
+    },
+    {
+      "chunk": [
+        7,
+        17
+      ],
+      "status": "minecraft:full",
+      "center": [
+        120,
+        280
+      ]
+    },
+    {
+      "chunk": [
+        8,
+        17
+      ],
+      "status": "minecraft:full",
+      "center": [
+        136,
+        280
+      ]
+    },
+    {
+      "chunk": [
+        9,
+        17
+      ],
+      "status": "minecraft:full",
+      "center": [
+        152,
+        280
+      ]
+    },
+    {
+      "chunk": [
+        10,
+        17
+      ],
+      "status": "minecraft:full",
+      "center": [
+        168,
+        280
+      ]
+    },
+    {
+      "chunk": [
+        11,
+        17
+      ],
+      "status": "minecraft:full",
+      "center": [
+        184,
+        280
+      ]
+    },
+    {
+      "chunk": [
+        4,
+        18
+      ],
+      "status": "minecraft:biomes",
+      "center": [
+        72,
+        296
+      ]
+    },
+    {
+      "chunk": [
+        5,
+        18
+      ],
+      "status": "minecraft:carvers",
+      "center": [
+        88,
+        296
+      ]
+    },
+    {
+      "chunk": [
+        6,
+        18
+      ],
+      "status": "minecraft:initialize_light",
+      "center": [
+        104,
+        296
+      ]
+    },
+    {
+      "chunk": [
+        7,
+        18
+      ],
+      "status": "minecraft:initialize_light",
+      "center": [
+        120,
+        296
+      ]
+    },
+    {
+      "chunk": [
+        8,
+        18
+      ],
+      "status": "minecraft:initialize_light",
+      "center": [
+        136,
+        296
+      ]
+    },
+    {
+      "chunk": [
+        9,
+        18
+      ],
+      "status": "minecraft:initialize_light",
+      "center": [
+        152,
+        296
+      ]
+    },
+    {
+      "chunk": [
+        10,
+        18
+      ],
+      "status": "minecraft:initialize_light",
+      "center": [
+        168,
+        296
+      ]
+    },
+    {
+      "chunk": [
+        11,
+        18
+      ],
+      "status": "minecraft:initialize_light",
+      "center": [
+        184,
+        296
+      ]
+    },
+    {
+      "chunk": [
+        4,
+        19
+      ],
+      "status": "minecraft:biomes",
+      "center": [
+        72,
+        312
+      ]
+    },
+    {
+      "chunk": [
+        5,
+        19
+      ],
+      "status": "minecraft:carvers",
+      "center": [
+        88,
+        312
+      ]
+    },
+    {
+      "chunk": [
+        6,
+        19
+      ],
+      "status": "minecraft:carvers",
+      "center": [
+        104,
+        312
+      ]
+    },
+    {
+      "chunk": [
+        7,
+        19
+      ],
+      "status": "minecraft:carvers",
+      "center": [
+        120,
+        312
+      ]
+    },
+    {
+      "chunk": [
+        8,
+        19
+      ],
+      "status": "minecraft:carvers",
+      "center": [
+        136,
+        312
+      ]
+    },
+    {
+      "chunk": [
+        9,
+        19
+      ],
+      "status": "minecraft:carvers",
+      "center": [
+        152,
+        312
+      ]
+    },
+    {
+      "chunk": [
+        10,
+        19
+      ],
+      "status": "minecraft:carvers",
+      "center": [
+        168,
+        312
+      ]
+    },
+    {
+      "chunk": [
+        11,
+        19
+      ],
+      "status": "minecraft:carvers",
+      "center": [
+        184,
+        312
+      ]
+    },
+    {
+      "chunk": [
+        12,
+        19
+      ],
+      "status": "minecraft:carvers",
+      "center": [
+        200,
+        312
+      ]
+    },
+    {
+      "chunk": [
+        4,
+        20
+      ],
+      "status": "minecraft:biomes",
+      "center": [
+        72,
+        328
+      ]
+    },
+    {
+      "chunk": [
+        5,
+        20
+      ],
+      "status": "minecraft:biomes",
+      "center": [
+        88,
+        328
+      ]
+    },
+    {
+      "chunk": [
+        6,
+        20
+      ],
+      "status": "minecraft:biomes",
+      "center": [
+        104,
+        328
+      ]
+    },
+    {
+      "chunk": [
+        7,
+        20
+      ],
+      "status": "minecraft:biomes",
+      "center": [
+        120,
+        328
+      ]
+    },
+    {
+      "chunk": [
+        8,
+        20
+      ],
+      "status": "minecraft:biomes",
+      "center": [
+        136,
+        328
+      ]
+    },
+    {
+      "chunk": [
+        9,
+        20
+      ],
+      "status": "minecraft:biomes",
+      "center": [
+        152,
+        328
+      ]
+    },
+    {
+      "chunk": [
+        10,
+        20
+      ],
+      "status": "minecraft:biomes",
+      "center": [
+        168,
+        328
+      ]
+    },
+    {
+      "chunk": [
+        11,
+        20
+      ],
+      "status": "minecraft:biomes",
+      "center": [
+        184,
+        328
+      ]
+    },
+    {
+      "chunk": [
+        12,
+        20
+      ],
+      "status": "minecraft:biomes",
+      "center": [
+        200,
+        328
+      ]
+    },
+    {
+      "chunk": [
+        -2,
+        -7
+      ],
+      "status": "minecraft:biomes",
+      "center": [
+        -24,
+        -104
+      ]
+    },
+    {
+      "chunk": [
+        -2,
+        -6
+      ],
+      "status": "minecraft:biomes",
+      "center": [
+        -24,
+        -88
+      ]
+    },
+    {
+      "chunk": [
+        -1,
+        -6
+      ],
+      "status": "minecraft:carvers",
+      "center": [
+        -8,
+        -88
+      ]
+    },
+    {
+      "chunk": [
+        -5,
+        -5
+      ],
+      "status": "minecraft:biomes",
+      "center": [
+        -72,
+        -72
+      ]
+    },
+    {
+      "chunk": [
+        -4,
+        -5
+      ],
+      "status": "minecraft:biomes",
+      "center": [
+        -56,
+        -72
+      ]
+    },
+    {
+      "chunk": [
+        -3,
+        -5
+      ],
+      "status": "minecraft:biomes",
+      "center": [
+        -40,
+        -72
+      ]
+    },
+    {
+      "chunk": [
+        -2,
+        -5
+      ],
+      "status": "minecraft:biomes",
+      "center": [
+        -24,
+        -72
+      ]
+    },
+    {
+      "chunk": [
+        -1,
+        -5
+      ],
+      "status": "minecraft:carvers",
+      "center": [
+        -8,
+        -72
+      ]
+    },
+    {
+      "chunk": [
+        -6,
+        -4
+      ],
+      "status": "minecraft:biomes",
+      "center": [
+        -88,
+        -56
+      ]
+    },
+    {
+      "chunk": [
+        -5,
+        -4
+      ],
+      "status": "minecraft:biomes",
+      "center": [
+        -72,
+        -56
+      ]
+    },
+    {
+      "chunk": [
+        -4,
+        -4
+      ],
+      "status": "minecraft:carvers",
+      "center": [
+        -56,
+        -56
+      ]
+    },
+    {
+      "chunk": [
+        -3,
+        -4
+      ],
+      "status": "minecraft:carvers",
+      "center": [
+        -40,
+        -56
+      ]
+    },
+    {
+      "chunk": [
+        -2,
+        -4
+      ],
+      "status": "minecraft:carvers",
+      "center": [
+        -24,
+        -56
+      ]
+    },
+    {
+      "chunk": [
+        -1,
+        -4
+      ],
+      "status": "minecraft:carvers",
+      "center": [
+        -8,
+        -56
+      ]
+    },
+    {
+      "chunk": [
+        -6,
+        -3
+      ],
+      "status": "minecraft:biomes",
+      "center": [
+        -88,
+        -40
+      ]
+    },
+    {
+      "chunk": [
+        -5,
+        -3
+      ],
+      "status": "minecraft:carvers",
+      "center": [
+        -72,
+        -40
+      ]
+    },
+    {
+      "chunk": [
+        -4,
+        -3
+      ],
+      "status": "minecraft:carvers",
+      "center": [
+        -56,
+        -40
+      ]
+    },
+    {
+      "chunk": [
+        -3,
+        -3
+      ],
+      "status": "minecraft:initialize_light",
+      "center": [
+        -40,
+        -40
+      ]
+    },
+    {
+      "chunk": [
+        -2,
+        -3
+      ],
+      "status": "minecraft:initialize_light",
+      "center": [
+        -24,
+        -40
+      ]
+    },
+    {
+      "chunk": [
+        -1,
+        -3
+      ],
+      "status": "minecraft:initialize_light",
+      "center": [
+        -8,
+        -40
+      ]
+    },
+    {
+      "chunk": [
+        -6,
+        -2
+      ],
+      "status": "minecraft:biomes",
+      "center": [
+        -88,
+        -24
+      ]
+    },
+    {
+      "chunk": [
+        -5,
+        -2
+      ],
+      "status": "minecraft:carvers",
+      "center": [
+        -72,
+        -24
+      ]
+    },
+    {
+      "chunk": [
+        -4,
+        -2
+      ],
+      "status": "minecraft:initialize_light",
+      "center": [
+        -56,
+        -24
+      ]
+    },
+    {
+      "chunk": [
+        -3,
+        -2
+      ],
+      "status": "minecraft:initialize_light",
+      "center": [
+        -40,
+        -24
+      ]
+    },
+    {
+      "chunk": [
+        -2,
+        -2
+      ],
+      "status": "minecraft:spawn",
+      "center": [
+        -24,
+        -24
+      ]
+    },
+    {
+      "chunk": [
+        -1,
+        -2
+      ],
+      "status": "minecraft:spawn",
+      "center": [
+        -8,
+        -24
+      ]
+    },
+    {
+      "chunk": [
+        -6,
+        -1
+      ],
+      "status": "minecraft:biomes",
+      "center": [
+        -88,
+        -8
+      ]
+    },
+    {
+      "chunk": [
+        -5,
+        -1
+      ],
+      "status": "minecraft:carvers",
+      "center": [
+        -72,
+        -8
+      ]
+    },
+    {
+      "chunk": [
+        -4,
+        -1
+      ],
+      "status": "minecraft:initialize_light",
+      "center": [
+        -56,
+        -8
+      ]
+    },
+    {
+      "chunk": [
+        -3,
+        -1
+      ],
+      "status": "minecraft:spawn",
+      "center": [
+        -40,
+        -8
+      ]
+    },
+    {
+      "chunk": [
+        -2,
+        -1
+      ],
+      "status": "minecraft:spawn",
+      "center": [
+        -24,
+        -8
+      ]
+    },
+    {
+      "chunk": [
+        -1,
+        -1
+      ],
+      "status": "minecraft:full",
+      "center": [
+        -8,
+        -8
+      ]
+    }
+  ],
+  "riftstrata:far_rift_void_wastes": [
+    {
+      "chunk": [
+        16,
+        -2
+      ],
+      "status": "minecraft:full",
+      "center": [
+        264,
+        -24
+      ]
+    },
+    {
+      "chunk": [
+        17,
+        -2
+      ],
+      "status": "minecraft:initialize_light",
+      "center": [
+        280,
+        -24
+      ]
+    },
+    {
+      "chunk": [
+        18,
+        -2
+      ],
+      "status": "minecraft:carvers",
+      "center": [
+        296,
+        -24
+      ]
+    },
+    {
+      "chunk": [
+        16,
+        -1
+      ],
+      "status": "minecraft:full",
+      "center": [
+        264,
+        -8
+      ]
+    },
+    {
+      "chunk": [
+        17,
+        -1
+      ],
+      "status": "minecraft:initialize_light",
+      "center": [
+        280,
+        -8
+      ]
+    },
+    {
+      "chunk": [
+        18,
+        -1
+      ],
+      "status": "minecraft:carvers",
+      "center": [
+        296,
+        -8
+      ]
+    },
+    {
+      "chunk": [
+        19,
+        -1
+      ],
+      "status": "minecraft:biomes",
+      "center": [
+        312,
+        -8
+      ]
+    },
+    {
+      "chunk": [
+        16,
+        0
+      ],
+      "status": "minecraft:initialize_light",
+      "center": [
+        264,
+        8
+      ]
+    },
+    {
+      "chunk": [
+        17,
+        0
+      ],
+      "status": "minecraft:initialize_light",
+      "center": [
+        280,
+        8
+      ]
+    },
+    {
+      "chunk": [
+        18,
+        0
+      ],
+      "status": "minecraft:carvers",
+      "center": [
+        296,
+        8
+      ]
+    },
+    {
+      "chunk": [
+        19,
+        0
+      ],
+      "status": "minecraft:biomes",
+      "center": [
+        312,
+        8
+      ]
+    },
+    {
+      "chunk": [
+        16,
+        1
+      ],
+      "status": "minecraft:carvers",
+      "center": [
+        264,
+        24
+      ]
+    },
+    {
+      "chunk": [
+        17,
+        1
+      ],
+      "status": "minecraft:carvers",
+      "center": [
+        280,
+        24
+      ]
+    },
+    {
+      "chunk": [
+        18,
+        1
+      ],
+      "status": "minecraft:carvers",
+      "center": [
+        296,
+        24
+      ]
+    },
+    {
+      "chunk": [
+        19,
+        1
+      ],
+      "status": "minecraft:biomes",
+      "center": [
+        312,
+        24
+      ]
+    },
+    {
+      "chunk": [
+        16,
+        2
+      ],
+      "status": "minecraft:biomes",
+      "center": [
+        264,
+        40
+      ]
+    },
+    {
+      "chunk": [
+        17,
+        2
+      ],
+      "status": "minecraft:biomes",
+      "center": [
+        280,
+        40
+      ]
+    },
+    {
+      "chunk": [
+        18,
+        2
+      ],
+      "status": "minecraft:biomes",
+      "center": [
+        296,
+        40
+      ]
+    },
+    {
+      "chunk": [
+        19,
+        2
+      ],
+      "status": "minecraft:biomes",
+      "center": [
+        312,
+        40
+      ]
+    },
+    {
+      "chunk": [
+        15,
+        4
+      ],
+      "status": "minecraft:biomes",
+      "center": [
+        248,
+        72
+      ]
+    },
+    {
+      "chunk": [
+        16,
+        4
+      ],
+      "status": "minecraft:biomes",
+      "center": [
+        264,
+        72
+      ]
+    },
+    {
+      "chunk": [
+        17,
+        4
+      ],
+      "status": "minecraft:biomes",
+      "center": [
+        280,
+        72
+      ]
+    },
+    {
+      "chunk": [
+        18,
+        4
+      ],
+      "status": "minecraft:biomes",
+      "center": [
+        296,
+        72
+      ]
+    },
+    {
+      "chunk": [
+        19,
+        4
+      ],
+      "status": "minecraft:biomes",
+      "center": [
+        312,
+        72
+      ]
+    },
+    {
+      "chunk": [
+        20,
+        4
+      ],
+      "status": "minecraft:biomes",
+      "center": [
+        328,
+        72
+      ]
+    },
+    {
+      "chunk": [
+        14,
+        5
+      ],
+      "status": "minecraft:carvers",
+      "center": [
+        232,
+        88
+      ]
+    },
+    {
+      "chunk": [
+        15,
+        5
+      ],
+      "status": "minecraft:carvers",
+      "center": [
+        248,
+        88
+      ]
+    },
+    {
+      "chunk": [
+        16,
+        5
+      ],
+      "status": "minecraft:carvers",
+      "center": [
+        264,
+        88
+      ]
+    },
+    {
+      "chunk": [
+        17,
+        5
+      ],
+      "status": "minecraft:carvers",
+      "center": [
+        280,
+        88
+      ]
+    },
+    {
+      "chunk": [
+        18,
+        5
+      ],
+      "status": "minecraft:carvers",
+      "center": [
+        296,
+        88
+      ]
+    },
+    {
+      "chunk": [
+        19,
+        5
+      ],
+      "status": "minecraft:carvers",
+      "center": [
+        312,
+        88
+      ]
+    },
+    {
+      "chunk": [
+        20,
+        5
+      ],
+      "status": "minecraft:biomes",
+      "center": [
+        328,
+        88
+      ]
+    },
+    {
+      "chunk": [
+        14,
+        6
+      ],
+      "status": "minecraft:initialize_light",
+      "center": [
+        232,
+        104
+      ]
+    },
+    {
+      "chunk": [
+        15,
+        6
+      ],
+      "status": "minecraft:initialize_light",
+      "center": [
+        248,
+        104
+      ]
+    },
+    {
+      "chunk": [
+        16,
+        6
+      ],
+      "status": "minecraft:initialize_light",
+      "center": [
+        264,
+        104
+      ]
+    },
+    {
+      "chunk": [
+        17,
+        6
+      ],
+      "status": "minecraft:initialize_light",
+      "center": [
+        280,
+        104
+      ]
+    },
+    {
+      "chunk": [
+        18,
+        6
+      ],
+      "status": "minecraft:initialize_light",
+      "center": [
+        296,
+        104
+      ]
+    },
+    {
+      "chunk": [
+        19,
+        6
+      ],
+      "status": "minecraft:carvers",
+      "center": [
+        312,
+        104
+      ]
+    },
+    {
+      "chunk": [
+        20,
+        6
+      ],
+      "status": "minecraft:biomes",
+      "center": [
+        328,
+        104
+      ]
+    },
+    {
+      "chunk": [
+        13,
+        7
+      ],
+      "status": "minecraft:full",
+      "center": [
+        216,
+        120
+      ]
+    },
+    {
+      "chunk": [
+        14,
+        7
+      ],
+      "status": "minecraft:full",
+      "center": [
+        232,
+        120
+      ]
+    },
+    {
+      "chunk": [
+        15,
+        7
+      ],
+      "status": "minecraft:full",
+      "center": [
+        248,
+        120
+      ]
+    },
+    {
+      "chunk": [
+        16,
+        7
+      ],
+      "status": "minecraft:full",
+      "center": [
+        264,
+        120
+      ]
+    },
+    {
+      "chunk": [
+        17,
+        7
+      ],
+      "status": "minecraft:full",
+      "center": [
+        280,
+        120
+      ]
+    },
+    {
+      "chunk": [
+        18,
+        7
+      ],
+      "status": "minecraft:initialize_light",
+      "center": [
+        296,
+        120
+      ]
+    },
+    {
+      "chunk": [
+        19,
+        7
+      ],
+      "status": "minecraft:carvers",
+      "center": [
+        312,
+        120
+      ]
+    },
+    {
+      "chunk": [
+        20,
+        7
+      ],
+      "status": "minecraft:biomes",
+      "center": [
+        328,
+        120
+      ]
+    },
+    {
+      "chunk": [
+        12,
+        8
+      ],
+      "status": "minecraft:full",
+      "center": [
+        200,
+        136
+      ]
+    },
+    {
+      "chunk": [
+        13,
+        8
+      ],
+      "status": "minecraft:full",
+      "center": [
+        216,
+        136
+      ]
+    },
+    {
+      "chunk": [
+        14,
+        8
+      ],
+      "status": "minecraft:full",
+      "center": [
+        232,
+        136
+      ]
+    },
+    {
+      "chunk": [
+        15,
+        8
+      ],
+      "status": "minecraft:full",
+      "center": [
+        248,
+        136
+      ]
+    },
+    {
+      "chunk": [
+        16,
+        8
+      ],
+      "status": "minecraft:full",
+      "center": [
+        264,
+        136
+      ]
+    },
+    {
+      "chunk": [
+        17,
+        8
+      ],
+      "status": "minecraft:full",
+      "center": [
+        280,
+        136
+      ]
+    },
+    {
+      "chunk": [
+        18,
+        8
+      ],
+      "status": "minecraft:initialize_light",
+      "center": [
+        296,
+        136
+      ]
+    },
+    {
+      "chunk": [
+        19,
+        8
+      ],
+      "status": "minecraft:carvers",
+      "center": [
+        312,
+        136
+      ]
+    },
+    {
+      "chunk": [
+        20,
+        8
+      ],
+      "status": "minecraft:biomes",
+      "center": [
+        328,
+        136
+      ]
+    },
+    {
+      "chunk": [
+        12,
+        9
+      ],
+      "status": "minecraft:full",
+      "center": [
+        200,
+        152
+      ]
+    },
+    {
+      "chunk": [
+        13,
+        9
+      ],
+      "status": "minecraft:full",
+      "center": [
+        216,
+        152
+      ]
+    },
+    {
+      "chunk": [
+        14,
+        9
+      ],
+      "status": "minecraft:full",
+      "center": [
+        232,
+        152
+      ]
+    },
+    {
+      "chunk": [
+        15,
+        9
+      ],
+      "status": "minecraft:full",
+      "center": [
+        248,
+        152
+      ]
+    },
+    {
+      "chunk": [
+        16,
+        9
+      ],
+      "status": "minecraft:full",
+      "center": [
+        264,
+        152
+      ]
+    },
+    {
+      "chunk": [
+        17,
+        9
+      ],
+      "status": "minecraft:full",
+      "center": [
+        280,
+        152
+      ]
+    },
+    {
+      "chunk": [
+        18,
+        9
+      ],
+      "status": "minecraft:initialize_light",
+      "center": [
+        296,
+        152
+      ]
+    },
+    {
+      "chunk": [
+        19,
+        9
+      ],
+      "status": "minecraft:carvers",
+      "center": [
+        312,
+        152
+      ]
+    },
+    {
+      "chunk": [
+        20,
+        9
+      ],
+      "status": "minecraft:biomes",
+      "center": [
+        328,
+        152
+      ]
+    },
+    {
+      "chunk": [
+        11,
+        10
+      ],
+      "status": "minecraft:full",
+      "center": [
+        184,
+        168
+      ]
+    },
+    {
+      "chunk": [
+        12,
+        10
+      ],
+      "status": "minecraft:full",
+      "center": [
+        200,
+        168
+      ]
+    },
+    {
+      "chunk": [
+        13,
+        10
+      ],
+      "status": "minecraft:full",
+      "center": [
+        216,
+        168
+      ]
+    },
+    {
+      "chunk": [
+        14,
+        10
+      ],
+      "status": "minecraft:full",
+      "center": [
+        232,
+        168
+      ]
+    },
+    {
+      "chunk": [
+        15,
+        10
+      ],
+      "status": "minecraft:full",
+      "center": [
+        248,
+        168
+      ]
+    },
+    {
+      "chunk": [
+        16,
+        10
+      ],
+      "status": "minecraft:full",
+      "center": [
+        264,
+        168
+      ]
+    },
+    {
+      "chunk": [
+        17,
+        10
+      ],
+      "status": "minecraft:full",
+      "center": [
+        280,
+        168
+      ]
+    },
+    {
+      "chunk": [
+        18,
+        10
+      ],
+      "status": "minecraft:initialize_light",
+      "center": [
+        296,
+        168
+      ]
+    },
+    {
+      "chunk": [
+        19,
+        10
+      ],
+      "status": "minecraft:carvers",
+      "center": [
+        312,
+        168
+      ]
+    },
+    {
+      "chunk": [
+        20,
+        10
+      ],
+      "status": "minecraft:biomes",
+      "center": [
+        328,
+        168
+      ]
+    },
+    {
+      "chunk": [
+        11,
+        11
+      ],
+      "status": "minecraft:full",
+      "center": [
+        184,
+        184
+      ]
+    },
+    {
+      "chunk": [
+        12,
+        11
+      ],
+      "status": "minecraft:full",
+      "center": [
+        200,
+        184
+      ]
+    },
+    {
+      "chunk": [
+        13,
+        11
+      ],
+      "status": "minecraft:full",
+      "center": [
+        216,
+        184
+      ]
+    },
+    {
+      "chunk": [
+        14,
+        11
+      ],
+      "status": "minecraft:full",
+      "center": [
+        232,
+        184
+      ]
+    },
+    {
+      "chunk": [
+        15,
+        11
+      ],
+      "status": "minecraft:full",
+      "center": [
+        248,
+        184
+      ]
+    },
+    {
+      "chunk": [
+        16,
+        11
+      ],
+      "status": "minecraft:full",
+      "center": [
+        264,
+        184
+      ]
+    },
+    {
+      "chunk": [
+        17,
+        11
+      ],
+      "status": "minecraft:full",
+      "center": [
+        280,
+        184
+      ]
+    },
+    {
+      "chunk": [
+        18,
+        11
+      ],
+      "status": "minecraft:initialize_light",
+      "center": [
+        296,
+        184
+      ]
+    },
+    {
+      "chunk": [
+        19,
+        11
+      ],
+      "status": "minecraft:carvers",
+      "center": [
+        312,
+        184
+      ]
+    },
+    {
+      "chunk": [
+        20,
+        11
+      ],
+      "status": "minecraft:biomes",
+      "center": [
+        328,
+        184
+      ]
+    },
+    {
+      "chunk": [
+        11,
+        12
+      ],
+      "status": "minecraft:full",
+      "center": [
+        184,
+        200
+      ]
+    },
+    {
+      "chunk": [
+        12,
+        12
+      ],
+      "status": "minecraft:full",
+      "center": [
+        200,
+        200
+      ]
+    },
+    {
+      "chunk": [
+        13,
+        12
+      ],
+      "status": "minecraft:full",
+      "center": [
+        216,
+        200
+      ]
+    },
+    {
+      "chunk": [
+        14,
+        12
+      ],
+      "status": "minecraft:full",
+      "center": [
+        232,
+        200
+      ]
+    },
+    {
+      "chunk": [
+        15,
+        12
+      ],
+      "status": "minecraft:full",
+      "center": [
+        248,
+        200
+      ]
+    },
+    {
+      "chunk": [
+        16,
+        12
+      ],
+      "status": "minecraft:full",
+      "center": [
+        264,
+        200
+      ]
+    },
+    {
+      "chunk": [
+        17,
+        12
+      ],
+      "status": "minecraft:full",
+      "center": [
+        280,
+        200
+      ]
+    },
+    {
+      "chunk": [
+        18,
+        12
+      ],
+      "status": "minecraft:initialize_light",
+      "center": [
+        296,
+        200
+      ]
+    },
+    {
+      "chunk": [
+        19,
+        12
+      ],
+      "status": "minecraft:carvers",
+      "center": [
+        312,
+        200
+      ]
+    },
+    {
+      "chunk": [
+        20,
+        12
+      ],
+      "status": "minecraft:biomes",
+      "center": [
+        328,
+        200
+      ]
+    },
+    {
+      "chunk": [
+        11,
+        13
+      ],
+      "status": "minecraft:full",
+      "center": [
+        184,
+        216
+      ]
+    },
+    {
+      "chunk": [
+        12,
+        13
+      ],
+      "status": "minecraft:full",
+      "center": [
+        200,
+        216
+      ]
+    },
+    {
+      "chunk": [
+        13,
+        13
+      ],
+      "status": "minecraft:full",
+      "center": [
+        216,
+        216
+      ]
+    },
+    {
+      "chunk": [
+        14,
+        13
+      ],
+      "status": "minecraft:full",
+      "center": [
+        232,
+        216
+      ]
+    },
+    {
+      "chunk": [
+        15,
+        13
+      ],
+      "status": "minecraft:full",
+      "center": [
+        248,
+        216
+      ]
+    },
+    {
+      "chunk": [
+        16,
+        13
+      ],
+      "status": "minecraft:full",
+      "center": [
+        264,
+        216
+      ]
+    },
+    {
+      "chunk": [
+        17,
+        13
+      ],
+      "status": "minecraft:full",
+      "center": [
+        280,
+        216
+      ]
+    },
+    {
+      "chunk": [
+        18,
+        13
+      ],
+      "status": "minecraft:initialize_light",
+      "center": [
+        296,
+        216
+      ]
+    },
+    {
+      "chunk": [
+        19,
+        13
+      ],
+      "status": "minecraft:carvers",
+      "center": [
+        312,
+        216
+      ]
+    },
+    {
+      "chunk": [
+        20,
+        13
+      ],
+      "status": "minecraft:biomes",
+      "center": [
+        328,
+        216
+      ]
+    },
+    {
+      "chunk": [
+        11,
+        14
+      ],
+      "status": "minecraft:full",
+      "center": [
+        184,
+        232
+      ]
+    },
+    {
+      "chunk": [
+        12,
+        14
+      ],
+      "status": "minecraft:full",
+      "center": [
+        200,
+        232
+      ]
+    },
+    {
+      "chunk": [
+        13,
+        14
+      ],
+      "status": "minecraft:full",
+      "center": [
+        216,
+        232
+      ]
+    },
+    {
+      "chunk": [
+        14,
+        14
+      ],
+      "status": "minecraft:full",
+      "center": [
+        232,
+        232
+      ]
+    },
+    {
+      "chunk": [
+        15,
+        14
+      ],
+      "status": "minecraft:full",
+      "center": [
+        248,
+        232
+      ]
+    },
+    {
+      "chunk": [
+        16,
+        14
+      ],
+      "status": "minecraft:full",
+      "center": [
+        264,
+        232
+      ]
+    },
+    {
+      "chunk": [
+        17,
+        14
+      ],
+      "status": "minecraft:full",
+      "center": [
+        280,
+        232
+      ]
+    },
+    {
+      "chunk": [
+        18,
+        14
+      ],
+      "status": "minecraft:initialize_light",
+      "center": [
+        296,
+        232
+      ]
+    },
+    {
+      "chunk": [
+        19,
+        14
+      ],
+      "status": "minecraft:carvers",
+      "center": [
+        312,
+        232
+      ]
+    },
+    {
+      "chunk": [
+        20,
+        14
+      ],
+      "status": "minecraft:biomes",
+      "center": [
+        328,
+        232
+      ]
+    },
+    {
+      "chunk": [
+        11,
+        15
+      ],
+      "status": "minecraft:full",
+      "center": [
+        184,
+        248
+      ]
+    },
+    {
+      "chunk": [
+        12,
+        15
+      ],
+      "status": "minecraft:full",
+      "center": [
+        200,
+        248
+      ]
+    },
+    {
+      "chunk": [
+        13,
+        15
+      ],
+      "status": "minecraft:full",
+      "center": [
+        216,
+        248
+      ]
+    },
+    {
+      "chunk": [
+        14,
+        15
+      ],
+      "status": "minecraft:full",
+      "center": [
+        232,
+        248
+      ]
+    },
+    {
+      "chunk": [
+        15,
+        15
+      ],
+      "status": "minecraft:full",
+      "center": [
+        248,
+        248
+      ]
+    },
+    {
+      "chunk": [
+        16,
+        15
+      ],
+      "status": "minecraft:full",
+      "center": [
+        264,
+        248
+      ]
+    },
+    {
+      "chunk": [
+        17,
+        15
+      ],
+      "status": "minecraft:full",
+      "center": [
+        280,
+        248
+      ]
+    },
+    {
+      "chunk": [
+        18,
+        15
+      ],
+      "status": "minecraft:initialize_light",
+      "center": [
+        296,
+        248
+      ]
+    },
+    {
+      "chunk": [
+        19,
+        15
+      ],
+      "status": "minecraft:carvers",
+      "center": [
+        312,
+        248
+      ]
+    },
+    {
+      "chunk": [
+        20,
+        15
+      ],
+      "status": "minecraft:biomes",
+      "center": [
+        328,
+        248
+      ]
+    },
+    {
+      "chunk": [
+        11,
+        16
+      ],
+      "status": "minecraft:full",
+      "center": [
+        184,
+        264
+      ]
+    },
+    {
+      "chunk": [
+        12,
+        16
+      ],
+      "status": "minecraft:full",
+      "center": [
+        200,
+        264
+      ]
+    },
+    {
+      "chunk": [
+        13,
+        16
+      ],
+      "status": "minecraft:full",
+      "center": [
+        216,
+        264
+      ]
+    },
+    {
+      "chunk": [
+        14,
+        16
+      ],
+      "status": "minecraft:full",
+      "center": [
+        232,
+        264
+      ]
+    },
+    {
+      "chunk": [
+        15,
+        16
+      ],
+      "status": "minecraft:full",
+      "center": [
+        248,
+        264
+      ]
+    },
+    {
+      "chunk": [
+        16,
+        16
+      ],
+      "status": "minecraft:full",
+      "center": [
+        264,
+        264
+      ]
+    },
+    {
+      "chunk": [
+        17,
+        16
+      ],
+      "status": "minecraft:full",
+      "center": [
+        280,
+        264
+      ]
+    },
+    {
+      "chunk": [
+        18,
+        16
+      ],
+      "status": "minecraft:initialize_light",
+      "center": [
+        296,
+        264
+      ]
+    },
+    {
+      "chunk": [
+        19,
+        16
+      ],
+      "status": "minecraft:carvers",
+      "center": [
+        312,
+        264
+      ]
+    },
+    {
+      "chunk": [
+        20,
+        16
+      ],
+      "status": "minecraft:biomes",
+      "center": [
+        328,
+        264
+      ]
+    },
+    {
+      "chunk": [
+        11,
+        17
+      ],
+      "status": "minecraft:full",
+      "center": [
+        184,
+        280
+      ]
+    },
+    {
+      "chunk": [
+        12,
+        17
+      ],
+      "status": "minecraft:full",
+      "center": [
+        200,
+        280
+      ]
+    },
+    {
+      "chunk": [
+        13,
+        17
+      ],
+      "status": "minecraft:full",
+      "center": [
+        216,
+        280
+      ]
+    },
+    {
+      "chunk": [
+        14,
+        17
+      ],
+      "status": "minecraft:full",
+      "center": [
+        232,
+        280
+      ]
+    },
+    {
+      "chunk": [
+        15,
+        17
+      ],
+      "status": "minecraft:full",
+      "center": [
+        248,
+        280
+      ]
+    },
+    {
+      "chunk": [
+        16,
+        17
+      ],
+      "status": "minecraft:full",
+      "center": [
+        264,
+        280
+      ]
+    },
+    {
+      "chunk": [
+        17,
+        17
+      ],
+      "status": "minecraft:full",
+      "center": [
+        280,
+        280
+      ]
+    },
+    {
+      "chunk": [
+        18,
+        17
+      ],
+      "status": "minecraft:initialize_light",
+      "center": [
+        296,
+        280
+      ]
+    },
+    {
+      "chunk": [
+        19,
+        17
+      ],
+      "status": "minecraft:carvers",
+      "center": [
+        312,
+        280
+      ]
+    },
+    {
+      "chunk": [
+        20,
+        17
+      ],
+      "status": "minecraft:biomes",
+      "center": [
+        328,
+        280
+      ]
+    },
+    {
+      "chunk": [
+        12,
+        18
+      ],
+      "status": "minecraft:initialize_light",
+      "center": [
+        200,
+        296
+      ]
+    },
+    {
+      "chunk": [
+        13,
+        18
+      ],
+      "status": "minecraft:initialize_light",
+      "center": [
+        216,
+        296
+      ]
+    },
+    {
+      "chunk": [
+        14,
+        18
+      ],
+      "status": "minecraft:initialize_light",
+      "center": [
+        232,
+        296
+      ]
+    },
+    {
+      "chunk": [
+        15,
+        18
+      ],
+      "status": "minecraft:initialize_light",
+      "center": [
+        248,
+        296
+      ]
+    },
+    {
+      "chunk": [
+        16,
+        18
+      ],
+      "status": "minecraft:initialize_light",
+      "center": [
+        264,
+        296
+      ]
+    },
+    {
+      "chunk": [
+        17,
+        18
+      ],
+      "status": "minecraft:initialize_light",
+      "center": [
+        280,
+        296
+      ]
+    },
+    {
+      "chunk": [
+        18,
+        18
+      ],
+      "status": "minecraft:initialize_light",
+      "center": [
+        296,
+        296
+      ]
+    },
+    {
+      "chunk": [
+        19,
+        18
+      ],
+      "status": "minecraft:carvers",
+      "center": [
+        312,
+        296
+      ]
+    },
+    {
+      "chunk": [
+        20,
+        18
+      ],
+      "status": "minecraft:biomes",
+      "center": [
+        328,
+        296
+      ]
+    },
+    {
+      "chunk": [
+        12,
+        19
+      ],
+      "status": "minecraft:carvers",
+      "center": [
+        200,
+        312
+      ]
+    },
+    {
+      "chunk": [
+        13,
+        19
+      ],
+      "status": "minecraft:carvers",
+      "center": [
+        216,
+        312
+      ]
+    },
+    {
+      "chunk": [
+        14,
+        19
+      ],
+      "status": "minecraft:carvers",
+      "center": [
+        232,
+        312
+      ]
+    },
+    {
+      "chunk": [
+        15,
+        19
+      ],
+      "status": "minecraft:carvers",
+      "center": [
+        248,
+        312
+      ]
+    },
+    {
+      "chunk": [
+        16,
+        19
+      ],
+      "status": "minecraft:carvers",
+      "center": [
+        264,
+        312
+      ]
+    },
+    {
+      "chunk": [
+        17,
+        19
+      ],
+      "status": "minecraft:carvers",
+      "center": [
+        280,
+        312
+      ]
+    },
+    {
+      "chunk": [
+        18,
+        19
+      ],
+      "status": "minecraft:carvers",
+      "center": [
+        296,
+        312
+      ]
+    },
+    {
+      "chunk": [
+        19,
+        19
+      ],
+      "status": "minecraft:carvers",
+      "center": [
+        312,
+        312
+      ]
+    },
+    {
+      "chunk": [
+        20,
+        19
+      ],
+      "status": "minecraft:biomes",
+      "center": [
+        328,
+        312
+      ]
+    },
+    {
+      "chunk": [
+        12,
+        20
+      ],
+      "status": "minecraft:biomes",
+      "center": [
+        200,
+        328
+      ]
+    },
+    {
+      "chunk": [
+        13,
+        20
+      ],
+      "status": "minecraft:biomes",
+      "center": [
+        216,
+        328
+      ]
+    },
+    {
+      "chunk": [
+        14,
+        20
+      ],
+      "status": "minecraft:biomes",
+      "center": [
+        232,
+        328
+      ]
+    },
+    {
+      "chunk": [
+        15,
+        20
+      ],
+      "status": "minecraft:biomes",
+      "center": [
+        248,
+        328
+      ]
+    },
+    {
+      "chunk": [
+        16,
+        20
+      ],
+      "status": "minecraft:biomes",
+      "center": [
+        264,
+        328
+      ]
+    },
+    {
+      "chunk": [
+        17,
+        20
+      ],
+      "status": "minecraft:biomes",
+      "center": [
+        280,
+        328
+      ]
+    },
+    {
+      "chunk": [
+        18,
+        20
+      ],
+      "status": "minecraft:biomes",
+      "center": [
+        296,
+        328
+      ]
+    },
+    {
+      "chunk": [
+        19,
+        20
+      ],
+      "status": "minecraft:biomes",
+      "center": [
+        312,
+        328
+      ]
+    },
+    {
+      "chunk": [
+        20,
+        20
+      ],
+      "status": "minecraft:biomes",
+      "center": [
+        328,
+        328
+      ]
+    }
+  ]
+}

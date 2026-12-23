@@ -116,6 +116,14 @@
     "source-far-rift-natural-pending.java": {
       "sha256": "66b6650634d022cb2baba36d05c9c76620eb7dbec8d98a5949f4883d386eafd3",
       "scope": "已编译未实测，四个异界群系普通及原版生成链观察"
+    },
+    "source-abyss-refuge-pending.java": {
+      "sha256": "9d34908ccc47dfbc761bd4d75de501e4cc8fc9bd0f092bcd641917a817ba5e35",
+      "scope": "已编译尚未运行；真实天然水下避难，受控生态实体，玩家真实水肺、服务器方块光、正常和平、掉落、Boss并存"
+    },
+    "source-wild255-negative-pending.java": {
+      "sha256": "76d7e84a9cd4874ded057cae2b40e777e237583d1a57ab1abf50da3d114a2ab2",
+      "scope": "已编译尚未运行，7类剩余专项负对照；不作为通过证据"
     }
   }
 }

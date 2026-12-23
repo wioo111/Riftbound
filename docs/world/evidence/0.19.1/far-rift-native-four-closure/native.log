@@ -1,0 +1,355 @@
+2026-12-22 18:57:38,162 main WARN Advanced terminal features are not available in this environment
+[18:57:38] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeserver, --fml.forgeVersion, 47.3.0, --fml.mcVersion, 1.20.1, --fml.forgeGroup, net.minecraftforge, --fml.mcpVersion, 20230612.114412, nogui]
+[18:57:39] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher 10.0.9+10.0.9+main.dcd20f30 starting: java version 17.0.21.1 by Eclipse Adoptium; OS Linux arch amd64 version 6.18.64
+[18:57:39] [main/WARN] [ne.mi.fm.lo.FMLConfig/CORE]: Configuration file /workspace/scratch/8b668d397669/qa-wildlife-20261223/runtime-20261222-185719/config/fml.toml is not correct. Correcting
+[18:57:39] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowSkipGLVersions] was corrected from null to []
+[18:57:39] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowSquir] was corrected from null to false
+[18:57:39] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowShowCPU] was corrected from null to false
+[18:57:39] [main/INFO] [ne.mi.fm.lo.ImmediateWindowHandler/]: ImmediateWindowProvider not loading because launch target is forgeserver
+[18:57:39] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.5 Source=union:/workspace/scratch/8b668d397669/qa-wildlife-20261223/runtime-20261222-185719/libraries/org/spongepowered/mixin/0.8.5/mixin-0.8.5.jar%2365!/ Service=ModLauncher Env=SERVER
+[18:57:39] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /workspace/scratch/8b668d397669/qa-wildlife-20261223/runtime-20261222-185719/libraries/net/minecraftforge/fmlcore/1.20.1-47.3.0/fmlcore-1.20.1-47.3.0.jar is missing mods.toml file
+[18:57:39] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /workspace/scratch/8b668d397669/qa-wildlife-20261223/runtime-20261222-185719/libraries/net/minecraftforge/javafmllanguage/1.20.1-47.3.0/javafmllanguage-1.20.1-47.3.0.jar is missing mods.toml file
+[18:57:39] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /workspace/scratch/8b668d397669/qa-wildlife-20261223/runtime-20261222-185719/libraries/net/minecraftforge/lowcodelanguage/1.20.1-47.3.0/lowcodelanguage-1.20.1-47.3.0.jar is missing mods.toml file
+[18:57:39] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /workspace/scratch/8b668d397669/qa-wildlife-20261223/runtime-20261222-185719/libraries/net/minecraftforge/mclanguage/1.20.1-47.3.0/mclanguage-1.20.1-47.3.0.jar is missing mods.toml file
+[18:57:39] [main/INFO] [ne.mi.fm.lo.mo.JarInJarDependencyLocator/]: Found 2 dependencies adding them to mods collection
+[18:57:42] [main/INFO] [mixin/]: Compatibility level set to JAVA_17
+[18:57:42] [main/INFO] [cp.mo.mo.LaunchServiceHandler/MODLAUNCHER]: Launching target 'forgeserver' with arguments [nogui]
+[18:57:52] [modloading-worker-0/INFO] [ne.mi.co.ForgeMod/FORGEMOD]: Forge mod loading, version 47.3.0, for MC 1.20.1 with MCP 20230612.114412
+[18:57:52] [modloading-worker-0/INFO] [ne.mi.co.MinecraftForge/FORGE]: MinecraftForge v47.3.0 Initialized
+[18:57:58] [Forge Version Check/INFO] [ne.mi.fm.VersionChecker/]: [forge] Starting version check at https://files.minecraftforge.net/net/minecraftforge/forge/promotions_slim.json
+[18:57:58] [Forge Version Check/WARN] [ne.mi.fm.VersionChecker/]: Failed to process update information
+java.net.ConnectException: null
+	at jdk.internal.net.http.HttpClientImpl.send(HttpClientImpl.java:900) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientFacade.send(HttpClientFacade.java:133) ~[java.net.http:?] {}
+	at net.minecraftforge.fml.VersionChecker$1.openUrlString(VersionChecker.java:139) ~[fmlcore-1.20.1-47.3.0.jar%23106!/:?] {}
+	at net.minecraftforge.fml.VersionChecker$1.process(VersionChecker.java:177) ~[fmlcore-1.20.1-47.3.0.jar%23106!/:?] {}
+	at java.lang.Iterable.forEach(Iterable.java:75) ~[?:?] {}
+	at net.minecraftforge.fml.VersionChecker$1.run(VersionChecker.java:114) ~[fmlcore-1.20.1-47.3.0.jar%23106!/:?] {}
+Caused by: java.net.ConnectException
+	at jdk.internal.net.http.common.Utils.toConnectException(Utils.java:1107) ~[java.net.http:?] {}
+	at jdk.internal.net.http.PlainHttpConnection.connectAsync(PlainHttpConnection.java:203) ~[java.net.http:?] {}
+	at jdk.internal.net.http.AsyncSSLConnection.connectAsync(AsyncSSLConnection.java:56) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Http2Connection.createAsync(Http2Connection.java:450) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Http2ClientImpl.getConnectionFor(Http2ClientImpl.java:133) ~[java.net.http:?] {}
+	at jdk.internal.net.http.ExchangeImpl.get(ExchangeImpl.java:98) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.establishExchange(Exchange.java:374) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsyncImpl0(Exchange.java:567) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsyncImpl(Exchange.java:411) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsync(Exchange.java:403) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsyncImpl(MultiExchange.java:431) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.lambda$responseAsyncImpl$7(MultiExchange.java:473) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture.uniHandle(CompletableFuture.java:934) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.uniHandleStage(CompletableFuture.java:950) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.handle(CompletableFuture.java:2340) ~[?:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsyncImpl(MultiExchange.java:463) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.lambda$responseAsync0$2(MultiExchange.java:351) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture$UniCompose.tryFire(CompletableFuture.java:1150) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.postComplete(CompletableFuture.java:510) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1773) ~[?:?] {}
+	at jdk.internal.net.http.HttpClientImpl$DelegatingExecutor.execute(HttpClientImpl.java:174) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture.completeAsync(CompletableFuture.java:2673) ~[?:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsync(MultiExchange.java:304) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientImpl.sendAsync(HttpClientImpl.java:991) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientImpl.send(HttpClientImpl.java:878) ~[java.net.http:?] {}
+	... 5 more
+Caused by: java.nio.channels.UnresolvedAddressException
+	at sun.nio.ch.Net.checkAddress(Net.java:159) ~[?:?] {}
+	at sun.nio.ch.Net.checkAddress(Net.java:167) ~[?:?] {}
+	at sun.nio.ch.SocketChannelImpl.checkRemote(SocketChannelImpl.java:816) ~[?:?] {}
+	at sun.nio.ch.SocketChannelImpl.connect(SocketChannelImpl.java:839) ~[?:?] {}
+	at jdk.internal.net.http.PlainHttpConnection.lambda$connectAsync$0(PlainHttpConnection.java:187) ~[java.net.http:?] {}
+	at java.security.AccessController.doPrivileged(AccessController.java:569) ~[?:?] {}
+	at jdk.internal.net.http.PlainHttpConnection.connectAsync(PlainHttpConnection.java:189) ~[java.net.http:?] {}
+	at jdk.internal.net.http.AsyncSSLConnection.connectAsync(AsyncSSLConnection.java:56) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Http2Connection.createAsync(Http2Connection.java:450) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Http2ClientImpl.getConnectionFor(Http2ClientImpl.java:133) ~[java.net.http:?] {}
+	at jdk.internal.net.http.ExchangeImpl.get(ExchangeImpl.java:98) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.establishExchange(Exchange.java:374) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsyncImpl0(Exchange.java:567) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsyncImpl(Exchange.java:411) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsync(Exchange.java:403) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsyncImpl(MultiExchange.java:431) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.lambda$responseAsyncImpl$7(MultiExchange.java:473) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture.uniHandle(CompletableFuture.java:934) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.uniHandleStage(CompletableFuture.java:950) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.handle(CompletableFuture.java:2340) ~[?:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsyncImpl(MultiExchange.java:463) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.lambda$responseAsync0$2(MultiExchange.java:351) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture$UniCompose.tryFire(CompletableFuture.java:1150) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.postComplete(CompletableFuture.java:510) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1773) ~[?:?] {}
+	at jdk.internal.net.http.HttpClientImpl$DelegatingExecutor.execute(HttpClientImpl.java:174) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture.completeAsync(CompletableFuture.java:2673) ~[?:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsync(MultiExchange.java:304) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientImpl.sendAsync(HttpClientImpl.java:991) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientImpl.send(HttpClientImpl.java:878) ~[java.net.http:?] {}
+	... 5 more
+[18:58:00] [main/INFO] [mojang/YggdrasilAuthenticationService]: Environment: authHost='https://authserver.mojang.com', accountsHost='https://api.mojang.com', sessionHost='https://sessionserver.mojang.com', servicesHost='https://api.minecraftservices.com', name='PROD'
+[18:58:00] [Yggdrasil Key Fetcher/ERROR] [mojang/YggdrasilServicesKeyInfo]: Failed to request yggdrasil public key
+com.mojang.authlib.exceptions.AuthenticationUnavailableException: Cannot contact authentication server
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:119) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:91) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilServicesKeyInfo.fetch(YggdrasilServicesKeyInfo.java:94) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilServicesKeyInfo.lambda$get$1(YggdrasilServicesKeyInfo.java:81) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:539) ~[?:?] {}
+	at java.util.concurrent.FutureTask.runAndReset(FutureTask.java:305) ~[?:?] {}
+	at java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:305) ~[?:?] {}
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136) ~[?:?] {}
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635) ~[?:?] {}
+	at java.lang.Thread.run(Thread.java:840) ~[?:?] {}
+Caused by: java.net.UnknownHostException: api.minecraftservices.com
+	at sun.nio.ch.NioSocketImpl.connect(NioSocketImpl.java:572) ~[?:?] {}
+	at java.net.SocksSocketImpl.connect(SocksSocketImpl.java:351) ~[?:?] {}
+	at java.net.Socket.connect(Socket.java:633) ~[?:?] {}
+	at sun.security.ssl.SSLSocketImpl.connect(SSLSocketImpl.java:304) ~[?:?] {}
+	at sun.net.NetworkClient.doConnect(NetworkClient.java:178) ~[?:?] {}
+	at sun.net.www.http.HttpClient.openServer(HttpClient.java:541) ~[?:?] {}
+	at sun.net.www.http.HttpClient.openServer(HttpClient.java:646) ~[?:?] {}
+	at sun.net.www.protocol.https.HttpsClient.<init>(HttpsClient.java:267) ~[?:?] {}
+	at sun.net.www.protocol.https.HttpsClient.New(HttpsClient.java:381) ~[?:?] {}
+	at sun.net.www.protocol.https.AbstractDelegateHttpsURLConnection.getNewHttpClient(AbstractDelegateHttpsURLConnection.java:196) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.plainConnect0(HttpURLConnection.java:1310) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.plainConnect(HttpURLConnection.java:1151) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.connect(HttpURLConnection.java:1080) ~[?:?] {}
+	at sun.net.www.protocol.https.AbstractDelegateHttpsURLConnection.connect(AbstractDelegateHttpsURLConnection.java:181) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.getInputStream0(HttpURLConnection.java:1719) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.getInputStream(HttpURLConnection.java:1644) ~[?:?] {}
+	at sun.net.www.protocol.https.HttpsURLConnectionImpl.getInputStream(HttpsURLConnectionImpl.java:224) ~[?:?] {}
+	at com.mojang.authlib.HttpAuthenticationService.performGetRequest(HttpAuthenticationService.java:140) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:96) ~[authlib-4.0.43.jar%2375!/:?] {}
+	... 9 more
+[18:58:02] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/workspace/scratch/8b668d397669/qa-wildlife-20261223/runtime-20261222-185719/libraries/net/minecraft/server/1.20.1-20230612.114412/server-1.20.1-20230612.114412-srg.jar%23105!/assets/.mcassetsroot' uses unexpected schema
+[18:58:02] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/workspace/scratch/8b668d397669/qa-wildlife-20261223/runtime-20261222-185719/libraries/net/minecraft/server/1.20.1-20230612.114412/server-1.20.1-20230612.114412-srg.jar%23105!/data/.mcassetsroot' uses unexpected schema
+[18:58:02] [main/WARN] [minecraft/Pack]: Missing metadata in pack mod:riftwild275qa
+[18:58:02] [main/WARN] [minecraft/MinecraftServer]: Missing data pack mod:riftwild275qa
+[18:58:07] [main/INFO] [minecraft/RecipeManager]: Loaded 7 recipes
+[18:58:07] [main/INFO] [minecraft/AdvancementList]: Loaded 1421 advancements
+[18:58:09] [Server thread/INFO] [minecraft/DedicatedServer]: Starting minecraft server version 1.20.1
+[18:58:09] [Server thread/INFO] [minecraft/DedicatedServer]: Loading properties
+[18:58:09] [Server thread/INFO] [minecraft/DedicatedServer]: Default game type: SURVIVAL
+[18:58:09] [Server thread/INFO] [minecraft/MinecraftServer]: Generating keypair
+[18:58:09] [Server thread/INFO] [minecraft/DedicatedServer]: Starting Minecraft server on 127.0.0.1:25785
+[18:58:09] [Server thread/INFO] [minecraft/ServerConnectionListener]: Using epoll channel type
+[18:58:09] [Server thread/WARN] [io.ne.ut.in.MacAddressUtil/]: Failed to find a usable hardware address from the network interfaces; using random bytes: ad:0a:1a:7c:9b:e0:d6:a3
+[18:58:09] [Server thread/WARN] [minecraft/DedicatedServer]: **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[18:58:09] [Server thread/WARN] [minecraft/DedicatedServer]: The server will make no attempt to authenticate usernames. Beware.
+[18:58:09] [Server thread/WARN] [minecraft/DedicatedServer]: While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
+[18:58:09] [Server thread/WARN] [minecraft/DedicatedServer]: To change this, set "online-mode" to "true" in the server.properties file.
+[18:58:10] [Server thread/INFO] [de.ri.wo.LocalUndergroundBiomes/]: Riftstrata local underground biome scope attached to vanilla Overworld
+[18:58:10] [Server thread/INFO] [minecraft/DedicatedServer]: Preparing level "Wild275Synthetic"
+[18:58:17] [Server thread/INFO] [minecraft/MinecraftServer]: Preparing start region for dimension minecraft:overworld
+[18:58:29] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[18:58:29] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[18:58:29] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[18:58:29] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[18:58:29] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[18:58:29] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[18:58:29] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[18:58:29] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[18:58:29] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[18:58:29] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[18:58:29] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[18:58:29] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[18:58:29] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[18:58:29] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[18:58:29] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[18:58:29] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[18:58:29] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[18:58:29] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[18:58:29] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[18:58:29] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[18:58:29] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[18:58:29] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[18:58:29] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[18:58:29] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[18:58:29] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[18:58:30] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[18:58:30] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[18:58:31] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[18:58:31] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[18:58:32] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[18:58:32] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[18:58:33] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[18:58:33] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[18:58:34] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[18:58:34] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[18:58:35] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[18:58:35] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[18:58:36] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[18:58:36] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[18:58:37] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[18:58:37] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[18:58:38] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[18:58:38] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[18:58:39] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[18:58:39] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[18:58:40] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[18:58:40] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[18:58:41] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[18:58:41] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[18:58:42] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[18:58:42] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[18:58:43] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[18:58:43] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 14%
+[18:58:44] [Server thread/INFO] [minecraft/LoggerChunkProgressListener]: Time elapsed: 26528 ms
+[18:58:44] [Server thread/INFO] [minecraft/DedicatedServer]: Done (34.125s)! For help, type "help"
+[18:58:44] [Server thread/INFO] [ne.mi.se.pe.PermissionAPI/]: Successfully initialized permission handler forge:default_handler
+[18:58:44] [LanServerPinger #1/WARN] [minecraft/LanServerPinger]: LanServerPinger: Network is unreachable
+[18:58:45] [Server thread/INFO] [minecraft/PlayerList]: Wild275Observer[embedded] logged in with entity id 87 at (356.5, 31.0, -549.5)
+[18:58:46] [Server thread/INFO] [minecraft/MinecraftServer]: Wild275Observer joined the game
+WILD275_NATIVE START seed=12001 dayTime=18000 moon=0 spawn=true difficulty=NORMAL window=1350
+[18:58:58] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 11423ms or 228 ticks behind
+WILD275_NATIVE FAR_TEST_VANILLA_NEW_CHUNK_REQUEST center=BlockPos{x=312, y=72, z=-72} phase=sky previously_partial_biome_NBT=true
+WILD275_NATIVE FAR_CHUNK_GENERATION_FINALIZE species=star_deer uuid=0e929133-3356-4240-a96d-20e24184d36f actualPos=BlockPos{x=306, y=73, z=-77} phase=0 noEntityInjection=true
+WILD275_NATIVE FAR_CHUNK_GENERATION_FINALIZE species=star_deer uuid=5cefb829-3d68-4e9d-915d-a9425e99f776 actualPos=BlockPos{x=307, y=73, z=-79} phase=0 noEntityInjection=true
+WILD275_NATIVE FAR_CHUNK_GENERATION_JOIN species=star_deer uuid=0e929133-3356-4240-a96d-20e24184d36f actualPos=BlockPos{x=306, y=73, z=-77} loadedFromDisk=false NOT_ORDINARY_NATURAL
+WILD275_NATIVE FAR_CHUNK_GENERATION_JOIN species=star_deer uuid=5cefb829-3d68-4e9d-915d-a9425e99f776 actualPos=BlockPos{x=307, y=73, z=-79} loadedFromDisk=false NOT_ORDINARY_NATURAL
+WILD275_NATIVE PLAYER_CHUNK_MOVE pos=BlockPos{x=312, y=75, z=-72} chunk=[19, -5] entityTicks=false loaded=1264
+WILD275_NATIVE PHASE phase=sky anchor=BlockPos{x=312, y=75, z=-72} biome=far_rift_sky_isles sky=true isVillage=false moon=0 startedTick=6177 wanted=[floating_whale]
+WILD275_NATIVE FAR_CHUNK_GENERATION_FINALIZE species=star_deer uuid=9f3d348d-6e42-4f5f-bc14-ecab3bdf0c70 actualPos=BlockPos{x=298, y=79, z=-25} phase=0 noEntityInjection=true
+WILD275_NATIVE READY_NATIVE_NIGHT phase=sky full=true entityTick=true spawnableChunks=289 pos=BlockPos{x=312, y=75, z=-72} villagers=0 village=false skyDarken=6 loaded=1342
+WILD275_NATIVE FAR_CHUNK_GENERATION_JOIN species=star_deer uuid=9f3d348d-6e42-4f5f-bc14-ecab3bdf0c70 actualPos=BlockPos{x=298, y=79, z=-25} loadedFromDisk=false NOT_ORDINARY_NATURAL
+WILD275_NATIVE JOIN_EVENT type=star_deer uuid=9f3d348d-6e42-4f5f-bc14-ecab3bdf0c70 actualSpawnType=CHUNK_GENERATION naturalFinalize=false accelerated=false
+WILD275_NATIVE FAR_CHUNK_GENERATION_FINALIZE species=star_deer uuid=cc2957a2-0dda-43d7-9aa4-7d79b5e69a3e actualPos=BlockPos{x=305, y=81, z=-2} phase=0 noEntityInjection=true
+WILD275_NATIVE FAR_CHUNK_GENERATION_FINALIZE species=star_deer uuid=e8a8dffa-0a12-48d8-8386-6eff2435ee9b actualPos=BlockPos{x=368, y=73, z=-57} phase=0 noEntityInjection=true
+WILD275_NATIVE FAR_CHUNK_GENERATION_FINALIZE species=star_deer uuid=47a7d44a-f37c-4c86-9576-7f147affe48f actualPos=BlockPos{x=371, y=71, z=-58} phase=0 noEntityInjection=true
+WILD275_NATIVE FAR_CHUNK_GENERATION_JOIN species=star_deer uuid=cc2957a2-0dda-43d7-9aa4-7d79b5e69a3e actualPos=BlockPos{x=305, y=81, z=-2} loadedFromDisk=false NOT_ORDINARY_NATURAL
+WILD275_NATIVE JOIN_EVENT type=star_deer uuid=cc2957a2-0dda-43d7-9aa4-7d79b5e69a3e actualSpawnType=CHUNK_GENERATION naturalFinalize=false accelerated=false
+WILD275_NATIVE FAR_CHUNK_GENERATION_JOIN species=star_deer uuid=e8a8dffa-0a12-48d8-8386-6eff2435ee9b actualPos=BlockPos{x=368, y=73, z=-57} loadedFromDisk=false NOT_ORDINARY_NATURAL
+WILD275_NATIVE JOIN_EVENT type=star_deer uuid=e8a8dffa-0a12-48d8-8386-6eff2435ee9b actualSpawnType=CHUNK_GENERATION naturalFinalize=false accelerated=false
+WILD275_NATIVE FAR_CHUNK_GENERATION_JOIN species=star_deer uuid=47a7d44a-f37c-4c86-9576-7f147affe48f actualPos=BlockPos{x=371, y=71, z=-58} loadedFromDisk=false NOT_ORDINARY_NATURAL
+WILD275_NATIVE JOIN_EVENT type=star_deer uuid=47a7d44a-f37c-4c86-9576-7f147affe48f actualSpawnType=CHUNK_GENERATION naturalFinalize=false accelerated=false
+WILD275_NATIVE FARRIFT_NATIVE_PROGRESS phase=sky elapsed=100 seen=[] placement={}
+WILD275_NATIVE FAR_CHUNK_GENERATION_FINALIZE species=rock_shell uuid=cc89f3a6-ae3d-47df-a4ce-734490f83edc actualPos=BlockPos{x=291, y=71, z=3} phase=0 noEntityInjection=true
+WILD275_NATIVE FAR_CHUNK_GENERATION_FINALIZE species=rock_shell uuid=90df8191-5459-4ec3-b8c9-73ec1d615826 actualPos=BlockPos{x=290, y=69, z=3} phase=0 noEntityInjection=true
+WILD275_NATIVE FAR_CHUNK_GENERATION_JOIN species=rock_shell uuid=cc89f3a6-ae3d-47df-a4ce-734490f83edc actualPos=BlockPos{x=291, y=71, z=3} loadedFromDisk=false NOT_ORDINARY_NATURAL
+WILD275_NATIVE JOIN_EVENT type=rock_shell uuid=cc89f3a6-ae3d-47df-a4ce-734490f83edc actualSpawnType=CHUNK_GENERATION naturalFinalize=false accelerated=false
+WILD275_NATIVE FAR_CHUNK_GENERATION_JOIN species=rock_shell uuid=90df8191-5459-4ec3-b8c9-73ec1d615826 actualPos=BlockPos{x=290, y=69, z=3} loadedFromDisk=false NOT_ORDINARY_NATURAL
+WILD275_NATIVE JOIN_EVENT type=rock_shell uuid=90df8191-5459-4ec3-b8c9-73ec1d615826 actualSpawnType=CHUNK_GENERATION naturalFinalize=false accelerated=false
+WILD275_NATIVE FARRIFT_NATIVE_PROGRESS phase=sky elapsed=200 seen=[] placement={}
+WILD275_NATIVE FINALIZE type=void_eel uuid=d58be7f3-c27d-4f69-bcc1-91dcef06b6fa position=BlockPos{x=268, y=73, z=-10} tick=6499 spawnReason=NATURAL biome=far_rift_void_wastes
+WILD275_NATIVE JOIN_EVENT type=void_eel uuid=d58be7f3-c27d-4f69-bcc1-91dcef06b6fa actualSpawnType=NATURAL naturalFinalize=true accelerated=false
+WILD275_NATIVE FARRIFT_OBSERVED_LIVE type=void_eel sameUUID=d58be7f3-c27d-4f69-bcc1-91dcef06b6fa actualWorld=true noBehaviorClaim=true
+WILD275_NATIVE JOIN type=void_eel uuid=d58be7f3-c27d-4f69-bcc1-91dcef06b6fa pos=BlockPos{x=268, y=73, z=-10} biome=far_rift_void_wastes natural=NATURAL first=true eventTag=false loadedFromDisk=false actualLevelLookup=true tick=6499 phase=sky
+WILD275_NATIVE FARRIFT_NATIVE_PROGRESS phase=sky elapsed=300 seen=[void_eel] placement={void_eel=2}
+WILD275_NATIVE FARRIFT_NATIVE_PROGRESS phase=sky elapsed=400 seen=[void_eel] placement={void_eel=2}
+WILD275_NATIVE FARRIFT_NATIVE_PROGRESS phase=sky elapsed=500 seen=[void_eel] placement={void_eel=2}
+WILD275_NATIVE FAR_TARGET_ACTUAL_PLACEMENT phase=sky target=floating_whale inspected=1293 acceptedWithCollision=629 firstSites=[BlockPos{x=262, y=69, z=-52}, BlockPos{x=264, y=69, z=-52}, BlockPos{x=264, y=70, z=-50}, BlockPos{x=264, y=71, z=-48}, BlockPos{x=264, y=71, z=-44}, BlockPos{x=266, y=70, z=-50}, BlockPos{x=266, y=71, z=-48}, BlockPos{x=266, y=71, z=-46}] noInjectedEntities
+WILD275_NATIVE FINALIZE type=star_deer uuid=84ddad34-053e-4494-9429-c733ac7f7426 position=BlockPos{x=373, y=73, z=-55} tick=6776 spawnReason=NATURAL biome=far_rift_sky_isles
+WILD275_NATIVE JOIN_EVENT type=star_deer uuid=84ddad34-053e-4494-9429-c733ac7f7426 actualSpawnType=NATURAL naturalFinalize=true accelerated=true
+WILD275_NATIVE FINALIZE type=star_deer uuid=c9c214e5-6c2d-4fc9-871e-41c0428764a3 position=BlockPos{x=323, y=75, z=-41} tick=6776 spawnReason=NATURAL biome=far_rift_sky_isles
+WILD275_NATIVE JOIN_EVENT type=star_deer uuid=c9c214e5-6c2d-4fc9-871e-41c0428764a3 actualSpawnType=NATURAL naturalFinalize=true accelerated=true
+WILD275_NATIVE FARRIFT_OBSERVED_LIVE type=star_deer sameUUID=84ddad34-053e-4494-9429-c733ac7f7426 actualWorld=true noBehaviorClaim=true
+WILD275_NATIVE JOIN type=star_deer uuid=84ddad34-053e-4494-9429-c733ac7f7426 pos=BlockPos{x=373, y=73, z=-55} biome=far_rift_sky_isles natural=NATURAL first=true eventTag=false loadedFromDisk=false actualLevelLookup=true tick=6777 phase=sky
+WILD275_NATIVE FARRIFT_OBSERVED_LIVE type=star_deer sameUUID=c9c214e5-6c2d-4fc9-871e-41c0428764a3 actualWorld=true noBehaviorClaim=true
+WILD275_NATIVE JOIN type=star_deer uuid=c9c214e5-6c2d-4fc9-871e-41c0428764a3 pos=BlockPos{x=323, y=75, z=-41} biome=far_rift_sky_isles natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=6777 phase=sky
+WILD275_NATIVE FINALIZE type=star_deer uuid=8fb2f801-3d55-4c08-912f-d3099d9d8f7d position=BlockPos{x=334, y=73, z=-108} tick=6786 spawnReason=NATURAL biome=far_rift_starlit_woods
+WILD275_NATIVE JOIN_EVENT type=star_deer uuid=8fb2f801-3d55-4c08-912f-d3099d9d8f7d actualSpawnType=NATURAL naturalFinalize=true accelerated=true
+WILD275_NATIVE FINALIZE type=star_deer uuid=41b0d5c2-2442-41cb-bd61-a9df5d1f0a3f position=BlockPos{x=334, y=73, z=-107} tick=6786 spawnReason=NATURAL biome=far_rift_sky_isles
+WILD275_NATIVE JOIN_EVENT type=star_deer uuid=41b0d5c2-2442-41cb-bd61-a9df5d1f0a3f actualSpawnType=NATURAL naturalFinalize=true accelerated=true
+WILD275_NATIVE FINALIZE type=star_deer uuid=69515c5a-4179-4253-beff-0b5f03b17d3b position=BlockPos{x=332, y=73, z=-105} tick=6786 spawnReason=NATURAL biome=far_rift_sky_isles
+WILD275_NATIVE JOIN_EVENT type=star_deer uuid=69515c5a-4179-4253-beff-0b5f03b17d3b actualSpawnType=NATURAL naturalFinalize=true accelerated=true
+WILD275_NATIVE FARRIFT_OBSERVED_LIVE type=star_deer sameUUID=8fb2f801-3d55-4c08-912f-d3099d9d8f7d actualWorld=true noBehaviorClaim=true
+WILD275_NATIVE JOIN type=star_deer uuid=8fb2f801-3d55-4c08-912f-d3099d9d8f7d pos=BlockPos{x=334, y=73, z=-108} biome=far_rift_starlit_woods natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=6787 phase=sky
+WILD275_NATIVE FARRIFT_OBSERVED_LIVE type=star_deer sameUUID=41b0d5c2-2442-41cb-bd61-a9df5d1f0a3f actualWorld=true noBehaviorClaim=true
+WILD275_NATIVE JOIN type=star_deer uuid=41b0d5c2-2442-41cb-bd61-a9df5d1f0a3f pos=BlockPos{x=334, y=73, z=-107} biome=far_rift_sky_isles natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=6787 phase=sky
+WILD275_NATIVE FARRIFT_OBSERVED_LIVE type=star_deer sameUUID=69515c5a-4179-4253-beff-0b5f03b17d3b actualWorld=true noBehaviorClaim=true
+WILD275_NATIVE JOIN type=star_deer uuid=69515c5a-4179-4253-beff-0b5f03b17d3b pos=BlockPos{x=332, y=73, z=-105} biome=far_rift_sky_isles natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=6787 phase=sky
+WILD275_NATIVE FINALIZE type=floating_whale uuid=186fd4b3-1fa6-4fef-bc4b-ec4e6104ea0f position=BlockPos{x=355, y=79, z=-36} tick=6796 spawnReason=NATURAL biome=far_rift_sky_isles
+WILD275_NATIVE JOIN_EVENT type=floating_whale uuid=186fd4b3-1fa6-4fef-bc4b-ec4e6104ea0f actualSpawnType=NATURAL naturalFinalize=true accelerated=true
+WILD275_NATIVE FINALIZE type=floating_whale uuid=67e72e5a-e622-4555-9c1b-bc729af82869 position=BlockPos{x=326, y=74, z=-36} tick=6796 spawnReason=NATURAL biome=far_rift_sky_isles
+WILD275_NATIVE JOIN_EVENT type=floating_whale uuid=67e72e5a-e622-4555-9c1b-bc729af82869 actualSpawnType=NATURAL naturalFinalize=true accelerated=true
+WILD275_NATIVE FINALIZE type=star_deer uuid=b060f50a-df87-4049-b4a5-5b9c9c2d52f0 position=BlockPos{x=331, y=74, z=-36} tick=6796 spawnReason=NATURAL biome=far_rift_sky_isles
+WILD275_NATIVE JOIN_EVENT type=star_deer uuid=b060f50a-df87-4049-b4a5-5b9c9c2d52f0 actualSpawnType=NATURAL naturalFinalize=true accelerated=true
+WILD275_NATIVE FINALIZE type=star_deer uuid=13f3b593-b877-4db2-8e89-a86b2f5181e1 position=BlockPos{x=329, y=74, z=-37} tick=6796 spawnReason=NATURAL biome=far_rift_sky_isles
+WILD275_NATIVE JOIN_EVENT type=star_deer uuid=13f3b593-b877-4db2-8e89-a86b2f5181e1 actualSpawnType=NATURAL naturalFinalize=true accelerated=true
+WILD275_NATIVE FARRIFT_OBSERVED_LIVE type=floating_whale sameUUID=186fd4b3-1fa6-4fef-bc4b-ec4e6104ea0f actualWorld=true noBehaviorClaim=true
+WILD275_NATIVE JOIN type=floating_whale uuid=186fd4b3-1fa6-4fef-bc4b-ec4e6104ea0f pos=BlockPos{x=355, y=79, z=-36} biome=far_rift_sky_isles natural=NATURAL first=true eventTag=false loadedFromDisk=false actualLevelLookup=true tick=6797 phase=sky
+WILD275_NATIVE FARRIFT_OBSERVED_LIVE type=floating_whale sameUUID=67e72e5a-e622-4555-9c1b-bc729af82869 actualWorld=true noBehaviorClaim=true
+WILD275_NATIVE JOIN type=floating_whale uuid=67e72e5a-e622-4555-9c1b-bc729af82869 pos=BlockPos{x=326, y=74, z=-36} biome=far_rift_sky_isles natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=6797 phase=sky
+WILD275_NATIVE FARRIFT_OBSERVED_LIVE type=star_deer sameUUID=b060f50a-df87-4049-b4a5-5b9c9c2d52f0 actualWorld=true noBehaviorClaim=true
+WILD275_NATIVE JOIN type=star_deer uuid=b060f50a-df87-4049-b4a5-5b9c9c2d52f0 pos=BlockPos{x=331, y=74, z=-36} biome=far_rift_sky_isles natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=6797 phase=sky
+WILD275_NATIVE FARRIFT_OBSERVED_LIVE type=star_deer sameUUID=13f3b593-b877-4db2-8e89-a86b2f5181e1 actualWorld=true noBehaviorClaim=true
+WILD275_NATIVE JOIN type=star_deer uuid=13f3b593-b877-4db2-8e89-a86b2f5181e1 pos=BlockPos{x=329, y=74, z=-37} biome=far_rift_sky_isles natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=6797 phase=sky
+WILD275_NATIVE FAR_TEST_VANILLA_NEW_CHUNK_REQUEST center=BlockPos{x=-72, y=80, z=8} phase=court previously_partial_biome_NBT=true
+WILD275_NATIVE FAR_CHUNK_GENERATION_FINALIZE species=rock_shell uuid=4f90d372-2d27-473e-8734-e0c0967797c2 actualPos=BlockPos{x=-57, y=70, z=-16} phase=2 noEntityInjection=true
+WILD275_NATIVE FAR_CHUNK_GENERATION_JOIN species=rock_shell uuid=4f90d372-2d27-473e-8734-e0c0967797c2 actualPos=BlockPos{x=-57, y=70, z=-16} loadedFromDisk=false NOT_ORDINARY_NATURAL
+WILD275_NATIVE JOIN_EVENT type=rock_shell uuid=4f90d372-2d27-473e-8734-e0c0967797c2 actualSpawnType=CHUNK_GENERATION naturalFinalize=false accelerated=true
+WILD275_NATIVE PLAYER_CHUNK_MOVE pos=BlockPos{x=-72, y=72, z=8} chunk=[-5, 0] entityTicks=false loaded=1936
+WILD275_NATIVE PHASE phase=court anchor=BlockPos{x=-72, y=72, z=8} biome=far_rift_shattered_court sky=true isVillage=false moon=0 startedTick=6797 wanted=[rock_shell]
+WILD275_NATIVE FAR_CHUNK_GENERATION_FINALIZE species=rock_shell uuid=ac3691d7-6fa7-4ded-af48-2bc576c5d23a actualPos=BlockPos{x=-81, y=70, z=41} phase=2 noEntityInjection=true
+WILD275_NATIVE READINESS phase=court arrived=50 full=true entityTick=false spawnableChunks=289 player=BlockPos{x=-72, y=72, z=8} playerNear=true survival=true connected=true actualVillagers=0 village=false skyDarken=6 night=false loaded=1654
+WILD275_NATIVE FAR_CHUNK_GENERATION_JOIN species=rock_shell uuid=ac3691d7-6fa7-4ded-af48-2bc576c5d23a actualPos=BlockPos{x=-81, y=70, z=41} loadedFromDisk=false NOT_ORDINARY_NATURAL
+WILD275_NATIVE READY_NATIVE_NIGHT phase=court full=true entityTick=true spawnableChunks=289 pos=BlockPos{x=-72, y=72, z=8} villagers=0 village=false skyDarken=6 loaded=1683
+WILD275_NATIVE FAR_CHUNK_GENERATION_FINALIZE species=rock_shell uuid=fa173e7a-ac85-4442-b02f-0833d98115a1 actualPos=BlockPos{x=-22, y=73, z=-35} phase=2 noEntityInjection=true
+WILD275_NATIVE FAR_CHUNK_GENERATION_FINALIZE species=rock_shell uuid=48590876-5dd4-4669-bd3f-7593e58ec53c actualPos=BlockPos{x=-22, y=73, z=-35} phase=2 noEntityInjection=true
+WILD275_NATIVE FAR_CHUNK_GENERATION_JOIN species=rock_shell uuid=fa173e7a-ac85-4442-b02f-0833d98115a1 actualPos=BlockPos{x=-22, y=73, z=-35} loadedFromDisk=false NOT_ORDINARY_NATURAL
+WILD275_NATIVE JOIN_EVENT type=rock_shell uuid=fa173e7a-ac85-4442-b02f-0833d98115a1 actualSpawnType=CHUNK_GENERATION naturalFinalize=false accelerated=false
+WILD275_NATIVE FAR_CHUNK_GENERATION_JOIN species=rock_shell uuid=48590876-5dd4-4669-bd3f-7593e58ec53c actualPos=BlockPos{x=-22, y=73, z=-35} loadedFromDisk=false NOT_ORDINARY_NATURAL
+WILD275_NATIVE JOIN_EVENT type=rock_shell uuid=48590876-5dd4-4669-bd3f-7593e58ec53c actualSpawnType=CHUNK_GENERATION naturalFinalize=false accelerated=false
+WILD275_NATIVE FAR_CHUNK_GENERATION_FINALIZE species=rock_shell uuid=4b35e954-01fa-400d-8b7f-824623da179a actualPos=BlockPos{x=-143, y=77, z=21} phase=2 noEntityInjection=true
+WILD275_NATIVE FAR_CHUNK_GENERATION_FINALIZE species=rock_shell uuid=951486c7-7e1c-4222-8d52-d4a45ae35287 actualPos=BlockPos{x=-143, y=77, z=21} phase=2 noEntityInjection=true
+WILD275_NATIVE FAR_CHUNK_GENERATION_JOIN species=rock_shell uuid=4b35e954-01fa-400d-8b7f-824623da179a actualPos=BlockPos{x=-143, y=77, z=21} loadedFromDisk=false NOT_ORDINARY_NATURAL
+WILD275_NATIVE JOIN_EVENT type=rock_shell uuid=4b35e954-01fa-400d-8b7f-824623da179a actualSpawnType=CHUNK_GENERATION naturalFinalize=false accelerated=false
+WILD275_NATIVE FAR_CHUNK_GENERATION_JOIN species=rock_shell uuid=951486c7-7e1c-4222-8d52-d4a45ae35287 actualPos=BlockPos{x=-143, y=77, z=21} loadedFromDisk=false NOT_ORDINARY_NATURAL
+WILD275_NATIVE JOIN_EVENT type=rock_shell uuid=951486c7-7e1c-4222-8d52-d4a45ae35287 actualSpawnType=CHUNK_GENERATION naturalFinalize=false accelerated=false
+WILD275_NATIVE FAR_CHUNK_GENERATION_FINALIZE species=rock_shell uuid=1144537d-4072-4ca4-b308-c3a874122946 actualPos=BlockPos{x=-72, y=70, z=75} phase=2 noEntityInjection=true
+WILD275_NATIVE FAR_CHUNK_GENERATION_FINALIZE species=rock_shell uuid=0af01027-021a-466b-bf5f-f0eb48ecfd2b actualPos=BlockPos{x=-69, y=72, z=76} phase=2 noEntityInjection=true
+WILD275_NATIVE FAR_CHUNK_GENERATION_JOIN species=rock_shell uuid=1144537d-4072-4ca4-b308-c3a874122946 actualPos=BlockPos{x=-72, y=70, z=75} loadedFromDisk=false NOT_ORDINARY_NATURAL
+WILD275_NATIVE JOIN_EVENT type=rock_shell uuid=1144537d-4072-4ca4-b308-c3a874122946 actualSpawnType=CHUNK_GENERATION naturalFinalize=false accelerated=false
+WILD275_NATIVE FAR_CHUNK_GENERATION_JOIN species=rock_shell uuid=0af01027-021a-466b-bf5f-f0eb48ecfd2b actualPos=BlockPos{x=-69, y=72, z=76} loadedFromDisk=false NOT_ORDINARY_NATURAL
+WILD275_NATIVE JOIN_EVENT type=rock_shell uuid=0af01027-021a-466b-bf5f-f0eb48ecfd2b actualSpawnType=CHUNK_GENERATION naturalFinalize=false accelerated=false
+WILD275_NATIVE FAR_CHUNK_GENERATION_FINALIZE species=rock_shell uuid=5f235e1b-72c2-4671-b5de-0ed6ec99fa4a actualPos=BlockPos{x=-46, y=74, z=65} phase=2 noEntityInjection=true
+WILD275_NATIVE FAR_CHUNK_GENERATION_JOIN species=rock_shell uuid=5f235e1b-72c2-4671-b5de-0ed6ec99fa4a actualPos=BlockPos{x=-46, y=74, z=65} loadedFromDisk=false NOT_ORDINARY_NATURAL
+WILD275_NATIVE JOIN_EVENT type=rock_shell uuid=5f235e1b-72c2-4671-b5de-0ed6ec99fa4a actualSpawnType=CHUNK_GENERATION naturalFinalize=false accelerated=false
+WILD275_NATIVE FAR_CHUNK_GENERATION_FINALIZE species=rock_shell uuid=b601c75c-f0c6-4070-9784-3bcd0159fff7 actualPos=BlockPos{x=-152, y=75, z=-36} phase=2 noEntityInjection=true
+WILD275_NATIVE FAR_CHUNK_GENERATION_JOIN species=rock_shell uuid=b601c75c-f0c6-4070-9784-3bcd0159fff7 actualPos=BlockPos{x=-152, y=75, z=-36} loadedFromDisk=false NOT_ORDINARY_NATURAL
+WILD275_NATIVE JOIN_EVENT type=rock_shell uuid=b601c75c-f0c6-4070-9784-3bcd0159fff7 actualSpawnType=CHUNK_GENERATION naturalFinalize=false accelerated=false
+WILD275_NATIVE FAR_CHUNK_GENERATION_FINALIZE species=rock_shell uuid=ec2c6f18-f2b8-42c3-8d16-2096ed2d2f20 actualPos=BlockPos{x=-57, y=69, z=104} phase=2 noEntityInjection=true
+WILD275_NATIVE FAR_CHUNK_GENERATION_FINALIZE species=rock_shell uuid=cfc3882a-325c-487e-a07b-20a087f6a2db actualPos=BlockPos{x=-58, y=69, z=105} phase=2 noEntityInjection=true
+WILD275_NATIVE FAR_CHUNK_GENERATION_JOIN species=rock_shell uuid=ec2c6f18-f2b8-42c3-8d16-2096ed2d2f20 actualPos=BlockPos{x=-57, y=69, z=104} loadedFromDisk=false NOT_ORDINARY_NATURAL
+WILD275_NATIVE JOIN_EVENT type=rock_shell uuid=ec2c6f18-f2b8-42c3-8d16-2096ed2d2f20 actualSpawnType=CHUNK_GENERATION naturalFinalize=false accelerated=false
+WILD275_NATIVE FAR_CHUNK_GENERATION_JOIN species=rock_shell uuid=cfc3882a-325c-487e-a07b-20a087f6a2db actualPos=BlockPos{x=-58, y=69, z=105} loadedFromDisk=false NOT_ORDINARY_NATURAL
+WILD275_NATIVE JOIN_EVENT type=rock_shell uuid=cfc3882a-325c-487e-a07b-20a087f6a2db actualSpawnType=CHUNK_GENERATION naturalFinalize=false accelerated=false
+WILD275_NATIVE FARRIFT_NATIVE_PROGRESS phase=court elapsed=100 seen=[void_eel, star_deer, floating_whale] placement={floating_whale=1295, star_deer=9, void_eel=2}
+WILD275_NATIVE FARRIFT_NATIVE_PROGRESS phase=court elapsed=200 seen=[void_eel, star_deer, floating_whale] placement={floating_whale=1295, star_deer=9, void_eel=2}
+WILD275_NATIVE FARRIFT_NATIVE_PROGRESS phase=court elapsed=300 seen=[void_eel, star_deer, floating_whale] placement={floating_whale=1295, star_deer=9, void_eel=2}
+WILD275_NATIVE FARRIFT_NATIVE_PROGRESS phase=court elapsed=400 seen=[void_eel, star_deer, floating_whale] placement={floating_whale=1295, star_deer=9, void_eel=2}
+WILD275_NATIVE FARRIFT_NATIVE_PROGRESS phase=court elapsed=500 seen=[void_eel, star_deer, floating_whale] placement={floating_whale=1295, star_deer=9, void_eel=2}
+WILD275_NATIVE FAR_TARGET_ACTUAL_PLACEMENT phase=court target=rock_shell inspected=2093 acceptedWithCollision=2093 firstSites=[BlockPos{x=-144, y=80, z=8}, BlockPos{x=-142, y=81, z=-8}, BlockPos{x=-142, y=82, z=-6}, BlockPos{x=-142, y=82, z=-4}, BlockPos{x=-142, y=82, z=-2}, BlockPos{x=-142, y=83, z=0}, BlockPos{x=-142, y=82, z=2}, BlockPos{x=-142, y=81, z=4}] noInjectedEntities
+WILD275_NATIVE FINALIZE type=rock_shell uuid=268445c4-1eb1-4ecd-8031-38872639e518 position=BlockPos{x=-11, y=72, z=8} tick=7410 spawnReason=NATURAL biome=far_rift_shattered_court
+WILD275_NATIVE JOIN_EVENT type=rock_shell uuid=268445c4-1eb1-4ecd-8031-38872639e518 actualSpawnType=NATURAL naturalFinalize=true accelerated=true
+WILD275_NATIVE FINALIZE type=rock_shell uuid=ece1c781-7b21-405c-aa7e-8e3730f88344 position=BlockPos{x=-18, y=72, z=10} tick=7410 spawnReason=NATURAL biome=far_rift_shattered_court
+WILD275_NATIVE JOIN_EVENT type=rock_shell uuid=ece1c781-7b21-405c-aa7e-8e3730f88344 actualSpawnType=NATURAL naturalFinalize=true accelerated=true
+WILD275_NATIVE FINALIZE type=rock_shell uuid=5b09c2e0-a9bc-41aa-b877-426b03bc0af4 position=BlockPos{x=-12, y=72, z=11} tick=7410 spawnReason=NATURAL biome=far_rift_shattered_court
+WILD275_NATIVE JOIN_EVENT type=rock_shell uuid=5b09c2e0-a9bc-41aa-b877-426b03bc0af4 actualSpawnType=NATURAL naturalFinalize=true accelerated=true
+WILD275_NATIVE FINALIZE type=rock_shell uuid=ccf65d23-b13c-4d2f-a999-53361212075a position=BlockPos{x=-17, y=72, z=11} tick=7410 spawnReason=NATURAL biome=far_rift_shattered_court
+WILD275_NATIVE JOIN_EVENT type=rock_shell uuid=ccf65d23-b13c-4d2f-a999-53361212075a actualSpawnType=NATURAL naturalFinalize=true accelerated=true
+WILD275_NATIVE FARRIFT_OBSERVED_LIVE type=rock_shell sameUUID=268445c4-1eb1-4ecd-8031-38872639e518 actualWorld=true noBehaviorClaim=true
+WILD275_NATIVE JOIN type=rock_shell uuid=268445c4-1eb1-4ecd-8031-38872639e518 pos=BlockPos{x=-11, y=72, z=8} biome=far_rift_shattered_court natural=NATURAL first=true eventTag=false loadedFromDisk=false actualLevelLookup=true tick=7411 phase=court
+WILD275_NATIVE FARRIFT_OBSERVED_LIVE type=rock_shell sameUUID=ece1c781-7b21-405c-aa7e-8e3730f88344 actualWorld=true noBehaviorClaim=true
+WILD275_NATIVE JOIN type=rock_shell uuid=ece1c781-7b21-405c-aa7e-8e3730f88344 pos=BlockPos{x=-18, y=72, z=10} biome=far_rift_shattered_court natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=7411 phase=court
+WILD275_NATIVE FARRIFT_OBSERVED_LIVE type=rock_shell sameUUID=5b09c2e0-a9bc-41aa-b877-426b03bc0af4 actualWorld=true noBehaviorClaim=true
+WILD275_NATIVE JOIN type=rock_shell uuid=5b09c2e0-a9bc-41aa-b877-426b03bc0af4 pos=BlockPos{x=-12, y=72, z=11} biome=far_rift_shattered_court natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=7411 phase=court
+WILD275_NATIVE FARRIFT_OBSERVED_LIVE type=rock_shell sameUUID=ccf65d23-b13c-4d2f-a999-53361212075a actualWorld=true noBehaviorClaim=true
+WILD275_NATIVE JOIN type=rock_shell uuid=ccf65d23-b13c-4d2f-a999-53361212075a pos=BlockPos{x=-17, y=72, z=11} biome=far_rift_shattered_court natural=NATURAL first=false eventTag=false loadedFromDisk=false actualLevelLookup=true tick=7411 phase=court
+WILD275_NATIVE NATURAL_JOIN_COUNTS stage=court|controlled_original_chain total=4 mod=4 vanilla=0 species={riftstrata:rock_shell=4}
+WILD275_NATIVE NATURAL_JOIN_COUNTS stage=court|ordinary total=82 mod=82 vanilla=0 species={riftstrata:court_guard=11, riftstrata:crystal_butterfly=16, riftstrata:lost_sentinel=55}
+WILD275_NATIVE NATURAL_JOIN_COUNTS stage=sky|controlled_original_chain total=10 mod=10 vanilla=0 species={riftstrata:floating_whale=2, riftstrata:rift_hound=1, riftstrata:star_deer=7}
+WILD275_NATIVE NATURAL_JOIN_COUNTS stage=sky|ordinary total=76 mod=76 vanilla=0 species={riftstrata:court_guard=3, riftstrata:crystal_butterfly=11, riftstrata:lost_sentinel=11, riftstrata:rift_hound=50, riftstrata:void_eel=1}
+WILD275_NATIVE SUMMARY reason=phases exhausted phaseCount=4 naturalJoined={void_eel=d58be7f3-c27d-4f69-bcc1-91dcef06b6fa, star_deer=84ddad34-053e-4494-9429-c733ac7f7426, floating_whale=186fd4b3-1fa6-4fef-bc4b-ec4e6104ea0f, rock_shell=268445c4-1eb1-4ecd-8031-38872639e518} attackTargets=[] hit=[rock_shell, void_eel, floating_whale, star_deer] placementChecks={floating_whale=1295, rock_shell=2097, star_deer=9, void_eel=2} predicatePassed={floating_whale=1295, rock_shell=2097, star_deer=9, void_eel=2} finalize={floating_whale=2, rock_shell=4, star_deer=7, void_eel=1} joins={floating_whale=2, rock_shell=4, star_deer=7, void_eel=1}
+WILD275_NATIVE FAR_CHUNK_GENERATION_SUMMARY finalized={ec2c6f18-f2b8-42c3-8d16-2096ed2d2f20=rock_shell, 5cefb829-3d68-4e9d-915d-a9425e99f776=star_deer, cc2957a2-0dda-43d7-9aa4-7d79b5e69a3e=star_deer, cc89f3a6-ae3d-47df-a4ce-734490f83edc=rock_shell, 47a7d44a-f37c-4c86-9576-7f147affe48f=star_deer, 48590876-5dd4-4669-bd3f-7593e58ec53c=rock_shell, b601c75c-f0c6-4070-9784-3bcd0159fff7=rock_shell, e8a8dffa-0a12-48d8-8386-6eff2435ee9b=star_deer, 4b35e954-01fa-400d-8b7f-824623da179a=rock_shell, 5f235e1b-72c2-4671-b5de-0ed6ec99fa4a=rock_shell, 0e929133-3356-4240-a96d-20e24184d36f=star_deer, 0af01027-021a-466b-bf5f-f0eb48ecfd2b=rock_shell, 90df8191-5459-4ec3-b8c9-73ec1d615826=rock_shell, fa173e7a-ac85-4442-b02f-0833d98115a1=rock_shell, ac3691d7-6fa7-4ded-af48-2bc576c5d23a=rock_shell, 4f90d372-2d27-473e-8734-e0c0967797c2=rock_shell, 1144537d-4072-4ca4-b308-c3a874122946=rock_shell, 9f3d348d-6e42-4f5f-bc14-ecab3bdf0c70=star_deer, cfc3882a-325c-487e-a07b-20a087f6a2db=rock_shell, 951486c7-7e1c-4222-8d52-d4a45ae35287=rock_shell} actualJoin={ec2c6f18-f2b8-42c3-8d16-2096ed2d2f20=rock_shell, 5cefb829-3d68-4e9d-915d-a9425e99f776=star_deer, cc2957a2-0dda-43d7-9aa4-7d79b5e69a3e=star_deer, cc89f3a6-ae3d-47df-a4ce-734490f83edc=rock_shell, 47a7d44a-f37c-4c86-9576-7f147affe48f=star_deer, 48590876-5dd4-4669-bd3f-7593e58ec53c=rock_shell, b601c75c-f0c6-4070-9784-3bcd0159fff7=rock_shell, e8a8dffa-0a12-48d8-8386-6eff2435ee9b=star_deer, 4b35e954-01fa-400d-8b7f-824623da179a=rock_shell, 5f235e1b-72c2-4671-b5de-0ed6ec99fa4a=rock_shell, 0e929133-3356-4240-a96d-20e24184d36f=star_deer, 0af01027-021a-466b-bf5f-f0eb48ecfd2b=rock_shell, 90df8191-5459-4ec3-b8c9-73ec1d615826=rock_shell, fa173e7a-ac85-4442-b02f-0833d98115a1=rock_shell, ac3691d7-6fa7-4ded-af48-2bc576c5d23a=rock_shell, 4f90d372-2d27-473e-8734-e0c0967797c2=rock_shell, 1144537d-4072-4ca4-b308-c3a874122946=rock_shell, 9f3d348d-6e42-4f5f-bc14-ecab3bdf0c70=star_deer, cfc3882a-325c-487e-a07b-20a087f6a2db=rock_shell, 951486c7-7e1c-4222-8d52-d4a45ae35287=rock_shell} NOT_ORDINARY_NATURAL
+WILD275_NATIVE COMPLETE_FOR_STOP
+[19:00:00] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping the server
+[19:00:00] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[19:00:00] [Server thread/INFO] [minecraft/MinecraftServer]: Saving players
+[19:00:00] [Server thread/INFO] [minecraft/MinecraftServer]: Saving worlds
+[19:00:05] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Wild275Synthetic]'/minecraft:overworld
+[19:00:20] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Wild275Synthetic]'/minecraft:the_nether
+[19:00:20] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Wild275Synthetic]'/minecraft:the_end
+[19:00:20] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Wild275Synthetic]'/riftstrata:far_rift
+[19:00:26] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (Wild275Synthetic): All chunks are saved
+[19:00:26] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[19:00:26] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[19:00:26] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (far_rift): All chunks are saved
+[19:00:26] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved

@@ -1,0 +1,286 @@
+{
+  "source": "a70d958e9584c55028582b1248fd1f598b34a82c05ba093eddfd49aab27138cb",
+  "candidate_sha256": "bf810938fcf2902d8e4247207268007364be35f14106a868bae7f4b45002bca4",
+  "private_observer_sha256": "a375959add734bb9813c77fc9a41dd003add51a484014a588fd6156d18e2bdde",
+  "seed": 12001,
+  "exit_code": 0,
+  "all_four_dimensions_saved": true,
+  "classification": "One ordinary NATURAL void eel, 13 controlled original NaturalSpawner NATURAL (2 whale,7 deer,4 rock), 20 actual native CHUNK_GENERATION (6 deer,14 rock); no direct entity creation or spawn weight alteration; no ordinary rate estimate and no visual/behavior claim from this run.",
+  "natural_uuid_events": [
+    {
+      "species": "void_eel",
+      "uuid": "d58be7f3-c27d-4f69-bcc1-91dcef06b6fa",
+      "reason": "NATURAL",
+      "finalized": true,
+      "accelerated": false,
+      "position": "BlockPos{x=268, y=73, z=-10}",
+      "biome": "far_rift_void_wastes"
+    },
+    {
+      "species": "star_deer",
+      "uuid": "84ddad34-053e-4494-9429-c733ac7f7426",
+      "reason": "NATURAL",
+      "finalized": true,
+      "accelerated": true,
+      "position": "BlockPos{x=373, y=73, z=-55}",
+      "biome": "far_rift_sky_isles"
+    },
+    {
+      "species": "star_deer",
+      "uuid": "c9c214e5-6c2d-4fc9-871e-41c0428764a3",
+      "reason": "NATURAL",
+      "finalized": true,
+      "accelerated": true,
+      "position": "BlockPos{x=323, y=75, z=-41}",
+      "biome": "far_rift_sky_isles"
+    },
+    {
+      "species": "star_deer",
+      "uuid": "8fb2f801-3d55-4c08-912f-d3099d9d8f7d",
+      "reason": "NATURAL",
+      "finalized": true,
+      "accelerated": true,
+      "position": "BlockPos{x=334, y=73, z=-108}",
+      "biome": "far_rift_starlit_woods"
+    },
+    {
+      "species": "star_deer",
+      "uuid": "41b0d5c2-2442-41cb-bd61-a9df5d1f0a3f",
+      "reason": "NATURAL",
+      "finalized": true,
+      "accelerated": true,
+      "position": "BlockPos{x=334, y=73, z=-107}",
+      "biome": "far_rift_sky_isles"
+    },
+    {
+      "species": "star_deer",
+      "uuid": "69515c5a-4179-4253-beff-0b5f03b17d3b",
+      "reason": "NATURAL",
+      "finalized": true,
+      "accelerated": true,
+      "position": "BlockPos{x=332, y=73, z=-105}",
+      "biome": "far_rift_sky_isles"
+    },
+    {
+      "species": "floating_whale",
+      "uuid": "186fd4b3-1fa6-4fef-bc4b-ec4e6104ea0f",
+      "reason": "NATURAL",
+      "finalized": true,
+      "accelerated": true,
+      "position": "BlockPos{x=355, y=79, z=-36}",
+      "biome": "far_rift_sky_isles"
+    },
+    {
+      "species": "floating_whale",
+      "uuid": "67e72e5a-e622-4555-9c1b-bc729af82869",
+      "reason": "NATURAL",
+      "finalized": true,
+      "accelerated": true,
+      "position": "BlockPos{x=326, y=74, z=-36}",
+      "biome": "far_rift_sky_isles"
+    },
+    {
+      "species": "star_deer",
+      "uuid": "b060f50a-df87-4049-b4a5-5b9c9c2d52f0",
+      "reason": "NATURAL",
+      "finalized": true,
+      "accelerated": true,
+      "position": "BlockPos{x=331, y=74, z=-36}",
+      "biome": "far_rift_sky_isles"
+    },
+    {
+      "species": "star_deer",
+      "uuid": "13f3b593-b877-4db2-8e89-a86b2f5181e1",
+      "reason": "NATURAL",
+      "finalized": true,
+      "accelerated": true,
+      "position": "BlockPos{x=329, y=74, z=-37}",
+      "biome": "far_rift_sky_isles"
+    },
+    {
+      "species": "rock_shell",
+      "uuid": "268445c4-1eb1-4ecd-8031-38872639e518",
+      "reason": "NATURAL",
+      "finalized": true,
+      "accelerated": true,
+      "position": "BlockPos{x=-11, y=72, z=8}",
+      "biome": "far_rift_shattered_court"
+    },
+    {
+      "species": "rock_shell",
+      "uuid": "ece1c781-7b21-405c-aa7e-8e3730f88344",
+      "reason": "NATURAL",
+      "finalized": true,
+      "accelerated": true,
+      "position": "BlockPos{x=-18, y=72, z=10}",
+      "biome": "far_rift_shattered_court"
+    },
+    {
+      "species": "rock_shell",
+      "uuid": "5b09c2e0-a9bc-41aa-b877-426b03bc0af4",
+      "reason": "NATURAL",
+      "finalized": true,
+      "accelerated": true,
+      "position": "BlockPos{x=-12, y=72, z=11}",
+      "biome": "far_rift_shattered_court"
+    },
+    {
+      "species": "rock_shell",
+      "uuid": "ccf65d23-b13c-4d2f-a999-53361212075a",
+      "reason": "NATURAL",
+      "finalized": true,
+      "accelerated": true,
+      "position": "BlockPos{x=-17, y=72, z=11}",
+      "biome": "far_rift_shattered_court"
+    }
+  ],
+  "chunk_generation_uuid_events": [
+    {
+      "species": "star_deer",
+      "uuid": "0e929133-3356-4240-a96d-20e24184d36f",
+      "reason": "CHUNK_GENERATION",
+      "position": "BlockPos{x=306, y=73, z=-77}",
+      "loadedFromDisk": false
+    },
+    {
+      "species": "star_deer",
+      "uuid": "5cefb829-3d68-4e9d-915d-a9425e99f776",
+      "reason": "CHUNK_GENERATION",
+      "position": "BlockPos{x=307, y=73, z=-79}",
+      "loadedFromDisk": false
+    },
+    {
+      "species": "star_deer",
+      "uuid": "9f3d348d-6e42-4f5f-bc14-ecab3bdf0c70",
+      "reason": "CHUNK_GENERATION",
+      "position": "BlockPos{x=298, y=79, z=-25}",
+      "loadedFromDisk": false
+    },
+    {
+      "species": "star_deer",
+      "uuid": "cc2957a2-0dda-43d7-9aa4-7d79b5e69a3e",
+      "reason": "CHUNK_GENERATION",
+      "position": "BlockPos{x=305, y=81, z=-2}",
+      "loadedFromDisk": false
+    },
+    {
+      "species": "star_deer",
+      "uuid": "e8a8dffa-0a12-48d8-8386-6eff2435ee9b",
+      "reason": "CHUNK_GENERATION",
+      "position": "BlockPos{x=368, y=73, z=-57}",
+      "loadedFromDisk": false
+    },
+    {
+      "species": "star_deer",
+      "uuid": "47a7d44a-f37c-4c86-9576-7f147affe48f",
+      "reason": "CHUNK_GENERATION",
+      "position": "BlockPos{x=371, y=71, z=-58}",
+      "loadedFromDisk": false
+    },
+    {
+      "species": "rock_shell",
+      "uuid": "cc89f3a6-ae3d-47df-a4ce-734490f83edc",
+      "reason": "CHUNK_GENERATION",
+      "position": "BlockPos{x=291, y=71, z=3}",
+      "loadedFromDisk": false
+    },
+    {
+      "species": "rock_shell",
+      "uuid": "90df8191-5459-4ec3-b8c9-73ec1d615826",
+      "reason": "CHUNK_GENERATION",
+      "position": "BlockPos{x=290, y=69, z=3}",
+      "loadedFromDisk": false
+    },
+    {
+      "species": "rock_shell",
+      "uuid": "4f90d372-2d27-473e-8734-e0c0967797c2",
+      "reason": "CHUNK_GENERATION",
+      "position": "BlockPos{x=-57, y=70, z=-16}",
+      "loadedFromDisk": false
+    },
+    {
+      "species": "rock_shell",
+      "uuid": "ac3691d7-6fa7-4ded-af48-2bc576c5d23a",
+      "reason": "CHUNK_GENERATION",
+      "position": "BlockPos{x=-81, y=70, z=41}",
+      "loadedFromDisk": false
+    },
+    {
+      "species": "rock_shell",
+      "uuid": "fa173e7a-ac85-4442-b02f-0833d98115a1",
+      "reason": "CHUNK_GENERATION",
+      "position": "BlockPos{x=-22, y=73, z=-35}",
+      "loadedFromDisk": false
+    },
+    {
+      "species": "rock_shell",
+      "uuid": "48590876-5dd4-4669-bd3f-7593e58ec53c",
+      "reason": "CHUNK_GENERATION",
+      "position": "BlockPos{x=-22, y=73, z=-35}",
+      "loadedFromDisk": false
+    },
+    {
+      "species": "rock_shell",
+      "uuid": "4b35e954-01fa-400d-8b7f-824623da179a",
+      "reason": "CHUNK_GENERATION",
+      "position": "BlockPos{x=-143, y=77, z=21}",
+      "loadedFromDisk": false
+    },
+    {
+      "species": "rock_shell",
+      "uuid": "951486c7-7e1c-4222-8d52-d4a45ae35287",
+      "reason": "CHUNK_GENERATION",
+      "position": "BlockPos{x=-143, y=77, z=21}",
+      "loadedFromDisk": false
+    },
+    {
+      "species": "rock_shell",
+      "uuid": "1144537d-4072-4ca4-b308-c3a874122946",
+      "reason": "CHUNK_GENERATION",
+      "position": "BlockPos{x=-72, y=70, z=75}",
+      "loadedFromDisk": false
+    },
+    {
+      "species": "rock_shell",
+      "uuid": "0af01027-021a-466b-bf5f-f0eb48ecfd2b",
+      "reason": "CHUNK_GENERATION",
+      "position": "BlockPos{x=-69, y=72, z=76}",
+      "loadedFromDisk": false
+    },
+    {
+      "species": "rock_shell",
+      "uuid": "5f235e1b-72c2-4671-b5de-0ed6ec99fa4a",
+      "reason": "CHUNK_GENERATION",
+      "position": "BlockPos{x=-46, y=74, z=65}",
+      "loadedFromDisk": false
+    },
+    {
+      "species": "rock_shell",
+      "uuid": "b601c75c-f0c6-4070-9784-3bcd0159fff7",
+      "reason": "CHUNK_GENERATION",
+      "position": "BlockPos{x=-152, y=75, z=-36}",
+      "loadedFromDisk": false
+    },
+    {
+      "species": "rock_shell",
+      "uuid": "ec2c6f18-f2b8-42c3-8d16-2096ed2d2f20",
+      "reason": "CHUNK_GENERATION",
+      "position": "BlockPos{x=-57, y=69, z=104}",
+      "loadedFromDisk": false
+    },
+    {
+      "species": "rock_shell",
+      "uuid": "cfc3882a-325c-487e-a07b-20a087f6a2db",
+      "reason": "CHUNK_GENERATION",
+      "position": "BlockPos{x=-58, y=69, z=105}",
+      "loadedFromDisk": false
+    }
+  ],
+  "files": {
+    "native.log": "d162fced1ed530017f5b20cc502880aa624082d39d9c8beeb8ceba1ae207a669",
+    "runner.py": "89e3403db2b1854dfd1d5a686db881a18c26fd2c906c43e4ceec3dbfc7a6518e",
+    "partial-biome-index.json": "15b3a6234777746518132dc9efaed3ab6466e956398726fc40c708b177990283",
+    "Wild275Observer.java": "869b27ed79d76eb8c764e1d71d359107f2950e7b66d9e7f38d0d9fdfddacc156",
+    "habitat-index.json": "d744a29bb8312c92d30cf3671f69eea1c1365225492996ff2d70ab35e5115fd5"
+  }
+}

@@ -26,7 +26,10 @@
     "retry-FarCounter.java": "351e4c40bb7d29ca8239d26a987d724e583cbb315909c5060cafd840182ba691",
     "retry-FarOrdinary.java": "7b3a53a63ebec80d75f81b04f6eca84382a3f84a946655e3fcd42dc7236ffa2d",
     "retry-ConduitNative.java": "beaafc602c10b7f4170525e18c631d918ce878e50b64d4188d480b72477c6391",
-    "retry-EcoOrdinary.java": "f5150aa07f8c42fbd6fba76887c97ea9de2215a9bfca263138d5307568271e28"
+    "retry-EcoOrdinary.java": "f5150aa07f8c42fbd6fba76887c97ea9de2215a9bfca263138d5307568271e28",
+    "far-rift-four-target-pending.java": "869b27ed79d76eb8c764e1d71d359107f2950e7b66d9e7f38d0d9fdfddacc156",
+    "far-rift-ordinary-habitat-index.json": "d744a29bb8312c92d30cf3671f69eea1c1365225492996ff2d70ab35e5115fd5",
+    "far-rift-native-biome-partial-index.json": "15b3a6234777746518132dc9efaed3ab6466e956398726fc40c708b177990283"
   },
   "actual_results": {
     "ordinary_abys": {
@@ -51,5 +54,7 @@
     "conduit": "真箱获得原版海晶石1、消耗1、真实核心活跃及效果、拆除360tick失效",
     "far_behaviors": "正确维度y105场地8独立核心行为，鳗/守卫实际躲闪，不冒称命中",
     "remaining": "Far Rift鲸/鹿/岩/鳗新普通刷怪不足；#49比例还需948123有效腐化；GUI未验。"
-  }
+  },
+  "pending_far_four_target_fixtureSHA256": "a375959add734bb9813c77fc9a41dd003add51a484014a588fd6156d18e2bdde",
+  "pending_far_scope": "已编译未运行；真实地貌离线预筛，不是自然生成通过。原版CHUNK_GENERATION与纯普通NATURAL与受控加速分开。"
 }
