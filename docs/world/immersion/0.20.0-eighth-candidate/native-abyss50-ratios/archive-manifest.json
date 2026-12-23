@@ -1,0 +1,30 @@
+{
+  "FourCache260.java": {
+    "original_sha256": "de74def6b178a4d63ea89b9ee536b17adc2d8f3921bbdab9a3f4c0b66c33576a",
+    "archive_sha256": "de74def6b178a4d63ea89b9ee536b17adc2d8f3921bbdab9a3f4c0b66c33576a"
+  },
+  "actual.raw.log": {
+    "original_sha256": "9798507845f2bda1b3951698688ff67a7f092476291a1653c992a83811d21810",
+    "archive_sha256": "5a3228945c235ec7459d1fb9ea424f158396ef303a84561ca36ee7e6308ce125"
+  },
+  "build.sh": {
+    "original_sha256": "c1a9bdd13e4ab3bdf52599f5f2c01fa1fddd41cdcccbeb67c2f8c1893d49d68c",
+    "archive_sha256": "c1a9bdd13e4ab3bdf52599f5f2c01fa1fddd41cdcccbeb67c2f8c1893d49d68c"
+  },
+  "compile.log": {
+    "original_sha256": "79dec2e1a8633d160a6cf8e553b934794a0607645169bc8d6a759d0c702d3058",
+    "archive_sha256": "79dec2e1a8633d160a6cf8e553b934794a0607645169bc8d6a759d0c702d3058"
+  },
+  "remap.log": {
+    "original_sha256": "9254ac0cc4e1f53f1ccde41db126d0851021b21372b4f3297773fd596a17b91a",
+    "archive_sha256": "5c5005d38a10f5406152087bbe67801f6a7ecc13fb94353579618107392d49ab"
+  },
+  "receipt.json": {
+    "original_sha256": "46cd62128ee7fdf9ed3fadc63418da5d36898f6e2366c92d1663381b24967012",
+    "archive_sha256": "46cd62128ee7fdf9ed3fadc63418da5d36898f6e2366c92d1663381b24967012"
+  },
+  "run.py": {
+    "original_sha256": "d7b24aaeba0f0367159a2dd530fb7b5de88b620863be03ef078981ca469f66c1",
+    "archive_sha256": "d7b24aaeba0f0367159a2dd530fb7b5de88b620863be03ef078981ca469f66c1"
+  }
+}
