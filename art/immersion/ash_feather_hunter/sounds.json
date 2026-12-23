@@ -1,0 +1,20 @@
+{
+  "wild.ash_feather_hunter.feather": {
+    "subtitle": "subtitles.riftstrata.wild.ash_feather_hunter.feather",
+    "sounds": [
+      "riftstrata:wild/ash_feather_hunter/feather"
+    ]
+  },
+  "wild.ash_feather_hunter.draw": {
+    "subtitle": "subtitles.riftstrata.wild.ash_feather_hunter.draw",
+    "sounds": [
+      "riftstrata:wild/ash_feather_hunter/draw"
+    ]
+  },
+  "wild.ash_feather_hunter.release": {
+    "subtitle": "subtitles.riftstrata.wild.ash_feather_hunter.release",
+    "sounds": [
+      "riftstrata:wild/ash_feather_hunter/release"
+    ]
+  }
+}
