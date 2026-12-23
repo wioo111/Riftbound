@@ -1,0 +1,431 @@
+2026-12-22 22:21:29,819 main WARN Advanced terminal features are not available in this environment
+[22:21:29] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeserver, --fml.forgeVersion, 47.3.0, --fml.mcVersion, 1.20.1, --fml.forgeGroup, net.minecraftforge, --fml.mcpVersion, 20230612.114412, nogui]
+[22:21:30] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher 10.0.9+10.0.9+main.dcd20f30 starting: java version 17.0.21.1 by Eclipse Adoptium; OS Linux arch amd64 version 6.18.64
+[22:21:30] [main/WARN] [ne.mi.fm.lo.FMLConfig/CORE]: Configuration file /workspace/scratch/8b668d397669/qa-arrival52/native-arrival52-current2/config/fml.toml is not correct. Correcting
+[22:21:30] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowHeight] was corrected from null to 480
+[22:21:30] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowControl] was corrected from null to true
+[22:21:30] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowFBScale] was corrected from null to 1
+[22:21:30] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowProvider] was corrected from null to fmlearlywindow
+[22:21:30] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowWidth] was corrected from null to 854
+[22:21:30] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowMaximized] was corrected from null to false
+[22:21:30] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [defaultConfigPath] was corrected from null to defaultconfigs
+[22:21:30] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [disableOptimizedDFU] was corrected from null to true
+[22:21:30] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowSkipGLVersions] was corrected from null to []
+[22:21:30] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [maxThreads] was corrected from null to -1
+[22:21:30] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowSquir] was corrected from null to false
+[22:21:30] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowShowCPU] was corrected from null to false
+[22:21:30] [main/INFO] [ne.mi.fm.lo.ImmediateWindowHandler/]: ImmediateWindowProvider not loading because launch target is forgeserver
+[22:21:30] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.5 Source=union:/workspace/scratch/8b668d397669/qa-arrival52/native-arrival52-current2/libraries/org/spongepowered/mixin/0.8.5/mixin-0.8.5.jar%2365!/ Service=ModLauncher Env=SERVER
+[22:21:30] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /workspace/scratch/8b668d397669/qa-arrival52/native-arrival52-current2/libraries/net/minecraftforge/fmlcore/1.20.1-47.3.0/fmlcore-1.20.1-47.3.0.jar is missing mods.toml file
+[22:21:30] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /workspace/scratch/8b668d397669/qa-arrival52/native-arrival52-current2/libraries/net/minecraftforge/javafmllanguage/1.20.1-47.3.0/javafmllanguage-1.20.1-47.3.0.jar is missing mods.toml file
+[22:21:30] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /workspace/scratch/8b668d397669/qa-arrival52/native-arrival52-current2/libraries/net/minecraftforge/lowcodelanguage/1.20.1-47.3.0/lowcodelanguage-1.20.1-47.3.0.jar is missing mods.toml file
+[22:21:30] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /workspace/scratch/8b668d397669/qa-arrival52/native-arrival52-current2/libraries/net/minecraftforge/mclanguage/1.20.1-47.3.0/mclanguage-1.20.1-47.3.0.jar is missing mods.toml file
+[22:21:31] [main/INFO] [ne.mi.fm.lo.mo.JarInJarDependencyLocator/]: Found 2 dependencies adding them to mods collection
+[22:21:33] [main/INFO] [mixin/]: Compatibility level set to JAVA_17
+[22:21:33] [main/INFO] [cp.mo.mo.LaunchServiceHandler/MODLAUNCHER]: Launching target 'forgeserver' with arguments [nogui]
+[22:21:46] [modloading-worker-0/INFO] [ne.mi.co.ForgeMod/FORGEMOD]: Forge mod loading, version 47.3.0, for MC 1.20.1 with MCP 20230612.114412
+[22:21:46] [modloading-worker-0/INFO] [ne.mi.co.MinecraftForge/FORGE]: MinecraftForge v47.3.0 Initialized
+[22:21:48] [Forge Version Check/INFO] [ne.mi.fm.VersionChecker/]: Global Forge version check system disabled, no further processing.
+[22:21:49] [main/INFO] [mojang/YggdrasilAuthenticationService]: Environment: authHost='https://authserver.mojang.com', accountsHost='https://api.mojang.com', sessionHost='https://sessionserver.mojang.com', servicesHost='https://api.minecraftservices.com', name='PROD'
+[22:21:49] [main/WARN] [ne.mi.co.ForgeHooks/WP]: The following mods have version differences that were not resolved:
+privatemoonqa (version 1 -> MISSING)
+Things may not work well.
+[22:21:50] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/workspace/scratch/8b668d397669/qa-arrival52/native-arrival52-current2/libraries/net/minecraft/server/1.20.1-20230612.114412/server-1.20.1-20230612.114412-srg.jar%23105!/assets/.mcassetsroot' uses unexpected schema
+[22:21:50] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/workspace/scratch/8b668d397669/qa-arrival52/native-arrival52-current2/libraries/net/minecraft/server/1.20.1-20230612.114412/server-1.20.1-20230612.114412-srg.jar%23105!/data/.mcassetsroot' uses unexpected schema
+[22:21:50] [main/WARN] [minecraft/Pack]: Missing metadata in pack mod:privatearrival52
+[22:21:50] [main/WARN] [minecraft/MinecraftServer]: Missing data pack mod:privatearrival52
+[22:21:50] [Yggdrasil Key Fetcher/ERROR] [mojang/YggdrasilServicesKeyInfo]: Failed to request yggdrasil public key
+com.mojang.authlib.exceptions.AuthenticationUnavailableException: Cannot contact authentication server
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:119) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:91) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilServicesKeyInfo.fetch(YggdrasilServicesKeyInfo.java:94) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilServicesKeyInfo.lambda$get$1(YggdrasilServicesKeyInfo.java:81) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:539) ~[?:?] {}
+	at java.util.concurrent.FutureTask.runAndReset(FutureTask.java:305) ~[?:?] {}
+	at java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:305) ~[?:?] {}
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136) ~[?:?] {}
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635) ~[?:?] {}
+	at java.lang.Thread.run(Thread.java:840) ~[?:?] {}
+Caused by: java.net.UnknownHostException: api.minecraftservices.com
+	at sun.nio.ch.NioSocketImpl.connect(NioSocketImpl.java:572) ~[?:?] {}
+	at java.net.SocksSocketImpl.connect(SocksSocketImpl.java:351) ~[?:?] {}
+	at java.net.Socket.connect(Socket.java:633) ~[?:?] {}
+	at sun.security.ssl.SSLSocketImpl.connect(SSLSocketImpl.java:304) ~[?:?] {}
+	at sun.net.NetworkClient.doConnect(NetworkClient.java:178) ~[?:?] {}
+	at sun.net.www.http.HttpClient.openServer(HttpClient.java:541) ~[?:?] {}
+	at sun.net.www.http.HttpClient.openServer(HttpClient.java:646) ~[?:?] {}
+	at sun.net.www.protocol.https.HttpsClient.<init>(HttpsClient.java:267) ~[?:?] {}
+	at sun.net.www.protocol.https.HttpsClient.New(HttpsClient.java:381) ~[?:?] {}
+	at sun.net.www.protocol.https.AbstractDelegateHttpsURLConnection.getNewHttpClient(AbstractDelegateHttpsURLConnection.java:196) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.plainConnect0(HttpURLConnection.java:1310) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.plainConnect(HttpURLConnection.java:1151) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.connect(HttpURLConnection.java:1080) ~[?:?] {}
+	at sun.net.www.protocol.https.AbstractDelegateHttpsURLConnection.connect(AbstractDelegateHttpsURLConnection.java:181) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.getInputStream0(HttpURLConnection.java:1719) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.getInputStream(HttpURLConnection.java:1644) ~[?:?] {}
+	at sun.net.www.protocol.https.HttpsURLConnectionImpl.getInputStream(HttpsURLConnectionImpl.java:224) ~[?:?] {}
+	at com.mojang.authlib.HttpAuthenticationService.performGetRequest(HttpAuthenticationService.java:140) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:96) ~[authlib-4.0.43.jar%2375!/:?] {}
+	... 9 more
+[22:21:52] [main/INFO] [minecraft/RecipeManager]: Loaded 7 recipes
+[22:21:52] [main/INFO] [minecraft/AdvancementList]: Loaded 1421 advancements
+[22:21:53] [Server thread/INFO] [minecraft/DedicatedServer]: Starting minecraft server version 1.20.1
+[22:21:53] [Server thread/INFO] [minecraft/DedicatedServer]: Loading properties
+[22:21:53] [Server thread/INFO] [minecraft/DedicatedServer]: Default game type: SURVIVAL
+[22:21:53] [Server thread/INFO] [minecraft/MinecraftServer]: Generating keypair
+[22:21:53] [Server thread/INFO] [minecraft/DedicatedServer]: Starting Minecraft server on 127.0.0.1:26681
+[22:21:53] [Server thread/INFO] [minecraft/ServerConnectionListener]: Using epoll channel type
+[22:21:53] [Server thread/WARN] [io.ne.ut.in.MacAddressUtil/]: Failed to find a usable hardware address from the network interfaces; using random bytes: 82:4e:20:a2:32:b0:94:84
+[22:21:53] [Server thread/WARN] [minecraft/DedicatedServer]: **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[22:21:53] [Server thread/WARN] [minecraft/DedicatedServer]: The server will make no attempt to authenticate usernames. Beware.
+[22:21:53] [Server thread/WARN] [minecraft/DedicatedServer]: While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
+[22:21:53] [Server thread/WARN] [minecraft/DedicatedServer]: To change this, set "online-mode" to "true" in the server.properties file.
+[22:21:53] [Server thread/INFO] [de.ri.wo.LocalUndergroundBiomes/]: Riftstrata local underground biome scope attached to vanilla Overworld
+[22:21:54] [Server thread/INFO] [minecraft/DedicatedServer]: Preparing level "Arrival52Synthetic"
+[22:22:02] [Server thread/INFO] [minecraft/MinecraftServer]: Preparing start region for dimension minecraft:overworld
+[22:22:11] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[22:22:11] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[22:22:11] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[22:22:11] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[22:22:11] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[22:22:11] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[22:22:11] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[22:22:11] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[22:22:11] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[22:22:11] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[22:22:11] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[22:22:11] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[22:22:11] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[22:22:11] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[22:22:11] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[22:22:11] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[22:22:11] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[22:22:11] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[22:22:11] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[22:22:12] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[22:22:12] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[22:22:13] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[22:22:13] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[22:22:14] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[22:22:14] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[22:22:15] [Server thread/INFO] [minecraft/LoggerChunkProgressListener]: Time elapsed: 12708 ms
+[22:22:15] [Server thread/INFO] [minecraft/DedicatedServer]: Done (21.520s)! For help, type "help"
+[22:22:15] [LanServerPinger #1/WARN] [minecraft/LanServerPinger]: LanServerPinger: Network is unreachable
+[22:22:15] [Server thread/INFO] [ne.mi.se.pe.PermissionAPI/]: Successfully initialized permission handler forge:default_handler
+[22:22:16] [Server thread/INFO] [minecraft/PlayerList]: AR520[embedded] logged in with entity id 145 at (2.0, 150.0, 7.0)
+[22:22:16] [Server thread/INFO] [minecraft/MinecraftServer]: AR520 joined the game
+[22:22:16] [Server thread/INFO] [minecraft/PlayerList]: AR521[embedded] logged in with entity id 146 at (3.0, 150.0, 7.0)
+[22:22:16] [Server thread/INFO] [minecraft/MinecraftServer]: AR521 joined the game
+[22:22:16] [Server thread/INFO] [minecraft/PlayerList]: AR522[embedded] logged in with entity id 147 at (4.0, 150.0, 7.0)
+[22:22:16] [Server thread/INFO] [minecraft/MinecraftServer]: AR522 joined the game
+[22:22:16] [Server thread/INFO] [minecraft/PlayerList]: AR523[embedded] logged in with entity id 148 at (5.0, 150.0, 7.0)
+[22:22:16] [Server thread/INFO] [minecraft/MinecraftServer]: AR523 joined the game
+[22:22:16] [Server thread/INFO] [minecraft/PlayerList]: AR524[embedded] logged in with entity id 149 at (6.0, 150.0, 7.0)
+[22:22:16] [Server thread/INFO] [minecraft/MinecraftServer]: AR524 joined the game
+ARRIVAL52_OK froststone_guardian real registered arrival entity
+ARRIVAL52_OK froststone_guardian native insert
+ARRIVAL52_BEGIN id=froststone_guardian response=BRACE total=36 entity=d1fe183e-e339-4016-a5ad-ed80ccadab8b clock=2148
+ARRIVAL52_STATE id=froststone_guardian mode=correct shift=true sprint=false water=false pitch=0.0 dist=12.0415945 prompt=1 success=0
+ARRIVAL52_STATE id=froststone_guardian mode=wrong shift=false sprint=false water=false pitch=0.0 dist=8.944272 prompt=1 success=0
+ARRIVAL52_STATE id=froststone_guardian mode=far shift=true sprint=false water=false pitch=0.0 dist=43.0 prompt=0 success=0
+ARRIVAL52_STATE id=froststone_guardian mode=stronger shift=true sprint=false water=false pitch=0.0 dist=10.0 prompt=1 success=0
+ARRIVAL52_STATE id=froststone_guardian mode=late shift=false sprint=false water=false pitch=0.0 dist=13.601471 prompt=1 success=0
+ARRIVAL52_CASE id=froststone_guardian mode=correct prompt=1 success=1 first=2185 effect=0:92
+ARRIVAL52_OK froststone_guardian correct original prompt gate
+ARRIVAL52_OK froststone_guardian correct reward gate
+ARRIVAL52_OK froststone_guardian correct actual effect
+ARRIVAL52_CASE id=froststone_guardian mode=wrong prompt=1 success=0 first=-1 effect=none
+ARRIVAL52_OK froststone_guardian wrong original prompt gate
+ARRIVAL52_OK froststone_guardian wrong reward gate
+ARRIVAL52_OK froststone_guardian wrong actual effect
+ARRIVAL52_CASE id=froststone_guardian mode=far prompt=0 success=0 first=-1 effect=none
+ARRIVAL52_OK froststone_guardian far original prompt gate
+ARRIVAL52_OK froststone_guardian far reward gate
+ARRIVAL52_OK froststone_guardian far actual effect
+ARRIVAL52_CASE id=froststone_guardian mode=stronger prompt=1 success=0 first=-1 effect=1:306
+ARRIVAL52_OK froststone_guardian stronger original prompt gate
+ARRIVAL52_OK froststone_guardian stronger reward gate
+ARRIVAL52_OK froststone_guardian stronger actual effect
+ARRIVAL52_CASE id=froststone_guardian mode=late prompt=1 success=0 first=-1 effect=none
+ARRIVAL52_OK froststone_guardian late original prompt gate
+ARRIVAL52_OK froststone_guardian late reward gate
+ARRIVAL52_OK froststone_guardian late actual effect
+ARRIVAL52_OK rift_ray real registered arrival entity
+ARRIVAL52_OK rift_ray native insert
+ARRIVAL52_BEGIN id=rift_ray response=UP total=32 entity=4a8790dc-9587-4ebc-9aa1-fe7dcb01ea83 clock=2217
+ARRIVAL52_STATE id=rift_ray mode=correct shift=false sprint=false water=false pitch=-60.0 dist=12.0415945 prompt=1 success=0
+ARRIVAL52_STATE id=rift_ray mode=wrong shift=false sprint=false water=false pitch=0.0 dist=8.944272 prompt=1 success=0
+ARRIVAL52_STATE id=rift_ray mode=far shift=false sprint=false water=false pitch=-60.0 dist=43.0 prompt=0 success=0
+ARRIVAL52_STATE id=rift_ray mode=stronger shift=false sprint=false water=false pitch=-60.0 dist=10.0 prompt=1 success=0
+ARRIVAL52_STATE id=rift_ray mode=late shift=false sprint=false water=false pitch=0.0 dist=13.601471 prompt=1 success=0
+ARRIVAL52_CASE id=rift_ray mode=correct prompt=1 success=1 first=2250 effect=0:172
+ARRIVAL52_OK rift_ray correct original prompt gate
+ARRIVAL52_OK rift_ray correct reward gate
+ARRIVAL52_OK rift_ray correct actual effect
+ARRIVAL52_CASE id=rift_ray mode=wrong prompt=1 success=0 first=-1 effect=none
+ARRIVAL52_OK rift_ray wrong original prompt gate
+ARRIVAL52_OK rift_ray wrong reward gate
+ARRIVAL52_OK rift_ray wrong actual effect
+ARRIVAL52_CASE id=rift_ray mode=far prompt=0 success=0 first=-1 effect=none
+ARRIVAL52_OK rift_ray far original prompt gate
+ARRIVAL52_OK rift_ray far reward gate
+ARRIVAL52_OK rift_ray far actual effect
+ARRIVAL52_CASE id=rift_ray mode=stronger prompt=1 success=0 first=-1 effect=1:390
+ARRIVAL52_OK rift_ray stronger original prompt gate
+ARRIVAL52_OK rift_ray stronger reward gate
+ARRIVAL52_OK rift_ray stronger actual effect
+ARRIVAL52_CASE id=rift_ray mode=late prompt=1 success=0 first=-1 effect=none
+ARRIVAL52_OK rift_ray late original prompt gate
+ARRIVAL52_OK rift_ray late reward gate
+ARRIVAL52_OK rift_ray late actual effect
+ARRIVAL52_OK eye_of_cthulhu real registered arrival entity
+ARRIVAL52_OK eye_of_cthulhu native insert
+ARRIVAL52_BEGIN id=eye_of_cthulhu response=FACE total=30 entity=8b54e626-6cf8-4332-8daa-363f8e1d482d clock=2282
+ARRIVAL52_STATE id=eye_of_cthulhu mode=correct shift=false sprint=false water=false pitch=1.7599639 dist=12.0415945 prompt=1 success=0
+ARRIVAL52_STATE id=eye_of_cthulhu mode=wrong shift=false sprint=false water=false pitch=-2.3688188 dist=8.944272 prompt=1 success=0
+ARRIVAL52_STATE id=eye_of_cthulhu mode=far shift=false sprint=false water=false pitch=0.49299803 dist=43.0 prompt=0 success=0
+ARRIVAL52_STATE id=eye_of_cthulhu mode=stronger shift=false sprint=false water=false pitch=2.1189773 dist=10.0 prompt=1 success=0
+ARRIVAL52_STATE id=eye_of_cthulhu mode=late shift=false sprint=false water=false pitch=-1.5582294 dist=13.601471 prompt=1 success=0
+ARRIVAL52_CASE id=eye_of_cthulhu mode=correct prompt=1 success=1 first=2313 effect=0:132
+ARRIVAL52_OK eye_of_cthulhu correct original prompt gate
+ARRIVAL52_OK eye_of_cthulhu correct reward gate
+ARRIVAL52_OK eye_of_cthulhu correct actual effect
+ARRIVAL52_CASE id=eye_of_cthulhu mode=wrong prompt=1 success=0 first=-1 effect=none
+ARRIVAL52_OK eye_of_cthulhu wrong original prompt gate
+ARRIVAL52_OK eye_of_cthulhu wrong reward gate
+ARRIVAL52_OK eye_of_cthulhu wrong actual effect
+ARRIVAL52_CASE id=eye_of_cthulhu mode=far prompt=0 success=0 first=-1 effect=none
+ARRIVAL52_OK eye_of_cthulhu far original prompt gate
+ARRIVAL52_OK eye_of_cthulhu far reward gate
+ARRIVAL52_OK eye_of_cthulhu far actual effect
+ARRIVAL52_CASE id=eye_of_cthulhu mode=stronger prompt=1 success=0 first=-1 effect=1:352
+ARRIVAL52_OK eye_of_cthulhu stronger original prompt gate
+ARRIVAL52_OK eye_of_cthulhu stronger reward gate
+ARRIVAL52_OK eye_of_cthulhu stronger actual effect
+ARRIVAL52_CASE id=eye_of_cthulhu mode=late prompt=1 success=0 first=-1 effect=none
+ARRIVAL52_OK eye_of_cthulhu late original prompt gate
+ARRIVAL52_OK eye_of_cthulhu late reward gate
+ARRIVAL52_OK eye_of_cthulhu late actual effect
+ARRIVAL52_OK deerclops real registered arrival entity
+ARRIVAL52_OK deerclops native insert
+ARRIVAL52_BEGIN id=deerclops response=BRACE total=42 entity=6930f257-378e-4346-a685-bb4520295e24 clock=2345
+ARRIVAL52_STATE id=deerclops mode=correct shift=true sprint=false water=false pitch=0.0 dist=12.0415945 prompt=1 success=0
+ARRIVAL52_STATE id=deerclops mode=wrong shift=false sprint=false water=false pitch=0.0 dist=8.944272 prompt=1 success=0
+ARRIVAL52_STATE id=deerclops mode=far shift=true sprint=false water=false pitch=0.0 dist=43.0 prompt=0 success=0
+ARRIVAL52_STATE id=deerclops mode=stronger shift=true sprint=false water=false pitch=0.0 dist=10.0 prompt=1 success=0
+ARRIVAL52_STATE id=deerclops mode=late shift=false sprint=false water=false pitch=0.0 dist=13.601471 prompt=1 success=0
+ARRIVAL52_CASE id=deerclops mode=correct prompt=1 success=1 first=2388 effect=0:152
+ARRIVAL52_OK deerclops correct original prompt gate
+ARRIVAL52_OK deerclops correct reward gate
+ARRIVAL52_OK deerclops correct actual effect
+ARRIVAL52_CASE id=deerclops mode=wrong prompt=1 success=0 first=-1 effect=none
+ARRIVAL52_OK deerclops wrong original prompt gate
+ARRIVAL52_OK deerclops wrong reward gate
+ARRIVAL52_OK deerclops wrong actual effect
+ARRIVAL52_CASE id=deerclops mode=far prompt=0 success=0 first=-1 effect=none
+ARRIVAL52_OK deerclops far original prompt gate
+ARRIVAL52_OK deerclops far reward gate
+ARRIVAL52_OK deerclops far actual effect
+ARRIVAL52_CASE id=deerclops mode=stronger prompt=1 success=0 first=-1 effect=1:360
+ARRIVAL52_OK deerclops stronger original prompt gate
+ARRIVAL52_OK deerclops stronger reward gate
+ARRIVAL52_OK deerclops stronger actual effect
+ARRIVAL52_CASE id=deerclops mode=late prompt=1 success=0 first=-1 effect=none
+ARRIVAL52_OK deerclops late original prompt gate
+ARRIVAL52_OK deerclops late reward gate
+ARRIVAL52_OK deerclops late actual effect
+ARRIVAL52_OK king_slime real registered arrival entity
+ARRIVAL52_OK king_slime native insert
+ARRIVAL52_BEGIN id=king_slime response=RUN total=30 entity=2b57be32-9875-4953-aaab-7c5adf7d52ec clock=2420
+ARRIVAL52_STATE id=king_slime mode=correct shift=false sprint=true water=false pitch=0.0 dist=12.0415945 prompt=1 success=0
+ARRIVAL52_STATE id=king_slime mode=wrong shift=false sprint=false water=false pitch=0.0 dist=8.944272 prompt=1 success=0
+ARRIVAL52_STATE id=king_slime mode=far shift=false sprint=true water=false pitch=0.0 dist=43.0 prompt=0 success=0
+ARRIVAL52_STATE id=king_slime mode=stronger shift=false sprint=true water=false pitch=0.0 dist=10.0 prompt=1 success=0
+ARRIVAL52_STATE id=king_slime mode=late shift=false sprint=false water=false pitch=0.0 dist=13.601471 prompt=1 success=0
+ARRIVAL52_CASE id=king_slime mode=correct prompt=1 success=1 first=2451 effect=0:152
+ARRIVAL52_OK king_slime correct original prompt gate
+ARRIVAL52_OK king_slime correct reward gate
+ARRIVAL52_OK king_slime correct actual effect
+ARRIVAL52_CASE id=king_slime mode=wrong prompt=1 success=0 first=-1 effect=none
+ARRIVAL52_OK king_slime wrong original prompt gate
+ARRIVAL52_OK king_slime wrong reward gate
+ARRIVAL52_OK king_slime wrong actual effect
+ARRIVAL52_CASE id=king_slime mode=far prompt=0 success=0 first=-1 effect=none
+ARRIVAL52_OK king_slime far original prompt gate
+ARRIVAL52_OK king_slime far reward gate
+ARRIVAL52_OK king_slime far actual effect
+ARRIVAL52_CASE id=king_slime mode=stronger prompt=1 success=0 first=-1 effect=1:372
+ARRIVAL52_OK king_slime stronger original prompt gate
+ARRIVAL52_OK king_slime stronger reward gate
+ARRIVAL52_OK king_slime stronger actual effect
+ARRIVAL52_CASE id=king_slime mode=late prompt=1 success=0 first=-1 effect=none
+ARRIVAL52_OK king_slime late original prompt gate
+ARRIVAL52_OK king_slime late reward gate
+ARRIVAL52_OK king_slime late actual effect
+ARRIVAL52_OK eater_of_worlds real registered arrival entity
+ARRIVAL52_OK eater_of_worlds native insert
+ARRIVAL52_BEGIN id=eater_of_worlds response=RUN total=38 entity=e6ed2687-93f0-4e9e-a297-38a17f813e69 clock=2483
+ARRIVAL52_STATE id=eater_of_worlds mode=correct shift=false sprint=true water=false pitch=0.0 dist=12.0415945 prompt=1 success=0
+ARRIVAL52_STATE id=eater_of_worlds mode=wrong shift=false sprint=false water=false pitch=0.0 dist=8.944272 prompt=1 success=0
+ARRIVAL52_STATE id=eater_of_worlds mode=far shift=false sprint=true water=false pitch=0.0 dist=43.0 prompt=0 success=0
+ARRIVAL52_STATE id=eater_of_worlds mode=stronger shift=false sprint=true water=false pitch=0.0 dist=10.0 prompt=1 success=0
+ARRIVAL52_STATE id=eater_of_worlds mode=late shift=false sprint=false water=false pitch=0.0 dist=13.601471 prompt=1 success=0
+ARRIVAL52_CASE id=eater_of_worlds mode=correct prompt=1 success=1 first=2522 effect=0:152
+ARRIVAL52_OK eater_of_worlds correct original prompt gate
+ARRIVAL52_OK eater_of_worlds correct reward gate
+ARRIVAL52_OK eater_of_worlds correct actual effect
+ARRIVAL52_CASE id=eater_of_worlds mode=wrong prompt=1 success=0 first=-1 effect=none
+ARRIVAL52_OK eater_of_worlds wrong original prompt gate
+ARRIVAL52_OK eater_of_worlds wrong reward gate
+ARRIVAL52_OK eater_of_worlds wrong actual effect
+ARRIVAL52_CASE id=eater_of_worlds mode=far prompt=0 success=0 first=-1 effect=none
+ARRIVAL52_OK eater_of_worlds far original prompt gate
+ARRIVAL52_OK eater_of_worlds far reward gate
+ARRIVAL52_OK eater_of_worlds far actual effect
+ARRIVAL52_CASE id=eater_of_worlds mode=stronger prompt=1 success=0 first=-1 effect=1:364
+ARRIVAL52_OK eater_of_worlds stronger original prompt gate
+ARRIVAL52_OK eater_of_worlds stronger reward gate
+ARRIVAL52_OK eater_of_worlds stronger actual effect
+ARRIVAL52_CASE id=eater_of_worlds mode=late prompt=1 success=0 first=-1 effect=none
+ARRIVAL52_OK eater_of_worlds late original prompt gate
+ARRIVAL52_OK eater_of_worlds late reward gate
+ARRIVAL52_OK eater_of_worlds late actual effect
+ARRIVAL52_OK brain_of_cthulhu real registered arrival entity
+ARRIVAL52_OK brain_of_cthulhu native insert
+ARRIVAL52_BEGIN id=brain_of_cthulhu response=AWAY total=36 entity=ed233dd2-4a1f-4ea5-b1b4-4a1f28d1d4bb clock=2554
+ARRIVAL52_STATE id=brain_of_cthulhu mode=correct shift=false sprint=false water=false pitch=-3.4217982 dist=12.0415945 prompt=1 success=0
+ARRIVAL52_STATE id=brain_of_cthulhu mode=wrong shift=false sprint=false water=false pitch=4.602298 dist=8.944272 prompt=1 success=0
+ARRIVAL52_STATE id=brain_of_cthulhu mode=far shift=false sprint=false water=false pitch=-0.95928156 dist=43.0 prompt=0 success=0
+ARRIVAL52_STATE id=brain_of_cthulhu mode=stronger shift=false sprint=false water=false pitch=-4.11819 dist=10.0 prompt=1 success=0
+ARRIVAL52_STATE id=brain_of_cthulhu mode=late shift=false sprint=false water=false pitch=3.03015 dist=13.601471 prompt=1 success=0
+ARRIVAL52_CASE id=brain_of_cthulhu mode=correct prompt=1 success=1 first=2591 effect=0:192
+ARRIVAL52_OK brain_of_cthulhu correct original prompt gate
+ARRIVAL52_OK brain_of_cthulhu correct reward gate
+ARRIVAL52_OK brain_of_cthulhu correct actual effect
+ARRIVAL52_CASE id=brain_of_cthulhu mode=wrong prompt=1 success=0 first=-1 effect=none
+ARRIVAL52_OK brain_of_cthulhu wrong original prompt gate
+ARRIVAL52_OK brain_of_cthulhu wrong reward gate
+ARRIVAL52_OK brain_of_cthulhu wrong actual effect
+ARRIVAL52_CASE id=brain_of_cthulhu mode=far prompt=0 success=0 first=-1 effect=none
+ARRIVAL52_OK brain_of_cthulhu far original prompt gate
+ARRIVAL52_OK brain_of_cthulhu far reward gate
+ARRIVAL52_OK brain_of_cthulhu far actual effect
+ARRIVAL52_CASE id=brain_of_cthulhu mode=stronger prompt=1 success=0 first=-1 effect=1:406
+ARRIVAL52_OK brain_of_cthulhu stronger original prompt gate
+ARRIVAL52_OK brain_of_cthulhu stronger reward gate
+ARRIVAL52_OK brain_of_cthulhu stronger actual effect
+ARRIVAL52_CASE id=brain_of_cthulhu mode=late prompt=1 success=0 first=-1 effect=none
+ARRIVAL52_OK brain_of_cthulhu late original prompt gate
+ARRIVAL52_OK brain_of_cthulhu late reward gate
+ARRIVAL52_OK brain_of_cthulhu late actual effect
+ARRIVAL52_OK the_destroyer real registered arrival entity
+ARRIVAL52_OK the_destroyer native insert
+ARRIVAL52_BEGIN id=the_destroyer response=BRACE total=40 entity=cee6a9f6-f4c1-4a95-bc51-b2ee3b380fb2 clock=2623
+ARRIVAL52_STATE id=the_destroyer mode=correct shift=true sprint=false water=false pitch=0.0 dist=12.274543 prompt=1 success=0
+ARRIVAL52_STATE id=the_destroyer mode=wrong shift=false sprint=false water=false pitch=0.0 dist=9.2555065 prompt=1 success=0
+ARRIVAL52_STATE id=the_destroyer mode=far shift=true sprint=false water=false pitch=0.0 dist=43.065815 prompt=0 success=0
+ARRIVAL52_STATE id=the_destroyer mode=stronger shift=true sprint=false water=false pitch=0.0 dist=10.279319 prompt=1 success=0
+ARRIVAL52_STATE id=the_destroyer mode=late shift=false sprint=false water=false pitch=0.0 dist=13.808128 prompt=1 success=0
+ARRIVAL52_CASE id=the_destroyer mode=correct prompt=1 success=1 first=2664 effect=0:232
+ARRIVAL52_OK the_destroyer correct original prompt gate
+ARRIVAL52_OK the_destroyer correct reward gate
+ARRIVAL52_OK the_destroyer correct actual effect
+ARRIVAL52_CASE id=the_destroyer mode=wrong prompt=1 success=0 first=-1 effect=none
+ARRIVAL52_OK the_destroyer wrong original prompt gate
+ARRIVAL52_OK the_destroyer wrong reward gate
+ARRIVAL52_OK the_destroyer wrong actual effect
+ARRIVAL52_CASE id=the_destroyer mode=far prompt=0 success=0 first=-1 effect=none
+ARRIVAL52_OK the_destroyer far original prompt gate
+ARRIVAL52_OK the_destroyer far reward gate
+ARRIVAL52_OK the_destroyer far actual effect
+ARRIVAL52_CASE id=the_destroyer mode=stronger prompt=1 success=0 first=-1 effect=1:442
+ARRIVAL52_OK the_destroyer stronger original prompt gate
+ARRIVAL52_OK the_destroyer stronger reward gate
+ARRIVAL52_OK the_destroyer stronger actual effect
+ARRIVAL52_CASE id=the_destroyer mode=late prompt=1 success=0 first=-1 effect=none
+ARRIVAL52_OK the_destroyer late original prompt gate
+ARRIVAL52_OK the_destroyer late reward gate
+ARRIVAL52_OK the_destroyer late actual effect
+ARRIVAL52_OK eidolon_wyrm real registered arrival entity
+ARRIVAL52_OK eidolon_wyrm native insert
+ARRIVAL52_BEGIN id=eidolon_wyrm response=DIVE total=40 entity=59782936-05f9-40c8-a832-d0f6424f3ed6 clock=2696
+ARRIVAL52_STATE id=eidolon_wyrm mode=correct shift=false sprint=false water=true pitch=0.0 dist=12.083046 prompt=1 success=0
+ARRIVAL52_STATE id=eidolon_wyrm mode=wrong shift=false sprint=false water=false pitch=0.0 dist=10.246951 prompt=1 success=0
+ARRIVAL52_STATE id=eidolon_wyrm mode=far shift=false sprint=false water=false pitch=0.0 dist=43.289722 prompt=0 success=0
+ARRIVAL52_STATE id=eidolon_wyrm mode=stronger shift=false sprint=false water=true pitch=0.0 dist=10.049875 prompt=1 success=0
+ARRIVAL52_STATE id=eidolon_wyrm mode=late shift=false sprint=false water=false pitch=0.0 dist=14.491377 prompt=1 success=0
+ARRIVAL52_CASE id=eidolon_wyrm mode=correct prompt=1 success=1 first=2737 effect=0:192
+ARRIVAL52_OK eidolon_wyrm correct original prompt gate
+ARRIVAL52_OK eidolon_wyrm correct reward gate
+ARRIVAL52_OK eidolon_wyrm correct actual effect
+ARRIVAL52_CASE id=eidolon_wyrm mode=wrong prompt=1 success=0 first=-1 effect=none
+ARRIVAL52_OK eidolon_wyrm wrong original prompt gate
+ARRIVAL52_OK eidolon_wyrm wrong reward gate
+ARRIVAL52_OK eidolon_wyrm wrong actual effect
+ARRIVAL52_CASE id=eidolon_wyrm mode=far prompt=0 success=0 first=-1 effect=none
+ARRIVAL52_OK eidolon_wyrm far original prompt gate
+ARRIVAL52_OK eidolon_wyrm far reward gate
+ARRIVAL52_OK eidolon_wyrm far actual effect
+ARRIVAL52_CASE id=eidolon_wyrm mode=stronger prompt=1 success=0 first=-1 effect=1:402
+ARRIVAL52_OK eidolon_wyrm stronger original prompt gate
+ARRIVAL52_OK eidolon_wyrm stronger reward gate
+ARRIVAL52_OK eidolon_wyrm stronger actual effect
+ARRIVAL52_CASE id=eidolon_wyrm mode=late prompt=1 success=0 first=-1 effect=none
+ARRIVAL52_OK eidolon_wyrm late original prompt gate
+ARRIVAL52_OK eidolon_wyrm late reward gate
+ARRIVAL52_OK eidolon_wyrm late actual effect
+ARRIVAL52_OK moon_lord real registered arrival entity
+ARRIVAL52_OK moon_lord native insert
+ARRIVAL52_BEGIN id=moon_lord response=UP total=52 entity=d192f9af-d456-40c3-ac22-6825e86e9dd2 clock=2769
+ARRIVAL52_STATE id=moon_lord mode=correct shift=false sprint=false water=false pitch=-60.0 dist=12.0415945 prompt=1 success=0
+ARRIVAL52_STATE id=moon_lord mode=wrong shift=false sprint=false water=false pitch=0.0 dist=8.944272 prompt=1 success=0
+ARRIVAL52_STATE id=moon_lord mode=far shift=false sprint=false water=false pitch=-60.0 dist=43.0 prompt=0 success=0
+ARRIVAL52_STATE id=moon_lord mode=stronger shift=false sprint=false water=false pitch=-60.0 dist=10.0 prompt=1 success=0
+ARRIVAL52_STATE id=moon_lord mode=late shift=false sprint=false water=false pitch=0.0 dist=13.601471 prompt=1 success=0
+ARRIVAL52_CASE id=moon_lord mode=correct prompt=1 success=1 first=2822 effect=0:132
+ARRIVAL52_OK moon_lord correct original prompt gate
+ARRIVAL52_OK moon_lord correct reward gate
+ARRIVAL52_OK moon_lord correct actual effect
+ARRIVAL52_CASE id=moon_lord mode=wrong prompt=1 success=0 first=-1 effect=none
+ARRIVAL52_OK moon_lord wrong original prompt gate
+ARRIVAL52_OK moon_lord wrong reward gate
+ARRIVAL52_OK moon_lord wrong actual effect
+ARRIVAL52_CASE id=moon_lord mode=far prompt=0 success=0 first=-1 effect=none
+ARRIVAL52_OK moon_lord far original prompt gate
+ARRIVAL52_OK moon_lord far reward gate
+ARRIVAL52_OK moon_lord far actual effect
+ARRIVAL52_CASE id=moon_lord mode=stronger prompt=1 success=0 first=-1 effect=1:330
+ARRIVAL52_OK moon_lord stronger original prompt gate
+ARRIVAL52_OK moon_lord stronger reward gate
+ARRIVAL52_OK moon_lord stronger actual effect
+ARRIVAL52_CASE id=moon_lord mode=late prompt=1 success=0 first=-1 effect=none
+ARRIVAL52_OK moon_lord late original prompt gate
+ARRIVAL52_OK moon_lord late reward gate
+ARRIVAL52_OK moon_lord late actual effect
+ARRIVAL52_PASS cases=10 checks=170
+[22:22:50] [Server thread/INFO] [minecraft/MinecraftServer]: Saving the game (this may take a moment!)
+[22:22:52] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (Arrival52Synthetic): All chunks are saved
+[22:22:52] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[22:22:52] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (far_rift): All chunks are saved
+[22:22:52] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[22:22:52] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+[22:22:52] [Server thread/INFO] [minecraft/MinecraftServer]: Saved the game
+[22:22:52] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping the server
+[22:22:52] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[22:22:52] [Server thread/INFO] [minecraft/MinecraftServer]: Saving players
+[22:22:52] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: AR520 lost connection: Server closed
+[22:22:52] [Server thread/INFO] [minecraft/MinecraftServer]: AR520 left the game
+[22:22:52] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: AR522 lost connection: Server closed
+[22:22:52] [Server thread/INFO] [minecraft/MinecraftServer]: AR522 left the game
+[22:22:52] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: AR524 lost connection: Server closed
+[22:22:52] [Server thread/INFO] [minecraft/MinecraftServer]: AR524 left the game
+[22:22:52] [Server thread/INFO] [minecraft/MinecraftServer]: Saving worlds
+[22:22:54] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Route271]'/minecraft:overworld
+[22:23:07] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Route271]'/minecraft:the_nether
+[22:23:07] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Route271]'/riftstrata:far_rift
+[22:23:07] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Route271]'/minecraft:the_end
+[22:23:07] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (Arrival52Synthetic): All chunks are saved
+[22:23:07] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[22:23:07] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (far_rift): All chunks are saved
+[22:23:07] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[22:23:07] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
