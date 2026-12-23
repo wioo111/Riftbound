@@ -311,14 +311,20 @@ public final class MoonLord extends Monster implements GeoEntity, dev.riftstrata
     @Override public void stopSeenByPlayer(ServerPlayer player) { super.stopSeenByPlayer(player); bar.removePlayer(player); }
     @Override public void die(DamageSource source) {
         if (deathHandled) return;
+        super.die(source);
+        // Forge may cancel LivingDeathEvent, even when the original blow was lethal.
+        // Vanilla only enters DYING after that event commits.
+        if (getPose() != net.minecraft.world.entity.Pose.DYING) return;
         deathHandled = true;
         begin(DEATH, 0);
         bar.setProgress(0);
-        if (level() instanceof ServerLevel world) for (UUID id : trueEyeIds) if (id != null && world.getEntity(id) instanceof MoonTrueEye eye) eye.discard();
-        super.die(source);
+        if (level() instanceof ServerLevel world)
+            for (UUID id : trueEyeIds)
+                if (id != null && world.getEntity(id) instanceof MoonTrueEye eye) eye.discard();
     }
     @Override public void addAdditionalSaveData(CompoundTag tag) {
         super.addAdditionalSaveData(tag);
+        if (deathHandled) tag.putBoolean("MoonDeathCommitted", true);
         for (int i = 0; i < 3; i++) {
             tag.putFloat("OrganHp" + i, organHp[i]);
             if (trueEyeIds[i] != null) tag.putUUID("TrueEye" + i, trueEyeIds[i]);
@@ -337,7 +343,11 @@ public final class MoonLord extends Monster implements GeoEntity, dev.riftstrata
         entityData.set(BROKEN, MoonAnatomy.broken(organHp));
         entityData.set(GRACE, broken() == MoonAnatomy.ALL ? Math.max(0, Math.min(MoonAnatomy.CORE_GRACE, tag.getInt("CoreGrace"))) : 0);
         nextAttack = Math.floorMod(tag.getInt("AttackOrder"), 4);
-        begin(RECOVERY, 0);
+        // Vanilla persists Health and DeathTime, neither proves that Forge accepted death.
+        // Legacy saves lack an explicit receipt; never reconstruct an irreversible latch from them.
+        deathHandled = isDeadOrDying() && tag.getBoolean("MoonDeathCommitted");
+        begin(deathHandled ? DEATH : RECOVERY, 0);
+        if (deathHandled) bar.setProgress(0);
         bar.setName(getDisplayName());
     }
     @Override public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
