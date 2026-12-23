@@ -1,0 +1,24 @@
+{
+  "hashes": {
+    "geo/corrosion_wing.geo.json": "18b9598fbc1c31ef517b4805bdd7c9b0f395ae141cb5acfa896420fd6599be20",
+    "animations/corrosion_wing.animation.json": "6ad1c857bd0358a0629018b3d9631d1e35e11a28f4e2c513768dea260db9f125",
+    "textures/entity/corrosion_wing.png": "875e90172f3f828994eb6a68113a066ff3b06a6d0bbc9919a3dd8f7a9df522c3",
+    "sounds/wild/corrosion_wing/membrane.ogg": "0236a9d1ddbf2fb72c322f7965608ae0d5d0b814e3f7c2f8799f886610dd41e9",
+    "sounds/wild/corrosion_wing/drip.ogg": "b564662fce59d1f8a13639e8b1c46c2ada6a5cca113a4dc374dd2a3458acb99d"
+  },
+  "bones": 13,
+  "cuboids": 27,
+  "clips": {
+    "fly": 12,
+    "warn_left": 12,
+    "dive_left": 8,
+    "warn_right": 12,
+    "dive_right": 8,
+    "recover": 18,
+    "hurt": 8,
+    "death": 20,
+    "perched": 48,
+    "unfold": 8
+  },
+  "audio_decoded": 2
+}

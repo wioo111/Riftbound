@@ -1,0 +1,56 @@
+{
+  "corrosion_wing.fly": {
+    "maximum_x_span_px": 36.26546798870401,
+    "maximum_local_y_px": 11.470235798849833,
+    "max_abs_z_px": 14.220113430142854
+  },
+  "corrosion_wing.warn_left": {
+    "maximum_x_span_px": 36.347364610753175,
+    "maximum_local_y_px": 16.191649749850214,
+    "max_abs_z_px": 14.275267167788439
+  },
+  "corrosion_wing.dive_left": {
+    "maximum_x_span_px": 34.01761786703557,
+    "maximum_local_y_px": 16.191649749850214,
+    "max_abs_z_px": 14.034677665969745
+  },
+  "corrosion_wing.warn_right": {
+    "maximum_x_span_px": 36.347364610753175,
+    "maximum_local_y_px": 16.404243118277734,
+    "max_abs_z_px": 14.275267167788439
+  },
+  "corrosion_wing.dive_right": {
+    "maximum_x_span_px": 34.01761786703557,
+    "maximum_local_y_px": 16.404243118277734,
+    "max_abs_z_px": 14.034677665969745
+  },
+  "corrosion_wing.recover": {
+    "maximum_x_span_px": 36.26093156998336,
+    "maximum_local_y_px": 13.265882227352527,
+    "max_abs_z_px": 14.202570373590774
+  },
+  "corrosion_wing.hurt": {
+    "maximum_x_span_px": 36.10931746787749,
+    "maximum_local_y_px": 15.794721845838755,
+    "max_abs_z_px": 14.113243059555561
+  },
+  "corrosion_wing.death": {
+    "maximum_x_span_px": 36.0,
+    "maximum_local_y_px": 16.04573110714903,
+    "max_abs_z_px": 15.652474156983441
+  },
+  "corrosion_wing.perched": {
+    "maximum_x_span_px": 11.728547423879487,
+    "maximum_local_y_px": 9.75,
+    "max_abs_z_px": 14.562548087996129,
+    "maximum_claw_top_px": [
+      9.6,
+      9.6
+    ]
+  },
+  "corrosion_wing.unfold": {
+    "maximum_x_span_px": 35.178070117530304,
+    "maximum_local_y_px": 19.575758611113653,
+    "max_abs_z_px": 15.059509015899785
+  }
+}

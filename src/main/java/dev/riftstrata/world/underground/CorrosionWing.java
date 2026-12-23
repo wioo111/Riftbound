@@ -30,10 +30,12 @@ import software.bernie.geckolib.util.GeckoLibUtil;
 /** A local cave flier. The warning locks one line; it never homes during a strike. */
 public final class CorrosionWing extends Monster implements GeoEntity {
     private static final ResourceLocation BIOME = new ResourceLocation(Riftstrata.ID, "corruption");
-    private static final int ORBIT=0, WARNING=1, DIVE=2, RECOVERY=3;
+    private static final int ORBIT=0, WARNING=1, DIVE=2, RECOVERY=3, APPROACH=4, PERCHED=5, UNFOLD=6;
     private static final int WINDUP_TICKS=12, DIVE_TICKS=8, RECOVERY_TICKS=18;
     private static final EntityDataAccessor<Integer> PHASE = SynchedEntityData.defineId(CorrosionWing.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Boolean> LEFT = SynchedEntityData.defineId(CorrosionWing.class, EntityDataSerializers.BOOLEAN);
+    private static final RawAnimation PERCH = RawAnimation.begin().thenLoop("corrosion_wing.perched");
+    private static final RawAnimation OPEN_WINGS = RawAnimation.begin().thenPlayAndHold("corrosion_wing.unfold");
     private static final RawAnimation FLY = RawAnimation.begin().thenLoop("corrosion_wing.fly");
     private static final RawAnimation WARN_LEFT = RawAnimation.begin().thenPlayAndHold("corrosion_wing.warn_left");
     private static final RawAnimation WARN_RIGHT = RawAnimation.begin().thenPlayAndHold("corrosion_wing.warn_right");
@@ -45,6 +47,8 @@ public final class CorrosionWing extends Monster implements GeoEntity {
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
     private Vec3 home, cruise, locked = Vec3.ZERO;
     private int remaining, cooldown=30, search, turn;
+    private int roostSearch=35;
+    private BlockPos roof;
     private boolean contacted;
 
     public CorrosionWing(EntityType<? extends CorrosionWing> type, Level level) {
@@ -110,6 +114,8 @@ public final class CorrosionWing extends Monster implements GeoEntity {
     }
 
     private void recover() {
+        roof=null;
+        roostSearch=60;
         remaining=RECOVERY_TICKS;
         cooldown=40;
         entityData.set(PHASE,RECOVERY);
@@ -145,6 +151,33 @@ public final class CorrosionWing extends Monster implements GeoEntity {
         if (cooldown>0) cooldown--;
         Player target=marked();
         switch (entityData.get(PHASE)) {
+            case APPROACH -> {
+                if(target!=null || roof==null || --remaining<=0 || !CorrosionRoost.support(this,roof) || (tickCount%8==0 && !CorrosionRoost.suitable(this,roof))) {
+                    roof=null;roostSearch=70;entityData.set(PHASE,ORBIT);break;
+                }
+                Vec3 wanted=CorrosionRoost.hanging(this,roof);
+                Vec3 offset=wanted.subtract(position());
+                if(offset.lengthSqr()<=.0004 && CorrosionRoost.suitable(this,roof)) {
+                    // Validate actual contact; no position snap or teleport.
+                    entityData.set(PHASE,PERCHED);remaining=0;
+                } else if(!moveChecked(RayFlight.limit(offset,.23))) {
+                    roof=null;roostSearch=70;entityData.set(PHASE,ORBIT);
+                }
+            }
+            case PERCHED -> {
+                if(roof==null || !CorrosionRoost.support(this,roof) || (tickCount%10==0 && !CorrosionRoost.suitable(this,roof))
+                       || position().distanceToSqr(CorrosionRoost.hanging(this,roof))>.0016 || target!=null) {
+                    roof=null;roostSearch=80;remaining=8;entityData.set(PHASE,UNFOLD);
+                    playSound(CorrosionWingSounds.MEMBRANE.get(),.63f,1f);
+                } else if(Math.floorMod(tickCount+getId(),70)==0) CorrosionRoost.drip(this);
+            }
+            case UNFOLD -> {
+                // Drop from ceiling via real collision-checked displacement.
+                // No damage, no new lock, no shortcut to DIVE.
+                if(!moveChecked(new Vec3(0,-.13,0)) || --remaining<=0){
+                    entityData.set(PHASE,ORBIT);search=0;
+                }
+            }
             case WARNING -> {
                 if (target==null || !hasLineOfSight(target)) recover();
                 else if (--remaining==0) {
@@ -184,6 +217,13 @@ public final class CorrosionWing extends Monster implements GeoEntity {
                         }
                     }
                 }
+                if(target==null && --roostSearch<=0){
+                    roostSearch=90+Math.floorMod(getId(),20);
+                    roof=CorrosionRoost.select(this,home);
+                    if(roof!=null){remaining=60;entityData.set(PHASE,APPROACH);return;}
+                }
+                if(Math.floorMod(tickCount+getId(),24)==0)
+                    playSound(CorrosionWingSounds.MEMBRANE.get(),.36f,.9f);
                 if (cruise==null || --search<=0) chooseCruise();
                 moveChecked(RayFlight.limit(cruise.subtract(position()).scale(.16),.30));
             }
@@ -198,6 +238,8 @@ public final class CorrosionWing extends Monster implements GeoEntity {
                 case WARNING -> entityData.get(LEFT) ? WARN_LEFT : WARN_RIGHT;
                 case DIVE -> entityData.get(LEFT) ? DIVE_LEFT : DIVE_RIGHT;
                 case RECOVERY -> RECOVER;
+                case PERCHED -> PERCH;
+                case UNFOLD -> OPEN_WINGS;
                 default -> FLY;
             })));
     }
