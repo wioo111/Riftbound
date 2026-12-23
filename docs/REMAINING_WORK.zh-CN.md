@@ -8,6 +8,8 @@
 
 ## 本轮已满足功能验收（等待远端确认关闭）
 
+- [#258](https://github.com/wioo111/Riftstrata/issues/258)：七武器五弹药剩余原版附魔、换手、穿透与音效功能实测；真实多箭旧重复触发8.1→修复6，普通首次仍8.1；深井原版铁砧节流III实测12→9；67项其余原生行为和46项破防/Boss及体节对照；真实两语正常与Shift共48屏，拉弓、弩装箭/烟花、发射、耐久；[原生闭环](world/evidence/0.19.1/wild-weapons-258-closure/receipt.json)与[实机补验](world/evidence/0.19.1/wild-weapons-258-native-gui/README.zh-CN.md)。苍白弓短文后继由#261最终包复验。未声明逐帧精确弦态或真人全程。
+
 - [#11](https://github.com/wioo111/Riftstrata/issues/11)：剩余普通铁装生存完整战在真实Forge服的隔离天然沼泽通过，20HP角色原版弓射21箭命中19次，击杀、唯一弹跳器掉落拾取与使用、再次消耗皇冠唤战均有证据。为隔离前两场原版僵尸干扰，第三场关闭额外自然刷怪；无战斗中传送、无Boss数值替换。未声称真人或开放混战。[真实三轮日志](world/evidence/0.19.1/boss-death-commit-closure/king-slime-stock/receipt.md)。
 
 - [#62](https://github.com/wioo111/Riftstrata/issues/62)：四群系原生FULL、独立气流、双玩家配对/破门回退、实际末影珍珠同维位移保留返回、固定UUID独立两进程冷读与空手返程同样真实通过，2枚碎片与配对保留。[原生证据](world/evidence/0.19.1/far-rift-62-final-native/README.zh-CN.md)。最终统一包仍做增量回归。
@@ -35,7 +37,7 @@
 
 - [#274](https://github.com/wioo111/Riftstrata/issues/274)：历史C9真实双玩家12600刻自然整夜、峰值6，睡眠跳夜、原版袭击让位及冷重载既有实证。当前真实客户端修复红月透明遮罩，前兆实音RMS1642.798，黎明后0，六阶段日志与同相位图像保留；[客户端补验](world/evidence/0.19.1/gui-supplement-20261223/README.zh-CN.md)。最终统一包回归仍保留。
 
-## 现有未完成验收 / 开发工单（39）
+## 现有未完成验收 / 开发工单（38）
 
 逐项以原正文为验收合同。此表是仍须继续完成的工作。原 #283 完成结项，#19–21 的未验收要求归并入 #36/#35/#33。
 
@@ -69,7 +71,6 @@
 | [#255](https://github.com/wioo111/Riftstrata/issues/255) | 荒野遗咒 B｜十种原创普通怪物 · 动作预警与反制 | 十种自然行为、和平卸载。 |
 | [#256](https://github.com/wioo111/Riftstrata/issues/256) | 荒野遗咒 C｜十二件副手遗物 · 可取舍的能力与代价 | 切手药水、GUI、旧档。 |
 | [#257](https://github.com/wioo111/Riftstrata/issues/257) | 荒野遗咒 D｜恶地荒野 · 十类小型建筑与聚落路线 | 十类结构组合、三个种子。 |
-| [#258](https://github.com/wioo111/Riftstrata/issues/258) | 荒野遗咒 E｜七件命名武器与五种投掷物 · 弱点与反制 | 逐件附魔、穿透、换手与原版对照。 |
 | [#259](https://github.com/wioo111/Riftstrata/issues/259) | 荒野遗咒 F｜环境叙事 · 从钟楼、矿镐声和遗留物读懂路线 | 十类真实线索夜间、静音、低粒子条件。 |
 | [#260](https://github.com/wioo111/Riftstrata/issues/260) | 荒野遗咒 G｜既有地牢融合 · 遗物去向、生态投放和生存收益 | 完整来源与三条路线。 |
 | [#261](https://github.com/wioo111/Riftstrata/issues/261) | 全模组中英文文案精修｜物品悬浮、工作台与配方书、战斗提示及荒野遗咒全量覆盖 | 全动态文案、21个实际场景。 |
