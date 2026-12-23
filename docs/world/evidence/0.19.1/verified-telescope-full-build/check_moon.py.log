@@ -1,0 +1,3 @@
+PASS Moon anatomy: 201 assertions, all six break orders and orphan grace
+PASS production Moon classes and exact resource bytes
+PASS 20 Moon resources: anatomy art/UVs, animation timing, loot, crafting, localization and regeneration

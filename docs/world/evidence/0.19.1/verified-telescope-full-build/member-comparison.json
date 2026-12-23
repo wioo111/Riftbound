@@ -1,0 +1,9 @@
+{
+  "new_sha": "7f941ac9f1a79910f5a7f04822ba8858ac601f226b0353c4cf74e17bd60aaa28",
+  "old_sha": "b8a8af496813d41cbafeb87b3e4330a74abb2bc1f49d2d9c9af87ffafbbedcbb",
+  "member_count": 2181,
+  "only_changed": [
+    "dev/riftstrata/world/wayfinding/Wayfinding.class"
+  ],
+  "mapped_sha": "bab2aaec6fd3f3434bc05f0a57fd5615a48b1e1b80dcb3be746fe46a5f585322"
+}
