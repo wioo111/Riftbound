@@ -1,0 +1,49 @@
+{
+  "true_eof": true,
+  "java_exit": 0,
+  "normal_save_four_dimensions": true,
+  "prod_sha256": "478aa3c0695637aab07b146824f2432bc8c9b3db0d3154571e263b29c93210dd",
+  "observer_sha256": "0bee645fcc38f7c10aa8779a7107d70300b6f01ccc9d124243e365c93b05d2fd",
+  "raw_sha256": "20a733690a1cca787c525ff70b7ce3c1ccb9c4f4813d31401730f3550dc8344a",
+  "seed": 12001,
+  "retained_actor": "79797900-0000-4000-8000-000000000079",
+  "prior_real_safe_endpoint": [
+    -264.5,
+    44.03,
+    -29.5
+  ],
+  "actual_final_pos": [
+    -228.5,
+    32.0,
+    -26.5
+  ],
+  "actual_final_health": 20.0,
+  "actual_final_powder": 7,
+  "dimension": "minecraft:the_nether",
+  "actual_accepted_moves": 294,
+  "observed_descent_packets": 48,
+  "42_waypoint_route": true,
+  "terrain_or_new_items_injected_during_return": false,
+  "original_29_player_placed_bridge_remains": true,
+  "original_netherrack_lip": [
+    -229,
+    31,
+    -27
+  ],
+  "closed_scheduler_no_active_or_owner": true,
+  "snapshot_next_cooldown": 12355,
+  "bounded_entity_scan_chunk_x": [
+    -21,
+    -11
+  ],
+  "bounded_entity_scan_chunk_z": [
+    -7,
+    3
+  ],
+  "wall_or_blaze_powder_on_ground_in_scope": false,
+  "typed_source_sha256": {
+    "playerdata/79797900-0000-4000-8000-000000000079.dat": "6bf8a25479a7d44643e855b03af9c9967f437cf2610b6d4f7c22fb8e19bf7180",
+    "DIM-1/data/wall_of_flesh.dat": "9d535c98844610b547e5171415ecfb9a66fd64febd4b3769610ac84ed556f7c5",
+    "level.dat": "646a5664884ffcc1103b6817f6e326c22f92f60773835633bb6a0ef1773e352b"
+  }
+}
