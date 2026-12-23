@@ -1,0 +1,9 @@
+{
+ "mode":"Forge 47.3 / Minecraft 1.20.1, controlled stone floor and synthetic Survival player. Naturally state-driven WEAVE and pup spawning, not natural Ray encounter entry.",
+ "production_sha256":"a0eb564ab5e5f2636f559e4c88e92bb7cf9761ab69c702d05767c543a42cf2e4",
+ "candidate_sha256":"d69457a50c8fa6ec9e196f16e4486ede215cbba450e33ac65f8f0406062fb7a5",
+ "private_observer_sha256":"ade4be3f2e688928f6b6b5878d98babc2b24d260ceb4537e873cf86fb0b1e56e",
+ "A":"Cancelled lethal pup damage opens parent live shield mask from 0 to 1; cancels adult lethal damage next and original owned pup is discarded even though adult survives.",
+ "B":"Cancelled lethal pup input keeps live mask 0; genuine second pup death makes it 1. Adult cancels first genuine lethal hit and preserves the exact next owned pup. The subsequent committed adult death clears pups, emits exactly one rift_fin native batch.",
+ "terminal":"Both private arms true four dimension saves, EOF, Java exit 0; expected A negative, B pass. No GUI, no authentication."
+}
