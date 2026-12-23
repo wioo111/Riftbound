@@ -1,0 +1,13 @@
+real Forge client pid 25
+shot ${QA_WORKSPACE}/qa-final-gui-prep/Run-Immersion020-FinalSmoke-PRIVATE/screenshots/starting.png
+shot ${QA_WORKSPACE}/qa-final-gui-prep/Run-Immersion020-FinalSmoke-PRIVATE/screenshots/window-first.png
+shot ${QA_WORKSPACE}/qa-final-gui-prep/Run-Immersion020-FinalSmoke-PRIVATE/screenshots/final-title.png
+shot ${QA_WORKSPACE}/qa-final-gui-prep/Run-Immersion020-FinalSmoke-PRIVATE/screenshots/final-old-list.png
+shot ${QA_WORKSPACE}/qa-final-gui-prep/Run-Immersion020-FinalSmoke-PRIVATE/screenshots/final-old-warning.png
+shot ${QA_WORKSPACE}/qa-final-gui-prep/Run-Immersion020-FinalSmoke-PRIVATE/screenshots/final-old-warning-ready.png
+shot ${QA_WORKSPACE}/qa-final-gui-prep/Run-Immersion020-FinalSmoke-PRIVATE/screenshots/final-old-load-progress.png
+shot ${QA_WORKSPACE}/qa-final-gui-prep/Run-Immersion020-FinalSmoke-PRIVATE/screenshots/final-old-loaded-real.png
+shot ${QA_WORKSPACE}/qa-final-gui-prep/Run-Immersion020-FinalSmoke-PRIVATE/screenshots/final-old-pause.png
+shot ${QA_WORKSPACE}/qa-final-gui-prep/Run-Immersion020-FinalSmoke-PRIVATE/screenshots/final-old-saved-title.png
+java exit 0
+isolated Xorg/test client terminated

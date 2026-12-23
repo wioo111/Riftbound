@@ -1,0 +1,5 @@
+# Exact eighth final graphical smoke
+
+Single actual production JAR a2dec407cf5814a4e160afc833d331888b7ca33ca8be3eff2210774880e9aa7c. On a clean isolated Forge 1.20.1 / 47.3.0 client, copied the previously verified old synthetic 0.19.1 donor (25-file original manifest 4ac2f0b01a8c79fc06d1c90a6e00d99ad6155aad57009da006574f348ba03d50). Real original player login (4.25,81,-2.5), native render of old aquatic scene, no added mods, no game commands, normal four dimension save and exit to title, actual Java exit0 / isolated Xorg ended. Original donor hash unchanged; retained final clone manifest 51841ff9887ff6b47f0153cca86dfa11fdf51b64198e935e2ac4726caee353d8 and screenshots/raw. Reclaimed only the created private clone and duplicate JAR. This is exact graphical smoke and not the complete 35-species test (which has its separate historical candidate evidence). No claim about user personal worlds or unassisted discovery.
+
+Actual original and archived digests in the manifest; text absolute temporary workspace path redacted, screenshots unchanged.

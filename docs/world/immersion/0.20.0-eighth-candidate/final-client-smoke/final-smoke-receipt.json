@@ -1,0 +1,165 @@
+{
+  "candidate": "a2dec407cf5814a4e160afc833d331888b7ca33ca8be3eff2210774880e9aa7c",
+  "source_jar": "${QA_WORKSPACE}/immersion-spec-20261224/qa-fc9acca0/PRIVATE-IMMERSION-fc9acca0-complete.jar",
+  "original_donor_hash": "4ac2f0b01a8c79fc06d1c90a6e00d99ad6155aad57009da006574f348ba03d50",
+  "world": "Immersion35VisualQA",
+  "final_clone_manifest_sha_excluding_lock": "51841ff9887ff6b47f0153cca86dfa11fdf51b64198e935e2ac4726caee353d8",
+  "final_clone_members": {
+    "session.lock": {
+      "sha256": "51643361c79ecaef25a8de802de24f570ba25d9c2df1d22d94fade11b4f466cc",
+      "bytes": 3
+    },
+    "icon.png": {
+      "sha256": "a17c9e81cdd684d115a97e6ec858a3e49812e48bb6c0412dfd75238f754cae44",
+      "bytes": 4349
+    },
+    "level.dat": {
+      "sha256": "5c494b21b40de5e7088a55e260afff66afddd42831fd1d2b1b48ed1605a59b06",
+      "bytes": 43261
+    },
+    "level.dat_old": {
+      "sha256": "80fb7f7cfd1f5568187b0a420a7119d2f5df676efe60cefabf84b75116d0ac95",
+      "bytes": 43260
+    },
+    "entities/r.0.-1.mca": {
+      "sha256": "f4e8131d56cae22874a498fe97b77d9ed0985dc61a7775c00053665aac973fc9",
+      "bytes": 24576
+    },
+    "entities/r.-1.0.mca": {
+      "sha256": "ebe7ece97a4e11e900cbc3f0fb8b66539ec522a3aa460ffaf9f6638306ce3155",
+      "bytes": 28672
+    },
+    "entities/r.0.0.mca": {
+      "sha256": "b233607a0cc59646b4512f40d23c402d4277ad866da08168f0e29fd69b9343c9",
+      "bytes": 16384
+    },
+    "entities/r.-1.-1.mca": {
+      "sha256": "e4bb252c336fe9d2499942f882413dd658425fb514973a928e20202725784acf",
+      "bytes": 24576
+    },
+    "data/raids.dat": {
+      "sha256": "c828e9d75328351656df4f3d74780fce5f6a58c223ed8b57d0383459a4615303",
+      "bytes": 90
+    },
+    "data/capabilities.dat": {
+      "sha256": "9dad459b3f201df11aafab8f80ff8b27efcbd7332062fdccb74a9dc734c16b92",
+      "bytes": 48
+    },
+    "data/riftstrata_blood_night.dat": {
+      "sha256": "44435d5fa5dab3f9e4e50c5f1d93e762e0a25620d09588561673411a02077a07",
+      "bytes": 88
+    },
+    "playerdata/64646400-0000-4000-8000-000000000064.dat_old": {
+      "sha256": "083561112df767877d95fbf3973631c5e1b46d0afdbc46cb3406d87b6479a8c1",
+      "bytes": 968
+    },
+    "playerdata/64646400-0000-4000-8000-000000000064.dat": {
+      "sha256": "9cf2f5d27d91d7d069a0c8fe314454ed214081cdd3cd195f9183d4200165101d",
+      "bytes": 967
+    },
+    "region/r.0.-1.mca": {
+      "sha256": "d0cd71062fc56207fb83aa698370546eb8c24b7f5ac18015ceecb370d5ea4085",
+      "bytes": 2084864
+    },
+    "region/r.-1.0.mca": {
+      "sha256": "0a88c619fc1e68067f3d644fa6ec8462b777a70742e84be59806d4b6e95e3965",
+      "bytes": 2084864
+    },
+    "region/r.0.0.mca": {
+      "sha256": "1b34b2748fcf94aca20d3dbe9f1f7d8fdfdfd9403893b3f1a638c5f03cbb7913",
+      "bytes": 2179072
+    },
+    "region/r.-1.-1.mca": {
+      "sha256": "414ca58133cdb42f58df59490c99b460d02e20dfa50c277cc63ce9566e99c1ae",
+      "bytes": 1994752
+    },
+    "poi/r.0.-1.mca": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "poi/r.-1.0.mca": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "poi/r.0.0.mca": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "poi/r.-1.-1.mca": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "advancements/64646400-0000-4000-8000-000000000064.json": {
+      "sha256": "3d9cb0a3f1d253745076363ea32cc3cf29630428e2bd360bae683e8df57b619a",
+      "bytes": 1630
+    },
+    "serverconfig/forge-server.toml": {
+      "sha256": "03c9b7a3a401c3103f6ab046293e1c95c532cb435fd7b18e86acf3861a8e2b96",
+      "bytes": 1491
+    },
+    "stats/64646400-0000-4000-8000-000000000064.json": {
+      "sha256": "4c567e76627b4e1dc1d3e5e4f247bd958e3da6f7f267b1b436ee7418006b1569",
+      "bytes": 248
+    },
+    "DIM1/data/raids_end.dat": {
+      "sha256": "c828e9d75328351656df4f3d74780fce5f6a58c223ed8b57d0383459a4615303",
+      "bytes": 90
+    },
+    "DIM1/data/capabilities.dat": {
+      "sha256": "9dad459b3f201df11aafab8f80ff8b27efcbd7332062fdccb74a9dc734c16b92",
+      "bytes": 48
+    },
+    "DIM-1/data/raids.dat": {
+      "sha256": "c828e9d75328351656df4f3d74780fce5f6a58c223ed8b57d0383459a4615303",
+      "bytes": 90
+    },
+    "DIM-1/data/capabilities.dat": {
+      "sha256": "9dad459b3f201df11aafab8f80ff8b27efcbd7332062fdccb74a9dc734c16b92",
+      "bytes": 48
+    },
+    "dimensions/riftstrata/far_rift/data/raids.dat": {
+      "sha256": "c828e9d75328351656df4f3d74780fce5f6a58c223ed8b57d0383459a4615303",
+      "bytes": 90
+    },
+    "dimensions/riftstrata/far_rift/data/capabilities.dat": {
+      "sha256": "9dad459b3f201df11aafab8f80ff8b27efcbd7332062fdccb74a9dc734c16b92",
+      "bytes": 48
+    }
+  },
+  "final_clone_bytes": 8534577,
+  "session_lock_native_acquired_released": true,
+  "same_actor_initial_position": [
+    4.25,
+    81,
+    -2.5
+  ],
+  "actual_gui_join": true,
+  "four_dimensions_saved": true,
+  "actual_java_exit0": true,
+  "screenshot_sha256": {
+    "screenshots/final-old-saved-title.png": "ff2d2d24fb4dbe13abd3f2e110e89e6e5ccf65cd44637b0ac33773c37559a28e",
+    "screenshots/final-old-load-progress.png": "3d09d46b344601ebab090adb1d1400696c10d74128e45c873fbf08e59dfcf64f",
+    "screenshots/final-old-warning-ready.png": "b28061cee8d0326c96afc7625dba477c0eaaa68411e04a619038c48ace76a81e",
+    "screenshots/final-old-pause.png": "6966aba6155357963544fc4641f4cf6d86bc34a9743e19ad71796c95314bd4f7",
+    "screenshots/starting.png": "5cf9f17946604597012f4742c5354f20df56e0d94de7ff50c84ced7e7b1da67c",
+    "screenshots/final-title.png": "0e698bf5b8f4c340a0b70c2f2483e85d9611846ccc8cccbafe830280672a4fc1",
+    "screenshots/final-old-warning.png": "69f80ea6c93ec81b2e59a639d16e4c40baf60be10bb6bd7c77cebb07cacc8625",
+    "screenshots/final-old-loaded-real.png": "938a462b8735746236bce486b48411b8f9e29ad547d846fd00883684a3feba3b",
+    "screenshots/window-first.png": "bbd507168f0bd77fbbcab3dc5f5d629c336b46fe15a2bb3f1c7a22f59c8dcb3c",
+    "screenshots/final-old-list.png": "ddf9404694b75df8c9903a2df9870862885475849a7033261847236adcd620ff"
+  },
+  "raw_sha256": {
+    "client-console.log": "a4ea209074b35e953ca8eb29a52098ba5e99fdbf4769779fa901952a2038ea6b",
+    "driver-session.log": "48f66d8420735e50a8681db06c92333d826aa5cf81775913feb0cff05dd1ec04",
+    "inputs-receipt.json": "1925a4664bbe271d9baa0c534fbc52857e4e0e4b6fa86e7a6fdb54af736e2bf2"
+  },
+  "disk_before_bytes": 205737984,
+  "scope": "old synthetic 0.19.1 clone one actual graphical eight exact candidate smoke; no natural ecology, new world, repeat 35 or personal save",
+  "reclaimed_logical_bytes": 17641729,
+  "reclaimed_only": [
+    "${QA_WORKSPACE}/qa-final-gui-prep/Run-Immersion020-FinalSmoke-PRIVATE/instance/saves/Immersion35VisualQA",
+    "${QA_WORKSPACE}/qa-final-gui-prep/Run-Immersion020-FinalSmoke-PRIVATE/instance/mods/riftstrata-0.20.0-candidate-complete.jar"
+  ],
+  "disk_after_bytes": 223522816,
+  "original_donor_hash_after_reclaim": "4ac2f0b01a8c79fc06d1c90a6e00d99ad6155aad57009da006574f348ba03d50"
+}
