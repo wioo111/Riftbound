@@ -30,13 +30,20 @@ public final class SoundMemory implements GameEventListener {
     private final Mob owner;
     private final PositionSource source;
     private final Category[] accepts;
+    private final boolean rejectQuietSteps;
     private Cue latest;
     private Cue previousImpact;
 
     public SoundMemory(Mob owner, Category... accepts) {
+        this(owner,false,accepts);
+    }
+
+    /** Opt-in for observers that must hear an ordinary step at emission time. */
+    public SoundMemory(Mob owner, boolean rejectQuietSteps, Category... accepts) {
         this.owner = owner;
         this.source = new EntityPositionSource(owner, 0);
         this.accepts = accepts.clone();
+        this.rejectQuietSteps = rejectQuietSteps;
     }
 
     public @Nullable Cue current(long now) {
@@ -56,7 +63,9 @@ public final class SoundMemory implements GameEventListener {
         double radius;
         if (event == GameEvent.STEP && emitter instanceof Player player) {
             category = Category.STEP;
-            radius = quietMovement(player) ? 2.0 : player.isSprinting() ? 9 : 4.5;
+            boolean quiet=quietMovement(player);
+            if(rejectQuietSteps && quiet)return false;
+            radius = quiet ? 2.0 : player.isSprinting() ? 9 : 4.5;
         } else if (event == GameEvent.PROJECTILE_LAND || event == LocalSound.LURE.get()) {
             category = Category.IMPACT;
             radius = event == GameEvent.PROJECTILE_LAND ? 11 : 16;

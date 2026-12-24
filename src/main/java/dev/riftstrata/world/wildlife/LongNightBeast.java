@@ -199,6 +199,26 @@ abstract class LongNightBeast extends WildMonster {
         private static final net.minecraft.network.syncher.EntityDataAccessor<Byte> TREE_FACE =
                 net.minecraft.network.syncher.SynchedEntityData.defineId(Wendigo.class,net.minecraft.network.syncher.EntityDataSerializers.BYTE);
         private long traceUntil;
+        private Vec3 completedEnd;
+        private double completedHorizontalSq;
+        private int completedTick=Integer.MIN_VALUE;
+        private boolean completedGroundedNav;
+        @Override public void tick(){
+            if(level().isClientSide){super.tick();return;}
+            Vec3 before=position();
+            boolean groundedBefore=onGround()&&hurtTime==0, navBefore=!getNavigation().isDone();
+            super.tick();
+            completedEnd=position();
+            completedHorizontalSq=completedEnd.subtract(before).horizontalDistanceSqr();
+            completedTick=tickCount;
+            completedGroundedNav=groundedBefore&&onGround()&&hurtTime==0&&(navBefore||!getNavigation().isDone())
+                    &&Math.abs(completedEnd.y-before.y)<=1.25;
+        }
+        boolean walkedLastTick(){
+            return completedEnd!=null&&completedTick==tickCount-1&&completedGroundedNav&&onGround()
+                    &&!preparing()&&!isPassenger()&&hurtTime==0&&completedHorizontalSq>=.0025&&completedHorizontalSq<=1
+                    &&position().distanceToSqr(completedEnd)<=1e-6;
+        }
         @Override protected void defineSynchedData(){super.defineSynchedData();entityData.define(TREE,java.util.Optional.empty());entityData.define(BONES,java.util.Optional.empty());entityData.define(TREE_FACE,(byte)0);}
         java.util.Optional<BlockPos> treeTrace(){return entityData.get(TREE);}
         java.util.Optional<BlockPos> boneTrace(){return entityData.get(BONES);}
@@ -344,7 +364,8 @@ abstract class LongNightBeast extends WildMonster {
             IDLE=loop("idle"), WALK=loop("walk"), LEFT_IDLE=loop("idle_left"), LEFT_WALK=loop("walk_left"), LURE_POSE=loop("lure"),
             OPEN_IDLE=loop("exposed_idle"), CRAWL=loop("crawl"),
             DEATH_OPEN=software.bernie.geckolib.core.animation.RawAnimation.begin().thenPlayAndHold("death_exposed");
-        private final SoundMemory footfalls=new SoundMemory(this,SoundMemory.Category.STEP,SoundMemory.Category.ACTION);
+        // Door/animal samples are owned by MimicEcho; unrelated ACTION must not replace a real STEP.
+        private final SoundMemory footfalls=new SoundMemory(this,true,SoundMemory.Category.STEP);
         private final net.minecraft.world.level.gameevent.DynamicGameEventListener<SoundMemory> ears =
             new net.minecraft.world.level.gameevent.DynamicGameEventListener<>(footfalls);
         private MimicEcho.Voice heard, opening;
@@ -355,6 +376,9 @@ abstract class LongNightBeast extends WildMonster {
         private java.util.UUID witness;
         private float lockedYaw;
         private int stationary, priorMoving;
+        // A true accepted player STEP must accompany the observed walk/stop.
+        // Transient only: no additional listener, persistence or timing system.
+        private long witnessStepAt=Long.MIN_VALUE, motionAfter;
         private boolean extraStep, sheepReply;
 
         Mimic(EntityType<? extends Monster> type,Level level){super(type,level);}
@@ -394,6 +418,23 @@ abstract class LongNightBeast extends WildMonster {
             return p!=null && validPlayer(p) && p.level()==level() && p.onGround()
                 && distanceToSqr(p)<=range*range && hasLineOfSight(p);
         }
+        private boolean quietWitness(Player p){
+            return p.isCrouching() || dev.riftstrata.world.relics.WildRelics.movementNoiseMultiplier(p)<1;
+        }
+        private boolean realWitnessStep(@javax.annotation.Nullable SoundMemory.Cue step, Player p){
+            return step!=null && step.category()==SoundMemory.Category.STEP && p.getUUID().equals(step.emitter());
+        }
+        private void resetObservedMotion(Player p,long now){
+            lastFoot=p.position();
+            moved=0; priorMoving=stationary=0;
+            witnessStepAt=Long.MIN_VALUE;
+            // Do not reuse a STEP accepted before quiet movement or a jump.
+            motionAfter=now+1;
+        }
+        private boolean recentWitnessStep(long now,int ticks){
+            return witnessStepAt!=Long.MIN_VALUE && witnessStepAt>=motionAfter
+                    && now>=witnessStepAt && now-witnessStepAt<=ticks;
+        }
         boolean hasMimicWitness(java.util.UUID player){return form()!=MASK && player.equals(witness);}
         boolean hearMimicSource(MimicEcho.Voice sample,int id,Vec3 at){
             if (form()!=MASK || isNoAi() || !isAlive()) return false;
@@ -414,6 +455,7 @@ abstract class LongNightBeast extends WildMonster {
         }
         private void abort(long now,int cooloff){
             witness=null; lastFoot=null; heard=null; opening=null;
+            witnessStepAt=Long.MIN_VALUE; motionAfter=now+1;
             muteUntil=now+cooloff;
             setTarget(null);
             form(MASK,now);
@@ -429,7 +471,9 @@ abstract class LongNightBeast extends WildMonster {
                 Player p=level().getNearestPlayer(this,12);
                 if (!validWitness(p,12) || p.distanceToSqr(this)<2.0) return;
                 var step=footfalls.current(now);
-                boolean trueFoot=step!=null && step.category()==SoundMemory.Category.STEP && p.getUUID().equals(step.emitter());
+                boolean quiet=quietWitness(p);
+                if(quiet)motionAfter=now+1;
+                boolean trueFoot=realWitnessStep(step,p) && !quiet && step.time()>=motionAfter;
                 // Only MimicEcho can record a door: its real vanilla open/close
                 // sound is checked against the loaded door at emission. Generic ACTION
                 // also covers impacts, anvil, broken blocks and containers, not door identity.
@@ -441,6 +485,10 @@ abstract class LongNightBeast extends WildMonster {
                 lockedYaw=net.minecraft.util.Mth.wrapDegrees((float)Math.toDegrees(
                     Math.atan2(p.getZ()-getZ(),p.getX()-getX()))+90f);
                 lastFoot=p.position(); moved=0; stationary=priorMoving=0;
+                // The initial sound is a distinct lure. Only a fresh STEP
+                // observed after entering LURE can qualify the later extra step.
+                motionAfter=now+1;
+                witnessStepAt=Long.MIN_VALUE;
                 extraStep=sheepReply=false;
                 setTarget(null);
                 form(LURE,now);
@@ -458,18 +506,30 @@ abstract class LongNightBeast extends WildMonster {
                     }
                     return;
                 }
-                if (age>=3 && age%2==0) {
-                    moved=p.position().subtract(lastFoot).horizontalDistanceSqr();
-                    lastFoot=p.position();
-                    if(moved>.011) {priorMoving=Math.min(12,priorMoving+1); stationary=0;}
-                    else if (moved<.0025) stationary++;
-                    else stationary=0;
+                boolean quiet=quietWitness(p);
+                if(quiet)resetObservedMotion(p,now);
+                else {
+                    if(age>=3 && age%2==0) {
+                        moved=p.position().subtract(lastFoot).horizontalDistanceSqr();
+                        lastFoot=p.position();
+                        // A discontinuity is not an ordinary observed two-tick walk.
+                        if(moved>2.25)resetObservedMotion(p,now);
+                        else if(moved>.011) {priorMoving=Math.min(12,priorMoving+1); stationary=0;}
+                        else if(moved<.0025) stationary++;
+                        else stationary=0;
+                    }
+                    var step=footfalls.current(now);
+                    if(realWitnessStep(step,p) && step.time()>=motionAfter && step.time()<=now
+                            && step.time()>witnessStepAt && now-step.time()<=20)
+                        witnessStepAt=step.time();
                 }
-                if(!extraStep && priorMoving>=2 && stationary>=2 && age>=8){
+                if(!quiet && !extraStep && priorMoving>=2 && stationary>=2 && age>=8
+                        && recentWitnessStep(now,20)){
                     extraStep=true;
                     voice(MimicEcho.Voice.STEP.key,.67f);
                 }
-                if (extraStep && !sheepReply && stationary>=5 && opening==MimicEcho.Voice.SHEEP) {
+                if (!quiet && extraStep && !sheepReply && stationary>=5 && opening==MimicEcho.Voice.SHEEP
+                        && recentWitnessStep(now,30)) {
                     sheepReply=true;
                     voice(MimicEcho.Voice.SHEEP.key,.64f);
                 }
