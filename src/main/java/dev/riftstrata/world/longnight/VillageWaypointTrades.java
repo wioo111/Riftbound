@@ -37,6 +37,7 @@ public final class VillageWaypointTrades {
     // Six N1 jobs may each use 121 loaded checks plus 26 placement steps.
     // Retain a refused job long enough to outlast the real shared work budget.
     private static final int WARM_RETRY_WINDOW = 2400;
+    private static final int MAX_CLOSE_LEADS = 64, OPEN_WINDOW = 2, CLOSE_WINDOW = 12000;
     private static final int MAX_WATCHES = 12, WATCH_TICKS = 1200, RETRY_INTERVAL = 100;
     private static final Map<ServerLevel, WarmQueue> WARM = new WeakHashMap<>();
 
@@ -61,10 +62,14 @@ public final class VillageWaypointTrades {
             this.next = now; this.delayedCheck = now + RETRY_INTERVAL; this.until = now + WATCH_TICKS;
         }
     }
+    // A container ID, not a Menu object: do not keep a player or level alive in WARM.
+    private record TradeLead(UUID merchant, BlockPos origin, long clicked, long expires, boolean area,
+                             boolean crystalQuestion, int menuId) {}
     private static final class WarmQueue {
         final LinkedHashMap<Long, WarmJob> pending = new LinkedHashMap<>();
         final LinkedHashMap<Long, Recent> cooldown = new LinkedHashMap<>();
         final LinkedHashMap<Long, PurchaseWatch> visits = new LinkedHashMap<>();
+        final LinkedHashMap<UUID, TradeLead> closeLeads = new LinkedHashMap<>();
     }
     private VillageWaypointTrades() {}
 
@@ -148,7 +153,14 @@ public final class VillageWaypointTrades {
         if (event.phase != TickEvent.Phase.END || !(event.level instanceof ServerLevel level)
             || Math.floorMod(level.getGameTime(), WARM_EVERY) != 0) return;
         WarmQueue queue = WARM.get(level);
-        if (queue == null || retryActiveVisit(level, queue) || queue.pending.isEmpty()) return;
+        if (queue == null) return;
+        long leadNow=level.getGameTime();
+        queue.closeLeads.entrySet().removeIf(e -> {
+            var player=level.getPlayerByUUID(e.getKey()); var lead=e.getValue();
+            return player==null || !player.isAlive() || leadNow>lead.expires()
+                    || lead.menuId()<0 && leadNow-lead.clicked()>OPEN_WINDOW;
+        });
+        if (retryActiveVisit(level, queue) || queue.pending.isEmpty()) return;
         var take = queue.pending.entrySet().iterator();
         var item = take.next();
         long region = item.getKey();
@@ -201,6 +213,7 @@ public final class VillageWaypointTrades {
                 && event.getEntity() instanceof net.minecraft.server.level.ServerPlayer player
                 && !(player instanceof net.minecraftforge.common.util.FakePlayer)
                 && player.isShiftKeyDown() && player.getMainHandItem().isEmpty()) {
+            clearLead(level,player.getUUID());
             player.displayClientMessage(VillageWayfinding.areaLead(level,origin,CRYSTAL),true);
             Wayfinding.follow(player,CRYSTAL);
             event.setCanceled(true);
@@ -250,6 +263,7 @@ public final class VillageWaypointTrades {
         if (player == null || !needsCrystalQuestion(player,level,origin)) return;
         player.getPersistentData().putLong(NEXT_FREE_LEAD,level.getGameTime()+100);
         player.displayClientMessage(net.minecraft.network.chat.Component.translatable("riftstrata.wayfinding.ask_crystal"),true);
+        rememberLead(event,level,player,origin,false,true);
         // A hint only. No offer changes, no tracking, and the normal merchant interaction continues.
     }
 
@@ -284,7 +298,65 @@ public final class VillageWaypointTrades {
         if (crystalQuestion && needsCrystalQuestion(player,level,origin))
             notice.append(" · ").append(net.minecraft.network.chat.Component.translatable("riftstrata.wayfinding.ask_crystal"));
         player.displayClientMessage(notice,true);
+        rememberLead(event,level,player,origin,true,crystalQuestion);
         Wayfinding.follow(player, VillageWayfinding.CORRUPTION);
+    }
+
+    private static void rememberLead(PlayerInteractEvent.EntityInteract event, ServerLevel level,
+                                    net.minecraft.server.level.ServerPlayer player, BlockPos origin,
+                                    boolean area, boolean crystalQuestion) {
+        if (player instanceof net.minecraftforge.common.util.FakePlayer || !(event.getTarget() instanceof AbstractVillager merchant)) return;
+        var queue=WARM.computeIfAbsent(level,ignored->new WarmQueue());
+        if(queue.closeLeads.size()>=MAX_CLOSE_LEADS && !queue.closeLeads.containsKey(player.getUUID()))return;
+        long now=level.getGameTime();
+        queue.closeLeads.put(player.getUUID(),new TradeLead(merchant.getUUID(),origin.immutable(),now,now+CLOSE_WINDOW,area,crystalQuestion,-1));
+    }
+
+    private static void clearLead(ServerLevel level,UUID visitor){
+        var queue=WARM.get(level);if(queue!=null)queue.closeLeads.remove(visitor);
+    }
+
+    @SubscribeEvent public static void tradeOpened(net.minecraftforge.event.entity.player.PlayerContainerEvent.Open event){
+        if(!(event.getEntity() instanceof net.minecraft.server.level.ServerPlayer player))return;
+        var level=player.serverLevel();var queue=WARM.get(level);if(queue==null)return;
+        var lead=queue.closeLeads.get(player.getUUID());if(lead==null)return;
+        if(lead.menuId()>=0 || level.getGameTime()-lead.clicked()>OPEN_WINDOW
+                || !(event.getContainer() instanceof net.minecraft.world.inventory.MerchantMenu menu)
+                || !(level.getEntity(lead.merchant()) instanceof AbstractVillager merchant)
+                || !merchant.isAlive() || merchant.getTradingPlayer()!=player){clearLead(level,player.getUUID());return;}
+        queue.closeLeads.put(player.getUUID(),new TradeLead(lead.merchant(),lead.origin(),lead.clicked(),lead.expires(),lead.area(),lead.crystalQuestion(),menu.containerId));
+    }
+
+    @SubscribeEvent public static void tradeClosed(net.minecraftforge.event.entity.player.PlayerContainerEvent.Close event){
+        if(!(event.getEntity() instanceof net.minecraft.server.level.ServerPlayer player))return;
+        var level=player.serverLevel();var queue=WARM.get(level);if(queue==null)return;
+        var lead=queue.closeLeads.get(player.getUUID());
+        if(lead==null || lead.menuId()<0 || !(event.getContainer() instanceof net.minecraft.world.inventory.MerchantMenu menu)
+                || lead.menuId()!=menu.containerId || player.containerMenu!=menu)return;
+        clearLead(level,player.getUUID()); // exactly once, even if following preconditions fail
+        if(!player.isAlive()||player.isSpectator()||player.connection==null||!player.connection.isAcceptingMessages()
+                ||level.getGameTime()>lead.expires()
+                || !level.hasChunkAt(lead.origin()) || player.distanceToSqr(net.minecraft.world.phys.Vec3.atCenterOf(lead.origin()))>16*16
+                || !(level.getEntity(lead.merchant()) instanceof AbstractVillager merchant) || !merchant.isAlive())return;
+        net.minecraft.network.chat.MutableComponent notice=null;
+        if(lead.area())notice=VillageWayfinding.areaLead(level,lead.origin(),VillageWayfinding.CORRUPTION);
+        if(lead.crystalQuestion() && needsCrystalQuestion(player,level,lead.origin())){
+            var question=net.minecraft.network.chat.Component.translatable("riftstrata.wayfinding.ask_crystal");
+            if(notice==null)notice=question;else notice.append(" · ").append(question);
+        }
+        if(notice==null)return;
+        player.getPersistentData().putLong(NEXT_FREE_LEAD,Math.max(player.getPersistentData().getLong(NEXT_FREE_LEAD),level.getGameTime()+100));
+        player.displayClientMessage(notice,true); // native close packet already sent; do not replace navigation/follow
+    }
+
+    @SubscribeEvent public static void leadLogout(net.minecraftforge.event.entity.player.PlayerEvent.PlayerLoggedOutEvent e){
+        if(e.getEntity() instanceof net.minecraft.server.level.ServerPlayer p)clearLead(p.serverLevel(),p.getUUID());
+    }
+    @SubscribeEvent public static void leadDimension(net.minecraftforge.event.entity.player.PlayerEvent.PlayerChangedDimensionEvent e){
+        if(e.getEntity() instanceof net.minecraft.server.level.ServerPlayer p){var old=p.getServer().getLevel(e.getFrom());if(old!=null)clearLead(old,p.getUUID());}
+    }
+    @SubscribeEvent public static void leadDeath(net.minecraftforge.event.entity.living.LivingDeathEvent e){
+        if(e.getEntity() instanceof net.minecraft.server.level.ServerPlayer p)clearLead(p.serverLevel(),p.getUUID());
     }
 
     private static int priority(ResourceLocation target, ResourceLocation context) {
