@@ -1,0 +1,246 @@
+{
+  "arm": "warm",
+  "originalTree": "285ce644a20474f39a621d954caab3fe9d21ea0e4173d28065b7d420110e3b15",
+  "rawSha": "6129ed668f8cb2ae2d2039b7240f8ad9dba8bde23c1c09961338609c3f18db28",
+  "terminalSha": "22bdde5f068693bfd20e08aadfe4e5661fbb45dfc9af0fb406d75b47557031a5",
+  "blocks": 72,
+  "typedStates": {
+    "(1326, 37, -1893)": {
+      "Name": "minecraft:stone"
+    },
+    "(1326, 37, -1892)": {
+      "Name": "minecraft:air"
+    },
+    "(1326, 37, -1891)": {
+      "Name": "minecraft:stone"
+    },
+    "(1326, 37, -1889)": {
+      "Name": "minecraft:stone"
+    },
+    "(1326, 37, -1888)": {
+      "Name": "minecraft:stone"
+    },
+    "(1326, 37, -1887)": {
+      "Name": "minecraft:stone"
+    },
+    "(1326, 38, -1893)": {
+      "Name": "minecraft:stone"
+    },
+    "(1326, 38, -1892)": {
+      "Name": "minecraft:air"
+    },
+    "(1326, 38, -1891)": {
+      "Name": "minecraft:stone"
+    },
+    "(1326, 38, -1889)": {
+      "Name": "minecraft:stone"
+    },
+    "(1326, 38, -1888)": {
+      "Name": "minecraft:stone"
+    },
+    "(1326, 38, -1887)": {
+      "Name": "minecraft:stone"
+    },
+    "(1326, 39, -1893)": {
+      "Name": "minecraft:stone"
+    },
+    "(1326, 39, -1892)": {
+      "Name": "minecraft:air"
+    },
+    "(1326, 39, -1891)": {
+      "Name": "minecraft:stone"
+    },
+    "(1326, 39, -1889)": {
+      "Name": "minecraft:stone"
+    },
+    "(1326, 39, -1888)": {
+      "Name": "minecraft:stone"
+    },
+    "(1326, 39, -1887)": {
+      "Name": "minecraft:stone"
+    },
+    "(1326, 40, -1893)": {
+      "Name": "minecraft:stone"
+    },
+    "(1326, 40, -1892)": {
+      "Name": "minecraft:air"
+    },
+    "(1326, 40, -1891)": {
+      "Name": "minecraft:air"
+    },
+    "(1326, 40, -1889)": {
+      "Name": "minecraft:stone"
+    },
+    "(1326, 40, -1888)": {
+      "Name": "minecraft:stone"
+    },
+    "(1326, 40, -1887)": {
+      "Name": "minecraft:air"
+    },
+    "(1327, 37, -1893)": {
+      "Name": "minecraft:stone"
+    },
+    "(1327, 37, -1892)": {
+      "Name": "minecraft:stone"
+    },
+    "(1327, 37, -1891)": {
+      "Name": "minecraft:stone"
+    },
+    "(1327, 37, -1889)": {
+      "Name": "minecraft:stone"
+    },
+    "(1327, 37, -1888)": {
+      "Name": "minecraft:stone"
+    },
+    "(1327, 37, -1887)": {
+      "Name": "minecraft:stone"
+    },
+    "(1327, 38, -1893)": {
+      "Name": "minecraft:stone"
+    },
+    "(1327, 38, -1892)": {
+      "Name": "minecraft:air"
+    },
+    "(1327, 38, -1891)": {
+      "Name": "minecraft:stone"
+    },
+    "(1327, 38, -1889)": {
+      "Name": "minecraft:stone"
+    },
+    "(1327, 38, -1888)": {
+      "Name": "minecraft:stone"
+    },
+    "(1327, 38, -1887)": {
+      "Name": "minecraft:stone"
+    },
+    "(1327, 39, -1893)": {
+      "Name": "minecraft:stone"
+    },
+    "(1327, 39, -1892)": {
+      "Name": "minecraft:air"
+    },
+    "(1327, 39, -1891)": {
+      "Name": "minecraft:stone"
+    },
+    "(1327, 39, -1889)": {
+      "Name": "minecraft:gravel"
+    },
+    "(1327, 39, -1888)": {
+      "Name": "minecraft:gravel"
+    },
+    "(1327, 39, -1887)": {
+      "Name": "minecraft:gravel"
+    },
+    "(1327, 40, -1893)": {
+      "Name": "minecraft:stone"
+    },
+    "(1327, 40, -1892)": {
+      "Name": "minecraft:air"
+    },
+    "(1327, 40, -1891)": {
+      "Name": "minecraft:stone"
+    },
+    "(1327, 40, -1889)": {
+      "Name": "minecraft:gravel"
+    },
+    "(1327, 40, -1888)": {
+      "Name": "minecraft:gravel"
+    },
+    "(1327, 40, -1887)": {
+      "Name": "minecraft:gravel"
+    },
+    "(1328, 37, -1893)": {
+      "Name": "minecraft:stone"
+    },
+    "(1328, 37, -1892)": {
+      "Name": "minecraft:stone"
+    },
+    "(1328, 37, -1891)": {
+      "Name": "minecraft:stone"
+    },
+    "(1328, 37, -1889)": {
+      "Name": "minecraft:stone"
+    },
+    "(1328, 37, -1888)": {
+      "Name": "minecraft:stone"
+    },
+    "(1328, 37, -1887)": {
+      "Name": "minecraft:stone"
+    },
+    "(1328, 38, -1893)": {
+      "Name": "minecraft:stone"
+    },
+    "(1328, 38, -1892)": {
+      "Name": "minecraft:stone"
+    },
+    "(1328, 38, -1891)": {
+      "Name": "minecraft:stone"
+    },
+    "(1328, 38, -1889)": {
+      "Name": "minecraft:stone"
+    },
+    "(1328, 38, -1888)": {
+      "Name": "minecraft:gravel"
+    },
+    "(1328, 38, -1887)": {
+      "Name": "minecraft:gravel"
+    },
+    "(1328, 39, -1893)": {
+      "Name": "minecraft:stone"
+    },
+    "(1328, 39, -1892)": {
+      "Name": "minecraft:stone"
+    },
+    "(1328, 39, -1891)": {
+      "Name": "minecraft:stone"
+    },
+    "(1328, 39, -1889)": {
+      "Name": "minecraft:gravel"
+    },
+    "(1328, 39, -1888)": {
+      "Name": "minecraft:gravel"
+    },
+    "(1328, 39, -1887)": {
+      "Name": "minecraft:gravel"
+    },
+    "(1328, 40, -1893)": {
+      "Name": "minecraft:stone"
+    },
+    "(1328, 40, -1892)": {
+      "Name": "minecraft:gravel"
+    },
+    "(1328, 40, -1891)": {
+      "Name": "minecraft:gravel"
+    },
+    "(1328, 40, -1889)": {
+      "Name": "minecraft:gravel"
+    },
+    "(1328, 40, -1888)": {
+      "Name": "minecraft:gravel"
+    },
+    "(1328, 40, -1887)": {
+      "Name": "minecraft:gravel"
+    }
+  },
+  "event": {
+    "Due": 0,
+    "Next": 55000,
+    "Manual": 0,
+    "Expires": 0
+  },
+  "actor": {
+    "UUID": [
+      -105261935,
+      1314931260,
+      -1777270784,
+      601
+    ],
+    "Pos": [
+      1327.5,
+      38.0,
+      -1891.5
+    ],
+    "Health": 20.0,
+    "Inventory": []
+  }
+}
