@@ -1,0 +1,3 @@
+# #66 actual lift R2 same actor — upper exit and return walk passed, ladder HOLD
+
+Native cold same earlier natural station and exact actor inventory, actual original detour z13 past the froglight, five real outward and twelve return stations to the native ladder at full HP. Actually reached ladder cell edge at (-4967.416796,84.87,7565.5000004); observer expected exact old y85 center before natural descending and bound stopped after40 actual ticks. Actual native ladder remains present, not a proven world-generation defect. No full lower return claim. All four dimensions saved, Java0 EOF zero force, source and original donors unchanged. Raw, manifests and original fixture retained for independent small same-actor cold continuation.

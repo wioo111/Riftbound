@@ -1,0 +1,52 @@
+{
+  "mode": "resume",
+  "package": "92311d0e4df2789490bb6a5f923a47fcd4be5b76a74ff9208737fc4c444bc15a",
+  "base": "92311d0e4df2789490bb6a5f923a47fcd4be5b76a74ff9208737fc4c444bc15a",
+  "byte_changes": [],
+  "observer": "3ad8560b950bd99c1c17c782e89ed85e7431def4470f351c291817556b258df2",
+  "source_manifest": "cdd8b29ee2c4acf59751ebdbc3062e7f8a26fa42fd4b2af938c837ca53a4e5ef",
+  "source": "/tmp/rift66-passenger-native/run-warm/Lift66Synthetic",
+  "source_unchanged": true,
+  "original_unchanged": true,
+  "startup": [
+    3673196,
+    3676836
+  ],
+  "raw": "5ac7e743e706caf1e8b221257e7904a1b531529e977ab58ae2270d4b0664f838",
+  "proof": [
+    "NATIVE_LIFT66 TRUE_NATURAL_ROOT origin=BlockPos{x=-4952, y=76, z=7560} rotation=CLOCKWISE_90 box=BoundingBox{minX=-4973, minY=76, minZ=7560, maxX=-4952, maxY=88, maxZ=7579}",
+    "NATIVE_LIFT66 RESUME_AT_NATIVE_UPPER pos=(-4963.5, 85.0, 7570.600000000005) hp=20.0 root=BlockPos{x=-4952, y=76, z=7560} rotation=CLOCKWISE_90 inventory=[{Count:1b,Slot:0b,id:\"minecraft:iron_pickaxe\",tag:{Damage:1}},{Count:1b,Slot:1b,id:\"minecraft:cracked_deepslate_bricks\"}]",
+    "NATIVE_LIFT66 NATIVE_STAND phase=11 BlockPos{x=-4964, y=85, z=7570} actual=(-4963.5, 85.0, 7570.600000000005) hp=20.0",
+    "NATIVE_LIFT66 NATIVE_STAND phase=11 BlockPos{x=-4965, y=85, z=7570} actual=(-4964.475136446407, 85.0, 7570.502486355359) hp=20.0",
+    "NATIVE_LIFT66 NATIVE_STAND phase=11 BlockPos{x=-4965, y=85, z=7571} actual=(-4964.499555878674, 85.0, 7571.4821820689995) hp=20.0",
+    "NATIVE_LIFT66 NATIVE_STAND phase=11 BlockPos{x=-4965, y=85, z=7572} actual=(-4964.499983498236, 85.0, 7572.462181975701) hp=20.0",
+    "NATIVE_LIFT66 NATIVE_STAND phase=11 BlockPos{x=-4965, y=85, z=7573} actual=(-4964.499999080668, 85.0, 7573.442181975576) hp=20.0",
+    "NATIVE_LIFT66 NATIVE_EAST_UPPER_EXIT (-4964.499999080668, 85.0, 7573.442181975576)",
+    "NATIVE_LIFT66 NATIVE_STAND phase=12 BlockPos{x=-4965, y=85, z=7572} actual=(-4964.499999900296, 85.0, 7572.602181975574) hp=20.0",
+    "NATIVE_LIFT66 NATIVE_STAND phase=12 BlockPos{x=-4965, y=85, z=7571} actual=(-4964.5, 85.0, 7571.5) hp=20.0",
+    "NATIVE_LIFT66 NATIVE_STAND phase=12 BlockPos{x=-4965, y=85, z=7570} actual=(-4964.5, 85.0, 7570.519999999998) hp=20.0",
+    "NATIVE_LIFT66 NATIVE_STAND phase=12 BlockPos{x=-4965, y=85, z=7569} actual=(-4964.5, 85.0, 7569.539999999995) hp=20.0",
+    "NATIVE_LIFT66 NATIVE_STAND phase=12 BlockPos{x=-4964, y=85, z=7569} actual=(-4963.520783060452, 85.0, 7569.500831322418) hp=20.0",
+    "NATIVE_LIFT66 NATIVE_STAND phase=12 BlockPos{x=-4964, y=85, z=7568} actual=(-4963.5004369653525, 85.0, 7568.521042551093) hp=20.0",
+    "NATIVE_LIFT66 NATIVE_STAND phase=12 BlockPos{x=-4964, y=85, z=7567} actual=(-4963.500017564608, 85.0, 7567.541042640839) hp=20.0",
+    "NATIVE_LIFT66 NATIVE_STAND phase=12 BlockPos{x=-4964, y=85, z=7566} actual=(-4963.500001029919, 85.0, 7566.561042640977) hp=20.0",
+    "NATIVE_LIFT66 NATIVE_STAND phase=12 BlockPos{x=-4964, y=85, z=7565} actual=(-4963.500000078666, 85.0, 7565.581042640974) hp=20.0",
+    "NATIVE_LIFT66 NATIVE_STAND phase=12 BlockPos{x=-4965, y=85, z=7565} actual=(-4964.4767975691675, 85.0, 7565.5018803864195) hp=20.0",
+    "NATIVE_LIFT66 NATIVE_STAND phase=12 BlockPos{x=-4966, y=85, z=7565} actual=(-4965.4567959142905, 85.0, 7565.500079398146) hp=20.0",
+    "NATIVE_LIFT66 NATIVE_STAND phase=12 BlockPos{x=-4967, y=85, z=7565} actual=(-4966.436795911453, 85.0, 7565.500004810456) hp=20.0",
+    "NATIVE_LIFT66 HOLD phase=12 age=270 java.lang.IllegalStateException: native per-node stall BlockPos{x=-4968, y=85, z=7565} actual (-4967.416795911443, 84.86999999403953, 7565.500000376456) lower=Block{minecraft:ladder}[facing=south,waterlogged=false] head=Block{minecraft:ladder}[facing=south,waterlogged=false]",
+    "NATIVE_LIFT66 STOP_NOW"
+  ],
+  "dimensions": [
+    "minecraft:overworld",
+    "minecraft:the_end",
+    "minecraft:the_nether",
+    "riftstrata:far_rift"
+  ],
+  "four_dimensions": true,
+  "exit": 0,
+  "eof": true,
+  "no_forceload": true,
+  "passed": false,
+  "old_items_sha": null
+}
