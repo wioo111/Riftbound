@@ -1,0 +1,23 @@
+{
+  "candidate_sha": "34273e1c8001d2904cf2cdada28e981e9c99b87c8bd464a3d71b29b28d6821d7",
+  "old_donor_unchanged": true,
+  "java_exit": 0,
+  "four_dimensions_saved": true,
+  "hp_before": 14.0,
+  "hp_after": 14.0,
+  "observed_same_caller_uuid": [
+    -287811156,
+    -1031189080,
+    -2134192388,
+    -1294591888
+  ],
+  "accepted_hit": false,
+  "graphical_status": "HOLD (native actual hit not accepted; no claim of ally cue visibility)",
+  "clip_sha256": "2ea87056b7ae8c39dff3d0756c1e3d1cf454880c66ec618fe070cbe5e75ea17c",
+  "screenshots": {
+    "hound-initial-frame": "111a293c19bfe2cec587365f61e3991612b6df062fd00d7908f88939724e7195",
+    "hound-close-aim": "b039ba02338d4dec087a20b0463d35d97298bb94bb85a2075590db0db81b2eae",
+    "hound-after-native-alarm": "55790bd8de95a7ab0d62fb937bad2b73b416ee346eb914529ecd2fecc393b878",
+    "hound-after-save": "5238d93c1e22382e4a53509c1fcce4772e0af33b5a7ac176f6cb0514733ee8c1"
+  }
+}

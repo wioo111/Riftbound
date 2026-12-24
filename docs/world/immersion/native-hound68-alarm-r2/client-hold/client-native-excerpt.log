@@ -1,0 +1,27 @@
+[22:53:56] [Server thread/INFO] [minecraft/MinecraftServer]: [Court64Stock: Teleported Court64Stock to 80.500000, 83.000000, 4.500000]
+[22:53:56] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Teleported Court64Stock to 80.500000, 83.000000, 4.500000
+[22:54:01] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Court64Stock] PRIVATE_HOUND_CONTROL_READY
+[22:54:01] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] [Court64Stock] PRIVATE_HOUND_CONTROL_READY
+[22:54:05] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Rift Hound has the following entity data: [I; -287811156, -1031189080, -2134192388, -1294591888]
+[22:54:10] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Rift Hound has the following entity data: 14.0f
+[22:54:14] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Rift Hound has the following entity data: [I; 540823513, -117292159, -1896725756, -573485334]
+[22:54:17] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Rift Hound has the following entity data: [I; -91901374, 1972192193, -1205621528, 1813826278]
+[22:54:21] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Rift Hound has the following entity data: [I; 1164297716, -1034596902, -1583995044, -871710450]
+[22:54:34] [Server thread/INFO] [minecraft/MinecraftServer]: [Court64Stock: Teleported Court64Stock to 80.068016, 80.000000, 4.777511]
+[22:54:34] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Teleported Court64Stock to 80.068016, 80.000000, 4.777511
+[22:54:45] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Rift Hound has the following entity data: [82.60880576811199d, 80.0d, 5.785159087771665d]
+[22:54:59] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Rift Hound has the following entity data: [82.4859566966416d, 80.0d, 5.529097643881598d]
+[22:55:02] [Server thread/INFO] [minecraft/MinecraftServer]: [Court64Stock: Teleported Court64Stock to 80.068016, 80.000000, 4.777511]
+[22:55:02] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Teleported Court64Stock to 80.068016, 80.000000, 4.777511
+[22:55:16] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Rift Hound has the following entity data: [76.40393852411734d, 80.0d, -0.5959719000543238d]
+[22:55:19] [Server thread/INFO] [minecraft/MinecraftServer]: [Court64Stock: Teleported Court64Stock to 80.068016, 80.000000, 4.777511]
+[22:55:19] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Teleported Court64Stock to 80.068016, 80.000000, 4.777511
+[22:55:33] [Server thread/INFO] [minecraft/MinecraftServer]: [Court64Stock: Teleported Court64Stock to 79.614816, 80.000000, -0.909244]
+[22:55:33] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Teleported Court64Stock to 79.614816, 80.000000, -0.909244
+[22:55:42] [Server thread/INFO] [minecraft/MinecraftServer]: [Court64Stock: Set own game mode to Survival Mode]
+[22:55:42] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Set own game mode to Survival Mode
+[22:55:52] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Rift Hound has the following entity data: 14.0f
+[22:55:57] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Rift Hound has the following entity data: [I; -287811156, -1031189080, -2134192388, -1294591888]
+[22:56:11] [Server thread/INFO] [minecraft/MinecraftServer]: Court64Stock left the game
+[22:56:12] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+[22:56:24] [Render thread/INFO] [minecraft/Minecraft]: Stopping!
