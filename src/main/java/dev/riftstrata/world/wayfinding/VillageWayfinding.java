@@ -128,7 +128,8 @@ public final class VillageWayfinding {
     }
 
     private static Component clue(ServerLevel level, BlockPos origin, Route route) {
-        var found = chart(level, origin, route.target());
+        var found = chart(level, origin, route.target())
+            .filter(c -> !Wayfinding.isInvalidated(level, route.target(), c.anchor()));
         Component hint = Component.translatable("riftstrata.wayfinding.clue." + route.clue());
         if (found.isEmpty()) return areaLead(level, origin, route.target()).append("\n").append(hint);
         return Component.translatable("riftstrata.wayfinding.entrance", direction(origin, found.get().anchor()))
