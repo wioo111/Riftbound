@@ -6,6 +6,7 @@ import dev.riftstrata.kingslime.KingSlime;
 import dev.riftstrata.kingslime.KingSlimeContent;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.culling.Frustum;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.SlimeRenderer;
 import net.minecraft.resources.ResourceLocation;
@@ -38,6 +39,17 @@ public final class KingSlimeRenderer extends ArrivalRenderer<KingSlime> {
         pose.scale(scale,scale,scale);
         super.render(e,yaw,partial,pose,buffers,light);
         pose.popPose();
+    }
+
+    @Override public boolean shouldRender(KingSlime e, Frustum frustum, double x, double y, double z) {
+        // The crown is independent of the gel body's squash/stretch and can
+        // be above the vanilla inflated collision box. At maximum health,
+        // its idle top is 3.65625 blocks while the default culling top is 3.188.
+        // The animated gel's largest horizontal radial sweep is 3.5925 blocks;
+        // use a bounded render-only envelope, scaled exactly like render().
+        float scale=e.width()/4.2f;
+        return super.shouldRender(e,frustum,x,y,z)
+            || visibleRig(e,frustum,x,y,z,3.75*scale,-1.0*scale,5.0*scale);
     }
 
     @Override protected float getDeathMaxRotation(KingSlime e) { return 0; }
