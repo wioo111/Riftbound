@@ -1,0 +1,12 @@
+{
+  "runtime": "/tmp/rift327-native-0526/runtime-20261223-212634",
+  "exit": 0,
+  "rawSHA": "d012264ae307edfff916e4194d3c9dd9327d67982408ba12ecfede3b33375bd4",
+  "productionSHA": "0149ad4e6d78305a181d59c6d4145fbda5470096298187151e6bb346ec7ed028",
+  "fixtureSHA": "daedc59cf571ecb25d5fe0b55bcd3869328c5108a66dcb6de09b394f4c626601",
+  "originalMotherTree": [
+    41,
+    "2742e392131842db6afa063385464851ca306b7be96bbf16d3756df5e5e7fc83"
+  ],
+  "originalMotherUnchanged": true
+}
