@@ -401,6 +401,13 @@ public final class Wayfinding {
         }
     }
 
+    /** Read-only local state guard for optional passive first landmark cues. */
+    public static boolean hasActiveFollow(ServerPlayer player) {
+        var state=LEVELS.get(player.serverLevel());
+        var follow=state==null?null:state.following.get(player.getUUID());
+        return follow!=null&&player.serverLevel().getGameTime()<follow.until();
+    }
+
     /** Complete only the player's explicit follow; the accepted native proof is already in the directory. */
     private static void arrivalCue(ServerPlayer player, ResourceLocation target,BlockPos at) {
         var spec=WayfindingTargets.get(target);

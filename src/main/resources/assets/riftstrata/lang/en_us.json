@@ -744,6 +744,8 @@
   "riftstrata.long_night.trail.miner": "Something moves near this shaft. Listen for the tapping.",
   "riftstrata.long_night.trail.mine_site": "There is old masonry nearby. Look for worked stone before digging down.",
   "riftstrata.long_night.trail.mine_local": "Follow a natural opening and use torches to mark the way back.",
+  "riftstrata.long_night.trail.surface_farm": "The timbers of an old farm stand nearby.",
+  "riftstrata.long_night.trail.surface_tower": "The remains of an old tower stand nearby.",
   "riftstrata.wayfinding.map.lost_village": "Lost Village Chart",
   "riftstrata.wayfinding.short.lost_village": "Lost Village",
   "riftstrata.wayfinding.clue.ruined_road": "Follow the old road toward the bell tower.",
