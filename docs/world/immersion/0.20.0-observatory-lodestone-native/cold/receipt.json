@@ -1,0 +1,34 @@
+{
+  "mode": "cold",
+  "package": "92311d0e4df2789490bb6a5f923a47fcd4be5b76a74ff9208737fc4c444bc15a",
+  "base": "92311d0e4df2789490bb6a5f923a47fcd4be5b76a74ff9208737fc4c444bc15a",
+  "byte_changes": [],
+  "observer": "8a8312e45014671e587c1873c543cbe7766cdcbff9706523e9422149916f0105",
+  "source_manifest": "d61d023d00b4e63641e08b166ed64f28890a650a81db7aaaf7c7b4f67ecee442",
+  "source": "/tmp/rift96-lodestone-native/run-warm/Observatory96Synthetic",
+  "source_unchanged": true,
+  "original_unchanged": true,
+  "startup": [
+    3694324,
+    3693032
+  ],
+  "raw": "34f34bdbc0c78a1126ac9bc2e567c295337b1814a2c90ebde7330e7ccb4d1685",
+  "proof": [
+    "NATIVE_LODESTONE96 TRUE_NATURAL_ROOT origin=BlockPos{x=2072, y=82, z=-2696} rotation=COUNTERCLOCKWISE_90 box=BoundingBox{minX=2072, minY=82, minZ=-2712, maxX=2090, maxY=95, maxZ=-2696}",
+    "NATIVE_LODESTONE96 NATIVE_VANILLA_LINK {LodestoneDimension:\"riftstrata:far_rift\",LodestonePos:{X:2078,Y:83,Z:-2705},LodestoneTracked:1b}",
+    "NATIVE_LODESTONE96 COLD_PASS digest=b841642851065f3ddd6d7c91d82a281c866c624be93540fdde1ee77743ca9476 same actual actor and original lodestone",
+    "NATIVE_LODESTONE96 STOP_NOW"
+  ],
+  "dimensions": [
+    "minecraft:overworld",
+    "minecraft:the_end",
+    "minecraft:the_nether",
+    "riftstrata:far_rift"
+  ],
+  "four_dimensions": true,
+  "exit": 0,
+  "eof": true,
+  "no_forceload": true,
+  "passed": true,
+  "old_items_sha": "b841642851065f3ddd6d7c91d82a281c866c624be93540fdde1ee77743ca9476"
+}
