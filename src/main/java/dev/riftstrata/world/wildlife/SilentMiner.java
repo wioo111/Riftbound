@@ -25,6 +25,7 @@ import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.gameevent.DynamicGameEventListener;
+import net.minecraft.world.level.pathfinder.Path;
 import net.minecraft.world.phys.Vec3;
 import software.bernie.geckolib.core.animation.RawAnimation;
 
@@ -145,7 +146,8 @@ public final class SilentMiner extends WildMonster {
         }
         LivingEntity target = getTarget();
         if (target != null) {
-            if (!target.isAlive() || distanceToSqr(target) > 100 || !hasLineOfSight(target)) {
+            if (!target.isAlive() || target.level()!=level() || target instanceof Player p && !validPlayer(p)
+                    || distanceToSqr(target) > 100 || !hasLineOfSight(target)) {
                 if (visibleTarget == target.getId()) loseSight();
                 else clearSight();
                 setTarget(null);
@@ -185,18 +187,55 @@ public final class SilentMiner extends WildMonster {
     private final class MiningGoal extends Goal {
         private long started;
         private boolean returning;
+        private boolean settling;
+        private Path pendingRoute;
         MiningGoal() { setFlags(EnumSet.of(Flag.MOVE,Flag.LOOK)); }
         private boolean calm(){return getTarget()==null&&onGround()&&!isInWaterOrBubble()
                 && hurtTime==0&&level().getGameTime()>=disturbedUntil&&nearbyObserver()==null;}
+        private BlockPos savedWall(){return workStand==null||workFacing==null?null:workStand.relative(workFacing).above();}
+        private boolean atSavedWall(){BlockPos wall=savedWall();return wall!=null&&wallReachable(wall,workFacing);}
+        private boolean canSettle(){
+            if(!(level() instanceof ServerLevel server)||workStand==null||workFacing==null||!onGround()
+                    ||!solidBarren(savedWall(),workFacing.getOpposite()))return false;
+            Vec3 center=Vec3.atBottomCenterOf(workStand),delta=center.subtract(position());
+            double horizontal=delta.horizontalDistanceSqr();
+            if(Math.abs(delta.y)>.125||horizontal>1.21||horizontal<.0025)return false;
+            // Only a same-height, short final step. Every column under the real
+            // swept body must be loaded, dry, supported and clear of collision.
+            var swept=getBoundingBox().expandTowards(delta.x,0,delta.z);
+            int minX=(int)Math.floor(swept.minX+1e-6),maxX=(int)Math.floor(swept.maxX-1e-6);
+            int minZ=(int)Math.floor(swept.minZ+1e-6),maxZ=(int)Math.floor(swept.maxZ-1e-6);
+            for(int x=minX;x<=maxX;x++)for(int z=minZ;z<=maxZ;z++){
+                var p=new BlockPos(x,workStand.getY(),z);
+                if(!server.hasChunkAt(p)||!server.getWorldBorder().isWithinBounds(p)
+                        ||server.isOutsideBuildHeight(p.below())||server.isOutsideBuildHeight(p.above())
+                        ||!server.getFluidState(p).isEmpty()||!server.getFluidState(p.above()).isEmpty())return false;
+                var support=server.getBlockState(p.below());
+                if(!support.getFluidState().isEmpty()||!support.isFaceSturdy(server,p.below(),Direction.UP))return false;
+            }
+            return server.noCollision(SilentMiner.this,swept);
+        }
+        private void steerCenter(){
+            if(!canSettle()||atSavedWall()){
+                getMoveControl().setWantedPosition(getX(),getY(),getZ(),0);return;
+            }
+            Vec3 c=Vec3.atBottomCenterOf(workStand);
+            getMoveControl().setWantedPosition(c.x,c.y,c.z,.72);
+        }
         @Override public boolean canUse() {
             if(tickCount<nextProbe||!calm())return false;
             nextProbe=tickCount+14;
-            if(workStand!=null&&workFacing!=null && workStand.distSqr(blockPosition())>1.5
-                    && workStand.distSqr(blockPosition())<=64 && level().hasChunkAt(workStand)
-                    && solidBarren(workStand.relative(workFacing).above(),workFacing.getOpposite())){
-                returning=true;return true;
+            returning=false;settling=false;pendingRoute=null;
+            if(workStand!=null&&workFacing!=null&&workStand.distSqr(blockPosition())<=64
+                    &&level().hasChunkAt(workStand)&&solidBarren(savedWall(),workFacing.getOpposite())){
+                if(atSavedWall()){activeWall=savedWall();return true;}
+                if(canSettle()){returning=true;settling=true;return true;}
+                var route=getNavigation().createPath(workStand,0);
+                if(route!=null&&route.canReach()){
+                    pendingRoute=route;returning=true;return true;
+                }
+                workStand=null;workFacing=null;
             }
-            returning=false;
             if(chooseWall())return true;
             // Only inspect a cardinal six-block local ray around the current mine floor.
             BlockPos feet=blockPosition();
@@ -208,25 +247,43 @@ public final class SilentMiner extends WildMonster {
                         ||!solidBarren(wall,facing.getOpposite()))continue;
                 var route=getNavigation().createPath(stand,0);
                 if(route==null||!route.canReach())continue;
-                workStand=stand;workFacing=facing;returning=true;return true;
+                workStand=stand;workFacing=facing;pendingRoute=route;returning=true;return true;
             }
             nextProbe=tickCount+80;return false;
         }
         @Override public boolean canContinueToUse(){
-            return calm()&&(returning?workStand!=null&&!getNavigation().isDone()
-                    :digging()&&wallReachable(activeWall,workFacing));
+            if(!calm())return false;
+            if(!returning)return digging()&&wallReachable(activeWall,workFacing);
+            if(workStand==null||workFacing==null)return false;
+            long age=level().getGameTime()-started;
+            if(settling)return age<32&&!atSavedWall()&&canSettle();
+            if(!getNavigation().isDone()&&age<120)return true;
+            return !atSavedWall()&&canSettle();
         }
         @Override public boolean requiresUpdateEveryTick() { return true; }
         @Override public void start() {
             if(returning){
-                getNavigation().moveTo(workStand.getX()+.5,workStand.getY(),workStand.getZ()+.5,.72);
+                started=level().getGameTime();
+                if(settling){getNavigation().stop();steerCenter();return;}
+                var route=pendingRoute;pendingRoute=null;
+                if(route==null||!getNavigation().moveTo(route,.72)){
+                    getNavigation().stop();returning=false;settling=false;workStand=null;workFacing=null;
+                    nextProbe=tickCount+80;
+                }
                 return;
             }
             getNavigation().stop();holdFacing();started=level().getGameTime();
             entityData.set(DIGGING,true);
         }
         @Override public void tick() {
-            if(returning)return;
+            if(returning){
+                if(!settling&&(getNavigation().isDone()||level().getGameTime()-started>=120)
+                        &&!atSavedWall()&&canSettle()){
+                    settling=true;started=level().getGameTime();getNavigation().stop();
+                }
+                if(settling)steerCenter();
+                return;
+            }
             if(!calm() || !wallReachable(activeWall,workFacing)){
                 stop();return;
             }
@@ -240,9 +297,14 @@ public final class SilentMiner extends WildMonster {
             server.sendParticles(ParticleTypes.ASH,point.x,point.y-.12,point.z,1,.02,.035,.02,.001);
         }
         @Override public void stop() {
-            entityData.set(DIGGING,false);activeWall=null;
+            entityData.set(DIGGING,false);activeWall=null;pendingRoute=null;
+            long age=level().getGameTime()-started;
+            boolean failedReturn=returning&&calm()&&workStand!=null&&!atSavedWall()
+                    &&(settling?(age>=32||!canSettle()):((getNavigation().isDone()||age>=120)&&!canSettle()));
             if(returning)getNavigation().stop();
-            returning=false;
+            if(settling)getMoveControl().setWantedPosition(getX(),getY(),getZ(),0);
+            if(failedReturn){workStand=null;workFacing=null;nextProbe=Math.max(nextProbe,tickCount+14);}
+            returning=false;settling=false;
             Player p=nearbyObserver();
             if(p!=null)getLookControl().setLookAt(p,35,30);
             else if(vibration!=null)getLookControl().setLookAt(vibration.x,vibration.y,vibration.z,35,25);
