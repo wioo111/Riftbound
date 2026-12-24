@@ -1,0 +1,43 @@
+--- a/src/main/java/dev/riftstrata/encounter/WorldEvents.java
++++ b/src/main/java/dev/riftstrata/encounter/WorldEvents.java
+@@ -61,7 +61,7 @@
+         var candidate = EncounterScheduler.naturalCandidate(level, now, CANDIDATE_PERIOD);
+         if (!eligible(candidate)) return;
+         var random = level.getRandom();
+-        if (!WorldEventPolicy.acquisition(random::nextInt)) return;
++        if (!WorldEventPolicy.acquisition(bound -> privateCancel59Roll(level,candidate,random,bound))) return;
+         BlockPos pos = candidate.blockPosition();
+         boolean sky = level.canSeeSky(pos);
+         var route = WorldEventPolicy.route(TideHint.diving(candidate), sky, candidate.getY() <= 48,
+@@ -88,6 +88,31 @@
+             case STARFALL -> reserve(data, candidate, now, dayTime, STARFALL, null, StarfallClock.WARNING, StarfallClock.ACTIVE);
+             case NONE -> {}
+         }
++    }
++
++    // Private QA-only one draw. Consume the real engine draw first; no event records are written here.
++    private static boolean privateCancel59Used;
++    private static int privateCancel59Roll(ServerLevel level, Player actor,
++            net.minecraft.util.RandomSource random, int bound) {
++        int original = random.nextInt(bound);
++        if (!Boolean.getBoolean("riftstrata.qa.controlledCancel59") || privateCancel59Used
++                || bound != 18 || level.getSeed() != 735
++                || !actor.getStringUUID().equals("788f03bf-0f1f-48de-a543-dadc6248434f")
++                || !actor.blockPosition().equals(new BlockPos(-16,80,-93))
++                || level.getGameTime() % CANDIDATE_PERIOD != 0
++                || !Level.OVERWORLD.equals(level.dimension()) || !eligible(actor)
++                || !level.canSeeSky(actor.blockPosition()) || level.isThundering()
++                || TideHint.diving(actor)
++                || (level.isRaining() && ColdFrontHint.snowy(level, actor.blockPosition()))
++                || !StarfallClock.mayWarn(level.getDayTime())) return original;
++        var root=level.getServer().getWorldPath(net.minecraft.world.level.storage.LevelResource.ROOT)
++                .toAbsolutePath().normalize();
++        if (!root.getFileName().toString().equals("Rift62Synthetic")
++                || !java.nio.file.Files.isRegularFile(root.resolveSibling("cancel59-private-sentinel"))) return original;
++        privateCancel59Used=true;
++        System.out.println("CANCEL59_CONTROL_ROLL original="+original+" supplied=0 bound="+bound
++                +" game="+level.getGameTime()+" day="+level.getDayTime()+" actor="+actor.getUUID());
++        return 0;
+     }
+ 
+     private static void pulse(ServerLevel level, EncounterSavedData data, Player player, boolean first) {

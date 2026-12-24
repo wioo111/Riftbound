@@ -1,0 +1,7 @@
+{
+  "stock": "5f763319de1bfa7fe1ac3113ab4494e859346f93aa35d132ec89a3fa4e17b8d9",
+  "candidate": "2062d161d5e8d3c35a9c361cd9c6b6ff3997877e4c026999f598728c25d31983",
+  "changed": [
+    "dev/riftstrata/encounter/WorldEvents.class"
+  ]
+}

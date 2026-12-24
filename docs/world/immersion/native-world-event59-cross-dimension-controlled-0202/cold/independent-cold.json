@@ -1,0 +1,37 @@
+{
+  "warmRawSha": "60676b6a476f489ba614b6e0b4e88ff1cf39944aa11547447a5d16ccd4058c0d",
+  "coldRawSha": "1c55756ec85211de890c42c7552f2397e5ba99d4ca11aa08e0f8af3cec90a69d",
+  "next": 51400,
+  "ticks": 120,
+  "warmAndOriginalUntouched": true,
+  "state": {
+    "Due": 0,
+    "Next": 51400,
+    "Manual": 0,
+    "Expires": 0
+  },
+  "player": {
+    "UUID": [
+      2022638527,
+      253708510,
+      -1522279716,
+      1648902991
+    ],
+    "Dimension": "riftstrata:far_rift",
+    "Pos": [
+      0.5,
+      124.0,
+      0.5
+    ],
+    "Health": 20.0,
+    "Inventory": [
+      {
+        "Slot": 0,
+        "id": "minecraft:amethyst_shard",
+        "Count": 2
+      }
+    ]
+  },
+  "unchangedFrameStates": 486,
+  "forced": []
+}
