@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "actual_final_sha": "5f763319de1bfa7fe1ac3113ab4494e859346f93aa35d132ec89a3fa4e17b8d9",
+  "sole_jar": true,
+  "actual_r10_cold_world_donor": "/tmp/rift133-full-ice-r10-design/resume/run-arm1-alt948123-cold/Full133RouteSynthetic",
+  "source_files": 46,
+  "source_tree_sha": "d4963c8699408b0d5865decf79089b18db4592496ee0b3e3380904e2cb6cd5c8",
+  "source_unchanged": true,
+  "real_forge_started": true,
+  "exit": 0,
+  "eof": true,
+  "no_forceload_all4": true,
+  "four_dimensions_saved": true,
+  "raw_sha": "8113eb5b61d1f7204e309f239fc3035ed868f6da66872daf3264f12e5ba0b8a3",
+  "scope": "real exact sole jar stock dedicated server cold startup on isolated older native stock-derived newly generated R10 ice and mineshaft test save; no new route or GUI claim"
+}

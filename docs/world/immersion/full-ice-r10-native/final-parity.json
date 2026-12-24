@@ -1,0 +1,59 @@
+{
+  "passed": true,
+  "stock": "ae2844a0eed34e854326c6a7b5eec74b4472b2a291ce114110f92364b63a829e",
+  "native_r10": "49d60e19f5f28d2e48f00a7d6b29ddc9abe98cfbf119301aa3b5fbb0ec22861e",
+  "final_sha": "5f763319de1bfa7fe1ac3113ab4494e859346f93aa35d132ec89a3fa4e17b8d9",
+  "classes": 721,
+  "resources": 1811,
+  "members": 2537,
+  "added": [
+    "data/riftstrata/structures/ancient/expansion_ice_temple_0.nbt",
+    "data/riftstrata/structures/ancient/expansion_ice_temple_1.nbt",
+    "data/riftstrata/tags/worldgen/biome/has_structure/full_ice_temple.json",
+    "data/riftstrata/worldgen/processor_list/full_ice_seam_guard.json",
+    "data/riftstrata/worldgen/structure/expansion_ice_temple.json",
+    "data/riftstrata/worldgen/structure_set/full_ice_temple.json",
+    "data/riftstrata/worldgen/template_pool/ancient/expansion_ice_temple_0.json",
+    "data/riftstrata/worldgen/template_pool/ancient/expansion_ice_temple_1.json",
+    "dev/riftstrata/world/dungeon/FullIceHallPiece.class",
+    "dev/riftstrata/world/dungeon/FullIceSeamGuard.class",
+    "dev/riftstrata/world/dungeon/FullIceTempleStructure.class"
+  ],
+  "changed": [
+    "dev/riftstrata/Riftstrata.class",
+    "dev/riftstrata/world/wayfinding/WayfindingTargets$Journey.class",
+    "dev/riftstrata/world/wayfinding/WayfindingTargets.class"
+  ],
+  "version_only": [
+    "META-INF/MANIFEST.MF",
+    "META-INF/mods.toml"
+  ],
+  "tested_member_sha": {
+    "data/riftstrata/structures/ancient/expansion_ice_temple_0.nbt": "6fefd49841ed1e9ee932033544c92f5a8306a08d2a047f4fbcf0669fbb36ad1e",
+    "data/riftstrata/structures/ancient/expansion_ice_temple_1.nbt": "d5646bf3b66d1afb677db9a45fbde54fd4f740202322c8d5c3a4579d6539e3ed",
+    "data/riftstrata/tags/worldgen/biome/has_structure/full_ice_temple.json": "7c159c4833b22db8d720cb2f863ec890ee04cca20cf3361f59c4af58f20221bd",
+    "data/riftstrata/worldgen/processor_list/full_ice_seam_guard.json": "260597eb9772fb9fee025451df4c06d77ba9c4a72a940770492f3336209e4ed5",
+    "data/riftstrata/worldgen/structure/expansion_ice_temple.json": "066e1c2542480fdc8426351f98ac501d7901e721172726af6d3030069d801a5b",
+    "data/riftstrata/worldgen/structure_set/full_ice_temple.json": "3b5de9c1eb4ee9ac1dcbdaef8336bf1deea9f438d1d032182ad4c346505ea254",
+    "data/riftstrata/worldgen/template_pool/ancient/expansion_ice_temple_0.json": "5417fb584a1b0bf6a31a81b17080e04f15320119bda2438c2bb7a38f083f6afc",
+    "data/riftstrata/worldgen/template_pool/ancient/expansion_ice_temple_1.json": "a266bbaf8d39af76764aeb0844656788b34d68ab010243217081280733a3e223",
+    "dev/riftstrata/Riftstrata.class": "a137009faed2ab3d332d91d4f78440ad4b4f4c2c2499b13cf821714a541b3113",
+    "dev/riftstrata/world/dungeon/FullIceHallPiece.class": "5c9143f32569992d002ea145c4fe8fdb5a0ed24d5ad41716e41b74b126c6ff71",
+    "dev/riftstrata/world/dungeon/FullIceSeamGuard.class": "5c591edf356b4b10d0cf1e5b6c5b85f1adf3be1e1b25e6488555943f75d8a09e",
+    "dev/riftstrata/world/dungeon/FullIceTempleStructure.class": "f7d34e0a235f895bdaf0af998cae16d09cb25dfb763ff92f3b7d60345be694a1",
+    "dev/riftstrata/world/wayfinding/WayfindingTargets$Journey.class": "7476f6aae2ed555d81f9adb08be76a61fe62827fc0e6af97e44d1a9f0d2bf993",
+    "dev/riftstrata/world/wayfinding/WayfindingTargets.class": "b32f32cbaf17654f0d68ef8bde5fc2a2eecfda3a0972d9b9da2df553b128b996"
+  },
+  "excluded_r10_members": [
+    "META-INF/MANIFEST.MF",
+    "META-INF/mods.toml",
+    "assets/riftstrata/animations/rift_hound.animation.json",
+    "assets/riftstrata/geo/rift_hound.geo.json",
+    "assets/riftstrata/geo/rift_hound_alt.geo.json",
+    "assets/riftstrata/lang/en_us.json",
+    "assets/riftstrata/lang/zh_cn.json",
+    "data/riftstrata/worldgen/template_pool/ancient/city.json",
+    "dev/riftstrata/world/riftlife/RiftHound$RiftPounceGoal.class",
+    "dev/riftstrata/world/riftlife/RiftHound.class"
+  ]
+}

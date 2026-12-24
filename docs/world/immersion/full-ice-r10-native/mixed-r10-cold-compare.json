@@ -1,0 +1,1323 @@
+{
+  "mode": "r10",
+  "root_rejection_exact": true,
+  "refs_exact": true,
+  "zero_new_hallmarks_and_nonvanilla": true,
+  "keeper_flow_class_reproduced": true,
+  "source_manifest": "21b497b3f8d03ebc215cb6b4dfec42099c119f10b77629f1ca142135deee5e63",
+  "raw_old": "889e11a0746a925297b1dd6cdbaf5c26b54d4c11fab4ad8f7304670a98e5d834",
+  "raw_candidate": "70d8292b18d395131cad7559e6074d184a8c83a3e375cc0e80c1d9fc4004c7b9",
+  "raw_control": "b041e0b2297343e53f769454a677b9d4980a75d77101b08d68d872df1b32bd29",
+  "clips": [
+    {
+      "clip": 0,
+      "chunk": [
+        380,
+        -158
+      ],
+      "old_whole_sha": "7ae3074276c4348cb145d5370e21d084f00ff9e979815b5c853442b39cc3a457",
+      "candidate_whole_sha": "62036b3fe7b2add731d68fded563af1fdae67eef546c6da8df2ed84fc0c360f3",
+      "old_volume_sha": "ad186a4024140212bc7fd06ceddc70fa9b9a0aaf1cc637eb1e6c33739b0b53fc",
+      "candidate_volume_sha": "ad186a4024140212bc7fd06ceddc70fa9b9a0aaf1cc637eb1e6c33739b0b53fc",
+      "candidate_vs_old": {
+        "whole": 582,
+        "volume": 0,
+        "volume_exact": [],
+        "y_extent": [
+          -47,
+          61
+        ],
+        "transitions": [
+          [
+            [
+              "minecraft:tuff",
+              "minecraft:deepslate"
+            ],
+            169
+          ],
+          [
+            [
+              "minecraft:diorite",
+              "minecraft:stone"
+            ],
+            112
+          ],
+          [
+            [
+              "minecraft:andesite",
+              "minecraft:stone"
+            ],
+            106
+          ],
+          [
+            [
+              "minecraft:granite",
+              "minecraft:stone"
+            ],
+            92
+          ],
+          [
+            [
+              "minecraft:diorite",
+              "minecraft:granite"
+            ],
+            36
+          ],
+          [
+            [
+              "minecraft:diorite",
+              "minecraft:andesite"
+            ],
+            23
+          ],
+          [
+            [
+              "minecraft:diorite",
+              "minecraft:coal_ore"
+            ],
+            15
+          ],
+          [
+            [
+              "minecraft:dirt",
+              "minecraft:granite"
+            ],
+            12
+          ],
+          [
+            [
+              "minecraft:andesite",
+              "minecraft:diorite"
+            ],
+            10
+          ],
+          [
+            [
+              "minecraft:dirt",
+              "minecraft:stone"
+            ],
+            3
+          ],
+          [
+            [
+              "minecraft:copper_ore",
+              "minecraft:stone"
+            ],
+            2
+          ],
+          [
+            [
+              "minecraft:deepslate_gold_ore",
+              "minecraft:deepslate"
+            ],
+            1
+          ],
+          [
+            [
+              "minecraft:granite",
+              "minecraft:deepslate"
+            ],
+            1
+          ]
+        ],
+        "changed_to_hallmarks": [],
+        "nonvanilla": []
+      },
+      "candidate_refs": [
+        -678604832388
+      ],
+      "control_whole_sha": "62036b3fe7b2add731d68fded563af1fdae67eef546c6da8df2ed84fc0c360f3",
+      "control_volume_sha": "ad186a4024140212bc7fd06ceddc70fa9b9a0aaf1cc637eb1e6c33739b0b53fc",
+      "control_vs_old": {
+        "whole": 582,
+        "volume": 0,
+        "volume_exact": [],
+        "y_extent": [
+          -47,
+          61
+        ],
+        "transitions": [
+          [
+            [
+              "minecraft:tuff",
+              "minecraft:deepslate"
+            ],
+            169
+          ],
+          [
+            [
+              "minecraft:diorite",
+              "minecraft:stone"
+            ],
+            112
+          ],
+          [
+            [
+              "minecraft:andesite",
+              "minecraft:stone"
+            ],
+            106
+          ],
+          [
+            [
+              "minecraft:granite",
+              "minecraft:stone"
+            ],
+            92
+          ],
+          [
+            [
+              "minecraft:diorite",
+              "minecraft:granite"
+            ],
+            36
+          ],
+          [
+            [
+              "minecraft:diorite",
+              "minecraft:andesite"
+            ],
+            23
+          ],
+          [
+            [
+              "minecraft:diorite",
+              "minecraft:coal_ore"
+            ],
+            15
+          ],
+          [
+            [
+              "minecraft:dirt",
+              "minecraft:granite"
+            ],
+            12
+          ],
+          [
+            [
+              "minecraft:andesite",
+              "minecraft:diorite"
+            ],
+            10
+          ],
+          [
+            [
+              "minecraft:dirt",
+              "minecraft:stone"
+            ],
+            3
+          ],
+          [
+            [
+              "minecraft:copper_ore",
+              "minecraft:stone"
+            ],
+            2
+          ],
+          [
+            [
+              "minecraft:deepslate_gold_ore",
+              "minecraft:deepslate"
+            ],
+            1
+          ],
+          [
+            [
+              "minecraft:granite",
+              "minecraft:deepslate"
+            ],
+            1
+          ]
+        ],
+        "changed_to_hallmarks": [],
+        "nonvanilla": []
+      },
+      "candidate_vs_control": {
+        "whole": 0,
+        "volume": 0,
+        "volume_exact": [],
+        "y_extent": null,
+        "transitions": [],
+        "changed_to_hallmarks": [],
+        "nonvanilla": []
+      },
+      "whole_exact_equal": true,
+      "volume_exact_equal": true,
+      "transition_types_shared": [
+        [
+          "minecraft:andesite",
+          "minecraft:diorite"
+        ],
+        [
+          "minecraft:andesite",
+          "minecraft:stone"
+        ],
+        [
+          "minecraft:copper_ore",
+          "minecraft:stone"
+        ],
+        [
+          "minecraft:deepslate_gold_ore",
+          "minecraft:deepslate"
+        ],
+        [
+          "minecraft:diorite",
+          "minecraft:andesite"
+        ],
+        [
+          "minecraft:diorite",
+          "minecraft:coal_ore"
+        ],
+        [
+          "minecraft:diorite",
+          "minecraft:granite"
+        ],
+        [
+          "minecraft:diorite",
+          "minecraft:stone"
+        ],
+        [
+          "minecraft:dirt",
+          "minecraft:granite"
+        ],
+        [
+          "minecraft:dirt",
+          "minecraft:stone"
+        ],
+        [
+          "minecraft:granite",
+          "minecraft:deepslate"
+        ],
+        [
+          "minecraft:granite",
+          "minecraft:stone"
+        ],
+        [
+          "minecraft:tuff",
+          "minecraft:deepslate"
+        ]
+      ],
+      "candidate_only_transition_types": []
+    },
+    {
+      "clip": 1,
+      "chunk": [
+        380,
+        -157
+      ],
+      "old_whole_sha": "b48c3d6f8234b4e1d75b9df9f6f2bc4dd3452a1d04f1f32e419f9416e57bc359",
+      "candidate_whole_sha": "a27f900bde83771eba21d04cc0533ba6a0c638a2c37ef1aae2183bd3cef66dc1",
+      "old_volume_sha": "10ace156ac2dfcb497a341b6cfea465b6bf4949acdb4be39e7d5346d9db2ea1e",
+      "candidate_volume_sha": "031d79aba6443526c0199d6a89fd0ef8cad5c91643ef47bbda8c4ea35abc7cff",
+      "candidate_vs_old": {
+        "whole": 973,
+        "volume": 1,
+        "volume_exact": [
+          [
+            6090,
+            73,
+            -2501,
+            [
+              "minecraft:spruce_leaves",
+              [
+                [
+                  "distance",
+                  "3"
+                ],
+                [
+                  "persistent",
+                  "false"
+                ],
+                [
+                  "waterlogged",
+                  "false"
+                ]
+              ]
+            ],
+            [
+              "minecraft:spruce_leaves",
+              [
+                [
+                  "distance",
+                  "2"
+                ],
+                [
+                  "persistent",
+                  "false"
+                ],
+                [
+                  "waterlogged",
+                  "false"
+                ]
+              ]
+            ]
+          ]
+        ],
+        "y_extent": [
+          -62,
+          74
+        ],
+        "transitions": [
+          [
+            [
+              "minecraft:andesite",
+              "minecraft:stone"
+            ],
+            193
+          ],
+          [
+            [
+              "minecraft:granite",
+              "minecraft:stone"
+            ],
+            181
+          ],
+          [
+            [
+              "minecraft:tuff",
+              "minecraft:deepslate"
+            ],
+            106
+          ],
+          [
+            [
+              "minecraft:diorite",
+              "minecraft:stone"
+            ],
+            101
+          ],
+          [
+            [
+              "minecraft:andesite",
+              "minecraft:diorite"
+            ],
+            98
+          ],
+          [
+            [
+              "minecraft:granite",
+              "minecraft:deepslate"
+            ],
+            86
+          ],
+          [
+            [
+              "minecraft:dirt",
+              "minecraft:stone"
+            ],
+            77
+          ],
+          [
+            [
+              "minecraft:gravel",
+              "minecraft:granite"
+            ],
+            34
+          ],
+          [
+            [
+              "minecraft:stone",
+              "minecraft:coal_ore"
+            ],
+            30
+          ],
+          [
+            [
+              "minecraft:coal_ore",
+              "minecraft:stone"
+            ],
+            15
+          ],
+          [
+            [
+              "minecraft:copper_ore",
+              "minecraft:stone"
+            ],
+            13
+          ],
+          [
+            [
+              "minecraft:spruce_leaves",
+              "minecraft:spruce_leaves"
+            ],
+            13
+          ],
+          [
+            [
+              "minecraft:iron_ore",
+              "minecraft:stone"
+            ],
+            6
+          ],
+          [
+            [
+              "minecraft:diorite",
+              "minecraft:andesite"
+            ],
+            5
+          ],
+          [
+            [
+              "minecraft:gravel",
+              "minecraft:stone"
+            ],
+            4
+          ],
+          [
+            [
+              "minecraft:dirt",
+              "minecraft:diorite"
+            ],
+            4
+          ],
+          [
+            [
+              "minecraft:dirt",
+              "minecraft:granite"
+            ],
+            4
+          ],
+          [
+            [
+              "minecraft:air",
+              "minecraft:lava"
+            ],
+            1
+          ],
+          [
+            [
+              "minecraft:tuff",
+              "minecraft:stone"
+            ],
+            1
+          ],
+          [
+            [
+              "minecraft:andesite",
+              "minecraft:granite"
+            ],
+            1
+          ]
+        ],
+        "changed_to_hallmarks": [],
+        "nonvanilla": []
+      },
+      "candidate_refs": [
+        -678604832388
+      ],
+      "control_whole_sha": "a27f900bde83771eba21d04cc0533ba6a0c638a2c37ef1aae2183bd3cef66dc1",
+      "control_volume_sha": "031d79aba6443526c0199d6a89fd0ef8cad5c91643ef47bbda8c4ea35abc7cff",
+      "control_vs_old": {
+        "whole": 973,
+        "volume": 1,
+        "volume_exact": [
+          [
+            6090,
+            73,
+            -2501,
+            [
+              "minecraft:spruce_leaves",
+              [
+                [
+                  "distance",
+                  "3"
+                ],
+                [
+                  "persistent",
+                  "false"
+                ],
+                [
+                  "waterlogged",
+                  "false"
+                ]
+              ]
+            ],
+            [
+              "minecraft:spruce_leaves",
+              [
+                [
+                  "distance",
+                  "2"
+                ],
+                [
+                  "persistent",
+                  "false"
+                ],
+                [
+                  "waterlogged",
+                  "false"
+                ]
+              ]
+            ]
+          ]
+        ],
+        "y_extent": [
+          -62,
+          74
+        ],
+        "transitions": [
+          [
+            [
+              "minecraft:andesite",
+              "minecraft:stone"
+            ],
+            193
+          ],
+          [
+            [
+              "minecraft:granite",
+              "minecraft:stone"
+            ],
+            181
+          ],
+          [
+            [
+              "minecraft:tuff",
+              "minecraft:deepslate"
+            ],
+            106
+          ],
+          [
+            [
+              "minecraft:diorite",
+              "minecraft:stone"
+            ],
+            101
+          ],
+          [
+            [
+              "minecraft:andesite",
+              "minecraft:diorite"
+            ],
+            98
+          ],
+          [
+            [
+              "minecraft:granite",
+              "minecraft:deepslate"
+            ],
+            86
+          ],
+          [
+            [
+              "minecraft:dirt",
+              "minecraft:stone"
+            ],
+            77
+          ],
+          [
+            [
+              "minecraft:gravel",
+              "minecraft:granite"
+            ],
+            34
+          ],
+          [
+            [
+              "minecraft:stone",
+              "minecraft:coal_ore"
+            ],
+            30
+          ],
+          [
+            [
+              "minecraft:coal_ore",
+              "minecraft:stone"
+            ],
+            15
+          ],
+          [
+            [
+              "minecraft:copper_ore",
+              "minecraft:stone"
+            ],
+            13
+          ],
+          [
+            [
+              "minecraft:spruce_leaves",
+              "minecraft:spruce_leaves"
+            ],
+            13
+          ],
+          [
+            [
+              "minecraft:iron_ore",
+              "minecraft:stone"
+            ],
+            6
+          ],
+          [
+            [
+              "minecraft:diorite",
+              "minecraft:andesite"
+            ],
+            5
+          ],
+          [
+            [
+              "minecraft:gravel",
+              "minecraft:stone"
+            ],
+            4
+          ],
+          [
+            [
+              "minecraft:dirt",
+              "minecraft:diorite"
+            ],
+            4
+          ],
+          [
+            [
+              "minecraft:dirt",
+              "minecraft:granite"
+            ],
+            4
+          ],
+          [
+            [
+              "minecraft:air",
+              "minecraft:lava"
+            ],
+            1
+          ],
+          [
+            [
+              "minecraft:tuff",
+              "minecraft:stone"
+            ],
+            1
+          ],
+          [
+            [
+              "minecraft:andesite",
+              "minecraft:granite"
+            ],
+            1
+          ]
+        ],
+        "changed_to_hallmarks": [],
+        "nonvanilla": []
+      },
+      "candidate_vs_control": {
+        "whole": 0,
+        "volume": 0,
+        "volume_exact": [],
+        "y_extent": null,
+        "transitions": [],
+        "changed_to_hallmarks": [],
+        "nonvanilla": []
+      },
+      "whole_exact_equal": true,
+      "volume_exact_equal": true,
+      "transition_types_shared": [
+        [
+          "minecraft:air",
+          "minecraft:lava"
+        ],
+        [
+          "minecraft:andesite",
+          "minecraft:diorite"
+        ],
+        [
+          "minecraft:andesite",
+          "minecraft:granite"
+        ],
+        [
+          "minecraft:andesite",
+          "minecraft:stone"
+        ],
+        [
+          "minecraft:coal_ore",
+          "minecraft:stone"
+        ],
+        [
+          "minecraft:copper_ore",
+          "minecraft:stone"
+        ],
+        [
+          "minecraft:diorite",
+          "minecraft:andesite"
+        ],
+        [
+          "minecraft:diorite",
+          "minecraft:stone"
+        ],
+        [
+          "minecraft:dirt",
+          "minecraft:diorite"
+        ],
+        [
+          "minecraft:dirt",
+          "minecraft:granite"
+        ],
+        [
+          "minecraft:dirt",
+          "minecraft:stone"
+        ],
+        [
+          "minecraft:granite",
+          "minecraft:deepslate"
+        ],
+        [
+          "minecraft:granite",
+          "minecraft:stone"
+        ],
+        [
+          "minecraft:gravel",
+          "minecraft:granite"
+        ],
+        [
+          "minecraft:gravel",
+          "minecraft:stone"
+        ],
+        [
+          "minecraft:iron_ore",
+          "minecraft:stone"
+        ],
+        [
+          "minecraft:spruce_leaves",
+          "minecraft:spruce_leaves"
+        ],
+        [
+          "minecraft:stone",
+          "minecraft:coal_ore"
+        ],
+        [
+          "minecraft:tuff",
+          "minecraft:deepslate"
+        ],
+        [
+          "minecraft:tuff",
+          "minecraft:stone"
+        ]
+      ],
+      "candidate_only_transition_types": []
+    },
+    {
+      "clip": 2,
+      "chunk": [
+        381,
+        -158
+      ],
+      "old_whole_sha": "26136ce4c60f8764ddca6bf09e30a6e7cf76f91c6c4c9d83d5ce072237b0579f",
+      "candidate_whole_sha": "5a098a18a560b55e9d7f1e6ca3d508b915887efb38dd46204027d56f943a80eb",
+      "old_volume_sha": "e89daadc865cef8194a5be95c7921944ba8c12c669f589f3c1afdeff12b84509",
+      "candidate_volume_sha": "d1dcfed66325fcee60b8a78f7d67a9411e0422523f88a1bcf589ede1993f7506",
+      "candidate_vs_old": {
+        "whole": 1127,
+        "volume": 2,
+        "volume_exact": [
+          [
+            6101,
+            69,
+            -2513,
+            [
+              "minecraft:grass_block",
+              [
+                [
+                  "snowy",
+                  "false"
+                ]
+              ]
+            ],
+            [
+              "minecraft:grass_block",
+              [
+                [
+                  "snowy",
+                  "true"
+                ]
+              ]
+            ]
+          ],
+          [
+            6101,
+            70,
+            -2513,
+            [
+              "minecraft:grass",
+              []
+            ],
+            [
+              "minecraft:snow",
+              [
+                [
+                  "layers",
+                  "1"
+                ]
+              ]
+            ]
+          ]
+        ],
+        "y_extent": [
+          -60,
+          70
+        ],
+        "transitions": [
+          [
+            [
+              "minecraft:granite",
+              "minecraft:stone"
+            ],
+            559
+          ],
+          [
+            [
+              "minecraft:tuff",
+              "minecraft:deepslate"
+            ],
+            287
+          ],
+          [
+            [
+              "minecraft:andesite",
+              "minecraft:stone"
+            ],
+            146
+          ],
+          [
+            [
+              "minecraft:gravel",
+              "minecraft:deepslate"
+            ],
+            47
+          ],
+          [
+            [
+              "minecraft:andesite",
+              "minecraft:diorite"
+            ],
+            36
+          ],
+          [
+            [
+              "minecraft:granite",
+              "minecraft:deepslate"
+            ],
+            23
+          ],
+          [
+            [
+              "minecraft:dirt",
+              "minecraft:stone"
+            ],
+            11
+          ],
+          [
+            [
+              "minecraft:diorite",
+              "minecraft:stone"
+            ],
+            4
+          ],
+          [
+            [
+              "minecraft:coal_ore",
+              "minecraft:stone"
+            ],
+            4
+          ],
+          [
+            [
+              "minecraft:deepslate_diamond_ore",
+              "minecraft:deepslate"
+            ],
+            2
+          ],
+          [
+            [
+              "minecraft:iron_ore",
+              "minecraft:stone"
+            ],
+            2
+          ],
+          [
+            [
+              "minecraft:deepslate_redstone_ore",
+              "minecraft:deepslate"
+            ],
+            1
+          ],
+          [
+            [
+              "minecraft:diorite",
+              "minecraft:deepslate"
+            ],
+            1
+          ],
+          [
+            [
+              "minecraft:dirt",
+              "minecraft:andesite"
+            ],
+            1
+          ],
+          [
+            [
+              "minecraft:dirt",
+              "minecraft:grass_block"
+            ],
+            1
+          ],
+          [
+            [
+              "minecraft:grass_block",
+              "minecraft:grass_block"
+            ],
+            1
+          ],
+          [
+            [
+              "minecraft:grass",
+              "minecraft:snow"
+            ],
+            1
+          ]
+        ],
+        "changed_to_hallmarks": [],
+        "nonvanilla": []
+      },
+      "candidate_refs": [
+        -678604832388
+      ],
+      "control_whole_sha": "8bac47787721bc205091050a8d88cd7f4c93c94de8590bd28079581288f45aa1",
+      "control_volume_sha": "d1dcfed66325fcee60b8a78f7d67a9411e0422523f88a1bcf589ede1993f7506",
+      "control_vs_old": {
+        "whole": 1126,
+        "volume": 2,
+        "volume_exact": [
+          [
+            6101,
+            69,
+            -2513,
+            [
+              "minecraft:grass_block",
+              [
+                [
+                  "snowy",
+                  "false"
+                ]
+              ]
+            ],
+            [
+              "minecraft:grass_block",
+              [
+                [
+                  "snowy",
+                  "true"
+                ]
+              ]
+            ]
+          ],
+          [
+            6101,
+            70,
+            -2513,
+            [
+              "minecraft:grass",
+              []
+            ],
+            [
+              "minecraft:snow",
+              [
+                [
+                  "layers",
+                  "1"
+                ]
+              ]
+            ]
+          ]
+        ],
+        "y_extent": [
+          -60,
+          70
+        ],
+        "transitions": [
+          [
+            [
+              "minecraft:granite",
+              "minecraft:stone"
+            ],
+            559
+          ],
+          [
+            [
+              "minecraft:tuff",
+              "minecraft:deepslate"
+            ],
+            287
+          ],
+          [
+            [
+              "minecraft:andesite",
+              "minecraft:stone"
+            ],
+            146
+          ],
+          [
+            [
+              "minecraft:gravel",
+              "minecraft:deepslate"
+            ],
+            47
+          ],
+          [
+            [
+              "minecraft:andesite",
+              "minecraft:diorite"
+            ],
+            36
+          ],
+          [
+            [
+              "minecraft:granite",
+              "minecraft:deepslate"
+            ],
+            23
+          ],
+          [
+            [
+              "minecraft:dirt",
+              "minecraft:stone"
+            ],
+            11
+          ],
+          [
+            [
+              "minecraft:diorite",
+              "minecraft:stone"
+            ],
+            4
+          ],
+          [
+            [
+              "minecraft:coal_ore",
+              "minecraft:stone"
+            ],
+            4
+          ],
+          [
+            [
+              "minecraft:deepslate_diamond_ore",
+              "minecraft:deepslate"
+            ],
+            2
+          ],
+          [
+            [
+              "minecraft:iron_ore",
+              "minecraft:stone"
+            ],
+            2
+          ],
+          [
+            [
+              "minecraft:deepslate_redstone_ore",
+              "minecraft:deepslate"
+            ],
+            1
+          ],
+          [
+            [
+              "minecraft:diorite",
+              "minecraft:deepslate"
+            ],
+            1
+          ],
+          [
+            [
+              "minecraft:dirt",
+              "minecraft:andesite"
+            ],
+            1
+          ],
+          [
+            [
+              "minecraft:grass_block",
+              "minecraft:grass_block"
+            ],
+            1
+          ],
+          [
+            [
+              "minecraft:grass",
+              "minecraft:snow"
+            ],
+            1
+          ]
+        ],
+        "changed_to_hallmarks": [],
+        "nonvanilla": []
+      },
+      "candidate_vs_control": {
+        "whole": 1,
+        "volume": 0,
+        "volume_exact": [],
+        "y_extent": [
+          61,
+          61
+        ],
+        "transitions": [
+          [
+            [
+              "minecraft:dirt",
+              "minecraft:grass_block"
+            ],
+            1
+          ]
+        ],
+        "changed_to_hallmarks": [],
+        "nonvanilla": []
+      },
+      "whole_exact_equal": false,
+      "volume_exact_equal": true,
+      "transition_types_shared": [
+        [
+          "minecraft:andesite",
+          "minecraft:diorite"
+        ],
+        [
+          "minecraft:andesite",
+          "minecraft:stone"
+        ],
+        [
+          "minecraft:coal_ore",
+          "minecraft:stone"
+        ],
+        [
+          "minecraft:deepslate_diamond_ore",
+          "minecraft:deepslate"
+        ],
+        [
+          "minecraft:deepslate_redstone_ore",
+          "minecraft:deepslate"
+        ],
+        [
+          "minecraft:diorite",
+          "minecraft:deepslate"
+        ],
+        [
+          "minecraft:diorite",
+          "minecraft:stone"
+        ],
+        [
+          "minecraft:dirt",
+          "minecraft:andesite"
+        ],
+        [
+          "minecraft:dirt",
+          "minecraft:stone"
+        ],
+        [
+          "minecraft:granite",
+          "minecraft:deepslate"
+        ],
+        [
+          "minecraft:granite",
+          "minecraft:stone"
+        ],
+        [
+          "minecraft:grass",
+          "minecraft:snow"
+        ],
+        [
+          "minecraft:grass_block",
+          "minecraft:grass_block"
+        ],
+        [
+          "minecraft:gravel",
+          "minecraft:deepslate"
+        ],
+        [
+          "minecraft:iron_ore",
+          "minecraft:stone"
+        ],
+        [
+          "minecraft:tuff",
+          "minecraft:deepslate"
+        ]
+      ],
+      "candidate_only_transition_types": [
+        [
+          "minecraft:dirt",
+          "minecraft:grass_block"
+        ]
+      ]
+    },
+    {
+      "clip": 3,
+      "chunk": [
+        381,
+        -157
+      ],
+      "old_whole_sha": "784d4808c9f252a1f4401ce4cd6f189c405137b0ca7313983b364baf5d22a369",
+      "candidate_whole_sha": "93caff9464e98da0e568394d42a154a3b1132f406629e10584b23eb3a2ae7f88",
+      "old_volume_sha": "f599331fbf98f3c3b517ec8d67cc9bd94eb1c99e27451e7d5b1240d5ebfa3d3b",
+      "candidate_volume_sha": "f599331fbf98f3c3b517ec8d67cc9bd94eb1c99e27451e7d5b1240d5ebfa3d3b",
+      "candidate_vs_old": {
+        "whole": 5,
+        "volume": 0,
+        "volume_exact": [],
+        "y_extent": [
+          -34,
+          -34
+        ],
+        "transitions": [
+          [
+            [
+              "minecraft:air",
+              "minecraft:lava"
+            ],
+            5
+          ]
+        ],
+        "changed_to_hallmarks": [],
+        "nonvanilla": []
+      },
+      "candidate_refs": [],
+      "control_whole_sha": "93caff9464e98da0e568394d42a154a3b1132f406629e10584b23eb3a2ae7f88",
+      "control_volume_sha": "f599331fbf98f3c3b517ec8d67cc9bd94eb1c99e27451e7d5b1240d5ebfa3d3b",
+      "control_vs_old": {
+        "whole": 5,
+        "volume": 0,
+        "volume_exact": [],
+        "y_extent": [
+          -34,
+          -34
+        ],
+        "transitions": [
+          [
+            [
+              "minecraft:air",
+              "minecraft:lava"
+            ],
+            5
+          ]
+        ],
+        "changed_to_hallmarks": [],
+        "nonvanilla": []
+      },
+      "candidate_vs_control": {
+        "whole": 0,
+        "volume": 0,
+        "volume_exact": [],
+        "y_extent": null,
+        "transitions": [],
+        "changed_to_hallmarks": [],
+        "nonvanilla": []
+      },
+      "whole_exact_equal": true,
+      "volume_exact_equal": true,
+      "transition_types_shared": [
+        [
+          "minecraft:air",
+          "minecraft:lava"
+        ]
+      ],
+      "candidate_only_transition_types": []
+    }
+  ],
+  "scope": "actual independent cold semantic comparison; R9 historical observer HOLD preserved; natural variance is reported, not silently treated as equality"
+}

@@ -1,0 +1,37 @@
+{
+  "scope": "actual same private surgically absent slots, one original keeper; no natural boundary claim; separate cold vector audit required",
+  "mode": "r10",
+  "case_sha": "c5954aa894781498097609b8f844b343f7574f4e8c80f3c9a55167d9a84a25f1",
+  "source_manifest": "21b497b3f8d03ebc215cb6b4dfec42099c119f10b77629f1ca142135deee5e63",
+  "production": "49d60e19f5f28d2e48f00a7d6b29ddc9abe98cfbf119301aa3b5fbb0ec22861e",
+  "observer": "dc71521d8c882e4c2d4214287d91e6fd847ac0b397e4c03dd4b51521cfd608f1",
+  "source_unchanged": true,
+  "startup": [
+    3826572,
+    3826508
+  ],
+  "raw": "70d8292b18d395131cad7559e6074d184a8c83a3e375cc0e80c1d9fc4004c7b9",
+  "proof": [
+    "NATIVE_SEAM133 START private same-surgery candidate clone; keeper original FULL, three named Anvil slots absent, same ordinary actor (6104.5, 240.0, -2503.5)",
+    "NATIVE_SEAM133 TRUE_REJECTED_ADMISSION root decision=-1",
+    "NATIVE_SEAM133 TRUE_NEW_ROOT BoundingBox{minX=6087, minY=68, minZ=-2523, maxX=6105, maxY=79, maxZ=-2501} keeper=381,-157",
+    "NATIVE_SEAM133 CANDIDATE_FULL clip=0 pos=[380, -158] refs={-678604832388} whole=45d89a2da17a7682591bf83a8f83259456f8c51d15f5797c7b293bc95316d090 volume=fee71f4906da2f7ad91590028ff1155fad082388cec1f02aba233bf4a0d1477c",
+    "NATIVE_SEAM133 CANDIDATE_FULL clip=1 pos=[380, -157] refs={-678604832388} whole=c5d98ba06a3aa1a5445bd32953ea59c159e4c7ef8550c1229807cd3636478678 volume=4f0ad4c6821aafe68bba66242de4920f431b54db8ad204e150a3bec2ba33904d",
+    "NATIVE_SEAM133 CANDIDATE_FULL clip=2 pos=[381, -158] refs={-678604832388} whole=aef690768b763dece88236f7ebd9da9cd34b36cf466d0c8727293eeadda1648a volume=ae648350149be106d42ac938142c9f7fd3a3097f2611c0590f1a8e387fcc42ed",
+    "NATIVE_SEAM133 CANDIDATE_FULL clip=3 pos=[381, -157] refs={} whole=f52a4cd9dab9822ebe348da20dfb9a2b5bf1978151dbca34a5e90b8e8959bf31 volume=bc6922647f5effa21fcbab09524ffc2b441ec3b306da43ba80addccec2a1698a",
+    "NATIVE_SEAM133 CANDIDATE_PASS actual root persistent rejection and exact reference distinction; independent same-surgery state-vector audit required age=140",
+    "NATIVE_SEAM133 STOP_NOW"
+  ],
+  "dimensions": [
+    "minecraft:overworld",
+    "minecraft:the_end",
+    "minecraft:the_nether",
+    "riftstrata:far_rift"
+  ],
+  "four_dimensions": true,
+  "exit": 0,
+  "eof": true,
+  "no_forceload": true,
+  "zero_lines": 4,
+  "passed": true
+}
