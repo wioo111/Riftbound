@@ -1,0 +1,194 @@
+{
+  "DIM-1/data/capabilities.dat": {
+    "sha256": "9dad459b3f201df11aafab8f80ff8b27efcbd7332062fdccb74a9dc734c16b92",
+    "bytes": 48
+  },
+  "DIM-1/data/raids.dat": {
+    "sha256": "7f954ad21a59a7848716115ee51b224a16c7fa08e93e9f3d0cfef4ed1ba38b6c",
+    "bytes": 90
+  },
+  "DIM1/data/capabilities.dat": {
+    "sha256": "9dad459b3f201df11aafab8f80ff8b27efcbd7332062fdccb74a9dc734c16b92",
+    "bytes": 48
+  },
+  "DIM1/data/raids_end.dat": {
+    "sha256": "7f954ad21a59a7848716115ee51b224a16c7fa08e93e9f3d0cfef4ed1ba38b6c",
+    "bytes": 90
+  },
+  "advancements/68880000-0000-4000-8000-000000000001.json": {
+    "sha256": "89d2e70c80bc073d8aef71887e63a4a6eb656044214aac412dbae184e89bb683",
+    "bytes": 1994
+  },
+  "advancements/68880000-0000-4000-8000-000000000002.json": {
+    "sha256": "a76e311b5ee4e22e6c50dcda1dce3f875a39d5e845591007a1854b46fc1beda0",
+    "bytes": 1994
+  },
+  "advancements/6e91f55d-4c2f-47ad-a877-000000000288.json": {
+    "sha256": "7b658e82962d06fe68a1affc6b3c933b0d1787d4c71597ec196135e46361b726",
+    "bytes": 4448
+  },
+  "advancements/f9b9d491-4e60-423c-9611-000000000159.json": {
+    "sha256": "d7b9614679d9654578598369a9f21a452cd13b7ccb939f1f2277931c0161fc9f",
+    "bytes": 2049
+  },
+  "data/capabilities.dat": {
+    "sha256": "9dad459b3f201df11aafab8f80ff8b27efcbd7332062fdccb74a9dc734c16b92",
+    "bytes": 48
+  },
+  "data/chunks.dat": {
+    "sha256": "4f9e967c9c3efa779b3e027e60db35020ef3a380e32be321623495da2f43d2dd",
+    "bytes": 59
+  },
+  "data/raids.dat": {
+    "sha256": "7f954ad21a59a7848716115ee51b224a16c7fa08e93e9f3d0cfef4ed1ba38b6c",
+    "bytes": 90
+  },
+  "data/random_sequences.dat": {
+    "sha256": "59b0ebaead6455546e6a1cdb6ac98c43f5e75e3770de7f0d4dde616efb54036a",
+    "bytes": 455
+  },
+  "data/riftstrata_blood_night.dat": {
+    "sha256": "834f168191b57d4693b1397b80c6fd2a04901da111f6f3f053844d7ce696847c",
+    "bytes": 122
+  },
+  "dimensions/riftstrata/far_rift/data/capabilities.dat": {
+    "sha256": "9dad459b3f201df11aafab8f80ff8b27efcbd7332062fdccb74a9dc734c16b92",
+    "bytes": 48
+  },
+  "dimensions/riftstrata/far_rift/data/raids.dat": {
+    "sha256": "7f954ad21a59a7848716115ee51b224a16c7fa08e93e9f3d0cfef4ed1ba38b6c",
+    "bytes": 90
+  },
+  "entities/r.-1.-1.mca": {
+    "sha256": "c5cd76de84f4af7f32c792157991023cd4f567b32ebe59c44c5a37a29df124d4",
+    "bytes": 106496
+  },
+  "entities/r.-1.0.mca": {
+    "sha256": "70f0952c07f54499ca550e413510905b712d577c4e4c21f96632a292061d7fab",
+    "bytes": 49152
+  },
+  "entities/r.0.-1.mca": {
+    "sha256": "de10b6ed0524a4c562e7690a3c2c1bdd655bf08f3b1444f889b08c1ae4fc23ee",
+    "bytes": 32768
+  },
+  "entities/r.0.0.mca": {
+    "sha256": "e92795d58b5a64c504d71775b78da26f386021076528d194df311fa08d7b8540",
+    "bytes": 20480
+  },
+  "entities/r.10.6.mca": {
+    "sha256": "cef3f5cf3dba01010ec1594d9fe297b360f029e998d3275f7d144b03ec1c7c81",
+    "bytes": 28672
+  },
+  "entities/r.10.7.mca": {
+    "sha256": "9b076a2109bb3fab390a08180d5b51daa5bb7b479ffa193568ad8cd94d10ad2a",
+    "bytes": 167936
+  },
+  "level.dat": {
+    "sha256": "79b040f2af219c04a7c0585e3123a4ef3a036691988162055fe4482cf037b0aa",
+    "bytes": 42327
+  },
+  "level.dat_old": {
+    "sha256": "5da6abfe530ebe0e929e3c87fdd6db59d3f4fdc822533a4a16fd44ebd6fdc186",
+    "bytes": 42327
+  },
+  "playerdata/68880000-0000-4000-8000-000000000001.dat": {
+    "sha256": "a8d04464e84d9feaa5ff0f55c3de59d4904f241413c97e813f42cb5d9af04bf1",
+    "bytes": 879
+  },
+  "playerdata/68880000-0000-4000-8000-000000000002.dat": {
+    "sha256": "0a1111617f030c92cd5423adcecf145fb7aca776c147c96575e09196ca8c527c",
+    "bytes": 880
+  },
+  "playerdata/6e91f55d-4c2f-47ad-a877-000000000288.dat": {
+    "sha256": "44d30e6206bd66b7dddbc328cfa729fdab96b23ade06f72b3f74bbc9a8586a64",
+    "bytes": 1171
+  },
+  "playerdata/f9b9d491-4e60-423c-9611-000000000159.dat": {
+    "sha256": "1ce351e162d623ee0b41c435bc6ce516a858c1aebd78f9bc3de3a56d55e5bbe9",
+    "bytes": 918
+  },
+  "poi/r.-1.-1.mca": {
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0
+  },
+  "poi/r.-1.0.mca": {
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0
+  },
+  "poi/r.0.-1.mca": {
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0
+  },
+  "poi/r.0.0.mca": {
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0
+  },
+  "poi/r.10.6.mca": {
+    "sha256": "fa7d3cd5a3440f883528dce800118df1482a6bbdacd4a818f6daf7c2e4095611",
+    "bytes": 12288
+  },
+  "poi/r.10.7.mca": {
+    "sha256": "dda77136e83d697b72f3bdded3b34d1876e4d91832da5f721f1bf31381442bda",
+    "bytes": 20480
+  },
+  "poi/r.11.6.mca": {
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0
+  },
+  "poi/r.11.7.mca": {
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0
+  },
+  "region/r.-1.-1.mca": {
+    "sha256": "9a43471f47aa3e676300143f8753f3e04f6c43f1868ed1b3dd8d5c7e420dcd37",
+    "bytes": 5701632
+  },
+  "region/r.-1.0.mca": {
+    "sha256": "730fdd167732bd9cbc042e034961bfe94d099b9d3aff324d3cc4ac4101663442",
+    "bytes": 2740224
+  },
+  "region/r.0.-1.mca": {
+    "sha256": "9c7aabf5193f15027b6ec861aeb01a13d6a5a9be7e4b0809a6eafafceca5f9d1",
+    "bytes": 3010560
+  },
+  "region/r.0.0.mca": {
+    "sha256": "512c018934711d8a6a5f342b04e21b72fe988f5dd26907b8c66de21bf835a066",
+    "bytes": 1581056
+  },
+  "region/r.10.6.mca": {
+    "sha256": "47358e3b945e185107f1c95c1c93df157600a5c7083db8689982f813a542b30f",
+    "bytes": 2117632
+  },
+  "region/r.10.7.mca": {
+    "sha256": "693dd2633b72c9a17e39f1145d666a68d0ecd0972a63140cc18d3e945a982654",
+    "bytes": 3358720
+  },
+  "region/r.11.6.mca": {
+    "sha256": "97c37a77bf9ac5915b0221c7617a350567e3a624cd0c76bc68c74311b0ca66f4",
+    "bytes": 299008
+  },
+  "region/r.11.7.mca": {
+    "sha256": "edb6879951e807bc11092938c2514e9d4644b00b1f42d31f42ed3428bf6e8a79",
+    "bytes": 442368
+  },
+  "serverconfig/forge-server.toml": {
+    "sha256": "03c9b7a3a401c3103f6ab046293e1c95c532cb435fd7b18e86acf3861a8e2b96",
+    "bytes": 1491
+  },
+  "stats/68880000-0000-4000-8000-000000000001.json": {
+    "sha256": "1e19b8eeaf3179cd90ac8a9906785a644db1cfa624f9ffdc03bb7186f2dc9b30",
+    "bytes": 200
+  },
+  "stats/68880000-0000-4000-8000-000000000002.json": {
+    "sha256": "1e19b8eeaf3179cd90ac8a9906785a644db1cfa624f9ffdc03bb7186f2dc9b30",
+    "bytes": 200
+  },
+  "stats/6e91f55d-4c2f-47ad-a877-000000000288.json": {
+    "sha256": "e9838bf8046d4287f58804c72033215ac7a49cf7533378f8ee3794c7c20a25b9",
+    "bytes": 235
+  },
+  "stats/f9b9d491-4e60-423c-9611-000000000159.json": {
+    "sha256": "9b3e94528138da285133be634ffda35a32872d6028b2889794554650692b4153",
+    "bytes": 204
+  }
+}

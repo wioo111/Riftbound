@@ -1,0 +1,28 @@
+{
+  "passed": true,
+  "clean": true,
+  "rc": 0,
+  "eof": true,
+  "dims": [
+    "minecraft:overworld",
+    "minecraft:the_end",
+    "minecraft:the_nether",
+    "riftstrata:far_rift"
+  ],
+  "stop": [
+    "native-result"
+  ],
+  "markers": [
+    "COLD68_RECIPIENT NORMAL uuid=68880000-0000-4000-8000-000000000001 particles=2 count=7 sound=1 xyz=5432.5,105.5,3655.5 volume=0.8 pitch=0.6 hp=20.0",
+    "COLD68_RECIPIENT NORMAL uuid=68880000-0000-4000-8000-000000000002 particles=0 count=0 sound=1 xyz=5432.5,105.5,3655.5 volume=0.8 pitch=0.6 hp=20.0",
+    "COLD68_RECIPIENT FORGE_CANCEL uuid=68880000-0000-4000-8000-000000000001 particles=2 count=7 sound=0 xyz=5432.5,105.5,3655.5 volume=0.8 pitch=0.6 hp=20.0",
+    "COLD68_RECIPIENT FORGE_CANCEL uuid=68880000-0000-4000-8000-000000000002 particles=0 count=0 sound=0 xyz=5432.5,105.5,3655.5 volume=0.8 pitch=0.6 hp=20.0",
+    "COLD68_TERMINAL PASS arm=A native pulse two real connections; controlled initial actor positions; no natural acquisition claim"
+  ],
+  "old_donor_unchanged": true,
+  "forced": false,
+  "raw_sha": "5ff9ea75ab4b417157c80b0f2625f54a5607a6f39589da0ebfc7579fc918efb0",
+  "production": "a5be27b229dfc2b96d84091bcc64a294a541a53badbea817bac18067d6e88eb6",
+  "observer": "c1c8576aa6adfe2b1a9ced731b8026818a2a9691e9e1fa9b0454ac24d8c8964f",
+  "elapsed": 88.05942068500735
+}

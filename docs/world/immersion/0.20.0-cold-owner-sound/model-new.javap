@@ -1,0 +1,75 @@
+Compiled from "KingSlimeRenderer.java"
+final class dev.riftstrata.client.KingSlimeRenderer$Model extends dev.riftstrata.client.ArrivalModel<dev.riftstrata.kingslime.KingSlime> {
+  private static final net.minecraft.resources.ResourceLocation GEO;
+
+  private static final net.minecraft.resources.ResourceLocation TEX;
+
+  private static final net.minecraft.resources.ResourceLocation ANIM;
+
+  private dev.riftstrata.client.KingSlimeRenderer$Model();
+    Code:
+       0: aload_0
+       1: invokespecial #1                  // Method dev/riftstrata/client/ArrivalModel."<init>":()V
+       4: return
+
+  public net.minecraft.resources.ResourceLocation getModelResource(dev.riftstrata.kingslime.KingSlime);
+    Code:
+       0: getstatic     #7                  // Field GEO:Lnet/minecraft/resources/ResourceLocation;
+       3: areturn
+
+  public net.minecraft.resources.ResourceLocation getTextureResource(dev.riftstrata.kingslime.KingSlime);
+    Code:
+       0: getstatic     #13                 // Field TEX:Lnet/minecraft/resources/ResourceLocation;
+       3: areturn
+
+  public net.minecraft.resources.ResourceLocation getAnimationResource(dev.riftstrata.kingslime.KingSlime);
+    Code:
+       0: getstatic     #16                 // Field ANIM:Lnet/minecraft/resources/ResourceLocation;
+       3: areturn
+
+  public net.minecraft.resources.ResourceLocation getAnimationResource(software.bernie.geckolib.core.animatable.GeoAnimatable);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: checkcast     #19                 // class dev/riftstrata/kingslime/KingSlime
+       5: invokevirtual #21                 // Method getAnimationResource:(Ldev/riftstrata/kingslime/KingSlime;)Lnet/minecraft/resources/ResourceLocation;
+       8: areturn
+
+  public net.minecraft.resources.ResourceLocation getTextureResource(software.bernie.geckolib.core.animatable.GeoAnimatable);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: checkcast     #19                 // class dev/riftstrata/kingslime/KingSlime
+       5: invokevirtual #25                 // Method getTextureResource:(Ldev/riftstrata/kingslime/KingSlime;)Lnet/minecraft/resources/ResourceLocation;
+       8: areturn
+
+  public net.minecraft.resources.ResourceLocation getModelResource(software.bernie.geckolib.core.animatable.GeoAnimatable);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: checkcast     #19                 // class dev/riftstrata/kingslime/KingSlime
+       5: invokevirtual #28                 // Method getModelResource:(Ldev/riftstrata/kingslime/KingSlime;)Lnet/minecraft/resources/ResourceLocation;
+       8: areturn
+
+  static {};
+    Code:
+       0: new           #31                 // class net/minecraft/resources/ResourceLocation
+       3: dup
+       4: ldc           #35                 // String riftstrata
+       6: ldc           #37                 // String geo/king_slime.geo.json
+       8: invokespecial #39                 // Method net/minecraft/resources/ResourceLocation."<init>":(Ljava/lang/String;Ljava/lang/String;)V
+      11: putstatic     #7                  // Field GEO:Lnet/minecraft/resources/ResourceLocation;
+      14: new           #31                 // class net/minecraft/resources/ResourceLocation
+      17: dup
+      18: ldc           #35                 // String riftstrata
+      20: ldc           #42                 // String textures/entity/king_slime.png
+      22: invokespecial #39                 // Method net/minecraft/resources/ResourceLocation."<init>":(Ljava/lang/String;Ljava/lang/String;)V
+      25: putstatic     #13                 // Field TEX:Lnet/minecraft/resources/ResourceLocation;
+      28: new           #31                 // class net/minecraft/resources/ResourceLocation
+      31: dup
+      32: ldc           #35                 // String riftstrata
+      34: ldc           #44                 // String animations/king_slime.animation.json
+      36: invokespecial #39                 // Method net/minecraft/resources/ResourceLocation."<init>":(Ljava/lang/String;Ljava/lang/String;)V
+      39: putstatic     #16                 // Field ANIM:Lnet/minecraft/resources/ResourceLocation;
+      42: return
+}

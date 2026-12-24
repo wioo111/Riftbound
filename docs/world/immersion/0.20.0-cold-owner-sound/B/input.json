@@ -1,0 +1,14 @@
+{
+  "seed": -50119,
+  "arm": "B",
+  "prod": "92311d0e4df2789490bb6a5f923a47fcd4be5b76a74ff9208737fc4c444bc15a",
+  "donor": "8d8f2fbf486e7ec2191f7486ae11cd03caf2bf543ab762b3270fb556be24f848",
+  "observer": "c1c8576aa6adfe2b1a9ced731b8026818a2a9691e9e1fa9b0454ac24d8c8964f",
+  "changes": [
+    "dev/riftstrata/client/KingSlimeRenderer$Model.class",
+    "dev/riftstrata/client/KingSlimeRenderer.class",
+    "dev/riftstrata/encounter/ColdFrontHint.class"
+  ],
+  "unrelated_audited_members": "KingSlimeRenderer.class and KingSlimeRenderer$Model.class client-only; native probe has no rendering; mapped nested Model javap -p -c A/B identical SHA a825d076295467fbb777ecf0430af9d520d7fd3eda992562afa5f893bc3d8bd4 (root independent receipt)",
+  "scope": "actual production pulse called by private probe at two true existing snowy stands; controlled initial placement and Forge sound cancellation; no scheduler/combat/natural-acquisition claim"
+}
