@@ -49,7 +49,15 @@ public final class FarRiftPortal {
         var level = player.serverLevel();
         if (player.isSpectator() || player.isPassenger() || player.isSleeping() || !player.isAlive()) return;
         if (event.getItemStack().isEmpty()) {
-            keylessReturn(event, player, level);
+            if (level.dimension().equals(Level.OVERWORLD)
+                    && player.getEyePosition().distanceToSqr(Vec3.atCenterOf(event.getPos())) <= 25) {
+                // Reading an actual gate is just an inspection. Leave vanilla
+                // interaction and the deliberate shard activation path untouched.
+                var axis = frameAxis(level,event.getPos());
+                if(axis.isPresent()) tell(player,repaired(level,event.getPos(),axis.get()) ? "ready" : "repair");
+            } else {
+                keylessReturn(event, player, level);
+            }
             return;
         }
         if (!event.getItemStack().is(Items.AMETHYST_SHARD)) return;
