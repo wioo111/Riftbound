@@ -916,7 +916,48 @@ final class WayfindingTargets {
         return new Wayfinding.Result(AREA,level.dimension(),site,"stored_structure_site",candidate.toLong());
     }
 
+    static boolean genericSurvey(Target t){
+        return surveyId(t)!=null && !storedOnlySurvey(t);
+    }
+
+    private static ChunkPos placementChunk(ServerLevel level,RandomSpreadStructurePlacement placement,BlockPos origin,int dx,int dz){
+        int spacing=placement.spacing();
+        int gx=Math.floorDiv(origin.getX()>>4,spacing)+dx;
+        int gz=Math.floorDiv(origin.getZ()>>4,spacing)+dz;
+        return placement.getPotentialStructureChunk(level.getSeed(),gx*spacing,gz*spacing);
+    }
+
+    /** Only reorder a wholly non-FULL ring. If any exact live root chunk can
+     * be read now, keep the historical ring order and first live entrance.
+     * Distance is the exact same midpoint used for every unloaded survey lead.
+     * No region access, generation, or chunk request occurs here. */
+    @Nullable static int[] genericSurveyRingOrder(ServerLevel level,Target t,BlockPos origin,int first,int last){
+        if(!genericSurvey(t)||!((first==1&&last==8)||(first==9&&last==24)))return null;
+        var set=level.registryAccess().registryOrThrow(Registries.STRUCTURE_SET).get(t.set());
+        var structure=level.registryAccess().registryOrThrow(Registries.STRUCTURE).get(t.structure());
+        if(!(structure instanceof net.minecraft.world.level.levelgen.structure.structures.JigsawStructure)
+                ||set==null||set.structures().size()!=1||set.structures().get(0).structure().value()!=structure
+                ||!(set.placement() instanceof RandomSpreadStructurePlacement placement))return null;
+        var chunks=level.getChunkSource();
+        int count=last-first+1;
+        Integer[] order=new Integer[count];
+        long[] distance=new long[count];
+        for(int i=first;i<=last;i++){
+            int[] offset=Wayfinding.ringOffset(i);
+            var candidate=placementChunk(level,placement,origin,offset[0],offset[1]);
+            if(chunks.getChunkNow(candidate.x,candidate.z)!=null)return null;
+            order[i-first]=i;
+            var site=new BlockPos(candidate.getMiddleBlockX(),64,candidate.getMiddleBlockZ());
+            distance[i-first]=Wayfinding.horizontalDistance(origin,site);
+        }
+        java.util.Arrays.sort(order,java.util.Comparator.comparingLong((Integer i)->distance[i-first]).thenComparingInt(i->i));
+        int[] result=new int[count];
+        for(int i=0;i<count;i++)result[i]=order[i];
+        return result;
+    }
+
     @Nullable static Wayfinding.Result potential(ServerLevel level, Target t, BlockPos origin, int dx, int dz,
+                                                  @Nullable Wayfinding.Result best,
                                                   java.util.function.Consumer<AbyssScan> defer) {
         int x, z;
         Structure structure = null;
@@ -927,10 +968,7 @@ final class WayfindingTargets {
             var set = level.registryAccess().registryOrThrow(Registries.STRUCTURE_SET).get(t.set());
             structure = structureRegistry.get(t.structure());
             if (structure == null || set == null || !(set.placement() instanceof RandomSpreadStructurePlacement placement)) return null;
-            int spacing = placement.spacing();
-            int gx = Math.floorDiv(origin.getX() >> 4, spacing) + dx;
-            int gz = Math.floorDiv(origin.getZ() >> 4, spacing) + dz;
-            var candidate = placement.getPotentialStructureChunk(level.getSeed(), gx * spacing, gz * spacing);
+            var candidate = placementChunk(level,placement,origin,dx,dz);
             // Includes the installed structure-set frequency and exclusion zones, never a chunk read.
             if (!placement.isStructureChunk(chunks.getGeneratorState(),candidate.x,candidate.z)) return null;
             x = candidate.getMiddleBlockX();
@@ -960,12 +998,15 @@ final class WayfindingTargets {
                 if (set.structures().size()!=1 || set.structures().get(0).structure().value()!=structure
                         || !Wayfinding.surveyUsable(level,survey,candidate.toLong())) return null;
                 if (!(structure instanceof net.minecraft.world.level.levelgen.structure.structures.JigsawStructure))return null;
+                var site=new BlockPos(candidate.getMiddleBlockX(),64,candidate.getMiddleBlockZ());
+                // Live roots were handled above, before any rank pruning. For
+                // an unloaded root the best possible result is a stored AREA.
+                if(Wayfinding.skipGenericSurveyMetadata(best,origin,site))return null;
                 // Native locator metadata can refute an already generated old chunk
                 // without loading its terrain. No actual world chunk is requested.
                 boolean absentHeader=noSavedChunkHeader(level,candidate);
                 var presence=level.structureManager().checkStructurePresence(candidate,structure,false);
                 if (presence==net.minecraft.world.level.levelgen.structure.StructureCheckResult.START_NOT_PRESENT) return null;
-                var site=new BlockPos(candidate.getMiddleBlockX(),64,candidate.getMiddleBlockZ());
                 if(!level.getWorldBorder().isWithinBounds(site))return null;
                 if(presence==net.minecraft.world.level.levelgen.structure.StructureCheckResult.START_PRESENT)
                     return new Wayfinding.Result(AREA,level.dimension(),site,survey.equals(id("corruption_ravine"))?"stored_corruption_site":"stored_structure_site",candidate.toLong());

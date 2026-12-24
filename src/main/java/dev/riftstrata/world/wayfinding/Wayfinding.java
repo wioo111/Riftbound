@@ -89,6 +89,7 @@ public final class Wayfinding {
         int step;
         long storedOuterRingStarted = -1;
         Result best;
+        @Nullable int[] genericSurveyOrder;
         @Nullable WayfindingTargets.AbyssScan abyssScan;
         void detachAbyssScan(){
             if(abyssScan!=null){abyssScan.detach();abyssScan=null;}
@@ -566,10 +567,16 @@ public final class Wayfinding {
                 job.storedOuterRingStarted = level.getGameTime();
             }
         }
-        int[] offset = ringOffset(distant);
+        int offsetIndex=distant;
+        if(distant>0&&WayfindingTargets.genericSurvey(job.target)){
+            int first=distant<=8?1:9,last=distant<=8?8:24;
+            if(distant==first)job.genericSurveyOrder=WayfindingTargets.genericSurveyRingOrder(level,job.target,job.origin,first,last);
+            if(job.genericSurveyOrder!=null)offsetIndex=job.genericSurveyOrder[distant-first];
+        }
+        int[] offset = ringOffset(offsetIndex);
         if(WayfindingTargets.storedOnlySurvey(job.target) && state.abyssInFlight.size()>=MAX_JOBS)
             return true; // ordinary bounded result/miss; never dispatch a seventh native read
-        var lead = WayfindingTargets.potential(level, job.target, job.origin, offset[0], offset[1],scan->{
+        var lead = WayfindingTargets.potential(level, job.target, job.origin, offset[0], offset[1],job.best,scan->{
             state.abyssInFlight.add(scan);
             job.abyssScan=scan;
         });
@@ -640,6 +647,12 @@ public final class Wayfinding {
         return "generated_structure_area".equals(r.evidence())?3:
             ("stored_corruption_site".equals(r.evidence())||"stored_structure_site".equals(r.evidence()))?2:
             ("detached_corruption_plan".equals(r.evidence())||"detached_structure_plan".equals(r.evidence()))?1:0;
+    }
+
+    static boolean skipGenericSurveyMetadata(@Nullable Result best,BlockPos origin,BlockPos site){
+        if(best==null||best.status()!=Status.AREA)return false;
+        int rank=surveyRank(best);
+        return rank>2 || rank==2 && horizontalDistance(origin,site)>=horizontalDistance(origin,best.position());
     }
 
     private static boolean isTelescopeLandmark(Job job) {
