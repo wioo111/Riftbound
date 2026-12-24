@@ -1,0 +1,14 @@
+{
+  "donor": "/workspace/scratch/8b668d397669/close-crafts/brush/run-brush-v4-cold-2029/CloseBrushSynthetic",
+  "seed": 2029,
+  "target": [
+    8,
+    85
+  ],
+  "present": false,
+  "files": 33,
+  "bytes": 17143387,
+  "daylightCycle": true,
+  "randomTickSpeed": 3,
+  "coldLog": "f3a708c81b2435887409a2b4fdff1c22a6efb46922fd85981c367803c038fe09"
+}
