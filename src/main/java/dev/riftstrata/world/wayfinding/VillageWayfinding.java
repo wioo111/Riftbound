@@ -70,10 +70,10 @@ public final class VillageWayfinding {
     public static Optional<MerchantChart> merchantChart(ServerLevel level, BlockPos origin, ResourceLocation target) {
         var real=chart(level,origin,target).filter(c->!Wayfinding.isInvalidated(level,target,c.anchor()));
         if(real.isPresent()){var c=real.get();return Optional.of(new MerchantChart(c.route(),c.anchor(),null));}
-        if(!CORRUPTION.equals(target))return Optional.empty();
+        if(!WayfindingTargets.isSurveyTarget(target))return Optional.empty();
         var r=Wayfinding.resolve(level,origin,target);
         if(r.status()!=Wayfinding.Status.AREA || r.surveyRoot()==null || !level.dimension().equals(r.dimension())
-                || !Wayfinding.knownSurvey(level,r.surveyRoot())) return Optional.empty();
+                || !Wayfinding.knownSurvey(level,target,r.surveyRoot())) return Optional.empty();
         var root=new net.minecraft.world.level.ChunkPos(r.surveyRoot());
         var site=new BlockPos(root.getMiddleBlockX(),64,root.getMiddleBlockZ());
         return Optional.of(new MerchantChart(ROUTES.get(target),site,r.surveyRoot()));
@@ -82,7 +82,7 @@ public final class VillageWayfinding {
     public static Optional<ItemStack> newMerchantExplorationMap(ServerLevel level, BlockPos origin, ResourceLocation target) {
         return merchantChart(level,origin,target).flatMap(c->{
             if(c.surveyRoot()==null)return newExplorationMap(level,origin,target);
-            if(!Wayfinding.knownSurvey(level,c.surveyRoot()))return Optional.empty();
+            if(!Wayfinding.knownSurvey(level,c.route().target(),c.surveyRoot()))return Optional.empty();
             var map=createMap(level,new Chart(c.route(),c.anchor()));
             var proof=map.getOrCreateTagElement(MAP_TAG);
             proof.putString("kind","planned_structure");proof.putLong("root",c.surveyRoot());
@@ -139,14 +139,14 @@ public final class VillageWayfinding {
         ResourceLocation target = mapTarget(map);
         var proof = map.getTagElement(MAP_TAG);
         if(isSurvey(map)){
-            if(!CORRUPTION.equals(target) || !proof.contains("root",net.minecraft.nbt.Tag.TAG_LONG)
+            if(!WayfindingTargets.isSurveyTarget(target) || !proof.contains("root",net.minecraft.nbt.Tag.TAG_LONG)
                     || !proof.contains("anchor",net.minecraft.nbt.Tag.TAG_LONG)
                     || !"minecraft:overworld".equals(proof.getString("dimension")))return true;
             var root=new net.minecraft.world.level.ChunkPos(proof.getLong("root"));
             var site=BlockPos.of(proof.getLong("anchor"));
             if(site.getX()!=root.getMiddleBlockX() || site.getZ()!=root.getMiddleBlockZ() || site.getY()!=64)return true;
             // Old maps held by players are never edited. This only filters new merchant offers.
-            return level.dimension().equals(net.minecraft.world.level.Level.OVERWORLD) && !Wayfinding.knownSurvey(level,root.toLong());
+            return level.dimension().equals(net.minecraft.world.level.Level.OVERWORLD) && !Wayfinding.knownSurvey(level,target,root.toLong());
         }
         if (target == null || proof == null || !proof.contains("anchor", net.minecraft.nbt.Tag.TAG_LONG)
             || !level.dimension().location().toString().equals(proof.getString("dimension"))) return false;

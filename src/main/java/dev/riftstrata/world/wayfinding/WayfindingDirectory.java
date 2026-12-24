@@ -35,23 +35,33 @@ final class WayfindingDirectory extends SavedData {
 
     private final Map<Integer,ItemStack> replacements = new LinkedHashMap<>();
 
-    // Explicit surveyed corruption roots are separate from true entrances and
-    // demolition records. Cap permanently; never forget a witnessed negative.
+    // Surveyed roots are separate from true entrances/demolitions; an equal
+    // coordinate in a different route never inherits the other route's proof.
     private static final int MAX_SURVEYS=4096;
-    private final Map<Long,Boolean> surveys=new LinkedHashMap<>();
-    boolean hasSurvey(long root){return surveys.containsKey(root);}
-    boolean surveyUsable(long root){
-        return surveys.containsKey(root)?!surveys.get(root):surveys.size()<MAX_SURVEYS;
+    private record SurveyKey(ResourceLocation target,long root){}
+    private final Map<SurveyKey,Boolean> surveys=new LinkedHashMap<>();
+    boolean hasSurvey(ResourceLocation target,long root){return surveys.containsKey(new SurveyKey(target,root));}
+    boolean surveyUsable(ResourceLocation target,long root){
+        if(!WayfindingTargets.isSurveyTarget(target))return false;
+        var key=new SurveyKey(target,root);
+        return surveys.containsKey(key)?!surveys.get(key):surveys.size()<MAX_SURVEYS;
     }
-    boolean rememberSurvey(long root){
-        if(!surveyUsable(root))return false;
-        if(surveys.putIfAbsent(root,false)==null)setDirty();
+    boolean rememberSurvey(ResourceLocation target,long root){
+        if(!surveyUsable(target,root))return false;
+        if(surveys.putIfAbsent(new SurveyKey(target,root),false)==null)setDirty();
         return true;
     }
-    void observeSurvey(long root,boolean actual){
-        if(!actual && Boolean.FALSE.equals(surveys.get(root))){
-            surveys.put(root,true);setDirty();
+    void observeSurvey(ResourceLocation target,long root,boolean actual){
+        var key=new SurveyKey(target,root);
+        if(!actual && Boolean.FALSE.equals(surveys.get(key))){
+            surveys.put(key,true);setDirty();
         }
+    }
+    private void readSurvey(ResourceLocation target,long root,boolean invalid){
+        if(!WayfindingTargets.isSurveyTarget(target))return;
+        var key=new SurveyKey(target,root);
+        if(surveys.containsKey(key)||surveys.size()<MAX_SURVEYS)
+            surveys.merge(key,invalid,(a,b)->a||b);
     }
 
     ItemStack replacement(int oldId) { return replacements.getOrDefault(oldId,ItemStack.EMPTY).copy(); }
@@ -237,9 +247,28 @@ final class WayfindingDirectory extends SavedData {
         var surveyed=value.getList("CorruptionSurveys",Tag.TAG_COMPOUND);
         for(int i=0;i<Math.min(surveyed.size(),MAX_SURVEYS);i++){
             var row=surveyed.getCompound(i);
-            if(row.contains("Root",Tag.TAG_LONG))d.surveys.putIfAbsent(row.getLong("Root"),row.getBoolean("Invalid"));
+            if(row.contains("Root",Tag.TAG_LONG))d.readSurvey(VillageWayfinding.CORRUPTION,row.getLong("Root"),row.getBoolean("Invalid"));
         }
-        d.setDirty(false);
+        var legacy = new LinkedHashMap<>(d.surveys);
+        var typed=value.getList("StructureSurveys",Tag.TAG_COMPOUND);
+        Map<SurveyKey,Boolean> typedRead=new LinkedHashMap<>();
+        for(int i=0;i<Math.min(typed.size(),MAX_SURVEYS);i++){
+            var row=typed.getCompound(i);var target=ResourceLocation.tryParse(row.getString("Target"));
+            if(WayfindingTargets.isSurveyTarget(target)&&row.contains("Root",Tag.TAG_LONG)){
+                long root=row.getLong("Root");boolean invalid=row.getBoolean("Invalid");
+                d.readSurvey(target,root,invalid);
+                var key=new SurveyKey(target,root);
+                if(typedRead.containsKey(key)||typedRead.size()<MAX_SURVEYS)
+                    typedRead.merge(key,invalid,(a,b)->a||b);
+            }
+        }
+        Map<SurveyKey,Boolean> purpleProjection=new LinkedHashMap<>();
+        d.surveys.forEach((key,invalid)->{
+            if(VillageWayfinding.CORRUPTION.equals(key.target()))purpleProjection.put(key,invalid);
+        });
+        // Save a genuine legacy or conflicting record migration once; clean
+        // already-migrated saves remain read-only until ordinary evidence changes.
+        d.setDirty(!d.surveys.equals(typedRead)||!legacy.equals(purpleProjection));
         return d;
     }
 
@@ -271,10 +300,14 @@ final class WayfindingDirectory extends SavedData {
         }
         if(!surveys.isEmpty()){
             var surveyed=new ListTag();
-            surveys.forEach((root,invalid)->{
-                var row=new CompoundTag();row.putLong("Root",root);row.putBoolean("Invalid",invalid);surveyed.add(row);
+            var typed=new ListTag();
+            surveys.forEach((key,invalid)->{
+                var row=new CompoundTag();row.putLong("Root",key.root());row.putBoolean("Invalid",invalid);
+                if(VillageWayfinding.CORRUPTION.equals(key.target()))surveyed.add(row.copy());
+                row.putString("Target",key.target().toString());typed.add(row);
             });
             value.put("CorruptionSurveys",surveyed);
+            value.put("StructureSurveys",typed);
         }
         return value;
     }

@@ -43,6 +43,13 @@ final class WayfindingTargets {
 
     private static ResourceLocation id(String s) { return new ResourceLocation("riftstrata", s); }
     static Target get(ResourceLocation id) { return TARGETS.get(id); }
+    static final List<ResourceLocation> SURVEY_TARGETS=List.of(id("corruption_ravine"),id("wild_badlands_settlement"),id("far_rift_ring"));
+    @Nullable static ResourceLocation surveyId(@Nullable Target t){
+        if(t==null || !Level.OVERWORLD.equals(t.dimension()))return null;
+        for(var key:SURVEY_TARGETS)if(t.equals(get(key)))return key;
+        return null;
+    }
+    static boolean isSurveyTarget(ResourceLocation key){return key!=null&&SURVEY_TARGETS.contains(key);}
     static java.util.List<ResourceLocation> withEntrances(ResourceKey<Level> key) {
         return TARGETS.entrySet().stream().filter(e -> e.getValue().dimension().equals(key)
                 && (crystal(e.getValue()) || e.getValue().structure() != null && !e.getValue().recipe().isEmpty())).map(Map.Entry::getKey).toList();
@@ -168,7 +175,7 @@ final class WayfindingTargets {
         if (start == null || !start.isValid() || start.getPieces().size() > 8) return null;
         var center = start.getBoundingBox().getCenter();
         if (!level.getWorldBorder().isWithinBounds(center)) return null;
-        Long surveyRoot="corruption".equals(t.recipe()) && start.getPieces().size()==1
+        Long surveyRoot=surveyId(t)!=null && start.getPieces().size()==1
             ? start.getChunkPos().toLong():null;
         Wayfinding.Result best = new Wayfinding.Result(AREA,level.dimension(),center,"generated_structure_area",surveyRoot);
         for (var raw : start.getPieces()) {
@@ -566,8 +573,9 @@ final class WayfindingTargets {
         }
     }
 
-    static boolean hasCorruptionRoot(ServerLevel level, LevelChunk chunk) {
-        var type=level.registryAccess().registryOrThrow(Registries.STRUCTURE).get(id("corruption_rift"));
+    static boolean hasSurveyRoot(ServerLevel level,ResourceLocation target, LevelChunk chunk) {
+        if(!isSurveyTarget(target))return false;
+        var type=level.registryAccess().registryOrThrow(Registries.STRUCTURE).get(get(target).structure());
         if(type==null)return false;
         var start=chunk.getStartForStructure(type);
         return start!=null && start.isValid() && start.getChunkPos().equals(chunk.getPos()) && start.getPieces().size()==1;
@@ -598,10 +606,11 @@ final class WayfindingTargets {
                 return start != null && start.isValid() && level.getWorldBorder().isWithinBounds(start.getBoundingBox().getCenter())
                         ? fromStart(level,t,start,origin) : null;
             }
-            if ("corruption".equals(t.recipe())) {
+            var survey=surveyId(t);
+            if (survey!=null) {
                 if (!(structure instanceof net.minecraft.world.level.levelgen.structure.structures.JigsawStructure)
                         || set.structures().size()!=1 || set.structures().get(0).structure().value()!=structure
-                        || !Wayfinding.surveyUsable(level,candidate.toLong())) return null;
+                        || !Wayfinding.surveyUsable(level,survey,candidate.toLong())) return null;
                 // Native locator metadata can refute an already generated old chunk
                 // without loading its terrain. No actual world chunk is requested.
                 boolean absentHeader=noSavedChunkHeader(level,candidate);
@@ -610,7 +619,7 @@ final class WayfindingTargets {
                 var site=new BlockPos(candidate.getMiddleBlockX(),64,candidate.getMiddleBlockZ());
                 if(!level.getWorldBorder().isWithinBounds(site))return null;
                 if(presence==net.minecraft.world.level.levelgen.structure.StructureCheckResult.START_PRESENT)
-                    return new Wayfinding.Result(AREA,level.dimension(),site,"stored_corruption_site",candidate.toLong());
+                    return new Wayfinding.Result(AREA,level.dimension(),site,survey.equals(id("corruption_ravine"))?"stored_corruption_site":"stored_structure_site",candidate.toLong());
                 // CHUNK_LOAD_NEEDED also covers old or unreadable metadata. Only
                 // a positively absent region slot AND no native pending/stored root
                 // may be treated as ungenerated. An I/O error never guesses a map.
@@ -629,7 +638,7 @@ final class WayfindingTargets {
                         || !(start.getPieces().get(0) instanceof PoolElementStructurePiece)) return null;
                 var center=start.getBoundingBox().getCenter();
                 if(level.isOutsideBuildHeight(center)||!level.getWorldBorder().isWithinBounds(center))return null;
-                return new Wayfinding.Result(AREA,level.dimension(),site,"detached_corruption_plan",candidate.toLong());
+                return new Wayfinding.Result(AREA,level.dimension(),site,survey.equals(id("corruption_ravine"))?"detached_corruption_plan":"detached_structure_plan",candidate.toLong());
             }
         } else {
             x = ((origin.getX() >> 7) << 7) + 64 + dx * 384;

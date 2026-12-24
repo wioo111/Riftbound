@@ -32,6 +32,7 @@ import net.minecraftforge.fml.common.Mod;
 public final class VillageWaypointTrades {
     private static final String NEXT_FREE_LEAD = "riftstrata:wayfinding_next_area_lead";
     private static final ResourceLocation CRYSTAL = id("crystal_cavern");
+    private static final ResourceLocation RING = id("far_rift_ring");
     private static final String OFFER_FLAG = "riftstrata:wayfinding_offer_issued";
     private static final int MAX_QUEUED = 24, WARM_EVERY = 40, REFRESH_DELAY = 4800;
     // Six N1 jobs may each use 121 loaded checks plus 26 placement steps.
@@ -227,9 +228,11 @@ public final class VillageWaypointTrades {
             noteActiveVisit(level, origin, customer);
 
         ResourceLocation preferred = contextual(level, origin);
+        boolean ringTier=merchant instanceof Villager && tier>=4;
         var candidates = VillageWayfinding.routes().stream().filter(r -> r.level() <= tier)
             .sorted(java.util.Comparator
-                .comparingInt((VillageWayfinding.Route route) -> priority(route.target(), preferred)))
+                .comparingInt((VillageWayfinding.Route route) ->
+                    ringTier && RING.equals(route.target()) ? -1 : priority(route.target(), preferred)))
             .map(route -> VillageWayfinding.merchantChart(level, origin, route.target()))
             .flatMap(java.util.Optional::stream).toList();
         if (candidates.isEmpty() && !merchant.getPersistentData().getBoolean(OFFER_FLAG)) {
@@ -243,10 +246,13 @@ public final class VillageWaypointTrades {
             var found = VillageWayfinding.mapTarget(offer.getResult());
             if (found != null) offered.add(found);
         }
-        int slots = tier >= 3 && merchant instanceof Villager ? 2 : 1;
+        int baseSlots = merchant instanceof Villager ? Math.min(3,tier) : 1;
         for (var chart : candidates) {
-            if (offered.size() >= slots) break;
             if (offered.contains(chart.route().target())) continue;
+            // The novice map does not consume the apprentice's unlock. The
+            // expert's optional fourth slot is reserved for a real ring chart.
+            int slots=baseSlots+(ringTier && (offered.contains(RING) || RING.equals(chart.route().target()))?1:0);
+            if(offered.size()>=slots)continue;
             VillageWayfinding.newMerchantExplorationMap(level, origin, chart.route().target()).ifPresent(map -> {
                 offers.add(new MerchantOffer(new ItemStack(Items.EMERALD, chart.route().emeralds()),
                     new ItemStack(Items.COMPASS), map, merchant instanceof WanderingTrader ? 1 : 4, 5, .05f));
