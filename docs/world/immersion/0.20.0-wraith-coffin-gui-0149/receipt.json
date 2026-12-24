@@ -1,0 +1,18 @@
+{
+  "actual_product": "0149ad4e6d78305a181d59c6d4145fbda5470096298187151e6bb346ec7ed028",
+  "raw_log_sha": "0df6181356eac7ed56d0765e05404bf1aa63c1452d7de043157f467c7903513e",
+  "driver_raw_sha": "ebf7faf7997245362711e0dd2d771e3ae1843c1087916f838e0999a365a66cf4",
+  "original_fixture_tree": "4ac2f0b01a8c79fc06d1c90a6e00d99ad6155aad57009da006574f348ba03d50",
+  "original_unchanged": true,
+  "java_exit": 0,
+  "four_dim_save": true,
+  "videos": {
+    "wraith-chase-stop.mkv": "63c31519f7a71e9b5daefb7e730c2b39bf9f3b5fd9c6bfd89800d610cfb1e622",
+    "coffin-native-walk.mkv": "cb45e37b8c1d513d944a5a00799cbbbcbeb8baa5a6ce251da433cfc034ca9153"
+  },
+  "wraith_audio_mean_db": -43.0,
+  "wraith_audio_max_db": -9.6,
+  "coffin_audio_mean_db": -43.6,
+  "coffin_audio_max_db": -10.0,
+  "scope": "controlled exact old synthetic donor; Wraith dark/pale screenshot visible and actual native 18s clip subtitle veil parts/Wraith takes shape/player hurt; movement verified changed native position; precise tail turn not shown. Coffin actual native summon/position changes in 15s clip but player fell from test platform, no accepted hit/lid visual claim. No broad issue closure."
+}

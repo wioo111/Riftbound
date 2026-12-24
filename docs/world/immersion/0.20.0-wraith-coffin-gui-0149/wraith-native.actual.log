@@ -1,0 +1,116 @@
+focus True
+key t
+wait .4
+text /summon riftstrata:wraith 76.5 80 0.5 {Tags:[qa294295],PersistenceRequired:1b}
+wait .7
+key Return
+wait 0.7
+
+
+NATIVE FEEDBACK /summon riftstrata:wraith 76.5 80 0.5 {Tags:[qa294295],PersistenceRequired:1b} ['[22:01:34] [Server thread/INFO] [minecraft/MinecraftServer]: [Court64Stock: Summoned new Wraith]', '[22:01:34] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Summoned new Wraith']
+focus True
+key t
+wait .4
+text /data get entity @e[type=riftstrata:wraith,tag=qa294295,limit=1] UUID
+wait .7
+key Return
+wait 0.7
+
+
+NATIVE FEEDBACK /data get entity @e[type=riftstrata:wraith,tag=qa294295,limit=1] UUID ['[22:01:38] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Wraith has the following entity data: [I; 1587677659, 487868986, -1772399579, 222257640]']
+focus True
+key t
+wait .4
+text /tp @s 76.5 80 5 facing entity @e[type=riftstrata:wraith,tag=qa294295,limit=1] eyes
+wait .7
+key Return
+wait 0.7
+
+
+NATIVE FEEDBACK /tp @s 76.5 80 5 facing entity @e[type=riftstrata:wraith,tag=qa294295,limit=1] eyes ['[22:01:44] [Server thread/INFO] [minecraft/MinecraftServer]: [Court64Stock: Teleported Court64Stock to 76.500000, 80.000000, 5.500000]', '[22:01:44] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Teleported Court64Stock to 76.500000, 80.000000, 5.500000']
+shot wraith-dark-leaf-frame
+
+
+focus True
+key t
+wait .4
+text /tp @s 76.5 80 -5 facing entity @e[type=riftstrata:wraith,tag=qa294295,limit=1] eyes
+wait .7
+key Return
+wait 0.7
+
+
+NATIVE FEEDBACK /tp @s 76.5 80 -5 facing entity @e[type=riftstrata:wraith,tag=qa294295,limit=1] eyes ['[22:01:50] [Server thread/INFO] [minecraft/MinecraftServer]: [Court64Stock: Teleported Court64Stock to 76.500000, 80.000000, -4.500000]', '[22:01:50] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Teleported Court64Stock to 76.500000, 80.000000, -4.500000']
+shot wraith-pale-wall-frame
+
+
+focus True
+key t
+wait .4
+text /tp @s 78.5 80 7.5 facing entity @e[type=riftstrata:wraith,tag=qa294295,limit=1] eyes
+wait .7
+key Return
+wait 0.7
+
+
+NATIVE FEEDBACK /tp @s 78.5 80 7.5 facing entity @e[type=riftstrata:wraith,tag=qa294295,limit=1] eyes ['[22:01:56] [Server thread/INFO] [minecraft/MinecraftServer]: [Court64Stock: Teleported Court64Stock to 78.500000, 80.000000, 7.500000]', '[22:01:56] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Teleported Court64Stock to 78.500000, 80.000000, 7.500000']
+focus True
+key t
+wait .4
+text /data get entity @e[type=riftstrata:wraith,tag=qa294295,limit=1] Pos
+wait .7
+key Return
+wait 0.7
+
+
+NATIVE FEEDBACK /data get entity @e[type=riftstrata:wraith,tag=qa294295,limit=1] Pos ['[22:02:01] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Wraith has the following entity data: [82.82881680405134d, 80.0d, 2.809901337356438d]']
+Arm 1: survival approach/turn, fixed camera yaw to initial Wraith; use real movement, no source/target edits.
+video-start wraith-chase-stop 18
+key t
+wait .35
+text /gamemode survival
+wait .5
+key Return
+wait 1.2
+key w 0.8
+wait .8
+key a 0.9
+wait 1
+key d 0.9
+button-down 3
+wait 2.5
+button-up 3
+shot wraith-active-lowparticles
+key t
+wait .35
+text /gamemode creative
+wait .5
+key Return
+wait 6
+video None
+
+
+focus True
+key t
+wait .4
+text /data get entity @e[type=riftstrata:wraith,tag=qa294295,limit=1] Pos
+wait .7
+key Return
+wait 0.7
+
+
+NATIVE FEEDBACK /data get entity @e[type=riftstrata:wraith,tag=qa294295,limit=1] Pos ['[22:02:25] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Wraith has the following entity data: [77.71491671581606d, 80.0d, 2.412594720084832d]']
+focus True
+key t
+wait .4
+text /data get entity @e[type=riftstrata:wraith,tag=qa294295,limit=1] Health
+wait .7
+key Return
+wait 0.7
+
+
+NATIVE FEEDBACK /data get entity @e[type=riftstrata:wraith,tag=qa294295,limit=1] Health ['[22:02:30] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Wraith has the following entity data: 18.0f']
+shot wraith-after-disengage
+
+
+Review actual clip movement/stop and manifest text/audio. Stationary, occluded, missed transition => scoped HOLD. Do not infer motion from resource alone.

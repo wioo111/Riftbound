@@ -1,0 +1,103 @@
+focus True
+key t
+wait .4
+text /data get entity @s playerGameType
+wait .7
+key Return
+wait 0.7
+
+
+NATIVE FEEDBACK /data get entity @s playerGameType ['[22:03:11] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Court64Stock has the following entity data: 1']
+focus True
+key t
+wait .4
+text /summon riftstrata:coffin_revenant 95.5 80 0.5 {Tags:[qa294295],PersistenceRequired:1b}
+wait .7
+key Return
+wait 0.7
+
+
+NATIVE FEEDBACK /summon riftstrata:coffin_revenant 95.5 80 0.5 {Tags:[qa294295],PersistenceRequired:1b} ['[22:03:17] [Server thread/INFO] [minecraft/MinecraftServer]: [Court64Stock: Summoned new Coffin Revenant]', '[22:03:17] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Summoned new Coffin Revenant']
+focus True
+key t
+wait .4
+text /data get entity @e[type=riftstrata:coffin_revenant,tag=qa294295,limit=1] UUID
+wait .7
+key Return
+wait 0.7
+
+
+NATIVE FEEDBACK /data get entity @e[type=riftstrata:coffin_revenant,tag=qa294295,limit=1] UUID ['[22:03:22] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Coffin Revenant has the following entity data: [I; -74198293, 1751924988, -1192556275, -696975972]']
+focus True
+key t
+wait .4
+text /tp @s 95.5 80 -7 facing entity @e[type=riftstrata:coffin_revenant,tag=qa294295,limit=1] eyes
+wait .7
+key Return
+wait 0.7
+
+
+NATIVE FEEDBACK /tp @s 95.5 80 -7 facing entity @e[type=riftstrata:coffin_revenant,tag=qa294295,limit=1] eyes ['[22:03:28] [Server thread/INFO] [minecraft/MinecraftServer]: [Court64Stock: Teleported Court64Stock to 95.500000, 80.000000, -6.500000]', '[22:03:28] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Teleported Court64Stock to 95.500000, 80.000000, -6.500000']
+focus True
+key t
+wait .4
+text /data get entity @e[type=riftstrata:coffin_revenant,tag=qa294295,limit=1] Pos
+wait .7
+key Return
+wait 0.7
+
+
+NATIVE FEEDBACK /data get entity @e[type=riftstrata:coffin_revenant,tag=qa294295,limit=1] Pos ['[22:03:33] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Coffin Revenant has the following entity data: [95.50209888787855d, 80.0d, -6.224817395075121d]']
+focus True
+key t
+wait .4
+text /item replace entity @s weapon.mainhand with minecraft:stone_sword
+wait .7
+key Return
+wait 0.7
+
+
+NATIVE FEEDBACK /item replace entity @s weapon.mainhand with minecraft:stone_sword ['[22:03:38] [Server thread/INFO] [minecraft/MinecraftServer]: [Court64Stock: Replaced a slot on Court64Stock with [Stone Sword]]', '[22:03:38] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Replaced a slot on Court64Stock with [Stone Sword]']
+video-start coffin-native-walk 15
+key t
+wait .35
+text /gamemode survival
+wait .5
+key Return
+wait 2
+key s 1.3
+button-down 3
+wait 3
+button-up 3
+shot coffin-walking-lowparticles
+key t
+wait .3
+text /gamemode creative
+wait .5
+key Return
+wait 6
+video None
+
+
+focus True
+key t
+wait .4
+text /data get entity @e[type=riftstrata:coffin_revenant,tag=qa294295,limit=1] Pos
+wait .7
+key Return
+wait 0.7
+
+
+Traceback (most recent call last):
+  File "/workspace/scratch/8b668d397669/qa-final-gui-prep/Run-WraithCoffin294295-0149-PRIVATE/batch-native-text.py", line 115, in <module>
+    elif arm=='coffin':coffin()
+                       ^^^^^^^^
+  File "/workspace/scratch/8b668d397669/qa-final-gui-prep/Run-WraithCoffin294295-0149-PRIVATE/batch-native-text.py", line 79, in coffin
+    pos(C);hp(C)
+    ^^^^^^
+  File "/workspace/scratch/8b668d397669/qa-final-gui-prep/Run-WraithCoffin294295-0149-PRIVATE/batch-native-text.py", line 24, in pos
+    return actual(f'/data get entity {sel} Pos','following entity data')
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/8b668d397669/qa-final-gui-prep/Run-WraithCoffin294295-0149-PRIVATE/batch-native-text.py", line 22, in actual
+    raise RuntimeError(f'HOLD absent actual feedback {s} {new[-300:]}')
+RuntimeError: HOLD absent actual feedback /data get entity @e[type=riftstrata:coffin_revenant,tag=qa294295,limit=1] Pos 

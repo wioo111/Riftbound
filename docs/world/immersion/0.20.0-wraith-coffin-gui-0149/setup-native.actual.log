@@ -1,0 +1,203 @@
+focus True
+key t
+wait .4
+text /data get entity @s playerGameType
+wait .7
+key Return
+wait 0.7
+
+
+NATIVE FEEDBACK /data get entity @s playerGameType ['[22:00:02] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Court64Stock has the following entity data: 1']
+focus True
+key t
+wait .4
+text /difficulty
+wait .7
+key Return
+wait 0.7
+
+
+NATIVE FEEDBACK /difficulty ['[22:00:05] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] The difficulty is Normal']
+focus True
+key t
+wait .4
+text /gamerule doMobSpawning false
+wait .7
+key Return
+wait 0.7
+
+
+NATIVE FEEDBACK /gamerule doMobSpawning false ['[22:00:09] [Server thread/INFO] [minecraft/MinecraftServer]: [Court64Stock: Gamerule doMobSpawning is now set to: false]', '[22:00:09] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Gamerule doMobSpawning is now set to: false']
+focus True
+key t
+wait .4
+text /gamerule doDaylightCycle false
+wait .7
+key Return
+wait 0.7
+
+
+NATIVE FEEDBACK /gamerule doDaylightCycle false ['[22:00:12] [Server thread/INFO] [minecraft/MinecraftServer]: [Court64Stock: Gamerule doDaylightCycle is now set to: false]', '[22:00:12] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Gamerule doDaylightCycle is now set to: false']
+focus True
+key t
+wait .4
+text /gamerule doWeatherCycle false
+wait .7
+key Return
+wait 0.7
+
+
+NATIVE FEEDBACK /gamerule doWeatherCycle false ['[22:00:16] [Server thread/INFO] [minecraft/MinecraftServer]: [Court64Stock: Gamerule doWeatherCycle is now set to: false]', '[22:00:16] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Gamerule doWeatherCycle is now set to: false']
+focus True
+key t
+wait .4
+text /weather clear
+wait .7
+key Return
+wait 0.7
+
+
+NATIVE FEEDBACK /weather clear ['[22:00:19] [Server thread/INFO] [minecraft/MinecraftServer]: [Court64Stock: Set the weather to clear]', '[22:00:19] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Set the weather to clear']
+focus True
+key t
+wait .4
+text /time set 18000
+wait .7
+key Return
+wait 0.7
+
+
+NATIVE FEEDBACK /time set 18000 ['[22:00:22] [Server thread/INFO] [minecraft/MinecraftServer]: [Court64Stock: Set the time to 18000]', '[22:00:22] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Set the time to 18000']
+focus True
+key t
+wait .4
+text /tp @s 80.5 83 0.5 0 0
+wait .7
+key Return
+wait 0.7
+
+
+NATIVE FEEDBACK /tp @s 80.5 83 0.5 0 0 ['[22:00:25] [Server thread/INFO] [minecraft/MinecraftServer]: [Court64Stock: Teleported Court64Stock to 80.500000, 83.000000, 0.500000]', '[22:00:25] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Teleported Court64Stock to 80.500000, 83.000000, 0.500000']
+focus True
+key t
+wait .4
+text /fill 68 79 -12 104 79 12 stone
+wait .7
+key Return
+wait 0.7
+
+
+NATIVE FEEDBACK /fill 68 79 -12 104 79 12 stone ['[22:00:29] [Server thread/INFO] [minecraft/MinecraftServer]: [Court64Stock: Successfully filled 925 block(s)]', '[22:00:29] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Successfully filled 925 block(s)']
+focus True
+key t
+wait .4
+text /fill 68 80 10 104 84 10 birch_planks
+wait .7
+key Return
+wait 0.7
+
+
+NATIVE FEEDBACK /fill 68 80 10 104 84 10 birch_planks ['[22:00:32] [Server thread/INFO] [minecraft/MinecraftServer]: [Court64Stock: Successfully filled 185 block(s)]', '[22:00:32] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Successfully filled 185 block(s)']
+focus True
+key t
+wait .4
+text /fill 69 80 -10 82 84 -10 dark_oak_leaves[persistent=true]
+wait .7
+key Return
+wait 0.7
+
+
+NATIVE FEEDBACK /fill 69 80 -10 82 84 -10 dark_oak_leaves[persistent=true] ['[22:00:37] [Server thread/INFO] [minecraft/MinecraftServer]: [Court64Stock: Successfully filled 70 block(s)]', '[22:00:37] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Successfully filled 70 block(s)']
+focus True
+key t
+wait .4
+text /fill 69 80 -10 69 84 -10 dark_oak_log
+wait .7
+key Return
+wait 0.7
+
+
+NATIVE FEEDBACK /fill 69 80 -10 69 84 -10 dark_oak_log ['[22:00:41] [Server thread/INFO] [minecraft/MinecraftServer]: [Court64Stock: Successfully filled 5 block(s)]', '[22:00:41] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Successfully filled 5 block(s)']
+focus True
+key t
+wait .4
+text /fill 82 80 -10 82 84 -10 dark_oak_log
+wait .7
+key Return
+wait 0.7
+
+
+NATIVE FEEDBACK /fill 82 80 -10 82 84 -10 dark_oak_log ['[22:00:45] [Server thread/INFO] [minecraft/MinecraftServer]: [Court64Stock: Successfully filled 5 block(s)]', '[22:00:45] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Successfully filled 5 block(s)']
+focus True
+key t
+wait .4
+text /tp @s 78.5 80 4.5 180 0
+wait .7
+key Return
+wait 0.7
+
+
+NATIVE FEEDBACK /tp @s 78.5 80 4.5 180 0 ['[22:00:48] [Server thread/INFO] [minecraft/MinecraftServer]: [Court64Stock: Teleported Court64Stock to 78.500000, 80.000000, 4.500000]', '[22:00:48] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Teleported Court64Stock to 78.500000, 80.000000, 4.500000']
+shot controlled-backgrounds
+
+
+focus True
+key t
+wait .4
+text /item replace entity @s armor.head with minecraft:iron_helmet
+wait .7
+key Return
+wait 0.7
+
+
+NATIVE FEEDBACK /item replace entity @s armor.head with minecraft:iron_helmet ['[22:00:54] [Server thread/INFO] [minecraft/MinecraftServer]: [Court64Stock: Replaced a slot on Court64Stock with [Iron Helmet]]', '[22:00:54] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Replaced a slot on Court64Stock with [Iron Helmet]']
+focus True
+key t
+wait .4
+text /item replace entity @s armor.chest with minecraft:iron_chestplate
+wait .7
+key Return
+wait 0.7
+
+
+NATIVE FEEDBACK /item replace entity @s armor.chest with minecraft:iron_chestplate ['[22:00:58] [Server thread/INFO] [minecraft/MinecraftServer]: [Court64Stock: Replaced a slot on Court64Stock with [Iron Chestplate]]', '[22:00:58] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Replaced a slot on Court64Stock with [Iron Chestplate]']
+focus True
+key t
+wait .4
+text /item replace entity @s armor.legs with minecraft:iron_leggings
+wait .7
+key Return
+wait 0.7
+
+
+NATIVE FEEDBACK /item replace entity @s armor.legs with minecraft:iron_leggings ['[22:01:03] [Server thread/INFO] [minecraft/MinecraftServer]: [Court64Stock: Replaced a slot on Court64Stock with [Iron Leggings]]', '[22:01:03] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Replaced a slot on Court64Stock with [Iron Leggings]']
+focus True
+key t
+wait .4
+text /item replace entity @s armor.feet with minecraft:iron_boots
+wait .7
+key Return
+wait 0.7
+
+
+NATIVE FEEDBACK /item replace entity @s armor.feet with minecraft:iron_boots ['[22:01:07] [Server thread/INFO] [minecraft/MinecraftServer]: [Court64Stock: Replaced a slot on Court64Stock with [Iron Boots]]', '[22:01:07] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Replaced a slot on Court64Stock with [Iron Boots]']
+focus True
+key t
+wait .4
+text /item replace entity @s weapon.offhand with minecraft:shield
+wait .7
+key Return
+wait 0.7
+
+
+NATIVE FEEDBACK /item replace entity @s weapon.offhand with minecraft:shield ['[22:01:12] [Server thread/INFO] [minecraft/MinecraftServer]: [Court64Stock: Replaced a slot on Court64Stock with [Shield]]', '[22:01:12] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Replaced a slot on Court64Stock with [Shield]']
+focus True
+key t
+wait .4
+text /give @s minecraft:bread 8
+wait .7
+key Return
+wait 0.7
+
+
+NATIVE FEEDBACK /give @s minecraft:bread 8 ['[22:01:15] [Server thread/INFO] [minecraft/MinecraftServer]: [Court64Stock: Gave 8 [Bread] to Court64Stock]', '[22:01:15] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Gave 8 [Bread] to Court64Stock']
