@@ -57,7 +57,20 @@ def verify():
         assert f"visibleRig(boss,frustum,x,y,z,{radius},{lower},{upper})" in compact(read(f"client/{file}.java"))
     assert "boss.getType()==Riftstrata.RAY.get()&&visibleRig" in compact(read("client/RayRenderer.java"))
     assert "booleanisPushable(){returnfalse;}" in compact(read("FroststoneGuardian.java"))
-    print("Presence 253: source contracts and four legacy exterior-camera counterexamples passed; no runtime or visual claim.")
+    # King Slime's visible crown sits outside the actual vanilla culling
+    # top at full health. Its cosmetic envelope scales with current width,
+    # never changes the dynamic hitbox, and uses the existing distance gate.
+    slime = compact(read("client/KingSlimeRenderer.java"))
+    assert "floatscale=e.width()/4.2f;" in slime
+    assert "visibleRig(e,frustum,x,y,z,3.75*scale,-1.0*scale,5.0*scale)" in slime
+    assert "super.shouldRender(e,frustum,x,y,z)" in slime
+    assert "EntityDimensions.scalable(width(),width()*.64f)" in compact(read("kingslime/KingSlime.java"))
+    model=json.loads((GEO/"king_slime.geo.json").read_text(encoding="utf-8"))["minecraft:geometry"][0]
+    royal=next(b for b in model["bones"] if b["name"]=="royal")
+    crown=max(c["origin"][1]+c["size"][1] for c in royal["cubes"] if "rotation" not in c)/16
+    assert crown==3.65625 and 4.2*.64+.5<3.37<crown
+    assert model["description"]["visible_bounds_height"]==6 and model["description"]["visible_bounds_offset"][1]==2
+    print("Presence 253: source contracts, four legacy exterior-camera counterexamples and dynamic slime crown envelope passed; no runtime or visual claim.")
 
 
 if __name__ == "__main__":
