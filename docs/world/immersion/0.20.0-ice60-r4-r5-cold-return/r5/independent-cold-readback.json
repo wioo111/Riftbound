@@ -1,0 +1,787 @@
+{
+  "scope": "natural existing ice_v1 -50119 actual route/loot/lever/cold escape and revisit; not new generation or complete #60",
+  "original_manifest": "3a2abff51d681f03f6525a17f865d90d8c7f5df9ced30e664f522f177a9d845d",
+  "raw": [
+    "1e5d3d785b8f6a27df0047292f79da1d18449fe3c934a0afa6922e262489be88",
+    "ba63a59067f3d3bcafb27e2da790d486fcefcf113c6594b633a86add2f53fecd",
+    "b7c862b96638d3b7d664c07890c03e27869510227be6c128eb287025b822e170"
+  ],
+  "sealed_manifests": [
+    "cd019761c7a95da773a54f219a22c549678dca93f1d075d518433652972b8de8",
+    "9847f03ad05af75e608506de64a132bde3f6f35369b37a181f450c04508b9b26",
+    "a13abdc39701a347750403cb8caa448b9a88f0c209a39addf540e0ea0a87ed8b"
+  ],
+  "original": {
+    "piece": {
+      "BB": [
+        5434,
+        93,
+        3640,
+        5439,
+        98,
+        3650
+      ],
+      "PosZ": 3640,
+      "PosX": 5439,
+      "pool_element": {
+        "location": "riftstrata:ancient/micro_ice_temple_1",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "element_type": "minecraft:single_pool_element"
+      },
+      "PosY": 93,
+      "rotation": "CLOCKWISE_90",
+      "id": "minecraft:jigsaw",
+      "GD": 0,
+      "O": -1,
+      "ground_level_delta": 1,
+      "junctions": []
+    },
+    "barrel": {
+      "LootTable": "riftstrata:chests/crafts/ice_temple_record",
+      "keepPacked": 0,
+      "x": 5437,
+      "y": 94,
+      "z": 3648,
+      "id": "minecraft:barrel",
+      "LootTableSeed": 2351166111727656350
+    },
+    "lever": {
+      "Properties": {
+        "face": "wall",
+        "powered": "false",
+        "facing": "south"
+      },
+      "Name": "minecraft:lever"
+    },
+    "lamp": {
+      "Properties": {
+        "lit": "false"
+      },
+      "Name": "minecraft:redstone_lamp"
+    },
+    "lamp_ticks": [],
+    "water": [
+      {
+        "Properties": {
+          "level": "0"
+        },
+        "Name": "minecraft:water"
+      },
+      {
+        "Properties": {
+          "level": "0"
+        },
+        "Name": "minecraft:water"
+      },
+      {
+        "Properties": {
+          "level": "0"
+        },
+        "Name": "minecraft:water"
+      }
+    ],
+    "ladder": [
+      {
+        "Properties": {
+          "waterlogged": "false",
+          "facing": "west"
+        },
+        "Name": "minecraft:ladder"
+      },
+      {
+        "Properties": {
+          "waterlogged": "false",
+          "facing": "west"
+        },
+        "Name": "minecraft:ladder"
+      },
+      {
+        "Properties": {
+          "waterlogged": "false",
+          "facing": "west"
+        },
+        "Name": "minecraft:ladder"
+      },
+      {
+        "Properties": {
+          "waterlogged": "false",
+          "facing": "west"
+        },
+        "Name": "minecraft:ladder"
+      },
+      {
+        "Properties": {
+          "waterlogged": "false",
+          "facing": "west"
+        },
+        "Name": "minecraft:ladder"
+      }
+    ],
+    "blue_ice": [
+      {
+        "Name": "minecraft:blue_ice"
+      },
+      {
+        "Name": "minecraft:blue_ice"
+      },
+      {
+        "Name": "minecraft:blue_ice"
+      }
+    ],
+    "force": {
+      "overworld": [],
+      "DIM-1": [],
+      "DIM1": [],
+      "dimensions/riftstrata/far_rift": []
+    }
+  },
+  "r3": {
+    "piece": {
+      "BB": [
+        5434,
+        93,
+        3640,
+        5439,
+        98,
+        3650
+      ],
+      "PosZ": 3640,
+      "PosX": 5439,
+      "pool_element": {
+        "location": "riftstrata:ancient/micro_ice_temple_1",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "element_type": "minecraft:single_pool_element"
+      },
+      "PosY": 93,
+      "rotation": "CLOCKWISE_90",
+      "id": "minecraft:jigsaw",
+      "GD": 0,
+      "O": -1,
+      "ground_level_delta": 1,
+      "junctions": []
+    },
+    "barrel": {
+      "keepPacked": 0,
+      "x": 5437,
+      "y": 94,
+      "Items": [],
+      "z": 3648,
+      "id": "minecraft:barrel"
+    },
+    "lever": {
+      "Properties": {
+        "face": "wall",
+        "powered": "true",
+        "facing": "south"
+      },
+      "Name": "minecraft:lever"
+    },
+    "lamp": {
+      "Properties": {
+        "lit": "true"
+      },
+      "Name": "minecraft:redstone_lamp"
+    },
+    "lamp_ticks": [],
+    "water": [
+      {
+        "Properties": {
+          "level": "0"
+        },
+        "Name": "minecraft:water"
+      },
+      {
+        "Properties": {
+          "level": "0"
+        },
+        "Name": "minecraft:water"
+      },
+      {
+        "Properties": {
+          "level": "0"
+        },
+        "Name": "minecraft:water"
+      }
+    ],
+    "ladder": [
+      {
+        "Properties": {
+          "waterlogged": "false",
+          "facing": "west"
+        },
+        "Name": "minecraft:ladder"
+      },
+      {
+        "Properties": {
+          "waterlogged": "false",
+          "facing": "west"
+        },
+        "Name": "minecraft:ladder"
+      },
+      {
+        "Properties": {
+          "waterlogged": "false",
+          "facing": "west"
+        },
+        "Name": "minecraft:ladder"
+      },
+      {
+        "Properties": {
+          "waterlogged": "false",
+          "facing": "west"
+        },
+        "Name": "minecraft:ladder"
+      },
+      {
+        "Properties": {
+          "waterlogged": "false",
+          "facing": "west"
+        },
+        "Name": "minecraft:ladder"
+      }
+    ],
+    "blue_ice": [
+      {
+        "Name": "minecraft:blue_ice"
+      },
+      {
+        "Name": "minecraft:blue_ice"
+      },
+      {
+        "Name": "minecraft:blue_ice"
+      }
+    ],
+    "force": {
+      "overworld": [],
+      "DIM-1": [],
+      "DIM1": [],
+      "dimensions/riftstrata/far_rift": []
+    },
+    "actor": {
+      "Pos": [
+        5436.479804058781,
+        98.70736030952838,
+        3649.4995960811757
+      ],
+      "Health": 20.0,
+      "Dimension": "minecraft:overworld",
+      "Inventory": [
+        {
+          "Slot": 0,
+          "id": "minecraft:iron_sword",
+          "Count": 1,
+          "tag": {
+            "Damage": 0
+          }
+        },
+        {
+          "Slot": 1,
+          "id": "minecraft:bread",
+          "Count": 16
+        },
+        {
+          "Slot": 5,
+          "id": "minecraft:emerald",
+          "Count": 1
+        },
+        {
+          "Slot": 6,
+          "id": "minecraft:golden_apple",
+          "Count": 1
+        },
+        {
+          "Slot": 7,
+          "id": "minecraft:stone_axe",
+          "Count": 1,
+          "tag": {
+            "Damage": 0
+          }
+        },
+        {
+          "Slot": 8,
+          "id": "minecraft:gold_nugget",
+          "Count": 5
+        },
+        {
+          "Slot": 100,
+          "id": "minecraft:iron_boots",
+          "Count": 1,
+          "tag": {
+            "Damage": 0
+          }
+        },
+        {
+          "Slot": 101,
+          "id": "minecraft:iron_leggings",
+          "Count": 1,
+          "tag": {
+            "Damage": 0
+          }
+        },
+        {
+          "Slot": 102,
+          "id": "minecraft:iron_chestplate",
+          "Count": 1,
+          "tag": {
+            "Damage": 0
+          }
+        },
+        {
+          "Slot": 103,
+          "id": "minecraft:iron_helmet",
+          "Count": 1,
+          "tag": {
+            "Damage": 0
+          }
+        },
+        {
+          "Slot": -106,
+          "id": "minecraft:shield",
+          "Count": 1,
+          "tag": {
+            "Damage": 0
+          }
+        }
+      ],
+      "OnGround": 0,
+      "playerGameType": 0
+    }
+  },
+  "r4": {
+    "piece": {
+      "BB": [
+        5434,
+        93,
+        3640,
+        5439,
+        98,
+        3650
+      ],
+      "PosZ": 3640,
+      "PosX": 5439,
+      "pool_element": {
+        "location": "riftstrata:ancient/micro_ice_temple_1",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "element_type": "minecraft:single_pool_element"
+      },
+      "PosY": 93,
+      "rotation": "CLOCKWISE_90",
+      "id": "minecraft:jigsaw",
+      "GD": 0,
+      "O": -1,
+      "ground_level_delta": 1,
+      "junctions": []
+    },
+    "barrel": {
+      "keepPacked": 0,
+      "x": 5437,
+      "y": 94,
+      "Items": [],
+      "z": 3648,
+      "id": "minecraft:barrel"
+    },
+    "lever": {
+      "Properties": {
+        "face": "wall",
+        "powered": "false",
+        "facing": "south"
+      },
+      "Name": "minecraft:lever"
+    },
+    "lamp": {
+      "Properties": {
+        "lit": "true"
+      },
+      "Name": "minecraft:redstone_lamp"
+    },
+    "lamp_ticks": [
+      {
+        "p": 0,
+        "t": 3,
+        "x": 5436,
+        "i": "minecraft:redstone_lamp",
+        "y": 95,
+        "z": 3646
+      }
+    ],
+    "water": [
+      {
+        "Properties": {
+          "level": "0"
+        },
+        "Name": "minecraft:water"
+      },
+      {
+        "Properties": {
+          "level": "0"
+        },
+        "Name": "minecraft:water"
+      },
+      {
+        "Properties": {
+          "level": "0"
+        },
+        "Name": "minecraft:water"
+      }
+    ],
+    "ladder": [
+      {
+        "Properties": {
+          "waterlogged": "false",
+          "facing": "west"
+        },
+        "Name": "minecraft:ladder"
+      },
+      {
+        "Properties": {
+          "waterlogged": "false",
+          "facing": "west"
+        },
+        "Name": "minecraft:ladder"
+      },
+      {
+        "Properties": {
+          "waterlogged": "false",
+          "facing": "west"
+        },
+        "Name": "minecraft:ladder"
+      },
+      {
+        "Properties": {
+          "waterlogged": "false",
+          "facing": "west"
+        },
+        "Name": "minecraft:ladder"
+      },
+      {
+        "Properties": {
+          "waterlogged": "false",
+          "facing": "west"
+        },
+        "Name": "minecraft:ladder"
+      }
+    ],
+    "blue_ice": [
+      {
+        "Name": "minecraft:blue_ice"
+      },
+      {
+        "Name": "minecraft:blue_ice"
+      },
+      {
+        "Name": "minecraft:blue_ice"
+      }
+    ],
+    "force": {
+      "overworld": [],
+      "DIM-1": [],
+      "DIM1": [],
+      "dimensions/riftstrata/far_rift": []
+    },
+    "actor": {
+      "Pos": [
+        5435.5,
+        94.0,
+        3647.540000000002
+      ],
+      "Health": 20.0,
+      "Dimension": "minecraft:overworld",
+      "Inventory": [
+        {
+          "Slot": 0,
+          "id": "minecraft:iron_sword",
+          "Count": 1,
+          "tag": {
+            "Damage": 0
+          }
+        },
+        {
+          "Slot": 1,
+          "id": "minecraft:bread",
+          "Count": 16
+        },
+        {
+          "Slot": 5,
+          "id": "minecraft:emerald",
+          "Count": 1
+        },
+        {
+          "Slot": 6,
+          "id": "minecraft:golden_apple",
+          "Count": 1
+        },
+        {
+          "Slot": 7,
+          "id": "minecraft:stone_axe",
+          "Count": 1,
+          "tag": {
+            "Damage": 0
+          }
+        },
+        {
+          "Slot": 8,
+          "id": "minecraft:gold_nugget",
+          "Count": 5
+        },
+        {
+          "Slot": 100,
+          "id": "minecraft:iron_boots",
+          "Count": 1,
+          "tag": {
+            "Damage": 0
+          }
+        },
+        {
+          "Slot": 101,
+          "id": "minecraft:iron_leggings",
+          "Count": 1,
+          "tag": {
+            "Damage": 0
+          }
+        },
+        {
+          "Slot": 102,
+          "id": "minecraft:iron_chestplate",
+          "Count": 1,
+          "tag": {
+            "Damage": 0
+          }
+        },
+        {
+          "Slot": 103,
+          "id": "minecraft:iron_helmet",
+          "Count": 1,
+          "tag": {
+            "Damage": 0
+          }
+        },
+        {
+          "Slot": -106,
+          "id": "minecraft:shield",
+          "Count": 1,
+          "tag": {
+            "Damage": 0
+          }
+        }
+      ],
+      "OnGround": 1,
+      "playerGameType": 0
+    }
+  },
+  "r5": {
+    "piece": {
+      "BB": [
+        5434,
+        93,
+        3640,
+        5439,
+        98,
+        3650
+      ],
+      "PosZ": 3640,
+      "PosX": 5439,
+      "pool_element": {
+        "location": "riftstrata:ancient/micro_ice_temple_1",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "element_type": "minecraft:single_pool_element"
+      },
+      "PosY": 93,
+      "rotation": "CLOCKWISE_90",
+      "id": "minecraft:jigsaw",
+      "GD": 0,
+      "O": -1,
+      "ground_level_delta": 1,
+      "junctions": []
+    },
+    "barrel": {
+      "keepPacked": 0,
+      "x": 5437,
+      "y": 94,
+      "Items": [],
+      "z": 3648,
+      "id": "minecraft:barrel"
+    },
+    "lever": {
+      "Properties": {
+        "face": "wall",
+        "powered": "false",
+        "facing": "south"
+      },
+      "Name": "minecraft:lever"
+    },
+    "lamp": {
+      "Properties": {
+        "lit": "false"
+      },
+      "Name": "minecraft:redstone_lamp"
+    },
+    "lamp_ticks": [],
+    "water": [
+      {
+        "Properties": {
+          "level": "0"
+        },
+        "Name": "minecraft:water"
+      },
+      {
+        "Properties": {
+          "level": "0"
+        },
+        "Name": "minecraft:water"
+      },
+      {
+        "Properties": {
+          "level": "0"
+        },
+        "Name": "minecraft:water"
+      }
+    ],
+    "ladder": [
+      {
+        "Properties": {
+          "waterlogged": "false",
+          "facing": "west"
+        },
+        "Name": "minecraft:ladder"
+      },
+      {
+        "Properties": {
+          "waterlogged": "false",
+          "facing": "west"
+        },
+        "Name": "minecraft:ladder"
+      },
+      {
+        "Properties": {
+          "waterlogged": "false",
+          "facing": "west"
+        },
+        "Name": "minecraft:ladder"
+      },
+      {
+        "Properties": {
+          "waterlogged": "false",
+          "facing": "west"
+        },
+        "Name": "minecraft:ladder"
+      },
+      {
+        "Properties": {
+          "waterlogged": "false",
+          "facing": "west"
+        },
+        "Name": "minecraft:ladder"
+      }
+    ],
+    "blue_ice": [
+      {
+        "Name": "minecraft:blue_ice"
+      },
+      {
+        "Name": "minecraft:blue_ice"
+      },
+      {
+        "Name": "minecraft:blue_ice"
+      }
+    ],
+    "force": {
+      "overworld": [],
+      "DIM-1": [],
+      "DIM1": [],
+      "dimensions/riftstrata/far_rift": []
+    },
+    "actor": {
+      "Pos": [
+        5435.5,
+        99.0,
+        3649.5
+      ],
+      "Health": 20.0,
+      "Dimension": "minecraft:overworld",
+      "Inventory": [
+        {
+          "Slot": 0,
+          "id": "minecraft:iron_sword",
+          "Count": 1,
+          "tag": {
+            "Damage": 0
+          }
+        },
+        {
+          "Slot": 1,
+          "id": "minecraft:bread",
+          "Count": 16
+        },
+        {
+          "Slot": 5,
+          "id": "minecraft:emerald",
+          "Count": 1
+        },
+        {
+          "Slot": 6,
+          "id": "minecraft:golden_apple",
+          "Count": 1
+        },
+        {
+          "Slot": 7,
+          "id": "minecraft:stone_axe",
+          "Count": 1,
+          "tag": {
+            "Damage": 0
+          }
+        },
+        {
+          "Slot": 8,
+          "id": "minecraft:gold_nugget",
+          "Count": 5
+        },
+        {
+          "Slot": 100,
+          "id": "minecraft:iron_boots",
+          "Count": 1,
+          "tag": {
+            "Damage": 0
+          }
+        },
+        {
+          "Slot": 101,
+          "id": "minecraft:iron_leggings",
+          "Count": 1,
+          "tag": {
+            "Damage": 0
+          }
+        },
+        {
+          "Slot": 102,
+          "id": "minecraft:iron_chestplate",
+          "Count": 1,
+          "tag": {
+            "Damage": 0
+          }
+        },
+        {
+          "Slot": 103,
+          "id": "minecraft:iron_helmet",
+          "Count": 1,
+          "tag": {
+            "Damage": 0
+          }
+        },
+        {
+          "Slot": -106,
+          "id": "minecraft:shield",
+          "Count": 1,
+          "tag": {
+            "Damage": 0
+          }
+        }
+      ],
+      "OnGround": 1,
+      "playerGameType": 0
+    }
+  }
+}
