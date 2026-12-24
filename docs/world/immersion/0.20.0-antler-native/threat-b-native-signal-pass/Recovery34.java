@@ -1,0 +1,57 @@
+package privateqa.wild275;
+import com.mojang.authlib.GameProfile;import io.netty.channel.embedded.EmbeddedChannel;import io.netty.util.ReferenceCountUtil;import java.util.*;
+import net.minecraft.core.*;import java.lang.reflect.Field;import dev.riftstrata.world.riftlife.StarDeer;import dev.riftstrata.world.riftlife.CrystalButterfly;import net.minecraft.core.registries.Registries;import net.minecraft.resources.ResourceLocation;import net.minecraft.resources.ResourceKey;import net.minecraft.world.level.chunk.LevelChunk;import net.minecraft.world.level.block.Block;import net.minecraft.world.level.block.state.BlockState;import net.minecraft.world.level.levelgen.Heightmap;import net.minecraft.world.level.levelgen.structure.StructureStart;import net.minecraft.network.*;import net.minecraft.network.protocol.PacketFlow;import net.minecraft.network.protocol.game.*;import net.minecraft.server.level.*;import net.minecraft.world.*;import net.minecraft.world.entity.*;import net.minecraft.world.entity.item.ItemEntity;import net.minecraft.world.entity.monster.Monster;import net.minecraft.world.item.*;import net.minecraft.world.level.storage.LevelResource;import net.minecraft.world.level.GameType;import net.minecraft.world.phys.*;import net.minecraftforge.common.MinecraftForge;import net.minecraftforge.event.TickEvent;import net.minecraftforge.event.server.ServerStartedEvent;import net.minecraftforge.event.entity.player.EntityItemPickupEvent;import net.minecraftforge.fml.common.Mod;
+@Mod("riftwild275qa") public class Recovery34 {
+ static final UUID ID=UUID.fromString("30230400-2026-4000-8000-000000000007"), PICK=UUID.fromString("d807fd37-7e9e-4a9f-82e7-509849e6183f"), SHIELD=UUID.fromString("c2785753-1d07-41d6-aec9-51c781ad0a71");
+ static final BlockPos SITE=new BlockPos(229,79,-156);
+ static final Set<UUID> ORIGINAL_DEER=Set.of(UUID.fromString("a42978ba-882e-446e-8ac5-795f25d3e21c"),UUID.fromString("76edbf62-29d1-4f5b-8646-c29e221c97d8"),UUID.fromString("3038d2d4-e983-4375-aec9-17be92c0f31f"));
+ static final Set<UUID> ORIGINAL_BUTTERFLIES=Set.of(UUID.fromString("c314a749-7177-49bc-8b1f-e406cae33df3"),UUID.fromString("c4e9785b-eca7-4c76-8eb3-1c8032472c29"),UUID.fromString("83811051-94ce-4a79-a3d6-3f1ac0e92ed6"),UUID.fromString("6cea5636-40fc-4618-84f3-eb1d72eaec06"));
+ final Set<UUID> cold=new HashSet<>();
+ Field grazing,flightDelay,cache,cacheDue;
+ ServerLevel w;ServerPlayer p;Connection c;EmbeddedChannel wire;boolean active;int ticks,stage,stable,stageAt,standingAt=-1;StarDeer selectedDeer;Vec3 stablePos,preStandPos;
+ public Recovery34(){if(Boolean.getBoolean("qa.antlersignalb302304")){try{grazing=read("GRAZING");flightDelay=read("flightDelay");cache=read("antlerThreatened");cacheDue=read("nextAntlerThreatCheck");}catch(Exception e){throw new IllegalStateException(e);}var b=MinecraftForge.EVENT_BUS;b.addListener(this::start);b.addListener(this::join);b.addListener(this::tick);b.addListener(this::hurt);}}
+ Field read(String name)throws Exception{Field f=StarDeer.class.getDeclaredField(name);f.setAccessible(true);return f;}
+ void log(String s){System.out.println("ANTLERSIGNALB302304_"+s);}void need(boolean v,String s){if(!v)throw new IllegalStateException(s);}
+ void start(ServerStartedEvent e){var srv=e.getServer();need(srv.getWorldPath(LevelResource.ROOT).toString().contains("AntlerSignalB302Synthetic"),"private donor clone");w=srv.getLevel(ResourceKey.create(Registries.DIMENSION,new ResourceLocation("riftstrata","far_rift")));need(w!=null&&w.getSeed()==12001&&w.getForcedChunks().isEmpty(),"true natural donor seed");srv.setDifficulty(net.minecraft.world.Difficulty.PEACEFUL,true);need(w.getDifficulty()==net.minecraft.world.Difficulty.PEACEFUL,"explicit peaceful isolation on private clone");log("ISOLATION peaceful original vanilla difficulty; unrelated hostile pressure removed by actual game rule, no animal AI state edits");p=new ServerPlayer(srv,w,new GameProfile(ID,"AntlerPeaceQA"));c=new Connection(PacketFlow.SERVERBOUND);wire=new EmbeddedChannel(c);c.setProtocol(ConnectionProtocol.PLAY);wire.runPendingTasks();srv.getPlayerList().placeNewPlayer(c,p);srv.getConnection().getConnections().add(c);p.setGameMode(GameType.SURVIVAL);need(p.isAlive()&&p.getHealth()==20,"fresh controlled observer must start alive");p.setItemSlot(EquipmentSlot.HEAD,new ItemStack(Items.IRON_HELMET));p.setItemSlot(EquipmentSlot.CHEST,new ItemStack(Items.IRON_CHESTPLATE));p.setItemSlot(EquipmentSlot.LEGS,new ItemStack(Items.IRON_LEGGINGS));p.setItemSlot(EquipmentSlot.FEET,new ItemStack(Items.IRON_BOOTS));p.setShiftKeyDown(true);var q=Vec3.atBottomCenterOf(SITE);p.teleportTo(w,q.x,q.y,q.z,Set.of(),0,0);p.setShiftKeyDown(true);w.getChunkSource().move(p);active=true;log("FRESH_CONTROLLED_OBSERVER uuid="+p.getUUID()+" HP="+p.getHealth()+" ordinary iron armor disclosed. CONTROLLED_ACTOR_INITIAL_ONLY actualExistingNaturalDeer="+ORIGINAL_DEER+" actualOriginalSavedButterflies="+ORIGINAL_BUTTERFLIES+" no mob moved or created; site="+SITE);}
+ void join(net.minecraftforge.event.entity.EntityJoinLevelEvent e){if(e.getLevel()==w&&e.loadedFromDisk()&&(ORIGINAL_DEER.contains(e.getEntity().getUUID())||ORIGINAL_BUTTERFLIES.contains(e.getEntity().getUUID()))){cold.add(e.getEntity().getUUID());log("ACTUAL_DISK_JOIN "+e.getEntity().getUUID()+" pos="+e.getEntity().position());}}
+ void hurt(net.minecraftforge.event.entity.living.LivingHurtEvent e){if(active&&e.getEntity()==p)log("ACTUAL_OBSERVER_HURT amount="+e.getAmount()+" source="+e.getSource().getMsgId()+" entity="+(e.getSource().getEntity()==null?"none":e.getSource().getEntity().getUUID()));}
+ void drain(){wire.runPendingTasks();wire.runScheduledPendingTasks();for(int i=0;i<2048;i++){Object x=wire.readOutbound();if(x==null)break;if(x instanceof ClientboundKeepAlivePacket k)p.connection.handleKeepAlive(new ServerboundKeepAlivePacket(k.getId()));else if(x instanceof ClientboundPlayerPositionPacket q)p.connection.handleAcceptTeleportPacket(new ServerboundAcceptTeleportationPacket(q.getId()));ReferenceCountUtil.release(x);}}
+ @SuppressWarnings("unchecked") boolean otherEligible(StarDeer deer)throws Exception{
+ return deer.isAlive()&&deer.hurtTime==0&&deer.onGround()&&!deer.isInWaterOrBubble()
+ &&deer.getDeltaMovement().horizontalDistanceSqr()<=.015
+ &&!deer.getEntityData().get((net.minecraft.network.syncher.EntityDataAccessor<Boolean>)grazing.get(null))
+ &&flightDelay.getInt(deer)==0&&Math.abs(net.minecraft.util.Mth.wrapDegrees(deer.getYHeadRot()-deer.yBodyRot))<=9;
+ }
+ boolean visible(StarDeer deer){return p.distanceTo(deer)<7&&p.hasLineOfSight(deer)&&deer.hasLineOfSight(p);}
+ void tick(TickEvent.LevelTickEvent e){if(!active||e.phase!=TickEvent.Phase.END||e.level!=w)return;try{ticks++;drain();
+ need(p.isAlive()&&p.getHealth()==20&&w.getForcedChunks().isEmpty(),"healthy real actor, no force");if(ticks%20==0){p.connection.handleMovePlayer(new ServerboundMovePlayerPacket.Pos(p.getX(),p.getY(),p.getZ(),p.onGround()));w.getChunkSource().move(p);}
+ if(!w.isPositionEntityTicking(p.blockPosition())||ticks<35)return;
+ if(ticks==35){need(p.isCrouching()&&p.isShiftKeyDown(),"actual crouch pose");need(w.getBlockState(SITE.below()).is(net.minecraft.world.level.block.Blocks.MOSS_BLOCK)&&w.getBlockState(SITE).isAir()&&w.getBlockState(SITE.above()).isAir(),"actual natural stand");}
+ if(stage==0){need(p.isCrouching()&&p.isShiftKeyDown(),"real crouch remains");
+ if(selectedDeer==null||!selectedDeer.isAlive()||!otherEligible(selectedDeer)||!visible(selectedDeer)||!selectedDeer.butterflyPerchSignal().isPresent()||selectedDeer.position().distanceTo(stablePos)>.02){
+ selectedDeer=null;stable=0;
+ for(StarDeer d:w.getEntitiesOfClass(StarDeer.class,p.getBoundingBox().inflate(7,5,7),x->ORIGINAL_DEER.contains(x.getUUID())&&cold.contains(x.getUUID())&&x.isAlive())){
+ if(!visible(d)||!otherEligible(d)||d.getDeltaMovement().horizontalDistanceSqr()>.001||d.butterflyPerchSignal().isEmpty())continue;
+ selectedDeer=d;stablePos=d.position();stable=1;break;}
+ }else stable++;
+ if(selectedDeer!=null&&stable>=2){preStandPos=selectedDeer.position();need(!cache.getBoolean(selectedDeer)&&otherEligible(selectedDeer),"positive actual calm signal and no cached threat");
+ log("ACTUAL_CALM_SIGNAL originalDeer="+selectedDeer.getUUID()+" stableTicks="+stable+" signal="+selectedDeer.butterflyPerchSignal()+" nativePos="+preStandPos+" distance="+p.distanceTo(selectedDeer)+" reciprocalLOS=true cacheDue="+cacheDue.getLong(selectedDeer));
+ p.connection.handlePlayerCommand(new ServerboundPlayerCommandPacket(p,ServerboundPlayerCommandPacket.Action.RELEASE_SHIFT_KEY));need(!p.isShiftKeyDown(),"physical native sneak release");stage=1;stageAt=ticks;}
+ else need(ticks<350,"no stable eligible original natural deer in bounded observation");return;}
+ need(selectedDeer.isAlive()&&w.isPositionEntityTicking(selectedDeer.blockPosition()),"same natural deer live and ticking");
+ if(stage==1){if(standingAt<0&&!p.isCrouching()&&p.getPose()==Pose.STANDING){standingAt=ticks;log("ACTUAL_STANDING delay="+(ticks-stageAt)+" nativePose="+p.getPose());}
+ need(standingAt>=0||ticks-stageAt<=5,"actual stand pose");
+ boolean otherwise=otherEligible(selectedDeer), signal=selectedDeer.butterflyPerchSignal().isPresent(),threat=cache.getBoolean(selectedDeer);
+ double move=selectedDeer.position().distanceTo(preStandPos);
+ log("STANDING_SAMPLE original="+selectedDeer.getUUID()+" elapsed="+(ticks-stageAt)+" pose="+p.getPose()+" actualVisible="+visible(selectedDeer)+" otherwiseEligible="+otherwise+" cachedHostThreat="+threat+" signal="+signal+" move="+move+" nextCheck="+cacheDue.getLong(selectedDeer));
+ if(standingAt>=0&&otherwise&&!signal&&threat&&visible(selectedDeer)&&move<=.05){need(ticks-standingAt<=6,"withdraw within six native ticks");
+ log("ACTUAL_HOST_THREAT_WITHDRAW independent of motion same original deer, otherwiseEligible=true, moved="+move+" actualStandingTicks="+(ticks-standingAt));
+ p.connection.handlePlayerCommand(new ServerboundPlayerCommandPacket(p,ServerboundPlayerCommandPacket.Action.PRESS_SHIFT_KEY));need(p.isShiftKeyDown(),"native crouch input");stage=2;stageAt=ticks;return;}
+ need(standingAt<0||ticks-standingAt<7,"signal withdrawal without movement not observed");return;}
+ if(stage==2){boolean otherwise=otherEligible(selectedDeer),signal=selectedDeer.butterflyPerchSignal().isPresent(),threat=cache.getBoolean(selectedDeer);
+ log("RE_CROUCH_SAMPLE elapsed="+(ticks-stageAt)+" pose="+p.getPose()+" otherwiseEligible="+otherwise+" cachedHostThreat="+threat+" signal="+signal+" move="+selectedDeer.position().distanceTo(preStandPos));
+ if(p.isCrouching()&&otherwise&&signal&&!threat){log("ACTUAL_HOST_CALM_SIGNAL_RETURN original="+selectedDeer.getUUID()+" actualCrouch=true elapsed="+(ticks-stageAt));finish("PASS actual original natural deer host signal withdraws on standing visible threat independently of motion, returns on native crouch; no butterfly attachment or jump claim");return;}
+ need(ticks-stageAt<30,"actual same deer calm eligibility not restored in bounded native time");return;}
+ }catch(Throwable x){x.printStackTrace();finish("HOLD "+x);}}
+ void finish(String why){active=false;log("END "+why+" ticks="+ticks+" hp="+p.getHealth()+" stage="+stage+" stable="+stable+" originalDeer="+(selectedDeer==null?"none":selectedDeer.getUUID()));w.getServer().getConnection().getConnections().remove(c);w.getServer().getPlayerList().remove(p);wire.finishAndReleaseAll();log("COMPLETE_FOR_STOP");}
+}

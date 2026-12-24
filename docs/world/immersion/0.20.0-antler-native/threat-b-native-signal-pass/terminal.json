@@ -1,0 +1,12 @@
+{
+  "runtime": "/tmp/rift-antler302304-signal-b/runtime-20261223-195802",
+  "exit": 0,
+  "rawSHA": "9f0b2d917e98729899e58fe5986a9906f75e8f03b121285cbd1450af7192df79",
+  "productionSHA": "3f07e66112ee3add616921bf37cdbb14a5d2afd23c606819bcb095f019dfced6",
+  "fixtureSHA": "3364fcd330d3cd4d43f5d6dccd1767529886c3444a1c0dd4bd1e8bd40f7b80fc",
+  "originalMotherTree": [
+    49,
+    "a78537b770822a38a9e458f471e46398bcc4aead4539df6651e7e8a923deaac2"
+  ],
+  "originalMotherUnchanged": true
+}
