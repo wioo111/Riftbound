@@ -5,7 +5,7 @@ import wild_dungeon_loot as loot
 # (explicit AIR slot, support, vanilla outward hanging direction, item, damage).
 PROPS=(((8,9,15),(8,9,14),3,"minecraft:arrow",None),
        ((8,9,9),(8,9,10),2,"minecraft:shield",335))
-PROC="riftstrata:long_night_frame_anchor"
+PROC="riftstrata:long_night/frame_anchor" # processor LIST resource, not the registered processor TYPE
 MARK='RiftstrataHunterProp'
 def iv(v):return int.from_bytes(v,"big",signed=True)
 def coords(values):return tuple(map(iv,values))

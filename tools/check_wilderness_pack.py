@@ -27,6 +27,10 @@ def check(jar):
         assert {row["element"]["location"] for row in pool["elements"]} == {f"riftstrata:{id}_a", f"riftstrata:{id}_b"}
         assert {row["element"]["location"]:row["element"]["processors"] for row in pool["elements"]} == {
             f"riftstrata:{id}_a":hunter.PROC, f"riftstrata:{id}_b":"minecraft:empty"}
+        # The pool references a processor LIST registry entry, not a processor TYPE.
+        path=main+"worldgen/processor_list/"+hunter.PROC.split(":",1)[1]+".json"
+        assert path in names
+        assert json.loads(z.read(path))=={"processors":[{"processor_type":"riftstrata:long_night_frame_anchor"}]}
         valid = []
         for suffix, wanted in zip(("_a","_b"), residents.VILLAGES):
             path = main+"structures/"+id+suffix+".nbt"
