@@ -49,6 +49,31 @@
           ]
         }
       ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:empty",
+          "weight": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:book",
+          "weight": 1,
+          "functions": [
+            {
+              "function": "minecraft:enchant_randomly",
+              "enchantments": [
+                "minecraft:protection",
+                "minecraft:unbreaking",
+                "minecraft:efficiency",
+                "minecraft:feather_falling"
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }
