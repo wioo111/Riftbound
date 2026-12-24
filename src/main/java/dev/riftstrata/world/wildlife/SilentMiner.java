@@ -25,6 +25,7 @@ import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.gameevent.DynamicGameEventListener;
+import net.minecraft.world.level.pathfinder.Path;
 import net.minecraft.world.phys.Vec3;
 import software.bernie.geckolib.core.animation.RawAnimation;
 
@@ -145,7 +146,8 @@ public final class SilentMiner extends WildMonster {
         }
         LivingEntity target = getTarget();
         if (target != null) {
-            if (!target.isAlive() || distanceToSqr(target) > 100 || !hasLineOfSight(target)) {
+            if (!target.isAlive() || target.level()!=level() || target instanceof Player p && !validPlayer(p)
+                    || distanceToSqr(target) > 100 || !hasLineOfSight(target)) {
                 if (visibleTarget == target.getId()) loseSight();
                 else clearSight();
                 setTarget(null);
@@ -185,18 +187,24 @@ public final class SilentMiner extends WildMonster {
     private final class MiningGoal extends Goal {
         private long started;
         private boolean returning;
+        private Path pendingRoute;
         MiningGoal() { setFlags(EnumSet.of(Flag.MOVE,Flag.LOOK)); }
         private boolean calm(){return getTarget()==null&&onGround()&&!isInWaterOrBubble()
                 && hurtTime==0&&level().getGameTime()>=disturbedUntil&&nearbyObserver()==null;}
         @Override public boolean canUse() {
             if(tickCount<nextProbe||!calm())return false;
             nextProbe=tickCount+14;
+            returning=false;pendingRoute=null;
             if(workStand!=null&&workFacing!=null && workStand.distSqr(blockPosition())>1.5
                     && workStand.distSqr(blockPosition())<=64 && level().hasChunkAt(workStand)
                     && solidBarren(workStand.relative(workFacing).above(),workFacing.getOpposite())){
-                returning=true;return true;
+                var route=getNavigation().createPath(workStand,0);
+                if(route!=null&&route.canReach()){
+                    pendingRoute=route;returning=true;return true;
+                }
+                // A once-valid work wall may be cut off. Try the same bounded local search.
+                workStand=null;workFacing=null;
             }
-            returning=false;
             if(chooseWall())return true;
             // Only inspect a cardinal six-block local ray around the current mine floor.
             BlockPos feet=blockPosition();
@@ -208,18 +216,24 @@ public final class SilentMiner extends WildMonster {
                         ||!solidBarren(wall,facing.getOpposite()))continue;
                 var route=getNavigation().createPath(stand,0);
                 if(route==null||!route.canReach())continue;
-                workStand=stand;workFacing=facing;returning=true;return true;
+                workStand=stand;workFacing=facing;pendingRoute=route;returning=true;return true;
             }
             nextProbe=tickCount+80;return false;
         }
         @Override public boolean canContinueToUse(){
             return calm()&&(returning?workStand!=null&&!getNavigation().isDone()
+                    &&level().getGameTime()-started<120
                     :digging()&&wallReachable(activeWall,workFacing));
         }
         @Override public boolean requiresUpdateEveryTick() { return true; }
         @Override public void start() {
             if(returning){
-                getNavigation().moveTo(workStand.getX()+.5,workStand.getY(),workStand.getZ()+.5,.72);
+                started=level().getGameTime();
+                var route=pendingRoute;pendingRoute=null;
+                if(route==null||!getNavigation().moveTo(route,.72)){
+                    getNavigation().stop();returning=false;workStand=null;workFacing=null;
+                    nextProbe=tickCount+80;
+                }
                 return;
             }
             getNavigation().stop();holdFacing();started=level().getGameTime();
@@ -240,8 +254,11 @@ public final class SilentMiner extends WildMonster {
             server.sendParticles(ParticleTypes.ASH,point.x,point.y-.12,point.z,1,.02,.035,.02,.001);
         }
         @Override public void stop() {
-            entityData.set(DIGGING,false);activeWall=null;
+            entityData.set(DIGGING,false);activeWall=null;pendingRoute=null;
+            boolean failedReturn=returning&&calm()&&workStand!=null&&workStand.distSqr(blockPosition())>1.5
+                    &&(getNavigation().isDone()||level().getGameTime()-started>=120);
             if(returning)getNavigation().stop();
+            if(failedReturn){workStand=null;workFacing=null;nextProbe=Math.max(nextProbe,tickCount+14);}
             returning=false;
             Player p=nearbyObserver();
             if(p!=null)getLookControl().setLookAt(p,35,30);
