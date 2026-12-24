@@ -1,0 +1,43 @@
+{
+  "mode": "warm",
+  "package": "92311d0e4df2789490bb6a5f923a47fcd4be5b76a74ff9208737fc4c444bc15a",
+  "base": "92311d0e4df2789490bb6a5f923a47fcd4be5b76a74ff9208737fc4c444bc15a",
+  "byte_changes": [],
+  "observer": "bda3f9a486017f31cf6503b6c0b579ac6e606aa662658271195ca9fe1caf6b0f",
+  "source_manifest": "9e2d13355b0ab957a94cd7a8cc52b6f44d8aaea89057982ec6d67926bf149857",
+  "source": "/workspace/scratch/8b668d397669/qa-boss-worker-sealed-runtime-archive/moon15-stock/native-moon15-cold1/Route271",
+  "source_unchanged": true,
+  "original_unchanged": true,
+  "startup": [
+    3697420,
+    3701060
+  ],
+  "raw": "e699643ed0fadf448ac3171b5649d159cb16b901005a019f75761575e1eeb55c",
+  "proof": [
+    "NATIVE_MOON15BLAST EXACT_SAVED_ACTOR (22.234774186508, 106.0, 20.419890615676472) hp=20.0 original reward retained",
+    "NATIVE_MOON15BLAST CONTROLLED_ITEMS one sigil one vanilla TNT one flint steel, exact original armor/reward unmodified",
+    "NATIVE_MOON15BLAST NATIVE_STAND phase=2 BlockPos{x=21, y=106, z=20} actual=(21.538897783940545, 106.0, 20.495759135826702) hp=20.0",
+    "NATIVE_MOON15BLAST NATIVE_STAND phase=2 BlockPos{x=20, y=106, z=20} actual=(20.558905948894484, 106.0, 20.499759541186705) hp=20.0",
+    "NATIVE_MOON15BLAST NATIVE_STAND phase=2 BlockPos{x=19, y=106, z=20} actual=(19.578905974162, 106.0, 20.499982081848792) hp=20.0",
+    "NATIVE_MOON15BLAST NATIVE_STAND phase=2 BlockPos{x=18, y=106, z=20} actual=(18.59890597429716, 106.0, 20.49999835739884) hp=20.0",
+    "NATIVE_MOON15BLAST NATIVE_STAND phase=2 BlockPos{x=18, y=106, z=19} actual=(18.502448605494763, 106.0, 19.524756861151) hp=20.0",
+    "NATIVE_MOON15BLAST NATIVE_STAND phase=2 BlockPos{x=18, y=106, z=18} actual=(18.500106950975972, 106.0, 18.544759658780443) hp=20.0",
+    "NATIVE_MOON15BLAST NATIVE_RITUAL new boss=7ff36edc-2e9d-451b-8cba-da905bb89b5f position=(18.500106950975972, 106.0, 23.544759658780443) core=(18.500106950975972, 107.0, 22.904759658780442)",
+    "NATIVE_MOON15BLAST NATIVE_STAND phase=3 BlockPos{x=18, y=106, z=19} actual=(18.5, 106.0, 19.5) hp=20.0",
+    "NATIVE_MOON15BLAST NATIVE_STAND phase=3 BlockPos{x=18, y=106, z=20} actual=(18.5, 106.0, 20.480000000000004) hp=20.0",
+    "NATIVE_MOON15BLAST  HOLD phase=3 age=142 java.lang.IllegalStateException: actual normal placed one TNT",
+    "NATIVE_MOON15BLAST STOP_NOW"
+  ],
+  "dimensions": [
+    "minecraft:overworld",
+    "minecraft:the_end",
+    "minecraft:the_nether",
+    "riftstrata:far_rift"
+  ],
+  "four_dimensions": true,
+  "exit": 0,
+  "eof": true,
+  "no_forceload": true,
+  "passed": false,
+  "old_items_sha": null
+}
