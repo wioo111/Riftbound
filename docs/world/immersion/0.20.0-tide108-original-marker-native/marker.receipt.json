@@ -1,0 +1,17 @@
+{
+  "arm": "marker",
+  "prod_sha": "92311d0e4df2789490bb6a5f923a47fcd4be5b76a74ff9208737fc4c444bc15a",
+  "observer_sha": "ae6e47c1b694bf0157bb903f59b4e13fdff27fca55ddf2bf3ba8f86c793e4b58",
+  "raw_sha": "d084c8cce241d50756737c04e14e570d75828de66a324a9747d6ac47390b452e",
+  "result": "TIDE108_NATIVE RESULT PASS original fingerprint removed while actual Conduit active, original repair preserved steps=23 nativeTicks=300 pulse=2380 health=20.0 pos=(370.5, 27.0, -544.5)",
+  "exit": 0,
+  "dimensions": [
+    "minecraft:overworld",
+    "minecraft:the_end",
+    "minecraft:the_nether",
+    "riftstrata:far_rift"
+  ],
+  "no_force": true,
+  "donor_unchanged": true,
+  "clean": true
+}

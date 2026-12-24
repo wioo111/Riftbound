@@ -1,0 +1,78 @@
+{
+  "raw": "d084c8cce241d50756737c04e14e570d75828de66a324a9747d6ac47390b452e",
+  "actualMarkerStates": {
+    "marker": {
+      "before": {
+        "Name": "minecraft:prismarine"
+      },
+      "after": {
+        "Name": "minecraft:air"
+      }
+    },
+    "gap": {
+      "before": {
+        "Name": "minecraft:prismarine"
+      },
+      "after": {
+        "Name": "minecraft:prismarine"
+      }
+    },
+    "core": {
+      "before": {
+        "Properties": {
+          "waterlogged": "true"
+        },
+        "Name": "minecraft:conduit"
+      },
+      "after": {
+        "Properties": {
+          "waterlogged": "true"
+        },
+        "Name": "minecraft:conduit"
+      }
+    },
+    "base": {
+      "before": {
+        "Name": "minecraft:shroomlight"
+      },
+      "after": {
+        "Name": "minecraft:shroomlight"
+      }
+    }
+  },
+  "ledgerBefore": [
+    {
+      "Active": 1,
+      "Pos": 101979701248028,
+      "Gap": 101979701256220,
+      "Expiry": 2680
+    }
+  ],
+  "ledgerAfter": [],
+  "sameActor": "67000000-0000-4000-8000-000000000067",
+  "pos": [
+    370.5,
+    27.0,
+    -544.5
+  ],
+  "health": 20.0,
+  "air": 268,
+  "inventory": [
+    {
+      "Slot": 0,
+      "id": "minecraft:glass_bottle",
+      "Count": 1
+    },
+    {
+      "Slot": 1,
+      "id": "minecraft:iron_pickaxe",
+      "Count": 1,
+      "tag": {
+        "Damage": 1
+      }
+    }
+  ],
+  "donorManifestExact": true,
+  "no_force": true,
+  "note": "actual vanilla active state at production poll is warm-only; cold state verifies original marker and repair separation, not BE activity without native time"
+}
