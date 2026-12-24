@@ -1,0 +1,12 @@
+{
+  "runtime": "/tmp/rift-aquatic325327/runtime-20261223-201025",
+  "exit": 0,
+  "rawSHA": "0a03bad690c528e21da5a871242771e17d8325d35bccd2296ee92266e7091a62",
+  "productionSHA": "3f07e66112ee3add616921bf37cdbb14a5d2afd23c606819bcb095f019dfced6",
+  "fixtureSHA": "810d41cf70a6441ba157cb99147de5eebd5706210a935d62d8bd74c0378bfb59",
+  "originalMotherTree": [
+    46,
+    "1487d3c263f24b6ba84c165252deccc496f3f75d7011567c0c8fbf66ab14f25d"
+  ],
+  "originalMotherUnchanged": true
+}
