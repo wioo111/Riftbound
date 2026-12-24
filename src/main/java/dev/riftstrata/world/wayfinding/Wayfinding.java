@@ -553,7 +553,7 @@ public final class Wayfinding {
         if (distant == 0 && job.best != null) return true; // genuine generated area outranks a prediction
         if (distant >= 25) return true;
         int[] offset = ringOffset(distant);
-        if(WayfindingTargets.abyssSurvey(job.target) && state.abyssInFlight.size()>=MAX_JOBS)
+        if(WayfindingTargets.storedOnlySurvey(job.target) && state.abyssInFlight.size()>=MAX_JOBS)
             return true; // ordinary bounded result/miss; never dispatch a seventh native read
         var lead = WayfindingTargets.potential(level, job.target, job.origin, offset[0], offset[1],scan->{
             state.abyssInFlight.add(scan);

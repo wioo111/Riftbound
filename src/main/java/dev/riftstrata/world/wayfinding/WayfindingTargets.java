@@ -50,7 +50,7 @@ final class WayfindingTargets {
 
     private static ResourceLocation id(String s) { return new ResourceLocation("riftstrata", s); }
     static Target get(ResourceLocation id) { return TARGETS.get(id); }
-    static final List<ResourceLocation> SURVEY_TARGETS=List.of(id("corruption_ravine"),id("wild_badlands_settlement"),id("far_rift_ring"),id("deep_sea_trench"));
+    static final List<ResourceLocation> SURVEY_TARGETS=List.of(id("corruption_ravine"),id("wild_badlands_settlement"),id("far_rift_ring"),id("deep_sea_trench"),id("lost_village"));
     @Nullable static ResourceLocation surveyId(@Nullable Target t){
         if(t==null || !Level.OVERWORLD.equals(t.dimension()))return null;
         for(var key:SURVEY_TARGETS)if(t.equals(get(key)))return key;
@@ -183,7 +183,7 @@ final class WayfindingTargets {
         var center = start.getBoundingBox().getCenter();
         if (!level.getWorldBorder().isWithinBounds(center)) return null;
         Long surveyRoot=surveyId(t)!=null && start.getPieces().size()==1
-                && (!abyssSurvey(t) || actualAbyssRoot(level,start))
+                && (!storedOnlySurvey(t) || actualStoredRoot(level,t,start))
             ? start.getChunkPos().toLong():null;
         Wayfinding.Result best = new Wayfinding.Result(AREA,level.dimension(),center,"generated_structure_area",surveyRoot);
         for (var raw : start.getPieces()) {
@@ -706,11 +706,70 @@ final class WayfindingTargets {
         if(type==null)return false;
         var start=chunk.getStartForStructure(type);
         return start!=null && start.isValid() && start.getChunkPos().equals(chunk.getPos()) && start.getPieces().size()==1
-                && (!abyssSurvey(get(target)) || actualAbyssRoot(level,start));
+                && (!storedOnlySurvey(get(target)) || actualStoredRoot(level,get(target),start));
     }
 
-    static boolean abyssSurvey(Target t){
+    private static boolean abyssSurvey(Target t){
         return t.equals(get(id("deep_sea_trench")));
+    }
+
+    private static boolean lostSurvey(Target t){
+        return t.equals(get(id("lost_village")));
+    }
+
+    static boolean storedOnlySurvey(Target t){
+        return abyssSurvey(t)||lostSurvey(t);
+    }
+
+    /** A lost village shares a native weighted placement with two alternatives.
+     * The set must remain exactly this stock trio; only a genuine saved Lost
+     * start is accepted. Never plan the isolated Lost member on virgin terrain. */
+    private static boolean lostSurveyType(ServerLevel level,Target t,Structure structure){
+        if(!lostSurvey(t)||!(structure instanceof net.minecraft.world.level.levelgen.structure.structures.JigsawStructure))return false;
+        var types=level.registryAccess().registryOrThrow(Registries.STRUCTURE);
+        var set=level.registryAccess().registryOrThrow(Registries.STRUCTURE_SET).get(t.set());
+        if(set==null||set.structures().size()!=3||!(set.placement() instanceof RandomSpreadStructurePlacement))return false;
+        Set<ResourceLocation> found=new HashSet<>();
+        for(var row:set.structures()){
+            var key=types.getKey(row.structure().value());
+            if(key==null||row.weight()!=1||!found.add(key))return false;
+        }
+        return structure==types.get(t.structure())&&found.equals(Set.of(id("long_night/declining_village"),
+                id("long_night/lost_village"),id("long_night/cursed_village")));
+    }
+
+    private static boolean storedSurveyType(ServerLevel level,Target t){
+        if(abyssSurvey(t))return abyssType(level);
+        var structure=level.registryAccess().registryOrThrow(Registries.STRUCTURE).get(t.structure());
+        return lostSurveyType(level,t,structure);
+    }
+
+    private static boolean actualStoredRoot(ServerLevel level,Target t,StructureStart start){
+        if(abyssSurvey(t))return actualAbyssRoot(level,start);
+        if(!storedSurveyType(level,t)||start.getPieces().size()!=1
+                || !(start.getPieces().get(0) instanceof PoolElementStructurePiece p))return false;
+        var b=p.getBoundingBox();
+        int[] bounds={b.minX(),b.minY(),b.minZ(),b.maxX(),b.maxY(),b.maxZ()};
+        if(!lostRootBounds(level,start.getChunkPos(),p.getPosition(),p.getRotation(),bounds))return false;
+        var ops=net.minecraft.resources.RegistryOps.create(net.minecraft.nbt.NbtOps.INSTANCE,level.registryAccess());
+        var encoded=net.minecraft.world.level.levelgen.structure.pools.StructurePoolElement.CODEC.encodeStart(ops,p.getElement()).result();
+        return encoded.isPresent()&&encoded.get() instanceof CompoundTag row&&canonicalLostElement(row);
+    }
+
+    private static boolean lostRootBounds(ServerLevel level,ChunkPos root,BlockPos pos,
+                                          net.minecraft.world.level.block.Rotation rotation,int[] bounds){
+        if(pos.getX()!=root.getMinBlockX()||pos.getZ()!=root.getMinBlockZ()
+                ||level.isOutsideBuildHeight(pos)||level.isOutsideBuildHeight(pos.above(17)))return false;
+        var far=new BlockPos(33,17,23).rotate(rotation).offset(pos);
+        return java.util.Arrays.equals(bounds,new int[]{Math.min(pos.getX(),far.getX()),pos.getY(),Math.min(pos.getZ(),far.getZ()),
+                Math.max(pos.getX(),far.getX()),far.getY(),Math.max(pos.getZ(),far.getZ())});
+    }
+
+    private static boolean canonicalLostElement(CompoundTag element){
+        return "minecraft:single_pool_element".equals(element.getString("element_type"))
+                && "riftstrata:long_night/lost_village".equals(element.getString("location"))
+                && "riftstrata:long_night/frame_anchor".equals(element.getString("processors"))
+                && "rigid".equals(element.getString("projection"));
     }
 
     private static boolean abyssType(ServerLevel level){
@@ -789,7 +848,7 @@ final class WayfindingTargets {
         catch(java.util.concurrent.CompletionException|java.util.concurrent.CancellationException unreadable){return false;}
         if(!Boolean.TRUE.equals(existing))return false;
         var candidate=request.candidate;
-        if(!abyssSurvey(t)||!abyssType(level)||!Wayfinding.surveyUsable(level,surveyId(t),candidate.toLong()))return false;
+        if(!storedOnlySurvey(t)||!storedSurveyType(level,t)||!Wayfinding.surveyUsable(level,surveyId(t),candidate.toLong()))return false;
         var chunks=level.getChunkSource();
         if(chunks.getChunkNow(candidate.x,candidate.z)!=null)return false; // finish reads the exact live root
         var scan=new CollectFields(
@@ -810,7 +869,7 @@ final class WayfindingTargets {
         try{scan.future().getNow(null);}
         catch(java.util.concurrent.CompletionException|java.util.concurrent.CancellationException unreadable){return null;}
         var candidate=scan.candidate;
-        if(!abyssSurvey(t)||!abyssType(level)||!Wayfinding.surveyUsable(level,surveyId(t),candidate.toLong()))return null;
+        if(!storedOnlySurvey(t)||!storedSurveyType(level,t)||!Wayfinding.surveyUsable(level,surveyId(t),candidate.toLong()))return null;
         var chunks=level.getChunkSource();
         var loaded=chunks.getChunkNow(candidate.x,candidate.z);
         if(loaded!=null){
@@ -832,15 +891,26 @@ final class WayfindingTargets {
         var piece=children.getCompound(0);
         var element=piece.getCompound("pool_element");
         if(!"minecraft:jigsaw".equals(piece.getString("id"))
-                || !"NONE".equals(piece.getString("rotation"))
-                || !canonicalAbyssElement(element))return null;
-        int x=candidate.getMiddleBlockX()-15,z=candidate.getMiddleBlockZ()-14;
-        int y=chunks.getGenerator().getSeaLevel()-48;
-        if(!piece.contains("PosX",Tag.TAG_INT)||!piece.contains("PosY",Tag.TAG_INT)||!piece.contains("PosZ",Tag.TAG_INT)
-                || piece.getInt("PosX")!=x || piece.getInt("PosY")!=y || piece.getInt("PosZ")!=z
-                || !java.util.Arrays.equals(piece.getIntArray("BB"),new int[]{x,y,z,x+30,y+52,z+28}))return null;
+                ||!piece.contains("PosX",Tag.TAG_INT)||!piece.contains("PosY",Tag.TAG_INT)||!piece.contains("PosZ",Tag.TAG_INT))return null;
+        BlockPos center;
         var site=new BlockPos(candidate.getMiddleBlockX(),64,candidate.getMiddleBlockZ());
-        var center=new BlockPos(site.getX(),y+26,site.getZ());
+        if(abyssSurvey(t)){
+            if(!"NONE".equals(piece.getString("rotation"))||!canonicalAbyssElement(element))return null;
+            int x=candidate.getMiddleBlockX()-15,z=candidate.getMiddleBlockZ()-14;
+            int y=chunks.getGenerator().getSeaLevel()-48;
+            if(piece.getInt("PosX")!=x||piece.getInt("PosY")!=y||piece.getInt("PosZ")!=z
+                    ||!java.util.Arrays.equals(piece.getIntArray("BB"),new int[]{x,y,z,x+30,y+52,z+28}))return null;
+            center=new BlockPos(site.getX(),y+26,site.getZ());
+        }else{
+            if(!canonicalLostElement(element))return null;
+            net.minecraft.world.level.block.Rotation turn;
+            try{turn=net.minecraft.world.level.block.Rotation.valueOf(piece.getString("rotation"));}
+            catch(IllegalArgumentException unknown){return null;}
+            var pos=new BlockPos(piece.getInt("PosX"),piece.getInt("PosY"),piece.getInt("PosZ"));
+            int[] bounds=piece.getIntArray("BB");
+            if(!lostRootBounds(level,candidate,pos,turn,bounds))return null;
+            center=new BlockPos(bounds[0]+(bounds[3]-bounds[0])/2,bounds[1]+8,bounds[2]+(bounds[5]-bounds[2])/2);
+        }
         if(level.isOutsideBuildHeight(site)||level.isOutsideBuildHeight(center)
                 || !level.getWorldBorder().isWithinBounds(site))return null;
         return new Wayfinding.Result(AREA,level.dimension(),site,"stored_structure_site",candidate.toLong());
@@ -874,15 +944,18 @@ final class WayfindingTargets {
             }
             var survey=surveyId(t);
             if (survey!=null) {
-                if (set.structures().size()!=1 || set.structures().get(0).structure().value()!=structure
-                        || !Wayfinding.surveyUsable(level,survey,candidate.toLong())) return null;
-                if(abyssSurvey(t)){
-                    if(structure instanceof AbyssTrench){
+                if(storedOnlySurvey(t)){
+                    boolean correct=abyssSurvey(t)
+                            ? structure instanceof AbyssTrench && set.structures().size()==1 && set.structures().get(0).structure().value()==structure
+                            : lostSurveyType(level,t,structure);
+                    if(correct&&Wayfinding.surveyUsable(level,survey,candidate.toLong())){
                         var scan=beginAbyssScan(level,t,candidate);
                         if(scan!=null)defer.accept(scan);
                     }
                     return null;
                 }
+                if (set.structures().size()!=1 || set.structures().get(0).structure().value()!=structure
+                        || !Wayfinding.surveyUsable(level,survey,candidate.toLong())) return null;
                 if (!(structure instanceof net.minecraft.world.level.levelgen.structure.structures.JigsawStructure))return null;
                 // Native locator metadata can refute an already generated old chunk
                 // without loading its terrain. No actual world chunk is requested.
