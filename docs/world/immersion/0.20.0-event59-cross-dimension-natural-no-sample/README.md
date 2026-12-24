@@ -1,0 +1,2 @@
+# Natural event cross-dimension cancellation — no sample
+Original actual saved Far Rift actor returned through a real preexisting paired portal, on ordinary survival with two original shards intact. The bounded ordinary night ended without a native randomly reserved Starfall event. No weather/time command, event injection, or reroll. Native exit 0, EOF and all four dimensions saved; original input unchanged. This is a negative sampling result, not evidence for an active event cancellation. #59 remains open for this missing positive and natural crater.
