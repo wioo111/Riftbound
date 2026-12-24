@@ -1,0 +1,12 @@
+{
+  "runtime": "/tmp/rift-coffin295-recruit/runtime-20261223-223717",
+  "exit": 0,
+  "rawSHA": "6dcfafc98e71f9000ca5dc9eea78c6e6f2ecfd89cf747a30f2b3d7491e9a9fe9",
+  "productionSHA": "54805db600e592e626e5ea0e66023682d00a904b96d5c282c793027896eb16bf",
+  "fixtureSHA": "ea4989654286691c944d0fd36c28b446813b359cc7f29378919e03aad57c8bf2",
+  "originalMotherTree": [
+    73,
+    "9961eab9f8c130fd7fa3699903970884262a797bcff8cf454ceaa8a9a8645e59"
+  ],
+  "originalMotherUnchanged": true
+}

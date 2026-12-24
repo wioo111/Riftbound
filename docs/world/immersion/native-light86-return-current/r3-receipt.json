@@ -1,0 +1,34 @@
+{
+  "mode": "resume",
+  "package": "54805db600e592e626e5ea0e66023682d00a904b96d5c282c793027896eb16bf",
+  "base": "54805db600e592e626e5ea0e66023682d00a904b96d5c282c793027896eb16bf",
+  "byte_changes": [],
+  "observer": "8f96b01a72cd894b112b5bf85d9a0616e12024d360a1bc2a4fed85bf67681a43",
+  "source_manifest": "853484db405a1ee6ced3c25e32ea690637460300066337c1d0a302e568d48399",
+  "source": "/tmp/rift86-lighthouse-native-r2/run-warm/Light86Synthetic",
+  "source_unchanged": true,
+  "original_unchanged": true,
+  "startup": [
+    4598796,
+    4599608
+  ],
+  "raw": "1817d740780fc07a57cb87b8dc0bc37680e68fb2ed71a3e8aa3ceb2d7bd64bc1",
+  "proof": [
+    "NATIVE_LIGHT86 START private exact R2 roof survivor (-417.49916492025346, 78.0, -10731.47922514474) day=388 digest=d4d0ce5b4afb8ee61f6936a779a4482124cf4a5f73f5454add76ee6d7347806c",
+    "NATIVE_LIGHT86 COLD_ROOF_READY (-417.49916492025346, 78.0, -10731.47922514474) three original lamps light15 unchanged inventory d4d0ce5b4afb8ee61f6936a779a4482124cf4a5f73f5454add76ee6d7347806c",
+    "NATIVE_LIGHT86 HOLD phase=5 tick=100 java.lang.IllegalStateException: bounded actual waypoint BlockPos{x=-418, y=77, z=-10732} pos=(-417.49916492025346, 78.0, -10731.47922514474)",
+    "NATIVE_LIGHT86 STOP_NOW"
+  ],
+  "dimensions": [
+    "minecraft:overworld",
+    "minecraft:the_end",
+    "minecraft:the_nether",
+    "riftstrata:far_rift"
+  ],
+  "four_dimensions": true,
+  "exit": 0,
+  "eof": true,
+  "no_forceload": true,
+  "passed": false,
+  "old_items_sha": "d4d0ce5b4afb8ee61f6936a779a4482124cf4a5f73f5454add76ee6d7347806c"
+}
