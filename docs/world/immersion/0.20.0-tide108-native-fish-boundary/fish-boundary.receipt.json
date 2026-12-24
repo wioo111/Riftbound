@@ -1,0 +1,17 @@
+{
+  "arm": "fish-boundary",
+  "prod_sha": "92311d0e4df2789490bb6a5f923a47fcd4be5b76a74ff9208737fc4c444bc15a",
+  "observer_sha": "0c38bb3bd9d7c68e065a863f2ecb85c7104b21080b0c7cf3c15628307751059b",
+  "raw_sha": "1e4393b60d354cdb75ea7c81958723bfc908718dbab7ab676ada223d9525cd1f",
+  "result": "TIDE108_NATIVE RESULT PASS true partial and whole dry native same-tick fish rejected while wet positive nudged; controlled test only actualTicks=74 sameActor=67000000-0000-4000-8000-000000000067 health=20.0",
+  "exit": 0,
+  "dimensions": [
+    "minecraft:overworld",
+    "minecraft:the_end",
+    "minecraft:the_nether",
+    "riftstrata:far_rift"
+  ],
+  "no_force": true,
+  "donor_unchanged": true,
+  "clean": true
+}

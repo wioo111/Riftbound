@@ -1,0 +1,15 @@
+{
+  "raw": "1e4393b60d354cdb75ea7c81958723bfc908718dbab7ab676ada223d9525cd1f",
+  "untouchedDonor": true,
+  "surfaceTypedEqual": 405,
+  "surfaceHash": "ca93ec2127960dc55e8fb1371568e42d1206715c633fe3ef02f781aba25358b5",
+  "originalFrameGapCoreUnchanged": true,
+  "noForce": true,
+  "controlledCodAbsentInRelevantColdEntityChunks": true,
+  "actorPos": [
+    369.5,
+    28.0,
+    -542.5
+  ],
+  "health": 20.0
+}
