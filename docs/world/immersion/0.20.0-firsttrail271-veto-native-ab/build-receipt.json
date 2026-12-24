@@ -1,0 +1,13 @@
+{
+  "mapped": "60eb02705297c13714c1665662a9af746ea9410048d089a0ebac015aefd0be4e",
+  "production_source": "93de4c68c6d900df80f047280a085bd1beac18b18911bf04bddce9397f526422",
+  "observer_source": "1c507b43affa6c62ea251231fefb4077b23e9118c7e1073cfaea5911ba280996",
+  "stock": "15cf3586b0dfc9939f95ceeb41491368af39c9286107a6282290501cd55f541c",
+  "candidate": "775c2508dcc27d019680bc04596f13844e4095b2c127826d4ba0c3363d6eef58",
+  "observer": "0f225a552b2ad46a393f0aebb815672a9ed57477d3e84565323a6dd3fa970b1c",
+  "changed": [
+    "dev/riftstrata/world/longnight/FirstTrail$SiteClue.class",
+    "dev/riftstrata/world/longnight/FirstTrail.class"
+  ],
+  "added": []
+}
