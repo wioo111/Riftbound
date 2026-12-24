@@ -1,0 +1,84 @@
+{
+  "sameSixNativeMobs": {
+    "b553a917-fa88-447f-a116-a0c9fbeb31cd": {
+      "type": "riftstrata:coffin_revenant",
+      "Pos": [
+        74.5,
+        260.0,
+        216.5
+      ],
+      "Health": 25.0
+    },
+    "909680d8-076a-44eb-b9c4-22256d8a7d77": {
+      "type": "riftstrata:wraith",
+      "Pos": [
+        79.5,
+        260.0,
+        219.5
+      ],
+      "Health": 18.0
+    },
+    "9e3988cd-53aa-4b36-bb4a-996092b34b5d": {
+      "type": "riftstrata:wraith",
+      "Pos": [
+        70.96813897111545,
+        260.0,
+        212.50616681168898
+      ],
+      "Health": 18.0
+    },
+    "9315501b-f995-4d87-8392-dd74d8d0c2bd": {
+      "type": "riftstrata:coffin_revenant",
+      "Pos": [
+        80.5,
+        260.0,
+        216.5
+      ],
+      "Health": 25.0
+    },
+    "7e009711-f005-4276-be46-c28abb6b1daf": {
+      "type": "riftstrata:coffin_revenant",
+      "Pos": [
+        82.5,
+        260.0,
+        210.5
+      ],
+      "Health": 25.0
+    },
+    "43cdf2f5-7302-482e-837e-1d542a0b4e77": {
+      "type": "riftstrata:shriek_wraith",
+      "Pos": [
+        88.5,
+        260.0,
+        216.5
+      ],
+      "Health": 17.0
+    }
+  },
+  "actors": {
+    "29329429-2026-4000-8000-000000000298": {
+      "pos": [
+        95.5,
+        260.0,
+        216.5
+      ],
+      "hp": 20.0,
+      "gameType": 0,
+      "sha": "be1b45896a8eff220d7c92e1257387e9fd182fc032673735836d6499557ba830"
+    },
+    "29329429-2026-4000-8000-000000000299": {
+      "pos": [
+        85.5,
+        260.0,
+        214.5
+      ],
+      "hp": 20.0,
+      "gameType": 0,
+      "sha": "1a81a75b215f7d3a3f8732a0373f0a50311f9370167b4d7da64e735bfa514e0b"
+    }
+  },
+  "bell_stat": 1,
+  "cold_free_displacement": 5.531864466204683,
+  "cold_outward": 5.409370463755448,
+  "scope": "Cold native entity IDs and position readback, no claim transient retreat timer retained."
+}

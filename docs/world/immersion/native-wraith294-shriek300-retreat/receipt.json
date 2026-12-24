@@ -1,0 +1,27 @@
+{
+  "pass": true,
+  "production": "1db731a3e89962abfdea44941120811377c4d64b1285f596f0d777de1138c8dd",
+  "fixture": "c9f5e2e6926a60369ad6094d0b5c4198ba03017741ef2bdd189a9eebdf6dc7c4",
+  "raw": "f295f3b4bf68d941c30f3a2dd8d56ca2c00eb96104d73220a69470cbca18a9f1",
+  "java_exit": 0,
+  "dims": [
+    "minecraft:overworld",
+    "minecraft:the_end",
+    "minecraft:the_nether",
+    "riftstrata:far_rift"
+  ],
+  "force": [],
+  "source_unchanged": true,
+  "cold": {
+    "health": 20.0,
+    "pos": [
+      95.5,
+      260.0,
+      216.5
+    ],
+    "inventory": [],
+    "sha": "be1b45896a8eff220d7c92e1257387e9fd182fc032673735836d6499557ba830"
+  },
+  "arm": "B",
+  "scope": "controlled native Wraith actual bell retreat movement and recovering exclusion; opaque responder independent control and unchanged idle coffin; no natural spawn or GUI"
+}
