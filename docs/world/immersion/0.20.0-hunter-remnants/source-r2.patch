@@ -1,0 +1,209 @@
+--- a/tools/regenerate_wilderness_world.py
++++ b/tools/regenerate_wilderness_world.py
+@@ -46,6 +46,7 @@
+         run("wild_dungeon_residents.py","--apply","--verified-ids",e)
+         run("immersion_watchman/route.py")
+         run("immersion_bone_den.py")
++        run("wild_hunter_props.py")
+ 
+ if __name__ == "__main__":
+     main()
+--- a/tools/check_wilderness_pack.py
++++ b/tools/check_wilderness_pack.py
+@@ -6,6 +6,7 @@
+ from zipfile import ZipFile
+ import wild_dungeon_loot as loot
+ import wild_dungeon_residents as residents
++import wild_hunter_props as hunter
+ 
+ def coords(values):
+     return tuple(int.from_bytes(v,"big",signed=True) for v in values)
+@@ -24,6 +25,8 @@
+         id = "wild_badlands/settlement"
+         pool = json.loads(z.read(main+"worldgen/template_pool/"+id+".json"))
+         assert {row["element"]["location"] for row in pool["elements"]} == {f"riftstrata:{id}_a", f"riftstrata:{id}_b"}
++        assert {row["element"]["location"]:row["element"]["processors"] for row in pool["elements"]} == {
++            f"riftstrata:{id}_a":hunter.PROC, f"riftstrata:{id}_b":"minecraft:empty"}
+         valid = []
+         for suffix, wanted in zip(("_a","_b"), residents.VILLAGES):
+             path = main+"structures/"+id+suffix+".nbt"
+@@ -64,8 +67,8 @@
+                 assert layout[x,6,zpos][0] == "minecraft:dark_oak_planks"
+                 assert layout[x,7,zpos][0] in residents.AIR
+                 assert layout[x,8,zpos][0] in residents.AIR
+-            actors = [(e["nbt"][1]["id"][1], coords(e["blockPos"][1])) for e in root["entities"][1]]
+-            assert actors == [(f"riftstrata:{name}",pos) for name,pos in wanted]
++            hunter.split_actors(root,wanted,suffix=="_a")
++            if suffix=="_a":hunter.geometry(root)
+             cache_tables = {b.get("LootTable",(0,""))[1] for b in loot.barrels(gzip.decompress(z.read(path)))}
+             assert {f"riftstrata:chests/wilderness/{name}" for name in ("chapel","grave","hunter","tower")} <= cache_tables
+             valid.append(path)
+@@ -74,10 +77,17 @@
+         actual_sounds = json.loads(z.read("assets/riftstrata/sounds.json"))
+         for s in [k for k in actual_sounds if k.startswith("wild.")]+["wild_cache_latch"]:
+             row=actual_sounds[s]
+-            assert all("assets/riftstrata/sounds/"+name.split(":",1)[1]+".ogg" in names for name in row["sounds"])
++            # Forge 1.20.1 accepts both string and explicit attenuation file entries.
++            for entry in row["sounds"]:
++                if isinstance(entry,dict):
++                    assert entry.get("type","file")=="file"
++                    name=entry["name"]
++                else:name=entry
++                assert isinstance(name,str) and name.startswith("riftstrata:")
++                assert "assets/riftstrata/sounds/"+name.split(":",1)[1]+".ogg" in names
+             for lang in ("zh_cn","en_us"):
+                 assert row["subtitle"] in json.loads(z.read(f"assets/riftstrata/lang/{lang}.json"))
+-        print(f"PASS package: {len(valid)} active settlement variants with both ramps, 6 resident records, 12 wilderness caches, bilingual sound assets")
++        print(f"PASS package: {len(valid)} active settlement variants with both ramps, exact original resident records, two ordinary hunter display remnants, 12 wilderness caches, bilingual sound assets")
+ 
+ if __name__=="__main__":
+     parser=argparse.ArgumentParser(description=__doc__)
+--- a/src/main/java/dev/riftstrata/world/longnight/VillageFrameAnchor.java
++++ b/src/main/java/dev/riftstrata/world/longnight/VillageFrameAnchor.java
+@@ -13,7 +13,7 @@
+ import net.minecraftforge.registries.DeferredRegister;
+ import net.minecraftforge.registries.RegistryObject;
+ 
+-/** Repairs only the authored Lost Village item frame's local anchor during placement. */
++/** Repairs only the authored village frame and two exact Badlands hunter display anchors during placement. */
+ public final class VillageFrameAnchor extends StructureProcessor {
+     private static final VillageFrameAnchor INSTANCE = new VillageFrameAnchor();
+     private static final Codec<VillageFrameAnchor> CODEC = Codec.unit(INSTANCE);
+@@ -30,13 +30,35 @@
+         StructureTemplate.StructureEntityInfo original, StructureTemplate.StructureEntityInfo current,
+         StructurePlaceSettings settings, StructureTemplate template) {
+         var tag = current.nbt;
+-        if (!original.blockPos.equals(LongNightVillages.FRAME) || !"minecraft:item_frame".equals(tag.getString("id"))
+-            || !tag.contains("TileX", Tag.TAG_INT) || !tag.contains("TileY", Tag.TAG_INT) || !tag.contains("TileZ", Tag.TAG_INT)
+-            || tag.getInt("TileX") != 18 || tag.getInt("TileY") != 7 || tag.getInt("TileZ") != 15) return current;
++        boolean villageFrame = original.blockPos.equals(LongNightVillages.FRAME)
++            && "minecraft:item_frame".equals(tag.getString("id"))
++            && tag.contains("TileX", Tag.TAG_INT) && tag.contains("TileY", Tag.TAG_INT) && tag.contains("TileZ", Tag.TAG_INT)
++            && tag.getInt("TileX") == 18 && tag.getInt("TileY") == 7 && tag.getInt("TileZ") == 15;
++        if (!villageFrame && !hunterFrame(original.blockPos, tag)) return current;
+         var copy = tag.copy();
+         copy.putInt("TileX", current.blockPos.getX());
+         copy.putInt("TileY", current.blockPos.getY());
+         copy.putInt("TileZ", current.blockPos.getZ());
+         return new StructureTemplate.StructureEntityInfo(current.pos, current.blockPos, copy);
+     }
++    private static boolean hunterFrame(BlockPos local, net.minecraft.nbt.CompoundTag tag) {
++        if (!"minecraft:item_frame".equals(tag.getString("id"))
++            || !tag.contains("RiftstrataHunterProp", Tag.TAG_BYTE) || tag.getByte("RiftstrataHunterProp") != 1
++            || !tag.contains("TileX", Tag.TAG_INT) || !tag.contains("TileY", Tag.TAG_INT) || !tag.contains("TileZ", Tag.TAG_INT)
++            || tag.getInt("TileX") != local.getX() || tag.getInt("TileY") != local.getY()
++            || tag.getInt("TileZ") != local.getZ() || !tag.contains("Facing", Tag.TAG_BYTE)
++            || !tag.contains("Item", Tag.TAG_COMPOUND) || tag.getBoolean("Fixed") || tag.getBoolean("Invulnerable")) return false;
++        var item = tag.getCompound("Item");
++        if (!item.contains("Count", Tag.TAG_BYTE) || item.getByte("Count") != 1) return false;
++        if (local.equals(new BlockPos(8, 9, 15))) {
++            return tag.getByte("Facing") == 3 && "minecraft:arrow".equals(item.getString("id")) && !item.contains("tag");
++        }
++        if (local.equals(new BlockPos(8, 9, 9))) {
++            return tag.getByte("Facing") == 2 && "minecraft:shield".equals(item.getString("id"))
++                && item.contains("tag", Tag.TAG_COMPOUND)
++                && item.getCompound("tag").contains("Damage", Tag.TAG_INT)
++                && item.getCompound("tag").getInt("Damage") == 335;
++        }
++        return false;
++    }
+ }
+--- /dev/null
++++ b/tools/wild_hunter_props.py
+@@ -0,0 +1,96 @@
++"""#259: ordinary one-time vanilla display remnants in the actual hunter arm only."""
++from pathlib import Path
++from struct import pack
++from hashlib import sha256
++import gzip,io,json
++import wild_dungeon_loot as loot
++import wild_dungeon_residents as residents
++ROOT=Path(__file__).resolve().parents[1]/'src/main/resources/data/riftstrata'
++# (explicit AIR slot, support, vanilla outward hanging direction, item, damage).
++PROPS=(((8,9,15),(8,9,14),3,"minecraft:arrow",None),
++       ((8,9,9),(8,9,10),2,"minecraft:shield",335))
++PROC="riftstrata:long_night_frame_anchor"
++STRUCTURE='structures/wild_badlands/settlement_a.nbt'
++POOL='worldgen/template_pool/wild_badlands/settlement.json'
++MARK='RiftstrataHunterProp'
++def iv(v):return int.from_bytes(v,"big",signed=True)
++def coords(values):return tuple(map(iv,values))
++def actual_id(entry):return entry["nbt"][1]["id"][1]
++def byte_tag(name,value):return b"\x01"+loot.btext(name)+pack(">b",value)
++def int_tag(name,value):return b"\x03"+loot.btext(name)+pack(">i",value)
++def record(slot,face,item,damage):
++    x,y,z=slot
++    # StructureTemplate transforms blockPos and pos; the existing processor
++    # repairs TileXYZ before vanilla transforms the item frame's direction.
++    center=(x+.5,y+.5,z+(.03125 if face==3 else .96875))
++    stack=loot.string_tag("id",item)+byte_tag("Count",1)
++    if damage is not None:stack+=b"\x0a"+loot.btext("tag")+int_tag("Damage",damage)+b"\x00"
++    return (b"\x09"+loot.btext("pos")+pack(">Biddd",6,3,*center)
++            +b"\x09"+loot.btext("blockPos")+pack(">Biiii",3,3,*slot)
++            +b"\x0a"+loot.btext("nbt")+loot.string_tag("id","minecraft:item_frame")
++            +byte_tag("Facing",face)+int_tag("TileX",x)+int_tag("TileY",y)+int_tag("TileZ",z)
++            +byte_tag(MARK,1)+b"\x0a"+loot.btext("Item")+stack+b"\x00\x00\x00")
++def check_prop(entry,spec):
++    slot,support,face,item,damage=spec
++    n=entry["nbt"][1];stack=n["Item"][1]
++    assert set(n)=={"id","Facing","TileX","TileY","TileZ",MARK,"Item"}
++    assert actual_id(entry)=="minecraft:item_frame" and coords(entry["blockPos"][1])==slot
++    assert tuple(iv(n[key][1]) for key in ("TileX","TileY","TileZ"))==slot and iv(n["Facing"][1])==face and iv(n[MARK][1])==1
++    assert stack["id"][1]==item and iv(stack["Count"][1])==1
++    assert set(stack)==({"id","Count"} if damage is None else {"id","Count","tag"})
++    if damage is not None:assert set(stack["tag"][1])=={"Damage"} and iv(stack["tag"][1]["Damage"][1])==damage
++    assert "Fixed" not in n and "Invulnerable" not in n and "ItemDropChance" not in n
++def split_actors(root,expected,props):
++    actors=root["entities"][1];wanted=[("riftstrata:"+name,pos) for name,pos in expected]
++    assert [(actual_id(v),coords(v["blockPos"][1])) for v in actors[:len(wanted)]]==wanted
++    assert len(actors)==len(wanted)+(len(PROPS) if props else 0)
++    if props:
++        for row,spec in zip(actors[len(wanted):],PROPS):check_prop(row,spec)
++    return actors
++def geometry(root):
++    pal=[v["Name"][1] for v in root["palette"][1]]
++    layout={coords(v["pos"][1]):pal[iv(v["state"][1])] for v in root["blocks"][1]}
++    for slot,support,face,item,damage in PROPS:
++        assert layout[slot]=="minecraft:air" and layout[support]=="minecraft:dark_oak_planks"
++        assert slot[1]==support[1]==9
++        assert (slot[0]-support[0],slot[2]-support[2])==((0,1) if face==3 else (0,-1))
++    assert layout[(5,8,10)]=="minecraft:air" and layout[(5,7,10)]=="minecraft:dark_oak_planks"
++    # From the street and the northern bell route, the two original authored
++    # wall surfaces are in front; the two existing footpaths stay air.
++    assert all(layout[x,y,z]=="minecraft:air" for x,z in ((7,15),(7,16),(7,17),(7,18),(7,9),(8,9)) for y in (8,9))
++def install(data):
++    raw=gzip.decompress(data);root=loot.parse_spans(raw);geometry(root)
++    kind,actors,start,end=root["entities"]
++    assert kind==9
++    wanted=residents.VILLAGES[0]
++    if len(actors)==len(wanted)+len(PROPS):
++        split_actors(root,wanted,True);return data
++    split_actors(root,wanted,False)
++    header=b"\x09"+loot.btext("entities")+pack(">Bi",10,len(actors))
++    assert raw[start:start+len(header)]==header
++    newheader=b"\x09"+loot.btext("entities")+pack(">Bi",10,len(actors)+len(PROPS))
++    new=raw[:start]+newheader+raw[start+len(header):end]+b"".join(record(p,f,i,d) for p,_,f,i,d in PROPS)+raw[end:]
++    parsed=loot.parse_spans(new);split_actors(parsed,wanted,True);geometry(parsed)
++    assert all(root[k][1]==parsed[k][1] for k in root if k!="entities")
++    assert parsed["entities"][1][:len(actors)]==actors
++    fp=io.BytesIO()
++    with gzip.GzipFile(fileobj=fp,mode="wb",filename="",mtime=0) as gz:gz.write(new)
++    return fp.getvalue()
++def pool(data):
++    obj=json.loads(data)
++    for row in obj["elements"]:
++        element=row["element"]
++        if element["location"]=="riftstrata:wild_badlands/settlement_a":
++            assert element["processors"] in ("minecraft:empty",PROC)
++            element["processors"]=PROC
++        else:
++            assert element["location"]=="riftstrata:wild_badlands/settlement_b" and element["processors"]=="minecraft:empty"
++    return (json.dumps(obj,indent=2)+"\n").encode()
++def build(root=ROOT):
++    p=root/STRUCTURE;g=root/POOL
++    a,b=install(p.read_bytes()),pool(g.read_bytes())
++    assert install(a)==a and pool(b)==b
++    return {p:a,g:b}
++if __name__=="__main__":
++    for path,data in build().items():path.write_bytes(data)
++    print("Hunter A: exactly two ordinary breakable frame remnants; original blocks, loot and residents unchanged.")

@@ -1,0 +1,202 @@
+{
+  "arm": "warm",
+  "strictPass": true,
+  "exit": 0,
+  "EOF": true,
+  "reason": [
+    "fixture_complete"
+  ],
+  "failure": null,
+  "frames": [
+    "cb09f209-cf91-491c-8c25-49ee6e9fb558",
+    "200dc2ad-4b0a-42e4-8716-e0aa493b7f98"
+  ],
+  "dimensions": [
+    "minecraft:overworld",
+    "minecraft:the_nether",
+    "minecraft:the_end",
+    "riftstrata:far_rift"
+  ],
+  "prod": "534e774c5dac0a6df9bcad398637ce5350ab0e01b10bc7243c6c7c3e47aa92b0",
+  "observer": "f39a9e2df552c0fdd0a5114f4bafa5048ebdd6a1b1511247a954a4a5a6d82cf7",
+  "source": [
+    10,
+    "f3d7ce853d43d72be2196f85c2a296d35bc64df631feef4b7139a0f9e1b95288"
+  ],
+  "donor": [
+    10,
+    "f3d7ce853d43d72be2196f85c2a296d35bc64df631feef4b7139a0f9e1b95288"
+  ],
+  "rawSha": "d7b4c9c0542dac1230aa06e668a829b175152b64a766837972f9398915b36115",
+  "cold": {
+    "root": {
+      "references": 0,
+      "ChunkZ": 50,
+      "id": "riftstrata:wild_badlands_settlement",
+      "Children": [
+        {
+          "BB": [
+            5574,
+            72,
+            766,
+            5616,
+            89,
+            800
+          ],
+          "PosZ": 800,
+          "PosX": 5616,
+          "pool_element": {
+            "location": "riftstrata:wild_badlands/settlement_a",
+            "processors": "riftstrata:long_night/frame_anchor",
+            "projection": "rigid",
+            "element_type": "minecraft:single_pool_element"
+          },
+          "PosY": 72,
+          "rotation": "CLOCKWISE_180",
+          "id": "minecraft:jigsaw",
+          "GD": 0,
+          "O": -1,
+          "ground_level_delta": 1,
+          "junctions": []
+        }
+      ],
+      "ChunkX": 351
+    },
+    "removedFrames": [
+      "cb09f209-cf91-491c-8c25-49ee6e9fb558",
+      "200dc2ad-4b0a-42e4-8716-e0aa493b7f98"
+    ],
+    "retainedDropEntities": {
+      "db163b85-4e06-48be-8807-dc9dd159f122": {
+        "id": "minecraft:item_frame",
+        "Count": 1
+      }
+    },
+    "persistedDropAndPickupTotals": {
+      "minecraft:arrow": 1,
+      "minecraft:shield": 1,
+      "minecraft:item_frame": 2
+    },
+    "residents": {
+      "riftstrata:corpse_dog": [
+        "c3654efd-9fe8-4965-84a8-9653b430460d"
+      ],
+      "riftstrata:bone_stitcher": [
+        "bd61e4ee-4d38-496a-9011-a661bf7b79e4"
+      ],
+      "riftstrata:bell_keeper": [
+        "60f2ce12-5036-437a-955b-476270d3f9ac"
+      ],
+      "riftstrata:ash_feather_hunter": [
+        "678c147a-7b3e-41b0-ac97-c5876c3b82d7"
+      ]
+    },
+    "actualBlocks": [
+      [
+        [
+          5608,
+          81,
+          786
+        ],
+        "minecraft:dark_oak_planks"
+      ],
+      [
+        [
+          5608,
+          81,
+          790
+        ],
+        "minecraft:dark_oak_planks"
+      ],
+      [
+        [
+          5611,
+          80,
+          790
+        ],
+        "minecraft:air"
+      ],
+      [
+        [
+          5608,
+          81,
+          785
+        ],
+        "minecraft:air"
+      ],
+      [
+        [
+          5608,
+          81,
+          791
+        ],
+        "minecraft:air"
+      ]
+    ],
+    "player": {
+      "Pos": [
+        5609.5,
+        79.0,
+        792.46
+      ],
+      "Health": 16.773334503173828,
+      "playerGameType": 0,
+      "Inventory": [
+        {
+          "Slot": 0,
+          "id": "minecraft:arrow",
+          "Count": 1
+        },
+        {
+          "Slot": 1,
+          "id": "minecraft:shield",
+          "Count": 1,
+          "tag": {
+            "Damage": 335
+          }
+        },
+        {
+          "Slot": 2,
+          "id": "minecraft:item_frame",
+          "Count": 1
+        },
+        {
+          "Slot": 100,
+          "id": "minecraft:iron_boots",
+          "Count": 1,
+          "tag": {
+            "Damage": 5
+          }
+        },
+        {
+          "Slot": 101,
+          "id": "minecraft:iron_leggings",
+          "Count": 1,
+          "tag": {
+            "Damage": 5
+          }
+        },
+        {
+          "Slot": 102,
+          "id": "minecraft:iron_chestplate",
+          "Count": 1,
+          "tag": {
+            "Damage": 5
+          }
+        },
+        {
+          "Slot": 103,
+          "id": "minecraft:iron_helmet",
+          "Count": 1,
+          "tag": {
+            "Damage": 5
+          }
+        }
+      ]
+    },
+    "tree": [
+      37,
+      "58eac045f2494b9be36277adc1c3cb72d4a12a55d1c11923988a284dcf489eeb"
+    ]
+  }
+}

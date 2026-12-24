@@ -1,0 +1,35 @@
+--- a/tools/wild_hunter_props.py
++++ b/tools/wild_hunter_props.py
+@@ -5,7 +5,7 @@
+ # (explicit AIR slot, support, vanilla outward hanging direction, item, damage).
+ PROPS=(((8,9,15),(8,9,14),3,"minecraft:arrow",None),
+        ((8,9,9),(8,9,10),2,"minecraft:shield",335))
+-PROC="riftstrata:long_night_frame_anchor"
++PROC="riftstrata:long_night/frame_anchor" # processor LIST resource, not the registered processor TYPE
+ MARK='RiftstrataHunterProp'
+ def iv(v):return int.from_bytes(v,"big",signed=True)
+ def coords(values):return tuple(map(iv,values))
+--- a/tools/check_wilderness_pack.py
++++ b/tools/check_wilderness_pack.py
+@@ -27,6 +27,10 @@
+         assert {row["element"]["location"] for row in pool["elements"]} == {f"riftstrata:{id}_a", f"riftstrata:{id}_b"}
+         assert {row["element"]["location"]:row["element"]["processors"] for row in pool["elements"]} == {
+             f"riftstrata:{id}_a":hunter.PROC, f"riftstrata:{id}_b":"minecraft:empty"}
++        # The pool references a processor LIST registry entry, not a processor TYPE.
++        path=main+"worldgen/processor_list/"+hunter.PROC.split(":",1)[1]+".json"
++        assert path in names
++        assert json.loads(z.read(path))=={"processors":[{"processor_type":"riftstrata:long_night_frame_anchor"}]}
+         valid = []
+         for suffix, wanted in zip(("_a","_b"), residents.VILLAGES):
+             path = main+"structures/"+id+suffix+".nbt"
+--- a/src/main/resources/data/riftstrata/worldgen/template_pool/wild_badlands/settlement.json
++++ b/src/main/resources/data/riftstrata/worldgen/template_pool/wild_badlands/settlement.json
+@@ -7,7 +7,7 @@
+       "element": {
+         "element_type": "minecraft:single_pool_element",
+         "location": "riftstrata:wild_badlands/settlement_a",
+-        "processors": "riftstrata:long_night_frame_anchor",
++        "processors": "riftstrata:long_night/frame_anchor",
+         "projection": "rigid"
+       }
+     },

@@ -1,0 +1,136 @@
+--- a/tools/wild_dungeon_residents.py
++++ b/tools/wild_dungeon_residents.py
+@@ -7,6 +7,8 @@
+ import json
+ 
+ import wild_dungeon_loot as loot
++import immersion_bone_den as bone_den
++import wild_hunter_props as hunter
+ 
+ D = "wild_badlands/settlement"
+ VILLAGES = (
+@@ -65,14 +67,43 @@
+     pool=root/"worldgen/template_pool"/(D+".json")
+     cfg=json.loads(pool.read_text(encoding="utf-8"))
+     assert cfg["name"]=="riftstrata:"+D and cfg["fallback"]=="minecraft:empty"
+-    row=cfg["elements"][0]
+-    assert row["element"]["location"] in {"riftstrata:"+D,"riftstrata:"+D+"_a"}
+-    assert row["element"]["element_type"]=="minecraft:single_pool_element"
++    rows=cfg["elements"]
++    locations=[r["element"]["location"] for r in rows]
++    assert locations in [["riftstrata:"+D],["riftstrata:"+D+"_a","riftstrata:"+D+"_b"]]
++    row=rows[0]
++    # One pristine base or the exact derived pair. Never inherit A's frame
++    # processor onto B. A stale or unknown active pool fails before any write;
++    # the full regeneration entry point can reconstruct the canonical base.
++    def common(r):
++        return {**r,"element":{k:v for k,v in r["element"].items() if k not in ("location","processors")}}
++    assert all(common(r)==common(row) and r["element"]["element_type"]=="minecraft:single_pool_element" for r in rows)
++    if len(rows)==1:
++        assert row["element"]["processors"]=="minecraft:empty"
++    elif row["element"]["processors"] not in ("minecraft:empty",hunter.PROC) or rows[1]["element"]["processors"]!="minecraft:empty":
++        raise ValueError("Unknown active settlement processors; run tools/regenerate_wilderness_world.py")
+     cfg["elements"]=[]
++    base=structure(D).read_bytes()
+     for i,slots in enumerate(VILLAGES):
+         path=D+("_a" if i==0 else "_b")
+-        files[structure(path)]=insert(structure(D).read_bytes(),slots)
+-        cfg["elements"].append({**row,"element":{**row["element"],"location":"riftstrata:"+path}})
++        target=structure(path)
++        # Rebuild all reviewed variant overlays together. Standalone resident
++        # generation must not erase bone markers or hunter display entities.
++        resident_body=insert(base,slots)
++        bone_body=bone_den.install(resident_body,bone_den.MARKS[target.name])
++        assert bone_den.install(bone_body,bone_den.MARKS[target.name])==bone_body
++        body=bone_body
++        if i==0:
++            body=hunter.install(body,slots)
++            assert hunter.install(body,slots)==body
++        if len(rows)==2 and target.is_file():
++            # Standalone regeneration must not silently discard an unknown
++            # later variant overlay. These are the only reviewed stages.
++            previous=gzip.decompress(target.read_bytes())
++            if not any(previous==gzip.decompress(known) for known in (resident_body,bone_body,body)):
++                raise ValueError(f"Unrecognized active settlement variant {target}; run tools/regenerate_wilderness_world.py after review")
++        files[target]=body
++        cfg["elements"].append({**row,"element":{**row["element"],"location":"riftstrata:"+path,
++            "processors":hunter.PROC if i==0 else "minecraft:empty"}})
+     files[pool]=(json.dumps(cfg,indent=2)+"\n").encode()
+     assert len(REGISTRY)==10
+     return files
+@@ -94,4 +125,4 @@
+             path.parent.mkdir(parents=True,exist_ok=True)
+             path.write_bytes(data)
+         print(loot.sha256(data).hexdigest(),path)
+-    print(f"PASS static: 10 resident types, 2 settlement variants (3 each), 6 old templates (1 each); emitted={a.apply}")
++    print(f"PASS static: 10 resident types, 2 exact settlement variants with 7 residents, bone markers and two hunter props; 6 old templates (1 each); emitted={a.apply}")
+--- a/tools/wild_hunter_props.py
++++ b/tools/wild_hunter_props.py
+@@ -1,17 +1,11 @@
+ """#259: ordinary one-time vanilla display remnants in the actual hunter arm only."""
+-from pathlib import Path
+ from struct import pack
+-from hashlib import sha256
+-import gzip,io,json
++import gzip,io
+ import wild_dungeon_loot as loot
+-import wild_dungeon_residents as residents
+-ROOT=Path(__file__).resolve().parents[1]/'src/main/resources/data/riftstrata'
+ # (explicit AIR slot, support, vanilla outward hanging direction, item, damage).
+ PROPS=(((8,9,15),(8,9,14),3,"minecraft:arrow",None),
+        ((8,9,9),(8,9,10),2,"minecraft:shield",335))
+ PROC="riftstrata:long_night_frame_anchor"
+-STRUCTURE='structures/wild_badlands/settlement_a.nbt'
+-POOL='worldgen/template_pool/wild_badlands/settlement.json'
+ MARK='RiftstrataHunterProp'
+ def iv(v):return int.from_bytes(v,"big",signed=True)
+ def coords(values):return tuple(map(iv,values))
+@@ -58,11 +52,10 @@
+     # From the street and the northern bell route, the two original authored
+     # wall surfaces are in front; the two existing footpaths stay air.
+     assert all(layout[x,y,z]=="minecraft:air" for x,z in ((7,15),(7,16),(7,17),(7,18),(7,9),(8,9)) for y in (8,9))
+-def install(data):
++def install(data,wanted):
+     raw=gzip.decompress(data);root=loot.parse_spans(raw);geometry(root)
+     kind,actors,start,end=root["entities"]
+     assert kind==9
+-    wanted=residents.VILLAGES[0]
+     if len(actors)==len(wanted)+len(PROPS):
+         split_actors(root,wanted,True);return data
+     split_actors(root,wanted,False)
+@@ -76,21 +69,3 @@
+     fp=io.BytesIO()
+     with gzip.GzipFile(fileobj=fp,mode="wb",filename="",mtime=0) as gz:gz.write(new)
+     return fp.getvalue()
+-def pool(data):
+-    obj=json.loads(data)
+-    for row in obj["elements"]:
+-        element=row["element"]
+-        if element["location"]=="riftstrata:wild_badlands/settlement_a":
+-            assert element["processors"] in ("minecraft:empty",PROC)
+-            element["processors"]=PROC
+-        else:
+-            assert element["location"]=="riftstrata:wild_badlands/settlement_b" and element["processors"]=="minecraft:empty"
+-    return (json.dumps(obj,indent=2)+"\n").encode()
+-def build(root=ROOT):
+-    p=root/STRUCTURE;g=root/POOL
+-    a,b=install(p.read_bytes()),pool(g.read_bytes())
+-    assert install(a)==a and pool(b)==b
+-    return {p:a,g:b}
+-if __name__=="__main__":
+-    for path,data in build().items():path.write_bytes(data)
+-    print("Hunter A: exactly two ordinary breakable frame remnants; original blocks, loot and residents unchanged.")
+--- a/tools/regenerate_wilderness_world.py
++++ b/tools/regenerate_wilderness_world.py
+@@ -44,9 +44,9 @@
+         run("wild_old_dungeon_cues.py","--apply")
+         run("wild_dungeon_loot.py","--apply","--verified-ids",i)
+         run("wild_dungeon_residents.py","--apply","--verified-ids",e)
++        # Resident generation now composes all reviewed settlement overlays.
++        # The library-only Watchman route remains a separate authored overlay.
+         run("immersion_watchman/route.py")
+-        run("immersion_bone_den.py")
+-        run("wild_hunter_props.py")
+ 
+ if __name__ == "__main__":
+     main()

@@ -1,0 +1,22 @@
+{
+  "arm": "warm",
+  "strictPass": false,
+  "exit": 0,
+  "EOF": true,
+  "reason": [],
+  "failure": null,
+  "frames": [],
+  "dimensions": [],
+  "prod": "97567ee3407c6fdb3d6cbff953ba6396d13c65589c6db08611737b4512dad3fd",
+  "observer": "0f567fcc9f6edbb052da9b6c4b88059d95dabc340b80555eee1ae6976c2f0c7a",
+  "source": [
+    10,
+    "f3d7ce853d43d72be2196f85c2a296d35bc64df631feef4b7139a0f9e1b95288"
+  ],
+  "donor": [
+    10,
+    "f3d7ce853d43d72be2196f85c2a296d35bc64df631feef4b7139a0f9e1b95288"
+  ],
+  "rawSha": "aa38cb62566030397e9231cf6f92121223bef477091c5a8356cdda28fb27b631",
+  "cold": null
+}

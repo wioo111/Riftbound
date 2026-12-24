@@ -1,0 +1,11 @@
+{
+  "source": "775513279656d1d9be3e316330d98bd1052cf765db57fa3e0f1bcb8f1c8b6cc8",
+  "source_compiled_previous": "ff91540b4600fc80d92aec1b22b80149af4bb40f51e6fc01acdd7244a044c49d",
+  "base_jar_sha": "97567ee3407c6fdb3d6cbff953ba6396d13c65589c6db08611737b4512dad3fd",
+  "source_change": "one resource and generator checks, zero Java changes",
+  "unchanged_member_count": 2518,
+  "changed_member": "data/riftstrata/worldgen/template_pool/wild_badlands/settlement.json",
+  "bytes": 9135292,
+  "sha256": "534e774c5dac0a6df9bcad398637ce5350ab0e01b10bc7243c6c7c3e47aa92b0",
+  "private": true
+}
