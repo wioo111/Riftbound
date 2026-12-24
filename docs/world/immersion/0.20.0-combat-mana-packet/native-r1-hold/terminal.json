@@ -1,0 +1,27 @@
+{
+  "passed": false,
+  "clean": true,
+  "rc": 0,
+  "eof": true,
+  "dims": [
+    "minecraft:overworld",
+    "minecraft:the_end",
+    "minecraft:the_nether",
+    "riftstrata:far_rift"
+  ],
+  "stop": [
+    "native-result"
+  ],
+  "markers": [
+    "MANA65_SETUP controlled original unenchanted three items only; native survival primary and viewer; no mana reset, no cooldown reset, no forced chunks",
+    "MANA65_CASE MAIN_AMETHYST tick=0 uuid=65000000-0000-4000-8000-000000000001 result=CONSUME before=20.0 after=15.0 wear=0->1 cooldown=false newBolt=1 denial=0 shortage=0 chime=1 wrist=(5430.2, 105.53749562263488, 3655.880634137392) release=[Cue[pos=(5430.2, 105.53749562263488, 3655.880634137392), count=4, rod=false]]",
+    "MANA65_CASE MAIN_AMETHYST tick=0 uuid=65000000-0000-4000-8000-000000000002 result=CONSUME before=20.0 after=15.0 wear=0->1 cooldown=false newBolt=1 denial=0 shortage=0 chime=1 wrist=(5430.2, 105.53749562263488, 3655.880634137392) release=[Cue[pos=(5430.2, 105.53749562263488, 3655.880634137392), count=4, rod=false]]",
+    "MANA65_TERMINAL HOLD java.lang.IllegalStateException: native use result 1 PASS"
+  ],
+  "old_donor_unchanged": true,
+  "forced": false,
+  "raw_sha": "6d284434ccca32da83185ea28305c0e2290294624efd756b1c1e5d66ca9cb511",
+  "production": "92311d0e4df2789490bb6a5f923a47fcd4be5b76a74ff9208737fc4c444bc15a",
+  "observer": "0d97c1be9997d6f3b44fa5d10fc471cb6606abf56cb32ea2b97114de0e5e090e",
+  "elapsed": 58.428472255996894
+}
