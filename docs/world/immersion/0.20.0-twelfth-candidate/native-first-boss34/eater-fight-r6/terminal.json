@@ -1,0 +1,12 @@
+{
+  "runtime": "/tmp/rift34-eater-cold/runtime-20261223-171036",
+  "exit": 0,
+  "rawSHA": "ada7f1968de6b6aed0a3b020c69ab9f788ec57902dfe39e24e14600beaa1ed0f",
+  "productionSHA": "a5be27b229dfc2b96d84091bcc64a294a541a53badbea817bac18067d6e88eb6",
+  "fixtureSHA": "0b3b44d55023da295ccb7f130cf9ff3ab75b1563118dea3e65b021ca261dfcbd",
+  "originalMotherTree": [
+    41,
+    "09cdd0c702f5a2428d490ce451672705c71d0912054b0be6c7c647fb6ab1de62"
+  ],
+  "originalMotherUnchanged": true
+}

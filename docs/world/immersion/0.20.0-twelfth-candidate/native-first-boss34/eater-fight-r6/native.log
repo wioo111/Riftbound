@@ -1,0 +1,331 @@
+2026-12-23 17:10:41,890 main WARN Advanced terminal features are not available in this environment
+[17:10:42] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeserver, --fml.forgeVersion, 47.3.0, --fml.mcVersion, 1.20.1, --fml.forgeGroup, net.minecraftforge, --fml.mcpVersion, 20230612.114412, nogui]
+[17:10:42] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher 10.0.9+10.0.9+main.dcd20f30 starting: java version 17.0.21.1 by Eclipse Adoptium; OS Linux arch amd64 version 6.18.64
+[17:10:42] [main/WARN] [ne.mi.fm.lo.FMLConfig/CORE]: Configuration file /tmp/rift34-eater-cold/runtime-20261223-171036/config/fml.toml is not correct. Correcting
+[17:10:42] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowSkipGLVersions] was corrected from null to []
+[17:10:42] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowSquir] was corrected from null to false
+[17:10:42] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowShowCPU] was corrected from null to false
+[17:10:42] [main/INFO] [ne.mi.fm.lo.ImmediateWindowHandler/]: ImmediateWindowProvider not loading because launch target is forgeserver
+[17:10:42] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.5 Source=union:/tmp/rift34-eater-cold/runtime-20261223-171036/libraries/org/spongepowered/mixin/0.8.5/mixin-0.8.5.jar%2365!/ Service=ModLauncher Env=SERVER
+[17:10:43] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /tmp/rift34-eater-cold/runtime-20261223-171036/libraries/net/minecraftforge/fmlcore/1.20.1-47.3.0/fmlcore-1.20.1-47.3.0.jar is missing mods.toml file
+[17:10:43] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /tmp/rift34-eater-cold/runtime-20261223-171036/libraries/net/minecraftforge/javafmllanguage/1.20.1-47.3.0/javafmllanguage-1.20.1-47.3.0.jar is missing mods.toml file
+[17:10:43] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /tmp/rift34-eater-cold/runtime-20261223-171036/libraries/net/minecraftforge/lowcodelanguage/1.20.1-47.3.0/lowcodelanguage-1.20.1-47.3.0.jar is missing mods.toml file
+[17:10:43] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /tmp/rift34-eater-cold/runtime-20261223-171036/libraries/net/minecraftforge/mclanguage/1.20.1-47.3.0/mclanguage-1.20.1-47.3.0.jar is missing mods.toml file
+[17:10:43] [main/INFO] [ne.mi.fm.lo.mo.JarInJarDependencyLocator/]: Found 2 dependencies adding them to mods collection
+[17:10:44] [main/INFO] [mixin/]: Compatibility level set to JAVA_17
+[17:10:44] [main/INFO] [cp.mo.mo.LaunchServiceHandler/MODLAUNCHER]: Launching target 'forgeserver' with arguments [nogui]
+[17:10:51] [modloading-worker-0/INFO] [ne.mi.co.ForgeMod/FORGEMOD]: Forge mod loading, version 47.3.0, for MC 1.20.1 with MCP 20230612.114412
+[17:10:51] [modloading-worker-0/INFO] [ne.mi.co.MinecraftForge/FORGE]: MinecraftForge v47.3.0 Initialized
+[17:10:54] [Forge Version Check/INFO] [ne.mi.fm.VersionChecker/]: [forge] Starting version check at https://files.minecraftforge.net/net/minecraftforge/forge/promotions_slim.json
+[17:10:54] [Forge Version Check/WARN] [ne.mi.fm.VersionChecker/]: Failed to process update information
+java.net.ConnectException: null
+	at jdk.internal.net.http.HttpClientImpl.send(HttpClientImpl.java:900) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientFacade.send(HttpClientFacade.java:133) ~[java.net.http:?] {}
+	at net.minecraftforge.fml.VersionChecker$1.openUrlString(VersionChecker.java:139) ~[fmlcore-1.20.1-47.3.0.jar%23106!/:?] {}
+	at net.minecraftforge.fml.VersionChecker$1.process(VersionChecker.java:177) ~[fmlcore-1.20.1-47.3.0.jar%23106!/:?] {}
+	at java.lang.Iterable.forEach(Iterable.java:75) ~[?:?] {}
+	at net.minecraftforge.fml.VersionChecker$1.run(VersionChecker.java:114) ~[fmlcore-1.20.1-47.3.0.jar%23106!/:?] {}
+Caused by: java.net.ConnectException
+	at jdk.internal.net.http.common.Utils.toConnectException(Utils.java:1107) ~[java.net.http:?] {}
+	at jdk.internal.net.http.PlainHttpConnection.connectAsync(PlainHttpConnection.java:203) ~[java.net.http:?] {}
+	at jdk.internal.net.http.AsyncSSLConnection.connectAsync(AsyncSSLConnection.java:56) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Http2Connection.createAsync(Http2Connection.java:450) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Http2ClientImpl.getConnectionFor(Http2ClientImpl.java:133) ~[java.net.http:?] {}
+	at jdk.internal.net.http.ExchangeImpl.get(ExchangeImpl.java:98) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.establishExchange(Exchange.java:374) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsyncImpl0(Exchange.java:567) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsyncImpl(Exchange.java:411) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsync(Exchange.java:403) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsyncImpl(MultiExchange.java:431) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.lambda$responseAsyncImpl$7(MultiExchange.java:473) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture.uniHandle(CompletableFuture.java:934) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.uniHandleStage(CompletableFuture.java:950) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.handle(CompletableFuture.java:2340) ~[?:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsyncImpl(MultiExchange.java:463) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.lambda$responseAsync0$2(MultiExchange.java:351) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture$UniCompose.tryFire(CompletableFuture.java:1150) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.postComplete(CompletableFuture.java:510) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1773) ~[?:?] {}
+	at jdk.internal.net.http.HttpClientImpl$DelegatingExecutor.execute(HttpClientImpl.java:174) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture.completeAsync(CompletableFuture.java:2673) ~[?:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsync(MultiExchange.java:304) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientImpl.sendAsync(HttpClientImpl.java:991) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientImpl.send(HttpClientImpl.java:878) ~[java.net.http:?] {}
+	... 5 more
+Caused by: java.nio.channels.UnresolvedAddressException
+	at sun.nio.ch.Net.checkAddress(Net.java:159) ~[?:?] {}
+	at sun.nio.ch.Net.checkAddress(Net.java:167) ~[?:?] {}
+	at sun.nio.ch.SocketChannelImpl.checkRemote(SocketChannelImpl.java:816) ~[?:?] {}
+	at sun.nio.ch.SocketChannelImpl.connect(SocketChannelImpl.java:839) ~[?:?] {}
+	at jdk.internal.net.http.PlainHttpConnection.lambda$connectAsync$0(PlainHttpConnection.java:187) ~[java.net.http:?] {}
+	at java.security.AccessController.doPrivileged(AccessController.java:569) ~[?:?] {}
+	at jdk.internal.net.http.PlainHttpConnection.connectAsync(PlainHttpConnection.java:189) ~[java.net.http:?] {}
+	at jdk.internal.net.http.AsyncSSLConnection.connectAsync(AsyncSSLConnection.java:56) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Http2Connection.createAsync(Http2Connection.java:450) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Http2ClientImpl.getConnectionFor(Http2ClientImpl.java:133) ~[java.net.http:?] {}
+	at jdk.internal.net.http.ExchangeImpl.get(ExchangeImpl.java:98) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.establishExchange(Exchange.java:374) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsyncImpl0(Exchange.java:567) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsyncImpl(Exchange.java:411) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsync(Exchange.java:403) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsyncImpl(MultiExchange.java:431) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.lambda$responseAsyncImpl$7(MultiExchange.java:473) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture.uniHandle(CompletableFuture.java:934) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.uniHandleStage(CompletableFuture.java:950) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.handle(CompletableFuture.java:2340) ~[?:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsyncImpl(MultiExchange.java:463) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.lambda$responseAsync0$2(MultiExchange.java:351) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture$UniCompose.tryFire(CompletableFuture.java:1150) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.postComplete(CompletableFuture.java:510) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1773) ~[?:?] {}
+	at jdk.internal.net.http.HttpClientImpl$DelegatingExecutor.execute(HttpClientImpl.java:174) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture.completeAsync(CompletableFuture.java:2673) ~[?:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsync(MultiExchange.java:304) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientImpl.sendAsync(HttpClientImpl.java:991) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientImpl.send(HttpClientImpl.java:878) ~[java.net.http:?] {}
+	... 5 more
+[17:10:55] [main/INFO] [mojang/YggdrasilAuthenticationService]: Environment: authHost='https://authserver.mojang.com', accountsHost='https://api.mojang.com', sessionHost='https://sessionserver.mojang.com', servicesHost='https://api.minecraftservices.com', name='PROD'
+[17:10:55] [Yggdrasil Key Fetcher/ERROR] [mojang/YggdrasilServicesKeyInfo]: Failed to request yggdrasil public key
+com.mojang.authlib.exceptions.AuthenticationUnavailableException: Cannot contact authentication server
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:119) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:91) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilServicesKeyInfo.fetch(YggdrasilServicesKeyInfo.java:94) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilServicesKeyInfo.lambda$get$1(YggdrasilServicesKeyInfo.java:81) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:539) ~[?:?] {}
+	at java.util.concurrent.FutureTask.runAndReset(FutureTask.java:305) ~[?:?] {}
+	at java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:305) ~[?:?] {}
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136) ~[?:?] {}
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635) ~[?:?] {}
+	at java.lang.Thread.run(Thread.java:840) ~[?:?] {}
+Caused by: java.net.UnknownHostException: api.minecraftservices.com
+	at sun.nio.ch.NioSocketImpl.connect(NioSocketImpl.java:572) ~[?:?] {}
+	at java.net.SocksSocketImpl.connect(SocksSocketImpl.java:351) ~[?:?] {}
+	at java.net.Socket.connect(Socket.java:633) ~[?:?] {}
+	at sun.security.ssl.SSLSocketImpl.connect(SSLSocketImpl.java:304) ~[?:?] {}
+	at sun.net.NetworkClient.doConnect(NetworkClient.java:178) ~[?:?] {}
+	at sun.net.www.http.HttpClient.openServer(HttpClient.java:541) ~[?:?] {}
+	at sun.net.www.http.HttpClient.openServer(HttpClient.java:646) ~[?:?] {}
+	at sun.net.www.protocol.https.HttpsClient.<init>(HttpsClient.java:267) ~[?:?] {}
+	at sun.net.www.protocol.https.HttpsClient.New(HttpsClient.java:381) ~[?:?] {}
+	at sun.net.www.protocol.https.AbstractDelegateHttpsURLConnection.getNewHttpClient(AbstractDelegateHttpsURLConnection.java:196) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.plainConnect0(HttpURLConnection.java:1310) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.plainConnect(HttpURLConnection.java:1151) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.connect(HttpURLConnection.java:1080) ~[?:?] {}
+	at sun.net.www.protocol.https.AbstractDelegateHttpsURLConnection.connect(AbstractDelegateHttpsURLConnection.java:181) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.getInputStream0(HttpURLConnection.java:1719) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.getInputStream(HttpURLConnection.java:1644) ~[?:?] {}
+	at sun.net.www.protocol.https.HttpsURLConnectionImpl.getInputStream(HttpsURLConnectionImpl.java:224) ~[?:?] {}
+	at com.mojang.authlib.HttpAuthenticationService.performGetRequest(HttpAuthenticationService.java:140) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:96) ~[authlib-4.0.43.jar%2375!/:?] {}
+	... 9 more
+[17:10:56] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/tmp/rift34-eater-cold/runtime-20261223-171036/libraries/net/minecraft/server/1.20.1-20230612.114412/server-1.20.1-20230612.114412-srg.jar%23105!/assets/.mcassetsroot' uses unexpected schema
+[17:10:56] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/tmp/rift34-eater-cold/runtime-20261223-171036/libraries/net/minecraft/server/1.20.1-20230612.114412/server-1.20.1-20230612.114412-srg.jar%23105!/data/.mcassetsroot' uses unexpected schema
+[17:10:56] [main/WARN] [minecraft/Pack]: Missing metadata in pack mod:riftwild275qa
+[17:10:56] [main/WARN] [minecraft/MinecraftServer]: Missing data pack mod:riftwild275qa
+[17:10:58] [main/INFO] [minecraft/RecipeManager]: Loaded 7 recipes
+[17:10:58] [main/INFO] [minecraft/AdvancementList]: Loaded 1421 advancements
+[17:10:59] [Server thread/INFO] [minecraft/DedicatedServer]: Starting minecraft server version 1.20.1
+[17:10:59] [Server thread/INFO] [minecraft/DedicatedServer]: Loading properties
+[17:10:59] [Server thread/INFO] [minecraft/DedicatedServer]: Default game type: SURVIVAL
+[17:10:59] [Server thread/INFO] [minecraft/MinecraftServer]: Generating keypair
+[17:10:59] [Server thread/INFO] [minecraft/DedicatedServer]: Starting Minecraft server on 127.0.0.1:25731
+[17:10:59] [Server thread/INFO] [minecraft/ServerConnectionListener]: Using epoll channel type
+[17:10:59] [Server thread/WARN] [io.ne.ut.in.MacAddressUtil/]: Failed to find a usable hardware address from the network interfaces; using random bytes: 99:ea:f6:d9:56:16:3d:11
+[17:10:59] [Server thread/WARN] [minecraft/DedicatedServer]: **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[17:10:59] [Server thread/WARN] [minecraft/DedicatedServer]: The server will make no attempt to authenticate usernames. Beware.
+[17:10:59] [Server thread/WARN] [minecraft/DedicatedServer]: While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
+[17:10:59] [Server thread/WARN] [minecraft/DedicatedServer]: To change this, set "online-mode" to "true" in the server.properties file.
+[17:11:00] [Server thread/INFO] [de.ri.wo.LocalUndergroundBiomes/]: Riftstrata local underground biome scope attached to vanilla Overworld
+[17:11:00] [Server thread/INFO] [minecraft/DedicatedServer]: Preparing level "EaterCold34Synthetic"
+[17:11:05] [Server thread/INFO] [minecraft/MinecraftServer]: Preparing start region for dimension minecraft:overworld
+[17:11:12] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[17:11:12] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[17:11:13] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[17:11:13] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[17:11:13] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[17:11:13] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[17:11:13] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[17:11:13] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[17:11:13] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[17:11:13] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[17:11:13] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[17:11:13] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[17:11:13] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[17:11:13] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[17:11:13] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[17:11:13] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[17:11:15] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[17:11:15] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[17:11:15] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[17:11:15] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[17:11:15] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[17:11:16] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[17:11:16] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[17:11:17] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[17:11:18] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[17:11:18] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[17:11:19] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[17:11:19] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 34%
+[17:11:20] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 60%
+[17:11:20] [Server thread/INFO] [minecraft/LoggerChunkProgressListener]: Time elapsed: 14648 ms
+[17:11:20] [Server thread/INFO] [minecraft/DedicatedServer]: Done (20.633s)! For help, type "help"
+[17:11:20] [LanServerPinger #1/WARN] [minecraft/LanServerPinger]: LanServerPinger: Network is unreachable
+[17:11:20] [Server thread/INFO] [ne.mi.se.pe.PermissionAPI/]: Successfully initialized permission handler forge:default_handler
+[17:11:20] [Server thread/INFO] [minecraft/PlayerList]: RiftFreshQA[embedded] logged in with entity id 154 at (-311.60110970526796, 103.0, -500.50384737247566)
+[17:11:20] [Server thread/INFO] [minecraft/MinecraftServer]: RiftFreshQA joined the game
+EATERCOLD34_COLD uuid=bdc15b0c-f947-3675-8118-4e2000a91d66 position=(-311.60110970526796, 103.0, -500.50384737247566) clock=153665 inv=[1 iron_pickaxe, 1 iron_sword, 1 crafting_table, 5 oak_planks, 1 egg, 6 dirt, 6 bread, 1 paper, 6 wheat, 26 cobblestone, 1 diorite, 12 arrow, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air, 2 obsidian, 1 stone_sword, 7 iron_ingot, 3 stick] noTeleportNoItems=true knownTargetFromIndependentNativeWorld=true unlearnedMechanicalWorm=true
+[17:11:23] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 2023ms or 40 ticks behind
+EATERCOLD34_ACTUAL_TABLE_RAY candidate=BlockPos{x=-313, y=103, z=-500} hit=MutableBlockPos{x=-313, y=102, z=-500} face=up type=BLOCK
+EATERCOLD34_NATIVE_CRAFT iron_leggings inv=[1 iron_pickaxe, 1 iron_sword, 1 iron_leggings, 5 oak_planks, 1 egg, 6 dirt, 6 bread, 1 paper, 6 wheat, 26 cobblestone, 1 diorite, 12 arrow, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air, 2 obsidian, 1 stone_sword, 0 air, 3 stick]
+EATERCOLD34_NATIVE_ARMOR_EQUIPPED 1 iron_leggings
+[17:11:27] [Server thread/INFO] [minecraft/MinecraftServer]: RiftFreshQA has made the advancement [Suit Up]
+EATERCOLD34_NATIVE_PREP_STEP arm=5 idx=1 actual=(-312.5, 103.0, -500.5)
+EATERCOLD34_NATIVE_PREP_STEP arm=5 idx=2 actual=(-312.5, 103.0, -501.40000000000003)
+EATERCOLD34_NATIVE_STRUCTURE startChunk=-20,-31 bbox=BoundingBox{minX=-320, minY=77, minZ=-526, maxX=-296, maxY=104, maxZ=-496} distance=10.116007117435169 allFULL=true noLocateNoForce=true
+EATERCOLD34_NATIVE_PREP_STEP arm=5 idx=3 actual=(-312.5, 103.0, -502.4800000000001)
+EATERCOLD34_NATIVE_PREP_STEP arm=5 idx=4 actual=(-313.3998200539821, 103.0, -502.49799640107966)
+EATERCOLD34_NATIVE_PREP_STEP arm=5 idx=5 actual=(-313.4893553369351, 103.0, -503.39353167850135)
+EATERCOLD34_NATIVE_PREP_STEP arm=5 idx=6 actual=(-314.384402434534, 103.0, -503.48782215034197)
+EATERCOLD34_NATIVE_PREP_STEP arm=5 idx=7 actual=(-314.4865246876624, 103.0, -504.3820095162872)
+EATERCOLD34_NATIVE_PREP_STEP arm=5 idx=8 actual=(-314.49954114934786, 103.0, -505.4619310744224)
+EATERCOLD34_NATIVE_PREP_STEP arm=5 idx=9 actual=(-313.5, 102.22531328000001, -505.5)
+EATERCOLD34_NATIVE_RIFT_ROUTE phase=1 index=8 actual=(-312.5, 95.04000000000002, -505.5) hp=20.0
+EATERCOLD34_NATIVE_RIFT_ROUTE phase=1 index=16 actual=(-312.5, 87.04000000000002, -505.5) hp=20.0
+EATERCOLD34_NATIVE_RIFT_ROUTE phase=1 index=24 actual=(-311.5, 86.0, -499.5) hp=20.0
+EATERCOLD34_NATIVE_RIFT_ROUTE phase=1 index=32 actual=(-312.5, 79.04000000000002, -499.5) hp=20.0
+EATERCOLD34_NATIVE_RIFT_ROUTE phase=1 index=40 actual=(-306.5, 79.0, -501.5) hp=20.0
+EATERCOLD34_NATIVE_RIFT_ROUTE phase=1 index=47 actual=(-306.5, 79.0, -508.46000000000015) hp=20.0
+EATERCOLD34_NATIVE_SEAL_CLICK actual=BlockPos{x=-307, y=79, z=-511} warningAt=105824 no summon command
+[17:11:52] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 2031ms or 40 ticks behind
+EATERCOLD34_NATIVE_EATER_JOIN uuid=e18d6c00-d802-466d-a72d-99061a837a49 pos=(-306.5, 80.03, -510.5)
+EATERCOLD34_NATIVE_EATER_BEGIN uuid=e18d6c00-d802-466d-a72d-99061a837a49 elapsed=112 hp=20.0
+EATERCOLD34_NATIVE_BATTLE_TRACE hits=0 visibleParts=67 hp=20.0 food=19 block=true
+EATERCOLD34_NATIVE_SWORD uuid=02c90118-5321-4b58-83dc-008e2658610e role=1 before=6.0 after=0.0 playerHP=20.0
+EATERCOLD34_NATIVE_BATTLE_TRACE hits=1 visibleParts=66 hp=20.0 food=19 block=true
+EATERCOLD34_NATIVE_SWORD uuid=88c2cf5b-e450-4984-8cf8-b0d0cad9d970 role=1 before=6.0 after=0.0 playerHP=20.0
+EATERCOLD34_NATIVE_BATTLE_TRACE hits=2 visibleParts=65 hp=20.0 food=19 block=true
+EATERCOLD34_NATIVE_SWORD uuid=9c08e65a-b780-40fa-8264-0ffcab603f25 role=1 before=6.0 after=0.0 playerHP=20.0
+EATERCOLD34_NATIVE_SWORD uuid=b45a51dd-e371-47cb-8896-4536b67bdc7a role=1 before=6.0 after=0.0 playerHP=20.0
+EATERCOLD34_NATIVE_BATTLE_TRACE hits=4 visibleParts=63 hp=20.0 food=19 block=true
+EATERCOLD34_NATIVE_SWORD uuid=a85713e7-6c76-481a-b2ee-e657cbf7eff6 role=1 before=6.0 after=0.0 playerHP=20.0
+EATERCOLD34_NATIVE_SWORD uuid=fe5e34a8-f10d-445d-a3c1-873c0ae2ebeb role=1 before=6.0 after=0.0 playerHP=20.0
+EATERCOLD34_NATIVE_BATTLE_TRACE hits=6 visibleParts=61 hp=20.0 food=19 block=false
+EATERCOLD34_NATIVE_SWORD uuid=8574f0f8-27c7-4286-8c6e-0d189e50a700 role=1 before=6.0 after=0.0 playerHP=20.0
+EATERCOLD34_NATIVE_BATTLE_TRACE hits=7 visibleParts=60 hp=20.0 food=19 block=true
+EATERCOLD34_NATIVE_SWORD uuid=0329aa5d-874a-4ddc-aa7f-51a8a6cdc0ce role=1 before=6.0 after=0.0 playerHP=20.0
+EATERCOLD34_NATIVE_SWORD uuid=16dbada4-ead5-477e-a36d-0da96410f72c role=1 before=6.0 after=0.0 playerHP=20.0
+EATERCOLD34_NATIVE_BATTLE_TRACE hits=9 visibleParts=58 hp=20.0 food=19 block=true
+EATERCOLD34_NATIVE_SWORD uuid=6ff79cac-13e0-4229-8898-f0fef46725c9 role=1 before=6.0 after=0.0 playerHP=20.0
+EATERCOLD34_NATIVE_BATTLE_TRACE hits=10 visibleParts=57 hp=20.0 food=19 block=true
+EATERCOLD34_NATIVE_SWORD uuid=8d5453f5-5e87-4860-9c47-eb74337c8e7f role=1 before=6.0 after=0.0 playerHP=20.0
+EATERCOLD34_NATIVE_SWORD uuid=a5dbc3a3-56d2-42f9-92e7-57d848cb4fdf role=1 before=6.0 after=0.0 playerHP=20.0
+EATERCOLD34_NATIVE_BATTLE_TRACE hits=12 visibleParts=55 hp=20.0 food=19 block=true
+EATERCOLD34_NATIVE_SWORD uuid=b2e7794f-0364-408c-b55f-10a4ab54224b role=1 before=6.0 after=0.0 playerHP=20.0
+EATERCOLD34_NATIVE_SWORD uuid=716d074e-399b-41ce-8253-355a01c85a36 role=1 before=5.14 after=0.0 playerHP=20.0
+EATERCOLD34_NATIVE_BATTLE_TRACE hits=14 visibleParts=53 hp=20.0 food=19 block=true
+EATERCOLD34_NATIVE_SWORD uuid=78280f53-86ba-49d5-80e0-4988e274a852 role=1 before=6.0 after=0.0 playerHP=20.0
+EATERCOLD34_NATIVE_BATTLE_TRACE hits=15 visibleParts=52 hp=20.0 food=19 block=true
+EATERCOLD34_NATIVE_SWORD uuid=b5cc292a-6bf3-4bec-9a4e-4396daf5bf6e role=1 before=6.0 after=0.0 playerHP=20.0
+EATERCOLD34_NATIVE_SWORD uuid=9f91ea11-cc57-45ef-9889-9c7d0ced199a role=1 before=6.0 after=0.0 playerHP=20.0
+EATERCOLD34_NATIVE_BATTLE_TRACE hits=17 visibleParts=50 hp=20.0 food=19 block=true
+EATERCOLD34_NATIVE_SWORD uuid=cb7b3bab-fa11-4524-adb8-b1e5ad76a246 role=1 before=6.0 after=0.0 playerHP=20.0
+EATERCOLD34_NATIVE_SWORD uuid=05aa7015-6032-4b1a-912c-af3e106bdbb9 role=1 before=6.0 after=0.0 playerHP=20.0
+EATERCOLD34_NATIVE_BATTLE_TRACE hits=19 visibleParts=48 hp=20.0 food=19 block=true
+EATERCOLD34_NATIVE_SWORD uuid=05e02363-f561-4b14-82f1-834bb7dd3dbc role=1 before=6.0 after=0.0 playerHP=20.0
+EATERCOLD34_NATIVE_BATTLE_TRACE hits=20 visibleParts=47 hp=20.0 food=19 block=true
+EATERCOLD34_NATIVE_SWORD uuid=71f2e5d3-a9e0-449e-b56a-571d1a466cb6 role=1 before=6.0 after=0.0 playerHP=20.0
+EATERCOLD34_CHECKPOINT distance=100.03093901862192 displacement=27.050934251682943 position=(-300.65617742480816, 79.0, -506.50063828637474) hp=20.0 food=19 clock=155633
+EATERCOLD34_NATIVE_SWORD uuid=261dd3bf-b503-41fb-abab-dc1eee575f27 role=1 before=6.0 after=0.0 playerHP=20.0
+EATERCOLD34_NATIVE_BATTLE_TRACE hits=22 visibleParts=45 hp=20.0 food=19 block=true
+EATERCOLD34_NATIVE_SWORD uuid=5658e701-23b5-4901-888b-7da7dfba25dc role=1 before=6.0 after=0.0 playerHP=20.0
+EATERCOLD34_NATIVE_SWORD uuid=766c2c8b-0e09-4475-810f-35817f4b8f21 role=1 before=6.0 after=0.0 playerHP=20.0
+EATERCOLD34_NATIVE_BATTLE_TRACE hits=24 visibleParts=43 hp=20.0 food=19 block=false
+EATERCOLD34_NATIVE_SWORD uuid=5ca3047a-ee3d-4ec2-aeea-8826ec30520f role=1 before=5.14 after=0.0 playerHP=20.0
+EATERCOLD34_NATIVE_BATTLE_TRACE hits=25 visibleParts=42 hp=20.0 food=19 block=true
+EATERCOLD34_NATIVE_SWORD uuid=0246c8cb-8ab1-47a6-94d5-e5600b968c9c role=1 before=6.0 after=0.0 playerHP=20.0
+EATERCOLD34_NATIVE_SWORD uuid=a2e405d5-9b8c-4100-8f18-830db7e57a82 role=1 before=6.0 after=0.0 playerHP=20.0
+EATERCOLD34_NATIVE_BATTLE_TRACE hits=27 visibleParts=40 hp=20.0 food=19 block=true
+EATERCOLD34_NATIVE_SWORD uuid=65eb580e-3cba-4289-aeb2-8568889609e7 role=1 before=6.0 after=0.0 playerHP=20.0
+EATERCOLD34_NATIVE_BATTLE_TRACE hits=28 visibleParts=39 hp=20.0 food=19 block=true
+EATERCOLD34_NATIVE_SWORD uuid=a549b8c8-da6b-4d40-b7ab-ca29b730eedd role=1 before=6.0 after=0.0 playerHP=20.0
+EATERCOLD34_NATIVE_SWORD uuid=939c858e-a7c1-402d-acf7-4ab5e96c9614 role=1 before=6.0 after=0.0 playerHP=20.0
+EATERCOLD34_NATIVE_BATTLE_TRACE hits=30 visibleParts=37 hp=20.0 food=19 block=true
+EATERCOLD34_NATIVE_SWORD uuid=92e25cde-c88d-4c7d-aee7-1fe8224b9c8a role=1 before=6.0 after=0.0 playerHP=20.0
+EATERCOLD34_NATIVE_SWORD uuid=52b99881-296b-4235-8bdf-85d5a28444e0 role=1 before=5.14 after=0.0 playerHP=20.0
+EATERCOLD34_NATIVE_BATTLE_TRACE hits=32 visibleParts=35 hp=20.0 food=19 block=true
+EATERCOLD34_NATIVE_SWORD uuid=89ecbda4-cbf5-4793-973b-67b17b3ef95b role=1 before=6.0 after=0.0 playerHP=20.0
+EATERCOLD34_NATIVE_BATTLE_TRACE hits=33 visibleParts=34 hp=20.0 food=19 block=true
+EATERCOLD34_NATIVE_SWORD uuid=b993aa5c-9df1-426e-ae15-2b993a963499 role=1 before=6.0 after=0.0 playerHP=20.0
+EATERCOLD34_NATIVE_SWORD uuid=52af7530-d9cf-496a-8ec9-15385f13fb26 role=1 before=6.0 after=0.0 playerHP=20.0
+EATERCOLD34_NATIVE_BATTLE_TRACE hits=35 visibleParts=32 hp=20.0 food=19 block=true
+EATERCOLD34_NATIVE_SWORD uuid=ee438c52-465f-417e-b013-5abffe9e2fad role=1 before=6.0 after=0.0 playerHP=20.0
+EATERCOLD34_NATIVE_SWORD uuid=f5771c1d-ea01-428e-8346-6bce6e7890b3 role=1 before=6.0 after=0.0 playerHP=20.0
+EATERCOLD34_NATIVE_BATTLE_TRACE hits=37 visibleParts=30 hp=20.0 food=19 block=false
+EATERCOLD34_NATIVE_SWORD uuid=b7cec159-c3e3-47c5-b7d8-e25682a2b5b7 role=1 before=6.0 after=0.0 playerHP=20.0
+EATERCOLD34_NATIVE_BATTLE_TRACE hits=38 visibleParts=29 hp=20.0 food=19 block=true
+EATERCOLD34_NATIVE_SWORD uuid=8105392b-1aae-4dd3-a35c-8c7f406e04ab role=1 before=6.0 after=0.0 playerHP=20.0
+EATERCOLD34_NATIVE_SWORD uuid=c9752af6-5594-4835-ac57-dc8cdbb99bfa role=1 before=6.0 after=0.0 playerHP=20.0
+EATERCOLD34_NATIVE_BATTLE_TRACE hits=40 visibleParts=27 hp=20.0 food=19 block=true
+EATERCOLD34_NATIVE_SWORD uuid=92b00e6b-40e8-4695-a7fa-cf4b9f14c14a role=1 before=6.0 after=0.0 playerHP=20.0
+EATERCOLD34_NATIVE_BATTLE_TRACE hits=41 visibleParts=26 hp=20.0 food=19 block=true
+EATERCOLD34_NATIVE_SWORD uuid=27f876d6-dfab-4eda-8ca4-33f02cf936df role=1 before=6.0 after=0.0 playerHP=20.0
+EATERCOLD34_NATIVE_SWORD uuid=7b3b9178-4952-4833-8d2c-f058d6066d19 role=1 before=6.0 after=0.0 playerHP=20.0
+EATERCOLD34_NATIVE_BATTLE_TRACE hits=43 visibleParts=24 hp=20.0 food=19 block=true
+EATERCOLD34_NATIVE_SWORD uuid=a83294d2-47eb-49e0-aa59-43dc4b20ac1a role=1 before=6.0 after=0.0 playerHP=20.0
+EATERCOLD34_NATIVE_SWORD uuid=24510aba-967c-45be-8cf2-6752838e324c role=1 before=6.0 after=0.0 playerHP=20.0
+EATERCOLD34_NATIVE_BATTLE_TRACE hits=45 visibleParts=22 hp=20.0 food=19 block=true
+EATERCOLD34_NATIVE_SWORD uuid=3618e961-59f4-4ce9-ae82-44c7a51010d4 role=1 before=5.14 after=0.0 playerHP=20.0
+EATERCOLD34_NATIVE_BATTLE_TRACE hits=46 visibleParts=21 hp=20.0 food=19 block=true
+EATERCOLD34_NATIVE_SWORD uuid=683422a2-ef99-4301-abb1-bfe9dacc3cef role=1 before=6.0 after=0.0 playerHP=20.0
+EATERCOLD34_NATIVE_SWORD uuid=21532d95-323c-4faf-b0a6-841cd6daac92 role=1 before=6.0 after=0.0 playerHP=20.0
+EATERCOLD34_NATIVE_BATTLE_TRACE hits=48 visibleParts=19 hp=20.0 food=19 block=true
+EATERCOLD34_NATIVE_SWORD uuid=0d170a29-1a51-4ae9-ad3c-a5c175a07c77 role=1 before=6.0 after=0.0 playerHP=20.0
+EATERCOLD34_NATIVE_SWORD uuid=cdc89b72-57ac-4be2-a451-e43158053908 role=1 before=6.0 after=0.0 playerHP=20.0
+EATERCOLD34_NATIVE_BATTLE_TRACE hits=50 visibleParts=17 hp=20.0 food=19 block=true
+EATERCOLD34_NATIVE_SWORD uuid=4837878a-a09b-4f21-8064-b85e01f11bbd role=1 before=6.0 after=0.0 playerHP=20.0
+EATERCOLD34_NATIVE_BATTLE_TRACE hits=51 visibleParts=16 hp=20.0 food=19 block=true
+EATERCOLD34_NATIVE_SWORD uuid=f7aef05d-d9ee-4a18-aff2-dab5af803b0d role=1 before=6.0 after=0.0 playerHP=20.0
+EATERCOLD34_NATIVE_SWORD uuid=ab80cf13-f54f-4e89-89f6-1b6f48bc2eb7 role=1 before=5.14 after=0.0 playerHP=20.0
+EATERCOLD34_NATIVE_BATTLE_TRACE hits=53 visibleParts=14 hp=20.0 food=19 block=true
+EATERCOLD34_NATIVE_SWORD uuid=0555aa9b-1d85-46e9-b96b-82935ed4d687 role=1 before=5.14 after=0.0 playerHP=20.0
+EATERCOLD34_NATIVE_SWORD uuid=a2428a3a-f5fb-4b45-b057-16b8b9b80856 role=1 before=6.0 after=0.0 playerHP=20.0
+EATERCOLD34_NATIVE_BATTLE_TRACE hits=55 visibleParts=12 hp=20.0 food=19 block=false
+EATERCOLD34_NATIVE_SWORD uuid=90e4b428-1565-466a-9150-6a155b2361c9 role=1 before=6.0 after=0.0 playerHP=20.0
+EATERCOLD34_NATIVE_BATTLE_TRACE hits=56 visibleParts=11 hp=20.0 food=19 block=true
+EATERCOLD34_NATIVE_SWORD uuid=70ac6e5c-c260-4fdf-8c7c-0afd56481ca5 role=1 before=6.0 after=0.0 playerHP=20.0
+EATERCOLD34_NATIVE_SWORD uuid=0b793f33-eea5-4366-93df-de9e21117430 role=1 before=6.0 after=0.0 playerHP=20.0
+EATERCOLD34_NATIVE_BATTLE_TRACE hits=58 visibleParts=9 hp=20.0 food=19 block=true
+EATERCOLD34_NATIVE_SWORD uuid=70219d91-740e-458e-a9e7-b95f83de0be4 role=1 before=6.0 after=0.0 playerHP=20.0
+[17:14:59] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 2171ms or 43 ticks behind
+EATERCOLD34_NATIVE_BATTLE_TRACE hits=59 visibleParts=8 hp=20.0 food=19 block=true
+EATERCOLD34_NATIVE_SWORD uuid=d0e9d838-1b57-4f52-b053-b8fed224ff88 role=1 before=6.0 after=0.0 playerHP=20.0
+EATERCOLD34_NATIVE_SWORD uuid=05de7784-79b1-4568-a058-2177ce2d8f51 role=1 before=6.0 after=0.0 playerHP=20.0
+EATERCOLD34_NATIVE_BATTLE_TRACE hits=61 visibleParts=6 hp=20.0 food=19 block=true
+EATERCOLD34_NATIVE_SWORD uuid=e800b832-84cd-4034-82cb-ebf10d221006 role=1 before=6.0 after=0.0 playerHP=20.0
+EATERCOLD34_NATIVE_SWORD uuid=57022b28-4467-49e7-ac1b-ee4bd165cc6c role=1 before=6.0 after=0.0 playerHP=20.0
+EATERCOLD34_NATIVE_BATTLE_TRACE hits=63 visibleParts=4 hp=20.0 food=19 block=true
+EATERCOLD34_NATIVE_SWORD uuid=957f6a71-0405-46b7-939b-6874c9d76a2b role=1 before=5.14 after=0.0 playerHP=20.0
+EATERCOLD34_NATIVE_BATTLE_TRACE hits=64 visibleParts=3 hp=20.0 food=19 block=true
+EATERCOLD34_NATIVE_SWORD uuid=4a5ffbf8-bb96-4bea-b347-f0439d5adff2 role=1 before=6.0 after=0.0 playerHP=20.0
+EATERCOLD34_NATIVE_SWORD uuid=79201867-54b1-4dcc-8f73-886842ef4c0e role=1 before=6.0 after=0.0 playerHP=20.0
+EATERCOLD34_NATIVE_EATER_DEATH uuid=e18d6c00-d802-466d-a72d-99061a837a49 actualPlayerSource=true hitCount=66
+[17:15:20] [Server thread/INFO] [minecraft/MinecraftServer]: RiftFreshQA has completed the challenge [Last Link]
+EATERCOLD34_NATIVE_SCALE_DROP uuid=39f87689-ee2a-4d72-9b02-778c991daad3 stack=9 shadow_scale pos=(-301.80205755114235, 79.5, -514.499999997197)
+EATERCOLD34_CHECKPOINT distance=200.11428374516086 displacement=29.097264164616213 position=(-301.794695634351, 79.41999998688698, -514.4490481353464) hp=20.0 food=19 clock=158337
+EATERCOLD34_NATIVE_PICKUP_REQUEST uuid=39f87689-ee2a-4d72-9b02-778c991daad3 item=9 shadow_scale
+EATERCOLD34_NATIVE_REWARD nineRealScale=9 firstRecipeUnlocked=true originalRoot=e18d6c00-d802-466d-a72d-99061a837a49
+EATERCOLD34_END PASS true original native boss killed and reward acquired; preserve nine scales for later valid use and safe return uuid=bdc15b0c-f947-3675-8118-4e2000a91d66 pos=(-302.43464747087387, 80.02442400190516, -513.8274023364456) travel=201.0103168371852 steps=0 plans=0 actualStructure=true hp=20.0 food=19 inv=[1 iron_pickaxe, 1 iron_sword, 1 pattern_ring_serpent, 5 oak_planks, 1 egg, 6 dirt, 6 bread, 1 paper, 6 wheat, 26 cobblestone, 1 diorite, 12 arrow, 9 shadow_scale, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air, 2 obsidian, 1 stone_sword, 0 air, 3 stick] naturalClock=158346
+EATERCOLD34_COMPLETE_FOR_STOP
+[17:15:21] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping the server
+[17:15:21] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[17:15:21] [Server thread/INFO] [minecraft/MinecraftServer]: Saving players
+[17:15:21] [Server thread/INFO] [minecraft/MinecraftServer]: Saving worlds
+[17:15:22] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Bench948123]'/minecraft:overworld
+[17:15:23] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Bench948123]'/riftstrata:far_rift
+[17:15:23] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Bench948123]'/minecraft:the_end
+[17:15:23] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Bench948123]'/minecraft:the_nether
+[17:15:24] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (EaterCold34Synthetic): All chunks are saved
+[17:15:24] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (far_rift): All chunks are saved
+[17:15:24] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[17:15:24] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[17:15:24] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
