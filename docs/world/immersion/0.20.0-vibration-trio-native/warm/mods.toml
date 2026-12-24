@@ -1,0 +1,7 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="Private QA"
+[[mods]]
+modId="riftwild275qa"
+version="1.0"
+displayName="PRIVATE vibration ecology observer"

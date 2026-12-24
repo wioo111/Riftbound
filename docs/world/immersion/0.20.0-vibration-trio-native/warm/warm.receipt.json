@@ -1,0 +1,17 @@
+{
+  "arm": "warm",
+  "prod_sha": "92311d0e4df2789490bb6a5f923a47fcd4be5b76a74ff9208737fc4c444bc15a",
+  "observer_sha": "4a27f999e136242923898d07224a50fcdcdf74ff135f99c9acf38139294faa82",
+  "raw_sha": "3a072f1d1b74928e72f72f7eda6a278a70ce1af44185a447bbfad05faf6b766d",
+  "result": "WILD275_NATIVE VIBRATION RESULT WARM_PASS signals=17 minerSignals=20 shellSignals=20 guardMax=0 prePick=1 heldPick=0 postPick=1 quietTicks=19 postMineTicks=25 tuck=true folded=true rise=true active=true playerHP=20.0",
+  "exit": 0,
+  "dimensions": [
+    "minecraft:overworld",
+    "minecraft:the_end",
+    "minecraft:the_nether",
+    "riftstrata:far_rift"
+  ],
+  "no_force": true,
+  "donor_unchanged": true,
+  "clean": true
+}
