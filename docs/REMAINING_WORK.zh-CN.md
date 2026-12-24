@@ -53,7 +53,7 @@
 
 - [#240](https://github.com/wioo111/Riftstrata/issues/240)：14 Boss实际原生反馈55项，SkyLure四失败两成功实机精确时间/高度边界，加8项原生正负/取消及四边界真实修复。双语普通和Shift实屏、潜行真实操作保留1件、301文案源对照及完整资源再生中英1370逐字节相同；[原生证据](world/evidence/0.19.1/sky-lure-border-closure/receipt.json)，[完整再生](world/evidence/0.19.1/contextual-copy-regeneration/README.zh-CN.md)。最终统一包保留增量回归。
 
-- [#66](https://github.com/wioo111/Riftstrata/issues/66)：八类设施159项真实功能断言，补给流水安全、观测塔真实冷OMEN与黎明、双自然中继安全返回/破门、矿车真实双向跨区及原版4铁轨存取、四设施45项均有原生证据，各轮正常退出及冷读；[验收详情及限制](world/evidence/0.19.1/facilities-rest-66-closure/README.zh-CN.md)。全局性能及统一包回归由总控保留。
+- [#66](https://github.com/wioo111/Riftstrata/issues/66)：八类设施159项真实功能断言，补给流水安全、观测塔真实冷OMEN与黎明、双自然中继安全返回/破门、矿车真实双向跨区及原版4铁轨存取、四设施45项均有原生证据，各轮正常退出及冷读；[验收详情及限制](world/evidence/0.19.1/facilities-rest-66-closure/README.zh-CN.md)。原#154后继原生升降井已在精确92311中真实新生CW90、原桶取1灵魂沙、实际修复8水柱、真实升7.071格、绕原灯合法上层通道、29刻原版干梯下降、满血满氧返原厅；最终冷读8水柱、干梯、空桶及同玩家物品摘要完全一致，4轮均Java0无强载，夹具路径HOLD原样保留。[完整冷验](world/immersion/0.20.0-lift-passenger-native/cold-r3/README.md)。全局性能及统一包回归由总控保留。
 
 [补验日志、截图散列](crafts/evidence/0.19.1/closure-supplement/sha256.json)，[当前包真实GUI说明](crafts/evidence/0.19.1/supplement-journal/summary.json)。血肉墙真实冷重启带伤UUID保留已通过，但多种子和客户端完整战斗仍待补。
 
