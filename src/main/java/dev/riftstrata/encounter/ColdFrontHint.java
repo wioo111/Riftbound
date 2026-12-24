@@ -2,11 +2,14 @@ package dev.riftstrata.encounter;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.protocol.game.ClientboundSoundPacket;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.biome.Biome;
@@ -15,9 +18,12 @@ import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.common.util.FakePlayer;
+import net.minecraftforge.event.ForgeEventFactory;
 
 /** Bounded nearby shelter hints; no weather, blocks, visibility or player movement changes. */
 final class ColdFrontHint {
+    // One independent, audio-only seed per pulse, like Level's private sound RNG.
+    private static final RandomSource SOUND_RANDOM = RandomSource.createThreadSafe();
     private ColdFrontHint() {}
 
     static boolean snowy(ServerLevel level, BlockPos pos) {
@@ -70,7 +76,22 @@ final class ColdFrontHint {
             audible = BlockPos.containing(far);
         }
         // Local bearing only. The hint does not certify the whole route to the shelter.
-        level.playSound(null, audible, SoundEvents.SNOW_STEP, SoundSource.AMBIENT, .8f, .6f);
+        soundToOwner(level, observer, audible);
+    }
+
+    private static void soundToOwner(ServerLevel level, ServerPlayer observer, BlockPos audible) {
+        // This is a private shelter bearing, not ambient weather for nearby players.
+        // Keep Forge's normal positional sound cancellation/transformation and range.
+        Vec3 at = Vec3.atCenterOf(audible);
+        long seed = SOUND_RANDOM.nextLong();
+        var event = ForgeEventFactory.onPlaySoundAtPosition(level, at.x, at.y, at.z,
+            BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.SNOW_STEP), SoundSource.AMBIENT, .8f, .6f);
+        if (event.isCanceled() || event.getSound() == null || observer.level() != level || observer.connection == null
+                || !observer.connection.isAcceptingMessages()) return;
+        float range = event.getSound().value().getRange(event.getNewVolume());
+        if (observer.distanceToSqr(at.x, at.y, at.z) >= (double)range * range) return;
+        observer.connection.send(new ClientboundSoundPacket(event.getSound(), event.getSource(),
+            at.x, at.y, at.z, event.getNewVolume(), event.getNewPitch(), seed));
     }
 
     private static boolean visible(ServerLevel level, Player player, Vec3 from, Vec3 to) {
