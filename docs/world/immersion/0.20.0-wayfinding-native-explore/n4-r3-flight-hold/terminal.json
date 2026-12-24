@@ -1,0 +1,24 @@
+{
+  "result": "HOLD_NO_ACTUAL_LANDMARK_AND_LANDING_ADMISSION",
+  "product": "92311d0e4df2789490bb6a5f923a47fcd4be5b76a74ff9208737fc4c444bc15a",
+  "observer": "02bfcc8be6efd3de3948362020b2913cea7e9a6bb205e7fdcc81db668631adaa",
+  "raw_sha256": "b31349e21f5bc26da859a61d08c6970d33e8bc055494b9f0219095f4fd1364f2",
+  "actor": "29553319-af1c-3b7e-bdd8-36de7bfa00a1",
+  "real_flight_m": 550.022434846787,
+  "rockets_consumed": 10,
+  "prospect_root_found": false,
+  "landing": [
+    948.1433000080151,
+    76.0,
+    -1835.7225443074376
+  ],
+  "hp": 20,
+  "food": 17,
+  "java_exit": 0,
+  "four_dim_saved": true,
+  "original_count": 54,
+  "original_tree": "ac87bb194490ceca5e38453cd9b7b4ab455a6c8668a35347700eb49a8047ab7a",
+  "original_unchanged": true,
+  "derived_files": 58,
+  "derived_bytes": 24359150
+}

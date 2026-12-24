@@ -1,0 +1,243 @@
+2026-12-23 18:22:48,332 main WARN Advanced terminal features are not available in this environment
+[18:22:48] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeserver, --fml.forgeVersion, 47.3.0, --fml.mcVersion, 1.20.1, --fml.forgeGroup, net.minecraftforge, --fml.mcpVersion, 20230612.114412, nogui]
+[18:22:48] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher 10.0.9+10.0.9+main.dcd20f30 starting: java version 17.0.21.1 by Eclipse Adoptium; OS Linux arch amd64 version 6.18.64
+[18:22:48] [main/WARN] [ne.mi.fm.lo.FMLConfig/CORE]: Configuration file /tmp/rift-n4271-flight/runtime-20261223-182244/config/fml.toml is not correct. Correcting
+[18:22:48] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowSkipGLVersions] was corrected from null to []
+[18:22:48] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowSquir] was corrected from null to false
+[18:22:48] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowShowCPU] was corrected from null to false
+[18:22:49] [main/INFO] [ne.mi.fm.lo.ImmediateWindowHandler/]: ImmediateWindowProvider not loading because launch target is forgeserver
+[18:22:49] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.5 Source=union:/tmp/rift-n4271-flight/runtime-20261223-182244/libraries/org/spongepowered/mixin/0.8.5/mixin-0.8.5.jar%2365!/ Service=ModLauncher Env=SERVER
+[18:22:49] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /tmp/rift-n4271-flight/runtime-20261223-182244/libraries/net/minecraftforge/fmlcore/1.20.1-47.3.0/fmlcore-1.20.1-47.3.0.jar is missing mods.toml file
+[18:22:49] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /tmp/rift-n4271-flight/runtime-20261223-182244/libraries/net/minecraftforge/javafmllanguage/1.20.1-47.3.0/javafmllanguage-1.20.1-47.3.0.jar is missing mods.toml file
+[18:22:49] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /tmp/rift-n4271-flight/runtime-20261223-182244/libraries/net/minecraftforge/lowcodelanguage/1.20.1-47.3.0/lowcodelanguage-1.20.1-47.3.0.jar is missing mods.toml file
+[18:22:49] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /tmp/rift-n4271-flight/runtime-20261223-182244/libraries/net/minecraftforge/mclanguage/1.20.1-47.3.0/mclanguage-1.20.1-47.3.0.jar is missing mods.toml file
+[18:22:49] [main/INFO] [ne.mi.fm.lo.mo.JarInJarDependencyLocator/]: Found 2 dependencies adding them to mods collection
+[18:22:51] [main/INFO] [mixin/]: Compatibility level set to JAVA_17
+[18:22:51] [main/INFO] [cp.mo.mo.LaunchServiceHandler/MODLAUNCHER]: Launching target 'forgeserver' with arguments [nogui]
+[18:22:57] [modloading-worker-0/INFO] [ne.mi.co.ForgeMod/FORGEMOD]: Forge mod loading, version 47.3.0, for MC 1.20.1 with MCP 20230612.114412
+[18:22:57] [modloading-worker-0/INFO] [ne.mi.co.MinecraftForge/FORGE]: MinecraftForge v47.3.0 Initialized
+[18:22:59] [Forge Version Check/INFO] [ne.mi.fm.VersionChecker/]: [forge] Starting version check at https://files.minecraftforge.net/net/minecraftforge/forge/promotions_slim.json
+[18:23:00] [Forge Version Check/WARN] [ne.mi.fm.VersionChecker/]: Failed to process update information
+java.net.ConnectException: null
+	at jdk.internal.net.http.HttpClientImpl.send(HttpClientImpl.java:900) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientFacade.send(HttpClientFacade.java:133) ~[java.net.http:?] {}
+	at net.minecraftforge.fml.VersionChecker$1.openUrlString(VersionChecker.java:139) ~[fmlcore-1.20.1-47.3.0.jar%23106!/:?] {}
+	at net.minecraftforge.fml.VersionChecker$1.process(VersionChecker.java:177) ~[fmlcore-1.20.1-47.3.0.jar%23106!/:?] {}
+	at java.lang.Iterable.forEach(Iterable.java:75) ~[?:?] {}
+	at net.minecraftforge.fml.VersionChecker$1.run(VersionChecker.java:114) ~[fmlcore-1.20.1-47.3.0.jar%23106!/:?] {}
+Caused by: java.net.ConnectException
+	at jdk.internal.net.http.common.Utils.toConnectException(Utils.java:1107) ~[java.net.http:?] {}
+	at jdk.internal.net.http.PlainHttpConnection.connectAsync(PlainHttpConnection.java:203) ~[java.net.http:?] {}
+	at jdk.internal.net.http.AsyncSSLConnection.connectAsync(AsyncSSLConnection.java:56) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Http2Connection.createAsync(Http2Connection.java:450) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Http2ClientImpl.getConnectionFor(Http2ClientImpl.java:133) ~[java.net.http:?] {}
+	at jdk.internal.net.http.ExchangeImpl.get(ExchangeImpl.java:98) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.establishExchange(Exchange.java:374) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsyncImpl0(Exchange.java:567) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsyncImpl(Exchange.java:411) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsync(Exchange.java:403) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsyncImpl(MultiExchange.java:431) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.lambda$responseAsyncImpl$7(MultiExchange.java:473) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture.uniHandle(CompletableFuture.java:934) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.uniHandleStage(CompletableFuture.java:950) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.handle(CompletableFuture.java:2340) ~[?:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsyncImpl(MultiExchange.java:463) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.lambda$responseAsync0$2(MultiExchange.java:351) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture$UniCompose.tryFire(CompletableFuture.java:1150) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.postComplete(CompletableFuture.java:510) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1773) ~[?:?] {}
+	at jdk.internal.net.http.HttpClientImpl$DelegatingExecutor.execute(HttpClientImpl.java:174) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture.completeAsync(CompletableFuture.java:2673) ~[?:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsync(MultiExchange.java:304) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientImpl.sendAsync(HttpClientImpl.java:991) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientImpl.send(HttpClientImpl.java:878) ~[java.net.http:?] {}
+	... 5 more
+Caused by: java.nio.channels.UnresolvedAddressException
+	at sun.nio.ch.Net.checkAddress(Net.java:159) ~[?:?] {}
+	at sun.nio.ch.Net.checkAddress(Net.java:167) ~[?:?] {}
+	at sun.nio.ch.SocketChannelImpl.checkRemote(SocketChannelImpl.java:816) ~[?:?] {}
+	at sun.nio.ch.SocketChannelImpl.connect(SocketChannelImpl.java:839) ~[?:?] {}
+	at jdk.internal.net.http.PlainHttpConnection.lambda$connectAsync$0(PlainHttpConnection.java:187) ~[java.net.http:?] {}
+	at java.security.AccessController.doPrivileged(AccessController.java:569) ~[?:?] {}
+	at jdk.internal.net.http.PlainHttpConnection.connectAsync(PlainHttpConnection.java:189) ~[java.net.http:?] {}
+	at jdk.internal.net.http.AsyncSSLConnection.connectAsync(AsyncSSLConnection.java:56) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Http2Connection.createAsync(Http2Connection.java:450) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Http2ClientImpl.getConnectionFor(Http2ClientImpl.java:133) ~[java.net.http:?] {}
+	at jdk.internal.net.http.ExchangeImpl.get(ExchangeImpl.java:98) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.establishExchange(Exchange.java:374) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsyncImpl0(Exchange.java:567) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsyncImpl(Exchange.java:411) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsync(Exchange.java:403) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsyncImpl(MultiExchange.java:431) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.lambda$responseAsyncImpl$7(MultiExchange.java:473) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture.uniHandle(CompletableFuture.java:934) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.uniHandleStage(CompletableFuture.java:950) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.handle(CompletableFuture.java:2340) ~[?:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsyncImpl(MultiExchange.java:463) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.lambda$responseAsync0$2(MultiExchange.java:351) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture$UniCompose.tryFire(CompletableFuture.java:1150) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.postComplete(CompletableFuture.java:510) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1773) ~[?:?] {}
+	at jdk.internal.net.http.HttpClientImpl$DelegatingExecutor.execute(HttpClientImpl.java:174) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture.completeAsync(CompletableFuture.java:2673) ~[?:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsync(MultiExchange.java:304) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientImpl.sendAsync(HttpClientImpl.java:991) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientImpl.send(HttpClientImpl.java:878) ~[java.net.http:?] {}
+	... 5 more
+[18:23:01] [main/INFO] [mojang/YggdrasilAuthenticationService]: Environment: authHost='https://authserver.mojang.com', accountsHost='https://api.mojang.com', sessionHost='https://sessionserver.mojang.com', servicesHost='https://api.minecraftservices.com', name='PROD'
+[18:23:01] [Yggdrasil Key Fetcher/ERROR] [mojang/YggdrasilServicesKeyInfo]: Failed to request yggdrasil public key
+com.mojang.authlib.exceptions.AuthenticationUnavailableException: Cannot contact authentication server
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:119) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:91) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilServicesKeyInfo.fetch(YggdrasilServicesKeyInfo.java:94) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilServicesKeyInfo.lambda$get$1(YggdrasilServicesKeyInfo.java:81) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:539) ~[?:?] {}
+	at java.util.concurrent.FutureTask.runAndReset(FutureTask.java:305) ~[?:?] {}
+	at java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:305) ~[?:?] {}
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136) ~[?:?] {}
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635) ~[?:?] {}
+	at java.lang.Thread.run(Thread.java:840) ~[?:?] {}
+Caused by: java.net.UnknownHostException: api.minecraftservices.com
+	at sun.nio.ch.NioSocketImpl.connect(NioSocketImpl.java:572) ~[?:?] {}
+	at java.net.SocksSocketImpl.connect(SocksSocketImpl.java:351) ~[?:?] {}
+	at java.net.Socket.connect(Socket.java:633) ~[?:?] {}
+	at sun.security.ssl.SSLSocketImpl.connect(SSLSocketImpl.java:304) ~[?:?] {}
+	at sun.net.NetworkClient.doConnect(NetworkClient.java:178) ~[?:?] {}
+	at sun.net.www.http.HttpClient.openServer(HttpClient.java:541) ~[?:?] {}
+	at sun.net.www.http.HttpClient.openServer(HttpClient.java:646) ~[?:?] {}
+	at sun.net.www.protocol.https.HttpsClient.<init>(HttpsClient.java:267) ~[?:?] {}
+	at sun.net.www.protocol.https.HttpsClient.New(HttpsClient.java:381) ~[?:?] {}
+	at sun.net.www.protocol.https.AbstractDelegateHttpsURLConnection.getNewHttpClient(AbstractDelegateHttpsURLConnection.java:196) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.plainConnect0(HttpURLConnection.java:1310) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.plainConnect(HttpURLConnection.java:1151) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.connect(HttpURLConnection.java:1080) ~[?:?] {}
+	at sun.net.www.protocol.https.AbstractDelegateHttpsURLConnection.connect(AbstractDelegateHttpsURLConnection.java:181) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.getInputStream0(HttpURLConnection.java:1719) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.getInputStream(HttpURLConnection.java:1644) ~[?:?] {}
+	at sun.net.www.protocol.https.HttpsURLConnectionImpl.getInputStream(HttpsURLConnectionImpl.java:224) ~[?:?] {}
+	at com.mojang.authlib.HttpAuthenticationService.performGetRequest(HttpAuthenticationService.java:140) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:96) ~[authlib-4.0.43.jar%2375!/:?] {}
+	... 9 more
+[18:23:02] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/tmp/rift-n4271-flight/runtime-20261223-182244/libraries/net/minecraft/server/1.20.1-20230612.114412/server-1.20.1-20230612.114412-srg.jar%23105!/assets/.mcassetsroot' uses unexpected schema
+[18:23:02] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/tmp/rift-n4271-flight/runtime-20261223-182244/libraries/net/minecraft/server/1.20.1-20230612.114412/server-1.20.1-20230612.114412-srg.jar%23105!/data/.mcassetsroot' uses unexpected schema
+[18:23:02] [main/WARN] [minecraft/Pack]: Missing metadata in pack mod:riftwild275qa
+[18:23:02] [main/WARN] [minecraft/MinecraftServer]: Missing data pack mod:riftwild275qa
+[18:23:04] [main/INFO] [minecraft/RecipeManager]: Loaded 7 recipes
+[18:23:04] [main/INFO] [minecraft/AdvancementList]: Loaded 1421 advancements
+[18:23:05] [Server thread/INFO] [minecraft/DedicatedServer]: Starting minecraft server version 1.20.1
+[18:23:05] [Server thread/INFO] [minecraft/DedicatedServer]: Loading properties
+[18:23:05] [Server thread/INFO] [minecraft/DedicatedServer]: Default game type: SURVIVAL
+[18:23:05] [Server thread/INFO] [minecraft/MinecraftServer]: Generating keypair
+[18:23:05] [Server thread/INFO] [minecraft/DedicatedServer]: Starting Minecraft server on 127.0.0.1:25731
+[18:23:05] [Server thread/INFO] [minecraft/ServerConnectionListener]: Using epoll channel type
+[18:23:05] [Server thread/WARN] [io.ne.ut.in.MacAddressUtil/]: Failed to find a usable hardware address from the network interfaces; using random bytes: d2:88:59:88:cc:62:dd:f1
+[18:23:05] [Server thread/WARN] [minecraft/DedicatedServer]: **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[18:23:05] [Server thread/WARN] [minecraft/DedicatedServer]: The server will make no attempt to authenticate usernames. Beware.
+[18:23:05] [Server thread/WARN] [minecraft/DedicatedServer]: While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
+[18:23:05] [Server thread/WARN] [minecraft/DedicatedServer]: To change this, set "online-mode" to "true" in the server.properties file.
+[18:23:05] [Server thread/INFO] [minecraft/DedicatedServer]: Preparing level "NaturalN4FlightSynthetic"
+[18:23:05] [Server thread/INFO] [minecraft/MinecraftServer]: Preparing start region for dimension minecraft:overworld
+[18:23:20] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[18:23:20] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[18:23:20] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[18:23:20] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[18:23:20] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[18:23:20] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[18:23:20] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[18:23:20] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[18:23:20] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[18:23:20] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[18:23:20] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[18:23:20] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[18:23:20] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[18:23:20] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[18:23:20] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[18:23:20] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[18:23:20] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[18:23:20] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[18:23:20] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[18:23:20] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[18:23:20] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[18:23:20] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[18:23:20] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[18:23:20] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[18:23:20] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[18:23:20] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[18:23:20] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[18:23:20] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[18:23:20] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[18:23:20] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[18:23:20] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[18:23:21] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[18:23:21] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[18:23:22] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[18:23:23] [Server thread/INFO] [minecraft/LoggerChunkProgressListener]: Time elapsed: 17464 ms
+[18:23:23] [Server thread/INFO] [minecraft/DedicatedServer]: Done (17.871s)! For help, type "help"
+[18:23:23] [LanServerPinger #1/WARN] [minecraft/LanServerPinger]: LanServerPinger: Network is unreachable
+[18:23:23] [Server thread/INFO] [ne.mi.se.pe.PermissionAPI/]: Successfully initialized permission handler forge:default_handler
+[18:23:25] [Server thread/INFO] [minecraft/PlayerList]: N4NaturalQA[embedded] logged in with entity id 13 at (859.5, 69.0, -1650.5999999999997)
+[18:23:25] [Server thread/INFO] [minecraft/MinecraftServer]: N4NaturalQA joined the game
+N4FLIGHT271_COLD same actor=29553319-af1c-3b7e-bdd8-36de7bfa00a1 actual=(859.5, 69.0, -1650.5999999999997) explicitlyControlledVanillaSupplies=elytra+24rockets(noExplosion,Flight1), original iron chestplate preserved; no velocity or position writes; exactly one native player doTick per level tick
+[18:23:25] [Server thread/INFO] [minecraft/MinecraftServer]: N4NaturalQA has reached the goal [Sky's the Limit]
+N4FLIGHT271_NATIVE_JUMP pos=(859.5, 69.0, -1650.5999999999997) actualVelocity=(0.0, 0.41999998688697815, 0.0)
+N4FLIGHT271_NATIVE_FALL_FLYING actual=(859.5, 69.41999998688698, -1650.5999999999997) velocity=(0.0, 0.33319999363422365, 0.0)
+N4FLIGHT271_NATIVE_FIREWORK_USE count=1 remaining=23 actualVelocity=(0.0, 0.33319999363422365, 0.0)
+N4FLIGHT271_NATIVE_FLIGHT_TRACE tick=6 pos=(857.0171133579169, 72.11253766736942, -1643.047985261191) velocity=(-0.48097548243811583, 0.5321738587048652, 1.4629479548023239) isFallFlying=true hp=20.0 rockets=1 realDistance=7.949695132055075
+N4FLIGHT271_NATIVE_FIREWORK_USE count=2 remaining=22 actualVelocity=(-0.4874152982421458, 0.5436785344889591, 1.4825354716959758)
+N4FLIGHT271_NATIVE_FLIGHT_TRACE tick=26 pos=(847.2638187051301, 82.94936663172979, -1613.3821020999833) velocity=(-0.4936098367478493, 0.5303027528323218, 1.5013769465093691) isFallFlying=true hp=20.0 rockets=2 realDistance=39.177749511386786
+N4FLIGHT271_NATIVE_FLIGHT_TRACE tick=46 pos=(837.4697764895758, 93.7262991395729, -1583.5922800566184) velocity=(-0.48741561649980064, 0.5436784587203816, 1.4825364397170127) isFallFlying=true hp=20.0 rockets=2 realDistance=70.53626925156917
+N4FLIGHT271_NATIVE_FIREWORK_USE count=3 remaining=21 actualVelocity=(-0.48741538747156077, 0.5436785846891182, 1.482535743098563)
+N4FLIGHT271_NATIVE_FLIGHT_TRACE tick=66 pos=(827.361237491121, 99.37709857374057, -1552.8518238964884) velocity=(-0.5189145270949813, 0.033029797155345986, 1.5779603067961354) isFallFlying=true hp=20.0 rockets=3 realDistance=102.89609322445763
+N4FLIGHT271_NATIVE_FIREWORK_USE count=4 remaining=20 actualVelocity=(-0.5189635937028627, 0.032837122650326095, 1.577984496303325)
+N4FLIGHT271_NATIVE_FLIGHT_TRACE tick=86 pos=(816.9681080656087, 100.06547769415636, -1521.249196918753) velocity=(-0.5189656928464266, 0.032838016086638354, 1.577989948874931) isFallFlying=true hp=20.0 rockets=4 realDistance=136.16384294513588
+N4FLIGHT271_NATIVE_PROSPECT_ARRIVAL actual=(814.8923342289659, 100.19681870811947, -1514.9372249266964) actualRoot=false no fabricated candidate; return
+N4FLIGHT271_NATIVE_FIREWORK_USE count=5 remaining=19 actualVelocity=(1.4946220297634942, 0.03190304107235751, 0.36507880045907576)
+N4FLIGHT271_NATIVE_FLIGHT_TRACE tick=106 pos=(827.59698339141, 100.75719642196798, -1521.0435279785636) velocity=(0.5851747721872437, 0.032943763975449764, -1.5543613379379686) isFallFlying=true hp=20.0 rockets=5 realDistance=168.71448242081382
+N4FLIGHT271_NATIVE_FIREWORK_USE count=6 remaining=18 actualVelocity=(0.5843058445971363, 0.0328348476768798, -1.5550253557011942)
+N4FLIGHT271_NATIVE_FLIGHT_TRACE tick=126 pos=(839.2837789173492, 101.41399526305038, -1552.143450439336) velocity=(0.58430583850677, 0.032834843679769514, -1.5550253753166399) isFallFlying=true hp=20.0 rockets=6 realDistance=201.93776298508823
+N4FLIGHT271_NATIVE_FIREWORK_USE count=7 remaining=17 actualVelocity=(0.5777361928900692, 0.019777055059925077, -1.537541440013449)
+N4FLIGHT271_NATIVE_FLIGHT_TRACE tick=146 pos=(850.9584724657092, 102.04801974776953, -1583.2135570915357) velocity=(0.5827001523901171, 0.029659433889289145, -1.5507521294800246) isFallFlying=true hp=20.0 rockets=7 realDistance=235.12887620575592
+N4FLIGHT271_NATIVE_FLIGHT_TRACE tick=166 pos=(862.6430192563855, 102.70162699856888, -1614.3098863842713) velocity=(0.5843058372769866, 0.03283484132540775, -1.5550253723260632) isFallFlying=true hp=20.0 rockets=7 realDistance=268.3480021603285
+N4FLIGHT271_NATIVE_FIREWORK_USE count=8 remaining=16 actualVelocity=(0.5843058381998427, 0.03283484306918611, -1.5550253747820797)
+N4FLIGHT271_NATIVE_FLIGHT_TRACE tick=186 pos=(874.3356326061278, 103.3712048367757, -1645.4276833797317) velocity=(0.5843058591769492, 0.032834883086337065, -1.5550254306088926) isFallFlying=true hp=20.0 rockets=8 realDistance=301.59006131431676
+N4FLIGHT271_NATIVE_FLIGHT_TRACE tick=206 pos=(885.5984207651717, 103.27082866677529, -1675.4015775856603) velocity=(0.5258339928795461, -0.0643510525657935, -1.3994130272082117) isFallFlying=true hp=20.0 rockets=8 realDistance=333.6101289435974
+N4FLIGHT271_NATIVE_FIREWORK_USE count=9 remaining=15 actualVelocity=(0.5135953821188025, -0.0765443764612747, -1.3668421558582524)
+N4FLIGHT271_NATIVE_FLIGHT_TRACE tick=226 pos=(896.952014361007, 103.40533405431545, -1705.6171342038858) velocity=(0.5843049612321494, 0.03283353327270728, -1.5550230408895753) isFallFlying=true hp=20.0 rockets=9 realDistance=365.8883561143789
+N4FLIGHT271_NATIVE_FLIGHT_TRACE tick=246 pos=(908.4709126105467, 103.74564371970281, -1736.2726195619503) velocity=(0.5450209433800705, -0.0388055709241579, -1.4504756607511593) isFallFlying=true hp=20.0 rockets=9 realDistance=398.6365438416678
+N4FLIGHT271_NATIVE_FIREWORK_USE count=10 remaining=14 actualVelocity=(0.5056440621874492, -0.08274190279755984, -1.345681141458058)
+N4FLIGHT271_NATIVE_FLIGHT_TRACE tick=266 pos=(919.3329099643375, 103.09350619899062, -1765.1798807969203) velocity=(0.5840327814625409, 0.0324464605589139, -1.5542986831635812) isFallFlying=true hp=20.0 rockets=10 realDistance=429.5171646032483
+N4FLIGHT271_NATIVE_FLIGHT_TRACE tick=286 pos=(931.0529642773911, 98.69274064787172, -1796.3780702941915) velocity=(0.5875873581919527, -0.4461565796238588, -1.5642140339161317) isFallFlying=true hp=20.0 rockets=10 realDistance=462.84413119630284
+N4FLIGHT271_NATIVE_FLIGHT_TRACE tick=306 pos=(943.6883988423125, 92.7375689119963, -1830.0148124453099) velocity=(0.6512510309117948, -0.23463387734629007, -1.7336929025143333) isFallFlying=true hp=20.0 rockets=10 realDistance=498.77579730275045
+N4FLIGHT271_NATIVE_FLIGHT_TRACE tick=326 pos=(944.827987580744, 88.3418499113645, -1853.2938791160577) velocity=(-0.24609713670558533, -0.21345826972263454, -0.06541985632179977) isFallFlying=true hp=20.0 rockets=10 realDistance=524.1643009922694
+N4FLIGHT271_NATIVE_FLIGHT_TRACE tick=346 pos=(943.8196574510328, 84.10245192118829, -1849.1201019776965) velocity=(0.05240965713710339, -0.21133560687692524, 0.36743838589954625) isFallFlying=true hp=20.0 rockets=10 realDistance=529.0506851333325
+N4FLIGHT271_NATIVE_FLIGHT_TRACE tick=366 pos=(946.0656985640888, 80.04939328118542, -1838.9531383045226) velocity=(0.15870903697253955, -0.15818686673689927, 0.6174963872453257) isFallFlying=true hp=20.0 rockets=10 realDistance=539.4665305940623
+N4FLIGHT271_NATIVE_FLIGHT_TRACE tick=386 pos=(950.3137415596981, 77.52843556148441, -1834.068448126098) velocity=(0.01713055505197648, -0.13208676735293895, -0.0769951945020216) isFallFlying=true hp=20.0 rockets=10 realDistance=547.0127424884924
+java.lang.IllegalStateException: actual native landing before return or outside safe tower island
+	at TRANSFORMER/riftwild275qa@0.0.2/privateqa.wild275.Recovery34.need(Recovery34.java:10)
+	at TRANSFORMER/riftwild275qa@0.0.2/privateqa.wild275.Recovery34.tick(Recovery34.java:64)
+	at MC-BOOTSTRAP/net.minecraftforge.eventbus/net.minecraftforge.eventbus.EventBus.doCastFilter(EventBus.java:260)
+	at MC-BOOTSTRAP/net.minecraftforge.eventbus/net.minecraftforge.eventbus.EventBus.lambda$addListener$11(EventBus.java:252)
+	at MC-BOOTSTRAP/net.minecraftforge.eventbus/net.minecraftforge.eventbus.EventBus.post(EventBus.java:315)
+	at MC-BOOTSTRAP/net.minecraftforge.eventbus/net.minecraftforge.eventbus.EventBus.post(EventBus.java:296)
+	at TRANSFORMER/forge@47.3.0/net.minecraftforge.event.ForgeEventFactory.onPostLevelTick(ForgeEventFactory.java:930)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.server.MinecraftServer.m_5703_(MinecraftServer.java:899)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.server.dedicated.DedicatedServer.m_5703_(DedicatedServer.java:283)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.server.MinecraftServer.m_5705_(MinecraftServer.java:814)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.server.MinecraftServer.m_130011_(MinecraftServer.java:661)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.server.MinecraftServer.m_206580_(MinecraftServer.java:251)
+	at java.base/java.lang.Thread.run(Thread.java:840)
+N4FLIGHT271_END HOLD java.lang.IllegalStateException: actual native landing before return or outside safe tower island uuid=29553319-af1c-3b7e-bdd8-36de7bfa00a1 pos=(948.1433000080151, 76.0, -1835.7225443074376) travel=550.022434846787 steps=0 plans=0 actualStructure=false hp=20.0 food=17 inv=[64 cobblestone, 1 iron_sword, 14 firework_rocket, 12 bread, 1 shield, 1 iron_chestplate, 1 spyglass, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air] naturalClock=53045
+N4FLIGHT271_COMPLETE_FOR_STOP
+[18:23:49] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping the server
+[18:23:49] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[18:23:49] [Server thread/INFO] [minecraft/MinecraftServer]: Saving players
+[18:23:49] [Server thread/INFO] [minecraft/MinecraftServer]: Saving worlds
+[18:23:50] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[FacilityRest66Synthetic]'/minecraft:overworld
+[18:23:50] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[FacilityRest66Synthetic]'/minecraft:the_nether
+[18:23:50] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[FacilityRest66Synthetic]'/riftstrata:far_rift
+[18:23:50] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[FacilityRest66Synthetic]'/minecraft:the_end
+[18:23:50] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (NaturalN4FlightSynthetic): All chunks are saved
+[18:23:50] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[18:23:50] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (far_rift): All chunks are saved
+[18:23:50] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[18:23:50] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
