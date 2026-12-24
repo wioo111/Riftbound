@@ -1,0 +1,19 @@
+{
+  "result": "QUIET279_PASS native quiet=1 same-day repeat=0 modSounds=0 sleepTicks=1035 pre=1500 quietDay=8 UUID=27900000-0000-4000-8000-000000000079",
+  "ok": true,
+  "exit": 0,
+  "eof": true,
+  "dims": [
+    "minecraft:overworld",
+    "minecraft:the_end",
+    "minecraft:the_nether",
+    "riftstrata:far_rift"
+  ],
+  "donor_unchanged": true,
+  "cold_quietDay": 8,
+  "coldMatchesLive": true,
+  "zero_forced": true,
+  "newFullIn9x9": [],
+  "rawSHA": "7d13062a479594237ff8419517910e3afec6d5ef3a4759061fbaf861640d190c",
+  "classlogSHA": "2bbbba73a3bccc58bf98e1b3f9d3cba5212eca2ff63a9ce9a8c21602bd9791b4"
+}
