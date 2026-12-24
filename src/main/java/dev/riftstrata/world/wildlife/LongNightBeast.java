@@ -438,7 +438,8 @@ abstract class LongNightBeast extends WildMonster {
         }
         // Keep the baseline village pressure goal; native player combat now begins after the staged reveal.
         @Override void visibleTargets() {}
-        @Override protected boolean wantsAttack(){return form()==EXPOSED || form()==MASK && getTarget() instanceof Villager;}
+        boolean wantsAttack(LivingEntity prospective){return form()==EXPOSED || form()==MASK && prospective instanceof Villager;}
+        @Override protected boolean wantsAttack(){return wantsAttack(getTarget());}
         @Override protected software.bernie.geckolib.core.animation.RawAnimation deathAnimation(){
             return isDeadOrDying() && form()==EXPOSED?DEATH_OPEN:super.deathAnimation();
         }
