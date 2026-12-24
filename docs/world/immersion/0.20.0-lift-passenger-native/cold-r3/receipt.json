@@ -1,0 +1,33 @@
+{
+  "mode": "cold",
+  "package": "92311d0e4df2789490bb6a5f923a47fcd4be5b76a74ff9208737fc4c444bc15a",
+  "base": "92311d0e4df2789490bb6a5f923a47fcd4be5b76a74ff9208737fc4c444bc15a",
+  "byte_changes": [],
+  "observer": "1ba33efb6c073da54e48d4573d9271c960166869f112f9e2a6079f8a9072fee6",
+  "source_manifest": "d0fb0b2409395c9f6ee5b935dc4151f1aec0845609cc19f6af4bf5615495e1cc",
+  "source": "/tmp/rift66-passenger-r3/run-descending/Lift66Synthetic",
+  "source_unchanged": true,
+  "original_unchanged": true,
+  "startup": [
+    3686956,
+    3687792
+  ],
+  "raw": "c870f295fa06906cffc25873b2185315c77eb3af2884af3b98581e544a110bed",
+  "proof": [
+    "NATIVE_LIFT66 TRUE_NATURAL_ROOT origin=BlockPos{x=-4952, y=76, z=7560} rotation=CLOCKWISE_90 box=BoundingBox{minX=-4973, minY=76, minZ=7560, maxX=-4952, maxY=88, maxZ=7579}",
+    "NATIVE_LIFT66 COLD_PASS digest=4d11db81dde97a9d5e56f7a2a20c630ae20238655492e3f450bff0f2c94507fd 8 bubbles and dry ladder unchanged",
+    "NATIVE_LIFT66 STOP_NOW"
+  ],
+  "dimensions": [
+    "minecraft:overworld",
+    "minecraft:the_end",
+    "minecraft:the_nether",
+    "riftstrata:far_rift"
+  ],
+  "four_dimensions": true,
+  "exit": 0,
+  "eof": true,
+  "no_forceload": true,
+  "passed": true,
+  "old_items_sha": "4d11db81dde97a9d5e56f7a2a20c630ae20238655492e3f450bff0f2c94507fd"
+}
