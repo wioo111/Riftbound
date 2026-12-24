@@ -184,8 +184,7 @@ public final class EidolonWyrm extends Monster implements GeoEntity, dev.riftstr
         if (sea.getDifficulty()==Difficulty.PEACEFUL) { discard(); return; }
 
         Player prey=findPrey(sea);
-        if (prey==null || !prey.isInWater() || prey.isPassenger() && !prey.isUnderWater()
-            || sea.getSeaLevel()-prey.getY()<3 || distanceToSqr(prey)>54*54) {
+        if (!eligiblePrey(sea,prey)) {
             if (action()!=Act.RETREAT) begin(Act.RETREAT);
             retreat(sea);
             if (++idle>(juvenile()?55:460)) discard();
@@ -232,9 +231,13 @@ public final class EidolonWyrm extends Monster implements GeoEntity, dev.riftstr
 
     private Player findPrey(ServerLevel sea) {
         Player original=caller==null?null:sea.getPlayerByUUID(caller);
-        if (original!=null && valid(original) && original.isUnderWater() && distanceToSqr(original)<48*48) return original;
+        if (eligiblePrey(sea,original) && original.isUnderWater() && distanceToSqr(original)<48*48) return original;
         // Narrow local search; flooded players are preferred to spectators on shore.
-        return sea.getNearestPlayer(getX(),getY(),getZ(),48,e->e instanceof Player p && valid(p) && p.isInWater());
+        return sea.getNearestPlayer(getX(),getY(),getZ(),48,e->e instanceof Player p && eligiblePrey(sea,p));
+    }
+    private boolean eligiblePrey(ServerLevel sea,Player p) {
+        return p!=null && valid(p) && p.isInWater() && (!p.isPassenger() || p.isUnderWater())
+            && sea.getSeaLevel()-p.getY()>=3 && distanceToSqr(p)<=54*54;
     }
     private static boolean valid(Player player) {
         return player.isAlive() && !player.isSpectator() && !player.getAbilities().invulnerable;

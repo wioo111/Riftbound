@@ -1,0 +1,26 @@
+{
+  "base": "dfef112f701303e3df1d9d3606ffbae53aaf62ffbcf28007db7ff53ce707fc77",
+  "candidate": "997424f9ca2fff197d86bbea500f1925a9084ff8da9bcd637d5dd0a6e2255d5e",
+  "classes": 738,
+  "crc": true,
+  "members": 2562,
+  "new_overlay": {
+    "dev/riftstrata/wyrm/EidolonWyrm.class": "76584ed3a7a815970abefa20bc818324937ffca58c949af16b05216b573465b0"
+  },
+  "retained_debug": {
+    "dev/riftstrata/wyrm/EidolonWyrm$1.class": {
+      "changes": [
+        {
+          "fresh": 307,
+          "method": "<clinit>()V",
+          "offset": 937,
+          "old": 304,
+          "pc": 0
+        }
+      ],
+      "fresh": "1fb2c77a8f64d529ea05b5ab65f6f21f8dc408aba0865aede7759353597f10b8",
+      "normalized": "6080916fc0a44b8ad1f24201bc4247b4e8c3366d27bfd770d2f0c1fc281be78c",
+      "old": "2737f6b76a791e2766517f7037f5e8c43f77f0e62404ff68a83684f84993bc35"
+    }
+  }
+}

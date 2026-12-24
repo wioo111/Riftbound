@@ -1,0 +1,75 @@
+{
+  "scope": "actual cold old caller and one disclosed new teammate; native movement and actual prey eligibility/retreat, no GUI or natural discovery claim",
+  "production": "dfef112f701303e3df1d9d3606ffbae53aaf62ffbcf28007db7ff53ce707fc77",
+  "observer": "37e375c8b5a72a7e65bfdcfe7d669798be0e04395dc979de00ae9074e27f4533",
+  "startup": [
+    8044016,
+    8046544
+  ],
+  "raw": "c8e4bd4daf0500c4ad5eef10f8fc6a3d922e3ff9ba45012174552799e562968e",
+  "proof": [
+    "WYRM14PREY HOLD java.lang.IllegalStateException: private isolated clone sentinel",
+    "WYRM14PREY STOP_NOW"
+  ],
+  "dimensions": [
+    "minecraft:overworld",
+    "minecraft:the_end",
+    "minecraft:the_nether",
+    "riftstrata:far_rift"
+  ],
+  "exit": 0,
+  "eof": true,
+  "no_forceload": true,
+  "passed": false,
+  "reason": "native-case",
+  "saved_tree": [
+    65,
+    "560e5a48436555c3d8c95599bd201da8356f2f5ee1d22f86af3e513c32a25b3d"
+  ],
+  "donor_tree": [
+    65,
+    "71d758bb20039f147d183592622fc45bdfc0016c1c32bcc2e82f5ed9b11b1fd9"
+  ],
+  "donor_unchanged": true,
+  "actors": {
+    "14141400-0000-4000-8000-000000000015": {
+      "Health": 20.0,
+      "Air": 191,
+      "Pos": [
+        -455.5,
+        46.0,
+        -391.5
+      ],
+      "Dimension": "minecraft:overworld",
+      "playerGameType": 0,
+      "Inventory": [
+        {
+          "Slot": 0,
+          "id": "riftstrata:abyssal_conch",
+          "Count": 1
+        }
+      ]
+    },
+    "14141400-0000-4000-8000-000000000016": {
+      "Health": null,
+      "Air": null,
+      "Pos": null,
+      "Dimension": null,
+      "playerGameType": null,
+      "Inventory": null
+    }
+  },
+  "adults": [
+    {
+      "uuid": "3ae4facd-d002-4bd5-9e77-c9a5d3426159",
+      "health": 280.0,
+      "phase": 1,
+      "pos": [
+        -445.5,
+        44.0,
+        -391.5
+      ]
+    }
+  ],
+  "force": []
+}
