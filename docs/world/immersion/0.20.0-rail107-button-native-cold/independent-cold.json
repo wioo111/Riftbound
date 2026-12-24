@@ -1,0 +1,209 @@
+{
+  "sourceTree": "2ee4ebbbd9a3d2921c60122c6945b33219dd2a18520f7c5a3c4b13efface944d",
+  "rawSha": "074bb9c0dfd85bce0a3eb6ee6458dc23ac577403c1a60e5b5b20f4e3a6ef028f",
+  "arm": "cold",
+  "railStates": {
+    "2": {
+      "Properties": {
+        "waterlogged": "false",
+        "shape": "east_west",
+        "powered": "false"
+      },
+      "Name": "minecraft:powered_rail"
+    },
+    "3": {
+      "Properties": {
+        "waterlogged": "false",
+        "shape": "east_west"
+      },
+      "Name": "minecraft:rail"
+    },
+    "4": {
+      "Properties": {
+        "waterlogged": "false",
+        "shape": "east_west"
+      },
+      "Name": "minecraft:rail"
+    },
+    "5": {
+      "Properties": {
+        "waterlogged": "false",
+        "shape": "east_west"
+      },
+      "Name": "minecraft:rail"
+    },
+    "6": {
+      "Properties": {
+        "waterlogged": "false",
+        "shape": "east_west",
+        "powered": "true"
+      },
+      "Name": "minecraft:powered_rail"
+    },
+    "7": {
+      "Properties": {
+        "waterlogged": "false",
+        "shape": "east_west"
+      },
+      "Name": "minecraft:rail"
+    },
+    "8": {
+      "Properties": {
+        "waterlogged": "false",
+        "shape": "east_west"
+      },
+      "Name": "minecraft:rail"
+    },
+    "9": {
+      "Properties": {
+        "waterlogged": "false",
+        "shape": "east_west"
+      },
+      "Name": "minecraft:rail"
+    },
+    "10": {
+      "Properties": {
+        "waterlogged": "false",
+        "shape": "east_west"
+      },
+      "Name": "minecraft:rail"
+    },
+    "11": {
+      "Properties": {
+        "waterlogged": "false",
+        "shape": "east_west"
+      },
+      "Name": "minecraft:rail"
+    },
+    "12": {
+      "Properties": {
+        "waterlogged": "false",
+        "shape": "east_west"
+      },
+      "Name": "minecraft:rail"
+    },
+    "13": {
+      "Properties": {
+        "waterlogged": "false",
+        "shape": "east_west"
+      },
+      "Name": "minecraft:rail"
+    },
+    "14": {
+      "Properties": {
+        "waterlogged": "false",
+        "shape": "east_west"
+      },
+      "Name": "minecraft:rail"
+    },
+    "15": {
+      "Properties": {
+        "waterlogged": "false",
+        "shape": "east_west"
+      },
+      "Name": "minecraft:rail"
+    },
+    "16": {
+      "Properties": {
+        "waterlogged": "false",
+        "shape": "east_west"
+      },
+      "Name": "minecraft:rail"
+    },
+    "17": {
+      "Properties": {
+        "waterlogged": "false",
+        "shape": "east_west",
+        "powered": "true"
+      },
+      "Name": "minecraft:powered_rail"
+    },
+    "18": {
+      "Properties": {
+        "waterlogged": "false",
+        "shape": "east_west"
+      },
+      "Name": "minecraft:rail"
+    },
+    "19": {
+      "Properties": {
+        "waterlogged": "false",
+        "shape": "east_west"
+      },
+      "Name": "minecraft:rail"
+    },
+    "20": {
+      "Properties": {
+        "waterlogged": "false",
+        "shape": "east_west"
+      },
+      "Name": "minecraft:rail"
+    },
+    "21": {
+      "Properties": {
+        "waterlogged": "false",
+        "shape": "east_west"
+      },
+      "Name": "minecraft:rail"
+    },
+    "22": {
+      "Properties": {
+        "waterlogged": "false",
+        "shape": "east_west",
+        "powered": "false"
+      },
+      "Name": "minecraft:powered_rail"
+    }
+  },
+  "buttons": {
+    "(2, 90, 3064)": {
+      "Properties": {
+        "face": "floor",
+        "powered": "false",
+        "facing": "north"
+      },
+      "Name": "minecraft:stone_button"
+    },
+    "(22, 90, 3064)": {
+      "Properties": {
+        "face": "floor",
+        "powered": "false",
+        "facing": "north"
+      },
+      "Name": "minecraft:stone_button"
+    },
+    "(4, 90, 3065)": {
+      "Properties": {
+        "face": "floor",
+        "powered": "false",
+        "facing": "south"
+      },
+      "Name": "minecraft:stone_button"
+    }
+  },
+  "player": {
+    "UUID": [
+      -1044683831,
+      1122715084,
+      -1975631513,
+      179216647
+    ],
+    "Pos": [
+      3.5,
+      90.0,
+      3065.5
+    ],
+    "Health": 20.0,
+    "Inventory": [
+      {
+        "Slot": 0,
+        "id": "minecraft:iron_pickaxe",
+        "Count": 1,
+        "tag": {
+          "Damage": 1
+        }
+      }
+    ]
+  },
+  "forced": []
+}
