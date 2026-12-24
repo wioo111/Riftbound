@@ -1,0 +1,268 @@
+2026-12-23 19:02:26,735 main WARN Advanced terminal features are not available in this environment
+[19:02:27] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeserver, --fml.forgeVersion, 47.3.0, --fml.mcVersion, 1.20.1, --fml.forgeGroup, net.minecraftforge, --fml.mcpVersion, 20230612.114412, nogui]
+[19:02:27] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher 10.0.9+10.0.9+main.dcd20f30 starting: java version 17.0.21.1 by Eclipse Adoptium; OS Linux arch amd64 version 6.18.64
+[19:02:27] [main/WARN] [ne.mi.fm.lo.FMLConfig/CORE]: Configuration file /tmp/rift66-exterior-native/run-exterior/config/fml.toml is not correct. Correcting
+[19:02:27] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowHeight] was corrected from null to 480
+[19:02:27] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowControl] was corrected from null to true
+[19:02:27] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowFBScale] was corrected from null to 1
+[19:02:27] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowProvider] was corrected from null to fmlearlywindow
+[19:02:27] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowWidth] was corrected from null to 854
+[19:02:27] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowMaximized] was corrected from null to false
+[19:02:27] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [defaultConfigPath] was corrected from null to defaultconfigs
+[19:02:27] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [disableOptimizedDFU] was corrected from null to true
+[19:02:27] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowSkipGLVersions] was corrected from null to []
+[19:02:27] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [maxThreads] was corrected from null to -1
+[19:02:27] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowSquir] was corrected from null to false
+[19:02:27] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowShowCPU] was corrected from null to false
+[19:02:27] [main/INFO] [ne.mi.fm.lo.ImmediateWindowHandler/]: ImmediateWindowProvider not loading because launch target is forgeserver
+[19:02:27] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.5 Source=union:/tmp/rift66-exterior-native/run-exterior/libraries/org/spongepowered/mixin/0.8.5/mixin-0.8.5.jar%2365!/ Service=ModLauncher Env=SERVER
+[19:02:28] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /tmp/rift66-exterior-native/run-exterior/libraries/net/minecraftforge/fmlcore/1.20.1-47.3.0/fmlcore-1.20.1-47.3.0.jar is missing mods.toml file
+[19:02:28] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /tmp/rift66-exterior-native/run-exterior/libraries/net/minecraftforge/javafmllanguage/1.20.1-47.3.0/javafmllanguage-1.20.1-47.3.0.jar is missing mods.toml file
+[19:02:28] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /tmp/rift66-exterior-native/run-exterior/libraries/net/minecraftforge/lowcodelanguage/1.20.1-47.3.0/lowcodelanguage-1.20.1-47.3.0.jar is missing mods.toml file
+[19:02:28] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /tmp/rift66-exterior-native/run-exterior/libraries/net/minecraftforge/mclanguage/1.20.1-47.3.0/mclanguage-1.20.1-47.3.0.jar is missing mods.toml file
+[19:02:28] [main/INFO] [ne.mi.fm.lo.mo.JarInJarDependencyLocator/]: Found 2 dependencies adding them to mods collection
+[19:02:31] [main/INFO] [mixin/]: Compatibility level set to JAVA_17
+[19:02:31] [main/INFO] [cp.mo.mo.LaunchServiceHandler/MODLAUNCHER]: Launching target 'forgeserver' with arguments [nogui]
+[19:02:39] [modloading-worker-0/INFO] [ne.mi.co.ForgeMod/FORGEMOD]: Forge mod loading, version 47.3.0, for MC 1.20.1 with MCP 20230612.114412
+[19:02:39] [modloading-worker-0/INFO] [ne.mi.co.MinecraftForge/FORGE]: MinecraftForge v47.3.0 Initialized
+[19:02:40] [Forge Version Check/INFO] [ne.mi.fm.VersionChecker/]: Global Forge version check system disabled, no further processing.
+[19:02:42] [main/INFO] [mojang/YggdrasilAuthenticationService]: Environment: authHost='https://authserver.mojang.com', accountsHost='https://api.mojang.com', sessionHost='https://sessionserver.mojang.com', servicesHost='https://api.minecraftservices.com', name='PROD'
+[19:02:42] [Yggdrasil Key Fetcher/ERROR] [mojang/YggdrasilServicesKeyInfo]: Failed to request yggdrasil public key
+com.mojang.authlib.exceptions.AuthenticationUnavailableException: Cannot contact authentication server
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:119) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:91) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilServicesKeyInfo.fetch(YggdrasilServicesKeyInfo.java:94) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilServicesKeyInfo.lambda$get$1(YggdrasilServicesKeyInfo.java:81) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:539) ~[?:?] {}
+	at java.util.concurrent.FutureTask.runAndReset(FutureTask.java:305) ~[?:?] {}
+	at java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:305) ~[?:?] {}
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136) ~[?:?] {}
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635) ~[?:?] {}
+	at java.lang.Thread.run(Thread.java:840) ~[?:?] {}
+Caused by: java.net.UnknownHostException: api.minecraftservices.com
+	at sun.nio.ch.NioSocketImpl.connect(NioSocketImpl.java:572) ~[?:?] {}
+	at java.net.SocksSocketImpl.connect(SocksSocketImpl.java:351) ~[?:?] {}
+	at java.net.Socket.connect(Socket.java:633) ~[?:?] {}
+	at sun.security.ssl.SSLSocketImpl.connect(SSLSocketImpl.java:304) ~[?:?] {}
+	at sun.net.NetworkClient.doConnect(NetworkClient.java:178) ~[?:?] {}
+	at sun.net.www.http.HttpClient.openServer(HttpClient.java:541) ~[?:?] {}
+	at sun.net.www.http.HttpClient.openServer(HttpClient.java:646) ~[?:?] {}
+	at sun.net.www.protocol.https.HttpsClient.<init>(HttpsClient.java:267) ~[?:?] {}
+	at sun.net.www.protocol.https.HttpsClient.New(HttpsClient.java:381) ~[?:?] {}
+	at sun.net.www.protocol.https.AbstractDelegateHttpsURLConnection.getNewHttpClient(AbstractDelegateHttpsURLConnection.java:196) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.plainConnect0(HttpURLConnection.java:1310) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.plainConnect(HttpURLConnection.java:1151) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.connect(HttpURLConnection.java:1080) ~[?:?] {}
+	at sun.net.www.protocol.https.AbstractDelegateHttpsURLConnection.connect(AbstractDelegateHttpsURLConnection.java:181) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.getInputStream0(HttpURLConnection.java:1719) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.getInputStream(HttpURLConnection.java:1644) ~[?:?] {}
+	at sun.net.www.protocol.https.HttpsURLConnectionImpl.getInputStream(HttpsURLConnectionImpl.java:224) ~[?:?] {}
+	at com.mojang.authlib.HttpAuthenticationService.performGetRequest(HttpAuthenticationService.java:140) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:96) ~[authlib-4.0.43.jar%2375!/:?] {}
+	... 9 more
+[19:02:43] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/tmp/rift66-exterior-native/run-exterior/libraries/net/minecraft/server/1.20.1-20230612.114412/server-1.20.1-20230612.114412-srg.jar%23105!/assets/.mcassetsroot' uses unexpected schema
+[19:02:43] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/tmp/rift66-exterior-native/run-exterior/libraries/net/minecraft/server/1.20.1-20230612.114412/server-1.20.1-20230612.114412-srg.jar%23105!/data/.mcassetsroot' uses unexpected schema
+[19:02:43] [main/WARN] [minecraft/Pack]: Missing metadata in pack mod:lift66qa
+[19:02:43] [main/WARN] [minecraft/MinecraftServer]: Missing data pack mod:lift66qa
+[19:02:46] [main/INFO] [minecraft/RecipeManager]: Loaded 7 recipes
+[19:02:47] [main/INFO] [minecraft/AdvancementList]: Loaded 1421 advancements
+[19:02:47] [Server thread/INFO] [minecraft/DedicatedServer]: Starting minecraft server version 1.20.1
+[19:02:47] [Server thread/INFO] [minecraft/DedicatedServer]: Loading properties
+[19:02:47] [Server thread/INFO] [minecraft/DedicatedServer]: Default game type: SURVIVAL
+[19:02:47] [Server thread/INFO] [minecraft/MinecraftServer]: Generating keypair
+[19:02:48] [Server thread/INFO] [minecraft/DedicatedServer]: Starting Minecraft server on 127.0.0.1:26990
+[19:02:48] [Server thread/INFO] [minecraft/ServerConnectionListener]: Using epoll channel type
+[19:02:48] [Server thread/WARN] [io.ne.ut.in.MacAddressUtil/]: Failed to find a usable hardware address from the network interfaces; using random bytes: 24:38:91:1f:de:f3:4f:e8
+[19:02:48] [Server thread/WARN] [minecraft/DedicatedServer]: **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[19:02:48] [Server thread/WARN] [minecraft/DedicatedServer]: The server will make no attempt to authenticate usernames. Beware.
+[19:02:48] [Server thread/WARN] [minecraft/DedicatedServer]: While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
+[19:02:48] [Server thread/WARN] [minecraft/DedicatedServer]: To change this, set "online-mode" to "true" in the server.properties file.
+[19:02:48] [Server thread/INFO] [de.ri.wo.LocalUndergroundBiomes/]: Riftstrata local underground biome scope attached to vanilla Overworld
+[19:02:48] [Server thread/INFO] [minecraft/DedicatedServer]: Preparing level "Lift66Synthetic"
+[19:02:57] [Server thread/INFO] [minecraft/MinecraftServer]: Preparing start region for dimension minecraft:overworld
+[19:03:10] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[19:03:10] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[19:03:10] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[19:03:10] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[19:03:10] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[19:03:10] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[19:03:10] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[19:03:10] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[19:03:10] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[19:03:10] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[19:03:10] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[19:03:10] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[19:03:10] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[19:03:10] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[19:03:10] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[19:03:10] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[19:03:10] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[19:03:10] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[19:03:10] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[19:03:10] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[19:03:10] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[19:03:10] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[19:03:10] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[19:03:10] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[19:03:10] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[19:03:10] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[19:03:10] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[19:03:11] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[19:03:11] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[19:03:12] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[19:03:12] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[19:03:13] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[19:03:13] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[19:03:14] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[19:03:14] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[19:03:16] [Server thread/INFO] [minecraft/LoggerChunkProgressListener]: Time elapsed: 18859 ms
+[19:03:16] [Server thread/INFO] [minecraft/DedicatedServer]: Done (27.999s)! For help, type "help"
+[19:03:16] [LanServerPinger #1/WARN] [minecraft/LanServerPinger]: LanServerPinger: Network is unreachable
+[19:03:16] [Server thread/INFO] [ne.mi.se.pe.PermissionAPI/]: Successfully initialized permission handler forge:default_handler
+[19:03:17] [Server thread/INFO] [minecraft/PlayerList]: Lift66QA[embedded] logged in with entity id 157 at (-4961.540654114066, 77.0, 7568.499982985431)
+[19:03:17] [Server thread/INFO] [minecraft/MinecraftServer]: Lift66QA joined the game
+NATIVE_LIFT66 EXTERIOR_EXACT_SAVED_ACTOR (-4961.540654114066, 77.0, 7568.499982985431) inventory=[{Count:1b,Slot:0b,id:"minecraft:iron_pickaxe",tag:{Damage:1}},{Count:1b,Slot:1b,id:"minecraft:cracked_deepslate_bricks"}]
+[19:03:20] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 2953ms or 59 ticks behind
+NATIVE_LIFT66 TRUE_NATURAL_ROOT origin=BlockPos{x=-4952, y=76, z=7560} rotation=CLOCKWISE_90 box=BoundingBox{minX=-4973, minY=76, minZ=7560, maxX=-4952, maxY=88, maxZ=7579}
+NATIVE_LIFT66 NATIVE_STAND phase=2 BlockPos{x=-4962, y=77, z=7568} actual=(-4961.540654114066, 77.0, 7568.499982985431) hp=20.0
+NATIVE_LIFT66 NATIVE_STAND phase=2 BlockPos{x=-4961, y=78, z=7568} actual=(-4960.560654114197, 78.0, 7568.499999008312) hp=20.0
+NATIVE_LIFT66 NATIVE_STAND phase=2 BlockPos{x=-4960, y=79, z=7568} actual=(-4959.580654114195, 79.0, 7568.49999992459) hp=20.0
+NATIVE_LIFT66 NATIVE_STAND phase=2 BlockPos{x=-4959, y=80, z=7568} actual=(-4958.600654114192, 80.0, 7568.499999992976) hp=20.0
+NATIVE_LIFT66 NATIVE_STAND phase=2 BlockPos{x=-4958, y=81, z=7568} actual=(-4957.5, 81.0, 7568.5) hp=20.0
+NATIVE_LIFT66 NATIVE_STAND phase=2 BlockPos{x=-4957, y=82, z=7568} actual=(-4956.519999999998, 82.0, 7568.5) hp=20.0
+NATIVE_LIFT66 NATIVE_STAND phase=2 BlockPos{x=-4956, y=83, z=7568} actual=(-4955.539999999995, 83.0, 7568.5) hp=20.0
+NATIVE_LIFT66 NATIVE_STAND phase=2 BlockPos{x=-4955, y=84, z=7568} actual=(-4954.559999999993, 84.0, 7568.5) hp=20.0
+NATIVE_LIFT66 NATIVE_STAND phase=2 BlockPos{x=-4954, y=85, z=7568} actual=(-4953.579999999991, 85.0, 7568.5) hp=20.0
+NATIVE_LIFT66 NATIVE_STAND phase=2 BlockPos{x=-4953, y=85, z=7568} actual=(-4952.5999999999885, 85.0, 7568.5) hp=20.0
+NATIVE_LIFT66 NATIVE_STAND phase=2 BlockPos{x=-4952, y=85, z=7568} actual=(-4951.5, 85.0, 7568.5) hp=20.0
+NATIVE_LIFT66 NATIVE_STAND phase=2 BlockPos{x=-4951, y=85, z=7568} actual=(-4950.519999999998, 85.0, 7568.5) hp=20.0
+NATIVE_LIFT66 NATIVE_STAND phase=2 BlockPos{x=-4950, y=85, z=7568} actual=(-4949.539999999995, 85.0, 7568.5) hp=20.0
+NATIVE_LIFT66 NATIVE_NORTH_OUTSIDE (-4949.539999999995, 85.0, 7568.5)
+NATIVE_LIFT66 NATIVE_STAND phase=3 BlockPos{x=-4950, y=85, z=7568} actual=(-4949.539999999995, 85.0, 7568.5) hp=20.0
+NATIVE_LIFT66 NATIVE_STAND phase=3 BlockPos{x=-4951, y=85, z=7568} actual=(-4950.5, 85.0, 7568.5) hp=20.0
+NATIVE_LIFT66 NATIVE_STAND phase=3 BlockPos{x=-4952, y=85, z=7568} actual=(-4951.480000000002, 85.0, 7568.5) hp=20.0
+NATIVE_LIFT66 NATIVE_STAND phase=3 BlockPos{x=-4953, y=85, z=7568} actual=(-4952.460000000005, 85.0, 7568.5) hp=20.0
+NATIVE_LIFT66 NATIVE_STAND phase=3 BlockPos{x=-4954, y=85, z=7568} actual=(-4953.440000000007, 85.0, 7568.5) hp=20.0
+NATIVE_LIFT66 NATIVE_STAND phase=3 BlockPos{x=-4955, y=84, z=7568} actual=(-4954.420000000009, 84.06636799395751, 7568.5) hp=20.0
+NATIVE_LIFT66 NATIVE_STAND phase=3 BlockPos{x=-4956, y=83, z=7568} actual=(-4955.4000000000115, 83.06636799395751, 7568.5) hp=20.0
+NATIVE_LIFT66 NATIVE_STAND phase=3 BlockPos{x=-4957, y=82, z=7568} actual=(-4956.5, 82.04045116802585, 7568.5) hp=20.0
+NATIVE_LIFT66 NATIVE_STAND phase=3 BlockPos{x=-4958, y=81, z=7568} actual=(-4957.480000000002, 81.0, 7568.5) hp=20.0
+NATIVE_LIFT66 NATIVE_STAND phase=3 BlockPos{x=-4959, y=80, z=7568} actual=(-4958.460000000005, 80.0, 7568.5) hp=20.0
+NATIVE_LIFT66 NATIVE_STAND phase=3 BlockPos{x=-4960, y=79, z=7568} actual=(-4959.440000000007, 79.0, 7568.5) hp=20.0
+NATIVE_LIFT66 NATIVE_STAND phase=3 BlockPos{x=-4961, y=78, z=7568} actual=(-4960.420000000009, 78.06636799395751, 7568.5) hp=20.0
+NATIVE_LIFT66 NATIVE_STAND phase=3 BlockPos{x=-4962, y=77, z=7568} actual=(-4961.4000000000115, 77.06636799395751, 7568.5) hp=20.0
+NATIVE_LIFT66 NATIVE_NORTH_DESCENT_RETURN (-4961.4000000000115, 77.06636799395751, 7568.5)
+NATIVE_LIFT66 NATIVE_STAND phase=4 BlockPos{x=-4962, y=77, z=7568} actual=(-4961.4000000000115, 77.0, 7568.5) hp=20.0
+NATIVE_LIFT66 NATIVE_STAND phase=4 BlockPos{x=-4961, y=78, z=7568} actual=(-4960.5600000000095, 78.0, 7568.5) hp=20.0
+NATIVE_LIFT66 NATIVE_STAND phase=4 BlockPos{x=-4960, y=79, z=7568} actual=(-4959.580000000007, 79.0, 7568.5) hp=20.0
+NATIVE_LIFT66 NATIVE_STAND phase=4 BlockPos{x=-4959, y=80, z=7568} actual=(-4958.600000000005, 80.0, 7568.5) hp=20.0
+NATIVE_LIFT66 NATIVE_STAND phase=4 BlockPos{x=-4958, y=81, z=7568} actual=(-4957.5, 81.0, 7568.5) hp=20.0
+NATIVE_LIFT66 NATIVE_STAND phase=4 BlockPos{x=-4957, y=82, z=7568} actual=(-4956.519999999998, 82.0, 7568.5) hp=20.0
+NATIVE_LIFT66 NATIVE_STAND phase=4 BlockPos{x=-4956, y=83, z=7568} actual=(-4955.539999999995, 83.0, 7568.5) hp=20.0
+NATIVE_LIFT66 NATIVE_STAND phase=4 BlockPos{x=-4955, y=84, z=7568} actual=(-4954.559999999993, 84.0, 7568.5) hp=20.0
+NATIVE_LIFT66 NATIVE_STAND phase=4 BlockPos{x=-4954, y=85, z=7568} actual=(-4953.579999999991, 85.0, 7568.5) hp=20.0
+NATIVE_LIFT66 NATIVE_STAND phase=4 BlockPos{x=-4953, y=85, z=7568} actual=(-4952.5999999999885, 85.0, 7568.5) hp=20.0
+NATIVE_LIFT66 NATIVE_STAND phase=4 BlockPos{x=-4952, y=85, z=7568} actual=(-4951.5, 85.0, 7568.5) hp=20.0
+NATIVE_LIFT66 NATIVE_STAND phase=4 BlockPos{x=-4951, y=85, z=7568} actual=(-4950.519999999998, 85.0, 7568.5) hp=20.0
+NATIVE_LIFT66 NATIVE_STAND phase=5 BlockPos{x=-4951, y=85, z=7568} actual=(-4950.519999999998, 85.0, 7568.5) hp=20.0
+NATIVE_LIFT66 NATIVE_STAND phase=5 BlockPos{x=-4951, y=85, z=7569} actual=(-4950.500403918824, 85.0, 7569.479804058781) hp=20.0
+NATIVE_LIFT66 NATIVE_STAND phase=5 BlockPos{x=-4951, y=84, z=7570} actual=(-4950.500015914519, 84.0, 7570.459803981972) hp=20.0
+NATIVE_LIFT66 NATIVE_STAND phase=5 BlockPos{x=-4951, y=83, z=7571} actual=(-4950.500000920971, 83.06205116649997, 7571.43980398186) hp=20.0
+NATIVE_LIFT66 NATIVE_STAND phase=5 BlockPos{x=-4951, y=82, z=7572} actual=(-4950.500000069665, 82.06205116649997, 7572.419803981862) hp=20.0
+NATIVE_LIFT66 NATIVE_STAND phase=5 BlockPos{x=-4951, y=83, z=7573} actual=(-4950.500000006462, 83.0, 7573.399803981864) hp=20.0
+NATIVE_LIFT66 NATIVE_STAND phase=5 BlockPos{x=-4951, y=84, z=7574} actual=(-4950.5, 84.0, 7574.5) hp=20.0
+NATIVE_LIFT66 NATIVE_STAND phase=5 BlockPos{x=-4950, y=85, z=7574} actual=(-4949.519999999998, 85.0, 7574.5) hp=20.0
+NATIVE_LIFT66 NATIVE_STAND phase=5 BlockPos{x=-4950, y=86, z=7575} actual=(-4949.500403918824, 86.0, 7575.479804058781) hp=20.0
+NATIVE_LIFT66 NATIVE_STAND phase=5 BlockPos{x=-4950, y=87, z=7576} actual=(-4949.500015914519, 87.0, 7576.459803981972) hp=20.0
+NATIVE_LIFT66 NATIVE_STAND phase=5 BlockPos{x=-4950, y=87, z=7577} actual=(-4949.500000920971, 87.0, 7577.43980398186) hp=20.0
+NATIVE_LIFT66 NATIVE_STAND phase=5 BlockPos{x=-4950, y=87, z=7578} actual=(-4949.500000069665, 87.0, 7578.419803981862) hp=20.0
+NATIVE_LIFT66 NATIVE_STAND phase=5 BlockPos{x=-4950, y=87, z=7579} actual=(-4949.500000006462, 87.0, 7579.399803981864) hp=20.0
+NATIVE_LIFT66 NATIVE_STAND phase=5 BlockPos{x=-4950, y=86, z=7580} actual=(-4949.5, 86.0, 7580.5) hp=20.0
+NATIVE_LIFT66 NATIVE_STAND phase=5 BlockPos{x=-4951, y=86, z=7580} actual=(-4950.480000000002, 86.0, 7580.5) hp=20.0
+NATIVE_LIFT66 NATIVE_STAND phase=5 BlockPos{x=-4952, y=86, z=7580} actual=(-4951.460000000005, 86.0, 7580.5) hp=20.0
+NATIVE_LIFT66 NATIVE_STAND phase=5 BlockPos{x=-4953, y=86, z=7580} actual=(-4952.440000000007, 86.0, 7580.5) hp=20.0
+NATIVE_LIFT66 NATIVE_STAND phase=5 BlockPos{x=-4954, y=86, z=7580} actual=(-4953.420000000009, 86.0, 7580.5) hp=20.0
+NATIVE_LIFT66 NATIVE_STAND phase=5 BlockPos{x=-4955, y=86, z=7580} actual=(-4954.4000000000115, 86.0, 7580.5) hp=20.0
+NATIVE_LIFT66 NATIVE_STAND phase=5 BlockPos{x=-4956, y=86, z=7580} actual=(-4955.5, 86.0, 7580.5) hp=20.0
+NATIVE_LIFT66 NATIVE_STAND phase=5 BlockPos{x=-4957, y=85, z=7580} actual=(-4956.480000000002, 85.0, 7580.5) hp=20.0
+NATIVE_LIFT66 NATIVE_STAND phase=5 BlockPos{x=-4958, y=85, z=7580} actual=(-4957.460000000005, 85.0, 7580.5) hp=20.0
+NATIVE_LIFT66 NATIVE_STAND phase=5 BlockPos{x=-4959, y=85, z=7580} actual=(-4958.440000000007, 85.0, 7580.5) hp=20.0
+NATIVE_LIFT66 NATIVE_STAND phase=5 BlockPos{x=-4960, y=85, z=7580} actual=(-4959.420000000009, 85.0, 7580.5) hp=20.0
+NATIVE_LIFT66 NATIVE_STAND phase=5 BlockPos{x=-4961, y=84, z=7580} actual=(-4960.4000000000115, 84.06205116649997, 7580.5) hp=20.0
+NATIVE_LIFT66 NATIVE_STAND phase=5 BlockPos{x=-4962, y=84, z=7580} actual=(-4961.5, 84.0, 7580.5) hp=20.0
+NATIVE_LIFT66 NATIVE_STAND phase=5 BlockPos{x=-4963, y=84, z=7580} actual=(-4962.480000000002, 84.0, 7580.5) hp=20.0
+NATIVE_LIFT66 NATIVE_STAND phase=5 BlockPos{x=-4964, y=84, z=7580} actual=(-4963.460000000005, 84.0, 7580.5) hp=20.0
+NATIVE_LIFT66 NATIVE_STAND phase=5 BlockPos{x=-4965, y=84, z=7580} actual=(-4964.440000000007, 84.0, 7580.5) hp=20.0
+NATIVE_LIFT66 NATIVE_ACTUAL_SURFACE_ROUTE eastOut=(-4964.440000000007, 84.0, 7580.5)
+NATIVE_LIFT66 NATIVE_STAND phase=6 BlockPos{x=-4965, y=85, z=7579} actual=(-4964.498694444914, 85.0, 7579.521759251443) hp=20.0
+NATIVE_LIFT66 NATIVE_STAND phase=6 BlockPos{x=-4965, y=85, z=7578} actual=(-4964.4999466410045, 85.0, 7578.541760051437) hp=20.0
+NATIVE_LIFT66 NATIVE_STAND phase=6 BlockPos{x=-4965, y=85, z=7577} actual=(-4964.499996836647, 85.0, 7577.561760052721) hp=20.0
+NATIVE_LIFT66 NATIVE_STAND phase=6 BlockPos{x=-4965, y=85, z=7576} actual=(-4964.499999756408, 85.0, 7576.581760052725) hp=20.0
+NATIVE_LIFT66 NATIVE_STAND phase=6 BlockPos{x=-4965, y=85, z=7575} actual=(-4964.499999977085, 85.0, 7575.601760052723) hp=20.0
+NATIVE_LIFT66 NATIVE_STAND phase=6 BlockPos{x=-4965, y=85, z=7574} actual=(-4964.5, 85.0, 7574.5) hp=20.0
+NATIVE_LIFT66 NATIVE_STAND phase=6 BlockPos{x=-4965, y=85, z=7573} actual=(-4964.5, 85.0, 7573.519999999998) hp=20.0
+NATIVE_LIFT66 NATIVE_STAND phase=7 BlockPos{x=-4965, y=85, z=7574} actual=(-4964.5, 85.0, 7574.5) hp=20.0
+NATIVE_LIFT66 NATIVE_STAND phase=7 BlockPos{x=-4965, y=85, z=7575} actual=(-4964.5, 85.0, 7575.480000000002) hp=20.0
+NATIVE_LIFT66 NATIVE_STAND phase=7 BlockPos{x=-4965, y=85, z=7576} actual=(-4964.5, 85.0, 7576.460000000005) hp=20.0
+NATIVE_LIFT66 NATIVE_STAND phase=7 BlockPos{x=-4965, y=85, z=7577} actual=(-4964.5, 85.0, 7577.440000000007) hp=20.0
+NATIVE_LIFT66 NATIVE_STAND phase=7 BlockPos{x=-4965, y=85, z=7578} actual=(-4964.5, 85.0, 7578.420000000009) hp=20.0
+NATIVE_LIFT66 NATIVE_STAND phase=7 BlockPos{x=-4965, y=85, z=7579} actual=(-4964.5, 85.0, 7579.4000000000115) hp=20.0
+NATIVE_LIFT66 NATIVE_STAND phase=7 BlockPos{x=-4965, y=84, z=7580} actual=(-4964.5, 84.0, 7580.5) hp=20.0
+NATIVE_LIFT66 NATIVE_EAST_OUTSIDE (-4964.5, 84.0, 7580.5)
+NATIVE_LIFT66 NATIVE_STAND phase=8 BlockPos{x=-4965, y=85, z=7579} actual=(-4964.5, 85.0, 7579.519999999998) hp=20.0
+NATIVE_LIFT66 NATIVE_STAND phase=8 BlockPos{x=-4965, y=85, z=7578} actual=(-4964.5, 85.0, 7578.539999999995) hp=20.0
+NATIVE_LIFT66 NATIVE_STAND phase=8 BlockPos{x=-4965, y=85, z=7577} actual=(-4964.5, 85.0, 7577.559999999993) hp=20.0
+NATIVE_LIFT66 NATIVE_STAND phase=8 BlockPos{x=-4965, y=85, z=7576} actual=(-4964.5, 85.0, 7576.579999999991) hp=20.0
+NATIVE_LIFT66 NATIVE_STAND phase=8 BlockPos{x=-4965, y=85, z=7575} actual=(-4964.5, 85.0, 7575.5999999999885) hp=20.0
+NATIVE_LIFT66 NATIVE_STAND phase=8 BlockPos{x=-4965, y=85, z=7574} actual=(-4964.5, 85.0, 7574.5) hp=20.0
+NATIVE_LIFT66 NATIVE_STAND phase=8 BlockPos{x=-4965, y=85, z=7573} actual=(-4964.5, 85.0, 7573.519999999998) hp=20.0
+NATIVE_LIFT66 NATIVE_STAND phase=8 BlockPos{x=-4965, y=85, z=7572} actual=(-4964.5, 85.0, 7572.539999999995) hp=20.0
+NATIVE_LIFT66 NATIVE_STAND phase=8 BlockPos{x=-4965, y=85, z=7571} actual=(-4964.5, 85.0, 7571.559999999993) hp=20.0
+NATIVE_LIFT66 NATIVE_STAND phase=8 BlockPos{x=-4965, y=85, z=7570} actual=(-4964.5, 85.0, 7570.579999999991) hp=20.0
+NATIVE_LIFT66 NATIVE_STAND phase=8 BlockPos{x=-4965, y=85, z=7569} actual=(-4964.5, 85.0, 7569.5999999999885) hp=20.0
+NATIVE_LIFT66 NATIVE_STAND phase=8 BlockPos{x=-4964, y=85, z=7569} actual=(-4963.524863553593, 85.0, 7569.502486355359) hp=20.0
+NATIVE_LIFT66 NATIVE_STAND phase=8 BlockPos{x=-4964, y=85, z=7568} actual=(-4963.500565176277, 85.0, 7568.5227876318395) hp=20.0
+NATIVE_LIFT66 NATIVE_STAND phase=8 BlockPos{x=-4964, y=85, z=7567} actual=(-4963.500023643852, 85.0, 7567.542787781462) hp=20.0
+NATIVE_LIFT66 NATIVE_STAND phase=8 BlockPos{x=-4964, y=85, z=7566} actual=(-4963.500001423631, 85.0, 7566.562787781714) hp=20.0
+NATIVE_LIFT66 NATIVE_STAND phase=8 BlockPos{x=-4964, y=85, z=7565} actual=(-4963.5000001108965, 85.0, 7565.582787781712) hp=20.0
+NATIVE_LIFT66 NATIVE_STAND phase=8 BlockPos{x=-4965, y=85, z=7565} actual=(-4964.476658905158, 85.0, 7565.501932357679) hp=20.0
+NATIVE_LIFT66 NATIVE_STAND phase=8 BlockPos{x=-4966, y=85, z=7565} actual=(-4965.456657158012, 85.0, 7565.500081843556) hp=20.0
+NATIVE_LIFT66 NATIVE_STAND phase=8 BlockPos{x=-4967, y=85, z=7565} actual=(-4966.436657154996, 85.0, 7565.500004968841) hp=20.0
+NATIVE_LIFT66 NATIVE_LADDER_ADMITTED (-4967.436657154982, 84.69999998807907, 7565.500000295991)
+NATIVE_LIFT66 NATIVE_DRY_LADDER downTicks=28 y=77.06159981966006
+NATIVE_LIFT66 NATIVE_STAND phase=14 BlockPos{x=-4968, y=77, z=7566} actual=(-4967.498609000628, 77.0, 7566.478040156541) hp=20.0
+NATIVE_LIFT66 NATIVE_STAND phase=14 BlockPos{x=-4967, y=77, z=7566} actual=(-4966.5188458684825, 77.0, 7566.499585571208) hp=20.0
+NATIVE_LIFT66 NATIVE_STAND phase=14 BlockPos{x=-4966, y=77, z=7566} actual=(-4965.538845949557, 77.0, 7566.499984198906) hp=20.0
+NATIVE_LIFT66 NATIVE_STAND phase=14 BlockPos{x=-4965, y=77, z=7566} actual=(-4964.558845949669, 77.0, 7566.499999104939) hp=20.0
+NATIVE_LIFT66 NATIVE_STAND phase=14 BlockPos{x=-4965, y=77, z=7567} actual=(-4964.501276561247, 77.0, 7567.478306707647) hp=20.0
+NATIVE_LIFT66 NATIVE_STAND phase=14 BlockPos{x=-4964, y=77, z=7567} actual=(-4963.521506486174, 77.0, 7567.499534048324) hp=20.0
+NATIVE_LIFT66 NATIVE_STAND phase=14 BlockPos{x=-4964, y=77, z=7568} actual=(-4963.500444811432, 77.0, 7568.479307698643) hp=20.0
+NATIVE_LIFT66 NATIVE_STAND phase=14 BlockPos{x=-4963, y=77, z=7568} actual=(-4962.520654361634, 77.0, 7568.499572803747) hp=20.0
+NATIVE_LIFT66 NATIVE_STAND phase=14 BlockPos{x=-4962, y=77, z=7568} actual=(-4961.540654447477, 77.0, 7568.499982984026) hp=20.0
+NATIVE_LIFT66 EXTERIOR_PASS digest=4d11db81dde97a9d5e56f7a2a20c630ae20238655492e3f450bff0f2c94507fd native moves=780 dryDownTicks=28 hp=20.0 air=300
+NATIVE_LIFT66 STOP_NOW
+QA> dimension-specific forceload query; save-all flush; stop case ended
+[19:04:07] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: Lift66QA lost connection: Disconnected
+[19:04:07] [Server thread/INFO] [minecraft/MinecraftServer]: Lift66QA left the game
+[19:04:07] [Server thread/INFO] [minecraft/MinecraftServer]: No force loaded chunks were found in minecraft:overworld
+[19:04:07] [Server thread/INFO] [minecraft/MinecraftServer]: No force loaded chunks were found in riftstrata:far_rift
+[19:04:07] [Server thread/INFO] [minecraft/MinecraftServer]: Saving the game (this may take a moment!)
+[19:04:08] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (Lift66Synthetic): All chunks are saved
+[19:04:08] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (far_rift): All chunks are saved
+[19:04:08] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[19:04:08] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[19:04:08] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+[19:04:08] [Server thread/INFO] [minecraft/MinecraftServer]: Saved the game
+[19:04:08] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping the server
+[19:04:08] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[19:04:08] [Server thread/INFO] [minecraft/MinecraftServer]: Saving players
+[19:04:08] [Server thread/INFO] [minecraft/MinecraftServer]: Saving worlds
+[19:04:11] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Bench948123]'/minecraft:overworld
+[19:04:11] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Bench948123]'/riftstrata:far_rift
+[19:04:11] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Bench948123]'/minecraft:the_end
+[19:04:11] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Bench948123]'/minecraft:the_nether
+[19:04:11] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (Lift66Synthetic): All chunks are saved
+[19:04:11] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (far_rift): All chunks are saved
+[19:04:11] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[19:04:11] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[19:04:11] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
