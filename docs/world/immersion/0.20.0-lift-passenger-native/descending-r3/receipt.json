@@ -1,0 +1,45 @@
+{
+  "mode": "descending",
+  "package": "92311d0e4df2789490bb6a5f923a47fcd4be5b76a74ff9208737fc4c444bc15a",
+  "base": "92311d0e4df2789490bb6a5f923a47fcd4be5b76a74ff9208737fc4c444bc15a",
+  "byte_changes": [],
+  "observer": "1ba33efb6c073da54e48d4573d9271c960166869f112f9e2a6079f8a9072fee6",
+  "source_manifest": "55a9eb8af99d9796d373e53541c7369fd8cf84f456ff74bbf3a4bb3c83795187",
+  "source": "/tmp/rift66-passenger-resume/run-resume/Lift66Synthetic",
+  "source_unchanged": true,
+  "original_unchanged": true,
+  "startup": [
+    3692536,
+    3694504
+  ],
+  "raw": "7a1e927607120249821fa1c94cd77eb24c10db6f4f3a31d22b56937480ce97ee",
+  "proof": [
+    "NATIVE_LIFT66 R3_EXACT_SAVED_ACTOR (-4967.416795911443, 84.86999999403953, 7565.500000376456) inventory=[{Count:1b,Slot:0b,id:\"minecraft:iron_pickaxe\",tag:{Damage:1}},{Count:1b,Slot:1b,id:\"minecraft:cracked_deepslate_bricks\"}]",
+    "NATIVE_LIFT66 TRUE_NATURAL_ROOT origin=BlockPos{x=-4952, y=76, z=7560} rotation=CLOCKWISE_90 box=BoundingBox{minX=-4973, minY=76, minZ=7560, maxX=-4952, maxY=88, maxZ=7579}",
+    "NATIVE_LIFT66 R3_NATIVE_LADDER_ADMITTED pos=(-4967.416795911443, 84.86999999403953, 7565.500000376456) climbable=true",
+    "NATIVE_LIFT66 NATIVE_DRY_LADDER downTicks=29 y=77.0",
+    "NATIVE_LIFT66 NATIVE_STAND phase=14 BlockPos{x=-4968, y=77, z=7566} actual=(-4967.498055158202, 77.0, 7566.476625655066) hp=20.0",
+    "NATIVE_LIFT66 NATIVE_STAND phase=14 BlockPos{x=-4967, y=77, z=7566} actual=(-4966.51832380847, 77.0, 7566.499570858367) hp=20.0",
+    "NATIVE_LIFT66 NATIVE_STAND phase=14 BlockPos{x=-4966, y=77, z=7566} actual=(-4965.538323895491, 77.0, 7566.499983849559) hp=20.0",
+    "NATIVE_LIFT66 NATIVE_STAND phase=14 BlockPos{x=-4965, y=77, z=7566} actual=(-4964.55832389561, 77.0, 7566.499999092811) hp=20.0",
+    "NATIVE_LIFT66 NATIVE_STAND phase=14 BlockPos{x=-4965, y=77, z=7567} actual=(-4964.501263497711, 77.0, 7567.478336514662) hp=20.0",
+    "NATIVE_LIFT66 NATIVE_STAND phase=14 BlockPos{x=-4964, y=77, z=7567} actual=(-4963.521492797432, 77.0, 7567.499534978651) hp=20.0",
+    "NATIVE_LIFT66 NATIVE_STAND phase=14 BlockPos{x=-4964, y=77, z=7568} actual=(-4963.500444502563, 77.0, 7568.4793089165) hp=20.0",
+    "NATIVE_LIFT66 NATIVE_STAND phase=14 BlockPos{x=-4963, y=77, z=7568} actual=(-4962.520654028235, 77.0, 7568.4995728356525) hp=20.0",
+    "NATIVE_LIFT66 NATIVE_STAND phase=14 BlockPos{x=-4962, y=77, z=7568} actual=(-4961.540654114066, 77.0, 7568.499982985431) hp=20.0",
+    "NATIVE_LIFT66 DESCEND_PASS digest=4d11db81dde97a9d5e56f7a2a20c630ae20238655492e3f450bff0f2c94507fd native moves=63 dryDownTicks=29 hp=20.0 air=300",
+    "NATIVE_LIFT66 STOP_NOW"
+  ],
+  "dimensions": [
+    "minecraft:overworld",
+    "minecraft:the_end",
+    "minecraft:the_nether",
+    "riftstrata:far_rift"
+  ],
+  "four_dimensions": true,
+  "exit": 0,
+  "eof": true,
+  "no_forceload": true,
+  "passed": true,
+  "old_items_sha": "4d11db81dde97a9d5e56f7a2a20c630ae20238655492e3f450bff0f2c94507fd"
+}
