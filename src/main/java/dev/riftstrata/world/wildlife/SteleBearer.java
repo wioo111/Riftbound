@@ -19,6 +19,8 @@ import net.minecraft.world.phys.Vec3;
 import software.bernie.geckolib.core.animation.RawAnimation;
 
 public final class SteleBearer extends WildMonster {
+    // Transient ownership of an actual grave approach, only while its native goal is active.
+    net.minecraft.core.BlockPos graveStand;
     public SteleBearer(EntityType<? extends Monster> type, Level level) { super(type, level); }
     @Override public net.minecraft.world.entity.MobType getMobType() { return net.minecraft.world.entity.MobType.UNDEAD; }
     static AttributeSupplier.Builder attributes() { return basic(24, .20, 4, 10); }
