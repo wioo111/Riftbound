@@ -1,0 +1,29 @@
+{
+  "mode": "warm",
+  "package": "92311d0e4df2789490bb6a5f923a47fcd4be5b76a74ff9208737fc4c444bc15a",
+  "base": "92311d0e4df2789490bb6a5f923a47fcd4be5b76a74ff9208737fc4c444bc15a",
+  "byte_changes": [],
+  "observer": "e86535ced660601e874a45366a8ef6ac26702c9ec48701e4215a8e006e67c2dd",
+  "source_manifest": "3a2abff51d681f03f6525a17f865d90d8c7f5df9ced30e664f522f177a9d845d",
+  "source": "/workspace/scratch/8b668d397669/close-crafts/brush/run-ice-archaeology-records--50119/CloseBrushSynthetic",
+  "source_unchanged": true,
+  "original_unchanged": true,
+  "startup": [
+    3691512,
+    3692892
+  ],
+  "raw": "4d6a5f24cdee63f868b744b4730caf505cc4a453ce618af0d204dd4f478cf751",
+  "proof": [],
+  "dimensions": [
+    "minecraft:overworld",
+    "minecraft:the_end",
+    "minecraft:the_nether",
+    "riftstrata:far_rift"
+  ],
+  "four_dimensions": true,
+  "exit": 0,
+  "eof": true,
+  "no_forceload": true,
+  "passed": false,
+  "old_items_sha": null
+}
