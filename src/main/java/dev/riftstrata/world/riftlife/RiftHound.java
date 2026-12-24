@@ -66,7 +66,10 @@ public final class RiftHound extends Monster implements GeoEntity {
     }
     @Override public void addAdditionalSaveData(CompoundTag tag){
         super.addAdditionalSaveData(tag);
-        tag.putLong("RiftHoundHuntReady",nextHunt);
+        // Native targets and huntOrigin do not survive a cold entity load. Reserve
+        // the same retreat cooldown when saving a live pursuit, without restoring a target.
+        tag.putLong("RiftHoundHuntReady",huntOrigin==null ? nextHunt :
+                Math.max(nextHunt,level().getGameTime()+600));
     }
     @Override public void readAdditionalSaveData(CompoundTag tag){
         super.readAdditionalSaveData(tag);
@@ -201,6 +204,12 @@ public final class RiftHound extends Monster implements GeoEntity {
         LivingEntity target = getTarget();
         if (!(level() instanceof ServerLevel server))return;
         long now=server.getGameTime();
+        // A target can be cleared by vanilla target selection before our own retreat check.
+        // Close that pursuit before the staggered search can select prey again.
+        if(huntOrigin!=null && !(target instanceof StarDeer)){
+            if(target==null)endHunt();
+            else{nextHunt=Math.max(nextHunt,now+600);huntOrigin=null;}
+        }
         if(target instanceof StarDeer deer && (!isolatedPrey(deer) || huntOrigin==null
                 || position().distanceToSqr(huntOrigin)>144 || now-huntStarted>=180)){
             endHunt();target=null;
@@ -210,10 +219,9 @@ public final class RiftHound extends Monster implements GeoEntity {
             for(StarDeer deer:server.getEntitiesOfClass(StarDeer.class,getBoundingBox().inflate(10,3,10),this::isolatedPrey)){
                 boolean shared=!server.getEntitiesOfClass(RiftHound.class,getBoundingBox().inflate(10,3,10),
                         other->other!=this && other.getTarget()==deer).isEmpty();
-                if(!shared){setTarget(deer);target=deer;huntOrigin=position();huntStarted=now;break;}
+                if(!shared){setTarget(deer);target=deer;huntOrigin=position();huntStarted=now;nextHunt=now+600;break;}
             }
         }
-        if(target instanceof Player && huntOrigin!=null){nextHunt=now+600;huntOrigin=null;}
         if (target != null && (distanceToSqr(target) > 169 || !hasLineOfSight(target))) {
             setTarget(null);
             getNavigation().stop();
