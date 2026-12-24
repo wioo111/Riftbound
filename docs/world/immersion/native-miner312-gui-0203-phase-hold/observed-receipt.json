@@ -1,0 +1,43 @@
+{
+  "source_untouched": true,
+  "source_count": 281,
+  "source_tree": "3a870b0afcbac9bf837f2aad40013fd121d49699c4031c9d1262f4b7fd969743",
+  "java_exit": 0,
+  "all_dimensions_saved": true,
+  "actual_pick_count": 133,
+  "all_pick_intervals": [
+    28
+  ],
+  "actual_render_samples": 2701,
+  "actual_GUI_mode_change_denied": true,
+  "actual_muted_settings": {
+    "master": 0.0,
+    "particles": 2
+  },
+  "clips": {
+    "before-turn": {
+      "sha": "7ffa72256b02fda1c2a737bc094fce1a7e39feddb331bfdea072686cf0196257",
+      "bytes": 262074,
+      "duration": "9.000000",
+      "mean_db": -54.3,
+      "max_db": -29.5
+    },
+    "visible-work": {
+      "sha": "c02fcd3e1f280a91fd3d1f4cdf09d3ba4700a71e3b2bfa80c9c5617d23f94ccf",
+      "bytes": 589849,
+      "duration": "15.000000",
+      "mean_db": -51.5,
+      "max_db": -26.1
+    },
+    "mute-work": {
+      "sha": "498b1ec47eeeaac060e5d1d4ddbdc569dc3b1303d26d1a3a356f000c65cdacd3",
+      "bytes": 331835,
+      "duration": "9.000000",
+      "mean_db": -91.0,
+      "max_db": -91.0
+    }
+  },
+  "raw": "87b56aab5609ceddc329f74cd6dfc6afc8d5eb3a3696fb37bada2ca97292d645",
+  "driver": "c44eb90986ede8677f622df817c3e262fcfbc4376f824ac05cdc113d4bf8bd6c",
+  "hold": "server tick vs actual renderer contact timing not stable; independent audit and correction pending"
+}

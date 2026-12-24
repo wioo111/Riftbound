@@ -1,0 +1,40 @@
+real Forge client pid 25
+shot /tmp/rift312-gui-natural/screenshots/starting.png
+shot /tmp/rift312-gui-natural/screenshots/window-first.png
+shot /tmp/rift312-gui-natural/screenshots/title-check.png
+shot /tmp/rift312-gui-natural/screenshots/title-check2.png
+shot /tmp/rift312-gui-natural/screenshots/title-check3.png
+shot /tmp/rift312-gui-natural/screenshots/native-title.png
+shot /tmp/rift312-gui-natural/screenshots/world-list.png
+shot /tmp/rift312-gui-natural/screenshots/world-launch.png
+shot /tmp/rift312-gui-natural/screenshots/load-state.png
+shot /tmp/rift312-gui-natural/screenshots/world-enter.png
+shot /tmp/rift312-gui-natural/screenshots/world-load2.png
+shot /tmp/rift312-gui-natural/screenshots/native-actor-f3.png
+shot /tmp/rift312-gui-natural/screenshots/before-turn-subtitle.png
+shot /tmp/rift312-gui-natural/screenshots/north-f3.png
+shot /tmp/rift312-gui-natural/screenshots/north-centered-f3.png
+shot /tmp/rift312-gui-natural/screenshots/native-miner-side.png
+shot /tmp/rift312-gui-natural/screenshots/native-miner-work-end.png
+shot /tmp/rift312-gui-natural/screenshots/near-f3.png
+shot /tmp/rift312-gui-natural/screenshots/native-near-side.png
+shot /tmp/rift312-gui-natural/screenshots/front-diagonal-f3.png
+shot /tmp/rift312-gui-natural/screenshots/native-miner-front-diagonal.png
+shot /tmp/rift312-gui-natural/screenshots/back-diagonal-f3.png
+shot /tmp/rift312-gui-natural/screenshots/native-miner-back-diagonal.png
+shot /tmp/rift312-gui-natural/screenshots/return-f3.png
+shot /tmp/rift312-gui-natural/screenshots/mode-switch.png
+shot /tmp/rift312-gui-natural/screenshots/mute-menu.png
+shot /tmp/rift312-gui-natural/screenshots/options-menu.png
+shot /tmp/rift312-gui-natural/screenshots/sound-menu.png
+shot /tmp/rift312-gui-natural/screenshots/master-mute-ui.png
+shot /tmp/rift312-gui-natural/screenshots/mute-work-actual.png
+shot /tmp/rift312-gui-natural/screenshots/front-diagonal2-f3.png
+shot /tmp/rift312-gui-natural/screenshots/native-miner-front-diagonal2.png
+shot /tmp/rift312-gui-natural/screenshots/native-miner-front-diagonal-centered.png
+shot /tmp/rift312-gui-natural/screenshots/frontal-final-f3.png
+shot /tmp/rift312-gui-natural/screenshots/final-return-f3.png
+shot /tmp/rift312-gui-natural/screenshots/pause-final.png
+shot /tmp/rift312-gui-natural/screenshots/saved-title.png
+java exit 0
+isolated Xorg/test client terminated
