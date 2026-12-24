@@ -73,7 +73,7 @@ def files():
     out[f'worldgen/structure/{NAME}.json']=jsonb({'type':'riftstrata:full_ice_temple','biomes':'#riftstrata:has_structure/full_ice_temple','step':'surface_structures','terrain_adaptation':'none','spawn_overrides':{},'west_pool':f'riftstrata:ancient/{NAME}_0','east_pool':f'riftstrata:ancient/{NAME}_1'})
     out['worldgen/structure_set/full_ice_temple.json']=jsonb({'structures':[{'structure':f'riftstrata:{NAME}','weight':1}],'placement':{'type':'minecraft:random_spread','spacing':42,'separation':22,'salt':zlib.crc32(f'riftstrata:{NAME}'.encode())&0x7fffffff,'exclusion_zone':{'other_set':'riftstrata:shallow_ice_temple','chunk_count':8}}})
     out['worldgen/processor_list/full_ice_seam_guard.json']=jsonb({'processors':[{'processor_type':'riftstrata:full_ice_seam_guard'}]})
-    out['tags/worldgen/biome/has_structure/full_ice_temple.json']=jsonb({'replace':False,'values':['minecraft:frozen_peaks','minecraft:snowy_slopes','minecraft:snowy_plains','minecraft:ice_spikes']})
+    out['tags/worldgen/biome/has_structure/full_ice_temple.json']=jsonb({'replace':False,'values':['minecraft:frozen_peaks','minecraft:snowy_slopes','minecraft:snowy_plains']})
     return out
 if __name__=='__main__':
     p=ArgumentParser();p.add_argument('--write',action='store_true');p.add_argument('--check',action='store_true');a=p.parse_args()

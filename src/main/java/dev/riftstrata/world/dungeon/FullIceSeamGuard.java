@@ -7,6 +7,12 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.levelgen.structure.pools.SinglePoolElement;
 import java.util.List;
+import java.util.HashSet;
+import java.util.Set;
+import net.minecraft.world.level.levelgen.structure.Structure;
+import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceType;
+import net.minecraft.world.level.levelgen.structure.structures.MineshaftStructure;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
@@ -30,6 +36,7 @@ import net.minecraftforge.registries.*;
  */
 public final class FullIceSeamGuard extends StructureProcessor {
     private static final ResourceLocation STRUCTURE=new ResourceLocation("riftstrata","expansion_ice_temple");
+    private static final ResourceLocation VANILLA_MINESHAFT=new ResourceLocation("minecraft","mineshaft");
     private static final FullIceSeamGuard INSTANCE=new FullIceSeamGuard();
     private static final Codec<FullIceSeamGuard> CODEC=Codec.unit(INSTANCE);
     private static final DeferredRegister<StructureProcessorType<?>> TYPES=DeferredRegister.create(Registries.STRUCTURE_PROCESSOR,"riftstrata");
@@ -71,6 +78,9 @@ public final class FullIceSeamGuard extends StructureProcessor {
         // This is called under the canonical piece lock exactly once, before the first
         // authored block. Other clip FEATURES may later replace natural rock with ore;
         // repeating the mutable check would leave a real truncated hall (R8).
+            var nativeMine=region.registryAccess().registryOrThrow(Registries.STRUCTURE).get(VANILLA_MINESHAFT);
+            if(nativeMine!=null&&nativeMine.getClass()!=MineshaftStructure.class)nativeMine=null;
+            Set<Long> undergroundMines=new HashSet<>();
             for(int dx=0;dx<2;dx++)for(int dz=0;dz<2;dz++){
                 int x=key.x+dx,z=key.z+dz;
                 if(Math.abs(now.x-x)>1||Math.abs(now.z-z)>1||!region.hasChunk(x,z))return false;
@@ -79,11 +89,22 @@ public final class FullIceSeamGuard extends StructureProcessor {
                 var refs=c.getReferencesForStructure(type);
                 if(refs.size()!=1||!refs.contains(key.toLong()))return false;
                 // These native horizontal references are computed before FEATURES for
-                // the exact supplied chunk. Any other referenced actual start, even
-                // at a different height, conservatively excludes this hall.
-                if(c.getAllReferences().entrySet().stream().anyMatch(e->e.getKey()!=type&&!e.getValue().isEmpty()))return false;
-                if(c.getAllStarts().entrySet().stream().anyMatch(e->e.getKey()!=type&&e.getValue().isValid()))return false;
+                // the exact supplied chunk. Every foreign structure still rejects except
+                // proven deep vanilla mineshafts with a complete native barrier.
+                for(var entry:c.getAllReferences().entrySet()){
+                    if(entry.getKey()==type||entry.getValue().isEmpty())continue;
+                    if(entry.getKey()!=nativeMine||entry.getValue().size()>8)return false;
+                    for(var it=entry.getValue().iterator();it.hasNext();){
+                        undergroundMines.add(it.nextLong());if(undergroundMines.size()>8)return false;
+                    }
+                }
+                for(var entry:c.getAllStarts().entrySet()){
+                    if(entry.getKey()==type||!entry.getValue().isValid())continue;
+                    if(entry.getKey()!=nativeMine)return false;
+                    undergroundMines.add(c.getPos().toLong());if(undergroundMines.size()>8)return false;
+                }
             }
+            if(!undergroundMines.isEmpty()&&!isolatedDeepMines(region,key,now,nativeMine,undergroundMines,origin.getY()))return false;
             // Snowy Slopes can have powder snow from the actual surface rules even when
             // the noise column looked safe. Inspect every original exterior column AFTER
             // the actual surface/carvers, before the first written block of any clip.
@@ -116,6 +137,53 @@ public final class FullIceSeamGuard extends StructureProcessor {
             }
             return true;
     }
+    /** Vanilla corridor chains can run up to fifty blocks outside the saved
+     * piece box. Bounding boxes alone do not establish non-interference.
+     * Admit only actual native mineshafts entirely below an unbroken two-layer
+     * dry natural rock cap across all four supplied chunks. The cap is outside
+     * both the hall's authored shell and all possible direct mine piece writes;
+     * chains stop at nonreplaceable cap blocks. No new blocks or chunk loads.
+     */
+    private static boolean isolatedDeepMines(WorldGenRegion region,ChunkPos key,ChunkPos now,
+            Structure nativeMine,Set<Long> roots,int floor){
+        if(nativeMine==null||roots.size()>8)return false;
+        int cap=floor-12;
+        if(cap<region.getMinBuildHeight()+6)return false;
+        for(long ref:roots){
+            int x=ChunkPos.getX(ref),z=ChunkPos.getZ(ref);
+            if(Math.abs((long)x-now.x)>8||Math.abs((long)z-now.z)>8||!region.hasChunk(x,z))return false;
+            var c=region.getChunk(x,z,ChunkStatus.STRUCTURE_STARTS,false);
+            if(c==null||!c.getPos().equals(new ChunkPos(x,z)))return false;
+            var start=c.getStartForStructure(nativeMine);
+            if(start==null||!start.isValid()||!start.getChunkPos().equals(new ChunkPos(x,z))
+                ||start.getPieces().isEmpty()||start.getPieces().size()>256)return false;
+            if(start.getBoundingBox().maxY()>cap-4)return false;
+            for(var part:start.getPieces()){
+                var kind=part.getType();
+                if(kind!=StructurePieceType.MINE_SHAFT_CORRIDOR&&kind!=StructurePieceType.MINE_SHAFT_CROSSING
+                    &&kind!=StructurePieceType.MINE_SHAFT_ROOM&&kind!=StructurePieceType.MINE_SHAFT_STAIRS)return false;
+                if(part.getBoundingBox().maxY()>cap-4)return false;
+            }
+        }
+        var q=new BlockPos.MutableBlockPos();
+        for(int dy=0;dy<=1;dy++)for(int x=key.getMinBlockX();x<key.getMinBlockX()+32;x++)
+            for(int z=key.getMinBlockZ();z<key.getMinBlockZ()+32;z++){
+                q.set(x,cap+dy,z);
+                var state=region.getBlockState(q);
+                if(!barrierRock(state,q)||!state.isFaceSturdy(region,q,net.minecraft.core.Direction.UP)
+                    ||!state.isFaceSturdy(region,q,net.minecraft.core.Direction.DOWN))return false;
+            }
+        return true;
+    }
+    private static boolean barrierRock(BlockState state,BlockPos at){
+        if(FullIceTempleStructure.rock(state,at))return !state.is(Blocks.SNOW_BLOCK)&&!state.is(Blocks.PACKED_ICE)&&!state.is(Blocks.BLUE_ICE);
+        // Ordinary stable vanilla ore, never fluids, sand, gravel, vegetation or arbitrary tagged blocks.
+        return state.getFluidState().isEmpty()&&state.isCollisionShapeFullBlock(net.minecraft.world.level.EmptyBlockGetter.INSTANCE,at)
+            &&(state.is(Blocks.IRON_ORE)||state.is(Blocks.DEEPSLATE_IRON_ORE)||state.is(Blocks.GOLD_ORE)||state.is(Blocks.DEEPSLATE_GOLD_ORE)
+              ||state.is(Blocks.LAPIS_ORE)||state.is(Blocks.DEEPSLATE_LAPIS_ORE)||state.is(Blocks.REDSTONE_ORE)||state.is(Blocks.DEEPSLATE_REDSTONE_ORE)
+              ||state.is(Blocks.DIAMOND_ORE)||state.is(Blocks.DEEPSLATE_DIAMOND_ORE)||state.is(Blocks.EMERALD_ORE)||state.is(Blocks.DEEPSLATE_EMERALD_ORE));
+    }
+
     private static Integer realGrade(WorldGenRegion region,BlockPos origin,StructurePlaceSettings settings,int x,int z){
         var base=origin.offset(StructureTemplate.transform(new BlockPos(x,0,z),Mirror.NONE,settings.getRotation(),BlockPos.ZERO));
         // Four ordinary steps from the doorway imply at most ±4 in grade.

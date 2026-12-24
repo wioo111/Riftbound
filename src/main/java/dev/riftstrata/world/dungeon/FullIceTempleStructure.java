@@ -80,6 +80,7 @@ public final class FullIceTempleStructure extends Structure {
                         ||(bounds.minX()>>4)!=c.chunkPos().x||(bounds.maxX()>>4)!=c.chunkPos().x+1
                         ||(bounds.minZ()>>4)!=c.chunkPos().z||(bounds.maxZ()>>4)!=c.chunkPos().z+1)return Optional.empty();
                 if(!foundation(c,gen,columns,origin,rot))continue;
+                if(iceSpikesNear(c,bounds))continue;
                 var template=c.structureTemplateManager().get(new ResourceLocation(MOD,name));
                 if(template.isEmpty()||!exactMask(template.get(),arm))return Optional.empty();
                 return Optional.of(new GenerationStub(new BlockPos(x,floor+1,z),builder->builder.addPiece(
@@ -87,6 +88,22 @@ public final class FullIceTempleStructure extends Structure {
             }
         }
         return Optional.empty();
+    }
+    // Natural ICE_SPIKES features can extend PACKED_ICE into authored air after
+    // surface structures. Exclude that source biome from the bounded hall vicinity.
+    // No chunk access; only a deterministic finite noise-biome census after all
+    // earlier geometry gates. Quart corners include the vanilla biome zoom margin.
+    private static boolean iceSpikesNear(GenerationContext c,BoundingBox box){
+        int x0=(box.minX()-10)>>2,x1=(box.maxX()+10)>>2;
+        int z0=(box.minZ()-10)>>2,z1=(box.maxZ()+10)>>2;
+        // Vanilla max main spike rise is 3+39+13=55; its narrow stem
+        // may descend from any surface to y=50. Check the relevant full
+        // build-height quart band rather than assuming a symmetric +/-Y.
+        int y0=Math.max(c.heightAccessor().getMinBuildHeight(),box.minY()-56)>>2;
+        int y1=(c.heightAccessor().getMaxBuildHeight()-1)>>2;
+        for(int x=x0;x<=x1;x++)for(int z=z0;z<=z1;z++)for(int y=y0;y<=y1;y++)
+            if(c.biomeSource().getNoiseBiome(x,y,z,c.randomState().sampler()).is(Biomes.ICE_SPIKES))return true;
+        return false;
     }
     // Every authored column still needs real continuous support; adaptive grade
     // does not fill air/caves, create platforms, or relax any footprint material.
@@ -154,10 +171,10 @@ public final class FullIceTempleStructure extends Structure {
         return q.getFluidState().isEmpty()&&q.isCollisionShapeFullBlock(EmptyBlockGetter.INSTANCE,p)&&
             (q.is(Blocks.STONE)||q.is(Blocks.DEEPSLATE)||q.is(Blocks.ANDESITE)||q.is(Blocks.DIORITE)||q.is(Blocks.GRANITE)||
              q.is(Blocks.TUFF)||q.is(Blocks.CALCITE)||q.is(Blocks.DIRT)||q.is(Blocks.COARSE_DIRT)||q.is(Blocks.GRASS_BLOCK)||
-             q.is(Blocks.SNOW_BLOCK)||q.is(Blocks.PACKED_ICE)||q.is(Blocks.BLUE_ICE)||q.is(Blocks.COAL_ORE)||q.is(Blocks.DEEPSLATE_COAL_ORE));
+             q.is(Blocks.SNOW_BLOCK)||q.is(Blocks.PACKED_ICE)||q.is(Blocks.BLUE_ICE)||q.is(Blocks.COAL_ORE)||q.is(Blocks.DEEPSLATE_COAL_ORE)||q.is(Blocks.COPPER_ORE)||q.is(Blocks.DEEPSLATE_COPPER_ORE));
     }
     // Original peaks/slopes and additional native snow plains/ice spikes; same physical rules in every host.
-    static boolean coldHost(Holder<Biome> h){return h.is(Biomes.FROZEN_PEAKS)||h.is(Biomes.SNOWY_SLOPES)||h.is(Biomes.SNOWY_PLAINS)||h.is(Biomes.ICE_SPIKES);}
+    static boolean coldHost(Holder<Biome> h){return h.is(Biomes.FROZEN_PEAKS)||h.is(Biomes.SNOWY_SLOPES)||h.is(Biomes.SNOWY_PLAINS);}
     private static boolean cold(GenerationContext c,BlockPos p){
         if(!c.validBiome().test(c.biomeSource().getNoiseBiome(p.getX()>>2,p.getY()>>2,p.getZ()>>2,c.randomState().sampler())))return false;
         var bm=new BiomeManager((x,y,z)->c.biomeSource().getNoiseBiome(x,y,z,c.randomState().sampler()),BiomeManager.obfuscateSeed(c.seed()));

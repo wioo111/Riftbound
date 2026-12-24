@@ -1,0 +1,362 @@
+{
+  "passed": false,
+  "geometry_and_cap_unchanged": true,
+  "total_lower_cells": 125952,
+  "exact_lower_cells": 125951,
+  "spawner_evidence": [
+    {
+      "root": [
+        -64,
+        391
+      ],
+      "piece": {
+        "piece": 53,
+        "box": [
+          -1026,
+          10,
+          6308,
+          -1024,
+          12,
+          6322
+        ],
+        "changed": {
+          "hps": [
+            0,
+            1
+          ]
+        }
+      },
+      "evidence": {
+        "R9": {
+          "stages": [
+            [
+              -65,
+              394,
+              "minecraft:carvers"
+            ],
+            [
+              -65,
+              395,
+              "minecraft:biomes"
+            ],
+            [
+              -64,
+              394,
+              "minecraft:carvers"
+            ],
+            [
+              -64,
+              395,
+              "minecraft:biomes"
+            ]
+          ],
+          "spawners": []
+        },
+        "R10": {
+          "stages": [
+            [
+              -65,
+              394,
+              "minecraft:initialize_light"
+            ],
+            [
+              -65,
+              395,
+              "minecraft:carvers"
+            ],
+            [
+              -64,
+              394,
+              "minecraft:initialize_light"
+            ],
+            [
+              -64,
+              395,
+              "minecraft:carvers"
+            ]
+          ],
+          "spawners": [
+            {
+              "pos": [
+                -1025,
+                10,
+                6311
+              ],
+              "spawn": {
+                "entity": {
+                  "id": "minecraft:cave_spider"
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "scope": "actual materialized R10 route HOLD, independent lower-world mineshaft non-interference only; not a route pass",
+  "old_raw": "673899cde47e0ef6cb2dc56a0637aee8230abc383eee51c9927f7a7537da7245",
+  "new_raw": "31d8fc36a04a45f4d9c1ca350dc0215f22221951f233a3294a9316251914d009",
+  "roots": [
+    {
+      "root": [
+        -64,
+        388
+      ],
+      "pieces": 167,
+      "upper": -41,
+      "native_runtime_flag_differences": [],
+      "start_sha": "6c83ffe98584eedbfcdba40f567acc452ee8048f73b17f2dc04c698363d7c0c0"
+    },
+    {
+      "root": [
+        -64,
+        391
+      ],
+      "pieces": 158,
+      "upper": 22,
+      "native_runtime_flag_differences": [
+        {
+          "piece": 53,
+          "box": [
+            -1026,
+            10,
+            6308,
+            -1024,
+            12,
+            6322
+          ],
+          "changed": {
+            "hps": [
+              0,
+              1
+            ]
+          }
+        }
+      ],
+      "start_sha": "c6d2223fca97c282bd2c6e75532800976f757e0b7f5f7b09d5b77c954a89d1ef"
+    },
+    {
+      "root": [
+        -67,
+        389
+      ],
+      "pieces": 149,
+      "upper": 43,
+      "native_runtime_flag_differences": [],
+      "start_sha": "2026d797e64f6a9d5473481c29145abb26847077e5c1811f6bc87842498e2ee5"
+    }
+  ],
+  "clips": [
+    {
+      "chunk": [
+        -65,
+        388
+      ],
+      "raw_states": [
+        -64,
+        58
+      ],
+      "cells": 31488,
+      "unchanged": true,
+      "a": "f5113908f11c9ea1117611ba09df23a4787c671d4319fa430aa3bdc9b602d679",
+      "b": "f5113908f11c9ea1117611ba09df23a4787c671d4319fa430aa3bdc9b602d679",
+      "changed": 0,
+      "changed_types": [],
+      "cap_counts": {
+        "minecraft:stone": 435,
+        "minecraft:diorite": 2,
+        "minecraft:granite": 19,
+        "minecraft:copper_ore": 38,
+        "minecraft:coal_ore": 18
+      },
+      "cap_changed": 0,
+      "changed_points": []
+    },
+    {
+      "chunk": [
+        -65,
+        389
+      ],
+      "raw_states": [
+        -64,
+        58
+      ],
+      "cells": 31488,
+      "unchanged": true,
+      "a": "6033e1e61cf6c835b8243763d1440d9728897ed8f7260831d94b943fe1d791f1",
+      "b": "6033e1e61cf6c835b8243763d1440d9728897ed8f7260831d94b943fe1d791f1",
+      "changed": 0,
+      "changed_types": [],
+      "cap_counts": {
+        "minecraft:stone": 503,
+        "minecraft:copper_ore": 4,
+        "minecraft:coal_ore": 2,
+        "minecraft:dirt": 3
+      },
+      "cap_changed": 0,
+      "changed_points": []
+    },
+    {
+      "chunk": [
+        -64,
+        388
+      ],
+      "raw_states": [
+        -64,
+        58
+      ],
+      "cells": 31488,
+      "unchanged": false,
+      "a": "113b03793ee9ac9ab5fad279183cc07bd0ba2ffab29c39f85672d02166305022",
+      "b": "d98d8a28647dc42deaec89ada85b030f83e8e48c063e80d2f644e88b6d0e3b99",
+      "changed": 1,
+      "changed_types": [
+        [
+          "('minecraft:cave_air', 'minecraft:water')",
+          1
+        ]
+      ],
+      "cap_counts": {
+        "minecraft:stone": 438,
+        "minecraft:granite": 62,
+        "minecraft:coal_ore": 11,
+        "minecraft:copper_ore": 1
+      },
+      "cap_changed": 0,
+      "changed_points": [
+        {
+          "pos": [
+            -1024,
+            28,
+            6209
+          ],
+          "a": [
+            "minecraft:cave_air",
+            []
+          ],
+          "b": [
+            "minecraft:water",
+            [
+              [
+                "level",
+                "5"
+              ]
+            ]
+          ],
+          "neighbors": [
+            {
+              "pos": [
+                -1024,
+                29,
+                6209
+              ],
+              "a": [
+                "minecraft:cave_air",
+                []
+              ],
+              "b": [
+                "minecraft:cave_air",
+                []
+              ]
+            },
+            {
+              "pos": [
+                -1024,
+                27,
+                6209
+              ],
+              "a": [
+                "minecraft:stone",
+                []
+              ],
+              "b": [
+                "minecraft:stone",
+                []
+              ]
+            },
+            {
+              "pos": [
+                -1023,
+                28,
+                6209
+              ],
+              "a": [
+                "minecraft:stone",
+                []
+              ],
+              "b": [
+                "minecraft:stone",
+                []
+              ]
+            },
+            {
+              "pos": [
+                -1024,
+                28,
+                6210
+              ],
+              "a": [
+                "minecraft:cave_air",
+                []
+              ],
+              "b": [
+                "minecraft:cave_air",
+                []
+              ]
+            },
+            {
+              "pos": [
+                -1024,
+                28,
+                6208
+              ],
+              "a": [
+                "minecraft:water",
+                [
+                  [
+                    "level",
+                    "4"
+                  ]
+                ]
+              ],
+              "b": [
+                "minecraft:water",
+                [
+                  [
+                    "level",
+                    "4"
+                  ]
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chunk": [
+        -64,
+        389
+      ],
+      "raw_states": [
+        -64,
+        58
+      ],
+      "cells": 31488,
+      "unchanged": true,
+      "a": "ac1fa192dc42b0cb886af1eac5948a0aa9c5a80089b33f2805cdfe65fbbe5b16",
+      "b": "ac1fa192dc42b0cb886af1eac5948a0aa9c5a80089b33f2805cdfe65fbbe5b16",
+      "changed": 0,
+      "changed_types": [],
+      "cap_counts": {
+        "minecraft:stone": 440,
+        "minecraft:copper_ore": 8,
+        "minecraft:andesite": 33,
+        "minecraft:granite": 29,
+        "minecraft:dirt": 2
+      },
+      "cap_changed": 0,
+      "changed_points": []
+    }
+  ]
+}
