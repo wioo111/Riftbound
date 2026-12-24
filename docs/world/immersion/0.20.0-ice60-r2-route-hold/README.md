@@ -1,0 +1,2 @@
+# Natural v1 ice temple R2 route HOLD
+Actual observer activated; initial survival stand outside natural temple was reached at HP20. Native actor entered ladder cell but fixture target oscillated vertically at first ladder lip, bounded 4200 ticks, actual HP20/initial gear unchanged, no loot opened, no full route claim. Original donor untouched and normal four dimensions exit0, EOF, zero force. Diagnose fixture goal and native ladder controls before repeat.

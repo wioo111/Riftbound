@@ -1,0 +1,35 @@
+{
+  "activated": true,
+  "mode": "warm",
+  "package": "92311d0e4df2789490bb6a5f923a47fcd4be5b76a74ff9208737fc4c444bc15a",
+  "base": "92311d0e4df2789490bb6a5f923a47fcd4be5b76a74ff9208737fc4c444bc15a",
+  "byte_changes": [],
+  "observer": "e86535ced660601e874a45366a8ef6ac26702c9ec48701e4215a8e006e67c2dd",
+  "source_manifest": "3a2abff51d681f03f6525a17f865d90d8c7f5df9ced30e664f522f177a9d845d",
+  "source": "/workspace/scratch/8b668d397669/close-crafts/brush/run-ice-archaeology-records--50119/CloseBrushSynthetic",
+  "source_unchanged": true,
+  "original_unchanged": true,
+  "startup": [
+    4346012,
+    4340080
+  ],
+  "raw": "fd6beff2518dd7a6e8a9f9c424f63397bb074d7472b33c74ee8b657efcea1e91",
+  "proof": [
+    "NATIVE_ICE60 START private exact -50119 natural ice temple, ordinary gear, no terrain edits no force no loot overrides",
+    "NATIVE_ICE60 STEP ice goal=BlockPos{x=5435, y=99, z=3649} actual=(5435.5, 99.0, 3649.5) direction=1 hp=20.0",
+    "NATIVE_ICE60 HOLD java.lang.IllegalStateException: survival/elapsed/no force gate HP=20.0 opened=[] collected=[] minHP=20.0 actualMoveTicks=4059 ladderTicks=4053 finalPos=(5436.5, 98.98318096428501, 3649.5) hp=20.0 digest=56f3096d52ad907983927934d395290c00f441db18ccb8daf12a797585c79645 inventoryNBT=[{Count:1b,Slot:0b,id:\"minecraft:iron_sword\",tag:{Damage:0}},{Count:16b,Slot:1b,id:\"minecraft:bread\"},{Count:1b,Slot:100b,id:\"minecraft:iron_boots\",tag:{Damage:0}},{Count:1b,Slot:101b,id:\"minecraft:iron_leggings\",tag:{Damage:0}},{Count:1b,Slot:102b,id:\"minecraft:iron_chestplate\",tag:{Damage:0}},{Count:1b,Slot:103b,id:\"minecraft:iron_helmet\",tag:{Damage:0}},{Count:1b,Slot:-106b,id:\"minecraft:shield\",tag:{Damage:0}}]",
+    "NATIVE_ICE60 STOP_NOW"
+  ],
+  "dimensions": [
+    "minecraft:overworld",
+    "minecraft:the_end",
+    "minecraft:the_nether",
+    "riftstrata:far_rift"
+  ],
+  "four_dimensions": true,
+  "exit": 0,
+  "eof": true,
+  "no_forceload": true,
+  "passed": false,
+  "old_items_sha": "56f3096d52ad907983927934d395290c00f441db18ccb8daf12a797585c79645"
+}
