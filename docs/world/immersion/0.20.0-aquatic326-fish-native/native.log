@@ -1,0 +1,401 @@
+2026-12-23 20:19:40,870 main WARN Advanced terminal features are not available in this environment
+[20:19:41] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeserver, --fml.forgeVersion, 47.3.0, --fml.mcVersion, 1.20.1, --fml.forgeGroup, net.minecraftforge, --fml.mcpVersion, 20230612.114412, nogui]
+[20:19:41] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher 10.0.9+10.0.9+main.dcd20f30 starting: java version 17.0.21.1 by Eclipse Adoptium; OS Linux arch amd64 version 6.18.64
+[20:19:41] [main/WARN] [ne.mi.fm.lo.FMLConfig/CORE]: Configuration file /tmp/rift-aquatic326-fish/runtime-20261223-201934/config/fml.toml is not correct. Correcting
+[20:19:41] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowSkipGLVersions] was corrected from null to []
+[20:19:41] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowSquir] was corrected from null to false
+[20:19:41] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowShowCPU] was corrected from null to false
+[20:19:41] [main/INFO] [ne.mi.fm.lo.ImmediateWindowHandler/]: ImmediateWindowProvider not loading because launch target is forgeserver
+[20:19:41] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.5 Source=union:/tmp/rift-aquatic326-fish/runtime-20261223-201934/libraries/org/spongepowered/mixin/0.8.5/mixin-0.8.5.jar%2365!/ Service=ModLauncher Env=SERVER
+[20:19:42] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /tmp/rift-aquatic326-fish/runtime-20261223-201934/libraries/net/minecraftforge/fmlcore/1.20.1-47.3.0/fmlcore-1.20.1-47.3.0.jar is missing mods.toml file
+[20:19:42] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /tmp/rift-aquatic326-fish/runtime-20261223-201934/libraries/net/minecraftforge/javafmllanguage/1.20.1-47.3.0/javafmllanguage-1.20.1-47.3.0.jar is missing mods.toml file
+[20:19:42] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /tmp/rift-aquatic326-fish/runtime-20261223-201934/libraries/net/minecraftforge/lowcodelanguage/1.20.1-47.3.0/lowcodelanguage-1.20.1-47.3.0.jar is missing mods.toml file
+[20:19:42] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /tmp/rift-aquatic326-fish/runtime-20261223-201934/libraries/net/minecraftforge/mclanguage/1.20.1-47.3.0/mclanguage-1.20.1-47.3.0.jar is missing mods.toml file
+[20:19:43] [main/INFO] [ne.mi.fm.lo.mo.JarInJarDependencyLocator/]: Found 2 dependencies adding them to mods collection
+[20:19:46] [main/INFO] [mixin/]: Compatibility level set to JAVA_17
+[20:19:46] [main/INFO] [cp.mo.mo.LaunchServiceHandler/MODLAUNCHER]: Launching target 'forgeserver' with arguments [nogui]
+[20:20:00] [modloading-worker-0/INFO] [ne.mi.co.ForgeMod/FORGEMOD]: Forge mod loading, version 47.3.0, for MC 1.20.1 with MCP 20230612.114412
+[20:20:00] [modloading-worker-0/INFO] [ne.mi.co.MinecraftForge/FORGE]: MinecraftForge v47.3.0 Initialized
+[20:20:06] [Forge Version Check/INFO] [ne.mi.fm.VersionChecker/]: [forge] Starting version check at https://files.minecraftforge.net/net/minecraftforge/forge/promotions_slim.json
+[20:20:07] [Forge Version Check/WARN] [ne.mi.fm.VersionChecker/]: Failed to process update information
+java.net.ConnectException: null
+	at jdk.internal.net.http.HttpClientImpl.send(HttpClientImpl.java:900) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientFacade.send(HttpClientFacade.java:133) ~[java.net.http:?] {}
+	at net.minecraftforge.fml.VersionChecker$1.openUrlString(VersionChecker.java:139) ~[fmlcore-1.20.1-47.3.0.jar%23106!/:?] {}
+	at net.minecraftforge.fml.VersionChecker$1.process(VersionChecker.java:177) ~[fmlcore-1.20.1-47.3.0.jar%23106!/:?] {}
+	at java.lang.Iterable.forEach(Iterable.java:75) ~[?:?] {}
+	at net.minecraftforge.fml.VersionChecker$1.run(VersionChecker.java:114) ~[fmlcore-1.20.1-47.3.0.jar%23106!/:?] {}
+Caused by: java.net.ConnectException
+	at jdk.internal.net.http.common.Utils.toConnectException(Utils.java:1107) ~[java.net.http:?] {}
+	at jdk.internal.net.http.PlainHttpConnection.connectAsync(PlainHttpConnection.java:203) ~[java.net.http:?] {}
+	at jdk.internal.net.http.AsyncSSLConnection.connectAsync(AsyncSSLConnection.java:56) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Http2Connection.createAsync(Http2Connection.java:450) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Http2ClientImpl.getConnectionFor(Http2ClientImpl.java:133) ~[java.net.http:?] {}
+	at jdk.internal.net.http.ExchangeImpl.get(ExchangeImpl.java:98) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.establishExchange(Exchange.java:374) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsyncImpl0(Exchange.java:567) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsyncImpl(Exchange.java:411) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsync(Exchange.java:403) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsyncImpl(MultiExchange.java:431) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.lambda$responseAsyncImpl$7(MultiExchange.java:473) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture.uniHandle(CompletableFuture.java:934) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.uniHandleStage(CompletableFuture.java:950) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.handle(CompletableFuture.java:2340) ~[?:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsyncImpl(MultiExchange.java:463) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.lambda$responseAsync0$2(MultiExchange.java:351) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture$UniCompose.tryFire(CompletableFuture.java:1150) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.postComplete(CompletableFuture.java:510) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1773) ~[?:?] {}
+	at jdk.internal.net.http.HttpClientImpl$DelegatingExecutor.execute(HttpClientImpl.java:174) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture.completeAsync(CompletableFuture.java:2673) ~[?:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsync(MultiExchange.java:304) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientImpl.sendAsync(HttpClientImpl.java:991) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientImpl.send(HttpClientImpl.java:878) ~[java.net.http:?] {}
+	... 5 more
+Caused by: java.nio.channels.UnresolvedAddressException
+	at sun.nio.ch.Net.checkAddress(Net.java:159) ~[?:?] {}
+	at sun.nio.ch.Net.checkAddress(Net.java:167) ~[?:?] {}
+	at sun.nio.ch.SocketChannelImpl.checkRemote(SocketChannelImpl.java:816) ~[?:?] {}
+	at sun.nio.ch.SocketChannelImpl.connect(SocketChannelImpl.java:839) ~[?:?] {}
+	at jdk.internal.net.http.PlainHttpConnection.lambda$connectAsync$0(PlainHttpConnection.java:187) ~[java.net.http:?] {}
+	at java.security.AccessController.doPrivileged(AccessController.java:569) ~[?:?] {}
+	at jdk.internal.net.http.PlainHttpConnection.connectAsync(PlainHttpConnection.java:189) ~[java.net.http:?] {}
+	at jdk.internal.net.http.AsyncSSLConnection.connectAsync(AsyncSSLConnection.java:56) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Http2Connection.createAsync(Http2Connection.java:450) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Http2ClientImpl.getConnectionFor(Http2ClientImpl.java:133) ~[java.net.http:?] {}
+	at jdk.internal.net.http.ExchangeImpl.get(ExchangeImpl.java:98) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.establishExchange(Exchange.java:374) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsyncImpl0(Exchange.java:567) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsyncImpl(Exchange.java:411) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsync(Exchange.java:403) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsyncImpl(MultiExchange.java:431) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.lambda$responseAsyncImpl$7(MultiExchange.java:473) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture.uniHandle(CompletableFuture.java:934) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.uniHandleStage(CompletableFuture.java:950) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.handle(CompletableFuture.java:2340) ~[?:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsyncImpl(MultiExchange.java:463) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.lambda$responseAsync0$2(MultiExchange.java:351) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture$UniCompose.tryFire(CompletableFuture.java:1150) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.postComplete(CompletableFuture.java:510) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1773) ~[?:?] {}
+	at jdk.internal.net.http.HttpClientImpl$DelegatingExecutor.execute(HttpClientImpl.java:174) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture.completeAsync(CompletableFuture.java:2673) ~[?:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsync(MultiExchange.java:304) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientImpl.sendAsync(HttpClientImpl.java:991) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientImpl.send(HttpClientImpl.java:878) ~[java.net.http:?] {}
+	... 5 more
+[20:20:08] [main/INFO] [mojang/YggdrasilAuthenticationService]: Environment: authHost='https://authserver.mojang.com', accountsHost='https://api.mojang.com', sessionHost='https://sessionserver.mojang.com', servicesHost='https://api.minecraftservices.com', name='PROD'
+[20:20:08] [Yggdrasil Key Fetcher/ERROR] [mojang/YggdrasilServicesKeyInfo]: Failed to request yggdrasil public key
+com.mojang.authlib.exceptions.AuthenticationUnavailableException: Cannot contact authentication server
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:119) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:91) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilServicesKeyInfo.fetch(YggdrasilServicesKeyInfo.java:94) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilServicesKeyInfo.lambda$get$1(YggdrasilServicesKeyInfo.java:81) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:539) ~[?:?] {}
+	at java.util.concurrent.FutureTask.runAndReset(FutureTask.java:305) ~[?:?] {}
+	at java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:305) ~[?:?] {}
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136) ~[?:?] {}
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635) ~[?:?] {}
+	at java.lang.Thread.run(Thread.java:840) ~[?:?] {}
+Caused by: java.net.UnknownHostException: api.minecraftservices.com
+	at sun.nio.ch.NioSocketImpl.connect(NioSocketImpl.java:572) ~[?:?] {}
+	at java.net.SocksSocketImpl.connect(SocksSocketImpl.java:351) ~[?:?] {}
+	at java.net.Socket.connect(Socket.java:633) ~[?:?] {}
+	at sun.security.ssl.SSLSocketImpl.connect(SSLSocketImpl.java:304) ~[?:?] {}
+	at sun.net.NetworkClient.doConnect(NetworkClient.java:178) ~[?:?] {}
+	at sun.net.www.http.HttpClient.openServer(HttpClient.java:541) ~[?:?] {}
+	at sun.net.www.http.HttpClient.openServer(HttpClient.java:646) ~[?:?] {}
+	at sun.net.www.protocol.https.HttpsClient.<init>(HttpsClient.java:267) ~[?:?] {}
+	at sun.net.www.protocol.https.HttpsClient.New(HttpsClient.java:381) ~[?:?] {}
+	at sun.net.www.protocol.https.AbstractDelegateHttpsURLConnection.getNewHttpClient(AbstractDelegateHttpsURLConnection.java:196) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.plainConnect0(HttpURLConnection.java:1310) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.plainConnect(HttpURLConnection.java:1151) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.connect(HttpURLConnection.java:1080) ~[?:?] {}
+	at sun.net.www.protocol.https.AbstractDelegateHttpsURLConnection.connect(AbstractDelegateHttpsURLConnection.java:181) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.getInputStream0(HttpURLConnection.java:1719) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.getInputStream(HttpURLConnection.java:1644) ~[?:?] {}
+	at sun.net.www.protocol.https.HttpsURLConnectionImpl.getInputStream(HttpsURLConnectionImpl.java:224) ~[?:?] {}
+	at com.mojang.authlib.HttpAuthenticationService.performGetRequest(HttpAuthenticationService.java:140) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:96) ~[authlib-4.0.43.jar%2375!/:?] {}
+	... 9 more
+[20:20:08] [main/WARN] [ne.mi.co.ForgeHooks/WP]: The following mods have version differences that were not resolved:
+riftstrata (version 0.19.1 -> 0.20.0)
+Things may not work well.
+[20:20:08] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wild.bell_keeper.ring Expected: 1482 Got: 1574
+[20:20:08] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wild.bell_keeper.step Expected: 1483 Got: 1575
+[20:20:08] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wild.iron_mask_prisoner.drag Expected: 1488 Got: 1576
+[20:20:08] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wild.ash_feather_hunter.feather Expected: 1493 Got: 1577
+[20:20:08] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wild.ash_feather_hunter.draw Expected: 1494 Got: 1578
+[20:20:08] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wild.ash_feather_hunter.release Expected: 1495 Got: 1579
+[20:20:08] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wild.acid_beetle.slither Expected: 1500 Got: 1580
+[20:20:08] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wild.acid_beetle.vent Expected: 1501 Got: 1581
+[20:20:08] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wild.stele_bearer.drag Expected: 1506 Got: 1582
+[20:20:08] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wild.stele_bearer.chain Expected: 1507 Got: 1583
+[20:20:08] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wild.stele_bearer.fall Expected: 1508 Got: 1584
+[20:20:08] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wild.lampless_watchman.clink Expected: 1513 Got: 1585
+[20:20:08] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wild.lampless_watchman.failure Expected: 1514 Got: 1586
+[20:20:08] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wild.red_clad_ghost.cloth Expected: 1523 Got: 1587
+[20:20:08] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wild.red_clad_ghost.appear Expected: 1524 Got: 1588
+[20:20:08] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wild.corpse_dog.pant Expected: 1529 Got: 1589
+[20:20:08] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wild.corpse_dog.growl Expected: 1530 Got: 1590
+[20:20:08] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wild.corpse_dog.gnaw Expected: 1531 Got: 1591
+[20:20:08] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:night.wendigo.branch Expected: 1536 Got: 1592
+[20:20:08] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:night.wendigo.breath Expected: 1537 Got: 1593
+[20:20:08] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:night.wendigo.impact Expected: 1538 Got: 1594
+[20:20:08] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:night.wraith.drift Expected: 1543 Got: 1595
+[20:20:08] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:night.wraith.manifest Expected: 1544 Got: 1596
+[20:20:08] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:night.coffin_revenant.knock Expected: 1549 Got: 1597
+[20:20:08] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:night.coffin_revenant.creak Expected: 1550 Got: 1598
+[20:20:08] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:night.coffin_revenant.splinter Expected: 1551 Got: 1599
+[20:20:08] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:night.werewolf.howl Expected: 1556 Got: 1600
+[20:20:08] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:night.werewolf.growl Expected: 1557 Got: 1601
+[20:20:08] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:night.werewolf.scrape Expected: 1558 Got: 1602
+[20:20:08] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:night.mimic.echo_sheep Expected: 1563 Got: 1603
+[20:20:08] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:night.mimic.echo_villager Expected: 1564 Got: 1604
+[20:20:08] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:night.mimic.echo_animal_hurt Expected: 1565 Got: 1605
+[20:20:08] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:night.mimic.echo_door Expected: 1566 Got: 1606
+[20:20:08] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:night.mimic.echo_step Expected: 1567 Got: 1607
+[20:20:08] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:night.mimic.voice_crack Expected: 1568 Got: 1608
+[20:20:08] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:night.night_hag.hum Expected: 1573 Got: 1609
+[20:20:08] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:night.night_hag.basket Expected: 1574 Got: 1610
+[20:20:08] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:night.night_hag.curse Expected: 1575 Got: 1611
+[20:20:08] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:night.drowner.reverse Expected: 1580 Got: 1612
+[20:20:08] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:night.drowner.swim Expected: 1581 Got: 1613
+[20:20:08] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:night.drowner.shore Expected: 1582 Got: 1614
+[20:20:08] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:night.drowner.enter Expected: 1583 Got: 1615
+[20:20:08] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:night.drowner.leave Expected: 1584 Got: 1616
+[20:20:08] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:night.shriek_wraith.inhale Expected: 1589 Got: 1617
+[20:20:08] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:floating_whale_call Expected: 1604 Got: 1618
+[20:20:08] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:floating_whale_hurt Expected: 1605 Got: 1619
+[20:20:08] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:floating_whale_death Expected: 1606 Got: 1620
+[20:20:08] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:rock_shell_scrape Expected: 1607 Got: 1621
+[20:20:08] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:rock_shell_pebbles Expected: 1608 Got: 1622
+[20:20:08] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:rock_shell_hurt Expected: 1609 Got: 1623
+[20:20:08] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:rock_shell_death Expected: 1610 Got: 1624
+[20:20:08] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:court_guard.armor_rise Expected: 1611 Got: 1625
+[20:20:08] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:court_guard.shield_set Expected: 1612 Got: 1626
+[20:20:08] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:court_guard.step Expected: 1613 Got: 1627
+[20:20:08] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:court_guard.strike Expected: 1614 Got: 1628
+[20:20:08] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:court_guard.hurt Expected: 1615 Got: 1629
+[20:20:08] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:court_guard.death Expected: 1616 Got: 1630
+[20:20:08] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:crystal_butterfly_wings Expected: 1617 Got: 1631
+[20:20:08] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:crystal_butterfly_perch Expected: 1618 Got: 1632
+[20:20:08] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:crystal_butterfly_hurt Expected: 1619 Got: 1633
+[20:20:08] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:crystal_butterfly_death Expected: 1620 Got: 1634
+[20:20:08] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:lost_sentinel.plate Expected: 1621 Got: 1635
+[20:20:08] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:lost_sentinel.cloth Expected: 1622 Got: 1636
+[20:20:08] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:lost_sentinel.alert Expected: 1623 Got: 1637
+[20:20:08] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:lost_sentinel.strike Expected: 1624 Got: 1638
+[20:20:08] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:lost_sentinel.hurt Expected: 1625 Got: 1639
+[20:20:08] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:lost_sentinel.death Expected: 1626 Got: 1640
+[20:20:08] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:rift.void_eel.glide Expected: 1627 Got: 1641
+[20:20:08] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:rift.void_eel.open Expected: 1628 Got: 1642
+[20:20:08] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:rift.void_eel.snap Expected: 1629 Got: 1643
+[20:20:08] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:rift.void_eel.rift Expected: 1630 Got: 1644
+[20:20:08] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:rift.void_eel.hurt Expected: 1631 Got: 1645
+[20:20:08] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:rift.void_eel.death Expected: 1632 Got: 1646
+[20:20:08] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:rift.rift_hound.tear Expected: 1633 Got: 1647
+[20:20:08] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:rift.rift_hound.close Expected: 1634 Got: 1648
+[20:20:08] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:rift.rift_hound.claw Expected: 1635 Got: 1649
+[20:20:08] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:rift.rift_hound.bite Expected: 1636 Got: 1650
+[20:20:08] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:rift.rift_hound.hurt Expected: 1637 Got: 1651
+[20:20:08] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:rift.rift_hound.death Expected: 1638 Got: 1652
+[20:20:08] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:rift.star_deer.hoof Expected: 1639 Got: 1653
+[20:20:08] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:rift.star_deer.drink Expected: 1640 Got: 1654
+[20:20:08] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:rift.star_deer.antler Expected: 1641 Got: 1655
+[20:20:08] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:rift.star_deer.hurt Expected: 1642 Got: 1656
+[20:20:08] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:rift.star_deer.death Expected: 1643 Got: 1657
+[20:20:08] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:ruin_scavenger.sniff Expected: 1644 Got: 1658
+[20:20:08] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:ruin_scavenger.rootle Expected: 1645 Got: 1659
+[20:20:08] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:ruin_scavenger.rattle Expected: 1646 Got: 1660
+[20:20:08] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:ruin_scavenger.grip Expected: 1647 Got: 1661
+[20:20:08] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:ruin_scavenger.hurt Expected: 1648 Got: 1662
+[20:20:08] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:ruin_scavenger.death Expected: 1649 Got: 1663
+[20:20:08] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:copper_sentinel.ratchet Expected: 1650 Got: 1664
+[20:20:08] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:copper_sentinel.lock Expected: 1651 Got: 1665
+[20:20:08] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:copper_sentinel.step Expected: 1652 Got: 1666
+[20:20:08] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:copper_sentinel.strike Expected: 1653 Got: 1667
+[20:20:08] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:copper_sentinel.hurt Expected: 1654 Got: 1668
+[20:20:08] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:copper_sentinel.death Expected: 1655 Got: 1669
+[20:20:08] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:crag_burrower_dig Expected: 1656 Got: 1670
+[20:20:08] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:crag_burrower_emerge Expected: 1657 Got: 1671
+[20:20:08] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:crag_burrower_warn Expected: 1658 Got: 1672
+[20:20:08] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:crag_burrower_hurt Expected: 1659 Got: 1673
+[20:20:08] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:crag_burrower_death Expected: 1660 Got: 1674
+[20:20:08] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wild.corrosion_wing.membrane Expected: 1661 Got: 1675
+[20:20:08] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wild.corrosion_wing.drip Expected: 1662 Got: 1676
+[20:20:08] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:blood_sac_crawler_pulse Expected: 1663 Got: 1677
+[20:20:08] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:blood_sac_crawler_feet Expected: 1664 Got: 1678
+[20:20:08] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:blood_sac_crawler_tense Expected: 1665 Got: 1679
+[20:20:08] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:blood_sac_crawler_forage Expected: 1666 Got: 1680
+[20:20:08] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:blood_sac_crawler_hurt Expected: 1667 Got: 1681
+[20:20:08] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:blood_sac_crawler_death Expected: 1668 Got: 1682
+[20:20:08] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:crimson_hunter.scrape Expected: 1669 Got: 1683
+[20:20:08] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:crimson_hunter.push Expected: 1670 Got: 1684
+[20:20:08] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:crimson_hunter.recover Expected: 1671 Got: 1685
+[20:20:08] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:crimson_hunter.hurt Expected: 1672 Got: 1686
+[20:20:08] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:crimson_hunter.death Expected: 1673 Got: 1687
+[20:20:08] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:crimson_hunter.step Expected: 1674 Got: 1688
+[20:20:08] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:lantern_jelly.pulse Expected: 1675 Got: 1689
+[20:20:08] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:lantern_jelly.hurt Expected: 1676 Got: 1690
+[20:20:08] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:lantern_jelly.death Expected: 1677 Got: 1691
+[20:20:08] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:abyss_stalker.rumble Expected: 1678 Got: 1692
+[20:20:08] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:abyss_stalker.rush Expected: 1679 Got: 1693
+[20:20:08] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:abyss_stalker.bite Expected: 1680 Got: 1694
+[20:20:08] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:abyss_stalker.turn Expected: 1681 Got: 1695
+[20:20:08] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:abyss_stalker.hurt Expected: 1682 Got: 1696
+[20:20:08] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:abyss_stalker.death Expected: 1683 Got: 1697
+[20:20:08] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wreck_hermit_wood Expected: 1684 Got: 1698
+[20:20:08] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wreck_hermit_feet Expected: 1685 Got: 1699
+[20:20:08] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wreck_hermit_copper Expected: 1686 Got: 1700
+[20:20:08] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wreck_hermit_coral Expected: 1687 Got: 1701
+[20:20:08] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wreck_hermit_hurt Expected: 1688 Got: 1702
+[20:20:08] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wreck_hermit_death Expected: 1689 Got: 1703
+[20:20:08] [main/WARN] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event: Object did not get ID it asked for. Name: riftstrata:wreck_hermit_claw Expected: 1690 Got: 1704
+[20:20:09] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/tmp/rift-aquatic326-fish/runtime-20261223-201934/libraries/net/minecraft/server/1.20.1-20230612.114412/server-1.20.1-20230612.114412-srg.jar%23105!/assets/.mcassetsroot' uses unexpected schema
+[20:20:09] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/tmp/rift-aquatic326-fish/runtime-20261223-201934/libraries/net/minecraft/server/1.20.1-20230612.114412/server-1.20.1-20230612.114412-srg.jar%23105!/data/.mcassetsroot' uses unexpected schema
+[20:20:09] [main/WARN] [minecraft/Pack]: Missing metadata in pack mod:riftwild275qa
+[20:20:09] [main/WARN] [minecraft/MinecraftServer]: Missing data pack mod:riftwild275qa
+[20:20:13] [main/INFO] [minecraft/RecipeManager]: Loaded 7 recipes
+[20:20:13] [main/INFO] [minecraft/AdvancementList]: Loaded 1421 advancements
+[20:20:14] [Server thread/INFO] [minecraft/DedicatedServer]: Starting minecraft server version 1.20.1
+[20:20:14] [Server thread/INFO] [minecraft/DedicatedServer]: Loading properties
+[20:20:14] [Server thread/INFO] [minecraft/DedicatedServer]: Default game type: SURVIVAL
+[20:20:14] [Server thread/INFO] [minecraft/MinecraftServer]: Generating keypair
+[20:20:14] [Server thread/INFO] [minecraft/DedicatedServer]: Starting Minecraft server on 127.0.0.1:25731
+[20:20:14] [Server thread/INFO] [minecraft/ServerConnectionListener]: Using epoll channel type
+[20:20:14] [Server thread/WARN] [io.ne.ut.in.MacAddressUtil/]: Failed to find a usable hardware address from the network interfaces; using random bytes: 0a:d7:b2:75:99:65:b0:1b
+[20:20:14] [Server thread/WARN] [minecraft/DedicatedServer]: **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[20:20:14] [Server thread/WARN] [minecraft/DedicatedServer]: The server will make no attempt to authenticate usernames. Beware.
+[20:20:14] [Server thread/WARN] [minecraft/DedicatedServer]: While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
+[20:20:14] [Server thread/WARN] [minecraft/DedicatedServer]: To change this, set "online-mode" to "true" in the server.properties file.
+[20:20:15] [Server thread/INFO] [de.ri.wo.LocalUndergroundBiomes/]: Riftstrata local underground biome scope attached to vanilla Overworld
+[20:20:15] [Server thread/INFO] [minecraft/DedicatedServer]: Preparing level "Aquatic326FishSynthetic"
+[20:20:26] [Server thread/INFO] [minecraft/MinecraftServer]: Preparing start region for dimension minecraft:overworld
+[20:20:47] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:20:49] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:20:49] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:20:49] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:20:49] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:20:49] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:20:49] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:20:49] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:20:49] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:20:49] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:20:49] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:20:49] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:20:49] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:20:49] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:20:49] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:20:49] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:20:49] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:20:49] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:20:49] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:20:49] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:20:49] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:20:49] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:20:49] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:20:49] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:20:49] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:20:49] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:20:49] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:20:49] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:20:49] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:20:49] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:20:49] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:20:49] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:20:49] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:20:49] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:20:49] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:20:49] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:20:49] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:20:49] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:20:49] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:20:49] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:20:49] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:20:49] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:20:49] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:20:49] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:20:49] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:20:49] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:20:49] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:20:50] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:20:50] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:20:51] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:20:51] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:20:52] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:20:52] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:20:53] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:20:53] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[20:20:55] [Server thread/INFO] [minecraft/LoggerChunkProgressListener]: Time elapsed: 28992 ms
+[20:20:55] [Server thread/INFO] [minecraft/DedicatedServer]: Done (40.924s)! For help, type "help"
+[20:20:56] [LanServerPinger #1/WARN] [minecraft/LanServerPinger]: LanServerPinger: Network is unreachable
+[20:20:56] [Server thread/INFO] [ne.mi.se.pe.PermissionAPI/]: Successfully initialized permission handler forge:default_handler
+[20:20:57] [Server thread/INFO] [minecraft/PlayerList]: AquaticNativeQA[embedded] logged in with entity id 141 at (-4.5, 95.0, 1.5)
+[20:20:58] [Server thread/INFO] [minecraft/MinecraftServer]: AquaticNativeQA joined the game
+AQUATIC326FISH_CONTROLLED_CREATIVE_ADMISSION original water only, natural mobs unchanged; daylight resumed from old true actualSeed=2029 at=BlockPos{x=-1018, y=40, z=-3211}
+AQUATIC326FISH_DISK_JOIN 159943c7-377d-4a2a-af8d-1d5e69e6f89b type=entity.minecraft.salmon origin=ORIGINAL_DISK_REASON_NOT_CAPTURED pos=(-1036.7160499725585, 58.92413413936448, -3217.074875944015)
+AQUATIC326FISH_DISK_JOIN 5d4f2b79-e713-4fdb-bc03-09cf70a96d42 type=entity.minecraft.salmon origin=ORIGINAL_DISK_REASON_NOT_CAPTURED pos=(-1003.033054923791, 38.0, -3234.370369284081)
+AQUATIC326FISH_DISK_JOIN 679ba168-7237-4765-8d6d-90cf21b88fdd type=entity.minecraft.salmon origin=ORIGINAL_DISK_REASON_NOT_CAPTURED pos=(-1001.8083431138792, 38.0, -3234.0264542315854)
+AQUATIC326FISH_DISK_JOIN 4bd91f3b-bf92-47ce-bbc7-86a3e2a28361 type=entity.minecraft.cod origin=ORIGINAL_DISK_REASON_NOT_CAPTURED pos=(-1020.1579946745017, 60.98299206256621, -3257.7481545636992)
+AQUATIC326FISH_DISK_JOIN 7af3fac1-9a52-4bf5-829f-ba1862362a33 type=entity.minecraft.cod origin=ORIGINAL_DISK_REASON_NOT_CAPTURED pos=(-1020.1624468002141, 60.489060820083175, -3256.195358417019)
+AQUATIC326FISH_DISK_JOIN 285a0f6c-a128-4463-ad16-b5a6923ec38e type=entity.minecraft.cod origin=ORIGINAL_DISK_REASON_NOT_CAPTURED pos=(-994.0267282391042, 51.92211760990102, -3259.9747081959845)
+AQUATIC326FISH_DISK_JOIN dfb26963-e93a-4a43-9fcf-0e194ceebd3c type=entity.riftstrata.lantern_jelly origin=ORIGINAL_DISK_REASON_NOT_CAPTURED pos=(-1010.8635411591548, 40.181613386118656, -3240.4726458311125)
+AQUATIC326FISH_DISK_JOIN cee45c1b-8ad1-4992-92ac-3be9b5ad5c93 type=entity.minecraft.cod origin=ORIGINAL_DISK_REASON_NOT_CAPTURED pos=(-1017.609842191744, 43.32385664543395, -3246.384808658133)
+AQUATIC326FISH_DISK_JOIN 65b92659-19e1-4a13-9718-554d4886e99c type=entity.minecraft.cod origin=ORIGINAL_DISK_REASON_NOT_CAPTURED pos=(-1018.1151920737786, 45.66973404432404, -3246.3071015492696)
+AQUATIC326FISH_DISK_JOIN 80177c6d-e07d-414a-81cd-f6767b8286ef type=entity.riftstrata.lantern_jelly origin=ORIGINAL_DISK_REASON_NOT_CAPTURED pos=(-1018.2042418444806, 49.84241469336329, -3235.7427412420093)
+AQUATIC326FISH_DISK_JOIN 3281f361-0e9e-4d40-a9e7-7d4c6293c665 type=entity.minecraft.salmon origin=ORIGINAL_DISK_REASON_NOT_CAPTURED pos=(-1012.2384495968149, 55.95090203919, -3240.805344192833)
+AQUATIC326FISH_DISK_JOIN 1d3640cc-7a38-4a7e-820c-bd215b855a35 type=entity.minecraft.salmon origin=ORIGINAL_DISK_REASON_NOT_CAPTURED pos=(-1011.7535508086607, 56.330827504862214, -3239.1283384505105)
+AQUATIC326FISH_DISK_JOIN d71bd2ee-7450-4c6a-b1fc-eec90573ae4a type=entity.minecraft.salmon origin=ORIGINAL_DISK_REASON_NOT_CAPTURED pos=(-1013.1812138997379, 55.02196426557408, -3238.1098638265807)
+AQUATIC326FISH_DISK_JOIN d0d02fef-9b59-4d46-9adb-26bcd5aef702 type=entity.minecraft.salmon origin=ORIGINAL_DISK_REASON_NOT_CAPTURED pos=(-1013.1448375304258, 54.99782565762248, -3238.8980684976364)
+AQUATIC326FISH_DISK_JOIN dae04d78-3446-48f3-a48e-97efb3b43661 type=entity.minecraft.salmon origin=ORIGINAL_DISK_REASON_NOT_CAPTURED pos=(-1016.634055519654, 48.0, -3233.973555175978)
+AQUATIC326FISH_DISK_JOIN 2e463376-e806-4ecb-ad32-69fa3fc7d4b9 type=entity.minecraft.salmon origin=ORIGINAL_DISK_REASON_NOT_CAPTURED pos=(-1015.5753416575777, 48.0, -3233.4234665128647)
+AQUATIC326FISH_DISK_JOIN 88e54600-dd62-49d6-a4d3-a8bd73a77ba6 type=entity.minecraft.cod origin=ORIGINAL_DISK_REASON_NOT_CAPTURED pos=(-1016.6044116872026, 61.04403631290181, -3237.6104445075125)
+AQUATIC326FISH_DISK_JOIN efae9cb6-e7cb-46c9-9d8d-9290d3823dd6 type=entity.minecraft.cod origin=ORIGINAL_DISK_REASON_NOT_CAPTURED pos=(-1016.6931026598861, 60.98734390396543, -3239.1188849058854)
+AQUATIC326FISH_DISK_JOIN 72749152-e4b5-4835-88d1-d580310bef8d type=entity.minecraft.cod origin=ORIGINAL_DISK_REASON_NOT_CAPTURED pos=(-1017.2132881197721, 61.86091153663088, -3238.2188409571604)
+AQUATIC326FISH_DISK_JOIN 616cbe23-b5eb-4bfb-a2ac-3ce2bb96446f type=entity.minecraft.cod origin=ORIGINAL_DISK_REASON_NOT_CAPTURED pos=(-1015.7791697513371, 60.70146043155728, -3238.539883548825)
+AQUATIC326FISH_DISK_JOIN 7c2fa4fd-de4d-4191-ab91-dd609d1e6314 type=entity.minecraft.cod origin=ORIGINAL_DISK_REASON_NOT_CAPTURED pos=(-1017.1824533381427, 61.090609168538585, -3237.1866953968324)
+AQUATIC326FISH_DISK_JOIN fc0edd67-994f-4747-b872-5c372c77ce37 type=entity.minecraft.cod origin=ORIGINAL_DISK_REASON_NOT_CAPTURED pos=(-1027.2164276286355, 45.85556302194539, -3257.774857485411)
+AQUATIC326FISH_DISK_JOIN bce789cd-16a0-43af-bbd3-82b6a43a9c8b type=entity.minecraft.cod origin=ORIGINAL_DISK_REASON_NOT_CAPTURED pos=(-1038.8406722721454, 58.034429019382884, -3254.186033652629)
+AQUATIC326FISH_DISK_JOIN 288b2cf7-0459-4371-abc7-25123f2a7d5a type=entity.minecraft.salmon origin=ORIGINAL_DISK_REASON_NOT_CAPTURED pos=(-1030.3097077505977, 49.99810669539775, -3210.573772657081)
+AQUATIC326FISH_DISK_JOIN ecb1cbc0-acd8-423b-a1fc-7e58f3f7304c type=entity.minecraft.cod origin=ORIGINAL_DISK_REASON_NOT_CAPTURED pos=(-1027.0758484193373, 49.442062163355025, -3206.902630706387)
+AQUATIC326FISH_DISK_JOIN 9669df21-b2b1-49ba-82b7-a1f074caadbf type=entity.minecraft.cod origin=ORIGINAL_DISK_REASON_NOT_CAPTURED pos=(-1024.5751583252695, 49.408389954092776, -3208.163315926616)
+AQUATIC326FISH_DISK_JOIN 500b6d0e-c8ac-41c3-8c09-470f7bcad0ac type=entity.minecraft.cod origin=ORIGINAL_DISK_REASON_NOT_CAPTURED pos=(-1013.412613001803, 40.01238869095166, -3206.5189814328046)
+AQUATIC326FISH_DISK_JOIN 629c122f-437a-47cd-9f55-1625f8c2cc4d type=entity.minecraft.cod origin=ORIGINAL_DISK_REASON_NOT_CAPTURED pos=(-1015.0203243108375, 38.4665255505837, -3209.009735860879)
+AQUATIC326FISH_DISK_JOIN 19e3d539-cc1b-49d6-a6b5-b5849b3e096e type=entity.riftstrata.abyss_stalker origin=ORIGINAL_NATIVE_WATER_ROUTE_DISK pos=(-1013.3385115269297, 39.17030323732661, -3211.1665917945247)
+AQUATIC326FISH_ACTUAL_SHARK_FISH_PATH shark=19e3d539-cc1b-49d6-a6b5-b5849b3e096e origin=ORIGINAL_NATIVE_WATER_ROUTE_DISK fish=629c122f-437a-47cd-9f55-1625f8c2cc4d origin=ORIGINAL_DISK_REASON_NOT_CAPTURED actualNativeOwnedPath=true until=2611 fishPos=(-1014.9852873913584, 38.441330755108964, -3208.9751348724253)
+AQUATIC326FISH_ACTUAL_SHARK_FISH_PATH shark=19e3d539-cc1b-49d6-a6b5-b5849b3e096e origin=ORIGINAL_NATIVE_WATER_ROUTE_DISK fish=500b6d0e-c8ac-41c3-8c09-470f7bcad0ac origin=ORIGINAL_DISK_REASON_NOT_CAPTURED actualNativeOwnedPath=true until=2611 fishPos=(-1013.3628891718733, 40.01738869095166, -3206.483524563153)
+AQUATIC326FISH_ACTUAL_FISH_OWNED_PATH_RELEASED same=500b6d0e-c8ac-41c3-8c09-470f7bcad0ac nativeAlive=true previousOwner=19e3d539-cc1b-49d6-a6b5-b5849b3e096e/ORIGINAL_NATIVE_WATER_ROUTE_DISK
+AQUATIC326FISH_ACTUAL_FISH_OWNED_PATH_RELEASED same=629c122f-437a-47cd-9f55-1625f8c2cc4d nativeAlive=true previousOwner=19e3d539-cc1b-49d6-a6b5-b5849b3e096e/ORIGINAL_NATIVE_WATER_ROUTE_DISK
+AQUATIC326FISH_ORIGINAL_GROUP originalShark=19e3d539-cc1b-49d6-a6b5-b5849b3e096e nativePos=(-1013.6563000987613, 38.75180795444238, -3210.7926850022504) originalFishLive=[629c122f-437a-47cd-9f55-1625f8c2cc4d, 500b6d0e-c8ac-41c3-8c09-470f7bcad0ac, 2e463376-e806-4ecb-ad32-69fa3fc7d4b9]
+AQUATIC326FISH_ORIGINAL_GROUP originalShark=19e3d539-cc1b-49d6-a6b5-b5849b3e096e nativePos=(-1015.0351195447059, 39.55808826787992, -3212.7767515234937) originalFishLive=[629c122f-437a-47cd-9f55-1625f8c2cc4d, 500b6d0e-c8ac-41c3-8c09-470f7bcad0ac, 2e463376-e806-4ecb-ad32-69fa3fc7d4b9]
+AQUATIC326FISH_ORIGINAL_GROUP originalShark=19e3d539-cc1b-49d6-a6b5-b5849b3e096e nativePos=(-1015.6763740362165, 40.69442304513953, -3214.661801750858) originalFishLive=[629c122f-437a-47cd-9f55-1625f8c2cc4d, ecb1cbc0-acd8-423b-a1fc-7e58f3f7304c, 500b6d0e-c8ac-41c3-8c09-470f7bcad0ac, 9669df21-b2b1-49ba-82b7-a1f074caadbf, 2e463376-e806-4ecb-ad32-69fa3fc7d4b9, 288b2cf7-0459-4371-abc7-25123f2a7d5a]
+AQUATIC326FISH_ORIGINAL_GROUP originalShark=19e3d539-cc1b-49d6-a6b5-b5849b3e096e nativePos=(-1015.7302263163283, 40.78367115066008, -3214.8095879093917) originalFishLive=[629c122f-437a-47cd-9f55-1625f8c2cc4d, ecb1cbc0-acd8-423b-a1fc-7e58f3f7304c, 500b6d0e-c8ac-41c3-8c09-470f7bcad0ac, 9669df21-b2b1-49ba-82b7-a1f074caadbf, 2e463376-e806-4ecb-ad32-69fa3fc7d4b9, 288b2cf7-0459-4371-abc7-25123f2a7d5a]
+AQUATIC326FISH_ORIGINAL_GROUP originalShark=19e3d539-cc1b-49d6-a6b5-b5849b3e096e nativePos=(-1015.7302263163283, 40.78367115066008, -3214.8095879093917) originalFishLive=[629c122f-437a-47cd-9f55-1625f8c2cc4d, ecb1cbc0-acd8-423b-a1fc-7e58f3f7304c, 500b6d0e-c8ac-41c3-8c09-470f7bcad0ac, 9669df21-b2b1-49ba-82b7-a1f074caadbf, 2e463376-e806-4ecb-ad32-69fa3fc7d4b9, 288b2cf7-0459-4371-abc7-25123f2a7d5a]
+AQUATIC326FISH_ORIGINAL_GROUP originalShark=19e3d539-cc1b-49d6-a6b5-b5849b3e096e nativePos=(-1015.7302263163283, 40.78367115066008, -3214.8095879093917) originalFishLive=[629c122f-437a-47cd-9f55-1625f8c2cc4d, ecb1cbc0-acd8-423b-a1fc-7e58f3f7304c, 500b6d0e-c8ac-41c3-8c09-470f7bcad0ac, 9669df21-b2b1-49ba-82b7-a1f074caadbf, 2e463376-e806-4ecb-ad32-69fa3fc7d4b9, 288b2cf7-0459-4371-abc7-25123f2a7d5a]
+AQUATIC326FISH_ORIGINAL_GROUP originalShark=19e3d539-cc1b-49d6-a6b5-b5849b3e096e nativePos=(-1015.7302263163283, 40.78367115066008, -3214.8095879093917) originalFishLive=[629c122f-437a-47cd-9f55-1625f8c2cc4d, ecb1cbc0-acd8-423b-a1fc-7e58f3f7304c, 500b6d0e-c8ac-41c3-8c09-470f7bcad0ac, 9669df21-b2b1-49ba-82b7-a1f074caadbf, 2e463376-e806-4ecb-ad32-69fa3fc7d4b9, 288b2cf7-0459-4371-abc7-25123f2a7d5a]
+AQUATIC326FISH_ORIGINAL_GROUP originalShark=19e3d539-cc1b-49d6-a6b5-b5849b3e096e nativePos=(-1015.7302263163283, 40.78367115066008, -3214.8095879093917) originalFishLive=[629c122f-437a-47cd-9f55-1625f8c2cc4d, ecb1cbc0-acd8-423b-a1fc-7e58f3f7304c, 500b6d0e-c8ac-41c3-8c09-470f7bcad0ac, 9669df21-b2b1-49ba-82b7-a1f074caadbf, 2e463376-e806-4ecb-ad32-69fa3fc7d4b9, 288b2cf7-0459-4371-abc7-25123f2a7d5a]
+AQUATIC326FISH_ORIGINAL_GROUP originalShark=19e3d539-cc1b-49d6-a6b5-b5849b3e096e nativePos=(-1015.7302263163283, 40.78367115066008, -3214.8095879093917) originalFishLive=[629c122f-437a-47cd-9f55-1625f8c2cc4d, ecb1cbc0-acd8-423b-a1fc-7e58f3f7304c, 500b6d0e-c8ac-41c3-8c09-470f7bcad0ac, 9669df21-b2b1-49ba-82b7-a1f074caadbf, 2e463376-e806-4ecb-ad32-69fa3fc7d4b9, 288b2cf7-0459-4371-abc7-25123f2a7d5a]
+AQUATIC326FISH_ORIGINAL_GROUP originalShark=19e3d539-cc1b-49d6-a6b5-b5849b3e096e nativePos=(-1015.7302263163283, 40.78367115066008, -3214.8095879093917) originalFishLive=[629c122f-437a-47cd-9f55-1625f8c2cc4d, ecb1cbc0-acd8-423b-a1fc-7e58f3f7304c, 500b6d0e-c8ac-41c3-8c09-470f7bcad0ac, 9669df21-b2b1-49ba-82b7-a1f074caadbf, 2e463376-e806-4ecb-ad32-69fa3fc7d4b9, 288b2cf7-0459-4371-abc7-25123f2a7d5a]
+AQUATIC326FISH_ORIGINAL_GROUP originalShark=19e3d539-cc1b-49d6-a6b5-b5849b3e096e nativePos=(-1015.7302263163283, 40.78367115066008, -3214.8095879093917) originalFishLive=[629c122f-437a-47cd-9f55-1625f8c2cc4d, ecb1cbc0-acd8-423b-a1fc-7e58f3f7304c, 500b6d0e-c8ac-41c3-8c09-470f7bcad0ac, 9669df21-b2b1-49ba-82b7-a1f074caadbf, 2e463376-e806-4ecb-ad32-69fa3fc7d4b9, 288b2cf7-0459-4371-abc7-25123f2a7d5a]
+AQUATIC326FISH_ORIGINAL_GROUP originalShark=19e3d539-cc1b-49d6-a6b5-b5849b3e096e nativePos=(-1015.7302263163283, 40.78367115066008, -3214.8095879093917) originalFishLive=[629c122f-437a-47cd-9f55-1625f8c2cc4d, ecb1cbc0-acd8-423b-a1fc-7e58f3f7304c, 500b6d0e-c8ac-41c3-8c09-470f7bcad0ac, 9669df21-b2b1-49ba-82b7-a1f074caadbf, 2e463376-e806-4ecb-ad32-69fa3fc7d4b9, 288b2cf7-0459-4371-abc7-25123f2a7d5a]
+AQUATIC326FISH_ORIGINAL_GROUP originalShark=19e3d539-cc1b-49d6-a6b5-b5849b3e096e nativePos=(-1017.4810755199954, 40.82173161590221, -3215.126670759487) originalFishLive=[629c122f-437a-47cd-9f55-1625f8c2cc4d, ecb1cbc0-acd8-423b-a1fc-7e58f3f7304c, 500b6d0e-c8ac-41c3-8c09-470f7bcad0ac, 9669df21-b2b1-49ba-82b7-a1f074caadbf, 2e463376-e806-4ecb-ad32-69fa3fc7d4b9, 288b2cf7-0459-4371-abc7-25123f2a7d5a]
+AQUATIC326FISH_ORIGINAL_GROUP originalShark=19e3d539-cc1b-49d6-a6b5-b5849b3e096e nativePos=(-1019.3753527755919, 40.169047916024354, -3216.3868551294886) originalFishLive=[629c122f-437a-47cd-9f55-1625f8c2cc4d, ecb1cbc0-acd8-423b-a1fc-7e58f3f7304c, 500b6d0e-c8ac-41c3-8c09-470f7bcad0ac, 9669df21-b2b1-49ba-82b7-a1f074caadbf, 2e463376-e806-4ecb-ad32-69fa3fc7d4b9, 288b2cf7-0459-4371-abc7-25123f2a7d5a]
+AQUATIC326FISH_ORIGINAL_GROUP originalShark=19e3d539-cc1b-49d6-a6b5-b5849b3e096e nativePos=(-1020.7796404832577, 38.03342772797258, -3216.4080958785544) originalFishLive=[629c122f-437a-47cd-9f55-1625f8c2cc4d, ecb1cbc0-acd8-423b-a1fc-7e58f3f7304c, 500b6d0e-c8ac-41c3-8c09-470f7bcad0ac, 9669df21-b2b1-49ba-82b7-a1f074caadbf, 2e463376-e806-4ecb-ad32-69fa3fc7d4b9, 288b2cf7-0459-4371-abc7-25123f2a7d5a]
+AQUATIC326FISH_ORIGINAL_GROUP originalShark=19e3d539-cc1b-49d6-a6b5-b5849b3e096e nativePos=(-1021.197785285673, 37.26379190136447, -3216.908093075509) originalFishLive=[629c122f-437a-47cd-9f55-1625f8c2cc4d, ecb1cbc0-acd8-423b-a1fc-7e58f3f7304c, 500b6d0e-c8ac-41c3-8c09-470f7bcad0ac, 9669df21-b2b1-49ba-82b7-a1f074caadbf, 2e463376-e806-4ecb-ad32-69fa3fc7d4b9, 288b2cf7-0459-4371-abc7-25123f2a7d5a]
+AQUATIC326FISH_ORIGINAL_GROUP originalShark=19e3d539-cc1b-49d6-a6b5-b5849b3e096e nativePos=(-1021.2007998985555, 37.242803086904296, -3216.914797868316) originalFishLive=[629c122f-437a-47cd-9f55-1625f8c2cc4d, ecb1cbc0-acd8-423b-a1fc-7e58f3f7304c, 500b6d0e-c8ac-41c3-8c09-470f7bcad0ac, 9669df21-b2b1-49ba-82b7-a1f074caadbf, 2e463376-e806-4ecb-ad32-69fa3fc7d4b9, 288b2cf7-0459-4371-abc7-25123f2a7d5a]
+AQUATIC326FISH_RESULT HOLD bounded original native fish escape sample ticks=400 actualDisk=29 trueNaturalNew=0 originalFishPathOwners={500b6d0e-c8ac-41c3-8c09-470f7bcad0ac=19e3d539-cc1b-49d6-a6b5-b5849b3e096e/ORIGINAL_NATIVE_WATER_ROUTE_DISK, 629c122f-437a-47cd-9f55-1625f8c2cc4d=19e3d539-cc1b-49d6-a6b5-b5849b3e096e/ORIGINAL_NATIVE_WATER_ROUTE_DISK} nativeFishMoved=[] nativeFishReleased=[500b6d0e-c8ac-41c3-8c09-470f7bcad0ac, 629c122f-437a-47cd-9f55-1625f8c2cc4d]
+AQUATIC326FISH_COMPLETE_FOR_STOP
+[20:21:23] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping the server
+[20:21:23] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[20:21:23] [Server thread/INFO] [minecraft/MinecraftServer]: Saving players
+[20:21:23] [Server thread/INFO] [minecraft/MinecraftServer]: Saving worlds
+[20:21:27] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[PalaceSynthetic]'/minecraft:overworld
+[20:21:27] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[PalaceSynthetic]'/minecraft:the_end
+[20:21:27] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[PalaceSynthetic]'/riftstrata:far_rift
+[20:21:27] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[PalaceSynthetic]'/minecraft:the_nether
+[20:21:27] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (Aquatic326FishSynthetic): All chunks are saved
+[20:21:27] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[20:21:27] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (far_rift): All chunks are saved
+[20:21:27] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[20:21:27] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved

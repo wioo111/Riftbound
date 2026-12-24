@@ -1,0 +1,12 @@
+{
+  "runtime": "/tmp/rift-aquatic326-fish/runtime-20261223-201934",
+  "exit": 0,
+  "rawSHA": "246260703f74260e40c841871be7e98b365aed561f3796607910e8aaa907aff6",
+  "productionSHA": "3f07e66112ee3add616921bf37cdbb14a5d2afd23c606819bcb095f019dfced6",
+  "fixtureSHA": "29c28342a0f28166c4950b95553025705652aad67a14339677fe98841368c08e",
+  "originalMotherTree": [
+    46,
+    "d8442eea29bf0108cf2ddd7cfb8a11f36510808a5474d56fe7b3403acd9f1532"
+  ],
+  "originalMotherUnchanged": true
+}
