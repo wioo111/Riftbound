@@ -1,0 +1,15 @@
+{
+  "result": "actual same native candidate A reject vs B native feature pass; 36 guard columns same physical block properties",
+  "route_pass": false,
+  "route_hold": [
+    "CRATER59_HOLD java.lang.IllegalStateException: native physical grounded survival"
+  ],
+  "raw_a": "8732012838a427ac30ce51cd6bcb016420327f904c4ba55854890d1911527166",
+  "raw_b": "0b71624539151c9efa266f0eae4031192de924463aa82f071b08f00661a4f55b",
+  "counts": {
+    "guard_unchanged": 36,
+    "scar": 8,
+    "hollow": 5,
+    "cover_cleared": 3
+  }
+}
