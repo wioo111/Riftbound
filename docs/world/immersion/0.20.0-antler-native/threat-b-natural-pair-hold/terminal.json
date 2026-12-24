@@ -1,0 +1,12 @@
+{
+  "runtime": "/tmp/rift-antler302304-threat-b/runtime-20261223-195226",
+  "exit": 0,
+  "rawSHA": "e60dede31a18d56cf57d68aded7d88b12beae8aa31683ed98229b892ae100b15",
+  "productionSHA": "3f07e66112ee3add616921bf37cdbb14a5d2afd23c606819bcb095f019dfced6",
+  "fixtureSHA": "fcf7edf2e5dd64895e553ac6ac84d98898b1709030c0a3b01e2ae54460a4a959",
+  "originalMotherTree": [
+    49,
+    "a78537b770822a38a9e458f471e46398bcc4aead4539df6651e7e8a923deaac2"
+  ],
+  "originalMotherUnchanged": true
+}

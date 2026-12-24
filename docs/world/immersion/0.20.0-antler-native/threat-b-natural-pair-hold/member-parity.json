@@ -1,0 +1,21 @@
+{
+  "old": "92311d0e4df2789490bb6a5f923a47fcd4be5b76a74ff9208737fc4c444bc15a",
+  "new": "3f07e66112ee3add616921bf37cdbb14a5d2afd23c606819bcb095f019dfced6",
+  "same_member_count": 2519,
+  "changed": {
+    "dev/riftstrata/world/riftlife/StarDeer$DrinkAtBank.class": [
+      "804c3d2ecbe085431a3d23eb6ef9c8753c6939191e8840fc769262bdf0f79a5b",
+      "8c4828a6060b9e4473f574efc26db424ff9bb7c7415e429dee83e934b7b37bcf"
+    ],
+    "dev/riftstrata/world/riftlife/StarDeer$GrazeOnMoss.class": [
+      "d5ae7e32d45e27d3c8f4d8f4165ed8717e928ee854741a3e2447d4b82e0709d8",
+      "5b00e19e11321449dc8baa3c299a56fc00ff8abd7f53f393f9b5713075e100c2"
+    ],
+    "dev/riftstrata/world/riftlife/StarDeer.class": [
+      "f302cc8630689559306c8379e1ab2fa2cb05f06f01d7b4f7da9bf9417c5c059e",
+      "05946f14d84355cf2a1f352155684cb1b2a145b03bb887f763e4cddfc515867e"
+    ]
+  },
+  "nested_mapped_javap_code_identical": true,
+  "source": "68c9e77fa0fbb6a10527ce25ad0d2f986def8d9f2cdd2517c0981fafc66fc5f6"
+}
