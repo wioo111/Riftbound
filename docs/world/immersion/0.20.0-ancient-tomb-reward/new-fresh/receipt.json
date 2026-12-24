@@ -1,0 +1,44 @@
+{
+  "mode": "new-fresh",
+  "package": "d40db99aac15ea9b872ab80454bd47aabe22e07c0c79d9e4b42c18a3b9742294",
+  "base": "942303e69643d272caf5f0667fbbdb1dad8b196c2d99eb54852bb4183efe8715",
+  "byte_changes": [
+    "data/riftstrata/loot_tables/chests/ancient/tomb.json",
+    "dev/riftstrata/world/crafts/CraftsMaterials.class",
+    "dev/riftstrata/world/landforms/CaveCascade$1.class",
+    "dev/riftstrata/world/landforms/CaveCascade.class",
+    "dev/riftstrata/world/landforms/CaveCascadeShape.class"
+  ],
+  "observer": "a3818d1ffcfca6591d2d305e008e9d7875b04c3e06d2fa533a9025413a2aaf0f",
+  "source_manifest": "a263fe650c9b21c77de38d132a738b04f0e15bf0612deb0e45fe1960d0b54612",
+  "source": "/workspace/scratch/8b668d397669/close-crafts/brush/run-brush-12001/CloseBrushSynthetic",
+  "source_unchanged": true,
+  "original_unchanged": true,
+  "startup": [
+    3688748,
+    3687032
+  ],
+  "raw": "1027b4828e1613ed8518357d125fe34a97eb907c2d791aa58d3ef454cb67f6cb",
+  "proof": [
+    "NATIVE_TOMB19 START new-fresh natural barrel=BlockPos{x=23, y=99, z=3076} one controlled initial stand BlockPos{x=22, y=99, z=3076}",
+    "NATIVE_TOMB19 REAL_NATURAL root=[0, 191] pos=BlockPos{x=23, y=99, z=3076} seed=1420576918118739619",
+    "NATIVE_TOMB19 TABLE_NATIVE_SAMPLES tested=5 firstPositive=5 firstNegative=1 unchangedNaturalSeedBook=false",
+    "NATIVE_TOMB19 OPEN_NATIVE pos=BlockPos{x=23, y=99, z=3076} actualBook=false acquired={Count:1b,id:\"minecraft:book\"} supportSeedTable=true",
+    "NATIVE_TOMB19 CONTROL_ONE_ARTIFICIAL_BARREL pos=BlockPos{x=23, y=99, z=3077} selectedSeed=5 book=true",
+    "NATIVE_TOMB19 OPEN_NATIVE pos=BlockPos{x=23, y=99, z=3077} actualBook=true acquired={Count:1b,id:\"minecraft:enchanted_book\",tag:{StoredEnchantments:[{id:\"minecraft:efficiency\",lvl:2s}]}} supportSeedTable=true",
+    "NATIVE_TOMB19 NEW_FRESH_PASS native natural and controlled opposite, one valid stored enchantment actually acquired, original rewards retained",
+    "NATIVE_TOMB19 STOP_NOW"
+  ],
+  "dimensions": [
+    "minecraft:overworld",
+    "minecraft:the_end",
+    "minecraft:the_nether",
+    "riftstrata:far_rift"
+  ],
+  "four_dimensions": true,
+  "exit": 0,
+  "eof": true,
+  "no_forceload": true,
+  "passed": true,
+  "old_items_sha": null
+}

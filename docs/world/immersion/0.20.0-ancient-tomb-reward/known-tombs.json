@@ -1,0 +1,842 @@
+[
+  {
+    "save": "/workspace/scratch/8b668d397669/qa-surface61-1229/native-B/Surface61Synthetic",
+    "seed": 12001,
+    "pos": [
+      23,
+      99,
+      3076
+    ],
+    "loc": "riftstrata:ancient/tomb",
+    "tag": {
+      "LootTable": "riftstrata:chests/ancient/tomb",
+      "keepPacked": 0,
+      "x": 23,
+      "y": 99,
+      "z": 3076,
+      "id": "minecraft:barrel",
+      "LootTableSeed": 1420576918118739619
+    },
+    "level_sha": "e22ac909c4c69d1909f59928158366c1b8371d5b992d08b53f6082d7d1f48bda",
+    "files": 93
+  },
+  {
+    "save": "/workspace/scratch/8b668d397669/qa-surface61-1229/native-A/Surface61Synthetic",
+    "seed": 12001,
+    "pos": [
+      23,
+      99,
+      3076
+    ],
+    "loc": "riftstrata:ancient/tomb",
+    "tag": {
+      "LootTable": "riftstrata:chests/ancient/tomb",
+      "keepPacked": 0,
+      "x": 23,
+      "y": 99,
+      "z": 3076,
+      "id": "minecraft:barrel",
+      "LootTableSeed": 1420576918118739619
+    },
+    "level_sha": "9550b70b5dc82c6cf0e241d7c59024ee6848cd889331d7661b0e9254e6f481a4",
+    "files": 93
+  },
+  {
+    "save": "/workspace/scratch/8b668d397669/qa-surface61-1229/native-A-hold-timeout/Surface61Synthetic",
+    "seed": 12001,
+    "pos": [
+      23,
+      99,
+      3076
+    ],
+    "loc": "riftstrata:ancient/tomb",
+    "tag": {
+      "LootTable": "riftstrata:chests/ancient/tomb",
+      "keepPacked": 0,
+      "x": 23,
+      "y": 99,
+      "z": 3076,
+      "id": "minecraft:barrel",
+      "LootTableSeed": 1420576918118739619
+    },
+    "level_sha": "bf24475beb9903f250388dea5f0ed41d2dc58e9c8e7d3dfba348bf5af173e704",
+    "files": 92
+  },
+  {
+    "save": "/workspace/scratch/8b668d397669/qa-events-20261223/storm-resume-geared/run/StormResumeSynthetic",
+    "seed": 12001,
+    "pos": [
+      23,
+      99,
+      3076
+    ],
+    "loc": "riftstrata:ancient/tomb",
+    "tag": {
+      "LootTable": "riftstrata:chests/ancient/tomb",
+      "keepPacked": 0,
+      "x": 23,
+      "y": 99,
+      "z": 3076,
+      "id": "minecraft:barrel",
+      "LootTableSeed": 1420576918118739619
+    },
+    "level_sha": "6863237cf35ecb45d7af095562954b26d0221a0cd4c165e5609845db612e0e2c",
+    "files": 104
+  },
+  {
+    "save": "/workspace/scratch/8b668d397669/qa-events-20261223/storm/run/StormNativeSynthetic",
+    "seed": 12001,
+    "pos": [
+      23,
+      99,
+      3076
+    ],
+    "loc": "riftstrata:ancient/tomb",
+    "tag": {
+      "LootTable": "riftstrata:chests/ancient/tomb",
+      "keepPacked": 0,
+      "x": 23,
+      "y": 99,
+      "z": 3076,
+      "id": "minecraft:barrel",
+      "LootTableSeed": 1420576918118739619
+    },
+    "level_sha": "b1b00451496b0f2475ae73588a19c62ecdb9f3e3369bc4d8ea67bbff8c67dfd6",
+    "files": 103
+  },
+  {
+    "save": "/workspace/scratch/8b668d397669/qa-events-20261223/storm-same-tick/run/StormClashSynthetic",
+    "seed": 12001,
+    "pos": [
+      23,
+      99,
+      3076
+    ],
+    "loc": "riftstrata:ancient/tomb",
+    "tag": {
+      "LootTable": "riftstrata:chests/ancient/tomb",
+      "keepPacked": 0,
+      "x": 23,
+      "y": 99,
+      "z": 3076,
+      "id": "minecraft:barrel",
+      "LootTableSeed": 1420576918118739619
+    },
+    "level_sha": "09b038a5ab0cd69b265a71f01fa393e0969d741c55d22c51a9033930adef437e",
+    "files": 109
+  },
+  {
+    "save": "/workspace/scratch/8b668d397669/qa-events-20261223/storm-tracker-cold/run/StormTrackerColdSynthetic",
+    "seed": 12001,
+    "pos": [
+      23,
+      99,
+      3076
+    ],
+    "loc": "riftstrata:ancient/tomb",
+    "tag": {
+      "LootTable": "riftstrata:chests/ancient/tomb",
+      "keepPacked": 0,
+      "x": 23,
+      "y": 99,
+      "z": 3076,
+      "id": "minecraft:barrel",
+      "LootTableSeed": 1420576918118739619
+    },
+    "level_sha": "2289ad702d30c229b2c6242b8067f2c3cb89093b7866d3548a8fa3f5e50a027f",
+    "files": 107
+  },
+  {
+    "save": "/workspace/scratch/8b668d397669/qa-events-20261223/tide/run/TideNativeSynthetic",
+    "seed": 12001,
+    "pos": [
+      23,
+      99,
+      3076
+    ],
+    "loc": "riftstrata:ancient/tomb",
+    "tag": {
+      "LootTable": "riftstrata:chests/ancient/tomb",
+      "keepPacked": 0,
+      "x": 23,
+      "y": 99,
+      "z": 3076,
+      "id": "minecraft:barrel",
+      "LootTableSeed": 1420576918118739619
+    },
+    "level_sha": "4589d22e5fa0d2802d3e3b2f3d9461f48984c3caa7c7751f54f60c5d97ff43c5",
+    "files": 92
+  },
+  {
+    "save": "/workspace/scratch/8b668d397669/qa-events-20261223/storm-resume/run/StormResumeSynthetic",
+    "seed": 12001,
+    "pos": [
+      23,
+      99,
+      3076
+    ],
+    "loc": "riftstrata:ancient/tomb",
+    "tag": {
+      "LootTable": "riftstrata:chests/ancient/tomb",
+      "keepPacked": 0,
+      "x": 23,
+      "y": 99,
+      "z": 3076,
+      "id": "minecraft:barrel",
+      "LootTableSeed": 1420576918118739619
+    },
+    "level_sha": "592600d3c38e48042b188c30ec03bbd83039bb033907eb6851ebd315cd9b0ea9",
+    "files": 104
+  },
+  {
+    "save": "/workspace/scratch/8b668d397669/qa-events-20261223/storm-tracker-finish/run/StormTrackerFinishSynthetic",
+    "seed": 12001,
+    "pos": [
+      23,
+      99,
+      3076
+    ],
+    "loc": "riftstrata:ancient/tomb",
+    "tag": {
+      "LootTable": "riftstrata:chests/ancient/tomb",
+      "keepPacked": 0,
+      "x": 23,
+      "y": 99,
+      "z": 3076,
+      "id": "minecraft:barrel",
+      "LootTableSeed": 1420576918118739619
+    },
+    "level_sha": "35cd9ee12369ed7c547fe0afe690df455e7a790bf39d95bd2116e59d3f4c51ab",
+    "files": 107
+  },
+  {
+    "save": "/workspace/scratch/8b668d397669/qa-events-20261223/r4/run/StarfallNativeSynthetic",
+    "seed": 12001,
+    "pos": [
+      23,
+      99,
+      3076
+    ],
+    "loc": "riftstrata:ancient/tomb",
+    "tag": {
+      "LootTable": "riftstrata:chests/ancient/tomb",
+      "keepPacked": 0,
+      "x": 23,
+      "y": 99,
+      "z": 3076,
+      "id": "minecraft:barrel",
+      "LootTableSeed": 1420576918118739619
+    },
+    "level_sha": "9db992e05f1c945e90893cfc2db3b6f76f354785d8280dab708f09c6454f3083",
+    "files": 99
+  },
+  {
+    "save": "/workspace/scratch/8b668d397669/qa-events-20261223/storm-frame-recovery/run/StormFrameRecoverySynthetic",
+    "seed": 12001,
+    "pos": [
+      23,
+      99,
+      3076
+    ],
+    "loc": "riftstrata:ancient/tomb",
+    "tag": {
+      "LootTable": "riftstrata:chests/ancient/tomb",
+      "keepPacked": 0,
+      "x": 23,
+      "y": 99,
+      "z": 3076,
+      "id": "minecraft:barrel",
+      "LootTableSeed": 1420576918118739619
+    },
+    "level_sha": "9c57a9800f0ec24507e19da087c1094c2b061950d5659bb807efbd5d22897489",
+    "files": 104
+  },
+  {
+    "save": "/workspace/scratch/8b668d397669/qa-events-20261223/storm-tracker-far-finish/run/StormTrackerFarFinishSynthetic",
+    "seed": 12001,
+    "pos": [
+      23,
+      99,
+      3076
+    ],
+    "loc": "riftstrata:ancient/tomb",
+    "tag": {
+      "LootTable": "riftstrata:chests/ancient/tomb",
+      "keepPacked": 0,
+      "x": 23,
+      "y": 99,
+      "z": 3076,
+      "id": "minecraft:barrel",
+      "LootTableSeed": 1420576918118739619
+    },
+    "level_sha": "d00d7241abab50974b3e5bf5872f9bc7287a5ae09168534e86691f75c6631647",
+    "files": 109
+  },
+  {
+    "save": "/workspace/scratch/8b668d397669/qa-route271-gui/Route271-R14-VisualWaterCues",
+    "seed": 12001,
+    "pos": [
+      23,
+      99,
+      3076
+    ],
+    "loc": "riftstrata:ancient/tomb",
+    "tag": {
+      "LootTable": "riftstrata:chests/ancient/tomb",
+      "keepPacked": 0,
+      "x": 23,
+      "y": 99,
+      "z": 3076,
+      "id": "minecraft:barrel",
+      "LootTableSeed": 1420576918118739619
+    },
+    "level_sha": "1effc03211ab36b4ce1a1c9bcbfe248e7098282c9543276d11b16099027a1558",
+    "files": 90
+  },
+  {
+    "save": "/workspace/scratch/8b668d397669/qa-route271-gui/AncientB-38fbe1-12001/Route271",
+    "seed": 12001,
+    "pos": [
+      23,
+      99,
+      3076
+    ],
+    "loc": "riftstrata:ancient/tomb",
+    "tag": {
+      "LootTable": "riftstrata:chests/ancient/tomb",
+      "keepPacked": 0,
+      "x": 23,
+      "y": 99,
+      "z": 3076,
+      "id": "minecraft:barrel",
+      "LootTableSeed": 1420576918118739619
+    },
+    "level_sha": "ca44291bf49631031a1b6d04769b56188e2ef5c84324818bd4d3ba747a45395d",
+    "files": 96
+  },
+  {
+    "save": "/workspace/scratch/8b668d397669/qa-route271-gui/CrimsonB-849647-blocked-12001/Route271",
+    "seed": 12001,
+    "pos": [
+      23,
+      99,
+      3076
+    ],
+    "loc": "riftstrata:ancient/tomb",
+    "tag": {
+      "LootTable": "riftstrata:chests/ancient/tomb",
+      "keepPacked": 0,
+      "x": 23,
+      "y": 99,
+      "z": 3076,
+      "id": "minecraft:barrel",
+      "LootTableSeed": 1420576918118739619
+    },
+    "level_sha": "d747596028d36e3585d67ceb11e2be7ad25d1c69d3594495d69aefb60aef6152",
+    "files": 94
+  },
+  {
+    "save": "/workspace/scratch/8b668d397669/qa-route271-gui/R17-run-484a53/Route271",
+    "seed": 12001,
+    "pos": [
+      23,
+      99,
+      3076
+    ],
+    "loc": "riftstrata:ancient/tomb",
+    "tag": {
+      "LootTable": "riftstrata:chests/ancient/tomb",
+      "keepPacked": 0,
+      "x": 23,
+      "y": 99,
+      "z": 3076,
+      "id": "minecraft:barrel",
+      "LootTableSeed": 1420576918118739619
+    },
+    "level_sha": "30a7b296d068e60d9265e41117b23ae56f2b39a21a3652bc8af463f849fc4c0b",
+    "files": 99
+  },
+  {
+    "save": "/workspace/scratch/8b668d397669/qa-route271-gui/AncientA-484a53-12001/Route271",
+    "seed": 12001,
+    "pos": [
+      23,
+      99,
+      3076
+    ],
+    "loc": "riftstrata:ancient/tomb",
+    "tag": {
+      "LootTable": "riftstrata:chests/ancient/tomb",
+      "keepPacked": 0,
+      "x": 23,
+      "y": 99,
+      "z": 3076,
+      "id": "minecraft:barrel",
+      "LootTableSeed": 1420576918118739619
+    },
+    "level_sha": "1c6847eac66dcec259b5c2c63881ba889107f9309959f99ce787a079fa1e5277",
+    "files": 95
+  },
+  {
+    "save": "/workspace/scratch/8b668d397669/close-crafts/brush/run-eco-recovery-12001/CloseBrushSynthetic",
+    "seed": 12001,
+    "pos": [
+      23,
+      99,
+      3076
+    ],
+    "loc": "riftstrata:ancient/tomb",
+    "tag": {
+      "LootTable": "riftstrata:chests/ancient/tomb",
+      "keepPacked": 0,
+      "x": 23,
+      "y": 99,
+      "z": 3076,
+      "id": "minecraft:barrel",
+      "LootTableSeed": 1420576918118739619
+    },
+    "level_sha": "9db992e05f1c945e90893cfc2db3b6f76f354785d8280dab708f09c6454f3083",
+    "files": 99
+  },
+  {
+    "save": "/workspace/scratch/8b668d397669/close-crafts/brush/run-brush-v2-12001/CloseBrushSynthetic",
+    "seed": 12001,
+    "pos": [
+      23,
+      99,
+      3076
+    ],
+    "loc": "riftstrata:ancient/tomb",
+    "tag": {
+      "LootTable": "riftstrata:chests/ancient/tomb",
+      "keepPacked": 0,
+      "x": 23,
+      "y": 99,
+      "z": 3076,
+      "id": "minecraft:barrel",
+      "LootTableSeed": 1420576918118739619
+    },
+    "level_sha": "4589d22e5fa0d2802d3e3b2f3d9461f48984c3caa7c7751f54f60c5d97ff43c5",
+    "files": 92
+  },
+  {
+    "save": "/workspace/scratch/8b668d397669/close-crafts/brush/run-records-v2-12001/CloseBrushSynthetic",
+    "seed": 12001,
+    "pos": [
+      23,
+      99,
+      3076
+    ],
+    "loc": "riftstrata:ancient/tomb",
+    "tag": {
+      "LootTable": "riftstrata:chests/ancient/tomb",
+      "keepPacked": 0,
+      "x": 23,
+      "y": 99,
+      "z": 3076,
+      "id": "minecraft:barrel",
+      "LootTableSeed": 1420576918118739619
+    },
+    "level_sha": "b061058270f30a6f16b76de8955158b7e09b8f1aef84f6daea249324e16b898b",
+    "files": 99
+  },
+  {
+    "save": "/workspace/scratch/8b668d397669/close-crafts/brush/run-brush-12001/CloseBrushSynthetic",
+    "seed": 12001,
+    "pos": [
+      23,
+      99,
+      3076
+    ],
+    "loc": "riftstrata:ancient/tomb",
+    "tag": {
+      "LootTable": "riftstrata:chests/ancient/tomb",
+      "keepPacked": 0,
+      "x": 23,
+      "y": 99,
+      "z": 3076,
+      "id": "minecraft:barrel",
+      "LootTableSeed": 1420576918118739619
+    },
+    "level_sha": "683bb1ed481dece583c9d0989b11819100976853ae5a134149f51a6e0ebd09b0",
+    "files": 82
+  },
+  {
+    "save": "/workspace/scratch/8b668d397669/qa-landform61-guard-worker/B-12001-glade-seep-r1/Landform61Synthetic",
+    "seed": 12001,
+    "pos": [
+      23,
+      99,
+      3076
+    ],
+    "loc": "riftstrata:ancient/tomb",
+    "tag": {
+      "LootTable": "riftstrata:chests/ancient/tomb",
+      "keepPacked": 0,
+      "x": 23,
+      "y": 99,
+      "z": 3076,
+      "id": "minecraft:barrel",
+      "LootTableSeed": 1420576918118739619
+    },
+    "level_sha": "d27f802f504293bbcefbf0a15c071296b949e8e48d3c4f1ea3b8f7b505b19677",
+    "files": 86
+  },
+  {
+    "save": "/workspace/scratch/8b668d397669/qa-landform61-guard-worker/A-12001-seep-paired-r1/Landform61Synthetic",
+    "seed": 12001,
+    "pos": [
+      23,
+      99,
+      3076
+    ],
+    "loc": "riftstrata:ancient/tomb",
+    "tag": {
+      "LootTable": "riftstrata:chests/ancient/tomb",
+      "keepPacked": 0,
+      "x": 23,
+      "y": 99,
+      "z": 3076,
+      "id": "minecraft:barrel",
+      "LootTableSeed": 1420576918118739619
+    },
+    "level_sha": "8e35709d1f1996c51a6163c69f14243db07c0472fd30dd5f4a4ccff5239e4825",
+    "files": 92
+  },
+  {
+    "save": "/workspace/scratch/8b668d397669/qa-landform61-guard-worker/B-12001-glade-seep-r2/Landform61Synthetic",
+    "seed": 12001,
+    "pos": [
+      23,
+      99,
+      3076
+    ],
+    "loc": "riftstrata:ancient/tomb",
+    "tag": {
+      "LootTable": "riftstrata:chests/ancient/tomb",
+      "keepPacked": 0,
+      "x": 23,
+      "y": 99,
+      "z": 3076,
+      "id": "minecraft:barrel",
+      "LootTableSeed": 1420576918118739619
+    },
+    "level_sha": "7cabb2b891b42bd4b4bb4ff1e027f8deee310f25c13eea86eefde7dd48f81f93",
+    "files": 119
+  },
+  {
+    "save": "/workspace/scratch/8b668d397669/qa-gui-sequence/Full-copy261-final-20261223/instance/saves/Route271-R14-VisualWaterCues",
+    "seed": 12001,
+    "pos": [
+      23,
+      99,
+      3076
+    ],
+    "loc": "riftstrata:ancient/tomb",
+    "tag": {
+      "LootTable": "riftstrata:chests/ancient/tomb",
+      "keepPacked": 0,
+      "x": 23,
+      "y": 99,
+      "z": 3076,
+      "id": "minecraft:barrel",
+      "LootTableSeed": 1420576918118739619
+    },
+    "level_sha": "c478e4ccc4fe0961d97651052ea14ee8038717a4ffd5238ad003e0e40f5aae09",
+    "files": 99
+  },
+  {
+    "save": "/workspace/scratch/8b668d397669/qa-railcurrent/run/RailCurrentSynthetic",
+    "seed": 12001,
+    "pos": [
+      23,
+      99,
+      3076
+    ],
+    "loc": "riftstrata:ancient/tomb",
+    "tag": {
+      "LootTable": "riftstrata:chests/ancient/tomb",
+      "keepPacked": 0,
+      "x": 23,
+      "y": 99,
+      "z": 3076,
+      "id": "minecraft:barrel",
+      "LootTableSeed": 1420576918118739619
+    },
+    "level_sha": "ac9713821103773ccd1225f7b3f9e841df7318ecd7780d02992d70d0feb0ed9f",
+    "files": 95
+  },
+  {
+    "save": "/workspace/scratch/8b668d397669/qa-wildlife-20261223/runtime-20261222-184606/Wild275Synthetic",
+    "seed": 12001,
+    "pos": [
+      23,
+      99,
+      3076
+    ],
+    "loc": "riftstrata:ancient/tomb",
+    "tag": {
+      "LootTable": "riftstrata:chests/ancient/tomb",
+      "keepPacked": 0,
+      "x": 23,
+      "y": 99,
+      "z": 3076,
+      "id": "minecraft:barrel",
+      "LootTableSeed": 1420576918118739619
+    },
+    "level_sha": "d27f802f504293bbcefbf0a15c071296b949e8e48d3c4f1ea3b8f7b505b19677",
+    "files": 86
+  },
+  {
+    "save": "/workspace/scratch/8b668d397669/qa-wildlife-20261223/runtime-20261222-171654/Wild275Synthetic",
+    "seed": 12001,
+    "pos": [
+      23,
+      99,
+      3076
+    ],
+    "loc": "riftstrata:ancient/tomb",
+    "tag": {
+      "LootTable": "riftstrata:chests/ancient/tomb",
+      "keepPacked": 0,
+      "x": 23,
+      "y": 99,
+      "z": 3076,
+      "id": "minecraft:barrel",
+      "LootTableSeed": 1420576918118739619
+    },
+    "level_sha": "75a66b5db593b0d4717cc9a795d6148b9e55035867b86f0b6ba121675a0372de",
+    "files": 64
+  },
+  {
+    "save": "/workspace/scratch/8b668d397669/qa-wildlife-20261223/runtime-20261222-160303/Wild275Synthetic",
+    "seed": 12001,
+    "pos": [
+      23,
+      99,
+      3076
+    ],
+    "loc": "riftstrata:ancient/tomb",
+    "tag": {
+      "LootTable": "riftstrata:chests/ancient/tomb",
+      "keepPacked": 0,
+      "x": 23,
+      "y": 99,
+      "z": 3076,
+      "id": "minecraft:barrel",
+      "LootTableSeed": 1420576918118739619
+    },
+    "level_sha": "758dec9b9db385c814d0153f6de64760d526b98f12a0464a08c83592fd25be51",
+    "files": 71
+  },
+  {
+    "save": "/workspace/scratch/8b668d397669/qa-wildlife-20261223/runtime-20261222-155627/Wild275Synthetic",
+    "seed": 12001,
+    "pos": [
+      23,
+      99,
+      3076
+    ],
+    "loc": "riftstrata:ancient/tomb",
+    "tag": {
+      "LootTable": "riftstrata:chests/ancient/tomb",
+      "keepPacked": 0,
+      "x": 23,
+      "y": 99,
+      "z": 3076,
+      "id": "minecraft:barrel",
+      "LootTableSeed": 1420576918118739619
+    },
+    "level_sha": "5e2e4e244db7954a8067f7e69a57bbab1a369c9be148896fe007b12e1086f9b9",
+    "files": 70
+  },
+  {
+    "save": "/workspace/scratch/8b668d397669/qa-wildlife-20261223/runtime-20261222-170530/Wild275Synthetic",
+    "seed": 12001,
+    "pos": [
+      23,
+      99,
+      3076
+    ],
+    "loc": "riftstrata:ancient/tomb",
+    "tag": {
+      "LootTable": "riftstrata:chests/ancient/tomb",
+      "keepPacked": 0,
+      "x": 23,
+      "y": 99,
+      "z": 3076,
+      "id": "minecraft:barrel",
+      "LootTableSeed": 1420576918118739619
+    },
+    "level_sha": "cd350f0a7865dd9561c0f08909dd4d0bc66ad6bb5025014578882a1d1da306d5",
+    "files": 64
+  },
+  {
+    "save": "/workspace/scratch/8b668d397669/qa-wildlife-20261223/runtime-20261222-183627/Wild275Synthetic",
+    "seed": 12001,
+    "pos": [
+      23,
+      99,
+      3076
+    ],
+    "loc": "riftstrata:ancient/tomb",
+    "tag": {
+      "LootTable": "riftstrata:chests/ancient/tomb",
+      "keepPacked": 0,
+      "x": 23,
+      "y": 99,
+      "z": 3076,
+      "id": "minecraft:barrel",
+      "LootTableSeed": 1420576918118739619
+    },
+    "level_sha": "2a66de3f3bec9497d94ef8412aa88864970a01ff202fb8f9a1671ce04f462a57",
+    "files": 93
+  },
+  {
+    "save": "/workspace/scratch/8b668d397669/qa-wildlife-20261223/runtime-20261222-155139/Wild275Synthetic",
+    "seed": 12001,
+    "pos": [
+      23,
+      99,
+      3076
+    ],
+    "loc": "riftstrata:ancient/tomb",
+    "tag": {
+      "LootTable": "riftstrata:chests/ancient/tomb",
+      "keepPacked": 0,
+      "x": 23,
+      "y": 99,
+      "z": 3076,
+      "id": "minecraft:barrel",
+      "LootTableSeed": 1420576918118739619
+    },
+    "level_sha": "5c2c5ba6b0611fee89dccf5616348ec96db1805ff07425d12c7965328e1d96a8",
+    "files": 56
+  },
+  {
+    "save": "/workspace/scratch/8b668d397669/qa-wildlife-20261223/runtime-20261222-172845/Wild275Synthetic",
+    "seed": 12001,
+    "pos": [
+      23,
+      99,
+      3076
+    ],
+    "loc": "riftstrata:ancient/tomb",
+    "tag": {
+      "LootTable": "riftstrata:chests/ancient/tomb",
+      "keepPacked": 0,
+      "x": 23,
+      "y": 99,
+      "z": 3076,
+      "id": "minecraft:barrel",
+      "LootTableSeed": 1420576918118739619
+    },
+    "level_sha": "01d7ea14889af1fc1fcba281bbff3525dc469c5aa5674d74593fbc13598e9a32",
+    "files": 70
+  },
+  {
+    "save": "/workspace/scratch/8b668d397669/qa-wildlife-20261223/runtime-20261222-185719/Wild275Synthetic",
+    "seed": 12001,
+    "pos": [
+      23,
+      99,
+      3076
+    ],
+    "loc": "riftstrata:ancient/tomb",
+    "tag": {
+      "LootTable": "riftstrata:chests/ancient/tomb",
+      "keepPacked": 0,
+      "x": 23,
+      "y": 99,
+      "z": 3076,
+      "id": "minecraft:barrel",
+      "LootTableSeed": 1420576918118739619
+    },
+    "level_sha": "3ee8ef22081c1311e68c117de1c46d3e9e6529f1e16fa5b1a6e055b7ac790d5c",
+    "files": 85
+  },
+  {
+    "save": "/workspace/scratch/8b668d397669/qa-wildlife-20261223/runtime-20261222-172517/Wild275Synthetic",
+    "seed": 12001,
+    "pos": [
+      23,
+      99,
+      3076
+    ],
+    "loc": "riftstrata:ancient/tomb",
+    "tag": {
+      "LootTable": "riftstrata:chests/ancient/tomb",
+      "keepPacked": 0,
+      "x": 23,
+      "y": 99,
+      "z": 3076,
+      "id": "minecraft:barrel",
+      "LootTableSeed": 1420576918118739619
+    },
+    "level_sha": "ce683444ff1a7a7d2efc2563b3fdfd53f915043f31bc5820e7d71f7e81257d1e",
+    "files": 71
+  },
+  {
+    "save": "/workspace/scratch/8b668d397669/qa-wildlife-20261223/runtime-20261222-181826/Wild275Synthetic",
+    "seed": 12001,
+    "pos": [
+      23,
+      99,
+      3076
+    ],
+    "loc": "riftstrata:ancient/tomb",
+    "tag": {
+      "LootTable": "riftstrata:chests/ancient/tomb",
+      "keepPacked": 0,
+      "x": 23,
+      "y": 99,
+      "z": 3076,
+      "id": "minecraft:barrel",
+      "LootTableSeed": 1420576918118739619
+    },
+    "level_sha": "5283941a61d9e25b7f329f2612828593501d736ff361ffa388ab11ba24ccbf87",
+    "files": 83
+  },
+  {
+    "save": "/workspace/scratch/8b668d397669/qa-wildlife-20261223/runtime-20261222-173412/Wild275Synthetic",
+    "seed": 12001,
+    "pos": [
+      23,
+      99,
+      3076
+    ],
+    "loc": "riftstrata:ancient/tomb",
+    "tag": {
+      "LootTable": "riftstrata:chests/ancient/tomb",
+      "keepPacked": 0,
+      "x": 23,
+      "y": 99,
+      "z": 3076,
+      "id": "minecraft:barrel",
+      "LootTableSeed": 1420576918118739619
+    },
+    "level_sha": "841800f5f8b5b48d4d966d6f709efeb6c27e6556765d440bb0e4f6c588165abf",
+    "files": 71
+  },
+  {
+    "save": "/workspace/scratch/8b668d397669/qa-wildlife-20261223/runtime-20261222-172209/Wild275Synthetic",
+    "seed": 12001,
+    "pos": [
+      23,
+      99,
+      3076
+    ],
+    "loc": "riftstrata:ancient/tomb",
+    "tag": {
+      "LootTable": "riftstrata:chests/ancient/tomb",
+      "keepPacked": 0,
+      "x": 23,
+      "y": 99,
+      "z": 3076,
+      "id": "minecraft:barrel",
+      "LootTableSeed": 1420576918118739619
+    },
+    "level_sha": "ec56ae3272012324c0387bb04e6238373aabb2257d21eac65a950159487046bc",
+    "files": 64
+  }
+]

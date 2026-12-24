@@ -1,0 +1,35 @@
+{
+  "mode": "old-open",
+  "package": "942303e69643d272caf5f0667fbbdb1dad8b196c2d99eb54852bb4183efe8715",
+  "base": "942303e69643d272caf5f0667fbbdb1dad8b196c2d99eb54852bb4183efe8715",
+  "byte_changes": [],
+  "observer": "a3818d1ffcfca6591d2d305e008e9d7875b04c3e06d2fa533a9025413a2aaf0f",
+  "source_manifest": "a263fe650c9b21c77de38d132a738b04f0e15bf0612deb0e45fe1960d0b54612",
+  "source": "/workspace/scratch/8b668d397669/close-crafts/brush/run-brush-12001/CloseBrushSynthetic",
+  "source_unchanged": true,
+  "original_unchanged": true,
+  "startup": [
+    3680964,
+    3682032
+  ],
+  "raw": "00e996e56625fe352909524c16f650989219cee454c02ec0930c6bf5e334eb8e",
+  "proof": [
+    "NATIVE_TOMB19 START old-open natural barrel=BlockPos{x=23, y=99, z=3076} one controlled initial stand BlockPos{x=22, y=99, z=3076}",
+    "NATIVE_TOMB19 REAL_NATURAL root=[0, 191] pos=BlockPos{x=23, y=99, z=3076} seed=1420576918118739619",
+    "NATIVE_TOMB19 OPEN_NATIVE pos=BlockPos{x=23, y=99, z=3076} actualBook=false acquired={Count:1b,id:\"minecraft:book\"} supportSeedTable=true",
+    "NATIVE_TOMB19 OLD_OPEN_PASS retained_sha=2b33bee677d5f4777d63040aa9314c2ae613f06c8f5b7838f764098e4bcaab6f originalPickup={Count:1b,id:\"minecraft:book\"}",
+    "NATIVE_TOMB19 STOP_NOW"
+  ],
+  "dimensions": [
+    "minecraft:overworld",
+    "minecraft:the_end",
+    "minecraft:the_nether",
+    "riftstrata:far_rift"
+  ],
+  "four_dimensions": true,
+  "exit": 0,
+  "eof": true,
+  "no_forceload": true,
+  "passed": true,
+  "old_items_sha": "2b33bee677d5f4777d63040aa9314c2ae613f06c8f5b7838f764098e4bcaab6f"
+}

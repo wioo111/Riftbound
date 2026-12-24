@@ -1,0 +1,37 @@
+{
+  "class_sha256": "e4325607b09df30b9a8eb40d1519b4d9fef452471f32aee11060f4519850d3f0",
+  "method": "(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/item/enchantment/Enchantment;Lnet/minecraft/util/RandomSource;)Lnet/minecraft/world/item/ItemStack;",
+  "book_then_enchanted_book_then_add": [
+    "net/minecraft/world/item/Items.BOOK:Lnet/minecraft/world/item/Item;",
+    "net/minecraft/world/item/ItemStack.is:(Lnet/minecraft/world/item/Item;)Z",
+    "net/minecraft/world/item/ItemStack",
+    "net/minecraft/world/item/Items.ENCHANTED_BOOK:Lnet/minecraft/world/item/Item;",
+    "net/minecraft/world/item/ItemStack.<init>:(Lnet/minecraft/world/level/ItemLike;)V",
+    "net/minecraft/world/item/enchantment/EnchantmentInstance",
+    "net/minecraft/world/item/enchantment/EnchantmentInstance.<init>:(Lnet/minecraft/world/item/enchantment/Enchantment;I)V",
+    "net/minecraft/world/item/EnchantedBookItem.addEnchantment:(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/item/enchantment/EnchantmentInstance;)V"
+  ],
+  "branches": [
+    [
+      20,
+      "0x99",
+      50
+    ],
+    [
+      47,
+      "0xa7",
+      56
+    ]
+  ],
+  "serializer_enchantments_key": true,
+  "vanilla_example": {
+    "type": "minecraft:item",
+    "functions": [
+      {
+        "function": "minecraft:enchant_randomly"
+      }
+    ],
+    "name": "minecraft:book",
+    "weight": 20
+  }
+}
