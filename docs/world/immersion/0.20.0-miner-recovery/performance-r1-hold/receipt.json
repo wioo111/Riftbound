@@ -1,0 +1,17 @@
+{
+  "production_sha": "d40db99aac15ea9b872ab80454bd47aabe22e07c0c79d9e4b42c18a3b9742294",
+  "observer_sha": "dbb525e82ed4567ac5c24ee8670002556679daa58e26a2f7a58e9b5aa84e27e4",
+  "arm": "base",
+  "result": "STEALTH254_HOLD arm=base checks=0 nearestLast=0.0 nearestHidden=0.0",
+  "exit": 0,
+  "dimensions": [
+    "minecraft:overworld",
+    "minecraft:the_end",
+    "minecraft:the_nether",
+    "riftstrata:far_rift"
+  ],
+  "no_force": true,
+  "donor_unchanged": true,
+  "log_sha": "8cea86ae85effd9fb1dbd7e4a0f330dda515ec790a60dd62e55fcf5f7ef6bb91",
+  "scope": "Controlled native performance A/B, not natural encounter statistics."
+}
