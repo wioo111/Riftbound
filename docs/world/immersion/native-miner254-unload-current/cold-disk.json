@@ -1,0 +1,43 @@
+{
+  "chunk": [
+    0,
+    0
+  ],
+  "id": "riftstrata:silent_miner",
+  "uuid": "2043788f-b1af-444d-bf22-c6a037919d02",
+  "pos": [
+    0.6090266640930084,
+    100.0,
+    0.6090266640930084
+  ],
+  "health": 18.0,
+  "tag_keys": [
+    "AbsorptionAmount",
+    "Air",
+    "ArmorDropChances",
+    "ArmorItems",
+    "Attributes",
+    "Brain",
+    "CanPickUpLoot",
+    "CanUpdate",
+    "DeathTime",
+    "FallDistance",
+    "FallFlying",
+    "Fire",
+    "HandDropChances",
+    "HandItems",
+    "Health",
+    "HurtByTimestamp",
+    "HurtTime",
+    "Invulnerable",
+    "LeftHanded",
+    "Motion",
+    "OnGround",
+    "PersistenceRequired",
+    "PortalCooldown",
+    "Pos",
+    "Rotation",
+    "UUID",
+    "id"
+  ]
+}

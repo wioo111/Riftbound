@@ -1,0 +1,27 @@
+{
+  "arm": "cold",
+  "production_sha": "54805db600e592e626e5ea0e66023682d00a904b96d5c282c793027896eb16bf",
+  "observer_sha": "0c08c1bf140947649d170381fb02d1d4a4290933d83168aeb9c65907e129f8e8",
+  "raw_sha": "6e57f8fbc579a2c4924c92a42364f735e0b4446cc776cb17bb6e66d2310822e2",
+  "exit": 0,
+  "dimensions": [
+    "minecraft:overworld",
+    "minecraft:the_end",
+    "minecraft:the_nether",
+    "riftstrata:far_rift"
+  ],
+  "stop": [
+    "observer-terminal"
+  ],
+  "donor_unchanged": true,
+  "zero_force": true,
+  "clean": true,
+  "events": [
+    "STEALTH254_ASSERT 1 sealed private donor clone only",
+    "STEALTH254_ASSERT 2 actual same persisted miner loaded",
+    "STEALTH254_ASSERT 3 cold investigation resets without stale location or combat target",
+    "MINER_UNLOAD_COLD_ID uuid=2043788f-b1af-444d-bf22-c6a037919d02 pos=(0.5520224772100097, 100.0, 0.5804267530659063) phase=IDLE cue=null target=null",
+    "STEALTH254_ASSERT 4 same native miner recovered stable real mining",
+    "MINER_UNLOAD_COLD_PASS uuid=2043788f-b1af-444d-bf22-c6a037919d02 actualWall=Optional[BlockPos{x=-1, y=101, z=0}] ticks=16 stable=16 oldCue=null target=null zeroTickets=true"
+  ]
+}

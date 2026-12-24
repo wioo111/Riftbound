@@ -1,0 +1,28 @@
+{
+  "arm": "warm",
+  "production_sha": "54805db600e592e626e5ea0e66023682d00a904b96d5c282c793027896eb16bf",
+  "observer_sha": "0c08c1bf140947649d170381fb02d1d4a4290933d83168aeb9c65907e129f8e8",
+  "raw_sha": "e06ba85b71d531e27e6b1c206036c2684a6ad9c1185d72d3da86d014394679b6",
+  "exit": 0,
+  "dimensions": [
+    "minecraft:overworld",
+    "minecraft:the_end",
+    "minecraft:the_nether",
+    "riftstrata:far_rift"
+  ],
+  "stop": [
+    "observer-terminal"
+  ],
+  "donor_unchanged": true,
+  "zero_force": true,
+  "clean": true,
+  "events": [
+    "STEALTH254_ASSERT 1 sealed private donor clone only",
+    "STEALTH254_ASSERT 2 native miner inserted in fixture",
+    "STEALTH254_ASSERT 3 actual working wall and stored old anchor before real projectile",
+    "STEALTH254_ASSERT 4 actual snowball consumed",
+    "STEALTH254_ASSERT 5 actual snowball landed stone face, position only",
+    "MINER_UNLOAD_WARM_ACTIVE uuid=2043788f-b1af-444d-bf22-c6a037919d02 pos=(0.5, 100.0, 0.5520224772100097) phase=APPROACH cue=(7.5, 101.5, 0.5) activeNativeNav=true target=null",
+    "MINER_UNLOAD_WARM_STOP uuid=2043788f-b1af-444d-bf22-c6a037919d02 actualActive=true phase=APPROACH cue=IMPACT noDiscard=true"
+  ]
+}
