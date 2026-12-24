@@ -49,6 +49,29 @@ public final class CrimsonHunter extends Monster implements GeoEntity {
     private int nextPounce, nextPreyPounce;
     private long nextPrey, preyUntil;
     private UUID activePrey;
+    // One episode across repeated pounce/recovery and target changes; intentionally transient.
+    private Vec3 playerChaseOrigin;
+    private long playerChaseUntil, playerRestUntil;
+    private static final int PLAYER_PURSUIT_TICKS=240, PLAYER_REST_TICKS=80;
+    private static final double PLAYER_PURSUIT_RADIUS_SQR=144;
+    private boolean playerBudgetSpent(){
+        return playerChaseOrigin!=null && (level().getGameTime()>=playerChaseUntil
+                || position().subtract(playerChaseOrigin).horizontalDistanceSqr()>=PLAYER_PURSUIT_RADIUS_SQR);
+    }
+    private boolean playerReady(){return level().getGameTime()>=playerRestUntil && !playerBudgetSpent();}
+    private void endPlayerEpisode(){
+        playerChaseOrigin=null;playerChaseUntil=0;
+        playerRestUntil=level().getGameTime()+PLAYER_REST_TICKS;
+        // Never cancel a separately admitted zombie pursuit.
+        if(getTarget() instanceof Player){setTarget(null);getNavigation().stop();}
+    }
+    @Override protected void customServerAiStep(){
+        super.customServerAiStep();
+        // GoalSelector continuation can retain a target despite a changed acquisition
+        // predicate. Expiry must also be honored when Hunt is between runs or preempted.
+        if(playerBudgetSpent())endPlayerEpisode();
+        else if(level().getGameTime()<playerRestUntil && getTarget() instanceof Player){setTarget(null);getNavigation().stop();}
+    }
     public record CarrionClue(CrimsonHunter hunter,ItemEntity item,boolean waitForHunter){}
     UUID currentPrey(){return activePrey;}
     public int textureVariant(){return Math.floorMod(getUUID().hashCode(),3);}
@@ -131,13 +154,16 @@ public final class CrimsonHunter extends Monster implements GeoEntity {
         goalSelector.addGoal(2,new Hunt());
         goalSelector.addGoal(7,new WaterAvoidingRandomStrollGoal(this,.72));
         goalSelector.addGoal(8,new RandomLookAroundGoal(this));
-        targetSelector.addGoal(1,new NearestAttackableTargetGoal<>(this,Player.class,true));
+        targetSelector.addGoal(1,new NearestAttackableTargetGoal<Player>(this,Player.class,10,true,false,
+            target->playerReady()) {
+                @Override public boolean canContinueToUse(){return playerReady()&&super.canContinueToUse();}
+            });
         targetSelector.addGoal(3,new NearestAttackableTargetGoal<>(this,Zombie.class,36,true,false,
             target->level().getGameTime()>=nextPrey&&ordinaryPrey(target)));
     }
 
     private boolean visible(LivingEntity target) {
-        return target!=null && target.isAlive() && (target instanceof Player p
+        return target!=null && target.level()==level() && target.isAlive() && (target instanceof Player p
             ?!p.isCreative()&&!p.isSpectator():ordinaryPrey(target))
             && distanceToSqr(target)<=100 && hasLineOfSight(target);
     }
@@ -196,7 +222,7 @@ public final class CrimsonHunter extends Monster implements GeoEntity {
         private int left, routeDelay;
         private boolean hit, preyHunt;
         Hunt() {setFlags(EnumSet.of(Flag.MOVE,Flag.LOOK));}
-        @Override public boolean canUse() {return !isInWater() && visible(getTarget()) && (getTarget() instanceof Player || activePrey!=null || level().getGameTime()>=nextPrey);}
+        @Override public boolean canUse() {return !isInWater() && visible(getTarget()) && (getTarget() instanceof Player ? playerReady() : activePrey!=null || level().getGameTime()>=nextPrey);}
         @Override public boolean requiresUpdateEveryTick() {return true;}
         @Override public void start() {
             victim=getTarget();
@@ -208,6 +234,9 @@ public final class CrimsonHunter extends Monster implements GeoEntity {
                 }
             }else if(activePrey!=null){
                 activePrey=null;nextPrey=level().getGameTime()+220;
+            }
+            if(victim instanceof Player && playerChaseOrigin==null){
+                playerChaseOrigin=position();playerChaseUntil=level().getGameTime()+PLAYER_PURSUIT_TICKS;
             }
             entityData.set(PHASE,STALK);
             routeDelay=0;
@@ -248,6 +277,12 @@ public final class CrimsonHunter extends Monster implements GeoEntity {
 
         @Override public void tick() {
             int phase=entityData.get(PHASE);
+            if(!preyHunt && playerBudgetSpent()){
+                endPlayerEpisode();
+                // Keep the original missed-strike counter window, never deal a late hit.
+                if(phase==WARNING||phase==POUNCE){victim=null;retreat();return;}
+                if(phase!=RETREAT){stop();return;}
+            }
             if (phase==RETREAT) {
                 if (left>RETREAT_TICKS-5 && !safeStep(exit)) left=Math.min(left,RETREAT_TICKS-5);
                 --left;
