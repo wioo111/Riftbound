@@ -1,0 +1,12 @@
+{
+  "runtime": "/tmp/rift-nook68/runtime-20261223-225850",
+  "exit": 0,
+  "rawSHA": "d0cd06db5a8309d1db2e402d238a59e823421501bd527c0aea7a8eafa5aef5be",
+  "productionSHA": "aa6027f02ded6747c8abbca3eb2629328d28776936425d07690ba65c8c299542",
+  "fixtureSHA": "245fdeb176c29a67a3feddd866ba94d350f849303cdf29efe987adbdde05a661",
+  "originalMotherTree": [
+    43,
+    "c8a2a93b86585314926078eed938e18c3ad96467da199fc2192855f1a70fa169"
+  ],
+  "originalMotherUnchanged": true
+}

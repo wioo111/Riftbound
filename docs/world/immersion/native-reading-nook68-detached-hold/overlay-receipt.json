@@ -1,0 +1,13 @@
+{
+  "base": "54805db600e592e626e5ea0e66023682d00a904b96d5c282c793027896eb16bf",
+  "overlay": "aa6027f02ded6747c8abbca3eb2629328d28776936425d07690ba65c8c299542",
+  "added": [
+    "data/riftstrata/structures/ancient/library_reading_nook.nbt"
+  ],
+  "changed": [
+    "data/riftstrata/worldgen/template_pool/ancient/city.json"
+  ],
+  "old_members_identical": 2524,
+  "members": 2526,
+  "private_not_ship": true
+}

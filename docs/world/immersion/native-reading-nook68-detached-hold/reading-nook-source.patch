@@ -1,0 +1,176 @@
+--- a/tools/generate_ancient.py
++++ b/tools/generate_ancient.py
+@@ -362,6 +362,11 @@
+         w.put(5,1,5,"lectern",{"facing":"west","has_book":"true","powered":"false"},
+             {"id":T("minecraft:lectern"),"Book":C(note),"Page":I(0)})
+         w.chest(3,1,5)
++        if name == "library_reading_nook":
++            # Restore the original optional five-cell reading corner. Never
++            # overwrite another authored cell or add/change the archive barrel.
++            from ancient_reading_nook import append_reading_nook
++            append_reading_nook(w, T, I, B, L, C)
+     if role=="tomb":
+         w.box((1,1,3),(3,1,7),"polished_deepslate")
+         for z in (3,5,7):
+@@ -477,7 +482,7 @@
+     legacy.write("waystation") # Stable ID/bytes: old saved Jigsaw children still resolve here.
+     railway(legacy).write("waystation_railway")
+     for n,r,north in (("rail_station","rail",False),("mechanical_forge","forge",False),("cells","jail",False),
+-        ("library","library",True),("tomb","tomb",True),("lower_court","court",True)):
++        ("library","library",True),("library_reading_nook","library",True),("tomb","tomb",True),("lower_court","court",True)):
+         wing(n,r,north)
+     living_railway(legacy).write("waystation_living_railway")
+     for role in ("power", "storage", "quarters"):
+@@ -486,7 +491,14 @@
+         pool(name, [name])
+     pool("start", ["waystation_living_railway"])
+     pool("works",["rail_station","mechanical_forge","cells","facility_warehouse_works"])
+-    pool("city",["library","tomb","lower_court_cache"])
++    # Retain the reviewed 1:1:1 family distribution while adding the
++    # archived reading nook as one third of the library family's candidates.
++    city_weights = (("library",2),("tomb",3),("lower_court_cache",3),("library_reading_nook",1))
++    j("worldgen/template_pool/ancient/city.json",
++       {"name":"riftstrata:ancient/city","fallback":"minecraft:empty",
++        "elements":[{"weight":weight,"element":{"element_type":"minecraft:single_pool_element",
++         "location":"riftstrata:ancient/"+name,"processors":"minecraft:empty","projection":"rigid"}}
++         for name,weight in city_weights]})
+     j("tags/worldgen/biome/has_structure/ancient_waystation.json",{"replace":False,
+         "values":["minecraft:windswept_hills","minecraft:windswept_gravelly_hills",
+                   "minecraft:meadow","minecraft:grove","minecraft:stony_peaks","minecraft:jagged_peaks"]})
+--- a/tools/check_ancient.py
++++ b/tools/check_ancient.py
+@@ -121,7 +121,7 @@
+         active_templates={
+             "start":{"waystation_living_railway"},
+             "works":{"rail_station","mechanical_forge","cells","facility_warehouse_works"},
+-            "city":{"library","tomb","lower_court_cache"},
++            "city":{"library","tomb","lower_court_cache","library_reading_nook"},
+         }[name]
+         assert len(actual_locations)==len(active_templates)
+         assert set(actual_locations)=={"riftstrata:ancient/"+label for label in active_templates}
+@@ -139,7 +139,7 @@
+             for b in blocks.values():
+                 if "LootTable" in b[2]:all_tables.add(b[2]["LootTable"])
+             generated[label]=blocks
+-    assert len(generated)==8
++    assert len(generated)==9
+     for t in all_tables:
+         assert t.startswith("riftstrata:chests/ancient/") or t=="riftstrata:archaeology/ancient", t
+         loot=js("loot_tables/"+t.split(":")[1])
+--- /dev/null
++++ b/tools/ancient_reading_nook.py
+@@ -0,0 +1,25 @@
++"""Original waystation city wing: an optional rear desk behind existing shelves."""
++import json
++
++RID = "library_reading_nook"
++DESK = (6,1,9)
++SHELVES = {(6,1,7),(6,2,7),(6,1,8),(6,2,8)}
++PAGES = (
++    "归路 1｜轻走\n沿白黄羊毛走，远离裸石旁的幽匿感测体。\n\nReturn 1: follow the wool to muffle footsteps.",
++    "归路 2｜找井\n不必修铁门。循铜饰和嵌灯绕回羊毛井梯。\n\nReturn 2: follow copper and lamps back to the ladder. The iron door is optional.",
++)
++WEIGHTS = (("library",2),("tomb",3),("lower_court_cache",3),(RID,1))
++
++def append_reading_nook(w, T, I, B, L, C):
++    def add(p, name, props=None, nbt=None):
++        if w.blocks.get(p) != ("air",(),None):
++            raise ValueError(f"Reading nook would replace an authored non-air block at {p}")
++        w.put(*p,name,props,nbt)
++    for p in sorted(SHELVES):add(p,"bookshelf")
++    book={"id":T("minecraft:written_book"),"Count":B(1),"tag":C({
++        "title":T("返程笔记 / Return Notes"),
++        "author":T("The Waystation Archive"),
++        "generation":I(0),"resolved":B(1),
++        "pages":L(8,[json.dumps({"text":text},ensure_ascii=False,separators=(",",":")) for text in PAGES]),
++    })}
++    add(DESK,"lectern",{"facing":"west","has_book":"true","powered":"false"}, {"id":T("minecraft:lectern"),"Book":C(book),"Page":I(0)})
+--- /dev/null
++++ b/tools/check_ancient_reading_nook.py
+@@ -0,0 +1,86 @@
++"""Offline checks for the optional original-waystation library wing."""
++from pathlib import Path
++from tempfile import TemporaryDirectory
++import json
++import generate_ancient as generator
++from ancient_reading_nook import DESK, PAGES, RID, SHELVES, WEIGHTS
++from check_ancient import unpack
++
++root=generator.ROOT
++def read(name):
++    file=root/f"structures/ancient/{name}.nbt"
++    data=unpack(file.read_bytes())
++    assert data["size"]==[9,7,11] and not data["entities"]
++    result={tuple(p["pos"]):(data["palette"][p["state"]],p.get("nbt")) for p in data["blocks"]}
++    assert len(result)==9*7*11
++    return result
++stock=read("library")
++nook=read(RID)
++assert nook.keys()==stock.keys()
++delta={p for p in stock if nook[p]!=stock[p]}
++assert delta==SHELVES|{DESK}
++assert all(stock[p]==({"Name":"minecraft:air"},None) for p in delta)
++assert all(nook[p]==({"Name":"minecraft:bookshelf"},None) for p in SHELVES)
++# The sealed floor, roof, four walls and original only-facing connector are untouched.
++boundary={p for p in stock if any(q in (0,m-1) for q,m in zip(p,(9,7,11)))}
++assert not boundary&delta
++entry=(4,1,0)
++assert stock[entry]==nook[entry] and nook[entry][1]["final_state"]=="minecraft:air"
++assert nook[3,1,5]==stock[3,1,5] and stock[3,1,5][1]["LootTable"]=="riftstrata:chests/ancient/archive"
++assert nook[5,1,5]==stock[5,1,5] and nook[5,1,5][0]["Name"]=="minecraft:lectern"
++assert {p for p,v in nook.items() if v[1] and "LootTable" in v[1]}=={(3,1,5)}
++state,nbt=nook[DESK]
++assert state=={"Name":"minecraft:lectern","Properties":{"facing":"west","has_book":"true","powered":"false"}}
++assert nbt["id"]=="minecraft:lectern" and nbt["Page"]==0
++assert nbt["Book"]["id"]=="minecraft:written_book" and nbt["Book"]["Count"]==1
++assert [json.loads(s)["text"] for s in nbt["Book"]["tag"]["pages"]]==list(PAGES)
++assert len(nbt["Book"]["tag"]["title"])<=32 and nbt["Book"]["tag"]["resolved"]==1
++
++def rotate(p,r):
++    x,y,z=p;a,b=((x,z),(-z,x),(-x,-z),(z,-x))[r];return a,y,b
++def paths(r):
++    cells={rotate(p,r):v for p,v in nook.items()}
++    def is_air(v):
++        return bool(v and (v[0]["Name"]=="minecraft:air" or v[1] and v[1].get("final_state")=="minecraft:air"))
++    def stand(p):
++        x,y,z=p
++        f=cells.get((x,y-1,z))
++        return bool(f and f[0]["Name"] in {"minecraft:deepslate_bricks","minecraft:cut_copper"}
++                    and is_air(cells.get(p)) and is_air(cells.get((x,y+1,z))))
++    def real(seq):
++        pp=[rotate(p,r) for p in seq]
++        assert all(stand(p) for p in pp)
++        assert all(sum(abs(x-y) for x,y in zip(a,b))==1 for a,b in zip(pp,pp[1:]))
++        return pp
++    old_center=[(4,1,z) for z in range(10)]
++    c1=real(old_center[:5]+[(3,1,4)])
++    c2=real(old_center[:6]) # old lectern can still be read from x4 facing east.
++    c3=real(old_center[:7]+[(5,1,6),(5,1,7),(5,1,8),(5,1,9)])
++    c4=real(old_center+[(5,1,9)])
++    assert len(c1)==len(c2)==6 and len(c3)==len(c4)==11
++    assert sum(abs(a-b) for a,b in zip(c3[-1],rotate(DESK,r)))==1
++    assert set(c3[7:-1]).isdisjoint(c4[7:-1])
++    assert real(list(reversed(old_center[:7]+[(5,1,6),(5,1,7),(5,1,8),(5,1,9)])))==list(reversed(c3))
++    assert real(list(reversed(old_center+[(5,1,9)])))==list(reversed(c4))
++for i in range(4):paths(i)
++
++city=root/"worldgen/template_pool/ancient/city.json"
++p=json.loads(city.read_text())
++assert [(e["element"]["location"].split("/")[-1],e["weight"]) for e in p["elements"]]==list(WEIGHTS)
++assert all(e["element"]["processors"]=="minecraft:empty" and e["element"]["projection"]=="rigid" for e in p["elements"])
++with TemporaryDirectory() as tmp:
++    try:
++        generator.ROOT=Path(tmp)
++        generator._pending={}
++        try:
++            generator.generate()
++            selected={k:v for k,v in generator._pending.items() if k in (str(city.relative_to(root)), f"structures/ancient/{RID}.nbt")}
++        finally:
++            generator._pending=None
++        for k,v in selected.items():generator.write(k,v)
++        files={p.relative_to(generator.ROOT) for p in generator.ROOT.rglob("*") if p.is_file()}
++        assert files=={city.relative_to(root),Path(f"structures/ancient/{RID}.nbt")}
++        assert all((generator.ROOT/f).read_bytes()==(root/f).read_bytes() for f in files)
++    finally:
++        generator.ROOT=root
++print("PASS: five formerly-air cells changed; original connector, closed shell, archive loot and desk intact; two 10-move reading routes plus old aisle under all four rotations; deterministic NBT and local pool.")
