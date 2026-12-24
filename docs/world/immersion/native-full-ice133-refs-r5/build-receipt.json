@@ -1,0 +1,29 @@
+{
+  "base": "54805db600e592e626e5ea0e66023682d00a904b96d5c282c793027896eb16bf",
+  "mapped": "c83ab02b75f5b4dd8b4d0653873995f99718e18db39301e32d5e63ee8be837ba",
+  "candidate": "e37c0f91923d1aaccb478e67459a89566deac37a0038791c61110fbfdac22470",
+  "source_patch": "776e8ad767e9ebcddaba1c0969ac41517b875801dfa02a448c00edbeb7ffc93c",
+  "observer": "b8806055b212af7fa4806139a9f0fcb2312f538876c1dbabd45ccc84760953f1",
+  "observer_source": "074c0269d4c4841eea60dcf7b29d848deb00de72fe32cce4dd29507935520a16",
+  "changed": [
+    "assets/riftstrata/lang/en_us.json",
+    "assets/riftstrata/lang/zh_cn.json",
+    "dev/riftstrata/Riftstrata.class",
+    "dev/riftstrata/world/wayfinding/WayfindingTargets$Journey.class",
+    "dev/riftstrata/world/wayfinding/WayfindingTargets.class"
+  ],
+  "added": [
+    "data/riftstrata/structures/ancient/expansion_ice_temple_0.nbt",
+    "data/riftstrata/structures/ancient/expansion_ice_temple_1.nbt",
+    "data/riftstrata/tags/worldgen/biome/has_structure/full_ice_temple.json",
+    "data/riftstrata/worldgen/processor_list/full_ice_seam_guard.json",
+    "data/riftstrata/worldgen/structure/expansion_ice_temple.json",
+    "data/riftstrata/worldgen/structure_set/full_ice_temple.json",
+    "data/riftstrata/worldgen/template_pool/ancient/expansion_ice_temple_0.json",
+    "data/riftstrata/worldgen/template_pool/ancient/expansion_ice_temple_1.json",
+    "dev/riftstrata/world/dungeon/FullIceSeamGuard.class",
+    "dev/riftstrata/world/dungeon/FullIceTempleStructure.class"
+  ],
+  "original_count": 2525,
+  "candidate_count": 2535
+}

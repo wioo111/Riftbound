@@ -1,0 +1,13 @@
+modLoader="javafml"
+loaderVersion="[47,48)"
+license="Private QA only"
+[[mods]]
+modId="full133qa"
+version="1.0"
+displayName="Private #133 detached worldgen observer"
+[[dependencies.full133qa]]
+modId="riftstrata"
+mandatory=true
+versionRange="[0,)"
+ordering="AFTER"
+side="BOTH"
