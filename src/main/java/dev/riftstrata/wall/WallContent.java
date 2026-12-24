@@ -17,6 +17,13 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MobCategory;
+import net.minecraft.world.entity.monster.MagmaCube;
+import net.minecraftforge.event.entity.EntityJoinLevelEvent;
+import net.minecraftforge.event.entity.EntityTravelToDimensionEvent;
+import net.minecraftforge.event.entity.living.LivingChangeTargetEvent;
+import net.minecraftforge.event.entity.living.LivingDropsEvent;
+import net.minecraftforge.event.entity.living.LivingExperienceDropEvent;
+import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
@@ -49,7 +56,38 @@ public final class WallContent {
         return CUES.register(id,()->SoundEvent.createVariableRangeEvent(new ResourceLocation(Riftstrata.ID,id)));
     }
     private static final EncounterScheduler SCHEDULER=new EncounterScheduler("wall_of_flesh",new Rules(),2400);
+    static final String ASSIST_PARENT="riftstrata:wall_assist_parent", ASSIST_PLAYER="riftstrata:wall_assist_player";
     private WallContent(){}
+    static boolean ownsEncounter(ServerLevel level,UUID id){ return SCHEDULER.owns(level,id); }
+    static boolean isAssist(Entity e){
+        return e instanceof MagmaCube cube&&e.getType()==EntityType.MAGMA_CUBE&&cube.getSize()==1
+                &&e.getPersistentData().hasUUID(ASSIST_PARENT)&&e.getPersistentData().hasUUID(ASSIST_PLAYER);
+    }
+    static void markAssist(MagmaCube cube,UUID parent,UUID player){
+        var tag=cube.getPersistentData();tag.putUUID(ASSIST_PARENT,parent);tag.putUUID(ASSIST_PLAYER,player);
+    }
+    // Ephemeral helper never survives disk admission, even if its parent chunk is still absent.
+    @SubscribeEvent(priority=EventPriority.HIGHEST)
+    public static void assistJoin(EntityJoinLevelEvent e){
+        if(e.getLevel() instanceof ServerLevel && e.loadedFromDisk()&&isAssist(e.getEntity()))e.setCanceled(true);
+    }
+    @SubscribeEvent(priority=EventPriority.LOWEST)
+    public static void assistTarget(LivingChangeTargetEvent e){
+        if(e.getEntity().level() instanceof ServerLevel&&isAssist(e.getEntity())&&e.getNewTarget()!=null
+                &&!e.getNewTarget().getUUID().equals(e.getEntity().getPersistentData().getUUID(ASSIST_PLAYER)))e.setNewTarget(null);
+    }
+    @SubscribeEvent(priority=EventPriority.HIGHEST)
+    public static void assistTravel(EntityTravelToDimensionEvent e){
+        if(e.getEntity().level() instanceof ServerLevel&&isAssist(e.getEntity()))e.setCanceled(true);
+    }
+    @SubscribeEvent(priority=EventPriority.HIGHEST)
+    public static void assistDrops(LivingDropsEvent e){
+        if(e.getEntity().level() instanceof ServerLevel&&isAssist(e.getEntity()))e.setCanceled(true);
+    }
+    @SubscribeEvent(priority=EventPriority.LOWEST)
+    public static void assistExperience(LivingExperienceDropEvent e){
+        if(e.getEntity().level() instanceof ServerLevel&&isAssist(e.getEntity()))e.setDroppedExperience(0);
+    }
     public static void register(IEventBus modBus){
         TYPES.register(modBus);
         CUES.register(modBus);
@@ -58,6 +96,7 @@ public final class WallContent {
     private static void attributes(EntityAttributeCreationEvent event){event.put(WALL.get(),WallOfFlesh.attributes().build());}
     @SubscribeEvent public static void end(EntityLeaveLevelEvent e){
         if(e.getLevel() instanceof ServerLevel server && e.getEntity() instanceof WallOfFlesh wall) {
+            wall.clearAssist(server);
             var reason=wall.getRemovalReason();
             if(reason==Entity.RemovalReason.KILLED || reason==Entity.RemovalReason.DISCARDED)
                 SCHEDULER.finish(server,wall.getUUID());
