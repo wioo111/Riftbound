@@ -1,0 +1,11 @@
+{
+  "scope": "private resource-only candidate, no runtime claim",
+  "A": "c0af90ed5e8beba4fbde558b690deeabe3a688d0b8753b4f4424387be6766271",
+  "B": "641d161d202317b28714167172b90d9c90e938ef89364b12c5769991c87104f2",
+  "A_member": "513e7ced8dd28f1d97ba6c2dfd19d9a2ef00889eda09975833209d851929a32f",
+  "B_member": "3e32805e093d57dfa04791f417283bd33b6f7ff4acac32db9daf285da962f81a",
+  "members": 2562,
+  "sole_changed_member": "data/riftstrata/forge/biome_modifier/long_night_wendigo.json",
+  "size": 9309182,
+  "path": "/workspace/scratch/8b668d397669/restored-qa/wendigo-forest-coverage-r3-private/B-production.jar"
+}
