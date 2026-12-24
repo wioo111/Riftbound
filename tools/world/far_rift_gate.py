@@ -1,4 +1,4 @@
-"""Original compact surface ring, with ordinary blocks and two visibly missing sockets."""
+"""Original compact surface ring, with an ordinary visible repair example and a missing socket."""
 import gzip
 import json
 import struct
@@ -29,7 +29,7 @@ def listints(v):
     return listfield(3,[struct.pack(">i",i) for i in v])
 
 def blocks():
-    # x=4,z=3 is the anchor. The two missing sockets are (2,3,3)/(6,3,3).
+    # x=4,z=3 is the anchor. Left showcases the material, right has the matching gap.
     out={}
     def b(x,y,z,n):
         assert 0<=x<9 and 0<=y<6 and 0<=z<7
@@ -41,7 +41,8 @@ def blocks():
     for x in (2,6):
         b(x,1,3,"chiseled_stone_bricks")
         b(x,2,3,"cut_copper")
-        # No explicit air replacement; sockets are left unfilled.
+        # New structures alone: a genuine one-block gap and an intact exemplar.
+        b(x,3,3,"crying_obsidian" if x==2 else "air")
         b(x,4,3,"chiseled_stone_bricks")
         b(x-1 if x==2 else x+1,1,3,"mossy_cobblestone_wall")
     for x in (3,5):
@@ -51,15 +52,34 @@ def blocks():
     b(4,1,3,"lodestone")
     b(1,1,1,"mossy_stone_bricks")
     b(7,1,5,"stone_bricks")
+    # Accessible supply chest on the same existing stone platform. Explicit
+    # head clearance belongs only to this newly generated structure.
+    b(6,1,5,"chest")
+    b(6,2,5,"air")
     return out
 
 def make():
     bs=blocks(); names=sorted(set(bs.values()))
     p=DATA/"structures/far_rift/ruined_ring.nbt"
     p.parent.mkdir(parents=True,exist_ok=True)
-    palette=[compound(field(8,"Name",strtag(n))) for n in names]
-    entries=[compound(field(9,"pos",listints(pos)),field(3,"state",struct.pack(">i",names.index(n))))
-        for pos,n in sorted(bs.items())]
+    def palette_entry(n):
+        parts=[field(8,"Name",strtag(n))]
+        if n=="minecraft:chest":
+            parts.append(field(10,"Properties",compound(field(8,"facing",strtag("north")),
+                field(8,"type",strtag("single")),field(8,"waterlogged",strtag("false")))))
+        return compound(*parts)
+    def repair_item(slot,item):
+        return compound(field(1,"Slot",struct.pack(">b",slot)),field(8,"id",strtag("minecraft:"+item)),
+                        field(1,"Count",struct.pack(">b",1)))
+    def entry(pos,n):
+        parts=[field(9,"pos",listints(pos)),field(3,"state",struct.pack(">i",names.index(n)))]
+        if pos==(6,1,5):
+            # Fixed native inventory, no loot table, refills, extra items or custom key.
+            parts.append(field(10,"nbt",compound(field(8,"id",strtag("minecraft:chest")),
+                field(9,"Items",listfield(10,[repair_item(0,"crying_obsidian"),repair_item(1,"amethyst_shard")])))))
+        return compound(*parts)
+    palette=[palette_entry(n) for n in names]
+    entries=[entry(pos,n) for pos,n in sorted(bs.items())]
     doc=compound(field(3,"DataVersion",struct.pack(">i",3465)),field(9,"size",listints((9,6,7))),
         field(9,"palette",listfield(10,palette)),field(9,"blocks",listfield(10,entries)),field(9,"entities",listfield(10,[])))
     p.write_bytes(gzip.compress(b"\x0a\x00\x00"+doc,compresslevel=9,mtime=0))
