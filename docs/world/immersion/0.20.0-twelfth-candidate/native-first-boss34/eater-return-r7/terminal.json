@@ -1,0 +1,12 @@
+{
+  "runtime": "/tmp/rift34-eater-return/runtime-20261223-171659",
+  "exit": 0,
+  "rawSHA": "c0b6e923cbaaa964155ef1c9a2a86aaafdc3bb5a212e8cd50fb77403fcdaeefa",
+  "productionSHA": "a5be27b229dfc2b96d84091bcc64a294a541a53badbea817bac18067d6e88eb6",
+  "fixtureSHA": "f87c8b8aa98b7820ab3d26ebb7985acfc43270b2f33ef7abc7039dcb2bd06a32",
+  "originalMotherTree": [
+    42,
+    "2855f9ab5b79681a6a6e671b43afa8eaa32cf40406bcdfabc9a7c62dd0c7b4d1"
+  ],
+  "originalMotherUnchanged": true
+}
