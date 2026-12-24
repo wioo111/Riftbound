@@ -30,7 +30,7 @@ public final class VillageWayfinding {
         route("wild_badlands_settlement", 8, 2, "badlands_cliff");
         route("expansion_mine", 8, 2, "abandoned_rails");
         route("crystal_cavern", 10, 3, "crystal_growth");
-        route("corruption_ravine", 12, 2, "purple_outcrop");
+        route("corruption_ravine", 12, 1, "purple_outcrop");
         route("crimson_nest", 12, 2, "living_stone");
         route("ancient_waystation", 15, 3, "copper_rails");
         route("deep_sea_trench", 15, 3, "blue_buoy");
@@ -140,6 +140,12 @@ public final class VillageWayfinding {
     public static net.minecraft.network.chat.MutableComponent areaLead(ServerLevel level, BlockPos origin, ResourceLocation target) {
         if (!ROUTES.containsKey(target)) return Component.translatable("riftstrata.wayfinding.missing");
         var result = Wayfinding.resolve(level, origin, target);
+        // A known entrance remains useful even if this visit has no chart for sale.
+        if (result.status() == Wayfinding.Status.ENTRANCE && level.dimension().equals(result.dimension())
+            && result.position() != null && level.getWorldBorder().isWithinBounds(result.position())
+            && !level.isOutsideBuildHeight(result.position())
+            && !Wayfinding.isInvalidated(level, target, result.position()))
+            return Component.translatable("riftstrata.wayfinding.entrance", direction(origin, result.position()));
         if (result.status() == Wayfinding.Status.AREA && !"feature_cave_range".equals(result.evidence())
             && level.dimension().equals(result.dimension())
             && result.position() != null && level.getWorldBorder().isWithinBounds(result.position()))

@@ -221,7 +221,7 @@ public final class VillageWaypointTrades {
             return;
         }
         schedule(level, origin, tier);
-        if (tier < 2) { showAreaLead(event,level,origin,false); return; }
+        // The first credible corruption chart is available to a novice; all other routes retain their level.
         boolean crystalCapable = tier >= 3 && merchant instanceof Villager;
         if (event.getEntity() instanceof net.minecraft.server.level.ServerPlayer customer)
             noteActiveVisit(level, origin, customer);
