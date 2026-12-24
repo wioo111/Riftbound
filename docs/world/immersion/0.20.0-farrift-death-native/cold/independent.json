@@ -1,0 +1,45 @@
+{
+  "originalTree": "0130a4cdd4c2a70ebafac8fbeb83ec4569bb5055f4ef86533d3aa5439758d3bf",
+  "rawSha": "1b42cfe9b087aaa0264b6a7838851fa74e23c62823e058c5a761ddee19d5fc90",
+  "player": {
+    "UUID": [
+      2022638527,
+      253708510,
+      -1522279716,
+      1648902991
+    ],
+    "Dimension": "minecraft:overworld",
+    "Pos": [
+      -7.5,
+      68.0,
+      -101.5
+    ],
+    "Health": 20.0,
+    "Inventory": [],
+    "playerGameType": 0
+  },
+  "portalTagAfter": {},
+  "nativeDropStacks": {
+    "b0fafaa0-e36a-413e-a898-04478616368b": {
+      "id": "minecraft:shield",
+      "Count": 1,
+      "tag": {
+        "Damage": 3
+      }
+    },
+    "1b601a37-b93d-4172-a7bd-d2599476ffbc": {
+      "id": "minecraft:amethyst_shard",
+      "Count": 2
+    },
+    "6f3e9fe9-8d6d-4e9c-a6fc-b9eb92e4a1b5": {
+      "id": "minecraft:iron_helmet",
+      "Count": 1,
+      "tag": {
+        "Damage": 7
+      }
+    }
+  },
+  "unchangedFrameStates": 486,
+  "frameStateDigest": "8acd09f8bac84560de3d048a05996ca62588f4501da2ec6daa067d8a8d69b313",
+  "forced": []
+}
