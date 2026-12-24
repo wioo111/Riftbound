@@ -73,6 +73,11 @@ public final class Wayfinding {
         final Map<Long, Set<Key>> areaByChunk = new HashMap<>();
         final Map<Key, Job> active = new HashMap<>();
         final ArrayDeque<Job> queue = new ArrayDeque<>();
+        // Native cancellation is not a guarantee that IOWorker stopped a queued read.
+        // Retain ownership through both path and native phases, even after a
+        // requesting job times out. Only detached, completed work is reclaimable.
+        // No callback captures this level.
+        final Set<WayfindingTargets.AbyssScan> abyssInFlight = new java.util.LinkedHashSet<>();
         final Map<Anchor, Long> recentChecks = new LinkedHashMap<>();
         final ArrayDeque<Anchor> recheck = new ArrayDeque<>();
     }
@@ -82,6 +87,10 @@ public final class Wayfinding {
         final WayfindingTargets.Target target;
         int step;
         Result best;
+        @Nullable WayfindingTargets.AbyssScan abyssScan;
+        void detachAbyssScan(){
+            if(abyssScan!=null){abyssScan.detach();abyssScan=null;}
+        }
         Job(Key key, BlockPos origin, WayfindingTargets.Target target) {
             this.key = key;
             this.origin = origin.immutable();
@@ -311,7 +320,9 @@ public final class Wayfinding {
     @SubscribeEvent public static void tick(TickEvent.LevelTickEvent event) {
         if (event.phase != TickEvent.Phase.END || !(event.level instanceof ServerLevel level)) return;
         var state = LEVELS.get(level);
-        if (state == null || state.queue.isEmpty() && state.recheck.isEmpty() && state.crystalObservation == null) return;
+        if(state==null)return;
+        state.abyssInFlight.removeIf(WayfindingTargets.AbyssScan::reclaimable);
+        if(state.queue.isEmpty() && state.recheck.isEmpty() && state.crystalObservation==null)return;
         long begin = System.nanoTime();
         var edited = state.recheck.pollFirst();
         if (edited != null) revalidate(level,state,edited);
@@ -333,7 +344,8 @@ public final class Wayfinding {
             if (surveySlot && Math.floorMod(level.getGameTime(),4)!=0) {
                 state.queue.addLast(job); continue;
             }
-            if (step(level, job)) {
+            if (step(level, state, job)) {
+                job.detachAbyssScan();
                 state.active.remove(job.key);
                 var answer = job.best == null ? unavailable(level, job.target.feature() ? "feature_no_fixed_entrance" : "no_evidence_in_range") : job.best;
                 if (answer.surveyRoot()!=null && !rememberSurvey(level,WayfindingTargets.surveyId(job.target),answer.surveyRoot()))
@@ -464,7 +476,15 @@ public final class Wayfinding {
     }
 
     @SubscribeEvent public static void unload(LevelEvent.Unload event) {
-        if (event.getLevel() instanceof ServerLevel level) LEVELS.remove(level);
+        if(event.getLevel() instanceof ServerLevel level){
+            var removed=LEVELS.remove(level);
+            if(removed!=null){
+                removed.active.values().forEach(Job::detachAbyssScan);
+                // The native level closes its own IOWorker. Detach all level state;
+                // outstanding native scans carry only their selective NBT visitor.
+                removed.abyssInFlight.clear();
+            }
+        }
     }
 
     @SubscribeEvent public static void broken(BlockEvent.BreakEvent event) {
@@ -494,10 +514,27 @@ public final class Wayfinding {
         });
     }
 
-    private static boolean step(ServerLevel level, Job job) {
+    private static boolean step(ServerLevel level, State state, Job job) {
         // Look at nearby loaded chunks only. Never touch absent chunks, including referenced roots.
         int localSide = LOCAL_RADIUS * 2 + 1, localCount = localSide * localSide;
         if (job.target.structure() == null) localCount = 0;
+        if(job.abyssScan!=null){
+            var scan=job.abyssScan;
+            // The deadline spans both preflight and native phases. A timed-out
+            // request can complete naturally but never gets a later native dispatch.
+            if(level.getGameTime()-scan.startedTick()>=120){
+                job.detachAbyssScan();
+                return true;
+            }
+            if(!scan.future().isDone())return false;
+            if(!scan.nativeStarted && WayfindingTargets.advanceAbyssScan(level,job.target,scan))
+                return false; // same owned slot, a second server-thread survey phase
+            var lead=WayfindingTargets.finishAbyssScan(level,job.target,job.origin,scan);
+            job.detachAbyssScan();
+            if(lead!=null && horizontalDistance(job.origin,lead.position())<=(long)MAX_RANGE*MAX_RANGE)
+                offer(job,lead);
+            return distantComplete(job,job.step-1-localCount);
+        }
         int i = job.step++;
         if (i < localCount) {
             int[] offset = ringOffset(i);
@@ -516,7 +553,13 @@ public final class Wayfinding {
         if (distant == 0 && job.best != null) return true; // genuine generated area outranks a prediction
         if (distant >= 25) return true;
         int[] offset = ringOffset(distant);
-        var lead = WayfindingTargets.potential(level, job.target, job.origin, offset[0], offset[1]);
+        if(WayfindingTargets.abyssSurvey(job.target) && state.abyssInFlight.size()>=MAX_JOBS)
+            return true; // ordinary bounded result/miss; never dispatch a seventh native read
+        var lead = WayfindingTargets.potential(level, job.target, job.origin, offset[0], offset[1],scan->{
+            state.abyssInFlight.add(scan);
+            job.abyssScan=scan;
+        });
+        if(job.abyssScan!=null)return false; // one launch, poll this exact candidate on a future survey slot
         if (lead != null && horizontalDistance(job.origin, lead.position()) <= (long)MAX_RANGE * MAX_RANGE) {
             offer(job, lead);
         }

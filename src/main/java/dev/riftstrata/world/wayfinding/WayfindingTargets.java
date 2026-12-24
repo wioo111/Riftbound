@@ -1,6 +1,13 @@
 package dev.riftstrata.world.wayfinding;
 
 import java.util.ArrayDeque;
+import dev.riftstrata.world.abyss.AbyssTrench;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.IntTag;
+import net.minecraft.nbt.StringTag;
+import net.minecraft.nbt.Tag;
+import net.minecraft.nbt.visitors.CollectFields;
+import net.minecraft.nbt.visitors.FieldSelector;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -43,7 +50,7 @@ final class WayfindingTargets {
 
     private static ResourceLocation id(String s) { return new ResourceLocation("riftstrata", s); }
     static Target get(ResourceLocation id) { return TARGETS.get(id); }
-    static final List<ResourceLocation> SURVEY_TARGETS=List.of(id("corruption_ravine"),id("wild_badlands_settlement"),id("far_rift_ring"));
+    static final List<ResourceLocation> SURVEY_TARGETS=List.of(id("corruption_ravine"),id("wild_badlands_settlement"),id("far_rift_ring"),id("deep_sea_trench"));
     @Nullable static ResourceLocation surveyId(@Nullable Target t){
         if(t==null || !Level.OVERWORLD.equals(t.dimension()))return null;
         for(var key:SURVEY_TARGETS)if(t.equals(get(key)))return key;
@@ -176,6 +183,7 @@ final class WayfindingTargets {
         var center = start.getBoundingBox().getCenter();
         if (!level.getWorldBorder().isWithinBounds(center)) return null;
         Long surveyRoot=surveyId(t)!=null && start.getPieces().size()==1
+                && (!abyssSurvey(t) || actualAbyssRoot(level,start))
             ? start.getChunkPos().toLong():null;
         Wayfinding.Result best = new Wayfinding.Result(AREA,level.dimension(),center,"generated_structure_area",surveyRoot);
         for (var raw : start.getPieces()) {
@@ -578,10 +586,149 @@ final class WayfindingTargets {
         var type=level.registryAccess().registryOrThrow(Registries.STRUCTURE).get(get(target).structure());
         if(type==null)return false;
         var start=chunk.getStartForStructure(type);
-        return start!=null && start.isValid() && start.getChunkPos().equals(chunk.getPos()) && start.getPieces().size()==1;
+        return start!=null && start.isValid() && start.getChunkPos().equals(chunk.getPos()) && start.getPieces().size()==1
+                && (!abyssSurvey(get(target)) || actualAbyssRoot(level,start));
     }
 
-    @Nullable static Wayfinding.Result potential(ServerLevel level, Target t, BlockPos origin, int dx, int dz) {
+    static boolean abyssSurvey(Target t){
+        return t.equals(get(id("deep_sea_trench")));
+    }
+
+    private static boolean abyssType(ServerLevel level){
+        return level.registryAccess().registryOrThrow(Registries.STRUCTURE).get(id("abyss_trench"))
+                instanceof AbyssTrench;
+    }
+
+    private static boolean actualAbyssRoot(ServerLevel level,StructureStart start){
+        if (!abyssType(level) || start.getPieces().size()!=1
+                || !(start.getPieces().get(0) instanceof PoolElementStructurePiece piece))return false;
+        var pos=start.getChunkPos();
+        var box=piece.getBoundingBox();
+        int x=pos.getMiddleBlockX()-15,z=pos.getMiddleBlockZ()-14;
+        int y=level.getChunkSource().getGenerator().getSeaLevel()-48;
+        if(piece.getRotation()!=net.minecraft.world.level.block.Rotation.NONE
+                || !piece.getPosition().equals(new BlockPos(x,y,z))
+                || box.minX()!=x || box.minY()!=y || box.minZ()!=z
+                || box.maxX()!=x+30 || box.maxY()!=y+52 || box.maxZ()!=z+28)return false;
+        var ops=net.minecraft.resources.RegistryOps.create(net.minecraft.nbt.NbtOps.INSTANCE,level.registryAccess());
+        var encoded=net.minecraft.world.level.levelgen.structure.pools.StructurePoolElement.CODEC
+                .encodeStart(ops,piece.getElement()).result();
+        return encoded.isPresent() && encoded.get() instanceof CompoundTag row && canonicalAbyssElement(row);
+    }
+
+    private static boolean canonicalAbyssElement(CompoundTag element){
+        return "minecraft:single_pool_element".equals(element.getString("element_type"))
+                && "minecraft:empty".equals(element.getString("processors"))
+                && "rigid".equals(element.getString("projection"))
+                && Set.of("riftstrata:abyss/trench_living","riftstrata:abyss/thermal_living",
+                    "riftstrata:abyss/trench_living_wreck_pocket").contains(element.getString("location"));
+    }
+
+    // A retained request owns one future at a time: read-only path preflight,
+    // then native metadata I/O. Only the server thread changes phases or detaches.
+    static final class AbyssScan {
+        final ChunkPos candidate;
+        final long startedTick;
+        java.util.concurrent.CompletableFuture<?> future;
+        @Nullable CollectFields fields;
+        boolean nativeStarted, detached;
+        AbyssScan(ChunkPos candidate,long startedTick,java.util.concurrent.CompletableFuture<Boolean> preflight){
+            this.candidate=candidate;this.startedTick=startedTick;this.future=preflight;
+        }
+        long startedTick(){return startedTick;}
+        java.util.concurrent.CompletableFuture<?> future(){return future;}
+        void detach(){detached=true;}
+        boolean reclaimable(){return detached&&future.isDone();}
+    }
+
+    /** The native RegionFileStorage scan may create absent files. Preflight only
+     * the immutable path on Minecraft's I/O executor, not level or registry data.
+     * No region header read or creation, and unknown/unreadable paths fail closed. */
+    private static boolean existingAbyssRegion(java.nio.file.Path file){
+        try{
+            var attributes=java.nio.file.Files.readAttributes(file,java.nio.file.attribute.BasicFileAttributes.class,
+                    java.nio.file.LinkOption.NOFOLLOW_LINKS);
+            return attributes.isRegularFile() && attributes.size()>=8192;
+        }catch(java.io.IOException|SecurityException unreadable){return false;}
+    }
+
+    @Nullable private static AbyssScan beginAbyssScan(ServerLevel level,Target t,ChunkPos candidate){
+        var file=level.getServer().getWorldPath(net.minecraft.world.level.storage.LevelResource.ROOT)
+                .resolve("region").resolve("r."+Math.floorDiv(candidate.x,32)+"."+Math.floorDiv(candidate.z,32)+".mca");
+        try{
+            var preflight=java.util.concurrent.CompletableFuture.supplyAsync(()->existingAbyssRegion(file),net.minecraft.Util.ioPool());
+            return new AbyssScan(candidate,level.getGameTime(),preflight);
+        }catch(RuntimeException unavailable){return null;}
+    }
+
+    /** Called by the existing survey job only after successful completion of its
+     * first phase. Never dispatch native I/O after detachment or timeout. */
+    static boolean advanceAbyssScan(ServerLevel level,Target t,AbyssScan request){
+        if(request.detached||request.nativeStarted||!request.future().isDone())return false;
+        Object existing;
+        try{existing=request.future().getNow(null);}
+        catch(java.util.concurrent.CompletionException|java.util.concurrent.CancellationException unreadable){return false;}
+        if(!Boolean.TRUE.equals(existing))return false;
+        var candidate=request.candidate;
+        if(!abyssSurvey(t)||!abyssType(level)||!Wayfinding.surveyUsable(level,surveyId(t),candidate.toLong()))return false;
+        var chunks=level.getChunkSource();
+        if(chunks.getChunkNow(candidate.x,candidate.z)!=null)return false; // finish reads the exact live root
+        var scan=new CollectFields(
+                new FieldSelector(StringTag.TYPE,"Status"),
+                new FieldSelector(IntTag.TYPE,"DataVersion"),
+                new FieldSelector(IntTag.TYPE,"xPos"),
+                new FieldSelector(IntTag.TYPE,"zPos"),
+                new FieldSelector("structures","starts",CompoundTag.TYPE,t.structure().toString()));
+        try{
+            request.future=chunks.chunkScanner().scanChunk(candidate,scan);
+            request.fields=scan;request.nativeStarted=true;
+            return true;
+        }catch(RuntimeException unreadable){return false;}
+    }
+
+    @Nullable static Wayfinding.Result finishAbyssScan(ServerLevel level,Target t,BlockPos origin,AbyssScan scan){
+        if(!scan.future().isDone())return null;
+        try{scan.future().getNow(null);}
+        catch(java.util.concurrent.CompletionException|java.util.concurrent.CancellationException unreadable){return null;}
+        var candidate=scan.candidate;
+        if(!abyssSurvey(t)||!abyssType(level)||!Wayfinding.surveyUsable(level,surveyId(t),candidate.toLong()))return null;
+        var chunks=level.getChunkSource();
+        var loaded=chunks.getChunkNow(candidate.x,candidate.z);
+        if(loaded!=null){
+            var type=level.registryAccess().registryOrThrow(Registries.STRUCTURE).get(t.structure());
+            return type==null?null:fromStart(level,t,loaded.getStartForStructure(type),origin);
+        }
+        if(!scan.nativeStarted||scan.fields==null||!(scan.fields.getResult() instanceof CompoundTag saved)
+                || !"minecraft:full".equals(saved.getString("Status"))
+                || !saved.contains("DataVersion",Tag.TAG_INT)
+                || saved.getInt("DataVersion")!=net.minecraft.SharedConstants.getCurrentVersion().getDataVersion().getVersion()
+                || !saved.contains("xPos",Tag.TAG_INT) || !saved.contains("zPos",Tag.TAG_INT)
+                || saved.getInt("xPos")!=candidate.x || saved.getInt("zPos")!=candidate.z)return null;
+        var start=saved.getCompound("structures").getCompound("starts").getCompound(t.structure().toString());
+        if(!t.structure().toString().equals(start.getString("id"))
+                || !start.contains("ChunkX",Tag.TAG_INT) || !start.contains("ChunkZ",Tag.TAG_INT)
+                || start.getInt("ChunkX")!=candidate.x || start.getInt("ChunkZ")!=candidate.z)return null;
+        var children=start.getList("Children",Tag.TAG_COMPOUND);
+        if(children.size()!=1)return null;
+        var piece=children.getCompound(0);
+        var element=piece.getCompound("pool_element");
+        if(!"minecraft:jigsaw".equals(piece.getString("id"))
+                || !"NONE".equals(piece.getString("rotation"))
+                || !canonicalAbyssElement(element))return null;
+        int x=candidate.getMiddleBlockX()-15,z=candidate.getMiddleBlockZ()-14;
+        int y=chunks.getGenerator().getSeaLevel()-48;
+        if(!piece.contains("PosX",Tag.TAG_INT)||!piece.contains("PosY",Tag.TAG_INT)||!piece.contains("PosZ",Tag.TAG_INT)
+                || piece.getInt("PosX")!=x || piece.getInt("PosY")!=y || piece.getInt("PosZ")!=z
+                || !java.util.Arrays.equals(piece.getIntArray("BB"),new int[]{x,y,z,x+30,y+52,z+28}))return null;
+        var site=new BlockPos(candidate.getMiddleBlockX(),64,candidate.getMiddleBlockZ());
+        var center=new BlockPos(site.getX(),y+26,site.getZ());
+        if(level.isOutsideBuildHeight(site)||level.isOutsideBuildHeight(center)
+                || !level.getWorldBorder().isWithinBounds(site))return null;
+        return new Wayfinding.Result(AREA,level.dimension(),site,"stored_structure_site",candidate.toLong());
+    }
+
+    @Nullable static Wayfinding.Result potential(ServerLevel level, Target t, BlockPos origin, int dx, int dz,
+                                                  java.util.function.Consumer<AbyssScan> defer) {
         int x, z;
         Structure structure = null;
         var structureRegistry = level.registryAccess().registryOrThrow(Registries.STRUCTURE);
@@ -608,9 +755,16 @@ final class WayfindingTargets {
             }
             var survey=surveyId(t);
             if (survey!=null) {
-                if (!(structure instanceof net.minecraft.world.level.levelgen.structure.structures.JigsawStructure)
-                        || set.structures().size()!=1 || set.structures().get(0).structure().value()!=structure
+                if (set.structures().size()!=1 || set.structures().get(0).structure().value()!=structure
                         || !Wayfinding.surveyUsable(level,survey,candidate.toLong())) return null;
+                if(abyssSurvey(t)){
+                    if(structure instanceof AbyssTrench){
+                        var scan=beginAbyssScan(level,t,candidate);
+                        if(scan!=null)defer.accept(scan);
+                    }
+                    return null;
+                }
+                if (!(structure instanceof net.minecraft.world.level.levelgen.structure.structures.JigsawStructure))return null;
                 // Native locator metadata can refute an already generated old chunk
                 // without loading its terrain. No actual world chunk is requested.
                 boolean absentHeader=noSavedChunkHeader(level,candidate);
