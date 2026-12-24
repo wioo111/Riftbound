@@ -682,6 +682,7 @@
   "riftstrata.far_rift_wayfinding.return_close": "松开潜行，碎片点地回原门；空手潜行点地回出生点",
   "riftstrata.far_rift_wayfinding.return_far": "原落脚处在这边。沿相连陆地走，勿横跨虚空",
   "riftstrata.far_rift_wayfinding.return_obstructed": "原落脚处已变。持碎片潜行点地，可回安全出生点。",
+  "riftstrata.far_rift_wayfinding.return_landmark": "紫色原落脚处 · 沿相连陆地行走，勿横跨虚空",
   "riftstrata.far_rift_wayfinding.border": "旧落脚处已越界。持碎片潜行点地，可回安全出生点。",
   "riftstrata.far_rift_wayfinding.no_tower": "此处无塔镜校准。沿石柱和断桥找路，勿跨虚空。",
   "riftstrata.far_rift_wayfinding.no_landmark": "这边没有已确认的地标。转向再看，沿陆地行走。",

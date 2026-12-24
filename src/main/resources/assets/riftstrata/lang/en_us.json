@@ -682,6 +682,7 @@
   "riftstrata.far_rift_wayfinding.return_close": "Use a shard standing: gate. Crouch empty for spawn.",
   "riftstrata.far_rift_wayfinding.return_far": "Original footing this way. Follow connected land; do not cross the void",
   "riftstrata.far_rift_wayfinding.return_obstructed": "Footing changed. Sneak-use shard on ground: spawn.",
+  "riftstrata.far_rift_wayfinding.return_landmark": "Purple original footing · Follow connected land; do not cross the void",
   "riftstrata.far_rift_wayfinding.border": "Past the border. Crouch-use a shard on ground for spawn.",
   "riftstrata.far_rift_wayfinding.no_tower": "No tower lens here. Use pillars and broken bridges as landmarks; do not cross the void.",
   "riftstrata.far_rift_wayfinding.no_landmark": "No confirmed landmark in view. Turn and try again; follow solid ground.",

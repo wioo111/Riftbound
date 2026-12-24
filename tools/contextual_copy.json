@@ -1111,6 +1111,10 @@
     "原落脚处已变。持碎片潜行点地，可回安全出生点。",
     "Footing changed. Sneak-use shard on ground: spawn."
   ],
+  "riftstrata.far_rift_wayfinding.return_landmark": [
+    "紫色原落脚处 · 沿相连陆地行走，勿横跨虚空",
+    "Purple original footing · Follow connected land; do not cross the void"
+  ],
   "riftstrata.far_rift_wayfinding.border": [
     "旧落脚处已越界。持碎片潜行点地，可回安全出生点。",
     "Past the border. Crouch-use a shard on ground for spawn."
