@@ -1,0 +1,12 @@
+{
+  "runtime": "/tmp/rift-night293294295-batch/runtime-20261223-214604",
+  "exit": 0,
+  "rawSHA": "c61c567ff5a15718a53dd71f5356ded4cc5241de6c1180c7ee3e605a80d0874e",
+  "productionSHA": "0149ad4e6d78305a181d59c6d4145fbda5470096298187151e6bb346ec7ed028",
+  "fixtureSHA": "cf68bb9e53ab05e4d6663bed3645ec90b22fff6de1af136bf8de1c537e81b60d",
+  "originalMotherTree": [
+    63,
+    "6fb185d0ed0f2fe4e5a180b6b2028728c86ae30acd485dfef880ac267785b11e"
+  ],
+  "originalMotherUnchanged": true
+}

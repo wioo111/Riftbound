@@ -1,0 +1,209 @@
+2026-12-23 21:48:04,062 main WARN Advanced terminal features are not available in this environment
+[21:48:04] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeserver, --fml.forgeVersion, 47.3.0, --fml.mcVersion, 1.20.1, --fml.forgeGroup, net.minecraftforge, --fml.mcpVersion, 20230612.114412, nogui]
+[21:48:04] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher 10.0.9+10.0.9+main.dcd20f30 starting: java version 17.0.21.1 by Eclipse Adoptium; OS Linux arch amd64 version 6.18.64
+[21:48:04] [main/WARN] [ne.mi.fm.lo.FMLConfig/CORE]: Configuration file /tmp/rift59-crater-92311-r2/natural/config/fml.toml is not correct. Correcting
+[21:48:04] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowHeight] was corrected from null to 480
+[21:48:04] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowControl] was corrected from null to true
+[21:48:04] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowFBScale] was corrected from null to 1
+[21:48:04] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowProvider] was corrected from null to fmlearlywindow
+[21:48:04] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowWidth] was corrected from null to 854
+[21:48:04] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowMaximized] was corrected from null to false
+[21:48:04] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [defaultConfigPath] was corrected from null to defaultconfigs
+[21:48:04] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [disableOptimizedDFU] was corrected from null to true
+[21:48:04] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowSkipGLVersions] was corrected from null to []
+[21:48:04] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [maxThreads] was corrected from null to -1
+[21:48:04] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowSquir] was corrected from null to false
+[21:48:04] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowShowCPU] was corrected from null to false
+[21:48:04] [main/INFO] [ne.mi.fm.lo.ImmediateWindowHandler/]: ImmediateWindowProvider not loading because launch target is forgeserver
+[21:48:04] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.5 Source=union:/tmp/rift59-crater-92311-r2/natural/libraries/org/spongepowered/mixin/0.8.5/mixin-0.8.5.jar%2365!/ Service=ModLauncher Env=SERVER
+[21:48:05] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /tmp/rift59-crater-92311-r2/natural/libraries/net/minecraftforge/fmlcore/1.20.1-47.3.0/fmlcore-1.20.1-47.3.0.jar is missing mods.toml file
+[21:48:05] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /tmp/rift59-crater-92311-r2/natural/libraries/net/minecraftforge/javafmllanguage/1.20.1-47.3.0/javafmllanguage-1.20.1-47.3.0.jar is missing mods.toml file
+[21:48:05] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /tmp/rift59-crater-92311-r2/natural/libraries/net/minecraftforge/lowcodelanguage/1.20.1-47.3.0/lowcodelanguage-1.20.1-47.3.0.jar is missing mods.toml file
+[21:48:05] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /tmp/rift59-crater-92311-r2/natural/libraries/net/minecraftforge/mclanguage/1.20.1-47.3.0/mclanguage-1.20.1-47.3.0.jar is missing mods.toml file
+[21:48:05] [main/INFO] [ne.mi.fm.lo.mo.JarInJarDependencyLocator/]: Found 2 dependencies adding them to mods collection
+[21:48:08] [main/INFO] [mixin/]: Compatibility level set to JAVA_17
+[21:48:08] [main/INFO] [cp.mo.mo.LaunchServiceHandler/MODLAUNCHER]: Launching target 'forgeserver' with arguments [nogui]
+[21:48:20] [modloading-worker-0/INFO] [ne.mi.co.ForgeMod/FORGEMOD]: Forge mod loading, version 47.3.0, for MC 1.20.1 with MCP 20230612.114412
+[21:48:20] [modloading-worker-0/INFO] [ne.mi.co.MinecraftForge/FORGE]: MinecraftForge v47.3.0 Initialized
+[21:48:23] [Forge Version Check/INFO] [ne.mi.fm.VersionChecker/]: Global Forge version check system disabled, no further processing.
+[21:48:26] [main/INFO] [mojang/YggdrasilAuthenticationService]: Environment: authHost='https://authserver.mojang.com', accountsHost='https://api.mojang.com', sessionHost='https://sessionserver.mojang.com', servicesHost='https://api.minecraftservices.com', name='PROD'
+[21:48:26] [Yggdrasil Key Fetcher/ERROR] [mojang/YggdrasilServicesKeyInfo]: Failed to request yggdrasil public key
+com.mojang.authlib.exceptions.AuthenticationUnavailableException: Cannot contact authentication server
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:119) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:91) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilServicesKeyInfo.fetch(YggdrasilServicesKeyInfo.java:94) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilServicesKeyInfo.lambda$get$1(YggdrasilServicesKeyInfo.java:81) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:539) ~[?:?] {}
+	at java.util.concurrent.FutureTask.runAndReset(FutureTask.java:305) ~[?:?] {}
+	at java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:305) ~[?:?] {}
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136) ~[?:?] {}
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635) ~[?:?] {}
+	at java.lang.Thread.run(Thread.java:840) ~[?:?] {}
+Caused by: java.net.UnknownHostException: api.minecraftservices.com
+	at sun.nio.ch.NioSocketImpl.connect(NioSocketImpl.java:572) ~[?:?] {}
+	at java.net.SocksSocketImpl.connect(SocksSocketImpl.java:351) ~[?:?] {}
+	at java.net.Socket.connect(Socket.java:633) ~[?:?] {}
+	at sun.security.ssl.SSLSocketImpl.connect(SSLSocketImpl.java:304) ~[?:?] {}
+	at sun.net.NetworkClient.doConnect(NetworkClient.java:178) ~[?:?] {}
+	at sun.net.www.http.HttpClient.openServer(HttpClient.java:541) ~[?:?] {}
+	at sun.net.www.http.HttpClient.openServer(HttpClient.java:646) ~[?:?] {}
+	at sun.net.www.protocol.https.HttpsClient.<init>(HttpsClient.java:267) ~[?:?] {}
+	at sun.net.www.protocol.https.HttpsClient.New(HttpsClient.java:381) ~[?:?] {}
+	at sun.net.www.protocol.https.AbstractDelegateHttpsURLConnection.getNewHttpClient(AbstractDelegateHttpsURLConnection.java:196) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.plainConnect0(HttpURLConnection.java:1310) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.plainConnect(HttpURLConnection.java:1151) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.connect(HttpURLConnection.java:1080) ~[?:?] {}
+	at sun.net.www.protocol.https.AbstractDelegateHttpsURLConnection.connect(AbstractDelegateHttpsURLConnection.java:181) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.getInputStream0(HttpURLConnection.java:1719) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.getInputStream(HttpURLConnection.java:1644) ~[?:?] {}
+	at sun.net.www.protocol.https.HttpsURLConnectionImpl.getInputStream(HttpsURLConnectionImpl.java:224) ~[?:?] {}
+	at com.mojang.authlib.HttpAuthenticationService.performGetRequest(HttpAuthenticationService.java:140) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:96) ~[authlib-4.0.43.jar%2375!/:?] {}
+	... 9 more
+[21:48:27] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/tmp/rift59-crater-92311-r2/natural/libraries/net/minecraft/server/1.20.1-20230612.114412/server-1.20.1-20230612.114412-srg.jar%23105!/assets/.mcassetsroot' uses unexpected schema
+[21:48:27] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/tmp/rift59-crater-92311-r2/natural/libraries/net/minecraft/server/1.20.1-20230612.114412/server-1.20.1-20230612.114412-srg.jar%23105!/data/.mcassetsroot' uses unexpected schema
+[21:48:27] [main/WARN] [minecraft/Pack]: Missing metadata in pack mod:farrift62coldqa
+[21:48:27] [main/WARN] [minecraft/MinecraftServer]: Missing data pack mod:farrift62coldqa
+[21:48:30] [main/INFO] [minecraft/RecipeManager]: Loaded 7 recipes
+[21:48:30] [main/INFO] [minecraft/AdvancementList]: Loaded 1421 advancements
+[21:48:31] [Server thread/INFO] [minecraft/DedicatedServer]: Starting minecraft server version 1.20.1
+[21:48:31] [Server thread/INFO] [minecraft/DedicatedServer]: Loading properties
+[21:48:31] [Server thread/INFO] [minecraft/DedicatedServer]: Default game type: SURVIVAL
+[21:48:31] [Server thread/INFO] [minecraft/MinecraftServer]: Generating keypair
+[21:48:31] [Server thread/INFO] [minecraft/DedicatedServer]: Starting Minecraft server on 127.0.0.1:25990
+[21:48:31] [Server thread/INFO] [minecraft/ServerConnectionListener]: Using epoll channel type
+[21:48:31] [Server thread/WARN] [io.ne.ut.in.MacAddressUtil/]: Failed to find a usable hardware address from the network interfaces; using random bytes: e1:45:5c:a7:97:39:47:e8
+[21:48:31] [Server thread/WARN] [minecraft/DedicatedServer]: **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[21:48:31] [Server thread/WARN] [minecraft/DedicatedServer]: The server will make no attempt to authenticate usernames. Beware.
+[21:48:31] [Server thread/WARN] [minecraft/DedicatedServer]: While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
+[21:48:31] [Server thread/WARN] [minecraft/DedicatedServer]: To change this, set "online-mode" to "true" in the server.properties file.
+[21:48:32] [Server thread/INFO] [de.ri.wo.LocalUndergroundBiomes/]: Riftstrata local underground biome scope attached to vanilla Overworld
+[21:48:32] [Server thread/INFO] [minecraft/DedicatedServer]: Preparing level "Crater59Synthetic"
+[21:48:43] [Server thread/INFO] [minecraft/MinecraftServer]: Preparing start region for dimension minecraft:overworld
+[21:49:00] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:49:00] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:49:00] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:49:00] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:49:00] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:49:00] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:49:00] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:49:00] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:49:00] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:49:00] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:49:00] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:49:00] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:49:00] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:49:00] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:49:00] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:49:00] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:49:00] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:49:00] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:49:00] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:49:00] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:49:00] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:49:00] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:49:01] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:49:01] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:49:01] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:49:01] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:49:01] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:49:01] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:49:01] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:49:01] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:49:01] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:49:01] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:49:01] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:49:01] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:49:01] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:49:01] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:49:01] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:49:02] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:49:02] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:49:04] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:49:04] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:49:04] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:49:04] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:49:05] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:49:05] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:49:06] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:49:06] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:49:07] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[21:49:09] [Server thread/INFO] [minecraft/LoggerChunkProgressListener]: Time elapsed: 25216 ms
+[21:49:09] [Server thread/INFO] [minecraft/DedicatedServer]: Done (37.165s)! For help, type "help"
+[21:49:09] [LanServerPinger #1/WARN] [minecraft/LanServerPinger]: LanServerPinger: Network is unreachable
+[21:49:09] [Server thread/INFO] [ne.mi.se.pe.PermissionAPI/]: Successfully initialized permission handler forge:default_handler
+[21:49:09] [Server thread/INFO] [minecraft/PlayerList]: Crater59Actor[embedded] logged in with entity id 237 at (24.5, 85.0, 190.5)
+[21:49:10] [Server thread/INFO] [minecraft/MinecraftServer]: Crater59Actor joined the game
+CRATER59_SETUP seed=2029 oldKnownFrontier=BlockPos{x=24, y=85, z=190} newBound=x[-3,5] z[13,15] noForce=true noFeatureInvocation=true sameActorColdRejoin actual=(24.5, 85.0, 190.5)
+[21:49:11] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 2168ms or 43 ticks behind
+CRATER59_WAIT_READY age=60 actual=(24.5, 85.0, 190.5) frontierFULL=true entityTick=false nativeNewFULL=2
+CRATER59_WAIT_READY age=120 actual=(24.5, 85.0, 190.5) frontierFULL=true entityTick=false nativeNewFULL=4
+CRATER59_READY true player entityTick and natural frontier actual=(24.5, 85.0, 190.5)
+CRATER59_NEW_FULL chunk=-2,13 structureFree=false eligibleBiomeSurfacePoints=0
+CRATER59_NEW_FULL chunk=-2,14 structureFree=false eligibleBiomeSurfacePoints=0
+CRATER59_NEW_FULL chunk=-1,13 structureFree=false eligibleBiomeSurfacePoints=0
+CRATER59_NEW_FULL chunk=-1,14 structureFree=false eligibleBiomeSurfacePoints=0
+CRATER59_NEW_FULL chunk=0,13 structureFree=true eligibleBiomeSurfacePoints=100
+CRATER59_NEW_FULL chunk=0,14 structureFree=true eligibleBiomeSurfacePoints=66
+CRATER59_NEW_FULL chunk=1,13 structureFree=true eligibleBiomeSurfacePoints=100
+CRATER59_NEW_FULL chunk=1,14 structureFree=true eligibleBiomeSurfacePoints=100
+CRATER59_NEW_FULL chunk=2,13 structureFree=true eligibleBiomeSurfacePoints=100
+CRATER59_NEW_FULL chunk=2,14 structureFree=true eligibleBiomeSurfacePoints=100
+CRATER59_NEW_FULL chunk=3,13 structureFree=true eligibleBiomeSurfacePoints=100
+CRATER59_NEW_FULL chunk=3,14 structureFree=true eligibleBiomeSurfacePoints=100
+CRATER59_NEW_FULL chunk=4,13 structureFree=true eligibleBiomeSurfacePoints=100
+CRATER59_NEW_FULL chunk=4,14 structureFree=true eligibleBiomeSurfacePoints=100
+CRATER59_NEW_FULL chunk=-3,13 structureFree=false eligibleBiomeSurfacePoints=0
+CRATER59_NEW_FULL chunk=-2,15 structureFree=false eligibleBiomeSurfacePoints=0
+CRATER59_NEW_FULL chunk=-1,15 structureFree=false eligibleBiomeSurfacePoints=0
+CRATER59_NEW_FULL chunk=0,15 structureFree=false eligibleBiomeSurfacePoints=0
+CRATER59_WAIT_READY age=180 actual=(24.5, 85.0, 190.5) frontierFULL=true entityTick=true nativeNewFULL=26
+CRATER59_NEW_FULL chunk=-3,14 structureFree=false eligibleBiomeSurfacePoints=0
+CRATER59_NEW_FULL chunk=-3,15 structureFree=false eligibleBiomeSurfacePoints=0
+CRATER59_NEW_FULL chunk=1,15 structureFree=false eligibleBiomeSurfacePoints=0
+CRATER59_NEW_FULL chunk=2,15 structureFree=false eligibleBiomeSurfacePoints=0
+CRATER59_NEW_FULL chunk=3,15 structureFree=true eligibleBiomeSurfacePoints=5
+CRATER59_NEW_FULL chunk=4,15 structureFree=true eligibleBiomeSurfacePoints=100
+CRATER59_NEW_FULL chunk=5,13 structureFree=true eligibleBiomeSurfacePoints=100
+CRATER59_NEW_FULL chunk=5,14 structureFree=true eligibleBiomeSurfacePoints=100
+CRATER59_NEW_FULL chunk=5,15 structureFree=true eligibleBiomeSurfacePoints=100
+CRATER59_WAIT_READY age=240 actual=(24.5, 85.0, 190.5) frontierFULL=true entityTick=true nativeNewFULL=27
+CRATER59_WAIT_READY age=300 actual=(24.5, 85.0, 190.5) frontierFULL=true entityTick=true nativeNewFULL=27
+CRATER59_WAIT_READY age=360 actual=(24.5, 85.0, 190.5) frontierFULL=true entityTick=true nativeNewFULL=27
+CRATER59_WAIT_READY age=420 actual=(24.5, 85.0, 190.5) frontierFULL=true entityTick=true nativeNewFULL=27
+CRATER59_WAIT_READY age=480 actual=(24.5, 85.0, 190.5) frontierFULL=true entityTick=true nativeNewFULL=27
+CRATER59_WAIT_READY age=540 actual=(24.5, 85.0, 190.5) frontierFULL=true entityTick=true nativeNewFULL=27
+CRATER59_WAIT_READY age=600 actual=(24.5, 85.0, 190.5) frontierFULL=true entityTick=true nativeNewFULL=27
+CRATER59_WAIT_READY age=660 actual=(24.5, 85.0, 190.5) frontierFULL=true entityTick=true nativeNewFULL=27
+CRATER59_WAIT_READY age=720 actual=(24.5, 85.0, 190.5) frontierFULL=true entityTick=true nativeNewFULL=27
+CRATER59_WAIT_READY age=780 actual=(24.5, 85.0, 190.5) frontierFULL=true entityTick=true nativeNewFULL=27
+CRATER59_WAIT_READY age=840 actual=(24.5, 85.0, 190.5) frontierFULL=true entityTick=true nativeNewFULL=27
+CRATER59_WAIT_READY age=900 actual=(24.5, 85.0, 190.5) frontierFULL=true entityTick=true nativeNewFULL=27
+CRATER59_WAIT_READY age=960 actual=(24.5, 85.0, 190.5) frontierFULL=true entityTick=true nativeNewFULL=27
+CRATER59_WAIT_READY age=1020 actual=(24.5, 85.0, 190.5) frontierFULL=true entityTick=true nativeNewFULL=27
+CRATER59_WAIT_READY age=1080 actual=(24.5, 85.0, 190.5) frontierFULL=true entityTick=true nativeNewFULL=27
+CRATER59_WAIT_READY age=1140 actual=(24.5, 85.0, 190.5) frontierFULL=true entityTick=true nativeNewFULL=27
+CRATER59_WAIT_READY age=1200 actual=(24.5, 85.0, 190.5) frontierFULL=true entityTick=true nativeNewFULL=27
+CRATER59_WAIT_READY age=1260 actual=(24.5, 85.0, 190.5) frontierFULL=true entityTick=true nativeNewFULL=27
+CRATER59_WAIT_READY age=1320 actual=(24.5, 85.0, 190.5) frontierFULL=true entityTick=true nativeNewFULL=27
+CRATER59_NO_SAMPLE genuine finite vanilla residency newFull=27 /27, no exact natural crater
+[21:50:18] [Server thread/INFO] [minecraft/MinecraftServer]: Saving the game (this may take a moment!)
+[21:50:18] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (Crater59Synthetic): All chunks are saved
+[21:50:18] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[21:50:18] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (far_rift): All chunks are saved
+[21:50:18] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[21:50:18] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+[21:50:18] [Server thread/INFO] [minecraft/MinecraftServer]: Saved the game
+[21:50:18] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping the server
+[21:50:19] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[21:50:19] [Server thread/INFO] [minecraft/MinecraftServer]: Saving players
+[21:50:19] [Server thread/INFO] [minecraft/MinecraftServer]: Saving worlds
+[21:50:20] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Route271]'/minecraft:overworld
+[21:50:21] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Route271]'/minecraft:the_nether
+[21:50:21] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Route271]'/riftstrata:far_rift
+[21:50:21] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Route271]'/minecraft:the_end
+[21:50:21] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (Crater59Synthetic): All chunks are saved
+[21:50:21] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[21:50:21] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (far_rift): All chunks are saved
+[21:50:21] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[21:50:21] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
