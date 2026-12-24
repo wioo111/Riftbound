@@ -4,7 +4,7 @@ Riftstrata 是 Minecraft Java 的单一生存模组。保留原版采集、战�
 
 ## 0.20.0 · 万物有灵（验收候选）
 
-[35种生物探索手记](docs/world/IMMERSION_0.20.zh-CN.md) · [候选状态](docs/world/immersion/CANDIDATE_0.20.0.md)。现有正式下载仍见下方。
+[35种生物探索手记](docs/world/IMMERSION_0.20.zh-CN.md) · [候选状态](docs/world/immersion/CANDIDATE_0.20.0.md) · [0.20.0 统一候选发行页](https://github.com/wioo111/Riftstrata/releases/tag/v0.20.0)。只安装一个 complete.jar；历史正式0.19.1仍见下方。
 
 ## 0.19.1 · 百工奇术 × 诸界寻踪 × 长夜无归
 
