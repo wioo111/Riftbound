@@ -1,0 +1,12 @@
+{
+  "runtime": "/tmp/rift-antler302304-r5/runtime-20261223-193540",
+  "exit": 0,
+  "rawSHA": "9f7733d7c84798f1f61ab1d064c0d1c71886a93ca250300bf3e6bf1d54b758f5",
+  "productionSHA": "92311d0e4df2789490bb6a5f923a47fcd4be5b76a74ff9208737fc4c444bc15a",
+  "fixtureSHA": "7eeb2f96f091d69ef7fb533adb864afd7883ab1960adefb7d631bf97d6aff228",
+  "originalMotherTree": [
+    49,
+    "a78537b770822a38a9e458f471e46398bcc4aead4539df6651e7e8a923deaac2"
+  ],
+  "originalMotherUnchanged": true
+}
