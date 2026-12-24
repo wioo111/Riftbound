@@ -1,0 +1,23 @@
+{
+  "passed": false,
+  "clean": true,
+  "rc": 0,
+  "eof": true,
+  "dims": [
+    "minecraft:overworld",
+    "minecraft:the_end",
+    "minecraft:the_nether",
+    "riftstrata:far_rift"
+  ],
+  "stop": [
+    "native-result"
+  ],
+  "markers": [
+    "HOUND68_TERMINAL HOLD bounded setup"
+  ],
+  "forced": false,
+  "raw_sha": "65f592408e1f1b6656be4282e9f51c9f9264fdb2b9d694fb1fd4d7f9822ee36a",
+  "production": "54805db600e592e626e5ea0e66023682d00a904b96d5c282c793027896eb16bf",
+  "observer": "6d7bdf49720a44d5d0eb6cfd3e62a0a053bd362f8927f63278dcb83155973b49",
+  "elapsed": 45.21388849700452
+}

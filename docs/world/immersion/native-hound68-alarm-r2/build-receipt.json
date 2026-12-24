@@ -1,0 +1,11 @@
+{
+  "base": "54805db600e592e626e5ea0e66023682d00a904b96d5c282c793027896eb16bf",
+  "candidate": "34273e1c8001d2904cf2cdada28e981e9c99b87c8bd464a3d71b29b28d6821d7",
+  "changed": [
+    "assets/riftstrata/animations/rift_hound.animation.json",
+    "assets/riftstrata/geo/rift_hound.geo.json",
+    "assets/riftstrata/geo/rift_hound_alt.geo.json",
+    "dev/riftstrata/world/riftlife/RiftHound$RiftPounceGoal.class",
+    "dev/riftstrata/world/riftlife/RiftHound.class"
+  ]
+}
