@@ -1,0 +1,210 @@
+2026-12-24 01:02:30,548 main WARN Advanced terminal features are not available in this environment
+[01:02:30] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeserver, --fml.forgeVersion, 47.3.0, --fml.mcVersion, 1.20.1, --fml.forgeGroup, net.minecraftforge, --fml.mcpVersion, 20230612.114412, nogui]
+[01:02:30] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher 10.0.9+10.0.9+main.dcd20f30 starting: java version 17.0.21.1 by Eclipse Adoptium; OS Linux arch amd64 version 6.18.64
+[01:02:30] [main/WARN] [ne.mi.fm.lo.FMLConfig/CORE]: Configuration file /tmp/rift-maxgrowth34-current-r2/warm/config/fml.toml is not correct. Correcting
+[01:02:30] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowHeight] was corrected from null to 480
+[01:02:30] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowControl] was corrected from null to true
+[01:02:30] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowFBScale] was corrected from null to 1
+[01:02:30] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowProvider] was corrected from null to fmlearlywindow
+[01:02:30] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowWidth] was corrected from null to 854
+[01:02:30] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowMaximized] was corrected from null to false
+[01:02:30] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [defaultConfigPath] was corrected from null to defaultconfigs
+[01:02:30] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [disableOptimizedDFU] was corrected from null to true
+[01:02:30] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowSkipGLVersions] was corrected from null to []
+[01:02:30] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [maxThreads] was corrected from null to -1
+[01:02:30] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowSquir] was corrected from null to false
+[01:02:30] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowShowCPU] was corrected from null to false
+[01:02:30] [main/INFO] [ne.mi.fm.lo.ImmediateWindowHandler/]: ImmediateWindowProvider not loading because launch target is forgeserver
+[01:02:30] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.5 Source=union:/tmp/rift-maxgrowth34-current-r2/warm/libraries/org/spongepowered/mixin/0.8.5/mixin-0.8.5.jar%2365!/ Service=ModLauncher Env=SERVER
+[01:02:31] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /tmp/rift-maxgrowth34-current-r2/warm/libraries/net/minecraftforge/fmlcore/1.20.1-47.3.0/fmlcore-1.20.1-47.3.0.jar is missing mods.toml file
+[01:02:31] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /tmp/rift-maxgrowth34-current-r2/warm/libraries/net/minecraftforge/javafmllanguage/1.20.1-47.3.0/javafmllanguage-1.20.1-47.3.0.jar is missing mods.toml file
+[01:02:31] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /tmp/rift-maxgrowth34-current-r2/warm/libraries/net/minecraftforge/lowcodelanguage/1.20.1-47.3.0/lowcodelanguage-1.20.1-47.3.0.jar is missing mods.toml file
+[01:02:31] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /tmp/rift-maxgrowth34-current-r2/warm/libraries/net/minecraftforge/mclanguage/1.20.1-47.3.0/mclanguage-1.20.1-47.3.0.jar is missing mods.toml file
+[01:02:31] [main/INFO] [ne.mi.fm.lo.mo.JarInJarDependencyLocator/]: Found 2 dependencies adding them to mods collection
+[01:02:32] [main/INFO] [mixin/]: Compatibility level set to JAVA_17
+[01:02:32] [main/INFO] [cp.mo.mo.LaunchServiceHandler/MODLAUNCHER]: Launching target 'forgeserver' with arguments [nogui]
+[01:02:40] [modloading-worker-0/INFO] [ne.mi.co.ForgeMod/FORGEMOD]: Forge mod loading, version 47.3.0, for MC 1.20.1 with MCP 20230612.114412
+[01:02:40] [modloading-worker-0/INFO] [ne.mi.co.MinecraftForge/FORGE]: MinecraftForge v47.3.0 Initialized
+[01:02:41] [Forge Version Check/INFO] [ne.mi.fm.VersionChecker/]: Global Forge version check system disabled, no further processing.
+[01:02:43] [main/INFO] [mojang/YggdrasilAuthenticationService]: Environment: authHost='https://authserver.mojang.com', accountsHost='https://api.mojang.com', sessionHost='https://sessionserver.mojang.com', servicesHost='https://api.minecraftservices.com', name='PROD'
+[01:02:43] [main/WARN] [ne.mi.co.ForgeHooks/WP]: The following mods have version differences that were not resolved:
+riftstrata (version 0.20.0 -> 0.20.3)
+riftwild275qa (version 0.0.2 -> MISSING)
+Things may not work well.
+[01:02:43] [Yggdrasil Key Fetcher/ERROR] [mojang/YggdrasilServicesKeyInfo]: Failed to request yggdrasil public key
+com.mojang.authlib.exceptions.AuthenticationUnavailableException: Cannot contact authentication server
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:119) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:91) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilServicesKeyInfo.fetch(YggdrasilServicesKeyInfo.java:94) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilServicesKeyInfo.lambda$get$1(YggdrasilServicesKeyInfo.java:81) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:539) ~[?:?] {}
+	at java.util.concurrent.FutureTask.runAndReset(FutureTask.java:305) ~[?:?] {}
+	at java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:305) ~[?:?] {}
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136) ~[?:?] {}
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635) ~[?:?] {}
+	at java.lang.Thread.run(Thread.java:840) ~[?:?] {}
+Caused by: java.net.UnknownHostException: api.minecraftservices.com
+	at sun.nio.ch.NioSocketImpl.connect(NioSocketImpl.java:572) ~[?:?] {}
+	at java.net.SocksSocketImpl.connect(SocksSocketImpl.java:351) ~[?:?] {}
+	at java.net.Socket.connect(Socket.java:633) ~[?:?] {}
+	at sun.security.ssl.SSLSocketImpl.connect(SSLSocketImpl.java:304) ~[?:?] {}
+	at sun.net.NetworkClient.doConnect(NetworkClient.java:178) ~[?:?] {}
+	at sun.net.www.http.HttpClient.openServer(HttpClient.java:541) ~[?:?] {}
+	at sun.net.www.http.HttpClient.openServer(HttpClient.java:646) ~[?:?] {}
+	at sun.net.www.protocol.https.HttpsClient.<init>(HttpsClient.java:267) ~[?:?] {}
+	at sun.net.www.protocol.https.HttpsClient.New(HttpsClient.java:381) ~[?:?] {}
+	at sun.net.www.protocol.https.AbstractDelegateHttpsURLConnection.getNewHttpClient(AbstractDelegateHttpsURLConnection.java:196) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.plainConnect0(HttpURLConnection.java:1310) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.plainConnect(HttpURLConnection.java:1151) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.connect(HttpURLConnection.java:1080) ~[?:?] {}
+	at sun.net.www.protocol.https.AbstractDelegateHttpsURLConnection.connect(AbstractDelegateHttpsURLConnection.java:181) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.getInputStream0(HttpURLConnection.java:1719) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.getInputStream(HttpURLConnection.java:1644) ~[?:?] {}
+	at sun.net.www.protocol.https.HttpsURLConnectionImpl.getInputStream(HttpsURLConnectionImpl.java:224) ~[?:?] {}
+	at com.mojang.authlib.HttpAuthenticationService.performGetRequest(HttpAuthenticationService.java:140) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:96) ~[authlib-4.0.43.jar%2375!/:?] {}
+	... 9 more
+[01:02:44] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/tmp/rift-maxgrowth34-current-r2/warm/libraries/net/minecraft/server/1.20.1-20230612.114412/server-1.20.1-20230612.114412-srg.jar%23105!/assets/.mcassetsroot' uses unexpected schema
+[01:02:44] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/tmp/rift-maxgrowth34-current-r2/warm/libraries/net/minecraft/server/1.20.1-20230612.114412/server-1.20.1-20230612.114412-srg.jar%23105!/data/.mcassetsroot' uses unexpected schema
+[01:02:44] [main/WARN] [minecraft/Pack]: Missing metadata in pack mod:farrift62coldqa
+[01:02:44] [main/WARN] [minecraft/MinecraftServer]: Missing data pack mod:farrift62coldqa
+[01:02:46] [main/INFO] [minecraft/RecipeManager]: Loaded 7 recipes
+[01:02:46] [main/INFO] [minecraft/AdvancementList]: Loaded 1421 advancements
+[01:02:47] [Server thread/INFO] [minecraft/DedicatedServer]: Starting minecraft server version 1.20.1
+[01:02:47] [Server thread/INFO] [minecraft/DedicatedServer]: Loading properties
+[01:02:47] [Server thread/INFO] [minecraft/DedicatedServer]: Default game type: SURVIVAL
+[01:02:47] [Server thread/INFO] [minecraft/MinecraftServer]: Generating keypair
+[01:02:47] [Server thread/INFO] [minecraft/DedicatedServer]: Starting Minecraft server on 127.0.0.1:25994
+[01:02:47] [Server thread/INFO] [minecraft/ServerConnectionListener]: Using epoll channel type
+[01:02:47] [Server thread/WARN] [io.ne.ut.in.MacAddressUtil/]: Failed to find a usable hardware address from the network interfaces; using random bytes: 90:9b:72:9e:a5:4f:15:d0
+[01:02:47] [Server thread/WARN] [minecraft/DedicatedServer]: **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[01:02:47] [Server thread/WARN] [minecraft/DedicatedServer]: The server will make no attempt to authenticate usernames. Beware.
+[01:02:47] [Server thread/WARN] [minecraft/DedicatedServer]: While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
+[01:02:47] [Server thread/WARN] [minecraft/DedicatedServer]: To change this, set "online-mode" to "true" in the server.properties file.
+[01:02:48] [Server thread/INFO] [de.ri.wo.LocalUndergroundBiomes/]: Riftstrata local underground biome scope attached to vanilla Overworld
+[01:02:48] [Server thread/INFO] [minecraft/DedicatedServer]: Preparing level "Growth34Synthetic"
+[01:02:54] [Server thread/INFO] [minecraft/MinecraftServer]: Preparing start region for dimension minecraft:overworld
+[01:03:02] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[01:03:02] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[01:03:02] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[01:03:02] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[01:03:02] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[01:03:02] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[01:03:02] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[01:03:02] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[01:03:02] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[01:03:02] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[01:03:02] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[01:03:02] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[01:03:02] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[01:03:02] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[01:03:02] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[01:03:02] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[01:03:03] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[01:03:03] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[01:03:03] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[01:03:04] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[01:03:04] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[01:03:04] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[01:03:05] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[01:03:05] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[01:03:06] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[01:03:06] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[01:03:07] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[01:03:08] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[01:03:08] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[01:03:08] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[01:03:09] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[01:03:09] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[01:03:10] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[01:03:11] [Server thread/INFO] [minecraft/LoggerChunkProgressListener]: Time elapsed: 17792 ms
+[01:03:11] [Server thread/INFO] [minecraft/DedicatedServer]: Done (23.892s)! For help, type "help"
+[01:03:11] [LanServerPinger #1/WARN] [minecraft/LanServerPinger]: LanServerPinger: Network is unreachable
+[01:03:11] [Server thread/INFO] [ne.mi.se.pe.PermissionAPI/]: Successfully initialized permission handler forge:default_handler
+GROWTH34_NATIVE_PRECHECK seed=948123 rootPath=/tmp/rift-maxgrowth34-current-r2/warm/Growth34Synthetic forced={}
+[01:03:12] [Server thread/INFO] [minecraft/PlayerList]: RiftFreshQA[embedded] logged in with entity id 179 at (-313.46000000000015, 102.0, -505.5)
+[01:03:12] [Server thread/INFO] [minecraft/MinecraftServer]: RiftFreshQA joined the game
+GROWTH34_CONTROLLED_INPUT 11life+10mana crystals, ordinary unenchanted starlight staff; no stats edits; base actor20/20
+[01:03:15] [Server thread/INFO] [minecraft/MinecraftServer]: RiftFreshQA has made the advancement [Heart of the Cave]
+GROWTH34_LIFE count=1 lifeCap=22.0 remaining=10
+GROWTH34_MESSAGE {"translate":"riftstrata.progression.life_grown","with":["22"]}
+GROWTH34_LIFE count=2 lifeCap=24.0 remaining=9
+GROWTH34_MESSAGE {"translate":"riftstrata.progression.life_grown","with":["24"]}
+GROWTH34_LIFE count=3 lifeCap=26.0 remaining=8
+GROWTH34_MESSAGE {"translate":"riftstrata.progression.life_grown","with":["26"]}
+GROWTH34_LIFE count=4 lifeCap=28.0 remaining=7
+GROWTH34_MESSAGE {"translate":"riftstrata.progression.life_grown","with":["28"]}
+GROWTH34_LIFE count=5 lifeCap=30.0 remaining=6
+GROWTH34_MESSAGE {"translate":"riftstrata.progression.life_grown","with":["30"]}
+GROWTH34_LIFE count=6 lifeCap=32.0 remaining=5
+GROWTH34_MESSAGE {"translate":"riftstrata.progression.life_grown","with":["32"]}
+GROWTH34_LIFE count=7 lifeCap=34.0 remaining=4
+GROWTH34_MESSAGE {"translate":"riftstrata.progression.life_grown","with":["34"]}
+GROWTH34_LIFE count=8 lifeCap=36.0 remaining=3
+GROWTH34_MESSAGE {"translate":"riftstrata.progression.life_grown","with":["36"]}
+GROWTH34_LIFE count=9 lifeCap=38.0 remaining=2
+GROWTH34_MESSAGE {"translate":"riftstrata.progression.life_grown","with":["38"]}
+GROWTH34_LIFE count=10 lifeCap=40.0 remaining=1
+GROWTH34_MESSAGE {"translate":"riftstrata.progression.life_grown","with":["40"]}
+[01:03:15] [Server thread/INFO] [minecraft/MinecraftServer]: RiftFreshQA has made the advancement [Starlight in Hand]
+GROWTH34_MANA count=1 manaCap=40 actual=40.0 remaining=9
+GROWTH34_MESSAGE {"translate":"riftstrata.progression.mana_grown","with":["40"]}
+GROWTH34_MANA count=2 manaCap=60 actual=60.0 remaining=8
+GROWTH34_MESSAGE {"translate":"riftstrata.progression.mana_grown","with":["60"]}
+GROWTH34_MANA count=3 manaCap=80 actual=80.0 remaining=7
+GROWTH34_MESSAGE {"translate":"riftstrata.progression.mana_grown","with":["80"]}
+GROWTH34_MANA count=4 manaCap=100 actual=100.0 remaining=6
+GROWTH34_MESSAGE {"translate":"riftstrata.progression.mana_grown","with":["100"]}
+GROWTH34_MANA count=5 manaCap=120 actual=120.0 remaining=5
+GROWTH34_MESSAGE {"translate":"riftstrata.progression.mana_grown","with":["120"]}
+GROWTH34_MANA count=6 manaCap=140 actual=140.0 remaining=4
+GROWTH34_MESSAGE {"translate":"riftstrata.progression.mana_grown","with":["140"]}
+GROWTH34_MANA count=7 manaCap=160 actual=160.0 remaining=3
+GROWTH34_MESSAGE {"translate":"riftstrata.progression.mana_grown","with":["160"]}
+GROWTH34_MANA count=8 manaCap=180 actual=180.0 remaining=2
+GROWTH34_MESSAGE {"translate":"riftstrata.progression.mana_grown","with":["180"]}
+GROWTH34_MANA count=9 manaCap=200 actual=200.0 remaining=1
+GROWTH34_MESSAGE {"translate":"riftstrata.progression.mana_grown","with":["200"]}
+GROWTH34_MAX_PASS hp=40.0 max40 mana200 extras1/1
+GROWTH34_MESSAGE {"translate":"riftstrata.progression.life_limit"}
+GROWTH34_MESSAGE {"translate":"riftstrata.progression.mana_limit"}
+GROWTH34_CAST 1 mana=200.0->188.0 damage=1 immediateCooldownNoCost=true
+GROWTH34_CAST 2 mana=188.0->176.0 damage=2 immediateCooldownNoCost=true
+GROWTH34_CAST 3 mana=176.0->164.0 damage=3 immediateCooldownNoCost=true
+GROWTH34_CAST 4 mana=164.0->152.0 damage=4 immediateCooldownNoCost=true
+GROWTH34_CAST 5 mana=152.0->140.0 damage=5 immediateCooldownNoCost=true
+GROWTH34_CAST 6 mana=140.0->128.0 damage=6 immediateCooldownNoCost=true
+GROWTH34_CAST 7 mana=128.0->116.0 damage=7 immediateCooldownNoCost=true
+GROWTH34_CAST 8 mana=116.0->104.0 damage=8 immediateCooldownNoCost=true
+GROWTH34_CAST 9 mana=104.0->92.0 damage=9 immediateCooldownNoCost=true
+GROWTH34_CAST 10 mana=92.0->80.0 damage=10 immediateCooldownNoCost=true
+GROWTH34_CAST 11 mana=80.0->68.0 damage=11 immediateCooldownNoCost=true
+GROWTH34_CAST 12 mana=68.0->56.0 damage=12 immediateCooldownNoCost=true
+GROWTH34_CAST 13 mana=56.0->44.0 damage=13 immediateCooldownNoCost=true
+GROWTH34_CAST 14 mana=44.0->32.0 damage=14 immediateCooldownNoCost=true
+GROWTH34_CAST 15 mana=32.0->20.0 damage=15 immediateCooldownNoCost=true
+GROWTH34_CAST 16 mana=20.0->8.0 damage=16 immediateCooldownNoCost=true
+GROWTH34_MESSAGE {"translate":"riftstrata.progression.insufficient","with":["4"]}
+GROWTH34_INSUFFICIENT_PASS before8 after8 damage16
+GROWTH34_END PASS_WARM same=bdc15b0c-f947-3675-8118-4e2000a91d66 pos=(-313.46000000000015, 102.0, -505.5) mana=8.0 hp=37.875 max200=200 inventory=[1 iron_pickaxe, 1 iron_sword, 1 pattern_ring_serpent, 5 oak_planks, 1 egg, 6 dirt, 6 bread, 1 paper, 1 starlight_staff, 26 cobblestone, 1 diorite, 12 arrow, 9 shadow_scale, 6 wheat, 1 life_crystal, 1 mana_crystal, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air, 2 obsidian, 1 stone_sword, 0 air, 3 stick]
+GROWTH34_COMPLETE_FOR_STOP
+[01:03:32] [Server thread/INFO] [minecraft/MinecraftServer]: Saving the game (this may take a moment!)
+[01:03:32] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (Growth34Synthetic): All chunks are saved
+[01:03:32] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[01:03:32] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (far_rift): All chunks are saved
+[01:03:32] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[01:03:32] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+[01:03:32] [Server thread/INFO] [minecraft/MinecraftServer]: Saved the game
+[01:03:32] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping the server
+[01:03:32] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[01:03:32] [Server thread/INFO] [minecraft/MinecraftServer]: Saving players
+[01:03:32] [Server thread/INFO] [minecraft/MinecraftServer]: Saving worlds
+[01:03:33] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Bench948123]'/minecraft:overworld
+[01:03:34] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Bench948123]'/minecraft:the_end
+[01:03:34] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Bench948123]'/riftstrata:far_rift
+[01:03:34] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Bench948123]'/minecraft:the_nether
+[01:03:34] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (Growth34Synthetic): All chunks are saved
+[01:03:34] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[01:03:34] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (far_rift): All chunks are saved
+[01:03:34] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[01:03:34] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved

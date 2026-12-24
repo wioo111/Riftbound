@@ -1,0 +1,54 @@
+{
+  "warm": {
+    "raw": "bd0ba578f636880a8c03d1a8243a41872a25a66127960e7e5d8a2441a9c1c316",
+    "shaPlayer": "5d87e0e9ddadc9b5f32e0f9c30722f35a9696161f4981365ea6509ce41c34ed9",
+    "growth": {
+      "currentMana": 8.0,
+      "lifeCrystals": 10,
+      "manaCrystals": 9
+    },
+    "health": 37.875,
+    "derivedModifier": {
+      "Amount": 20.0,
+      "Operation": 0,
+      "UUID": [
+        1180864204,
+        -1164949795,
+        -1715510655,
+        938546638
+      ],
+      "Name": "Riftstrata life crystals"
+    },
+    "crystalExtras": [
+      1,
+      1
+    ],
+    "staffDamage": 16
+  },
+  "cold": {
+    "raw": "7843bd26c0512752174d24b33a54e8da8c7485ce4580277e2562cae278ed5128",
+    "shaPlayer": "68a203270ade46a597b6a69675da125137fe129626852f0533c25244dd1d718f",
+    "growth": {
+      "currentMana": 59.96007537841797,
+      "lifeCrystals": 10,
+      "manaCrystals": 9
+    },
+    "health": 38.875,
+    "derivedModifier": {
+      "Amount": 20.0,
+      "Operation": 0,
+      "UUID": [
+        1180864204,
+        -1164949795,
+        -1715510655,
+        938546638
+      ],
+      "Name": "Riftstrata life crystals"
+    },
+    "crystalExtras": [
+      1,
+      1
+    ],
+    "staffDamage": 16
+  }
+}
