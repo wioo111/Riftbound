@@ -7,7 +7,7 @@
       "element": {
         "element_type": "minecraft:single_pool_element",
         "location": "riftstrata:wild_badlands/settlement_a",
-        "processors": "minecraft:empty",
+        "processors": "riftstrata:long_night_frame_anchor",
         "projection": "rigid"
       }
     },

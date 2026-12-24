@@ -13,7 +13,7 @@ import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.RegistryObject;
 
-/** Repairs only the authored Lost Village item frame's local anchor during placement. */
+/** Repairs only the authored village frame and two exact Badlands hunter display anchors during placement. */
 public final class VillageFrameAnchor extends StructureProcessor {
     private static final VillageFrameAnchor INSTANCE = new VillageFrameAnchor();
     private static final Codec<VillageFrameAnchor> CODEC = Codec.unit(INSTANCE);
@@ -30,13 +30,35 @@ public final class VillageFrameAnchor extends StructureProcessor {
         StructureTemplate.StructureEntityInfo original, StructureTemplate.StructureEntityInfo current,
         StructurePlaceSettings settings, StructureTemplate template) {
         var tag = current.nbt;
-        if (!original.blockPos.equals(LongNightVillages.FRAME) || !"minecraft:item_frame".equals(tag.getString("id"))
-            || !tag.contains("TileX", Tag.TAG_INT) || !tag.contains("TileY", Tag.TAG_INT) || !tag.contains("TileZ", Tag.TAG_INT)
-            || tag.getInt("TileX") != 18 || tag.getInt("TileY") != 7 || tag.getInt("TileZ") != 15) return current;
+        boolean villageFrame = original.blockPos.equals(LongNightVillages.FRAME)
+            && "minecraft:item_frame".equals(tag.getString("id"))
+            && tag.contains("TileX", Tag.TAG_INT) && tag.contains("TileY", Tag.TAG_INT) && tag.contains("TileZ", Tag.TAG_INT)
+            && tag.getInt("TileX") == 18 && tag.getInt("TileY") == 7 && tag.getInt("TileZ") == 15;
+        if (!villageFrame && !hunterFrame(original.blockPos, tag)) return current;
         var copy = tag.copy();
         copy.putInt("TileX", current.blockPos.getX());
         copy.putInt("TileY", current.blockPos.getY());
         copy.putInt("TileZ", current.blockPos.getZ());
         return new StructureTemplate.StructureEntityInfo(current.pos, current.blockPos, copy);
+    }
+    private static boolean hunterFrame(BlockPos local, net.minecraft.nbt.CompoundTag tag) {
+        if (!"minecraft:item_frame".equals(tag.getString("id"))
+            || !tag.contains("RiftstrataHunterProp", Tag.TAG_BYTE) || tag.getByte("RiftstrataHunterProp") != 1
+            || !tag.contains("TileX", Tag.TAG_INT) || !tag.contains("TileY", Tag.TAG_INT) || !tag.contains("TileZ", Tag.TAG_INT)
+            || tag.getInt("TileX") != local.getX() || tag.getInt("TileY") != local.getY()
+            || tag.getInt("TileZ") != local.getZ() || !tag.contains("Facing", Tag.TAG_BYTE)
+            || !tag.contains("Item", Tag.TAG_COMPOUND) || tag.getBoolean("Fixed") || tag.getBoolean("Invulnerable")) return false;
+        var item = tag.getCompound("Item");
+        if (!item.contains("Count", Tag.TAG_BYTE) || item.getByte("Count") != 1) return false;
+        if (local.equals(new BlockPos(8, 9, 15))) {
+            return tag.getByte("Facing") == 3 && "minecraft:arrow".equals(item.getString("id")) && !item.contains("tag");
+        }
+        if (local.equals(new BlockPos(8, 9, 9))) {
+            return tag.getByte("Facing") == 2 && "minecraft:shield".equals(item.getString("id"))
+                && item.contains("tag", Tag.TAG_COMPOUND)
+                && item.getCompound("tag").contains("Damage", Tag.TAG_INT)
+                && item.getCompound("tag").getInt("Damage") == 335;
+        }
+        return false;
     }
 }

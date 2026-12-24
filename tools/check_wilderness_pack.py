@@ -6,6 +6,7 @@ from pathlib import Path
 from zipfile import ZipFile
 import wild_dungeon_loot as loot
 import wild_dungeon_residents as residents
+import wild_hunter_props as hunter
 
 def coords(values):
     return tuple(int.from_bytes(v,"big",signed=True) for v in values)
@@ -24,6 +25,8 @@ def check(jar):
         id = "wild_badlands/settlement"
         pool = json.loads(z.read(main+"worldgen/template_pool/"+id+".json"))
         assert {row["element"]["location"] for row in pool["elements"]} == {f"riftstrata:{id}_a", f"riftstrata:{id}_b"}
+        assert {row["element"]["location"]:row["element"]["processors"] for row in pool["elements"]} == {
+            f"riftstrata:{id}_a":hunter.PROC, f"riftstrata:{id}_b":"minecraft:empty"}
         valid = []
         for suffix, wanted in zip(("_a","_b"), residents.VILLAGES):
             path = main+"structures/"+id+suffix+".nbt"
@@ -64,8 +67,8 @@ def check(jar):
                 assert layout[x,6,zpos][0] == "minecraft:dark_oak_planks"
                 assert layout[x,7,zpos][0] in residents.AIR
                 assert layout[x,8,zpos][0] in residents.AIR
-            actors = [(e["nbt"][1]["id"][1], coords(e["blockPos"][1])) for e in root["entities"][1]]
-            assert actors == [(f"riftstrata:{name}",pos) for name,pos in wanted]
+            hunter.split_actors(root,wanted,suffix=="_a")
+            if suffix=="_a":hunter.geometry(root)
             cache_tables = {b.get("LootTable",(0,""))[1] for b in loot.barrels(gzip.decompress(z.read(path)))}
             assert {f"riftstrata:chests/wilderness/{name}" for name in ("chapel","grave","hunter","tower")} <= cache_tables
             valid.append(path)
@@ -74,10 +77,17 @@ def check(jar):
         actual_sounds = json.loads(z.read("assets/riftstrata/sounds.json"))
         for s in [k for k in actual_sounds if k.startswith("wild.")]+["wild_cache_latch"]:
             row=actual_sounds[s]
-            assert all("assets/riftstrata/sounds/"+name.split(":",1)[1]+".ogg" in names for name in row["sounds"])
+            # Forge 1.20.1 accepts both string and explicit attenuation file entries.
+            for entry in row["sounds"]:
+                if isinstance(entry,dict):
+                    assert entry.get("type","file")=="file"
+                    name=entry["name"]
+                else:name=entry
+                assert isinstance(name,str) and name.startswith("riftstrata:")
+                assert "assets/riftstrata/sounds/"+name.split(":",1)[1]+".ogg" in names
             for lang in ("zh_cn","en_us"):
                 assert row["subtitle"] in json.loads(z.read(f"assets/riftstrata/lang/{lang}.json"))
-        print(f"PASS package: {len(valid)} active settlement variants with both ramps, 6 resident records, 12 wilderness caches, bilingual sound assets")
+        print(f"PASS package: {len(valid)} active settlement variants with both ramps, exact original resident records, two ordinary hunter display remnants, 12 wilderness caches, bilingual sound assets")
 
 if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
