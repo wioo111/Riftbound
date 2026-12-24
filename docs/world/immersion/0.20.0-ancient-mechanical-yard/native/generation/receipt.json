@@ -1,0 +1,867 @@
+{
+  "seed": 12001,
+  "production_sha": "942303e69643d272caf5f0667fbbdb1dad8b196c2d99eb54852bb4183efe8715",
+  "fixture_sha": "4a2fd244ac15202210832a0f29d4a8cc9cd8070bdb72b6502227397298618075",
+  "raw_sha": "d5cf055d996b6a82668ed85c3c1e555c7c83ac607e2fcf40bd19d2f7702771a9",
+  "exit": 0,
+  "dimensions": [
+    "minecraft:overworld",
+    "minecraft:the_end",
+    "minecraft:the_nether",
+    "riftstrata:far_rift"
+  ],
+  "stop": [
+    "observer-terminal"
+  ],
+  "events": [
+    "ARM_READY seed=12001 sites=1 initial_full=0 zero_force=true",
+    "BEGIN site=yard center=-220,-150 initial=(-3607.5, 240.0, -2391.5) far=true",
+    "LOAD site=yard x=-221 z=-151 new=true",
+    "LOAD site=yard x=-221 z=-150 new=true",
+    "LOAD site=yard x=-221 z=-149 new=true",
+    "LOAD site=yard x=-220 z=-149 new=true",
+    "LOAD site=yard x=-220 z=-150 new=true",
+    "LOAD site=yard x=-220 z=-151 new=true",
+    "LOAD site=yard x=-219 z=-151 new=true",
+    "LOAD site=yard x=-219 z=-150 new=true",
+    "LOAD site=yard x=-219 z=-149 new=true",
+    "WINDOW site=yard ticks=379 full=9 new=9 distance=96.0 force=0 creative=true",
+    "PASS_PLAYER_WINDOWS seed=12001 sites=1",
+    "READY_FOR_CLEAN_STOP"
+  ],
+  "new_full_windows": {
+    "yard": true
+  },
+  "clean": true,
+  "donor_unchanged": true,
+  "forcing": false,
+  "eligible_denominator": "9 FULL each selected window; no general frequency or chunk-generation CPU-time claim",
+  "positive": {
+    "yard": false
+  },
+  "cold": {
+    "yard": {
+      "qualified": false,
+      "field": {
+        "stand_count": 47,
+        "connected": 0,
+        "spans": [
+          -198,
+          -198
+        ],
+        "pad_links": 0,
+        "escapes": [],
+        "spawn_col_height": null,
+        "qualified": false,
+        "natural_heights": [
+          [
+            0,
+            0,
+            122
+          ],
+          [
+            0,
+            1,
+            null
+          ],
+          [
+            0,
+            2,
+            124
+          ],
+          [
+            0,
+            3,
+            null
+          ],
+          [
+            0,
+            4,
+            null
+          ],
+          [
+            0,
+            5,
+            122
+          ],
+          [
+            0,
+            6,
+            null
+          ],
+          [
+            0,
+            7,
+            null
+          ],
+          [
+            1,
+            0,
+            123
+          ],
+          [
+            1,
+            1,
+            123
+          ],
+          [
+            1,
+            2,
+            124
+          ],
+          [
+            1,
+            3,
+            124
+          ],
+          [
+            1,
+            4,
+            null
+          ],
+          [
+            1,
+            5,
+            null
+          ],
+          [
+            1,
+            6,
+            122
+          ],
+          [
+            1,
+            7,
+            null
+          ],
+          [
+            2,
+            0,
+            null
+          ],
+          [
+            2,
+            1,
+            null
+          ],
+          [
+            2,
+            2,
+            124
+          ],
+          [
+            2,
+            3,
+            null
+          ],
+          [
+            2,
+            4,
+            123
+          ],
+          [
+            2,
+            5,
+            123
+          ],
+          [
+            2,
+            6,
+            null
+          ],
+          [
+            2,
+            7,
+            null
+          ],
+          [
+            3,
+            0,
+            null
+          ],
+          [
+            3,
+            1,
+            124
+          ],
+          [
+            3,
+            2,
+            125
+          ],
+          [
+            3,
+            3,
+            124
+          ],
+          [
+            3,
+            4,
+            null
+          ],
+          [
+            3,
+            5,
+            null
+          ],
+          [
+            3,
+            6,
+            null
+          ],
+          [
+            3,
+            7,
+            122
+          ],
+          [
+            4,
+            0,
+            124
+          ],
+          [
+            4,
+            1,
+            125
+          ],
+          [
+            4,
+            2,
+            125
+          ],
+          [
+            4,
+            3,
+            125
+          ],
+          [
+            4,
+            4,
+            null
+          ],
+          [
+            4,
+            5,
+            124
+          ],
+          [
+            4,
+            6,
+            123
+          ],
+          [
+            4,
+            7,
+            null
+          ],
+          [
+            5,
+            0,
+            125
+          ],
+          [
+            5,
+            1,
+            125
+          ],
+          [
+            5,
+            2,
+            125
+          ],
+          [
+            5,
+            3,
+            125
+          ],
+          [
+            5,
+            4,
+            124
+          ],
+          [
+            5,
+            5,
+            124
+          ],
+          [
+            5,
+            6,
+            124
+          ],
+          [
+            5,
+            7,
+            123
+          ],
+          [
+            6,
+            0,
+            null
+          ],
+          [
+            6,
+            1,
+            125
+          ],
+          [
+            6,
+            2,
+            125
+          ],
+          [
+            6,
+            3,
+            125
+          ],
+          [
+            6,
+            4,
+            125
+          ],
+          [
+            6,
+            5,
+            125
+          ],
+          [
+            6,
+            6,
+            null
+          ],
+          [
+            6,
+            7,
+            124
+          ],
+          [
+            7,
+            0,
+            null
+          ],
+          [
+            7,
+            1,
+            null
+          ],
+          [
+            7,
+            2,
+            125
+          ],
+          [
+            7,
+            3,
+            125
+          ],
+          [
+            7,
+            4,
+            125
+          ],
+          [
+            7,
+            5,
+            125
+          ],
+          [
+            7,
+            6,
+            125
+          ],
+          [
+            7,
+            7,
+            125
+          ],
+          [
+            8,
+            0,
+            null
+          ],
+          [
+            8,
+            1,
+            125
+          ],
+          [
+            8,
+            2,
+            125
+          ],
+          [
+            8,
+            3,
+            126
+          ],
+          [
+            8,
+            4,
+            126
+          ],
+          [
+            8,
+            5,
+            null
+          ],
+          [
+            8,
+            6,
+            126
+          ],
+          [
+            8,
+            7,
+            126
+          ]
+        ],
+        "approaches": []
+      },
+      "origin": [
+        -3521,
+        122,
+        -2391
+      ],
+      "child": {
+        "BB": [
+          -3525,
+          122,
+          -2391,
+          -3521,
+          124,
+          -2387
+        ],
+        "PosZ": -2391,
+        "PosX": -3521,
+        "pool_element": {
+          "location": "riftstrata:ancient/mechanical_yard",
+          "processors": "minecraft:empty",
+          "projection": "rigid",
+          "element_type": "minecraft:single_pool_element"
+        },
+        "PosY": 122,
+        "rotation": "CLOCKWISE_90",
+        "id": "minecraft:jigsaw",
+        "GD": 0,
+        "O": -1,
+        "ground_level_delta": 1,
+        "junctions": []
+      },
+      "all_children": [
+        {
+          "BB": [
+            -3518,
+            97,
+            -2400,
+            -3504,
+            131,
+            -2376
+          ],
+          "PosZ": -2400,
+          "PosX": -3504,
+          "pool_element": {
+            "location": "riftstrata:ancient/waystation_living_railway",
+            "processors": "minecraft:empty",
+            "projection": "rigid",
+            "element_type": "minecraft:single_pool_element"
+          },
+          "PosY": 97,
+          "rotation": "CLOCKWISE_90",
+          "id": "minecraft:jigsaw",
+          "GD": 0,
+          "O": -1,
+          "ground_level_delta": 1,
+          "junctions": [
+            {
+              "source_z": -2388,
+              "source_x": -3503,
+              "delta_y": 1,
+              "source_ground_y": 98,
+              "dest_proj": "rigid"
+            },
+            {
+              "source_z": -2397,
+              "source_x": -3503,
+              "delta_y": 10,
+              "source_ground_y": 98,
+              "dest_proj": "rigid"
+            },
+            {
+              "source_z": -2381,
+              "source_x": -3503,
+              "delta_y": 1,
+              "source_ground_y": 98,
+              "dest_proj": "rigid"
+            },
+            {
+              "source_z": -2395,
+              "source_x": -3503,
+              "delta_y": 1,
+              "source_ground_y": 98,
+              "dest_proj": "rigid"
+            },
+            {
+              "source_z": -2379,
+              "source_x": -3519,
+              "delta_y": 10,
+              "source_ground_y": 98,
+              "dest_proj": "rigid"
+            }
+          ]
+        },
+        {
+          "BB": [
+            -3503,
+            98,
+            -2391,
+            -3495,
+            102,
+            -2385
+          ],
+          "PosZ": -2391,
+          "PosX": -3495,
+          "pool_element": {
+            "location": "riftstrata:ancient/living_storage",
+            "processors": "minecraft:empty",
+            "projection": "rigid",
+            "element_type": "minecraft:single_pool_element"
+          },
+          "PosY": 98,
+          "rotation": "CLOCKWISE_90",
+          "id": "minecraft:jigsaw",
+          "GD": 0,
+          "O": -1,
+          "ground_level_delta": 0,
+          "junctions": [
+            {
+              "source_z": -2388,
+              "source_x": -3504,
+              "delta_y": -1,
+              "source_ground_y": 98,
+              "dest_proj": "rigid"
+            }
+          ]
+        },
+        {
+          "BB": [
+            -3503,
+            107,
+            -2401,
+            -3493,
+            113,
+            -2393
+          ],
+          "PosZ": -2401,
+          "PosX": -3493,
+          "pool_element": {
+            "location": "riftstrata:ancient/mechanical_forge",
+            "processors": "minecraft:empty",
+            "projection": "rigid",
+            "element_type": "minecraft:single_pool_element"
+          },
+          "PosY": 107,
+          "rotation": "CLOCKWISE_90",
+          "id": "minecraft:jigsaw",
+          "GD": 0,
+          "O": -1,
+          "ground_level_delta": -9,
+          "junctions": [
+            {
+              "source_z": -2397,
+              "source_x": -3504,
+              "delta_y": -10,
+              "source_ground_y": 98,
+              "dest_proj": "rigid"
+            }
+          ]
+        },
+        {
+          "BB": [
+            -3503,
+            98,
+            -2384,
+            -3495,
+            102,
+            -2378
+          ],
+          "PosZ": -2384,
+          "PosX": -3495,
+          "pool_element": {
+            "location": "riftstrata:ancient/living_quarters",
+            "processors": "minecraft:empty",
+            "projection": "rigid",
+            "element_type": "minecraft:single_pool_element"
+          },
+          "PosY": 98,
+          "rotation": "CLOCKWISE_90",
+          "id": "minecraft:jigsaw",
+          "GD": 0,
+          "O": -1,
+          "ground_level_delta": 0,
+          "junctions": [
+            {
+              "source_z": -2381,
+              "source_x": -3504,
+              "delta_y": -1,
+              "source_ground_y": 98,
+              "dest_proj": "rigid"
+            }
+          ]
+        },
+        {
+          "BB": [
+            -3503,
+            98,
+            -2398,
+            -3495,
+            102,
+            -2392
+          ],
+          "PosZ": -2398,
+          "PosX": -3495,
+          "pool_element": {
+            "location": "riftstrata:ancient/living_power",
+            "processors": "minecraft:empty",
+            "projection": "rigid",
+            "element_type": "minecraft:single_pool_element"
+          },
+          "PosY": 98,
+          "rotation": "CLOCKWISE_90",
+          "id": "minecraft:jigsaw",
+          "GD": 0,
+          "O": -1,
+          "ground_level_delta": 0,
+          "junctions": [
+            {
+              "source_z": -2395,
+              "source_x": -3504,
+              "delta_y": -1,
+              "source_ground_y": 98,
+              "dest_proj": "rigid"
+            }
+          ]
+        },
+        {
+          "BB": [
+            -3529,
+            107,
+            -2383,
+            -3519,
+            113,
+            -2375
+          ],
+          "PosZ": -2383,
+          "PosX": -3519,
+          "pool_element": {
+            "location": "riftstrata:ancient/lower_court_cache",
+            "processors": "minecraft:empty",
+            "projection": "rigid",
+            "element_type": "minecraft:single_pool_element"
+          },
+          "PosY": 107,
+          "rotation": "CLOCKWISE_90",
+          "id": "minecraft:jigsaw",
+          "GD": 0,
+          "O": -1,
+          "ground_level_delta": -9,
+          "junctions": [
+            {
+              "source_z": -2379,
+              "source_x": -3518,
+              "delta_y": -10,
+              "source_ground_y": 98,
+              "dest_proj": "rigid"
+            }
+          ]
+        },
+        {
+          "BB": [
+            -3525,
+            122,
+            -2391,
+            -3521,
+            124,
+            -2387
+          ],
+          "PosZ": -2391,
+          "PosX": -3521,
+          "pool_element": {
+            "location": "riftstrata:ancient/mechanical_yard",
+            "processors": "minecraft:empty",
+            "projection": "rigid",
+            "element_type": "minecraft:single_pool_element"
+          },
+          "PosY": 122,
+          "rotation": "CLOCKWISE_90",
+          "id": "minecraft:jigsaw",
+          "GD": 0,
+          "O": -1,
+          "ground_level_delta": 1,
+          "junctions": []
+        }
+      ],
+      "old_same": true,
+      "authored_size": 75,
+      "mismatch": [
+        [
+          [
+            0,
+            1,
+            0
+          ],
+          {
+            "Name": "minecraft:ochre_froglight"
+          },
+          {
+            "Properties": {
+              "axis": "y"
+            },
+            "Name": "minecraft:ochre_froglight"
+          }
+        ],
+        [
+          [
+            4,
+            1,
+            4
+          ],
+          {
+            "Name": "minecraft:ochre_froglight"
+          },
+          {
+            "Properties": {
+              "axis": "y"
+            },
+            "Name": "minecraft:ochre_froglight"
+          }
+        ]
+      ],
+      "air_drift": [],
+      "foundation": [
+        {
+          "Properties": {
+            "snowy": "false"
+          },
+          "Name": "minecraft:grass_block"
+        },
+        {
+          "Properties": {
+            "snowy": "false"
+          },
+          "Name": "minecraft:grass_block"
+        },
+        {
+          "Properties": {
+            "snowy": "false"
+          },
+          "Name": "minecraft:grass_block"
+        },
+        {
+          "Properties": {
+            "snowy": "false"
+          },
+          "Name": "minecraft:grass_block"
+        },
+        {
+          "Properties": {
+            "snowy": "false"
+          },
+          "Name": "minecraft:grass_block"
+        },
+        {
+          "Name": "minecraft:dirt"
+        },
+        {
+          "Name": "minecraft:dirt"
+        },
+        {
+          "Name": "minecraft:dirt"
+        },
+        {
+          "Name": "minecraft:dirt"
+        },
+        {
+          "Name": "minecraft:dirt"
+        },
+        {
+          "Name": "minecraft:dirt"
+        },
+        {
+          "Name": "minecraft:dirt"
+        },
+        {
+          "Name": "minecraft:dirt"
+        },
+        {
+          "Name": "minecraft:dirt"
+        },
+        {
+          "Name": "minecraft:dirt"
+        },
+        {
+          "Name": "minecraft:dirt"
+        },
+        {
+          "Name": "minecraft:dirt"
+        },
+        {
+          "Name": "minecraft:stone"
+        },
+        {
+          "Name": "minecraft:dirt"
+        },
+        {
+          "Name": "minecraft:stone"
+        },
+        {
+          "Name": "minecraft:dirt"
+        },
+        {
+          "Name": "minecraft:dirt"
+        },
+        {
+          "Name": "minecraft:stone"
+        },
+        {
+          "Name": "minecraft:dirt"
+        },
+        {
+          "Name": "minecraft:stone"
+        }
+      ],
+      "footing": true,
+      "signs": [
+        {
+          "back_text": {
+            "has_glowing_text": 0,
+            "color": "black",
+            "messages": [
+              "{\"text\":\"\"}",
+              "{\"text\":\"\"}",
+              "{\"text\":\"\"}",
+              "{\"text\":\"\"}"
+            ]
+          },
+          "keepPacked": 0,
+          "is_waxed": 1,
+          "x": -3523,
+          "y": 124,
+          "z": -2391,
+          "id": "minecraft:sign",
+          "front_text": {
+            "has_glowing_text": 1,
+            "color": "yellow",
+            "messages": [
+              "{\"translate\":\"riftstrata.wayfinding.sign.mechanical_yard_switch\"}",
+              "{\"translate\":\"riftstrata.wayfinding.sign.mechanical_yard_night\"}",
+              "{\"translate\":\"riftstrata.wayfinding.sign.mechanical_yard_outward\"}",
+              "{\"text\":\"\"}"
+            ]
+          }
+        }
+      ],
+      "sign_ok": true,
+      "boundary": "native stored original pieces, new actual platform and signal blocks; field and gameplay independently checked"
+    }
+  }
+}
