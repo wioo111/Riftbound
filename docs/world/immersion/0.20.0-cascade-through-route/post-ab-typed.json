@@ -1,0 +1,936 @@
+{
+  "arms": {
+    "A": {
+      "raw_sha": "9dab37552bd4b154a1b7106f98d29a24c3f05478c952a329f31d8b1a5bc2b1f6",
+      "terminal_sha": "84fa29782efdd0e5f395e91d743f6b50ec6e78f079c00ac6daabda66b763b2c2",
+      "region_sha": "fab192a0b8e742f5d0e89c004af93f24de51f2a2ca07a777c12c2fe67412f8bf",
+      "strict_original_scout": true,
+      "origin": [
+        -151,
+        24,
+        -135
+      ],
+      "full9": true,
+      "forced": [],
+      "exact_seal": [
+        [
+          [
+            0,
+            0,
+            0
+          ],
+          {
+            "Name": "minecraft:tuff"
+          }
+        ],
+        [
+          [
+            0,
+            1,
+            0
+          ],
+          {
+            "Properties": {
+              "level": "8"
+            },
+            "Name": "minecraft:water"
+          }
+        ],
+        [
+          [
+            0,
+            2,
+            0
+          ],
+          {
+            "Properties": {
+              "level": "0"
+            },
+            "Name": "minecraft:water"
+          }
+        ],
+        [
+          [
+            0,
+            3,
+            0
+          ],
+          {
+            "Name": "minecraft:glass"
+          }
+        ],
+        [
+          [
+            -1,
+            1,
+            0
+          ],
+          {
+            "Name": "minecraft:glass"
+          }
+        ],
+        [
+          [
+            1,
+            1,
+            0
+          ],
+          {
+            "Name": "minecraft:glass"
+          }
+        ],
+        [
+          [
+            0,
+            1,
+            -1
+          ],
+          {
+            "Name": "minecraft:glass"
+          }
+        ],
+        [
+          [
+            0,
+            1,
+            1
+          ],
+          {
+            "Name": "minecraft:glass"
+          }
+        ],
+        [
+          [
+            -1,
+            2,
+            0
+          ],
+          {
+            "Name": "minecraft:glass"
+          }
+        ],
+        [
+          [
+            1,
+            2,
+            0
+          ],
+          {
+            "Name": "minecraft:glass"
+          }
+        ],
+        [
+          [
+            0,
+            2,
+            -1
+          ],
+          {
+            "Name": "minecraft:glass"
+          }
+        ],
+        [
+          [
+            0,
+            2,
+            1
+          ],
+          {
+            "Name": "minecraft:glass"
+          }
+        ]
+      ],
+      "base_stone_floor": {
+        "Name": "minecraft:tuff"
+      },
+      "under": {
+        "Name": "minecraft:diorite"
+      },
+      "native_sources": [
+        [
+          -4,
+          0,
+          4
+        ],
+        [
+          -4,
+          1,
+          4
+        ],
+        [
+          -4,
+          2,
+          4
+        ],
+        [
+          -4,
+          3,
+          4
+        ],
+        [
+          -3,
+          0,
+          4
+        ],
+        [
+          -3,
+          1,
+          4
+        ],
+        [
+          -3,
+          2,
+          4
+        ],
+        [
+          -2,
+          0,
+          4
+        ],
+        [
+          -2,
+          1,
+          4
+        ],
+        [
+          -2,
+          2,
+          4
+        ],
+        [
+          2,
+          2,
+          4
+        ]
+      ],
+      "standing18": [
+        [
+          -4,
+          0
+        ],
+        [
+          -3,
+          -2
+        ],
+        [
+          -3,
+          0
+        ],
+        [
+          -3,
+          1
+        ],
+        [
+          -2,
+          -3
+        ],
+        [
+          -2,
+          -2
+        ],
+        [
+          -2,
+          -1
+        ],
+        [
+          -2,
+          0
+        ],
+        [
+          -2,
+          1
+        ],
+        [
+          -2,
+          2
+        ],
+        [
+          -1,
+          -3
+        ],
+        [
+          -1,
+          -2
+        ],
+        [
+          -1,
+          -1
+        ],
+        [
+          -1,
+          1
+        ],
+        [
+          0,
+          -3
+        ],
+        [
+          0,
+          -2
+        ],
+        [
+          1,
+          -2
+        ],
+        [
+          1,
+          -1
+        ]
+      ],
+      "connected_boundary": [
+        [
+          -4,
+          0
+        ]
+      ],
+      "lane5": [
+        [
+          -2,
+          -2
+        ],
+        [
+          -2,
+          -1
+        ],
+        [
+          -2,
+          0
+        ],
+        [
+          -2,
+          1
+        ],
+        [
+          -2,
+          2
+        ]
+      ],
+      "functional_cold_geometry": true
+    },
+    "B": {
+      "raw_sha": "15a25804883ae5be1113a2cf1e45e9f5f0d4a0d8e949d86cba99d8924f6e2f50",
+      "terminal_sha": "0a990627494644ffa0c62985908afb7aadd35e48f7f43850b16c0128822be5a7",
+      "region_sha": "85dbeb4df81a5c2c3dc0c8859d2fa37e5606035a05d34cd9e09ea112ae833d7f",
+      "strict_original_scout": false,
+      "origin": [
+        -151,
+        24,
+        -135
+      ],
+      "full9": true,
+      "forced": [],
+      "exact_seal": [
+        [
+          [
+            0,
+            0,
+            0
+          ],
+          {
+            "Name": "minecraft:diorite"
+          }
+        ],
+        [
+          [
+            0,
+            1,
+            0
+          ],
+          {
+            "Properties": {
+              "level": "8"
+            },
+            "Name": "minecraft:water"
+          }
+        ],
+        [
+          [
+            0,
+            2,
+            0
+          ],
+          {
+            "Properties": {
+              "level": "0"
+            },
+            "Name": "minecraft:water"
+          }
+        ],
+        [
+          [
+            0,
+            3,
+            0
+          ],
+          {
+            "Name": "minecraft:glass"
+          }
+        ],
+        [
+          [
+            -1,
+            1,
+            0
+          ],
+          {
+            "Name": "minecraft:glass"
+          }
+        ],
+        [
+          [
+            1,
+            1,
+            0
+          ],
+          {
+            "Name": "minecraft:glass"
+          }
+        ],
+        [
+          [
+            0,
+            1,
+            -1
+          ],
+          {
+            "Name": "minecraft:glass"
+          }
+        ],
+        [
+          [
+            0,
+            1,
+            1
+          ],
+          {
+            "Name": "minecraft:glass"
+          }
+        ],
+        [
+          [
+            -1,
+            2,
+            0
+          ],
+          {
+            "Name": "minecraft:glass"
+          }
+        ],
+        [
+          [
+            1,
+            2,
+            0
+          ],
+          {
+            "Name": "minecraft:glass"
+          }
+        ],
+        [
+          [
+            0,
+            2,
+            -1
+          ],
+          {
+            "Name": "minecraft:glass"
+          }
+        ],
+        [
+          [
+            0,
+            2,
+            1
+          ],
+          {
+            "Name": "minecraft:glass"
+          }
+        ]
+      ],
+      "base_stone_floor": {
+        "Name": "minecraft:diorite"
+      },
+      "under": {
+        "Name": "minecraft:diorite"
+      },
+      "native_sources": [
+        [
+          -4,
+          0,
+          4
+        ],
+        [
+          -4,
+          1,
+          4
+        ],
+        [
+          -4,
+          2,
+          4
+        ],
+        [
+          -4,
+          3,
+          4
+        ],
+        [
+          -3,
+          0,
+          4
+        ],
+        [
+          -3,
+          1,
+          4
+        ],
+        [
+          -3,
+          2,
+          4
+        ],
+        [
+          -2,
+          0,
+          4
+        ],
+        [
+          -2,
+          1,
+          4
+        ],
+        [
+          -2,
+          2,
+          4
+        ],
+        [
+          2,
+          2,
+          4
+        ]
+      ],
+      "standing18": [
+        [
+          -4,
+          0
+        ],
+        [
+          -3,
+          -2
+        ],
+        [
+          -3,
+          0
+        ],
+        [
+          -3,
+          1
+        ],
+        [
+          -2,
+          -3
+        ],
+        [
+          -2,
+          -2
+        ],
+        [
+          -2,
+          -1
+        ],
+        [
+          -2,
+          0
+        ],
+        [
+          -2,
+          1
+        ],
+        [
+          -2,
+          2
+        ],
+        [
+          -1,
+          -3
+        ],
+        [
+          -1,
+          -2
+        ],
+        [
+          -1,
+          -1
+        ],
+        [
+          -1,
+          1
+        ],
+        [
+          0,
+          -3
+        ],
+        [
+          0,
+          -2
+        ],
+        [
+          1,
+          -2
+        ],
+        [
+          1,
+          -1
+        ]
+      ],
+      "connected_boundary": [
+        [
+          -4,
+          0
+        ]
+      ],
+      "lane5": [
+        [
+          -2,
+          -2
+        ],
+        [
+          -2,
+          -1
+        ],
+        [
+          -2,
+          0
+        ],
+        [
+          -2,
+          1
+        ],
+        [
+          -2,
+          2
+        ]
+      ],
+      "functional_cold_geometry": true
+    }
+  },
+  "fluid_states_equal": 13,
+  "walkable_mask_identical": true,
+  "changed_states": [
+    [
+      [
+        -3,
+        -1,
+        4
+      ],
+      {
+        "Name": "minecraft:granite"
+      },
+      {
+        "Name": "minecraft:diorite"
+      }
+    ],
+    [
+      [
+        -2,
+        -2,
+        2
+      ],
+      {
+        "Name": "minecraft:granite"
+      },
+      {
+        "Name": "minecraft:diorite"
+      }
+    ],
+    [
+      [
+        -2,
+        -2,
+        3
+      ],
+      {
+        "Name": "minecraft:granite"
+      },
+      {
+        "Name": "minecraft:diorite"
+      }
+    ],
+    [
+      [
+        -2,
+        -2,
+        4
+      ],
+      {
+        "Name": "minecraft:granite"
+      },
+      {
+        "Name": "minecraft:diorite"
+      }
+    ],
+    [
+      [
+        -2,
+        -1,
+        2
+      ],
+      {
+        "Name": "minecraft:granite"
+      },
+      {
+        "Name": "minecraft:diorite"
+      }
+    ],
+    [
+      [
+        -2,
+        -1,
+        3
+      ],
+      {
+        "Name": "minecraft:granite"
+      },
+      {
+        "Name": "minecraft:diorite"
+      }
+    ],
+    [
+      [
+        -2,
+        -1,
+        4
+      ],
+      {
+        "Name": "minecraft:granite"
+      },
+      {
+        "Name": "minecraft:diorite"
+      }
+    ],
+    [
+      [
+        -2,
+        0,
+        3
+      ],
+      {
+        "Name": "minecraft:granite"
+      },
+      {
+        "Name": "minecraft:diorite"
+      }
+    ],
+    [
+      [
+        -1,
+        -2,
+        2
+      ],
+      {
+        "Name": "minecraft:granite"
+      },
+      {
+        "Name": "minecraft:diorite"
+      }
+    ],
+    [
+      [
+        -1,
+        -2,
+        3
+      ],
+      {
+        "Name": "minecraft:granite"
+      },
+      {
+        "Name": "minecraft:diorite"
+      }
+    ],
+    [
+      [
+        -1,
+        -2,
+        4
+      ],
+      {
+        "Name": "minecraft:granite"
+      },
+      {
+        "Name": "minecraft:diorite"
+      }
+    ],
+    [
+      [
+        -1,
+        -1,
+        3
+      ],
+      {
+        "Name": "minecraft:granite"
+      },
+      {
+        "Name": "minecraft:diorite"
+      }
+    ],
+    [
+      [
+        -1,
+        -1,
+        4
+      ],
+      {
+        "Name": "minecraft:granite"
+      },
+      {
+        "Name": "minecraft:diorite"
+      }
+    ],
+    [
+      [
+        -1,
+        0,
+        3
+      ],
+      {
+        "Name": "minecraft:granite"
+      },
+      {
+        "Name": "minecraft:diorite"
+      }
+    ],
+    [
+      [
+        -1,
+        0,
+        4
+      ],
+      {
+        "Name": "minecraft:granite"
+      },
+      {
+        "Name": "minecraft:diorite"
+      }
+    ],
+    [
+      [
+        0,
+        -2,
+        3
+      ],
+      {
+        "Name": "minecraft:granite"
+      },
+      {
+        "Name": "minecraft:diorite"
+      }
+    ],
+    [
+      [
+        0,
+        -2,
+        4
+      ],
+      {
+        "Name": "minecraft:granite"
+      },
+      {
+        "Name": "minecraft:diorite"
+      }
+    ],
+    [
+      [
+        0,
+        -1,
+        3
+      ],
+      {
+        "Name": "minecraft:granite"
+      },
+      {
+        "Name": "minecraft:diorite"
+      }
+    ],
+    [
+      [
+        0,
+        -1,
+        4
+      ],
+      {
+        "Name": "minecraft:granite"
+      },
+      {
+        "Name": "minecraft:diorite"
+      }
+    ],
+    [
+      [
+        0,
+        0,
+        0
+      ],
+      {
+        "Name": "minecraft:tuff"
+      },
+      {
+        "Name": "minecraft:diorite"
+      }
+    ],
+    [
+      [
+        0,
+        0,
+        4
+      ],
+      {
+        "Name": "minecraft:granite"
+      },
+      {
+        "Name": "minecraft:diorite"
+      }
+    ],
+    [
+      [
+        1,
+        -2,
+        4
+      ],
+      {
+        "Name": "minecraft:granite"
+      },
+      {
+        "Name": "minecraft:diorite"
+      }
+    ],
+    [
+      [
+        1,
+        -1,
+        4
+      ],
+      {
+        "Name": "minecraft:granite"
+      },
+      {
+        "Name": "minecraft:diorite"
+      }
+    ],
+    [
+      [
+        3,
+        2,
+        4
+      ],
+      {
+        "Name": "minecraft:andesite"
+      },
+      {
+        "Name": "minecraft:diorite"
+      }
+    ]
+  ],
+  "base_stone_tag_sha": "dbc51469f7d53ba1abd680a073c2cc25ba98985f0028404f1119e141dad0218f",
+  "scope": "functional cold geometry, no new player walk, no actual post-decoration cause claimed; strict B exact-material HOLD remains"
+}

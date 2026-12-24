@@ -1,0 +1,29 @@
+{
+  "cases": [
+    [
+      "bad",
+      14,
+      false
+    ],
+    [
+      "good",
+      16,
+      true
+    ],
+    [
+      "niche",
+      6,
+      true
+    ],
+    [
+      "natural-conservative-reconstruction",
+      23,
+      true
+    ]
+  ],
+  "fuzz_oracle_agree": 4096,
+  "source": "pure Python same component mapping vs independent set BFS; no Java/source native claim",
+  "natural_post_nodes": 18,
+  "natural_post_connected": true,
+  "scope": "flat-only graph; snapshot reconstructed from actual cold generated terrain, no original pre-generation world claim"
+}

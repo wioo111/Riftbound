@@ -1,0 +1,274 @@
+{
+  "packages": {
+    "A": {
+      "path": "/tmp/rift19-yard-build/PRIVATE-IMMERSION-e3d5ca3a-complete.jar",
+      "sha": "942303e69643d272caf5f0667fbbdb1dad8b196c2d99eb54852bb4183efe8715"
+    },
+    "B": {
+      "path": "/tmp/rift-next-combined-build/PRIVATE-IMMERSION-3b5062f0-complete.jar",
+      "sha": "d40db99aac15ea9b872ab80454bd47aabe22e07c0c79d9e4b42c18a3b9742294"
+    },
+    "old-pregen": {
+      "path": "/workspace/scratch/8b668d397669/qa-bench-current/pregen/-50119/mods/riftstrata-0.19.1-complete.jar",
+      "sha": "a0eb564ab5e5f2636f559e4c88e92bb7cf9761ab69c702d05767c543a42cf2e4"
+    },
+    "later-cold-only": {
+      "path": "/workspace/scratch/8b668d397669/immersion-spec-20261224/qa-77c836e7/PRIVATE-IMMERSION-77c836e7-complete.jar",
+      "sha": "a1ff7a0eaf2906b98ae41c277d770f479d1e3767b1a73c3049c6ae6d9a89271a"
+    }
+  },
+  "changed": {
+    "B": {
+      "data/riftstrata/loot_tables/chests/ancient/tomb.json": {
+        "A": "a8cf050788c5e7df9e89504bb880085ece20f2028041d02d9ec4280a4ea5e56c",
+        "other": "c51fab61b4b8a8cad97948ceabc29c72bd09adacd790fdf8fc1c9edcb232cae7"
+      },
+      "dev/riftstrata/world/crafts/CraftsMaterials.class": {
+        "A": "02580feed74e298227aae7208d272895e98399958bc79779d5f60190eabbe54a",
+        "other": "57777eaba2095564c6141144c9e38eb60819f68e2dc18e397aafed9e63d42454"
+      },
+      "dev/riftstrata/world/landforms/CaveCascade$1.class": {
+        "A": "cbd9803b3c2da8cf16e8b553c7d2d123dc04420b64a3f011afa4df1b466dfea7",
+        "other": "1a2b5e7059d99b195ffe869423bdf4195923abc6ebf30a3ba4b9dd2d1de02e1b"
+      },
+      "dev/riftstrata/world/landforms/CaveCascade.class": {
+        "A": "ba701afc1c9a3fb29052cbb3f9d99a617b552de88e32bb8b7097e91eae3bf82c",
+        "other": "010151a924ed0a1a6a9cb8c9740852d863e25412ff66fcc24e7ef4bf703c0fe7"
+      },
+      "dev/riftstrata/world/landforms/CaveCascadeShape.class": {
+        "A": "e8dd44bbf64cb241e1002f54c600c91fc07eaf9ba09d4fb469d96aefb5cf6628",
+        "other": "23b0e131e988be7eba55d21584dae14e5c2e57d86e97bdeebf35bb9098425e3d"
+      }
+    },
+    "old-pregen": {
+      "data/riftstrata/forge/biome_modifier/blood_sac_mine_coexistence.json": {
+        "A": "8eed2ede8c9c88b7d13b59f366b39c48ed617e1a52574509908102b89d8c0b0d",
+        "other": null
+      },
+      "data/riftstrata/forge/biome_modifier/copper_resident_ruins.json": {
+        "A": "831128dd613c3caf9d96fad615df3b21cfa90bf3274968c0094a846336f3ee1b",
+        "other": null
+      },
+      "data/riftstrata/forge/biome_modifier/corpse_dog_crimson_scavenger.json": {
+        "A": "cbeb15982c42b71716b72d57d9e198a8ada945d0aaeb8f79f476c55e245a1c3f",
+        "other": null
+      },
+      "data/riftstrata/forge/biome_modifier/court_bell_keeper_spawns.json": {
+        "A": "281f8c68d880623925ed27b27937b12fc06a553448f93eb9fc81ebca7454d65d",
+        "other": null
+      },
+      "data/riftstrata/forge/biome_modifier/court_ruin_scavenger_spawns.json": {
+        "A": "a2c87f3b6bfcbea8356f72c0c6de5c9a00e307aad346f8121cdbaf4244f428ff",
+        "other": null
+      },
+      "data/riftstrata/forge/biome_modifier/long_night_mimic.json": {
+        "A": "2fe8ee2cf339114138c4b08740d21ef6f4b39045e2af1f06d6e9a2f43f53d525",
+        "other": "6b7dfc66e42a58b4819641fd4ec419e7bba69c0d7d31dc818aa8af2cb903bd0a"
+      },
+      "data/riftstrata/forge/biome_modifier/long_night_night_hag.json": {
+        "A": "23fd7abcb299d59e112b08b5f7f5ba484a701e444583425e16b7d213314f6afe",
+        "other": "816bbad0330f2970cd1c484f8d022a736369126bc199cdf90c91e2dac6e2a0be"
+      },
+      "data/riftstrata/forge/biome_modifier/long_night_red_clad_ghost.json": {
+        "A": "547240a7089a884091d8cd1ab67f3e5062e25d3e748a5595b67c0aea8626ffe0",
+        "other": null
+      },
+      "data/riftstrata/forge/biome_modifier/rock_shell_corruption_spawns.json": {
+        "A": "6c6648adb1a9fc0687f81f50d41660d5c71dcf7ce844e0e34025e37de53d3530",
+        "other": null
+      },
+      "data/riftstrata/forge/biome_modifier/starlit_butterfly_bloom.json": {
+        "A": "6cdf2f1da4edf85f421da6cc79d7f45b86b943e83d73b2e9b1f020a2444cad65",
+        "other": null
+      },
+      "data/riftstrata/tags/worldgen/biome/copper_resident_ruins.json": {
+        "A": "e60cd165618f8f69e7aaddac517c20e0acce6f39e9db1eed4149dada126cf64c",
+        "other": null
+      },
+      "data/riftstrata/tags/worldgen/biome/has_structure/ancient_watchtower.json": {
+        "A": "26d06768e4b10af17a1db99667fbcd9022caaac16ef9d2d3de2322107d9b157f",
+        "other": null
+      },
+      "data/riftstrata/worldgen/biome/far_rift_shattered_court.json": {
+        "A": "f32a96a21ede4a3b94adff2896215426ede87aa4ae4507ade091ac70b59184ae",
+        "other": "da94790a39edb2bd4f826f3abda14c5bd9c1f80356daa3dc9999fc4020796a85"
+      },
+      "data/riftstrata/worldgen/biome/far_rift_starlit_woods.json": {
+        "A": "45a2edf3b92d03b4d8212a27ab715298123e2805c7cdc96bf3df012baf474822",
+        "other": "d321cb705737740bddd05ada6f42e8639db357caf2b189f258af8134d70c4aca"
+      },
+      "data/riftstrata/worldgen/configured_feature/starlit_butterfly_bloom.json": {
+        "A": "de3aa1f92442d086fb92cd084fc35dd64d54546eed606309eabf2f5f54242f1a",
+        "other": null
+      },
+      "data/riftstrata/worldgen/configured_feature/starlit_pool.json": {
+        "A": "3b713561dcbee01bc55c9863e9c8908680bfe5d6aa8b5547e427cab1ee67bac5",
+        "other": null
+      },
+      "data/riftstrata/worldgen/placed_feature/starlit_butterfly_bloom.json": {
+        "A": "f9cd54e4e219401072b7795b0101ffb06f1573c9db9d02849bd7ee5b32e1d4d0",
+        "other": null
+      },
+      "data/riftstrata/worldgen/placed_feature/starlit_pool.json": {
+        "A": "09827e72f73a451622c391c5c29d2494e0a981e9f5534b0a767487d3c2339004",
+        "other": null
+      },
+      "data/riftstrata/worldgen/processor_list/long_night/frame_anchor.json": {
+        "A": "846c9d94c9a5eb81a95f63772f071a180d0819647c09aadd84c713ac6b1918f4",
+        "other": null
+      },
+      "data/riftstrata/worldgen/structure/ancient_watchtower.json": {
+        "A": "c3a54c50c3a778efb89ef359f27e572582f8dd300139ccab7611f60a0364111d",
+        "other": null
+      },
+      "data/riftstrata/worldgen/structure/crimson_nest.json": {
+        "A": "751e6e1c7420dc1b3107564445f11505df9367e3827e93591bc4b3e57e2e2aac",
+        "other": "91914213f5ad32a3eef06992d1368ab951d9492d853afb41426b284133d98582"
+      },
+      "data/riftstrata/worldgen/structure_set/ancient_watchtowers.json": {
+        "A": "4ebe22bcb013eeba5f4265bdbcedb02e3f6fd5349a8a0ee2b04b551c7e3871c6",
+        "other": null
+      },
+      "data/riftstrata/worldgen/template_pool/ancient/mechanical_yard.json": {
+        "A": "433a9cd9c96c47f15c70d0ef5f900fe4878f7139e16d37e4185668921feea9fb",
+        "other": null
+      },
+      "data/riftstrata/worldgen/template_pool/ancient/watchtower.json": {
+        "A": "351353e4e03b59dd7dc0f38da038c9df8269f16133119ddabeaeece732c607f3",
+        "other": null
+      },
+      "data/riftstrata/worldgen/template_pool/far_rift/sites/collapsed_palace.json": {
+        "A": "bbcd4a156d041045315551b53bc56d5444f4e9e6176446cf138212d47890b1f7",
+        "other": "07cd9c8c6b49f9aceceeb33d8e426ada3ce47e5f600dce605632f67a5669bc8f"
+      },
+      "data/riftstrata/worldgen/template_pool/far_rift/sites/lost_shipyard.json": {
+        "A": "40daa6a824adce17c2028d79714ceda68f8a896b67cc5794494efc369e9314fd",
+        "other": "90d61d6734d5ef15141da42b3e636313069d70dcd515f6f4c0e9282f1aa111d2"
+      },
+      "data/riftstrata/worldgen/template_pool/far_rift/sites/starlit_observatory.json": {
+        "A": "4b5e2888f31dab4a1f6d7580fa43dbb153aec488855e13bc37bd9233e57ce6ef",
+        "other": "3c364e5a557d4e5158b940ab6e7e24ec434309eac52b16d9bd19b8fe18bfa372"
+      },
+      "data/riftstrata/worldgen/template_pool/far_rift/sites/suspended_village.json": {
+        "A": "15fddf7b3da12d8f446ad31293196c7404f708a7bebf8ee70a5b30e7e17ae49d",
+        "other": "c7a9960a33658b8b9966261af7118620a0db4829c5ec590f8a95d57013629563"
+      },
+      "data/riftstrata/worldgen/template_pool/far_rift/sites/whale_skeleton.json": {
+        "A": "cc7b4ee251c8c692a97368b3aacd1437ea9a979e6afa129198002012a977de8e",
+        "other": "8c7df32d468d61862131166d2d0497e33ad251de531922b73e8894137b88b086"
+      },
+      "data/riftstrata/worldgen/template_pool/long_night/cursed_village.json": {
+        "A": "30c5e69b1bf11d9fb6658c0bda17814b793bba2a5d35e45a883ceac05f161370",
+        "other": "6d6969209fccdb315d10d16cc28ec2712cfbb89e46419dba069b213044d4d09f"
+      },
+      "data/riftstrata/worldgen/template_pool/long_night/declining_village.json": {
+        "A": "485ba0cb2ee4e0de4f7267480a607dd9acd9bbc8f52876f02ba9cef57590c7d3",
+        "other": "f66a3b5d9bfb0bf960568d843e3649ab45ba894db52f520b195a79f59c1d3f25"
+      },
+      "data/riftstrata/worldgen/template_pool/long_night/lost_village.json": {
+        "A": "63d6b24c0a04245211c1d2d2b41e027b020a304733bd6f5c3ef34a0c0951d2c3",
+        "other": "7b84a8775bbd62a1260005f956d8b7d077921d74c0351fcd7b42b485f32ba2e7"
+      },
+      "dev/riftstrata/world/landforms/CaveCascade.class": {
+        "A": "ba701afc1c9a3fb29052cbb3f9d99a617b552de88e32bb8b7097e91eae3bf82c",
+        "other": "883ae90a84fcb85dd5709bede80b43f3453603cec971090c378376e064431c2b"
+      },
+      "dev/riftstrata/world/landforms/CaveLandform.class": {
+        "A": "05531598200184c5c990c22bbb781fbb27a4ba114191422c49d44768a056a8b2",
+        "other": "0aebe40ceb6440a1365174dc4c779c1c801ca9dd3f7f19f6eb5c728e581bb4b7"
+      },
+      "dev/riftstrata/world/landforms/CrystalEntranceWitness$Check.class": {
+        "A": "347dd5a2506b7d9d5935bd12b00d7d6caf5abc1a56f251658871f141f574fecd",
+        "other": null
+      },
+      "dev/riftstrata/world/landforms/CrystalEntranceWitness$Mouth.class": {
+        "A": "ccb73086ba069d4b41c68cbd0abd22f5c93bdfb610c74364dabda2d380ced66c",
+        "other": null
+      },
+      "dev/riftstrata/world/landforms/CrystalEntranceWitness.class": {
+        "A": "d322a2af5e78092122f5e37de47e076f91906c9c6c51443918897395c708c078",
+        "other": null
+      },
+      "dev/riftstrata/world/landforms/FluorescentGlade$1.class": {
+        "A": "74b23b4eabb0b3b6e99e58bc48682fe5f07e1c8ae693f782bc137eec34904262",
+        "other": "802212197dc93ce3c34832148ca1daf9d666cdb979222b3b897f7eeeba9257ae"
+      },
+      "dev/riftstrata/world/landforms/FluorescentGlade$Placement.class": {
+        "A": "e34a04cb25de983c03be31476a8d12c156d75a024770dd9ef3d20af0590f2f93",
+        "other": null
+      },
+      "dev/riftstrata/world/landforms/FluorescentGlade.class": {
+        "A": "db77baf2714ae81157c6a1beac34900fe302d3f78659b73828b8e05ad734044e",
+        "other": "0c70e81132c77a59ac85fd1c7933e84a721b0081dcf34e9d530660cef6c98976"
+      },
+      "dev/riftstrata/world/landforms/FluorescentGladePlan$Site.class": {
+        "A": "9d0a9067f70afa202a22d89085b8b46850537a3a335da7fe660b12eff8a438d1",
+        "other": null
+      },
+      "dev/riftstrata/world/landforms/FluorescentGladePlan.class": {
+        "A": "a3980848525ff40e478aed5611d4b61db91befee5f89bf078a61b4ea72347b97",
+        "other": "83fc1c5a4109f54ecbc8042cc2de38ea754ea8522d191ac7cd3cd639e927699d"
+      },
+      "dev/riftstrata/world/landforms/GlacierCave.class": {
+        "A": "5f48e20857463971365260cc40541e1e54b96fccf1b9cdcd178b62e90f1dbff1",
+        "other": "2975de969774363bdf66606b3b1bee3a978919f3cce5411b628682a74cd93a33"
+      },
+      "dev/riftstrata/world/landforms/HydrothermalSeep$1.class": {
+        "A": "9b6c5f7cdfde7f232603fefa1640d33a60b6d4671eaa0b5f1044129f064056fa",
+        "other": "ebe234b11ccc72cf811cafa74fca4109b8447b1a19bc71137fe0efbefe1333dd"
+      },
+      "dev/riftstrata/world/landforms/HydrothermalSeep.class": {
+        "A": "6717f7e595249436c543028a5746d81c3a130f6c235a2d51fcb3da52fbf5eddc",
+        "other": "873267ce10591dda956b3aa14039d883f6ceb84fe59b6616251e9f26f347610a"
+      },
+      "dev/riftstrata/world/landforms/LandformFeatures.class": {
+        "A": "6eb5113e32f518c575d3d619b8bc0e04061b5f2fb51267c0e5c9f9f3082500dd",
+        "other": "b382550288503c916517744310b190cee0d90f08525ef95edff10177f7e03191"
+      },
+      "dev/riftstrata/world/landforms/MineralSeepPlan.class": {
+        "A": "ec3d89d2e177e15852b5b16aaedd114f372c269fa2d7e96c93f932e690563bdf",
+        "other": "5630bd43bfeae23602408cdc0c6836205f7a69be013b6bf9ae8d3759d2bc4481"
+      },
+      "dev/riftstrata/world/landforms/ObsidianRift$1.class": {
+        "A": "d6f530d4152b7faff2d526b18bd757f284584d202e1c4858e8e94a5f9b433dfc",
+        "other": "b8e3a10debc563e9e2c6a514846ea41075a1d3eb2ac70b51b778d2abdcf8c4ad"
+      },
+      "dev/riftstrata/world/landforms/ObsidianRift.class": {
+        "A": "31abcb127c663238eb54c63308c29e20364c3b01975f71de0dee99a866204e49",
+        "other": "3580c04ff4bf2a6ca23de07c7d79a7fbbfc77f1843f819d3c74458ca126e8dc6"
+      },
+      "dev/riftstrata/world/landforms/StarlitPool.class": {
+        "A": "24b8a820ece4748dd0a044bb4dba9e0b5d4b5dbb0e45a8a09a3b72d7a1431599",
+        "other": null
+      },
+      "dev/riftstrata/world/landforms/UndergroundLake.class": {
+        "A": "3aa5aa4d4f5c9f90f73c0962cd855f615e610aa10a75037810597bb79ed0996a",
+        "other": "9c928379c0860abde329e63173fc7cf06de1df458eb3dd422a288a6fda775a7e"
+      }
+    },
+    "later-cold-only": {
+      "data/riftstrata/tags/worldgen/biome/has_structure/ancient_watchtower.json": {
+        "A": "26d06768e4b10af17a1db99667fbcd9022caaac16ef9d2d3de2322107d9b157f",
+        "other": null
+      },
+      "data/riftstrata/worldgen/structure/ancient_watchtower.json": {
+        "A": "c3a54c50c3a778efb89ef359f27e572582f8dd300139ccab7611f60a0364111d",
+        "other": null
+      },
+      "data/riftstrata/worldgen/structure_set/ancient_watchtowers.json": {
+        "A": "4ebe22bcb013eeba5f4265bdbcedb02e3f6fd5349a8a0ee2b04b551c7e3871c6",
+        "other": null
+      },
+      "data/riftstrata/worldgen/template_pool/ancient/mechanical_yard.json": {
+        "A": "433a9cd9c96c47f15c70d0ef5f900fe4878f7139e16d37e4185668921feea9fb",
+        "other": null
+      },
+      "data/riftstrata/worldgen/template_pool/ancient/watchtower.json": {
+        "A": "351353e4e03b59dd7dc0f38da038c9df8269f16133119ddabeaeece732c607f3",
+        "other": null
+      }
+    }
+  },
+  "old_generation_byte_identical": false,
+  "reason": "old pregeneration CaveCascade.class, many other landforms and biome modifiers differ; later cold traversal cannot substitute new-generation A"
+}

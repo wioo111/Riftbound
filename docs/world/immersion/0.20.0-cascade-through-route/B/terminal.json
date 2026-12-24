@@ -1,0 +1,68 @@
+{
+  "clean": true,
+  "rc": 0,
+  "eof": true,
+  "dims": [
+    "minecraft:overworld",
+    "minecraft:the_end",
+    "minecraft:the_nether",
+    "riftstrata:far_rift"
+  ],
+  "stop": [
+    "ready"
+  ],
+  "cold": {
+    "seed": -50119,
+    "requested": [
+      -10,
+      -9
+    ],
+    "full": [
+      [
+        -11,
+        -10
+      ],
+      [
+        -11,
+        -9
+      ],
+      [
+        -11,
+        -8
+      ],
+      [
+        -10,
+        -10
+      ],
+      [
+        -10,
+        -9
+      ],
+      [
+        -10,
+        -8
+      ],
+      [
+        -9,
+        -10
+      ],
+      [
+        -9,
+        -9
+      ],
+      [
+        -9,
+        -8
+      ]
+    ],
+    "forced": [],
+    "results": []
+  },
+  "positive": false,
+  "same_historical_origin": false,
+  "old_donor_unchanged": true,
+  "raw_sha": "15a25804883ae5be1113a2cf1e45e9f5f0d4a0d8e949d86cba99d8924f6e2f50",
+  "production": "d40db99aac15ea9b872ab80454bd47aabe22e07c0c79d9e4b42c18a3b9742294",
+  "elapsed": 97.94106118399941,
+  "world_absent_before": true
+}

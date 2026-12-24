@@ -1,0 +1,18 @@
+{
+  "seed": -50119,
+  "arm": "B",
+  "prod": "d40db99aac15ea9b872ab80454bd47aabe22e07c0c79d9e4b42c18a3b9742294",
+  "world_absent_before": true,
+  "old_donor": "4fb729d43290f72d84a92360652edbad50382627b4b3c04e019a27b5ebfc1d75",
+  "scout": "8d0649a83984c1fbcb161af7651598d367f9b82547ddac502cf121d50f5d4412",
+  "mods": [
+    "complete.jar"
+  ],
+  "changes": [
+    "data/riftstrata/loot_tables/chests/ancient/tomb.json",
+    "dev/riftstrata/world/crafts/CraftsMaterials.class",
+    "dev/riftstrata/world/landforms/CaveCascade$1.class",
+    "dev/riftstrata/world/landforms/CaveCascade.class",
+    "dev/riftstrata/world/landforms/CaveCascadeShape.class"
+  ]
+}

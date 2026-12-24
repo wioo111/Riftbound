@@ -1,0 +1,167 @@
+{
+  "clean": true,
+  "rc": 0,
+  "eof": true,
+  "dims": [
+    "minecraft:overworld",
+    "minecraft:the_end",
+    "minecraft:the_nether",
+    "riftstrata:far_rift"
+  ],
+  "stop": [
+    "ready"
+  ],
+  "cold": {
+    "seed": -50119,
+    "requested": [
+      -10,
+      -9
+    ],
+    "full": [
+      [
+        -11,
+        -10
+      ],
+      [
+        -11,
+        -9
+      ],
+      [
+        -11,
+        -8
+      ],
+      [
+        -10,
+        -10
+      ],
+      [
+        -10,
+        -9
+      ],
+      [
+        -10,
+        -8
+      ],
+      [
+        -9,
+        -10
+      ],
+      [
+        -9,
+        -9
+      ],
+      [
+        -9,
+        -8
+      ]
+    ],
+    "forced": [],
+    "results": [
+      {
+        "origin": [
+          -151,
+          24,
+          -135
+        ],
+        "fluid": [
+          "8",
+          "0"
+        ],
+        "biome": "minecraft:lush_caves",
+        "five_stations": [
+          [
+            [
+              -153,
+              24,
+              -133
+            ],
+            [
+              -153,
+              24,
+              -134
+            ],
+            [
+              -153,
+              24,
+              -135
+            ],
+            [
+              -153,
+              24,
+              -136
+            ],
+            [
+              -153,
+              24,
+              -137
+            ]
+          ]
+        ],
+        "natural_sources": [
+          [
+            -155,
+            24,
+            -131
+          ],
+          [
+            -155,
+            25,
+            -131
+          ],
+          [
+            -155,
+            26,
+            -131
+          ],
+          [
+            -155,
+            27,
+            -131
+          ],
+          [
+            -154,
+            24,
+            -131
+          ],
+          [
+            -154,
+            25,
+            -131
+          ],
+          [
+            -154,
+            26,
+            -131
+          ],
+          [
+            -153,
+            24,
+            -131
+          ],
+          [
+            -153,
+            25,
+            -131
+          ],
+          [
+            -153,
+            26,
+            -131
+          ],
+          [
+            -149,
+            26,
+            -131
+          ]
+        ]
+      }
+    ]
+  },
+  "positive": true,
+  "same_historical_origin": true,
+  "old_donor_unchanged": true,
+  "raw_sha": "9dab37552bd4b154a1b7106f98d29a24c3f05478c952a329f31d8b1a5bc2b1f6",
+  "production": "942303e69643d272caf5f0667fbbdb1dad8b196c2d99eb54852bb4183efe8715",
+  "elapsed": 113.21026212601282,
+  "world_absent_before": true
+}
