@@ -1,0 +1,12 @@
+{
+  "runtime": "/tmp/rift-n4271-explore-r2/runtime-20261223-175904",
+  "exit": 0,
+  "rawSHA": "bbf10ace1dca67d29a24c3c975f7e90edb769ca1456d4e9868ebf2a0118578c6",
+  "productionSHA": "92311d0e4df2789490bb6a5f923a47fcd4be5b76a74ff9208737fc4c444bc15a",
+  "fixtureSHA": "18ecfa31c3403b86ad6ea220c7d52115899322a58db076c35a7dfdfc59de32bb",
+  "originalMotherTree": [
+    52,
+    "f297b14703303747a889edf092d7cfd57766d845d6712791cbf17e62145dc4d7"
+  ],
+  "originalMotherUnchanged": true
+}
