@@ -1,0 +1,33 @@
+{
+  "scope": "actual Forge detached GenerationContext only, no natural placement or gameplay",
+  "base": "54805db600e592e626e5ea0e66023682d00a904b96d5c282c793027896eb16bf",
+  "candidate": "0c78e01fc64aa4f7ee9ec53bb0459c60c370a76b158c1f5dd169bc3167878e5e",
+  "observer": "e770357b283dea134addf3a8ab32ec6ff291226047f5998a18169936e012e5c0",
+  "startup": [
+    4453064,
+    4467548
+  ],
+  "raw": "32ae90ebf34616b8fdb3a6da74fd5e40a0ab08276487cff6bfc96f81b4722454",
+  "proof": [
+    "NATIVE_FULL133 START private real Forge detached worldgen; three fixed seeds; no candidate load/place/force",
+    "NATIVE_FULL133 SEED seed=12001 actualPlacement=535 climatePrefilter=0 exactCold=0 accepted=0 reservationChecks=0 reservationsPass=0 radius=12 cap=24",
+    "NATIVE_FULL133 SEED seed=948123 actualPlacement=533 climatePrefilter=1 exactCold=0 accepted=0 reservationChecks=0 reservationsPass=0 radius=12 cap=24",
+    "NATIVE_FULL133 REJECT seed=-50119 root=4,-256 y=149 reserveDiagnostic=false liveTargetBefore=[]",
+    "NATIVE_FULL133 SEED seed=-50119 actualPlacement=539 climatePrefilter=1 exactCold=1 accepted=0 reservationChecks=1 reservationsPass=0 radius=12 cap=24",
+    "NATIVE_FULL133 COMPLETE arms=[] actualGuardCalls=1 noWorldgenPlacement=true",
+    "NATIVE_FULL133 HOLD full arm coverage absent; do not enable prototype",
+    "NATIVE_FULL133 STOP_NOW"
+  ],
+  "dimensions": [
+    "minecraft:overworld",
+    "minecraft:the_end",
+    "minecraft:the_nether",
+    "riftstrata:far_rift"
+  ],
+  "four_dimensions": true,
+  "exit": 0,
+  "eof": true,
+  "no_forceload": true,
+  "zero_lines": 4,
+  "passed": false
+}
