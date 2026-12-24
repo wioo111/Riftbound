@@ -1,0 +1,98 @@
+{
+  "arm": "base",
+  "production_sha": "d40db99aac15ea9b872ab80454bd47aabe22e07c0c79d9e4b42c18a3b9742294",
+  "observer_sha": "f9c4c632ae11797dcfd28a74c699f66c49d33da1918eaa1d02671dd8b7a4d90b",
+  "raw_sha": "bea224b5878bafb2586b804e8025bf739d0364110f25c3f621be1d10636b1c31",
+  "exit": 0,
+  "dimensions": [
+    "minecraft:overworld",
+    "minecraft:the_end",
+    "minecraft:the_nether",
+    "riftstrata:far_rift"
+  ],
+  "stop": [
+    "observer-terminal"
+  ],
+  "donor_unchanged": true,
+  "force": [
+    [
+      "data/chunks.dat",
+      []
+    ]
+  ],
+  "actors_cold": {
+    "main": {
+      "Pos": [
+        6.5,
+        100.0,
+        0.5
+      ],
+      "Health": 20.0,
+      "mode": 1,
+      "sha": "183a578330c2ff38b022df49b405b725e70ae433c8ed414e07030e7a20d71136"
+    },
+    "rival": {
+      "Pos": [
+        12.5,
+        100.0,
+        8.5
+      ],
+      "Health": 20.0,
+      "mode": 0,
+      "sha": "7a53136092178cd8448e47c5d83c20b353d6032177e37d9b3b2ef0d553841557"
+    }
+  },
+  "checks": {
+    "unblocked": true,
+    "blocked": true,
+    "mode": true,
+    "terminal": true,
+    "two_actual_impacts": true,
+    "partition": true
+  },
+  "events": [
+    "MINER254_BASE_ARM0_PRIOR_HOLD_NOT_REPEATED",
+    "STEALTH254_ASSERT 1 native miner inserted in fixture",
+    "MINER254_ARM index=1 mode=blocked exactHome=BlockPos{x=0, y=100, z=0} oldWall=BlockPos{x=-1, y=101, z=0}",
+    "STEALTH254_ASSERT 2 actual old working wall and real stored work anchor",
+    "STEALTH254_ASSERT 3 actual ordinary snowball use consumes one",
+    "STEALTH254_ASSERT 4 actual snowball strikes intended stone face, position-only cue",
+    "MINER254_ACTUAL_IMPACT at=(7.5, 101.5, 0.5) emitter=9a937ecc-b1e4-49fe-9a82-4af0539375c4 time=3702",
+    "STEALTH254_ASSERT 5 actual native investigation crossed before fixture barrier",
+    "STEALTH254_ASSERT 6 actual miner crossed future barrier and old anchor in legacy radius",
+    "MINER254_CONTROLLED_PARTITION at=3749 miner=(4.363332518465318, 100.0, 0.499682124187375) oldAnchor=BlockPos{x=0, y=100, z=0} retainedWall=Block{minecraft:stone}",
+    "MINER254_NATIVE_CROSSED arm=1 at=(4.363332518465318, 100.0, 0.499682124187375) anchor=BlockPos{x=0, y=100, z=0}",
+    "MINER254_SAMPLE arm=1 t=20 pos=(6.603048936330499, 100.0, 0.4999913548105831) oldAnchor=BlockPos{x=0, y=100, z=0} currentWall=Optional.empty phase=SEARCH navDone=true target=null",
+    "MINER254_SAMPLE arm=1 t=40 pos=(6.659999996423721, 100.0, 0.4999913548105831) oldAnchor=BlockPos{x=0, y=100, z=0} currentWall=Optional.empty phase=SEARCH navDone=true target=null",
+    "MINER254_SAMPLE arm=1 t=60 pos=(5.642648551716363, 100.0, 0.5391607782819635) oldAnchor=BlockPos{x=0, y=100, z=0} currentWall=Optional.empty phase=IDLE navDone=false target=null",
+    "MINER254_SAMPLE arm=1 t=80 pos=(5.0551143745146545, 100.0, 0.5299414974296515) oldAnchor=BlockPos{x=0, y=100, z=0} currentWall=Optional.empty phase=IDLE navDone=true target=null",
+    "MINER254_SAMPLE arm=1 t=100 pos=(4.996472764181702, 100.0, 0.5283655573906814) oldAnchor=BlockPos{x=0, y=100, z=0} currentWall=Optional.empty phase=IDLE navDone=true target=null",
+    "MINER254_SAMPLE arm=1 t=120 pos=(4.996472764181702, 100.0, 0.5283655573906814) oldAnchor=BlockPos{x=0, y=100, z=0} currentWall=Optional.empty phase=IDLE navDone=true target=null",
+    "MINER254_SAMPLE arm=1 t=140 pos=(4.996472764181702, 100.0, 0.5283655573906814) oldAnchor=BlockPos{x=0, y=100, z=0} currentWall=Optional.empty phase=IDLE navDone=true target=null",
+    "MINER254_SAMPLE arm=1 t=160 pos=(4.996472764181702, 100.0, 0.5283655573906814) oldAnchor=BlockPos{x=0, y=100, z=0} currentWall=Optional.empty phase=IDLE navDone=true target=null",
+    "MINER254_SAMPLE arm=1 t=180 pos=(4.996472764181702, 100.0, 0.5283655573906814) oldAnchor=BlockPos{x=0, y=100, z=0} currentWall=Optional.empty phase=IDLE navDone=true target=null",
+    "MINER254_SAMPLE arm=1 t=200 pos=(4.996472764181702, 100.0, 0.5283655573906814) oldAnchor=BlockPos{x=0, y=100, z=0} currentWall=Optional.empty phase=IDLE navDone=true target=null",
+    "MINER254_SAMPLE arm=1 t=220 pos=(4.996472764181702, 100.0, 0.5283655573906814) oldAnchor=BlockPos{x=0, y=100, z=0} currentWall=Optional.empty phase=IDLE navDone=true target=null",
+    "MINER254_SAMPLE arm=1 t=240 pos=(4.996472764181702, 100.0, 0.5283655573906814) oldAnchor=BlockPos{x=0, y=100, z=0} currentWall=Optional.empty phase=IDLE navDone=true target=null",
+    "MINER254_SAMPLE arm=1 t=260 pos=(4.996472764181702, 100.0, 0.5283655573906814) oldAnchor=BlockPos{x=0, y=100, z=0} currentWall=Optional.empty phase=IDLE navDone=true target=null",
+    "MINER254_SAMPLE arm=1 t=280 pos=(4.996472764181702, 100.0, 0.5283655573906814) oldAnchor=BlockPos{x=0, y=100, z=0} currentWall=Optional.empty phase=IDLE navDone=true target=null",
+    "MINER254_SAMPLE arm=1 t=300 pos=(4.996472764181702, 100.0, 0.5283655573906814) oldAnchor=BlockPos{x=0, y=100, z=0} currentWall=Optional.empty phase=IDLE navDone=true target=null",
+    "MINER254_SAMPLE arm=1 t=320 pos=(4.996472764181702, 100.0, 0.5283655573906814) oldAnchor=BlockPos{x=0, y=100, z=0} currentWall=Optional.empty phase=IDLE navDone=true target=null",
+    "MINER254_SAMPLE arm=1 t=340 pos=(4.996472764181702, 100.0, 0.5283655573906814) oldAnchor=BlockPos{x=0, y=100, z=0} currentWall=Optional.empty phase=IDLE navDone=true target=null",
+    "MINER254_SAMPLE arm=1 t=360 pos=(4.996472764181702, 100.0, 0.5283655573906814) oldAnchor=BlockPos{x=0, y=100, z=0} currentWall=Optional.empty phase=IDLE navDone=true target=null",
+    "STEALTH254_ASSERT 7 base retains unreachable old work stand and no resumed mining after bounded native window",
+    "MINER254_BLOCKED_BASE_REPRO t=360 anchor=BlockPos{x=0, y=100, z=0} wall=Optional.empty",
+    "STEALTH254_ASSERT 8 native miner inserted in fixture",
+    "MINER254_ARM index=2 mode=invalid-mode exactHome=BlockPos{x=0, y=100, z=0} oldWall=BlockPos{x=-1, y=101, z=0}",
+    "STEALTH254_ASSERT 9 actual old working wall and real stored work anchor",
+    "STEALTH254_ASSERT 10 native valid survival target acquired without fixture target assignment",
+    "MINER254_MODE_SWITCH actualActiveNav=true lastSeen=(6.5, 100.0, 0.5) from=(0.5, 100.0, 0.5564479994077682)",
+    "MINER254_MODE_BASE observedClear=-1 currentTarget=ServerPlayer['StealthPrimary'/34, l='ServerLevel[SmithNextSynthetic]', x=6.50, y=100.00, z=0.50] no mandatory failure claim",
+    "STEALTH254_PASS arm=base checks=10 nearestLast=0.0 nearestHidden=0.0"
+  ],
+  "clean": true,
+  "pass": true,
+  "base_prior_unblocked_raw": "b540af61b064dd435c3b610c67b7247de50dd0ebee395a1764e55b16eba07d3c",
+  "base_unblocked_functionality_pass": false,
+  "boundary": "controlled private hall, native actual snowball + AI movement + legitimate mode switch, no fixture assignment of target or miner movement after creation"
+}

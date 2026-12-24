@@ -1,0 +1,88 @@
+{
+  "arm": "base",
+  "production_sha": "d40db99aac15ea9b872ab80454bd47aabe22e07c0c79d9e4b42c18a3b9742294",
+  "observer_sha": "9e640ec6b388fb325ddd8b3a5fb0292058a814b89df26ec372928504e4c489e8",
+  "raw_sha": "b540af61b064dd435c3b610c67b7247de50dd0ebee395a1764e55b16eba07d3c",
+  "exit": 0,
+  "dimensions": [
+    "minecraft:overworld",
+    "minecraft:the_end",
+    "minecraft:the_nether",
+    "riftstrata:far_rift"
+  ],
+  "stop": [
+    "observer-terminal"
+  ],
+  "donor_unchanged": true,
+  "force": [
+    [
+      "data/chunks.dat",
+      []
+    ]
+  ],
+  "actors_cold": {
+    "main": {
+      "Pos": [
+        12.5,
+        100.0,
+        9.5
+      ],
+      "Health": 20.0,
+      "mode": 0,
+      "sha": "d6b4f8e3227f2cb131744f44706319340fae93b4dc140f29d70ff8e5008f31a5"
+    },
+    "rival": {
+      "Pos": [
+        12.5,
+        100.0,
+        8.5
+      ],
+      "Health": 20.0,
+      "mode": 0,
+      "sha": "20107d9cb78f813c04f367053e72b875aeb2003d53cd857944465567199db8ff"
+    }
+  },
+  "checks": {
+    "unblocked": false,
+    "blocked": false,
+    "mode": false,
+    "terminal": false,
+    "two_actual_impacts": false,
+    "partition": false
+  },
+  "events": [
+    "STEALTH254_ASSERT 1 native miner inserted in fixture",
+    "MINER254_ARM index=0 mode=unblocked exactHome=BlockPos{x=0, y=100, z=0} oldWall=BlockPos{x=-1, y=101, z=0}",
+    "STEALTH254_ASSERT 2 actual old working wall and real stored work anchor",
+    "STEALTH254_ASSERT 3 actual ordinary snowball use consumes one",
+    "STEALTH254_ASSERT 4 actual snowball strikes intended stone face, position-only cue",
+    "MINER254_ACTUAL_IMPACT at=(7.5, 101.5, 0.5) emitter=304b2cc2-0b32-4e8d-8c9a-f2b5a59148f1 time=3702",
+    "STEALTH254_ASSERT 5 actual native investigation crossed before fixture barrier",
+    "MINER254_NATIVE_CROSSED arm=0 at=(4.363332518465318, 100.0, 0.499682124187375) anchor=BlockPos{x=0, y=100, z=0}",
+    "MINER254_SAMPLE arm=0 t=20 pos=(6.603048936330499, 100.0, 0.4999913548105831) oldAnchor=BlockPos{x=0, y=100, z=0} currentWall=Optional.empty phase=SEARCH navDone=true target=null",
+    "MINER254_SAMPLE arm=0 t=40 pos=(6.659999996423721, 100.0, 0.4999913548105831) oldAnchor=BlockPos{x=0, y=100, z=0} currentWall=Optional.empty phase=SEARCH navDone=true target=null",
+    "MINER254_SAMPLE arm=0 t=60 pos=(5.578230119150795, 100.0, 0.5381594028518963) oldAnchor=BlockPos{x=0, y=100, z=0} currentWall=Optional.empty phase=RETURN navDone=false target=null",
+    "MINER254_SAMPLE arm=0 t=80 pos=(4.289660568354724, 100.0, 0.5223079090343244) oldAnchor=BlockPos{x=0, y=100, z=0} currentWall=Optional.empty phase=RETURN navDone=false target=null",
+    "MINER254_SAMPLE arm=0 t=100 pos=(3.0007436075958824, 100.0, 0.5131764034597824) oldAnchor=BlockPos{x=0, y=100, z=0} currentWall=Optional.empty phase=IDLE navDone=false target=null",
+    "MINER254_SAMPLE arm=0 t=120 pos=(2.089615255127632, 100.0, 0.5091365340645029) oldAnchor=BlockPos{x=0, y=100, z=0} currentWall=Optional.empty phase=IDLE navDone=true target=null",
+    "MINER254_SAMPLE arm=0 t=140 pos=(2.030895414526922, 100.0, 0.5086848631184778) oldAnchor=BlockPos{x=0, y=100, z=0} currentWall=Optional.empty phase=IDLE navDone=true target=null",
+    "MINER254_SAMPLE arm=0 t=160 pos=(1.972176375516051, 100.0, 0.508207945655094) oldAnchor=BlockPos{x=0, y=100, z=0} currentWall=Optional.empty phase=IDLE navDone=true target=null",
+    "MINER254_SAMPLE arm=0 t=180 pos=(1.972176375516051, 100.0, 0.508207945655094) oldAnchor=BlockPos{x=0, y=100, z=0} currentWall=Optional.empty phase=IDLE navDone=true target=null",
+    "MINER254_SAMPLE arm=0 t=200 pos=(1.972176375516051, 100.0, 0.508207945655094) oldAnchor=BlockPos{x=0, y=100, z=0} currentWall=Optional.empty phase=IDLE navDone=true target=null",
+    "MINER254_SAMPLE arm=0 t=220 pos=(1.972176375516051, 100.0, 0.508207945655094) oldAnchor=BlockPos{x=0, y=100, z=0} currentWall=Optional.empty phase=IDLE navDone=true target=null",
+    "MINER254_SAMPLE arm=0 t=240 pos=(1.972176375516051, 100.0, 0.508207945655094) oldAnchor=BlockPos{x=0, y=100, z=0} currentWall=Optional.empty phase=IDLE navDone=true target=null",
+    "MINER254_SAMPLE arm=0 t=260 pos=(1.972176375516051, 100.0, 0.508207945655094) oldAnchor=BlockPos{x=0, y=100, z=0} currentWall=Optional.empty phase=IDLE navDone=true target=null",
+    "MINER254_SAMPLE arm=0 t=280 pos=(1.972176375516051, 100.0, 0.508207945655094) oldAnchor=BlockPos{x=0, y=100, z=0} currentWall=Optional.empty phase=IDLE navDone=true target=null",
+    "MINER254_SAMPLE arm=0 t=300 pos=(1.972176375516051, 100.0, 0.508207945655094) oldAnchor=BlockPos{x=0, y=100, z=0} currentWall=Optional.empty phase=IDLE navDone=true target=null",
+    "MINER254_SAMPLE arm=0 t=320 pos=(1.972176375516051, 100.0, 0.508207945655094) oldAnchor=BlockPos{x=0, y=100, z=0} currentWall=Optional.empty phase=IDLE navDone=true target=null",
+    "MINER254_SAMPLE arm=0 t=340 pos=(1.972176375516051, 100.0, 0.508207945655094) oldAnchor=BlockPos{x=0, y=100, z=0} currentWall=Optional.empty phase=IDLE navDone=true target=null",
+    "MINER254_SAMPLE arm=0 t=360 pos=(1.972176375516051, 100.0, 0.508207945655094) oldAnchor=BlockPos{x=0, y=100, z=0} currentWall=Optional.empty phase=IDLE navDone=true target=null",
+    "MINER254_SAMPLE arm=0 t=380 pos=(1.972176375516051, 100.0, 0.508207945655094) oldAnchor=BlockPos{x=0, y=100, z=0} currentWall=Optional.empty phase=IDLE navDone=true target=null",
+    "MINER254_SAMPLE arm=0 t=400 pos=(1.972176375516051, 100.0, 0.508207945655094) oldAnchor=BlockPos{x=0, y=100, z=0} currentWall=Optional.empty phase=IDLE navDone=true target=null",
+    "MINER254_SAMPLE arm=0 t=420 pos=(1.972176375516051, 100.0, 0.508207945655094) oldAnchor=BlockPos{x=0, y=100, z=0} currentWall=Optional.empty phase=IDLE navDone=true target=null",
+    "STEALTH254_HOLD arm=base checks=5 nearestLast=0.0 nearestHidden=0.0"
+  ],
+  "clean": true,
+  "pass": false,
+  "boundary": "controlled private hall, native actual snowball + AI movement + legitimate mode switch, no fixture assignment of target or miner movement after creation"
+}
