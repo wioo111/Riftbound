@@ -1,0 +1,34 @@
+{
+  "mode": "cold",
+  "package": "92311d0e4df2789490bb6a5f923a47fcd4be5b76a74ff9208737fc4c444bc15a",
+  "base": "92311d0e4df2789490bb6a5f923a47fcd4be5b76a74ff9208737fc4c444bc15a",
+  "byte_changes": [],
+  "observer": "cdd527fb02a0842597a6753ce2a8f16aefb0edeb6bd6244237fa09978217c153",
+  "source_manifest": "d52c45c625eed3d5657b367becd4382b444e423611c26eaaec888be7ab8f2d68",
+  "ordinary_use_completed": false,
+  "source": "/tmp/rift66-farm-r3/run-resume/Farm66Synthetic",
+  "source_unchanged": true,
+  "original_unchanged": true,
+  "startup": [
+    3687148,
+    3694312
+  ],
+  "raw": "bd7dede608e3376fbf45372de1a6fcacee13d5840101f794a6138a933ab8ca21",
+  "proof": [
+    "NATIVE_FARM66 TRUE_NATURAL_ROOT origin=BlockPos{x=136, y=66, z=1368} rotation=CLOCKWISE_180 box=BoundingBox{minX=120, minY=66, minZ=1350, maxX=136, maxY=73, maxZ=1368}",
+    "NATIVE_FARM66 COLD_PASS digest=21a332723672077263befffc247534fab17655589d7d1dea0ba5b11f4c5094a1 westAge=0 eastAge=1 moisture=7/7 well=3 basins=2 harvestVerified=false same actor=(128.5, 68.0, 1358.5) hp=20.0 air=300",
+    "NATIVE_FARM66 STOP_NOW"
+  ],
+  "dimensions": [
+    "minecraft:overworld",
+    "minecraft:the_end",
+    "minecraft:the_nether",
+    "riftstrata:far_rift"
+  ],
+  "four_dimensions": true,
+  "exit": 0,
+  "eof": true,
+  "no_forceload": true,
+  "passed": true,
+  "old_items_sha": "21a332723672077263befffc247534fab17655589d7d1dea0ba5b11f4c5094a1"
+}

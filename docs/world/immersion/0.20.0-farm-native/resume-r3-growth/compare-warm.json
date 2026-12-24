@@ -1,0 +1,590 @@
+{
+  "R2": {
+    "raw": "661f3cacee8253360b3ef7302074e7f5e0a73f35267429f2980836bc61e7a9f7",
+    "passed": false,
+    "worldFingerprint": "f6d63642a95e40cc0124918f3039e5ea8b44b1930679a68fe03bbebde5d33cb2",
+    "crops": {
+      "original": [
+        {
+          "pos": [
+            122,
+            68,
+            1361
+          ],
+          "crop": {
+            "Properties": {
+              "age": "2"
+            },
+            "Name": "minecraft:wheat"
+          },
+          "soil": {
+            "Properties": {
+              "moisture": "0"
+            },
+            "Name": "minecraft:farmland"
+          }
+        },
+        {
+          "pos": [
+            123,
+            68,
+            1360
+          ],
+          "crop": {
+            "Properties": {
+              "age": "2"
+            },
+            "Name": "minecraft:wheat"
+          },
+          "soil": {
+            "Properties": {
+              "moisture": "0"
+            },
+            "Name": "minecraft:farmland"
+          }
+        },
+        {
+          "pos": [
+            125,
+            68,
+            1358
+          ],
+          "crop": {
+            "Properties": {
+              "age": "2"
+            },
+            "Name": "minecraft:wheat"
+          },
+          "soil": {
+            "Properties": {
+              "moisture": "0"
+            },
+            "Name": "minecraft:farmland"
+          }
+        },
+        {
+          "pos": [
+            126,
+            68,
+            1357
+          ],
+          "crop": {
+            "Properties": {
+              "age": "2"
+            },
+            "Name": "minecraft:wheat"
+          },
+          "soil": {
+            "Properties": {
+              "moisture": "0"
+            },
+            "Name": "minecraft:farmland"
+          }
+        },
+        {
+          "pos": [
+            130,
+            68,
+            1360
+          ],
+          "crop": {
+            "Properties": {
+              "age": "3"
+            },
+            "Name": "minecraft:wheat"
+          },
+          "soil": {
+            "Properties": {
+              "moisture": "0"
+            },
+            "Name": "minecraft:farmland"
+          }
+        },
+        {
+          "pos": [
+            133,
+            68,
+            1357
+          ],
+          "crop": {
+            "Properties": {
+              "age": "3"
+            },
+            "Name": "minecraft:wheat"
+          },
+          "soil": {
+            "Properties": {
+              "moisture": "0"
+            },
+            "Name": "minecraft:farmland"
+          }
+        },
+        {
+          "pos": [
+            134,
+            68,
+            1356
+          ],
+          "crop": {
+            "Properties": {
+              "age": "3"
+            },
+            "Name": "minecraft:wheat"
+          },
+          "soil": {
+            "Properties": {
+              "moisture": "0"
+            },
+            "Name": "minecraft:farmland"
+          }
+        },
+        {
+          "pos": [
+            134,
+            68,
+            1363
+          ],
+          "crop": {
+            "Properties": {
+              "age": "4"
+            },
+            "Name": "minecraft:wheat"
+          },
+          "soil": {
+            "Properties": {
+              "moisture": "0"
+            },
+            "Name": "minecraft:farmland"
+          }
+        }
+      ],
+      "planted": [
+        {
+          "pos": [
+            130,
+            68,
+            1358
+          ],
+          "crop": {
+            "Name": "minecraft:air"
+          },
+          "soil": {
+            "Name": "minecraft:dirt"
+          }
+        },
+        {
+          "pos": [
+            126,
+            68,
+            1358
+          ],
+          "crop": {
+            "Name": "minecraft:air"
+          },
+          "soil": {
+            "Name": "minecraft:dirt"
+          }
+        }
+      ]
+    },
+    "water": [
+      {
+        "pos": [
+          123,
+          67,
+          1365
+        ],
+        "state": {
+          "Properties": {
+            "level": "0"
+          },
+          "Name": "minecraft:water"
+        }
+      },
+      {
+        "pos": [
+          124,
+          67,
+          1365
+        ],
+        "state": {
+          "Properties": {
+            "level": "0"
+          },
+          "Name": "minecraft:water"
+        }
+      },
+      {
+        "pos": [
+          125,
+          67,
+          1365
+        ],
+        "state": {
+          "Properties": {
+            "level": "0"
+          },
+          "Name": "minecraft:water"
+        }
+      },
+      {
+        "pos": [
+          132,
+          67,
+          1359
+        ],
+        "state": {
+          "Name": "minecraft:air"
+        }
+      },
+      {
+        "pos": [
+          124,
+          67,
+          1359
+        ],
+        "state": {
+          "Name": "minecraft:air"
+        }
+      }
+    ],
+    "actor": {
+      "Pos": [
+        129.47921693954737,
+        68.0,
+        1359.500831322418
+      ],
+      "Health": 20.0,
+      "Air": 300,
+      "Inventory": [
+        {
+          "Slot": 0,
+          "id": "minecraft:water_bucket",
+          "Count": 1
+        },
+        {
+          "Slot": 7,
+          "id": "minecraft:wooden_hoe",
+          "Count": 1,
+          "tag": {
+            "Damage": 32
+          }
+        },
+        {
+          "Slot": 8,
+          "id": "minecraft:wheat_seeds",
+          "Count": 6
+        }
+      ],
+      "UUID": [
+        1711302144,
+        16384,
+        -2147483648,
+        408
+      ]
+    }
+  },
+  "R3": {
+    "raw": "f8c10f30174dbc724aed3dd1ca2d1eb858837f8dbe61fa85ef33d20d09edb80f",
+    "passed": false,
+    "worldFingerprint": "d52c45c625eed3d5657b367becd4382b444e423611c26eaaec888be7ab8f2d68",
+    "crops": {
+      "original": [
+        {
+          "pos": [
+            122,
+            68,
+            1361
+          ],
+          "crop": {
+            "Properties": {
+              "age": "3"
+            },
+            "Name": "minecraft:wheat"
+          },
+          "soil": {
+            "Properties": {
+              "moisture": "7"
+            },
+            "Name": "minecraft:farmland"
+          }
+        },
+        {
+          "pos": [
+            123,
+            68,
+            1360
+          ],
+          "crop": {
+            "Properties": {
+              "age": "2"
+            },
+            "Name": "minecraft:wheat"
+          },
+          "soil": {
+            "Properties": {
+              "moisture": "7"
+            },
+            "Name": "minecraft:farmland"
+          }
+        },
+        {
+          "pos": [
+            125,
+            68,
+            1358
+          ],
+          "crop": {
+            "Properties": {
+              "age": "3"
+            },
+            "Name": "minecraft:wheat"
+          },
+          "soil": {
+            "Properties": {
+              "moisture": "7"
+            },
+            "Name": "minecraft:farmland"
+          }
+        },
+        {
+          "pos": [
+            126,
+            68,
+            1357
+          ],
+          "crop": {
+            "Properties": {
+              "age": "2"
+            },
+            "Name": "minecraft:wheat"
+          },
+          "soil": {
+            "Properties": {
+              "moisture": "7"
+            },
+            "Name": "minecraft:farmland"
+          }
+        },
+        {
+          "pos": [
+            130,
+            68,
+            1360
+          ],
+          "crop": {
+            "Properties": {
+              "age": "5"
+            },
+            "Name": "minecraft:wheat"
+          },
+          "soil": {
+            "Properties": {
+              "moisture": "7"
+            },
+            "Name": "minecraft:farmland"
+          }
+        },
+        {
+          "pos": [
+            133,
+            68,
+            1357
+          ],
+          "crop": {
+            "Properties": {
+              "age": "4"
+            },
+            "Name": "minecraft:wheat"
+          },
+          "soil": {
+            "Properties": {
+              "moisture": "7"
+            },
+            "Name": "minecraft:farmland"
+          }
+        },
+        {
+          "pos": [
+            134,
+            68,
+            1356
+          ],
+          "crop": {
+            "Properties": {
+              "age": "3"
+            },
+            "Name": "minecraft:wheat"
+          },
+          "soil": {
+            "Properties": {
+              "moisture": "7"
+            },
+            "Name": "minecraft:farmland"
+          }
+        },
+        {
+          "pos": [
+            134,
+            68,
+            1363
+          ],
+          "crop": {
+            "Properties": {
+              "age": "4"
+            },
+            "Name": "minecraft:wheat"
+          },
+          "soil": {
+            "Properties": {
+              "moisture": "7"
+            },
+            "Name": "minecraft:farmland"
+          }
+        }
+      ],
+      "planted": [
+        {
+          "pos": [
+            130,
+            68,
+            1358
+          ],
+          "crop": {
+            "Properties": {
+              "age": "0"
+            },
+            "Name": "minecraft:wheat"
+          },
+          "soil": {
+            "Properties": {
+              "moisture": "7"
+            },
+            "Name": "minecraft:farmland"
+          }
+        },
+        {
+          "pos": [
+            126,
+            68,
+            1358
+          ],
+          "crop": {
+            "Properties": {
+              "age": "1"
+            },
+            "Name": "minecraft:wheat"
+          },
+          "soil": {
+            "Properties": {
+              "moisture": "7"
+            },
+            "Name": "minecraft:farmland"
+          }
+        }
+      ]
+    },
+    "water": [
+      {
+        "pos": [
+          123,
+          67,
+          1365
+        ],
+        "state": {
+          "Properties": {
+            "level": "0"
+          },
+          "Name": "minecraft:water"
+        }
+      },
+      {
+        "pos": [
+          124,
+          67,
+          1365
+        ],
+        "state": {
+          "Properties": {
+            "level": "0"
+          },
+          "Name": "minecraft:water"
+        }
+      },
+      {
+        "pos": [
+          125,
+          67,
+          1365
+        ],
+        "state": {
+          "Properties": {
+            "level": "0"
+          },
+          "Name": "minecraft:water"
+        }
+      },
+      {
+        "pos": [
+          132,
+          67,
+          1359
+        ],
+        "state": {
+          "Properties": {
+            "level": "0"
+          },
+          "Name": "minecraft:water"
+        }
+      },
+      {
+        "pos": [
+          124,
+          67,
+          1359
+        ],
+        "state": {
+          "Properties": {
+            "level": "0"
+          },
+          "Name": "minecraft:water"
+        }
+      }
+    ],
+    "actor": {
+      "Pos": [
+        128.5,
+        68.0,
+        1358.5
+      ],
+      "Health": 20.0,
+      "Air": 300,
+      "Inventory": [
+        {
+          "Slot": 0,
+          "id": "minecraft:bucket",
+          "Count": 1
+        },
+        {
+          "Slot": 7,
+          "id": "minecraft:wooden_hoe",
+          "Count": 1,
+          "tag": {
+            "Damage": 34
+          }
+        },
+        {
+          "Slot": 8,
+          "id": "minecraft:wheat_seeds",
+          "Count": 4
+        }
+      ],
+      "UUID": [
+        1711302144,
+        16384,
+        -2147483648,
+        408
+      ]
+    }
+  }
+}
