@@ -5,10 +5,12 @@ import java.util.Optional;
 import java.util.WeakHashMap;
 import java.util.function.Function;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Holder;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.protocol.game.ClientboundSoundPacket;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.ItemParticleOption;
@@ -25,6 +27,9 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.LeverBlock;
+import net.minecraft.world.level.block.FaceAttachedHorizontalDirectionalBlock;
+import net.minecraft.world.level.block.state.properties.AttachFace;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.phys.Vec3;
@@ -52,6 +57,7 @@ public final class FarRiftPortal {
     // Transient, weak-keyed per-player cues only; separate from shard travel cooldown.
     private static final WeakHashMap<ServerPlayer,Long> INSPECTION_CUES = new WeakHashMap<>();
     private static final WeakHashMap<ServerPlayer,Long> REPAIR_CUES = new WeakHashMap<>();
+    private static final WeakHashMap<ServerPlayer,Long> RELAY_CUES = new WeakHashMap<>();
 
     private FarRiftPortal() {}
 
@@ -76,6 +82,16 @@ public final class FarRiftPortal {
                             if (repaired(level,center,axis.get())) readyCue(player,level,center,axis.get());
                             else damagedCue(player,level,center,axis.get());
                         }
+                    }));
+                }
+            } else if (level.dimension().equals(DIMENSION) && !player.isShiftKeyDown()) {
+                var center=event.getPos().immutable();
+                if (relayCueRecipient(player,level,center)
+                        && cueAvailable(RELAY_CUES,player,level) && relayCore(level,center)) {
+                    var server=level.getServer();
+                    server.tell(new TickTask(server.getTickCount(),()->{
+                        if (!event.isCanceled() && event.getUseBlock()!=Event.Result.DENY)
+                            inspectRelay(player,level,center);
                     }));
                 }
             } else {
@@ -122,9 +138,11 @@ public final class FarRiftPortal {
         } else if (level.dimension().equals(DIMENSION) && state.is(Blocks.LODESTONE)
                 && !player.isShiftKeyDown() && player.getEyePosition().distanceToSqr(Vec3.atCenterOf(pos)) <= 25
                 && FarRiftRelay.isNaturalSocket(level, pos)) {
+            boolean inspectAllowed=event.getUseBlock()!=Event.Result.DENY && event.getUseItem()!=Event.Result.DENY;
             acknowledge(event);
             if (!FarRiftRelay.restored(level, pos)) {
-                tell(player, "relay_repair");
+                if (inspectAllowed && relayCueRecipient(player,level,pos)) inspectRelay(player,level,pos);
+                else tell(player,relayRepairable(level,pos)?"relay_repair":"unavailable");
                 return;
             }
             if (!ReturnRoute.relayPaired(travel)) {
@@ -191,6 +209,80 @@ public final class FarRiftPortal {
     private static void missingSocket(ServerPlayer player, ServerLevel level, BlockPos socket, BlockParticleOption material) {
         level.sendParticles(player,material,false,socket.getX()+.5,socket.getY()+.5,socket.getZ()+.5,
             8,.22,.22,.22,.015);
+    }
+
+    private static boolean relayCueRecipient(ServerPlayer player,ServerLevel level,BlockPos center) {
+        return level.getServer().isSameThread() && DIMENSION.equals(level.dimension())
+            && player.serverLevel()==level && player.isAlive() && !player.isRemoved()
+            && !player.isSpectator() && !player.isPassenger() && !player.isSleeping()
+            && !(player instanceof FakePlayer) && player.connection!=null && player.connection.isAcceptingMessages()
+            && level.getServer().getPlayerList().getPlayer(player.getUUID())==player
+            && player.getEyePosition().distanceToSqr(Vec3.atCenterOf(center))<=25;
+    }
+
+    private static boolean relayCore(ServerLevel level,BlockPos center) {
+        var core=existing(level,center);
+        return core!=null && core.is(Blocks.LODESTONE) && FarRiftRelay.isNaturalSocket(level,center);
+    }
+
+    // True only for the authored single missing/off switch. Broken foundation,
+    // lamp, blocked top or incorrectly mounted lever must never suggest that
+    // merely fitting a lever will repair the whole station.
+    private static boolean relayRepairable(ServerLevel level,BlockPos center) {
+        var foot=existing(level,center.below());var lamp=existing(level,center.above());
+        var lever=existing(level,center.above(2));
+        return foot!=null && foot.is(Blocks.CHISELED_DEEPSLATE)
+            && lamp!=null && lamp.is(Blocks.REDSTONE_LAMP) && lever!=null
+            && (lever.isAir() && lever.getFluidState().isEmpty()
+                || lever.is(Blocks.LEVER) && lever.getValue(FaceAttachedHorizontalDirectionalBlock.FACE)==AttachFace.FLOOR
+                    && !lever.getValue(LeverBlock.POWERED));
+    }
+
+    /** One read-only, private cue at the authentic relay's physical switch. */
+    private static void inspectRelay(ServerPlayer player,ServerLevel level,BlockPos center) {
+        if (!relayCueRecipient(player,level,center) || !cueAvailable(RELAY_CUES,player,level)
+                || !relayCore(level,center)) return;
+        RELAY_CUES.put(player,level.getGameTime()+40);
+        if (FarRiftRelay.restored(level,center)) {
+            var travel=player.getPersistentData().getCompound(ROOT);
+            if (travel.getBoolean("pending")) {tell(player,"unavailable");return;}
+            if (!ReturnRoute.relayPaired(travel)) {tell(player,"relay_unpaired");return;}
+            // Lamp is solid above the lodestone: show the key outside its real
+            // side face toward the viewer, never buried inside the lamp.
+            Vec3 c=Vec3.atCenterOf(center);
+            Vec3 delta=player.getEyePosition().subtract(c);
+            double max=Math.max(Math.abs(delta.x),Math.abs(delta.z));
+            Vec3 at=max<.01 ? c.add(0,3,0) : c.add(delta.x*.7/max,0,delta.z*.7/max);
+            var air=existing(level,BlockPos.containing(at));
+            if(air==null || !air.isAir() || !air.getFluidState().isEmpty()) {
+                at=c.add(0,3,0);air=existing(level,BlockPos.containing(at));
+            }
+            if(air==null || !air.isAir() || !air.getFluidState().isEmpty())return;
+            level.sendParticles(player,new ItemParticleOption(ParticleTypes.ITEM,new ItemStack(Items.AMETHYST_SHARD)),
+                false,at.x,at.y,at.z,8,.12,.18,.12,.015);
+            relayChime(player,center,1.15f);
+            return;
+        }
+        if(!relayRepairable(level,center)) {
+            tell(player,"unavailable"); // truthful fallback for structural damage
+            return;
+        }
+        BlockPos switchPos=center.above(2);
+        var lever=existing(level,switchPos);
+        if (lever.isAir()) {
+            level.sendParticles(player,new ItemParticleOption(ParticleTypes.ITEM,new ItemStack(Items.LEVER)),
+                false,switchPos.getX()+.5,switchPos.getY()+.25,switchPos.getZ()+.5,8,.18,.20,.18,.015);
+        } else {
+            // An installed, unpowered floor lever: direct attention to its actual handle.
+            level.sendParticles(player,ParticleTypes.ELECTRIC_SPARK,false,switchPos.getX()+.5,
+                switchPos.getY()+.35,switchPos.getZ()+.5,6,.13,.16,.13,.015);
+        }
+        relayChime(player,switchPos,.8f);
+    }
+
+    private static void relayChime(ServerPlayer player,BlockPos at,float pitch) {
+        player.connection.send(new ClientboundSoundPacket(Holder.direct(SoundEvents.AMETHYST_BLOCK_CHIME),
+            SoundSource.BLOCKS,at.getX()+.5,at.getY()+.5,at.getZ()+.5,.55f,pitch,player.getRandom().nextLong()));
     }
 
     /** A finite, local four-center check only after ordinary survival placement of the final repair. */
