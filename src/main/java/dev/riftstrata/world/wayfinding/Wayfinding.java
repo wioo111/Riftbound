@@ -383,6 +383,7 @@ public final class Wayfinding {
                 && horizontalDistance(origin,result.position()) <= 48L * 48) {
             state.directory.note(target,result.position(),result.evidence(),false);
             state.following.remove(player.getUUID());
+            arrivalCue(player,target,result.position());
         }
     }
 
@@ -398,6 +399,21 @@ public final class Wayfinding {
             state.directory.note(observation.target(),entrance,"verified_crystal_mouth",false);
             state.following.remove(player.getUUID());
         }
+    }
+
+    /** Complete only the player's explicit follow; the accepted native proof is already in the directory. */
+    private static void arrivalCue(ServerPlayer player, ResourceLocation target,BlockPos at) {
+        var spec=WayfindingTargets.get(target);
+        if (spec==null || player.isRemoved() || !player.isAlive() || player.isCreative() || player.isSpectator()
+                || player instanceof net.minecraftforge.common.util.FakePlayer
+                || !player.serverLevel().dimension().equals(spec.dimension())
+                || horizontalDistance(player.blockPosition(),at)>48L*48
+                || player.blockPosition().distSqr(at)>72L*72) return;
+        var route=VillageWayfinding.routes().stream().filter(r->r.target().equals(target)).findFirst();
+        if(route.isEmpty())return;
+        if(SummonSensing.traceApproach(player,target.getPath(),at))return;
+        DirectionCue.point(player,at,net.minecraft.network.chat.Component.translatable("riftstrata.summon_sensing.entrance",
+                net.minecraft.network.chat.Component.translatable(route.get().shortKey())),net.minecraft.core.particles.ParticleTypes.END_ROD);
     }
 
     @SubscribeEvent public static void movedDimension(PlayerEvent.PlayerChangedDimensionEvent event) {
