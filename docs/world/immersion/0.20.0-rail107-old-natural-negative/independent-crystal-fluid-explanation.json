@@ -1,0 +1,358 @@
+{
+  "result": "NATIVE_FLUID_REPLACEMENT_AND_RESOURCE_DROP_CONFIRMED",
+  "target": [
+    17,
+    -34,
+    132
+  ],
+  "support_same": {
+    "Properties": {
+      "axis": "y"
+    },
+    "Name": "minecraft:deepslate"
+  },
+  "prior_last_update": 331,
+  "current_last_update": 544,
+  "old_pending_tick": [
+    {
+      "p": 0,
+      "t": 5,
+      "x": 23,
+      "i": "minecraft:flowing_water",
+      "y": -26,
+      "z": 136
+    }
+  ],
+  "real_connected_flow_path": [
+    {
+      "pos": [
+        23,
+        -26,
+        136
+      ],
+      "old": {
+        "Properties": {
+          "level": "8"
+        },
+        "Name": "minecraft:water"
+      },
+      "current": {
+        "Properties": {
+          "level": "8"
+        },
+        "Name": "minecraft:water"
+      }
+    },
+    {
+      "pos": [
+        22,
+        -26,
+        136
+      ],
+      "old": {
+        "Name": "minecraft:air"
+      },
+      "current": {
+        "Properties": {
+          "level": "1"
+        },
+        "Name": "minecraft:water"
+      }
+    },
+    {
+      "pos": [
+        22,
+        -27,
+        136
+      ],
+      "old": {
+        "Name": "minecraft:air"
+      },
+      "current": {
+        "Properties": {
+          "level": "8"
+        },
+        "Name": "minecraft:water"
+      }
+    },
+    {
+      "pos": [
+        21,
+        -27,
+        136
+      ],
+      "old": {
+        "Name": "minecraft:air"
+      },
+      "current": {
+        "Properties": {
+          "level": "1"
+        },
+        "Name": "minecraft:water"
+      }
+    },
+    {
+      "pos": [
+        21,
+        -28,
+        136
+      ],
+      "old": {
+        "Name": "minecraft:air"
+      },
+      "current": {
+        "Properties": {
+          "level": "8"
+        },
+        "Name": "minecraft:water"
+      }
+    },
+    {
+      "pos": [
+        20,
+        -28,
+        136
+      ],
+      "old": {
+        "Name": "minecraft:air"
+      },
+      "current": {
+        "Properties": {
+          "level": "1"
+        },
+        "Name": "minecraft:water"
+      }
+    },
+    {
+      "pos": [
+        20,
+        -29,
+        136
+      ],
+      "old": {
+        "Name": "minecraft:air"
+      },
+      "current": {
+        "Properties": {
+          "level": "8"
+        },
+        "Name": "minecraft:water"
+      }
+    },
+    {
+      "pos": [
+        20,
+        -30,
+        136
+      ],
+      "old": {
+        "Name": "minecraft:air"
+      },
+      "current": {
+        "Properties": {
+          "level": "8"
+        },
+        "Name": "minecraft:water"
+      }
+    },
+    {
+      "pos": [
+        20,
+        -30,
+        135
+      ],
+      "old": {
+        "Name": "minecraft:air"
+      },
+      "current": {
+        "Properties": {
+          "level": "8"
+        },
+        "Name": "minecraft:water"
+      }
+    },
+    {
+      "pos": [
+        19,
+        -30,
+        135
+      ],
+      "old": {
+        "Name": "minecraft:air"
+      },
+      "current": {
+        "Properties": {
+          "level": "1"
+        },
+        "Name": "minecraft:water"
+      }
+    },
+    {
+      "pos": [
+        19,
+        -31,
+        135
+      ],
+      "old": {
+        "Name": "minecraft:air"
+      },
+      "current": {
+        "Properties": {
+          "level": "8"
+        },
+        "Name": "minecraft:water"
+      }
+    },
+    {
+      "pos": [
+        19,
+        -31,
+        134
+      ],
+      "old": {
+        "Name": "minecraft:air"
+      },
+      "current": {
+        "Properties": {
+          "level": "8"
+        },
+        "Name": "minecraft:water"
+      }
+    },
+    {
+      "pos": [
+        18,
+        -31,
+        134
+      ],
+      "old": {
+        "Name": "minecraft:air"
+      },
+      "current": {
+        "Properties": {
+          "level": "1"
+        },
+        "Name": "minecraft:water"
+      }
+    },
+    {
+      "pos": [
+        18,
+        -32,
+        134
+      ],
+      "old": {
+        "Name": "minecraft:air"
+      },
+      "current": {
+        "Properties": {
+          "level": "8"
+        },
+        "Name": "minecraft:water"
+      }
+    },
+    {
+      "pos": [
+        18,
+        -32,
+        133
+      ],
+      "old": {
+        "Name": "minecraft:air"
+      },
+      "current": {
+        "Properties": {
+          "level": "1"
+        },
+        "Name": "minecraft:water"
+      }
+    },
+    {
+      "pos": [
+        17,
+        -32,
+        133
+      ],
+      "old": {
+        "Name": "minecraft:air"
+      },
+      "current": {
+        "Properties": {
+          "level": "2"
+        },
+        "Name": "minecraft:water"
+      }
+    },
+    {
+      "pos": [
+        17,
+        -32,
+        132
+      ],
+      "old": {
+        "Name": "minecraft:air"
+      },
+      "current": {
+        "Properties": {
+          "level": "3"
+        },
+        "Name": "minecraft:water"
+      }
+    },
+    {
+      "pos": [
+        17,
+        -33,
+        132
+      ],
+      "old": {
+        "Name": "minecraft:air"
+      },
+      "current": {
+        "Properties": {
+          "level": "8"
+        },
+        "Name": "minecraft:water"
+      }
+    },
+    {
+      "pos": [
+        17,
+        -34,
+        132
+      ],
+      "old": {
+        "Name": "riftbound:life_crystal_block"
+      },
+      "current": {
+        "Properties": {
+          "level": "8"
+        },
+        "Name": "minecraft:water"
+      }
+    }
+  ],
+  "old_nearby_life_crystal_items": [],
+  "current_native_life_crystal_items": [
+    {
+      "UUID": [
+        -1989508799,
+        -2107161200,
+        -1551524404,
+        1158715210
+      ],
+      "Pos": [
+        17.805430067497955,
+        -34.0,
+        132.70902928019126
+      ],
+      "Item": {
+        "id": "riftstrata:life_crystal",
+        "Count": 1
+      },
+      "Age": 124,
+      "PickupDelay": 0,
+      "UUID_text": "896a8141-8267-4590-a385-9dcc4510974a"
+    }
+  ]
+}
