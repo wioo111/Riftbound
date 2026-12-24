@@ -1,0 +1,12 @@
+{
+  "runtime": "/tmp/rift-host319320324/runtime-20261223-200507",
+  "exit": 0,
+  "rawSHA": "9ae812b4773f919af537b7871c1b78b60edc117e81e9d25c782f4309d00aa2e8",
+  "productionSHA": "3f07e66112ee3add616921bf37cdbb14a5d2afd23c606819bcb095f019dfced6",
+  "fixtureSHA": "484d9acbe112e6dcad7fe79e87d17392480316b54111c98e8581d15f1c0a3a88",
+  "originalMotherTree": [
+    274,
+    "a26ea7b2d2533a9db52a4b58e5416b93b56c0cbddc8caac6b59bc2f247d3f55d"
+  ],
+  "originalMotherUnchanged": true
+}
