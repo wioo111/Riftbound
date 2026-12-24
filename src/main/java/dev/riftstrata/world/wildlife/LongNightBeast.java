@@ -332,9 +332,13 @@ abstract class LongNightBeast extends WildMonster {
         }
         @Override protected boolean wantsAttack() { return fleeTicks <= 0; }
         void revealAndRetreat(Vec3 at){fleeFrom=at; fleeTicks=40; setInvisible(false); interrupt(60); setTarget(null); cue("alert",.7f);}
+        @Override public void tick(){
+            super.tick();
+            // ServerLevel snapshots xo/zo before tick; sample completed native travel.
+            if(!level().isClientSide)WraithPresence.tick(this);
+        }
         @Override protected void customServerAiStep(){
             super.customServerAiStep();
-            WraithPresence.tick(this);
             if(fleeTicks>0){
                 if(--fleeTicks%9==0){
                     Vec3 offset=position().subtract(fleeFrom).multiply(1,0,1).normalize().scale(5);
