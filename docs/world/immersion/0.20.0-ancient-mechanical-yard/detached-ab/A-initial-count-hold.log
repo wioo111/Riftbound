@@ -1,0 +1,26 @@
+GLACIER_NATIVE_STATE_CACHE count=24135 source=net.minecraft.world.level.material.WaterFluid$Source@6b1dc20f[falling=false] lava=net.minecraft.world.level.material.LavaFluid$Source@517a2b0[falling=false] stone=net.minecraft.world.level.material.EmptyFluid@646c0a67
+YARD seed=12001 chunk=-294,-291 REJECT
+YARD seed=12001 chunk=-295,-264 REJECT
+YARD seed=12001 chunk=-303,-212 REJECT
+YARD seed=12001 chunk=-295,-131 REJECT
+YARD seed=12001 chunk=-292,-92 REJECT
+YARD seed=12001 chunk=-285,61 REJECT
+YARD seed=12001 chunk=-302,192 REJECT
+YARD seed=12001 chunk=-284,236 REJECT
+YARD seed=12001 chunk=-299,282 REJECT
+YARD seed=12001 chunk=-264,-289 REJECT
+YARD seed=12001 chunk=-259,-246 REJECT
+YARD seed=12001 chunk=-248,-143 REJECT
+YARD seed=12001 chunk=-244,11 REJECT
+YARD seed=12001 chunk=-252,49 REJECT
+YARD seed=12001 chunk=-243,98 REJECT
+YARD seed=12001 chunk=-247,125 REJECT
+YARD seed=12001 chunk=-248,169 REJECT
+YARD seed=12001 chunk=-248,210 REJECT
+YARD seed=12001 chunk=-245,228 REJECT
+YARD seed=12001 chunk=-244,276 REJECT
+YARD seed=12001 chunk=-220,-252 REJECT
+YARD seed=12001 chunk=-228,-224 REJECT
+YARD seed=12001 chunk=-217,-177 REJECT
+Exception in thread "main" java.lang.AssertionError: original station count 6
+	at YardDetached.main(YardDetached.java:114)
