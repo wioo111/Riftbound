@@ -62,7 +62,7 @@ final class SteleGraveGoal extends Goal {
         // Real vanilla path attempts: maximum two. A blocked route rests, never teleports.
         for(int i=0;i<Math.min(2,options.size());i++) {
             GraveStand option=options.get(i); BlockPos p=option.stand();
-            if(bearer.distanceToSqr(Vec3.atBottomCenterOf(p))<1.2){stand=p;marker=option.marker();return true;}
+            if(atStand(level,p,1.2)){stand=p;marker=option.marker();return true;}
             Path path=bearer.getNavigation().createPath(p,0);
             if(path!=null && path.canReach()){stand=p;marker=option.marker();planned=path;return true;}
         }
@@ -89,7 +89,8 @@ final class SteleGraveGoal extends Goal {
     @Override public boolean canContinueToUse() {
         return stand!=null && bearer.getTarget()==null && bearer.isAlive() && bearer.level().getGameTime()<until
                 && bearer.level().hasChunkAt(stand)
-                && (marker==null || (bearer.level() instanceof ServerLevel level && validMarker(level,marker) && clearStand(level,stand)));
+                && (marker==null || (bearer.level() instanceof ServerLevel level && validMarker(level,marker)
+                && clearStand(level,stand) && (planned!=null || atStand(level,stand,2.25))));
     }
     @Override public boolean requiresUpdateEveryTick(){return true;}
     @Override public void tick() {
@@ -99,7 +100,7 @@ final class SteleGraveGoal extends Goal {
         // progress for 90 ticks, release rather than hold a blocked grave.
         if(marker!=null && planned!=null){
             long now=bearer.level().getGameTime();
-            if(bearer.distanceToSqr(Vec3.atBottomCenterOf(stand))<1.2 || completedNearby()){
+            if((bearer.level() instanceof ServerLevel level && atStand(level,stand,1.2)) || completedNearby()){
                 bearer.getNavigation().stop();planned=null;until=now+120;
             }else{
                 Path current=bearer.getNavigation().getPath();
@@ -122,18 +123,28 @@ final class SteleGraveGoal extends Goal {
             bearer.getNavigation().stop();bearer.graveStand=null;
             marker=null;planned=null;stand=bearer.blockPosition();until=Math.min(until,level.getGameTime()+20);
         }
-        if(bearer.distanceToSqr(Vec3.atBottomCenterOf(stand))<1.2)bearer.getNavigation().stop();
+        // Do not pre-empt a still-travelling path simply because it passes over
+        // a nominal stand at the wrong floor or while airborne.
+        if(planned==null)bearer.getNavigation().stop();
     }
     private boolean completedNearby(){
         // Vanilla targets the path node with a width-dependent body offset,
         // not always the nominal block center. Only actual path completion
         // at the exact intended end node may accept that small discrepancy.
         if(!planned.canReach() || !planned.isDone() || planned.getEndNode()==null
-                || !planned.getEndNode().asBlockPos().equals(stand) || !bearer.onGround()
-                || bearer.distanceToSqr(Vec3.atBottomCenterOf(stand))>2.25
-                || Math.abs(bearer.getY()-stand.getY())>.25
+                || !planned.getEndNode().asBlockPos().equals(stand)
                 || !(bearer.level() instanceof ServerLevel level))return false;
-        return level.noCollision(bearer,bearer.getBoundingBox());
+        return atStand(level,stand,2.25);
+    }
+
+    private boolean atStand(ServerLevel level,BlockPos at,double maxDistanceSqr){
+        // A nearby coordinate is not a stationary vigil if on another floor,
+        // in mid-air, outside the border, or intersecting an actual obstacle.
+        if(!bearer.onGround() || Math.abs(bearer.getY()-at.getY())>.25
+                || bearer.distanceToSqr(Vec3.atBottomCenterOf(at))>maxDistanceSqr)return false;
+        var body=bearer.getBoundingBox();
+        return level.hasChunksAt(Mth.floor(body.minX),Mth.floor(body.minZ),Mth.floor(body.maxX),Mth.floor(body.maxZ))
+                && level.getWorldBorder().isWithinBounds(body) && level.noCollision(bearer,body);
     }
     @Override public void stop(){bearer.getNavigation().stop();planned=null;stand=null;marker=null;bearer.graveStand=null;progressPosition=null;}
     private List<BlockPos> loadedMarkers(ServerLevel level){
