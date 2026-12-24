@@ -44,9 +44,9 @@ def main():
         run("wild_old_dungeon_cues.py","--apply")
         run("wild_dungeon_loot.py","--apply","--verified-ids",i)
         run("wild_dungeon_residents.py","--apply","--verified-ids",e)
+        # Resident generation now composes all reviewed settlement overlays.
+        # The library-only Watchman route remains a separate authored overlay.
         run("immersion_watchman/route.py")
-        run("immersion_bone_den.py")
-        run("wild_hunter_props.py")
 
 if __name__ == "__main__":
     main()

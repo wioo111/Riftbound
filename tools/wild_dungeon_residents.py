@@ -7,6 +7,8 @@ import io
 import json
 
 import wild_dungeon_loot as loot
+import immersion_bone_den as bone_den
+import wild_hunter_props as hunter
 
 D = "wild_badlands/settlement"
 VILLAGES = (
@@ -65,14 +67,43 @@ def build(root):
     pool=root/"worldgen/template_pool"/(D+".json")
     cfg=json.loads(pool.read_text(encoding="utf-8"))
     assert cfg["name"]=="riftstrata:"+D and cfg["fallback"]=="minecraft:empty"
-    row=cfg["elements"][0]
-    assert row["element"]["location"] in {"riftstrata:"+D,"riftstrata:"+D+"_a"}
-    assert row["element"]["element_type"]=="minecraft:single_pool_element"
+    rows=cfg["elements"]
+    locations=[r["element"]["location"] for r in rows]
+    assert locations in [["riftstrata:"+D],["riftstrata:"+D+"_a","riftstrata:"+D+"_b"]]
+    row=rows[0]
+    # One pristine base or the exact derived pair. Never inherit A's frame
+    # processor onto B. A stale or unknown active pool fails before any write;
+    # the full regeneration entry point can reconstruct the canonical base.
+    def common(r):
+        return {**r,"element":{k:v for k,v in r["element"].items() if k not in ("location","processors")}}
+    assert all(common(r)==common(row) and r["element"]["element_type"]=="minecraft:single_pool_element" for r in rows)
+    if len(rows)==1:
+        assert row["element"]["processors"]=="minecraft:empty"
+    elif row["element"]["processors"] not in ("minecraft:empty",hunter.PROC) or rows[1]["element"]["processors"]!="minecraft:empty":
+        raise ValueError("Unknown active settlement processors; run tools/regenerate_wilderness_world.py")
     cfg["elements"]=[]
+    base=structure(D).read_bytes()
     for i,slots in enumerate(VILLAGES):
         path=D+("_a" if i==0 else "_b")
-        files[structure(path)]=insert(structure(D).read_bytes(),slots)
-        cfg["elements"].append({**row,"element":{**row["element"],"location":"riftstrata:"+path}})
+        target=structure(path)
+        # Rebuild all reviewed variant overlays together. Standalone resident
+        # generation must not erase bone markers or hunter display entities.
+        resident_body=insert(base,slots)
+        bone_body=bone_den.install(resident_body,bone_den.MARKS[target.name])
+        assert bone_den.install(bone_body,bone_den.MARKS[target.name])==bone_body
+        body=bone_body
+        if i==0:
+            body=hunter.install(body,slots)
+            assert hunter.install(body,slots)==body
+        if len(rows)==2 and target.is_file():
+            # Standalone regeneration must not silently discard an unknown
+            # later variant overlay. These are the only reviewed stages.
+            previous=gzip.decompress(target.read_bytes())
+            if not any(previous==gzip.decompress(known) for known in (resident_body,bone_body,body)):
+                raise ValueError(f"Unrecognized active settlement variant {target}; run tools/regenerate_wilderness_world.py after review")
+        files[target]=body
+        cfg["elements"].append({**row,"element":{**row["element"],"location":"riftstrata:"+path,
+            "processors":hunter.PROC if i==0 else "minecraft:empty"}})
     files[pool]=(json.dumps(cfg,indent=2)+"\n").encode()
     assert len(REGISTRY)==10
     return files
@@ -94,4 +125,4 @@ if __name__=="__main__":
             path.parent.mkdir(parents=True,exist_ok=True)
             path.write_bytes(data)
         print(loot.sha256(data).hexdigest(),path)
-    print(f"PASS static: 10 resident types, 2 settlement variants (3 each), 6 old templates (1 each); emitted={a.apply}")
+    print(f"PASS static: 10 resident types, 2 exact settlement variants with 7 residents, bone markers and two hunter props; 6 old templates (1 each); emitted={a.apply}")
