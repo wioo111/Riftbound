@@ -1,0 +1,272 @@
+2026-12-23 16:12:41,795 main WARN Advanced terminal features are not available in this environment
+[16:12:41] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeserver, --fml.forgeVersion, 47.3.0, --fml.mcVersion, 1.20.1, --fml.forgeGroup, net.minecraftforge, --fml.mcpVersion, 20230612.114412, nogui]
+[16:12:41] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher 10.0.9+10.0.9+main.dcd20f30 starting: java version 17.0.21.1 by Eclipse Adoptium; OS Linux arch amd64 version 6.18.64
+[16:12:42] [main/WARN] [ne.mi.fm.lo.FMLConfig/CORE]: Configuration file /tmp/rift34-explore-r2/runtime-20261223-161239/config/fml.toml is not correct. Correcting
+[16:12:42] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowSkipGLVersions] was corrected from null to []
+[16:12:42] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowSquir] was corrected from null to false
+[16:12:42] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowShowCPU] was corrected from null to false
+[16:12:42] [main/INFO] [ne.mi.fm.lo.ImmediateWindowHandler/]: ImmediateWindowProvider not loading because launch target is forgeserver
+[16:12:42] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.5 Source=union:/tmp/rift34-explore-r2/runtime-20261223-161239/libraries/org/spongepowered/mixin/0.8.5/mixin-0.8.5.jar%2365!/ Service=ModLauncher Env=SERVER
+[16:12:42] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /tmp/rift34-explore-r2/runtime-20261223-161239/libraries/net/minecraftforge/fmlcore/1.20.1-47.3.0/fmlcore-1.20.1-47.3.0.jar is missing mods.toml file
+[16:12:42] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /tmp/rift34-explore-r2/runtime-20261223-161239/libraries/net/minecraftforge/javafmllanguage/1.20.1-47.3.0/javafmllanguage-1.20.1-47.3.0.jar is missing mods.toml file
+[16:12:42] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /tmp/rift34-explore-r2/runtime-20261223-161239/libraries/net/minecraftforge/lowcodelanguage/1.20.1-47.3.0/lowcodelanguage-1.20.1-47.3.0.jar is missing mods.toml file
+[16:12:42] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /tmp/rift34-explore-r2/runtime-20261223-161239/libraries/net/minecraftforge/mclanguage/1.20.1-47.3.0/mclanguage-1.20.1-47.3.0.jar is missing mods.toml file
+[16:12:42] [main/INFO] [ne.mi.fm.lo.mo.JarInJarDependencyLocator/]: Found 2 dependencies adding them to mods collection
+[16:12:44] [main/INFO] [mixin/]: Compatibility level set to JAVA_17
+[16:12:44] [main/INFO] [cp.mo.mo.LaunchServiceHandler/MODLAUNCHER]: Launching target 'forgeserver' with arguments [nogui]
+[16:12:52] [modloading-worker-0/INFO] [ne.mi.co.ForgeMod/FORGEMOD]: Forge mod loading, version 47.3.0, for MC 1.20.1 with MCP 20230612.114412
+[16:12:52] [modloading-worker-0/INFO] [ne.mi.co.MinecraftForge/FORGE]: MinecraftForge v47.3.0 Initialized
+[16:12:54] [Forge Version Check/INFO] [ne.mi.fm.VersionChecker/]: [forge] Starting version check at https://files.minecraftforge.net/net/minecraftforge/forge/promotions_slim.json
+[16:12:54] [Forge Version Check/WARN] [ne.mi.fm.VersionChecker/]: Failed to process update information
+java.net.ConnectException: null
+	at jdk.internal.net.http.HttpClientImpl.send(HttpClientImpl.java:900) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientFacade.send(HttpClientFacade.java:133) ~[java.net.http:?] {}
+	at net.minecraftforge.fml.VersionChecker$1.openUrlString(VersionChecker.java:139) ~[fmlcore-1.20.1-47.3.0.jar%23106!/:?] {}
+	at net.minecraftforge.fml.VersionChecker$1.process(VersionChecker.java:177) ~[fmlcore-1.20.1-47.3.0.jar%23106!/:?] {}
+	at java.lang.Iterable.forEach(Iterable.java:75) ~[?:?] {}
+	at net.minecraftforge.fml.VersionChecker$1.run(VersionChecker.java:114) ~[fmlcore-1.20.1-47.3.0.jar%23106!/:?] {}
+Caused by: java.net.ConnectException
+	at jdk.internal.net.http.common.Utils.toConnectException(Utils.java:1107) ~[java.net.http:?] {}
+	at jdk.internal.net.http.PlainHttpConnection.connectAsync(PlainHttpConnection.java:203) ~[java.net.http:?] {}
+	at jdk.internal.net.http.AsyncSSLConnection.connectAsync(AsyncSSLConnection.java:56) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Http2Connection.createAsync(Http2Connection.java:450) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Http2ClientImpl.getConnectionFor(Http2ClientImpl.java:133) ~[java.net.http:?] {}
+	at jdk.internal.net.http.ExchangeImpl.get(ExchangeImpl.java:98) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.establishExchange(Exchange.java:374) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsyncImpl0(Exchange.java:567) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsyncImpl(Exchange.java:411) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsync(Exchange.java:403) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsyncImpl(MultiExchange.java:431) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.lambda$responseAsyncImpl$7(MultiExchange.java:473) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture.uniHandle(CompletableFuture.java:934) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.uniHandleStage(CompletableFuture.java:950) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.handle(CompletableFuture.java:2340) ~[?:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsyncImpl(MultiExchange.java:463) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.lambda$responseAsync0$2(MultiExchange.java:351) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture$UniCompose.tryFire(CompletableFuture.java:1150) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.postComplete(CompletableFuture.java:510) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1773) ~[?:?] {}
+	at jdk.internal.net.http.HttpClientImpl$DelegatingExecutor.execute(HttpClientImpl.java:174) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture.completeAsync(CompletableFuture.java:2673) ~[?:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsync(MultiExchange.java:304) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientImpl.sendAsync(HttpClientImpl.java:991) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientImpl.send(HttpClientImpl.java:878) ~[java.net.http:?] {}
+	... 5 more
+Caused by: java.nio.channels.UnresolvedAddressException
+	at sun.nio.ch.Net.checkAddress(Net.java:159) ~[?:?] {}
+	at sun.nio.ch.Net.checkAddress(Net.java:167) ~[?:?] {}
+	at sun.nio.ch.SocketChannelImpl.checkRemote(SocketChannelImpl.java:816) ~[?:?] {}
+	at sun.nio.ch.SocketChannelImpl.connect(SocketChannelImpl.java:839) ~[?:?] {}
+	at jdk.internal.net.http.PlainHttpConnection.lambda$connectAsync$0(PlainHttpConnection.java:187) ~[java.net.http:?] {}
+	at java.security.AccessController.doPrivileged(AccessController.java:569) ~[?:?] {}
+	at jdk.internal.net.http.PlainHttpConnection.connectAsync(PlainHttpConnection.java:189) ~[java.net.http:?] {}
+	at jdk.internal.net.http.AsyncSSLConnection.connectAsync(AsyncSSLConnection.java:56) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Http2Connection.createAsync(Http2Connection.java:450) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Http2ClientImpl.getConnectionFor(Http2ClientImpl.java:133) ~[java.net.http:?] {}
+	at jdk.internal.net.http.ExchangeImpl.get(ExchangeImpl.java:98) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.establishExchange(Exchange.java:374) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsyncImpl0(Exchange.java:567) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsyncImpl(Exchange.java:411) ~[java.net.http:?] {}
+	at jdk.internal.net.http.Exchange.responseAsync(Exchange.java:403) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsyncImpl(MultiExchange.java:431) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.lambda$responseAsyncImpl$7(MultiExchange.java:473) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture.uniHandle(CompletableFuture.java:934) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.uniHandleStage(CompletableFuture.java:950) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.handle(CompletableFuture.java:2340) ~[?:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsyncImpl(MultiExchange.java:463) ~[java.net.http:?] {}
+	at jdk.internal.net.http.MultiExchange.lambda$responseAsync0$2(MultiExchange.java:351) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture$UniCompose.tryFire(CompletableFuture.java:1150) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture.postComplete(CompletableFuture.java:510) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1773) ~[?:?] {}
+	at jdk.internal.net.http.HttpClientImpl$DelegatingExecutor.execute(HttpClientImpl.java:174) ~[java.net.http:?] {}
+	at java.util.concurrent.CompletableFuture.completeAsync(CompletableFuture.java:2673) ~[?:?] {}
+	at jdk.internal.net.http.MultiExchange.responseAsync(MultiExchange.java:304) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientImpl.sendAsync(HttpClientImpl.java:991) ~[java.net.http:?] {}
+	at jdk.internal.net.http.HttpClientImpl.send(HttpClientImpl.java:878) ~[java.net.http:?] {}
+	... 5 more
+[16:12:57] [main/INFO] [mojang/YggdrasilAuthenticationService]: Environment: authHost='https://authserver.mojang.com', accountsHost='https://api.mojang.com', sessionHost='https://sessionserver.mojang.com', servicesHost='https://api.minecraftservices.com', name='PROD'
+[16:12:57] [Yggdrasil Key Fetcher/ERROR] [mojang/YggdrasilServicesKeyInfo]: Failed to request yggdrasil public key
+com.mojang.authlib.exceptions.AuthenticationUnavailableException: Cannot contact authentication server
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:119) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:91) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilServicesKeyInfo.fetch(YggdrasilServicesKeyInfo.java:94) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilServicesKeyInfo.lambda$get$1(YggdrasilServicesKeyInfo.java:81) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:539) ~[?:?] {}
+	at java.util.concurrent.FutureTask.runAndReset(FutureTask.java:305) ~[?:?] {}
+	at java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:305) ~[?:?] {}
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136) ~[?:?] {}
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635) ~[?:?] {}
+	at java.lang.Thread.run(Thread.java:840) ~[?:?] {}
+Caused by: java.net.UnknownHostException: api.minecraftservices.com
+	at sun.nio.ch.NioSocketImpl.connect(NioSocketImpl.java:572) ~[?:?] {}
+	at java.net.SocksSocketImpl.connect(SocksSocketImpl.java:351) ~[?:?] {}
+	at java.net.Socket.connect(Socket.java:633) ~[?:?] {}
+	at sun.security.ssl.SSLSocketImpl.connect(SSLSocketImpl.java:304) ~[?:?] {}
+	at sun.net.NetworkClient.doConnect(NetworkClient.java:178) ~[?:?] {}
+	at sun.net.www.http.HttpClient.openServer(HttpClient.java:541) ~[?:?] {}
+	at sun.net.www.http.HttpClient.openServer(HttpClient.java:646) ~[?:?] {}
+	at sun.net.www.protocol.https.HttpsClient.<init>(HttpsClient.java:267) ~[?:?] {}
+	at sun.net.www.protocol.https.HttpsClient.New(HttpsClient.java:381) ~[?:?] {}
+	at sun.net.www.protocol.https.AbstractDelegateHttpsURLConnection.getNewHttpClient(AbstractDelegateHttpsURLConnection.java:196) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.plainConnect0(HttpURLConnection.java:1310) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.plainConnect(HttpURLConnection.java:1151) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.connect(HttpURLConnection.java:1080) ~[?:?] {}
+	at sun.net.www.protocol.https.AbstractDelegateHttpsURLConnection.connect(AbstractDelegateHttpsURLConnection.java:181) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.getInputStream0(HttpURLConnection.java:1719) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.getInputStream(HttpURLConnection.java:1644) ~[?:?] {}
+	at sun.net.www.protocol.https.HttpsURLConnectionImpl.getInputStream(HttpsURLConnectionImpl.java:224) ~[?:?] {}
+	at com.mojang.authlib.HttpAuthenticationService.performGetRequest(HttpAuthenticationService.java:140) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:96) ~[authlib-4.0.43.jar%2375!/:?] {}
+	... 9 more
+[16:12:59] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/tmp/rift34-explore-r2/runtime-20261223-161239/libraries/net/minecraft/server/1.20.1-20230612.114412/server-1.20.1-20230612.114412-srg.jar%23105!/assets/.mcassetsroot' uses unexpected schema
+[16:12:59] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/tmp/rift34-explore-r2/runtime-20261223-161239/libraries/net/minecraft/server/1.20.1-20230612.114412/server-1.20.1-20230612.114412-srg.jar%23105!/data/.mcassetsroot' uses unexpected schema
+[16:12:59] [main/WARN] [minecraft/Pack]: Missing metadata in pack mod:riftwild275qa
+[16:12:59] [main/WARN] [minecraft/MinecraftServer]: Missing data pack mod:riftwild275qa
+[16:13:02] [main/INFO] [minecraft/RecipeManager]: Loaded 7 recipes
+[16:13:02] [main/INFO] [minecraft/AdvancementList]: Loaded 1421 advancements
+[16:13:03] [Server thread/INFO] [minecraft/DedicatedServer]: Starting minecraft server version 1.20.1
+[16:13:03] [Server thread/INFO] [minecraft/DedicatedServer]: Loading properties
+[16:13:03] [Server thread/INFO] [minecraft/DedicatedServer]: Default game type: SURVIVAL
+[16:13:03] [Server thread/INFO] [minecraft/MinecraftServer]: Generating keypair
+[16:13:03] [Server thread/INFO] [minecraft/DedicatedServer]: Starting Minecraft server on 127.0.0.1:25731
+[16:13:03] [Server thread/INFO] [minecraft/ServerConnectionListener]: Using epoll channel type
+[16:13:03] [Server thread/WARN] [io.ne.ut.in.MacAddressUtil/]: Failed to find a usable hardware address from the network interfaces; using random bytes: 80:9d:a3:65:4b:a8:53:cc
+[16:13:03] [Server thread/WARN] [minecraft/DedicatedServer]: **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[16:13:03] [Server thread/WARN] [minecraft/DedicatedServer]: The server will make no attempt to authenticate usernames. Beware.
+[16:13:03] [Server thread/WARN] [minecraft/DedicatedServer]: While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
+[16:13:03] [Server thread/WARN] [minecraft/DedicatedServer]: To change this, set "online-mode" to "true" in the server.properties file.
+[16:13:03] [Server thread/INFO] [de.ri.wo.LocalUndergroundBiomes/]: Riftstrata local underground biome scope attached to vanilla Overworld
+[16:13:03] [Server thread/INFO] [minecraft/DedicatedServer]: Preparing level "ExploreR234Synthetic"
+[16:13:09] [Server thread/INFO] [minecraft/MinecraftServer]: Preparing start region for dimension minecraft:overworld
+[16:13:19] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:13:19] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:13:19] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:13:19] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:13:19] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:13:19] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:13:19] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:13:19] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:13:19] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:13:19] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:13:19] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:13:19] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:13:19] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:13:19] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:13:19] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:13:19] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:13:19] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:13:19] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:13:19] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:13:19] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:13:19] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:13:20] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:13:20] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:13:20] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:13:21] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:13:21] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:13:22] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:13:22] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[16:13:23] [Server thread/INFO] [minecraft/LoggerChunkProgressListener]: Time elapsed: 14479 ms
+[16:13:23] [Server thread/INFO] [minecraft/DedicatedServer]: Done (20.609s)! For help, type "help"
+[16:13:23] [LanServerPinger #1/WARN] [minecraft/LanServerPinger]: LanServerPinger: Network is unreachable
+[16:13:23] [Server thread/INFO] [ne.mi.se.pe.PermissionAPI/]: Successfully initialized permission handler forge:default_handler
+[16:13:24] [Server thread/INFO] [minecraft/PlayerList]: RiftFreshQA[embedded] logged in with entity id 185 at (90.5, 99.22531328000001, 119.5)
+[16:13:24] [Server thread/INFO] [minecraft/MinecraftServer]: RiftFreshQA joined the game
+EXPLORER234_COLD uuid=bdc15b0c-f947-3675-8118-4e2000a91d66 position=(90.5, 99.22531328000001, 119.5) clock=144023 inv=[1 iron_pickaxe, 1 iron_sword, 0 air, 2 oak_planks, 1 egg, 6 dirt, 7 bread, 1 paper, 6 wheat, 26 cobblestone, 1 diorite, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air, 1 stone_sword, 2 iron_ingot, 3 stick] noTeleportNoItems=true knownTargetFromIndependentNativeWorld=true unlearnedMechanicalWorm=true
+EXPLORER234_PREFLIGHT_ROUTE_REAL step=20 position=(93.5, 99.17675919899814, 103.5) targetSurface=(93.5, 99.0, 103.5)
+EXPLORER234_PREFLIGHT_ROUTE_REAL step=40 position=(90.5, 104.0, 86.59999999999997) targetSurface=(90.5, 104.0, 86.5)
+EXPLORER234_PREFLIGHT_ROUTE_REAL step=60 position=(81.5, 114.0, 75.61999999999989) targetSurface=(81.5, 114.0, 75.5)
+EXPLORER234_PREFLIGHT_ROUTE_REAL step=80 position=(80.60446652881099, 119.0, 56.5104466528811) targetSurface=(80.5, 119.0, 56.5)
+EXPLORER234_PREFLIGHT_ROUTE_REAL step=100 position=(73.52062404917065, 119.0, 43.500049917743084) targetSurface=(73.5, 119.0, 43.5)
+EXPLORER234_CHECKPOINT distance=100.11779408998775 displacement=82.22456700841045 position=(73.50003803548248, 119.0, 41.520243152139834) hp=20.0 food=15 clock=144774
+EXPLORER234_PREFLIGHT_ROUTE_REAL step=120 position=(73.5, 118.0, 23.6) targetSurface=(73.5, 118.0, 23.5)
+EXPLORER234_PREFLIGHT_ROUTE_REAL step=140 position=(70.50246322056591, 117.0, 6.60050206746933) targetSurface=(70.5, 117.0, 6.5)
+[16:14:18] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 2425ms or 48 ticks behind
+EXPLORER234_PREFLIGHT_ROUTE_REAL step=160 position=(67.5, 118.0, -10.5) targetSurface=(67.5, 118.0, -10.5)
+EXPLORER234_PREFLIGHT_ROUTE_REAL step=180 position=(66.60446652881099, 116.0, -29.4895533471189) targetSurface=(66.5, 116.0, -29.5)
+EXPLORER234_PREFLIGHT_ROUTE_REAL step=181 position=(65.5, 115.22531328000001, -29.5) targetSurface=(65.5, 115.0, -29.5)
+EXPLORER234_PLAN index=1 origin=BlockPos{x=65, y=115, z=-30} endpoint=BlockPos{x=54, y=111, z=-41} nodes=529 steps=22 target=(-313.5, 102.0, -506.5) improvement=15.452755332010156 onlyLoadedFULL=true
+EXPLORER234_NATIVE_STAND count=200 pos=(57.5, 111.22531328000001, -40.5)
+EXPLORER234_CHECKPOINT distance=200.11725536137996 displacement=164.39591736826722 position=(54.620000000000005, 111.0, -40.5) hp=20.0 food=15 clock=145469
+EXPLORER234_PLAN index=2 origin=BlockPos{x=54, y=111, z=-41} endpoint=BlockPos{x=43, y=111, z=-52} nodes=529 steps=22 target=(-313.5, 102.0, -506.5) improvement=15.447200842905545 onlyLoadedFULL=true
+EXPLORER234_NATIVE_STAND count=220 pos=(48.6, 111.0, -51.5)
+EXPLORER234_PLAN index=3 origin=BlockPos{x=43, y=111, z=-52} endpoint=BlockPos{x=32, y=110, z=-63} nodes=529 steps=22 target=(-313.5, 102.0, -506.5) improvement=15.44118906863116 onlyLoadedFULL=true
+EXPLORER234_NATIVE_STAND count=240 pos=(39.6, 111.0, -62.5)
+EXPLORER234_PLAN index=4 origin=BlockPos{x=32, y=110, z=-63} endpoint=BlockPos{x=21, y=110, z=-74} nodes=529 steps=22 target=(-313.5, 102.0, -506.5) improvement=15.434668606526088 onlyLoadedFULL=true
+EXPLORER234_NATIVE_STAND count=260 pos=(30.524514836229688, 111.0, -73.49976812517369)
+EXPLORER234_PLAN index=5 origin=BlockPos{x=21, y=110, z=-74} endpoint=BlockPos{x=10, y=111, z=-85} nodes=524 steps=22 target=(-313.5, 102.0, -506.5) improvement=15.427580654804274 onlyLoadedFULL=true
+EXPLORER234_NATIVE_STAND count=280 pos=(21.5, 114.17675919899814, -84.5)
+EXPLORER234_PLAN index=6 origin=BlockPos{x=10, y=111, z=-85} endpoint=BlockPos{x=-1, y=112, z=-96} nodes=505 steps=22 target=(-313.5, 102.0, -506.5) improvement=15.41985770275835 onlyLoadedFULL=true
+EXPLORER234_NATIVE_STAND count=300 pos=(10.5, 116.0, -93.48000000000008)
+EXPLORER234_CHECKPOINT distance=300.00664866235684 displacement=230.43242379951425 position=(9.5, 116.92, -95.5) hp=20.0 food=15 clock=146166
+EXPLORER234_PLAN index=7 origin=BlockPos{x=-1, y=112, z=-96} endpoint=BlockPos{x=-12, y=117, z=-107} nodes=529 steps=22 target=(-313.5, 102.0, -506.5) improvement=15.411421943652215 onlyLoadedFULL=true
+EXPLORER234_NATIVE_STAND count=320 pos=(-0.5, 116.17675919899814, -102.5)
+EXPLORER234_PLAN index=8 origin=BlockPos{x=-12, y=117, z=-107} endpoint=BlockPos{x=-23, y=119, z=-118} nodes=529 steps=22 target=(-313.5, 102.0, -506.5) improvement=15.402183341496084 onlyLoadedFULL=true
+EXPLORER234_NATIVE_STAND count=340 pos=(-11.5, 118.0, -111.38000000000011)
+EXPLORER234_PLAN index=9 origin=BlockPos{x=-23, y=119, z=-118} endpoint=BlockPos{x=-34, y=117, z=-129} nodes=529 steps=22 target=(-313.5, 102.0, -506.5) improvement=15.392037263187206 onlyLoadedFULL=true
+EXPLORER234_NATIVE_STAND count=360 pos=(-22.5, 119.0, -120.5)
+EXPLORER234_PLAN index=10 origin=BlockPos{x=-34, y=117, z=-129} endpoint=BlockPos{x=-45, y=115, z=-140} nodes=529 steps=22 target=(-313.5, 102.0, -506.5) improvement=15.380861561382176 onlyLoadedFULL=true
+EXPLORER234_NATIVE_STAND count=380 pos=(-33.48955334711889, 117.0, -129.39553347118894)
+EXPLORER234_NATIVE_STAND count=400 pos=(-43.48, 114.0, -139.5)
+EXPLORER234_PLAN index=11 origin=BlockPos{x=-45, y=115, z=-140} endpoint=BlockPos{x=-56, y=119, z=-151} nodes=529 steps=22 target=(-313.5, 102.0, -506.5) improvement=15.368512958526082 onlyLoadedFULL=true
+EXPLORER234_CHECKPOINT distance=400.1220129830806 displacement=294.73132025815346 position=(-44.5, 115.0, -142.0200000000001) hp=20.0 food=15 clock=146879
+EXPLORER234_NATIVE_STAND count=420 pos=(-52.5, 119.0, -150.5)
+EXPLORER234_PLAN index=12 origin=BlockPos{x=-56, y=119, z=-151} endpoint=BlockPos{x=-67, y=120, z=-162} nodes=529 steps=22 target=(-313.5, 102.0, -506.5) improvement=15.354822535403116 onlyLoadedFULL=true
+EXPLORER234_NATIVE_STAND count=440 pos=(-61.4, 120.0, -161.5)
+EXPLORER234_PLAN index=13 origin=BlockPos{x=-67, y=120, z=-162} endpoint=BlockPos{x=-78, y=122, z=-173} nodes=529 steps=22 target=(-313.5, 102.0, -506.5) improvement=15.339590063593107 onlyLoadedFULL=true
+EXPLORER234_NATIVE_STAND count=460 pos=(-70.40000000000003, 122.0, -172.5)
+EXPLORER234_PLAN index=14 origin=BlockPos{x=-78, y=122, z=-173} endpoint=BlockPos{x=-89, y=125, z=-184} nodes=529 steps=22 target=(-313.5, 102.0, -506.5) improvement=15.322576833480184 onlyLoadedFULL=true
+EXPLORER234_NATIVE_STAND count=480 pos=(-79.48000000000008, 124.0, -183.5)
+[16:16:18] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 2028ms or 40 ticks behind
+EXPLORER234_PLAN index=15 origin=BlockPos{x=-89, y=125, z=-184} endpoint=BlockPos{x=-96, y=125, z=-195} nodes=445 steps=18 target=(-313.5, 102.0, -506.5) improvement=13.026677969543812 onlyLoadedFULL=true
+EXPLORER234_NATIVE_STAND count=500 pos=(-88.5, 123.22531328000001, -194.5)
+EXPLORER234_CHECKPOINT distance=500.1712233352576 displacement=364.34879538990407 position=(-92.64000000000016, 124.0, -194.5) hp=20.0 food=15 clock=147560
+EXPLORER234_PLAN index=16 origin=BlockPos{x=-96, y=125, z=-195} endpoint=BlockPos{x=-106, y=116, z=-206} nodes=482 steps=25 target=(-313.5, 102.0, -506.5) improvement=14.739629397637259 onlyLoadedFULL=true
+EXPLORER234_NATIVE_STAND count=520 pos=(-98.5, 121.17675919899814, -200.5)
+EXPLORER234_PLAN index=17 origin=BlockPos{x=-106, y=116, z=-206} endpoint=BlockPos{x=-117, y=117, z=-217} nodes=515 steps=22 target=(-313.5, 102.0, -506.5) improvement=15.291863112912495 onlyLoadedFULL=true
+EXPLORER234_NATIVE_STAND count=540 pos=(-105.5, 117.0, -213.46000000000015)
+EXPLORER234_PLAN index=18 origin=BlockPos{x=-117, y=117, z=-217} endpoint=BlockPos{x=-128, y=119, z=-228} nodes=529 steps=22 target=(-313.5, 102.0, -506.5) improvement=15.267530208891174 onlyLoadedFULL=true
+EXPLORER234_NATIVE_STAND count=560 pos=(-116.5, 118.0, -222.40000000000003)
+EXPLORER234_PLAN index=19 origin=BlockPos{x=-128, y=119, z=-228} endpoint=BlockPos{x=-128, y=120, z=-239} nodes=455 steps=11 target=(-313.5, 102.0, -506.5) improvement=9.09548448568654 onlyLoadedFULL=true
+EXPLORER234_NATIVE_STAND count=580 pos=(-127.5, 119.0, -231.40000000000003)
+EXPLORER234_PLAN index=20 origin=BlockPos{x=-128, y=120, z=-239} endpoint=BlockPos{x=-138, y=123, z=-250} nodes=490 steps=25 target=(-313.5, 102.0, -506.5) improvement=14.732421589014052 onlyLoadedFULL=true
+EXPLORER234_NATIVE_EAT breadBefore=7 after=6 food=19
+EXPLORER234_NATIVE_STAND count=600 pos=(-125.5, 124.17675919899814, -249.5)
+EXPLORER234_CHECKPOINT distance=600.0024235332371 displacement=430.83888459088064 position=(-130.40000000000003, 125.0, -249.5) hp=20.0 food=19 clock=148302
+EXPLORER234_PLAN index=21 origin=BlockPos{x=-138, y=123, z=-250} endpoint=BlockPos{x=-149, y=120, z=-261} nodes=520 steps=22 target=(-313.5, 102.0, -506.5) improvement=15.277289151519312 onlyLoadedFULL=true
+EXPLORER234_NATIVE_STAND count=620 pos=(-137.5, 120.0, -257.4800000000001)
+EXPLORER234_PLAN index=22 origin=BlockPos{x=-149, y=120, z=-261} endpoint=BlockPos{x=-158, y=110, z=-269} nodes=409 steps=25 target=(-313.5, 102.0, -506.5) improvement=11.641222564405837 onlyLoadedFULL=true
+EXPLORER234_NATIVE_STAND count=640 pos=(-150.40000000000003, 120.0, -256.5)
+EXPLORER234_PLAN index=23 origin=BlockPos{x=-158, y=110, z=-269} endpoint=BlockPos{x=-169, y=104, z=-280} nodes=491 steps=22 target=(-313.5, 102.0, -506.5) improvement=15.211353653220385 onlyLoadedFULL=true
+EXPLORER234_NATIVE_STAND count=660 pos=(-157.5, 109.22531328000001, -269.5)
+EXPLORER234_NATIVE_STAND count=680 pos=(-167.5, 104.0, -279.5)
+EXPLORER234_PLAN index=24 origin=BlockPos{x=-169, y=104, z=-280} endpoint=BlockPos{x=-180, y=104, z=-291} nodes=529 steps=22 target=(-313.5, 102.0, -506.5) improvement=15.169591043451106 onlyLoadedFULL=true
+EXPLORER234_NATIVE_STAND count=700 pos=(-176.40000000000003, 104.0, -290.5)
+EXPLORER234_PLAN index=25 origin=BlockPos{x=-180, y=104, z=-291} endpoint=BlockPos{x=-191, y=103, z=-302} nodes=529 steps=22 target=(-313.5, 102.0, -506.5) improvement=15.119878442196466 onlyLoadedFULL=true
+EXPLORER234_CHECKPOINT distance=700.0110026555197 displacement=493.3478360937181 position=(-179.49999102753935, 104.0, -293.37927362633343) hp=20.0 food=19 clock=149046
+EXPLORER234_NATIVE_STAND count=720 pos=(-185.40000000000003, 103.0, -301.5)
+EXPLORER234_PLAN index=26 origin=BlockPos{x=-191, y=103, z=-302} endpoint=BlockPos{x=-202, y=103, z=-313} nodes=529 steps=22 target=(-313.5, 102.0, -506.5) improvement=15.060099295166708 onlyLoadedFULL=true
+EXPLORER234_NATIVE_STAND count=740 pos=(-194.40000000000003, 103.0, -312.5)
+EXPLORER234_PLAN index=27 origin=BlockPos{x=-202, y=103, z=-313} endpoint=BlockPos{x=-213, y=102, z=-324} nodes=509 steps=22 target=(-313.5, 102.0, -506.5) improvement=14.987398401960775 onlyLoadedFULL=true
+EXPLORER234_NATIVE_STAND count=760 pos=(-203.40000000000003, 103.0, -323.5)
+EXPLORER234_PLAN index=28 origin=BlockPos{x=-213, y=102, z=-324} endpoint=BlockPos{x=-214, y=93, z=-335} nodes=430 steps=24 target=(-313.5, 102.0, -506.5) improvement=10.064248144395634 onlyLoadedFULL=true
+EXPLORER234_NATIVE_STAND count=780 pos=(-206.5, 98.22531328000001, -328.5)
+EXPLORER234_PLAN index=29 origin=BlockPos{x=-214, y=93, z=-335} endpoint=BlockPos{x=-210, y=87, z=-342} nodes=226 steps=25 target=(-313.5, 102.0, -506.5) improvement=3.9162605208501304 onlyLoadedFULL=true
+EXPLORER234_NATIVE_STAND count=800 pos=(-211.5, 93.22531328000001, -337.5)
+EXPLORER234_CHECKPOINT distance=800.132352364719 displacement=545.3614803952274 position=(-205.51999999999992, 94.0, -338.5) hp=20.0 food=19 clock=149770
+EXPLORER234_NO_FORWARD_SAFE_PATH origin=BlockPos{x=-210, y=87, z=-342} loadedNodes=153 targetDistance=195.04102132628407
+EXPLORER234_END HOLD no actual safe local path toward known natural rift; no terrain edits uuid=bdc15b0c-f947-3675-8118-4e2000a91d66 pos=(-209.40000000000003, 87.0, -341.5) travel=811.0127523247302 steps=818 plans=29 actualStructure=false hp=20.0 food=19 inv=[1 iron_pickaxe, 1 iron_sword, 0 air, 2 oak_planks, 1 egg, 6 dirt, 6 bread, 1 paper, 6 wheat, 26 cobblestone, 1 diorite, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air, 0 air, 1 stone_sword, 2 iron_ingot, 3 stick] naturalClock=149866
+EXPLORER234_COMPLETE_FOR_STOP
+[16:18:21] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping the server
+[16:18:21] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[16:18:21] [Server thread/INFO] [minecraft/MinecraftServer]: Saving players
+[16:18:21] [Server thread/INFO] [minecraft/MinecraftServer]: Saving worlds
+[16:18:22] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Bench948123]'/minecraft:overworld
+[16:18:24] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Bench948123]'/riftstrata:far_rift
+[16:18:24] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Bench948123]'/minecraft:the_end
+[16:18:24] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Bench948123]'/minecraft:the_nether
+[16:18:24] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (ExploreR234Synthetic): All chunks are saved
+[16:18:24] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (far_rift): All chunks are saved
+[16:18:24] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[16:18:24] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[16:18:24] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
