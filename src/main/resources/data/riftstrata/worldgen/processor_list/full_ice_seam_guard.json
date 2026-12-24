@@ -1,0 +1,7 @@
+{
+  "processors": [
+    {
+      "processor_type": "riftstrata:full_ice_seam_guard"
+    }
+  ]
+}

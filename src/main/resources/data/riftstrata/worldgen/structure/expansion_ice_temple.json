@@ -1,0 +1,9 @@
+{
+  "type": "riftstrata:full_ice_temple",
+  "biomes": "#riftstrata:has_structure/full_ice_temple",
+  "step": "surface_structures",
+  "terrain_adaptation": "none",
+  "spawn_overrides": {},
+  "west_pool": "riftstrata:ancient/expansion_ice_temple_0",
+  "east_pool": "riftstrata:ancient/expansion_ice_temple_1"
+}

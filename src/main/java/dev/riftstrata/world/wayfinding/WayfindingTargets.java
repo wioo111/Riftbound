@@ -63,6 +63,7 @@ final class WayfindingTargets {
         alias(m, "far_rift_gate", "far_rift_ring");
         put(m, "ice_temple", "shallow_ice_temple", "shallow_ice_temple", 69, "ice", Level.OVERWORLD);
         alias(m, "shallow_ice_temple", "ice_temple");
+        // Full ice hall deliberately has no navigation row until verified all-clips material.
         put(m, "shallow_library", "shallow_library", "shallow_library", 68, "", Level.OVERWORLD);
         put(m, "expansion_prison", "expansion_prison", "expansion_prison", 45, "", Level.OVERWORLD);
         put(m, "expansion_corrupt_altar", "expansion_corrupt_altar", "expansion_corrupt_altar", 68, "", Level.OVERWORLD);
