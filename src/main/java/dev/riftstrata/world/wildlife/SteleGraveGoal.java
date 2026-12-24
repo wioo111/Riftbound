@@ -146,7 +146,17 @@ final class SteleGraveGoal extends Goal {
         return level.hasChunksAt(Mth.floor(body.minX),Mth.floor(body.minZ),Mth.floor(body.maxX),Mth.floor(body.maxZ))
                 && level.getWorldBorder().isWithinBounds(body) && level.noCollision(bearer,body);
     }
-    @Override public void stop(){bearer.getNavigation().stop();planned=null;stand=null;marker=null;bearer.graveStand=null;progressPosition=null;}
+    @Override public void stop(){
+        // A completed vigil must release MOVE long enough for the existing native stroll.
+        // Combat, invalid footing/marker, and abandoned navigation retain their original retry.
+        if(bearer.level() instanceof ServerLevel level && bearer.isAlive() && bearer.getTarget()==null
+                && marker!=null && stand!=null && planned==null && level.getGameTime()>=until
+                && atStand(level,stand,2.25) && validMarker(level,marker) && clearStand(level,stand)){
+            long now=level.getGameTime();
+            nextScan=Math.max(nextScan,now+160+Math.floorMod(bearer.getId(),20));
+        }
+        bearer.getNavigation().stop();planned=null;stand=null;marker=null;bearer.graveStand=null;progressPosition=null;
+    }
     private List<BlockPos> loadedMarkers(ServerLevel level){
         var out=new ArrayList<BlockPos>(); var chunks=level.getChunkSource();
         var structure=level.registryAccess().registryOrThrow(Registries.STRUCTURE).get(SETTLEMENT);

@@ -73,6 +73,14 @@ def check(jar):
                 assert layout[x,8,zpos][0] in residents.AIR
             hunter.split_actors(root,wanted,suffix=="_a")
             if suffix=="_a":hunter.geometry(root)
+            else:
+                # The new one-shot resident has a genuine 3x3 dry approach.
+                for x in range(13,16):
+                    for zz in range(21,24):
+                        floor = layout[x,6,zz][0]
+                        assert floor in {"minecraft:coarse_dirt","minecraft:red_sandstone"}, (path,x,zz,floor)
+                        for yy in (7,8,9):
+                            assert layout[x,yy,zz][0] in residents.AIR, (path,x,yy,zz)
             cache_tables = {b.get("LootTable",(0,""))[1] for b in loot.barrels(gzip.decompress(z.read(path)))}
             assert {f"riftstrata:chests/wilderness/{name}" for name in ("chapel","grave","hunter","tower")} <= cache_tables
             valid.append(path)
@@ -91,7 +99,7 @@ def check(jar):
                 assert "assets/riftstrata/sounds/"+name.split(":",1)[1]+".ogg" in names
             for lang in ("zh_cn","en_us"):
                 assert row["subtitle"] in json.loads(z.read(f"assets/riftstrata/lang/{lang}.json"))
-        print(f"PASS package: {len(valid)} active settlement variants with both ramps, exact original resident records, two ordinary hunter display remnants, 12 wilderness caches, bilingual sound assets")
+        print(f"PASS package: {len(valid)} active settlement variants with both ramps, exact eight authored resident records, two ordinary hunter display remnants, 12 wilderness caches, bilingual sound assets")
 
 if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)

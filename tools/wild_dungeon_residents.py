@@ -13,7 +13,7 @@ import wild_hunter_props as hunter
 D = "wild_badlands/settlement"
 VILLAGES = (
     (("bell_keeper",(7,7,9)),("ash_feather_hunter",(6,7,12)),("corpse_dog",(24,7,29)),("bone_stitcher",(24,7,25))),
-    (("bell_keeper",(7,7,9)),("bone_stitcher",(10,1,29)),("red_clad_ghost",(34,7,27))),
+    (("bell_keeper",(7,7,9)),("bone_stitcher",(10,1,29)),("red_clad_ghost",(34,7,27)),("stele_bearer",(14,7,22))),
 )
 DUNGEONS = {
     "ancient/expansion_mine_0": (("silent_miner",(7,1,9)),),
@@ -125,4 +125,4 @@ if __name__=="__main__":
             path.parent.mkdir(parents=True,exist_ok=True)
             path.write_bytes(data)
         print(loot.sha256(data).hexdigest(),path)
-    print(f"PASS static: 10 resident types, 2 exact settlement variants with 7 residents, bone markers and two hunter props; 6 old templates (1 each); emitted={a.apply}")
+    print(f"PASS static: 10 resident types, 2 exact settlement variants with 8 residents, bone markers and two hunter props; 6 old templates (1 each); emitted={a.apply}")
