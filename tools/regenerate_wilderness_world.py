@@ -46,6 +46,7 @@ def main():
         run("wild_dungeon_residents.py","--apply","--verified-ids",e)
         run("immersion_watchman/route.py")
         run("immersion_bone_den.py")
+        run("wild_hunter_props.py")
 
 if __name__ == "__main__":
     main()
