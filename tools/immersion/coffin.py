@@ -85,6 +85,41 @@ def model():
      r0,g0,b0,alpha=alt.getpixel((xx,yy))
      if alpha and r0>g0+7 and g0>b0+5:alt.putpixel((xx,yy),(max(0,r0-11),max(0,g0-4),min(255,b0+4),alpha))
  alt.save(ASSET/"textures/entity/coffin_revenant_ash.png",optimize=False)
+ # Three independent persistent UUID bits: wood, seal script, cracked
+ # lid wear. The original oak and ash files remain byte-identical (0/1).
+ # Only intended material UV islands are repainted; alpha and geometry stay.
+ seal_cubes=[c for bone in ("seal","seal_tip") for c in g.bones[bone]["cubes"]]
+ lid_cubes=list(g.bones["lid_chip"]["cubes"])+[
+    c for c in g.bones["lid"]["cubes"] if c["size"][0]>=3 and c["size"][1]>=4 and c["size"][2]==1]
+ def pixels(c):
+  u,v=c["uv"];w,h,d=c["size"]
+  for yy in range(v,v+h+d):
+   for xx in range(u,u+2*(w+d)):
+    if g.skin.getpixel((xx,yy))[3]:yield xx,yy,xx-u,yy-v
+ seal_mask={(x,y) for c in seal_cubes for x,y,_,_ in pixels(c)}
+ lid_mask={(x,y) for c in lid_cubes for x,y,_,_ in pixels(c)}
+ assert seal_mask and lid_mask and seal_mask.isdisjoint(lid_mask)
+ def variant(mask):
+  skin=(alt if mask&1 else g.skin).copy()
+  if mask&2:
+   for c in seal_cubes:
+    for xx,yy,u,v in pixels(c):
+     rr,gg,bb,alpha=skin.getpixel((xx,yy))
+     # Different ink strokes and warm parchment edge wear, not a wood recolor.
+     if (u+2*v)%5 in (0,1):rgb=(max(0,rr-57),max(0,gg-67),max(0,bb-42))
+     else:rgb=(min(255,rr+10),min(255,gg+4),max(0,bb-6))
+     skin.putpixel((xx,yy),(*rgb,alpha))
+  if mask&4:
+   for c in lid_cubes:
+    for xx,yy,u,v in pixels(c):
+     # Alternating narrow jagged fractures from rim to plank face; same UV
+     # geometry and opaque footprint, no collision or visual ghost holes.
+     if (u+2*v+(v//3))%7==0 or (v==0 and (u%4)==0):
+      rr,gg,bb,alpha=skin.getpixel((xx,yy))
+      skin.putpixel((xx,yy),(max(0,rr-49),max(0,gg-35),max(0,bb-20),alpha))
+  return skin
+ for mask in range(2,8):
+  variant(mask).save(ASSET/f"textures/entity/coffin_revenant_variant_{mask}.png",optimize=False)
 def audio():
  dest=ASSET/"sounds/wild/coffin_revenant";sr=24000
  for cue,duration,seed in (("knock",.48,29501),("creak",.8,29502),("splinter",.52,29503)):

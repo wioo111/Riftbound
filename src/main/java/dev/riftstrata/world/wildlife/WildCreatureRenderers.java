@@ -151,8 +151,11 @@ public final class WildCreatureRenderers {
                 return new ResourceLocation("riftstrata","textures/entity/lampless_watchman_variant_"+watchman.textureVariant()+".png");
             if (mob instanceof SteleBearer && (mob.getUUID().getLeastSignificantBits()&1L)!=0)
                 return new ResourceLocation("riftstrata","textures/entity/stele_bearer_worn.png");
-            if (mob instanceof LongNightBeast.Coffin && (mob.getUUID().getLeastSignificantBits()&1L)!=0)
-                return new ResourceLocation("riftstrata","textures/entity/coffin_revenant_ash.png");
+            if (mob instanceof LongNightBeast.Coffin) {
+                int variant=(int)(mob.getUUID().getLeastSignificantBits()&7L);
+                if(variant==1)return new ResourceLocation("riftstrata","textures/entity/coffin_revenant_ash.png");
+                if(variant>=2)return new ResourceLocation("riftstrata","textures/entity/coffin_revenant_variant_"+variant+".png");
+            }
             if (mob instanceof LongNightBeast.Shrieker shrieker && ShriekerImmersion.variant(shrieker)>0)
                 return new ResourceLocation("riftstrata","textures/entity/shriek_wraith_variant_"+ShriekerImmersion.variant(shrieker)+".png");
             if (mob instanceof LongNightBeast.Wraith ghost && WraithMotionVisual.neutralMist(ghost))
