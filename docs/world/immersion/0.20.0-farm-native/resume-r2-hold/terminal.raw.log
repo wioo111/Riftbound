@@ -1,0 +1,182 @@
+2026-12-23 19:33:01,337 main WARN Advanced terminal features are not available in this environment
+[19:33:01] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeserver, --fml.forgeVersion, 47.3.0, --fml.mcVersion, 1.20.1, --fml.forgeGroup, net.minecraftforge, --fml.mcpVersion, 20230612.114412, nogui]
+[19:33:01] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher 10.0.9+10.0.9+main.dcd20f30 starting: java version 17.0.21.1 by Eclipse Adoptium; OS Linux arch amd64 version 6.18.64
+[19:33:01] [main/WARN] [ne.mi.fm.lo.FMLConfig/CORE]: Configuration file /tmp/rift66-farm-resume/run-resume/config/fml.toml is not correct. Correcting
+[19:33:01] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowHeight] was corrected from null to 480
+[19:33:01] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowControl] was corrected from null to true
+[19:33:01] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowFBScale] was corrected from null to 1
+[19:33:01] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowProvider] was corrected from null to fmlearlywindow
+[19:33:01] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowWidth] was corrected from null to 854
+[19:33:01] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowMaximized] was corrected from null to false
+[19:33:01] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [defaultConfigPath] was corrected from null to defaultconfigs
+[19:33:01] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [disableOptimizedDFU] was corrected from null to true
+[19:33:01] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowSkipGLVersions] was corrected from null to []
+[19:33:01] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [maxThreads] was corrected from null to -1
+[19:33:01] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowSquir] was corrected from null to false
+[19:33:01] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowShowCPU] was corrected from null to false
+[19:33:01] [main/INFO] [ne.mi.fm.lo.ImmediateWindowHandler/]: ImmediateWindowProvider not loading because launch target is forgeserver
+[19:33:02] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.5 Source=union:/tmp/rift66-farm-resume/run-resume/libraries/org/spongepowered/mixin/0.8.5/mixin-0.8.5.jar%2365!/ Service=ModLauncher Env=SERVER
+[19:33:02] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /tmp/rift66-farm-resume/run-resume/libraries/net/minecraftforge/fmlcore/1.20.1-47.3.0/fmlcore-1.20.1-47.3.0.jar is missing mods.toml file
+[19:33:02] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /tmp/rift66-farm-resume/run-resume/libraries/net/minecraftforge/javafmllanguage/1.20.1-47.3.0/javafmllanguage-1.20.1-47.3.0.jar is missing mods.toml file
+[19:33:02] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /tmp/rift66-farm-resume/run-resume/libraries/net/minecraftforge/lowcodelanguage/1.20.1-47.3.0/lowcodelanguage-1.20.1-47.3.0.jar is missing mods.toml file
+[19:33:02] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /tmp/rift66-farm-resume/run-resume/libraries/net/minecraftforge/mclanguage/1.20.1-47.3.0/mclanguage-1.20.1-47.3.0.jar is missing mods.toml file
+[19:33:03] [main/INFO] [ne.mi.fm.lo.mo.JarInJarDependencyLocator/]: Found 2 dependencies adding them to mods collection
+[19:33:06] [main/INFO] [mixin/]: Compatibility level set to JAVA_17
+[19:33:06] [main/INFO] [cp.mo.mo.LaunchServiceHandler/MODLAUNCHER]: Launching target 'forgeserver' with arguments [nogui]
+[19:33:17] [modloading-worker-0/INFO] [ne.mi.co.ForgeMod/FORGEMOD]: Forge mod loading, version 47.3.0, for MC 1.20.1 with MCP 20230612.114412
+[19:33:17] [modloading-worker-0/INFO] [ne.mi.co.MinecraftForge/FORGE]: MinecraftForge v47.3.0 Initialized
+[19:33:19] [Forge Version Check/INFO] [ne.mi.fm.VersionChecker/]: Global Forge version check system disabled, no further processing.
+[19:33:21] [main/INFO] [mojang/YggdrasilAuthenticationService]: Environment: authHost='https://authserver.mojang.com', accountsHost='https://api.mojang.com', sessionHost='https://sessionserver.mojang.com', servicesHost='https://api.minecraftservices.com', name='PROD'
+[19:33:21] [Yggdrasil Key Fetcher/ERROR] [mojang/YggdrasilServicesKeyInfo]: Failed to request yggdrasil public key
+com.mojang.authlib.exceptions.AuthenticationUnavailableException: Cannot contact authentication server
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:119) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:91) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilServicesKeyInfo.fetch(YggdrasilServicesKeyInfo.java:94) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilServicesKeyInfo.lambda$get$1(YggdrasilServicesKeyInfo.java:81) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:539) ~[?:?] {}
+	at java.util.concurrent.FutureTask.runAndReset(FutureTask.java:305) ~[?:?] {}
+	at java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:305) ~[?:?] {}
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136) ~[?:?] {}
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635) ~[?:?] {}
+	at java.lang.Thread.run(Thread.java:840) ~[?:?] {}
+Caused by: java.net.UnknownHostException: api.minecraftservices.com
+	at sun.nio.ch.NioSocketImpl.connect(NioSocketImpl.java:572) ~[?:?] {}
+	at java.net.SocksSocketImpl.connect(SocksSocketImpl.java:351) ~[?:?] {}
+	at java.net.Socket.connect(Socket.java:633) ~[?:?] {}
+	at sun.security.ssl.SSLSocketImpl.connect(SSLSocketImpl.java:304) ~[?:?] {}
+	at sun.net.NetworkClient.doConnect(NetworkClient.java:178) ~[?:?] {}
+	at sun.net.www.http.HttpClient.openServer(HttpClient.java:541) ~[?:?] {}
+	at sun.net.www.http.HttpClient.openServer(HttpClient.java:646) ~[?:?] {}
+	at sun.net.www.protocol.https.HttpsClient.<init>(HttpsClient.java:267) ~[?:?] {}
+	at sun.net.www.protocol.https.HttpsClient.New(HttpsClient.java:381) ~[?:?] {}
+	at sun.net.www.protocol.https.AbstractDelegateHttpsURLConnection.getNewHttpClient(AbstractDelegateHttpsURLConnection.java:196) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.plainConnect0(HttpURLConnection.java:1310) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.plainConnect(HttpURLConnection.java:1151) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.connect(HttpURLConnection.java:1080) ~[?:?] {}
+	at sun.net.www.protocol.https.AbstractDelegateHttpsURLConnection.connect(AbstractDelegateHttpsURLConnection.java:181) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.getInputStream0(HttpURLConnection.java:1719) ~[?:?] {}
+	at sun.net.www.protocol.http.HttpURLConnection.getInputStream(HttpURLConnection.java:1644) ~[?:?] {}
+	at sun.net.www.protocol.https.HttpsURLConnectionImpl.getInputStream(HttpsURLConnectionImpl.java:224) ~[?:?] {}
+	at com.mojang.authlib.HttpAuthenticationService.performGetRequest(HttpAuthenticationService.java:140) ~[authlib-4.0.43.jar%2375!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:96) ~[authlib-4.0.43.jar%2375!/:?] {}
+	... 9 more
+[19:33:22] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/tmp/rift66-farm-resume/run-resume/libraries/net/minecraft/server/1.20.1-20230612.114412/server-1.20.1-20230612.114412-srg.jar%23105!/assets/.mcassetsroot' uses unexpected schema
+[19:33:22] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/tmp/rift66-farm-resume/run-resume/libraries/net/minecraft/server/1.20.1-20230612.114412/server-1.20.1-20230612.114412-srg.jar%23105!/data/.mcassetsroot' uses unexpected schema
+[19:33:22] [main/WARN] [minecraft/Pack]: Missing metadata in pack mod:farm66qa
+[19:33:22] [main/WARN] [minecraft/MinecraftServer]: Missing data pack mod:farm66qa
+[19:33:25] [main/INFO] [minecraft/RecipeManager]: Loaded 7 recipes
+[19:33:26] [main/INFO] [minecraft/AdvancementList]: Loaded 1421 advancements
+[19:33:27] [Server thread/INFO] [minecraft/DedicatedServer]: Starting minecraft server version 1.20.1
+[19:33:27] [Server thread/INFO] [minecraft/DedicatedServer]: Loading properties
+[19:33:27] [Server thread/INFO] [minecraft/DedicatedServer]: Default game type: SURVIVAL
+[19:33:27] [Server thread/INFO] [minecraft/MinecraftServer]: Generating keypair
+[19:33:27] [Server thread/INFO] [minecraft/DedicatedServer]: Starting Minecraft server on 127.0.0.1:26994
+[19:33:27] [Server thread/INFO] [minecraft/ServerConnectionListener]: Using epoll channel type
+[19:33:27] [Server thread/WARN] [io.ne.ut.in.MacAddressUtil/]: Failed to find a usable hardware address from the network interfaces; using random bytes: 18:90:c0:bc:24:f4:d4:29
+[19:33:27] [Server thread/WARN] [minecraft/DedicatedServer]: **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[19:33:27] [Server thread/WARN] [minecraft/DedicatedServer]: The server will make no attempt to authenticate usernames. Beware.
+[19:33:27] [Server thread/WARN] [minecraft/DedicatedServer]: While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
+[19:33:27] [Server thread/WARN] [minecraft/DedicatedServer]: To change this, set "online-mode" to "true" in the server.properties file.
+[19:33:27] [Server thread/INFO] [de.ri.wo.LocalUndergroundBiomes/]: Riftstrata local underground biome scope attached to vanilla Overworld
+[19:33:27] [Server thread/INFO] [minecraft/DedicatedServer]: Preparing level "Farm66Synthetic"
+[19:33:34] [Server thread/INFO] [minecraft/MinecraftServer]: Preparing start region for dimension minecraft:overworld
+[19:33:47] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[19:33:47] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[19:33:47] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[19:33:47] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[19:33:47] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[19:33:47] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[19:33:47] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[19:33:47] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[19:33:47] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[19:33:47] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[19:33:47] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[19:33:47] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[19:33:47] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[19:33:47] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[19:33:47] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[19:33:47] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[19:33:47] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[19:33:47] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[19:33:47] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[19:33:47] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[19:33:47] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[19:33:47] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[19:33:47] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[19:33:47] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[19:33:47] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[19:33:47] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[19:33:47] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[19:33:48] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[19:33:48] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 21%
+[19:33:49] [Server thread/INFO] [minecraft/LoggerChunkProgressListener]: Time elapsed: 14463 ms
+[19:33:49] [Server thread/INFO] [minecraft/DedicatedServer]: Done (21.505s)! For help, type "help"
+[19:33:49] [LanServerPinger #1/WARN] [minecraft/LanServerPinger]: LanServerPinger: Network is unreachable
+[19:33:49] [Server thread/INFO] [ne.mi.se.pe.PermissionAPI/]: Successfully initialized permission handler forge:default_handler
+[19:33:49] [Server thread/INFO] [minecraft/PlayerList]: Farm66QA[embedded] logged in with entity id 116 at (124.50133595907441, 68.0, 1366.5217877903713)
+[19:33:49] [Server thread/INFO] [minecraft/MinecraftServer]: Farm66QA joined the game
+NATIVE_FARM66 NATIVE_RESUME exact prior actor (124.50133595907441, 68.0, 1366.5217877903713) inventory=[{Count:1b,Slot:0b,id:"minecraft:bucket"},{Count:1b,Slot:7b,id:"minecraft:wooden_hoe",tag:{Damage:32}},{Count:6b,Slot:8b,id:"minecraft:wheat_seeds"}]
+[19:33:52] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 2559ms or 51 ticks behind
+NATIVE_FARM66 TRUE_NATURAL_ROOT origin=BlockPos{x=136, y=66, z=1368} rotation=CLOCKWISE_180 box=BoundingBox{minX=120, minY=66, minZ=1350, maxX=136, maxY=73, maxZ=1368}
+NATIVE_FARM66 NATIVE_STAND phase=4 BlockPos{x=124, y=68, z=1366} actual=(124.50133595907441, 68.0, 1366.5217877903713) hp=20.0
+NATIVE_FARM66 NATIVE_BUCKET_RAY expected=BlockPos{x=124, y=67, z=1365} actual=MutableBlockPos{x=124, y=67, z=1365} type=BLOCK face=up eye=(124.50133595907441, 69.62000000476837, 1366.5217877903713) rot=179.9251,59.86219 nativeView=(-6.739747477695346E-4, -0.8647924065589905, -0.502129077911377)
+NATIVE_FARM66 NATIVE_BUCKET pickup BlockPos{x=124, y=67, z=1365} waterBuckets=1
+NATIVE_FARM66 NATIVE_STAND phase=5 BlockPos{x=124, y=68, z=1367} actual=(124.5, 68.0, 1367.5) hp=20.0
+NATIVE_FARM66 NATIVE_STAND phase=5 BlockPos{x=125, y=68, z=1367} actual=(125.48, 68.0, 1367.5) hp=20.0
+NATIVE_FARM66 NATIVE_STAND phase=5 BlockPos{x=126, y=68, z=1367} actual=(126.46000000000001, 68.0, 1367.5) hp=20.0
+NATIVE_FARM66 NATIVE_STAND phase=5 BlockPos{x=127, y=68, z=1367} actual=(127.44000000000001, 68.0, 1367.5) hp=20.0
+NATIVE_FARM66 NATIVE_STAND phase=5 BlockPos{x=128, y=68, z=1367} actual=(128.41999999999996, 68.0, 1367.5) hp=20.0
+NATIVE_FARM66 NATIVE_STAND phase=5 BlockPos{x=128, y=68, z=1366} actual=(128.4981503178372, 68.0, 1366.5231210270351) hp=20.0
+NATIVE_FARM66 NATIVE_STAND phase=5 BlockPos{x=128, y=68, z=1365} actual=(128.4999220393729, 68.0, 1365.543122628566) hp=20.0
+NATIVE_FARM66 NATIVE_STAND phase=5 BlockPos{x=128, y=68, z=1364} actual=(128.49999528235722, 68.0, 1364.5631226313028) hp=20.0
+NATIVE_FARM66 NATIVE_STAND phase=5 BlockPos{x=128, y=68, z=1363} actual=(128.4999996311405, 68.0, 1363.5831226313132) hp=20.0
+NATIVE_FARM66 NATIVE_STAND phase=5 BlockPos{x=128, y=68, z=1362} actual=(128.4999999648814, 68.0, 1362.6031226313125) hp=20.0
+NATIVE_FARM66 NATIVE_STAND phase=5 BlockPos{x=128, y=68, z=1361} actual=(128.5, 68.0, 1361.5) hp=20.0
+NATIVE_FARM66 NATIVE_STAND phase=5 BlockPos{x=128, y=68, z=1360} actual=(128.5, 68.0, 1360.5199999999993) hp=20.0
+NATIVE_FARM66 NATIVE_STAND phase=5 BlockPos{x=128, y=68, z=1359} actual=(128.5, 68.0, 1359.5399999999986) hp=20.0
+NATIVE_FARM66 NATIVE_STAND phase=5 BlockPos{x=129, y=68, z=1359} actual=(129.47921693954737, 68.0, 1359.500831322418) hp=20.0
+NATIVE_FARM66 NATIVE_BUCKET_RAY expected=BlockPos{x=132, y=66, z=1359} actual=MutableBlockPos{x=131, y=67, z=1359} type=BLOCK face=up eye=(129.47921693954737, 69.62000000476837, 1359.500831322418) rot=-90.01577,40.94673 nativeView=(-0.0010138247162103653, -0.6553480625152588, -0.7553263902664185)
+NATIVE_FARM66 NATIVE_BUCKET_RAY expected=BlockPos{x=132, y=66, z=1359} actual=MutableBlockPos{x=131, y=67, z=1359} type=BLOCK face=up eye=(129.47921693954737, 69.62000000476837, 1359.500831322418) rot=-85.66162,40.865368 nativeView=(-0.0010150887537747622, -0.6542611122131348, -0.7562680840492249)
+NATIVE_FARM66 NATIVE_BUCKET_RAY expected=BlockPos{x=132, y=66, z=1359} actual=MutableBlockPos{x=131, y=67, z=1359} type=BLOCK face=up eye=(129.47921693954737, 69.62000000476837, 1359.500831322418) rot=-94.36973,40.864185 nativeView=(-0.0010150887537747622, -0.6542611122131348, -0.7562680840492249)
+NATIVE_FARM66 NATIVE_BUCKET_RAY expected=BlockPos{x=132, y=66, z=1359} actual=MutableBlockPos{x=131, y=67, z=1359} type=BLOCK face=up eye=(129.47921693954737, 69.62000000476837, 1359.500831322418) rot=-90.01465,38.878094 nativeView=(-0.0010449494002386928, -0.6276251077651978, -0.7785150408744812)
+NATIVE_FARM66 NATIVE_BUCKET_RAY expected=BlockPos{x=132, y=66, z=1359} actual=MutableBlockPos{x=131, y=67, z=1359} type=BLOCK face=up eye=(129.47921693954737, 69.62000000476837, 1359.500831322418) rot=-85.96752,38.80872 nativeView=(-0.0010459984187036753, -0.6266542673110962, -0.7792966365814209)
+NATIVE_FARM66 NATIVE_BUCKET_RAY expected=BlockPos{x=132, y=66, z=1359} actual=MutableBlockPos{x=131, y=67, z=1359} type=BLOCK face=up eye=(129.47921693954737, 69.62000000476837, 1359.500831322418) rot=-94.06164,38.807713 nativeView=(-0.0010459984187036753, -0.6266542673110962, -0.7792966365814209)
+NATIVE_FARM66 NATIVE_BUCKET_RAY expected=BlockPos{x=132, y=66, z=1359} actual=MutableBlockPos{x=131, y=67, z=1359} type=BLOCK face=up eye=(129.47921693954737, 69.62000000476837, 1359.500831322418) rot=-90.01707,43.203056 nativeView=(-9.784738067537546E-4, -0.6845247149467468, -0.7289889454841614)
+NATIVE_FARM66 NATIVE_BUCKET_RAY expected=BlockPos{x=132, y=66, z=1359} actual=MutableBlockPos{x=131, y=67, z=1359} type=BLOCK face=up eye=(129.47921693954737, 69.62000000476837, 1359.500831322418) rot=-85.30562,43.106995 nativeView=(-9.799699764698744E-4, -0.6833356618881226, -0.7301036715507507)
+NATIVE_FARM66 NATIVE_BUCKET_RAY expected=BlockPos{x=132, y=66, z=1359} actual=MutableBlockPos{x=131, y=67, z=1359} type=BLOCK face=up eye=(129.47921693954737, 69.62000000476837, 1359.500831322418) rot=-94.72829,43.1056 nativeView=(-9.799699764698744E-4, -0.6833356618881226, -0.7301036715507507)
+NATIVE_FARM66 NATIVE_BUCKET_RAY expected=BlockPos{x=132, y=66, z=1359} actual=MutableBlockPos{x=131, y=67, z=1359} type=BLOCK face=up eye=(129.47921693954737, 69.62000000476837, 1359.500831322418) rot=-90.01577,41.097878 nativeView=(-0.0010115443728864193, -0.6573010683059692, -0.7536274194717407)
+NATIVE_FARM66 NATIVE_BUCKET_RAY expected=BlockPos{x=132, y=66, z=1359} actual=MutableBlockPos{x=131, y=67, z=1359} type=BLOCK face=up eye=(129.47921693954737, 69.62000000476837, 1359.500831322418) rot=-85.66162,41.016453 nativeView=(-0.0010128120193257928, -0.6562166213989258, -0.7545719146728516)
+NATIVE_FARM66 NATIVE_BUCKET_RAY expected=BlockPos{x=132, y=66, z=1359} actual=MutableBlockPos{x=131, y=67, z=1359} type=BLOCK face=up eye=(129.47921693954737, 69.62000000476837, 1359.500831322418) rot=-94.36973,41.01527 nativeView=(-0.0010128120193257928, -0.6562166213989258, -0.7545719146728516)
+NATIVE_FARM66 NATIVE_BUCKET_RAY expected=BlockPos{x=132, y=66, z=1359} actual=MutableBlockPos{x=131, y=67, z=1359} type=BLOCK face=up eye=(129.47921693954737, 69.62000000476837, 1359.500831322418) rot=-90.01465,39.02732 nativeView=(-0.0010427652159705758, -0.6296382546424866, -0.7768877744674683)
+NATIVE_FARM66 NATIVE_BUCKET_RAY expected=BlockPos{x=132, y=66, z=1359} actual=MutableBlockPos{x=131, y=67, z=1359} type=BLOCK face=up eye=(129.47921693954737, 69.62000000476837, 1359.500831322418) rot=-85.96752,38.95787 nativeView=(-0.0010437368182465434, -0.6287440061569214, -0.7776116132736206)
+NATIVE_FARM66 NATIVE_BUCKET_RAY expected=BlockPos{x=132, y=66, z=1359} actual=MutableBlockPos{x=131, y=67, z=1359} type=BLOCK face=up eye=(129.47921693954737, 69.62000000476837, 1359.500831322418) rot=-94.06164,38.95686 nativeView=(-0.0010438176104798913, -0.6286694407463074, -0.7776718735694885)
+NATIVE_FARM66 NATIVE_BUCKET_RAY expected=BlockPos{x=132, y=66, z=1359} actual=MutableBlockPos{x=131, y=67, z=1359} type=BLOCK face=up eye=(129.47921693954737, 69.62000000476837, 1359.500831322418) rot=-90.01707,43.355396 nativeView=(-9.760038228705525E-4, -0.6864792108535767, -0.7271487712860107)
+NATIVE_FARM66 NATIVE_BUCKET_RAY expected=BlockPos{x=132, y=66, z=1359} actual=MutableBlockPos{x=131, y=67, z=1359} type=BLOCK face=up eye=(129.47921693954737, 69.62000000476837, 1359.500831322418) rot=-85.30562,43.2593 nativeView=(-9.7750429995358E-4, -0.6852931380271912, -0.7282666563987732)
+NATIVE_FARM66 NATIVE_BUCKET_RAY expected=BlockPos{x=132, y=66, z=1359} actual=MutableBlockPos{x=131, y=67, z=1359} type=BLOCK face=up eye=(129.47921693954737, 69.62000000476837, 1359.500831322418) rot=-94.72829,43.257908 nativeView=(-9.77592426352203E-4, -0.6852233409881592, -0.7283323407173157)
+NATIVE_FARM66 HOLD phase=5 age=214 java.lang.IllegalStateException: none of finite actual bucket rays reaches exact target BlockPos{x=132, y=67, z=1359} from (129.47921693954737, 68.0, 1359.500831322418)
+NATIVE_FARM66 STOP_NOW
+QA> dimension-specific forceload query; save-all flush; stop case ended
+[19:34:02] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: Farm66QA lost connection: Disconnected
+[19:34:02] [Server thread/INFO] [minecraft/MinecraftServer]: Farm66QA left the game
+[19:34:02] [Server thread/INFO] [minecraft/MinecraftServer]: No force loaded chunks were found in minecraft:overworld
+[19:34:02] [Server thread/INFO] [minecraft/MinecraftServer]: No force loaded chunks were found in riftstrata:far_rift
+[19:34:02] [Server thread/INFO] [minecraft/MinecraftServer]: Saving the game (this may take a moment!)
+[19:34:03] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (Farm66Synthetic): All chunks are saved
+[19:34:03] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[19:34:03] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (far_rift): All chunks are saved
+[19:34:03] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[19:34:03] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+[19:34:03] [Server thread/INFO] [minecraft/MinecraftServer]: Saved the game
+[19:34:03] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping the server
+[19:34:03] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[19:34:03] [Server thread/INFO] [minecraft/MinecraftServer]: Saving players
+[19:34:03] [Server thread/INFO] [minecraft/MinecraftServer]: Saving worlds
+[19:34:06] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[CloseBrushSynthetic]'/minecraft:overworld
+[19:34:06] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[CloseBrushSynthetic]'/minecraft:the_nether
+[19:34:06] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[CloseBrushSynthetic]'/riftstrata:far_rift
+[19:34:06] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[CloseBrushSynthetic]'/minecraft:the_end
+[19:34:06] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (Farm66Synthetic): All chunks are saved
+[19:34:06] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[19:34:06] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (far_rift): All chunks are saved
+[19:34:06] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[19:34:06] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
