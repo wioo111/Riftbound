@@ -50,24 +50,42 @@ public final class FirstTrail {
         if (!(event.getPlayer() instanceof ServerPlayer player) || player instanceof FakePlayer
                 || !(event.getLevel() instanceof ServerLevel level) || level.dimension()!=Level.OVERWORLD
                 || !player.isAlive() || player.isSpectator() || player.isCreative()) return;
-        var p=event.getPos();
-        if (event.getState().is(BlockTags.LOGS)
-                && completeOnce(level,player,WOOD)) {
-            giveSiteCue(level,player,p,SURFACE_SITES,"wood_site","wood_local");
-        } else if (player.getMainHandItem().getItem() instanceof PickaxeItem
+        var p=event.getPos().immutable();
+        boolean wood=event.getState().is(BlockTags.LOGS);
+        boolean mine=!wood && player.getMainHandItem().getItem() instanceof PickaxeItem
                 && (event.getState().is(BlockTags.BASE_STONE_OVERWORLD) || event.getState().is(BlockTags.COAL_ORES)
-                    || event.getState().is(BlockTags.IRON_ORES) || event.getState().is(BlockTags.COPPER_ORES))
-                && completeOnce(level,player,MINE)) {
-            var miner=level.getEntitiesOfClass(SilentMiner.class,new AABB(p).inflate(20,8,20),
-                m -> m.isAlive() && m.workingWall().isPresent() && m.blockPosition().distSqr(p)<=400.0).stream()
-                .min(Comparator.comparingDouble(m -> m.blockPosition().distSqr(p)));
-            if (miner.isPresent()) {
-                DirectionCue.point(player,miner.get().workingWall().orElse(miner.get().blockPosition()),
-                    Component.translatable(PREFIX+"miner"),ParticleTypes.ASH);
+                    || event.getState().is(BlockTags.IRON_ORES) || event.getState().is(BlockTags.COPPER_ORES));
+        if (!wood && !mine) return;
+        var id=wood?WOOD:MINE;
+        var advancement=level.getServer().getAdvancements().getAdvancement(id);
+        if (advancement==null || player.getAdvancements().getOrStartProgress(advancement).isDone()) return;
+        var original=event.getState().getBlock();
+        var mined=net.minecraft.stats.Stats.BLOCK_MINED.get(original);
+        int beforeMined=player.getStats().getValue(mined);
+        // BreakEvent occurs before the vanilla transaction. The original advancement must not
+        // be spent when a later listener cancels the break, vanilla cannot harvest it,
+        // or an unrelated piston/replacement removes the block without this player mining it.
+        var server=level.getServer();
+        server.tell(new net.minecraft.server.TickTask(server.getTickCount(), () -> {
+            if (event.isCanceled() || player.level()!=level || !player.isAlive() || player.isSpectator() || player.isCreative()
+                    || server.getPlayerList().getPlayer(player.getUUID())!=player) return;
+            var chunk=level.getChunkSource().getChunkNow(p.getX()>>4,p.getZ()>>4);
+            if (chunk==null || chunk.getBlockState(p).getBlock()==original
+                    || player.getStats().getValue(mined)<=beforeMined || !completeOnce(level,player,id)) return;
+            if (wood) {
+                giveSiteCue(level,player,p,SURFACE_SITES,"wood_site","wood_local");
             } else {
-                giveSiteCue(level,player,p,MINING_SITES,"mine_site","mine_local");
+                var miner=level.getEntitiesOfClass(SilentMiner.class,new AABB(p).inflate(20,8,20),
+                    m -> m.isAlive() && m.workingWall().isPresent() && m.blockPosition().distSqr(p)<=400.0).stream()
+                    .min(Comparator.comparingDouble(m -> m.blockPosition().distSqr(p)));
+                if (miner.isPresent()) {
+                    DirectionCue.point(player,miner.get().workingWall().orElse(miner.get().blockPosition()),
+                        Component.translatable(PREFIX+"miner"),ParticleTypes.ASH);
+                } else {
+                    giveSiteCue(level,player,p,MINING_SITES,"mine_site","mine_local");
+                }
             }
-        }
+        }));
     }
 
     private static boolean completeOnce(ServerLevel level,ServerPlayer player,ResourceLocation id) {

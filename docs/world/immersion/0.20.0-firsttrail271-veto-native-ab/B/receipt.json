@@ -1,0 +1,45 @@
+{
+  "mode": "B",
+  "package": "775c2508dcc27d019680bc04596f13844e4095b2c127826d4ba0c3363d6eef58",
+  "base": "15cf3586b0dfc9939f95ceeb41491368af39c9286107a6282290501cd55f541c",
+  "byte_changes": [],
+  "observer": "0f225a552b2ad46a393f0aebb815672a9ed57477d3e84565323a6dd3fa970b1c",
+  "source_manifest": "a263fe650c9b21c77de38d132a738b04f0e15bf0612deb0e45fe1960d0b54612",
+  "source": "/workspace/scratch/8b668d397669/close-crafts/brush/run-brush-12001/CloseBrushSynthetic",
+  "source_unchanged": true,
+  "original_unchanged": true,
+  "startup": [
+    3868392,
+    3866120
+  ],
+  "raw": "66ee3a80a4e6c3eb0c3052d9ab6cb95691d3d6f28ec52d43d10dedc3cbd9fb62",
+  "proof": [
+    "NATIVE_TRAIL271 CONTROLLED_CASE_ADMISSION 0 BlockPos{x=78, y=68, z=220}",
+    "NATIVE_TRAIL271 START private real two natural block cases, ordinary tool kit, explicit local case admissions",
+    "NATIVE_TRAIL271 ACTUAL_LATE_CANCEL BlockPos{x=78, y=68, z=221}",
+    "NATIVE_TRAIL271 VETO_CASE site=0 fixed=true awarded=false cues=0",
+    "NATIVE_TRAIL271 ACTUAL_FIRST_CUE {\"translate\":\"riftstrata.long_night.trail.wood_local\"}",
+    "NATIVE_TRAIL271 SUCCESS_CASE site=0 mined=1 cues=1",
+    "NATIVE_TRAIL271 REPEAT_QUIET site=0",
+    "NATIVE_TRAIL271 CONTROLLED_CASE_ADMISSION 1 BlockPos{x=78, y=64, z=220}",
+    "NATIVE_TRAIL271 ACTUAL_LATE_CANCEL BlockPos{x=78, y=64, z=219}",
+    "NATIVE_TRAIL271 VETO_CASE site=1 fixed=true awarded=false cues=0",
+    "NATIVE_TRAIL271 ACTUAL_FIRST_CUE {\"translate\":\"riftstrata.long_night.trail.mine_local\"}",
+    "NATIVE_TRAIL271 SUCCESS_CASE site=1 mined=1 cues=1",
+    "NATIVE_TRAIL271 REPEAT_QUIET site=1",
+    "NATIVE_TRAIL271 WARM_PASS digest=6d69571da9d0d48b8d7fa3401c236ca96fc4031971bc3f7c9fd37228864db5f4 fixed=true two late vetoes and four real harvests, cue total=2",
+    "NATIVE_TRAIL271 STOP_NOW"
+  ],
+  "dimensions": [
+    "minecraft:overworld",
+    "minecraft:the_end",
+    "minecraft:the_nether",
+    "riftstrata:far_rift"
+  ],
+  "four_dimensions": true,
+  "exit": 0,
+  "eof": true,
+  "no_forceload": true,
+  "passed": true,
+  "old_items_sha": "6d69571da9d0d48b8d7fa3401c236ca96fc4031971bc3f7c9fd37228864db5f4"
+}
