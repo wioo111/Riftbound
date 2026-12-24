@@ -272,7 +272,8 @@ public final class BloodSacCrawler extends Spider implements GeoEntity {
             return feedingHost==host&&host!=null&&host.isAlive()&&!host.isRemoved()&&host.level()==level()
                     &&!host.isInWater()&&panicTicks==0&&!isInWater()&&tickCount<deadline&&distanceToSqr(host)<=64
                     &&level().hasChunkAt(host.blockPosition())&&hasLineOfSight(host)&&safeStand(stand)
-                    &&(settle==0||stand.distSqr(host.blockPosition())<=25);
+                    &&(settle==0||(position().distanceToSqr(Vec3.atBottomCenterOf(stand))<.6
+                    &&distanceToSqr(host)>=4&&distanceToSqr(host)<=25));
         }
         @Override public boolean requiresUpdateEveryTick(){return true;}
         @Override public void tick(){
