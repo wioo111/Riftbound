@@ -1,0 +1,9 @@
+{
+  "donor": "/workspace/scratch/8b668d397669/qa-tmp-preserved/rift35-crimson-mouth/exact-a895/stages/B--50119-walk-v2/CrimsonMouth35Synthetic",
+  "files": 34,
+  "bytes": 17540460,
+  "prior_raw": "09be658357d4da707a4c6500a0739199a123ffa89ce95bfd8ce8075119eafe9f",
+  "priorBoss": "32f247f4-5b3a-463f-b8ca-38fe9b8ef510",
+  "priorBossPresent": false,
+  "observedEntityChunks": 77
+}

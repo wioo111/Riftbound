@@ -1,0 +1,32 @@
+{
+  "mode": "cold",
+  "package": "92311d0e4df2789490bb6a5f923a47fcd4be5b76a74ff9208737fc4c444bc15a",
+  "base": "92311d0e4df2789490bb6a5f923a47fcd4be5b76a74ff9208737fc4c444bc15a",
+  "byte_changes": [],
+  "observer": "c4b8712ccb137a3849c5f915454a58f598219c6a9757fbdc811cc2c54f39ef78",
+  "source_manifest": "1f36a492d558e886ece017fcd0aed513fe74d411cfc18c3e0ed929aba717c348",
+  "source": "/tmp/rift35-crimson-cold-third/run-warm/CrimsonThird35Synthetic",
+  "source_unchanged": true,
+  "original_unchanged": true,
+  "startup": [
+    3685648,
+    3685388
+  ],
+  "raw": "f41c3bbb895e7b8a70d6943562c6cb6610bc5ff5ab3dc0ddcb17e2b5f9dfc907",
+  "proof": [
+    "NATIVE_CRIMSON35 COLD_PASS brain=415e337a-72fa-417b-a288-a694f0446387 same actor Pos=(-208.45999999999998, -32.0, -480.5) bossHP=148.0 HP=20.0 unique=true force=0",
+    "NATIVE_CRIMSON35 STOP_NOW"
+  ],
+  "dimensions": [
+    "minecraft:overworld",
+    "minecraft:the_end",
+    "minecraft:the_nether",
+    "riftstrata:far_rift"
+  ],
+  "four_dimensions": true,
+  "exit": 0,
+  "eof": true,
+  "no_forceload": true,
+  "passed": true,
+  "old_items_sha": "415e337a-72fa-417b-a288-a694f0446387"
+}
