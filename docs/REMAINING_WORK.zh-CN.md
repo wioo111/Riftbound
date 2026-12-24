@@ -4,6 +4,8 @@
 
 当前正式发布：[v0.19.1](https://github.com/wioo111/Riftstrata/releases/tag/v0.19.1)，唯一生产 JAR SHA256 `a0eb564ab5e5f2636f559e4c88e92bb7cf9761ab69c702d05767c543a42cf2e4`。该 JAR、发布标签和历史包保持原字节。补验和实际修复继续在统一源码上进行，新的玩家包只在生产修复通过验收后重新构建。
 
+截至 2026-12-25 北京时间 05:24，GitHub 远端 main/tag v0.20.4 对应已公开候选包 SHA256 `3a2287fa80789731f063d80e5f51609dd1fdd6155a694a204ccb6e46ccf05f3e`（该候选和历史正式版分别保留）；后续体验候选 R4 `a5c9e3b8a9727c79c8a941aedfce0af65697944c2e1103d2cd6a52e5e8203da9` 已单包交付体验，未作为 GitHub 正式发布。其实际新增验收见[中继站](world/immersion/native-relay-physical-r3/README.zh-CN.md)、[森林温迪戈](world/immersion/native-wendigo293-forest-r3/README.zh-CN.md)、[满成长及召唤物](world/immersion/native-moon15-growth-sigil-r4/README.zh-CN.md)、[第二真眼和开放核心冷读](world/immersion/native-moon15-eye-core-cold-r4/README.zh-CN.md)、[浮空鲸自然观测](world/immersion/native-whale303-ordinary-r4/README.zh-CN.md)。远端实际开放事项仍49，保留尚未完成验收，未因候选交付擅自关闭。
+
 归档前 main：`8ae004673ea820a49f01797dd1d79125085dd328b90c39b31ea5ae564f0195bf`。完整归档路径和校验：[`archive/pre-cleanup-20261223`](https://github.com/wioo111/Riftstrata/tree/archive/pre-cleanup-20261223) → `c0c72643514df73fc4ed27a77f744a315fa9b0cc652dec6b6b6206fb256e06ff`；[分支恢复映射](archive/20261223-branches.csv)；[工单索引](archive/20261223-work-items.json)。本地完整 Git bundle 314,152,052 字节，SHA256 `18d8dde8c87ed92428c02860b856f623e8fb5794fee36a02c94877668e076078`，独立完整恢复及 fsck 已通过，全部168远端头与186原始refs核对成功。完整119个工单正文、评论、审查及差异数据保存在私有 A 盘归档，原GitHub记录亦可查。所有原PR/Issue及原提交 SHA 永久保留，原始正文和历史评论保留。
 
 ## 本轮已满足功能验收（部分已远端完成关闭）
