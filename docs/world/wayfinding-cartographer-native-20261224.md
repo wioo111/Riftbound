@@ -8,7 +8,7 @@ Scope: observed Forge 1.20.1 dedicated-server behavior in cloned test worlds. No
 | Apprentice badlands chart | Native purchase for 8 emeralds and one compass; naturally generated root [351,50] later matched. |
 | Expert Far Rift ring chart | Same natural cartographer from an actual prior trade: paper XP2→10, glass panes XP10→70, compass XP70→150, native tier4. Map3 purchased for 19 emeralds (base20) and one compass; persisted native START_PRESENT root [66,-121], marker [1064,-1928], old purple and vanilla trades retained. Exact entrance and fully generated destination not claimed. |
 | New and previous rings | Actual missing-block particle feedback and native repair; new ring contained repair supplies and supported actual entry and return. Existing structures were not rebuilt. |
-| Previously generated abyss root | Stored true FULL root [22,-34], native chart issued at [360,64,-536]. Actual merchant sale and human exploration not yet verified. |
+| Previously generated abyss root | Stored true FULL root [22,-34], native chart issued at [360,64,-536]. Supplemental native controlled tier3 menu sale for 15 emeralds + one compass on the latest candidate 3d430c2…; original map0 remains unchanged, fresh map2 and exact native stored root verified. Natural merchant acquisition and human exploration remain unverified. |
 
 The expert test resumed the same saved actor and merchant after a test-observer false hold at a real 1/16-block dirt-path height transition. Native collision movement settled the actor and traversed the real doors and steps. It used the existing inventory; no direct profession, level, XP, position, clock or payment changes. World and merchant were verified after a normal shutdown; no forced chunks. Controlled actor operations and map-derived technical checks are not unassisted human play.
 
@@ -17,5 +17,7 @@ The abyss test was separately repeated with read-only asynchronous region-file p
 Evidence hashes:
 - Expert native log: `140281f79f3d0b51bd04b3b4e5e4a9e3ae4eaa483a228277891819d22f5e6f21`; receipt `aee5090616499a325e65a228a6255554d75eb35278761fb6f025c5ff8d8503c6`.
 - Abyss asynchronous R5 log: `4e52da010753e5187f77db0ef249de00c6be7fea49e9b21536c09af6482f2364`; receipt `00858ed6ea4d8de248633bd1d093230afd95f0822458a426a7872d733c844638`.
+
+The controlled abyss sale used an adult tier3 test villager, ordinary payment, original natural shore and actual warm job; no test-provided chart or forced root. Its log is f60dae7a9f63d136f20d88d878dd5370b047c97cc5d083658d60ed273331d1c1 and cold receipt a197bfaebc07e06512a65fb002e053a96ab501a186bb7d85729714b4d0eb2df4. The cold target root and old map0 remained unchanged.
 
 Coverage remains incomplete for other trade routes and full integrated graphical/natural-play validation. Do not close the associated issue or publish the candidate on the strength of these tests alone.
