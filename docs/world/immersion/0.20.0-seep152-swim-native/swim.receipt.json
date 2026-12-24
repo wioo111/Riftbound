@@ -1,0 +1,17 @@
+{
+  "arm": "swim",
+  "prod_sha": "92311d0e4df2789490bb6a5f923a47fcd4be5b76a74ff9208737fc4c444bc15a",
+  "observer_sha": "5dbbb59377d663749c0e135543ff4cb343e6889eaa5161cd125095044decfade",
+  "raw_sha": "37adffc017b5c1da31bd30f5ef9f22de3ad61204c4b24ac10f2adfa45626a787",
+  "result": "SEEP152_NATIVE RESULT PASS legs=4 steps=100 nativePlayerTicks=178 minAir=122 health=20.0 pos=(-986.5, 39.75, -2168.5) effects=0",
+  "exit": 0,
+  "dimensions": [
+    "minecraft:overworld",
+    "minecraft:the_end",
+    "minecraft:the_nether",
+    "riftstrata:far_rift"
+  ],
+  "no_force": true,
+  "donor_unchanged": true,
+  "clean": true
+}
