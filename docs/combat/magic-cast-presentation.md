@@ -6,4 +6,4 @@
 
 ## 验证
 
-`python tools/check_magic_cast_art.py` 核对模型材料、尺寸和贴图像素重建，并与集成前基线比较命中、发射、属性及注册。独立 Java 探针 `tools/fixtures/combat/PrismCastGateProbe.java` 验证 500 次未载路径零付费调用、有载路径每次正好按一次。实际限频声音、手边释放、墙/实体命中、消散、低粒子及帧时待在云端 Minecraft 客户端验证。
+`python tools/check_magic_cast_art.py` 核对模型材料、尺寸和贴图像素重建，并与集成前基线比较命中、发射、属性及注册。独立 Java 探针 `tools/fixtures/combat/PrismCastGateProbe.java` 验证 500 次未载路径零付费调用、有载路径每次正好按一次。当前候选92311d0e 已通过[真实原生双接收者7次施法](../world/immersion/0.20.0-combat-mana-packet/native-r2/README.md)：主手与副手粒子坐标、同ID冷却换手、实际缺魔不耗资源、12刻私有音效限频及旁观者无提示全部通过。原生证明服务端包和玩法，不替代客户端轨迹可见性、低粒子与帧时；墙/实体命中和消散已有独立原生证据，图形表现仍按实际覆盖区分。
