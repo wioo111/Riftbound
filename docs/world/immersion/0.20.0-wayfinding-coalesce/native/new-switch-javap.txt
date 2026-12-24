@@ -1,0 +1,38 @@
+Compiled from "Wayfinding.java"
+class dev.riftstrata.world.wayfinding.Wayfinding$1 {
+  static final int[] $SwitchMap$dev$riftstrata$world$wayfinding$Wayfinding$Status;
+
+  static {};
+    Code:
+       0: invokestatic  #1                  // Method dev/riftstrata/world/wayfinding/Wayfinding$Status.values:()[Ldev/riftstrata/world/wayfinding/Wayfinding$Status;
+       3: arraylength
+       4: newarray       int
+       6: putstatic     #7                  // Field $SwitchMap$dev$riftstrata$world$wayfinding$Wayfinding$Status:[I
+       9: getstatic     #7                  // Field $SwitchMap$dev$riftstrata$world$wayfinding$Wayfinding$Status:[I
+      12: getstatic     #13                 // Field dev/riftstrata/world/wayfinding/Wayfinding$Status.ENTRANCE:Ldev/riftstrata/world/wayfinding/Wayfinding$Status;
+      15: invokevirtual #17                 // Method dev/riftstrata/world/wayfinding/Wayfinding$Status.ordinal:()I
+      18: iconst_1
+      19: iastore
+      20: goto          24
+      23: astore_0
+      24: getstatic     #7                  // Field $SwitchMap$dev$riftstrata$world$wayfinding$Wayfinding$Status:[I
+      27: getstatic     #23                 // Field dev/riftstrata/world/wayfinding/Wayfinding$Status.AREA:Ldev/riftstrata/world/wayfinding/Wayfinding$Status;
+      30: invokevirtual #17                 // Method dev/riftstrata/world/wayfinding/Wayfinding$Status.ordinal:()I
+      33: iconst_2
+      34: iastore
+      35: goto          39
+      38: astore_0
+      39: getstatic     #7                  // Field $SwitchMap$dev$riftstrata$world$wayfinding$Wayfinding$Status:[I
+      42: getstatic     #26                 // Field dev/riftstrata/world/wayfinding/Wayfinding$Status.UNAVAILABLE:Ldev/riftstrata/world/wayfinding/Wayfinding$Status;
+      45: invokevirtual #17                 // Method dev/riftstrata/world/wayfinding/Wayfinding$Status.ordinal:()I
+      48: iconst_3
+      49: iastore
+      50: goto          54
+      53: astore_0
+      54: return
+    Exception table:
+       from    to  target type
+           9    20    23   Class java/lang/NoSuchFieldError
+          24    35    38   Class java/lang/NoSuchFieldError
+          39    50    53   Class java/lang/NoSuchFieldError
+}

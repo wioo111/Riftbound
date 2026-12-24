@@ -1,0 +1,3 @@
+# Twelfth unified private candidate
+
+Full clean source build at a2c9cb94 (712 classes, 1800 production resources). One complete JAR, exact build receipt and byte-level ZIP comparison: every member is identical to the genuinely client-verified sky/ancient watchtower complete candidate, apart from the two Wayfinding class members, which are byte-identical to the independently genuinely native tested queue fix. Original embedded GeckoLib retained, no observer classes. This is a new combined private candidate awaiting the remaining unified acceptance and actual outstanding tasks. No official release or remote main update is implied.

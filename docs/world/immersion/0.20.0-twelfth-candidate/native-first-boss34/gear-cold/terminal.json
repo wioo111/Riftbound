@@ -1,0 +1,12 @@
+{
+  "runtime": "/tmp/rift34-gear-cold/runtime-20261223-155551",
+  "exit": 0,
+  "rawSHA": "004b92dcdffe55167d2db7710a4ec6747d4a96d1a2230c3d90390c99c4bdd6be",
+  "productionSHA": "6c3a7b1d60a9881ccf7f90d2e3a2d6adcb00a926561615eeeabaffc0a4d2fc60",
+  "fixtureSHA": "cec32bd0a9c28915c72be61761fb59e998a22eb224310edacd4b945380fa6b95",
+  "originalMotherTree": [
+    31,
+    "9f5cbf8a7b6741591548887923a388c7c13d433d78e3e5bdb426e16960e688c2"
+  ],
+  "originalMotherUnchanged": true
+}
